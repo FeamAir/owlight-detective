@@ -172,28 +172,28 @@
    "bytes": 24479
   },
   "en/DLG-GATE-002-E": {
-   "hash": "6c177c1e7bfeedde",
+   "hash": "5e12d46ae3699bb4",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Number drums. Above each one, a little pillar with a sign like those at the gate, and a bowl on top.",
-   "dur": 6.23,
-   "bytes": 31293
+   "text": "Number drums. Above each, a little pillar with its own sign, like the gateposts, and a bowl on top.",
+   "dur": 6.78,
+   "bytes": 34717
   },
   "en/DLG-GATE-002-N": {
-   "hash": "269e461cbc5aa854",
+   "hash": "d53b50f0b204c800",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Number drums. Above them, an engraving: four little pillars, just like the gate's, each with a bowl on top. The medallions on them are blank.",
-   "dur": 9.23,
-   "bytes": 45036
+   "text": "Number drums. Above them, an engraving: four little pillars, just like the gateposts, each with a bowl on top. But the medallions are blank.",
+   "dur": 9.57,
+   "bytes": 47223
   },
   "en/DLG-GATE-003": {
    "hash": "0e4551f9cbe4c634",
@@ -688,28 +688,28 @@
    "bytes": 36581
   },
   "en/DLG-PIER-011": {
-   "hash": "883fa849324a3221",
+   "hash": "c97aa5e95d9e2000",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Along the bottom, where the coat touches the boards, there's a dark damp band. None higher up.",
-   "dur": 6.12,
-   "bytes": 30941
+   "text": "Along the bottom, where the coat touches the boards, a dark damp band. It goes no higher.",
+   "dur": 5.88,
+   "bytes": 30516
   },
   "en/DLG-PIER-012": {
-   "hash": "66fa19643c1d3421",
+   "hash": "98d49be0ad74583f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "A felt hat on the coat. Dry all over, still soft.",
-   "dur": 3.78,
-   "bytes": 20286
+   "text": "A felt hat on the coat. Dry all over, the felt still soft.",
+   "dur": 4.22,
+   "bytes": 22572
   },
   "en/DLG-PIER-013": {
    "hash": "f2480b83176a608f",
@@ -760,16 +760,16 @@
    "bytes": 21619
   },
   "en/DLG-PIER-017": {
-   "hash": "2f45b7dc8a025368",
+   "hash": "b9a08e88e8c0074a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The boards are dark with water. It's standing in the cracks.",
-   "dur": 3.63,
-   "bytes": 19569
+   "text": "The boards are dark and swollen. Water stands in the cracks.",
+   "dur": 3.75,
+   "bytes": 20088
   },
   "en/DLG-PIER-018": {
    "hash": "c9c9b60270f696cc",
@@ -808,16 +808,16 @@
    "bytes": 18609
   },
   "en/DLG-PIER-021": {
-   "hash": "d91792d8ee01c3ee",
+   "hash": "351af4a8e5a0caeb",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Tarn's fishing rod. He must have come down here in the mornings.",
-   "dur": 4.18,
-   "bytes": 21708
+   "text": "A fishing rod by the rail. Looks like Tarn came down here in the mornings.",
+   "dur": 4.7,
+   "bytes": 24152
   },
   "en/DLG-PIER-022": {
    "hash": "66fa4d23eead03db",
@@ -952,16 +952,16 @@
    "bytes": 20127
   },
   "en/FB-GATE01-E1": {
-   "hash": "830f8ebbfad3d220",
+   "hash": "c1c37382e11285ac",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The numbers are the ones in the bowls. But the order? The drums stand in a row, like something at the gate.",
-   "dur": 6.45,
-   "bytes": 32147
+   "text": "The numbers are the ones in the bowls. But the order? Each drum has its own sign above it.",
+   "dur": 5.39,
+   "bytes": 27366
   },
   "en/FB-GATE01-E2": {
    "hash": "0c9b5d42c0fbd9bb",
@@ -1180,76 +1180,76 @@
    "bytes": 16219
   },
   "en/FB-PIER01-E10": {
-   "hash": "e803ea59a5867d20",
+   "hash": "428c537666df2510",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "That's not about the coat.",
-   "dur": 1.8,
-   "bytes": 11020
+   "text": "That's nothing to do with the coat.",
+   "dur": 2.21,
+   "bytes": 12941
   },
   "en/FB-PIER01-E11": {
-   "hash": "6686b7996420d85b",
+   "hash": "e0eae6187772697f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The boards are wet now. But were they wet when the coat was put on them?",
-   "dur": 4.03,
-   "bytes": 21202
+   "text": "The boards are wet now. But were they when the coat went down?",
+   "dur": 3.65,
+   "bytes": 19375
   },
   "en/FB-PIER01-E12": {
-   "hash": "41c74ec1e3a6b591",
+   "hash": "c2fd00afe318de8a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "That tells me it rained. But what did the coat land on?",
-   "dur": 3.38,
-   "bytes": 18280
+   "text": "It rained, that's clear. But what did the coat land on?",
+   "dur": 3.62,
+   "bytes": 19460
   },
   "en/FB-PIER01-E13": {
-   "hash": "b85676299ec37466",
+   "hash": "38789d54d5b5aa0c",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "That's dry. I need what was underneath the coat.",
-   "dur": 3.3,
-   "bytes": 18028
+   "text": "That's dry. But what was under the coat?",
+   "dur": 2.8,
+   "bytes": 15829
   },
   "en/FB-PIER01-E14": {
-   "hash": "dba9aebf4920b367",
+   "hash": "7795973264161efc",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "That says nothing about what the coat was laid on.",
-   "dur": 3.07,
-   "bytes": 16952
+   "text": "That won't tell me what the coat was laid on.",
+   "dur": 2.83,
+   "bytes": 15457
   },
   "en/FB-PIER01-E15": {
-   "hash": "8acd44c3827bdc11",
+   "hash": "38d01daca21d601e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The points are right. The conclusion doesn't fit them.",
-   "dur": 3.37,
-   "bytes": 18163
+   "text": "The points are right. They add up to something else.",
+   "dur": 3.14,
+   "bytes": 17447
   },
   "en/FB-PIER01-E2": {
    "hash": "df7bba428b2c38d1",
@@ -1300,52 +1300,52 @@
    "bytes": 10993
   },
   "en/FB-PIER01-E6": {
-   "hash": "d7c0a4d31c4f8053",
+   "hash": "3e02fb91a8b55d6e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "That tells me nothing about rain.",
-   "dur": 2.27,
-   "bytes": 12861
+   "text": "That's no sign of rain.",
+   "dur": 1.96,
+   "bytes": 11437
   },
   "en/FB-PIER01-E7": {
-   "hash": "21f3e3843fb5f44a",
+   "hash": "03d7b3952158eabc",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The glass is misted from the fog. Rain has nothing to do with it.",
-   "dur": 4.0,
-   "bytes": 21173
+   "text": "The glass is misted from the fog. The rain has nothing to do with it.",
+   "dur": 4.02,
+   "bytes": 21460
   },
   "en/FB-PIER01-E8": {
-   "hash": "4c9d776aa2c812c9",
+   "hash": "8183a5105f15be14",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "That's wet. What I need to know is whether the coat itself was rained on.",
-   "dur": 4.28,
-   "bytes": 22386
+   "text": "Wet, yes. But did the coat itself get rained on?",
+   "dur": 3.25,
+   "bytes": 17981
   },
   "en/FB-PIER01-E9": {
-   "hash": "de267a7e4888a38d",
+   "hash": "fd8acb775a16acc9",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The bottom is the damp part. What about the top?",
-   "dur": 3.34,
-   "bytes": 17974
+   "text": "The bottom's the damp part. What about the top?",
+   "dur": 3.31,
+   "bytes": 17696
   },
   "en/FB-PIER01-N1": {
    "hash": "f925f93851ed84cf",
@@ -1744,16 +1744,16 @@
    "bytes": 15981
   },
   "en/HINT-NAV-PIER01-R2": {
-   "hash": "a0afdb85b84a505a",
+   "hash": "54b6f0b451b9c1e7",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Everything I need about the coat is on the pier. I just haven't made my case yet.",
-   "dur": 5.21,
-   "bytes": 27159
+   "text": "Everything I need about the coat is on the pier. I just have to put my case together.",
+   "dur": 5.56,
+   "bytes": 28995
   },
   "en/HINT-READY-01": {
    "hash": "3b8e6ee4946d8c9d",
@@ -1864,184 +1864,184 @@
    "bytes": 29117
   },
   "en/REACT-ALLEY01-1": {
-   "hash": "0d26a609f3b35794",
+   "hash": "f7ccb28f267a6762",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "There they are. Down and back — and not a drop of water in the prints.",
-   "dur": 4.18,
-   "bytes": 22051
+   "text": "The path really does remember. Thank you, gravel.",
+   "dur": 3.74,
+   "bytes": 19527
   },
   "en/REACT-ALLEY01-2": {
-   "hash": "919b38471c25ff99",
+   "hash": "415e69c805fee105",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Someone went down to the pier after the rain. And calmly walked back.",
-   "dur": 4.44,
-   "bytes": 23139
+   "text": "Someone went down to the pier and came back. And nobody told me.",
+   "dur": 4.53,
+   "bytes": 23377
   },
   "en/REACT-ALLEY01-3": {
-   "hash": "80f198252617952b",
+   "hash": "39180f2856e562d4",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Gravel makes a better witness than most. It doesn't lie and it doesn't get muddled. Unlike me.",
-   "dur": 5.89,
-   "bytes": 29971
+   "text": "Gravel doesn't get muddled. Can't say the same for me.",
+   "dur": 3.79,
+   "bytes": 20200
   },
   "en/REACT-GATE01-1": {
-   "hash": "57a9e810f9c03056",
+   "hash": "dbc666679714589b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Click. Your puzzle for guests still works, Tarn.",
-   "dur": 3.74,
-   "bytes": 20441
+   "text": "Click. Your guest puzzle still works, Tarn.",
+   "dur": 3.51,
+   "bytes": 19374
   },
   "en/REACT-GATE01-2": {
-   "hash": "4027699bc3b23d4c",
+   "hash": "98830281f9f3c732",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Open. But why lock a plain gatehouse behind a puzzle?",
-   "dur": 3.79,
-   "bytes": 20312
+   "text": "Open. So who did the gate see last night?",
+   "dur": 2.93,
+   "bytes": 16547
   },
   "en/REACT-GATE01-3": {
-   "hash": "b6bd74221b7c522f",
+   "hash": "4db12f7374a8ff43",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "At last. I'd make a hopeless burglar — good thing I know how to look.",
-   "dur": 4.41,
-   "bytes": 23462
+   "text": "Not first time. Lucky locks don't take offence.",
+   "dur": 3.62,
+   "bytes": 19923
   },
   "en/REACT-GATE02-1": {
-   "hash": "29ebfdc6250b756d",
+   "hash": "f7866eb7fc35707e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "There it is, on paper. Not a guess any more.",
-   "dur": 3.22,
-   "bytes": 17241
+   "text": "Not a guess any more — the instrument wrote it down.",
+   "dur": 3.27,
+   "bytes": 17635
   },
   "en/REACT-GATE02-2": {
-   "hash": "594519f162fdc80e",
+   "hash": "2fe27660e0d1b3e1",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "After two in the morning, someone was still up. Someone who had Tarn's coat.",
-   "dur": 5.04,
-   "bytes": 25789
+   "text": "Someone couldn't sleep after two in the morning. Who — and what did they want with Tarn's coat?",
+   "dur": 5.6,
+   "bytes": 28461
   },
   "en/REACT-GATE02-3": {
-   "hash": "3a820a8f0ce42717",
+   "hash": "4caeadcfac69c5bc",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Tarn wrote the weather down every evening. It's come in useful — just not to him.",
-   "dur": 5.27,
-   "bytes": 27225
+   "text": "I'd make a poor weather forecaster. But I read the tape to the end.",
+   "dur": 4.11,
+   "bytes": 21987
   },
   "en/REACT-GATE03-1": {
-   "hash": "8a01799ad00d4d3e",
+   "hash": "d6d045dd072bbcf0",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The train got in at nine forty — and the box was waiting for exactly that. He had me timed to the minute.",
-   "dur": 6.39,
-   "bytes": 32194
+   "text": "To the minute. What else would you expect from a clockmaker?",
+   "dur": 3.59,
+   "bytes": 19827
   },
   "en/REACT-GATE03-2": {
-   "hash": "48749cabb75462d2",
+   "hash": "a2b68734993c2d79",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Key, tag, time — all set up in advance. As if he knew he wouldn't be there to meet me.",
-   "dur": 5.81,
-   "bytes": 29726
+   "text": "Key, tag, time — all arranged in advance. Did he know he wouldn't be there to meet me?",
+   "dur": 5.95,
+   "bytes": 30077
   },
   "en/REACT-GATE03-3": {
-   "hash": "54f2a7171fc28d8a",
+   "hash": "41571eb333f3e5e3",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "A box that waits for the guest off the train. Tarn, you're incorrigible.",
-   "dur": 4.84,
-   "bytes": 25222
+   "text": "Adding up two numbers — and all those tries. My father would have just shaken his head.",
+   "dur": 5.41,
+   "bytes": 28257
   },
   "en/REACT-PIER01-1": {
-   "hash": "67324171acba01dc",
+   "hash": "62ee3e8bab26f706",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Well, well. After a night like that — and dry.",
-   "dur": 3.54,
-   "bytes": 18826
+   "text": "So much for a stroll by the lake.",
+   "dur": 2.43,
+   "bytes": 13730
   },
   "en/REACT-PIER01-2": {
-   "hash": "1e3f70dd0415c4dd",
+   "hash": "844a31e093cd1c35",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "So Tarn didn't drop it here. Someone brought it. And I don't like that.",
-   "dur": 4.65,
-   "bytes": 23951
+   "text": "It didn't lie here all night. Then who brought it — and why fold it so neatly?",
+   "dur": 4.55,
+   "bytes": 23299
   },
   "en/REACT-PIER01-3": {
-   "hash": "5bdfc33d417ecab3",
+   "hash": "b8741682d6ad89ca",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "A crafty coat. It nearly had me fooled.",
-   "dur": 3.0,
-   "bytes": 16538
+   "text": "A stubborn coat. But I'm more stubborn.",
+   "dur": 2.81,
+   "bytes": 15657
   },
   "ru/DLG-ALLEY-001": {
    "hash": "7699c6a0cda1bd9a",
@@ -2212,28 +2212,28 @@
    "bytes": 23372
   },
   "ru/DLG-GATE-002-E": {
-   "hash": "46311c58c8caa214",
+   "hash": "36b637f304b3e4b0",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Барабаны с цифрами. Над каждым — столбик со знаком, как у ворот, а на нём чаша.",
-   "dur": 5.77,
-   "bytes": 30834
+   "text": "Барабаны с цифрами. Над каждым — столбик со своим знаком, как на воротах, и чаша сверху.",
+   "dur": 6.44,
+   "bytes": 33839
   },
   "ru/DLG-GATE-002-N": {
-   "hash": "0a642fda1e3b4950",
+   "hash": "080c09acdfa7f979",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Барабаны с цифрами. Над ними гравюра: четыре столбика, как у ворот, на каждом — чаша. Медальоны на столбиках пустые.",
-   "dur": 8.61,
-   "bytes": 44850
+   "text": "Барабаны с цифрами. Над ними гравюра: четыре столбика, точь-в-точь ворота, на каждом чаша. А медальоны пустые.",
+   "dur": 8.12,
+   "bytes": 42304
   },
   "ru/DLG-GATE-003": {
    "hash": "c19886d86147456e",
@@ -2716,16 +2716,16 @@
    "bytes": 15846
   },
   "ru/DLG-PIER-010": {
-   "hash": "890b561313a8ccff",
+   "hash": "092ee1bbe46cb158",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Пальто Та́рна, сложено аккуратно. Сверху сукно сухое, ворс торчит. И ни листика.",
-   "dur": 6.14,
-   "bytes": 32606
+   "text": "Пальто Та́рна, аккуратно сложено. Сукно сверху сухое, ворс торчит. И ни листика.",
+   "dur": 6.2,
+   "bytes": 32546
   },
   "ru/DLG-PIER-011": {
    "hash": "c1114d3a5b5b20ab",
@@ -2740,16 +2740,16 @@
    "bytes": 28690
   },
   "ru/DLG-PIER-012": {
-   "hash": "ce29e3f2a19a79d3",
+   "hash": "19ef65dfa31cb2ff",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Фетровая шляпа на пальто. Сухая целиком, мягкая.",
-   "dur": 3.85,
-   "bytes": 20987
+   "text": "Фетровая шляпа на пальто. Сухая целиком, фетр мягкий.",
+   "dur": 4.15,
+   "bytes": 22615
   },
   "ru/DLG-PIER-013": {
    "hash": "e4d900feab9e34b1",
@@ -2800,16 +2800,16 @@
    "bytes": 25150
   },
   "ru/DLG-PIER-017": {
-   "hash": "c8c45a80084d2009",
+   "hash": "03b46f288ad405bb",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Доски тёмные от воды́. В щелях стоит вода.",
-   "dur": 3.09,
-   "bytes": 17854
+   "text": "Доски тёмные, набухли. В щелях стоит вода.",
+   "dur": 3.41,
+   "bytes": 19102
   },
   "ru/DLG-PIER-018": {
    "hash": "e4f823e224287035",
@@ -2848,16 +2848,16 @@
    "bytes": 19883
   },
   "ru/DLG-PIER-021": {
-   "hash": "684545c573436f83",
+   "hash": "ce17cbdcf1e6b4c2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Удочка Та́рна. По утрам он, видно, ходил сюда.",
-   "dur": 3.69,
-   "bytes": 20580
+   "text": "Удочка у перил. Похоже, Та́рн ходил сюда по утрам.",
+   "dur": 3.73,
+   "bytes": 20536
   },
   "ru/DLG-PIER-022": {
    "hash": "6395dc81fc41c2a1",
@@ -2992,16 +2992,16 @@
    "bytes": 19348
   },
   "ru/FB-GATE01-E1": {
-   "hash": "90d32b6891e9beab",
+   "hash": "16cd4148aa078224",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Цифры те, что в чашах. А порядок? Барабаны стоят в ряд, как что-то у ворот.",
-   "dur": 5.56,
-   "bytes": 30358
+   "text": "Цифры те, что в чашах. А порядок? Над каждым барабаном — свой знак.",
+   "dur": 5.16,
+   "bytes": 28088
   },
   "ru/FB-GATE01-E2": {
    "hash": "0a03485b0c4702e8",
@@ -3232,64 +3232,64 @@
    "bytes": 9109
   },
   "ru/FB-PIER01-E11": {
-   "hash": "42687d9b8ee733ea",
+   "hash": "3410ad63ea1fd09a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Доски мокрые сейчас. А были ли они мокрыми, когда на них легло пальто?",
-   "dur": 4.9,
-   "bytes": 26293
+   "text": "Доски мокрые сейчас. А в ту минуту, когда на них легло пальто?",
+   "dur": 4.41,
+   "bytes": 23901
   },
   "ru/FB-PIER01-E12": {
-   "hash": "02316b571837347b",
+   "hash": "0c3449c4f15f70fa",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Это говорит, что дождь был. А на что легло пальто?",
-   "dur": 3.57,
-   "bytes": 20492
+   "text": "Дождь был, это ясно. А на что легло пальто?",
+   "dur": 3.3,
+   "bytes": 18802
   },
   "ru/FB-PIER01-E13": {
-   "hash": "3526749d2cd3649e",
+   "hash": "22c1415c1b9f252e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Это сухое. А мне нужно, что было под пальто.",
-   "dur": 3.35,
-   "bytes": 18909
+   "text": "Это сухое. А что было под пальто?",
+   "dur": 2.57,
+   "bytes": 15484
   },
   "ru/FB-PIER01-E14": {
-   "hash": "e2ba0fdfe7ddda50",
+   "hash": "8e9b11ef1548ee7f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Это ничего не говорит о том, на что легло пальто.",
-   "dur": 3.21,
-   "bytes": 18435
+   "text": "По этому не понять, на что легло пальто.",
+   "dur": 2.65,
+   "bytes": 15593
   },
   "ru/FB-PIER01-E15": {
-   "hash": "ed31db7e25355713",
+   "hash": "56228289bb533eb5",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Доводы верные. А вывод с ними не сходится.",
-   "dur": 3.11,
-   "bytes": 17459
+   "text": "Доводы верные. А вывод из них другой.",
+   "dur": 2.66,
+   "bytes": 15142
   },
   "ru/FB-PIER01-E2": {
    "hash": "4bb0fb41e2c9977b",
@@ -3340,16 +3340,16 @@
    "bytes": 10625
   },
   "ru/FB-PIER01-E6": {
-   "hash": "4f442ab14e8db4bd",
+   "hash": "5ff8ae4ef5f02ede",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Это ничего не говорит о дожде.",
-   "dur": 2.12,
-   "bytes": 13056
+   "text": "Это не след дождя.",
+   "dur": 1.49,
+   "bytes": 9938
   },
   "ru/FB-PIER01-E7": {
    "hash": "d953e706d2da7664",
@@ -3364,16 +3364,16 @@
    "bytes": 19227
   },
   "ru/FB-PIER01-E8": {
-   "hash": "c1d196f47f0b6385",
+   "hash": "1e33bcdb1fa230cd",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Это мокрое. А мне нужно понять, мокло ли под дождём само пальто.",
-   "dur": 4.59,
-   "bytes": 24795
+   "text": "Мокрое — да. А само пальто под дождём мокло?",
+   "dur": 3.44,
+   "bytes": 19106
   },
   "ru/FB-PIER01-E9": {
    "hash": "325d84326358ec35",
@@ -3784,16 +3784,16 @@
    "bytes": 15178
   },
   "ru/HINT-NAV-PIER01-R2": {
-   "hash": "9b53cbaff35f7228",
+   "hash": "27573cee982f8f8e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Всё для ответа о пальто — на мостках. Доводы я ещё не собрала.",
-   "dur": 4.4,
-   "bytes": 23980
+   "text": "Всё, что нужно про пальто, — на мостках. Осталось сложить доводы.",
+   "dur": 4.6,
+   "bytes": 25430
   },
   "ru/HINT-READY-01": {
    "hash": "62f12c2ef332ebc2",
@@ -3904,40 +3904,40 @@
    "bytes": 34262
   },
   "ru/REACT-ALLEY01-1": {
-   "hash": "844316784d8db6b3",
+   "hash": "522c4e598fa1c7a3",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Вот они. Туда и обратно — и ни капли воды́ в отпечатках.",
-   "dur": 3.96,
-   "bytes": 21679
+   "text": "Тропа и правда помнит. Спасибо, гравий.",
+   "dur": 3.22,
+   "bytes": 18405
   },
   "ru/REACT-ALLEY01-2": {
-   "hash": "8861fe255a7e9aac",
+   "hash": "2638b0073e5ea8c5",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Кто-то спустился к мосткам уже после дождя. И спокойно вернулся.",
-   "dur": 4.64,
-   "bytes": 25495
+   "text": "Кто-то сходил к мосткам и вернулся. И никто мне об этом не сказал.",
+   "dur": 4.43,
+   "bytes": 24378
   },
   "ru/REACT-ALLEY01-3": {
-   "hash": "bf3d39f42f8a5cc8",
+   "hash": "7bdf5fcd36e38f66",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Гравий — свидетель получше многих. Не врёт и не путается. В отличие от меня.",
-   "dur": 5.28,
-   "bytes": 28367
+   "text": "Гравий не путается. Чего не скажешь обо мне.",
+   "dur": 3.07,
+   "bytes": 17405
   },
   "ru/REACT-GATE01-1": {
    "hash": "9ab23aa3f563a81d",
@@ -3952,136 +3952,136 @@
    "bytes": 22515
   },
   "ru/REACT-GATE01-2": {
-   "hash": "a91aa6af269b001f",
+   "hash": "c09d2aa3fe4288d8",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Открыто. То́лько заче́м запирать на загадку простую сторожку?",
-   "dur": 4.3,
-   "bytes": 23932
+   "text": "Открыто. Кого же ворота видели этой ночью?",
+   "dur": 3.11,
+   "bytes": 17893
   },
   "ru/REACT-GATE01-3": {
-   "hash": "3015e61d89615586",
+   "hash": "85b0af31ccc4fe6f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Наконец. Взломщик из меня никудышный — хорошо, что я умею смотреть.",
-   "dur": 5.15,
-   "bytes": 27819
+   "text": "Не с первого раза. Хорошо, что замки́ не обижаются.",
+   "dur": 3.69,
+   "bytes": 20532
   },
   "ru/REACT-GATE02-1": {
-   "hash": "e23693581150c657",
+   "hash": "874a3234443a671f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Вот оно, на бумаге. Теперь это не догадка.",
-   "dur": 3.21,
-   "bytes": 18252
+   "text": "Теперь это не догадка, а запись прибора.",
+   "dur": 2.8,
+   "bytes": 16741
   },
   "ru/REACT-GATE02-2": {
-   "hash": "a3a6940ef3ab334b",
+   "hash": "f5a72f86e24d8aa7",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "После двух ночи кто-то не спал. Кто-то, у кого было пальто Та́рна.",
-   "dur": 4.57,
-   "bytes": 24846
+   "text": "После двух ночи кому-то не спалось. Кому — и зачем ему пальто Та́рна?",
+   "dur": 4.83,
+   "bytes": 25890
   },
   "ru/REACT-GATE02-3": {
-   "hash": "be18b45d2bdeb9ff",
+   "hash": "197c7f994cfc2270",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Та́рн записывал погоду каждый вечер. Пригодилось — только не ему.",
-   "dur": 4.55,
-   "bytes": 24842
+   "text": "Синоптик из меня так себе. Но ленту я дочитала.",
+   "dur": 3.57,
+   "bytes": 19769
   },
   "ru/REACT-GATE03-1": {
-   "hash": "4c3bd3ec36607749",
+   "hash": "d33a91493c15b7b0",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Поезд пришёл в девять сорок — и ящик ждал ровно этого. Он рассчитал меня до минуты.",
-   "dur": 5.61,
-   "bytes": 29612
+   "text": "До минуты. Чего ещё ждать от часовщика.",
+   "dur": 2.93,
+   "bytes": 17169
   },
   "ru/REACT-GATE03-2": {
-   "hash": "7976448a1a7e35a9",
+   "hash": "b2db89b7469c8035",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ключ, бирка, время — всё готово заранее. Бу́дто он знал, что сам меня не встретит.",
-   "dur": 6.09,
-   "bytes": 31991
+   "text": "Ключ, бирка, время — всё приготовлено заранее. Он знал, что сам меня не встретит?",
+   "dur": 6.08,
+   "bytes": 32342
   },
   "ru/REACT-GATE03-3": {
-   "hash": "0fa412e2bd09068e",
+   "hash": "5b5b6a5d9b0cf40f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ящик, который ждёт гостя с по́езда. Та́рн, вы неисправимы.",
-   "dur": 4.42,
-   "bytes": 23970
+   "text": "Сложить два числа — и столько попыток. Отец бы только покачал головой.",
+   "dur": 5.08,
+   "bytes": 28222
   },
   "ru/REACT-PIER01-1": {
-   "hash": "cd4fe934d8e96469",
+   "hash": "45451c638c8234e3",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Вот это да. После такой ночи — и сухое.",
-   "dur": 3.07,
-   "bytes": 17235
+   "text": "Вот вам и прогулка к озеру.",
+   "dur": 1.98,
+   "bytes": 11783
   },
   "ru/REACT-PIER01-2": {
-   "hash": "ecca68a018ec5735",
+   "hash": "5b8b52472628501a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Значит, Та́рн его здесь не бросал. Кто-то его принёс. И мне это не нравится.",
-   "dur": 5.33,
-   "bytes": 28343
+   "text": "Всю ночь оно здесь не пролежало. Тогда кто его принёс — и зачем так аккуратно сложил?",
+   "dur": 5.91,
+   "bytes": 31300
   },
   "ru/REACT-PIER01-3": {
-   "hash": "6585379978fd7a0e",
+   "hash": "8c5550e4981a2eaa",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Хитрое пальто. Почти меня провело.",
-   "dur": 2.69,
-   "bytes": 15704
+   "text": "Упрямое пальто. Но я упрямее.",
+   "dur": 2.51,
+   "bytes": 14532
   }
  }
 }
