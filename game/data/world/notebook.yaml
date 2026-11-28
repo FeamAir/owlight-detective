@@ -9,9 +9,9 @@ documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
   - { id: DOC-TICKET,      text_by_level: doc.ticket, from: PZ-GATE-03, title: doc.ticket.title }
   - { id: DOC-WEATHER-LOG, text_by_level: doc.weather_log, font: tarn, from: HS-GATE-WEATHERLOG, title: doc.weather_log.title }
-  - { id: DOC-PIER-NOTES,  text_by_level: doc.pier_notes, font: clara, from: PZ-PIER-01, title: doc.pier_notes.title,
-      lines_from_targets: true }   # engine: LEGACY (экран search). v1.3 (экран deduce): документ пишется целиком по уровню
-                                   #   (doc.pier_notes.<lvl>) при решении, независимо от того, какие доводы выбрал игрок
+  - { id: DOC-PIER-NOTES,  text_by_level: doc.pier_notes, font: clara, from: PZ-PIER-01, title: doc.pier_notes.title }
+    # engine: документ пишется целиком по уровню (doc.pier_notes.<lvl>) при решении PIER-01, независимо от того,
+    #   какие доводы выбрал игрок (spec 13.1)
 snapshots:
   - { id: SNAP-OWL-BASE,     asset: item_owl_base, auto: all, title: snap.owl_base }
   - { id: SNAP-GATE-TAPE,    asset: doc_gate_tape, auto: all, params: { marks_14: ["17:30", "23:10"], marks_15: ["08:55"] }, title: snap.gate_tape }

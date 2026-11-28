@@ -364,8 +364,8 @@ func open_puzzle(pz: String) -> void:
 			scr = CodeLockScreen.new().setup(pz)
 		"clock_lock":
 			scr = ClockLockScreen.new().setup(pz)
-		"search":
-			scr = SearchScreen.new().setup(pz)
+		"deduce":
+			scr = DeduceScreen.new().setup(pz)
 		"tracks":
 			scr = TracksScreen.new().setup(pz)
 		"compare":

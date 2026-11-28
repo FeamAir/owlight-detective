@@ -1,9 +1,7 @@
 # Узлы-головоломки и связи (каркас 7.6). Порядок узлов = порядок приоритета «обязательных» для «Мыслей».
 # engine: screen — какой экран головоломки открывает движок:
-#   code_lock — кодовый замок T01; clock_lock — часовой замок T19; search — поиск по силуэтам T08;
-#   tracks — следы T16; compare — сравнение документов T15.
-#   v1.3: deduce — «доводы из сцены» (PIER-01, spec 5.2 и 13.1). Пока экран не сделан, у PIER-01 стоит screen: search,
-#   а новый экран указан в screen_v13 (data_build.py знает только старые значения screen — добавить deduce туда же).
+#   code_lock — кодовый замок T01; clock_lock — часовой замок T19; deduce — «доводы из сцены» T08 (PIER-01,
+#   spec 5.2 и 13.1); tracks — следы T16; compare — сравнение документов T15.
 # engine: feedback_mode — как звучит ошибка по уровням (каркас, 4.4):
 #   line — только реплика (нет реплики → «Неверно»); wrong_line — «Неверно» + реплика, если есть;
 #   count — «Неверно. Верно N из M»; line_only — реплика или ничего; wrong — только «Неверно»; none — без реакции.
@@ -85,8 +83,7 @@ nodes:
   - id: PZ-PIER-01
     kind: puzzle
     type: T08
-    screen: search                        # engine: LEGACY до экрана deduce; затем screen: deduce
-    screen_v13: deduce                    # engine: v1.3 «Пальто пролежало здесь всю ночь?» (spec 5.2, 13.1)
+    screen: deduce                        # engine: «Пальто пролежало здесь всю ночь?» (spec 5.2, 13.1)
     location: LOC-PIER
     rating: 1
     mandatory: true
@@ -96,19 +93,10 @@ nodes:
     activates: [HS-ALLEY-GRAVEL, HS-GATE-WEATHERREC]
     on_solved_snap: SNAP-PIER-SCENE
     logic_line: LOGIC-PIER-01
-    # engine: LEGACY (экран search): Н — только «Не то» (FB-PIER01-N1), С — без реакции. Правила — от предмета
-    #   в сцене (data/puzzles/layouts.yaml → rule / rule_if_selected).
-    feedback_mode: { easy: line, normal: line_only, hard: none }
-    # engine: v1.3 (экран deduce): Л — реплика по первому неверному доводу сверху; Н — «Верно N из 4»; С — «Неверно».
-    feedback_mode_v13: { easy: line, normal: count, hard: wrong }
+    # engine: Л — реплика по первому неверному доводу сверху (вывод — последним); Н — «Верно N из 4»; С — «Неверно».
+    feedback_mode: { easy: line, normal: count, hard: wrong }
     feedback_rules:
-      # LEGACY (экран search)
-      - { when: lifebuoy,     easy: FB-PIER01-E1, normal: FB-PIER01-N1 }
-      - { when: tarp_as_coat, easy: FB-PIER01-E2, normal: FB-PIER01-N1 }
-      - { when: tarp,         easy: FB-PIER01-E3, normal: FB-PIER01-N1 }
-      - { when: whole_coat,   easy: FB-PIER01-E4, normal: FB-PIER01-N1 }
-      - { when: feather,      easy: FB-PIER01-E5, normal: FB-PIER01-N1 }
-      # engine: v1.3 (экран deduce) — имена правил из values PZ-PIER-01.deduce_logic.wrong_rules
+      # engine: имена правил из values PZ-PIER-01.deduce_logic.wrong_rules
       - { when: not_rain,         easy: FB-PIER01-E6 }
       - { when: fog,              easy: FB-PIER01-E7 }
       - { when: wet_thing,        easy: FB-PIER01-E8 }

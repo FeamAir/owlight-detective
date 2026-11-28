@@ -23,6 +23,7 @@ var _card_title: Label
 var _card_body: Label
 var _card_bottom := -24.0          # offset of the card's bottom edge from the screen bottom
 var _card_max_frac := 0.46         # max card height as a share of the screen height
+var _card_top := 16.0             # offset of the card's top edge when it hangs from the top
 var _card_at_top := false          # true: the card hangs from the top edge (search scene: keep the floor visible)
 var _action: Button
 var _back: Button
@@ -154,7 +155,7 @@ func _place_card() -> void:
 		_card.grow_vertical = Control.GROW_DIRECTION_BOTH
 	elif _card_at_top:
 		_card.anchor_top = 0.0; _card.anchor_bottom = 0.0
-		_card.offset_top = 16; _card.offset_bottom = 16
+		_card.offset_top = _card_top; _card.offset_bottom = _card_top
 		_card.grow_vertical = Control.GROW_DIRECTION_END
 	else:
 		_card.anchor_top = 1.0; _card.anchor_bottom = 1.0

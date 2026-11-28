@@ -165,6 +165,11 @@ func _next() -> void:
 
 
 func _portrait(speaker: String, emotion: String) -> Texture2D:
+	return portrait_texture(speaker, emotion)
+
+
+## Portrait of a speaker with an emotion (falls back to the default emotion); null when the speaker has none.
+static func portrait_texture(speaker: String, emotion: String) -> Texture2D:
 	var sp := Game.data.speaker(speaker)
 	if sp.get("portrait") == null:
 		return null
