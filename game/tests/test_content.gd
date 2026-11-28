@@ -11,7 +11,22 @@ func test_all_lines_have_ru_and_en() -> void:
 
 
 func test_line_count_matches_spec() -> void:
-	eq(data.ids("lines").size(), 126, "126 lines in slice-01-spec v1.1")
+	# approved lines are counted apart from drafts: the writer approves drafts (spec 12 → 4 / 7.3, then
+	# sync_lines_from_spec.py), which moves them from one count to the other without breaking this test
+	var approved := 0
+	var drafts := 0
+	for id in data.ids("lines"):
+		match str(data.line(id).get("status", "")):
+			"approved": approved += 1
+			"draft": drafts += 1
+			_: failures.append("line %s: status %s (approved / draft)" % [id, data.line(id).get("status")])
+	eq(approved + drafts, data.ids("lines").size(), "every line is approved or a draft")
+	check(approved >= 120, "the v1.1 canon (126, minus 6 LEGACY PIER-01 search lines) is approved: %d" % approved)
+	var meta: Dictionary = data.raw.get("meta", {}).get("lines", {})
+	check(not meta.is_empty(), "data_build.py counted the lines")
+	if meta.get("spec_canon") != null:
+		eq(approved, int(meta["spec_canon"]), "approved lines = lines of spec sections 4 and 7.3 (run sync_lines_from_spec.py)")
+	eq(drafts, int(meta.get("draft", -1)), "drafts as counted by data_build.py")
 
 
 func test_text_fallbacks() -> void:

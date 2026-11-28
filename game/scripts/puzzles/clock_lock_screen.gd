@@ -83,7 +83,10 @@ func _radius() -> float:
 
 
 func set_time(minutes: int) -> void:
+	var was := t
 	t = ClockLockLogic.snap(minutes, _v)
+	if t != was:
+		Audio.play("clock_step")
 	_update_readout()
 	_dial.queue_redraw()
 

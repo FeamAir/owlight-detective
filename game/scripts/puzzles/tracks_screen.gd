@@ -33,6 +33,7 @@ func _build() -> void:
 		var b := UiKit.button("", 250)
 		b.custom_minimum_size.y = UiKit.BIG_TAP
 		b.pressed.connect(_toggle_dir.bind(cid))
+		b.set_meta("sfx", "")            # _toggle_dir sounds itself (pen_mark)
 		add_child(b)
 		_toggles[cid] = b
 	var done := add_action_button(Game.t("pz.done"), 280)
@@ -103,6 +104,7 @@ func tap_design(p: Vector2) -> String:
 		selected.erase(g)
 	else:
 		selected.append(g)
+	Audio.play("track_mark")
 	hide_card()
 	_place_toggles()
 	_view.queue_redraw()
@@ -113,6 +115,7 @@ func _toggle_dir(cid: String) -> void:
 	if _done:
 		return
 	dirs[cid] = TracksLogic.next_dir(str(dirs.get(cid, "")))
+	Audio.play("pen_mark")
 	_place_toggles()
 	_view.queue_redraw()
 

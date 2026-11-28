@@ -10,10 +10,12 @@ extends PuzzleScreen
 ## The scene is drawn by the engine as a placeholder until the real art arrives; the zones stay the same.
 
 const LOOK_SECONDS := 6.0
+const LOUPE_SHADER := preload("res://scripts/puzzles/loupe.gdshader")
 const LONG_PRESS := 0.5
 const SOLVE_ANIM := 1.2           # ink thread from the points to the conclusion (A42 placeholder, ≤ 2 s)
 const BAND_H := 56.0
-const CONCL_W := 330.0
+const CONCL_W := 300.0
+const DONE_W := 240.0
 const GAP := 12.0
 const ICON := 96.0
 
@@ -27,7 +29,8 @@ var _layout: Dictionary
 var _scene: Control
 var _strip: Control
 var _icons: Array = []            # per point: Control (clipped) that draws the cut-out of its thing
-var _loupe: Control
+var _loupe: TextureRect          # round loupe: the scene ×2 rendered in a SubViewport, circle-masked by a shader
+var _loupe_vp: SubViewport
 var _loupe_pic: Control
 var _look_panel: PanelContainer
 var _look_label: Label
@@ -91,11 +94,22 @@ func _build() -> void:
 		_strip.add_child(ic)
 		_icons.append(ic)
 	# the loupe and the observation line
-	_loupe = Control.new()
-	_loupe.clip_contents = true
+	_loupe_vp = SubViewport.new()
+	_loupe_vp.transparent_bg = true
+	_loupe_vp.disable_3d = true
+	_loupe_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(_loupe_vp)
+	_loupe_pic = Control.new()
+	_loupe_pic.draw.connect(_draw_loupe)
+	_loupe_vp.add_child(_loupe_pic)
+	_loupe = TextureRect.new()
+	_loupe.texture = _loupe_vp.get_texture()
+	_loupe.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_loupe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_loupe.visible = false
-	_loupe.draw.connect(_draw_loupe)
+	var mat := ShaderMaterial.new()
+	mat.shader = LOUPE_SHADER
+	_loupe.material = mat
 	_scene.add_child(_loupe)
 	_look_panel = PanelContainer.new()
 	var sb := StyleBoxFlat.new()
@@ -110,7 +124,7 @@ func _build() -> void:
 	_look_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_look_panel.add_child(_look_label)
 	_scene.add_child(_look_panel)
-	var done := add_action_button(Game.t("pz.done"), 280)
+	var done := add_action_button(Game.t("pz.done"), DONE_W)
 	done.pressed.connect(check)
 	_update_done()
 
@@ -201,7 +215,8 @@ func open_look(obj_id: String, at: Vector2) -> void:
 	_place_look()
 	_loupe.visible = true
 	_look_panel.visible = _look_label.text != ""
-	_loupe.queue_redraw()
+	_loupe_pic.queue_redraw()
+	_loupe_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_scene.queue_redraw()
 	_strip.queue_redraw()
 
@@ -231,6 +246,8 @@ func _place_look() -> void:
 	centre.y = clampf(centre.y, r + 8.0, sz.y - r - 80.0)
 	_loupe.position = centre - Vector2(r, r)
 	_loupe.size = Vector2(r, r) * 2.0
+	_loupe_vp.size = Vector2i(int(r * 2.0), int(r * 2.0))
+	_loupe_pic.size = Vector2(r, r) * 2.0
 	_look_label.add_theme_font_size_override("font_size", UiKit.FONT_UI - 2)
 	_look_panel.reset_size()
 	var pw: float = maxf(_look_panel.size.x, 560.0)
@@ -241,23 +258,12 @@ func _place_look() -> void:
 func _draw_loupe() -> void:
 	var r := _loupe_radius()
 	var sz := _scene.size
-	var c := Vector2(r, r)
 	var focus := Vector2(_look_at.x * sz.x, _look_at.y * sz.y)
-	# the same picture ×2, centred on the tap point
-	_loupe.draw_set_transform(c - focus * 2.0, 0.0, Vector2(2.0, 2.0))
-	_paint(_loupe, Rect2(Vector2.ZERO, sz))
-	_loupe.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	# round frame: mask the square's corners, brass ring
-	var bg := Color(UiKit.LAKE_DUSK, 1.0)
-	for q in 4:
-		var corner := Vector2(0 if q in [0, 3] else 2.0 * r, 0 if q < 2 else 2.0 * r)
-		var a0 := PI + q * PI * 0.5
-		var pts := PackedVector2Array([corner])
-		for k in 13:
-			var a := a0 + PI * 0.5 * k / 12.0
-			pts.append(c + Vector2(cos(a), sin(a)) * r)
-		_loupe.draw_colored_polygon(pts, bg)
-	_loupe.draw_arc(c, r - 3.0, 0, TAU, 64, UiKit.BRASS, 6.0)
+	# the same picture ×2, centred on the tap point (the shader cuts the circle and draws the brass rim)
+	_loupe_pic.draw_rect(Rect2(Vector2.ZERO, Vector2(r, r) * 2.0), Color("#56676c"))
+	_loupe_pic.draw_set_transform(Vector2(r, r) - focus * 2.0, 0.0, Vector2(2.0, 2.0))
+	_paint(_loupe_pic, Rect2(Vector2.ZERO, sz))
+	_loupe_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _draw_scene() -> void:
@@ -280,14 +286,14 @@ func _draw_marks() -> void:
 # ------------------------------------------------------------ points
 
 func _claim_rect(i: int) -> Rect2:
-	var right := _strip.size.x - 24.0 - 280.0 - 16.0          # «Done» is bottom right
+	var right := _strip.size.x - 24.0 - DONE_W - 16.0         # «Done» is bottom right
 	var x0 := 24.0
 	var w := (right - CONCL_W - GAP - x0 - GAP * 2.0) / 3.0
 	return Rect2(Vector2(x0 + i * (w + GAP), 12), Vector2(w, strip_h() - 24.0))
 
 
 func _concl_rect() -> Rect2:
-	var right := _strip.size.x - 24.0 - 280.0 - 16.0
+	var right := _strip.size.x - 24.0 - DONE_W - 16.0
 	return Rect2(Vector2(right - CONCL_W, 12), Vector2(CONCL_W, strip_h() - 24.0))
 
 
@@ -457,24 +463,24 @@ func _draw_strip() -> void:
 		var filled := str(slots[i]) != ""
 		_strip.draw_rect(s, Color(UiKit.INK, 0.65))
 		var accept := look_obj != "" and not _done
-		_strip.draw_rect(s, UiKit.LAMP if accept else Color(UiKit.BRASS, 0.7), false, 4.0 if accept else 2.0)
-		var ic := _icon_rect(i)
-		if not filled:
-			_dashed_rect(ic, Color(UiKit.IVORY, 0.7))
+		var frame := UiKit.LAMP if accept else Color(UiKit.BRASS, 0.7)
+		if filled:
+			_strip.draw_rect(s, frame, false, 4.0 if accept else 2.0)
+			_strip.draw_rect(_icon_rect(i).grow(2.0), UiKit.BRASS, false, 2.0)
 		else:
-			_strip.draw_rect(ic.grow(2.0), UiKit.BRASS, false, 2.0)
-		var tx := ic.end.x + 12.0
+			_dashed_rect(s, frame, 4.0 if accept else 2.0)     # empty: an ink frame
+		var tx := (_icon_rect(i).end.x + 12.0) if filled else s.position.x + 14.0
 		var tw := s.end.x - tx - 10.0
 		var head := Game.t("pz.pier01.claim." + str(cl[i])) if shown and i < cl.size() else Game.t("pz.pier01.claim.blank", {"n": i + 1})
-		var body := head if filled else head + "\n" + Game.t("pz.pier01.slot_empty")
-		var fs := UiKit.fit_font_size(body, tw, s.size.y - 16.0, 26, 16, font)
-		var th := font.get_multiline_string_size(body, HORIZONTAL_ALIGNMENT_LEFT, tw, fs).y
-		var top := s.position.y + maxf(8.0, (s.size.y - th) * 0.5) + font.get_ascent(fs)
-		var lines := body.split("\n")
-		_strip.draw_multiline_string(font, Vector2(tx, top), lines[0], HORIZONTAL_ALIGNMENT_LEFT, tw, fs, -1, UiKit.IVORY)
-		if lines.size() > 1:
-			var h0 := font.get_multiline_string_size(lines[0], HORIZONTAL_ALIGNMENT_LEFT, tw, fs).y
-			_strip.draw_multiline_string(font, Vector2(tx, top + h0), lines[1], HORIZONTAL_ALIGNMENT_LEFT, tw, fs, -1, UiKit.FOG)
+		var hint := "" if filled else Game.t("pz.pier01.slot_empty")
+		var both := head + ("\n" + hint if hint != "" else "")
+		var fs := UiKit.fit_font_size(both, tw, s.size.y - 16.0, 28, 16, font)
+		var hh := UiKit.text_height(head, tw, fs, font)
+		var th := hh + (UiKit.text_height(hint, tw, fs - 2, font) if hint != "" else 0.0)
+		var top := s.position.y + maxf(6.0, (s.size.y - th) * 0.5) + font.get_ascent(fs)
+		_strip.draw_multiline_string(font, Vector2(tx, top), head, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, -1, UiKit.IVORY)
+		if hint != "":
+			_strip.draw_multiline_string(font, Vector2(tx, top + hh), hint, HORIZONTAL_ALIGNMENT_LEFT, tw, fs - 2, -1, UiKit.FOG)
 	# «Conclusion»
 	var c := _concl_rect()
 	_strip.draw_rect(c, Color(UiKit.BRASS.darkened(0.55), 0.9))
@@ -499,11 +505,10 @@ func _draw_strip() -> void:
 				_strip.draw_polyline(pts, UiKit.LAMP, 4.0)
 
 
-func _dashed_rect(r: Rect2, col: Color) -> void:
+func _dashed_rect(r: Rect2, col: Color, width: float) -> void:
 	var pts := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y), r.position]
 	for k in 4:
-		_strip.draw_dashed_line(pts[k], pts[k + 1], col, 2.0, 8.0)
-	_strip.draw_string(ThemeDB.fallback_font, r.position + Vector2(0, r.size.y * 0.5 + 10), "[ … ]", HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 26, col)
+		_strip.draw_dashed_line(pts[k], pts[k + 1], col, width, 10.0)
 
 
 func _draw_icon(ic: Control, i: int) -> void:

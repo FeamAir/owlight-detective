@@ -22,8 +22,11 @@ defaults:
 # ------------------------------------------------------------------ события
 # Игра сама посылает: ui_tap, ui_back, notebook_open/close, bag_open/close, map_open/close, page_turn, paper,
 # item_new, clue_new, goal_new, thought_ready, hint_wait, puzzle_wrong, puzzle_solved, move, slice_end.
-# Остальные (lock_drum, clock_step, search_found, track_mark, tape_scroll, pen_mark…) — для экранов головоломок:
-# Audio.play("<событие>") (подключаются вместе с переделкой головоломок).
+# Остальные — звуки действий в экранах головоломок (Audio.play("<событие>"), по одному на действие):
+#   lock_drum — барабан замка GATE-01; clock_step — шаг стрелки GATE-03; track_mark — отметка следа ALLEY-01;
+#   tape_scroll — прокрутка ленты GATE-02; pen_mark — пометка пером (фрагмент GATE-02, направление ALLEY-01,
+#   довод и вывод PIER-01); search_found — лупа PIER-01 (Клара рассматривает вещь; одинаково для всех вещей);
+#   paper — список выводов PIER-01 открылся / довод очищен.
 events:
   ui_tap:        { files: [ui/ui_tap], bus: UI, volume_db: -3, pitch_var: 0.04, cooldown_s: 0.05 }
   ui_back:       { files: [ui/ui_back], bus: UI, volume_db: -3 }
@@ -68,7 +71,7 @@ events:
 puzzle_sounds:
   PZ-GATE-01: { wrong: lock_wrong,  solved: [lock_open, door_gatehouse, puzzle_solved], delays_s: [0, 0.35, 1.2] }
   PZ-GATE-03: { wrong: clock_wrong, solved: [clock_open, key_taken, key_found],       delays_s: [0, 0.6, 1.0] }
-  PZ-PIER-01: { wrong: "", solved: [puzzle_solved, discovery], delays_s: [0, 2.5] }   # похожий предмет — осмотр, не ошибка
+  PZ-PIER-01: { wrong: puzzle_wrong, solved: [puzzle_solved, discovery], delays_s: [0, 2.5] }   # v1.3: неверно — только по «Готово» (доводы), как GATE-02
 
 # Экраны-слои, которые звучат при открытии и закрытии (имя класса экрана → события выше)
 overlays:

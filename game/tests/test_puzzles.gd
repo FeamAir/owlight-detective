@@ -1,5 +1,5 @@
 extends TestCase
-## GATE-03 (T19), PIER-01 (T08), ALLEY-01 (T16), GATE-02 (T15): answer checks, reactions by level,
+## GATE-03 (T19), PIER-01 (T08 deduce), ALLEY-01 (T16), GATE-02 (T15): answer checks, reactions by level,
 ## logic lines. Values: values/test.yaml; cards: test-set-01 and slice-01-spec 5.2–5.5.
 
 
@@ -70,7 +70,7 @@ func test_gate03_logic_line() -> void:
 	check(not PuzzleRules.logic_text("PZ-GATE-03", "hard", "en", data).contains("{"), "hard EN filled")
 
 
-# ------------------------------------------------------------ PIER-01 search
+# ------------------------------------------------------------ PIER-01 deduce («доводы из сцены», spec 5.2, 13.1)
 
 func _lay() -> Dictionary:
 	return data.layout("PZ-PIER-01")
@@ -88,50 +88,96 @@ func _centre(id: String) -> Vector2:
 	return Vector2(float(r[0]) + float(r[2]) * 0.5, float(r[1]) + float(r[3]) * 0.5)
 
 
-func test_pier01_hit_and_targets() -> void:
+func _pv(lvl: String) -> Dictionary:
+	return data.values("PZ-PIER-01", lvl)
+
+
+## Check of three things (object ids) and a conclusion on a level.
+func _dc(objs: Array, concl: String, lvl: String) -> Dictionary:
+	var det: Array = []
+	for o in objs:
+		det.append(DeduceLogic.detail_of(_obj(o)))
+	return DeduceLogic.check(det, concl, _pv(lvl))
+
+
+func test_pier01_hit_and_details() -> void:
 	eq(SearchLogic.hit(_lay(), "normal", _centre("hat"))["id"], "hat", "hat on the coat wins over the coat")
-	eq(SearchLogic.hit(_lay(), "normal", _centre("coat_hem"))["id"], "coat_hem", "damp hem zone")
+	eq(SearchLogic.hit(_lay(), "normal", _centre("coat_hem"))["id"], "coat_hem", "damp hem is its own zone")
 	eq(SearchLogic.hit(_lay(), "normal", _centre("coat"))["id"], "coat", "coat body")
 	eq(SearchLogic.hit(_lay(), "normal", Vector2(0.62, 0.95))["id"], "boards", "bare boards → background")
-	eq(SearchLogic.objects(_lay(), "normal").filter(func(o: Dictionary) -> bool: return o["id"] == "oilskin").size(), 0, "oilskin only on hard")
-	eq(SearchLogic.objects(_lay(), "hard").filter(func(o: Dictionary) -> bool: return o["id"] == "oilskin").size(), 1, "oilskin on hard")
-	eq(SearchLogic.targets(data.values("PZ-PIER-01", "easy")).size(), 4, "easy: 4 targets")
-	eq(SearchLogic.targets(data.values("PZ-PIER-01", "normal")).size(), 6, "normal: 6 targets")
-	eq(SearchLogic.list_kind("full_bucket", data.values("PZ-PIER-01", "hard")), "description", "hard: bucket by description")
-	eq(SearchLogic.list_kind("full_bucket", data.values("PZ-PIER-01", "normal")), "silhouette", "normal: silhouette")
-	check(SearchLogic.shows_counter(data.values("PZ-PIER-01", "easy")), "easy counter")
-	check(not SearchLogic.shows_counter(data.values("PZ-PIER-01", "hard")), "no counter on hard")
+	eq(SearchLogic.hit(_lay(), "normal", _centre("oilskin"))["id"], "boathouse", "oilskin only on hard (normal: the boathouse)")
+	eq(SearchLogic.hit(_lay(), "hard", _centre("oilskin"))["id"], "oilskin", "hard: oilskin")
+	eq(SearchLogic.hit(_lay(), "hard", _centre("sou_wester"))["id"], "sou_wester", "hard: sou'wester")
+	# thin rod: 32 px drawn, the touch zone grows to 48 dp
+	var mz := Vector2(96.0 / 1600.0, 96.0 / 550.0)
+	var beside_rod := _centre("rod") + Vector2(0.016, 0.0)
+	eq(SearchLogic.hit(_lay(), "normal", beside_rod, mz)["id"], "rod", "rod: 48 dp touch zone")
+	check(SearchLogic.hit(_lay(), "normal", beside_rod).get("id", "") != "rod", "rod: drawn zone is thinner")
+	eq(DeduceLogic.detail_of(_obj("coat")), "coat_top", "coat body = dry top")
+	eq(DeduceLogic.detail_of(_obj("leaf_3")), "wet_leaves", "any leaf = wet leaves")
+	eq(DeduceLogic.detail_of(_obj("lifebuoy")), "lifebuoy", "no detail → the object id")
+	for o in _lay()["objects"]:
+		check(str(o.get("look", "")) != "" and data.has_line(o["look"]), "%s has a look line" % o["id"])
+	eq(DeduceLogic.conclusions(_pv("easy")), ["A", "B", "D"], "easy: three conclusions")
+	eq(DeduceLogic.conclusions(_pv("normal")).size(), 4, "normal: four")
+	check(DeduceLogic.claims_shown(_pv("normal")) and not DeduceLogic.claims_shown(_pv("hard")), "points unnamed on hard")
+	check(not DeduceLogic.can_submit(["coat", "", "coat_hem"], "D"), "Done needs three points")
+	check(not DeduceLogic.can_submit(["puddle", "coat", "coat_hem"], ""), "Done needs a conclusion")
+	check(DeduceLogic.can_submit(["puddle", "coat", "coat_hem"], "D"), "Done ready")
 
 
-func test_pier01_taps() -> void:
-	var v := data.values("PZ-PIER-01", "easy")
-	var found: Array = []
-	eq(SearchLogic.tap(_obj("coat"), found, v)["kind"], "found", "coat found")
-	found.append("coat")
-	eq(SearchLogic.tap(_obj("coat"), found, v), {"kind": "reaction", "target": "", "rule": "whole_coat"}, "coat again while hem missing → E4")
-	eq(SearchLogic.tap(_obj("lifebuoy"), found, v)["rule"], "lifebuoy", "lifebuoy → E1")
-	eq(SearchLogic.tap(_obj("net_box"), found, v)["rule"], "tarp", "tarp → E3 by default")
-	eq(SearchLogic.tap(_obj("net_box"), [], v, "coat")["rule"], "tarp_as_coat", "tarp while the coat silhouette is picked → E2")
-	eq(SearchLogic.tap(_obj("boards"), found, v, "coat_damp_hem")["rule"], "whole_coat", "boards for the hem → E4")
-	eq(SearchLogic.tap(_obj("boards"), found, v)["kind"], "none", "boards without a pick: nothing")
-	eq(SearchLogic.tap(_obj("leaf_1"), found, v)["kind"], "none", "leaves are not a target on easy")
-	eq(SearchLogic.tap(_obj("feather"), found, v)["rule"], "feather", "feather → E5")
-	for t in ["hat", "coat_damp_hem", "puddle"]:
-		found.append(t)
-	eq(SearchLogic.tap(_obj("coat"), found, v)["kind"], "already", "coat again after the hem: silent")
-	check(SearchLogic.is_complete(found, v), "easy complete with 4")
-	check(not SearchLogic.is_complete(found, data.values("PZ-PIER-01", "normal")), "normal needs leaves and bucket")
-	eq(SearchLogic.tap(_obj("leaf_3"), found, data.values("PZ-PIER-01", "normal"))["target"], "wet_leaves", "normal: leaves")
+func test_pier01_check_shown() -> void:
+	for lvl in ["easy", "normal"]:
+		check(_dc(["puddle", "coat", "coat_hem"], "D", lvl)["ok"], lvl + ": puddle + dry top + damp hem + D")
+		check(_dc(["bucket", "hat", "coat_hem"], "D", lvl)["ok"], lvl + ": hat proves «dry» as well as the top")
+		for rain in ["leaf_1", "net_box", "boards", "puddle", "bucket"]:
+			check(_dc([rain, "coat", "coat_hem"], "D", lvl)["ok"], "%s: %s proves rain" % [lvl, rain])
+	eq(_dc(["boards", "coat", "boards"], "D", "normal")["rule"], "boards_now", "boards prove rain, not «laid on wet boards»")
+	# one rule per situation (5.2 «Обратная связь»), the first wrong point from the top
+	var cases := [
+		[["lamp_post", "coat", "coat_hem"], "D", "fog"],
+		[["lifebuoy", "coat", "coat_hem"], "D", "not_rain"],
+		[["puddle", "net_box", "coat_hem"], "D", "wet_thing"],
+		[["puddle", "coat_hem", "coat_hem"], "D", "hem_in_dry"],
+		[["puddle", "rope", "coat_hem"], "D", "not_dry"],
+		[["puddle", "coat", "boards"], "D", "boards_now"],
+		[["puddle", "coat", "bucket"], "D", "rain_not_below"],
+		[["puddle", "coat", "hat"], "D", "dry_not_below"],
+		[["puddle", "coat", "gull"], "D", "not_below"],
+		[["puddle", "coat", "coat_hem"], "A", "wrong_conclusion"],
+		[["lamp_post", "net_box", "boards"], "B", "fog"],
+	]
+	for c in cases:
+		var r := _dc(c[0], c[1], "easy")
+		eq(r["rule"], c[2], "easy %s %s" % [str(c[0]), c[1]])
+		check(not r["ok"], "wrong: %s" % c[2])
+	var lines := {"not_rain": "FB-PIER01-E6", "fog": "FB-PIER01-E7", "wet_thing": "FB-PIER01-E8", "hem_in_dry": "FB-PIER01-E9",
+		"not_dry": "FB-PIER01-E10", "boards_now": "FB-PIER01-E11", "rain_not_below": "FB-PIER01-E12",
+		"dry_not_below": "FB-PIER01-E13", "not_below": "FB-PIER01-E14", "wrong_conclusion": "FB-PIER01-E15"}
+	for rule in lines:
+		eq(_fb("PZ-PIER-01", rule, "easy"), {"ui": "", "ui_params": {}, "line": lines[rule]}, "easy line for " + rule)
+	# normal: «N of 4»
+	var r2 := _dc(["puddle", "coat", "boards"], "A", "normal")
+	eq([r2["n"], r2["m"]], [2, 4], "normal: two of four right")
+	eq(_fb("PZ-PIER-01", r2["rule"], "normal", r2["n"], r2["m"]), {"ui": "UI-FB-COUNT", "ui_params": {"n": 2, "m": 4}, "line": ""}, "normal: «Верно 2 из 4»")
+	var r3 := _dc(["puddle", "coat", "coat_hem"], "C", "normal")
+	eq([r3["n"], r3["rule"]], [3, "wrong_conclusion"], "normal: 3 of 4 when only the conclusion is wrong")
 
 
-func test_pier01_feedback_by_level() -> void:
-	eq(_fb("PZ-PIER-01", "lifebuoy", "easy")["line"], "FB-PIER01-E1", "easy E1")
-	eq(_fb("PZ-PIER-01", "tarp_as_coat", "easy")["line"], "FB-PIER01-E2", "easy E2")
-	eq(_fb("PZ-PIER-01", "tarp", "easy")["line"], "FB-PIER01-E3", "easy E3")
-	eq(_fb("PZ-PIER-01", "whole_coat", "easy")["line"], "FB-PIER01-E4", "easy E4")
-	eq(_fb("PZ-PIER-01", "feather", "easy")["line"], "FB-PIER01-E5", "easy E5")
-	eq(_fb("PZ-PIER-01", "feather", "normal"), {"ui": "", "ui_params": {}, "line": "FB-PIER01-N1"}, "normal: «Не то» only")
-	eq(_fb("PZ-PIER-01", "feather", "hard"), {"ui": "", "ui_params": {}, "line": ""}, "hard: no reaction")
+func test_pier01_check_hidden() -> void:
+	# hard: points without names — any order, one detail per role
+	for objs in [["coat_hem", "puddle", "hat"], ["coat", "coat_hem", "leaf_2"], ["oilskin", "coat", "coat_hem"],
+			["sou_wester", "coat_hem", "hat"]]:
+		check(_dc(objs, "D", "hard")["ok"], "hard ok: %s" % str(objs))
+	check(not _dc(["puddle", "bucket", "hat"], "D", "hard")["ok"], "hard: two of the same role (puddle + bucket)")
+	check(not _dc(["puddle", "oilskin", "coat_hem"], "D", "hard")["ok"], "hard: the wet oilskin is not «dry»")
+	check(not _dc(["boards", "coat", "boards"], "D", "hard")["ok"], "hard: boards cannot be «from below»")
+	check(not _dc(["coat_hem", "puddle", "hat"], "C", "hard")["ok"], "hard: wrong conclusion")
+	var r := _dc(["puddle", "bucket", "hat"], "D", "hard")
+	eq(_fb("PZ-PIER-01", r["rule"], "hard", r["n"], r["m"]), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": ""}, "hard: only «Неверно»")
+	# the oilskin proves rain on hard (it is there), the lists never overlap
+	var lg := DeduceLogic.logic(_pv("hard"))
+	check("oilskin_wet" in lg["answer"]["rain"] and not ("oilskin_wet" in lg["answer"]["dry"]), "oilskin: rain yes, dry no")
 
 
 # ------------------------------------------------------------ ALLEY-01 tracks
@@ -268,6 +314,24 @@ func test_gate02_feedback_and_logic() -> void:
 
 
 # ------------------------------------------------------------ texts fit the card
+
+func test_solved_card_fits() -> void:
+	# the solve card (spec 13.2 п. 1): reaction + «Почему» + logic + «Открылось» on three screen sizes, every tone
+	var st := GameState.new(data, "normal")
+	for vs in [Vector2(1600, 720), Vector2(1600, 900), Vector2(1280, 720)]:
+		for pz in ["PZ-GATE-01", "PZ-GATE-02", "PZ-GATE-03", "PZ-PIER-01", "PZ-ALLEY-01"]:
+			for lvl in GameData.LEVELS:
+				st.difficulty = lvl
+				for lang in ["ru", "en"]:
+					var logic := PuzzleRules.logic_text(pz, lvl, lang, data)
+					var opened := SolveFlow.opened_text(pz, st, lang)
+					for r in data.node(pz)["on_solved_flow"]["reactions"]:
+						var react := SolveFlow.reaction_text(r["line"], pz, lvl, lang, data)
+						var m := PuzzleScreen.solved_card_metrics(react, data.ui("pz.card.why", lang), logic, opened, vs)
+						check(m["fits"], "%s %s %s %s at %s fits (%d of %d px)" % [pz, lvl, lang, r["tag"], vs, int(m["height"]), int(m["max_h"])])
+						check(int(m["logic_size"]) >= 26, "%s %s %s at %s: logic font %d" % [pz, lvl, lang, vs, m["logic_size"]])
+						check(not react.contains("{") and not react.contains("["), "%s reaction filled: %s" % [r["line"], react])
+
 
 func test_logic_lines_fit_the_card() -> void:
 	# the "solved" card of a puzzle screen: 63.5 % of the width, ≤ 46 % of the height (PuzzleScreen)

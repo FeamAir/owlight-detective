@@ -193,7 +193,7 @@ func _fit_card() -> void:
 		var mt := solved_card_metrics(_react.text, _why.text, _card_body.text, _opened.text, vs)
 		_react.add_theme_font_size_override("font_size", int(mt["react_size"]))
 		_card_body.add_theme_font_size_override("font_size", int(mt["logic_size"]))
-		_card.reset_size()
+		_card.offset_top = 0; _card.offset_bottom = 0     # height back to the content (centred, grows both ways)
 		return
 	var width := vs.x * (CARD_RIGHT - CARD_LEFT) - CARD_PAD.x * 2.0 - 6.0
 	var max_h := vs.y * _card_max_frac - CARD_PAD.y * 2.0 - 6.0

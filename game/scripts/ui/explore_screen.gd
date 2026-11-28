@@ -2,11 +2,14 @@ class_name ExploreScreen
 extends Control
 ## Game screen (дизайн 3.5): panorama, 4 corner buttons (menu, «Мысли», bag, notebook), subtitles,
 ## toasts, tutorial prompts, fades between viewpoints; opens close-ups, puzzles, documents, dialogue.
+## Goal plate (spec 5.7, 13.2 п. 4): when the set of active goals changed and nothing covers the panorama,
+## «Новая цель / Ещё» or «Выполнено / Дальше» for ~4 s at the top; a tap opens the notebook on «Дело».
 
 signal request_main_menu
 signal slice_finished
 
 const FADE := 0.35
+const GOAL_PLATE_S := 4.0
 
 var pano: PanoramaView
 var _overlays: Control
@@ -29,6 +32,9 @@ var _busy := false
 var _map_btn: Button
 var _place: Label
 var _place_tw: Tween
+var _goal_plate: PanelContainer
+var _goal_label: Label
+var _goal_time := 0.0
 
 
 func _ready() -> void:
@@ -120,6 +126,30 @@ func _build_hud() -> void:
 	_toast.add_theme_color_override("font_outline_color", UiKit.INK)
 	_toast.add_theme_constant_override("outline_size", 8)
 	_hud.add_child(_toast)
+
+	# goal plate: non-blocking, replaces itself (never queues more than one), a tap opens «Дело»
+	_goal_plate = PanelContainer.new()
+	var gsb := StyleBoxFlat.new()
+	gsb.bg_color = Color(UiKit.LAKE_DUSK, 0.92)
+	gsb.border_color = UiKit.BRASS
+	gsb.set_border_width_all(2)
+	gsb.set_corner_radius_all(14)
+	gsb.content_margin_left = 28; gsb.content_margin_right = 28; gsb.content_margin_top = 10; gsb.content_margin_bottom = 10
+	_goal_plate.add_theme_stylebox_override("panel", gsb)
+	_goal_plate.anchor_left = 0.2; _goal_plate.anchor_right = 0.8
+	_goal_plate.offset_top = 20; _goal_plate.offset_bottom = 20
+	_goal_plate.mouse_filter = Control.MOUSE_FILTER_STOP
+	_goal_plate.visible = false
+	_goal_plate.gui_input.connect(func(ev: InputEvent) -> void:
+		if TapCatcher.is_tap(ev):
+			_goal_plate.accept_event()
+			hide_goal_plate()
+			open_notebook())
+	_goal_label = UiKit.label("", UiKit.FONT_UI, UiKit.LAMP)
+	_goal_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_goal_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_goal_plate.add_child(_goal_label)
+	_hud.add_child(_goal_plate)
 
 	# tutorial prompt on its own plate: readable over any background (placeholder captions, bright sky)
 	_tut_panel = PanelContainer.new()
@@ -379,16 +409,65 @@ func open_puzzle(pz: String) -> void:
 
 func _on_solved(pz: String) -> void:
 	var given := Game.state.solve(pz)
+	var node := Game.data.node(pz)
+	var fl := SolveFlow.flow(node)
+	var q: Variant = fl.get("question")
+	if q != null and Game.state.give_question(str(q)):      # levels of the question decide (13.2 п. 5)
+		given.append(q)
 	for g in given:
 		_toast_given(g)
-	var node := Game.data.node(pz)
 	var lines: Array = []
 	if node.get("on_solved_line") != null:
 		lines.append(node["on_solved_line"])
+	var to: Variant = fl.get("goto")
+	if to != null and str(to) != Game.state.vp and not Game.data.viewpoint(str(to)).is_empty():
+		# the door opened — Clara walks straight in (5.7.1); the first-entry line plays there
+		_set_targets(Game.state.vp)
+		Game.autosave()
+		Game.state_changed.emit()
+		_move_to(str(to), lines)
+		return
 	say(lines)
 	_set_targets(Game.state.vp)
 	Game.autosave()
 	Game.state_changed.emit()
+
+
+# ------------------------------------------------------------ goal plate
+
+## Compares the active goals with the ones the last plate reflected and shows the plate when they changed.
+## Waits while something covers the panorama (a puzzle with its solve card, the notebook…), during a move and
+## until the tutorial is over (the first plate comes after UI-TUT-04, not on top of it).
+func _check_goals() -> void:
+	var st := Game.state
+	if st == null or not st.intro_done or st.slice_ended or not st.tutorial.get("done", false):
+		return
+	if _busy or has_overlay():
+		return
+	var now := st.active_goals()
+	var before: Array = st.goals_seen if st.goals_seen != null else []
+	if now == before:
+		return
+	st.goals_seen = now.duplicate()
+	var rows := SolveFlow.goal_toast(st, before, now)
+	if not rows.is_empty():
+		show_goal_plate("\n".join(SolveFlow.toast_lines(st, rows, Game.lang())))
+
+
+func show_goal_plate(text: String) -> void:
+	_goal_label.text = text
+	_goal_plate.visible = true
+	_goal_plate.offset_top = 20; _goal_plate.offset_bottom = 20      # height back to the text (anchors keep the width)
+	_goal_time = GOAL_PLATE_S
+
+
+func hide_goal_plate() -> void:
+	_goal_time = 0.0
+	_goal_plate.visible = false
+
+
+func goal_plate_text() -> String:
+	return _goal_label.text if _goal_plate.visible else ""
 
 
 func _toast_given(id: String) -> void:
@@ -560,6 +639,19 @@ func _process(delta: float) -> void:
 		var voice := Audio.play_line(id)          # temporary voice, if there is a file; the next line stops it
 		if voice > 0.0:
 			_sub_time = maxf(_sub_time, voice + 0.4)
+	# goal plate (above the toasts; the toasts and the place caption move below it)
+	_check_goals()
+	if _goal_time > 0.0:
+		_goal_time -= delta
+		_goal_plate.modulate.a = clampf(_goal_time * 2.0, 0.0, 1.0)
+		if _goal_time <= 0.0:
+			_goal_plate.visible = false
+	var below := _goal_plate.get_rect().end.y + 8.0 if _goal_plate.visible else 24.0
+	_toast.offset_top = below
+	_toast.offset_bottom = below + 66.0
+	if _goal_plate.visible and _place.offset_top < below:
+		_place.offset_top = below
+		_place.offset_bottom = below + 84.0
 	# toasts
 	if _toast_time > 0.0:
 		_toast_time -= delta

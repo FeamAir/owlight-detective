@@ -74,6 +74,7 @@ func _drum_input(ev: InputEvent, i: int) -> void:
 
 func _turn(i: int, step: int) -> void:
 	_digits[i] = (int(_digits[i]) + step + 10) % 10
+	Audio.play("lock_drum")
 	(_drums[i] as Control).queue_redraw()
 
 

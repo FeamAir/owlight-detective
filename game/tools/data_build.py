@@ -22,6 +22,8 @@ GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
 OUT_FILE = GAME_DIR / "content" / "game_data.json"
 LEVELS = ("easy", "normal", "hard")
+SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare")
+SPEC_FILE = GAME_DIR.parent / "docs" / "levels" / "slice-01-spec.md"
 
 
 class Report:
@@ -317,7 +319,7 @@ def check_references(d: dict, rep: Report) -> None:
             rep.err(f"{w}: unknown hotspot {n['hotspot']}")
         if n.get("kind") == "puzzle" and n.get("location") not in d["locations"]:
             rep.err(f"{w}: unknown location {n.get('location')}")
-        if n.get("screen") not in (None, "code_lock", "clock_lock", "search", "tracks", "compare"):
+        if n.get("screen") not in (None, *SCREENS):
             rep.err(f"{w}: unknown screen {n.get('screen')}")
         if n.get("on_solved_snap") and n["on_solved_snap"] not in d["snapshots"]:
             rep.err(f"{w}: unknown snapshot {n['on_solved_snap']}")
@@ -444,7 +446,7 @@ def _hm(s: str) -> int:
 
 
 def check_puzzle_values(d: dict, rep: Report) -> None:
-    """GATE-03, PIER-01, ALLEY-01, GATE-02: answers derivable from the values, texts and zones present."""
+    """GATE-03, PIER-01 (check_deduce), ALLEY-01, GATE-02: answers derivable from the values, texts and zones."""
     vals = d["values"]["test"] or {}
     feedback_rules = {nid: {r.get("when") for r in (n.get("feedback_rules") or [])} for nid, n in d["nodes"].items()}
     # --- GATE-03: departure + journey = target on every level; logic words; canon text on normal
@@ -471,28 +473,7 @@ def check_puzzle_values(d: dict, rep: Report) -> None:
                 filled = filled.replace("{%s}" % k, val)
             if filled != ln.get(f"text_{lang}"):
                 rep.err(f"LOGIC-GATE-03: template_{lang} with normal values differs from the canon text")
-    # --- PIER-01: every target has a zone; zones >= 48 dp; reaction rules known
-    per = vals.get("PZ-PIER-01") or {}
-    lay = (d.get("layouts") or {}).get("PZ-PIER-01") or {}
-    strip = float((lay.get("scene") or {}).get("strip_px", 170))
-    rules = feedback_rules.get("PZ-PIER-01", set())
-    for o in lay.get("objects", []):
-        for r in [o.get("rule")] + list((o.get("rule_if_selected") or {}).values()) + list((o.get("rule_if_found") or {}).values()):
-            if r and r not in rules:
-                rep.err(f"layouts PZ-PIER-01 {o['id']}: rule {r} not in progression feedback_rules")
-        if o.get("target"):
-            x, y, ww, hh = o["rect"]
-            if ww * 1600 < 95 or hh * (720 - strip) < 95:
-                rep.err(f"layouts PZ-PIER-01 {o['id']}: touch zone < 48 dp ({ww * 1600:.0f}×{hh * (720 - strip):.0f})")
-    for lvl in LEVELS:
-        v = _merged(per, lvl)
-        for t in v.get("targets", []):
-            if not any(o.get("target") == t and lvl in o.get("levels", LEVELS) for o in lay.get("objects", [])):
-                rep.err(f"values PZ-PIER-01.{lvl}: target {t} has no zone in layouts.yaml")
-        for t in v.get("described", []):
-            if t not in v.get("targets", []):
-                rep.err(f"values PZ-PIER-01.{lvl}: described {t} is not a target")
-            check_string(d, rep, f"pz.pier01.desc.{t}", f"PZ-PIER-01.{lvl}")
+    check_deduce(d, rep, vals, feedback_rules)
     # --- ALLEY-01: two fresh human chains in different directions; answer matches chain dirs
     per = vals.get("PZ-ALLEY-01") or {}
     for lvl in LEVELS:
@@ -536,6 +517,164 @@ def check_puzzle_values(d: dict, rep: Report) -> None:
                 for lang in ("ru", "en"):
                     if fs.get(lang) not in (doc.get(lang) or ""):
                         rep.err(f"{w}: frag.{fid}.{lang} is not a verbatim part of {doc_key}.{lvl}")
+
+
+def check_deduce(d: dict, rep: Report, vals: dict, feedback_rules: dict) -> None:
+    """Screen deduce (PIER-01, spec 13.1 / 13.4): look lines, details, answer lists, rules, conclusions, zones."""
+    for nid, n in d["nodes"].items():
+        if n.get("screen") != "deduce":
+            continue
+        per = vals.get(nid) or {}
+        lay = (d.get("layouts") or {}).get(nid) or {}
+        objs = lay.get("objects") or []
+        w = f"layouts {nid}"
+        if not objs:
+            rep.err(f"{w}: deduce screen needs objects")
+        strip = float((lay.get("scene") or {}).get("strip_px", 170))
+        for o in objs:
+            ow = f"{w} {o.get('id')}"
+            if not o.get("look"):
+                rep.err(f"{ow}: no look line (a tap must never be empty — spec 5.2)")
+            else:
+                check_line(d, rep, o["look"], ow)
+            for lvl in o.get("levels", []) or []:
+                if lvl not in LEVELS:
+                    rep.err(f"{ow}: unknown level {lvl}")
+            for k in ("target", "rule", "rule_if_selected", "rule_if_found"):
+                if k in o:
+                    rep.err(f"{ow}: '{k}' belongs to the removed search screen (spec 13.1)")
+            x, y, ww, hh = o["rect"]
+            if not o.get("background") and (ww * 1600 < 95 or hh * (720 - strip) < 95):
+                rep.warn(f"{ow}: drawn zone < 48 dp ({ww * 1600:.0f}×{hh * (720 - strip):.0f}); "
+                         "the engine widens the touch zone to 48 dp — check overlaps when the art arrives")
+        lg = _merged(per, "normal").get("deduce_logic") or {}
+        lw = f"values/test.yaml {nid}.deduce_logic"
+        if not lg:
+            rep.err(f"{lw}: missing")
+            continue
+        check_string(d, rep, lg.get("question"), lw)
+        claims = lg.get("claims") or []
+        ans = lg.get("answer") or {}
+        if len(claims) != 3:
+            rep.err(f"{lw}: claims must be three points")
+        for c in claims:
+            if not isinstance(ans.get(c), list) or not ans.get(c):
+                rep.err(f"{lw}: answer.{c} must be a non-empty list")
+            check_string(d, rep, f"pz.pier01.claim.{c}", lw)
+        for key in ("pz.pier01.claim.blank", "pz.pier01.slot_empty", "pz.pier01.conclusion", "pz.pier01.letters",
+                    "pz.pier01.task.shown", "pz.pier01.task.hidden", "UI-TUT-10"):
+            check_string(d, rep, key, lw)
+        seen_details: dict = {}
+        for c in claims:
+            for det in ans.get(c) or []:
+                if det in seen_details:
+                    rep.err(f"{lw}: detail {det} is in answer.{seen_details[det]} and answer.{c} (lists must not overlap)")
+                seen_details[det] = c
+        rules = feedback_rules.get(nid, set())
+        wr = lg.get("wrong_rules") or {}
+        for c, block in wr.items():
+            names = [block] if isinstance(block, str) else (
+                list((block.get("by_detail") or {}).values()) + list((block.get("by_role") or {}).values())
+                + ([block["other"]] if block.get("other") else []))
+            for r in names:
+                if r not in rules:
+                    rep.err(f"{lw}: wrong_rules.{c} rule {r} not in progression feedback_rules")
+        keys = lg.get("conclusion_keys") or {}
+        for k, sk in keys.items():
+            check_string(d, rep, sk, lw)
+        for lvl in LEVELS:
+            v = _merged(per, lvl)
+            cfg = v.get("deduce") or {}
+            lvw = f"values/test.yaml {nid}.{lvl}.deduce"
+            if not cfg:
+                rep.err(f"{lvw}: missing")
+                continue
+            concls = cfg.get("conclusions") or []
+            for c in concls:
+                if c not in keys:
+                    rep.err(f"{lvw}: conclusion {c} has no conclusion_keys entry")
+            if ans.get("conclusion") not in concls:
+                rep.err(f"{lvw}: answer.conclusion {ans.get('conclusion')} is not among the level's conclusions")
+            letters = (d["strings"].get("pz.pier01.letters") or {}).get("ru", "")
+            if len(concls) > len(letters):
+                rep.err(f"{lvw}: {len(concls)} conclusions but only {len(letters)} letters in pz.pier01.letters")
+            level_details = {o.get("detail") or o.get("id") for o in objs if lvl in (o.get("levels") or LEVELS)}
+            for c in claims:
+                have = [det for det in ans.get(c) or [] if det in level_details]
+                if not have:
+                    rep.err(f"{lvw}: no object of the level proves '{c}'")
+                if c == "from_below" and len(have) != 1:
+                    rep.err(f"{lvw}: answer.from_below must have exactly one detail on the level, got {have}")
+            for det in seen_details:
+                if not any((o.get("detail") or o.get("id")) == det for o in objs):
+                    rep.err(f"{lw}: answer detail {det} is not on any object in layouts")
+
+
+def check_solve_flow(d: dict, rep: Report) -> None:
+    """on_solved_flow (spec 13.2 / 13.4): one reaction per tag, goto, question; goals text_when; line_by_level."""
+    for nid, n in d["nodes"].items():
+        fl = n.get("on_solved_flow")
+        if fl is None:
+            continue
+        w = f"node {nid} on_solved_flow"
+        tags = [r.get("tag") for r in fl.get("reactions") or []]
+        for t in ("clean", "story", "after_errors"):
+            if tags.count(t) != 1:
+                rep.err(f"{w}: needs exactly one reaction tagged {t}, got {tags.count(t)}")
+        for r in fl.get("reactions") or []:
+            check_line(d, rep, r.get("line"), w)
+            ln = d["lines"].get(r.get("line")) or {}
+            if ln and ln.get("speaker_id") != "CLARA":
+                rep.err(f"{w}: reaction {r.get('line')} must be Clara's")
+        if fl.get("goto") is not None and fl["goto"] not in d["viewpoints"]:
+            rep.err(f"{w}: goto unknown viewpoint {fl['goto']}")
+        if fl.get("question") is not None and fl["question"] not in d["questions"]:
+            rep.err(f"{w}: unknown question {fl['question']}")
+    for gid, g in d["goals"].items():
+        w = f"goal {gid}"
+        if not isinstance(g.get("toast_priority", 1), int):
+            rep.err(f"{w}: toast_priority must be a number")
+        for tw in g.get("text_when") or []:
+            check_condition_flag(d, rep, tw.get("when"), f"{w} text_when")
+            check_string(d, rep, tw.get("text"), f"{w} text_when")
+            for lvl in tw.get("levels") or []:
+                if lvl not in LEVELS:
+                    rep.err(f"{w} text_when: unknown level {lvl}")
+    for hid, hs in d["hotspots"].items():
+        for blk in [hs.get("on_first") or {}, hs.get("action") or {}] + list((hs.get("action") or {}).get("states") or []):
+            for lvl, ln in (blk.get("line_by_level") or {}).items():
+                if lvl not in LEVELS:
+                    rep.err(f"hotspot {hid}: line_by_level unknown level {lvl}")
+                check_line(d, rep, ln, f"hotspot {hid} line_by_level")
+
+
+def check_lines_against_spec(d: dict, rep: Report) -> None:
+    """Approved lines = the canon of the spec (sections 4 and 7.3, as sync_lines_from_spec.py reads them).
+    Mismatches are warnings (the writer may be mid-way: run sync_lines_from_spec.py); counts go to meta for the
+    GDScript test test_line_count_matches_spec."""
+    approved = {lid for lid, ln in d["lines"].items() if ln.get("status") == "approved"}
+    drafts = {lid for lid, ln in d["lines"].items() if ln.get("status") == "draft"}
+    for lid, ln in d["lines"].items():
+        if ln.get("status") not in ("approved", "draft", "test", "needed"):
+            rep.err(f"line {lid}: unknown status {ln.get('status')}")
+    meta = {"approved": len(approved), "draft": len(drafts), "spec_canon": None}
+    if SPEC_FILE.exists():
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import sync_lines_from_spec as sync  # same parser as the tool that copies the texts
+        spec = SPEC_FILE.read_text(encoding="utf-8")
+        canon = set(sync.parse_rows(sync.section(spec, "## 4. Диалоги и реплики среза", "## 5. Головоломки среза")))
+        canon |= set(sync.parse_rows(sync.section(spec, "### 7.3. Подсказки", "## 8. Данные для программиста")))
+        canon.add("DLG-INTRO-001")
+        meta["spec_canon"] = len(canon)
+        not_in_spec = sorted(approved - canon)
+        not_approved = sorted(canon - approved)
+        if not_in_spec:
+            rep.warn(f"lines: approved in YAML but not in spec 4 / 7.3: {', '.join(not_in_spec)}")
+        if not_approved:
+            rep.warn(f"lines: in spec 4 / 7.3 but not approved in YAML (run sync_lines_from_spec.py): {', '.join(not_approved)}")
+        for lid in sorted(drafts & canon):
+            rep.warn(f"line {lid}: status draft, but the spec already has it in 4 / 7.3")
+    d["meta"]["lines"] = meta
 
 
 def collect_codes(values: dict) -> dict:
@@ -814,6 +953,8 @@ def main() -> int:
     d["map"] = check_pano_anchors(d, rep)
     check_gate01_values(d, rep)
     check_puzzle_values(d, rep)
+    check_solve_flow(d, rep)
+    check_lines_against_spec(d, rep)
     check_codes_unique(d, rep)
     graph = check_graph(d, rep)
     check_audio(d, rep)

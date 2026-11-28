@@ -113,9 +113,10 @@ func _case() -> void:
 		_text(Game.t(k), UiKit.WALNUT)
 	var goals := Game.state.active_goals()
 	if not goals.is_empty():
-		_text(Game.t("nb.goal") + ": " + Game.t(Game.data.goal(goals[0])["text"]), UiKit.INK, UiKit.FONT_SUB)
+		# the current text of a goal (text_when: «what and where» on easy / normal — spec 2.3, 13.2 п. 6)
+		_text(Game.t("nb.goal") + ": " + Game.t(SolveFlow.goal_text_key(Game.state, goals[0])), UiKit.INK, UiKit.FONT_SUB)
 		for g in goals.slice(1):
-			_text("   " + Game.t("nb.side_goals") + ": " + Game.t(Game.data.goal(g)["text"]), UiKit.INK.lightened(0.2), UiKit.FONT_UI - 4)
+			_text("   " + Game.t("nb.side_goals") + ": " + Game.t(SolveFlow.goal_text_key(Game.state, g)), UiKit.INK.lightened(0.2), UiKit.FONT_UI - 4)
 	_text(Game.t("nb.people"), UiKit.WALNUT, UiKit.FONT_SUB)
 	for pid in Game.data.ids("people"):
 		var p := Game.data.people_entry(pid)

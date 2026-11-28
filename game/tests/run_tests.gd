@@ -11,6 +11,7 @@ const TEST_FILES := [
 	"res://tests/test_puzzles.gd",
 	"res://tests/test_world.gd",
 	"res://tests/test_audio.gd",
+	"res://tests/test_solve_flow.gd",
 ]
 
 

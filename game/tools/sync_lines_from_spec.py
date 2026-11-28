@@ -22,7 +22,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "docs" / "levels" / "slice-01-spec.md"
 LINES = ROOT / "game" / "data" / "lines" / "lines_ru_en.yaml"
-ID_RE = re.compile(r"^`?\**((?:DLG|FB|LOGIC|HINT)-[A-Z0-9-]+)\**`?$")
+ID_RE = re.compile(r"^`?\**((?:DLG|FB|LOGIC|HINT|REACT)-[A-Z0-9-]+)\**`?$")
 RU_RE = re.compile(r"^«(.*)»(?:\s*\(.*\))?$", re.S)
 EN_RE = re.compile(r'^"(.*)"(?:\s*\(.*\))?$', re.S)
 FIELD_ORDER = ("line_id", "speaker_id", "emotion", "style", "status", "params",

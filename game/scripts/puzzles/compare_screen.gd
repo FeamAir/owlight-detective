@@ -27,6 +27,7 @@ var _t0 := 0.0
 var _t1 := 0.0
 var _tabs := {}
 var _press_x := -1.0
+var _tape_ready := false
 
 
 func _build() -> void:
@@ -48,6 +49,7 @@ func _build() -> void:
 	_tape_scroll.offset_left = 24; _tape_scroll.offset_right = -24; _tape_scroll.offset_top = 44; _tape_scroll.offset_bottom = 44 + TAPE_H + 16
 	_tape_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(_tape_scroll)
+	_tape_scroll.get_h_scroll_bar().value_changed.connect(_on_tape_scrolled)
 	_tape = Control.new()
 	_tape.custom_minimum_size = Vector2((_t1 - _t0) * PX_PER_H + TAPE_PAD * 2.0, TAPE_H)
 	_tape.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -116,6 +118,13 @@ func _ready() -> void:
 
 func _scroll_to_end() -> void:
 	_tape_scroll.scroll_horizontal = int(_tape.custom_minimum_size.x)
+	get_tree().create_timer(0.3).timeout.connect(func() -> void: _tape_ready = true)
+
+
+## The paper tape rustles while the player scrolls it (not on the initial scroll to the end).
+func _on_tape_scrolled(_v2: float) -> void:
+	if _tape_ready and not _done:
+		Audio.play("tape_scroll")
 
 
 func _save_progress() -> void:
@@ -155,6 +164,7 @@ func _show_doc(d: String) -> void:
 		b.add_theme_stylebox_override("hover", _compact(UiKit.LAKE_DUSK.lerp(UiKit.BRASS, 0.25), UiKit.LAMP, 2))
 		b.custom_minimum_size.y = 72
 		b.pressed.connect(toggle.bind(str(f["id"])))
+		b.set_meta("sfx", "")            # toggle sounds itself (pen_mark)
 		_rows.add_child(b)
 		_frag_buttons[f["id"]] = b
 	_refresh()
@@ -170,6 +180,7 @@ func toggle(id: String) -> void:
 		selected.erase(id)
 	elif selected.size() < 2:
 		selected.append(id)
+	Audio.play("pen_mark")
 	hide_card()
 	_refresh()
 

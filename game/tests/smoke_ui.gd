@@ -10,6 +10,31 @@ var _shot_n := 0
 var _next_n := 0
 var _fail: Array = []
 var _g: Node
+var _tones: Array = []          # reaction tones in the main run, in order
+
+
+## Waits (≤ 3 s) for the goal plate to show `expected` (after a solve card / a move) and returns its text.
+func _plate(ex: Node, expected: String) -> String:
+	for i in 60:
+		if ex.goal_plate_text() == expected:
+			break
+		await create_timer(0.05).timeout
+	return ex.goal_plate_text()
+
+
+func _pier_zone(id: String) -> Vector2:
+	for o in _g.data.layout("PZ-PIER-01")["objects"]:
+		if o["id"] == id:
+			return Vector2(o["rect"][0] + o["rect"][2] * 0.5, o["rect"][1] + o["rect"][3] * 0.5)
+	return Vector2.ZERO
+
+
+## Looks at a thing on the PIER-01 scene and puts it into point i (through the screen's own taps).
+func _put(scr: Node, id: String, i: int) -> void:
+	var o: Dictionary = scr.tap_at(_pier_zone(id))
+	_expect(o.get("id", "") == id and scr.look_obj == id, "PIER-01: tap looks at %s (got %s)" % [id, o.get("id", "")])
+	scr.tap_claim(i)
+	_expect(scr.slots[i] == id and scr.look_obj == "", "PIER-01: %s put into point %d" % [id, i + 1])
 
 
 func _initialize() -> void:
@@ -58,6 +83,13 @@ func _find(node: Node, cls: String) -> Node:
 func _next(scr: Node) -> void:
 	_expect(scr._done and scr._action != null and scr._action.visible, "%s: Next button after solving" % scr.pz)
 	_expect(scr.card_visible() and scr.card_layout()["fits"], "%s: solved card fits on screen %s" % [scr.pz, str(scr.card_layout())])
+	var tx: Dictionary = scr.solved_texts()
+	_expect(tx["reaction"] != "" and not tx["reaction"].contains("{") and tx["reaction"] == _g.data.line_text(scr.reaction["line"], _g.lang(), PuzzleRules.logic_params(scr.pz, _g.state.difficulty, _g.lang(), _g.data)),
+		"%s: solve card shows Clara's reaction %s" % [scr.pz, str(scr.reaction)])
+	_expect(tx["why"] == _g.t("pz.card.why") and tx["logic"] == PuzzleRules.logic_text(scr.pz, _g.state.difficulty, _g.lang(), _g.data), "%s: «Почему» + logic line" % scr.pz)
+	_expect(tx["opened"].begins_with(_g.t("pz.card.opened", {"list": ""})), "%s: «Открылось»: %s" % [scr.pz, tx["opened"]])
+	_expect(_g.state.last_reaction_tag == str(scr.reaction["tag"]), "%s: last_reaction_tag saved" % scr.pz)
+	_tones.append(str(scr.reaction["tag"]))
 	# «Открыто»: a real tap on an empty spot (not the button) continues, like «Дальше ›» (owner 28.11)
 	await create_timer(0.32).timeout
 	_next_n += 1
@@ -324,6 +356,13 @@ func _run() -> void:
 
 	var ex = main._screen
 	await _frames(10)
+	# the tutorial prompts are not driven here; the first goal plate comes right after the last of them
+	_expect(ex.goal_plate_text() == "", "no goal plate during the tutorial")
+	st.tutorial["done"] = true
+	var plate0: String = await _plate(ex, g.t("UI-GOAL-NEW", {"goal": g.t("goal.g01")}) + "\n" + g.t("UI-GOAL-ALSO", {"goal": g.t("goal.s01")}))
+	_expect(plate0 == g.t("UI-GOAL-NEW", {"goal": g.t("goal.g01")}) + "\n" + g.t("UI-GOAL-ALSO", {"goal": g.t("goal.s01")}), "first plate after the tutorial: " + plate0)
+	await _shot("explore_gate1_goal_plate")
+	ex.hide_goal_plate()
 	await _shot("explore_gate1")
 	g.settings["debug_overlay"] = true
 	ex._set_targets(st.vp)
@@ -368,14 +407,18 @@ func _run() -> void:
 		await _shot("lock_solved")
 		var body: Label = lock._card_body
 		_expect(body.text.ends_with("пяти и шести."), "lock: logic line complete: " + body.text)
+		_expect(lock.solved_texts()["opened"] == g.t("pz.card.opened", {"list": g.t("opened.gatehouse")}), "lock: «Открылось: сторожка»")
+		_expect(lock.reaction["tag"] == "clean", "first reaction of the slice: clean")
 		await _next(lock)
 	_expect(st.is_solved("PZ-GATE-01") and st.gate_open("GT-P03"), "GATE-01 solved by the screen")
 
-	# walk into the gatehouse via the mark (exit index 1)
-	ex._on_tapped({"type": "exit", "index": 1, "id": "", "yaw": 30, "pitch": -18})
-	await create_timer(1.0).timeout
-	_expect(st.vp == "VP-GATE-2", "moved into the gatehouse")
-	await _shot("explore_gate2")
+	# the door opened — Clara walks straight in (spec 5.7.1), then the goal plate «New goal: the key»
+	var want: String = g.t("UI-GOAL-NEW", {"goal": g.t("goal.g02")})
+	var plate: String = await _plate(ex, want)
+	_expect(st.vp == "VP-GATE-2", "GATE-01: straight into the gatehouse (goto)")
+	_expect(st.has("line.DLG-GATE-004") or ex._sub_queue.has("DLG-GATE-004"), "gatehouse first-entry line")
+	_expect(plate == want, "plate after GATE-01: " + plate)
+	await _shot("explore_gate2_goal_plate")
 	ex._on_tapped({"type": "hotspot", "id": "HS-GATE-RECORDER"})
 	await _frames(5)
 	await _shot("closeup_gate_tape")
@@ -475,32 +518,60 @@ func _run() -> void:
 	g.settings["debug_overlay"] = false
 	ex._set_targets(st.vp)
 
-	# PIER-01 (T08): search on the pier — a look-alike, then every target
+	# PIER-01 (T08 deduce): «Has the coat been lying here all night?» — look, put things into points, conclusion, Done
 	await _move(ex, "VP-PIER-1")
 	ex._on_tapped({"type": "hotspot", "id": "HS-PIER-SCENE"})
 	await _frames(5)
-	var search: Node = _find(ex, "SearchScreen")
-	_expect(search != null, "search screen opened")
-	if search:
+	var ded: Node = _find(ex, "DeduceScreen")
+	_expect(ded != null, "deduce screen opened")
+	if ded:
+		_expect(ded.card_visible() and ded._card_body.text == g.t("UI-TUT-10"), "PIER-01: tutorial UI-TUT-10 on the first opening")
 		await _shot("pier01_open")
-		var lay: Dictionary = _g.data.layout("PZ-PIER-01")
-		var zone_c := func(id: String) -> Vector2:
-			for o in lay["objects"]:
-				if o["id"] == id:
-					return Vector2(o["rect"][0] + o["rect"][2] * 0.5, o["rect"][1] + o["rect"][3] * 0.5)
-			return Vector2.ZERO
-		search.tap_at(zone_c.call("lifebuoy"))
+		var o: Dictionary = ded.tap_at(_pier_zone("lifebuoy"))
+		_expect(o.get("id", "") == "lifebuoy" and st.has("line.DLG-PIER-019") and ded.look_obj == "lifebuoy", "PIER-01: a look at the lifebuoy")
+		_expect(not ded.card_visible() and ded._action.disabled and st.stats_for("PZ-PIER-01")["attempts"] == 0, "a look counts nothing")
+		await _shot("pier01_look")
+		ded.tap_claim(0)
+		_put(ded, "coat", 1)
+		await _shot("pier01_two_points")
+		# leave and come back: points are kept
+		ded.on_back()
 		await _frames(3)
-		_expect(st.has("line.FB-PIER01-N1"), "PIER-01 normal: look-alike → «Не то»")
-		for id in ["coat", "hat", "coat_hem", "puddle", "leaf_2"]:
-			_expect(search.tap_at(zone_c.call(id))["kind"] == "found", "PIER-01 found " + id)
+		ex._on_tapped({"type": "hotspot", "id": "HS-PIER-SCENE"})
+		await _frames(5)
+		ded = _find(ex, "DeduceScreen")
+		_expect(ded != null and ded.slots == ["lifebuoy", "coat", ""], "PIER-01: points kept after leaving: %s" % str(ded.slots if ded else []))
+		ded.tap_claim(1)                       # a filled point without an open look shows its thing again
+		_expect(ded.look_obj == "coat", "tap on a filled point shows its thing")
+		ded.close_look()
+		_put(ded, "coat_hem", 2)
+		_expect(ded._action.disabled, "Done waits for the conclusion")
+		ded.open_picker()
 		await _frames(3)
-		await _shot("pier01_progress")
-		search.tap_at(zone_c.call("bucket"))
-		await _frames(30)
-		await _shot("pier01_solved")
-		await _next(search)
-	_expect(st.is_solved("PZ-PIER-01") and st.documents.has("DOC-PIER-NOTES") and st.clues.has("CL-COAT-DRY"), "PIER-01 solved: notes + clues")
+		_expect(ded._picker != null, "conclusion list")
+		await _shot("pier01_conclusions")
+		ded.pick_conclusion("D")
+		_expect(not ded._action.disabled, "Done ready: three points + a conclusion")
+		var r: Dictionary = ded.check()
+		await _frames(3)
+		_expect(not r["ok"] and ded._card_title.text == g.t("UI-FB-COUNT", {"n": 3, "m": 4}), "PIER-01 normal: «Верно 3 из 4»: " + ded._card_title.text)
+		_expect(ded.slots == ["lifebuoy", "coat", "coat_hem"] and ded.conclusion == "D", "keep_right: nothing reset after a mistake")
+		await _shot("pier01_wrong")
+		_put(ded, "puddle", 0)
+		r = ded.check()
+		_expect(r.get("ok", false), "PIER-01: puddle + dry top + damp hem + D")
+		await create_timer(ded.SOLVE_ANIM * 0.5).timeout
+		await _shot("pier01_ink_thread")
+		await create_timer(ded.SOLVE_ANIM * 0.6 + 0.2).timeout
+		await _frames(10)
+		_expect(ded._done, "PIER-01 solved after the ink thread")
+		await _shot("pier01_solve_card")
+		await _next(ded)
+	_expect(st.is_solved("PZ-PIER-01") and st.documents.has("DOC-PIER-NOTES") and st.clues.has("CL-COAT-DRY") and st.clues.has("CL-HAT"), "PIER-01 solved: notes + K2 + K3")
+	want = g.t("UI-GOAL-NEW", {"goal": g.t("goal.s03.where")}) + "\n" + g.t("UI-GOAL-ALSO", {"goal": g.t("goal.s02.where")})
+	plate = await _plate(ex, want)
+	_expect(plate == want, "plate after PIER-01: " + plate)
+	await _shot("pier01_goal_plate")
 
 	# ALLEY-01 (T16): tracks — wrong directions, then right
 	await _move(ex, "VP-ALLEY-1")
@@ -527,6 +598,10 @@ func _run() -> void:
 		await _shot("alley01_solved")
 		await _next(tracks)
 	_expect(st.is_solved("PZ-ALLEY-01") and st.clues.has("CL-PRINTS"), "ALLEY-01 solved")
+	_expect(st.questions.has("Q-PRINTS"), "ALLEY-01: question Q-PRINTS (normal)")
+	want = g.t("UI-GOAL-DONE", {"goal": g.t("goal.s03")}) + "\n" + g.t("UI-GOAL-NEXT", {"goal": g.t("goal.s02.where")})
+	plate = await _plate(ex, want)
+	_expect(plate == want, "plate after ALLEY-01: " + plate)
 
 	# GATE-02 (T15): compare documents from the weather recorder close-up
 	await _move(ex, "VP-GATE-2")
@@ -561,6 +636,12 @@ func _run() -> void:
 		await _shot("gate02_solved")
 		await _next(cmp)
 	_expect(st.is_solved("PZ-GATE-02") and st.clues.has("CL-RAIN"), "GATE-02 solved")
+	want = g.t("UI-GOAL-DONE", {"goal": g.t("goal.s02")}) + "\n" + g.t("UI-GOAL-NEXT", {"goal": g.t("goal.g03.where")})
+	plate = await _plate(ex, want)
+	_expect(plate == want, "plate after GATE-02: " + plate)
+	for i in range(1, _tones.size()):
+		_expect(_tones[i] != _tones[i - 1], "reaction tones never repeat in a row: %s" % str(_tones))
+	_expect(_tones.size() == 5, "five solve cards in the run: %s" % str(_tones))
 
 	# notebook «Solved»: titles, no PZ IDs
 	ex._open(load("res://scripts/ui/notebook_panel.gd").new())
@@ -618,10 +699,15 @@ func _run() -> void:
 					scr.set_time(ClockLockLogic.to_min("07:40" if lvl == "easy" else "10:35"))
 					scr._check()
 				"PZ-PIER-01":
-					var lay2: Dictionary = _g.data.layout(pz)
-					for o in lay2["objects"]:
-						if o["id"] == "feather":
-							scr.tap_at(Vector2(o["rect"][0] + o["rect"][2] * 0.5, o["rect"][1] + o["rect"][3] * 0.5))
+					_expect(_is(scr, "DeduceScreen"), "PIER-01 %s: deduce screen" % lvl)
+					if lvl == "easy":
+						_put(scr, "lamp_post", 0)            # the misted lamp — fog, not rain (E7)
+					else:
+						_put(scr, "bucket", 0)               # hard: two of the same role
+					_put(scr, "puddle" if lvl == "hard" else "hat", 1)
+					_put(scr, "coat_hem", 2)
+					scr.pick_conclusion("D")
+					scr.check()
 				"PZ-ALLEY-01":
 					for pt in scr._lay["pits"].slice(0, 1):
 						scr.tap_design(pt["pos"])
@@ -637,12 +723,24 @@ func _run() -> void:
 					scr._pick_conclusion("D")
 					scr._check()
 			await _frames(4)
-			var expect_line := {"easy": {"PZ-GATE-03": "FB-GATE03-E1", "PZ-PIER-01": "FB-PIER01-E5", "PZ-ALLEY-01": "FB-ALLEY01-E1", "PZ-GATE-02": "FB-GATE02-E2"}}
+			var expect_line := {"easy": {"PZ-GATE-03": "FB-GATE03-E1", "PZ-PIER-01": "FB-PIER01-E7", "PZ-ALLEY-01": "FB-ALLEY01-E1", "PZ-GATE-02": "FB-GATE02-E2"}}
 			if lvl == "easy":
 				_expect(g.state.has("line." + expect_line["easy"][pz]), "%s easy reaction %s" % [pz, expect_line["easy"][pz]])
 			else:
-				_expect(pz == "PZ-PIER-01" or scr._card_title.text == g.t("UI-FB-WRONG"), "%s hard: only «Неверно»" % pz)
+				_expect(scr._card_title.text == g.t("UI-FB-WRONG") and scr._card_body.text == "", "%s hard: only «Неверно»" % pz)
 			await _shot("%s_%s_wrong" % [pz.to_lower().replace("pz-", ""), lvl])
+			if pz == "PZ-PIER-01" and lvl == "hard":
+				# a second mistake, then right: ≥ 2 errors → the wry reaction (after_errors)
+				scr.check()
+				scr.tap_at(_pier_zone("sou_wester"))       # the wet double of the hat: rain, not dry
+				scr.tap_claim(1)
+				scr.check()
+				_put(scr, "hat", 1)
+				_expect(scr.check().get("ok", false), "PIER-01 hard: bucket + hat + hem + D in any order")
+				await create_timer(scr.SOLVE_ANIM + 0.3).timeout
+				await _frames(10)
+				_expect(scr._done and scr.reaction.get("tag", "") == "after_errors", "≥ 2 errors → after_errors: %s" % str(scr.reaction))
+				await _shot("pier01_hard_solve_card")
 			scr.close()
 			await _frames(2)
 	await _tour()
