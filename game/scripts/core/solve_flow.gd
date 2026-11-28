@@ -1,0 +1,192 @@
+class_name SolveFlow
+extends RefCounted
+## After a puzzle is solved (owner decision №20, spec 5.7 and 13.2): Clara's reaction (3 tones, never the same
+## tone twice in a row), what was opened, and the goal plate «New goal / Done + Next / Also».
+## Data: progression.yaml → <node>.on_solved_flow; world/notebook.yaml → goals (toast_priority, text_when).
+## Pure logic — covered by tests/test_solve_flow.gd.
+
+const TAG_CLEAN := "clean"
+const TAG_STORY := "story"
+const TAG_ERRORS := "after_errors"
+const ERRORS_FOR_IRONY := 2
+
+
+static func flow(node: Dictionary) -> Dictionary:
+	return node.get("on_solved_flow", {})
+
+
+## Tag of the reaction (13.2 п. 2): ≥ 2 errors in this puzzle → after_errors (unless the previous one was
+## after_errors too → story); else clean / story, not the previous tag (the first reaction is clean).
+static func pick_tag(errors: int, last_tag: String) -> String:
+	if errors >= ERRORS_FOR_IRONY:
+		return TAG_STORY if last_tag == TAG_ERRORS else TAG_ERRORS
+	return TAG_STORY if last_tag == TAG_CLEAN else TAG_CLEAN
+
+
+## {line, tag} of the reaction for the puzzle; {} when the node has no reactions.
+static func pick_reaction(node: Dictionary, errors: int, last_tag: String) -> Dictionary:
+	var reactions: Array = flow(node).get("reactions", [])
+	if reactions.is_empty():
+		return {}
+	var tag := pick_tag(errors, last_tag)
+	for r in reactions:
+		if str(r.get("tag", "")) == tag:
+			return {"line": str(r.get("line", "")), "tag": tag}
+	return {"line": str(reactions[0].get("line", "")), "tag": str(reactions[0].get("tag", ""))}
+
+
+## Text of a reaction line: parameters are filled by the same code as the logic line (13.2 п. 2).
+static func reaction_text(line_id: String, pz: String, level: String, lang: String, data: GameData) -> String:
+	if line_id == "":
+		return ""
+	var params := {}
+	if data.line(line_id).has("params"):
+		params = PuzzleRules.logic_params(pz, level, lang, data)
+	return data.line_text(line_id, lang, params)
+
+
+## What the puzzle opens, as IDs in the order of the «Opened» line: unlocks, documents from used items
+## (the ticket → «Documents»), the flow question if the level shows it (give_question semantics).
+static func opened_ids(pz: String, st: GameState) -> Array:
+	var node := st.data.node(pz)
+	var out: Array = []
+	for u in node.get("unlocks", []):
+		out.append(str(u))
+	for iid in st.data.ids("items"):
+		var it := st.data.item(iid)
+		if pz in it.get("consumed_by", []):
+			var to_doc: Variant = it.get("after_consumed", {}).get("to_doc")
+			if to_doc != null and not out.has(to_doc):
+				out.append(str(to_doc))
+	var q: Variant = flow(node).get("question")
+	if q != null and st.question_visible(str(q)):
+		out.append(str(q))
+	return out
+
+
+## Player-facing name of an opened entity (clues — card text, documents — title, items — name, gates — opened.*).
+static func opened_name(id: String, data: GameData, lang: String) -> String:
+	if id.begins_with("CL-"):
+		var c := data.clue(id)
+		return data.ui(str(c.get("text", id)), lang, c.get("params", {}))
+	if id.begins_with("DOC-"):
+		return data.ui(str(data.document(id).get("title", id)), lang)
+	if id.begins_with("IT-"):
+		return data.ui(str(data.item(id).get("name_key", id)), lang)
+	if id.begins_with("Q-"):
+		return data.ui(str(data.question(id).get("text", id)), lang)
+	if id.begins_with("SNAP-"):
+		return data.ui(str(data.snapshot(id).get("title", id)), lang)
+	if id == "GT-P03":
+		return data.ui("opened.gatehouse", lang)
+	return data.ui("opened." + id.to_lower(), lang)
+
+
+static func opened_text(pz: String, st: GameState, lang: String) -> String:
+	var names: Array = []
+	for id in opened_ids(pz, st):
+		names.append(opened_name(id, st.data, lang))
+	if names.is_empty():
+		return ""
+	return st.data.ui("pz.card.opened", lang, {"list": "; ".join(names)})
+
+
+# ------------------------------------------------------------ goals
+
+## Current text key of a goal: the first text_when whose condition holds on this level, else `text`.
+static func goal_text_key(st: GameState, gid: String) -> String:
+	var g := st.data.goal(gid)
+	for tw in g.get("text_when", []):
+		if tw.has("levels") and not (st.difficulty in tw["levels"]):
+			continue
+		if st.cond_ok(tw.get("when")):
+			return str(tw.get("text", g.get("text", gid)))
+	return str(g.get("text", gid))
+
+
+## The goal that ends the slice (main, closes on an ev.* flag — G-03 «Open the study»): shown last.
+static func is_final(st: GameState, gid: String) -> bool:
+	var g := st.data.goal(gid)
+	return bool(g.get("main", false)) and str(g.get("closes_on", "")).begins_with("ev.")
+
+
+## Goals ordered for the plate: toast_priority (smaller first), main first on a tie, stable otherwise.
+static func by_priority(st: GameState, ids: Array) -> Array:
+	var order: Array = st.data.ids("goals")
+	var out := ids.duplicate()
+	out.sort_custom(func(a: String, b: String) -> bool:
+		var ga := st.data.goal(a)
+		var gb := st.data.goal(b)
+		var pa := int(ga.get("toast_priority", 99))
+		var pb := int(gb.get("toast_priority", 99))
+		if pa != pb:
+			return pa < pb
+		var ma := bool(ga.get("main", false))
+		var mb := bool(gb.get("main", false))
+		if ma != mb:
+			return ma
+		return order.find(a) < order.find(b))
+	return out
+
+
+## «Next» (spec 5.7 п. 4): the main goal unless it is the final one; else open side goals by toast_priority;
+## the final goal last. "" when nothing is open.
+static func next_goal(st: GameState, active: Array) -> String:
+	var mains: Array = []
+	var sides: Array = []
+	var finals: Array = []
+	for g in active:
+		if is_final(st, g):
+			finals.append(g)
+		elif st.data.goal(g).get("main", false):
+			mains.append(g)
+		else:
+			sides.append(g)
+	for lst in [mains, by_priority(st, sides), finals]:
+		if not lst.is_empty():
+			return str(lst[0])
+	return ""
+
+
+## Plate after the set of active goals changed (13.2 п. 4): [{key, goal}] — one or two rows (UI-GOAL-*), [] = none.
+static func goal_toast(st: GameState, before: Array, after: Array) -> Array:
+	var appeared: Array = []
+	var gone: Array = []
+	for g in after:
+		if not (g in before):
+			appeared.append(g)
+	for g in before:
+		if not (g in after):
+			gone.append(g)
+	var rows: Array = []
+	if not appeared.is_empty():
+		var sorted := by_priority(st, appeared)
+		rows.append({"key": "UI-GOAL-NEW", "goal": sorted[0]})
+		if sorted.size() > 1:
+			rows.append({"key": "UI-GOAL-ALSO", "goal": sorted[1]})
+		elif is_final(st, sorted[0]):
+			# the door is open now, but something outside is not done yet: show both (5.7.5)
+			var sides: Array = []
+			for g in after:
+				if g != sorted[0] and not st.data.goal(g).get("main", false):
+					sides.append(g)
+			if not sides.is_empty():
+				rows.append({"key": "UI-GOAL-ALSO", "goal": by_priority(st, sides)[0]})
+	elif not gone.is_empty():
+		rows.append({"key": "UI-GOAL-DONE", "goal": by_priority(st, gone)[0]})
+		var nxt := next_goal(st, after)
+		if nxt != "":
+			rows.append({"key": "UI-GOAL-NEXT", "goal": nxt})
+	return rows
+
+
+## Text rows of the plate in the language.
+static func toast_lines(st: GameState, rows: Array, lang: String) -> Array:
+	var out: Array = []
+	for r in rows:
+		var gid := str(r["goal"])
+		# a finished goal is named by its base text (5.7.3: «Выполнено: Кто-то принёс пальто к озеру»)
+		var key := str(st.data.goal(gid).get("text", gid)) if r["key"] == "UI-GOAL-DONE" else goal_text_key(st, gid)
+		var goal_text := st.data.ui(key, lang)
+		out.append(st.data.ui(str(r["key"]), lang, {"goal": goal_text}))
+	return out

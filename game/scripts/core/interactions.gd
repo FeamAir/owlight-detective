@@ -21,9 +21,11 @@ static func _give(st: GameState, res: Dictionary, id: String) -> void:
 		res["given"].append(id)
 
 
-## Effects block (on_first / state): line, lines, set, give, question, autosnap, autocode, tutorial_if.
+## Effects block (on_first / state): line (line_by_level), lines, set, give, question, autosnap, autocode, tutorial_if.
 static func apply_effects(st: GameState, eff: Dictionary, res: Dictionary) -> void:
-	_add_line(res, eff.get("line"))
+	# v1.3 line_by_level: the level's own line instead of `line` (spec 5.1 п. 5); a level not listed → line
+	var by_level: Dictionary = eff.get("line_by_level", {})
+	_add_line(res, by_level.get(st.difficulty, eff.get("line")))
 	for ln in eff.get("lines", []):
 		_add_line(res, ln)
 	var once: Variant = eff.get("line_once")
