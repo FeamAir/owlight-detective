@@ -16,20 +16,13 @@ PZ-GATE-01:
   #     крупным знаком в той же зоне (size_deg не меняется, якоря панорамы те же); standard — как сейчас.
   #   tick_major_every: 3 — на шкале без цифр (С) каждая 3-я риска длиннее (линейка), цифр по-прежнему нет.
 PZ-PIER-01:
-  # engine: LEGACY v1.2 — targets / list_kind / counter / described / clutter_extra читает старый экран search
-  #   (поиск по силуэтам). Нужны, пока не сделан экран deduce (spec 13.1); после перехода — удалить вместе с тестами
-  #   test_pier01_* и правилами lifebuoy…feather.
-  # engine: v1.3 — deduce: настройки уровня для экрана deduce (spec 5.2): claims_shown — подписаны ли доводы
-  #   (на С — «Довод 1…3»); conclusions — какие выводы показать (буквы А, Б, В… движок ставит по порядку);
+  # engine: deduce — настройки уровня для экрана «доводы из сцены» (spec 5.2, 13.1): claims_shown — подписаны ли
+  #   доводы (на С — «Довод 1…3»); conclusions — какие выводы показать (буквы А, Б, В… движок ставит по порядку);
   #   keep_right — после ошибки верные части остаются.
-  easy:   { targets: [coat, hat, coat_damp_hem, puddle], list_kind: silhouettes, counter: true,
-            deduce: { claims_shown: true, conclusions: [A, B, D], keep_right: true } }
-  normal: { targets: [coat, hat, coat_damp_hem, puddle, wet_leaves, full_bucket], list_kind: silhouettes,
-            deduce: { claims_shown: true, conclusions: [A, B, C, D], keep_right: true } }
-  hard:   { targets: [coat, hat, coat_damp_hem, puddle, wet_leaves, full_bucket],
-            described: [coat_damp_hem, full_bucket], clutter_extra: [oilskin_coat, sou_wester],
-            deduce: { claims_shown: false, conclusions: [A, B, C, D], keep_right: true } }
-  # engine: v1.3 — логика экрана deduce, одинакова на всех уровнях (spec 5.2 «Решение», «Обратная связь»).
+  easy:   { deduce: { claims_shown: true,  conclusions: [A, B, D],    keep_right: true } }
+  normal: { deduce: { claims_shown: true,  conclusions: [A, B, C, D], keep_right: true } }
+  hard:   { deduce: { claims_shown: false, conclusions: [A, B, C, D], keep_right: true } }
+  # engine: логика экрана deduce, одинакова на всех уровнях (spec 5.2 «Решение», «Обратная связь»).
   #   Детали (detail) и реплики-наблюдения (look) — у предметов в puzzles/layouts.yaml.
   #   answer: для каждого довода — какие детали его доказывают (засчитывается любая из списка, если она есть на уровне);
   #     на С доводы без подписей: три выбранные детали должны покрыть rain, dry, from_below по одной.

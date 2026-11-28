@@ -525,8 +525,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Цифры те, что в чашах. А порядок? Барабаны стоят в ряд, как что-то у ворот.
-    text_en: The numbers are the ones in the bowls. But the order? The drums stand in a row, like something at the gate.
+    text_ru: Цифры те, что в чашах. А порядок? Над каждым барабаном — свой знак.
+    text_en: The numbers are the ones in the bowls. But the order? Each drum has its own sign above it.
     audio_ru: null
     audio_en: null
   - line_id: FB-GATE01-E2
@@ -1090,474 +1090,426 @@ lines:
     audio_ru: null
     audio_en: null
   # ======================================================================================================
-  # v1.3 (28.11.2026) — ЧЕРНОВИКИ левел-дизайна, status: draft. Канон черновиков — slice-01-spec.md раздел 12
-  # (вне разделов 4 и 7.3, поэтому sync_lines_from_spec.py их не трогает и не ставит approved).
-  # После утверждения сценарист переносит строки в раздел 4 / 7.3 спецификации.
+  # v1.3 (28.11.2026) — 47 записей, УТВЕРЖДЕНЫ сценаристом 28.11 (status: approved). Канон текстов —
+  # slice-01-spec.md: 4.3 (DLG-GATE-002-E/N, DLG-PIER-010…027), 4.4 (FB-PIER01-E6…E15), 4.8 (REACT-*),
+  # 7.3 (HINT-NAV-PIER01-P3/R2). sync_lines_from_spec.py подхватывает всё, кроме REACT-* (префикса нет в ID_RE,
+  # spec 13.4) — их тексты перенесены сюда вручную, тем же форматом.
   # engine: tone — тон реакции после решения (satisfied / surprised / worried / wry), для выбора варианта и
   #   будущей озвучки; emotion — только из эмоций портрета Клары (calm, thoughtful, surprised), см. spec 13.2.
-  # engine: params у REACT-GATE02-2 / REACT-GATE03-1 — те же параметры, что у LOGIC-GATE-02 / LOGIC-GATE-03.
+  # engine: params только у REACT-GATE02-2 — тот же параметр, что у LOGIC-GATE-02 (у REACT-GATE03-1 снят).
   # ======================================================================================================
   # --- GATE-01: первый осмотр замка по уровням (spec 5.1, п. 5) ---
   - line_id: DLG-GATE-002-E
     speaker_id: CLARA
     emotion: thoughtful
     style: thought
-    status: draft
-    text_ru: "Барабаны с цифрами. Над каждым — столбик со знаком, как у ворот, а на нём чаша."
-    text_en: "Number drums. Above each one, a little pillar with a sign like those at the gate, and a bowl on top."
+    status: approved
+    text_ru: "Барабаны с цифрами. Над каждым — столбик со своим знаком, как на воротах, и чаша сверху."
+    text_en: "Number drums. Above each, a little pillar with its own sign, like the gateposts, and a bowl on top."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.1)"
   - line_id: DLG-GATE-002-N
     speaker_id: CLARA
     emotion: thoughtful
     style: thought
-    status: draft
-    text_ru: "Барабаны с цифрами. Над ними гравюра: четыре столбика, как у ворот, на каждом — чаша. Медальоны на столбиках пустые."
-    text_en: "Number drums. Above them, an engraving: four little pillars, just like the gate's, each with a bowl on top. The medallions on them are blank."
+    status: approved
+    text_ru: "Барабаны с цифрами. Над ними гравюра: четыре столбика, точь-в-точь ворота, на каждом чаша. А медальоны пустые."
+    text_en: "Number drums. Above them, an engraving: four little pillars, just like the gateposts, each with a bowl on top. But the medallions are blank."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.1)"
-  # --- PIER-01: наблюдения при касании предметов (spec 5.2, «Что говорит Клара») ---
+  # --- PIER-01: наблюдения при касании предметов (spec 4.3, 5.2) ---
   - line_id: DLG-PIER-010
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Пальто Тарна, сложено аккуратно. Сверху сукно сухое, ворс торчит. И ни листика."
+    status: approved
+    text_ru: "Пальто Тарна, аккуратно сложено. Сукно сверху сухое, ворс торчит. И ни листика."
     text_en: "Tarn's coat, neatly folded. The cloth on top is dry, the nap standing up. And not a single leaf on it."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-011
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "По низу, где пальто касается досок, — тёмная сырая полоса. Выше её нет."
-    text_en: "Along the bottom, where the coat touches the boards, there's a dark damp band. None higher up."
+    text_en: "Along the bottom, where the coat touches the boards, a dark damp band. It goes no higher."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-012
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Фетровая шляпа на пальто. Сухая целиком, мягкая."
-    text_en: "A felt hat on the coat. Dry all over, still soft."
+    status: approved
+    text_ru: "Фетровая шляпа на пальто. Сухая целиком, фетр мягкий."
+    text_en: "A felt hat on the coat. Dry all over, the felt still soft."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-013
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "В выемке доски — лужица. В ней отражается небо."
     text_en: "A puddle in a dip in the boards. The sky shows in it."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-014
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Кленовые листья прилипли к мокрым доскам. По всему настилу."
     text_en: "Maple leaves stuck to the wet boards. All over the decking."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-015
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Ведро под жёлобом сарая. Полно воды до самого края."
     text_en: "A bucket under the boathouse gutter. Full of water right to the brim."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-016
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Брезент на ящике с сетями. Мокрый насквозь, от края до края."
     text_en: "Tarpaulin over a box of nets. Soaked through, edge to edge."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-017
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Доски тёмные от воды. В щелях стоит вода."
-    text_en: "The boards are dark with water. It's standing in the cracks."
+    status: approved
+    text_ru: "Доски тёмные, набухли. В щелях стоит вода."
+    text_en: "The boards are dark and swollen. Water stands in the cracks."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-018
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Стекло фонаря запотело. Это туман."
     text_en: "The lamp glass has misted over. That's the fog."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-019
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Спасательный круг на крюке. Краска облезла."
     text_en: "A lifebuoy on a hook. The paint's peeling."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-020
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Бухта швартовой верёвки. Конец свисает в воду."
     text_en: "A coil of mooring rope. One end trails in the water."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-021
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Удочка Тарна. По утрам он, видно, ходил сюда."
-    text_en: "Tarn's fishing rod. He must have come down here in the mornings."
+    status: approved
+    text_ru: "Удочка у перил. Похоже, Тарн ходил сюда по утрам."
+    text_en: "A fishing rod by the rail. Looks like Tarn came down here in the mornings."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-022
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Чайка. Ей до меня дела нет."
     text_en: "A gull. It couldn't care less about me."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-023
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Серое перо. Чайкино."
     text_en: "A grey feather. The gull's."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-024
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Сарай на замке. С крыши в ведро спускается жёлоб."
     text_en: "The boathouse is padlocked. A gutter runs off the roof into the bucket."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
   - line_id: DLG-PIER-025
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Рыбацкий плащ на крюке. Мокрый весь, сверху донизу."
     text_en: "A fisherman's oilskin on a hook. Wet all over, top to bottom."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2); только С"
   - line_id: DLG-PIER-026
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Зюйдвестка на перилах. Мокрая насквозь."
     text_en: "A sou'wester on the rail. Wet right through."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2); только С"
   - line_id: DLG-PIER-027
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Последняя свая. Дальше — только вода."
     text_en: "The last post. Beyond it, only water."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА (spec 12.2)"
-  # --- PIER-01: реакции на ошибку, лёгкий уровень (spec 5.2, «Обратная связь»). E1–E5, N1 — LEGACY экрана search ---
+  # --- PIER-01: реакции на ошибку, лёгкий уровень (spec 4.4, 5.2). E1–E5, N1 — LEGACY экрана search ---
   - line_id: FB-PIER01-E6
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Это ничего не говорит о дожде."
-    text_en: "That tells me nothing about rain."
+    status: approved
+    text_ru: "Это не след дождя."
+    text_en: "That's no sign of rain."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
   - line_id: FB-PIER01-E7
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Стекло запотело от тумана. Дождь тут ни при чём."
-    text_en: "The glass is misted from the fog. Rain has nothing to do with it."
+    text_en: "The glass is misted from the fog. The rain has nothing to do with it."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
   - line_id: FB-PIER01-E8
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Это мокрое. А мне нужно понять, мокло ли под дождём само пальто."
-    text_en: "That's wet. What I need to know is whether the coat itself was rained on."
+    status: approved
+    text_ru: "Мокрое — да. А само пальто под дождём мокло?"
+    text_en: "Wet, yes. But did the coat itself get rained on?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
   - line_id: FB-PIER01-E9
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Низ-то как раз сырой. А что сверху?"
-    text_en: "The bottom is the damp part. What about the top?"
+    text_en: "The bottom's the damp part. What about the top?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
   - line_id: FB-PIER01-E10
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Это не про пальто."
-    text_en: "That's not about the coat."
+    text_en: "That's nothing to do with the coat."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
   - line_id: FB-PIER01-E11
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Доски мокрые сейчас. А были ли они мокрыми, когда на них легло пальто?"
-    text_en: "The boards are wet now. But were they wet when the coat was put on them?"
+    status: approved
+    text_ru: "Доски мокрые сейчас. А в ту минуту, когда на них легло пальто?"
+    text_en: "The boards are wet now. But were they when the coat went down?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
   - line_id: FB-PIER01-E12
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Это говорит, что дождь был. А на что легло пальто?"
-    text_en: "That tells me it rained. But what did the coat land on?"
+    status: approved
+    text_ru: "Дождь был, это ясно. А на что легло пальто?"
+    text_en: "It rained, that's clear. But what did the coat land on?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
   - line_id: FB-PIER01-E13
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Это сухое. А мне нужно, что было под пальто."
-    text_en: "That's dry. I need what was underneath the coat."
+    status: approved
+    text_ru: "Это сухое. А что было под пальто?"
+    text_en: "That's dry. But what was under the coat?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
   - line_id: FB-PIER01-E14
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Это ничего не говорит о том, на что легло пальто."
-    text_en: "That says nothing about what the coat was laid on."
+    status: approved
+    text_ru: "По этому не понять, на что легло пальто."
+    text_en: "That won't tell me what the coat was laid on."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
   - line_id: FB-PIER01-E15
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Доводы верные. А вывод с ними не сходится."
-    text_en: "The points are right. The conclusion doesn't fit them."
+    status: approved
+    text_ru: "Доводы верные. А вывод из них другой."
+    text_en: "The points are right. They add up to something else."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.3)"
-  # --- PIER-01: навигационные мысли вместо HINT-NAV-PIER01-P1 / -R (spec 7.3, 12.4) ---
+  # --- PIER-01: навигационные мысли вместо HINT-NAV-PIER01-P1 / -R (spec 7.3; P1, R — LEGACY) ---
   - line_id: HINT-NAV-PIER01-P3
     speaker_id: CLARA
     style: thought
-    status: draft
+    status: approved
     text_ru: "Мостки. Пролежало ли пальто там всю ночь?"
     text_en: "The pier. Has that coat been lying there all night?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.4)"
   - line_id: HINT-NAV-PIER01-R2
     speaker_id: CLARA
     style: thought
-    status: draft
-    text_ru: "Всё для ответа о пальто — на мостках. Доводы я ещё не собрала."
-    text_en: "Everything I need about the coat is on the pier. I just haven't made my case yet."
+    status: approved
+    text_ru: "Всё, что нужно про пальто, — на мостках. Осталось сложить доводы."
+    text_en: "Everything I need about the coat is on the pier. I just have to put my case together."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft (spec 12.4)"
-  # --- Реакции после решения (решение №20; spec 5.7, 12.5). tag выбора — в progression.yaml on_solved_flow ---
+  # --- Реакции после решения (решение №20; spec 4.8, 5.7). tag выбора — в progression.yaml on_solved_flow ---
   - line_id: REACT-GATE01-1
     speaker_id: CLARA
     emotion: calm
     tone: satisfied
     style: thought
-    status: draft
+    status: approved
     text_ru: "Щёлк. Ваша загадка для гостей ещё работает, Тарн."
-    text_en: "Click. Your puzzle for guests still works, Tarn."
+    text_en: "Click. Your guest puzzle still works, Tarn."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-GATE01-2
     speaker_id: CLARA
     emotion: thoughtful
     tone: worried
     style: thought
-    status: draft
-    text_ru: "Открыто. Только зачем запирать на загадку простую сторожку?"
-    text_en: "Open. But why lock a plain gatehouse behind a puzzle?"
+    status: approved
+    text_ru: "Открыто. Кого же ворота видели этой ночью?"
+    text_en: "Open. So who did the gate see last night?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-GATE01-3
     speaker_id: CLARA
     emotion: calm
     tone: wry
     style: thought
-    status: draft
-    text_ru: "Наконец. Взломщик из меня никудышный — хорошо, что я умею смотреть."
-    text_en: "At last. I'd make a hopeless burglar — good thing I know how to look."
+    status: approved
+    text_ru: "Не с первого раза. Хорошо, что замки не обижаются."
+    text_en: "Not first time. Lucky locks don't take offence."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5); эхо письма Тарна"
   - line_id: REACT-PIER01-1
     speaker_id: CLARA
     emotion: surprised
     tone: surprised
     style: thought
-    status: draft
-    text_ru: "Вот это да. После такой ночи — и сухое."
-    text_en: "Well, well. After a night like that — and dry."
+    status: approved
+    text_ru: "Вот вам и прогулка к озеру."
+    text_en: "So much for a stroll by the lake."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-PIER01-2
     speaker_id: CLARA
     emotion: thoughtful
     tone: worried
     style: thought
-    status: draft
-    text_ru: "Значит, Тарн его здесь не бросал. Кто-то его принёс. И мне это не нравится."
-    text_en: "So Tarn didn't drop it here. Someone brought it. And I don't like that."
+    status: approved
+    text_ru: "Всю ночь оно здесь не пролежало. Тогда кто его принёс — и зачем так аккуратно сложил?"
+    text_en: "It didn't lie here all night. Then who brought it — and why fold it so neatly?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-PIER01-3
     speaker_id: CLARA
     emotion: calm
     tone: wry
     style: thought
-    status: draft
-    text_ru: "Хитрое пальто. Почти меня провело."
-    text_en: "A crafty coat. It nearly had me fooled."
+    status: approved
+    text_ru: "Упрямое пальто. Но я упрямее."
+    text_en: "A stubborn coat. But I'm more stubborn."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-ALLEY01-1
     speaker_id: CLARA
     emotion: calm
     tone: satisfied
     style: thought
-    status: draft
-    text_ru: "Вот они. Туда и обратно — и ни капли воды в отпечатках."
-    text_en: "There they are. Down and back — and not a drop of water in the prints."
+    status: approved
+    text_ru: "Тропа и правда помнит. Спасибо, гравий."
+    text_en: "The path really does remember. Thank you, gravel."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-ALLEY01-2
     speaker_id: CLARA
     emotion: thoughtful
     tone: worried
     style: thought
-    status: draft
-    text_ru: "Кто-то спустился к мосткам уже после дождя. И спокойно вернулся."
-    text_en: "Someone went down to the pier after the rain. And calmly walked back."
+    status: approved
+    text_ru: "Кто-то сходил к мосткам и вернулся. И никто мне об этом не сказал."
+    text_en: "Someone went down to the pier and came back. And nobody told me."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-ALLEY01-3
     speaker_id: CLARA
     emotion: calm
     tone: wry
     style: thought
-    status: draft
-    text_ru: "Гравий — свидетель получше многих. Не врёт и не путается. В отличие от меня."
-    text_en: "Gravel makes a better witness than most. It doesn't lie and it doesn't get muddled. Unlike me."
+    status: approved
+    text_ru: "Гравий не путается. Чего не скажешь обо мне."
+    text_en: "Gravel doesn't get muddled. Can't say the same for me."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-GATE02-1
     speaker_id: CLARA
     emotion: calm
     tone: satisfied
     style: thought
-    status: draft
-    text_ru: "Вот оно, на бумаге. Теперь это не догадка."
-    text_en: "There it is, on paper. Not a guess any more."
+    status: approved
+    text_ru: "Теперь это не догадка, а запись прибора."
+    text_en: "Not a guess any more — the instrument wrote it down."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-GATE02-2
     speaker_id: CLARA
     emotion: thoughtful
     tone: worried
     style: thought
-    status: draft
+    status: approved
     params:
     - rain_end_words
-    text_ru: "После {rain_end_words} ночи кто-то не спал. Кто-то, у кого было пальто Тарна."
-    text_en: "After {rain_end_words} in the morning, someone was still up. Someone who had Tarn's coat."
+    text_ru: "После {rain_end_words} ночи кому-то не спалось. Кому — и зачем ему пальто Тарна?"
+    text_en: "Someone couldn't sleep after {rain_end_words} in the morning. Who — and what did they want with Tarn's coat?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5); параметр как у LOGIC-GATE-02"
   - line_id: REACT-GATE02-3
     speaker_id: CLARA
     emotion: calm
     tone: wry
     style: thought
-    status: draft
-    text_ru: "Тарн записывал погоду каждый вечер. Пригодилось — только не ему."
-    text_en: "Tarn wrote the weather down every evening. It's come in useful — just not to him."
+    status: approved
+    text_ru: "Синоптик из меня так себе. Но ленту я дочитала."
+    text_en: "I'd make a poor weather forecaster. But I read the tape to the end."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-GATE03-1
     speaker_id: CLARA
     emotion: surprised
     tone: surprised
     style: thought
-    status: draft
-    params:
-    - arrival
-    text_ru: "Поезд пришёл в {arrival} — и ящик ждал ровно этого. Он рассчитал меня до минуты."
-    text_en: "The train got in at {arrival} — and the box was waiting for exactly that. He had me timed to the minute."
+    status: approved
+    text_ru: "До минуты. Чего ещё ждать от часовщика."
+    text_en: "To the minute. What else would you expect from a clockmaker?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5); {arrival} — values PZ-GATE-03.logic_words"
   - line_id: REACT-GATE03-2
     speaker_id: CLARA
     emotion: thoughtful
     tone: worried
     style: thought
-    status: draft
-    text_ru: "Ключ, бирка, время — всё готово заранее. Будто он знал, что сам меня не встретит."
-    text_en: "Key, tag, time — all set up in advance. As if he knew he wouldn't be there to meet me."
+    status: approved
+    text_ru: "Ключ, бирка, время — всё приготовлено заранее. Он знал, что сам меня не встретит?"
+    text_en: "Key, tag, time — all arranged in advance. Did he know he wouldn't be there to meet me?"
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"
   - line_id: REACT-GATE03-3
     speaker_id: CLARA
     emotion: calm
     tone: wry
     style: thought
-    status: draft
-    text_ru: "Ящик, который ждёт гостя с поезда. Тарн, вы неисправимы."
-    text_en: "A box that waits for the guest off the train. Tarn, you're incorrigible."
+    status: approved
+    text_ru: "Сложить два числа — и столько попыток. Отец бы только покачал головой."
+    text_en: "Adding up two numbers — and all those tries. My father would have just shaken his head."
     audio_ru: null
     audio_en: null
-    note: "v1.3 draft — ТЕКСТ СЦЕНАРИСТА, отполировать (spec 12.5)"

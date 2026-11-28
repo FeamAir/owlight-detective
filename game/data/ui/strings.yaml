@@ -124,26 +124,23 @@ strings:
   pz.gate03.hour:        { ru: "Часы", en: "Hour" }
   pz.gate03.minute:      { ru: "Минуты", en: "Minutes" }
   pz.gate03.key_tag:     { ru: "Кабинет", en: "Study" }
-  # PIER-01 (T08): поиск по силуэтам
-  pz.pier01.counter:     { ru: "Найдено {n} из {m}", en: "Found {n} of {m}" }
-  pz.pier01.desc.coat_damp_hem: { ru: "Вещь, которая промокла только снизу", en: "Something soaked only underneath" }
-  pz.pier01.desc.full_bucket:   { ru: "То, по чему видно, сколько воды натекло за ночь", en: "Something that shows how much water fell overnight" }
-  # PIER-01 v1.3 (экран deduce, spec 5.2) — черновик левел-дизайна, на вычитку сценаристу (spec 12.2)
+  # PIER-01 v1.3 (экран deduce, spec 5.2) — утв. сценаристом 28.11 (канон — spec 4.6)
   pz.pier01.question:    { ru: "Пальто пролежало здесь всю ночь?", en: "Has the coat been lying here all night?" }
   pz.pier01.task.shown:  { ru: "Найдите на мостках, что доказывает каждый довод, и выберите вывод", en: "Find what on the pier proves each point, then pick a conclusion" }
   pz.pier01.task.hidden: { ru: "Выберите вывод и три детали, которые вместе его доказывают", en: "Pick a conclusion and three details that prove it together" }
   pz.pier01.claim.rain:  { ru: "…значит, здесь недавно шёл дождь", en: "…so it rained here not long ago" }
-  pz.pier01.claim.dry:   { ru: "…значит, под дождём пальто не лежало", en: "…so the coat was never out in the rain" }
+  pz.pier01.claim.dry:   { ru: "…значит, под дождём пальто не лежало", en: "…so the coat never lay out in the rain" }
   pz.pier01.claim.from_below: { ru: "…значит, его положили на уже мокрые доски", en: "…so it was laid on boards that were already wet" }
   pz.pier01.claim.blank: { ru: "Довод {n}", en: "Point {n}" }
   pz.pier01.slot_empty:  { ru: "рассмотрите вещь и коснитесь этой строки", en: "look at something, then tap this line" }
   pz.pier01.conclusion:  { ru: "Вывод", en: "Conclusion" }
+  pz.pier01.letters:     { ru: "АБВГДЕ", en: "ABCDEF" }   # engine: буквы выводов по порядку в values conclusions
   pz.pier01.concl.A:     { ru: "Пальто лежит здесь с вечера: Тарн снял его и ушёл.", en: "The coat has been here since the evening: Tarn took it off and walked away." }
   pz.pier01.concl.B:     { ru: "Пальто выбросило на мостки из озера.", en: "The lake washed the coat up onto the pier." }
   pz.pier01.concl.C:     { ru: "Пальто принесли, пока шёл дождь.", en: "The coat was brought while the rain was falling." }
-  pz.pier01.concl.D:     { ru: "Пальто положили, когда дождь уже прошёл, — на мокрые доски.", en: "The coat was laid down after the rain had passed — on wet boards." }
-  UI-TUT-10:             { ru: "Коснитесь вещи, чтобы рассмотреть. Если она что-то доказывает — коснитесь этого довода", en: "Tap a thing to look closer. If it proves a point, tap that point" }
-  # --- после решения (v1.3, решение №20; spec 5.7, 13.2) — черновик для дизайнера ---
+  pz.pier01.concl.D:     { ru: "Пальто положили на мокрые доски, когда дождь уже прошёл.", en: "The coat was laid on the wet boards after the rain had passed." }
+  UI-TUT-10:             { ru: "Коснитесь вещи, чтобы рассмотреть. Если она что-то доказывает, коснитесь нужного довода внизу", en: "Tap a thing to look closer. If it proves a point, tap that point below" }
+  # --- после решения (v1.3, решение №20; spec 5.7, 13.2) — утв. сценаристом 28.11 (spec 4.6) ---
   pz.card.why:           { ru: "Почему", en: "Why" }
   pz.card.opened:        { ru: "Открылось: {list}", en: "Unlocked: {list}" }
   UI-GOAL-NEW:           { ru: "Новая цель: {goal}", en: "New goal: {goal}" }
@@ -221,10 +218,10 @@ strings:
   goal.s01:              { ru: "Осмотреть пальто на мостках", en: "Examine the coat on the pier" }
   goal.s02:              { ru: "Пальто сухое. Когда его принесли?", en: "The coat is dry. When was it brought?" }
   goal.s03:              { ru: "Кто-то принёс пальто к озеру", en: "Someone brought the coat to the lake" }
-  # v1.3 — тексты целей «с адресом» для Л и Н (notebook text_when); черновик, на вычитку сценаристу (spec 2.3, 12.6)
+  # v1.3 — тексты целей «с адресом» для Л и Н (notebook text_when); утв. сценаристом 28.11 (spec 2.3)
   goal.g03.where:        { ru: "Открыть кабинет Тарна: парадная дверь у фонтана", en: "Open Tarn's study: the front door by the fountain" }
-  goal.s02.where:        { ru: "Пальто сухое. Что помнит о ночи лента самописца в сторожке?", en: "The coat is dry. What does the recorder tape in the gatehouse remember about the night?" }
-  goal.s03.where:        { ru: "Кто принёс пальто к озеру? Осмотреть гравий у развилки", en: "Who brought the coat to the lake? Check the gravel at the fork" }
+  goal.s02.where:        { ru: "Когда принесли сухое пальто? Посмотреть ленту погоды в сторожке", en: "When was the dry coat brought? Check the weather tape in the gatehouse" }
+  goal.s03.where:        { ru: "Кто принёс пальто к озеру? Осмотреть гравий у развилки", en: "Who brought the coat to the lake? Examine the gravel at the fork" }
   # --- вопросы (7.2) ---
   q.owl:                 { ru: "Знаки на донце совы. Зачем Тарн просил взять её с собой?", en: "Signs on the base of the owl. Why did Tarn ask me to bring it?" }
   q.study:               { ru: "Кабинет Тарна заперт", en: "Tarn's study is locked" }
@@ -232,7 +229,7 @@ strings:
   q.tower:               { ru: "Башня. Заперто изнутри?", en: "The tower. Bolted from inside?" }
   q.barrel:              { ru: "Кадка полна. Когда её вылили в последний раз?", en: "The rain barrel is full. When was it last emptied?" }
   q.shed:                { ru: "Лодочный сарай на замке", en: "The boathouse is padlocked" }
-  q.prints:              { ru: "Кто ходил к мосткам после дождя?", en: "Who went down to the pier after the rain?" }   # v1.3, черновик
+  q.prints:              { ru: "Кто ходил к мосткам после дождя?", en: "Who went down to the pier after the rain?" }   # v1.3, утв. сценаристом 28.11
   # --- улики (тексты карточек — черновик, сценарист) ---
   card.cl_gate_2310:     { ru: "Ночью ворота открывали в 23:10", en: "The gate was opened at 23:10 at night" }
   card.cl_coat_dry:      { ru: "Пальто сверху сухое, снизу подмокло от досок", en: "The coat is dry on top, damp beneath" }   # v1.3: = К2 CASE-01 (test-set), итог PIER-01
