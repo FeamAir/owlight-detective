@@ -1,0 +1,22 @@
+# Временная озвучка RHVoice (решение директора: вариант 3 раздела 7.3 docs/audio/audio-options.md).
+# Кастинг — ВАРИАНТ A (рабочий), альтернативы — в audio-options.md 7.4. Голоса подберём позже.
+# Только голоса RHVoice под LGPL-2.1+: RU anna, elena, irina, aleksandr; EN slt, clb, bdl, alan.
+# Остальные голоса пакета (CC-BY-NC-ND / CC-BY-SA) НЕ ставить: генератор откажется.
+#
+# rate / pitch — проценты RHVoice (100 = как есть). Высота подогнана так, чтобы RU и EN одного персонажа
+# были близки по основному тону (замер медианы F0 — в audio-options.md 7.4).
+# lufs — целевая громкость файла. style_mods — поправки к стилю реплики (мысли тише и чуть медленнее).
+# Генератор: game/tools/tts_voice.py. После правки этого файла изменившиеся голоса перегенерируются сами.
+engine: rhvoice
+allowed_voices: [anna, elena, irina, aleksandr, slt, clb, bdl, alan]
+skip_styles: [letter]          # письмо Тарна читается с экрана, без голоса (раздел 7.3, вариант 3)
+lufs: -18
+style_mods:
+  speech:  { rate_mul: 1.00, lufs_add: 0 }
+  thought: { rate_mul: 0.94, lufs_add: -3 }     # внутренний голос и подсказки: тише на 3 LU, на 6 % медленнее
+speakers:
+  CLARA:    { ru: { voice: elena,     rate: 100, pitch: 94 },  en: { voice: slt, rate: 100, pitch: 110 } }
+  MARTHA:   { ru: { voice: irina,     rate: 92,  pitch: 88 },  en: { voice: clb, rate: 96,  pitch: 88 } }
+  VERONICA: { ru: { voice: anna,      rate: 106, pitch: 92 },  en: { voice: clb, rate: 112, pitch: 112 } }
+  FELIX:    { ru: { voice: aleksandr, rate: 110, pitch: 97 },  en: { voice: alan, rate: 104, pitch: 103 } }
+  # TARN: только письмо (style: letter) — без голоса. Голос Тарна понадобится для валиков фонографа (позже).

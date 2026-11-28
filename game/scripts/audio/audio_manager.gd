@@ -27,6 +27,7 @@ var _voice_queue: Array = []
 var _layers := {}                  # path → {player, base_db, g, target}
 var _spots: Array = []             # [{spec, t}]
 var _steps: Array = []             # [{t, path, pitch, db}]
+var _later: Array = []             # [{t, event}] — delayed events (puzzle outcome sequences)
 var _last_pick := {}               # event → last file
 var _last_time := {}               # event → msec
 var _tap_pending := false
@@ -214,8 +215,11 @@ func set_viewpoint(vp_id: String) -> void:
 	_set_scene("vp:" + vp_id, map.ambience("vp", vp_id, st), map.spots("vp", vp_id))
 
 
+## Screen without a panorama ("menu", "end", "intro:F3" → falls back to "intro"); on_enter events play once.
 func set_screen(screen: String) -> void:
 	_set_scene("screen:" + screen, map.ambience("screen", screen), [])
+	for ev in map.screen_block(screen).get("on_enter", []):
+		play(str(ev))
 
 
 ## New set of looping layers: shared files keep playing (volume follows), others crossfade in/out.
@@ -268,13 +272,17 @@ func stop_all() -> void:
 	_layers.clear()
 	_spots.clear()
 	_steps.clear()
+	_later.clear()
 	stop_voice()
 
 
 # ------------------------------------------------------------ footsteps
 
 ## Steps while the screen fades between two viewpoints (surface: exit → target viewpoint → default).
-func footsteps(from_vp: String, to_vp: String) -> String:
+func footsteps(from_vp: String, to_vp: String, travel: bool = false) -> String:
+	if travel:                           # fast travel on the map: not a walk, a page turn
+		play("page_turn")
+		return ""
 	var game := _game()
 	var surf := map.surface_for(game.data if game else null, from_vp, to_vp)
 	var spec := map.surface(surf)
@@ -366,10 +374,24 @@ func on_game_event(kind: String, id: String) -> void:
 	var ev := SoundMap.game_event_sound(kind, id)
 	if ev == "":
 		return
+	if kind == "attempt_wrong" or kind == "solved":
+		play_sequence(map.puzzle_outcome(id, "wrong" if kind == "attempt_wrong" else "solved"))
+		if kind == "solved":
+			_last_time["puzzle_solved"] = Time.get_ticks_msec()
+		return
 	# what a solved puzzle unlocks is part of its sting — no extra «new clue» right on top of it
 	if ev in ["clue_new", "item_new"] and _last_time.has("puzzle_solved") and Time.get_ticks_msec() - int(_last_time["puzzle_solved"]) < 800:
 		return
 	play(ev)
+
+
+## [[event, delay_s], …]: the first ones right away, the rest from _process.
+func play_sequence(seq: Array) -> void:
+	for it in seq:
+		if float(it[1]) <= 0.0:
+			play(str(it[0]))
+		else:
+			_later.append({"t": float(it[1]), "event": str(it[0])})
 
 
 func _check_goals() -> void:
@@ -460,6 +482,15 @@ func _process(delta: float) -> void:
 				_play_stream(s2, "SFX", float(st["db"]), float(st["pitch"]))
 		else:
 			i += 1
+	var j := 0
+	while j < _later.size():
+		_later[j]["t"] -= delta
+		if _later[j]["t"] <= 0.0:
+			var ev2: String = _later[j]["event"]
+			_later.remove_at(j)
+			play(ev2)
+		else:
+			j += 1
 	var want_duck := map.duck_db() if voice_playing() else 0.0
 	if absf(want_duck - _duck) > 0.01:
 		_duck = move_toward(_duck, want_duck, delta * 24.0)

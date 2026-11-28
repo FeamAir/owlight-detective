@@ -232,3 +232,39 @@ func test_manager_voice_and_volume_settings_saved() -> void:
 	var real: Node = (Engine.get_main_loop() as SceneTree).root.get_node_or_null("Audio")
 	if real:
 		real.apply_volumes()
+
+
+func test_puzzle_outcome_sounds_and_screens() -> void:
+	var m := SoundMap.new({"puzzle_sounds": {
+		"PZ-A": {"wrong": "lock_wrong", "solved": ["lock_open", "door", "puzzle_solved"], "delays_s": [0, 0.35, 1.2]},
+		"PZ-B": {"wrong": ""}},
+		"exits": {"VP-B>VP-A": "tile"},
+		"screens": {"intro": {"ambience": [{"file": "amb/a"}]}, "intro:F1": {"ambience": [{"file": "amb/rain"}]}}})
+	eq(m.puzzle_outcome("PZ-A", "wrong"), [["lock_wrong", 0.0]], "lock: mechanical wrong sound")
+	eq(m.puzzle_outcome("PZ-A", "solved"), [["lock_open", 0.0], ["door", 0.35], ["puzzle_solved", 1.2]], "solve sequence with delays")
+	eq(m.puzzle_outcome("PZ-B", "wrong"), [], "empty = silent on purpose")
+	eq(m.puzzle_outcome("PZ-C", "wrong"), [["puzzle_wrong", 0.0]], "no entry → common sound")
+	eq(m.surface_for(null, "VP-B", "VP-A"), "tile", "exit surface in the sound map")
+	eq(m.ambience("screen", "intro:F1")[0]["file"], "amb/rain", "frame layer")
+	eq(m.ambience("screen", "intro:F9")[0]["file"], "amb/a", "unknown frame → common intro")
+	var real := SoundMap.new(data.raw.get("audio", {}))
+	eq(real.puzzle_outcome("PZ-GATE-01", "wrong")[0][0], "lock_wrong", "director 28.11: GATE-01 wrong is mechanical")
+	eq(real.puzzle_outcome("PZ-GATE-03", "wrong")[0][0], "clock_wrong", "GATE-03 wrong is mechanical")
+	eq(real.puzzle_outcome("PZ-GATE-02", "wrong")[0][0], "puzzle_wrong", "GATE-02: musical fail")
+	eq(real.puzzle_outcome("PZ-ALLEY-01", "wrong")[0][0], "puzzle_wrong", "ALLEY-01: musical fail")
+	eq(real.surface_for(data, "VP-GATE-1", "VP-GATE-2"), "tile", "into the gatehouse: tile")
+	var hard := real.ambience("vp", "VP-GATE-2", GameState.new(data, "hard")).map(func(l: Dictionary) -> String: return l["file"])
+	var easy := real.ambience("vp", "VP-GATE-2", GameState.new(data, "easy")).map(func(l: Dictionary) -> String: return l["file"])
+	check(hard.has("amb/amb_wallclock_tick_loop") and not easy.has("amb/amb_wallclock_tick_loop"), "wall clock ticks only on hard")
+	check(easy.has("amb/amb_gatehouse_recorders_loop"), "recorders tick on every level")
+
+
+func test_manager_plays_delayed_sequence() -> void:
+	var am := _manager()
+	am.map.raw["puzzle_sounds"] = {"PZ-X": {"solved": ["ui_tap", "puzzle_solved"], "delays_s": [0, 0.5]}}
+	am.on_game_event("solved", "PZ-X")
+	eq(am.history[-1]["event"], "ui_tap", "first sound right away")
+	am._process(0.6)
+	eq(am.history[-1]["event"], "puzzle_solved", "second after its delay")
+	check(am.history[-1]["ok"], "played")
+	_free(am)

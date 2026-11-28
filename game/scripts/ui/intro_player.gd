@@ -48,6 +48,7 @@ func _run() -> void:
 		Game.state.give(it)
 	for fr in intro.get("frames", []):
 		frame_id = str(fr.get("id", ""))
+		Audio.set_screen("intro:" + frame_id)     # layers per frame (sound_map screens), else the common "intro"
 		var art := str(fr.get("art", ""))
 		_bg.texture = Game.data.texture("intro", art)
 		_set_debug_caption("intro", art, frame_id)

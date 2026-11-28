@@ -41,6 +41,9 @@ func surface(name: String) -> Dictionary:
 ## Surface under the feet when walking from → to: the exit's own `surface` (world/viewpoints.yaml) wins,
 ## then the target viewpoint's surface (sound_map viewpoints), then default_surface.
 func surface_for(data: GameData, from_vp: String, to_vp: String) -> String:
+	var ex_map: Dictionary = raw.get("exits", {})
+	if ex_map.has("%s>%s" % [from_vp, to_vp]):
+		return str(ex_map["%s>%s" % [from_vp, to_vp]])
 	if data != null:
 		for ex in data.viewpoint(from_vp).get("exits", []):
 			if str(ex.get("to", "")) == to_vp and ex.get("surface") != null:
@@ -51,9 +54,37 @@ func surface_for(data: GameData, from_vp: String, to_vp: String) -> String:
 	return str(raw.get("default_surface", ""))
 
 
+## Screen block: "intro:F3" falls back to "intro" when the frame has no block of its own.
+func screen_block(id: String) -> Dictionary:
+	var sc: Dictionary = raw.get("screens", {})
+	if sc.has(id):
+		return sc[id]
+	if id.contains(":"):
+		return sc.get(id.get_slice(":", 0), {})
+	return {}
+
+
+## Sounds of a puzzle outcome: puzzle_sounds.<PZ>.<wrong|solved> (one event or a list, with delays_s for «solved»),
+## else the common puzzle_wrong / puzzle_solved. Returns [[event, delay_s], …]; [] = silent on purpose.
+func puzzle_outcome(pz: String, outcome: String) -> Array:
+	var common := "puzzle_wrong" if outcome == "wrong" else "puzzle_solved"
+	var spec: Dictionary = raw.get("puzzle_sounds", {}).get(pz, {})
+	if not spec.has(outcome):
+		return [[common, 0.0]]
+	var v: Variant = spec[outcome]
+	if v == null or str(v) == "":
+		return []
+	var evs: Array = v if typeof(v) == TYPE_ARRAY else [v]
+	var delays: Array = spec.get("delays_s", []) if outcome == "solved" else []
+	var out: Array = []
+	for i in evs.size():
+		out.append([str(evs[i]), float(delays[i]) if i < delays.size() else 0.0])
+	return out
+
+
 ## Looping layers of a viewpoint or a screen: [{file, volume_db}], conditions (only_if) applied with the state.
 func ambience(kind: String, id: String, state: GameState = null) -> Array:
-	var src: Dictionary = raw.get("viewpoints" if kind == "vp" else "screens", {}).get(id, {})
+	var src: Dictionary = raw.get("viewpoints", {}).get(id, {}) if kind == "vp" else screen_block(id)
 	var out: Array = []
 	for ly in src.get("ambience", []):
 		if ly.get("only_if") != null and (state == null or not state.cond_ok(ly["only_if"])):
@@ -144,7 +175,7 @@ static func game_event_sound(kind: String, id: String) -> String:
 				return ""
 			return "clue_new"
 		"attempt_wrong":
-			return "puzzle_wrong"
+			return "puzzle_wrong"       # AudioManager asks puzzle_outcome() for the puzzle's own sounds
 		"solved":
 			return "puzzle_solved"
 	return ""

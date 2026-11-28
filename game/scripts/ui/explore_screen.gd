@@ -241,14 +241,14 @@ func _set_targets(vp_id: String) -> void:
 	pano.show_debug = Game.debug_overlay_on()
 
 
-func _move_to(vp_id: String, lines: Array) -> void:
+func _move_to(vp_id: String, lines: Array, travel: bool = false) -> void:
 	if _busy:
 		return
 	_busy = true
 	_tutorial_event("exit")
 	var tw := create_tween()
 	tw.tween_property(_fade, "color:a", 1.0, FADE)
-	Audio.footsteps(Game.state.vp, vp_id)
+	Audio.footsteps(Game.state.vp, vp_id, travel)
 	await tw.finished
 	var first := not Game.state.has("vp." + vp_id)
 	var from_vp := Game.state.vp
@@ -349,7 +349,7 @@ func open_notebook() -> void:
 func travel_to(vp_id: String) -> void:
 	if vp_id == Game.state.vp or not Game.state.has("vp." + vp_id):
 		return
-	_move_to(vp_id, [])
+	_move_to(vp_id, [], true)
 
 
 func _is_boundary(hs_id: String) -> bool:
@@ -447,7 +447,7 @@ func _confirm_end(res: Dictionary) -> void:
 
 func _finish_slice() -> void:
 	_busy = true
-	Audio.play("slice_end")
+	Audio.play("door_front")              # into the house; the end screen plays slice_end
 	Game.state.set_flag("ev.EV-SLICE-END")
 	var tw := create_tween()
 	tw.tween_interval(1.6)

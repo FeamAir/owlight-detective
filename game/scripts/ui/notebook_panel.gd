@@ -59,6 +59,8 @@ func _ready() -> void:
 
 
 func _select(t: String) -> void:
+	if _tab != "" and _tab != t:
+		Audio.play("page_turn")
 	_tab = t
 	for c in _content.get_children():
 		c.queue_free()

@@ -149,6 +149,7 @@ strings:
   UI-GOAL-NEW:           { ru: "Новая цель: {goal}", en: "New goal: {goal}" }
   UI-GOAL-DONE:          { ru: "Выполнено: {goal}", en: "Done: {goal}" }
   UI-GOAL-NEXT:          { ru: "Дальше: {goal}", en: "Next: {goal}" }
+  UI-GOAL-ALSO:          { ru: "Ещё: {goal}", en: "Also: {goal}" }
   opened.gatehouse:      { ru: "сторожка", en: "the gatehouse" }
   # ALLEY-01 (T16): следы на гравии
   pz.alley01.task:       { ru: "Отметьте следы человека, оставленные после дождя, и куда он шёл", en: "Mark the human tracks left after the rain, and which way they went" }

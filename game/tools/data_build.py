@@ -639,7 +639,11 @@ AUDIO_EXT = (".ogg", ".wav", ".mp3")
 AUDIO_BUSES = ("Music", "Ambience", "SFX", "UI", "Voice")
 AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_open", "bag_close", "map_open", "map_close",
                 "item_new", "clue_new", "goal_new", "thought_ready", "hint_wait", "puzzle_wrong", "puzzle_solved",
-                "move", "slice_end")
+                "move", "slice_end", "page_turn", "paper", "door_front",
+                # for puzzle screens (Audio.play) and puzzle_sounds
+                "lock_drum", "lock_wrong", "lock_open", "door_gatehouse", "clock_step", "clock_wrong", "clock_open",
+                "key_taken", "key_found", "discovery", "search_found", "track_mark", "tape_scroll", "pen_mark",
+                "train_whistle")
 
 
 def audio_file_exists(rel: str) -> bool:
@@ -692,9 +696,29 @@ def check_audio(d: dict, rep: Report) -> None:
         for k in ("open", "close"):
             if ov.get(k) is not None and ov[k] not in (a.get("events") or {}):
                 rep.err(f"audio.overlays.{cls}.{k}: unknown event {ov[k]}")
+    events = a.get("events") or {}
+    for pz, ps in (a.get("puzzle_sounds") or {}).items():
+        w = f"audio.puzzle_sounds.{pz}"
+        if pz not in d["nodes"]:
+            rep.err(f"{w}: unknown puzzle")
+        for k in ("wrong", "solved"):
+            v = ps.get(k)
+            for ev in (v if isinstance(v, list) else [v]):
+                if ev not in (None, "") and ev not in events:
+                    rep.err(f"{w}.{k}: unknown event {ev}")
+    for sid, sc in (a.get("screens") or {}).items():
+        for ev in sc.get("on_enter") or []:
+            if ev not in events:
+                rep.err(f"audio.screens.{sid}.on_enter: unknown event {ev}")
     surfaces = a.get("surfaces") or {}
     for name, sf in surfaces.items():
         files(sf.get("files"), f"audio.surfaces.{name}")
+    for key, sf in (a.get("exits") or {}).items():
+        parts = str(key).split(">")
+        if len(parts) != 2 or any(p not in d["viewpoints"] for p in parts):
+            rep.err(f"audio.exits: '{key}' must be <VP>><VP> of known viewpoints")
+        if sf not in surfaces:
+            rep.err(f"audio.exits.{key}: unknown surface {sf}")
     if a and a.get("default_surface") not in surfaces:
         rep.err(f"audio.default_surface: unknown surface {a.get('default_surface')}")
     for vid, v in (a.get("viewpoints") or {}).items():

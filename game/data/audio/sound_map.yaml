@@ -20,8 +20,10 @@ defaults:
   bus_db: { Music: 0, Ambience: 0, SFX: 0, UI: -2, Voice: 0 }
 
 # ------------------------------------------------------------------ события
-# Имена событий фиксированы (их посылает игра): ui_tap, ui_back, notebook_open/close, bag_open/close, map_open/close,
+# Игра сама посылает: ui_tap, ui_back, notebook_open/close, bag_open/close, map_open/close, page_turn, paper,
 # item_new, clue_new, goal_new, thought_ready, hint_wait, puzzle_wrong, puzzle_solved, move, slice_end.
+# Остальные (lock_drum, clock_step, search_found, track_mark, tape_scroll, pen_mark…) — для экранов головоломок:
+# Audio.play("<событие>") (подключаются вместе с переделкой головоломок).
 events:
   ui_tap:        { files: [ui/ui_tap], bus: UI, volume_db: -3, pitch_var: 0.04, cooldown_s: 0.05 }
   ui_back:       { files: [ui/ui_back], bus: UI, volume_db: -3 }
@@ -39,18 +41,50 @@ events:
   puzzle_wrong:  { files: [sfx/sting_fail_soft], bus: SFX, cooldown_s: 0.3 }     # головоломка: неверно
   puzzle_solved: { files: [sfx/sting_solve_01, sfx/sting_solve_02, sfx/sting_solve_03], bus: SFX }   # верно
   move:          { files: [ui/ui_move_tick], bus: UI, volume_db: -6 }            # тихий «тик» перехода (под шагами)
-  slice_end:     { files: [sfx/sting_slice_end], bus: SFX }
+  slice_end:     { files: [sfx/sting_slice_end], bus: SFX }                    # экран конца среза
+  # --- головоломки и предметы (звукорежиссёр, 28.11; docs/audio/slice-01-audio-map.md, раздел 6)
+  lock_drum:        { files: [sfx/mech_drum_click_01, sfx/mech_drum_click_02, sfx/mech_drum_click_03], bus: SFX, pitch_var: 0.03, cooldown_s: 0.04 }
+  lock_wrong:       { files: [sfx/mech_code_wrong], bus: SFX, cooldown_s: 0.3 }
+  lock_open:        { files: [sfx/mech_code_right], bus: SFX }
+  door_gatehouse:   { files: [sfx/door_gatehouse_open], bus: SFX, volume_db: -2 }
+  door_front:       { files: [sfx/door_front_open], bus: SFX, volume_db: -2 }
+  clock_step:       { files: [sfx/mech_clock_tick_01, sfx/mech_clock_tick_02], bus: SFX, pitch_var: 0.02, cooldown_s: 0.03 }
+  clock_wrong:      { files: [sfx/mech_clock_latch_wrong], bus: SFX, cooldown_s: 0.3 }
+  clock_open:       { files: [sfx/mech_clock_latch_open], bus: SFX }
+  key_taken:        { files: [sfx/item_keys_jingle], bus: SFX }
+  key_found:        { files: [sfx/sting_key_found], bus: SFX }
+  discovery:        { files: [sfx/sting_discovery], bus: SFX, volume_db: -3 }
+  search_found:     { files: [sfx/search_found], bus: SFX, cooldown_s: 0.2 }
+  track_mark:       { files: [sfx/gravel_touch], bus: SFX, pitch_var: 0.06, cooldown_s: 0.1 }
+  tape_scroll:      { files: [sfx/paper_tape_scroll], bus: SFX, volume_db: -4, cooldown_s: 0.5 }
+  pen_mark:         { files: [sfx/pen_mark], bus: SFX, pitch_var: 0.05 }
+  paper:            { files: [sfx/paper_rustle_01, sfx/paper_rustle_02, sfx/paper_rustle_03], bus: SFX, cooldown_s: 0.3 }
+  page_turn:        { files: [ui/ui_page_turn], bus: UI, pitch_var: 0.05, cooldown_s: 0.15 }
+  train_whistle:    { files: [amb/amb_train_whistle_far], bus: Ambience, volume_db: -6 }
+
+# Звук исхода головоломки (решение директора 28.11): неверный ответ в замках — механика, музыкальный акцент неудачи
+# (puzzle_wrong) — только GATE-02 и ALLEY-01. Нет головоломки здесь — общие puzzle_wrong / puzzle_solved.
+#   wrong: событие (пусто — без звука);  solved: событие или список, delays_s — через сколько секунд каждое
+puzzle_sounds:
+  PZ-GATE-01: { wrong: lock_wrong,  solved: [lock_open, door_gatehouse, puzzle_solved], delays_s: [0, 0.35, 1.2] }
+  PZ-GATE-03: { wrong: clock_wrong, solved: [clock_open, key_taken, key_found],       delays_s: [0, 0.6, 1.0] }
+  PZ-PIER-01: { wrong: "", solved: [puzzle_solved, discovery], delays_s: [0, 2.5] }   # похожий предмет — осмотр, не ошибка
 
 # Экраны-слои, которые звучат при открытии и закрытии (имя класса экрана → события выше)
 overlays:
   NotebookPanel: { open: notebook_open, close: notebook_close }
   BagPanel:      { open: bag_open, close: bag_close }
   MapPanel:      { open: map_open, close: map_close }
+  DocumentView:  { open: paper, close: ui_back }
+  CloseupScreen: { close: ui_back }
 
 # ------------------------------------------------------------------ шаги
 # Поверхность берётся так: у перехода в world/viewpoints.yaml поле surface (если есть) → иначе surface точки,
 # куда идём (viewpoints ниже) → иначе default_surface.
+# Быстрый переход по карте — без шагов, звучит page_turn.
 default_surface: gravel
+exits:                       # поверхность конкретного перехода «откуда>куда» (важнее поверхности точки)
+  "VP-GATE-2>VP-GATE-1": tile   # выход через порог сторожки
 surfaces:
   gravel: { files: [sfx/step_gravel_01, sfx/step_gravel_02, sfx/step_gravel_03, sfx/step_gravel_04], steps: 4, interval_s: 0.27, pitch_var: 0.05 }
   grass:  { files: [sfx/step_grass_01, sfx/step_grass_02, sfx/step_grass_03, sfx/step_grass_04], steps: 4, interval_s: 0.29, pitch_var: 0.05 }
@@ -71,11 +105,11 @@ viewpoints:
       - { files: [amb/amb_crow_far_01, amb/amb_crow_far_02, amb/amb_crow_far_03], every_s: [18, 45], volume_db: -6 }
       - { files: [amb/amb_train_whistle_far], every_s: [90, 180], volume_db: -10 }
   VP-GATE-2:
-    surface: wood
+    surface: tile            # порог и каменный пол сторожки
     ambience:
       - { file: amb/amb_gatehouse_room_loop, volume_db: 0 }
       - { file: amb/amb_gatehouse_recorders_loop, volume_db: -4 }
-      - { file: amb/amb_wallclock_tick_loop, volume_db: -3, only_if: difficulty.hard }
+      - { file: amb/amb_wallclock_tick_loop, volume_db: -3, only_if: difficulty.hard }   # ходики видны только на сложном
   VP-ALLEY-1:
     surface: gravel
     ambience:
@@ -90,6 +124,7 @@ viewpoints:
     ambience:
       - { file: amb/amb_wind_lake_loop, volume_db: -3 }
       - { file: amb/amb_leaves_loop, volume_db: -7 }
+      - { file: amb/amb_water_pier_loop, volume_db: -14 }   # озеро уже слышно
     spots:
       - { files: [amb/amb_crow_far_01, amb/amb_crow_far_02, amb/amb_crow_far_03], every_s: [20, 50], volume_db: -8 }
   VP-PIER-1:
@@ -105,10 +140,27 @@ viewpoints:
 screens:
   menu:
     ambience: [ { file: amb/amb_wind_light_loop, volume_db: -8 } ]
-  intro:
+  intro:                     # пролог: общий слой, если у кадра нет своего (intro:F1 … intro:F6 — кадры EV-INTRO)
     ambience: [ { file: amb/amb_station_fog_loop, volume_db: -4 } ]
+  intro:F1:                  # контора, дождь, письмо
+    ambience: [ { file: amb/amb_rain_window_loop, volume_db: -4 } ]
+    on_enter: [paper]
+  intro:F2:                  # донце совы
+    ambience: [ { file: amb/amb_rain_window_loop, volume_db: -8 } ]
+  intro:F3:                  # станция, туман
+    ambience: [ { file: amb/amb_station_fog_loop, volume_db: -4 } ]
+    on_enter: [train_whistle]
+  intro:F4:                  # в машине
+    ambience: [ { file: amb/amb_car_interior_loop, volume_db: -6 } ]
+  intro:F5:                  # дорога вдоль озера
+    ambience: [ { file: amb/amb_car_interior_loop, volume_db: -6 } ]
+  intro:F6:                  # ворота (дальше диалог над панорамой VP-GATE-1 — её окружение)
+    ambience:
+      - { file: amb/amb_wind_light_loop, volume_db: -6 }
+      - { file: amb/amb_leaves_loop, volume_db: -10 }
   end:
     ambience: [ { file: amb/amb_wind_light_loop, volume_db: -10 } ]
+    on_enter: [slice_end]
 
 # ------------------------------------------------------------------ голос реплик
 # У реплики (lines/lines_ru_en.yaml) поля audio_ru / audio_en — путь к файлу от game/assets/audio/.

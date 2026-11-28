@@ -28,7 +28,7 @@ for a in "$@"; do
 done
 
 if [ "$if_stale" -eq 1 ]; then
-  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/*.gd "$GAME_DIR"/art_src/*.tscn | sort -n | tail -1)
+  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/blockout.gd "$GAME_DIR"/art_src/render_panos.gd "$GAME_DIR"/art_src/*.tscn | sort -n | tail -1)
   oldest_out=$(stat -c %Y "$GAME_DIR"/assets/pano/*.jpg "$GAME_DIR"/data/world/pano_anchors.yaml 2>/dev/null | sort -n | head -1 || echo 0)
   if [ -n "$oldest_out" ] && [ "$oldest_out" -ge "$newest_src" ]; then
     echo "panoramas are up to date"
