@@ -18,5 +18,5 @@ speakers:
   CLARA:    { ru: { voice: elena,     rate: 100, pitch: 94 },  en: { voice: slt, rate: 100, pitch: 110 } }
   MARTHA:   { ru: { voice: irina,     rate: 92,  pitch: 88 },  en: { voice: clb, rate: 96,  pitch: 88 } }
   VERONICA: { ru: { voice: anna,      rate: 106, pitch: 92 },  en: { voice: clb, rate: 112, pitch: 112 } }
-  FELIX:    { ru: { voice: aleksandr, rate: 110, pitch: 97 },  en: { voice: alan, rate: 104, pitch: 103 } }
+  FELIX:    { ru: { voice: aleksandr, rate: 118, pitch: 97 },  en: { voice: alan, rate: 104, pitch: 103 } }
   # TARN: только письмо (style: letter) — без голоса. Голос Тарна понадобится для валиков фонографа (позже).
