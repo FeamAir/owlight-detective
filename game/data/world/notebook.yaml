@@ -10,7 +10,8 @@ documents:
   - { id: DOC-TICKET,      text_by_level: doc.ticket, from: PZ-GATE-03, title: doc.ticket.title }
   - { id: DOC-WEATHER-LOG, text_by_level: doc.weather_log, font: tarn, from: HS-GATE-WEATHERLOG, title: doc.weather_log.title }
   - { id: DOC-PIER-NOTES,  text_by_level: doc.pier_notes, font: clara, from: PZ-PIER-01, title: doc.pier_notes.title,
-      lines_from_targets: true }
+      lines_from_targets: true }   # engine: LEGACY (экран search). v1.3 (экран deduce): документ пишется целиком по уровню
+                                   #   (doc.pier_notes.<lvl>) при решении, независимо от того, какие доводы выбрал игрок
 snapshots:
   - { id: SNAP-OWL-BASE,     asset: item_owl_base, auto: all, title: snap.owl_base }
   - { id: SNAP-GATE-TAPE,    asset: doc_gate_tape, auto: all, params: { marks_14: ["17:30", "23:10"], marks_15: ["08:55"] }, title: snap.gate_tape }
@@ -29,13 +30,20 @@ questions:
   - { id: Q-TOWER,     text: q.tower,     levels: [easy, normal, hard], kind: locked }
   - { id: Q-BARREL,    text: q.barrel,    levels: [easy, normal] }
   - { id: Q-SHED,      text: q.shed,      levels: [easy, normal, hard], kind: locked }
+  - { id: Q-PRINTS,    text: q.prints,    levels: [easy, normal] }   # v1.3: выдаётся после ALLEY-01 (progression on_solved_flow.question)
+# engine: v1.3 text_when — другой текст цели, когда выполнено условие (первое подходящее сверху; levels — на каких
+#   уровнях). На С цели без «где» (только «что»). Плашка «Новая цель» и «Дело» показывают текущий текст (spec 2.3, 13.2).
+# engine: v1.3 toast_priority — какая из одновременно открытых целей идёт в плашку первой (меньше = раньше); 13.2 п. 4.
 goals:
-  - { id: G-01, text: goal.g01, opens_on: line.DLG-INTRO-026, closes_on: vp.VP-GATE-2, main: true }
-  - { id: G-02, text: goal.g02, opens_on: vp.VP-GATE-2,       closes_on: solved.PZ-GATE-03, main: true }
-  - { id: G-03, text: goal.g03, opens_on: solved.PZ-GATE-03,  closes_on: ev.EV-SLICE-END, main: true }
-  - { id: S-01, text: goal.s01, opens_on: line.DLG-INTRO-028, closes_on: solved.PZ-PIER-01 }
-  - { id: S-02, text: goal.s02, opens_on: solved.PZ-PIER-01,  closes_on: solved.PZ-GATE-02 }
-  - { id: S-03, text: goal.s03, opens_on: solved.PZ-PIER-01,  closes_on: solved.PZ-ALLEY-01 }
+  - { id: G-01, text: goal.g01, opens_on: line.DLG-INTRO-026, closes_on: vp.VP-GATE-2, main: true, toast_priority: 1 }
+  - { id: G-02, text: goal.g02, opens_on: vp.VP-GATE-2,       closes_on: solved.PZ-GATE-03, main: true, toast_priority: 1 }
+  - { id: G-03, text: goal.g03, opens_on: solved.PZ-GATE-03,  closes_on: ev.EV-SLICE-END, main: true, toast_priority: 1,
+      text_when: [ { when: solved.PZ-GATE-03, levels: [easy, normal], text: goal.g03.where } ] }
+  - { id: S-01, text: goal.s01, opens_on: line.DLG-INTRO-028, closes_on: solved.PZ-PIER-01, toast_priority: 2 }
+  - { id: S-02, text: goal.s02, opens_on: solved.PZ-PIER-01,  closes_on: solved.PZ-GATE-02, toast_priority: 3,
+      text_when: [ { when: vp.VP-GATE-2, levels: [easy, normal], text: goal.s02.where } ] }
+  - { id: S-03, text: goal.s03, opens_on: solved.PZ-PIER-01,  closes_on: solved.PZ-ALLEY-01, toast_priority: 2,
+      text_when: [ { when: solved.PZ-PIER-01, levels: [easy, normal], text: goal.s03.where } ] }
 people:                                  # engine: карточки «Дело» → люди
   - { id: TARN,     name_key: speaker.TARN,     facts: [DLG-INTRO-001] }
   - { id: MARTHA,   name_key: speaker.MARTHA,   facts: [DLG-INTRO-005, DLG-INTRO-007, DLG-INTRO-009, DLG-INTRO-011, DLG-INTRO-016] }

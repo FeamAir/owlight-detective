@@ -39,6 +39,9 @@ func _ready() -> void:
 				v.add_child(r)
 			if lines.is_empty():
 				v.add_child(UiKit.label(Game.t("hint.nothing"), UiKit.FONT_SUB, UiKit.INK))
+			else:
+				Audio.play_lines(lines)
+				tree_exiting.connect(Audio.stop_voice)
 		"waiting":
 			var r2 := UiKit.rich(UiKit.FONT_SUB, UiKit.INK)
 			r2.text = "[i]%s[/i]" % Game.line("HINT-WAIT-BUSY")

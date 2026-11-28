@@ -4,6 +4,7 @@ extends Node
 signal state_changed            # bag / notebook / goals / hint state changed — HUD refreshes
 signal hint_ready
 signal language_changed
+signal game_event(kind: String, id: String)   # GameState.event re-emitted (given / attempt_wrong / attempt_ok / solved) — sounds
 
 const SAVE_PATH := "user://save_slot1.json"
 const SETTINGS_PATH := "user://settings.json"
@@ -15,7 +16,15 @@ var settings := {
 	"text_speed": "fast",          # instant / fast / normal (дизайн 3.9)
 	"debug_overlay": false,        # contours of hotspots + yaw/pitch
 	"debug_fast_hints": false,     # 5 min → N s
+	# sound (settings sliders 0…1) and «живая картинка»
+	"vol_music": 0.8,
+	"vol_ambience": 0.8,
+	"vol_sfx": 0.9,
+	"vol_voice": 1.0,
+	"voice_on": true,              # «Озвучка»: play the voice of lines when there is a file
+	"ambient_fx": true,            # «Анимация окружения»: leaves, fog, water, birds, lamps
 }
+var settings_path := SETTINGS_PATH   # tests use their own file
 var debug_build := OS.is_debug_build()
 var current_puzzle := ""         # puzzle screen open now ("" if none) — for "ready" hints
 var last_save_error := ""
@@ -88,12 +97,20 @@ func set_language(l: String) -> void:
 # ------------------------------------------------------------ game lifecycle
 
 func new_game(level: String) -> void:
-	state = GameState.new(data, level)
+	_set_state(GameState.new(data, level))
 	current_puzzle = ""
+
+
+func _set_state(st: GameState) -> void:
+	state = st
+	state.event.connect(func(kind: String, id: String) -> void: game_event.emit(kind, id))
 
 
 ## Debug "start from a point": skip the prologue, mark puzzles solved (owner build only).
 func new_game_at(level: String, sp: Dictionary) -> void:
+	var audio := get_node_or_null("/root/Audio")
+	if audio:
+		audio.events_muted = true      # filling the state is not «a new clue» for the ears
 	new_game(level)
 	var intro := data.event("EV-INTRO")
 	for it in intro.get("give_at_start", []):
@@ -115,6 +132,8 @@ func new_game_at(level: String, sp: Dictionary) -> void:
 	state.tutorial["done"] = true
 	state.vp = sp.get("vp", "VP-GATE-1")
 	state.news = {"bag": 0, "notebook": 0}
+	if audio:
+		audio.events_muted = false
 
 
 func _apply_gate_dialog_end() -> void:
@@ -163,7 +182,7 @@ func load_game() -> bool:
 		last_save_error = err
 		push_warning("save rejected: " + err)
 		return false
-	state = st
+	_set_state(st)
 	current_puzzle = ""
 	return true
 
@@ -180,15 +199,15 @@ func _read_json(path: String) -> Dictionary:
 	return parsed if typeof(parsed) == TYPE_DICTIONARY else {}
 
 
-func _load_settings() -> void:
-	var d := _read_json(SETTINGS_PATH)
+func _load_settings() -> void:  # public for tests: load_settings()
+	var d := _read_json(settings_path)
 	for k in d.keys():
 		if settings.has(k):
 			settings[k] = d[k]
 
 
 func save_settings() -> void:
-	var f := FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	var f := FileAccess.open(settings_path, FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify(settings))
 
@@ -219,3 +238,7 @@ func export_protocol() -> String:
 static func format_time(sec: float) -> String:
 	var s := int(sec)
 	return "%d:%02d:%02d" % [s / 3600, (s / 60) % 60, s % 60]
+
+
+func load_settings() -> void:
+	_load_settings()

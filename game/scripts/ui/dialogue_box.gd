@@ -121,11 +121,13 @@ func play(line_ids: Array, play_mode: String = "portraits") -> void:
 func _next() -> void:
 	_i += 1
 	if _i >= lines.size():
+		Audio.stop_voice()
 		finished.emit()
 		queue_free()
 		return
 	var id: String = lines[_i]
 	Game.state.note_line(id)
+	Audio.play_line(id)                    # voice of the line (if any); the next tap stops it
 	_changed_at = Time.get_ticks_msec()
 	_pending_tap = false
 	_more.restart()

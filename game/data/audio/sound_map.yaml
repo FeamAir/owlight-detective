@@ -1,0 +1,119 @@
+# Звук среза 01: какой звук на какое событие, точку обзора, экран и поверхность (решение владельца №23).
+# Правит звукорежиссёр; программист не нужен. Проверка и сборка — game/tools/data_build.py (как весь контент).
+#
+# Файлы лежат в game/assets/audio/. Путь пишется от этой папки, расширение можно не писать:
+#   ui/ui_tap  →  game/assets/audio/ui/ui_tap.ogg  (ищется .ogg, затем .wav, затем .mp3)
+# Нет файла — игра молча пропускает звук (в отладочной сборке — одно предупреждение в журнал на файл),
+# data_build.py печатает список недостающих файлов предупреждением, сборку это не останавливает.
+#
+# Шины (громкость каждой — ползунок в настройках): Music «Музыка», Ambience «Окружение», SFX «Звуки»,
+# UI (интерфейс, идёт через SFX — его тоже регулирует «Звуки»), Voice «Голос». Master — общий выход.
+#
+# Звук события:  { files: [a, b, …], bus: UI|SFX|Ambience|Music|Voice, volume_db: 0, pitch_var: 0.0, cooldown_s: 0.15 }
+#   files      — один или несколько вариантов; каждый раз берётся случайный (не тот же, что в прошлый раз)
+#   volume_db  — поправка громкости файла (дБ, отрицательная — тише)
+#   pitch_var  — случайный разброс высоты (0.05 = ±5 %), чтобы повторы не звучали одинаково
+#   cooldown_s — то же событие чаще не звучит (несколько улик за раз → один звук)
+
+defaults:
+  crossfade_s: 1.5            # смена окружения при переходе между точками: плавный кроссфейд (1–2 с)
+  bus_db: { Music: 0, Ambience: 0, SFX: 0, UI: -2, Voice: 0 }
+
+# ------------------------------------------------------------------ события
+# Имена событий фиксированы (их посылает игра): ui_tap, ui_back, notebook_open/close, bag_open/close, map_open/close,
+# item_new, clue_new, goal_new, thought_ready, hint_wait, puzzle_wrong, puzzle_solved, move, slice_end.
+events:
+  ui_tap:        { files: [ui/ui_tap], bus: UI, volume_db: -3, pitch_var: 0.04, cooldown_s: 0.05 }
+  ui_back:       { files: [ui/ui_back], bus: UI, volume_db: -3 }
+  notebook_open: { files: [ui/ui_notebook_open], bus: UI }
+  notebook_close: { files: [ui/ui_notebook_close], bus: UI }
+  bag_open:      { files: [ui/ui_bag_open], bus: UI }
+  bag_close:     { files: [ui/ui_bag_close], bus: UI }
+  map_open:      { files: [ui/ui_page_turn], bus: UI }
+  map_close:     { files: [ui/ui_page_turn], bus: UI, volume_db: -4 }
+  item_new:      { files: [ui/ui_item_pickup], bus: UI, cooldown_s: 0.3 }        # предмет в сумку
+  clue_new:      { files: [ui/ui_clue_new], bus: UI, cooldown_s: 0.4 }           # запись в блокнот (улика, документ, снимок, код, вопрос)
+  goal_new:      { files: [ui/ui_goal_new], bus: UI, cooldown_s: 0.4 }           # новая цель
+  thought_ready: { files: [ui/ui_thought_ready], bus: UI }                       # «Мысли» готовы
+  hint_wait:     { files: [ui/ui_hint_wait], bus: UI }                           # запрос «Мыслей» с ожиданием
+  puzzle_wrong:  { files: [sfx/sting_fail_soft], bus: SFX, cooldown_s: 0.3 }     # головоломка: неверно
+  puzzle_solved: { files: [sfx/sting_solve_01, sfx/sting_solve_02, sfx/sting_solve_03], bus: SFX }   # верно
+  move:          { files: [ui/ui_move_tick], bus: UI, volume_db: -6 }            # тихий «тик» перехода (под шагами)
+  slice_end:     { files: [sfx/sting_slice_end], bus: SFX }
+
+# Экраны-слои, которые звучат при открытии и закрытии (имя класса экрана → события выше)
+overlays:
+  NotebookPanel: { open: notebook_open, close: notebook_close }
+  BagPanel:      { open: bag_open, close: bag_close }
+  MapPanel:      { open: map_open, close: map_close }
+
+# ------------------------------------------------------------------ шаги
+# Поверхность берётся так: у перехода в world/viewpoints.yaml поле surface (если есть) → иначе surface точки,
+# куда идём (viewpoints ниже) → иначе default_surface.
+default_surface: gravel
+surfaces:
+  gravel: { files: [sfx/step_gravel_01, sfx/step_gravel_02, sfx/step_gravel_03, sfx/step_gravel_04], steps: 4, interval_s: 0.27, pitch_var: 0.05 }
+  grass:  { files: [sfx/step_grass_01, sfx/step_grass_02, sfx/step_grass_03, sfx/step_grass_04], steps: 4, interval_s: 0.29, pitch_var: 0.05 }
+  wood:   { files: [sfx/step_wood_01, sfx/step_wood_02, sfx/step_wood_03, sfx/step_wood_04], steps: 4, interval_s: 0.3, pitch_var: 0.04 }
+  tile:   { files: [sfx/step_tile_01, sfx/step_tile_02, sfx/step_tile_03, sfx/step_tile_04], steps: 4, interval_s: 0.28, pitch_var: 0.04 }
+
+# ------------------------------------------------------------------ окружение по точкам обзора
+# ambience — бесшовные петли (играют по кругу, при переходе — кроссфейд; общий для двух точек слой не прерывается).
+#   { file: amb/…, volume_db: 0, only_if: <условие> }   only_if — как в остальных данных (difficulty.hard, solved.PZ-…)
+# spots — редкие точечные звуки окружения (вороны, свисток поезда): { files: […], every_s: [от, до], volume_db }
+viewpoints:
+  VP-GATE-1:
+    surface: gravel
+    ambience:
+      - { file: amb/amb_wind_light_loop, volume_db: -2 }
+      - { file: amb/amb_leaves_loop, volume_db: -5 }
+    spots:
+      - { files: [amb/amb_crow_far_01, amb/amb_crow_far_02, amb/amb_crow_far_03], every_s: [18, 45], volume_db: -6 }
+      - { files: [amb/amb_train_whistle_far], every_s: [90, 180], volume_db: -10 }
+  VP-GATE-2:
+    surface: wood
+    ambience:
+      - { file: amb/amb_gatehouse_room_loop, volume_db: 0 }
+      - { file: amb/amb_gatehouse_recorders_loop, volume_db: -4 }
+      - { file: amb/amb_wallclock_tick_loop, volume_db: -3, only_if: difficulty.hard }
+  VP-ALLEY-1:
+    surface: gravel
+    ambience:
+      - { file: amb/amb_wind_light_loop, volume_db: -4 }
+      - { file: amb/amb_leaves_loop, volume_db: -4 }
+      - { file: amb/amb_fountain_trickle_loop, volume_db: -6 }
+      - { file: amb/amb_drip_barrel_loop, volume_db: -8 }
+    spots:
+      - { files: [amb/amb_jackdaw_far_01, amb/amb_jackdaw_far_02], every_s: [20, 50], volume_db: -8 }
+  VP-PATH-1:
+    surface: grass
+    ambience:
+      - { file: amb/amb_wind_lake_loop, volume_db: -3 }
+      - { file: amb/amb_leaves_loop, volume_db: -7 }
+    spots:
+      - { files: [amb/amb_crow_far_01, amb/amb_crow_far_02, amb/amb_crow_far_03], every_s: [20, 50], volume_db: -8 }
+  VP-PIER-1:
+    surface: wood
+    ambience:
+      - { file: amb/amb_wind_lake_loop, volume_db: -2 }
+      - { file: amb/amb_water_pier_loop, volume_db: -2 }
+      - { file: amb/amb_drip_after_rain_loop, volume_db: -10 }
+    spots:
+      - { files: [amb/amb_crow_far_01, amb/amb_crow_far_02], every_s: [25, 60], volume_db: -10 }
+
+# ------------------------------------------------------------------ экраны без панорамы
+screens:
+  menu:
+    ambience: [ { file: amb/amb_wind_light_loop, volume_db: -8 } ]
+  intro:
+    ambience: [ { file: amb/amb_station_fog_loop, volume_db: -4 } ]
+  end:
+    ambience: [ { file: amb/amb_wind_light_loop, volume_db: -10 } ]
+
+# ------------------------------------------------------------------ голос реплик
+# У реплики (lines/lines_ru_en.yaml) поля audio_ru / audio_en — путь к файлу от game/assets/audio/.
+# Если поле пустое, ищется файл по шаблону auto_path ({lang} — ru/en, {id} — ID реплики): так временную
+# озвучку можно просто положить в папку, не правя реплики. Голос останавливается, когда игрок листает дальше.
+voice:
+  auto_path: "voice/{lang}/{id}"
+  duck_db: -6                # пока звучит голос, окружение и музыка тише на столько дБ

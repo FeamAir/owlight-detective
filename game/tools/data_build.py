@@ -88,6 +88,9 @@ def load_all(rep: Report) -> dict:
     anchors_path = DATA_DIR / "world" / "pano_anchors.yaml"
     data["pano_anchors"] = load_yaml("world/pano_anchors.yaml") if anchors_path.exists() else {}
     data["nodes"] = by_id(data["progression"]["nodes"], "id", "progression.nodes", rep)
+    data["audio"] = load_yaml("audio/sound_map.yaml") if (DATA_DIR / "audio" / "sound_map.yaml").exists() else {}
+    data["ambient_fx_src"] = load_yaml("world/ambient_fx.yaml") if (DATA_DIR / "world" / "ambient_fx.yaml").exists() else {}
+    data["pano_fx"] = load_yaml("world/pano_fx.yaml") if (DATA_DIR / "world" / "pano_fx.yaml").exists() else {}
     return data
 
 
@@ -629,6 +632,146 @@ def check_graph(d: dict, rep: Report) -> dict:
     return {"states": len(seen), "max_front": max_front}
 
 
+# ---------------------------------------------------------------- sound and «живая картинка»
+
+AUDIO_DIR = GAME_DIR / "assets" / "audio"
+AUDIO_EXT = (".ogg", ".wav", ".mp3")
+AUDIO_BUSES = ("Music", "Ambience", "SFX", "UI", "Voice")
+AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_open", "bag_close", "map_open", "map_close",
+                "item_new", "clue_new", "goal_new", "thought_ready", "hint_wait", "puzzle_wrong", "puzzle_solved",
+                "move", "slice_end")
+
+
+def audio_file_exists(rel: str) -> bool:
+    p = AUDIO_DIR / rel
+    if p.suffix in AUDIO_EXT:
+        return p.exists()
+    return any(p.with_name(p.name + e).exists() for e in AUDIO_EXT)
+
+
+def check_audio(d: dict, rep: Report) -> None:
+    """data/audio/sound_map.yaml: known buses, events, surfaces, viewpoints and conditions. Missing sound files are
+    only warnings (the game skips them silently) — the sound designer adds files step by step."""
+    a = d.get("audio") or {}
+    missing: set[str] = set()
+
+    def files(lst, where: str) -> None:
+        if not isinstance(lst, list) or not lst:
+            rep.err(f"{where}: 'files' must be a non-empty list")
+            return
+        for f in lst:
+            if not isinstance(f, str):
+                rep.err(f"{where}: file name must be a string: {f}")
+            elif not audio_file_exists(f):
+                missing.add(f)
+
+    def bus(b, where: str) -> None:
+        if b is not None and b not in AUDIO_BUSES:
+            rep.err(f"{where}: unknown bus {b} (buses: {', '.join(AUDIO_BUSES)})")
+
+    def layers(lst, where: str) -> None:
+        for i, ly in enumerate(lst or []):
+            w = f"{where}.ambience[{i}]"
+            if not isinstance(ly, dict) or not isinstance(ly.get("file"), str):
+                rep.err(f"{w}: needs file")
+                continue
+            if not audio_file_exists(ly["file"]):
+                missing.add(ly["file"])
+            if ly.get("only_if") is not None:
+                check_condition(d, rep, ly["only_if"], w)
+
+    for b in (a.get("defaults", {}).get("bus_db") or {}):
+        bus(b, "audio.defaults.bus_db")
+    for name, ev in (a.get("events") or {}).items():
+        w = f"audio.events.{name}"
+        if name not in AUDIO_EVENTS:
+            rep.warn(f"{w}: the game never sends this event (known: {', '.join(AUDIO_EVENTS)})")
+        files(ev.get("files"), w)
+        bus(ev.get("bus"), w)
+    for cls, ov in (a.get("overlays") or {}).items():
+        for k in ("open", "close"):
+            if ov.get(k) is not None and ov[k] not in (a.get("events") or {}):
+                rep.err(f"audio.overlays.{cls}.{k}: unknown event {ov[k]}")
+    surfaces = a.get("surfaces") or {}
+    for name, sf in surfaces.items():
+        files(sf.get("files"), f"audio.surfaces.{name}")
+    if a and a.get("default_surface") not in surfaces:
+        rep.err(f"audio.default_surface: unknown surface {a.get('default_surface')}")
+    for vid, v in (a.get("viewpoints") or {}).items():
+        w = f"audio.viewpoints.{vid}"
+        if vid not in d["viewpoints"]:
+            rep.err(f"{w}: unknown viewpoint")
+        if v.get("surface") is not None and v["surface"] not in surfaces:
+            rep.err(f"{w}: unknown surface {v['surface']}")
+        layers(v.get("ambience"), w)
+        for i, sp in enumerate(v.get("spots") or []):
+            files(sp.get("files"), f"{w}.spots[{i}]")
+            ev = sp.get("every_s")
+            if not (isinstance(ev, list) and len(ev) == 2 and 0 < ev[0] <= ev[1]):
+                rep.err(f"{w}.spots[{i}]: every_s must be [min, max] seconds")
+    for sid, sc in (a.get("screens") or {}).items():
+        layers(sc.get("ambience"), f"audio.screens.{sid}")
+    for vid, vp in d["viewpoints"].items():
+        for ex in vp.get("exits", []) or []:
+            if ex.get("surface") is not None and ex["surface"] not in surfaces:
+                rep.err(f"viewpoint {vid}: exit to {ex.get('to')}: unknown surface {ex['surface']}")
+    for lid, ln in d["lines"].items():
+        for f in ("audio_ru", "audio_en"):
+            if ln.get(f) and not audio_file_exists(ln[f]):
+                rep.warn(f"line {lid}: {f} file not found: {ln[f]}")
+    if missing:
+        rep.warn(f"audio: {len(missing)} sound file(s) not in game/assets/audio yet (skipped in game): "
+                 + ", ".join(sorted(missing)))
+
+
+FX_KEYS = ("leaves", "fog", "water", "crowns", "birds", "lamps")
+
+
+def build_ambient_fx(d: dict, rep: Report) -> dict:
+    """world/ambient_fx.yaml (what is on, how strong) + generated world/pano_fx.yaml (mask image, crown sectors, lamps)
+    → per viewpoint block for the game."""
+    src = (d.get("ambient_fx_src") or {}).get("viewpoints") or {}
+    gen = (d.get("pano_fx") or {}).get("viewpoints") or {}
+    out = {}
+    for vid, cfg in src.items():
+        w = f"ambient_fx.{vid}"
+        if vid not in d["viewpoints"]:
+            rep.err(f"{w}: unknown viewpoint")
+            continue
+        for k in cfg:
+            if k not in FX_KEYS:
+                rep.err(f"{w}: unknown effect '{k}' (known: {', '.join(FX_KEYS)})")
+        g = gen.get(vid)
+        if g is None:
+            rep.err(f"{w}: no effect mask for this viewpoint — run game/tools/render_fx_masks.sh")
+            continue
+        mask_file = GAME_DIR / "assets" / "pano_fx" / f"{g['mask']}.png"
+        if not mask_file.exists():
+            rep.err(f"{w}: mask image missing: {mask_file.relative_to(GAME_DIR)}")
+        e = {"mask": g["mask"]}
+        for k in ("fog", "water", "crowns", "birds"):
+            if k in cfg:
+                e[k] = dict(cfg[k])
+        if "leaves" in cfg:
+            lv = dict(cfg["leaves"])
+            if int(lv.get("count", 0)) > 24:
+                rep.err(f"{w}.leaves: count ≤ 24 (weak phones)")
+            if not lv.get("sectors"):
+                lv["sectors"] = g.get("crown_sectors", [])
+            if not lv["sectors"]:
+                rep.warn(f"{w}.leaves: no tree crowns seen from this viewpoint — leaves will not fall")
+            e["leaves"] = lv
+        if "lamps" in cfg:
+            lamps = []
+            for lp in g.get("lamps", []):
+                lamps.append({**lp, "flicker": cfg["lamps"].get("flicker", 0.5), "sway_deg": cfg["lamps"].get("sway_deg", 0)})
+            if not lamps:
+                rep.warn(f"{w}.lamps: no lamp is seen from this viewpoint")
+            e["lamps"] = lamps
+        out[vid] = e
+    return out
+
+
 # ---------------------------------------------------------------- main
 
 def main() -> int:
@@ -649,6 +792,8 @@ def main() -> int:
     check_puzzle_values(d, rep)
     check_codes_unique(d, rep)
     graph = check_graph(d, rep)
+    check_audio(d, rep)
+    d["ambient_fx"] = build_ambient_fx(d, rep)
 
     lines = d["lines"].values()
     no_en = sum(1 for ln in lines if ln.get("text_en") is None)
@@ -668,6 +813,7 @@ def main() -> int:
     if not args.check:
         del d["nodes"]  # GDScript builds its own index from progression.nodes
         del d["pano_anchors"]  # the game needs only d["map"]; angles are already in viewpoints/hotspots
+        del d["ambient_fx_src"], d["pano_fx"]  # merged into d["ambient_fx"]
         OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
         OUT_FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         if not args.quiet:

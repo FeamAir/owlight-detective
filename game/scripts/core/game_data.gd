@@ -58,6 +58,14 @@ func node(id: String) -> Dictionary: return nodes_by_id.get(id, {})
 func layout(id: String) -> Dictionary: return raw.get("layouts", {}).get(id, {})
 func map_data() -> Dictionary: return raw.get("map", {})
 func map_vp(id: String) -> Dictionary: return map_data().get("viewpoints", {}).get(id, {})
+## «Живая картинка» of a viewpoint (world/ambient_fx.yaml + generated world/pano_fx.yaml); {} = none.
+func ambient_fx(vp_id: String) -> Dictionary: return raw.get("ambient_fx", {}).get(vp_id, {})
+
+
+func fx_mask(vp_id: String) -> Texture2D:
+	var m := str(ambient_fx(vp_id).get("mask", ""))
+	var p := "res://assets/pano_fx/%s.png" % m
+	return load(p) as Texture2D if m != "" and ResourceLoader.exists(p) else null
 
 
 ## Same world direction seen from another viewpoint: yaw is relative to the viewpoint's heading

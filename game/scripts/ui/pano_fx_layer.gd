@@ -1,0 +1,150 @@
+class_name PanoFxLayer
+extends Control
+## «Живая картинка» over the panorama, the part that is not in the shader: falling leaves and a distant bird.
+## Leaves live in world directions (yaw/pitch), so they stay where the trees are when the player turns the head:
+## they start under the crowns (sectors from world/pano_fx.yaml, generated from the 3D blockout) and fall past the
+## camera. Birds now and then cross the sky near the current view. Everything is drawn with a few polygons —
+## no textures, no particles node; ~0.1 ms CPU per frame. Configured by PanoramaView.set_fx (world/ambient_fx.yaml).
+
+const LEAF_COLORS := [Color("#C39A3E"), Color("#A4472F"), Color("#B8762F"), Color("#6E6233"), Color("#D0A955")]
+
+var view: PanoramaView
+var rng := RandomNumberGenerator.new()
+var leaves: Array = []            # [{yaw, pitch, fall, drift, phase, size, spin, rot, col, near}]
+var birds: Array = []             # [{yaw, pitch, vyaw, vpitch, life, size, flap}]
+var _sectors: Array = []          # [[yaw, weight]]
+var _sector_total := 0.0
+var _leaf_count := 0
+var _leaf_speed := 1.0
+var _bird_every := Vector2.ZERO   # seconds, min/max; 0 = no birds
+var _bird_pitch := Vector2(8, 22)
+var _bird_t := 0.0
+var _time := 0.0
+
+
+func _init() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rng.randomize()
+
+
+## cfg = the viewpoint's leaves/birds blocks; empty → nothing.
+func configure(leaves_cfg: Dictionary, birds_cfg: Dictionary) -> void:
+	leaves.clear()
+	birds.clear()
+	_sectors = leaves_cfg.get("sectors", [])
+	_sector_total = 0.0
+	for s in _sectors:
+		_sector_total += float(s[1])
+	_leaf_count = int(leaves_cfg.get("count", 0)) if _sector_total > 0.0 else 0
+	_leaf_speed = float(leaves_cfg.get("speed", 1.0))
+	for i in _leaf_count:
+		leaves.append(_new_leaf(true))
+	var every: Array = birds_cfg.get("every_s", [])
+	_bird_every = Vector2(float(every[0]), float(every[1])) if every.size() == 2 else Vector2.ZERO
+	var bp: Array = birds_cfg.get("pitch", [8, 22])
+	_bird_pitch = Vector2(float(bp[0]), float(bp[1]))
+	_bird_t = rng.randf_range(4.0, maxf(5.0, _bird_every.x)) if _bird_every.y > 0.0 else 0.0
+
+
+func active() -> bool:
+	return _leaf_count > 0 or _bird_every.y > 0.0
+
+
+func _pick_sector_yaw() -> float:
+	# most leaves fall where the player looks (if trees are there) — few leaves, but always some in view
+	if view != null and rng.randf() < 0.65:
+		var half := view.vfov * 0.5 * maxf(size.x / maxf(size.y, 1.0), 1.0) + 8.0
+		var near: Array = _sectors.filter(func(s: Array) -> bool: return absf(PanoMath.yaw_delta(view.yaw, float(s[0]))) < half)
+		if not near.is_empty():
+			var s2: Array = near[rng.randi() % near.size()]
+			return float(s2[0]) + rng.randf_range(-6.0, 6.0)
+	var r := rng.randf() * _sector_total
+	for s in _sectors:
+		r -= float(s[1])
+		if r <= 0.0:
+			return float(s[0]) + rng.randf_range(-6.0, 6.0)
+	return float(_sectors[0][0])
+
+
+func _new_leaf(scatter: bool) -> Dictionary:
+	var near := rng.randf()
+	return {
+		"yaw": _pick_sector_yaw(),
+		"pitch": rng.randf_range(-30.0, 30.0) if scatter else rng.randf_range(18.0, 34.0),
+		"fall": lerpf(2.2, 6.5, near) * rng.randf_range(0.8, 1.2),       # deg/s
+		"drift": rng.randf_range(-1.5, 1.5),
+		"phase": rng.randf() * TAU,
+		"size": lerpf(9.0, 24.0, near),
+		"spin": rng.randf_range(1.5, 4.0) * (1.0 if rng.randf() < 0.5 else -1.0),
+		"rot": rng.randf() * TAU,
+		"col": LEAF_COLORS[rng.randi() % LEAF_COLORS.size()],
+		"near": near,
+	}
+
+
+func step(delta: float) -> void:
+	_time += delta
+	for i in leaves.size():
+		var l: Dictionary = leaves[i]
+		l["pitch"] -= l["fall"] * _leaf_speed * delta
+		l["yaw"] += (l["drift"] + sin(_time * 1.3 + l["phase"]) * 3.0 * (0.4 + l["near"])) * _leaf_speed * delta
+		l["rot"] += l["spin"] * delta
+		if l["pitch"] < -38.0:
+			leaves[i] = _new_leaf(false)
+	if _bird_every.y > 0.0:
+		_bird_t -= delta
+		if _bird_t <= 0.0:
+			_spawn_birds()
+			_bird_t = rng.randf_range(_bird_every.x, _bird_every.y)
+	for b in birds:
+		b["yaw"] += b["vyaw"] * delta
+		b["pitch"] += b["vpitch"] * delta
+		b["life"] -= delta
+	birds = birds.filter(func(b: Dictionary) -> bool: return b["life"] > 0.0)
+	queue_redraw()
+
+
+## One to three birds crossing the sky, starting just outside the current view so the player tends to see them.
+func _spawn_birds() -> void:
+	if view == null:
+		return
+	var dir := 1.0 if rng.randf() < 0.5 else -1.0
+	var half := view.vfov * 0.5 * maxf(size.x / maxf(size.y, 1.0), 1.0)
+	var yaw0 := view.yaw - dir * (half + rng.randf_range(4.0, 14.0))
+	var pitch0 := rng.randf_range(_bird_pitch.x, _bird_pitch.y)
+	var speed := rng.randf_range(7.0, 11.0)      # deg/s: far away, slow
+	var n := 1 + int(rng.randf() < 0.45) + int(rng.randf() < 0.25)
+	for k in n:
+		birds.append({"yaw": yaw0 - dir * k * rng.randf_range(2.0, 4.0), "pitch": pitch0 + rng.randf_range(-1.5, 1.5),
+			"vyaw": dir * speed, "vpitch": rng.randf_range(-0.4, 0.6), "life": (2.0 * half + 30.0) / speed,
+			"size": rng.randf_range(7.0, 11.0), "flap": rng.randf_range(7.0, 10.0) + k})
+
+
+func _draw() -> void:
+	if view == null:
+		return
+	for l in leaves:
+		var s := view.screen_pos(l["yaw"], l["pitch"])
+		if not s["visible"]:
+			continue
+		var p: Vector2 = s["pos"]
+		var sz: float = l["size"]
+		var tumble := absf(cos(l["rot"] * 0.7)) * 0.6 + 0.4      # the leaf turns its edge to the camera
+		var a: float = l["rot"]
+		var ax := Vector2(cos(a), sin(a)) * sz
+		var ay := Vector2(-sin(a), cos(a)) * sz * 0.55 * tumble
+		var col: Color = l["col"]
+		col.a = lerpf(0.55, 0.95, l["near"])
+		draw_colored_polygon(PackedVector2Array([p - ax, p - ay, p + ax * 0.9, p + ay]), col)
+		draw_line(p - ax * 1.15, p + ax * 0.9, Color(col.darkened(0.45), col.a), 1.0)
+	for b in birds:
+		var s2 := view.screen_pos(b["yaw"], b["pitch"])
+		if not s2["visible"]:
+			continue
+		var c: Vector2 = s2["pos"]
+		var w: float = b["size"]
+		var f := sin(_time * b["flap"]) * 0.8
+		var col2 := Color(0.16, 0.17, 0.19, 0.75)
+		var l1 := c + Vector2(-w, -w * 0.35 * f - w * 0.1)
+		var r1 := c + Vector2(w, -w * 0.35 * f - w * 0.1)
+		draw_polyline(PackedVector2Array([l1, c + Vector2(-w * 0.45, -w * 0.2 * f), c, c + Vector2(w * 0.45, -w * 0.2 * f), r1]), col2, 2.0, true)

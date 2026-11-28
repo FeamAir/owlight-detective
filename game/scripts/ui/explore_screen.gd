@@ -174,8 +174,15 @@ func _load_vp(vp_id: String) -> void:
 	var vp := Game.data.viewpoint(vp_id)
 	pano.set_texture(Game.data.texture("pano", vp.get("panorama", "")))
 	pano.reset_marks()
+	apply_fx(vp_id)
 	_set_targets(vp_id)
 	_show_place(vp_id)
+	Audio.set_viewpoint(vp_id)
+
+
+## «Живая картинка» of the viewpoint, if the setting «Анимация окружения» is on.
+func apply_fx(vp_id: String) -> void:
+	pano.set_fx(Game.data.ambient_fx(vp_id), Game.data.fx_mask(vp_id), bool(Game.settings.get("ambient_fx", true)))
 
 
 ## Short caption with the place name when arriving at a viewpoint.
@@ -241,6 +248,7 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	_tutorial_event("exit")
 	var tw := create_tween()
 	tw.tween_property(_fade, "color:a", 1.0, FADE)
+	Audio.footsteps(Game.state.vp, vp_id)
 	await tw.finished
 	var first := not Game.state.has("vp." + vp_id)
 	var from_vp := Game.state.vp
@@ -439,6 +447,7 @@ func _confirm_end(res: Dictionary) -> void:
 
 func _finish_slice() -> void:
 	_busy = true
+	Audio.play("slice_end")
 	Game.state.set_flag("ev.EV-SLICE-END")
 	var tw := create_tween()
 	tw.tween_interval(1.6)
@@ -457,6 +466,7 @@ func _on_hint() -> void:
 		"show":
 			_open(HintCard.new().setup("thought", r["lines"]))
 		"wait_started":
+			Audio.play("hint_wait")
 			say(r["lines"])
 			if not Game.state.has("tut.UI-TUT-08"):
 				Game.state.set_flag("tut.UI-TUT-08")
@@ -510,6 +520,7 @@ func open_pause() -> void:
 		Game.autosave()
 		request_main_menu.emit())
 	p.settings_changed.connect(func() -> void:
+		apply_fx(Game.state.vp)
 		_set_targets(Game.state.vp)
 		_refresh_hud())
 	_open(p)
@@ -533,6 +544,8 @@ func _process(delta: float) -> void:
 		_sub_time -= delta
 		if _sub_time <= 0.0:
 			_sub_panel.visible = false
+			if _sub_queue.is_empty():
+				Audio.stop_voice()
 	elif not _sub_queue.is_empty():
 		var id: String = _sub_queue.pop_front()
 		Game.state.note_line(id)
@@ -544,6 +557,9 @@ func _process(delta: float) -> void:
 			_sub_text.text = "[color=#F2C98A]%s:[/color] %s" % [Game.speaker_name(id), text]
 		_sub_panel.visible = true
 		_sub_time = maxf(3.0, 1.5 + 0.06 * Game.line(id).length())
+		var voice := Audio.play_line(id)          # temporary voice, if there is a file; the next line stops it
+		if voice > 0.0:
+			_sub_time = maxf(_sub_time, voice + 0.4)
 	# toasts
 	if _toast_time > 0.0:
 		_toast_time -= delta

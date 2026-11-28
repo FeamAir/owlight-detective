@@ -25,6 +25,8 @@ func _set_screen(c: Control) -> void:
 
 func show_main_menu() -> void:
 	Game.current_puzzle = ""
+	Audio.stop_voice()
+	Audio.set_screen("menu")
 	var m := MainMenu.new()
 	m.continue_game.connect(_continue)
 	m.new_game.connect(_choose_difficulty)
@@ -44,6 +46,7 @@ func _choose_difficulty() -> void:
 
 func _start_new(level: String) -> void:
 	Game.new_game(level)
+	Audio.set_screen("intro")
 	var intro := IntroPlayer.new()
 	intro.finished.connect(func() -> void:
 		Game.finish_intro()
@@ -70,6 +73,7 @@ func _explore(fresh: bool) -> void:
 
 
 func _show_end() -> void:
+	Audio.set_screen("end")
 	var s := EndScreen.new()
 	s.back_to_slice.connect(func() -> void:
 		Game.state.slice_ended = false

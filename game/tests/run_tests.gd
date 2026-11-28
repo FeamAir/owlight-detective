@@ -10,10 +10,15 @@ const TEST_FILES := [
 	"res://tests/test_content.gd",
 	"res://tests/test_puzzles.gd",
 	"res://tests/test_world.gd",
+	"res://tests/test_audio.gd",
 ]
 
 
 func _initialize() -> void:
+	_run.call_deferred()       # inside the running tree: nodes (AudioManager) need it
+
+
+func _run() -> void:
 	var data := GameData.new()
 	if not data.load_file():
 		printerr("FATAL: ", data.load_error)

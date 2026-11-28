@@ -84,6 +84,7 @@ func _run() -> void:
 	else:
 		_pano.set_texture(Game.data.texture("pano", vp.get("panorama", "")))
 	_pano.look_at_angles(0, 2)
+	Audio.set_viewpoint(str(vp.get("id", "VP-GATE-1")))
 	_pano.blur = 0.0025
 	_pano.dim = 0.35
 	var box2 := DialogueBox.new()

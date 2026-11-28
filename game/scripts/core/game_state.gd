@@ -6,6 +6,10 @@ extends RefCounted
 ## Flags (slice-01-spec 8): seen.<id>, solved.<PZ>, has.<IT> (from the bag), ev.<EV>, vp.<VP> (visited),
 ## line.<DLG> (was shown), difficulty.<level>, gate.<GT> (open).
 
+## Something happened that the player should hear (AudioManager via Game.game_event):
+## given (id), attempt_wrong / attempt_ok (puzzle), solved (puzzle).
+signal event(kind: String, id: String)
+
 const SAVE_VERSION := 1
 const LINE_LOG_MAX := 50
 
@@ -120,6 +124,7 @@ func give(id: String) -> String:
 	if arr.has(id):
 		return ""
 	arr.append(id)
+	event.emit("given", id)
 	if coll == "bag":
 		news["bag"] = int(news.get("bag", 0)) + 1
 	else:
@@ -199,6 +204,7 @@ func stats_for(pz: String) -> Dictionary:
 func record_attempt(pz: String, correct: bool) -> void:
 	var s := stats_for(pz)
 	s["attempts"] = int(s["attempts"]) + 1
+	event.emit("attempt_ok" if correct else "attempt_wrong", pz)
 	if not correct:
 		s["errors"] = int(s["errors"]) + 1
 		errors += 1
@@ -211,6 +217,7 @@ func solve(pz: String) -> Array:
 	var node := data.node(pz)
 	set_flag("solved." + pz)
 	solved_order.append(pz)
+	event.emit("solved", pz)
 	var given: Array = []
 	for u in node.get("unlocks", []):
 		if give(u) != "":

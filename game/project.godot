@@ -15,6 +15,7 @@ config/quit_on_go_back=false
 [autoload]
 
 Game="*res://scripts/game.gd"
+Audio="*res://scripts/audio/audio_manager.gd"
 
 [display]
 

@@ -11,7 +11,9 @@ hotspots:
     vp: VP-GATE-1
     pos: { yaw: 36.5, pitch: -2.3, size_deg: 4.8 }
     action: { kind: puzzle, puzzle: PZ-GATE-01 }
-    on_first: { line: DLG-GATE-002, set: [seen.lock_engraving] }
+    on_first: { line: DLG-GATE-002, set: [seen.lock_engraving],
+                line_by_level: { easy: DLG-GATE-002-E, normal: DLG-GATE-002-N } }
+    # engine: v1.3 line_by_level — реплика по уровню вместо line (spec 5.1 п. 5); уровня нет в списке → line (С).
     after_solved: { kind: exit, to: VP-GATE-2 }
   - id: HS-GATE-ROAD
     vp: VP-GATE-1

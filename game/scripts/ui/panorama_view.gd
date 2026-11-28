@@ -49,6 +49,14 @@ var _last_tap_info := ""
 var _time := 0.0
 var _mark_seen_at := {}           # exit "to" → time the mark first came on screen in this visit (pulse)
 
+var fx: PanoFxLayer               # falling leaves, birds («живая картинка»)
+var fx_enabled := false            # the viewpoint has effects and the setting «Анимация окружения» is on
+var _fx_time := 0.0
+var _idle := 0.0                   # seconds without input — the idle frame cap saves battery
+
+var idle_fps := 30                 # frame cap while nobody touches the screen and effects run (0 = no cap)
+const IDLE_AFTER := 3.0
+
 const MARK_PULSE_TIME := 3.0      # strong pulse after a mark first appears on screen
 const MARK_LABEL_FONT := 30
 
@@ -62,6 +70,10 @@ func _ready() -> void:
 	_mat.shader = load("res://scripts/core/panorama.gdshader")
 	_rect.material = _mat
 	add_child(_rect)
+	fx = PanoFxLayer.new()
+	fx.view = self
+	UiKit.full_rect(fx)
+	add_child(fx)
 	_overlay = Control.new()
 	UiKit.full_rect(_overlay)
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -73,6 +85,56 @@ func _ready() -> void:
 
 func set_texture(tex: Texture2D) -> void:
 	_mat.set_shader_parameter("pano", tex)
+
+
+## «Живая картинка» of a viewpoint: cfg = GameData.ambient_fx(vp) (world/ambient_fx.yaml + generated pano_fx.yaml);
+## on = the setting «Анимация окружения». Empty cfg or off → the plain panorama, no extra work per frame.
+func set_fx(cfg: Dictionary, mask: Texture2D, on: bool) -> void:
+	fx_enabled = on and not cfg.is_empty() and mask != null
+	_mat.set_shader_parameter("fx_on", fx_enabled)
+	if not fx_enabled:
+		fx.configure({}, {})
+		fx.visible = false
+		_set_fps_cap(false)
+		return
+	_mat.set_shader_parameter("fx_mask", mask)
+	var water: Dictionary = cfg.get("water", {})
+	_mat.set_shader_parameter("water_ripple", float(water.get("ripple", 0.0)))
+	_mat.set_shader_parameter("water_glint", float(water.get("glint", 0.0)))
+	var fog: Dictionary = cfg.get("fog", {})
+	_mat.set_shader_parameter("fog_amount", float(fog.get("amount", 0.0)))
+	_mat.set_shader_parameter("fog_speed", float(fog.get("speed", 1.0)))
+	_mat.set_shader_parameter("fog_lake", float(fog.get("lake", 0.0)))
+	_mat.set_shader_parameter("crown_sway", float(cfg.get("crowns", {}).get("sway", 0.0)))
+	var lamps: Array = cfg.get("lamps", [])
+	var flick := 0.0
+	for i in 2:
+		var v := Vector4.ZERO
+		if i < lamps.size():
+			var l: Dictionary = lamps[i]
+			v = Vector4(deg_to_rad(float(l["yaw"])), deg_to_rad(float(l["pitch"])),
+				deg_to_rad(maxf(float(l.get("size_deg", 1.0)) * 0.5, 0.3)), deg_to_rad(float(l.get("sway_deg", 0.0))))
+			flick = maxf(flick, float(l.get("flicker", 0.0)))
+		_mat.set_shader_parameter("lamp%d" % i, v)
+	_mat.set_shader_parameter("lamp_flicker", flick)
+	fx.configure(cfg.get("leaves", {}), cfg.get("birds", {}))
+	fx.visible = fx.active()
+
+
+func _set_fps_cap(on: bool) -> void:
+	var want := idle_fps if on else 0
+	if Engine.max_fps != want:
+		Engine.max_fps = want
+
+
+func _exit_tree() -> void:
+	_set_fps_cap(false)
+
+
+func _input(ev: InputEvent) -> void:
+	if ev is InputEventScreenTouch or ev is InputEventScreenDrag or ev is InputEventMouseButton or ev is InputEventKey:
+		_idle = 0.0
+		_set_fps_cap(false)
 
 
 ## New viewpoint: marks pulse again when they first come on screen.
@@ -88,6 +150,13 @@ func look_at_angles(y: float, p: float) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if fx_enabled and blur <= 0.0:
+		_fx_time += delta
+		_mat.set_shader_parameter("fx_time", fposmod(_fx_time, 3600.0))
+		if fx.visible:
+			fx.step(delta)
+		_idle += delta
+		_set_fps_cap(_idle > IDLE_AFTER and _vel.length() < 0.5 and not _touch_down and is_visible_in_tree())
 	if _touch_down and not _moved and not _long_fired and _time - _touch_time >= LONG_PRESS:
 		_long_fired = true
 		long_pressed.emit(pick(_touch_start))
