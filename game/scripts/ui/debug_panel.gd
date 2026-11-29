@@ -13,7 +13,7 @@ var _level := "normal"
 
 func _ready() -> void:
 	add_child(UiKit.dim_layer(0.9))
-	var scroll := ScrollContainer.new()
+	var scroll := TouchScroll.new()
 	scroll.anchor_left = 0.15; scroll.anchor_right = 0.85; scroll.anchor_top = 0.04; scroll.anchor_bottom = 0.8
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)

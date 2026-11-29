@@ -28,7 +28,7 @@ func _ready() -> void:
 	paper.add_theme_stylebox_override("panel", UiKit.paper_box())
 	paper.anchor_left = 0.15; paper.anchor_right = 0.85; paper.anchor_top = 0.05; paper.anchor_bottom = 0.95
 	add_child(paper)
-	var scroll := ScrollContainer.new()
+	var scroll := TouchScroll.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	paper.add_child(scroll)
 	var v := VBoxContainer.new()

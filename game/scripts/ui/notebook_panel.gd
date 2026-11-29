@@ -1,10 +1,8 @@
 class_name NotebookPanel
 extends Overlay
 ## Clara's notebook (дизайн 3.8, spec 7.2): tabs on the left, content on the right.
-## Map page = the zone map (MapView); tap on a visited place → travel(vp).
+## Map page = the zone map (MapView), for orientation only (no travel, owner 29.11 п. 21).
 ## Not in slice build yet: "my notes", highlighting into Codes on normal/hard, compare mode.
-
-signal travel(vp_id: String)
 
 var _tab := "case"
 var _content: VBoxContainer
@@ -31,7 +29,7 @@ func _ready() -> void:
 	add_child(book)
 	var h := HBoxContainer.new()
 	book.add_child(h)
-	var tab_scroll := ScrollContainer.new()
+	var tab_scroll := TouchScroll.new()
 	tab_scroll.custom_minimum_size = Vector2(330, 0)
 	tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	h.add_child(tab_scroll)
@@ -45,7 +43,7 @@ func _ready() -> void:
 		var b := UiKit.button(Game.t("nb.tab." + t))
 		b.pressed.connect(_select.bind(t))
 		_tabs.add_child(b)
-	var scroll := ScrollContainer.new()
+	var scroll := TouchScroll.new()
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	h.add_child(scroll)
@@ -84,7 +82,6 @@ func _map() -> void:
 	map_view = MapView.new()
 	map_view.custom_minimum_size = Vector2(0, maxf(360.0, _scroll.size.y - 80.0))
 	map_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	map_view.travel.connect(func(vp_id: String) -> void: travel.emit(vp_id))
 	_content.add_child(map_view)
 	_text(Game.t("map.hint"), UiKit.INK.lightened(0.15), UiKit.FONT_UI - 4)
 

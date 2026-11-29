@@ -279,10 +279,7 @@ func stop_all() -> void:
 # ------------------------------------------------------------ footsteps
 
 ## Steps while the screen fades between two viewpoints (surface: exit → target viewpoint → default).
-func footsteps(from_vp: String, to_vp: String, travel: bool = false) -> String:
-	if travel:                           # fast travel on the map: not a walk, a page turn
-		play("page_turn")
-		return ""
+func footsteps(from_vp: String, to_vp: String) -> String:
 	var game := _game()
 	var surf := map.surface_for(game.data if game else null, from_vp, to_vp)
 	var spec := map.surface(surf)

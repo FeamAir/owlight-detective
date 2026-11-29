@@ -168,3 +168,41 @@ func test_front_door_wins_over_the_fountain_behind_it() -> void:
 		check(not Interactions.pano_targets(st, "VP-ALLEY-1")["exits"].filter(func(e: Dictionary) -> bool: return e.get("hotspot", "") != "")[0]["locked"],
 			"%s: with the key the mark is open" % lvl)
 	pv.free()
+
+
+## Playtest 29.11 (п. 8): the rain barrel opened an empty screen. Every close-up of the slice (zones and notebook
+## snapshots) shows a real picture of the object — rendered from the 3D blockout — not a flat placeholder.
+func test_no_closeup_is_an_empty_screen() -> void:
+	var assets := {}
+	for hid in data.ids("hotspots"):
+		var act: Dictionary = data.hotspot(hid).get("action", {})
+		if act.get("kind") == "closeup":
+			check(act.has("asset"), "%s: a close-up names its picture (else the generic one)" % hid)
+		if act.has("asset"):
+			assets[str(act["asset"])] = hid
+	for sid in data.ids("snapshots"):
+		var a := str(data.snapshot(sid).get("asset", ""))
+		if a.begins_with("cu_"):
+			assets[a] = sid
+	check(assets.size() >= 7, "close-ups found: %s" % str(assets.keys()))
+	for a in assets:
+		var p := data.texture_path("cu", a)
+		check(p.begins_with("res://assets/cu/"), "%s (%s): rendered close-up, got '%s'" % [a, assets[a], p])
+		if p == "":
+			continue
+		var tex: Texture2D = load(p)
+		var img: Image = tex.get_image() if tex else null
+		check(img != null and not img.is_empty(), "%s: picture loads" % a)
+		if img == null or img.is_empty():
+			continue
+		if img.is_compressed():
+			img.decompress()
+		# not a flat screen: the luminance varies across the picture
+		var lum: Array = []
+		for i in 12:
+			for j in 8:
+				var c := img.get_pixel(int(img.get_width() * (i + 0.5) / 12.0), int(img.get_height() * (j + 0.5) / 8.0))
+				lum.append(c.get_luminance())
+		var mean: float = lum.reduce(func(s: float, v: float) -> float: return s + v, 0.0) / lum.size()
+		var sd := sqrt(lum.reduce(func(s: float, v: float) -> float: return s + (v - mean) * (v - mean), 0.0) / lum.size())
+		check(sd > 0.06, "%s: the picture is not an empty screen (luminance sd %.3f)" % [a, sd])

@@ -266,14 +266,14 @@ func _set_targets(vp_id: String) -> void:
 	pano.show_debug = Game.debug_overlay_on()
 
 
-func _move_to(vp_id: String, lines: Array, travel: bool = false) -> void:
+func _move_to(vp_id: String, lines: Array) -> void:
 	if _busy:
 		return
 	_busy = true
 	_tutorial_event("exit")
 	var tw := create_tween()
 	tw.tween_property(_fade, "color:a", 1.0, FADE)
-	Audio.footsteps(Game.state.vp, vp_id, travel)
+	Audio.footsteps(Game.state.vp, vp_id)
 	await tw.finished
 	var first := not Game.state.has("vp." + vp_id)
 	var from_vp := Game.state.vp
@@ -355,27 +355,13 @@ func _handle(res: Dictionary) -> void:
 
 # ------------------------------------------------------------ map and notebook
 
+## The zone map is for orientation only: no travel from it (owner 29.11, п. 21 — the player walks by the marks).
 func open_map() -> void:
-	var m := MapPanel.new()
-	m.travel.connect(func(vp_id: String) -> void:
-		m.close()
-		travel_to(vp_id))
-	_open(m)
+	_open(MapPanel.new())
 
 
 func open_notebook() -> void:
-	var nb := NotebookPanel.new()
-	nb.travel.connect(func(vp_id: String) -> void:
-		nb.close()
-		travel_to(vp_id))
-	_open(nb)
-
-
-## Fast travel from the map: only to visited viewpoints (story-bible 7, дизайн 2.5).
-func travel_to(vp_id: String) -> void:
-	if vp_id == Game.state.vp or not Game.state.has("vp." + vp_id):
-		return
-	_move_to(vp_id, [], true)
+	_open(NotebookPanel.new())
 
 
 func _is_boundary(hs_id: String) -> bool:

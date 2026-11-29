@@ -2,8 +2,6 @@ class_name MapPanel
 extends Overlay
 ## «Карта» button on the game screen: the zone map full screen with a short legend.
 
-signal travel(vp_id: String)
-
 var view: MapView
 
 
@@ -18,7 +16,6 @@ func _ready() -> void:
 	view = MapView.new()
 	view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	view.size_flags_stretch_ratio = 2.0
-	view.travel.connect(func(vp_id: String) -> void: travel.emit(vp_id))
 	h.add_child(view)
 	var side := VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL

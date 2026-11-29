@@ -25,7 +25,7 @@ func _ready() -> void:
 	close.pressed.connect(queue_free)
 	top.add_child(close)
 	v.add_child(top)
-	var scroll := ScrollContainer.new()
+	var scroll := TouchScroll.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)

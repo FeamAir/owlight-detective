@@ -63,7 +63,7 @@ func _build() -> void:
 	add_child(left)
 	_tab_row = HBoxContainer.new()
 	left.add_child(_tab_row)
-	var sc := ScrollContainer.new()
+	var sc := TouchScroll.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	left.add_child(sc)

@@ -192,6 +192,60 @@ func _real_tap(p: Vector2) -> void:
 		await process_frame
 
 
+## A finger drag through Input (as on Android: touch events + emulated mouse), `steps` moves of equal length.
+func _drag(from: Vector2, to: Vector2, steps: int = 10) -> void:
+	var t := InputEventScreenTouch.new()
+	t.position = from
+	t.pressed = true
+	Input.parse_input_event(t)
+	Input.flush_buffered_events()
+	await process_frame
+	var last := from
+	for i in range(1, steps + 1):
+		var p := from.lerp(to, float(i) / steps)
+		var d := InputEventScreenDrag.new()
+		d.position = p
+		d.relative = p - last
+		last = p
+		Input.parse_input_event(d)
+		Input.flush_buffered_events()
+		await process_frame
+	t = InputEventScreenTouch.new()
+	t.position = to
+	t.pressed = false
+	Input.parse_input_event(t)
+	Input.flush_buffered_events()
+	await _frames(3)
+
+
+## A list scrolls by a finger drag over its items and by dragging the scroll bar (playtest 29.11 п. 19б).
+func _check_scroll(sc: ScrollContainer, name: String) -> void:
+	_expect(sc != null and _is(sc, "TouchScroll"), "%s: touch scroll list" % name)
+	if sc == null:
+		return
+	await _frames(3)
+	var bar: VScrollBar = sc.get_v_scroll_bar()
+	var room := bar.max_value - bar.page
+	_expect(room > 20.0, "%s: the list is longer than the screen (%.0f)" % [name, room])
+	if room <= 20.0:
+		return
+	sc.scroll_vertical = 0
+	await _frames(2)
+	var r := sc.get_global_rect()
+	var from := Vector2(r.position.x + r.size.x * 0.4, r.end.y - 30.0)
+	await _drag(from, from - Vector2(0, minf(220.0, r.size.y - 60.0)), 12)
+	var after_finger := sc.scroll_vertical
+	_expect(after_finger > 20, "%s: a finger drag over the items scrolls the list (%d)" % [name, after_finger])
+	# the bar: grab it at the top and pull down
+	sc.scroll_vertical = 0
+	await _frames(2)
+	var br := bar.get_global_rect()
+	_expect(br.size.x >= 40.0, "%s: scroll bar ≥ 20 dp wide (%.0f)" % [name, br.size.x])
+	var g0 := Vector2(br.get_center().x, br.position.y + 30.0)
+	await _drag(g0, g0 + Vector2(0, br.size.y * 0.5), 10)
+	_expect(sc.scroll_vertical > 20, "%s: dragging the scroll bar scrolls (%d)" % [name, sc.scroll_vertical])
+
+
 func _intro_sig(intro: Node) -> String:
 	var box: Node = _find(intro, "DialogueBox")
 	return "%s/%s/%d" % [intro.frame_id, str(box.get_instance_id()) if box else "-", box._i if box else -1]
@@ -208,7 +262,7 @@ func _look(ex: Node, name: String, yaws: Array, pitch: float = 0.0) -> void:
 
 
 ## Navigation tour (owner 27.11): every panorama in several directions, marks with labels, place captions,
-## the zone map (button and notebook tab) and fast travel from it.
+## the zone map (button and notebook tab) — for orientation only, no travel from it (owner 29.11).
 func _tour() -> void:
 	var g := _g
 	g.new_game_at("normal", {"vp": "VP-GATE-1"})
@@ -238,16 +292,15 @@ func _tour() -> void:
 	if mp:
 		await _shot("nav_map_pier")
 		var v = mp.view
-		_expect(v.vp_at(v.marker_pos("VP-GATE-1")) == "VP-GATE-1", "visited gate is tappable on the map")
-		_expect(v.vp_at(v.marker_pos("VP-GATE-2")) == "", "not visited gatehouse is not a travel target")
+		_expect(v.vp_at(v.marker_pos("VP-GATE-1")) == "VP-GATE-1", "visited gate is on the map")
+		_expect(v.vp_at(v.marker_pos("VP-GATE-2")) == "", "not visited gatehouse: only a «?»")
 		_expect("VP-GATE-2" in v.known(), "gatehouse known (a mark leads there)")
-		var ev := InputEventScreenTouch.new()
-		ev.position = v.marker_pos("VP-GATE-1")
-		ev.pressed = false
-		v._gui_input(ev)
+		# owner 29.11 п. 21: no teleport — a real tap on a visited place keeps the player where they are
+		await _real_tap(v.get_global_transform() * v.marker_pos("VP-GATE-1"))
 		await create_timer(1.0).timeout
-		_expect(g.state.vp == "VP-GATE-1" and not ex.has_overlay(), "fast travel from the map to the gate")
-		await _shot("nav_after_travel_gate1")
+		_expect(g.state.vp == "VP-PIER-1" and ex.has_overlay(), "map: a tap on the gate does not teleport")
+		mp.close()
+		await _frames(3)
 	# notebook → map tab
 	ex.open_notebook()
 	await _frames(4)
@@ -257,6 +310,9 @@ func _tour() -> void:
 		await _frames(6)
 		await _shot("nav_notebook_map")
 		_expect(nb.map_view != null and nb.map_view.vp_at(nb.map_view.marker_pos("VP-PIER-1")) == "VP-PIER-1", "notebook map: pier visited")
+		await _real_tap(nb.map_view.get_global_transform() * nb.map_view.marker_pos("VP-GATE-1"))
+		await create_timer(1.0).timeout
+		_expect(g.state.vp == "VP-PIER-1", "notebook map: no teleport either")
 		nb.close()
 		await _frames(2)
 	# gatehouse inside, hard: the wall clock is drawn by the game where the hotspot is
@@ -269,6 +325,82 @@ func _tour() -> void:
 		wc = wc or dc.get("kind") == "wallclock"
 	_expect(wc, "hard: wall clock overlay in the gatehouse")
 	await _look(ex, "gate2_hard", [0, 60, 180, 300])
+
+
+## A real tap (through the viewport) on the house behind the fountain at angles `at` (yaw, pitch).
+func _tap_front_door(ex: Node, lvl: String, at: Vector2) -> void:
+	ex._sub_queue.clear()
+	ex._sub_time = 0.001
+	ex.hide_goal_plate()
+	ex.pano.look_at_angles(0.0, 3.0)
+	await _frames(4)
+	var sp: Dictionary = ex.pano.screen_pos(at.x, at.y)
+	var pk: Dictionary = ex.pano.pick(sp["pos"])
+	_expect(pk["type"] == "hotspot" and pk["id"] == "HS-ALLEY-FRONTDOOR", "%s: the house behind the fountain is the door: %s" % [lvl, str(pk)])
+	if lvl == "hard":
+		_g.settings["debug_overlay"] = true
+		ex._set_targets(_g.state.vp)
+		await _shot("alley_hit_zones_debug_hard")
+		_g.settings["debug_overlay"] = false
+		ex._set_targets(_g.state.vp)
+	await _real_tap(sp["pos"])
+	await _frames(3)
+
+
+## The «К дому» mark next to the fountain: a real tap on its label plate opens the door (here: the confirm card,
+## one puzzle is still open).
+func _tap_door_mark(ex: Node, lvl: String) -> void:
+	ex._sub_queue.clear()
+	ex._sub_time = 0.001
+	ex.hide_goal_plate()
+	var mark: Dictionary = {}
+	for e in ex.pano.exits:
+		if e.get("hotspot", "") == "HS-ALLEY-FRONTDOOR":
+			mark = e
+	_expect(not mark.is_empty() and mark["label"] == _g.t("mark.to_house") and not mark["locked"], "%s: «К дому» mark, open with the key" % lvl)
+	if mark.is_empty():
+		return
+	ex.pano.look_at_angles(float(mark["yaw"]) - 14.0, 0.0)
+	await _frames(4)
+	await _shot("alley_mark_to_house_%s" % lvl)
+	var sp: Dictionary = ex.pano.screen_pos(float(mark["yaw"]), float(mark["pitch"]))
+	await _real_tap(sp["pos"] + Vector2(0, 50))           # on the label plate
+	await _frames(4)
+	var conf := ex.has_overlay()
+	_expect(conf, "%s: the mark → the door → «not everything is solved» card" % lvl)
+	if conf:
+		await _shot("alley_door_confirm_%s" % lvl)
+		ex.on_back()
+		await _frames(3)
+
+
+## Playtest 29.11 п. 7: 20 taps on the locked terrace door queue one line, not 20; another object cuts it.
+func _check_object_lines(ex: Node) -> void:
+	ex._sub_queue.clear()
+	ex._sub_time = 0.001
+	await _frames(2)
+	var terr: Dictionary = _g.data.hotspot("HS-ALLEY-TERRACE")["pos"]
+	ex.pano.look_at_angles(float(terr["yaw"]), float(terr["pitch"]))
+	await _frames(3)
+	var c: Vector2 = ex.pano.screen_pos(float(terr["yaw"]), float(terr["pitch"]))["pos"]
+	for i in 20:
+		await _real_tap(c)
+	await _frames(2)
+	var cur: Dictionary = ex.current_line()
+	_expect(cur.get("src", "") == "HS-ALLEY-TERRACE", "terrace: its line is on screen: %s" % str(cur))
+	_expect(ex.queued_lines().is_empty(), "20 taps on the terrace door → no queue: %s" % str(ex.queued_lines()))
+	await _shot("terrace_line_once")
+	var tw: Dictionary = _g.data.hotspot("HS-ALLEY-TOWERDOOR")["pos"]
+	ex.pano.look_at_angles(float(tw["yaw"]), float(tw["pitch"]))
+	await _frames(3)
+	await _real_tap(ex.pano.screen_pos(float(tw["yaw"]), float(tw["pitch"]))["pos"])
+	await _frames(3)
+	cur = ex.current_line()
+	_expect(cur.get("src", "") == "HS-ALLEY-TOWERDOOR", "another object cuts the terrace line: %s" % str(cur))
+	_expect(not ex.queued_lines().has(_g.data.hotspot("HS-ALLEY-TERRACE")["action"]["line"]), "terrace line not waiting")
+	ex._sub_queue.clear()
+	ex._sub_time = 0.001
+	await _frames(2)
 
 
 func _run() -> void:
@@ -616,6 +748,11 @@ func _run() -> void:
 	_expect(cmp != null, "compare screen opened")
 	if cmp:
 		await _shot("gate02_open")
+		var sel_before: Array = cmp.selected.duplicate()
+		await _check_scroll(_find(cmp, "TouchScroll"), "GATE-02 «Записи с мостков»")
+		_expect(cmp.selected == sel_before, "GATE-02: scrolling the list marks nothing: %s" % str(cmp.selected))
+		await _shot("gate02_list_scrolled")
+		_find(cmp, "TouchScroll").scroll_vertical = 0
 		_expect(cmp.tap_tape_hour(CompareLogic.tape_hour("12 Oct 15:00")) == "r12", "tape: rain of the 12th")
 		cmp.toggle("top_dry")
 		cmp._pick_conclusion("D")
@@ -655,12 +792,27 @@ func _run() -> void:
 		if c is Label:
 			solved_text += c.text + "\n"
 	_expect(not solved_text.contains("PZ-") and solved_text.contains("Ящик с ключами"), "Solved tab shows titles, not IDs")
+	nb2._select("log")
+	await _frames(4)
+	await _check_scroll(nb2._scroll, "notebook: line log")
+	await _shot("notebook_log_scrolled")
 	nb2.close()
+	await _frames(2)
+	var dv: Node = load("res://scripts/ui/document_view.gd").new().setup("DOC-WEATHER-LOG")
+	ex._open(dv)
+	await _frames(4)
+	var dsc: ScrollContainer = _find(dv, "TouchScroll")
+	if dsc and dsc.get_v_scroll_bar().max_value - dsc.get_v_scroll_bar().page > 20.0:
+		await _check_scroll(dsc, "document: weather log")
+	else:
+		_expect(dsc != null, "document: touch scroll list")
+	dv.close()
 	await _frames(2)
 
 	# fountain close-up with bowl zoom
 	await _move(ex, "VP-ALLEY-1")
 	await _shot("explore_alley")
+	await _check_object_lines(ex)
 	ex._on_tapped({"type": "hotspot", "id": "HS-ALLEY-FOUNTAIN"})
 	await _frames(5)
 	await _shot("closeup_fountain")
@@ -670,10 +822,9 @@ func _run() -> void:
 		cu._layer.queue_redraw()
 		await _shot("closeup_bowl_owl")
 		cu.close()
-	# front door with the key, everything solved → straight to the end (no confirm card)
-	var res: Dictionary = Interactions.tap_hotspot(st, "HS-ALLEY-FRONTDOOR")
-	_expect(res["kind"] == "slice_end", "all solved: the door ends the slice: " + str(res["kind"]))
-	ex._handle(res)
+	# front door with the key, everything solved → straight to the end (no confirm card), by a REAL tap on the
+	# house behind the fountain (playtest 29.11 п. 9/20: every tap there went to the fountain)
+	await _tap_front_door(ex, "normal", Vector2(-4, 5))
 	await create_timer(3.0).timeout
 	_expect(_is(main._screen, "EndScreen"), "slice end screen")
 	_expect(g.state.solved_count() == 5 and g.state.clues_found(_g.data.slice()["end"]["clues_counted"]) == 5, "5 of 5 puzzles, 5 of 5 clues")
@@ -743,6 +894,20 @@ func _run() -> void:
 				await _shot("pier01_hard_solve_card")
 			scr.close()
 			await _frames(2)
+	# every level: the slice ends through a real tap on the door (the portico behind the fountain); before that,
+	# the «К дому» mark with a puzzle still open asks for confirmation
+	for lvl in ["easy", "normal", "hard"]:
+		g.new_game_at(lvl, {"vp": "VP-ALLEY-1", "solved": ["PZ-GATE-01", "PZ-GATE-03", "PZ-PIER-01", "PZ-ALLEY-01"]})
+		main._explore(false)
+		await _frames(5)
+		var exd: Node = main._screen
+		await _tap_door_mark(exd, lvl)
+		g.state.solve("PZ-GATE-02")
+		exd._set_targets("VP-ALLEY-1")
+		await _tap_front_door(exd, lvl, Vector2(3, 7) if lvl == "hard" else Vector2(0, 2))
+		await create_timer(3.0).timeout
+		_expect(_is(main._screen, "EndScreen"), "%s: a real tap on the door ends the slice" % lvl)
+		await _shot("end_screen_%s" % lvl)
 	await _tour()
 	g.delete_save()
 	print("SMOKE: %d checks failed" % _fail.size())

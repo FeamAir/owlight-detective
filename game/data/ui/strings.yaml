@@ -304,7 +304,7 @@ strings:
   mark.to_house:         { ru: "К дому", en: "To the house" }
   map.title:             { ru: "Ворота, аллея и озеро", en: "Gate, drive and lake" }
   map.you_are_here:      { ru: "Вы здесь", en: "You are here" }
-  map.hint:              { ru: "Нажмите на место, где уже были, — сразу перейдёте туда.", en: "Tap a place you have visited to go there at once." }
+  map.hint:              { ru: "Карта — чтобы не заблудиться: где вы, куда смотрите и где уже были. Ходите по меткам на месте.", en: "The map helps you find your way: where you are, where you look and where you have been. Walk by the marks on the spot." }
   map.not_visited:       { ru: "Ещё не были", en: "Not visited yet" }
   speaker.CLARA:         { ru: "Клара", en: "Clara" }
   speaker.CLARA.thought: { ru: "Клара (мысли)", en: "Clara (thinking)" }

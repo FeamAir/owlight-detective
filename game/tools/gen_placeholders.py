@@ -276,7 +276,7 @@ def save(img: Image.Image, path: Path):
     img.save(path, optimize=True)
 
 
-GEN_VERSION = 4   # bump when the pictures change: existing placeholders are regenerated
+GEN_VERSION = 5   # bump when the pictures change: existing placeholders are regenerated
 
 
 def main() -> int:
@@ -316,6 +316,12 @@ def main() -> int:
         "cu_generic": ("Крупный план", (0x3A, 0x3A, 0x3A), ""),
     }
     for name, (title, bg, sub) in closeups.items():
+        ph = OUT / "cu" / f"{name}.png"
+        if any(p.suffix in (".png", ".jpg", ".webp") for p in (GAME / "assets" / "cu").glob(f"{name}.*")):
+            # rendered from the 3D blockout (tools/render_closeups.sh): no placeholder → not packed into the APK
+            for f in (ph, ph.with_name(ph.name + ".import")):
+                f.unlink(missing_ok=True)
+            continue
         img, _ = flat(OUT / "cu" / f"{name}.png", size, bg, title, "", title_y=0.955)
         save(img, OUT / "cu" / f"{name}.png")
         if sub:

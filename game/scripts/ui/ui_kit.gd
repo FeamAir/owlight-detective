@@ -45,6 +45,23 @@ static func make_theme() -> Theme:
 	sb.bg_color = Color(BRASS, 0.6)
 	sb.set_corner_radius_all(6)
 	th.set_stylebox("grabber_area", "VScrollBar", sb)
+	# scroll bars: a visible track and a thick brass grabber (playtest 29.11 п. 19б — the thumb must find it)
+	for t in ["VScrollBar", "HScrollBar"]:
+		var track := StyleBoxFlat.new()
+		track.bg_color = Color(INK, 0.25)
+		track.set_corner_radius_all(10)
+		var grab := StyleBoxFlat.new()
+		grab.bg_color = Color(BRASS, 0.85)
+		grab.set_corner_radius_all(10)
+		grab.set_content_margin_all(24)        # min grabber length 48 units
+		var grab_h := grab.duplicate()
+		grab_h.bg_color = LAMP
+		th.set_stylebox("scroll", t, track)
+		th.set_stylebox("grabber", t, grab)
+		th.set_stylebox("grabber_highlight", t, grab_h)
+		th.set_stylebox("grabber_pressed", t, grab_h)
+	th.set_stylebox("grabber_area", "VScrollBar", sb)
+	th.set_stylebox("grabber_area_highlight", "VScrollBar", sb)
 	th.set_constant("separation", "VBoxContainer", 12)
 	th.set_constant("separation", "HBoxContainer", 12)
 	return th
