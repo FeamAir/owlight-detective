@@ -85,7 +85,7 @@ viewpoints:
   # engine: bend: true у перехода — метка на двери, цель за углом (коридор ↔ холл): тест «метка смотрит на цель
   #         на карте» её пропускает.
   # engine: on_locked: { line, lines } — реплики по кругу у запертого перехода; гейт kind: item открывается сам, если
-  #         предмет в сумке (ключ кабинета, П18 — заглушка до EV-STUDY-OPEN программиста Б).
+  #         предмет в сумке (ключ кабинета, П18; сцена EV-STUDY-OPEN — world/house_staging.yaml программиста Б).
   - id: VP-HALL-1
     location: LOC-HALL
     panorama: pan_hall_n1_day
@@ -103,8 +103,7 @@ viewpoints:
     entry_yaw: 0
     exits:
       - { to: VP-HALL-1, yaw: 180, pitch: -23.9, icon: door, label_key: exit.to_hall, bend: true }
-      - { to: VP-STUDY-1, yaw: 0, pitch: -25.4, icon: door, label_key: exit.to_study, gate: GT-P18,
-          on_locked: { line: DLG-Z2-TODO-010, lines: [DLG-Z2-TODO-010B, DLG-Z2-TODO-010C] } }
+      - { to: VP-STUDY-1, yaw: 0, pitch: -25.4, icon: door, label_key: exit.to_study, gate: GT-P18 }
     hotspots: [HS-CORR-STUDYDOOR, HS-CORR-SECRDOOR, HS-CORR-WINDOW]
   - id: VP-STUDY-1
     location: LOC-STUDY

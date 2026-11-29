@@ -168,7 +168,7 @@ hotspots:
   - id: HS-CORR-STUDYDOOR            # TODO: ключ → GT-P18 → EV-STUDY-OPEN (Феликс) → VP-STUDY-1: сцена — программист Б
     vp: VP-CORR-1
     pos: { yaw: 0, pitch: -10.9, size_deg: 29.6 }
-    action: { kind: locked, gate: GT-P18, line: DLG-Z2-TODO-010, lines: [DLG-Z2-TODO-010B, DLG-Z2-TODO-010C],
+    action: { kind: locked, gate: GT-P18,   # без ключа сюда не попасть (ключ нужен для парадной)
               states: [ { when: { flag: gate.GT-P18 }, kind: move, to: VP-STUDY-1 },
                         { when: { flag: has.IT-STUDY-KEY }, kind: move, to: VP-STUDY-1, line: DLG-CORR-003, give: [GT-P18] } ] }
   - id: HS-CORR-SECRDOOR            # TODO: после EV-STUDY-OPEN — разговор FELIXDOOR
