@@ -75,9 +75,7 @@ nodes:
       - { when: now,       easy: FB-GATE03-E4 }
     nav: { area: [HINT-EX-02, HINT-NAV-GATE03-A2], precise: [HINT-NAV-GATE03-P1, HINT-NAV-GATE03-P2],
            ready: HINT-NAV-GATE03-R, missing: HINT-NAV-GATE03-M }
-    # engine: v1.4 nav_when — мысль выбирается, только если выполнено условие (иначе — следующая той же ступени).
-    #   A2 «Феликс говорил про ящик» верна, только если тема услышана (Феликс теперь у фонтана, тема по желанию).
-    nav_when: { HINT-NAV-GATE03-A2: { heard: FELIX.spare_key } }
+    # v1.4: HINT-NAV-GATE03-A2 переписана сценаристом («В сторожке я видела ящик») — тема Феликса необязательна
     on_solved_flow:                       # engine: v1.3 (spec 5.7.5); on_solved_line DLG-GATE-009 — после карточки
       reactions:
         - { line: REACT-GATE03-1, tag: clean }
@@ -219,9 +217,10 @@ nodes:
     forced: { on_exit: [VP-ALLEY-1] }   # единственная неизбежная встреча (круглый стол п. 2): тап по Марте или уход к аллее
     gives: [G-01, ev.EV-MARTA-DRIVE]
     closes: [G-00]
-    fair_play: [PZ-ALLEY-01]            # GATEM-090 «…чтобы к озеру никто не ходил» звучит при прощании всегда
+    stays_until_heard: true             # Марта не уезжает, пока не прозвучало прощание (уезжает им же)
+    fair_play: [PZ-ALLEY-01]            # GATEM-090 «…к озеру с утра никто не ходил» звучит при прощании всегда
     mirror: [DLG-INTRO-028, DLG-INTRO-029]
-  - id: MARTHA.what_happened
+  - id: MARTHA.what
     kind: topic
     npc: MARTHA
     dialog: GATE
@@ -231,8 +230,8 @@ nodes:
     kind: topic
     npc: MARTHA
     dialog: GATE
-    gives: [fact.MARTHA.recorders]
-    mirror: [DLG-GATEM-091, DLG-GATE-004, DLG-GATE-006]   # прощание без темы + вход в сторожку + осмотр прибора
+    gives: [G-01]
+    mirror: [DLG-GATEM-091, DLG-INTRO-026]   # прощание (всегда): «Сторожку гляньте…» + G-01 по DLG-INTRO-026
   - id: MARTHA.coat
     kind: topic
     npc: MARTHA
@@ -240,7 +239,7 @@ nodes:
     gives: [fact.MARTHA.coat_from_road]
     fair_play: [PZ-ALLEY-01]
     mirror: [DLG-INTRO-028, DLG-GATEM-090]
-  - id: MARTHA.household
+  - id: MARTHA.guests
     kind: topic
     npc: MARTHA
     dialog: GATE
@@ -251,8 +250,8 @@ nodes:
     npc: FELIX
     dialog: FOUNT
     gives: [Q-STUDY]
-    mirror: [HS-ALLEY-FRONTDOOR, G-02, MARTHA.what_happened]
-  - id: FELIX.spare_key
+    mirror: [HS-ALLEY-FRONTDOOR, G-02, MARTHA.what]
+  - id: FELIX.spare_keys
     kind: topic
     npc: FELIX
     dialog: FOUNT
@@ -260,12 +259,12 @@ nodes:
     gives: [fact.FELIX.code_changed]
     fair_play: [PZ-GATE-03]             # «код сменён, Феликс его не знает»
     mirror: [G-02, HS-GATE-KEYBOX]      # цель при входе в сторожку + бирка «Для гостя с поезда» (DLG-GATE-008)
-  - id: FELIX.last_night
+  - id: FELIX.night
     kind: topic
     npc: FELIX
     dialog: FOUNT
     gives: [fact.FELIX.alibi_bus]       # алиби из его уст (FOUNT-030) — LL-5, акт V
-    carry: true                         # не услышана — есть у Феликса у ворот (P2) и в доме
+    carry: true                         # не услышана — переезжает с Феликсом в дом
   - id: MARTHA.car
     kind: topic
     npc: MARTHA

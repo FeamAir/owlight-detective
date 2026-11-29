@@ -41,7 +41,8 @@ questions:
 #   Открывается после вступления (и после «Пропустить»), закрывается прощанием с Мартой (DLG-INTRO-026 звучит всегда).
 goals:
   - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0 }
-  - { id: G-01, text: goal.g01, opens_on: line.DLG-INTRO-026, closes_on: vp.VP-GATE-2, main: true, toast_priority: 1 }
+  - { id: G-01, text: goal.g01, opens_on: line.DLG-INTRO-026, closes_on: vp.VP-GATE-2, main: true, toast_priority: 1,
+      opens_on_any: [line.DLG-GATEM-040] }   # engine: v1.4 — или раньше, по теме MARTHA.gatehouse; плашка — после закрытия диалога
   - { id: G-02, text: goal.g02, opens_on: vp.VP-GATE-2,       closes_on: solved.PZ-GATE-03, main: true, toast_priority: 1 }
   - { id: G-03, text: goal.g03, opens_on: solved.PZ-GATE-03,  closes_on: ev.EV-SLICE-END, main: true, toast_priority: 1,
       text_when: [ { when: solved.PZ-GATE-03, levels: [easy, normal], text: goal.g03.where } ] }
@@ -52,11 +53,13 @@ goals:
   - { id: S-03, text: goal.s03, opens_on: solved.PZ-PIER-01,  closes_on: solved.PZ-ALLEY-01, toast_priority: 2,
       text_when: [ { when: solved.PZ-PIER-01, levels: [easy, normal], text: goal.s03.where } ],
       text_hard: goal.s03.hard }    # engine: v1.4 — «Кто-то принёс пальто к озеру. Какой дорогой?»
-# engine: v1.4 — факты о людях добавляются и из тем разговоров (people/npcs.yaml, topics[].facts): показывается
-#   только услышанное (как сейчас: line.<ID> прозвучала). Список ниже — прежние факты; DLG-INTRO-005 больше
-#   не звучит (архив), его строка просто не появится.
+# v1.4: факты = topics[].facts из people/npcs.yaml (тот же список); показывается только услышанное
+#   (line.<ID> прозвучала). DLG-INTRO-005 (архив) заменён на DLG-GATEM-021 «кабинет пуст» (spec 4.1).
 people:                                  # engine: карточки «Дело» → люди
-  - { id: TARN,     name_key: speaker.TARN,     facts: [DLG-INTRO-001] }
-  - { id: MARTHA,   name_key: speaker.MARTHA,   facts: [DLG-INTRO-005, DLG-INTRO-007, DLG-INTRO-009, DLG-INTRO-011, DLG-INTRO-016] }
+  - { id: TARN,     name_key: speaker.TARN,     facts: [DLG-INTRO-001, DLG-GATEM-060] }
+  - { id: MARTHA,   name_key: speaker.MARTHA,   facts: [DLG-GATEM-010, DLG-GATEM-021, DLG-INTRO-007, DLG-INTRO-009,
+                                                        DLG-INTRO-011, DLG-INTRO-015, DLG-INTRO-016, DLG-GATEM-040,
+                                                        DLG-GATEM-050, DLG-PORCH-020, DLG-PORCH-031] }
   - { id: VERONICA, name_key: speaker.VERONICA, facts: [DLG-INTRO-019, DLG-INTRO-021] }
-  - { id: FELIX,    name_key: speaker.FELIX,    facts: [DLG-INTRO-023, DLG-INTRO-024, DLG-INTRO-025, DLG-INTRO-027] }
+  - { id: FELIX,    name_key: speaker.FELIX,    facts: [DLG-INTRO-023, DLG-INTRO-024, DLG-INTRO-025, DLG-INTRO-027,
+                                                        DLG-FOUNT-030] }

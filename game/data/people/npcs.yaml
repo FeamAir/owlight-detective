@@ -1,8 +1,9 @@
 # Персонажи в мире среза 01: где стоят, когда появляются и уходят, о чём с ними говорить.
 # engine: v1.4 — новый файл (spec 14.3; формат — docs/round-tables/2026-11-29/level-designer.md п. 5.3,
-#   расстановка — writer.md п. 4 с решениями директора 29.11). data_build.py его пока не читает: проверки — spec 14.8.
-# Реплики — lines/lines_ru_en.yaml (ID по схеме сценариста: DLG-GATEM-*, DLG-FOUNT-*, DLG-PORCH-*, DLG-FELIX-*);
-#   подписи тем — ui/strings.yaml (topic.*). Тексты пишет сценарист; здесь только ключи.
+#   расстановка — spec 4.2 / writer.md п. 4 с решениями директора 29.11). data_build.py его пока не читает:
+#   проверки — spec 14.8.
+# Реплики — lines/lines_ru_en.yaml, канон текстов — spec 4.2 (ID сценариста: DLG-GATEM-*, DLG-FOUNT-*, DLG-PORCH-*);
+#   ID тем и ключи подписей (topic.*) — spec 4.2.4. Здесь только ключи, не тексты.
 #
 # Условия — язык флагов spec 8 (seen.<x>, solved.<PZ>, has.<IT>, ev.<EV>, vp.<VP> — точка посещена,
 #   line.<DLG> — реплика прозвучала, difficulty.<lvl>) плюс новые v1.4:
@@ -12,19 +13,20 @@
 # Правила (круглый стол 29.11 п. 2, обязательны):
 #   1. Персонаж стоит в первой из placements, чьё when выполнено; ни одна — его нет в мире. Условие пересчитывается
 #      ТОЛЬКО при входе игрока в точку (и при загрузке), поэтому появление и уход всегда вне поля зрения.
-#      Исключение одно — on_end.leave_anim у прощания Марты у ворот (машина уезжает на глазах: решение директора).
+#      Исключение одно — on_end.leave_anim у прощания Марты у ворот (машина уезжает на глазах: решение директора);
+#      уход хозяев после прощания у фонтана происходит, пока экран диалога закрывает панораму.
 #   2. Обязательное знание не живёт только в разговоре: у темы с последствием есть mirror (копия в мире) или
 #      персонаж не уходит, пока тема не услышана (progression.yaml, узлы kind: topic).
 #   3. Вопросов-ворот нет. Единственная неизбежная встреча — Марта у ворот (meeting.forced).
-#   4. Зона фигуры (priority 0) ниже дверей, переходов и меток; не перекрывает их (проверка data_build, spec 14.8).
+#   4. Зона фигуры (priority 0) ниже дверей, переходов и меток и не перекрывает их (проверка data_build, spec 14.8).
 #   5. «…» над головой, пока есть незаданные темы (кроме прощания). Услышанная тема гаснет с галочкой, её можно
-#      повторить; новая тема — отметка topic.new. Кнопка прощания есть всегда.
+#      повторить; новая тема — метка UI-TOPIC-NEW. Кнопка прощания есть всегда.
 #   6. Невыбранная тема с carry: true переезжает вместе с персонажем (в его следующий разговор, потом в дом).
 
 anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size_deg — в world/pano_anchors.yaml после рендера
   # (маркеры NPC-* в art_src; значения ниже — цель для макета, не для движка)
   - { id: NPC-GATE,  vp: VP-GATE-1,  target: { yaw: 312, pitch: -4, size_deg: 9 },
-      note: "у машины на дороге перед воротами, левее крайнего столба; не заходит в зону HS-GATE-PILLARS (≥ 328°)" }
+      note: "у машины на дороге перед воротами, левее крайнего столба; вне зоны HS-GATE-PILLARS (≥ 328°)" }
   - { id: NPC-FOUNT, vp: VP-ALLEY-1, target: { yaw: 40, pitch: -4, size_deg: 12 },
       note: "двое рядом, справа от фонтана на дорожке к крыльцу; между mark.to_house (27°, −15°) и HS-ALLEY-TOWERDOOR (55°)" }
   - { id: NPC-PORCH, vp: VP-ALLEY-1, target: { yaw: 338, pitch: -5, size_deg: 8 },
@@ -38,11 +40,11 @@ npcs:
       - { id: gate,  anchor: NPC-GATE,  dialog: GATE,
           when: { not: ev.EV-MARTA-DRIVE } }
       - { id: porch, anchor: NPC-PORCH, dialog: PORCH,
-          # «вернулась за чемоданом»: после первой решённой головоломки; не одновременно с хозяевами у фонтана —
-          # кроме случая «ключ взят» (тогда Марта ведёт в дом, даже если с Вероникой и Феликсом не говорили)
-          when: { all: [ ev.EV-MARTA-DRIVE,
-                         { any: [ solved.PZ-GATE-01, solved.PZ-PIER-01 ] },
-                         { any: [ ev.EV-FOUNT-LEAVE, has.IT-STUDY-KEY ] } ] } }
+          # «вернулась за чемоданом» (spec 4.2.3): первый приход на аллею после любой решённой головоломки;
+          # при первом появлении ставится флаг ev.EV-MARTA-PORCH. Хозяева у фонтана могут стоять одновременно —
+          # места разные (NPC-FOUNT / NPC-PORCH).
+          when: { all: [ ev.EV-MARTA-DRIVE, { any: [ solved.PZ-GATE-01, solved.PZ-PIER-01 ] } ] },
+          on_first_present: { event: EV-MARTA-PORCH } }
     patches:                           # engine: машина Марты — патчи панорам (spec 14.9 п. 4)
       - { vp: VP-GATE-1,  id: martha_car_gate,  when: { not: ev.EV-MARTA-DRIVE } }
       - { vp: VP-ALLEY-1, id: martha_car_porch, when: ev.EV-MARTA-DRIVE }
@@ -62,14 +64,13 @@ npcs:
     placements:
       - { id: fountain, anchor: NPC-FOUNT, dialog: FOUNT, group: FOUNT,
           when: { all: [ ev.EV-MARTA-DRIVE, { not: ev.EV-FOUNT-LEAVE } ] } }
-      # P2 (writer.md 4.2): встречает Клару у ворот, когда она выходит из сторожки с ключом. Один раз:
-      #   стоит, пока игрок в VP-GATE-1; при следующем входе в точку его нет («ушёл в дом»).
-      - { id: gate_after_key, anchor: NPC-GATE, dialog: FELIX_GATE, build_priority: P2,
-          when: { all: [ has.IT-STUDY-KEY, ev.EV-FOUNT-LEAVE ] }, once_per_vp_visit: true }
+      # P2, не в данных (spec 4.2.3): Феликс у ворот после ключа (DLG-FELIX-001…004, writer.md 4.2).
+      #   Когда тексты будут: placement { anchor: NPC-GATE, when: { all: [has.IT-STUDY-KEY, ev.EV-FOUNT-LEAVE] },
+      #   once_per_vp_visit: true }, диалог с carried_from: [FOUNT].
     priority: 0
 
 dialogs:
-  # ---------------------------------------------------------------- у ворот: Марта (writer.md 3.3)
+  # ---------------------------------------------------------------- у ворот: Марта (spec 4.2.1)
   - id: GATE
     participants: [MARTHA, CLARA]
     meeting:                           # неизбежная встреча — единственная в срезе
@@ -77,19 +78,20 @@ dialogs:
       tutorial: { on_figure: UI-TUT-02, on_menu: UI-TUT-11 }
     intro: [DLG-GATEM-001, DLG-GATEM-002, DLG-GATEM-003, DLG-GATEM-004]   # только при первом открытии
     topics:                            # порядок кнопок = порядок здесь; обязательных нет
-      - { id: MARTHA.what_happened, label: topic.martha.what_happened,
+      - { id: MARTHA.what, label: topic.martha.what,
           lines: [DLG-GATEM-020, DLG-GATEM-021, DLG-INTRO-006, DLG-INTRO-007, DLG-INTRO-008, DLG-INTRO-009],
-          gives: { question: Q-STUDY }, facts: { MARTHA: [DLG-GATEM-020, DLG-INTRO-007, DLG-INTRO-009] }, carry: true }
+          gives: { question: Q-STUDY }, facts: { MARTHA: [DLG-GATEM-021, DLG-INTRO-007, DLG-INTRO-009] }, carry: true }
       - { id: MARTHA.who, label: topic.martha.who,
           lines: [DLG-GATEM-010, DLG-INTRO-010, DLG-INTRO-011, DLG-INTRO-012, DLG-INTRO-013],
           facts: { MARTHA: [DLG-GATEM-010, DLG-INTRO-011] }, carry: true }
-      - { id: MARTHA.household, label: topic.martha.household,
+      - { id: MARTHA.guests, label: topic.martha.guests,
           lines: [DLG-INTRO-014, DLG-INTRO-015, DLG-INTRO-016, DLG-GATEM-030],
-          facts: { MARTHA: [DLG-INTRO-015, DLG-INTRO-016] }, carry: true }
+          facts: { MARTHA: [DLG-INTRO-015, DLG-INTRO-016] }, carry: true,
+          long_link: { id: LL-5, role: claim } }   # «Феликс ездил в город, вернулся последним автобусом»
       - { id: MARTHA.gatehouse, label: topic.martha.gatehouse,
           lines: [DLG-GATEM-040, DLG-GATEM-041, DLG-GATEM-042],
-          facts: { MARTHA: [DLG-GATEM-040] }, carry: true }
-          # цель G-01 выдаёт прощание (DLG-INTRO-026), а не тема: две главные цели одновременно не бывают
+          gives: { goal: G-01 }, facts: { MARTHA: [DLG-GATEM-040] }, carry: true }
+          # G-01 (главная) может открыться до прощания; G-00 — побочная, две главные цели одновременно не бывают
       - { id: MARTHA.coat, label: topic.martha.coat,
           lines: [DLG-GATEM-050, DLG-GATEM-051, DLG-GATEM-052],
           facts: { MARTHA: [DLG-GATEM-050] }, carry: true }
@@ -98,33 +100,35 @@ dialogs:
           facts: { TARN: [DLG-GATEM-060] }, carry: true }
       - { id: MARTHA.tower, label: topic.martha.tower,
           lines: [DLG-INTRO-017, DLG-INTRO-018], carry: true }
-      # Тема «Кадка» (writer.md 4.3, PORCH-010/011) в срезе НЕ даётся — решение директора (иначе обход GATE-02).
+      # Тема «Кадка» (черновик PORCH-010/011) в срезе НЕ даётся — решение директора (иначе обход GATE-02).
     farewell:
       label: topic.martha.bye          # «Спасибо, Марта»
-      lines:
-        - { line: DLG-GATEM-091, when: { not: { heard: MARTHA.gatehouse } } }   # «Сторожку гляньте…»
-        - { line: DLG-GATEM-090 }      # «…И чтобы к озеру никто не ходил» — всегда (fair play ALLEY-01)
+      lines:                           # всегда (spec 4.2.1); одно уточнение левел-дизайна — у 091 (spec 14.3)
+        - { line: DLG-GATEM-091, when: { not: vp.VP-GATE-2 } }
+          # «Сторожку гляньте. Там хозяйские самописцы.» — копия цели «сторожка»; не звучит, если игрок открыл
+          # замок раньше разговора и уже был в сторожке (иначе Марта советует то, что сделано)
+        - { line: DLG-GATEM-090 }      # «…К озеру с утра никто не ходил» — fair play ALLEY-01
         - { line: DLG-GATEM-092 }      # «Вероника и господин Ром выйдут к вам к фонтану»
-        - { line: DLG-INTRO-026 }      # мысль Клары; закрывает G-00, открывает G-01
+        - { line: DLG-INTRO-026 }      # мысль Клары; закрывает G-00, открывает G-01 (если её ещё нет)
       on_end:
         event: EV-MARTA-DRIVE
         leave_anim: { kind: car_drive, from: NPC-GATE, to_yaw: 0, seconds: 2.5, sound: car_drive_away }
         # единственный уход на глазах: машина въезжает в ворота и уходит по аллее; ввод не блокируется
 
-  # ---------------------------------------------------------------- у фонтана: Вероника и Феликс (writer.md 3.5)
+  # ---------------------------------------------------------------- у фонтана: Вероника и Феликс (spec 4.2.2)
   - id: FOUNT
     participants: [VERONICA, FELIX, CLARA]   # один экран, два портрета; отвечает тот, кого касается тема
     intro: [DLG-INTRO-019, DLG-INTRO-020]
     topics:
-      - { id: VERONICA.father, label: topic.fount.father, speaker: VERONICA,
+      - { id: VERONICA.father, label: topic.veronica.father, speaker: VERONICA,
           lines: [DLG-INTRO-021, DLG-INTRO-022], facts: { VERONICA: [DLG-INTRO-019, DLG-INTRO-021] }, carry: true }
-      - { id: FELIX.who, label: topic.fount.felix_who, speaker: FELIX,
+      - { id: FELIX.who, label: topic.felix.who, speaker: FELIX,
           lines: [DLG-INTRO-023, DLG-INTRO-024, DLG-FOUNT-011], facts: { FELIX: [DLG-INTRO-023, DLG-INTRO-024] }, carry: true }
-      - { id: FELIX.study, label: topic.fount.study, speaker: FELIX,
+      - { id: FELIX.study, label: topic.felix.study, speaker: FELIX,
           lines: [DLG-INTRO-025], gives: { question: Q-STUDY }, facts: { FELIX: [DLG-INTRO-025] }, carry: true }
-      - { id: FELIX.spare_key, label: topic.fount.spare_key, speaker: FELIX, when: { heard: FELIX.study },
+      - { id: FELIX.spare_keys, label: topic.felix.keys, speaker: FELIX, when: { heard: FELIX.study },
           lines: [DLG-INTRO-027], facts: { FELIX: [DLG-INTRO-027] }, carry: true }
-      - { id: FELIX.last_night, label: topic.fount.last_night, speaker: FELIX,
+      - { id: FELIX.night, label: topic.felix.night, speaker: FELIX,
           lines: [DLG-FOUNT-030], facts: { FELIX: [DLG-FOUNT-030] }, carry: true,
           long_link: { id: LL-5, role: claim } }   # алиби из его собственных уст (телеграмма, последний автобус)
     farewell:
@@ -133,30 +137,21 @@ dialogs:
       on_end: { event: EV-FOUNT-LEAVE, sound: door_front }
       # фигуры снимаются, пока экран диалога закрывает панораму; после закрытия — звук двери. На глазах не уходят.
 
-  # ---------------------------------------------------------------- у крыльца: Марта (writer.md 4.3, без «Кадки»)
+  # ---------------------------------------------------------------- у крыльца: Марта (spec 4.2.3, без «Кадки»)
   - id: PORCH
     participants: [MARTHA, CLARA]
     intro: [DLG-PORCH-001]
     topics:
-      - { id: MARTHA.car, label: topic.porch.car,
-          when: { any: [ vp.VP-ALLEY-2, solved.PZ-PIER-01 ] },
+      - { id: MARTHA.car, label: topic.martha.car,
           lines: [DLG-PORCH-020], facts: { MARTHA: [DLG-PORCH-020] } }
-      - { id: MARTHA.prints, label: topic.porch.prints, when: solved.PZ-ALLEY-01,
+      - { id: MARTHA.prints, label: topic.martha.prints, when: solved.PZ-ALLEY-01,
           lines: [DLG-PORCH-030, DLG-PORCH-031, DLG-PORCH-032], facts: { MARTHA: [DLG-PORCH-031] } }
-      - { id: MARTHA.study, label: topic.porch.study, when: has.IT-STUDY-KEY,
+      - { id: MARTHA.study, label: topic.martha.study, when: has.IT-STUDY-KEY,
           lines: [DLG-PORCH-040, DLG-PORCH-041] }   # «Кабинет в восточном крыле, я покажу» + крючок на кухню
     carried_from: [GATE]               # неуслышанные темы ворот — ниже новых, тем же списком
     farewell: { label: topic.martha.bye, lines: [] }   # Марта остаётся у крыльца
 
-  # ---------------------------------------------------------------- P2: Феликс у ворот после ключа (writer.md 4.2)
-  - id: FELIX_GATE
-    participants: [FELIX, CLARA]
-    build_priority: P2
-    intro: [DLG-FELIX-001, DLG-FELIX-002, DLG-FELIX-003, DLG-FELIX-004]
-    topics: []
-    carried_from: [FOUNT]              # «Вчерашний вечер», если у фонтана не спросили
-    farewell: { label: topic.fount.bye, lines: [] }
-
 events:   # engine: v1.4 — события разговоров (флаги ev.<ID>); в world/events.yaml их добавляет программист (spec 14.9)
   - { id: EV-MARTA-DRIVE, by: GATE.farewell }
   - { id: EV-FOUNT-LEAVE, by: FOUNT.farewell }
+  - { id: EV-MARTA-PORCH, by: MARTHA.placements.porch }

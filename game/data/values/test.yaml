@@ -114,12 +114,13 @@ PZ-GATE-02:
     extra_docs: [SNAP-GATE-TAPE]   # выбираемые фрагменты снимка — отметки marks_14 / marks_15 (17:30, 23:10, 08:55), все ложные
     conclusions: [A_evening, B_gate_night, C_during_rain, D_after_rain_end]      # engine: v1.4 — Б «около 23:10, ворота»
     answer: { rain: [night_end], items_any: [top_dry, hat_dry], conclusion: D }
-  # engine: v1.4 — ID вывода → строка. Сейчас data_build и старый экран берут строку по первой букве
-  #   (pz.gate02.concl.<буква>), поэтому B_late_evening и B_gate_night до перехода показывают старый текст Б.
-  #   Буквы на экране — по порядку в списке уровня (на Л: А, Б, В), а не из текста строки.
-  conclusion_keys: { A_evening: pz.gate02.concl.A, B_late_evening: pz.gate02.concl.B_late,
-                     B_gate_night: pz.gate02.concl.B_gate, C_during_rain: pz.gate02.concl.C,
-                     D_after_rain_end: pz.gate02.concl.D }
+  # engine: v1.4 — ID вывода → строка (тексты сценариста, spec 4.6 «v1.4 — цели, выводы GATE-02»; шаблоны
+  #   с {gate_night}, {rain_start}, {rain_end} из all). Сейчас data_build и старый экран берут строку по первой
+  #   букве (pz.gate02.concl.<буква>) — до переключения экрана показываются старые тексты.
+  #   Буквы на экране — по порядку в списке уровня (на Л: А, Б, В), в тексте строки букв нет.
+  conclusion_keys: { A_evening: pz.gate02.concl.v14.A, B_late_evening: pz.gate02.concl.v14.B,
+                     B_gate_night: pz.gate02.concl.v14.B_hard, C_during_rain: pz.gate02.concl.v14.C,
+                     D_after_rain_end: pz.gate02.concl.v14.D }
   all: { rain_start: "23:15", rain_end: "02:00", rain_end_words: { ru: "двух", en: "two" },   # engine: параметры LOGIC-GATE-02 / CL-RAIN / выводов
          gate_night: "23:10",       # engine: v1.4 — {gate_night} в выводе Б (С); = SNAP-GATE-TAPE.marks_14[1]; должно быть < rain_start
          sheet: meteograph_weekly,  # engine: v1.4 — бланк: шапка «МЕТЕОГРАФ · ЛЕНТА НЕДЕЛЬНАЯ», станция, красно-коричневая
