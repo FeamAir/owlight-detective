@@ -152,6 +152,7 @@ func _draw_moved(part: String) -> void:
 		"ears":
 			for sx in [-1.0, 1.0]:
 				var b := c + Vector2(sx * w * 0.2, -h * 0.44)
+				b.y = maxf(b.y, 96.0 + h * 0.1)  # the tuft tip stays below the question row
 				var tri := PackedVector2Array([b + Vector2(-w * 0.06, 0), b + Vector2(w * 0.06, 0), b + Vector2(sx * w * 0.04, -h * 0.1)])
 				board.draw_colored_polygon(tri, brass)
 				board.draw_polyline(PackedVector2Array([tri[0], tri[2], tri[1]]), ink, 3.0)

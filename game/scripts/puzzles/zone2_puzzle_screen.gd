@@ -51,6 +51,7 @@ func _build() -> void:
 	board.draw.connect(func() -> void: _draw_board())
 	board.gui_input.connect(_on_board_input)
 	add_child(board)
+	move_child(title_label, -1)  # the question row stays readable over whatever the board draws (QA pass 2, N5 ears)
 	_setup_puzzle()
 	_build_tray()
 
