@@ -65,6 +65,14 @@ events:
   paper:            { files: [sfx/paper_rustle_01, sfx/paper_rustle_02, sfx/paper_rustle_03], bus: SFX, cooldown_s: 0.3 }
   page_turn:        { files: [ui/ui_page_turn], bus: UI, pitch_var: 0.05, cooldown_s: 0.15 }
   train_whistle:    { files: [amb/amb_train_whistle_far], bus: Ambience, volume_db: -6 }
+  # --- зона 2 (звукорежиссёр, 30.11; docs/audio/slice-02-audio-map.md, раздел 3)
+  door_secretary:   { files: [sfx/door_secretary_open], bus: SFX, volume_db: -3 }   # EV-STUDY-OPEN: Феликс выходит (npcs.yaml sound_before)
+  bell_ring:        { files: [sfx/bell_ring], bus: SFX }                            # PZ-KIT-01: цепь замкнута, звенит щит (wiring_screen)
+  bell_ring_far:    { files: [sfx/bell_ring_far], bus: SFX, volume_db: -2, cooldown_s: 2.0 }   # шнур в гостиной → звонок на кухне (house_staging)
+  # Бой часов холла, мелодия LL-3 (clockwork_screen при решении; тап по часам после — interactions). Ноты — из values
+  # (PZ-HALL-01.all.melody), цвет → высота — gen_audio_zone2.py NOTE_COLORS; по каким нотам собран — sfx/clock_melody.notes.json.
+  # Ноты на экране и в «Кодах и числах» — картинкой (цвет + форма молоточка): слух для решения не нужен.
+  clock_melody:     { files: [sfx/clock_melody], bus: SFX, volume_db: -1, cooldown_s: 6.0 }
 
 # Звук исхода головоломки (решение директора 28.11): неверный ответ в замках — механика, музыкальный акцент неудачи
 # (puzzle_wrong) — только GATE-02 и ALLEY-01. Нет головоломки здесь — общие puzzle_wrong / puzzle_solved.
@@ -73,6 +81,9 @@ puzzle_sounds:
   PZ-GATE-01: { wrong: lock_wrong,  solved: [lock_open, door_gatehouse, puzzle_solved], delays_s: [0, 0.35, 1.2] }
   PZ-GATE-03: { wrong: clock_wrong, solved: [clock_open, key_taken, key_found],       delays_s: [0, 0.6, 1.0] }
   PZ-PIER-01: { wrong: puzzle_wrong, solved: [puzzle_solved, discovery], delays_s: [0, 2.5] }   # v1.3: неверно — только по «Готово» (доводы), как GATE-02
+  # зона 2: экран сам играет механический звук (clock_wrong / bell_ring / clock_melody) — акцент после него
+  PZ-HALL-01: { wrong: "", solved: [puzzle_solved], delays_s: [5.6] }      # неверно — clock_wrong экрана; акцент после 5-го удара
+  PZ-KIT-01:  { solved: [puzzle_solved], delays_s: [1.4] }                 # акцент, когда колокольчик стих
 
 # Экраны-слои, которые звучат при открытии и закрытии (имя класса экрана → события выше)
 overlays:
@@ -114,16 +125,68 @@ viewpoints:
       - { file: amb/amb_gatehouse_room_loop, volume_db: 0 }
       - { file: amb/amb_gatehouse_recorders_loop, volume_db: -4 }
       - { file: amb/amb_wallclock_tick_loop, volume_db: -3, only_if: difficulty.hard }   # ходики видны только на сложном
-  # зона 2, дом (программист А, ЗАГЛУШКИ до петель звукорежиссёра — круглый стол 30.11, порядок п. 4): комнатный тон
-  # сторожки, в холле — тиканье (часы дома тикают, большие молчат). Поверхность — шаги по полу комнаты.
-  VP-HALL-1:  { surface: tile, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -2 }, { file: amb/amb_wallclock_tick_loop, volume_db: -6 } ] }
-  VP-CORR-1:  { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -4 } ] }
-  VP-LIV-1:   { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -3 }, { file: amb/amb_wallclock_tick_loop, volume_db: -12 } ] }
-  VP-LIV-2:   { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -3 }, { file: amb/amb_wallclock_tick_loop, volume_db: -12 } ] }
-  VP-DIN-1:   { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -3 } ] }
-  VP-KIT-1:   { surface: tile, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -1 } ] }
-  VP-STUDY-1: { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -5 }, { file: amb/amb_wallclock_tick_loop, volume_db: -9 } ] }
-  VP-STUDY-2: { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -5 } ] }
+  # ---- зона 2, дом, первый этаж (звукорежиссёр, 30.11; docs/audio/slice-02-audio-map.md). Петли — gen_audio_zone2.py.
+  # «Тикает отовсюду, кроме самых больших часов» (DLG-HALL-002): дальние часы слышны во всём доме, напольные часы
+  # холла молчат до PZ-HALL-01, потом идут (секундный маятник). Наверху доктор и Ида — изредка скрипит пол.
+  VP-HALL-1:
+    surface: tile
+    ambience:
+      - { file: amb/amb_house_hall_loop, volume_db: 0 }
+      - { file: amb/amb_house_clocks_far_loop, volume_db: -7 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -5, only_if: solved.PZ-HALL-01 }   # часы пущены
+    spots:
+      - { files: [amb/amb_house_creak_far_01, amb/amb_house_creak_far_02, amb/amb_house_creak_far_03], every_s: [25, 70], volume_db: -8 }
+  VP-CORR-1:
+    surface: wood
+    ambience:
+      - { file: amb/amb_house_corridor_loop, volume_db: 0 }
+      - { file: amb/amb_house_clocks_far_loop, volume_db: -9 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -15, only_if: solved.PZ-HALL-01 }  # из холла
+    spots:
+      - { files: [amb/amb_house_creak_far_01, amb/amb_house_creak_far_02, amb/amb_house_creak_far_03], every_s: [30, 80], volume_db: -10 }
+  VP-LIV-1:                  # камин не топлен (изразцы сняты) — тяга в трубе
+    surface: wood
+    ambience:
+      - { file: amb/amb_living_chimney_loop, volume_db: -1 }
+      - { file: amb/amb_house_clocks_far_loop, volume_db: -12 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -17, only_if: solved.PZ-HALL-01 }
+    spots:
+      - { files: [amb/amb_house_creak_far_01, amb/amb_house_creak_far_02, amb/amb_house_creak_far_03], every_s: [35, 90], volume_db: -12 }
+  VP-LIV-2:                  # у окна: камин дальше, сад за стеклом
+    surface: wood
+    ambience:
+      - { file: amb/amb_living_chimney_loop, volume_db: -6 }
+      - { file: amb/amb_house_dining_loop, volume_db: -6 }
+      - { file: amb/amb_house_clocks_far_loop, volume_db: -13 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -18, only_if: solved.PZ-HALL-01 }
+  VP-DIN-1:                  # самая светлая комната: окно в сад, за стеной кухня
+    surface: wood
+    ambience:
+      - { file: amb/amb_house_dining_loop, volume_db: 0 }
+      - { file: amb/amb_kitchen_stove_loop, volume_db: -14 }
+      - { file: amb/amb_house_clocks_far_loop, volume_db: -11 }
+    spots:
+      - { files: [amb/amb_kitchen_crockery_01, amb/amb_kitchen_crockery_02], every_s: [20, 50], volume_db: -14 }
+  VP-KIT-1:                  # плита на угле, чайник на краю плиты (справа), Марта у посуды
+    surface: tile
+    ambience:
+      - { file: amb/amb_kitchen_stove_loop, volume_db: 0 }
+      - { file: amb/amb_kitchen_kettle_loop, volume_db: -6 }
+    spots:
+      - { files: [amb/amb_kitchen_crockery_01, amb/amb_kitchen_crockery_02], every_s: [12, 35], volume_db: -6 }
+  VP-STUDY-1:                # тёплая и тёмная комната: почти тишина, каминные часы
+    surface: wood
+    ambience:
+      - { file: amb/amb_study_room_loop, volume_db: 0 }
+      - { file: amb/amb_study_mantelclock_loop, volume_db: -8 }
+  VP-STUDY-2:                # альков и терраса: часы дальше, из-за стеклянной двери тянет садом
+    surface: wood
+    ambience:
+      - { file: amb/amb_study_room_loop, volume_db: 0 }
+      - { file: amb/amb_study_mantelclock_loop, volume_db: -14 }
+      - { file: amb/amb_wind_light_loop, volume_db: -16 }
+    spots:
+      - { files: [amb/amb_crow_far_01, amb/amb_crow_far_02], every_s: [30, 80], volume_db: -16 }
   VP-ALLEY-1:
     surface: gravel
     ambience:

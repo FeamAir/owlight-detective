@@ -1302,14 +1302,14 @@ func _study() -> void:
 	box(Vector3(15.6, F + 0.52, -45.6), Vector3(1.96, 0.08, 1.56), Color("#A89E8A"), 0.0, false)              # smooth cover
 	box(Vector3(16.45, F + 0.62, -45.6), Vector3(0.3, 0.14, 1.0), Color("#A39A88"), 0.0, false)                # pillow
 	box(Vector3(16.75, F + 0.7, -45.6), Vector3(0.1, 1.4, 1.7), FURN, 0.0, false)                              # headboard
-	_obj = "alcove_hooks"                            # two EMPTY hooks (spec 3.5): coat and hat are on the pier
-	box(Vector3(14.25, F + 1.85, -44.0 - TX - 0.02), Vector3(0.5, 0.08, 0.03), WALNUT.darkened(0.1), 0.0, false)
-	for hx in [14.1, 14.4]:
-		box(Vector3(hx, F + 1.83, -44.0 - TX - 0.07), Vector3(0.03, 0.03, 0.1), BRASS.darkened(0.3), 0.0, false)
+	_obj = "alcove_hooks"                            # two EMPTY hooks by the headboard (spec 3.5, DLG-STUDY-010): coat and hat are on the pier
+	box(Vector3(17.0 - TX - 0.02, F + 1.75, -46.95), Vector3(0.03, 0.08, 0.5), WALNUT.darkened(0.1), 0.0, false)
+	for hz in [-47.1, -46.8]:
+		box(Vector3(17.0 - TX - 0.07, F + 1.73, hz), Vector3(0.1, 0.03, 0.03), BRASS, 0.0, false, 0.1)
 	_obj = ""
 	anchor("HS-STUDY-ALCOVE", Vector3(15.3, F + 0.9, -45.6), ["VP-STUDY-2"], 1.0)
-	_lamp_shade(Vector3(16.6, F + 1.3, -47.1), Vector3(0.14, 0.16, 0.14), 2.2)
-	_omni(Vector3(16.3, F + 1.4, -47.1), WARM, 1.0, 3.5, false)
+	_lamp_shade(Vector3(16.55, F + 1.3, -44.75), Vector3(0.14, 0.16, 0.14), 2.2)
+	_omni(Vector3(16.2, F + 1.45, -45.0), WARM, 1.0, 3.5, false)
 	_spot(Vector3(13.0, C - 0.15, -46.0), Vector3(15.6, F + 0.5, -45.6), WARM, 4.5, 38.0, true, 5.5)   # the bed on the light
 	# terrace glass door (П19 — opens from inside, the short way to the drive)
 	_obj = "terrace_door"

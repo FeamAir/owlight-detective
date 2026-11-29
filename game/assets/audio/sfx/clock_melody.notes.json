@@ -1,0 +1,47 @@
+{
+ "_comment": "Создаётся game/tools/gen_audio_zone2.py. По каким нотам собран clock_melody.ogg (data_build.py сверяет с values).",
+ "values_profile": "test",
+ "melody": [
+  [
+   "red",
+   "circle"
+  ],
+  [
+   "blue",
+   "diamond"
+  ],
+  [
+   "blue",
+   "diamond"
+  ],
+  [
+   "yellow",
+   "square"
+  ],
+  [
+   "green",
+   "triangle"
+  ]
+ ],
+ "notes": [
+  "C4",
+  "G4",
+  "G4",
+  "D4",
+  "E4"
+ ],
+ "note_colors": {
+  "red": "C4",
+  "yellow": "D4",
+  "green": "E4",
+  "blue": "G4",
+  "white": "A4"
+ },
+ "onsets_s": [
+  0.35,
+  1.4,
+  2.45,
+  3.5,
+  4.55
+ ]
+}

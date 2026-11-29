@@ -21,14 +21,14 @@ sprites:
   anchor: NPC-HALL-PHONE
   vp: VP-HALL-1
   image: veronica_phone@VP-HALL-1
-  yaw: 25.78
-  pitch: -6.08
-  width_deg: 6.36
-  height_deg: 14.39
-  dist: 6.8
+  yaw: 23.4
+  pitch: -6.28
+  width_deg: 6.55
+  height_deg: 14.99
+  dist: 6.6
   px:
-  - 151
-  - 346
+  - 156
+  - 359
 - id: martha_hall
   figure: fig_martha
   anchor: NPC-HALL-MARTHA
@@ -60,14 +60,14 @@ sprites:
   anchor: NPC-CORR-MARTA
   vp: VP-CORR-1
   image: martha_corr@VP-CORR-1
-  yaw: 22.67
-  pitch: -23.56
-  width_deg: 21.26
-  height_deg: 54.25
-  dist: 1.6
+  yaw: 335.29
+  pitch: -24.98
+  width_deg: 23.6
+  height_deg: 56.93
+  dist: 1.5
   px:
-  - 220
-  - 591
+  - 217
+  - 557
 - id: martha_kit
   figure: fig_martha
   anchor: NPC-KIT-MARTHA

@@ -1398,7 +1398,9 @@ AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_ope
                 # for puzzle screens (Audio.play) and puzzle_sounds
                 "lock_drum", "lock_wrong", "lock_open", "door_gatehouse", "clock_step", "clock_wrong", "clock_open",
                 "key_taken", "key_found", "discovery", "search_found", "track_mark", "tape_scroll", "pen_mark",
-                "train_whistle", "car_drive_away")
+                "train_whistle", "car_drive_away",
+                # zone 2: door before DLG-FELIX (npcs.yaml sound_before), wiring_screen, house_staging, clockwork_screen
+                "door_secretary", "bell_ring", "bell_ring_far", "clock_melody")
 
 
 def audio_file_exists(rel: str) -> bool:
@@ -1406,6 +1408,26 @@ def audio_file_exists(rel: str) -> bool:
     if p.suffix in AUDIO_EXT:
         return p.exists()
     return any(p.with_name(p.name + e).exists() for e in AUDIO_EXT)
+
+
+def check_clock_melody(d: dict, rep: Report) -> None:
+    """The hall clock chime (LL-3) is baked from values by tools/gen_audio_zone2.py; its notes.json says from which.
+    The sound must play the notes the notebook shows, so a stale file is a warning (rebuild: gen_audio_zone2.py clock_melody)."""
+    side = AUDIO_DIR / "sfx" / "clock_melody.notes.json"
+    if not side.exists():
+        return
+    baked = json.loads(side.read_text(encoding="utf-8"))
+    prof = str(d["slice"].get("debug", {}).get("values_profile", "test"))
+    for name in sorted({prof, "release"}):
+        mel = (((d["values"].get(name) or {}).get("PZ-HALL-01") or {}).get("all") or {}).get("melody")
+        if mel is None:
+            continue
+        if name == baked.get("values_profile") and mel != baked.get("melody"):
+            rep.warn(f"audio: sfx/clock_melody was baked from values/{name}.yaml PZ-HALL-01.melody {baked.get('melody')}, "
+                     f"now {mel} — rebuild: python3 game/tools/gen_audio_zone2.py clock_melody")
+        elif name == prof and baked.get("values_profile") != prof:
+            rep.warn(f"audio: sfx/clock_melody was baked for values profile '{baked.get('values_profile')}', "
+                     f"the game uses '{prof}' — rebuild: python3 game/tools/gen_audio_zone2.py clock_melody")
 
 
 def check_audio(d: dict, rep: Report) -> None:
@@ -1504,6 +1526,7 @@ def check_audio(d: dict, rep: Report) -> None:
         for f in ("audio_ru", "audio_en"):
             if ln.get(f) and not audio_file_exists(ln[f]):
                 rep.warn(f"line {lid}: {f} file not found: {ln[f]}")
+    check_clock_melody(d, rep)
     if missing:
         rep.warn(f"audio: {len(missing)} sound file(s) not in game/assets/audio yet (skipped in game): "
                  + ", ".join(sorted(missing)))

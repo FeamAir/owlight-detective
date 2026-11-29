@@ -2,7 +2,8 @@
 """Временная озвучка всех реплик среза бесплатным синтезом RHVoice (решение директора: вариант 3, audio-options.md 7.3).
 
 Что делает:
-  game/data/lines/lines_ru_en.yaml  →  game/assets/audio/voice/{ru,en}/{LINE_ID}.ogg
+  game/data/lines/*.yaml (lines_ru_en.yaml — зона 1, lines_zone2.yaml — зона 2, …; заготовки *_stub.yaml — нет)
+      →  game/assets/audio/voice/{ru,en}/{LINE_ID}.ogg  (одна папка на все зоны: ID реплик уникальны)
   (моно, 24 кГц, Ogg Vorbis q2, громкость по EBU R128: речь −18 LUFS, мысли −21 LUFS, тишина по краям обрезана).
   Игра подхватывает файлы сама: data/audio/sound_map.yaml → voice.auto_path = "voice/{lang}/{id}".
 
@@ -51,7 +52,7 @@ import yaml
 
 GAME = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DATA = os.path.join(GAME, "data")
-LINES = os.path.join(DATA, "lines", "lines_ru_en.yaml")
+LINES_DIR = os.path.join(DATA, "lines")
 CAST = os.path.join(DATA, "audio", "voice_cast.yaml")
 PRON = {"ru": os.path.join(DATA, "audio", "pronunciation_ru.yaml"),
         "en": os.path.join(DATA, "audio", "pronunciation_en.yaml")}
@@ -161,6 +162,22 @@ class Pron:
 
 
 # ------------------------------------------------------------------ выбор реплик
+def load_lines() -> list:
+    """Все lines/*.yaml, кроме заготовок *_stub.yaml (как data_build.merged_lines): lines_ru_en.yaml первым.
+    Повтор ID в двух файлах — ошибка (data_build.py её тоже ловит)."""
+    names = sorted((f for f in os.listdir(LINES_DIR) if f.endswith(".yaml") and not f.endswith("_stub.yaml")),
+                   key=lambda f: (f != "lines_ru_en.yaml", f))
+    out, seen = [], {}
+    for name in names:
+        for ln in (yaml.safe_load(open(os.path.join(LINES_DIR, name), encoding="utf-8")) or {}).get("lines") or []:
+            lid = ln.get("line_id")
+            if lid in seen:
+                sys.exit(f"{lid}: реплика есть и в {seen[lid]}, и в {name}")
+            seen[lid] = name
+            out.append(ln)
+    return out
+
+
 def load_values_profile() -> dict:
     sl = yaml.safe_load(open(os.path.join(DATA, "slices", "slice_01.yaml"), encoding="utf-8")) or {}
     prof = str(sl.get("slice", {}).get("debug", {}).get("values_profile", "test"))
@@ -372,7 +389,7 @@ def main():
         for lang in LANGS:
             if c[lang]["voice"] not in allowed:
                 sys.exit(f"{spk}/{lang}: голос {c[lang]['voice']} не из списка LGPL (allowed_voices)")
-    lines = yaml.safe_load(open(LINES, encoding="utf-8"))["lines"]
+    lines = load_lines()
     langs = (a.lang,) if a.lang else LANGS
     jobs, skipped = select(lines, cast, load_values_profile(), langs)
     if a.only:

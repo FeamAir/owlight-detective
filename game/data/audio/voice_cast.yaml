@@ -19,4 +19,9 @@ speakers:
   MARTHA:   { ru: { voice: irina,     rate: 92,  pitch: 88 },  en: { voice: clb, rate: 96,  pitch: 88 } }
   VERONICA: { ru: { voice: anna,      rate: 106, pitch: 92 },  en: { voice: clb, rate: 112, pitch: 112 } }
   FELIX:    { ru: { voice: aleksandr, rate: 118, pitch: 97 },  en: { voice: alan, rate: 104, pitch: 103 } }
+  # JULIAN (27, зона 2 — 2 реплики): лёгкий баритон, моложе и светлее Феликса, усталая шутка. Мужской голос RU в LGPL
+  # один (aleksandr), поэтому с Феликсом разводим высотой (+15 Гц) и темпом; в EN — другой диктор (bdl, не alan).
+  # Замер медианы F0 на DLG-BILJ-005+031: RU 162 Гц / 13,0 симв/с, EN 160 Гц / 15,0 (Феликс: 150 / 140 Гц).
+  # Вариант B (ниже, «устал»): ru aleksandr 112/104, en bdl 108/122 — docs/audio/slice-02-audio-map.md, раздел 5.
+  JULIAN:   { ru: { voice: aleksandr, rate: 112, pitch: 112 }, en: { voice: bdl,  rate: 108, pitch: 132 } }
   # TARN: только письмо (style: letter) — без голоса. Голос Тарна понадобится для валиков фонографа (позже).

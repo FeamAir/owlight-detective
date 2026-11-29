@@ -211,12 +211,29 @@ func _stream(rel: String, loop: bool = false) -> AudioStream:
 
 # ------------------------------------------------------------ ambience
 
+var _last_vp_layers: Array = []
+
 func set_viewpoint(vp_id: String) -> void:
 	stop_track("music", 1.5)
 	stop_track("bed", 1.5)
 	var game := _game()
 	var st: GameState = game.state if game else null
-	_set_scene("vp:" + vp_id, map.ambience("vp", vp_id, st), map.spots("vp", vp_id))
+	_last_vp_layers = map.ambience("vp", vp_id, st)
+	_set_scene("vp:" + vp_id, _last_vp_layers, map.spots("vp", vp_id))
+
+
+## Re-evaluate the current viewpoint's layers after a state change (e.g. the hall clock starts after PZ-HALL-01)
+## without touching music/bed; shared layers keep playing, only changed ones crossfade.
+func refresh_viewpoint(vp_id: String) -> void:
+	if _scene != "vp:" + vp_id:
+		return
+	var game := _game()
+	var st: GameState = game.state if game else null
+	var layers: Array = map.ambience("vp", vp_id, st)
+	if str(layers) == str(_last_vp_layers):
+		return
+	_last_vp_layers = layers
+	_set_scene("vp:" + vp_id, layers, map.spots("vp", vp_id))
 
 
 ## Screen without a panorama ("menu", "end", "intro:F3" → falls back to "intro"); on_enter events play once.

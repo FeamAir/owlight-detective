@@ -192,6 +192,8 @@ func _refresh_hud() -> void:
 	_bag_btn.text = "%s %d" % [Game.t("hud.bag"), Game.state.inventory.size()] + (" •" if bag > 0 else "")
 	if _exits.size() > 0 and Game.state.vp != "":
 		_set_targets(Game.state.vp)
+	if Game.state.vp != "":
+		Audio.refresh_viewpoint(Game.state.vp)  # layers gated by only_if (hall clock after PZ-HALL-01)
 
 
 # ------------------------------------------------------------ viewpoints

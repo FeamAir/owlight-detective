@@ -10,6 +10,12 @@ cu_din_buffet:
   size: [1600, 720]
   zones:
     buffet: {x: 0.2537, y: 0.0, w: 0.4925, h: 1.0}
+    cup_1: {x: 0.3212, y: 0.3292, w: 0.0375, h: 0.0458, small: true}
+    cup_2: {x: 0.3856, y: 0.3292, w: 0.0369, h: 0.0458, small: true}
+    cup_3: {x: 0.45, y: 0.3292, w: 0.0362, h: 0.0458, small: true}
+    cup_5: {x: 0.5775, y: 0.3292, w: 0.0369, h: 0.0458, small: true}
+    cup_6: {x: 0.6412, y: 0.3292, w: 0.0375, h: 0.0458, small: true}
+    cup_gap: {x: 0.5169, y: 0.3431, w: 0.03, h: 0.0667, small: true}
     ring_lock: {x: 0.47, y: 0.6986, w: 0.06, h: 0.1208, small: true}
 cu_din_cards:
   size: [1600, 720]
@@ -29,12 +35,11 @@ cu_din_lock:
 cu_hall_clock:
   size: [1600, 720]
   zones:
-    bus_schedule: {x: 0.7281, y: 0.3167, w: 0.0794, h: 0.2222}
+    bus_schedule: {x: 0.6556, y: 0.3167, w: 0.0781, h: 0.2222}
     clock_case: {x: 0.4338, y: 0.0403, w: 0.1325, h: 0.9583}
     clock_dial: {x: 0.4556, y: 0.1361, w: 0.0887, h: 0.2}
-    clock_trunk_glass: {x: 0.4688, y: 0.4111, w: 0.0625, h: 0.4264}
     libdoor_keyhole: {x: 0.0969, y: 0.5347, w: 0.0156, h: 0.0694, small: true}
-    phone: {x: 0.8638, y: 0.3958, w: 0.0681, h: 0.1542}
+    phone: {x: 0.7788, y: 0.3958, w: 0.0638, h: 0.1542}
     stairs: {x: 0.9556, y: 0.0, w: 0.0444, h: 0.9806, small: true}
 cu_hall_libdoor:
   size: [1600, 720]
@@ -48,9 +53,9 @@ cu_hall_painting:
 cu_hall_phone:
   size: [1600, 720]
   zones:
-    bus_schedule: {x: 0.2462, y: 0.1639, w: 0.1981, h: 0.5806}
-    phone: {x: 0.5913, y: 0.375, w: 0.1344, h: 0.3889}
-    stairs: {x: 0.8137, y: 0.0, w: 0.1862, h: 1.0}
+    bus_schedule: {x: 0.2587, y: 0.1653, w: 0.1969, h: 0.5778}
+    phone: {x: 0.5731, y: 0.375, w: 0.1331, h: 0.3903}
+    stairs: {x: 0.9725, y: 0.0, w: 0.0275, h: 1.0, small: true}
 cu_kit_bellboard:
   size: [1600, 720]
   zones:
@@ -70,7 +75,7 @@ cu_kit_notices:
 cu_kit_spices:
   size: [1600, 720]
   zones:
-    jar_empty: {x: 0.5425, y: 0.5278, w: 0.0475, h: 0.1903, small: true}
+    jar_empty: {x: 0.5425, y: 0.5278, w: 0.0475, h: 0.025, small: true}
     jars: {x: 0.2769, y: 0.1708, w: 0.4462, h: 0.5472}
 cu_kit_teapot:
   size: [1600, 720]
@@ -128,7 +133,7 @@ cu_study_alcove:
   size: [1600, 720]
   zones:
     alcove_bed: {x: 0.3937, y: 0.4667, w: 0.2381, h: 0.3611}
-    alcove_hooks: {x: 0.7013, y: 0.1819, w: 0.0663, h: 0.0431, small: true}
+    alcove_hooks: {x: 0.3013, y: 0.2458, w: 0.0556, h: 0.0208, small: true}
 cu_study_blotter:
   size: [1600, 720]
   zones:
@@ -137,8 +142,8 @@ cu_study_blotter:
     desk: {x: 0.0, y: 0.1569, w: 1.0, h: 0.7597}
     diary: {x: 0.5819, y: 0.1556, w: 0.2056, h: 0.1833}
     photo: {x: 0.4219, y: 0.0, w: 0.0912, h: 0.2028}
-    sketch: {x: 0.7756, y: 0.3208, w: 0.2244, h: 0.4778}
-    tile_sketch: {x: 0.8431, y: 0.2042, w: 0.1569, h: 0.1167, small: true}
+    sketch: {x: 0.7969, y: 0.3472, w: 0.2031, h: 0.4208}
+    tile_sketch: {x: 0.8431, y: 0.2042, w: 0.1569, h: 0.1833}
 cu_study_cup:
   size: [1600, 720]
   zones:
@@ -156,11 +161,11 @@ cu_study_desk:
     clips: {x: 0.2869, y: 0.3889, w: 0.1125, h: 0.1042, small: true}
     cup: {x: 0.2406, y: 0.5361, w: 0.0688, h: 0.1361}
     desk: {x: 0.1419, y: 0.3833, w: 0.7163, h: 0.6167}
-    diary: {x: 0.4769, y: 0.3917, w: 0.0688, h: 0.0736, small: true}
+    diary: {x: 0.4769, y: 0.3917, w: 0.0688, h: 0.075, small: true}
     midnight: {x: 0.1669, y: 0.2375, w: 0.1431, h: 0.4417}
     photo: {x: 0.4225, y: 0.3125, w: 0.0362, h: 0.0958, small: true}
-    sketch: {x: 0.5387, y: 0.4597, w: 0.2213, h: 0.1764}
-    tile_sketch: {x: 0.5769, y: 0.4097, w: 0.0881, h: 0.05, small: true}
+    sketch: {x: 0.5444, y: 0.4694, w: 0.2044, h: 0.1611}
+    tile_sketch: {x: 0.5769, y: 0.4097, w: 0.0894, h: 0.0736, small: true}
 cu_study_midnight:
   size: [1600, 720]
   zones:

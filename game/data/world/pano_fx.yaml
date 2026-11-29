@@ -212,7 +212,7 @@ viewpoints:
     lamps:
     - {yaw: 245.7, pitch: 9.7, size_deg: 2.2}
     - {yaw: 14.2, pitch: -8.7, size_deg: 5.5}
-    - {yaw: 46.3, pitch: -2.4, size_deg: 2.4}
+    - {yaw: 58.4, pitch: -1.8, size_deg: 1.8}
   VP-STUDY-2:
     mask: pan_study_n2_day_fx
     interior: true
@@ -222,4 +222,4 @@ viewpoints:
     lamps:
     - {yaw: 240.4, pitch: 6.0, size_deg: 1.3}
     - {yaw: 298.4, pitch: -5.3, size_deg: 3.3}
-    - {yaw: 343.4, pitch: -2.9, size_deg: 2.9}
+    - {yaw: 8.2, pitch: -2.5, size_deg: 2.6}
