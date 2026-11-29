@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Срез 01: прототипы правок после сборки 5 (лента самописца, билет, отпечаток, фигура)</title>
+<style>
+  body { background:#1E2A33; color:#EEE4CF; font-family:"PT Sans",Arial,sans-serif; margin:24px; }
+  h1 { font-size:22px; } h2 { font-size:18px; margin-top:36px; color:#F2C98A; }
+  p, li { max-width:1100px; line-height:1.45; font-size:15px; }
+  .frame { width:1200px; border:2px solid #C08F45; margin:8px 0 4px; }
+  svg { display:block; width:100%; height:auto; }
+  code { color:#F2C98A; }
+</style>
+</head>
+<body>
+<h1>Срез 01: прототипы правок после плейтеста сборки 5</h1>
+<p>Схемы к <code>docs/round-tables/2026-11-29/designer.md</code>. Холст = экран игры 1600×720 px (canvas_items, 1 dp ≈ 2 px). Всё рисуется кодом (draw_*), тексты накладывает движок (RU/EN), картинок не нужно. Цвета взяты из палитры <code>visual-and-ux.md</code> 1.2.</p>
+
+<!-- ============================================================ 1. TAPE -->
+<h2>1. GATE-02: лента погодного самописца как бланк прибора (нормальный уровень, фрагмент 14.10 12:00 → 15.10 10:00)</h2>
+<div class="frame">
+<svg viewBox="0 0 1600 720" xmlns="http://www.w3.org/2000/svg" font-family="PT Sans, Arial, sans-serif">
+  <defs>
+    <pattern id="nightHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="#24313F" fill-opacity="0.07"/>
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#24313F" stroke-opacity="0.16" stroke-width="2"/>
+    </pattern>
+    <g id="drop"><path d="M0 -9 C 4 -3 6 0 6 3 A 6 6 0 0 1 -6 3 C -6 0 -4 -3 0 -9 Z" fill="#1d3a7a"/></g>
+    <g id="dropP"><path d="M0 -9 C 4 -3 6 0 6 3 A 6 6 0 0 1 -6 3 C -6 0 -4 -3 0 -9 Z" fill="#9C4A3E"/></g>
+  </defs>
+  <!-- screen background (desk) -->
+  <rect width="1600" height="720" fill="#3A2A20"/>
+
+  <!-- ===== the paper strip (scrolls horizontally) ===== -->
+  <rect x="0" y="16" width="1600" height="430" fill="#F1E8D2"/>
+  <!-- printed header of the form -->
+  <rect x="120" y="22" width="1470" height="34" fill="none" stroke="#9C4A3E" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="140" y="45" font-size="17" fill="#9C4A3E" letter-spacing="2">МЕТЕОГРАФ · ЛЕНТА НЕДЕЛЬНАЯ · ОСАДКИ И ВЕТЕР</text>
+  <text x="830" y="45" font-size="17" fill="#9C4A3E">Станция:</text>
+  <text x="912" y="46" font-size="20" fill="#24313F" font-family="Caveat, cursive" font-style="italic">Совиный Холм</text>
+  <text x="1120" y="45" font-size="17" fill="#9C4A3E">Лента начата:</text>
+  <text x="1240" y="46" font-size="20" fill="#24313F" font-style="italic">12.X</text>
+  <text x="1420" y="45" font-size="17" fill="#9C4A3E">№ 41</text>
+
+  <!-- night shading 20:00 → 06:00 (x 626 … 1246) -->
+  <rect x="626" y="96" width="620" height="330" fill="url(#nightHatch)"/>
+  <!-- moon / sun pictograms on the hour scale -->
+  <path d="M 935 82 a 9 9 0 1 0 9 -12 a 7 7 0 1 1 -9 12 Z" fill="#9C4A3E"/>
+  <circle cx="130" cy="78" r="6" fill="none" stroke="#9C4A3E" stroke-width="2"/>
+  <g stroke="#9C4A3E" stroke-width="2"><line x1="130" y1="66" x2="130" y2="69"/><line x1="130" y1="87" x2="130" y2="90"/><line x1="118" y1="78" x2="121" y2="78"/><line x1="139" y1="78" x2="142" y2="78"/></g>
+
+  <!-- day header row: date blocks -->
+  <text x="390" y="88" font-size="26" fill="#9C4A3E" font-weight="bold">14 ОКТ</text>
+  <text x="1110" y="88" font-size="26" fill="#9C4A3E" font-weight="bold">15 ОКТ</text>
+  <!-- Tarn's pencil tick: day copied to the log (no tick on the 15th) -->
+  <path d="M 500 76 l 8 9 l 16 -20" fill="none" stroke="#6b6b6b" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- hour grid: minor every hour, major every 3 h, midnight bold -->
+  <g stroke="#9C4A3E">
+    <!-- hours h=12..34, x = 130 + (h-12)*62 -->
+    <g stroke-opacity="0.25" stroke-width="1">
+      <line x1="192" y1="96" x2="192" y2="426"/><line x1="254" y1="96" x2="254" y2="426"/>
+      <line x1="378" y1="96" x2="378" y2="426"/><line x1="440" y1="96" x2="440" y2="426"/>
+      <line x1="564" y1="96" x2="564" y2="426"/><line x1="626" y1="96" x2="626" y2="426"/>
+      <line x1="750" y1="96" x2="750" y2="426"/><line x1="812" y1="96" x2="812" y2="426"/>
+      <line x1="936" y1="96" x2="936" y2="426"/><line x1="998" y1="96" x2="998" y2="426"/>
+      <line x1="1122" y1="96" x2="1122" y2="426"/><line x1="1184" y1="96" x2="1184" y2="426"/>
+      <line x1="1308" y1="96" x2="1308" y2="426"/><line x1="1370" y1="96" x2="1370" y2="426"/>
+      <line x1="1494" y1="96" x2="1494" y2="426"/><line x1="1556" y1="96" x2="1556" y2="426"/>
+    </g>
+    <g stroke-opacity="0.6" stroke-width="1.5">
+      <line x1="130" y1="96" x2="130" y2="426"/><line x1="316" y1="96" x2="316" y2="426"/>
+      <line x1="502" y1="96" x2="502" y2="426"/><line x1="688" y1="96" x2="688" y2="426"/>
+      <line x1="1060" y1="96" x2="1060" y2="426"/><line x1="1246" y1="96" x2="1246" y2="426"/>
+      <line x1="1432" y1="96" x2="1432" y2="426"/>
+    </g>
+    <line x1="874" y1="60" x2="874" y2="440" stroke-opacity="1" stroke-width="4"/>
+    <!-- horizontal band frames -->
+    <g stroke-opacity="0.6" stroke-width="1.5" fill="none">
+      <rect x="110" y="124" width="1490" height="150"/>
+      <rect x="110" y="296" width="1490" height="102"/>
+      <line x1="110" y1="330" x2="1600" y2="330" stroke-opacity="0.3"/>
+      <line x1="110" y1="364" x2="1600" y2="364" stroke-opacity="0.3"/>
+      <!-- rain scale lines (1/2/3 drops) -->
+      <line x1="110" y1="230" x2="1600" y2="230" stroke-opacity="0.2" stroke-dasharray="4 6"/>
+      <line x1="110" y1="190" x2="1600" y2="190" stroke-opacity="0.2" stroke-dasharray="4 6"/>
+      <line x1="110" y1="150" x2="1600" y2="150" stroke-opacity="0.2" stroke-dasharray="4 6"/>
+    </g>
+  </g>
+  <!-- midnight date flag straddling the bold line -->
+  <rect x="846" y="58" width="56" height="30" fill="#9C4A3E"/>
+  <text x="874" y="80" font-size="20" fill="#F1E8D2" text-anchor="middle" font-weight="bold">15</text>
+  <!-- hour numbers top and bottom (every 3 h on normal) -->
+  <g font-size="18" fill="#9C4A3E" text-anchor="middle" font-family="PT Mono, monospace">
+    <text x="316" y="116">15</text><text x="502" y="116">18</text><text x="688" y="116">21</text>
+    <text x="874" y="116" font-weight="bold">0</text><text x="1060" y="116">3</text><text x="1246" y="116">6</text><text x="1432" y="116">9</text>
+    <text x="316" y="420">15</text><text x="502" y="420">18</text><text x="688" y="420">21</text>
+    <text x="874" y="420" font-weight="bold">0</text><text x="1060" y="420">3</text><text x="1246" y="420">6</text><text x="1432" y="420">9</text>
+  </g>
+
+  <!-- upper pen (rain): flat baseline, saw-tooth 23:15 (x 827) … 02:00 (x 998) -->
+  <polyline fill="none" stroke="#1d3a7a" stroke-width="3.5" stroke-linejoin="round"
+    points="110,262 827,262 833,176 839,214 845,160 851,206 857,150 863,200 869,158 875,204 881,152 887,198 893,156 899,206 905,150 911,200 917,160 923,210 929,156 935,204 941,166 947,212 953,170 959,216 965,178 971,222 977,196 983,236 989,222 995,250 998,262 1494,262"/>
+  <!-- lower pen (wind): moves between three lanes -->
+  <polyline fill="none" stroke="#1d3a7a" stroke-width="3" points="110,347 300,345 420,340 560,320 700,312 830,314 960,318 1100,342 1250,350 1380,352 1494,350"/>
+  <!-- pen nib at "now" (15.10 ~10:00) -->
+  <path d="M1494 262 l 40 -22 l 70 0 l 0 10 l -70 0 Z" fill="#C08F45" stroke="#7a5a2a"/>
+  <path d="M1494 350 l 40 -14 l 70 0 l 0 8 l -70 0 Z" fill="#C08F45" stroke="#7a5a2a"/>
+
+  <!-- ===== fixed left legend (does NOT scroll) ===== -->
+  <rect x="0" y="16" width="110" height="430" fill="#E6DAC0"/>
+  <line x1="110" y1="16" x2="110" y2="446" stroke="#9C4A3E" stroke-width="2"/>
+  <!-- rain band title: cloud with drops -->
+  <path d="M28 150 a 12 12 0 0 1 22 -10 a 14 14 0 0 1 26 4 a 10 10 0 0 1 4 19 l -50 0 a 9 9 0 0 1 -2 -13 Z" fill="none" stroke="#9C4A3E" stroke-width="3"/>
+  <use href="#dropP" x="40" y="182"/><use href="#dropP" x="58" y="186"/>
+  <!-- scale: 1, 2, 3 drops at their heights; baseline = dry (dash) -->
+  <use href="#dropP" x="92" y="232"/>
+  <use href="#dropP" x="82" y="192"/><use href="#dropP" x="98" y="192"/>
+  <use href="#dropP" x="72" y="152"/><use href="#dropP" x="86" y="152"/><use href="#dropP" x="100" y="152"/>
+  <line x1="78" y1="262" x2="104" y2="262" stroke="#9C4A3E" stroke-width="4"/>
+  <!-- wind band title: flag on a pole; lane icons boat / roof / gate -->
+  <line x1="22" y1="300" x2="22" y2="326" stroke="#9C4A3E" stroke-width="3"/>
+  <path d="M22 300 l 24 5 l -24 7 Z" fill="#9C4A3E"/>
+  <g stroke="#24313F" stroke-width="2.5" fill="#24313F">
+    <path d="M70 312 l 24 0 l -5 8 l -14 0 Z"/><line x1="82" y1="312" x2="82" y2="302"/>
+    <polyline fill="none" points="70,354 82,340 94,354" stroke-width="3.5"/>
+    <line x1="72" y1="372" x2="72" y2="390"/><line x1="79" y1="372" x2="79" y2="390"/><line x1="86" y1="372" x2="86" y2="390"/><line x1="93" y1="372" x2="93" y2="390"/>
+  </g>
+  <!-- drum edge shadow: the tape comes off a drum on the right -->
+  <rect x="1588" y="16" width="12" height="430" fill="#000" fill-opacity="0.18"/>
+
+  <!-- scroll indicator: day chips (tap = jump to the day) -->
+  <g font-size="18" text-anchor="middle">
+    <rect x="460" y="456" width="120" height="44" rx="6" fill="#24313F" stroke="#C08F45"/><text x="520" y="484" fill="#EEE4CF">12 окт</text>
+    <rect x="590" y="456" width="120" height="44" rx="6" fill="#24313F" stroke="#C08F45"/><text x="650" y="484" fill="#EEE4CF">13 окт</text>
+    <rect x="720" y="456" width="160" height="44" rx="6" fill="#24313F" stroke="#F2C98A" stroke-width="3"/><text x="800" y="484" fill="#F2C98A">14 → 15 окт</text>
+    <rect x="890" y="456" width="140" height="44" rx="6" fill="#24313F" stroke="#C08F45"/><text x="960" y="484" fill="#EEE4CF">сейчас ▸</text>
+  </g>
+
+  <!-- ===== lower panel: tabs + conclusions ===== -->
+  <rect x="0" y="510" width="1600" height="210" fill="#1E2A33"/>
+  <line x1="0" y1="510" x2="1600" y2="510" stroke="#C08F45" stroke-width="3"/>
+  <g font-size="20">
+    <rect x="24" y="526" width="240" height="56" fill="#24313F" stroke="#F2C98A" stroke-width="3"/><text x="44" y="561" fill="#F2C98A">▤ Журнал Тарна</text>
+    <rect x="24" y="592" width="240" height="56" fill="#24313F" stroke="#C08F45"/><text x="44" y="627" fill="#EEE4CF">✎ Записи с мостков</text>
+    <rect x="280" y="526" width="900" height="180" fill="#F1E8D2"/>
+    <text x="300" y="560" fill="#24313F" font-family="Caveat, cursive" font-size="26">Метеожурнал. Переписано с ленты.</text>
+    <text x="300" y="596" fill="#24313F" font-family="Caveat, cursive" font-size="24">12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.</text>
+    <text x="300" y="630" fill="#24313F" font-family="Caveat, cursive" font-size="24">13 окт.  Сухо. Ветер с дороги. Туман до полудня.</text>
+    <text x="300" y="664" fill="#24313F" font-family="Caveat, cursive" font-size="24">14 окт.  Сухо. Ветер с озера, к вечеру крепче.</text>
+    <text x="300" y="698" fill="#9C9384" font-family="Caveat, cursive" font-size="22">(дальше пусто)</text>
+    <rect x="1200" y="526" width="376" height="100" fill="#3a3020" stroke="#C08F45" stroke-width="2"/><text x="1220" y="562" fill="#F2C98A">Вывод ▾</text><text x="1220" y="600" fill="#EEE4CF" font-size="18">—</text>
+    <rect x="1200" y="640" width="376" height="66" fill="#24313F" stroke="#C08F45" stroke-dasharray="8 6"/><text x="1388" y="680" fill="#93A6AB" text-anchor="middle">Готово</text>
+  </g>
+</svg>
+</div>
+<p>Что важно: (1) красная «типографская» сетка и шапка бланка отличаются от синих чернил пера: игрок видит, что сетку напечатали заранее, а перо её дописало. (2) Левая легенда закреплена и не уезжает при прокрутке: облако с каплями = верхняя полоса «осадки», шкала 1–2–3 капли по высоте зубцов; флажок = нижняя полоса «ветер». (3) Ночь заштрихована, у полуночи жирная линия и флажок даты «15». (4) Карандашная галочка Тарна стоит у дней, которые он переписал в журнал; у 15-го её нет. (5) В конце ленты перо прибора: лента «живая». (6) Под лентой чипы дней: тап переносит к дню.</p>
+
+<!-- ============================================================ 2. TICKET -->
+<h2>2. GATE-03: железнодорожный билет 1930-х (сложный уровень: все обманки на билете)</h2>
+<div class="frame">
+<svg viewBox="0 0 1600 720" xmlns="http://www.w3.org/2000/svg" font-family="PT Sans, Arial, sans-serif">
+  <defs>
+    <pattern id="guil" width="48" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 8 Q 12 0 24 8 T 48 8" fill="none" stroke="#7d8f6a" stroke-opacity="0.28" stroke-width="1.2"/>
+      <path d="M0 12 Q 12 4 24 12 T 48 12" fill="none" stroke="#7d8f6a" stroke-opacity="0.16" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="720" fill="#3A2A20"/>
+  <!-- shadow -->
+  <rect x="212" y="102" width="1200" height="540" fill="#000" fill-opacity="0.35" transform="rotate(-1.2 800 370)"/>
+  <g transform="rotate(-1.2 800 370)">
+    <!-- paper + guilloche -->
+    <rect x="200" y="90" width="1200" height="540" fill="#E4DDB8"/>
+    <rect x="200" y="90" width="1200" height="540" fill="url(#guil)"/>
+    <!-- double border -->
+    <rect x="214" y="104" width="1172" height="512" fill="none" stroke="#3E4E3A" stroke-width="3"/>
+    <rect x="222" y="112" width="1156" height="496" fill="none" stroke="#3E4E3A" stroke-width="1"/>
+    <!-- stub (left) + perforation -->
+    <line x1="440" y1="104" x2="440" y2="616" stroke="#3E4E3A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <text x="330" y="150" font-size="16" fill="#3E4E3A" text-anchor="middle" letter-spacing="1">КОРЕШОК</text>
+    <text x="330" y="210" font-size="34" fill="#A4472F" text-anchor="middle" font-family="PT Mono, monospace" font-weight="bold">№ 0915</text>
+    <text x="330" y="270" font-size="18" fill="#3E4E3A" text-anchor="middle">Вагон 3 · Место 24</text>
+    <text x="330" y="310" font-size="18" fill="#3E4E3A" text-anchor="middle">15 X</text>
+    <!-- class roundel on the stub -->
+    <circle cx="330" cy="430" r="62" fill="none" stroke="#3E4E3A" stroke-width="4"/>
+    <text x="330" y="424" font-size="46" fill="#3E4E3A" text-anchor="middle" font-weight="bold">III</text>
+    <text x="330" y="456" font-size="16" fill="#3E4E3A" text-anchor="middle">КЛАСС</text>
+
+    <!-- header band -->
+    <rect x="460" y="120" width="910" height="64" fill="#3E4E3A"/>
+    <!-- fictional emblem: wheel over two rails -->
+    <circle cx="502" cy="152" r="22" fill="none" stroke="#E4DDB8" stroke-width="3"/>
+    <g stroke="#E4DDB8" stroke-width="2"><line x1="502" y1="130" x2="502" y2="174"/><line x1="480" y1="152" x2="524" y2="152"/><line x1="487" y1="137" x2="517" y2="167"/><line x1="517" y1="137" x2="487" y2="167"/></g>
+    <text x="545" y="162" font-size="28" fill="#E4DDB8" letter-spacing="3">ЖЕЛЕЗНАЯ ДОРОГА · БИЛЕТ ПАССАЖИРСКИЙ</text>
+
+    <!-- route -->
+    <text x="470" y="236" font-size="16" fill="#3E4E3A" letter-spacing="1">ОТ СТАНЦИИ</text>
+    <text x="470" y="276" font-size="38" fill="#24313F" font-weight="bold">ГОРОД</text>
+    <text x="720" y="268" font-size="40" fill="#3E4E3A">⟶</text>
+    <text x="800" y="236" font-size="16" fill="#3E4E3A" letter-spacing="1">ДО СТАНЦИИ</text>
+    <text x="800" y="276" font-size="38" fill="#24313F" font-weight="bold">СОВИНЫЙ ХОЛМ</text>
+
+    <!-- fields: label (printed, small) + value (typeset, large) -->
+    <g font-size="16" fill="#3E4E3A" letter-spacing="1">
+      <text x="470" y="322">ПОЕЗД</text><text x="640" y="322">ДАТА</text><text x="840" y="322">ОТПРАВЛЕНИЕ</text>
+    </g>
+    <g font-family="PT Mono, monospace" fill="#24313F" font-weight="bold">
+      <text x="470" y="362" font-size="34">№ 17</text><text x="640" y="362" font-size="34">15 X</text><text x="840" y="362" font-size="40">06:52</text>
+    </g>
+    <!-- hard: the journey is split into legs, printed as a small timetable -->
+    <rect x="470" y="388" width="640" height="190" fill="none" stroke="#3E4E3A" stroke-width="1.5"/>
+    <line x1="470" y1="424" x2="1110" y2="424" stroke="#3E4E3A" stroke-width="1"/>
+    <g font-size="16" fill="#3E4E3A" letter-spacing="1"><text x="486" y="414">УЧАСТОК</text><text x="900" y="414">В ПУТИ</text></g>
+    <g font-size="24" fill="#24313F">
+      <text x="486" y="462">Город — Узловая</text><text x="900" y="462" font-family="PT Mono, monospace" font-weight="bold">1 ч 20 мин</text>
+      <text x="486" y="510">стоянка на Узловой</text><text x="900" y="510" font-family="PT Mono, monospace" font-weight="bold">6 мин</text>
+      <text x="486" y="558">Узловая — Совиный Холм</text><text x="900" y="558" font-family="PT Mono, monospace" font-weight="bold">1 ч 22 мин</text>
+    </g>
+    <!-- serial number (decoy on hard) -->
+    <text x="1360" y="226" font-size="16" fill="#3E4E3A" text-anchor="end" letter-spacing="1">БИЛЕТ</text>
+    <text x="1360" y="268" font-size="40" fill="#A4472F" text-anchor="end" font-family="PT Mono, monospace" font-weight="bold">№ 0915</text>
+    <text x="1360" y="322" font-size="16" fill="#3E4E3A" text-anchor="end" letter-spacing="1">ВАГОН · МЕСТО</text>
+    <text x="1360" y="362" font-size="34" fill="#24313F" text-anchor="end" font-family="PT Mono, monospace" font-weight="bold">3 · 24</text>
+    <!-- conductor's punch: two holes + violet cancel stamp -->
+    <circle cx="1200" cy="470" r="13" fill="#3A2A20"/><circle cx="1236" cy="470" r="13" fill="#3A2A20"/>
+    <g transform="rotate(-14 1260 540)" opacity="0.75">
+      <circle cx="1260" cy="540" r="62" fill="none" stroke="#5B3F86" stroke-width="5"/>
+      <circle cx="1260" cy="540" r="48" fill="none" stroke="#5B3F86" stroke-width="2"/>
+      <text x="1260" y="532" font-size="18" fill="#5B3F86" text-anchor="middle" font-weight="bold">ГОРОД</text>
+      <text x="1260" y="558" font-size="20" fill="#5B3F86" text-anchor="middle" font-family="PT Mono, monospace" font-weight="bold">15.X</text>
+    </g>
+  </g>
+  <!-- UI: back + "the ticket is beside the clock" note -->
+  <rect x="24" y="640" width="160" height="56" fill="#24313F" stroke="#C08F45"/><text x="104" y="676" font-size="22" fill="#EEE4CF" text-anchor="middle">‹ Назад</text>
+</svg>
+</div>
+<p>Все значения (станции, отправление, время в пути, участки, номер поезда, № билета, вагон, место, дата штемпеля) — отдельные строки движка RU/EN, в картинку ничего не «запекается». Подложка (бумага, гильош, рамки, корешок, перфорация, отверстия компостера, кольцо штемпеля) рисуется кодом. На лёгком и нормальном вместо таблицы участков одна крупная строка «В ПУТИ: 2 ч 45 мин».</p>
+
+<!-- ============================================================ 3. PRINT -->
+<h2>3. ALLEY-01: свежий отпечаток, ямка с водой, колея (крупный план гравия)</h2>
+<div class="frame">
+<svg viewBox="0 0 1600 420" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="gravel" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#5E584E"/>
+      <ellipse cx="6" cy="7" rx="4" ry="3" fill="#7a7266"/><ellipse cx="22" cy="5" rx="3" ry="2" fill="#4c473f"/>
+      <ellipse cx="33" cy="16" rx="4" ry="3" fill="#6d665b"/><ellipse cx="12" cy="24" rx="3" ry="2.5" fill="#857c6f"/>
+      <ellipse cx="28" cy="31" rx="4" ry="3" fill="#514b43"/><ellipse cx="5" cy="35" rx="2.5" ry="2" fill="#6d665b"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="420" fill="url(#gravel)"/>
+  <!-- fresh boot print: light ridge, dark sharp sole, deeper heel -->
+  <g transform="translate(260 210) rotate(-8)">
+    <path d="M -34 -110 C -48 -60 -44 -10 -30 20 L -26 60 C -24 92 24 92 26 60 L 30 20 C 46 -10 50 -60 36 -110 C 20 -134 -18 -134 -34 -110 Z" fill="none" stroke="#a89e8c" stroke-width="10"/>
+    <path d="M -34 -110 C -48 -60 -44 -10 -30 20 L -26 60 C -24 92 24 92 26 60 L 30 20 C 46 -10 50 -60 36 -110 C 20 -134 -18 -134 -34 -110 Z" fill="#3b362f"/>
+    <ellipse cx="0" cy="62" rx="22" ry="24" fill="#24201b"/>
+    <text x="0" y="150" fill="#EEE4CF" font-size="22" text-anchor="middle" font-family="PT Sans, Arial">свежий: острый край, валик, пятка глубже</text>
+  </g>
+  <!-- washed pit with water -->
+  <g transform="translate(720 200)">
+    <ellipse rx="70" ry="52" fill="#4a463f" opacity="0.9"/>
+    <ellipse rx="58" ry="42" fill="#6f8790"/>
+    <path d="M -30 -18 Q 0 -28 26 -16" stroke="#dbe8ec" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="0" y="110" fill="#EEE4CF" font-size="22" text-anchor="middle" font-family="PT Sans, Arial">старая ямка: края оплыли, вода</text>
+  </g>
+  <!-- tyre track: two ridges + flat dark band -->
+  <g transform="translate(1000 0)">
+    <rect x="80" y="0" width="160" height="420" fill="#3b362f"/>
+    <rect x="70" y="0" width="12" height="420" fill="#a89e8c"/><rect x="238" y="0" width="12" height="420" fill="#a89e8c"/>
+    <rect x="380" y="0" width="160" height="420" fill="#3b362f"/>
+    <rect x="370" y="0" width="12" height="420" fill="#a89e8c"/><rect x="538" y="0" width="12" height="420" fill="#a89e8c"/>
+    <rect x="150" y="360" width="320" height="40" fill="#1E2A33" opacity="0.85"/>
+    <text x="310" y="388" fill="#EEE4CF" font-size="22" text-anchor="middle" font-family="PT Sans, Arial">колея шин — эталон «свежего»</text>
+  </g>
+</svg>
+</div>
+
+<!-- ============================================================ 4. FIGURE -->
+<h2>4. Фигура персонажа в панораме (блокаут из примитивов) и знак «можно поговорить»</h2>
+<div class="frame">
+<svg viewBox="0 0 1600 520" xmlns="http://www.w3.org/2000/svg" font-family="PT Sans, Arial, sans-serif">
+  <rect width="1600" height="520" fill="#9AA6A6"/>
+  <rect y="380" width="1600" height="140" fill="#7C7568"/>
+  <!-- Martha: moss dress (cone), ivory apron, headscarf -->
+  <g transform="translate(400 0)">
+    <ellipse cx="0" cy="452" rx="60" ry="10" fill="#000" opacity="0.25"/>
+    <path d="M -52 450 L -30 250 L 30 250 L 52 450 Z" fill="#5F6B3B"/>
+    <path d="M -26 300 L 26 300 L 34 440 L -34 440 Z" fill="#EEE4CF"/>
+    <rect x="-30" y="200" width="60" height="70" rx="22" fill="#5F6B3B"/>
+    <rect x="-44" y="210" width="16" height="110" rx="8" fill="#5F6B3B"/><rect x="28" y="210" width="16" height="110" rx="8" fill="#5F6B3B"/>
+    <circle cx="0" cy="176" r="24" fill="#D9B79A"/>
+    <path d="M -27 176 A 27 30 0 0 1 27 176 L 22 160 L -22 160 Z" fill="#6E3A2E"/>
+    <!-- keys glint -->
+    <circle cx="36" cy="318" r="7" fill="#C08F45"/>
+    <!-- talk mark: ink speech bubble with three dots -->
+    <g transform="translate(0 110)">
+      <path d="M -34 -22 h 68 a 10 10 0 0 1 10 10 v 24 a 10 10 0 0 1 -10 10 h -26 l -12 14 l -2 -14 h -28 a 10 10 0 0 1 -10 -10 v -24 a 10 10 0 0 1 10 -10 Z" fill="#EEE4CF" stroke="#24313F" stroke-width="3"/>
+      <circle cx="-16" cy="0" r="4.5" fill="#24313F"/><circle cx="0" cy="0" r="4.5" fill="#24313F"/><circle cx="16" cy="0" r="4.5" fill="#24313F"/>
+    </g>
+    <text x="0" y="500" font-size="20" fill="#1E2A33" text-anchor="middle">Марта: мох + белый фартук, платок, ключи</text>
+  </g>
+  <!-- Veronica: dark maple coat, cloche hat -->
+  <g transform="translate(800 0)">
+    <ellipse cx="0" cy="452" rx="50" ry="9" fill="#000" opacity="0.25"/>
+    <rect x="-14" y="380" width="10" height="70" fill="#2A2E33"/><rect x="4" y="380" width="10" height="70" fill="#2A2E33"/>
+    <path d="M -36 390 L -28 210 L 28 210 L 36 390 Z" fill="#7A3324"/>
+    <rect x="-28" y="290" width="56" height="8" fill="#4a1f16"/>
+    <circle cx="0" cy="176" r="23" fill="#E3C6AE"/>
+    <path d="M -28 182 Q -28 146 0 144 Q 28 146 28 182 L 34 184 L -34 184 Z" fill="#3A2A20"/>
+    <text x="0" y="500" font-size="20" fill="#1E2A33" text-anchor="middle">Вероника: тёмный клён, шляпка-колокол</text>
+  </g>
+  <!-- Felix: graphite suit, brass pin, ivory folder -->
+  <g transform="translate(1200 0)">
+    <ellipse cx="0" cy="452" rx="50" ry="9" fill="#000" opacity="0.25"/>
+    <rect x="-20" y="330" width="17" height="120" fill="#3A3D42"/><rect x="3" y="330" width="17" height="120" fill="#3A3D42"/>
+    <path d="M -34 340 L -30 206 L 30 206 L 34 340 Z" fill="#4A4D52"/>
+    <path d="M -8 206 L 0 250 L 8 206 Z" fill="#EEE4CF"/>
+    <circle cx="18" cy="232" r="5" fill="#C08F45"/>
+    <rect x="-56" y="262" width="34" height="46" fill="#EEE4CF" stroke="#24313F"/>
+    <circle cx="0" cy="176" r="23" fill="#DDBFA6"/>
+    <path d="M -24 172 Q -20 150 0 150 Q 22 150 24 170 Z" fill="#1d1d1d"/>
+    <text x="0" y="500" font-size="20" fill="#1E2A33" text-anchor="middle">Феликс: графит, латунная булавка, папка</text>
+  </g>
+</svg>
+</div>
+<p>Фигура = 6–10 примитивов Godot (конус или две ноги, корпус-капсула, руки-капсулы, шар-голова, причёска или шляпа, 1–2 «фирменных» предмета). Лица нет. Рендер из того же блокаута → спрайт с альфой → слой поверх панорамы (появляется и исчезает по флагам). Знак-пузырь «…» над головой = «можно поговорить, есть новые вопросы»; после всех вопросов он исчезает.</p>
+</body>
+</html>
