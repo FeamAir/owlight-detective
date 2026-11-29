@@ -1,0 +1,25 @@
+# ЗАГЛУШКИ зоны 2 (программист А): строки интерфейса дома — места на карте, комнаты плана этажа, точки отладки.
+# Настоящие строки — ui/strings_zone2.yaml (сценарист); заглушка с тем же ключом не перекрывает настоящую (data_build.py).
+strings:
+  loc.hall:              { ru: "Холл", en: "Hall" }
+  loc.corr:              { ru: "Восточный коридор", en: "East corridor" }
+  loc.liv:               { ru: "Гостиная", en: "Drawing room" }
+  loc.din:               { ru: "Столовая", en: "Dining room" }
+  loc.kit:               { ru: "Кухня", en: "Kitchen" }
+  loc.study:             { ru: "Кабинет Тарна", en: "Tarn's study" }
+  room.hall:             { ru: "Холл", en: "Hall" }
+  room.liv:              { ru: "Гостиная", en: "Drawing room" }
+  room.din:              { ru: "Столовая", en: "Dining room" }
+  room.pass:             { ru: "Буфетная", en: "Servery" }
+  room.kit:              { ru: "Кухня", en: "Kitchen" }
+  room.corr:             { ru: "Коридор", en: "Corridor" }
+  room.study:            { ru: "Кабинет Тарна", en: "Tarn's study" }
+  room.lib:              { ru: "Библиотека", en: "Library" }
+  room.bil:              { ru: "Бильярдная", en: "Billiard room" }
+  room.pantry:           { ru: "Кладовая", en: "Pantry" }
+  room.sec:              { ru: "Кабинет секретаря", en: "Secretary's office" }
+  room.salon:            { ru: "Музыкальный салон", en: "Music room" }
+  room.orangery:         { ru: "Оранжерея", en: "Orangery" }
+  debug.sp.zone2_hall:   { ru: "Зона 2: холл (с ключом)", en: "Zone 2: hall (with the key)" }
+  debug.sp.zone2_study:  { ru: "Зона 2: кабинет открыт", en: "Zone 2: study open" }
+  speaker.JULIAN:        { ru: "Юлиан", en: "Julian" }

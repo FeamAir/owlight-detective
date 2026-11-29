@@ -1,0 +1,65 @@
+# Зона 2 «Дом, первый этаж, акт I» — docs/levels/slice-02-spec.md v1.0, 8.1 (стык, конец зоны, события).
+# Игра непрерывная: зона 1 (slice_01.yaml) передаёт управление сюда через handoff (парадная с ключом).
+# engine: события зоны 2 (events) data_build складывает с world/events.yaml (поля отсюда дополняют запись,
+#   если событие уже объявлено там — EV-ZONE2-ENTER заведён программистом А).
+slice:
+  id: SLICE-02
+  title_key: slice.02.title
+  continues_from: SLICE-01
+  start: { event: EV-ZONE2-ENTER, then: { vp: VP-HALL-1, yaw: 0 }, autosave: true }
+  locations: [LOC-HALL, LOC-CORR, LOC-LIV, LOC-DIN, LOC-KIT, LOC-STUDY]
+  boundary_exits:
+    - { hotspot: HS-DIN-BILLIARDDOOR, full_game_gate: GT-P16, lines: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C] }
+    - { hotspot: HS-LIV-SALON,        full_game_gate: GT-P17, lines: [DLG-LIV-030, DLG-LIV-030B, DLG-LIV-030C] }
+  end:
+    event: EV-ZONE2-END
+    trigger_any:
+      - { tap: HS-HALL-LIBDOOR, items: [IT-LIB-KEY] }
+      - { tap: HS-HALL-STAIRS,  flag: ev.EV-P21 }
+    # «Карточка подтверждения» (spec 2.5): что-то из списка не сделано или вторая дверь ещё закрыта
+    confirm_if_unsolved: { puzzles: [PZ-CASE-01, PZ-HALL-01, PZ-KIT-02, PZ-LIV-03], other_exit: true,
+                           text: UI-END2-05, list_title: UI-END2-06,
+                           list_unsolved: { easy: true, normal: true, hard: false },
+                           buttons: [UI-END2-07, UI-END2-08] }
+    screen: { title: UI-END2-01, sub: UI-END2-02, stats: [UI-END2-03, UI-END2-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    clues_counted: [[CL-RAIN, CL-BARREL], CL-COAT-DRY, CL-HAT, CL-PRINTS, CL-SEDIMENT, CL-NOTARY-NOTE, CL-BELL, CL-GATE-2310]
+    puzzles_counted: [PZ-KIT-01, PZ-KIT-02, PZ-LIV-01, PZ-LIV-02, PZ-LIV-03, PZ-DIN-01, PZ-STUDY-01, PZ-STUDY-02,
+                      PZ-STUDY-03, PZ-HALL-01, PZ-CASE-01]
+  # Фронты (spec 2.2): комнаты зоны 2, где сейчас есть обязательная или М* головоломка; доска и зона 1 — не фронты.
+  fronts: { max: 4, count_by: room, scope: zone, exclude: [notebook, carryover] }
+  debug:
+    label_boundary: true
+    export_protocol: true
+    values_profile: test
+    start_points:
+      - { id: z2_front_door,    vp: VP-ALLEY-1, label_key: debug.sp.z2_front_door,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02] }
+      - { id: z2_study_open,    vp: VP-STUDY-1, label_key: debug.sp.z2_study_open, solved: [PZ-GATE-01, PZ-GATE-03],
+          events: [EV-ZONE2-ENTER, EV-STUDY-OPEN] }
+      - { id: z2_before_clock,  vp: VP-HALL-1,  label_key: debug.sp.z2_before_clock, solved: [PZ-GATE-01, PZ-GATE-03],
+          events: [EV-ZONE2-ENTER], items: [IT-PENDULUM-BOB, IT-CLOCK-KEY] }
+      - { id: z2_before_board,  vp: VP-HALL-1,  label_key: debug.sp.z2_before_board,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-03, PZ-STUDY-02],
+          events: [EV-ZONE2-ENTER, EV-STUDY-OPEN] }
+      - { id: z2_barrel_branch, vp: VP-KIT-1,   label_key: debug.sp.z2_barrel_branch,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01], events: [EV-ZONE2-ENTER] }
+
+events:
+  # Вход в дом (spec 1.2 п. 2–7): DLG-HALL-001…005 в холле, Марта ведёт в коридор (guided_walk, шаги), 006…008,
+  #   Марта уходит на кухню под экраном диалога (EV-MARTA-KITCHEN), автосохранение. «Пропустить» выдаёт всё то же.
+  - id: EV-ZONE2-ENTER
+    kind: sequence
+    before_lines: [DLG-ALLEY-006]       # у двери (после PORCH-040/041 — npcs end_beat), затем дверь 0,6 с и затемнение
+    door_sound: door_front
+    at: { vp: VP-HALL-1, yaw: 0 }
+    lines: [DLG-HALL-001, DLG-HALL-002, DLG-HALL-003, DLG-HALL-004, DLG-HALL-005]
+    guided_walk: { to: VP-CORR-1, yaw: 0 }
+    then_lines: [DLG-HALL-006, DLG-HALL-007, DLG-HALL-008]
+    on_end: { event: EV-MARTA-KITCHEN }
+    skippable: true
+    autosave: true
+  - { id: EV-MARTA-KITCHEN, kind: npc }        # Марта на кухне до конца зоны (npcs.yaml MARTHA.kitchen)
+  - { id: EV-STUDY-OPEN,    kind: gate }       # П18 открыт: звук двери секретаря, FELIX_OUT (npcs.yaml)
+  - { id: EV-P21-READY,     kind: progression, requires: { all_of: [PZ-STUDY-02, PZ-CASE-01] } }
+  - { id: EV-P21,           kind: npc }        # Вероника пустила наверх (тема VERONICA.notstroll)
+  - { id: EV-ZONE2-END,     kind: zone_end }

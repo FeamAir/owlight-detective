@@ -77,10 +77,24 @@ static func present(st: GameState, vp_id: String) -> Array:
 			continue
 		var n := npc(st.data, nid)
 		var pl := placement(st.data, nid, pl_id)
+		var found := false
 		for s in st.data.people_sprites(vp_id):
 			if s.get("anchor") == pl.get("anchor") and s.get("figure") == n.get("figure"):
+				found = true
 				out.append({"npc": nid, "placement": pl_id, "dialog": str(pl.get("dialog", "")),
 					"anchor": str(pl.get("anchor", "")), "sprite": s})
+		if not found:
+			# zone 2: the figure is not rendered yet (people_sprites.yaml, programmer A) — a placeholder at the anchor
+			# target of npcs.yaml, so the person stands and talks in the house already
+			var an: Dictionary = st.data.raw.get("npc_anchors", {}).get(str(pl.get("anchor", "")), {})
+			if str(an.get("vp", "")) == vp_id and not an.is_empty():
+				var t: Dictionary = an.get("target", {})
+				var sz := float(t.get("size_deg", 8))
+				out.append({"npc": nid, "placement": pl_id, "dialog": str(pl.get("dialog", "")),
+					"anchor": str(pl.get("anchor", "")), "placeholder": true,
+					"sprite": {"id": "ph_" + nid, "figure": n.get("figure"), "anchor": pl.get("anchor"), "vp": vp_id,
+						"image": "", "yaw": float(t.get("yaw", 0)), "pitch": float(t.get("pitch", 0)) + sz * 0.4,
+						"width_deg": sz * 0.55, "height_deg": sz * 1.6}})
 	return out
 
 
@@ -109,8 +123,16 @@ static func topics(st: GameState, dialog_id: String) -> Array:
 			var e: Dictionary = t.duplicate()
 			e["carried"] = false
 			out.append(e)
-	for from in dl.get("carried_from", []):
+	# carried_from: [DIALOG…] or (zone 2) {DIALOG: {speaker: X}} — only the topics of that speaker move with them
+	var cf: Variant = dl.get("carried_from", [])
+	var froms: Array = Array(cf) if typeof(cf) == TYPE_ARRAY else Dictionary(cf).keys()
+	for from in froms:
+		var only_sp := ""
+		if typeof(cf) == TYPE_DICTIONARY and typeof(cf[from]) == TYPE_DICTIONARY:
+			only_sp = str(cf[from].get("speaker", ""))
 		for t in dialog(st.data, str(from)).get("topics", []):
+			if only_sp != "" and str(t.get("speaker", "")) != only_sp:
+				continue
 			if t.get("carry", false) and not heard(st, str(t["id"])) and st.cond_ok(t.get("when")):
 				var e2: Dictionary = t.duplicate()
 				e2["carried"] = true
@@ -174,7 +196,27 @@ static func finish_topic(st: GameState, dialog_id: String, topic_id: String) -> 
 	var q: Variant = t.get("gives", {}).get("question")
 	if q != null and st.give_question(str(q)):
 		given.append(q)
+	# zone 2: a card from the talk (MARTHA.cups → CL-FAMILY-CUPS); an event when the topic sounded (VERONICA.notstroll → EV-P21)
+	var cl: Variant = t.get("gives", {}).get("clue")
+	if cl != null and st.give(str(cl)) != "":
+		given.append(cl)
+	var ev: Variant = t.get("on_end", {}).get("event")
+	if ev != null and not st.has("ev." + str(ev)):
+		st.set_flag("ev." + str(ev))
 	return given
+
+
+## «!» over the figure (spec 6): an important topic (mark: important) is on the menu and not heard yet.
+static func has_important(st: GameState, dialog_id: String) -> bool:
+	for t in topics(st, dialog_id):
+		if str(t.get("mark", "")) == "important" and not heard(st, str(t["id"])):
+			return true
+	return false
+
+
+## A scene without a menu (FELIX_OUT): plays its intro once, sets met.<DIALOG>.
+static func is_scene(data: GameData, dialog_id: String) -> bool:
+	return bool(dialog(data, dialog_id).get("scene", false))
 
 
 # ------------------------------------------------------------ farewell and the forced meeting

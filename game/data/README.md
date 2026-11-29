@@ -43,3 +43,17 @@
 мерцание/покачивание фонарей — и насколько сильно (формат в шапке файла). Где деревья, вода, небо и фонари — из
 3D-макета: маски `assets/pano_fx/<панорама>_fx.png` и `world/pano_fx.yaml` (генерирует `game/tools/render_fx_masks.sh`,
 руками не правится). Игрок выключает всё в настройках: «Анимация окружения».
+
+## Зона 2 «Дом, первый этаж» (docs/levels/slice-02-spec.md v1.0)
+
+- Тексты — `docs/levels/slice-02-texts.md`; в данные их переносит `python3 game/tools/sync_lines_from_spec.py`:
+  реплики → `lines/lines_zone2.yaml`, строки и документы → `ui/strings_zone2.yaml` (оба файла генерируются; зона 1
+  в `lines_ru_en.yaml` / `strings.yaml` не переписывается, `--dry-run` показывает изменения по зонам). Служебные строки
+  движка зоны 2, которых нет у сценариста, — `ui/strings_zone2_engine.yaml`.
+- Стык, конец зоны, события, отладочные точки старта — `slices/slice_02.yaml`; зона 1 передаёт управление через
+  `slice_01.yaml handoff` (экрана конца зоны 1 и карточки «Войти / Остаться» больше нет).
+- Поведение зон и дверей дома — `world/house_staging.yaml` (пока программист А ведёт `hotspots.yaml` / `viewpoints.yaml`):
+  data_build накладывает его на геометрию макета; после сведения поля переносятся в `hotspots.yaml`.
+- Узлы головоломок зоны 2 — `progression.yaml` (`zone: 2`), значения — `values/*.yaml`, места отличий LIV-03 —
+  `puzzles/layouts.yaml`. Проверки раздела 9 spec и граф зоны (все порядки, обе развилки, фронты по комнатам ≤ 4) —
+  `tools/zone2_data.py` (вызывает `data_build.py`).

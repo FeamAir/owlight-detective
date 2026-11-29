@@ -15,11 +15,18 @@ func setup(id: String, extra: String = "") -> DocumentView:
 
 static func doc_text(id: String) -> String:
 	var d := Game.data.document(id)
+	var out := ""
 	if d.has("line"):
-		return Game.line(d["line"])
-	if d.has("text_by_level"):
-		return Game.t("%s.%s" % [d["text_by_level"], Game.state.difficulty])
-	return ""
+		out = Game.line(d["line"])
+	elif d.has("text_by_level"):
+		out = Game.t("%s.%s" % [d["text_by_level"], Game.state.difficulty])
+	elif d.has("text"):                               # zone 2: one text on every level
+		out = Game.t(str(d["text"]))
+	var extra: Variant = d.get("extra_by_level", {}).get(Game.state.difficulty)
+	if extra != null:                                 # zone 2: the earlier weeks of Martha's book (normal, hard)
+		out += "\n\n" + Game.t(str(extra))
+	# zone 2: the «pendulum in a square» mark is a picture, never a word (spec 5.2) — the engine draws the glyph
+	return out.replace("[знак]", "⧈").replace("[mark]", "⧈")
 
 
 func _ready() -> void:

@@ -5,17 +5,31 @@ extends Overlay
 ## so the real backgrounds can arrive later without touching this logic (brief №18).
 
 signal open_puzzle(pz: String)
+signal child_tapped(child_id: String)      # zone 2: a child zone of the close-up (Tarn's desk, the spice shelf)
 
 var asset := ""
 var puzzle := ""
+var hotspot := ""                          # zone 2: the zone this close-up belongs to (child zones live in its data)
 var _layer: Control
 var _bowl_zoom := ""          # sign of the zoomed bowl ("" = overview, "birdbath" on hard)
 
 
-func setup(asset_name: String, puzzle_id: String = "") -> CloseupScreen:
+func setup(asset_name: String, puzzle_id: String = "", hs_id: String = "") -> CloseupScreen:
 	asset = asset_name
 	puzzle = puzzle_id
+	hotspot = hs_id
 	return self
+
+
+## Child zones visible now: [{id, x, y, size}] (shares of the frame — slice-02-spec 3.4).
+func children() -> Array:
+	return Interactions.children_of(Game.state, hotspot) if hotspot != "" else []
+
+
+## Screen centre and radius of a child zone (≥ 48 dp).
+func child_circle(ch: Dictionary) -> Array:
+	var r := maxf(float(ch["size"]) * size.x * 0.5, UiKit.TAP * 0.5)
+	return [Vector2(float(ch["x"]) * size.x, float(ch["y"]) * size.y), r]
 
 
 func _ready() -> void:
@@ -83,6 +97,20 @@ func _bowl_positions() -> Dictionary:
 
 
 func _layer_input(ev: InputEvent) -> void:
+	if not children().is_empty() and ev is InputEventScreenTouch and ev.pressed:
+		var best := ""
+		var best_r := 1e9
+		for ch in children():
+			var cr := child_circle(ch)
+			var d: float = ev.position.distance_to(cr[0])
+			if d <= float(cr[1]) and float(cr[1]) < best_r:     # the smaller zone wins (as in the panorama)
+				best = str(ch["id"])
+				best_r = float(cr[1])
+		if best != "":
+			accept_event()
+			child_tapped.emit(best)
+			_layer.queue_redraw()
+		return
 	if asset != "cu_alley_fountain" or not (ev is InputEventScreenTouch) or not ev.pressed:
 		return
 	if _bowl_zoom != "":
@@ -102,6 +130,10 @@ func _layer_input(ev: InputEvent) -> void:
 
 
 func _draw_layer() -> void:
+	for ch in children():
+		var cr := child_circle(ch)
+		var seen := Game.state.has("seen.hs.%s.%s" % [hotspot, ch["id"]])
+		_layer.draw_arc(cr[0], cr[1], 0, TAU, 40, Color(UiKit.LAMP, 0.35 if seen else 0.8), 3.0)
 	match asset:
 		"cu_gate_pillars":
 			_draw_pillars()

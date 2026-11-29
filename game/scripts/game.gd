@@ -120,6 +120,25 @@ func new_game_at(level: String, sp: Dictionary) -> void:
 		NpcLogic.finish_farewell(state, "GATE")
 	for pz in sp.get("solved", []):
 		state.solve(pz)
+	for g in sp.get("give", []):            # zone 2 start points: the study key, the house entered
+		state.give(g)
+	for f in sp.get("flags", []):
+		state.set_flag(f)
+	# zone 2 start points (slice_02.yaml debug.start_points): events of the house, items
+	for ev in sp.get("events", []):
+		if str(ev) == Zone2.ENTER:
+			Zone2.grant_entry(state)
+		elif str(ev) == "EV-STUDY-OPEN":
+			state.give("GT-P18")
+			state.remove_item("IT-STUDY-KEY")
+			state.set_flag("ev.EV-STUDY-OPEN")
+			state.set_flag("met.FELIX_OUT")
+		else:
+			state.set_flag("ev." + str(ev))
+	for it in sp.get("items", []):
+		state.give(it)
+	Zone2.update(state)
+	NpcLogic.refresh(state)
 	state.intro_done = true
 	state.tutorial["done"] = true
 	state.vp = sp.get("vp", "VP-GATE-1")

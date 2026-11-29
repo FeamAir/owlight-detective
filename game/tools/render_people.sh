@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Renders the figures (Martha, Veronica, Felix) and Martha's car from the 3D blockout as transparent sprites
+# Renders the figures (Martha, Veronica, Felix) and Martha's car from the 3D blockouts (zone 1 outdoors, zone 2 house)
+# as transparent sprites
 # (game/art_src/render_people.gd) into game/assets/people/<sprite>@<VP>.png and writes
 # game/data/world/people_sprites.yaml (direction and angular size of each sprite per viewpoint) — for the overlay
 # of figures over the panoramas (spec 14.3, 14.9 п. 4). The anchors NPC-* themselves are in pano_anchors.yaml.
@@ -13,20 +14,24 @@ GODOT="${GODOT:-godot}"
 OUT_ASSETS="$GAME_DIR/assets/people"
 YAML="$GAME_DIR/data/world/people_sprites.yaml"
 if [ "${1:-}" = "--if-stale" ]; then
-  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/blockout.gd "$GAME_DIR"/art_src/render_people.gd | sort -n | tail -1)
+  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/blockout.gd "$GAME_DIR"/art_src/blockout_house.gd "$GAME_DIR"/art_src/render_people.gd | sort -n | tail -1)
   oldest_out=$(stat -c %Y "$OUT_ASSETS"/*.png "$YAML" 2>/dev/null | sort -n | head -1 || echo 0)
   if [ -n "$oldest_out" ] && [ "$oldest_out" -ge "$newest_src" ]; then echo "people sprites are up to date"; exit 0; fi
 fi
+# both scenes (zone 1 outdoors, zone 2 house) every time: the sprites and the YAML are rewritten as a whole
 OUT="$(mktemp -d)"
 trap 'rm -rf "$OUT"' EXIT
-run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_people.gd -- "--out=$OUT")
-if [ -z "${DISPLAY:-}" ]; then
-  command -v xvfb-run >/dev/null || { echo "no DISPLAY and no xvfb-run: cannot render"; exit 1; }
-  run=(xvfb-run -a "${run[@]}")
-fi
-"${run[@]}" >"$OUT/godot.log" 2>&1 || { tail -30 "$OUT/godot.log"; echo "RENDER FAILED"; exit 1; }
-grep -E "^rendered|SCRIPT ERROR" "$OUT/godot.log" || true
-if grep -q "SCRIPT ERROR" "$OUT/godot.log"; then tail -30 "$OUT/godot.log"; exit 1; fi
+for scene in slice01 house; do
+  mkdir -p "$OUT/$scene"
+  run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_people.gd -- "--out=$OUT/$scene" "--scene=res://art_src/${scene}_blockout.tscn")
+  if [ -z "${DISPLAY:-}" ]; then
+    command -v xvfb-run >/dev/null || { echo "no DISPLAY and no xvfb-run: cannot render"; exit 1; }
+    run=(xvfb-run -a "${run[@]}")
+  fi
+  timeout 1800 "${run[@]}" >"$OUT/$scene.log" 2>&1 || { tail -30 "$OUT/$scene.log"; echo "RENDER FAILED"; exit 1; }
+  grep -E "^rendered|SCRIPT ERROR" "$OUT/$scene.log" || true
+  if grep -q "SCRIPT ERROR" "$OUT/$scene.log"; then tail -30 "$OUT/$scene.log"; exit 1; fi
+done
 mkdir -p "$OUT_ASSETS"
 rm -f "$OUT_ASSETS"/*.png "$OUT_ASSETS"/*.png.import
 python3 - "$OUT" "$OUT_ASSETS" "$YAML" <<'PY'
@@ -34,9 +39,16 @@ import json, sys, shutil
 from pathlib import Path
 import yaml
 from PIL import Image
-src, dst, ypath = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
-doc = json.loads((src / "people.json").read_text())
+root, dst, ypath = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+doc = {"sprites": []}
+for scene_dir in sorted(p for p in root.iterdir() if p.is_dir()):
+    d = json.loads((scene_dir / "people.json").read_text())
+    doc["px_per_deg"] = d["px_per_deg"]
+    for sp in d["sprites"]:
+        sp["_dir"] = str(scene_dir)
+        doc["sprites"].append(sp)
 for s in doc["sprites"]:
+    src = Path(s.pop("_dir"))
     im = Image.open(src / f"{s['image']}.png").convert("RGBA")
     # occlusion by nearer blockout geometry (render_people.gd: S — silhouette alone, V — visible part): alpha *= V / S
     sp, vp_ = src / f"{s['image']}.S.png", src / f"{s['image']}.V.png"

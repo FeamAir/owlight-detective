@@ -20,7 +20,7 @@ func _ready() -> void:
 	v.add_child(UiKit.label(Game.t("UI-END-01"), 72, UiKit.LAMP))
 	v.add_child(UiKit.label(Game.t("UI-END-02"), UiKit.FONT_SUB))
 	var st := Game.state
-	var counted: Array = Game.data.slice().get("end", {}).get("clues_counted", [])
+	var counted: Array = Interactions.end_config(Game.state).get("clues_counted", [])
 	v.add_child(UiKit.label(Game.t("UI-END-03", {
 		"time": Game.format_time(st.play_time), "puzzles": st.solved_count(), "clues": st.clues_found(counted),
 		"errors": st.errors, "hints": st.hints_used, "difficulty": Game.t("diff." + st.difficulty)}), UiKit.FONT_UI, UiKit.IVORY))

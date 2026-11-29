@@ -147,7 +147,26 @@ func _walk(ex: Node, to: String) -> void:
 	_expect(pk["type"] == "exit" and ex._exits[pk["index"]]["to"] == to, "label of the mark to %s is tappable: %s" % [to, str(pk)])
 	ex._on_tapped(pk)
 	await create_timer(1.0).timeout
+	await _skip_scenes(ex)                   # zone 2: the study door plays FELIX_OUT first (spec 1.2 п. 8)
 	_expect(_g.state.vp == to, "walked to " + to)
+
+
+## Zone 2: skips the scenes the explore screen plays (the entry DLG-HALL-001…008, FELIX_OUT) with «Пропустить», the
+## porch lines by taps, until the screen is free again (≤ 8 s).
+func _skip_scenes(ex: Node) -> void:
+	for i in 160:
+		if not is_instance_valid(ex):
+			return
+		var sc: Node = ex.get("scene")
+		if sc != null and is_instance_valid(sc):
+			if sc.skippable:
+				sc.skip()
+			else:
+				sc.box._advance()
+		elif not ex._busy:
+			return
+		await create_timer(0.05).timeout
+	await _frames(3)
 
 
 ## A tap during the short guard after a frame/line appears is not lost: it continues once the guard ends (≤ 0.3 s).
@@ -622,8 +641,8 @@ func _tap_front_door(ex: Node, lvl: String, at: Vector2) -> void:
 	await _frames(3)
 
 
-## The «К дому» mark next to the fountain: a real tap on its label plate opens the door (here: the confirm card,
-## one puzzle is still open).
+## The «К дому» mark next to the fountain: a real tap on its label plate opens the door — zone 2: straight into the
+## hall even with a puzzle still open (no «enter / stay» card any more, slice-02-spec 8.1 handoff).
 func _tap_door_mark(ex: Node, lvl: String) -> void:
 	ex._sub_queue.clear()
 	ex._sub_time = 0.001
@@ -640,12 +659,59 @@ func _tap_door_mark(ex: Node, lvl: String) -> void:
 	await _shot("alley_mark_to_house_%s" % lvl)
 	var sp: Dictionary = ex.pano.screen_pos(float(mark["yaw"]), float(mark["pitch"]))
 	await _real_tap(sp["pos"] + Vector2(0, 50))           # on the label plate
-	await _frames(4)
-	var conf: bool = ex.has_overlay()
-	_expect(conf, "%s: the mark → the door → «not everything is solved» card" % lvl)
-	if conf:
-		await _shot("alley_door_confirm_%s" % lvl)
-		ex.on_back()
+	await create_timer(0.5).timeout
+	await _skip_scenes(ex)
+	await create_timer(1.0).timeout
+	_expect(not ex.has_overlay(), "%s: no confirm card any more" % lvl)
+	_expect(_g.state.vp == "VP-CORR-1" and _g.state.has("ev.EV-ZONE2-ENTER"), "%s: the mark → the door → the house (EV-ZONE2-ENTER, the entry ends at the study door)" % lvl)
+
+
+## Zone 2 (programmer A stubs): the house walked by its marks — hall → living room → window table → back → dining →
+## kitchen → back → corridor → the study (the key from the gatehouse) → alcove → the terrace to the drive; every
+## viewpoint shot at several yaws (screenshots: builds/zone2-shots via --shots).
+func _house_walk() -> void:
+	var g := _g
+	g.new_game_at("normal", {"vp": "VP-HALL-1", "solved": ["PZ-GATE-01", "PZ-GATE-03"], "events": ["EV-ZONE2-ENTER"]})
+	main._explore(false)
+	await _frames(5)
+	var ex: Node = main._screen
+	_expect(g.state.inventory.has("IT-STUDY-KEY"), "house: the study key in the bag")
+	await _look(ex, "hall", [0, 50, 90, 180, 270, 315])
+	for step in [["VP-LIV-1", [0, 40, 180, 320]], ["VP-LIV-2", [0, 60, 300]], ["VP-LIV-1", []], ["VP-HALL-1", []],
+			["VP-DIN-1", [0, 45, 290]], ["VP-KIT-1", [0, 40, 95, 135, 205]], ["VP-DIN-1", []], ["VP-HALL-1", []],
+			["VP-CORR-1", [0, 52, 180, 270]], ["VP-STUDY-1", [0, 345, 90, 180]], ["VP-STUDY-2", [0, 60, 120, 250, 300]]]:
+		await _walk(main._screen, str(step[0]))
+		if not step[1].is_empty():
+			await _look(main._screen, str(step[0]).to_lower().replace("vp-", ""), step[1])
+			await _house_closeups(main._screen, str(step[0]))
+	# the terrace from inside: first tap opens, the second goes out to the drive
+	main._screen._on_tapped({"type": "hotspot", "id": "HS-STUDY-TERRACE"})
+	await create_timer(1.0).timeout
+	_expect(g.state.gate_open("GT-P19"), "terrace opened from inside")
+	main._screen._sub_queue.clear()
+	main._screen._sub_time = 0.001
+	g.state.set_flag("line." + str(g.data.hotspot("HS-STUDY-TERRACE")["action"]["line"]))   # heard (the subtitle was skipped)
+	main._screen._on_tapped({"type": "hotspot", "id": "HS-STUDY-TERRACE"})
+	await create_timer(1.5).timeout
+	_expect(g.state.vp == "VP-ALLEY-1", "out through the terrace to the drive: %s" % g.state.vp)
+	g.delete_save()
+
+
+## Every close-up zone of a house viewpoint opens its rendered picture (no empty screens) — shot for the owner.
+func _house_closeups(ex: Node, vp_id: String) -> void:
+	for hid in _g.data.viewpoint(vp_id).get("hotspots", []):
+		var act: Dictionary = _g.data.hotspot(hid).get("action", {})
+		if act.get("kind") != "closeup":
+			continue
+		ex._sub_queue.clear()
+		ex._sub_time = 0.001
+		ex._on_tapped({"type": "hotspot", "id": hid})
+		await _frames(5)
+		var cu: Node = _find(ex, "CloseupScreen")
+		_expect(cu != null, "%s: close-up opens" % hid)
+		await _shot("zone2_%s" % str(act.get("asset", hid)))
+		if cu:
+			cu.close()
 		await _frames(3)
 
 
@@ -1084,17 +1150,22 @@ func _run() -> void:
 		cu._layer.queue_redraw()
 		await _shot("closeup_bowl_owl")
 		cu.close()
-	# front door with the key, everything solved → straight to the end (no confirm card), by a REAL tap on the
-	# house behind the fountain (playtest 29.11 п. 9/20: every tap there went to the fountain)
+	# front door with the key, everything solved → into the house (zone 2: no end screen, no confirm card), by a REAL
+	# tap on the house behind the fountain (playtest 29.11 п. 9/20: every tap there went to the fountain)
 	await _tap_front_door(ex, "normal", Vector2(-4, 5))
-	await create_timer(3.0).timeout
-	_expect(_is(main._screen, "EndScreen"), "slice end screen")
-	_expect(g.state.solved_count() == 5 and g.state.clues_found(_g.data.slice()["end"]["clues_counted"]) == 5, "5 of 5 puzzles, 5 of 5 clues")
-	await _shot("end_screen")
+	await create_timer(1.0).timeout
+	_expect(ex.get("scene") != null, "zone 2: the entry plays Martha's lines (PORCH / ALLEY-006, then DLG-HALL-001…008)")
+	await _skip_scenes(ex)
+	await create_timer(1.0).timeout
+	# zone 2 (spec 1.2 п. 5–7): Martha leads to the corridor, the scene ends at the study door
+	_expect(_is(main._screen, "ExploreScreen") and g.state.vp == "VP-CORR-1" and g.state.has("ev.EV-MARTA-KITCHEN"),
+		"the front door leads into the house, the entry ends at the study door: %s" % g.state.vp)
+	_expect(g.state.solved_count() == 5 and g.state.clues_found(Interactions.end_config(g.state)["clues_counted"]) == 5, "5 of 5 puzzles, 5 of 5 clues")
+	await _shot("zone2_hall_after_door")
 
 	# save/continue roundtrip through the real file
 	_expect(g.has_save(), "autosave written")
-	_expect(g.load_game() and g.state.slice_ended, "save loads")
+	_expect(g.load_game() and g.state.vp == "VP-CORR-1", "save loads in the corridor")
 	g.delete_save()
 
 	# easy / hard: each new puzzle screen opens, one typical mistake gets the level's reaction
@@ -1158,20 +1229,29 @@ func _run() -> void:
 				await _shot("pier01_hard_solve_card")
 			scr.close()
 			await _frames(2)
-	# every level: the slice ends through a real tap on the door (the portico behind the fountain); before that,
-	# the «К дому» mark with a puzzle still open asks for confirmation
+	# every level: zone 1 hands over to the house through a real tap on the door (the portico behind the fountain) or
+	# on the «К дому» mark, a puzzle at the lake still open (zone 2: no confirm card); then back out and in again
 	for lvl in ["easy", "normal", "hard"]:
 		g.new_game_at(lvl, {"vp": "VP-ALLEY-1", "solved": ["PZ-GATE-01", "PZ-GATE-03", "PZ-PIER-01", "PZ-ALLEY-01"]})
 		main._explore(false)
 		await _frames(5)
 		var exd: Node = main._screen
-		await _tap_door_mark(exd, lvl)
-		g.state.solve("PZ-GATE-02")
-		exd._set_targets("VP-ALLEY-1")
-		await _tap_front_door(exd, lvl, Vector2(3, 7) if lvl == "hard" else Vector2(0, 2))
-		await create_timer(3.0).timeout
-		_expect(_is(main._screen, "EndScreen"), "%s: a real tap on the door ends the slice" % lvl)
-		await _shot("end_screen_%s" % lvl)
+		if lvl == "normal":
+			await _tap_door_mark(exd, lvl)
+		else:
+			await _tap_front_door(exd, lvl, Vector2(3, 7) if lvl == "hard" else Vector2(0, 2))
+			await create_timer(0.5).timeout
+			await _skip_scenes(exd)
+			await create_timer(1.0).timeout
+			_expect(g.state.has("ev.EV-ZONE2-ENTER") and g.state.vp == "VP-CORR-1", "%s: a real tap on the door → the house" % lvl)
+		await _shot("zone2_enter_%s" % lvl)
+		if g.state.vp == "VP-CORR-1":
+			await _walk(main._screen, "VP-HALL-1")
+		await _walk(main._screen, "VP-ALLEY-1")
+		await _tap_front_door(main._screen, lvl, Vector2(0, 2))
+		await create_timer(2.0).timeout
+		_expect(g.state.vp == "VP-HALL-1", "%s: after the entry the door is a plain passage" % lvl)
+	await _house_walk()
 	await _intro_skip()
 	await _tour()
 	g.delete_save()

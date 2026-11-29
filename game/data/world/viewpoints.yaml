@@ -76,3 +76,81 @@ viewpoints:
     first_entry_line: DLG-PIER-001
     exits: [ { to: VP-PATH-1, yaw: 160.4, pitch: -17.8, icon: outdoor, label_key: exit.up_path } ]
     hotspots: [HS-PIER-SCENE, HS-PIER-SHED, HS-PIER-ROD, HS-PIER-LIFEBUOY]
+
+  # ---------------------------------------------------------------- ЗОНА 2: дом, первый этаж (акт I)
+  # Программист А, 29.11 (круглый стол 30.11, решения 1, 6; docs/levels/slice-02-spec.md v1.0 — ID зон и переходов).
+  # Панорамы — из 3D-макета дома game/art_src/house_blockout.tscn (blockout_house.gd); yaw/pitch/size_deg переписывает
+  # game/tools/render_panos.sh (геометрия макета, а не цели spec 3.2–3.9: направления комнат другие, плотность
+  # проверяют data_build.py и tests/test_world.gd). Логика головоломок, сцены входа и NPC — программист Б.
+  # engine: bend: true у перехода — метка на двери, цель за углом (коридор ↔ холл): тест «метка смотрит на цель
+  #         на карте» её пропускает.
+  # engine: on_locked: { line, lines } — реплики по кругу у запертого перехода; гейт kind: item открывается сам, если
+  #         предмет в сумке (ключ кабинета, П18 — заглушка до EV-STUDY-OPEN программиста Б).
+  - id: VP-HALL-1
+    location: LOC-HALL
+    panorama: pan_hall_n1_day
+    entry_yaw: 0
+    exits:
+      - { to: VP-ALLEY-1, yaw: 180, pitch: -37.8, icon: outdoor, label_key: exit.outside }
+      - { to: VP-LIV-1, yaw: 321.3, pitch: -20.4, icon: door, label_key: exit.to_living }
+      - { to: VP-DIN-1, yaw: 274.5, pitch: -25.8, icon: door, label_key: exit.to_dining }
+      - { to: VP-CORR-1, yaw: 100.6, pitch: -25.5, icon: door, label_key: exit.to_corr, bend: true }
+    hotspots: [HS-HALL-CLOCK, HS-HALL-LIBDOOR, HS-HALL-STAIRS, HS-HALL-PHONE, HS-HALL-PAINTING, HS-HALL-COATRACK,
+               HS-HALL-MIRROR, HS-HALL-SUITCASE]
+  - id: VP-CORR-1
+    location: LOC-CORR
+    panorama: pan_corr_n1_day
+    entry_yaw: 0
+    exits:
+      - { to: VP-HALL-1, yaw: 180, pitch: -23.9, icon: door, label_key: exit.to_hall, bend: true }
+      - { to: VP-STUDY-1, yaw: 0, pitch: -25.4, icon: door, label_key: exit.to_study, gate: GT-P18,
+          on_locked: { line: DLG-Z2-TODO-010, lines: [DLG-Z2-TODO-010B, DLG-Z2-TODO-010C] } }
+    hotspots: [HS-CORR-STUDYDOOR, HS-CORR-SECRDOOR, HS-CORR-WINDOW]
+  - id: VP-STUDY-1
+    location: LOC-STUDY
+    panorama: pan_study_n1_day
+    entry_yaw: 0
+    first_entry_line: DLG-STUDY-001
+    exits:
+      - { to: VP-CORR-1, yaw: 248.2, pitch: -14.5, icon: door, label_key: exit.to_corr }
+      - { to: VP-STUDY-2, yaw: 98.7, pitch: -30.5, icon: door, label_key: exit.to_alcove }
+    hotspots: [HS-STUDY-MIDNIGHT, HS-STUDY-DESK]
+  - id: VP-STUDY-2
+    location: LOC-STUDY
+    panorama: pan_study_n2_day
+    entry_yaw: 0
+    exits:
+      - { to: VP-STUDY-1, yaw: 260.1, pitch: -28.6, icon: door, label_key: exit.to_desk }
+    hotspots: [HS-STUDY-ALCOVE, HS-STUDY-SAFE, HS-STUDY-TERRACE, HS-STUDY-ADJDOOR, HS-STUDY-BOOKCASE]
+  - id: VP-LIV-1
+    location: LOC-LIV
+    panorama: pan_liv_n1_day
+    entry_yaw: 0
+    first_entry_line: DLG-LIV-001
+    exits:
+      - { to: VP-HALL-1, yaw: 319.7, pitch: -27.2, icon: door, label_key: exit.to_hall }
+      - { to: VP-LIV-2, yaw: 82.1, pitch: -27.9, icon: door, label_key: exit.to_window }
+    hotspots: [HS-LIV-FIREPLACE, HS-LIV-BOX, HS-LIV-MIRROR, HS-LIV-POKER, HS-LIV-BELLCORD]
+  - id: VP-LIV-2
+    location: LOC-LIV
+    panorama: pan_liv_n2_day
+    entry_yaw: 0
+    exits:
+      - { to: VP-LIV-1, yaw: 169.1, pitch: -30.3, icon: door, label_key: exit.to_fireplace }
+    hotspots: [HS-LIV-ALBUM, HS-LIV-FRAME, HS-LIV-SALON, HS-LIV-ORANGERY]
+  - id: VP-DIN-1
+    location: LOC-DIN
+    panorama: pan_din_n1_day
+    entry_yaw: 0
+    first_entry_line: DLG-DIN-100
+    exits:
+      - { to: VP-HALL-1, yaw: 187.1, pitch: -37.6, icon: door, label_key: exit.to_hall }
+      - { to: VP-KIT-1, yaw: 297.6, pitch: -30.9, icon: door, label_key: exit.to_kitchen }
+    hotspots: [HS-DIN-BUFFET, HS-DIN-PLACECARDS, HS-DIN-BILLIARDDOOR]
+  - id: VP-KIT-1
+    location: LOC-KIT
+    panorama: pan_kit_n1_day
+    entry_yaw: 0
+    exits:
+      - { to: VP-DIN-1, yaw: 125, pitch: -38.9, icon: door, label_key: exit.to_dining }
+    hotspots: [HS-KIT-BELLBOARD, HS-KIT-LEDGER, HS-KIT-NOTICES, HS-KIT-TEAPOT, HS-KIT-SPICES, HS-KIT-PANTRY, HS-KIT-CELLAR]

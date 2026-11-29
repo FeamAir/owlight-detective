@@ -32,12 +32,21 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
       note: "двое рядом, справа от фонтана на дорожке к крыльцу; между mark.to_house (27°, −15°) и HS-ALLEY-TOWERDOOR (55°)" }
   - { id: NPC-PORCH, vp: VP-ALLEY-1, target: { yaw: 338, pitch: -5, size_deg: 8 },
       note: "у машины у крыльца, слева от фонтана; не перекрывает HS-ALLEY-BARREL (323°) и hit фонтана — если не помещается, сдвинуть машину в макете" }
+  # --- зона 2 (slice-02-spec 8.4): цели для макета дома; пока фигуры не отрендерены (people_sprites.yaml, программист А),
+  #   движок рисует силуэт-заглушку по target (NpcLogic.present)
+  - { id: NPC-HALL-MARTHA, vp: VP-HALL-1, target: { yaw: 25, pitch: -4, size_deg: 9 }, note: "только в сцене входа" }
+  - { id: NPC-HALL-VER,    vp: VP-HALL-1, target: { yaw: 64, pitch: -3, size_deg: 9 }, note: "между лестницей (до 57°) и телефоном (от 80°)" }
+  - { id: NPC-HALL-PHONE,  vp: VP-HALL-1, target: { yaw: 94, pitch: -3, size_deg: 9 }, note: "после EV-P21; правее телефона" }
+  - { id: NPC-CORR-FELIX,  vp: VP-CORR-1, target: { yaw: 52, pitch: -2, size_deg: 8 }, note: "в проёме, только во время FELIX_OUT" }
+  - { id: NPC-KIT-MARTHA,  vp: VP-KIT-1,  target: { yaw: 65, pitch: -4, size_deg: 9 }, note: "между щитом и чайником" }
 
 npcs:
   - id: MARTHA
     speaker: MARTHA
     figure: fig_martha                 # фигура из примитивов в 3D-макете: седой пучок, шаль, связка ключей; без лица
     placements:
+      # зона 2 (spec 6.1): после входа в дом Марта довела до кабинета и ушла на кухню — до конца зоны
+      - { id: kitchen, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-MARTA-KITCHEN }
       - { id: gate,  anchor: NPC-GATE,  dialog: GATE,
           when: { not: ev.EV-MARTA-DRIVE } }
       - { id: porch, anchor: NPC-PORCH, dialog: PORCH,
@@ -56,8 +65,12 @@ npcs:
     speaker: VERONICA
     figure: fig_veronica
     placements:
+      # зона 2 (spec 6.1): в холле у лестницы с первого кадра; после П21 — у телефона (лестница свободна)
+      - { id: hall_stairs, anchor: NPC-HALL-VER, dialog: HALL,
+          when: { all: [ ev.EV-ZONE2-ENTER, { not: ev.EV-P21 } ] } }
+      - { id: hall_phone, anchor: NPC-HALL-PHONE, dialog: HALL, when: ev.EV-P21 }
       - { id: fountain, anchor: NPC-FOUNT, dialog: FOUNT, group: FOUNT,
-          when: { all: [ ev.EV-MARTA-DRIVE, { not: ev.EV-FOUNT-LEAVE } ] } }
+          when: { all: [ ev.EV-MARTA-DRIVE, { not: ev.EV-FOUNT-LEAVE }, { not: ev.EV-ZONE2-ENTER } ] } }
     priority: 0
 
   - id: FELIX
@@ -65,7 +78,9 @@ npcs:
     figure: fig_felix
     placements:
       - { id: fountain, anchor: NPC-FOUNT, dialog: FOUNT, group: FOUNT,
-          when: { all: [ ev.EV-MARTA-DRIVE, { not: ev.EV-FOUNT-LEAVE } ] } }
+          when: { all: [ ev.EV-MARTA-DRIVE, { not: ev.EV-FOUNT-LEAVE }, { not: ev.EV-ZONE2-ENTER } ] } }
+      # зона 2 (spec 6.1): в доме фигуры нет — он за своей дверью (door_dialog); один раз выходит в коридор (FELIX_OUT)
+    door_dialog: { hotspot: HS-CORR-SECRDOOR, dialog: FELIXDOOR, when: ev.EV-STUDY-OPEN }
       # P2, не в данных (spec 4.2.3): Феликс у ворот после ключа (DLG-FELIX-001…004, writer.md 4.2).
       #   Когда тексты будут: placement { anchor: NPC-GATE, when: { all: [has.IT-STUDY-KEY, ev.EV-FOUNT-LEAVE] },
       #   once_per_vp_visit: true }, диалог с carried_from: [FOUNT].
@@ -147,12 +162,80 @@ dialogs:
       - { id: MARTHA.car, label: topic.martha.car,
           lines: [DLG-PORCH-020], facts: { MARTHA: [DLG-PORCH-020] } }
       - { id: MARTHA.prints, label: topic.martha.prints, when: solved.PZ-ALLEY-01,
-          lines: [DLG-PORCH-030, DLG-PORCH-031, DLG-PORCH-032], facts: { MARTHA: [DLG-PORCH-031] } }
+          lines: [DLG-PORCH-030, DLG-PORCH-031, DLG-PORCH-032], facts: { MARTHA: [DLG-PORCH-031] }, carry: true }   # зона 2: → кухня
       - { id: MARTHA.study, label: topic.martha.study, when: has.IT-STUDY-KEY,
           lines: [DLG-PORCH-040, DLG-PORCH-041] }   # «Кабинет в восточном крыле, я покажу» + крючок на кухню
     carried_from: [GATE]               # неуслышанные темы ворот — ниже новых, тем же списком
     end_beat: { topic: MARTHA.study }  # engine: у двери с ключом тема звучит сама перед ALLEY-006, если не спрошена (spec 14.3)
     farewell: { label: topic.martha.bye, lines: [] }   # Марта остаётся у крыльца
+
+  # ---------------------------------------------------------------- зона 2 (slice-02-spec 6, 8.4; тексты — slice-02-texts 4)
+  # engine: carried_from — список диалогов или { DIALOG: { speaker: X } } — переезжают только темы этого говорящего;
+  #   scene: true — сцена без меню (FELIX_OUT): реплики, затем on_end; topics.gives.clue — карточка от темы;
+  #   topics.on_end.event — событие, когда тема прозвучала (VERONICA.notstroll → EV-P21); mark: important — «!».
+  - id: KIT
+    participants: [MARTHA, CLARA]
+    intro: [DLG-KIT-001, DLG-KIT-002, DLG-KIT-003, DLG-KIT-004]   # S-04 открывается по DLG-KIT-004
+    topics:
+      - { id: MARTHA.book, label: topic.martha.book, lines: [DLG-KIT-010, DLG-KIT-011] }
+      - { id: MARTHA.meter, label: topic.martha.meter, when: has_doc.DOC-MARTHA-LEDGER, lines: [DLG-KIT-020, DLG-KIT-021] }
+      - { id: MARTHA.barrel, label: topic.martha.barrel, when: solved.PZ-KIT-01,
+          lines: [DLG-KIT-030, DLG-KIT-031, DLG-KIT-032] }                     # решение 3: только после KIT-01
+      - { id: MARTHA.dinner, label: topic.martha.dinner,
+          lines: [DLG-KIT-040, DLG-KIT-041, DLG-KIT-042, DLG-KIT-043, DLG-KIT-044], carry: true,
+          facts: { TARN: [DLG-KIT-040] } }
+      - { id: MARTHA.things, label: topic.martha.things, when: gate.GT-P18, lines: [DLG-KIT-050, DLG-KIT-051] }
+      - { id: MARTHA.teapot, label: topic.martha.teapot, when: seen.teapot, lines: [DLG-KIT-060] }
+      - { id: MARTHA.seating, label: topic.martha.seating, when: seen.placecards, lines: [DLG-KIT-070, DLG-KIT-071] }
+      - { id: MARTHA.where, label: topic.martha.where, lines: [DLG-KIT-080, DLG-KIT-081] }
+      - { id: MARTHA.cups, label: topic.martha.cups, when: line.DLG-DIN-100, lines: [DLG-DIN-001, DLG-DIN-002],
+          gives: { clue: CL-FAMILY-CUPS } }                                   # обязательная тема, две копии в мире
+    carried_from: [GATE, PORCH]
+    farewell: { label: topic.martha.bye, lines: [ { line: DLG-KIT-090 } ] }
+
+  - id: HALL
+    participants: [VERONICA, CLARA]
+    intro: [DLG-VER-001]
+    topics:
+      - { id: VERONICA.police, label: topic.veronica.police, lines: [DLG-VER-010, DLG-VER-011, DLG-VER-012, DLG-VER-013] }
+      - { id: VERONICA.upstairs, label: topic.veronica.upstairs, lines: [DLG-VER-020, DLG-VER-021] }
+      - { id: VERONICA.meeting, label: topic.veronica.meeting, when: line.DLG-HALL-004,
+          lines: [DLG-VER-030, DLG-VER-031, DLG-VER-032] }
+      - { id: VERONICA.prints, label: topic.veronica.prints, when: solved.PZ-ALLEY-01, lines: [DLG-VER-040] }
+      - { id: VERONICA.notstroll, label: topic.veronica.notstroll, when: ev.EV-P21-READY, mark: important,
+          lines: [DLG-P21-001, DLG-P21-002, DLG-P21-006, DLG-P21-007, DLG-P21-003, DLG-P21-008, DLG-P21-009,
+                  DLG-P21-004, DLG-P21-005],
+          on_end: { event: EV-P21 } }
+    carried_from: { FOUNT: { speaker: VERONICA } }
+    farewell: { label: topic.veronica.bye, lines: [ { line: DLG-VER-090 } ] }
+
+  - id: FELIX_OUT                      # один раз, когда кабинет открыли (EV-STUDY-OPEN): Феликс выходит в коридор
+    participants: [FELIX, CLARA]
+    scene: true
+    trigger: ev.EV-STUDY-OPEN
+    once: true
+    intro: [DLG-FELIX-001, DLG-FELIX-002, DLG-FELIX-003, DLG-FELIX-004]
+    sound_before: door_secretary
+    figure: { anchor: NPC-CORR-FELIX, show_while_dialog: true }
+    then: { goto: VP-STUDY-1, line: DLG-STUDY-001 }
+    farewell: { label: btn.next, lines: [] }
+
+  - id: FELIXDOOR                      # разговор через дверь кабинета секретаря: портрет в приоткрытой двери, фигуры нет
+    participants: [FELIX, CLARA]
+    intro: [DLG-FELIX-005]
+    portrait_anim: handkerchief
+    topics:
+      - { id: FELIX.telegram, label: topic.felix.telegram, lines: [DLG-FELIX-010, DLG-FELIX-011, DLG-FELIX-012], carry: true }
+      - { id: FELIX.lake, label: topic.felix.lake, when: solved.PZ-PIER-01, lines: [DLG-FELIX-020, DLG-FELIX-021, DLG-FELIX-022] }
+      - { id: FELIX.shed, label: topic.felix.shed, when: seen.hs.HS-PIER-SHED, lines: [DLG-FELIX-030, DLG-FELIX-031] }
+      - { id: FELIX.prints, label: topic.felix.prints, when: solved.PZ-ALLEY-01, lines: [DLG-FELIX-040] }
+      - { id: FELIX.office, label: topic.felix.office, lines: [DLG-FELIX-050, DLG-FELIX-051] }
+      - { id: FELIX.bus, label: topic.felix.bus, lines: [DLG-FELIX-060, DLG-FELIX-061, DLG-FELIX-062], carry: true }
+    carried_from: { FOUNT: { speaker: FELIX } }
+    farewell: { label: topic.felix.bye, lines: [ { line: DLG-FELIX-090 } ] }
+
+voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)
+  - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C] }
 
 events:   # engine: v1.4 — события разговоров (флаги ev.<ID>); в world/events.yaml их добавляет программист (spec 14.9)
   - { id: EV-MARTA-DRIVE, by: GATE.farewell }

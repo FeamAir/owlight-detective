@@ -9,9 +9,12 @@ extends SceneTree
 ## Output: <out>/<VP>_<face>.png, <out>/fx.json. tools/fx_mask_bake.py turns them into
 ## assets/pano_fx/<panorama>_fx.png (equirect 1024×512) and data/world/pano_fx.yaml.
 ##
-##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_fx_masks.gd -- --out=/abs/dir [--face=512]
+## Zone 2: --scene=res://art_src/house_blockout.tscn (rooms per viewpoint as in render_panos.gd; sky = the windows).
+##
+##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_fx_masks.gd -- --out=/abs/dir [--face=512] [--scene=res://…]
 
 const SCENE := "res://art_src/slice01_blockout.tscn"
+const Panos := preload("res://art_src/render_panos.gd")
 const FACES := {
 	"front": [Vector3(0, 0, -1), Vector3(0, 1, 0)],
 	"right": [Vector3(1, 0, 0), Vector3(0, 1, 0)],
@@ -25,6 +28,7 @@ const LAMP := Color("#F2C98A")
 
 var out_dir := ""
 var face_px := 512
+var scene_path := SCENE
 
 
 func _initialize() -> void:
@@ -33,6 +37,8 @@ func _initialize() -> void:
 			out_dir = a.substr(6)
 		elif a.begins_with("--face="):
 			face_px = int(a.substr(7))
+		elif a.begins_with("--scene="):
+			scene_path = a.substr(8)
 	if out_dir == "":
 		printerr("render_fx_masks: --out=/abs/dir is required")
 		quit(2)
@@ -69,7 +75,7 @@ func _run() -> void:
 	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	sv.msaa_3d = Viewport.MSAA_4X
 	root.add_child(sv)
-	var scene: Node3D = load(SCENE).instantiate()
+	var scene: Node3D = load(scene_path).instantiate()
 	sv.add_child(scene)
 	var cam := Camera3D.new()
 	cam.fov = 90.0
@@ -137,6 +143,7 @@ func _run() -> void:
 			var size_deg := rad_to_deg(2.0 * atan(float(lp["radius"]) / maxf(dist, 0.01)))
 			entry["lamps"].append({"yaw": snappedf(yaw, 0.1), "pitch": snappedf(pitch, 0.1),
 				"size_deg": snappedf(size_deg, 0.1), "dist": snappedf(dist, 0.1)})
+		Panos.show_for_view(scene, vp_id, mk.get_meta("rooms", []))
 		var rig := Basis(Vector3.UP, deg_to_rad(-heading))
 		for face in FACES:
 			var f: Vector3 = FACES[face][0]

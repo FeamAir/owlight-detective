@@ -192,6 +192,7 @@ nodes:
     # engine: v1.4 — у двери с ключом, если Марта рядом и тема MARTHA.study не услышана, перед DLG-ALLEY-006
     #   звучит её «Кабинет» (PORCH-040/041): Марта ведёт в дом. После «Остаться» (карточка подтверждения) — не звучит.
     end_beat: { topic: MARTHA.study, if_npc_present: MARTHA }
+    done_when: ev.EV-ZONE2-ENTER          # зона 2: после входа в дом «Мысли» дверь больше не зовут
 
   # ------------------------------------------------------------------ v1.4: цель-разговор и темы (spec 14.3)
   # engine: v1.4 kind: goal_talk — цель, которую закрывает разговор (не головоломка и не конец среза).
@@ -286,5 +287,388 @@ nodes:
     when: { flag: has.IT-STUDY-KEY }
     gives: [hook.KIT-01]                # крючок на кухню (звонок «не в порядке»)
     mirror: [SLICE-END]                 # то же звучит у двери как end_beat, если тему не спросили
+  # ================================================================== ЗОНА 2 «Дом, первый этаж, акт I»
+  # docs/levels/slice-02-spec.md v1.0, 5 и 8.3. engine: zone: 2 — узел зоны 2 (граф зоны 2 проверяет
+  #   tools/zone2_data.py: источники предметов и улик в мире дома, фронты по комнатам, обе развилки).
+  # engine: requires зоны 2: all_of — PZ-/GT-/CL-; items; clues — карточки в блокноте; any_of — список наборов
+  #   (хватает любого: KIT-02 — GATE-02 или CASE-01; CASE-01 — GATE-02 или CL-BARREL); всё — GameState.requirements_met.
+  # engine: alt_hotspots / alt_locations — второе место головоломки (STUDY-01: чашка в кабинете или чайник на кухне).
+  # Порядок узлов = порядок «готовых обязательных» в «Мыслях» (spec 7.3 п. 3).
+  - id: PZ-STUDY-02
+    zone: 2
+    kind: puzzle
+    type: T11
+    screen: automaton
+    location: LOC-STUDY
+    hotspot: HS-STUDY-MIDNIGHT
+    rating: 2
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [GT-P18] }
+    unlocks: [CL-OWLPATH-1, CL-HALL-CLOCK, DOC-PATH-000]
+    logic_line: LOGIC-STUDY-02
+    logic_line_by_level: { easy: LOGIC-STUDY-02-E, normal: LOGIC-STUDY-02, hard: LOGIC-STUDY-02-H }
+    feedback_mode: { easy: line, normal: line, hard: wrong }
+    feedback_rules: [ { when: step, easy: FB-STUDY02-E1, normal: FB-GEN-01 } ]
+    nav: { area: [HINT-NAV-STUDY02-A1, HINT-NAV-STUDY02-A2], precise: [HINT-NAV-STUDY02-P1, HINT-NAV-STUDY02-P2], ready: HINT-NAV-STUDY02-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-STUDY02-1, tag: clean }
+        - { line: REACT-STUDY02-2, tag: story }
+        - { line: REACT-STUDY02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      thought: { line: DLG-STUDY-031, when: solved.PZ-HALL-01 }   # часы уже идут: G-05 не ставится (5.8)
+  - id: PZ-STUDY-01
+    zone: 2
+    kind: puzzle
+    type: T06
+    screen: apply
+    location: LOC-STUDY
+    alt_locations: [LOC-KIT]
+    hotspot: HS-KIT-TEAPOT
+    alt_hotspots: [HS-STUDY-DESK]
+    rating: 1
+    mandatory: true
+    loc_class: A
+    requires: { items: [IT-JAR] }
+    unlocks: [IT-SEDIMENT-JAR, CL-SEDIMENT]
+    logic_line: LOGIC-STUDY-01
+    wrong_item_line: FB-GEN-02
+    feedback_rules: [ { when: wrong_item, easy: FB-GEN-02, normal: FB-GEN-02 } ]
+    nav: { area: [HINT-NAV-STUDY01-A1, HINT-NAV-STUDY01-A2], precise: [HINT-NAV-STUDY01-P1, HINT-NAV-STUDY01-P2], ready: HINT-NAV-STUDY01-R, missing: HINT-NAV-STUDY01-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-STUDY01-1, tag: clean }
+        - { line: REACT-STUDY01-2, tag: story }
+        - { line: REACT-STUDY01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-STUDY-03
+    zone: 2
+    kind: puzzle
+    type: T06
+    screen: mirror_lens
+    location: LOC-STUDY
+    hotspot: HS-STUDY-DESK
+    rating: 1
+    mandatory: true
+    loc_class: C
+    requires: { all_of: [GT-P18], items: [IT-HAND-MIRROR] }
+    unlocks: [CL-NOTARY-NOTE]
+    logic_line: LOGIC-STUDY-03
+    nav: { area: [HINT-NAV-STUDY03-A1, HINT-NAV-STUDY03-A2], precise: [HINT-NAV-STUDY03-P1, HINT-NAV-STUDY03-P2], ready: HINT-NAV-STUDY03-R, missing: HINT-NAV-STUDY03-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-STUDY03-1, tag: clean }
+        - { line: REACT-STUDY03-2, tag: story }
+        - { line: REACT-STUDY03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-KIT-01
+    zone: 2
+    kind: puzzle
+    type: T17
+    screen: wiring
+    location: LOC-KIT
+    hotspot: HS-KIT-BELLBOARD
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: {}
+    unlocks: [CL-BELL, CL-BELL-WIRE, Q-WIRE, DOC-MARTHA-LEDGER]
+    activates: [HS-LIV-BELLCORD, topic.MARTHA.barrel]
+    logic_line: LOGIC-KIT-01
+    feedback_mode: { easy: none, normal: line, hard: none }
+    feedback_rules: [ { when: open_circuit, normal: FB-KIT01-N1 },
+                      { when: fixed_tile, easy: FB-KIT01-E1, normal: FB-KIT01-E1, hard: FB-KIT01-E1 } ]
+    nav: { area: [HINT-NAV-KIT01-A1, HINT-NAV-KIT01-A2], precise: [HINT-NAV-KIT01-P1, HINT-NAV-KIT01-P2], ready: HINT-NAV-KIT01-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-KIT01-1, tag: clean }
+        - { line: REACT-KIT01-2, tag: story }
+        - { line: REACT-KIT01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-LIV-01
+    zone: 2
+    kind: puzzle
+    type: T07
+    screen: tiles
+    location: LOC-LIV
+    hotspot: HS-LIV-FIREPLACE
+    rating: 1
+    mandatory: any_of:F-I-2
+    loc_class: A
+    requires: {}
+    closed_by: { clues: [CL-SIGNS-1] }    # М*: ветку закрыли эскизом изразцов — не фронт и не «готовая» (spec 2.2)
+    unlocks: [CL-SIGNS-1]
+    logic_line: LOGIC-LIV-01
+    feedback_mode: { easy: line, normal: line, hard: line_only }
+    feedback_rules: [ { when: wrong_socket, easy: FB-LIV01-E1, normal: FB-LIV01-E1 }, { when: shard, hard: FB-LIV01-H1 } ]
+    nav: { area: [HINT-NAV-LIV01-A1, HINT-NAV-LIV01-A2], precise: [HINT-NAV-LIV01-P1, HINT-NAV-LIV01-P2], ready: HINT-NAV-LIV01-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-LIV01-1, tag: clean }
+        - { line: REACT-LIV01-2, tag: story }
+        - { line: REACT-LIV01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-DIN-01
+    zone: 2
+    kind: puzzle
+    type: T05
+    screen: rings
+    location: LOC-DIN
+    hotspot: HS-DIN-BUFFET
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { clues: [CL-STUDY-CUP] }
+    locked_line: DLG-DIN-105
+    locked_question: Q-CUP
+    unlocks: [IT-CLOCK-KEY]
+    logic_line: LOGIC-DIN-01
+    feedback_mode: { easy: line, normal: line, hard: none }
+    feedback_rules: [ { when: shelf_cup, easy: FB-DIN01-E1, normal: FB-DIN01-N1 }, { when: middle_drift, normal: FB-DIN01-N2 } ]
+    nav: { area: [HINT-NAV-DIN01-A1, HINT-NAV-DIN01-A2], precise: [HINT-NAV-DIN01-P1, HINT-NAV-DIN01-P2], ready: HINT-NAV-DIN01-R, missing: HINT-NAV-DIN01-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-DIN01-1, tag: clean }
+        - { line: REACT-DIN01-2, tag: story }
+        - { line: REACT-DIN01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-LIV-02
+    zone: 2
+    kind: puzzle
+    type: T21
+    screen: box
+    location: LOC-LIV
+    hotspot: HS-LIV-BOX
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { clues: [CL-SIGNS-1] }
+    stages:
+      - { type: T11, logic_line: LOGIC-LIV-02-S1, params: values.max_dots_words }
+      - { type: T01, logic_line: LOGIC-LIV-02-S2 }
+      - { type: T16, logic_line_by_level: { easy: LOGIC-LIV-02-S3-E, normal: LOGIC-LIV-02-S3, hard: LOGIC-LIV-02-S3-H },
+          requires: { docs: [SNAP-LIV-BOXPHOTO] } }
+    unlocks: [IT-PENDULUM-BOB]
+    logic_line: LOGIC-LIV-02
+    feedback_mode: { easy: line, normal: line, hard: wrong }   # Н: «Сбилось» / N1 / N2 / «Не то»; без строки — «Неверно»
+    feedback_rules: [ { when: s1_order, easy: FB-LIV02-E1, normal: FB-GEN-01 },
+                      { when: s2_order_or_circle, easy: FB-LIV02-E2, normal: FB-LIV02-N1, wrong_too: [normal] },
+                      { when: s2_dots, easy: FB-LIV02-E3 }, { when: s3_unrotated, normal: FB-LIV02-N2 },
+                      { when: s3_mirror, normal: FB-GEN-02 } ]
+    nav: { area: [HINT-NAV-LIV02-A1, HINT-NAV-LIV02-A2], precise: [HINT-NAV-LIV02-P1, HINT-NAV-LIV02-P2], ready: HINT-NAV-LIV02-R, missing: HINT-NAV-LIV02-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-LIV02-1, tag: clean }
+        - { line: REACT-LIV02-2, tag: story }
+        - { line: REACT-LIV02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-HALL-01
+    zone: 2
+    kind: puzzle
+    type: T04
+    screen: clockwork
+    location: LOC-HALL
+    hotspot: HS-HALL-CLOCK
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { items: [IT-PENDULUM-BOB, IT-CLOCK-KEY] }    # без CL-OWLPATH-1 (решение директора 4)
+    unlocks: [IT-LIB-KEY, IT-CLOCK-CARD, IT-OWLPATH, DOC-PATH-001, DOC-PATH-META, CL-HALL-DIAL, SNAP-HALL-DIAL, CODE-HALL-MELODY]
+    stages: [ { logic_line: LOGIC-HALL-01-S1 }, { logic_line: LOGIC-HALL-01-S2 } ]
+    logic_line: LOGIC-HALL-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: anchor, easy: FB-HALL01-E1, normal: FB-HALL01-N1, hard: FB-HALL01-N1 },
+                      { when: bob, easy: FB-HALL01-E2, normal: FB-HALL01-N2, hard: FB-HALL01-N2 },
+                      { when: one_hole, easy: FB-HALL01-E3, normal: FB-HALL01-N3, hard: FB-HALL01-N3 },
+                      { when: hour_hand, easy: FB-HALL01-E4, normal: FB-HALL01-N4, hard: FB-HALL01-N4 } ]
+    nav: { area: [HINT-NAV-HALL01-A1, HINT-NAV-HALL01-A2], precise: [HINT-NAV-HALL01-P1, HINT-NAV-HALL01-P2],
+           ready: HINT-NAV-HALL01-R, missing: HINT-NAV-HALL01-M,
+           missing_by_item: { IT-PENDULUM-BOB: HINT-NAV-HALL01-M-LIV, IT-CLOCK-KEY: HINT-NAV-HALL01-M-DIN } }
+    long_link: { id: LL-3, role: source }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-HALL01-1, tag: clean }
+        - { line: REACT-HALL01-2, tag: story }
+        - { line: REACT-HALL01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-CASE-01
+    zone: 2
+    kind: puzzle
+    type: T20
+    screen: board
+    location: NOTEBOOK
+    rating: 2
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [PZ-PIER-01, PZ-ALLEY-01, PZ-STUDY-01, PZ-STUDY-03], any_of: [[PZ-GATE-02], [CL-BARREL]] }
+    unlocks: []
+    logic_line: LOGIC-CASE-01
+    logic_line_by: values.PZ-CASE-01.logic_line_by_card
+    feedback_mode: { easy: line, normal: count, hard: wrong }
+    feedback_rules: [ { when: gate_card, easy: FB-CASE01-E1 }, { when: concl_A, easy: FB-CASE01-E2, normal: FB-CASE01-N1 },
+                      { when: concl_B, easy: FB-CASE01-E3, normal: FB-CASE01-N1 },
+                      { when: concl_D, easy: FB-CASE01-E4, normal: FB-CASE01-N1 },
+                      { when: wrong_slot, easy: FB-CASE01-E1 } ]
+    after_solved_line: { line: FB-CASE01-N2, levels: [normal], when: tried.K8_in_S4 }
+    nav: { area: [HINT-NAV-CASE01-A1, HINT-NAV-CASE01-A2], precise: [HINT-NAV-CASE01-P1, HINT-NAV-CASE01-P2],
+           ready: HINT-NAV-CASE01-R, missing: HINT-NAV-CASE01-M, missing_rain: HINT-NAV-CASE01-M-RAIN }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CASE01-1, tag: clean }
+        - { line: REACT-CASE01-2, tag: story }
+        - { line: REACT-CASE01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      thought: { line: DLG-CASE-010, when: { not_flag: solved.PZ-STUDY-02 } }   # доска раньше «Полночи» (spec 5.11)
+  - id: PZ-KIT-02
+    zone: 2
+    kind: puzzle
+    type: T15
+    screen: ledger
+    location: LOC-KIT
+    hotspot: HS-KIT-LEDGER
+    rating: 4
+    mandatory: false
+    loc_class: B
+    requires: { any_of: [[PZ-GATE-02], [PZ-CASE-01]] }      # решение директора 4
+    unlocks: [CL-ENVELOPES]
+    logic_line: LOGIC-KIT-02
+    feedback_mode: { easy: line, normal: count, hard: wrong }
+    feedback_rules: [ { when: kerosene, normal: FB-KIT02-N1 }, { when: fee_as_explain, easy: FB-KIT02-E1 },
+                      { when: till_wrong, easy: FB-KIT02-E2 }, { when: total_row, easy: FB-KIT02-E3 } ]
+    nav: { area: [HINT-NAV-KIT02-A1, HINT-NAV-KIT02-A2], precise: [HINT-NAV-KIT02-P1, HINT-NAV-KIT02-P2],
+           ready: HINT-NAV-KIT02-R, missing: HINT-NAV-KIT02-M, bonus: true }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-KIT02-1, tag: clean }
+        - { line: REACT-KIT02-2, tag: story }
+        - { line: REACT-KIT02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-LIV-03
+    zone: 2
+    kind: puzzle
+    type: T09
+    screen: differences
+    location: LOC-LIV
+    hotspot: HS-LIV-FRAME
+    alt_hotspots: [HS-LIV-ALBUM]
+    rating: 2
+    mandatory: false
+    loc_class: A
+    requires: {}
+    unlocks: [CL-WELD-CUT]
+    logic_line: LOGIC-LIV-03
+    miss_line: FB-LIV03-E1
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
+    feedback_rules: [ { when: miss, easy: FB-LIV03-E1, normal: FB-LIV03-E1, hard: FB-LIV03-E1 } ]
+    nav: { area: [HINT-NAV-LIV03-A1, HINT-NAV-LIV03-A2], precise: [HINT-NAV-LIV03-P1, HINT-NAV-LIV03-P2],
+           ready: HINT-NAV-LIV03-R, bonus: true }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-LIV03-1, tag: clean }
+        - { line: REACT-LIV03-2, tag: story }
+        - { line: REACT-LIV03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+
+  # ------------------------------------------------------------------ зона 2: события, цели-узлы «Мыслей», темы
+  - id: EV-P21-READY
+    zone: 2
+    kind: event
+    requires: { all_of: [PZ-STUDY-02, PZ-CASE-01] }
+    gives: [G-06, topic.VERONICA.notstroll]
+    else_line: { when: { all: [solved.PZ-CASE-01, { not: solved.PZ-STUDY-02 }] }, line: DLG-CASE-010 }
+  - id: P18
+    zone: 2
+    kind: goal
+    location: LOC-CORR
+    requires: { items: [IT-STUDY-KEY], flags: [ev.EV-ZONE2-ENTER] }
+    done_when: gate.GT-P18
+    nav: { area: [HINT-NAV-P18-A1, HINT-NAV-P18-A2], precise: [HINT-NAV-P18-P1, HINT-NAV-P18-P2] }
+    priority: first
+  - id: G-06
+    zone: 2
+    kind: goal_talk
+    location: LOC-HALL
+    goal: G-06
+    npc: VERONICA
+    dialog: HALL
+    topic: VERONICA.notstroll
+    requires: { flags: [ev.EV-P21-READY] }
+    done_when: ev.EV-P21
+    unlocks: [GT-P21]
+    nav: { area: [HINT-NAV-P21-A1, HINT-NAV-P21-A2], precise: [HINT-NAV-P21-P1, HINT-NAV-P21-P2] }
+  - id: END2
+    zone: 2
+    kind: goal
+    location: LOC-HALL
+    requires_any: [ { items: [IT-LIB-KEY] }, { flags: [ev.EV-P21] } ]
+    done_when: ev.EV-ZONE2-END
+    nav: { area: [HINT-NAV-END2-A1, HINT-NAV-END2-A2], precise: [HINT-NAV-END2-P1] }
+    priority: after_mandatory
+  - id: MARTHA.cups
+    zone: 2
+    kind: topic
+    npc: MARTHA
+    dialog: KIT
+    when: line.DLG-DIN-100
+    gives: [CL-FAMILY-CUPS]
+    fair_play: [PZ-DIN-01]
+    mirror: [HS-DIN-BUFFET, Q-CUP, DLG-STUDY-005]       # пустое место, вопрос, чашка на столе Тарна (SNAP-STUDY-CUP)
+  - id: MARTHA.barrel
+    zone: 2
+    kind: topic
+    npc: MARTHA
+    dialog: KIT
+    when: solved.PZ-KIT-01
+    fair_play: [PZ-CASE-01]
+    mirror: [HS-KIT-LEDGER, HS-ALLEY-BARREL]           # CL-BARREL — от книги и кадки, не от темы
+  - id: MARTHA.dinner
+    zone: 2
+    kind: topic
+    npc: MARTHA
+    dialog: KIT
+    carry: true
+    fair_play: [PZ-CASE-01]
+    mirror: [DLG-STUDY-006, DLG-STUDY-012]             # нотариус 17-го — промокашка и дневник
+  - id: VERONICA.upstairs
+    zone: 2
+    kind: topic
+    npc: VERONICA
+    dialog: HALL
+    fair_play: [G-06]
+    mirror: [HS-HALL-STAIRS, DLG-HALL-014]
+  - id: VERONICA.notstroll
+    zone: 2
+    kind: topic
+    npc: VERONICA
+    dialog: HALL
+    when: ev.EV-P21-READY
+    gives: [ev.EV-P21]
+    closes: [G-06]
+    stays_until_heard: true                            # Вероника у лестницы до сцены
+  - id: FELIX.bus
+    zone: 2
+    kind: topic
+    npc: FELIX
+    dialog: FELIXDOOR
+    carry: true
+    mirror: [HS-HALL-PHONE, DLG-HALL-012]              # расписание в холле (SNAP-BUS-SCHEDULE)
+  - id: FELIX.telegram
+    zone: 2
+    kind: topic
+    npc: FELIX
+    dialog: FELIXDOOR
+    carry: true
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

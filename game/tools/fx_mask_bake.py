@@ -44,19 +44,25 @@ mipmaps/generate=false
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--in", dest="src", required=True)
+    ap.add_argument("--in", dest="src", required=True, nargs="+", help="one directory per scene (zone 1, house)")
     ap.add_argument("--width", type=int, default=1024)
     args = ap.parse_args()
-    src = Path(args.src)
-    fx = json.loads((src / "fx.json").read_text(encoding="utf-8"))
+    fx = {"viewpoints": {}}
+    src_of = {}
+    for d in args.src:
+        part = json.loads((Path(d) / "fx.json").read_text(encoding="utf-8"))
+        for vp, e in part["viewpoints"].items():
+            fx["viewpoints"][vp] = e
+            src_of[vp] = Path(d)
     vps_yaml = yaml.safe_load((DATA / "world" / "viewpoints.yaml").read_text(encoding="utf-8"))["viewpoints"]
     pano_name = {v["id"]: v.get("panorama") for v in vps_yaml}
     OUT.mkdir(parents=True, exist_ok=True)
-    doc = {"generated_by": "game/tools/render_fx_masks.sh from game/art_src/slice01_blockout.tscn", "viewpoints": {}}
+    doc = {"generated_by": "game/tools/render_fx_masks.sh from game/art_src/slice01_blockout.tscn and house_blockout.tscn", "viewpoints": {}}
     for vp, e in fx["viewpoints"].items():
         name = pano_name.get(vp)
         if not name:
             continue
+        src = src_of[vp]
         faces = {f: np.asarray(Image.open(src / f"{vp}_{f}.png").convert("RGB"), dtype=np.float32) for f in FACES}
         eq = cube_to_equirect(faces, args.width)
         dst = OUT / f"{name}_fx.png"

@@ -1,0 +1,29 @@
+# ЗАГЛУШКИ зоны 2 (программист А, 29.11): реплики-плейсхолдеры для осмотра предметов и запертых дверей дома,
+# пока сценарист не написал настоящие (writer.md, docs/levels/slice-02-spec.md). Все тексты начинаются с [TODO].
+# Когда настоящая реплика появится в lines_ru_en.yaml — заменить ID в world/hotspots.yaml и удалить строку здесь.
+# data_build.py читает все файлы lines/*.yaml; ID не должны повторяться.
+lines:
+- line_id: DLG-Z2-TODO-010
+  speaker_id: CLARA
+  style: thought
+  status: draft
+  text_ru: '[TODO] Кабинет Тарна. Английский замок.'
+  text_en: '[TODO] Tarn''s study. A Yale lock.'
+  audio_ru: null
+  audio_en: null
+- line_id: DLG-Z2-TODO-010B
+  speaker_id: CLARA
+  style: thought
+  status: draft
+  text_ru: '[TODO] Без ключа не открыть.'
+  text_en: '[TODO] No way in without the key.'
+  audio_ru: null
+  audio_en: null
+- line_id: DLG-Z2-TODO-010C
+  speaker_id: CLARA
+  style: thought
+  status: draft
+  text_ru: '[TODO] Ключ из сторожки должен подойти.'
+  text_en: '[TODO] The key from the gatehouse should fit.'
+  audio_ru: null
+  audio_en: null

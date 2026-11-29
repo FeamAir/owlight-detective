@@ -5,18 +5,22 @@ slice:
   locations: [LOC-GATE, LOC-ALLEY, LOC-PIER]
   boundary_exits:                       # в полной игре этих блокировок нет
     - { hotspot: HS-ALLEY-FRONTDOOR,  full_game_gate: GT-P04, line: DLG-ALLEY-005, lines: [DLG-ALLEY-005B, DLG-ALLEY-005C],
-        question: Q-STUDY, end_trigger: EV-SLICE-END }   # v1.4: 3 фразы по кругу; Q-STUDY — копия вопроса из тем (spec 14.9 п. 3)
+        question: Q-STUDY }   # v1.4: 3 фразы по кругу; Q-STUDY — копия вопроса из тем (spec 14.9 п. 3); зона 2: без end_trigger
     - { hotspot: HS-ALLEY-GARDENGATE, full_game_gate: GT-P08, line: DLG-ALLEY-008, lines: [DLG-ALLEY-008B, DLG-ALLEY-008C] }
-  end:
-    event: EV-SLICE-END
+  # Зона 2 (slice-02-spec 1.2, 8.1; решение директора 2): экрана конца зоны 1 и карточки «Войти / Остаться» больше нет.
+  #   Тап по парадной с ключом: Марта у крыльца говорит «Кабинет» (end_beat, PORCH-040/041), если тему не спросили,
+  #   затем DLG-ALLEY-006, дверь, затемнение → EV-ZONE2-ENTER (slices/slice_02.yaml). После входа парадная — переход.
+  #   DLG-ALLEY-007, UI-END-07/08, UI-SLICE-END — LEGACY (в данных остаются, не звучат).
+  handoff:
+    event: EV-ZONE2-ENTER
     requires: { items: [IT-STUDY-KEY] }
     trigger: { tap: HS-ALLEY-FRONTDOOR }
-    confirm_if_unsolved: { puzzles: [PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02], line: DLG-ALLEY-007,
-                           list_unsolved: { easy: true, normal: true, hard: false } }
+    end_beat: { topic: MARTHA.study, if_npc_present: MARTHA }
     line_on_enter: DLG-ALLEY-006
-    screen: UI-SLICE-END
+    next_slice: SLICE-02
+    after: { kind: move, to: VP-HALL-1 }   # парадная после входа — обычный переход в холл
     stats: [time, puzzles_solved, clues_found, errors, hints_used, difficulty]
-    clues_counted: [CL-GATE-2310, CL-COAT-DRY, CL-HAT, CL-PRINTS, CL-RAIN]   # engine: для статистики «улики N из 5»
+    clues_counted: [CL-GATE-2310, CL-COAT-DRY, CL-HAT, CL-PRINTS, CL-RAIN]   # engine: статистика «улики N из 5» (протокол)
   debug:                                # только сборка для владельца
     label_boundary: true
     export_protocol: true               # время, попытки, подсказки по каждой PZ
@@ -29,3 +33,8 @@ slice:
       - { id: before_alley01, vp: VP-ALLEY-1, label_key: debug.sp.before_alley01, solved: [PZ-PIER-01] }
       - { id: before_gate02, vp: VP-GATE-2, label_key: debug.sp.before_gate02, solved: [PZ-GATE-01, PZ-PIER-01] }
       - { id: before_end,    vp: VP-ALLEY-1, label_key: debug.sp.before_end, solved: [PZ-GATE-01, PZ-GATE-03] }
+      # зона 2 (заглушки): холл с ключом от кабинета; кабинет уже открыт
+      - { id: zone2_hall,    vp: VP-HALL-1, label_key: debug.sp.zone2_hall, solved: [PZ-GATE-01, PZ-GATE-03],
+          give: [IT-STUDY-KEY], flags: [ev.EV-ZONE2-ENTER] }
+      - { id: zone2_study,   vp: VP-STUDY-1, label_key: debug.sp.zone2_study, solved: [PZ-GATE-01, PZ-GATE-03],
+          give: [GT-P18, GT-P19], flags: [ev.EV-ZONE2-ENTER] }

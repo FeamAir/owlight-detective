@@ -114,6 +114,16 @@ viewpoints:
       - { file: amb/amb_gatehouse_room_loop, volume_db: 0 }
       - { file: amb/amb_gatehouse_recorders_loop, volume_db: -4 }
       - { file: amb/amb_wallclock_tick_loop, volume_db: -3, only_if: difficulty.hard }   # ходики видны только на сложном
+  # зона 2, дом (программист А, ЗАГЛУШКИ до петель звукорежиссёра — круглый стол 30.11, порядок п. 4): комнатный тон
+  # сторожки, в холле — тиканье (часы дома тикают, большие молчат). Поверхность — шаги по полу комнаты.
+  VP-HALL-1:  { surface: tile, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -2 }, { file: amb/amb_wallclock_tick_loop, volume_db: -6 } ] }
+  VP-CORR-1:  { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -4 } ] }
+  VP-LIV-1:   { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -3 }, { file: amb/amb_wallclock_tick_loop, volume_db: -12 } ] }
+  VP-LIV-2:   { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -3 }, { file: amb/amb_wallclock_tick_loop, volume_db: -12 } ] }
+  VP-DIN-1:   { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -3 } ] }
+  VP-KIT-1:   { surface: tile, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -1 } ] }
+  VP-STUDY-1: { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -5 }, { file: amb/amb_wallclock_tick_loop, volume_db: -9 } ] }
+  VP-STUDY-2: { surface: wood, ambience: [ { file: amb/amb_gatehouse_room_loop, volume_db: -5 } ] }
   VP-ALLEY-1:
     surface: gravel
     ambience:

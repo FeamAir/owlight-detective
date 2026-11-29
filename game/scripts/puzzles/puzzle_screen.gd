@@ -35,6 +35,7 @@ var _opened: Label
 var _solved_mode := false
 var _continue: Callable               # after solving: what «Дальше ›» does (Android Back does the same)
 var reaction: Dictionary = {}      # {line, tag} chosen on solving ({} when the puzzle has no reactions)
+var logic_ctx: Dictionary = {}     # zone 2: context of the logic line (CASE-01: the card in S1, the owned cards)
 
 
 func setup(puzzle_id: String) -> PuzzleScreen:
@@ -267,7 +268,10 @@ func finish(title_key: String = "pz.solved_generic") -> void:
 	if ln != "":
 		Game.state.note_line(ln)
 	reaction = SolveFlow.pick_reaction(node(), errors, Game.state.last_reaction_tag)
-	var logic := PuzzleRules.logic_text(pz, level(), Game.lang(), Game.data)
+	var ctx := logic_ctx.duplicate()
+	if not ctx.has("owned"):
+		ctx["owned"] = Game.state.clues
+	var logic := PuzzleRules.logic_text(pz, level(), Game.lang(), Game.data, ctx)
 	if reaction.is_empty():
 		show_card(Game.t(title_key), logic, UiKit.IVORY)
 	else:

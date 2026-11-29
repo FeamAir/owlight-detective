@@ -1,0 +1,232 @@
+# Строки интерфейса и документы зоны 2. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-02-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  topic.martha.book:      { ru: "Книга", en: "The book" }
+  topic.martha.meter:     { ru: "Счётчик", en: "The meter" }
+  topic.martha.barrel:    { ru: "Кадка", en: "The barrel" }
+  topic.martha.dinner:    { ru: "Вчерашний ужин", en: "Last night's dinner" }
+  topic.martha.things:    { ru: "Вещи хозяина", en: "The master's things" }
+  topic.martha.teapot:    { ru: "Чайник", en: "The teapot" }
+  topic.martha.seating:   { ru: "Рассадка", en: "The place cards" }
+  topic.martha.where:     { ru: "Где все?", en: "Where is everyone?" }
+  topic.martha.cups:      { ru: "Чашки", en: "The cups" }
+  topic.veronica.police:  { ru: "Полиция", en: "The police" }
+  topic.veronica.upstairs: { ru: "Наверх", en: "Upstairs" }
+  topic.veronica.meeting: { ru: "Встреча", en: "The meeting" }
+  topic.veronica.prints:  { ru: "Следы у тропы", en: "Prints on the path" }
+  topic.veronica.notstroll: { ru: "Это не прогулка", en: "This was no stroll" }
+  topic.veronica.bye:     { ru: "Не буду мешать", en: "I'll leave you be" }
+  topic.felix.telegram:   { ru: "Телеграмма", en: "The telegram" }
+  topic.felix.lake:       { ru: "Озеро", en: "The lake" }
+  topic.felix.shed:       { ru: "Сарай", en: "The boathouse" }
+  topic.felix.prints:     { ru: "Следы у тропы", en: "Prints on the path" }
+  topic.felix.office:     { ru: "Ваш кабинет", en: "Your office" }
+  topic.felix.bus:        { ru: "Автобус", en: "The bus" }
+  topic.felix.bye:        { ru: "Благодарю", en: "Thank you" }
+  doc.clips.title:        { ru: "Папка с вырезками", en: "Folder of cuttings" }
+  doc.clip001:            { ru: "Осенняя ярмарка. Девочка восьми лет, потерявшаяся днём, найдена в 17:20 [ТЕСТ] у павильона механических игрушек. Нашедший её господин назваться не пожелал.", en: "Autumn fair. An eight-year-old girl, lost during the day, was found at 17:20 [TEST] by the mechanical toy pavilion. The gentleman who found her declined to give his name." }
+  doc.clip002:            { ru: "Страховой следователь доказала поджог\nОпись «сгоревшего» товара владелец склада составил за неделю до пожара. Проверку провела К. Вест, общество «Атлас».", en: "Insurance investigator proves arson\nThe warehouse owner drew up his list of 'burnt' stock a week before the fire. The inquiry was led by Miss C. West of Atlas Assurance." }
+  doc.clip003:            { ru: "Подлог на 40 000 раскрыт по одной квитанции\nВ деле о пропаже груза следователь «Атласа» К. Вест заметила квитанцию, выписанную в воскресенье.", en: "Fraud of 40,000 exposed by a single receipt\nIn a case of missing cargo, Atlas investigator C. West spotted a receipt made out on a Sunday." }
+  doc.clip004:            { ru: "1902. После долгой болезни, на юге, скончался Оскар Вельд, мастер-механик. Знавшие его вспоминают: рейсфедер он носил в нагрудном кармане даже в праздник.", en: "1902. After a long illness, in the south, Oscar Veld, master mechanic, has died. Those who knew him recall that he kept a drawing pen in his breast pocket even on holidays." }
+  doc.diary.title:        { ru: "Дневник Тарна", en: "Tarn's diary" }
+  doc.diary1014:          { ru: "14 октября, 21:30.\nСемьдесят. За ужином сказал то, что должен был сказать тридцать лет назад. Вероника не простит сразу. Юлиан простит, если дать денег, — не дам.\nСемнадцатого приедет нотариус. Завтра — девочка с ярмарки. Только бы дали дождаться.\nЧай нынче горчит. Глаза слипаются, а ведь ещё н", en: "14 October, 21:30.\nSeventy. At dinner I said what I should have said thirty years ago. Veronica won't forgive me at once. Julian will, if I give him money — I shan't.\nThe notary comes on the seventeenth. Tomorrow — the girl from the fair. If only they let me wait that long.\nThe tea is bitter tonight. My eyes keep closing, and I still have to w" }
+  doc.ledger.title:       { ru: "Книга Марты", en: "Martha's book" }
+  doc.ledger.easy:        { ru: "8 окт. Получено от хозяина на неделю — 200\nХлеб, 2 буханки — 6\nЧай, 1 пачка — 12\nПочта, письмо [знак] — 52\nЯйца, 2 десятка — 12\nСвечи, 1 пачка — 8\nИтого — 90. Остаток — 110\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412", en: "8 Oct. Received from the master for the week — 200\nBread, 2 loaves — 6\nTea, 1 packet — 12\nPost, letter [mark] — 52\nEggs, 2 × ten — 12\nCandles, 1 packet — 8\nTotal — 90. Left — 110\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412" }
+  doc.ledger.normal:      { ru: "8 окт. Получено от хозяина на неделю — 200\n8 окт. Хлеб, 2 буханки — 6\n8 окт. Молоко, 3 л — 6\n9 окт. Чай, 1 пачка — 12\n9 окт. Почта, письмо [знак] — 52\n10 окт. Керосин, 2 л — 12\n11 окт. Яйца, 2 десятка — 12\n12 окт. Хлеб, 3 буханки — 9\n12 окт. Мыло, 2 куска — 8\n13 окт. Сахар, 2 кулька — 14\n14 окт. Масло, 2 пачки — 18\n14 окт. Свечи, 1 пачка — 8\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412", en: "8 Oct. Received from the master for the week — 200\n8 Oct. Bread, 2 loaves — 6\n8 Oct. Milk, 3 l — 6\n9 Oct. Tea, 1 packet — 12\n9 Oct. Post, letter [mark] — 52\n10 Oct. Paraffin, 2 l — 12\n11 Oct. Eggs, 2 × ten — 12\n12 Oct. Bread, 3 loaves — 9\n12 Oct. Soap, 2 bars — 8\n13 Oct. Sugar, 2 bags — 14\n14 Oct. Butter, 2 packs — 18\n14 Oct. Candles, 1 packet — 8\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412" }
+  doc.ledger.hard:        { ru: "8 окт. Получено от хозяина на неделю — 200\n8 окт. Хлеб, 2 буханки — 6\n8 окт. Молоко, 3 л — 6\n9 окт. Чай, 1 пачка — 12\n9 окт. Почта, письмо [знак] — 52\n10 окт. Керосин, 2 л — 12\n11 окт. Почта, открытка — 1\n11 окт. Яйца, 2 десятка — 12\n12 окт. Хлеб, 3 буханки — 9\n12 окт. Мыло, 2 куска — 8\n13 окт. Сахар, 2 кулька — 14\n13 окт. Почта, бандероль — 5\n14 окт. Масло, 2 пачки — 18\n14 окт. Свечи, 1 пачка — 8\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412", en: "8 Oct. Received from the master for the week — 200\n8 Oct. Bread, 2 loaves — 6\n8 Oct. Milk, 3 l — 6\n9 Oct. Tea, 1 packet — 12\n9 Oct. Post, letter [mark] — 52\n10 Oct. Paraffin, 2 l — 12\n11 Oct. Post, postcard — 1\n11 Oct. Eggs, 2 × ten — 12\n12 Oct. Bread, 3 loaves — 9\n12 Oct. Soap, 2 bars — 8\n13 Oct. Sugar, 2 bags — 14\n13 Oct. Post, parcel — 5\n14 Oct. Butter, 2 packs — 18\n14 Oct. Candles, 1 packet — 8\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412" }
+  doc.ledger.prev:        { ru: "11 сент. Почта, письмо [знак] — 52\n18 сент. Почта, письмо [знак] — 52\n25 сент. Почта, письмо [знак] — 52\n2 окт. Почта, письмо [знак] — 52", en: "11 Sept. Post, letter [mark] — 52\n18 Sept. Post, letter [mark] — 52\n25 Sept. Post, letter [mark] — 52\n2 Oct. Post, letter [mark] — 52" }
+  doc.pricelist:          { ru: "Хлеб, буханка — 3\nМолоко, литр — 2\nЯйца, десяток — 6\nМасло, пачка — 9\nКеросин, литр — 5\nСахар, кулёк — 7\nЧай, пачка — 12\nМыло, кусок — 4\nСвечи, пачка — 8\nС 10 октября керосин — 6", en: "Bread, per loaf — 3\nMilk, per litre — 2\nEggs, per ten — 6\nButter, per pack — 9\nParaffin, per litre — 5\nSugar, per bag — 7\nTea, per packet — 12\nSoap, per bar — 4\nCandles, per packet — 8\nFrom 10 October, paraffin — 6" }
+  doc.postal:             { ru: "Почтовые сборы. Письмо — 2. Открытка — 1. Бандероль — 5. Заказное письмо — 3.", en: "Postal rates. Letter — 2. Postcard — 1. Parcel — 5. Registered letter — 3." }
+  doc.receipt.shop:       { ru: "Лавка, 12 окт.: хлеб 3 — 9, мыло 2 — 8, итого 17", en: "Shop, 12 Oct.: bread 3 — 9, soap 2 — 8, total 17" }
+  doc.receipt.post:       { ru: "Квитанция № 318. Ценное письмо. Объявленная ценность — 50. Сбор — 2. Адресат: до востребования", en: "Receipt No. 318. Insured letter. Declared value — 50. Fee — 2. Addressee: poste restante" }
+  doc.receipt.note:       { ru: "Марта, на неделю. А. Т.", en: "Martha, for the week. A. T." }
+  doc.receipt.old:        { ru: "Лавка, 3 окт.: керосин 2 л — 10", en: "Shop, 3 Oct.: paraffin 2 l — 10" }
+  doc.purse:              { ru: "Кошелёк на хозяйство", en: "Housekeeping purse" }
+  doc.notary.title:       { ru: "Промокашка: письмо нотариусу", en: "Blotter: letter to the notary" }
+  doc.notary.main:        { ru: "Господин нотариус, приезжайте семнадцатого, как условились. Завещание ждёт в конце Совиного пути. А. Т.", en: "Dear Sir, please come on the seventeenth, as agreed. The will awaits at the end of the Owl Path. A. T." }
+  doc.notary.decoy1:      { ru: "В лавку: масло для часов, щёточки, фитили.", en: "For the shop: clock oil, small brushes, wicks." }
+  doc.notary.decoy2:      { ru: "В общество «Атлас». Прошу прислать для проверки госпожу К. Вест.", en: "To Atlas Assurance. Please send Miss C. West for the inspection." }
+  doc.path000.title:      { ru: "Записка из клюва «Полночи»", en: "The note from Midnight's beak" }
+  doc.path000:            { ru: "Клара,\nесли «Полночь» отдала вам это, вы уже в доме. Хорошо.\nСовиный путь начинается с часов.\nТе, что в холле, я остановил седьмого октября.\nВерните им голос.\nИ не спешите: этот дом не любит спешки.\nА. Т.", en: "Clara,\nif Midnight has given you this, you are already in the house. Good.\nThe Owl Path begins with the clock.\nI stopped the one in the hall on the seventh of October.\nGive it back its voice.\nAnd don't hurry: this house dislikes haste.\nA. T." }
+  doc.path001.title:      { ru: "Записка при пере", en: "The note with the feather" }
+  doc.path001:            { ru: "Перо первое. Остальные пять — дальше по дому.\nНаверху они станут крыльями. А. Т.", en: "Feather one. The other five are further on, through the house.\nUp above, they will become wings. A. T." }
+  bus.title:              { ru: "Автобус «Совиный Холм — Город». Ежедневно", en: "Bus: Owl Hill — Town. Daily" }
+  bus.col.out:            { ru: "От ворот усадьбы в город", en: "From the estate gate to town" }
+  bus.col.in:             { ru: "Из города к воротам усадьбы", en: "From town to the estate gate" }
+  bus.stop:               { ru: "Остановка у ворот", en: "Stop at the gate" }
+  bell.front:             { ru: "Парадная", en: "Front door" }
+  bell.drawing:           { ru: "Гостиная", en: "Drawing room" }
+  bell.dining:            { ru: "Столовая", en: "Dining room" }
+  bell.study:             { ru: "Кабинет", en: "Study" }
+  bell.library:           { ru: "Библиотека", en: "Library" }
+  bell.billiard:          { ru: "Бильярдная", en: "Billiard room" }
+  bell.music:             { ru: "Салон", en: "Music room" }
+  bell.upstairs:          { ru: "Верх", en: "Upstairs" }
+  pz.kit01.note:          { ru: "звонки — по меди", en: "bells — follow the copper" }
+  paper.masthead:         { ru: "Вечерний курьер · 7 октября", en: "The Evening Courier · 7 October" }
+  sketch.cap.ears:        { ru: "глаза — только при поднятых ушках", en: "eyes only with the ear tufts up" }
+  sketch.cap.tail:        { ru: "хвост — только при раскрытых крыльях", en: "tail only with the wings open" }
+  sketch.margin:          { ru: "Проснулась — огляделась — расправила крылья", en: "Woke — looked round — spread her wings" }
+  sketch.cap.claws:       { ru: "когти — последними перед клювом, иначе уронит", en: "claws last before the beak, or she'll drop it" }
+  sketch.cap.crossed:     { ru: "хвост — сразу после завода", en: "tail — straight after winding" }
+  sketch.cap.wind:        { ru: "завести до упора", en: "wind fully" }
+  sketch.cap.beak:        { ru: "нажать — отдаст", en: "press — she'll give it up" }
+  tag.library:            { ru: "Библиотека", en: "Library" }
+  frame.workshop:         { ru: "Мастерская", en: "The Workshop" }
+  card.cl_study_cup:      { ru: "Чашка Тарна: листья, совиные глаза, зубцы. Горький осадок", en: "Tarn's cup: leaves, owl eyes, gear teeth. Bitter residue" }
+  card.cl_sediment:       { ru: "Горький осадок в чашке Тарна", en: "Bitter residue in Tarn's cup" }
+  card.cl_bell:           { ru: "Звонок из пустой гостиной в 20:50", en: "Bell from the empty drawing room at 20:50" }
+  card.cl_bell_wire:      { ru: "От провода «Гостиной» — лишняя скрутка вниз", en: "A spare splice runs down off the drawing-room wire" }
+  card.cl_owlpath_1:      { ru: "Совиный путь начинается с часов", en: "The Owl Path begins with the clock" }
+  card.cl_notary_note:    { ru: "Тарн ждал нотариуса 17-го", en: "Tarn expected the notary on the 17th" }
+  card.cl_signs_1:        { ru: "Знаки изразцов: число, цвет, сторона", en: "Tile signs: number, colour, direction" }
+  card.cl_envelopes:      { ru: "С сентября: 50 крон в неделю, ценным письмом. Вместо имени — знак", en: "Since September: 50 crowns a week, insured post. A mark, not a name" }
+  card.cl_weld_cut:       { ru: "С копии снимка убрали второго мастера", en: "The copy of the photo lost its second craftsman" }
+  card.cl_hall_dial:      { ru: "Окошки циферблата: ноль, повтор, конец", en: "Dial windows: zero, repeat, end" }
+  card.cl_barrel:         { ru: "Кадку вылили в 20:00, к утру полна", en: "Barrel emptied at 20:00, full by morning" }
+  card.cl_hall_clock:     { ru: "Часы холла стоят с 7 октября", en: "The hall clock stopped on 7 October" }
+  card.cl_family_cups:    { ru: "У каждого в семье своя чашка", en: "Each of the family has their own cup" }
+  q.cup:                  { ru: "Чьей чашки нет в буфете?", en: "Whose cup is missing from the dresser?" }
+  q.box:                  { ru: "Что перекатывается в шкатулке?", en: "What's rolling about in the box?" }
+  q.wire:                 { ru: "Куда уходит лишний провод?", en: "Where does the spare wire go?" }
+  q.barrel.line2:         { ru: "Марта вылила её в 20:00.", en: "Martha emptied it at 20:00." }
+  q.prints.note:          { ru: "Никто не признаётся.", en: "Nobody owns up." }
+  fact.felix.left:        { ru: "В 19:45 надел пальто: в город, телеграмма нотариусу, назад последним автобусом (Марта)", en: "At 19:45 put on his coat: to town, telegram to the notary, back on the last bus (Martha)" }
+  fact.felix.back:        { ru: "Около 23:30 заглянул к Юлиану мокрый: «только что с автобуса» (Юлиан)", en: "About 23:30 looked in on Julian, soaked: 'just off the bus' (Julian)" }
+  fact.martha.bell:       { ru: "В 20:50 ушла на звонок из гостиной — там никого", en: "At 20:50 went to answer a bell from the drawing room — nobody there" }
+  fact.tarn.dinner:       { ru: "За ужином: «исправлю старую несправедливость», нотариус 17-го", en: "At dinner: 'I'll put an old wrong right', notary on the 17th" }
+  fact.tarn.coat:         { ru: "Пальто держит в алькове кабинета", en: "Keeps his coat in the study alcove" }
+  fact.tarn.seating:      { ru: "Карточки рассадки ставит и убирает сам", en: "Sets out and clears the place cards himself" }
+  fact.veronica.police:   { ru: "В 8:00 звонила в полицию: ждать двое суток", en: "Rang the police at 8:00: wait two days" }
+  code.meter:             { ru: "Счётчик служ. телефона, 14 окт., 21:00", en: "Works telephone meter, 14 Oct., 21:00" }
+  code.melody:            { ru: "Бой часов холла", en: "The hall clock's chime" }
+  goal.g03.where_house:   { ru: "Открыть кабинет Тарна: восточный коридор", en: "Open Tarn's study: the east corridor" }
+  goal.g04:               { ru: "Что Тарн оставил в кабинете?", en: "What did Tarn leave in his study?" }
+  goal.g04.where:         { ru: "Что Тарн оставил в кабинете? «Полночь» на столе", en: "What did Tarn leave in his study? Midnight on the desk" }
+  goal.g04.hard:          { ru: "Что Тарн оставил для меня?", en: "What did Tarn leave for me?" }
+  goal.g05:               { ru: "Совиный путь начинается с часов", en: "The Owl Path begins with the clock" }
+  goal.g05.where:         { ru: "Совиный путь начинается с часов: напольные часы в холле", en: "The Owl Path begins with the clock: the grandfather clock in the hall" }
+  goal.g06:               { ru: "Показать Веронике, что это не прогулка", en: "Show Veronica this was no stroll" }
+  goal.g06.where:         { ru: "Показать Веронике, что это не прогулка: она в холле, у лестницы", en: "Show Veronica this was no stroll: she's in the hall, by the stairs" }
+  goal.g07:               { ru: "Открыть библиотеку", en: "Open the library" }
+  goal.g07.where:         { ru: "Открыть библиотеку: дверь в холле", en: "Open the library: the door in the hall" }
+  goal.s04:               { ru: "Почему молчит гостиная?", en: "Why is the drawing room silent?" }
+  goal.s04.where:         { ru: "Почему молчит гостиная? Щит звонков на кухне", en: "Why is the drawing room silent? The bell board in the kitchen" }
+  goal.s04.hard:          { ru: "Кто звонил из пустой комнаты?", en: "Who rang from an empty room?" }
+  goal.s05:               { ru: "Чьей чашки нет в буфете?", en: "Whose cup is missing from the dresser?" }
+  goal.s05.where:         { ru: "Узор чашки Тарна — к замку буфета в столовой", en: "Tarn's cup pattern — for the dresser lock in the dining room" }
+  goal.s05.where_nocup:   { ru: "Чьей чашки нет в буфете? Спросить Марту о чашках", en: "Whose cup is missing from the dresser? Ask Martha about the cups" }
+  goal.s05.hard:          { ru: "Чей узор ждёт замок из колец?", en: "Whose pattern does the ring lock want?" }
+  goal.s06:               { ru: "Что перекатывается в шкатулке?", en: "What's rolling about in the box?" }
+  goal.s06.where:         { ru: "Что в шкатулке? Она на камине в гостиной", en: "What's in the box? It's on the drawing-room mantelpiece" }
+  goal.s07:               { ru: "Взять пробу горького осадка", en: "Take a sample of the bitter residue" }
+  goal.s07.where:         { ru: "Взять пробу осадка: нужна чистая баночка", en: "Take a sample of the residue: I need a clean jar" }
+  goal.s08:               { ru: "Ушёл ли Тарн сам?", en: "Did Tarn leave on his own?" }
+  goal.s08.where:         { ru: "Ушёл ли Тарн сам? Доска в блокноте", en: "Did Tarn leave on his own? The board in my notebook" }
+  pz.case01.title:        { ru: "Ушёл ли Тарн сам?", en: "Did Tarn leave on his own?" }
+  pz.case01.claim:        { ru: "доказывает, что…", en: "proves that…" }
+  pz.case01.slot.c1:      { ru: "…ночью шёл сильный дождь", en: "…it rained heavily in the night" }
+  pz.case01.slot.c2:      { ru: "…вещи Тарна положили на мостки уже после дождя", en: "…Tarn's things were put on the pier after the rain" }
+  pz.case01.slot.c3:      { ru: "…после дождя кто-то сходил к мосткам и вернулся", en: "…after the rain, someone went down to the pier and came back" }
+  pz.case01.slot.c4:      { ru: "…в чае Тарна было что-то горькое", en: "…there was something bitter in Tarn's tea" }
+  pz.case01.slot.c5:      { ru: "…Тарн не собирался исчезать до встречи с нотариусом", en: "…Tarn had no plan to vanish before seeing the notary" }
+  pz.case01.slot.c6:      { ru: "…пока заваривался чай, Марту позвали в пустую комнату", en: "…while the tea was brewing, Martha was called to an empty room" }
+  pz.case01.concl.A:      { ru: "Тарн ушёл к озеру ночью, в дождь, и утонул.", en: "Tarn went down to the lake in the night, in the rain, and drowned." }
+  pz.case01.concl.B:      { ru: "Тарн уехал из усадьбы в 23:10, когда открывали ворота.", en: "Tarn left the estate at 23:10, when the gate was opened." }
+  pz.case01.concl.C:      { ru: "Это не прогулка: вещи принесли на мостки после дождя, а Тарн ждал нотариуса и пил горький чай.", en: "This was no stroll: his things were brought to the pier after the rain, and Tarn was expecting the notary and drank bitter tea." }
+  pz.case01.concl.D:      { ru: "Тарн ушёл гулять вечером, до дождя, и пальто лежит там с тех пор.", en: "Tarn went for a walk in the evening, before the rain, and the coat has lain there ever since." }
+  pz.case01.done:         { ru: "Готово", en: "Done" }
+  pz.case01.pool:         { ru: "Карточки", en: "Cards" }
+  pz.case01.conclusion:   { ru: "Вывод", en: "Conclusion" }
+  pz.source:              { ru: "Рядом: {source}", en: "Beside it: {source}" }
+  pz.attach:              { ru: "Приложить из блокнота", en: "Attach from notebook" }
+  pz.stage:               { ru: "Этап {n} из {m}", en: "Stage {n} of {m}" }
+  pz.kit01.title:         { ru: "Щит звонков: оборот", en: "Bell board: back" }
+  pz.kit01.check:         { ru: "Проверка", en: "Test" }
+  UI-TUT-12:              { ru: "Коснитесь перемычки, чтобы повернуть", en: "Tap a link to turn it" }
+  pz.kit02.question:      { ru: "Какая строка не сходится — и куда ушла разница?", en: "Which entry doesn't add up — and where did the difference go?" }
+  pz.kit02.claim.line:    { ru: "…эта строка расходится с ценами", en: "…this entry doesn't match the prices" }
+  pz.kit02.claim.explain: { ru: "…а это объясняет, куда ушла разница", en: "…and this explains where the difference went" }
+  pz.kit02.claim.till:    { ru: "…и касса сходится до кроны", en: "…and the till balances to the crown" }
+  pz.liv01.title:         { ru: "Рамка изразцов", en: "The tile frame" }
+  UI-TUT-13:              { ru: "Перетащите изразец в гнездо", en: "Drag a tile into a socket" }
+  UI-TUT-14:              { ru: "Коснитесь изразца, чтобы повернуть", en: "Tap a tile to turn it" }
+  pz.liv02.title:         { ru: "Шкатулка", en: "The box" }
+  pz.liv02.flip:          { ru: "Перевернуть", en: "Turn over" }
+  UI-TUT-15:              { ru: "Сдвиньте стенку пальцем", en: "Slide a wall with your finger" }
+  snaps.rotate:           { ru: "Повернуть снимок", en: "Rotate photo" }
+  pz.liv03.question:      { ru: "Что ретушёр убрал с копии?", en: "What did the retoucher remove from the copy?" }
+  pz.liv03.counter:       { ru: "Найдено: {n} из {m}", en: "Found: {n} of {m}" }
+  pz.liv03.slow:          { ru: "Не торопиться", en: "Easy does it" }
+  pz.liv03.original:      { ru: "Оригинал", en: "Original" }
+  pz.liv03.copy:          { ru: "Копия", en: "Copy" }
+  pz.din01.title:         { ru: "Замок буфета", en: "The dresser lock" }
+  UI-TUT-16:              { ru: "Проведите по кольцу, чтобы повернуть", en: "Swipe along a ring to turn it" }
+  UI-TUT-17:              { ru: "Выберите вещь в сумке и коснитесь, к чему её приложить", en: "Pick an item in the bag, then tap what to use it on" }
+  pz.study02.title:       { ru: "«Полночь»", en: "Midnight" }
+  UI-TUT-18:              { ru: "Ведите зеркальцем по промокашке", en: "Slide the mirror over the blotter" }
+  pz.hall01.title:        { ru: "Часы холла", en: "The hall clock" }
+  pz.hall01.stage1:       { ru: "Механизм", en: "Movement" }
+  pz.hall01.stage2:       { ru: "Завод и бой", en: "Winding and striking" }
+  pz.hall01.tray:         { ru: "Детали", en: "Parts" }
+  pz.hall01.start:        { ru: "Пустить", en: "Start" }
+  UI-TUT-19:              { ru: "Перетащите деталь на место", en: "Drag a part into place" }
+  UI-TUT-20:              { ru: "Коснитесь детали, чтобы перевернуть", en: "Tap a part to turn it over" }
+  item.jar:               { ru: "Пустая баночка", en: "Empty jar" }
+  item.jar.desc:          { ru: "Баночка из-под специй. Чистая.", en: "A spice jar. Clean." }
+  item.sediment_jar:      { ru: "Проба осадка", en: "Residue sample" }
+  item.sediment_jar.desc: { ru: "Горький осадок из чашки Тарна.", en: "Bitter residue from Tarn's cup." }
+  item.sediment_jar.desc_pot: { ru: "Горький осадок из хозяйского чайника.", en: "Bitter residue from the master's teapot." }
+  item.hand_mirror:       { ru: "Карманное зеркальце", en: "Pocket mirror" }
+  item.hand_mirror.desc:  { ru: "Маленькое, по руке.", en: "Small enough for the hand." }
+  item.poker:             { ru: "Кочерга", en: "Poker" }
+  item.poker.desc:        { ru: "Тяжёлая, из гостиной.", en: "Heavy, from the drawing room." }
+  item.pendulum_bob:      { ru: "Груз маятника", en: "Pendulum bob" }
+  item.pendulum_bob.desc: { ru: "Латунный диск с крюком. Лежал в шкатулке.", en: "A brass disc with a hook. It was in the box." }
+  item.clock_key:         { ru: "Ключ завода", en: "Winding key" }
+  item.clock_key.desc:    { ru: "Квадратная головка. Лежал в буфете.", en: "Square head. It was in the dresser." }
+  item.lib_key:           { ru: "Ключ от библиотеки", en: "Library key" }
+  item.lib_key.desc:      { ru: "С биркой «Библиотека». Выпал из часов.", en: "Tagged 'Library'. It fell out of the clock." }
+  item.clock_card:        { ru: "Карточка с прорезями", en: "Punched card" }
+  item.clock_card.desc:   { ru: "На обороте — ряд маленьких циферблатов.", en: "A row of tiny clock faces on the back." }
+  item.owlpath:           { ru: "Совиный путь", en: "The Owl Path" }
+  item.owlpath.desc:      { ru: "Перьев: {n}.", en: "Feathers: {n}." }
+  doc.path.meta:          { ru: "Метазагадка", en: "The meta-puzzle" }
+  snap.painting:          { ru: "Картина «Сова над озером»", en: "'Owl over the Lake' painting" }
+  snap.bus:               { ru: "Расписание автобуса", en: "Bus timetable" }
+  snap.placecards:        { ru: "Карточки рассадки", en: "Place cards" }
+  snap.box_photo:         { ru: "Снимок: Тарн со шкатулкой", en: "Photo: Tarn with the box" }
+  snap.midnight_sketch:   { ru: "Эскиз «Полночи»", en: "Sketch of Midnight" }
+  snap.tiles_sketch:      { ru: "Эскиз изразцов", en: "Sketch of the tiles" }
+  snap.cup:               { ru: "Чашка Тарна", en: "Tarn's cup" }
+  vp.VP-HALL-1:           { ru: "Холл", en: "The hall" }
+  vp.VP-CORR-1:           { ru: "Восточный коридор", en: "East corridor" }
+  vp.VP-LIV-1:            { ru: "Гостиная: камин", en: "Drawing room: fireplace" }
+  vp.VP-LIV-2:            { ru: "Гостиная: у окна", en: "Drawing room: window" }
+  vp.VP-DIN-1:            { ru: "Столовая", en: "Dining room" }
+  vp.VP-KIT-1:            { ru: "Кухня", en: "Kitchen" }
+  vp.VP-STUDY-1:          { ru: "Кабинет: стол", en: "Study: desk" }
+  vp.VP-STUDY-2:          { ru: "Кабинет: альков", en: "Study: alcove" }
+  exit.to_hall:           { ru: "В холл", en: "To the hall" }
+  exit.to_corr:           { ru: "В восточный коридор", en: "To the east corridor" }
+  exit.to_living:         { ru: "В гостиную", en: "To the drawing room" }
+  exit.to_window:         { ru: "К окну", en: "To the window" }
+  exit.to_fireplace:      { ru: "К камину", en: "To the fireplace" }
+  exit.to_dining:         { ru: "В столовую", en: "To the dining room" }
+  exit.to_kitchen:        { ru: "На кухню", en: "To the kitchen" }
+  exit.to_study:          { ru: "В кабинет", en: "To the study" }
+  exit.to_alcove:         { ru: "К алькову", en: "To the alcove" }
+  exit.to_desk:           { ru: "К столу", en: "To the desk" }
+  exit.to_terrace:        { ru: "На террасу", en: "To the terrace" }
+  exit.to_house:          { ru: "В кабинет через террасу", en: "Into the study by the terrace" }
+  map.floor1:             { ru: "Первый этаж", en: "Ground floor" }
+  UI-END2-01:             { ru: "Конец зоны 2", en: "End of zone 2" }
+  UI-END2-02:             { ru: "Библиотека и второй этаж — следующая зона", en: "The library and the upper floor — next zone" }
+  UI-END2-03:             { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END2-04:             { ru: "Улик акта I: {n}", en: "Act I clues: {n}" }
+  UI-END2-05:             { ru: "Остались нерешённые загадки. Идти дальше?", en: "Some puzzles are still unsolved. Go on?" }
+  UI-END2-06:             { ru: "Не осмотрено:", en: "Not yet examined:" }
+  UI-END2-07:             { ru: "Продолжить", en: "Continue" }
+  UI-END2-08:             { ru: "Остаться", en: "Stay" }

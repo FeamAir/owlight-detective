@@ -56,3 +56,15 @@ PZ-PIER-01:
         thumb: th_pier_souwester, caption: pz.pier01.cap.souwester, role_note: "довод 1; мокрый двойник шляпы" }
     - { id: boards,         shape: boards,   rect: [0.000, 0.000, 1.000, 1.000], background: true, look: DLG-PIER-017, detail: boards_wet,
         thumb: th_pier_boards, caption: pz.pier01.cap.boards, role_note: "довод 1; ловушка для довода 3" }
+# зона 2: PZ-LIV-03 «Две фотографии мастерской» (slice-02-spec 5.5) — где отличия на снимке (доли кадра снимка, центр и
+#   радиус касания). Снимки рисует движок (differences_screen.gd) по этим же местам; worker — главное (≥ 15 % кадра,
+#   в полутени). Отличие ≥ 48 dp: r ≥ 0.07 при ширине снимка 45 % экрана.
+PZ-LIV-03:
+  diffs:
+    worker:            { x: 0.30, y: 0.55, r: 0.17 }
+    sign_board:        { x: 0.72, y: 0.14, r: 0.09 }
+    wall_clock:        { x: 0.86, y: 0.36, r: 0.08 }
+    crate_year:        { x: 0.62, y: 0.82, r: 0.08 }
+    cat:               { x: 0.12, y: 0.86, r: 0.08 }
+    lamp_shadow:       { x: 0.50, y: 0.30, r: 0.08 }
+    window_reflection: { x: 0.14, y: 0.22, r: 0.08 }

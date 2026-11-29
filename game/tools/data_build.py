@@ -13,16 +13,23 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import math
 import sys
 from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import zone2_data  # noqa: E402  zone 2 (slice-02-spec 8–9): loading, house staging, checks
+
 GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
 OUT_FILE = GAME_DIR / "content" / "game_data.json"
 LEVELS = ("easy", "normal", "hard")
-SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare")
+SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare",
+           # zone 2 (slice-02-spec 11.4, programmer B): tools/zone2_data.py ZONE2_SCREENS
+           "wiring", "ledger", "tiles", "box", "differences", "rings", "apply", "automaton", "mirror_lens", "clockwork",
+           "board")
 SPEC_FILE = GAME_DIR.parent / "docs" / "levels" / "slice-01-spec.md"
 
 
@@ -57,6 +64,38 @@ def by_id(items: list[dict], key: str, where: str, rep: Report) -> dict:
     return out
 
 
+def merged_strings(rep: Report) -> dict:
+    """ui/strings.yaml + ui/strings_*.yaml. A key defined in two real files is an error; a stub (*_stub.yaml) never
+    overrides a real key (warning — the stub line can be deleted)."""
+    out = dict(load_yaml("ui/strings.yaml")["strings"])
+    files = sorted((DATA_DIR / "ui").glob("strings_*.yaml"), key=lambda f: (f.name.endswith("_stub.yaml"), f.name))
+    for f in files:
+        stub = f.name.endswith("_stub.yaml")
+        for k, v in ((load_yaml(f"ui/{f.name}") or {}).get("strings") or {}).items():
+            if k in out:
+                if stub:
+                    rep.warn(f"ui/{f.name}: stub string {k} is defined for real — delete the stub")
+                    continue
+                rep.err(f"ui/{f.name}: string {k} already defined")
+            out[k] = v
+    return out
+
+
+def merged_lines(rep: Report) -> list:
+    """All lines/*.yaml: lines_ru_en.yaml, zone files, then stubs (*_stub.yaml) — a stub never overrides a real line."""
+    files = sorted((DATA_DIR / "lines").glob("*.yaml"), key=lambda f: (f.name.endswith("_stub.yaml"), f.name))
+    out, seen = [], set()
+    for f in files:
+        stub = f.name.endswith("_stub.yaml")
+        for ln in (load_yaml(f"lines/{f.name}") or {}).get("lines", []) or []:
+            if stub and ln.get("line_id") in seen:
+                rep.warn(f"lines/{f.name}: stub line {ln.get('line_id')} is defined for real — delete the stub")
+                continue
+            seen.add(ln.get("line_id"))
+            out.append(ln)
+    return out
+
+
 def load_all(rep: Report) -> dict:
     slice_ = load_yaml("slices/slice_01.yaml")["slice"]
     nb = load_yaml("world/notebook.yaml")
@@ -80,9 +119,10 @@ def load_all(rep: Report) -> dict:
         "events": by_id(load_yaml("world/events.yaml")["events"], "id", "events", rep),
         "signs": by_id(load_yaml("world/signs.yaml")["signs"], "id", "signs", rep),
         "progression": load_yaml("progression.yaml"),
-        "lines": by_id(load_yaml("lines/lines_ru_en.yaml")["lines"], "line_id", "lines", rep),
+        # all lines/*.yaml (lines_ru_en.yaml + stubs such as lines_zone2_stub.yaml); duplicate IDs are errors
+        "lines": by_id(merged_lines(rep), "line_id", "lines", rep),
         "speakers": by_id(load_yaml("people/speakers.yaml")["speakers"], "id", "speakers", rep),
-        "strings": load_yaml("ui/strings.yaml")["strings"],
+        "strings": merged_strings(rep),
         "values": {"test": values_test, "release": values_release},
         "difficulty_profile": load_yaml("difficulty_profile.yaml"),
         "layouts": load_yaml("puzzles/layouts.yaml") or {},
@@ -122,7 +162,7 @@ def check_string(d: dict, rep: Report, key, where: str) -> None:
 
 
 def known_entity(d: dict, ident: str) -> bool:
-    for coll in ("items", "clues", "documents", "snapshots", "gates", "questions", "goals"):
+    for coll in ("items", "clues", "documents", "snapshots", "gates", "questions", "goals", "codes"):
         if ident in d[coll]:
             return True
     return ident in d["nodes"]
@@ -150,7 +190,15 @@ def check_condition_flag(d: dict, rep: Report, flag: str, where: str) -> None:
         rep.err(f"{where}: heard.{ident} — unknown topic")
     elif kind == "met" and ident not in (d.get("npcs") or {}).get("dialogs", {}):
         rep.err(f"{where}: met.{ident} — unknown dialog")
-    elif kind not in ("seen", "solved", "has", "vp", "line", "ev", "difficulty", "heard", "met", "gate", "tut"):
+    elif kind == "has_clue" and ident not in d["clues"]:
+        rep.err(f"{where}: has_clue.{ident} — unknown clue")
+    elif kind == "has_doc" and ident not in d["documents"]:
+        rep.err(f"{where}: has_doc.{ident} — unknown document")
+    elif kind in ("ready", "taken") and ident not in d["nodes"] and ident not in d["items"]:
+        rep.err(f"{where}: {kind}.{ident} — unknown puzzle / item")
+    # zone 2: has_clue.<CL>, has_doc.<DOC>, ready.<PZ> (requirements met, not solved), taken.<IT>, tried.<x>
+    elif kind not in ("seen", "solved", "has", "vp", "line", "ev", "difficulty", "heard", "met", "gate", "tut",
+                      "has_clue", "has_doc", "ready", "taken", "tried"):
         rep.err(f"{where}: unknown flag kind '{kind}'")
 
 
@@ -302,9 +350,18 @@ def check_references(d: dict, rep: Report) -> None:
             check_line(d, rep, ln, "slice.boundary_exits")
         if b.get("question") is not None and b["question"] not in d["questions"]:
             rep.err(f"slice.boundary_exits {hid}: unknown question {b['question']}")
-    end = d["slice"]["end"]
-    check_line(d, rep, end.get("line_on_enter"), "slice.end")
-    check_line(d, rep, end["confirm_if_unsolved"].get("line"), "slice.end")
+    # zone 2 (slice-02-spec 8.1): zone 1 hands over to the house through slice.handoff (the old slice.end is gone)
+    end = d["slice"].get("handoff") or d["slice"].get("end") or {}
+    check_line(d, rep, end.get("line_on_enter"), "slice.handoff")
+    check_line(d, rep, (end.get("confirm_if_unsolved") or {}).get("line"), "slice.end")
+    ho = d["slice"].get("handoff")
+    if ho is not None:
+        if ho.get("event") not in d["events"]:
+            rep.err(f"slice.handoff: unknown event {ho.get('event')}")
+        if (ho.get("after") or {}).get("to") not in d["viewpoints"]:
+            rep.err(f"slice.handoff.after: unknown viewpoint {(ho.get('after') or {}).get('to')}")
+        if (ho.get("trigger") or {}).get("tap") not in d["hotspots"]:
+            rep.err("slice.handoff.trigger: unknown hotspot")
     for sp in d["slice"].get("debug", {}).get("start_points", []):
         check_string(d, rep, sp.get("label_key"), "slice.debug.start_points")
         if sp["vp"] not in d["viewpoints"]:
@@ -390,7 +447,7 @@ def check_references(d: dict, rep: Report) -> None:
                 rep.err(f"{w}: unlocks unknown {u}")
         if n.get("hotspot") and n["hotspot"] not in d["hotspots"]:
             rep.err(f"{w}: unknown hotspot {n['hotspot']}")
-        if n.get("kind") == "puzzle" and n.get("location") not in d["locations"]:
+        if n.get("kind") == "puzzle" and n.get("location") not in d["locations"] and n.get("location") != "NOTEBOOK":
             rep.err(f"{w}: unknown location {n.get('location')}")
         if n.get("screen") not in (None, *SCREENS):
             rep.err(f"{w}: unknown screen {n.get('screen')}")
@@ -457,6 +514,19 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
                 cmp(f"hotspot {hid} visible_from {vf['vp']}", vf, vps[vf["vp"]].get("anchors", {}).get(hid), ("yaw", "pitch"))
     if vps and not out_map["image"]:
         rep.err("pano_anchors.yaml: map.image missing")
+    # zone 2: the pencil floor plan of the house (tools/pano_bake.py → floorplan_f1.json) as map page f1
+    fp_path = DATA_DIR / "world" / "floorplan_f1.json"
+    if fp_path.exists():
+        fp = json.loads(fp_path.read_text(encoding="utf-8"))
+        out_map["pages"] = {"f1": fp}
+        if not (GAME_DIR / "assets" / "map" / f"{fp.get('image')}.png").exists():
+            rep.err(f"floorplan_f1.json: image {fp.get('image')} missing (tools/render_panos.sh)")
+        for vid, vp in d["viewpoints"].items():
+            loc = d["locations"].get(vp.get("location"), {})
+            if (loc.get("map") or {}).get("page") == "f1" and vid not in fp.get("viewpoints", {}):
+                rep.err(f"viewpoint {vid}: on map page f1 but not on the floor plan (re-render the house)")
+        for r in fp.get("rooms", []):
+            check_string(d, rep, r.get("name_key"), f"floorplan room {r.get('id')}")
     return out_map
 
 
@@ -703,15 +773,21 @@ def check_closeups_and_people(d: dict, rep: Report) -> None:
         if act.get("kind") == "closeup":
             a = act.get("asset")
             if not a or not any((GAME_DIR / "assets" / "cu" / f"{a}.{e}").exists() for e in ("jpg", "png")):
-                rep.err(f"hotspot {hid}: close-up {a} has no rendered picture in assets/cu (tools/render_closeups.sh)")
+                msg = f"hotspot {hid}: close-up {a} has no rendered picture in assets/cu (tools/render_closeups.sh)"
+                # zone 2: the house close-ups are rendered by programmer A — until then a placeholder (warning)
+                if zone2_data.house_vp(d, hs.get("vp", "")):
+                    rep.warn(msg + " — house, waiting for the render; placeholder used")
+                else:
+                    rep.err(msg)
     pa = (d.get("pano_anchors") or {}).get("viewpoints") or {}
     sprites = d.get("people_sprites") or []
     for an in d.get("npc_anchors_src") or []:
         vp = an.get("vp")
+        house = zone2_data.house_vp(d, vp)          # zone 2: figures of the house wait for A's render (warning)
         if an.get("id") not in ((pa.get(vp) or {}).get("anchors") or {}):
-            rep.err(f"npcs.yaml anchor {an.get('id')}: no marker in the 3D blockout for {vp} (pano_anchors.yaml)")
+            (rep.warn if house else rep.err)(f"npcs.yaml anchor {an.get('id')}: no marker in the 3D blockout for {vp} (pano_anchors.yaml)")
         if not any(s.get("anchor") == an.get("id") and s.get("vp") == vp for s in sprites):
-            rep.err(f"npcs.yaml anchor {an.get('id')}: no figure sprite for {vp} (tools/render_people.sh)")
+            (rep.warn if house else rep.err)(f"npcs.yaml anchor {an.get('id')}: no figure sprite for {vp} (tools/render_people.sh)")
     for s in sprites:
         if not (GAME_DIR / "assets" / "people" / f"{s['image']}.png").exists():
             rep.err(f"people_sprites: image {s['image']} missing")
@@ -744,6 +820,10 @@ def check_npcs(d: dict, rep: Report) -> None:
             an = anchors.get(pl.get("anchor"))
             if an is None:
                 rep.err(f"{pw}: unknown anchor {pl.get('anchor')}")
+            elif zone2_data.house_vp(d, an.get("vp", "")) and (
+                    pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {})
+                    or not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites)):
+                pass                               # zone 2: house figures — warned in check_closeups_and_people
             elif pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {}):
                 rep.err(f"{pw}: anchor {pl.get('anchor')} not rendered for {an.get('vp')} (pano_anchors.yaml)")
             elif not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites):
@@ -1031,6 +1111,7 @@ def check_lines_against_spec(d: dict, rep: Report) -> None:
         canon = set(sync.parse_rows(sync.section(spec, "## 4. Диалоги и реплики среза", "## 5. Головоломки среза")))
         canon |= set(sync.parse_rows(sync.section(spec, "### 7.3. Подсказки", "## 8. Данные для программиста")))
         canon.add("DLG-INTRO-001")
+        canon |= sync.canon_line_ids()    # zone 2: docs/levels/slice-02-texts.md
         meta["spec_canon"] = len(canon)
         not_in_spec = sorted(approved - canon)
         not_approved = sorted(canon - approved)
@@ -1104,7 +1185,8 @@ def check_graph(d: dict, rep: Report) -> dict:
     start_items = set(d["events"]["EV-INTRO"].get("give_at_start", []))
     for fr in (d["events"]["EV-INTRO"].get("frames", []) or []) + (d["events"]["EV-INTRO"].get("slides", []) or []):
         start_items.update(fr.get("give", []) or [])
-    puzzles = [n for n, v in d["nodes"].items() if v.get("kind") == "puzzle"]
+    # zone 2 puzzles have their own graph (tools/zone2_data.py check_graph2: world pickups, doors, fronts by room)
+    puzzles = [n for n, v in d["nodes"].items() if v.get("kind") == "puzzle" and v.get("zone", 1) == 1]
     start = (frozenset(), frozenset(start_items), frozenset())
     seen = {start}
     stack = [start]
@@ -1136,6 +1218,174 @@ def check_graph(d: dict, rep: Report) -> dict:
         rep.warn(f"graph: front of {max_front} tasks exceeds max {fronts['max']}")
     return {"states": len(seen), "max_front": max_front}
 
+
+
+# ---------------------------------------------------------------- touch rule: every target has its own 48 dp spot
+
+TOUCH_SIZE = (1600.0, 720.0)     # base screen units (1 dp = 2 units), as scripts/ui/panorama_view.gd
+TOUCH_VFOV = 75.0
+TOUCH_MIN_UNITS = 48.0           # PanoramaView.MIN_TOUCH_UNITS (24 dp radius)
+PITCH_LIMIT = 40.0
+
+
+def _dir_from(yaw, pitch):
+    import numpy as np
+    y, p = np.radians(yaw), np.radians(pitch)
+    return np.stack([np.sin(y) * np.cos(p), np.sin(p), -np.cos(y) * np.cos(p)], axis=-1)
+
+
+def _cam_basis(cy, cp):
+    import numpy as np
+    f = _dir_from(cy, cp)
+    r = _dir_from(cy + 90.0, 0.0)
+    return f, r, np.cross(r, f)
+
+
+def _to_screen(d, cy, cp):
+    """Direction(s) → screen units (PanoMath.dir_to_screen); returns (pos[..., 2], visible[...])."""
+    import numpy as np
+    f, r, u = _cam_basis(cy, cp)
+    t = math.tan(math.radians(TOUCH_VFOV) * 0.5)
+    w, h = TOUCH_SIZE
+    z = d @ f
+    vis = z > 0.01
+    zs = np.where(vis, z, 1.0)
+    nx = (d @ r) / (zs * t * (w / h))
+    ny = (d @ u) / (zs * t)
+    return np.stack([(nx + 1) * 0.5 * w, (1 - ny) * 0.5 * h], axis=-1), vis
+
+
+def _pick_many(pts, cy, cp, hotspots, exits):
+    """PanoramaView.pick for many screen points at once. Returns an array of target keys ("hs:<id>" / "ex:<i>" / "")."""
+    import numpy as np
+    f, r, u = _cam_basis(cy, cp)
+    t = math.tan(math.radians(TOUCH_VFOV) * 0.5)
+    w, h = TOUCH_SIZE
+    nx = pts[:, 0] / w * 2 - 1
+    ny = 1 - pts[:, 1] / h * 2
+    d = f[None, :] + r[None, :] * (nx * t * w / h)[:, None] + u[None, :] * (ny * t)[:, None]
+    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    yaw = np.degrees(np.arctan2(d[:, 0], -d[:, 2])) % 360.0
+    pitch = np.degrees(np.arcsin(np.clip(d[:, 1], -1, 1)))
+    min_r = TOUCH_MIN_UNITS / (h * 0.5 / t * math.pi / 180.0)
+    n = len(pts)
+    best = np.full(n, "", dtype=object)
+    best_ratio = np.full(n, np.inf)
+
+    def ang(y2, p2):
+        a = _dir_from(yaw, pitch)
+        b = _dir_from(y2, p2)
+        return np.degrees(np.arccos(np.clip(a @ b, -1, 1)))
+    for e in exits:
+        rr = max(5.0, min_r * 1.3)
+        dist = ang(e["yaw"], e["pitch"])
+        sm, vis = _to_screen(_dir_from(e["yaw"], e["pitch"]), cy, cp)
+        if e.get("hotspot"):
+            x0, y0, bw, bh = -75, -80, 150, 160
+        else:
+            x0, y0, bw, bh = -110, -70, 220, 140
+        if vis:
+            inside = (pts[:, 0] >= sm[0] + x0) & (pts[:, 0] <= sm[0] + x0 + bw) & (pts[:, 1] >= sm[1] + y0) & (pts[:, 1] <= sm[1] + y0 + bh)
+            dist = np.where(inside, np.minimum(dist, rr * 0.5), dist)
+        win = (dist <= rr) & (dist / rr < best_ratio)
+        best[win] = ("hs:" + e["hotspot"]) if e.get("hotspot") else f"ex:{e['index']}"
+        best_ratio[win] = (dist / rr)[win]
+    done = best != ""
+    best_pr = np.full(n, -np.inf)
+    best_r = np.full(n, np.inf)
+    hb = np.full(n, "", dtype=object)
+    hratio = np.full(n, np.inf)
+    for hs in hotspots:
+        rr = max(hs["size_deg"] * 0.5, min_r)
+        box = hs.get("hit") or {}
+        if not box:
+            dist = ang(hs["yaw"], hs["pitch"])
+            inside = dist <= rr
+            key, ratio = rr, dist / rr
+        else:
+            left, right = box.get("left", rr), box.get("right", rr)
+            up, down = box.get("up", rr), box.get("down", rr)
+            dy = (yaw - hs["yaw"] + 540.0) % 360.0 - 180.0
+            dp = pitch - hs["pitch"]
+            nxr = np.abs(dy) / np.where(dy >= 0, max(right, 0.01), max(left, 0.01))
+            nyr = np.abs(dp) / np.where(dp >= 0, max(up, 0.01), max(down, 0.01))
+            ratio = np.maximum(nxr, nyr)
+            inside = ratio <= 1.0
+            key = math.sqrt((left + right) * 0.5 * (up + down) * 0.5)
+        pr = float(hs.get("priority", 1))
+        better = inside & ((pr > best_pr) | ((pr == best_pr) & ((key < best_r) | ((key == best_r) & (ratio < hratio)))))
+        hb[better] = "hs:" + hs["id"]
+        best_pr[better] = pr
+        best_r[better] = key
+        hratio[better] = ratio[better]
+    return np.where(done, best, hb)
+
+
+_TOUCH_OFFS = None
+
+
+def _wins_somewhere(y, p, key, hotspots, exits) -> bool:
+    """tests/test_world.gd _wins_somewhere: with the camera on the target, is there a disc of 48 dp (radius 47 units)
+    within ±192 units where every sample picks exactly this target?"""
+    import numpy as np
+    global _TOUCH_OFFS
+    if _TOUCH_OFFS is None:
+        c = [(dx, dy) for dx in range(-192, 193, 16) for dy in range(-192, 193, 16)]
+        c.sort(key=lambda v: math.hypot(*v))
+        samp = [(0.0, 0.0)] + [(47 * math.cos(2 * math.pi * k / 16), 47 * math.sin(2 * math.pi * k / 16)) for k in range(16)] \
+            + [(24 * math.cos(2 * math.pi * k / 8 + 0.3), 24 * math.sin(2 * math.pi * k / 8 + 0.3)) for k in range(8)]
+        _TOUCH_OFFS = (np.array(c, dtype=float), np.array(samp, dtype=float))
+    cands, samp = _TOUCH_OFFS
+    cy, cp = y % 360.0, max(-PITCH_LIMIT, min(PITCH_LIMIT, p))
+    sp, vis = _to_screen(_dir_from(y, p), cy, cp)
+    if not vis:
+        return False
+    w, h = TOUCH_SIZE
+    cs = sp[None, :] + cands
+    ok = (cs[:, 0] >= 48) & (cs[:, 1] >= 48) & (cs[:, 0] <= w - 48) & (cs[:, 1] <= h - 48)
+    cs = cs[ok]
+    if len(cs) == 0:
+        return False
+    pts = (cs[:, None, :] + samp[None, :, :]).reshape(-1, 2)
+    got = _pick_many(pts, cy, cp, hotspots, exits).reshape(len(cs), len(samp))
+    return bool((got == key).all(axis=1).any())
+
+
+def check_touch_zones(d: dict, rep: Report) -> None:
+    """Designer 2026-11-30 п. 4.1 (урок фонтана): on every viewpoint and level every hotspot, zone mark and transition
+    mark has its own ≥ 48 dp spot where it wins the touch rule (PanoramaView.pick: marks first, then priority, then
+    the smaller zone, then the nearer centre). Same rule as tests/test_world.gd, but at data-build time, so a crowded
+    room (desk, mantel shelf) fails the build before the APK. Hotspots with only_if on another level are skipped."""
+    for vid, vp in d["viewpoints"].items():
+        for lvl in LEVELS:
+            hss, exs = [], []
+            for hid in vp.get("hotspots", []) or []:
+                hs = d["hotspots"].get(hid)
+                if not hs:
+                    continue
+                oi = hs.get("only_if")
+                if isinstance(oi, str) and oi.startswith("difficulty.") and oi != f"difficulty.{lvl}":
+                    continue
+                pos = hs.get("pos") or {}
+                t = {"id": hid, "yaw": float(pos.get("yaw", 0)), "pitch": float(pos.get("pitch", 0)),
+                     "size_deg": float(pos.get("size_deg", 10)), "priority": float(hs.get("priority", 1))}
+                if hs.get("hit"):
+                    t["hit"] = hs["hit"]
+                hss.append(t)
+                mk = hs.get("mark")
+                if mk:
+                    exs.append({"index": -1, "hotspot": hid, "yaw": (t["yaw"] + float(mk.get("dyaw", 0))) % 360.0,
+                                "pitch": t["pitch"] + float(mk.get("dpitch", 0))})
+            plain = [{"index": i, "yaw": float(e.get("yaw", 0)), "pitch": float(e.get("pitch", -22.0)), "to": e["to"]}
+                     for i, e in enumerate(vp.get("exits", []) or [])]
+            exs = plain + exs
+            for t in hss:
+                if not _wins_somewhere(t["yaw"], t["pitch"], "hs:" + t["id"], hss, exs):
+                    rep.err(f"touch rule ({lvl}) {vid}: zone {t['id']} has no 48 dp spot where it wins (move it in the blockout)")
+            for e in exs:
+                key = ("hs:" + e["hotspot"]) if e.get("hotspot") else f"ex:{e['index']}"
+                if not _wins_somewhere(e["yaw"], e["pitch"], key, hss, exs):
+                    rep.err(f"touch rule ({lvl}) {vid}: mark → {e.get('to', e.get('hotspot'))} has no 48 dp spot where it wins")
 
 # ---------------------------------------------------------------- sound and «живая картинка»
 
@@ -1321,8 +1571,10 @@ def main() -> int:
     except (OSError, yaml.YAMLError, KeyError) as exc:
         print(f"ERROR: cannot load data: {exc}", file=sys.stderr)
         return 1
+    zone2_data.extend_load(d, rep, DATA_DIR)     # zone 2: slice_02, house behaviour over A's blockout
     check_references(d, rep)
     d["map"] = check_pano_anchors(d, rep)
+    zone2_data.extend_map(d)
     check_gate01_values(d, rep)
     check_puzzle_values(d, rep)
     check_ticket(d, rep)
@@ -1331,7 +1583,9 @@ def main() -> int:
     check_solve_flow(d, rep)
     check_lines_against_spec(d, rep)
     check_codes_unique(d, rep)
+    check_touch_zones(d, rep)
     graph = check_graph(d, rep)
+    graph2 = zone2_data.check(d, rep, check_line, check_condition)   # zone 2: spec 9
     check_audio(d, rep)
     d["ambient_fx"] = build_ambient_fx(d, rep)
 
@@ -1342,7 +1596,8 @@ def main() -> int:
         print(f"data: {len(d['lines'])} lines ({no_ru} without RU, {no_en} without EN), "
               f"{len(d['strings'])} UI strings, {len(d['viewpoints'])} viewpoints, "
               f"{len(d['hotspots'])} hotspots, {len(d['nodes'])} progression nodes; "
-              f"graph: {graph['states']} states, max front {graph['max_front']}")
+              f"graph: {graph['states']} states, max front {graph['max_front']}; "
+              f"zone 2 graph: {graph2['states']} states, max front {graph2['max_front']} rooms")
         for w in rep.warnings:
             print(f"warning: {w}")
     for e in rep.errors:
@@ -1355,6 +1610,7 @@ def main() -> int:
         del d["pano_anchors"]  # the game needs only d["map"]; angles are already in viewpoints/hotspots
         del d["ambient_fx_src"], d["pano_fx"]  # merged into d["ambient_fx"]
         del d["npc_anchors_src"], d["_topic_ids"]
+        zone2_data.finish(d)
         OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
         OUT_FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         if not args.quiet:

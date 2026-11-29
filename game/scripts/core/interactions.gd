@@ -3,7 +3,7 @@ extends RefCounted
 ## What happens on a tap at a hotspot or a transition mark, entering a viewpoint, the slice end.
 ## Mutates GameState and returns a description for the UI:
 ##   {kind, lines: [line_id], given: [ids], puzzle, asset, doc, to, tutorial, unseen_zones, boundary_label}
-## kind: closeup | puzzle | line | document | locked | move | slice_end | slice_end_confirm | none
+## kind: closeup | puzzle | line | document | locked | move | slice_end | slice_end_confirm | zone_enter | none
 
 
 static func _result() -> Dictionary:
@@ -25,7 +25,12 @@ static func _give(st: GameState, res: Dictionary, id: String) -> void:
 static func apply_effects(st: GameState, eff: Dictionary, res: Dictionary) -> void:
 	# v1.3 line_by_level: the level's own line instead of `line` (spec 5.1 п. 5); a level not listed → line
 	var by_level: Dictionary = eff.get("line_by_level", {})
-	_add_line(res, by_level.get(st.difficulty, eff.get("line")))
+	var base: Variant = eff.get("line")
+	# zone 2: line_if — another first line when the condition holds (the barrel after Martha's book: DLG-ALLEY-003B)
+	var li: Dictionary = eff.get("line_if", {})
+	if not li.is_empty() and st.cond_ok(li.get("when")):
+		base = li.get("line")
+	_add_line(res, by_level.get(st.difficulty, base))
 	for ln in eff.get("lines", []):
 		_add_line(res, ln)
 	var once: Variant = eff.get("line_once")
@@ -104,6 +109,11 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 				apply_effects(st, a, res)
 			if a.has("open_puzzle"):
 				res["puzzle"] = a["open_puzzle"]
+				res["puzzle_arg"] = str(a.get("puzzle_arg", ""))     # zone 2: STUDY-01 — cup / teapot
+			if a.get("melody", false):
+				res["sound"] = "clock_melody"                         # zone 2: the hall clock after HALL-01
+			if act.has("children"):
+				res["children"] = true                                # zone 2: a close-up with child zones
 		"puzzle":
 			var pz: String = str(a.get("puzzle", act.get("puzzle", "")))
 			var after: Dictionary = hs.get("after_solved", {})
@@ -117,29 +127,119 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 		"line":
 			res["kind"] = "line"
 			_add_line(res, cycle_line(st, hs_id, a))
+			if a.has("sound"):
+				res["sound"] = str(a["sound"])                        # zone 2: the bell cord rings in the kitchen
+		"move":                                # zone 2: a door that became a passage (terrace, study door)
+			res["kind"] = "move"
+			res["to"] = str(a.get("to", ""))
+			if a != act:
+				apply_effects(st, a, res)              # e.g. the study key: line + give GT-P18
 		"document":
 			res["kind"] = "document"
 			res["doc"] = str(act.get("doc", ""))
 			_give(st, res, res["doc"])
 		"locked":
 			res["kind"] = "locked"
-			_add_line(res, cycle_line(st, hs_id, act))
+			# zone 2 doors (spec 1.3): a, then b, c, b, c…; lines_when replaces a (the cellar after KIT-01)
+			_add_line(res, Zone2.door_line(st, hs_id, act) if Zone2.house_hotspot(st.data, hs_id) else cycle_line(st, hs_id, act))
 			var q: Variant = act.get("question")
 			if q != null and st.give_question(q):
 				res["given"].append(q)
 		"slice_boundary":
 			_boundary(st, hs_id, res)
+		_:
+			Zone2.tap_kind(st, hs_id, a, res)          # zone 2: take, door, zone_end, door_dialog
+	_after_tap(st, res, hs_id)
 	return res
+
+
+## Zone 2: what a tap changed elsewhere (CL-BARREL in either order, S-08, EV-P21-READY) — spec 5.11, 2.3.
+static func _after_tap(st: GameState, res: Dictionary, from: String) -> void:
+	var up := Zone2.update(st, from)
+	for g in up["given"]:
+		res["given"].append(g)
+	for ln in up["lines"]:
+		_add_line(res, ln)
+
+
+## Zone 2: a tap on a child zone of a close-up (the desk of Tarn, the spice shelf — house_staging children): its
+## on_first (once), then the first state whose condition holds; kinds as on a zone (line, open_puzzle, take,
+## document). Returns the same result dictionary as tap_hotspot.
+static func tap_child(st: GameState, hs_id: String, child_id: String) -> Dictionary:
+	var res := _result()
+	res["hotspot"] = hs_id + "." + child_id
+	var ch := child(st.data, hs_id, child_id)
+	if ch.is_empty() or not st.cond_ok(ch.get("only_if")):
+		return res
+	var key := "seen.hs.%s.%s" % [hs_id, child_id]
+	var first := not st.has(key)
+	st.set_flag(key)
+	res["kind"] = "line"
+	if first and ch.has("on_first"):
+		apply_effects(st, ch["on_first"], res)
+	elif ch.get("line") != null and ch.get("take") == null:
+		_add_line(res, ch["line"])
+	if ch.get("take") != null:
+		var it := str(ch["take"])
+		if not st.has("taken." + it):
+			st.set_flag("taken." + it)
+			_give(st, res, it)
+			_add_line(res, ch.get("line"))
+	for state in ch.get("states", []):
+		if st.cond_ok(state.get("when")):
+			apply_effects(st, state, res)
+			if state.has("open_puzzle"):
+				res["kind"] = "puzzle"
+				res["puzzle"] = str(state["open_puzzle"])
+				res["puzzle_arg"] = str(state.get("puzzle_arg", ""))
+				st.last_puzzle = res["puzzle"]
+			break
+	if ch.get("document") != null:
+		res["kind"] = "document"
+		res["doc"] = str(ch["document"])
+	_after_tap(st, res, hs_id)
+	return res
+
+
+static func child(data: GameData, hs_id: String, child_id: String) -> Dictionary:
+	for ch in data.hotspot(hs_id).get("action", {}).get("children", []):
+		if str(ch.get("id", "")) == child_id:
+			return ch
+	return {}
+
+
+## Child zones of a close-up visible now: [{id, x, y, size}].
+static func children_of(st: GameState, hs_id: String) -> Array:
+	var out: Array = []
+	for ch in st.data.hotspot(hs_id).get("action", {}).get("children", []):
+		if st.cond_ok(ch.get("only_if")):
+			out.append({"id": str(ch["id"]), "x": float(ch["x"]), "y": float(ch["y"]), "size": float(ch["size"])})
+	return out
 
 
 static func _boundary(st: GameState, hs_id: String, res: Dictionary) -> void:
 	var sl := st.data.slice()
-	var end: Dictionary = sl.get("end", {})
+	var end := end_config(st)
 	var b: Dictionary = {}
 	for e in sl.get("boundary_exits", []):
 		if e["hotspot"] == hs_id:
 			b = e
 	res["boundary_label"] = bool(sl.get("debug", {}).get("label_boundary", false))
+	# zone 2 (round table 30.11, decision 2; slice-02-spec 8.1 slice.handoff): the front door with the key leads into
+	# the house — no end screen, no «enter / stay» card. First time: kind zone_enter (the handoff event,
+	# EV-ZONE2-ENTER: Martha's porch beat, line_on_enter), then a plain move (`after`). Stub of programmer A: the full
+	# entry sequence of slice_02.yaml (hall lines, guided walk) is programmer B's.
+	var ho: Dictionary = sl.get("handoff", {})
+	if not ho.is_empty() and end_door_open(st, hs_id):
+		res["to"] = str(ho.get("after", {}).get("to", "VP-HALL-1"))
+		var ev := str(ho.get("event", ""))
+		if ev != "" and not st.has("ev." + ev):
+			st.set_flag("ev." + ev)
+			res["kind"] = "zone_enter"
+			_add_line(res, end.get("line_on_enter"))
+		else:
+			res["kind"] = "move"
+		return
 	if end_door_open(st, hs_id):
 		var unsolved: Array = []
 		var conf: Dictionary = end.get("confirm_if_unsolved", {})
@@ -170,7 +270,25 @@ static func _boundary(st: GameState, hs_id: String, res: Dictionary) -> void:
 static func use_exit(st: GameState, ex: Dictionary) -> Dictionary:
 	var res := _result()
 	var gate: Variant = ex.get("gate")
+	if gate != null and not st.gate_open(gate) and ex.get("on_locked", {}).has("door"):
+		# zone 2 (house_staging exits_behavior): the study door with the key (П18) — DLG-CORR-003, the key is used up,
+		# EV-STUDY-OPEN, Felix comes out, Clara walks in; the terrace door opens from inside on the first tap (П19)
+		Zone2.open_door(st, ex["on_locked"]["door"], res, "exit:%s>%s" % [st.vp, ex["to"]])
+		_after_tap(st, res, "")
+		return res
 	if gate != null and not st.gate_open(gate):
+		# a door locked by an item opens when the item is in the bag (zone 2 stub: the study key, П18); the item
+		# is used up if it lists the gate in consumed_by
+		var g := st.data.gate(str(gate))
+		var key := str(g.get("by", ""))
+		if g.get("kind") == "item" and st.inventory.has(key):
+			_give(st, res, str(gate))
+			if str(gate) in st.data.item(key).get("consumed_by", []):
+				st.inventory.erase(key)
+			res["kind"] = "move"
+			res["to"] = ex["to"]
+			_add_line(res, ex.get("first_use_line"))
+			return res
 		var pz: Variant = ex.get("on_locked", {}).get("open_puzzle")
 		if pz != null:
 			res["kind"] = "puzzle"
@@ -178,6 +296,9 @@ static func use_exit(st: GameState, ex: Dictionary) -> Dictionary:
 			st.last_puzzle = pz
 		else:
 			res["kind"] = "locked"
+			var ol: Dictionary = ex.get("on_locked", {})
+			if ol.has("line") or ol.has("lines"):
+				_add_line(res, cycle_line(st, "exit:%s>%s" % [st.vp, ex["to"]], ol))
 		return res
 	res["kind"] = "move"
 	res["to"] = ex["to"]
@@ -243,6 +364,9 @@ static func pano_targets(st: GameState, vp_id: String) -> Dictionary:
 		t["priority"] = float(hs.get("priority", 1))      # spec 14.9 п. 1: zones 1+, figures 0
 		hs_list.append(t)
 		var mk: Dictionary = hs.get("mark", {})
+		var mw: Dictionary = hs.get("mark_when", {})          # zone 2: the terrace becomes a passage after П19
+		if mk.is_empty() and not mw.is_empty() and st.has(str(mw.get("when", ""))):
+			mk = mw
 		if not mk.is_empty():
 			marks.append({"index": -1, "hotspot": hid, "yaw": PanoMath.wrap_yaw(float(pos["yaw"]) + float(mk.get("dyaw", 0.0))),
 				"pitch": float(pos["pitch"]) + float(mk.get("dpitch", 0.0)), "icon": str(mk.get("icon", "door")),
@@ -257,9 +381,15 @@ static func pano_targets(st: GameState, vp_id: String) -> Dictionary:
 	return {"hotspots": hs_list, "exits": ex_list + marks}
 
 
+## Zone 1 → house: slice.handoff (zone 2 data), or the old slice.end of the zone 1 build.
+static func end_config(st: GameState) -> Dictionary:
+	var sl := st.data.slice()
+	return sl.get("handoff", sl.get("end", {}))
+
+
 ## The slice-end door opens (the key is in the bag).
 static func end_door_open(st: GameState, hs_id: String) -> bool:
-	var end: Dictionary = st.data.slice().get("end", {})
+	var end := end_config(st)
 	if end.get("trigger", {}).get("tap", "") != hs_id:
 		return false
 	for it in end.get("requires", {}).get("items", []):

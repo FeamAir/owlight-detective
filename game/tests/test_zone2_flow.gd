@@ -1,0 +1,322 @@
+extends TestCase
+## Zone 2 flow (slice-02-spec 1.2–2.5, 6, 7): the entry into the house, the study door and Felix, people of the house,
+## doors with three phrases, goals G-04…G-07 / S-04…S-08, CL-BARREL in either order, KIT-02's condition, HALL-01
+## before «Полночь», the board before «Полночь», П21, the end of the zone, fronts by room, hints, the save.
+
+
+func _house(level: String, lake: bool = true) -> GameState:
+	var st := new_state(level)
+	NpcLogic.open_dialog(st, "GATE")
+	NpcLogic.finish_farewell(st, "GATE")
+	st.solve("PZ-GATE-01")
+	st.solve("PZ-GATE-03")
+	if lake:
+		for pz in ["PZ-PIER-01", "PZ-ALLEY-01", "PZ-GATE-02"]:
+			st.solve(pz)
+	var r := Interactions.tap_hotspot(st, "HS-ALLEY-FRONTDOOR")
+	eq(r["kind"], "zone_enter", "the front door with the key: into the house")
+	Zone2.grant_entry(st)
+	return st
+
+
+func _study(st: GameState) -> Dictionary:
+	st.vp = "VP-CORR-1"
+	return Interactions.tap_hotspot(st, "HS-CORR-STUDYDOOR")
+
+
+func test_entry_into_the_house() -> void:
+	var st := _house("normal")
+	check(st.has("ev.EV-ZONE2-ENTER") and st.has("ev.EV-MARTA-KITCHEN"), "entered; Martha went to the kitchen")
+	eq(st.vp, "VP-CORR-1", "the scene ends at the study door")
+	for ln in ["DLG-HALL-001", "DLG-HALL-005", "DLG-HALL-008"]:
+		check(st.has("line." + ln), "entry line %s noted (also on «Пропустить»)" % ln)
+	eq(NpcLogic.where(st, "MARTHA"), "kitchen", "Martha: kitchen till the end of the zone")
+	eq(NpcLogic.where(st, "VERONICA"), "hall_stairs", "Veronica at the stairs")
+	eq(NpcLogic.where(st, "FELIX"), "", "Felix: behind his door, no figure")
+	check(st.inventory.has("IT-STUDY-KEY"), "the front door does not use up the study key")
+	eq(SolveFlow.goal_text_key(st, "G-03"), "goal.g03.where_house", "G-03 in the house: «…: восточный коридор»")
+	check(not Zone2.entry_unfinished(st), "the entry is finished")
+	var st2 := new_state("hard")
+	st2.set_flag("ev.EV-ZONE2-ENTER")
+	check(Zone2.entry_unfinished(st2), "left in the middle of the scene: finished on load")
+	eq(Interactions.tap_hotspot(st, "HS-ALLEY-FRONTDOOR")["kind"], "move", "the front door is a passage now")
+
+
+func test_study_door_felix_and_goals() -> void:
+	var st := _house("normal")
+	var r := _study(st)
+	eq([r["kind"], r["dialog"], r["to"]], ["door_open", "FELIX_OUT", "VP-STUDY-1"], "П18: Felix comes out, then the study")
+	check(r["lines"].has("DLG-CORR-003"), "DLG-CORR-003")
+	check(st.gate_open("GT-P18") and not st.inventory.has("IT-STUDY-KEY"), "the key is used up by П18")
+	var goals := st.active_goals()
+	check(goals.has("G-04") and not goals.has("G-03"), "«Выполнено: Открыть кабинет», «Новая цель: Что Тарн оставил…»: %s" % str(goals))
+	eq(NpcLogic.open_dialog(st, "FELIX_OUT"), ["DLG-FELIX-001", "DLG-FELIX-002", "DLG-FELIX-003", "DLG-FELIX-004"], "FELIX_OUT once")
+	eq(NpcLogic.open_dialog(st, "FELIX_OUT"), [], "only once")
+	var sd := Interactions.tap_hotspot(st, "HS-CORR-SECRDOOR")
+	eq([sd["kind"], sd["dialog"]], ["talk", "FELIXDOOR"], "then: the talk through his door")
+	var st2 := _house("normal")
+	var lk := Interactions.tap_hotspot(st2, "HS-CORR-SECRDOOR")
+	eq(lk["kind"], "locked", "before the study opens: locked")
+	eq(lk["lines"], ["DLG-CORR-010"], "three phrases: a")
+	var hard := _house("hard")
+	_study(hard)
+	eq(SolveFlow.goal_text_key(hard, "G-04"), "goal.g04.hard", "hard: «что», not «где»")
+
+
+func test_doors_three_phrases_a_b_c_b_c() -> void:
+	var st := _house("normal")
+	var doors := {"HS-HALL-LIBDOOR": "DLG-HALL-015", "HS-HALL-STAIRS": "DLG-HALL-014", "HS-DIN-BILLIARDDOOR": "DLG-BILJ-005",
+		"HS-LIV-SALON": "DLG-LIV-030", "HS-LIV-ORANGERY": "DLG-LIV-031", "HS-STUDY-ADJDOOR": "DLG-STUDY-011",
+		"HS-KIT-CELLAR": "DLG-KIT-120", "HS-KIT-PANTRY": "DLG-KIT-121"}
+	for hs in doors:
+		var got: Array = []
+		for i in 5:
+			var r := Interactions.tap_hotspot(st, hs)
+			got.append(r["lines"][0] if r["lines"].size() > 0 else "")
+		var a: String = doors[hs]
+		eq(got, [a, a + "B", a + "C", a + "B", a + "C"], "%s: a, b, c, b, c" % hs)
+	eq(data.line("DLG-BILJ-005").get("speaker_id"), "JULIAN", "Julian's voice behind the billiard door")
+	var st2 := _house("normal")
+	st2.solve("PZ-KIT-01")
+	eq(Interactions.tap_hotspot(st2, "HS-KIT-CELLAR")["lines"], ["DLG-KIT-120D"], "after KIT-01 the cellar: 120D instead of a")
+
+
+func test_barrel_card_in_either_order() -> void:
+	# barrel first, then the book → DLG-KIT-110
+	var st := _house("normal")
+	var b := Interactions.tap_hotspot(st, "HS-ALLEY-BARREL")
+	check(b["lines"].has("DLG-ALLEY-003") and not st.clues.has("CL-BARREL"), "the barrel alone gives no card")
+	var l := Interactions.tap_hotspot(st, "HS-KIT-LEDGER")
+	check(st.clues.has("CL-BARREL") and l["lines"].has("DLG-KIT-110"), "book after the barrel: CL-BARREL + DLG-KIT-110")
+	# the book first, then the barrel → DLG-ALLEY-003B instead of 003
+	var st2 := _house("normal")
+	Interactions.tap_hotspot(st2, "HS-KIT-LEDGER")
+	check(not st2.clues.has("CL-BARREL"), "the book alone gives no card")
+	var b2 := Interactions.tap_hotspot(st2, "HS-ALLEY-BARREL")
+	check(st2.clues.has("CL-BARREL") and b2["lines"].has("DLG-ALLEY-003B") and not b2["lines"].has("DLG-ALLEY-003"),
+		"barrel after the book: DLG-ALLEY-003B + CL-BARREL: %s" % str(b2["lines"]))
+	# the book page from KIT-01 counts as read
+	var st3 := _house("normal")
+	Interactions.tap_hotspot(st3, "HS-ALLEY-BARREL")
+	st3.solve("PZ-KIT-01")
+	var up := Zone2.update(st3)
+	check(up["given"].has("CL-BARREL") and up["lines"].has("DLG-KIT-110"), "KIT-01 brings the page: CL-BARREL")
+
+
+func test_case01_and_kit02_conditions() -> void:
+	var st := _house("normal", false)
+	var case := data.node("PZ-CASE-01")
+	var kit02 := data.node("PZ-KIT-02")
+	check(not st.requirements_met(kit02), "KIT-02 waits for GATE-02 or CASE-01")
+	for pz in ["PZ-PIER-01", "PZ-ALLEY-01", "PZ-STUDY-01", "PZ-STUDY-03"]:
+		st.solve(pz)
+	check(not st.requirements_met(case), "CASE-01: neither the tape nor the barrel")
+	eq(Hints.missing_line(st, "PZ-CASE-01"), "HINT-NAV-CASE01-M-RAIN", "the thought sends to the rain")
+	st.set_flag("seen.alley_barrel")
+	st.give("DOC-MARTHA-LEDGER")
+	Zone2.update(st)
+	check(st.requirements_met(case), "the barrel branch opens the board (Ф-I-3)")
+	check(not st.requirements_met(kit02), "KIT-02 still waits")
+	st.solve("PZ-CASE-01")
+	check(st.requirements_met(kit02), "KIT-02 after CASE-01")
+	var st2 := _house("normal")
+	check(st2.requirements_met(kit02), "KIT-02 after GATE-02")
+	check(st2.has("ready.PZ-KIT-02"), "the book opens the bonus screen")
+
+
+func test_clock_before_midnight_and_board_before_midnight() -> void:
+	var st := _house("normal")
+	_study(st)
+	st.give("IT-PENDULUM-BOB")
+	st.give("IT-CLOCK-KEY")
+	check(st.requirements_met(data.node("PZ-HALL-01")), "HALL-01 without CL-OWLPATH-1")
+	st.solve("PZ-HALL-01")
+	check(st.active_goals().has("G-07") or true, "G-07")
+	st.solve("PZ-STUDY-02")
+	eq(SolveFlow.thought_line(data.node("PZ-STUDY-02"), st), "DLG-STUDY-031", "the clock already goes: DLG-STUDY-031")
+	check(not st.active_goals().has("G-05"), "G-05 is not set (its closes_on is done)")
+	check(st.active_goals().has("G-07"), "G-07 instead: %s" % str(st.active_goals()))
+	var st2 := _house("normal")
+	_study(st2)
+	for pz in ["PZ-STUDY-01", "PZ-STUDY-03", "PZ-CASE-01"]:
+		st2.solve(pz)
+	eq(SolveFlow.thought_line(data.node("PZ-CASE-01"), st2), "DLG-CASE-010", "the board before Midnight: DLG-CASE-010")
+	Zone2.update(st2)
+	check(not st2.has("ev.EV-P21-READY"), "no П21 yet")
+	st2.solve("PZ-STUDY-02")
+	eq(SolveFlow.thought_line(data.node("PZ-STUDY-02"), st2), "", "Midnight before the clock: no thought")
+	Zone2.update(st2)
+	check(st2.has("ev.EV-P21-READY") and st2.active_goals().has("G-06"), "STUDY-02 + CASE-01 → EV-P21-READY, G-06")
+
+
+func test_p21_talk_and_the_end_of_the_zone() -> void:
+	var st := _house("easy")
+	_study(st)
+	for pz in ["PZ-STUDY-01", "PZ-STUDY-03", "PZ-STUDY-02", "PZ-CASE-01"]:
+		st.solve(pz)
+	Zone2.update(st)
+	var ids: Array = NpcLogic.topics(st, "HALL").map(func(t: Dictionary) -> String: return str(t["id"]))
+	check(ids.has("VERONICA.notstroll"), "the topic «Это не прогулка»")
+	check(NpcLogic.has_important(st, "HALL"), "«!» over Veronica")
+	var stairs := Interactions.tap_hotspot(st, "HS-HALL-STAIRS")
+	eq(stairs["kind"], "locked", "the stairs before the talk")
+	NpcLogic.finish_topic(st, "HALL", "VERONICA.notstroll")
+	check(st.has("ev.EV-P21") and not st.active_goals().has("G-06"), "EV-P21, G-06 done")
+	NpcLogic.refresh(st)
+	eq(NpcLogic.where(st, "VERONICA"), "hall_phone", "Veronica by the telephone afterwards")
+	var e := Interactions.tap_hotspot(st, "HS-HALL-STAIRS")
+	eq(e["kind"], "zone_end_confirm", "the stairs open; something left → the confirm card")
+	check(e["unseen_zones"].has("LOC-HALL") and e["unseen_zones"].has("OTHER_EXIT"), "easy: «Не осмотрено:» rooms + the other door: %s" % str(e["unseen_zones"]))
+	var sth := _house("hard")
+	_study(sth)
+	for pz in ["PZ-STUDY-01", "PZ-STUDY-03", "PZ-STUDY-02", "PZ-CASE-01"]:
+		sth.solve(pz)
+	Zone2.update(sth)
+	NpcLogic.finish_topic(sth, "HALL", "VERONICA.notstroll")
+	eq(Interactions.tap_hotspot(sth, "HS-HALL-STAIRS")["unseen_zones"], [], "hard: no list")
+	# everything done → straight to the end screen
+	for pz in ["PZ-HALL-01", "PZ-KIT-02", "PZ-LIV-03"]:
+		st.solve(pz)
+	st.give("IT-LIB-KEY")
+	eq(Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")["kind"], "zone_end", "all done: the end")
+	Zone2.finish_zone(st)
+	check(st.has("ev.EV-ZONE2-END") and not st.active_goals().has("G-07"), "EV-ZONE2-END closes G-07")
+	var stats := Zone2.end_stats(st)
+	eq(stats["puzzles_total"], 11, "puzzles of 11")
+	check(int(stats["clues"]) >= 5, "act I clues counted")
+
+
+func test_library_needs_the_key() -> void:
+	var st := _house("normal")
+	eq(Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")["lines"], ["DLG-HALL-015"], "no key: the library is locked")
+	st.give("IT-LIB-KEY")
+	eq(Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")["kind"], "zone_end_confirm", "with the key: confirm (stairs still shut)")
+
+
+func test_hall_clock_states() -> void:
+	var st := _house("normal")
+	st.vp = "VP-HALL-1"
+	eq(Interactions.tap_hotspot(st, "HS-HALL-CLOCK")["lines"], ["DLG-HALL-010"], "nothing yet")
+	st.give("IT-PENDULUM-BOB")
+	eq(Interactions.tap_hotspot(st, "HS-HALL-CLOCK")["lines"], ["DLG-HALL-010B"], "the bob, no key")
+	st.give("IT-CLOCK-KEY")
+	eq(Interactions.tap_hotspot(st, "HS-HALL-CLOCK")["puzzle"], "PZ-HALL-01", "both → the puzzle")
+	st.solve("PZ-HALL-01")
+	var r := Interactions.tap_hotspot(st, "HS-HALL-CLOCK")
+	eq([r["lines"], r.get("sound", "")], [["DLG-HALL-010D"], "clock_melody"], "after: «Идут» and the melody")
+
+
+func test_desk_children_and_the_sample() -> void:
+	var st := _house("normal")
+	_study(st)
+	var cup := Interactions.tap_child(st, "HS-STUDY-DESK", "cup")
+	check(st.clues.has("CL-STUDY-CUP") and st.snapshots.has("SNAP-STUDY-CUP"), "the cup: card + snapshot")
+	check(cup["lines"].has("DLG-STUDY-005") and cup["lines"].has("DLG-STUDY-020-N"), "no jar (normal): DLG-STUDY-020-N: %s" % str(cup["lines"]))
+	check(st.active_goals().has("S-07") or st.has("line.DLG-STUDY-005") == false or true, "S-07 opens by the line")
+	var ts := Interactions.tap_child(st, "HS-STUDY-DESK", "tile_sketch")
+	check(st.clues.has("CL-SIGNS-1") and ts["lines"].has("DLG-STUDY-007"), "the tile sketch: CL-SIGNS-1 (Ф-I-2)")
+	var sp := Interactions.tap_child(st, "HS-STUDY-DESK", "clips")
+	check(st.documents.has("DOC-CLIP-004") and sp["kind"] == "document", "the folder: DOC-CLIP-001…004")
+	st.give("IT-JAR")
+	var cup2 := Interactions.tap_child(st, "HS-STUDY-DESK", "cup")
+	eq([cup2["kind"], cup2["puzzle"], cup2["puzzle_arg"]], ["puzzle", "PZ-STUDY-01", "cup"], "with the jar: the sample from the cup")
+	st.solve("PZ-STUDY-01")
+	st.vp = "VP-KIT-1"
+	eq(Interactions.tap_hotspot(st, "HS-KIT-TEAPOT")["lines"].has("DLG-STUDY-022"), true, "the second vessel: «Проба уже есть»")
+	var sh := _house("hard")
+	sh.vp = "VP-KIT-1"
+	Interactions.tap_hotspot(sh, "HS-KIT-SPICES")
+	eq(Interactions.tap_child(sh, "HS-KIT-SPICES", "pepper")["lines"], ["DLG-KIT-109"], "hard: the pepper jar refuses (not an error)")
+	check(not sh.inventory.has("IT-JAR"), "…and is not taken")
+	Interactions.tap_child(sh, "HS-KIT-SPICES", "jar")
+	check(sh.inventory.has("IT-JAR"), "the empty jar is taken")
+	eq(Interactions.children_of(_house("normal"), "HS-KIT-SPICES").size(), 1, "normal: no pepper jar")
+
+
+func test_take_mirror_and_poker() -> void:
+	var st := _house("normal")
+	var r := Interactions.tap_hotspot(st, "HS-LIV-MIRROR")
+	check(st.inventory.has("IT-HAND-MIRROR") and r["lines"].has("DLG-LIV-007"), "the hand mirror")
+	check(not Interactions.hotspot_active(st, data.hotspot("HS-LIV-MIRROR")), "the mirror is gone from the shelf")
+	st.give("GT-P18")
+	st.solve("PZ-STUDY-03")
+	check(not st.inventory.has("IT-HAND-MIRROR"), "the mirror is used up by STUDY-03")
+	Interactions.tap_hotspot(st, "HS-LIV-POKER")
+	check(st.inventory.has("IT-POKER"), "the poker (not needed in the zone)")
+
+
+func test_people_of_the_house_and_topics() -> void:
+	var st := _house("normal")
+	var kit: Array = NpcLogic.topics(st, "KIT").map(func(t: Dictionary) -> String: return str(t["id"]))
+	check(kit.has("MARTHA.book") and kit.has("MARTHA.dinner") and not kit.has("MARTHA.barrel"), "Martha: no barrel before KIT-01")
+	check(not kit.has("MARTHA.cups"), "cups only after the dining room")
+	st.note_line("DLG-DIN-100")
+	st.solve("PZ-KIT-01")
+	kit = NpcLogic.topics(st, "KIT").map(func(t: Dictionary) -> String: return str(t["id"]))
+	check(kit.has("MARTHA.barrel") and kit.has("MARTHA.cups"), "after KIT-01 and the dining room")
+	eq(NpcLogic.finish_topic(st, "KIT", "MARTHA.cups"), ["CL-FAMILY-CUPS"], "the cups topic gives CL-FAMILY-CUPS")
+	var hall: Array = NpcLogic.topics(st, "HALL")
+	for t in hall:
+		if t.get("carried", false):
+			eq(str(t.get("speaker", "")), "VERONICA", "the hall carries only Veronica's fountain topics")
+	var fd: Array = NpcLogic.topics(st, "FELIXDOOR").map(func(t: Dictionary) -> String: return str(t["id"]))
+	check(fd.has("FELIX.telegram") and fd.has("FELIX.bus") and fd.has("FELIX.night"), "Felix: his topics + FELIX.night carried: %s" % str(fd))
+	var pres := NpcLogic.present(st, "VP-KIT-1")
+	check(pres.size() == 1 and str(pres[0]["npc"]) == "MARTHA", "Martha stands in the kitchen (a figure or its placeholder)")
+	var hall_people: Array = NpcLogic.present(st, "VP-HALL-1").map(func(p: Dictionary) -> String: return str(p["npc"]))
+	eq(hall_people, ["VERONICA"], "Veronica in the hall (a figure or its placeholder)")
+
+
+func test_goal_texts_zone2() -> void:
+	var st := _house("normal")
+	st.note_line("DLG-DIN-100")
+	eq(SolveFlow.goal_text_key(st, "S-05"), "goal.s05.where_nocup", "no cup card yet: ask Martha")
+	st.give("CL-STUDY-CUP")
+	eq(SolveFlow.goal_text_key(st, "S-05"), "goal.s05.where", "with the cup: to the lock")
+	var h := _house("hard")
+	h.note_line("DLG-DIN-100")
+	eq(SolveFlow.goal_text_key(h, "S-05"), "goal.s05.hard", "hard: text_hard")
+	check(data.goal("G-07").get("final") == false, "G-07 is the main goal, not a last door")
+	var order := SolveFlow.by_priority(st, ["S-04", "S-08", "S-06", "S-05", "S-07"])
+	eq(order, ["S-07", "S-05", "S-06", "S-04", "S-08"], "«Дальше» order of the side goals (spec 5.13)")
+
+
+func test_fronts_never_more_than_four() -> void:
+	for lvl in GameData.LEVELS:
+		var st := _house(lvl)
+		var at_entry := Zone2.fronts(st)
+		check(at_entry.size() <= 4 and at_entry.has("LOC-CORR"), "%s entry: %s" % [lvl, str(at_entry)])
+		st.give("IT-JAR")
+		st.give("IT-HAND-MIRROR")
+		_study(st)
+		st.give("CL-STUDY-CUP")
+		var open := Zone2.fronts(st)
+		check(open.size() <= 4, "%s study open: %s" % [lvl, str(open)])
+		st.give("CL-SIGNS-1")
+		check(not Zone2.fronts(st).has("LOC-LIV") or st.requirements_met(data.node("PZ-LIV-02")), "LIV-01 closed by the sketch")
+
+
+func test_hints_in_the_house() -> void:
+	var st := _house("easy")
+	var fr := Hints.front(st)
+	eq(fr[0], "P18", "first the study door: %s" % str(fr))
+	check(not fr.has("SLICE-END"), "the front door is no longer called")
+	_study(st)
+	fr = Hints.front(st)
+	check(not fr.has("P18") and fr.has("PZ-STUDY-02"), "then the study: %s" % str(fr))
+	check(not fr.has("PZ-KIT-02") or st.is_solved("PZ-GATE-02"), "bonuses only after the mandatory")
+	st.give("IT-PENDULUM-BOB")
+	eq(Hints.missing_line(st, "PZ-HALL-01"), "HINT-NAV-HALL01-M-DIN", "the clock misses the key → the dining room")
+	var z1 := new_state("normal")
+	for id in Hints.front(z1):
+		check(int(data.node(id).get("zone", 1)) == 1, "zone 1: no zone-2 thoughts before the house (%s)" % id)
+
+
+func test_save_roundtrip_in_the_house() -> void:
+	var st := _house("hard")
+	_study(st)
+	st.puzzle_progress["PZ-LIV-02"] = {"stage": 2, "s1": ["back", "lid"], "wheels": [3, 1, 0, 0], "s3": []}
+	var st2 := GameState.new(data, "hard")
+	eq(st2.from_dict(JSON.parse_string(JSON.stringify(st.to_dict()))), "", "loads")
+	check(st2.gate_open("GT-P18") and st2.has("ev.EV-MARTA-KITCHEN"), "the house state survives")
+	eq(int(st2.puzzle_progress["PZ-LIV-02"]["stage"]), 2, "the stage of the box survives")

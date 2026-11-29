@@ -1,0 +1,68 @@
+# Служебные строки движка зоны 2 (программист Б): заголовки головоломок во вкладке «Решённое», точки отладки,
+# места для списка «Не осмотрено», подписи кнопок экранов, которых нет в docs/levels/slice-02-texts.md.
+# Черновик программиста — сценарист/дизайнер могут перенести тексты в slice-02-texts.md (тогда строку отсюда удалить:
+# data_build.py не допускает двух определений одного ключа).
+strings:
+  speaker.JULIAN:          { ru: "Юлиан", en: "Julian" }
+  slice.02.title:          { ru: "Дом, первый этаж", en: "The house, ground floor" }
+  pz.title.PZ-KIT-01:      { ru: "Звонок без звонившего", en: "A bell with no caller" }
+  pz.title.PZ-KIT-02:      { ru: "Счета Марты", en: "Martha's accounts" }
+  pz.title.PZ-LIV-01:      { ru: "Изразцы камина", en: "The fireplace tiles" }
+  pz.title.PZ-LIV-02:      { ru: "Шкатулка с секретным дном", en: "The box with a secret base" }
+  pz.title.PZ-LIV-03:      { ru: "Две фотографии мастерской", en: "Two photographs of the workshop" }
+  pz.title.PZ-DIN-01:      { ru: "Буфет с кольцами", en: "The dresser with rings" }
+  pz.title.PZ-STUDY-01:    { ru: "Проба осадка", en: "A sample of the residue" }
+  pz.title.PZ-STUDY-02:    { ru: "Пробуждение «Полночи»", en: "Waking Midnight" }
+  pz.title.PZ-STUDY-03:    { ru: "Отпечаток на промокашке", en: "The print on the blotter" }
+  pz.title.PZ-HALL-01:     { ru: "Сердце часов", en: "The heart of the clock" }
+  pz.title.PZ-CASE-01:     { ru: "Ушёл ли Тарн сам?", en: "Did Tarn leave on his own?" }
+  pz.kit02.title:          { ru: "Книга Марты", en: "Martha's book" }
+  pz.kit02.done:           { ru: "Готово", en: "Done" }
+  pz.kit02.margin:         { ru: "Поля Клары", en: "Clara's margin" }
+  pz.kit02.sum:            { ru: "Итого: {n}", en: "Total: {n}" }
+  pz.kit02.purse:          { ru: "Кошелёк: {n}", en: "Purse: {n}" }
+  pz.kit02.pick:           { ru: "Коснитесь довода, потом строки, квитанции или кошелька", en: "Tap a statement, then a row, a receipt or the purse" }
+  pz.kit02.total_row:      { ru: "Итого — {n}", en: "Total — {n}" }
+  pz.liv02.stage1:         { ru: "Стенки", en: "The sides" }
+  pz.liv02.stage2:         { ru: "Колёсики", en: "The wheels" }
+  pz.liv02.stage3:         { ru: "Дно", en: "The base" }
+  pz.liv02.plate:          { ru: "1 точка → стрелка → N точек", en: "1 dot → arrow → N dots" }
+  pz.study01.title:        { ru: "Проба осадка", en: "A sample" }
+  pz.study01.stroke:       { ru: "Проведите ложкой по дну: {n} из {m}", en: "Draw the spoon across the bottom: {n} of {m}" }
+  pz.study01.tray:         { ru: "Сумка", en: "Bag" }
+  pz.study03.title:        { ru: "Бювар", en: "The blotter" }
+  pz.hall01.wind:          { ru: "Завод", en: "Wind" }
+  pz.hall01.push:          { ru: "Качнуть маятник", en: "Swing the pendulum" }
+  pz.hall01.minute:        { ru: "Минутная (с совой)", en: "Minute hand (owl)" }
+  pz.hall01.hour:          { ru: "Часовая", en: "Hour hand" }
+  pz.hall01.flip:          { ru: "Перевернуть анкер", en: "Turn the anchor" }
+  pz.hall01.scheme:        { ru: "Схема Тарна", en: "Tarn's scheme" }
+  pz.din01.window:         { ru: "Окошко", en: "Window" }
+  pz.case01.check:         { ru: "Проверить", en: "Check" }
+  pz.case01.empty_pool:    { ru: "Карточек пока мало", en: "Not enough cards yet" }
+  pz.board.open:           { ru: "Доска дела", en: "Case board" }
+  pz.board.locked:         { ru: "Доказательств пока не хватает", en: "Not enough evidence yet" }
+  debug.sp.z2_front_door:  { ru: "Зона 2: у парадной с ключом", en: "Zone 2: at the front door with the key" }
+  debug.sp.z2_study_open:  { ru: "Зона 2: кабинет открыт", en: "Zone 2: study open" }
+  debug.sp.z2_before_clock: { ru: "Зона 2: груз и ключ — к часам", en: "Zone 2: bob and key — to the clock" }
+  debug.sp.z2_before_board: { ru: "Зона 2: перед доской дела", en: "Zone 2: before the case board" }
+  debug.sp.z2_barrel_branch: { ru: "Зона 2: ветка «кадка» (без ленты)", en: "Zone 2: the barrel branch (no tape)" }
+  end.zone.LOC-HALL:       { ru: "холл", en: "the hall" }
+  end.zone.LOC-CORR:       { ru: "коридор", en: "the corridor" }
+  end.zone.LOC-LIV:        { ru: "гостиная", en: "the drawing room" }
+  end.zone.LOC-DIN:        { ru: "столовая", en: "the dining room" }
+  end.zone.LOC-KIT:        { ru: "кухня", en: "the kitchen" }
+  end.zone.LOC-STUDY:      { ru: "кабинет", en: "the study" }
+  end.zone.NOTEBOOK:       { ru: "доска дела", en: "the case board" }
+  end.zone.OTHER_EXIT:     { ru: "вторая дверь", en: "the other door" }
+  end2.stats.time:         { ru: "Время: {time}", en: "Time: {time}" }
+  opened.gt-p21:           { ru: "лестница наверх", en: "the stairs" }
+  opened.ev-p21-ready:     { ru: "разговор с Вероникой", en: "a talk with Veronica" }
+  code.melody.fmt:         { ru: "{n} ударов", en: "{n} strikes" }
+  sketch.part.wind:        { ru: "завод", en: "wind" }
+  sketch.part.ears:        { ru: "ушки", en: "ear tufts" }
+  sketch.part.eyes:        { ru: "глаза", en: "eyes" }
+  sketch.part.wings:       { ru: "крылья", en: "wings" }
+  sketch.part.tail:        { ru: "хвост", en: "tail" }
+  sketch.part.claws:       { ru: "когти", en: "claws" }
+  sketch.part.beak:        { ru: "клюв", en: "beak" }

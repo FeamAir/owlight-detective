@@ -2,7 +2,7 @@
 # Effect masks of each panorama (assets/pano_fx/<mask>.png: R water, G sky, B tree crowns), where the crowns are
 # (crown_sectors: [yaw centre, weight] in 10° sectors, pitch 0…60°) and the lamps seen from the viewpoint.
 # What is switched on where is authored in world/ambient_fx.yaml.
-generated_by: game/tools/render_fx_masks.sh from game/art_src/slice01_blockout.tscn
+generated_by: game/tools/render_fx_masks.sh from game/art_src/slice01_blockout.tscn and house_blockout.tscn
 viewpoints:
   VP-GATE-1:
     mask: pan_gate_n1_day_fx
@@ -140,3 +140,86 @@ viewpoints:
     - [275.0, 0.361]
     - [285.0, 0.14]
     lamps: []
+  VP-HALL-1:
+    mask: pan_hall_n1_day_fx
+    interior: true
+    water: 0.0
+    sky: 0.0
+    crown_sectors: []
+    lamps:
+    - {yaw: 180.0, pitch: 22.5, size_deg: 8.8}
+    - {yaw: 8.8, pitch: 24.8, size_deg: 3.1}
+    - {yaw: 5.1, pitch: 28.3, size_deg: 3.5}
+    - {yaw: 354.9, pitch: 28.3, size_deg: 3.5}
+    - {yaw: 351.2, pitch: 24.8, size_deg: 3.1}
+    - {yaw: 356.1, pitch: 22.4, size_deg: 2.8}
+    - {yaw: 3.9, pitch: 22.4, size_deg: 2.8}
+    - {yaw: 272.8, pitch: 3.0, size_deg: 0.8}
+    - {yaw: 272.9, pitch: 3.1, size_deg: 0.9}
+    - {yaw: 273.1, pitch: 3.3, size_deg: 0.9}
+  VP-CORR-1:
+    mask: pan_corr_n1_day_fx
+    interior: true
+    water: 0.0
+    sky: 0.0
+    crown_sectors: []
+    lamps:
+    - {yaw: 0.0, pitch: 21.1, size_deg: 4.6}
+  VP-LIV-1:
+    mask: pan_liv_n1_day_fx
+    interior: true
+    water: 0.0
+    sky: 0.0
+    crown_sectors: []
+    lamps:
+    - {yaw: 311.0, pitch: 6.6, size_deg: 0.8}
+    - {yaw: 312.5, pitch: 6.8, size_deg: 0.9}
+    - {yaw: 311.8, pitch: 7.1, size_deg: 0.9}
+    - {yaw: 309.4, pitch: 7.2, size_deg: 0.9}
+    - {yaw: 96.9, pitch: 0.3, size_deg: 5.2}
+  VP-LIV-2:
+    mask: pan_liv_n2_day_fx
+    interior: true
+    water: 0.0
+    sky: 0.0
+    crown_sectors: []
+    lamps:
+    - {yaw: 46.3, pitch: 0.8, size_deg: 12.7}
+  VP-DIN-1:
+    mask: pan_din_n1_day_fx
+    interior: true
+    water: 0.0
+    sky: 0.0
+    crown_sectors: []
+    lamps:
+    - {yaw: 358.6, pitch: 7.6, size_deg: 2.1}
+    - {yaw: 358.4, pitch: 8.5, size_deg: 2.4}
+    - {yaw: 358.2, pitch: 9.6, size_deg: 2.7}
+  VP-KIT-1:
+    mask: pan_kit_n1_day_fx
+    interior: true
+    water: 0.0
+    sky: 0.0
+    crown_sectors: []
+    lamps:
+    - {yaw: 330.7, pitch: 12.7, size_deg: 9.5}
+  VP-STUDY-1:
+    mask: pan_study_n1_day_fx
+    interior: true
+    water: 0.0
+    sky: 0.0
+    crown_sectors: []
+    lamps:
+    - {yaw: 245.7, pitch: 9.7, size_deg: 2.2}
+    - {yaw: 14.2, pitch: -8.7, size_deg: 5.5}
+    - {yaw: 46.3, pitch: -2.4, size_deg: 2.4}
+  VP-STUDY-2:
+    mask: pan_study_n2_day_fx
+    interior: true
+    water: 0.0001
+    sky: 0.0002
+    crown_sectors: []
+    lamps:
+    - {yaw: 240.4, pitch: 6.0, size_deg: 1.3}
+    - {yaw: 298.4, pitch: -5.3, size_deg: 3.3}
+    - {yaw: 343.4, pitch: -2.9, size_deg: 2.9}

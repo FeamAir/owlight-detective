@@ -110,8 +110,9 @@ func test_goal_texts_by_level() -> void:
 	var st := _started("hard")
 	st.solve("PZ-PIER-01")
 	st.set_flag("vp.VP-GATE-2")
-	eq(SolveFlow.goal_text_key(st, "S-03"), "goal.s03", "hard: goals without «where»")
-	eq(SolveFlow.goal_text_key(st, "S-02"), "goal.s02", "hard: S-02 base")
+	# zone 2 (slice-02-spec 2.3; notebook.yaml engine note v1.4): on hard a goal with text_hard names only «what»
+	eq(SolveFlow.goal_text_key(st, "S-03"), "goal.s03.hard", "hard: goals without «where» — text_hard")
+	eq(SolveFlow.goal_text_key(st, "S-02"), "goal.s02.hard", "hard: S-02 text_hard")
 	var e := _started("easy")
 	e.solve("PZ-PIER-01")
 	eq(SolveFlow.goal_text_key(e, "S-03"), "goal.s03.where", "easy: «where»")

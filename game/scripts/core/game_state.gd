@@ -66,6 +66,14 @@ func has(flag: String) -> bool:
 		return inventory.has(flag.substr(4))
 	if flag.begins_with("difficulty."):
 		return difficulty == flag.substr(11)
+	# zone 2: a card / a document in the notebook; a puzzle that can be opened now and is not solved yet
+	if flag.begins_with("has_clue."):
+		return clues.has(flag.substr(9))
+	if flag.begins_with("has_doc."):
+		return documents.has(flag.substr(8))
+	if flag.begins_with("ready."):
+		var pz := flag.substr(6)
+		return not is_solved(pz) and requirements_met(data.node(pz))
 	return flags.has(flag)
 
 
@@ -195,14 +203,44 @@ func note_line(line_id: String) -> void:
 
 func requirements_met(node: Dictionary) -> bool:
 	var req: Dictionary = node.get("requires", {})
-	for dep in req.get("all_of", []):
-		if str(dep).begins_with("GT-"):
-			if not gate_open(dep):
-				return false
-		elif not is_solved(dep):
-			return false
+	if not _deps_met(req.get("all_of", [])):
+		return false
 	for it in req.get("items", []):
 		if not inventory.has(it):
+			return false
+	# zone 2 (slice-02-spec 8.3): clues in the notebook, flags, any_of — one of the sets is enough
+	for c in req.get("clues", []):
+		if not clues.has(c):
+			return false
+	for f in req.get("flags", []):
+		if not has(str(f)):
+			return false
+	var alts: Array = req.get("any_of", [])
+	if not alts.is_empty():
+		var ok := false
+		for alt in alts:
+			if _deps_met(Array(alt) if typeof(alt) == TYPE_ARRAY else [alt]):
+				ok = true
+				break
+		if not ok:
+			return false
+	return true
+
+
+## PZ-… solved, GT-… open, CL-… in the notebook, IT-… in the bag.
+func _deps_met(deps: Array) -> bool:
+	for dep in deps:
+		var d := str(dep)
+		if d.begins_with("GT-"):
+			if not gate_open(d):
+				return false
+		elif d.begins_with("CL-"):
+			if not clues.has(d):
+				return false
+		elif d.begins_with("IT-"):
+			if not inventory.has(d):
+				return false
+		elif not is_solved(d):
 			return false
 	return true
 

@@ -18,11 +18,15 @@ static func wait_seconds(st: GameState, precise: bool) -> float:
 ## Front of the slice graph (каркас 3.5 п.1–3), in priority order:
 ## the puzzle the player touched last and left → mandatory puzzles in data order → others → slice end.
 static func front(st: GameState) -> Array:
+	if Zone2.in_house(st):
+		return _front_house(st)
 	var mandatory: Array = []
 	var optional: Array = []
 	var tail: Array = []
 	for id in st.data.node_order:
 		var n := st.data.node(id)
+		if int(n.get("zone", 1)) == 2:
+			continue                      # zone 2 starts behind the front door
 		if n.get("kind") == "puzzle":
 			if st.is_solved(id) or not st.requirements_met(n):
 				continue
@@ -38,6 +42,87 @@ static func front(st: GameState) -> Array:
 		out.erase(st.last_puzzle)
 		out.push_front(st.last_puzzle)
 	return out
+
+
+## Zone 2 queue (slice-02-spec 7.3): the left puzzle → П18 → mandatory puzzles that can be played → sources of what
+## is missing (the -M stages) → the talk П21 → unfinished zone 1 → the doors of the end → bonuses only when the
+## mandatory ones are over. An M* puzzle whose branch was closed another way (LIV-01 after the tile sketch) is left out.
+static func _front_house(st: GameState) -> Array:
+	var head: Array = []
+	var mand: Array = []
+	var missing: Array = []
+	var talk: Array = []
+	var z1: Array = []
+	var doors: Array = []
+	var bonus: Array = []
+	for id in st.data.node_order:
+		var n := st.data.node(id)
+		var kind := str(n.get("kind", ""))
+		if n.has("done_when") and st.has(str(n["done_when"])):
+			continue
+		if kind == "puzzle":
+			if st.is_solved(id) or _closed(st, n):
+				continue
+			if int(n.get("zone", 1)) != 2:
+				if st.requirements_met(n):
+					z1.append(id)
+			elif st.requirements_met(n):
+				(mand if n.get("mandatory", false) else bonus).append(id)
+			elif n.get("mandatory", false) and n.get("nav", {}).get("missing") != null:
+				missing.append(id)
+		elif int(n.get("zone", 1)) == 2 and (kind == "goal" or kind == "goal_talk"):
+			if not _req_any_ok(st, n):
+				continue
+			if str(n.get("priority", "")) == "first":
+				head.append(id)
+			elif kind == "goal_talk":
+				talk.append(id)
+			else:
+				doors.append(id)
+	var out: Array = head + mand + missing + talk + z1 + doors
+	if mand.is_empty() and missing.is_empty():
+		out += bonus
+	if st.last_puzzle != "" and not st.is_solved(st.last_puzzle) and st.requirements_met(st.data.node(st.last_puzzle)):
+		out.erase(st.last_puzzle)
+		out.push_front(st.last_puzzle)
+	return out
+
+
+static func _closed(st: GameState, n: Dictionary) -> bool:
+	var c: Dictionary = n.get("closed_by", {})
+	if c.is_empty():
+		return false
+	for cl in c.get("clues", []):
+		if not st.clues.has(cl):
+			return false
+	return true
+
+
+## requires, or any of requires_any (END2: the library key or EV-P21).
+static func _req_any_ok(st: GameState, n: Dictionary) -> bool:
+	if n.has("requires_any"):
+		for r in n["requires_any"]:
+			if st.requirements_met({"requires": r}):
+				return true
+		return false
+	return st.requirements_met(n)
+
+
+## The «-M» line of a mandatory puzzle that cannot be opened yet: by the missing item (HALL-01), the rain branch
+## (CASE-01: neither the tape nor the barrel), else nav.missing.
+static func missing_line(st: GameState, id: String) -> String:
+	var nav: Dictionary = st.data.node(id).get("nav", {})
+	var by_item: Dictionary = nav.get("missing_by_item", {})
+	for it in by_item:
+		if not st.inventory.has(it):
+			return str(by_item[it])
+	if nav.has("missing_rain") and not st.is_solved("PZ-GATE-02") and not st.clues.has("CL-BARREL"):
+		var others := true
+		for dep in st.data.node(id).get("requires", {}).get("all_of", []):
+			others = others and st.is_solved(str(dep))
+		if others:
+			return str(nav["missing_rain"])
+	return str(nav.get("missing", ""))
 
 
 ## Chooses the thought now. current_puzzle — the puzzle screen the player is on ("" if none).
@@ -65,6 +150,11 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 				stage = "precise"
 		else:
 			stage = "precise"
+	var tn := st.data.node(target)
+	if Zone2.in_house(st) and tn.get("kind") == "puzzle" and not st.requirements_met(tn) and tn.get("nav", {}).has("missing"):
+		var ml := missing_line(st, target)
+		if ml != "":
+			return {"target": target, "stage": "missing", "line": ml}
 	var nav2: Dictionary = st.data.node(target).get("nav", {})
 	var lines: Array = nav2.get(stage, [])
 	if lines.is_empty():

@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# Renders close-up backgrounds from the 3D blockout (game/art_src/render_closeups.gd) into game/assets/cu/*.jpg,
+# Renders close-up backgrounds from the 3D blockouts (game/art_src/render_closeups.gd) into game/assets/cu/*.jpg,
 # so that no close-up is an empty placeholder (owner playtest 29.11, п. 8). The puzzle details stay an engine layer.
+# Scenes: zone 1 (slice01_blockout.tscn) and zone 2 (house_blockout.tscn: every close-up with its ID pass →
+# game/data/world/cu_zones.yaml, the touch zones of the parts).
 #
-#   game/tools/render_closeups.sh              render all close-ups (~20 s)
-#   game/tools/render_closeups.sh --if-stale   only if the blockout or the camera table is newer (used by build_apk.sh)
+#   game/tools/render_closeups.sh                  render all close-ups
+#   game/tools/render_closeups.sh --if-stale       only the scenes whose sources are newer (used by build_apk.sh)
+#   game/tools/render_closeups.sh --scene=house    one scene (slice01 | house)
 #
 # Needs: Godot 4.7.2 (GODOT) and an OpenGL context (xvfb-run + Mesa is enough). Results are committed.
 set -euo pipefail
@@ -11,46 +14,74 @@ set -euo pipefail
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 CU_DIR="$GAME_DIR/assets/cu"
+HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_)
 if_stale=0
+only=""
 for a in "$@"; do
   case "$a" in
     --if-stale) if_stale=1 ;;
+    --scene=*) only="${a#--scene=}" ;;
     *) echo "unknown option $a"; exit 2 ;;
   esac
 done
 
-if [ "$if_stale" -eq 1 ]; then
-  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/blockout.gd "$GAME_DIR"/art_src/render_closeups.gd "$GAME_DIR"/art_src/*.tscn | sort -n | tail -1)
-  oldest_out=$(stat -c %Y "$CU_DIR"/*.jpg 2>/dev/null | sort -n | head -1 || true)
-  if [ -n "$oldest_out" ] && [ "$oldest_out" -ge "$newest_src" ]; then
-    echo "close-ups are up to date"
-    exit 0
-  fi
-  echo "blockout changed → re-rendering close-ups"
-fi
+src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/render_closeups.gd")
+src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_closeups.gd")
+out_slice01() { ls "$CU_DIR"/cu_{gate,alley,pier}_*.jpg 2>/dev/null; }
+out_house() { ls "$CU_DIR"/cu_{hall,corr,liv,din,kit,study}_*.jpg "$GAME_DIR/data/world/cu_zones.yaml" 2>/dev/null; }
 
-OUT="$(mktemp -d)"
-trap 'rm -rf "$OUT"' EXIT
-run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_closeups.gd -- "--out=$OUT")
-if [ -z "${DISPLAY:-}" ]; then
-  command -v xvfb-run >/dev/null || { echo "no DISPLAY and no xvfb-run: cannot render (install xvfb + Mesa)"; exit 1; }
-  run=(xvfb-run -a "${run[@]}")
-fi
-"${run[@]}" >"$OUT/godot.log" 2>&1 || { tail -30 "$OUT/godot.log"; echo "RENDER FAILED"; exit 1; }
-grep -E "^rendered|SCRIPT ERROR|render_closeups" "$OUT/godot.log" || true
-if grep -q "SCRIPT ERROR" "$OUT/godot.log"; then tail -30 "$OUT/godot.log"; exit 1; fi
-mkdir -p "$CU_DIR" "$GAME_DIR/art_src/ids"
-touch "$GAME_DIR/art_src/ids/.gdignore"      # ID passes are inputs of tools/cu_zones.py, not game resources
-for f in "$OUT"/*_id.png "$OUT"/*_id.json; do
-  [ -e "$f" ] && cp "$f" "$GAME_DIR/art_src/ids/"
-done
-for f in "$OUT"/*.jpg; do
-  name="$(basename "$f")"
-  cp "$f" "$CU_DIR/$name"
-  # lossy import like the panoramas (no VRAM compression, no mipmaps)
-  [ -f "$CU_DIR/$name.import" ] || printf '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=1\ncompress/lossy_quality=0.82\nmipmaps/generate=false\n' >"$CU_DIR/$name.import"
+stale() {
+  local srcs="src_$1[@]" newest oldest outs
+  newest=$(stat -c %Y "${!srcs}" | sort -n | tail -1)
+  outs=$("out_$1" || true)
+  [ -z "$outs" ] && return 0
+  oldest=$(echo "$outs" | xargs stat -c %Y | sort -n | head -1)
+  [ "$oldest" -lt "$newest" ]
+}
+
+render() {   # scene
+  local scene="$1" OUT
+  OUT="$(mktemp -d)"
+  run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_closeups.gd -- "--out=$OUT" "--scene=res://art_src/${scene}_blockout.tscn")
+  if [ -z "${DISPLAY:-}" ]; then
+    command -v xvfb-run >/dev/null || { echo "no DISPLAY and no xvfb-run: cannot render (install xvfb + Mesa)"; rm -rf "$OUT"; exit 1; }
+    run=(xvfb-run -a "${run[@]}")
+  fi
+  echo "== close-ups of $scene"
+  timeout 1800 "${run[@]}" >"$OUT/godot.log" 2>&1 || { tail -30 "$OUT/godot.log"; echo "RENDER FAILED"; rm -rf "$OUT"; exit 1; }
+  grep -E "^rendered|SCRIPT ERROR|render_closeups" "$OUT/godot.log" || true
+  if grep -q "SCRIPT ERROR" "$OUT/godot.log"; then tail -30 "$OUT/godot.log"; rm -rf "$OUT"; exit 1; fi
+  mkdir -p "$CU_DIR" "$GAME_DIR/art_src/ids"
+  touch "$GAME_DIR/art_src/ids/.gdignore"      # ID passes are inputs of tools/cu_zones.py, not game resources
+  for f in "$OUT"/*_id.png "$OUT"/*_id.json; do
+    [ -e "$f" ] && cp "$f" "$GAME_DIR/art_src/ids/"
+  done
+  for f in "$OUT"/*.jpg; do
+    [ -e "$f" ] || continue
+    name="$(basename "$f")"
+    cp "$f" "$CU_DIR/$name"
+    # lossy import like the panoramas (no VRAM compression, no mipmaps)
+    [ -f "$CU_DIR/$name.import" ] || printf '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=1\ncompress/lossy_quality=0.82\nmipmaps/generate=false\n' >"$CU_DIR/$name.import"
+  done
+  rm -rf "$OUT"
+  if [ "$scene" = "slice01" ]; then
+    # touch zones of the PIER-01 scene and the thumbnails of its points from the ID pass (layouts.yaml is rewritten)
+    python3 "$GAME_DIR/tools/cu_zones.py" --asset cu_pier_scene_v14 --puzzle PZ-PIER-01
+  else
+    python3 "$GAME_DIR/tools/cu_zones.py" --zones-yaml "${HOUSE_PREFIXES[@]}"
+  fi
+}
+
+any=0
+for scene in slice01 house; do
+  [ -n "$only" ] && [ "$only" != "$scene" ] && continue
+  if [ "$if_stale" -eq 1 ] && ! stale "$scene"; then
+    echo "close-ups of $scene are up to date"
+    continue
+  fi
+  render "$scene"
+  any=1
 done
 echo "close-ups written to game/assets/cu/"
-# touch zones of the PIER-01 scene and the thumbnails of its points from the ID pass (layouts.yaml is rewritten)
-python3 "$GAME_DIR/tools/cu_zones.py" --asset cu_pier_scene_v14 --puzzle PZ-PIER-01
-python3 "$GAME_DIR/tools/contrast_check.py" || echo "WARNING: contrast_check found weak objects (see above)"
+[ "$any" -eq 1 ] && { python3 "$GAME_DIR/tools/contrast_check.py" || echo "WARNING: contrast_check found weak objects (see above)"; }
+exit 0

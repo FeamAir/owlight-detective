@@ -3,6 +3,84 @@
 # in the viewpoint's frame, angular size width_deg × height_deg (the overlay quad), anchor — NPC-* of npcs.yaml
 # (PROP-CAR-* — Martha's car, patches martha_car_gate / martha_car_porch). Shadow included in the sprite.
 sprites:
+- id: veronica_stairs
+  figure: fig_veronica
+  anchor: NPC-HALL-VER
+  vp: VP-HALL-1
+  image: veronica_stairs@VP-HALL-1
+  yaw: 46.63
+  pitch: -11.54
+  width_deg: 11.35
+  height_deg: 27.38
+  dist: 3.6
+  px:
+  - 233
+  - 576
+- id: veronica_phone
+  figure: fig_veronica
+  anchor: NPC-HALL-PHONE
+  vp: VP-HALL-1
+  image: veronica_phone@VP-HALL-1
+  yaw: 25.78
+  pitch: -6.08
+  width_deg: 6.36
+  height_deg: 14.39
+  dist: 6.8
+  px:
+  - 151
+  - 346
+- id: martha_hall
+  figure: fig_martha
+  anchor: NPC-HALL-MARTHA
+  vp: VP-HALL-1
+  image: martha_hall@VP-HALL-1
+  yaw: 37.0
+  pitch: -16.1
+  width_deg: 14.86
+  height_deg: 36.46
+  dist: 2.6
+  px:
+  - 215
+  - 549
+- id: felix_corr
+  figure: fig_felix
+  anchor: NPC-CORR-FELIX
+  vp: VP-CORR-1
+  image: felix_corr@VP-CORR-1
+  yaw: 187.9
+  pitch: -12.71
+  width_deg: 12.66
+  height_deg: 32.94
+  dist: 3.1
+  px:
+  - 231
+  - 620
+- id: martha_corr
+  figure: fig_martha
+  anchor: NPC-CORR-MARTA
+  vp: VP-CORR-1
+  image: martha_corr@VP-CORR-1
+  yaw: 22.67
+  pitch: -23.56
+  width_deg: 21.26
+  height_deg: 54.25
+  dist: 1.6
+  px:
+  - 220
+  - 591
+- id: martha_kit
+  figure: fig_martha
+  anchor: NPC-KIT-MARTHA
+  vp: VP-KIT-1
+  image: martha_kit@VP-KIT-1
+  yaw: 296.76
+  pitch: -6.27
+  width_deg: 6.24
+  height_deg: 14.6
+  dist: 6.7
+  px:
+  - 148
+  - 351
 - id: martha_gate
   figure: fig_martha
   anchor: NPC-GATE

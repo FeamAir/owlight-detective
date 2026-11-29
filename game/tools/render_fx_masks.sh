@@ -21,7 +21,7 @@ for a in "$@"; do
 done
 
 if [ "$if_stale" -eq 1 ]; then
-  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/blockout.gd "$GAME_DIR"/art_src/slice01_blockout.tscn "$GAME_DIR"/art_src/render_fx_masks.gd | sort -n | tail -1)
+  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/blockout.gd "$GAME_DIR"/art_src/blockout_house.gd "$GAME_DIR"/art_src/*.tscn "$GAME_DIR"/art_src/render_fx_masks.gd | sort -n | tail -1)
   oldest_out=$(stat -c %Y "$GAME_DIR"/assets/pano_fx/*.png "$GAME_DIR"/data/world/pano_fx.yaml 2>/dev/null | sort -n | head -1 || echo 0)
   if [ -n "$oldest_out" ] && [ "$oldest_out" -ge "$newest_src" ]; then
     echo "effect masks are up to date"
@@ -32,13 +32,17 @@ fi
 
 OUT="$(mktemp -d)"
 trap 'rm -rf "$OUT"' EXIT
-run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_fx_masks.gd -- "--out=$OUT" "--face=512")
-if [ -z "${DISPLAY:-}" ]; then
-  command -v xvfb-run >/dev/null || { echo "no DISPLAY and no xvfb-run: cannot render (install xvfb + Mesa)"; exit 1; }
-  run=(xvfb-run -a "${run[@]}")
-fi
-echo "== render effect masks"
-"${run[@]}" >"$OUT/godot.log" 2>&1 || { tail -30 "$OUT/godot.log"; echo "RENDER FAILED"; exit 1; }
-grep -E "^fx masks|^rendered|SCRIPT ERROR" "$OUT/godot.log" || true
-if grep -q "SCRIPT ERROR" "$OUT/godot.log"; then tail -30 "$OUT/godot.log"; exit 1; fi
-python3 "$GAME_DIR/tools/fx_mask_bake.py" --in "$OUT"
+for scene in slice01 house; do        # both scenes every time (~20 s each): pano_fx.yaml is rewritten as a whole
+  mkdir -p "$OUT/$scene"
+  run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_fx_masks.gd -- "--out=$OUT/$scene" "--face=512"
+       "--scene=res://art_src/${scene}_blockout.tscn")
+  if [ -z "${DISPLAY:-}" ]; then
+    command -v xvfb-run >/dev/null || { echo "no DISPLAY and no xvfb-run: cannot render (install xvfb + Mesa)"; exit 1; }
+    run=(xvfb-run -a "${run[@]}")
+  fi
+  echo "== render effect masks of $scene"
+  timeout 1800 "${run[@]}" >"$OUT/$scene.log" 2>&1 || { tail -30 "$OUT/$scene.log"; echo "RENDER FAILED"; exit 1; }
+  grep -E "^fx masks|^rendered|SCRIPT ERROR" "$OUT/$scene.log" || true
+  if grep -q "SCRIPT ERROR" "$OUT/$scene.log"; then tail -30 "$OUT/$scene.log"; exit 1; fi
+done
+python3 "$GAME_DIR/tools/fx_mask_bake.py" --in "$OUT/slice01" "$OUT/house"

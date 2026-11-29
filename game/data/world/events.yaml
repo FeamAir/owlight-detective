@@ -35,3 +35,7 @@ events:
   - { id: EV-MARTA-PORCH, kind: npc }    # Марта впервые у крыльца (npcs.yaml MARTHA.placements.porch)
   - id: EV-SLICE-END
     kind: slice_end
+  # зона 2 (программист А): вход в дом. Заглушка — дверь с ключом сразу ведёт в холл (затемнение, без карточки
+  # «Войти / Остаться», круглый стол 30.11 п. 2); Марта говорит PORCH-040/041 (npcs.yaml end_beat). Полная сцена
+  # входа с DLG-HALL-001…008 — программист Б (slices/slice_02.yaml). На событие ссылается slice.handoff (slice_01.yaml).
+  - { id: EV-ZONE2-ENTER, kind: zone_enter }

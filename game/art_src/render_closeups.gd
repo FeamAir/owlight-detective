@@ -11,9 +11,14 @@ extends SceneTree
 ## Output: <out>/<asset>.jpg (1600×720 or the marker size), <out>/<asset>_id.png + <out>/<asset>_id.json.
 ## tools/render_closeups.sh copies them to game/assets/cu/ and runs cu_zones.py.
 ##
-##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_closeups.gd -- --out=/abs/dir [--only=asset]
+## Zone 2 (--scene=res://art_src/house_blockout.tscn): every close-up is a marker with its ID pass; a marker's meta
+## rooms / vp choose the visible rooms and the per-viewpoint door states (render_panos.gd show_for_view); the scene
+## keeps its own interior light (root meta interior_lighting). The SHOTS table below is zone 1 only.
+##
+##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_closeups.gd -- --out=/abs/dir [--only=asset] [--scene=res://…]
 
 const SCENE := "res://art_src/slice01_blockout.tscn"
+const Panos := preload("res://art_src/render_panos.gd")
 const SIZE := Vector2i(1600, 720)
 
 # asset → camera: anchor (hotspot marker in the blockout), vp (where the player looks from), fill (share of the
@@ -31,6 +36,7 @@ const SHOTS := {
 
 var out_dir := ""
 var only := ""
+var scene_path := SCENE
 
 
 func _initialize() -> void:
@@ -39,6 +45,8 @@ func _initialize() -> void:
 			out_dir = a.substr(6)
 		elif a.begins_with("--only="):
 			only = a.substr(7)
+		elif a.begins_with("--scene="):
+			scene_path = a.substr(8)
 	if out_dir == "":
 		printerr("render_closeups: --out=/abs/dir is required")
 		quit(2)
@@ -54,7 +62,7 @@ func _run() -> void:
 	sv.msaa_3d = Viewport.MSAA_4X
 	sv.positional_shadow_atlas_size = 2048
 	root.add_child(sv)
-	var scene: Node3D = load(SCENE).instantiate()
+	var scene: Node3D = load(scene_path).instantiate()
 	sv.add_child(scene)
 	var cam := Camera3D.new()
 	cam.near = 0.03
@@ -77,8 +85,10 @@ func _run() -> void:
 	for m in scene.get_node("Closeups").get_children():
 		if only != "" and str(m.name) != only:
 			continue
+		Panos.show_for_view(scene, str(m.get_meta("vp", "")), m.get_meta("rooms", []))
 		await _marker_shot(sv, scene, cam, env, m)
-	for asset in SHOTS:
+	Panos.show_for_view(scene, "", [])
+	for asset in (SHOTS if scene_path == SCENE else {}):
 		if only != "" and asset != only:
 			continue
 		var s: Dictionary = SHOTS[asset]
@@ -147,7 +157,8 @@ func _marker_shot(sv: SubViewport, scene: Node3D, cam: Camera3D, env: Environmen
 	cam.fov = float(m.get_meta("fov", 40.0))
 	var look: Vector3 = m.get_meta("look_at")
 	cam.global_transform = Transform3D(Basis.looking_at(look - m.global_position, Vector3.UP), m.global_position)
-	env.fog_enabled = true
+	if not bool(scene.get_meta("interior_lighting", false)):
+		env.fog_enabled = true
 	var key: Dictionary = m.get_meta("key_light", {})
 	var light: SpotLight3D = null
 	var amb0 := env.ambient_light_energy
@@ -181,9 +192,16 @@ func _marker_shot(sv: SubViewport, scene: Node3D, cam: Camera3D, env: Environmen
 	var saved := {}
 	var ids := {}
 	var black := _flat(Color.BLACK)
+	var interior := bool(scene.get_meta("interior_lighting", false))
+	var hidden: Array = []
 	for g: GeometryInstance3D in geo:
 		saved[g] = g.material_override
 		var oid := str(g.get_meta("obj_id", ""))
+		# zone 2: glass (buffet front, clock trunk, windows) does not cover the parts behind it in the ID pass
+		if interior and g.visible and g.material_override is BaseMaterial3D and (g.material_override as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+			g.visible = false
+			hidden.append(g)
+			continue
 		if oid == "":
 			g.material_override = black
 			continue
@@ -213,6 +231,8 @@ func _marker_shot(sv: SubViewport, scene: Node3D, cam: Camera3D, env: Environmen
 	print("rendered id pass ", asset, " ", ids.keys())
 	for g in saved:
 		g.material_override = saved[g]
+	for g: GeometryInstance3D in hidden:
+		g.visible = true
 	env.fog_enabled = keep["fog"]
 	env.tonemap_mode = keep["tone"]
 	env.background_mode = keep["bg"]

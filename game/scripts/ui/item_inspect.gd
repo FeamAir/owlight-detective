@@ -32,7 +32,9 @@ func _ready() -> void:
 	v.anchor_left = 0.46; v.anchor_right = 0.94; v.anchor_top = 0.12; v.anchor_bottom = 0.85
 	add_child(v)
 	v.add_child(UiKit.label(Game.t(it.get("name_key", item_id)), UiKit.FONT_UI + 8, UiKit.LAMP))
-	v.add_child(UiKit.label(Game.t(it.get("desc_key", ""))))
+	# zone 2: the sample's description follows the branch (cup / teapot); F1 names the count of feathers
+	var desc_key := Zone2.sediment_desc(Game.state) if it.has("desc_by") else str(it.get("desc_key", ""))
+	v.add_child(UiKit.label(Game.t(desc_key, it.get("desc_params", {}))))
 	if item_id == "IT-TICKET":
 		# v1.4: the ticket drawn by code, the fields of the level (TicketView) instead of a text and a picture
 		pic.visible = false

@@ -8,3 +8,20 @@ items:
   - { id: IT-GLASSES, name_key: item.glasses, desc_key: item.glasses.desc, removable: false, inspect: { asset: item_glasses, sides: 1 } }
   - { id: IT-STUDY-KEY, name_key: item.study_key, desc_key: item.study_key.desc, inspect: { asset: item_study_key, sides: 2 },
       consumed_by: [GT-P18] }
+  # ---------------------------------------------------------------- зона 2 (slice-02-spec 7.1, 8.5)
+  # engine: becomes — во что превращается предмет после головоломки (баночка → проба); desc_by — описание по ветке
+  #   (values PZ-STUDY-01.item_desc: cup / teapot, ветку хранит puzzle_progress); taken.<IT> ставится при взятии.
+  - { id: IT-JAR, name_key: item.jar, desc_key: item.jar.desc, inspect: { asset: item_jar, sides: 1 },
+      consumed_by: [PZ-STUDY-01], becomes: IT-SEDIMENT-JAR }
+  - { id: IT-SEDIMENT-JAR, name_key: item.sediment_jar, desc_key: item.sediment_jar.desc, inspect: { asset: item_sediment_jar, sides: 1 },
+      desc_by: values.PZ-STUDY-01.item_desc }
+  - { id: IT-HAND-MIRROR, name_key: item.hand_mirror, desc_key: item.hand_mirror.desc, inspect: { asset: item_hand_mirror, sides: 2 },
+      consumed_by: [PZ-STUDY-03] }
+  - { id: IT-POKER, name_key: item.poker, desc_key: item.poker.desc, inspect: { asset: item_poker, sides: 1 } }
+  - { id: IT-PENDULUM-BOB, name_key: item.pendulum_bob, desc_key: item.pendulum_bob.desc, inspect: { asset: item_pendulum_bob, sides: 2 },
+      consumed_by: [PZ-HALL-01] }       # остаётся в часах
+  - { id: IT-CLOCK-KEY, name_key: item.clock_key, desc_key: item.clock_key.desc, inspect: { asset: item_clock_key, sides: 2 } }   # нужен в WORK-02
+  - { id: IT-LIB-KEY, name_key: item.lib_key, desc_key: item.lib_key.desc, inspect: { asset: item_lib_key, sides: 2 } }
+  - { id: IT-CLOCK-CARD, name_key: item.clock_card, desc_key: item.clock_card.desc, inspect: { asset: item_clock_card, sides: 2 } }
+  - { id: IT-OWLPATH, name_key: item.owlpath, desc_key: item.owlpath.desc, desc_params: { n: 1 },   # F1 (spec 5.10): перо первое
+      inspect: { asset: item_owlpath, sides: 1 }, removable: false }

@@ -109,6 +109,9 @@ static func opened_text(pz: String, st: GameState, lang: String) -> String:
 ## Current text key of a goal: the first text_when whose condition holds on this level, else `text`.
 static func goal_text_key(st: GameState, gid: String) -> String:
 	var g := st.data.goal(gid)
+	# v1.4 / zone 2 (slice-02-spec 2.3): on hard a goal with text_hard names only «what», never «where»
+	if st.difficulty == "hard" and g.get("text_hard") != null:
+		return str(g["text_hard"])
 	for tw in g.get("text_when", []):
 		if tw.has("levels") and not (st.difficulty in tw["levels"]):
 			continue
@@ -120,6 +123,8 @@ static func goal_text_key(st: GameState, gid: String) -> String:
 ## The goal that ends the slice (main, closes on an ev.* flag — G-03 «Open the study»): shown last.
 static func is_final(st: GameState, gid: String) -> bool:
 	var g := st.data.goal(gid)
+	if g.has("final"):                    # zone 2: G-07 «Открыть библиотеку» is the main goal, not a last door
+		return bool(g["final"])
 	return bool(g.get("main", false)) and str(g.get("closes_on", "")).begins_with("ev.")
 
 
@@ -199,7 +204,10 @@ static func toast_lines(st: GameState, rows: Array, lang: String) -> Array:
 	for r in rows:
 		var gid := str(r["goal"])
 		# a finished goal is named by its base text (5.7.3: «Выполнено: Кто-то принёс пальто к озеру»)
-		var key := str(st.data.goal(gid).get("text", gid)) if r["key"] == "UI-GOAL-DONE" else goal_text_key(st, gid)
+		var g := st.data.goal(gid)
+		var key := str(g.get("text", gid)) if r["key"] == "UI-GOAL-DONE" else goal_text_key(st, gid)
+		if r["key"] == "UI-GOAL-DONE" and st.difficulty == "hard" and g.get("text_hard") != null:
+			key = str(g["text_hard"])       # «Выполнено» on hard — the hard text too (notebook.yaml engine note)
 		var goal_text := st.data.ui(key, lang)
 		out.append(st.data.ui(str(r["key"]), lang, {"goal": goal_text}))
 	return out

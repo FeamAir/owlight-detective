@@ -32,6 +32,7 @@ run() {   # name, script
 }
 run unit res://tests/run_tests.gd
 run smoke res://tests/smoke_ui.gd
+run smoke2 res://tests/smoke_zone2.gd     # zone 2: the real screens of the house (slice-02-spec 10.1)
 
 if [ "$fail" -ne 0 ]; then
   echo "TESTS FAILED"

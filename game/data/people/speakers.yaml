@@ -6,3 +6,4 @@ speakers:
   - { id: VERONICA, name_key: speaker.VERONICA, side: left,  portrait: veronica, emotions: [neutral, guarded, surprised, upset], default_emotion: neutral }
   - { id: FELIX,    name_key: speaker.FELIX,    side: left,  portrait: felix,    emotions: [smile, guarded, surprised, upset], default_emotion: smile }
   - { id: TARN,     name_key: speaker.TARN,     side: none,  portrait: null,     emotions: [], default_emotion: null }
+  - { id: JULIAN,   name_key: speaker.JULIAN,   side: none,  portrait: null,     emotions: [smile], default_emotion: smile }   # зона 2: голос за дверью бильярдной (spec 6.2)

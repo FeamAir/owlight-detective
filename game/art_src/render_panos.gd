@@ -207,19 +207,18 @@ static func _toggle(n: Node, vp_id: String) -> void:
 		_toggle(c, vp_id)
 
 
-## Linear view depth into R (high byte) and G (low byte), 0…DEPTH_FAR metres. The value is pre-mapped through the
-## inverse sRGB curve so that the linear → sRGB conversion of the output gives the bytes back.
+## Linear view depth into R (high byte) and G (low byte), 0…DEPTH_FAR metres (unshaded, linear tone mapping: the
+## read-back bytes are the shader's values — checked on Mesa/Compatibility).
 static func _depth_material() -> ShaderMaterial:
 	var sh := Shader.new()
 	sh.code = """shader_type spatial;
 render_mode unshaded, fog_disabled, cull_disabled, depth_draw_always;
 uniform float far_m = 40.0;
-float to_lin(float c) { return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
 void fragment() {
 	float v = clamp(-VERTEX.z / far_m, 0.0, 1.0) * 255.0;
 	float hi = floor(v) / 255.0;
 	float lo = fract(v);
-	ALBEDO = vec3(to_lin(hi), to_lin(lo), 0.0);
+	ALBEDO = vec3(hi, lo, 0.0);
 }
 """
 	var m := ShaderMaterial.new()

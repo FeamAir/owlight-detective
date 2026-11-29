@@ -27,12 +27,17 @@ static func feedback(rule: String, level: String, node: Dictionary, n: int = 0, 
 		"count":
 			out["ui"] = "UI-FB-COUNT"
 			out["ui_params"] = {"n": n, "m": m}
+			out["line"] = line             # zone 2: «Верно N из M» + the level's line when the rule has one (KIT-02 N1, CASE-01 N1)
 		"line_only":
 			out["line"] = line
 		"wrong":
 			out["ui"] = "UI-FB-WRONG"
 		"none":
 			pass
+	# zone 2: a rule may add «Неверно» on some levels (LIV-02 stage 2 on normal: UI-FB-WRONG + FB-LIV02-N1)
+	for r in node.get("feedback_rules", []):
+		if r.get("when") == rule and level in Array(r.get("wrong_too", [])) and out["ui"] == "":
+			out["ui"] = "UI-FB-WRONG"
 	return out
 
 
@@ -57,12 +62,33 @@ static func logic_params(pz: String, level: String, lang: String, data: GameData
 			return {"rain_end_words": str(v.get("rain_end_words", {}).get(lang, ""))}
 		"PZ-GATE-03":
 			return ClockLockLogic.logic_params(v, lang)
+		"PZ-CASE-01":                     # LOGIC-CASE-01 «Дождь кончился около {rain_end_words}…» — the tape's words
+			return {"rain_end_words": str(data.values("PZ-GATE-02", level).get("rain_end_words", {}).get(lang, ""))}
+		"PZ-LIV-02":                      # LOGIC-LIV-02-S1 «От одной точки к {max_dots}…» (values max_dots_words)
+			return {"max_dots": str(v.get("max_dots_words", {}).get(level, {}).get(lang, ""))}
 	return {}
 
 
+## Logic line of a puzzle on a level (zone 2): logic_line_by_level wins; CASE-01 — by the card in slot S1
+## (ctx.s1_card), else by what the player owns (ctx.owned: CL-RAIN → the tape line, else the barrel line).
+static func logic_line_id(pz: String, level: String, data: GameData, ctx: Dictionary = {}) -> String:
+	var node := data.node(pz)
+	var by_level: Dictionary = node.get("logic_line_by_level", {})
+	if by_level.has(level):
+		return str(by_level[level])
+	if node.has("logic_line_by"):
+		var by_card: Dictionary = data.values(pz, level).get("logic_line_by_card", {})
+		var card := str(ctx.get("s1_card", ""))
+		if card == "":
+			card = "CL-RAIN" if Array(ctx.get("owned", ["CL-RAIN"])).has("CL-RAIN") else "CL-BARREL"
+		if by_card.has(card):
+			return str(by_card[card])
+	return str(node.get("logic_line", ""))
+
+
 ## Ready text of the logic line (what the "solved" card and the notebook "Solved" tab show).
-static func logic_text(pz: String, level: String, lang: String, data: GameData) -> String:
-	var ln: String = str(data.node(pz).get("logic_line", ""))
+static func logic_text(pz: String, level: String, lang: String, data: GameData, ctx: Dictionary = {}) -> String:
+	var ln := logic_line_id(pz, level, data, ctx)
 	if ln == "":
 		return ""
 	return data.line_text(ln, lang, logic_params(pz, level, lang, data))

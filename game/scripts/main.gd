@@ -57,7 +57,9 @@ func _continue() -> void:
 	if not Game.load_game():
 		show_main_menu()
 		return
-	if Game.state.slice_ended:
+	if Game.state.slice_ended and Game.state.has("ev.EV-ZONE2-END"):
+		_show_end2()
+	elif Game.state.slice_ended:
 		_show_end()
 	else:
 		_explore(false)
@@ -67,6 +69,7 @@ func _explore(fresh: bool) -> void:
 	var e := ExploreScreen.new()
 	e.request_main_menu.connect(show_main_menu)
 	e.slice_finished.connect(_show_end)
+	e.zone2_finished.connect(_show_end2)
 	_set_screen(e)
 	e.start(fresh)
 
@@ -77,6 +80,20 @@ func _show_end() -> void:
 	s.back_to_slice.connect(func() -> void:
 		Game.state.slice_ended = false
 		Game.state.flags.erase("ev.EV-SLICE-END")
+		Game.autosave()
+		_explore(false))
+	s.new_game.connect(_choose_difficulty)
+	s.main_menu.connect(show_main_menu)
+	_set_screen(s)
+
+
+## «Конец зоны 2» (slice-02-spec 2.5); «Вернуться в дом» — back to the hall, the end can be reached again.
+func _show_end2() -> void:
+	Audio.set_screen("end")
+	var s := EndScreen2.new()
+	s.back_to_house.connect(func() -> void:
+		Game.state.slice_ended = false
+		Game.state.flags.erase("ev.EV-ZONE2-END")
 		Game.autosave()
 		_explore(false))
 	s.new_game.connect(_choose_difficulty)

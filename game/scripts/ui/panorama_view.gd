@@ -341,7 +341,7 @@ func angular_quad(cy: float, cp: float, w: float, h: float) -> PackedVector2Arra
 ## 1.008 over 4 s, from the feet — designer.md 7.2) and the «…» bubble over the head while there is something to ask.
 func _draw_figure(f: Dictionary) -> void:
 	var tex: Texture2D = f.get("tex")
-	if tex == null:
+	if tex == null and not f.get("placeholder", false):
 		return
 	var h := float(f["height_deg"])
 	var breathe := 1.0 + (0.004 + 0.004 * sin(_time * TAU / 4.0 + float(f.get("phase", 0.0)))) if f.get("breathe", false) else 1.0
@@ -353,8 +353,19 @@ func _draw_figure(f: Dictionary) -> void:
 	if a <= 0.01:
 		return
 	var col := Color(1, 1, 1, a)
-	_overlay.draw_polygon(q, PackedColorArray([col, col, col, col]),
-		PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), tex)
+	if tex == null:
+		# zone 2: the figure is not rendered yet — a dark silhouette (body and head) where the person stands
+		var sil := Color(0.12, 0.1, 0.09, 0.82 * a)
+		var top := (q[0] + q[1]) * 0.5
+		var bottom := (q[2] + q[3]) * 0.5
+		var w := (q[1] - q[0]).length()
+		var hh := (bottom - top).length()
+		_overlay.draw_colored_polygon(PackedVector2Array([top + Vector2(-w * 0.32, hh * 0.22), top + Vector2(w * 0.32, hh * 0.22),
+			bottom + Vector2(w * 0.5, 0), bottom + Vector2(-w * 0.5, 0)]), sil)
+		_overlay.draw_circle(top + Vector2(0, hh * 0.11), w * 0.2, sil)
+	else:
+		_overlay.draw_polygon(q, PackedColorArray([col, col, col, col]),
+			PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), tex)
 	if f.get("talk", false):
 		var top := (q[0] + q[1]) * 0.5
 		var bob := sin(_time * 2.2 + float(f.get("phase", 0.0))) * 4.0
@@ -370,8 +381,13 @@ func _draw_figure(f: Dictionary) -> void:
 		_overlay.draw_colored_polygon(pts, Color(UiKit.IVORY, a))
 		_overlay.draw_polyline(pts, Color(UiKit.INK, a), 3.0)
 		_overlay.draw_polyline(tail, Color(UiKit.INK, a), 3.0)
-		for k in 3:
-			_overlay.draw_circle(c + Vector2((k - 1) * 17.0, 1.0), 5.0, Color(UiKit.INK, a))
+		if f.get("important", false):
+			# zone 2: «!» — a topic with a consequence (П21, spec 6)
+			_overlay.draw_rect(Rect2(c + Vector2(-4, -16), Vector2(8, 20)), Color(UiKit.MAPLE, a))
+			_overlay.draw_circle(c + Vector2(0, 14), 5.0, Color(UiKit.MAPLE, a))
+		else:
+			for k in 3:
+				_overlay.draw_circle(c + Vector2((k - 1) * 17.0, 1.0), 5.0, Color(UiKit.INK, a))
 
 
 func _draw_wallclock(p: Vector2, r: float) -> void:

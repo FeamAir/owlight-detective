@@ -1,0 +1,54 @@
+class_name SnapshotView
+extends Overlay
+## A snapshot from the notebook, large (zone 2, spec 7.2): drawn by the engine from the values (Zone2Draw) or the
+## rendered picture; «Повернуть снимок» turns it a quarter clockwise (snaps.rotate — a tool, not a hint).
+
+var snap_id := ""
+var rotation_q := 0
+var _pic: Control
+
+
+func setup(id: String) -> SnapshotView:
+	snap_id = id
+	return self
+
+
+func _ready() -> void:
+	add_child(UiKit.dim_layer(0.8))
+	var title := UiKit.label(Game.t(Game.data.snapshot(snap_id).get("title", snap_id)), UiKit.FONT_SUB, UiKit.LAMP)
+	title.position = Vector2(40, 24)
+	add_child(title)
+	_pic = Control.new()
+	_pic.anchor_left = 0.2; _pic.anchor_right = 0.8; _pic.anchor_top = 0.14; _pic.anchor_bottom = 0.84
+	_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_pic.draw.connect(_draw_pic)
+	add_child(_pic)
+	var rot := UiKit.button(Game.t("snaps.rotate"), 360, true)
+	rot.anchor_left = 1.0; rot.anchor_right = 1.0; rot.anchor_top = 1.0; rot.anchor_bottom = 1.0
+	rot.offset_left = -384; rot.offset_right = -24; rot.offset_top = -24 - UiKit.BIG_TAP; rot.offset_bottom = -24
+	rot.pressed.connect(turn)
+	add_child(rot)
+	add_back_button()
+
+
+func turn() -> void:
+	rotation_q = (rotation_q + 1) % 4
+	_pic.queue_redraw()
+
+
+func _draw_pic() -> void:
+	var s := _pic.size
+	var side := minf(s.x, s.y)
+	var c := s * 0.5
+	_pic.draw_set_transform(c, rotation_q * PI / 2.0, Vector2.ONE)
+	var r := Rect2(Vector2(-side * 0.7, -side * 0.5), Vector2(side * 1.4, side))
+	var asset := str(Game.data.snapshot(snap_id).get("asset", ""))
+	var tex: Texture2D = null
+	for kind in ["snap", "cu", "items"]:          # zone 1 snapshots are close-ups / item pictures
+		if tex == null and not asset.begins_with("snap_"):
+			tex = Game.data.texture(kind, asset)
+	if tex != null:
+		_pic.draw_texture_rect(tex, r, false)
+	else:
+		Zone2Draw.snapshot_draw(_pic, Game.data, snap_id, Game.state.difficulty, Game.lang(), r)
+	_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

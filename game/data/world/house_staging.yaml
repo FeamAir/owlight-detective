@@ -1,0 +1,489 @@
+# Зона 2 «Дом, первый этаж» — ПОВЕДЕНИЕ зон и переходов дома (программист Б) до сведения с макетом программиста А.
+# Канон — docs/levels/slice-02-spec.md v1.0, разделы 1.2–1.3, 3.2–3.9, 8.5.
+#
+# Зачем отдельный файл: world/hotspots.yaml и world/viewpoints.yaml ведёт программист А (макет дома, углы из
+# render_panos.sh). Пока он работает, поведение (action / on_first / after_solved / only_if, реплики входа, двери)
+# лежит здесь, и tools/zone2_data.py накладывает его при сборке:
+#   • зона или точка есть у А → геометрия (vp, pos, hit, mark, priority, panorama, exits) — от А, поведение — отсюда;
+#   • ID зоны у А другой, чем в spec, → aliases (ID А → ID spec): зона переименовывается, углы — от А;
+#   • точки нет у А → вся запись отсюда (цель для макета из spec 3.x, заглушка-панорама gen_placeholders.py),
+#     с пометкой _staging: проверки «отрендерено из макета» для неё — предупреждения, а не ошибки;
+#   • зона только в spec и точка уже у А → зона не добавляется (углов нет), сборка печатает «ждёт А».
+# Когда А закончит: перенести поля поведения в world/hotspots.yaml / viewpoints.yaml и удалить этот файл
+# (сборка печатает список «wiring pending»).
+#
+# Поля поведения — как в hotspots.yaml (slice-01-spec 8) плюс движок зоны 2 (scripts/core/interactions.gd):
+#   kind: take — взять предмет { item, line } (зона пропадает после взятия: flag taken.<IT>);
+#   kind: door — дверь с ключом/событием { gate, item?, consumes?, line, event?, to, then_dialog? };
+#   kind: zone_end — дверь конца зоны { requires: условие, else: { kind: locked, … } } (slice_02.end);
+#   kind: door_dialog — разговор через дверь { dialog, when, else: { kind: locked, … } };
+#   lines_when: [{ when, line }] — у запертой двери: другая фраза a при условии (погреб после KIT-01);
+#   children — дочерние зоны крупного плана { id, x, y, size (доли кадра 1600×720), effects… };
+#   puzzle_arg — параметр открытия головоломки (STUDY-01: cup / teapot).
+aliases:                                # ID зоны у программиста А → ID spec (углы берутся от А)
+  HS-CORR-FELIXDOOR: HS-CORR-SECRDOOR
+  HS-LIV-MANTELBOX: HS-LIV-BOX
+  HS-LIV-PHOTOCOPY: HS-LIV-FRAME
+  HS-DIN-BILLIARD: HS-DIN-BILLIARDDOOR
+  HS-KIT-BOOK: HS-KIT-LEDGER
+  HS-KIT-PRICELIST: HS-KIT-NOTICES
+  HS-KIT-KETTLE: HS-KIT-TEAPOT
+  HS-KIT-PANTRYDOOR: HS-KIT-PANTRY
+  HS-KIT-CELLARDOOR: HS-KIT-CELLAR
+  HS-STUDY-OWL: HS-STUDY-MIDNIGHT
+  HS-STUDY-SECDOOR: HS-STUDY-ADJDOOR
+
+# ---------------------------------------------------------------- переходы (поведение по ключу «откуда>куда»)
+exits_behavior:
+  "VP-CORR-1>VP-STUDY-1":               # П18: первое касание с ключом (spec 1.2 п. 8)
+    gate: GT-P18
+    on_locked: { door: { gate: GT-P18, item: IT-STUDY-KEY, consumes: true, line: DLG-CORR-003,
+                         event: EV-STUDY-OPEN, then_dialog: FELIX_OUT, to: VP-STUDY-1 } }
+  "VP-STUDY-2>VP-ALLEY-1":              # П19: дверь террасы открывается изнутри первым касанием (spec 3.5)
+    gate: GT-P19
+    label_key: exit.to_terrace
+    on_locked: { door: { gate: GT-P19, line: DLG-STUDY-016 } }
+
+# ---------------------------------------------------------------- точки обзора (spec 3.2–3.9)
+# map / heading — только для заглушки (точки нет у А): место на карте территории и направление yaw 0.
+viewpoints:
+  - id: VP-HALL-1
+    location: LOC-HALL
+    panorama: pan_hall_n1_day
+    interior: true
+    entry_yaw: 0
+    entry_from: { VP-LIV-1: { yaw: 60 }, VP-DIN-1: { yaw: 240 }, VP-CORR-1: { yaw: 300 }, VP-ALLEY-1: { yaw: 0 } }
+    map: { u: 0.6944, v: 0.335, heading: 0 }
+    exits:
+      - { to: VP-DIN-1,   yaw: 24,  pitch: -10, icon: door, label_key: exit.to_dining }
+      - { to: VP-CORR-1,  yaw: 115, pitch: -12, icon: door, label_key: exit.to_corr }
+      - { to: VP-ALLEY-1, yaw: 180, pitch: -8,  icon: outdoor, label_key: exit.to_fountain }
+      - { to: VP-LIV-1,   yaw: 302, pitch: -12, icon: door, label_key: exit.to_living }
+    hotspots: [HS-HALL-CLOCK, HS-HALL-LIBDOOR, HS-HALL-STAIRS, HS-HALL-PHONE, HS-HALL-PAINTING, HS-HALL-COATRACK,
+               HS-HALL-MIRROR, HS-HALL-SUITCASE]
+  - id: VP-CORR-1
+    location: LOC-CORR
+    panorama: pan_corr_n1_day
+    interior: true
+    entry_yaw: 0
+    map: { u: 0.78, v: 0.37, heading: 90 }
+    exits:
+      - { to: VP-HALL-1,  yaw: 180, pitch: -12, icon: door, label_key: exit.to_hall }
+      - { to: VP-STUDY-1, yaw: 0,   pitch: -14, icon: door, label_key: exit.to_study, gate: GT-P18 }
+    hotspots: [HS-CORR-SECRDOOR, HS-CORR-WINDOW]
+  - id: VP-STUDY-1
+    location: LOC-STUDY
+    panorama: pan_study_n1_day
+    interior: true
+    entry_yaw: 0
+    first_entry_line: DLG-STUDY-001
+    map: { u: 0.86, v: 0.37, heading: 90 }
+    exits:
+      - { to: VP-STUDY-2, yaw: 90,  pitch: -14, icon: door, label_key: exit.to_alcove }
+      - { to: VP-CORR-1,  yaw: 180, pitch: -14, icon: door, label_key: exit.to_corr }
+    hotspots: [HS-STUDY-MIDNIGHT, HS-STUDY-DESK]
+  - id: VP-STUDY-2
+    location: LOC-STUDY
+    panorama: pan_study_n2_day
+    interior: true
+    entry_yaw: 0
+    map: { u: 0.88, v: 0.41, heading: 0 }
+    exits:
+      - { to: VP-STUDY-1, yaw: 180, pitch: -14, icon: door, label_key: exit.to_desk }
+      - { to: VP-ALLEY-1, yaw: 120, pitch: -10, icon: outdoor, label_key: exit.to_terrace, gate: GT-P19 }
+    hotspots: [HS-STUDY-ALCOVE, HS-STUDY-SAFE, HS-STUDY-ADJDOOR, HS-STUDY-BOOKCASE]
+  - id: VP-LIV-1
+    location: LOC-LIV
+    panorama: pan_liv_n1_day
+    interior: true
+    entry_yaw: 0
+    first_entry_line: DLG-LIV-001
+    map: { u: 0.56, v: 0.33, heading: 0 }
+    exits:
+      - { to: VP-HALL-1, yaw: 95,  pitch: -14, icon: door, label_key: exit.to_hall }
+      - { to: VP-LIV-2,  yaw: 235, pitch: -14, icon: door, label_key: exit.to_window }
+    hotspots: [HS-LIV-FIREPLACE, HS-LIV-BOX, HS-LIV-MIRROR, HS-LIV-POKER, HS-LIV-BELLCORD]
+  - id: VP-LIV-2
+    location: LOC-LIV
+    panorama: pan_liv_n2_day
+    interior: true
+    entry_yaw: 0
+    map: { u: 0.52, v: 0.35, heading: 270 }
+    exits:
+      - { to: VP-LIV-1, yaw: 180, pitch: -14, icon: door, label_key: exit.to_fireplace }
+    hotspots: [HS-LIV-ALBUM, HS-LIV-FRAME, HS-LIV-SALON, HS-LIV-ORANGERY]
+  - id: VP-DIN-1
+    location: LOC-DIN
+    panorama: pan_din_n1_day
+    interior: true
+    entry_yaw: 0
+    first_entry_line: DLG-DIN-100
+    map: { u: 0.80, v: 0.30, heading: 90 }
+    exits:
+      - { to: VP-KIT-1,  yaw: 45,  pitch: -14, icon: door, label_key: exit.to_kitchen }
+      - { to: VP-HALL-1, yaw: 180, pitch: -14, icon: door, label_key: exit.to_hall }
+    hotspots: [HS-DIN-BUFFET, HS-DIN-PLACECARDS, HS-DIN-BILLIARDDOOR]
+  - id: VP-KIT-1
+    location: LOC-KIT
+    panorama: pan_kit_n1_day
+    interior: true
+    entry_yaw: 0
+    map: { u: 0.90, v: 0.30, heading: 90 }
+    exits:
+      - { to: VP-DIN-1, yaw: 180, pitch: -14, icon: door, label_key: exit.to_dining }
+    hotspots: [HS-KIT-BELLBOARD, HS-KIT-LEDGER, HS-KIT-NOTICES, HS-KIT-TEAPOT, HS-KIT-SPICES, HS-KIT-PANTRY, HS-KIT-CELLAR]
+
+# ---------------------------------------------------------------- зоны: геометрия (цель spec 3.x) + поведение
+hotspots:
+  # ======================= зона 1: изменения стыка (spec 8.1, комментарии к slice_01.yaml)
+  - id: HS-ALLEY-FRONTDOOR              # парадная: без ключа — 3 фразы + Q-STUDY; с ключом — вход (EV-ZONE2-ENTER); потом — переход
+    behavior_only: true
+    action: { kind: slice_boundary }
+  - id: HS-ALLEY-BARREL                 # Ф-I-3: если книга Марты уже прочитана — DLG-ALLEY-003B + CL-BARREL (zone2_logic.gd)
+    behavior_only: true
+    action: { kind: closeup, asset: cu_alley_barrel }
+    on_first: { line: DLG-ALLEY-003, set: [seen.alley_barrel], question: { id: Q-BARREL, levels: [easy, normal] },
+                line_if: { when: { flag: has_doc.DOC-MARTHA-LEDGER }, line: DLG-ALLEY-003B } }
+  - id: HS-ALLEY-TERRACE                # после П19 — переход «В кабинет через террасу» и DLG-ALLEY-012D
+    behavior_only: true
+    mark_when: { when: gate.GT-P19, dyaw: 0, dpitch: -12, icon: door, label_key: exit.to_house }
+    action:
+      kind: locked
+      gate: GT-P19
+      line: DLG-ALLEY-012
+      lines: [DLG-ALLEY-012B, DLG-ALLEY-012C]
+      asset: cu_alley_terrace
+      states: [ { when: { flag: gate.GT-P19 }, kind: move, to: VP-STUDY-2, line_once: DLG-ALLEY-012D } ]
+
+  # ======================= VP-HALL-1 (spec 3.2)
+  - id: HS-HALL-CLOCK
+    vp: VP-HALL-1
+    pos: { yaw: 0, pitch: 4, size_deg: 22 }
+    priority: 2
+    action:
+      kind: closeup
+      asset: cu_hall_clock
+      states:
+        - { when: { flag: solved.PZ-HALL-01 }, line: DLG-HALL-010D, melody: true }
+        - { when: [has.IT-PENDULUM-BOB, has.IT-CLOCK-KEY], open_puzzle: PZ-HALL-01 }
+        - { when: has.IT-PENDULUM-BOB, line: DLG-HALL-010B }
+        - { when: has.IT-CLOCK-KEY, line: DLG-HALL-010C }
+        - { when: null, line: DLG-HALL-010 }
+  - id: HS-HALL-LIBDOOR
+    vp: VP-HALL-1
+    pos: { yaw: 336, pitch: 0, size_deg: 12 }
+    priority: 3
+    mark: { dyaw: 0, dpitch: -12, icon: door, label_key: tag.library }
+    action: { kind: zone_end, requires: has.IT-LIB-KEY,
+              else: { kind: locked, gate: GT-P20, line: DLG-HALL-015, lines: [DLG-HALL-015B, DLG-HALL-015C] } }
+  - id: HS-HALL-STAIRS
+    vp: VP-HALL-1
+    pos: { yaw: 45, pitch: 6, size_deg: 24 }
+    hit: { left: 10, right: 10, up: 12, down: 9 }
+    priority: 3
+    action: { kind: zone_end, requires: ev.EV-P21,
+              else: { kind: locked, gate: GT-P21, line: DLG-HALL-014, lines: [DLG-HALL-014B, DLG-HALL-014C] } }
+  - id: HS-HALL-PHONE
+    vp: VP-HALL-1
+    pos: { yaw: 86, pitch: 2, size_deg: 12 }
+    action: { kind: closeup, asset: cu_hall_phone, subviews: [phone, bus_schedule], autosnap: { all: SNAP-BUS-SCHEDULE } }
+    on_first: { lines: [DLG-HALL-013, DLG-HALL-012], set: [seen.bus_schedule] }
+  - id: HS-HALL-TIMETABLE               # у программиста А расписание — отдельная зона рядом с телефоном
+    behavior_only: true
+    action: { kind: closeup, asset: cu_hall_timetable, autosnap: { all: SNAP-BUS-SCHEDULE } }
+    on_first: { line: DLG-HALL-012, set: [seen.bus_schedule] }
+  - id: HS-HALL-PAINTING
+    vp: VP-HALL-1
+    pos: { yaw: 276, pitch: 10, size_deg: 16 }
+    action: { kind: closeup, asset: cu_hall_painting, autosnap: { all: SNAP-HALL-PAINTING } }
+    on_first: { line: DLG-HALL-011, long_link: { id: LL-2, role: source } }
+  - id: HS-HALL-COATRACK
+    vp: VP-HALL-1
+    pos: { yaw: 212, pitch: 2, size_deg: 10 }
+    action: { kind: line, line: DLG-HALL-016 }
+  - id: HS-HALL-MIRROR
+    vp: VP-HALL-1
+    pos: { yaw: 232, pitch: 6, size_deg: 8 }
+    action: { kind: line, line: DLG-HALL-017 }
+  - id: HS-HALL-SUITCASE
+    vp: VP-HALL-1
+    pos: { yaw: 52, pitch: -22, size_deg: 8 }
+    priority: 2
+    action: { kind: line, line: DLG-HALL-018 }
+
+  # ======================= VP-CORR-1 (spec 3.3)
+  - id: HS-CORR-SECRDOOR
+    vp: VP-CORR-1
+    pos: { yaw: 52, pitch: 0, size_deg: 12 }
+    priority: 3
+    action: { kind: door_dialog, dialog: FELIXDOOR, when: ev.EV-STUDY-OPEN,
+              else: { kind: locked, gate: GT-P27, line: DLG-CORR-010, lines: [DLG-CORR-010B, DLG-CORR-010C] } }
+  - id: HS-CORR-STUDYDOOR             # П18 (spec 1.2 п. 8): первое касание с ключом — DLG-CORR-003, ключ тратится, EV-STUDY-OPEN,
+    vp: VP-CORR-1                     #   выходит Феликс (FELIX_OUT), Клара входит в кабинет; потом — обычный проход
+    pos: { yaw: 0, pitch: 0, size_deg: 14 }
+    priority: 3
+    action:
+      kind: door
+      gate: GT-P18
+      item: IT-STUDY-KEY
+      consumes: true
+      line: DLG-CORR-003
+      event: EV-STUDY-OPEN
+      then_dialog: FELIX_OUT
+      to: VP-STUDY-1
+      states: [ { when: { flag: gate.GT-P18 }, kind: move, to: VP-STUDY-1 } ]
+  - id: HS-CORR-WINDOW
+    vp: VP-CORR-1
+    pos: { yaw: 330, pitch: 8, size_deg: 12 }
+    action: { kind: line, line: DLG-CORR-002 }
+    on_first: { question: Q-TOWER }
+
+  # ======================= VP-STUDY-1 (spec 3.4)
+  - id: HS-STUDY-MIDNIGHT
+    vp: VP-STUDY-1
+    pos: { yaw: 345, pitch: -12, size_deg: 14 }
+    priority: 2
+    action:
+      kind: puzzle
+      puzzle: PZ-STUDY-02
+      states:
+        - { when: { flag: solved.PZ-STUDY-02 }, kind: line, line: DLG-STUDY-004 }
+    on_first: { line_if: { when: { not_flag: seen.midnight_sketch }, line: DLG-STUDY-002 } }
+  - id: HS-STUDY-DESK
+    vp: VP-STUDY-1
+    pos: { yaw: 10, pitch: -25, size_deg: 34 }
+    action:
+      kind: closeup
+      asset: cu_study_desk
+      children:
+        - id: cup
+          x: 0.68
+          y: 0.55
+          size: 0.12
+          on_first: { line: DLG-STUDY-005, give: [CL-STUDY-CUP], autosnap: { all: SNAP-STUDY-CUP } }
+          states:
+            - { when: { flag: solved.PZ-STUDY-01 }, line: DLG-STUDY-022 }
+            - { when: has.IT-JAR, open_puzzle: PZ-STUDY-01, puzzle_arg: cup }
+            - { when: null, line_by_level: { easy: DLG-STUDY-020-E, normal: DLG-STUDY-020-N } }
+        - id: blotter
+          x: 0.47
+          y: 0.60
+          size: 0.20
+          on_first: { line: DLG-STUDY-006, line_once: DLG-GLASS-001 }
+          states:
+            - { when: { flag: solved.PZ-STUDY-03 }, line: DLG-STUDY-006 }
+            - { when: has.IT-HAND-MIRROR, open_puzzle: PZ-STUDY-03 }
+            - { when: null, line: DLG-STUDY-006 }
+        - id: clips
+          x: 0.20
+          y: 0.62
+          size: 0.14
+          on_first: { line: DLG-STUDY-008, give: [DOC-CLIP-001, DOC-CLIP-002, DOC-CLIP-003, DOC-CLIP-004],
+                      lines: [DLG-CLIP-001, DLG-CLIP-002, DLG-CLIP-003, DLG-CLIP-004] }
+          document: DOC-CLIP-001
+        - id: diary
+          x: 0.27
+          y: 0.40
+          size: 0.12
+          on_first: { lines: [DLG-STUDY-012, DLG-STUDY-013], give: [DOC-DIARY-1014] }
+          document: DOC-DIARY-1014
+        - id: sketch
+          x: 0.55
+          y: 0.30
+          size: 0.14
+          on_first: { line_by_level: { easy: DLG-STUDY-003-E }, line: DLG-STUDY-003, set: [seen.midnight_sketch],
+                      autosnap: { easy: SNAP-MIDNIGHT-SKETCH, normal: SNAP-MIDNIGHT-SKETCH } }
+        - id: tile_sketch
+          x: 0.38
+          y: 0.26
+          size: 0.10
+          on_first: { line: DLG-STUDY-007, give: [CL-SIGNS-1], autosnap: { all: SNAP-TILES-SKETCH } }
+        - id: photo
+          x: 0.82
+          y: 0.30
+          size: 0.08
+          on_first: { line: DLG-STUDY-009 }
+          line: DLG-STUDY-009
+
+  # ======================= VP-STUDY-2 (spec 3.5)
+  - id: HS-STUDY-ALCOVE
+    vp: VP-STUDY-2
+    pos: { yaw: 0, pitch: -8, size_deg: 26 }
+    action: { kind: closeup, asset: cu_study_alcove }
+    on_first: { line: DLG-STUDY-010 }
+  - id: HS-STUDY-SAFE
+    vp: VP-STUDY-2
+    pos: { yaw: 60, pitch: -15, size_deg: 10 }
+    action: { kind: line, line: DLG-STUDY-014 }
+  - id: HS-STUDY-TERRACE              # П19 (spec 3.5): первое касание изнутри — DLG-STUDY-016, дверь открыта; дальше — на аллею
+    vp: VP-STUDY-2
+    pos: { yaw: 120, pitch: 0, size_deg: 14 }
+    priority: 3
+    action:
+      kind: door
+      gate: GT-P19
+      line: DLG-STUDY-016
+      states: [ { when: { flag: gate.GT-P19 }, kind: move, to: VP-ALLEY-1 } ]
+  - id: HS-STUDY-ADJDOOR
+    vp: VP-STUDY-2
+    pos: { yaw: 250, pitch: 0, size_deg: 12 }
+    priority: 3
+    action: { kind: locked, gate: GT-P26, line: DLG-STUDY-011, lines: [DLG-STUDY-011B, DLG-STUDY-011C] }
+  - id: HS-STUDY-BOOKCASE
+    vp: VP-STUDY-2
+    pos: { yaw: 300, pitch: 2, size_deg: 30 }
+    action: { kind: line, line: DLG-STUDY-015 }
+
+  # ======================= VP-LIV-1 (spec 3.6)
+  - id: HS-LIV-FIREPLACE
+    vp: VP-LIV-1
+    pos: { yaw: 0, pitch: -14, size_deg: 30 }
+    action:
+      kind: closeup
+      asset: cu_liv_fireplace
+      states:
+        - { when: { flag: solved.PZ-LIV-01 }, line: DLG-LIV-003 }
+        - { when: null, open_puzzle: PZ-LIV-01 }
+    on_first: { line: DLG-LIV-002, set: [seen.tiles_basket] }
+  - id: HS-LIV-BOX
+    vp: VP-LIV-1
+    pos: { yaw: 348, pitch: 11, size_deg: 9 }
+    priority: 2
+    action:
+      kind: closeup
+      asset: cu_liv_box
+      states:
+        - { when: { flag: solved.PZ-LIV-02 }, line: DLG-LIV-006 }
+        - { when: { flag: has_clue.CL-SIGNS-1 }, open_puzzle: PZ-LIV-02 }
+        - { when: null, line: DLG-LIV-004 }
+    on_first: { line: DLG-LIV-004, question: Q-BOX }
+  - id: HS-LIV-MIRROR
+    vp: VP-LIV-1
+    pos: { yaw: 14, pitch: 11, size_deg: 7 }
+    priority: 2
+    only_if: { not_flag: taken.IT-HAND-MIRROR }
+    action: { kind: take, item: IT-HAND-MIRROR, line: DLG-LIV-007 }
+  - id: HS-LIV-POKER
+    vp: VP-LIV-1
+    pos: { yaw: 335, pitch: -26, size_deg: 10 }
+    only_if: { not_flag: taken.IT-POKER }
+    action: { kind: take, item: IT-POKER, line: DLG-LIV-008 }
+  - id: HS-LIV-BELLCORD
+    vp: VP-LIV-1
+    pos: { yaw: 30, pitch: 4, size_deg: 8 }
+    action:
+      kind: line
+      line: DLG-LIV-013
+      states: [ { when: { flag: solved.PZ-KIT-01 }, kind: line, line: DLG-LIV-013B, sound: bell_ring_far } ]
+
+  # ======================= VP-LIV-2 (spec 3.7)
+  - id: HS-LIV-ALBUM
+    vp: VP-LIV-2
+    pos: { yaw: 0, pitch: -24, size_deg: 14 }
+    action:
+      kind: closeup
+      asset: cu_liv_album
+      autosnap: { all: SNAP-LIV-BOXPHOTO }
+      states:
+        - { when: { flag: solved.PZ-LIV-03 }, line: DLG-LIV-010 }
+        - { when: null, open_puzzle: PZ-LIV-03 }
+    on_first: { lines: [DLG-LIV-010, DLG-LIV-011], line_by_level: { hard: DLG-LIV-011-H } }
+  - id: HS-LIV-FRAME
+    vp: VP-LIV-2
+    pos: { yaw: 28, pitch: 8, size_deg: 12 }
+    action:
+      kind: puzzle
+      puzzle: PZ-LIV-03
+      states: [ { when: { flag: solved.PZ-LIV-03 }, kind: line, line: DLG-LIV-012 } ]
+    on_first: { line: DLG-LIV-012 }
+  - id: HS-LIV-SALON
+    vp: VP-LIV-2
+    pos: { yaw: 60, pitch: 0, size_deg: 18 }
+    priority: 3
+    action: { kind: locked, gate: GT-P17, line: DLG-LIV-030, lines: [DLG-LIV-030B, DLG-LIV-030C], boundary: true }
+  - id: HS-LIV-ORANGERY
+    vp: VP-LIV-2
+    pos: { yaw: 300, pitch: 0, size_deg: 16 }
+    priority: 3
+    action: { kind: locked, gate: GT-P11, line: DLG-LIV-031, lines: [DLG-LIV-031B, DLG-LIV-031C] }
+
+  # ======================= VP-DIN-1 (spec 3.8)
+  - id: HS-DIN-BUFFET
+    vp: VP-DIN-1
+    pos: { yaw: 0, pitch: 2, size_deg: 24 }
+    action:
+      kind: closeup
+      asset: cu_din_buffet
+      states:
+        - { when: { flag: solved.PZ-DIN-01 }, line: DLG-DIN-104 }
+        - { when: { flag: has_clue.CL-STUDY-CUP }, open_puzzle: PZ-DIN-01 }
+        - { when: null, line: DLG-DIN-105, question: Q-CUP }
+    on_first: { lines: [DLG-DIN-102, DLG-DIN-101] }
+  - id: HS-DIN-PLACECARDS
+    vp: VP-DIN-1
+    pos: { yaw: 340, pitch: -30, size_deg: 16 }
+    action: { kind: closeup, asset: cu_din_cards, autosnap: { all: SNAP-DIN-SEATING } }
+    on_first: { line: DLG-DIN-103, set: [seen.placecards], long_link: { id: LL-6, role: source } }
+  - id: HS-DIN-BILLIARDDOOR             # Юлиан — голос за дверью (npcs.yaml JULIAN.voice_only)
+    vp: VP-DIN-1
+    pos: { yaw: 290, pitch: 0, size_deg: 14 }
+    priority: 3
+    action: { kind: locked, gate: GT-P16, line: DLG-BILJ-005, lines: [DLG-BILJ-005B, DLG-BILJ-005C], boundary: true }
+
+  # ======================= VP-KIT-1 (spec 3.9)
+  - id: HS-KIT-BELLBOARD
+    vp: VP-KIT-1
+    pos: { yaw: 40, pitch: 16, size_deg: 16 }
+    action:
+      kind: closeup
+      asset: cu_kit_bellboard
+      states:
+        - { when: { flag: solved.PZ-KIT-01 }, line: DLG-KIT-101B }
+        - { when: null, open_puzzle: PZ-KIT-01, line_once: DLG-KIT-102 }
+    on_first: { line: DLG-KIT-101 }
+  - id: HS-KIT-LEDGER
+    vp: VP-KIT-1
+    pos: { yaw: 0, pitch: -30, size_deg: 14 }
+    action:
+      kind: document
+      doc: DOC-MARTHA-LEDGER
+      states:
+        - { when: { all: [ { flag: ready.PZ-KIT-02 }, { not_flag: solved.PZ-KIT-02 } ] }, kind: puzzle, puzzle: PZ-KIT-02 }
+    on_first: { lines: [DLG-KIT-103, DLG-KIT-105], give: [DOC-MARTHA-LEDGER], autocode: { easy: CODE-METER } }   # LL-4; сохраняется при первом чтении
+  - id: HS-KIT-NOTICES
+    vp: VP-KIT-1
+    pos: { yaw: 325, pitch: 4, size_deg: 12 }
+    action: { kind: closeup, asset: cu_kit_notices, subviews: [price_list, postal_fees] }
+    on_first: { line: DLG-KIT-104 }
+  - id: HS-KIT-TEAPOT
+    vp: VP-KIT-1
+    pos: { yaw: 95, pitch: -14, size_deg: 9 }
+    action:
+      kind: closeup
+      asset: cu_kit_teapot
+      states:
+        - { when: { flag: solved.PZ-STUDY-01 }, line: DLG-STUDY-022 }
+        - { when: has.IT-JAR, open_puzzle: PZ-STUDY-01, puzzle_arg: teapot }
+        - { when: null, line_by_level: { easy: DLG-STUDY-020-E, normal: DLG-STUDY-020-N } }
+    on_first: { line: DLG-KIT-106, set: [seen.teapot] }
+  - id: HS-KIT-SPICES
+    vp: VP-KIT-1
+    pos: { yaw: 135, pitch: 6, size_deg: 12 }
+    action:
+      kind: closeup
+      asset: cu_kit_spices
+      children:
+        - { id: jar, x: 0.46, y: 0.52, size: 0.14, only_if: { not_flag: taken.IT-JAR }, take: IT-JAR, line: DLG-KIT-108 }
+        - { id: pepper, x: 0.66, y: 0.50, size: 0.14, only_if: difficulty.hard, line: DLG-KIT-109 }
+    on_first: { line: DLG-KIT-107 }
+  - id: HS-KIT-PANTRY
+    vp: VP-KIT-1
+    pos: { yaw: 160, pitch: 0, size_deg: 12 }
+    priority: 3
+    action: { kind: locked, gate: GT-PANTRY, line: DLG-KIT-121, lines: [DLG-KIT-121B, DLG-KIT-121C] }
+  - id: HS-KIT-CELLAR
+    vp: VP-KIT-1
+    pos: { yaw: 205, pitch: -5, size_deg: 12 }
+    priority: 3
+    action: { kind: locked, gate: GT-P24, line: DLG-KIT-120, lines: [DLG-KIT-120B, DLG-KIT-120C],
+              lines_when: [ { when: solved.PZ-KIT-01, line: DLG-KIT-120D } ] }

@@ -13,8 +13,8 @@ static func path(data: GameData, from: String, to: String) -> Array:
 	var queue: Array = [from]
 	while not queue.is_empty():
 		var cur: String = queue.pop_front()
-		for ex in data.viewpoint(cur).get("exits", []):
-			var nx := str(ex.get("to", ""))
+		for nx_v in neighbours(data, cur):
+			var nx := str(nx_v)
 			if nx == "" or prev.has(nx) or data.viewpoint(nx).is_empty():
 				continue
 			prev[nx] = cur
@@ -27,6 +27,23 @@ static func path(data: GameData, from: String, to: String) -> Array:
 				return out
 			queue.append(nx)
 	return []
+
+
+## Viewpoints reachable from `vp` in one step: transition marks, and (zone 2) door zones that become passages — the
+## front door into the hall (slice.handoff.after) and the terrace (a state of kind move).
+static func neighbours(data: GameData, vp: String) -> Array:
+	var out: Array = []
+	for ex in data.viewpoint(vp).get("exits", []):
+		out.append(str(ex.get("to", "")))
+	var ho: Dictionary = data.slice().get("handoff", {})
+	for hid in data.viewpoint(vp).get("hotspots", []):
+		var act: Dictionary = data.hotspot(hid).get("action", {})
+		if str(ho.get("trigger", {}).get("tap", "")) == hid and ho.get("after", {}).has("to"):
+			out.append(str(ho["after"]["to"]))
+		for stt in act.get("states", []):
+			if stt.get("kind") == "move" and stt.has("to"):
+				out.append(str(stt["to"]))
+	return out
 
 
 ## The exit of `from` that leads to `to` ({} if none).

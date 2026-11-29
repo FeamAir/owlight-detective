@@ -14,20 +14,28 @@ extends SceneTree
 ## <name>.V.png — the figure in white with the whole blockout geometry in black (what of it is visible). The shell
 ## script multiplies the sprite's alpha by V / S, so nearer geometry hides the figure exactly as in the panorama.
 ##
-##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_people.gd -- --out=/abs/dir
+## Zone 2 (--scene=res://art_src/house_blockout.tscn, root meta interior_lighting): the room lights stay on for the
+## figure (only the meshes of Geometry are hidden), the rooms of the viewpoint (meta rooms) are the ones shown.
+##
+##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_people.gd -- --out=/abs/dir [--scene=res://…]
 
 const SCENE := "res://art_src/slice01_blockout.tscn"
+const Panos := preload("res://art_src/render_panos.gd")
 const PX_PER_DEG := 24.0          # ≈ 2.5× the screen density of the panorama view (720 px / 75°): crisp on phones
 const MAX_PX := 768
 const MARGIN := 1.08
 
 var out_dir := ""
+var scene_path := SCENE
+var interior := false
 
 
 func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out_dir = a.substr(6)
+		elif a.begins_with("--scene="):
+			scene_path = a.substr(8)
 	if out_dir == "":
 		printerr("render_people: --out=/abs/dir is required")
 		quit(2)
@@ -55,7 +63,7 @@ func _run() -> void:
 	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	sv.msaa_3d = Viewport.MSAA_4X
 	root.add_child(sv)
-	var scene: Node3D = load(SCENE).instantiate()
+	var scene: Node3D = load(scene_path).instantiate()
 	sv.add_child(scene)
 	var cam := Camera3D.new()
 	cam.near = 0.05
@@ -68,7 +76,8 @@ func _run() -> void:
 	await process_frame
 	var env: Environment = scene.get_node("WorldEnvironment").environment
 	env.background_mode = Environment.BG_CLEAR_COLOR
-	scene.get_node("Geometry").visible = false
+	interior = bool(scene.get_meta("interior_lighting", false))
+	_geo_show(scene, false)
 	var people: Node3D = scene.get_node("People")
 	people.visible = true
 	var geo_nodes: Array = []
@@ -95,6 +104,8 @@ func _run() -> void:
 		var box: AABB = acc[0]
 		for vp_id in f.get_meta("vps"):
 			var v: Node3D = vps[vp_id]
+			if interior:
+				Panos.show_for_view(scene, vp_id, v.get_meta("rooms", []))
 			var eye: Vector3 = v.global_position
 			var heading := float(v.get_meta("heading"))
 			var c := box.get_center()
@@ -117,7 +128,8 @@ func _run() -> void:
 			sv.size = Vector2i(wpx, hpx)
 			cam.fov = vdeg
 			cam.global_transform = Transform3D(bas, eye)
-			env.fog_enabled = not bool(v.get_meta("interior"))
+			if not interior:
+				env.fog_enabled = not bool(v.get_meta("interior"))
 			for i in 3:
 				await RenderingServer.frame_post_draw
 			var img := sv.get_texture().get_image()
@@ -140,8 +152,7 @@ func _run() -> void:
 			env.adjustment_enabled = false
 			env.volumetric_fog_enabled = false
 			for pass_name in ["S", "V"]:
-				var geo: Node3D = scene.get_node("Geometry")
-				geo.visible = pass_name == "V"
+				_geo_show(scene, pass_name == "V")
 				for g: GeometryInstance3D in geo_nodes:
 					g.material_override = black if pass_name == "V" else geo_orig[g]
 				for i in 3:
@@ -149,7 +160,7 @@ func _run() -> void:
 				var mimg := sv.get_texture().get_image()
 				mimg.convert(Image.FORMAT_RGBA8)
 				mimg.save_png("%s/%s.%s.png" % [out_dir, name, pass_name])
-			scene.get_node("Geometry").visible = false
+			_geo_show(scene, false)
 			for g: GeometryInstance3D in geo_nodes:
 				g.material_override = geo_orig[g]
 			for g: GeometryInstance3D in fig_nodes:
@@ -172,6 +183,19 @@ func _run() -> void:
 	fa.store_string(JSON.stringify(out, "  ", false))
 	fa.close()
 	quit(0)
+
+
+## Zone 1: the whole Geometry node (its lamps too, as before). Interior: only the meshes — the room lights stay on.
+func _geo_show(scene: Node, on: bool) -> void:
+	var geo: Node3D = scene.get_node("Geometry")
+	if not interior:
+		geo.visible = on
+		return
+	geo.visible = true
+	var meshes: Array = []
+	_collect(geo, meshes)
+	for g: GeometryInstance3D in meshes:
+		g.visible = on
 
 
 func _collect(n: Node, acc: Array) -> void:

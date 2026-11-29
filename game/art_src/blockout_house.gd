@@ -189,7 +189,7 @@ func _house_environment() -> void:
 	# renderer: the ambient occlusion is computed from a depth pass by tools/pano_bake.py (render_panos.gd --ao).
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color("#8A8070")
-	env.ambient_light_energy = 0.42
+	env.ambient_light_energy = 0.6
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.tonemap_exposure = 1.0
 	env.fog_enabled = false
@@ -633,7 +633,7 @@ func _hall() -> void:
 	torus_at(ck + Vector3(0, 0.56, 0.08), 0.012, 0.024, _mat2(BRASS, 0.3, 0.8, 0.2))
 	_obj = ""
 	box(ck + Vector3(0, 0.3, 0.17), Vector3(0.3, 0.02, 0.06), WALNUT.darkened(0.3), 0.0, false)        # dark bottom of the trunk
-	anchor("HS-HALL-CLOCK", ck + Vector3(0, 1.25, 0.2), ["VP-HALL-1"], 0.75)
+	anchor("HS-HALL-CLOCK", ck + Vector3(0, 1.25, 0.2), ["VP-HALL-1"], 1.15)
 	_plan["landmarks"].append({"room": "hall", "icon": "clock", "x": 0.0, "z": -81.0})
 	# warm lamp on the clock (the attention zone), from the ceiling in front of it
 	_spot(Vector3(0, C - 0.15, -78.6), ck + Vector3(0, 1.4, 0), WARM, 5.0, 26.0, true, 6.0)
@@ -654,26 +654,38 @@ func _hall() -> void:
 	_obj = ""
 	anchor("HS-HALL-PAINTING", pc, ["VP-HALL-1"], 0.72)
 	_spot(Vector3(-2.2, C - 0.15, -77.55), pc, WARM, 2.4, 24.0, false, 5.0)
-	# --- bus timetable in a frame (source of GATE-04) on the S wall, right of the door
-	var tt := Vector3(2.15, F + 1.55, -72.0 - TX - 0.04)
-	_obj = "timetable"
-	box(tt, Vector3(0.56, 0.72, 0.03), WALNUT.darkened(0.1), 0.0, false)
-	box(tt + Vector3(0, 0, -0.018), Vector3(0.46, 0.62, 0.01), PAPER, 0.0, false, 0.08)
-	for k in 7:
-		box(tt + Vector3(0, 0.22 - k * 0.07, -0.025), Vector3(0.36 if k else 0.28, 0.016 if k else 0.03, 0.004), INK, 0.0, false)
-	_obj = ""
-	anchor("HS-HALL-TIMETABLE", tt, ["VP-HALL-1"], 0.42)
-	_spot(Vector3(2.15, C - 0.2, -73.6), tt, WARM, 1.6, 26.0, false, 4.0)
-	# --- telephone of the shared line on the N wall, by the stairs (Veronica stands here)
-	var ph := Vector3(2.15, F + 1.42, -81.5 + TI * 0.5 + 0.08)
-	_obj = "telephone"
+	# --- telephone of the shared line and the bus timetable in a frame beside it (one zone, spec 3.2; source of
+	# GATE-04) on the N wall between the clock and the stairs
+	var ph := Vector3(1.95, F + 1.42, -81.5 + TI * 0.5 + 0.08)
+	_obj = "phone"
 	box(ph, Vector3(0.24, 0.34, 0.12), WALNUT.darkened(0.05), 0.0, false)
 	for bx in [-0.055, 0.055]:
 		ellipsoid(ph + Vector3(bx, 0.13, 0.07), Vector3(0.035, 0.035, 0.02), BRASS)
 	capsule(ph + Vector3(-0.15, 0.02, 0.06), ph + Vector3(-0.15, -0.14, 0.06), 0.022, _mat(IRON))         # receiver
 	box(ph + Vector3(0, -0.24, 0.02), Vector3(0.3, 0.03, 0.18), WALNUT.darkened(0.1), 0.0, false)        # shelf
+	var tt := Vector3(1.25, F + 1.5, -81.5 + TI * 0.5 + 0.03)
+	_obj = "bus_schedule"
+	box(tt, Vector3(0.48, 0.64, 0.03), WALNUT.darkened(0.1), 0.0, false)
+	box(tt + Vector3(0, 0, 0.018), Vector3(0.4, 0.55, 0.01), PAPER, 0.0, false, 0.08)
+	for k in 7:
+		box(tt + Vector3(0, 0.2 - k * 0.065, 0.025), Vector3(0.32 if k else 0.24, 0.014 if k else 0.028, 0.004), INK, 0.0, false)
 	_obj = ""
-	anchor("HS-HALL-PHONE", ph, ["VP-HALL-1"], 0.36)
+	anchor("HS-HALL-PHONE", (ph + tt) * 0.5, ["VP-HALL-1"], 0.6)
+	_spot(Vector3(1.6, C - 0.2, -79.4), (ph + tt) * 0.5, WARM, 1.8, 28.0, false, 4.0)
+	# --- mirror by the coat rack (S wall, between the window and the door)
+	var mi_ := Vector3(-2.05, F + 1.65, -72.0 - TX - 0.03)
+	_obj = "hall_mirror"
+	box(mi_, Vector3(0.6, 0.86, 0.04), WALNUT.darkened(0.1), 0.0, false)
+	box(mi_ + Vector3(0, 0, -0.022), Vector3(0.5, 0.76, 0.006), Color("#8E9A9C"), 0.0, false).material_override = _mat2(Color("#8E9A9C"), 0.06, 1.0, 0.05)
+	_obj = ""
+	anchor("HS-HALL-MIRROR", mi_, ["VP-HALL-1"], 0.4)
+	# --- Clara's suitcase by the stairs («пусть постоит у лестницы»)
+	var su := Vector3(2.2, F, -75.9)
+	_obj = "suitcase"
+	obox(su + Vector3(0, 0.2, 0), Vector3(0.62, 0.4, 0.2), Basis(Vector3.UP, 0.35), _mat(Color("#5E4632")))
+	obox(su + Vector3(0, 0.43, 0), Vector3(0.14, 0.04, 0.03), Basis(Vector3.UP, 0.35), _mat(Color("#3A2A20")))
+	_obj = ""
+	anchor("HS-HALL-SUITCASE", su + Vector3(0, 0.22, 0), ["VP-HALL-1"], 0.36)
 	# --- coat rack in the SW corner: two coats, one EMPTY hook («саквояж доктора висел здесь», act II)
 	var cr := Vector3(-3.85, F, -72.85)
 	_obj = "coatrack"
@@ -751,7 +763,7 @@ func _corridor() -> void:
 	box(Vector3(10.0, F + 0.01, -65.5), Vector3(0.9, 0.012, 16.0), CORR_RUNNER, 0.0, false)
 	# the study door (П18): walnut, a brass plate with the keyhole (English lock), under its sconce.
 	# Closed from the corridor; open in the study panoramas (hide_for / show_for).
-	var sd := Vector3(10.0, F, -57.0 + TI * 0.5 + 0.03)
+	var sd := Vector3(10.0, F, -57.0 - TI * 0.5 - 0.03)
 	_casing("z", -57.0, 10.0, 1.0, 2.25, TI * 0.5, WALNUT.darkened(0.2))
 	var closed := Node3D.new()
 	closed.set_meta("hide_for", ["VP-STUDY-1", "VP-STUDY-2"])
@@ -760,11 +772,11 @@ func _corridor() -> void:
 	_geo = closed
 	_obj = "study_door"
 	box(sd + Vector3(0, 1.125, 0), Vector3(0.98, 2.24, 0.05), WALNUT, 0.0, false)
-	box(sd + Vector3(0, 1.65, 0.03), Vector3(0.76, 0.75, 0.02), WALNUT.darkened(0.12), 0.0, false)
-	box(sd + Vector3(0, 0.55, 0.03), Vector3(0.76, 0.75, 0.02), WALNUT.darkened(0.12), 0.0, false)
+	box(sd + Vector3(0, 1.65, -0.03), Vector3(0.76, 0.75, 0.02), WALNUT.darkened(0.12), 0.0, false)
+	box(sd + Vector3(0, 0.55, -0.03), Vector3(0.76, 0.75, 0.02), WALNUT.darkened(0.12), 0.0, false)
 	_obj = "study_door_lock"
-	_keyhole(sd + Vector3(0.36, 1.05, 0.04), 0.0)
-	box(sd + Vector3(0, 1.62, 0.045), Vector3(0.22, 0.07, 0.01), BRASS, 0.0, false, 0.1)                  # name plate
+	_keyhole(sd + Vector3(0.36, 1.05, -0.04), 0.0)
+	box(sd + Vector3(0, 1.62, -0.045), Vector3(0.22, 0.07, 0.01), BRASS, 0.0, false, 0.1)                 # name plate
 	_obj = ""
 	_geo = prev
 	var opened := Node3D.new()
@@ -773,7 +785,7 @@ func _corridor() -> void:
 	_geo = opened
 	_leaf("z", -57.0, 10.0, 1.0, 2.25, "open", -1, -1, WALNUT)
 	_geo = prev
-	anchor("HS-CORR-STUDYDOOR", sd + Vector3(0, 1.12, 0.05), ["VP-CORR-1"], 0.6)
+	anchor("HS-CORR-STUDYDOOR", sd + Vector3(0, 1.12, -0.05), ["VP-CORR-1"], 0.6)
 	_lamp_shade(Vector3(10.0, F + 2.55, -57.0 + TI * 0.5 + 0.1), Vector3(0.16, 0.12, 0.1), 2.4)
 	_spot(Vector3(10.0, F + 2.5, -57.5), sd + Vector3(0, 1.1, 0), WARM, 3.5, 40.0, true, 4.0)
 	# Felix's door (secretary's office, П27 — locked for the whole zone): its own brass plate
@@ -783,7 +795,7 @@ func _corridor() -> void:
 	box(fd + Vector3(0, 1.1, 0), Vector3(0.05, 2.18, 0.93), WALNUT.darkened(0.05), 0.0, false)
 	_keyhole(fd + Vector3(-0.04, 1.05, 0.34), 270.0)
 	_obj = ""
-	anchor("HS-CORR-FELIXDOOR", fd + Vector3(-0.05, 1.1, 0), ["VP-CORR-1"], 0.55)
+	anchor("HS-CORR-SECRDOOR", fd + Vector3(-0.05, 1.1, 0), ["VP-CORR-1"], 0.55)
 	# window onto the tower (Q-TOWER): the west window next to the study end
 	anchor("HS-CORR-WINDOW", Vector3(9.0 + 0.1, 2.5, -59.17), ["VP-CORR-1"], 0.3)
 	_omni(Vector3(10.0, F + 2.4, -66.0), Color("#D8D2C6"), 0.45, 7.0, false)
@@ -807,66 +819,66 @@ func _living() -> void:
 	], LIV_WALL)
 	_rug(-11.6, -5.4, -83.2, -79.6, LIV_RUG)
 	_casing("x", -4.5, -80.2, 1.1, 2.25, TI * 0.5, WALNUT.darkened(0.2))
-	# --- fireplace on the S wall under the west chimney: chimney breast, ivory tile frame of 12 tiles around the
-	# portal, 4 EMPTY sockets (dark, rough plaster), wind rose above the frame (N up), mantel shelf with the box and
-	# the hand mirror; poker on its stand; the firewood basket with 4 tiles wrapped in newspaper (7 October)
+	# --- fireplace on the S wall under the west chimney (spec 3.6): the portal, above it a 3×3 tile panel with the
+	# wind rose in the centre (N up, E to the viewer's right = world west), 4 EMPTY sockets N / NE / E / SE (dark,
+	# rough plaster); mantel shelf at ~1.95 m with the box (left) and the hand mirror (right); poker on its stand;
+	# tiles on the hearth stone and in the firewood basket, wrapped in newspaper (7 October)
 	var fx := -6.5
 	var fz := -78.0 - TI * 0.5
 	box(Vector3(fx, (F + C) * 0.5, fz - 0.45), Vector3(2.6, CH, 0.9), LIV_WALL.darkened(0.05))            # breast
 	var face := fz - 0.9
 	_obj = "fireplace"
 	box(Vector3(fx, F + 0.03, face - 0.4), Vector3(2.2, 0.06, 0.8), STONE)                                 # hearth
-	box(Vector3(fx, F + 0.55, face + 0.2), Vector3(1.2, 1.0, 0.4), Color("#141210"), 0.0, false)         # firebox
-	box(Vector3(fx, F + 0.12, face + 0.05), Vector3(1.0, 0.12, 0.3), IRON, 0.0, false)                   # grate
-	_obj = ""
-	var tiles := []
-	for k in 6:
-		tiles.append(Vector2(fx - 0.66 + 0.11 + k * 0.22, F + 1.0 + 0.13))      # top row
-	for k in 3:
-		tiles.append(Vector2(fx - 0.77, F + 0.13 + k * 0.33 + 0.1))           # left column
-		tiles.append(Vector2(fx + 0.77, F + 0.13 + k * 0.33 + 0.1))           # right column
-	var empty := [1, 4, 8, 9]                 # top 2, top 5, left 3rd, right 3rd (see the order above)
-	for i in tiles.size():
-		var t: Vector2 = tiles[i]
-		if i in empty:
-			_obj = "tile_socket_%d" % (empty.find(i) + 1)
-			box(Vector3(t.x, t.y, face - 0.005), Vector3(0.2, 0.2, 0.02), Color("#5B524A"), 0.0, false)   # rough plaster
-			box(Vector3(t.x, t.y, face - 0.012), Vector3(0.16, 0.16, 0.01), Color("#3A332D"), 0.0, false)
+	box(Vector3(fx, F + 0.44, face - 0.006), Vector3(1.2, 0.86, 0.012), Color("#141210"), 0.0, false)     # firebox (opening)
+	box(Vector3(fx, F + 0.88, face - 0.02), Vector3(1.4, 0.06, 0.04), IRON, 0.0, false)
+	box(Vector3(fx, F + 0.12, face - 0.1), Vector3(0.9, 0.12, 0.2), IRON, 0.0, false)                    # grate
+	_obj = "tile_frame"
+	box(Vector3(fx, F + 1.39, face - 0.004), Vector3(0.9, 0.9, 0.008), Color("#B8AE98"), 0.0, false)       # panel bed
+	var cells := {"NW": [1, 1], "N": [0, 1], "NE": [-1, 1], "W": [1, 0], "E": [-1, 0], "SW": [1, -1], "S": [0, -1], "SE": [-1, -1]}
+	for dir_ in cells:
+		var cx := fx + float(cells[dir_][0]) * 0.27
+		var cy := F + 1.39 + float(cells[dir_][1]) * 0.27
+		if dir_ in ["N", "NE", "E", "SE"]:
+			_obj = "tile_socket_" + dir_
+			box(Vector3(cx, cy, face - 0.01), Vector3(0.25, 0.25, 0.012), Color("#5B524A"), 0.0, false)  # rough plaster
+			box(Vector3(cx, cy, face - 0.018), Vector3(0.19, 0.19, 0.006), Color("#3A332D"), 0.0, false)
 		else:
 			_obj = "tile_frame"
-			box(Vector3(t.x, t.y, face - 0.02), Vector3(0.2, 0.2, 0.04), IVORY.darkened(0.04), 0.0, false, 0.05)
-			box(Vector3(t.x, t.y, face - 0.042), Vector3(0.1, 0.02, 0.005), Color("#6E7A86"), 45.0, false)   # glaze ornament stroke
-	_obj = "tile_frame"
-	box(Vector3(fx, F + 0.66, face + 0.0), Vector3(1.78, 1.32, 0.02), Color("#B8AE98"), 0.0, false)        # frame bed
+			box(Vector3(cx, cy, face - 0.025), Vector3(0.24, 0.24, 0.04), IVORY.darkened(0.04), 0.0, false, 0.05)
+			box(Vector3(cx, cy, face - 0.047), Vector3(0.12, 0.022, 0.005), Color("#6E7A86"), 45.0, false)   # ornament stroke
 	_obj = "wind_rose"
-	disc(Vector3(fx, F + 1.62, face - 0.02), 0.13, 0.02, 0.0, IVORY.darkened(0.15))
+	box(Vector3(fx, F + 1.39, face - 0.02), Vector3(0.24, 0.24, 0.03), IVORY.darkened(0.12), 0.0, false)
 	for k in 4:
-		obox(Vector3(fx, F + 1.62, face - 0.035) + Vector3(sin(TAU * k / 4.0), cos(TAU * k / 4.0), 0) * 0.1, Vector3(0.035, 0.12, 0.01),
+		obox(Vector3(fx, F + 1.39, face - 0.04) + Vector3(sin(TAU * k / 4.0), cos(TAU * k / 4.0), 0) * 0.06, Vector3(0.03, 0.1, 0.01),
 			Basis(Vector3.FORWARD, -TAU * k / 4.0), _mat(BRASS if k == 0 else Color("#7D7466")))
 	_obj = ""
-	box(Vector3(fx, F + 1.42, face - 0.12), Vector3(2.0, 0.07, 0.34), WALNUT.darkened(0.05))              # mantel shelf
-	box(Vector3(fx, F + 1.34, face - 0.06), Vector3(1.9, 0.1, 0.14), WALNUT.darkened(0.15), 0.0, false)
-	anchor("HS-LIV-FIREPLACE", Vector3(fx, F + 0.65, face - 0.1), ["VP-LIV-1"], 1.0)
+	box(Vector3(fx, F + 1.92, face - 0.14), Vector3(2.1, 0.07, 0.36), WALNUT.darkened(0.05))              # mantel shelf
+	box(Vector3(fx, F + 1.84, face - 0.06), Vector3(2.0, 0.1, 0.14), WALNUT.darkened(0.15), 0.0, false)
+	anchor("HS-LIV-FIREPLACE", Vector3(fx, F + 0.85, face - 0.1), ["VP-LIV-1"], 1.0)
 	_plan["landmarks"].append({"room": "liv", "icon": "fireplace", "x": fx, "z": -79.0})
-	# mantel box (LIV-02): walnut with brass inlay points, on the light
-	var mb := Vector3(fx - 0.62, F + 1.455, face - 0.16)
+	# mantel box (LIV-02): walnut with brass inlay points, on the light — viewer's left (world east)
+	var mb := Vector3(fx + 0.68, F + 1.955, face - 0.16)
 	_obj = "mantel_box"
 	box(mb + Vector3(0, 0.07, 0), Vector3(0.3, 0.14, 0.2), WALNUT.lightened(0.08), 0.0, false)
 	box(mb + Vector3(0, 0.145, 0), Vector3(0.31, 0.012, 0.21), BRASS, 0.0, false, 0.08)
 	for k in 4:
 		ellipsoid(mb + Vector3(-0.1 + k * 0.066, 0.155, 0.0), Vector3(0.012, 0.006, 0.012), IVORY)
 	_obj = ""
-	anchor("HS-LIV-MANTELBOX", mb + Vector3(0, 0.08, 0), ["VP-LIV-1"], 0.26)
-	# hand mirror (IT-HAND-MIRROR) lying on the shelf, the other end
-	var mr := Vector3(fx + 0.66, F + 1.47, face - 0.18)
+	anchor("HS-LIV-BOX", mb + Vector3(0, 0.08, 0), ["VP-LIV-1"], 0.26)
+	# hand mirror (IT-HAND-MIRROR) standing on the shelf, viewer's right
+	var mr := Vector3(fx - 0.72, F + 1.955, face - 0.2)
 	_obj = "hand_mirror"
-	disc(mr + Vector3(0, 0.06, 0), 0.07, 0.012, 200.0, Color("#C9D4D6"), 0.25)
-	obox(mr + Vector3(0, 0.06, 0), Vector3(0.16, 0.16, 0.008), Basis(Vector3.UP, deg_to_rad(-200)), _mat2(Color("#9AA4A6"), 0.1, 0.9))
-	capsule(mr + Vector3(0.0, 0.0, 0.0), mr + Vector3(0.0, -0.0, 0.0) + Vector3(0.1, -0.04, 0.0), 0.012, _mat(IVORY.darkened(0.1)))
+	disc(mr + Vector3(0, 0.12, 0), 0.075, 0.012, 200.0, Color("#C9D4D6"), 0.25)
+	capsule(mr + Vector3(0, 0.0, 0.0), mr + Vector3(0, 0.05, 0.0), 0.014, _mat(IVORY.darkened(0.1)))
 	_obj = ""
-	anchor("HS-LIV-MIRROR", mr + Vector3(0, 0.05, 0), ["VP-LIV-1"], 0.24)
+	anchor("HS-LIV-MIRROR", mr + Vector3(0, 0.1, 0), ["VP-LIV-1"], 0.22)
+	# newspaper bundle with a tile corner on the hearth stone
+	_obj = "hearth_tiles"
+	obox(Vector3(fx + 0.75, F + 0.09, face - 0.45), Vector3(0.26, 0.05, 0.26), Basis(Vector3.UP, 0.4), _mat(NEWSPRINT, 0.05))
+	obox(Vector3(fx + 0.68, F + 0.12, face - 0.38), Vector3(0.1, 0.02, 0.1), Basis(Vector3.UP, 0.8), _mat(IVORY.darkened(0.04), 0.05))
+	_obj = ""
 	# poker on its stand right of the hearth (IT-POKER)
-	var pk := Vector3(fx + 1.2, F, face - 0.3)
+	var pk := Vector3(fx + 1.0, F, face - 0.3)
 	_obj = "poker"
 	cyl(pk, 0.09, 0.03, IRON, false, 10)
 	cyl(pk, 0.015, 0.78, IRON, false, 6)
@@ -886,7 +898,7 @@ func _living() -> void:
 			_mat(NEWSPRINT, 0.05))
 	obox(bk + Vector3(0.0, 0.5, -0.06), Vector3(0.24, 0.05, 0.24), Basis(Vector3.UP, 1.1) * Basis(Vector3.RIGHT, -0.2), _mat(NEWSPRINT.darkened(0.06)))
 	_obj = ""
-	_spot(Vector3(fx, C - 0.12, -81.0), Vector3(fx, F + 0.9, face), WARM, 5.0, 34.0, true, 5.5)
+	_spot(Vector3(fx, C - 0.12, -81.0), Vector3(fx, F + 1.2, face), WARM, 5.0, 38.0, true, 5.5)
 	# bell cord (silent; KIT-01): maple — the only vertical of that colour, on the S wall west of the fireplace
 	var bc := Vector3(-9.3, 0, -78.0 - TI * 0.5 - 0.05)
 	_obj = "bell_cord"
@@ -894,7 +906,7 @@ func _living() -> void:
 	box(Vector3(bc.x, C - 0.9, bc.z), Vector3(0.07, 1.6, 0.02), MAPLE, 0.0, false)
 	cyl(Vector3(bc.x, C - 1.95, bc.z - 0.02), 0.05, 0.24, MAPLE.darkened(0.15), false, 10, 0.02)
 	_obj = ""
-	anchor("HS-LIV-BELLCORD", Vector3(bc.x, C - 1.2, bc.z), ["VP-LIV-2"], 0.55)
+	anchor("HS-LIV-BELLCORD", Vector3(bc.x, C - 1.2, bc.z), ["VP-LIV-1"], 0.55)
 	# --- the window end (LIV-2): small table with the family album, the framed copy of «Мастерская, 1901» above
 	var at_ := Vector3(-14.25, F, -81.0)
 	cyl(at_, 0.05, 0.72, FURN, true, 8)
@@ -913,7 +925,7 @@ func _living() -> void:
 	for fzz in [-0.15, 0.1]:
 		box(pf + Vector3(0.027, 0.02, fzz), Vector3(0.01, 0.2, 0.07), Color("#4A3B2A"), 0.0, false)      # figures
 	_obj = ""
-	anchor("HS-LIV-PHOTOCOPY", pf, ["VP-LIV-2"], 0.4)
+	anchor("HS-LIV-FRAME", pf, ["VP-LIV-2"], 0.4)
 	_spot(Vector3(-12.6, C - 0.2, -81.0), at_ + Vector3(0, 1.1, 0), WARM, 2.8, 32.0, true, 5.0)
 	# floor lamp (торшер) — the warm light of the room
 	var fl := Vector3(-13.9, F, -83.2)
@@ -922,10 +934,10 @@ func _living() -> void:
 	cyl(fl + Vector3(0, 1.45, 0), 0.22, 0.28, LAMP, false, 14, 0.14).material_override = _mat(LAMP, 2.2)
 	_omni(fl + Vector3(0, 1.4, 0.2), WARM, 1.0, 5.0, false)
 	# sofa and armchairs facing the fireplace (background: matte, darker)
-	box(Vector3(-6.6, F + 0.22, -82.9), Vector3(2.0, 0.44, 0.8), Color("#4B3A30"))
-	box(Vector3(-6.6, F + 0.6, -83.25), Vector3(2.0, 0.5, 0.18), Color("#4B3A30"), 0.0, false)
-	for ax_ in [-8.6, -4.9]:
-		box(Vector3(ax_ + 0.15, F + 0.22, -80.6), Vector3(0.75, 0.44, 0.75), Color("#45382E"))
+	box(Vector3(-6.6, F + 0.22, -83.3), Vector3(2.0, 0.44, 0.7), Color("#4B3A30"))
+	box(Vector3(-6.6, F + 0.6, -83.55), Vector3(2.0, 0.5, 0.16), Color("#4B3A30"), 0.0, false)
+	for az_ in [-80.4, -82.2]:
+		box(Vector3(-9.4, F + 0.22, az_), Vector3(0.75, 0.44, 0.75), Color("#45382E"))
 	# salon double door (boundary) and the orangery glass door (swollen, П11) on the N wall
 	_casing("z", -84.0 + TX, -12.3, 1.5, 2.4, 0.01, WALNUT.darkened(0.2))
 	_obj = "salon_door"
@@ -941,8 +953,8 @@ func _living() -> void:
 	_obj = ""
 	og.name = "OrangeryDoor"
 	anchor("HS-LIV-ORANGERY", Vector3(-7.6, F + 1.15, -84.0 + TX + 0.04), ["VP-LIV-2"], 0.62)
-	_omni(Vector3(-9.5, F + 2.2, -81.0), Color("#E9DFCF"), 0.35, 8.0, false)            # fill
-	_mark("VP-LIV-1", "VP-HALL-1", Vector3(-4.9, F, -80.2))
+	_omni(Vector3(-9.5, F + 2.2, -81.0), Color("#E9DFCF"), 0.75, 9.0, false)            # fill
+	_mark("VP-LIV-1", "VP-HALL-1", Vector3(-4.55, F, -80.0))
 	_mark("VP-LIV-1", "VP-LIV-2", Vector3(-9.4, F, -81.9))
 	_mark("VP-LIV-2", "VP-LIV-1", Vector3(-9.2, F, -81.5))
 
@@ -970,7 +982,10 @@ func _dining() -> void:
 	_obj = "buffet"
 	box(Vector3(bx, F + 0.45, bz), Vector3(2.0, 0.9, 0.5), WALNUT)
 	box(Vector3(bx, F + 0.93, bz + 0.02), Vector3(2.06, 0.06, 0.56), WALNUT.darkened(0.1))
-	box(Vector3(bx, F + 1.52, bz - 0.06), Vector3(1.9, 1.12, 0.36), WALNUT.darkened(0.05))
+	box(Vector3(bx, F + 1.52, bz - 0.22), Vector3(1.9, 1.12, 0.04), WALNUT.darkened(0.25))                # back (inside darker)
+	for sx_ in [-0.93, 0.93]:
+		box(Vector3(bx + sx_, F + 1.52, bz - 0.06), Vector3(0.04, 1.12, 0.36), WALNUT.darkened(0.05))
+	box(Vector3(bx, F + 1.86, bz - 0.06), Vector3(1.9, 0.025, 0.34), WALNUT.darkened(0.15), 0.0, false)   # upper shelf
 	box(Vector3(bx, F + 2.12, bz - 0.04), Vector3(2.04, 0.08, 0.44), WALNUT.darkened(0.15))
 	box(Vector3(bx, F + 1.52, bz + 0.13), Vector3(1.78, 1.0, 0.01), Color.WHITE, 0.0, false).material_override = _mat2(Color("#C9D4D6"), 0.05, 0.9, 0.0, 0.18)
 	box(Vector3(bx, F + 1.3, bz), Vector3(1.8, 0.025, 0.3), WALNUT.lightened(0.1), 0.0, false)         # cup shelf
@@ -1017,13 +1032,13 @@ func _dining() -> void:
 	box(lc, Vector3(1.0, 0.04, 0.12), IRON.lightened(0.1), 0.0, false)
 	for k in 3:
 		_lamp_shade(lc + Vector3(-0.42 + k * 0.42, -0.06, 0), Vector3(0.08, 0.1, 0.08), 2.4)
-	_omni(lc + Vector3(0, -0.2, 0), WARM, 1.1, 5.0, true)
+	_omni(lc + Vector3(0, -0.2, 0), WARM, 1.1, 5.0, false)
 	_omni(Vector3(-6.0, F + 2.2, -75.0), Color("#E4D8CC"), 0.3, 6.0, false)
 	# the billiard door, ajar: Julian's warm light beyond (boundary of the zone, one line)
 	_obj = "billiard_door"
 	_leaf("z", -72.0 + TI * 0.5, -12.4, 1.0, 2.2, "ajar", 1, 1, WALNUT)
 	_obj = ""
-	anchor("HS-DIN-BILLIARD", Vector3(-12.4, F + 1.1, -72.0), ["VP-DIN-1"], 0.6)
+	anchor("HS-DIN-BILLIARDDOOR", Vector3(-12.4, F + 1.1, -72.0), ["VP-DIN-1"], 0.6)
 	# the servery passage door: open
 	_leaf("z", -72.0 + TI * 0.5, -7.5, 1.0, 2.2, "open", 1, 1, WALNUT)
 	_mark("VP-DIN-1", "VP-HALL-1", Vector3(-4.2, F, -74.95))
@@ -1091,7 +1106,7 @@ func _kitchen() -> void:
 	box(Vector3(-12.0 + TI * 0.5 + 0.03, F + 0.9, -58.0), Vector3(0.05, 1.78, 0.88), FURN_LIGHT.darkened(0.1), 0.0, false)
 	_keyhole(Vector3(-12.0 + TI * 0.5 + 0.06, F + 0.95, -57.66), 90.0)
 	_obj = ""
-	anchor("HS-KIT-PANTRYDOOR", Vector3(-12.0 + TI * 0.5 + 0.05, F + 0.8, -58.0), ["VP-KIT-1"], 0.5)
+	anchor("HS-KIT-PANTRY", Vector3(-12.0 + TI * 0.5 + 0.05, F + 0.8, -58.0), ["VP-KIT-1"], 0.5)
 	_casing("z", -63.0, -10.9, 0.9, 2.0, TI * 0.5, FURN_LIGHT)
 	_obj = "cellar_door"
 	box(Vector3(-10.9, F + 1.0, -63.0 + TI * 0.5 + 0.03), Vector3(0.88, 1.98, 0.05), Color("#3E3A33"), 0.0, false)
@@ -1099,7 +1114,7 @@ func _kitchen() -> void:
 		box(Vector3(-10.9, F + yy, -63.0 + TI * 0.5 + 0.06), Vector3(0.84, 0.05, 0.02), IRON, 0.0, false)
 	_keyhole(Vector3(-10.58, F + 1.0, -63.0 + TI * 0.5 + 0.07), 180.0)
 	_obj = ""
-	anchor("HS-KIT-CELLARDOOR", Vector3(-10.9, F + 1.0, -63.0 + TI * 0.5 + 0.06), ["VP-KIT-1"], 0.55)
+	anchor("HS-KIT-CELLAR", Vector3(-10.9, F + 1.0, -63.0 + TI * 0.5 + 0.06), ["VP-KIT-1"], 0.55)
 	# --- table under the lamp: Marta's book (open), the purse, a fan of receipts (KIT-02, LL-4)
 	var tc := Vector3(-8.75, F, -58.5)
 	_table(tc, 1.5, 0.95, 0.78, FURN_LIGHT, Color("#3F3A35"))
@@ -1108,14 +1123,16 @@ func _kitchen() -> void:
 	box(bk, Vector3(0.52, 0.012, 0.37), Color("#3A2620"), 0.0, false)
 	for sxx in [-1.0, 1.0]:
 		obox(bk + Vector3(sxx * 0.125, 0.012, 0), Vector3(0.245, 0.012, 0.34), Basis(Vector3.FORWARD, deg_to_rad(sxx * 5.0)), _page_material())
+	_obj = "drawer"                                   # the purse lies in the half-open drawer (spec 3.9)
+	box(tc + Vector3(0.35, 0.66, -0.62), Vector3(0.5, 0.12, 0.3), FURN_LIGHT.darkened(0.1), 0.0, false)
 	_obj = "marta_purse"
-	ellipsoid(tc + Vector3(0.45, 0.83, -0.18), Vector3(0.1, 0.05, 0.07), Color("#5B3A2A"))
-	box(tc + Vector3(0.45, 0.875, -0.18), Vector3(0.12, 0.012, 0.015), BRASS, 0.0, false)
+	ellipsoid(tc + Vector3(0.35, 0.73, -0.64), Vector3(0.09, 0.04, 0.06), Color("#5B3A2A"))
+	box(tc + Vector3(0.35, 0.77, -0.64), Vector3(0.1, 0.01, 0.012), BRASS, 0.0, false)
 	_obj = "receipts"
 	for k in 4:
 		obox(tc + Vector3(0.42, 0.792 + k * 0.002, 0.18), Vector3(0.1, 0.002, 0.16), Basis(Vector3.UP, -0.5 + k * 0.3), _mat(PAPER.darkened(0.04 * k), 0.05))
 	_obj = ""
-	anchor("HS-KIT-BOOK", tc + Vector3(0.05, 0.82, 0), ["VP-KIT-1"], 0.48)
+	anchor("HS-KIT-LEDGER", tc + Vector3(0.0, 0.82, -0.1), ["VP-KIT-1"], 0.48)
 	_chair(tc + Vector3(-0.3, 0, 0.75), 0.0, FURN_LIGHT)
 	_chair(tc + Vector3(0.4, 0, -0.75), 180.0, FURN_LIGHT)
 	_lamp_shade(tc + Vector3(0, 2.25, 0), Vector3(0.36, 0.14, 0.36), 2.4)
@@ -1124,24 +1141,26 @@ func _kitchen() -> void:
 	# --- E wall: price list and postal rates (KIT-02), the range with the kettle (sediment; STUDY-01), the spice
 	# shelf with the ONE empty clear jar (IT-JAR) among filled, opaque ones
 	var plst := Vector3(-5.5 - TX - 0.025, F + 1.6, -61.4)
-	_obj = "price_list"
-	box(plst, Vector3(0.02, 0.72, 0.52), PAPER, 0.0, false, 0.05)
-	for k in 9:
-		box(plst + Vector3(-0.012, 0.26 - k * 0.06, 0), Vector3(0.004, 0.012 if k else 0.025, 0.4 if k else 0.3), INK, 0.0, false)
+	for sheet in [["price_list", -0.3, 0.72], ["postal_fees", 0.32, 0.5]]:
+		_obj = str(sheet[0])
+		var sc: Vector3 = plst + Vector3(0, 0.0, float(sheet[1]))
+		box(sc, Vector3(0.02, float(sheet[2]), 0.48), PAPER, 0.0, false, 0.05)
+		for k in int(float(sheet[2]) / 0.07):
+			box(sc + Vector3(-0.012, float(sheet[2]) * 0.38 - k * 0.06, 0), Vector3(0.004, 0.012 if k else 0.025, 0.36 if k else 0.28), INK, 0.0, false)
 	_obj = ""
-	anchor("HS-KIT-PRICELIST", plst, ["VP-KIT-1"], 0.42)
+	anchor("HS-KIT-NOTICES", plst, ["VP-KIT-1"], 0.5)
 	var rg := Vector3(-5.5 - TX - 0.4, F, -59.1)
 	box(rg + Vector3(0, 0.42, 0), Vector3(0.78, 0.84, 1.3), IRON.lightened(0.04))                               # range
 	box(rg + Vector3(0, 0.86, 0), Vector3(0.8, 0.04, 1.32), IRON.lightened(0.12), 0.0, false)
 	box(rg + Vector3(0.15, 2.0, 0), Vector3(0.5, 0.5, 1.4), IRON.lightened(0.06), 0.0, false)                     # hood
-	_obj = "kettle"
+	_obj = "teapot"
 	var kt := rg + Vector3(-0.08, 0.88, 0.25)
 	cyl(kt, 0.12, 0.16, Color("#8E6A45"), false, 16, 0.09)
 	ellipsoid(kt + Vector3(0, 0.17, 0), Vector3(0.09, 0.05, 0.09), Color("#8E6A45"))
 	capsule(kt + Vector3(-0.08, 0.08, 0), kt + Vector3(-0.2, 0.16, 0), 0.016, _mat(Color("#8E6A45")))           # spout
 	torus_at(kt + Vector3(0, 0.25, 0), 0.07, 0.085, _mat(Color("#5A4A3A")))
 	_obj = ""
-	anchor("HS-KIT-KETTLE", kt + Vector3(0, 0.12, 0), ["VP-KIT-1"], 0.3)
+	anchor("HS-KIT-TEAPOT", kt + Vector3(0, 0.12, 0), ["VP-KIT-1"], 0.3)
 	var sp := Vector3(-5.5 - TX - 0.12, F + 1.45, -56.3)
 	box(sp, Vector3(0.22, 0.03, 0.95), FURN_LIGHT, 0.0, false)
 	box(sp + Vector3(0, 0.36, 0), Vector3(0.22, 0.03, 0.95), FURN_LIGHT, 0.0, false)
@@ -1163,7 +1182,7 @@ func _kitchen() -> void:
 	# sink under the window, a dresser by the pantry door
 	box(Vector3(-8.8, F + 0.42, -53.0 - TX - 0.3), Vector3(1.6, 0.84, 0.6), Color("#8E8A80"))
 	box(Vector3(-11.55, F + 0.9, -55.0), Vector3(0.6, 1.8, 1.6), FURN_LIGHT)
-	_omni(Vector3(-8.8, F + 2.3, -58.0), Color("#EFE9DC"), 0.55, 8.0, false)       # the lightest room: fill
+	_omni(Vector3(-8.8, F + 2.3, -58.0), Color("#EFE9DC"), 1.0, 9.0, false)       # the lightest room: fill
 	_mark("VP-KIT-1", "VP-DIN-1", Vector3(-7.4, F + 0.5, -62.6))
 
 
@@ -1201,16 +1220,24 @@ func _study() -> void:
 	box(dk + Vector3(-0.05, 0.785, -0.2), Vector3(0.42, 0.006, 0.54), Color("#D9DDE0"), 0.0, false, 0.04)
 	for k in 4:
 		box(dk + Vector3(-0.15 + k * 0.06, 0.789, -0.2), Vector3(0.008, 0.002, 0.38), Color("#5C6E8C"), 0.0, false)   # mirrored strokes
-	_obj = "tarn_cup"
+	_obj = "cup"
 	var cp := dk + Vector3(-0.32, 0.772, -0.66)
 	cyl(cp, 0.09, 0.012, IVORY.darkened(0.05), false, 18)
 	cyl(cp + Vector3(0, 0.012, 0), 0.055, 0.095, IVORY, false, 18, 0.07)
 	cyl(cp + Vector3(0, 0.1, 0), 0.05, 0.004, Color("#3B2A1E"), false, 14)              # dark sediment ring
 	box(cp + Vector3(0, 0.095, 0.06), Vector3(0.13, 0.012, 0.01), Color("#6E5A40"), 0.0, false)
-	_obj = "clip_folder"
+	_obj = "clips"
 	obox(dk + Vector3(0.18, 0.79, -0.62), Vector3(0.3, 0.03, 0.4), Basis(Vector3.UP, 0.12), _mat(Color("#B49A6A"), 0.04))
 	_obj = "diary"
 	obox(dk + Vector3(0.22, 0.79, 0.05), Vector3(0.18, 0.035, 0.25), Basis(Vector3.UP, -0.2), _mat(Color("#5A2328")))
+	_obj = "tile_sketch"                             # the sketch of the tiles (Ф-I-2), loose sheet by the lamp
+	obox(dk + Vector3(0.18, 0.776, 0.48), Vector3(0.21, 0.004, 0.28), Basis(Vector3.UP, 0.25), _mat(PAPER.darkened(0.04), 0.05))
+	for k in 3:
+		for j in 3:
+			obox(dk + Vector3(0.12 + k * 0.05, 0.779, 0.42 + j * 0.05), Vector3(0.04, 0.002, 0.04), Basis(Vector3.UP, 0.25), _mat(INK if (k + j) % 2 else Color("#6E7A86")))
+	_obj = "photo"                                   # photo of Tarn in a small frame at the far edge
+	obox(dk + Vector3(0.36, 0.86, -0.25), Vector3(0.03, 0.18, 0.14), Basis(Vector3.FORWARD, 0.15), _mat(WALNUT.darkened(0.1)))
+	obox(dk + Vector3(0.345, 0.86, -0.25), Vector3(0.01, 0.14, 0.1), Basis(Vector3.FORWARD, 0.15), _mat(Color("#8E7A5E")))
 	_obj = ""
 	anchor("HS-STUDY-DESK", dk + Vector3(-0.1, 0.8, 0.0), ["VP-STUDY-1"], 1.0)
 	_chair(dk + Vector3(0.85, 0, 0), 270.0, LEATHER.darkened(0.2))
@@ -1233,7 +1260,7 @@ func _study() -> void:
 		ellipsoid(eye + owl_b * Vector3(0, 0, -0.008), Vector3(0.016, 0.016, 0.008), Color("#101418")).material_override = _mat2(Color("#101418"), 0.05, 1.0, 0.0)
 	box(ow + owl_b * Vector3(0, 0.36, -0.09), Vector3(0.02, 0.035, 0.02), IVORY.darkened(0.2), 0.0, false)   # beak
 	_obj = ""
-	anchor("HS-STUDY-OWL", ow + Vector3(0, 0.26, 0), ["VP-STUDY-1"], 0.28)
+	anchor("HS-STUDY-MIDNIGHT", ow + Vector3(0, 0.26, 0), ["VP-STUDY-1"], 0.28)
 	_plan["landmarks"].append({"room": "study", "icon": "owl", "x": 15.2, "z": -51.5})
 	# desk lamp (green banker's lamp) and its light — the warm centre of the study
 	var lp := dk + Vector3(0.25, 0.77, 0.75)
@@ -1243,7 +1270,8 @@ func _study() -> void:
 	_lamp_shade(lp + Vector3(-0.08, 0.31, 0), Vector3(0.14, 0.02, 0.26), 2.6)
 	_spot(lp + Vector3(-0.1, 0.32, 0), dk + Vector3(-0.2, 0.77, -0.1), WARM, 3.6, 62.0, true, 2.5)
 	_spot(Vector3(13.6, C - 0.15, -52.2), ow + Vector3(0, 0.25, 0), WARM, 2.2, 14.0, false, 4.0)       # the owl's own light
-	_omni(Vector3(13.0, F + 2.3, -51.0), Color("#D8C9B4"), 0.4, 8.0, false)                            # fill (darkest room)
+	_omni(Vector3(13.0, F + 2.3, -51.0), Color("#D8C9B4"), 0.9, 9.0, false)                            # fill (darkest room)
+	_omni(Vector3(12.0, F + 2.2, -55.0), Color("#D8C9B4"), 0.5, 5.0, false)
 	# bookcases: N wall and the tower wall (the future cabinet-door), books as blocks
 	_bookcase(Vector3(13.9, F, -57.0 + TI * 0.5 + 0.2), 3.4, 2.4, 180.0, 11)
 	_bookcase(Vector3(10.0 + 0.21, F, -53.75), 4.2, 2.6, 90.0, 12)
@@ -1252,9 +1280,9 @@ func _study() -> void:
 	_casing("z", -57.0, 15.6, 0.9, 2.2, TI * 0.5, WALNUT.darkened(0.25))
 	_obj = "secretary_door"
 	box(Vector3(15.6, F + 1.1, -57.0 + TI * 0.5 + 0.03), Vector3(0.88, 2.18, 0.05), WALNUT.darkened(0.05), 0.0, false)
-	_keyhole(Vector3(15.9, F + 1.05, -57.0 + TI * 0.5 + 0.06), 0.0)
+	_keyhole(Vector3(15.9, F + 1.05, -57.0 + TI * 0.5 + 0.06), 180.0)
 	_obj = ""
-	anchor("HS-STUDY-SECDOOR", Vector3(15.6, F + 1.1, -57.0 + TI * 0.5 + 0.05), ["VP-STUDY-2"], 0.55)
+	anchor("HS-STUDY-ADJDOOR", Vector3(15.6, F + 1.1, -57.0 + TI * 0.5 + 0.05), ["VP-STUDY-2"], 0.55)
 	# safe (code — act II): iron box with a brass dial on the W wall south of the tower
 	var sf := Vector3(9.0 + TX + 0.3, F, -50.2)
 	_obj = "safe"
@@ -1262,7 +1290,7 @@ func _study() -> void:
 	disc(sf + Vector3(0.3, 0.55, 0), 0.07, 0.02, 90.0, BRASS)
 	box(sf + Vector3(0.3, 0.35, 0.15), Vector3(0.02, 0.04, 0.1), BRASS, 0.0, false)
 	_obj = ""
-	anchor("HS-STUDY-SAFE", sf + Vector3(0.1, 0.5, 0), ["VP-STUDY-2"], 0.45)
+	anchor("HS-STUDY-SAFE", sf + Vector3(0.31, 0.5, 0), ["VP-STUDY-2"], 0.45)
 	# the alcove SE: arch with curtains, the untouched bed, a coat on the hook (new world fact, writer.md)
 	var al_x := 13.4
 	box(Vector3(al_x, F + 2.75, -46.2), Vector3(0.14, 0.9, 3.9), STUDY_WALL.darkened(0.1), 0.0, false)        # arch lintel
@@ -1271,16 +1299,18 @@ func _study() -> void:
 		box(Vector3(al_x + 0.08, F + 1.2, cz), Vector3(0.05, 2.3, 0.5), Color("#4A3530"), 0.0, false)          # curtains
 	_obj = "alcove_bed"
 	box(Vector3(15.6, F + 0.25, -45.6), Vector3(2.0, 0.5, 1.6), FURN)
-	box(Vector3(15.6, F + 0.52, -45.6), Vector3(1.96, 0.08, 1.56), Color("#8A8070"), 0.0, false)              # smooth cover
+	box(Vector3(15.6, F + 0.52, -45.6), Vector3(1.96, 0.08, 1.56), Color("#A89E8A"), 0.0, false)              # smooth cover
 	box(Vector3(16.45, F + 0.62, -45.6), Vector3(0.3, 0.14, 1.0), Color("#A39A88"), 0.0, false)                # pillow
 	box(Vector3(16.75, F + 0.7, -45.6), Vector3(0.1, 1.4, 1.7), FURN, 0.0, false)                              # headboard
-	_obj = "alcove_coat"
-	capsule(Vector3(14.1, F + 1.85, -44.0 - TX - 0.12), Vector3(14.12, F + 0.75, -44.0 - TX - 0.14), 0.15, _mat(Color("#2E3236")))
-	box(Vector3(14.1, F + 1.95, -44.0 - TX - 0.05), Vector3(0.05, 0.05, 0.1), BRASS.darkened(0.3), 0.0, false)
+	_obj = "alcove_hooks"                            # two EMPTY hooks (spec 3.5): coat and hat are on the pier
+	box(Vector3(14.25, F + 1.85, -44.0 - TX - 0.02), Vector3(0.5, 0.08, 0.03), WALNUT.darkened(0.1), 0.0, false)
+	for hx in [14.1, 14.4]:
+		box(Vector3(hx, F + 1.83, -44.0 - TX - 0.07), Vector3(0.03, 0.03, 0.1), BRASS.darkened(0.3), 0.0, false)
 	_obj = ""
 	anchor("HS-STUDY-ALCOVE", Vector3(15.3, F + 0.9, -45.6), ["VP-STUDY-2"], 1.0)
 	_lamp_shade(Vector3(16.6, F + 1.3, -47.1), Vector3(0.14, 0.16, 0.14), 2.2)
-	_omni(Vector3(16.3, F + 1.4, -47.1), WARM, 0.6, 3.0, false)
+	_omni(Vector3(16.3, F + 1.4, -47.1), WARM, 1.0, 3.5, false)
+	_spot(Vector3(13.0, C - 0.15, -46.0), Vector3(15.6, F + 0.5, -45.6), WARM, 4.5, 38.0, true, 5.5)   # the bed on the light
 	# terrace glass door (П19 — opens from inside, the short way to the drive)
 	_obj = "terrace_door"
 	var td := _leaf("x", 9.0 + TX * 0.5, -47.3 - 0.4, 0.8, 1.95, "closed", 1, -1, WALNUT.lightened(0.05), true)
@@ -1292,7 +1322,7 @@ func _study() -> void:
 	_mark("VP-STUDY-1", "VP-CORR-1", Vector3(10.6, F + 0.3, -56.0))
 	_mark("VP-STUDY-1", "VP-STUDY-2", Vector3(12.0, F, -48.9))
 	_mark("VP-STUDY-2", "VP-STUDY-1", Vector3(12.1, F, -50.2))
-	_mark("VP-STUDY-2", "VP-ALLEY-1", Vector3(9.0 + TX + 0.15, F + 0.4, -47.3))
+	anchor("HS-STUDY-TERRACE", Vector3(9.0 + TX + 0.05, F + 1.0, -47.3), ["VP-STUDY-2"], 0.8)
 
 
 # ------------------------------------------------------------------ closed rooms (their floors for door views)
@@ -1339,11 +1369,12 @@ func _annex() -> void:
 func _house_people() -> void:
 	var spots := [
 		# sprite, figure, position, heading, anchor, viewpoints
-		["veronica_hall", "fig_veronica", Vector3(1.85, F, -80.55), 15.0, "NPC-HALL", ["VP-HALL-1"]],
-		["veronica_stairs", "fig_veronica", Vector3(3.75, F + 0.38, -76.6), 200.0, "NPC-STAIRS", ["VP-HALL-1"]],
-		["felix_corr", "fig_felix", Vector3(10.45, F, -62.6), 330.0, "NPC-CORR-FELIX", ["VP-CORR-1"]],
-		["martha_corr", "fig_martha", Vector3(9.42, F, -58.05), 20.0, "NPC-CORR-MARTA", ["VP-CORR-1"]],
-		["martha_kit", "fig_martha", Vector3(-6.45, F, -54.7), 330.0, "NPC-KIT", ["VP-KIT-1"]],
+		["veronica_stairs", "fig_veronica", Vector3(2.55, F, -77.0), 210.0, "NPC-HALL-VER", ["VP-HALL-1"]],
+		["veronica_phone", "fig_veronica", Vector3(2.6, F, -80.6), 200.0, "NPC-HALL-PHONE", ["VP-HALL-1"]],
+		["martha_hall", "fig_martha", Vector3(1.5, F, -76.6), 230.0, "NPC-HALL-MARTHA", ["VP-HALL-1"]],
+		["felix_corr", "fig_felix", Vector3(10.45, F, -62.4), 330.0, "NPC-CORR-FELIX", ["VP-CORR-1"]],
+		["martha_corr", "fig_martha", Vector3(10.55, F, -58.2), 340.0, "NPC-CORR-MARTA", ["VP-CORR-1"]],
+		["martha_kit", "fig_martha", Vector3(-6.45, F, -54.7), 330.0, "NPC-KIT-MARTHA", ["VP-KIT-1"]],
 	]
 	for sp in spots:
 		var pos: Vector3 = sp[2]
@@ -1391,18 +1422,16 @@ func _house_closeups() -> void:
 	hcu("cu_hall_clock", Vector3(0.0, F + 1.45, -78.4), ck + Vector3(0, 1.3, 0), 52.0, ["hall"], "VP-HALL-1")
 	var pc := Vector3(-4.5 + TI * 0.5 + 0.04, F + 1.95, -77.55)
 	hcu("cu_hall_painting", pc + Vector3(1.75, -0.1, 0), pc, 40.0, ["hall"], "VP-HALL-1")
-	var tt := Vector3(2.15, F + 1.55, -72.0 - TX - 0.04)
-	hcu("cu_hall_timetable", tt + Vector3(0, 0.0, -1.05), tt, 42.0, ["hall"], "VP-HALL-1")
-	var ph := Vector3(2.15, F + 1.42, -81.5 + TI * 0.5 + 0.08)
-	hcu("cu_hall_phone", ph + Vector3(-0.3, 0.0, 1.3), ph + Vector3(0, -0.05, 0), 40.0, ["hall"], "VP-HALL-1")
+	var ph := Vector3(1.6, F + 1.45, -81.5 + TI * 0.5 + 0.08)
+	hcu("cu_hall_phone", ph + Vector3(-0.2, 0.05, 1.55), ph, 40.0, ["hall"], "VP-HALL-1")
 	hcu("cu_hall_libdoor", Vector3(-2.6, F + 1.3, -78.8), Vector3(-2.75, F + 1.15, -81.35), 50.0, ["hall"], "VP-HALL-1")
 	var face := -78.0 - TI * 0.5 - 0.9
-	hcu("cu_liv_fireplace", Vector3(-6.5, F + 1.05, face - 2.6), Vector3(-6.85, F + 0.75, face), 48.0, ["liv"], "VP-LIV-1")
-	hcu("cu_liv_box", Vector3(-7.12, F + 1.95, face - 0.85), Vector3(-7.12, F + 1.5, face - 0.16), 34.0, ["liv"], "VP-LIV-1")
-	hcu("cu_liv_mirror", Vector3(-5.84, F + 1.95, face - 0.8), Vector3(-5.84, F + 1.48, face - 0.18), 34.0, ["liv"], "VP-LIV-1")
+	hcu("cu_liv_fireplace", Vector3(-6.5, F + 1.25, face - 2.7), Vector3(-6.6, F + 0.95, face), 50.0, ["liv"], "VP-LIV-1")
+	hcu("cu_liv_box", Vector3(-5.82, F + 2.45, face - 0.85), Vector3(-5.82, F + 2.0, face - 0.16), 34.0, ["liv"], "VP-LIV-1")
+	hcu("cu_liv_mirror", Vector3(-7.22, F + 2.35, face - 0.8), Vector3(-7.22, F + 2.05, face - 0.2), 30.0, ["liv"], "VP-LIV-1")
 	hcu("cu_liv_basket", Vector3(-7.4, F + 1.3, face - 1.45), Vector3(-7.75, F + 0.45, face - 0.35), 40.0, ["liv"], "VP-LIV-1")
 	hcu("cu_liv_album", Vector3(-13.35, F + 1.65, -81.0), Vector3(-14.23, F + 0.8, -81.0), 40.0, ["liv"], "VP-LIV-2")
-	hcu("cu_liv_photo", Vector3(-13.8, F + 1.75, -81.0), Vector3(-15.0 + TX + 0.04, F + 1.75, -81.0), 34.0, ["liv"], "VP-LIV-2")
+	hcu("cu_liv_frame", Vector3(-13.8, F + 1.75, -81.0), Vector3(-15.0 + TX + 0.04, F + 1.75, -81.0), 34.0, ["liv"], "VP-LIV-2")
 	hcu("cu_liv_bellcord", Vector3(-9.0, F + 1.6, -80.6), Vector3(-9.3, F + 1.8, -78.2), 52.0, ["liv"], "VP-LIV-2")
 	var bz := -78.0 + TI * 0.5 + 0.25
 	hcu("cu_din_buffet", Vector3(-9.0, F + 1.25, bz + 2.3), Vector3(-9.0, F + 1.05, bz), 50.0, ["din"], "VP-DIN-1")
@@ -1411,22 +1440,20 @@ func _house_closeups() -> void:
 	var bb := Vector3(-12.0 + TI * 0.5 + 0.06, F + 2.25, -58.0)
 	hcu("cu_kit_bellboard", bb + Vector3(1.5, -0.25, 0), bb, 44.0, ["kit"], "VP-KIT-1")
 	var tc := Vector3(-8.75, F, -58.5)
-	hcu("cu_kit_book", tc + Vector3(0.05, 1.65, -0.55), tc + Vector3(0.05, 0.8, 0.0), 44.0, ["kit"], "VP-KIT-1")
+	hcu("cu_kit_ledger", tc + Vector3(0.05, 1.65, -0.55), tc + Vector3(0.05, 0.8, 0.0), 44.0, ["kit"], "VP-KIT-1")
 	var plst := Vector3(-5.5 - TX - 0.025, F + 1.6, -61.4)
-	hcu("cu_kit_pricelist", plst + Vector3(-1.0, 0.0, 0), plst, 42.0, ["kit"], "VP-KIT-1")
+	hcu("cu_kit_notices", plst + Vector3(-1.4, 0.0, 0), plst, 42.0, ["kit"], "VP-KIT-1")
 	var kt := Vector3(-5.5 - TX - 0.48, F + 0.88, -58.85)
-	hcu("cu_kit_kettle", kt + Vector3(-0.75, 0.55, -0.2), kt + Vector3(0, 0.12, 0), 40.0, ["kit"], "VP-KIT-1")
+	hcu("cu_kit_teapot", kt + Vector3(-0.75, 0.55, -0.2), kt + Vector3(0, 0.12, 0), 40.0, ["kit"], "VP-KIT-1")
 	var sp := Vector3(-5.5 - TX - 0.12, F + 1.45, -56.3)
 	hcu("cu_kit_spices", sp + Vector3(-1.15, 0.2, 0), sp + Vector3(0, 0.2, 0), 42.0, ["kit"], "VP-KIT-1")
 	var dk := Vector3(15.2, F, -51.5)
 	hcu("cu_study_desk", dk + Vector3(-1.25, 1.55, 0.0), dk + Vector3(0.0, 0.77, 0.0), 58.0, ["study"], "VP-STUDY-1")
 	var ow := dk + Vector3(-0.3, 0.77, -0.7)
-	hcu("cu_study_owl", ow + Vector3(-0.62, 0.32, 0.36), ow + Vector3(0, 0.25, 0), 38.0, ["study"], "VP-STUDY-1")
-	hcu("cu_study_sketch", dk + Vector3(-0.5, 0.95, 0.45), dk + Vector3(-0.12, 0.77, 0.45), 52.0, ["study"], "VP-STUDY-1")
+	hcu("cu_study_midnight", ow + Vector3(-0.62, 0.32, 0.36), ow + Vector3(0, 0.25, 0), 38.0, ["study"], "VP-STUDY-1")
+	# second level of the desk (spec 3.4: nesting ≤ 2): blotter, cup; folder and diary are documents
 	hcu("cu_study_blotter", dk + Vector3(-0.45, 1.05, -0.2), dk + Vector3(-0.05, 0.77, -0.2), 50.0, ["study"], "VP-STUDY-1")
 	hcu("cu_study_cup", dk + Vector3(-0.72, 1.05, -0.66), dk + Vector3(-0.32, 0.8, -0.66), 36.0, ["study"], "VP-STUDY-1")
-	hcu("cu_study_folder", dk + Vector3(-0.3, 1.25, -0.62), dk + Vector3(0.18, 0.79, -0.62), 40.0, ["study"], "VP-STUDY-1")
-	hcu("cu_study_diary", dk + Vector3(-0.25, 1.2, 0.05), dk + Vector3(0.22, 0.79, 0.05), 36.0, ["study"], "VP-STUDY-1")
 	hcu("cu_study_alcove", Vector3(12.0, F + 1.6, -46.8), Vector3(15.4, F + 0.8, -45.6), 56.0, ["study"], "VP-STUDY-2")
 	hcu("cu_study_safe", Vector3(11.0, F + 1.0, -50.2), Vector3(9.65, F + 0.5, -50.2), 44.0, ["study"], "VP-STUDY-2")
-	hcu("cu_corr_studydoor", Vector3(10.0, F + 1.4, -59.2), Vector3(10.0, F + 1.15, -56.9), 50.0, ["corr"], "VP-CORR-1")
+	hcu("cu_corr_studydoor", Vector3(10.0, F + 1.4, -59.2), Vector3(10.0, F + 1.15, -57.1), 50.0, ["corr"], "VP-CORR-1")

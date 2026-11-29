@@ -18,6 +18,7 @@ const TAP_SLOP := 24.0
 var selected := ""               # place whose card / route is shown
 var show_card := true            # the card drawn on the map (the map panel shows it in its side column instead)
 var _tex: Texture2D
+var _page: Dictionary = {}       # zone 2: the floor plan of the house when Clara is inside (GameData.map_page_of)
 var _time := 0.0
 var _bg: TextureRect
 var _ink: Control
@@ -27,7 +28,8 @@ var _down_at := Vector2.ZERO
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
-	_tex = Game.data.texture("map", str(Game.data.map_data().get("image", "")))
+	_page = Game.data.map_page_of(Game.state.vp)
+	_tex = Game.data.texture("map", str(_page.get("image", "")))
 	_bg = TextureRect.new()
 	_bg.texture = _tex
 	_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -64,8 +66,12 @@ func image_rect() -> Rect2:
 	return Rect2((size - s) * 0.5, s)
 
 
+func _pvp(vp_id: String) -> Dictionary:
+	return _page.get("viewpoints", {}).get(vp_id, {})
+
+
 func marker_pos(vp_id: String) -> Vector2:
-	var m := Game.data.map_vp(vp_id)
+	var m := _pvp(vp_id)
 	var r := image_rect()
 	return r.position + Vector2(float(m.get("u", 0.5)), float(m.get("v", 0.5))) * r.size
 
@@ -77,12 +83,12 @@ func visited(vp_id: String) -> bool:
 ## Visited viewpoints and the ones a visible transition mark leads to.
 func known() -> Array:
 	var out: Array = []
-	for vp_id in Game.data.map_data().get("viewpoints", {}):
+	for vp_id in _page.get("viewpoints", {}):
 		if visited(vp_id):
 			if not (vp_id in out):
 				out.append(vp_id)
 			for ex in Game.data.viewpoint(vp_id).get("exits", []):
-				if not (ex["to"] in out) and not Game.data.map_vp(ex["to"]).is_empty():
+				if not (ex["to"] in out) and not _pvp(ex["to"]).is_empty():
 					out.append(ex["to"])
 	return out
 
@@ -169,7 +175,7 @@ func _draw_ink() -> void:
 		c.draw_dashed_line(a, b, Color(UiKit.MAPLE, 1.0), 6.0, 22.0)
 	# gaze cone of the current viewpoint
 	var cur := Game.state.vp
-	var hd := float(Game.data.map_vp(cur).get("heading", 0.0)) + Game.state.yaw
+	var hd := float(_pvp(cur).get("heading", 0.0)) + Game.state.yaw
 	if cur in kn:
 		var cp := marker_pos(cur)
 		var pts := PackedVector2Array([cp])

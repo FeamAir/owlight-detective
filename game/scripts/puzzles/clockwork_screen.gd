@@ -1,0 +1,299 @@
+class_name ClockworkScreen
+extends Zone2PuzzleScreen
+## PZ-HALL-01 (T04, 2 stages) «Сердце часов» (slice-02-spec 5.10): the door of the case open to the left with Tarn's
+## wordless scheme on its inside (the left third), the movement in the centre. Parts differ by silhouette.
+##   Stage 1 (pz.hall01.stage1): the bob on its mark of the rod, the wheel and the anchor on their axles (a tap turns
+##   the anchor), on hard the spring; the lever «Пустить» (UI-TUT-19/20).
+##   Stage 2 (pz.hall01.stage2): the winding key into the holes at 4 and 8 (winding first), a swing of the pendulum,
+##   the minute hand (with the owl) on 12.
+## On normal and hard the reactions are the behaviour of the movement («Не идёт», «Тикает и останавливается», «Идут, но
+## молчат», «Не бьют») — the same lines, not hints. Solved: 5 strikes, the melody LL-3 into «Коды и числа», the windows
+## 10–12, the key, the card and the feather F1 fall out of the tray. Logic — ClockworkLogic.
+
+var pr: Dictionary = {}
+
+
+func _setup_puzzle() -> void:
+	set_background("cu_hall_clock")
+	set_title(Game.t("pz.hall01.title"))
+	pr = progress(ClockworkLogic.new_progress(_v))
+	_stage_ui()
+
+
+func _ready() -> void:
+	super._ready()
+	tutorial_once("UI-TUT-19")
+
+
+var _lever: Button
+
+
+func _stage_ui() -> void:
+	if int(pr["stage"]) == 1:
+		set_title(Game.t("pz.hall01.title") + " · " + Game.t("pz.hall01.stage1"))
+		if _lever == null:
+			_lever = add_action_button(Game.t("pz.hall01.start"), 300)
+			_lever.pressed.connect(start)
+	else:
+		set_title(Game.t("pz.hall01.title") + " · " + Game.t("pz.hall01.stage2"))
+		if _lever:
+			_lever.visible = false
+	redraw()
+
+
+# ------------------------------------------------------------ actions (tests call them directly)
+
+func set_bob(mark: int) -> void:
+	if _done or int(pr["stage"]) != 1:
+		return
+	pr["bob"] = mark
+	redraw()
+
+
+func set_wheel(spokes: int) -> void:
+	if _done or int(pr["stage"]) != 1:
+		return
+	pr["wheel"] = spokes
+	redraw()
+
+
+func mount_anchor(id: String) -> void:
+	if _done or int(pr["stage"]) != 1:
+		return
+	if str(pr["anchor"]) == id:
+		pr["dir"] = "down" if str(pr["dir"]) == "up" else "up"      # a tap on the mounted anchor turns it
+		tutorial_once("UI-TUT-20")
+	else:
+		pr["anchor"] = id
+	redraw()
+
+
+func set_spring(id: String) -> void:
+	if _done or int(pr["stage"]) != 1:
+		return
+	pr["spring"] = id
+	redraw()
+
+
+func start() -> void:
+	if _done or int(pr["stage"]) != 1:
+		return
+	var r := ClockworkLogic.start(_v, pr)
+	if r["ok"]:
+		Audio.play("clock_step")
+		stage_done(str(node()["stages"][0].get("logic_line", "")))
+		_stage_ui()
+	else:
+		Audio.play("clock_wrong")
+		wrong(r["rule"])
+	redraw()
+
+
+func wind(hole: int) -> void:
+	if _done:
+		return
+	ClockworkLogic.wind(_v, pr, hole)
+	Audio.play("lock_drum")
+	redraw()
+
+
+func push() -> void:
+	if _done:
+		return
+	var r := ClockworkLogic.push(_v, pr)
+	_after(r)
+
+
+func set_hand(hand: String) -> void:
+	if _done:
+		return
+	var r := ClockworkLogic.set_hand(_v, pr, hand)
+	_after(r)
+
+
+func _after(r: Dictionary) -> void:
+	if r["done"]:
+		Game.state.note_line(str(node()["stages"][1].get("logic_line", "")))
+		Audio.play("clock_melody")
+		finish()
+	elif r["rule"] != "":
+		Audio.play("clock_wrong")
+		wrong(r["rule"])
+	else:
+		hide_card()
+	redraw()
+
+
+# ------------------------------------------------------------ layout, input, drawing
+
+func _scheme() -> Rect2:
+	return Rect2(Vector2(30, 110), Vector2(board.size.x * 0.3, board.size.y * 0.72))
+
+
+func _rod_top() -> Vector2:
+	return Vector2(board.size.x * 0.56, board.size.y * 0.3)
+
+
+func mark_pos(m: int) -> Vector2:
+	var n := int(_v.get("bob_marks", 3))
+	return _rod_top() + Vector2(0, 120 + (n - m) * 52)
+
+
+func _tray_items() -> Array:
+	var out: Array = []
+	for w in _v.get("wheels", []):
+		out.append({"kind": "wheel", "id": int(w)})
+	for a in _v.get("anchors", []):
+		out.append({"kind": "anchor", "id": str(a)})
+	for s in _v.get("springs", []):
+		out.append({"kind": "spring", "id": str(s)})
+	return out
+
+
+func tray_rect(i: int) -> Rect2:
+	return Rect2(Vector2(board.size.x * 0.72 + (i % 2) * 150, 130 + (i / 2) * 140), Vector2(136, 124))
+
+
+func dial_centre() -> Vector2:
+	return Vector2(board.size.x * 0.56, board.size.y * 0.3)
+
+
+func _board_input(ev: InputEvent) -> void:
+	if not TapCatcher.is_tap(ev):
+		return
+	var p: Vector2 = ev.position
+	if int(pr["stage"]) == 1:
+		for m in range(1, int(_v.get("bob_marks", 3)) + 1):
+			if p.distance_to(mark_pos(m)) < 40:
+				accept_event()
+				set_bob(m)
+				return
+		var items := _tray_items()
+		for i in items.size():
+			if tray_rect(i).has_point(p):
+				accept_event()
+				match str(items[i]["kind"]):
+					"wheel": set_wheel(int(items[i]["id"]))
+					"anchor": mount_anchor(str(items[i]["id"]))
+					"spring": set_spring(str(items[i]["id"]))
+				return
+		if pr["anchor"] != null and p.distance_to(_rod_top() + Vector2(0, 40)) < 60:
+			accept_event()
+			mount_anchor(str(pr["anchor"]))
+	else:
+		var c := dial_centre()
+		for hole in ClockworkLogic.holes(_v):
+			var a: float = -PI / 2 + TAU * hole / 12.0
+			if p.distance_to(c + Vector2(cos(a), sin(a)) * 80) < 40:
+				accept_event()
+				wind(hole)
+				return
+		if p.distance_to(c + Vector2(0, -60)) < 46:
+			accept_event()
+			set_hand("minute")
+			return
+		if p.distance_to(c + Vector2(50, 20)) < 46:
+			accept_event()
+			set_hand("hour")
+			return
+		if p.y > c.y + 160 and absf(p.x - c.x) < 140:
+			accept_event()
+			push()
+
+
+func _draw_board() -> void:
+	var font := ThemeDB.fallback_font
+	var sc := _scheme()
+	board.draw_rect(sc, Color(0.36, 0.25, 0.15))
+	board.draw_rect(sc.grow(-12), Color(0.86, 0.8, 0.66))
+	# Tarn's scheme (no words): the mark of the bob, the spokes of the wheel, the anchor with its claws, the spring
+	var at: Dictionary = _v.get("anchor_target", {})
+	var y := sc.position.y + 50
+	board.draw_line(Vector2(sc.position.x + 60, y), Vector2(sc.position.x + 60, y + 170), UiKit.INK, 3.0)
+	var n := int(_v.get("bob_marks", 3))
+	for m in range(1, n + 1):
+		var yy := y + 30 + (n - m) * 30
+		board.draw_line(Vector2(sc.position.x + 50, yy), Vector2(sc.position.x + 70, yy), UiKit.INK, 2.0)
+		if m == int(_v.get("bob_target", 1)):
+			board.draw_circle(Vector2(sc.position.x + 60, yy), 12, UiKit.INK)
+	if _v.get("wheel_target") != null:
+		_wheel(Vector2(sc.position.x + 180, y + 60), 48, int(_v["wheel_target"]), UiKit.INK)
+	_anchor(Vector2(sc.position.x + 180, y + 180), str(at.get("id", "claws")), str(at.get("dir", "down")), UiKit.INK)
+	if _v.get("spring_target") != null:
+		_spring(Vector2(sc.position.x + 300, y + 120), str(_v["spring_target"]), UiKit.INK)
+	board.draw_string(font, Vector2(sc.position.x + 20, sc.end.y - 20), Game.t("pz.hall01.scheme"), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiKit.WALNUT)
+	draw_stage_dots(board, Vector2(sc.end.x + 30, 104), mini(int(pr["stage"]) - 1, 2), 2)
+	if int(pr["stage"]) == 1:
+		var top := _rod_top()
+		board.draw_line(top, top + Vector2(0, 120 + n * 52), Color(0.7, 0.6, 0.35), 6.0)
+		for m in range(1, n + 1):
+			var mp := mark_pos(m)
+			board.draw_line(mp - Vector2(18, 0), mp + Vector2(18, 0), UiKit.IVORY, 3.0)
+			if int(pr["bob"]) == m:
+				board.draw_circle(mp, 30, UiKit.BRASS)
+		if pr["wheel"] != null:
+			_wheel(top + Vector2(-110, 40), 50, int(pr["wheel"]), UiKit.BRASS)
+		if pr["anchor"] != null:
+			_anchor(top + Vector2(0, 40), str(pr["anchor"]), str(pr["dir"]), UiKit.BRASS)
+		if pr["spring"] != null:
+			_spring(top + Vector2(110, 40), str(pr["spring"]), UiKit.BRASS)
+		var items := _tray_items()
+		board.draw_string(font, Vector2(board.size.x * 0.72, 118), Game.t("pz.hall01.tray"), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiKit.LAMP)
+		for i in items.size():
+			var r := tray_rect(i)
+			board.draw_rect(r, Color(0.2, 0.16, 0.12, 0.85))
+			match str(items[i]["kind"]):
+				"wheel": _wheel(r.get_center(), 44, int(items[i]["id"]), UiKit.BRASS)
+				"anchor": _anchor(r.get_center(), str(items[i]["id"]), "down", UiKit.BRASS)
+				"spring": _spring(r.get_center(), str(items[i]["id"]), UiKit.BRASS)
+	else:
+		var c := dial_centre()
+		board.draw_circle(c, 110, UiKit.IVORY)
+		board.draw_arc(c, 110, 0, TAU, 48, UiKit.INK, 4.0)
+		for hole in ClockworkLogic.holes(_v):
+			var a: float = -PI / 2 + TAU * hole / 12.0
+			var hp := c + Vector2(cos(a), sin(a)) * 80
+			board.draw_circle(hp, 14, UiKit.BRASS if pr["wound"].has(hole) else UiKit.INK)
+		var minute_at_12 := bool(pr["minute12"])
+		board.draw_line(c, c + (Vector2(0, -90) if minute_at_12 else Vector2(-55, 60)), UiKit.INK, 4.0)       # minute: 3:50
+		SignDraw.draw(board, "owl", c + (Vector2(0, -60) if minute_at_12 else Vector2(-38, 40)), 12, UiKit.INK, UiKit.IVORY)
+		board.draw_line(c, c + Vector2(50, 20), UiKit.INK, 7.0)                                                   # hour
+		var sw := sin(Time.get_ticks_msec() / 400.0) * 0.3 if bool(pr["pushed"]) else 0.0
+		var bob := c + Vector2(sin(sw) * 200, 130 + cos(sw) * 70)
+		board.draw_line(c + Vector2(0, 130), bob, Color(0.7, 0.6, 0.35), 5.0)
+		board.draw_circle(bob, 28, UiKit.BRASS)
+		board.draw_string(font, c + Vector2(-140, 260), Game.t("pz.hall01.push"), HORIZONTAL_ALIGNMENT_CENTER, 280, 22, UiKit.LAMP)
+	if _done:
+		for i in 3:
+			board.draw_string(font, dial_centre() + Vector2(-100 + i * 70, -140), ["○", "◠◡", "—"][i], HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UiKit.LAMP)
+
+
+func _process(_d: float) -> void:
+	if bool(pr.get("pushed", false)) and not _done:
+		redraw()
+
+
+func _wheel(c: Vector2, r: float, spokes: int, col: Color) -> void:
+	board.draw_arc(c, r, 0, TAU, 32, col, 5.0)
+	for k in spokes:
+		var a := TAU * k / spokes
+		board.draw_line(c, c + Vector2(cos(a), sin(a)) * r, col, 3.0)
+
+
+func _anchor(c: Vector2, id: String, dir: String, col: Color) -> void:
+	var s := 1.0 if dir == "down" else -1.0
+	var w := 60.0 if id.contains("wide") else (36.0 if id.contains("narrow") else 48.0)
+	board.draw_line(c + Vector2(-w, 0), c + Vector2(w, 0), col, 6.0)
+	if id.begins_with("claws"):
+		board.draw_line(c + Vector2(-w, 0), c + Vector2(-w + 10, 26 * s), col, 5.0)
+		board.draw_line(c + Vector2(w, 0), c + Vector2(w - 10, 26 * s), col, 5.0)
+	board.draw_circle(c, 7, col)
+
+
+func _spring(c: Vector2, id: String, col: Color) -> void:
+	var turns := 5 if id == "long" else 3
+	var pts := PackedVector2Array()
+	for k in turns * 8 + 1:
+		var t := k / 8.0
+		pts.append(c + Vector2(sin(t * TAU) * 16, -turns * 10 + t * 20))
+	board.draw_polyline(pts, col, 3.0)

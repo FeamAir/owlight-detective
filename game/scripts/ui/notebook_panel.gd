@@ -4,6 +4,8 @@ extends Overlay
 ## Map page = the zone map (MapView), for orientation only (no travel, owner 29.11 п. 21).
 ## Not in slice build yet: "my notes", highlighting into Codes on normal/hard, compare mode.
 
+signal open_puzzle(pz: String)           # zone 2: the case board CASE-01 lives in the notebook
+
 var _tab := "case"
 var _content: VBoxContainer
 var _scroll: ScrollContainer
@@ -13,7 +15,7 @@ var _tabs: VBoxContainer
 
 func _tab_list() -> Array:
 	var t: Array = ["case", "map", "clues", "docs", "snaps", "codes", "questions"]
-	if Game.state.difficulty == "easy":
+	if Game.state.difficulty == "easy" or Game.state.clues.has("CL-SIGNS-1"):   # zone 2: Н и С — с CL-SIGNS-1
 		t.append("signs")
 	if Game.state.difficulty != "hard":
 		t.append("thoughts")
@@ -68,7 +70,7 @@ func _select(t: String) -> void:
 		"map": _map()
 		"clues": _list(Game.state.clues.map(func(id: String) -> String: return _clue_text(id)))
 		"docs": _docs()
-		"snaps": _list(Game.state.snapshots.map(func(id: String) -> String: return Game.t(Game.data.snapshot(id).get("title", id))))
+		"snaps": _snaps()
 		"codes": _codes()
 		"questions": _questions()
 		"signs": _signs()
@@ -108,6 +110,7 @@ func _clue_text(id: String) -> String:
 func _case() -> void:
 	for k in ["UI-CASE-01", "UI-CASE-02", "UI-CASE-03"]:
 		_text(Game.t(k), UiKit.WALNUT)
+	_board_button()
 	var goals := Game.state.active_goals()
 	if not goals.is_empty():
 		# the current text of a goal (text_when: «what and where» on easy / normal — spec 2.3, 13.2 п. 6)
@@ -124,6 +127,9 @@ func _case() -> void:
 					facts.append(Game.t("doc.letter.title"))
 				else:
 					facts.append(Game.line(ln))
+		for fk in p.get("fact_keys", []):          # zone 2: facts as strings (fact.*) once their line sounded
+			if Game.state.cond_ok(fk.get("when")):
+				facts.append(Game.t(str(fk["key"])))
 		if facts.is_empty():
 			continue
 		_text("%s:" % Game.t(p["name_key"]), UiKit.INK, UiKit.FONT_UI)
@@ -154,6 +160,10 @@ func _codes() -> void:
 				for s in Dictionary(src):
 					parts.append("%s %d" % [Game.t("sign." + s), int(src[s])])
 				txt = ", ".join(parts)
+			"melody":                          # zone 2: LL-3 — the notes are shapes and colours (drawn), here counted
+				txt = Game.t("code.melody.fmt", {"n": Array(src).size()}) if typeof(src) == TYPE_ARRAY else ""
+			"text":
+				txt = str(src)
 			"ticket":
 				var v := Game.data.values("PZ-GATE-03", Game.state.difficulty)
 				var dm := ClockLockLogic.duration(v)
@@ -170,7 +180,11 @@ func _questions() -> void:
 		var mark := ""
 		if Game.state.difficulty == "easy" and qd.get("easy_mark") == "may_be_useful":
 			mark = " " + Game.t("nb.may_be_useful")
-		rows.append(Game.t(qd["text"]) + mark)
+		var row := Game.t(qd["text"]) + mark
+		for nt in qd.get("notes", []):            # zone 2: pencilled notes under a question (q.barrel.line2, q.prints.note)
+			if Game.state.difficulty != "hard" and Game.state.cond_ok(nt.get("when")):
+				row += "\n   " + Game.t(str(nt["text"]))
+		rows.append(row)
 	_list(rows)
 
 
@@ -183,6 +197,34 @@ func _signs() -> void:
 func _solved() -> void:
 	var rows: Array = []
 	for pz in Game.state.solved_order:
-		var text := PuzzleRules.logic_text(pz, Game.state.difficulty, Game.lang(), Game.data)
+		var text := PuzzleRules.logic_text(pz, Game.state.difficulty, Game.lang(), Game.data,
+			{"owned": Game.state.clues, "s1_card": str(Game.state.puzzle_stats.get(pz, {}).get("s1_card", ""))})
 		rows.append("%s: %s" % [Game.t("pz.title." + pz), text])
 	_list(rows)
+
+
+## Zone 2: the case board (CASE-01, spec 5.11) opens from «Дело» once S-08 is there or the board can be played.
+func _board_button() -> void:
+	var node := Game.data.node("PZ-CASE-01")
+	if node.is_empty() or Game.state.is_solved("PZ-CASE-01"):
+		return
+	var ready := Game.state.requirements_met(node)
+	if not ready and not Game.state.has("seen.board_cards3"):
+		return
+	var b := UiKit.button(Game.t("pz.board.open") if ready else Game.t("pz.board.locked"), 0.0, ready)
+	b.custom_minimum_size.y = UiKit.BIG_TAP
+	b.disabled = not ready
+	b.pressed.connect(func() -> void:
+		open_puzzle.emit("PZ-CASE-01")
+		close())
+	_content.add_child(b)
+
+
+## Snapshots: a tap opens the picture; every snapshot can be turned (snaps.rotate — spec 7.2).
+func _snaps() -> void:
+	if Game.state.snapshots.is_empty():
+		_text(Game.t("nb.empty"), UiKit.FOG.darkened(0.3))
+	for id in Game.state.snapshots:
+		var b := UiKit.button(Game.t(Game.data.snapshot(id).get("title", id)))
+		b.pressed.connect(func() -> void: add_child(SnapshotView.new().setup(id)))
+		_content.add_child(b)

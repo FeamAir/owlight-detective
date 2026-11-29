@@ -50,6 +50,7 @@ func code(id: String) -> Dictionary: return _entry("codes", id)
 func question(id: String) -> Dictionary: return _entry("questions", id)
 func goal(id: String) -> Dictionary: return _entry("goals", id)
 func event(id: String) -> Dictionary: return _entry("events", id)
+func gate(id: String) -> Dictionary: return _entry("gates", id)
 func speaker(id: String) -> Dictionary: return _entry("speakers", id)
 func people_entry(id: String) -> Dictionary: return _entry("people", id)
 func sign_def(id: String) -> Dictionary: return _entry("signs", id)
@@ -58,6 +59,13 @@ func node(id: String) -> Dictionary: return nodes_by_id.get(id, {})
 func layout(id: String) -> Dictionary: return raw.get("layouts", {}).get(id, {})
 func map_data() -> Dictionary: return raw.get("map", {})
 func map_vp(id: String) -> Dictionary: return map_data().get("viewpoints", {}).get(id, {})
+## Map page of a viewpoint (zone 2): the house floor plan map.pages.<page> when its location says map.page (f1),
+## else the grounds map. A page has image, size_px and viewpoints {id: {u, v, heading}} like the grounds map.
+func map_page_of(vp_id: String) -> Dictionary:
+	var loc := _entry("locations", str(viewpoint(vp_id).get("location", "")))
+	var pages: Dictionary = map_data().get("pages", {})
+	var pg := str(loc.get("map", {}).get("page", ""))
+	return pages[pg] if pages.has(pg) else map_data()
 ## «Живая картинка» of a viewpoint (world/ambient_fx.yaml + generated world/pano_fx.yaml); {} = none.
 func ambient_fx(vp_id: String) -> Dictionary: return raw.get("ambient_fx", {}).get(vp_id, {})
 

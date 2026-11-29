@@ -2,3 +2,10 @@ locations:
   - { id: LOC-GATE,  name_key: loc.gate,  map: { page: grounds, node: gate },  lighting: [day] }
   - { id: LOC-ALLEY, name_key: loc.alley, map: { page: grounds, node: alley }, lighting: [day] }
   - { id: LOC-PIER,  name_key: loc.pier,  map: { page: grounds, node: pier },  lighting: [day] }
+  # зона 2 (дом, 1 этаж): страница карты f1 — план этажа (data/world/floorplan_f1.json, assets/map/map_floor1.png)
+  - { id: LOC-HALL,  name_key: loc.hall,  map: { page: f1, node: hall },  lighting: [day] }
+  - { id: LOC-CORR,  name_key: loc.corr,  map: { page: f1, node: corr },  lighting: [day] }
+  - { id: LOC-LIV,   name_key: loc.liv,   map: { page: f1, node: liv },   lighting: [day] }
+  - { id: LOC-DIN,   name_key: loc.din,   map: { page: f1, node: din },   lighting: [day] }
+  - { id: LOC-KIT,   name_key: loc.kit,   map: { page: f1, node: kit },   lighting: [day] }
+  - { id: LOC-STUDY, name_key: loc.study, map: { page: f1, node: study }, lighting: [day] }

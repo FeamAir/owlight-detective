@@ -22,13 +22,27 @@ func test_panoramas_are_rendered() -> void:
 func test_exits_are_two_way_and_labelled() -> void:
 	for vp_id in data.ids("viewpoints"):
 		for ex in data.viewpoint(vp_id).get("exits", []):
-			var back := false
-			for ex2 in data.viewpoint(ex["to"]).get("exits", []):
-				back = back or ex2["to"] == vp_id
+			var back := _leads_to(ex["to"], vp_id)
 			check(back, "%s → %s has a way back" % [vp_id, ex["to"]])
 			check(ex.get("label_key") != null and data.ui(ex["label_key"], "ru") != "" and not data.ui(ex["label_key"], "ru").begins_with("["),
 				"%s → %s labelled" % [vp_id, ex["to"]])
 			check(float(ex["pitch"]) < 15.0 and float(ex["pitch"]) > -40.0, "%s → %s mark near the ground (uphill may be above the horizon) and reachable by tilt" % [vp_id, ex["to"]])
+
+
+## A way from one viewpoint to another: a transition mark, a door zone that becomes a passage (states kind move: the
+## terrace, the study door) or the zone 1 → house handoff at the front door (slice.handoff).
+func _leads_to(from_vp: String, to_vp: String) -> bool:
+	for ex in data.viewpoint(from_vp).get("exits", []):
+		if ex["to"] == to_vp:
+			return true
+	for hid in data.viewpoint(from_vp).get("hotspots", []):
+		var act: Dictionary = data.hotspot(hid).get("action", {})
+		for stt in act.get("states", []):
+			if stt.get("kind") == "move" and stt.get("to") == to_vp:
+				return true
+	var ho: Dictionary = data.slice().get("handoff", {})
+	return not ho.is_empty() and ho.get("after", {}).get("to") == to_vp \
+		and data.hotspot(str(ho.get("trigger", {}).get("tap", ""))).get("vp") == from_vp
 
 
 func test_path_to_lake_between_fountain_and_pier() -> void:
@@ -72,8 +86,8 @@ func test_marks_point_towards_targets_on_map() -> void:
 		if a.is_empty() or data.viewpoint(vp_id).get("location") == "":
 			continue
 		for ex in data.viewpoint(vp_id).get("exits", []):
-			if vp_id == "VP-GATE-2" or ex["to"] == "VP-GATE-2":
-				continue          # door of the gatehouse: target is behind a wall, mark is on the door
+			if vp_id == "VP-GATE-2" or ex["to"] == "VP-GATE-2" or ex.get("bend", false):
+				continue          # door of the gatehouse / house doors marked bend: the target is round a corner
 			var b := data.map_vp(ex["to"])
 			var dx := (float(b["u"]) - float(a["u"])) * float(md["size_px"][0])
 			var dy := (float(b["v"]) - float(a["v"])) * float(md["size_px"][1])
@@ -305,3 +319,57 @@ func test_locked_doors_cycle_three_phrases() -> void:
 		for ln in got:
 			check(data.has_line(ln), "%s: line %s exists" % [hs, ln])
 	check(st.questions.has("Q-STUDY"), "front door without the key: Q-STUDY")
+
+
+## Zone 2 (programmer A stubs): the house is walkable — the study door opens with the key from the gatehouse (zone or
+## transition mark), the terrace door opens from inside on the first tap and is then a passage both ways.
+## Zone 2 (slice-02-spec 1.2 п. 8, 3.5 — programmer B): the first touch of the study door with the key — DLG-CORR-003,
+## the key is used up, EV-STUDY-OPEN, Felix comes out (FELIX_OUT), then Clara walks in; afterwards a plain passage.
+func test_house_study_door_and_terrace() -> void:
+	var st := new_state("normal")
+	var r := Interactions.tap_hotspot(st, "HS-CORR-STUDYDOOR")
+	eq(r["kind"], "locked", "no key: locked")
+	var ex: Dictionary = {}
+	for e in Interactions.exits_of(st, "VP-CORR-1"):
+		if e["to"] == "VP-STUDY-1":
+			ex = e
+	check(not ex.is_empty() and ex["locked"], "study mark locked without the key")
+	st.vp = "VP-CORR-1"
+	var r1 := Interactions.use_exit(st, ex)
+	eq(r1["kind"], "locked", "mark without the key: locked")
+	st.give("IT-STUDY-KEY")
+	r = Interactions.tap_hotspot(st, "HS-CORR-STUDYDOOR")
+	eq([r["kind"], r["to"], r["dialog"]], ["door_open", "VP-STUDY-1", "FELIX_OUT"], "key: the door opens, Felix comes out")
+	check(r["lines"].has("DLG-CORR-003"), "DLG-CORR-003 (the study key)")
+	check(st.gate_open("GT-P18") and st.has("ev.EV-STUDY-OPEN"), "П18 open, EV-STUDY-OPEN")
+	check(not st.inventory.has("IT-STUDY-KEY"), "the key is used up")
+	eq([Interactions.tap_hotspot(st, "HS-CORR-STUDYDOOR")["kind"], Interactions.tap_hotspot(st, "HS-CORR-STUDYDOOR")["to"]],
+		["move", "VP-STUDY-1"], "afterwards: a passage")
+	var st2 := new_state("normal")
+	st2.give("IT-STUDY-KEY")
+	st2.vp = "VP-CORR-1"
+	var r2 := Interactions.use_exit(st2, ex)
+	eq([r2["kind"], r2["to"]], ["door_open", "VP-STUDY-1"], "the mark opens with the key too")
+	check(st2.gate_open("GT-P18") and not st2.inventory.has("IT-STUDY-KEY"), "gate open, the key used up (consumed_by)")
+	# terrace: first tap opens it, then it is a passage to the drive; from the drive into the alcove
+	var t1 := Interactions.tap_hotspot(st, "HS-STUDY-TERRACE")
+	eq([t1["kind"], t1["to"], t1["lines"]], ["door_open", "", ["DLG-STUDY-016"]], "first tap: DLG-STUDY-016, the door opens")
+	check(st.gate_open("GT-P19"), "П19 opened from inside")
+	for ln in t1["lines"]:
+		st.set_flag("line." + str(ln))
+	var t2 := Interactions.tap_hotspot(st, "HS-STUDY-TERRACE")
+	eq([t2["kind"], t2["to"]], ["move", "VP-ALLEY-1"], "then: out to the drive")
+	var t3 := Interactions.tap_hotspot(st, "HS-ALLEY-TERRACE")
+	eq([t3["kind"], t3["to"]], ["move", "VP-STUDY-2"], "from the drive: into the alcove")
+	var t4 := Interactions.tap_hotspot(new_state("normal"), "HS-ALLEY-TERRACE")
+	eq(t4["kind"], "locked", "closed from outside before that")
+
+
+## Zone 2: every house viewpoint is on the grounds map and on the floor plan page (floorplan_f1.json).
+func test_house_on_the_floor_plan() -> void:
+	var fp: Dictionary = data.raw.get("map", {}).get("pages", {}).get("f1", {})
+	check(not fp.is_empty(), "floor plan page f1 in the data")
+	for vp_id in ["VP-HALL-1", "VP-CORR-1", "VP-LIV-1", "VP-LIV-2", "VP-DIN-1", "VP-KIT-1", "VP-STUDY-1", "VP-STUDY-2"]:
+		check(data.ids("viewpoints").has(vp_id), "%s exists" % vp_id)
+		check(fp.get("viewpoints", {}).has(vp_id), "%s on the floor plan" % vp_id)
+	check(data.texture_path("map", str(fp.get("image", ""))) != "", "floor plan image present")

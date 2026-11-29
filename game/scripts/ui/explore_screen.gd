@@ -7,6 +7,7 @@ extends Control
 
 signal request_main_menu
 signal slice_finished
+signal zone2_finished              # zone 2: the library or the stairs → «Конец зоны 2» (main.gd)
 
 const FADE := 0.35
 const GOAL_PLATE_S := 4.0
@@ -41,6 +42,8 @@ var _anim_figs: Array = []       # figures playing a leave animation (Martha's c
 var _tex_cache := {}             # people sprite image → Texture2D
 var dialog: NpcDialog            # talk on screen (tests)
 var _route_seen := ""
+var _puzzle_arg := ""             # zone 2: STUDY-01 — the sample from the cup or the teapot
+var scene: ScenePlayer            # zone 2: the scene on screen (entry, Felix) — tests
 
 
 func _ready() -> void:
@@ -194,6 +197,8 @@ func _refresh_hud() -> void:
 # ------------------------------------------------------------ viewpoints
 
 func start(play_enter_lines: bool) -> void:
+	if Zone2.entry_unfinished(Game.state):
+		Zone2.grant_entry(Game.state)     # left in the middle of the entry scene → after it, in the corridor (spec 10.1)
 	var vp_id := Game.state.vp
 	NpcLogic.refresh(Game.state)          # on load too: who stands where (never in view — the screen is just built)
 	if play_enter_lines:
@@ -285,7 +290,10 @@ func _set_figures(vp_id: String) -> void:
 	for p in NpcLogic.present(st, vp_id):
 		var s2: Dictionary = p["sprite"]
 		var talk := NpcLogic.has_unheard(st, p["dialog"]) or not st.has("met." + str(p["dialog"]))
-		figs.append(_figure("NPC:" + str(p["npc"]), s2, talk))
+		var fig := _figure("NPC:" + str(p["npc"]), s2, talk)
+		fig["placeholder"] = bool(p.get("placeholder", false))        # zone 2: not rendered yet — a silhouette
+		fig["important"] = NpcLogic.has_important(st, p["dialog"])     # «!» — П21
+		figs.append(fig)
 		var w := float(s2["width_deg"])
 		var h := float(s2["height_deg"])
 		zones.append({"id": "NPC:" + str(p["npc"]), "yaw": float(s2["yaw"]), "pitch": float(s2["pitch"]),
@@ -307,7 +315,7 @@ func _figure(id: String, s: Dictionary, talk: bool) -> Dictionary:
 	var img := str(s.get("image", ""))
 	if not _tex_cache.has(img):
 		var path := "res://assets/people/%s.png" % img
-		_tex_cache[img] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+		_tex_cache[img] = load(path) as Texture2D if img != "" and ResourceLoader.exists(path) else null
 	var did := ""
 	if id.begins_with("NPC:"):
 		var npc_id := id.substr(4)
@@ -395,19 +403,35 @@ func _handle(res: Dictionary) -> void:
 		_toast_given(g)
 	if res.get("tutorial", "") != "":
 		_toast_queue.append(Game.t(res["tutorial"]))
+	if res.get("sound", "") != "":
+		Audio.play(str(res["sound"]))
 	match res["kind"]:
 		"move":
 			_move_to(res["to"], res["lines"])
 		"closeup":
-			var cu := CloseupScreen.new().setup(res["asset"], res["puzzle"])
+			var cu := CloseupScreen.new().setup(res["asset"], res["puzzle"], src)
+			var arg := str(res.get("puzzle_arg", ""))
 			cu.open_puzzle.connect(func(pz: String) -> void:
 				cu.close()
+				_puzzle_arg = arg
 				open_puzzle(pz))
+			cu.child_tapped.connect(func(cid: String) -> void: _on_child(cu, src, cid))
 			_open(cu)
 			say(res["lines"], src)
 		"puzzle":
 			say(res["lines"], src)
+			_puzzle_arg = str(res.get("puzzle_arg", ""))
 			open_puzzle(res["puzzle"])
+		"door_open":
+			_door_open(res)
+		"talk":
+			say(res["lines"], src)
+			open_dialog(str(res.get("dialog", "")), "FELIX")
+		"zone_end":
+			say(res["lines"], src)
+			finish_zone2()
+		"zone_end_confirm":
+			_confirm_end2(res)
 		"document":
 			_open(DocumentView.new().setup(res["doc"]))
 			say(res["lines"], src)
@@ -418,6 +442,8 @@ func _handle(res: Dictionary) -> void:
 		"slice_end":
 			say(NpcLogic.end_beat(Game.state) + res["lines"])     # Martha leads into the house (spec 14.3)
 			_finish_slice()
+		"zone_enter":
+			enter_house(res)
 		"slice_end_confirm":
 			_confirm_end(res)
 	Game.state_changed.emit()
@@ -459,6 +485,7 @@ func open_dialog(did: String, npc_id: String) -> void:
 
 func _on_dialog_ended(did: String, farewell: bool, on_end: Dictionary, given: Array) -> void:
 	dialog = null
+	given = given + Zone2.update(Game.state)["given"]     # zone 2: a talk may complete a condition (EV-P21)
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(pano, "dim", 0.0, 0.35)
 	tw.tween_property(pano, "blur", 0.0, 0.35)
@@ -522,7 +549,9 @@ func open_map() -> void:
 
 
 func open_notebook() -> void:
-	_open(NotebookPanel.new())
+	var nb := NotebookPanel.new()
+	nb.open_puzzle.connect(open_puzzle)          # zone 2: the case board CASE-01
+	_open(nb)
 
 
 func _is_boundary(hs_id: String) -> bool:
@@ -532,7 +561,33 @@ func _is_boundary(hs_id: String) -> bool:
 func open_puzzle(pz: String) -> void:
 	var node := Game.data.node(pz)
 	var scr: PuzzleScreen
+	var arg := _puzzle_arg
+	_puzzle_arg = ""
 	match str(node.get("screen", "")):
+		# zone 2 (slice-02-spec 11.4)
+		"wiring":
+			scr = WiringScreen.new().setup(pz)
+		"ledger":
+			scr = LedgerScreen.new().setup(pz)
+		"tiles":
+			scr = TilesScreen.new().setup(pz)
+		"box":
+			scr = BoxScreen.new().setup(pz)
+		"differences":
+			scr = DifferencesScreen.new().setup(pz)
+		"rings":
+			scr = RingsScreen.new().setup(pz)
+		"apply":
+			scr = ApplyScreen.new().setup(pz)
+			(scr as ApplyScreen).target = arg if arg != "" else "cup"
+		"automaton":
+			scr = AutomatonScreen.new().setup(pz)
+		"mirror_lens":
+			scr = MirrorScreen.new().setup(pz)
+		"clockwork":
+			scr = ClockworkScreen.new().setup(pz)
+		"board":
+			scr = BoardScreen.new().setup(pz)
 		"code_lock":
 			scr = CodeLockScreen.new().setup(pz)
 		"clock_lock":
@@ -565,6 +620,14 @@ func _on_solved(pz: String) -> void:
 	var thought := SolveFlow.thought_line(node, Game.state)
 	if thought != "":
 		lines.append(thought)
+	# zone 2: what the solve changed elsewhere (CL-BARREL when the book came with KIT-01, EV-P21-READY, S-08)
+	var up := Zone2.update(Game.state)
+	for g in up["given"]:
+		_toast_given(g)
+	lines.append_array(up["lines"])
+	var asl: Dictionary = node.get("after_solved_line", {})
+	if not asl.is_empty() and Game.state.difficulty in Array(asl.get("levels", [])) and Game.state.has(str(asl.get("when", ""))):
+		lines.append(str(asl["line"]))     # CASE-01, normal: the bell card was tried in S4 (FB-CASE01-N2)
 	var to: Variant = fl.get("goto")
 	if to != null and str(to) != Game.state.vp and not Game.data.viewpoint(str(to)).is_empty():
 		# the door opened — Clara walks straight in (5.7.1); the first-entry line plays there
@@ -662,7 +725,7 @@ func _confirm_end(res: Dictionary) -> void:
 	var enter := UiKit.button(Game.t("UI-END-07"), 300, true)
 	enter.pressed.connect(func() -> void:
 		ov.close()
-		var end: Dictionary = Game.data.slice().get("end", {})
+		var end: Dictionary = Interactions.end_config(Game.state)
 		say(NpcLogic.end_beat(Game.state) + [end.get("line_on_enter")])
 		_finish_slice())
 	row.add_child(enter)
@@ -895,3 +958,145 @@ func _set_tut(text: String) -> void:
 	if _tut.text != text:
 		_tut.text = text
 	_tut_panel.visible = text != "" and dialog == null     # the talk shows its own prompt (UI-TUT-11)
+
+
+# ------------------------------------------------------------ zone 2 (slice-02-spec 1.2, 2.5, 6.1)
+
+## A child zone of a close-up (Tarn's desk, the spice shelf): its lines, what it gives, a nested puzzle or document.
+func _on_child(cu: CloseupScreen, hs_id: String, cid: String) -> void:
+	var res := Interactions.tap_child(Game.state, hs_id, cid)
+	for g in res["given"]:
+		_toast_given(g)
+	say(res["lines"], hs_id + "." + cid)
+	match res["kind"]:
+		"puzzle":
+			cu.close()
+			_puzzle_arg = str(res.get("puzzle_arg", ""))
+			open_puzzle(res["puzzle"])
+		"document":
+			_open(DocumentView.new().setup(res["doc"]))
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## The front door with the key (spec 1.2 п. 2–7): Martha's «Кабинет» if she is at the porch and it was not asked,
+## DLG-ALLEY-006, the door, a fade → the hall facing the clock: DLG-HALL-001…005 → Martha leads to the corridor
+## (steps) → DLG-HALL-006…008 → Martha goes to the kitchen under the dialogue → autosave. «Пропустить» gives the same.
+func enter_house(res: Dictionary) -> void:
+	_busy = true
+	var ev := Zone2.entry_event(Game.data)
+	var porch: Array = NpcLogic.end_beat(Game.state) + Array(res["lines"])
+	if not porch.is_empty():
+		await _play_scene(porch, false)
+	Audio.play(str(ev.get("door_sound", "door_front")))
+	var tw := create_tween()
+	tw.tween_interval(0.6)
+	tw.tween_property(_fade, "color:a", 1.0, FADE)
+	await tw.finished
+	var at: Dictionary = ev.get("at", {"vp": "VP-HALL-1", "yaw": 0})
+	Interactions.enter_viewpoint(Game.state, str(at["vp"]))
+	NpcLogic.refresh(Game.state)
+	_load_vp(str(at["vp"]))
+	pano.look_at_angles(float(at.get("yaw", 0)), 0.0)
+	var tw2 := create_tween()
+	tw2.tween_property(_fade, "color:a", 0.0, FADE)
+	await tw2.finished
+	var skipped: bool = await _play_scene(Array(ev.get("lines", [])), true)
+	var walk: Dictionary = ev.get("guided_walk", {})
+	if not skipped and walk.has("to"):
+		var tw3 := create_tween()
+		tw3.tween_property(_fade, "color:a", 1.0, FADE)
+		Audio.footsteps(Game.state.vp, str(walk["to"]))
+		await tw3.finished
+		Interactions.enter_viewpoint(Game.state, str(walk["to"]))
+		_load_vp(str(walk["to"]))
+		pano.look_at_angles(float(walk.get("yaw", 0)), 0.0)
+		var tw4 := create_tween()
+		tw4.tween_property(_fade, "color:a", 0.0, FADE)
+		await tw4.finished
+		await _play_scene(Array(ev.get("then_lines", [])), true)
+	Zone2.grant_entry(Game.state)                 # Martha to the kitchen (under the dialogue), lines noted
+	_load_vp(Game.state.vp)
+	pano.look_at_angles(Game.state.yaw, 0.0)
+	_busy = false
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## Plays a scene; returns true when the player skipped it.
+func _play_scene(lines: Array, can_skip: bool) -> bool:
+	if lines.is_empty():
+		return false
+	interrupt_line()
+	_sub_queue.clear()
+	scene = ScenePlayer.new().setup(lines, can_skip)
+	_open(scene)
+	var skipped: bool = await scene.finished
+	scene = null
+	return skipped
+
+
+## A door opened (П18 with the key, the terrace from inside): its line; П18 — Felix comes out (FELIX_OUT, the
+## secretary's door sound), then Clara walks into the study (DLG-STUDY-001).
+func _door_open(res: Dictionary) -> void:
+	var did := str(res.get("dialog", ""))
+	if did == "":
+		say(res["lines"])
+		if str(res.get("to", "")) != "":
+			_move_to(str(res["to"]), [])
+		Game.autosave()
+		return
+	_busy = true
+	if not res["lines"].is_empty():
+		await _play_scene(res["lines"], false)
+	var dl := NpcLogic.dialog(Game.data, did)
+	if dl.get("sound_before") != null:
+		Audio.play(str(dl["sound_before"]))
+	var intro := NpcLogic.open_dialog(Game.state, did)
+	await _play_scene(intro, true)
+	_busy = false
+	var then: Dictionary = dl.get("then", {})
+	var to := str(then.get("goto", res.get("to", "")))
+	if to != "":
+		_move_to(to, [])
+	Game.autosave()
+
+
+## «Конец зоны 2» with something left (spec 2.5): UI-END2-05, on easy / normal the list «Не осмотрено:» by rooms,
+## «Продолжить» / «Остаться» (the player stays where they are).
+func _confirm_end2(res: Dictionary) -> void:
+	var ov := Overlay.new()
+	ov.add_child(UiKit.dim_layer(0.6))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.paper_box())
+	card.anchor_left = 0.2; card.anchor_right = 0.8; card.anchor_top = 0.2
+	ov.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(UiKit.label(Game.t("UI-END2-05"), UiKit.FONT_SUB, UiKit.INK))
+	if not res["unseen_zones"].is_empty():
+		var zones: Array = res["unseen_zones"].map(func(z: String) -> String: return Game.t("end.zone." + z))
+		v.add_child(UiKit.label(Game.t("UI-END2-06") + " " + ", ".join(zones), UiKit.FONT_UI, UiKit.WALNUT))
+	var row := HBoxContainer.new()
+	var stay := UiKit.button(Game.t("UI-END2-08"), 260)
+	stay.pressed.connect(ov.close)
+	row.add_child(stay)
+	var go := UiKit.button(Game.t("UI-END2-07"), 300, true)
+	go.pressed.connect(func() -> void:
+		ov.close()
+		finish_zone2())
+	row.add_child(go)
+	v.add_child(row)
+	_open(ov)
+
+
+func finish_zone2() -> void:
+	_busy = true
+	Zone2.finish_zone(Game.state)
+	var tw := create_tween()
+	tw.tween_interval(1.0)
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone2_finished.emit()
