@@ -287,7 +287,7 @@ strings:
   # --- улики (тексты карточек — черновик, сценарист) ---
   card.cl_gate_2310:     { ru: "Ночью ворота открывали в 23:10", en: "The gate was opened at 23:10 at night" }
   card.cl_coat_dry:      { ru: "Пальто сверху сухое, снизу подмокло от досок", en: "The coat is dry on top, damp beneath" }   # v1.3: = К2 CASE-01 (test-set), итог PIER-01
-  card.cl_hat:           { ru: "Шляпа на пальто сухая целиком", en: "The hat on the coat is completely dry" }
+  card.cl_hat:           { ru: "Шляпа лежит на пальто, тоже сухая", en: "The hat lies on the coat, dry too" }
   card.cl_prints:        { ru: "Свежие следы к мосткам и обратно", en: "Fresh tracks to the pier and back" }
   card.cl_rain:          { ru: "Дождь шёл с {rain_start} до {rain_end}", en: "Rain fell from {rain_start} to {rain_end}" }
   # --- документы ---
