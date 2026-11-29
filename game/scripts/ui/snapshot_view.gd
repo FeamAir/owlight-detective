@@ -14,7 +14,8 @@ func setup(id: String) -> SnapshotView:
 
 
 func _ready() -> void:
-	add_child(UiKit.dim_layer(0.8))
+	z_index = 100   # above the puzzle's question row, which draws over its board
+	add_child(UiKit.dim_layer(0.94))
 	var title := UiKit.label(Game.t(Game.data.snapshot(snap_id).get("title", snap_id)), UiKit.FONT_SUB, UiKit.LAMP)
 	# a full-width row at the top (QA N1: a label without width wrapped every letter onto its own line)
 	title.anchor_left = 0.0; title.anchor_right = 1.0
