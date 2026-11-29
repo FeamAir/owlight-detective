@@ -30,29 +30,29 @@ PZ-PIER-01:
     toast_anchor: question_bar # engine: v1.4 — «Неверно…» и ответ — в строке вопроса, не на сцене
     intro_line_by_level: { easy: DLG-PIER-031, normal: DLG-PIER-031 }   # engine: v1.4 — первое открытие (Л, Н); С — без реплики
   objects:
-    - { id: oilskin,        shape: oilskin,  rect: [0.04, 0.10, 0.10, 0.42], look: DLG-PIER-025, detail: oilskin_wet,
+    - { id: oilskin,        shape: oilskin,  rect: [0.245, 0.000, 0.120, 0.573], look: DLG-PIER-025, detail: oilskin_wet,
         thumb: th_pier_oilskin, caption: pz.pier01.cap.oilskin, role_note: "довод 1; обманка для 2; эталон «мокрое»" }
-    - { id: bucket,         shape: bucket,   rect: [0.16, 0.42, 0.09, 0.22], look: DLG-PIER-015, detail: full_bucket,
+    - { id: bucket,         shape: bucket,   rect: [0.404, 0.063, 0.064, 0.179], look: DLG-PIER-015, detail: full_bucket,
         thumb: th_pier_bucket, caption: pz.pier01.cap.bucket, role_note: "довод 1" }
-    - { id: eave_dry,       shape: eave_dry, rect: [0.00, 0.62, 0.15, 0.20], levels: [hard], priority: 1,
+    - { id: eave_dry,       shape: eave_dry, rect: [0.220, 0.561, 0.141, 0.198], levels: [hard], priority: 1,
         look: DLG-PIER-030, detail: eave_dry,
         thumb: th_pier_eave, caption: pz.pier01.cap.eave, role_note: "обманка для довода 2 (сухо из-за крыши, не пальто)" }
-    - { id: lamp_post,      shape: post,     rect: [0.24, 0.04, 0.08, 0.26], levels: [normal, hard],
+    - { id: lamp_post,      shape: post,     rect: [0.338, 0.036, 0.060, 0.195], levels: [normal, hard],
         look: DLG-PIER-018, detail: fogged_lamp,
         thumb: th_pier_lamp, caption: pz.pier01.cap.lamp, role_note: "обманка для довода 1 (туман)" }
-    - { id: leaves,         shape: leaf,     rect: [0.22, 0.74, 0.16, 0.24], look: DLG-PIER-014, detail: wet_leaves,
+    - { id: leaves,         shape: leaf,     rect: [0.633, 0.812, 0.150, 0.188], look: DLG-PIER-014, detail: wet_leaves,
         thumb: th_pier_leaves, caption: pz.pier01.cap.leaves, role_note: "довод 1" }
-    - { id: hat,            shape: hat,      rect: [0.43, 0.08, 0.16, 0.21], priority: 2, look: DLG-PIER-012, detail: hat_dry,
+    - { id: hat,            shape: hat,      rect: [0.517, 0.364, 0.090, 0.175], priority: 2, look: DLG-PIER-012, detail: hat_dry,
         thumb: th_pier_hat, caption: pz.pier01.cap.hat, role_note: "довод 2" }
-    - { id: coat,           shape: coat,    rect: [0.33, 0.28, 0.36, 0.24], priority: 1, look: DLG-PIER-010, detail: coat_top,
+    - { id: coat,           shape: coat,    rect: [0.465, 0.394, 0.235, 0.314], priority: 1, look: DLG-PIER-010, detail: coat_top,
         thumb: th_pier_coat_top, caption: pz.pier01.cap.coat_top, role_note: "довод 2; зона ≥ 56 dp" }
-    - { id: coat_hem,       shape: hem,     rect: [0.33, 0.52, 0.36, 0.21], priority: 1, look: DLG-PIER-011, detail: hem_damp,
+    - { id: coat_hem,       shape: hem,     rect: [0.582, 0.530, 0.118, 0.215], priority: 1, look: DLG-PIER-011, detail: hem_damp,
         thumb: th_pier_coat_under, caption: pz.pier01.cap.coat_under,
         role_note: "довод 3 — единственная вещь; отвёрнутый угол полы, изнанка сырая; зона ≥ 56 dp" }
-    - { id: puddle,         shape: puddle,   rect: [0.72, 0.70, 0.16, 0.22], look: DLG-PIER-013, detail: puddle,
+    - { id: puddle,         shape: puddle,   rect: [0.682, 0.581, 0.162, 0.200], look: DLG-PIER-013, detail: puddle,
         thumb: th_pier_puddle, caption: pz.pier01.cap.puddle, role_note: "довод 1" }
-    - { id: sou_wester,     shape: souwester, rect: [0.82, 0.20, 0.09, 0.18], levels: [hard],
+    - { id: sou_wester,     shape: souwester, rect: [0.646, 0.056, 0.087, 0.175], levels: [hard],
         look: DLG-PIER-026, detail: souwester_wet,
         thumb: th_pier_souwester, caption: pz.pier01.cap.souwester, role_note: "довод 1; мокрый двойник шляпы" }
-    - { id: boards,         shape: boards,   rect: [0.00, 0.00, 1.00, 1.00], background: true, look: DLG-PIER-017, detail: boards_wet,
+    - { id: boards,         shape: boards,   rect: [0.000, 0.000, 1.000, 1.000], background: true, look: DLG-PIER-017, detail: boards_wet,
         thumb: th_pier_boards, caption: pz.pier01.cap.boards, role_note: "довод 1; ловушка для довода 3" }

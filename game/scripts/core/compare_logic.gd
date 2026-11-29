@@ -17,11 +17,16 @@ static func gate_marks(snap_values: Dictionary) -> Array:
 	return out
 
 
-## Selectable fragments: [{id, doc}] in document order.
+static func selectable(seg: Dictionary) -> bool:
+	return bool(seg.get("selectable", true))
+
+
+## Selectable fragments: [{id, doc}] in document order (v1.4: a segment with selectable: false — the sample — is not).
 static func fragments(v: Dictionary, snap_values: Dictionary = {}) -> Array:
 	var out: Array = []
 	for s in v.get("tape", {}).get("segments", []):
-		out.append({"id": str(s["id"]), "doc": "tape"})
+		if selectable(s):
+			out.append({"id": str(s["id"]), "doc": "tape"})
 	for n in v.get("notes", []):
 		out.append({"id": str(n), "doc": "notes"})
 	if v.get("journal_in_pool", true):
@@ -33,11 +38,28 @@ static func fragments(v: Dictionary, snap_values: Dictionary = {}) -> Array:
 	return out
 
 
+## Documents of the level in display order. v1.4: the weather log comes first among the tabs and is shown on easy as
+## a legend (journal_shown) even though its lines are not selectable there.
 static func docs(v: Dictionary, snap_values: Dictionary = {}) -> Array:
 	var have := {}
 	for f in fragments(v, snap_values):
 		have[f["doc"]] = true
-	return DOC_ORDER.filter(func(d: String) -> bool: return have.has(d))
+	if journal_shown(v):
+		have["journal"] = true
+	return ["tape", "journal", "notes", "gate"].filter(func(d: String) -> bool: return have.has(d))
+
+
+static func journal_shown(v: Dictionary) -> bool:
+	return bool(v.get("journal_shown", v.get("journal_in_pool", true))) and not Array(v.get("journal", [])).is_empty()
+
+
+static func journal_selectable(v: Dictionary) -> bool:
+	return bool(v.get("journal_in_pool", true))
+
+
+## The sample pair on easy ({tape, journal}; {} — none): both ends are drawn joined by an ink bracket, not selectable.
+static func sample(v: Dictionary) -> Dictionary:
+	return v.get("sample", {})
 
 
 static func doc_of(frag: String, v: Dictionary) -> String:
@@ -68,8 +90,36 @@ static func fragment_rule(frag: String, v: Dictionary) -> String:
 	return "other"
 
 
+## Conclusion ids of the level in display order (v1.4: A_evening, B_gate_night… — letters on the screen follow
+## this order, the right one is by its first letter: answer.conclusion D).
 static func conclusions(v: Dictionary) -> Array:
-	return Array(v.get("conclusions", ["A", "B", "C", "D"])).map(func(c: Variant) -> String: return str(c).substr(0, 1))
+	return Array(v.get("conclusions", ["A", "B", "C", "D"])).map(func(c: Variant) -> String: return str(c))
+
+
+## String key of a conclusion (values conclusion_keys; else the old pz.gate02.concl.<letter>).
+static func conclusion_key(v: Dictionary, c: String) -> String:
+	return str(v.get("conclusion_keys", {}).get(c, "pz.gate02.concl." + c.substr(0, 1)))
+
+
+## Parameters of the conclusion texts: {gate_night}, {rain_start}, {rain_end}.
+static func conclusion_params(v: Dictionary) -> Dictionary:
+	return {"gate_night": str(v.get("gate_night", "")), "rain_start": str(v.get("rain_start", "")), "rain_end": str(v.get("rain_end", ""))}
+
+
+## Days on the tape of the level: [day numbers] from the first to the last («прыжок к дате»).
+static func tape_days(v: Dictionary) -> Array:
+	var tape: Dictionary = v.get("tape", {})
+	var d0 := int(tape_hour(str(tape.get("from", "14 Oct 00:00"))) / 24.0)
+	var d1 := int((tape_hour(str(tape.get("to", "15 Oct 10:00"))) - 0.001) / 24.0)
+	var out: Array = []
+	for d in range(d0, d1 + 1):
+		out.append(TAPE_EPOCH_DAY + d)
+	return out
+
+
+## Tarn's pencil ticks «copied» (hours on the tape).
+static func copy_marks(v: Dictionary) -> Array:
+	return Array(v.get("tape", {}).get("copy_marks", [])).map(func(m: Variant) -> float: return tape_hour(str(m)))
 
 
 ## "Done" is active: exactly two fragments and a conclusion.
@@ -134,6 +184,8 @@ static func tape_hour(s: String) -> float:
 static func tape_zones(v: Dictionary) -> Array:
 	var out: Array = []
 	for s in v.get("tape", {}).get("segments", []):
+		if not selectable(s):
+			continue
 		var z := {"id": str(s["id"]), "kind": str(s.get("kind", "rain")), "height": str(s.get("height", "high"))}
 		if s.has("at"):
 			var h := tape_hour(str(s["at"]))
@@ -175,5 +227,5 @@ static func rain_spans(v: Dictionary) -> Array:
 	var out: Array = []
 	for s in v.get("tape", {}).get("segments", []):
 		if str(s.get("kind", "")) == "rain":
-			out.append({"from": tape_hour(str(s["from"])), "to": tape_hour(str(s["to"])), "height": str(s.get("height", "high"))})
+			out.append({"id": str(s["id"]), "from": tape_hour(str(s["from"])), "to": tape_hour(str(s["to"])), "height": str(s.get("height", "high"))})
 	return out

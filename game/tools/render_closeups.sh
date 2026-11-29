@@ -39,7 +39,11 @@ fi
 "${run[@]}" >"$OUT/godot.log" 2>&1 || { tail -30 "$OUT/godot.log"; echo "RENDER FAILED"; exit 1; }
 grep -E "^rendered|SCRIPT ERROR|render_closeups" "$OUT/godot.log" || true
 if grep -q "SCRIPT ERROR" "$OUT/godot.log"; then tail -30 "$OUT/godot.log"; exit 1; fi
-mkdir -p "$CU_DIR"
+mkdir -p "$CU_DIR" "$GAME_DIR/art_src/ids"
+touch "$GAME_DIR/art_src/ids/.gdignore"      # ID passes are inputs of tools/cu_zones.py, not game resources
+for f in "$OUT"/*_id.png "$OUT"/*_id.json; do
+  [ -e "$f" ] && cp "$f" "$GAME_DIR/art_src/ids/"
+done
 for f in "$OUT"/*.jpg; do
   name="$(basename "$f")"
   cp "$f" "$CU_DIR/$name"
@@ -47,3 +51,6 @@ for f in "$OUT"/*.jpg; do
   [ -f "$CU_DIR/$name.import" ] || printf '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=1\ncompress/lossy_quality=0.82\nmipmaps/generate=false\n' >"$CU_DIR/$name.import"
 done
 echo "close-ups written to game/assets/cu/"
+# touch zones of the PIER-01 scene and the thumbnails of its points from the ID pass (layouts.yaml is rewritten)
+python3 "$GAME_DIR/tools/cu_zones.py" --asset cu_pier_scene_v14 --puzzle PZ-PIER-01
+python3 "$GAME_DIR/tools/contrast_check.py" || echo "WARNING: contrast_check found weak objects (see above)"

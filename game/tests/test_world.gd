@@ -32,14 +32,36 @@ func test_exits_are_two_way_and_labelled() -> void:
 
 
 func test_path_to_lake_between_fountain_and_pier() -> void:
+	# v1.4 (spec 3.6, 14.9 п. 2): fountain → the fork VP-ALLEY-2 → path → pier; no direct fountain ↔ path
 	var st := new_state("normal")
-	var ex: Dictionary = Interactions.exits_of(st, "VP-ALLEY-1")[1]
-	eq(ex["to"], "VP-PATH-1", "fountain → path")
+	var tos1: Array = Interactions.exits_of(st, "VP-ALLEY-1").map(func(e: Dictionary) -> String: return e["to"])
+	check("VP-ALLEY-2" in tos1 and not ("VP-PATH-1" in tos1), "fountain leads to the fork, not straight to the path: %s" % str(tos1))
+	var ex: Dictionary = Interactions.exits_of(st, "VP-ALLEY-2")[0]
+	eq(ex["to"], "VP-PATH-1", "fork → path")
 	var r := Interactions.use_exit(st, ex)
 	eq(r["kind"], "move", "walks")
-	check(r["lines"].has("DLG-ALLEY-011"), "first descent line on the way down")
+	check(r["lines"].has("DLG-ALLEY-011"), "first descent line on the way down (from the fork)")
 	var tos: Array = Interactions.exits_of(st, "VP-PATH-1").map(func(e: Dictionary) -> String: return e["to"])
-	check("VP-PIER-1" in tos and "VP-ALLEY-1" in tos, "path leads to the pier and back: %s" % str(tos))
+	check("VP-PIER-1" in tos and "VP-ALLEY-2" in tos and not ("VP-ALLEY-1" in tos), "path leads to the pier and up to the fork: %s" % str(tos))
+	eq(data.viewpoint("VP-ALLEY-2").get("hotspots", []), ["HS-ALLEY-GRAVEL", "HS-ALLEY-RUTS"], "fork: prints and ruts")
+	check(not ("HS-ALLEY-GRAVEL" in data.viewpoint("VP-ALLEY-1").get("hotspots", [])), "the gravel left the fountain point")
+	check(data.viewpoint("VP-ALLEY-1").get("on_enter_once_when") == null, "DLG-ALLEY-010 moved to the fork")
+	eq(data.ui("vp.VP-ALLEY-2", "ru"), "Развилка", "place name")
+
+
+## v1.4: arriving at the fork from the path — first time face the drive; once after PIER-01 turn to the prints
+## with DLG-ALLEY-010; never again after that.
+func test_fork_entry_views() -> void:
+	var st := new_state("normal")
+	eq(Interactions.entry_view(st, "VP-PATH-1", "VP-ALLEY-2", true), {"yaw": 180.0, "pitch": 0.0}, "first time from the path: face the drive")
+	eq(Interactions.entry_view(st, "VP-PATH-1", "VP-ALLEY-2", false), {}, "later: the gaze is carried")
+	eq(Interactions.entry_view(st, "VP-ALLEY-1", "VP-ALLEY-2", true), {}, "from the fountain: entry_yaw 0")
+	st.solve("PZ-PIER-01")
+	var v := Interactions.entry_view(st, "VP-PATH-1", "VP-ALLEY-2", false)
+	eq([v.get("yaw"), v.get("pitch"), v.get("line")], [0.0, -25.0, "DLG-ALLEY-010"], "after the pier: turn to the prints, once")
+	eq(Interactions.entry_view(st, "VP-PATH-1", "VP-ALLEY-2", false), {}, "only once")
+	var res := Interactions.tap_hotspot(st, "HS-ALLEY-RUTS")
+	check(res["lines"].has("DLG-ALLEY-013"), "ruts: Martha's car line")
 
 
 ## Mark direction from the data = direction to the target on the map (no hand-placed angles drift).
@@ -94,7 +116,8 @@ func test_every_target_has_a_48dp_spot_where_it_wins() -> void:
 				st.solve(pz)
 			for vp_id in data.ids("viewpoints"):
 				var tg := Interactions.pano_targets(st, vp_id)
-				pv.hotspots = tg["hotspots"]
+				# v1.4: all the figures that can stand here, as zones of priority 0 (spec 14.8 п. 2)
+				pv.hotspots = tg["hotspots"] + _figures(vp_id)
 				pv.exits = tg["exits"]
 				for h in tg["hotspots"]:
 					check(_wins_somewhere(pv, h["yaw"], h["pitch"], "hotspot", h["id"], -1),
@@ -103,6 +126,37 @@ func test_every_target_has_a_48dp_spot_where_it_wins() -> void:
 					var hs: String = e.get("hotspot", "")
 					check(_wins_somewhere(pv, e["yaw"], e["pitch"], "hotspot" if hs != "" else "exit", hs, -1 if hs != "" else int(e["index"])),
 						"%s %s: mark to %s has a 48 dp spot where it wins" % [lvl, vp_id, e["to"]])
+	pv.free()
+
+
+## Figure sprites of a viewpoint (people_sprites.yaml) as tap zones of priority 0 (an ellipse ~ the sprite).
+func _figures(vp_id: String) -> Array:
+	var out: Array = []
+	for s in data.raw.get("people_sprites", []):
+		if s["vp"] == vp_id and str(s["figure"]) != "car":
+			out.append({"id": "FIG:" + str(s["id"]), "yaw": float(s["yaw"]), "pitch": float(s["pitch"]),
+				"size_deg": float(s["width_deg"]), "priority": 0.0,
+				"hit": {"left": float(s["width_deg"]) * 0.5, "right": float(s["width_deg"]) * 0.5,
+					"up": float(s["height_deg"]) * 0.5, "down": float(s["height_deg"]) * 0.5}})
+	return out
+
+
+## Figures never take a door, a transition mark or a puzzle zone (priority 0): where they overlap, the zone wins.
+func test_figures_never_win_over_zones() -> void:
+	var pv := PanoramaView.new()
+	pv.size = Vector2(1600, 720)
+	var st := new_state("normal")
+	check(not data.raw.get("people_sprites", []).is_empty(), "figure sprites rendered")
+	for vp_id in data.ids("viewpoints"):
+		var tg := Interactions.pano_targets(st, vp_id)
+		var figs := _figures(vp_id)
+		pv.hotspots = tg["hotspots"] + figs
+		pv.exits = tg["exits"]
+		for f in figs:
+			for h in tg["hotspots"]:
+				pv.look_at_angles(h["yaw"], h["pitch"])
+				var pk := pv.pick(pv.screen_pos(h["yaw"], h["pitch"])["pos"])
+				check(pk["id"] != f["id"], "%s: figure %s does not take the centre of %s" % [vp_id, f["id"], h["id"]])
 	pv.free()
 
 

@@ -122,6 +122,14 @@ viewpoints:
       - { file: amb/amb_drip_barrel_loop, volume_db: -8 }
     spots:
       - { files: [amb/amb_jackdaw_far_01, amb/amb_jackdaw_far_02], every_s: [20, 50], volume_db: -8 }
+  VP-ALLEY-2:                # v1.4: развилка — гравий у начала тропы, фонтан дальше, озеро ещё не слышно
+    surface: gravel
+    ambience:
+      - { file: amb/amb_wind_light_loop, volume_db: -4 }
+      - { file: amb/amb_leaves_loop, volume_db: -5 }
+      - { file: amb/amb_fountain_trickle_loop, volume_db: -14 }
+    spots:
+      - { files: [amb/amb_jackdaw_far_01, amb/amb_jackdaw_far_02], every_s: [20, 50], volume_db: -8 }
   VP-PATH-1:
     surface: grass
     ambience:

@@ -221,16 +221,16 @@ func _gui_input(ev: InputEvent) -> void:
 		accept_event()
 
 
-## What is under a screen point. Smaller targets win over big ones (a mark on the gravel beats the gravel).
-## A hotspot is a circle of size_deg (at least 48 dp) or, with `hit`, a yaw/pitch box around its centre
-## (hotspots.yaml: hit: {left, right, up, down} in degrees) — so a big zone (the fountain) does not swallow
-## what stands behind it (the house). A hotspot `mark` (a «К дому» plate) is picked like a transition mark.
+## What is under a screen point — one rule for all panoramas and screens (spec 14.1 п. 5, 14.9 п. 1):
+## doors and transition marks (and a zone's mark, e.g. «К дому») win over zones; among zones the higher `priority`
+## wins (default 1; figures of people 0), then the smaller zone, then the nearer centre. A hotspot is a circle of
+## size_deg (at least 48 dp) or, with `hit`, a yaw/pitch box around its centre (hotspots.yaml: hit: {left, right,
+## up, down} in degrees) — so a big zone (the fountain) does not swallow what stands behind it (the house).
 func pick(pos: Vector2) -> Dictionary:
 	var d := PanoMath.screen_to_dir(pos, size, yaw, pitch, vfov)
 	var yp := PanoMath.yaw_pitch_from(d)
 	var min_r := MIN_TOUCH_UNITS / PanoMath.px_per_degree_centre(size, vfov)
 	var best := {"type": "none", "id": "", "index": -1, "yaw": yp.x, "pitch": yp.y}
-	var best_r := INF
 	var best_ratio := INF
 	for e in exits:
 		var r := maxf(5.0, min_r * 1.3)
@@ -240,19 +240,24 @@ func pick(pos: Vector2) -> Dictionary:
 		var body := Rect2(Vector2(-75, -80), Vector2(150, 160)) if e.get("hotspot", "") != "" else Rect2(Vector2(-110, -70), Vector2(220, 140))
 		if sm["visible"] and Rect2(sm["pos"] + body.position, body.size).has_point(pos):
 			dist = minf(dist, r * 0.5)        # the whole mark (icon, ellipse, label) is a tap target
-		if dist <= r and (r < best_r or (r == best_r and dist / r < best_ratio)):
+		if dist <= r and dist / r < best_ratio:
 			if e.get("hotspot", "") != "":
 				best = {"type": "hotspot", "id": e["hotspot"], "index": -1, "yaw": yp.x, "pitch": yp.y}
 			else:
 				best = {"type": "exit", "id": "", "index": e["index"], "yaw": yp.x, "pitch": yp.y}
-			best_r = r
 			best_ratio = dist / r
+	if best["type"] != "none":
+		return best
+	var best_pr := -INF
+	var best_r := INF
 	for h in hotspots:
 		var hz := zone_hit(h, yp, min_r)
 		if hz.x < 0.0:
 			continue
-		if hz.x < best_r or (hz.x == best_r and hz.y < best_ratio):
+		var pr := float(h.get("priority", 1))
+		if pr > best_pr or (pr == best_pr and (hz.x < best_r or (hz.x == best_r and hz.y < best_ratio))):
 			best = {"type": "hotspot", "id": h["id"], "index": -1, "yaw": yp.x, "pitch": yp.y}
+			best_pr = pr
 			best_r = hz.x
 			best_ratio = hz.y
 	return best

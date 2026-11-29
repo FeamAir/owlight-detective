@@ -277,9 +277,14 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	await tw.finished
 	var first := not Game.state.has("vp." + vp_id)
 	var from_vp := Game.state.vp
+	var view := Interactions.entry_view(Game.state, from_vp, vp_id, first)
 	var enter_lines := Interactions.enter_viewpoint(Game.state, vp_id)
+	if view.get("line") != null and not Game.state.has("line." + str(view["line"])):
+		enter_lines.append(view["line"])
 	_load_vp(vp_id)
-	if first:
+	if not view.is_empty():
+		pano.look_at_angles(float(view["yaw"]), float(view["pitch"]))
+	elif first:
 		pano.look_at_angles(float(Game.data.viewpoint(vp_id).get("entry_yaw", 0)), 0.0)
 	else:
 		# keep the world direction of the gaze (дизайн 2.4): yaw is relative to each viewpoint's heading
@@ -401,6 +406,9 @@ func _on_solved(pz: String) -> void:
 	var lines: Array = []
 	if node.get("on_solved_line") != null:
 		lines.append(node["on_solved_line"])
+	var thought := SolveFlow.thought_line(node, Game.state)
+	if thought != "":
+		lines.append(thought)
 	var to: Variant = fl.get("goto")
 	if to != null and str(to) != Game.state.vp and not Game.data.viewpoint(str(to)).is_empty():
 		# the door opened — Clara walks straight in (5.7.1); the first-entry line plays there

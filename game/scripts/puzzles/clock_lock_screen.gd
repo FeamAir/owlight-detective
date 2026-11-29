@@ -4,6 +4,8 @@ extends PuzzleScreen
 ## without minute marks, two hands (the minute hand ends in a little owl), tag "For the guest off the train".
 ## Drag a hand round the dial (snaps to snap_minutes: Л 10, Н 5, С 1) or use the −/+ buttons; the latch
 ## checks the time. A wrong time: the latch does not give, the hands stay. Reactions by level (4.4).
+## v1.4 (spec 5.5 п. 8, 14.9 п. 9): the ticket (TicketView, drawn by code from values ticket.<level>) lies left of
+## the dial, so the data and the lock are seen together; a tap on it opens it on the whole screen.
 
 var t := 0                      # dial time, minutes 0…719 (0 = 12:00, where the hands start)
 var _dial: Control
@@ -11,6 +13,7 @@ var _drag_hand := ""            # "hour" | "minute" | ""
 var _shake := 0.0
 var _open := 0.0                # door animation 0…1 after solving
 var _readout: Label
+var ticket: TicketView
 
 
 func _build() -> void:
@@ -26,7 +29,7 @@ func _build() -> void:
 	# −/+ for hour and minutes (fine control and accessibility; dragging works as well)
 	var col := VBoxContainer.new()
 	col.anchor_left = 1.0; col.anchor_right = 1.0
-	col.offset_left = -420; col.offset_right = -40; col.offset_top = 150
+	col.offset_left = -330; col.offset_right = -20; col.offset_top = 150
 	col.add_theme_constant_override("separation", 14)
 	add_child(col)
 	_readout = UiKit.label("", UiKit.FONT_TITLE, UiKit.LAMP)
@@ -39,17 +42,20 @@ func _build() -> void:
 		minus.pressed.connect(_step.bind(-int(row[1])))
 		h.add_child(minus)
 		var l := UiKit.label(Game.t("pz.gate03." + str(row[0])), UiKit.FONT_UI, UiKit.IVORY)
-		l.custom_minimum_size.x = 150
+		l.custom_minimum_size.x = 100
+		l.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		h.add_child(l)
 		var plus := UiKit.button("+", UiKit.TAP)
 		plus.pressed.connect(_step.bind(int(row[1])))
 		h.add_child(plus)
 		col.add_child(h)
-	if Game.state.inventory.has("IT-TICKET"):
-		var tb := UiKit.button(Game.t("doc.ticket.title"), 300)
-		tb.pressed.connect(func() -> void: add_child(DocumentView.new().setup("DOC-TICKET")))
-		col.add_child(tb)
+	if true:                         # the ticket is given at the start (intro) on every level
+		ticket = TicketView.new().setup(level())
+		ticket.anchor_top = 0.0; ticket.anchor_bottom = 0.0
+		ticket.offset_left = 8; ticket.offset_right = 712; ticket.offset_top = 120; ticket.offset_bottom = 120 + 320
+		ticket.tapped.connect(func() -> void: add_child(TicketView.full_view(level())))
+		add_child(ticket)
 	var latch := add_action_button(Game.t("pz.gate03.latch"), 320)
 	latch.pressed.connect(_check)
 	_update_readout()
@@ -75,11 +81,11 @@ func _process(delta: float) -> void:
 
 func _centre() -> Vector2:
 	var vs := get_viewport_rect().size
-	return Vector2(vs.x * 0.40, vs.y * 0.44)
+	return Vector2(vs.x - 600.0, vs.y * 0.44)       # right of the ticket (v1.4)
 
 
 func _radius() -> float:
-	return get_viewport_rect().size.y * 0.36      # dial ≥ 70 % of the screen height (визуальное ТЗ)
+	return get_viewport_rect().size.y * 0.27
 
 
 func set_time(minutes: int) -> void:
@@ -186,8 +192,8 @@ func _draw_box() -> void:
 		# latch under the dial
 		_dial.draw_rect(Rect2(c + Vector2(-22, r * 0.8), Vector2(44, 26 + (0 if not _done else 10))), UiKit.BRASS.darkened(0.35))
 	# tag "For the guest off the train" tied to the handle
-	var tag := Rect2(box.position + Vector2(-r * 0.62, r * 0.25), Vector2(r * 0.6, r * 0.42))
-	_dial.draw_line(tag.position + Vector2(tag.size.x, 10), box.position + Vector2(8, r * 0.35), UiKit.IVORY, 2.0)
+	var tag := Rect2(box.position + Vector2(r * 0.14, box.size.y - r * 0.56), Vector2(r * 0.82, r * 0.42))
+	_dial.draw_line(tag.position + Vector2(tag.size.x * 0.5, 0), tag.position + Vector2(tag.size.x * 0.5, -r * 0.2), UiKit.IVORY, 2.0)
 	_dial.draw_rect(tag, UiKit.IVORY)
 	_dial.draw_multiline_string(font, tag.position + Vector2(10, 30), Game.t("pz.gate03.tag"), HORIZONTAL_ALIGNMENT_CENTER, tag.size.x - 20, 22, -1, UiKit.INK)
 

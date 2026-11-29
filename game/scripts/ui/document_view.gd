@@ -24,6 +24,13 @@ static func doc_text(id: String) -> String:
 
 func _ready() -> void:
 	add_child(UiKit.dim_layer(0.75))
+	if doc_id == "DOC-TICKET":
+		# v1.4: the ticket is drawn by code (TicketView), fields by level from the values
+		var tv := TicketView.new().setup(Game.state.difficulty)
+		tv.anchor_left = 0.06; tv.anchor_right = 0.94; tv.anchor_top = 0.04; tv.anchor_bottom = 0.82
+		add_child(tv)
+		add_back_button()
+		return
 	var paper := PanelContainer.new()
 	paper.add_theme_stylebox_override("panel", UiKit.paper_box())
 	paper.anchor_left = 0.15; paper.anchor_right = 0.85; paper.anchor_top = 0.05; paper.anchor_bottom = 0.95

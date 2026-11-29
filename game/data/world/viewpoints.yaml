@@ -15,7 +15,7 @@ viewpoints:
     entry_yaw: 0
     exits:
       - { to: VP-ALLEY-1, yaw: 0,  pitch: -16, icon: outdoor, label_key: exit.alley }
-      - { to: VP-GATE-2,  yaw: 33.7, pitch: -11.1, icon: door, gate: GT-P03, on_locked: { open_puzzle: PZ-GATE-01 }, label_key: exit.gatehouse }
+      - { to: VP-GATE-2,  yaw: 41.5, pitch: -18.3, icon: door, gate: GT-P03, on_locked: { open_puzzle: PZ-GATE-01 }, label_key: exit.gatehouse }
     hotspots: [HS-GATE-PILLARS, HS-GATE-LOCK, HS-GATE-ROAD]
     patches: [ { id: gatehouse_door_open, when: solved.PZ-GATE-01 } ]
     readability_test: { date: null, missed: [] }
@@ -42,11 +42,24 @@ viewpoints:
     first_entry_line: DLG-ALLEY-001
     exits:
       - { to: VP-GATE-1, yaw: 180, pitch: -16.6, icon: outdoor, label_key: exit.to_gate }
-      - { to: VP-PATH-1, yaw: 272.7, pitch: -13.6, icon: outdoor, first_use_line: DLG-ALLEY-011, label_key: exit.to_lake }
+      - { to: VP-ALLEY-2, yaw: 270, pitch: -20.7, icon: outdoor, label_key: exit.to_lake }   # v1.4: через развилку
     hotspots: [HS-ALLEY-FOUNTAIN, HS-ALLEY-FRONTDOOR, HS-ALLEY-BARREL, HS-ALLEY-TOWERDOOR,
-               HS-ALLEY-TERRACE, HS-ALLEY-GARDENGATE, HS-ALLEY-GRAVEL]
-    on_enter_once_when: { flag: solved.PZ-PIER-01, line: DLG-ALLEY-010 }
-  # engine: промежуточная точка на тропе к озеру (не в спецификации 3.x): с развилки мостки скрыты склоном
+               HS-ALLEY-TERRACE, HS-ALLEY-GARDENGATE]
+  # v1.4 (spec 3.6, 14.9 п. 2): развилка — основная точка; следы обуви и колея шин — 3D в макете, видны на всех уровнях.
+  # engine: entry_from — направление взгляда при первом входе с этой точки; entry_override — один раз при входе
+  #         с точки from, когда выполнено once_when: yaw/pitch и реплика (Клара оборачивается к следам).
+  - id: VP-ALLEY-2
+    location: LOC-ALLEY
+    panorama: pan_alley_fork_day
+    entry_yaw: 0
+    entry_from: { VP-PATH-1: { yaw: 180 } }
+    entry_override:
+      - { from: VP-PATH-1, once_when: { flag: solved.PZ-PIER-01 }, yaw: 0, pitch: -25, line: DLG-ALLEY-010 }
+    exits:
+      - { to: VP-PATH-1,  yaw: 23.2,  pitch: -12.5, icon: outdoor, first_use_line: DLG-ALLEY-011, label_key: exit.to_lake }
+      - { to: VP-ALLEY-1, yaw: 209.7, pitch: -21.1, icon: outdoor, label_key: exit.to_fountain }
+    hotspots: [HS-ALLEY-GRAVEL, HS-ALLEY-RUTS]
+  # engine: промежуточная точка на тропе к озеру: с развилки (VP-ALLEY-2) мостки скрыты склоном
   #         (библия 6.2), отсюда видно озеро, мостки и сарай — переход вниз понятен. Зон нет, только переходы.
   - id: VP-PATH-1
     location: LOC-PIER
@@ -54,7 +67,7 @@ viewpoints:
     entry_yaw: 0
     exits:
       - { to: VP-PIER-1,  yaw: 346.7,   pitch: -20.6, icon: outdoor, label_key: exit.pier }
-      - { to: VP-ALLEY-1, yaw: 179.6, pitch: 4.3, icon: outdoor, label_key: exit.to_fountain }
+      - { to: VP-ALLEY-2, yaw: 179.6, pitch: 4.3, icon: outdoor, label_key: exit.to_fork }
     hotspots: []
   - id: VP-PIER-1
     location: LOC-PIER
@@ -62,4 +75,4 @@ viewpoints:
     entry_yaw: 0
     first_entry_line: DLG-PIER-001
     exits: [ { to: VP-PATH-1, yaw: 160.4, pitch: -17.8, icon: outdoor, label_key: exit.up_path } ]
-    hotspots: [HS-PIER-SCENE, HS-PIER-SHED]
+    hotspots: [HS-PIER-SCENE, HS-PIER-SHED, HS-PIER-ROD, HS-PIER-LIFEBUOY]

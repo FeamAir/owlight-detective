@@ -22,12 +22,12 @@ PZ-PIER-01:
   #   claims_shown: true на ВСЕХ уровнях (доводы подписаны и на С; сложность С — обманки, нет отметок, «Неверно»).
   #   auto_conclusion — выбора вывода больше нет: когда три довода верны, вывод проявляется сам в строке вопроса
   #     (text — строка, line — «Почему» на карточке решения). Кнопки «Вывод» нет; «Готово» — при трёх доводах.
-  #   conclusions: [D] — LEGACY до перехода движка на auto_conclusion: data_build.check_deduce ещё требует список,
-  #     а старый экран с одним вариантом не даёт выбора. После перехода — удалить вместе с conclusion_keys.
+  #   (LEGACY conclusions / answer.conclusion / conclusion_keys удалены 29.11 при переключении экрана на v1.4 —
+  #    программист; data_build запрещает их вместе с auto_conclusion, spec 14.8 п. 4.)
   #   seen_marks — отметка «рассмотрено» (чернильная точка): Л, Н — да; С — нет.
-  easy:   { deduce: { claims_shown: true, conclusions: [D], keep_right: true, seen_marks: true } }
-  normal: { deduce: { claims_shown: true, conclusions: [D], keep_right: true, seen_marks: true } }
-  hard:   { deduce: { claims_shown: true, conclusions: [D], keep_right: true, seen_marks: false } }
+  easy:   { deduce: { claims_shown: true, keep_right: true, seen_marks: true } }
+  normal: { deduce: { claims_shown: true, keep_right: true, seen_marks: true } }
+  hard:   { deduce: { claims_shown: true, keep_right: true, seen_marks: false } }
   # engine: логика экрана deduce, одинакова на всех уровнях (spec 5.2 «Решение», «Обратная связь»).
   #   Детали (detail) и реплики-наблюдения (look) — у предметов в puzzles/layouts.yaml.
   #   answer: для каждого довода — какие детали его доказывают (засчитывается любая из списка, если она есть на уровне).
@@ -42,7 +42,6 @@ PZ-PIER-01:
       rain:       [puddle, full_bucket, wet_leaves, boards_wet, oilskin_wet, souwester_wet]
       dry:        [coat_top, hat_dry]
       from_below: [hem_damp]                 # отвёрнутая пола — сырая изнанка (единственная вещь на всех уровнях)
-      conclusion: D                          # LEGACY (см. conclusions выше)
     roles: { puddle: rain, full_bucket: rain, wet_leaves: rain, boards_wet: rain,
              oilskin_wet: rain, souwester_wet: rain, coat_top: dry, hat_dry: dry, hem_damp: from_below,
              fogged_lamp: fog, eave_dry: dry_cover }
@@ -55,7 +54,6 @@ PZ-PIER-01:
     count_parts: 3                           # engine: v1.4 — Н: «Неверно. Верно N из 3» (только доводы; вывода нет)
     auto_conclusion: { text: pz.pier01.concl.D, line: LOGIC-PIER-01, anchor: question_bar }   # engine: v1.4
     toast_anchor: question_bar               # engine: v1.4 — «Неверно…» и ответ — в строке вопроса, сцену не закрывают
-    conclusion_keys: { D: pz.pier01.concl.D }   # LEGACY (см. conclusions)
 PZ-ALLEY-01:
   easy:   { chains: [ { id: A, side: left, dir: to_pier, prints: 6 }, { id: B, side: right, dir: to_alley, prints: 6 } ],
             overlap: none, washed_pits: 3, calibration: car_ruts, select_mode: group }

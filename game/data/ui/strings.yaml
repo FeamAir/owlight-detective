@@ -126,7 +126,7 @@ strings:
   pz.gate03.key_tag:     { ru: "Кабинет", en: "Study" }
   # PIER-01 v1.3 (экран deduce, spec 5.2) — утв. сценаристом 28.11 (канон — spec 4.6)
   pz.pier01.question:    { ru: "Пальто пролежало здесь всю ночь?", en: "Has the coat been lying here all night?" }
-  pz.pier01.task.shown:  { ru: "Найдите на мостках, что доказывает каждый довод, и выберите вывод", en: "Find what on the pier proves each point, then pick a conclusion" }
+  pz.pier01.task.shown:  { ru: "Найдите на мостках, что доказывает каждый довод", en: "Find what on the pier proves each point" }
   pz.pier01.task.hidden: { ru: "Выберите вывод и три детали, которые вместе его доказывают", en: "Pick a conclusion and three details that prove it together" }
   pz.pier01.claim.rain:  { ru: "…значит, здесь недавно шёл дождь", en: "…so it rained here not long ago" }
   pz.pier01.claim.dry:   { ru: "…значит, под дождём пальто не лежало", en: "…so the coat never lay out in the rain" }
@@ -377,7 +377,7 @@ strings:
   exit.to_lake:          { ru: "К озеру", en: "To the lake" }
   exit.pier:             { ru: "Мостки", en: "Pier" }
   exit.to_fountain:      { ru: "К фонтану", en: "To the fountain" }
-  exit.up_path:          { ru: "Наверх, к фонтану", en: "Up to the fountain" }
+  exit.up_path:          { ru: "Наверх, на тропу", en: "Up to the path" }
   exit.to_fork:          { ru: "К развилке", en: "To the fork" }   # v1.4: с тропы — к VP-ALLEY-2 (spec 14.9 п. 2, 4.6)
   # карта зоны
   hud.map:               { ru: "Карта", en: "Map" }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One-command debug APK build for the owner's phone.
-#   game/tools/build_apk.sh                 panoramas + effect masks + close-ups (if stale) → data → placeholders → import → tests → export → verify
+#   game/tools/build_apk.sh                 panoramas + effect masks + close-ups + figure sprites (if stale) → data → placeholders → import → tests → export → verify
 #   game/tools/build_apk.sh --skip-tests
 #   game/tools/build_apk.sh --force-art     regenerate placeholder art
 #   game/tools/build_apk.sh --armv7         also build a separate APK for old 32-bit phones (armeabi-v7a)
@@ -57,6 +57,8 @@ echo "== panoramas from the 3D blockout (committed; re-rendered only if game/art
   echo "WARNING: could not re-render effect masks (needs xvfb + Mesa); building with the committed ones"; }
 "$GAME_DIR/tools/render_closeups.sh" --if-stale || {
   echo "WARNING: could not re-render close-ups (needs xvfb + Mesa); building with the committed ones"; }
+"$GAME_DIR/tools/render_people.sh" --if-stale || {
+  echo "WARNING: could not re-render figure sprites (needs xvfb + Mesa); building with the committed ones"; }
 
 echo "== data and placeholder art"
 python3 "$GAME_DIR/tools/data_build.py"

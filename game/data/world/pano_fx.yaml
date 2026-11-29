@@ -45,10 +45,12 @@ viewpoints:
     crown_sectors: []
     lamps:
     - {yaw: 0.0, pitch: 14.6, size_deg: 6.4}
+    - {yaw: 42.0, pitch: 18.8, size_deg: 10.8}
+    - {yaw: 321.7, pitch: 2.4, size_deg: 3.7}
   VP-ALLEY-1:
     mask: pan_alley_n1_day_fx
     interior: false
-    water: 0.0077
+    water: 0.0076
     sky: 0.7207
     crown_sectors:
     - [125.0, 0.171]
@@ -65,10 +67,32 @@ viewpoints:
     - [285.0, 0.032]
     lamps:
     - {yaw: 0.0, pitch: 4.6, size_deg: 1.1}
+  VP-ALLEY-2:
+    mask: pan_alley_fork_day_fx
+    interior: false
+    water: 0.0091
+    sky: 0.7315
+    crown_sectors:
+    - [35.0, 0.059]
+    - [45.0, 0.028]
+    - [225.0, 0.027]
+    - [235.0, 0.264]
+    - [245.0, 0.233]
+    - [255.0, 0.263]
+    - [265.0, 0.219]
+    - [275.0, 0.353]
+    - [285.0, 0.493]
+    - [295.0, 0.564]
+    - [305.0, 0.456]
+    - [315.0, 0.354]
+    - [325.0, 0.333]
+    - [335.0, 0.091]
+    lamps:
+    - {yaw: 125.4, pitch: 4.7, size_deg: 1.1}
   VP-PATH-1:
     mask: pan_path_n1_day_fx
     interior: false
-    water: 0.0421
+    water: 0.042
     sky: 0.8033
     crown_sectors:
     - [55.0, 0.035]
@@ -96,7 +120,7 @@ viewpoints:
   VP-PIER-1:
     mask: pan_pier_n1_day_fx
     interior: false
-    water: 0.0822
+    water: 0.0833
     sky: 0.7569
     crown_sectors:
     - [85.0, 0.106]

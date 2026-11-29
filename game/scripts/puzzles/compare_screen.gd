@@ -1,14 +1,35 @@
 class_name CompareScreen
 extends PuzzleScreen
-## T15 "compare" mode (PZ-GATE-02, spec 5.4): the weather tape on top (scrolls sideways; dates at every
-## midnight, hour labels by level), below it the notes from the pier and — as tabs — the weather log and,
-## on hard, the gate tape. Tap a fragment to mark it with the pen (two at most), pick one of four
-## conclusions, "Done" checks. A mistake costs nothing: selection resets on normal / hard, on easy the
-## right parts stay marked. The tape is drawn by the engine from the values (placeholder art).
+## T15 "compare" mode (PZ-GATE-02, spec 5.4 v1.4, 14.9 п. 9; designer.md п. 2; prototype slice01-fixes.html п. 1).
+## The weather tape is a printed METEOGRAPH form across the top 60 % of the screen: red-brown hour grid and header,
+## big dates at every midnight with a day flag, moon / sun on the scale, the night shaded, the pen in blue ink,
+## the brass pen nib at the end («now»), Tarn's pencil ticks «copied» at the evening of every day of his log. The
+## legend sits on the fixed left margin (cloud with drops = rain, 1–2–3 drops = the heights of the teeth; flag =
+## wind with boat / roof / gate lanes): the tape scrolls under it. Under the tape — day chips (jump to a date).
+## Below: tabs (weather log first, notes from the pier, on hard the gate tape), the open document, «Conclusion ▾»
+## and «Done». Tap a fragment to mark it with the pen (two at most), pick a conclusion (texts by time, by level;
+## letters in display order), «Done» checks. A mistake costs nothing: the selection resets on normal / hard, on
+## easy the right parts stay. Easy: the tape from the 12th with the rain of the 12th joined to the log line by an
+## ink bracket «образец» (sample — neither end selectable); the log is shown as a legend, not selectable. Easy and
+## normal: a sketch of the pen trace next to every log entry (journal_sketches). Everything is drawn by code.
 
-const PX_PER_H := 72.0
-const TAPE_H := 196.0
-const TAPE_PAD := 60.0
+const PX_PER_H := 72.0          # designer 62; 72 keeps the three night fragments of hard ≥ 48 dp (5.4)
+const TAPE_PAD := 140.0           # paper before the first hour (the fixed legend covers the first 110 px)
+const LEGEND_W := 110.0
+const INK_PEN := Color("#1d3a7a")
+const PRINT := Color("#9C4A3E")   # typographic red-brown of the form
+const PAPER := Color("#F1E8D2")
+const PENCIL := Color("#6b6b6b")
+const CHIP_H := 48.0
+
+# vertical layout of the form (tape control coordinates; the tape is `_tape_h` high)
+const Y_HEAD := 6.0
+const Y_DATE := 74.0
+const Y_GRID0 := 96.0
+const RAIN_TOP := 124.0
+const RAIN_BASE := 262.0
+const WIND_TOP := 292.0
+const WIND_H := 102.0
 
 var selected: Array = []
 var conclusion := ""
@@ -16,13 +37,15 @@ var _zones: Array = []
 var _snap_v: Dictionary
 var _tape_scroll: ScrollContainer
 var _tape: Control
-var _tab_row: HBoxContainer
+var _legend: Control
+var _tape_h := 420.0
 var _rows: VBoxContainer
 var _doc := "notes"
 var _frag_buttons := {}
-var _concl_buttons := {}
 var _picked: Label
 var _done_btn: Button
+var _concl_box: Button
+var _picker: Control
 var _t0 := 0.0
 var _t1 := 0.0
 var _tabs := {}
@@ -39,86 +62,145 @@ func _build() -> void:
 	var saved: Dictionary = Game.state.puzzle_progress.get(pz, {})
 	selected = Array(saved.get("selected", []))
 	conclusion = str(saved.get("conclusion", ""))
-	add_child(UiKit.dim_layer(0.9))
-	# --- the tape
-	var tape_title := UiKit.label(Game.t("pz.gate02.doc.tape"), UiKit.FONT_UI - 4, UiKit.LAMP)
-	tape_title.offset_left = 28; tape_title.offset_top = 6; tape_title.offset_right = 900; tape_title.offset_bottom = 44
-	add_child(tape_title)
+	if not (conclusion in CompareLogic.conclusions(_v)):
+		conclusion = ""
+	add_child(UiKit.dim_layer(0.92))
+	var vs := get_viewport_rect().size if is_inside_tree() else Vector2(1600, 720)
+	vs = Vector2(maxf(vs.x, 1600.0), 720.0)
+	var share := float(_v.get("tape_screen_share", 0.6))
+	_tape_h = floorf(720.0 * share) - 12.0
+	# --- the tape (form) — scrolls sideways under the fixed legend
 	_tape_scroll = ScrollContainer.new()
 	_tape_scroll.anchor_right = 1.0
-	_tape_scroll.offset_left = 24; _tape_scroll.offset_right = -24; _tape_scroll.offset_top = 44; _tape_scroll.offset_bottom = 44 + TAPE_H + 16
+	_tape_scroll.offset_left = 0; _tape_scroll.offset_right = 0; _tape_scroll.offset_top = 6; _tape_scroll.offset_bottom = 6 + _tape_h
 	_tape_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_tape_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	add_child(_tape_scroll)
 	_tape_scroll.get_h_scroll_bar().value_changed.connect(_on_tape_scrolled)
 	_tape = Control.new()
-	_tape.custom_minimum_size = Vector2((_t1 - _t0) * PX_PER_H + TAPE_PAD * 2.0, TAPE_H)
+	_tape.custom_minimum_size = Vector2((_t1 - _t0) * PX_PER_H + TAPE_PAD + 200.0, _tape_h)
 	_tape.mouse_filter = Control.MOUSE_FILTER_PASS
 	_tape.draw.connect(_draw_tape)
 	_tape.gui_input.connect(_tape_input)
 	_tape_scroll.add_child(_tape)
-	# --- documents (tabs) on the left
-	var left := VBoxContainer.new()
-	left.anchor_right = 0.5; left.anchor_bottom = 1.0
-	left.offset_left = 24; left.offset_top = 44 + TAPE_H + 24; left.offset_bottom = -24 - UiKit.BIG_TAP - 12
-	add_child(left)
-	_tab_row = HBoxContainer.new()
-	left.add_child(_tab_row)
+	_legend = Control.new()
+	_legend.position = Vector2(0, 6)
+	_legend.size = Vector2(LEGEND_W, _tape_h)
+	_legend.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_legend.draw.connect(_draw_legend)
+	add_child(_legend)
+	var drum := ColorRect.new()                       # the drum edge on the right: the tape comes off a drum
+	drum.color = Color(0, 0, 0, 0.2)
+	drum.anchor_left = 1.0; drum.anchor_right = 1.0; drum.offset_left = -14; drum.offset_top = 6; drum.offset_bottom = 6 + _tape_h
+	drum.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(drum)
+	# --- day chips: jump to a date
+	var chips := HBoxContainer.new()
+	chips.anchor_left = 0.5; chips.anchor_right = 0.5
+	chips.offset_top = 12 + _tape_h; chips.offset_bottom = 12 + _tape_h + CHIP_H
+	chips.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	chips.alignment = BoxContainer.ALIGNMENT_CENTER
+	chips.add_theme_constant_override("separation", 10)
+	add_child(chips)
+	if bool(_v.get("date_jump", true)):
+		for d in CompareLogic.tape_days(_v):
+			var b := Button.new()
+			b.text = Game.t("pz.gate02.month", {"d": d})
+			b.custom_minimum_size = Vector2(130, CHIP_H)
+			b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+			b.add_theme_stylebox_override("normal", _compact(UiKit.INK, UiKit.BRASS, 2))
+			b.add_theme_stylebox_override("hover", _compact(UiKit.INK, UiKit.LAMP, 3))
+			b.add_theme_stylebox_override("pressed", _compact(UiKit.INK, UiKit.LAMP, 3))
+			b.pressed.connect(jump_to_day.bind(int(d)))
+			chips.add_child(b)
+	# --- lower panel: tabs, document, conclusion, done
+	var top := 18.0 + _tape_h + CHIP_H
+	var panel := ColorRect.new()
+	panel.color = UiKit.LAKE_DUSK
+	panel.anchor_right = 1.0; panel.anchor_bottom = 1.0; panel.offset_top = top
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(panel)
+	var line := ColorRect.new()
+	line.color = UiKit.BRASS
+	line.anchor_right = 1.0; line.offset_top = top; line.offset_bottom = top + 3
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(line)
+	var tab_row := HBoxContainer.new()
+	tab_row.offset_left = 264; tab_row.offset_top = top + 8; tab_row.offset_right = 1150; tab_row.offset_bottom = top + 8 + 56
+	tab_row.add_theme_constant_override("separation", 10)
+	add_child(tab_row)
+	for d in CompareLogic.docs(_v, _snap_v):
+		if d == "tape":
+			continue
+		var tb := Button.new()
+		tb.text = _tab_icon(d) + " " + _tab_title(d)
+		tb.custom_minimum_size = Vector2(240, 56)
+		tb.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+		tb.pressed.connect(_show_doc.bind(d))
+		tab_row.add_child(tb)
+		_tabs[d] = tb
 	var sc := TouchScroll.new()
-	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.offset_left = 264; sc.offset_right = 1150; sc.offset_top = top + 70; sc.anchor_bottom = 1.0; sc.offset_bottom = -12
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	left.add_child(sc)
+	add_child(sc)
 	_rows = VBoxContainer.new()
 	_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_rows.add_theme_constant_override("separation", 4)
 	sc.add_child(_rows)
-	for d in CompareLogic.docs(_v, _snap_v):
-		if d == "tape":
-			continue
-		var tb := UiKit.button(Game.t("pz.gate02.doc." + d))
-		tb.custom_minimum_size.y = 72
-		tb.add_theme_font_size_override("font_size", UiKit.FONT_UI - 4)
-		tb.pressed.connect(_show_doc.bind(d))
-		_tab_row.add_child(tb)
-		_tabs[d] = tb
-	# --- conclusions on the right
-	var right := VBoxContainer.new()
-	right.anchor_left = 0.515; right.anchor_right = 1.0; right.anchor_bottom = 1.0
-	right.offset_right = -24; right.offset_top = 44 + TAPE_H + 24; right.offset_bottom = -24 - UiKit.BIG_TAP - 12
-	right.add_theme_constant_override("separation", 8)
-	add_child(right)
-	for c in CompareLogic.conclusions(_v):
-		var b := UiKit.button(Game.t("pz.gate02.concl." + c))
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
-		b.add_theme_stylebox_override("normal", _compact(UiKit.LAKE_DUSK.lerp(UiKit.INK, 0.3), UiKit.BRASS, 3))
-		b.add_theme_stylebox_override("hover", _compact(UiKit.LAKE_DUSK.lerp(UiKit.BRASS, 0.25), UiKit.LAMP, 3))
-		b.custom_minimum_size = Vector2(0, 56)
-		b.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		b.pressed.connect(_pick_conclusion.bind(c))
-		right.add_child(b)
-		_concl_buttons[c] = b
-	_picked = UiKit.label("", UiKit.FONT_UI, UiKit.FOG)
-	_picked.anchor_left = 1.0; _picked.anchor_right = 1.0; _picked.anchor_top = 1.0; _picked.anchor_bottom = 1.0
-	_picked.offset_left = -640; _picked.offset_right = -330; _picked.offset_top = -24 - UiKit.BIG_TAP; _picked.offset_bottom = -24
-	_picked.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_picked.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_picked = UiKit.label("", UiKit.FONT_UI - 6, UiKit.FOG)
+	_picked.offset_left = 24; _picked.offset_right = 250; _picked.offset_top = top + 10; _picked.offset_bottom = top + 70
+	_picked.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_picked)
-	_done_btn = add_action_button(Game.t("pz.done"), 280)
+	_concl_box = Button.new()
+	_concl_box.anchor_left = 1.0; _concl_box.anchor_right = 1.0
+	_concl_box.offset_left = -24 - 400; _concl_box.offset_right = -24; _concl_box.offset_top = top + 8
+	_concl_box.anchor_bottom = 1.0; _concl_box.offset_bottom = -24 - UiKit.BIG_TAP - 8
+	_concl_box.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_concl_box.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_concl_box.clip_text = true
+	_concl_box.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
+	_concl_box.pressed.connect(open_picker)
+	add_child(_concl_box)
+	_done_btn = add_action_button(Game.t("pz.done"), 400)
 	_done_btn.pressed.connect(_check)
-	_show_doc("notes")
+	var docs := CompareLogic.docs(_v, _snap_v)
+	_show_doc("journal" if "journal" in docs else "notes")
 	_refresh()
 	_scroll_to_end.call_deferred()
 
 
 func _ready() -> void:
 	super._ready()
+	_card_at_top = true
+	_card_top = 296.0                 # over the wind band: the dates, the ticks and the rain stay visible
+	_place_card()
 	tutorial_once("UI-TUT-09")
+
+
+func _tab_title(d: String) -> String:
+	var k := "pz.gate02.tab." + d
+	var t := Game.t(k)
+	return t if not t.begins_with("[") and t != k else Game.t("pz.gate02.doc." + d)
+
+
+func _tab_icon(d: String) -> String:
+	return {"journal": "▤", "notes": "✎", "gate": "◎"}.get(d, "")
 
 
 func _scroll_to_end() -> void:
 	_tape_scroll.scroll_horizontal = int(_tape.custom_minimum_size.x)
 	get_tree().create_timer(0.3).timeout.connect(func() -> void: _tape_ready = true)
+
+
+## Day chip: scrolls so that the day's midnight sits right of the legend.
+func jump_to_day(day: int) -> void:
+	var h := (day - CompareLogic.TAPE_EPOCH_DAY) * 24.0
+	_tape_scroll.scroll_horizontal = int(maxf(0.0, _x(h) - LEGEND_W - 40.0))
+	Audio.play("tape_scroll")
+
+
+func tape_scroll_x() -> int:
+	return _tape_scroll.scroll_horizontal
 
 
 ## The paper tape rustles while the player scrolls it (not on the initial scroll to the end).
@@ -148,26 +230,80 @@ func frag_text(id: String) -> String:
 	return Game.t("frag." + id)
 
 
+## Rows of a document: [{id, selectable}] (the log on easy is a legend: shown, not selectable).
+func doc_rows(d: String) -> Array:
+	var out: Array = []
+	if d == "journal" and not CompareLogic.journal_selectable(_v):
+		for j in _v.get("journal", []):
+			out.append({"id": str(j), "selectable": false})
+		return out
+	for f in CompareLogic.fragments(_v, _snap_v):
+		if f["doc"] == d:
+			out.append({"id": str(f["id"]), "selectable": true})
+	return out
+
+
 func _show_doc(d: String) -> void:
 	_doc = d
 	for c in _rows.get_children():
 		c.queue_free()
 	_frag_buttons.clear()
-	for f in CompareLogic.fragments(_v, _snap_v):
-		if f["doc"] != d:
-			continue
-		var b := UiKit.button(frag_text(f["id"]))
+	var sketches := d == "journal" and bool(_v.get("journal_sketches", false))
+	var smp := CompareLogic.sample(_v)
+	for row in doc_rows(d):
+		var id := str(row["id"])
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		var text := frag_text(id)
+		if str(smp.get("journal", "")) == id:
+			text = "⌐ " + Game.t("pz.gate02.sample") + " ·  " + text
+		var b := UiKit.button(text)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 6)
-		b.add_theme_stylebox_override("normal", _compact(UiKit.LAKE_DUSK.lerp(UiKit.INK, 0.3), UiKit.BRASS, 2))
-		b.add_theme_stylebox_override("hover", _compact(UiKit.LAKE_DUSK.lerp(UiKit.BRASS, 0.25), UiKit.LAMP, 2))
-		b.custom_minimum_size.y = 72
-		b.pressed.connect(toggle.bind(str(f["id"])))
-		b.set_meta("sfx", "")            # toggle sounds itself (pen_mark)
-		_rows.add_child(b)
-		_frag_buttons[f["id"]] = b
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+		b.custom_minimum_size.y = 64
+		if bool(row["selectable"]):
+			b.pressed.connect(toggle.bind(id))
+			b.set_meta("sfx", "")            # toggle sounds itself (pen_mark)
+			_frag_buttons[id] = b
+		else:
+			b.disabled = true                # the legend: read, not picked
+			b.add_theme_stylebox_override("disabled", _compact(PAPER.darkened(0.08), PRINT if str(smp.get("journal", "")) == id else UiKit.WALNUT, 2))
+			b.add_theme_color_override("font_disabled_color", UiKit.INK)
+		h.add_child(b)
+		if sketches:
+			var sk := Control.new()
+			sk.custom_minimum_size = Vector2(120, 56)
+			sk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			sk.draw.connect(_draw_sketch.bind(sk, id))
+			h.add_child(sk)
+		_rows.add_child(h)
 	_refresh()
+
+
+## Tarn's sketch of the pen trace next to a log entry: teeth for «Дождь», a flat line for «Сухо».
+func _draw_sketch(c: Control, id: String) -> void:
+	c.draw_rect(Rect2(Vector2.ZERO, c.size), PAPER)
+	var base := c.size.y - 14.0
+	var pts := PackedVector2Array()
+	if id.contains("rain"):
+		pts.append(Vector2(6, base))
+		pts.append(Vector2(34, base))
+		var x := 34.0
+		var up := true
+		while x < 86.0:
+			x += 5.0
+			pts.append(Vector2(x, base - (22.0 if up else 10.0)))
+			up = not up
+		pts.append(Vector2(90, base))
+		pts.append(Vector2(c.size.x - 6, base))
+	elif id.contains("dry"):
+		pts.append(Vector2(6, base))
+		pts.append(Vector2(c.size.x - 6, base))
+	else:
+		return
+	c.draw_polyline(pts, UiKit.INK, 2.5)
 
 
 # ------------------------------------------------------------ selection
@@ -185,16 +321,88 @@ func toggle(id: String) -> void:
 	_refresh()
 
 
-func _pick_conclusion(c: String) -> void:
+func conclusion_label(c: String) -> String:
+	var i := CompareLogic.conclusions(_v).find(c)
+	var letters := Game.t("pz.pier01.letters")
+	var letter := letters.substr(i, 1) if i >= 0 and i < letters.length() else str(i + 1)
+	return "%s. %s" % [letter, Game.t(CompareLogic.conclusion_key(_v, c), CompareLogic.conclusion_params(_v))]
+
+
+func open_picker() -> void:
+	if _done or _picker != null:
+		return
+	hide_card()
+	Audio.play("paper")
+	_picker = Control.new()
+	UiKit.full_rect(_picker)
+	_picker.mouse_filter = Control.MOUSE_FILTER_STOP
+	_picker.gui_input.connect(func(ev: InputEvent) -> void:
+		if TapCatcher.is_tap(ev):
+			_close_picker())
+	_picker.add_child(UiKit.dim_layer(0.55))
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UiKit.paper_box())
+	panel.anchor_left = 0.14; panel.anchor_right = 0.86; panel.anchor_top = 0.5; panel.anchor_bottom = 0.5
+	panel.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_picker.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	v.add_child(UiKit.label(Game.t("pz.pier01.conclusion"), UiKit.FONT_SUB, UiKit.WALNUT))
+	for c in CompareLogic.conclusions(_v):
+		var b := UiKit.button(conclusion_label(c))
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 6)
+		if c == conclusion:
+			b.add_theme_stylebox_override("normal", UiKit._box(UiKit.BRASS.darkened(0.15), UiKit.LAMP, 4, 14))
+			b.add_theme_color_override("font_color", UiKit.INK)
+		b.set_meta("sfx", "pen_mark")
+		b.pressed.connect(pick_conclusion.bind(c))
+		v.add_child(b)
+	add_child(_picker)
+
+
+func _close_picker() -> void:
+	if _picker != null:
+		_picker.queue_free()
+		_picker = null
+
+
+func on_back() -> bool:
+	if _picker != null:
+		_close_picker()
+		return true
+	return super.on_back()
+
+
+func pick_conclusion(c: String) -> void:
 	if _done:
 		return
-	conclusion = "" if conclusion == c else c
+	conclusion = c
+	_close_picker()
 	hide_card()
 	_refresh()
 
 
+## Old name kept for the tests and the smoke run: picks (or, again, clears) a conclusion.
+func _pick_conclusion(c: String) -> void:
+	if c == conclusion:
+		conclusion = ""
+		_refresh()
+		return
+	pick_conclusion(c)
+
+
 func _tape_input(ev: InputEvent) -> void:
-	if _done or not (ev is InputEventScreenTouch):
+	if _done:
+		return
+	if ev is InputEventScreenDrag:
+		# finger drag scrolls the tape (the scroll container does not get the drag through the tape control)
+		_tape_scroll.scroll_horizontal = int(_tape_scroll.scroll_horizontal - ev.relative.x)
+		accept_event()
+		return
+	if not (ev is InputEventScreenTouch):
 		return
 	# select on release without movement, so that dragging the tape sideways does not select
 	if ev.pressed:
@@ -223,13 +431,13 @@ func _refresh() -> void:
 		var b: Button = _frag_buttons[id]
 		b.add_theme_stylebox_override("normal", sel_style if id in selected else norm)
 		b.add_theme_stylebox_override("hover", sel_style if id in selected else hov)
-	for c in _concl_buttons:
-		var cb: Button = _concl_buttons[c]
-		cb.add_theme_stylebox_override("normal", sel_style if c == conclusion else norm)
-		cb.add_theme_stylebox_override("hover", sel_style if c == conclusion else hov)
 	for d in _tabs:
-		(_tabs[d] as Button).modulate = Color.WHITE if d == _doc else Color(1, 1, 1, 0.6)
+		var tb: Button = _tabs[d]
+		tb.add_theme_stylebox_override("normal", _compact(UiKit.INK, UiKit.LAMP if d == _doc else UiKit.BRASS, 4 if d == _doc else 2))
+		tb.add_theme_color_override("font_color", UiKit.LAMP if d == _doc else UiKit.IVORY)
 	_picked.text = Game.t("pz.gate02.picked", {"n": selected.size()})
+	_concl_box.text = Game.t("pz.pier01.conclusion") + " ▾\n" + (conclusion_label(conclusion) if conclusion != "" else "—")
+	_concl_box.add_theme_stylebox_override("normal", _compact(Color(UiKit.BRASS.darkened(0.6), 1.0), UiKit.LAMP if conclusion != "" else UiKit.BRASS, 3))
 	_done_btn.disabled = not CompareLogic.can_submit(selected, conclusion) or _done
 	_tape.queue_redraw()
 
@@ -253,99 +461,237 @@ func _check() -> void:
 	_refresh()
 
 
-# ------------------------------------------------------------ the tape
+# ------------------------------------------------------------ the tape (printed form)
 
 func _x(hour: float) -> float:
 	return TAPE_PAD + (hour - _t0) * PX_PER_H
 
 
+func _font() -> Font:
+	return ThemeDB.fallback_font
+
+
+func _amp(height: String) -> float:
+	# teeth reach the 1 / 2 / 3-drop levels of the printed scale
+	return {"low": RAIN_BASE - 232.0, "medium": RAIN_BASE - 192.0, "high": RAIN_BASE - 150.0}.get(height, RAIN_BASE - 150.0)
+
+
 func _draw_tape() -> void:
 	var w := _tape.size.x
-	var font := ThemeDB.fallback_font
-	_tape.draw_rect(Rect2(Vector2(0, 0), Vector2(w, TAPE_H)), UiKit.IVORY)
-	var up := Rect2(Vector2(0, 34), Vector2(w, 82))        # rain pen band
-	var low := Rect2(Vector2(0, 128), Vector2(w, 66))      # wind pen band (three lanes)
-	_tape.draw_line(Vector2(0, up.end.y), Vector2(w, up.end.y), Color(UiKit.INK, 0.35), 1.0)
-	for k in 3:
-		_tape.draw_line(Vector2(0, low.position.y + k * low.size.y / 3.0), Vector2(w, low.position.y + k * low.size.y / 3.0), Color(UiKit.INK, 0.2), 1.0)
+	var h := _tape_h
+	var font := _font()
+	_tape.draw_rect(Rect2(Vector2.ZERO, Vector2(w, h)), PAPER)
+	var g0 := Y_GRID0
+	var g1 := h - 20.0
+	# night shading 20:00 → 06:00 (printed zone of the form)
+	var day0 := floorf(_t0 / 24.0)
+	var d := day0 - 1.0
+	while d * 24.0 < _t1 + 24.0:
+		var n0 := maxf(_x(d * 24.0 + 20.0), _x(_t0))
+		var n1 := minf(_x(d * 24.0 + 30.0), _x(_t1))
+		if n1 > n0:
+			_tape.draw_rect(Rect2(Vector2(n0, g0), Vector2(n1 - n0, g1 - g0)), Color(UiKit.INK, 0.07))
+			var k := n0 - fmod(n0, 14.0)
+			while k < n1 + (g1 - g0):
+				var a := Vector2(k, g1)
+				var b := Vector2(k + (g1 - g0), g0)
+				# clip the hatch line to the night rectangle
+				if a.x < n0:
+					a = Vector2(n0, g1 - (n0 - k))
+				if b.x > n1:
+					b = Vector2(n1, g0 + (b.x - n1))
+				if a.x <= b.x and a.y >= b.y:
+					_tape.draw_line(a, b, Color(UiKit.INK, 0.16), 2.0)
+				k += 14.0
+		d += 1.0
+	# band frames and the rain scale (1 / 2 / 3 drops)
+	_tape.draw_rect(Rect2(Vector2(_x(_t0), RAIN_TOP), Vector2(_x(_t1) - _x(_t0), RAIN_BASE + 12.0 - RAIN_TOP)), Color(PRINT, 0.6), false, 1.5)
+	_tape.draw_rect(Rect2(Vector2(_x(_t0), WIND_TOP), Vector2(_x(_t1) - _x(_t0), WIND_H)), Color(PRINT, 0.6), false, 1.5)
+	for k in 2:
+		var ly := WIND_TOP + WIND_H * (k + 1) / 3.0
+		_tape.draw_line(Vector2(_x(_t0), ly), Vector2(_x(_t1), ly), Color(PRINT, 0.3), 1.0)
+	for lvl in ["low", "medium", "high"]:
+		var yy := RAIN_BASE - _amp(lvl)
+		_tape.draw_dashed_line(Vector2(_x(_t0), yy), Vector2(_x(_t1), yy), Color(PRINT, 0.25), 1.0, 6.0)
+	# hour grid: every hour thin, every 3 h medium, midnight bold with the day flag; hour numbers top and bottom
 	var every := int(_v.get("tape", {}).get("hour_labels_every", 3))
-	var h := ceilf(_t0)
-	while h <= _t1:
-		var x := _x(h)
-		var hod := int(h) % 24
-		_tape.draw_line(Vector2(x, 30), Vector2(x, TAPE_H - 10), Color(UiKit.INK, 0.5 if hod == 0 else 0.15), 2.0 if hod == 0 else 1.0)
-		if hod % every == 0:
-			_tape.draw_string(font, Vector2(x + 3, TAPE_H - 2), str(hod), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, UiKit.INK)
+	var hr := ceilf(_t0)
+	while hr <= _t1 + 0.001:
+		var x := _x(hr)
+		var hod := int(hr) % 24
 		if hod == 0:
-			_tape.draw_string(font, Vector2(x + 4, 24), str(CompareLogic.TAPE_EPOCH_DAY + int(h) / 24), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiKit.WALNUT)
-		h += 1.0
-	# legend on easy: a drop at the upper pen band (same drop as on the pen bracket)
-	if str(_v.get("tape", {}).get("legend", "")) == "drop_icon":
-		_drop(Vector2(TAPE_PAD * 0.5, up.get_center().y), 14)
-	# upper pen: flat line at the bottom of its band, high saw-tooth when raised (rain)
-	var base_y := up.end.y - 8
-	var pts := PackedVector2Array([Vector2(_x(_t0), base_y)])
+			_tape.draw_line(Vector2(x, Y_DATE - 16.0), Vector2(x, g1 + 8.0), PRINT, 4.0)
+		elif hod % 3 == 0:
+			_tape.draw_line(Vector2(x, g0), Vector2(x, g1), Color(PRINT, 0.6), 1.5)
+		else:
+			_tape.draw_line(Vector2(x, g0), Vector2(x, g1), Color(PRINT, 0.25), 1.0)
+		if hod % every == 0:
+			var lbl := str(hod)
+			var fs := 20 if hod == 0 else 18
+			var sw := font.get_string_size(lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			_tape.draw_string(font, Vector2(x - sw * 0.5, g0 + 20.0), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PRINT)
+			_tape.draw_string(font, Vector2(x - sw * 0.5, g1 + 18.0), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PRINT)
+		hr += 1.0
+	# per day: header of the form, big date at noon, flag at midnight, moon at midnight, sun at noon
+	var day := floorf(_t0 / 24.0)
+	while day * 24.0 <= _t1:
+		var mid := day * 24.0
+		var dn := CompareLogic.TAPE_EPOCH_DAY + int(day)
+		if mid >= _t0 - 0.01:
+			var mx := _x(mid)
+			_tape.draw_rect(Rect2(Vector2(mx - 28.0, Y_DATE - 46.0), Vector2(56, 30)), PRINT)
+			var ds := str(dn)
+			var dw := font.get_string_size(ds, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+			_tape.draw_string(font, Vector2(mx - dw * 0.5, Y_DATE - 23.0), ds, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, PAPER)
+			_moon(Vector2(mx + 40.0, Y_DATE - 10.0))
+		var noon := mid + 12.0
+		if noon > _t0 and noon < _t1:
+			var date := Game.t("pz.gate02.month", {"d": dn}).to_upper()
+			var dw2 := font.get_string_size(date, HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x
+			_tape.draw_string(font, Vector2(_x(noon) - dw2 * 0.5, Y_DATE + 2.0), date, HORIZONTAL_ALIGNMENT_LEFT, -1, 28, PRINT)
+			_sun(Vector2(_x(noon) - dw2 * 0.5 - 26.0, Y_DATE - 8.0))
+		# header of the form repeated at the start of every day on the roll
+		var hx := maxf(_x(mid), _x(_t0)) + 14.0
+		if hx < _x(_t1) - 200.0:
+			var title := Game.t("pz.gate02.sheet.title")
+			var station := Game.t("pz.gate02.sheet.station", {"station": str(_v.get("sheet_station", ""))})
+			var tw := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+			var sw2 := font.get_string_size(station, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+			_tape.draw_rect(Rect2(Vector2(hx - 6.0, Y_HEAD), Vector2(tw + sw2 + 44.0, 30)), Color(PRINT, 0.8), false, 1.5)
+			_tape.draw_string(font, Vector2(hx + 4.0, Y_HEAD + 21.0), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, PRINT)
+			_tape.draw_string(font, Vector2(hx + tw + 30.0, Y_HEAD + 21.0), station, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, UiKit.INK)
+		day += 1.0
+	# Tarn's pencil ticks «copied into the log» at the evening of every day he copied (none after the last one)
+	for cm in CompareLogic.copy_marks(_v):
+		if cm >= _t0 and cm <= _t1:
+			var cx := _x(cm)
+			_tape.draw_polyline(PackedVector2Array([Vector2(cx - 12, Y_DATE - 12), Vector2(cx - 4, Y_DATE - 3), Vector2(cx + 14, Y_DATE - 26)]), PENCIL, 3.0)
+	# sample (easy): an ink bracket over the rain of the 12th, «образец», not selectable
+	var smp := CompareLogic.sample(_v)
+	if not smp.is_empty():
+		for s in CompareLogic.rain_spans(_v):
+			if s["id"] == str(smp.get("tape", "")):
+				var a := _x(s["from"]) - 10.0
+				var b := _x(s["to"]) + 10.0
+				var by := RAIN_TOP - 6.0
+				_tape.draw_polyline(PackedVector2Array([Vector2(a, by + 12), Vector2(a, by), Vector2(b, by), Vector2(b, by + 12)]), UiKit.INK, 3.0)
+				var st := Game.t("pz.gate02.sample")
+				_tape.draw_string(font, Vector2((a + b) * 0.5 - font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x * 0.5, by - 6.0), st, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UiKit.INK)
+	# upper pen: flat line at the bottom of its band, saw-tooth up to the drop level of the rain
+	var pts := PackedVector2Array([Vector2(_x(_t0), RAIN_BASE)])
 	var spans := CompareLogic.rain_spans(_v)
 	spans.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["from"] < b["from"])
 	for s in spans:
-		var amp: float = {"low": 18.0, "medium": 34.0, "high": 60.0}.get(s["height"], 60.0)
-		pts.append(Vector2(_x(s["from"]), base_y))
+		var amp := _amp(str(s["height"]))
+		pts.append(Vector2(_x(s["from"]), RAIN_BASE))
 		var x := _x(s["from"])
 		var up_tooth := true
-		while x < _x(s["to"]):
+		while x < _x(s["to"]) - 6.0:
 			x += 6.0
-			pts.append(Vector2(minf(x, _x(s["to"])), base_y - (amp if up_tooth else amp * 0.55)))
+			pts.append(Vector2(x, RAIN_BASE - (amp if up_tooth else amp * 0.55)))
 			up_tooth = not up_tooth
-		pts.append(Vector2(_x(s["to"]), base_y))
-	pts.append(Vector2(_x(_t1), base_y))
-	_tape.draw_polyline(pts, Color("#1d3a7a"), 2.0)
-	# lower pen (wind): wavy line moving between the lanes; icons boat / roof / gate on the margin
+		pts.append(Vector2(_x(s["to"]), RAIN_BASE))
+	pts.append(Vector2(_x(_t1), RAIN_BASE))
+	_tape.draw_polyline(pts, INK_PEN, 3.5)
+	var ink2 := PackedVector2Array()
+	for p in pts:
+		ink2.append(p + Vector2(0.5, 1.0))
+	_tape.draw_polyline(ink2, Color(INK_PEN, 0.5), 1.0)
+	# lower pen (wind): wavy line moving between the lanes
 	var wp := PackedVector2Array()
 	var hh := _t0
-	while hh <= _t1:
+	var wind_end := Vector2.ZERO
+	while hh <= _t1 + 0.001:
 		var lane := 1.0 + sin(hh / 9.0) * 0.9 + sin(hh / 3.1) * 0.15
-		wp.append(Vector2(_x(hh), low.position.y + (lane + 0.5) * low.size.y / 3.0 - low.size.y / 6.0))
+		wind_end = Vector2(_x(hh), WIND_TOP + (lane + 0.5) * WIND_H / 3.0 - WIND_H / 6.0)
+		wp.append(wind_end)
 		hh += 0.5
-	_tape.draw_polyline(wp, Color("#1d3a7a"), 2.0)
-	_lane_icons(low)
-	# zones: underlined on easy ("what can be picked"), pen underline when picked
+	_tape.draw_polyline(wp, INK_PEN, 3.0)
+	# the pen nibs at the end of the tape: the instrument is still writing — this is «now»
+	for tip in [Vector2(_x(_t1), RAIN_BASE), wind_end]:
+		_tape.draw_colored_polygon(PackedVector2Array([tip, tip + Vector2(40, -22), tip + Vector2(130, -22), tip + Vector2(130, -10), tip + Vector2(40, -10)]), UiKit.BRASS)
+		_tape.draw_polyline(PackedVector2Array([tip, tip + Vector2(40, -22), tip + Vector2(130, -22)]), UiKit.WALNUT, 1.5)
+	if str(_v.get("tape", {}).get("legend", "")) == "drop_icon":
+		_drop(Vector2(_x(_t1) + 86.0, RAIN_BASE - 42.0), 12.0, INK_PEN)     # the drop engraved on the upper pen (easy)
+	# zones: underlined on easy («what can be picked»); picked — brass wash, pen underline and a paper clip
 	for z in _zones:
 		var x0 := _x(z["from"])
 		var x1 := _x(z["to"])
 		if bool(_v.get("fragments_marked", false)):
-			_tape.draw_line(Vector2(x0, up.end.y + 4), Vector2(x1, up.end.y + 4), Color(UiKit.INK, 0.45), 2.0)
+			_tape.draw_line(Vector2(x0, RAIN_BASE + 8), Vector2(x1, RAIN_BASE + 8), Color(UiKit.INK, 0.45), 2.0)
 		if z["id"] in selected:
-			_tape.draw_rect(Rect2(Vector2(x0, up.position.y - 4), Vector2(x1 - x0, up.size.y + 8)), Color(UiKit.BRASS, 0.25))
-			_tape.draw_line(Vector2(x0, up.end.y + 6), Vector2(x1, up.end.y + 6), UiKit.MAPLE, 6.0)
+			_tape.draw_rect(Rect2(Vector2(x0, RAIN_TOP), Vector2(x1 - x0, RAIN_BASE + 12.0 - RAIN_TOP)), Color(UiKit.BRASS, 0.28))
+			_tape.draw_line(Vector2(x0, RAIN_BASE + 10), Vector2(x1, RAIN_BASE + 10), UiKit.MAPLE, 6.0)
+			_clip(Vector2(x0, RAIN_TOP - 4))
 
 
-func _drop(c: Vector2, r: float) -> void:
-	_tape.draw_circle(c + Vector2(0, r * 0.3), r * 0.7, Color("#1d3a7a"))
-	_tape.draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.62, r * 0.05), c + Vector2(0, -r), c + Vector2(r * 0.62, r * 0.05)]), Color("#1d3a7a"))
+func _moon(c: Vector2) -> void:
+	_tape.draw_circle(c, 9.0, PRINT)
+	_tape.draw_circle(c + Vector2(5, -3), 8.0, PAPER)
 
 
-func _lane_icons(low: Rect2) -> void:
-	var lh := low.size.y / 3.0
-	var x := 18.0
+func _sun(c: Vector2) -> void:
+	_tape.draw_arc(c, 6.0, 0, TAU, 16, PRINT, 2.0)
+	for k in 8:
+		var a := TAU * k / 8.0
+		_tape.draw_line(c + Vector2.from_angle(a) * 9.0, c + Vector2.from_angle(a) * 13.0, PRINT, 2.0)
+
+
+func _clip(p: Vector2) -> void:
+	_tape.draw_polyline(PackedVector2Array([p + Vector2(4, 30), p + Vector2(4, 4), p + Vector2(14, 4), p + Vector2(14, 34), p + Vector2(8, 34), p + Vector2(8, 10)]), UiKit.WALNUT, 2.5)
+
+
+func _drop(c: Vector2, r: float, col: Color, ci: CanvasItem = null) -> void:
+	var cv: CanvasItem = ci if ci != null else _tape
+	cv.draw_circle(c + Vector2(0, r * 0.3), r * 0.7, col)
+	cv.draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.62, r * 0.05), c + Vector2(0, -r), c + Vector2(r * 0.62, r * 0.05)]), col)
+
+
+## The fixed left margin of the form: what the bands mean, printed (does not scroll).
+func _draw_legend() -> void:
+	var L := _legend
+	L.draw_rect(Rect2(Vector2.ZERO, L.size), PAPER.darkened(0.06))
+	L.draw_line(Vector2(L.size.x, 0), Vector2(L.size.x, L.size.y), PRINT, 2.0)
+	# rain band: a cloud with two drops, then the scale — dash = dry, 1 / 2 / 3 drops at their heights
+	var cl := Vector2(30, RAIN_TOP + 10)
+	L.draw_arc(cl + Vector2(10, 8), 10, PI, TAU, 10, PRINT, 3.0)
+	L.draw_arc(cl + Vector2(26, 4), 13, PI, TAU, 12, PRINT, 3.0)
+	L.draw_arc(cl + Vector2(42, 10), 9, PI, TAU, 10, PRINT, 3.0)
+	L.draw_line(cl + Vector2(0, 10), cl + Vector2(51, 10), PRINT, 3.0)
+	_drop(cl + Vector2(14, 30), 8.0, PRINT, L)
+	_drop(cl + Vector2(32, 34), 8.0, PRINT, L)
+	var x0 := 70.0
+	for lvl in [["low", 1], ["medium", 2], ["high", 3]]:
+		var yy := RAIN_BASE - _amp(lvl[0])
+		for k in int(lvl[1]):
+			_drop(Vector2(L.size.x - 12.0 - k * 14.0, yy), 7.0, PRINT, L)
+	L.draw_line(Vector2(x0 + 4, RAIN_BASE), Vector2(L.size.x - 6, RAIN_BASE), PRINT, 4.0)
+	# wind band: a flag on a pole; lanes — boat (lake), roof (house), gate (road)
+	L.draw_line(Vector2(18, WIND_TOP + 6), Vector2(18, WIND_TOP + 36), PRINT, 3.0)
+	L.draw_colored_polygon(PackedVector2Array([Vector2(18, WIND_TOP + 6), Vector2(44, WIND_TOP + 12), Vector2(18, WIND_TOP + 19)]), PRINT)
+	var lh := WIND_H / 3.0
+	var x := 80.0
 	var col := UiKit.INK
-	# boat
-	var y0 := low.position.y + lh * 0.5
-	_tape.draw_colored_polygon(PackedVector2Array([Vector2(x - 12, y0), Vector2(x + 12, y0), Vector2(x + 7, y0 + 7), Vector2(x - 7, y0 + 7)]), col)
-	_tape.draw_line(Vector2(x, y0), Vector2(x, y0 - 9), col, 2.0)
-	# roof
-	var y1 := low.position.y + lh * 1.5
-	_tape.draw_polyline(PackedVector2Array([Vector2(x - 12, y1 + 6), Vector2(x, y1 - 6), Vector2(x + 12, y1 + 6)]), col, 3.0)
-	# gate
-	var y2 := low.position.y + lh * 2.5
+	var y0 := WIND_TOP + lh * 0.5
+	L.draw_colored_polygon(PackedVector2Array([Vector2(x - 12, y0), Vector2(x + 12, y0), Vector2(x + 7, y0 + 7), Vector2(x - 7, y0 + 7)]), col)
+	L.draw_line(Vector2(x, y0), Vector2(x, y0 - 9), col, 2.0)
+	var y1 := WIND_TOP + lh * 1.5
+	L.draw_polyline(PackedVector2Array([Vector2(x - 12, y1 + 6), Vector2(x, y1 - 6), Vector2(x + 12, y1 + 6)]), col, 3.0)
+	var y2 := WIND_TOP + lh * 2.5
 	for dx in [-10.0, -3.0, 4.0, 11.0]:
-		_tape.draw_line(Vector2(x + dx, y2 - 8), Vector2(x + dx, y2 + 8), col, 2.0)
+		L.draw_line(Vector2(x + dx, y2 - 8), Vector2(x + dx, y2 + 8), col, 2.0)
+	# easy: the same drop as on the pen bracket of the instrument
+	if str(_v.get("tape", {}).get("legend", "")) == "drop_icon":
+		_drop(Vector2(20, RAIN_BASE - 40.0), 12.0, INK_PEN, L)
 
 
 func show_card(title: String, body: String, body_color: Color = UiKit.IVORY) -> void:
 	super.show_card(title, body, body_color)
-	_picked.visible = not card_visible()
+	if _picked:
+		_picked.visible = not card_visible()
 
 
 func hide_card() -> void:
 	super.hide_card()
-	_picked.visible = true
+	if _picked:
+		_picked.visible = true

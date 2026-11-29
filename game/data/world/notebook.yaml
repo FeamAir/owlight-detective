@@ -18,7 +18,7 @@ snapshots:
   - { id: SNAP-WEATHER-TAPE, asset: doc_weather_tape, auto: all, params_from: values.PZ-GATE-02, title: snap.weather_tape }
   - { id: SNAP-PILLARS,      asset: cu_gate_pillars, auto: easy, title: snap.pillars }          # engine: autosnap Л у столбов
   - { id: SNAP-FOUNTAIN,     asset: cu_alley_fountain, auto: easy, title: snap.fountain }       # engine: autosnap Л у фонтана
-  - { id: SNAP-PIER-SCENE,   asset: cu_pier_scene, auto: all, title: snap.pier_scene }
+  - { id: SNAP-PIER-SCENE,   asset: cu_pier_scene_v14, auto: all, title: snap.pier_scene }
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
   - { id: CODE-PILLARS-ORDER,   from: values.PZ-GATE-01.pillars, kind: signs, title: code.pillars }
   - { id: CODE-FOUNTAIN-LEVELS, from: values.PZ-GATE-01.levels, kind: sign_levels, title: code.fountain }

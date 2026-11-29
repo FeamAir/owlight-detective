@@ -34,7 +34,13 @@ func _ready() -> void:
 	v.add_child(UiKit.label(Game.t(it.get("name_key", item_id)), UiKit.FONT_UI + 8, UiKit.LAMP))
 	v.add_child(UiKit.label(Game.t(it.get("desc_key", ""))))
 	if item_id == "IT-TICKET":
-		v.add_child(UiKit.label(Game.t("doc.ticket." + Game.state.difficulty)))
+		# v1.4: the ticket drawn by code, the fields of the level (TicketView) instead of a text and a picture
+		pic.visible = false
+		var tv := TicketView.new().setup(Game.state.difficulty)
+		tv.anchor_left = 0.03; tv.anchor_right = 0.97; tv.anchor_top = 0.2; tv.anchor_bottom = 0.84
+		tv.tapped.connect(func() -> void: add_child(TicketView.full_view(Game.state.difficulty)))
+		add_child(tv)
+		v.anchor_left = 0.08; v.anchor_top = 0.03; v.anchor_bottom = 0.2
 		var eff: Dictionary = it.get("on_inspect", {})
 		var res := {"lines": [], "given": [], "tutorial": ""}
 		Interactions.apply_effects(Game.state, eff, res)

@@ -53,6 +53,9 @@ var _mats := {}
 var _geo: Node3D
 var _anchors: Node3D
 var _vps: Node3D
+var _people: Node3D       # figures and props rendered as separate sprites (hidden in panoramas): render_people.gd
+var _closeups: Node3D     # close-up cameras (Marker3D, meta look_at / fov / size / key_light / hide)
+var _obj := ""            # current obj_id: meshes built while it is set get meta obj_id (ID pass → touch zones)
 
 
 func _ready() -> void:
@@ -66,6 +69,9 @@ func build() -> void:
 	_geo = _node("Geometry")
 	_anchors = _node("Anchors")
 	_vps = _node("Viewpoints")
+	_people = _node("People")
+	_people.visible = false
+	_closeups = _node("Closeups")
 	_environment()
 	_terrain()
 	_ground_paths()
@@ -78,7 +84,10 @@ func build() -> void:
 	_lake_and_pier()
 	_trees_around()
 	_hills()
+	_fork_tracks()
+	_people_figures()
 	_viewpoints()
+	_closeup_cameras()
 
 
 func _node(n: String) -> Node3D:
@@ -128,13 +137,97 @@ func _mat(c: Color, emission: float = 0.0, rough: float = 0.92) -> StandardMater
 	return m
 
 
+## Material with explicit roughness / specular (wet, glossy, glass). alpha < 1 → transparent.
+func _mat2(c: Color, rough: float, spec: float = 0.5, emission: float = 0.0, alpha: float = 1.0) -> StandardMaterial3D:
+	var key := "%s/%.2f/%.2f/%.2f/%.2f" % [c.to_html(), rough, spec, emission, alpha]
+	if _mats.has(key):
+		return _mats[key]
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(c, alpha)
+	m.roughness = rough
+	m.metallic_specular = spec
+	if alpha < 1.0:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	if emission > 0.0:
+		m.emission_enabled = true
+		m.emission = c
+		m.emission_energy_multiplier = emission
+	_mats[key] = m
+	return m
+
+
 func _mesh(mesh: Mesh, xf: Transform3D, c: Color, emission: float = 0.0, parent: Node3D = null) -> MeshInstance3D:
 	var mi := MeshInstance3D.new()
 	mi.mesh = mesh
 	mi.transform = xf
 	mi.material_override = _mat(c, emission)
+	if _obj != "":
+		mi.set_meta("obj_id", _obj)
 	(parent if parent else _geo).add_child(mi)
 	return mi
+
+
+## Oriented box with a material (no collision): centre, size, basis.
+func obox(center: Vector3, sz: Vector3, b: Basis, m: Material, parent: Node3D = null) -> MeshInstance3D:
+	var bm := BoxMesh.new()
+	bm.size = sz
+	var mi := _mesh(bm, Transform3D(b, center), Color.WHITE, 0.0, parent)
+	mi.material_override = m
+	return mi
+
+
+## Capsule between two points (arms, sleeves, legs, folded sleeves of the coat).
+func capsule(a: Vector3, b: Vector3, r: float, m: Material, parent: Node3D = null) -> MeshInstance3D:
+	var cm := CapsuleMesh.new()
+	cm.radius = r
+	cm.height = maxf(a.distance_to(b) + 2.0 * r, 2.0 * r + 0.001)
+	cm.radial_segments = 12
+	cm.rings = 4
+	var up := (b - a).normalized()
+	var side := up.cross(Vector3.FORWARD if absf(up.dot(Vector3.FORWARD)) < 0.9 else Vector3.RIGHT).normalized()
+	var bas := Basis(side, up, side.cross(up))
+	var mi := _mesh(cm, Transform3D(bas, (a + b) * 0.5), Color.WHITE, 0.0, parent)
+	mi.material_override = m
+	return mi
+
+
+## Flat polygon (world x, z) at height y with a material (puddles, footprints, leaves, damp patches).
+func flat_poly(pts: PackedVector2Array, y: float, m: Material, parent: Node3D = null) -> MeshInstance3D:
+	var idx := Geometry2D.triangulate_polygon(pts)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_normal(Vector3.UP)
+	for t in range(0, idx.size(), 3):
+		var a := pts[idx[t]]
+		var b := pts[idx[t + 1]]
+		var c := pts[idx[t + 2]]
+		var tri3 := [Vector3(a.x, y, a.y), Vector3(b.x, y, b.y), Vector3(c.x, y, c.y)]
+		if (tri3[1] - tri3[0]).cross(tri3[2] - tri3[0]).y > 0.0:
+			tri3 = [tri3[0], tri3[2], tri3[1]]
+		for v in tri3:
+			st.set_normal(Vector3.UP)
+			st.add_vertex(v)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = m
+	if _obj != "":
+		mi.set_meta("obj_id", _obj)
+	(parent if parent else _geo).add_child(mi)
+	return mi
+
+
+## Irregular blob outline (puddles, pits): n points around a centre, radii rx/rz, noise by seed.
+static func blob(c: Vector2, rx: float, rz: float, n: int, seed_v: int, rot: float = 0.0) -> PackedVector2Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_v
+	var out := PackedVector2Array()
+	var ph := rng.randf() * TAU
+	for i in n:
+		var a := TAU * i / n
+		var k := 1.0 + 0.16 * sin(a * 3.0 + ph) + rng.randf_range(-0.06, 0.06)
+		out.append(c + Vector2(cos(a) * rx * k, sin(a) * rz * k).rotated(rot))
+	return out
 
 
 func _solid(shape: Shape3D, xf: Transform3D) -> void:
@@ -419,14 +512,9 @@ func _ground_paths() -> void:
 	strip([Vector2(0, 0.5), Vector2(0, -45)], 5.0, GRAVEL, 0.035, GRAVEL.darkened(0.1))
 	# forecourt in front of the house (between the wings)
 	patch(PackedVector2Array([Vector2(-5.5, -44.5), Vector2(9.0, -44.5), Vector2(9.0, -72), Vector2(-5.5, -72)]), GRAVEL)
-	# fresh tyre tracks along the drive and across the mouth of the fork (spec 3.4: 255–265°)
-	for off in [-0.85, 0.85]:
-		strip([Vector2(off, 6), Vector2(off, -44), Vector2(off * 0.6 - 2.5, -58), Vector2(off * 0.6 - 2.5, -62)], 0.16, GRAVEL.darkened(0.22), 0.05)
-	# the fork: gravel path down to the lake (ALLEY-01)
-	strip([Vector2(-2.0, -45.0), Vector2(-8, -46), Vector2(-13, -45.5), Vector2(-17, -43.5), Vector2(-21, -40),
-		Vector2(-24, -36.5), Vector2(-26.6, -33.0)], 1.7, GRAVEL_DARK, 0.04, GRAVEL)
-	# a wider gravel apron where the path leaves the drive (the gravel hotspot)
-	patch(PackedVector2Array([Vector2(-2.6, -43.2), Vector2(-6.0, -44.2), Vector2(-6.2, -47.4), Vector2(-2.6, -46.8)]), GRAVEL_DARK.lightened(0.08), 0.045)
+	# the fork: gravel path down to the lake (ALLEY-01); at the fork the gravel is a little lighter than the drive,
+	# so the place reads as «to be looked at» (designer.md п. 4.1)
+	strip(FORK_PATH, 1.7, GRAVEL.darkened(0.04), 0.04, GRAVEL.lightened(0.04))
 	# path to the garden gate
 	strip([Vector2(2.5, -43.5), Vector2(9, -41.2), Vector2(18, -41.2)], 1.6, GRAVEL)
 
@@ -434,6 +522,13 @@ func _ground_paths() -> void:
 # ------------------------------------------------------------------ gate, pillars, fence
 
 const PILLAR_X := [-5.4, -1.9, 1.9, 5.4]
+const FORK_PATH := [Vector2(-2.0, -45.0), Vector2(-8, -46), Vector2(-13, -45.5), Vector2(-17, -43.5), Vector2(-21, -40),
+	Vector2(-24, -36.5), Vector2(-26.6, -33.0)]
+# Martha's car: from the gate down the drive, round the fountain on its west side, parked by the west wing
+const CAR_ROUTE := [Vector2(0, 6), Vector2(0, -44.0), Vector2(-2.4, -48.4), Vector2(-3.55, -52.3), Vector2(-3.4, -56.5),
+	Vector2(-3.3, -59.4)]
+const CAR_PORCH := Vector3(-3.3, 0, -61.0)
+const CAR_GATE := Vector3(-6.6, 0, 7.2)
 
 
 func _fence_run(xa: float, xb: float, z: float) -> void:
@@ -535,10 +630,19 @@ func _gatehouse() -> void:
 	box(Vector3((wx1 + GH_X1) * 0.5, GH_H * 0.5, GH_Z1 - t * 0.5), Vector3(GH_X1 - wx1, GH_H, t), BRICK)
 	box(Vector3((wx0 + wx1) * 0.5, 0.5, GH_Z1 - t * 0.5), Vector3(wx1 - wx0, 1.0, t), BRICK)
 	box(Vector3((wx0 + wx1) * 0.5, 2.55, GH_Z1 - t * 0.5), Vector3(wx1 - wx0, 0.9, t), BRICK)
-	box(Vector3((wx0 + wx1) * 0.5, 1.55, GH_Z1 - 0.15), Vector3(wx1 - wx0, 1.1, 0.04), Color("#C9D6D8"), 0.0, true, 0.55)  # pane (bright day)
+	# pane: clear glass, no blown-out glare (playtest 29.11 п. 18); the outer shutters are open — the rain gauge
+	# funnel stands right outside, its tube goes in through the frame to the upper pen of the weather recorder
+	var pane := box(Vector3((wx0 + wx1) * 0.5, 1.55, GH_Z1 - 0.15), Vector3(wx1 - wx0, 1.1, 0.03), Color("#AFC0C4"), 0.0, true)
+	pane.material_override = _mat2(Color("#AFC0C4"), 0.05, 0.9, 0.2, 0.28)
+	box(Vector3((wx0 + wx1) * 0.5, 1.55, GH_Z1 - 0.14), Vector3(0.04, 1.1, 0.05), IVORY.darkened(0.25), 0.0, false)   # mullion
+	box(Vector3((wx0 + wx1) * 0.5, 1.55, GH_Z1 - 0.14), Vector3(wx1 - wx0, 0.04, 0.05), IVORY.darkened(0.25), 0.0, false)
 	for sx in [wx0 - 0.36, wx1 + 0.36]:
 		box(Vector3(sx, 1.55, GH_Z1 + 0.05), Vector3(0.7, 1.2, 0.05), MOSS.darkened(0.2), 0.0, false)
-	box(Vector3((wx0 + wx1) * 0.5, 1.55, GH_Z1 + 0.04), Vector3(wx1 - wx0, 1.15, 0.04), MOSS.darkened(0.25), 0.0, false)  # closed shutters outside
+	var gauge := Vector3(9.55, 0.0, GH_Z1 + 0.45)
+	cyl(gauge, 0.04, 1.05, PLANK.darkened(0.2), false, 8)
+	cyl(gauge + Vector3(0, 1.05, 0), 0.09, 0.22, Color("#8E9396"), false, 14)
+	cyl(gauge + Vector3(0, 1.27, 0), 0.07, 0.14, Color("#8E9396"), false, 16, 0.2)    # funnel
+	capsule(gauge + Vector3(0, 1.12, 0), Vector3(9.55, 1.12, GH_Z1 - 0.05), 0.012, _mat(Color("#2B2A28")))
 	# floor, ceiling, roof, chimney
 	box(Vector3(cx, 0.03, cz), Vector3(wx - 2 * t, 0.06, wz - 2 * t), PLANK)
 	box(Vector3(cx, GH_H - 0.05, cz), Vector3(wx, 0.1, wz), Color("#6A5A48"))
@@ -557,6 +661,18 @@ func _gatehouse() -> void:
 	box(kb + Vector3(-0.09, 0.08, 0), Vector3(0.02, 0.6, 0.56), Color("#8FA3A8"), 0.0, false, 0.15)
 	disc(kb + Vector3(-0.1, -0.32, 0), 0.09, 0.02, 270.0, BRASS, 0.2)
 	box(kb + Vector3(-0.11, -0.05, -0.31), Vector3(0.02, 0.12, 0.07), IVORY, 0.0, false, 0.3)
+	# behind the glass: six hooks, one key «Кабинет» with a white tag, pale outlines of the keys taken away
+	for q in 6:
+		var hz := kb.z - 0.22 + q * 0.088
+		cyl(kb + Vector3(-0.05, 0.24, hz - kb.z), 0.008, 0.03, BRASS, false, 6)
+		if q == 2:
+			continue
+		box(kb + Vector3(-0.075, 0.12, hz - kb.z), Vector3(0.004, 0.16, 0.035), PLASTER.lightened(0.15), 0.0, false)
+	var key_z := kb.z - 0.22 + 2 * 0.088
+	torus_at(Vector3(kb.x - 0.06, kb.y + 0.2, key_z), 0.012, 0.026, _mat2(BRASS, 0.3, 0.8))
+	box(Vector3(kb.x - 0.06, kb.y + 0.12, key_z), Vector3(0.008, 0.12, 0.012), BRASS, 0.0, false)
+	box(Vector3(kb.x - 0.06, kb.y + 0.07, key_z + 0.012), Vector3(0.008, 0.02, 0.02), BRASS, 0.0, false)
+	box(Vector3(kb.x - 0.065, kb.y + 0.14, key_z + 0.035), Vector3(0.004, 0.06, 0.04), IVORY, 0.0, false, 0.2)
 	anchor("HS-GATE-KEYBOX", kb + Vector3(-0.1, 0, 0), ["VP-GATE-2"], 0.42)
 	# lamp over the keybox
 	box(Vector3(ix1 - 0.2, 2.25, GH_DOOR_Z), Vector3(0.18, 0.12, 0.18), LAMP, 0.0, false, 3.0)
@@ -566,41 +682,97 @@ func _gatehouse() -> void:
 	lamp.light_energy = 1.6
 	lamp.omni_range = 4.5
 	_geo.add_child(lamp)
-	# table under the window: weather recorder under a glass dome + open weather log, stool
-	var tc := Vector3(9.9, 0.0, iz1 - 0.4)
-	box(tc + Vector3(0, 0.74, 0), Vector3(1.5, 0.06, 0.7), PLANK.lightened(0.1))
+	# table under the window, on the light (spec 5.4 v1.4 п. 1): the weather recorder — bigger than the key box,
+	# glass hood with a brass frame, drum with the tape, two pens (the upper one tied by the tube to the funnel
+	# outside); the weather log open with a pencil across it. A warm lamp over the table — the zone of attention.
+	var tc := Vector3(9.75, 0.0, iz1 - 0.42)
+	box(tc + Vector3(0, 0.74, 0), Vector3(1.5, 0.06, 0.72), PLANK.lightened(0.1))
 	for lx in [-0.68, 0.68]:
 		for lz in [-0.28, 0.28]:
-			box(tc + Vector3(lx, 0.36, lz), Vector3(0.06, 0.72, 0.06), PLANK, 0.0, false)
-	cyl(tc + Vector3(-0.32, 0.77, 0.05), 0.2, 0.06, WALNUT, false)
-	cyl(tc + Vector3(-0.32, 0.83, 0.05), 0.09, 0.2, BRASS, false)
-	cyl(tc + Vector3(-0.32, 0.83, 0.05), 0.18, 0.38, Color("#B8CACC"), false, 16, 0.12)
-	anchor("HS-GATE-WEATHERREC", tc + Vector3(-0.32, 0.98, 0.05), ["VP-GATE-2"], 0.3)
-	box(tc + Vector3(0.38, 0.785, -0.02), Vector3(0.46, 0.02, 0.32), IVORY, 0.0, false, 0.25)
-	anchor("HS-GATE-WEATHERLOG", tc + Vector3(0.38, 0.8, -0.02), ["VP-GATE-2"], 0.27)
-	cyl(Vector3(9.4, 0, iz1 - 1.05), 0.17, 0.48, PLANK, false)
+			box(tc + Vector3(lx, 0.36, lz), Vector3(0.06, 0.72, 0.06), PLANK.darkened(0.15), 0.0, false)
+	var wr := tc + Vector3(-0.3, 0.77, 0.02)
+	box(wr + Vector3(0, 0.04, 0), Vector3(0.7, 0.08, 0.42), WALNUT.lightened(0.05), 0.0, false)            # oak base
+	box(wr + Vector3(0.2, 0.15, 0.04), Vector3(0.2, 0.14, 0.2), BRASS, 0.0, false).material_override = _mat2(BRASS, 0.35, 0.8)
+	var drum := cyl(wr + Vector3(-0.08, 0.08, 0.0), 0.13, 0.24, IVORY, false, 24)
+	drum.material_override = _drum_material(false)
+	cyl(wr + Vector3(-0.08, 0.32, 0.0), 0.02, 0.03, BRASS, false, 8)
+	cyl(wr + Vector3(0.16, 0.08, -0.06), 0.012, 0.3, BRASS, false, 8)                                       # pen post
+	for pz in [[0.27, 0.26], [0.13, 0.22]]:                                                                  # upper longer
+		var py: float = pz[0]
+		var plen: float = pz[1]
+		box(wr + Vector3(0.16 - plen * 0.5, py, -0.06), Vector3(plen, 0.008, 0.008), BRASS, 0.0, false)
+		var tip := cyl(wr + Vector3(0.16 - plen + 0.01, py - 0.02, -0.06), 0.008, 0.025, Color("#1d3a7a"), false, 6, 0.002)
+		tip.material_override = _mat(Color("#1d3a7a"))
+	capsule(wr + Vector3(0.16, 0.27, -0.06), Vector3(9.55, 1.12, GH_Z1 - 0.05), 0.01, _mat(Color("#2B2A28")))   # tube to the gauge
+	# glass hood with a brass frame (without the frame a clear hood does not read)
+	var hood_c := wr + Vector3(0, 0.08 + 0.2, 0)
+	var hs := Vector3(0.66, 0.4, 0.38)
+	box(hood_c, hs, Color.WHITE, 0.0, false).material_override = _mat2(Color("#DDE8EA"), 0.04, 0.95, 0.0, 0.14)
+	var fr := _mat2(BRASS, 0.3, 0.8)
+	for sa in [-0.5, 0.5]:
+		for sb in [-0.5, 0.5]:
+			obox(hood_c + Vector3(sa * hs.x, 0, sb * hs.z), Vector3(0.018, hs.y, 0.018), Basis(), fr)
+			obox(hood_c + Vector3(0, sa * hs.y, sb * hs.z), Vector3(hs.x, 0.018, 0.018), Basis(), fr)
+			obox(hood_c + Vector3(sa * hs.x, sb * hs.y, 0), Vector3(0.018, 0.018, hs.z), Basis(), fr)
+	ellipsoid(hood_c + Vector3(0, hs.y * 0.5 + 0.03, 0), Vector3(0.03, 0.03, 0.03), BRASS)
+	anchor("HS-GATE-WEATHERREC", wr + Vector3(0, 0.25, 0), ["VP-GATE-2"], 0.32)
+	# the weather log: an open book, two ruled pages tilted to the spine, dark binding, a pencil across
+	var lg := tc + Vector3(0.42, 0.775, -0.02)
+	box(lg + Vector3(0, 0.005, 0), Vector3(0.5, 0.012, 0.34), Color("#3A2620"), 0.0, false)
+	for sx in [-1.0, 1.0]:
+		var pg := obox(lg + Vector3(sx * 0.12, 0.022, 0), Vector3(0.235, 0.014, 0.32), Basis(Vector3.FORWARD, deg_to_rad(sx * 6.0)), _page_material())
+		pg.name = "LogPage"
+	capsule(lg + Vector3(-0.18, 0.04, 0.1), lg + Vector3(0.12, 0.04, -0.06), 0.006, _mat(Color("#C9A13E")))
+	anchor("HS-GATE-WEATHERLOG", lg + Vector3(0, 0.03, 0), ["VP-GATE-2"], 0.28)
+	cyl(Vector3(9.25, 0, iz1 - 1.05), 0.17, 0.48, PLANK.darkened(0.15), false)                             # stool
+	var over := SpotLight3D.new()
+	over.position = tc + Vector3(0, 2.1, -0.1)
+	over.rotation_degrees = Vector3(-90, 0, 0)
+	over.light_color = LAMP
+	over.light_energy = 2.0
+	over.spot_angle = 40.0
+	over.spot_range = 3.0
+	over.shadow_enabled = true
+	_geo.add_child(over)
+	box(tc + Vector3(0, 2.16, -0.1), Vector3(0.22, 0.08, 0.22), LAMP, 0.0, false, 2.0)
 	var win := OmniLight3D.new()
 	win.position = Vector3(9.9, 1.7, iz1 - 0.6)
 	win.light_color = Color("#DDE6EA")
-	win.light_energy = 1.4
-	win.omni_range = 4.0
+	win.light_energy = 0.9
+	win.omni_range = 3.5
 	_geo.add_child(win)
 	# wall clock (hard only): not baked into the picture — the game draws it (overlay "wallclock")
 	anchor("wallclock", Vector3(8.15, 2.05, iz1 - 0.04), ["VP-GATE-2"], 0.17)
 	anchor("HS-GATE-WALLCLOCK", Vector3(8.15, 2.05, iz1 - 0.04), ["VP-GATE-2"], 0.25)
-	# stove by the door
-	box(Vector3(7.25, 0.45, 2.55), Vector3(0.6, 0.9, 0.6), IRON.lightened(0.08))
+	# stove by the door (furniture: matte and darker than the active things)
+	box(Vector3(7.25, 0.45, 2.55), Vector3(0.6, 0.9, 0.6), IRON.lightened(0.02))
 	cyl(Vector3(7.25, 0.9, 2.55), 0.07, 2.0, IRON, false)
-	# gate recorder on a cabinet (HS-GATE-RECORDER): drum with paper tape, one pen
-	var rc := Vector3(10.6, 0, -1.05)
-	box(rc + Vector3(0, 0.42, 0), Vector3(0.6, 0.84, 0.5), WALNUT.lightened(0.08))
-	var drum := cyl(rc + Vector3(0, 0.86, 0), 0.12, 0.26, IVORY, false)
-	drum.material_override = _mat(IVORY, 0.2)
-	cyl(rc + Vector3(0.16, 0.86, 0), 0.03, 0.28, BRASS, false)
-	anchor("HS-GATE-RECORDER", rc + Vector3(0, 0.98, 0), ["VP-GATE-2"], 0.3)
+	# gate recorder on a cabinet nearer the door (HS-GATE-RECORDER): a HORIZONTAL drum on two brass stands,
+	# one pen, single ticks on its tape — unlike the vertical weather drum; its own sconce above
+	var rc := Vector3(10.55, 0, -0.45)
+	box(rc + Vector3(0, 0.42, 0), Vector3(0.62, 0.84, 0.5), WALNUT.lightened(0.08))
+	for sx in [-0.22, 0.22]:
+		box(rc + Vector3(sx, 0.96, 0), Vector3(0.03, 0.24, 0.05), BRASS, 0.0, false).material_override = _mat2(BRASS, 0.3, 0.8)
+	var hdrum := CylinderMesh.new()
+	hdrum.top_radius = 0.1
+	hdrum.bottom_radius = 0.1
+	hdrum.height = 0.4
+	hdrum.radial_segments = 24
+	var hd := _mesh(hdrum, Transform3D(Basis(Vector3.FORWARD, deg_to_rad(90)), rc + Vector3(0, 1.0, 0)), IVORY)
+	hd.material_override = _drum_material(true)
+	box(rc + Vector3(0.0, 1.13, 0.1), Vector3(0.02, 0.02, 0.2), BRASS, 0.0, false)
+	cyl(rc + Vector3(0.0, 1.1, 0.0), 0.008, 0.03, Color("#1d3a7a"), false, 6)
+	anchor("HS-GATE-RECORDER", rc + Vector3(0, 1.0, 0), ["VP-GATE-2"], 0.32)
+	box(Vector3(GH_X1 - 0.35, 1.75, -0.45), Vector3(0.08, 0.14, 0.14), LAMP, 0.0, false, 2.0)
+	var sconce := OmniLight3D.new()
+	sconce.position = Vector3(GH_X1 - 0.6, 1.7, -0.45)
+	sconce.light_color = LAMP
+	sconce.light_energy = 0.9
+	sconce.omni_range = 1.6
+	_geo.add_child(sconce)
 	# coat hooks, shelf — a bit of life
 	box(Vector3(cx, 1.9, iz0 + 0.12), Vector3(1.4, 0.04, 0.22), PLANK, 0.0, false)
-	exit_mark("VP-GATE-1", "VP-GATE-2", 4.4, 3.4)
+	exit_mark("VP-GATE-1", "VP-GATE-2", 3.1, 6.5)
 	anchor("exit:VP-GATE-2>VP-GATE-1", Vector3(GH_X0 + 0.2, 0.9, GH_DOOR_Z), ["VP-GATE-2"], 0.5)
 
 
@@ -686,17 +858,8 @@ func _forecourt_and_fountain() -> void:
 		box(f + Vector3(sx, 1.92, 0), Vector3(0.07, 0.14, 0.06), STONE, sx * 120.0, false)
 		disc(f + Vector3(sx * 0.75, 1.74, 0.2), 0.055, 0.02, 180.0, IVORY.darkened(0.1))
 	anchor("HS-ALLEY-FOUNTAIN", f + Vector3(0, 0.8, 0), ["VP-ALLEY-1"], 2.6)
-	# old car parked by the west wing (Martha came back with Clara)
-	var car := Vector3(-3.3, 0, -61.0)
-	box(car + Vector3(0, 0.6, 0), Vector3(1.7, 0.7, 4.0), Color("#2C3B35"))
-	box(car + Vector3(0, 1.25, 0.3), Vector3(1.5, 0.6, 2.0), Color("#2C3B35").darkened(0.1))
-	for wxz in [Vector2(-0.85, -1.3), Vector2(0.85, -1.3), Vector2(-0.85, 1.3), Vector2(0.85, 1.3)]:
-		var wb := car + Vector3(wxz.x, 0.36, wxz.y)
-		var wm := CylinderMesh.new()
-		wm.top_radius = 0.36
-		wm.bottom_radius = 0.36
-		wm.height = 0.2
-		_mesh(wm, Transform3D(Basis(Vector3.FORWARD, deg_to_rad(90)), wb), IRON)
+	# Martha's car is not baked into the panoramas: it moves by the story (gate → porch), so it is a separate
+	# sprite like the figures (People/car_*), see _people_figures()
 
 
 func _window_row(x0: float, x1: float, z: float, y: float, n: int, facing: float, lit: Array = []) -> void:
@@ -755,10 +918,18 @@ func _house() -> void:
 	cyl(Vector3(-5.35, 0.9, -53.15), 0.06, 6.1, STONE_DARK.darkened(0.2), false, 8)
 	var bar := Vector3(-4.95, 0, -52.55)
 	cyl(bar, 0.4, 0.92, PLANK.darkened(0.1), true, 14)
+	for q in 12:                                   # staves
+		var a := TAU * q / 12.0
+		obox(bar + Vector3(cos(a) * 0.405, 0.46, sin(a) * 0.405), Vector3(0.2, 0.92, 0.03),
+			Basis(Vector3.UP, -a + PI * 0.5), _mat2(PLANK.darkened(0.12 + 0.06 * (q % 2)), 0.45, 0.5))
 	for ry in [0.15, 0.78]:
-		cyl(bar + Vector3(0, ry, 0), 0.415, 0.05, IRON, false, 14)
-	cyl(bar + Vector3(0, 0.92, 0), 0.38, 0.015, WATER.lightened(0.25), false, 14)
-	cyl(_gp(-4.95, -52.55, 0.005), 0.95, 0.01, GRAVEL_DARK.darkened(0.3), false, 18)   # wet ground: overflow
+		torus_at(bar + Vector3(0, ry, 0), 0.4, 0.44, _mat2(IRON, 0.4, 0.6))
+	cyl(bar + Vector3(0, 0.915, 0), 0.4, 0.012, WATER.lightened(0.25), false, 18).material_override = _mat2(WATER.lightened(0.3), 0.03, 1.0)
+	for q in 3:                                    # overflow: thin streams down the side
+		var a := 2.2 + q * 0.35
+		var top := bar + Vector3(cos(a) * 0.44, 0.92, sin(a) * 0.44)
+		capsule(top, top + Vector3(cos(a) * 0.03, -0.9, sin(a) * 0.03), 0.008, _mat2(Color("#C6D6DA"), 0.03, 1.0, 0.1, 0.55))
+	flat_poly(blob(Vector2(bar.x, bar.z), 1.0, 0.85, 18, 77), 0.012, _mat2(GRAVEL_DARK.darkened(0.35), 0.1, 0.9))   # wet ground
 	anchor("HS-ALLEY-BARREL", bar + Vector3(0, 0.55, 0), ["VP-ALLEY-1"], 0.55)
 	# east wing (Tarn's study) projects south along the forecourt
 	box(Vector3(13, 3.75, -64), Vector3(8, 7.5, 40), PLASTER)
@@ -796,10 +967,8 @@ func _garden_gate() -> void:
 		box(Vector3(13.0, 0.95, -41.95 + k * 0.23), Vector3(0.03, 1.7, 0.03), IRON, 0.0, false)
 	box(Vector3(13.0, 1.75, -41.15), Vector3(0.05, 0.06, 1.65), IRON, 0.0, false)
 	anchor("HS-ALLEY-GARDENGATE", Vector3(13.0, 1.0, -41.15), ["VP-ALLEY-1"], 1.0)
-	# gravel of the fork (ALLEY-01): seen from the fountain point, path to the lake starts here
-	anchor("HS-ALLEY-GRAVEL", _gp(-3.9, -45.6, 0.05), ["VP-ALLEY-1"], 1.1)
 	exit_mark("VP-ALLEY-1", "VP-GATE-1", 0.0, -40.8)
-	exit_mark("VP-ALLEY-1", "VP-PATH-1", -6.4, -46.3)
+	exit_mark("VP-ALLEY-1", "VP-ALLEY-2", -4.1, -46.0)
 
 
 # ------------------------------------------------------------------ lake, pier, boathouse
@@ -819,46 +988,115 @@ func _pier_pt(t: float, side: float = 0.0) -> Vector3:
 	return Vector3(p.x, DECK_Y, p.y)
 
 
+## Point on the pier frame: t along the pier from the shore end, s to the right, up above the deck.
+func _pl(t: float, s: float, up: float = 0.0) -> Vector3:
+	return _pier_pt(t, s) + Vector3(0, up, 0)
+
+
+func _pier_basis(extra_rot: float = 0.0) -> Basis:
+	return Basis(Vector3.UP, deg_to_rad(-(PIER_HEADING + extra_rot)))
+
+
+## Flat polygon given in pier coordinates (t, s) at a height above the deck.
+func _pier_poly(ts: PackedVector2Array, up: float, m: Material) -> MeshInstance3D:
+	var w := PackedVector2Array()
+	for p in ts:
+		var q := _pl(p.x, p.y)
+		w.append(Vector2(q.x, q.z))
+	return flat_poly(w, DECK_Y + up, m)
+
+
+# the pier end (spec 5.2 v1.4, camera CAM-PIER-01): a small net hut beside the last metres of the pier, its eave
+# over the deck (dry strip — the «сухо» reference, hard: eave_dry), the gutter and a full bucket, a wet oilskin on
+# the hut wall, a fogged storm lantern on a bollard, a sou'wester on a bollard (hard), the pale coat with the hat
+const HUT_T0 := 19.55
+const HUT_T1 := 22.0
+const HUT_S0 := -2.25
+const HUT_S1 := -0.95
+const EAVE_S := -0.55
+const COAT_T := 20.05
+const COAT_S := 0.3
+
+
 func _lake_and_pier() -> void:
-	# deck
-	var mid := _pier_pt(PIER_LEN * 0.5)
-	box(mid, Vector3(PIER_W, 0.12, PIER_LEN), PLANK_WET, PIER_HEADING)
-	# piles and railings
+	var pb := _pier_basis()
+	var wet := _mat2(Color("#2A2018"), 0.2, 0.8)
+	var wet2 := _mat2(Color("#241B14"), 0.2, 0.85)
+	var dry := _mat2(PLANK.lightened(0.06), 1.0, 0.05)
+	# water film in the gaps between the planks (glossy, a little sky in it)
+	obox(_pl(PIER_LEN * 0.5, 0.0, -0.045), Vector3(PIER_W - 0.02, 0.03, PIER_LEN), pb, _mat2(Color("#3B4A50"), 0.08, 0.9))
+	# planks across the pier, 0.14 m with 1.2 cm gaps; under the hut eave a dry segment
 	var t := 0.0
+	var k := 0
+	while t + 0.14 <= PIER_LEN + 0.001:
+		var tc := t + 0.07
+		var m: Material = wet if k % 3 != 1 else wet2
+		_obj = "boards"
+		if tc > HUT_T0 and tc < HUT_T1:
+			var w1 := PIER_W * 0.5 - EAVE_S
+			obox(_pl(tc, EAVE_S + w1 * 0.5, -0.015), Vector3(w1 - 0.004, 0.05, 0.14), pb, m)
+			_obj = "eave_dry"
+			var w2 := EAVE_S - (-PIER_W * 0.5)
+			obox(_pl(tc, -PIER_W * 0.5 + w2 * 0.5, -0.015), Vector3(w2, 0.05, 0.14), pb, dry)
+		else:
+			obox(_pl(tc, 0.0, -0.015), Vector3(PIER_W, 0.05, 0.14), pb, m)
+		_obj = ""
+		t += 0.152
+		k += 1
+	var deck_body := StaticBody3D.new()
+	var dcs := CollisionShape3D.new()
+	var dsh := BoxShape3D.new()
+	dsh.size = Vector3(PIER_W, 0.1, PIER_LEN)
+	dcs.shape = dsh
+	deck_body.transform = Transform3D(pb, _pl(PIER_LEN * 0.5, 0.0, -0.05))
+	deck_body.add_child(dcs)
+	_geo.add_child(deck_body)
+	# piles and railings (the left railing stops at the hut)
+	t = 0.0
 	while t <= PIER_LEN + 0.01:
 		for side in [-PIER_W * 0.5 + 0.08, PIER_W * 0.5 - 0.08]:
+			if side < 0.0 and t > HUT_T0 - 1.2:
+				continue
+			if side > 0.0 and absf(t - (COAT_T - 0.8)) < 1.0:
+				continue                     # keep the close-up frame clear (CAM-PIER-01)
 			var p := _pier_pt(t, side)
 			cyl(Vector3(p.x, WATER_Y - 2.5, p.z), 0.11, 2.5 + (DECK_Y - WATER_Y) + 0.95, PLANK.darkened(0.25), false, 8)
 		t += 2.75
-	for side in [-PIER_W * 0.5 + 0.08, PIER_W * 0.5 - 0.08]:
-		var p2 := _pier_pt(PIER_LEN * 0.5, side)
-		box(p2 + Vector3(0, 0.95, 0), Vector3(0.08, 0.08, PIER_LEN), PLANK.darkened(0.15), PIER_HEADING, false)
-	# end of the pier: the folded coat (pale patch) with the hat on it, gull on the last pile
-	var coat := _pier_pt(PIER_LEN - 1.1, 0.35)
-	box(coat + Vector3(0, 0.12, 0), Vector3(0.62, 0.12, 0.48), Color("#8B8F92"), PIER_HEADING + 10.0, false)
-	box(coat + Vector3(0, 0.19, 0), Vector3(0.6, 0.03, 0.46), Color("#D2CFC6"), PIER_HEADING + 10.0, false)
-	cyl(coat + Vector3(0.05, 0.2, 0.02), 0.17, 0.04, Color("#2F2B28"), false, 14)
-	cyl(coat + Vector3(0.05, 0.24, 0.02), 0.1, 0.11, Color("#2F2B28"), false, 14)
+	box(_pl(PIER_LEN * 0.5, PIER_W * 0.5 - 0.08, 0.95), Vector3(0.08, 0.08, PIER_LEN), PLANK.darkened(0.15), PIER_HEADING, false)
+	box(_pl((HUT_T0 - 1.2) * 0.5, -PIER_W * 0.5 + 0.08, 0.95), Vector3(0.08, 0.08, HUT_T0 - 1.2), PLANK.darkened(0.15), PIER_HEADING, false)
+	_pier_hut(pb)
+	_pier_coat()
+	_pier_wet_things(pb)
+	# gull on the last pile (animation in the panorama, not a thing of the puzzle)
 	var pile := _pier_pt(PIER_LEN, PIER_W * 0.5 - 0.08)
 	ellipsoid(pile + Vector3(0, 1.1, 0), Vector3(0.12, 0.1, 0.22), IVORY)
-	# crate under a tarpaulin, lifebuoy, rope coil, bucket at the shore end
-	var crate := _pier_pt(PIER_LEN * 0.55, -0.45)
-	box(crate + Vector3(0, 0.3, 0), Vector3(0.8, 0.5, 0.6), PLANK, PIER_HEADING, false)
-	box(crate + Vector3(0, 0.57, 0), Vector3(0.86, 0.05, 0.66), Color("#3C4434"), PIER_HEADING, false)
-	var buoy := _pier_pt(PIER_LEN * 0.33, PIER_W * 0.5)
+	# panorama-only things (spec 3.5 v1.4): lifebuoy on a left railing post, fishing rod along the right railing
+	var buoy := _pl(4.0, -PIER_W * 0.5 - 0.04, 0.72)
 	var tor := TorusMesh.new()
-	tor.inner_radius = 0.18
-	tor.outer_radius = 0.3
-	_mesh(tor, Transform3D(Basis(Vector3.UP, deg_to_rad(-PIER_HEADING)) * Basis(Vector3.FORWARD, deg_to_rad(90)), buoy + Vector3(0.05, 0.75, 0)), MAPLE.lightened(0.15))
-	cyl(_pier_pt(PIER_LEN * 0.75, -0.5) + Vector3(0, 0.06, 0), 0.22, 0.08, Color("#8C7B5A"), false, 14)
-	anchor("HS-PIER-SCENE", _pier_pt(PIER_LEN * 0.62) + Vector3(0, 0.3, 0), ["VP-PIER-1"], 5.5)
-	anchor("pier_coat", coat + Vector3(0, 0.2, 0), ["VP-PATH-1", "VP-PIER-1"], 0.4)
+	tor.inner_radius = 0.17
+	tor.outer_radius = 0.29
+	tor.rings = 24
+	var bb := pb * Basis(Vector3.FORWARD, deg_to_rad(90))
+	_mesh(tor, Transform3D(bb, buoy), IVORY.darkened(0.05))
+	for q in 4:
+		var a := TAU * q / 4.0 + 0.4
+		var seg := buoy + pb * Vector3(0, cos(a) * 0.23, -sin(a) * 0.23)
+		obox(seg, Vector3(0.07, 0.11, 0.11), pb * Basis(Vector3.RIGHT, -a), _mat(MAPLE.lightened(0.1)))
+	anchor("HS-PIER-LIFEBUOY", buoy, ["VP-PIER-1"], 0.32)
+	var rod_a := _pl(3.0, PIER_W * 0.5 - 0.2, 0.05)
+	var rod_b := _pl(6.6, PIER_W * 0.5 - 0.05, 1.25)
+	capsule(rod_a, rod_b, 0.018, _mat(Color("#8A6A3E")))
+	cyl(_pl(3.5, PIER_W * 0.5 - 0.22, 0.12), 0.07, 0.07, Color("#555A5E"), false, 12)
+	anchor("HS-PIER-ROD", _pl(4.6, PIER_W * 0.5 - 0.12, 0.55), ["VP-PIER-1"], 0.55)
+	cyl(_pl(16.5, -0.5, 0.0) + Vector3(0, 0.03, 0), 0.22, 0.08, Color("#8C7B5A"), false, 14)   # rope coil
+	anchor("HS-PIER-SCENE", _pl(PIER_LEN * 0.62, 0.0, 0.3), ["VP-PIER-1"], 5.5)
+	anchor("pier_coat", _pl(COAT_T, COAT_S, 0.2), ["VP-PATH-1", "VP-PIER-1"], 0.4)
 	# boathouse south of the pier head: door with a padlock facing the pier (HS-PIER-SHED)
 	var sc := Vector3(-27.5, -6.5, -25.0)
 	var floor := box(sc + Vector3(0, 0.05, 0), Vector3(5.4, 0.1, 7.4), PLANK.darkened(0.2))
 	floor.name = "ShedFloor"
-	for k in 4:
-		cyl(Vector3(sc.x - 2.5 + (k % 2) * 5.0, WATER_Y - 2.0, sc.z - 3.5 + (k / 2) * 7.0), 0.13, 2.6, PLANK.darkened(0.3), false, 8)
+	for q in 4:
+		cyl(Vector3(sc.x - 2.5 + (q % 2) * 5.0, WATER_Y - 2.0, sc.z - 3.5 + (q / 2) * 7.0), 0.13, 2.6, PLANK.darkened(0.3), false, 8)
 	box(sc + Vector3(0, 1.45, 0), Vector3(5.0, 2.8, 7.0), Color("#5A4636"))
 	gable(sc + Vector3(0, 2.85, 0), 7.6, 5.6, 1.6, SLATE.darkened(0.05), 0.0)
 	box(sc + Vector3(-2.52, 1.2, 0.5), Vector3(0.06, 2.2, 3.2), Color("#3A2D22"), 0.0, false)   # wide water door
@@ -866,19 +1104,583 @@ func _lake_and_pier() -> void:
 	box(door + Vector3(0, 1.05, 0), Vector3(1.0, 2.0, 0.06), Color("#4A3829"), 0.0, false)
 	box(door + Vector3(0.32, 1.0, -0.06), Vector3(0.1, 0.14, 0.05), BRASS, 0.0, false, 0.2)
 	anchor("HS-PIER-SHED", door + Vector3(0.32, 1.0, -0.08), ["VP-PIER-1"], 0.45)
-	# gutter + bucket under it by the shore end of the pier (spec 3.5)
-	box(sc + Vector3(0, 2.85, -3.75), Vector3(5.8, 0.1, 0.14), STONE_DARK, 0.0, false)
-	cyl(Vector3(-25.3, h(-25.3, -29.3), -29.3), 0.17, 0.3, Color("#7D8084"), false, 12, 0.2)
+	box(sc + Vector3(0, 2.85, -3.75), Vector3(5.8, 0.1, 0.14), STONE_DARK, 0.0, false)   # gutter of the boathouse
 	# path steps down to the pier head
 	exit_mark("VP-PIER-1", "VP-PATH-1", -24.9, -35.4)
 	var deck := _pier_pt(3.0)
 	anchor("exit:VP-PATH-1>VP-PIER-1", deck + Vector3(0, 0.1, 0), ["VP-PATH-1"], 0.6)
-	exit_mark("VP-PATH-1", "VP-ALLEY-1", -13.4, -45.4)
+	exit_mark("VP-PATH-1", "VP-ALLEY-2", -13.4, -45.4)
 	# far shore
-	for k in 9:
-		var a := deg_to_rad(200.0 + k * 22.0)
-		var p := Vector3(-260 + 170.0 * sin(a), -9.0, 60.0 * k - 220.0)
-		ellipsoid(p, Vector3(90, 22 + 6 * (k % 3), 70), Color("#55604E"))
+	for q in 9:
+		var a := deg_to_rad(200.0 + q * 22.0)
+		var p := Vector3(-260 + 170.0 * sin(a), -9.0, 60.0 * q - 220.0)
+		ellipsoid(p, Vector3(90, 22 + 6 * (q % 3), 70), Color("#55604E"))
+
+
+func _pier_hut(pb: Basis) -> void:
+	var tw := HUT_T1 - HUT_T0
+	var sw := HUT_S1 - HUT_S0
+	var tc := (HUT_T0 + HUT_T1) * 0.5
+	var sc := (HUT_S0 + HUT_S1) * 0.5
+	var wall := _mat2(Color("#4C3B2D"), 0.35, 0.6)          # weathered boards, wet
+	obox(_pl(tc, sc, -0.05), Vector3(sw + 0.1, 0.1, tw + 0.1), pb, _mat2(Color("#3E3127"), 0.25, 0.8))   # its own deck
+	obox(_pl(tc, sc, 0.92), Vector3(sw, 1.84, tw), pb, wall)
+	var hb := StaticBody3D.new()
+	var hcs := CollisionShape3D.new()
+	var hsh := BoxShape3D.new()
+	hsh.size = Vector3(sw, 1.84, tw)
+	hcs.shape = hsh
+	hb.transform = Transform3D(pb, _pl(tc, sc, 0.92))
+	hb.add_child(hcs)
+	_geo.add_child(hb)
+	for q in 6:                                                  # vertical battens on the side facing the pier
+		obox(_pl(HUT_T0 + 0.2 + q * (tw - 0.4) / 5.0, HUT_S1 + 0.012, 0.92), Vector3(0.025, 1.84, 0.06), pb, _mat2(Color("#3A2C21"), 0.35, 0.6))
+	obox(_pl(HUT_T0 + 1.1, HUT_S1 + 0.01, 0.95), Vector3(0.02, 1.5, 0.7), pb, _mat(Color("#2E241B")))     # door
+	# sloping roof: high at the back, eave over the pier deck (s = EAVE_S)
+	var rw := EAVE_S - (HUT_S0 - 0.15)
+	var roof_basis := pb * Basis(Vector3.FORWARD, deg_to_rad(-12.0))
+	obox(_pl(HUT_T0 + tw * 0.5, (HUT_S0 - 0.15 + EAVE_S) * 0.5, 1.98), Vector3(rw, 0.05, tw + 0.3), roof_basis, _mat2(SLATE, 0.3, 0.7))
+	# gutter along the eave and a downpipe at the front end into the bucket
+	var gut := _mat2(Color("#6F7477"), 0.3, 0.7)
+	obox(_pl(HUT_T0 + tw * 0.5 - 0.05, EAVE_S + 0.03, 1.74), Vector3(0.08, 0.07, tw + 0.25), pb, gut)
+	capsule(_pl(HUT_T1 - 0.3, EAVE_S + 0.03, 1.74), _pl(HUT_T1 - 0.3, EAVE_S + 0.03, 0.42), 0.03, gut)
+	# full bucket under the downpipe; water to the brim, trembling drips (fx), a dark overflow patch around it
+	var bk := _pl(HUT_T1 - 0.3, EAVE_S + 0.03, 0.0)
+	_obj = "bucket"
+	cyl(bk, 0.17, 0.32, Color("#55595C"), false, 16, 0.2).material_override = _mat2(Color("#4F5356"), 0.5, 0.5)
+	var wd := cyl(bk + Vector3(0, 0.318, 0), 0.195, 0.006, Color("#9DB0B6"), false, 18)
+	wd.material_override = _mat2(Color("#9DB0B6"), 0.04, 1.0)
+	torus_at(bk + Vector3(0, 0.32, 0), 0.19, 0.205, _mat2(Color("#5C6064"), 0.3, 0.7))
+	_obj = ""
+	flat_poly(blob(Vector2(bk.x, bk.z), 0.34, 0.3, 16, 31), DECK_Y + 0.013, _mat2(Color("#2A2019"), 0.08, 0.9))
+	# lantern on a short bollard by the hut corner: milky fogged glass, no drops (decoy «туман»)
+	var bl := _pl(HUT_T0 + 1.35, HUT_S1 + 0.2, 0.0)
+	bl.y -= 0.17
+	cyl(bl + Vector3(0, 0.17, 0), 0.09, 0.25, PLANK.darkened(0.3), false, 10)
+	_obj = "lamp_post"
+	cyl(bl + Vector3(0, 0.42, 0), 0.085, 0.03, IRON, false, 12)
+	var glass := cyl(bl + Vector3(0, 0.45, 0), 0.07, 0.17, Color("#D9D6C4"), false, 14)
+	glass.material_override = _mat2(Color("#DCD8C6"), 0.9, 0.1, 0.25)
+	cyl(bl + Vector3(0, 0.62, 0), 0.08, 0.04, IRON, false, 12)
+	torus_at(bl + Vector3(0, 0.72, 0), 0.035, 0.05, _mat(IRON))
+	for q in 4:
+		var a := TAU * q / 4.0 + 0.6
+		cyl(bl + Vector3(cos(a) * 0.075, 0.45, sin(a) * 0.075), 0.008, 0.17, IRON, false, 6)
+	_obj = ""
+	# the fisherman's oilskin on a hook of the hut wall: wet all over, glossy, drops at the hem, a puddle under it
+	var oil := _mat2(Color("#6E5F25"), 0.12, 0.9)
+	var ot := HUT_T0 + 0.55
+	var os := HUT_S1 + 0.1
+	_obj = "oilskin"
+	ellipsoid(_pl(ot, os + 0.02, 1.18), Vector3(0.13, 0.15, 0.12), Color("#6E5F25")).material_override = oil   # hood
+	var cone := CylinderMesh.new()
+	cone.top_radius = 0.12
+	cone.bottom_radius = 0.3
+	cone.height = 0.92
+	cone.radial_segments = 14
+	var cmi := _mesh(cone, Transform3D(pb * Basis.from_scale(Vector3(0.55, 1, 1)), _pl(ot, os + 0.04, 0.6)), Color.WHITE)
+	cmi.material_override = oil
+	capsule(_pl(ot - 0.22, os + 0.08, 0.98), _pl(ot - 0.3, os + 0.1, 0.42), 0.05, oil)
+	capsule(_pl(ot + 0.22, os + 0.08, 0.98), _pl(ot + 0.3, os + 0.1, 0.42), 0.05, oil)
+	var drop_m := _mat2(Color("#C9DCE2"), 0.03, 1.0, 0.15)
+	for q in 6:
+		ellipsoid(_pl(ot - 0.24 + q * 0.095, os + 0.2, 0.12 + (q % 2) * 0.04), Vector3(0.012, 0.018, 0.012), Color.WHITE).material_override = drop_m
+	_obj = ""
+	flat_poly(blob(Vector2(_pl(ot, os + 0.2).x, _pl(ot, os + 0.2).z), 0.3, 0.2, 16, 41), DECK_Y + 0.014, _mat2(Color("#28201A"), 0.05, 1.0))
+	capsule(_pl(ot, HUT_S1 + 0.01, 1.32), _pl(ot, HUT_S1 + 0.08, 1.3), 0.012, _mat(IRON))   # hook
+
+
+## Paper texture of a recorder drum: printed red-brown hour grid, blue pen line (rain teeth on the weather drum,
+## single ticks on the gate drum). Made in code — no picture file.
+func _drum_material(gate: bool) -> StandardMaterial3D:
+	var img := Image.create(256, 128, false, Image.FORMAT_RGB8)
+	img.fill(Color("#F1E8D2"))
+	var grid := Color("#9C4A3E")
+	for x in range(0, 256, 16):
+		for y in 128:
+			img.set_pixel(x, y, grid.lerp(Color("#F1E8D2"), 0.45 if x % 64 else 0.0))
+	for y in [24, 64, 104]:
+		for x in 256:
+			img.set_pixel(x, y, grid.lerp(Color("#F1E8D2"), 0.5))
+	var ink := Color("#1d3a7a")
+	for x in 256:
+		var y := 60
+		if gate:
+			y = 80
+			if x % 53 == 7 or x % 53 == 8:
+				for yy in range(40, 82):
+					img.set_pixel(x, yy, ink)
+		else:
+			y = 50 if x < 150 or x > 200 else (20 if x % 6 < 3 else 36)
+		for d in 2:
+			img.set_pixel(x, clampi(y + d, 0, 127), ink)
+		if not gate:
+			var wy := 96 + int(sin(x / 17.0) * 8.0)
+			img.set_pixel(x, wy, ink)
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(img)
+	m.roughness = 0.8
+	m.emission_enabled = true
+	m.emission = Color("#F1E8D2")
+	m.emission_energy_multiplier = 0.12
+	return m
+
+
+## Ruled page of the weather log (blue lines, a few lines of pencil «handwriting»).
+func _page_material() -> StandardMaterial3D:
+	var img := Image.create(128, 160, false, Image.FORMAT_RGB8)
+	img.fill(Color("#EFE6D0"))
+	for y in range(14, 160, 12):
+		for x in 128:
+			img.set_pixel(x, y, Color("#8FA6C8"))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	for row in 6:
+		var y := 12 + row * 12
+		var x := 8
+		while x < 110:
+			var w := rng.randi_range(6, 18)
+			for xx in range(x, mini(x + w, 120)):
+				img.set_pixel(xx, y - 2, Color("#3A3A44"))
+				img.set_pixel(xx, y - 3, Color("#3A3A44"))
+			x += w + 5
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(img)
+	m.roughness = 0.9
+	return m
+
+
+func torus_at(c: Vector3, r_in: float, r_out: float, m: Material) -> MeshInstance3D:
+	var tm := TorusMesh.new()
+	tm.inner_radius = r_in
+	tm.outer_radius = r_out
+	tm.rings = 24
+	tm.ring_segments = 8
+	var mi := _mesh(tm, Transform3D(Basis(), c), Color.WHITE)
+	mi.material_override = m
+	return mi
+
+
+## The coat (spec 5.2 v1.4): pale sand-grey wool, folded, collar away from the camera, hat on it near the collar;
+## sleeves folded across, double-breasted buttons, belt, folds; the near right corner of the skirt is turned back —
+## the damp, dark, smooth underside up (coat_hem). Dry and matte on top, not a single leaf on it.
+func _pier_coat() -> void:
+	var cb := _pier_basis(15.0)
+	var o := _pl(COAT_T, COAT_S, 0.0)
+	var cloth := Color("#A89D86")
+	var wool := _mat2(cloth, 1.0, 0.04)
+	var wool_l := _mat2(cloth.lightened(0.08), 1.0, 0.04)
+	var wool_d := _mat2(cloth.darkened(0.06), 1.0, 0.04)
+	var fold_m := _mat2(cloth.darkened(0.14), 1.0, 0.04)
+	var W := 0.8
+	var L := 0.56
+	var P := func(x: float, y: float, z: float) -> Vector3: return o + cb * Vector3(x, y, z)   # z > 0 — towards the camera
+	_obj = "coat"
+	obox(P.call(0, 0.04, 0), Vector3(W, 0.08, L), cb, wool)
+	obox(P.call(0, 0.095, -0.01), Vector3(W - 0.03, 0.03, L - 0.04), cb, wool_l)
+	# collar across the far edge, lapels in a V towards the camera
+	obox(P.call(0, 0.125, -L * 0.5 + 0.06), Vector3(W * 0.62, 0.035, 0.11), cb, wool_l)
+	for sx in [-1.0, 1.0]:
+		obox(P.call(sx * 0.1, 0.117, -L * 0.5 + 0.2), Vector3(0.09, 0.022, 0.27), cb * Basis(Vector3.UP, deg_to_rad(sx * 24.0)), wool_l)
+	# sleeves folded across the body, cuffs
+	capsule(P.call(-0.33, 0.12, -0.14), P.call(0.1, 0.12, 0.15), 0.038, wool_d)
+	capsule(P.call(0.33, 0.12, -0.14), P.call(-0.1, 0.12, 0.15), 0.038, wool_d)
+	for sx in [-1.0, 1.0]:
+		capsule(P.call(sx * 0.1, 0.12, 0.15), P.call(sx * 0.05, 0.12, 0.19), 0.04, fold_m)
+	# folds
+	for q in 3:
+		obox(P.call(-0.25 + q * 0.2, 0.112, 0.05 + q * 0.03), Vector3(0.012, 0.008, 0.22), cb * Basis(Vector3.UP, deg_to_rad(35.0)), fold_m)
+	# belt with a brass buckle
+	obox(P.call(0, 0.113, 0.06), Vector3(W + 0.02, 0.014, 0.05), cb, _mat2(cloth.darkened(0.2), 1.0, 0.04))
+	cyl(P.call(0.0, 0.118, 0.06), 0.028, 0.008, BRASS, false, 12)
+	# horn buttons, two rows (a small glint)
+	var btn := _mat2(Color("#2B2420"), 0.4, 0.6)
+	for bx in [-0.07, 0.07]:
+		for bz in [-0.03, 0.12]:
+			var bm := CylinderMesh.new()
+			bm.top_radius = 0.02
+			bm.bottom_radius = 0.02
+			bm.height = 0.01
+			bm.radial_segments = 12
+			_mesh(bm, Transform3D(cb, P.call(bx, 0.116, bz)), Color.WHITE).material_override = btn
+	_obj = ""
+	# the turned-back corner: a triangle of damp, dark, smooth underside lying on the near right corner
+	var damp := _mat2(Color("#2B2720"), 0.22, 0.7)
+	_obj = "coat_hem"
+	var tri_pts := [Vector3(W * 0.5 - 0.36, 0.0, L * 0.5), Vector3(W * 0.5, 0.0, L * 0.5), Vector3(W * 0.5, 0.0, L * 0.5 - 0.32)]
+	var flap := PackedVector2Array()
+	for q in tri_pts:
+		var w3: Vector3 = P.call(q.x, 0, q.z)
+		flap.append(Vector2(w3.x, w3.z))
+	# the flap lies on top of the corner (turned back over it): its centroid pulled in so it reads as folded cloth
+	var cen := (flap[0] + flap[1] + flap[2]) / 3.0
+	var flap2 := PackedVector2Array()
+	for q in flap:
+		flap2.append(cen + (q - cen) * 1.02)
+	flat_poly(flap2, o.y + 0.118, damp)
+	capsule(P.call(W * 0.5 - 0.36, 0.115, L * 0.5), P.call(W * 0.5, 0.115, L * 0.5 - 0.32), 0.012, wool)   # fold edge
+	# the near edge under the corner is dark and wet too (where it lay on the boards)
+	obox(P.call(W * 0.5 - 0.18, 0.03, L * 0.5 + 0.002), Vector3(0.36, 0.06, 0.006), cb, damp)
+	_obj = ""
+	# the hat on the coat near the collar: dry felt, matte, no highlights
+	var hat_c: Vector3 = P.call(-0.12, 0.13, -0.08)
+	var felt := _mat2(Color("#5E5348"), 1.0, 0.03)
+	_obj = "hat"
+	var brim := cyl(hat_c, 0.18, 0.012, Color.WHITE, false, 28)
+	brim.material_override = felt
+	var crown := cyl(hat_c + Vector3(0, 0.01, 0), 0.1, 0.075, Color.WHITE, false, 20, 0.085)
+	crown.material_override = felt
+	var dent := cyl(hat_c + Vector3(0, 0.084, 0), 0.055, 0.006, Color.WHITE, false, 16)
+	dent.material_override = _mat2(Color("#4E443A"), 1.0, 0.03)
+	var band := cyl(hat_c + Vector3(0, 0.012, 0), 0.103, 0.028, Color.WHITE, false, 20)
+	band.material_override = _mat2(Color("#2A1E17"), 0.9, 0.1)
+	_obj = ""
+
+
+## Wet things of the pier end: the puddle (sky in it), wet maple and linden leaves stuck to the boards everywhere
+## except the coat, the sou'wester on a bollard (hard).
+func _pier_wet_things(pb: Basis) -> void:
+	# puddle in a dip of the boards, in front of the coat on the right
+	var pc := _pl(COAT_T - 0.2, 0.8)
+	_obj = "puddle"
+	flat_poly(blob(Vector2(pc.x, pc.z), 0.36, 0.22, 22, 7, deg_to_rad(PIER_HEADING)), DECK_Y + 0.016, _mat2(Color("#1F1812"), 0.1, 0.9))
+	flat_poly(blob(Vector2(pc.x, pc.z), 0.31, 0.18, 22, 7, deg_to_rad(PIER_HEADING)), DECK_Y + 0.019, _mat2(Color("#5E7378"), 0.03, 1.0, 0.0))
+	obox(pc + Vector3(0, 0.021, 0) + pb * Vector3(0.05, 0, -0.04), Vector3(0.16, 0.002, 0.012), pb * Basis(Vector3.UP, 0.4), _mat2(Color.WHITE, 0.05, 1.0, 0.6))
+	_obj = ""
+	# leaves: flat five-lobed shapes, darker and glossy (wet); none on the coat, the hat or in the puddle
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 23
+	var cb := _pier_basis(15.0)
+	var co := _pl(COAT_T, COAT_S)
+	var placed := 0
+	_obj = "leaves"
+	while placed < 46:
+		var t := rng.randf_range(COAT_T - 1.6, PIER_LEN - 0.1)
+		var s := rng.randf_range(-PIER_W * 0.5 + 0.05, PIER_W * 0.5 - 0.05)
+		var w := _pl(t, s)
+		var lc := cb.inverse() * (w - co)
+		if absf(lc.x) < 0.5 and absf(lc.z) < 0.4:
+			continue                                   # the coat
+		if Vector2(w.x - pc.x, w.z - pc.z).length() < 0.4:
+			continue                                   # the puddle
+		if s < EAVE_S and t > HUT_T0 - 0.2:
+			continue                                   # under the eave: dry, nothing blown there
+		var col: Color = (MAPLE if rng.randf() < 0.55 else LINDEN).darkened(0.5)
+		var sz := rng.randf_range(0.045, 0.07)
+		var star := PackedVector2Array()
+		var rot := rng.randf() * TAU
+		for q in 10:
+			var a := TAU * q / 10.0
+			var rr := sz * (1.0 if q % 2 == 0 else 0.55)
+			star.append(Vector2(w.x, w.z) + Vector2(cos(a + rot), sin(a + rot)) * rr)
+		flat_poly(star, DECK_Y + 0.013 + placed * 0.0001, _mat2(col, 0.2, 0.8))
+		placed += 1
+	_obj = ""
+	# hard: the sou'wester on a bollard by the right railing — soaked, brim drooping, the same glossy oilskin colour
+	var bp := _pl(COAT_T + 0.7, PIER_W * 0.5 - 0.14, 0.0)
+	cyl(bp, 0.08, 0.42, PLANK.darkened(0.3), false, 10)
+	var oil := _mat2(Color("#6E5F25"), 0.12, 0.9)
+	_obj = "sou_wester"
+	var dome := ellipsoid(bp + Vector3(0, 0.47, 0), Vector3(0.1, 0.085, 0.11), Color.WHITE)
+	dome.material_override = oil
+	var brim := CylinderMesh.new()
+	brim.top_radius = 0.15
+	brim.bottom_radius = 0.19
+	brim.height = 0.05
+	brim.radial_segments = 20
+	var bmi := _mesh(brim, Transform3D(pb * Basis.from_scale(Vector3(1.0, 1.0, 1.25)), bp + Vector3(0, 0.425, 0) + pb * Vector3(0, 0, 0.03)), Color.WHITE)
+	bmi.material_override = oil
+	for q in 4:
+		ellipsoid(bp + Vector3(0, 0.39, 0) + pb * Vector3(-0.12 + q * 0.08, 0, 0.2), Vector3(0.01, 0.016, 0.01), Color.WHITE).material_override = _mat2(Color("#C9DCE2"), 0.03, 1.0, 0.15)
+	_obj = ""
+
+
+# ------------------------------------------------------------------ the fork: footprints, pits, tyre ruts (VP-ALLEY-2)
+
+## Polygon draped on the terrain (each vertex at ground + up) with a material.
+func drape_poly(pts: PackedVector2Array, up: float, m: Material) -> MeshInstance3D:
+	var idx := Geometry2D.triangulate_polygon(pts)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for t in range(0, idx.size(), 3):
+		var v: Array = []
+		for k in 3:
+			var p := pts[idx[t + k]]
+			v.append(_gp(p.x, p.y, up))
+		if (v[1] - v[0]).cross(v[2] - v[0]).y > 0.0:
+			v = [v[0], v[2], v[1]]
+		for q in v:
+			st.set_normal(Vector3.UP)
+			st.add_vertex(q)
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = m
+	if _obj != "":
+		mi.set_meta("obj_id", _obj)
+	_geo.add_child(mi)
+	return mi
+
+
+## Point and direction on a polyline of (x, z) at a distance d from its start.
+static func along(path: Array, d: float) -> Array:
+	var left := d
+	for i in path.size() - 1:
+		var a: Vector2 = path[i]
+		var b: Vector2 = path[i + 1]
+		var l := a.distance_to(b)
+		if left <= l or i == path.size() - 2:
+			var dir := (b - a).normalized()
+			return [a + dir * minf(left, l), dir]
+		left -= l
+	return [path[0], Vector2.RIGHT]
+
+
+## Sole outline (heel narrow and round, toe wide), length 0.29 m, toe towards `dir`.
+static func sole(c: Vector2, dir: Vector2, grow: float = 0.0) -> PackedVector2Array:
+	var prof := [[0.0, 0.0], [0.04, 0.03], [0.14, 0.038], [0.3, 0.036], [0.46, 0.032], [0.62, 0.042], [0.78, 0.05],
+		[0.9, 0.046], [0.97, 0.032], [1.0, 0.0]]
+	var right := Vector2(-dir.y, dir.x)
+	var out := PackedVector2Array()
+	for p in prof:
+		out.append(c + dir * ((p[0] - 0.5) * (0.29 + grow * 2.0)) + right * (p[1] + grow))
+	for i in range(prof.size() - 2, 0, -1):
+		var p: Array = prof[i]
+		out.append(c + dir * ((p[0] - 0.5) * (0.29 + grow * 2.0)) - right * (p[1] + grow))
+	return out
+
+
+## A fresh footprint in wet gravel: sharp pressed-up rim (lighter), dark sole, darker deeper heel.
+func footprint(c: Vector2, dir: Vector2, ridge: Material, sole_m: Material, heel_m: Material) -> void:
+	drape_poly(sole(c, dir, 0.03), 0.045, ridge)
+	drape_poly(sole(c, dir), 0.05, sole_m)
+	drape_poly(blob(c - dir * 0.1, 0.035, 0.032, 10, int(absf(c.x * 97.0 + c.y * 31.0)), dir.angle()), 0.052, heel_m)
+
+
+func _fork_tracks() -> void:
+	var ridge := _mat2(GRAVEL.darkened(0.22), 0.9, 0.2)
+	var sole_m := _mat2(GRAVEL_DARK.darkened(0.38), 0.55, 0.45)
+	var heel_m := _mat2(GRAVEL_DARK.darkened(0.55), 0.4, 0.5)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 61
+	_obj = "gravel"
+	# the first 3 m by the drive are trampled: prints overlapping at random angles, none whole
+	for q in 10:
+		var at: Array = along(FORK_PATH, rng.randf_range(0.3, 3.0))
+		var c: Vector2 = at[0] + Vector2(at[1].y, -at[1].x) * rng.randf_range(-0.45, 0.45)
+		footprint(c, Vector2.from_angle(rng.randf() * TAU), ridge, sole_m, heel_m)
+	# two chains down the path: the left one to the lake (toe downhill), the right one back (toe to the drive)
+	for chain in [[0.28, 1.0], [-0.3, -1.0]]:
+		var d := 3.2 if chain[1] > 0.0 else 3.5
+		var foot := 0
+		while d < 16.5:
+			var at2: Array = along(FORK_PATH, d)
+			var dir: Vector2 = at2[1]
+			var lft := Vector2(dir.y, -dir.x)            # left of the way down to the lake (x east, z south)
+			var c2: Vector2 = at2[0] + lft * (float(chain[0]) + (0.11 if foot % 2 == 0 else -0.11))
+			footprint(c2, dir * float(chain[1]), ridge, sole_m, heel_m)
+			d += 0.7
+			foot += 1
+	# old pits from before the rain, washed and full of water (no rim)
+	var pit := _mat2(Color("#6F8790"), 0.05, 0.95, 0.05)
+	var pit_rim := _mat2(GRAVEL_DARK.darkened(0.15), 0.8, 0.2)
+	for q in 7:
+		var at3: Array = along(FORK_PATH, 1.0 + q * 1.6 + rng.randf_range(-0.3, 0.3))
+		var c3: Vector2 = at3[0] + Vector2(at3[1].y, -at3[1].x) * rng.randf_range(-0.6, 0.6)
+		drape_poly(blob(c3, 0.13, 0.11, 12, 300 + q), 0.042, pit_rim)
+		drape_poly(blob(c3, 0.1, 0.085, 12, 300 + q), 0.046, pit)
+	_obj = ""
+	anchor("HS-ALLEY-GRAVEL", _gp(-7.0, -45.8, 0.05), ["VP-ALLEY-2"], 0.68)
+	# Martha's fresh tyre ruts: two tracks with pressed-up ridges along the drive, round the fountain to the wing
+	var rut_m := GRAVEL_DARK.darkened(0.3)
+	_obj = "ruts"
+	for off in [-0.72, 0.72]:
+		var pts: Array = []
+		for i in CAR_ROUTE.size():
+			var a2: Vector2 = CAR_ROUTE[maxi(i - 1, 0)]
+			var b2: Vector2 = CAR_ROUTE[mini(i + 1, CAR_ROUTE.size() - 1)]
+			var dd := (b2 - a2).normalized()
+			pts.append(CAR_ROUTE[i] + Vector2(-dd.y, dd.x) * off)
+		strip(pts, 0.17, rut_m, 0.052)
+		for r_off in [-0.12, 0.12]:
+			var rp: Array = []
+			for i in pts.size():
+				var a3: Vector2 = pts[maxi(i - 1, 0)]
+				var b3: Vector2 = pts[mini(i + 1, pts.size() - 1)]
+				var d3 := (b3 - a3).normalized()
+				rp.append(pts[i] + Vector2(-d3.y, d3.x) * r_off)
+			strip(rp, 0.05, GRAVEL.lightened(0.06), 0.056)
+	_obj = ""
+	anchor("HS-ALLEY-RUTS", _gp(-1.3, -48.2, 0.05), ["VP-ALLEY-2"], 0.75)
+	exit_mark("VP-ALLEY-2", "VP-PATH-1", -12.0, -46.9)
+	exit_mark("VP-ALLEY-2", "VP-ALLEY-1", -1.0, -46.6)
+
+
+# ------------------------------------------------------------------ people (sprites over the panoramas)
+
+## A figure from primitives (designer.md п. 7.1): no face — recognised by silhouette and colour; one brass accent.
+## Built under People (hidden in panoramas); art_src/render_people.gd renders each one alone with a transparent
+## background from every viewpoint that sees its spot. Anchor NPC-* (pano_anchors.yaml) = the figure's centre.
+func person(id: String, pos: Vector3, heading: float) -> Node3D:
+	var root := Node3D.new()
+	root.name = id
+	root.position = pos
+	root.rotation_degrees = Vector3(0, -heading, 0)
+	_people.add_child(root)
+	var skin := _mat(Color("#D9B79A"))
+	var shadow := _mat2(Color(0, 0, 0), 1.0, 0.0, 0.0, 0.35)
+	var sh := CylinderMesh.new()
+	sh.top_radius = 0.38
+	sh.bottom_radius = 0.38
+	sh.height = 0.004
+	var smi := MeshInstance3D.new()
+	smi.mesh = sh
+	smi.position = Vector3(0, 0.02, 0)
+	smi.scale = Vector3(1.0, 1.0, 0.7)
+	smi.material_override = shadow
+	root.add_child(smi)
+	match id:
+		"fig_martha":
+			var moss := _mat(MOSS)
+			_part_cone(root, Vector3(0, 0, 0), 0.34, 0.2, 1.02, moss)                       # dress
+			_part_box(root, Vector3(0, 0.6, -0.17), Vector3(0.36, 0.78, 0.03), _mat(IVORY), -6.0)   # apron
+			_part_capsule(root, Vector3(0, 1.0, 0), Vector3(0, 1.32, 0), 0.17, moss)         # torso
+			_part_capsule(root, Vector3(-0.22, 1.33, 0), Vector3(-0.27, 0.86, -0.04), 0.06, moss)
+			_part_capsule(root, Vector3(0.22, 1.33, 0), Vector3(0.27, 0.86, -0.04), 0.06, moss)
+			_part_sphere(root, Vector3(0, 1.5, 0), Vector3(0.11, 0.13, 0.11), skin)
+			_part_sphere(root, Vector3(0, 1.56, 0.03), Vector3(0.125, 0.11, 0.125), _mat(Color("#B9B2A6")))   # grey hair
+			_part_sphere(root, Vector3(0, 1.6, 0.11), Vector3(0.07, 0.065, 0.07), _mat(Color("#B9B2A6")))     # bun
+			_part_box(root, Vector3(0, 1.3, 0.02), Vector3(0.44, 0.1, 0.3), _mat(Color("#6E3A2E")), 0.0)       # shawl
+			_part_sphere(root, Vector3(0.29, 0.85, -0.06), Vector3(0.045, 0.06, 0.02), _mat2(BRASS, 0.3, 0.8))  # keys
+		"fig_veronica":
+			var maple := _mat(Color("#7A3324"))
+			_part_capsule(root, Vector3(-0.08, 0.05, 0), Vector3(-0.08, 0.45, 0), 0.055, _mat(IRON))
+			_part_capsule(root, Vector3(0.08, 0.05, 0), Vector3(0.08, 0.45, 0), 0.055, _mat(IRON))
+			_part_cone(root, Vector3(0, 0.34, 0), 0.26, 0.19, 1.0, maple)                    # long coat
+			_part_box(root, Vector3(0, 0.98, 0), Vector3(0.42, 0.05, 0.3), _mat(Color("#4A1F16")), 0.0)          # belt
+			_part_capsule(root, Vector3(-0.21, 1.32, 0), Vector3(-0.24, 0.9, -0.02), 0.055, maple)
+			_part_capsule(root, Vector3(0.21, 1.32, 0), Vector3(0.24, 0.9, -0.02), 0.055, maple)
+			_part_sphere(root, Vector3(0, 1.52, 0), Vector3(0.1, 0.125, 0.1), _mat(Color("#E3C6AE")))
+			_part_sphere(root, Vector3(0, 1.59, 0), Vector3(0.13, 0.1, 0.13), _mat(Color("#3A2A20")))           # cloche
+			_part_cone(root, Vector3(0, 1.5, 0), 0.16, 0.13, 0.05, _mat(Color("#3A2A20")))
+		"fig_felix":
+			var suit := _mat(Color("#4A4D52"))
+			_part_capsule(root, Vector3(-0.09, 0.05, 0), Vector3(-0.09, 0.82, 0), 0.07, _mat(Color("#3A3D42")))
+			_part_capsule(root, Vector3(0.09, 0.05, 0), Vector3(0.09, 0.82, 0), 0.07, _mat(Color("#3A3D42")))
+			_part_capsule(root, Vector3(0, 0.9, 0), Vector3(0, 1.36, 0), 0.19, suit)         # jacket
+			_part_box(root, Vector3(0, 1.34, -0.17), Vector3(0.1, 0.18, 0.02), _mat(IVORY), 0.0)                # shirt
+			_part_sphere(root, Vector3(0.1, 1.3, -0.18), Vector3(0.022, 0.022, 0.01), _mat2(BRASS, 0.3, 0.8))   # pin
+			_part_capsule(root, Vector3(-0.24, 1.38, 0), Vector3(-0.27, 0.92, 0), 0.06, suit)
+			_part_capsule(root, Vector3(0.24, 1.38, 0), Vector3(0.28, 0.93, -0.05), 0.06, suit)
+			_part_box(root, Vector3(-0.33, 1.1, 0), Vector3(0.04, 0.34, 0.26), _mat(IVORY), 0.0)                # folder
+			_part_sphere(root, Vector3(0, 1.62, 0), Vector3(0.105, 0.13, 0.105), _mat(Color("#DDBFA6")))
+			_part_sphere(root, Vector3(0, 1.69, 0.01), Vector3(0.11, 0.07, 0.115), _mat(Color("#1D1D1D")))      # hair
+		"car":
+			var body := _mat2(Color("#2C3B35"), 0.35, 0.6)
+			_part_box(root, Vector3(0, 0.6, 0), Vector3(1.7, 0.7, 4.0), body, 0.0)
+			_part_box(root, Vector3(0, 1.25, 0.3), Vector3(1.5, 0.6, 2.0), _mat2(Color("#26332E"), 0.35, 0.6), 0.0)
+			_part_box(root, Vector3(0, 1.28, -0.72), Vector3(1.42, 0.44, 0.04), _mat2(Color("#8FA3A8"), 0.1, 0.9), 0.0)
+			for wxz in [Vector2(-0.85, -1.3), Vector2(0.85, -1.3), Vector2(-0.85, 1.3), Vector2(0.85, 1.3)]:
+				var wm := CylinderMesh.new()
+				wm.top_radius = 0.36
+				wm.bottom_radius = 0.36
+				wm.height = 0.2
+				var wmi := MeshInstance3D.new()
+				wmi.mesh = wm
+				wmi.transform = Transform3D(Basis(Vector3.FORWARD, deg_to_rad(90)), Vector3(wxz.x, 0.36, wxz.y))
+				wmi.material_override = _mat(IRON)
+				root.add_child(wmi)
+			for lx in [-0.6, 0.6]:
+				_part_sphere(root, Vector3(lx, 0.75, -2.0), Vector3(0.1, 0.1, 0.04), _mat(LAMP, 0.6))
+			smi.scale = Vector3(2.6, 1.0, 6.2)
+	return root
+
+
+func _part_capsule(root: Node3D, a: Vector3, b: Vector3, r: float, m: Material) -> void:
+	var cm := CapsuleMesh.new()
+	cm.radius = r
+	cm.height = a.distance_to(b) + 2.0 * r
+	cm.radial_segments = 12
+	cm.rings = 4
+	var up := (b - a).normalized()
+	var side := up.cross(Vector3.FORWARD if absf(up.dot(Vector3.FORWARD)) < 0.9 else Vector3.RIGHT).normalized()
+	var mi := MeshInstance3D.new()
+	mi.mesh = cm
+	mi.transform = Transform3D(Basis(side, up, side.cross(up)), (a + b) * 0.5)
+	mi.material_override = m
+	root.add_child(mi)
+
+
+func _part_cone(root: Node3D, base: Vector3, r_bottom: float, r_top: float, height: float, m: Material) -> void:
+	var cm := CylinderMesh.new()
+	cm.bottom_radius = r_bottom
+	cm.top_radius = r_top
+	cm.height = height
+	cm.radial_segments = 16
+	var mi := MeshInstance3D.new()
+	mi.mesh = cm
+	mi.position = base + Vector3(0, height * 0.5, 0)
+	mi.scale = Vector3(1.0, 1.0, 0.8)
+	mi.material_override = m
+	root.add_child(mi)
+
+
+func _part_box(root: Node3D, c: Vector3, sz: Vector3, m: Material, tilt_x: float) -> void:
+	var bm := BoxMesh.new()
+	bm.size = sz
+	var mi := MeshInstance3D.new()
+	mi.mesh = bm
+	mi.transform = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(tilt_x)), c)
+	mi.material_override = m
+	root.add_child(mi)
+
+
+func _part_sphere(root: Node3D, c: Vector3, radii: Vector3, m: Material) -> void:
+	var sm := SphereMesh.new()
+	sm.radius = 0.5
+	sm.height = 1.0
+	sm.radial_segments = 14
+	sm.rings = 8
+	var mi := MeshInstance3D.new()
+	mi.mesh = sm
+	mi.transform = Transform3D(Basis.from_scale(radii * 2.0), c)
+	mi.material_override = m
+	root.add_child(mi)
+
+
+## Figures and props at their spots (npcs.yaml anchors; spec 14.3). meta: anchor (NPC-* id), sprite id, viewpoints
+## that see the spot (a sprite is rendered for each). The anchors NPC-* are the centres of the figures of the spot.
+func _people_figures() -> void:
+	var spots := [
+		# id, figure, x, z, heading (the way the figure faces), anchor, viewpoints
+		["martha_gate", "fig_martha", -4.4, 5.6, 135.0, "NPC-GATE", ["VP-GATE-1"]],
+		["car_gate", "car", CAR_GATE.x, CAR_GATE.z, 350.0, "PROP-CAR-GATE", ["VP-GATE-1"]],
+		["veronica_fount", "fig_veronica", 3.9, -51.6, 210.0, "NPC-FOUNT", ["VP-ALLEY-1", "VP-ALLEY-2"]],
+		["felix_fount", "fig_felix", 5.2, -50.6, 235.0, "NPC-FOUNT", ["VP-ALLEY-1", "VP-ALLEY-2"]],
+		["martha_porch", "fig_martha", -4.6, -58.4, 170.0, "NPC-PORCH", ["VP-ALLEY-1", "VP-ALLEY-2"]],
+		["car_porch", "car", CAR_PORCH.x, CAR_PORCH.z, 180.0, "PROP-CAR-PORCH", ["VP-ALLEY-1", "VP-ALLEY-2"]],
+	]
+	var groups := {}
+	for sp in spots:
+		var fig := person(str(sp[1]), _gp(float(sp[2]), float(sp[3])), float(sp[4]))
+		fig.name = str(sp[0])
+		fig.set_meta("sprite", str(sp[0]))
+		fig.set_meta("figure", str(sp[1]))
+		fig.set_meta("anchor", str(sp[5]))
+		fig.set_meta("vps", sp[6])
+		var aid := str(sp[5])
+		if not groups.has(aid):
+			groups[aid] = {"pts": [], "vps": sp[6], "h": 1.7 if str(sp[1]) != "car" else 1.6}
+		groups[aid]["pts"].append(_gp(float(sp[2]), float(sp[3])))
+	for aid in groups:
+		var g: Dictionary = groups[aid]
+		var c := Vector3.ZERO
+		for p in g["pts"]:
+			c += p
+		c /= float(g["pts"].size())
+		var spread := 0.0
+		for p in g["pts"]:
+			spread = maxf(spread, Vector2(p.x - c.x, p.z - c.z).length())
+		anchor(aid, c + Vector3(0, float(g["h"]) * 0.5, 0), g["vps"], float(g["h"]) * 0.5 + spread)
 
 
 func _hills() -> void:
@@ -909,6 +1711,34 @@ func _viewpoints() -> void:
 	vp("VP-GATE-1", 0.0, 10.0, 0.0)                               # on the road, facing the gate
 	vp("VP-GATE-2", 8.55, GH_DOOR_Z, 90.0, true, 0.06)             # inside the gatehouse, facing the keybox
 	vp("VP-ALLEY-1", 0.0, -46.0, 0.0)                              # south edge of the forecourt, fountain ahead
+	vp("VP-ALLEY-2", -5.0, -47.0, 246.0)                           # the fork (spec 3.6 v1.4): yaw 0 down the path to the lake
 	vp("VP-PATH-1", -18.6, -42.1, 238.0)                           # on the path down, pier below ahead
 	var p := _pier_pt(1.0)
 	vp("VP-PIER-1", p.x, p.z, PIER_HEADING, false, DECK_Y + 0.06)  # shore end of the pier, along it
+
+
+# ------------------------------------------------------------------ close-up cameras (designer.md п. 0)
+
+## Marker3D per close-up asset that needs a hand-placed camera (the rest are framed by render_closeups.gd from
+## the viewpoint → hotspot line). meta: look_at, fov (vertical), size (px), key_light {pos, color, energy, angle},
+## id_pass (render the obj_id map for touch zones / thumbnails, tools/cu_zones.py).
+func cu_camera(id: String, pos: Vector3, look: Vector3, fov: float, size: Vector2i, key: Dictionary = {}, id_pass: bool = false) -> void:
+	var m := Marker3D.new()
+	m.name = id
+	m.position = pos
+	m.set_meta("look_at", look)
+	m.set_meta("fov", fov)
+	m.set_meta("size", size)
+	m.set_meta("key_light", key)
+	m.set_meta("id_pass", id_pass)
+	_closeups.add_child(m)
+
+
+func _closeup_cameras() -> void:
+	# CAM-PIER-01: Clara crouches on the pier, looking at the end; the coat in the middle; light from the fog on it.
+	# Frame = the scene of the deduce screen (1600 × (720 − strip 170)), rendered at 2×.
+	var cam := _pl(COAT_T - 1.95, 0.05, 1.08)
+	var look := _pl(COAT_T + 0.25, -0.05, 0.0)
+	cu_camera("cu_pier_scene_v14", cam, look, 34.0, Vector2i(2400, 825),
+		{"pos": _pl(COAT_T - 0.3, COAT_S, 2.6), "target": _pl(COAT_T, COAT_S, 0.0), "color": Color("#F4F0E6"), "energy": 1.1, "angle": 20.0, "ambient": 0.55},
+		true)

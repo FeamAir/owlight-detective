@@ -32,14 +32,22 @@ viewpoints:
         yaw: 180.0
         pitch: -7.1
         size_deg: 39.0
+      NPC-GATE:
+        yaw: 315.0
+        pitch: -6.4
+        size_deg: 15.5
+      PROP-CAR-GATE:
+        yaw: 293.0
+        pitch: -6.0
+        size_deg: 12.7
       exit:VP-GATE-1>VP-ALLEY-1:
         yaw: 0.0
         pitch: -16.0
         size_deg: 12.2
       exit:VP-GATE-1>VP-GATE-2:
-        yaw: 33.7
-        pitch: -11.1
-        size_deg: 8.5
+        yaw: 41.5
+        pitch: -18.3
+        size_deg: 13.9
       medallion_1:
         yaw: 330.0
         pitch: 8.4
@@ -68,21 +76,21 @@ viewpoints:
         pitch: -2.6
         size_deg: 19.4
       HS-GATE-RECORDER:
-        yaw: 307.7
-        pitch: -10.6
-        size_deg: 10.1
+        yaw: 314.3
+        pitch: -12.0
+        size_deg: 12.5
       HS-GATE-WALLCLOCK:
         yaw: 104.4
         pitch: 15.3
         size_deg: 17.0
       HS-GATE-WEATHERLOG:
-        yaw: 34.3
-        pitch: -21.1
-        size_deg: 13.7
+        yaw: 35.6
+        pitch: -22.0
+        size_deg: 14.8
       HS-GATE-WEATHERREC:
-        yaw: 50.5
-        pitch: -21.3
-        size_deg: 19.6
+        yaw: 53.1
+        pitch: -21.5
+        size_deg: 22.5
       exit:VP-GATE-2>VP-GATE-1:
         yaw: 180.0
         pitch: -21.0
@@ -114,10 +122,6 @@ viewpoints:
         yaw: 110.5
         pitch: -2.3
         size_deg: 8.2
-      HS-ALLEY-GRAVEL:
-        yaw: 264.1
-        pitch: -20.9
-        size_deg: 29.4
       HS-ALLEY-TERRACE:
         yaw: 81.6
         pitch: 0.3
@@ -126,14 +130,61 @@ viewpoints:
         yaw: 55.1
         pitch: -2.1
         size_deg: 8.5
+      NPC-FOUNT:
+        yaw: 41.7
+        pitch: -5.8
+        size_deg: 27.3
+      NPC-PORCH:
+        yaw: 339.6
+        pitch: -3.0
+        size_deg: 7.3
+      PROP-CAR-PORCH:
+        yaw: 347.6
+        pitch: -2.8
+        size_deg: 6.0
+      exit:VP-ALLEY-1>VP-ALLEY-2:
+        yaw: 270.0
+        pitch: -20.7
+        size_deg: 15.6
       exit:VP-ALLEY-1>VP-GATE-1:
         yaw: 180.0
         pitch: -16.6
         size_deg: 12.6
-      exit:VP-ALLEY-1>VP-PATH-1:
-        yaw: 272.7
-        pitch: -13.6
-        size_deg: 10.4
+  VP-ALLEY-2:
+    heading: 246.0
+    interior: false
+    map:
+      u: 0.625
+      v: 0.4057
+    anchors:
+      HS-ALLEY-GRAVEL:
+        yaw: 353.0
+        pitch: -32.7
+        size_deg: 27.6
+      HS-ALLEY-RUTS:
+        yaw: 186.0
+        pitch: -21.1
+        size_deg: 20.4
+      NPC-FOUNT:
+        yaw: 180.8
+        pitch: -3.9
+        size_deg: 18.2
+      NPC-PORCH:
+        yaw: 116.0
+        pitch: -3.5
+        size_deg: 8.5
+      PROP-CAR-PORCH:
+        yaw: 120.9
+        pitch: -3.0
+        size_deg: 6.5
+      exit:VP-ALLEY-2>VP-ALLEY-1:
+        yaw: 209.7
+        pitch: -21.1
+        size_deg: 15.9
+      exit:VP-ALLEY-2>VP-PATH-1:
+        yaw: 23.2
+        pitch: -12.5
+        size_deg: 9.6
   VP-PATH-1:
     heading: 238.0
     interior: false
@@ -141,7 +192,7 @@ viewpoints:
       u: 0.4361
       v: 0.4519
     anchors:
-      exit:VP-PATH-1>VP-ALLEY-1:
+      exit:VP-PATH-1>VP-ALLEY-2:
         yaw: 179.6
         pitch: 4.3
         size_deg: 11.1
@@ -150,8 +201,8 @@ viewpoints:
         pitch: -20.6
         size_deg: 4.3
       pier_coat:
-        yaw: 355.7
-        pitch: -9.6
+        yaw: 355.4
+        pitch: -9.9
         size_deg: 1.4
   VP-PIER-1:
     heading: 240.0
@@ -160,6 +211,14 @@ viewpoints:
       u: 0.3144
       v: 0.5425
     anchors:
+      HS-PIER-LIFEBUOY:
+        yaw: 341.7
+        pitch: -15.7
+        size_deg: 11.1
+      HS-PIER-ROD:
+        yaw: 13.0
+        pitch: -16.0
+        size_deg: 16.3
       HS-PIER-SCENE:
         yaw: 0.0
         pitch: -5.9
@@ -173,6 +232,6 @@ viewpoints:
         pitch: -17.8
         size_deg: 17.1
       pier_coat:
-        yaw: 1.0
-        pitch: -4.1
-        size_deg: 2.3
+        yaw: 0.9
+        pitch: -4.2
+        size_deg: 2.4

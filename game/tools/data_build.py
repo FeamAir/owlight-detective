@@ -93,6 +93,10 @@ def load_all(rep: Report) -> dict:
     data["audio"] = load_yaml("audio/sound_map.yaml") if (DATA_DIR / "audio" / "sound_map.yaml").exists() else {}
     data["ambient_fx_src"] = load_yaml("world/ambient_fx.yaml") if (DATA_DIR / "world" / "ambient_fx.yaml").exists() else {}
     data["pano_fx"] = load_yaml("world/pano_fx.yaml") if (DATA_DIR / "world" / "pano_fx.yaml").exists() else {}
+    ps = DATA_DIR / "world" / "people_sprites.yaml"
+    data["people_sprites"] = (load_yaml("world/people_sprites.yaml") or {}).get("sprites", []) if ps.exists() else []
+    npcs = DATA_DIR / "people" / "npcs.yaml"
+    data["npc_anchors_src"] = (load_yaml("people/npcs.yaml") or {}).get("anchors", []) if npcs.exists() else []
     return data
 
 
@@ -519,8 +523,13 @@ def check_puzzle_values(d: dict, rep: Report) -> None:
         concls = [str(c)[0] for c in v.get("conclusions", [])]
         if str(ans.get("conclusion", ""))[:1] not in concls:
             rep.err(f"{w}: answer.conclusion not among conclusions")
-        for c in concls:
-            check_string(d, rep, f"pz.gate02.concl.{c}", w)
+        ckeys = v.get("conclusion_keys") or {}
+        for c in v.get("conclusions", []):
+            key = ckeys.get(c, f"pz.gate02.concl.{str(c)[0]}")
+            if c not in ckeys and len(str(c)) > 1:
+                rep.err(f"{w}: conclusion {c} has no conclusion_keys entry")
+            check_string(d, rep, key, w)
+        check_gate02_v14(d, rep, v, w, lvl)
         for doc_key, ids in (("doc.pier_notes", v.get("notes", [])),
                              ("doc.weather_log", v.get("journal", []) if v.get("journal_in_pool", True) else [])):
             doc = d["strings"].get(f"{doc_key}.{lvl}") or {}
@@ -532,6 +541,135 @@ def check_puzzle_values(d: dict, rep: Report) -> None:
                 for lang in ("ru", "en"):
                     if fs.get(lang) not in (doc.get(lang) or ""):
                         rep.err(f"{w}: frag.{fid}.{lang} is not a verbatim part of {doc_key}.{lvl}")
+
+
+def _tape_h(s: str) -> float:
+    """'14 Oct 23:15' → hours since 10 Oct 00:00 (as CompareLogic.tape_hour)."""
+    day, _, hm = str(s).split(" ")
+    h, m = hm.split(":")
+    return (int(day) - 10) * 24 + int(h) + int(m) / 60
+
+
+def check_gate02_v14(d: dict, rep: Report, v: dict, w: str, lvl: str) -> None:
+    """Spec 14.8 п. 5: the night of the gate before the rain, Tarn's ticks only on copied evenings, the sample, no
+    false rain ending with the night one, no «B» on easy, the sheet strings."""
+    rs, re_, gn = v.get("rain_start"), v.get("rain_end"), v.get("gate_night")
+    if gn and rs and _hm(gn) >= _hm(rs):
+        rep.err(f"{w}: gate_night {gn} must be before rain_start {rs}")
+    tape = v.get("tape") or {}
+    segs = {s["id"]: s for s in tape.get("segments", [])}
+    for cm in tape.get("copy_marks", []) or []:
+        if _tape_h(cm) > _tape_h("14 Oct 18:00"):
+            rep.err(f"{w}: copy_mark {cm} after 14 Oct 18:00 (the night is not in the log)")
+    smp = v.get("sample") or {}
+    if smp:
+        s = segs.get(smp.get("tape"))
+        if not s or s.get("selectable", True):
+            rep.err(f"{w}: sample.tape must be a segment of the level with selectable: false")
+        if smp.get("journal") not in (v.get("journal") or []):
+            rep.err(f"{w}: sample.journal must be a line of the level's log")
+        if v.get("journal_in_pool", True):
+            rep.err(f"{w}: with a sample the log must not be in the pool (journal_in_pool: false)")
+    night = set((v.get("answer") or {}).get("rain", []))
+    for sid, s in segs.items():
+        if s.get("kind") == "rain" and "to" in s and not sid.startswith("night") and sid not in night and re_:
+            if str(s["to"]).split(" ")[-1] == re_:
+                rep.err(f"{w}: false rain {sid} ends at rain_end {re_}")
+    if lvl == "easy" and any(str(c).startswith("B") for c in v.get("conclusions", [])):
+        rep.err(f"{w}: no «B» conclusion on easy (spec 5.4 v1.4)")
+    if v.get("sheet"):
+        for key in ("pz.gate02.sheet.title", "pz.gate02.sheet.station", "pz.gate02.month"):
+            check_string(d, rep, key, w)
+    if smp:
+        check_string(d, rep, "pz.gate02.sample", w)
+
+
+BAD_TIMES = {"09:35", "09:50", "08:40", "10:40"}
+
+
+def _as_time(s: str) -> str | None:
+    """How a number on the ticket can be misread as a time: «4.50» → 04:50, «0915» → 09:15, «06:55» as is."""
+    t = str(s).strip()
+    import re as _re
+    m = _re.fullmatch(r"(\d{1,2})[:.](\d{2})", t)
+    if m:
+        return f"{int(m.group(1)):02d}:{m.group(2)}"
+    if _re.fullmatch(r"\d{4}", t):
+        return f"{t[:2]}:{t[2:]}"
+    return None
+
+
+def check_ticket(d: dict, rep: Report) -> None:
+    """Spec 14.8 п. 6: no «arrival» field; no number on the ticket reads as the answer or a usual addition slip;
+    `from` points at a value of the level; labels and values are strings."""
+    per = (d["values"]["test"] or {}).get("PZ-GATE-03") or {}
+    tick = per.get("ticket") or {}
+    for lvl in LEVELS:
+        v = _merged(per, lvl)
+        w = f"values/test.yaml PZ-GATE-03.ticket.{lvl}"
+        t = tick.get(lvl)
+        if not t:
+            rep.err(f"{w}: missing (the ticket is drawn from it)")
+            continue
+        check_string(d, rep, t.get("route"), w)
+        if t.get("class"):
+            check_string(d, rep, t["class"], w)
+        target = str(v.get("target_time", ""))
+        for f in t.get("fields", []):
+            fw = f"{w} field {f.get('id')}"
+            if f.get("id") == "arrival":
+                rep.err(f"{fw}: «arrival» is forbidden on every level (the answer is computed)")
+            check_string(d, rep, f.get("label"), fw)
+            if "value" in f:
+                check_string(d, rep, f["value"], fw)
+            shown = []
+            if "raw" in f:
+                shown.append(str(f["raw"]))
+            if "from" in f:
+                if f["from"] not in v:
+                    rep.err(f"{fw}: from {f['from']} is not a value of the level")
+                else:
+                    val = v[f["from"]]
+                    shown += [str(x) for x in val] if isinstance(val, list) else [str(val)]
+                for k in f.get("legs_labels", []) or []:
+                    check_string(d, rep, k, fw)
+            for x in shown:
+                tt = _as_time(x)
+                if tt and (tt == target or tt in BAD_TIMES):
+                    rep.err(f"{fw}: «{x}» reads as {tt} — the answer or a usual slip (spec 5.5 п. 8)")
+        for k in ("ticket.railway", "ticket.header", "ticket.fmt.duration", "ticket.fmt.duration_h", "ticket.fmt.duration_m"):
+            check_string(d, rep, k, w)
+
+
+def check_closeups_and_people(d: dict, rep: Report) -> None:
+    """Spec 14.9 п. 9 / designer.md п. 0.4: every close-up has its rendered picture (no empty screens); the figure
+    anchors of npcs.yaml are rendered (pano_anchors) and have sprites; entry_override / entry_from are valid."""
+    for hid, hs in d["hotspots"].items():
+        act = hs.get("action") or {}
+        if act.get("kind") == "closeup":
+            a = act.get("asset")
+            if not a or not any((GAME_DIR / "assets" / "cu" / f"{a}.{e}").exists() for e in ("jpg", "png")):
+                rep.err(f"hotspot {hid}: close-up {a} has no rendered picture in assets/cu (tools/render_closeups.sh)")
+    pa = (d.get("pano_anchors") or {}).get("viewpoints") or {}
+    sprites = d.get("people_sprites") or []
+    for an in d.get("npc_anchors_src") or []:
+        vp = an.get("vp")
+        if an.get("id") not in ((pa.get(vp) or {}).get("anchors") or {}):
+            rep.err(f"npcs.yaml anchor {an.get('id')}: no marker in the 3D blockout for {vp} (pano_anchors.yaml)")
+        if not any(s.get("anchor") == an.get("id") and s.get("vp") == vp for s in sprites):
+            rep.err(f"npcs.yaml anchor {an.get('id')}: no figure sprite for {vp} (tools/render_people.sh)")
+    for s in sprites:
+        if not (GAME_DIR / "assets" / "people" / f"{s['image']}.png").exists():
+            rep.err(f"people_sprites: image {s['image']} missing")
+    for vid, vp in d["viewpoints"].items():
+        for ov in vp.get("entry_override", []) or []:
+            if ov.get("from") not in d["viewpoints"]:
+                rep.err(f"viewpoint {vid} entry_override: unknown from {ov.get('from')}")
+            check_condition(d, rep, ov.get("once_when"), f"viewpoint {vid} entry_override")
+            check_line(d, rep, ov.get("line"), f"viewpoint {vid} entry_override")
+        for k in (vp.get("entry_from") or {}):
+            if k not in d["viewpoints"]:
+                rep.err(f"viewpoint {vid} entry_from: unknown viewpoint {k}")
 
 
 def check_deduce(d: dict, rep: Report, vals: dict, feedback_rules: dict) -> None:
@@ -576,9 +714,43 @@ def check_deduce(d: dict, rep: Report, vals: dict, feedback_rules: dict) -> None
             if not isinstance(ans.get(c), list) or not ans.get(c):
                 rep.err(f"{lw}: answer.{c} must be a non-empty list")
             check_string(d, rep, f"pz.pier01.claim.{c}", lw)
-        for key in ("pz.pier01.claim.blank", "pz.pier01.slot_empty", "pz.pier01.conclusion", "pz.pier01.letters",
-                    "pz.pier01.task.shown", "pz.pier01.task.hidden", "UI-TUT-10"):
+        auto = lg.get("auto_conclusion") or {}
+        keys_needed = ["pz.pier01.claim.blank", "pz.pier01.slot_empty", "pz.pier01.task.shown", "UI-TUT-10"]
+        if not auto:
+            keys_needed += ["pz.pier01.conclusion", "pz.pier01.letters", "pz.pier01.task.hidden"]
+        for key in keys_needed:
             check_string(d, rep, key, lw)
+        if auto:
+            # v1.4 (14.8 п. 4): the conclusion builds itself — its text and «why» line exist; no list to pick from
+            check_string(d, rep, auto.get("text"), f"{lw}.auto_conclusion")
+            check_line(d, rep, auto.get("line"), f"{lw}.auto_conclusion")
+            if "conclusion" in ans or lg.get("conclusion_keys"):
+                rep.err(f"{lw}: auto_conclusion — answer.conclusion / conclusion_keys must be removed (spec 14.4)")
+        scene = lay.get("scene") or {}
+        if scene.get("art") and not any((GAME_DIR / "assets" / "cu" / f"{scene['art']}.{e}").exists() for e in ("jpg", "png")):
+            rep.err(f"{w}: scene.art {scene['art']} has no picture in assets/cu (tools/render_closeups.sh)")
+        for lvl, ln in (scene.get("intro_line_by_level") or {}).items():
+            if lvl not in LEVELS:
+                rep.err(f"{w}: intro_line_by_level unknown level {lvl}")
+            check_line(d, rep, ln, f"{w} intro_line_by_level")
+        for o in objs:
+            ow = f"{w} {o.get('id')}"
+            if auto:
+                if not o.get("thumb") or not o.get("caption"):
+                    rep.err(f"{ow}: v1.4 needs thumb and caption (spec 14.8 п. 4)")
+                else:
+                    check_string(d, rep, o["caption"], ow)
+                    if not (GAME_DIR / "assets" / "cu" / "thumbs" / f"{o['thumb']}.png").exists():
+                        rep.err(f"{ow}: thumbnail assets/cu/thumbs/{o['thumb']}.png missing (tools/cu_zones.py)")
+            if o.get("id") in ("coat", "coat_hem"):
+                x, y, ww, hh = o["rect"]
+                if hh * (720 - strip) < 111 or ww * 1600 < 111:
+                    rep.err(f"{ow}: zone must be ≥ 56 dp ({ww * 1600:.0f}×{hh * (720 - strip):.0f} units)")
+        for lvl in LEVELS:
+            thumbs = [o.get("thumb") for o in objs if lvl in (o.get("levels") or LEVELS) and o.get("thumb")]
+            dup = {t for t in thumbs if thumbs.count(t) > 1}
+            if dup:
+                rep.err(f"{w}: thumbnails repeat on {lvl}: {sorted(dup)}")
         seen_details: dict = {}
         for c in claims:
             for det in ans.get(c) or []:
@@ -605,14 +777,20 @@ def check_deduce(d: dict, rep: Report, vals: dict, feedback_rules: dict) -> None
                 rep.err(f"{lvw}: missing")
                 continue
             concls = cfg.get("conclusions") or []
-            for c in concls:
-                if c not in keys:
-                    rep.err(f"{lvw}: conclusion {c} has no conclusion_keys entry")
-            if ans.get("conclusion") not in concls:
-                rep.err(f"{lvw}: answer.conclusion {ans.get('conclusion')} is not among the level's conclusions")
-            letters = (d["strings"].get("pz.pier01.letters") or {}).get("ru", "")
-            if len(concls) > len(letters):
-                rep.err(f"{lvw}: {len(concls)} conclusions but only {len(letters)} letters in pz.pier01.letters")
+            if auto:
+                if concls:
+                    rep.err(f"{lvw}: conclusions are not allowed with auto_conclusion (spec 14.8 п. 4)")
+                if not cfg.get("claims_shown", True):
+                    rep.err(f"{lvw}: v1.4 — the points are signed on every level (claims_shown: true)")
+            else:
+                for c in concls:
+                    if c not in keys:
+                        rep.err(f"{lvw}: conclusion {c} has no conclusion_keys entry")
+                if ans.get("conclusion") not in concls:
+                    rep.err(f"{lvw}: answer.conclusion {ans.get('conclusion')} is not among the level's conclusions")
+                letters = (d["strings"].get("pz.pier01.letters") or {}).get("ru", "")
+                if len(concls) > len(letters):
+                    rep.err(f"{lvw}: {len(concls)} conclusions but only {len(letters)} letters in pz.pier01.letters")
             level_details = {o.get("detail") or o.get("id") for o in objs if lvl in (o.get("levels") or LEVELS)}
             for c in claims:
                 have = [det for det in ans.get(c) or [] if det in level_details]
@@ -968,6 +1146,8 @@ def main() -> int:
     d["map"] = check_pano_anchors(d, rep)
     check_gate01_values(d, rep)
     check_puzzle_values(d, rep)
+    check_ticket(d, rep)
+    check_closeups_and_people(d, rep)
     check_solve_flow(d, rep)
     check_lines_against_spec(d, rep)
     check_codes_unique(d, rep)
@@ -994,6 +1174,7 @@ def main() -> int:
         del d["nodes"]  # GDScript builds its own index from progression.nodes
         del d["pano_anchors"]  # the game needs only d["map"]; angles are already in viewpoints/hotspots
         del d["ambient_fx_src"], d["pano_fx"]  # merged into d["ambient_fx"]
+        del d["npc_anchors_src"]
         OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
         OUT_FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         if not args.quiet:

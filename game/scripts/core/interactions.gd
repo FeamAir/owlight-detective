@@ -201,6 +201,24 @@ static func enter_viewpoint(st: GameState, vp_id: String) -> Array:
 	return lines
 
 
+## Where to look when arriving at `to_vp` from `from_vp` (v1.4, viewpoints.yaml): entry_override — once, when its
+## once_when holds (VP-ALLEY-2 after PIER-01: Clara turns to the prints, DLG-ALLEY-010); entry_from — on the
+## first visit from that viewpoint. {} — keep the default (entry_yaw / gaze carried over). {yaw, pitch, line?}.
+static func entry_view(st: GameState, from_vp: String, to_vp: String, first: bool) -> Dictionary:
+	var vp := st.data.viewpoint(to_vp)
+	var ovs: Array = vp.get("entry_override", [])
+	for i in ovs.size():
+		var ov: Dictionary = ovs[i]
+		var key := "entry.%s.%d" % [to_vp, i]
+		if str(ov.get("from", "")) == from_vp and not st.has(key) and st.cond_ok(ov.get("once_when")):
+			st.set_flag(key)
+			return {"yaw": float(ov.get("yaw", 0.0)), "pitch": float(ov.get("pitch", 0.0)), "line": ov.get("line")}
+	var ef: Dictionary = vp.get("entry_from", {})
+	if first and ef.has(from_vp):
+		return {"yaw": float(ef[from_vp].get("yaw", 0.0)), "pitch": float(ef[from_vp].get("pitch", 0.0))}
+	return {}
+
+
 ## Tap targets of a viewpoint for the panorama (PanoramaView.hotspots / .exits), without UI texts:
 ##   hotspots: active zones [{id, yaw, pitch, size_deg, hit?}];
 ##   exits: transition marks [{index, yaw, pitch, locked, icon, to, label_key, fresh}] (index → exits_of())
@@ -218,6 +236,7 @@ static func pano_targets(st: GameState, vp_id: String) -> Dictionary:
 		var t := {"id": hid, "yaw": float(pos["yaw"]), "pitch": float(pos["pitch"]), "size_deg": float(pos["size_deg"])}
 		if hs.has("hit"):
 			t["hit"] = hs["hit"]
+		t["priority"] = float(hs.get("priority", 1))      # spec 14.9 п. 1: zones 1+, figures 0
 		hs_list.append(t)
 		var mk: Dictionary = hs.get("mark", {})
 		if not mk.is_empty():

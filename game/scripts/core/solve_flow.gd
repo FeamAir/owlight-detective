@@ -15,6 +15,19 @@ static func flow(node: Dictionary) -> Dictionary:
 	return node.get("on_solved_flow", {})
 
 
+## v1.4 (spec 5.4 п. 10, 14.5): Clara's thought after the solve — a question, not a conclusion — when the level is
+## in `levels` and `when` holds (GATE-02: only hard and only if the gate tape was seen). "" — none.
+static func thought_line(node: Dictionary, st: GameState) -> String:
+	var th: Dictionary = flow(node).get("thought", {})
+	if th.is_empty() or str(th.get("line", "")) == "":
+		return ""
+	if th.has("levels") and not (st.difficulty in Array(th["levels"])):
+		return ""
+	if not st.cond_ok(th.get("when")):
+		return ""
+	return str(th["line"])
+
+
 ## Tag of the reaction (13.2 п. 2): ≥ 2 errors in this puzzle → after_errors (unless the previous one was
 ## after_errors too → story); else clean / story, not the previous tag (the first reaction is clean).
 static func pick_tag(errors: int, last_tag: String) -> String:

@@ -145,10 +145,10 @@ func test_enter_viewpoint_lines() -> void:
 	eq(Interactions.enter_viewpoint(st, "VP-ALLEY-1"), ["DLG-ALLEY-001"], "first entry")
 	eq(Interactions.enter_viewpoint(st, "VP-ALLEY-1"), [], "second entry silent")
 	st.solve("PZ-PIER-01")
-	eq(Interactions.enter_viewpoint(st, "VP-ALLEY-1"), ["DLG-ALLEY-010"], "return after pier")
-	eq(Interactions.enter_viewpoint(st, "VP-ALLEY-1"), [], "once")
-	var ex: Dictionary = Interactions.exits_of(st, "VP-ALLEY-1")[1]
-	check(Interactions.use_exit(st, ex)["lines"].has("DLG-ALLEY-011"), "first descent line")
+	# v1.4: DLG-ALLEY-010 moved to the fork (entry_override of VP-ALLEY-2, test_world.test_fork_entry_views)
+	eq(Interactions.enter_viewpoint(st, "VP-ALLEY-1"), [], "fountain: nothing after the pier any more")
+	var ex: Dictionary = Interactions.exits_of(st, "VP-ALLEY-2")[0]
+	check(Interactions.use_exit(st, ex)["lines"].has("DLG-ALLEY-011"), "first descent line (from the fork)")
 
 
 func test_save_roundtrip() -> void:

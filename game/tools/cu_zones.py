@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Touch zones and point thumbnails of the PIER-01 scene from the ID pass of the 3D blockout (designer.md п. 0, 1.5, 1.6).
+
+Input (written by tools/render_closeups.sh): game/art_src/ids/<asset>_id.png + <asset>_id.json (obj_id → flat colour)
+and the beauty render game/assets/cu/<asset>.jpg.
+Output:
+  game/data/puzzles/layouts.yaml   rect of every object of PZ-PIER-01 rewritten in place (comments kept);
+                                    the zone is the bbox of the object's pixels; scattered things (leaves) — the
+                                    densest window; coat/coat_hem at least 56 dp high (the hem grows down onto the
+                                    boards — «притяжение тапа»), the rest at least 48 dp
+  game/assets/cu/thumbs/<thumb>.png 192×192 cut-out of the render around the detail: outside the detail darkened by
+                                    60 %, the detail outlined with the pen (LAMP), so two things never look alike
+Prints ZONE<48dp for zones the engine would have to widen.
+
+Usage: python3 game/tools/cu_zones.py [--asset cu_pier_scene_v14] [--puzzle PZ-PIER-01]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+from PIL import Image, ImageFilter
+
+GAME = Path(__file__).resolve().parent.parent
+IDS = GAME / "art_src" / "ids"
+CU = GAME / "assets" / "cu"
+THUMBS = CU / "thumbs"
+LAYOUTS = GAME / "data" / "puzzles" / "layouts.yaml"
+BASE_W, BASE_H = 1600.0, 720.0
+LAMP = (242, 201, 138)
+THUMB_PX = 192
+IMPORT = '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=false\n'
+
+
+def masks(asset: str) -> tuple[dict, tuple[int, int]]:
+    legend = json.loads((IDS / f"{asset}_id.json").read_text())
+    img = np.asarray(Image.open(IDS / f"{asset}_id.png").convert("RGB")).astype(np.int16)
+    out = {}
+    for oid, col in legend["ids"].items():
+        d = np.abs(img - np.array(col, dtype=np.int16)).sum(axis=2)
+        out[oid] = d <= 9
+    return out, (img.shape[1], img.shape[0])
+
+
+def densest(mask: np.ndarray, fw: float, fh: float) -> tuple[int, int, int, int]:
+    """Window (fractions fw × fh of the image) with the most pixels of a scattered object → bbox inside it."""
+    h, w = mask.shape
+    ww, wh = max(1, int(w * fw)), max(1, int(h * fh))
+    ii = np.pad(mask.astype(np.int32).cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    best, bx, by = -1, 0, 0
+    for y in range(0, h - wh + 1, max(1, h // 60)):
+        for x in range(0, w - ww + 1, max(1, w // 120)):
+            s = ii[y + wh, x + ww] - ii[y, x + ww] - ii[y + wh, x] + ii[y, x]
+            if s > best:
+                best, bx, by = s, x, y
+    sub = mask[by:by + wh, bx:bx + ww]
+    ys, xs = np.nonzero(sub)
+    return bx + xs.min(), by + ys.min(), bx + xs.max() + 1, by + ys.max() + 1
+
+
+def bbox(mask: np.ndarray) -> tuple[int, int, int, int] | None:
+    ys, xs = np.nonzero(mask)
+    if len(xs) == 0:
+        return None
+    return xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+
+
+def thumb(beauty: Image.Image, mask: np.ndarray, box: tuple[int, int, int, int], dst: Path) -> None:
+    w, h = beauty.size
+    x0, y0, x1, y1 = box
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    side = max(x1 - x0, y1 - y0) * 1.3
+    side = max(side, h * 0.16)
+    side = min(side, h)
+    l, t = int(max(0, min(w - side, cx - side / 2))), int(max(0, min(h - side, cy - side / 2)))
+    crop_box = (l, t, int(l + side), int(t + side))
+    pic = beauty.crop(crop_box).convert("RGB")
+    m = Image.fromarray((mask[crop_box[1]:crop_box[3], crop_box[0]:crop_box[2]] * 255).astype(np.uint8))
+    pic = pic.resize((THUMB_PX, THUMB_PX), Image.LANCZOS)
+    m = m.resize((THUMB_PX, THUMB_PX), Image.NEAREST)
+    dark = Image.eval(pic, lambda v: int(v * 0.4))
+    out = Image.composite(pic, dark, m)
+    edge = np.asarray(m.filter(ImageFilter.MaxFilter(5))).astype(np.int16) - np.asarray(m).astype(np.int16)
+    arr = np.asarray(out).copy()
+    arr[edge > 0] = LAMP
+    THUMBS.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(arr).save(dst, optimize=True)
+    imp = dst.with_name(dst.name + ".import")
+    if not imp.exists():
+        imp.write_text(IMPORT)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--asset", default="cu_pier_scene_v14")
+    ap.add_argument("--puzzle", default="PZ-PIER-01")
+    args = ap.parse_args()
+    if not (IDS / f"{args.asset}_id.png").exists():
+        print(f"cu_zones: no ID pass for {args.asset} (run tools/render_closeups.sh)")
+        return 1
+    ms, (w, h) = masks(args.asset)
+    beauty = Image.open(CU / f"{args.asset}.jpg").convert("RGB").resize((w, h))
+    lay = yaml.safe_load(LAYOUTS.read_text(encoding="utf-8"))[args.puzzle]
+    strip = float(lay.get("scene", {}).get("strip_px", 170))
+    scene_h = BASE_H - strip                      # the scene is drawn into 1600 × (720 − strip)
+    rects: dict[str, list[float]] = {}
+    problems = 0
+    for o in lay["objects"]:
+        oid = o["id"]
+        if o.get("background"):
+            m = ms.get(oid)
+            if m is not None and m.any():
+                rects[oid] = [0.0, 0.0, 1.0, 1.0]
+                bx = densest(m & ~np.logical_or.reduce([v for k, v in ms.items() if k != oid]), 0.16, 0.3)
+                thumb(beauty, m, bx, THUMBS / f"{o['thumb']}.png")
+            continue
+        m = ms.get(oid)
+        if m is None or not m.any():
+            print(f"ERROR: {oid}: not in the ID pass of {args.asset} (meta obj_id in art_src/blockout.gd)")
+            problems += 1
+            continue
+        bb = bbox(m)
+        fill = m.sum() / max(1, (bb[2] - bb[0]) * (bb[3] - bb[1]))
+        if (bb[2] - bb[0]) * (bb[3] - bb[1]) > 0.2 * w * h or fill < 0.3:
+            bb = densest(m, 0.15, 0.26)           # scattered (leaves): the densest patch is the zone
+        x0, y0, x1, y1 = (bb[0] / w, bb[1] / h, bb[2] / w, bb[3] / h)
+        min_dp = 56 if oid in ("coat", "coat_hem") else 48
+        min_h = min_dp * 2 / scene_h
+        min_w = min_dp * 2 / BASE_W
+        if y1 - y0 < min_h:
+            if oid == "coat_hem":
+                y1 = min(1.0, y0 + min_h)            # grows down onto the boards (tap attraction)
+            else:
+                c = (y0 + y1) / 2
+                y0, y1 = max(0.0, c - min_h / 2), min(1.0, c + min_h / 2)
+        if x1 - x0 < min_w:
+            c = (x0 + x1) / 2
+            x0, x1 = max(0.0, c - min_w / 2), min(1.0, c + min_w / 2)
+        rects[oid] = [round(x0, 3), round(y0, 3), round(x1 - x0, 3), round(y1 - y0, 3)]
+        thumb(beauty, m, bb, THUMBS / f"{o['thumb']}.png")
+        if (x1 - x0) * BASE_W < 95 or (y1 - y0) * scene_h < 95:
+            print(f"ZONE<48dp {oid}: {(x1 - x0) * BASE_W:.0f}×{(y1 - y0) * scene_h:.0f}")
+    # rewrite rect: [...] of each object line, keep everything else
+    text = LAYOUTS.read_text(encoding="utf-8")
+    out, cur, in_pz = [], None, False
+    for line in text.splitlines(keepends=True):
+        if re.match(r"^\S", line):
+            in_pz = line.startswith(args.puzzle + ":")
+        mm = re.match(r"\s*- \{\s*id:\s*([\w-]+)", line)
+        if in_pz and mm:
+            cur = mm.group(1)
+        if in_pz and cur in rects and "rect:" in line:
+            r = rects[cur]
+            line = re.sub(r"rect:\s*\[[^\]]*\]", "rect: [%.3f, %.3f, %.3f, %.3f]" % tuple(r), line)
+        out.append(line)
+    LAYOUTS.write_text("".join(out), encoding="utf-8")
+    for k, r in rects.items():
+        print(f"  {k:12s} {r}")
+    print(f"layouts.yaml {args.puzzle}: {len(rects)} zones from the ID pass; thumbnails in {THUMBS.relative_to(GAME)}")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

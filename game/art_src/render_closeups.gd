@@ -4,9 +4,14 @@ extends SceneTree
 ## The camera stands on the line from the viewpoint the player taps from to the hotspot anchor and frames the
 ## object; the fountain is seen from above (its close-up is «Фонтан сверху»). Puzzle details (signs, water
 ## levels, tape marks) stay an engine layer on top, as before.
-## Output: <out>/<asset>.jpg (1600×720). tools/render_closeups.sh copies them to game/assets/cu/.
+## Hand-placed cameras (blockout node Closeups, Marker3D meta look_at / fov / size / key_light / id_pass) are
+## rendered as well: v1.4 the PIER-01 scene `cu_pier_scene_v14` (camera CAM-PIER-01) with its key light, plus the
+## ID pass `<asset>_id.png` — every mesh with meta obj_id in its own flat colour, the rest black, no fog/MSAA —
+## for tools/cu_zones.py (touch zones in layouts.yaml and the thumbnails of the deduce points).
+## Output: <out>/<asset>.jpg (1600×720 or the marker size), <out>/<asset>_id.png + <out>/<asset>_id.json.
+## tools/render_closeups.sh copies them to game/assets/cu/ and runs cu_zones.py.
 ##
-##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_closeups.gd -- --out=/abs/dir
+##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_closeups.gd -- --out=/abs/dir [--only=asset]
 
 const SCENE := "res://art_src/slice01_blockout.tscn"
 const SIZE := Vector2i(1600, 720)
@@ -25,12 +30,15 @@ const SHOTS := {
 }
 
 var out_dir := ""
+var only := ""
 
 
 func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out_dir = a.substr(6)
+		elif a.begins_with("--only="):
+			only = a.substr(7)
 	if out_dir == "":
 		printerr("render_closeups: --out=/abs/dir is required")
 		quit(2)
@@ -66,7 +74,13 @@ func _run() -> void:
 	for m in scene.get_node("Viewpoints").get_children():
 		vps[str(m.name)] = m
 	var fails := 0
+	for m in scene.get_node("Closeups").get_children():
+		if only != "" and str(m.name) != only:
+			continue
+		await _marker_shot(sv, scene, cam, env, m)
 	for asset in SHOTS:
+		if only != "" and asset != only:
+			continue
 		var s: Dictionary = SHOTS[asset]
 		var a: Node3D = anchors.get(s["anchor"])
 		var v: Node3D = vps.get(s["vp"])
@@ -101,3 +115,108 @@ func _run() -> void:
 		print("rendered ", asset)
 	env.ambient_light_energy = base_ambient
 	quit(1 if fails > 0 else 0)
+
+
+func _collect(n: Node, out: Array) -> void:
+	if n is GeometryInstance3D:
+		out.append(n)
+	for c in n.get_children():
+		_collect(c, out)
+
+
+static func _flat(c: Color) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = c
+	m.disable_fog = true
+	return m
+
+
+## Colour of obj_id number i in the ID pass (distinct, far from black; tools/cu_zones.py reads the json map).
+static func id_color(i: int) -> Color:
+	var r := 40 + (i * 53) % 200
+	var g := 40 + (i * 97 + 80) % 200
+	var b := 40 + (i * 151 + 160) % 200
+	return Color8(r, g, b)
+
+
+func _marker_shot(sv: SubViewport, scene: Node3D, cam: Camera3D, env: Environment, m: Node3D) -> void:
+	var asset := str(m.name)
+	var sz: Vector2i = m.get_meta("size", SIZE)
+	sv.size = sz
+	cam.fov = float(m.get_meta("fov", 40.0))
+	var look: Vector3 = m.get_meta("look_at")
+	cam.global_transform = Transform3D(Basis.looking_at(look - m.global_position, Vector3.UP), m.global_position)
+	env.fog_enabled = true
+	var key: Dictionary = m.get_meta("key_light", {})
+	var light: SpotLight3D = null
+	var amb0 := env.ambient_light_energy
+	env.ambient_light_energy = amb0 * float(key.get("ambient", 1.0))
+	if not key.is_empty():
+		light = SpotLight3D.new()
+		var kp: Vector3 = key["pos"]
+		var kt: Vector3 = key.get("target", look)
+		light.light_color = key.get("color", Color.WHITE)
+		light.light_energy = float(key.get("energy", 1.5))
+		light.spot_angle = float(key.get("angle", 25.0))
+		light.spot_range = kp.distance_to(kt) * 2.0
+		light.shadow_enabled = true
+		scene.add_child(light)
+		light.global_transform = Transform3D(Basis.looking_at(kt - kp, Vector3.FORWARD if absf((kt - kp).normalized().y) > 0.95 else Vector3.UP), kp)
+	for i in 3:
+		await RenderingServer.frame_post_draw
+	var img := sv.get_texture().get_image()
+	img.convert(Image.FORMAT_RGB8)
+	img.save_jpg("%s/%s.jpg" % [out_dir, asset], 0.88)
+	print("rendered ", asset, " ", sz)
+	env.ambient_light_energy = amb0
+	if light:
+		light.queue_free()
+	if not bool(m.get_meta("id_pass", false)):
+		sv.size = SIZE
+		return
+	# ID pass: flat colours by obj_id, everything else black; no fog, no MSAA, linear tone mapping
+	var geo: Array = []
+	_collect(scene, geo)
+	var saved := {}
+	var ids := {}
+	var black := _flat(Color.BLACK)
+	for g: GeometryInstance3D in geo:
+		saved[g] = g.material_override
+		var oid := str(g.get_meta("obj_id", ""))
+		if oid == "":
+			g.material_override = black
+			continue
+		if not ids.has(oid):
+			ids[oid] = ids.size() + 1
+		g.material_override = _flat(id_color(int(ids[oid])))
+	var keep := {"fog": env.fog_enabled, "tone": env.tonemap_mode, "bg": env.background_mode, "bgc": env.background_color,
+		"amb": env.ambient_light_source}
+	env.fog_enabled = false
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color.BLACK
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED
+	sv.msaa_3d = Viewport.MSAA_DISABLED
+	for i in 3:
+		await RenderingServer.frame_post_draw
+	var idimg := sv.get_texture().get_image()
+	idimg.convert(Image.FORMAT_RGB8)
+	idimg.save_png("%s/%s_id.png" % [out_dir, asset])
+	var legend := {}
+	for oid in ids:
+		var c := id_color(int(ids[oid]))
+		legend[oid] = [c.r8, c.g8, c.b8]
+	var fa := FileAccess.open("%s/%s_id.json" % [out_dir, asset], FileAccess.WRITE)
+	fa.store_string(JSON.stringify({"size": [sz.x, sz.y], "ids": legend}, "  "))
+	fa.close()
+	print("rendered id pass ", asset, " ", ids.keys())
+	for g in saved:
+		g.material_override = saved[g]
+	env.fog_enabled = keep["fog"]
+	env.tonemap_mode = keep["tone"]
+	env.background_mode = keep["bg"]
+	env.background_color = keep["bgc"]
+	env.ambient_light_source = keep["amb"]
+	sv.msaa_3d = Viewport.MSAA_4X
+	sv.size = SIZE

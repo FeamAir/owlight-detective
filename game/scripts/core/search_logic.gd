@@ -26,10 +26,12 @@ static func touch_rect(o: Dictionary, min_frac: Vector2 = Vector2.ZERO) -> Rect2
 	return Rect2(r.position - grow, r.size + grow * 2.0)
 
 
-## Object under a point (scene fractions): smallest zone first (by its drawn size), background zones last.
-## {} if none. min_frac — the smallest touch zone (thin things like a fishing rod still get 48 dp).
+## Object under a point (scene fractions). One rule for every screen and panorama (spec 14.1 п. 5, 14.9 п. 1):
+## the higher `priority` wins (default 1; figures of people 0), then the smaller drawn zone; background last.
+## {} if none. min_frac — the smallest touch zone (thin things like a lamp post still get 48 dp).
 static func hit(layout: Dictionary, level: String, p: Vector2, min_frac: Vector2 = Vector2.ZERO) -> Dictionary:
 	var best: Dictionary = {}
+	var best_pr := -INF
 	var best_area := INF
 	var bg: Dictionary = {}
 	for o in objects(layout, level):
@@ -38,8 +40,10 @@ static func hit(layout: Dictionary, level: String, p: Vector2, min_frac: Vector2
 		if o.get("background", false):
 			bg = o
 			continue
+		var pr := float(o.get("priority", 1))
 		var a := _rect(o).get_area()
-		if a < best_area:
+		if pr > best_pr or (pr == best_pr and a < best_area):
+			best_pr = pr
 			best_area = a
 			best = o
 	return best if not best.is_empty() else bg

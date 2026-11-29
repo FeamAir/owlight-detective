@@ -1,23 +1,26 @@
 class_name DeduceScreen
 extends PuzzleScreen
-## «Доводы из сцены» (PZ-PIER-01, spec 5.2 and 13.1): the question on top, the pier scene, three points and
-## «Conclusion» at the bottom. A tap on a thing — Clara looks at it: a round loupe (the same picture ×2) and her
-## observation line; nothing is counted. While the observation is open (until the next tap on the scene or 6 s),
-## a tap on a point puts that thing into it (again — replaces); a tap on a filled point without an open
-## observation shows its thing again; a long press clears it. «Conclusion» opens the list (А, Б, В…).
-## «Done» (all three points + a conclusion) is the only check; the screen never tells before it whether a thing
-## fits. After a mistake nothing is reset (keep_right). Zones and look lines: data/puzzles/layouts.yaml.
-## The scene is drawn by the engine as a placeholder until the real art arrives; the zones stay the same.
+## «Доводы из сцены» (PZ-PIER-01, spec 5.2 v1.4, 14.9 п. 9): the question bar on top, the pier scene (a render of the
+## 3D blockout, camera CAM-PIER-01; zones from its ID pass — tools/cu_zones.py), three signed points and «Done» at the
+## bottom. A tap on a thing — Clara looks at it: a round loupe (the same picture ×2) and her observation line;
+## nothing is counted. While the observation is open (until the next tap on the scene or 6 s), a tap on a point puts
+## that thing into it (again — replaces); a tap on a filled point without an open observation shows its thing again;
+## a long press clears it. A filled point shows the thumbnail of its detail (cut-out with the detail lit, `thumb`)
+## and its caption (`caption`). No «Conclusion» button: «Done» checks the three points; three right points are the
+## answer — the conclusion appears by itself in the question bar (values auto_conclusion). «Wrong…» is shown in the
+## question bar too, the scene is never covered. Ink dots «looked at» by values seen_marks (easy, normal).
+## Without the render the scene is drawn by the engine as a placeholder; the zones stay the same.
 
 const LOOK_SECONDS := 6.0
 const LOUPE_SHADER := preload("res://scripts/puzzles/loupe.gdshader")
 const LONG_PRESS := 0.5
 const SOLVE_ANIM := 1.2           # ink thread from the points to the conclusion (A42 placeholder, ≤ 2 s)
 const BAND_H := 56.0
-const CONCL_W := 300.0
+const CONCL_W := 300.0            # legacy (a conclusion to pick: values without auto_conclusion)
 const DONE_W := 240.0
 const GAP := 12.0
-const ICON := 96.0
+const ICON := 112.0
+const TOAST_SECONDS := 4.5
 
 var slots: Array = ["", "", ""]   # object ids put into the points
 var conclusion := ""
@@ -37,10 +40,18 @@ var _look_label: Label
 var _picker: Control
 var _press_t := {}                # point index → time of the press (long press clears)
 var _anim := -1.0                 # solve animation 0…1 (−1 — not running)
+var _art: Texture2D               # render of the scene (null → placeholder drawing)
+var _q: Label                     # the question bar: the question, «Wrong…» for a while, the answer when solved
+var _toast_t := 0.0
+var _auto: Dictionary = {}
+var _intro_label := ""            # first-open line shown under the question bar (easy, normal)
+var _intro_t := 0.0
 
 
 func _build() -> void:
 	_layout = Game.data.layout(pz)
+	_auto = DeduceLogic.auto_conclusion(_v)
+	_art = Game.data.texture("cu", str(_layout.get("scene", {}).get("art", ""))) if _layout.get("scene", {}).get("art") else null
 	var saved: Dictionary = Game.state.puzzle_progress.get(pz, {})
 	var s: Variant = saved.get("slots")
 	if typeof(s) == TYPE_ARRAY and s.size() == DeduceLogic.SLOTS:
@@ -64,12 +75,14 @@ func _build() -> void:
 	band.anchor_right = 1.0; band.offset_bottom = BAND_H
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(band)
-	var q := UiKit.label(Game.t(str(DeduceLogic.logic(_v).get("question", "pz.pier01.question"))), UiKit.FONT_UI + 2, UiKit.LAMP)
-	q.anchor_right = 1.0; q.offset_left = 260; q.offset_right = -40; q.offset_top = 4; q.offset_bottom = BAND_H
-	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	q.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(q)
+	_q = UiKit.label("", UiKit.FONT_UI + 2, UiKit.LAMP)
+	_q.anchor_right = 1.0; _q.offset_left = 260; _q.offset_right = -40; _q.offset_top = 4; _q.offset_bottom = BAND_H
+	_q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_q)
+	_set_question(question_text(), UiKit.LAMP)
 	var task := UiKit.label(Game.t("pz.pier01.task.shown" if DeduceLogic.claims_shown(_v) else "pz.pier01.task.hidden"), UiKit.FONT_UI - 8, UiKit.IVORY)
 	task.anchor_right = 1.0; task.offset_left = 260; task.offset_right = -40; task.offset_top = BAND_H + 2; task.offset_bottom = BAND_H + 44
 	task.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -92,6 +105,12 @@ func _build() -> void:
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ic.draw.connect(_draw_icon.bind(ic, i))
 		_strip.add_child(ic)
+		var tr := TextureRect.new()          # the detail's thumbnail (v1.4)
+		UiKit.full_rect(tr)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ic.add_child(tr)
 		_icons.append(ic)
 	# the loupe and the observation line
 	_loupe_vp = SubViewport.new()
@@ -127,7 +146,56 @@ func _build() -> void:
 	var done := add_action_button(Game.t("pz.done"), DONE_W)
 	done.pressed.connect(check)
 	_update_done()
+	# first open (easy, normal): Clara's line «Тут всё промокло насквозь. А пальто?» (layouts intro_line_by_level)
+	var intro: Variant = _layout.get("scene", {}).get("intro_line_by_level", {}).get(level())
+	if intro != null and not Game.state.has("intro." + pz) and Game.data.line(str(intro)).size() > 0:
+		Game.state.set_flag("intro." + pz)
+		Game.state.note_line(str(intro))
+		Audio.play_line(str(intro))
+		_intro_label = Game.line(str(intro))
+		_intro_t = 5.0
+		_look_label.text = _intro_label
+		_look_panel.visible = true
+		_place_intro.call_deferred()
 
+
+func _place_intro() -> void:
+	if _intro_t <= 0.0 or look_obj != "":
+		return
+	_look_panel.reset_size()
+	var pw: float = maxf(_look_panel.size.x, 560.0)
+	_look_panel.position = Vector2((_scene.size.x - pw) * 0.5, _scene.size.y - _look_panel.size.y - 16.0)
+
+
+## The question line (or, while solved, the conclusion that built itself).
+func question_text() -> String:
+	return Game.t(str(DeduceLogic.logic(_v).get("question", "pz.pier01.question")))
+
+
+func question_bar_text() -> String:
+	return _q.text
+
+
+func _set_question(text: String, col: Color) -> void:
+	_q.text = text
+	_q.add_theme_color_override("font_color", col)
+	var w := maxf(get_viewport_rect().size.x - 300.0, 400.0)
+	_q.add_theme_font_size_override("font_size", UiKit.fit_font_size(text, w, BAND_H + 40.0, UiKit.FONT_UI + 2, 20))
+
+
+## Result of a check in the question bar (spec 5.2: «Неверно…» — в строке вопроса; the scene stays visible).
+func show_feedback(fb: Dictionary) -> void:
+	var parts: Array = []
+	if str(fb.get("ui", "")) != "":
+		parts.append(Game.t(fb["ui"], fb.get("ui_params", {})))
+	if str(fb.get("line", "")) != "":
+		Game.state.note_line(fb["line"])
+		parts.append(Game.line(fb["line"]))
+		Audio.play_line(fb["line"])
+	if parts.is_empty():
+		return
+	_set_question(" ".join(parts), UiKit.IVORY)
+	_toast_t = TOAST_SECONDS
 
 func _ready() -> void:
 	super._ready()
@@ -155,6 +223,14 @@ func on_back() -> bool:
 
 
 func _process(delta: float) -> void:
+	if _toast_t > 0.0:
+		_toast_t -= delta
+		if _toast_t <= 0.0 and not _done and _anim < 0.0:
+			_set_question(question_text(), UiKit.LAMP)
+	if _intro_t > 0.0:
+		_intro_t -= delta
+		if _intro_t <= 0.0 and look_obj == "":
+			_look_panel.visible = false
 	if _look_time > 0.0:
 		_look_time -= delta
 		if _look_time <= 0.0:
@@ -168,7 +244,7 @@ func _process(delta: float) -> void:
 
 func _update_done() -> void:
 	if _action:
-		_action.disabled = not DeduceLogic.can_submit(slots, conclusion) or _anim >= 0.0
+		_action.disabled = not DeduceLogic.can_submit(slots, conclusion, _v) or _anim >= 0.0
 
 
 # ------------------------------------------------------------ looking
@@ -201,6 +277,7 @@ func open_look(obj_id: String, at: Vector2) -> void:
 	var obj := DeduceLogic.find_object(_layout, level(), obj_id)
 	if obj.is_empty():
 		return
+	_intro_t = 0.0
 	look_obj = obj_id
 	_look_at = at
 	_look_time = LOOK_SECONDS
@@ -271,9 +348,14 @@ func _draw_scene() -> void:
 	_draw_marks()
 
 
+## Seen marks are on (values deduce.seen_marks; without it — difficulty_profile.seen_marks).
+func seen_marks_on() -> bool:
+	return DeduceLogic.seen_marks(_v, bool(Game.data.difficulty_profile(level()).get("seen_marks", false)))
+
+
 func _draw_marks() -> void:
-	# seen: an ink dot by the zone (easy, normal — difficulty_profile.seen_marks)
-	if not bool(Game.data.difficulty_profile(level()).get("seen_marks", false)):
+	# seen: an ink dot by the zone (easy, normal — values seen_marks; hard — none)
+	if not seen_marks_on():
 		return
 	for o in SearchLogic.objects(_layout, level()):
 		if o.get("background", false) or not (str(o["id"]) in seen):
@@ -288,8 +370,12 @@ func _draw_marks() -> void:
 func _claim_rect(i: int) -> Rect2:
 	var right := _strip.size.x - 24.0 - DONE_W - 16.0         # «Done» is bottom right
 	var x0 := 24.0
-	var w := (right - CONCL_W - GAP - x0 - GAP * 2.0) / 3.0
+	var w := (right - _concl_w() - x0 - GAP * 2.0) / 3.0
 	return Rect2(Vector2(x0 + i * (w + GAP), 12), Vector2(w, strip_h() - 24.0))
+
+
+func _concl_w() -> float:
+	return 0.0 if not _auto.is_empty() else CONCL_W + GAP * 2.0
 
 
 func _concl_rect() -> Rect2:
@@ -309,6 +395,17 @@ func _place_icons() -> void:
 		ic.position = r.position
 		ic.size = r.size
 		ic.queue_redraw()
+	_sync_icons()
+
+
+## Thumbnail of the detail in each filled point (cut-out of the render with the detail lit — tools/cu_zones.py).
+func _sync_icons() -> void:
+	for i in _icons.size():
+		var tr: TextureRect = _icons[i].get_child(0)
+		var o := DeduceLogic.find_object(_layout, level(), str(slots[i])) if str(slots[i]) != "" else {}
+		tr.texture = Game.data.texture("cu/thumbs", str(o["thumb"])) if not o.is_empty() and o.get("thumb") else null
+		tr.visible = tr.texture != null
+		_icons[i].queue_redraw()
 
 
 func _strip_input(ev: InputEvent) -> void:
@@ -327,7 +424,7 @@ func _strip_input(ev: InputEvent) -> void:
 				else:
 					tap_claim(i)
 			return
-	if _concl_rect().has_point(ev.position) and ev.pressed:
+	if _auto.is_empty() and _concl_rect().has_point(ev.position) and ev.pressed:
 		accept_event()
 		open_picker()
 
@@ -338,10 +435,14 @@ func tap_claim(i: int) -> void:
 		return
 	hide_card()
 	if look_obj != "":
+		for k in slots.size():               # one thing — one point: a second placement moves it (spec 5.2)
+			if k != i and str(slots[k]) == look_obj:
+				slots[k] = ""
+				_icons[k].queue_redraw()
 		slots[i] = look_obj
 		Audio.play("pen_mark")
 		close_look()
-		_icons[i].queue_redraw()
+		_sync_icons()
 		_update_done()
 	elif str(slots[i]) != "":
 		var o := DeduceLogic.find_object(_layout, level(), str(slots[i]))
@@ -356,7 +457,7 @@ func clear_claim(i: int) -> void:
 		return
 	slots[i] = ""
 	Audio.play("paper")
-	_icons[i].queue_redraw()
+	_sync_icons()
 	_strip.queue_redraw()
 	_update_done()
 
@@ -435,14 +536,18 @@ func details() -> Array:
 
 ## «Done»: the only check. Wrong → reaction by level, nothing is reset; right → ink thread, then the solve card.
 func check() -> Dictionary:
-	if _done or _anim >= 0.0 or not DeduceLogic.can_submit(slots, conclusion):
+	if _done or _anim >= 0.0 or not DeduceLogic.can_submit(slots, conclusion, _v):
 		return {}
 	close_look()
 	var r := DeduceLogic.check(details(), conclusion, _v)
 	if r["ok"]:
 		hide_card()
 		_anim = 0.0
+		_toast_t = 0.0
 		Audio.play("pen_mark")
+		if not _auto.is_empty():
+			# the conclusion builds itself in the question bar and stays there
+			_set_question(Game.t(str(_auto.get("text", ""))), UiKit.LAMP)
 		_update_done()
 		return r
 	wrong(r["rule"], r["n"], r["m"])
@@ -472,27 +577,34 @@ func _draw_strip() -> void:
 		var tx := (_icon_rect(i).end.x + 12.0) if filled else s.position.x + 14.0
 		var tw := s.end.x - tx - 10.0
 		var head := Game.t("pz.pier01.claim." + str(cl[i])) if shown and i < cl.size() else Game.t("pz.pier01.claim.blank", {"n": i + 1})
-		var hint := "" if filled else Game.t("pz.pier01.slot_empty")
+		var hint := ""
+		var hint_col := UiKit.FOG
+		if not filled:
+			hint = Game.t("pz.pier01.slot_empty")
+		else:
+			hint = caption_of(str(slots[i]))
+			hint_col = UiKit.LAMP
 		var both := head + ("\n" + hint if hint != "" else "")
 		var fs := UiKit.fit_font_size(both, tw, s.size.y - 16.0, 28, 16, font)
 		var hh := UiKit.text_height(head, tw, fs, font)
-		var th := hh + (UiKit.text_height(hint, tw, fs - 2, font) if hint != "" else 0.0)
+		var th := hh + (UiKit.text_height(hint, tw, fs, font) if hint != "" else 0.0)
 		var top := s.position.y + maxf(6.0, (s.size.y - th) * 0.5) + font.get_ascent(fs)
 		_strip.draw_multiline_string(font, Vector2(tx, top), head, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, -1, UiKit.IVORY)
 		if hint != "":
-			_strip.draw_multiline_string(font, Vector2(tx, top + hh), hint, HORIZONTAL_ALIGNMENT_LEFT, tw, fs - 2, -1, UiKit.FOG)
-	# «Conclusion»
-	var c := _concl_rect()
-	_strip.draw_rect(c, Color(UiKit.BRASS.darkened(0.55), 0.9))
-	_strip.draw_rect(c, UiKit.BRASS, false, 3.0)
-	var title := Game.t("pz.pier01.conclusion") + " ▾"
-	_strip.draw_string(font, c.position + Vector2(14, 34), title, HORIZONTAL_ALIGNMENT_LEFT, c.size.x - 28, 28, UiKit.LAMP)
-	var chosen := conclusion_label(conclusion) if conclusion != "" else "—"
-	var cfs := UiKit.fit_font_size(chosen, c.size.x - 28, c.size.y - 52, 22, 14, font)
-	_strip.draw_multiline_string(font, c.position + Vector2(14, 48 + font.get_ascent(cfs)), chosen, HORIZONTAL_ALIGNMENT_LEFT, c.size.x - 28, cfs, -1, UiKit.IVORY)
-	# solved: Clara's pen ties the three points to the conclusion
+			_strip.draw_multiline_string(font, Vector2(tx, top + hh), hint, HORIZONTAL_ALIGNMENT_LEFT, tw, fs, -1, hint_col)
+	if _auto.is_empty():
+		# legacy «Conclusion» (values without auto_conclusion)
+		var c := _concl_rect()
+		_strip.draw_rect(c, Color(UiKit.BRASS.darkened(0.55), 0.9))
+		_strip.draw_rect(c, UiKit.BRASS, false, 3.0)
+		var title := Game.t("pz.pier01.conclusion") + " ▾"
+		_strip.draw_string(font, c.position + Vector2(14, 34), title, HORIZONTAL_ALIGNMENT_LEFT, c.size.x - 28, 28, UiKit.LAMP)
+		var chosen := conclusion_label(conclusion) if conclusion != "" else "—"
+		var cfs := UiKit.fit_font_size(chosen, c.size.x - 28, c.size.y - 52, 22, 14, font)
+		_strip.draw_multiline_string(font, c.position + Vector2(14, 48 + font.get_ascent(cfs)), chosen, HORIZONTAL_ALIGNMENT_LEFT, c.size.x - 28, cfs, -1, UiKit.IVORY)
+	# solved: Clara's pen ties the three points together (to the answer in the question bar / the conclusion)
 	if _anim >= 0.0:
-		var end := c.get_center()
+		var end := _concl_rect().get_center() if _auto.is_empty() else Vector2(_strip.size.x * 0.5, -(_strip.get_global_rect().position.y - BAND_H * 0.5))
 		for i in DeduceLogic.SLOTS:
 			var a := _claim_rect(i).get_center() + Vector2(0, -_claim_rect(i).size.y * 0.5 + 4.0)
 			var t := clampf(_anim * 3.0 - i * 0.6, 0.0, 1.0)
@@ -503,6 +615,13 @@ func _draw_strip() -> void:
 				pts.append(p)
 			if pts.size() > 1:
 				_strip.draw_polyline(pts, UiKit.LAMP, 4.0)
+
+
+## Caption of the detail of a thing (layouts caption → ui string; 2–3 words, names what is seen).
+func caption_of(obj_id: String) -> String:
+	var o := DeduceLogic.find_object(_layout, level(), obj_id)
+	var key := str(o.get("caption", ""))
+	return Game.t(key) if key != "" else ""
 
 
 func _dashed_rect(r: Rect2, col: Color, width: float) -> void:
@@ -518,9 +637,11 @@ func _draw_icon(ic: Control, i: int) -> void:
 	var o := DeduceLogic.find_object(_layout, level(), oid)
 	if o.is_empty():
 		return
+	if (ic.get_child(0) as TextureRect).texture != null:
+		return                               # v1.4 thumbnail shown by the TextureRect (_sync_icons)
 	var sz := _scene.size
 	var zr := _px(o, sz)
-	# cut-out of the scene by the thing's zone, fitted into the icon
+	# fallback: cut-out of the scene by the thing's zone, fitted into the icon
 	var k := minf(ic.size.x / maxf(zr.size.x, 1.0), ic.size.y / maxf(zr.size.y, 1.0))
 	k = minf(k, 2.5)
 	var off := ic.size * 0.5 - zr.get_center() * k
@@ -540,6 +661,9 @@ func _px(o: Dictionary, sz: Vector2) -> Rect2:
 ## Draws the pier scene into `ci` in the rectangle `area` (the scene, the loupe and the point icons share it).
 func _paint(ci: CanvasItem, area: Rect2) -> void:
 	var sz := area.size
+	if _art != null:
+		ci.draw_texture_rect(_art, Rect2(Vector2.ZERO, sz), false)
+		return
 	ci.draw_rect(Rect2(Vector2.ZERO, sz), Color("#56676c"))
 	ci.draw_rect(Rect2(Vector2.ZERO, Vector2(sz.x, sz.y * 0.22)), Color("#7d8c8e"))
 	var deck := PackedVector2Array([Vector2(sz.x * 0.10, sz.y * 0.55), Vector2(sz.x, sz.y * 0.52), Vector2(sz.x, sz.y), Vector2(0, sz.y)])

@@ -1,8 +1,9 @@
 class_name DeduceLogic
 extends RefCounted
-## PZ-PIER-01 «доводы из сцены» (screen deduce, spec 5.2 and 13.1). The player looks at things in the scene
-## (a look line, nothing is counted), puts looked-at things into three points (claims) and picks a conclusion;
-## only «Done» checks. Pure logic — covered by tests/test_puzzles.gd.
+## PZ-PIER-01 «доводы из сцены» (screen deduce, spec 5.2 and 13.1; v1.4 — 5.2, 14.4). The player looks at things in
+## the scene (a look line, nothing is counted) and puts looked-at things into three signed points (claims); only
+## «Done» checks. v1.4: no conclusion to pick — with `auto_conclusion` the three right points ARE the answer and the
+## conclusion appears by itself in the question bar. Pure logic — covered by tests/test_puzzles.gd.
 ## Values: values/<profile>.yaml → PZ-PIER-01.<lvl>.deduce (claims_shown, conclusions, keep_right) and
 ## PZ-PIER-01.deduce_logic (claims, answer, roles, wrong_rules, count_parts, conclusion_keys).
 ## Layout: data/puzzles/layouts.yaml → PZ-PIER-01.objects (rect, look, detail) — the same zones as the search screen.
@@ -26,8 +27,20 @@ static func claims_shown(v: Dictionary) -> bool:
 	return bool(level_cfg(v).get("claims_shown", true))
 
 
-## Conclusion ids of the level in display order (letters А, Б, В… follow this order).
+## v1.4: {text, line, anchor} — the conclusion builds itself from three right points ({} — legacy: pick one).
+static func auto_conclusion(v: Dictionary) -> Dictionary:
+	return logic(v).get("auto_conclusion", {})
+
+
+## Ink dot «looked at» on the scene (values deduce.seen_marks; v1.4: easy, normal — yes, hard — no).
+static func seen_marks(v: Dictionary, fallback: bool = false) -> bool:
+	return bool(level_cfg(v).get("seen_marks", fallback))
+
+
+## Conclusion ids of the level in display order (letters А, Б, В… follow this order). Empty with auto_conclusion.
 static func conclusions(v: Dictionary) -> Array:
+	if not auto_conclusion(v).is_empty():
+		return []
 	return Array(level_cfg(v).get("conclusions", []))
 
 
@@ -48,14 +61,16 @@ static func find_object(layout: Dictionary, level: String, id: String) -> Dictio
 	return {}
 
 
-## «Done» is available when all three points are filled and a conclusion is picked.
-static func can_submit(slots: Array, conclusion: String) -> bool:
-	if slots.size() < SLOTS or conclusion == "":
+## «Done» is available when all three points are filled (and, legacy, a conclusion is picked).
+static func can_submit(slots: Array, conclusion: String, v: Dictionary = {}) -> bool:
+	if slots.size() < SLOTS:
 		return false
 	for s in slots:
 		if str(s) == "":
 			return false
-	return true
+	if not v.is_empty() and not auto_conclusion(v).is_empty():
+		return true
+	return conclusion != ""
 
 
 ## Rule name for a wrong detail in point `claim` (wrong_rules: by_detail → by_role[roles[detail]] → other).
@@ -72,8 +87,8 @@ static func wrong_rule(claim: String, detail: String, v: Dictionary) -> String:
 	return str(wr.get("other", "other"))
 
 
-## Check of three details (in point order) and a conclusion:
-##   {ok, rule, n, m, parts: [bool × 3 points + conclusion]}
+## Check of three details (in point order) and a conclusion (ignored with auto_conclusion):
+##   {ok, rule, n, m, parts: [bool × 3 points (+ conclusion, legacy)]}
 ## Points shown (easy, normal): point c is right when its detail ∈ answer[c].
 ## Points hidden (hard): the three details must cover the claims one each (answer lists do not overlap, so
 ##   exactly one detail from each list); parts then say which claims are covered.
@@ -102,10 +117,11 @@ static func check(details: Array, conclusion: String, v: Dictionary) -> Dictiona
 			if not parts[i] and rule == "":
 				# a detail that covers nothing, or a second one of the same claim (spec 5.2: hard → «Неверно»)
 				rule = "hidden_" + str(cl[i])
-	var concl_ok: bool = conclusion == str(ans.get("conclusion", ""))
-	parts.append(concl_ok)
-	if rule == "" and not concl_ok:
-		rule = str(lg.get("wrong_rules", {}).get("conclusion", "wrong_conclusion"))
+	if auto_conclusion(v).is_empty():
+		var concl_ok: bool = conclusion == str(ans.get("conclusion", ""))
+		parts.append(concl_ok)
+		if rule == "" and not concl_ok:
+			rule = str(lg.get("wrong_rules", {}).get("conclusion", "wrong_conclusion"))
 	var n := 0
 	for p in parts:
 		if p:

@@ -164,6 +164,13 @@ static func fill(text: String, params: Dictionary) -> String:
 # ------------------------------------------------------------ assets
 
 ## Real art (res://assets/<kind>/<name>.*) wins over placeholders (res://assets/placeholder/<kind>/<name>.png).
+## v1.4: figure sprites over the panoramas (data/world/people_sprites.yaml, rendered by tools/render_people.sh):
+## [{id, figure, anchor, vp, image, yaw, pitch, width_deg, height_deg}] — image in res://assets/people/.
+func people_sprites(vp_id: String = "") -> Array:
+	var all: Array = raw.get("people_sprites", [])
+	return all if vp_id == "" else all.filter(func(s: Dictionary) -> bool: return s.get("vp") == vp_id)
+
+
 func texture_path(kind: String, asset_name: String) -> String:
 	for ext in ["png", "webp", "jpg"]:
 		var p := "res://assets/%s/%s.%s" % [kind, asset_name, ext]
