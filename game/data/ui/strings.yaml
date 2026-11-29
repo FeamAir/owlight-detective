@@ -139,6 +139,18 @@ strings:
   pz.pier01.concl.B:     { ru: "Пальто выбросило на мостки из озера.", en: "The lake washed the coat up onto the pier." }
   pz.pier01.concl.C:     { ru: "Пальто принесли, пока шёл дождь.", en: "The coat was brought while the rain was falling." }
   pz.pier01.concl.D:     { ru: "Пальто положили на мокрые доски, когда дождь уже прошёл.", en: "The coat was laid on the wet boards after the rain had passed." }
+  # PIER-01 v1.4 — подписи миниатюр доводов (layouts caption), утв. сценаристом 29.11 (spec 4.6, 14.11)
+  pz.pier01.cap.coat_top:   { ru: "сухой верх пальто", en: "dry top of the coat" }
+  pz.pier01.cap.coat_under: { ru: "сырая изнанка пальто", en: "damp underside of the coat" }
+  pz.pier01.cap.hat:        { ru: "сухая шляпа", en: "dry hat" }
+  pz.pier01.cap.puddle:     { ru: "лужица на доске", en: "puddle on the boards" }
+  pz.pier01.cap.leaves:     { ru: "мокрые листья", en: "wet leaves" }
+  pz.pier01.cap.bucket:     { ru: "полное ведро", en: "full bucket" }
+  pz.pier01.cap.oilskin:    { ru: "мокрый плащ", en: "wet oilskin" }
+  pz.pier01.cap.lamp:       { ru: "запотевший фонарь", en: "misted lamp" }
+  pz.pier01.cap.souwester:  { ru: "мокрая зюйдвестка", en: "wet sou'wester" }
+  pz.pier01.cap.eave:       { ru: "сухо под навесом", en: "dry under the eaves" }
+  pz.pier01.cap.boards:     { ru: "мокрые доски", en: "wet boards" }
   UI-TUT-10:             { ru: "Коснитесь вещи, чтобы рассмотреть. Если она что-то доказывает, коснитесь нужного довода внизу", en: "Tap a thing to look closer. If it proves a point, tap that point below" }
   # --- после решения (v1.3, решение №20; spec 5.7, 13.2) — утв. сценаристом 28.11 (spec 4.6) ---
   pz.card.why:           { ru: "Почему", en: "Why" }
@@ -174,12 +186,16 @@ strings:
   pz.gate02.concl.v14.B_hard: { ru: "Пальто принесли около {gate_night}, когда открывали ворота.", en: "The coat was brought at around {gate_night}, when the gate was opened." }
   pz.gate02.concl.v14.C: { ru: "Пальто принесли ночью, под дождём, между {rain_start} и {rain_end}.", en: "The coat was brought in the night, in the rain, between {rain_start} and {rain_end}." }
   pz.gate02.concl.v14.D: { ru: "Пальто принесли не раньше {rain_end} — когда дождь кончился.", en: "The coat was brought no earlier than {rain_end}, once the rain had stopped." }
+  # v1.4 — бланк ленты и образец (spec 4.6, 14.11), утв. сценаристом 29.11
+  pz.gate02.sheet.title: { ru: "МЕТЕОГРАФ · ЛЕНТА НЕДЕЛЬНАЯ", en: "METEOGRAPH · WEEKLY CHART" }
+  pz.gate02.sheet.station: { ru: "Станция: {station}", en: "Station: {station}" }
+  pz.gate02.sample:      { ru: "образец", en: "sample" }
   pz.gate02.month:       { ru: "{d} окт.", en: "{d} Oct" }
   pz.gate02.gate_mark:   { ru: "{d} окт., {t}", en: "{d} Oct, {t}" }
   frag.coat_folded:      { ru: "1. Пальто сложено у последней сваи.", en: "1. Coat folded by the last post." }
   frag.hat_dry:          { ru: "2. Шляпа лежит на пальто — сухая целиком.", en: "2. Hat on the coat — completely dry." }
   frag.top_dry:          { ru: "3. Верх пальто сухой, ворс торчит.", en: "3. Top of the coat dry, nap standing up." }
-  frag.hem_damp:         { ru: "4. По нижнему краю пальто — подмокшая полоса.", en: "4. A damp band along the bottom edge." }
+  frag.hem_damp:         { ru: "4. Пола отвёрнута — изнанка сырая.", en: "4. Hem turned back — the underside is damp." }   # v1.4 (spec 5.4, 4.6): = строка 4 doc.pier_notes.*
   frag.puddle:           { ru: "5. В выемке доски — лужица.", en: "5. A puddle in a dip in the boards." }
   frag.leaves_wet:       { ru: "6. Листья по всему настилу мокрые.", en: "6. Wet leaves all over the decking." }
   frag.bucket_full:      { ru: "7. Ведро под жёлобом сарая — полное до края.", en: "7. Bucket under the boathouse gutter — full to the brim." }
@@ -285,9 +301,9 @@ strings:
   doc.weather_log.easy:  { ru: "Метеожурнал. Переписано с ленты.\n12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.\n13 окт.  Сухо. Ветер с дороги. Туман до полудня.\n14 окт.  Сухо. Ветер с озера, к вечеру крепче.", en: "Weather log. Copied from the tape.\n12 Oct.  Rain 14:00 to 16:30, light. Wind off the lake.\n13 Oct.  Dry. Wind from the road. Fog till noon.\n14 Oct.  Dry. Wind off the lake, stronger by evening." }
   doc.weather_log.normal: { ru: "Метеожурнал. Переписано с ленты.\n12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.\n13 окт.  Сухо. Ветер с дороги. Туман до полудня.\n14 окт.  Сухо. Ветер с озера, к вечеру крепче.", en: "Weather log. Copied from the tape.\n12 Oct.  Rain 14:00 to 16:30, light. Wind off the lake.\n13 Oct.  Dry. Wind from the road. Fog till noon.\n14 Oct.  Dry. Wind off the lake, stronger by evening." }
   doc.weather_log.hard:  { ru: "Метеожурнал. Переписано с ленты.\n10 окт.  Дождь с 06:00 до 09:00. Ветер с дороги.\n11 окт.  Сухо. Ветер с озера.\n12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.\n13 окт.  Сухо. Ветер с дороги. Туман до полудня.\n14 окт.  Сухо. Ветер с озера, к вечеру крепче. К ночи, похоже, польёт.", en: "Weather log. Copied from the tape.\n10 Oct.  Rain 06:00 to 09:00. Wind from the road.\n11 Oct.  Dry. Wind off the lake.\n12 Oct.  Rain 14:00 to 16:30, light. Wind off the lake.\n13 Oct.  Dry. Wind from the road. Fog till noon.\n14 Oct.  Dry. Wind off the lake, stronger by evening. Looks like rain by night." }
-  doc.pier_notes.easy:   { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. По нижнему краю пальто — подмокшая полоса.\n5. В выемке доски — лужица.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. A damp band along the bottom edge.\n5. A puddle in a dip in the boards." }
-  doc.pier_notes.normal: { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. По нижнему краю пальто — подмокшая полоса.\n5. В выемке доски — лужица.\n6. Листья по всему настилу мокрые.\n7. Ведро под жёлобом сарая — полное до края.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. A damp band along the bottom edge.\n5. A puddle in a dip in the boards.\n6. Wet leaves all over the decking.\n7. Bucket under the boathouse gutter — full to the brim." }
-  doc.pier_notes.hard:   { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. По нижнему краю пальто — подмокшая полоса.\n5. В выемке доски — лужица.\n6. Листья по всему настилу мокрые.\n7. Ведро под жёлобом сарая — полное до края.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. A damp band along the bottom edge.\n5. A puddle in a dip in the boards.\n6. Wet leaves all over the decking.\n7. Bucket under the boathouse gutter — full to the brim." }
+  doc.pier_notes.easy:   { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. Пола отвёрнута — изнанка сырая.\n5. В выемке доски — лужица.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. Hem turned back — the underside is damp.\n5. A puddle in a dip in the boards." }
+  doc.pier_notes.normal: { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. Пола отвёрнута — изнанка сырая.\n5. В выемке доски — лужица.\n6. Листья по всему настилу мокрые.\n7. Ведро под жёлобом сарая — полное до края.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. Hem turned back — the underside is damp.\n5. A puddle in a dip in the boards.\n6. Wet leaves all over the decking.\n7. Bucket under the boathouse gutter — full to the brim." }
+  doc.pier_notes.hard:   { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. Пола отвёрнута — изнанка сырая.\n5. В выемке доски — лужица.\n6. Листья по всему настилу мокрые.\n7. Ведро под жёлобом сарая — полное до края.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. Hem turned back — the underside is damp.\n5. A puddle in a dip in the boards.\n6. Wet leaves all over the decking.\n7. Bucket under the boathouse gutter — full to the brim." }
   # --- снимки и коды ---
   snap.owl_base:         { ru: "Донце совы", en: "Base of the owl" }
   snap.gate_tape:        { ru: "Лента самописца ворот: 14 окт. — 17:30, 23:10; 15 окт. — 08:55", en: "Gate recorder tape: 14 Oct — 17:30, 23:10; 15 Oct — 08:55" }
@@ -299,6 +315,31 @@ strings:
   code.fountain:         { ru: "Вода в чашах", en: "Water in the bowls" }
   code.ticket:           { ru: "Билет", en: "Ticket" }
   code.ticket.fmt:       { ru: "отправление {departure}, в пути {duration}", en: "departure {departure}, journey {duration}" }
+  # --- v1.4: билет рисует код (ticket_view.gd; values PZ-GATE-03.ticket; spec 5.5 п. 8, 4.6), утв. сценаристом 29.11 ---
+  ticket.railway:        { ru: "Приозёрная железная дорога", en: "Lakeshore Railway" }
+  ticket.header:         { ru: "Билет пассажирский", en: "Passenger ticket" }
+  ticket.lbl.date:       { ru: "Дата", en: "Date" }
+  ticket.lbl.train:      { ru: "Поезд", en: "Train" }
+  ticket.lbl.departure:  { ru: "Отправление", en: "Departure" }
+  ticket.lbl.duration:   { ru: "В пути", en: "Journey" }
+  ticket.lbl.legs:       { ru: "Участок / в пути", en: "Stage / time" }
+  ticket.lbl.train_no:   { ru: "Поезд №", en: "Train No." }
+  ticket.lbl.carriage:   { ru: "Вагон", en: "Carriage" }
+  ticket.lbl.seat:       { ru: "Место", en: "Seat" }
+  ticket.lbl.ticket_no:  { ru: "Билет №", en: "Ticket No." }
+  ticket.lbl.price:      { ru: "Цена", en: "Fare" }
+  ticket.val.route_direct:   { ru: "Город — Совиный Холм", en: "City — Owl Hill" }
+  ticket.val.route_junction: { ru: "Город — Узловая — Совиный Холм", en: "City — Junction — Owl Hill" }
+  ticket.val.date:       { ru: "15 октября", en: "15 October" }
+  ticket.val.morning:    { ru: "утренний", en: "morning" }
+  ticket.val.class2:     { ru: "II кл.", en: "2nd cl." }
+  ticket.leg.city_junction:    { ru: "Город — Узловая", en: "City — Junction" }
+  ticket.leg.stop_junction:    { ru: "Стоянка на Узловой", en: "Stop at Junction" }
+  ticket.leg.junction_owlhill: { ru: "Узловая — Совиный Холм", en: "Junction — Owl Hill" }
+  ticket.fmt.duration:   { ru: "{h} ч {m} мин", en: "{h} h {m} min" }
+  # engine: v1.4 — при m = 0 (Л: 120 мин) и при h = 0 (С: стоянка 6 мин) — форматы ниже, иначе «2 ч 0 мин», «0 ч 6 мин»
+  ticket.fmt.duration_h: { ru: "{h} ч", en: "{h} h" }
+  ticket.fmt.duration_m: { ru: "{m} мин", en: "{m} min" }
   # --- предметы ---
   item.owl:              { ru: "Заводная сова", en: "Clockwork owl" }
   item.owl.desc:         { ru: "Сова с ярмарки. На донце — четыре знака.", en: "The owl from the fair. Four signs on its base." }
@@ -327,6 +368,7 @@ strings:
   vp.VP-ALLEY-1:         { ru: "Фонтан", en: "Fountain" }
   vp.VP-PIER-1:          { ru: "Мостки", en: "Pier" }
   vp.VP-PATH-1:          { ru: "Тропа к озеру", en: "Path to the lake" }
+  vp.VP-ALLEY-2:         { ru: "Развилка", en: "The fork" }   # v1.4 (spec 14.9 п. 2, 4.6)
   # подписи меток переходов («куда»)
   exit.alley:            { ru: "Аллея", en: "Drive" }
   exit.gatehouse:        { ru: "Сторожка", en: "Gatehouse" }
@@ -336,6 +378,7 @@ strings:
   exit.pier:             { ru: "Мостки", en: "Pier" }
   exit.to_fountain:      { ru: "К фонтану", en: "To the fountain" }
   exit.up_path:          { ru: "Наверх, к фонтану", en: "Up to the fountain" }
+  exit.to_fork:          { ru: "К развилке", en: "To the fork" }   # v1.4: с тропы — к VP-ALLEY-2 (spec 14.9 п. 2, 4.6)
   # карта зоны
   hud.map:               { ru: "Карта", en: "Map" }
   nb.tab.map:            { ru: "Карта", en: "Map" }
@@ -344,6 +387,10 @@ strings:
   map.you_are_here:      { ru: "Вы здесь", en: "You are here" }
   map.hint:              { ru: "Карта — чтобы не заблудиться: где вы, куда смотрите и где уже были. Ходите по меткам на месте.", en: "The map helps you find your way: where you are, where you look and where you have been. Walk by the marks on the spot." }
   map.not_visited:       { ru: "Ещё не были", en: "Not visited yet" }
+  # v1.4 — маршрут на карте (spec 14.7, 4.6), утв. сценаристом 29.11; {place} — подписи переходов через map.route.sep
+  map.route.title:       { ru: "Как дойти: {place}", en: "How to get there: {place}" }
+  map.route.sep:         { ru: " → ", en: " → " }
+  map.route.close:       { ru: "Закрыть маршрут", en: "Close route" }
   speaker.CLARA:         { ru: "Клара", en: "Clara" }
   speaker.CLARA.thought: { ru: "Клара (мысли)", en: "Clara (thinking)" }
   speaker.MARTHA:        { ru: "Марта", en: "Martha" }

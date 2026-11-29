@@ -1133,8 +1133,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "По низу, где пальто касается досок, — тёмная сырая полоса. Выше её нет."
-    text_en: "Along the bottom, where the coat touches the boards, a dark damp band. It goes no higher."
+    text_ru: "Угол полы отвёрнут. Изнанка тёмная, сырая — там, где лежала на досках. Выше сухо."
+    text_en: "A corner of the hem is turned back. The underside is dark and damp, where it lay on the boards. Above that, it's dry."
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-012
@@ -1982,3 +1982,31 @@ lines:
     text_en: "The gate and the lake first. Order is half the method."
     audio_ru: null
     audio_en: null
+  # --- v1.4, тексты из spec 14.11 (утв. сценаристом 29.11; канон — spec 4.3, 4.4). DLG-PIER-011 переписана выше ---
+  - line_id: DLG-PIER-030
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Под навесом сарая доски светлые, сухие. Сюда не капало."
+    text_en: "Under the boathouse eaves, the boards are pale and dry. Nothing dripped in here."
+    audio_ru: null
+    audio_en: null
+    note: layouts PZ-PIER-01 eave_dry (только С) — обманка для довода 2
+  - line_id: DLG-PIER-031
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Тут всё промокло насквозь. А пальто?"
+    text_en: "Everything here is soaked through. And the coat?"
+    audio_ru: null
+    audio_en: null
+    note: layouts PZ-PIER-01 scene.intro_line_by_level — первое открытие сцены, Л и Н
+  - line_id: FB-PIER01-E16
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Сухо — так ведь под крышей. А пальто лежит под открытым небом."
+    text_en: "Dry, yes — but that's under a roof. The coat is lying out in the open."
+    audio_ru: null
+    audio_en: null
+    note: progression PZ-PIER-01 feedback_rules not_coat (довод 2 ← сухие доски под навесом)

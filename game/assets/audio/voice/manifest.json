@@ -1180,16 +1180,16 @@
    "bytes": 36581
   },
   "en/DLG-PIER-011": {
-   "hash": "c97aa5e95d9e2000",
+   "hash": "bb213a561e81c211",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Along the bottom, where the coat touches the boards, a dark damp band. It goes no higher.",
-   "dur": 5.88,
-   "bytes": 30516
+   "text": "A corner of the hem is turned back. The underside is dark and damp, where it lay on the boards. Above that, it's dry.",
+   "dur": 7.26,
+   "bytes": 37007
   },
   "en/DLG-PIER-012": {
    "hash": "98d49be0ad74583f",
@@ -1382,6 +1382,30 @@
    "text": "The last post. Beyond it, only water.",
    "dur": 2.9,
    "bytes": 15929
+  },
+  "en/DLG-PIER-030": {
+   "hash": "e4bbe03c3f534695",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Under the boathouse eaves, the boards are pale and dry. Nothing dripped in here.",
+   "dur": 5.06,
+   "bytes": 25858
+  },
+  "en/DLG-PIER-031": {
+   "hash": "f5ea2880bcd5a11d",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Everything here is soaked through. And the coat?",
+   "dur": 3.1,
+   "bytes": 16828
   },
   "en/DLG-PORCH-001": {
    "hash": "b4c0ea3c5cda132a",
@@ -1826,6 +1850,18 @@
    "text": "The points are right. They add up to something else.",
    "dur": 3.14,
    "bytes": 17447
+  },
+  "en/FB-PIER01-E16": {
+   "hash": "692d44659036e240",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Dry, yes — but that's under a roof. The coat is lying out in the open.",
+   "dur": 4.65,
+   "bytes": 24339
   },
   "en/FB-PIER01-E2": {
    "hash": "df7bba428b2c38d1",
@@ -3796,16 +3832,16 @@
    "bytes": 32546
   },
   "ru/DLG-PIER-011": {
-   "hash": "c1114d3a5b5b20ab",
+   "hash": "1ba8490622113e28",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "По низу, где пальто касается досок, — тёмная сырая полоса. Выше её нет.",
-   "dur": 5.3,
-   "bytes": 28690
+   "text": "Угол полы отвёрнут. Изнанка тёмная, сырая — там, где лежала на досках. Выше сухо.",
+   "dur": 6.38,
+   "bytes": 33428
   },
   "ru/DLG-PIER-012": {
    "hash": "19ef65dfa31cb2ff",
@@ -3998,6 +4034,30 @@
    "text": "Последняя свая. Дальше — только вода.",
    "dur": 2.94,
    "bytes": 16839
+  },
+  "ru/DLG-PIER-030": {
+   "hash": "92ddb7599787c448",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Под навесом сарая доски светлые, сухие. Сюда не капало.",
+   "dur": 4.49,
+   "bytes": 24562
+  },
+  "ru/DLG-PIER-031": {
+   "hash": "3cbe9ce43f3319ef",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Тут всё промокло насквозь. А пальто?",
+   "dur": 2.84,
+   "bytes": 16566
   },
   "ru/DLG-PORCH-001": {
    "hash": "e770e023cdc00d0c",
@@ -4442,6 +4502,18 @@
    "text": "Доводы верные. А вывод из них другой.",
    "dur": 2.66,
    "bytes": 15142
+  },
+  "ru/FB-PIER01-E16": {
+   "hash": "16fcba122575fa65",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Сухо — так ведь под крышей. А пальто лежит под открытым небом.",
+   "dur": 4.4,
+   "bytes": 24618
   },
   "ru/FB-PIER01-E2": {
    "hash": "4bb0fb41e2c9977b",
