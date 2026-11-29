@@ -298,16 +298,21 @@ PZ-LIV-02:
   #   по часовой; s3_photo — где пальцы на снимке; s3_target — что нажать на дне, как его видит Клара).
   #   Дно Н/Л: 2 ряда × 3 (t_left…b_right); снимок С стоит «стоймя»: 3 ряда × 2 (r1c1…r3c2).
   #   v1.0 зоны 2: код С изменён (был 2431 — «Ключ, Луна», как начало донца совы IT-OWL; решение директора 4).
+  #   v1.0.1 (spec 5.4): Н — стрелки ← → ↑ ↓, код 1423 (был 1243 = обход против часовой от левой стенки);
+  #     С — большой палец r2c1 → нижняя средняя (было r3c1 → нижняя правая: пара «нижняя правая + верхняя левая»
+  #     симметрична относительно центра и читалась одинаково при повороте снимка в любую сторону).
+  #   Правило: стрелки Н/С содержат переход к противоположной стенке (код не равен никакому обходу по кругу, с любой
+  #     стенки и в любую сторону); пара розеток Н/С не переходит в себя при повороте на 180° и при отражениях.
   easy:   { s1_dots: { front: 3, right: 1, left: 2 }, s2_signs: { front: gear, right: moon, left: owl },
             s2_arrows: [left, right, front], code: "143",
             s3_rotation: 0, s3_photo: { thumb: b_right }, s3_target: [b_right], decoy_photo: false }
   normal: { s1_dots: { front: 3, right: 1, back: 4, left: 2 }, s2_signs: { front: gear, right: moon, back: key, left: owl },
-            s2_arrows: [left, back, right, front], code: "1243",
+            s2_arrows: [left, right, back, front], code: "1423",
             s3_rotation: 180, s3_photo: { thumb: b_mid, index: t_left }, s3_target: [t_mid, b_right], decoy_photo: false }
   hard:   { s1_dots: { front: 3, right: 5, back: 1, left: 4, lid: 2 },
             s2_signs: { front: gear, left: key, back: owl, right: moon, lid: key },
             s2_arrows: [front, back, right, left], code: "3142",
-            s3_rotation: 90, s3_photo: { thumb: r3c1, index: r1c2 }, s3_target: [b_right, t_left], decoy_photo: true }
+            s3_rotation: 90, s3_photo: { thumb: r2c1, index: r1c2 }, s3_target: [b_mid, t_left], decoy_photo: true }
   all: { stamp: { edge: left, near_row: top }, photo_tray: [SNAP-LIV-BOXPHOTO], signs_tray: CL-SIGNS-1,
          # параметр LOGIC-LIV-02-S1 «От одной точки к {max_dots}…» = число панелей уровня (дательный падеж RU)
          max_dots_words: { easy: { ru: "трём", en: "three" }, normal: { ru: "четырём", en: "four" },

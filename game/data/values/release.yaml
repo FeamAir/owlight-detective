@@ -234,12 +234,14 @@ PZ-KIT-02:   # подобрать окончательно позже. Н: 8+6+1
     claims: [line, explain, till]
     answer: { line: [post_letter_mark], explain: [post_318], till: [purse] }
     count_parts: 3
-PZ-LIV-02:   # подобрать окончательно позже. Л 142, Н 3241, С 3214 — не «43…» (донце release: moon, gear)
+PZ-LIV-02:   # подобрать окончательно позже. Л 142, Н 2134, С 3214 — не «43…» (донце release: moon, gear)
+  # v1.0.1 (spec 5.4): Н — стрелки [left, right, back, front], код 2134 (был 3241 = обход по часовой от задней стенки).
+  #   Стрелки Н/С содержат переход к противоположной стенке — код не равен никакому обходу по кругу.
   easy:   { s1_dots: { front: 2, right: 3, left: 1 }, s2_signs: { front: moon, right: owl, left: key },
             s2_arrows: [right, front, left], code: "142",
             s3_rotation: 0, s3_photo: { thumb: b_left }, s3_target: [b_left], decoy_photo: false }
   normal: { s1_dots: { front: 2, right: 4, back: 1, left: 3 }, s2_signs: { front: moon, right: owl, back: gear, left: key },
-            s2_arrows: [back, left, front, right], code: "3241",
+            s2_arrows: [left, right, back, front], code: "2134",
             s3_rotation: 180, s3_photo: { thumb: t_mid, index: b_right }, s3_target: [b_mid, t_left], decoy_photo: false }
   hard:   { s1_dots: { front: 4, right: 2, back: 5, left: 1, lid: 3 },
             s2_signs: { front: owl, left: moon, back: key, right: gear, lid: owl },
