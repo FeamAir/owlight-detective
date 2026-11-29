@@ -231,8 +231,9 @@ PZ-KIT-02:   # подобрать окончательно позже. Н: 8+6+1
     envelope: 60                     # ≠ ни одной цене и сбору
     post_318: { kind: insured_letter, declared: 60, fee: 2, addressee: poste_restante }
     note_rows: [["14 Oct", "20:00", barrel], ["14 Oct", "21:00", meter]]
-    explanations: [A_marta_took, B_slip_of_pen, C_envelope]
-    answer: { row: post_letter_mark, proof: post_318, explanation: C_envelope }
+    claims: [line, explain, till]
+    answer: { line: [post_letter_mark], explain: [post_318], till: [purse] }
+    count_parts: 3
 PZ-LIV-02:   # подобрать окончательно позже. Л 142, Н 3241, С 3214 — не «43…» (донце release: moon, gear)
   easy:   { s1_dots: { front: 2, right: 3, left: 1 }, s2_signs: { front: moon, right: owl, left: key },
             s2_arrows: [right, front, left], code: "142",
@@ -246,7 +247,9 @@ PZ-LIV-02:   # подобрать окончательно позже. Л 142, �
             s3_rotation: 270, s3_photo: { thumb: r2c2, index: r1c1 }, s3_target: [b_mid, t_right], decoy_photo: true }
             # 270 по часовой = 90 против: ряды снимка r1 (TR, BR), r2 (TM, BM), r3 (TL, BL); при ошибочном повороте
             #   по часовой те же точки дают t_mid + b_left — другой ответ
-  all: { stamp: { edge: left, near_row: top }, photo_tray: [SNAP-LIV-BOXPHOTO], signs_tray: CL-SIGNS-1 }
+  all: { stamp: { edge: left, near_row: top }, photo_tray: [SNAP-LIV-BOXPHOTO], signs_tray: CL-SIGNS-1,
+         max_dots_words: { easy: { ru: "трём", en: "three" }, normal: { ru: "четырём", en: "four" },
+                           hard: { ru: "пяти", en: "five" } } }
 PZ-DIN-01:   # подобрать окончательно позже: узоры чашек — арт (те же), кольца повёрнуты, цель другая
   easy:
     rings: { outer:  [wheat, ivy, plain, vine, wave, oak_leaves, dots, rhombs],

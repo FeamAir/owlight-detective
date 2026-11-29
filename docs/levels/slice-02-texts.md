@@ -130,6 +130,7 @@
 | DLG-KIT-106 | чайник | «Хозяйский чайник со вчерашнего вечера. На дне тёмный осадок. Пахнет горько.» | "The master's teapot, left from last night. Dark sediment at the bottom. It smells bitter." | ветка Ф-I-1; тема `MARTHA.teapot` |
 | DLG-KIT-107 | полка специй | «Полка специй. Одна баночка пустая и чистая.» | "A spice shelf. One jar is empty and clean." | баночка — единственная пустая прозрачная |
 | DLG-KIT-108 | взять баночку | «Пустая баночка из-под специй. Возьму.» | "An empty spice jar. I'll take it." | |
+| DLG-KIT-109 | С: баночка с остатками перца (взять для пробы) | «С перцем? Проба испортится — нужна чистая.» | "With pepper in it? That would spoil the sample — I need a clean one." | только С; отказ мира, не ошибка (директор) |
 | DLG-KIT-110 | страница книги прочитана, кадка уже осмотрена (→ `CL-BARREL`) | «"Кадку у фонтана вылила" — в восемь вечера. А утром она была полна через край.» | "'Emptied the barrel by the fountain' — at eight in the evening. And by morning it was brimming over." | связь двух источников; порядок 1 |
 | DLG-ALLEY-003B | VP-ALLEY-1, кадка, страница книги уже есть (→ `CL-BARREL`) | «Марта вылила её в восемь вечера. А теперь — через край.» | "Martha emptied it at eight last night. And now it's overflowing." | порядок 2; заменяет `ALLEY-003` |
 

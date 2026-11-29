@@ -6,10 +6,20 @@ extends SceneTree
 ## Output: <out>/<VP>_<face>.png, <out>/map.png, <out>/bake.json. The cube → equirect conversion and the
 ## YAML update are done by tools/pano_bake.py (called by tools/render_panos.sh).
 ##
+## Zone 2 (house interior, art_src/house_blockout.tscn): --scene=res://art_src/house_blockout.tscn. A scene with the root
+## meta interior_lighting keeps its own ambient/fog; a viewpoint's meta `rooms` shows only those Room_* nodes of
+## Geometry (and their lights), `exposure` sets the tone mapping; nodes with meta show_for / hide_for (viewpoint
+## lists) are toggled per viewpoint. --ao also writes a linear depth cube (<VP>_<face>_depth.png, 16 bit in R/G,
+## faces widened by AO_MARGIN for the neighbours) — tools/pano_bake.py computes the ambient occlusion from it
+## (the Compatibility renderer has no SSAO). The root meta floorplan goes into bake.json (floor map, pano_bake.py).
+##
 ## Run (needs a GPU context: xvfb + Mesa is enough):
-##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_panos.gd -- --out=/abs/dir [--face=2048] [--only=VP-GATE-1] [--no-render]
+##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_panos.gd -- --out=/abs/dir [--face=2048] [--only=VP-GATE-1] [--no-render] [--scene=res://…] [--ao]
 
-const SCENE := "res://art_src/slice01_blockout.tscn"
+const DEFAULT_SCENE := "res://art_src/slice01_blockout.tscn"
+const AO_FACE := 512              # depth faces: central 512 px = the 90° face, + margin on every side
+const AO_MARGIN := 40
+const DEPTH_FAR := 40.0           # metres mapped to the 16-bit depth range
 # face name → [forward, up] in the viewpoint's local frame (forward -Z = yaw 0, right +X, up +Y)
 const FACES := {
 	"front": [Vector3(0, 0, -1), Vector3(0, 1, 0)],
@@ -28,6 +38,8 @@ var out_dir := ""
 var face_px := 2048
 var only := ""
 var no_render := false
+var scene_path := DEFAULT_SCENE
+var ao := false
 
 
 func _initialize() -> void:
@@ -40,6 +52,10 @@ func _initialize() -> void:
 			only = a.substr(7)
 		elif a == "--no-render":
 			no_render = true
+		elif a.begins_with("--scene="):
+			scene_path = a.substr(8)
+		elif a == "--ao":
+			ao = true
 	if out_dir == "":
 		printerr("render_panos: --out=/abs/dir is required")
 		quit(2)
@@ -63,7 +79,7 @@ func _run() -> void:
 	sv.msaa_3d = Viewport.MSAA_4X
 	sv.positional_shadow_atlas_size = 2048
 	root.add_child(sv)
-	var scene: Node3D = load(SCENE).instantiate()
+	var scene: Node3D = load(scene_path).instantiate()
 	sv.add_child(scene)
 	var cam := Camera3D.new()
 	cam.fov = 90.0
@@ -77,8 +93,13 @@ func _run() -> void:
 
 	var env: Environment = scene.get_node("WorldEnvironment").environment
 	var base_ambient := env.ambient_light_energy
+	var base_exposure := env.tonemap_exposure
+	var own_light := bool(scene.get_meta("interior_lighting", false))
 	var space := scene.get_world_3d().direct_space_state
-	var bake := {"face_px": face_px, "viewpoints": {}, "anchors": {}}
+	var bake := {"face_px": face_px, "viewpoints": {}, "anchors": {}, "scene": scene_path}
+	if scene.has_meta("floorplan"):
+		bake["floorplan"] = scene.get_meta("floorplan")
+	var depth_mat := _depth_material()
 	var anchors: Array = scene.get_node("Anchors").get_children()
 	for a in anchors:
 		bake["anchors"][a.get_meta("id")] = [a.global_position.x, a.global_position.y, a.global_position.z]
@@ -88,6 +109,8 @@ func _run() -> void:
 		var heading := float(m.get_meta("heading"))
 		var eye: Vector3 = m.global_position
 		var entry := {"heading": heading, "eye": [eye.x, eye.y, eye.z], "interior": bool(m.get_meta("interior")), "anchors": {}}
+		if m.has_meta("rooms"):
+			entry["rooms"] = m.get_meta("rooms")
 		for a in anchors:
 			if not (vp_id in a.get_meta("vps")):
 				continue
@@ -108,8 +131,12 @@ func _run() -> void:
 		bake["viewpoints"][vp_id] = entry
 		if no_render or (only != "" and vp_id != only):
 			continue
-		env.ambient_light_energy = base_ambient * (0.42 if entry["interior"] else 1.0)
-		env.fog_enabled = not entry["interior"]
+		if own_light:
+			env.tonemap_exposure = base_exposure * float(m.get_meta("exposure", 1.0))
+		else:
+			env.ambient_light_energy = base_ambient * (0.42 if entry["interior"] else 1.0)
+			env.fog_enabled = not entry["interior"]
+		show_for_view(scene, vp_id, m.get_meta("rooms", []))
 		var rig := Basis(Vector3.UP, deg_to_rad(-heading))
 		for face in FACES:
 			var f: Vector3 = FACES[face][0]
@@ -120,8 +147,12 @@ func _run() -> void:
 			await RenderingServer.frame_post_draw
 			var img := sv.get_texture().get_image()
 			img.save_png("%s/%s_%s.png" % [out_dir, vp_id, face])
+		if ao:
+			await _depth_faces(sv, scene, cam, env, depth_mat, vp_id, rig, eye)
 		print("rendered ", vp_id)
 	env.ambient_light_energy = base_ambient
+	env.tonemap_exposure = base_exposure
+	show_for_view(scene, "", [])
 
 	# zone map: orthographic, north up
 	var map_px := Vector2i(int(MAP_SIZE_M.x * MAP_PX_PER_M), int(MAP_SIZE_M.y * MAP_PX_PER_M))
@@ -138,7 +169,7 @@ func _run() -> void:
 			"v": snappedf((g.z - MAP_CENTER.y) / MAP_SIZE_M.y + 0.5, 0.0001),
 			"heading": float(m.get_meta("heading"))}
 	bake["map"] = map
-	if not no_render and only == "":
+	if not no_render and only == "" and scene_path == DEFAULT_SCENE:
 		env.fog_enabled = false
 		var sun: DirectionalLight3D = scene.get_node("Sun")
 		sun.directional_shadow_max_distance = 200.0
@@ -153,3 +184,95 @@ func _run() -> void:
 	fa.close()
 	print("bake.json written; occlusion problems: ", problems)
 	quit(0)
+
+
+## Per-viewpoint visibility: Geometry/Room_<id> nodes listed in `rooms` (all when the list is empty), nodes with
+## meta show_for / hide_for (viewpoint ids). vp_id "" = everything back to the defaults.
+static func show_for_view(scene: Node, vp_id: String, rooms: Array) -> void:
+	var geo := scene.get_node_or_null("Geometry")
+	if geo:
+		for c in geo.get_children():
+			if str(c.name).begins_with("Room_"):
+				c.visible = rooms.is_empty() or str(c.name).substr(5) in rooms
+	_toggle(scene, vp_id)
+
+
+static func _toggle(n: Node, vp_id: String) -> void:
+	if n is Node3D:
+		if n.has_meta("show_for"):
+			(n as Node3D).visible = vp_id != "" and vp_id in n.get_meta("show_for")
+		elif n.has_meta("hide_for"):
+			(n as Node3D).visible = vp_id == "" or not (vp_id in n.get_meta("hide_for"))
+	for c in n.get_children():
+		_toggle(c, vp_id)
+
+
+## Linear view depth into R (high byte) and G (low byte), 0…DEPTH_FAR metres. The value is pre-mapped through the
+## inverse sRGB curve so that the linear → sRGB conversion of the output gives the bytes back.
+static func _depth_material() -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode unshaded, fog_disabled, cull_disabled, depth_draw_always;
+uniform float far_m = 40.0;
+float to_lin(float c) { return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
+void fragment() {
+	float v = clamp(-VERTEX.z / far_m, 0.0, 1.0) * 255.0;
+	float hi = floor(v) / 255.0;
+	float lo = fract(v);
+	ALBEDO = vec3(to_lin(hi), to_lin(lo), 0.0);
+}
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("far_m", DEPTH_FAR)
+	return m
+
+
+func _collect_geo(n: Node, out: Array) -> void:
+	if n is GeometryInstance3D:
+		out.append(n)
+	for c in n.get_children():
+		_collect_geo(c, out)
+
+
+## Six widened depth faces of a viewpoint (AO_FACE + 2·AO_MARGIN px; the central AO_FACE px are the 90° face).
+func _depth_faces(sv: SubViewport, scene: Node3D, cam: Camera3D, env: Environment, mat: ShaderMaterial, vp_id: String, rig: Basis, eye: Vector3) -> void:
+	var geo: Array = []
+	_collect_geo(scene, geo)
+	var saved := {}
+	for g: GeometryInstance3D in geo:
+		saved[g] = g.material_override
+		g.material_override = mat
+	var keep := [env.tonemap_mode, env.tonemap_exposure, env.glow_enabled, env.fog_enabled, env.background_mode, env.background_color, env.adjustment_enabled]
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	env.tonemap_exposure = 1.0
+	env.glow_enabled = false
+	env.fog_enabled = false
+	env.adjustment_enabled = false
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(1, 1, 0)
+	var size0 := sv.size
+	var px := AO_FACE + 2 * AO_MARGIN
+	sv.size = Vector2i(px, px)
+	sv.msaa_3d = Viewport.MSAA_DISABLED
+	var fov0 := cam.fov
+	cam.fov = rad_to_deg(2.0 * atan(float(px) / float(AO_FACE)))
+	for face in FACES:
+		var f: Vector3 = FACES[face][0]
+		var u: Vector3 = FACES[face][1]
+		cam.global_transform = Transform3D(rig * Basis(f.cross(u), u, -f), eye)
+		await RenderingServer.frame_post_draw
+		await RenderingServer.frame_post_draw
+		sv.get_texture().get_image().save_png("%s/%s_%s_depth.png" % [out_dir, vp_id, face])
+	cam.fov = fov0
+	sv.size = size0
+	sv.msaa_3d = Viewport.MSAA_4X
+	for g in saved:
+		g.material_override = saved[g]
+	env.tonemap_mode = keep[0]
+	env.tonemap_exposure = keep[1]
+	env.glow_enabled = keep[2]
+	env.fog_enabled = keep[3]
+	env.background_mode = keep[4]
+	env.background_color = keep[5]
+	env.adjustment_enabled = keep[6]
