@@ -28,8 +28,8 @@ var blur := 0.0:
 		if _mat:
 			_mat.set_shader_parameter("blur", v)
 
-var hotspots: Array = []    # [{id, yaw, pitch, size_deg, label, shimmer}]
-var exits: Array = []       # [{index, yaw, pitch, locked, icon, to, label, fresh}]
+var hotspots: Array = []    # [{id, yaw, pitch, size_deg, hit?}]
+var exits: Array = []       # [{index, yaw, pitch, locked, icon, to, label, fresh, hotspot?}] — hotspot: a zone's mark
 var decals: Array = []      # [{kind: "sign"/"wallclock", sign, yaw, pitch, size_deg}]
 var show_debug := false
 var shimmer := false
@@ -222,10 +222,13 @@ func _gui_input(ev: InputEvent) -> void:
 
 
 ## What is under a screen point. Smaller targets win over big ones (a mark on the gravel beats the gravel).
+## A hotspot is a circle of size_deg (at least 48 dp) or, with `hit`, a yaw/pitch box around its centre
+## (hotspots.yaml: hit: {left, right, up, down} in degrees) — so a big zone (the fountain) does not swallow
+## what stands behind it (the house). A hotspot `mark` (a «К дому» plate) is picked like a transition mark.
 func pick(pos: Vector2) -> Dictionary:
 	var d := PanoMath.screen_to_dir(pos, size, yaw, pitch, vfov)
 	var yp := PanoMath.yaw_pitch_from(d)
-	var min_r := MIN_TOUCH_UNITS / PanoMath.px_per_degree(size, vfov)
+	var min_r := MIN_TOUCH_UNITS / PanoMath.px_per_degree_centre(size, vfov)
 	var best := {"type": "none", "id": "", "index": -1, "yaw": yp.x, "pitch": yp.y}
 	var best_r := INF
 	var best_ratio := INF
@@ -233,20 +236,48 @@ func pick(pos: Vector2) -> Dictionary:
 		var r := maxf(5.0, min_r * 1.3)
 		var dist := PanoMath.angular_distance(yp.x, yp.y, e["yaw"], e["pitch"])
 		var sm := screen_pos(e["yaw"], e["pitch"])
-		if sm["visible"] and Rect2(sm["pos"] + Vector2(-110, -70), Vector2(220, 140)).has_point(pos):
+		# a zone's mark: only its icon, ellipse and label plate (it stands next to the zone, must not eat it)
+		var body := Rect2(Vector2(-75, -80), Vector2(150, 160)) if e.get("hotspot", "") != "" else Rect2(Vector2(-110, -70), Vector2(220, 140))
+		if sm["visible"] and Rect2(sm["pos"] + body.position, body.size).has_point(pos):
 			dist = minf(dist, r * 0.5)        # the whole mark (icon, ellipse, label) is a tap target
 		if dist <= r and (r < best_r or (r == best_r and dist / r < best_ratio)):
-			best = {"type": "exit", "id": "", "index": e["index"], "yaw": yp.x, "pitch": yp.y}
+			if e.get("hotspot", "") != "":
+				best = {"type": "hotspot", "id": e["hotspot"], "index": -1, "yaw": yp.x, "pitch": yp.y}
+			else:
+				best = {"type": "exit", "id": "", "index": e["index"], "yaw": yp.x, "pitch": yp.y}
 			best_r = r
 			best_ratio = dist / r
 	for h in hotspots:
-		var r2 := maxf(float(h["size_deg"]) * 0.5, min_r)
-		var dist2 := PanoMath.angular_distance(yp.x, yp.y, h["yaw"], h["pitch"])
-		if dist2 <= r2 and (r2 < best_r or (r2 == best_r and dist2 / r2 < best_ratio)):
+		var hz := zone_hit(h, yp, min_r)
+		if hz.x < 0.0:
+			continue
+		if hz.x < best_r or (hz.x == best_r and hz.y < best_ratio):
 			best = {"type": "hotspot", "id": h["id"], "index": -1, "yaw": yp.x, "pitch": yp.y}
-			best_r = r2
-			best_ratio = dist2 / r2
+			best_r = hz.x
+			best_ratio = hz.y
 	return best
+
+
+## Hit test of one hotspot at a direction: Vector2(size key — smaller wins, 0..1 distance from the centre),
+## x < 0 — outside. Circle: radius max(size_deg / 2, min_r). Box (`hit`): sides default to that radius.
+static func zone_hit(h: Dictionary, yp: Vector2, min_r: float) -> Vector2:
+	var rr := maxf(float(h["size_deg"]) * 0.5, min_r)
+	var box: Dictionary = h.get("hit", {})
+	if box.is_empty():
+		var dist := PanoMath.angular_distance(yp.x, yp.y, h["yaw"], h["pitch"])
+		return Vector2(rr, dist / rr) if dist <= rr else Vector2(-1.0, 0.0)
+	var left := float(box.get("left", rr))
+	var right := float(box.get("right", rr))
+	var up := float(box.get("up", rr))
+	var down := float(box.get("down", rr))
+	var dy := PanoMath.yaw_delta(float(h["yaw"]), yp.x)       # + to the right
+	var dp := yp.y - float(h["pitch"])                       # + up
+	var nx := absf(dy) / maxf(right if dy >= 0.0 else left, 0.01)
+	var ny := absf(dp) / maxf(up if dp >= 0.0 else down, 0.01)
+	var ratio := maxf(nx, ny)
+	if ratio > 1.0:
+		return Vector2(-1.0, 0.0)
+	return Vector2(sqrt((left + right) * 0.5 * (up + down) * 0.5), ratio)
 
 
 func screen_pos(y: float, p: float) -> Dictionary:
@@ -377,10 +408,28 @@ func _cone_points(cy: float, cp: float, radius_deg: float) -> PackedVector2Array
 	return pts
 
 
+func _box_points(h: Dictionary, box: Dictionary) -> PackedVector2Array:
+	var rr := float(h["size_deg"]) * 0.5
+	var y0 := float(h["yaw"]) - float(box.get("left", rr))
+	var y1 := float(h["yaw"]) + float(box.get("right", rr))
+	var p0 := float(h["pitch"]) - float(box.get("down", rr))
+	var p1 := float(h["pitch"]) + float(box.get("up", rr))
+	var pts := PackedVector2Array()
+	for c in [Vector2(y0, p0), Vector2(y1, p0), Vector2(y1, p1), Vector2(y0, p1), Vector2(y0, p0)]:
+		var s := screen_pos(c.x, c.y)
+		if not s["visible"]:
+			return PackedVector2Array()
+		pts.append(s["pos"])
+	return pts
+
+
 func _draw_debug(_ppd: float) -> void:
 	var font := ThemeDB.fallback_font
 	for h in hotspots:
 		var pts := _cone_points(h["yaw"], h["pitch"], float(h["size_deg"]) * 0.5)
+		var box: Dictionary = h.get("hit", {})
+		if not box.is_empty():
+			pts = _box_points(h, box)
 		if pts.size() > 1:
 			_overlay.draw_polyline(pts, Color(1, 0.3, 0.2, 0.9), 3.0)
 		var s := screen_pos(h["yaw"], h["pitch"])

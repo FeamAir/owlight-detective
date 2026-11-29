@@ -233,8 +233,23 @@ def check_references(d: dict, rep: Report) -> None:
         for k in ("yaw", "pitch", "size_deg"):
             if not isinstance(pos.get(k), (int, float)):
                 rep.err(f"{w}: pos.{k} missing")
+        hit = hs.get("hit")
+        if hit is not None:
+            if not isinstance(hit, dict) or not hit or set(hit) - {"left", "right", "up", "down"} or \
+                    not all(isinstance(v, (int, float)) and v > 0 for v in hit.values()):
+                rep.err(f"{w}: hit must be {{left, right, up, down}} with positive degrees, got {hit!r}")
+        mark = hs.get("mark")
+        if mark is not None:
+            if not isinstance(mark, dict) or not all(isinstance(mark.get(k, 0), (int, float)) for k in ("dyaw", "dpitch")):
+                rep.err(f"{w}: mark needs numeric dyaw/dpitch, got {mark!r}")
+            else:
+                check_string(d, rep, mark.get("label_key"), f"{w} mark")
+                if mark.get("icon", "door") not in ("door", "outdoor"):
+                    rep.err(f"{w}: mark icon must be door/outdoor")
         act = hs.get("action", {})
         check_effects(d, rep, act, w)
+        if act.get("lines") and act.get("kind") not in ("line", "locked"):
+            rep.err(f"{w}: action.lines (variants for repeated taps) works with kind line/locked only")
         for st in act.get("states", []) or []:
             check_condition(d, rep, st.get("when"), w)
             check_effects(d, rep, st, w)

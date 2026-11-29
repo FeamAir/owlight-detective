@@ -301,6 +301,7 @@ strings:
   # карта зоны
   hud.map:               { ru: "Карта", en: "Map" }
   nb.tab.map:            { ru: "Карта", en: "Map" }
+  mark.to_house:         { ru: "К дому", en: "To the house" }
   map.title:             { ru: "Ворота, аллея и озеро", en: "Gate, drive and lake" }
   map.you_are_here:      { ru: "Вы здесь", en: "You are here" }
   map.hint:              { ru: "Нажмите на место, где уже были, — сразу перейдёте туда.", en: "Tap a place you have visited to go there at once." }

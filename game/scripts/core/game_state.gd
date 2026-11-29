@@ -40,6 +40,7 @@ var hint: Dictionary = {}
 var tutorial: Dictionary = {}
 var news: Dictionary = {"bag": 0, "notebook": 0}
 var last_reaction_tag := ""       # tone of the last after-solve reaction (spec 13.2 п. 2); old saves: ""
+var line_cycle: Dictionary = {}   # zone → index of its last line among line + lines (repeated taps, playtest 29.11 п. 7)
 var goals_seen: Variant = null    # active goals the last goal plate reflected (13.2 п. 4); null — not yet known
 
 
@@ -305,7 +306,7 @@ func to_dict() -> Dictionary:
 		"play_time": play_time, "errors": errors, "hints_used": hints_used,
 		"puzzle_stats": puzzle_stats, "puzzle_progress": puzzle_progress,
 		"last_puzzle": last_puzzle, "hint": hint, "tutorial": tutorial, "news": news,
-		"last_reaction_tag": last_reaction_tag, "goals_seen": goals_seen,
+		"last_reaction_tag": last_reaction_tag, "goals_seen": goals_seen, "line_cycle": line_cycle,
 		"saved_at": Time.get_unix_time_from_system(),
 	}
 
@@ -346,6 +347,7 @@ func from_dict(d: Dictionary) -> String:
 	tutorial.merge(d.get("tutorial", {}), true)
 	news.merge(d.get("news", {}), true)
 	last_reaction_tag = str(d.get("last_reaction_tag", ""))
+	line_cycle = d.get("line_cycle", {}) if typeof(d.get("line_cycle")) == TYPE_DICTIONARY else {}
 	var gs: Variant = d.get("goals_seen")
 	goals_seen = Array(gs) if typeof(gs) == TYPE_ARRAY else null
 	return ""

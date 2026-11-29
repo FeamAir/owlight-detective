@@ -416,7 +416,7 @@ func _run() -> void:
 	var want: String = g.t("UI-GOAL-NEW", {"goal": g.t("goal.g02")})
 	var plate: String = await _plate(ex, want)
 	_expect(st.vp == "VP-GATE-2", "GATE-01: straight into the gatehouse (goto)")
-	_expect(st.has("line.DLG-GATE-004") or ex._sub_queue.has("DLG-GATE-004"), "gatehouse first-entry line")
+	_expect(st.has("line.DLG-GATE-004") or ex.queued_lines().has("DLG-GATE-004"), "gatehouse first-entry line")
 	_expect(plate == want, "plate after GATE-01: " + plate)
 	await _shot("explore_gate2_goal_plate")
 	ex._on_tapped({"type": "hotspot", "id": "HS-GATE-RECORDER"})

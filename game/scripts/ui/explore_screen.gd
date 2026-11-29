@@ -17,8 +17,10 @@ var _hud: Control
 var _fade: ColorRect
 var _sub_panel: PanelContainer
 var _sub_text: RichTextLabel
-var _sub_queue: Array = []
+var _sub_queue: Array = []       # [{id, src}]: src — the zone the line came from (looking at objects), "" — story
 var _sub_time := 0.0
+var _sub_src := ""               # source of the line on screen
+var _sub_id := ""
 var _toast: Label
 var _toast_queue: Array = []
 var _toast_time := 0.0
@@ -238,21 +240,14 @@ func place_caption() -> String:
 
 func _set_targets(vp_id: String) -> void:
 	var vp := Game.data.viewpoint(vp_id)
-	var hs_list: Array = []
-	for hid in vp.get("hotspots", []):
-		var hs := Game.data.hotspot(hid)
-		if not Interactions.hotspot_active(Game.state, hs):
-			continue
-		var pos: Dictionary = hs["pos"]
-		hs_list.append({"id": hid, "yaw": float(pos["yaw"]), "pitch": float(pos["pitch"]), "size_deg": float(pos["size_deg"])})
-	pano.hotspots = hs_list
+	var tg := Interactions.pano_targets(Game.state, vp_id)
+	pano.hotspots = tg["hotspots"]
 	_exits = Interactions.exits_of(Game.state, vp_id)
 	var ex_list: Array = []
-	for i in _exits.size():
-		var e: Dictionary = _exits[i]
-		var label := Game.t(e["label_key"]) if e.get("label_key") != null else Game.t("vp." + str(e["to"]))
-		ex_list.append({"index": i, "yaw": float(e["yaw"]), "pitch": float(e.get("pitch", -22.0)), "locked": e["locked"],
-			"icon": e.get("icon", ""), "to": e["to"], "label": label, "fresh": not Game.state.has("vp." + str(e["to"]))})
+	for e in tg["exits"]:
+		var m: Dictionary = e.duplicate()
+		m["label"] = Game.t(e["label_key"]) if e.get("label_key") != null else Game.t("vp." + str(e["to"]))
+		ex_list.append(m)
 	pano.exits = ex_list
 	var decals: Array = []
 	for ov in vp.get("overlays", []):
@@ -321,10 +316,11 @@ func _on_long_press(p: Dictionary) -> void:
 	var hs := Game.data.hotspot(p["id"])
 	var ln: Variant = hs.get("on_first", {}).get("line", hs.get("action", {}).get("line"))
 	if ln != null and Game.state.has("seen.hs." + str(p["id"])):
-		say([ln])
+		say([ln], str(p["id"]))
 
 
 func _handle(res: Dictionary) -> void:
+	var src: String = str(res.get("hotspot", ""))
 	for g in res["given"]:
 		_toast_given(g)
 	if res.get("tutorial", "") != "":
@@ -338,15 +334,15 @@ func _handle(res: Dictionary) -> void:
 				cu.close()
 				open_puzzle(pz))
 			_open(cu)
-			say(res["lines"])
+			say(res["lines"], src)
 		"puzzle":
-			say(res["lines"])
+			say(res["lines"], src)
 			open_puzzle(res["puzzle"])
 		"document":
 			_open(DocumentView.new().setup(res["doc"]))
-			say(res["lines"])
+			say(res["lines"], src)
 		"line", "locked":
-			say(res["lines"])
+			say(res["lines"], src)
 			if Game.debug_build and res.get("boundary_label", false) and res["lines"].size() > 0 and _is_boundary(res.get("hotspot", "")):
 				_toast_queue.append(Game.t("UI-BOUNDARY"))
 		"slice_end":
@@ -606,10 +602,42 @@ func open_pause() -> void:
 
 
 ## Shows lines as subtitles one after another (дизайн 3.5: 1.5 s + 60 ms per char, min 3 s; tap closes).
-func say(lines: Array) -> void:
+## Lines from looking at objects (src = the zone, playtest 29.11 п. 7): a repeated tap on the same object while
+## its line is shown or waiting is ignored; a tap on another object interrupts the object line on screen (and
+## its voice) and replaces a waiting one — at most one object's lines wait. Story lines (src "") are never cut.
+func say(lines: Array, src: String = "") -> void:
+	var ids: Array = []
 	for ln in lines:
 		if ln != null and str(ln) != "":
-			_sub_queue.append(str(ln))
+			ids.append(str(ln))
+	if ids.is_empty():
+		return
+	if src != "":
+		if (_sub_time > 0.0 and _sub_src == src) or _sub_queue.any(func(q: Dictionary) -> bool: return q["src"] == src):
+			return
+		_sub_queue = _sub_queue.filter(func(q: Dictionary) -> bool: return q["src"] == "")
+		if _sub_time > 0.0 and _sub_src != "":
+			interrupt_line()
+	for id in ids:
+		_sub_queue.append({"id": id, "src": src})
+
+
+## Cuts the line on screen and its voice (the next waiting line, if any, follows at once).
+func interrupt_line() -> void:
+	_sub_time = 0.0
+	_sub_src = ""
+	_sub_panel.visible = false
+	Audio.stop_voice()
+
+
+## Waiting line IDs (tests).
+func queued_lines() -> Array:
+	return _sub_queue.map(func(q: Dictionary) -> String: return q["id"])
+
+
+## Line on screen: {id, src} or {} (tests).
+func current_line() -> Dictionary:
+	return {"id": _sub_id, "src": _sub_src} if _sub_time > 0.0 else {}
 
 
 func _process(delta: float) -> void:
@@ -623,10 +651,14 @@ func _process(delta: float) -> void:
 		_sub_time -= delta
 		if _sub_time <= 0.0:
 			_sub_panel.visible = false
+			_sub_src = ""
 			if _sub_queue.is_empty():
 				Audio.stop_voice()
 	elif not _sub_queue.is_empty():
-		var id: String = _sub_queue.pop_front()
+		var q: Dictionary = _sub_queue.pop_front()
+		var id: String = q["id"]
+		_sub_src = q["src"]
+		_sub_id = id
 		Game.state.note_line(id)
 		var ln := Game.data.line(id)
 		var text := UiKit.escape_bb(Game.line(id))

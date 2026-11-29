@@ -1,5 +1,13 @@
 # Формат — slice-01-spec.md 8. Поля action.kind: closeup, puzzle, line, document, locked, slice_boundary.
 # engine: label_key — подпись зоны в отладочном режиме и в списке «неосмотренного».
+# engine: hit — область касания прямоугольником вокруг центра зоны: { left, right, up, down } в градусах
+#         (по умолчанию — радиус зоны). Нужна, когда круг зоны накрывает то, что стоит за предметом
+#         (фонтан и фасад дома). Правило выбора: меньшая зона побеждает; тест test_world проверяет, что у каждой
+#         активной зоны и метки есть место касания ≥ 48 dp, где выигрывает именно она (на всех уровнях).
+# engine: mark — метка-переход у зоны (как метки «куда»: эллипс, значок, крупная табличка): { dyaw, dpitch —
+#         смещение от центра зоны, icon: door/outdoor, label_key }. Нажатие = нажатие на зону.
+# engine: action.lines — варианты реплики для повторных нажатий (line/locked): выдаются по кругу, без повтора
+#         подряд; первой идёт line. Пример: { kind: locked, gate: GT-P19, line: DLG-A, lines: [DLG-B, DLG-C] }.
 hotspots:
   - id: HS-GATE-PILLARS
     vp: VP-GATE-1
@@ -54,12 +62,16 @@ hotspots:
   - id: HS-ALLEY-FOUNTAIN
     vp: VP-ALLEY-1
     pos: { yaw: 0, pitch: -7.1, size_deg: 46.5 }
+    hit: { up: 5.9 }                        # engine: только чаша и сова до плеч; фасад дома над фонтаном — дверь
     action: { kind: closeup, asset: cu_alley_fountain, subviews: [bowl_owl, bowl_key, bowl_gear, bowl_moon] }
     on_first: { line: DLG-ALLEY-002, set: [seen.fountain_levels],
                 autosnap: { easy: SNAP-FOUNTAIN }, autocode: { easy: CODE-FOUNTAIN-LEVELS } }   # engine: ID снимка вместо true
   - id: HS-ALLEY-FRONTDOOR
     vp: VP-ALLEY-1
     pos: { yaw: 0, pitch: 1.2, size_deg: 4 }
+    # engine: дверь в макете закрыта головой совы на фонтане; зона — портик и фасад над ним (плейтест 29.11, п. 9/20)
+    hit: { left: 7, right: 7, up: 10.5, down: 2.4 }
+    mark: { dyaw: 27, dpitch: -15.3, icon: door, label_key: mark.to_house }   # на земле справа от фонтана
     action: { kind: slice_boundary }        # см. slice.boundary_exits
   - id: HS-ALLEY-BARREL
     vp: VP-ALLEY-1

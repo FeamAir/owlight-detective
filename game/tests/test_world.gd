@@ -79,3 +79,92 @@ func test_wallclock_overlay_only_on_hard() -> void:
 	check(new_state("hard").cond_ok(ov.get("only_if")), "shown on hard")
 	var hs: Dictionary = data.hotspot("HS-GATE-WALLCLOCK")["pos"]
 	check(PanoMath.angular_distance(hs["yaw"], hs["pitch"], ov["yaw"], ov["pitch"]) < 1.0, "drawn where the hotspot is")
+
+
+## Playtest 29.11 (п. 9, 20 — blocker): the front door could not be tapped from the fountain on any level, every
+## tap went to the fountain. For every viewpoint and level, every active zone and every mark (transition or a
+## zone's mark) must have a ≥ 48 dp spot (96 units on the 1600×720 base) where a tap picks exactly it.
+func test_every_target_has_a_48dp_spot_where_it_wins() -> void:
+	var pv := PanoramaView.new()
+	pv.size = Vector2(1600, 720)
+	for lvl in GameData.LEVELS:
+		for solved in [[], ["PZ-GATE-01", "PZ-GATE-03", "PZ-PIER-01", "PZ-ALLEY-01", "PZ-GATE-02"]]:
+			var st := new_state(lvl)
+			for pz in solved:
+				st.solve(pz)
+			for vp_id in data.ids("viewpoints"):
+				var tg := Interactions.pano_targets(st, vp_id)
+				pv.hotspots = tg["hotspots"]
+				pv.exits = tg["exits"]
+				for h in tg["hotspots"]:
+					check(_wins_somewhere(pv, h["yaw"], h["pitch"], "hotspot", h["id"], -1),
+						"%s %s: zone %s has a 48 dp spot where it wins" % [lvl, vp_id, h["id"]])
+				for e in tg["exits"]:
+					var hs: String = e.get("hotspot", "")
+					check(_wins_somewhere(pv, e["yaw"], e["pitch"], "hotspot" if hs != "" else "exit", hs, -1 if hs != "" else int(e["index"])),
+						"%s %s: mark to %s has a 48 dp spot where it wins" % [lvl, vp_id, e["to"]])
+	pv.free()
+
+
+## Is there a disc of 48 dp (radius 48 units) on screen, with the camera on the target, where every tap picks it?
+func _wins_somewhere(pv: PanoramaView, y: float, p: float, type: String, id: String, index: int) -> bool:
+	pv.look_at_angles(y, p)
+	var sp: Dictionary = pv.screen_pos(y, p)
+	if not sp["visible"]:
+		return false
+	var c0: Vector2 = sp["pos"]
+	var cands: Array = []
+	for dx in range(-192, 193, 16):
+		for dy in range(-192, 193, 16):
+			cands.append(Vector2(dx, dy))
+	cands.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.length() < b.length())
+	var samples: Array = [Vector2.ZERO]
+	for k in 16:
+		samples.append(Vector2.from_angle(TAU * k / 16.0) * 47.0)
+	for k in 8:
+		samples.append(Vector2.from_angle(TAU * k / 8.0 + 0.3) * 24.0)
+	for off in cands:
+		var c: Vector2 = c0 + off
+		if c.x < 48 or c.y < 48 or c.x > pv.size.x - 48 or c.y > pv.size.y - 48:
+			continue
+		var ok := true
+		for s in samples:
+			var pk := pv.pick(c + s)
+			if pk["type"] != type or (type == "hotspot" and pk["id"] != id) or (type == "exit" and pk["index"] != index):
+				ok = false
+				break
+		if ok:
+			return true
+	return false
+
+
+func test_front_door_wins_over_the_fountain_behind_it() -> void:
+	# the door (портик) sits behind the owl on the fountain: above the bowls the house is the door, the bowls
+	# stay the fountain; the «К дому» mark next to the fountain opens the door as well
+	var pv := PanoramaView.new()
+	pv.size = Vector2(1600, 720)
+	for lvl in GameData.LEVELS:
+		var st := new_state(lvl)
+		var tg := Interactions.pano_targets(st, "VP-ALLEY-1")
+		pv.hotspots = tg["hotspots"]
+		pv.exits = tg["exits"]
+		pv.look_at_angles(0.0, 3.0)
+		for yp in [Vector2(0, 1.2), Vector2(-5, 4), Vector2(5, 4), Vector2(0, 8), Vector2(-6, 0)]:
+			var pk := pv.pick(pv.screen_pos(yp.x, yp.y)["pos"])
+			eq(pk["id"], "HS-ALLEY-FRONTDOOR", "%s: house at %s → door" % [lvl, str(yp)])
+		for yp in [Vector2(0, -10), Vector2(-12, -6), Vector2(12, -9), Vector2(0, -20)]:
+			var pk2 := pv.pick(pv.screen_pos(yp.x, yp.y)["pos"])
+			eq(pk2["id"], "HS-ALLEY-FOUNTAIN", "%s: bowls at %s → fountain" % [lvl, str(yp)])
+		var mark: Dictionary = {}
+		for e in tg["exits"]:
+			if e.get("hotspot", "") == "HS-ALLEY-FRONTDOOR":
+				mark = e
+		check(not mark.is_empty() and mark["label_key"] == "mark.to_house", "%s: «К дому» mark at the fountain" % lvl)
+		if not mark.is_empty():
+			check(mark["locked"], "%s: without the key the mark shows a lock" % lvl)
+			var sp: Dictionary = pv.screen_pos(mark["yaw"], mark["pitch"])
+			eq(pv.pick(sp["pos"] + Vector2(0, 40))["id"], "HS-ALLEY-FRONTDOOR", "%s: the label of the mark opens the door" % lvl)
+		st.give("IT-STUDY-KEY")
+		check(not Interactions.pano_targets(st, "VP-ALLEY-1")["exits"].filter(func(e: Dictionary) -> bool: return e.get("hotspot", "") != "")[0]["locked"],
+			"%s: with the key the mark is open" % lvl)
+	pv.free()

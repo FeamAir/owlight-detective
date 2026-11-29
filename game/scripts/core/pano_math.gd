@@ -85,3 +85,9 @@ static func angular_distance(yaw_a: float, pitch_a: float, yaw_b: float, pitch_b
 ## Pixels per degree near the screen centre.
 static func px_per_degree(size: Vector2, vfov: float) -> float:
 	return size.y / vfov
+
+
+## Exact screen pixels per degree at the screen centre of the perspective view (px_per_degree above is the
+## average over the height and is ~15 % smaller at 75°). Used for touch targets: 48 dp must be 48 dp on screen.
+static func px_per_degree_centre(size: Vector2, vfov: float) -> float:
+	return size.y * 0.5 / tan(deg_to_rad(vfov) * 0.5) * PI / 180.0

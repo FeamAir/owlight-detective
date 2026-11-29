@@ -54,6 +54,22 @@ static func apply_effects(st: GameState, eff: Dictionary, res: Dictionary) -> vo
 		res["tutorial"] = tut.get("ui", "")
 
 
+## Line of a tap on an object (spec: `line`, variants for repeated taps: `lines`, playtest 29.11 п. 7):
+## line first, then the variants in turn — never the same line twice in a row when there are ≥ 2.
+static func cycle_line(st: GameState, key: String, spec: Dictionary) -> Variant:
+	var pool: Array = []
+	if spec.get("line") != null:
+		pool.append(spec["line"])
+	for ln in spec.get("lines", []):
+		if ln != null and not pool.has(ln):
+			pool.append(ln)
+	if pool.is_empty():
+		return null
+	var i := (int(st.line_cycle.get(key, -1)) + 1) % pool.size()
+	st.line_cycle[key] = i
+	return pool[i]
+
+
 ## Hotspot visible at this level (only_if, e.g. wall clock only on hard).
 static func hotspot_active(st: GameState, hs: Dictionary) -> bool:
 	return st.cond_ok(hs.get("only_if"))
@@ -100,14 +116,14 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 				st.last_puzzle = pz
 		"line":
 			res["kind"] = "line"
-			_add_line(res, a.get("line"))
+			_add_line(res, cycle_line(st, hs_id, a))
 		"document":
 			res["kind"] = "document"
 			res["doc"] = str(act.get("doc", ""))
 			_give(st, res, res["doc"])
 		"locked":
 			res["kind"] = "locked"
-			_add_line(res, act.get("line"))
+			_add_line(res, cycle_line(st, hs_id, act))
 			var q: Variant = act.get("question")
 			if q != null and st.give_question(q):
 				res["given"].append(q)
@@ -124,12 +140,7 @@ static func _boundary(st: GameState, hs_id: String, res: Dictionary) -> void:
 		if e["hotspot"] == hs_id:
 			b = e
 	res["boundary_label"] = bool(sl.get("debug", {}).get("label_boundary", false))
-	var is_end_door: bool = end.get("trigger", {}).get("tap", "") == hs_id
-	var has_key := true
-	for it in end.get("requires", {}).get("items", []):
-		if not st.inventory.has(it):
-			has_key = false
-	if is_end_door and has_key:
+	if end_door_open(st, hs_id):
 		var unsolved: Array = []
 		var conf: Dictionary = end.get("confirm_if_unsolved", {})
 		for pz in conf.get("puzzles", []):
@@ -148,7 +159,7 @@ static func _boundary(st: GameState, hs_id: String, res: Dictionary) -> void:
 						res["unseen_zones"].append(loc)
 	else:
 		res["kind"] = "locked"
-		_add_line(res, b.get("line"))
+		_add_line(res, cycle_line(st, hs_id, b))
 
 
 ## Tap on a transition mark.
@@ -188,6 +199,50 @@ static func enter_viewpoint(st: GameState, vp_id: String) -> Array:
 	elif eo != null and first and st.cond_ok(eo):
 		st.set_flag("once." + vp_id)
 	return lines
+
+
+## Tap targets of a viewpoint for the panorama (PanoramaView.hotspots / .exits), without UI texts:
+##   hotspots: active zones [{id, yaw, pitch, size_deg, hit?}];
+##   exits: transition marks [{index, yaw, pitch, locked, icon, to, label_key, fresh}] (index → exits_of())
+##          + marks of zones (hotspots.yaml `mark`, e.g. «К дому» at the fountain): {index: -1, hotspot, …};
+##          a mark sits at the zone centre + (dyaw, dpitch), so it follows the zone when the panorama is re-rendered.
+static func pano_targets(st: GameState, vp_id: String) -> Dictionary:
+	var vp := st.data.viewpoint(vp_id)
+	var hs_list: Array = []
+	var marks: Array = []
+	for hid in vp.get("hotspots", []):
+		var hs := st.data.hotspot(hid)
+		if not hotspot_active(st, hs):
+			continue
+		var pos: Dictionary = hs["pos"]
+		var t := {"id": hid, "yaw": float(pos["yaw"]), "pitch": float(pos["pitch"]), "size_deg": float(pos["size_deg"])}
+		if hs.has("hit"):
+			t["hit"] = hs["hit"]
+		hs_list.append(t)
+		var mk: Dictionary = hs.get("mark", {})
+		if not mk.is_empty():
+			marks.append({"index": -1, "hotspot": hid, "yaw": PanoMath.wrap_yaw(float(pos["yaw"]) + float(mk.get("dyaw", 0.0))),
+				"pitch": float(pos["pitch"]) + float(mk.get("dpitch", 0.0)), "icon": str(mk.get("icon", "door")),
+				"label_key": mk.get("label_key"), "to": "mark:" + str(hid), "fresh": not st.has("seen.hs." + str(hid)),
+				"locked": hs.get("action", {}).get("kind") == "slice_boundary" and not end_door_open(st, hid)})
+	var ex_list: Array = []
+	var exits := exits_of(st, vp_id)
+	for i in exits.size():
+		var e: Dictionary = exits[i]
+		ex_list.append({"index": i, "yaw": float(e["yaw"]), "pitch": float(e.get("pitch", -22.0)), "locked": e["locked"],
+			"icon": e.get("icon", ""), "to": e["to"], "label_key": e.get("label_key"), "fresh": not st.has("vp." + str(e["to"]))})
+	return {"hotspots": hs_list, "exits": ex_list + marks}
+
+
+## The slice-end door opens (the key is in the bag).
+static func end_door_open(st: GameState, hs_id: String) -> bool:
+	var end: Dictionary = st.data.slice().get("end", {})
+	if end.get("trigger", {}).get("tap", "") != hs_id:
+		return false
+	for it in end.get("requires", {}).get("items", []):
+		if not st.inventory.has(it):
+			return false
+	return true
 
 
 ## Exit list with "locked" state for drawing marks.
