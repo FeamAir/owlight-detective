@@ -54,7 +54,7 @@ static func code(v: Dictionary, data: GameData) -> String:
 	return s
 
 
-## Codes a player may set by mistake: the order of stage 1, round the walls from the front, the dots by the arrows.
+## Codes a player may set by mistake: the order of stage 1, round the walls from any wall either way, the dots.
 static func decoy_codes(v: Dictionary, data: GameData) -> Dictionary:
 	var signs: Dictionary = v.get("s2_signs", {})
 	var n: int = Array(v.get("s2_arrows", [])).size()
@@ -67,16 +67,20 @@ static func decoy_codes(v: Dictionary, data: GameData) -> Dictionary:
 	for w in WALL_CW:
 		if signs.has(w):
 			walls.append(w)
-	var cw := ""
-	for w in walls:
-		cw += num.call(w)
-	var ccw: String = num.call(walls[0]) if walls.size() > 0 else ""
-	for i in range(walls.size() - 1, 0, -1):
-		ccw += num.call(walls[i])
 	var dots := ""
 	for a in v.get("s2_arrows", []):
 		dots += str(int(v.get("s1_dots", {}).get(a, 0)))
-	return {"shift": shift.substr(0, n), "circle_cw": cw.substr(0, n), "circle_ccw": ccw.substr(0, n), "dots": dots}
+	var out := {"shift": shift.substr(0, n), "dots": dots}
+	# spec 11.4: a walk round the walls from every wall, clockwise and counter-clockwise
+	for i in walls.size():
+		var cw := ""
+		var ccw := ""
+		for k in walls.size():
+			cw += num.call(walls[(i + k) % walls.size()])
+			ccw += num.call(walls[posmod(i - k, walls.size())])
+		out["circle_cw_" + str(walls[i])] = cw.substr(0, n)
+		out["circle_ccw_" + str(walls[i])] = ccw.substr(0, n)
+	return out
 
 
 static func wheels_code(pr: Dictionary) -> String:
@@ -101,8 +105,11 @@ static func turn_wheel(v: Dictionary, pr: Dictionary, i: int, step: int, data: G
 ## s2_order_or_circle — the stage-1 order or a walk round the walls; s2_dots — the dots under the arrows; other.
 static func classify_code(v: Dictionary, c: String, data: GameData) -> String:
 	var dc := decoy_codes(v, data)
-	if c == dc["shift"] or c == dc["circle_cw"] or c == dc["circle_ccw"]:
+	if c == dc["shift"]:
 		return "s2_order_or_circle"
+	for k in dc:
+		if str(k).begins_with("circle") and c == dc[k]:
+			return "s2_order_or_circle"
 	if c == dc["dots"]:
 		return "s2_dots"
 	return "other"

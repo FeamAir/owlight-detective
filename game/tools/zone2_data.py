@@ -291,10 +291,14 @@ def box_wrong_codes(d: dict, v: dict) -> dict:
     n = len(v["s2_arrows"])
     shift = "".join(str(_sign_no(d, signs[w])) for w in sorted(v["s1_dots"], key=lambda k: v["s1_dots"][k]) if w in signs)
     walls = [w for w in WALL_CW if w in signs]
-    cw = "".join(str(_sign_no(d, signs[w])) for w in walls)
-    ccw = "".join(str(_sign_no(d, signs[w])) for w in [walls[0]] + walls[1:][::-1])
-    dots = "".join(str(v["s1_dots"].get(a, "")) for a in v["s2_arrows"])
-    return {"shift": shift[:n], "circle_cw": cw[:n], "circle_ccw": ccw[:n], "dots": dots}
+    out = {"shift": shift[:n], "dots": "".join(str(v["s1_dots"].get(a, "")) for a in v["s2_arrows"])}
+    # spec 11.4: a walk round the walls from EVERY wall, clockwise and counter-clockwise
+    for i, start in enumerate(walls):
+        cw = walls[i:] + walls[:i]
+        ccw = [cw[0]] + cw[1:][::-1]
+        out[f"circle_cw_{start}"] = "".join(str(_sign_no(d, signs[w])) for w in cw)[:n]
+        out[f"circle_ccw_{start}"] = "".join(str(_sign_no(d, signs[w])) for w in ccw)[:n]
+    return out
 
 
 GRID23 = [["t_left", "t_mid", "t_right"], ["b_left", "b_mid", "b_right"]]
@@ -338,6 +342,8 @@ def check_liv02(d: dict, rep) -> None:
             if base and first == base[:len(first)]:
                 rep.err(f"{w}: code {code} starts like the owl's base {base} (decision 4)")
             for name, wc in box_wrong_codes(d, v).items():
+                if name.startswith("circle") and lvl == "easy":
+                    continue                     # spec 11.4: walks round the walls are checked on normal and hard
                 if wc == code:
                     rep.err(f"{w}: code {code} equals the {name} reading")
             words = (v.get("max_dots_words") or {}).get(lvl) or {}

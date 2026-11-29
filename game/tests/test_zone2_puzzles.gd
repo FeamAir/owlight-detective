@@ -139,8 +139,13 @@ func test_liv02_codes_and_owl_base() -> void:
 		eq(BoxLogic.code(v, data), str(v["code"]), "%s: arrows → walls → signs → numbers" % lvl)
 		var first := [str(v["s2_signs"][v["s2_arrows"][0]]), str(v["s2_signs"][v["s2_arrows"][1]])]
 		check(first != owl.slice(0, 2), "%s: the code does not start like the owl's base" % lvl)
-		for k in BoxLogic.decoy_codes(v, data).values():
-			check(str(k) != str(v["code"]), "%s: the code is no decoy reading %s" % [lvl, k])
+		var dc := BoxLogic.decoy_codes(v, data)
+		for name in dc:
+			if lvl == "easy" and str(name).begins_with("circle"):
+				continue                      # spec 11.4: circles checked on normal and hard
+			check(str(dc[name]) != str(v["code"]), "%s: the code is no decoy reading %s %s" % [lvl, name, dc[name]])
+		check(dc.size() >= 2 + 2 * (Array(v["s2_signs"].keys()).filter(func(w: String) -> bool: return w != "lid").size()),
+			"%s: circle walks from every wall, both ways" % lvl)
 	eq(BoxLogic.code(_v("PZ-LIV-02", "hard"), data), "3142", "hard v1.0: 3142")
 
 
@@ -183,7 +188,9 @@ func test_liv02_photo_turned_and_mistakes() -> void:
 		unrot.append(str(c))
 	unrot.sort()
 	eq(BoxLogic.classify_s3(n, unrot), "s3_unrotated", "normal: read without turning")
-	eq(BoxLogic.classify_code(n, "3421", data), "s2_order_or_circle", "normal: round the walls from the front")
+	var dn := BoxLogic.decoy_codes(n, data)
+	eq(BoxLogic.classify_code(n, str(dn["circle_cw_front"]), data), "s2_order_or_circle", "normal: round the walls from the front")
+	eq(BoxLogic.classify_code(n, str(dn["circle_ccw_left"]), data), "s2_order_or_circle", "normal: from the left wall, backwards")
 	eq(BoxLogic.classify_code(n, BoxLogic.decoy_codes(n, data)["dots"], data), "s2_dots", "normal: the dots")
 	eq(_fb("PZ-LIV-02", "s1_order", "easy")["line"], "FB-LIV02-E1", "easy E1")
 	eq(_fb("PZ-LIV-02", "s1_order", "normal")["line"], "FB-GEN-01", "normal «Сбилось»")
