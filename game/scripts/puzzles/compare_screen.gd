@@ -513,7 +513,7 @@ func _draw_tape() -> void:
 	for lvl in ["low", "medium", "high"]:
 		var yy := RAIN_BASE - _amp(lvl)
 		_tape.draw_dashed_line(Vector2(_x(_t0), yy), Vector2(_x(_t1), yy), Color(PRINT, 0.25), 1.0, 6.0)
-	# hour grid: every hour thin, every 3 h medium, midnight bold with the day flag; hour numbers top and bottom
+	# hour grid: every hour thin, every 3 h medium, midnight bold with the day flag; hour numbers on top (per level), HH:00 every hour at the bottom
 	var every := int(_v.get("tape", {}).get("hour_labels_every", 3))
 	var hr := ceilf(_t0)
 	while hr <= _t1 + 0.001:
@@ -530,7 +530,11 @@ func _draw_tape() -> void:
 			var fs := 20 if hod == 0 else 18
 			var sw := font.get_string_size(lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			_tape.draw_string(font, Vector2(x - sw * 0.5, g0 + 20.0), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PRINT)
-			_tape.draw_string(font, Vector2(x - sw * 0.5, g1 + 18.0), lbl, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PRINT)
+		# owner 29.11: hourly time scale along the bottom edge on every level ("00:00", "01:00", "02:00" …)
+		var blbl := "%02d:00" % hod
+		var bfs := 18 if hod == 0 else 16
+		var bsw := font.get_string_size(blbl, HORIZONTAL_ALIGNMENT_LEFT, -1, bfs).x
+		_tape.draw_string(font, Vector2(x - bsw * 0.5, g1 + 20.0), blbl, HORIZONTAL_ALIGNMENT_LEFT, -1, bfs, PRINT)
 		hr += 1.0
 	# per day: header of the form, big date at noon, flag at midnight, moon at midnight, sun at noon
 	var day := floorf(_t0 / 24.0)
