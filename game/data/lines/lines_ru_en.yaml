@@ -61,29 +61,32 @@ lines:
     speaker_id: MARTHA
     emotion: neutral
     style: speech
-    status: approved
+    status: draft
     text_ru: Госпожа Вест? Из страхового общества?
     text_en: Miss West? From the insurance company?
     audio_ru: null
     audio_en: null
+    note: ARCHIVE v1.4 — не звучит (вступление-слайдшоу, spec 4.1); заменена DLG-INTRO-030. Удалить вместе с кадром F3 в events.yaml.
   - line_id: DLG-INTRO-004
     speaker_id: CLARA
     emotion: calm
     style: speech
-    status: approved
+    status: draft
     text_ru: Она самая. А где господин Тарн?
     text_en: That's me. And where is Mr Tarn?
     audio_ru: null
     audio_en: null
+    note: ARCHIVE v1.4 — не звучит (spec 4.1). Удалить вместе с кадром F3 в events.yaml и вызовом в smoke_ui.gd.
   - line_id: DLG-INTRO-005
     speaker_id: MARTHA
     emotion: upset
     style: speech
-    status: approved
+    status: draft
     text_ru: Потому я здесь, а не он. В семь утра кабинет пуст. Постель не тронута.
     text_en: That's why I'm here and he isn't. At seven this morning his study was empty. The bed hadn't been slept in.
     audio_ru: null
     audio_en: null
+    note: ARCHIVE v1.4 — не звучит (spec 4.1); заменена DLG-GATEM-020/021 (факт для карточки «Марта» — GATEM-021). Удалить вместе с кадром F3.
   - line_id: DLG-INTRO-006
     speaker_id: CLARA
     emotion: calm
@@ -152,8 +155,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Газета с моим снимком. Значит, он за мной следил.
-    text_en: A newspaper with my picture. So he's been keeping an eye on me.
+    text_ru: Мой снимок в газете. Он за мной следил. Лестно. И странно.
+    text_en: My picture in the paper. He's been keeping an eye on me. Flattering. And odd.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-014
@@ -188,8 +191,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Видите светлое на мостках? Это его пальто. Я заметила с дороги, когда ехала за вами.
-    text_en: See that pale shape on the pier? That's his coat. I spotted it from the road on my way to fetch you.
+    text_ru: Видите светлое на мостках? Это его пальто.
+    text_en: See that pale shape on the pier? That's his coat.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-029
@@ -296,8 +299,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Ворота видят всех, кто уходит ночью. Начну отсюда.
-    text_en: The gate sees everyone who leaves at night. I'll start here.
+    text_ru: Ворота помнят, кто уходил ночью. Отличное место для начала великого дела.
+    text_en: The gate remembers who left in the night. A fine place to start a great case.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-001
@@ -320,24 +323,24 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: На станцию возвращаться незачем. Всё, что мне нужно, — здесь.
-    text_en: No reason to go back to the station. Everything I need is here.
+    text_ru: Назад? Сыщики не уезжают, не раскрыв дела. По крайней мере, в книгах.
+    text_en: Go back? Detectives don't leave before the case is solved. In books, at least.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-004
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Сторожа нет. Зато два самописца.
-    text_en: No gatekeeper. Two recorders instead.
+    text_ru: 'Сторожа нет. Зато самописцы: один на столе у окна, другой у двери.'
+    text_en: 'No gatekeeper. Recorders instead: one on the table by the window, one by the door.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-005
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ворота открывали в 23:10. Ушёл?
-    text_en: The gate opened at 23:10. Did he leave?
+    text_ru: Ворота открывали в 23:10. Ушёл? Запишу эту версию. Карандашом.
+    text_en: The gate opened at 23:10. Did he leave? I'll note that theory down. In pencil.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-006
@@ -368,8 +371,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: '"Для гостя с поезда". Гость с поезда — это я.'
-    text_en: '''For the guest off the train.'' That would be me.'
+    text_ru: '"Для гостя с поезда". Гость с поезда — это я. Собственной персоной.'
+    text_en: '''For the guest off the train.'' That would be me. In person.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-009
@@ -464,8 +467,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Мокрый гравий. У самого дома всё затоптано.
-    text_en: Wet gravel. Trampled all over near the house.
+    text_ru: Отпечатки на гравии у тропы к озеру. Сначала посмотрю, куда она ведёт.
+    text_en: Prints in the gravel by the lake path. First I'll see where it leads.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-010
@@ -480,8 +483,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Пойду по траве. Гравий пусть останется как есть.
-    text_en: I'll keep to the grass. Best leave the gravel as it is.
+    text_ru: Пойду по траве. Настоящий сыщик не топчет улики.
+    text_en: I'll keep to the grass. A proper detective doesn't trample the evidence.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-012
@@ -621,8 +624,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Так, надо подумать… Дай мне пару минут.
-    text_en: Right, let me think… Give me a couple of minutes.
+    text_ru: Великие сыщики не застревают. Они думают. Пару минут.
+    text_en: Great detectives don't get stuck. They think. A couple of minutes.
     audio_ru: null
     audio_en: null
   - line_id: HINT-WAIT-02
@@ -661,8 +664,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: А, уже не нужно. Сама разобралась.
-    text_en: Ah, never mind. I've worked it out myself.
+    text_ru: Уже не нужно. Сама разобралась — как и подобает.
+    text_en: Never mind. Worked it out myself — as one does.
     audio_ru: null
     audio_en: null
   - line_id: HINT-EX-01
@@ -725,8 +728,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Запасной ключ где-то есть. Феликс говорил про ящик.
-    text_en: There's a spare key somewhere. Felix mentioned a box.
+    text_ru: Запасной ключ где-то есть. В сторожке я видела ящик.
+    text_en: There's a spare key somewhere. I saw a box in the gatehouse.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-GATE03-P1
@@ -1367,8 +1370,8 @@ lines:
     tone: satisfied
     style: thought
     status: approved
-    text_ru: "Щёлк. Ваша загадка для гостей ещё работает, Тарн."
-    text_en: "Click. Your guest puzzle still works, Tarn."
+    text_ru: "Щёлк. Загадка для умных гостей. Выходит, я из них."
+    text_en: "Click. A puzzle for clever guests. So I must be one."
     audio_ru: null
     audio_en: null
   - line_id: REACT-GATE01-2
@@ -1387,8 +1390,8 @@ lines:
     tone: wry
     style: thought
     status: approved
-    text_ru: "Не с первого раза. Хорошо, что замки не обижаются."
-    text_en: "Not first time. Lucky locks don't take offence."
+    text_ru: "Не с первой попытки. Кто считает? Я. Работа такая."
+    text_en: "Not first time. Who's counting? Me. It's my job."
     audio_ru: null
     audio_en: null
   - line_id: REACT-PIER01-1

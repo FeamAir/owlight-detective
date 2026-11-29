@@ -193,7 +193,11 @@ func _real_tap(p: Vector2) -> void:
 
 
 ## A finger drag through Input (as on Android: touch events + emulated mouse), `steps` moves of equal length.
-func _drag(from: Vector2, to: Vector2, steps: int = 10) -> void:
+## Points are in viewport units; Input takes window pixels (the stretch transform maps them).
+func _drag(from_v: Vector2, to_v: Vector2, steps: int = 10) -> void:
+	var xf := root.get_final_transform()
+	var from := xf * from_v
+	var to := xf * to_v
 	var t := InputEventScreenTouch.new()
 	t.position = from
 	t.pressed = true
@@ -366,7 +370,7 @@ func _tap_door_mark(ex: Node, lvl: String) -> void:
 	var sp: Dictionary = ex.pano.screen_pos(float(mark["yaw"]), float(mark["pitch"]))
 	await _real_tap(sp["pos"] + Vector2(0, 50))           # on the label plate
 	await _frames(4)
-	var conf := ex.has_overlay()
+	var conf: bool = ex.has_overlay()
 	_expect(conf, "%s: the mark → the door → «not everything is solved» card" % lvl)
 	if conf:
 		await _shot("alley_door_confirm_%s" % lvl)
@@ -398,12 +402,28 @@ func _check_object_lines(ex: Node) -> void:
 	cur = ex.current_line()
 	_expect(cur.get("src", "") == "HS-ALLEY-TOWERDOOR", "another object cuts the terrace line: %s" % str(cur))
 	_expect(not ex.queued_lines().has(_g.data.hotspot("HS-ALLEY-TERRACE")["action"]["line"]), "terrace line not waiting")
+	# the rain barrel (п. 8 — opened an empty screen): a real tap opens its rendered close-up
+	var bar: Dictionary = _g.data.hotspot("HS-ALLEY-BARREL")["pos"]
+	ex.pano.look_at_angles(float(bar["yaw"]), float(bar["pitch"]))
+	await _frames(3)
+	await _real_tap(ex.pano.screen_pos(float(bar["yaw"]), float(bar["pitch"]))["pos"])
+	await _frames(5)
+	var cu: Node = _find(ex, "CloseupScreen")
+	_expect(cu != null and cu.asset == "cu_alley_barrel", "barrel: a real tap opens its close-up")
+	if cu:
+		_expect(_g.data.texture_path("cu", "cu_alley_barrel").begins_with("res://assets/cu/"), "barrel close-up: rendered picture")
+		await _shot("closeup_barrel")
+		cu.close()
+		await _frames(3)
 	ex._sub_queue.clear()
 	ex._sub_time = 0.001
 	await _frames(2)
 
 
 func _run() -> void:
+	if DisplayServer.get_name() == "headless":
+		root.size = Vector2i(1600, 720)      # the phone's landscape base (the dummy display is square otherwise)
+		await process_frame
 	var g: Node = root.get_node_or_null("Game")
 	_g = g
 	_expect(g != null, "autoload Game present")

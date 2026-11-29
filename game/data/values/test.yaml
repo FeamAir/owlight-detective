@@ -16,37 +16,46 @@ PZ-GATE-01:
   #     крупным знаком в той же зоне (size_deg не меняется, якоря панорамы те же); standard — как сейчас.
   #   tick_major_every: 3 — на шкале без цифр (С) каждая 3-я риска длиннее (линейка), цифр по-прежнему нет.
 PZ-PIER-01:
-  # engine: deduce — настройки уровня для экрана «доводы из сцены» (spec 5.2, 13.1): claims_shown — подписаны ли
-  #   доводы (на С — «Довод 1…3»); conclusions — какие выводы показать (буквы А, Б, В… движок ставит по порядку);
+  # engine: deduce — настройки уровня для экрана «доводы из сцены» (spec 5.2, 13.1):
   #   keep_right — после ошибки верные части остаются.
-  easy:   { deduce: { claims_shown: true,  conclusions: [A, B, D],    keep_right: true } }
-  normal: { deduce: { claims_shown: true,  conclusions: [A, B, C, D], keep_right: true } }
-  hard:   { deduce: { claims_shown: false, conclusions: [A, B, C, D], keep_right: true } }
+  # engine: v1.4 (spec 5.2, 14.4; круглый стол 29.11 п. 4):
+  #   claims_shown: true на ВСЕХ уровнях (доводы подписаны и на С; сложность С — обманки, нет отметок, «Неверно»).
+  #   auto_conclusion — выбора вывода больше нет: когда три довода верны, вывод проявляется сам в строке вопроса
+  #     (text — строка, line — «Почему» на карточке решения). Кнопки «Вывод» нет; «Готово» — при трёх доводах.
+  #   conclusions: [D] — LEGACY до перехода движка на auto_conclusion: data_build.check_deduce ещё требует список,
+  #     а старый экран с одним вариантом не даёт выбора. После перехода — удалить вместе с conclusion_keys.
+  #   seen_marks — отметка «рассмотрено» (чернильная точка): Л, Н — да; С — нет.
+  easy:   { deduce: { claims_shown: true, conclusions: [D], keep_right: true, seen_marks: true } }
+  normal: { deduce: { claims_shown: true, conclusions: [D], keep_right: true, seen_marks: true } }
+  hard:   { deduce: { claims_shown: true, conclusions: [D], keep_right: true, seen_marks: false } }
   # engine: логика экрана deduce, одинакова на всех уровнях (spec 5.2 «Решение», «Обратная связь»).
   #   Детали (detail) и реплики-наблюдения (look) — у предметов в puzzles/layouts.yaml.
-  #   answer: для каждого довода — какие детали его доказывают (засчитывается любая из списка, если она есть на уровне);
-  #     на С доводы без подписей: три выбранные детали должны покрыть rain, dry, from_below по одной.
+  #   answer: для каждого довода — какие детали его доказывают (засчитывается любая из списка, если она есть на уровне).
   #   wrong_rules: имя правила ошибки для довода → progression.yaml PZ-PIER-01 feedback_rules. Сначала по детали,
   #     потом по роли детали (roles), иначе other.
+  # v1.4: брезент (wet_tarp) убран из сцены; плащ (oilskin_wet) — на всех уровнях (эталон «мокрое под дождём»
+  #   и обманка для довода 2); новая деталь С eave_dry — сухие доски под навесом сарая (обманка для довода 2).
   deduce_logic:
     question: pz.pier01.question
     claims: [rain, dry, from_below]
     answer:
-      rain:       [puddle, full_bucket, wet_leaves, wet_tarp, boards_wet, oilskin_wet, souwester_wet]
+      rain:       [puddle, full_bucket, wet_leaves, boards_wet, oilskin_wet, souwester_wet]
       dry:        [coat_top, hat_dry]
-      from_below: [hem_damp]
-      conclusion: D
-    roles: { puddle: rain, full_bucket: rain, wet_leaves: rain, wet_tarp: rain, boards_wet: rain,
+      from_below: [hem_damp]                 # отвёрнутая пола — сырая изнанка (единственная вещь на всех уровнях)
+      conclusion: D                          # LEGACY (см. conclusions выше)
+    roles: { puddle: rain, full_bucket: rain, wet_leaves: rain, boards_wet: rain,
              oilskin_wet: rain, souwester_wet: rain, coat_top: dry, hat_dry: dry, hem_damp: from_below,
-             fogged_lamp: fog }
+             fogged_lamp: fog, eave_dry: dry_cover }
     wrong_rules:
       rain:       { by_detail: { fogged_lamp: fog }, other: not_rain }
-      dry:        { by_role: { rain: wet_thing, from_below: hem_in_dry }, other: not_dry }
+      dry:        { by_detail: { eave_dry: not_coat }, by_role: { rain: wet_thing, from_below: hem_in_dry },
+                    other: not_dry }
       from_below: { by_detail: { boards_wet: boards_now }, by_role: { rain: rain_not_below, dry: dry_not_below },
                     other: not_below }
-      conclusion: wrong_conclusion           # все доводы верны, вывод нет
-    count_parts: 4                           # Н: «Неверно. Верно N из 4» (3 довода + вывод)
-    conclusion_keys: { A: pz.pier01.concl.A, B: pz.pier01.concl.B, C: pz.pier01.concl.C, D: pz.pier01.concl.D }
+    count_parts: 3                           # engine: v1.4 — Н: «Неверно. Верно N из 3» (только доводы; вывода нет)
+    auto_conclusion: { text: pz.pier01.concl.D, line: LOGIC-PIER-01, anchor: question_bar }   # engine: v1.4
+    toast_anchor: question_bar               # engine: v1.4 — «Неверно…» и ответ — в строке вопроса, сцену не закрывают
+    conclusion_keys: { D: pz.pier01.concl.D }   # LEGACY (см. conclusions)
 PZ-ALLEY-01:
   easy:   { chains: [ { id: A, side: left, dir: to_pier, prints: 6 }, { id: B, side: right, dir: to_alley, prints: 6 } ],
             overlap: none, washed_pits: 3, calibration: car_ruts, select_mode: group }
@@ -58,34 +67,67 @@ PZ-ALLEY-01:
             extra_decoys: [gull_tracks], fog_layer: true }
   answer: { fresh: [A, B], dir: { A: to_pier, B: to_alley } }
 PZ-GATE-02:
+  # engine: v1.4 (spec 5.4, 14.5; круглый стол 29.11 п. 5) — лента-бланк метеографа и выводы по времени:
+  #   copy_marks — карандашные галочки Тарна «переписано» на ленте (вечер каждого дня, который есть в журнале);
+  #     после последней лента идёт дальше без отметок — это ночь, которой нет в журнале. Не выбираются.
+  #   journal_shown — журнал виден во вкладке сравнения как легенда, даже если journal_in_pool: false (Л).
+  #   journal_sketches — у каждой строки журнала рисунок следа пера рукой Тарна (зубцы — «Дождь», черта — «Сухо»).
+  #   sample — Л: пара «образец» (сегмент ленты ↔ строка журнала) соединена чернильной скобкой; оба не выбираются.
+  #   selectable: false у сегмента — рисуется, но не выбирается (образец).
+  #   conclusions — по уровню (Б зависит от уровня; на Л три вывода); тексты — conclusion_keys.
   easy:
-    tape: { from: "13 Oct 18:00", to: "15 Oct 10:00", hour_labels_every: 3, legend: drop_icon,
-            segments: [ { id: day14, kind: dry, from: "14 Oct 06:00", to: "14 Oct 18:00" },
+    tape: { from: "12 Oct 00:00", to: "15 Oct 10:00", hour_labels_every: 3, legend: drop_icon,
+            copy_marks: ["12 Oct 18:00", "13 Oct 18:00", "14 Oct 18:00"],
+            segments: [ { id: r12, kind: rain, from: "12 Oct 14:00", to: "12 Oct 16:30", height: low, selectable: false },
+                        { id: day14, kind: dry, from: "14 Oct 06:00", to: "14 Oct 18:00" },
                         { id: night, kind: rain, from: "14 Oct 23:15", to: "15 Oct 02:00", height: high } ] }
-    journal_in_pool: false
+    journal: [j12_rain, j13_dry, j14_dry]
+    journal_in_pool: false          # журнал — легенда, не фрагмент
+    journal_shown: true             # engine: v1.4
+    journal_sketches: true          # engine: v1.4
+    sample: { tape: r12, journal: j12_rain }   # engine: v1.4 — образец «12.10 в журнале ↔ на ленте»
     notes: [coat_folded, hat_dry, top_dry, hem_damp, puddle]
     fragments_marked: true
+    conclusions: [A_evening, C_during_rain, D_after_rain_end]                    # engine: v1.4 — три вывода, без Б
     answer: { rain: [night], items_any: [top_dry, hat_dry], conclusion: D }
   normal:
     tape: { from: "12 Oct 00:00", to: "15 Oct 10:00", hour_labels_every: 3, legend: journal,
+            copy_marks: ["12 Oct 18:00", "13 Oct 18:00", "14 Oct 18:00"],
             segments: [ { id: r12, kind: rain, from: "12 Oct 14:00", to: "12 Oct 16:30", height: low },
                         { id: night, kind: rain, from: "14 Oct 23:15", to: "15 Oct 02:00", height: high } ] }
     journal: [j12_rain, j13_dry, j14_dry]
+    journal_sketches: true          # engine: v1.4
     notes: [coat_folded, hat_dry, top_dry, hem_damp, puddle, leaves_wet, bucket_full]
+    conclusions: [A_evening, B_late_evening, C_during_rain, D_after_rain_end]    # engine: v1.4 — Б без ворот
     answer: { rain: [night], items_any: [top_dry, hat_dry], conclusion: D }
   hard:
     tape: { from: "10 Oct 00:00", to: "15 Oct 10:00", hour_labels_every: 6, legend: journal,
+            copy_marks: ["10 Oct 18:00", "11 Oct 18:00", "12 Oct 18:00", "13 Oct 18:00", "14 Oct 18:00"],
             segments: [ { id: r10, kind: rain, from: "10 Oct 06:00", to: "10 Oct 09:00", height: medium },
                         { id: r12, kind: rain, from: "12 Oct 14:00", to: "12 Oct 16:30", height: low },
                         { id: night_start, kind: rain_start, at: "14 Oct 23:15" },
                         { id: night_mid,   kind: rain, from: "14 Oct 23:15", to: "15 Oct 02:00" },
                         { id: night_end,   kind: rain_end, at: "15 Oct 02:00" } ] }
     journal: [j10_rain, j11_dry, j12_rain, j13_dry, j14_dry, j14_forecast]
+    journal_sketches: false         # engine: v1.4 — на С легенду выводят по часам
     notes: [coat_folded, hat_dry, top_dry, hem_damp, puddle, leaves_wet, bucket_full]
     extra_docs: [SNAP-GATE-TAPE]   # выбираемые фрагменты снимка — отметки marks_14 / marks_15 (17:30, 23:10, 08:55), все ложные
+    conclusions: [A_evening, B_gate_night, C_during_rain, D_after_rain_end]      # engine: v1.4 — Б «около 23:10, ворота»
     answer: { rain: [night_end], items_any: [top_dry, hat_dry], conclusion: D }
-  conclusions: [A_all_night, B_before_rain, C_during_rain, D_after_rain]
-  all: { rain_end: "02:00", rain_end_words: { ru: "двух", en: "two" },   # engine: параметры LOGIC-GATE-02 / CL-RAIN
+  # engine: v1.4 — ID вывода → строка. Сейчас data_build и старый экран берут строку по первой букве
+  #   (pz.gate02.concl.<буква>), поэтому B_late_evening и B_gate_night до перехода показывают старый текст Б.
+  #   Буквы на экране — по порядку в списке уровня (на Л: А, Б, В), а не из текста строки.
+  conclusion_keys: { A_evening: pz.gate02.concl.A, B_late_evening: pz.gate02.concl.B_late,
+                     B_gate_night: pz.gate02.concl.B_gate, C_during_rain: pz.gate02.concl.C,
+                     D_after_rain_end: pz.gate02.concl.D }
+  all: { rain_start: "23:15", rain_end: "02:00", rain_end_words: { ru: "двух", en: "two" },   # engine: параметры LOGIC-GATE-02 / CL-RAIN / выводов
+         gate_night: "23:10",       # engine: v1.4 — {gate_night} в выводе Б (С); = SNAP-GATE-TAPE.marks_14[1]; должно быть < rain_start
+         sheet: meteograph_weekly,  # engine: v1.4 — бланк: шапка «МЕТЕОГРАФ · ЛЕНТА НЕДЕЛЬНАЯ», станция, красно-коричневая
+                                    #   часовая сетка, крупные даты у полуночи, луна/солнце на шкале, ночь затенена,
+                                    #   легенда на левом поле закреплена (облако с каплями — дождь; флажок — ветер), перо в конце
+         sheet_station: "Совиный Холм",   # [ТЕСТ] подпись станции в шапке (строка движка; EN — "Owl Hill")
+         tape_screen_share: 0.6,    # engine: v1.4 — лента занимает 60 % высоты экрана сравнения (верхняя часть)
+         date_jump: true,           # engine: v1.4 — кнопки «12 · 13 · 14 · 15» под лентой (по дням ленты уровня)
          # engine: роли фрагментов для реакций (5.4, «Обратная связь»); фрагменты ленты и журнала без роли —
          #   tape_wrong / journal, отметки ленты ворот (С) — decoy_doc
          roles: { hem_damp: hem, puddle: rain_evidence, leaves_wet: rain_evidence, bucket_full: rain_evidence,

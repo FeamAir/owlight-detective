@@ -206,3 +206,28 @@ func test_no_closeup_is_an_empty_screen() -> void:
 		var mean: float = lum.reduce(func(s: float, v: float) -> float: return s + v, 0.0) / lum.size()
 		var sd := sqrt(lum.reduce(func(s: float, v: float) -> float: return s + (v - mean) * (v - mean), 0.0) / lum.size())
 		check(sd > 0.06, "%s: the picture is not an empty screen (luminance sd %.3f)" % [a, sd])
+
+
+## Playtest 29.11 (п. 7): variants of a line for repeated taps — line first, then `lines` in turn, never the same
+## line twice in a row; the turn is kept in the save.
+func test_repeated_taps_cycle_line_variants() -> void:
+	var st := new_state("normal")
+	var spec := {"line": "DLG-A", "lines": ["DLG-B", "DLG-C"]}
+	var got: Array = []
+	for i in 7:
+		got.append(Interactions.cycle_line(st, "HS-X", spec))
+	eq(got, ["DLG-A", "DLG-B", "DLG-C", "DLG-A", "DLG-B", "DLG-C", "DLG-A"], "line, then the variants in turn")
+	for i in range(1, got.size()):
+		check(got[i] != got[i - 1], "no repeat in a row at %d" % i)
+	eq(Interactions.cycle_line(st, "HS-Y", {"line": "DLG-A"}), "DLG-A", "one line: always it")
+	eq(Interactions.cycle_line(st, "HS-Y", {"line": "DLG-A"}), "DLG-A", "one line: again")
+	eq(Interactions.cycle_line(st, "HS-Z", {"lines": ["DLG-B", "DLG-C"]}), "DLG-B", "only variants: the first")
+	var st2 := GameState.new(data, "normal")
+	eq(st2.from_dict(JSON.parse_string(JSON.stringify(st.to_dict()))), "", "save loads")
+	eq(Interactions.cycle_line(st2, "HS-X", spec), "DLG-B", "the turn survives save/load")
+	# the real locked terrace door: one line per tap (variants come from the script writer later)
+	var r1 := Interactions.tap_hotspot(st, "HS-ALLEY-TERRACE")
+	var r2 := Interactions.tap_hotspot(st, "HS-ALLEY-TERRACE")
+	eq(r1["lines"].size(), 1, "terrace: one line")
+	eq(r2["lines"], r1["lines"], "terrace without variants: the same line")
+	eq(r1["hotspot"], "HS-ALLEY-TERRACE", "result names its zone (subtitle source)")

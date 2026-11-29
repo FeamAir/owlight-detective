@@ -322,11 +322,12 @@ flowchart LR
 **Канон текстов среза — этот раздел.** Если текст реплики в карточке раздела 5 или в `test-set-01.md` расходится с разделом 4, верен раздел 4.
 Имена в EN: Clara West, Aurelius Tarn, Martha, Veronica, Felix Rom, Julian, Dr Cord, Ida (библия 4).
 
-### 4.1. Пролог (кадры П-1…П-6)
+### 4.1. Вступление-слайдшоу (v1.4, круглый стол 29.11, п. 1; было — пролог П-1…П-6)
 
-Режим: экран диалога в режиме «кадр-фон» (дизайн 3.4): иллюстрация вместо панорамы, портреты не показываются, если говорящий в кадре; имя — на плашке. Мысли — курсив.
+7 слайдов, ~30 с, автопроигрывание под одну мелодию; тап — к следующему слайду, «Пропустить» есть всегда (при повторном прохождении — сразу). Текст на экране накладывает движок (RU/EN), на картинках надписей нет; почерк Тарна и Клары — шрифт поверх бумаги. Скорость чтения — не больше ~15 знаков RU в секунду. Голос (временный синтез) — только у реплик персонажей; титры без голоса. Раскадровка (что видно, звук, переходы) — `docs/round-tables/2026-11-29/writer.md`, 1.2; слайды — рендеры 3D-макета под шейдером «открытка» (решение 1).
+**Fair play:** ни на одном слайде нет читаемых часов (станция, башня, поезд); билет только под углом; донце совы видно отчётливо не меньше 2,5 с (LL-1, автоснимок `SNAP-OWL-BASE`). Время прибытия поезда — ответ `GATE-03`.
 
-**DLG-INTRO-001** — П-1, ТАРН (письмо), режим чтения документа, почерк Тарна, портрета нет. Утв. (RU — библия 5).
+**DLG-INTRO-001** — полный текст письма: документ в блокноте и режим чтения документа, почерк Тарна, портрета нет. На слайде С-2 проявляются только две строки (`031`, `032`). Утв. (RU — библия 5).
 
 | RU | EN |
 |---|---|
@@ -342,55 +343,153 @@ flowchart LR
 
 Пометка переводчику: «смотрит» / «умеете смотреть» — в EN пара "watching" / "how to look"; смысл (Тарн хвалит взгляд девочки) важнее повтора слова. «Вы» — дистанция письма (библия 3), в EN — сдержанный тон без сокращений.
 
-| ID | Кадр | Говорящий / экран | RU | EN | Статус |
+**Реплики слайдов** (порядок = порядок показа):
+
+| ID | Слайд | Говорящий / экран | RU | EN | Статус |
 |---|---|---|---|---|---|
-| DLG-INTRO-002 | П-1 | КЛАРА (мысли), кадр-фон | «Двадцать шесть лет ни слова. И вдруг — билет.» | "Twenty-six years without a word. And now a ticket." | утв. |
-| — | П-2 | крупный план донца совы, без реплики | — | — | — |
-| DLG-INTRO-003 | П-3 | МАРТА, кадр-фон (обе в кадре) | «Госпожа Вест? Из страхового общества?» | "Miss West? From the insurance company?" | утв. |
-| DLG-INTRO-004 | П-3 | КЛАРА | «Она самая. А где господин Тарн?» | "That's me. And where is Mr Tarn?" | утв. |
-| DLG-INTRO-005 | П-3 | МАРТА | «Потому я здесь, а не он. В семь утра кабинет пуст. Постель не тронута.» | "That's why I'm here and he isn't. At seven this morning his study was empty. The bed hadn't been slept in." | утв. |
-| DLG-INTRO-006 | П-3 | КЛАРА | «Полиция знает?» | "Do the police know?" | утв. |
-| DLG-INTRO-007 | П-3 | МАРТА | «Звонили. Инспектор говорит: старики любят гулять. Велит ждать двое суток.» | "We rang them. The inspector says old men like to wander. We're to wait two days." | утв. |
-| DLG-INTRO-008 | П-3 | КЛАРА | «А вы что думаете?» | "And what do you think?" | утв. |
-| DLG-INTRO-009 | П-3 | МАРТА | «Сорок лет служу в этом доме. Хозяин не уходит, не допив чай.» | "Forty years I've served this house. The master doesn't walk off and leave his tea." | утв. |
-| DLG-INTRO-010 | П-4 | КЛАРА, кадр-фон | «Как вы меня узнали?» | "How did you recognise me?" | утв. |
-| DLG-INTRO-011 | П-4 | МАРТА | «Вчера он показал мне газету с вашим снимком. Сказал: "Если утром меня не будет, встретишь её с поезда".» | "Yesterday he showed me a newspaper with your picture. He said, 'If I'm not here in the morning, meet her off the train.'" | утв. |
-| DLG-INTRO-012 | П-4 | МАРТА | «Я решила, шутит.» | "I thought he was joking." | утв. |
-| DLG-INTRO-013 | П-4 | КЛАРА (мысли) | «Газета с моим снимком. Значит, он за мной следил.» | "A newspaper with my picture. So he's been keeping an eye on me." | утв. |
-| DLG-INTRO-014 | П-4 | КЛАРА | «Кто ночевал в доме?» | "Who stayed in the house last night?" | утв. |
-| DLG-INTRO-015 | П-4 | МАРТА | «Дочь, Вероника. Племянник, Юлиан. Доктор Корд. Барышня Ида, что пишет каталог. И секретарь, Феликс Ром.» | "His daughter, Veronica. His nephew, Julian. Dr Cord. Miss Ida, who's doing the catalogue. And the secretary, Felix Rom." | утв. |
-| DLG-INTRO-016 | П-4 | МАРТА | «Только Феликс ездил вечером в город. Вернулся последним автобусом.» | "Only Felix went into town last night. He came back on the last bus." | утв. |
-| DLG-INTRO-017 | П-5 | КЛАРА, кадр-фон: дорога вдоль озера, вдали башня и мостки | «Башенные часы стоят?» | "Has the tower clock stopped?" | утв. |
-| DLG-INTRO-018 | П-5 | МАРТА | «Давно. Хозяин никого туда не пускает.» | "Long ago. The master lets no one up there." | утв. |
-| DLG-INTRO-028 | П-5 | МАРТА; на кадре пальто — светлое пятно на мостках вдали | «Видите светлое на мостках? Это его пальто. Я заметила с дороги, когда ехала за вами.» | "See that pale shape on the pier? That's his coat. I spotted it from the road on my way to fetch you." | утв. (новая) |
-| DLG-INTRO-029 | П-5 | КЛАРА (вслух) | «Пусть лежит, как лежит. Я посмотрю сама.» | "Let it lie where it is. I'll look at it myself." | утв. (новая) |
+| — | С-1 «Контора» | титры (ключи ниже), голоса нет | — | — | — |
+| DLG-INTRO-031 | С-2 «Письмо» | ТАРН, почерк проявляется чернилами; голос временный | «Если меня не будет на платформе, значит, я был прав…» | "If I am not on the platform, then I was right…" | утв. (v1.4, строка из `001`) |
+| DLG-INTRO-032 | С-2 | ТАРН, почерк | «Сову возьмите с собой. А. Т.» | "Bring the owl. A. T." | утв. (v1.4, строка из `001`) |
+| DLG-INTRO-002 | С-3 «Сова» | КЛАРА (мысли); донце совы крупно | «Двадцать шесть лет ни слова. И вдруг — билет.» | "Twenty-six years without a word. And now a ticket." | утв. |
+| DLG-INTRO-033 | С-4 «Поезд» | КЛАРА, почерк на странице блокнота (карандаш) | «Дело Тарна. Улик: 0. Версий: уже три.» | "The Tarn case. Clues: 0. Theories: three already." | утв. (v1.4) |
+| DLG-INTRO-030 | С-5 «Платформа» | МАРТА (в кадре) | «Госпожа Вест? Хозяина нет с ночи.» | "Miss West? The master's been gone since last night." | утв. (v1.4) |
+| DLG-INTRO-028 | С-6 «Дорога у озера» | МАРТА; на кадре пальто — светлое пятно на мостках вдали | «Видите светлое на мостках? Это его пальто.» | "See that pale shape on the pier? That's his coat." | утв. (v1.4 — сокращена) |
+| DLG-INTRO-029 | С-6 | КЛАРА (вслух) | «Пусть лежит, как лежит. Я посмотрю сама.» | "Let it lie where it is. I'll look at it myself." | утв. |
+| — | С-7 «Ворота» | титр; растворение в VP-GATE-1, Марта у машины | — | — | — |
 
-Нумерация 028–029 стоит вне порядка, как 027 (библия 5 объясняет, почему ID не перенумеровываются). Реплики перенесены из П-4 в П-5: пальто должно быть видно на кадре, а «Марта говорила о пальто у озера» (`HINT-NAV-PIER01-A1`) теперь опирается на реальные слова.
-**Что эти две реплики дают для fair play** (библия 6.2, 09:00–10:15): `028` — Марта видела пальто только с дороги, из машины; `029` — Клара сама просит ничего не трогать, поэтому до неё к мосткам никто не спускается. Свежие следы на тропе (`ALLEY-01`) не могут принадлежать ни Марте, ни кому-то из дома, пришедшему «посмотреть». Вывода реплики не делают: что пальто сухое, Клара узнаёт только на мостках.
+**Титры слайдов** (строки интерфейса `ui/strings.yaml`, без аудио; в счёт реплик не входят):
 
-### 4.2. Разговор у ворот (после установочного кадра П-6)
+| Ключ | Слайд | RU | EN |
+|---|---|---|---|
+| intro.s1.title | С-1, крупно | «Клара Вест. Страховое общество "Атлас"» | "Clara West. Atlas Assurance" |
+| intro.s1.sub | С-1, через 1,5 с | «Ищет подлоги в бумагах. Мечтает о настоящем деле.» | "Hunts for fraud in paperwork. Dreams of a real case." |
+| intro.s2.saved | С-2, значок внизу | «Письмо — в блокноте» | "Letter saved to notebook" |
+| intro.s7.title | С-7 | «Совиный Холм. 15 октября» | "Owl Hill. 15 October" |
+| intro.skip | всегда | «Пропустить» | "Skip" |
 
-**Рекомендация (согласовать с дизайнером):** кадр П-6 — установочная иллюстрация (Вероника и Феликс у ворот), затем разговор идёт на **обычном экране диалога с портретами** (дизайн 3.9) поверх размытой панорамы VP-GATE-1. Так срез показывает владельцу основной экран диалога: портреты, эмоции, журнал реплик. Запасной вариант — как в дизайне 3.4: весь разговор в режиме «кадр-фон».
+Пометки переводчику: `033` — запись карандашом, «Версий: уже три» — самоирония (версий больше, чем улик); `030` — "the master" (слуги о Тарне). `031` обрывается многоточием: на слайде только начало строки письма, полный текст — `001`.
 
-| ID | Говорящий | Портрет слева (эмоция) | Портрет Клары справа | RU | EN | Статус |
-|---|---|---|---|---|---|---|
-| DLG-INTRO-019 | ВЕРОНИКА | Вероника — нейтральная, холодная | приглушён | «Марта сказала, вы из страховой. Отец не мог выбрать день удачнее.» | "Martha says you're from the insurers. Father couldn't have picked a better day." | утв. |
-| DLG-INTRO-020 | КЛАРА | Вероника приглушена | спокойная | «Он выбрал его неделю назад.» | "He picked it a week ago." | утв. |
-| DLG-INTRO-021 | ВЕРОНИКА | напряжённая | приглушён | «Полиция считает, что он гуляет. Мне хочется в это верить.» | "The police think he's out walking. I'd like to believe that." | утв. |
-| DLG-INTRO-022 | КЛАРА | приглушена | спокойная | «Тогда помогу вам в этом убедиться. Или нет.» | "Then I'll help you make sure of it. Or not." | утв. |
-| DLG-INTRO-023 | ФЕЛИКС | Феликс — «услужливая улыбка» (смена собеседника растворением 0,2 с) | приглушён | «Феликс Ром, секретарь. Ключи, бумаги, расписание — всё ко мне.» | "Felix Rom, secretary. Keys, papers, appointments — all come to me." | утв. |
-| DLG-INTRO-024 | ФЕЛИКС | напряжённая / скрытная | приглушён | «Страховая проверка? Странно. Хозяин мне не говорил.» | "An insurance inspection? Odd. The master never mentioned it." | утв. |
-| DLG-INTRO-025 | ФЕЛИКС | услужливая улыбка | приглушён | «Кабинет, увы, заперт. Ключ хозяин носит с собой.» | "The study is locked, I'm afraid. The master keeps the key on him." | утв. |
-| DLG-INTRO-027 | ФЕЛИКС | услужливая улыбка | приглушён | «Запасные — в ящике в сторожке. Но на днях хозяин сменил код ящика. Мне не сказал.» | "The spares are in the key box in the gatehouse. But the master changed its code the other day. He didn't tell me." | утв. |
-| DLG-INTRO-026 | КЛАРА (мысли) | собеседников нет (ушли к дому) | задумчивая, курсив | «Ворота видят всех, кто уходит ночью. Начну отсюда.» | "The gate sees everyone who leaves at night. I'll start here." | утв. |
+**Что ушло из пролога (v1.4).** Линейный разговор в машине и у ворот отменён. Реплики `006–018` с теми же ID и текстами переехали в темы разговора с Мартой у ворот (4.2); `019–027` — в разговор у фонтана. `028` сокращена: «Я заметила с дороги…» перешло в тему «Пальто на мостках» (`GATEM-050`).
+**Архив:** `DLG-INTRO-003` («Госпожа Вест? Из страхового общества?»), `004` («Она самая. А где господин Тарн?»), `005` («Потому я здесь, а не он…») больше не звучат: их заменили `030` и `GATEM-020/021`. В разделе 4 их нет; в `lines_ru_en.yaml` они остаются со `status: draft` и пометкой `note: ARCHIVE v1.4`, пока на них ссылаются старые данные (`events.yaml` кадр F3, `notebook.yaml` факты Марты, `smoke_ui.gd`). Тест `test_line_count_matches_spec` считает их черновиками, а не утверждёнными. Удалить вместе с переходом на новое вступление; факт «кабинет пуст» в карточке Марты — из `GATEM-021`.
 
-Пометка переводчику: `023` «расписание» — распорядок дня хозяина, не расписание поездов ("appointments"). `027` — речь о коде ящика, не двери сторожки; "its code" должно однозначно относиться к ящику.
+Нумерация вне порядка (028–033 после 027) сохраняется: ID не перенумеровываются (библия 5).
+**Fair play** (библия 6.2, 09:00–10:15): `028` — Марта видела пальто только с дороги, из машины; `029` — Клара сама просит ничего не трогать; при прощании у ворот Марта в любом случае говорит, что к озеру с утра никто не ходил (`GATEM-090`). Свежие следы на тропе (`ALLEY-01`) не могут принадлежать ни Марте, ни кому-то из дома, пришедшему «посмотреть». Вывода реплики не делают: что пальто сухое, Клара узнаёт только на мостках.
 
-После `026` — растворение в панораму (рукава пальто в нижнем крае), обучение. Вероника, Феликс и Марта в панорамах среза не стоят: они ушли в дом.
+### 4.2. Разговоры с выбором тем (v1.4, круглый стол 29.11, п. 2–3)
+
+Экран диалога с портретами (дизайн 3.9, `designer.md` п. 7): тап по фигуре → вступление (автоматически, один раз) → список тем (кнопки ≤ 18 знаков RU). Спрошенная тема гаснет с галочкой, новая отмечена «новое» (`UI-TOPIC-NEW`). Кнопка прощания есть **всегда**; обязательных тем нет — всё, без чего нельзя играть, персонаж говорит при прощании или есть в мире (правило левел-дизайна 5.1 п. 2). Невыбранная тема переезжает вместе с персонажем (Марта у ворот → у крыльца → кухня). Данные — `people/npcs.yaml` (левел-дизайн), узлы `kind: topic` в `progression.yaml`.
+
+**Схема ID.** Реплики: `DLG-GATEM-0xx` — Марта у ворот, `DLG-FOUNT-0xx` — Вероника и Феликс у фонтана, `DLG-PORCH-0xx` — Марта у крыльца; `001–009` — вступление, `010–069` — темы (десяток на тему), `090–099` — прощание. Прежние реплики `DLG-INTRO-006…027` входят в темы с теми же ID и текстами. Темы: `<NPC>.<тема>` (например `MARTHA.gatehouse`), подпись кнопки — ключ `topic.<npc>.<тема>` в `ui/strings.yaml` (таблица 4.2.4).
+
+#### 4.2.1. Марта у ворот (VP-GATE-1, у машины перед воротами; цель `G-00`)
+
+| ID | Тема / когда | Говорящий (эмоция) | RU | EN | Статус |
+|---|---|---|---|---|---|
+| DLG-GATEM-001 | вступление | МАРТА (neutral) | «Приехали. Довезти вас до крыльца?» | "Here we are. Shall I drive you up to the door?" | утв. (v1.4) |
+| DLG-GATEM-002 | вступление | КЛАРА (calm) | «Нет, я отсюда. Сыщик осматривает всё с самых ворот.» | "No, I'll start here. A detective takes everything in from the gate onwards." | утв. (v1.4) |
+| DLG-GATEM-003 | вступление | МАРТА (surprised) | «Сыщик? Я думала, вы из страховой.» | "A detective? I thought you were from the insurers." | утв. (v1.4) |
+| DLG-GATEM-004 | вступление | КЛАРА (calm) | «Из страховой — по службе. Сыщик — по призванию.» | "The insurers are my job. Detective is my calling." | утв. (v1.4) |
+| DLG-GATEM-020 | MARTHA.what | МАРТА (upset) | «В семь я постучала к хозяину — заперто.» | "At seven I knocked at the master's door. Locked." | утв. (v1.4) |
+| DLG-GATEM-021 | MARTHA.what | МАРТА (upset) | «Заглянула с террасы: кабинет пуст, постель не тронута.» | "I looked in from the terrace. The study was empty, the bed not slept in." | утв. (v1.4) |
+| DLG-INTRO-006 | MARTHA.what | КЛАРА (calm) | «Полиция знает?» | "Do the police know?" | утв. |
+| DLG-INTRO-007 | MARTHA.what | МАРТА (neutral) | «Звонили. Инспектор говорит: старики любят гулять. Велит ждать двое суток.» | "We rang them. The inspector says old men like to wander. We're to wait two days." | утв. |
+| DLG-INTRO-008 | MARTHA.what | КЛАРА (calm) | «А вы что думаете?» | "And what do you think?" | утв. |
+| DLG-INTRO-009 | MARTHA.what | МАРТА (neutral) | «Сорок лет служу в этом доме. Хозяин не уходит, не допив чай.» | "Forty years I've served this house. The master doesn't walk off and leave his tea." | утв. |
+| DLG-GATEM-010 | MARTHA.who | МАРТА (neutral) | «Марта Ленц, экономка. Хозяин велел вас встретить.» | "Martha Lenz, housekeeper. The master told me to meet you." | утв. (v1.4) |
+| DLG-INTRO-010 | MARTHA.who | КЛАРА (calm) | «Как вы меня узнали?» | "How did you recognise me?" | утв. |
+| DLG-INTRO-011 | MARTHA.who | МАРТА (neutral) | «Вчера он показал мне газету с вашим снимком. Сказал: "Если утром меня не будет, встретишь её с поезда".» | "Yesterday he showed me a newspaper with your picture. He said, 'If I'm not here in the morning, meet her off the train.'" | утв. |
+| DLG-INTRO-012 | MARTHA.who | МАРТА (neutral) | «Я решила, шутит.» | "I thought he was joking." | утв. |
+| DLG-INTRO-013 | MARTHA.who | КЛАРА (мысли, thoughtful) | «Мой снимок в газете. Он за мной следил. Лестно. И странно.» | "My picture in the paper. He's been keeping an eye on me. Flattering. And odd." | утв. (v1.4 — характер) |
+| DLG-INTRO-014 | MARTHA.guests | КЛАРА (calm) | «Кто ночевал в доме?» | "Who stayed in the house last night?" | утв. |
+| DLG-INTRO-015 | MARTHA.guests | МАРТА (neutral) | «Дочь, Вероника. Племянник, Юлиан. Доктор Корд. Барышня Ида, что пишет каталог. И секретарь, Феликс Ром.» | "His daughter, Veronica. His nephew, Julian. Dr Cord. Miss Ida, who's doing the catalogue. And the secretary, Felix Rom." | утв. |
+| DLG-INTRO-016 | MARTHA.guests | МАРТА (neutral) | «Только Феликс ездил вечером в город. Вернулся последним автобусом.» | "Only Felix went into town last night. He came back on the last bus." | утв. |
+| DLG-GATEM-030 | MARTHA.guests | КЛАРА (мысли, thoughtful) | «Пятеро. Один уезжал. Записываю — пока без выводов.» | "Five of them. One went out. Noted — no conclusions yet." | утв. (v1.4) |
+| DLG-GATEM-040 | MARTHA.gatehouse | МАРТА (neutral) | «Сторожа у нас нет. Там хозяйские самописцы. Он говорит, ворота сами всё помнят.» | "We've no gatekeeper. The master keeps his recorders in there. He says the gate remembers everything itself." | утв. (v1.4) |
+| DLG-GATEM-041 | MARTHA.gatehouse | МАРТА (neutral) | «А дверь заперта его загадкой. Говорит: умный гость откроет сам.» | "And the door's locked with one of his puzzles. He says a clever guest will open it." | утв. (v1.4) |
+| DLG-GATEM-042 | MARTHA.gatehouse | КЛАРА (calm) | «Значит, умный гость приехал вовремя.» | "Then the clever guest has arrived just in time." | утв. (v1.4) |
+| DLG-GATEM-050 | MARTHA.coat | МАРТА (guarded) | «Я его только с дороги видела. Не остановилась: хозяин велел встретить поезд.» | "I only saw it from the road. I didn't stop — the master told me to meet the train." | утв. (v1.4) |
+| DLG-GATEM-051 | MARTHA.coat | МАРТА (guarded) | «В доме про него ещё не знают.» | "No one in the house knows about it yet." | утв. (v1.4) |
+| DLG-GATEM-052 | MARTHA.coat | КЛАРА (calm) | «Пусть пока так и будет. Я посмотрю первой.» | "Let's keep it that way. I'll look first." | утв. (v1.4) |
+| DLG-GATEM-060 | MARTHA.letter | МАРТА (neutral) | «Его рука. Седьмого он сам отвёз письма на почту. Обычно туда хожу я.» | "His hand. On the seventh he took the letters to the post himself. Usually I'm the one who goes." | утв. (v1.4; библия 6.1) |
+| DLG-GATEM-061 | MARTHA.letter | КЛАРА (мысли, thoughtful) | «Сам — ни экономке, ни секретарю. Кому в доме он не доверял?» | "Himself — not the housekeeper, not the secretary. Who in the house didn't he trust?" | утв. (v1.4) |
+| DLG-INTRO-017 | MARTHA.tower | КЛАРА (calm) | «Башенные часы стоят?» | "Has the tower clock stopped?" | утв. |
+| DLG-INTRO-018 | MARTHA.tower | МАРТА (neutral) | «Давно. Хозяин никого туда не пускает.» | "Long ago. The master lets no one up there." | утв. |
+| DLG-GATEM-091 | прощание, всегда (1) | МАРТА (neutral) | «Сторожку гляньте. Там хозяйские самописцы.» | "Have a look in the gatehouse. The master's recorders are in there." | утв. (v1.4) |
+| DLG-GATEM-090 | прощание, всегда (2) | МАРТА (neutral) | «Пойду скажу в доме, что вы приехали. К озеру с утра никто не ходил — и пусть не ходят.» | "I'll tell the house you've arrived. No one's been down to the lake this morning — and no one will." | утв. (v1.4) |
+| DLG-GATEM-092 | прощание, всегда (3) | МАРТА (neutral) | «Вероника и господин Ром выйдут к вам к фонтану.» | "Veronica and Mr Rom will come out to meet you at the fountain." | утв. (v1.4) |
+| DLG-INTRO-026 | прощание, всегда (4), Марта уже у машины | КЛАРА (мысли, thoughtful) | «Ворота помнят, кто уходил ночью. Отличное место для начала великого дела.» | "The gate remembers who left in the night. A fine place to start a great case." | утв. (v1.4 — характер) |
+
+Что открывают темы (для `npcs.yaml`, решает левел-дизайн): `MARTHA.what` → вопрос `Q-STUDY` и факты карточки «Марта»; `MARTHA.who` → карточка «Марта»; `MARTHA.guests` → «Люди» (пятеро; у Феликса — «ездил в город, вернулся последним автобусом», LL-5); `MARTHA.gatehouse` → цель `G-01`; `MARTHA.coat` — поддержка `S-01`; `MARTHA.letter` — факт в карточке «Тарн»; `MARTHA.tower` — без последствий (`Q-TOWER` появляется у двери башни, как раньше). Прощание → событие `EV-MARTA-DRIVE` (Марта уезжает к дому на глазах игрока; колея на развилке свежая), закрывает `G-00`, ставит `G-01`, если её ещё нет.
+**Fair play без тем:** «Тарна нет» — слайд С-5; цель «сторожка» — `GATEM-091`; «к озеру никто не ходил» — `028/029` и `GATEM-090`. **Тема про кадку в срезе не даётся** (решение 2: иначе обход `GATE-02`; запись Марты о кадке — в доме, `KIT-01`).
+Пометки переводчику: `GATEM-002/004` — игра в «сыщика» без отсылок к книгам; "calling" = призвание. `GATEM-030` «Записываю» — в блокнот, карандашом (мотив «факты — чернилами, версии — карандашом», библия 3). `GATEM-090` — обещание Марты, не приказ: "no one will".
+
+#### 4.2.2. Вероника и Феликс у фонтана (VP-ALLEY-1, после `EV-MARTA-DRIVE`)
+
+Один экран, два портрета, отвечает тот, кого касается тема. Пока игрок не простился с Мартой, они не выходят (иначе «Марта сказала» в `019` не работает).
+
+| ID | Тема / когда | Говорящий (эмоция) | RU | EN | Статус |
+|---|---|---|---|---|---|
+| DLG-INTRO-019 | вступление | ВЕРОНИКА (neutral) | «Марта сказала, вы из страховой. Отец не мог выбрать день удачнее.» | "Martha says you're from the insurers. Father couldn't have picked a better day." | утв. |
+| DLG-INTRO-020 | вступление | КЛАРА (calm) | «Он выбрал его неделю назад.» | "He picked it a week ago." | утв. |
+| DLG-INTRO-021 | VERONICA.father | ВЕРОНИКА (guarded) | «Полиция считает, что он гуляет. Мне хочется в это верить.» | "The police think he's out walking. I'd like to believe that." | утв. |
+| DLG-INTRO-022 | VERONICA.father | КЛАРА (calm) | «Тогда помогу вам в этом убедиться. Или нет.» | "Then I'll help you make sure of it. Or not." | утв. |
+| DLG-INTRO-023 | FELIX.who | ФЕЛИКС (smile) | «Феликс Ром, секретарь. Ключи, бумаги, расписание — всё ко мне.» | "Felix Rom, secretary. Keys, papers, appointments — all come to me." | утв. |
+| DLG-INTRO-024 | FELIX.who | ФЕЛИКС (guarded) | «Страховая проверка? Странно. Хозяин мне не говорил.» | "An insurance inspection? Odd. The master never mentioned it." | утв. |
+| DLG-FOUNT-011 | FELIX.who | КЛАРА (мысли, thoughtful) | «Секретарь, который не знал о проверке. Любопытно.» | "A secretary who didn't know about an inspection. Interesting." | утв. (v1.4) |
+| DLG-INTRO-025 | FELIX.study | ФЕЛИКС (smile) | «Кабинет, увы, заперт. Ключ хозяин носит с собой.» | "The study is locked, I'm afraid. The master keeps the key on him." | утв. |
+| DLG-INTRO-027 | FELIX.spare_keys (после FELIX.study) | ФЕЛИКС (smile) | «Запасные — в ящике в сторожке. Но на днях хозяин сменил код ящика. Мне не сказал.» | "The spares are in the key box in the gatehouse. But the master changed its code the other day. He didn't tell me." | утв. |
+| DLG-FOUNT-030 | FELIX.night | ФЕЛИКС (smile) | «Вечером я ездил в город — отправить телеграмму нотариусу. Вернулся последним автобусом.» | "In the evening I went into town to send a telegram to the notary. I came back on the last bus." | утв. (v1.4) |
+| DLG-FOUNT-090 | прощание (1) | ВЕРОНИКА (neutral) | «Я буду в доме. Марта вам всё покажет.» | "I'll be in the house. Martha will show you everything." | утв. (v1.4) |
+| DLG-FOUNT-091 | прощание (2) | ФЕЛИКС (smile) | «Понадоблюсь — я при ключах и бумагах. Как всегда.» | "If you need me, I'm with the keys and papers. As ever." | утв. (v1.4) |
+
+После прощания — `EV-FOUNT-LEAVE`: оба уходят в дом, дверь закрывается (звук). На аллее никого.
+Что открывают темы: `FELIX.study` → `Q-STUDY` (если ещё нет) и тема `FELIX.spare_keys`; `FELIX.spare_keys` → факт «код ящика сменён, Феликс его не знает» (fair play `GATE-03`; копия в мире — бирка и ящик); `FELIX.night` → алиби из его уст (LL-5, улики 6–7 акта V; та же версия, что Марте в 19:45, библия 6.2).
+Пометки переводчику: `023` «расписание» — распорядок дня хозяина, не расписание поездов ("appointments"). `027` — речь о коде ящика, не двери сторожки; "its code" должно однозначно относиться к ящику. `FOUNT-030` — Феликс лжёт гладко: тон ровный, без оправданий.
+
+#### 4.2.3. Марта у крыльца (VP-ALLEY-1, у машины; `EV-MARTA-PORCH` — первый приход на аллею после любой решённой головоломки)
+
+Марта достаёт чемодан Клары. Темы появляются по событиям; невыбранные темы ворот тоже здесь. После ключа от кабинета Марта ведёт в дом (конец среза).
+
+| ID | Тема / когда | Говорящий (эмоция) | RU | EN | Статус |
+|---|---|---|---|---|---|
+| DLG-PORCH-001 | вступление | МАРТА (neutral) | «Чемодан ваш отнесу в дом. Спрашивайте, если что.» | "I'll take your case inside. Ask if you need anything." | утв. (v1.4) |
+| DLG-PORCH-020 | MARTHA.car (сразу) | МАРТА (neutral) | «Сегодня на ней ездила только я: за вами и обратно.» | "Only I've driven it today: to fetch you and back." | утв. (v1.4) |
+| DLG-PORCH-030 | MARTHA.prints (после `ALLEY-01`) | КЛАРА (calm) | «Кто-то утром ходил к мосткам. Не вы?» | "Someone went down to the pier this morning. Not you?" | утв. (v1.4) |
+| DLG-PORCH-031 | MARTHA.prints | МАРТА (guarded) | «Не я. Я ж говорила — только с дороги видела.» | "Not me. I told you — I only saw it from the road." | утв. (v1.4) |
+| DLG-PORCH-032 | MARTHA.prints | МАРТА (guarded) | «А кто ещё — не знаю. Спросите в доме.» | "Who else — I couldn't say. Ask in the house." | утв. (v1.4) |
+| DLG-PORCH-040 | MARTHA.study (после `GATE-03`) | МАРТА (neutral) | «Нашли ключ? Кабинет в восточном крыле, я покажу.» | "Found the key? The study's in the east wing. I'll show you." | утв. (v1.4) |
+| DLG-PORCH-041 | MARTHA.study | МАРТА (neutral) | «А потом загляните ко мне на кухню. У меня со вчерашнего вечера звонок не в порядке.» | "And look in on me in the kitchen after. My bell's been playing up since last night." | утв. (v1.4) |
+
+Проверка: `PORCH-020` — эталон «свежая колея» для `ALLEY-01`, времени не называет (fair play `GATE-03`). `PORCH-030` «утром» — догадка Клары, не вывод головоломки (`ALLEY-01` доказывает только «после дождя»); Марта ответа не даёт. `PORCH-041` = `DLG-KIT-003` (звонок 20:50, библия 6.2), нового факта нет. Тема «Кадка у дома» (`PORCH-010/011` черновика) **не дана** — решение 2.
+Отложено (P2, не в данных): Феликс у ворот после ключа (`DLG-FELIX-001…004`, `writer.md` 4.2).
+
+#### 4.2.4. Подписи тем и строки обучения (`ui/strings.yaml`, без аудио)
+
+| Ключ | Тема | RU | EN |
+|---|---|---|---|
+| topic.martha.what | MARTHA.what | «Что случилось?» | "What happened?" |
+| topic.martha.who | MARTHA.who | «Кто вы?» | "Who are you?" |
+| topic.martha.guests | MARTHA.guests | «Кто ночевал?» | "Who stayed over?" |
+| topic.martha.gatehouse | MARTHA.gatehouse | «Сторожка» | "The gatehouse" |
+| topic.martha.coat | MARTHA.coat | «Пальто на мостках» | "The coat on the pier" |
+| topic.martha.letter | MARTHA.letter | «Письмо Тарна» | "Tarn's letter" |
+| topic.martha.tower | MARTHA.tower | «Башня» | "The tower" |
+| topic.martha.car | MARTHA.car | «Машина» | "The car" |
+| topic.martha.prints | MARTHA.prints | «Следы у тропы» | "Prints on the path" |
+| topic.martha.study | MARTHA.study | «Кабинет» | "The study" |
+| topic.martha.bye | прощание | «Спасибо, Марта» | "Thank you, Martha" |
+| topic.veronica.father | VERONICA.father | «Ваш отец» | "Your father" |
+| topic.felix.who | FELIX.who | «Кто вы?» | "And you are?" |
+| topic.felix.study | FELIX.study | «Кабинет» | "The study" |
+| topic.felix.keys | FELIX.spare_keys | «Запасной ключ» | "A spare key" |
+| topic.felix.night | FELIX.night | «Вчерашний вечер» | "Last night" |
+| topic.fount.bye | прощание | «Благодарю» | "Thank you" |
+| UI-TUT-11 | первый экран тем | «Выберите, о чём спросить» | "Choose what to ask" |
+| UI-TOPIC-NEW | метка новой темы | «новое» | "new" |
 
 ### 4.3. Реплики осмотра, границ и состояний
 
-Все — КЛАРА (мысли), курсив, субтитр в панораме. Каждая звучит при первом осмотре (повтор — по долгому нажатию). Новых сюжетных фактов в них нет: только то, что игрок видит. Все 26 — **утв.** (v1.1); правки сценариста к черновику левел-дизайна — в столбце «Правка». **v1.3:** + `DLG-GATE-002-E/N` (первый осмотр замка на Л и Н) и 18 наблюдений `DLG-PIER-010…027` — утв. сценаристом 28.11.
+Все — КЛАРА (мысли), курсив, субтитр в панораме. Каждая звучит при первом осмотре (повтор — по долгому нажатию). Новых сюжетных фактов в них нет: только то, что игрок видит. Все 26 — **утв.** (v1.1); правки сценариста к черновику левел-дизайна — в столбце «Правка». **v1.3:** + `DLG-GATE-002-E/N` (первый осмотр замка на Л и Н) и 18 наблюдений `DLG-PIER-010…027` — утв. сценаристом 28.11. **v1.4 (29.11):** переписаны `GATE-003/004/005/008`, `ALLEY-009/011` (характер Клары и п. 16–18 плейтеста); новые — `GATE-007B/007C`, `GATE-012-E/-N`, `GATE-012`, `GATE-013`, `ALLEY-013`, варианты дверей `ALLEY-004B/C`, `005B/C`, `008B/C`, `012B/C`, `PIER-002B/C` — утв. сценаристом 29.11.
 
 | ID | Где / когда | RU | EN | Правка |
 |---|---|---|---|---|
@@ -398,13 +497,19 @@ flowchart LR
 | DLG-GATE-002 | замок, первый осмотр | «Барабаны с цифрами. Над ними гравюра: столбики с чашами.» | "Number drums. Above them, an engraving: little pillars with bowls." | уточнено, что это гравюра; v1.3 — только С |
 | DLG-GATE-002-E | замок, первый осмотр, Л (v1.3, 5.1 п. 5) | «Барабаны с цифрами. Над каждым — столбик со своим знаком, как на воротах, и чаша сверху.» | "Number drums. Above each, a little pillar with its own sign, like the gateposts, and a bowl on top." | v1.3: «как у ворот» → «как на воротах» (иначе читается «рядом с воротами») |
 | DLG-GATE-002-N | замок, первый осмотр, Н (v1.3) | «Барабаны с цифрами. Над ними гравюра: четыре столбика, точь-в-точь ворота, на каждом чаша. А медальоны пустые.» | "Number drums. Above them, an engraving: four little pillars, just like the gateposts, each with a bowl on top. But the medallions are blank." | v1.3: «А» в конце — приглашение подставить знак, без подсказки какой |
-| DLG-GATE-003 | дорога назад | «На станцию возвращаться незачем. Всё, что мне нужно, — здесь.» | "No reason to go back to the station. Everything I need is here." | убран повтор «нужно» |
-| DLG-GATE-004 | первый вход в сторожку | «Сторожа нет. Зато два самописца.» | "No gatekeeper. Two recorders instead." | — |
-| DLG-GATE-005 | самописец ворот (`CL-GATE-2310`) | «Ворота открывали в 23:10. Ушёл?» | "The gate opened at 23:10. Did he leave?" | — (test-set) |
+| DLG-GATE-003 | дорога назад | «Назад? Сыщики не уезжают, не раскрыв дела. По крайней мере, в книгах.» | "Go back? Detectives don't leave before the case is solved. In books, at least." | v1.4 — характер (игра в сыщика + поправка) |
+| DLG-GATE-004 | первый вход в сторожку | «Сторожа нет. Зато самописцы: один на столе у окна, другой у двери.» | "No gatekeeper. Recorders instead: one on the table by the window, one by the door." | v1.4 (п. 18): называет, куда повернуться; на ящик (прямо перед глазами) отдельной реплики нет |
+| DLG-GATE-005 | самописец ворот (`CL-GATE-2310`) | «Ворота открывали в 23:10. Ушёл? Запишу эту версию. Карандашом.» | "The gate opened at 23:10. Did he leave? I'll note that theory down. In pencil." | v1.4 — характер; вводит мотив «версии — карандашом» |
 | DLG-GATE-006 | погодный самописец, до `PIER-01` | «Дождемер и флюгер. Лента тянется до самого утра.» | "A rain gauge and a wind vane. The tape runs right up to this morning." | — |
 | DLG-GATE-007 | метеожурнал | «Почерк Тарна. Каждый вечер переписывал сюда ленту. Последняя запись — за четырнадцатое.» | "Tarn's hand. He copied the tape out here every evening. The last entry is for the fourteenth." | короче |
 | DLG-GLASS-001 | метеожурнал, сразу после `007` | «Мелкий почерк. Хорошо, что очки при мне. Почти лупа.» | "Tiny handwriting. Good thing I have my glasses. Almost a magnifying glass." | — (библия 13.5) |
-| DLG-GATE-008 | бирка на ящике | «"Для гостя с поезда". Гость с поезда — это я.» | "'For the guest off the train.' That would be me." | — |
+| DLG-GATE-007B | метеожурнал, сразу после `GLASS-001`, Л и Н | «А ночи на пятнадцатое здесь нет. Она осталась только на ленте.» | "But the night before the fifteenth isn't in here. Only the tape has it." | v1.4 (п. 14, 22); рядом с записью на Л/Н нарисован след пера |
+| DLG-GATE-007C | метеожурнал, сразу после `GLASS-001`, С | «Дальше страница пустая.» | "After that, the page is blank." | v1.4 |
+| DLG-GATE-012-E | первый крупный план ленты погоды, Л | «Облако с каплями — дождь: перо поднялось, значит, лило. Сетка — часы, у полуночи — число.» | "The cloud with drops is rain: when the pen rises, it's raining. The grid is hours; at each midnight, the date." | v1.4 (п. 19в); только озвучивает легенду на поле ленты |
+| DLG-GATE-012-N | первый крупный план ленты погоды, Н | «Два пера. Верхнее трубкой связано с дождемером за окном. Как оно пишет дождь — сверю с журналом.» | "Two pens. The upper one has a tube running to the rain gauge outside. How it writes the rain — I'll check against the log." | v1.4; ключ — пара 12 октября в журнале и на ленте |
+| DLG-GATE-012 | первый крупный план ленты погоды, С | «Два пера, сетка часов, число у каждой полуночи. Что пишет каждое перо — выясню.» | "Two pens, an hour grid, a date at every midnight. What each pen writes — I'll find out." | v1.4; только устройство ленты |
+| DLG-GATE-013 | после решения `GATE-02`, только С, если есть `CL-GATE-2310`; после плашки цели | «Ворота открыли в 23:10, дождь пошёл в 23:15. Если Тарн ушёл тогда — почему его пальто сухое?» | "The gate opened at 23:10; the rain began at 23:15. If Tarn left then — why is his coat dry?" | v1.4 (решение 5): вопрос, не вывод; на Л/Н не звучит (там ленты ворот в сравнении нет) |
+| DLG-GATE-008 | бирка на ящике | «"Для гостя с поезда". Гость с поезда — это я. Собственной персоной.» | "'For the guest off the train.' That would be me. In person." | v1.4 — характер |
 | DLG-GATE-009 | ключ взят (`GATE-03`) | «Ключ с биркой "Кабинет". Тарн оставил его для меня.» | "A key tagged 'Study'. Tarn left it for me." | — |
 | DLG-GATE-010 | погодный самописец после `PIER-01` | «Пальто сухое. А лента помнит ночь.» | "The coat is dry. And the tape remembers the night." | — |
 | DLG-GATE-011 | ходики (С) | «Ходики. Идут.» | "A wall clock. Still going." | — |
@@ -412,16 +517,30 @@ flowchart LR
 | DLG-ALLEY-002 | чаша фонтана | «Вода стоит вровень со сливом. Дождь её не сбил.» | "The water sits level with the overflow hole. The rain hasn't changed it." | — |
 | DLG-ALLEY-003 | кадка | «Полна через край. Когда её вылили в последний раз?» | "Full to overflowing. When was it last emptied?" | — (ответ — запись Марты, библия 6.2, 20:00) |
 | DLG-ALLEY-004 | дверь башни | «Ни ручки, ни скважины. Заперто изнутри?» | "No handle, no keyhole. Bolted from inside?" | — (библия 7.1) |
+| DLG-ALLEY-004B | дверь башни, повтор (b) | «Стучать без толку. Изнутри ни звука.» | "No use knocking. Not a sound from inside." | v1.4 (п. 7); Тихая камера звука не пропускает — реплика ничего не раскрывает |
+| DLG-ALLEY-004C | дверь башни, повтор (c) | «Даже великому сыщику нужна дверь с ручкой.» | "Even a great detective needs a door with a handle." | v1.4 |
 | DLG-ALLEY-005 | парадная, ключа нет | «Дом подождёт. Сначала найду ключ от кабинета.» | "The house can wait. First I'll find the key to the study." | старая версия («то, что видели ворота») неверна, если сторожка уже осмотрена |
+| DLG-ALLEY-005B | парадная, ключа нет, повтор (b) | «Без ключа от кабинета в доме мне пока делать нечего.» | "Without the study key, there's nothing for me in the house yet." | v1.4 |
+| DLG-ALLEY-005C | парадная, ключа нет, повтор (c) | «Ключ, Клара. Сначала ключ.» | "The key, Clara. Key first." | v1.4 |
 | DLG-ALLEY-006 | парадная, ключ есть, всё осмотрено | «Ключ у меня. Теперь — кабинет.» | "I have the key. Now for the study." | — |
 | DLG-ALLEY-007 | парадная, ключ есть, не всё осмотрено | «В доме меня ждут. Но снаружи я ещё не всё проверила.» | "They're waiting for me in the house. But I haven't checked everything out here yet." | — |
 | DLG-ALLEY-008 | садовая калитка | «Сад подождёт. Сначала — ворота и озеро.» | "The garden can wait. The gate and the lake first." | стилистика |
-| DLG-ALLEY-009 | гравий до `PIER-01` | «Мокрый гравий. У самого дома всё затоптано.» | "Wet gravel. Trampled all over near the house." | — |
+| DLG-ALLEY-008B | садовая калитка, повтор (b) | «Сад никуда не убежит.» | "The garden won't run away." | v1.4 |
+| DLG-ALLEY-008C | садовая калитка, повтор (c) | «Сначала ворота и озеро. Порядок — половина метода.» | "The gate and the lake first. Order is half the method." | v1.4 |
+| DLG-ALLEY-009 | следы у тропы (`HS-ALLEY-GRAVEL`) до `PIER-01` | «Отпечатки на гравии у тропы к озеру. Сначала посмотрю, куда она ведёт.» | "Prints in the gravel by the lake path. First I'll see where it leads." | v1.4 (п. 16, 23): объясняет, почему головоломка ещё закрыта, и посылает к озеру; когда ходили — не говорит |
+| DLG-ALLEY-013 | колея (`HS-ALLEY-RUTS`), всегда | «Колея — от машины Марты. Утром на станцию и обратно.» | "Those ruts are Martha's car. To the station this morning, and back." | v1.4 (п. 16); игрок видел, как Марта отогнала машину (`EV-MARTA-DRIVE`) |
 | DLG-ALLEY-010 | возвращение к фонтану после `PIER-01` | «Кто-то принёс пальто к озеру. Тропа должна это помнить.» | "Someone brought that coat down to the lake. The path should remember." | — |
-| DLG-ALLEY-011 | первый спуск к озеру | «Пойду по траве. Гравий пусть останется как есть.» | "I'll keep to the grass. Best leave the gravel as it is." | — |
+| DLG-ALLEY-011 | первый спуск к озеру | «Пойду по траве. Настоящий сыщик не топчет улики.» | "I'll keep to the grass. A proper detective doesn't trample the evidence." | v1.4 — характер; о том, что на гравии, ничего не утверждает |
 | DLG-ALLEY-012 | терраса (P3) | «Дверь кабинета на террасу. Заперто. Постель в алькове не тронута.» | "The study's terrace door. Locked. The bed in the alcove hasn't been slept in." | — (библия 6.2, 07:00) |
+| DLG-ALLEY-012B | терраса, повтор (b) | «Стекло крепкое, замок тоже. Сыщики двери не выбивают.» | "Strong glass, strong lock. Detectives don't kick doors in." | v1.4 |
+| DLG-ALLEY-012C | терраса, повтор (c) | «Снаружи не открыть. Войду через дом — с ключом.» | "No way in from out here. I'll go in through the house — with a key." | v1.4 |
 | DLG-PIER-001 | вход на мостки | «Туман над водой. А в конце мостков — пальто.» | "Mist over the water. And at the end of the pier, a coat." | — |
 | DLG-PIER-002 | замок сарая | «Навесной замок. А ключа у меня нет.» | "A padlock. And I have no key." | стилистика |
+| DLG-PIER-002B | замок сарая, повтор (b) | «Дёргать замок — не метод. Нужен ключ.» | "Rattling a padlock is not a method. I need the key." | v1.4 |
+| DLG-PIER-002C | замок сарая, повтор (c) | «Сарай никуда не денется. Ключ найдётся.» | "The boathouse isn't going anywhere. The key will turn up." | v1.4 |
+
+**v1.4 — запертые двери (п. 7, решение 11):** первое касание — основная реплика, повторные — по кругу b, c, b, c… Касание того же объекта, пока реплика звучит, игнорируется. Правило голоса Клары (библия 3): самолюбование — не чаще одной реплики из пяти в локации, всегда с поправкой; в вариантах дверей таких две из десяти (`004C`, `012B`).
+**v1.4 — развилка (VP-ALLEY-2, решение 6):** следы и колея — две отдельные зоны. Реплики «на взгляд» при входе на развилку нет: следы нарисованы в панораме, логику читают глазами.
 
 **v1.3 — наблюдения на экране `PIER-01`** (касание вещи в сцене, 5.2, 13.1; субтитр под «лупой», каждое касание). Утв. сценаристом 28.11. Правило: наблюдение называет только видимое; сухость или влага названа прямо у каждой вещи, которая может стать доводом, и не упоминается у нейтральных.
 
@@ -521,14 +640,15 @@ flowchart LR
 
 | ID | Когда | RU | EN |
 |---|---|---|---|
-| HINT-WAIT-01 | нажатие, вариант 1 | «Так, надо подумать… Дай мне пару минут.» | "Right, let me think… Give me a couple of minutes." |
+| HINT-WAIT-01 | нажатие, вариант 1 | «Великие сыщики не застревают. Они думают. Пару минут.» | "Great detectives don't get stuck. They think. A couple of minutes." |
 | HINT-WAIT-02 | нажатие, вариант 2 | «Не спешить. Пройдусь ещё раз — мысль догонит.» | "No rushing. I'll take another look round — the thought will catch up." |
 | HINT-WAIT-03 | нажатие, вариант 3 | «Что-то я упустила. Сейчас вспомню.» | "I've missed something. It'll come to me." |
 | HINT-WAIT-BUSY | повторное нажатие во время таймера | «Я ещё думаю. Пока посмотрю вокруг.» | "Still thinking. I'll look around meanwhile." |
 | HINT-READY-01 | перед текстом подсказки | «Вот. Кажется, я поняла, куда дальше.» | "There. I think I know where to go next." |
-| HINT-SELF-01 | цель закрыта до конца таймера | «А, уже не нужно. Сама разобралась.» | "Ah, never mind. I've worked it out myself." |
+| HINT-SELF-01 | цель закрыта до конца таймера | «Уже не нужно. Сама разобралась — как и подобает.» | "Never mind. Worked it out myself — as one does." |
 
-Пометка переводчику: `HINT-WAIT-01` «Дай мне» — Клара говорит сама с собой; в EN обращение без адресата ("Give me…") звучит так же естественно.
+**v1.4:** `HINT-WAIT-01` и `HINT-SELF-01` переписаны под характер Клары (библия 3, «великий сыщик» с поправкой); `WAIT-02/03` остаются спокойными — правило «не чаще одной из пяти» соблюдено.
+Пометка переводчику: `HINT-WAIT-01` — Клара говорит о себе во множественном «великие сыщики», это самоирония, не афоризм; без отсылок к книжным сыщикам.
 Навигационные фразы по узлам среза — раздел 7.3 (31 запись: `HINT-EX-01/02` и `HINT-NAV-…`).
 
 ### 4.6. Строки интерфейса (не реплики, без аудио)
@@ -582,6 +702,21 @@ flowchart LR
 
 Итого строк интерфейса v1.3: 22 + 3 цели «с адресом» (2.3) = **25**.
 
+**v1.4 — цели, выводы `GATE-02`** (`ui/strings.yaml`; утв. сценаристом 29.11; титры вступления — 4.1, подписи тем — 4.2.4):
+
+| Ключ | Где | RU | EN | Заметка |
+|---|---|---|---|---|
+| goal.g00 | цель `G-00`, все уровни, первая | «Поговорить с Мартой» | "Talk to Martha" | закрывается прощанием с Мартой (решение 2) |
+| goal.s02.hard | `S-02`, поле `text_hard` (С) | «Пальто сухое. А что было ночью с погодой?» | "The coat is dry. What was the weather doing in the night?" | называет, **что** искать, не где (решение 7); места подсказывают `GATEM-040`, `GATE-006`. Не говорит «когда кончился дождь» — это ловушка С |
+| goal.s03.hard | `S-03`, поле `text_hard` (С) | «Кто-то принёс пальто к озеру. Какой дорогой?» | "Someone brought the coat to the lake. Which way?" | место подсказывают `ALLEY-011` и следы в панораме развилки |
+| pz.gate02.concl.v14.A | вывод А, все уровни | «Пальто лежит на мостках с вечера, ещё до дождя.» | "The coat has been on the pier since the evening, before the rain." | опровергается: сухой верх + ночной дождь на ленте |
+| pz.gate02.concl.v14.B | вывод Б, Н (на Л вывода Б нет) | «Пальто принесли поздно вечером, перед самым дождём.» | "The coat was brought late in the evening, just before the rain." | лента ворот на Л/Н в сравнение не входит — о воротах ни слова |
+| pz.gate02.concl.v14.B_hard | вывод Б, С | «Пальто принесли около {gate_night}, когда открывали ворота.» | "The coat was brought at around {gate_night}, when the gate was opened." | тест: 23:10; условие значений: `{gate_night}` < `{rain_start}` |
+| pz.gate02.concl.v14.C | вывод В, все уровни | «Пальто принесли ночью, под дождём, между {rain_start} и {rain_end}.» | "The coat was brought in the night, in the rain, between {rain_start} and {rain_end}." | опровергается сухим верхом |
+| pz.gate02.concl.v14.D | вывод Г (верный), все уровни | «Пальто принесли не раньше {rain_end} — когда дождь кончился.» | "The coat was brought no earlier than {rain_end}, once the rain had stopped." | прямой ответ на цель `S-02` «Когда его принесли?» |
+
+Выводы — по оси времени (решение 5); на Л — три вывода (А, В, Г). Время — цифрами, 24 часа, как в `CL-RAIN`. Буквы «А.–Г.» в текст не входят: экран нумерует видимые выводы сам (на Л — А, Б, В подряд). **Программисту:** ключи `concl.v14.*` — шаблоны с параметрами из values `PZ-GATE-02` (`gate_night`, `rain_start`, `rain_end`) и с выбором `B`/`B_hard` по уровню; старые `pz.gate02.concl.A…D` остаются, пока экран не переключён, затем удаляются. `LOGIC-GATE-02` и `REACT-GATE02-*` подходят без правки.
+
 ### 4.7. Счёт реплик
 
 | Группа | Записей | Было утв. (v1) | Утверждено сценаристом в v1.1 | RU готов | EN готов |
@@ -608,15 +743,32 @@ flowchart LR
 
 Плюс замена текста одной утверждённой реплики (`FB-GATE01-E1`). Всего реплик в данных — **173**, все `approved`; из них в срезе v1.3 не используются (LEGACY, удаляются вместе со старым экраном `PIER-01`): `FB-PIER01-E1…E5`, `FB-PIER01-N1`, `HINT-NAV-PIER01-P1`, `HINT-NAV-PIER01-R` — 8. Тест `test_line_count_matches_spec` (ждёт 126) — программисту: ждать 173 или считать по разделу 4 + 7.3.
 
+**v1.4 (сценарист, 29.11; решения круглого стола 29.11):**
+
+| Группа | Новых | Где | Переписано |
+|---|---|---|---|
+| Вступление-слайдшоу (`INTRO-030…033`) | 4 | 4.1 | `028` (сокращена) |
+| Марта у ворот (`GATEM-001…004, 010, 020, 021, 030, 040–042, 050–052, 060, 061, 090–092`) | 19 | 4.2.1 | `INTRO-013`, `INTRO-026` |
+| Вероника и Феликс у фонтана (`FOUNT-011, 030, 090, 091`) | 4 | 4.2.2 | — |
+| Марта у крыльца (`PORCH-001, 020, 030–032, 040, 041`) | 7 | 4.2.3 | — |
+| Сторожка, лента, развилка (`GATE-007B/C, 012-E/-N, 012, 013`, `ALLEY-013`) | 7 | 4.3 | `GATE-004`, `ALLEY-009` |
+| Запертые двери, варианты b/c | 10 | 4.3 | — |
+| Характер Клары (вне таблиц выше) | — | 4.3, 4.5, 4.8 | `GATE-003/005/008`, `ALLEY-011`, `HINT-WAIT-01`, `HINT-SELF-01`, `REACT-GATE01-1/3` |
+| Подсказки | — | 7.3 | `HINT-NAV-GATE03-A2` (не ссылается на необязательную тему Феликса) |
+| **Итого** | **51** | | **14** |
+
+Переведены в архив 3 (`INTRO-003/004/005`, 4.1: `status: draft`, `note: ARCHIVE v1.4`). Всего реплик в данных — **224**: утверждённых (= раздел 4 + 7.3) **221**, черновиков 3. Характер Клары: 10 реплик таблицы `writer.md` 2.3 — `INTRO-013`, `INTRO-026`, `GATE-003`, `GATE-005`, `GATE-008`, `ALLEY-011`, `REACT-GATE01-1`, `REACT-GATE01-3`, `HINT-WAIT-01`, `HINT-SELF-01`.
+Строки интерфейса v1.4: 5 титров (4.1) + 17 подписей тем + 2 строки обучения (4.2.4) + 3 цели + 5 выводов `GATE-02` (4.6) = **32**.
+
 ### 4.8. Реакции после решения (v1.3, решение №20)
 
 Карточка решения (5.7, 13.2): портрет Клары с эмоцией + реакция крупно, ниже «Почему» (`LOGIC-*`) и «Открылось». Говорящий — КЛАРА (мысли). Номер = тег выбора: 1 — `clean`, 2 — `story`, 3 — `after_errors` (правило выбора — 5.7). **Утв. сценаристом 28.11.**
 
 | ID | Тег | Эмоция / тон | RU | EN | Статус |
 |---|---|---|---|---|---|
-| REACT-GATE01-1 | clean | calm / satisfied | «Щёлк. Ваша загадка для гостей ещё работает, Тарн.» | "Click. Your guest puzzle still works, Tarn." | утв. |
+| REACT-GATE01-1 | clean | calm / satisfied | «Щёлк. Загадка для умных гостей. Выходит, я из них.» | "Click. A puzzle for clever guests. So I must be one." | утв. (v1.4 — характер; отзывается на `GATEM-041`, понятна и без неё) |
 | REACT-GATE01-2 | story | thoughtful / worried | «Открыто. Кого же ворота видели этой ночью?» | "Open. So who did the gate see last night?" | утв. |
-| REACT-GATE01-3 | after_errors | calm / wry | «Не с первого раза. Хорошо, что замки не обижаются.» | "Not first time. Lucky locks don't take offence." | утв. |
+| REACT-GATE01-3 | after_errors | calm / wry | «Не с первой попытки. Кто считает? Я. Работа такая.» | "Not first time. Who's counting? Me. It's my job." | утв. (v1.4 — самоирония через профессию) |
 | REACT-PIER01-1 | clean | surprised / surprised | «Вот вам и прогулка к озеру.» | "So much for a stroll by the lake." | утв. |
 | REACT-PIER01-2 | story | thoughtful / worried | «Всю ночь оно здесь не пролежало. Тогда кто его принёс — и зачем так аккуратно сложил?» | "It didn't lie here all night. Then who brought it — and why fold it so neatly?" | утв. |
 | REACT-PIER01-3 | after_errors | calm / wry | «Упрямое пальто. Но я упрямее.» | "A stubborn coat. But I'm more stubborn." | утв. |
@@ -638,7 +790,8 @@ flowchart LR
 - **Ничего не раскрывают.** `PIER-01`: ни «когда» (02:00 — только `GATE-02`), ни «кто», ни следы; «кто его принёс» = уже утверждённая цель `S-03`, и Тарн не исключён. `ALLEY-01`: ни времени дождя, ни подошвы. `GATE-02`: не говорит, что кто-то ходил к мосткам (только «пальто», которое уже «принесли» по `S-03`). `GATE-01`, `GATE-03` не касаются озера. Нового сюжетного факта нет: «никто мне не сказал» (`ALLEY01-2`) — то, что игрок сам видел в прологе.
 - **Эмоции** — только из портрета Клары (calm, thoughtful, surprised). `tone` — для выбора варианта и будущей озвучки.
 
-Пометки переводчику: `GATE02-2` `{rain_end_words}` — RU «двух» (род. п., «после двух ночи»), EN "two" ("after two in the morning"); при релизных значениях проверить падеж. `GATE01-3` — "Lucky" = «к счастью», не «удачливые». `ALLEY01-1` перекликается с `DLG-ALLEY-010` («Тропа должна это помнить»): в EN тот же глагол "remember".
+**v1.4:** `GATE01-1` и `GATE01-3` переписаны под характер Клары (решение 3 круглого стола 29.11); обращений к Тарну в реакциях больше нет.
+Пометки переводчику: `GATE02-2` `{rain_end_words}` — RU «двух» (род. п., «после двух ночи»), EN "two" ("after two in the morning"); при релизных значениях проверить падеж. `GATE01-3` — «Кто считает? Я.» — шутка о профессии (Клара считает подлоги), в EN "Who's counting? Me." без игры слов. `ALLEY01-1` перекликается с `DLG-ALLEY-010` («Тропа должна это помнить»): в EN тот же глагол "remember".
 **Программисту:** `sync_lines_from_spec.py` пока не видит префикс `REACT-` (`ID_RE`, предложение 13.4) — тексты этой таблицы перенесены в `lines_ru_en.yaml` вручную, тем же форматом. После добавления префикса скрипт подхватит их сам.
 
 ---
@@ -1379,7 +1532,7 @@ Q-OWL оформлен как наблюдение, а не как замок (�
 | | готовность | HINT-NAV-GATE01-R | «Для этого замка у меня всё есть. Подумаю ещё раз.» | "I have all I need for this lock. Let me think again." | утв. (тест) |
 | | не хватает | HINT-NAV-GATE01-M | «Мне чего-то не хватает. Я ещё не всё осмотрела у ворот и на аллее.» | "Something's missing. I haven't looked around the gate and the drive yet." | утв. (тест) |
 | GATE-03 | область 1 | HINT-EX-02 | «Кабинет заперт. А запасные ключи обычно держат там, где сторожат ворота.» | "The study is locked. Spare keys are usually kept wherever the gate is watched." | утв. (библия 8) |
-| | область 2 | HINT-NAV-GATE03-A2 | «Запасной ключ где-то есть. Феликс говорил про ящик.» | "There's a spare key somewhere. Felix mentioned a box." | утв. |
+| | область 2 | HINT-NAV-GATE03-A2 | «Запасной ключ где-то есть. В сторожке я видела ящик.» | "There's a spare key somewhere. I saw a box in the gatehouse." | утв. (v1.4: тема Феликса «Запасной ключ» необязательна — опора на то, что игрок видел сам) |
 | | точно 1 | HINT-NAV-GATE03-P1 | «Ящик с ключами в сторожке. Какое время он ждёт?» | "The key box in the gatehouse. What time is it waiting for?" | утв. (тест) |
 | | точно 2 | HINT-NAV-GATE03-P2 | «Часовой замок на ящике. Для кого Тарн его настроил?» | "A clock lock on the box. Who did Tarn set it for?" | утв. |
 | | готовность | HINT-NAV-GATE03-R | «Всё, что нужно, у меня с собой. Подумаю ещё.» | "I've got everything I need with me. Let me think again." | утв. (тест) |
