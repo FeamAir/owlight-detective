@@ -1,29 +1,37 @@
 events:
   - id: EV-INTRO
-    kind: cutscene
-    frames:
-      - { id: F1, art: intro_f1_office,  lines: [DLG-INTRO-001, DLG-INTRO-002], mode: [read_doc, frame] }
-      - { id: F2, art: intro_f2_owlbase, lines: [], give: [IT-OWL], autosnap: SNAP-OWL-BASE }
-      - { id: F3, art: intro_f3_station, lines: [DLG-INTRO-003, DLG-INTRO-004, DLG-INTRO-005, DLG-INTRO-006,
-                                                  DLG-INTRO-007, DLG-INTRO-008, DLG-INTRO-009] }
-      - { id: F4, art: intro_f4_car,     lines: [DLG-INTRO-010, DLG-INTRO-011, DLG-INTRO-012, DLG-INTRO-013,
-                                                  DLG-INTRO-014, DLG-INTRO-015, DLG-INTRO-016,
-                                                  DLG-INTRO-028, DLG-INTRO-029] }   # 028–029: текст нужен
-      - { id: F5, art: intro_f5_lakeroad, lines: [DLG-INTRO-017, DLG-INTRO-018] }
-      - { id: F6, art: intro_f6_gate,    lines: [] }
+    kind: slideshow                      # v1.4 (круглый стол 29.11, решение 1): 7 слайдов, ~30 с, одна мелодия
+    # Слайды — 2D-композиция кодом (контора, письмо, донце совы, поезд, платформа) и вид из панорам 3D-макета
+    # (дорога у озера, ворота) под единым шейдером «открытка» (scripts/ui/postcard.gdshader).
+    # seconds — длительность слайда (= таймкоды music/intro_theme.cues.json); min_seconds — тап не уводит раньше.
+    # art: vista — кадр панорамы { vp, yaw, pitch, fov, zoom_to }; tone — тонирование открытки (sepia / cold / dusk).
+    music: music/intro_theme             # таймкоды слайдов — intro_theme.cues.json (S1…S7)
+    bed: sfx/intro_sfx_bed               # звуки слайдов, сведённые на таймлайн темы (вариант Б): тап = seek обоих
+    tap_crossfade_s: 0.15
+    dissolve_s: 0.6
+    skip_fade_s: 0.8
+    slides:
+      - { id: S1, art: intro_s1_office,   titles: [intro.s1.title, intro.s1.sub], seconds: 5, tone: sepia }
+      - { id: S2, art: intro_s2_letter,   lines: [DLG-INTRO-031, DLG-INTRO-032], give_doc: DOC-LETTER, badge: intro.s2.saved,
+          seconds: 6.5, tone: sepia }
+      - { id: S3, art: intro_s3_owlbase,  lines: [DLG-INTRO-002], give: [IT-OWL], autosnap: SNAP-OWL-BASE, min_seconds: 2.5,
+          seconds: 3, tone: sepia }
+      - { id: S4, art: intro_s4_train,    lines: [DLG-INTRO-033], seconds: 4, tone: dusk }
+      - { id: S5, art: intro_s5_platform, lines: [DLG-INTRO-030], seconds: 4, tone: cold }
+      - { id: S6, art: intro_s6_lakeroad, lines: [DLG-INTRO-028, DLG-INTRO-029], seconds: 5.5, tone: cold,   # 028 → S-01
+          vista: { vp: VP-PATH-1, yaw: 0, pitch: -6, fov: 60, zoom_to: 46 } }
+      - { id: S7, art: intro_s7_gate,     titles: [intro.s7.title], seconds: 2, tone: cold,
+          vista: { vp: VP-GATE-1, yaw: 340, pitch: 0, fov: 75, zoom_to: 70 } }
     give_at_start: [IT-TICKET, IT-GLASSES]
-    skippable: false                     # пролог читается; «Пропустить» — только у роликов
-    next: EV-GATE-DIALOG
-  - id: EV-GATE-DIALOG
-    kind: dialog
-    background: { vp: VP-GATE-1, blur: true }
-    participants: [VERONICA, FELIX, CLARA]
-    lines: [DLG-INTRO-019, DLG-INTRO-020, DLG-INTRO-021, DLG-INTRO-022, DLG-INTRO-023,
-            DLG-INTRO-024, DLG-INTRO-025, DLG-INTRO-027, DLG-INTRO-026]
-    on_end: { goal: G-01, question: Q-STUDY, people: [TARN, MARTHA, VERONICA, FELIX], next: EV-TUTORIAL }
+    skippable: true                      # «Пропустить» = выдать всё, что выдали бы слайды (spec 14.2 п. 2)
+    skip_key: intro.skip
+    next: EV-TUTORIAL                    # v1.4: EV-GATE-DIALOG удалён — разговор у ворот в people/npcs.yaml dialogs.GATE
   - id: EV-TUTORIAL
     kind: tutorial
-    steps: [UI-TUT-01, UI-TUT-02, UI-TUT-03, UI-TUT-04]
+    steps: [UI-TUT-01, UI-TUT-02, UI-TUT-11, UI-TUT-03, UI-TUT-04]   # UI-TUT-02 — на фигуре Марты; UI-TUT-11 — меню тем
     then_once: { ui: UI-TUT-07, levels: [easy, normal], normal_extra: UI-TUT-08 }
+  - { id: EV-MARTA-DRIVE, kind: npc }    # прощание с Мартой у ворот (npcs.yaml GATE.farewell)
+  - { id: EV-FOUNT-LEAVE, kind: npc }    # прощание у фонтана (npcs.yaml FOUNT.farewell)
+  - { id: EV-MARTA-PORCH, kind: npc }    # Марта впервые у крыльца (npcs.yaml MARTHA.placements.porch)
   - id: EV-SLICE-END
     kind: slice_end

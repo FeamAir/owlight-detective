@@ -83,12 +83,12 @@ hotspots:
   - id: HS-ALLEY-TOWERDOOR
     vp: VP-ALLEY-1
     pos: { yaw: 55.1, pitch: -2.1, size_deg: 8.5 }
-    action: { kind: locked, gate: GT-P13, line: DLG-ALLEY-004, question: Q-TOWER }
+    action: { kind: locked, gate: GT-P13, line: DLG-ALLEY-004, lines: [DLG-ALLEY-004B, DLG-ALLEY-004C], question: Q-TOWER }
   - id: HS-ALLEY-TERRACE                    # P3, можно отключить
     vp: VP-ALLEY-1
     optional: true
     pos: { yaw: 81.6, pitch: 0.3, size_deg: 10.2 }
-    action: { kind: locked, gate: GT-P19, line: DLG-ALLEY-012, asset: cu_alley_terrace }
+    action: { kind: locked, gate: GT-P19, line: DLG-ALLEY-012, lines: [DLG-ALLEY-012B, DLG-ALLEY-012C], asset: cu_alley_terrace }
   - id: HS-ALLEY-GARDENGATE
     vp: VP-ALLEY-1
     pos: { yaw: 110.5, pitch: -2.3, size_deg: 8.2 }
@@ -113,7 +113,7 @@ hotspots:
   - id: HS-PIER-SHED
     vp: VP-PIER-1
     pos: { yaw: 292.9, pitch: -10.3, size_deg: 12.9 }
-    action: { kind: locked, gate: GT-P06, line: DLG-PIER-002, question: Q-SHED }
+    action: { kind: locked, gate: GT-P06, line: DLG-PIER-002, lines: [DLG-PIER-002B, DLG-PIER-002C], question: Q-SHED }
   - id: HS-PIER-ROD                       # v1.4: удочка у перил (из экрана головоломки ушла в панораму)
     vp: VP-PIER-1
     pos: { yaw: 13, pitch: -16, size_deg: 16.3 }

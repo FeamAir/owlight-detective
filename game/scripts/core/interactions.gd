@@ -160,6 +160,10 @@ static func _boundary(st: GameState, hs_id: String, res: Dictionary) -> void:
 	else:
 		res["kind"] = "locked"
 		_add_line(res, cycle_line(st, hs_id, b))
+		# v1.4: the front door without the key is a copy of the study question from the talks (spec 14.9 п. 3)
+		var q: Variant = b.get("question")
+		if q != null and st.give_question(str(q)):
+			res["given"].append(q)
 
 
 ## Tap on a transition mark.

@@ -1,11 +1,12 @@
 slice:
   id: SLICE-01
   title_key: slice.01.title
-  start: { event: EV-INTRO, then: { vp: VP-GATE-1, yaw: 0 }, autosave: true }
+  start: { event: EV-INTRO, then: { vp: VP-GATE-1, yaw: 340 }, autosave: true }
   locations: [LOC-GATE, LOC-ALLEY, LOC-PIER]
   boundary_exits:                       # в полной игре этих блокировок нет
-    - { hotspot: HS-ALLEY-FRONTDOOR,  full_game_gate: GT-P04, line: DLG-ALLEY-005, end_trigger: EV-SLICE-END }
-    - { hotspot: HS-ALLEY-GARDENGATE, full_game_gate: GT-P08, line: DLG-ALLEY-008 }
+    - { hotspot: HS-ALLEY-FRONTDOOR,  full_game_gate: GT-P04, line: DLG-ALLEY-005, lines: [DLG-ALLEY-005B, DLG-ALLEY-005C],
+        question: Q-STUDY, end_trigger: EV-SLICE-END }   # v1.4: 3 фразы по кругу; Q-STUDY — копия вопроса из тем (spec 14.9 п. 3)
+    - { hotspot: HS-ALLEY-GARDENGATE, full_game_gate: GT-P08, line: DLG-ALLEY-008, lines: [DLG-ALLEY-008B, DLG-ALLEY-008C] }
   end:
     event: EV-SLICE-END
     requires: { items: [IT-STUDY-KEY] }

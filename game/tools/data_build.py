@@ -96,7 +96,11 @@ def load_all(rep: Report) -> dict:
     ps = DATA_DIR / "world" / "people_sprites.yaml"
     data["people_sprites"] = (load_yaml("world/people_sprites.yaml") or {}).get("sprites", []) if ps.exists() else []
     npcs = DATA_DIR / "people" / "npcs.yaml"
-    data["npc_anchors_src"] = (load_yaml("people/npcs.yaml") or {}).get("anchors", []) if npcs.exists() else []
+    npc_doc = (load_yaml("people/npcs.yaml") or {}) if npcs.exists() else {}
+    data["npc_anchors_src"] = npc_doc.get("anchors", []) or []
+    # v1.4: people in the world (placements, dialogs, topics) — the game reads it as d["npcs"] (scripts/core/npc_logic.gd)
+    data["npcs"] = {"npcs": by_id(npc_doc.get("npcs", []) or [], "id", "npcs.npcs", rep),
+                    "dialogs": by_id(npc_doc.get("dialogs", []) or [], "id", "npcs.dialogs", rep)}
     return data
 
 
@@ -141,7 +145,11 @@ def check_condition_flag(d: dict, rep: Report, flag: str, where: str) -> None:
         rep.err(f"{where}: ev.{ident} — unknown event")
     elif kind == "difficulty" and ident not in LEVELS:
         rep.err(f"{where}: difficulty.{ident} — unknown level")
-    elif kind not in ("seen", "solved", "has", "vp", "line", "ev", "difficulty"):
+    elif kind == "heard" and ident not in d.get("_topic_ids", set()):
+        rep.err(f"{where}: heard.{ident} — unknown topic")
+    elif kind == "met" and ident not in (d.get("npcs") or {}).get("dialogs", {}):
+        rep.err(f"{where}: met.{ident} — unknown dialog")
+    elif kind not in ("seen", "solved", "has", "vp", "line", "ev", "difficulty", "heard", "met", "gate", "tut"):
         rep.err(f"{where}: unknown flag kind '{kind}'")
 
 
@@ -150,10 +158,30 @@ def check_condition(d: dict, rep: Report, cond, where: str) -> None:
         return
     if isinstance(cond, str):
         check_condition_flag(d, rep, cond, where)
+    elif isinstance(cond, list):
+        for c in cond:
+            check_condition(d, rep, c, where)
     elif isinstance(cond, dict):
         for key in ("flag", "not_flag"):
             if key in cond:
                 check_condition_flag(d, rep, cond[key], where)
+        # v1.4 (npcs.yaml): heard: <TOPIC>, met: <DIALOG>, not / all / any
+        if "heard" in cond:
+            check_condition_flag(d, rep, f"heard.{cond['heard']}", where)
+        if "met" in cond:
+            check_condition_flag(d, rep, f"met.{cond['met']}", where)
+        if "not" in cond:
+            check_condition(d, rep, cond["not"], where)
+        for key in ("all", "any"):
+            if key in cond:
+                if not isinstance(cond[key], list):
+                    rep.err(f"{where}: {key} must be a list")
+                else:
+                    for c in cond[key]:
+                        check_condition(d, rep, c, where)
+        unknown = set(cond) - {"flag", "not_flag", "heard", "met", "not", "all", "any", "ui", "levels", "line"}
+        if unknown:
+            rep.err(f"{where}: unknown condition keys {sorted(unknown)}")
 
 
 def check_effects(d: dict, rep: Report, eff: dict | None, where: str) -> None:
@@ -269,6 +297,10 @@ def check_references(d: dict, rep: Report) -> None:
         if hid not in d["hotspots"]:
             rep.err(f"slice.boundary_exits: unknown hotspot {hid}")
         check_line(d, rep, b.get("line"), "slice.boundary_exits")
+        for ln in b.get("lines", []) or []:
+            check_line(d, rep, ln, "slice.boundary_exits")
+        if b.get("question") is not None and b["question"] not in d["questions"]:
+            rep.err(f"slice.boundary_exits {hid}: unknown question {b['question']}")
     end = d["slice"]["end"]
     check_line(d, rep, end.get("line_on_enter"), "slice.end")
     check_line(d, rep, end["confirm_if_unsolved"].get("line"), "slice.end")
@@ -294,17 +326,38 @@ def check_references(d: dict, rep: Report) -> None:
     for gid, g in d["goals"].items():
         check_condition_flag(d, rep, g["opens_on"], f"goal {gid}")
         check_condition_flag(d, rep, g["closes_on"], f"goal {gid}")
+        for f in g.get("opens_on_any", []) or []:
+            check_condition_flag(d, rep, f, f"goal {gid} opens_on_any")
+        check_string(d, rep, g.get("text_hard"), f"goal {gid}")
     for pid, p in d["people"].items():
         for ln in p.get("facts", []):
             check_line(d, rep, ln, f"people {pid}")
     for eid, ev in d["events"].items():
         w = f"event {eid}"
-        for fr in ev.get("frames", []) or []:
-            for ln in fr.get("lines", []):
+        for fr in (ev.get("frames", []) or []) + (ev.get("slides", []) or []):
+            for ln in fr.get("lines", []) or []:
                 check_line(d, rep, ln, w)
             for g in fr.get("give", []) or []:
                 if g not in d["items"]:
                     rep.err(f"{w}: unknown item {g}")
+            for k in fr.get("titles", []) or []:
+                check_string(d, rep, k, f"{w} slide {fr.get('id')}")
+            check_string(d, rep, fr.get("badge"), f"{w} slide {fr.get('id')}")
+            if fr.get("give_doc") is not None and fr["give_doc"] not in d["documents"]:
+                rep.err(f"{w}: slide {fr.get('id')}: unknown document {fr['give_doc']}")
+            if fr.get("autosnap") is not None and fr["autosnap"] not in d["snapshots"]:
+                rep.err(f"{w}: slide {fr.get('id')}: unknown snapshot {fr['autosnap']}")
+            vista = fr.get("vista")
+            if vista is not None and vista.get("vp") not in d["viewpoints"]:
+                rep.err(f"{w}: slide {fr.get('id')}: vista of unknown viewpoint {vista.get('vp')}")
+        if ev.get("kind") == "slideshow":
+            total = sum(float(sl.get("seconds", 0)) for sl in ev.get("slides", []) or [])
+            if not 20.0 <= total <= 40.0:
+                rep.err(f"{w}: slideshow lasts {total:.1f} s (decision 1: ~30 s)")
+            for sl in ev.get("slides", []) or []:
+                if float(sl.get("min_seconds", 0)) > float(sl.get("seconds", 0)):
+                    rep.err(f"{w}: slide {sl.get('id')}: min_seconds > seconds")
+            check_string(d, rep, ev.get("skip_key"), w)
         for ln in ev.get("lines", []) or []:
             check_line(d, rep, ln, w)
         for st in ev.get("steps", []) or []:
@@ -929,7 +982,7 @@ def apply_solve(d: dict, node_id: str, solved: frozenset, items: frozenset, gate
 def check_graph(d: dict, rep: Report) -> dict:
     """Explore every order of solving. Report dead ends and front sizes (каркас 7.6)."""
     start_items = set(d["events"]["EV-INTRO"].get("give_at_start", []))
-    for fr in d["events"]["EV-INTRO"].get("frames", []):
+    for fr in (d["events"]["EV-INTRO"].get("frames", []) or []) + (d["events"]["EV-INTRO"].get("slides", []) or []):
         start_items.update(fr.get("give", []) or [])
     puzzles = [n for n, v in d["nodes"].items() if v.get("kind") == "puzzle"]
     start = (frozenset(), frozenset(start_items), frozenset())
@@ -1148,6 +1201,7 @@ def main() -> int:
     check_puzzle_values(d, rep)
     check_ticket(d, rep)
     check_closeups_and_people(d, rep)
+    check_npcs(d, rep)
     check_solve_flow(d, rep)
     check_lines_against_spec(d, rep)
     check_codes_unique(d, rep)
