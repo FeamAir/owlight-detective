@@ -3,42 +3,56 @@
 # Зона касания каждого предмета — не меньше 48 dp (≈ 96 ед. при 1600×720): проверяет game/tools/data_build.py.
 # Когда придёт настоящая картинка мостков, зоны подгоняются под неё; движок рисует заглушку по shape.
 #
-# PZ-PIER-01 — экран deduce «доводы из сцены» (slice-01-spec.md 5.2 и 13.1):
+# PZ-PIER-01 — экран deduce «доводы из сцены» (slice-01-spec.md 5.2, 13.1, v1.4 — 14.4):
 #   levels — предмет есть только на этих уровнях (по умолчанию на всех);
 #   background — фон (касание фона проверяется последним: меньшая зона выигрывает);
 #   look — реплика-наблюдение Клары при касании предмета (есть у каждого предмета: касание не бывает «пустым»);
 #   detail — что этот предмет может доказать как довод (ID детали; роли и ответ — values PZ-PIER-01.deduce_logic).
-#     Без detail предмет всё равно можно поставить в довод (деталь = id предмета): строка довода принимает
-#     любой рассмотренный предмет, иначе отказ сам выдавал бы «это неважно» и учил перебору. При проверке
-#     такой довод неверен (правило other по доводу — spec 5.2). Несколько предметов дают одну деталь (листья).
+#     Без detail предмет всё равно можно поставить в довод (деталь = id предмета). При проверке такой довод неверен.
+# engine: v1.4 —
+#   priority — при перекрытии выигрывает больший priority, затем меньшая зона, фон — последним
+#     (то же правило, что для зон панорам и фигур персонажей: spec 14.9 п. 1);
+#   thumb — миниатюра для слота довода: отдельная вырезка из рендера, нарисованная под деталь (не обрезка по rect);
+#     у двух предметов одного уровня thumb не совпадает;
+#   caption — подпись детали под миниатюрой (2–3 слова, называет видимое, а не вывод), строка ui/strings;
+#   role_note — для левел-дизайна и протокола (довод / обманка / эталон), движок не читает.
+#   ID предметов coat (верх пальто), coat_hem (отвёрнутая пола — сырая изнанка), lamp_post, sou_wester оставлены
+#   прежними, чтобы тесты и сохранения меньше ломались; меняются картинка, зона и реплика.
+# Сцена v1.4 — рендер из 3D-макета: камера на середине мостков, взгляд к концу, ~25° сверху. Пальто светлое
+#   (песочно-серое сукно), крупное, в центре (~35 % ширины), шляпа на нём; угол полы отвёрнут — сырая изнанка вверх.
+#   Л — 7 вещей + фон; Н — 8 (+ фонарь); С — 10 (+ зюйдвестка, сухие доски под навесом).
+#   Убраны из экрана: брезент с ящиком, спасательный круг, верёвка, удочка, чайка, перо, последняя свая, сарай
+#   как отдельная вещь (удочка и круг — точки осмотра в панораме VP-PIER-1, чайка — анимация там же).
 PZ-PIER-01:
-  scene: { strip_px: 170 }     # высота полосы внизу (три довода и «Вывод»); сцена — всё, что выше
+  scene:
+    strip_px: 170              # высота полосы внизу (три довода и «Готово»); сцена — всё, что выше
+    art: cu_pier_scene_v14     # engine: v1.4 — рендер из 3D-макета (камера CAM-PIER-01)
+    toast_anchor: question_bar # engine: v1.4 — «Неверно…» и ответ — в строке вопроса, не на сцене
+    intro_line_by_level: { easy: DLG-PIER-031, normal: DLG-PIER-031 }   # engine: v1.4 — первое открытие (Л, Н); С — без реплики
   objects:
-    - { id: boathouse,   shape: boathouse, rect: [0.00, 0.04, 0.15, 0.50], look: DLG-PIER-024 }
-    - { id: oilskin,     shape: oilskin,   rect: [0.02, 0.24, 0.06, 0.26], levels: [hard],
-        look: DLG-PIER-025, detail: oilskin_wet }
-    - { id: bucket,      shape: bucket,    rect: [0.150, 0.40, 0.065, 0.19],
-        look: DLG-PIER-015, detail: full_bucket }
-    - { id: lamp_post,   shape: post,      rect: [0.225, 0.02, 0.025, 0.60], look: DLG-PIER-018, detail: fogged_lamp }
-    - { id: lifebuoy,    shape: ring,      rect: [0.255, 0.20, 0.075, 0.18], look: DLG-PIER-019 }
-    - { id: rope,        shape: coil,      rect: [0.30, 0.60, 0.08, 0.13], look: DLG-PIER-020 }
-    - { id: net_box,     shape: tarp_box,  rect: [0.39, 0.40, 0.13, 0.21], look: DLG-PIER-016, detail: wet_tarp }
-    - { id: sou_wester,  shape: souwester, rect: [0.43, 0.15, 0.06, 0.12], levels: [hard],
-        look: DLG-PIER-026, detail: souwester_wet }
-    - { id: rod,         shape: rod,       rect: [0.53, 0.10, 0.02, 0.50], look: DLG-PIER-021 }
-    - { id: puddle,      shape: puddle,    rect: [0.56, 0.63, 0.12, 0.18],
-        look: DLG-PIER-013, detail: puddle }
-    - { id: leaf_1,      shape: leaf,      rect: [0.31, 0.80, 0.06, 0.18], look: DLG-PIER-014, detail: wet_leaves }
-    - { id: leaf_2,      shape: leaf,      rect: [0.47, 0.74, 0.06, 0.18], look: DLG-PIER-014, detail: wet_leaves }
-    - { id: leaf_3,      shape: leaf,      rect: [0.62, 0.42, 0.06, 0.18], look: DLG-PIER-014, detail: wet_leaves }
-    - { id: leaf_4,      shape: leaf,      rect: [0.70, 0.80, 0.06, 0.18], look: DLG-PIER-014, detail: wet_leaves }
-    - { id: hat,         shape: hat,       rect: [0.755, 0.13, 0.11, 0.19],
-        look: DLG-PIER-012, detail: hat_dry }
-    # coat — корпус пальто = сухой верх; нижний край — отдельная зона по всей длине (coat_hem)
-    - { id: coat,        shape: coat,      rect: [0.70, 0.30, 0.22, 0.22], look: DLG-PIER-010, detail: coat_top }
-    - { id: coat_hem,    shape: hem,       rect: [0.70, 0.52, 0.22, 0.18],
-        look: DLG-PIER-011, detail: hem_damp }
-    - { id: last_post,   shape: post,      rect: [0.93, 0.08, 0.035, 0.62], look: DLG-PIER-027 }
-    - { id: gull,        shape: gull,      rect: [0.915, 0.00, 0.07, 0.10], look: DLG-PIER-022 }
-    - { id: feather,     shape: feather,   rect: [0.84, 0.74, 0.08, 0.18], look: DLG-PIER-023 }
-    - { id: boards,      shape: boards,    rect: [0.00, 0.55, 1.00, 0.45], background: true, look: DLG-PIER-017, detail: boards_wet }
+    - { id: oilskin,        shape: oilskin,  rect: [0.04, 0.10, 0.10, 0.42], look: DLG-PIER-025, detail: oilskin_wet,
+        thumb: th_pier_oilskin, caption: pz.pier01.cap.oilskin, role_note: "довод 1; обманка для 2; эталон «мокрое»" }
+    - { id: bucket,         shape: bucket,   rect: [0.16, 0.42, 0.09, 0.22], look: DLG-PIER-015, detail: full_bucket,
+        thumb: th_pier_bucket, caption: pz.pier01.cap.bucket, role_note: "довод 1" }
+    - { id: eave_dry,       shape: eave_dry, rect: [0.00, 0.62, 0.15, 0.20], levels: [hard], priority: 1,
+        look: DLG-PIER-030, detail: eave_dry,
+        thumb: th_pier_eave, caption: pz.pier01.cap.eave, role_note: "обманка для довода 2 (сухо из-за крыши, не пальто)" }
+    - { id: lamp_post,      shape: post,     rect: [0.24, 0.04, 0.08, 0.26], levels: [normal, hard],
+        look: DLG-PIER-018, detail: fogged_lamp,
+        thumb: th_pier_lamp, caption: pz.pier01.cap.lamp, role_note: "обманка для довода 1 (туман)" }
+    - { id: leaves,         shape: leaf,     rect: [0.22, 0.74, 0.16, 0.24], look: DLG-PIER-014, detail: wet_leaves,
+        thumb: th_pier_leaves, caption: pz.pier01.cap.leaves, role_note: "довод 1" }
+    - { id: hat,            shape: hat,      rect: [0.43, 0.08, 0.16, 0.21], priority: 2, look: DLG-PIER-012, detail: hat_dry,
+        thumb: th_pier_hat, caption: pz.pier01.cap.hat, role_note: "довод 2" }
+    - { id: coat,           shape: coat,    rect: [0.33, 0.28, 0.36, 0.24], priority: 1, look: DLG-PIER-010, detail: coat_top,
+        thumb: th_pier_coat_top, caption: pz.pier01.cap.coat_top, role_note: "довод 2; зона ≥ 56 dp" }
+    - { id: coat_hem,       shape: hem,     rect: [0.33, 0.52, 0.36, 0.21], priority: 1, look: DLG-PIER-011, detail: hem_damp,
+        thumb: th_pier_coat_under, caption: pz.pier01.cap.coat_under,
+        role_note: "довод 3 — единственная вещь; отвёрнутый угол полы, изнанка сырая; зона ≥ 56 dp" }
+    - { id: puddle,         shape: puddle,   rect: [0.72, 0.70, 0.16, 0.22], look: DLG-PIER-013, detail: puddle,
+        thumb: th_pier_puddle, caption: pz.pier01.cap.puddle, role_note: "довод 1" }
+    - { id: sou_wester,     shape: souwester, rect: [0.82, 0.20, 0.09, 0.18], levels: [hard],
+        look: DLG-PIER-026, detail: souwester_wet,
+        thumb: th_pier_souwester, caption: pz.pier01.cap.souwester, role_note: "довод 1; мокрый двойник шляпы" }
+    - { id: boards,         shape: boards,   rect: [0.00, 0.00, 1.00, 1.00], background: true, look: DLG-PIER-017, detail: boards_wet,
+        thumb: th_pier_boards, caption: pz.pier01.cap.boards, role_note: "довод 1; ловушка для довода 3" }

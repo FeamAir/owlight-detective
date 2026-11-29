@@ -51,6 +51,30 @@
    "dur": 3.9,
    "bytes": 20406
   },
+  "en/DLG-ALLEY-004B": {
+   "hash": "efb9eeb611c56fa4",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "No use knocking. Not a sound from inside.",
+   "dur": 3.35,
+   "bytes": 17827
+  },
+  "en/DLG-ALLEY-004C": {
+   "hash": "34f16f9044475dc0",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Even a great detective needs a door with a handle.",
+   "dur": 3.14,
+   "bytes": 17448
+  },
   "en/DLG-ALLEY-005": {
    "hash": "a4e8d725246fbead",
    "speaker": "CLARA",
@@ -62,6 +86,30 @@
    "text": "The house can wait. First I'll find the key to the study.",
    "dur": 3.89,
    "bytes": 21026
+  },
+  "en/DLG-ALLEY-005B": {
+   "hash": "cc98e2a1dcbe9ad1",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Without the study key, there's nothing for me in the house yet.",
+   "dur": 3.85,
+   "bytes": 20783
+  },
+  "en/DLG-ALLEY-005C": {
+   "hash": "79f231f19e45513e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The key, Clara. Key first.",
+   "dur": 2.3,
+   "bytes": 13363
   },
   "en/DLG-ALLEY-006": {
    "hash": "787a822202420674",
@@ -99,17 +147,41 @@
    "dur": 2.91,
    "bytes": 16096
   },
-  "en/DLG-ALLEY-009": {
-   "hash": "51a719c31241fd6f",
+  "en/DLG-ALLEY-008B": {
+   "hash": "9ec8344366899460",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Wet gravel. Trampled all over near the house.",
-   "dur": 3.31,
-   "bytes": 17615
+   "text": "The garden won't run away.",
+   "dur": 1.95,
+   "bytes": 11202
+  },
+  "en/DLG-ALLEY-008C": {
+   "hash": "3719d17ec7e9b157",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The gate and the lake first. Order is half the method.",
+   "dur": 3.33,
+   "bytes": 18116
+  },
+  "en/DLG-ALLEY-009": {
+   "hash": "e1bb0166b04fcb9a",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Prints in the gravel by the lake path. First I'll see where it leads.",
+   "dur": 4.2,
+   "bytes": 22357
   },
   "en/DLG-ALLEY-010": {
    "hash": "41191754bd68ec74",
@@ -124,16 +196,16 @@
    "bytes": 22414
   },
   "en/DLG-ALLEY-011": {
-   "hash": "8e97a80008757f78",
+   "hash": "ea4a462c761d972f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I'll keep to the grass. Best leave the gravel as it is.",
-   "dur": 3.16,
-   "bytes": 17575
+   "text": "I'll keep to the grass. A proper detective doesn't trample the evidence.",
+   "dur": 4.32,
+   "bytes": 23540
   },
   "en/DLG-ALLEY-012": {
    "hash": "7a99cf7ebfe8b898",
@@ -146,6 +218,90 @@
    "text": "The study's terrace door. Locked. The bed in the alcove hasn't been slept in.",
    "dur": 5.19,
    "bytes": 27025
+  },
+  "en/DLG-ALLEY-012B": {
+   "hash": "92af09c4cb8dde0a",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Strong glass, strong lock. Detectives don't kick doors in.",
+   "dur": 4.4,
+   "bytes": 23488
+  },
+  "en/DLG-ALLEY-012C": {
+   "hash": "643028fd1e8c5a5a",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "No way in from out here. I'll go in through the house — with a key.",
+   "dur": 4.04,
+   "bytes": 21114
+  },
+  "en/DLG-ALLEY-013": {
+   "hash": "486157bd4eae436e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Those ruts are Martha's car. To the station this morning, and back.",
+   "dur": 4.34,
+   "bytes": 22589
+  },
+  "en/DLG-FOUNT-011": {
+   "hash": "69c2492005078ffc",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "A secretary who didn't know about an inspection. Interesting.",
+   "dur": 4.32,
+   "bytes": 23429
+  },
+  "en/DLG-FOUNT-030": {
+   "hash": "831ef403b5134341",
+   "speaker": "FELIX",
+   "style": "speech",
+   "voice": "alan",
+   "rate": 104,
+   "pitch": 103,
+   "lufs": -18.0,
+   "text": "In the evening I went into town to send a telegram to the notary. I came back on the last bus.",
+   "dur": 5.58,
+   "bytes": 30801
+  },
+  "en/DLG-FOUNT-090": {
+   "hash": "13df48f6445c7134",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 112,
+   "pitch": 112,
+   "lufs": -18.0,
+   "text": "I'll be in the house. Martha will show you everything.",
+   "dur": 3.37,
+   "bytes": 15177
+  },
+  "en/DLG-FOUNT-091": {
+   "hash": "a27baa1d78e48397",
+   "speaker": "FELIX",
+   "style": "speech",
+   "voice": "alan",
+   "rate": 104,
+   "pitch": 103,
+   "lufs": -18.0,
+   "text": "If you need me, I'm with the keys and papers. As ever.",
+   "dur": 3.46,
+   "bytes": 19315
   },
   "en/DLG-GATE-001": {
    "hash": "593c1ae3cea9cf6e",
@@ -196,40 +352,40 @@
    "bytes": 47223
   },
   "en/DLG-GATE-003": {
-   "hash": "0e4551f9cbe4c634",
+   "hash": "a4c8da84b4bf77a8",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "No reason to go back to the station. Everything I need is here.",
-   "dur": 4.32,
-   "bytes": 22621
+   "text": "Go back? Detectives don't leave before the case is solved. In books, at least.",
+   "dur": 5.23,
+   "bytes": 27304
   },
   "en/DLG-GATE-004": {
-   "hash": "991a0de04313a86d",
+   "hash": "b2d45c74fc6592c5",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "No gatekeeper. Two recorders instead.",
-   "dur": 3.13,
-   "bytes": 17280
+   "text": "No gatekeeper. Recorders instead: one on the table by the window, one by the door.",
+   "dur": 5.82,
+   "bytes": 29284
   },
   "en/DLG-GATE-005": {
-   "hash": "8c7b0a5607d87426",
+   "hash": "f418cd0bf0b34484",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The gate opened at twenty-three ten. Did he leave?",
-   "dur": 3.4,
-   "bytes": 18162
+   "text": "The gate opened at twenty-three ten. Did he leave? I'll note that theory down. In pencil.",
+   "dur": 6.1,
+   "bytes": 30725
   },
   "en/DLG-GATE-006": {
    "hash": "7dd9cc3f787f5296",
@@ -255,17 +411,41 @@
    "dur": 6.43,
    "bytes": 32473
   },
-  "en/DLG-GATE-008": {
-   "hash": "d171a4101d9ea2a0",
+  "en/DLG-GATE-007B": {
+   "hash": "a437a16a6a500995",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "'For the guest off the train.' That would be me.",
-   "dur": 3.02,
-   "bytes": 16495
+   "text": "But the night before the fifteenth isn't in here. Only the tape has it.",
+   "dur": 4.18,
+   "bytes": 21940
+  },
+  "en/DLG-GATE-007C": {
+   "hash": "5fa97a95424f8424",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "After that, the page is blank.",
+   "dur": 2.24,
+   "bytes": 13271
+  },
+  "en/DLG-GATE-008": {
+   "hash": "bdf4d0923211ff43",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "'For the guest off the train.' That would be me. In person.",
+   "dur": 3.96,
+   "bytes": 20891
   },
   "en/DLG-GATE-009": {
    "hash": "6a21a6fe2fba49ea",
@@ -302,6 +482,282 @@
    "text": "A wall clock. Still going.",
    "dur": 2.36,
    "bytes": 13374
+  },
+  "en/DLG-GATE-012": {
+   "hash": "88a5c20759dff4d6",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Two pens, an hour grid, a date at every midnight. What each pen writes — I'll find out.",
+   "dur": 5.53,
+   "bytes": 28656
+  },
+  "en/DLG-GATE-012-E": {
+   "hash": "667758654d0e3e77",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The cloud with drops is rain: when the pen rises, it's raining. The grid is hours; at each midnight, the date.",
+   "dur": 6.88,
+   "bytes": 34543
+  },
+  "en/DLG-GATE-012-N": {
+   "hash": "2fe9ae1af862a3eb",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Two pens. The upper one has a tube running to the rain gauge outside. How it writes the rain — I'll check against the log.",
+   "dur": 7.42,
+   "bytes": 37685
+  },
+  "en/DLG-GATE-013": {
+   "hash": "a4d4c4460992034e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The gate opened at twenty-three ten; the rain began at twenty-three fifteen. If Tarn left then — why is his coat dry?",
+   "dur": 8.01,
+   "bytes": 40038
+  },
+  "en/DLG-GATEM-001": {
+   "hash": "3cb82161e5d75660",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Here we are. Shall I drive you up to the door?",
+   "dur": 3.44,
+   "bytes": 17908
+  },
+  "en/DLG-GATEM-002": {
+   "hash": "cc95c28feff2d2dc",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "No, I'll start here. A detective takes everything in from the gate onwards.",
+   "dur": 4.82,
+   "bytes": 26107
+  },
+  "en/DLG-GATEM-003": {
+   "hash": "e0a09cd2fc4c4640",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "A detective? I thought you were from the insurers.",
+   "dur": 3.57,
+   "bytes": 18478
+  },
+  "en/DLG-GATEM-004": {
+   "hash": "51e36decd0d9cb62",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "The insurers are my job. Detective is my calling.",
+   "dur": 3.53,
+   "bytes": 19229
+  },
+  "en/DLG-GATEM-010": {
+   "hash": "616ca938a294860e",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Martha Lenz, housekeeper. The master told me to meet you.",
+   "dur": 4.73,
+   "bytes": 23605
+  },
+  "en/DLG-GATEM-020": {
+   "hash": "457efd281b392585",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "At seven I knocked at the master's door. Locked.",
+   "dur": 3.59,
+   "bytes": 19022
+  },
+  "en/DLG-GATEM-021": {
+   "hash": "dcaa3643eea7d3af",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "I looked in from the terrace. The study was empty, the bed not slept in.",
+   "dur": 5.17,
+   "bytes": 25594
+  },
+  "en/DLG-GATEM-030": {
+   "hash": "d0295a87a742199e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Five of them. One went out. Noted — no conclusions yet.",
+   "dur": 4.43,
+   "bytes": 22634
+  },
+  "en/DLG-GATEM-040": {
+   "hash": "b50dab2c56c711f4",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "We've no gatekeeper. The master keeps his recorders in there. He says the gate remembers everything itself.",
+   "dur": 8.05,
+   "bytes": 38794
+  },
+  "en/DLG-GATEM-041": {
+   "hash": "4bb80a8b26942901",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "And the door's locked with one of his puzzles. He says a clever guest will open it.",
+   "dur": 5.56,
+   "bytes": 28743
+  },
+  "en/DLG-GATEM-042": {
+   "hash": "a4ef2fc1d224f4dc",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "Then the clever guest has arrived just in time.",
+   "dur": 2.85,
+   "bytes": 16361
+  },
+  "en/DLG-GATEM-050": {
+   "hash": "eab308f90e39eaef",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "I only saw it from the road. I didn't stop — the master told me to meet the train.",
+   "dur": 5.78,
+   "bytes": 28742
+  },
+  "en/DLG-GATEM-051": {
+   "hash": "617efc4235357328",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "No one in the house knows about it yet.",
+   "dur": 2.79,
+   "bytes": 14896
+  },
+  "en/DLG-GATEM-052": {
+   "hash": "45a2d5ae101b0125",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "Let's keep it that way. I'll look first.",
+   "dur": 2.6,
+   "bytes": 15081
+  },
+  "en/DLG-GATEM-060": {
+   "hash": "a08f1a0cd8e6c7cb",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "His hand. On the seventh he took the letters to the post himself. Usually I'm the one who goes.",
+   "dur": 7.23,
+   "bytes": 34047
+  },
+  "en/DLG-GATEM-061": {
+   "hash": "ed41eebf7342c18e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Himself — not the housekeeper, not the secretary. Who in the house didn't he trust?",
+   "dur": 5.63,
+   "bytes": 29217
+  },
+  "en/DLG-GATEM-090": {
+   "hash": "6022638762340ec0",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "I'll tell the house you've arrived. No one's been down to the lake this morning — and no one will.",
+   "dur": 6.45,
+   "bytes": 32083
+  },
+  "en/DLG-GATEM-091": {
+   "hash": "e1ca47baaae4e01f",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Have a look in the gatehouse. The master's recorders are in there.",
+   "dur": 4.64,
+   "bytes": 24282
+  },
+  "en/DLG-GATEM-092": {
+   "hash": "fd08573670baa86d",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Veronica and Mr Rom will come out to meet you at the fountain.",
+   "dur": 4.31,
+   "bytes": 22103
   },
   "en/DLG-GLASS-001": {
    "hash": "9df46a7dde2372b5",
@@ -448,16 +904,16 @@
    "bytes": 11071
   },
   "en/DLG-INTRO-013": {
-   "hash": "cabf089ba52ea834",
+   "hash": "054cc47e8bf385b6",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "A newspaper with my picture. So he's been keeping an eye on me.",
-   "dur": 4.46,
-   "bytes": 23483
+   "text": "My picture in the paper. He's been keeping an eye on me. Flattering. And odd.",
+   "dur": 5.45,
+   "bytes": 27209
   },
   "en/DLG-INTRO-014": {
    "hash": "a239eb2b63395984",
@@ -604,16 +1060,16 @@
    "bytes": 22059
   },
   "en/DLG-INTRO-026": {
-   "hash": "064e1c84204eccd1",
+   "hash": "8ad2297c69a6c9e2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The gate sees everyone who leaves at night. I'll start here.",
-   "dur": 3.79,
-   "bytes": 20399
+   "text": "The gate remembers who left in the night. A fine place to start a great case.",
+   "dur": 4.69,
+   "bytes": 25098
   },
   "en/DLG-INTRO-027": {
    "hash": "35ffa073dd0ce215",
@@ -628,16 +1084,16 @@
    "bytes": 34505
   },
   "en/DLG-INTRO-028": {
-   "hash": "99901c9b6f2d8282",
+   "hash": "c0b01c8eace29c72",
    "speaker": "MARTHA",
    "style": "speech",
    "voice": "clb",
    "rate": 96,
    "pitch": 88,
    "lufs": -18.0,
-   "text": "See that pale shape on the pier? That's his coat. I spotted it from the road on my way to fetch you.",
-   "dur": 7.35,
-   "bytes": 35733
+   "text": "See that pale shape on the pier? That's his coat.",
+   "dur": 3.83,
+   "bytes": 19362
   },
   "en/DLG-INTRO-029": {
    "hash": "1e6ba8cb66a5b063",
@@ -650,6 +1106,18 @@
    "text": "Let it lie where it is. I'll look at it myself.",
    "dur": 2.82,
    "bytes": 15884
+  },
+  "en/DLG-INTRO-030": {
+   "hash": "ba3ed7f0288aa4d9",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Miss West? The master's been gone since last night.",
+   "dur": 4.22,
+   "bytes": 21943
   },
   "en/DLG-PIER-001": {
    "hash": "ece3eeeea632fbb3",
@@ -674,6 +1142,30 @@
    "text": "A padlock. And I have no key.",
    "dur": 2.38,
    "bytes": 13807
+  },
+  "en/DLG-PIER-002B": {
+   "hash": "eddf5edc862c7bad",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Rattling a padlock is not a method. I need the key.",
+   "dur": 3.7,
+   "bytes": 19503
+  },
+  "en/DLG-PIER-002C": {
+   "hash": "0482238b5816f13d",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The boathouse isn't going anywhere. The key will turn up.",
+   "dur": 3.89,
+   "bytes": 20661
   },
   "en/DLG-PIER-010": {
    "hash": "472f6ce27532ee58",
@@ -890,6 +1382,90 @@
    "text": "The last post. Beyond it, only water.",
    "dur": 2.9,
    "bytes": 15929
+  },
+  "en/DLG-PORCH-001": {
+   "hash": "b4c0ea3c5cda132a",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "I'll take your case inside. Ask if you need anything.",
+   "dur": 4.12,
+   "bytes": 20675
+  },
+  "en/DLG-PORCH-020": {
+   "hash": "06a460113725b08c",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Only I've driven it today: to fetch you and back.",
+   "dur": 3.79,
+   "bytes": 19816
+  },
+  "en/DLG-PORCH-030": {
+   "hash": "ab031026066cbf29",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "Someone went down to the pier this morning. Not you?",
+   "dur": 3.37,
+   "bytes": 17929
+  },
+  "en/DLG-PORCH-031": {
+   "hash": "7b47e26f5c2b5fc4",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Not me. I told you — I only saw it from the road.",
+   "dur": 3.82,
+   "bytes": 19650
+  },
+  "en/DLG-PORCH-032": {
+   "hash": "0833a59771af1096",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Who else — I couldn't say. Ask in the house.",
+   "dur": 3.31,
+   "bytes": 17337
+  },
+  "en/DLG-PORCH-040": {
+   "hash": "f34184827add8461",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Found the key? The study's in the east wing. I'll show you.",
+   "dur": 4.37,
+   "bytes": 21939
+  },
+  "en/DLG-PORCH-041": {
+   "hash": "f0cc9afb98552450",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "And look in on me in the kitchen after. My bell's been playing up since last night.",
+   "dur": 5.76,
+   "bytes": 28331
   },
   "en/FB-ALLEY01-E1": {
    "hash": "1079a39a9a0aef59",
@@ -1612,16 +2188,16 @@
    "bytes": 20093
   },
   "en/HINT-NAV-GATE03-A2": {
-   "hash": "b34f9bcd63bc0fba",
+   "hash": "3b5d1b9bb713f3e2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "There's a spare key somewhere. Felix mentioned a box.",
-   "dur": 3.65,
-   "bytes": 19558
+   "text": "There's a spare key somewhere. I saw a box in the gatehouse.",
+   "dur": 3.89,
+   "bytes": 21098
   },
   "en/HINT-NAV-GATE03-M": {
    "hash": "c4c97cc3bb44a5b2",
@@ -1768,28 +2344,28 @@
    "bytes": 16068
   },
   "en/HINT-SELF-01": {
-   "hash": "f22939f76ab34db2",
+   "hash": "42f350c6f915cb59",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Ah, never mind. I've worked it out myself.",
-   "dur": 3.31,
-   "bytes": 17915
+   "text": "Never mind. Worked it out myself — as one does.",
+   "dur": 3.57,
+   "bytes": 19054
   },
   "en/HINT-WAIT-01": {
-   "hash": "bf1bb991b031820d",
+   "hash": "84fb7c99df00643b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Right, let me think… Give me a couple of minutes.",
-   "dur": 2.89,
-   "bytes": 15922
+   "text": "Great detectives don't get stuck. They think. A couple of minutes.",
+   "dur": 4.39,
+   "bytes": 24143
   },
   "en/HINT-WAIT-02": {
    "hash": "eb4417488da24d14",
@@ -1900,16 +2476,16 @@
    "bytes": 20200
   },
   "en/REACT-GATE01-1": {
-   "hash": "dbc666679714589b",
+   "hash": "87dc0a52348b3104",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Click. Your guest puzzle still works, Tarn.",
-   "dur": 3.51,
-   "bytes": 19374
+   "text": "Click. A puzzle for clever guests. So I must be one.",
+   "dur": 4.14,
+   "bytes": 21879
   },
   "en/REACT-GATE01-2": {
    "hash": "98830281f9f3c732",
@@ -1924,16 +2500,16 @@
    "bytes": 16547
   },
   "en/REACT-GATE01-3": {
-   "hash": "4db12f7374a8ff43",
+   "hash": "80926bba10224a7e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Not first time. Lucky locks don't take offence.",
-   "dur": 3.62,
-   "bytes": 19923
+   "text": "Not first time. Who's counting? Me. It's my job.",
+   "dur": 4.5,
+   "bytes": 23342
   },
   "en/REACT-GATE02-1": {
    "hash": "f7866eb7fc35707e",
@@ -2091,6 +2667,30 @@
    "dur": 3.07,
    "bytes": 17206
   },
+  "ru/DLG-ALLEY-004B": {
+   "hash": "030d2ec992797eb2",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Стучать без толку. Изнутри ни звука.",
+   "dur": 2.83,
+   "bytes": 16602
+  },
+  "ru/DLG-ALLEY-004C": {
+   "hash": "d344d7cde707a34c",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Даже великому сыщику нужна дверь с ручкой.",
+   "dur": 2.9,
+   "bytes": 16625
+  },
   "ru/DLG-ALLEY-005": {
    "hash": "c15422a2a286c67d",
    "speaker": "CLARA",
@@ -2102,6 +2702,30 @@
    "text": "Дом подождёт. Сначала найду ключ от кабинета.",
    "dur": 3.62,
    "bytes": 20468
+  },
+  "ru/DLG-ALLEY-005B": {
+   "hash": "78208274a8646067",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Без ключа от кабинета в доме мне пока делать нечего.",
+   "dur": 3.54,
+   "bytes": 20037
+  },
+  "ru/DLG-ALLEY-005C": {
+   "hash": "da9df5896b3b5a17",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Ключ, Клара. Сначала ключ.",
+   "dur": 2.51,
+   "bytes": 14464
   },
   "ru/DLG-ALLEY-006": {
    "hash": "3bdbfcf109812508",
@@ -2139,17 +2763,41 @@
    "dur": 3.3,
    "bytes": 18887
   },
-  "ru/DLG-ALLEY-009": {
-   "hash": "9ad8a32916de2c93",
+  "ru/DLG-ALLEY-008B": {
+   "hash": "448e4c2f03641bd0",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Мокрый гравий. У са́мого до́ма всё затоптано.",
-   "dur": 3.28,
-   "bytes": 18478
+   "text": "Сад никуда не убежит.",
+   "dur": 1.8,
+   "bytes": 11215
+  },
+  "ru/DLG-ALLEY-008C": {
+   "hash": "4ea9cbecdd6a552a",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Сначала ворота и озеро. Порядок — половина метода.",
+   "dur": 3.64,
+   "bytes": 20131
+  },
+  "ru/DLG-ALLEY-009": {
+   "hash": "ebad3aabd4aa381e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Отпечатки на гравии у тропы к озеру. Сначала посмотрю, куда она ведёт.",
+   "dur": 5.03,
+   "bytes": 27276
   },
   "ru/DLG-ALLEY-010": {
    "hash": "69c6b38fb87aec2c",
@@ -2164,16 +2812,16 @@
    "bytes": 21375
   },
   "ru/DLG-ALLEY-011": {
-   "hash": "cb5a5d4cfcaa87df",
+   "hash": "ae7f99f46d31b070",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Пойду по траве. Гравий пусть останется как есть.",
-   "dur": 3.35,
-   "bytes": 19352
+   "text": "Пойду по траве. Настоящий сыщик не топчет улики.",
+   "dur": 3.61,
+   "bytes": 20311
   },
   "ru/DLG-ALLEY-012": {
    "hash": "fa6991bf1908e8fd",
@@ -2186,6 +2834,90 @@
    "text": "Дверь кабинета на террасу. Заперто. Постель в алькове не тронута.",
    "dur": 4.67,
    "bytes": 25488
+  },
+  "ru/DLG-ALLEY-012B": {
+   "hash": "58b8b87625acdc79",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Стекло крепкое, замо́к тоже. Сыщики двери не выбивают.",
+   "dur": 4.17,
+   "bytes": 23189
+  },
+  "ru/DLG-ALLEY-012C": {
+   "hash": "9832de3b0934ee5d",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Снаружи не открыть. Войду через дом — с ключом.",
+   "dur": 3.55,
+   "bytes": 19718
+  },
+  "ru/DLG-ALLEY-013": {
+   "hash": "6f3e97e1f0868250",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Колея — от машины Ма́рты. Утром на станцию и обратно.",
+   "dur": 3.86,
+   "bytes": 20995
+  },
+  "ru/DLG-FOUNT-011": {
+   "hash": "8fc86d65a166e418",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Секретарь, который не знал о проверке. Любопытно.",
+   "dur": 3.61,
+   "bytes": 20291
+  },
+  "ru/DLG-FOUNT-030": {
+   "hash": "24af87eb812fe0d1",
+   "speaker": "FELIX",
+   "style": "speech",
+   "voice": "aleksandr",
+   "rate": 118,
+   "pitch": 97,
+   "lufs": -18.0,
+   "text": "Вечером я ездил в город — отправить телеграмму нотариусу. Вернулся последним автобусом.",
+   "dur": 6.39,
+   "bytes": 33789
+  },
+  "ru/DLG-FOUNT-090": {
+   "hash": "7c81b0e2d8561171",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "anna",
+   "rate": 106,
+   "pitch": 92,
+   "lufs": -18.0,
+   "text": "Я буду в доме. Ма́рта вам всё покажет.",
+   "dur": 2.45,
+   "bytes": 14771
+  },
+  "ru/DLG-FOUNT-091": {
+   "hash": "e03f6246f6bc45c3",
+   "speaker": "FELIX",
+   "style": "speech",
+   "voice": "aleksandr",
+   "rate": 118,
+   "pitch": 97,
+   "lufs": -18.0,
+   "text": "Понадоблюсь — я при ключах и бумагах. Как всегда.",
+   "dur": 3.64,
+   "bytes": 20854
   },
   "ru/DLG-GATE-001": {
    "hash": "5ca0d44f48956555",
@@ -2236,40 +2968,40 @@
    "bytes": 42304
   },
   "ru/DLG-GATE-003": {
-   "hash": "c19886d86147456e",
+   "hash": "9eb321caabec045d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "На станцию возвращаться незачем. Всё, что мне нужно, — здесь.",
-   "dur": 4.6,
-   "bytes": 25064
+   "text": "Назад? Сыщики не уезжают, не раскрыв дела. По крайней мере, в книгах.",
+   "dur": 5.41,
+   "bytes": 28467
   },
   "ru/DLG-GATE-004": {
-   "hash": "dec0f6dedebb043d",
+   "hash": "05062a243da34e45",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "сто́рожа нет. Зато́ два самописца.",
-   "dur": 2.75,
-   "bytes": 16346
+   "text": "сто́рожа нет. Зато́ самописцы: один на столе у окна, другой у двери.",
+   "dur": 5.02,
+   "bytes": 26904
   },
   "ru/DLG-GATE-005": {
-   "hash": "7b3e46e44caca21f",
+   "hash": "97cf2f25039943f4",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ворота открывали в двадцать три десять. Ушёл?",
-   "dur": 3.31,
-   "bytes": 18901
+   "text": "Ворота открывали в двадцать три десять. Ушёл? Запишу эту версию. Карандашом.",
+   "dur": 5.79,
+   "bytes": 31087
   },
   "ru/DLG-GATE-006": {
    "hash": "74b4afe5106c6e2b",
@@ -2295,17 +3027,41 @@
    "dur": 6.15,
    "bytes": 33240
   },
-  "ru/DLG-GATE-008": {
-   "hash": "64a1e6785a7f63ef",
+  "ru/DLG-GATE-007B": {
+   "hash": "03dcd4e8e8d044f1",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "\"Для гостя с по́езда\". Гость с по́езда — это я.",
-   "dur": 3.29,
-   "bytes": 18728
+   "text": "А ночи на пятнадцатое здесь нет. Она осталась только на ленте.",
+   "dur": 4.07,
+   "bytes": 22477
+  },
+  "ru/DLG-GATE-007C": {
+   "hash": "0187695c0cb4fb36",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Дальше страница пустая.",
+   "dur": 1.88,
+   "bytes": 11816
+  },
+  "ru/DLG-GATE-008": {
+   "hash": "e41dd733841538b8",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "\"Для гостя с по́езда\". Гость с по́езда — это я. Собственной персоной.",
+   "dur": 4.73,
+   "bytes": 26000
   },
   "ru/DLG-GATE-009": {
    "hash": "baab03e3671a9b01",
@@ -2342,6 +3098,282 @@
    "text": "Ходики. Идут.",
    "dur": 1.48,
    "bytes": 9675
+  },
+  "ru/DLG-GATE-012": {
+   "hash": "50c7bc84d3efc7d9",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Два пера, сетка часов, число у каждой полуночи. Что пишет каждое перо — выясню.",
+   "dur": 5.93,
+   "bytes": 32399
+  },
+  "ru/DLG-GATE-012-E": {
+   "hash": "61ebdfe4c5b8f080",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Облако с каплями — дождь: перо поднялось, значит, лило. Сетка — часы, у полуночи — число.",
+   "dur": 7.05,
+   "bytes": 37088
+  },
+  "ru/DLG-GATE-012-N": {
+   "hash": "fb4b8a0551db9916",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Два пера. Верхнее трубкой связано с дождемером за окном. Как оно пишет дождь — сверю с журналом.",
+   "dur": 6.69,
+   "bytes": 35167
+  },
+  "ru/DLG-GATE-013": {
+   "hash": "fca1faad5760437b",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Ворота открыли в двадцать три десять, дождь пошёл в двадцать три пятнадцать. Если Та́рн ушёл тогда — почему его пальто сухое?",
+   "dur": 8.33,
+   "bytes": 44058
+  },
+  "ru/DLG-GATEM-001": {
+   "hash": "01427eadab5c048d",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Приехали. Довезти вас до крыльца?",
+   "dur": 2.9,
+   "bytes": 16325
+  },
+  "ru/DLG-GATEM-002": {
+   "hash": "c4b5d41e1eb5d634",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "Нет, я отсюда. Сыщик осматривает всё с самых ворот.",
+   "dur": 3.96,
+   "bytes": 22324
+  },
+  "ru/DLG-GATEM-003": {
+   "hash": "3092ee092d43db1c",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Сыщик? Я думала, вы из страховой.",
+   "dur": 3.58,
+   "bytes": 19421
+  },
+  "ru/DLG-GATEM-004": {
+   "hash": "e156031bad94b6a0",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "Из страховой — по службе. Сыщик — по призванию.",
+   "dur": 3.55,
+   "bytes": 20050
+  },
+  "ru/DLG-GATEM-010": {
+   "hash": "6b6dd402af4d403e",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Ма́рта Ле́нц, экономка. Хозяин велел вас встретить.",
+   "dur": 4.48,
+   "bytes": 24585
+  },
+  "ru/DLG-GATEM-020": {
+   "hash": "3b3b6db7bde9ba8d",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "В семь я постучала к хозяину — заперто.",
+   "dur": 3.47,
+   "bytes": 19994
+  },
+  "ru/DLG-GATEM-021": {
+   "hash": "999cfb1866ccd3c8",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Заглянула с террасы: кабинет пуст, постель не тронута.",
+   "dur": 4.95,
+   "bytes": 26664
+  },
+  "ru/DLG-GATEM-030": {
+   "hash": "5b7f7d74eb84465e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Пятеро. Один уезжал. Записываю — пока без выводов.",
+   "dur": 4.14,
+   "bytes": 22664
+  },
+  "ru/DLG-GATEM-040": {
+   "hash": "f5ce16c4e16ef3b0",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Сторожа у нас нет. Там хозяйские самописцы. Он говорит, ворота сами всё помнят.",
+   "dur": 6.86,
+   "bytes": 35999
+  },
+  "ru/DLG-GATEM-041": {
+   "hash": "783f3837ce524210",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "А дверь заперта его загадкой. Говорит: умный гость откроет сам.",
+   "dur": 4.98,
+   "bytes": 26755
+  },
+  "ru/DLG-GATEM-042": {
+   "hash": "d26273c92c165422",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "Значит, умный гость приехал вовремя.",
+   "dur": 2.7,
+   "bytes": 15642
+  },
+  "ru/DLG-GATEM-050": {
+   "hash": "181c286c22a2084f",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Я его только с дороги видела. Не остановилась: хозяин велел встретить поезд.",
+   "dur": 6.13,
+   "bytes": 33115
+  },
+  "ru/DLG-GATEM-051": {
+   "hash": "3dc5ab83bb11a51f",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "В доме про него ещё не знают.",
+   "dur": 2.34,
+   "bytes": 13794
+  },
+  "ru/DLG-GATEM-052": {
+   "hash": "cd76c30561c3e4f0",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "Пусть пока так и будет. Я посмотрю первой.",
+   "dur": 2.94,
+   "bytes": 17635
+  },
+  "ru/DLG-GATEM-060": {
+   "hash": "43f98b582479a85e",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Его рука. Седьмого он сам отвёз письма на почту. Обычно туда хожу я.",
+   "dur": 5.88,
+   "bytes": 31376
+  },
+  "ru/DLG-GATEM-061": {
+   "hash": "5a144f6e19acfc54",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Сам — ни экономке, ни секретарю. Кому в доме он не доверял?",
+   "dur": 4.29,
+   "bytes": 22964
+  },
+  "ru/DLG-GATEM-090": {
+   "hash": "a418d9839d9536ab",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Пойду скажу в доме, что вы приехали. К озеру с утра никто не ходил — и пусть не ходят.",
+   "dur": 7.18,
+   "bytes": 37081
+  },
+  "ru/DLG-GATEM-091": {
+   "hash": "0565e9169c90717d",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Сторожку гляньте. Там хозяйские самописцы.",
+   "dur": 3.81,
+   "bytes": 21225
+  },
+  "ru/DLG-GATEM-092": {
+   "hash": "b2ecb12ca7c9b787",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Верони́ка и господин Ро́м выйдут к вам к фонтану.",
+   "dur": 3.45,
+   "bytes": 19544
   },
   "ru/DLG-GLASS-001": {
    "hash": "8eae65b64789fd96",
@@ -2488,16 +3520,16 @@
    "bytes": 12817
   },
   "ru/DLG-INTRO-013": {
-   "hash": "8c367b4af79f386a",
+   "hash": "c2250e7907a84d77",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Газета с моим снимком. Значит, он за мной следил.",
-   "dur": 3.98,
-   "bytes": 21317
+   "text": "Мой снимок в газете. Он за мной следил. Лестно. И странно.",
+   "dur": 4.4,
+   "bytes": 23329
   },
   "ru/DLG-INTRO-014": {
    "hash": "1d0d2e6508737b84",
@@ -2644,16 +3676,16 @@
    "bytes": 20282
   },
   "ru/DLG-INTRO-026": {
-   "hash": "416ee0b125cf22f1",
+   "hash": "55ff4229a01a6068",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ворота видят всех, кто уходит ночью. Начну отсюда.",
-   "dur": 4.18,
-   "bytes": 22682
+   "text": "Ворота помнят, кто уходил ночью. Отличное место для начала великого дела.",
+   "dur": 5.29,
+   "bytes": 28497
   },
   "ru/DLG-INTRO-027": {
    "hash": "5e348f1c6b7efa0c",
@@ -2668,16 +3700,16 @@
    "bytes": 33304
   },
   "ru/DLG-INTRO-028": {
-   "hash": "d464de61455aa50d",
+   "hash": "a966377284ca8db3",
    "speaker": "MARTHA",
    "style": "speech",
    "voice": "irina",
    "rate": 92,
    "pitch": 88,
    "lufs": -18.0,
-   "text": "Видите светлое на мостках? Это его пальто. Я заметила с дороги, когда ехала за вами.",
-   "dur": 7.48,
-   "bytes": 40001
+   "text": "Видите светлое на мостках? Это его пальто.",
+   "dur": 3.56,
+   "bytes": 20267
   },
   "ru/DLG-INTRO-029": {
    "hash": "0c905b0fff7dd3ba",
@@ -2690,6 +3722,18 @@
    "text": "Пусть лежит, как лежит. Я посмотрю сама.",
    "dur": 3.08,
    "bytes": 18047
+  },
+  "ru/DLG-INTRO-030": {
+   "hash": "29039d8add2d151a",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Госпожа Ве́ст? Хозяина нет с ночи.",
+   "dur": 3.02,
+   "bytes": 17310
   },
   "ru/DLG-PIER-001": {
    "hash": "58e07b590cef27ff",
@@ -2714,6 +3758,30 @@
    "text": "Навесной замо́к. А ключа у меня нет.",
    "dur": 2.8,
    "bytes": 15846
+  },
+  "ru/DLG-PIER-002B": {
+   "hash": "c84ca17aa95c00fb",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Дёргать замо́к — не метод. Нужен ключ.",
+   "dur": 2.97,
+   "bytes": 16412
+  },
+  "ru/DLG-PIER-002C": {
+   "hash": "fe777f1ee6c23291",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Сарай никуда не денется. Ключ найдётся.",
+   "dur": 2.99,
+   "bytes": 17260
   },
   "ru/DLG-PIER-010": {
    "hash": "092ee1bbe46cb158",
@@ -2930,6 +3998,90 @@
    "text": "Последняя свая. Дальше — только вода.",
    "dur": 2.94,
    "bytes": 16839
+  },
+  "ru/DLG-PORCH-001": {
+   "hash": "e770e023cdc00d0c",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Чемодан ваш отнесу в дом. Спрашивайте, если что.",
+   "dur": 4.78,
+   "bytes": 25381
+  },
+  "ru/DLG-PORCH-020": {
+   "hash": "7a37ecedca5b2ffc",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Сегодня на ней ездила только я: за вами и обратно.",
+   "dur": 4.09,
+   "bytes": 22493
+  },
+  "ru/DLG-PORCH-030": {
+   "hash": "4d96a9f488063d53",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "Кто-то утром ходил к мосткам. Не вы?",
+   "dur": 2.55,
+   "bytes": 15257
+  },
+  "ru/DLG-PORCH-031": {
+   "hash": "1033f624deff16a7",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Не я. Я ж говорила — только с дороги видела.",
+   "dur": 4.2,
+   "bytes": 22589
+  },
+  "ru/DLG-PORCH-032": {
+   "hash": "34f3338f3a7e8001",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "А кто ещё — не знаю. Спросите в доме.",
+   "dur": 3.81,
+   "bytes": 20954
+  },
+  "ru/DLG-PORCH-040": {
+   "hash": "a38d6d2e2cfb4b48",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Нашли ключ? Кабинет в восточном крыле, я покажу.",
+   "dur": 4.63,
+   "bytes": 25065
+  },
+  "ru/DLG-PORCH-041": {
+   "hash": "84362355f7e19c5d",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "А потом загляните ко мне на кухню. У меня со вчерашнего вечера звонок не в порядке.",
+   "dur": 6.08,
+   "bytes": 32220
   },
   "ru/FB-ALLEY01-E1": {
    "hash": "d13c59fcc1233255",
@@ -3652,16 +4804,16 @@
    "bytes": 19202
   },
   "ru/HINT-NAV-GATE03-A2": {
-   "hash": "ca68d177b504f226",
+   "hash": "92de728486fe48c8",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Запасной ключ где-то есть. Фе́ликс говорил про ящик.",
-   "dur": 3.96,
-   "bytes": 22045
+   "text": "Запасной ключ где-то есть. В сторожке я видела ящик.",
+   "dur": 4.03,
+   "bytes": 22285
   },
   "ru/HINT-NAV-GATE03-M": {
    "hash": "873cfe7e2c385268",
@@ -3808,28 +4960,28 @@
    "bytes": 17624
   },
   "ru/HINT-SELF-01": {
-   "hash": "23137de5b0523641",
+   "hash": "32bd33249c222cf0",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "А, уже не нужно. Сама разобралась.",
-   "dur": 2.78,
-   "bytes": 15929
+   "text": "Уже не нужно. Сама разобралась — как и подобает.",
+   "dur": 3.58,
+   "bytes": 19957
   },
   "ru/HINT-WAIT-01": {
-   "hash": "8a87687d5d7c039d",
+   "hash": "90ba4eb996c4683c",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Так, надо подумать… Дай мне пару минут.",
-   "dur": 2.65,
-   "bytes": 15315
+   "text": "Великие сыщики не застревают. Они думают. Пару минут.",
+   "dur": 4.1,
+   "bytes": 22391
   },
   "ru/HINT-WAIT-02": {
    "hash": "b2f9e6b5502da572",
@@ -3940,16 +5092,16 @@
    "bytes": 17405
   },
   "ru/REACT-GATE01-1": {
-   "hash": "9ab23aa3f563a81d",
+   "hash": "66bc89a5e356e14e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Щёлк. Ваша загадка для гостей ещё работает, Та́рн.",
-   "dur": 4.05,
-   "bytes": 22515
+   "text": "Щёлк. Загадка для умных гостей. Выходит, я из них.",
+   "dur": 4.28,
+   "bytes": 23519
   },
   "ru/REACT-GATE01-2": {
    "hash": "c09d2aa3fe4288d8",
@@ -3964,16 +5116,16 @@
    "bytes": 17893
   },
   "ru/REACT-GATE01-3": {
-   "hash": "85b0af31ccc4fe6f",
+   "hash": "a5ec651d83bfa72f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Не с первого раза. Хорошо, что замки́ не обижаются.",
-   "dur": 3.69,
-   "bytes": 20532
+   "text": "Не с первой попытки. Кто считает? Я. Работа такая.",
+   "dur": 4.2,
+   "bytes": 23355
   },
   "ru/REACT-GATE02-1": {
    "hash": "874a3234443a671f",

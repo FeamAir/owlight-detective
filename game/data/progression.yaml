@@ -14,6 +14,8 @@
 #   goto — после карточки сразу перейти в точку обзора (дверь открылась — Клара входит);
 #   question — выдать вопрос блокнота (через give_question: учитывает levels вопроса);
 #   goal_toast — плашка «Новая цель / Выполнено / Дальше» по изменению целей (13.2 п. 4).
+# engine: v1.4 — новые виды узлов (в конце списка): goal_talk (цель-разговор G-00) и topic (тема разговора с
+#   последствием; сами темы, реплики и расстановка персонажей — people/npcs.yaml). Головоломки от тем не зависят.
 nodes:
   - id: PZ-GATE-01
     kind: puzzle
@@ -73,6 +75,9 @@ nodes:
       - { when: now,       easy: FB-GATE03-E4 }
     nav: { area: [HINT-EX-02, HINT-NAV-GATE03-A2], precise: [HINT-NAV-GATE03-P1, HINT-NAV-GATE03-P2],
            ready: HINT-NAV-GATE03-R, missing: HINT-NAV-GATE03-M }
+    # engine: v1.4 nav_when — мысль выбирается, только если выполнено условие (иначе — следующая той же ступени).
+    #   A2 «Феликс говорил про ящик» верна, только если тема услышана (Феликс теперь у фонтана, тема по желанию).
+    nav_when: { HINT-NAV-GATE03-A2: { heard: FELIX.spare_key } }
     on_solved_flow:                       # engine: v1.3 (spec 5.7.5); on_solved_line DLG-GATE-009 — после карточки
       reactions:
         - { line: REACT-GATE03-1, tag: clean }
@@ -106,7 +111,8 @@ nodes:
       - { when: rain_not_below,   easy: FB-PIER01-E12 }
       - { when: dry_not_below,    easy: FB-PIER01-E13 }
       - { when: not_below,        easy: FB-PIER01-E14 }
-      - { when: wrong_conclusion, easy: FB-PIER01-E15 }
+      - { when: not_coat,         easy: FB-PIER01-E16 }   # engine: v1.4 — довод 2 ← сухие доски под навесом (С; на Л вещи нет — реплика на будущее)
+      # v1.4: правило wrong_conclusion и FB-PIER01-E15 удалены — выбора вывода нет (вывод собирается сам, spec 5.2)
     # v1.3: точные мысли P3 и R2 (черновики, spec 12) вместо P1 «осмотреть всё» и R «отметила» — старые звали к перебору
     nav: { area: [HINT-NAV-PIER01-A1, HINT-NAV-PIER01-A2], precise: [HINT-NAV-PIER01-P3, HINT-NAV-PIER01-P2],
            ready: HINT-NAV-PIER01-R2 }
@@ -175,6 +181,9 @@ nodes:
         - { line: REACT-GATE02-3, tag: after_errors }
       show_logic: true
       goal_toast: true
+      # engine: v1.4 thought — мысль-вопрос после плашки цели (spec 5.7.4; круглый стол п. 5): только на С,
+      #   где лента ворот есть в сравнении, и только если ленту ворот игрок видел. На Л и Н мысли нет.
+      thought: { line: DLG-GATE-013, levels: [hard], when: line.DLG-GATE-005 }
   - id: SLICE-END
     kind: goal
     location: LOC-ALLEY
@@ -182,4 +191,101 @@ nodes:
     hotspot: HS-ALLEY-FRONTDOOR
     nav: { area: [HINT-NAV-END-A1], precise: [HINT-NAV-END-P1] }
     priority: after_mandatory
-checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true }
+    # engine: v1.4 — у двери с ключом, если Марта рядом и тема MARTHA.study не услышана, перед DLG-ALLEY-006
+    #   звучит её «Кабинет» (PORCH-040/041): Марта ведёт в дом. После «Остаться» (карточка подтверждения) — не звучит.
+    end_beat: { topic: MARTHA.study, if_npc_present: MARTHA }
+
+  # ------------------------------------------------------------------ v1.4: цель-разговор и темы (spec 14.3)
+  # engine: v1.4 kind: goal_talk — цель, которую закрывает разговор (не головоломка и не конец среза).
+  #   Старый движок узел пропускает (hints.gd знает только puzzle / goal). «Мыслей» у G-00 нет: на старте игрок
+  #   и так стоит лицом к Марте, а встреча неизбежна при уходе от ворот (npcs.yaml MARTHA, meeting).
+  - id: G-00
+    kind: goal_talk
+    location: LOC-GATE
+    goal: G-00                          # notebook.yaml goals
+    npc: MARTHA
+    dialog: GATE                        # npcs.yaml dialogs
+    done_when: line.DLG-INTRO-026       # = прощание с Мартой (всегда звучит при прощании)
+  # engine: v1.4 kind: topic — тема разговора с последствием (источник цели, вопроса, факта), каркас 7.6.
+  #   gives — что выдаёт; mirror — копия того же знания в мире (правило: обязательное знание не живёт только
+  #   в разговоре); stays_until_heard — персонаж не уходит, пока тема не услышана (вторая форма того же правила);
+  #   fair_play — знание не нужно для механики, но держит честность вывода головоломки.
+  #   Скрипт графа (spec 14.8) проверяет: при любом порядке каждая тема с gives либо достижима до ухода
+  #   персонажа, либо имеет mirror. Ворот-тем нет: решение головоломок от тем не зависит (requires их не содержат).
+  - id: MARTHA.meeting
+    kind: topic
+    npc: MARTHA
+    dialog: GATE
+    forced: { on_exit: [VP-ALLEY-1] }   # единственная неизбежная встреча (круглый стол п. 2): тап по Марте или уход к аллее
+    gives: [G-01, ev.EV-MARTA-DRIVE]
+    closes: [G-00]
+    fair_play: [PZ-ALLEY-01]            # GATEM-090 «…чтобы к озеру никто не ходил» звучит при прощании всегда
+    mirror: [DLG-INTRO-028, DLG-INTRO-029]
+  - id: MARTHA.what_happened
+    kind: topic
+    npc: MARTHA
+    dialog: GATE
+    gives: [Q-STUDY]
+    mirror: [HS-ALLEY-FRONTDOOR, G-02, FELIX.study]
+  - id: MARTHA.gatehouse
+    kind: topic
+    npc: MARTHA
+    dialog: GATE
+    gives: [fact.MARTHA.recorders]
+    mirror: [DLG-GATEM-091, DLG-GATE-004, DLG-GATE-006]   # прощание без темы + вход в сторожку + осмотр прибора
+  - id: MARTHA.coat
+    kind: topic
+    npc: MARTHA
+    dialog: GATE
+    gives: [fact.MARTHA.coat_from_road]
+    fair_play: [PZ-ALLEY-01]
+    mirror: [DLG-INTRO-028, DLG-GATEM-090]
+  - id: MARTHA.household
+    kind: topic
+    npc: MARTHA
+    dialog: GATE
+    gives: [fact.FELIX.alibi_bus]       # LL-5 (утверждение), нужно в акте V; в срезе — нет
+    carry: true                         # не услышана — переезжает с Мартой (крыльцо, потом кухня)
+  - id: FELIX.study
+    kind: topic
+    npc: FELIX
+    dialog: FOUNT
+    gives: [Q-STUDY]
+    mirror: [HS-ALLEY-FRONTDOOR, G-02, MARTHA.what_happened]
+  - id: FELIX.spare_key
+    kind: topic
+    npc: FELIX
+    dialog: FOUNT
+    when: { heard: FELIX.study }
+    gives: [fact.FELIX.code_changed]
+    fair_play: [PZ-GATE-03]             # «код сменён, Феликс его не знает»
+    mirror: [G-02, HS-GATE-KEYBOX]      # цель при входе в сторожку + бирка «Для гостя с поезда» (DLG-GATE-008)
+  - id: FELIX.last_night
+    kind: topic
+    npc: FELIX
+    dialog: FOUNT
+    gives: [fact.FELIX.alibi_bus]       # алиби из его уст (FOUNT-030) — LL-5, акт V
+    carry: true                         # не услышана — есть у Феликса у ворот (P2) и в доме
+  - id: MARTHA.car
+    kind: topic
+    npc: MARTHA
+    dialog: PORCH
+    gives: [fact.MARTHA.car_today]
+    fair_play: [PZ-ALLEY-01]            # эталон «свежая колея»
+    mirror: [HS-ALLEY-RUTS]             # зона «Колея машины» в VP-ALLEY-2 (DLG-ALLEY-013)
+  - id: MARTHA.prints
+    kind: topic
+    npc: MARTHA
+    dialog: PORCH
+    when: { flag: solved.PZ-ALLEY-01 }
+    gives: [fact.MARTHA.not_me_on_path]
+    mirror: [Q-PRINTS]
+  - id: MARTHA.study
+    kind: topic
+    npc: MARTHA
+    dialog: PORCH
+    when: { flag: has.IT-STUDY-KEY }
+    gives: [hook.KIT-01]                # крючок на кухню (звонок «не в порядке»)
+    mirror: [SLICE-END]                 # то же звучит у двери как end_beat, если тему не спросили
+checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
+          topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

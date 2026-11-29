@@ -34,16 +34,27 @@ questions:
 # engine: v1.3 text_when — другой текст цели, когда выполнено условие (первое подходящее сверху; levels — на каких
 #   уровнях). На С цели без «где» (только «что»). Плашка «Новая цель» и «Дело» показывают текущий текст (spec 2.3, 13.2).
 # engine: v1.3 toast_priority — какая из одновременно открытых целей идёт в плашку первой (меньше = раньше); 13.2 п. 4.
+# engine: v1.4 text_hard — текст цели на С (spec 2.3; круглый стол п. 7): называет, ЧТО искать, а не где.
+#   На С вместо text (и вместо text_when — там levels только Л, Н). Плашка «Выполнено» на С — тоже text_hard.
+# engine: v1.4 — цель не открывается, если её closes_on уже выполнено (G-01 при порядке «замок раньше Марты»).
+# engine: v1.4 G-00 — первая цель (main: false: в «Деле» строкой побочных; главной цели на старте ещё нет).
+#   Открывается после вступления (и после «Пропустить»), закрывается прощанием с Мартой (DLG-INTRO-026 звучит всегда).
 goals:
+  - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0 }
   - { id: G-01, text: goal.g01, opens_on: line.DLG-INTRO-026, closes_on: vp.VP-GATE-2, main: true, toast_priority: 1 }
   - { id: G-02, text: goal.g02, opens_on: vp.VP-GATE-2,       closes_on: solved.PZ-GATE-03, main: true, toast_priority: 1 }
   - { id: G-03, text: goal.g03, opens_on: solved.PZ-GATE-03,  closes_on: ev.EV-SLICE-END, main: true, toast_priority: 1,
       text_when: [ { when: solved.PZ-GATE-03, levels: [easy, normal], text: goal.g03.where } ] }
   - { id: S-01, text: goal.s01, opens_on: line.DLG-INTRO-028, closes_on: solved.PZ-PIER-01, toast_priority: 2 }
   - { id: S-02, text: goal.s02, opens_on: solved.PZ-PIER-01,  closes_on: solved.PZ-GATE-02, toast_priority: 3,
-      text_when: [ { when: vp.VP-GATE-2, levels: [easy, normal], text: goal.s02.where } ] }
+      text_when: [ { when: vp.VP-GATE-2, levels: [easy, normal], text: goal.s02.where } ],
+      text_hard: goal.s02.hard }    # engine: v1.4 — «Пальто сухое. А что было ночью с погодой?»
   - { id: S-03, text: goal.s03, opens_on: solved.PZ-PIER-01,  closes_on: solved.PZ-ALLEY-01, toast_priority: 2,
-      text_when: [ { when: solved.PZ-PIER-01, levels: [easy, normal], text: goal.s03.where } ] }
+      text_when: [ { when: solved.PZ-PIER-01, levels: [easy, normal], text: goal.s03.where } ],
+      text_hard: goal.s03.hard }    # engine: v1.4 — «Кто-то принёс пальто к озеру. Какой дорогой?»
+# engine: v1.4 — факты о людях добавляются и из тем разговоров (people/npcs.yaml, topics[].facts): показывается
+#   только услышанное (как сейчас: line.<ID> прозвучала). Список ниже — прежние факты; DLG-INTRO-005 больше
+#   не звучит (архив), его строка просто не появится.
 people:                                  # engine: карточки «Дело» → люди
   - { id: TARN,     name_key: speaker.TARN,     facts: [DLG-INTRO-001] }
   - { id: MARTHA,   name_key: speaker.MARTHA,   facts: [DLG-INTRO-005, DLG-INTRO-007, DLG-INTRO-009, DLG-INTRO-011, DLG-INTRO-016] }

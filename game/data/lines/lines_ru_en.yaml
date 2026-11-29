@@ -1516,3 +1516,469 @@ lines:
     text_en: "Adding up two numbers — and all those tries. My father would have just shaken his head."
     audio_ru: null
     audio_en: null
+  # ======================================================================================================
+  # v1.4 (29.11.2026) — 51 запись, УТВЕРЖДЕНЫ сценаристом 29.11 (круглый стол 29.11, решения 1–3, 5–7, 11).
+  # Канон текстов — slice-01-spec.md: 4.1 (вступление-слайдшоу), 4.2.1–4.2.3 (разговоры с выбором тем), 4.3.
+  # Схема ID: DLG-GATEM-* — Марта у ворот, DLG-FOUNT-* — Вероника и Феликс у фонтана, DLG-PORCH-* — Марта
+  #   у крыльца; 001–009 вступление, 010–069 темы (десяток на тему), 090–099 прощание. Темы и подписи
+  #   кнопок (topic.<npc>.<тема>) — spec 4.2.4, people/npcs.yaml.
+  # Архив: DLG-INTRO-003/004/005 — status: draft (spec 4.1).
+  # ======================================================================================================
+  # --- Вступление-слайдшоу (spec 4.1) ---
+  - line_id: DLG-INTRO-031
+    speaker_id: TARN
+    style: letter
+    status: approved
+    text_ru: "Если меня не будет на платформе, значит, я был прав…"
+    text_en: "If I am not on the platform, then I was right…"
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-INTRO-032
+    speaker_id: TARN
+    style: letter
+    status: approved
+    text_ru: "Сову возьмите с собой. А. Т."
+    text_en: "Bring the owl. A. T."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-INTRO-033
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: letter
+    status: approved
+    text_ru: "Дело Тарна. Улик: 0. Версий: уже три."
+    text_en: "The Tarn case. Clues: 0. Theories: three already."
+    audio_ru: null
+    audio_en: null
+    note: почерк Клары в блокноте (карандаш), слайд С-4; без голоса
+  - line_id: DLG-INTRO-030
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: "Госпожа Вест? Хозяина нет с ночи."
+    text_en: "Miss West? The master's been gone since last night."
+    audio_ru: null
+    audio_en: null
+  # --- Марта у ворот (spec 4.2.1) ---
+  - line_id: DLG-GATEM-001
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Приехали. Довезти вас до крыльца?"
+    text_en: "Here we are. Shall I drive you up to the door?"
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-002
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: "Нет, я отсюда. Сыщик осматривает всё с самых ворот."
+    text_en: "No, I'll start here. A detective takes everything in from the gate onwards."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-003
+    speaker_id: MARTHA
+    emotion: surprised
+    style: speech
+    status: approved
+    text_ru: "Сыщик? Я думала, вы из страховой."
+    text_en: "A detective? I thought you were from the insurers."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-004
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: "Из страховой — по службе. Сыщик — по призванию."
+    text_en: "The insurers are my job. Detective is my calling."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-020
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: "В семь я постучала к хозяину — заперто."
+    text_en: "At seven I knocked at the master's door. Locked."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-021
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: "Заглянула с террасы: кабинет пуст, постель не тронута."
+    text_en: "I looked in from the terrace. The study was empty, the bed not slept in."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-010
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Марта Ленц, экономка. Хозяин велел вас встретить."
+    text_en: "Martha Lenz, housekeeper. The master told me to meet you."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-030
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: "Пятеро. Один уезжал. Записываю — пока без выводов."
+    text_en: "Five of them. One went out. Noted — no conclusions yet."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-040
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Сторожа у нас нет. Там хозяйские самописцы. Он говорит, ворота сами всё помнят."
+    text_en: "We've no gatekeeper. The master keeps his recorders in there. He says the gate remembers everything itself."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-041
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "А дверь заперта его загадкой. Говорит: умный гость откроет сам."
+    text_en: "And the door's locked with one of his puzzles. He says a clever guest will open it."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-042
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: "Значит, умный гость приехал вовремя."
+    text_en: "Then the clever guest has arrived just in time."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-050
+    speaker_id: MARTHA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: "Я его только с дороги видела. Не остановилась: хозяин велел встретить поезд."
+    text_en: "I only saw it from the road. I didn't stop — the master told me to meet the train."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-051
+    speaker_id: MARTHA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: "В доме про него ещё не знают."
+    text_en: "No one in the house knows about it yet."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-052
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: "Пусть пока так и будет. Я посмотрю первой."
+    text_en: "Let's keep it that way. I'll look first."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-060
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Его рука. Седьмого он сам отвёз письма на почту. Обычно туда хожу я."
+    text_en: "His hand. On the seventh he took the letters to the post himself. Usually I'm the one who goes."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-061
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: "Сам — ни экономке, ни секретарю. Кому в доме он не доверял?"
+    text_en: "Himself — not the housekeeper, not the secretary. Who in the house didn't he trust?"
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-091
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Сторожку гляньте. Там хозяйские самописцы."
+    text_en: "Have a look in the gatehouse. The master's recorders are in there."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-090
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Пойду скажу в доме, что вы приехали. К озеру с утра никто не ходил — и пусть не ходят."
+    text_en: "I'll tell the house you've arrived. No one's been down to the lake this morning — and no one will."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATEM-092
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Вероника и господин Ром выйдут к вам к фонтану."
+    text_en: "Veronica and Mr Rom will come out to meet you at the fountain."
+    audio_ru: null
+    audio_en: null
+  # --- Вероника и Феликс у фонтана (spec 4.2.2) ---
+  - line_id: DLG-FOUNT-011
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: "Секретарь, который не знал о проверке. Любопытно."
+    text_en: "A secretary who didn't know about an inspection. Interesting."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FOUNT-030
+    speaker_id: FELIX
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: "Вечером я ездил в город — отправить телеграмму нотариусу. Вернулся последним автобусом."
+    text_en: "In the evening I went into town to send a telegram to the notary. I came back on the last bus."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FOUNT-090
+    speaker_id: VERONICA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Я буду в доме. Марта вам всё покажет."
+    text_en: "I'll be in the house. Martha will show you everything."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FOUNT-091
+    speaker_id: FELIX
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: "Понадоблюсь — я при ключах и бумагах. Как всегда."
+    text_en: "If you need me, I'm with the keys and papers. As ever."
+    audio_ru: null
+    audio_en: null
+  # --- Марта у крыльца (spec 4.2.3; тема «Кадка» в срезе не дана — решение 2) ---
+  - line_id: DLG-PORCH-001
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Чемодан ваш отнесу в дом. Спрашивайте, если что."
+    text_en: "I'll take your case inside. Ask if you need anything."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PORCH-020
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Сегодня на ней ездила только я: за вами и обратно."
+    text_en: "Only I've driven it today: to fetch you and back."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PORCH-030
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: "Кто-то утром ходил к мосткам. Не вы?"
+    text_en: "Someone went down to the pier this morning. Not you?"
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PORCH-031
+    speaker_id: MARTHA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: "Не я. Я ж говорила — только с дороги видела."
+    text_en: "Not me. I told you — I only saw it from the road."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PORCH-032
+    speaker_id: MARTHA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: "А кто ещё — не знаю. Спросите в доме."
+    text_en: "Who else — I couldn't say. Ask in the house."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PORCH-040
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "Нашли ключ? Кабинет в восточном крыле, я покажу."
+    text_en: "Found the key? The study's in the east wing. I'll show you."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PORCH-041
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: "А потом загляните ко мне на кухню. У меня со вчерашнего вечера звонок не в порядке."
+    text_en: "And look in on me in the kitchen after. My bell's been playing up since last night."
+    audio_ru: null
+    audio_en: null
+  # --- Сторожка, лента, развилка (spec 4.3) ---
+  - line_id: DLG-GATE-007B
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "А ночи на пятнадцатое здесь нет. Она осталась только на ленте."
+    text_en: "But the night before the fifteenth isn't in here. Only the tape has it."
+    audio_ru: null
+    audio_en: null
+    note: Л и Н, сразу после DLG-GLASS-001
+  - line_id: DLG-GATE-007C
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Дальше страница пустая."
+    text_en: "After that, the page is blank."
+    audio_ru: null
+    audio_en: null
+    note: С, сразу после DLG-GLASS-001
+  - line_id: DLG-GATE-012-E
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: "Облако с каплями — дождь: перо поднялось, значит, лило. Сетка — часы, у полуночи — число."
+    text_en: "The cloud with drops is rain: when the pen rises, it's raining. The grid is hours; at each midnight, the date."
+    audio_ru: null
+    audio_en: null
+    note: Л, первый крупный план ленты HS-GATE-WEATHERREC
+  - line_id: DLG-GATE-012-N
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: "Два пера. Верхнее трубкой связано с дождемером за окном. Как оно пишет дождь — сверю с журналом."
+    text_en: "Two pens. The upper one has a tube running to the rain gauge outside. How it writes the rain — I'll check against the log."
+    audio_ru: null
+    audio_en: null
+    note: Н, первый крупный план ленты HS-GATE-WEATHERREC
+  - line_id: DLG-GATE-012
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: "Два пера, сетка часов, число у каждой полуночи. Что пишет каждое перо — выясню."
+    text_en: "Two pens, an hour grid, a date at every midnight. What each pen writes — I'll find out."
+    audio_ru: null
+    audio_en: null
+    note: С, первый крупный план ленты HS-GATE-WEATHERREC
+  - line_id: DLG-GATE-013
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: "Ворота открыли в 23:10, дождь пошёл в 23:15. Если Тарн ушёл тогда — почему его пальто сухое?"
+    text_en: "The gate opened at 23:10; the rain began at 23:15. If Tarn left then — why is his coat dry?"
+    audio_ru: null
+    audio_en: null
+    note: только С, после решения PZ-GATE-02 и плашки цели, если есть CL-GATE-2310
+  - line_id: DLG-ALLEY-013
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Колея — от машины Марты. Утром на станцию и обратно."
+    text_en: "Those ruts are Martha's car. To the station this morning, and back."
+    audio_ru: null
+    audio_en: null
+    note: зона HS-ALLEY-RUTS (VP-ALLEY-2), всегда
+  # --- Запертые двери: варианты b, c по кругу (spec 4.3, решение 11) ---
+  - line_id: DLG-ALLEY-012B
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Стекло крепкое, замок тоже. Сыщики двери не выбивают."
+    text_en: "Strong glass, strong lock. Detectives don't kick doors in."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ALLEY-012C
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Снаружи не открыть. Войду через дом — с ключом."
+    text_en: "No way in from out here. I'll go in through the house — with a key."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ALLEY-005B
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Без ключа от кабинета в доме мне пока делать нечего."
+    text_en: "Without the study key, there's nothing for me in the house yet."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ALLEY-005C
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Ключ, Клара. Сначала ключ."
+    text_en: "The key, Clara. Key first."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ALLEY-004B
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Стучать без толку. Изнутри ни звука."
+    text_en: "No use knocking. Not a sound from inside."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ALLEY-004C
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Даже великому сыщику нужна дверь с ручкой."
+    text_en: "Even a great detective needs a door with a handle."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PIER-002B
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Дёргать замок — не метод. Нужен ключ."
+    text_en: "Rattling a padlock is not a method. I need the key."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PIER-002C
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Сарай никуда не денется. Ключ найдётся."
+    text_en: "The boathouse isn't going anywhere. The key will turn up."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ALLEY-008B
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Сад никуда не убежит."
+    text_en: "The garden won't run away."
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ALLEY-008C
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: "Сначала ворота и озеро. Порядок — половина метода."
+    text_en: "The gate and the lake first. Order is half the method."
+    audio_ru: null
+    audio_en: null

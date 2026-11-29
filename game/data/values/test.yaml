@@ -140,11 +140,55 @@ PZ-GATE-03:
             logic_words: { ru: { departure: "Без пяти семь", duration: "два сорок пять", arrival: "девять сорок" },
                            en: { departure: "Six fifty-five", duration: "two hours forty-five", arrival: "nine forty" } } }
   hard:   { departure: "06:52", legs_min: [80, 6, 82], snap_minutes: 1, target_time: "09:40",
-            decoys: { ticket_no: "0915", wall_clock: "10:35" },
+            decoys: { ticket_no: "0915", wall_clock: "10:35", price: "4.50" },   # engine: v1.4 price — цена на билете (С)
             logic_words: { ru: { departure: "Шесть пятьдесят две", duration: "два сорок восемь", arrival: "девять сорок" },
                            en: { departure: "Six fifty-two", duration: "two hours forty-eight", arrival: "nine forty" } } }
   # engine: logic_words — параметры шаблона LOGIC-GATE-03 ({departure}, {duration}, {arrival}) словами.
   #   Н = канон 4.4; Л и С — черновик программиста, на вычитку сценаристу.
+  # engine: v1.4 ticket — билет рисует код (ticket_view.gd; spec 5.5, 14.6; круглый стол 29.11 п. 8): гильош, рамка,
+  #   корешок с компостером, эмблема дороги; поля «подпись + значение» в порядке списка. На экране GATE-03 билет слева
+  #   от циферблата. Поля «Прибытие» НЕТ ни на одном уровне (ответ вычисляется).
+  #   label — строка подписи поля; value — строка значения (ключ ui/strings), from — значение из этого блока values
+  #     (departure: «07:40»; duration_min / legs_min: формат ticket.fmt.duration), raw — значение как есть;
+  #   style: print — типографский шрифт; stamp — штамп кассира; size: large — главное поле (крупно).
+  #   decoy: true — обманка (только для протокола и проверок; на экране выглядит как обычное поле).
+  ticket:
+    easy:
+      route: ticket.val.route_direct            # «Город — Совиный Холм»
+      punch: { day: 15, month_roman: "X" }      # просечка компостера «15 X»
+      fields:
+        - { id: date,      label: ticket.lbl.date,      value: ticket.val.date,    style: stamp }
+        - { id: train,     label: ticket.lbl.train,     value: ticket.val.morning, style: print }
+        - { id: departure, label: ticket.lbl.departure, from: departure,           style: stamp, size: large }
+        - { id: duration,  label: ticket.lbl.duration,  from: duration_min,        style: stamp, size: large }
+    normal:
+      route: ticket.val.route_direct
+      punch: { day: 15, month_roman: "X" }
+      fields:
+        - { id: date,      label: ticket.lbl.date,      value: ticket.val.date,    style: stamp }
+        - { id: train,     label: ticket.lbl.train,     value: ticket.val.morning, style: print }
+        - { id: departure, label: ticket.lbl.departure, from: departure,           style: stamp, size: large }
+        - { id: duration,  label: ticket.lbl.duration,  from: duration_min,        style: stamp, size: large }
+        - { id: train_no,  label: ticket.lbl.train_no,  raw: "17",  style: print, decoy: true }
+        - { id: carriage,  label: ticket.lbl.carriage,  raw: "3",   style: stamp, decoy: true }
+        - { id: seat,      label: ticket.lbl.seat,      raw: "24",  style: stamp, decoy: true }
+    hard:
+      route: ticket.val.route_junction          # «Город — Узловая — Совиный Холм»
+      punch: { day: 15, month_roman: "X" }
+      class: ticket.val.class2                  # «II кл.» — фон шапки
+      fields:
+        - { id: date,      label: ticket.lbl.date,      value: ticket.val.date,    style: stamp }
+        - { id: train,     label: ticket.lbl.train,     value: ticket.val.morning, style: print }
+        - { id: departure, label: ticket.lbl.departure, from: departure,           style: stamp, size: large }
+        - { id: legs,      label: ticket.lbl.legs,      from: legs_min, legs_labels: [ticket.leg.city_junction,
+                             ticket.leg.stop_junction, ticket.leg.junction_owlhill], style: print }   # таблица участков на лицевой стороне
+        - { id: train_no,  label: ticket.lbl.train_no,  raw: "17",   style: print, decoy: true }
+        - { id: carriage,  label: ticket.lbl.carriage,  raw: "3",    style: stamp, decoy: true }
+        - { id: seat,      label: ticket.lbl.seat,      raw: "24",   style: stamp, decoy: true }
+        - { id: ticket_no, label: ticket.lbl.ticket_no, raw: "0915", style: print, decoy: true, corner: true }   # = decoys.ticket_no
+        - { id: price,     label: ticket.lbl.price,     raw: "4.50", style: print, decoy: true }                 # = decoys.price
+    # Ограничение (проверка data_build, spec 14.8): ни одно raw/значение не равно target_time и не похоже на частые
+    #   ошибки сложения (09:35, 09:50, 08:40, 10:40); id «arrival» запрещён. Движок берёт ticket.<уровень>.
 IT-OWL:
   all: { owl_base_signs: [key, moon, owl, wave] }     # LL-1, [ТЕСТ]
 SNAP-GATE-TAPE:

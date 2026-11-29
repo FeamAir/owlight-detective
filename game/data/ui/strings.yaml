@@ -166,6 +166,14 @@ strings:
   pz.gate02.concl.B:     { ru: "Б. Пальто принесли вечером, ещё до дождя.", en: "B. The coat was brought in the evening, before the rain." }
   pz.gate02.concl.C:     { ru: "В. Пальто принесли, пока шёл ночной дождь.", en: "C. The coat was brought while the night rain was falling." }
   pz.gate02.concl.D:     { ru: "Г. Пальто принесли, когда ночной дождь уже кончился.", en: "D. The coat was brought after the night rain had stopped." }
+  # v1.4 (29.11) — выводы по оси времени, утв. сценаристом (spec 4.6). Шаблоны: параметры из values PZ-GATE-02
+  # (gate_night, rain_start, rain_end); B — Н (на Л вывода Б нет), B_hard — С. Буквы ставит экран.
+  # engine: экран пока берёт pz.gate02.concl.A…D (без параметров); после переключения на v14 старые ключи удалить.
+  pz.gate02.concl.v14.A: { ru: "Пальто лежит на мостках с вечера, ещё до дождя.", en: "The coat has been on the pier since the evening, before the rain." }
+  pz.gate02.concl.v14.B: { ru: "Пальто принесли поздно вечером, перед самым дождём.", en: "The coat was brought late in the evening, just before the rain." }
+  pz.gate02.concl.v14.B_hard: { ru: "Пальто принесли около {gate_night}, когда открывали ворота.", en: "The coat was brought at around {gate_night}, when the gate was opened." }
+  pz.gate02.concl.v14.C: { ru: "Пальто принесли ночью, под дождём, между {rain_start} и {rain_end}.", en: "The coat was brought in the night, in the rain, between {rain_start} and {rain_end}." }
+  pz.gate02.concl.v14.D: { ru: "Пальто принесли не раньше {rain_end} — когда дождь кончился.", en: "The coat was brought no earlier than {rain_end}, once the rain had stopped." }
   pz.gate02.month:       { ru: "{d} окт.", en: "{d} Oct" }
   pz.gate02.gate_mark:   { ru: "{d} окт., {t}", en: "{d} Oct, {t}" }
   frag.coat_folded:      { ru: "1. Пальто сложено у последней сваи.", en: "1. Coat folded by the last post." }
@@ -222,6 +230,36 @@ strings:
   goal.g03.where:        { ru: "Открыть кабинет Тарна: парадная дверь у фонтана", en: "Open Tarn's study: the front door by the fountain" }
   goal.s02.where:        { ru: "Когда принесли сухое пальто? Посмотреть ленту погоды в сторожке", en: "When was the dry coat brought? Check the weather tape in the gatehouse" }
   goal.s03.where:        { ru: "Кто принёс пальто к озеру? Осмотреть гравий у развилки", en: "Who brought the coat to the lake? Examine the gravel at the fork" }
+  # v1.4 (29.11) — утв. сценаристом, spec 4.6: первая цель и тексты целей для «сложного» (notebook text_hard)
+  goal.g00:              { ru: "Поговорить с Мартой", en: "Talk to Martha" }
+  goal.s02.hard:         { ru: "Пальто сухое. А что было ночью с погодой?", en: "The coat is dry. What was the weather doing in the night?" }
+  goal.s03.hard:         { ru: "Кто-то принёс пальто к озеру. Какой дорогой?", en: "Someone brought the coat to the lake. Which way?" }
+  # --- v1.4: вступление-слайдшоу, титры (spec 4.1) ---
+  intro.s1.title:        { ru: "Клара Вест. Страховое общество «Атлас»", en: "Clara West. Atlas Assurance" }
+  intro.s1.sub:          { ru: "Ищет подлоги в бумагах. Мечтает о настоящем деле.", en: "Hunts for fraud in paperwork. Dreams of a real case." }
+  intro.s2.saved:        { ru: "Письмо — в блокноте", en: "Letter saved to notebook" }
+  intro.s7.title:        { ru: "Совиный Холм. 15 октября", en: "Owl Hill. 15 October" }
+  intro.skip:            { ru: "Пропустить", en: "Skip" }
+  # --- v1.4: разговоры с выбором тем (spec 4.2.4; темы — people/npcs.yaml) ---
+  UI-TUT-11:             { ru: "Выберите, о чём спросить", en: "Choose what to ask" }
+  UI-TOPIC-NEW:          { ru: "новое", en: "new" }
+  topic.martha.what:     { ru: "Что случилось?", en: "What happened?" }
+  topic.martha.who:      { ru: "Кто вы?", en: "Who are you?" }
+  topic.martha.guests:   { ru: "Кто ночевал?", en: "Who stayed over?" }
+  topic.martha.gatehouse: { ru: "Сторожка", en: "The gatehouse" }
+  topic.martha.coat:     { ru: "Пальто на мостках", en: "The coat on the pier" }
+  topic.martha.letter:   { ru: "Письмо Тарна", en: "Tarn's letter" }
+  topic.martha.tower:    { ru: "Башня", en: "The tower" }
+  topic.martha.car:      { ru: "Машина", en: "The car" }
+  topic.martha.prints:   { ru: "Следы у тропы", en: "Prints on the path" }
+  topic.martha.study:    { ru: "Кабинет", en: "The study" }
+  topic.martha.bye:      { ru: "Спасибо, Марта", en: "Thank you, Martha" }
+  topic.veronica.father: { ru: "Ваш отец", en: "Your father" }
+  topic.felix.who:       { ru: "Кто вы?", en: "And you are?" }
+  topic.felix.study:     { ru: "Кабинет", en: "The study" }
+  topic.felix.keys:      { ru: "Запасной ключ", en: "A spare key" }
+  topic.felix.night:     { ru: "Вчерашний вечер", en: "Last night" }
+  topic.fount.bye:       { ru: "Благодарю", en: "Thank you" }
   # --- вопросы (7.2) ---
   q.owl:                 { ru: "Знаки на донце совы. Зачем Тарн просил взять её с собой?", en: "Signs on the base of the owl. Why did Tarn ask me to bring it?" }
   q.study:               { ru: "Кабинет Тарна заперт", en: "Tarn's study is locked" }
