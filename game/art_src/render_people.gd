@@ -175,7 +175,7 @@ func _run() -> void:
 			var yaw := fposmod(rad_to_deg(atan2(d.x, -d.z)) - heading, 360.0)
 			var pitch := rad_to_deg(atan2(d.y, Vector2(d.x, d.z).length()))
 			out["sprites"].append({"id": str(f.get_meta("sprite")), "figure": str(f.get_meta("figure")), "anchor": str(f.get_meta("anchor")),
-				"vp": vp_id, "image": name, "yaw": snappedf(yaw, 0.1), "pitch": snappedf(pitch, 0.1),
+				"vp": vp_id, "image": name, "tap": bool(f.get_meta("tap", true)), "yaw": snappedf(yaw, 0.1), "pitch": snappedf(pitch, 0.1),
 				"width_deg": snappedf(hdeg, 0.1), "height_deg": snappedf(vdeg, 0.1), "dist": snappedf(eye.distance_to(c), 0.1),
 				"px": [wpx, hpx]})
 			print("rendered sprite ", name, " ", Vector2i(wpx, hpx))

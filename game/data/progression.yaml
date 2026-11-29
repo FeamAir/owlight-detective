@@ -481,7 +481,8 @@ nodes:
     mandatory: true
     loc_class: A
     requires: { items: [IT-PENDULUM-BOB, IT-CLOCK-KEY] }    # без CL-OWLPATH-1 (решение директора 4)
-    unlocks: [IT-LIB-KEY, IT-CLOCK-CARD, IT-OWLPATH, DOC-PATH-001, DOC-PATH-META, CL-HALL-DIAL, SNAP-HALL-DIAL, CODE-HALL-MELODY]
+    unlocks: [IT-LIB-KEY, IT-CLOCK-CARD, IT-OWLPATH, DOC-PATH-001, DOC-PATH-META, CL-HALL-DIAL, CODE-HALL-MELODY]
+    on_solved_snap: SNAP-HALL-DIAL        # the dial windows, automatically (not a second «Открылось» entry — QA M7)
     stages: [ { logic_line: LOGIC-HALL-01-S1 }, { logic_line: LOGIC-HALL-01-S2 } ]
     logic_line: LOGIC-HALL-01
     feedback_mode: { easy: line, normal: line, hard: line }

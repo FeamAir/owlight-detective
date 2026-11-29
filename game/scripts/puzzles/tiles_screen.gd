@@ -8,8 +8,8 @@ extends Zone2PuzzleScreen
 ## another stove fits nowhere (FB-LIV01-H1 on hard). Every property of a sign tile has a form: sign, dots, the letter
 ## of its side; colour only adds. Logic — TilesLogic.
 
-const SOCKET := 140.0
-const TILE := 120.0
+const SOCKET := 124.0              # the frame 3×124 leaves room for the newspaper and the hearth row (QA m5)
+const TILE := 112.0
 
 var st: Dictionary = {}
 var log_rolled := false
@@ -37,7 +37,7 @@ func _store() -> void:
 
 func socket_rect(sock: String) -> Rect2:
 	var i := TilesLogic.PANEL.find(sock)
-	var org := Vector2(board.size.x * 0.5 - SOCKET * 1.5, 110)
+	var org := Vector2(board.size.x * 0.5 - SOCKET * 1.5, 104)
 	return Rect2(org + Vector2((i % 3) * SOCKET, (i / 3) * SOCKET), Vector2(SOCKET, SOCKET))
 
 
@@ -45,7 +45,7 @@ func socket_rect(sock: String) -> Rect2:
 func tile_home(id: String) -> Vector2:
 	var loose := TilesLogic.loose(_v, st)
 	var i := loose.find(id)
-	return Vector2(board.size.x * 0.5 - (loose.size() * (TILE + 16)) * 0.5 + i * (TILE + 16) + TILE * 0.5, board.size.y - 150)
+	return Vector2(board.size.x * 0.5 - (loose.size() * (TILE + 16)) * 0.5 + i * (TILE + 16) + TILE * 0.5, board.size.y - 92)
 
 
 func under_log(id: String) -> bool:
@@ -113,9 +113,13 @@ func _board_input(ev: InputEvent) -> void:
 		redraw()
 
 
+## The log lies on its own tile (the SE tile «под поленом»), never over the others (QA m5).
 func _log_rect() -> Rect2:
-	var home := Vector2(board.size.x * 0.5 + 420, board.size.y - 150)
-	return Rect2(home - Vector2(110, 40), Vector2(220, 80))
+	var home := Vector2(board.size.x * 0.5 + 420, board.size.y - 92)
+	for id in TilesLogic.loose(_v, st):
+		if str(_v.get("where", {}).get(id, "")) == "basket_under_log":
+			home = tile_home(id)
+	return Rect2(home - Vector2(TILE * 0.5, 34), Vector2(TILE, 68))
 
 
 func _draw_board() -> void:
@@ -156,7 +160,11 @@ func _draw_board() -> void:
 		board.draw_circle(lr.position + Vector2(18, lr.size.y * 0.5), lr.size.y * 0.5, Color(0.55, 0.38, 0.22))
 	if _drag != "":
 		_draw_tile(_drag, _drag_pos, TILE * 1.05)
-	board.draw_string(font, Vector2(frame.position.x, frame.end.y + 30), Game.t("paper.masthead"), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiKit.FOG)
+	# the newspaper the tiles were wrapped in (decision 4: «их сняли» — the date is the reason in the world)
+	var paper := Rect2(Vector2(28, 110), Vector2(440, 74))
+	board.draw_rect(paper, Color(0.86, 0.83, 0.74))
+	board.draw_rect(paper, UiKit.INK, false, 2.0)
+	board.draw_string(font, paper.position + Vector2(14, 44), Game.t("paper.masthead"), HORIZONTAL_ALIGNMENT_LEFT, paper.size.x - 28, 22, UiKit.INK)
 
 
 func _draw_tile(id: String, c: Vector2, sz: float) -> void:

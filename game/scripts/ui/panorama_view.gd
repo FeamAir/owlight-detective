@@ -31,6 +31,8 @@ var blur := 0.0:
 var hotspots: Array = []    # [{id, yaw, pitch, size_deg, hit?}]
 var exits: Array = []       # [{index, yaw, pitch, locked, icon, to, label, fresh, hotspot?}] — hotspot: a zone's mark
 var decals: Array = []      # [{kind: "sign"/"wallclock", sign, yaw, pitch, size_deg}]
+## zone 2 (director decision 6, spec 1.3): signs over door zones [{yaw, pitch, size_deg, kind: keyhole/hand/unvisited}]
+var badges: Array = []
 ## v1.4 people and props over the panorama (sprites of world/people_sprites.yaml, NpcLogic.present / props):
 ## [{id, tex, yaw, pitch, width_deg, height_deg, talk (the «…» bubble), alpha, breathe}]. Drawn under the marks;
 ## their tap zones are hotspots of priority 0 (added by the screen), so doors, marks and zones always win.
@@ -271,7 +273,8 @@ func pick(pos: Vector2) -> Dictionary:
 ## Hit test of one hotspot at a direction: Vector2(size key — smaller wins, 0..1 distance from the centre),
 ## x < 0 — outside. Circle: radius max(size_deg / 2, min_r). Box (`hit`): sides default to that radius.
 static func zone_hit(h: Dictionary, yp: Vector2, min_r: float) -> Vector2:
-	var rr := maxf(float(h["size_deg"]) * 0.5, min_r)
+	# zone 2 (QA m6): key small items ask for a larger minimum (hotspots.yaml min_touch_dp: 56)
+	var rr := maxf(float(h["size_deg"]) * 0.5, min_r * float(h.get("min_touch_dp", 48.0)) / 48.0)
 	var box: Dictionary = h.get("hit", {})
 	if box.is_empty():
 		var dist := PanoMath.angular_distance(yp.x, yp.y, h["yaw"], h["pitch"])
@@ -317,6 +320,13 @@ func _draw_overlay() -> void:
 			var s2 := screen_pos(h["yaw"], h["pitch"])
 			if s2["visible"]:
 				_overlay.draw_circle(s2["pos"], maxf(14.0, float(h["size_deg"]) * 0.12 * ppd), Color(UiKit.LAMP, a))
+	for bd in badges:
+		var sb := screen_pos(float(bd["yaw"]), float(bd["pitch"]) + minf(float(bd["size_deg"]) * 0.5, 8.0))
+		if sb["visible"]:
+			var bc: Vector2 = sb["pos"] + Vector2(0, -6)
+			_overlay.draw_circle(bc, 22.0, Color(UiKit.LAKE_DUSK, 0.85))
+			_overlay.draw_arc(bc, 22.0, 0, TAU, 28, Color(UiKit.BRASS, 0.95), 3.0)
+			draw_lock_icon(_overlay, bc, str(bd["kind"]), 0.85, Color(UiKit.LAMP))
 	for e in exits:
 		var s3 := screen_pos(e["yaw"], e["pitch"])
 		if not s3["visible"]:
@@ -339,6 +349,21 @@ func angular_quad(cy: float, cp: float, w: float, h: float) -> PackedVector2Arra
 
 ## A figure sprite: the quad of its angular box (perspective of the render camera), a slow breath (scale Y 1.000 ↔
 ## 1.008 over 4 s, from the feet — designer.md 7.2) and the «…» bubble over the head while there is something to ask.
+## The sign of a closed or unvisited door: keyhole — needs a key; hand (a palm) — closed by an event; unvisited — «?».
+static func draw_lock_icon(ci: CanvasItem, ip: Vector2, kind: String, k: float, ic: Color) -> void:
+	match kind:
+		"hand":
+			ci.draw_rect(Rect2(ip + Vector2(-8, -2) * k, Vector2(16, 14) * k), ic)
+			for f in 4:
+				ci.draw_rect(Rect2(ip + Vector2(-8 + f * 4.3, -14) * k, Vector2(3.2, 13) * k), ic)
+			ci.draw_rect(Rect2(ip + Vector2(8, 0) * k, Vector2(4, 9) * k), ic)
+		"unvisited":
+			ci.draw_string(ThemeDB.fallback_font, ip + Vector2(-8, 11) * k, "?", HORIZONTAL_ALIGNMENT_LEFT, -1, int(30 * k), ic)
+		_:
+			ci.draw_circle(ip + Vector2(0, -4) * k, 7.0 * k, ic)
+			ci.draw_colored_polygon(PackedVector2Array([ip + Vector2(-5, -2) * k, ip + Vector2(5, -2) * k, ip + Vector2(8, 13) * k, ip + Vector2(-8, 13) * k]), ic)
+
+
 func _draw_figure(f: Dictionary) -> void:
 	var tex: Texture2D = f.get("tex")
 	if tex == null and not f.get("placeholder", false):
@@ -448,8 +473,7 @@ func _draw_mark(p: Vector2, e: Dictionary) -> void:
 	_overlay.draw_arc(ip, 25.0 * k, 0, TAU, 32, Color(UiKit.BRASS, 0.95), 3.0)
 	var ic := Color(UiKit.LAMP)
 	if e.get("locked", false):
-		_overlay.draw_circle(ip + Vector2(0, -4) * k, 7.0 * k, ic)
-		_overlay.draw_colored_polygon(PackedVector2Array([ip + Vector2(-5, -2) * k, ip + Vector2(5, -2) * k, ip + Vector2(8, 13) * k, ip + Vector2(-8, 13) * k]), ic)
+		draw_lock_icon(_overlay, ip, str(e.get("lock_kind", "keyhole")), k, ic)
 	elif e.get("icon") == "door":
 		_overlay.draw_arc(ip + Vector2(0, -2) * k, 10.0 * k, PI, TAU, 12, ic, 4.0)
 		_overlay.draw_line(ip + Vector2(-10, -2) * k, ip + Vector2(-10, 14) * k, ic, 4.0)
@@ -462,6 +486,11 @@ func _draw_mark(p: Vector2, e: Dictionary) -> void:
 			_overlay.draw_set_transform(c, 0.0, Vector2(1.0, 1.7))
 			_overlay.draw_circle(Vector2.ZERO, 5.0 * k, ic)
 			_overlay.draw_set_transform(Vector2.ZERO)
+	if e.get("fresh", false) and not e.get("locked", false) and e.get("icon") == "door":
+		# «?» over a door not passed yet (spec 1.3)
+		var qp := ip + Vector2(26, -20) * k
+		_overlay.draw_circle(qp, 14.0 * k, Color(UiKit.LAKE_DUSK, 0.9))
+		_overlay.draw_string(ThemeDB.fallback_font, qp + Vector2(-6, 8) * k, "?", HORIZONTAL_ALIGNMENT_LEFT, -1, int(22 * k), UiKit.LAMP)
 	# label plate below
 	var text := str(e.get("label", ""))
 	if text != "":

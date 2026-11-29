@@ -1298,7 +1298,7 @@ def _pick_many(pts, cy, cp, hotspots, exits):
     hb = np.full(n, "", dtype=object)
     hratio = np.full(n, np.inf)
     for hs in hotspots:
-        rr = max(hs["size_deg"] * 0.5, min_r)
+        rr = max(hs["size_deg"] * 0.5, min_r * float(hs.get("min_touch_dp", 48.0)) / 48.0)   # zone 2: key items 56 dp
         box = hs.get("hit") or {}
         if not box:
             dist = ang(hs["yaw"], hs["pitch"])
@@ -1370,7 +1370,8 @@ def check_touch_zones(d: dict, rep: Report) -> None:
                     continue
                 pos = hs.get("pos") or {}
                 t = {"id": hid, "yaw": float(pos.get("yaw", 0)), "pitch": float(pos.get("pitch", 0)),
-                     "size_deg": float(pos.get("size_deg", 10)), "priority": float(hs.get("priority", 1))}
+                     "size_deg": float(pos.get("size_deg", 10)), "priority": float(hs.get("priority", 1)),
+                     "min_touch_dp": float(hs.get("min_touch_dp", 48.0))}
                 if hs.get("hit"):
                     t["hit"] = hs["hit"]
                 hss.append(t)
@@ -1388,6 +1389,70 @@ def check_touch_zones(d: dict, rep: Report) -> None:
                 key = ("hs:" + e["hotspot"]) if e.get("hotspot") else f"ex:{e['index']}"
                 if not _wins_somewhere(e["yaw"], e["pitch"], key, hss, exs):
                     rep.err(f"touch rule ({lvl}) {vid}: mark → {e.get('to', e.get('hotspot'))} has no 48 dp spot where it wins")
+            # people (QA 30.11 M1): a figure (people_sprites.yaml; tap zone of priority 0 as explore_screen.gd _set_figures:
+            # box ± max(w/2, 2°), up h/2 + 2° for the «…», down h/2) must stay tappable — zones and marks always win over
+            # it, so they may cover at most a quarter of it, and never its head and «…» (top third). A figure is often
+            # narrower than 48 dp, so this is an area rule, not the 48 dp disc of the zones.
+            if lvl == "normal":
+                for sp in d.get("people_sprites") or []:
+                    if sp.get("vp") != vid or str(sp.get("figure")) == "car":
+                        continue
+                    if sp.get("tap") is False:
+                        continue                      # shown only under its modal dialog (Felix in his doorway)
+                    msg = _figure_covered(sp, hss, exs)
+                    if msg:
+                        loc = d["locations"].get(vp.get("location"), {})
+                        text = f"touch rule {vid}: figure {sp['id']} {msg} (move the figure or the zone in the blockout)"
+                        if (loc.get("map") or {}).get("page") == "f1":
+                            rep.err(text)
+                        else:
+                            rep.warn(text + " — zone 1, accepted; to the owner/QA")
+
+
+def _figure_covered(sp: dict, hss: list, exs: list) -> str:
+    import numpy as np
+    w, h = float(sp["width_deg"]), float(sp["height_deg"])
+    left = max(w * 0.5, 2.0)
+    up, down = h * 0.5 + 2.0, h * 0.5
+    fig = {"id": "FIG", "yaw": float(sp["yaw"]), "pitch": float(sp["pitch"]), "size_deg": max(w, 4.0), "priority": 0.0,
+           "hit": {"left": left, "right": left, "up": up, "down": down}}
+    cy, cp = fig["yaw"] % 360.0, max(-PITCH_LIMIT, min(PITCH_LIMIT, fig["pitch"]))
+    ys = np.linspace(-left * 0.95, left * 0.95, 9)
+    ps = np.linspace(-down * 0.95, up * 0.95, 15)
+    dirs = np.array([_dir_from(fig["yaw"] + dy, fig["pitch"] + dp) for dp in ps for dy in ys])
+    pts, vis = _to_screen(dirs, cy, cp)
+    got = _pick_many(np.asarray(pts, dtype=float), cy, cp, hss + [fig], exs).reshape(len(ps), len(ys))
+    win = got == "hs:FIG"
+    share = float(win.mean())
+    top = float(win[ps > (up - (up + down) / 3.0)].mean())
+    if share < 0.75:
+        return f"is covered by zones/marks on {100 - share * 100:.0f} % of it (max 25 %)"
+    if top < 0.9:
+        return f"head and «…» covered ({100 - top * 100:.0f} %)"
+    return ""
+
+
+def check_marks_on_screen(d: dict, rep: Report) -> None:
+    """QA 30.11 M9: turned to a transition mark (or a zone's mark) at the default pitch 0, the mark with its label
+    plate is fully on the 1600×720 screen — marks at −38° were under the bottom edge (only the icon's top showed).
+    The mark body is the pick rect of PanoramaView (±70 units around the centre, the label plate inside it)."""
+    import numpy as np
+    w, h = TOUCH_SIZE
+    for vid, vp in d["viewpoints"].items():
+        marks = [(e["to"], float(e.get("yaw", 0)), float(e.get("pitch", -22.0))) for e in vp.get("exits", []) or []]
+        for hid in vp.get("hotspots", []) or []:
+            hs = d["hotspots"].get(hid) or {}
+            mk = hs.get("mark")
+            if mk:
+                pos = hs.get("pos") or {}
+                marks.append((f"mark of {hid}", float(pos.get("yaw", 0)) + float(mk.get("dyaw", 0)),
+                              float(pos.get("pitch", 0)) + float(mk.get("dpitch", 0))))
+        for to, yaw, pitch in marks:
+            sp, vis = _to_screen(_dir_from(yaw, pitch), yaw, 0.0)
+            y = float(np.asarray(sp)[1])
+            if not vis or y - 80 < 0 or y + 80 > h - 24:
+                rep.err(f"viewpoint {vid}: mark → {to} at pitch {pitch:.1f}° is not fully on screen at pitch 0 "
+                        f"(label bottom at {y + 80:.0f} of {h - 24:.0f}; raise it in the blockout: blockout_house.gd _mark)")
 
 # ---------------------------------------------------------------- sound and «живая картинка»
 
@@ -1608,6 +1673,7 @@ def main() -> int:
     check_lines_against_spec(d, rep)
     check_codes_unique(d, rep)
     check_touch_zones(d, rep)
+    check_marks_on_screen(d, rep)
     graph = check_graph(d, rep)
     graph2 = zone2_data.check(d, rep, check_line, check_condition)   # zone 2: spec 9
     check_audio(d, rep)

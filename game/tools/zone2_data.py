@@ -62,6 +62,7 @@ def apply_cu_zones(d: dict, data_dir: Path) -> None:
     centre and size of the part named by `zone` (default: the child's id). Parts under 48 dp are widened by the engine
     (CloseupScreen.child_circle: radius ≥ 48 units)."""
     cz = _load(data_dir, "world/cu_zones.yaml") or {}
+    d["cu_zones"] = cz                    # the game puts puzzle zones on the rendered objects (STUDY-02 — the owl)
     for hs in d["hotspots"].values():
         act = hs.get("action") or {}
         zones = (cz.get(act.get("asset")) or {}).get("zones") or {}
@@ -660,6 +661,9 @@ def _all_actions(hs: dict):
 def check_world(d: dict, rep, check_line, check_condition) -> None:
     for hid, hs in d["hotspots"].items():
         w = f"hotspot {hid}"
+        if hs.get("badge") not in (None, "keyhole", "hand"):
+            rep.err(f"{w}: badge must be keyhole / hand (spec 1.3)")
+        check_condition(d, rep, hs.get("badge_until"), w)
         for a in _all_actions(hs):
             for k in ("line", "line_once"):
                 check_line(d, rep, a.get(k), w)

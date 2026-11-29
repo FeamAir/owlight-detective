@@ -139,10 +139,11 @@ func test_save_in_the_middle_of_the_entry_scene() -> void:
 func test_liv02_stage3_needs_the_turn() -> void:
 	for lvl in ["normal", "hard"]:
 		var v := data.values("PZ-LIV-02", lvl)
-		var rot := int(v.get("s3_rotation", 0))
+		var _rot := int(v.get("s3_rotation", 0))
 		var shapes_on_photo: Array = []
 		for f in v.get("s3_photo", {}):
-			shapes_on_photo.append(Zone2Draw.ROSETTES.get(BoxLogic.photo_to_base(str(v["s3_photo"][f]), rot), "?"))
+			# what the photo DRAWS at the finger (director M2: all rosettes of the photo alike — only places)
+			shapes_on_photo.append(Zone2Draw.photo_rosette(str(v["s3_photo"][f])))
 		var shapes_of_answer: Array = []
 		for t in BoxLogic.s3_target(v):
 			shapes_of_answer.append(Zone2Draw.ROSETTES.get(str(t), "?"))

@@ -362,6 +362,8 @@ static func pano_targets(st: GameState, vp_id: String) -> Dictionary:
 		if hs.has("hit"):
 			t["hit"] = hs["hit"]
 		t["priority"] = float(hs.get("priority", 1))      # spec 14.9 п. 1: zones 1+, figures 0
+		if hs.has("min_touch_dp"):
+			t["min_touch_dp"] = float(hs["min_touch_dp"])     # zone 2 (QA m6): key small items ≥ 56 dp
 		hs_list.append(t)
 		var mk: Dictionary = hs.get("mark", {})
 		var mw: Dictionary = hs.get("mark_when", {})          # zone 2: the terrace becomes a passage after П19
@@ -377,8 +379,49 @@ static func pano_targets(st: GameState, vp_id: String) -> Dictionary:
 	for i in exits.size():
 		var e: Dictionary = exits[i]
 		ex_list.append({"index": i, "yaw": float(e["yaw"]), "pitch": float(e.get("pitch", -22.0)), "locked": e["locked"],
-			"icon": e.get("icon", ""), "to": e["to"], "label_key": e.get("label_key"), "fresh": not st.has("vp." + str(e["to"]))})
-	return {"hotspots": hs_list, "exits": ex_list + marks}
+			"icon": e.get("icon", ""), "to": e["to"], "label_key": e.get("label_key"), "fresh": not st.has("vp." + str(e["to"])),
+			"lock_kind": lock_kind(st, str(e.get("gate", "")))})
+	return {"hotspots": hs_list, "exits": ex_list + marks, "badges": door_badges(st, vp_id)}
+
+
+## Zone 2 (director decision 6, spec 1.3): the sign of a closed door — «keyhole» (needs a key), «hand» (closed by an
+## event), «?» over a door not yet passed. A gate of kind item → keyhole, any other gate → hand.
+static func lock_kind(st: GameState, gate: String) -> String:
+	if gate == "":
+		return ""
+	return "keyhole" if str(st.data.gate(gate).get("kind", "")) == "item" else "hand"
+
+
+## Signs over the door zones of a viewpoint (hotspots.yaml badge / badge_until; a passable door whose place is not
+## visited yet gets «?»): [{id, yaw, pitch, size_deg, kind}].
+static func door_badges(st: GameState, vp_id: String) -> Array:
+	var out: Array = []
+	for hid in st.data.viewpoint(vp_id).get("hotspots", []):
+		var hs := st.data.hotspot(hid)
+		if hs.is_empty() or not hotspot_active(st, hs):
+			continue
+		var kind := ""
+		var b := str(hs.get("badge", ""))
+		if b != "" and not (hs.has("badge_until") and st.cond_ok(hs["badge_until"])):
+			kind = b
+		else:
+			var to := _door_destination(st, hs)
+			if to != "" and not st.has("vp." + to):
+				kind = "unvisited"
+		if kind == "":
+			continue
+		var pos: Dictionary = hs["pos"]
+		out.append({"id": hid, "yaw": float(pos["yaw"]), "pitch": float(pos["pitch"]), "size_deg": float(pos["size_deg"]),
+			"kind": kind})
+	return out
+
+
+## Where a door zone leads now (a state of kind move), "" when it is not a passage.
+static func _door_destination(st: GameState, hs: Dictionary) -> String:
+	for state in hs.get("action", {}).get("states", []):
+		if state.get("kind") == "move" and st.cond_ok(state.get("when")):
+			return str(state.get("to", ""))
+	return ""
 
 
 ## Zone 1 → house: slice.handoff (zone 2 data), or the old slice.end of the zone 1 build.

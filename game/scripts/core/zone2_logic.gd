@@ -142,20 +142,26 @@ static func end_unsolved(st: GameState, hs_id: String) -> Dictionary:
 			if tap != hs_id and not end_door_open(st, tap):
 				other = true
 	var rooms: Array = []
+	var optional: Array = []          # QA m11: rooms where only a bonus is left (named «только необязательное»)
 	if bool(conf.get("list_unsolved", {}).get(st.difficulty, false)):
 		for p in pz:
 			var loc := str(st.data.node(p).get("location", ""))
 			if loc != "" and not rooms.has(loc):
 				rooms.append(loc)
+				optional.append(loc)
+			if st.data.node(p).get("mandatory", false):
+				optional.erase(loc)
 		if other:
 			rooms.append("OTHER_EXIT")
-	return {"puzzles": pz, "other_exit": other, "rooms": rooms, "all_done": pz.is_empty() and not other}
+	return {"puzzles": pz, "other_exit": other, "rooms": rooms, "optional_rooms": optional,
+		"all_done": pz.is_empty() and not other}
 
 
 static func zone_end(st: GameState, hs_id: String, res: Dictionary) -> void:
 	var u := end_unsolved(st, hs_id)
 	res["kind"] = "zone_end" if u["all_done"] else "zone_end_confirm"
 	res["unseen_zones"] = u["rooms"]
+	res["optional_zones"] = u["optional_rooms"]
 
 
 ## Statistics of the end screen (UI-END2-03/04): puzzles n of m, clues of act I (CL-RAIN or CL-BARREL count once).

@@ -59,7 +59,7 @@ cu_hall_phone:
 cu_kit_bellboard:
   size: [1600, 720]
   zones:
-    bell_board: {x: 0.2431, y: 0.1, w: 0.5138, h: 0.6583}
+    bell_board: {x: 0.2381, y: 0.1, w: 0.5238, h: 0.6681}
     bell_flag_dropped: {x: 0.5262, y: 0.3514, w: 0.0688, h: 0.1167, small: true}
     pantry_door: {x: 0.3287, y: 0.8819, w: 0.3425, h: 0.1181, small: true}
 cu_kit_ledger:

@@ -20,16 +20,27 @@ func _setup_puzzle() -> void:
 	steps = pr["steps"]
 
 
+## One owl (QA M6): the rendered «Полночь» of the close-up; the touch zones sit on it (world/cu_zones.yaml midnight).
+func _owl_rect() -> Rect2:
+	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get("cu_study_midnight", {}).get("zones", {}).get("midnight", {})
+	if z.is_empty():
+		return Rect2(board.size * Vector2(0.45, 0.05), board.size * Vector2(0.22, 0.9))
+	return Rect2(Vector2(float(z["x"]), float(z["y"])) * board.size, Vector2(float(z["w"]), float(z["h"])) * board.size)
+
+
 func owl_centre() -> Vector2:
-	return Vector2(board.size.x * 0.62, board.size.y * 0.52)
+	var r := _owl_rect()
+	return r.position + r.size * Vector2(0.5, 0.52)
 
 
 func owl_h() -> float:
-	return board.size.y * 0.6
+	return _owl_rect().size.y * 0.92
 
 
 func zone_pos(part: String) -> Vector2:
-	return owl_centre() + ZONES[part] * owl_h()
+	var z: Vector2 = ZONES[part]
+	var r := _owl_rect()
+	return owl_centre() + Vector2(z.x * r.size.x * 1.4, z.y * owl_h())
 
 
 ## A tap on a part of the owl (tests call it directly).
@@ -67,44 +78,37 @@ func _board_input(ev: InputEvent) -> void:
 
 func _draw_board() -> void:
 	var font := ThemeDB.fallback_font
-	var c := owl_centre()
 	var h := owl_h()
-	# the owl: body, head, wings — parts in their new position once their step is done
-	var brass := Color(0.55, 0.42, 0.22)
-	board.draw_circle(c + Vector2(0, h * 0.12), h * 0.3, brass)
-	board.draw_circle(c + Vector2(0, -h * 0.24), h * 0.2, brass)
-	var open_w := steps.has("wings")
-	for sx in [-1.0, 1.0]:
-		var w0 := c + Vector2(sx * h * 0.28, 0)
-		var w1 := c + Vector2(sx * h * (0.5 if open_w else 0.3), h * (-0.05 if open_w else 0.3))
-		board.draw_line(w0, w1, brass.darkened(0.3), h * 0.06)
-		var ear := c + Vector2(sx * h * 0.12, -h * (0.46 if steps.has("ears") else 0.4))
-		board.draw_colored_polygon(PackedVector2Array([ear, ear + Vector2(sx * h * 0.06, h * 0.08), ear + Vector2(-sx * h * 0.04, h * 0.08)]), brass.darkened(0.2))
-		var eye := c + Vector2(sx * h * 0.08, -h * 0.26)
-		board.draw_circle(eye, h * 0.05, Color(1.0, 0.7, 0.2) if _done else (UiKit.IVORY if steps.has("eyes") else brass.darkened(0.4)))
-	board.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -h * 0.17), c + Vector2(h * 0.04, -h * 0.1), c + Vector2(-h * 0.04, -h * 0.1)]),
-		UiKit.LAMP if steps.has("beak") or _done else brass.darkened(0.3))
-	if _done:
-		board.draw_rect(Rect2(c + Vector2(-h * 0.02, -h * 0.1), Vector2(h * 0.12, h * 0.04)), UiKit.IVORY)
+	# marks on the rendered owl: a ring per part, lit when its step is done; amber eyes when awake
 	for part in AutomatonLogic.parts(_v):
 		var p := zone_pos(part)
-		board.draw_arc(p, maxf(UiKit.BIG_TAP * 0.5, h * 0.07), 0, TAU, 24, Color(UiKit.LAMP, 0.35), 2.0)
-	# the sketch under the glass, on the left
-	var sk := Rect2(Vector2(40, 120), Vector2(board.size.x * 0.34, board.size.y * 0.74))
+		var done: bool = steps.has(part) or _done
+		var rr := maxf(UiKit.BIG_TAP * 0.5, h * 0.06)
+		if done:
+			board.draw_circle(p, rr, Color(UiKit.LAMP, 0.25))
+		board.draw_arc(p, rr, 0, TAU, 28, Color(UiKit.LAMP, 0.9 if done else 0.45), 3.0)
+	if _done:
+		for sx in [-1.0, 1.0]:
+			board.draw_circle(zone_pos("eyes") + Vector2(sx * h * 0.05, 0), h * 0.02, Color(1.0, 0.7, 0.2))
+	# the sketch under the glass, on the left: clear of «Назад» (bottom-left) and of the owl (QA M5)
+	var sk := Rect2(Vector2(24, 104), Vector2(minf(_owl_rect().position.x - 48.0, board.size.x * 0.4), board.size.y - 104 - 150))
 	board.draw_rect(sk, Color(0.9, 0.86, 0.76))
 	board.draw_rect(sk, UiKit.INK, false, 2.0)
 	var seq: Array = _v.get("sequence", [])
 	var visible: Array = []
 	for vv in _v.get("visible", []):
 		visible.append(int(vv))
-	var y := sk.position.y + 40
+	var fs := 22
+	var colw := (sk.size.x - 24) * 0.5
+	var rows := int(ceil(seq.size() / 2.0))
 	for i in seq.size():
 		var shown := visible.has(i + 1)
-		var label := ("%d  " % (i + 1)) + (Game.t("sketch.part." + str(seq[i])) if shown else "●")
-		board.draw_string(font, Vector2(sk.position.x + 20, y), label if shown else "%d  ◯" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, UiKit.INK)
+		var x := sk.position.x + 12 + (i / rows) * colw
+		var y := sk.position.y + 30 + (i % rows) * 30
+		var label := ("%d  %s" % [i + 1, Game.t("sketch.part." + str(seq[i]))]) if shown else "%d  ◯" % (i + 1)
 		if i < steps.size():
-			board.draw_string(font, Vector2(sk.end.x - 50, y), "✓", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(0.2, 0.2, 0.2))
-		y += 40
+			label += "  ✓"
+		board.draw_string(font, Vector2(x, y), label, HORIZONTAL_ALIGNMENT_LEFT, colw - 8, fs, UiKit.INK)
 	var caps: Array = []
 	match level():
 		"easy":
@@ -114,10 +118,14 @@ func _draw_board() -> void:
 		"hard":
 			caps = ["sketch.cap.wind", "sketch.cap.ears", "sketch.cap.tail", "sketch.margin", "sketch.cap.claws",
 				"sketch.cap.crossed", "sketch.cap.beak"]
-	y += 10
+	var cy := sk.position.y + 30 + rows * 30 + 8
+	var cw := sk.size.x - 24
+	var cfs := 20 if caps.size() > 5 else 22
 	for k in caps:
-		var txt := Game.t(k)
-		board.draw_string(font, Vector2(sk.position.x + 20, y), txt, HORIZONTAL_ALIGNMENT_LEFT, sk.size.x - 40, 22, UiKit.WALNUT)
+		var txt := "— " + Game.t(k)
+		var hh := UiKit.text_height(txt, cw, cfs)
+		board.draw_multiline_string(font, Vector2(sk.position.x + 12, cy + cfs), txt, HORIZONTAL_ALIGNMENT_LEFT, cw, cfs, -1, UiKit.WALNUT)
 		if k == "sketch.cap.crossed":
-			board.draw_line(Vector2(sk.position.x + 18, y - 8), Vector2(sk.position.x + 20 + font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x, y - 8), UiKit.INK, 2.0)
-		y += 32
+			var lw := minf(font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x, cw)
+			board.draw_line(Vector2(sk.position.x + 12, cy + cfs * 0.65), Vector2(sk.position.x + 12 + lw, cy + cfs * 0.65), UiKit.INK, 2.0)
+		cy += hh + 4

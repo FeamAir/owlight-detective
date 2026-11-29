@@ -22,6 +22,12 @@ func _build() -> void:
 	_card_at_top = true                # the result and «Неверно…» sit in the question row (spec 5.0)
 	_card_top = 8.0
 	_card_max_frac = 0.17
+	# an opaque base: nothing of the explore HUD (≡, «Мысли», the goal plate) shows through (QA M8, m10)
+	var base := ColorRect.new()
+	base.color = UiKit.LAKE_DUSK
+	UiKit.full_rect(base)
+	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(base)
 	var bg := TextureRect.new()
 	_bg = bg
 	UiKit.full_rect(bg)
@@ -77,6 +83,19 @@ func _on_board_input(ev: InputEvent) -> void:
 
 func set_title(text: String) -> void:
 	title_label.text = text
+
+
+## The result line replaces the question row while it is shown (no two texts on top of each other — QA M8).
+func show_card(title: String, body: String, body_color: Color = UiKit.IVORY) -> void:
+	super.show_card(title, body, body_color)
+	if title_label:
+		title_label.visible = not card_visible()
+
+
+func hide_card() -> void:
+	super.hide_card()
+	if title_label:
+		title_label.visible = true
 
 
 func redraw() -> void:

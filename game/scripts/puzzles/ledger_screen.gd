@@ -18,6 +18,8 @@ var _done_btn: Button
 func _setup_puzzle() -> void:
 	set_background("cu_kit_ledger")
 	set_title(Game.t("pz.kit02.question"))
+	title_label.add_theme_font_size_override("font_size", UiKit.FONT_UI)     # EN fits one line (QA m3)
+	title_label.clip_text = true
 	var pr := progress({"claims": claims.duplicate(), "rows": []})
 	claims = pr["claims"]
 	tapped_rows = pr["rows"]
@@ -58,9 +60,13 @@ func _column(entries: Array, ratio: float) -> Control:
 	sc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.size_flags_stretch_ratio = ratio
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var pad := MarginContainer.new()          # room for the scroll bar: it never lies on the text (QA m3)
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_theme_constant_override("margin_right", 26)
+	sc.add_child(pad)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sc.add_child(v)
+	pad.add_child(v)
 	for e in entries:
 		if str(e["id"]) == "":
 			v.add_child(UiKit.label(str(e["text"]), UiKit.FONT_UI - 6, UiKit.FOG))
@@ -72,6 +78,10 @@ func _column(entries: Array, ratio: float) -> Control:
 		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 6)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(pick.bind(str(e["id"])))
+		if bool(e.get("key", false)):
+			# easy (spec 5.2): the key rows are marked in Martha's book
+			b.add_theme_color_override("font_color", UiKit.LAMP)
+			b.text = "▸ " + b.text
 		v.add_child(b)
 		_ev_btns[str(e["id"])] = b
 	return sc
@@ -100,7 +110,8 @@ func _book_entries() -> Array:
 					break
 		if hit >= 0:
 			used[hit] = true
-			out.append({"id": "row:%d" % hit, "text": _mark(ln)})
+			out.append({"id": "row:%d" % hit, "text": _mark(ln),
+				"key": bool(_v.get("key_rows_marked", false)) and str(rows[hit][1]) == "post_letter_mark"})
 		elif ln.contains("Итого") or ln.contains("Total"):
 			out.append({"id": "total" if typeof(_v.get("totals_written")) == TYPE_DICTIONARY else "", "text": ln})
 		else:
@@ -115,11 +126,12 @@ func _book_entries() -> Array:
 func _purse_entries() -> Array:
 	var out: Array = []
 	if _v.has("purse"):
-		out.append({"id": "purse", "text": Game.t("doc.purse") + " — " + Game.t("pz.kit02.purse", {"n": LedgerLogic.purse_cash(_v)})})
+		out.append({"id": "purse", "text": "%s — %d" % [Game.t("doc.purse"), LedgerLogic.purse_cash(_v)]})
 	var keys := {"shop_12oct": "doc.receipt.shop", "post_318": "doc.receipt.post", "tarn_note": "doc.receipt.note",
 		"shop_old_kerosene": "doc.receipt.old"}
 	for r in _v.get("receipts", []):
-		out.append({"id": "rc:" + str(r), "text": Game.t(str(keys.get(str(r), "doc.receipt.note")))})
+		out.append({"id": "rc:" + str(r), "text": Game.t(str(keys.get(str(r), "doc.receipt.note"))),
+			"key": bool(_v.get("key_rows_marked", false)) and str(r) == "post_318"})
 	return out
 
 

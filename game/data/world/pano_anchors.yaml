@@ -128,12 +128,12 @@ viewpoints:
         size_deg: 59.3
       exit:VP-CORR-1>VP-HALL-1:
         yaw: 180.0
-        pitch: -23.9
-        size_deg: 17.8
+        pitch: -24.2
+        size_deg: 18.0
       exit:VP-CORR-1>VP-STUDY-1:
         yaw: 0.0
-        pitch: -25.4
-        size_deg: 30.3
+        pitch: -24.0
+        size_deg: 28.0
     floor:
       page: f1
       u: 0.7571
@@ -158,13 +158,13 @@ viewpoints:
         pitch: -11.8
         size_deg: 21.5
       exit:VP-DIN-1>VP-HALL-1:
-        yaw: 187.1
-        pitch: -37.6
-        size_deg: 26.6
+        yaw: 190.6
+        pitch: -24.0
+        size_deg: 37.2
       exit:VP-DIN-1>VP-KIT-1:
-        yaw: 297.6
-        pitch: -30.9
-        size_deg: 22.5
+        yaw: 292.8
+        pitch: -24.0
+        size_deg: 18.5
     floor:
       page: f1
       u: 0.2943
@@ -287,41 +287,41 @@ viewpoints:
         pitch: -0.7
         size_deg: 9.9
       HS-HALL-STAIRS:
-        yaw: 51.0
-        pitch: -3.0
-        size_deg: 21.4
+        yaw: 38.8
+        pitch: 6.3
+        size_deg: 17.2
       HS-HALL-SUITCASE:
-        yaw: 59.4
-        pitch: -27.5
-        size_deg: 14.2
+        yaw: 32.9
+        pitch: -25.0
+        size_deg: 13.0
       NPC-HALL-MARTHA:
-        yaw: 36.9
-        pitch: -15.6
-        size_deg: 36.3
+        yaw: 291.0
+        pitch: -14.1
+        size_deg: 33.0
       NPC-HALL-PHONE:
         yaw: 23.4
         pitch: -6.1
         size_deg: 14.7
       NPC-HALL-VER:
-        yaw: 46.7
-        pitch: -11.3
-        size_deg: 26.8
+        yaw: 71.2
+        pitch: -14.8
+        size_deg: 34.6
       exit:VP-HALL-1>VP-ALLEY-1:
         yaw: 180.0
-        pitch: -37.8
-        size_deg: 26.7
+        pitch: -24.0
+        size_deg: 28.6
       exit:VP-HALL-1>VP-CORR-1:
-        yaw: 100.6
-        pitch: -25.5
-        size_deg: 18.9
+        yaw: 100.1
+        pitch: -24.2
+        size_deg: 18.0
       exit:VP-HALL-1>VP-DIN-1:
-        yaw: 274.5
-        pitch: -25.8
-        size_deg: 19.1
+        yaw: 273.8
+        pitch: -24.2
+        size_deg: 18.0
       exit:VP-HALL-1>VP-LIV-1:
-        yaw: 321.3
-        pitch: -20.4
-        size_deg: 15.4
+        yaw: 321.2
+        pitch: -24.2
+        size_deg: 18.0
     floor:
       page: f1
       u: 0.4714
@@ -342,9 +342,9 @@ viewpoints:
         pitch: -8.2
         size_deg: 16.2
       HS-KIT-LEDGER:
-        yaw: 331.6
-        pitch: -13.6
-        size_deg: 17.6
+        yaw: 332.4
+        pitch: -13.0
+        size_deg: 13.4
       HS-KIT-NOTICES:
         yaw: 211.2
         pitch: 1.9
@@ -362,13 +362,13 @@ viewpoints:
         pitch: -11.6
         size_deg: 12.5
       NPC-KIT-MARTHA:
-        yaw: 296.8
-        pitch: -6.0
-        size_deg: 14.5
+        yaw: 300.9
+        pitch: -5.8
+        size_deg: 13.9
       exit:VP-KIT-1>VP-DIN-1:
         yaw: 125.0
-        pitch: -38.9
-        size_deg: 39.5
+        pitch: -24.0
+        size_deg: 36.8
     floor:
       page: f1
       u: 0.26
@@ -401,13 +401,13 @@ viewpoints:
         pitch: -19.1
         size_deg: 11.9
       exit:VP-LIV-1>VP-HALL-1:
-        yaw: 319.7
-        pitch: -27.2
-        size_deg: 20.1
+        yaw: 319.2
+        pitch: -24.0
+        size_deg: 21.4
       exit:VP-LIV-1>VP-LIV-2:
-        yaw: 82.1
-        pitch: -27.9
-        size_deg: 20.5
+        yaw: 76.2
+        pitch: -24.2
+        size_deg: 18.0
     floor:
       page: f1
       u: 0.2857
@@ -436,9 +436,9 @@ viewpoints:
         pitch: -7.6
         size_deg: 35.4
       exit:VP-LIV-2>VP-LIV-1:
-        yaw: 169.1
-        pitch: -30.3
-        size_deg: 22.1
+        yaw: 166.2
+        pitch: -24.2
+        size_deg: 18.0
     floor:
       page: f1
       u: 0.1343
@@ -509,13 +509,13 @@ viewpoints:
         pitch: -11.3
         size_deg: 12.1
       exit:VP-STUDY-1>VP-CORR-1:
-        yaw: 248.2
-        pitch: -14.5
-        size_deg: 13.7
+        yaw: 246.4
+        pitch: -24.2
+        size_deg: 18.0
       exit:VP-STUDY-1>VP-STUDY-2:
-        yaw: 98.7
-        pitch: -30.5
-        size_deg: 22.2
+        yaw: 101.0
+        pitch: -24.2
+        size_deg: 18.0
     floor:
       page: f1
       u: 0.8257
@@ -548,9 +548,9 @@ viewpoints:
         pitch: -14.0
         size_deg: 38.8
       exit:VP-STUDY-2>VP-STUDY-1:
-        yaw: 260.1
-        pitch: -28.6
-        size_deg: 21.0
+        yaw: 261.0
+        pitch: -24.2
+        size_deg: 18.0
     floor:
       page: f1
       u: 0.8029

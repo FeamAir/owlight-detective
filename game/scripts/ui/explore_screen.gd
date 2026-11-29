@@ -42,7 +42,8 @@ var _anim_figs: Array = []       # figures playing a leave animation (Martha's c
 var _tex_cache := {}             # people sprite image → Texture2D
 var dialog: NpcDialog            # talk on screen (tests)
 var _route_seen := ""
-var _puzzle_arg := ""             # zone 2: STUDY-01 — the sample from the cup or the teapot
+var _puzzle_arg := ""
+var _pending_plate := ""          # a plate hidden by a puzzle / the notebook comes back after it (QA M8)             # zone 2: STUDY-01 — the sample from the cup or the teapot
 var scene: ScenePlayer            # zone 2: the scene on screen (entry, Felix) — tests
 
 
@@ -261,6 +262,7 @@ func _set_targets(vp_id: String) -> void:
 		m["label"] = Game.t(e["label_key"]) if e.get("label_key") != null else Game.t("vp." + str(e["to"]))
 		ex_list.append(m)
 	pano.exits = ex_list
+	pano.badges = tg.get("badges", [])        # zone 2: keyhole / hand / «?» over door zones (spec 1.3)
 	_set_figures(vp_id)
 	pano.route_to = MapRoute.next_step(Game.data, vp_id, Game.route_to) if Game.route_to != "" else ""
 	var decals: Array = []
@@ -660,6 +662,7 @@ func _check_goals() -> void:
 	if now == before:
 		return
 	st.goals_seen = now.duplicate()
+	_pending_plate = ""                       # a newer plate replaces one that waited under an overlay
 	var rows := SolveFlow.goal_toast(st, before, now)
 	if not rows.is_empty():
 		show_goal_plate("\n".join(SolveFlow.toast_lines(st, rows, Game.lang())))
@@ -896,6 +899,16 @@ func _process(delta: float) -> void:
 		_goal_plate.modulate.a = clampf(_goal_time * 2.0, 0.0, 1.0)
 		if _goal_time <= 0.0:
 			_goal_plate.visible = false
+	# a puzzle / the notebook covers the panorama: no plate and no toast over its title (QA M8) — they wait
+	var covered := _view_blocked()
+	if covered and _goal_plate.visible:
+		_pending_plate = _goal_label.text     # shown again once the overlay closes
+		_goal_plate.visible = false
+		_goal_time = 0.0
+	elif not covered and _pending_plate != "" and not _busy:
+		show_goal_plate(_pending_plate)
+		_pending_plate = ""
+	_toast.visible = not covered
 	var below := _goal_plate.get_rect().end.y + 8.0 if _goal_plate.visible else 24.0
 	_toast.offset_top = below
 	_toast.offset_bottom = below + 66.0
@@ -903,7 +916,9 @@ func _process(delta: float) -> void:
 		_place.offset_top = below
 		_place.offset_bottom = below + 84.0
 	# toasts
-	if _toast_time > 0.0:
+	if covered and _toast_time <= 0.0:
+		pass                                  # toasts wait until the overlay closes
+	elif _toast_time > 0.0:
 		_toast_time -= delta
 		_toast.modulate.a = clampf(_toast_time * 2.0, 0.0, 1.0)
 	elif not _toast_queue.is_empty():
@@ -1077,7 +1092,9 @@ func _confirm_end2(res: Dictionary) -> void:
 	card.add_child(v)
 	v.add_child(UiKit.label(Game.t("UI-END2-05"), UiKit.FONT_SUB, UiKit.INK))
 	if not res["unseen_zones"].is_empty():
-		var zones: Array = res["unseen_zones"].map(func(z: String) -> String: return Game.t("end.zone." + z))
+		var opt: Array = res.get("optional_zones", [])
+		var zones: Array = res["unseen_zones"].map(func(z: String) -> String:
+			return Game.t("end.zone." + z) + (" " + Game.t("end2.optional") if opt.has(z) else ""))
 		v.add_child(UiKit.label(Game.t("UI-END2-06") + " " + ", ".join(zones), UiKit.FONT_UI, UiKit.WALNUT))
 	var row := HBoxContainer.new()
 	var stay := UiKit.button(Game.t("UI-END2-08"), 260)

@@ -122,6 +122,15 @@ static func cup_border(ci: CanvasItem, motifs: Array, r: Rect2) -> void:
 
 ## The album photo of Tarn with the box base towards the camera (LIV-02 stage 3): rosettes of different FORM, the
 ## owl stamp near one edge, the thumb (big ring) and the index finger (small ring). rows×cols 2×3, or 3×2 (hard).
+## On the album photo every rosette is the same plain boss (director, QA M2): the photo gives only PLACES — the player
+## turns it by the stamp to find them on the base, whose rosettes differ by form.
+const PHOTO_ROSETTE := "boss"
+
+
+static func photo_rosette(_cell: String) -> String:
+	return PHOTO_ROSETTE
+
+
 const ROSETTES := {"t_left": "circle", "t_mid": "rhomb", "t_right": "star", "b_left": "square", "b_mid": "drop",
 	"b_right": "flower"}
 
@@ -141,9 +150,7 @@ static func box_photo(ci: CanvasItem, v: Dictionary, r: Rect2, sepia: bool = tru
 		for cc in cols:
 			var name: String = "r%dc%d" % [rr + 1, cc + 1] if upright else str(BoxLogic.GRID23[rr][cc])
 			var p := r.position + cell * Vector2(cc + 1, rr + 1)
-			# the rosette shown on the photo is the base rosette this cell points at (photo turned by rotation)
-			var base_name := BoxLogic.photo_to_base(name, rot)
-			rosette(ci, str(ROSETTES.get(base_name, "circle")), p, minf(cell.x, cell.y) * 0.3)
+			rosette(ci, photo_rosette(name), p, minf(cell.x, cell.y) * 0.3)
 			for finger in photo:
 				if str(photo[finger]) == name:
 					var big: bool = finger == "thumb"
@@ -174,6 +181,9 @@ static func rosette(ci: CanvasItem, form: String, c: Vector2, s: float, col: Col
 		"drop":
 			ci.draw_circle(c + Vector2(0, s * 0.25), s * 0.7, col)
 			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-s * 0.6, 0), c + Vector2(0, -s), c + Vector2(s * 0.6, 0)]), col)
+		"boss":                      # the plain rosette of the photo: a ring with a dot (all six alike)
+			ci.draw_arc(c, s * 0.8, 0, TAU, 24, col, maxf(2.0, s * 0.18))
+			ci.draw_circle(c, s * 0.25, col)
 		"flower":
 			for k in 5:
 				var a := TAU * k / 5.0

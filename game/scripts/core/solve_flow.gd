@@ -90,6 +90,8 @@ static func opened_name(id: String, data: GameData, lang: String) -> String:
 		return data.ui(str(data.question(id).get("text", id)), lang)
 	if id.begins_with("SNAP-"):
 		return data.ui(str(data.snapshot(id).get("title", id)), lang)
+	if id.begins_with("CODE-"):                                   # zone 2: the melody of the hall clock
+		return data.ui(str(data.code(id).get("title", id)), lang)
 	if id == "GT-P03":
 		return data.ui("opened.gatehouse", lang)
 	return data.ui("opened." + id.to_lower(), lang)

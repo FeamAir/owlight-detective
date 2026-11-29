@@ -34,6 +34,8 @@ func _setup_puzzle() -> void:
 		var key := str(strings.get(k, ""))
 		var txt := Game.t(key)
 		var fresh: bool = str(k) == str(_v.get("key", "notary"))
+		if fresh:
+			txt = _blotted(txt)
 		var col := Color(0.12, 0.2, 0.55, 0.95) if fresh else Color(0.3, 0.4, 0.7, 0.45)
 		var lb := UiKit.label(txt, UiKit.FONT_SUB, col)
 		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -49,7 +51,8 @@ func _setup_puzzle() -> void:
 		straight.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_lens.add_child(straight)
 		_lines.append({"key": key, "fresh": fresh, "label": lb, "lens_label": straight, "y": y})
-		y += 130
+		# the next imprint starts below this one as laid out in this language (QA m4: RU wraps to 3 lines)
+		y += UiKit.text_height(txt, _blotter.size.x - 80, UiKit.FONT_SUB) + 28
 	add_child(_lens)
 
 
@@ -58,12 +61,24 @@ func _ready() -> void:
 	tutorial_once("UI-TUT-18")
 
 
+## Hard: an ink blot covers «как условились» / "as agreed" in the key line — the same words in both languages (spec 5.9,
+## data_build checks the words are in the line). The blot is part of the text layer, so it sits on the words exactly.
+func _blotted(txt: String) -> String:
+	var blot: Variant = _v.get("blot")
+	if typeof(blot) != TYPE_DICTIONARY:
+		return txt
+	for words in ["как условились", "as agreed"]:
+		if txt.contains(words):
+			return txt.replace(words, "█".repeat(words.length()))
+	return txt
+
+
 ## Rect of the key (fresh) line on the blotter, from the text layout of the language.
 func key_rect() -> Rect2:
 	for ln in _lines:
 		if ln["fresh"]:
 			var lb: Label = ln["label"]
-			var h := maxf(lb.get_minimum_size().y, float(UiKit.FONT_SUB) * 1.4)
+			var h := maxf(UiKit.text_height(lb.text, lb.size.x, UiKit.FONT_SUB), float(UiKit.FONT_SUB) * 1.4)
 			return Rect2(lb.position, Vector2(lb.size.x, h))
 	return Rect2()
 
@@ -105,10 +120,6 @@ func _board_input(ev: InputEvent) -> void:
 func _draw_board() -> void:
 	board.draw_rect(_blotter, Color(0.86, 0.84, 0.8))
 	board.draw_rect(_blotter, Color(0.35, 0.22, 0.12), false, 8.0)
-	var blot: Variant = _v.get("blot")
-	if typeof(blot) == TYPE_DICTIONARY:
-		var kr := key_rect()
-		board.draw_circle(kr.position + Vector2(kr.size.x * 0.42, kr.size.y * 0.5), 34, Color(0.08, 0.1, 0.3, 0.85))
 	if lens_pos.x > -500:
 		var lr := Rect2(lens_pos, _lens.size)
 		board.draw_rect(lr.grow(6), UiKit.BRASS, false, 6.0)

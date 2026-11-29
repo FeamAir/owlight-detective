@@ -15,6 +15,7 @@ const TEST_FILES := [
 	"res://tests/test_npcs.gd",
 	"res://tests/test_zone2_puzzles.gd",
 	"res://tests/test_zone2_flow.gd",
+	"res://tests/test_zone2_qa.gd",
 ]
 
 

@@ -24,7 +24,7 @@ func _ready() -> void:
 	v.add_child(UiKit.label(Game.t("UI-END2-04", {"n": stats["clues"]}), UiKit.FONT_UI, UiKit.IVORY))
 	v.add_child(UiKit.label(Game.t("end2.stats.time", {"time": Game.format_time(Game.state.play_time)}), UiKit.FONT_UI, UiKit.FOG))
 	var row := HBoxContainer.new()
-	var b1 := UiKit.button(Game.t("UI-END-04"), 0, true)
+	var b1 := UiKit.button(Game.t("end2.back_house"), 0, true)          # spec 2.5 «Вернуться в дом» (QA m7)
 	b1.pressed.connect(func() -> void: back_to_house.emit())
 	row.add_child(b1)
 	var b2 := UiKit.button(Game.t("UI-END-05"))

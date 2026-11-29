@@ -75,3 +75,5 @@ strings:
   cu.open.PZ-KIT-01:       { ru: "Откинуть щит", en: "Swing the board open" }
   cu.open.PZ-STUDY-01:     { ru: "Взять пробу", en: "Take a sample" }
   cu.open.PZ-STUDY-03:     { ru: "Приложить зеркальце", en: "Hold up the mirror" }
+  end2.back_house:         { ru: "Вернуться в дом", en: "Back to the house" }
+  end2.optional:           { ru: "(только необязательное)", en: "(optional only)" }

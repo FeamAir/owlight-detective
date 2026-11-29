@@ -8,19 +8,21 @@ sprites:
   anchor: NPC-HALL-VER
   vp: VP-HALL-1
   image: veronica_stairs@VP-HALL-1
-  yaw: 46.63
-  pitch: -11.54
-  width_deg: 11.35
-  height_deg: 27.38
-  dist: 3.6
+  tap: true
+  yaw: 71.07
+  pitch: -14.94
+  width_deg: 14.24
+  height_deg: 35.15
+  dist: 2.7
   px:
-  - 233
-  - 576
+  - 226
+  - 578
 - id: veronica_phone
   figure: fig_veronica
   anchor: NPC-HALL-PHONE
   vp: VP-HALL-1
   image: veronica_phone@VP-HALL-1
+  tap: true
   yaw: 23.4
   pitch: -6.28
   width_deg: 6.55
@@ -34,19 +36,21 @@ sprites:
   anchor: NPC-HALL-MARTHA
   vp: VP-HALL-1
   image: martha_hall@VP-HALL-1
-  yaw: 37.0
-  pitch: -16.1
-  width_deg: 14.86
-  height_deg: 36.46
-  dist: 2.6
+  tap: true
+  yaw: 291.0
+  pitch: -14.62
+  width_deg: 13.92
+  height_deg: 33.55
+  dist: 2.9
   px:
-  - 215
-  - 549
+  - 243
+  - 602
 - id: felix_corr
   figure: fig_felix
   anchor: NPC-CORR-FELIX
   vp: VP-CORR-1
   image: felix_corr@VP-CORR-1
+  tap: false
   yaw: 187.9
   pitch: -12.71
   width_deg: 12.66
@@ -60,6 +64,7 @@ sprites:
   anchor: NPC-CORR-MARTA
   vp: VP-CORR-1
   image: martha_corr@VP-CORR-1
+  tap: true
   yaw: 335.29
   pitch: -24.98
   width_deg: 23.6
@@ -73,19 +78,21 @@ sprites:
   anchor: NPC-KIT-MARTHA
   vp: VP-KIT-1
   image: martha_kit@VP-KIT-1
-  yaw: 296.76
-  pitch: -6.27
-  width_deg: 6.24
-  height_deg: 14.6
-  dist: 6.7
+  tap: true
+  yaw: 300.88
+  pitch: -6.09
+  width_deg: 6.1
+  height_deg: 14.15
+  dist: 7.0
   px:
-  - 148
-  - 351
+  - 145
+  - 339
 - id: martha_gate
   figure: fig_martha
   anchor: NPC-GATE
   vp: VP-GATE-1
   image: martha_gate@VP-GATE-1
+  tap: true
   yaw: 315.0
   pitch: -6.81
   width_deg: 6.85
@@ -99,6 +106,7 @@ sprites:
   anchor: PROP-CAR-GATE
   vp: VP-GATE-1
   image: car_gate@VP-GATE-1
+  tap: true
   yaw: 291.7
   pitch: -7.7
   width_deg: 33.12
@@ -112,6 +120,7 @@ sprites:
   anchor: NPC-FOUNT
   vp: VP-ALLEY-1
   image: veronica_fount@VP-ALLEY-1
+  tap: true
   yaw: 34.9
   pitch: -5.96
   width_deg: 6.29
@@ -125,6 +134,7 @@ sprites:
   anchor: NPC-FOUNT
   vp: VP-ALLEY-2
   image: veronica_fount@VP-ALLEY-2
+  tap: true
   yaw: 176.68
   pitch: -4.04
   width_deg: 4.01
@@ -138,6 +148,7 @@ sprites:
   anchor: NPC-FOUNT
   vp: VP-ALLEY-1
   image: felix_fount@VP-ALLEY-1
+  tap: true
   yaw: 48.52
   pitch: -5.6
   width_deg: 6.16
@@ -151,6 +162,7 @@ sprites:
   anchor: NPC-FOUNT
   vp: VP-ALLEY-2
   image: felix_fount@VP-ALLEY-2
+  tap: true
   yaw: 184.6
   pitch: -3.58
   width_deg: 3.96
@@ -164,6 +176,7 @@ sprites:
   anchor: NPC-PORCH
   vp: VP-ALLEY-1
   image: martha_porch@VP-ALLEY-1
+  tap: true
   yaw: 339.6
   pitch: -3.1
   width_deg: 3.3
@@ -177,6 +190,7 @@ sprites:
   anchor: NPC-PORCH
   vp: VP-ALLEY-2
   image: martha_porch@VP-ALLEY-2
+  tap: true
   yaw: 115.98
   pitch: -3.6
   width_deg: 3.76
@@ -190,6 +204,7 @@ sprites:
   anchor: PROP-CAR-PORCH
   vp: VP-ALLEY-1
   image: car_porch@VP-ALLEY-1
+  tap: true
   yaw: 347.14
   pitch: -3.36
   width_deg: 9.68
@@ -203,6 +218,7 @@ sprites:
   anchor: PROP-CAR-PORCH
   vp: VP-ALLEY-2
   image: car_porch@VP-ALLEY-2
+  tap: true
   yaw: 121.4
   pitch: -3.67
   width_deg: 9.35

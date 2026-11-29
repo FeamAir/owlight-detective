@@ -173,6 +173,8 @@ hotspots:
   - id: HS-HALL-LIBDOOR
     vp: VP-HALL-1
     pos: { yaw: 336.8, pitch: -3.1, size_deg: 9.6 }
+    badge: keyhole                         # spec 1.3: «скважина»
+    badge_until: has.IT-LIB-KEY
     action:
       kind: zone_end
       requires: has.IT-LIB-KEY
@@ -183,7 +185,10 @@ hotspots:
         lines: [DLG-HALL-015B, DLG-HALL-015C]
   - id: HS-HALL-STAIRS
     vp: VP-HALL-1
-    pos: { yaw: 51, pitch: -3, size_deg: 21.4 }
+    pos: { yaw: 38.8, pitch: 6.3, size_deg: 17.2 }
+    badge: hand                         # spec 1.3: «ладонь»
+    badge_until: ev.EV-P21
+    hit: { left: 7, right: 7, up: 14, down: 6 }   # верхний марш: Вероника у подножия свободна (QA 30.11 M1)
     action:
       kind: zone_end
       requires: ev.EV-P21
@@ -212,11 +217,13 @@ hotspots:
     action: {kind: line, line: DLG-HALL-017}
   - id: HS-HALL-SUITCASE
     vp: VP-HALL-1
-    pos: { yaw: 59.4, pitch: -27.5, size_deg: 14.2 }
+    pos: { yaw: 32.9, pitch: -25, size_deg: 13 }
     action: {kind: line, line: DLG-HALL-018}
   - id: HS-CORR-STUDYDOOR
     vp: VP-CORR-1
     pos: { yaw: 0, pitch: -10.9, size_deg: 29.6 }
+    badge: keyhole                         # spec 1.3: «скважина»
+    badge_until: gate.GT-P18
     action:
       kind: door
       gate: GT-P18
@@ -233,6 +240,8 @@ hotspots:
   - id: HS-CORR-SECRDOOR
     vp: VP-CORR-1
     pos: { yaw: 200.7, pitch: -10.8, size_deg: 25.9 }
+    badge: keyhole                         # spec 1.3: «скважина»
+    badge_until: ev.EV-STUDY-OPEN
     action:
       kind: door_dialog
       dialog: FELIXDOOR
@@ -250,6 +259,7 @@ hotspots:
   - id: HS-STUDY-MIDNIGHT
     vp: VP-STUDY-1
     pos: { yaw: 344.4, pitch: -11.3, size_deg: 12.1 }
+    min_touch_dp: 56                  # QA m6: key small item — touch ≥ 56 dp
     priority: 2
     action:
       kind: puzzle
@@ -353,6 +363,7 @@ hotspots:
   - id: HS-STUDY-ADJDOOR
     vp: VP-STUDY-2
     pos: { yaw: 272.9, pitch: -2.5, size_deg: 6.1 }
+    badge: keyhole                         # spec 1.3: «скважина»
     action: {kind: locked, gate: GT-P26, line: DLG-STUDY-011, lines: [DLG-STUDY-011B, DLG-STUDY-011C]}
   - id: HS-STUDY-BOOKCASE
     vp: VP-STUDY-2
@@ -372,6 +383,7 @@ hotspots:
   - id: HS-LIV-BOX
     vp: VP-LIV-1
     pos: { yaw: 347.8, pitch: 8.6, size_deg: 9.1 }
+    min_touch_dp: 56                  # QA m6: key small item — touch ≥ 56 dp
     priority: 2
     action:
       kind: closeup
@@ -386,6 +398,7 @@ hotspots:
   - id: HS-LIV-MIRROR
     vp: VP-LIV-1
     pos: { yaw: 13, pitch: 9, size_deg: 7.8 }
+    min_touch_dp: 56                  # QA m6: key small item — touch ≥ 56 dp
     priority: 2
     action: {kind: take, item: IT-HAND-MIRROR, line: DLG-LIV-007}
     only_if: {not_flag: taken.IT-HAND-MIRROR}
@@ -431,10 +444,12 @@ hotspots:
   - id: HS-LIV-SALON
     vp: VP-LIV-2
     pos: { yaw: 79.1, pitch: -7.6, size_deg: 35.4 }
+    badge: hand                         # spec 1.3: «ладонь»
     action: {kind: locked, gate: GT-P17, line: DLG-LIV-030, lines: [DLG-LIV-030B, DLG-LIV-030C], boundary: true}
   - id: HS-LIV-ORANGERY
     vp: VP-LIV-2
     pos: { yaw: 148.1, pitch: -4.6, size_deg: 14.2 }
+    badge: keyhole                         # spec 1.3: «скважина»
     action: {kind: locked, gate: GT-P11, line: DLG-LIV-031, lines: [DLG-LIV-031B, DLG-LIV-031C]}
   - id: HS-DIN-BUFFET
     vp: VP-DIN-1
@@ -457,6 +472,7 @@ hotspots:
   - id: HS-DIN-BILLIARDDOOR
     vp: VP-DIN-1
     pos: { yaw: 332.7, pitch: -3.7, size_deg: 9.8 }
+    badge: hand                         # spec 1.3: «ладонь»
     action: {kind: locked, gate: GT-P16, line: DLG-BILJ-005, lines: [DLG-BILJ-005B, DLG-BILJ-005C], boundary: true}
   - id: HS-KIT-BELLBOARD
     vp: VP-KIT-1
@@ -471,7 +487,7 @@ hotspots:
     on_first: {line: DLG-KIT-101}
   - id: HS-KIT-LEDGER
     vp: VP-KIT-1
-    pos: { yaw: 331.6, pitch: -13.6, size_deg: 17.6 }
+    pos: { yaw: 332.4, pitch: -13, size_deg: 13.4 }
     action:
       kind: document
       doc: DOC-MARTHA-LEDGER
@@ -491,6 +507,7 @@ hotspots:
   - id: HS-KIT-TEAPOT
     vp: VP-KIT-1
     pos: { yaw: 281.4, pitch: -11.6, size_deg: 12.5 }
+    min_touch_dp: 56                  # QA m6: key small item — touch ≥ 56 dp
     action:
       kind: closeup
       asset: cu_kit_teapot
@@ -504,6 +521,7 @@ hotspots:
   - id: HS-KIT-SPICES
     vp: VP-KIT-1
     pos: { yaw: 289, pitch: 1.1, size_deg: 11 }
+    min_touch_dp: 56                  # QA m6: key small item — touch ≥ 56 dp
     action:
       kind: closeup
       asset: cu_kit_spices
@@ -521,10 +539,12 @@ hotspots:
   - id: HS-KIT-PANTRY
     vp: VP-KIT-1
     pos: { yaw: 358.5, pitch: -7.7, size_deg: 10.2 }
+    badge: keyhole                         # spec 1.3: «скважина»
     action: {kind: locked, gate: GT-PANTRY, line: DLG-KIT-121, lines: [DLG-KIT-121B, DLG-KIT-121C]}
   - id: HS-KIT-CELLAR
     vp: VP-KIT-1
     pos: { yaw: 58.9, pitch: -8.2, size_deg: 16.2 }
+    badge: keyhole                         # spec 1.3: «скважина»
     action:
       kind: locked
       gate: GT-P24

@@ -100,6 +100,8 @@ def parse_rows_ctx(block: str) -> dict[str, tuple[str, str, str]]:
                 break
         if ru is not None:
             ctx = cells[id_at + 1] if id_at + 1 < len(cells) else ""
+            ru = re.sub(r"\s*\[(?:ТЕСТ|TEST)\]", "", ru)
+            en = re.sub(r"\s*\[(?:ТЕСТ|TEST)\]", "", en) if en is not None else None
             found[line_id] = (ru, en, ctx)
     return found
 
@@ -178,11 +180,14 @@ def _ledger_hard(ru_hint: str, en_hint: str, base: tuple[str, str]) -> tuple[str
     return out[0], out[1]
 
 
+TEST_MARK = re.compile(r"\s*\[(?:ТЕСТ|TEST)\]")   # the writer's [ТЕСТ] marks a test value; the player never sees it
+
+
 def zone2_strings() -> dict[str, tuple[str, str]]:
     text = TEXTS2.read_text(encoding="utf-8")
     out: dict[str, tuple[str, str]] = {}
     for key, ru, en in _key_tables(text):
-        out[key] = (ru, en)
+        out[key] = (TEST_MARK.sub("", ru), TEST_MARK.sub("", en))
     h = out.get("doc.ledger.hard")
     if h and h[0].startswith("как Н") and "doc.ledger.normal" in out:
         out["doc.ledger.hard"] = _ledger_hard(h[0], h[1], out["doc.ledger.normal"])
