@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import zone2_data  # noqa: E402  zone 2 (slice-02-spec 8–9): loading, house staging, checks
+import zone2_data  # noqa: E402  zone 2 (slice-02-spec 8–9): loading, checks
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
@@ -384,6 +384,8 @@ def check_references(d: dict, rep: Report) -> None:
     for gid, g in d["goals"].items():
         check_condition_flag(d, rep, g["opens_on"], f"goal {gid}")
         check_condition_flag(d, rep, g["closes_on"], f"goal {gid}")
+        for f in g.get("closes_on_any", []) or []:
+            check_condition_flag(d, rep, f, f"goal {gid} closes_on_any")
         for f in g.get("opens_on_any", []) or []:
             check_condition_flag(d, rep, f, f"goal {gid} opens_on_any")
         check_string(d, rep, g.get("text_hard"), f"goal {gid}")
@@ -1399,7 +1401,7 @@ AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_ope
                 "lock_drum", "lock_wrong", "lock_open", "door_gatehouse", "clock_step", "clock_wrong", "clock_open",
                 "key_taken", "key_found", "discovery", "search_found", "track_mark", "tape_scroll", "pen_mark",
                 "train_whistle", "car_drive_away",
-                # zone 2: door before DLG-FELIX (npcs.yaml sound_before), wiring_screen, house_staging, clockwork_screen
+                # zone 2: door before DLG-FELIX (npcs.yaml sound_before), wiring_screen, hotspots.yaml, clockwork_screen
                 "door_secretary", "bell_ring", "bell_ring_far", "clock_melody")
 
 
@@ -1594,10 +1596,9 @@ def main() -> int:
     except (OSError, yaml.YAMLError, KeyError) as exc:
         print(f"ERROR: cannot load data: {exc}", file=sys.stderr)
         return 1
-    zone2_data.extend_load(d, rep, DATA_DIR)     # zone 2: slice_02, house behaviour over A's blockout
+    zone2_data.extend_load(d, rep, DATA_DIR)     # zone 2: slice_02, its events and start points
     check_references(d, rep)
     d["map"] = check_pano_anchors(d, rep)
-    zone2_data.extend_map(d)
     check_gate01_values(d, rep)
     check_puzzle_values(d, rep)
     check_ticket(d, rep)

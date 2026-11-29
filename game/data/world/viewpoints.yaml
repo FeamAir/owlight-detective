@@ -90,6 +90,8 @@ viewpoints:
     location: LOC-HALL
     panorama: pan_hall_n1_day
     entry_yaw: 0
+    entry_from: {VP-LIV-1: {yaw: 60}, VP-DIN-1: {yaw: 240}, VP-CORR-1: {yaw: 300}, VP-ALLEY-1: {yaw: 0}}
+    interior: true
     exits:
       - { to: VP-ALLEY-1, yaw: 180, pitch: -37.8, icon: outdoor, label_key: exit.outside }
       - { to: VP-LIV-1, yaw: 321.3, pitch: -20.4, icon: door, label_key: exit.to_living }
@@ -101,14 +103,17 @@ viewpoints:
     location: LOC-CORR
     panorama: pan_corr_n1_day
     entry_yaw: 0
+    interior: true
     exits:
       - { to: VP-HALL-1, yaw: 180, pitch: -23.9, icon: door, label_key: exit.to_hall, bend: true }
-      - { to: VP-STUDY-1, yaw: 0, pitch: -25.4, icon: door, label_key: exit.to_study, gate: GT-P18 }
+      - { to: VP-STUDY-1, yaw: 0, pitch: -25.4, icon: door, label_key: exit.to_study, gate: GT-P18,
+          on_locked: {door: {consumes: true, event: EV-STUDY-OPEN, gate: GT-P18, item: IT-STUDY-KEY, line: DLG-CORR-003, then_dialog: FELIX_OUT, to: VP-STUDY-1}} }
     hotspots: [HS-CORR-STUDYDOOR, HS-CORR-SECRDOOR, HS-CORR-WINDOW]
   - id: VP-STUDY-1
     location: LOC-STUDY
     panorama: pan_study_n1_day
     entry_yaw: 0
+    interior: true
     first_entry_line: DLG-STUDY-001
     exits:
       - { to: VP-CORR-1, yaw: 248.2, pitch: -14.5, icon: door, label_key: exit.to_corr }
@@ -118,6 +123,7 @@ viewpoints:
     location: LOC-STUDY
     panorama: pan_study_n2_day
     entry_yaw: 0
+    interior: true
     exits:
       - { to: VP-STUDY-1, yaw: 260.1, pitch: -28.6, icon: door, label_key: exit.to_desk }
     hotspots: [HS-STUDY-ALCOVE, HS-STUDY-SAFE, HS-STUDY-TERRACE, HS-STUDY-ADJDOOR, HS-STUDY-BOOKCASE]
@@ -125,6 +131,7 @@ viewpoints:
     location: LOC-LIV
     panorama: pan_liv_n1_day
     entry_yaw: 0
+    interior: true
     first_entry_line: DLG-LIV-001
     exits:
       - { to: VP-HALL-1, yaw: 319.7, pitch: -27.2, icon: door, label_key: exit.to_hall }
@@ -134,6 +141,7 @@ viewpoints:
     location: LOC-LIV
     panorama: pan_liv_n2_day
     entry_yaw: 0
+    interior: true
     exits:
       - { to: VP-LIV-1, yaw: 169.1, pitch: -30.3, icon: door, label_key: exit.to_fireplace }
     hotspots: [HS-LIV-ALBUM, HS-LIV-FRAME, HS-LIV-SALON, HS-LIV-ORANGERY]
@@ -141,6 +149,7 @@ viewpoints:
     location: LOC-DIN
     panorama: pan_din_n1_day
     entry_yaw: 0
+    interior: true
     first_entry_line: DLG-DIN-100
     exits:
       - { to: VP-HALL-1, yaw: 187.1, pitch: -37.6, icon: door, label_key: exit.to_hall }
@@ -150,6 +159,7 @@ viewpoints:
     location: LOC-KIT
     panorama: pan_kit_n1_day
     entry_yaw: 0
+    interior: true
     exits:
       - { to: VP-DIN-1, yaw: 125, pitch: -38.9, icon: door, label_key: exit.to_dining }
     hotspots: [HS-KIT-BELLBOARD, HS-KIT-LEDGER, HS-KIT-NOTICES, HS-KIT-TEAPOT, HS-KIT-SPICES, HS-KIT-PANTRY, HS-KIT-CELLAR]

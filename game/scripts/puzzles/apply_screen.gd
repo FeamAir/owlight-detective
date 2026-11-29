@@ -5,7 +5,7 @@ extends Zone2PuzzleScreen
 ## touch the vessel with it (UI-TUT-17; another thing — FB-GEN-02), then draw the spoon across the bottom `strokes`
 ## times — the residue goes into the jar. Gives IT-SEDIMENT-JAR (its description by the branch) and CL-SEDIMENT.
 
-var target := "cup"                 # cup / teapot (house_staging puzzle_arg)
+var target := "cup"                 # cup / teapot (hotspots.yaml puzzle_arg)
 var jar_on := false
 var strokes := 0
 var _sel := ""

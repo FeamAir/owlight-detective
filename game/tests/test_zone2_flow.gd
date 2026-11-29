@@ -42,6 +42,34 @@ func test_entry_into_the_house() -> void:
 	eq(Interactions.tap_hotspot(st, "HS-ALLEY-FRONTDOOR")["kind"], "move", "the front door is a passage now")
 
 
+## The zone-1 steps to the house (G-00…G-02) are done once inside, whatever the way in (playtest: the hall plate showed
+## «Осмотреть сторожку» after a start that skipped the gatehouse).
+func test_zone1_step_goals_done_in_the_house() -> void:
+	var st := new_state("normal")
+	st.note_line("DLG-INTRO-026")
+	check(st.active_goals().has("G-01"), "G-01 before the gatehouse")
+	st.set_flag("ev.EV-ZONE2-ENTER")
+	var g := st.active_goals()
+	check(not g.has("G-00") and not g.has("G-01") and not g.has("G-02"), "in the house: no zone-1 step goals: %s" % str(g))
+
+
+## Close-up child zones (the desk, the spice shelf): each wins the tap at its centre with a ≥ 48 dp disc — small parts of
+## the render are widened by the engine (CloseupScreen.child_circle).
+func test_closeup_children_are_tappable() -> void:
+	for hs in ["HS-STUDY-DESK", "HS-KIT-SPICES"]:
+		var kids: Array = data.hotspot(hs).get("action", {}).get("children", [])
+		for ch in kids:
+			var c := Vector2(float(ch["x"]) * 1600.0, float(ch["y"]) * 720.0)
+			var r := maxf(float(ch["size"]) * 800.0, UiKit.TAP * 0.5)
+			check(r >= 48.0, "%s.%s: touch radius ≥ 48 units" % [hs, ch["id"]])
+			for other in kids:
+				if other == ch:
+					continue
+				var oc := Vector2(float(other["x"]) * 1600.0, float(other["y"]) * 720.0)
+				var orr := maxf(float(other["size"]) * 800.0, UiKit.TAP * 0.5)
+				check(oc.distance_to(c) > orr or orr > r, "%s.%s: wins at its centre over %s" % [hs, ch["id"], other["id"]])
+
+
 func test_study_door_felix_and_goals() -> void:
 	var st := _house("normal")
 	var r := _study(st)

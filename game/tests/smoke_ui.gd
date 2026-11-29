@@ -676,6 +676,11 @@ func _house_walk() -> void:
 	await _frames(5)
 	var ex: Node = main._screen
 	_expect(g.state.inventory.has("IT-STUDY-KEY"), "house: the study key in the bag")
+	# zone 2 (spec 1.2 п. 7): in the house no zone-1 step goal; the plate names the study door (G-03 «…восточный коридор»)
+	var want_g03: String = g.t("UI-GOAL-NEW", {"goal": g.t("goal.g03.where_house")})
+	var plate_h: String = await _plate(ex, want_g03)
+	_expect(plate_h.begins_with(want_g03) and not g.state.active_goals().has("G-01"), "house: goal plate G-03 (got «%s»)" % plate_h)
+	ex.hide_goal_plate()
 	await _look(ex, "hall", [0, 50, 90, 180, 270, 315])
 	for step in [["VP-LIV-1", [0, 40, 180, 320]], ["VP-LIV-2", [0, 60, 300]], ["VP-LIV-1", []], ["VP-HALL-1", []],
 			["VP-DIN-1", [0, 45, 290]], ["VP-KIT-1", [0, 40, 95, 135, 205]], ["VP-DIN-1", []], ["VP-HALL-1", []],
@@ -1160,6 +1165,9 @@ func _run() -> void:
 	# zone 2 (spec 1.2 п. 5–7): Martha leads to the corridor, the scene ends at the study door
 	_expect(_is(main._screen, "ExploreScreen") and g.state.vp == "VP-CORR-1" and g.state.has("ev.EV-MARTA-KITCHEN"),
 		"the front door leads into the house, the entry ends at the study door: %s" % g.state.vp)
+	_expect(g.state.active_goals()[0] == "G-03" and SolveFlow.goal_text_key(g.state, "G-03") == "goal.g03.where_house"
+		and not g.state.active_goals().has("G-01") and not g.state.active_goals().has("G-02"),
+		"real path: in the house the main goal is «Открыть кабинет Тарна: восточный коридор»: %s" % str(g.state.active_goals()))
 	_expect(g.state.solved_count() == 5 and g.state.clues_found(Interactions.end_config(g.state)["clues_counted"]) == 5, "5 of 5 puzzles, 5 of 5 clues")
 	await _shot("zone2_hall_after_door")
 

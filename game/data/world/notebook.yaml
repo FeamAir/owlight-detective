@@ -88,10 +88,13 @@ questions:
 # engine: v1.4 G-00 — первая цель (main: false: в «Деле» строкой побочных; главной цели на старте ещё нет).
 #   Открывается после вступления (и после «Пропустить»), закрывается прощанием с Мартой (DLG-INTRO-026 звучит всегда).
 goals:
-  - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0 }
+  - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0,
+      closes_on_any: [ev.EV-ZONE2-ENTER] }   # zone 2: the steps to the house are done once inside
   - { id: G-01, text: goal.g01, opens_on: line.DLG-INTRO-026, closes_on: vp.VP-GATE-2, main: true, toast_priority: 1,
+      closes_on_any: [ev.EV-ZONE2-ENTER],
       opens_on_any: [line.DLG-GATEM-040] }   # engine: v1.4 — или раньше, по теме MARTHA.gatehouse; плашка — после закрытия диалога
-  - { id: G-02, text: goal.g02, opens_on: vp.VP-GATE-2,       closes_on: solved.PZ-GATE-03, main: true, toast_priority: 1 }
+  - { id: G-02, text: goal.g02, opens_on: vp.VP-GATE-2,       closes_on: solved.PZ-GATE-03, main: true, toast_priority: 1,
+      closes_on_any: [ev.EV-ZONE2-ENTER] }
   - { id: G-03, text: goal.g03, opens_on: solved.PZ-GATE-03,  closes_on: gate.GT-P18, main: true, toast_priority: 1, final: true,
       text_when: [ { when: vp.VP-HALL-1, levels: [easy, normal], text: goal.g03.where_house },
                    { when: solved.PZ-GATE-03, levels: [easy, normal], text: goal.g03.where } ] }

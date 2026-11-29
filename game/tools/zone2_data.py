@@ -3,10 +3,7 @@
 Loading (extend_load):
   • slices/slice_02.yaml → d["slice2"]; its events join world/events.yaml (fields fill an event already declared there);
     its debug start points join the owner's start menu;
-  • world/house_staging.yaml — the behaviour of the house zones and doors (programmer B) over the geometry of the 3D
-    blockout (programmer A): aliases rename A's zone IDs to the spec ones; behaviour fields come from the staging file;
-    a viewpoint or zone that A has not made yet comes whole from the staging file (flag _staging, placeholder art);
-  • people/npcs.yaml anchors are kept in the content (figures of the staging viewpoints are drawn at the anchor target).
+  • people/npcs.yaml anchors are kept in the content (a figure without its sprite is drawn at the anchor target).
 Checks (check): spec 9 п. 2–19 as far as data allows, plus the zone graph (every order, both forks, fronts by room).
 Pure Python, no Godot. Called by data_build.py; errors stop the build, warnings are printed.
 """
@@ -19,8 +16,6 @@ from pathlib import Path
 import yaml
 
 LEVELS = ("easy", "normal", "hard")
-BEHAVIOUR_KEYS = ("action", "on_first", "after_solved", "only_if", "mark_when", "behavior_only")
-VP_BEHAVIOUR_KEYS = ("first_entry_line", "entry_from", "on_enter_once_when", "interior")
 ZONE2_SCREENS = ("wiring", "ledger", "tiles", "box", "differences", "rings", "apply", "automaton", "mirror_lens",
                  "clockwork", "board")
 
@@ -52,99 +47,9 @@ def extend_load(d: dict, rep, data_dir: Path) -> None:
     for sp in (d["slice2"].get("debug") or {}).get("start_points", []) or []:
         if sp.get("id") not in known:
             sps.append(sp)
-    staging = _load(data_dir, "world/house_staging.yaml") or {}
-    merge_staging(d, rep, staging)
+    apply_cu_zones(d, data_dir)
     npc_doc = _load(data_dir, "people/npcs.yaml") or {}
     d["npc_anchors"] = {a["id"]: a for a in npc_doc.get("anchors", []) or []}
-
-
-def merge_staging(d: dict, rep, staging: dict) -> None:
-    aliases: dict = staging.get("aliases") or {}
-    st_vps = {v["id"]: v for v in staging.get("viewpoints", []) or []}
-    st_hs = {h["id"]: h for h in staging.get("hotspots", []) or []}
-    info = {"viewpoints": [], "hotspots": [], "pending": [], "aliased": {}, "wired": []}
-    # 1. A's zone IDs → spec IDs (geometry stays A's); anchors of the 3D render follow the rename
-    for a_id, s_id in aliases.items():
-        if a_id in d["hotspots"] and s_id not in d["hotspots"]:
-            hs = d["hotspots"].pop(a_id)
-            hs["id"] = s_id
-            hs["_a_id"] = a_id
-            d["hotspots"][s_id] = hs
-            info["aliased"][a_id] = s_id
-            for vp in d["viewpoints"].values():
-                vp["hotspots"] = [s_id if h == a_id else h for h in vp.get("hotspots", [])]
-            for vp in ((d.get("pano_anchors") or {}).get("viewpoints") or {}).values():
-                anc = vp.get("anchors") or {}
-                if a_id in anc:
-                    anc[s_id] = anc[a_id]
-    # 2. viewpoints: A's wins (geometry); behaviour from staging; missing ones — whole from staging
-    for vid, sv in st_vps.items():
-        have = d["viewpoints"].get(vid)
-        if have is None:
-            v = {k: val for k, val in sv.items() if k != "map"}
-            v["_staging"] = True
-            v["hotspots"] = list(sv.get("hotspots", []))
-            d["viewpoints"][vid] = v
-            info["viewpoints"].append(vid)
-            continue
-        for k in VP_BEHAVIOUR_KEYS:
-            if k in sv:
-                have[k] = sv[k]
-    # 3. exits: behaviour by "from>to"
-    for key, beh in (staging.get("exits_behavior") or {}).items():
-        frm, _, to = key.partition(">")
-        vp = d["viewpoints"].get(frm)
-        if vp is None:
-            continue
-        for ex in vp.get("exits", []):
-            if ex.get("to") == to:
-                ex.update(beh)
-    # 4. zones
-    for hid, sh in st_hs.items():
-        have = d["hotspots"].get(hid)
-        beh = {k: v for k, v in sh.items() if k in BEHAVIOUR_KEYS}
-        if have is not None:
-            for k in ("action", "on_first", "after_solved", "only_if", "mark_when"):
-                if k in sh:
-                    have[k] = sh[k]
-                elif k in ("on_first", "after_solved") and k in have and not sh.get("behavior_only"):
-                    del have[k]           # A's stub effects ([TODO] lines) go with the stub action
-            info["wired"].append(hid)
-            continue
-        if sh.get("behavior_only"):
-            continue                       # behaviour for a zone that does not exist (A's TIMETABLE etc.)
-        vp = d["viewpoints"].get(sh.get("vp"))
-        if vp is None:
-            rep.warn(f"house_staging: zone {hid} — viewpoint {sh.get('vp')} unknown")
-            continue
-        if not vp.get("_staging"):
-            info["pending"].append(hid)    # spec zone at A's viewpoint without angles yet
-            continue
-        h = dict(sh)
-        h["_staging"] = True
-        d["hotspots"][hid] = h
-        info["hotspots"].append(hid)
-        if hid not in vp["hotspots"]:
-            vp["hotspots"].append(hid)
-    # staging viewpoints list only zones that exist
-    for vid in info["viewpoints"]:
-        vp = d["viewpoints"][vid]
-        vp["hotspots"] = [h for h in vp["hotspots"] if h in d["hotspots"]]
-    d["_staging"] = info
-    d["_staging_map"] = {vid: sv["map"] for vid, sv in st_vps.items() if "map" in sv}
-
-
-def extend_map(d: dict) -> None:
-    """Staging viewpoints on the zone map (A's render adds the real ones to pano_anchors)."""
-    vps = d.setdefault("map", {}).setdefault("viewpoints", {})
-    for vid in d["_staging"]["viewpoints"]:
-        m = d["_staging_map"].get(vid)
-        if m and vid not in vps:
-            vps[vid] = {"u": m["u"], "v": m["v"], "heading": m.get("heading", 0)}
-
-
-def is_staging(d: dict, kind: str, ident: str) -> bool:
-    return ident in (d.get("_staging") or {}).get(kind, [])
 
 
 def house_vp(d: dict, vid: str) -> bool:
@@ -152,12 +57,26 @@ def house_vp(d: dict, vid: str) -> bool:
     return loc in (d.get("slice2") or {}).get("locations", [])
 
 
+def apply_cu_zones(d: dict, data_dir: Path) -> None:
+    """Child zones of the house close-ups take their place from the render (world/cu_zones.yaml, tools/cu_zones.py):
+    centre and size of the part named by `zone` (default: the child's id). Parts under 48 dp are widened by the engine
+    (CloseupScreen.child_circle: radius ≥ 48 units)."""
+    cz = _load(data_dir, "world/cu_zones.yaml") or {}
+    for hs in d["hotspots"].values():
+        act = hs.get("action") or {}
+        zones = (cz.get(act.get("asset")) or {}).get("zones") or {}
+        for ch in act.get("children", []) or []:
+            z = zones.get(ch.get("zone", ch.get("id")))
+            if z:
+                ch["x"] = round(float(z["x"]) + float(z["w"]) * 0.5, 4)
+                ch["y"] = round(float(z["y"]) + float(z["h"]) * 0.5, 4)
+                ch["size"] = round(max(float(z["w"]), float(z["h"]) * 720.0 / 1600.0), 4)
+                ch["from_render"] = True
+
+
 def finish(d: dict) -> None:
-    """Before writing the JSON: drop the build-only keys, keep the staging lists for the game and the tests."""
-    info = d.pop("_staging", {})
-    d.pop("_staging_map", None)
-    d["staging"] = {k: info.get(k, []) for k in ("viewpoints", "hotspots", "pending", "wired")}
-    d["staging"]["aliased"] = info.get("aliased", {})
+    """Before writing the JSON: drop the build-only keys."""
+    d.pop("_staging", None)
 
 
 # ====================================================================== helpers
@@ -778,6 +697,14 @@ def check_world(d: dict, rep, check_line, check_condition) -> None:
                 n = (1 if a.get("line") else 0) + len(a.get("lines", []) or [])
                 if n != 3:
                     rep.err(f"{w}: locked door has {n} phrases (spec 1.3: 3)")
+    # the close-up button of a house puzzle names it (cu.open.<PZ>) — never zone 1's «Сравнить документы»
+    for hid, hs in d["hotspots"].items():
+        if not _zone2_hs(d, hid):
+            continue
+        for a in _all_actions(hs):
+            pz = a.get("open_puzzle")
+            if pz and f"cu.open.{pz}" not in d["strings"]:
+                rep.err(f"hotspot {hid}: close-up button for {pz} needs the string cu.open.{pz}")
     for b in (d.get("slice2") or {}).get("boundary_exits", []) or []:
         lines = b.get("lines", []) or []
         if len(lines) != 3:
@@ -1019,13 +946,4 @@ def check(d: dict, rep, check_line, check_condition) -> dict:
         check_line(d, rep, (node.get("nav") or {}).get("missing_rain"), f"node {n}")
         fl = (node.get("on_solved_flow") or {}).get("thought") or {}
         check_line(d, rep, fl.get("line"), f"node {n} thought")
-    info = d.get("_staging") or {}
-    if info.get("pending"):
-        rep.warn(f"zone 2: spec zones waiting for angles from the 3D blockout (programmer A): {', '.join(info['pending'])}")
-    if info.get("viewpoints"):
-        rep.warn(f"zone 2: viewpoints from house_staging.yaml (placeholder panoramas, no render yet): "
-                 f"{', '.join(info['viewpoints'])}")
-    if info.get("aliased"):
-        rep.warn("zone 2: A's zone IDs renamed to the spec ones: "
-                 + ", ".join(f"{a}→{s}" for a, s in info["aliased"].items()))
     return check_graph2(d, rep)

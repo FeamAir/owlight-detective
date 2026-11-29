@@ -66,3 +66,12 @@ strings:
   sketch.part.tail:        { ru: "хвост", en: "tail" }
   sketch.part.claws:       { ru: "когти", en: "claws" }
   sketch.part.beak:        { ru: "клюв", en: "beak" }
+  # кнопка крупного плана, открывающая головоломку (closeup_screen.gd: cu.open.<PZ>, иначе cu.open_puzzle зоны 1)
+  cu.open.PZ-HALL-01:      { ru: "Открыть часы", en: "Open the clock" }
+  cu.open.PZ-LIV-01:       { ru: "Вернуть изразцы", en: "Put the tiles back" }
+  cu.open.PZ-LIV-02:       { ru: "Открыть шкатулку", en: "Open the box" }
+  cu.open.PZ-LIV-03:       { ru: "Сравнить снимки", en: "Compare the photos" }
+  cu.open.PZ-DIN-01:       { ru: "Замок из колец", en: "The ring lock" }
+  cu.open.PZ-KIT-01:       { ru: "Откинуть щит", en: "Swing the board open" }
+  cu.open.PZ-STUDY-01:     { ru: "Взять пробу", en: "Take a sample" }
+  cu.open.PZ-STUDY-03:     { ru: "Приложить зеркальце", en: "Hold up the mirror" }

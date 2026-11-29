@@ -330,12 +330,23 @@ func active_goals() -> Array:
 	var side: Array = []
 	for gid in data.ids("goals"):
 		var g := data.goal(gid)
-		if goal_opened(g) and not has(g["closes_on"]):
+		if goal_opened(g) and not goal_closed(g):
 			if g.get("main", false):
 				main.append(gid)
 			else:
 				side.append(gid)
 	return main + side
+
+
+## A goal is done by `closes_on` or (zone 2) any flag of `closes_on_any`: the steps of zone 1 that lead to the house
+## (G-00…G-02) are done once the player is inside (EV-ZONE2-ENTER), whatever way they got there.
+func goal_closed(g: Dictionary) -> bool:
+	if has(str(g.get("closes_on", ""))):
+		return true
+	for f in g.get("closes_on_any", []):
+		if has(str(f)):
+			return true
+	return false
 
 
 ## A goal opens on `opens_on` or (v1.4) any flag of `opens_on_any` (G-01 by the topic «Сторожка» before the farewell).

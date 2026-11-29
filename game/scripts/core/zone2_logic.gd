@@ -3,7 +3,7 @@ extends RefCounted
 ## Zone 2 «Дом, первый этаж, акт I» rules over GameState (docs/levels/slice-02-spec.md v1.0): the house zones that
 ## zone 1 did not have (take, door, zone_end, door_dialog, close-ups with child zones), CL-BARREL in either order,
 ## EV-P21-READY, the entry into the house (EV-ZONE2-ENTER), fronts by room, the end of the zone and its statistics.
-## Data: slices/slice_02.yaml (raw["slice2"]), world/house_staging.yaml (merged into hotspots/viewpoints by
+## Data: slices/slice_02.yaml (raw["slice2"]), world/hotspots.yaml + viewpoints.yaml (zone kinds take, door, zone_end, door_dialog,
 ## data_build), progression.yaml (zone: 2), people/npcs.yaml. Pure logic — tests/test_zone2_flow.gd.
 
 const ENTER := "EV-ZONE2-ENTER"

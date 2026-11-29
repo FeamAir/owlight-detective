@@ -162,7 +162,7 @@ static func _after_tap(st: GameState, res: Dictionary, from: String) -> void:
 		_add_line(res, ln)
 
 
-## Zone 2: a tap on a child zone of a close-up (the desk of Tarn, the spice shelf — house_staging children): its
+## Zone 2: a tap on a child zone of a close-up (the desk of Tarn, the spice shelf — hotspots.yaml children): its
 ## on_first (once), then the first state whose condition holds; kinds as on a zone (line, open_puzzle, take,
 ## document). Returns the same result dictionary as tap_hotspot.
 static func tap_child(st: GameState, hs_id: String, child_id: String) -> Dictionary:
@@ -271,7 +271,7 @@ static func use_exit(st: GameState, ex: Dictionary) -> Dictionary:
 	var res := _result()
 	var gate: Variant = ex.get("gate")
 	if gate != null and not st.gate_open(gate) and ex.get("on_locked", {}).has("door"):
-		# zone 2 (house_staging exits_behavior): the study door with the key (П18) — DLG-CORR-003, the key is used up,
+		# zone 2 (viewpoints.yaml exit on_locked.door): the study door with the key (П18) — DLG-CORR-003, the key is used up,
 		# EV-STUDY-OPEN, Felix comes out, Clara walks in; the terrace door opens from inside on the first tap (П19)
 		Zone2.open_door(st, ex["on_locked"]["door"], res, "exit:%s>%s" % [st.vp, ex["to"]])
 		_after_tap(st, res, "")
