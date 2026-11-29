@@ -18,6 +18,14 @@
 # Nothing secret is stored in the repository: the debug keystore lives in the home directory.
 set -euo pipefail
 
+# One Godot run at a time: smoke tests share user://save_slot1.json and the import cache, so parallel runs
+# (two agents, or a manual screenshot run) break each other. Waits for the other run instead of failing.
+if [ -z "${OWLIGHT_LOCK_HELD:-}" ]; then
+  exec 9>"${OWLIGHT_LOCK_FILE:-/tmp/owlight-godot.lock}"
+  if ! flock -n 9; then echo "== waiting for another Godot run (lock ${OWLIGHT_LOCK_FILE:-/tmp/owlight-godot.lock})"; flock 9; fi
+  export OWLIGHT_LOCK_HELD=1
+fi
+
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO_DIR="$(cd "$GAME_DIR/.." && pwd)"
 OUT_DIR="$REPO_DIR/builds"
