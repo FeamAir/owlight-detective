@@ -101,6 +101,7 @@ def load_all(rep: Report) -> dict:
     # v1.4: people in the world (placements, dialogs, topics) — the game reads it as d["npcs"] (scripts/core/npc_logic.gd)
     data["npcs"] = {"npcs": by_id(npc_doc.get("npcs", []) or [], "id", "npcs.npcs", rep),
                     "dialogs": by_id(npc_doc.get("dialogs", []) or [], "id", "npcs.dialogs", rep)}
+    data["_topic_ids"] = {t.get("id") for dl in data["npcs"]["dialogs"].values() for t in (dl.get("topics") or [])}
     return data
 
 
@@ -725,6 +726,125 @@ def check_closeups_and_people(d: dict, rep: Report) -> None:
                 rep.err(f"viewpoint {vid} entry_from: unknown viewpoint {k}")
 
 
+def check_npcs(d: dict, rep: Report) -> None:
+    """Spec 14.8 п. 1, 3: people/npcs.yaml — speakers, lines, labels, conditions, anchors, sprites; topics are unique and
+    every topic with a consequence (goal, question, fair play) has a progression node kind: topic with a mirror in the
+    world (or the person stays until it is heard); no puzzle requires a topic (talks are never gates)."""
+    npcs = d.get("npcs") or {}
+    dialogs = npcs.get("dialogs") or {}
+    anchors = {a.get("id"): a for a in d.get("npc_anchors_src") or []}
+    pa = (d.get("pano_anchors") or {}).get("viewpoints") or {}
+    sprites = d.get("people_sprites") or []
+    for nid, n in (npcs.get("npcs") or {}).items():
+        w = f"npcs.yaml npc {nid}"
+        if n.get("speaker") not in d["speakers"]:
+            rep.err(f"{w}: unknown speaker {n.get('speaker')}")
+        for pl in n.get("placements", []) or []:
+            pw = f"{w} placement {pl.get('id')}"
+            an = anchors.get(pl.get("anchor"))
+            if an is None:
+                rep.err(f"{pw}: unknown anchor {pl.get('anchor')}")
+            elif pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {}):
+                rep.err(f"{pw}: anchor {pl.get('anchor')} not rendered for {an.get('vp')} (pano_anchors.yaml)")
+            elif not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites):
+                rep.err(f"{pw}: no sprite of {n.get('figure')} at {pl.get('anchor')} (tools/render_people.sh)")
+            if pl.get("dialog") not in dialogs:
+                rep.err(f"{pw}: unknown dialog {pl.get('dialog')}")
+            check_condition(d, rep, pl.get("when"), pw)
+            ev = (pl.get("on_first_present") or {}).get("event")
+            if ev is not None and ev not in d["events"]:
+                rep.err(f"{pw}: on_first_present: unknown event {ev}")
+        for pt in n.get("patches", []) or []:
+            pw = f"{w} patch {pt.get('id')}"
+            if pt.get("vp") not in d["viewpoints"]:
+                rep.err(f"{pw}: unknown viewpoint {pt.get('vp')}")
+            if not any(sp.get("id") == pt.get("sprite") and sp.get("vp") == pt.get("vp") for sp in sprites):
+                rep.err(f"{pw}: no sprite {pt.get('sprite')} for {pt.get('vp')} (people_sprites.yaml)")
+            check_condition(d, rep, pt.get("when"), pw)
+    seen_topics: set = set()
+    for did, dl in dialogs.items():
+        w = f"npcs.yaml dialog {did}"
+        for sp in dl.get("participants", []) or []:
+            if sp not in d["speakers"]:
+                rep.err(f"{w}: unknown participant {sp}")
+        for ln in dl.get("intro", []) or []:
+            check_line(d, rep, ln, w)
+        for t in dl.get("topics", []) or []:
+            tw = f"{w} topic {t.get('id')}"
+            if t.get("id") in seen_topics:
+                rep.err(f"{tw}: duplicate topic id")
+            seen_topics.add(t.get("id"))
+            check_string(d, rep, t.get("label"), tw)
+            if not t.get("lines"):
+                rep.err(f"{tw}: no lines")
+            for ln in t.get("lines", []) or []:
+                check_line(d, rep, ln, tw)
+            if t.get("speaker") is not None and t["speaker"] not in d["speakers"]:
+                rep.err(f"{tw}: unknown speaker {t['speaker']}")
+            check_condition(d, rep, t.get("when"), tw)
+            gives = t.get("gives") or {}
+            if gives.get("question") is not None and gives["question"] not in d["questions"]:
+                rep.err(f"{tw}: unknown question {gives['question']}")
+            if gives.get("goal") is not None and gives["goal"] not in d["goals"]:
+                rep.err(f"{tw}: unknown goal {gives['goal']}")
+            for pid, lns in (t.get("facts") or {}).items():
+                if pid not in d["people"]:
+                    rep.err(f"{tw}: facts of unknown person {pid}")
+                for ln in lns or []:
+                    check_line(d, rep, ln, tw)
+            if (gives or t.get("fair_play")) and t.get("id") not in d["nodes"]:
+                rep.err(f"{tw}: gives something but has no progression node kind: topic")
+        fw = dl.get("farewell") or {}
+        check_string(d, rep, fw.get("label"), f"{w} farewell")
+        for it in fw.get("lines", []) or []:
+            check_line(d, rep, it.get("line"), f"{w} farewell")
+            check_condition(d, rep, it.get("when"), f"{w} farewell")
+        oe = fw.get("on_end") or {}
+        if oe.get("event") is not None and oe["event"] not in d["events"]:
+            rep.err(f"{w} farewell: unknown event {oe['event']}")
+        la = oe.get("leave_anim")
+        if la is not None and la.get("from") not in anchors:
+            rep.err(f"{w} farewell leave_anim: unknown anchor {la.get('from')}")
+        mt = dl.get("meeting") or {}
+        forced = mt.get("forced") or {}
+        if forced.get("on_tap") is not None and forced["on_tap"] not in (npcs.get("npcs") or {}):
+            rep.err(f"{w} meeting: unknown npc {forced['on_tap']}")
+        for v in forced.get("on_exit_to", []) or []:
+            if v not in d["viewpoints"]:
+                rep.err(f"{w} meeting: unknown viewpoint {v}")
+        for k in ("on_figure", "on_menu"):
+            check_string(d, rep, (mt.get("tutorial") or {}).get(k), f"{w} meeting.tutorial")
+        eb = dl.get("end_beat") or {}
+        if eb and eb.get("topic") not in {t.get("id") for t in dl.get("topics", []) or []}:
+            rep.err(f"{w}: end_beat topic {eb.get('topic')} is not a topic of this dialog")
+        for c in dl.get("carried_from", []) or []:
+            if c not in dialogs:
+                rep.err(f"{w}: carried_from unknown dialog {c}")
+    # progression topic nodes ↔ topics; mirrors
+    kinds = ("line", "hotspot", "goal", "question", "topic", "node")
+    for nid, n in d["nodes"].items():
+        if n.get("kind") not in ("topic", "goal_talk"):
+            continue
+        w = f"node {nid}"
+        if n.get("dialog") not in dialogs:
+            rep.err(f"{w}: unknown dialog {n.get('dialog')}")
+        if n.get("kind") == "topic" and nid not in seen_topics and not nid.endswith(".meeting"):
+            rep.err(f"{w}: no such topic in npcs.yaml")
+        check_condition(d, rep, n.get("when"), w)
+        needs = any(str(g).startswith(("G-", "Q-")) for g in n.get("gives", []) or []) or n.get("fair_play")
+        mirror = n.get("mirror") or []
+        if needs and not mirror and not n.get("stays_until_heard"):
+            rep.err(f"{w}: mandatory knowledge only in a talk — needs mirror or stays_until_heard (spec 14.3)")
+        for m in mirror:
+            if not (m in d["lines"] or m in d["hotspots"] or m in d["goals"] or m in d["questions"]
+                    or m in seen_topics or m in d["nodes"]):
+                rep.err(f"{w}: mirror {m} is not a known {'/'.join(kinds)}")
+    for nid, n in d["nodes"].items():
+        for dep in (n.get("requires") or {}).get("all_of", []) or []:
+            if dep in seen_topics:
+                rep.err(f"node {nid}: requires topic {dep} — talks are never gates (spec 14.8 п. 8)")
+
+
 def check_deduce(d: dict, rep: Report, vals: dict, feedback_rules: dict) -> None:
     """Screen deduce (PIER-01, spec 13.1 / 13.4): look lines, details, answer lists, rules, conclusions, zones."""
     for nid, n in d["nodes"].items():
@@ -1028,7 +1148,7 @@ AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_ope
                 # for puzzle screens (Audio.play) and puzzle_sounds
                 "lock_drum", "lock_wrong", "lock_open", "door_gatehouse", "clock_step", "clock_wrong", "clock_open",
                 "key_taken", "key_found", "discovery", "search_found", "track_mark", "tape_scroll", "pen_mark",
-                "train_whistle")
+                "train_whistle", "car_drive_away")
 
 
 def audio_file_exists(rel: str) -> bool:
@@ -1120,6 +1240,12 @@ def check_audio(d: dict, rep: Report) -> None:
                 rep.err(f"{w}.spots[{i}]: every_s must be [min, max] seconds")
     for sid, sc in (a.get("screens") or {}).items():
         layers(sc.get("ambience"), f"audio.screens.{sid}")
+        mus = sc.get("music")
+        if mus is not None:
+            if not isinstance(mus, dict) or not isinstance(mus.get("file"), str):
+                rep.err(f"audio.screens.{sid}.music: needs {{file, volume_db}}")
+            elif not audio_file_exists(mus["file"]):
+                rep.err(f"audio.screens.{sid}.music: file not found {mus['file']}")
     for vid, vp in d["viewpoints"].items():
         for ex in vp.get("exits", []) or []:
             if ex.get("surface") is not None and ex["surface"] not in surfaces:
@@ -1228,7 +1354,7 @@ def main() -> int:
         del d["nodes"]  # GDScript builds its own index from progression.nodes
         del d["pano_anchors"]  # the game needs only d["map"]; angles are already in viewpoints/hotspots
         del d["ambient_fx_src"], d["pano_fx"]  # merged into d["ambient_fx"]
-        del d["npc_anchors_src"]
+        del d["npc_anchors_src"], d["_topic_ids"]
         OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
         OUT_FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
         if not args.quiet:

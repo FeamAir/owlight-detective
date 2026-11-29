@@ -31,6 +31,11 @@ var blur := 0.0:
 var hotspots: Array = []    # [{id, yaw, pitch, size_deg, hit?}]
 var exits: Array = []       # [{index, yaw, pitch, locked, icon, to, label, fresh, hotspot?}] — hotspot: a zone's mark
 var decals: Array = []      # [{kind: "sign"/"wallclock", sign, yaw, pitch, size_deg}]
+## v1.4 people and props over the panorama (sprites of world/people_sprites.yaml, NpcLogic.present / props):
+## [{id, tex, yaw, pitch, width_deg, height_deg, talk (the «…» bubble), alpha, breathe}]. Drawn under the marks;
+## their tap zones are hotspots of priority 0 (added by the screen), so doors, marks and zones always win.
+var figures: Array = []
+var route_to := ""          # v1.4 map route (spec 14.7): the mark leading to this viewpoint glows until arrival
 var show_debug := false
 var shimmer := false
 
@@ -302,9 +307,13 @@ func _draw_overlay() -> void:
 			_draw_wallclock(s["pos"], r)
 		else:
 			SignDraw.draw(_overlay, dc["sign"], s["pos"], r, UiKit.IVORY, Color(0.18, 0.18, 0.18))
+	for f in figures:
+		_draw_figure(f)
 	if shimmer:
 		var a := 0.18 + 0.14 * sin(_time * 3.0)
 		for h in hotspots:
+			if str(h["id"]).begins_with("NPC:"):
+				continue
 			var s2 := screen_pos(h["yaw"], h["pitch"])
 			if s2["visible"]:
 				_overlay.draw_circle(s2["pos"], maxf(14.0, float(h["size_deg"]) * 0.12 * ppd), Color(UiKit.LAMP, a))
@@ -315,6 +324,54 @@ func _draw_overlay() -> void:
 		_draw_mark(s3["pos"], e)
 	if show_debug:
 		_draw_debug(ppd)
+
+
+## Screen quad of an angular box (yaw ± w/2, pitch ± h/2): [top-left, top-right, bottom-right, bottom-left] or [].
+func angular_quad(cy: float, cp: float, w: float, h: float) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for c in [Vector2(-0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, -0.5), Vector2(-0.5, -0.5)]:
+		var s := screen_pos(cy + c.x * w, cp + c.y * h)
+		if not s["visible"]:
+			return PackedVector2Array()
+		pts.append(s["pos"])
+	return pts
+
+
+## A figure sprite: the quad of its angular box (perspective of the render camera), a slow breath (scale Y 1.000 ↔
+## 1.008 over 4 s, from the feet — designer.md 7.2) and the «…» bubble over the head while there is something to ask.
+func _draw_figure(f: Dictionary) -> void:
+	var tex: Texture2D = f.get("tex")
+	if tex == null:
+		return
+	var h := float(f["height_deg"])
+	var breathe := 1.0 + (0.004 + 0.004 * sin(_time * TAU / 4.0 + float(f.get("phase", 0.0)))) if f.get("breathe", false) else 1.0
+	var h2 := h * breathe
+	var q := angular_quad(float(f["yaw"]), float(f["pitch"]) + (h2 - h) * 0.5, float(f["width_deg"]), h2)
+	if q.is_empty():
+		return
+	var a := clampf(float(f.get("alpha", 1.0)), 0.0, 1.0)
+	if a <= 0.01:
+		return
+	var col := Color(1, 1, 1, a)
+	_overlay.draw_polygon(q, PackedColorArray([col, col, col, col]),
+		PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), tex)
+	if f.get("talk", false):
+		var top := (q[0] + q[1]) * 0.5
+		var bob := sin(_time * 2.2 + float(f.get("phase", 0.0))) * 4.0
+		var c := top + Vector2(0, -42.0 + bob)
+		var bw := 72.0
+		var bh := 52.0
+		var pts := PackedVector2Array()
+		for i in 33:
+			var t := TAU * i / 32.0
+			pts.append(c + Vector2(cos(t) * bw * 0.5, sin(t) * bh * 0.5))
+		var tail := PackedVector2Array([c + Vector2(-8, bh * 0.42), c + Vector2(6, bh * 0.45), top + Vector2(-2, -10 + bob)])
+		_overlay.draw_colored_polygon(tail, Color(UiKit.IVORY, a))
+		_overlay.draw_colored_polygon(pts, Color(UiKit.IVORY, a))
+		_overlay.draw_polyline(pts, Color(UiKit.INK, a), 3.0)
+		_overlay.draw_polyline(tail, Color(UiKit.INK, a), 3.0)
+		for k in 3:
+			_overlay.draw_circle(c + Vector2((k - 1) * 17.0, 1.0), 5.0, Color(UiKit.INK, a))
 
 
 func _draw_wallclock(p: Vector2, r: float) -> void:
@@ -343,6 +400,9 @@ func _draw_mark(p: Vector2, e: Dictionary) -> void:
 		pulse = (0.5 + 0.5 * sin(age * TAU * 1.4)) * (1.0 - age / MARK_PULSE_TIME)
 	elif e.get("fresh", false):
 		pulse = 0.25 * (0.5 + 0.5 * sin(_time * 3.0))
+	var on_route: bool = route_to != "" and str(e.get("to", "")) == route_to
+	if on_route:
+		pulse = maxf(pulse, 0.55 + 0.45 * sin(_time * 4.0))
 	var k := 1.0 + 0.22 * pulse
 	var w := 120.0 * k
 	var h := 44.0 * k
@@ -350,6 +410,12 @@ func _draw_mark(p: Vector2, e: Dictionary) -> void:
 	var col := Color(UiKit.IVORY, 0.95)
 	if pulse > 0.01:
 		_overlay.draw_circle(p, w * 0.62, Color(UiKit.LAMP, 0.28 * pulse))
+	if on_route:
+		# the map route goes this way: a dashed pencil ring round the mark (spec 14.7)
+		var rr := w * 0.72
+		for i in 16:
+			var a0 := TAU * i / 16.0 + _time * 0.8
+			_overlay.draw_arc(p, rr, a0, a0 + TAU / 32.0, 4, Color(UiKit.LAMP, 0.95), 5.0)
 	var pts := PackedVector2Array()
 	for i in 41:
 		var a := TAU * i / 40.0

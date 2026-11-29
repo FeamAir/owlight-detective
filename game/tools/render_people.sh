@@ -38,6 +38,29 @@ src, dst, ypath = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 doc = json.loads((src / "people.json").read_text())
 for s in doc["sprites"]:
     im = Image.open(src / f"{s['image']}.png").convert("RGBA")
+    # occlusion by nearer blockout geometry (render_people.gd: S — silhouette alone, V — visible part): alpha *= V / S
+    sp, vp_ = src / f"{s['image']}.S.png", src / f"{s['image']}.V.png"
+    if sp.exists() and vp_.exists():
+        S = Image.open(sp).convert("RGBA")
+        V = Image.open(vp_).convert("RGBA")
+        px, ps, pv = im.load(), S.load(), V.load()
+        hidden = 0
+        for y in range(im.size[1]):
+            for x in range(im.size[0]):
+                r, g, b, a_ = px[x, y]
+                if a_ == 0:
+                    continue
+                sv = ps[x, y][0] * ps[x, y][3] / 255.0
+                if sv < 8:
+                    continue
+                vv = pv[x, y][0] * pv[x, y][3] / 255.0
+                k = max(0.0, min(1.0, vv / sv))
+                if k < 0.98:
+                    na = int(round(a_ * k))
+                    hidden += 1 if na < a_ // 2 else 0
+                    px[x, y] = (r, g, b, na)
+        if hidden:
+            print(f"  {s['image']}: {hidden} px hidden behind nearer geometry")
     bb = im.getbbox()                       # crop the empty margin, keep the angular frame consistent
     if bb:
         w, h = im.size

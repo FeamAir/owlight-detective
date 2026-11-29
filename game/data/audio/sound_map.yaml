@@ -51,6 +51,7 @@ events:
   lock_open:        { files: [sfx/mech_code_right], bus: SFX }
   door_gatehouse:   { files: [sfx/door_gatehouse_open], bus: SFX, volume_db: -2 }
   door_front:       { files: [sfx/door_front_open], bus: SFX, volume_db: -2 }
+  car_drive_away:   { files: [sfx/car_drive_away], bus: SFX, volume_db: -6 }   # v1.4: машина Марты уезжает (2,5 с); временно — 3 с петли салона с затуханием (программист), звукорежиссёр заменит
   clock_step:       { files: [sfx/mech_clock_tick_01, sfx/mech_clock_tick_02], bus: SFX, pitch_var: 0.02, cooldown_s: 0.03 }
   clock_wrong:      { files: [sfx/mech_clock_latch_wrong], bus: SFX, cooldown_s: 0.3 }
   clock_open:       { files: [sfx/mech_clock_latch_open], bus: SFX }
@@ -150,7 +151,10 @@ viewpoints:
 # ------------------------------------------------------------------ экраны без панорамы
 screens:
   menu:
-    ambience: [ { file: amb/amb_wind_light_loop, volume_db: -8 } ]
+    ambience: [ { file: amb/amb_wind_light_loop, volume_db: -12 } ]
+    music: { file: music/menu_loop, volume_db: -4 }      # v1.4: мелодия главного меню (зацикленная, шина Music)
+  intro:slides:              # v1.4: слайдшоу — всё звучит из темы и дорожки звуков слайдов (events.yaml EV-INTRO music / bed)
+    ambience: []
   intro:                     # пролог: общий слой, если у кадра нет своего (intro:F1 … intro:F6 — кадры EV-INTRO)
     ambience: [ { file: amb/amb_station_fog_loop, volume_db: -4 } ]
   intro:F1:                  # контора, дождь, письмо

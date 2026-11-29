@@ -6,6 +6,7 @@ extends Control
 ## Modes: "portraits" — over the blurred panorama; "frame" — over a prologue illustration, no portraits.
 
 signal finished
+signal line_shown(id: String)      # v1.4: the dialog screen lights the portrait of the speaker
 
 const GUARD_MS := 250
 
@@ -127,6 +128,7 @@ func _next() -> void:
 		return
 	var id: String = lines[_i]
 	Game.state.note_line(id)
+	line_shown.emit(id)
 	Audio.play_line(id)                    # voice of the line (if any); the next tap stops it
 	_changed_at = Time.get_ticks_msec()
 	_pending_tap = false

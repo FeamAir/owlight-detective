@@ -36,6 +36,8 @@ var _duck := 0.0                   # current duck dB (smoothed)
 var _scene := ""                   # "vp:VP-…" or "screen:menu"
 var _goal_state_id := 0
 var _goals_seen := {}
+var _tracks := {}                  # v1.4 music: slot ("music", "bed") → {player, rel, base_db, tween}
+var music_log: Array = []          # [{slot, rel, from}] — what music was started (tests, debug)
 
 
 func _ready() -> void:
@@ -210,13 +212,23 @@ func _stream(rel: String, loop: bool = false) -> AudioStream:
 # ------------------------------------------------------------ ambience
 
 func set_viewpoint(vp_id: String) -> void:
+	stop_track("music", 1.5)
+	stop_track("bed", 1.5)
 	var game := _game()
 	var st: GameState = game.state if game else null
 	_set_scene("vp:" + vp_id, map.ambience("vp", vp_id, st), map.spots("vp", vp_id))
 
 
 ## Screen without a panorama ("menu", "end", "intro:F3" → falls back to "intro"); on_enter events play once.
+## v1.4: a screen block with `music: {file, volume_db}` plays it looped on the Music bus (menu_loop in the main menu);
+## other screens fade the music out, except the intro, whose player runs its own theme (play_track).
 func set_screen(screen: String) -> void:
+	var mus: Variant = map.screen_block(screen).get("music")
+	if typeof(mus) == TYPE_DICTIONARY:
+		if track_rel("music") != str(mus.get("file", "")):
+			play_track("music", str(mus.get("file", "")), 0.0, "Music", float(mus.get("volume_db", 0.0)), true, 1.0)
+	elif not screen.begins_with("intro"):
+		stop_track("music", 1.0)
 	_set_scene("screen:" + screen, map.ambience("screen", screen), [])
 	for ev in map.screen_block(screen).get("on_enter", []):
 		play(str(ev))
@@ -267,6 +279,8 @@ func ambience_state() -> Dictionary:
 
 
 func stop_all() -> void:
+	for slot in _tracks.keys():
+		stop_track(slot, 0.0)
 	for path in _layers:
 		_layers[path]["player"].queue_free()
 	_layers.clear()
@@ -274,6 +288,71 @@ func stop_all() -> void:
 	_steps.clear()
 	_later.clear()
 	stop_voice()
+
+
+# ------------------------------------------------------------ music tracks (v1.4)
+
+## Starts a long track in a slot (one per slot: "music" — Music bus, "bed" — the intro's slide sounds) at `from_s`,
+## fading in over fade_s. rel — path under assets/audio without extension (music/intro_theme).
+func play_track(slot: String, rel: String, from_s: float = 0.0, bus: String = "Music", db: float = 0.0,
+		loop: bool = false, fade_s: float = 0.0) -> void:
+	stop_track(slot, 0.0)
+	music_log.append({"slot": slot, "rel": rel, "from": from_s})
+	var s := _stream(rel, loop)
+	if s == null or not is_inside_tree():
+		_tracks[slot] = {"player": null, "rel": rel, "base_db": db}
+		return
+	var p := AudioStreamPlayer.new()
+	p.stream = s
+	p.bus = bus
+	add_child(p)
+	p.volume_db = db if fade_s <= 0.0 else -60.0
+	p.play(from_s)
+	_tracks[slot] = {"player": p, "rel": rel, "base_db": db}
+	if fade_s > 0.0:
+		create_tween().tween_property(p, "volume_db", db, fade_s)
+
+
+func track_rel(slot: String) -> String:
+	return str(_tracks.get(slot, {}).get("rel", ""))
+
+
+func track_playing(slot: String) -> bool:
+	var p: Variant = _tracks.get(slot, {}).get("player")
+	return p != null and is_instance_valid(p) and (p as AudioStreamPlayer).playing
+
+
+## Fades a slot out over fade_s (0 — at once) and frees its player.
+func stop_track(slot: String, fade_s: float = 0.8) -> void:
+	if not _tracks.has(slot):
+		return
+	var t: Dictionary = _tracks[slot]
+	_tracks.erase(slot)
+	var p: Variant = t.get("player")
+	if p == null or not is_instance_valid(p):
+		return
+	var pl: AudioStreamPlayer = p
+	if fade_s <= 0.0:
+		pl.queue_free()
+		return
+	var tw := create_tween()
+	tw.tween_property(pl, "volume_db", -60.0, fade_s)
+	tw.tween_callback(pl.queue_free)
+
+
+## Jumps a slot to `t` with a short dip (the intro: a tap moves to the next slide, crossfade 0.15 s).
+func seek_track(slot: String, t: float, dip_s: float = 0.15) -> void:
+	var p: Variant = _tracks.get(slot, {}).get("player")
+	if p == null or not is_instance_valid(p):
+		return
+	var pl: AudioStreamPlayer = p
+	var db := float(_tracks[slot]["base_db"])
+	var tw := create_tween()
+	tw.tween_property(pl, "volume_db", -40.0, dip_s * 0.5)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(pl):
+			pl.play(t))
+	tw.tween_property(pl, "volume_db", db, dip_s * 0.5)
 
 
 # ------------------------------------------------------------ footsteps

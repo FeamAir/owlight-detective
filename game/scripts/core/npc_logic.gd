@@ -1,0 +1,252 @@
+class_name NpcLogic
+extends RefCounted
+## People in the world (spec 14.2–14.3, data/people/npcs.yaml): who stands where, which topics are open, what a
+## topic or a farewell gives. Pure logic over GameState (no nodes) — covered by tests/test_npcs.gd.
+##
+## Rules (круглый стол 29.11 п. 2):
+##   • a person stands at the first placement whose `when` holds; none — not in the world. Placements are recomputed
+##     only by refresh(), which the game calls on entering a viewpoint (the screen is faded), on load and right after
+##     a farewell (the dialog covers the panorama) — so nobody appears or vanishes in view; the one exception is the
+##     car driving away (farewell on_end.leave_anim, played by the screen);
+##   • a topic is heard when its last line sounded (flag heard.<TOPIC>); the dialog's intro once (flag met.<DIALOG>);
+##   • «…» over a figure while its dialog has unheard topics; the farewell button is always there;
+##   • the only forced meeting is the gate one (meeting.forced): walking to the drive opens it.
+## Figures are sprites of world/people_sprites.yaml: a placement is visible from every viewpoint that has a sprite
+## of the person's figure at the placement's anchor; patches (Martha's car) name their sprite.
+
+
+static func _root(data: GameData) -> Dictionary:
+	return data.raw.get("npcs", {})
+
+
+static func npc(data: GameData, id: String) -> Dictionary:
+	return _root(data).get("npcs", {}).get(id, {})
+
+
+static func npc_ids(data: GameData) -> Array:
+	return _root(data).get("npcs", {}).keys()
+
+
+static func dialog(data: GameData, id: String) -> Dictionary:
+	return _root(data).get("dialogs", {}).get(id, {})
+
+
+static func placement(data: GameData, npc_id: String, pl_id: String) -> Dictionary:
+	for pl in npc(data, npc_id).get("placements", []):
+		if str(pl.get("id", "")) == pl_id:
+			return pl
+	return {}
+
+
+# ------------------------------------------------------------ placements
+
+## Recomputes who stands where and which props are shown (GameState.people). Fires on_first_present events
+## (EV-MARTA-PORCH). Returns the event IDs fired now.
+static func refresh(st: GameState) -> Array:
+	var fired: Array = []
+	var out := {}
+	for nid in npc_ids(st.data):
+		var n := npc(st.data, nid)
+		for pl in n.get("placements", []):
+			if st.cond_ok(pl.get("when")):
+				out[nid] = str(pl.get("id", ""))
+				var ev: Variant = pl.get("on_first_present", {}).get("event")
+				if ev != null and not st.has("ev." + str(ev)):
+					st.set_flag("ev." + str(ev))
+					fired.append(str(ev))
+				break
+		for pt in n.get("patches", []):
+			if st.cond_ok(pt.get("when")):
+				out["patch:" + str(pt.get("id", ""))] = true
+	st.people = out
+	return fired
+
+
+## Where a person stands now ("" — not in the world).
+static func where(st: GameState, npc_id: String) -> String:
+	return str(st.people.get(npc_id, ""))
+
+
+## People seen from a viewpoint: [{npc, placement, dialog, anchor, sprite}] — one entry per sprite (two people of a
+## group share their dialog).
+static func present(st: GameState, vp_id: String) -> Array:
+	var out: Array = []
+	for nid in npc_ids(st.data):
+		var pl_id := where(st, nid)
+		if pl_id == "":
+			continue
+		var n := npc(st.data, nid)
+		var pl := placement(st.data, nid, pl_id)
+		for s in st.data.people_sprites(vp_id):
+			if s.get("anchor") == pl.get("anchor") and s.get("figure") == n.get("figure"):
+				out.append({"npc": nid, "placement": pl_id, "dialog": str(pl.get("dialog", "")),
+					"anchor": str(pl.get("anchor", "")), "sprite": s})
+	return out
+
+
+## Props shown from a viewpoint (Martha's car): [{patch, npc, sprite}].
+static func props(st: GameState, vp_id: String) -> Array:
+	var out: Array = []
+	for nid in npc_ids(st.data):
+		for pt in npc(st.data, nid).get("patches", []):
+			if str(pt.get("vp", "")) != vp_id or not st.people.get("patch:" + str(pt.get("id", "")), false):
+				continue
+			for s in st.data.people_sprites(vp_id):
+				if s.get("id") == pt.get("sprite"):
+					out.append({"patch": str(pt["id"]), "npc": nid, "sprite": s})
+	return out
+
+
+# ------------------------------------------------------------ topics
+
+## Topics on the menu now, in order: the dialog's own (when holds), then unheard `carry` topics of carried_from
+## dialogs. [{id, label, lines, speaker?, gives?, facts?, carry?, carried: bool}]
+static func topics(st: GameState, dialog_id: String) -> Array:
+	var dl := dialog(st.data, dialog_id)
+	var out: Array = []
+	for t in dl.get("topics", []):
+		if st.cond_ok(t.get("when")):
+			var e: Dictionary = t.duplicate()
+			e["carried"] = false
+			out.append(e)
+	for from in dl.get("carried_from", []):
+		for t in dialog(st.data, str(from)).get("topics", []):
+			if t.get("carry", false) and not heard(st, str(t["id"])) and st.cond_ok(t.get("when")):
+				var e2: Dictionary = t.duplicate()
+				e2["carried"] = true
+				out.append(e2)
+	return out
+
+
+static func topic(st: GameState, dialog_id: String, topic_id: String) -> Dictionary:
+	for t in topics(st, dialog_id):
+		if str(t["id"]) == topic_id:
+			return t
+	return {}
+
+
+static func heard(st: GameState, topic_id: String) -> bool:
+	return st.has("heard." + topic_id)
+
+
+## «…» over the figure: there are topics not asked yet (the farewell does not count).
+static func has_unheard(st: GameState, dialog_id: String) -> bool:
+	for t in topics(st, dialog_id):
+		if not heard(st, str(t["id"])):
+			return true
+	return false
+
+
+## A topic that appeared after the dialog was last opened (UI-TOPIC-NEW): not heard and not yet shown on the menu.
+static func is_new(st: GameState, topic_id: String) -> bool:
+	return not heard(st, topic_id) and not st.has("shown." + topic_id) and st.has("menu_seen")
+
+
+## Marks the topics on the menu as shown (the «new» dot goes after the first look).
+static func mark_shown(st: GameState, dialog_id: String) -> void:
+	for t in topics(st, dialog_id):
+		st.set_flag("shown." + str(t["id"]))
+	st.set_flag("menu_seen")
+
+
+## Lines of the dialog's intro if it was never met; marks it met.
+static func open_dialog(st: GameState, dialog_id: String) -> Array:
+	var dl := dialog(st.data, dialog_id)
+	if dl.is_empty():
+		return []
+	if st.has("met." + dialog_id):
+		return []
+	st.set_flag("met." + dialog_id)
+	return Array(dl.get("intro", [])).duplicate()
+
+
+## The topic sounded to its last line: heard flag, lines noted, what it gives (question by level; goals open by
+## their own flags, e.g. G-01 opens_on_any line.DLG-GATEM-040). Returns the given IDs (for toasts after the dialog).
+static func finish_topic(st: GameState, dialog_id: String, topic_id: String) -> Array:
+	var t := topic(st, dialog_id, topic_id)
+	if t.is_empty():
+		return []
+	for ln in t.get("lines", []):
+		if not st.has("line." + str(ln)):
+			st.note_line(str(ln))
+	st.set_flag("heard." + topic_id)
+	var given: Array = []
+	var q: Variant = t.get("gives", {}).get("question")
+	if q != null and st.give_question(str(q)):
+		given.append(q)
+	return given
+
+
+# ------------------------------------------------------------ farewell and the forced meeting
+
+static func farewell(data: GameData, dialog_id: String) -> Dictionary:
+	return dialog(data, dialog_id).get("farewell", {})
+
+
+## Farewell lines that hold now (GATEM-091 only if the gatehouse was not visited).
+static func farewell_lines(st: GameState, dialog_id: String) -> Array:
+	var out: Array = []
+	for it in farewell(st.data, dialog_id).get("lines", []):
+		if st.cond_ok(it.get("when")):
+			out.append(str(it["line"]))
+	return out
+
+
+## The farewell sounded: its lines noted (G-00 closes, G-01 opens by DLG-INTRO-026), its event set, people
+## recomputed (the dialog still covers the panorama). Returns on_end ({event, leave_anim, sound}).
+static func finish_farewell(st: GameState, dialog_id: String) -> Dictionary:
+	for ln in farewell_lines(st, dialog_id):
+		if not st.has("line." + ln):
+			st.note_line(ln)
+	var on_end: Dictionary = farewell(st.data, dialog_id).get("on_end", {})
+	if on_end.get("event") != null:
+		st.set_flag("ev." + str(on_end["event"]))
+	refresh(st)
+	return on_end
+
+
+## Has this dialog been closed by its farewell (its on_end event is set)?
+static func farewell_done(st: GameState, dialog_id: String) -> bool:
+	var ev: Variant = farewell(st.data, dialog_id).get("on_end", {}).get("event")
+	return ev != null and st.has("ev." + str(ev))
+
+
+## Walking from `from_vp` to `to_vp`: the dialog that opens by itself (Martha calls out), "" if none.
+static func forced_dialog(st: GameState, from_vp: String, to_vp: String) -> String:
+	for did in _root(st.data).get("dialogs", {}).keys():
+		var forced: Dictionary = dialog(st.data, did).get("meeting", {}).get("forced", {})
+		if forced.is_empty() or not (to_vp in forced.get("on_exit_to", [])) or farewell_done(st, did):
+			continue
+		for p in present(st, from_vp):
+			if p["dialog"] == did and p["npc"] == str(forced.get("on_tap", p["npc"])):
+				return did
+	return ""
+
+
+## At the slice-end door (spec 14.3 MARTHA.study, end_beat): Martha at the porch says the study topic herself if it
+## was not asked. Returns its lines (and marks it heard) or [].
+static func end_beat(st: GameState) -> Array:
+	for did in _root(st.data).get("dialogs", {}).keys():
+		var eb: Dictionary = dialog(st.data, did).get("end_beat", {})
+		if eb.is_empty():
+			continue
+		var tid := str(eb.get("topic", ""))
+		var here := false
+		for nid in npc_ids(st.data):
+			var pl_id := where(st, nid)
+			if pl_id != "" and str(placement(st.data, nid, pl_id).get("dialog", "")) == did:
+				here = true
+		if not here or heard(st, tid):
+			continue
+		var t := topic(st, did, tid)
+		if t.is_empty():
+			continue
+		var lines: Array = Array(t.get("lines", [])).duplicate()
+		finish_topic(st, did, tid)
+		return lines
+	return []
+
+
+## Speaker of a dialog line for the portraits.
+static func speaker_of(data: GameData, line_id: String) -> String:
+	return str(data.line(line_id).get("speaker_id", ""))

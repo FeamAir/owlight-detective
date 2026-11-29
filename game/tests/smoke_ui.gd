@@ -48,6 +48,10 @@ func _put(scr: Node, id: String, i: int) -> void:
 	_expect(scr.slots[i] == id and scr.look_obj == "", "PIER-01: %s put into point %d" % [id, i + 1])
 
 
+func _a() -> Node:
+	return root.get_node("Audio")
+
+
 func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
@@ -276,6 +280,256 @@ func _look(ex: Node, name: String, yaws: Array, pitch: float = 0.0) -> void:
 		await _shot("nav_%s_yaw%03d" % [name, int(y)])
 
 
+
+## The intro slideshow through real taps (decision 1): every slide is shot, «Пропустить» is always on screen, a tap
+## goes to the next slide, the owl's base stays ≥ 2.5 s, the theme and the slide sounds bed play and seek together.
+func _intro_slides() -> void:
+	var intro: Node = main._screen
+	_expect(_is(intro, "IntroPlayer"), "intro slideshow opened")
+	if not _is(intro, "IntroPlayer"):
+		return
+	_expect(_a().track_rel("music") == "music/intro_theme" and _a().track_rel("bed") == "sfx/intro_sfx_bed", "intro: theme and slide sounds bed started")
+	var waits := {"S1": 2.2, "S2": 4.6, "S3": 0.8, "S4": 2.6, "S5": 1.6, "S6": 3.4, "S7": 0.9}
+	var seen := []
+	var guard := 0
+	while is_instance_valid(intro) and main._screen == intro and not intro.done and guard < 12:
+		guard += 1
+		var sid: String = intro.slide_id
+		seen.append(sid)
+		_expect(intro._skip.is_visible_in_tree(), "intro %s: «Пропустить» visible" % sid)
+		await create_timer(float(waits.get(sid, 1.0))).timeout
+		await _shot("intro_%s" % sid.to_lower())
+		if sid == "S2":
+			_expect(intro._hand.text.length() > 10 and intro._badge.text != "", "S2: handwriting appears, «Письмо — в блокноте»")
+			_expect(_g.state.documents.has("DOC-LETTER"), "S2 gives the letter")
+		if sid == "S3":
+			_expect(_g.state.inventory.has("IT-OWL") and _g.state.snapshots.has("SNAP-OWL-BASE"), "S3 gives the owl and its snapshot")
+			await _real_tap(Vector2(800, 400))
+			await _frames(3)
+			_expect(intro.slide_id == "S3", "owl base: an early tap waits for 2.5 s")
+			await create_timer(2.0).timeout
+			await _frames(3)
+			_expect(intro.slide_id == "S4", "owl base: the waiting tap goes on at 2.5 s (now %s)" % intro.slide_id)
+			continue
+		if sid == "S6":
+			_expect(_g.state.has("line.DLG-INTRO-028"), "S6: Martha's line about the coat (→ S-01)")
+		var before: int = intro.index
+		var seeks: int = _a().music_log.size()
+		await _real_tap(Vector2(800, 400))
+		await _frames(3)
+		if not is_instance_valid(intro) or intro.done:
+			break
+		_expect(intro.index == before + 1, "intro %s: a tap goes to the next slide" % sid)
+		if not intro.done:
+			_expect(absf(intro.elapsed - float(intro._starts[intro.index])) < 0.6, "intro: the timeline jumps to the next cue (%.2f)" % (intro.elapsed - float(intro._starts[intro.index])))
+		_expect(_a().music_log.size() == seeks, "intro: a tap seeks, never restarts the theme")
+	for sid in ["S1", "S2", "S3", "S4", "S5", "S6", "S7"]:
+		_expect(sid in seen, "intro slide %s shown" % sid)
+	await create_timer(0.5).timeout
+	await _frames(5)
+
+
+## «Пропустить» on a fresh game: 0.8 s fade, everything the slides give, straight into the game.
+func _intro_skip() -> void:
+	main._start_new("easy")
+	await _frames(5)
+	var intro: Node = main._screen
+	await create_timer(0.6).timeout
+	var b: Button = intro._skip
+	await _real_tap(b.get_global_rect().get_center())
+	await _frames(3)
+	_expect(intro.skipped, "skip: the button works by a real tap")
+	await _shot("intro_skip_fade")
+	await create_timer(1.2).timeout
+	await _frames(5)
+	_expect(_is(main._screen, "ExploreScreen"), "skip → the game")
+	var st: GameState = _g.state
+	_expect(st.inventory.has("IT-OWL") and st.documents.has("DOC-LETTER") and st.snapshots.has("SNAP-OWL-BASE"), "skip grants the owl, the letter, the snapshot")
+	_expect(st.has("line.DLG-INTRO-028") and st.active_goals().has("S-01") and st.active_goals().has("G-00"), "skip: S-01 and G-00 open")
+
+
+## Real taps on the dialogue plate until the talk shows its menu (or closes).
+func _talk_through(dlg: Node) -> void:
+	var guard := 0
+	while is_instance_valid(dlg) and dlg.is_inside_tree() and dlg.state != "menu" and guard < 40:
+		guard += 1
+		var box: Node = dlg.box()
+		if box:
+			box._shown_chars = 1e9
+		await _real_tap(Vector2(800, 640))
+		await create_timer(0.3).timeout
+		await _frames(2)
+
+
+## Martha at the gate (spec 14.2, 14.3): the forced meeting when walking to the drive, the menu of 7 topics, a topic,
+## the farewell, the car driving away in view.
+func _gate_talk(ex: Node) -> void:
+	var st: GameState = _g.state
+	var martha: Dictionary = {}
+	for f in ex.pano.figures:
+		if f["id"] == "NPC:MARTHA":
+			martha = f
+	_expect(not martha.is_empty() and martha["talk"], "Martha stands at the gate with «…»")
+	var car: bool = ex.pano.figures.any(func(f: Dictionary) -> bool: return str(f["id"]).begins_with("PROP:"))
+	_expect(car, "Martha's car at the gate")
+	ex.hide_goal_plate()
+	ex.pano.look_at_angles(330.0, 0.0)
+	await _frames(4)
+	await _shot("npc_gate_martha")
+	# walking to the drive without talking: Martha calls out
+	var mark: Dictionary = {}
+	for e in ex.pano.exits:
+		if e["to"] == "VP-ALLEY-1":
+			mark = e
+	ex.pano.look_at_angles(float(mark["yaw"]), float(mark["pitch"]) + 8.0)
+	await _frames(2)
+	var pk: Dictionary = ex.pano.pick(ex.pano.screen_pos(float(mark["yaw"]), float(mark["pitch"]))["pos"] + Vector2(0, 40))
+	ex._on_tapped(pk)
+	await create_timer(0.6).timeout
+	_expect(ex.dialog != null and st.vp == "VP-GATE-1", "forced meeting: walking to the drive opens the talk")
+	if ex.dialog == null:
+		return
+	await _shot("npc_gate_intro")
+	await _talk_through(ex.dialog)
+	_expect(ex.dialog.state == "menu" and ex.dialog.menu_topics().size() == 7, "gate: 7 topics on the menu: %s" % str(ex.dialog.menu_topics()))
+	_expect(ex.dialog._tut.visible, "UI-TUT-11 on the first menu")
+	await _shot("npc_gate_topics")
+	ex.dialog.on_back()          # leave without the farewell: Martha stays
+	await create_timer(0.5).timeout
+	_expect(ex.dialog == null and NpcLogic.where(st, "MARTHA") == "gate", "Back closes the talk, Martha stays")
+	# a real tap on Martha
+	ex.pano.look_at_angles(float(martha["yaw"]), float(martha["pitch"]))
+	await _frames(3)
+	pk = ex.pano.pick(ex.pano.screen_pos(float(martha["yaw"]), float(martha["pitch"]))["pos"])
+	_expect(pk["type"] == "hotspot" and pk["id"] == "NPC:MARTHA", "the picker finds Martha: %s" % str(pk))
+	await _real_tap(ex.pano.screen_pos(float(martha["yaw"]), float(martha["pitch"]))["pos"])
+	await create_timer(0.6).timeout
+	var dlg: Node = ex.dialog
+	_expect(dlg != null and dlg.state == "menu", "tap on Martha: straight to the menu (intro once)")
+	if dlg == null:
+		return
+	var b: Button = dlg.topic_button("MARTHA.coat")
+	var tsc: ScrollContainer = _find(dlg, "TouchScroll")
+	await _check_scroll(tsc, "gate: topic list")          # 7 topics scroll by a finger (designer: list with scroll)
+	tsc.ensure_control_visible(b)
+	await _frames(3)
+	await _real_tap(b.get_global_rect().get_center())
+	await _frames(3)
+	_expect(dlg.state == "topic", "topic chosen by a real tap")
+	await _shot("npc_gate_topic_line")
+	await _talk_through(dlg)
+	_expect(NpcLogic.heard(st, "MARTHA.coat") and dlg.topic_button("MARTHA.coat").text.begins_with("✓"), "heard topic: tick")
+	await _shot("npc_gate_topics_heard")
+	b = dlg.topic_button("")
+	await _real_tap(b.get_global_rect().get_center())
+	await _frames(3)
+	_expect(dlg.state == "farewell", "farewell chosen")
+	await _talk_through(dlg)
+	await create_timer(0.5).timeout
+	_expect(ex.dialog == null and st.has("ev.EV-MARTA-DRIVE"), "farewell: the talk closes, EV-MARTA-DRIVE")
+	_expect(not ex.animating_figures().is_empty(), "the car drives away in view")
+	ex.pano.look_at_angles(320.0, 0.0)
+	await create_timer(0.5).timeout
+	await _shot("gate_car_drives_away")
+	await create_timer(2.5).timeout
+	_expect(ex.animating_figures().is_empty() and not ex.pano.figures.any(func(f: Dictionary) -> bool: return str(f["id"]) == "NPC:MARTHA"), "car gone, Martha gone")
+	_expect(_a().history.any(func(h: Dictionary) -> bool: return h["event"] == "car_drive_away"), "car sound")
+
+
+## The hosts at the fountain (one screen, two portraits); Martha at the porch; the car behind the fountain bowls.
+func _fountain_talk(ex: Node) -> void:
+	var st: GameState = _g.state
+	var ids: Array = ex.pano.figures.map(func(f: Dictionary) -> String: return f["id"])
+	_expect(ids.has("NPC:VERONICA") and ids.has("NPC:FELIX") and ids.has("NPC:MARTHA"), "drive: hosts at the fountain, Martha at the porch: %s" % str(ids))
+	ex.hide_goal_plate()
+	ex._sub_queue.clear()
+	ex._sub_time = 0.001
+	ex.pano.look_at_angles(10.0, 0.0)
+	await _frames(4)
+	await _shot("alley_people_car_behind_fountain")
+	ex.talk_to("FELIX")
+	await create_timer(0.6).timeout
+	var dlg: Node = ex.dialog
+	_expect(dlg != null and dlg.dialog_id == "FOUNT", "Felix: the fountain talk")
+	if dlg == null:
+		return
+	_expect(dlg._portraits.has("VERONICA") and dlg._portraits.has("FELIX") and dlg._portraits.has("CLARA"), "two portraits + Clara")
+	await _talk_through(dlg)
+	await _shot("npc_fountain_topics")
+	dlg.choose("FELIX.night")
+	await _frames(3)
+	await _shot("npc_fountain_felix_alibi")
+	await _talk_through(dlg)
+	_expect(st.has("line.DLG-FOUNT-030"), "Felix gives his alibi himself")
+	dlg.on_back()
+	await create_timer(0.5).timeout
+	ex.talk_to("MARTHA")
+	await create_timer(0.6).timeout
+	dlg = ex.dialog
+	_expect(dlg != null and dlg.dialog_id == "PORCH", "Martha at the porch")
+	if dlg:
+		await _talk_through(dlg)
+		_expect(dlg.menu_topics()[0] == "MARTHA.car", "porch: «Машина» first")
+		await _shot("npc_porch_topics")
+		dlg.on_back()
+		await create_timer(0.5).timeout
+
+
+## The fork: prints, Martha's fresh ruts, her car at the porch far away.
+func _fork_shots(ex: Node) -> void:
+	ex._sub_queue.clear()
+	ex._sub_time = 0.001
+	ex.hide_goal_plate()
+	var ids: Array = ex.pano.figures.map(func(f: Dictionary) -> String: return f["id"])
+	_expect(ids.any(func(i: String) -> bool: return i.begins_with("PROP:")), "fork: Martha's car visible at the porch")
+	ex.pano.look_at_angles(186.0, -18.0)
+	await _frames(4)
+	await _shot("fork_ruts")
+	ex.pano.look_at_angles(140.0, -5.0)
+	await _frames(4)
+	await _shot("fork_car_at_porch")
+
+
+## Map: a tap on a place → card + dashed route along the transitions; no teleport; the mark on the way glows.
+func _map_route(ex: Node) -> void:
+	ex.open_map()
+	await _frames(6)
+	var mp: Node = _find(ex, "MapPanel")
+	_expect(mp != null, "map opens")
+	if mp == null:
+		return
+	var v = mp.view
+	await _real_tap(v.get_global_transform() * v.marker_pos("VP-GATE-1"))
+	await create_timer(0.4).timeout
+	_expect(_g.state.vp == "VP-PIER-1", "map: no teleport")
+	_expect(v.selected == "VP-GATE-1" and v.route() == ["VP-PIER-1", "VP-PATH-1", "VP-ALLEY-2", "VP-ALLEY-1", "VP-GATE-1"], "map: route along the transitions: %s" % str(v.route()))
+	var card: Array = v.card_lines()
+	_expect(card.size() == 2 and card[0] == _g.t("map.route.title", {"place": _g.t("vp.VP-GATE-1")}) and card[1].contains(_g.t("map.route.sep")), "map: place card + directions: %s" % str(card))
+	_expect(mp.route_label.text.contains(card[1]) and mp.close_route.visible, "map side: directions and «Закрыть маршрут»")
+	await _shot("map_route_to_gate")
+	mp.close()
+	await _frames(4)
+	_expect(ex.pano.route_to == "VP-PATH-1", "panorama: the mark on the way glows (%s)" % ex.pano.route_to)
+	for e in ex.pano.exits:
+		if e["to"] == "VP-PATH-1":
+			ex.pano.look_at_angles(float(e["yaw"]), float(e["pitch"]) + 10.0)
+	ex._sub_queue.clear()
+	ex._sub_time = 0.001
+	await _frames(4)
+	await _shot("pier_route_mark")
+	await _walk(ex, "VP-PATH-1")
+	_expect(ex.pano.route_to == "VP-ALLEY-2", "route follows the walk (%s)" % ex.pano.route_to)
+	ex.open_map()
+	await _frames(4)
+	mp = _find(ex, "MapPanel")
+	if mp:
+		mp.close_route.pressed.emit()
+		await _frames(2)
+		_expect(_g.route_to == "" and not mp.close_route.visible, "«Закрыть маршрут» clears the route")
+		mp.close()
+		await _frames(3)
+	_expect(ex.pano.route_to == "", "no glowing mark without a route")
+
 ## Navigation tour (owner 27.11): every panorama in several directions, marks with labels, place captions,
 ## the zone map (button and notebook tab) — for orientation only, no travel from it (owner 29.11).
 func _tour() -> void:
@@ -301,6 +555,10 @@ func _tour() -> void:
 	await _look(ex, "path1", [0, 90, 200])
 	await _walk(ex, "VP-PIER-1")
 	await _look(ex, "pier1", [0, 160, 300])
+	await _map_route(ex)
+	await _walk(ex, "VP-ALLEY-2")
+	await _walk(ex, "VP-PATH-1")
+	await _walk(ex, "VP-PIER-1")
 	# map: button on the game screen
 	ex.open_map()
 	await _frames(6)
@@ -451,6 +709,7 @@ func _run() -> void:
 	root.add_child(main)
 	await _frames(5)
 	await _shot("main_menu")
+	_expect(_a().track_rel("music") == "music/menu_loop", "main menu: menu_loop music")
 
 	# difficulty → prologue
 	main._choose_difficulty()
@@ -460,64 +719,17 @@ func _run() -> void:
 	await _shot("difficulty")
 	main._start_new("normal")
 	await _frames(5)
-	var intro: Control = main._screen
-	await _shot("intro_letter")
-	# click through the prologue with REAL input (owner 28.11: П-2 did not react on the phone). Every tap goes
-	# through the viewport GUI in the Android order — emulated mouse button first, then the screen touch — and
-	# on every frame/line a tap in the centre, the corners and on the edges must land on the "continue" layer
-	# (not on a dead or covering node); the actual tap point cycles through those positions.
-	var guard := 0
-	var seen_frames := {}
-	var hinted := false
-	var no_target := 0
-	while main._screen == intro and guard < 200:
-		guard += 1
-		var sig := _intro_sig(intro)
-		var box: Node = _find(intro, "DialogueBox")
-		var target: Control = box if box else _find(intro, "TapCatcher")
-		if target == null:
-			# only between frames (e.g. the 0.6 s un-blur after the gate dialogue) — never a frame waiting for a tap
-			no_target += 1
-			_expect(no_target < 20, "prologue %s: a tap target is on screen" % sig)
-			if no_target >= 20:
-				break
-			await create_timer(0.1).timeout
-			continue
-		no_target = 0
-		seen_frames[intro.frame_id] = true
-		if box == null and not hinted:
-			var hint: Node = target.hint
-			_expect(hint != null and hint.is_visible_in_tree() and hint.text() == g.t("ui.tap_continue"), "frame %s: «tap to continue» hint" % intro.frame_id)
-			await create_timer(float(hint.PULSE_AFTER) + 0.2).timeout
-			_expect(hint.pulsing(), "frame %s: the hint pulses when the player waits" % intro.frame_id)
-			await _shot("intro_frame_hint")
-			hinted = true
-		for p in _screen_points():
-			var hov := _hover(p)
-			var ok: bool = hov != null and (hov == target or target.is_ancestor_of(hov) or hov is Button)
-			_expect(ok, "prologue %s: a tap at %s reaches the continue layer (got %s)" % [sig, p, hov])
-		if box and guard == 20:
-			await _shot("intro_dialogue")
-		if box:
-			box._shown_chars = 1e9          # the line is fully shown: the tap goes to the next one
-		await _real_tap(_screen_points()[guard % 9])
-		if guard % 4 == 0:
-			# the guard (≤ 0.3 s): an early tap is not lost, it continues right after the guard
-			await _frames(2)
-		else:
-			await create_timer(0.32).timeout
-		await _frames(2)
-		_expect(main._screen != intro or _intro_sig(intro) != sig, "prologue %s: a tap at %s continues" % [sig, _screen_points()[(guard) % 9]])
-		if guard == 60 or guard == 70:
-			await _shot("gate_dialogue")
-	for f in ["F1", "F2", "F3", "F4", "F5", "F6", "GATE-DIALOG"]:
-		_expect(seen_frames.has(f), "prologue frame %s shown and tapped through" % f)
+	await _intro_slides()
 	await _check_guard_taps()
-	_expect(_is(main._screen, "ExploreScreen"), "prologue finished into the game screen")
+	_expect(_is(main._screen, "ExploreScreen"), "intro finished into the game screen")
 	var st: GameState = g.state
-	_expect(st.inventory.has("IT-OWL") and st.inventory.has("IT-TICKET"), "owl and ticket in bag after prologue")
-	_expect(st.has("line.DLG-INTRO-026"), "gate dialogue played")
-	_expect(st.active_goals().has("G-01"), "goal G-01 open")
+	_expect(st.inventory.has("IT-OWL") and st.inventory.has("IT-TICKET"), "owl and ticket in bag after the intro")
+	_expect(st.documents.has("DOC-LETTER") and st.snapshots.has("SNAP-OWL-BASE"), "letter and owl base snapshot after the intro")
+	_expect(st.active_goals().has("G-00") and not st.active_goals().has("G-01"), "first goal G-00 «Поговорить с Мартой»: %s" % str(st.active_goals()))
+	_expect(absf(PanoMath.yaw_delta(st.yaw, 340.0)) < 1.0, "start at the gate facing Martha (yaw 340): %.1f" % st.yaw)
+	await _gate_talk(main._screen)
+	_expect(st.has("line.DLG-INTRO-026") and st.has("line.DLG-GATEM-090"), "gate farewell played (G-01, «к озеру никто не ходил»)")
+	_expect(st.active_goals().has("G-01") and not st.active_goals().has("G-00"), "goal G-01 open, G-00 closed")
 
 	var ex = main._screen
 	await _frames(10)
@@ -749,6 +961,7 @@ func _run() -> void:
 
 	# ALLEY-01 (T16): tracks — wrong directions, then right (v1.4: from the fork VP-ALLEY-2)
 	await _move(ex, "VP-ALLEY-2")
+	await _fork_shots(ex)
 	ex._on_tapped({"type": "hotspot", "id": "HS-ALLEY-GRAVEL"})
 	await _frames(5)
 	var tracks: Node = _find(ex, "TracksScreen")
@@ -859,6 +1072,7 @@ func _run() -> void:
 
 	# fountain close-up with bowl zoom
 	await _move(ex, "VP-ALLEY-1")
+	await _fountain_talk(ex)
 	await _shot("explore_alley")
 	await _check_object_lines(ex)
 	ex._on_tapped({"type": "hotspot", "id": "HS-ALLEY-FOUNTAIN"})
@@ -958,6 +1172,7 @@ func _run() -> void:
 		await create_timer(3.0).timeout
 		_expect(_is(main._screen, "EndScreen"), "%s: a real tap on the door ends the slice" % lvl)
 		await _shot("end_screen_%s" % lvl)
+	await _intro_skip()
 	await _tour()
 	g.delete_save()
 	print("SMOKE: %d checks failed" % _fail.size())

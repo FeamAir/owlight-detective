@@ -87,26 +87,26 @@ sprites:
   vp: VP-ALLEY-1
   image: martha_porch@VP-ALLEY-1
   yaw: 339.6
-  pitch: -3.16
+  pitch: -3.1
   width_deg: 3.3
-  height_deg: 7.42
+  height_deg: 7.29
   dist: 13.2
   px:
   - 79
-  - 177
+  - 174
 - id: martha_porch
   figure: fig_martha
   anchor: NPC-PORCH
   vp: VP-ALLEY-2
   image: martha_porch@VP-ALLEY-2
   yaw: 115.98
-  pitch: -3.68
+  pitch: -3.6
   width_deg: 3.76
-  height_deg: 8.58
+  height_deg: 8.41
   dist: 11.4
   px:
   - 90
-  - 205
+  - 201
 - id: car_porch
   figure: car
   anchor: PROP-CAR-PORCH

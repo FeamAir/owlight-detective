@@ -8,6 +8,11 @@ extends SceneTree
 ## (yaw, pitch in the viewpoint's frame) and its angular size (width_deg, height_deg): the overlay is a quad of
 ## that size centred there. tools/render_people.sh copies them to game/assets/people/ and writes
 ## game/data/world/people_sprites.yaml.
+## Occlusion (v1.4, programmer B): the sprite is laid OVER the panorama, so whatever stands between the eye and the
+## figure in the blockout (the fountain bowls in front of Martha's car on VP-ALLEY-1) must cut the sprite. For every
+## sprite two more passes with flat unshaded colours: <name>.S.png — the figure alone in white (its silhouette), and
+## <name>.V.png — the figure in white with the whole blockout geometry in black (what of it is visible). The shell
+## script multiplies the sprite's alpha by V / S, so nearer geometry hides the figure exactly as in the panorama.
 ##
 ##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_people.gd -- --out=/abs/dir
 
@@ -66,6 +71,17 @@ func _run() -> void:
 	scene.get_node("Geometry").visible = false
 	var people: Node3D = scene.get_node("People")
 	people.visible = true
+	var geo_nodes: Array = []
+	_collect(scene.get_node("Geometry"), geo_nodes)
+	var geo_orig := {}
+	for g: GeometryInstance3D in geo_nodes:
+		geo_orig[g] = g.material_override
+	var black := StandardMaterial3D.new()
+	black.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	black.albedo_color = Color.BLACK
+	var white := StandardMaterial3D.new()
+	white.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	white.albedo_color = Color.WHITE
 	var vps := {}
 	for m in scene.get_node("Viewpoints").get_children():
 		vps[str(m.name)] = m
@@ -108,6 +124,42 @@ func _run() -> void:
 			img.convert(Image.FORMAT_RGBA8)
 			var name := "%s@%s" % [str(f.get_meta("sprite")), vp_id]
 			img.save_png("%s/%s.png" % [out_dir, name])
+			# occlusion masks: silhouette alone (S) and visible part among the blockout (V)
+			var fig_nodes: Array = []
+			_collect(f, fig_nodes)
+			var fig_orig := {}
+			for g: GeometryInstance3D in fig_nodes:
+				fig_orig[g] = g.material_override
+				g.material_override = white
+				if _is_shadow(g):
+					g.visible = false     # the contact shadow lies on the ground: it is never «behind» anything
+			var env_state := [env.fog_enabled, env.glow_enabled, env.tonemap_mode, env.adjustment_enabled, env.volumetric_fog_enabled]
+			env.fog_enabled = false
+			env.glow_enabled = false
+			env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+			env.adjustment_enabled = false
+			env.volumetric_fog_enabled = false
+			for pass_name in ["S", "V"]:
+				var geo: Node3D = scene.get_node("Geometry")
+				geo.visible = pass_name == "V"
+				for g: GeometryInstance3D in geo_nodes:
+					g.material_override = black if pass_name == "V" else geo_orig[g]
+				for i in 3:
+					await RenderingServer.frame_post_draw
+				var mimg := sv.get_texture().get_image()
+				mimg.convert(Image.FORMAT_RGBA8)
+				mimg.save_png("%s/%s.%s.png" % [out_dir, name, pass_name])
+			scene.get_node("Geometry").visible = false
+			for g: GeometryInstance3D in geo_nodes:
+				g.material_override = geo_orig[g]
+			for g: GeometryInstance3D in fig_nodes:
+				g.material_override = fig_orig[g]
+				g.visible = true
+			env.fog_enabled = env_state[0]
+			env.glow_enabled = env_state[1]
+			env.tonemap_mode = env_state[2]
+			env.adjustment_enabled = env_state[3]
+			env.volumetric_fog_enabled = env_state[4]
 			var d := c - eye
 			var yaw := fposmod(rad_to_deg(atan2(d.x, -d.z)) - heading, 360.0)
 			var pitch := rad_to_deg(atan2(d.y, Vector2(d.x, d.z).length()))
@@ -120,3 +172,14 @@ func _run() -> void:
 	fa.store_string(JSON.stringify(out, "  ", false))
 	fa.close()
 	quit(0)
+
+
+func _collect(n: Node, acc: Array) -> void:
+	if n is GeometryInstance3D:
+		acc.append(n)
+	for c in n.get_children():
+		_collect(c, acc)
+
+
+func _is_shadow(g: GeometryInstance3D) -> bool:
+	return g is MeshInstance3D and (g as MeshInstance3D).mesh is CylinderMesh and ((g as MeshInstance3D).mesh as CylinderMesh).height < 0.01

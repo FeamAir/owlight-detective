@@ -46,7 +46,6 @@ func _choose_difficulty() -> void:
 
 func _start_new(level: String) -> void:
 	Game.new_game(level)
-	Audio.set_screen("intro")
 	var intro := IntroPlayer.new()
 	intro.finished.connect(func() -> void:
 		Game.finish_intro()

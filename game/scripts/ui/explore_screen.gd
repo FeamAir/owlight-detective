@@ -37,6 +37,10 @@ var _place_tw: Tween
 var _goal_plate: PanelContainer
 var _goal_label: Label
 var _goal_time := 0.0
+var _anim_figs: Array = []       # figures playing a leave animation (Martha's car), kept over target refreshes
+var _tex_cache := {}             # people sprite image → Texture2D
+var dialog: NpcDialog            # talk on screen (tests)
+var _route_seen := ""
 
 
 func _ready() -> void:
@@ -191,6 +195,7 @@ func _refresh_hud() -> void:
 
 func start(play_enter_lines: bool) -> void:
 	var vp_id := Game.state.vp
+	NpcLogic.refresh(Game.state)          # on load too: who stands where (never in view — the screen is just built)
 	if play_enter_lines:
 		var lines := Interactions.enter_viewpoint(Game.state, vp_id)
 		say(lines)
@@ -249,6 +254,8 @@ func _set_targets(vp_id: String) -> void:
 		m["label"] = Game.t(e["label_key"]) if e.get("label_key") != null else Game.t("vp." + str(e["to"]))
 		ex_list.append(m)
 	pano.exits = ex_list
+	_set_figures(vp_id)
+	pano.route_to = MapRoute.next_step(Game.data, vp_id, Game.route_to) if Game.route_to != "" else ""
 	var decals: Array = []
 	for ov in vp.get("overlays", []):
 		if ov.has("only_if") and not Game.state.cond_ok(ov["only_if"]):
@@ -266,6 +273,50 @@ func _set_targets(vp_id: String) -> void:
 	pano.show_debug = Game.debug_overlay_on()
 
 
+## People and props over the panorama (NpcLogic): sprites with «…» while there is something to ask; each person is a
+## tap zone of priority 0 (doors, marks and zones win — spec 14.1 п. 5).
+func _set_figures(vp_id: String) -> void:
+	var figs: Array = []
+	var zones: Array = []
+	var st := Game.state
+	for pr in NpcLogic.props(st, vp_id):
+		var s: Dictionary = pr["sprite"]
+		figs.append(_figure("PROP:" + str(pr["patch"]), s, false))
+	for p in NpcLogic.present(st, vp_id):
+		var s2: Dictionary = p["sprite"]
+		var talk := NpcLogic.has_unheard(st, p["dialog"]) or not st.has("met." + str(p["dialog"]))
+		figs.append(_figure("NPC:" + str(p["npc"]), s2, talk))
+		var w := float(s2["width_deg"])
+		var h := float(s2["height_deg"])
+		zones.append({"id": "NPC:" + str(p["npc"]), "yaw": float(s2["yaw"]), "pitch": float(s2["pitch"]),
+			"size_deg": maxf(w, 4.0), "priority": 0.0,
+			"hit": {"left": maxf(w * 0.5, 2.0), "right": maxf(w * 0.5, 2.0), "up": h * 0.5 + 2.0, "down": h * 0.5}})
+	# one «…» per group (Veronica and Felix share the talk): over the first of them
+	var seen_dialogs := {}
+	for f in figs:
+		if f["talk"]:
+			var did: String = str(f.get("dialog", ""))
+			if seen_dialogs.has(did):
+				f["talk"] = false
+			seen_dialogs[did] = true
+	pano.figures = figs + _anim_figs
+	pano.hotspots = pano.hotspots + zones
+
+
+func _figure(id: String, s: Dictionary, talk: bool) -> Dictionary:
+	var img := str(s.get("image", ""))
+	if not _tex_cache.has(img):
+		var path := "res://assets/people/%s.png" % img
+		_tex_cache[img] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	var did := ""
+	if id.begins_with("NPC:"):
+		var npc_id := id.substr(4)
+		did = str(NpcLogic.placement(Game.data, npc_id, NpcLogic.where(Game.state, npc_id)).get("dialog", ""))
+	return {"id": id, "tex": _tex_cache[img], "yaw": float(s["yaw"]), "pitch": float(s["pitch"]),
+		"width_deg": float(s["width_deg"]), "height_deg": float(s["height_deg"]), "talk": talk, "alpha": 1.0,
+		"breathe": id.begins_with("NPC:"), "phase": float(abs(id.hash()) % 100) * 0.07, "dialog": did}
+
+
 func _move_to(vp_id: String, lines: Array) -> void:
 	if _busy:
 		return
@@ -279,6 +330,10 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	var from_vp := Game.state.vp
 	var view := Interactions.entry_view(Game.state, from_vp, vp_id, first)
 	var enter_lines := Interactions.enter_viewpoint(Game.state, vp_id)
+	NpcLogic.refresh(Game.state)          # people move only while the screen is faded (spec 14.3)
+	_anim_figs.clear()
+	if Game.route_to == vp_id:
+		Game.route_to = ""                # arrived where the map route led
 	if view.get("line") != null and not Game.state.has("line." + str(view["line"])):
 		enter_lines.append(view["line"])
 	_load_vp(vp_id)
@@ -305,8 +360,18 @@ func _on_tapped(p: Dictionary) -> void:
 	if _busy:
 		return
 	var res: Dictionary
+	if p["type"] == "hotspot" and str(p["id"]).begins_with("NPC:"):
+		_tutorial_event("hotspot")
+		talk_to(str(p["id"]).substr(4))
+		return
 	if p["type"] == "exit":
-		res = Interactions.use_exit(Game.state, _exits[p["index"]])
+		var ex: Dictionary = _exits[p["index"]]
+		# the only forced meeting (Martha at the gate): walking to the drive, she calls out — the talk opens
+		var forced := NpcLogic.forced_dialog(Game.state, Game.state.vp, str(ex.get("to", "")))
+		if forced != "" and not (ex.get("gate") != null and not Game.state.gate_open(ex["gate"])):
+			open_dialog(forced, "MARTHA")
+			return
+		res = Interactions.use_exit(Game.state, ex)
 	elif p["type"] == "hotspot":
 		_tutorial_event("hotspot")
 		res = Interactions.tap_hotspot(Game.state, p["id"])
@@ -351,11 +416,102 @@ func _handle(res: Dictionary) -> void:
 			if Game.debug_build and res.get("boundary_label", false) and res["lines"].size() > 0 and _is_boundary(res.get("hotspot", "")):
 				_toast_queue.append(Game.t("UI-BOUNDARY"))
 		"slice_end":
-			say(res["lines"])
+			say(NpcLogic.end_beat(Game.state) + res["lines"])     # Martha leads into the house (spec 14.3)
 			_finish_slice()
 		"slice_end_confirm":
 			_confirm_end(res)
 	Game.state_changed.emit()
+
+
+# ------------------------------------------------------------ people
+
+## Tap on a person: the talk of their placement.
+func talk_to(npc_id: String) -> void:
+	var pl := NpcLogic.placement(Game.data, npc_id, NpcLogic.where(Game.state, npc_id))
+	if pl.is_empty():
+		return
+	open_dialog(str(pl.get("dialog", "")), npc_id)
+
+
+## Turns to the person (0.35 s), dims and blurs the panorama, opens the talk (designer.md 7.3).
+func open_dialog(did: String, npc_id: String) -> void:
+	if _busy or dialog != null or did == "":
+		return
+	_busy = true
+	interrupt_line()
+	_sub_queue.clear()
+	var target := -1.0
+	for f in pano.figures:
+		if f["id"] == "NPC:" + npc_id:
+			target = float(f["yaw"])
+	var tw := create_tween().set_parallel(true)
+	if target >= 0.0:
+		var to := pano.yaw + PanoMath.yaw_delta(pano.yaw, target)
+		tw.tween_method(func(y: float) -> void: pano.look_at_angles(y, pano.pitch), pano.yaw, to, 0.35)
+	tw.tween_property(pano, "dim", 0.4, 0.35)
+	tw.tween_property(pano, "blur", 0.0025, 0.35)
+	await tw.finished
+	_busy = false
+	dialog = NpcDialog.new().setup(did)
+	dialog.ended.connect(_on_dialog_ended)
+	_open(dialog)
+
+
+func _on_dialog_ended(did: String, farewell: bool, on_end: Dictionary, given: Array) -> void:
+	dialog = null
+	var tw := create_tween().set_parallel(true)
+	tw.tween_property(pano, "dim", 0.0, 0.35)
+	tw.tween_property(pano, "blur", 0.0, 0.35)
+	for g in given:
+		_toast_given(g)
+	if farewell:
+		var la: Dictionary = on_end.get("leave_anim", {})
+		if not la.is_empty():
+			_drive_away(la)
+		if on_end.get("sound") != null:
+			Audio.play(str(on_end["sound"]))
+	_set_targets(Game.state.vp)
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## The one leave in view (decision of the director): Martha's car drives through the gate and down the drive
+## (2.5 s, sound); input is not blocked. The car sprite of the patch that just switched off moves to `to_yaw`,
+## shrinks with the distance and fades.
+func _drive_away(la: Dictionary) -> void:
+	var src: Dictionary = {}
+	for s in Game.data.people_sprites(Game.state.vp):
+		if s.get("figure") == "car":
+			src = s
+	if src.is_empty():
+		return
+	var f := _figure("ANIM:car", src, false)
+	_anim_figs.append(f)
+	pano.figures = pano.figures + [f]
+	Audio.play(str(la.get("sound", "car_drive_away")))
+	var y0 := float(src["yaw"])
+	var y1 := y0 + PanoMath.yaw_delta(y0, float(la.get("to_yaw", 0.0)))
+	var p0 := float(src["pitch"])
+	var w0 := float(src["width_deg"])
+	var h0 := float(src["height_deg"])
+	var secs := float(la.get("seconds", 2.5))
+	var tw := create_tween()
+	tw.tween_method(func(t: float) -> void:
+		var e := t * t * (3.0 - 2.0 * t)
+		var k := lerpf(1.0, 0.3, e)
+		f["yaw"] = PanoMath.wrap_yaw(lerpf(y0, y1, e))
+		f["pitch"] = lerpf(p0, p0 + h0 * 0.25, e)
+		f["width_deg"] = w0 * k
+		f["height_deg"] = h0 * k
+		f["alpha"] = clampf((1.0 - t) / 0.35, 0.0, 1.0), 0.0, 1.0, secs)
+	tw.tween_callback(func() -> void:
+		_anim_figs.erase(f)
+		_set_targets(Game.state.vp))
+
+
+## Figures playing a leave animation (tests).
+func animating_figures() -> Array:
+	return _anim_figs
 
 
 # ------------------------------------------------------------ map and notebook
@@ -507,7 +663,7 @@ func _confirm_end(res: Dictionary) -> void:
 	enter.pressed.connect(func() -> void:
 		ov.close()
 		var end: Dictionary = Game.data.slice().get("end", {})
-		say([end.get("line_on_enter")])
+		say(NpcLogic.end_beat(Game.state) + [end.get("line_on_enter")])
 		_finish_slice())
 	row.add_child(enter)
 	v.add_child(row)
@@ -640,6 +796,9 @@ func _process(delta: float) -> void:
 	Game.state.yaw = pano.yaw
 	Game.state.pitch = pano.pitch
 	pano.interactive = not _view_blocked() and not _busy
+	if Game.route_to != _route_seen:
+		_route_seen = Game.route_to
+		pano.route_to = MapRoute.next_step(Game.data, Game.state.vp, Game.route_to) if Game.route_to != "" else ""
 	# subtitles
 	if _sub_time > 0.0:
 		_sub_time -= delta
@@ -692,14 +851,22 @@ func _process(delta: float) -> void:
 
 # ------------------------------------------------------------ tutorial (UI-TUT-01…04, 07)
 
+## Steps by ID (EV-TUTORIAL.steps, v1.4: UI-TUT-01 swipe, -02 tap Martha / a thing, -11 the topic menu (shown in the
+## talk itself), -03 notebook, -04 walk by a mark). Walking ends the tutorial once the first tap was learnt.
+func _tut_steps() -> Array:
+	return Game.data.event("EV-TUTORIAL").get("steps", [])
+
+
 func _tutorial_event(ev: String) -> void:
 	if Game.state == null or Game.state.tutorial.get("done", false):
 		return
+	var steps := _tut_steps()
 	var step := int(Game.state.tutorial.get("step", 0))
-	if (step == 0 and ev == "swipe") or (step == 1 and ev == "hotspot"):
+	var sid: String = str(steps[step]) if step < steps.size() else ""
+	if (sid == "UI-TUT-01" and ev == "swipe") or (sid == "UI-TUT-02" and ev == "hotspot"):
 		Game.state.tutorial["step"] = step + 1
-	elif ev == "exit" and step >= 2:
-		Game.state.tutorial["step"] = 4      # walking also ends the notebook prompt
+	elif ev == "exit" and step > steps.find("UI-TUT-02"):
+		Game.state.tutorial["step"] = steps.size()      # walking also ends the notebook prompt
 
 
 func _update_tutorial() -> void:
@@ -708,10 +875,12 @@ func _update_tutorial() -> void:
 		_set_tut("")
 		return
 	var step := int(tut.get("step", 0))
-	if step == 2 and Game.state.has("seen.notebook"):
-		tut["step"] = 3
-		step = 3
-	var steps: Array = Game.data.event("EV-TUTORIAL").get("steps", [])
+	var steps := _tut_steps()
+	# steps that end by themselves: the topic menu was shown in a talk; the notebook was opened
+	while step < steps.size() and ((steps[step] == "UI-TUT-11" and Game.state.has("tut.UI-TUT-11"))
+			or (steps[step] == "UI-TUT-03" and Game.state.has("seen.notebook"))):
+		step += 1
+		tut["step"] = step
 	if step < steps.size():
 		_set_tut(Game.t(steps[step]))
 	else:
@@ -725,4 +894,4 @@ func _update_tutorial() -> void:
 func _set_tut(text: String) -> void:
 	if _tut.text != text:
 		_tut.text = text
-	_tut_panel.visible = text != ""
+	_tut_panel.visible = text != "" and dialog == null     # the talk shows its own prompt (UI-TUT-11)

@@ -1,6 +1,6 @@
 # Персонажи в мире среза 01: где стоят, когда появляются и уходят, о чём с ними говорить.
 # engine: v1.4 — новый файл (spec 14.3; формат — docs/round-tables/2026-11-29/level-designer.md п. 5.3,
-#   расстановка — spec 4.2 / writer.md п. 4 с решениями директора 29.11). data_build.py его пока не читает:
+#   расстановка — spec 4.2 / writer.md п. 4 с решениями директора 29.11). data_build.py читает файл целиком (check_npcs):
 #   проверки — spec 14.8.
 # Реплики — lines/lines_ru_en.yaml, канон текстов — spec 4.2 (ID сценариста: DLG-GATEM-*, DLG-FOUNT-*, DLG-PORCH-*);
 #   ID тем и ключи подписей (topic.*) — spec 4.2.4. Здесь только ключи, не тексты.
@@ -18,6 +18,7 @@
 #   2. Обязательное знание не живёт только в разговоре: у темы с последствием есть mirror (копия в мире) или
 #      персонаж не уходит, пока тема не услышана (progression.yaml, узлы kind: topic).
 #   3. Вопросов-ворот нет. Единственная неизбежная встреча — Марта у ворот (meeting.forced).
+#   (engine: sprite — id в world/people_sprites.yaml; data_build теперь читает файл целиком, проверки — check_npcs)
 #   4. Зона фигуры (priority 0) ниже дверей, переходов и меток и не перекрывает их (проверка data_build, spec 14.8).
 #   5. «…» над головой, пока есть незаданные темы (кроме прощания). Услышанная тема гаснет с галочкой, её можно
 #      повторить; новая тема — метка UI-TOPIC-NEW. Кнопка прощания есть всегда.
@@ -46,8 +47,9 @@ npcs:
           when: { all: [ ev.EV-MARTA-DRIVE, { any: [ solved.PZ-GATE-01, solved.PZ-PIER-01 ] } ] },
           on_first_present: { event: EV-MARTA-PORCH } }
     patches:                           # engine: машина Марты — патчи панорам (spec 14.9 п. 4)
-      - { vp: VP-GATE-1,  id: martha_car_gate,  when: { not: ev.EV-MARTA-DRIVE } }
-      - { vp: VP-ALLEY-1, id: martha_car_porch, when: ev.EV-MARTA-DRIVE }
+      - { vp: VP-GATE-1,  id: martha_car_gate,  sprite: car_gate,  when: { not: ev.EV-MARTA-DRIVE } }
+      - { vp: VP-ALLEY-1, id: martha_car_porch, sprite: car_porch, when: ev.EV-MARTA-DRIVE }
+      - { vp: VP-ALLEY-2, id: martha_car_porch_fork, sprite: car_porch, when: ev.EV-MARTA-DRIVE }   # engine: видна и с развилки
     priority: 0
 
   - id: VERONICA
@@ -149,6 +151,7 @@ dialogs:
       - { id: MARTHA.study, label: topic.martha.study, when: has.IT-STUDY-KEY,
           lines: [DLG-PORCH-040, DLG-PORCH-041] }   # «Кабинет в восточном крыле, я покажу» + крючок на кухню
     carried_from: [GATE]               # неуслышанные темы ворот — ниже новых, тем же списком
+    end_beat: { topic: MARTHA.study }  # engine: у двери с ключом тема звучит сама перед ALLEY-006, если не спрошена (spec 14.3)
     farewell: { label: topic.martha.bye, lines: [] }   # Марта остаётся у крыльца
 
 events:   # engine: v1.4 — события разговоров (флаги ev.<ID>); в world/events.yaml их добавляет программист (spec 14.9)

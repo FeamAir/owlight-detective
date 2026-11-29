@@ -279,9 +279,29 @@ func test_repeated_taps_cycle_line_variants() -> void:
 	var st2 := GameState.new(data, "normal")
 	eq(st2.from_dict(JSON.parse_string(JSON.stringify(st.to_dict()))), "", "save loads")
 	eq(Interactions.cycle_line(st2, "HS-X", spec), "DLG-B", "the turn survives save/load")
-	# the real locked terrace door: one line per tap (variants come from the script writer later)
+	# the real locked terrace door: one line per tap, three phrases in turn (v1.4, круглый стол п. 11)
 	var r1 := Interactions.tap_hotspot(st, "HS-ALLEY-TERRACE")
 	var r2 := Interactions.tap_hotspot(st, "HS-ALLEY-TERRACE")
 	eq(r1["lines"].size(), 1, "terrace: one line")
-	eq(r2["lines"], r1["lines"], "terrace without variants: the same line")
+	eq(r1["lines"], ["DLG-ALLEY-012"], "terrace: the base line first")
+	eq(r2["lines"], ["DLG-ALLEY-012B"], "terrace: then variant B")
 	eq(r1["hotspot"], "HS-ALLEY-TERRACE", "result names its zone (subtitle source)")
+
+
+## Locked doors (круглый стол п. 11): terrace, front door before the key, tower, shed, wicket — 3 phrases each,
+## in turn, never the same twice in a row; the front door without the key also gives the study question (14.9 п. 3).
+func test_locked_doors_cycle_three_phrases() -> void:
+	var st := new_state("normal")
+	var doors := {"HS-ALLEY-TERRACE": "DLG-ALLEY-012", "HS-ALLEY-FRONTDOOR": "DLG-ALLEY-005",
+		"HS-ALLEY-TOWERDOOR": "DLG-ALLEY-004", "HS-PIER-SHED": "DLG-PIER-002", "HS-ALLEY-GARDENGATE": "DLG-ALLEY-008"}
+	for hs in doors:
+		var got: Array = []
+		for i in 6:
+			var r := Interactions.tap_hotspot(st, hs)
+			eq(r["kind"], "locked", "%s: locked" % hs)
+			got.append(r["lines"][0] if r["lines"].size() > 0 else "")
+		var base: String = doors[hs]
+		eq(got, [base, base + "B", base + "C", base, base + "B", base + "C"], "%s: three phrases in turn" % hs)
+		for ln in got:
+			check(data.has_line(ln), "%s: line %s exists" % [hs, ln])
+	check(st.questions.has("Q-STUDY"), "front door without the key: Q-STUDY")

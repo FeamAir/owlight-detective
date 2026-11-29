@@ -4,7 +4,8 @@ extends RefCounted
 ## Pure logic (no nodes) — covered by tests/test_game_state.gd.
 ##
 ## Flags (slice-01-spec 8): seen.<id>, solved.<PZ>, has.<IT> (from the bag), ev.<EV>, vp.<VP> (visited),
-## line.<DLG> (was shown), difficulty.<level>, gate.<GT> (open).
+## line.<DLG> (was shown), difficulty.<level>, gate.<GT> (open); v1.4 talks: heard.<TOPIC> (the topic sounded to its
+## last line), met.<DIALOG> (the dialog's intro sounded).
 
 ## Something happened that the player should hear (AudioManager via Game.game_event):
 ## given (id), attempt_wrong / attempt_ok (puzzle), solved (puzzle).
@@ -42,6 +43,8 @@ var news: Dictionary = {"bag": 0, "notebook": 0}
 var last_reaction_tag := ""       # tone of the last after-solve reaction (spec 13.2 п. 2); old saves: ""
 var line_cycle: Dictionary = {}   # zone → index of its last line among line + lines (repeated taps, playtest 29.11 п. 7)
 var goals_seen: Variant = null    # active goals the last goal plate reflected (13.2 п. 4); null — not yet known
+var people: Dictionary = {}       # v1.4: who stands where — npc → placement id, "patch:<id>" → true (NpcLogic.refresh);
+                                  # recomputed only on entering a viewpoint, so people never pop up in view
 
 
 func _init(game_data: GameData = null, level: String = "normal") -> void:
@@ -71,6 +74,7 @@ func set_flag(flag: String) -> void:
 
 
 ## Condition: null / "" → true; "flag" ; {flag: …} / {not_flag: …}; Array → all of them.
+## v1.4 (people/npcs.yaml): {heard: TOPIC}, {met: DIALOG}, {not: cond}, {all: [cond…]}, {any: [cond…]}.
 func cond_ok(cond: Variant) -> bool:
 	if cond == null:
 		return true
@@ -82,6 +86,22 @@ func cond_ok(cond: Variant) -> bool:
 				return false
 			if cond.has("not_flag") and has(cond["not_flag"]):
 				return false
+			if cond.has("heard") and not has("heard." + str(cond["heard"])):
+				return false
+			if cond.has("met") and not has("met." + str(cond["met"])):
+				return false
+			if cond.has("not") and cond_ok(cond["not"]):
+				return false
+			if cond.has("all") and not cond_ok(Array(cond["all"])):
+				return false
+			if cond.has("any"):
+				var any_ok := false
+				for c in cond["any"]:
+					if cond_ok(c):
+						any_ok = true
+						break
+				if not any_ok:
+					return false
 			return true
 		TYPE_ARRAY:
 			for c in cond:
@@ -272,12 +292,23 @@ func active_goals() -> Array:
 	var side: Array = []
 	for gid in data.ids("goals"):
 		var g := data.goal(gid)
-		if has(g["opens_on"]) and not has(g["closes_on"]):
+		if goal_opened(g) and not has(g["closes_on"]):
 			if g.get("main", false):
 				main.append(gid)
 			else:
 				side.append(gid)
 	return main + side
+
+
+## A goal opens on `opens_on` or (v1.4) any flag of `opens_on_any` (G-01 by the topic «Сторожка» before the farewell).
+## A goal whose `closes_on` already holds never shows (spec 14.9 п. 5) — active_goals checks that.
+func goal_opened(g: Dictionary) -> bool:
+	if has(str(g.get("opens_on", ""))):
+		return true
+	for f in g.get("opens_on_any", []):
+		if has(str(f)):
+			return true
+	return false
 
 
 func open_questions() -> Array:
@@ -307,6 +338,7 @@ func to_dict() -> Dictionary:
 		"puzzle_stats": puzzle_stats, "puzzle_progress": puzzle_progress,
 		"last_puzzle": last_puzzle, "hint": hint, "tutorial": tutorial, "news": news,
 		"last_reaction_tag": last_reaction_tag, "goals_seen": goals_seen, "line_cycle": line_cycle,
+		"people": people,
 		"saved_at": Time.get_unix_time_from_system(),
 	}
 
@@ -348,6 +380,7 @@ func from_dict(d: Dictionary) -> String:
 	news.merge(d.get("news", {}), true)
 	last_reaction_tag = str(d.get("last_reaction_tag", ""))
 	line_cycle = d.get("line_cycle", {}) if typeof(d.get("line_cycle")) == TYPE_DICTIONARY else {}
+	people = d.get("people", {}) if typeof(d.get("people")) == TYPE_DICTIONARY else {}
 	var gs: Variant = d.get("goals_seen")
 	goals_seen = Array(gs) if typeof(gs) == TYPE_ARRAY else null
 	return ""

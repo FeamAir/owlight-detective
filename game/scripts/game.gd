@@ -28,6 +28,7 @@ var settings_path := SETTINGS_PATH   # tests use their own file
 var debug_build := OS.is_debug_build()
 var current_puzzle := ""         # puzzle screen open now ("" if none) — for "ready" hints
 var last_save_error := ""
+var route_to := ""               # v1.4 map route target (spec 14.7): the mark on the way glows until arrival; not saved
 
 
 func _ready() -> void:
@@ -106,26 +107,17 @@ func _set_state(st: GameState) -> void:
 	state.event.connect(func(kind: String, id: String) -> void: game_event.emit(kind, id))
 
 
-## Debug "start from a point": skip the prologue, mark puzzles solved (owner build only).
+## Debug "start from a point": skip the prologue, mark puzzles solved (owner build only). Except the start point
+## «after the intro» (sp.id == after_intro), the gate talk with Martha is taken as done (farewell, EV-MARTA-DRIVE).
 func new_game_at(level: String, sp: Dictionary) -> void:
 	var audio := get_node_or_null("/root/Audio")
 	if audio:
 		audio.events_muted = true      # filling the state is not «a new clue» for the ears
 	new_game(level)
-	var intro := data.event("EV-INTRO")
-	for it in intro.get("give_at_start", []):
-		state.give(it)
-	for fr in intro.get("frames", []):
-		for it in fr.get("give", []):
-			state.give(it)
-		if fr.get("autosnap") != null:
-			state.give(fr["autosnap"])
-		for ln in fr.get("lines", []):
-			state.note_line(ln)
-	state.give("DOC-LETTER")
-	for ln in data.event("EV-GATE-DIALOG").get("lines", []):
-		state.note_line(ln)
-	_apply_gate_dialog_end()
+	grant_intro(state)
+	if str(sp.get("id", "")) != "after_intro":
+		NpcLogic.open_dialog(state, "GATE")
+		NpcLogic.finish_farewell(state, "GATE")
 	for pz in sp.get("solved", []):
 		state.solve(pz)
 	state.intro_done = true
@@ -136,14 +128,35 @@ func new_game_at(level: String, sp: Dictionary) -> void:
 		audio.events_muted = false
 
 
-func _apply_gate_dialog_end() -> void:
-	var on_end: Dictionary = data.event("EV-GATE-DIALOG").get("on_end", {})
-	if on_end.has("question"):
-		state.give_question(on_end["question"])
+## Everything the intro slides give (spec 14.2 п. 2: «Пропустить» = play it instantly): the items of the start,
+## each slide's items, document, auto-snapshot and lines (line.* flags — S-01 opens by DLG-INTRO-028), then
+## ev.EV-INTRO (G-00 opens). Idempotent: the slideshow calls it per slide and once more on skip / at the end.
+static func grant_intro(st: GameState, upto: int = -1) -> void:
+	var intro := st.data.event("EV-INTRO")
+	for it in intro.get("give_at_start", []):
+		st.give(it)
+	var slides: Array = intro.get("slides", [])
+	var n := slides.size() if upto < 0 else mini(upto + 1, slides.size())
+	for i in n:
+		grant_slide(st, slides[i])
+	if upto < 0:
+		st.set_flag("ev.EV-INTRO")
+
+
+static func grant_slide(st: GameState, sl: Dictionary) -> void:
+	for it in sl.get("give", []):
+		st.give(it)
+	if sl.get("give_doc") != null:
+		st.give(str(sl["give_doc"]))
+	if sl.get("autosnap") != null:
+		st.give(str(sl["autosnap"]))
+	for ln in sl.get("lines", []):
+		if not st.has("line." + str(ln)):
+			st.note_line(str(ln))
 
 
 func finish_intro() -> void:
-	_apply_gate_dialog_end()
+	grant_intro(state)
 	state.intro_done = true
 	state.vp = data.slice().get("start", {}).get("then", {}).get("vp", "VP-GATE-1")
 	state.yaw = float(data.slice().get("start", {}).get("then", {}).get("yaw", 0))
