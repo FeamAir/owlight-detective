@@ -179,3 +179,116 @@ IT-OWL:   # подобрать окончательно позже (LL-1: тот
   all: { owl_base_signs: [moon, gear, wave, owl] }
 SNAP-GATE-TAPE:   # подобрать окончательно позже
   all: { marks_14: ["18:05", "23:25"], marks_15: ["09:30"] }   # 09:30 — Марта едет на станцию (поезд 10:15)
+
+# =====================================================================================================================
+# ЗОНА 2 — черновик релизного набора (docs/levels/slice-02-spec.md v1.0, 5.12; левел-дизайн, 30.11.2026).
+# Подобрать окончательно позже. Ключи, которых здесь нет (KIT-01, LIV-01, LIV-03, STUDY-01…03, CASE-01), движок
+# берёт из test: KIT-01 — новая раскладка нужна вместе с решателем единственности (spec 9 п. 6); STUDY-02/03 и
+# LIV-03 — вместе с текстами и артом; LIV-01 и CASE-01 — сюжетные (знаки по сторонам, состав доски), не меняются.
+# Инварианты зоны 2 (spec 9): код LIV-02 не начинается как IT-OWL.owl_base_signs (здесь moon, gear → «43…»), не равен
+#   порядку сдвига, обходу по кругу и точкам; поворот снимка Н/С ≠ 0, ответ этапа 3 ≠ прочтению без поворота, ≠
+#   отражению и ≠ повороту в другую сторону; последний автобус к воротам > gate_night (23:25), Феликса видят после
+#   начала дождя (23:40); показ часов холла ≠ target_time GATE-03 (10:15) и ≠ «ярмарке».
+# =====================================================================================================================
+PZ-KIT-02:   # подобрать окончательно позже. Н: 8+6+14+62+14+14+12+10+16+20+9 = 185; 240 − 185 = 55 = 5×10 + 5×1
+  easy:
+    weekly_cash: 240
+    rows: [["8 Oct", bread, 2, 8], ["9 Oct", tea, 1, 14], ["9 Oct", post_letter_mark, 1, 62],
+           ["11 Oct", eggs, 2, 14], ["14 Oct", candles, 1, 9]]
+    totals_written: { spent: 107, left: 133 }
+    prices: { bread: 4, milk: 2, eggs: 7, butter: 10, kerosene: 6, sugar: 8, tea: 14, soap: 5, candles: 9 }
+    post_fees: { letter: 2, postcard: 1, parcel: 5, registered: 3 }
+    one_sheet: true
+    receipts: [post_318]
+    key_rows_marked: true
+    back_pages: false
+  normal:
+    weekly_cash: 240
+    rows: [["8 Oct", bread, 2, 8], ["8 Oct", milk, 3, 6], ["9 Oct", tea, 1, 14], ["9 Oct", post_letter_mark, 1, 62],
+           ["10 Oct", kerosene, 2, 14], ["11 Oct", eggs, 2, 14], ["12 Oct", bread, 3, 12], ["12 Oct", soap, 2, 10],
+           ["13 Oct", sugar, 2, 16], ["14 Oct", butter, 2, 20], ["14 Oct", candles, 1, 9]]
+    totals_written: false
+    prices: { bread: 4, milk: 2, eggs: 7, butter: 10, kerosene: 6, sugar: 8, tea: 14, soap: 5, candles: 9 }
+    price_note: { item: kerosene, new: 7, from: "10 Oct" }
+    post_fees: { letter: 2, postcard: 1, parcel: 5, registered: 3 }
+    purse: { notes10: 5, coins1: 5 }
+    receipts: [shop_12oct, post_318, tarn_note]
+    back_pages: ["11 Sep", "18 Sep", "25 Sep", "2 Oct", "9 Oct"]
+  hard:      # 185 + 1 + 5 = 191; 240 − 191 = 49 = 4×10 + 9×1; старая квитанция «керосин 2 л — 12» (цена 6 до 10-го)
+    weekly_cash: 240
+    rows: [["8 Oct", bread, 2, 8], ["8 Oct", milk, 3, 6], ["9 Oct", tea, 1, 14], ["9 Oct", post_letter_mark, 1, 62],
+           ["10 Oct", kerosene, 2, 14], ["11 Oct", eggs, 2, 14], ["11 Oct", post_postcard, 1, 1], ["12 Oct", bread, 3, 12],
+           ["12 Oct", soap, 2, 10], ["13 Oct", sugar, 2, 16], ["13 Oct", post_parcel, 1, 5], ["14 Oct", butter, 2, 20],
+           ["14 Oct", candles, 1, 9]]
+    totals_written: false
+    prices: { bread: 4, milk: 2, eggs: 7, butter: 10, kerosene: 6, sugar: 8, tea: 14, soap: 5, candles: 9 }
+    price_note: { item: kerosene, new: 7, from: "10 Oct" }
+    post_fees: { letter: 2, postcard: 1, parcel: 5, registered: 3 }
+    purse: { notes10: 4, coins1: 9 }
+    receipts: [shop_12oct, post_318, tarn_note, shop_old_kerosene]
+    back_pages: ["11 Sep", "18 Sep", "25 Sep", "2 Oct", "9 Oct"]
+  all:
+    envelope: 60                     # ≠ ни одной цене и сбору
+    post_318: { kind: insured_letter, declared: 60, fee: 2, addressee: poste_restante }
+    note_rows: [["14 Oct", "20:00", barrel], ["14 Oct", "21:00", meter]]
+    explanations: [A_marta_took, B_slip_of_pen, C_envelope]
+    answer: { row: post_letter_mark, proof: post_318, explanation: C_envelope }
+PZ-LIV-02:   # подобрать окончательно позже. Л 142, Н 3241, С 3214 — не «43…» (донце release: moon, gear)
+  easy:   { s1_dots: { front: 2, right: 3, left: 1 }, s2_signs: { front: moon, right: owl, left: key },
+            s2_arrows: [right, front, left], code: "142",
+            s3_rotation: 0, s3_photo: { thumb: b_left }, s3_target: [b_left], decoy_photo: false }
+  normal: { s1_dots: { front: 2, right: 4, back: 1, left: 3 }, s2_signs: { front: moon, right: owl, back: gear, left: key },
+            s2_arrows: [back, left, front, right], code: "3241",
+            s3_rotation: 180, s3_photo: { thumb: t_mid, index: b_right }, s3_target: [b_mid, t_left], decoy_photo: false }
+  hard:   { s1_dots: { front: 4, right: 2, back: 5, left: 1, lid: 3 },
+            s2_signs: { front: owl, left: moon, back: key, right: gear, lid: owl },
+            s2_arrows: [right, back, front, left], code: "3214",
+            s3_rotation: 270, s3_photo: { thumb: r2c2, index: r1c1 }, s3_target: [b_mid, t_right], decoy_photo: true }
+            # 270 по часовой = 90 против: ряды снимка r1 (TR, BR), r2 (TM, BM), r3 (TL, BL); при ошибочном повороте
+            #   по часовой те же точки дают t_mid + b_left — другой ответ
+  all: { stamp: { edge: left, near_row: top }, photo_tray: [SNAP-LIV-BOXPHOTO], signs_tray: CL-SIGNS-1 }
+PZ-DIN-01:   # подобрать окончательно позже: узоры чашек — арт (те же), кольца повёрнуты, цель другая
+  easy:
+    rings: { outer:  [wheat, ivy, plain, vine, wave, oak_leaves, dots, rhombs],
+             middle: [rings, ribbon, lace, owl_eyes, check, beads, shells, herringbone],
+             inner:  [bricks, gear_teeth, scales, lattice, fringe, checker, zigzag, braid] }
+    links: []
+    target: [5, 3, 1]
+    flags: true
+    cups: [[vine, lace, checker], [wave, check, zigzag], null, [dots, beads, braid], [wheat, shells, bricks], [ivy, herringbone, scales]]
+  normal:
+    rings: { outer:  [wheat, ivy, plain, vine, wave, oak_leaves, dots, rhombs],
+             middle: [rings, ribbon, lace, owl_eyes, check, beads, shells, herringbone],
+             inner:  [bricks, gear_teeth, scales, lattice, fringe, checker, zigzag, braid] }
+    links: [ { drive: outer, driven: middle, dir: 1 } ]
+    target: [5, 3, 1]
+    flags: false
+    cups: [[vine, lace, checker], [wave, check, zigzag], null, [dots, beads, braid], [wheat, shells, bricks], [ivy, herringbone, scales]]
+  hard:
+    rings: { outer:  [dots, wheat, ivy, oak_leaves, rhombs, vine, oak_acorns, wave],
+             middle: [rings, lace, owl_eyes_closed, check, beads, shells, owl_eyes, herringbone],
+             inner:  [zigzag, braid, gear_large, bricks, scales, lattice, checker, gear_small] }
+    links: [ { drive: outer, driven: middle, dir: 1 }, { drive: inner, driven: middle, dir: -1 } ]
+    target: [3, 6, 2]
+    flags: false
+    cups: [[oak_acorns, owl_eyes_closed, gear_small], [vine, lace, checker], null, [wave, check, zigzag], [dots, beads, braid], [wheat, shells, bricks]]
+  all: { tarn_cup: { easy: [oak_leaves, owl_eyes, gear_teeth], normal: [oak_leaves, owl_eyes, gear_teeth],
+                     hard: [oak_leaves, owl_eyes, gear_large] },
+         photo_tray: [SNAP-STUDY-CUP] }
+PZ-HALL-01:  # подобрать окончательно позже; мелодия LL-3 — вместе с приёмником MECH-05 (акт VI)
+  easy:   { bob_marks: 3, bob_target: 1, wheels: [], wheel_target: null, anchors: [claws],
+            anchor_target: { id: claws, dir: down }, springs: [], spring_target: null, show_break: true }
+  normal: { bob_marks: 3, bob_target: 1, wheels: [5, 6], wheel_target: 6, anchors: [claws, smooth],
+            anchor_target: { id: claws, dir: down }, springs: [], spring_target: null, show_break: false }
+  hard:   { bob_marks: 5, bob_target: 4, wheels: [5, 6], wheel_target: 6, anchors: [claws_narrow, claws_wide, smooth],
+            anchor_target: { id: claws_wide, dir: down }, springs: [long, short], spring_target: long, show_break: false }
+  all: { wind_holes: [4, 8], start: [wind_both, push_pendulum, minute_to_12],
+         stopped_at: "04:25", shown_after_start: "05:00",
+         melody: [[blue, diamond], [red, circle], [yellow, square], [yellow, square], [green, triangle]],
+         dial_windows: { 10: ring_empty, 11: two_arcs, 12: dash } }
+CL-BARREL:
+  all: { emptied: "20:00" }          # сюжет («в восемь», KIT-030) — не меняется
+DOC-MARTHA-LEDGER:   # подобрать окончательно позже (эхо акта IV — счётчик +1)
+  all: { meter: "0388", meter_time: "21:00", barrel_time: "20:00" }
+SNAP-BUS-SCHEDULE:   # подобрать окончательно позже; BILJ-031 («около половины двенадцатого») — параметризовать
+  all: { to_town: ["06:50", "13:15", "19:55"], to_gate: ["09:05", "14:40", "23:45"], felix_seen: "23:50" }
