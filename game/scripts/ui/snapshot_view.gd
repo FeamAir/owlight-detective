@@ -16,7 +16,11 @@ func setup(id: String) -> SnapshotView:
 func _ready() -> void:
 	add_child(UiKit.dim_layer(0.8))
 	var title := UiKit.label(Game.t(Game.data.snapshot(snap_id).get("title", snap_id)), UiKit.FONT_SUB, UiKit.LAMP)
-	title.position = Vector2(40, 24)
+	# a full-width row at the top (QA N1: a label without width wrapped every letter onto its own line)
+	title.anchor_left = 0.0; title.anchor_right = 1.0
+	title.offset_left = 40; title.offset_right = -40; title.offset_top = 24; title.offset_bottom = 80
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(title)
 	_pic = Control.new()
 	_pic.anchor_left = 0.2; _pic.anchor_right = 0.8; _pic.anchor_top = 0.14; _pic.anchor_bottom = 0.84

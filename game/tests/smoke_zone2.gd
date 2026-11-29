@@ -115,6 +115,21 @@ func _solve(ex: Node, pz: String, drive: Callable, mistake: Callable = Callable(
 	if scr == null:
 		return
 	await _shot("%s_%s_open" % [pz, _g.state.difficulty])
+	if pz == "PZ-DIN-01" and scr.tray.size() > 0:
+		# QA N1: the snapshot opened from «источник рядом» has its title in one row
+		scr.open_source()
+		await _frames(4)
+		var sv: Node = _find(scr, "SnapshotView")
+		var lb: Label = null
+		if sv:
+			for ch in sv.get_children():
+				if ch is Label:
+					lb = ch
+		_expect(lb != null and lb.size.x > 400.0 and lb.size.y < 120.0, "%s: the snapshot title is one row (%s)" % [pz, str(lb.size) if lb else "none"])
+		await _shot("%s_%s_snapshot" % [pz, _g.state.difficulty])
+		if sv:
+			sv.close()
+			await _frames(2)
 	if mistake.is_valid():
 		var errs := int(_g.state.stats_for(pz)["errors"])
 		mistake.call(scr)

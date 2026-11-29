@@ -169,7 +169,7 @@ func set_tray(ids: Array) -> void:
 func _build_tray() -> void:
 	_tray_box = Control.new()
 	_tray_box.position = Vector2(24, 110)
-	_tray_box.size = Vector2(TRAY_W, 260)
+	_tray_box.size = Vector2(TRAY_W, 290)
 	_tray_box.mouse_filter = Control.MOUSE_FILTER_STOP
 	_tray_box.visible = not tray.is_empty()
 	_tray_box.draw.connect(_draw_tray)
@@ -184,12 +184,14 @@ func _draw_tray() -> void:
 	if tray.is_empty():
 		return
 	var id := str(tray[_tray_sel % tray.size()])
-	var r := Rect2(Vector2(0, 40), Vector2(TRAY_W, 210))
+	var r := Rect2(Vector2(0, 70), Vector2(TRAY_W, 210))
 	_tray_box.draw_rect(r.grow(6), Color(UiKit.LAKE_DUSK, 0.9))
 	_draw_source(_tray_box, id, r)
 	var font := ThemeDB.fallback_font
 	var name := Game.t(Game.data.snapshot(id).get("title", id)) if id.begins_with("SNAP-") else Game.t(Game.data.clue(id).get("text", id))
-	_tray_box.draw_string(font, Vector2(0, 28), Game.t("pz.source", {"source": name}), HORIZONTAL_ALIGNMENT_LEFT, TRAY_W, 22, UiKit.LAMP)
+	# the caption wraps to two lines above the picture (QA N2: it was cut at the tray width)
+	_tray_box.draw_multiline_string(font, Vector2(0, 22), Game.t("pz.source", {"source": name}), HORIZONTAL_ALIGNMENT_LEFT,
+		TRAY_W, 20, 2, UiKit.LAMP)
 
 
 func _draw_source(ci: CanvasItem, id: String, r: Rect2) -> void:

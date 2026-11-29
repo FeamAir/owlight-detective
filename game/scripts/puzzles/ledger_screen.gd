@@ -62,7 +62,7 @@ func _column(entries: Array, ratio: float) -> Control:
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var pad := MarginContainer.new()          # room for the scroll bar: it never lies on the text (QA m3)
 	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	pad.add_theme_constant_override("margin_right", 26)
+	pad.add_theme_constant_override("margin_right", 40)
 	sc.add_child(pad)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL

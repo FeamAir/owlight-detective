@@ -79,6 +79,9 @@ func _board_input(ev: InputEvent) -> void:
 func _draw_board() -> void:
 	var font := ThemeDB.fallback_font
 	var h := owl_h()
+	# a right step leaves its part in the new position (spec 5.8, QA N5): drawn over the rendered owl
+	for part in steps:
+		_draw_moved(str(part))
 	# marks on the rendered owl: a ring per part, lit when its step is done; amber eyes when awake
 	for part in AutomatonLogic.parts(_v):
 		var p := zone_pos(part)
@@ -129,3 +132,57 @@ func _draw_board() -> void:
 			var lw := minf(font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, cfs).x, cw)
 			board.draw_line(Vector2(sk.position.x + 12, cy + cfs * 0.65), Vector2(sk.position.x + 12 + lw, cy + cfs * 0.65), UiKit.INK, 2.0)
 		cy += hh + 4
+
+
+## The part of the owl in its new position after its step: the key turned, the ear tufts up, the eyes open, the wings
+## spread, the tail fanned, the claws out, the beak open.
+func _draw_moved(part: String) -> void:
+	var r := _owl_rect()
+	var c := owl_centre()
+	var w := r.size.x
+	var h := owl_h()
+	var brass := Color(0.78, 0.6, 0.28)
+	var ink := UiKit.INK
+	match part:
+		"wind":
+			var k := zone_pos("wind") + Vector2(w * 0.42, 0)
+			board.draw_line(k + Vector2(0, -h * 0.05), k + Vector2(0, h * 0.05), brass, 8.0)
+			board.draw_arc(k + Vector2(0, -h * 0.06), h * 0.025, 0, TAU, 16, brass, 5.0)
+			board.draw_arc(k, h * 0.07, -PI * 0.8, PI * 0.3, 16, Color(UiKit.LAMP, 0.9), 3.0)
+		"ears":
+			for sx in [-1.0, 1.0]:
+				var b := c + Vector2(sx * w * 0.2, -h * 0.44)
+				var tri := PackedVector2Array([b + Vector2(-w * 0.06, 0), b + Vector2(w * 0.06, 0), b + Vector2(sx * w * 0.04, -h * 0.1)])
+				board.draw_colored_polygon(tri, brass)
+				board.draw_polyline(PackedVector2Array([tri[0], tri[2], tri[1]]), ink, 3.0)
+		"eyes":
+			for sx in [-1.0, 1.0]:
+				var e := zone_pos("eyes") + Vector2(sx * w * 0.15, 0)
+				board.draw_circle(e, w * 0.07, UiKit.IVORY)
+				board.draw_arc(e, w * 0.07, 0, TAU, 20, ink, 3.0)
+				board.draw_circle(e, w * 0.03, Color(1.0, 0.7, 0.2) if _done else ink)
+		"wings":
+			for sx in [-1.0, 1.0]:
+				var root := c + Vector2(sx * w * 0.38, -h * 0.02)
+				var wing := PackedVector2Array([root + Vector2(0, -h * 0.08), root + Vector2(sx * w * 0.55, -h * 0.2),
+					root + Vector2(sx * w * 0.5, h * 0.02), root + Vector2(sx * w * 0.3, h * 0.12), root + Vector2(0, h * 0.1)])
+				board.draw_colored_polygon(wing, brass)
+				wing.append(wing[0])
+				board.draw_polyline(wing, ink, 3.0)
+		"tail":
+			var t := zone_pos("tail")
+			for i in 5:
+				var a := PI * 0.5 + (i - 2) * 0.28
+				board.draw_line(t, t + Vector2(cos(a), sin(a)) * h * 0.12, brass, 10.0)
+				board.draw_line(t, t + Vector2(cos(a), sin(a)) * h * 0.12, ink, 2.0)
+		"claws":
+			for sx in [-1.0, 1.0]:
+				var f := zone_pos("claws") + Vector2(sx * w * 0.12 - w * 0.12, 0)
+				for i in 3:
+					board.draw_line(f, f + Vector2((i - 1) * w * 0.04, h * 0.04), ink, 4.0)
+		"beak":
+			var bk := zone_pos("beak")
+			board.draw_colored_polygon(PackedVector2Array([bk + Vector2(-w * 0.05, 0), bk + Vector2(w * 0.05, 0), bk + Vector2(0, -h * 0.04)]), brass)
+			board.draw_colored_polygon(PackedVector2Array([bk + Vector2(-w * 0.04, h * 0.015), bk + Vector2(w * 0.04, h * 0.015), bk + Vector2(0, h * 0.06)]), brass)
+			if _done:
+				board.draw_rect(Rect2(bk + Vector2(-w * 0.02, h * 0.01), Vector2(w * 0.25, h * 0.03)), UiKit.IVORY)

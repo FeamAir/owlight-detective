@@ -190,13 +190,21 @@ func _draw_board() -> void:
 		else:
 			board.draw_rect(r, UiKit.WALNUT, false, 2.0)
 		# the statement on the left (wrapped), the card put on it on the right — never on top of each other (QA M3)
-		var fs := 20 if slots.size() > 5 else 22
 		var lw := r.size.x * 0.54 - 20
-		board.draw_multiline_string(font, r.position + Vector2(12, fs + 6), Game.t(BoardLogic.slot_key(s)), HORIZONTAL_ALIGNMENT_LEFT, lw, fs, 3, UiKit.INK)
+		# the font fits the statement (and the card) inside the frame — EN hard slot 6 needs 3 lines (QA N3)
+		var fs := 22
+		var ctext := ""
+		if placed.has(s):
+			var pc := str(placed[s])
+			ctext = "▣ " + Game.t(Game.data.clue(pc).get("text", pc), Game.data.clue(pc).get("params", {}))
+		while fs > 15 and (UiKit.text_height(Game.t(BoardLogic.slot_key(s)), lw, fs) > r.size.y - 8
+				or (ctext != "" and UiKit.text_height(ctext, r.size.x * 0.42 - 12, fs) > r.size.y - 8)):
+			fs -= 1
+		board.draw_multiline_string(font, r.position + Vector2(12, fs + 4), Game.t(BoardLogic.slot_key(s)), HORIZONTAL_ALIGNMENT_LEFT, lw, fs, 4, UiKit.INK)
 		board.draw_line(r.position + Vector2(r.size.x * 0.56, 8), r.position + Vector2(r.size.x * 0.56, r.size.y - 8), Color(UiKit.WALNUT, 0.4), 2.0)
 		if placed.has(s):
 			var cid := str(placed[s])
 			var ct := Game.t(Game.data.clue(cid).get("text", cid), Game.data.clue(cid).get("params", {}))
-			board.draw_multiline_string(font, r.position + Vector2(r.size.x * 0.58, fs + 6), "▣ " + ct, HORIZONTAL_ALIGNMENT_LEFT, r.size.x * 0.42 - 12, fs, 3, Color("#1d3a7a"))
+			board.draw_multiline_string(font, r.position + Vector2(r.size.x * 0.58, fs + 4), "▣ " + ct, HORIZONTAL_ALIGNMENT_LEFT, r.size.x * 0.42 - 12, fs, 4, Color("#1d3a7a"))
 			if conclusion != "":
 				board.draw_line(r.end - Vector2(0, r.size.y * 0.5), Vector2(board.size.x * 0.74, 200 + BoardLogic.CONCLUSIONS.find(conclusion) * 120), Color(0.6, 0.1, 0.1, 0.7), 2.0)

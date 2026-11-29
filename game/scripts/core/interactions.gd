@@ -406,7 +406,10 @@ static func door_badges(st: GameState, vp_id: String) -> Array:
 			kind = b
 		else:
 			var to := _door_destination(st, hs)
-			if to != "" and not st.has("vp." + to):
+			var has_mark := false                   # the exit mark of the same door already shows its «?» (QA N4)
+			for ex in st.data.viewpoint(vp_id).get("exits", []):
+				has_mark = has_mark or str(ex.get("to", "")) == to
+			if to != "" and not st.has("vp." + to) and not has_mark:
 				kind = "unvisited"
 		if kind == "":
 			continue
