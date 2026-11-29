@@ -1,4 +1,181 @@
 # Релизные значения: те же ключи, что в test.yaml, другие значения при той же механике.
-# Подбираются позже (brief: «тестовые и релизные значения»). Пока пусто — сборка использует профиль test.
-# Профиль выбирается в slices/slice_01.yaml → slice.debug.values_profile.
-{}
+# Профиль выбирается в slices/slice_01.yaml → slice.debug.values_profile (сейчас test).
+# Движок (GameData.values) берёт запись по ID целиком из профиля; если ID в профиле нет — из test.
+#
+# Черновик релизного набора (левел-дизайн, 29.11.2026) — подобрать окончательно позже.
+# Всё ниже согласовано между собой (хронология «релизной» ночи):
+#   ворота вечером 18:05 (Феликс в город) → ворота ночью 23:25 → дождь 23:40–03:00 → пальто ~05:00 (после дождя)
+#   → Марта едет на станцию 09:30 → поезд Клары прибывает 10:15 (ответ GATE-03) → лента погоды до 15 Oct 11:00.
+#   Дата дела (15 октября) — сюжетная, не меняется (письмо, титр С-7, компостер «15 X»).
+# Инварианты (проверять при окончательном подборе; часть уже в data_build, spec 14.8):
+#   gate_night = SNAP-GATE-TAPE.marks_14[1] < rain_start; rain_end раньше выкладки пальто (~05:00, библия 6.2);
+#   marks_15[0] < target_time; copy_marks не позже 14 Oct 18:00 и позже конца ложных дождей своего дня;
+#   ни один ложный дождь не кончается в rain_end; GATE-01: уровни 1–9 разные, уровень ≠ номер своего знака,
+#   код ≠ номера знаков по столбам и ≠ обход чаш; коды code/target_time на уровне не повторяются; на билете
+#   нет target_time и частых ошибок сложения (10:10, 10:20, 10:25, 09:15, 11:15).
+# ПЕРЕД ВКЛЮЧЕНИЕМ ПРОФИЛЯ release — тексты, где тестовые значения сейчас зашиты (параметризовать или
+#   завести релизные строки; без этого лента/реплики покажут тестовые числа):
+#   lines: DLG-GATE-005, DLG-GATE-013 (23:10, 23:15), LOGIC-GATE-03 канон Н (06:55, 2:45, 9:40);
+#   strings: q.gate_2310, card.cl_gate_2310, snap.gate_tape, doc.ticket.easy/normal/hard, frag.j10_rain, frag.j12_rain
+#     (время ложных дождей в строке журнала);
+#   world/notebook.yaml: params CL-RAIN (rain_start/rain_end) и SNAP-GATE-TAPE (marks_14/15) — дублируют values.
+#   Раскладка сцены PIER-01, следы ALLEY-01 (стороны цепочек), обход чаш фонтана — это и графика (3D-макет).
+
+PZ-GATE-01:   # подобрать окончательно позже
+  # Номера знаков (signs.yaml): owl 1, key 2, gear 3, moon 4.
+  # Н: столбы owl, moon, key, gear; уровни owl 6, moon 2, key 8, gear 4 → 6284.
+  #    Проверка: номера по столбам 1423 ≠; обход чаш (moon, key, owl, gear) 2864 ≠; ни один уровень ≠ номеру знака.
+  # Л: первые три столба (четвёртый — фонарь) → 628; обход чаш (3 цифры) 286 ≠; номера 142 ≠.
+  # С: столбы key, gear, moon, owl; уровни owl 3, key 7, gear 9, moon 5 → 7953; номера 2341 ≠; обход 5739 ≠.
+  easy:   { pillars: [owl, moon, key], levels: { owl: 6, key: 8, gear: 4, moon: 2 }, numbered: true, code: "628",
+            engraving: signs, medallions: prominent }
+  normal: { pillars: [owl, moon, key, gear], levels: { owl: 6, key: 8, gear: 4, moon: 2 }, numbered: true, code: "6284",
+            engraving: blank_medallions, medallions: prominent }
+  hard:   { pillars: [key, gear, moon, owl], levels: { owl: 3, key: 7, gear: 9, moon: 5 }, numbered: false,
+            decoys: { plinth_year: "1891", birdbath_level: 6 }, code: "7953",
+            engraving: blank_medallions, medallions: standard, tick_major_every: 3 }
+  fountain_order: [moon, key, owl, gear]     # обход чаш по часовой от аллеи (релизная раскладка фонтана) — подобрать окончательно позже
+PZ-PIER-01:   # подобрать окончательно позже
+  # Механика экрана deduce одинакова с test (claims_shown на всех уровнях, auto_conclusion, плащ на всех уровнях).
+  # Релизные отличия — состав и положение предметов в puzzles/layouts.yaml (раскладка сцены), не здесь.
+  easy:   { deduce: { claims_shown: true, keep_right: true, seen_marks: true } }
+  normal: { deduce: { claims_shown: true, keep_right: true, seen_marks: true } }
+  hard:   { deduce: { claims_shown: true, keep_right: true, seen_marks: false } }
+  deduce_logic:
+    question: pz.pier01.question
+    claims: [rain, dry, from_below]
+    answer:
+      rain:       [puddle, full_bucket, wet_leaves, boards_wet, oilskin_wet, souwester_wet]
+      dry:        [coat_top, hat_dry]
+      from_below: [hem_damp]
+    roles: { puddle: rain, full_bucket: rain, wet_leaves: rain, boards_wet: rain,
+             oilskin_wet: rain, souwester_wet: rain, coat_top: dry, hat_dry: dry, hem_damp: from_below,
+             fogged_lamp: fog, eave_dry: dry_cover }
+    wrong_rules:
+      rain:       { by_detail: { fogged_lamp: fog }, other: not_rain }
+      dry:        { by_detail: { eave_dry: not_coat }, by_role: { rain: wet_thing, from_below: hem_in_dry },
+                    other: not_dry }
+      from_below: { by_detail: { boards_wet: boards_now }, by_role: { rain: rain_not_below, dry: dry_not_below },
+                    other: not_below }
+    count_parts: 3
+    auto_conclusion: { text: pz.pier01.concl.D, line: LOGIC-PIER-01, anchor: question_bar }
+    toast_anchor: question_bar
+PZ-ALLEY-01:   # подобрать окончательно позже
+  # Те же две свежие цепочки (A — к мосткам, B — обратно: сюжет), другая раскладка: стороны тропы поменяны,
+  #   другое число отпечатков и старых ямок с водой.
+  easy:   { chains: [ { id: A, side: right, dir: to_pier, prints: 5 }, { id: B, side: left, dir: to_alley, prints: 5 } ],
+            overlap: none, washed_pits: 4, calibration: car_ruts, select_mode: group }
+  normal: { chains: [ { id: A, side: right, dir: to_pier, prints: 9 }, { id: B, side: left, dir: to_alley, prints: 7 } ],
+            overlap: partial, washed_pits: 5, calibration: car_ruts, select_mode: group }
+  hard:   { chains: [ { id: A, side: right, dir: to_pier, prints: 9 },
+                      { id: B, side: left, dir: to_alley, prints: 7, toe_only: 4 } ],
+            overlap: heavy, washed_pits: 9, calibration: car_ruts, select_mode: group,
+            extra_decoys: [gull_tracks], fog_layer: true }
+  answer: { fresh: [A, B], dir: { A: to_pier, B: to_alley } }
+PZ-GATE-02:   # подобрать окончательно позже
+  # Ночь: дождь 23:40–03:00 (сильный). Ложные дожди: 12.10 09:00–11:30 (слабый), С: 10.10 13:00–16:00 (средний).
+  # Галочки «переписано» — 17:00 каждого дня журнала (после ложных дождей, не позже 14 Oct 18:00).
+  # Лента до 15 Oct 11:00 (Клара в сторожке после прибытия в 10:15).
+  easy:
+    tape: { from: "12 Oct 00:00", to: "15 Oct 11:00", hour_labels_every: 3, legend: drop_icon,
+            copy_marks: ["12 Oct 17:00", "13 Oct 17:00", "14 Oct 17:00"],
+            segments: [ { id: r12, kind: rain, from: "12 Oct 09:00", to: "12 Oct 11:30", height: low, selectable: false },
+                        { id: day14, kind: dry, from: "14 Oct 06:00", to: "14 Oct 17:00" },
+                        { id: night, kind: rain, from: "14 Oct 23:40", to: "15 Oct 03:00", height: high } ] }
+    journal: [j12_rain, j13_dry, j14_dry]
+    journal_in_pool: false
+    journal_shown: true
+    journal_sketches: true
+    sample: { tape: r12, journal: j12_rain }
+    notes: [coat_folded, hat_dry, top_dry, hem_damp, puddle]
+    fragments_marked: true
+    conclusions: [A_evening, C_during_rain, D_after_rain_end]
+    answer: { rain: [night], items_any: [top_dry, hat_dry], conclusion: D }
+  normal:
+    tape: { from: "12 Oct 00:00", to: "15 Oct 11:00", hour_labels_every: 3, legend: journal,
+            copy_marks: ["12 Oct 17:00", "13 Oct 17:00", "14 Oct 17:00"],
+            segments: [ { id: r12, kind: rain, from: "12 Oct 09:00", to: "12 Oct 11:30", height: low },
+                        { id: night, kind: rain, from: "14 Oct 23:40", to: "15 Oct 03:00", height: high } ] }
+    journal: [j12_rain, j13_dry, j14_dry]
+    journal_sketches: true
+    notes: [coat_folded, hat_dry, top_dry, hem_damp, puddle, leaves_wet, bucket_full]
+    conclusions: [A_evening, B_late_evening, C_during_rain, D_after_rain_end]
+    answer: { rain: [night], items_any: [top_dry, hat_dry], conclusion: D }
+  hard:
+    tape: { from: "10 Oct 00:00", to: "15 Oct 11:00", hour_labels_every: 6, legend: journal,
+            copy_marks: ["10 Oct 17:00", "11 Oct 17:00", "12 Oct 17:00", "13 Oct 17:00", "14 Oct 17:00"],
+            segments: [ { id: r10, kind: rain, from: "10 Oct 13:00", to: "10 Oct 16:00", height: medium },
+                        { id: r12, kind: rain, from: "12 Oct 09:00", to: "12 Oct 11:30", height: low },
+                        { id: night_start, kind: rain_start, at: "14 Oct 23:40" },
+                        { id: night_mid,   kind: rain, from: "14 Oct 23:40", to: "15 Oct 03:00" },
+                        { id: night_end,   kind: rain_end, at: "15 Oct 03:00" } ] }
+    journal: [j10_rain, j11_dry, j12_rain, j13_dry, j14_dry, j14_forecast]
+    journal_sketches: false
+    notes: [coat_folded, hat_dry, top_dry, hem_damp, puddle, leaves_wet, bucket_full]
+    extra_docs: [SNAP-GATE-TAPE]   # отметки 18:05, 23:25, 09:30 — все ложные
+    conclusions: [A_evening, B_gate_night, C_during_rain, D_after_rain_end]
+    answer: { rain: [night_end], items_any: [top_dry, hat_dry], conclusion: D }
+  conclusion_keys: { A_evening: pz.gate02.concl.v14.A, B_late_evening: pz.gate02.concl.v14.B,
+                     B_gate_night: pz.gate02.concl.v14.B_hard, C_during_rain: pz.gate02.concl.v14.C,
+                     D_after_rain_end: pz.gate02.concl.v14.D }
+  all: { rain_start: "23:40", rain_end: "03:00", rain_end_words: { ru: "трёх", en: "three" },
+         gate_night: "23:25",       # = SNAP-GATE-TAPE.marks_14[1]; < rain_start
+         sheet: meteograph_weekly,
+         sheet_station: "Совиный Холм",   # сюжетное название станции (совпадает с маршрутом билета) — не меняется
+         tape_screen_share: 0.6,
+         date_jump: true,
+         roles: { hem_damp: hem, puddle: rain_evidence, leaves_wet: rain_evidence, bucket_full: rain_evidence,
+                  coat_folded: folded, j14_forecast: decoy_doc } }
+PZ-GATE-03:   # подобрать окончательно позже
+  # Прибытие 10:15 на всех уровнях (сюжет один, меняется запись на билете).
+  # Л: 08:15 + 2 ч = 10:15, шаг 15 мин (по каркасу; 10:15 на шаге 10 не выставить).
+  # Н: 07:35 + 2 ч 40 мин = 10:15, шаг 5. С: 07:28 + 1:15 + 0:09 + 1:23 = 10:15, шаг 1.
+  easy:   { departure: "08:15", duration_min: 120, snap_minutes: 15, target_time: "10:15",
+            logic_words: { ru: { departure: "Восемь пятнадцать", duration: "два часа", arrival: "десять пятнадцать" },
+                           en: { departure: "Eight fifteen", duration: "two hours", arrival: "ten fifteen" } } }
+  normal: { departure: "07:35", duration_min: 160, snap_minutes: 5,  target_time: "10:15",
+            logic_words: { ru: { departure: "Семь тридцать пять", duration: "два сорок", arrival: "десять пятнадцать" },
+                           en: { departure: "Seven thirty-five", duration: "two hours forty", arrival: "ten fifteen" } } }
+  hard:   { departure: "07:28", legs_min: [75, 9, 83], snap_minutes: 1, target_time: "10:15",
+            decoys: { ticket_no: "0614", wall_clock: "11:05", price: "3.80" },
+            logic_words: { ru: { departure: "Семь двадцать восемь", duration: "два сорок семь", arrival: "десять пятнадцать" },
+                           en: { departure: "Seven twenty-eight", duration: "two hours forty-seven", arrival: "ten fifteen" } } }
+  ticket:
+    easy:
+      route: ticket.val.route_direct
+      punch: { day: 15, month_roman: "X" }      # дата дела — сюжетная
+      fields:
+        - { id: date,      label: ticket.lbl.date,      value: ticket.val.date,    style: stamp }
+        - { id: train,     label: ticket.lbl.train,     value: ticket.val.morning, style: print }
+        - { id: departure, label: ticket.lbl.departure, from: departure,           style: stamp, size: large }
+        - { id: duration,  label: ticket.lbl.duration,  from: duration_min,        style: stamp, size: large }
+    normal:
+      route: ticket.val.route_direct
+      punch: { day: 15, month_roman: "X" }
+      fields:
+        - { id: date,      label: ticket.lbl.date,      value: ticket.val.date,    style: stamp }
+        - { id: train,     label: ticket.lbl.train,     value: ticket.val.morning, style: print }
+        - { id: departure, label: ticket.lbl.departure, from: departure,           style: stamp, size: large }
+        - { id: duration,  label: ticket.lbl.duration,  from: duration_min,        style: stamp, size: large }
+        - { id: train_no,  label: ticket.lbl.train_no,  raw: "23",  style: print, decoy: true }
+        - { id: carriage,  label: ticket.lbl.carriage,  raw: "5",   style: stamp, decoy: true }
+        - { id: seat,      label: ticket.lbl.seat,      raw: "11",  style: stamp, decoy: true }
+    hard:
+      route: ticket.val.route_junction
+      punch: { day: 15, month_roman: "X" }
+      class: ticket.val.class2
+      fields:
+        - { id: date,      label: ticket.lbl.date,      value: ticket.val.date,    style: stamp }
+        - { id: train,     label: ticket.lbl.train,     value: ticket.val.morning, style: print }
+        - { id: departure, label: ticket.lbl.departure, from: departure,           style: stamp, size: large }
+        - { id: legs,      label: ticket.lbl.legs,      from: legs_min, legs_labels: [ticket.leg.city_junction,
+                             ticket.leg.stop_junction, ticket.leg.junction_owlhill], style: print }
+        - { id: train_no,  label: ticket.lbl.train_no,  raw: "23",   style: print, decoy: true }
+        - { id: carriage,  label: ticket.lbl.carriage,  raw: "5",    style: stamp, decoy: true }
+        - { id: seat,      label: ticket.lbl.seat,      raw: "11",   style: stamp, decoy: true }
+        - { id: ticket_no, label: ticket.lbl.ticket_no, raw: "0614", style: print, decoy: true, corner: true }   # = decoys.ticket_no
+        - { id: price,     label: ticket.lbl.price,     raw: "3.80", style: print, decoy: true }                 # = decoys.price
+IT-OWL:   # подобрать окончательно позже (LL-1: тот же набор — в головоломках, куда ведёт дальняя связь)
+  all: { owl_base_signs: [moon, gear, wave, owl] }
+SNAP-GATE-TAPE:   # подобрать окончательно позже
+  all: { marks_14: ["18:05", "23:25"], marks_15: ["09:30"] }   # 09:30 — Марта едет на станцию (поезд 10:15)
