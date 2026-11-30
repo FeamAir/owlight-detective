@@ -407,7 +407,7 @@ func _stage1_right(v: Dictionary, pr: Dictionary) -> void:
 
 
 func test_hall01_two_stages_on_every_level() -> void:
-	for lvl in GameData.LEVELS:
+	for lvl in ["easy", "normal"]:
 		var v := _v("PZ-HALL-01", lvl)
 		var pr := ClockworkLogic.new_progress(v)
 		eq(ClockworkLogic.start(v, pr)["rule"], "anchor", "%s: nothing mounted — does not go" % lvl)
@@ -418,7 +418,7 @@ func test_hall01_two_stages_on_every_level() -> void:
 		pr["bob"] = int(v["bob_target"])
 		eq(ClockworkLogic.start(v, pr)["rule"], "anchor", "%s: claws up" % lvl)
 		_stage1_right(v, pr)
-		eq(ClockworkLogic.start(v, pr)["ok"], true, "%s: stage 1" % lvl)
+		eq(ClockworkLogic.start(v, pr)["next"], "voice", "%s: «Механизм» → «Голос»" % lvl)
 		var holes := ClockworkLogic.holes(v)
 		ClockworkLogic.wind(v, pr, int(holes[0]))
 		eq(ClockworkLogic.push(v, pr)["rule"], "one_hole", "%s: one hole — goes but silent" % lvl)
@@ -427,6 +427,42 @@ func test_hall01_two_stages_on_every_level() -> void:
 		eq(ClockworkLogic.push(v, pr)["ok"], true, "%s: swing" % lvl)
 		eq(ClockworkLogic.set_hand(v, pr, "minute")["done"], true, "%s: minute hand on 12 → strikes" % lvl)
 		eq(ClockworkLogic.dial_time(v, pr), "04:00", "%s: 3:50 → 4:00" % lvl)
+
+
+## v2.0 5.10 (owner note 16): hard — «Подвес», «Ход», «Голос» in a strict order from the back of the note.
+func test_hall01_hard_three_stages() -> void:
+	var v := _v("PZ-HALL-01", "hard")
+	eq(ClockworkLogic.stages(v), ["suspension", "going", "voice"], "hard: three stages")
+	var pr := ClockworkLogic.new_progress(v)
+	eq(ClockworkLogic.slots(v, pr), ["spring", "bob", "fork"], "«Подвес»: spring, bob, fork")
+	pr["spring"] = "short_bent"
+	pr["bob"] = int(v["bob_target"])
+	pr["fork"] = str(v["fork_target"])
+	eq(ClockworkLogic.start(v, pr)["rule"], "anchor", "the bent spring — does not go")
+	pr["spring"] = str(v["spring_target"])
+	eq(ClockworkLogic.start(v, pr)["next"], "parts", "«Подвес» → «Ход»")
+	eq(ClockworkLogic.slots(v, pr), ["wheel", "anchor"], "«Ход»: wheel, anchor")
+	pr["wheel"] = str(v["wheel_target"])
+	pr["anchor"] = "claws_wide"
+	pr["dir"] = "down"
+	eq(ClockworkLogic.start(v, pr)["rule"], "anchor", "the wide anchor spans too many teeth")
+	pr["anchor"] = str(v["anchor_target"]["id"])
+	eq(ClockworkLogic.start(v, pr)["next"], "voice", "«Ход» → «Голос»")
+	var wrong := ClockworkLogic.voice_action(v, pr, "wind_going")
+	ClockworkLogic.voice_action(v, pr, "wind_strike")
+	ClockworkLogic.voice_action(v, pr, "release_strike_stop")
+	var r := ClockworkLogic.voice_action(v, pr, "minute_to_12")
+	check(wrong["ok"] and not r["ok"] and Array(pr["seq"]).is_empty(), "going before strike — wrong, the order starts over")
+	var r2 := {}
+	for a in v["start_hard"]:
+		r2 = ClockworkLogic.voice_action(v, pr, str(a))
+	check(r2["done"] and ClockworkLogic.solved(pr), "the strict order of the note — the clock strikes")
+	pr = ClockworkLogic.new_progress(v)
+	pr["stage"] = 2
+	for a in ["wind_strike", "wind_going", "minute_to_12"]:
+		r = ClockworkLogic.voice_action(v, pr, a)
+	eq(r["rule"], "strike_stop", "the strike stop not released (FB-HALL01-N5)")
+	eq(_fb("PZ-HALL-01", "strike_stop", "hard")["line"], "FB-HALL01-N5", "hard N5")
 	eq(_fb("PZ-HALL-01", "anchor", "easy")["line"], "FB-HALL01-E1", "easy E1")
 	eq(_fb("PZ-HALL-01", "bob", "normal")["line"], "FB-HALL01-N2", "normal N2")
 	eq(_fb("PZ-HALL-01", "one_hole", "hard")["line"], "FB-HALL01-N3", "hard N3 (behaviour, same as normal)")

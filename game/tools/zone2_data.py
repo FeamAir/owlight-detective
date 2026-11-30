@@ -36,6 +36,8 @@ _DATA_DIR = [Path(__file__).resolve().parent.parent / "data"]
 def extend_load(d: dict, rep, data_dir: Path) -> None:
     sl2 = _load(data_dir, "slices/slice_02.yaml") or {}
     d["slice2"] = sl2.get("slice", {})
+    if sl2.get("house_reactions"):
+        d["slice2"]["house_reactions"] = sl2["house_reactions"]     # v2.0 «Дом живёт» (texts 4.7)
     for ev in sl2.get("events", []) or []:
         have = d["events"].get(ev["id"])
         if have is None:
@@ -886,14 +888,7 @@ def check_world(d: dict, rep, check_line, check_condition) -> None:
             for dep in req.get(coll, []) or []:
                 if dep in topics:
                     rep.err(f"node {nid}: requires topic {dep} (talks are never gates)")
-    # source nearby (spec 9 п. 17)
-    for pz in ("PZ-LIV-02", "PZ-DIN-01"):
-        v = _v(d, "test", pz, "normal")
-        for sid in v.get("photo_tray", []) or []:
-            if sid not in d["snapshots"]:
-                rep.err(f"{pz}: photo_tray {sid} is not a snapshot")
-        if v.get("signs_tray") and v["signs_tray"] not in d["clues"]:
-            rep.err(f"{pz}: signs_tray {v['signs_tray']} is not a clue")
+    # the «Рядом» sources: check_v2 (v2.0-H.3 п. 3; values sources / node sources)
     # PIER-01 revision (spec 9 п. 19)
     pier = d["nodes"].get("PZ-PIER-01") or {}
     for c in ("CL-COAT-DRY", "CL-HAT"):
@@ -1159,6 +1154,13 @@ def check_v2(d: dict, rep, data_dir: Path) -> None:
         if gives_items and not (rw.get("reveal") and rw.get("take") == "manual"):
             rep.err(f"node {nid}: gives {gives_items} without reward.reveal + take: manual (spec v2.0-C.1)")
     # icons and item layers: data_build.check_item_icons_and_layers (programmer A, designer 3.3)
+    # «Дом живёт»: the lines and subtitles of the house reactions exist
+    for r in (d.get("slice2") or {}).get("house_reactions", []) or []:
+        for ln in r.get("lines", []) or []:
+            if ln not in d["lines"]:
+                rep.err(f"house_reactions {r.get('id')}: line {ln} missing")
+        if r.get("toast") and r["toast"] not in d["strings"]:
+            rep.err(f"house_reactions {r.get('id')}: string {r['toast']} missing")
     # п. 11: STUDY-01 is an action, not counted
     counted = ((d.get("slice2") or {}).get("end") or {}).get("puzzles_counted") or []
     for p in counted:
@@ -1166,6 +1168,121 @@ def check_v2(d: dict, rep, data_dir: Path) -> None:
             rep.err(f"slice_02 end.puzzles_counted: {p} is not a puzzle")
     if len(counted) != 10:
         rep.err(f"slice_02 end.puzzles_counted: {len(counted)} puzzles, spec v2.0-B.3 says 10")
+
+
+# ====================================================================== «Опора» (v2.0-H.3 п. 6, writer 6.1)
+
+def _tok(x: str) -> str:
+    """A requirement as a support token: PZ → solved., CL/INF → has_clue., DOC/SNAP → has_doc., IT → has., GT → gate."""
+    x = str(x)
+    for pre, t in (("PZ-", "solved."), ("CL-", "has_clue."), ("INF-", "has_clue."), ("DOC-", "has_doc."),
+                   ("SNAP-", "has_doc."), ("IT-", "has."), ("GT-", "gate.")):
+        if x.startswith(pre):
+            return t + x
+    return x
+
+
+def _cond_tokens(c) -> set:
+    """Flags a show condition guarantees (all / lists / strings / {flag}; negations and any_of guarantee nothing)."""
+    out = set()
+    if c is None:
+        return out
+    if isinstance(c, str):
+        out.add(c)
+    elif isinstance(c, list):
+        for x in c:
+            out |= _cond_tokens(x)
+    elif isinstance(c, dict):
+        if "flag" in c:
+            out.add(str(c["flag"]))
+        if "all" in c:
+            out |= _cond_tokens(c["all"])
+        if "heard" in c:
+            out.add("heard." + str(c["heard"]))
+    return out
+
+
+def _closure(d: dict, toks: set) -> set:
+    """What the tree guarantees besides: a solved puzzle → its requirements (solved) and its unlocks (known); an event
+    → its requires; taken.IT → has.IT once; a document of a puzzle → that puzzle."""
+    nodes, events = d["nodes"], d["events"]
+    out = set(toks)
+    changed = True
+    while changed:
+        changed = False
+        for t in list(out):
+            add = set()
+            if t.startswith("solved."):
+                n = nodes.get(t[7:]) or {}
+                req = n.get("requires") or {}
+                for k in ("all_of", "items", "clues", "docs"):
+                    add |= {_tok(x) for x in req.get(k, []) or []}
+                add |= {_tok(x) for x in n.get("unlocks", []) or []}
+            elif t.startswith("ev."):
+                ev = events.get(t[3:]) or nodes.get(t[3:]) or {}
+                req = ev.get("requires") or {}
+                for k in ("all_of", "items", "clues", "flags"):
+                    add |= {_tok(x) for x in req.get(k, []) or []}
+                if t == "ev.EV-P21":
+                    add.add("ev.EV-P21-READY")
+            elif t.startswith("taken."):
+                add.add("has." + t[6:])
+            new = add - out
+            if new:
+                out |= new
+                changed = True
+    return out
+
+
+def line_places(d: dict) -> dict:
+    """{line: [guaranteed tokens of each place it is shown]} over hotspot states, topics, house reactions, the end."""
+    places: dict = {}
+
+    def put(ln, cond):
+        if ln:
+            places.setdefault(str(ln), []).append(_cond_tokens(cond))
+    for hid, hs in d["hotspots"].items():
+        for a in _all_actions(hs):
+            for stt in a.get("states", []) or []:
+                put(stt.get("line"), stt.get("when"))
+                for ln in stt.get("lines", []) or []:
+                    put(ln, stt.get("when"))
+    for dl in ((d.get("npcs") or {}).get("dialogs") or {}).values():
+        for t in dl.get("topics", []) or []:
+            for ln in t.get("lines", []) or []:
+                put(ln, t.get("when"))
+    s2 = d.get("slice2") or {}
+    for r in s2.get("house_reactions", []) or []:
+        for ln in r.get("lines", []) or []:
+            put(ln, [r.get("when")] + ([f"solved.{r['pz']}"] if r.get("pz") else []))
+    end = s2.get("end") or {}
+    for e in end.get("early_lines", []) or []:
+        trig = next((t for t in end.get("trigger_any", []) if t.get("tap") == e.get("tap")), {})
+        cond = [f"has.{i}" for i in trig.get("items", []) or []] + ([trig["flag"]] if trig.get("flag") else [])
+        put(e.get("line"), cond)
+    cl = (d["clues"].get("CL-BARREL") or {})
+    if cl.get("line"):
+        put(cl["line"], (cl.get("give_when") or {}).get("all", []))
+    return places
+
+
+def check_support(d: dict, rep) -> None:
+    sup = (_load(_DATA_DIR[0], "world/line_support.yaml") or {}).get("support") or {}
+    places = line_places(d)
+    checked = 0
+    for ln, need in sup.items():
+        if ln not in d["lines"]:
+            rep.err(f"line_support: {ln} is not a line")
+            continue
+        for g in places.get(ln, []):
+            have = _closure(d, {_tok(x) if "." not in x else x for x in g})
+            have = {x.replace("has_clue.", "has_clue.") for x in have}
+            missing = [n for n in need if n not in have and _tok(n) not in have]
+            checked += 1
+            if missing:
+                rep.err(f"«Опора»: {ln} can sound without {missing} (shown when {sorted(g)})")
+    if not sup:
+        rep.warn("«Опора»: world/line_support.yaml is empty")
 
 
 # ====================================================================== entry
@@ -1184,6 +1301,7 @@ def check(d: dict, rep, check_line, check_condition) -> dict:
     check_times(d, rep)
     check_world(d, rep, check_line, check_condition)
     check_v2(d, rep, _DATA_DIR[0])
+    check_support(d, rep)
     for n, node in d["nodes"].items():
         for k in ("logic_line_by_level",):
             for ln in (node.get(k) or {}).values():

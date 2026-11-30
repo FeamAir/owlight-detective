@@ -250,8 +250,6 @@ PZ-KIT-02:   # подобрать окончательно позже. Н: 8+6+1
     till_input: number
     decoys_in_purse: { hard: [button] }
     answer: { till: { easy: 133, normal: 55, hard: 49 }, line: [post_letter_mark], explain: [post_318] }
-    claims: [till, line, explain]   # LEGACY-имя экрана v1.0
-    count_parts: 3                  # счётчик на экран не выводится
 PZ-LIV-02:   # подобрать окончательно позже. Л 142, Н 2134, С 3214 — не «43…» (донце release: moon, gear)
   # v1.0.1 (spec 5.4): Н — стрелки [left, right, back, front], код 2134 (был 3241 = обход по часовой от задней стенки).
   #   Стрелки Н/С содержат переход к противоположной стенке — код не равен никакому обходу по кругу.
@@ -277,7 +275,7 @@ PZ-LIV-02:   # подобрать окончательно позже. Л 142, �
             s2_arrows: [left, front, front, back, right], code: "41123",
             s3_grid: [4, 4], s3_rotation: 270, s3_photo: { thumb: r2c4, index: r4c2 }, s3_target: [r4c3, r2c1],
             s3_pair: true, s3_hint_after: null, decoy_photo: true }
-  all: { stamp: { edge: left, near_row: top }, photo_tray: [SNAP-LIV-BOXPHOTO], signs_tray: CL-SIGNS-1,
+  all: { stamp: { edge: left, near_row: top },
          sources: [CL-SIGNS-1, SNAP-LIV-BOXPHOTO],
          max_dots_words: { easy: { ru: "трём", en: "three" }, normal: { ru: "четырём", en: "four" },
                            hard: { ru: "пяти", en: "five" } } }
@@ -308,7 +306,7 @@ PZ-DIN-01:   # подобрать окончательно позже: узор�
     cups: [[oak_acorns, owl_eyes_closed, gear_small], [vine, lace, checker], null, [wave, check, zigzag], [dots, beads, braid], [wheat, shells, bricks]]
   all: { tarn_cup: { easy: [oak_leaves, owl_eyes, gear_teeth], normal: [oak_leaves, owl_eyes, gear_teeth],
                      hard: [oak_leaves, owl_eyes, gear_large] },
-         photo_tray: [SNAP-STUDY-CUP], sources: [SNAP-STUDY-CUP], check: latch,       # v2.0, как в test
+         sources: [SNAP-STUDY-CUP], check: latch,       # v2.0, как в test
          reward: { easy: [IT-CLOCK-KEY], normal: [IT-CLOCK-KEY], hard: [IT-CLOCK-KEY, DOC-CLOCK-PASSPORT] } }
 PZ-HALL-01:  # подобрать окончательно позже; мелодия LL-3 — вместе с приёмником MECH-05 (акт VI)
   # v2.0 (spec 5.10 v2): структура как в test; другие цели (метка, спицы, якорь, пружина).

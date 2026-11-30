@@ -78,31 +78,6 @@ static func correct_for(v: Dictionary, claim: String, ev: String) -> bool:
 	return false
 
 
-## {rule, n, m}: n correct statements of m. Rules (progression feedback_rules): total_row — the «Итого» row as the
-## odd line; kerosene — the paraffin row (its new price is pencilled at the bottom); fee_as_explain — the line is
-## right, the explanation is a postal fee; till_wrong — the till is not the purse; other.
-static func classify(v: Dictionary, claims: Dictionary) -> Dictionary:
-	var parts: Array = v.get("claims", ["line", "explain", "till"])
-	var n := 0
-	for c in parts:
-		if correct_for(v, c, str(claims.get(c, ""))):
-			n += 1
-	var m := parts.size()
-	if n == m:
-		return {"rule": "correct", "n": n, "m": m}
-	var line := str(claims.get("line", ""))
-	var rule := "other"
-	if line == "total":
-		rule = "total_row"
-	elif row_item(v, line) == "kerosene":
-		rule = "kerosene"
-	elif correct_for(v, "line", line) and str(claims.get("explain", "")).begins_with("fee:"):
-		rule = "fee_as_explain"
-	elif not correct_for(v, "till", str(claims.get("till", ""))):
-		rule = "till_wrong"
-	return {"rule": rule, "n": n, "m": m}
-
-
 ## Clara's margin: the sums of the tapped rows, one under the other, and their total.
 static func margin(v: Dictionary, tapped: Array) -> Dictionary:
 	var sums: Array = []

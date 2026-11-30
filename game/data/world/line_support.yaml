@@ -1,0 +1,30 @@
+# «Опора» реплик (writer.md 6.1, spec v2.0-H.3 п. 6): что игрок уже должен знать, когда строка звучит.
+# tools/zone2_data.py проверяет, что условия показа строки (состояние зоны, тема, реакция дома, событие) вместе с
+# деревом загадок гарантируют опору. Токены: solved.PZ-…, has_clue.CL-…, has_doc.DOC-…, has.IT-…, seen.*, line.*,
+# ev.*. Пока в slice-02-texts нет столбца «Опора» (сценарист), опоры строк ведутся здесь; столбец, когда появится,
+# дополнит этот список (zone2_data читает оба).
+support:
+  DLG-HALL-010D:  [solved.PZ-HALL-01, solved.PZ-STUDY-02]
+  DLG-STUDY-006B: [solved.PZ-STUDY-02]
+  DLG-STUDY-022:  [solved.PZ-STUDY-01]
+  DLG-LIV-006:    [solved.PZ-LIV-02]
+  DLG-LIV-013B:   [solved.PZ-KIT-01]
+  DLG-KIT-120D:   [solved.PZ-KIT-01]
+  DLG-KIT-045:    [solved.PZ-PIER-01]
+  DLG-KIT-046:    [solved.PZ-PIER-01]
+  DLG-VER-040:    [solved.PZ-ALLEY-01]
+  DLG-FELIX-020:  [solved.PZ-PIER-01]
+  DLG-FELIX-040:  [solved.PZ-ALLEY-01]
+  DLG-P21-002:    [solved.PZ-PIER-01]
+  DLG-P21-003:    [solved.PZ-STUDY-01, solved.PZ-STUDY-03]
+  DLG-P21-008:    [solved.PZ-STUDY-02]
+  DLG-END2-010:   [has.IT-LIB-KEY]
+  DLG-END2-011:   [ev.EV-P21, solved.PZ-STUDY-02]
+  DLG-HOOK-001:   [taken.IT-JAR]
+  DLG-HOOK-002:   [solved.PZ-KIT-01]
+  DLG-HOOK-003:   [solved.PZ-LIV-01]
+  DLG-HOOK-004:   [solved.PZ-LIV-02]
+  DLG-HOOK-005:   [solved.PZ-HALL-01]
+  DLG-HOOK-010:   [solved.PZ-CASE-01]
+  DLG-HOOK-011:   [solved.PZ-HALL-01]
+  DLG-BARREL-001: [seen.alley_barrel, has_doc.DOC-MARTHA-LEDGER]

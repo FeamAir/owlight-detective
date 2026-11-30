@@ -308,8 +308,6 @@ PZ-KIT-02:
     till_input: number
     decoys_in_purse: { hard: [button] }
     answer: { till: { easy: 110, normal: 43, hard: 37 }, line: [post_letter_mark], explain: [post_318] }
-    claims: [till, line, explain]   # LEGACY-имя для экрана v1.0; программист Б переименует вместе с экраном
-    count_parts: 3                  # engine: v2.0 — счётчик «N из 3» на экран не выводится
 PZ-LIV-01:
   # T07. Панно 3×3 над очагом, в центре роза ветров (север — луч с совой; букв нет). Изразец со знаком стоит на своей
   #   стороне света: N сова, NE ключ, E шестерня, SE луна (signs.yaml — сюжет, одинаково на всех уровнях и в release).
@@ -369,7 +367,7 @@ PZ-LIV-02:
             s2_arrows: [front, back, back, lid, right], code: "31124",
             s3_grid: [4, 4], s3_rotation: 90, s3_photo: { thumb: r3c1, index: r1c2 }, s3_target: [r4c3, r3c1],
             s3_pair: true, s3_hint_after: null, decoy_photo: true }
-  all: { stamp: { edge: left, near_row: top }, photo_tray: [SNAP-LIV-BOXPHOTO], signs_tray: CL-SIGNS-1,   # LEGACY-имена
+  all: { stamp: { edge: left, near_row: top },
          sources: [CL-SIGNS-1, SNAP-LIV-BOXPHOTO],   # v2.0: лоток «Рядом» пуст, пока не найдено (spec 0.4)
          # параметр LOGIC-LIV-02-S1 «От одной точки к {max_dots}…» = число панелей уровня (дательный падеж RU)
          max_dots_words: { easy: { ru: "трём", en: "three" }, normal: { ru: "четырём", en: "four" },
@@ -424,7 +422,6 @@ PZ-DIN-01:
     cups: [[oak_acorns, owl_eyes_closed, gear_small], [vine, lace, checker], null, [wave, check, zigzag], [dots, beads, braid], [wheat, shells, bricks]]
   all: { tarn_cup: { easy: [oak_leaves, owl_eyes, gear_teeth], normal: [oak_leaves, owl_eyes, gear_teeth],
                      hard: [oak_leaves, owl_eyes, gear_large] },
-         photo_tray: [SNAP-STUDY-CUP],     # LEGACY-имя; v2.0 — sources (лоток «Рядом» по правилу spec 0.4)
          sources: [SNAP-STUDY-CUP],
          # v2.0 (spec 5.6 v2): замок сам не открывается — защёлка «Потянуть» (check: latch). Неверно — кольца
          #   возвращаются в начальное положение (Н, С) + lock_delay. Награда: отделение, ключ на сукне; на С под ключом

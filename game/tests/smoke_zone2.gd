@@ -415,6 +415,26 @@ func _study03_wrong(scr: Node) -> void:
 func _hall01(scr: Node) -> void:
 	var v: Dictionary = scr._v
 	await _unlock(scr)
+	if ClockworkLogic.voice_strict(v):
+		# hard (v2.0 5.10): «Подвес» → «Ход» → «Голос» in the order of the note's back
+		scr.set_spring(str(v["spring_target"]))
+		scr.set_bob(int(v["bob_target"]))
+		scr.set_fork(str(v["fork_target"]))
+		scr.start()
+		await _frames(2)
+		await _shot("PZ-HALL-01_hard_going")
+		scr.set_wheel(str(v["wheel_target"]))
+		scr.mount_anchor(str(v["anchor_target"]["id"]))
+		scr.mount_anchor(str(v["anchor_target"]["id"]))
+		scr.start()
+		await _frames(2)
+		await _shot("PZ-HALL-01_hard_voice")
+		var hs := ClockworkLogic.holes(v)
+		scr.wind(int(hs[1]))
+		scr.wind(int(hs[0]))
+		scr.release()
+		scr.set_hand("minute")
+		return
 	scr.set_bob(int(v["bob_target"]))
 	if v.get("wheel_target") != null:
 		scr.set_wheel(str(v["wheel_target"]))
@@ -596,6 +616,22 @@ func _full_path_normal() -> void:
 		await _close_overlays(ex)
 	await _solve(ex, "PZ-CASE-01", _case01, _case01_wrong)
 	_expect(_g.state.has("ev.EV-P21-READY") and _g.state.active_goals().has("G-06"), "П21 ready, G-06")
+	# the case diary (designer 6): the bag, the chronicle, a clue card, chapter 1; the bag panel of the HUD
+	ex.open_notebook()
+	await _frames(4)
+	var nb2: Node = _find(ex, "NotebookPanel")
+	_expect(nb2 != null, "the notebook as a case diary")
+	if nb2:
+		for tab in ["bag", "chronicle", "clues", "case_questions", "chapter"]:
+			nb2._select(tab)
+			await _frames(4)
+			await _shot("notebook_" + tab)
+		nb2.close()
+		await _frames(2)
+	ex._bag_btn.pressed.emit()
+	await _frames(4)
+	await _shot("bag_panel")
+	await _close_overlays(ex)
 	# П21: «Это не прогулка»
 	NpcLogic.open_dialog(_g.state, "HALL")
 	NpcLogic.finish_topic(_g.state, "HALL", "VERONICA.notstroll")

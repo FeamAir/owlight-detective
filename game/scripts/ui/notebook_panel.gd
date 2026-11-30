@@ -13,6 +13,11 @@ var map_view: MapView
 var _tabs: VBoxContainer
 
 
+## The label key of a tab (texts 13.1: the chronicle is nb.timeline).
+static func tab_key(t: String) -> String:
+	return {"chronicle": "nb.timeline"}.get(t, "nb.tab." + t)
+
+
 func _tab_list() -> Array:
 	# v2.0 «дневник дела» (designer 6): the night chronicle, the case questions, the bag inside the notebook, chapter 1
 	var t: Array = ["case"]
@@ -46,7 +51,7 @@ func _ready() -> void:
 	close_b.pressed.connect(close)
 	_tabs.add_child(close_b)
 	for t in _tab_list():
-		var b := UiKit.button(Game.t("nb.tab." + t))
+		var b := UiKit.button(Game.t(tab_key(t)))
 		b.pressed.connect(_select.bind(t))
 		_tabs.add_child(b)
 	var scroll := TouchScroll.new()
@@ -68,7 +73,7 @@ func _select(t: String) -> void:
 	_tab = t
 	for c in _content.get_children():
 		c.queue_free()
-	_content.add_child(UiKit.label(Game.t("nb.tab." + t), UiKit.FONT_SUB + 6, UiKit.WALNUT))
+	_content.add_child(UiKit.label(Game.t(tab_key(t)), UiKit.FONT_SUB + 6, UiKit.WALNUT))
 	match t:
 		"case": _case()
 		"map": _map()
