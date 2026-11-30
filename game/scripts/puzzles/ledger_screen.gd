@@ -271,6 +271,9 @@ func check() -> void:
 			type_sum("")
 			return
 		done_steps.append("till")
+		if _keypad:
+			_keypad.queue_free()
+			_keypad = null
 		Audio.play("pen_mark")
 		show_card("", Game.t("pz.kit02.step.till") + "  " + Game.t("pz.kit02.ok") + " ✓", UiKit.LAMP)
 		active = _first_open()

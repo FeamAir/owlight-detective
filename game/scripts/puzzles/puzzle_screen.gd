@@ -277,7 +277,7 @@ func _build_confidence() -> void:
 		return
 	_conf_label = UiKit.label("", UiKit.FONT_UI - 6, UiKit.LAMP)
 	_conf_label.anchor_left = 1.0; _conf_label.anchor_right = 1.0
-	_conf_label.offset_left = -560; _conf_label.offset_right = -24; _conf_label.offset_top = 96; _conf_label.offset_bottom = 132
+	_conf_label.offset_left = -560; _conf_label.offset_right = -24; _conf_label.offset_top = 98; _conf_label.offset_bottom = 134
 	_conf_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_conf_label.add_theme_color_override("font_outline_color", UiKit.INK)
 	_conf_label.add_theme_constant_override("outline_size", 6)
@@ -326,12 +326,19 @@ func lock_pause() -> float:
 	if _back:
 		move_child(_back, -1)              # «Назад» always works
 	_lock_left = sec
-	var lk := _lock
-	get_tree().create_timer(sec).timeout.connect(func() -> void:
-		if is_instance_valid(lk):
-			lk.visible = false
-			_on_lock_end())
+	_lock_serial += 1
+	get_tree().create_timer(sec).timeout.connect(_lock_over.bind(_lock_serial))
 	return sec
+
+
+var _lock_serial := 0
+
+
+func _lock_over(serial: int) -> void:
+	if serial != _lock_serial or _lock == null:
+		return
+	_lock.visible = false
+	_on_lock_end()
 
 
 ## Subclasses: the pause is over (the mechanism settled back).
@@ -418,9 +425,7 @@ func _show_undo() -> void:
 	bar.add_child(b)
 	add_child(bar)
 	_undo_bar = bar
-	get_tree().create_timer(AntiBrute.undo_seconds(Game.data)).timeout.connect(func() -> void:
-		if is_instance_valid(bar):
-			bar.queue_free())
+	get_tree().create_timer(AntiBrute.undo_seconds(Game.data)).timeout.connect(bar.queue_free)
 
 
 ## Solved: stats; v2.0-C.1 / C.3 — first the reward is shown and taken (RewardView), the found text read (ReadView);

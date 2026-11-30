@@ -97,10 +97,13 @@ func _show() -> void:
 	if _flip:
 		_flip.visible = false
 	_next.visible = false
+	get_tree().create_timer(NEXT_DELAY).timeout.connect(_show_button)
+
+
+func _show_button() -> void:
 	var btn := _flip if (has_back() and not _back_side) else _next
-	get_tree().create_timer(NEXT_DELAY).timeout.connect(func() -> void:
-		if is_instance_valid(btn):
-			btn.visible = true)
+	if btn:
+		btn.visible = true
 
 
 ## «Перевернуть»: the back side (DLG-STUDY-018 / -H is Clara's thought on it).
@@ -115,16 +118,25 @@ func flip() -> void:
 
 ## «Дальше»: the sheet goes to the notebook.
 func next() -> void:
+	if _leaving:
+		return
 	if has_back() and not _back_side:
 		flip()
 		return
+	_leaving = true
 	Game.state.give(doc_id)
 	_toast.text = Game.t("ui.added_notebook", {"item": title_of(doc_id)})
 	_next.visible = false
 	Audio.play("page_turn")
-	get_tree().create_timer(0.8).timeout.connect(func() -> void:
-		read.emit()
-		close())
+	get_tree().create_timer(0.8).timeout.connect(_leave)
+
+
+var _leaving := false
+
+
+func _leave() -> void:
+	read.emit()
+	close()
 
 
 ## Android Back: reading is never skipped by accident — Back works like «Дальше» once it is shown.

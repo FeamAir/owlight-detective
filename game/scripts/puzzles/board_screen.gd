@@ -30,12 +30,12 @@ func _setup_puzzle() -> void:
 		pr = BoardLogic.new_progress()
 		Game.state.puzzle_progress[pz] = pr
 	var paper := Panel.new()
-	paper.anchor_left = 0.01; paper.anchor_right = 0.70; paper.anchor_top = 0.13; paper.anchor_bottom = 0.84
+	paper.anchor_left = 0.01; paper.anchor_right = 0.70; paper.anchor_top = 0.19; paper.anchor_bottom = 0.84
 	paper.add_theme_stylebox_override("panel", UiKit.paper_box())
 	paper.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(paper)
 	var sc := TouchScroll.new()
-	sc.anchor_left = 0.02; sc.anchor_right = 0.69; sc.anchor_top = 0.14; sc.anchor_bottom = 0.83
+	sc.anchor_left = 0.02; sc.anchor_right = 0.69; sc.anchor_top = 0.2; sc.anchor_bottom = 0.83
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(sc)
 	_left = VBoxContainer.new()
@@ -43,7 +43,7 @@ func _setup_puzzle() -> void:
 	_left.add_theme_constant_override("separation", 10)
 	sc.add_child(_left)
 	var rv := VBoxContainer.new()
-	rv.anchor_left = 0.71; rv.anchor_right = 0.99; rv.anchor_top = 0.13; rv.anchor_bottom = 0.84
+	rv.anchor_left = 0.71; rv.anchor_right = 0.99; rv.anchor_top = 0.19; rv.anchor_bottom = 0.84
 	add_child(rv)
 	_right_title = UiKit.label("", UiKit.FONT_UI - 6, UiKit.LAMP)
 	rv.add_child(_right_title)
@@ -300,8 +300,9 @@ func _sentence(b: Dictionary, stamped: bool) -> Control:
 		return UiKit.label(tpl, UiKit.FONT_UI - 8, UiKit.INK)
 	var flow := HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	flow.add_theme_constant_override("h_separation", 8)
 	var parts := tpl.split("{gap}")
-	flow.add_child(UiKit.label(parts[0], UiKit.FONT_UI - 8, UiKit.INK))
+	_words(flow, parts[0])
 	var key := str(b["key"])
 	var got := str(pr["fills"].get(key, ""))
 	var shape: String = {"clue": "▭", "time": "◷", "when": "↔", "place": "⌂", "person": "☺", "person_teapot": "☺",
@@ -315,8 +316,17 @@ func _sentence(b: Dictionary, stamped: bool) -> Control:
 	btn.pressed.connect(pick_blank.bind(key))
 	flow.add_child(btn)
 	if parts.size() > 1:
-		flow.add_child(UiKit.label(parts[1], UiKit.FONT_UI - 8, UiKit.INK))
+		_words(flow, parts[1])
 	return flow
+
+
+## A sentence of the report flows word by word around its blank (RU and EN alike).
+func _words(flow: HFlowContainer, text: String) -> void:
+	for w in text.split(" ", false):
+		var l := UiKit.label(w, UiKit.FONT_UI - 8, UiKit.INK)
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		flow.add_child(l)
 
 
 func pick_blank(key: String) -> void:

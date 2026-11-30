@@ -20,7 +20,7 @@ var _cloth: Control
 var _take_btn: Button
 var _all_btn: Button
 var _toast: Label
-var _item_rects: Dictionary = {}
+var _item_btns: Dictionary = {}
 
 
 func setup(give_items: Array, read_ids: Array = [], caption_text: String = "", is_pickup: bool = false) -> RewardView:
@@ -62,7 +62,7 @@ static func puzzle_reads(pz: String, level: String) -> Array:
 
 
 func _ready() -> void:
-	add_child(UiKit.dim_layer(0.45))
+	add_child(UiKit.dim_layer(0.72))
 	var cap := UiKit.label(caption if caption != "" else _default_caption(), UiKit.FONT_SUB, UiKit.LAMP)
 	cap.anchor_left = 0.0; cap.anchor_right = 1.0
 	cap.offset_left = 260; cap.offset_right = -260; cap.offset_top = 20; cap.offset_bottom = 90
@@ -75,12 +75,33 @@ func _ready() -> void:
 	_cloth.anchor_left = 0.24; _cloth.anchor_right = 0.76; _cloth.anchor_top = 0.2; _cloth.anchor_bottom = 0.74
 	_cloth.mouse_filter = Control.MOUSE_FILTER_STOP
 	_cloth.draw.connect(_draw_cloth)
-	_cloth.gui_input.connect(_cloth_input)
 	add_child(_cloth)
+	var row := HBoxContainer.new()
+	UiKit.full_rect(row)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 40)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cloth.add_child(row)
+	for it in items:
+		var v := VBoxContainer.new()
+		v.alignment = BoxContainer.ALIGNMENT_CENTER
+		var b := TextureButton.new()
+		b.texture_normal = Game.data.texture("items", str(Game.data.item(it).get("inspect", {}).get("asset", "")))
+		b.ignore_texture_size = true
+		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+		b.custom_minimum_size = Vector2(220, 220) if items.size() < 3 else Vector2(170, 170)
+		b.pressed.connect(take.bind(str(it)))          # a tap on the thing — the same as «Взять»
+		v.add_child(b)
+		var l := UiKit.label(Game.t(str(Game.data.item(it).get("name_key", it))), UiKit.FONT_UI - 6, UiKit.IVORY)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		v.add_child(l)
+		row.add_child(v)
+		_item_btns[str(it)] = b
 	_take_btn = UiKit.button(Game.t("ui.take"), 260, true)
 	_take_btn.anchor_left = 1.0; _take_btn.anchor_right = 1.0; _take_btn.anchor_top = 1.0; _take_btn.anchor_bottom = 1.0
 	_take_btn.offset_left = -284; _take_btn.offset_right = -24; _take_btn.offset_top = -24 - UiKit.BIG_TAP; _take_btn.offset_bottom = -24
 	_take_btn.pressed.connect(take_next)
+	_take_btn.visible = not items.is_empty()
 	add_child(_take_btn)
 	if items.size() >= 3:
 		_all_btn = UiKit.button(Game.t("ui.take_all"), 260, false)
@@ -140,12 +161,21 @@ func take(item: String) -> void:
 	Game.state.set_flag("taken." + str(item))
 	Audio.play("key_taken")
 	_toast.text = Game.t("ui.added_bag", {"item": Game.t(str(Game.data.item(item).get("name_key", item)))})
+	if _item_btns.has(item):
+		var b: TextureButton = _item_btns[item]
+		b.disabled = true
+		b.modulate = Color(0.25, 0.12, 0.13, 0.9)       # the dent in the velvet where it lay
 	_cloth.queue_redraw()
 	if remaining().is_empty():
 		_take_btn.visible = false
 		if _all_btn:
 			_all_btn.visible = false
-		get_tree().create_timer(0.6).timeout.connect(_after_taken)
+		if not _leaving:
+			_leaving = true
+			get_tree().create_timer(0.6).timeout.connect(_after_taken)
+
+
+var _leaving := false
 
 
 func take_next() -> void:
@@ -166,52 +196,22 @@ func _after_taken() -> void:
 
 
 func _read_next() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
 	if reads.is_empty():
 		done.emit()
 		close()
 		return
 	var id := str(reads.pop_front())
 	var rv := ReadView.new().setup(id)
-	rv.read.connect(func() -> void:
-		if is_inside_tree():
-			_read_next())
+	rv.read.connect(_read_next)
 	add_child(rv)
-
-
-func _cloth_input(ev: InputEvent) -> void:
-	if not TapCatcher.is_tap(ev):
-		return
-	for it in _item_rects:
-		if (_item_rects[it] as Rect2).has_point(ev.position):
-			accept_event()
-			take(str(it))
-			return
 
 
 func _draw_cloth() -> void:
 	var r := Rect2(Vector2.ZERO, _cloth.size)
 	_cloth.draw_rect(r, VELVET)
 	_cloth.draw_rect(r, UiKit.BRASS, false, 4.0)
-	var n := maxi(1, items.size())
-	var cell := minf(r.size.x / n, r.size.y) * 0.8
-	_item_rects.clear()
-	var font := ThemeDB.fallback_font
-	for i in items.size():
-		var it := str(items[i])
-		var c := Vector2(r.size.x * (i + 0.5) / n, r.size.y * 0.45)
-		var ir := Rect2(c - Vector2(cell, cell) * 0.5, Vector2(cell, cell))
-		_item_rects[it] = ir
-		if _taken.has(it):
-			# the empty dent in the velvet where it lay
-			_cloth.draw_rect(ir.grow(-cell * 0.12), VELVET.darkened(0.35))
-			_cloth.draw_rect(ir.grow(-cell * 0.12), Color(0, 0, 0, 0.5), false, 3.0)
-			continue
-		var tex := Game.data.texture("items", str(Game.data.item(it).get("inspect", {}).get("asset", "")))
-		if tex:
-			_cloth.draw_texture_rect(tex, ir, false)
-		_cloth.draw_arc(ir.get_center() + Vector2(cell * 0.25, -cell * 0.25), cell * 0.06, 0, TAU, 12, Color(1, 0.95, 0.8, 0.9), 3.0)
-		_cloth.draw_string(font, Vector2(ir.position.x - 40, ir.end.y + 34), Game.t(str(Game.data.item(it).get("name_key", it))),
-			HORIZONTAL_ALIGNMENT_CENTER, ir.size.x + 80, 24, UiKit.IVORY)
 
 
 ## For checks: is the take still waiting.

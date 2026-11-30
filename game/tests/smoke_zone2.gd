@@ -199,14 +199,17 @@ func _reward_flow(scr: Node) -> void:
 		if i == 0:
 			await _frames(3)
 			await _shot("%s_%s_reward" % [scr.pz, _g.state.difficulty])
+		if not is_instance_valid(rv) or rv.is_queued_for_deletion():
+			continue
 		if rv.waiting():
 			rv.take_all()
 		var read: Node = _find(rv, "ReadView")
-		if read:
+		if read and not read.is_queued_for_deletion():
 			await _frames(2)
 			if i < 3:
 				await _shot("%s_%s_read" % [scr.pz, _g.state.difficulty])
-			read.next()
+			if is_instance_valid(read):
+				read.next()
 		await create_timer(0.3).timeout
 	await _frames(2)
 	# Clara's conclusion after a read text (C.3): its own «Дальше» before the solve card
