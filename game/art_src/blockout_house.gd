@@ -1054,7 +1054,7 @@ func _corridor() -> void:
 	# (a shadow passes along it: fx anchor FX-FELIX-STRIP for the engine), a brass name plate at eye level
 	_obj = "felix_light"
 	box(fd + Vector3(0.0, 0.02, 0), Vector3(0.05, 0.03, 0.9), LAMP, 0.0, false, 3.0)
-	box(fd + Vector3(-0.12, 0.004, 0), Vector3(0.22, 0.004, 0.86), LAMP, 0.0, false, 0.8)
+	box(fd + Vector3(-0.1, 0.004, 0), Vector3(0.18, 0.004, 0.84), Color("#C89850"), 0.0, false, 0.6)
 	_obj = "felix_plate"
 	box(fd + Vector3(-0.035, 1.5, 0), Vector3(0.01, 0.07, 0.2), BRASS, 0.0, false, 0.15)
 	box(fd + Vector3(-0.041, 1.5, 0), Vector3(0.004, 0.015, 0.14), Color("#3A2A1E"), 0.0, false)    # engraved name (engine text)
@@ -1680,7 +1680,7 @@ func _study() -> void:
 			[cp + Vector3(0, 0.06, 0), 0.1], [ts + Vector3(0, 0.01, 0), 0.15], [pt + Vector3(0, 0.1, 0), 0.1],
 			[dk + Vector3(-0.48, 0.62, 0.15), 0.2]]:
 		var tp: Vector3 = tgt[0]
-		_accent(tp, float(tgt[1]), tp + Vector3(-1.1, 1.0, 0.0), 2.4)
+		_accent(tp, float(tgt[1]), tp + Vector3(-1.1, 1.0, 0.0), 1.0 if tp.y < F + 0.7 else 2.4)
 	# the hand mirror stays at the blotter after STUDY-03 (values PZ-STUDY-03.all.mirror_left_on): layer, shown after
 	take_begin("IT-HAND-MIRROR", "desk", ["VP-STUDY-1"], ["cu_study_desk", "cu_study_blotter"])
 	_mirror(bl + Vector3(-0.18, 0.02, -0.38))
@@ -1882,10 +1882,10 @@ func _workshop_photo() -> void:
 	capsule(w + Vector3(0.0, 3.15, -0.8), w + Vector3(0.0, 2.5, -0.8), 0.01, _mat(Color("#2A2420")))
 	cyl(w + Vector3(0.0, 2.35, -0.8), 0.25, 0.16, Color("#3A3A34"), false, 16, 0.08)
 	_obj = "lamp_shadow"
-	box(w + Vector3(0.45, 1.9, -2.44), Vector3(0.6, 0.35, 0.01), wall.darkened(0.25), 0.0, false)
+	box(w + Vector3(0.35, 2.75, -2.44), Vector3(0.5, 0.3, 0.01), wall.darkened(0.35), 0.0, false)
 	_only(["state:copy_hard"])
-	box(w + Vector3(-0.45, 1.9, -2.435), Vector3(0.6, 0.35, 0.01), wall.darkened(0.3), 0.0, false)
-	box(w + Vector3(0.45, 1.9, -2.435), Vector3(0.6, 0.35, 0.01), wall, 0.0, false)                        # painted over
+	box(w + Vector3(-0.35, 2.75, -2.435), Vector3(0.5, 0.3, 0.01), wall.darkened(0.4), 0.0, false)
+	box(w + Vector3(0.35, 2.75, -2.435), Vector3(0.5, 0.3, 0.01), wall, 0.0, false)                        # painted over
 	_geo = room
 	_obj = ""
 	# the workbench, the vice (vice_handle), tools, two mugs (two_mugs_one_man), the crate with marks (crate_year)
@@ -1902,24 +1902,24 @@ func _workshop_photo() -> void:
 	box(w + Vector3(1.05, 1.05, -0.75), Vector3(0.35, 0.02, 0.02), Color("#2A2A2A"), 0.0, false)          # handle horizontal
 	_geo = room
 	_obj = "two_mugs_one_man"
-	for mx in [-1.05, -0.85]:
-		cyl(w + Vector3(mx, 0.95, -0.95), 0.05, 0.11, Color("#D8D0BE"), false, 14)
+	for mx in [-0.15, 0.03]:
+		cyl(w + Vector3(mx, 0.95, -0.9), 0.05, 0.11, Color("#D8D0BE"), false, 14)
 	_obj = "crate_year"
-	box(w + Vector3(1.9, 0.3, -0.4), Vector3(0.6, 0.6, 0.5), Color("#8A6A48"), 0.0, false)
+	box(w + Vector3(1.5, 0.3, -0.4), Vector3(0.6, 0.6, 0.5), Color("#8A6A48"), 0.0, false)
 	_only(["state:photo_orig"])
 	for k in 4:
-		disc(w + Vector3(1.72 + k * 0.12, 0.35, -0.145), 0.035, 0.01, 180.0, Color("#2A2420"))
+		disc(w + Vector3(1.32 + k * 0.12, 0.35, -0.145), 0.035, 0.01, 180.0, Color("#2A2420"))
 	_geo = room
 	_only(PHOTO_COPIES)
 	for k in 3:
-		disc(w + Vector3(1.78 + k * 0.12, 0.35, -0.145), 0.035, 0.01, 180.0, Color("#2A2420"))
+		disc(w + Vector3(1.38 + k * 0.12, 0.35, -0.145), 0.035, 0.01, 180.0, Color("#2A2420"))
 	_geo = room
 	_obj = ""
-	# floor seam behind the bench (floorboard_seam: on the hard copy a lighter retouched patch)
+	# floor seam in front of the bench (floorboard_seam: on the hard copy a lighter retouched patch)
 	_obj = "floorboard_seam"
-	box(w + Vector3(-1.0, 0.003, -0.55), Vector3(0.8, 0.004, 0.3), plank, 0.0, false)
+	box(w + Vector3(0.05, 0.003, -0.3), Vector3(0.6, 0.004, 0.25), plank, 0.0, false)                  # clear of the shadow
 	_only(["state:copy_hard"])
-	box(w + Vector3(-1.0, 0.006, -0.55), Vector3(0.8, 0.004, 0.3), plank.lightened(0.25), 0.0, false)
+	box(w + Vector3(0.05, 0.006, -0.3), Vector3(0.6, 0.004, 0.25), plank.lightened(0.25), 0.0, false)
 	_geo = room
 	_obj = ""
 	# the two masters: Tarn (right, cap) stays; the second master at the bench (worker) is gone on the copy — on normal
@@ -1945,11 +1945,12 @@ func _workshop_photo() -> void:
 	ghost.get_parent().remove_child(ghost)
 	_geo.add_child(ghost)
 	for c in ghost.get_children():
-		if c is GeometryInstance3D:
+		var is_disc: bool = c is MeshInstance3D and (c as MeshInstance3D).mesh is CylinderMesh and ((c as MeshInstance3D).mesh as CylinderMesh).height < 0.01
+		if c is GeometryInstance3D and not is_disc:        # the man is gone, his shadow on the floor stays
 			(c as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	_geo = room
 	_obj = "worker_shadow_left"
-	box(w + Vector3(-0.35, 0.004, -0.1), Vector3(0.9, 0.004, 0.6), plank, 0.0, false)                    # the shadow's patch (zone)
+	box(w + Vector3(-0.75, 0.004, -0.55), Vector3(0.8, 0.004, 0.5), plank, 0.0, false)                   # the shadow's patch (zone)
 	_obj = ""
 	# light: a low sun through the window (long shadows to the right), soft fill, the lamp
 	_spot(w + Vector3(-2.4, 2.6, -3.5), w + Vector3(0.2, 0.0, 0.3), Color("#FFF0D8"), 9.0, 50.0, true, 9.0)
@@ -2116,7 +2117,7 @@ func _house_closeups() -> void:
 	hcu("cu_liv_box", Vector3(-5.82, F + 2.45, face - 0.85), Vector3(-5.82, F + 2.0, face - 0.16), 34.0, ["liv"], "VP-LIV-1")
 	hcu("cu_liv_mirror", Vector3(-7.22, F + 2.35, face - 0.8), Vector3(-7.22, F + 2.05, face - 0.2), 30.0, ["liv"], "VP-LIV-1")
 	hcu("cu_liv_basket", Vector3(-7.4, F + 1.3, face - 1.45), Vector3(-7.75, F + 0.45, face - 0.35), 40.0, ["liv"], "VP-LIV-1")
-	hcu("cu_liv_album", Vector3(-13.45, F + 1.75, -81.0), Vector3(-14.23, F + 0.8, -81.0), 46.0, ["liv"], "state:album_open")
+	hcu("cu_liv_album", Vector3(-13.6, F + 1.45, -81.0), Vector3(-14.23, F + 0.8, -81.0), 36.0, ["liv"], "state:album_open")
 	hcu("cu_liv_box_open", Vector3(-5.82, F + 2.55, face - 0.95), Vector3(-5.82, F + 2.0, face - 0.3), 34.0, ["liv"], "state:box_open")
 	hcu("cu_liv_frame", Vector3(-13.8, F + 1.75, -81.0), Vector3(-15.0 + TX + 0.04, F + 1.75, -81.0), 34.0, ["liv"], "VP-LIV-2")
 	hcu("cu_liv_bellcord", Vector3(-9.0, F + 1.6, -80.6), Vector3(-9.3, F + 1.8, -78.2), 52.0, ["liv"], "VP-LIV-2")

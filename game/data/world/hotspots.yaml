@@ -198,7 +198,7 @@ hotspots:
         lines: [DLG-HALL-014B, DLG-HALL-014C]
   - id: HS-HALL-PHONE
     vp: VP-HALL-1
-    pos: { yaw: 13.3, pitch: -0.7, size_deg: 9.9 }
+    pos: { yaw: 12.3, pitch: -0.3, size_deg: 9.9 }
     action: {kind: closeup, asset: cu_hall_phone, subviews: [phone, bus_schedule], autosnap: {all: SNAP-BUS-SCHEDULE}}
     on_first: {lines: [DLG-HALL-013, DLG-HALL-012], set: [seen.bus_schedule]}
   - id: HS-HALL-PAINTING
@@ -259,7 +259,7 @@ hotspots:
     on_first: {question: Q-TOWER}
   - id: HS-STUDY-MIDNIGHT
     vp: VP-STUDY-1
-    pos: { yaw: 344.4, pitch: -11.3, size_deg: 12.1 }
+    pos: { yaw: 359, pitch: -9.9, size_deg: 11 }
     min_touch_dp: 56                  # QA m6: key small item — touch ≥ 56 dp
     priority: 2
     action:
@@ -272,7 +272,7 @@ hotspots:
     on_first: {line_if: {when: {not_flag: seen.midnight_sketch}, line: DLG-STUDY-002}}
   - id: HS-STUDY-DESK
     vp: VP-STUDY-1
-    pos: { yaw: 0, pitch: -15.5, size_deg: 39.3 }
+    pos: { yaw: 3.2, pitch: -15.5, size_deg: 39.2 }
     action:
       kind: closeup
       asset: cu_study_desk
@@ -476,7 +476,16 @@ hotspots:
     vp: VP-DIN-1
     pos: { yaw: 332.7, pitch: -3.7, size_deg: 9.8 }
     badge: hand                         # spec 1.3: «ладонь»
-    action: {kind: locked, gate: GT-P16, line: DLG-BILJ-005, lines: [DLG-BILJ-005B, DLG-BILJ-005C], boundary: true}
+    action:
+      kind: locked
+      gate: GT-P16
+      line: DLG-BILJ-005
+      lines: [DLG-BILJ-005B, DLG-BILJ-005C]
+      boundary: true
+      states:                           # v2.0 (spec 5.11 v2): on hard, after the first touch — Julian's theory
+      - when: [difficulty.hard, line.DLG-BILJ-005, {not_flag: heard.JULIAN.theory}]
+        kind: door_dialog
+        dialog: BILJDOOR
   - id: HS-KIT-BELLBOARD
     vp: VP-KIT-1
     pos: { yaw: 358.1, pitch: 7.3, size_deg: 14.8 }

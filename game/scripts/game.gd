@@ -81,7 +81,13 @@ func line(id: String, params: Dictionary = {}) -> String:
 	return data.line_text(id, lang(), params)
 
 
+## v2.0 (owner note 1): lines heard through a closed door — the speaker is «Голос за дверью» (ui.speaker.voice_door).
+var voice_lines := {}
+
+
 func speaker_name(line_id: String) -> String:
+	if voice_lines.has(line_id):
+		return t("ui.speaker.voice_door")
 	var ln := data.line(line_id)
 	var sp := str(ln.get("speaker_id", ""))
 	if sp == "CLARA" and ln.get("style") == "thought":

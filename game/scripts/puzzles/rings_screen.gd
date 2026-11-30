@@ -4,8 +4,9 @@ extends Zone2PuzzleScreen
 ## cups (the third place empty — Tarn's cup is in the study). The window on top shows one segment of each ring; motifs
 ## differ by FORM. A swipe along a ring (or a tap on its left / right half) turns it one segment with a click (UI-TUT-16;
 ## ring band ≥ 64 dp); the pins drag the driven ring (links). «Сброс» (pz.reset). On the left the snapshot of the cup
-## border from the study (SNAP-STUDY-CUP, «источник рядом»). The lock opens by itself on Tarn's border; easy — a flag
-## drops at a ring that is right. Logic — RingsLogic.
+## border from the study (SNAP-STUDY-CUP, «Рядом» by level, v2.0-C.4). v2.0 5.6: the lock never opens by itself —
+## the latch «Потянуть» checks; wrong → the rings back to the start (normal, hard) + a pause; easy — a flag drops at a
+## ring that is right. «Сбросить» — the rings to the start. Logic — RingsLogic.
 
 var pos: Array = [0, 0, 0]
 var _drag_ring := -1
@@ -17,13 +18,53 @@ func _setup_puzzle() -> void:
 	set_title(Game.t("pz.din01.title"))
 	var pr := progress({"pos": [0, 0, 0]})
 	pos = pr["pos"]
-	set_tray(Array(_v.get("photo_tray", ["SNAP-STUDY-CUP"])))
-	add_action_button(Game.t("pz.reset"), 240).pressed.connect(reset)
+	set_sources(Array(_v.get("sources", ["SNAP-STUDY-CUP"])))
+	add_action_button(Game.t("pz.din01.pull"), 260).pressed.connect(pull)
 
 
 func _ready() -> void:
 	super._ready()
+	add_reset_button()
 	tutorial_once("UI-TUT-16")
+
+
+## «Потянуть» (check: latch): the only check.
+func pull() -> void:
+	if _done or locked():
+		return
+	if not source_ready():
+		show_card("", Game.t("pz.tray.missing"), UiKit.LAMP)
+		return
+	if RingsLogic.is_open(_v, pos):
+		right_action()
+		Audio.play("lock_open")
+		finish()
+		redraw()
+		return
+	Audio.play("lock_wrong")
+	wrong("shelf_cup" if RingsLogic.shelf_cup(_v, pos) >= 0 else "other")
+	if AntiBrute.wrong_resets_input(Game.data, level()):
+		_reset_stage()
+	lock_pause()
+	redraw()
+
+
+func _stage_dirty() -> bool:
+	return pos != [0, 0, 0]
+
+
+func _reset_snapshot() -> Variant:
+	return pos.duplicate()
+
+
+func _reset_restore(snap: Variant) -> void:
+	pos = Array(snap)
+	Game.state.puzzle_progress[pz] = {"pos": pos}
+	redraw()
+
+
+func _reset_stage() -> void:
+	reset()
 
 
 func centre() -> Vector2:
@@ -42,16 +83,13 @@ func ring_radius(i: int) -> Vector2:
 func turn(ring: int, step: int) -> void:
 	if _done:
 		return
-	var r := RingsLogic.turn(_v, pos, ring, step)
+	if locked():
+		return
+	RingsLogic.turn(_v, pos, ring, step)
 	Audio.play("lock_drum")
 	Game.state.puzzle_progress[pz] = {"pos": pos}
-	if r["open"]:
-		Audio.play("lock_open")
-		finish()
-	elif r["rule"] != "":
-		wrong(r["rule"])
-	else:
-		hide_card()
+	hide_card()
+	refresh_reset()
 	redraw()
 
 
@@ -61,6 +99,7 @@ func reset() -> void:
 	pos = [0, 0, 0]
 	Game.state.puzzle_progress[pz] = {"pos": pos}
 	hide_card()
+	refresh_reset()
 	redraw()
 
 

@@ -703,17 +703,17 @@ func _gatehouse() -> void:
 	# behind the glass: six hooks, one key «Кабинет» with a white tag, pale outlines of the keys taken away
 	for q in 6:
 		var hz := kb.z - 0.22 + q * 0.088
-		cyl(kb + Vector3(-0.05, 0.24, hz - kb.z), 0.008, 0.03, BRASS, false, 6)
+		cyl(kb + Vector3(-0.084, 0.24, hz - kb.z), 0.008, 0.03, BRASS, false, 6)
 		if q == 2:
 			continue
-		box(kb + Vector3(-0.075, 0.12, hz - kb.z), Vector3(0.004, 0.16, 0.035), PLASTER.lightened(0.15), 0.0, false)
+		box(kb + Vector3(-0.082, 0.12, hz - kb.z), Vector3(0.004, 0.16, 0.035), PLASTER.lightened(0.15), 0.0, false)
 	var key_z := kb.z - 0.22 + 2 * 0.088
 	# the key «Кабинет» is a separate layer (taken in GATE-03 → the hook is empty everywhere)
 	take_begin("IT-STUDY-KEY", "keybox", ["VP-GATE-2"], ["cu_gate_keybox_open"])
-	torus_at(Vector3(kb.x - 0.06, kb.y + 0.2, key_z), 0.012, 0.026, _mat2(BRASS, 0.3, 0.8))
-	box(Vector3(kb.x - 0.06, kb.y + 0.12, key_z), Vector3(0.008, 0.12, 0.012), BRASS, 0.0, false)
-	box(Vector3(kb.x - 0.06, kb.y + 0.07, key_z + 0.012), Vector3(0.008, 0.02, 0.02), BRASS, 0.0, false)
-	box(Vector3(kb.x - 0.065, kb.y + 0.14, key_z + 0.035), Vector3(0.004, 0.06, 0.04), IVORY, 0.0, false, 0.2)
+	torus_at(Vector3(kb.x - 0.088, kb.y + 0.2, key_z), 0.012, 0.026, _mat2(BRASS, 0.3, 0.8))
+	box(Vector3(kb.x - 0.088, kb.y + 0.12, key_z), Vector3(0.008, 0.12, 0.012), BRASS, 0.0, false)
+	box(Vector3(kb.x - 0.088, kb.y + 0.07, key_z + 0.012), Vector3(0.008, 0.02, 0.02), BRASS, 0.0, false)
+	box(Vector3(kb.x - 0.0885, kb.y + 0.14, key_z + 0.035), Vector3(0.004, 0.06, 0.04), IVORY, 0.0, false, 0.2)
 	take_end()
 	anchor("HS-GATE-KEYBOX", kb + Vector3(-0.1, 0, 0), ["VP-GATE-2"], 0.42)
 	# lamp over the keybox

@@ -171,6 +171,7 @@ func _build() -> void:
 
 func _ready() -> void:
 	super._ready()
+	add_reset_button()
 	_card_at_top = true
 	_card_top = 296.0                 # over the wind band: the dates, the ticks and the rain stay visible
 	_place_card()
@@ -424,6 +425,7 @@ func tap_tape_hour(h: float) -> String:
 
 
 func _refresh() -> void:
+	refresh_reset()
 	var sel_style := _compact(UiKit.BRASS.darkened(0.35), UiKit.LAMP, 5)
 	var norm := _compact(UiKit.LAKE_DUSK.lerp(UiKit.INK, 0.3), UiKit.BRASS, 2)
 	var hov := _compact(UiKit.LAKE_DUSK.lerp(UiKit.BRASS, 0.25), UiKit.LAMP, 2)
@@ -699,3 +701,25 @@ func hide_card() -> void:
 	super.hide_card()
 	if _picked:
 		_picked.visible = true
+
+
+# ------------------------------------------------------------ v2.0: «Сбросить» (slice-01-spec 16.2)
+
+func _stage_dirty() -> bool:
+	return not selected.is_empty() or conclusion != ""
+
+
+func _reset_snapshot() -> Variant:
+	return {"selected": selected.duplicate(), "conclusion": conclusion}
+
+
+func _reset_restore(snap: Variant) -> void:
+	selected = Array(snap["selected"])
+	conclusion = str(snap["conclusion"])
+	_refresh()
+
+
+func _reset_stage() -> void:
+	selected = []
+	conclusion = ""
+	_refresh()

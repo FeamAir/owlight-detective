@@ -29,20 +29,25 @@ static func house_hotspot(data: GameData, hs_id: String) -> bool:
 static func tap_kind(st: GameState, hs_id: String, a: Dictionary, res: Dictionary) -> bool:
 	match str(a.get("kind", "")):
 		"take":
+			# v2.0-C.1 (owner notes 5, 11): the pick-up card — «Взять» / «Оставить»; the thing vanishes when taken
 			var it := str(a.get("item", ""))
 			res["kind"] = "line"
 			Interactions._add_line(res, a.get("line"))
 			if it != "" and not st.has("taken." + it):
-				st.set_flag("taken." + it)
-				if st.give(it) != "":
-					res["given"].append(it)
+				res["kind"] = "pickup"
+				res["item"] = it
 			return true
 		"door":
 			open_door(st, a, res, hs_id)
 			return true
 		"zone_end":
 			if st.cond_ok(a.get("requires")):
-				zone_end(st, hs_id, res)
+				if end_ready(st):
+					zone_end(st, hs_id, res)
+				else:
+					# v2.0-B.3: this door is open, the other branch is not done — one line, the door stays shut
+					res["kind"] = "line"
+					Interactions._add_line(res, early_line(st, hs_id))
 			else:
 				var el: Dictionary = a.get("else", {})
 				res["kind"] = "locked"
@@ -52,9 +57,13 @@ static func tap_kind(st: GameState, hs_id: String, a: Dictionary, res: Dictionar
 			if st.cond_ok(a.get("when")):
 				res["kind"] = "talk"
 				res["dialog"] = str(a.get("dialog", ""))
+				res["knock"] = bool(a.get("knock", false))
 			else:
 				res["kind"] = "locked"
-				Interactions._add_line(res, door_line(st, hs_id, a.get("else", {})))
+				var el: Dictionary = a.get("else", {})
+				if bool(el.get("knock", false)):
+					res["knock"] = true          # owner note 1: Clara knocks first (UI-KNOCK), then her thought
+				Interactions._add_line(res, door_line(st, hs_id, el))
 			return true
 	return false
 
@@ -110,6 +119,19 @@ static func open_door(st: GameState, door: Dictionary, res: Dictionary, key: Str
 
 static func end_cfg(data: GameData) -> Dictionary:
 	return slice2(data).get("end", {})
+
+
+## v2.0-B.3: the zone ends only after both branches (the clock and Veronica's word).
+static func end_ready(st: GameState) -> bool:
+	return st.requirements_met({"requires": end_cfg(st.data).get("requires", {})})
+
+
+## The line of an open end door while the other branch is not done (DLG-END2-010 / 011).
+static func early_line(st: GameState, hs_id: String) -> Variant:
+	for e in end_cfg(st.data).get("early_lines", []):
+		if str(e.get("tap", "")) == hs_id:
+			return e.get("line")
+	return null
 
 
 ## Exits of the end that are open now (by hotspot).
@@ -199,10 +221,10 @@ static func update(st: GameState, from: String = "") -> Dictionary:
 	if not cl.is_empty() and not st.clues.has("CL-BARREL") and st.has("seen.alley_barrel") \
 			and st.documents.has("DOC-MARTHA-LEDGER"):
 		if st.give("CL-BARREL") != "":
+			# v2.0-B.4: one neutral line when the second of the two facts is known, wherever the player is
 			out["given"].append("CL-BARREL")
-			var order: Dictionary = cl.get("line_by_order", {})
-			if from != "HS-ALLEY-BARREL":
-				out["lines"].append(str(order.get("ledger_last", "DLG-KIT-110")))
+			if str(cl.get("line", "")) != "":
+				out["lines"].append(str(cl["line"]))
 	var case_v := st.data.values("PZ-CASE-01", st.difficulty)
 	# S-08: three board cards in the notebook — once in the house (zone 1 has no board yet)
 	if in_house(st) and not st.has("seen.board_cards3") and BoardLogic.board_cards_owned(case_v, st.clues) >= 3:

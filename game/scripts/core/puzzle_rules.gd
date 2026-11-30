@@ -30,6 +30,10 @@ static func feedback(rule: String, level: String, node: Dictionary, n: int = 0, 
 			out["line"] = line             # zone 2: «Верно N из M» + the level's line when the rule has one (KIT-02 N1, CASE-01 N1)
 		"line_only":
 			out["line"] = line
+		"confidence":                      # v2.0-C.2: «Неверно» (+ the level's line, if any) and −1 «уверенности»
+			out["ui"] = "UI-FB-WRONG"
+			out["line"] = line
+			out["confidence"] = true
 		"wrong":
 			out["ui"] = "UI-FB-WRONG"
 		"none":

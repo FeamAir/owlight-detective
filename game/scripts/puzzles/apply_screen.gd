@@ -2,8 +2,9 @@ class_name ApplyScreen
 extends Zone2PuzzleScreen
 ## PZ-STUDY-01 (T06) «Проба осадка» (slice-02-spec 5.7; Ф-I-1): the cup of Tarn (from above, 40°) or the master's
 ## teapot — a dark-brown ring of residue on light enamel (contrast ≥ 40 %). Pick the empty jar from the bag tray and
-## touch the vessel with it (UI-TUT-17; another thing — FB-GEN-02), then draw the spoon across the bottom `strokes`
-## times — the residue goes into the jar. Gives IT-SEDIMENT-JAR (its description by the branch) and CL-SEDIMENT.
+## touch the vessel with it (UI-TUT-17; another thing — FB-GEN-02), then — v2.0 5.7: an honest action, not a puzzle —
+## «Собрать осадок со дна» (pz.study01.action), ONE swipe of the spoon: the residue visibly flows into the jar →
+## «Взять» (RewardView) → DLG-STUDY-024. Gives IT-SEDIMENT-JAR (its description by the branch) and CL-SEDIMENT.
 
 var target := "cup"                 # cup / teapot (hotspots.yaml puzzle_arg)
 var jar_on := false
@@ -50,7 +51,7 @@ func use_item(it: String) -> void:
 		return
 	jar_on = true
 	hide_card()
-	show_card("", Game.t("pz.study01.stroke", {"n": 0, "m": need()}), UiKit.LAMP)
+	set_title(Game.t("pz.study01.action"))
 	redraw()
 
 
@@ -62,10 +63,16 @@ func stroke() -> void:
 	Audio.play("pen_mark")
 	if strokes >= need():
 		Game.state.set_flag("sample." + target)
-		finish()
-	else:
-		show_card("", Game.t("pz.study01.stroke", {"n": strokes, "m": need()}), UiKit.LAMP)
+		# the residue flows into the jar (0.8 s), then the jar is shown to be taken
+		var tw := create_tween()
+		tw.tween_method(func(k: float) -> void:
+			_flow = k
+			redraw(), 0.0, 1.0, 0.8)
+		tw.tween_callback(finish)
 	redraw()
+
+
+var _flow := 0.0
 
 
 func _board_input(ev: InputEvent) -> void:
@@ -85,7 +92,7 @@ func _draw_board() -> void:
 	var rad := minf(r.size.x, r.size.y) * 0.5
 	board.draw_circle(c, rad, Color(0.93, 0.92, 0.88))
 	board.draw_arc(c, rad, 0, TAU, 48, UiKit.INK, 4.0)
-	var left := 1.0 - float(strokes) / need()
+	var left := 1.0 - _flow
 	board.draw_arc(c, rad * 0.55, 0, TAU, 48, Color(0.32, 0.2, 0.1, 0.95 * left), rad * 0.18)
 	if target == "cup":
 		var cup: Array = Game.data.values("PZ-DIN-01", level()).get("tarn_cup", {}).get(level(), [])
@@ -94,4 +101,6 @@ func _draw_board() -> void:
 		var j := Rect2(r.end + Vector2(10, -160), Vector2(90, 120))
 		board.draw_rect(j, Color(0.85, 0.92, 0.95, 0.6))
 		board.draw_rect(j, UiKit.INK, false, 3.0)
-		board.draw_rect(Rect2(j.position + Vector2(0, j.size.y * (1.0 - float(strokes) / need())), Vector2(j.size.x, j.size.y * float(strokes) / need())), Color(0.32, 0.2, 0.1, 0.8))
+		board.draw_rect(Rect2(j.position + Vector2(0, j.size.y * (1.0 - _flow * 0.6)), Vector2(j.size.x, j.size.y * _flow * 0.6)), Color(0.32, 0.2, 0.1, 0.8))
+		if _flow > 0.0 and _flow < 1.0:
+			board.draw_line(c, j.get_center(), Color(0.32, 0.2, 0.1, 0.8), 10.0 * (1.0 - _flow) + 2.0)

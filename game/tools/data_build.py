@@ -115,6 +115,9 @@ def load_all(rep: Report) -> dict:
         "questions": by_id(nb.get("questions"), "id", "questions", rep),
         "goals": by_id(nb.get("goals"), "id", "goals", rep),
         "people": by_id(nb.get("people"), "id", "people", rep),
+        # v2.0 «дневник дела» (designer 6): the night chronicle, the case questions, when «Что доказывает» appears
+        "diary": {"chronicle": nb.get("chronicle") or {}, "case_questions": nb.get("case_questions") or [],
+                  "clue_proves_after": nb.get("clue_proves_after") or {}},
         "gates": by_id(load_yaml("world/gates.yaml")["gates"], "id", "gates", rep),
         "events": by_id(load_yaml("world/events.yaml")["events"], "id", "events", rep),
         "signs": by_id(load_yaml("world/signs.yaml")["signs"], "id", "signs", rep),
@@ -1100,6 +1103,10 @@ def check_solve_flow(d: dict, rep: Report) -> None:
             continue
         w = f"node {nid} on_solved_flow"
         tags = [r.get("tag") for r in fl.get("reactions") or []]
+        if n.get("kind") == "action" and not tags:
+            tags = ["clean", "story", "after_errors"]   # v2.0: an action has no reactions (spec 5.7 v2)
+        elif n.get("kind") == "action":
+            rep.err(f"{w}: an action has no REACT-* lines (spec v2.0 5.7)")
         for t in ("clean", "story", "after_errors"):
             if tags.count(t) != 1:
                 rep.err(f"{w}: needs exactly one reaction tagged {t}, got {tags.count(t)}")

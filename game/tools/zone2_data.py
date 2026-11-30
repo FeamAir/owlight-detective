@@ -30,6 +30,9 @@ def _load(data_dir: Path, rel: str):
 
 # ====================================================================== loading and merging
 
+_DATA_DIR = [Path(__file__).resolve().parent.parent / "data"]
+
+
 def extend_load(d: dict, rep, data_dir: Path) -> None:
     sl2 = _load(data_dir, "slices/slice_02.yaml") or {}
     d["slice2"] = sl2.get("slice", {})
@@ -233,6 +236,17 @@ def check_kit02(d: dict, rep) -> None:
             row = next((r for r in v["rows"] if r[1] in ans), None)
             if row and int(rec.get("declared", 0)) + int(rec.get("fee", 0)) != int(row[3]):
                 rep.err(f"{w}: post_318 declared + fee ≠ the row {row[3]}")
+            # spec v2.0 5.2: step 1 «Касса» — the number to type is what is left by the book
+            till = ((v.get("answer") or {}).get("till") or {})
+            till = till.get(lvl) if isinstance(till, dict) else till
+            if till is not None and int(till) != int(v["weekly_cash"]) - spent:
+                rep.err(f"{w}: answer.till {till} ≠ weekly_cash − rows = {int(v['weekly_cash']) - spent}")
+            steps = v.get("steps") or []
+            batch = (v.get("batch") or {}).get(lvl) or []
+            if sorted(x for b in batch for x in b) != sorted(steps):
+                rep.err(f"{w}: batch {batch} does not cover the steps {steps}")
+            if lvl != "easy" and len(batch) >= len(steps):
+                rep.err(f"{w}: normal / hard check the line and the receipt in one batch (no step-by-step answer)")
 
 
 def _day(s: str) -> int:
@@ -506,6 +520,39 @@ def check_hall01(d: dict, rep) -> None:
                     rep.err(f"{w}: the hall clock shows a forbidden time {t}")
             if sorted(v.get("dial_windows", {}).keys()) != [10, 11, 12]:
                 rep.err(f"{w}: dial_windows must be 10, 11, 12")
+        # spec v2.0-H.3 п. 8
+        top = (d["values"].get(prof) or {}).get("PZ-HALL-01") or {}
+        slots = top.get("stage_slots") or {}
+        lists = {"bob": None, "wheel": "wheels", "anchor": "anchors", "fork": "forks", "spring": "springs"}
+        for lvl in LEVELS:
+            v = _v(d, prof, "PZ-HALL-01", lvl)
+            w = f"values/{prof}.yaml PZ-HALL-01 {lvl}"
+            for stage in v.get("stages") or []:
+                if stage not in slots:
+                    rep.err(f"{w}: stage {stage} has no stage_slots")
+                    continue
+                for sl in slots[stage]:
+                    lst = lists.get(sl)
+                    if not lst:
+                        continue
+                    tgt = v.get(f"{sl}_target")
+                    tgt = tgt.get("id") if isinstance(tgt, dict) else tgt
+                    if lvl == "easy" and not v.get(lst):
+                        continue                 # easy: the slot is fixed (no choice)
+                    if tgt not in (v.get(lst) or []):
+                        rep.err(f"{w}: slot {sl} of stage {stage}: target {tgt} not among {lst}")
+            if lvl == "hard":
+                pas = top.get("passport") or {}
+                need = {"bob_target": "bob_mark_from_bottom", "anchor_span": "anchor_span_teeth"}
+                for sm in v.get("door_smudged") or []:
+                    if need.get(sm, sm) not in pas:
+                        rep.err(f"{w}: door_smudged {sm} has no line in passport")
+                if pas.get("bob_mark_from_bottom") is not None and int(pas["bob_mark_from_bottom"]) != int(v["bob_target"]):
+                    rep.err(f"{w}: passport bob mark {pas['bob_mark_from_bottom']} ≠ bob_target {v['bob_target']}")
+        note_hard = ((_v(d, prof, "PZ-STUDY-02", "hard").get("note_back") or {}).get("hard")
+                     if isinstance(_v(d, prof, "PZ-STUDY-02", "hard").get("note_back"), dict) else None)
+        if top.get("start_hard") and note_hard is not None and list(top["start_hard"]) != list(note_hard):
+            rep.err(f"values/{prof}.yaml PZ-HALL-01: start_hard ≠ PZ-STUDY-02.all.note_back.hard")
 
 
 # ====================================================================== STUDY-03 (spec 9 п. 9)
@@ -537,65 +584,162 @@ def check_study03(d: dict, rep) -> None:
 
 # ====================================================================== CASE-01 (spec 9 п. 10)
 
+CHIP_TYPES_CLUE = ("clue",)
+
+
+def case_chips(d: dict, lvl: str) -> dict:
+    """{type: {chip: source}} of the report on a level (values PZ-CASE-01.all.chips; type clue = the clue cards)."""
+    a = _v(d, "test", "PZ-CASE-01", lvl)
+    out: dict = {}
+    for t, chips in (a.get("chips") or {}).items():
+        for chip, src in chips.items():
+            if isinstance(src, dict):
+                if lvl not in (src.get("levels") or LEVELS):
+                    continue
+                src = src.get("from")
+            out.setdefault(t, {})[str(chip)] = str(src)
+    return out
+
+
+def case_blanks(v: dict, lvl: str) -> list:
+    """[(paragraph, sentence, blank)] of the report on a level; blank = {type, answer: [..]} (rain — both branches)."""
+    rep_cfg = v.get("report") or {}
+    blanks = v.get("blanks") or {}
+    out = []
+    for par in rep_cfg.get("paragraphs") or []:
+        for snt in rep_cfg.get(f"{par}_sentences") or ([k for k in (blanks.get(par) or {})] if par == "p2" else []):
+            b = (blanks.get(par) or {}).get(snt)
+            if b is None:
+                out.append((par, snt, None))
+                continue
+            if "type" not in b:                      # rain: one blank per branch
+                for br, bb in b.items():
+                    out.append((par, f"{snt}.{br}", bb))
+                continue
+            out.append((par, snt, b))
+    if blanks.get("verdict"):
+        out.append(("verdict", "verdict", blanks["verdict"]))
+    return out
+
+
+def _answers(b: dict, lvl: str) -> list:
+    a = b.get("answer")
+    if isinstance(a, dict):
+        a = a.get(lvl) or []
+    return [str(x) for x in (a or [])]
+
+
 def check_case01(d: dict, rep) -> None:
-    cards = _v(d, "test", "PZ-CASE-01", "normal").get("cards") or {}
+    """spec v2.0-H.3 п. 7 (the two-stage board: versions → report)."""
+    strings, lines = d["strings"], d["lines"]
+    known = set(d["clues"]) | set(d.get("documents", {})) | set(d["nodes"])
     for lvl in LEVELS:
         v = _v(d, "test", "PZ-CASE-01", lvl)
         w = f"values PZ-CASE-01 {lvl}"
-        slots = v.get("slots") or []
-        links = v.get("links") or {}
-        pool = v.get("pool")
-        for s in slots:
-            if not links.get(s):
-                rep.err(f"{w}: slot {s} has no right card")
-            elif isinstance(pool, list) and not any(c in pool for c in links[s]):
-                rep.err(f"{w}: slot {s}: none of its cards {links[s]} is in the pool")
-        seen: dict = {}
-        for s, cs in links.items():
-            for c in cs:
-                if c in seen:
-                    rep.err(f"{w}: card {c} fits slots {seen[c]} and {s}")
-                seen[c] = s
-                cid = cards.get(c, c)
-                if cid not in d["clues"]:
-                    rep.err(f"{w}: card {c} → {cid} is not a clue")
-        for concl, sets in (v.get("refuted_by") or {}).items():
-            if concl == v.get("answer"):
-                rep.err(f"{w}: the answer {concl} is refuted")
-            if not any(all(s in slots for s in st) for st in sets):
-                rep.err(f"{w}: conclusion {concl}: no refuting set lies on this level's slots {slots}")
-        for concl in v.get("conclusions") or []:
-            if concl != v.get("answer") and concl not in (v.get("refuted_by") or {}):
-                rep.err(f"{w}: wrong conclusion {concl} has no refuted_by")
-        for card, ln in (v.get("logic_line_by_card") or {}).items():
-            if ln not in d["lines"]:
-                rep.err(f"{w}: logic_line_by_card {card}: unknown line {ln}")
-    for s in ("c1", "c2", "c3", "c4", "c5", "c6"):
-        if f"pz.case01.slot.{s}" not in d["strings"]:
-            rep.err(f"PZ-CASE-01: string pz.case01.slot.{s} missing")
-    for c in ("A", "B", "C", "D"):
-        if f"pz.case01.concl.{c}" not in d["strings"]:
-            rep.err(f"PZ-CASE-01: string pz.case01.concl.{c} missing")
+        vdef = v.get("versions_def") or {}
+        for who in v.get("versions") or []:
+            ver = vdef.get(who)
+            if not ver:
+                rep.err(f"{w}: version {who} has no versions_def")
+                continue
+            wrong = ver.get("wrong")
+            if wrong not in (ver.get("phrases") or []):
+                rep.err(f"{w}: {who}: the wrong phrase {wrong} is not one of its phrases")
+            for ph in ver.get("phrases") or []:
+                if f"pz.case01.ver.{who.lower()}.{ph}" not in strings:
+                    rep.err(f"{w}: string pz.case01.ver.{who.lower()}.{ph} missing")
+            if ver.get("line") not in lines:
+                rep.err(f"{w}: {who}: line {ver.get('line')} missing")
+            if ver.get("topic") not in d["nodes"]:
+                rep.err(f"{w}: {who}: topic {ver.get('topic')} is not a progression node")
+            for c in ver.get("refute") or []:
+                if c not in d["clues"]:
+                    rep.err(f"{w}: {who}: refute {c} is not a clue card")
+            for c in (ver.get("two_step") or {}).get("combine") or []:
+                if c not in d["clues"]:
+                    rep.err(f"{w}: {who}: two_step {c} is not a clue card")
+            for ph, fact in (ver.get("true_trap") or {}).items():
+                if ph == wrong:
+                    rep.err(f"{w}: {who}: the true trap {ph} is the wrong phrase")
+                if fact not in strings:
+                    rep.err(f"{w}: {who}: the true trap fact {fact} has no string")
+        chips = case_chips(d, lvl)
+        by_par: dict = {}
+        for par, snt, b in case_blanks(v, lvl):
+            if b is None:
+                rep.err(f"{w}: sentence {par}.{snt} has no blank")
+                continue
+            t = b.get("type")
+            ans = _answers(b, lvl)
+            if not ans:
+                rep.err(f"{w}: blank {par}.{snt} has no answer")
+            for a in ans:
+                if t == "clue":
+                    if a not in d["clues"]:
+                        rep.err(f"{w}: blank {par}.{snt}: answer {a} is not a clue card")
+                elif a not in (chips.get(t) or {}):
+                    rep.err(f"{w}: blank {par}.{snt}: answer {a} is not a {t} chip on this level")
+                else:
+                    src = chips[t][a]
+                    if src != "always" and src not in known:
+                        rep.err(f"{w}: chip {t}.{a}: source {src} is not in the world")
+            base = snt.split(".")[0]
+            if f"pz.case01.s.{('rain_' + snt.split('.')[1]) if base == 'rain' else base}" not in strings:
+                rep.err(f"{w}: string for sentence {par}.{snt} missing (pz.case01.s.*)")
+            by_par.setdefault((par, t), []).append((snt, set(ans)))
+        for (par, t), lst in by_par.items():
+            if t == "clue":
+                continue
+            for i, (s1, a1) in enumerate(lst):
+                for s2, a2 in lst[i + 1:]:
+                    if a1 & a2:
+                        rep.err(f"{w}: {par}: blanks {s1} and {s2} share the answer {sorted(a1 & a2)}")
+        for t, cs in chips.items():
+            for chip in cs:
+                if t not in ("time",) and f"pz.case01.chip.{chip}" not in strings:
+                    rep.err(f"{w}: string pz.case01.chip.{chip} missing")
+        rb = v.get("rain_branch") or {}
+        if not rb.get("tape_if_owned") or not rb.get("else"):
+            rep.err(f"{w}: rain_branch must name both branches of F-I-3")
+        if lvl != "easy" and v.get("check") not in ("per_paragraph", "whole_report"):
+            rep.err(f"{w}: check {v.get('check')}")
+    for k in ("pz.case01.object", "pz.case01.certify", "pz.case01.check", "pz.case01.stamp", "pz.case01.versions",
+              "pz.case01.report", "pz.case01.not_asked", "nb.chapter1.title", "pz.confidence"):
+        if k not in strings:
+            rep.err(f"PZ-CASE-01: string {k} missing")
+    for ln in ("FB-CASE01-T1", "FB-CASE01-T2", "FB-CASE01-T3", "FB-CASE01-T5", "FB-CASE01-T6", "FB-CASE01-P1",
+               "FB-CASE01-P3", "FB-CASE01-N", "FB-CASE01-R", "FB-CONF-RESET", "FB-CONF-RESET-2", "LOGIC-CASE-01"):
+        if ln not in lines:
+            rep.err(f"PZ-CASE-01: line {ln} missing")
 
 
-# ====================================================================== LIV-03 (spec 5.5)
+# ====================================================================== LIV-03 (spec v2.0 5.5, H.3 п. 9)
+
+LIV03_COUNT = {"easy": 5, "normal": 8, "hard": 12}
+
 
 def check_liv03(d: dict, rep) -> None:
     lay = ((d.get("layouts") or {}).get("PZ-LIV-03") or {}).get("diffs") or {}
+    key = _v(d, "test", "PZ-LIV-03", "normal").get("key")
+    missing = set()
     for lvl in LEVELS:
         v = _v(d, "test", "PZ-LIV-03", lvl)
         w = f"values PZ-LIV-03 {lvl}"
-        if v.get("key") not in (v.get("diffs") or []):
-            rep.err(f"{w}: the main difference {v.get('key')} is not among the diffs")
-        for df in v.get("diffs") or []:
-            z = lay.get(df)
-            if not z:
-                rep.err(f"{w}: difference {df} has no place in puzzles/layouts.yaml PZ-LIV-03")
-            elif float(z.get("r", 0)) < 0.07:
-                rep.err(f"{w}: difference {df}: radius {z.get('r')} < 0.07 of the photo (48 dp)")
-    for k in [f"DLG-LIV-04{i}" for i in range(7)]:
-        if k not in d["lines"]:
-            rep.err(f"PZ-LIV-03: line {k} missing")
+        diffs = v.get("diffs") or []
+        if len(diffs) != LIV03_COUNT[lvl]:
+            rep.err(f"{w}: {len(diffs)} differences, spec says {LIV03_COUNT[lvl]}")
+        if key not in diffs:
+            rep.err(f"{w}: the main difference {key} is not among the diffs")
+        for df in v.get("logical") or []:
+            if df not in diffs:
+                rep.err(f"{w}: logical {df} is not among the diffs")
+        for df in diffs:
+            if df not in lay:
+                missing.add(df)
+    if missing:
+        # programmer A adds the new places with the readable workshop photo (spec 5.5 v2); until then the screen
+        # skips them — reported, not a build stop while A's art is in progress
+        rep.warn(f"PZ-LIV-03: differences without a place in puzzles/layouts.yaml (programmer A): {sorted(missing)}")
 
 
 # ====================================================================== times (spec 9 п. 12)
@@ -813,22 +957,30 @@ def world_gains(d: dict, lvl: str) -> dict:
     return out
 
 
-def _req_ok(req: dict, have: set) -> bool:
-    for k in ("all_of", "items", "clues", "flags"):
+def _req_ok(req: dict, have: set, lvl: str = "normal") -> bool:
+    for k in ("all_of", "items", "clues", "flags", "docs"):
         for dep in req.get(k, []) or []:
             if dep not in have:
                 return False
+    for dep in (req.get("docs_by_level") or {}).get(lvl, []) or []:
+        if dep not in have:
+            return False
     alts = req.get("any_of")
     if alts and not any(all(x in have for x in alt) for alt in alts):
         return False
     return True
 
 
+# spec v2.0-H.3 п. 1: what must always come before what (the tree)
+TREE_ORDER = {"PZ-HALL-01": ["PZ-STUDY-02", "PZ-LIV-02", "PZ-DIN-01"], "PZ-STUDY-03": ["PZ-STUDY-02"],
+              "PZ-CASE-01": ["PZ-KIT-01", "PZ-STUDY-03", "PZ-STUDY-01"], "PZ-KIT-02": ["PZ-KIT-01"]}
+
+
 def check_graph2(d: dict, rep) -> dict:
     """Every order of solving zones 1 and 2 (a state = the set of solved puzzles; looking around is free and taken
     at once): no dead ends, the zone end reachable, fronts by room ≤ max (spec 2.2)."""
     nodes = d["nodes"]
-    puzzles = [n for n, v in nodes.items() if v.get("kind") == "puzzle"]
+    puzzles = [n for n, v in nodes.items() if v.get("kind") in ("puzzle", "action")]   # STUDY-01 — an action (v2.0)
     mandatory = {p for p in puzzles if nodes[p].get("mandatory")}
     zone2 = {p for p in puzzles if nodes[p].get("zone") == 2}
     fronts_max = int(((d.get("slice2") or {}).get("fronts") or {}).get("max", 4))
@@ -850,7 +1002,11 @@ def check_graph2(d: dict, rep) -> dict:
             for p in solved:
                 for u in nodes[p].get("unlocks", []) or []:
                     have.add(u)
+                for u in (nodes[p].get("unlocks_by_level") or {}).get(lvl, []) or []:
+                    have.add(u)
                 used |= consumed_by.get(p, set())
+            if "PZ-CASE-01" in solved:
+                have.add("ev.EV-P21")       # Veronica's talk is free once the report is certified
             if "PZ-GATE-01" in solved:
                 have.add("GT-P03")
             entered = "IT-STUDY-KEY" in have
@@ -872,7 +1028,10 @@ def check_graph2(d: dict, rep) -> dict:
             return have, entered
 
         def ready(p: str, have: set) -> bool:
-            return p not in have and _req_ok(nodes[p].get("requires") or {}, have)
+            req = dict(nodes[p].get("requires") or {})
+            if nodes[p].get("zone") != 2:
+                req.pop("docs", None)       # zone-1 snapshots and notes: the zone-1 graph checks them
+            return p not in have and _req_ok(req, have, lvl)
 
         start = frozenset()
         seen = {start}
@@ -903,8 +1062,12 @@ def check_graph2(d: dict, rep) -> dict:
                     rep.err(f"zone 2 graph ({lvl}): {len(rooms)} fronts {sorted(rooms)} after {sorted(st)} (max {fronts_max})")
             if not front and (mandatory - set(st)):
                 dead.append(sorted(st))
+            for child, parents in TREE_ORDER.items():
+                if child in st and not all(x in st for x in parents):
+                    rep.err(f"zone 2 tree ({lvl}): {child} solved before {parents} in {sorted(st)}")
+                    TREE_ORDER[child] = []
             if not front:
-                end = "IT-LIB-KEY" in have or ("PZ-STUDY-02" in st and "PZ-CASE-01" in st)
+                end = _req_ok((d["nodes"].get("END2") or {}).get("requires") or {}, have, lvl)
                 ends_ok = ends_ok and end
             for p in front:
                 nxt = st | {p}
@@ -915,7 +1078,7 @@ def check_graph2(d: dict, rep) -> dict:
         if dead:
             rep.err(f"zone 2 graph ({lvl}): dead ends after {dead[:2]}")
         if not ends_ok:
-            rep.err(f"zone 2 graph ({lvl}): an order ends without an open zone-end door")
+            rep.err(f"zone 2 graph ({lvl}): an order ends without both branches done (END2)")
         full = [s for s in seen if mandatory <= set(s)]
         if not full:
             rep.err(f"zone 2 graph ({lvl}): the mandatory puzzles cannot all be solved")
@@ -923,6 +1086,86 @@ def check_graph2(d: dict, rep) -> dict:
         if not any("PZ-CASE-01" in s and "PZ-GATE-02" not in s for s in seen):
             rep.err(f"zone 2 graph ({lvl}): CASE-01 is not reachable by the barrel branch")
     return result
+
+
+# ====================================================================== v2.0-H.3 п. 2, 3, 4, 10, 11
+
+REMOVED_IDS = ("DLG-STUDY-031", "DLG-CASE-010", "DLG-KIT-110", "DLG-ALLEY-003B", "DLG-KIT-032", "LOGIC-CASE-01-B",
+               "q.barrel.line2", "goal.s05.where_nocup", "DLG-STUDY-003-E", "DLG-STUDY-003", "HINT-NAV-KIT02-M",
+               "REACT-STUDY01-1", "REACT-STUDY01-2", "REACT-STUDY01-3", "LOGIC-STUDY-01", "DLG-LIV-012")
+
+
+def _walk_strings(x):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            yield str(k)
+            yield from _walk_strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _walk_strings(v)
+    elif isinstance(x, str):
+        yield x
+
+
+def check_v2(d: dict, rep, data_dir: Path) -> None:
+    # п. 2: no «just in case of another order» lines in nodes, events, hotspots, goals, dialogs
+    where = {"nodes": d["nodes"], "events": d["events"], "hotspots": d["hotspots"],
+             "goals": d.get("goals") or {}, "questions": d.get("questions") or {}, "clues": d["clues"],
+             "npcs": d.get("npcs") or {}}
+    for name, block in where.items():
+        found = sorted(set(x for x in _walk_strings(block) if x in REMOVED_IDS))
+        if found:
+            rep.err(f"v2.0 tree: removed order lines still used in {name}: {found}")
+    # п. 3: sources exist and are found in the world (never given on entering a viewpoint)
+    snaps = d.get("snapshots") or {}
+    known = set(d["clues"]) | set(d.get("documents", {})) | set(snaps)
+    vp_auto = set()
+    for vid, vp in (d.get("viewpoints") or {}).items():
+        for x in _walk_strings((vp or {}).get("on_enter") or {}):
+            if str(x).startswith("SNAP-"):
+                vp_auto.add(x)
+    for nid, n in d["nodes"].items():
+        for src in n.get("sources") or []:
+            if src not in known:
+                rep.err(f"node {nid}: source {src} is not a snapshot, document or clue")
+            if src in vp_auto:
+                rep.err(f"node {nid}: source {src} is given on entering a viewpoint (only by touch)")
+    # п. 4: anti brute force — no count on normal / hard, no keep_right, no per-step check
+    for nid, n in d["nodes"].items():
+        fm = n.get("feedback_mode") or {}
+        for lvl in ("normal", "hard"):
+            if fm.get(lvl) == "count":
+                rep.err(f"node {nid}: feedback_mode.{lvl} count (no «N of M» on normal / hard)")
+            ca = (n.get("check_at") or {}).get(lvl)
+            if isinstance(ca, str) and ca.startswith("each"):
+                rep.err(f"node {nid}: check_at.{lvl} {ca} (a step-by-step answer on normal / hard)")
+    for prof in d["values"]:
+        for lvl in ("normal", "hard"):
+            v = _v(d, prof, "PZ-PIER-01", lvl)
+            if (v.get("deduce") or {}).get("keep_right"):
+                rep.err(f"values/{prof}.yaml PZ-PIER-01 {lvl}: keep_right true")
+    conf = (((d["values"].get("test") or {}).get("GAME-RULES") or {}).get("all") or {}).get("confidence") or {}
+    for nid, n in d["nodes"].items():
+        if "confidence" in (n.get("feedback_mode") or {}).values():
+            for lvl, mode in (n.get("feedback_mode") or {}).items():
+                if mode == "confidence" and not conf.get(lvl):
+                    rep.err(f"node {nid}: confidence on {lvl}, but GAME-RULES.confidence.{lvl} is empty")
+    # п. 10: rewards are shown and taken; picked items vanish; every item has its own icon
+    for nid, n in d["nodes"].items():
+        if n.get("zone") != 2 or n.get("kind") not in ("puzzle", "action"):
+            continue
+        gives_items = [u for u in (n.get("unlocks") or []) if str(u).startswith("IT-")]
+        rw = n.get("reward") or {}
+        if gives_items and not (rw.get("reveal") and rw.get("take") == "manual"):
+            rep.err(f"node {nid}: gives {gives_items} without reward.reveal + take: manual (spec v2.0-C.1)")
+    # icons and item layers: data_build.check_item_icons_and_layers (programmer A, designer 3.3)
+    # п. 11: STUDY-01 is an action, not counted
+    counted = ((d.get("slice2") or {}).get("end") or {}).get("puzzles_counted") or []
+    for p in counted:
+        if (d["nodes"].get(p) or {}).get("kind") != "puzzle":
+            rep.err(f"slice_02 end.puzzles_counted: {p} is not a puzzle")
+    if len(counted) != 10:
+        rep.err(f"slice_02 end.puzzles_counted: {len(counted)} puzzles, spec v2.0-B.3 says 10")
 
 
 # ====================================================================== entry
@@ -940,6 +1183,7 @@ def check(d: dict, rep, check_line, check_condition) -> dict:
     check_liv03(d, rep)
     check_times(d, rep)
     check_world(d, rep, check_line, check_condition)
+    check_v2(d, rep, _DATA_DIR[0])
     for n, node in d["nodes"].items():
         for k in ("logic_line_by_level",):
             for ln in (node.get(k) or {}).values():

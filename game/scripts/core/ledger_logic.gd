@@ -73,7 +73,8 @@ static func correct_for(v: Dictionary, claim: String, ev: String) -> bool:
 			return ev.begins_with("rc:") and ev.substr(3) in Array(ans.get("explain", []))
 		"till":
 			# the purse (normal, hard) or, on easy where the total is written, that total
-			return (ev == "purse" and "purse" in Array(ans.get("till", []))) or (ev == "total" and not v.has("purse"))
+			var t: Variant = ans.get("till", [])
+			return (ev == "purse" and typeof(t) == TYPE_ARRAY and "purse" in Array(t)) or (ev == "total" and not v.has("purse"))
 	return false
 
 
@@ -111,3 +112,75 @@ static func margin(v: Dictionary, tapped: Array) -> Dictionary:
 		sums.append(s)
 		total += s
 	return {"sums": sums, "total": total}
+
+
+# ------------------------------------------------------------ v2.0 (spec 5.2 v2): three checks with a visible result
+## Step 1 «Касса» (till) — normal / hard: count the purse and type the sum (easy: the sum is written, «Сходится?»);
+## step 2 «Цены» (line) — a row of the book that costs more than the tariff; step 3 «Куда» (explain) — the receipt.
+## Easy checks every step alone; normal / hard check steps 2 + 3 in one batch (values batch).
+
+static func steps(v: Dictionary) -> Array:
+	return Array(v.get("steps", ["till", "line", "explain"]))
+
+
+## The batches of a level: [[till], [line, explain]] on normal / hard.
+static func batches(v: Dictionary, level: String) -> Array:
+	var b: Variant = v.get("batch", {}).get(level)
+	return Array(b) if typeof(b) == TYPE_ARRAY else [["till"], ["line"], ["explain"]]
+
+
+static func batch_of(v: Dictionary, level: String, step: String) -> Array:
+	for b in batches(v, level):
+		if step in Array(b):
+			return Array(b)
+	return [step]
+
+
+## What is in the purse, money only (the button on hard is not money).
+static func till_answer(v: Dictionary, level: String) -> int:
+	var t: Variant = v.get("answer", {}).get("till")
+	if typeof(t) == TYPE_DICTIONARY:
+		return int(t.get(level, 0))
+	return int(t) if t != null else 0
+
+
+static func till_typed(v: Dictionary) -> bool:
+	return str(v.get("till_input", "number")) == "number" and v.has("purse")
+
+
+## Step 1: easy — the written sum balances by itself; normal / hard — the typed sum must be the purse.
+static func check_till(v: Dictionary, level: String, typed: int) -> bool:
+	if not till_typed(v):
+		return true
+	return typed == till_answer(v, level)
+
+
+static func check_line(v: Dictionary, ev: String) -> bool:
+	return correct_for(v, "line", ev)
+
+
+static func check_explain(v: Dictionary, ev: String) -> bool:
+	return correct_for(v, "explain", ev)
+
+
+## A batch of steps 2 + 3 (or one step on easy): {ok, rule, results: {step: bool}}. Rules: total_row, kerosene,
+## fee_as_explain (the line is right, the explanation is a fee), line_wrong, explain_wrong.
+static func check_steps(v: Dictionary, picks: Dictionary, steps_to_check: Array) -> Dictionary:
+	var res := {}
+	var rule := ""
+	for st in steps_to_check:
+		var ev := str(picks.get(st, ""))
+		var ok := check_line(v, ev) if st == "line" else check_explain(v, ev)
+		res[st] = ok
+		if ok or rule != "":
+			continue
+		if st == "line":
+			if ev == "total":
+				rule = "total_row"
+			elif row_item(v, ev) == "kerosene":
+				rule = "kerosene"
+			else:
+				rule = "line_wrong"
+		else:
+			rule = "fee_as_explain" if ev.begins_with("fee:") else "explain_wrong"
+	return {"ok": rule == "", "rule": rule, "results": res}

@@ -135,6 +135,7 @@ func _check() -> void:
 # ------------------------------------------------------------ drawing
 
 func _draw_view() -> void:
+	refresh_reset.call_deferred()
 	var vs := get_viewport_rect().size
 	_view.draw_rect(Rect2(Vector2.ZERO, vs), Color("#3f4a3a"))           # grass
 	var s := _scale()
@@ -236,3 +237,32 @@ func _draw_selection(g: String, s: float) -> void:
 		"ruts":
 			var r2: Rect2 = _lay["ruts"]
 			_view.draw_rect(Rect2(to_screen(r2.position), r2.size * s), ink, false, 3.0)
+
+
+# ------------------------------------------------------------ v2.0: «Сбросить» (slice-01-spec 16.2)
+
+func _ready() -> void:
+	super._ready()
+	add_reset_button()
+
+
+func _stage_dirty() -> bool:
+	return not selected.is_empty() or not dirs.is_empty()
+
+
+func _reset_snapshot() -> Variant:
+	return {"selected": selected.duplicate(), "dirs": dirs.duplicate()}
+
+
+func _reset_restore(snap: Variant) -> void:
+	selected = Array(snap["selected"])
+	dirs = Dictionary(snap["dirs"])
+	_place_toggles()
+	_view.queue_redraw()
+
+
+func _reset_stage() -> void:
+	selected = []
+	dirs = {}
+	_place_toggles()
+	_view.queue_redraw()

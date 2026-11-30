@@ -9,8 +9,12 @@ extends Zone2PuzzleScreen
 ## The photos are drawn by the engine from puzzles/layouts.yaml (placeholder for the blockout render). Logic —
 ## DifferencesLogic.
 
+# texts v2.0 13.1: easy 040–044; normal + 045 the master's shadow, 046 two mugs, 047 the reflection; hard + 048 aprons,
+# 049 the floorboard seam, 050 the lamp's shadow, 051 the vice handle
 const LINES := {"worker": "DLG-LIV-040", "sign_board": "DLG-LIV-041", "wall_clock": "DLG-LIV-042",
-	"crate_year": "DLG-LIV-043", "cat": "DLG-LIV-044", "lamp_shadow": "DLG-LIV-045", "window_reflection": "DLG-LIV-046"}
+	"crate_year": "DLG-LIV-043", "cat": "DLG-LIV-044", "worker_shadow_left": "DLG-LIV-045", "two_mugs_one_man": "DLG-LIV-046",
+	"window_reflection": "DLG-LIV-047", "two_aprons_one_man": "DLG-LIV-048", "floorboard_seam": "DLG-LIV-049",
+	"lamp_shadow": "DLG-LIV-050", "vice_handle": "DLG-LIV-051"}
 
 var pr: Dictionary = {}
 var _layout_d: Dictionary = {}
@@ -23,7 +27,7 @@ func _setup_puzzle() -> void:
 	pr = progress(DifferencesLogic.new_progress())
 	pr["paused_until"] = -1.0
 	_update_title()
-	if DifferencesLogic.is_solved(_v, pr):
+	if DifferencesLogic.is_solved(_v, pr, _layout_d):
 		_solved_main.call_deferred()
 
 
@@ -35,7 +39,12 @@ func _process(delta: float) -> void:
 
 
 func _update_title() -> void:
-	var t := Game.t("pz.liv03.question") + "   " + Game.t("pz.liv03.counter", {"n": pr["found"].size(), "m": DifferencesLogic.diffs(_v).size()})
+	# the counter is allowed here (a search: each find proves itself); hard — «найдено N» without the total (5.5 v2)
+	var t := Game.t("pz.liv03.question") + "   "
+	if bool(_v.get("counter_total", true)):
+		t += Game.t("pz.liv03.counter", {"n": pr["found"].size(), "m": DifferencesLogic.diffs(_v).size()})
+	else:
+		t += Game.t("pz.liv03.found", {"n": pr["found"].size()})
 	if clock < float(pr["paused_until"]):
 		t += "   " + Game.t("pz.liv03.slow")
 	set_title(t)
@@ -84,7 +93,7 @@ var _ready_btn: Button
 
 
 func on_back() -> bool:
-	if not _done and DifferencesLogic.is_solved(_v, pr):
+	if not _done and DifferencesLogic.is_solved(_v, pr, _layout_d):
 		finish()
 		return true
 	return super.on_back()

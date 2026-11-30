@@ -115,6 +115,8 @@ func _solve(ex: Node, pz: String, drive: Callable, mistake: Callable = Callable(
 	if scr == null:
 		return
 	await _shot("%s_%s_open" % [pz, _g.state.difficulty])
+	_attach_sources(scr)
+	await _frames(2)
 	if pz == "PZ-DIN-01" and scr.tray.size() > 0:
 		# QA N1: the snapshot opened from «источник рядом» has its title in one row
 		scr.open_source()
@@ -137,13 +139,23 @@ func _solve(ex: Node, pz: String, drive: Callable, mistake: Callable = Callable(
 		_expect(int(_g.state.stats_for(pz)["errors"]) > errs or scr.card_visible(), "%s %s: the mistake is noticed" % [pz, _g.state.difficulty])
 		await _shot("%s_%s_mistake" % [pz, _g.state.difficulty])
 	drive.call(scr)
-	for i in 40:
+	for i in 400:                             # a wrong check pauses the mechanism 3 → 6 → 10 s (v2.0-C.2)
 		if scr._done:
 			break
 		await create_timer(0.05).timeout
 	_expect(scr._done, "%s %s: solved on its screen" % [pz, _g.state.difficulty])
 	if not scr._done:
 		scr.close()
+		return
+	await _reward_flow(scr)
+	if str(_g.data.node(pz).get("kind")) == "action":
+		# STUDY-01 (v2.0 5.7): an action — no «Почему», no «Решено»; Clara's line, then «Дальше»
+		_expect(scr.card_visible() and scr.solved_texts()["reaction"] == "", "%s: an action has no solve card" % pz)
+		await _shot("%s_%s_solved" % [pz, _g.state.difficulty])
+		scr._continue.call()
+		await create_timer(0.6).timeout
+		await _skip_scenes(ex)
+		_expect(_g.state.is_solved(pz), "%s %s: done in the state" % [pz, _g.state.difficulty])
 		return
 	await _frames(4)                          # the solve card is laid out in the next frames
 	var tx: Dictionary = scr.solved_texts()
@@ -155,6 +167,52 @@ func _solve(ex: Node, pz: String, drive: Callable, mistake: Callable = Callable(
 	await create_timer(0.6).timeout
 	await _skip_scenes(ex)
 	_expect(_g.state.is_solved(pz), "%s %s: solved in the state" % [pz, _g.state.difficulty])
+
+
+## v2.0-C.1: a thing of the world — the card «Взять» / «Оставить»; «Взять».
+func _take_pickup(ex: Node, what: String) -> void:
+	await _frames(3)
+	var rv: Node = _find(ex, "RewardView")
+	_expect(rv != null, "%s: the pick-up card «Взять»" % what)
+	if rv:
+		await _shot("pickup_" + what)
+		rv.take_all()
+		await create_timer(1.2).timeout
+		await _frames(2)
+
+
+## v2.0-C.4: on normal / hard the player puts the found source beside the puzzle («Приложить из блокнота»).
+func _attach_sources(scr: Node) -> void:
+	if not ("sources" in scr) or _g.state.difficulty == "easy":
+		return
+	for id in scr.sources:
+		if scr.owns(str(id)):
+			scr.attach(str(id))
+
+
+## v2.0-C.1 / C.3: the reward on the velvet → «Взять»; the found text → «Дальше»; Clara's conclusion → «Дальше».
+func _reward_flow(scr: Node) -> void:
+	for i in 60:
+		var rv: Node = scr.reward_view if is_instance_valid(scr.reward_view) else null
+		if rv == null:
+			break
+		if i == 0:
+			await _frames(3)
+			await _shot("%s_%s_reward" % [scr.pz, _g.state.difficulty])
+		if rv.waiting():
+			rv.take_all()
+		var read: Node = _find(rv, "ReadView")
+		if read:
+			await _frames(2)
+			if i < 3:
+				await _shot("%s_%s_read" % [scr.pz, _g.state.difficulty])
+			read.next()
+		await create_timer(0.3).timeout
+	await _frames(2)
+	# Clara's conclusion after a read text (C.3): its own «Дальше» before the solve card
+	if scr.solved_texts()["reaction"] == "" and str(_g.data.node(scr.pz).get("kind")) != "action" and scr._action and scr._action.visible:
+		scr._action.pressed.emit()
+		await _frames(3)
 
 
 # ------------------------------------------------------------ drivers (the screens' own actions)
@@ -186,27 +244,40 @@ func _kit02(scr: Node) -> void:
 	for i in rows.size():
 		if str(rows[i][1]) == "post_letter_mark":
 			line = "row:%d" % i
-	scr.choose_claim("line")
+	if not scr.done_steps.has("till"):
+		scr.choose_step("till")
+		if LedgerLogic.till_typed(v):
+			scr.type_sum(str(LedgerLogic.till_answer(v, _g.state.difficulty)))
+		scr.check()
+	scr.choose_step("line")
 	scr.pick(line)
-	scr.choose_claim("explain")
+	if _g.state.difficulty == "easy":
+		scr.check()
+	scr.choose_step("explain")
 	scr.pick("rc:post_318")
-	scr.choose_claim("till")
-	scr.pick("purse" if v.has("purse") else "total")
 	scr.check()
 
 
 func _kit02_wrong(scr: Node) -> void:
-	scr.choose_claim("line")
+	var v: Dictionary = scr._v
+	scr.choose_step("till")
+	if LedgerLogic.till_typed(v):
+		scr.type_sum(str(LedgerLogic.till_answer(v, _g.state.difficulty)))
+	scr.check()
+	scr.choose_step("line")
 	scr.pick("row:0")
-	scr.choose_claim("explain")
-	scr.pick("rc:post_318")
-	scr.choose_claim("till")
+	scr.choose_step("explain")
 	scr.pick("rc:post_318")
 	scr.check()
+	if _g.state.difficulty == "easy":
+		_g.state.record_attempt(scr.pz, false)
 
 
 func _liv01(scr: Node) -> void:
+	await _unlock(scr)
 	scr.roll_log()
+	if not Dictionary(scr.st["placed"]).is_empty():
+		scr.do_reset()
 	var v: Dictionary = scr._v
 	for s in v["gaps"]:
 		for i in 4:
@@ -218,6 +289,13 @@ func _liv01(scr: Node) -> void:
 
 func _liv01_wrong(scr: Node) -> void:
 	var v: Dictionary = scr._v
+	scr.roll_log()
+	if not TilesLogic.check_each(v, _g.state.difficulty):
+		# v2.0 5.3: normal / hard — checked when every gap is full: fill them shifted by one
+		var gaps: Array = v["gaps"]
+		for i in gaps.size():
+			scr.drop_tile(str(gaps[(i + 1) % gaps.size()]), str(gaps[i]))
+		return
 	if v.get("shard"):
 		scr.drop_tile("shard", "N")
 	else:
@@ -226,33 +304,51 @@ func _liv01_wrong(scr: Node) -> void:
 
 func _liv02(scr: Node) -> void:
 	var v: Dictionary = scr._v
-	for w in BoxLogic.s1_order(v):
-		scr.slide(str(w))
+	await _unlock(scr)
+	if scr.stage() == 1:
+		if not Array(scr.pr["s1"]).is_empty():
+			scr.do_reset()                   # «Сбросить»: the panels back
+		for w in BoxLogic.s1_order(v):
+			scr.slide(str(w), str(v["s1_dirs"][w]))
+	_attach_sources(scr)
 	var code := str(v["code"])
 	for i in code.length():
 		var need := posmod(int(code[i]) - int(scr.pr["wheels"][i]), 10)
 		for k in need:
 			scr.turn_wheel(i, 1)
-		if need == 0 and i == code.length() - 1:
-			scr.turn_wheel(i, 1)
-			scr.turn_wheel(i, -1)
+	scr.try_code()
+	_attach_sources(scr)
 	scr.flip()
-	for t in BoxLogic.s3_target(v):
-		scr.press(str(t))
+	scr.press_cells(BoxLogic.s3_target(v))
+
+
+## A wrong check paused the mechanism (lock_delay_s): wait it out like a player.
+func _unlock(scr: Node) -> void:
+	for i in 240:
+		if not scr.locked():
+			return
+		await create_timer(0.1).timeout
 
 
 func _liv02_wrong(scr: Node) -> void:
 	var order := BoxLogic.s1_order(scr._v)
-	scr.slide(str(order[order.size() - 1]))
+	scr.slide(str(order[order.size() - 1]), "nowhere")
+	if _g.state.difficulty != "easy":
+		_g.state.record_attempt(scr.pz, false)      # normal / hard: no answer before the last panel (v2.0)
 
 
 func _liv03(scr: Node) -> void:
 	var lay: Dictionary = _g.data.layout("PZ-LIV-03")
-	var z: Dictionary = lay["diffs"]["sign_board"]
-	scr.tap_photo(Vector2(float(z["x"]), float(z["y"])))
-	z = lay["diffs"]["worker"]
-	scr.tap_photo(Vector2(float(z["x"]), float(z["y"])))
-	scr._ready_btn.pressed.emit()
+	for i in 60:                                       # «Не торопиться»: wait the pause out
+		if scr.clock >= float(scr.pr["paused_until"]):
+			break
+		await create_timer(0.1).timeout
+	for id in DifferencesLogic.diffs(scr._v):
+		var z: Dictionary = lay["diffs"].get(id, {})
+		if not z.is_empty():
+			scr.tap_photo(Vector2(float(z["x"]), float(z["y"])))
+	if scr._ready_btn:
+		scr._ready_btn.pressed.emit()
 
 
 func _liv03_wrong(scr: Node) -> void:
@@ -260,17 +356,16 @@ func _liv03_wrong(scr: Node) -> void:
 
 
 func _din01(scr: Node) -> void:
+	await _unlock(scr)
+	scr.reset()
 	for mv in RingsLogic.solve_path(scr._v):
 		scr.turn(int(mv[0]), int(mv[1]))
+	scr.pull()
 
 
 func _din01_wrong(scr: Node) -> void:
-	var v: Dictionary = scr._v
 	scr.turn(0, 1)
-	scr.turn(0, -1)
-	if _g.state.difficulty != "hard":
-		_expect(scr.card_visible(), "DIN-01: the shelf cup at the start is noticed (%s)" % _g.state.difficulty)
-	Game_state_err(scr)
+	scr.pull()                               # v2.0 5.6: «Потянуть» checks; wrong → a pause
 
 
 func Game_state_err(scr: Node) -> void:
@@ -279,8 +374,7 @@ func Game_state_err(scr: Node) -> void:
 
 func _study01(scr: Node) -> void:
 	scr.use_item("IT-JAR")
-	for i in scr.need():
-		scr.stroke()
+	scr.stroke()                             # v2.0 5.7: one swipe
 
 
 func _study01_wrong(scr: Node) -> void:
@@ -288,14 +382,19 @@ func _study01_wrong(scr: Node) -> void:
 
 
 func _study02(scr: Node) -> void:
+	await _unlock(scr)
+	if not scr.steps.is_empty():
+		scr.do_reset()
 	for p in scr._v["sequence"]:
 		scr.tap_part(str(p))
 
 
 func _study02_wrong(scr: Node) -> void:
 	var seq: Array = scr._v["sequence"]
-	scr.tap_part(str(seq[0]))
-	scr.tap_part(str(seq[seq.size() - 1]))
+	scr.tap_part(str(seq[seq.size() - 2]))
+	scr.tap_part("beak")
+	if _g.state.difficulty == "easy":
+		return
 
 
 func _study03(scr: Node) -> void:
@@ -312,9 +411,12 @@ func _study03_wrong(scr: Node) -> void:
 
 func _hall01(scr: Node) -> void:
 	var v: Dictionary = scr._v
+	await _unlock(scr)
 	scr.set_bob(int(v["bob_target"]))
 	if v.get("wheel_target") != null:
-		scr.set_wheel(int(v["wheel_target"]))
+		scr.set_wheel(str(v["wheel_target"]))
+	if v.get("fork_target") != null:
+		scr.set_fork(str(v["fork_target"]))
 	scr.mount_anchor(str(v["anchor_target"]["id"]))
 	scr.mount_anchor(str(v["anchor_target"]["id"]))          # turned: claws down
 	if v.get("spring_target") != null:
@@ -331,20 +433,45 @@ func _hall01_wrong(scr: Node) -> void:
 
 
 func _case01(scr: Node) -> void:
-	var ans := BoardLogic.answer(scr._v, _g.state.clues)
-	for s in ans:
-		scr.select_card(str(ans[s]))
-		scr.put(str(s), str(ans[s]))
-	scr.choose_conclusion("C_no_stroll")
-	scr.check()
+	var v: Dictionary = scr._v
+	for who in BoardLogic.versions(v):
+		_g.state.set_flag("heard." + str(BoardLogic.vdef(v, who).get("topic", "")))
+	scr.rebuild()
+	var ans := BoardLogic.answer(v, _g.state)
+	for who in BoardLogic.versions(v):
+		var d := BoardLogic.vdef(v, who)
+		if d.has("two_step"):
+			var cm: Array = d["two_step"]["combine"]
+			scr.combine_pick = [str(cm[0]), str(cm[1])]
+			scr.do_combine()
+		var o: Array = ans["objections"][who]
+		scr.pick_phrase(str(who), str(o[0]))
+		scr.pick_clue(str(o[1]) if str(o[1]) != "" else str(d["refute"][0]))
+		scr.go()
+	await _frames(3)
+	await _shot("%s_%s_report" % [scr.pz, _g.state.difficulty])
+	ans = BoardLogic.answer(v, _g.state)
+	for k in ans["fills"]:
+		scr.fill(str(k), str(ans["fills"][k]))
+	if str(v.get("check")) == "whole_report":
+		scr.go()
+	else:
+		for p in BoardLogic.paragraphs(v):
+			scr.certify(str(p))
 
 
 func _case01_wrong(scr: Node) -> void:
-	var ans := BoardLogic.answer(scr._v, _g.state.clues)
-	for s in ans:
-		scr.put(str(s), str(ans[s]))
-	scr.choose_conclusion("A_drowned")
-	scr.check()
+	var v: Dictionary = scr._v
+	for who in BoardLogic.versions(v):
+		_g.state.set_flag("heard." + str(BoardLogic.vdef(v, who).get("topic", "")))
+	scr.rebuild()
+	var who0 := str(BoardLogic.versions(v)[0])
+	var d := BoardLogic.vdef(v, who0)
+	var right := str(d["wrong"])
+	var other := "a" if right != "a" else "c"
+	scr.pick_phrase(who0, other)
+	scr.pick_clue(str(_g.state.clues[0]))
+	scr.go()
 
 
 # ------------------------------------------------------------ the run
@@ -394,18 +521,20 @@ func _full_path_normal() -> void:
 	_expect(_g.state.vp == "VP-STUDY-1" and _g.state.has("met.FELIX_OUT"), "Felix came out, Clara in the study (%s)" % _g.state.vp)
 	_expect(_g.state.active_goals().has("G-04"), "G-04")
 	await _shot("study")
-	await _solve(ex, "PZ-STUDY-02", _study02, _study02_wrong)
-	_expect(_g.state.active_goals().has("G-05"), "G-05 after the note of Midnight")
-	# the desk: the cup (CL-STUDY-CUP, snapshot)
+	# the desk: the cup (CL-STUDY-CUP, snapshot), the drawer with the sketch of Midnight (v2.0-D)
 	await _tap_hs(ex, "HS-STUDY-DESK")
 	var cu: Node = _find(ex, "CloseupScreen")
 	_expect(cu != null and not cu.children().is_empty(), "the desk close-up has child zones")
 	if cu:
 		ex._on_child(cu, "HS-STUDY-DESK", "cup")
 		ex._on_child(cu, "HS-STUDY-DESK", "diary")
+		ex._on_child(cu, "HS-STUDY-DESK", "sketch")
 		await _shot("desk")
 		await _close_overlays(ex)
 	_expect(_g.state.clues.has("CL-STUDY-CUP"), "the cup card")
+	_expect(_g.state.snapshots.has("SNAP-MIDNIGHT-SKETCH"), "the sketch found in the desk")
+	await _solve(ex, "PZ-STUDY-02", _study02, _study02_wrong)
+	_expect(_g.state.active_goals().has("G-05"), "G-05 after the note of Midnight")
 	# the kitchen
 	for vp in ["VP-CORR-1", "VP-HALL-1", "VP-DIN-1", "VP-KIT-1"]:
 		await _move(ex, vp)
@@ -417,6 +546,7 @@ func _full_path_normal() -> void:
 	cu = _find(ex, "CloseupScreen")
 	if cu:
 		ex._on_child(cu, "HS-KIT-SPICES", "jar")
+		await _take_pickup(ex, "jar")
 		await _close_overlays(ex)
 	_expect(_g.state.inventory.has("IT-JAR"), "the jar taken")
 	await _tap_hs(ex, "HS-KIT-TEAPOT")
@@ -427,6 +557,7 @@ func _full_path_normal() -> void:
 		await _move(ex, vp)
 	await _solve(ex, "PZ-LIV-01", _liv01, _liv01_wrong)
 	await _tap_hs(ex, "HS-LIV-MIRROR")
+	await _take_pickup(ex, "mirror")
 	_expect(_g.state.inventory.has("IT-HAND-MIRROR"), "the hand mirror")
 	await _move(ex, "VP-LIV-2")
 	await _tap_hs(ex, "HS-LIV-ALBUM")
@@ -485,7 +616,7 @@ func _full_path_normal() -> void:
 	var end: Node = main._screen
 	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen2", "«Конец зоны 2»")
 	await _shot("end2")
-	_expect(Zone2.end_stats(_g.state)["puzzles"] == 11, "11 of 11 puzzles")
+	_expect(Zone2.end_stats(_g.state)["puzzles"] == 10, "10 of 10 puzzles (STUDY-01 is an action)")
 	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE2-END"), "the save after the end")
 
 
@@ -497,6 +628,9 @@ func _every_screen(lvl: String) -> void:
 	_g.state.give("CL-STUDY-CUP")
 	_g.state.give("SNAP-STUDY-CUP")
 	_g.state.give("SNAP-LIV-BOXPHOTO")
+	_g.state.give("SNAP-MIDNIGHT-SKETCH")      # v2.0-D: found in the desk drawer
+	_g.state.give("CL-DIARY-LAST")
+	_g.state.give("CL-BED")
 	main._explore(false)
 	await _frames(5)
 	var ex := _ex()

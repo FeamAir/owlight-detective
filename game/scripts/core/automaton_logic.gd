@@ -48,3 +48,28 @@ static func rule_holds(rule: String, order: Array) -> bool:
 		return order.find(ab[0]) < order.find(ab[1])
 	var kn := rule.split("=")
 	return order.find(kn[0]) == int(kn[1]) - 1
+
+
+# ------------------------------------------------------------ v2.0 5.8: normal / hard check at the beak
+
+## Easy checks every step (check_at each_step); normal / hard — the owl takes every action, the beak checks.
+static func check_each(v: Dictionary, level: String) -> bool:
+	return str(v.get("check_at", {}).get(level, "end")).begins_with("each")
+
+
+## Normal / hard: a part is moved (no answer yet). The beak is not a part to set — it checks.
+static func place(done_steps: Array, part: String) -> void:
+	if part != "beak" and not done_steps.has(part):
+		done_steps.append(part)
+
+
+## Normal / hard: the beak pressed — {ok, rule}. Wrong → everything rolls back (done_steps cleared).
+static func press_beak(v: Dictionary, done_steps: Array) -> Dictionary:
+	var seq: Array = v.get("sequence", [])
+	var got := done_steps.duplicate()
+	got.append("beak")
+	if got == seq:
+		done_steps.append("beak")
+		return {"ok": true, "rule": ""}
+	done_steps.clear()
+	return {"ok": false, "rule": "step"}

@@ -44,6 +44,7 @@ func _build() -> void:
 func _ready() -> void:
 	super._ready()
 	tutorial_once("UI-TUT-05")
+	add_reset_button()                  # v2.0-C.5 (slice-01-spec 16.2)
 
 
 func _save_progress() -> void:
@@ -73,7 +74,10 @@ func _drum_input(ev: InputEvent, i: int) -> void:
 
 
 func _turn(i: int, step: int) -> void:
+	if locked():
+		return
 	_digits[i] = (int(_digits[i]) + step + 10) % 10
+	refresh_reset()
 	Audio.play("lock_drum")
 	(_drums[i] as Control).queue_redraw()
 
@@ -96,6 +100,35 @@ func _check() -> void:
 	var rule := CodeLockLogic.classify(ans, _v, Game.data.values("IT-OWL", level()).get("owl_base_signs", []), Game.data)
 	wrong(rule)
 	_shake = 0.4
+	# v2.0-C.2 (slice-01-spec 16.2): normal / hard — the drums fall back to 0 and the lock stays shut for a while
+	if AntiBrute.wrong_resets_input(Game.data, level()):
+		_reset_stage()
+	lock_pause()
+
+
+func _stage_dirty() -> bool:
+	for d in _digits:
+		if int(d) != 0:
+			return true
+	return false
+
+
+func _reset_snapshot() -> Variant:
+	return _digits.duplicate()
+
+
+func _reset_restore(snap: Variant) -> void:
+	_digits = Array(snap)
+	for d in _drums:
+		(d as Control).queue_redraw()
+
+
+func _reset_stage() -> void:
+	for i in _digits.size():
+		_digits[i] = 0
+	for d in _drums:
+		(d as Control).queue_redraw()
+	refresh_reset()
 
 
 func _draw_plate() -> void:

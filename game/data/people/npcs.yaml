@@ -222,7 +222,7 @@ dialogs:
     sound_before: door_secretary
     figure: { anchor: NPC-CORR-FELIX, show_while_dialog: true }
     then: { goto: VP-STUDY-1, line: DLG-STUDY-001 }
-    farewell: { label: btn.next, lines: [] }
+    farewell: { label: ui.next, lines: [] }
 
   - id: FELIXDOOR                      # разговор через дверь кабинета секретаря: портрет в приоткрытой двери, фигуры нет
     participants: [FELIX, CLARA]
@@ -241,10 +241,17 @@ dialogs:
     carried_from: { FOUNT: { speaker: FELIX } }
     farewell: { label: topic.felix.bye, lines: [ { line: DLG-FELIX-090 } ] }
 
+  - id: BILJDOOR                       # v2.0 (spec 5.11 v2, texts 4.4): only on hard — Julian's theory through the door
+    participants: [JULIAN, CLARA]
+    voice_only: true                   # no portrait: «Голос за дверью»
+    topics:
+      - { id: JULIAN.theory, label: topic.julian.theory, lines: [DLG-BILJ-008, DLG-BILJ-006], gives: { version: JULIAN } }
+    farewell: { label: topic.felix.bye, lines: [] }
+
 voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)
   - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C],
-      # v2.0 (spec 5.11 v2): on hard, after the first touch, the theory through the door (once); after HALL-01 — HOOK-011
-      theory: { topic: JULIAN.theory, levels: [hard], lines: [DLG-BILJ-008, DLG-BILJ-006], gives: { version: JULIAN } } }
+      # v2.0 (spec 5.11 v2): on hard, after the first touch, the theory through the door (dialog BILJDOOR)
+      dialog_hard: BILJDOOR }
 
 events:   # engine: v1.4 — события разговоров (флаги ev.<ID>); в world/events.yaml их добавляет программист (spec 14.9)
   - { id: EV-MARTA-DRIVE, by: GATE.farewell }

@@ -32,6 +32,32 @@ func child_circle(ch: Dictionary) -> Array:
 	return [Vector2(float(ch["x"]) * size.x, float(ch["y"]) * size.y), r]
 
 
+var _bg: TextureRect
+var _things: Control
+
+
+## A taken thing is gone from the close-up at once.
+func refresh_layers() -> void:
+	if _things:
+		_things.queue_redraw()
+
+
+func _draw_things() -> void:
+	if _bg == null or _bg.texture == null:
+		return
+	var ts := _bg.texture.get_size()
+	var ss := size
+	var k := maxf(ss.x / ts.x, ss.y / ts.y)        # STRETCH_KEEP_ASPECT_COVERED
+	var pic := Rect2((ss - ts * k) * 0.5, ts * k)
+	for L in ItemLayers.for_closeup(Game.state, asset):
+		var path := "res://assets/layers/%s.png" % str(L.get("image", ""))
+		if not ResourceLoader.exists(path):
+			continue
+		var r: Array = L.get("rect", [0, 0, 0, 0])
+		var dst := Rect2(pic.position + Vector2(float(r[0]), float(r[1])) * pic.size, Vector2(float(r[2]), float(r[3])) * pic.size)
+		_things.draw_texture_rect(load(path) as Texture2D, dst, false)
+
+
 func _ready() -> void:
 	var bg := TextureRect.new()
 	UiKit.full_rect(bg)
@@ -42,6 +68,12 @@ func _ready() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
+	_bg = bg
+	_things = Control.new()                 # v2.0-C.1: the things still lying here (item_layers.yaml)
+	UiKit.full_rect(_things)
+	_things.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_things.draw.connect(_draw_things)
+	add_child(_things)
 	_layer = Control.new()
 	UiKit.full_rect(_layer)
 	_layer.mouse_filter = Control.MOUSE_FILTER_PASS

@@ -91,3 +91,32 @@ static func loose(v: Dictionary, st: Dictionary) -> Array:
 ## Solved: every gap holds its tile (the shard stays out).
 static func solved(v: Dictionary, st: Dictionary) -> bool:
 	return st["placed"].size() == Array(v.get("gaps", [])).size()
+
+
+# ------------------------------------------------------------ v2.0 5.3: normal / hard check when every gap is full
+
+static func check_each(v: Dictionary, level: String) -> bool:
+	return str(v.get("check_at", {}).get(level, "all_filled")).begins_with("each")
+
+
+## Normal / hard: a tile goes into any empty gap (no answer yet).
+static func drop_free(v: Dictionary, st: Dictionary, id: String, socket: String) -> bool:
+	if not (socket in Array(v.get("gaps", []))) or st["placed"].has(socket) or tile(v, id).is_empty():
+		return false
+	for k in st["placed"].keys():
+		if str(st["placed"][k]) == id:
+			st["placed"].erase(k)
+	st["placed"][socket] = id
+	return true
+
+
+## All gaps filled: {ok, rule}. Wrong → the lamp stays dark (normal) / the tiles fall to the hearth (hard); either
+## way they come off (the caller clears placed and pauses).
+static func check_all(v: Dictionary, st: Dictionary) -> Dictionary:
+	for sock in st["placed"]:
+		var id := str(st["placed"][sock])
+		if tile(v, id).get("shard", false):
+			return {"ok": false, "rule": "shard"}
+		if not fits(v, st, id, str(sock)):
+			return {"ok": false, "rule": "wrong_socket"}
+	return {"ok": true, "rule": ""}

@@ -83,15 +83,15 @@ func test_hint_bonuses_only_after_mandatory() -> void:
 	near(Hints.wait_seconds(normal, false), 300.0, 0.1, "normal: 5 min [ТЕСТ]")
 
 
-## Section 2 (progression): the barrel branch (Ф-I-3, no GATE-02) reaches both ends of the zone on every level; KIT-02 opens only
-## after CASE-01 there.
+## Section 2 (progression): the barrel branch (Ф-I-3, no GATE-02) reaches the end of the zone on every level (v2.0:
+## the end only after both branches).
 func test_barrel_branch_reaches_both_ends_on_every_level() -> void:
 	for lvl in ["easy", "normal", "hard"]:
 		var st := _house(lvl, ["PZ-PIER-01", "PZ-ALLEY-01"])
 		st.vp = "VP-CORR-1"
 		Interactions.tap_hotspot(st, "HS-CORR-STUDYDOOR")
-		check(not st.requirements_met(data.node("PZ-KIT-02")), "%s: KIT-02 closed without GATE-02/CASE-01" % lvl)
-		for pz in ["PZ-STUDY-01", "PZ-STUDY-03", "PZ-STUDY-02"]:
+		check(not st.requirements_met(data.node("PZ-KIT-02")), "%s: KIT-02 closed without KIT-01" % lvl)
+		for pz in ["PZ-STUDY-01", "PZ-STUDY-02", "PZ-STUDY-03", "PZ-KIT-01"]:
 			st.solve(pz)
 		check(not st.requirements_met(data.node("PZ-CASE-01")), "%s: the board waits for the rain or the barrel" % lvl)
 		st.vp = "VP-KIT-1"
@@ -102,17 +102,17 @@ func test_barrel_branch_reaches_both_ends_on_every_level() -> void:
 		check(st.clues.has("CL-BARREL"), "%s: CL-BARREL from the book + the barrel" % lvl)
 		check(not st.clues.has("CL-RAIN"), "%s: the barrel gives no rain card" % lvl)
 		check(st.requirements_met(data.node("PZ-CASE-01")), "%s: the board opens on the barrel branch" % lvl)
-		var ans := BoardLogic.answer(data.values("PZ-CASE-01", lvl), st.clues)
-		check(not ans.is_empty(), "%s: the board has an answer from owned cards: %s" % [lvl, str(ans)])
+		eq(str(BoardLogic.blanks(data.values("PZ-CASE-01", lvl), "p1", lvl, st.clues)[0]["sentence"]),
+			"rain_barrel" if lvl != "easy" else "dry", "%s: the report speaks of the barrel" % lvl)
 		st.solve("PZ-CASE-01")
 		Zone2.update(st)
-		check(st.requirements_met(data.node("PZ-KIT-02")), "%s: KIT-02 after CASE-01" % lvl)
 		check(st.has("ev.EV-P21-READY"), "%s: П21 ready" % lvl)
 		NpcLogic.finish_topic(st, "HALL", "VERONICA.notstroll")
+		st.solve("PZ-HALL-01")
+		st.give("IT-LIB-KEY")
 		st.vp = "VP-HALL-1"
 		var stairs := Interactions.tap_hotspot(st, "HS-HALL-STAIRS")
 		check(str(stairs["kind"]).begins_with("zone_end"), "%s: the stairs end the zone: %s" % [lvl, stairs["kind"]])
-		st.give("IT-LIB-KEY")
 		var lib := Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")
 		check(str(lib["kind"]).begins_with("zone_end"), "%s: the library ends the zone: %s" % [lvl, lib["kind"]])
 
@@ -133,21 +133,15 @@ func test_save_in_the_middle_of_the_entry_scene() -> void:
 		check(st2.inventory.has("IT-STUDY-KEY"), "%s: the key is kept" % lvl)
 
 
-## M2 (known bug, design): LIV-02 stage 3 — the photo shows the rosette shapes the fingers point at, the base
-## shows the same six distinct shapes, so the answer is read by shape and the turn of the photo does not matter. The
-## spec (5.4 v1.0.1) relies on the turn: «без поворота» must give a different (wrong) pair.
+## M2 / owner note 10: LIV-02 stage 3 — the photo shows only PLACES (all bosses alike); the base's flowers differ by
+## form; the turn of the photo matters: the unturned reading gives another pair.
 func test_liv02_stage3_needs_the_turn() -> void:
 	for lvl in ["normal", "hard"]:
 		var v := data.values("PZ-LIV-02", lvl)
-		var _rot := int(v.get("s3_rotation", 0))
-		var shapes_on_photo: Array = []
+		var shapes_on_photo := {}
 		for f in v.get("s3_photo", {}):
-			# what the photo DRAWS at the finger (director M2: all rosettes of the photo alike — only places)
-			shapes_on_photo.append(Zone2Draw.photo_rosette(str(v["s3_photo"][f])))
-		var shapes_of_answer: Array = []
-		for t in BoxLogic.s3_target(v):
-			shapes_of_answer.append(Zone2Draw.ROSETTES.get(str(t), "?"))
-		shapes_on_photo.sort()
-		shapes_of_answer.sort()
-		check(shapes_on_photo != shapes_of_answer,
-			"%s: the circled shapes on the photo %s are the answer's shapes — no reading of the turn needed" % [lvl, str(shapes_on_photo)])
+			shapes_on_photo[Zone2Draw.photo_rosette(str(v["s3_photo"][f]))] = true
+		eq(shapes_on_photo.keys(), ["boss"], "%s: the photo draws plain bosses only" % lvl)
+		var unrot: Array = Array(v["s3_photo"].values())
+		unrot.sort()
+		check(unrot != BoxLogic.s3_target(v), "%s: read without the turn — another pair" % lvl)

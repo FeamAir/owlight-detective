@@ -11,7 +11,9 @@ const TRAY_W := 300.0
 
 var board: Control
 var title_label: Label
-var tray: Array = []               # snapshot / clue IDs shown on the left
+var tray: Array = []               # the sources lying in the tray now (v2.0-C.4)
+var sources: Array = []            # what this stage needs (any one of them serves)
+var _attach_btn: Button
 var _tray_sel := 0
 var _tray_box: Control
 var _bg_asset := ""
@@ -152,19 +154,107 @@ func draw_stage_dots(ci: CanvasItem, at: Vector2, n: int, m: int) -> void:
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiKit.LAMP)
 
 
-# ------------------------------------------------------------ «источник рядом»
+# ------------------------------------------------------------ «Рядом» (v2.0-C.4, designer 8)
+## The source of the solution must be found in the world first. The tray (left column) by level:
+##   not found — easy, normal: an empty dashed cell «?» + «Чего-то не хватает» (pz.tray.missing); hard: no tray;
+##   found — easy: it lies there by itself; normal: the player attaches it («Приложить из блокнота», a wrong one —
+##   «Нет, это не про это»); hard: the player picks among everything found (a wrong one — nothing).
+## The screen never draws the source itself. source_ready() — the puzzle may be solved with it (subclasses gate on it).
 
-## The snapshots of the tray (only those the player has; spec 9 п. 17). On hard the needed one is not put on top.
+## Sets the sources of the current stage (snapshot / document / clue IDs, any of them serves).
 func set_tray(ids: Array) -> void:
+	sources = ids.duplicate()
+	_refresh_tray()
+
+
+func set_sources(ids: Array) -> void:
+	set_tray(ids)
+
+
+static func owns(id: String) -> bool:
+	return Game.state.snapshots.has(id) or Game.state.clues.has(id) or Game.state.documents.has(id)
+
+
+func attached(id: String) -> bool:
+	return Game.state.has("attached.%s.%s" % [pz, id])
+
+
+## The tray holds this source now (easy: found; normal / hard: attached).
+func in_tray(id: String) -> bool:
+	if not owns(id):
+		return false
+	return level() == "easy" or attached(id)
+
+
+func source_ready() -> bool:
+	if sources.is_empty():
+		return true
+	for id in sources:
+		if in_tray(str(id)):
+			return true
+	return false
+
+
+func _refresh_tray() -> void:
 	tray = []
-	for id in ids:
-		if Game.state.snapshots.has(id) or Game.state.clues.has(id):
+	for id in sources:
+		if in_tray(str(id)):
 			tray.append(id)
-	if level() == "hard" and tray.size() > 1:
-		tray.reverse()
 	if _tray_box:
-		_tray_box.visible = not tray.is_empty()
+		_tray_box.visible = tray_visible()
 		_tray_box.queue_redraw()
+	if _attach_btn:
+		_attach_btn.visible = attach_offered()
+
+
+func tray_visible() -> bool:
+	if sources.is_empty():
+		return false
+	if level() == "hard":
+		return not tray.is_empty() or attach_offered()
+	return true
+
+
+## «Приложить из блокнота»: normal — once the source is found; hard — whenever anything at all is found.
+func attach_offered() -> bool:
+	if sources.is_empty() or level() == "easy" or source_ready():
+		return false
+	if level() == "normal":
+		for id in sources:
+			if owns(str(id)):
+				return true
+		return false
+	return not attach_candidates().is_empty()
+
+
+## Everything found that could be put beside the puzzle (snapshots, documents, clue cards).
+func attach_candidates() -> Array:
+	var out: Array = []
+	for id in Game.state.snapshots:
+		out.append(id)
+	for id in Game.state.documents:
+		out.append(id)
+	for id in Game.state.clues:
+		out.append(id)
+	return out
+
+
+## The player puts `id` beside the puzzle: {ok, line}. Normal — a wrong one gets «Нет, это не про это».
+func attach(id: String) -> Dictionary:
+	if id in sources and owns(id):
+		Game.state.set_flag("attached.%s.%s" % [pz, id])
+		_refresh_tray()
+		_on_source_attached(id)
+		redraw()
+		return {"ok": true, "line": ""}
+	if level() == "normal":
+		show_card("", Game.t("pz.tray.wrong"), UiKit.LAMP)
+	return {"ok": false, "line": "pz.tray.wrong" if level() == "normal" else ""}
+
+
+## Subclasses: a source was attached (recognition line).
+func _on_source_attached(_id: String) -> void:
+	pass
 
 
 func _build_tray() -> void:
@@ -172,35 +262,66 @@ func _build_tray() -> void:
 	_tray_box.position = Vector2(24, 110)
 	_tray_box.size = Vector2(TRAY_W, 290)
 	_tray_box.mouse_filter = Control.MOUSE_FILTER_STOP
-	_tray_box.visible = not tray.is_empty()
 	_tray_box.draw.connect(_draw_tray)
 	_tray_box.gui_input.connect(func(ev: InputEvent) -> void:
 		if TapCatcher.is_tap(ev) and not tray.is_empty():
 			accept_event()
 			open_source())
 	add_child(_tray_box)
+	_attach_btn = UiKit.button(Game.t("pz.attach"), TRAY_W, false)
+	_attach_btn.position = Vector2(24, 110 + 300)
+	_attach_btn.custom_minimum_size = Vector2(TRAY_W, UiKit.TAP)
+	_attach_btn.pressed.connect(open_attach)
+	add_child(_attach_btn)
+	_refresh_tray()
 
 
 func _draw_tray() -> void:
+	var font := ThemeDB.fallback_font
+	var r := Rect2(Vector2(0, 70), Vector2(TRAY_W, 210))
 	if tray.is_empty():
+		if level() == "hard":
+			return
+		# the empty dashed cell: navigation (something is out there), never the source itself
+		_tray_box.draw_rect(r, Color(UiKit.LAKE_DUSK, 0.75))
+		var dash := 14.0
+		for side in [[r.position, Vector2(r.end.x, r.position.y)], [Vector2(r.end.x, r.position.y), r.end],
+				[r.end, Vector2(r.position.x, r.end.y)], [Vector2(r.position.x, r.end.y), r.position]]:
+			var a: Vector2 = side[0]
+			var b: Vector2 = side[1]
+			var n := int(a.distance_to(b) / dash)
+			for k in range(0, n, 2):
+				_tray_box.draw_line(a.lerp(b, float(k) / n), a.lerp(b, float(k + 1) / n), UiKit.BRASS, 3.0)
+		_tray_box.draw_string(font, r.get_center() + Vector2(-30, 30), "?", HORIZONTAL_ALIGNMENT_CENTER, 60, 84, UiKit.LAMP)
+		_tray_box.draw_multiline_string(font, Vector2(0, 22), Game.t("pz.tray.missing"), HORIZONTAL_ALIGNMENT_LEFT,
+			TRAY_W, 22, 2, UiKit.LAMP)
 		return
 	var id := str(tray[_tray_sel % tray.size()])
-	var r := Rect2(Vector2(0, 70), Vector2(TRAY_W, 210))
 	_tray_box.draw_rect(r.grow(6), Color(UiKit.LAKE_DUSK, 0.9))
 	_draw_source(_tray_box, id, r)
-	var font := ThemeDB.fallback_font
-	var name := Game.t(Game.data.snapshot(id).get("title", id)) if id.begins_with("SNAP-") else Game.t(Game.data.clue(id).get("text", id))
 	# the caption wraps to two lines above the picture (QA N2: it was cut at the tray width)
-	_tray_box.draw_multiline_string(font, Vector2(0, 22), Game.t("pz.source", {"source": name}), HORIZONTAL_ALIGNMENT_LEFT,
+	_tray_box.draw_multiline_string(font, Vector2(0, 22), Game.t("pz.source", {"source": source_name(id)}), HORIZONTAL_ALIGNMENT_LEFT,
 		TRAY_W, 20, 2, UiKit.LAMP)
+
+
+static func source_name(id: String) -> String:
+	if id.begins_with("SNAP-"):
+		return Game.t(str(Game.data.snapshot(id).get("title", id)))
+	if id.begins_with("DOC-"):
+		return Game.t(str(Game.data.document(id).get("title", id)))
+	return Game.t(str(Game.data.clue(id).get("text", id)))
 
 
 func _draw_source(ci: CanvasItem, id: String, r: Rect2) -> void:
 	if id == "CL-SIGNS-1":
 		ci.draw_rect(r, UiKit.IVORY)
 		Zone2Draw.sign_table(ci, Game.data, Game.lang(), r.grow(-10))
-	else:
+	elif id.begins_with("SNAP-"):
 		Zone2Draw.snapshot_draw(ci, Game.data, id, level(), Game.lang(), r)
+	else:
+		ci.draw_rect(r, UiKit.IVORY)
+		ci.draw_multiline_string(ThemeDB.fallback_font, r.position + Vector2(10, 34), source_name(id), HORIZONTAL_ALIGNMENT_LEFT,
+			r.size.x - 20, 22, 6, UiKit.INK)
 
 
 ## A tap on the tray: the snapshot large (with «Повернуть снимок»); with several — the next one comes on top first.
@@ -210,5 +331,44 @@ func open_source() -> void:
 	var id := str(tray[_tray_sel % tray.size()])
 	if id.begins_with("SNAP-"):
 		add_child(SnapshotView.new().setup(id))
+	elif id.begins_with("DOC-"):
+		add_child(DocumentView.new().setup(id))
 	_tray_sel += 1
 	_tray_box.queue_redraw()
+
+
+## «Приложить из блокнота»: a list of everything found; the player chooses.
+func open_attach() -> void:
+	var panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(UiKit.LAKE_DUSK, 0.97)
+	sb.border_color = UiKit.BRASS
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(12)
+	sb.content_margin_left = 18; sb.content_margin_right = 18; sb.content_margin_top = 14; sb.content_margin_bottom = 14
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.anchor_left = 0.2; panel.anchor_right = 0.8; panel.anchor_top = 0.08; panel.anchor_bottom = 0.92
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	v.add_child(UiKit.label(Game.t("pz.attach"), UiKit.FONT_UI, UiKit.LAMP))
+	var sc := ScrollContainer.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 8)
+	sc.add_child(list)
+	for id in attach_candidates():
+		var b := UiKit.button(source_name(str(id)), 600, false)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size.y = UiKit.TAP
+		b.pressed.connect(func() -> void:
+			attach(str(id))
+			panel.queue_free())
+		list.add_child(b)
+	var close_b := UiKit.button(Game.t("btn.back"), 260, false)
+	close_b.pressed.connect(panel.queue_free)
+	v.add_child(close_b)
+	add_child(panel)

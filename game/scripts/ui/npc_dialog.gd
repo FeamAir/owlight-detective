@@ -37,12 +37,65 @@ func _ready() -> void:
 		_add_portrait("CLARA", true, 0, 1)
 	_build_menu()
 	_light("")
+	# v2.0 (owner note 1, designer 7): through a closed door — the door with a strip of light instead of the portrait,
+	# «Голос за дверью»; Felix's door opens a crack after his first line (voice_first), Julian's stays shut (voice_only)
+	var voice: Array = []
+	if bool(dl.get("voice_only", false)):
+		for t in dl.get("topics", []):
+			for ln in t.get("lines", []):
+				if NpcLogic.speaker_of(Game.data, str(ln)) != "CLARA":
+					voice.append(str(ln))
+	elif not Game.state.has("met." + dialog_id):
+		voice = Array(dl.get("voice_first", []))
+	Game.voice_lines.clear()
+	for ln in voice:
+		Game.voice_lines[ln] = true
+	if not voice.is_empty():
+		_door_portrait(left)
 	var intro := NpcLogic.open_dialog(Game.state, dialog_id)
 	if intro.is_empty():
 		_show_menu()
 	else:
 		state = "intro"
-		_play(intro, func() -> void: _show_menu())
+		_play(intro, func() -> void:
+			if not bool(dl.get("voice_only", false)) and not voice.is_empty():
+				Game.voice_lines.clear()
+				_restore_portraits(left)
+			_show_menu())
+
+
+var _door: Control
+
+
+func _door_portrait(left: Array) -> void:
+	for sp in left:
+		if _portraits.has(sp):
+			(_portraits[sp] as Control).visible = false
+	var tex := Game.data.texture("cu", "cu_corr_felixdoor")
+	var tr := TextureRect.new()
+	tr.texture = tex
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	tr.clip_contents = true
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tr.anchor_top = 1.0; tr.anchor_bottom = 1.0
+	tr.offset_left = 30; tr.offset_right = 430; tr.offset_top = -600; tr.offset_bottom = -40
+	add_child(tr)
+	move_child(tr, 1)
+	_door = tr
+
+
+func _restore_portraits(left: Array) -> void:
+	if _door:
+		_door.queue_free()
+		_door = null
+	for sp in left:
+		if _portraits.has(sp):
+			(_portraits[sp] as Control).visible = true
+
+
+func _exit_tree() -> void:
+	Game.voice_lines.clear()
 
 
 func _add_portrait(sp: String, right: bool, i: int, n: int) -> void:

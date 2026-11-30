@@ -165,6 +165,7 @@ viewpoints:
     crown_sectors: []
     lamps:
     - {yaw: 0.0, pitch: 21.1, size_deg: 4.6}
+    - {yaw: 201.8, pitch: -32.9, size_deg: 18.2}
   VP-LIV-1:
     mask: pan_liv_n1_day_fx
     interior: true

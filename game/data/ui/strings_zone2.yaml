@@ -459,23 +459,3 @@ strings:
   UI-END2-06:             { ru: "Не осмотрено:", en: "Not yet examined:" }
   UI-END2-07:             { ru: "Продолжить", en: "Continue" }
   UI-END2-08:             { ru: "Остаться", en: "Stay" }
-  pz.case01.claim:        { ru: "доказывает, что…", en: "proves that…" }
-  pz.case01.slot.c1:      { ru: "…ночью шёл сильный дождь", en: "…it rained heavily in the night" }
-  pz.case01.slot.c2:      { ru: "…вещи Тарна положили на мостки уже после дождя", en: "…Tarn's things were put on the pier after the rain" }
-  pz.case01.slot.c3:      { ru: "…после дождя кто-то сходил к мосткам и вернулся", en: "…after the rain, someone went down to the pier and came back" }
-  pz.case01.slot.c4:      { ru: "…в чае Тарна было что-то горькое", en: "…there was something bitter in Tarn's tea" }
-  pz.case01.slot.c5:      { ru: "…Тарн не собирался исчезать до встречи с нотариусом", en: "…Tarn had no plan to vanish before seeing the notary" }
-  pz.case01.slot.c6:      { ru: "…пока заваривался чай, Марту позвали в пустую комнату", en: "…while the tea was brewing, Martha was called to an empty room" }
-  pz.case01.concl.A:      { ru: "Тарн ушёл к озеру ночью, в дождь, и утонул.", en: "Tarn went down to the lake in the night, in the rain, and drowned." }
-  pz.case01.concl.B:      { ru: "Тарн уехал из усадьбы в 23:10, когда открывали ворота.", en: "Tarn left the estate at 23:10, when the gate was opened." }
-  pz.case01.concl.C:      { ru: "Это не прогулка: вещи принесли на мостки после дождя, а Тарн ждал нотариуса и пил горький чай.", en: "This was no stroll: his things were brought to the pier after the rain, and Tarn was expecting the notary and drank bitter tea." }
-  pz.case01.concl.D:      { ru: "Тарн ушёл гулять вечером, до дождя, и пальто лежит там с тех пор.", en: "Tarn went for a walk in the evening, before the rain, and the coat has lain there ever since." }
-  pz.case01.done:         { ru: "Готово", en: "Done" }
-  pz.case01.pool:         { ru: "Улики", en: "Clues" }
-  pz.case01.conclusion:   { ru: "Вывод", en: "Conclusion" }
-  pz.kit02.claim.line:    { ru: "…эта строка расходится с ценами", en: "…this entry doesn't match the prices" }
-  pz.kit02.claim.explain: { ru: "…а это объясняет, куда ушла разница", en: "…and this explains where the difference went" }
-  pz.kit02.claim.till:    { ru: "…и касса сходится до кроны", en: "…and the till balances to the crown" }
-  goal.s05.where_nocup:   { ru: "Чьей чашки нет в буфете? Спросить Марту о чашках", en: "Whose cup is missing from the dresser? Ask Martha about the cups" }
-  q.barrel.line2:         { ru: "Марта вылила её в 20:00.", en: "Martha emptied it at 20:00." }
-  pz.hall01.stage2_old:   { ru: "Завод и бой", en: "Winding and striking" }

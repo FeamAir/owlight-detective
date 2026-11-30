@@ -35,6 +35,12 @@ var _opened: Label
 var _solved_mode := false
 var _continue: Callable               # after solving: what «Дальше ›» does (Android Back does the same)
 var reaction: Dictionary = {}      # {line, tag} chosen on solving ({} when the puzzle has no reactions)
+var _conf_label: Label             # v2.0-C.2: «Уверенность ●●●○○» (normal / hard deduction screens)
+var _reset_btn: Button             # v2.0-C.5: «Сбросить» (multi-step puzzles)
+var _undo_bar: Control
+var _undo_snap: Variant = null
+var _lock: Control                 # the pause after a wrong mechanism (v2.0-C.2)
+var _lock_left := 0.0
 var logic_ctx: Dictionary = {}     # zone 2: context of the logic line (CASE-01: the card in S1, the owned cards)
 
 
@@ -49,6 +55,7 @@ func _ready() -> void:
 	_build()
 	_back = add_back_button()
 	_build_card()
+	_build_confidence()
 	get_viewport().size_changed.connect(_fit_card)
 
 
@@ -250,18 +257,225 @@ func show_feedback(fb: Dictionary) -> void:
 	show_card(title, body, UiKit.LAMP)
 
 
-## Wrong answer: stats + reaction.
+## Wrong answer: stats + reaction; on the «уверенность» screens −1 and, at zero, the current stage resets.
 func wrong(rule: String, n: int = 0, m: int = 0) -> void:
 	Game.state.record_attempt(pz, false)
-	show_feedback(PuzzleRules.feedback(rule, level(), node(), n, m))
+	var fb := PuzzleRules.feedback(rule, level(), node(), n, m)
+	show_feedback(fb)
+	if fb.get("confidence", false):
+		var sp := AntiBrute.spend(Game.state, pz)
+		_update_confidence()
+		if sp["reset"]:
+			_on_confidence_reset()
+			show_feedback({"ui": "UI-FB-WRONG", "line": sp["line"]})
 
 
-## Solved: stats, the solve card (reaction, «Почему», «Открылось»), then «Дальше ›» / a tap emits solved.
+# ------------------------------------------------------------ v2.0 anti brute force: confidence, pause, «Сбросить»
+
+func _build_confidence() -> void:
+	if not AntiBrute.uses_confidence(node(), level()) or AntiBrute.conf_max(Game.data, level()) <= 0:
+		return
+	_conf_label = UiKit.label("", UiKit.FONT_UI - 6, UiKit.LAMP)
+	_conf_label.anchor_left = 1.0; _conf_label.anchor_right = 1.0
+	_conf_label.offset_left = -560; _conf_label.offset_right = -24; _conf_label.offset_top = 96; _conf_label.offset_bottom = 132
+	_conf_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_conf_label.add_theme_color_override("font_outline_color", UiKit.INK)
+	_conf_label.add_theme_constant_override("outline_size", 6)
+	_conf_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_conf_label)
+	_update_confidence()
+
+
+func _update_confidence() -> void:
+	if _conf_label == null:
+		return
+	var mx := AntiBrute.conf_max(Game.data, level())
+	var c := AntiBrute.confidence(Game.state, pz)
+	_conf_label.text = "%s  %s%s" % [Game.t("pz.confidence"), "●".repeat(c), "○".repeat(maxi(0, mx - c))]
+
+
+## The scale of «уверенность» for checks: [now, max] ([0, 0] — no price on this level).
+func confidence_now() -> Array:
+	if _conf_label == null:
+		return [0, 0]
+	return [AntiBrute.confidence(Game.state, pz), AntiBrute.conf_max(Game.data, level())]
+
+
+## Subclasses: the confidence hit zero — put the current stage back (what was found stays).
+func _on_confidence_reset() -> void:
+	_reset_stage()
+
+
+## A mechanism was set wrong (v2.0-C.2): a pause-event in the world — the screen takes no input for 3 → 6 → 10 s.
+func lock_pause() -> float:
+	var sec := AntiBrute.lock_delay(Game.state, pz)
+	if sec <= 0.0:
+		return 0.0
+	if _lock == null:
+		_lock = Control.new()
+		UiKit.full_rect(_lock)
+		_lock.mouse_filter = Control.MOUSE_FILTER_STOP
+		var dim := ColorRect.new()
+		dim.color = Color(0, 0, 0, 0.25)
+		UiKit.full_rect(dim)
+		dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lock.add_child(dim)
+		add_child(_lock)
+	_lock.visible = true
+	move_child(_lock, -1)
+	if _back:
+		move_child(_back, -1)              # «Назад» always works
+	_lock_left = sec
+	var lk := _lock
+	get_tree().create_timer(sec).timeout.connect(func() -> void:
+		if is_instance_valid(lk):
+			lk.visible = false
+			_on_lock_end())
+	return sec
+
+
+## Subclasses: the pause is over (the mechanism settled back).
+func _on_lock_end() -> void:
+	pass
+
+
+func locked() -> bool:
+	return _lock != null and _lock.visible
+
+
+func right_action() -> void:
+	AntiBrute.right_action(Game.state, pz)
+
+
+## «Сбросить» in the question row, top right (designer 5): the current stage only; «Этап сброшен · Вернуть» for 4 s.
+func add_reset_button(top: float = 8.0, h: float = 88.0, w: float = 200.0) -> Button:
+	_reset_btn = UiKit.button(Game.t("pz.reset"), w, false)
+	_reset_btn.anchor_left = 1.0; _reset_btn.anchor_right = 1.0
+	_reset_btn.offset_left = -24 - w; _reset_btn.offset_right = -24; _reset_btn.offset_top = top; _reset_btn.offset_bottom = top + h
+	_reset_btn.custom_minimum_size = Vector2(w, h)
+	_reset_btn.pressed.connect(do_reset)
+	add_child(_reset_btn)
+	refresh_reset()
+	return _reset_btn
+
+
+## Subclasses: a copy of the current stage (for «Вернуть»), put a copy back, put the stage to its start, «moved?».
+func _reset_snapshot() -> Variant:
+	return null
+
+
+func _reset_restore(_snap: Variant) -> void:
+	pass
+
+
+func _reset_stage() -> void:
+	pass
+
+
+func _stage_dirty() -> bool:
+	return true
+
+
+func refresh_reset() -> void:
+	if _reset_btn == null:
+		return
+	var on := _stage_dirty() and not _done
+	_reset_btn.disabled = not on
+	_reset_btn.modulate.a = 1.0 if on else 0.45
+
+
+func do_reset() -> void:
+	if _done or not _stage_dirty():
+		return
+	_undo_snap = _reset_snapshot()
+	_reset_stage()
+	_save_progress()
+	refresh_reset()
+	_show_undo()
+
+
+func _show_undo() -> void:
+	if _undo_bar != null:
+		_undo_bar.queue_free()
+	var bar := HBoxContainer.new()
+	bar.anchor_left = 0.5; bar.anchor_right = 0.5; bar.anchor_top = 1.0; bar.anchor_bottom = 1.0
+	bar.offset_left = -300; bar.offset_right = 300; bar.offset_top = -24 - UiKit.BIG_TAP; bar.offset_bottom = -24
+	bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	bar.add_theme_constant_override("separation", 18)
+	var l := UiKit.label(Game.t("pz.reset.done"), UiKit.FONT_UI - 4, UiKit.IVORY)
+	l.add_theme_color_override("font_outline_color", UiKit.INK)
+	l.add_theme_constant_override("outline_size", 6)
+	bar.add_child(l)
+	var b := UiKit.button(Game.t("pz.restore"), 200, false)
+	b.pressed.connect(func() -> void:
+		if _undo_snap != null:
+			_reset_restore(_undo_snap)
+			_save_progress()
+		_undo_snap = null
+		refresh_reset()
+		if is_instance_valid(bar):
+			bar.queue_free())
+	bar.add_child(b)
+	add_child(bar)
+	_undo_bar = bar
+	get_tree().create_timer(AntiBrute.undo_seconds(Game.data)).timeout.connect(func() -> void:
+		if is_instance_valid(bar):
+			bar.queue_free())
+
+
+## Solved: stats; v2.0-C.1 / C.3 — first the reward is shown and taken (RewardView), the found text read (ReadView);
+## then the solve card (reaction, «Почему», «Открылось»); «Дальше ›» / a tap emits solved. An action (kind: action,
+## STUDY-01) has no card: after the take its done_line, then it closes.
 func finish(title_key: String = "pz.solved_generic") -> void:
 	if _done:
 		return
 	_done = true
+	if _reset_btn:
+		_reset_btn.visible = false
+	var items := RewardView.puzzle_items(pz, level())
+	var reads := RewardView.puzzle_reads(pz, level())
+	if items.is_empty() and reads.is_empty():
+		_finish_card(title_key)
+		return
+	if _action:
+		_action.visible = false
+	if _back:
+		_back.visible = false
+	var rw: Dictionary = node().get("reward", {})
+	var cap := ""
+	if str(rw.get("caption_line", "")) != "":
+		Game.state.note_line(str(rw["caption_line"]))
+		cap = Game.line(str(rw["caption_line"]))
+	reward_view = RewardView.new().setup(items, reads, cap)
+	reward_view.done.connect(func() -> void:
+		reward_view = null
+		var after := str(rw.get("after_line_by_level", {}).get(level(), rw.get("after_line", "")))
+		if after != "" and Game.data.has_line(after):
+			# Clara's conclusion after the text was read (C.3), then the solve card
+			Game.state.note_line(after)
+			show_card("", Game.line(after), UiKit.LAMP)
+			Audio.play_line(after)
+			var nb := add_action_button(Game.t("ui.next") + " ›", 280)
+			nb.pressed.connect(func() -> void:
+				nb.queue_free()
+				_action = null
+				_finish_card(title_key))
+			return
+		_finish_card(title_key))
+	add_child(reward_view)
+
+
+var reward_view: RewardView         # the reward on the velvet, while it waits to be taken
+
+
+func _finish_card(title_key: String) -> void:
+	if node().get("kind") == "action":
+		_finish_action()
+		return
 	var errors := int(Game.state.stats_for(pz)["errors"])
+	AntiBrute.clear(Game.state, pz)
+	if _conf_label:
+		_conf_label.visible = false
 	Game.state.record_attempt(pz, true)
 	Game.state.puzzle_progress.erase(pz)
 	var ln: String = str(node().get("logic_line", ""))
@@ -293,10 +507,37 @@ func finish(title_key: String = "pz.solved_generic") -> void:
 		close()
 	catcher.tapped.connect(go)
 	_continue = go
-	var cont := add_action_button(Game.t("btn.next"), 280)
+	var cont := add_action_button(Game.t("ui.next") + " ›", 280)
 	cont.pressed.connect(go)
 	if _back:
 		_back.visible = false          # solved: only «Дальше ›»
+	move_child(_card, -1)
+
+
+## kind: action (STUDY-01): no «Почему», no «Решено», no REACT-3 — Clara's line, then the screen closes.
+func _finish_action() -> void:
+	Game.state.record_attempt(pz, true)
+	Game.state.puzzle_progress.erase(pz)
+	var ln := str(node().get("done_line", ""))
+	if ln != "":
+		Game.state.note_line(ln)
+		show_card("", Game.line(ln), UiKit.LAMP)
+	if _action:
+		_action.visible = false
+	var go := func() -> void:
+		if is_queued_for_deletion():
+			return
+		solved.emit(pz)
+		close()
+	_continue = go
+	var catcher := TapCatcher.new()
+	catcher.show_hint = false
+	add_child(catcher)
+	catcher.tapped.connect(go)
+	var cont := add_action_button(Game.t("ui.next") + " ›", 280)
+	cont.pressed.connect(go)
+	if _back:
+		_back.visible = false
 	move_child(_card, -1)
 
 

@@ -1,0 +1,134 @@
+class_name ReadView
+extends Overlay
+## A found text is read first (slice-02-spec v2.0-C.3, designer 4): the full-screen reader, ≥ 18 sp, no timer;
+## «Дальше» (ui.next) appears after 1.5 s, then the sheet goes to the notebook — «Добавлено в блокнот: …»
+## (ui.added_notebook) — and only then Clara's conclusion. A document with a back side (DOC-PATH-000) shows
+## «Перевернуть» (doc.flip) first; «Дальше» after the back was read. `read` when done; the text is given then.
+
+signal read
+
+const NEXT_DELAY := 1.5
+
+var doc_id := ""
+var _back_side := false
+var _body: Label
+var _title: Label
+var _next: Button
+var _flip: Button
+var _toast: Label
+
+
+func setup(id: String) -> ReadView:
+	doc_id = id
+	return self
+
+
+func has_back() -> bool:
+	return doc_id == "DOC-PATH-000"
+
+
+static func title_of(id: String) -> String:
+	if id.begins_with("CL-"):
+		var c := Game.data.clue(id)
+		return Game.t(str(c.get("text", id)), c.get("params", {}))
+	return Game.t(str(Game.data.document(id).get("title", id)))
+
+
+func text_now() -> String:
+	if doc_id.begins_with("CL-"):
+		return title_of(doc_id)
+	if _back_side:
+		return back_text(Game.state.difficulty)
+	return DocumentView.doc_text(doc_id)
+
+
+## The back of Midnight's note (doc.path000.back.*): easy / normal three numbered drawings, hard four (no words).
+static func back_text(level: String) -> String:
+	if level == "hard":
+		return Game.t("doc.path000.back.hard")
+	var out: Array = []
+	for i in 3:
+		out.append("%d — %s" % [i + 1, Game.t("doc.path000.back.%d" % (i + 1))])
+	return "\n".join(out)
+
+
+func _ready() -> void:
+	add_child(UiKit.dim_layer(0.8))
+	var paper := PanelContainer.new()
+	paper.add_theme_stylebox_override("panel", UiKit.paper_box())
+	paper.anchor_left = 0.14; paper.anchor_right = 0.86; paper.anchor_top = 0.05; paper.anchor_bottom = 0.8
+	add_child(paper)
+	var scroll := TouchScroll.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	paper.add_child(scroll)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(v)
+	_title = UiKit.label("", UiKit.FONT_SUB + 4, UiKit.WALNUT)
+	v.add_child(_title)
+	_body = UiKit.label("", UiKit.FONT_SUB + 2, UiKit.INK)
+	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(_body)
+	_next = UiKit.button(Game.t("ui.next"), 260, true)
+	_next.anchor_left = 1.0; _next.anchor_right = 1.0; _next.anchor_top = 1.0; _next.anchor_bottom = 1.0
+	_next.offset_left = -284; _next.offset_right = -24; _next.offset_top = -24 - UiKit.BIG_TAP; _next.offset_bottom = -24
+	_next.pressed.connect(next)
+	_next.visible = false
+	add_child(_next)
+	if has_back():
+		_flip = UiKit.button(Game.t("doc.flip"), 300, true)
+		_flip.anchor_left = 1.0; _flip.anchor_right = 1.0; _flip.anchor_top = 1.0; _flip.anchor_bottom = 1.0
+		_flip.offset_left = -324; _flip.offset_right = -24; _flip.offset_top = -24 - UiKit.BIG_TAP; _flip.offset_bottom = -24
+		_flip.pressed.connect(flip)
+		_flip.visible = false
+		add_child(_flip)
+	_toast = UiKit.label("", UiKit.FONT_UI - 2, UiKit.LAMP)
+	_toast.anchor_left = 0.14; _toast.anchor_right = 0.7; _toast.anchor_top = 1.0; _toast.anchor_bottom = 1.0
+	_toast.offset_top = -24 - UiKit.BIG_TAP; _toast.offset_bottom = -24
+	_toast.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_toast)
+	_show()
+
+
+func _show() -> void:
+	_title.text = Game.t("doc.path000.back.title") if _back_side else title_of(doc_id)
+	_body.text = text_now()
+	if _flip:
+		_flip.visible = false
+	_next.visible = false
+	var btn := _flip if (has_back() and not _back_side) else _next
+	get_tree().create_timer(NEXT_DELAY).timeout.connect(func() -> void:
+		if is_instance_valid(btn):
+			btn.visible = true)
+
+
+## «Перевернуть»: the back side (DLG-STUDY-018 / -H is Clara's thought on it).
+func flip() -> void:
+	if not has_back() or _back_side:
+		return
+	_back_side = true
+	var ln := "DLG-STUDY-018-H" if Game.state.difficulty == "hard" else "DLG-STUDY-018"
+	Game.state.note_line(ln)
+	_show()
+
+
+## «Дальше»: the sheet goes to the notebook.
+func next() -> void:
+	if has_back() and not _back_side:
+		flip()
+		return
+	Game.state.give(doc_id)
+	_toast.text = Game.t("ui.added_notebook", {"item": title_of(doc_id)})
+	_next.visible = false
+	Audio.play("page_turn")
+	get_tree().create_timer(0.8).timeout.connect(func() -> void:
+		read.emit()
+		close())
+
+
+## Android Back: reading is never skipped by accident — Back works like «Дальше» once it is shown.
+func on_back() -> bool:
+	if _next and _next.visible:
+		next()
+	return true

@@ -190,10 +190,10 @@ func test_pier01_check_shown() -> void:
 	# normal: «N of 3»
 	var r2 := _dc(["puddle", "coat", "boards"], "", "normal")
 	eq([r2["n"], r2["m"]], [2, 3], "normal: two of three right")
-	eq(_fb("PZ-PIER-01", r2["rule"], "normal", r2["n"], r2["m"]), {"ui": "UI-FB-COUNT", "ui_params": {"n": 2, "m": 3}, "line": ""}, "normal: «Верно 2 из 3»")
+	eq(_fb("PZ-PIER-01", r2["rule"], "normal", r2["n"], r2["m"]), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": "", "confidence": true}, "normal v1.5: «Неверно» − 1 уверенности, no count")
 	# hard: only «Неверно»
 	var r3 := _dc(["puddle", "eave_dry", "coat_hem"], "", "hard")
-	eq(_fb("PZ-PIER-01", r3["rule"], "hard", r3["n"], r3["m"]), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": ""}, "hard: only «Неверно»")
+	eq(_fb("PZ-PIER-01", r3["rule"], "hard", r3["n"], r3["m"]), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": "", "confidence": true}, "hard: only «Неверно»")
 
 
 # ------------------------------------------------------------ ALLEY-01 tracks
@@ -251,8 +251,8 @@ func test_alley01_feedback_by_level() -> void:
 	eq(_fb("PZ-ALLEY-01", "trampled", "easy")["line"], "FB-ALLEY01-E3", "E3")
 	eq(_fb("PZ-ALLEY-01", "one_chain", "easy")["line"], "FB-ALLEY01-E4", "E4")
 	eq(_fb("PZ-ALLEY-01", "direction", "easy")["line"], "FB-ALLEY01-E5", "E5")
-	eq(_fb("PZ-ALLEY-01", "direction", "normal", 1, 2), {"ui": "UI-FB-COUNT", "ui_params": {"n": 1, "m": 2}, "line": ""}, "normal: N of 2")
-	eq(_fb("PZ-ALLEY-01", "gull", "hard"), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": ""}, "hard: Wrong")
+	eq(_fb("PZ-ALLEY-01", "direction", "normal", 1, 2), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": "", "confidence": true}, "normal v1.5: no «n of 2»")
+	eq(_fb("PZ-ALLEY-01", "gull", "hard"), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": "", "confidence": true}, "hard: Wrong")
 
 
 # ------------------------------------------------------------ GATE-02 compare
@@ -388,10 +388,10 @@ func test_gate02_feedback_and_logic() -> void:
 	eq(_fb("PZ-GATE-02", "rain_evidence", "easy")["line"], "FB-GATE02-E3", "E3")
 	eq(_fb("PZ-GATE-02", "folded", "easy")["line"], "FB-GATE02-E4", "E4")
 	eq(_fb("PZ-GATE-02", "wrong_conclusion", "easy")["line"], "FB-GATE02-E5", "E5")
-	eq(_fb("PZ-GATE-02", "wrong_conclusion", "normal", 2, 3), {"ui": "UI-FB-COUNT", "ui_params": {"n": 2, "m": 3}, "line": ""}, "normal: 2 of 3")
+	eq(_fb("PZ-GATE-02", "wrong_conclusion", "normal", 2, 3), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": "", "confidence": true}, "normal v1.5: no «N of 3»")
 	eq(_fb("PZ-GATE-02", "decoy_doc", "hard")["ui"], "UI-FB-WRONG", "hard: Wrong")
-	eq(PuzzleRules.logic_text("PZ-GATE-02", "normal", "ru", data), "Лента: ночной дождь кончился около двух. А верх пальто сухой — под дождём оно не лежало. Его принесли потом.", "LOGIC-GATE-02 RU (5.4)")
-	eq(PuzzleRules.logic_text("PZ-GATE-02", "hard", "en", data), "The tape: the night rain stopped at around two. But the top of the coat is dry — it never lay out in the rain. It was brought later.", "LOGIC-GATE-02 EN")
+	eq(PuzzleRules.logic_text("PZ-GATE-02", "normal", "ru", data), "Лента погоды: ночной дождь кончился около двух. А верх пальто сухой — под дождём оно не лежало. Его принесли потом.", "LOGIC-GATE-02 RU (5.4)")
+	eq(PuzzleRules.logic_text("PZ-GATE-02", "hard", "en", data), "The weather tape: the night rain stopped at around two. But the top of the coat is dry — it never lay out in the rain. It was brought later.", "LOGIC-GATE-02 EN")
 	eq(PuzzleRules.logic_text("PZ-PIER-01", "easy", "ru", data), data.line_text("LOGIC-PIER-01", "ru"), "LOGIC-PIER-01")
 	eq(PuzzleRules.logic_text("PZ-ALLEY-01", "hard", "en", data), data.line_text("LOGIC-ALLEY-01", "en"), "LOGIC-ALLEY-01")
 

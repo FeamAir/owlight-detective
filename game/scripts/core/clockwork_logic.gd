@@ -20,6 +20,20 @@ static func needs_wheel(v: Dictionary) -> bool:
 	return v.get("wheel_target") != null
 
 
+## v2.0 5.10: the fork (pin / no pin) on normal and hard.
+static func needs_fork(v: Dictionary) -> bool:
+	return v.get("fork_target") != null
+
+
+## The spokes of a wheel ID (spokes5_straight → 5).
+static func spokes(id: String) -> int:
+	var digits := ""
+	for ch in id:
+		if ch >= "0" and ch <= "9":
+			digits += ch
+	return int(digits) if digits != "" else 5
+
+
 static func needs_spring(v: Dictionary) -> bool:
 	return v.get("spring_target") != null
 
@@ -29,7 +43,9 @@ static func start(v: Dictionary, pr: Dictionary) -> Dictionary:
 	var at: Dictionary = v.get("anchor_target", {})
 	if str(pr.get("anchor", "")) != str(at.get("id", "")) or str(pr.get("dir", "")) != str(at.get("dir", "down")):
 		return {"ok": false, "rule": "anchor"}
-	if needs_wheel(v) and (pr.get("wheel") == null or int(pr["wheel"]) != int(v["wheel_target"])):
+	if needs_wheel(v) and (pr.get("wheel") == null or str(pr["wheel"]) != str(v["wheel_target"])):
+		return {"ok": false, "rule": "anchor"}
+	if needs_fork(v) and str(pr.get("fork", "")) != str(v["fork_target"]):
 		return {"ok": false, "rule": "anchor"}
 	if needs_spring(v) and str(pr.get("spring", "")) != str(v["spring_target"]):
 		return {"ok": false, "rule": "anchor"}

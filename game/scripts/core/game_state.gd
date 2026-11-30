@@ -43,6 +43,8 @@ var news: Dictionary = {"bag": 0, "notebook": 0}
 var last_reaction_tag := ""       # tone of the last after-solve reaction (spec 13.2 п. 2); old saves: ""
 var line_cycle: Dictionary = {}   # zone → index of its last line among line + lines (repeated taps, playtest 29.11 п. 7)
 var goals_seen: Variant = null    # active goals the last goal plate reflected (13.2 п. 4); null — not yet known
+var chapter: Dictionary = {}      # v2.0: the certified report of CASE-01 (blank → chip) — «Глава 1» of the notebook
+var anti: Dictionary = {}         # v2.0 anti brute force: pz → {conf, resets, streak} (AntiBrute)
 var people: Dictionary = {}       # v1.4: who stands where — npc → placement id, "patch:<id>" → true (NpcLogic.refresh);
                                   # recomputed only on entering a viewpoint, so people never pop up in view
 
@@ -135,7 +137,7 @@ func give(id: String) -> String:
 	var arr: Array
 	if id.begins_with("IT-"):
 		coll = "bag"; arr = inventory
-	elif id.begins_with("CL-"):
+	elif id.begins_with("CL-") or id.begins_with("INF-"):   # v2.0: an inference card of the board (INF-ASLEEP-AT-DESK)
 		coll = "clues"; arr = clues
 	elif id.begins_with("DOC-"):
 		coll = "documents"; arr = documents
@@ -280,7 +282,11 @@ func solve(pz: String) -> Array:
 	solved_order.append(pz)
 	event.emit("solved", pz)
 	var given: Array = []
-	for u in node.get("unlocks", []):
+	var unl: Array = Array(node.get("unlocks", [])).duplicate()
+	for u in Array(node.get("unlocks_by_level", {}).get(difficulty, [])):   # v2.0: DIN-01 hard — the clock passport
+		if not unl.has(u):
+			unl.append(u)
+	for u in unl:
 		if give(u) != "":
 			given.append(u)
 	for iid in data.ids("items"):
@@ -387,7 +393,7 @@ func to_dict() -> Dictionary:
 		"puzzle_stats": puzzle_stats, "puzzle_progress": puzzle_progress,
 		"last_puzzle": last_puzzle, "hint": hint, "tutorial": tutorial, "news": news,
 		"last_reaction_tag": last_reaction_tag, "goals_seen": goals_seen, "line_cycle": line_cycle,
-		"people": people,
+		"people": people, "anti": anti, "chapter": chapter,
 		"saved_at": Time.get_unix_time_from_system(),
 	}
 
@@ -430,6 +436,8 @@ func from_dict(d: Dictionary) -> String:
 	last_reaction_tag = str(d.get("last_reaction_tag", ""))
 	line_cycle = d.get("line_cycle", {}) if typeof(d.get("line_cycle")) == TYPE_DICTIONARY else {}
 	people = d.get("people", {}) if typeof(d.get("people")) == TYPE_DICTIONARY else {}
+	anti = d.get("anti", {}) if typeof(d.get("anti")) == TYPE_DICTIONARY else {}
+	chapter = d.get("chapter", {}) if typeof(d.get("chapter")) == TYPE_DICTIONARY else {}
 	var gs: Variant = d.get("goals_seen")
 	goals_seen = Array(gs) if typeof(gs) == TYPE_ARRAY else null
 	return ""

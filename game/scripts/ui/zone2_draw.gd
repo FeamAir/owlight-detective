@@ -133,35 +133,40 @@ static func photo_rosette(_cell: String) -> String:
 
 const ROSETTES := {"t_left": "circle", "t_mid": "rhomb", "t_right": "star", "b_left": "square", "b_mid": "drop",
 	"b_right": "flower"}
+const FLOWER_FORMS := ["circle", "rhomb", "star", "square", "drop", "flower"]
 
 
+## The flower of a base cell rRcC (v2.0: 3×3 / 4×4): the forms differ so the player can name a cell.
+static func flower_form(cell: String) -> String:
+	var p := BoxLogic.parse_cell(cell)
+	return FLOWER_FORMS[posmod((p.x - 1) * 5 + (p.y - 1) * 2, FLOWER_FORMS.size())]
+
+
+## The album photo of the box (SNAP-LIV-BOXPHOTO, v2.0 5.4): the base n×n of plain bosses, Tarn's fingers on the
+## cells of s3_photo (thumb — a thick ring), the owl stamp turned with the box (s3_rotation).
 static func box_photo(ci: CanvasItem, v: Dictionary, r: Rect2, sepia: bool = true) -> void:
 	ci.draw_rect(r, Color(0.78, 0.68, 0.52) if sepia else UiKit.IVORY)
 	ci.draw_rect(r, UiKit.WALNUT, false, 4.0)
 	var photo: Dictionary = v.get("s3_photo", {})
-	var upright := false
-	for c in photo.values():
-		upright = upright or str(c).begins_with("r")
-	var rows := 3 if upright else 2
-	var cols := 2 if upright else 3
-	var cell := Vector2(r.size.x / (cols + 1), r.size.y / (rows + 1))
+	var g := BoxLogic.grid(v)
+	var cell := Vector2(r.size.x / (g.y + 1), r.size.y / (g.x + 1))
 	var rot := int(v.get("s3_rotation", 0))
-	for rr in rows:
-		for cc in cols:
-			var name: String = "r%dc%d" % [rr + 1, cc + 1] if upright else str(BoxLogic.GRID23[rr][cc])
+	for rr in g.x:
+		for cc in g.y:
+			var name := BoxLogic.cell(rr + 1, cc + 1)
 			var p := r.position + cell * Vector2(cc + 1, rr + 1)
-			rosette(ci, photo_rosette(name), p, minf(cell.x, cell.y) * 0.3)
+			rosette(ci, photo_rosette(name), p, minf(cell.x, cell.y) * 0.28)
 			for finger in photo:
 				if str(photo[finger]) == name:
 					var big: bool = finger == "thumb"
-					ci.draw_arc(p, minf(cell.x, cell.y) * (0.48 if big else 0.4), 0, TAU, 24, UiKit.MAPLE, 6.0 if big else 3.0)
+					ci.draw_arc(p, minf(cell.x, cell.y) * (0.46 if big else 0.38), 0, TAU, 24, UiKit.MAPLE, 6.0 if big else 3.0)
 	# the owl stamp marks one edge of the base (stamp.edge left, near the top): turned with the photo
-	var st := r.position + Vector2(r.size.x * 0.08, r.size.y * 0.18)
+	var st := r.position + Vector2(r.size.x * 0.06, r.size.y * 0.14)
 	match posmod(rot / 90, 4):
-		1: st = r.position + Vector2(r.size.x * 0.82, r.size.y * 0.08)
-		2: st = r.position + Vector2(r.size.x * 0.92, r.size.y * 0.82)
-		3: st = r.position + Vector2(r.size.x * 0.18, r.size.y * 0.92)
-	SignDraw.draw(ci, "owl", st, minf(cell.x, cell.y) * 0.22, UiKit.WALNUT, Color(0.78, 0.68, 0.52))
+		1: st = r.position + Vector2(r.size.x * 0.86, r.size.y * 0.06)
+		2: st = r.position + Vector2(r.size.x * 0.94, r.size.y * 0.86)
+		3: st = r.position + Vector2(r.size.x * 0.14, r.size.y * 0.94)
+	SignDraw.draw(ci, "owl", st, minf(cell.x, cell.y) * 0.2, UiKit.WALNUT, Color(0.78, 0.68, 0.52))
 
 
 static func rosette(ci: CanvasItem, form: String, c: Vector2, s: float, col: Color = UiKit.WALNUT) -> void:

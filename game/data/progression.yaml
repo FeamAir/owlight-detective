@@ -64,6 +64,7 @@ nodes:
     hotspot: HS-GATE-KEYBOX
     requires: { all_of: [GT-P03], items: [IT-TICKET] }
     unlocks: [IT-STUDY-KEY]
+    reward: { reveal: keybox, take: manual }   # v2.0-C.1 (slice-01-spec 16.2): the key on its hook → «Взять»
     on_solved_line: DLG-GATE-009
     logic_line: LOGIC-GATE-03
     # engine: правила (test-set GATE-03, «Обратная связь»): departure — время отправления; duration — время в пути;
@@ -309,7 +310,7 @@ nodes:
     sources: [SNAP-MIDNIGHT-SKETCH]                                 # the «Рядом» tray (v2.0-C.4); the screen opens without it
     unlocks: [CL-OWLPATH-1, CL-HALL-CLOCK, DOC-PATH-000]
     check_at: { easy: each_step, normal: end, hard: end }
-    reward: { reveal: beak, take: manual, read: [doc.path000.front, doc.path000.back] }   # C.1 + C.3
+    reward: { reveal: beak, read: [DOC-PATH-000] }        # C.3: front → «Перевернуть» → back → «Дальше» → notebook
     logic_line: LOGIC-STUDY-02
     logic_line_by_level: { easy: LOGIC-STUDY-02-E, normal: LOGIC-STUDY-02, hard: LOGIC-STUDY-02-H }
     feedback_mode: { easy: line, normal: line, hard: wrong }
@@ -337,7 +338,7 @@ nodes:
     requires: { items: [IT-JAR] }
     unlocks: [IT-SEDIMENT-JAR, CL-SEDIMENT]
     reward: { reveal: jar, take: manual }
-    done_line: DLG-STUDY-024              # «Доктор скажет, что это» — after the take
+    done_line: DLG-STUDY-024              # «Доктор скажет, что это» — after the take              # «Доктор скажет, что это» — after the take
     wrong_item_line: FB-GEN-02
     feedback_rules: [ { when: wrong_item, easy: FB-GEN-02, normal: FB-GEN-02 } ]
     nav: { area: [HINT-NAV-STUDY01-A1, HINT-NAV-STUDY01-A2], precise: [HINT-NAV-STUDY01-P1, HINT-NAV-STUDY01-P2], ready: HINT-NAV-STUDY01-R, missing: HINT-NAV-STUDY01-M }
@@ -357,6 +358,7 @@ nodes:
     requires: { all_of: [GT-P18, PZ-STUDY-02], items: [IT-HAND-MIRROR] }   # v2.0: Midnight stands on the blotter
     locked_line: DLG-STUDY-006                                                # state «the blotter edge under the owl»
     read_flow: true                                                           # C.3: text → «Дальше» → notebook
+    reward: { reveal: imprint, read: [CL-NOTARY-NOTE], after_line: DLG-STUDY-040 }
     unlocks: [CL-NOTARY-NOTE]
     logic_line: LOGIC-STUDY-03
     nav: { area: [HINT-NAV-STUDY03-A1, HINT-NAV-STUDY03-A2], precise: [HINT-NAV-STUDY03-P1, HINT-NAV-STUDY03-P2], ready: HINT-NAV-STUDY03-R, missing: HINT-NAV-STUDY03-M }
@@ -406,7 +408,7 @@ nodes:
     closed_by: { clues: [CL-SIGNS-1] }    # М*: ветку закрыли эскизом изразцов — не фронт и не «готовая» (spec 2.2)
     unlocks: [CL-SIGNS-1]
     check_at: { easy: each_tile, normal: all_filled, hard: all_filled }   # v2.0 5.3
-    reward: { reveal: lamp, read: [CL-SIGNS-1] }
+    reward: { reveal: lamp, read: [CL-SIGNS-1] }          # the «Знаки» page opens, 4 lines → «Дальше» → notebook
     logic_line: LOGIC-LIV-01
     feedback_mode: { easy: line, normal: line, hard: line_only }
     feedback_rules: [ { when: wrong_socket, easy: FB-LIV01-E1, normal: FB-LIV01-E1 }, { when: shard, hard: FB-LIV01-H1 } ]
@@ -435,7 +437,7 @@ nodes:
     unlocks_by_level: { hard: [IT-CLOCK-KEY, DOC-CLOCK-PASSPORT] }   # v2.0-H.1: the passport under the key (hard)
     sources: [SNAP-STUDY-CUP]
     check_at: { easy: latch, normal: latch, hard: latch }             # 5.6 v2: «Потянуть», no lock opening by itself
-    reward: { reveal: drawer, take: manual }
+    reward: { reveal: drawer, take: manual, caption_line: DLG-DIN-104, after_line_by_level: { hard: DLG-DIN-107 } }
     logic_line: LOGIC-DIN-01
     feedback_mode: { easy: line, normal: line, hard: none }
     feedback_rules: [ { when: shelf_cup, easy: FB-DIN01-E1, normal: FB-DIN01-N1 }, { when: middle_drift, normal: FB-DIN01-N2 } ]
@@ -465,7 +467,7 @@ nodes:
           requires: { docs: [SNAP-LIV-BOXPHOTO] } }
     sources: [CL-SIGNS-1, SNAP-LIV-BOXPHOTO]
     check_at: { easy: each, normal: end, hard: end }               # stage 1 (s1_check_at); stages 2, 3 — at the end
-    reward: { reveal: base, take: manual }
+    reward: { reveal: base, take: manual, caption_line: DLG-LIV-018 }
     unlocks: [IT-PENDULUM-BOB]
     logic_line: LOGIC-LIV-02
     feedback_mode: { easy: line, normal: line, hard: wrong }   # v2.0: mechanism — a pause after an error (lock_delay_s)

@@ -311,6 +311,16 @@ func _set_figures(vp_id: String) -> void:
 			if seen_dialogs.has(did):
 				f["talk"] = false
 			seen_dialogs[did] = true
+	# v2.0-C.1: the things lying in the world are layers; taken ones are simply not drawn (item_layers.yaml)
+	for L in ItemLayers.for_vp(st, vp_id):
+		var path := "res://assets/layers/%s.png" % str(L.get("image", ""))
+		if not _tex_cache.has(path):
+			_tex_cache[path] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+		if _tex_cache[path] == null:
+			continue
+		figs.push_front({"id": "LAYER:" + str(L["id"]), "tex": _tex_cache[path], "yaw": float(L["yaw"]), "pitch": float(L["pitch"]),
+			"width_deg": float(L["width_deg"]), "height_deg": float(L["height_deg"]), "talk": false, "alpha": 1.0,
+			"breathe": false, "phase": 0.0, "dialog": ""})
 	pano.figures = figs + _anim_figs
 	pano.hotspots = pano.hotspots + zones
 
@@ -429,8 +439,13 @@ func _handle(res: Dictionary) -> void:
 		"door_open":
 			_door_open(res)
 		"talk":
+			if res.get("knock", false):
+				await knock(src)
 			say(res["lines"], src)
 			open_dialog(str(res.get("dialog", "")), "FELIX")
+		"pickup":
+			say(res["lines"], src)
+			pickup(str(res["item"]))
 		"zone_end":
 			say(res["lines"], src)
 			finish_zone2()
@@ -440,6 +455,8 @@ func _handle(res: Dictionary) -> void:
 			_open(DocumentView.new().setup(res["doc"]))
 			say(res["lines"], src)
 		"line", "locked":
+			if res.get("knock", false):
+				await knock(src)
 			say(res["lines"], src)
 			if Game.debug_build and res.get("boundary_label", false) and res["lines"].size() > 0 and _is_boundary(res.get("hotspot", "")):
 				_toast_queue.append(Game.t("UI-BOUNDARY"))
@@ -687,7 +704,7 @@ func goal_plate_text() -> String:
 func _toast_given(id: String) -> void:
 	var what := id
 	if id.begins_with("IT-"):
-		_toast_queue.append(Game.t("hud.added_bag", {"what": Game.t(Game.data.item(id).get("name_key", id))}))
+		_toast_queue.append(Game.t("ui.added_bag", {"item": Game.t(Game.data.item(id).get("name_key", id))}))
 		return
 	if id.begins_with("CL-"):
 		var c := Game.data.clue(id)
@@ -702,7 +719,7 @@ func _toast_given(id: String) -> void:
 		what = Game.t(Game.data.question(id).get("text", id))
 	elif id.begins_with("GT-"):
 		return
-	_toast_queue.append(Game.t("hud.added_notebook", {"what": what}))
+	_toast_queue.append(Game.t("ui.added_notebook", {"item": what}))
 	_tutorial_event("notebook_added")
 
 
@@ -977,6 +994,34 @@ func _set_tut(text: String) -> void:
 	_tut_panel.visible = text != "" and dialog == null     # the talk shows its own prompt (UI-TUT-11)
 
 
+# ------------------------------------------------------------ v2.0: pick-ups, the knock
+
+## A thing of the world (jar, mirror, poker): the card «Взять» / «Оставить» (designer 2.2); taken — into the bag,
+## «Добавлено в сумку», gone from the panorama and the close-up (its layer is not drawn any more).
+func pickup(it: String, over: Control = null) -> void:
+	var rv := RewardView.new().setup([it], [], Game.t(str(Game.data.item(it).get("desc_key", ""))), true)
+	rv.done.connect(func() -> void:
+		Interactions.take_item(Game.state, it)
+		Game.autosave()
+		if over and is_instance_valid(over) and over.has_method("refresh_layers"):
+			over.call("refresh_layers")
+		_refresh_layers()
+		Game.state_changed.emit())
+	_open(rv)
+
+
+## Owner note 1: Clara knocks first — the door shivers, «[Тук-тук.]» (UI-KNOCK), a short wait — then the voice.
+func knock(_src: String) -> void:
+	Audio.play("door_knock")
+	_toast_queue.append(Game.t("UI-KNOCK"))
+	await get_tree().create_timer(0.8).timeout
+
+
+func _refresh_layers() -> void:
+	if pano:
+		_set_figures(Game.state.vp)
+
+
 # ------------------------------------------------------------ zone 2 (slice-02-spec 1.2, 2.5, 6.1)
 
 ## A child zone of a close-up (Tarn's desk, the spice shelf): its lines, what it gives, a nested puzzle or document.
@@ -992,6 +1037,8 @@ func _on_child(cu: CloseupScreen, hs_id: String, cid: String) -> void:
 			open_puzzle(res["puzzle"])
 		"document":
 			_open(DocumentView.new().setup(res["doc"]))
+		"pickup":
+			pickup(str(res["item"]), cu)
 	Game.autosave()
 	Game.state_changed.emit()
 

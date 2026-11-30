@@ -3,7 +3,6 @@
 # Черновик программиста — сценарист/дизайнер могут перенести тексты в slice-02-texts.md (тогда строку отсюда удалить:
 # data_build.py не допускает двух определений одного ключа).
 strings:
-  speaker.JULIAN:          { ru: "Юлиан", en: "Julian" }
   slice.02.title:          { ru: "Дом, первый этаж", en: "The house, ground floor" }
   pz.title.PZ-KIT-01:      { ru: "Звонок без звонившего", en: "A bell with no caller" }
   pz.title.PZ-KIT-02:      { ru: "Счета Марты", en: "Martha's accounts" }
@@ -19,13 +18,14 @@ strings:
   pz.kit02.title:          { ru: "Книга Марты", en: "Martha's book" }
   pz.kit02.done:           { ru: "Готово", en: "Done" }
   pz.kit02.margin:         { ru: "Поля Клары", en: "Clara's margin" }
-  pz.kit02.sum:            { ru: "Итого: {n}", en: "Total: {n}" }
   pz.kit02.purse:          { ru: "Кошелёк: {n}", en: "Purse: {n}" }
+  pz.kit02.button:          { ru: "пуговица", en: "a button" }
   pz.kit02.pick:           { ru: "Коснитесь довода, потом строки, квитанции или кошелька", en: "Tap a statement, then a row, a receipt or the purse" }
   pz.kit02.total_row:      { ru: "Итого — {n}", en: "Total — {n}" }
   pz.liv02.stage1:         { ru: "Стенки", en: "The sides" }
   pz.liv02.stage2:         { ru: "Колёсики", en: "The wheels" }
   pz.liv02.stage3:         { ru: "Дно", en: "The base" }
+  pz.liv02.try:            { ru: "Открыть", en: "Open" }
   pz.liv02.plate:          { ru: "1 точка → стрелка → N точек", en: "1 dot → arrow → N dots" }
   pz.study01.title:        { ru: "Проба осадка", en: "A sample" }
   pz.study01.stroke:       { ru: "Проведите ложкой по дну: {n} из {m}", en: "Draw the spoon across the bottom: {n} of {m}" }
@@ -38,8 +38,8 @@ strings:
   pz.hall01.flip:          { ru: "Перевернуть анкер", en: "Turn the anchor" }
   pz.hall01.scheme:        { ru: "Схема Тарна", en: "Tarn's scheme" }
   pz.din01.window:         { ru: "Окошко", en: "Window" }
-  pz.case01.check:         { ru: "Проверить", en: "Check" }
   pz.case01.empty_pool:    { ru: "Карточек пока мало", en: "Not enough cards yet" }
+  pz.case01.combine:       { ru: "Свести две улики", en: "Put two clues together" }
   pz.board.open:           { ru: "Доска дела", en: "Case board" }
   pz.board.locked:         { ru: "Доказательств пока не хватает", en: "Not enough evidence yet" }
   debug.sp.z2_front_door:  { ru: "Зона 2: у парадной с ключом", en: "Zone 2: at the front door with the key" }
@@ -77,3 +77,6 @@ strings:
   cu.open.PZ-STUDY-03:     { ru: "Приложить зеркальце", en: "Hold up the mirror" }
   end2.back_house:         { ru: "Вернуться в дом", en: "Back to the house" }
   end2.optional:           { ru: "(только необязательное)", en: "(optional only)" }
+  nb.tab.chapter:          { ru: "Глава 1", en: "Chapter 1" }
+  nb.tab.bag:              { ru: "Сумка", en: "Bag" }
+  pz.liv03.found:          { ru: "Найдено: {n}", en: "Found: {n}" }

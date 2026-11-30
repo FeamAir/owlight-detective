@@ -23,6 +23,34 @@ func _setup_puzzle() -> void:
 func _ready() -> void:
 	super._ready()
 	tutorial_once("UI-TUT-19")
+	add_reset_button()
+
+
+# v2.0-C.5: «Сбросить» — the current stage (the mounted parts / the wound holes and the hands), the done one stays
+func _stage_dirty() -> bool:
+	if int(pr["stage"]) == 1:
+		return int(pr["bob"]) != 0 or pr["wheel"] != null or pr["anchor"] != null or pr["spring"] != null or pr.get("fork") != null
+	return not Array(pr.get("wound", [])).is_empty() or bool(pr.get("pushed", false)) or bool(pr.get("minute12", false))
+
+
+func _reset_snapshot() -> Variant:
+	return pr.duplicate(true)
+
+
+func _reset_restore(snap: Variant) -> void:
+	for k in Dictionary(snap):
+		pr[k] = snap[k]
+	_stage_ui()
+	redraw()
+
+
+func _reset_stage() -> void:
+	if int(pr["stage"]) == 1:
+		pr["bob"] = 0; pr["wheel"] = null; pr["anchor"] = null; pr["dir"] = "up"; pr["spring"] = null; pr["fork"] = null
+	else:
+		pr["wound"] = []; pr["pushed"] = false; pr["minute12"] = false
+	refresh_reset()
+	redraw()
 
 
 var _lever: Button
@@ -50,10 +78,17 @@ func set_bob(mark: int) -> void:
 	redraw()
 
 
-func set_wheel(spokes: int) -> void:
+func set_wheel(id: Variant) -> void:
 	if _done or int(pr["stage"]) != 1:
 		return
-	pr["wheel"] = spokes
+	pr["wheel"] = str(id)
+	redraw()
+
+
+func set_fork(id: String) -> void:
+	if _done or int(pr["stage"]) != 1:
+		return
+	pr["fork"] = id
 	redraw()
 
 
@@ -76,24 +111,31 @@ func set_spring(id: String) -> void:
 
 
 func start() -> void:
-	if _done or int(pr["stage"]) != 1:
+	if _done or int(pr["stage"]) != 1 or locked():
 		return
 	var r := ClockworkLogic.start(_v, pr)
 	if r["ok"]:
+		right_action()
 		Audio.play("clock_step")
 		stage_done(str(node()["stages"][0].get("logic_line", "")))
 		_stage_ui()
 	else:
 		Audio.play("clock_wrong")
 		wrong(r["rule"])
+		if level() != "easy":
+			# v2.0 5.10: the mechanism's behaviour + a pause; hard — the parts of the stage fall back into the tray
+			if bool(_v.get("wrong_returns_parts", false)):
+				_reset_stage()
+			lock_pause()
 	redraw()
 
 
 func wind(hole: int) -> void:
-	if _done:
+	if _done or locked():
 		return
 	ClockworkLogic.wind(_v, pr, hole)
 	Audio.play("lock_drum")
+	refresh_reset()
 	redraw()
 
 
@@ -142,7 +184,9 @@ func mark_pos(m: int) -> Vector2:
 func _tray_items() -> Array:
 	var out: Array = []
 	for w in _v.get("wheels", []):
-		out.append({"kind": "wheel", "id": int(w)})
+		out.append({"kind": "wheel", "id": str(w)})
+	for f in _v.get("forks", []):
+		out.append({"kind": "fork", "id": str(f)})
 	for a in _v.get("anchors", []):
 		out.append({"kind": "anchor", "id": str(a)})
 	for s in _v.get("springs", []):
@@ -151,7 +195,8 @@ func _tray_items() -> Array:
 
 
 func tray_rect(i: int) -> Rect2:
-	return Rect2(Vector2(board.size.x * 0.72 + (i % 2) * 150, 130 + (i / 2) * 140), Vector2(136, 124))
+	# three columns: the hard tray holds 12 parts (v2.0 5.10: 8 extra)
+	return Rect2(Vector2(board.size.x * 0.7 + (i % 3) * 118, 130 + (i / 3) * 112), Vector2(108, 104))
 
 
 func dial_centre() -> Vector2:
@@ -173,7 +218,8 @@ func _board_input(ev: InputEvent) -> void:
 			if tray_rect(i).has_point(p):
 				accept_event()
 				match str(items[i]["kind"]):
-					"wheel": set_wheel(int(items[i]["id"]))
+					"wheel": set_wheel(str(items[i]["id"]))
+					"fork": set_fork(str(items[i]["id"]))
 					"anchor": mount_anchor(str(items[i]["id"]))
 					"spring": set_spring(str(items[i]["id"]))
 				return
@@ -214,10 +260,15 @@ func _draw_board() -> void:
 	for m in range(1, n + 1):
 		var yy := y + 30 + (n - m) * 30
 		board.draw_line(Vector2(sc.position.x + 50, yy), Vector2(sc.position.x + 70, yy), UiKit.INK, 2.0)
-		if m == int(_v.get("bob_target", 1)):
+		# hard: the bob's mark on the door is smudged by damp — the clock passport tells it (v2.0 5.10)
+		if m == int(_v.get("bob_target", 1)) and not ("bob_target" in Array(_v.get("door_smudged", []))):
 			board.draw_circle(Vector2(sc.position.x + 60, yy), 12, UiKit.INK)
+	if "bob_target" in Array(_v.get("door_smudged", [])):
+		board.draw_rect(Rect2(Vector2(sc.position.x + 40, y + 20), Vector2(44, n * 30 + 10)), Color(0.55, 0.5, 0.42, 0.85))
 	if _v.get("wheel_target") != null:
-		_wheel(Vector2(sc.position.x + 180, y + 60), 48, int(_v["wheel_target"]), UiKit.INK)
+		_wheel(Vector2(sc.position.x + 180, y + 60), 48, str(_v["wheel_target"]), UiKit.INK)
+	if _v.get("fork_target") != null:
+		_fork(Vector2(sc.position.x + 300, y + 40), str(_v["fork_target"]), UiKit.INK)
 	_anchor(Vector2(sc.position.x + 180, y + 180), str(at.get("id", "claws")), str(at.get("dir", "down")), UiKit.INK)
 	if _v.get("spring_target") != null:
 		_spring(Vector2(sc.position.x + 300, y + 120), str(_v["spring_target"]), UiKit.INK)
@@ -232,7 +283,9 @@ func _draw_board() -> void:
 			if int(pr["bob"]) == m:
 				board.draw_circle(mp, 30, UiKit.BRASS)
 		if pr["wheel"] != null:
-			_wheel(top + Vector2(-110, 40), 50, int(pr["wheel"]), UiKit.BRASS)
+			_wheel(top + Vector2(-110, 40), 50, str(pr["wheel"]), UiKit.BRASS)
+		if pr.get("fork") != null:
+			_fork(top + Vector2(0, 100), str(pr["fork"]), UiKit.BRASS)
 		if pr["anchor"] != null:
 			_anchor(top + Vector2(0, 40), str(pr["anchor"]), str(pr["dir"]), UiKit.BRASS)
 		if pr["spring"] != null:
@@ -243,7 +296,8 @@ func _draw_board() -> void:
 			var r := tray_rect(i)
 			board.draw_rect(r, Color(0.2, 0.16, 0.12, 0.85))
 			match str(items[i]["kind"]):
-				"wheel": _wheel(r.get_center(), 44, int(items[i]["id"]), UiKit.BRASS)
+				"wheel": _wheel(r.get_center(), 44, str(items[i]["id"]), UiKit.BRASS)
+				"fork": _fork(r.get_center(), str(items[i]["id"]), UiKit.BRASS)
 				"anchor": _anchor(r.get_center(), str(items[i]["id"]), "down", UiKit.BRASS)
 				"spring": _spring(r.get_center(), str(items[i]["id"]), UiKit.BRASS)
 	else:
@@ -273,11 +327,26 @@ func _process(_d: float) -> void:
 		redraw()
 
 
-func _wheel(c: Vector2, r: float, spokes: int, col: Color) -> void:
+func _wheel(c: Vector2, r: float, id: String, col: Color) -> void:
 	board.draw_arc(c, r, 0, TAU, 32, col, 5.0)
-	for k in spokes:
-		var a := TAU * k / spokes
-		board.draw_line(c, c + Vector2(cos(a), sin(a)) * r, col, 3.0)
+	var n := ClockworkLogic.spokes(id)
+	var curved := id.contains("curved")
+	for k in n:
+		var a := TAU * k / n
+		if curved:
+			board.draw_arc(c + Vector2(cos(a + 0.4), sin(a + 0.4)) * r * 0.5, r * 0.5, a + PI - 0.6, a + PI + 1.2, 10, col, 3.0)
+		else:
+			board.draw_line(c, c + Vector2(cos(a), sin(a)) * r, col, 3.0)
+
+
+## The fork of the pendulum: two prongs; «pin» — a pin across them (the visible property, v2.0 5.10).
+func _fork(c: Vector2, id: String, col: Color) -> void:
+	board.draw_line(c + Vector2(0, -30), c, col, 5.0)
+	board.draw_line(c, c + Vector2(-14, 26), col, 4.0)
+	board.draw_line(c, c + Vector2(14, 26), col, 4.0)
+	if id == "pin":
+		board.draw_line(c + Vector2(-18, 16), c + Vector2(18, 16), col, 4.0)
+		board.draw_circle(c + Vector2(0, 16), 4, col)
 
 
 func _anchor(c: Vector2, id: String, dir: String, col: Color) -> void:

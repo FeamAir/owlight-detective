@@ -27,7 +27,7 @@ static func front(st: GameState) -> Array:
 		var n := st.data.node(id)
 		if int(n.get("zone", 1)) == 2:
 			continue                      # zone 2 starts behind the front door
-		if n.get("kind") == "puzzle":
+		if n.get("kind") in ["puzzle", "action"]:
 			if st.is_solved(id) or not st.requirements_met(n):
 				continue
 			if n.get("mandatory", false):
@@ -60,7 +60,7 @@ static func _front_house(st: GameState) -> Array:
 		var kind := str(n.get("kind", ""))
 		if n.has("done_when") and st.has(str(n["done_when"])):
 			continue
-		if kind == "puzzle":
+		if kind in ["puzzle", "action"]:
 			if st.is_solved(id) or _closed(st, n):
 				continue
 			if int(n.get("zone", 1)) != 2:
@@ -151,7 +151,7 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 		else:
 			stage = "precise"
 	var tn := st.data.node(target)
-	if Zone2.in_house(st) and tn.get("kind") == "puzzle" and not st.requirements_met(tn) and tn.get("nav", {}).has("missing"):
+	if Zone2.in_house(st) and tn.get("kind") in ["puzzle", "action"] and not st.requirements_met(tn) and tn.get("nav", {}).has("missing"):
 		var ml := missing_line(st, target)
 		if ml != "":
 			return {"target": target, "stage": "missing", "line": ml}
@@ -178,7 +178,7 @@ static func commit(st: GameState, sel: Dictionary) -> void:
 	st.hint["counts"] = counts
 	st.hints_used += 1
 	st.thoughts_log.append({"line": sel["line"], "vp": st.vp})
-	if sel["target"] != "" and st.data.node(sel["target"]).get("kind") == "puzzle":
+	if sel["target"] != "" and st.data.node(sel["target"]).get("kind") in ["puzzle", "action"]:
 		var s := st.stats_for(sel["target"])
 		s["hints"] = int(s["hints"]) + 1
 

@@ -150,3 +150,40 @@ people:                                  # engine: карточки «Дело»
   - { id: FELIX,    name_key: speaker.FELIX,    facts: [DLG-INTRO-023, DLG-INTRO-024, DLG-INTRO-025, DLG-INTRO-027,
                                                         DLG-FOUNT-030],
       fact_keys: [ { key: fact.felix.left, when: line.DLG-KIT-044 } ] }
+# v2.0 «дневник дела» (designer 6, texts 6.1–6.5). engine: chronicle — «Хроника ночи» 19:00 → 10:00: an event stands on
+#   the scale only once it is found (when); time may be a values param ({gate_night}, {rain_start}). The tester checks
+#   that it never solves GATE-04 early (no bus, no gate mark around 19:50).
+chronicle:
+  from: "19:00"
+  to: "10:00"
+  events:
+    - { at: "19:00", text: chron.1900, when: line.DLG-KIT-040 }
+    - { at: "19:45", text: chron.1945, when: line.DLG-KIT-042 }
+    - { at: "20:00", text: chron.2000, when: has_doc.DOC-MARTHA-LEDGER }
+    - { at: "20:50", text: chron.2050, when: has_clue.CL-BELL }
+    - { at: "21:00", text: chron.2100, when: [has_doc.DOC-MARTHA-LEDGER, line.DLG-KIT-002] }
+    - { at: "21:30", text: chron.2130, when: has_clue.CL-DIARY-LAST }
+    - { at: values.PZ-GATE-02.gate_night, text: chron.gate, when: has_clue.CL-GATE-2310 }
+    - { at: values.PZ-GATE-02.rain_start, until: values.PZ-GATE-02.rain_end, text: chron.rain, when: has_clue.CL-RAIN }
+    - { at: "", text: chron.rain_barrel, when: [has_clue.CL-BARREL, { not_flag: has_clue.CL-RAIN }] }
+    - { at: "08:00", text: chron.morning, when: has_clue.CL-COAT-DRY }
+# engine: «Вопросы дела» (texts 6.2): open when `when` holds; closed (struck through) when `closed_by` holds.
+case_questions:
+  - { id: q.coat_dry, when: solved.PZ-PIER-01, closed_by: report.p1 }
+  - { id: q.tea,      when: { any: [line.DLG-STUDY-005, line.DLG-KIT-106] } }
+  - { id: q.bell_who, when: line.DLG-KIT-004 }
+# engine: «Что доказывает» of a clue card appears only after the player's own deduction (the puzzle / the board).
+clue_proves_after:
+  CL-COAT-DRY: chapter.case01
+  CL-HAT: chapter.case01
+  CL-PRINTS: chapter.case01
+  CL-RAIN: chapter.case01
+  CL-SEDIMENT: chapter.case01
+  CL-BELL: chapter.case01
+  CL-NOTARY-NOTE: chapter.case01
+  CL-BARREL: chapter.case01
+  CL-STUDY-CUP: solved.PZ-DIN-01
+  CL-OWLPATH-1: solved.PZ-HALL-01
+  CL-SIGNS-1: solved.PZ-LIV-02
+  CL-DIARY-LAST: chapter.case01
+  CL-BED: chapter.case01

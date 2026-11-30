@@ -106,6 +106,10 @@ viewpoints:
       u: 0.8333
       v: 0.2887
     anchors:
+      FX-FELIX-STRIP:
+        yaw: 200.7
+        pitch: -33.1
+        size_deg: 18.2
       HS-CORR-SECRDOOR:
         yaw: 200.7
         pitch: -10.8
@@ -283,8 +287,8 @@ viewpoints:
         pitch: 4.3
         size_deg: 15.5
       HS-HALL-PHONE:
-        yaw: 13.3
-        pitch: -0.7
+        yaw: 12.3
+        pitch: -0.3
         size_deg: 9.9
       HS-HALL-STAIRS:
         yaw: 38.8
@@ -501,13 +505,13 @@ viewpoints:
       v: 0.3632
     anchors:
       HS-STUDY-DESK:
-        yaw: 0.0
+        yaw: 3.2
         pitch: -15.5
-        size_deg: 39.3
+        size_deg: 39.2
       HS-STUDY-MIDNIGHT:
-        yaw: 344.4
-        pitch: -11.3
-        size_deg: 12.1
+        yaw: 359.0
+        pitch: -9.9
+        size_deg: 11.0
       exit:VP-STUDY-1>VP-CORR-1:
         yaw: 246.4
         pitch: -24.2

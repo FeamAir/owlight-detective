@@ -14,7 +14,11 @@ var _tabs: VBoxContainer
 
 
 func _tab_list() -> Array:
-	var t: Array = ["case", "map", "clues", "docs", "snaps", "codes", "questions"]
+	# v2.0 «дневник дела» (designer 6): the night chronicle, the case questions, the bag inside the notebook, chapter 1
+	var t: Array = ["case"]
+	if Game.state.has("chapter.case01"):
+		t.append("chapter")
+	t.append_array(["clues", "chronicle", "case_questions", "map", "docs", "snaps", "bag", "codes", "questions"])
 	if Game.state.difficulty == "easy" or Game.state.clues.has("CL-SIGNS-1"):   # zone 2: Н и С — с CL-SIGNS-1
 		t.append("signs")
 	if Game.state.difficulty != "hard":
@@ -68,7 +72,11 @@ func _select(t: String) -> void:
 	match t:
 		"case": _case()
 		"map": _map()
-		"clues": _list(Game.state.clues.map(func(id: String) -> String: return _clue_text(id)))
+		"clues": _clues()
+		"chronicle": _chronicle()
+		"case_questions": _case_questions()
+		"bag": _bag()
+		"chapter": _chapter()
 		"docs": _docs()
 		"snaps": _snaps()
 		"codes": _codes()
@@ -78,6 +86,194 @@ func _select(t: String) -> void:
 			return "%s — %s" % [Game.line(e["line"]), Game.t("vp." + str(e.get("vp", "")))]))
 		"solved": _solved()
 		"log": _list(Game.state.line_log.map(func(id: String) -> String: return "%s: %s" % [Game.speaker_name(id), Game.line(id)]))
+
+
+# ------------------------------------------------------------ v2.0: the case diary
+
+var _clue_sel := ""
+
+
+## «Улики»: the list on the left, the card of the picked clue on the right (designer 6.2): where, what I saw, Clara's
+## thought (pencil), what it proves (ink, only after the player's own deduction), links, status.
+func _clues() -> void:
+	if Game.state.clues.is_empty():
+		_text(Game.t("nb.empty"), UiKit.FOG.darkened(0.3))
+		return
+	if _clue_sel == "" or not Game.state.clues.has(_clue_sel):
+		_clue_sel = str(Game.state.clues[Game.state.clues.size() - 1])
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 18)
+	h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_content.add_child(h)
+	var left := VBoxContainer.new()
+	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left.size_flags_stretch_ratio = 0.9
+	h.add_child(left)
+	for id in Game.state.clues:
+		var cid := str(id)
+		var b := UiKit.button(("▸ " if cid == _clue_sel else "• ") + _clue_text(cid), 0.0, false)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void:
+			_clue_sel = cid
+			_select("clues"))
+		left.add_child(b)
+	var card := VBoxContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.size_flags_stretch_ratio = 1.1
+	h.add_child(card)
+	for row in clue_card(_clue_sel):
+		var l := UiKit.label(str(row[1]), int(row[2]), row[3])
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		card.add_child(l)
+
+
+## The fields of a clue card: [[field, text, size, colour]…] (tests read it too).
+static func clue_card(id: String) -> Array:
+	var out: Array = []
+	var c := Game.data.clue(id)
+	out.append(["title", Game.t(str(c.get("text", id)), c.get("params", {})), UiKit.FONT_SUB, UiKit.WALNUT])
+	var key := "nb.clue." + id.to_lower().replace("-", "_").replace("cl_", "cl_")
+	var params: Dictionary = {}
+	for k in ["rain_start", "rain_end", "gate_night"]:
+		var v: Variant = Game.data.values("PZ-GATE-02", Game.state.difficulty).get(k)
+		if v != null:
+			params[k] = str(v)
+	if id == "CL-SEDIMENT" and Game.state.has("sample.teapot"):
+		params["where_key"] = "pot"
+	var fields := [["where", "nb.card.where"], ["seen", "nb.card.seen"], ["thought", "nb.card.thought"]]
+	for f in fields:
+		var k: String = key + "." + str(f[0])
+		if f[0] == "where" and params.get("where_key", "") == "pot" and Game.data.raw.get("strings", {}).has(k + "_pot"):
+			k += "_pot"
+		if Game.data.raw.get("strings", {}).has(k):
+			out.append([f[0], "%s: %s" % [Game.t(str(f[1])), Game.t(k, params)], UiKit.FONT_UI - 6,
+				UiKit.INK.lightened(0.25) if f[0] == "thought" else UiKit.INK])
+	var after: Variant = Game.data.raw.get("diary", {}).get("clue_proves_after", {}).get(id)
+	var pk := key + ".proves"
+	if after != null and Game.state.has(str(after)) and Game.data.raw.get("strings", {}).has(pk) and Game.t(pk, params) != "—":
+		out.append(["proves", "%s: %s" % [Game.t("nb.card.proves"), Game.t(pk, params)], UiKit.FONT_UI - 4, UiKit.WALNUT])
+		out.append(["status", "%s: %s" % [Game.t("nb.card.status"), Game.t("nb.status.proves")], UiKit.FONT_UI - 8, UiKit.INK])
+	else:
+		out.append(["status", "%s: %s" % [Game.t("nb.card.status"), Game.t("nb.status.fact")], UiKit.FONT_UI - 8, UiKit.INK])
+	var links: Array = []
+	var pr: Dictionary = Game.state.puzzle_progress.get("PZ-CASE-01", {})
+	var v := Game.data.values("PZ-CASE-01", Game.state.difficulty)
+	for who in Array(pr.get("refuted", [])):
+		if id in Array(v.get("versions_def", {}).get(who, {}).get("refute", [])):
+			links.append(Game.t("nb.link.refuted", {"who": Game.t("speaker." + str(who))}))
+	if not links.is_empty():
+		out.append(["links", "%s: %s" % [Game.t("nb.card.links"), "; ".join(links)], UiKit.FONT_UI - 8, UiKit.INK])
+	return out
+
+
+## «Хроника ночи» 19:00 → 10:00: hours as rows; a found event stands at its hour, the empty hours are «?».
+func _chronicle() -> void:
+	_text(Game.t("chron.title"), UiKit.WALNUT, UiKit.FONT_SUB)
+	for row in chronicle_rows():
+		var known: bool = str(row[1]) != ""
+		_text("%s   %s" % [row[0], row[1] if known else Game.t("chron.gap")], UiKit.INK if known else UiKit.FOG.darkened(0.2),
+			UiKit.FONT_UI - 4 if known else UiKit.FONT_UI - 8)
+
+
+## [[time, text]…]: every hour of the night (empty — not known) and the found events at their time.
+static func chronicle_rows() -> Array:
+	var ch: Dictionary = Game.data.raw.get("diary", {}).get("chronicle", {})
+	var found: Array = []
+	var untimed: Array = []
+	for e in ch.get("events", []):
+		if not Game.state.cond_ok(e.get("when")):
+			continue
+		var at := _chron_time(str(e.get("at", "")))
+		var txt := Game.t(str(e.get("text", "")))
+		if e.has("until"):
+			txt = "%s %s–%s" % [txt, at, _chron_time(str(e["until"]))]
+		if at == "":
+			untimed.append(["…", txt])
+		else:
+			found.append([at, txt])
+	var out: Array = []
+	var h := int(str(ch.get("from", "19:00")).split(":")[0])
+	var end_h := int(str(ch.get("to", "10:00")).split(":")[0])
+	while true:
+		var hh := "%02d" % h
+		var any := false
+		for f in found:
+			if str(f[0]).begins_with(hh + ":"):
+				out.append(f)
+				any = true
+		if not any:
+			out.append([hh + ":00", ""])
+		if h == end_h:
+			break
+		h = (h + 1) % 24
+	out.append_array(untimed)
+	return out
+
+
+static func _chron_time(at: String) -> String:
+	if at.begins_with("values."):
+		var parts := at.substr(7).split(".", false, 1)
+		return str(Game.data.values(parts[0], Game.state.difficulty).get(parts[1], ""))
+	return at
+
+
+## «Вопросы дела»: what the case asks now; the player's report closes them (struck through).
+func _case_questions() -> void:
+	var rows := 0
+	for q in Game.data.raw.get("diary", {}).get("case_questions", []):
+		if not Game.state.cond_ok(q.get("when")):
+			continue
+		rows += 1
+		var closed := q.get("closed_by") != null and Game.state.has(str(q["closed_by"]))
+		_text(("✓ " if closed else "? ") + Game.t(str(q["id"])), UiKit.INK.lightened(0.35) if closed else UiKit.INK)
+	for q in Game.state.open_questions():
+		rows += 1
+		_text("? " + Game.t(str(Game.data.question(q).get("text", q))), UiKit.INK)
+	if rows == 0:
+		_text(Game.t("nb.empty"), UiKit.FOG.darkened(0.3))
+
+
+## «Сумка» inside the notebook (designer 6.4): what Clara carries; used things stay, marked.
+func _bag() -> void:
+	if Game.state.inventory.is_empty():
+		_text(Game.t("nb.empty"), UiKit.FOG.darkened(0.3))
+	var g := GridContainer.new()
+	g.columns = 4
+	_content.add_child(g)
+	for it in Game.state.inventory:
+		var d := Game.data.item(str(it))
+		var v := VBoxContainer.new()
+		v.custom_minimum_size = Vector2(170, 150)
+		var tr := TextureRect.new()
+		tr.texture = Game.data.texture("items", str(d.get("inspect", {}).get("asset", "")))
+		tr.custom_minimum_size = Vector2(96, 96)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		v.add_child(tr)
+		v.add_child(UiKit.label(Game.t(str(d.get("name_key", it))), UiKit.FONT_UI - 10, UiKit.INK))
+		g.add_child(v)
+
+
+## «Глава 1. Ночь на 15 октября» — the certified report in ink.
+func _chapter() -> void:
+	_text(Game.t("nb.chapter1.title"), UiKit.WALNUT, UiKit.FONT_SUB)
+	var v := Game.data.values("PZ-CASE-01", Game.state.difficulty)
+	var fills: Dictionary = Game.state.chapter
+	for para in BoardLogic.paragraphs(v):
+		var p := str(para)
+		if p != "verdict":
+			_text(Game.t("pz.case01.%s.title" % p), UiKit.WALNUT, UiKit.FONT_UI - 2)
+		for b in BoardLogic.blanks(v, p, Game.state.difficulty, Game.state.clues):
+			var tpl := Game.t("pz.case01.s." + str(b["sentence"]))
+			var got := str(fills.get(b["key"], ""))
+			if got == "" and not Array(b["answer"]).is_empty():
+				got = str(b["answer"][0])
+			_text(tpl.replace("{gap}", BoardScreen.chip_label(str(b["type"]), got) if got != "" else "—"), UiKit.INK, UiKit.FONT_UI - 6)
+	_text(Game.t("pz.case01.s.verdict_after"), UiKit.INK, UiKit.FONT_UI - 4)
+	_text(Game.t("nb.chapter1.sign"), UiKit.INK.lightened(0.3), UiKit.FONT_UI - 8)
 
 
 func _map() -> void:

@@ -60,33 +60,36 @@ func test_kit02_answer_and_arithmetic() -> void:
 	for lvl in GameData.LEVELS:
 		var v := _v("PZ-KIT-02", lvl)
 		check(LedgerLogic.till_balances(v), "%s: the till balances to the crown" % lvl)
-		var till := "purse" if v.has("purse") else "total"
-		var ok := {"line": _row_of(v, "post_letter_mark"), "explain": "rc:post_318", "till": till}
-		eq(LedgerLogic.classify(v, ok)["rule"], "correct", lvl)
+		var ok := LedgerLogic.check_steps(v, {"line": _row_of(v, "post_letter_mark"), "explain": "rc:post_318"}, ["line", "explain"])
+		check(ok["ok"], "%s: the line and the receipt" % lvl)
 		check(LedgerLogic.evidence(v).has("rc:post_318"), "%s: the receipt is on the screen" % lvl)
+		eq(LedgerLogic.steps(v), ["till", "line", "explain"], "%s: three checks (spec 5.2 v2)" % lvl)
 	eq(LedgerLogic.purse_cash(_v("PZ-KIT-02", "normal")), 43, "normal: 200 − 157 = 43")
 	eq(LedgerLogic.purse_cash(_v("PZ-KIT-02", "hard")), 37, "hard: 37")
+	eq(LedgerLogic.till_answer(_v("PZ-KIT-02", "normal"), "normal"), 43, "normal: type 43")
 
 
-func test_kit02_mistakes_by_level() -> void:
+func test_kit02_three_checks_and_batches() -> void:
 	var e := _v("PZ-KIT-02", "easy")
 	var n := _v("PZ-KIT-02", "normal")
-	var mark_e := _row_of(e, "post_letter_mark")
-	eq(LedgerLogic.classify(e, {"line": "total", "explain": "rc:post_318", "till": "total"})["rule"], "total_row", "«Итого» as the odd row")
-	eq(LedgerLogic.classify(e, {"line": mark_e, "explain": "fee:letter", "till": "total"})["rule"], "fee_as_explain", "the fee as explanation")
-	eq(LedgerLogic.classify(e, {"line": mark_e, "explain": "rc:post_318", "till": "rc:post_318"})["rule"], "till_wrong", "receipt in the till")
-	eq(LedgerLogic.classify(n, {"line": _row_of(n, "kerosene"), "explain": "rc:post_318", "till": "purse"})["rule"], "kerosene", "normal: paraffin")
-	eq(_fb("PZ-KIT-02", "fee_as_explain", "easy")["line"], "FB-KIT02-E1", "easy E1")
-	eq(_fb("PZ-KIT-02", "till_wrong", "easy")["line"], "FB-KIT02-E2", "easy E2")
-	eq(_fb("PZ-KIT-02", "total_row", "easy")["line"], "FB-KIT02-E3", "easy E3")
-	var c := LedgerLogic.classify(n, {"line": _row_of(n, "kerosene"), "explain": "rc:post_318", "till": "purse"})
-	eq([c["n"], c["m"]], [2, 3], "normal: right 2 of 3")
-	eq(_fb("PZ-KIT-02", "kerosene", "normal", 2, 3), {"ui": "UI-FB-COUNT", "ui_params": {"n": 2, "m": 3}, "line": "FB-KIT02-N1"},
-		"normal: count + «Прейскурант я прочла до конца?»")
-	eq(_fb("PZ-KIT-02", "fee_as_explain", "normal", 2, 3)["line"], "", "normal: other mistakes — the count only")
-	eq(_fb("PZ-KIT-02", "kerosene", "hard")["ui"], "UI-FB-WRONG", "hard: only «Неверно»")
 	var h := _v("PZ-KIT-02", "hard")
-	eq(LedgerLogic.classify(h, {"line": _row_of(h, "post_postcard"), "explain": "rc:post_318", "till": "purse"})["rule"] != "correct", true, "hard: the postcard is no answer")
+	check(not LedgerLogic.till_typed(e) and LedgerLogic.check_till(e, "easy", 0), "easy: the sum is written — «Сходится?»")
+	check(LedgerLogic.till_typed(n) and not LedgerLogic.check_till(n, "normal", 42), "normal: 42 is not the purse")
+	check(LedgerLogic.check_till(h, "hard", 37) and not LedgerLogic.check_till(h, "hard", 38), "hard: 37, the button is not money")
+	eq(LedgerLogic.batches(e, "easy"), [["till"], ["line"], ["explain"]], "easy: every step alone")
+	eq(LedgerLogic.batches(n, "normal"), [["till"], ["line", "explain"]], "normal: the line and the receipt in one batch")
+	eq(LedgerLogic.batch_of(h, "hard", "explain"), ["line", "explain"], "hard: the same")
+	var mark_e := _row_of(e, "post_letter_mark")
+	eq(LedgerLogic.check_steps(e, {"line": "total"}, ["line"])["rule"], "total_row", "«Итого» as the odd row")
+	eq(LedgerLogic.check_steps(e, {"line": mark_e, "explain": "fee:letter"}, ["explain"])["rule"], "fee_as_explain", "the fee as explanation")
+	eq(LedgerLogic.check_steps(n, {"line": _row_of(n, "kerosene"), "explain": "rc:post_318"}, ["line", "explain"])["rule"], "kerosene", "normal: paraffin")
+	eq(_fb("PZ-KIT-02", "fee_as_explain", "easy")["line"], "FB-KIT02-E1", "easy E1")
+	eq(_fb("PZ-KIT-02", "total_row", "easy")["line"], "FB-KIT02-E3", "easy E3")
+	var fn := _fb("PZ-KIT-02", "kerosene", "normal")
+	check(fn.get("confidence", false) and fn["ui"] == "UI-FB-WRONG" and fn["line"] == "FB-KIT02-N1",
+		"normal: «Неверно» + N1 and −1 confidence, no count: %s" % str(fn))
+	check(_fb("PZ-KIT-02", "line_wrong", "hard").get("confidence", false), "hard: confidence")
+	check(LedgerLogic.check_steps(h, {"line": _row_of(h, "post_postcard"), "explain": "rc:post_318"}, ["line", "explain"])["rule"] != "", "hard: the postcard is no answer")
 	eq(LedgerLogic.margin(n, [_row_of(n, "bread"), _row_of(n, "milk")])["total"], 12, "Clara's margin adds up")
 
 
@@ -141,12 +144,20 @@ func test_liv02_codes_and_owl_base() -> void:
 		check(first != owl.slice(0, 2), "%s: the code does not start like the owl's base" % lvl)
 		var dc := BoxLogic.decoy_codes(v, data)
 		for name in dc:
-			if lvl == "easy" and str(name).begins_with("circle"):
-				continue                      # spec 11.4: circles checked on normal and hard
 			check(str(dc[name]) != str(v["code"]), "%s: the code is no decoy reading %s %s" % [lvl, name, dc[name]])
-		check(dc.size() >= 2 + 2 * (Array(v["s2_signs"].keys()).filter(func(w: String) -> bool: return w != "lid").size()),
-			"%s: circle walks from every wall, both ways" % lvl)
-	eq(BoxLogic.code(_v("PZ-LIV-02", "hard"), data), "3142", "hard v1.0: 3142")
+		if lvl != "easy":
+			var arrows: Array = v["s2_arrows"]
+			var uniq := {}
+			for a in arrows:
+				uniq[a] = true
+			check(uniq.size() < arrows.size(), "%s: two arrows look at one wall (a repeated digit)" % lvl)
+	eq(BoxLogic.code(_v("PZ-LIV-02", "normal"), data), "1143", "normal v2.0: 1143")
+	eq(BoxLogic.code(_v("PZ-LIV-02", "hard"), data), "31124", "hard v2.0: 31124")
+
+
+func _solve_s1(v: Dictionary, pr: Dictionary) -> void:
+	for w in BoxLogic.s1_order(v):
+		BoxLogic.slide(v, pr, str(w), str(v["s1_dirs"][w]))
 
 
 func test_liv02_three_stages() -> void:
@@ -154,24 +165,28 @@ func test_liv02_three_stages() -> void:
 		var v := _v("PZ-LIV-02", lvl)
 		var pr := BoxLogic.new_progress(v)
 		var order := BoxLogic.s1_order(v)
-		var wrong := BoxLogic.slide(v, pr, str(order[order.size() - 1]))
-		eq(wrong["rule"], "s1_order", "%s: the highest first — back" % lvl)
-		for w in order:
-			BoxLogic.slide(v, pr, str(w))
+		var w0 := str(order[0])
+		if lvl == "easy":
+			eq(BoxLogic.slide(v, pr, str(order[order.size() - 1]), "up")["rule"], "s1_order", "easy: the highest first — back at once")
+			eq(BoxLogic.slide(v, pr, w0, "nowhere")["rule"], "s1_dir", "easy: the wrong way — back at once")
+		else:
+			# normal / hard: no answer until the last panel (no step-by-step feedback)
+			var r1 := BoxLogic.slide(v, pr, w0, "nowhere")
+			check(r1["ok"] and not r1["checked"], "%s: a wrong way is not told at once" % lvl)
+			for k in range(1, order.size()):
+				BoxLogic.slide(v, pr, str(order[k]), str(v["s1_dirs"][order[k]]))
+			eq([int(pr["stage"]), Array(pr["s1"]).size()], [1, 0], "%s: checked after the last — all back" % lvl)
+		pr["s1"] = []
+		_solve_s1(v, pr)
 		eq(int(pr["stage"]), 2, "%s: stage 2" % lvl)
 		var code := str(v["code"])
 		for i in code.length():
-			var res := {}
-			for k in int(code[i]):
-				res = BoxLogic.turn_wheel(v, pr, i, 1, data)
-			if int(code[i]) == 0 and i == code.length() - 1:
-				res = BoxLogic.turn_wheel(v, pr, i, 10, data)
+			BoxLogic.turn_wheel(pr, i, int(code[i]))
+		check(BoxLogic.try_code(v, pr, data)["ok"], "%s: «Открыть» with the code" % lvl)
 		eq(int(pr["stage"]), 3, "%s: the code opens the base" % lvl)
-		var target := BoxLogic.s3_target(v)
-		var last := {}
-		for t in target:
-			last = BoxLogic.press(v, pr, str(t))
-		check(last["ok"] and BoxLogic.solved(pr), "%s: the rosettes of the photo" % lvl)
+		BoxLogic.flip(pr)
+		var last := BoxLogic.press(v, pr, BoxLogic.s3_target(v))
+		check(last["ok"] and BoxLogic.solved(pr), "%s: the flowers of the photo" % lvl)
 
 
 func test_liv02_photo_turned_and_mistakes() -> void:
@@ -179,9 +194,9 @@ func test_liv02_photo_turned_and_mistakes() -> void:
 		var v := _v("PZ-LIV-02", lvl)
 		var got: Array = []
 		for c in v["s3_photo"].values():
-			got.append(BoxLogic.photo_to_base(str(c), int(v["s3_rotation"])))
+			got.append(BoxLogic.rot_cell(str(c), int(v["s3_rotation"]), BoxLogic.grid(v).x))
 		got.sort()
-		eq(got, BoxLogic.s3_target(v), "%s: the photo turned back gives the answer" % lvl)
+		eq(got, BoxLogic.s3_target(v), "%s: the photo turned gives the answer" % lvl)
 	var n := _v("PZ-LIV-02", "normal")
 	var unrot: Array = []
 	for c in n["s3_photo"].values():
@@ -189,17 +204,50 @@ func test_liv02_photo_turned_and_mistakes() -> void:
 	unrot.sort()
 	eq(BoxLogic.classify_s3(n, unrot), "s3_unrotated", "normal: read without turning")
 	var dn := BoxLogic.decoy_codes(n, data)
-	eq(BoxLogic.classify_code(n, str(dn["circle_cw_front"]), data), "s2_order_or_circle", "normal: round the walls from the front")
-	eq(BoxLogic.classify_code(n, str(dn["circle_ccw_left"]), data), "s2_order_or_circle", "normal: from the left wall, backwards")
-	eq(BoxLogic.classify_code(n, BoxLogic.decoy_codes(n, data)["dots"], data), "s2_dots", "normal: the dots")
+	eq(BoxLogic.classify_code(n, str(dn["shift"]), data), "s2_order", "normal: the order of stage 1")
+	eq(BoxLogic.classify_code(n, str(dn["dots"]), data), "s2_dots", "normal: the dots")
+	# a wrong pair locks the base: the box turns lid up, the stage starts again from the flip; the hint after two
+	var pr := BoxLogic.new_progress(n)
+	pr["stage"] = 3
+	BoxLogic.flip(pr)
+	var w1 := BoxLogic.press(n, pr, unrot)
+	check(not w1["ok"] and not bool(pr["flipped"]) and not w1["hint"], "normal: the 1st wrong pair locks, no hint yet")
+	BoxLogic.flip(pr)
+	check(BoxLogic.press(n, pr, ["r1c1", "r2c2"])["hint"], "normal: DLG-LIV-016 after the 2nd wrong pair")
 	eq(_fb("PZ-LIV-02", "s1_order", "easy")["line"], "FB-LIV02-E1", "easy E1")
 	eq(_fb("PZ-LIV-02", "s1_order", "normal")["line"], "FB-GEN-01", "normal «Сбилось»")
-	eq(_fb("PZ-LIV-02", "s2_order_or_circle", "normal"), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": "FB-LIV02-N1"}, "normal N1")
+	eq(_fb("PZ-LIV-02", "s2_order", "normal"), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": "FB-LIV02-N1"}, "normal N1")
 	eq(_fb("PZ-LIV-02", "s2_dots", "easy")["line"], "FB-LIV02-E3", "easy E3")
 	eq(_fb("PZ-LIV-02", "s3_unrotated", "normal")["line"], "FB-LIV02-N2", "normal N2")
 	eq(_fb("PZ-LIV-02", "s3_mirror", "normal")["line"], "FB-GEN-02", "normal: mirror")
 	eq(_fb("PZ-LIV-02", "s2_dots", "hard"), {"ui": "UI-FB-WRONG", "ui_params": {}, "line": ""}, "hard: only «Неверно»")
 	eq(PuzzleRules.logic_params("PZ-LIV-02", "hard", "ru", data), {"max_dots": "пяти"}, "LOGIC-LIV-02-S1 {max_dots} hard")
+
+
+func test_anti_brute_confidence_and_pause() -> void:
+	var st := new_state("normal")
+	eq(AntiBrute.conf_max(data, "normal"), 5, "normal: 5")
+	eq(AntiBrute.conf_max(data, "hard"), 3, "hard: 3")
+	eq(AntiBrute.conf_max(data, "easy"), 0, "easy: no price")
+	for k in 4:
+		check(not AntiBrute.spend(st, "PZ-CASE-01")["reset"], "normal: wrong %d — no reset yet" % (k + 1))
+	var z := AntiBrute.spend(st, "PZ-CASE-01")
+	eq([z["reset"], z["line"], AntiBrute.confidence(st, "PZ-CASE-01")], [true, "FB-CONF-RESET", 5], "at zero: the stage resets, full again")
+	for k in 5:
+		z = AntiBrute.spend(st, "PZ-CASE-01")
+	eq(z["line"], "FB-CONF-RESET-2", "the second time: FB-CONF-RESET-2")
+	eq([AntiBrute.lock_delay(st, "PZ-LIV-02"), AntiBrute.lock_delay(st, "PZ-LIV-02"), AntiBrute.lock_delay(st, "PZ-LIV-02"),
+		AntiBrute.lock_delay(st, "PZ-LIV-02")], [3.0, 6.0, 10.0, 10.0], "pauses 3 → 6 → 10")
+	AntiBrute.right_action(st, "PZ-LIV-02")
+	eq(AntiBrute.lock_delay(st, "PZ-LIV-02"), 3.0, "a right action clears the streak")
+	check(AntiBrute.wrong_resets_input(data, "hard") and not AntiBrute.wrong_resets_input(data, "easy"), "inputs back on normal / hard")
+	var st2 := GameState.new(data, "normal")
+	st2.from_dict(st.to_dict())
+	eq(AntiBrute.confidence(st2, "PZ-CASE-01"), AntiBrute.confidence(st, "PZ-CASE-01"), "the scale survives a save")
+	for pz in ["PZ-PIER-01", "PZ-ALLEY-01", "PZ-GATE-02", "PZ-KIT-02", "PZ-CASE-01"]:
+		for lvl in ["normal", "hard"]:
+			check(AntiBrute.uses_confidence(data.node(pz), lvl), "%s %s: «уверенность»" % [pz, lvl])
+			check(_fb(pz, "x", lvl)["ui"] != "UI-FB-COUNT", "%s %s: no «N of M»" % [pz, lvl])
 
 
 # ------------------------------------------------------------ LIV-03 differences
@@ -208,26 +256,28 @@ func test_liv03_main_difference_solves_and_spam() -> void:
 	var lay := data.layout("PZ-LIV-03")
 	for lvl in GameData.LEVELS:
 		var v := _v("PZ-LIV-03", lvl)
-		eq(DifferencesLogic.diffs(v).size(), {"easy": 3, "normal": 5, "hard": 7}[lvl], "%s: N of M" % lvl)
-		for id in DifferencesLogic.diffs(v):
-			var z := DifferencesLogic.zone(lay, str(id))
-			check(not z.is_empty() and float(z["r"]) >= 0.07, "%s: %s has a ≥ 48 dp zone" % [lvl, id])
+		eq(DifferencesLogic.diffs(v).size(), {"easy": 5, "normal": 8, "hard": 12}[lvl], "%s: 5 / 8 / 12 (v2.0 5.5)" % lvl)
 		var pr := DifferencesLogic.new_progress()
-		var z2 := DifferencesLogic.zone(lay, "sign_board")
-		var r := DifferencesLogic.tap(v, lay, pr, Vector2(float(z2["x"]), float(z2["y"])), 0.0)
-		eq([r["kind"], r["solved"]], ["found", false], "%s: another difference does not solve" % lvl)
-		var zw := DifferencesLogic.zone(lay, "worker")
-		r = DifferencesLogic.tap(v, lay, pr, Vector2(float(zw["x"]), float(zw["y"])), 1.0)
-		eq([r["kind"], r["solved"]], ["found", true], "%s: the second master solves" % lvl)
+		pr["found"] = ["worker"]
+		check(not DifferencesLogic.is_solved(v, pr), "%s: the main one alone does not solve (v2.0)" % lvl)
+		pr["found"] = DifferencesLogic.diffs(v).duplicate()
+		check(DifferencesLogic.is_solved(v, pr), "%s: all found — solved" % lvl)
+		if lvl == "easy":
+			pr["found"] = ["worker", "sign_board", "cat"]
+			check(DifferencesLogic.is_solved(v, pr), "easy: the main + two more")
+		else:
+			pr["found"] = DifferencesLogic.diffs(v).slice(0, DifferencesLogic.diffs(v).size() - 1)
+			check(not DifferencesLogic.is_solved(v, pr), "%s: all but one — not yet" % lvl)
 	var v2 := _v("PZ-LIV-03", "normal")
 	var pr2 := DifferencesLogic.new_progress()
-	var empty := Vector2(0.95, 0.95)
+	var empty := Vector2(0.97, 0.97)
 	DifferencesLogic.tap(v2, lay, pr2, empty, 0.0)
 	DifferencesLogic.tap(v2, lay, pr2, empty, 1.0)
 	var r3 := DifferencesLogic.tap(v2, lay, pr2, empty, 2.0)
-	check(r3["slow"], "3 misses in 10 s → «Не торопиться»")
-	eq(DifferencesLogic.tap(v2, lay, pr2, Vector2(float(lay["diffs"]["worker"]["x"]), float(lay["diffs"]["worker"]["y"])), 3.0)["kind"], "paused", "a 2 s pause")
-	eq(DifferencesLogic.tap(v2, lay, pr2, Vector2(float(lay["diffs"]["worker"]["x"]), float(lay["diffs"]["worker"]["y"])), 4.5)["kind"], "found", "after the pause")
+	check(r3["slow"], "3 misses in 5 s → «Не торопиться»")
+	var w := Vector2(float(lay["diffs"]["worker"]["x"]), float(lay["diffs"]["worker"]["y"]))
+	eq(DifferencesLogic.tap(v2, lay, pr2, w, 3.0)["kind"], "paused", "a 3 s pause")
+	eq(DifferencesLogic.tap(v2, lay, pr2, w, 5.5)["kind"], "found", "after the pause")
 	eq(PuzzleRules.rule_line("miss", "hard", data.node("PZ-LIV-03")), "FB-LIV03-E1", "miss line")
 
 
@@ -282,6 +332,8 @@ func test_study01_jar_on_cup_or_teapot() -> void:
 		check(st.requirements_met(data.node("PZ-STUDY-01")), "%s: with the jar" % lvl)
 		st.solve("PZ-STUDY-01")
 		check(st.inventory.has("IT-SEDIMENT-JAR") and not st.inventory.has("IT-JAR"), "%s: the jar becomes the sample" % lvl)
+		eq(str(data.node("PZ-STUDY-01").get("kind")), "action", "%s: STUDY-01 is an action, not a puzzle (v2.0 5.7)" % lvl)
+		check(not st.puzzles().has("PZ-STUDY-01"), "%s: not counted among the puzzles" % lvl)
 		check(st.clues.has("CL-SEDIMENT"), "%s: CL-SEDIMENT" % lvl)
 	eq(_fb("PZ-STUDY-01", "wrong_item", "easy")["line"], "FB-GEN-02", "another thing: «Не то»")
 	eq(_v("PZ-STUDY-01", "hard").get("hint_line"), null, "hard: no hint line at the vessel")
@@ -347,7 +399,9 @@ func _stage1_right(v: Dictionary, pr: Dictionary) -> void:
 	pr["anchor"] = str(v["anchor_target"]["id"])
 	pr["dir"] = str(v["anchor_target"]["dir"])
 	if v.get("wheel_target") != null:
-		pr["wheel"] = int(v["wheel_target"])
+		pr["wheel"] = str(v["wheel_target"])
+	if v.get("fork_target") != null:
+		pr["fork"] = str(v["fork_target"])
 	if v.get("spring_target") != null:
 		pr["spring"] = str(v["spring_target"])
 
@@ -379,11 +433,13 @@ func test_hall01_two_stages_on_every_level() -> void:
 	eq(_fb("PZ-HALL-01", "hour_hand", "easy")["line"], "FB-HALL01-E4", "easy E4")
 
 
-func test_hall01_requires_only_bob_and_key() -> void:
+func test_hall01_requires_midnight_bob_and_key() -> void:
 	var st := new_state("normal")
 	st.give("IT-PENDULUM-BOB")
 	st.give("IT-CLOCK-KEY")
-	check(st.requirements_met(data.node("PZ-HALL-01")), "bob + key — no CL-OWLPATH-1 (decision 4)")
+	check(not st.requirements_met(data.node("PZ-HALL-01")), "v2.0 tree: no clock before Midnight's note (owner note 13)")
+	st.set_flag("solved.PZ-STUDY-02")
+	check(st.requirements_met(data.node("PZ-HALL-01")), "Midnight + bob + key")
 	var given := st.solve("PZ-HALL-01")
 	for id in ["IT-LIB-KEY", "IT-CLOCK-CARD", "IT-OWLPATH", "DOC-PATH-001", "CL-HALL-DIAL", "CODE-HALL-MELODY"]:
 		check(given.has(id), "HALL-01 gives %s" % id)
@@ -394,55 +450,81 @@ func test_hall01_requires_only_bob_and_key() -> void:
 
 func _owned_all(st: GameState) -> void:
 	for c in ["CL-RAIN", "CL-BARREL", "CL-COAT-DRY", "CL-HAT", "CL-PRINTS", "CL-SEDIMENT", "CL-NOTARY-NOTE", "CL-GATE-2310",
-			"CL-BELL", "CL-STUDY-CUP", "CL-BELL-WIRE", "CL-SIGNS-1"]:
+			"CL-BELL", "CL-STUDY-CUP", "CL-BELL-WIRE", "CL-SIGNS-1", "CL-DIARY-LAST", "CL-BED"]:
 		st.give(c)
+	for d in ["DOC-NOTARY-DECOY2", "DOC-MARTHA-LEDGER", "DOC-PATH-000"]:
+		st.give(d)
+	for t in ["MARTHA.theory", "VERONICA.theory", "FELIX.theory", "JULIAN.theory"]:
+		st.set_flag("heard." + t)
 
 
-func test_case01_answer_on_every_level() -> void:
+func test_case01_board_v2_on_every_level() -> void:
 	for lvl in GameData.LEVELS:
 		var v := _v("PZ-CASE-01", lvl)
 		var st := new_state(lvl)
 		_owned_all(st)
-		var ans := BoardLogic.answer(v, st.clues)
-		eq(ans.size(), BoardLogic.slots(v).size(), "%s: every slot has a card in the pool" % lvl)
-		eq(BoardLogic.check(v, ans, "C_no_stroll")["rule"], "correct", "%s: В" % lvl)
-		for c in ["A_drowned", "B_left_at_gate", "D_evening_walk"]:
-			check(BoardLogic.check(v, ans, c)["rule"] != "correct", "%s: %s is refuted" % [lvl, c])
-	eq(BoardLogic.slots(_v("PZ-CASE-01", "easy")), ["S2", "S4", "S5"], "easy: three slots suffice")
+		var pr := BoardLogic.new_progress()
+		var ans := BoardLogic.answer(v, st)
+		for who in BoardLogic.versions(v):
+			var o: Array = ans["objections"][who]
+			if BoardLogic.vdef(v, who).has("two_step"):
+				eq(BoardLogic.object(v, pr, who, o[0], "CL-DIARY-LAST")["rule"], "julian_step", "%s: Julian needs the inference" % lvl)
+				check(BoardLogic.combine(v, pr, "CL-BED", "CL-DIARY-LAST")["ok"], "%s: diary + bed → asleep at the desk" % lvl)
+			var r := BoardLogic.object(v, pr, who, o[0], o[1])
+			check(r["ok"], "%s: %s refuted by %s" % [lvl, who, o])
+		eq(int(pr["stage"]), 2, "%s: all versions refuted → the report" % lvl)
+		pr["fills"] = ans["fills"]
+		if str(v.get("check")) == "whole_report":
+			check(BoardLogic.check_report(v, pr, lvl, st.clues)["ok"], "%s: the whole report" % lvl)
+		else:
+			for p in BoardLogic.paragraphs(v):
+				check(BoardLogic.check_para(v, pr, str(p), lvl, st.clues)["ok"], "%s: ¶ %s certified" % [lvl, p])
+		check(BoardLogic.solved(pr), "%s: solved" % lvl)
 
 
-func test_case01_feedback_and_logic_line() -> void:
-	var e := _v("PZ-CASE-01", "easy")
-	var ok := {"S2": "CL-COAT-DRY", "S4": "CL-SEDIMENT", "S5": "CL-NOTARY-NOTE"}
-	eq(BoardLogic.check(e, ok, "A_drowned")["rule"], "concl_A", "slots right, A")
-	eq(_fb("PZ-CASE-01", "concl_A", "easy")["line"], "FB-CASE01-E2", "easy E2")
-	eq(_fb("PZ-CASE-01", "concl_B", "easy")["line"], "FB-CASE01-E3", "easy E3")
-	eq(_fb("PZ-CASE-01", "concl_D", "easy")["line"], "FB-CASE01-E4", "easy E4")
-	var gate := {"S2": "CL-GATE-2310", "S4": "CL-SEDIMENT", "S5": "CL-NOTARY-NOTE"}
-	var r := BoardLogic.check(e, gate, "C_no_stroll")
-	eq([r["rule"], r["wrong_slots"]], ["gate_card", ["S2"]], "easy: the gate card marked")
-	eq(_fb("PZ-CASE-01", "gate_card", "easy")["line"], "FB-CASE01-E1", "easy E1")
-	var n := _v("PZ-CASE-01", "normal")
-	var nans := {"S1": "CL-BARREL", "S2": "CL-HAT", "S3": "CL-PRINTS", "S4": "CL-SEDIMENT", "S5": "CL-NOTARY-NOTE"}
-	eq(BoardLogic.check(n, nans, "C_no_stroll")["rule"], "correct", "normal: the barrel in S1, the hat in S2")
-	var bad := nans.duplicate()
-	bad["S4"] = "CL-BELL"
-	var rn := BoardLogic.check(n, bad, "C_no_stroll")
-	eq([rn["n"], rn["m"]], [5, 6], "normal: right 5 of 6")
-	eq(_fb("PZ-CASE-01", "concl_B", "normal")["line"], "FB-CASE01-N1", "normal N1")
-	eq(_fb("PZ-CASE-01", "wrong_slot", "hard")["ui"], "UI-FB-WRONG", "hard: «Неверно»")
-	eq(PuzzleRules.logic_line_id("PZ-CASE-01", "normal", data, {"s1_card": "CL-BARREL"}), "LOGIC-CASE-01-B", "S1 barrel → -B")
-	eq(PuzzleRules.logic_line_id("PZ-CASE-01", "normal", data, {"s1_card": "CL-RAIN"}), "LOGIC-CASE-01", "S1 tape")
-	eq(PuzzleRules.logic_line_id("PZ-CASE-01", "easy", data, {"owned": ["CL-BARREL"]}), "LOGIC-CASE-01-B", "easy: by ownership")
-	check(not PuzzleRules.logic_text("PZ-CASE-01", "normal", "ru", data, {"s1_card": "CL-RAIN"}).contains("{"), "rain words filled")
-	var h := _v("PZ-CASE-01", "hard")
-	var st := new_state("hard")
-	_owned_all(st)
-	var pool := BoardLogic.pool(h, st.clues, data.ids("clues"))
-	check(pool.has("CL-BELL-WIRE") and pool.has("CL-SIGNS-1"), "hard: decoys of pool C in the ribbon")
-	var hans := BoardLogic.answer(h, st.clues)
-	hans["S4"] = "CL-STUDY-CUP"
-	eq(BoardLogic.check(h, hans, "C_no_stroll")["rule"], "correct", "hard: the cup card in S4 is fair")
+func test_case01_versions_need_the_talk_and_refute_one_phrase() -> void:
+	var v := _v("PZ-CASE-01", "normal")
+	var st := new_state("normal")
+	check(not BoardLogic.heard(st, v, "FELIX"), "not asked: «Ещё не спрашивала»")
+	st.set_flag("heard.FELIX.theory")
+	check(BoardLogic.heard(st, v, "FELIX"), "after the talk the version is on the board")
+	for who in BoardLogic.versions(v):
+		var d := BoardLogic.vdef(v, who)
+		var wrongs := 0
+		for ph in d["phrases"]:
+			if str(ph) == str(d["wrong"]):
+				wrongs += 1
+		eq(wrongs, 1, "%s: exactly one wrong phrase" % who)
+	var pr := BoardLogic.new_progress()
+	eq(BoardLogic.object(v, pr, "VERONICA", "c", "CL-NOTARY-NOTE")["rule"], "version_wrong_phrase", "a true phrase (the dinner)")
+	eq(BoardLogic.object(v, pr, "VERONICA", "b", "CL-PRINTS")["rule"], "version_wrong_clue", "the right phrase, the wrong clue")
+	check(BoardLogic.object(v, pr, "VERONICA", "b", "CL-NOTARY-NOTE")["ok"], "the notary note refutes «he meant to leave»")
+	eq(_fb("PZ-CASE-01", "version_wrong_phrase", "easy")["line"], "FB-CASE01-T1", "easy: names the phrase")
+	var fn := _fb("PZ-CASE-01", "p3", "normal")
+	check(fn.get("confidence", false) and fn["line"] == "FB-CASE01-R", "normal: «Неверно» + R, −1 confidence")
+	check(_fb("PZ-CASE-01", "version_wrong_clue", "hard").get("confidence", false), "hard: confidence")
+	eq(_fb("PZ-CASE-01", "p1", "easy")["line"], "FB-CASE01-P1", "easy: names the paragraph")
+
+
+func test_case01_report_branches_and_chips() -> void:
+	var v := _v("PZ-CASE-01", "normal")
+	var st := new_state("normal")
+	st.give("CL-BARREL")
+	var bl := BoardLogic.blanks(v, "p1", "normal", st.clues)
+	eq(str(bl[0]["sentence"]), "rain_barrel", "no tape: the barrel sentence")
+	st.give("CL-RAIN")
+	eq(str(BoardLogic.blanks(v, "p1", "normal", st.clues)[0]["sentence"]), "rain_tape", "the tape owned: the tape sentence")
+	var people := BoardLogic.chips(v, "person", st, BoardLogic.new_progress())
+	check(not people.has("notary") and people.has("veronica"), "the notary chip only after the note: %s" % str(people))
+	st.give("CL-NOTARY-NOTE")
+	check(BoardLogic.chips(v, "person", st, BoardLogic.new_progress()).has("notary"), "the notary chip after the note")
+	var pr := BoardLogic.new_progress()
+	pr["stage"] = 2
+	pr["fills"] = {"p1.rain": "02:00", "p1.dry": "CL-HAT", "p1.when": "before_rain"}
+	var r := BoardLogic.check_para(v, pr, "p1", "normal", st.clues)
+	eq([r["ok"], r["rule"], r["wrong"]], [false, "p1", ["p1.when"]], "¶1: «before the rain» is wrong")
+	BoardLogic.reset_stage(pr)
+	check(Dictionary(pr["fills"]).is_empty(), "the confidence at zero: the report starts over")
 
 
 # ------------------------------------------------------------ solve flow of every zone-2 puzzle
@@ -450,7 +532,7 @@ func test_case01_feedback_and_logic_line() -> void:
 func test_every_zone2_puzzle_has_three_reactions_and_logic() -> void:
 	for id in data.node_order:
 		var n := data.node(id)
-		if n.get("kind") != "puzzle" or int(n.get("zone", 1)) != 2:
+		if n.get("kind") != "puzzle" or int(n.get("zone", 1)) != 2:      # STUDY-01 — an action (v2.0)
 			continue
 		var tags: Array = []
 		for r in SolveFlow.flow(n).get("reactions", []):

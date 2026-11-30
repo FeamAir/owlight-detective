@@ -96,6 +96,16 @@ func _find(node: Node, cls: String) -> Node:
 
 ## Presses "Next ›" on a solved puzzle screen (the real button) and waits.
 func _next(scr: Node) -> void:
+	# v2.0-C.1: a reward is shown on the velvet and taken first (GATE-03: the study key on its hook)
+	for i in 30:
+		if not ("reward_view" in scr) or not is_instance_valid(scr.reward_view):
+			break
+		if scr.reward_view.waiting():
+			await _frames(2)
+			await _shot("%s_reward" % scr.pz.to_lower())
+			scr.reward_view.take_all()
+		await create_timer(0.3).timeout
+	await _frames(3)
 	_expect(scr._done and scr._action != null and scr._action.visible, "%s: Next button after solving" % scr.pz)
 	_expect(scr.card_visible() and scr.card_layout()["fits"], "%s: solved card fits on screen %s" % [scr.pz, str(scr.card_layout())])
 	var tx: Dictionary = scr.solved_texts()
@@ -1009,7 +1019,8 @@ func _run() -> void:
 		_expect(ded.caption_of("coat_hem") == g.t("pz.pier01.cap.coat_under"), "point shows the caption of its detail")
 		var r: Dictionary = ded.check()
 		await _frames(3)
-		_expect(not r["ok"] and ded.question_bar_text() == g.t("UI-FB-COUNT", {"n": 2, "m": 3}), "PIER-01 normal: «Верно 2 из 3» in the question bar: " + ded.question_bar_text())
+		_expect(not r["ok"] and ded.question_bar_text() == g.t("UI-FB-WRONG") and ded.confidence_now() == [4, 5],
+			"PIER-01 normal v1.5: «Неверно», −1 уверенности (4 of 5): %s %s" % [ded.question_bar_text(), str(ded.confidence_now())])
 		_expect(not ded.card_visible(), "the result does not cover the scene")
 		_expect(ded.slots == ["leaves", "oilskin", "coat_hem"], "keep_right: nothing reset after a mistake")
 		await _shot("pier01_wrong_normal")
@@ -1048,7 +1059,8 @@ func _run() -> void:
 		tracks._toggle_dir("B")       # B → to the lake: wrong
 		tracks._check()
 		await _frames(3)
-		_expect(tracks.card_visible() and tracks._card_title.text.contains("1"), "ALLEY-01 normal: «Верно 1 из 2»")
+		_expect(tracks.card_visible() and tracks._card_title.text == g.t("UI-FB-WRONG") and tracks.confidence_now() == [4, 5],
+			"ALLEY-01 normal v1.5: «Неверно», no «n of 2», −1 уверенности")
 		await _shot("alley01_wrong")
 		tracks._toggle_dir("B")
 		tracks._check()
@@ -1092,7 +1104,8 @@ func _run() -> void:
 		await _shot("gate02_selected")
 		cmp._check()
 		await _frames(3)
-		_expect(cmp._card_title.text.contains("2"), "GATE-02 normal: «Верно 2 из 3»: " + cmp._card_title.text)
+		_expect(cmp._card_title.text == g.t("UI-FB-WRONG") and cmp.confidence_now()[0] == 4,
+			"GATE-02 normal v1.5: «Неверно», no «N of 3»: " + cmp._card_title.text)
 		_expect(cmp.selected.is_empty(), "normal: selection reset after a mistake")
 		await _shot("gate02_wrong")
 		cmp._show_doc("journal")

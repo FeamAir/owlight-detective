@@ -146,6 +146,10 @@ func _check() -> void:
 		return
 	wrong(ClockLockLogic.classify(t, _v))
 	_shake = 0.4
+	# v2.0-C.2 (slice-01-spec 16.2): normal / hard — the hands go back to the start, a pause
+	if AntiBrute.wrong_resets_input(Game.data, level()):
+		set_time(0)
+	lock_pause()
 
 
 func _draw_box() -> void:

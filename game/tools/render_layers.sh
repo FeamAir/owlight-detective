@@ -67,10 +67,10 @@ for scene_dir in sorted(p for p in root.iterdir() if p.is_dir()):
         if L["kind"] == "vp":
             kx, ky = L["width_deg"] / w, L["height_deg"] / h
             cx, cy = (x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2
-            sh = {"vp": L["target"], "yaw": round((L["yaw"] + cx * kx) % 360, 2), "pitch": round(L["pitch"] - cy * ky, 2),
-                  "width_deg": round((x1 - x0) * kx, 2), "height_deg": round((y1 - y0) * ky, 2)}
+            sh = {"vp": L["target"], "yaw": round(float((L["yaw"] + cx * kx) % 360), 2), "pitch": round(float(L["pitch"] - cy * ky), 2),
+                  "width_deg": round(float((x1 - x0) * kx), 2), "height_deg": round(float((y1 - y0) * ky), 2)}
         else:
-            sh = {"closeup": L["target"], "rect": [round(x0 / w, 4), round(y0 / h, 4), round((x1 - x0) / w, 4), round((y1 - y0) / h, 4)]}
+            sh = {"closeup": L["target"], "rect": [round(float(x0) / w, 4), round(float(y0) / h, 4), round(float(x1 - x0) / w, 4), round(float(y1 - y0) / h, 4)]}
         hidden = float(1 - k[sv >= 8].mean()) if (sv >= 8).any() else 0.0
         if hidden > 0.02:
             sh["occluded"] = round(hidden, 3)

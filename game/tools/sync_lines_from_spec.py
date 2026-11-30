@@ -139,10 +139,25 @@ def zone1_lines() -> dict[str, tuple[str, str]]:
 # ---------------------------------------------------------------- zone 2
 
 def zone2_lines() -> dict[str, tuple[str, str, str]]:
-    """Every line table of slice-02-texts.md (sections 1–10), with the context cell."""
+    """Every line table of slice-02-texts.md (sections 1–10), with the context cell. Rows marked LEGACY in the context
+    (texts 10.9: kept until the programmer switched the graph and the screens — done in v2.0) are dropped."""
     text = TEXTS2.read_text(encoding="utf-8")
     body = section(text, "## 1. Вход в дом", "## 11. Строки интерфейса")
-    return parse_rows_ctx(body)
+    return {k: v for k, v in parse_rows_ctx(body).items() if not v[2].strip().startswith("LEGACY")}
+
+
+def zone2_legacy() -> set[str]:
+    """IDs the writer marked LEGACY (lines 10.9 and keys 11.2): removed from the data after the v2.0 switch."""
+    text = TEXTS2.read_text(encoding="utf-8")
+    body = section(text, "## 1. Вход в дом", "## 11. Строки интерфейса")
+    out = {k for k, v in parse_rows_ctx(body).items() if v[2].strip().startswith("LEGACY")}
+    for raw in text.splitlines():
+        cells = _cells(raw) if raw.startswith("|") else []
+        if len(cells) >= 4 and cells[1].startswith("LEGACY"):
+            m = KEY_RE.match(cells[0])
+            if m:
+                out.add(m.group(1))
+    return out
 
 
 def _key_tables(text: str):
@@ -186,7 +201,10 @@ TEST_MARK = re.compile(r"\s*\[(?:ТЕСТ|TEST)\]")   # the writer's [ТЕСТ] 
 def zone2_strings() -> dict[str, tuple[str, str]]:
     text = TEXTS2.read_text(encoding="utf-8")
     out: dict[str, tuple[str, str]] = {}
+    legacy = zone2_legacy()
     for key, ru, en in _key_tables(text):
+        if key in legacy:
+            continue                      # LEGACY 11.2 — the old board's keys, gone with the v2.0 screens
         out[key] = (TEST_MARK.sub("", ru), TEST_MARK.sub("", en))
     h = out.get("doc.ledger.hard")
     if h and h[0].startswith("как Н") and "doc.ledger.normal" in out:
@@ -323,7 +341,12 @@ def sync_lines(zones: set[str], dry: bool) -> int:
             elif _set_text(e, ru, en):
                 changed.append(line_id)
             out2.append(e)
-        gone = [e for e in old2 if e["line_id"] not in z2]
+        legacy = zone2_legacy()
+        gone = [e for e in old2 if e["line_id"] not in z2 and e["line_id"] not in legacy]
+        dropped = [e["line_id"] for e in old2 if e["line_id"] in legacy]
+        if dropped:
+            print("  LEGACY dropped (v2.0 graph and screens switched):", ", ".join(dropped))
+            changed.extend(dropped)
         out2.extend(gone)
         print(f"zone 2 (slice-02-texts → lines_zone2.yaml): {len(z2)} lines; changed {len(changed)}, "
               f"added {len(added)}, zone-1 IDs repeated: {sum(1 for k in z2 if k in z1 or k in index)}")
@@ -365,7 +388,10 @@ def sync_strings(dry: bool) -> int:
           f"(new or changed {len(changed)}); already in strings.yaml {len(kept)}")
     if differ:
         print("  in strings.yaml with another text (kept there):", ", ".join(differ))
-    if dry or (not changed and STRINGS2.exists()):
+    removed = [k for k in old if k not in z2]          # keys gone from the texts (LEGACY 11.2) leave the file too
+    if removed:
+        print("  removed (no longer in the texts):", ", ".join(removed))
+    if dry or (not changed and not removed and STRINGS2.exists()):
         return 0
     out = HEADER_S2 + "strings:\n" + "\n".join(block) + "\n"
     parsed = yaml.safe_load(out)["strings"]   # must stay valid and give back the same texts

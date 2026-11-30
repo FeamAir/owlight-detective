@@ -76,7 +76,7 @@ func _build() -> void:
 	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(band)
 	_q = UiKit.label("", UiKit.FONT_UI + 2, UiKit.LAMP)
-	_q.anchor_right = 1.0; _q.offset_left = 260; _q.offset_right = -40; _q.offset_top = 4; _q.offset_bottom = BAND_H
+	_q.anchor_right = 1.0; _q.offset_left = 260; _q.offset_right = -250; _q.offset_top = 4; _q.offset_bottom = BAND_H
 	_q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -205,6 +205,7 @@ func _ready() -> void:
 	_back.custom_minimum_size.y = UiKit.TAP
 	tutorial_once("UI-TUT-10")
 	_place_icons.call_deferred()
+	add_reset_button(4.0, UiKit.TAP)     # v2.0-C.5
 
 
 func _save_progress() -> void:
@@ -243,6 +244,7 @@ func _process(delta: float) -> void:
 
 
 func _update_done() -> void:
+	refresh_reset()
 	if _action:
 		_action.disabled = not DeduceLogic.can_submit(slots, conclusion, _v) or _anim >= 0.0
 
@@ -532,6 +534,42 @@ func details() -> Array:
 	for s in slots:
 		out.append(DeduceLogic.detail_of(DeduceLogic.find_object(_layout, level(), str(s))) if str(s) != "" else "")
 	return out
+
+
+# ------------------------------------------------------------ v2.0: «Сбросить» and the confidence reset
+
+func _stage_dirty() -> bool:
+	for sl in slots:
+		if str(sl) != "":
+			return true
+	return conclusion != "" and _auto.is_empty()
+
+
+func _reset_snapshot() -> Variant:
+	return {"slots": slots.duplicate(), "conclusion": conclusion}
+
+
+func _reset_restore(snap: Variant) -> void:
+	slots = Array(snap["slots"])
+	conclusion = str(snap["conclusion"])
+	_after_reset()
+
+
+func _reset_stage() -> void:
+	for i in slots.size():
+		slots[i] = ""
+	if _auto.is_empty():
+		conclusion = ""
+	_after_reset()
+
+
+func _after_reset() -> void:
+	close_look()
+	_sync_icons()
+	_update_done()
+	_strip.queue_redraw()
+	_scene.queue_redraw()
+	refresh_reset()
 
 
 ## «Done»: the only check. Wrong → reaction by level, nothing is reset; right → ink thread, then the solve card.

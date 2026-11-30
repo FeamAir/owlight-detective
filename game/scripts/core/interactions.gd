@@ -182,8 +182,9 @@ static func tap_child(st: GameState, hs_id: String, child_id: String) -> Diction
 	if ch.get("take") != null:
 		var it := str(ch["take"])
 		if not st.has("taken." + it):
-			st.set_flag("taken." + it)
-			_give(st, res, it)
+			# v2.0-C.1 / designer 2.2: the thing is shown large — «Взять» / «Оставить» (take_item when taken)
+			res["kind"] = "pickup"
+			res["item"] = it
 			_add_line(res, ch.get("line"))
 	for state in ch.get("states", []):
 		if st.cond_ok(state.get("when")):
@@ -452,3 +453,10 @@ static func exits_of(st: GameState, vp_id: String) -> Array:
 		e["locked"] = ex.get("gate") != null and not st.gate_open(ex["gate"])
 		out.append(e)
 	return out
+
+
+## A thing of the world is taken (the pick-up card «Взять»): into the bag, gone from the world (taken.<IT> hides its
+## layers, item_layers.yaml). Returns true when it was not in the bag yet.
+static func take_item(st: GameState, it: String) -> bool:
+	st.set_flag("taken." + it)
+	return st.give(it) != ""

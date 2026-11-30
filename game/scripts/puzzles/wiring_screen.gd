@@ -25,6 +25,29 @@ func _setup_puzzle() -> void:
 func _ready() -> void:
 	super._ready()
 	tutorial_once("UI-TUT-12")
+	add_reset_button()
+
+
+# v2.0-C.5: «Сбросить» — the jumpers back to how they were found
+func _stage_dirty() -> bool:
+	return rots != WiringLogic.start_rotations(_v)
+
+
+func _reset_snapshot() -> Variant:
+	return rots.duplicate()
+
+
+func _reset_restore(snap: Variant) -> void:
+	rots = Dictionary(snap)
+	_store()
+	redraw()
+
+
+func _reset_stage() -> void:
+	rots = WiringLogic.start_rotations(_v)
+	_store()
+	refresh_reset()
+	redraw()
 
 
 func _store() -> void:
@@ -57,6 +80,7 @@ func tap_cell(c: Vector2i) -> void:
 			show_card("", Game.line(ln), UiKit.LAMP)
 	elif r["turned"]:
 		hide_card()
+		refresh_reset()
 		Audio.play("lock_drum")
 	_store()
 	redraw()

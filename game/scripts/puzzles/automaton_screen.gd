@@ -18,6 +18,47 @@ func _setup_puzzle() -> void:
 	set_title(Game.t("pz.study02.title"))
 	var pr := progress({"steps": []})
 	steps = pr["steps"]
+	set_sources(Array(_v.get("sources", ["SNAP-MIDNIGHT-SKETCH"])))
+
+
+func _ready() -> void:
+	super._ready()
+	add_reset_button()
+	_sync_tray()
+
+
+## v2.0-C.4: the sketch is drawn on the left only once it lies in the tray (found in the desk drawer); until then the
+## tray's empty cell (easy, normal) or nothing (hard).
+func _sync_tray() -> void:
+	if _tray_box:
+		_tray_box.visible = tray_visible() and not source_ready()
+	redraw()
+
+
+func _on_source_attached(_id: String) -> void:
+	_sync_tray()
+
+
+func _stage_dirty() -> bool:
+	return not steps.is_empty()
+
+
+func _reset_snapshot() -> Variant:
+	return steps.duplicate()
+
+
+func _reset_restore(snap: Variant) -> void:
+	steps.clear()
+	steps.append_array(Array(snap))
+	Game.state.puzzle_progress[pz] = {"steps": steps}
+	redraw()
+
+
+func _reset_stage() -> void:
+	steps.clear()
+	Game.state.puzzle_progress[pz] = {"steps": steps}
+	refresh_reset()
+	redraw()
 
 
 ## One owl (QA M6): the rendered «Полночь» of the close-up; the touch zones sit on it (world/cu_zones.yaml midnight).
@@ -43,12 +84,39 @@ func zone_pos(part: String) -> Vector2:
 	return owl_centre() + Vector2(z.x * r.size.x * 1.4, z.y * owl_h())
 
 
-## A tap on a part of the owl (tests call it directly).
+## A tap on a part of the owl (tests call it directly). Easy — every step checked (as v1); normal / hard — the owl
+## takes every action, the beak checks; wrong → a grind, everything rolls back + a pause (v2.0 5.8).
 func tap_part(part: String) -> void:
-	if _done:
+	if _done or locked():
+		return
+	if not AutomatonLogic.check_each(_v, level()):
+		if part != "beak":
+			AutomatonLogic.place(steps, part)
+			Game.state.puzzle_progress[pz] = {"steps": steps}
+			Audio.play("clock_step")
+			hide_card()
+			refresh_reset()
+			redraw()
+			return
+		if not source_ready():
+			show_card("", Game.t("pz.tray.missing"), UiKit.LAMP)
+			return
+		var rb := AutomatonLogic.press_beak(_v, steps)
+		Game.state.puzzle_progress[pz] = {"steps": steps}
+		if rb["ok"]:
+			right_action()
+			Audio.play("lock_open")
+			finish()
+		else:
+			Audio.play("lock_wrong")
+			wrong(rb["rule"])
+			lock_pause()
+		refresh_reset()
+		redraw()
 		return
 	var r := AutomatonLogic.tap(_v, steps, part)
 	Game.state.puzzle_progress[pz] = {"steps": steps}
+	refresh_reset()
 	if r["done"]:
 		Audio.play("lock_open")
 		finish()
@@ -93,7 +161,9 @@ func _draw_board() -> void:
 	if _done:
 		for sx in [-1.0, 1.0]:
 			board.draw_circle(zone_pos("eyes") + Vector2(sx * h * 0.05, 0), h * 0.02, Color(1.0, 0.7, 0.2))
-	# the sketch under the glass, on the left: clear of «Назад» (bottom-left) and of the owl (QA M5)
+	# the sketch, on the left: clear of «Назад» (bottom-left) and of the owl (QA M5); v2.0 — only once found
+	if not source_ready():
+		return
 	var sk := Rect2(Vector2(24, 104), Vector2(minf(_owl_rect().position.x - 48.0, board.size.x * 0.4), board.size.y - 104 - 150))
 	board.draw_rect(sk, Color(0.9, 0.86, 0.76))
 	board.draw_rect(sk, UiKit.INK, false, 2.0)

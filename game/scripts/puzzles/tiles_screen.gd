@@ -29,6 +29,28 @@ func _setup_puzzle() -> void:
 func _ready() -> void:
 	super._ready()
 	tutorial_once("UI-TUT-14" if TilesLogic.rotatable(_v) else "UI-TUT-13")
+	add_reset_button()
+
+
+func _stage_dirty() -> bool:
+	return not Dictionary(st["placed"]).is_empty()
+
+
+func _reset_snapshot() -> Variant:
+	return Dictionary(st["placed"]).duplicate()
+
+
+func _reset_restore(snap: Variant) -> void:
+	st["placed"] = Dictionary(snap)
+	_store()
+	redraw()
+
+
+func _reset_stage() -> void:
+	st["placed"] = {}
+	_store()
+	refresh_reset()
+	redraw()
 
 
 func _store() -> void:
@@ -60,7 +82,27 @@ func roll_log() -> void:
 
 ## Drop a tile into a socket (tests call it directly).
 func drop_tile(id: String, sock: String) -> void:
-	if _done or under_log(id):
+	if _done or under_log(id) or locked():
+		return
+	if not TilesLogic.check_each(_v, level()):
+		# v2.0 5.3: normal / hard — any gap; checked when all are full (the lamp / the tiles fall) + a pause
+		if TilesLogic.drop_free(_v, st, id, sock):
+			Audio.play("lock_drum")
+			hide_card()
+			_store()
+			refresh_reset()
+			if TilesLogic.solved(_v, st):
+				var c := TilesLogic.check_all(_v, st)
+				if c["ok"]:
+					right_action()
+					finish()
+				else:
+					Audio.play("lock_wrong")
+					wrong(c["rule"])
+					st["placed"] = {}
+					_store()
+					lock_pause()
+		redraw()
 		return
 	var r := TilesLogic.drop(_v, st, id, sock)
 	if r["ok"]:
