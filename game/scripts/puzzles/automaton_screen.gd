@@ -19,6 +19,9 @@ func _setup_puzzle() -> void:
 	var pr := progress({"steps": []})
 	steps = pr["steps"]
 	set_sources(Array(_v.get("sources", ["SNAP-MIDNIGHT-SKETCH"])))
+	# QA pass 3 N8: the title sits left, the owl's upper zones stay clear
+	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	title_label.offset_left = 40
 
 
 func _ready() -> void:

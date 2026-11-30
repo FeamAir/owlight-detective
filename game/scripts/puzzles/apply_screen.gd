@@ -16,7 +16,7 @@ var _stroke_from := Vector2(-1, -1)
 func _setup_puzzle() -> void:
 	set_background("cu_kit_teapot" if target == "teapot" else "cu_study_cup")
 	set_title(Game.t("pz.study01.title"))
-	var y := 140.0
+	var y := 168.0                                     # under the «Сумка» label (QA pass 3 N2)
 	var tl := UiKit.label(Game.t("pz.study01.tray"), UiKit.FONT_UI - 4, UiKit.LAMP)
 	tl.position = Vector2(24, 100)
 	add_child(tl)

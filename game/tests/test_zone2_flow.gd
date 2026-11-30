@@ -280,6 +280,9 @@ func test_take_mirror_and_poker() -> void:
 	check(r["kind"] == "pickup" and r["item"] == "IT-HAND-MIRROR" and r["lines"].has("DLG-LIV-007"), "the mirror shown: %s" % str(r))
 	check(not st.inventory.has("IT-HAND-MIRROR") and Interactions.hotspot_active(st, data.hotspot("HS-LIV-MIRROR")),
 		"«Оставить»: it still lies on the shelf")
+	# QA pass 3 K1: on the mantel until taken; never on Tarn's desk before STUDY-03, there after it
+	check(ItemLayers.for_closeup(st, "cu_study_desk").filter(func(l: Dictionary) -> bool: return l["id"] == "IT-HAND-MIRROR").is_empty(),
+		"the mirror is not on the desk before it is used")
 	check(Interactions.take_item(st, "IT-HAND-MIRROR"), "«Взять»")
 	check(st.inventory.has("IT-HAND-MIRROR"), "the hand mirror in the bag")
 	check(not Interactions.hotspot_active(st, data.hotspot("HS-LIV-MIRROR")), "the mirror is gone from the shelf")
@@ -287,6 +290,10 @@ func test_take_mirror_and_poker() -> void:
 	st.give("GT-P18")
 	st.solve("PZ-STUDY-03")
 	check(not st.inventory.has("IT-HAND-MIRROR"), "the mirror is used up by STUDY-03")
+	check(not ItemLayers.for_closeup(st, "cu_study_desk").filter(func(l: Dictionary) -> bool: return l["id"] == "IT-HAND-MIRROR").is_empty(),
+		"after STUDY-03 it lies by the blotter (spec B.5)")
+	check(ItemLayers.for_vp(st, "VP-LIV-1").filter(func(l: Dictionary) -> bool: return l["id"] == "IT-HAND-MIRROR").is_empty(),
+		"…and not on the mantel")
 	eq(Interactions.tap_hotspot(st, "HS-LIV-POKER")["kind"], "pickup", "the poker: the card")
 	Interactions.take_item(st, "IT-POKER")
 	check(st.inventory.has("IT-POKER"), "the poker (not needed in the zone)")

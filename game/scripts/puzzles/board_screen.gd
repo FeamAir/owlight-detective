@@ -64,6 +64,7 @@ func _setup_puzzle() -> void:
 
 
 func _ready() -> void:
+	multi_stage = true
 	super._ready()
 	add_reset_button()
 	rebuild()
@@ -125,7 +126,8 @@ func _build_versions() -> void:
 			head.text += "  ✓ " + Game.t("pz.case01.refuted")
 		for ph in Array(BoardLogic.vdef(_v, w).get("phrases", [])):
 			var p := str(ph)
-			var t := "«" + Game.t("pz.case01.ver.%s.%s" % [w.to_lower(), p]) + "»"
+			var q: Array = ["«", "»"] if Game.lang() == "ru" else ["\u201c", "\u201d"]   # EN quotes (QA pass 3 N5)
+			var t: String = str(q[0]) + Game.t("pz.case01.ver.%s.%s" % [w.to_lower(), p]) + str(q[1])
 			var done: bool = pr["refuted"].has(w)
 			var b := _btn(t, w == sel_who and p == sel_phrase, pick_phrase.bind(w, p))
 			b.disabled = done

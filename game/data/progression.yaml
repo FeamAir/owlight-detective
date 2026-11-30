@@ -340,7 +340,8 @@ nodes:
     reward: { reveal: jar, take: manual }
     done_line: DLG-STUDY-024              # «Доктор скажет, что это» — after the take              # «Доктор скажет, что это» — after the take
     wrong_item_line: FB-GEN-02
-    feedback_rules: [ { when: wrong_item, easy: FB-GEN-02, normal: FB-GEN-02 } ]
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }   # an action: «Не то», never «Неверно»
+    feedback_rules: [ { when: wrong_item, easy: FB-GEN-02, normal: FB-GEN-02, hard: FB-GEN-02 } ]
     nav: { area: [HINT-NAV-STUDY01-A1, HINT-NAV-STUDY01-A2], precise: [HINT-NAV-STUDY01-P1, HINT-NAV-STUDY01-P2], ready: HINT-NAV-STUDY01-R, missing: HINT-NAV-STUDY01-M }
     on_solved_flow:
       show_logic: false

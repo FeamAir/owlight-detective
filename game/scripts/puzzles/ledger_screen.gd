@@ -169,6 +169,14 @@ func _tariff_entries() -> Array:
 	return out
 
 
+func _ready() -> void:
+	super._ready()
+	if _conf_label:
+		# QA pass 3 C5: not over «Поля Клары» — above «Проверка», bottom right
+		_conf_label.anchor_top = 1.0; _conf_label.anchor_bottom = 1.0
+		_conf_label.offset_top = -24 - UiKit.BIG_TAP - 50; _conf_label.offset_bottom = -24 - UiKit.BIG_TAP - 10
+
+
 func _first_open() -> String:
 	for st in LedgerLogic.steps(_v):
 		if not done_steps.has(st):

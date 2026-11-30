@@ -34,7 +34,18 @@ static func title_of(id: String) -> String:
 	return Game.t(str(Game.data.document(id).get("title", id)))
 
 
+## The found text itself (QA pass 3 C1), not the card's title: the imprint of the notary letter, the table of signs.
+const CLUE_TEXTS := {"CL-NOTARY-NOTE": "doc.notary.main"}
+
+
 func text_now() -> String:
+	if doc_id == "CL-SIGNS-1":
+		var rows: Array = []
+		for sg in Game.data.ids("signs"):
+			rows.append("%s — %d" % [Game.t("sign." + str(sg)), int(Game.data.sign_def(str(sg)).get("number", 0))])
+		return "\n".join(rows)
+	if CLUE_TEXTS.has(doc_id):
+		return Game.t(str(CLUE_TEXTS[doc_id]))
 	if doc_id.begins_with("CL-"):
 		return title_of(doc_id)
 	if _back_side:

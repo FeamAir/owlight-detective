@@ -269,7 +269,7 @@ func _build_tray() -> void:
 			open_source())
 	add_child(_tray_box)
 	_attach_btn = UiKit.button(Game.t("pz.attach"), TRAY_W, false)
-	_attach_btn.position = Vector2(24, 110 + 300)
+	_attach_btn.position = Vector2(24, 110 + 210)        # inside the cell, clear of the puzzle's own rows (QA pass 3 N3)
 	_attach_btn.custom_minimum_size = Vector2(TRAY_W, UiKit.TAP)
 	_attach_btn.pressed.connect(open_attach)
 	add_child(_attach_btn)

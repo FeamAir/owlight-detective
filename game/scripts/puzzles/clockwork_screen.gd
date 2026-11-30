@@ -21,6 +21,7 @@ func _setup_puzzle() -> void:
 
 
 func _ready() -> void:
+	multi_stage = true
 	super._ready()
 	tutorial_once("UI-TUT-19")
 	add_reset_button()

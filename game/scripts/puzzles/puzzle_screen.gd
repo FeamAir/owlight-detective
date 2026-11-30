@@ -41,6 +41,7 @@ var _undo_bar: Control
 var _undo_snap: Variant = null
 var _lock: Control                 # the pause after a wrong mechanism (v2.0-C.2)
 var _lock_left := 0.0
+var multi_stage := false           # LIV-02, HALL-01, CASE-01: «Этап сброшен»; others «Сброшено» (QA pass 3 N4)
 var logic_ctx: Dictionary = {}     # zone 2: context of the logic line (CASE-01: the card in S1, the owned cards)
 
 
@@ -98,6 +99,7 @@ func add_action_button(text: String, w: float = 320.0) -> Button:
 	var b := UiKit.button(text, w, true)
 	b.anchor_left = 1.0; b.anchor_right = 1.0; b.anchor_top = 1.0; b.anchor_bottom = 1.0
 	b.offset_left = -24 - w; b.offset_right = -24; b.offset_top = -24 - UiKit.BIG_TAP; b.offset_bottom = -24
+	b.grow_horizontal = Control.GROW_DIRECTION_BEGIN       # a long label grows to the left, never off the screen
 	b.custom_minimum_size.y = UiKit.BIG_TAP
 	add_child(b)
 	_action = b
@@ -281,6 +283,11 @@ func _build_confidence() -> void:
 	_conf_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_conf_label.add_theme_color_override("font_outline_color", UiKit.INK)
 	_conf_label.add_theme_constant_override("outline_size", 6)
+	var bg := StyleBoxFlat.new()                              # readable on a light scene too (QA pass 3 N1)
+	bg.bg_color = Color(UiKit.INK, 0.8)
+	bg.set_corner_radius_all(8)
+	bg.content_margin_left = 10; bg.content_margin_right = 10
+	_conf_label.add_theme_stylebox_override("normal", bg)
 	_conf_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_conf_label)
 	_update_confidence()
@@ -409,7 +416,8 @@ func _show_undo() -> void:
 	bar.offset_left = -300; bar.offset_right = 300; bar.offset_top = -24 - UiKit.BIG_TAP; bar.offset_bottom = -24
 	bar.alignment = BoxContainer.ALIGNMENT_CENTER
 	bar.add_theme_constant_override("separation", 18)
-	var l := UiKit.label(Game.t("pz.reset.done"), UiKit.FONT_UI - 4, UiKit.IVORY)
+	var l := UiKit.label(Game.t("pz.reset.done" if multi_stage else "pz.reset.done_one"), UiKit.FONT_UI - 4, UiKit.IVORY)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF                 # QA pass 3 C9: it was a vertical column of letters
 	l.add_theme_color_override("font_outline_color", UiKit.INK)
 	l.add_theme_constant_override("outline_size", 6)
 	bar.add_child(l)
@@ -451,6 +459,8 @@ func finish(title_key: String = "pz.solved_generic") -> void:
 	if str(rw.get("caption_line", "")) != "":
 		Game.state.note_line(str(rw["caption_line"]))
 		cap = Game.line(str(rw["caption_line"]))
+	if "title_label" in self and get("title_label") != null:
+		(get("title_label") as Control).visible = false        # QA pass 3 C8: no two texts in the question row
 	reward_view = RewardView.new().setup(items, reads, cap)
 	reward_view.done.connect(func() -> void:
 		reward_view = null

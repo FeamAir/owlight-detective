@@ -81,3 +81,4 @@ strings:
   nb.tab.bag:              { ru: "Сумка", en: "Bag" }
   pz.liv03.found:          { ru: "Найдено: {n}", en: "Found: {n}" }
   pz.hall01.release:       { ru: "Отпустить стопор боя", en: "Release the strike stop" }
+  pz.reset.done_one:       { ru: "Сброшено", en: "Reset" }

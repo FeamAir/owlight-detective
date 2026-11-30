@@ -215,11 +215,58 @@ const DESK_LABELS := {"cup": "desk.label.cup", "diary": "desk.label.diary", "cli
 	"sketch": "desk.label.drawer", "drawer": "desk.label.drawer", "midnight": "desk.label.midnight"}
 
 
+## The family album (QA pass 3 K5, designer 9.1): a photo in each of A's slots, its caption under it; the box
+## photo is drawn by the engine from the values (the same picture the player takes); easy — a ribbon on that sheet.
+const ALBUM_PICS := {"photo_wedding": "photo_album_house", "photo_workshop": "photo_workshop_orig"}
+var _album_pics := {}
+
+
+func _album_slot(ch: Dictionary) -> Rect2:
+	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get(str(ch.get("zone", "")), {})
+	if z.is_empty():
+		var cr := child_circle(ch)
+		return Rect2(cr[0] - Vector2(cr[1], cr[1]), Vector2(cr[1], cr[1]) * 2.0)
+	return Rect2(Vector2(float(z["x"]), float(z["y"])) * size, Vector2(float(z["w"]), float(z["h"])) * size)
+
+
+func _draw_album() -> void:
+	var font := ThemeDB.fallback_font
+	for ch in children():
+		var r := _album_slot(ch)
+		var id := str(ch["id"])
+		if ALBUM_PICS.has(id):
+			if not _album_pics.has(id):
+				var tr := TextureRect.new()
+				tr.texture = Game.data.texture("cu", str(ALBUM_PICS[id]))
+				tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+				tr.clip_contents = true
+				tr.modulate = Color(1.0, 0.92, 0.78)            # an old print
+				tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				tr.show_behind_parent = true
+				_layer.add_child(tr)
+				_album_pics[id] = tr
+			var t: TextureRect = _album_pics[id]
+			t.position = r.position
+			t.size = r.size
+		elif id == "photo_box":
+			Zone2Draw.box_photo(_layer, Game.data.values("PZ-LIV-02", Game.state.difficulty), r)
+			if Game.state.difficulty == "easy":
+				_layer.draw_rect(Rect2(r.position + Vector2(r.size.x * 0.8, -14), Vector2(14, r.size.y * 0.5)), Color(0.7, 0.15, 0.15))
+		else:
+			_layer.draw_rect(r, Color(0.74, 0.62, 0.45))
+			_layer.draw_rect(r.grow(-6), Color(0.55, 0.45, 0.32), false, 2.0)
+		_layer.draw_string(font, r.position + Vector2(-20, r.size.y + 24), Game.t(str(ch.get("caption", ""))),
+			HORIZONTAL_ALIGNMENT_CENTER, r.size.x + 40, 18, UiKit.INK)
+
+
 func _draw_layer() -> void:
 	var font := ThemeDB.fallback_font
 	# the sheets on the wall: a thin frame says «this can be read» (QA pass 3 K4)
 	for sv in subviews():
 		_layer.draw_rect(sv["rect"], Color(UiKit.LAMP, 0.8), false, 3.0)
+	if asset == "cu_liv_album":
+		_draw_album()
 	# Tarn's desk, first look (owner note 18, QA C7): every thing has its name until it was looked at
 	if asset == "cu_study_desk":
 		for ch in children():

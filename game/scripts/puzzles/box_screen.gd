@@ -35,6 +35,7 @@ func _setup_puzzle() -> void:
 
 
 func _ready() -> void:
+	multi_stage = true
 	super._ready()
 	add_reset_button()
 	_update_stage_ui()

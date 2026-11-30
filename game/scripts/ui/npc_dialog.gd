@@ -49,7 +49,8 @@ func _ready() -> void:
 		voice = Array(dl.get("voice_first", []))
 	Game.voice_lines.clear()
 	for ln in voice:
-		Game.voice_lines[ln] = true
+		if NpcLogic.speaker_of(Game.data, str(ln)) != "CLARA":     # Clara's own «Господин Ром?» keeps her name
+			Game.voice_lines[ln] = true
 	if not voice.is_empty():
 		_door_portrait(left)
 	var intro := NpcLogic.open_dialog(Game.state, dialog_id)

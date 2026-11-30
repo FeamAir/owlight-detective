@@ -562,6 +562,19 @@ func _full_path_normal() -> void:
 	for vp in ["VP-CORR-1", "VP-HALL-1", "VP-DIN-1", "VP-KIT-1"]:
 		await _move(ex, vp)
 	_expect(NpcLogic.present(_g.state, "VP-KIT-1").size() == 1, "Martha in the kitchen")
+	# QA pass 3 K4: the sheets on the wall open in the readable viewer
+	await _tap_hs(ex, "HS-KIT-NOTICES")
+	var nt: Node = _find(ex, "CloseupScreen")
+	_expect(nt != null and nt.subviews().size() == 2, "the notices: two readable sheets")
+	if nt:
+		nt.open_subview("price_list")
+		await _frames(4)
+		_expect(_find(nt, "DocumentView") != null, "the price list opens as a document")
+		await _shot("notices_pricelist")
+		nt.open_subview("postal_fees")
+		await _frames(4)
+		await _shot("notices_postal")
+	await _close_overlays(ex)
 	NpcLogic.open_dialog(_g.state, "KIT")
 	NpcLogic.finish_topic(_g.state, "KIT", "MARTHA.cups")
 	await _solve(ex, "PZ-KIT-01", _kit01, Callable(func(scr: Node) -> void: scr.check()))
@@ -584,6 +597,12 @@ func _full_path_normal() -> void:
 	_expect(_g.state.inventory.has("IT-HAND-MIRROR"), "the hand mirror")
 	await _move(ex, "VP-LIV-2")
 	await _tap_hs(ex, "HS-LIV-ALBUM")
+	var al: Node = _find(ex, "CloseupScreen")
+	if al:
+		await _frames(3)
+		await _shot("album")
+		_expect(not _g.state.snapshots.has("SNAP-LIV-BOXPHOTO"), "the album gives no photo by itself (QA pass 3 K5)")
+		ex._on_child(al, "HS-LIV-ALBUM", "photo_box")
 	await _close_overlays(ex)
 	_expect(_g.state.snapshots.has("SNAP-LIV-BOXPHOTO"), "the album photo in «Снимки»")
 	await _solve(ex, "PZ-LIV-03", _liv03, _liv03_wrong)

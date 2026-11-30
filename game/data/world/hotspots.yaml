@@ -427,12 +427,26 @@ hotspots:
     action:
       kind: closeup
       asset: cu_liv_album
-      autosnap: {all: SNAP-LIV-BOXPHOTO}
       states:
       - when: {flag: solved.PZ-LIV-03}
         line: DLG-LIV-010
       - {when: null, open_puzzle: PZ-LIV-03}
-    on_first: {lines: [DLG-LIV-010, DLG-LIV-011, DLG-LIV-015], line_by_level: {hard: DLG-LIV-011-H}}
+      # QA pass 3 K5 (spec D, designer 9.1): the photos lie in A's slots with captions; the box photo is taken by a
+      # touch on its sheet (easy: a ribbon bookmark), never given on opening the album
+      children:
+      - {id: photo_wedding,  zone: album_photo_1, x: 0.63, y: 0.42, size: 0.1, caption: album.cap.wedding}
+      - id: photo_box
+        zone: album_photo_2
+        x: 0.64
+        y: 0.58
+        size: 0.12
+        caption: album.cap.box
+        on_first: {line: DLG-LIV-011, line_by_level: {hard: DLG-LIV-011-H}, autosnap: {all: SNAP-LIV-BOXPHOTO}}
+        line: DLG-LIV-011
+      - {id: photo_workshop, zone: album_photo_3, x: 0.37, y: 0.42, size: 0.1, caption: album.cap.workshop,
+         on_first: {line: DLG-LIV-015}, line: DLG-LIV-015}
+      - {id: photo_picnic,   zone: album_photo_4, x: 0.35, y: 0.58, size: 0.12, caption: album.cap.picnic}
+    on_first: {lines: [DLG-LIV-010]}
   - id: HS-LIV-FRAME
     vp: VP-LIV-2
     pos: { yaw: 0, pitch: 4.1, size_deg: 16.2 }
