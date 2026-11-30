@@ -582,6 +582,7 @@ nodes:
         - { line: REACT-KIT02-3, tag: after_errors }
       show_logic: true
       goal_toast: true
+      thought: { line: DLG-KIT-130 }     # owner notes v3 12: what the bonus gave, said aloud (writer: placeholder)
   - id: PZ-LIV-03
     zone: 2
     kind: puzzle

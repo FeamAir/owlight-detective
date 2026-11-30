@@ -97,3 +97,12 @@ strings:
   debug.test.z2_buffet:    { ru: "Зона 2 — у буфета (чашка осмотрена, снимок есть)", en: "Zone 2 — at the dresser (cup seen, photo taken)" }
   debug.test.z2_clock:     { ru: "Зона 2 — перед часами (ключ и груз в сумке)", en: "Zone 2 — before the clock (key and bob in the bag)" }
   debug.test.z2_board:     { ru: "Зона 2 — доска дела", en: "Zone 2 — the case board" }
+  # owner notes v3 (fix pack) — placeholders for the writer
+  pz.tray.check_first:     { ru: "Сначала сверюсь со снимком.", en: "I'll check the photo first." }
+  pz.tray.missing.PZ-DIN-01: { ru: "По какому узору ставить кольца? Нужна чашка, которой здесь нет.", en: "Which pattern do the rings want? I need the cup that isn't here." }
+  q.envelopes:             { ru: "Кому Тарн каждую неделю посылает 50 крон?", en: "Who does Tarn send 50 crowns to every week?" }
+  money.unit:              { ru: "кр.", en: "cr." }
+  nb.tab.people:           { ru: "Люди", en: "People" }
+  nb.tab.materials:        { ru: "Материалы", en: "Materials" }
+  nb.suspect:              { ru: "Подозреваю", en: "I suspect" }
+  pz.alley01.sample:       { ru: "Так идёт один человек", en: "One person walking" }

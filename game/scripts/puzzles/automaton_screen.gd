@@ -102,7 +102,7 @@ func tap_part(part: String) -> void:
 			redraw()
 			return
 		if not source_ready():
-			show_card("", Game.t("pz.tray.missing"), UiKit.LAMP)
+			show_card("", missing_source_text(), UiKit.LAMP)
 			return
 		var rb := AutomatonLogic.press_beak(_v, steps)
 		Game.state.puzzle_progress[pz] = {"steps": steps}

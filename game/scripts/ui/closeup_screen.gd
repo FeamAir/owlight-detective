@@ -179,7 +179,7 @@ func open_subview(id: String) -> void:
 	var txt := Game.t(str(d.get("text", "")))
 	if d.has("split"):
 		txt = txt.replace(str(d["split"]), ".\n").replace("\\n", "\n")
-	var dv := DocumentView.new().setup("", txt)
+	var dv := DocumentView.new().setup("", DocumentView.money(txt))
 	dv.title_text = Game.t(str(d.get("title", "")))
 	add_child(dv)
 

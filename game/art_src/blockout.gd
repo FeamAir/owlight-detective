@@ -244,6 +244,53 @@ func flat_poly(pts: PackedVector2Array, y: float, m: Material, parent: Node3D = 
 
 
 ## Irregular blob outline (puddles, pits): n points around a centre, radii rx/rz, noise by seed.
+## Art pilot 01 (vision round table 01.12, decision 7): a generated model (image-to-3D, art_src/models/*.glb — the
+## folder has .gdignore, so the editor never imports it; loaded at run time with GLTFDocument). Scaled to `height` m,
+## feet on y = 0, centred on x/z; every material becomes matte paint (no metal, rough), unshaded parts stay lit by
+## the scene. Returns null when the file is missing (the caller keeps the blockout figure).
+static func load_glb(path: String, height: float) -> Node3D:
+	var abs_path := path if path.begins_with("/") else ProjectSettings.globalize_path(path)
+	if not FileAccess.file_exists(abs_path):
+		return null
+	var doc := GLTFDocument.new()
+	var st := GLTFState.new()
+	if doc.append_from_file(abs_path, st) != OK:
+		return null
+	var scene: Node3D = doc.generate_scene(st)
+	var holder := Node3D.new()
+	holder.name = "model"
+	holder.add_child(scene)
+	var meshes: Array = []
+	_glb_meshes(scene, meshes)
+	var box := AABB()
+	var first := true
+	for mi: MeshInstance3D in meshes:
+		var b: AABB = mi.transform * mi.get_aabb()     # scene root is at the origin
+		box = b if first else box.merge(b)
+		first = false
+		for k in mi.mesh.get_surface_count():
+			var m: Material = mi.get_active_material(k)
+			if m is BaseMaterial3D:
+				var bm: BaseMaterial3D = (m as BaseMaterial3D).duplicate()
+				bm.metallic = 0.0
+				bm.roughness = 0.9
+				bm.metallic_specular = 0.2
+				mi.set_surface_override_material(k, bm)
+	if first or box.size.y <= 0.0:
+		return null
+	var k := height / box.size.y
+	scene.scale = Vector3(k, k, k)
+	scene.position = Vector3(-box.get_center().x * k, -box.position.y * k, -box.get_center().z * k)
+	return holder
+
+
+static func _glb_meshes(n: Node, acc: Array) -> void:
+	if n is MeshInstance3D:
+		acc.append(n)
+	for c in n.get_children():
+		_glb_meshes(c, acc)
+
+
 static func blob(c: Vector2, rx: float, rz: float, n: int, seed_v: int, rot: float = 0.0) -> PackedVector2Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v

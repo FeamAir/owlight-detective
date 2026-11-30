@@ -362,7 +362,12 @@ func _liv03(scr: Node) -> void:
 		if scr.clock >= float(scr.pr["paused_until"]):
 			break
 		await create_timer(0.1).timeout
+	await _unlock(scr)
 	for id in DifferencesLogic.diffs(scr._v):
+		var rc: Array = scr.rects().get(id, [])
+		if rc.size() == 4:
+			scr.tap_photo(Vector2(float(rc[0]) + float(rc[2]) * 0.5, float(rc[1]) + float(rc[3]) * 0.5))
+			continue
 		var z: Dictionary = lay["diffs"].get(id, {})
 		if not z.is_empty():
 			scr.tap_photo(Vector2(float(z["x"]), float(z["y"])))
@@ -665,7 +670,7 @@ func _full_path_normal() -> void:
 	var nb2: Node = _find(ex, "NotebookPanel")
 	_expect(nb2 != null, "the notebook as a case diary")
 	if nb2:
-		for tab in ["bag", "chronicle", "clues", "case_questions", "chapter"]:
+		for tab in ["case", "people", "clues", "chronicle", "materials", "bag"]:
 			nb2._select(tab)
 			await _frames(4)
 			await _shot("notebook_" + tab)

@@ -22,6 +22,26 @@ static func zone(layout: Dictionary, id: String) -> Dictionary:
 
 
 ## A tap at `p` (shares of the photo) at time `t` (s): {kind: found / again / miss / paused, id, solved, slow}.
+## Owner notes v3 21: the tap zone is the difference's own rectangle (data_build: liv03_rects from the ID passes).
+static func tap_rects(v: Dictionary, rects: Dictionary, pr: Dictionary, p: Vector2) -> Dictionary:
+	var best := ""
+	var best_a := 1e9
+	for id in diffs(v):
+		var r: Array = rects.get(str(id), [])
+		if r.size() < 4:
+			continue
+		var rc := Rect2(float(r[0]), float(r[1]), float(r[2]), float(r[3]))
+		if rc.has_point(p) and rc.get_area() < best_a:
+			best = str(id)
+			best_a = rc.get_area()
+	if best == "":
+		return {"kind": "miss", "id": "", "solved": false, "slow": false}
+	if pr["found"].has(best):
+		return {"kind": "again", "id": best, "solved": false, "slow": false}
+	pr["found"].append(best)
+	return {"kind": "found", "id": best, "solved": is_solved(v, pr), "slow": false}
+
+
 static func tap(v: Dictionary, layout: Dictionary, pr: Dictionary, p: Vector2, t: float) -> Dictionary:
 	if t < float(pr["paused_until"]):
 		return {"kind": "paused", "id": "", "solved": false, "slow": true}

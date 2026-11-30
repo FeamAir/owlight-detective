@@ -1,0 +1,12 @@
+# ЗАГЛУШКИ реплик (программист Б, owner notes v3 12): сценарист заменит текстом в slice-02-texts — настоящая строка
+# с тем же ID заглушку перекрывает (data_build предупредит, что заглушку можно удалить).
+lines:
+  - line_id: DLG-KIT-130
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: draft
+    text_ru: Пятьдесят крон каждую неделю, и без имени. Кому же вы платили?
+    text_en: Fifty crowns every week, and no name. Who were you paying?
+    audio_ru: null
+    audio_en: null

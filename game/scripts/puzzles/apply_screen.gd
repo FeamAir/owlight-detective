@@ -15,7 +15,7 @@ var _stroke_from := Vector2(-1, -1)
 
 func _setup_puzzle() -> void:
 	set_background("cu_kit_teapot" if target == "teapot" else "cu_study_cup")
-	set_title(Game.t("pz.study01.title"))
+	set_title(Game.t("pz.study01.action"))             # «Собрать осадок со дна» from the start (owner notes v3 5)
 	var y := 168.0                                     # under the «Сумка» label (QA pass 3 N2)
 	var tl := UiKit.label(Game.t("pz.study01.tray"), UiKit.FONT_UI - 4, UiKit.LAMP)
 	tl.position = Vector2(24, 100)
@@ -96,9 +96,7 @@ func _draw_board() -> void:
 	board.draw_arc(c, rad, 0, TAU, 48, UiKit.INK, 4.0)
 	var left := 1.0 - _flow
 	board.draw_arc(c, rad * 0.55, 0, TAU, 48, Color(0.32, 0.2, 0.1, 0.95 * left), rad * 0.18)
-	if target == "cup":
-		var cup: Array = Game.data.values("PZ-DIN-01", level()).get("tarn_cup", {}).get(level(), [])
-		Zone2Draw.cup_border(board, cup, Rect2(c + Vector2(-rad, rad + 14), Vector2(rad * 2, 60)))
+	# owner notes v3 5: no motif strip under the vessel — this is an action, nothing to solve here
 	if jar_on:
 		var j := Rect2(r.end + Vector2(10, -160), Vector2(90, 120))
 		board.draw_rect(j, Color(0.85, 0.92, 0.95, 0.6))

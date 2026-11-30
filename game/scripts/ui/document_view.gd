@@ -26,6 +26,16 @@ static func _int_str(x: Variant) -> String:
 	return str(x)
 
 
+## Owner notes v3 11: every sum of money with its currency — «— 52» → «— 52 кр.» (money.unit; times, years untouched).
+static func money(text: String) -> String:
+	var re := RegEx.new()
+	re.compile("— (\\d+)(?![\\d:.,]\\d)")
+	return re.sub(text, "— $1 " + Game.t("money.unit"), true)
+
+
+const MONEY_DOCS := ["DOC-MARTHA-LEDGER"]
+
+
 static func clock_params() -> Dictionary:
 	var v := Game.data.values("PZ-HALL-01", Game.state.difficulty if Game.state else "hard")
 	var pas: Dictionary = v.get("passport", {})
@@ -45,6 +55,8 @@ static func doc_text(id: String) -> String:
 		out = Game.t("%s.%s" % [d["text_by_level"], Game.state.difficulty])
 	elif d.has("text"):                               # zone 2: one text on every level
 		out = Game.t(str(d["text"]), clock_params())
+	if id in MONEY_DOCS:
+		out = money(out)
 	# the title is shown above the text — not again as its first line (QA pass 4 С-1)
 	var ttl := Game.t(str(d.get("title", ""))) if d.has("title") else ""
 	if ttl != "" and out.begins_with(ttl):

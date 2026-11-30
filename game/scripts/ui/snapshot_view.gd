@@ -14,6 +14,8 @@ func setup(id: String) -> SnapshotView:
 
 
 func _ready() -> void:
+	if Game.state:
+		Game.state.set_flag("viewed." + snap_id)    # owner notes v3 17: looked at in the notebook — counts as at hand
 	z_index = 100   # above the puzzle's question row, which draws over its board
 	add_child(UiKit.dim_layer(0.94))
 	var title := UiKit.label(Game.t(Game.data.snapshot(snap_id).get("title", snap_id)), UiKit.FONT_SUB, UiKit.LAMP)

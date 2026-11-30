@@ -41,6 +41,8 @@ static func layout(v: Dictionary, level: String) -> Dictionary:
 	var out := {"prints": [], "pits": [], "gull": [], "trampled": TRAMPLED, "ruts": RUTS}
 	var plen := print_length(level)
 	var overlap := str(v.get("overlap", "none"))
+	if select_mode(v, level) == "print" and overlap == "heavy":
+		overlap = "partial"        # owner notes v3 1: print by print the two chains must not overlap > 30 %
 	for c in chains(v):
 		var n := int(c.get("prints", 6))
 		var dir := 1 if c.get("dir") == "to_pier" else -1

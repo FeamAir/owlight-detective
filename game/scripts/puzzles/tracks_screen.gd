@@ -204,6 +204,22 @@ func _draw_view() -> void:
 	# selection: Clara's ink
 	for g2 in selected:
 		_draw_selection(str(g2), s)
+	_draw_sample()
+
+
+## Owner notes v3 1: on easy / normal a sample — how one person's prints zig-zag (left, right, left…).
+func _draw_sample() -> void:
+	if level() == "hard":
+		return
+	var box := Rect2(Vector2(28, 400), Vector2(230, 170))
+	_view.draw_rect(box, Color(UiKit.INK, 0.75))
+	_view.draw_rect(box, UiKit.BRASS, false, 2.0)
+	for i in 4:
+		var c := box.position + Vector2(box.size.x * 0.5 + (-18 if i % 2 == 0 else 18), box.size.y - 40 - i * 32)
+		_view.draw_circle(c, 9, Color("#1b1714"))
+		_view.draw_circle(c + Vector2(0, 14), 6, Color("#1b1714"))
+	_view.draw_string(ThemeDB.fallback_font, box.position + Vector2(8, 24), Game.t("pz.alley01.sample"),
+		HORIZONTAL_ALIGNMENT_LEFT, box.size.x - 16, 18, UiKit.IVORY)
 
 
 func _gravel_dots(r: Rect2) -> void:

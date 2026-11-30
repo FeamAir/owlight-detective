@@ -33,7 +33,7 @@ func pull() -> void:
 	if _done or locked():
 		return
 	if not source_ready():
-		show_card("", Game.t("pz.tray.missing"), UiKit.LAMP)
+		show_card("", missing_source_text(), UiKit.LAMP)
 		return
 	if RingsLogic.is_open(_v, pos):
 		right_action()

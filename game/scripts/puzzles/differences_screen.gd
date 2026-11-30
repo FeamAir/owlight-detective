@@ -60,10 +60,23 @@ func photo_rect(copy: bool) -> Rect2:
 
 
 ## A tap at a share of the photo (tests call it with the layout position).
+func rects() -> Dictionary:
+	return Game.data.raw.get("liv03_rects", {}).get(level(), {})
+
+
 func tap_photo(p: Vector2) -> void:
-	if _done:
+	if _done or locked():
 		return
-	var r := DifferencesLogic.tap(_v, _layout_d, pr, p, clock)
+	# owner notes v3 21: the difference's own rectangle; a miss costs a growing pause (3 → 6 → 10 s)
+	var r := DifferencesLogic.tap_rects(_v, rects(), pr, p) if not rects().is_empty() else DifferencesLogic.tap(_v, _layout_d, pr, p, clock)
+	if str(r["kind"]) == "found":
+		right_action()
+	elif str(r["kind"]) == "miss" and not rects().is_empty():
+		Game.state.record_attempt(pz, false)
+		lock_pause()
+		_update_title()
+		redraw()
+		return
 	match str(r["kind"]):
 		"found":
 			var ln: String = LINES.get(str(r["id"]), "")
@@ -104,12 +117,10 @@ func on_back() -> bool:
 func _board_input(ev: InputEvent) -> void:
 	if not TapCatcher.is_tap(ev):
 		return
-	for copy in [false, true]:
-		var r := photo_rect(copy)
-		if r.has_point(ev.position):
-			accept_event()
-			tap_photo((ev.position - r.position) / r.size)
-			return
+	var r := photo_rect(true)                  # only the copy counts (owner notes v3 21)
+	if r.has_point(ev.position):
+		accept_event()
+		tap_photo((ev.position - r.position) / r.size)
 
 
 func _draw_board() -> void:
@@ -120,6 +131,10 @@ func _draw_board() -> void:
 		board.draw_string(font, r.position + Vector2(0, r.size.y + 34), Game.t("pz.liv03.copy" if copy else "pz.liv03.original")
 			+ ("  · " + Game.t("frame.workshop") if copy else ""), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, UiKit.LAMP)
 		for id in pr["found"]:
+			var rc: Array = rects().get(str(id), [])
+			if rc.size() == 4:
+				board.draw_rect(Rect2(r.position + Vector2(float(rc[0]), float(rc[1])) * r.size, Vector2(float(rc[2]), float(rc[3])) * r.size), Color("#1d3a7a"), false, 4.0)
+				continue
 			var z := DifferencesLogic.zone(_layout_d, str(id))
 			if not z.is_empty():
 				board.draw_arc(r.position + Vector2(float(z["x"]), float(z["y"])) * r.size, float(z["r"]) * r.size.x, 0, TAU, 32, Color("#1d3a7a"), 4.0)

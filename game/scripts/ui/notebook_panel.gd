@@ -15,49 +15,42 @@ var _tabs: VBoxContainer
 
 ## The label key of a tab (texts 13.1: the chronicle is nb.timeline).
 static func tab_key(t: String) -> String:
-	return {"chronicle": "nb.timeline"}.get(t, "nb.tab." + t)
+	return {"chronicle": "nb.timeline", "materials": "nb.tab.materials", "people": "nb.tab.people"}.get(t, "nb.tab." + t)
 
 
 func _tab_list() -> Array:
-	# v2.0 «дневник дела» (designer 6): the night chronicle, the case questions, the bag inside the notebook, chapter 1
-	var t: Array = ["case"]
-	if Game.state.has("chapter.case01"):
-		t.append("chapter")
-	t.append_array(["clues", "chronicle", "case_questions", "map", "docs", "snaps", "bag", "codes", "questions"])
-	if Game.state.difficulty == "easy" or Game.state.clues.has("CL-SIGNS-1"):   # zone 2: Н и С — с CL-SIGNS-1
-		t.append("signs")
-	if Game.state.difficulty != "hard":
-		t.append("thoughts")
-	t.append_array(["solved", "log"])
-	return t
+	return ["case", "people", "clues", "chronicle", "materials", "bag"]
 
 
 func _ready() -> void:
+	# owner notes v3 15 (designer 6.2): bookmarks along the top — all six sections visible at once; the page below
 	add_child(UiKit.dim_layer(0.55))
 	var book := PanelContainer.new()
 	book.add_theme_stylebox_override("panel", UiKit.paper_box())
-	book.anchor_left = 0.03; book.anchor_right = 0.97; book.anchor_top = 0.04; book.anchor_bottom = 0.96
+	book.anchor_left = 0.02; book.anchor_right = 0.98; book.anchor_top = 0.03; book.anchor_bottom = 0.97
 	add_child(book)
-	var h := HBoxContainer.new()
-	book.add_child(h)
-	var tab_scroll := TouchScroll.new()
-	tab_scroll.custom_minimum_size = Vector2(330, 0)
-	tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	h.add_child(tab_scroll)
-	_tabs = VBoxContainer.new()
-	_tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tab_scroll.add_child(_tabs)
-	var close_b := UiKit.button(Game.t("btn.back"))
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 8)
+	book.add_child(vbox)
+	_tabs = HBoxContainer.new()
+	_tabs.add_theme_constant_override("separation", 6)
+	vbox.add_child(_tabs)
+	var close_b := UiKit.button(Game.t("btn.back"), 150)
+	close_b.custom_minimum_size.y = UiKit.TAP
 	close_b.pressed.connect(close)
 	_tabs.add_child(close_b)
 	for t in _tab_list():
-		var b := UiKit.button(Game.t(tab_key(t)))
+		var b := UiKit.button(Game.t(tab_key(t)), 0.0)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.custom_minimum_size.y = UiKit.TAP
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 6)
+		b.set_meta("tab", t)
 		b.pressed.connect(_select.bind(t))
 		_tabs.add_child(b)
 	var scroll := TouchScroll.new()
-	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	h.add_child(scroll)
+	vbox.add_child(scroll)
 	_scroll = scroll
 	_content = VBoxContainer.new()
 	_content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -80,11 +73,16 @@ func _select(t: String) -> void:
 	if _tab != "" and _tab != t:
 		Audio.play("page_turn")
 	_tab = t
+	for b in _tabs.get_children():
+		if b.has_meta("tab"):
+			(b as Button).modulate = Color(1, 1, 0.7) if str(b.get_meta("tab")) == t else Color(1, 1, 1)
 	for c in _content.get_children():
 		c.queue_free()
 	_content.add_child(UiKit.label(Game.t(tab_key(t)), UiKit.FONT_SUB + 6, UiKit.WALNUT))
 	match t:
 		"case": _case()
+		"people": _people()
+		"materials": _materials()
 		"map": _map()
 		"clues": _clues()
 		"chronicle": _chronicle()
@@ -327,24 +325,14 @@ func _case() -> void:
 		_text(Game.t("nb.goal") + ": " + Game.t(SolveFlow.goal_text_key(Game.state, goals[0])), UiKit.INK, UiKit.FONT_SUB)
 		for g in goals.slice(1):
 			_text("   " + Game.t("nb.side_goals") + ": " + Game.t(SolveFlow.goal_text_key(Game.state, g)), UiKit.INK.lightened(0.2), UiKit.FONT_UI - 4)
-	_text(Game.t("nb.people"), UiKit.WALNUT, UiKit.FONT_SUB)
-	for pid in Game.data.ids("people"):
-		var p := Game.data.people_entry(pid)
-		var facts: Array = []
-		for ln in p.get("facts", []):
-			if Game.state.has("line." + ln):
-				if Game.data.line(ln).get("style") == "letter":
-					facts.append(Game.t("doc.letter.title"))
-				else:
-					facts.append(Game.line(ln))
-		for fk in p.get("fact_keys", []):          # zone 2: facts as strings (fact.*) once their line sounded
-			if Game.state.cond_ok(fk.get("when")):
-				facts.append(Game.t(str(fk["key"])))
-		if facts.is_empty():
-			continue
-		_text("%s:" % Game.t(p["name_key"]), UiKit.INK, UiKit.FONT_UI)
-		for f in facts:
-			_text("   — " + f.get_slice("\n", 0), UiKit.INK.lightened(0.15), UiKit.FONT_UI - 4)
+	# the case page (designer 6): questions of the case, chapter 1 once certified, the map of the house
+	_text(Game.t("nb.tab.case_questions"), UiKit.WALNUT, UiKit.FONT_SUB)
+	_case_questions()
+	if Game.state.has("chapter.case01"):
+		_chapter()
+	var mb := UiKit.button(Game.t("nb.tab.map"), 300)
+	mb.pressed.connect(func() -> void: _select("map"))
+	_content.add_child(mb)
 
 
 func _docs() -> void:
@@ -438,3 +426,61 @@ func _snaps() -> void:
 		var b := UiKit.button(Game.t(Game.data.snapshot(id).get("title", id)))
 		b.pressed.connect(func() -> void: _open_once(SnapshotView.new().setup(id)))
 		_content.add_child(b)
+
+
+# ------------------------------------------------------------ owner notes v3 15: «Люди» and «Материалы»
+
+var _mat_filter := "docs"
+
+
+## «Материалы» = documents + snapshots + codes (+ signs), one filter row of chips.
+func _materials() -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	_content.add_child(row)
+	var filters: Array = ["docs", "snaps", "codes"]
+	if Game.state.difficulty == "easy" or Game.state.clues.has("CL-SIGNS-1"):
+		filters.append("signs")
+	for f in filters:
+		var b := UiKit.button(Game.t("nb.tab." + str(f)), 0.0)
+		b.modulate = Color(1, 1, 0.7) if f == _mat_filter else Color(1, 1, 1)
+		b.pressed.connect(func() -> void:
+			_mat_filter = str(f)
+			_select("materials"))
+		row.add_child(b)
+	match _mat_filter:
+		"docs": _docs()
+		"snaps": _snaps()
+		"codes": _codes()
+		"signs": _signs()
+
+
+## «Люди»: what each person said (facts), and the player's own mark «Подозреваю» — never evaluated by the game.
+func _people() -> void:
+	for pid in Game.data.ids("people"):
+		var p := Game.data.people_entry(pid)
+		var facts: Array = []
+		for ln in p.get("facts", []):
+			if Game.state.has("line." + ln):
+				facts.append(Game.t("doc.letter.title") if Game.data.line(ln).get("style") == "letter" else Game.line(ln))
+		for fk in p.get("fact_keys", []):
+			if Game.state.cond_ok(fk.get("when")):
+				facts.append(Game.t(str(fk["key"])))
+		if facts.is_empty():
+			continue
+		var head := HBoxContainer.new()
+		head.add_child(UiKit.label(Game.t(p["name_key"]), UiKit.FONT_SUB, UiKit.WALNUT))
+		if pid != "TARN":
+			var on := Game.state.has("suspect." + pid)
+			var sb := UiKit.button(("◉ " if on else "○ ") + Game.t("nb.suspect"), 0.0)
+			sb.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+			sb.pressed.connect(func() -> void:
+				if Game.state.has("suspect." + pid):
+					Game.state.flags.erase("suspect." + pid)
+				else:
+					Game.state.set_flag("suspect." + pid)
+				_select("people"))
+			head.add_child(sb)
+		_content.add_child(head)
+		for f in facts:
+			_text("   — " + str(f).get_slice("\n", 0), UiKit.INK.lightened(0.15), UiKit.FONT_UI - 4)

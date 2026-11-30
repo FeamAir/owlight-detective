@@ -96,9 +96,9 @@ func _column(entries: Array, ratio: float) -> Control:
 	pad.add_child(v)
 	for e in entries:
 		if str(e["id"]) == "":
-			v.add_child(UiKit.label(str(e["text"]), UiKit.FONT_UI - 6, UiKit.FOG))
+			v.add_child(UiKit.label(DocumentView.money(str(e["text"])), UiKit.FONT_UI - 6, UiKit.FOG))
 			continue
-		var b := UiKit.button(str(e["text"]))
+		var b := UiKit.button(DocumentView.money(str(e["text"])))
 		b.custom_minimum_size = Vector2(0, 48)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART     # the columns keep their share of the width
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -438,9 +438,7 @@ func _refresh() -> void:
 	var lines: Array = [Game.t("pz.kit02.total_row", {"n": m["total"]}), "———"]   # the total always on top (owner v3 7)
 	for s in m["sums"]:
 		lines.append(str(s))
-	if LedgerLogic.till_typed(_v):
-		# Clara writes the book's «left» on the margin (spec 5.2 v2: the player counts the purse)
-		lines.append("%d − %d = %d" % [int(_v.get("weekly_cash", 0)), LedgerLogic.spent(_v), int(_v.get("weekly_cash", 0)) - LedgerLogic.spent(_v)])
+	# owner notes v3 20: the margin shows only what the player marked — no ready «200 − 163 = 37»
 	_margin.text = "\n".join(lines)
 	if _done_btn:
 		_done_btn.text = Game.t("pz.kit02.check_till") if active == "till" else Game.t("pz.kit01.check")

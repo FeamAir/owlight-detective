@@ -172,6 +172,7 @@ case_questions:
   - { id: q.coat_dry, when: solved.PZ-PIER-01, closed_by: report.p1 }
   - { id: q.tea,      when: { any: [line.DLG-STUDY-005, line.DLG-KIT-106] } }
   - { id: q.bell_who, when: line.DLG-KIT-004 }
+  - { id: q.envelopes, when: solved.PZ-KIT-02 }      # owner notes v3 12 (writer: placeholder string)
 # engine: «Что доказывает» of a clue card appears only after the player's own deduction (the puzzle / the board).
 clue_proves_after:
   CL-COAT-DRY: chapter.case01

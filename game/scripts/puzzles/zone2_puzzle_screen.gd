@@ -183,7 +183,18 @@ func attached(id: String) -> bool:
 func in_tray(id: String) -> bool:
 	if not owns(id):
 		return false
-	return level() == "easy" or attached(id)
+	# owner notes v3 13 / 17: on normal a source the player opened in the notebook is at hand too
+	return level() == "easy" or attached(id) or (level() == "normal" and Game.state.has("viewed." + id))
+
+
+## The line when the source is not at hand (no confidence cost): not found — what is missing (easy, normal; a
+## puzzle's own pz.tray.missing.<PZ> if there is one); found, not attached — «Сначала сверюсь со снимком».
+func missing_source_text() -> String:
+	for id in sources:
+		if owns(str(id)):
+			return Game.t("pz.tray.check_first")
+	var own := "pz.tray.missing." + pz
+	return Game.t(own) if Game.data.raw.get("strings", {}).has(own) else Game.t("pz.tray.missing")
 
 
 func source_ready() -> bool:

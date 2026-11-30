@@ -795,6 +795,10 @@ def liv03_rects_and_check(d: dict, rep) -> None:
             ys, xs = np.nonzero(m)
             if xs.size == 0:
                 fails.append(f"{lvl}: {df} is not in the ID passes")
+                z = (((d.get("layouts") or {}).get("PZ-LIV-03") or {}).get("diffs") or {}).get(df)
+                if z:                                   # the layouts.yaml circle as its box, until the ID pass has it
+                    r, rh = float(z["r"]), float(z["r"]) * w / h
+                    rects[df] = [round(float(z["x"]) - r, 4), round(float(z["y"]) - rh, 4), round(2 * r, 4), round(2 * rh, 4)]
                 continue
             x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
             pad = 6
