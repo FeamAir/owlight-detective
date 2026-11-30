@@ -115,6 +115,17 @@ func _solve(ex: Node, pz: String, drive: Callable, mistake: Callable = Callable(
 	if scr == null:
 		return
 	await _shot("%s_%s_open" % [pz, _g.state.difficulty])
+	if pz == "PZ-DIN-01" and _g.state.difficulty != "easy" and scr.attach_offered():
+		# owner notes v3 16, 18: the picker scrolls above «Назад»; a second tap opens no second window
+		scr.open_attach()
+		var n1: int = scr.get_child_count()
+		scr.open_attach()
+		await _frames(4)
+		_expect(scr.get_child_count() == n1, "DIN-01: one picker for two taps (%d → %d)" % [n1, scr.get_child_count()])
+		await _shot("%s_%s_picker" % [pz, _g.state.difficulty])
+		if is_instance_valid(scr._attach_panel):
+			scr._attach_panel.queue_free()
+		await _frames(2)
 	_attach_sources(scr)
 	await _frames(2)
 	if pz == "PZ-DIN-01" and scr.tray.size() > 0:
