@@ -9,6 +9,12 @@
 #   game/tools/render_people.sh --if-stale   only if the blockout is newer than the sprites (used by build_apk.sh)
 set -euo pipefail
 
+# one Godot run at a time (CLAUDE.md, owlight-build): take the shared lock unless the caller (build_apk.sh) holds it
+if [ -z "${OWLIGHT_LOCK_HELD:-}" ]; then
+  exec 9>"${OWLIGHT_LOCK_FILE:-/tmp/owlight-godot.lock}"
+  if ! flock -n 9; then echo "== waiting for another Godot run (lock ${OWLIGHT_LOCK_FILE:-/tmp/owlight-godot.lock})"; flock 9; fi
+  export OWLIGHT_LOCK_HELD=1
+fi
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 OUT_ASSETS="$GAME_DIR/assets/people"

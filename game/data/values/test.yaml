@@ -541,7 +541,7 @@ PZ-CASE-01:
       VERONICA: { topic: VERONICA.theory, line: DLG-VER-015,   phrases: [a, b, c], wrong: b,
                   refute: [CL-NOTARY-NOTE], true_trap: { c: fact.tarn.dinner } }
       FELIX:    { topic: FELIX.theory,    line: DLG-FELIX-024, phrases: [a, b, c], wrong: c,
-                  refute: [CL-PRINTS], true_trap: { b: fact.coat_is_tarns } }
+                  refute: [CL-PRINTS] }
       JULIAN:   { topic: JULIAN.theory,   line: DLG-BILJ-006,  phrases: [a, b, c], wrong: b,
                   two_step: { combine: [CL-DIARY-LAST, CL-BED], infer: INF-ASLEEP-AT-DESK },
                   refute: [INF-ASLEEP-AT-DESK], true_trap: { a: fact.tea_at_21 } }

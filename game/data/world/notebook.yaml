@@ -6,16 +6,15 @@ clues:                                   # карточки «Улики», те
   - { id: CL-RAIN,      text: card.cl_rain,      source: PZ-GATE-02,  case_card: K1,
       params: { rain_start: "23:15", rain_end: "02:00" } }
   # --- зона 2 (slice-02-spec 7.2). case_card — код карточки доски CASE-01 (values PZ-CASE-01.cards); без кода — пул С.
-  # engine: give_when / line_by_order — CL-BARREL (spec 5.11): кадка осмотрена И книга Марты прочитана, порядок любой;
-  #   реплика по тому, что было последним (zone2_logic.gd).
+  # engine: give_when — CL-BARREL (spec v2.0-B.4): кадка осмотрена И книга Марты прочитана, порядок любой;
+  #   одна нейтральная реплика DLG-BARREL-001, где бы ни был игрок (zone2_logic.gd).
   - { id: CL-STUDY-CUP,   text: card.cl_study_cup,   source: HS-STUDY-DESK,   thumb: snap_study_cup }
   - { id: CL-SEDIMENT,    text: card.cl_sediment,    source: PZ-STUDY-01,     case_card: K5, thumb: snap_study_cup }
   - { id: CL-BELL,        text: card.cl_bell,        source: PZ-KIT-01,       case_card: K8 }
   - { id: CL-BELL-WIRE,   text: card.cl_bell_wire,   source: PZ-KIT-01 }
   - { id: CL-NOTARY-NOTE, text: card.cl_notary_note, source: PZ-STUDY-03,     case_card: K6 }
   - { id: CL-BARREL,      text: card.cl_barrel,      source: HS-ALLEY-BARREL, case_card: K1b,
-      give_when: { all: [seen.alley_barrel, has_doc.DOC-MARTHA-LEDGER] },
-      line_by_order: { ledger_last: DLG-KIT-110, barrel_last: DLG-ALLEY-003B } }
+      give_when: { all: [seen.alley_barrel, has_doc.DOC-MARTHA-LEDGER] }, line: DLG-BARREL-001 }
   - { id: CL-SIGNS-1,     text: card.cl_signs_1,     source: PZ-LIV-01 }
   - { id: CL-OWLPATH-1,   text: card.cl_owlpath_1,   source: PZ-STUDY-02 }
   - { id: CL-HALL-CLOCK,  text: card.cl_hall_clock,  source: PZ-STUDY-02 }
@@ -23,6 +22,10 @@ clues:                                   # карточки «Улики», те
   - { id: CL-HALL-DIAL,   text: card.cl_hall_dial,   source: PZ-HALL-01 }
   - { id: CL-ENVELOPES,   text: card.cl_envelopes,   source: PZ-KIT-02 }
   - { id: CL-WELD-CUT,    text: card.cl_weld_cut,    source: PZ-LIV-03 }
+  # v2.0 (spec 5.11 v2, H.1): two study looks for Julian's theory (hard) and the inference card made of them
+  - { id: CL-DIARY-LAST,  text: card.cl_diary_last,  source: HS-STUDY-DESK,   from: DOC-DIARY-1014 }
+  - { id: CL-BED,         text: card.cl_bed,         source: HS-STUDY-ALCOVE }
+  - { id: INF-ASLEEP-AT-DESK, text: card.inf_asleep_at_desk, kind: inference, from: [CL-DIARY-LAST, CL-BED], levels: [hard] }
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
   - { id: DOC-TICKET,      text_by_level: doc.ticket, from: PZ-GATE-03, title: doc.ticket.title }
@@ -41,6 +44,8 @@ documents:
   - { id: DOC-DIARY-1014,  text: doc.diary1014, title: doc.diary.title, font: tarn, from: HS-STUDY-DESK }
   - { id: DOC-PATH-000,    text: doc.path000, title: doc.path000.title, font: tarn, from: PZ-STUDY-02 }
   - { id: DOC-PATH-001,    text: doc.path001, title: doc.path001.title, font: tarn, from: PZ-HALL-01 }
+  - { id: DOC-CLOCK-PASSPORT, text: doc.clock_passport, title: doc.clock_passport.title, from: PZ-DIN-01, levels: [hard],
+      params_from: values.PZ-HALL-01.passport }
   - { id: DOC-PATH-META,   text: doc.path.meta, title: doc.path.meta, from: PZ-HALL-01 }
 snapshots:
   - { id: SNAP-OWL-BASE,     asset: item_owl_base, auto: all, title: snap.owl_base }
@@ -57,7 +62,7 @@ snapshots:
   - { id: SNAP-DIN-SEATING,     asset: snap_placecards,      auto: all, title: snap.placecards }
   - { id: SNAP-HALL-DIAL,       asset: snap_hall_dial,       auto: all, title: card.cl_hall_dial, params_from: values.PZ-HALL-01.dial_windows }
   - { id: SNAP-TILES-SKETCH,    asset: snap_tiles_sketch,    auto: all, title: snap.tiles_sketch }
-  - { id: SNAP-MIDNIGHT-SKETCH, asset: snap_midnight_sketch, auto: [easy, normal], title: snap.midnight_sketch }
+  - { id: SNAP-MIDNIGHT-SKETCH, asset: snap_midnight_sketch, auto: all, title: snap.midnight_sketch }   # v2.0: desk drawer, by touch
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
   - { id: CODE-PILLARS-ORDER,   from: values.PZ-GATE-01.pillars, kind: signs, title: code.pillars }
   - { id: CODE-FOUNTAIN-LEVELS, from: values.PZ-GATE-01.levels, kind: sign_levels, title: code.fountain }
@@ -70,8 +75,7 @@ questions:
   - { id: Q-STUDY,     text: q.study,     levels: [easy, normal, hard], kind: locked, closes_on: has.IT-STUDY-KEY }
   - { id: Q-GATE-2310, text: q.gate_2310, levels: [easy, normal], easy_mark: may_be_useful }
   - { id: Q-TOWER,     text: q.tower,     levels: [easy, normal, hard], kind: locked }
-  - { id: Q-BARREL,    text: q.barrel,    levels: [easy, normal],
-      notes: [ { text: q.barrel.line2, when: { flag: has_doc.DOC-MARTHA-LEDGER } } ] }   # зона 2: 1.4, Ф-I-3
+  - { id: Q-BARREL,    text: q.barrel,    levels: [easy, normal] }
   - { id: Q-SHED,      text: q.shed,      levels: [easy, normal, hard], kind: locked }
   - { id: Q-PRINTS,    text: q.prints,    levels: [easy, normal],    # v1.3: выдаётся после ALLEY-01 (progression on_solved_flow.question)
       notes: [ { text: q.prints.note, when: { all: [ { heard: MARTHA.prints }, { heard: VERONICA.prints }, { heard: FELIX.prints } ] } } ] }
@@ -121,8 +125,7 @@ goals:
   - { id: S-04, text: goal.s04, opens_on: line.DLG-KIT-004, closes_on: solved.PZ-KIT-01, toast_priority: 6,
       text_when: [ { when: line.DLG-KIT-004, levels: [easy, normal], text: goal.s04.where } ], text_hard: goal.s04.hard }
   - { id: S-05, text: goal.s05, opens_on: line.DLG-DIN-100, closes_on: solved.PZ-DIN-01, toast_priority: 4,
-      text_when: [ { when: has_clue.CL-STUDY-CUP, levels: [easy, normal], text: goal.s05.where },
-                   { when: line.DLG-DIN-100, levels: [easy, normal], text: goal.s05.where_nocup } ], text_hard: goal.s05.hard }
+      text_when: [ { when: has_clue.CL-STUDY-CUP, levels: [easy, normal], text: goal.s05.where } ], text_hard: goal.s05.hard }
   - { id: S-06, text: goal.s06, opens_on: line.DLG-LIV-004, closes_on: solved.PZ-LIV-02, toast_priority: 5,
       text_when: [ { when: line.DLG-LIV-004, levels: [easy, normal], text: goal.s06.where } ] }
   - { id: S-07, text: goal.s07, opens_on: line.DLG-STUDY-005, opens_on_any: [line.DLG-KIT-106], closes_on: solved.PZ-STUDY-01,

@@ -85,9 +85,6 @@ hotspots:
       question:
         id: Q-BARREL
         levels: [easy, normal]
-      line_if:
-        when: {flag: has_doc.DOC-MARTHA-LEDGER}
-        line: DLG-ALLEY-003B
   - id: HS-ALLEY-TOWERDOOR
     vp: VP-ALLEY-1
     pos: { yaw: 55.1, pitch: -2.1, size_deg: 8.5 }
@@ -165,6 +162,8 @@ hotspots:
       - when: {flag: solved.PZ-HALL-01}
         line: DLG-HALL-010D
         melody: true
+      - when: {not_flag: solved.PZ-STUDY-02}      # v2.0-B.2: before the note only a look
+        line: DLG-HALL-019
       - when: [has.IT-PENDULUM-BOB, has.IT-CLOCK-KEY]
         open_puzzle: PZ-HALL-01
       - {when: has.IT-PENDULUM-BOB, line: DLG-HALL-010B}
@@ -246,7 +245,9 @@ hotspots:
       kind: door_dialog
       dialog: FELIXDOOR
       when: ev.EV-STUDY-OPEN
+      knock: true                          # v2.0 (owner note 1): Clara knocks, «Голос за дверью»
       else:
+        knock: true
         kind: locked
         gate: GT-P27
         line: DLG-CORR-010
@@ -294,9 +295,11 @@ hotspots:
         x: 0.47
         y: 0.6
         size: 0.2
-        on_first: {line: DLG-STUDY-006, line_once: DLG-GLASS-001}
+        on_first: {line: DLG-STUDY-006}
         states:
         - when: {flag: solved.PZ-STUDY-03}
+          line: DLG-STUDY-006B
+        - when: {not_flag: solved.PZ-STUDY-02}   # v2.0: Midnight stands on the blotter until she wakes
           line: DLG-STUDY-006
         - {when: has.IT-HAND-MIRROR, open_puzzle: PZ-STUDY-03}
         - {when: null, line: DLG-STUDY-006}
@@ -315,17 +318,17 @@ hotspots:
         size: 0.12
         on_first:
           lines: [DLG-STUDY-012, DLG-STUDY-013]
-          give: [DOC-DIARY-1014]
+          give: [DOC-DIARY-1014, CL-DIARY-LAST]
         document: DOC-DIARY-1014
       - id: sketch
         x: 0.55
         y: 0.3
         size: 0.14
-        on_first:
-          line_by_level: {easy: DLG-STUDY-003-E}
-          line: DLG-STUDY-003
+        on_first:                       # v2.0-D: the desk drawer (A: move this zone to the drawer, spec D)
+          line_by_level: {easy: DLG-STUDY-017-E, hard: DLG-STUDY-017-H}
+          line: DLG-STUDY-017
           set: [seen.midnight_sketch]
-          autosnap: {easy: SNAP-MIDNIGHT-SKETCH, normal: SNAP-MIDNIGHT-SKETCH}
+          autosnap: {all: SNAP-MIDNIGHT-SKETCH}
       - id: tile_sketch
         x: 0.38
         y: 0.26
@@ -344,7 +347,7 @@ hotspots:
     vp: VP-STUDY-2
     pos: { yaw: 5.9, pitch: -9, size_deg: 27 }
     action: {kind: closeup, asset: cu_study_alcove}
-    on_first: {line: DLG-STUDY-010}
+    on_first: {line: DLG-STUDY-010, give: [CL-BED]}
   - id: HS-STUDY-SAFE
     vp: VP-STUDY-2
     pos: { yaw: 219.6, pitch: -17.9, size_deg: 15 }
@@ -429,7 +432,7 @@ hotspots:
       - when: {flag: solved.PZ-LIV-03}
         line: DLG-LIV-010
       - {when: null, open_puzzle: PZ-LIV-03}
-    on_first: {lines: [DLG-LIV-010, DLG-LIV-011], line_by_level: {hard: DLG-LIV-011-H}}
+    on_first: {lines: [DLG-LIV-010, DLG-LIV-011, DLG-LIV-015], line_by_level: {hard: DLG-LIV-011-H}}
   - id: HS-LIV-FRAME
     vp: VP-LIV-2
     pos: { yaw: 0, pitch: 4.1, size_deg: 16.2 }
@@ -439,8 +442,8 @@ hotspots:
       states:
       - when: {flag: solved.PZ-LIV-03}
         kind: line
-        line: DLG-LIV-012
-    on_first: {line: DLG-LIV-012}
+        line: DLG-LIV-014
+    on_first: {line: DLG-LIV-014}
   - id: HS-LIV-SALON
     vp: VP-LIV-2
     pos: { yaw: 79.1, pitch: -7.6, size_deg: 35.4 }

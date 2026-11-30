@@ -11,10 +11,16 @@
 # Needs: Godot 4.7.2 (GODOT) and an OpenGL context (xvfb-run + Mesa is enough). Results are committed.
 set -euo pipefail
 
+# one Godot run at a time (CLAUDE.md, owlight-build): take the shared lock unless the caller (build_apk.sh) holds it
+if [ -z "${OWLIGHT_LOCK_HELD:-}" ]; then
+  exec 9>"${OWLIGHT_LOCK_FILE:-/tmp/owlight-godot.lock}"
+  if ! flock -n 9; then echo "== waiting for another Godot run (lock ${OWLIGHT_LOCK_FILE:-/tmp/owlight-godot.lock})"; flock 9; fi
+  export OWLIGHT_LOCK_HELD=1
+fi
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 CU_DIR="$GAME_DIR/assets/cu"
-HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_)
+HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_ photo_)
 if_stale=0
 only=""
 for a in "$@"; do
@@ -28,7 +34,7 @@ done
 src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/render_closeups.gd")
 src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_closeups.gd")
 out_slice01() { ls "$CU_DIR"/cu_{gate,alley,pier}_*.jpg 2>/dev/null; }
-out_house() { ls "$CU_DIR"/cu_{hall,corr,liv,din,kit,study}_*.jpg "$GAME_DIR/data/world/cu_zones.yaml" 2>/dev/null; }
+out_house() { ls "$CU_DIR"/cu_{hall,corr,liv,din,kit,study}_*.jpg "$CU_DIR"/photo_*.jpg "$GAME_DIR/data/world/cu_zones.yaml" 2>/dev/null; }
 
 stale() {
   local srcs="src_$1[@]" newest oldest outs
@@ -59,7 +65,10 @@ render() {   # scene
   for f in "$OUT"/*.jpg; do
     [ -e "$f" ] || continue
     name="$(basename "$f")"
-    cp "$f" "$CU_DIR/$name"
+    case "$name" in
+      photo_*) python3 "$GAME_DIR/tools/photo_finish.py" "$f" "$CU_DIR/$name" ;;   # sepia, vignette, grain
+      *) cp "$f" "$CU_DIR/$name" ;;
+    esac
     # lossy import like the panoramas (no VRAM compression, no mipmaps)
     [ -f "$CU_DIR/$name.import" ] || printf '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=1\ncompress/lossy_quality=0.82\nmipmaps/generate=false\n' >"$CU_DIR/$name.import"
   done
@@ -69,6 +78,7 @@ render() {   # scene
     python3 "$GAME_DIR/tools/cu_zones.py" --asset cu_pier_scene_v14 --puzzle PZ-PIER-01
   else
     python3 "$GAME_DIR/tools/cu_zones.py" --zones-yaml "${HOUSE_PREFIXES[@]}"
+    python3 "$GAME_DIR/tools/cu_zones.py" --liv03     # LIV-03 differences from the ID passes of the photographs
   fi
 }
 

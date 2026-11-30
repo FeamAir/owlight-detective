@@ -96,8 +96,9 @@ nodes:
     activates: [HS-ALLEY-GRAVEL, HS-GATE-WEATHERREC]
     on_solved_snap: SNAP-PIER-SCENE
     logic_line: LOGIC-PIER-01
-    # engine: Л — реплика по первому неверному доводу сверху (вывод — последним); Н — «Верно N из 4»; С — «Неверно».
-    feedback_mode: { easy: line, normal: count, hard: wrong }
+    # engine: Л — реплика по первому неверному доводу сверху (вывод — последним); Н и С — v1.5 (spec 16): проверка
+    #   целиком, «Неверно» и −1 «уверенности» (values GAME-RULES.confidence), на нуле — сброс этапа.
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
     feedback_rules:
       # engine: имена правил из values PZ-PIER-01.deduce_logic.wrong_rules
       - { when: not_rain,         easy: FB-PIER01-E6 }
@@ -132,8 +133,8 @@ nodes:
     requires: { all_of: [PZ-PIER-01] }
     unlocks: [CL-PRINTS]
     logic_line: LOGIC-ALLEY-01
-    # engine: части ответа (5.3): (а) отмеченные группы, (б) направление → «Верно N из 2» на Н.
-    feedback_mode: { easy: line, normal: count, hard: wrong }
+    # engine: v1.5 (spec 16): Н и С — проверка целиком, без «n из 2», цена — «уверенность».
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
     feedback_rules:
       - { when: pits,      easy: FB-ALLEY01-E1 }
       - { when: ruts,      easy: FB-ALLEY01-E2 }
@@ -162,8 +163,8 @@ nodes:
     unlocks: [CL-RAIN]
     logic_line: LOGIC-GATE-02
     # engine: части (5.4): фрагмент о дожде, фрагмент о вещах, вывод → «Верно N из 3» на Н.
-    #   Роли фрагментов — values PZ-GATE-02.roles.
-    feedback_mode: { easy: line, normal: count, hard: wrong }
+    #   Роли фрагментов — values PZ-GATE-02.roles. v1.5 (spec 16): Н и С — без «N из 3», цена — «уверенность».
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
     feedback_rules:
       - { when: tape_wrong,       easy: FB-GATE02-E1 }
       - { when: hem,              easy: FB-GATE02-E2 }
@@ -304,8 +305,11 @@ nodes:
     rating: 2
     mandatory: true
     loc_class: B
-    requires: { all_of: [GT-P18] }
+    requires: { all_of: [GT-P18], docs: [SNAP-MIDNIGHT-SKETCH] }   # v2.0-H.1: the sketch is found in the desk drawer
+    sources: [SNAP-MIDNIGHT-SKETCH]                                 # the «Рядом» tray (v2.0-C.4); the screen opens without it
     unlocks: [CL-OWLPATH-1, CL-HALL-CLOCK, DOC-PATH-000]
+    check_at: { easy: each_step, normal: end, hard: end }
+    reward: { reveal: beak, take: manual, read: [doc.path000.front, doc.path000.back] }   # C.1 + C.3
     logic_line: LOGIC-STUDY-02
     logic_line_by_level: { easy: LOGIC-STUDY-02-E, normal: LOGIC-STUDY-02, hard: LOGIC-STUDY-02-H }
     feedback_mode: { easy: line, normal: line, hard: wrong }
@@ -318,10 +322,9 @@ nodes:
         - { line: REACT-STUDY02-3, tag: after_errors }
       show_logic: true
       goal_toast: true
-      thought: { line: DLG-STUDY-031, when: solved.PZ-HALL-01 }   # часы уже идут: G-05 не ставится (5.8)
   - id: PZ-STUDY-01
     zone: 2
-    kind: puzzle
+    kind: action                          # v2.0: an honest action, not a puzzle (not counted; no «Почему», no REACT-3)
     type: T06
     screen: apply
     location: LOC-STUDY
@@ -333,16 +336,13 @@ nodes:
     loc_class: A
     requires: { items: [IT-JAR] }
     unlocks: [IT-SEDIMENT-JAR, CL-SEDIMENT]
-    logic_line: LOGIC-STUDY-01
+    reward: { reveal: jar, take: manual }
+    done_line: DLG-STUDY-024              # «Доктор скажет, что это» — after the take
     wrong_item_line: FB-GEN-02
     feedback_rules: [ { when: wrong_item, easy: FB-GEN-02, normal: FB-GEN-02 } ]
     nav: { area: [HINT-NAV-STUDY01-A1, HINT-NAV-STUDY01-A2], precise: [HINT-NAV-STUDY01-P1, HINT-NAV-STUDY01-P2], ready: HINT-NAV-STUDY01-R, missing: HINT-NAV-STUDY01-M }
     on_solved_flow:
-      reactions:
-        - { line: REACT-STUDY01-1, tag: clean }
-        - { line: REACT-STUDY01-2, tag: story }
-        - { line: REACT-STUDY01-3, tag: after_errors }
-      show_logic: true
+      show_logic: false
       goal_toast: true
   - id: PZ-STUDY-03
     zone: 2
@@ -354,7 +354,9 @@ nodes:
     rating: 1
     mandatory: true
     loc_class: C
-    requires: { all_of: [GT-P18], items: [IT-HAND-MIRROR] }
+    requires: { all_of: [GT-P18, PZ-STUDY-02], items: [IT-HAND-MIRROR] }   # v2.0: Midnight stands on the blotter
+    locked_line: DLG-STUDY-006                                                # state «the blotter edge under the owl»
+    read_flow: true                                                           # C.3: text → «Дальше» → notebook
     unlocks: [CL-NOTARY-NOTE]
     logic_line: LOGIC-STUDY-03
     nav: { area: [HINT-NAV-STUDY03-A1, HINT-NAV-STUDY03-A2], precise: [HINT-NAV-STUDY03-P1, HINT-NAV-STUDY03-P2], ready: HINT-NAV-STUDY03-R, missing: HINT-NAV-STUDY03-M }
@@ -403,6 +405,8 @@ nodes:
     requires: {}
     closed_by: { clues: [CL-SIGNS-1] }    # М*: ветку закрыли эскизом изразцов — не фронт и не «готовая» (spec 2.2)
     unlocks: [CL-SIGNS-1]
+    check_at: { easy: each_tile, normal: all_filled, hard: all_filled }   # v2.0 5.3
+    reward: { reveal: lamp, read: [CL-SIGNS-1] }
     logic_line: LOGIC-LIV-01
     feedback_mode: { easy: line, normal: line, hard: line_only }
     feedback_rules: [ { when: wrong_socket, easy: FB-LIV01-E1, normal: FB-LIV01-E1 }, { when: shard, hard: FB-LIV01-H1 } ]
@@ -428,6 +432,10 @@ nodes:
     locked_line: DLG-DIN-105
     locked_question: Q-CUP
     unlocks: [IT-CLOCK-KEY]
+    unlocks_by_level: { hard: [IT-CLOCK-KEY, DOC-CLOCK-PASSPORT] }   # v2.0-H.1: the passport under the key (hard)
+    sources: [SNAP-STUDY-CUP]
+    check_at: { easy: latch, normal: latch, hard: latch }             # 5.6 v2: «Потянуть», no lock opening by itself
+    reward: { reveal: drawer, take: manual }
     logic_line: LOGIC-DIN-01
     feedback_mode: { easy: line, normal: line, hard: none }
     feedback_rules: [ { when: shelf_cup, easy: FB-DIN01-E1, normal: FB-DIN01-N1 }, { when: middle_drift, normal: FB-DIN01-N2 } ]
@@ -455,13 +463,16 @@ nodes:
       - { type: T01, logic_line: LOGIC-LIV-02-S2 }
       - { type: T16, logic_line_by_level: { easy: LOGIC-LIV-02-S3-E, normal: LOGIC-LIV-02-S3, hard: LOGIC-LIV-02-S3-H },
           requires: { docs: [SNAP-LIV-BOXPHOTO] } }
+    sources: [CL-SIGNS-1, SNAP-LIV-BOXPHOTO]
+    check_at: { easy: each, normal: end, hard: end }               # stage 1 (s1_check_at); stages 2, 3 — at the end
+    reward: { reveal: base, take: manual }
     unlocks: [IT-PENDULUM-BOB]
     logic_line: LOGIC-LIV-02
-    feedback_mode: { easy: line, normal: line, hard: wrong }   # Н: «Сбилось» / N1 / N2 / «Не то»; без строки — «Неверно»
+    feedback_mode: { easy: line, normal: line, hard: wrong }   # v2.0: mechanism — a pause after an error (lock_delay_s)
     feedback_rules: [ { when: s1_order, easy: FB-LIV02-E1, normal: FB-GEN-01 },
-                      { when: s2_order_or_circle, easy: FB-LIV02-E2, normal: FB-LIV02-N1, wrong_too: [normal] },
+                      { when: s2_order, easy: FB-LIV02-E2, normal: FB-LIV02-N1, wrong_too: [normal] },
                       { when: s2_dots, easy: FB-LIV02-E3 }, { when: s3_unrotated, normal: FB-LIV02-N2 },
-                      { when: s3_mirror, normal: FB-GEN-02 } ]
+                      { when: s3_mirror, normal: FB-GEN-02 }, { when: s3_hint, easy: DLG-LIV-016, normal: DLG-LIV-016 } ]
     nav: { area: [HINT-NAV-LIV02-A1, HINT-NAV-LIV02-A2], precise: [HINT-NAV-LIV02-P1, HINT-NAV-LIV02-P2], ready: HINT-NAV-LIV02-R, missing: HINT-NAV-LIV02-M }
     on_solved_flow:
       reactions:
@@ -480,7 +491,11 @@ nodes:
     rating: 2
     mandatory: true
     loc_class: A
-    requires: { items: [IT-PENDULUM-BOB, IT-CLOCK-KEY] }    # без CL-OWLPATH-1 (решение директора 4)
+    requires: { all_of: [PZ-STUDY-02], items: [IT-PENDULUM-BOB, IT-CLOCK-KEY],
+                docs_by_level: { hard: [DOC-CLOCK-PASSPORT] } }   # v2.0-B: back to STUDY-02 (owner note 13, brief 28)
+    locked_line: DLG-HALL-019                              # before the note: only a look
+    sources: [DOC-PATH-000]
+    reward: { reveal: tray, take: manual, take_all: true, read: [DOC-PATH-001] }
     unlocks: [IT-LIB-KEY, IT-CLOCK-CARD, IT-OWLPATH, DOC-PATH-001, DOC-PATH-META, CL-HALL-DIAL, CODE-HALL-MELODY]
     on_solved_snap: SNAP-HALL-DIAL        # the dial windows, automatically (not a second «Открылось» entry — QA M7)
     stages: [ { logic_line: LOGIC-HALL-01-S1 }, { logic_line: LOGIC-HALL-01-S2 } ]
@@ -505,21 +520,24 @@ nodes:
     zone: 2
     kind: puzzle
     type: T20
-    screen: board
+    screen: board                         # v2.0 board_v2: versions → report (values PZ-CASE-01)
     location: NOTEBOOK
     rating: 2
     mandatory: true
     loc_class: B
-    requires: { all_of: [PZ-PIER-01, PZ-ALLEY-01, PZ-STUDY-01, PZ-STUDY-03], any_of: [[PZ-GATE-02], [CL-BARREL]] }
+    requires: { all_of: [PZ-PIER-01, PZ-ALLEY-01, PZ-STUDY-01, PZ-STUDY-03, PZ-KIT-01],
+                any_of: [[PZ-GATE-02], [CL-BARREL]] }
     unlocks: []
     logic_line: LOGIC-CASE-01
-    logic_line_by: values.PZ-CASE-01.logic_line_by_card
-    feedback_mode: { easy: line, normal: count, hard: wrong }
-    feedback_rules: [ { when: gate_card, easy: FB-CASE01-E1 }, { when: concl_A, easy: FB-CASE01-E2, normal: FB-CASE01-N1 },
-                      { when: concl_B, easy: FB-CASE01-E3, normal: FB-CASE01-N1 },
-                      { when: concl_D, easy: FB-CASE01-E4, normal: FB-CASE01-N1 },
-                      { when: wrong_slot, easy: FB-CASE01-E1 } ]
-    after_solved_line: { line: FB-CASE01-N2, levels: [normal], when: tried.K8_in_S4 }
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    # engine: Л — реплика по фразе / абзацу (не по фишке); Н, С — FB-CASE01-N (версия) / -R (отчёт), −1 уверенности.
+    feedback_rules: [ { when: version_wrong_phrase, easy: FB-CASE01-T1, normal: FB-CASE01-N, hard: FB-CASE01-N },
+                      { when: version_wrong_clue, easy: FB-CASE01-T2, normal: FB-CASE01-N, hard: FB-CASE01-N },
+                      { when: julian_step, easy: FB-CASE01-T6, normal: FB-CASE01-T6, hard: FB-CASE01-T6 },
+                      { when: p1, easy: FB-CASE01-P1, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p2, easy: FB-CASE01-T3, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p3, easy: FB-CASE01-P3, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: verdict, easy: FB-CASE01-T5, normal: FB-CASE01-R, hard: FB-CASE01-R } ]
     nav: { area: [HINT-NAV-CASE01-A1, HINT-NAV-CASE01-A2], precise: [HINT-NAV-CASE01-P1, HINT-NAV-CASE01-P2],
            ready: HINT-NAV-CASE01-R, missing: HINT-NAV-CASE01-M, missing_rain: HINT-NAV-CASE01-M-RAIN }
     on_solved_flow:
@@ -529,7 +547,7 @@ nodes:
         - { line: REACT-CASE01-3, tag: after_errors }
       show_logic: true
       goal_toast: true
-      thought: { line: DLG-CASE-010, when: { not_flag: solved.PZ-STUDY-02 } }   # доска раньше «Полночи» (spec 5.11)
+      chapter: nb.chapter1.title          # the report goes to the notebook as chapter 1
   - id: PZ-KIT-02
     zone: 2
     kind: puzzle
@@ -540,14 +558,14 @@ nodes:
     rating: 4
     mandatory: false
     loc_class: B
-    requires: { any_of: [[PZ-GATE-02], [PZ-CASE-01]] }      # решение директора 4
+    requires: { all_of: [PZ-KIT-01] }                       # v2.0: Martha opens the till to whoever fixed the bell
     unlocks: [CL-ENVELOPES]
     logic_line: LOGIC-KIT-02
-    feedback_mode: { easy: line, normal: count, hard: wrong }
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
     feedback_rules: [ { when: kerosene, normal: FB-KIT02-N1 }, { when: fee_as_explain, easy: FB-KIT02-E1 },
                       { when: till_wrong, easy: FB-KIT02-E2 }, { when: total_row, easy: FB-KIT02-E3 } ]
     nav: { area: [HINT-NAV-KIT02-A1, HINT-NAV-KIT02-A2], precise: [HINT-NAV-KIT02-P1, HINT-NAV-KIT02-P2],
-           ready: HINT-NAV-KIT02-R, missing: HINT-NAV-KIT02-M, bonus: true }
+           ready: HINT-NAV-KIT02-R, bonus: true }
     on_solved_flow:
       reactions:
         - { line: REACT-KIT02-1, tag: clean }
@@ -586,9 +604,8 @@ nodes:
   - id: EV-P21-READY
     zone: 2
     kind: event
-    requires: { all_of: [PZ-STUDY-02, PZ-CASE-01] }
+    requires: { all_of: [PZ-CASE-01] }   # v2.0: CASE-01 is always after STUDY-02 (through STUDY-03)
     gives: [G-06, topic.VERONICA.notstroll]
-    else_line: { when: { all: [solved.PZ-CASE-01, { not: solved.PZ-STUDY-02 }] }, line: DLG-CASE-010 }
   - id: P18
     zone: 2
     kind: goal
@@ -613,7 +630,8 @@ nodes:
     zone: 2
     kind: goal
     location: LOC-HALL
-    requires_any: [ { items: [IT-LIB-KEY] }, { flags: [ev.EV-P21] } ]
+    requires: { all_of: [PZ-HALL-01], flags: [ev.EV-P21] }   # v2.0-B.3: only after both branches
+    early_lines: { library_before_p21: DLG-END2-010, stairs_before_clock: DLG-END2-011 }
     done_when: ev.EV-ZONE2-END
     nav: { area: [HINT-NAV-END2-A1, HINT-NAV-END2-A2], precise: [HINT-NAV-END2-P1] }
     priority: after_mandatory
@@ -671,5 +689,14 @@ nodes:
     npc: FELIX
     dialog: FELIXDOOR
     carry: true
+  # v2.0-H.1: «Что вы думаете?» — the theories of the board (not puzzle gates; a version appears once heard)
+  - { id: MARTHA.theory, zone: 2, kind: topic, npc: MARTHA, dialog: KIT, when: solved.PZ-PIER-01, gives: [version.MARTHA],
+      fair_play: [PZ-CASE-01], mirror: [HS-PIER-SCENE] }
+  - { id: VERONICA.theory, zone: 2, kind: topic, npc: VERONICA, dialog: HALL, gives: [version.VERONICA],
+      fair_play: [PZ-CASE-01], stays_until_heard: true }
+  - { id: FELIX.theory, zone: 2, kind: topic, npc: FELIX, dialog: FELIXDOOR, gives: [version.FELIX],
+      fair_play: [PZ-CASE-01], stays_until_heard: true }
+  - { id: JULIAN.theory, zone: 2, kind: topic, npc: JULIAN, dialog: BILJDOOR, levels: [hard], gives: [version.JULIAN],
+      fair_play: [PZ-CASE-01], stays_until_heard: true }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

@@ -13,18 +13,24 @@ slice:
     - { hotspot: HS-LIV-SALON,        full_game_gate: GT-P17, lines: [DLG-LIV-030, DLG-LIV-030B, DLG-LIV-030C] }
   end:
     event: EV-ZONE2-END
+    # v2.0-B.3: the end only after both branches (the clock and Veronica's word); then either door ends the zone
+    requires: { all_of: [PZ-HALL-01], flags: [ev.EV-P21] }
     trigger_any:
       - { tap: HS-HALL-LIBDOOR, items: [IT-LIB-KEY] }
       - { tap: HS-HALL-STAIRS,  flag: ev.EV-P21 }
-    # «Карточка подтверждения» (spec 2.5): что-то из списка не сделано или вторая дверь ещё закрыта
-    confirm_if_unsolved: { puzzles: [PZ-CASE-01, PZ-HALL-01, PZ-KIT-02, PZ-LIV-03], other_exit: true,
+    # a door that is open but the other branch is not done: one line, the door stays shut (DLG-END2-010 / 011)
+    early_lines:
+      - { tap: HS-HALL-LIBDOOR, line: DLG-END2-010 }    # the key is there, Veronica's word is not
+      - { tap: HS-HALL-STAIRS,  line: DLG-END2-011 }    # Veronica let me up, the clock is still silent
+    # «Карточка подтверждения»: only the bonuses are left (the mandatory part is closed by the tree)
+    confirm_if_unsolved: { puzzles: [PZ-KIT-02, PZ-LIV-03], other_exit: false,
                            text: UI-END2-05, list_title: UI-END2-06,
                            list_unsolved: { easy: true, normal: true, hard: false },
                            buttons: [UI-END2-07, UI-END2-08] }
     screen: { title: UI-END2-01, sub: UI-END2-02, stats: [UI-END2-03, UI-END2-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
     clues_counted: [[CL-RAIN, CL-BARREL], CL-COAT-DRY, CL-HAT, CL-PRINTS, CL-SEDIMENT, CL-NOTARY-NOTE, CL-BELL, CL-GATE-2310]
-    puzzles_counted: [PZ-KIT-01, PZ-KIT-02, PZ-LIV-01, PZ-LIV-02, PZ-LIV-03, PZ-DIN-01, PZ-STUDY-01, PZ-STUDY-02,
-                      PZ-STUDY-03, PZ-HALL-01, PZ-CASE-01]
+    puzzles_counted: [PZ-KIT-01, PZ-KIT-02, PZ-LIV-01, PZ-LIV-02, PZ-LIV-03, PZ-DIN-01, PZ-STUDY-02,
+                      PZ-STUDY-03, PZ-HALL-01, PZ-CASE-01]       # v2.0: 10 — STUDY-01 is an action
   # Фронты (spec 2.2): комнаты зоны 2, где сейчас есть обязательная или М* головоломка; доска и зона 1 — не фронты.
   fronts: { max: 4, count_by: room, scope: zone, exclude: [notebook, carryover] }
   debug:
@@ -36,10 +42,12 @@ slice:
           solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02] }
       - { id: z2_study_open,    vp: VP-STUDY-1, label_key: debug.sp.z2_study_open, solved: [PZ-GATE-01, PZ-GATE-03],
           events: [EV-ZONE2-ENTER, EV-STUDY-OPEN] }
-      - { id: z2_before_clock,  vp: VP-HALL-1,  label_key: debug.sp.z2_before_clock, solved: [PZ-GATE-01, PZ-GATE-03],
-          events: [EV-ZONE2-ENTER], items: [IT-PENDULUM-BOB, IT-CLOCK-KEY] }
+      - { id: z2_before_clock,  vp: VP-HALL-1,  label_key: debug.sp.z2_before_clock,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-STUDY-02],
+          events: [EV-ZONE2-ENTER, EV-STUDY-OPEN], items: [IT-PENDULUM-BOB, IT-CLOCK-KEY] }
       - { id: z2_before_board,  vp: VP-HALL-1,  label_key: debug.sp.z2_before_board,
-          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-03, PZ-STUDY-02],
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-03, PZ-STUDY-02,
+                   PZ-KIT-01],
           events: [EV-ZONE2-ENTER, EV-STUDY-OPEN] }
       - { id: z2_barrel_branch, vp: VP-KIT-1,   label_key: debug.sp.z2_barrel_branch,
           solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01], events: [EV-ZONE2-ENTER] }
@@ -60,6 +68,6 @@ events:
     autosave: true
   - { id: EV-MARTA-KITCHEN, kind: npc }        # Марта на кухне до конца зоны (npcs.yaml MARTHA.kitchen)
   - { id: EV-STUDY-OPEN,    kind: gate }       # П18 открыт: звук двери секретаря, FELIX_OUT (npcs.yaml)
-  - { id: EV-P21-READY,     kind: progression, requires: { all_of: [PZ-STUDY-02, PZ-CASE-01] } }
+  - { id: EV-P21-READY,     kind: progression, requires: { all_of: [PZ-CASE-01] } }
   - { id: EV-P21,           kind: npc }        # Вероника пустила наверх (тема VERONICA.notstroll)
   - { id: EV-ZONE2-END,     kind: zone_end }

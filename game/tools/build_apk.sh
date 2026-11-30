@@ -67,6 +67,10 @@ echo "== panoramas from the 3D blockout (committed; re-rendered only if game/art
   echo "WARNING: could not re-render close-ups (needs xvfb + Mesa); building with the committed ones"; }
 "$GAME_DIR/tools/render_people.sh" --if-stale || {
   echo "WARNING: could not re-render figure sprites (needs xvfb + Mesa); building with the committed ones"; }
+"$GAME_DIR/tools/render_layers.sh" --if-stale || {
+  echo "WARNING: could not re-render item layers (needs xvfb + Mesa); building with the committed ones"; }
+"$GAME_DIR/tools/render_icons.sh" --if-stale || {
+  echo "WARNING: could not re-render item icons (needs xvfb + Mesa); building with the committed ones"; }
 
 echo "== data and placeholder art"
 python3 "$GAME_DIR/tools/data_build.py"

@@ -172,6 +172,8 @@ func build() -> void:
 	_closed_rooms()
 	_annex()
 	_house_people()
+	_workshop_photo()
+	_icon_models()
 	_house_viewpoints()
 	_house_closeups()
 	for rid in ROOMS:
@@ -493,7 +495,8 @@ func _bob(base: Vector3) -> void:
 ## The hand mirror (IT-HAND-MIRROR): oval glass in a brass rim, ivory handle — standing on its rim.
 func _mirror(mr: Vector3) -> void:
 	disc(mr + Vector3(0, 0.12, 0), 0.075, 0.012, 200.0, Color("#C9D4D6"), 0.25)
-	torus_at(mr + Vector3(0, 0.12, 0), 0.072, 0.082, _mat2(BRASS, 0.3, 0.8, 0.1)).rotation_degrees = Vector3(90, 200, 0)
+	var rim := torus_at(mr + Vector3(0, 0.12, 0), 0.072, 0.082, _mat2(BRASS, 0.3, 0.8, 0.1))
+	rim.transform.basis = Basis(Vector3.UP, deg_to_rad(-200.0)) * Basis(Vector3.RIGHT, deg_to_rad(-90.0))
 	capsule(mr + Vector3(0, 0.0, 0.0), mr + Vector3(0, 0.05, 0.0), 0.014, _mat(IVORY.darkened(0.1)))
 
 
@@ -1782,6 +1785,267 @@ func _annex() -> void:
 	_room("salon")
 	box(Vector3(-12.25, (F + C) * 0.5 + 0.4, -87.0), Vector3(5.5, C + 0.8, 6.0), PLASTER)
 	hip(Vector3(-12.25, C + 0.8, -87.0), 6.0, 6.5, 1.6, SLATE)
+
+
+# ------------------------------------------------------------------ photographs (album, LIV-03)
+
+## «Мастерская, 1901» (spec v2.0-E 5.5, designer 9.2): a real scene, not a placeholder — two masters, the workbench
+## with a vice, the sign over the door, the wall clock, the window with a cat, the lamp, two aprons on hooks, two mugs,
+## a crate with marks. Built far away (Room_workshop, seen only by the photo cameras). States: state:photo_orig — the
+## original in the album; state:copy_easy / copy_normal / copy_hard — the retouched copy in the frame, with the
+## differences of the level (values PZ-LIV-03 diffs). obj_id = the ID of the difference → its zone (cu_zones.py →
+## puzzles/layouts.yaml PZ-LIV-03). Logical differences are the retoucher's traces of the removed man.
+const WS := Vector3(300.0, 40.0, 0.0)
+const PHOTO_ALL := ["state:photo_orig", "state:copy_easy", "state:copy_normal", "state:copy_hard"]
+const PHOTO_COPIES := ["state:copy_easy", "state:copy_normal", "state:copy_hard"]
+
+
+func _only(states: Array) -> Node3D:
+	var n := Node3D.new()
+	n.set_meta("show_for", states)
+	_geo.add_child(n)
+	_geo = n
+	return n
+
+
+func _workshop_photo() -> void:
+	var room := _room("workshop")
+	var w := WS
+	var plank := Color("#7A5E44")
+	var wall := Color("#B8AA90")
+	# room: floor of boards, back wall (north), side walls, ceiling
+	box(w + Vector3(0, -0.03, 0), Vector3(7.0, 0.06, 6.0), plank, 0.0, false)
+	for k in 14:
+		box(w + Vector3(-3.5 + k * 0.5, 0.002, 0), Vector3(0.01, 0.004, 6.0), plank.darkened(0.35), 0.0, false)
+	box(w + Vector3(0, 1.6, -2.5), Vector3(7.0, 3.2, 0.1), wall, 0.0, false)
+	box(w + Vector3(-3.4, 1.6, 0), Vector3(0.1, 3.2, 6.0), wall.darkened(0.1), 0.0, false)
+	box(w + Vector3(3.4, 1.6, 0), Vector3(0.1, 3.2, 6.0), wall.darkened(0.1), 0.0, false)
+	box(w + Vector3(0, 3.2, 0), Vector3(7.0, 0.1, 6.0), wall.darkened(0.3), 0.0, false)
+	# window (left): bright panes, a figure's reflection in the glass (window_reflection), the cat on the sill (cat)
+	_obj = "window_reflection"
+	box(w + Vector3(-2.2, 1.7, -2.44), Vector3(1.2, 1.2, 0.02), Color("#E8E4D8"), 0.0, false, 0.6)
+	_obj = ""
+	for k in 3:
+		box(w + Vector3(-2.2, 1.1 + k * 0.6, -2.43), Vector3(1.24, 0.04, 0.03), Color("#3A2E22"), 0.0, false)
+	box(w + Vector3(-2.2, 1.7, -2.43), Vector3(0.04, 1.24, 0.03), Color("#3A2E22"), 0.0, false)
+	_obj = "window_reflection"
+	box(w + Vector3(-1.95, 1.6, -2.425), Vector3(0.14, 0.5, 0.005), Color("#8A8478"), 0.0, false, 0.2)    # the ghost figure
+	ellipsoid(w + Vector3(-1.95, 1.93, -2.425), Vector3(0.06, 0.07, 0.004), Color("#8A8478"))
+	_obj = ""
+	box(w + Vector3(-2.2, 1.06, -2.35), Vector3(1.3, 0.05, 0.25), Color("#5A4632"), 0.0, false)            # sill
+	var cat := _only(["state:photo_orig"])
+	_obj = "cat"
+	ellipsoid(w + Vector3(-2.55, 1.2, -2.33), Vector3(0.14, 0.1, 0.08), Color("#2A2420"))
+	ellipsoid(w + Vector3(-2.4, 1.3, -2.33), Vector3(0.06, 0.06, 0.06), Color("#2A2420"))
+	for e in [-0.025, 0.025]:
+		box(w + Vector3(-2.4 + e, 1.37, -2.33), Vector3(0.02, 0.04, 0.02), Color("#2A2420"), 0.0, false)
+	capsule(w + Vector3(-2.68, 1.15, -2.3), w + Vector3(-2.75, 1.1, -2.2), 0.015, _mat(Color("#2A2420")))
+	_obj = ""
+	_geo = room
+	# door (right) with the sign over it (sign_board: an owl in the original, a gear on the copy)
+	box(w + Vector3(2.2, 1.05, -2.44), Vector3(0.9, 2.1, 0.04), Color("#4A3424"), 0.0, false)
+	_obj = "sign_board"
+	box(w + Vector3(2.2, 2.5, -2.42), Vector3(0.9, 0.36, 0.04), Color("#E2D6BE"), 0.0, false)
+	_only(["state:photo_orig"])
+	for e in [-0.1, 0.1]:
+		disc(w + Vector3(2.2 + e, 2.52, -2.39), 0.07, 0.01, 180.0, Color("#2A2420"))
+		disc(w + Vector3(2.2 + e, 2.52, -2.385), 0.03, 0.01, 180.0, Color("#E2D6BE"))
+	box(w + Vector3(2.2, 2.42, -2.39), Vector3(0.05, 0.05, 0.01), Color("#2A2420"), 45.0, false)
+	_geo = room
+	_only(PHOTO_COPIES)
+	disc(w + Vector3(2.2, 2.5, -2.39), 0.11, 0.01, 180.0, Color("#2A2420"))
+	disc(w + Vector3(2.2, 2.5, -2.385), 0.05, 0.01, 180.0, Color("#E2D6BE"))
+	for k in 8:
+		var a := TAU * k / 8.0
+		box(w + Vector3(2.2 + cos(a) * 0.13, 2.5 + sin(a) * 0.13, -2.39), Vector3(0.04, 0.04, 0.01), Color("#2A2420"), 0.0, false)
+	_geo = room
+	_obj = ""
+	# wall clock (wall_clock): 3:10 on the original, 4:40 on the copy
+	_obj = "wall_clock"
+	disc(w + Vector3(0.9, 2.45, -2.42), 0.24, 0.04, 180.0, Color("#3A2E22"))
+	disc(w + Vector3(0.9, 2.45, -2.395), 0.2, 0.01, 180.0, Color("#EDE5CF"))
+	for st_ in [["state:photo_orig", 95.0, 0.0], ["copies", 140.0, 240.0]]:
+		_only(["state:photo_orig"] if st_[0] == "state:photo_orig" else PHOTO_COPIES)
+		for hand in [[float(st_[1]), 0.1, 0.02], [float(st_[2]), 0.16, 0.012]]:
+			var ha := deg_to_rad(float(hand[0]))
+			obox(w + Vector3(0.9 + sin(ha) * float(hand[1]) * 0.5, 2.45 + cos(ha) * float(hand[1]) * 0.5, -2.385),
+				Vector3(float(hand[2]), float(hand[1]), 0.006), Basis(Vector3.FORWARD, -ha), _mat(Color("#1A1A1A")))
+		_geo = room
+	_obj = ""
+	# hooks with two aprons (two_aprons_one_man — logical on the copy: two aprons, one master)
+	_obj = "two_aprons_one_man"
+	for k in 2:
+		box(w + Vector3(-0.6 + k * 0.35, 2.1, -2.43), Vector3(0.05, 0.05, 0.06), Color("#2A2420"), 0.0, false)
+		box(w + Vector3(-0.6 + k * 0.35, 1.7, -2.42), Vector3(0.28, 0.75, 0.02), Color("#8A7A62"), 0.0, false)
+	_obj = ""
+	# the lamp over the bench; its shadow on the back wall (lamp_shadow: on the hard copy a painted shadow the wrong way)
+	capsule(w + Vector3(0.0, 3.15, -0.8), w + Vector3(0.0, 2.5, -0.8), 0.01, _mat(Color("#2A2420")))
+	cyl(w + Vector3(0.0, 2.35, -0.8), 0.25, 0.16, Color("#3A3A34"), false, 16, 0.08)
+	_obj = "lamp_shadow"
+	box(w + Vector3(0.45, 1.9, -2.44), Vector3(0.6, 0.35, 0.01), wall.darkened(0.25), 0.0, false)
+	_only(["state:copy_hard"])
+	box(w + Vector3(-0.45, 1.9, -2.435), Vector3(0.6, 0.35, 0.01), wall.darkened(0.3), 0.0, false)
+	box(w + Vector3(0.45, 1.9, -2.435), Vector3(0.6, 0.35, 0.01), wall, 0.0, false)                        # painted over
+	_geo = room
+	_obj = ""
+	# the workbench, the vice (vice_handle), tools, two mugs (two_mugs_one_man), the crate with marks (crate_year)
+	box(w + Vector3(0, 0.45, -1.2), Vector3(2.6, 0.9, 0.8), Color("#5A4232"), 0.0, false)
+	box(w + Vector3(0, 0.92, -1.2), Vector3(2.7, 0.06, 0.85), Color("#6E5440"), 0.0, false)
+	for k in 4:
+		box(w + Vector3(-0.6 + k * 0.25, 1.0, -1.45), Vector3(0.04, 0.12, 0.3), Color("#3A3A3A"), 20.0 * k, false)   # tools
+	_obj = "vice_handle"
+	box(w + Vector3(1.05, 1.05, -0.9), Vector3(0.25, 0.2, 0.2), Color("#3A3E44"), 0.0, false)
+	_only(["state:photo_orig", "state:copy_easy", "state:copy_normal"])
+	box(w + Vector3(1.05, 1.05, -0.75), Vector3(0.02, 0.35, 0.02), Color("#2A2A2A"), 0.0, false)          # handle vertical
+	_geo = room
+	_only(["state:copy_hard"])
+	box(w + Vector3(1.05, 1.05, -0.75), Vector3(0.35, 0.02, 0.02), Color("#2A2A2A"), 0.0, false)          # handle horizontal
+	_geo = room
+	_obj = "two_mugs_one_man"
+	for mx in [-1.05, -0.85]:
+		cyl(w + Vector3(mx, 0.95, -0.95), 0.05, 0.11, Color("#D8D0BE"), false, 14)
+	_obj = "crate_year"
+	box(w + Vector3(1.9, 0.3, -0.4), Vector3(0.6, 0.6, 0.5), Color("#8A6A48"), 0.0, false)
+	_only(["state:photo_orig"])
+	for k in 4:
+		disc(w + Vector3(1.72 + k * 0.12, 0.35, -0.145), 0.035, 0.01, 180.0, Color("#2A2420"))
+	_geo = room
+	_only(PHOTO_COPIES)
+	for k in 3:
+		disc(w + Vector3(1.78 + k * 0.12, 0.35, -0.145), 0.035, 0.01, 180.0, Color("#2A2420"))
+	_geo = room
+	_obj = ""
+	# floor seam behind the bench (floorboard_seam: on the hard copy a lighter retouched patch)
+	_obj = "floorboard_seam"
+	box(w + Vector3(-1.0, 0.003, -0.55), Vector3(0.8, 0.004, 0.3), plank, 0.0, false)
+	_only(["state:copy_hard"])
+	box(w + Vector3(-1.0, 0.006, -0.55), Vector3(0.8, 0.004, 0.3), plank.lightened(0.25), 0.0, false)
+	_geo = room
+	_obj = ""
+	# the two masters: Tarn (right, cap) stays; the second master at the bench (worker) is gone on the copy — on normal
+	# and hard his shadow stays on the floor (worker_shadow_left: a retoucher's miss)
+	var tarn := person("fig_felix", w + Vector3(0.55, 0, -0.55), 200.0)
+	tarn.get_parent().remove_child(tarn)
+	room.add_child(tarn)
+	box(w + Vector3(0.55, 1.75, -0.55), Vector3(0.24, 0.06, 0.24), Color("#2A2420"), 0.0, false)          # cap
+	box(w + Vector3(0.55, 1.0, -0.38), Vector3(0.36, 0.7, 0.02), Color("#8A7A62"), 0.0, false)            # apron
+	_only(["state:photo_orig"])
+	_obj = "worker"
+	var vel := person("fig_felix", w + Vector3(-0.75, 0, -0.62), 170.0)
+	vel.get_parent().remove_child(vel)
+	_geo.add_child(vel)
+	for c in vel.get_children():
+		if c is GeometryInstance3D:
+			c.set_meta("obj_id", "worker")
+	box(w + Vector3(-0.75, 1.0, -0.45), Vector3(0.36, 0.7, 0.02), Color("#8A7A62"), 0.0, false)
+	_obj = ""
+	_geo = room
+	_only(["state:copy_normal", "state:copy_hard"])
+	var ghost := person("fig_felix", w + Vector3(-0.75, 0, -0.62), 170.0)
+	ghost.get_parent().remove_child(ghost)
+	_geo.add_child(ghost)
+	for c in ghost.get_children():
+		if c is GeometryInstance3D:
+			(c as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	_geo = room
+	_obj = "worker_shadow_left"
+	box(w + Vector3(-0.35, 0.004, -0.1), Vector3(0.9, 0.004, 0.6), plank, 0.0, false)                    # the shadow's patch (zone)
+	_obj = ""
+	# light: a low sun through the window (long shadows to the right), soft fill, the lamp
+	_spot(w + Vector3(-2.4, 2.6, -3.5), w + Vector3(0.2, 0.0, 0.3), Color("#FFF0D8"), 9.0, 50.0, true, 9.0)
+	_omni(w + Vector3(0, 2.6, 1.5), Color("#E8E0D0"), 1.4, 9.0, false)
+	_omni(w + Vector3(0, 2.2, -0.8), WARM, 0.8, 3.0, false)
+	_geo = _geo_root
+	# an album page: the house from the drive («Дом, 1899» — caption by the engine)
+	cu_camera("photo_album_house", Vector3(-2.0, 1.7, -50.5), Vector3(0.5, 4.5, -72.0), 50.0, Vector2i(1600, 1200), {}, false)
+	_closeups.get_child(_closeups.get_child_count() - 1).set_meta("rooms", ["shell"])
+	# cameras: the photograph 4:3 (1600 × 1200), the same for all four states
+	for st_ in PHOTO_ALL:
+		var name := "photo_workshop_orig" if st_ == "state:photo_orig" else "photo_workshop_%s" % str(st_).replace("state:copy_", "copy_")
+		cu_camera(name, w + Vector3(0.1, 1.6, 2.6), w + Vector3(0.1, 1.25, -1.2), 52.0, Vector2i(1600, 1200), {}, true)
+		var m: Node3D = _closeups.get_child(_closeups.get_child_count() - 1)
+		m.set_meta("rooms", ["workshop"])
+		m.set_meta("vp", st_)
+
+
+# ------------------------------------------------------------------ item icons (designer 3, rework 30.11)
+
+## Models of every bag item for the 256×256 icons (art_src/render_icons.gd): node IconModels (hidden in every other
+## render), one child per inspect asset of data/world/items.yaml, built at the child's origin. Same material code as
+## the world (brass, ivory, dark wood, glass); similar items differ by silhouette (three keys, two jars).
+func _icon_models() -> void:
+	var root := Node3D.new()
+	root.name = "IconModels"
+	root.visible = false
+	add_child(root)
+	var prev := _geo
+	var models := ["item_owl", "item_glasses", "doc_ticket", "item_study_key", "item_jar", "item_sediment_jar",
+		"item_hand_mirror", "item_poker", "item_pendulum_bob", "item_clock_key", "item_lib_key", "item_clock_card", "item_owlpath"]
+	for i in models.size():
+		var n := Node3D.new()
+		n.name = models[i]
+		n.position = Vector3(500.0 + i * 3.0, 0, 0)
+		root.add_child(n)
+		_geo = n
+		_icon_model(models[i])
+	_geo = prev
+
+
+func _icon_model(asset: String) -> void:
+	var o := Vector3.ZERO
+	var bm := _mat2(BRASS, 0.28, 0.85, 0.12)
+	match asset:
+		"item_owl":                                   # Clara's small wind-up owl, the signed base visible
+			cyl(o, 0.05, 0.02, WALNUT.lightened(0.1), false, 20)
+			for k in 4:
+				box(o + Vector3(cos(TAU * k / 4.0) * 0.035, 0.012, sin(TAU * k / 4.0) * 0.035), Vector3(0.012, 0.004, 0.012), IVORY, 0.0, false)
+			ellipsoid(o + Vector3(0, 0.07, 0), Vector3(0.04, 0.055, 0.035), BRASS).material_override = bm
+			ellipsoid(o + Vector3(0, 0.14, 0), Vector3(0.037, 0.032, 0.035), BRASS).material_override = bm
+			for sx in [-1.0, 1.0]:
+				ellipsoid(o + Vector3(sx * 0.015, 0.145, -0.03), Vector3(0.011, 0.011, 0.005), IVORY)
+				box(o + Vector3(sx * 0.02, 0.175, 0), Vector3(0.012, 0.022, 0.012), BRASS, 0.0, false)
+		"item_glasses":
+			for sx in [-1.0, 1.0]:
+				torus_at(o + Vector3(sx * 0.035, 0, 0), 0.024, 0.028, _mat(IRON.lightened(0.2))).rotation_degrees = Vector3(90, 0, 0)
+				disc(o + Vector3(sx * 0.035, 0, 0), 0.025, 0.002, 0.0, Color("#C9D4D6"), 0.1)
+				capsule(o + Vector3(sx * 0.062, 0.005, 0), o + Vector3(sx * 0.07, 0.0, 0.1), 0.003, _mat(IRON.lightened(0.2)))
+			capsule(o + Vector3(-0.01, 0.008, 0), o + Vector3(0.01, 0.008, 0), 0.003, _mat(IRON.lightened(0.2)))
+		"doc_ticket":                                 # card ticket with punch holes and big figures
+			box(o, Vector3(0.12, 0.004, 0.06), Color("#D8C49A"), 0.0, false)
+			for k in 3:
+				cyl(o + Vector3(-0.04 + k * 0.02, -0.003, 0.018), 0.005, 0.008, Color("#1A1A1A"), false, 10)
+			for k in 4:
+				box(o + Vector3(0.02 + k * 0.012, 0.003, -0.008), Vector3(0.006, 0.002, 0.018), INK, 0.0, false)
+		"item_study_key":                             # long key, the bow is an owl head (two ear tufts)
+			torus_at(o + Vector3(0, 0, -0.05), 0.014, 0.026, bm)
+			for sx in [-1.0, 1.0]:
+				box(o + Vector3(sx * 0.016, 0, -0.078), Vector3(0.01, 0.008, 0.016), BRASS, 0.0, false)
+			box(o + Vector3(0, 0, 0.02), Vector3(0.01, 0.01, 0.12), BRASS, 0.0, false)
+			box(o + Vector3(0.012, 0, 0.07), Vector3(0.02, 0.01, 0.02), BRASS, 0.0, false)
+			box(o + Vector3(0.012, 0, 0.05), Vector3(0.014, 0.01, 0.01), BRASS, 0.0, false)
+		"item_jar", "item_sediment_jar":
+			cyl(o, 0.045, 0.14, Color.WHITE, false, 20).material_override = _mat2(Color("#DCE6E8"), 0.03, 1.0, 0.25, 0.55)
+			cyl(o + Vector3(0, 0.14, 0), 0.047, 0.025, BRASS, false, 20).material_override = bm
+			if asset == "item_sediment_jar":
+				cyl(o + Vector3(0, 0.004, 0), 0.042, 0.035, Color("#4A3020"), false, 20)
+				obox(o + Vector3(-0.02, 0.08, 0.041), Vector3(0.05, 0.045, 0.004), Basis(Vector3.UP, deg_to_rad(-30.0)), _mat(PAPER, 0.1))   # label
+				obox(o + Vector3(-0.021, 0.08, 0.044), Vector3(0.026, 0.007, 0.003), Basis(Vector3.UP, deg_to_rad(-30.0)) * Basis(Vector3.FORWARD, 0.7), _mat(Color("#2E5A2E")))
+		"item_hand_mirror":
+			_mirror(o)
+		"item_poker":
+			capsule(o + Vector3(-0.15, 0, 0), o + Vector3(0.15, 0, 0), 0.008, _mat(IRON.lightened(0.15)))
+			capsule(o + Vector3(0.15, 0, 0), o + Vector3(0.18, 0.0, 0.04), 0.008, _mat(IRON.lightened(0.15)))   # the hook
+			ellipsoid(o + Vector3(-0.17, 0, 0), Vector3(0.025, 0.018, 0.018), BRASS)
+		"item_pendulum_bob":
+			_bob(o)
+		"item_clock_key":
+			_clock_key(o)
+		"item_lib_key":
+			_lib_key(o)
+		"item_clock_card":
+			_clock_card(o)
+		"item_owlpath":
+			_feather(o)
 
 
 # ------------------------------------------------------------------ people (sprites; render_people.gd)

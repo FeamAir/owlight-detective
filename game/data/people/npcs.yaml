@@ -180,7 +180,7 @@ dialogs:
       - { id: MARTHA.book, label: topic.martha.book, lines: [DLG-KIT-010, DLG-KIT-011] }
       - { id: MARTHA.meter, label: topic.martha.meter, when: has_doc.DOC-MARTHA-LEDGER, lines: [DLG-KIT-020, DLG-KIT-021] }
       - { id: MARTHA.barrel, label: topic.martha.barrel, when: solved.PZ-KIT-01,
-          lines: [DLG-KIT-030, DLG-KIT-031, DLG-KIT-032] }                     # решение 3: только после KIT-01
+          lines: [DLG-KIT-030, DLG-KIT-031] }                                  # решение 3: только после KIT-01
       - { id: MARTHA.dinner, label: topic.martha.dinner,
           lines: [DLG-KIT-040, DLG-KIT-041, DLG-KIT-042, DLG-KIT-043, DLG-KIT-044], carry: true,
           facts: { TARN: [DLG-KIT-040] } }
@@ -188,6 +188,9 @@ dialogs:
       - { id: MARTHA.teapot, label: topic.martha.teapot, when: seen.teapot, lines: [DLG-KIT-060] }
       - { id: MARTHA.seating, label: topic.martha.seating, when: seen.placecards, lines: [DLG-KIT-070, DLG-KIT-071] }
       - { id: MARTHA.where, label: topic.martha.where, lines: [DLG-KIT-080, DLG-KIT-081] }
+      # v2.0 (spec 5.11 v2, H.1): «Что вы думаете?» — the theory goes to the board after it was heard (not a gate)
+      - { id: MARTHA.theory, label: topic.martha.theory, when: solved.PZ-PIER-01, lines: [DLG-KIT-045, DLG-KIT-046],
+          gives: { version: MARTHA } }
       - { id: MARTHA.cups, label: topic.martha.cups, when: line.DLG-DIN-100, lines: [DLG-DIN-001, DLG-DIN-002],
           gives: { clue: CL-FAMILY-CUPS } }                                   # обязательная тема, две копии в мире
     carried_from: [GATE, PORCH]
@@ -202,6 +205,7 @@ dialogs:
       - { id: VERONICA.meeting, label: topic.veronica.meeting, when: line.DLG-HALL-004,
           lines: [DLG-VER-030, DLG-VER-031, DLG-VER-032] }
       - { id: VERONICA.prints, label: topic.veronica.prints, when: solved.PZ-ALLEY-01, lines: [DLG-VER-040] }
+      - { id: VERONICA.theory, label: topic.veronica.theory, lines: [DLG-VER-014, DLG-VER-015], gives: { version: VERONICA } }
       - { id: VERONICA.notstroll, label: topic.veronica.notstroll, when: ev.EV-P21-READY, mark: important,
           lines: [DLG-P21-001, DLG-P21-002, DLG-P21-006, DLG-P21-007, DLG-P21-003, DLG-P21-008, DLG-P21-009,
                   DLG-P21-004, DLG-P21-005],
@@ -222,7 +226,9 @@ dialogs:
 
   - id: FELIXDOOR                      # разговор через дверь кабинета секретаря: портрет в приоткрытой двери, фигуры нет
     participants: [FELIX, CLARA]
-    intro: [DLG-FELIX-005]
+    knock: true                        # v2.0: стук → «Господин Ром?» → голос за дверью (speaker.door_voice), потом дверь приоткрыта
+    voice_first: [DLG-CORR-020, DLG-FELIX-005]
+    intro: [DLG-CORR-020, DLG-FELIX-005]
     portrait_anim: handkerchief
     topics:
       - { id: FELIX.telegram, label: topic.felix.telegram, lines: [DLG-FELIX-010, DLG-FELIX-011, DLG-FELIX-012], carry: true }
@@ -231,11 +237,14 @@ dialogs:
       - { id: FELIX.prints, label: topic.felix.prints, when: solved.PZ-ALLEY-01, lines: [DLG-FELIX-040] }
       - { id: FELIX.office, label: topic.felix.office, lines: [DLG-FELIX-050, DLG-FELIX-051] }
       - { id: FELIX.bus, label: topic.felix.bus, lines: [DLG-FELIX-060, DLG-FELIX-061, DLG-FELIX-062], carry: true }
+      - { id: FELIX.theory, label: topic.felix.theory, lines: [DLG-FELIX-023, DLG-FELIX-024], gives: { version: FELIX } }
     carried_from: { FOUNT: { speaker: FELIX } }
     farewell: { label: topic.felix.bye, lines: [ { line: DLG-FELIX-090 } ] }
 
 voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)
-  - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C] }
+  - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C],
+      # v2.0 (spec 5.11 v2): on hard, after the first touch, the theory through the door (once); after HALL-01 — HOOK-011
+      theory: { topic: JULIAN.theory, levels: [hard], lines: [DLG-BILJ-008, DLG-BILJ-006], gives: { version: JULIAN } } }
 
 events:   # engine: v1.4 — события разговоров (флаги ev.<ID>); в world/events.yaml их добавляет программист (spec 14.9)
   - { id: EV-MARTA-DRIVE, by: GATE.farewell }

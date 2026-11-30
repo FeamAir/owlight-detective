@@ -108,12 +108,12 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-LIV-002 | корзина для дров с изразцами | «Изразцы в корзине для дров, завёрнуты в газету от седьмого октября. Не выпали — их сняли. Аккуратно.» | "Tiles in the log basket, wrapped in a newspaper from the seventh of October. They didn't fall out — they were taken down. Carefully." | |
 | DLG-LIV-003 | рамка после `LIV-01` | «Знаки на своих местах. Таблица знаков — в блокноте, вкладка "Знаки".» | "The signs are back in place. The sign table's in my notebook, under 'Signs'." | словарь |
 | DLG-LIV-004 | шкатулка на каминной полке | «Тяжёлая шкатулка, крышка открыта, внутри пусто. Но при наклоне что-то перекатывается — под дном.» | "A heavy box, lid open, nothing inside. Yet tilt it and something rolls — beneath the base." | было противоречие «пустая — перекатывается»; вопрос `Q-BOX` |
-| DLG-LIV-016 | `LIV-02`, этап 2, страницы «Знаки» нет | «Знаки под колёсиками. Что они значат — пока не знаю.» | "Signs under the wheels. What they mean — I don't know yet." | вместо строки ЛД 3.4 «где-то в доме я их видела» (опережала) |
+| DLG-LIV-017 | `LIV-02`, этап 2, страницы «Знаки» нет | «Знаки под колёсиками. Что они значат — пока не знаю.» | "Signs under the wheels. What they mean — I don't know yet." | ID назначен сценаристом (spec 5.4 v2 «знаки… пока не знаю») |
 | DLG-LIV-009 | `LIV-02`, этап 3, снимка нет; Л и Н | «Дно с цветками. Как Тарн открывал её сам? Должно же что-то остаться.» | "A base with flowers. How did Tarn open it himself? Something must be left to show." | вместо строки ЛД 3.4 «Есть же семейный альбом» |
 | DLG-LIV-009-H | то же, С | «Как он её открывал?» | "How did he open it?" | |
 | DLG-LIV-005 | `LIV-02`, этап 3, первый показ со снимком; Л и Н | «Это дно я видела — на снимке, где Тарн держит шкатулку. Его пальцы держали секрет.» | "I've seen this base — in the photo where Tarn holds the box. His fingers held the secret." | ЗВ 10; заменяет строку ЛД 3.4 |
 | DLG-LIV-005-H | то же, С | «Дно с цветками. Где-то я его уже видела.» | "A base with flowers on it. I've seen it somewhere." | |
-| DLG-LIV-017 | этап 3, вторая неверная пара, Л и Н | «Пальцы на снимке. Как он держал шкатулку?» | "The fingers in the photo. How was he holding the box?" | ЛД 3.4; о снимке, без ответа |
+| DLG-LIV-016 | этап 3, вторая неверная пара, Л и Н | «Пальцы на снимке. Как он держал шкатулку?» | "The fingers in the photo. How was he holding the box?" | ID — по spec 5.4 v2; о снимке, без ответа |
 | DLG-LIV-018 | `LIV-02` решена: дно уходит вбок | «В потайном отделении под дном — латунный диск с крюком. Груз маятника.» | "In the hidden space under the base, a brass disc with a hook. The pendulum bob." | → «Взять»; «груз маятника» знает с входа (О1) |
 | DLG-LIV-006 | шкатулка после `LIV-02` | «Пустая шкатулка. Теперь — по-настоящему.» | "An empty box. Truly empty, now." | |
 | DLG-LIV-007 | зеркальце на полке, крупный план | «Карманное зеркальце. Лёгкое — возьму с собой.» | "A pocket mirror. Light enough to take along." | → «Взять»; назначение не названо |
@@ -133,25 +133,22 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-LIV-013 | шнур звонка до `KIT-01` | «Шнур звонка. Дёргаю — тишина.» | "The bell pull. I tug it — nothing." | |
 | DLG-LIV-013B | шнур после `KIT-01` | «Шнур снова работает. Где-то на кухне упал флажок.» | "The bell pull works again. Somewhere in the kitchen a flag has dropped." | **v2.0: флажок падает** (как `KIT-003`, `KIT-101`) |
 
-Отличия `LIV-03` (касание на любом из двух снимков; состав по уровням — spec, ЛД 3.7: Л 5, Н 8, С 12). Логические отличия — следы ретуши на копии.
+Отличия `LIV-03` (касание на любом из двух снимков; состав — spec 5.5 v2: Л 040–044, Н + 045–047, С + 048–051 = 5 / 8 / 12). Логические отличия — следы ретуши на копии.
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
 | DLG-LIV-040 | главное отличие, все уровни | «На оригинале у верстака второй мастер. На копии — пустое место.» | "In the original there's a second craftsman at the bench. In the copy — an empty space." | решает задачу |
 | DLG-LIV-041 | вывеска над дверью, все уровни | «Над дверью другая вывеска.» | "A different sign over the door." | |
-| DLG-LIV-042 | часы на стене, Л и Н | «Часы на стене показывают другое время.» | "The wall clock shows a different time." | стрелки не читаются как данные |
-| DLG-LIV-042-H | то же, С (логическое) | «Часы на копии ушли вперёд. Снимали позже — людей переставляли.» | "On the copy the clock has moved on. It was taken later — people were moved about." | ЛД 3.7 |
-| DLG-LIV-043 | цифры на ящике, Н и С | «Цифры на ящике не те.» | "The figures on the crate don't match." | |
-| DLG-LIV-044 | кошка на подоконнике, Н и С | «На подоконнике кошка. На копии её нет.» | "A cat on the windowsill. Not on the copy." | |
-| DLG-LIV-046 | отражение в окне, Н и С (логическое) | «На копии в стекле окна отражается человек. А в самой мастерской его нет.» | "On the copy a man is reflected in the window glass. Yet he isn't in the workshop." | v2.0: отражение осталось на копии |
-| DLG-LIV-047 | тень на полу, Н и С (логическое) | «На полу у верстака тень человека. А самого человека на копии нет.» | "A man's shadow on the floor by the bench. Yet on the copy there's no man." | |
-| DLG-LIV-048 | две кружки, Н и С (логическое) | «На верстаке две кружки. А мастер на копии один.» | "Two mugs on the bench. Yet on the copy there's only one craftsman." | |
-| DLG-LIV-049 | фартуки, С (логическое) | «На крюке два фартука, а мастер один.» | "Two aprons on the hook, and only one craftsman." | |
-| DLG-LIV-050 | половицы, С (логическое) | «Половицы за верстаком не сходятся. Шов, как от ножниц ретушёра.» | "The floorboards behind the bench don't line up. A seam, as if from a retoucher's scissors." | |
-| DLG-LIV-051 | стёкла окна, С | «В окне на копии другое число стёкол.» | "The window on the copy has a different number of panes." | |
-| DLG-LIV-052 | тиски, С | «У тисков на копии нет ручки.» | "On the copy the vice has no handle." | |
-| DLG-LIV-053 | третья кружка на полке, С | «На полке на копии нет третьей кружки.» | "On the copy there's no third mug on the shelf." | |
-| DLG-LIV-045 | тень от лампы, резерв ЛД | «Тень от лампы легла иначе.» | "The lamp's shadow falls differently." | в составе ЛД 3.7 нет — оставлена в резерве |
+| DLG-LIV-042 | часы на стене, все уровни | «Часы на стене показывают другое время.» | "The wall clock shows a different time." | стрелки не читаются как данные |
+| DLG-LIV-043 | цифры на ящике, все уровни | «Цифры на ящике не те.» | "The figures on the crate don't match." | v2.0-сверка: на Л тоже (spec 5.5 v2) |
+| DLG-LIV-044 | кошка на подоконнике, все уровни | «На подоконнике кошка. На копии её нет.» | "A cat on the windowsill. Not on the copy." | то же |
+| DLG-LIV-045 | тень мастера на полу, Н и С (логическое) | «На полу у верстака тень человека. А самого человека на копии нет.» | "A man's shadow on the floor by the bench. Yet on the copy there's no man." | |
+| DLG-LIV-046 | две кружки, Н и С (логическое) | «На верстаке две кружки. А мастер на копии один.» | "Two mugs on the bench. Yet on the copy there's only one craftsman." | |
+| DLG-LIV-047 | отражение в окне, Н и С (логическое) | «На копии в стекле окна отражается человек. А в самой мастерской его нет.» | "On the copy a man is reflected in the window glass. Yet he isn't in the workshop." | |
+| DLG-LIV-048 | два фартука, С (логическое) | «На крюке два фартука, а мастер один.» | "Two aprons on the hook, and only one craftsman." | |
+| DLG-LIV-049 | шов половиц, С (логическое) | «Половицы за верстаком не сходятся. Шов, как от ножниц ретушёра.» | "The floorboards behind the bench don't line up. A seam, as if from a retoucher's scissors." | |
+| DLG-LIV-050 | тень лампы, С | «Тень от лампы легла не туда.» | "The lamp's shadow falls the wrong way." | |
+| DLG-LIV-051 | ручка тисков, С | «У тисков на копии нет ручки.» | "On the copy the vice has no handle." | |
 
 ### 2.5. VP-DIN-1 «Столовая»
 
@@ -241,11 +238,11 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-HALL-015 | библиотека (П20) без ключа, a | «Библиотека. Заперто, скважина под старинный ключ.» | "The library. Locked — an old-fashioned keyhole." | |
 | DLG-HALL-015B | b | «В скважину видны корешки книг. И только.» | "Through the keyhole: the spines of books. Nothing more." | |
 | DLG-HALL-015C | c | «Ключ от библиотеки где-то в доме. Тарн бы не запер её навсегда.» | "The library key is somewhere in the house. Tarn wouldn't lock it up for good." | |
-| DLG-HALL-015D | библиотека с ключом, `CASE-01` или П21 ещё нет | «Ключ подходит. Загляну в библиотеку, когда разберусь с той ночью.» | "The key fits. I'll look in the library once I've got to the bottom of that night." | конец зоны — после обеих веток |
+| DLG-END2-010 | библиотека с ключом до П21 (`early_lines.library_before_p21`) | «Ключ подходит. Загляну в библиотеку, когда разберусь с той ночью.» | "The key fits. I'll look in the library once I've got to the bottom of that night." | ID — spec B.3 (было `HALL-015D`); текст сценариста: черновик ЛД «без её слова… в библиотеку не пойду» не объяснял, при чём Вероника к библиотеке |
 | DLG-HALL-014 | лестница (П21) до события, Вероника рядом, a | «Наверху гости. Без слова Вероники — неловко.» | "Guests upstairs. Not without Veronica's word." | |
 | DLG-HALL-014B | b | «Вероника стоит у лестницы, как часовой. Без спроса я не поднимусь.» | "Veronica stands by the stairs like a sentry. I won't go up without asking." | |
 | DLG-HALL-014C | c | «Лестница никуда не денется. Гости наверху — тоже.» | "The stairs aren't going anywhere. Nor are the guests." | |
-| DLG-HALL-014D | лестница после П21, `HALL-01` ещё нет | «Наверх теперь можно. Но часы в холле молчат — сначала они.» | "I can go up now. But the hall clock is silent — that comes first." | `STUDY-02` уже есть (П21 ← доска ← промокашка ← «Полночь») |
+| DLG-END2-011 | лестница после П21, `HALL-01` ещё нет (`early_lines.stairs_before_clock`) | «Наверх теперь можно. Но часы в холле молчат — сначала они.» | "I can go up now. But the hall clock is silent — that comes first." | ID — spec B.3 (было `HALL-014D`); `STUDY-02` уже есть по дереву |
 | DLG-BILJ-005 | бильярдная (П16), дверь приоткрыта, a · ЮЛИАН (smile), голос из-за двери | «Не сейчас, прошу. Я как раз проигрываю сам себе.» | "Not now, please. I'm busy losing to myself." | граница зоны; на С — тема у двери (4.4) |
 | DLG-BILJ-005B | b | «Юлиан занят партией с самим собой. Не буду мешать — пока.» | "Julian's busy with a game against himself. I won't interrupt — for now." | |
 | DLG-BILJ-005C | c | «Бильярдная подождёт. И Юлиан, похоже, тоже.» | "The billiard room can wait. So, it seems, can Julian." | |
@@ -294,7 +291,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-KIT-042 | MARTHA.dinner · МАРТА (neutral) | «А без четверти восемь господин Ром при мне надел пальто.» | "And at a quarter to eight Mr Rom put on his coat in front of me." | |
 | DLG-KIT-043 | MARTHA.dinner · МАРТА (neutral) | «Сказал: в город, телеграмму нотариусу. Вернусь последним автобусом.» | "Said: into town, a telegram for the notary. Back on the last bus." | |
 | DLG-KIT-044 | MARTHA.dinner · КЛАРА (мысли, calm) | «19:45. Время — это факт. Запишу чернилами.» | "19:45. A time is a fact. That goes down in ink." | |
-| DLG-KIT-045 | MARTHA.theory (сразу) · КЛАРА (calm) | «Марта, что, по-вашему, случилось с хозяином?» | "Martha, what do you think happened to the master?" | версия А доски (Н, С); тема есть на всех уровнях |
+| DLG-KIT-045 | MARTHA.theory (после `PIER-01`, spec H.1) · КЛАРА (calm) | «Марта, что, по-вашему, случилось с хозяином?» | "Martha, what do you think happened to the master?" | версия А доски (Н, С); тема есть на всех уровнях |
 | DLG-KIT-046 | MARTHA.theory · МАРТА (upset) | «Пошёл к озеру ночью, в самый дождь, и пальто там бросил… Утонул, бедный.» | "Went down to the lake at night, in the pouring rain, and left his coat there… Drowned, poor soul." | Марта видела пальто с дороги и знает о дожде (кадка, `KIT-030`) |
 | DLG-KIT-050 | MARTHA.things (после П18) · КЛАРА (calm) | «Где Тарн держит пальто?» | "Where does Tarn keep his coat?" | |
 | DLG-KIT-051 | MARTHA.things · МАРТА (neutral) | «В кабинете, в нише у кровати. В прихожей он своё не вешает.» | "In the study, in the alcove by his bed. He never hangs his things in the hall." | словарь |
@@ -330,7 +327,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 ### 4.3. Феликс — дверь кабинета секретаря (VP-CORR-1)
 
-Тап по двери → стук (`sfx.knock`, звук и субтитр) → ответ. Пока дверь закрыта, подпись говорящего — `speaker.door_voice` «Голос за дверью»; под дверью полоска света и тень (дизайн). Когда дверь приоткрывается на ладонь, подпись — «Феликс», портрет в проёме: пол-лица и платок. На каждом `FELIX-005` — анимация: протирает пальцы платком. Феликс в кабинет Тарна при Кларе не входит.
+Тап по двери → стук (`UI-KNOCK`, звук и субтитр) → ответ. Пока дверь закрыта, подпись говорящего — `ui.speaker.voice_door` «Голос за дверью»; под дверью полоска света и тень (дизайн). Когда дверь приоткрывается на ладонь, подпись — «Феликс», портрет в проёме: пол-лица и платок. На каждом `FELIX-005` — анимация: протирает пальцы платком. Феликс в кабинет Тарна при Кларе не входит.
 
 | ID | Тема / когда · говорящий | RU | EN | Заметка |
 |---|---|---|---|---|
@@ -369,8 +366,8 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 | ID | Тема / когда · говорящий | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-BILJ-006 | JULIAN.theory, С · КЛАРА (calm) | «Юлиан, что, по-вашему, случилось с дядей?» | "Julian, what do you think happened to your uncle?" | |
-| DLG-BILJ-007 | JULIAN.theory, С · ЮЛИАН (smile), голос из-за двери | «Дядя выпил свой чай и лёг пораньше, у себя в нише. А утром ушёл сам — он встаёт затемно.» | "Uncle drank his tea and turned in early, in his alcove. Then went out on his own in the morning — he's up before dawn." | версия Ю (поправка 3); прикрытие визита в 00:30 (библия 6.5) |
+| DLG-BILJ-008 | JULIAN.theory, С, звучит первой · КЛАРА (calm) | «Юлиан, что, по-вашему, случилось с дядей?» | "Julian, what do you think happened to your uncle?" | v2.0-сверка: было `BILJ-006` |
+| DLG-BILJ-006 | JULIAN.theory, С, после `BILJ-008` · ЮЛИАН (smile), голос из-за двери | «Дядя выпил свой чай и лёг пораньше, у себя в нише. А утром ушёл сам — он встаёт затемно.» | "Uncle drank his tea and turned in early, in his alcove. Then went out on his own in the morning — he's up before dawn." | версия Ю; ID — spec 5.11 v2, values `versions_def.JULIAN.line` (было `BILJ-007`); прикрытие визита в 00:30 |
 | DLG-BILJ-031 | JULIAN.night, акт V · ЮЛИАН (smile) | «Около половины двенадцатого заглянул Феликс. Мокрый: "Только что с автобуса".» | "About half past eleven Felix looked in. Soaked. 'Just off the bus.'" | в данных зоны 2 не звучит |
 
 ### 4.5. П21 — Вероника пускает наверх (тема «Это не прогулка», после `CASE-01`)
@@ -429,7 +426,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 |---|---|---|---|---|
 | DLG-HOOK-001 | баночка взята, следующий вход на кухню · МАРТА (neutral) | «Баночку взяли? Берите. Только скажите потом, что там.» | "Took the jar? Go ahead. Just tell me after what's in it." | Марта видит пустое место на полке |
 | DLG-HOOK-002 | `KIT-01`, следующий вход на кухню · МАРТА (surprised) | «Звенит… Сорок лет щит ни разу не ломался. Ни разу.» | "Ringing again… Forty years that board never once broke. Not once." | |
-| DLG-HOOK-003 | `LIV-01`, Клара проходит холл · ВЕРОНИКА (guarded) | «Вы трогали камин? Отец не любит, когда трогают камин.» | "Have you touched the fireplace? Father doesn't like the fireplace touched." | [ЛД/дизайн] рамка камина видна из холла через дверь гостиной; иначе триггер — разговор после `LIV-01` |
+| DLG-HOOK-003 | `LIV-01`, следующее касание Вероники (вместо вступления) · ВЕРОНИКА (guarded) | «Это вы стучали у камина? Отец не любит, когда его трогают.» | "Was that you knocking about at the fireplace? Father doesn't like it touched." | камин из холла не виден (`slice-02-layout-actual.md`: камин на южной стене гостиной, вход из холла под углом); Вероника у телефона в соседней комнате **слышала** стук изразцов |
 | DLG-HOOK-004 | `LIV-02`, Клара проходит холл (груз в руке) · ВЕРОНИКА (upset) | «Шкатулку открыли? Он показал мне её секрет, когда мне было шесть. Я давно забыла.» | "You opened the box? He showed me its secret when I was six. I'd long forgotten." | отвечает на `REACT-LIV02-2` |
 | DLG-HOOK-005 | `HALL-01`, сразу после боя, в холле · МАРТА (surprised), входит из кухни | «Пошли! Хозяин бы…» | "Going again! The master would…" | обрыв, как в дневнике |
 | DLG-HOOK-006 | то же · ВЕРОНИКА (upset) | «На секунду я подумала — это он.» | "For a second I thought it was him." | |
@@ -547,14 +544,14 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 ### 5.8. Паспорт часов (только С; отделение буфета под ключом завода, `DOC-CLOCK-PASSPORT`)
 
-Числа — [ТЕСТ] из values `PZ-HALL-01` (`bob_mark`, `anchor_teeth`); строки без падежей при числе.
+Числа — [ТЕСТ] из values `PZ-HALL-01.passport` (`bob_mark_from_bottom: 2`, `anchor_span_teeth: 3`, `spring: short`); число стоит после двоеточия — без падежа, RU и EN одинаково. Пружина названа словом: при смене `spring` в values меняется и эта строка.
 
 | Ключ | Где | RU | EN | Заметка |
 |---|---|---|---|---|
-| doc.passport.title | заголовок | Совиные часы. Напольные. Паспорт. 1901 | Owl Clocks. Longcase. Manual. 1901 | рисунок корпуса, клеймо фабрики |
-| doc.passport.bob | строка 1, рисунок маятника | Груз — метка снизу: {bob_mark} | Bob — mark from the bottom: {bob_mark} | |
-| doc.passport.anchor | строка 2, рисунок якоря | Якорь — зубьев под ним: {anchor_teeth} | Anchor — teeth it spans: {anchor_teeth} | |
-| doc.passport.spring | строка 3, рисунок пружины 1:1 | Пружина подвеса — короткая (см. линейку) | Suspension spring — short (see the rule) | линейка на корпусе |
+| doc.clock_passport.title | заголовок | Совиные часы. Напольные. Паспорт. 1901 | Owl Clocks. Longcase. Manual. 1901 | рисунок корпуса, клеймо фабрики |
+| doc.clock_passport.bob | строка 1, рисунок маятника | Груз — метка снизу: {bob_mark_from_bottom} | Bob — mark from the bottom: {bob_mark_from_bottom} | |
+| doc.clock_passport.anchor | строка 2, рисунок якоря | Якорь — зубьев под ним: {anchor_span_teeth} | Anchor — teeth it spans: {anchor_span_teeth} | |
+| doc.clock_passport.spring | строка 3, рисунок пружины 1:1 | Пружина подвеса — короткая (см. линейку) | Suspension spring — short (see the rule) | = `spring: short`; линейка на корпусе |
 
 ### 5.9. Семейный альбом (VP-LIV-2, отдельный предмет, 6 листов)
 
@@ -593,6 +590,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | card.cl_family_cups | пул С (не к делу) | У каждого в семье своя чашка | Each of the family has their own cup | |
 | card.cl_diary_last | `CL-DIARY-LAST`, дневник | В 21:30 писал дневник, строка оборвалась | At 21:30 he was writing his diary; the line breaks off | v2.0; версия Юлиана (С) |
 | card.cl_bed | `CL-BED`, `STUDY-010` | Постель в нише не тронута | The alcove bed hasn't been slept in | v2.0 |
+| card.inf_asleep_at_desk | `INF-ASLEEP-AT-DESK`, вывод (С): `CL-DIARY-LAST` + `CL-BED` | Он заснул за столом и в постель не ложился | He fell asleep at the desk and never went to bed | карточка вида «вывод»; было `pz.case01.mid.julian` |
 | q.cup | `Q-CUP`, `DIN-105` | Чьей чашки нет в буфете? | Whose cup is missing from the dresser? | |
 | q.box | `Q-BOX`, `LIV-004` | Что перекатывается в шкатулке? | What's rolling about in the box? | |
 | q.wire | `Q-WIRE`, после `KIT-01` | Куда уходит лишний провод? | Where does the spare wire go? | |
@@ -603,7 +601,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | fact.felix.left | «Люди → Феликс», `KIT-044` | В 19:45 надел пальто: в город, телеграмма нотариусу, назад последним автобусом (Марта) | At 19:45 put on his coat: to town, telegram to the notary, back on the last bus (Martha) | |
 | fact.felix.back | «Люди → Феликс», `BILJ-031` (акт V) | Около 23:30 заглянул к Юлиану мокрый: «только что с автобуса» (Юлиан) | About 23:30 looked in on Julian, soaked: 'just off the bus' (Julian) | |
 | fact.martha.bell | «Люди → Марта», `KIT-001/002` | В 20:50 ушла на звонок из гостиной — там никого | At 20:50 went to answer a bell from the drawing room — nobody there | |
-| fact.martha.tea | «Люди → Марта», `KIT-002` | В 21:00 отнесла чай в кабинет | At 21:00 took the tea to the study | v2.0; ловушка версии Юлиана |
+| fact.tea_at_21 | «Люди → Марта», `KIT-002` | В 21:00 Марта отнесла чай в кабинет | At 21:00 Martha took the tea to the study | ID — values `versions_def.JULIAN.true_trap` (было `fact.martha.tea`) |
 | fact.tarn.dinner | «Люди → Тарн», `KIT-040` | За ужином: «исправлю старую несправедливость», нотариус 17-го | At dinner: 'I'll put an old wrong right', notary on the 17th | |
 | fact.tarn.coat | «Люди → Тарн», `KIT-051` | Пальто держит в нише кабинета | Keeps his coat in the study alcove | словарь |
 | fact.tarn.seating | «Люди → Тарн», `KIT-071` | Карточки рассадки ставит и убирает сам | Sets out and clears the place cards himself | |
@@ -631,7 +629,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | nb.link.report | подпись нитки | абзац отчёта: {n} | report paragraph: {n} | |
 | nb.new | точка на новой записи | новое | new | |
 | nb.tab.case_questions | вкладка | Вопросы дела | Case questions | |
-| nb.tab.chronicle | вкладка | Хроника ночи | The night, hour by hour | |
+| nb.timeline | вкладка (spec 5.11 v2) | Хроника ночи | The night, hour by hour | было `nb.tab.chronicle` |
 | nb.tab.casepage | вкладка | Страница дела | Case page | |
 | nb.time.morning15 | время находки | утро 15 окт. | morning, 15 Oct. | |
 
@@ -804,7 +802,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | pz.case01.check | кнопка отчёта (С) | Проверить отчёт | Check the report | |
 | pz.case01.stamp | печать на абзаце | Заверено | Certified | |
 | pz.case01.refuted | метка на версии | Опровергнуто | Refuted | |
-| pz.case01.not_heard | пустая карточка версии | Что думают в доме? Спросить. | What does the house think? Ask. | [ЛД] если версия ещё не услышана |
+| pz.case01.not_asked | пустой портрет: версия ещё не услышана (spec H.1) | Ещё не спрашивала | Not asked yet | мысль `HINT-NAV-CASE01-M-VER` ведёт к человеку |
 | pz.case01.ver.martha.title | версия А (Н, С) | Марта | Martha | |
 | pz.case01.ver.martha.a | фраза | Пошёл к озеру ночью | Went down to the lake at night | нечем опровергнуть |
 | pz.case01.ver.martha.b | фраза, **неверная** | в самый дождь — и пальто там бросил | in the pouring rain — and left his coat there | ← `CL-COAT-DRY` / `CL-HAT` |
@@ -815,54 +813,56 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | pz.case01.ver.veronica.c | фраза, правда-ловушка | За ужином сказал: исправлю старую несправедливость | At dinner he said: I'll put an old wrong right | подтверждает `fact.tarn.dinner` |
 | pz.case01.ver.felix.title | версия Г (все) | Феликс | Felix | |
 | pz.case01.ver.felix.a | фраза | Пошёл гулять, как всегда | Went for a walk, as ever | нечем |
-| pz.case01.ver.felix.b | фраза, правда-ловушка | Он каждый день ходит к озеру | He goes down to the lake every day | |
+| pz.case01.ver.felix.b | фраза, не опровергается | Он каждый день ходит к озеру | He goes down to the lake every day | **не** «Пальто — его, светлое»: о пальто дом не знает (`GATEM-051`, `P21-006`), оговорки Феликса нет (решение 3). values `true_trap: { b: fact.coat_is_tarns }` → убрать |
 | pz.case01.ver.felix.c | фраза, **неверная** | К мосткам с тех пор никто не ходил | Nobody's been down to the pier since | ← `CL-PRINTS` |
 | pz.case01.ver.julian.title | версия Ю (С) | Юлиан | Julian | |
-| pz.case01.ver.julian.a | фраза, правда-ловушка | Выпил свой чай | Drank his tea | `fact.martha.tea` |
-| pz.case01.ver.julian.b | фраза, **неверная** | и лёг пораньше, у себя в нише | and turned in early, in his alcove | ← вывод шага 1 |
+| pz.case01.ver.julian.a | фраза, правда-ловушка | Выпил свой чай | Drank his tea | `fact.tea_at_21` |
+| pz.case01.ver.julian.b | фраза, **неверная** | и лёг пораньше, у себя в нише | and turned in early, in his alcove | ← `INF-ASLEEP-AT-DESK` |
 | pz.case01.ver.julian.c | фраза | А утром ушёл сам | Then went out on his own in the morning | нечем |
 | pz.case01.mid.title | шаг 1 (С, Юлиан) | Свести две улики | Put two clues together | |
-| pz.case01.mid.julian | вывод шага 1: `CL-DIARY-LAST` + `CL-BED` | Он заснул за столом и в постель не ложился. | He fell asleep at the desk and never went to bed. | им возражают на Ю-б |
 | pz.case01.report.title | заголовок отчёта | Отчёт для «Атласа». Ночь на 15 октября | Report for Atlas. The night before 15 October | |
 | pz.case01.p1.title | абзац 1 | Пальто и дождь | The coat and the rain | |
-| pz.case01.p1.tape | Н, С, ветка ленты | Дождь кончился: {gap_time}. Вещи на мостках сверху сухие: {gap_clue}. Значит, их положили: {gap_when}. | The rain stopped: {gap_time}. The things on the pier are dry on top: {gap_clue}. So they were put there: {gap_when}. | |
-| pz.case01.p1.barrel | Н, С, ветка кадки | Ночью лило: {gap_clue1}. Вещи на мостках сверху сухие: {gap_clue2}. Значит, их положили: {gap_when}. | It poured in the night: {gap_clue1}. The things on the pier are dry on top: {gap_clue2}. So they were put there: {gap_when}. | ветка, не порядок |
-| pz.case01.p1.easy | Л | Вещи на мостках сверху сухие: {gap_clue}. Значит, их положили: {gap_when}. | The things on the pier are dry on top: {gap_clue}. So they were put there: {gap_when}. | |
 | pz.case01.p2.title | абзац 2 (Н, С) | Следы | The prints | |
-| pz.case01.p2 | Н, С | После дождя к мосткам: {gap_clue}. Тот, кто ходил: {gap_choice}. | After the rain, to the pier: {gap_clue}. Whoever went: {gap_choice}. | |
-| pz.case01.p3.title | абзац 3 | Чай и письмо | The tea and the letter | |
-| pz.case01.p3 | Н | В 20:50 Марту позвали: {gap_place}. В чае Тарна: {gap_clue}. Письмо Тарна с промокашки. Кому: {gap_person}. Приехать: {gap_date}. | At 20:50 Martha was called to: {gap_place}. In Tarn's tea: {gap_clue}. Tarn's letter on the blotter. To: {gap_person}. Come on: {gap_date}. | поправка 5: о письме, а не «кого ждал» |
-| pz.case01.p3.easy | Л | В чае Тарна: {gap_clue}. Письмо Тарна с промокашки. Кому: {gap_person}. Приехать: {gap_date}. | In Tarn's tea: {gap_clue}. Tarn's letter on the blotter. To: {gap_person}. Come on: {gap_date}. | |
-| pz.case01.p3.hard | С | В 20:50 Марту позвали: {gap_place}. В чае Тарна: {gap_clue}. Кто подходил к чайнику: {gap_person2}. Письмо Тарна с промокашки. Кому: {gap_person}. Приехать: {gap_date}. | At 20:50 Martha was called to: {gap_place}. In Tarn's tea: {gap_clue}. Who went near the teapot: {gap_person2}. Tarn's letter on the blotter. To: {gap_person}. Come on: {gap_date}. | верная фишка `{gap_person2}` — «неизвестно» |
-| pz.case01.final | итог (после трёх заверенных абзацев) | Обычная прогулка: {gap_choice}. Это не прогулка. | An ordinary stroll: {gap_choice}. This was no stroll. | поправка 4; вторая фраза появляется после верного «нет» |
-| pz.case01.chip.rain_end | фишка «время», верная (лента) | {rain_end} | {rain_end} | values |
-| pz.case01.chip.gate_night | фишка «время», обманка | {gate_night} | {gate_night} | |
-| pz.case01.chip.rain_start | фишка «время», обманка | {rain_start} | {rain_start} | |
-| pz.case01.chip.t2000 | фишка «время», обманка | 20:00 | 20:00 | |
-| pz.case01.chip.t2130 | фишка «время», обманка (С) | 21:30 | 21:30 | |
-| pz.case01.chip.after | фишка «когда», верная | после дождя | after the rain | |
-| pz.case01.chip.before | фишка «когда» | до дождя | before the rain | |
-| pz.case01.chip.during | фишка «когда» | во время дождя | during the rain | |
-| pz.case01.chip.came_back | фишка «выбор», верная | вернулся | came back | |
-| pz.case01.chip.not_back | фишка «выбор» | не вернулся | didn't come back | |
-| pz.case01.chip.drawing | фишка «место», верная | гостиная | the drawing room | |
-| pz.case01.chip.kitchen | фишка «место» | кухня | the kitchen | |
-| pz.case01.chip.study | фишка «место» | кабинет | the study | |
-| pz.case01.chip.dining | фишка «место» (С) | столовая | the dining room | |
-| pz.case01.chip.notary | фишка «человек», верная | нотариус | the notary | |
-| pz.case01.chip.veronica | фишка «человек» | Вероника | Veronica | |
-| pz.case01.chip.clara | фишка «человек», правда-ловушка | Клара Вест | Clara West | её имя — во втором отпечатке, письмо «Атласу» |
-| pz.case01.chip.doctor | фишка «человек» (С) | доктор | the doctor | |
-| pz.case01.chip.unknown | фишка «человек» (С, чайник), верная | неизвестно | unknown | не больше доказанного |
-| pz.case01.chip.martha | фишка «человек» (С, чайник) | Марта | Martha | |
-| pz.case01.chip.felix | фишка «человек» (С, чайник) | Феликс | Felix | в ряду со всеми |
-| pz.case01.chip.julian | фишка «человек» (С, чайник) | Юлиан | Julian | |
-| pz.case01.chip.tarn | фишка «человек» (С, чайник) | Тарн | Tarn | |
-| pz.case01.chip.d17 | фишка «дата», верная | 17 октября | 17 October | |
-| pz.case01.chip.d15 | фишка «дата» | 15 октября | 15 October | |
-| pz.case01.chip.d7 | фишка «дата» | 7 октября | 7 October | |
-| pz.case01.chip.no | фишка «итог», верная | нет | no | |
-| pz.case01.chip.yes | фишка «итог» | да | yes | |
+| pz.case01.p3.title | абзац 3 | Чай и нотариус | The tea and the notary | название — spec 5.11 v2 |
+| pz.case01.s.rain_tape | абзац 1, фраза `rain`, ветка ленты (Н, С) | Дождь кончился: {gap}. | The rain stopped: {gap}. | values `blanks.p1.rain.tape` |
+| pz.case01.s.rain_barrel | абзац 1, фраза `rain`, ветка кадки (Н, С) | Ночью лило: {gap}. | It poured in the night: {gap}. | `blanks.p1.rain.barrel`; ветка, не порядок |
+| pz.case01.s.dry | абзац 1, фраза `dry` | Вещи на мостках сверху сухие: {gap}. | The things on the pier are dry on top: {gap}. | |
+| pz.case01.s.when | абзац 1, фраза `when` | Значит, их положили: {gap}. | So they were put there: {gap}. | |
+| pz.case01.s.path | абзац 2, фраза `path` | После дождя к мосткам: {gap}. | After the rain, to the pier: {gap}. | |
+| pz.case01.s.returned | абзац 2, фраза `returned` | Тот, кто ходил: {gap}. | Whoever went: {gap}. | |
+| pz.case01.s.bell_place | абзац 3, `bell_place` (Н, С) | В 20:50 Марту позвали: {gap}. | At 20:50 Martha was called to: {gap}. | |
+| pz.case01.s.tea | абзац 3, `tea` | В чае Тарна: {gap}. | In Tarn's tea: {gap}. | |
+| pz.case01.s.letter_lead | абзац 3, связка перед `letter_to` (без пропуска) | Письмо Тарна с промокашки. | Tarn's letter on the blotter. | |
+| pz.case01.s.letter_to | абзац 3, `letter_to` | Кому: {gap}. | To: {gap}. | поправка 5: о письме, а не «кого ждал» |
+| pz.case01.s.letter_date | абзац 3, `letter_date` | Приехать: {gap}. | Come on: {gap}. | |
+| pz.case01.s.teapot_who | абзац 3, `teapot_who` (С) | Кто подходил к чайнику: {gap}. | Who went near the teapot: {gap}. | верно — «неизвестно» |
+| pz.case01.s.verdict | итог, `verdict` | Обычная прогулка: {gap}. | An ordinary stroll: {gap}. | поправка 4 |
+| pz.case01.s.verdict_after | итог, после верного «нет» | Это не прогулка. | This was no stroll. | |
+| pz.case01.chip.after_rain | фишка `when`, верная | после дождя | after the rain | ID фишек = values `chips` |
+| pz.case01.chip.before_rain | фишка `when` | до дождя | before the rain | |
+| pz.case01.chip.during_rain | фишка `when` | во время дождя | during the rain | |
+| pz.case01.chip.came_back | фишка `choice_tracks`, верная | вернулся | came back | |
+| pz.case01.chip.did_not_come_back | фишка `choice_tracks` | не вернулся | didn't come back | |
+| pz.case01.chip.drawing_room | фишка `place`, верная | гостиная | the drawing room | |
+| pz.case01.chip.kitchen | фишка `place` | кухня | the kitchen | |
+| pz.case01.chip.study | фишка `place` | кабинет | the study | |
+| pz.case01.chip.dining_room | фишка `place` (С) | столовая | the dining room | |
+| pz.case01.chip.notary | фишка `person`, верная | нотариус | the notary | |
+| pz.case01.chip.veronica | фишка `person` | Вероника | Veronica | |
+| pz.case01.chip.clara_west | фишка `person` (Н, С), правда-ловушка | Клара Вест | Clara West | её имя — во втором отпечатке, письмо «Атласу» |
+| pz.case01.chip.doctor | фишка `person` (С) | доктор | the doctor | |
+| pz.case01.chip.unknown | фишка `person_teapot` (С), верная | неизвестно | unknown | не больше доказанного |
+| pz.case01.chip.martha | фишка `person_teapot` (С) | Марта | Martha | |
+| pz.case01.chip.felix | фишка `person_teapot` (С) | Феликс | Felix | в ряду со всеми |
+| pz.case01.chip.julian | фишка `person_teapot` (С) | Юлиан | Julian | |
+| pz.case01.chip.tarn | фишка `person_teapot` (С) | Тарн | Tarn | |
+| pz.case01.chip.oct17 | фишка `date`, верная | 17 октября | 17 October | |
+| pz.case01.chip.oct15 | фишка `date` | 15 октября | 15 October | |
+| pz.case01.chip.oct7 | фишка `date` | 7 октября | 7 October | |
+| pz.case01.chip.no | фишка `choice_verdict`, верная | нет | no | |
+| pz.case01.chip.yes | фишка `choice_verdict` | да | yes | |
+
+Фишки `time` («02:00», «23:15», «23:10», «20:00», «21:30») — сами значения из values `chips.time`, отдельных строк не нужно.
 | nb.chapter1.title | страница блокнота после итога | Глава 1. Ночь на 15 октября | Chapter 1. The night before 15 October | пропуски переписаны словами, чернилами |
 | nb.chapter1.sign | подпись внизу | К. Вест, 15 октября | C. West, 15 October | |
 | pz.confidence | шкала, все экраны-выводы обеих зон (Н, С) | Уверенность | Confidence | решение директора 3 |
@@ -914,6 +914,7 @@ LEGACY-ключи старой доски — 11.2.
 | FB-KIT02-E2 | Л: «Марта взяла себе» | «Касса сходится до кроны. И есть квитанция почты.» | "The till balances to the crown. And there's a post-office receipt." | |
 | FB-KIT02-E3 | Л: ошибка счёта самого игрока | «Итог у Марты верный. Пересчитаю.» | "Martha's total is right. I'll add it up again." | |
 | FB-KIT02-N1 | Н: строка керосина | «Цены лавки я прочла до конца?» | "Did I read the shop prices to the end?" | словарь |
+| FB-KIT02-N2 | Н и С: неверная сумма кассы (без цены — ошибка счёта, spec 5.2 v2) | «Пересчитаю.» | "I'll count again." | |
 | FB-LIV01-E1 | `LIV-01`, Л: изразец не в своё гнездо | «Кайма не сходится. Этому изразцу — в другое гнездо.» | "The border doesn't line up. This tile belongs in another socket." | |
 | FB-LIV01-H1 | С: осколок от другой печи | «Не встаёт. Глазурь чужая — от другой печи.» | "It won't sit. The glaze is wrong — from another stove." | |
 | FB-LIV02-E1 | `LIV-02`, Л: этап 1 по убыванию | «Сбилось на первом шаге. Пластинка в центре говорит, откуда начинать.» | "Wrong from the first step. The little plate in the middle says where to begin." | |
@@ -1113,15 +1114,22 @@ LEGACY-ключи старой доски — 11.2.
 | Ключ | Где | RU | EN | Заметка |
 |---|---|---|---|---|
 | pz.source | лоток «Рядом» | Рядом: {source} | Beside it: {source} | |
-| pz.source.missing | пустая ячейка лотка (Л, Н) | Чего-то не хватает | Something's missing | решение директора: навигация, не решение |
+| pz.tray.missing | пустая ячейка лотка «?» (Л, Н; spec C.4) | Чего-то не хватает | Something's missing | было `pz.source.missing` |
+| pz.tray.wrong | приложен не тот источник (Н) | Не то — это про другое. | Not that — it's about something else. | spec C.4 |
+| pz.reset.done | плашка после «Сбросить», 4 с (spec C.5) | Этап сброшен | Stage reset | рядом — `pz.restore` |
+| ui.next | кнопка просмотрщика текста (spec C.3) | Дальше | Next | зона 1 — `btn.next` «Дальше ›»; программисту: одна кнопка на обе зоны |
+| ui.added_bag | плашка (spec C.1) | Добавлено в сумку: {item} | Added to bag: {item} | зона 1 — `hud.added_bag` «В сумке: {what}»; предлагаю везде `ui.added_bag` |
+| ui.added_notebook | плашка (spec C.3) | Добавлено в блокнот: {item} | Added to notebook: {item} | зона 1 — `hud.added_notebook` (тот же текст, `{what}`) |
+| ui.take_all | награда из 3+ предметов (spec C.1) | Взять всё | Take all | |
+| ui.leave | карточка подбираемой вещи (spec C.1) | Оставить | Leave it | |
 | pz.attach | лоток `DIN-01`, `LIV-02` (Н) | Приложить из блокнота | Attach from notebook | |
 | pz.stage | многоэтапные | Этап {n} из {m} | Stage {n} of {m} | |
 | pz.restore | после «Сброса», 4 с | Вернуть | Undo | designer.md |
 | ui.take | награда, подбираемая вещь | Взять | Take | |
 | doc.flip | документ с оборотом | Перевернуть | Turn over | |
-| sfx.knock | субтитр стука | [Тук-тук.] | [Knock knock.] | 4.3 |
+| UI-KNOCK | субтитр стука | [Тук-тук.] | [Knock knock.] | 4.3; ID — spec v2.0-G (было `sfx.knock`) |
 | sfx.felix.typewriter_stop | субтитр, Клара выходит в коридор после `STUDY-03` | [Машинка за дверью смолкла.] | [The typewriter behind the door falls silent.] | 11-я реакция дома |
-| speaker.door_voice | подпись говорящего за закрытой дверью | Голос за дверью | Voice behind the door | |
+| ui.speaker.voice_door | подпись говорящего за закрытой дверью | Голос за дверью | Voice behind the door | ID — spec v2.0-G (было `speaker.door_voice`) |
 | speaker.JULIAN | подпись | Юлиан | Julian | |
 | desk.label.cup | подпись предмета стола, первый осмотр (ЗВ 18) | Чашка | Cup | |
 | desk.label.diary | то же | Дневник | Diary | |
@@ -1135,10 +1143,11 @@ LEGACY-ключи старой доски — 11.2.
 | pz.kit01.check | кнопка | Проверка | Test | |
 | UI-TUT-12 | первый экран `KIT-01` | Коснитесь перемычки, чтобы повернуть | Tap a link to turn it | |
 | pz.kit02.question | `KIT-02` (ЛД 3.3) | Куда делись деньги Марты? | Where did Martha's money go? | |
-| pz.kit02.step1 | шаг 1, цель | Сначала: не взяла ли Марта себе? | First: did Martha keep some for herself? | ЗВ 4 |
-| pz.kit02.step2 | шаг 2, цель | Какая запись дороже, чем стоит? | Which entry costs more than it should? | |
-| pz.kit02.step3 | шаг 3, цель | Куда ушла разница? | Where did the difference go? | |
-| pz.kit02.sum | шаг 1, поле | В кошельке: | In the purse: | |
+| pz.kit02.step.till | шаг 1 «Касса», цель | Сначала: не взяла ли Марта себе? | First: did Martha keep some for herself? | ЗВ 4; ID = values `steps` (было `step1`) |
+| pz.kit02.step.line | шаг 2 «Цены», цель | Какая запись дороже, чем стоит? | Which entry costs more than it should? | было `step2` |
+| pz.kit02.step.explain | шаг 3 «Куда», цель | Куда ушла разница? | Where did the difference go? | было `step3`; без числа (у ЛД «Куда ушли 50?» — сумма [ТЕСТ] в тексте не нужна) |
+| pz.kit02.sum | шаг 1, поле (Н, С) | В кошельке: | In the purse: | |
+| pz.kit02.check_till | шаг 1, Л: кнопка | Сходится? | Does it balance? | spec 5.2 v2 |
 | pz.kit02.ok | итог шага | Сходится | It balances | галочка |
 | pz.kit02.bad | итог шага | Не сходится | It doesn't balance | крестик |
 | pz.liv01.title | `LIV-01` | Рамка изразцов | The tile frame | |
@@ -1198,6 +1207,8 @@ LEGACY-ключи старой доски — 11.2.
 | snap.midnight_sketch | | Эскиз «Полночи» (ящик стола) | Sketch of Midnight (desk drawer) | откуда — в подписи |
 | snap.tiles_sketch | | Эскиз изразцов | Sketch of the tiles | |
 | snap.cup | | Чашка Тарна | Tarn's cup | |
+| snap.workshop_1901 | `SNAP-LIV-WORKSHOP-1901` (spec D) | Снимок: «Мастерская, 1901» (альбом) | Photo: 'The Workshop, 1901' (album) | |
+| snap.workshop_copy | `SNAP-LIV-WORKSHOP-COPY` (spec D) | Снимок: «Мастерская», копия (рамка) | Photo: 'The Workshop', copy (frame) | |
 | vp.VP-HALL-1 | название точки / карта | Холл | The hall | |
 | vp.VP-CORR-1 | | Восточный коридор | East corridor | |
 | vp.VP-LIV-1 | | Гостиная: камин | Drawing room: fireplace | |
@@ -1277,12 +1288,54 @@ LEGACY-ключи старой доски — 11.2.
 
 ## 13. Левел-дизайнеру: что согласовать в spec v2.0
 
-1. **ID, которые ввёл сценарист** (если в spec другие — меняю ID у себя, тексты те же): `CL-DIARY-LAST`, `CL-BED`; темы `MARTHA.theory`, `VERONICA.theory`, `FELIX.theory`, `JULIAN.theory`; реплики `DLG-HALL-019/020`, `HALL-014D/015D`, `CORR-020`, `LIV-005/009/009-H/014–018/042-H/046–053`, `DIN-106/107`, `KIT-045/046`, `KIT-107B`, `STUDY-006B/017*/018*/019/021-H/023/024/040`, `BARREL-001`, `VER-014/015`, `FELIX-023/024`, `BILJ-006/007`, `HOOK-*`; ключи `pz.case01.ver/p*/chip/mid.*`, `nb.*`, `chron.*`, `album.*`, `doc.passport.*`, `doc.path000.back.*`, `desk.label.*`, `pz.kit02.step*`, `pz.hall01.stage_hang/_train`, `pz.study01.action`, `pz.study03.write`, `pz.din01.pull`, `pz.source.missing`, `pz.restore`, `ui.take`, `doc.flip`, `sfx.*`, `speaker.door_voice`.
-2. **Мои отступления от ЛД 4** (приняты директором): Вероника без «23:10»; Феликс без «до дождя» и без пальто; Юлиан — шаг 1 из `CL-DIARY-LAST` + `CL-BED`; итог «Обычная прогулка: нет»; абзац 3 — «Письмо… Кому / Приехать», фишка «Клара Вест» — ловушка. Прошу проверить единственность на трёх уровнях.
-3. **Тема Юлиана** — только на С (Л и Н — прежняя граница `BILJ-005`).
-4. **Хроника 19:00–10:00** — проверить вместе с тестировщиком, что она не решает `GATE-04` (решение директора).
-5. **Паспорт часов**: параметры `bob_mark`, `anchor_teeth` — в values `PZ-HALL-01`.
-6. **`DLG-HOOK-003`**: видна ли рамка камина из холла через дверь гостиной; если нет — триггер «разговор с Вероникой после `LIV-01`».
-7. **LEGACY 10.9 и 11.2** — удалить из данных вместе с переключением графа и экранов; до того `sync` держит их как канон.
-8. **`LIV-03`**: состав отличий по уровням — ваш (ЛД 3.7); `DLG-LIV-045` — в резерве.
-9. **Конец зоны** — после обеих веток; `HALL-015D`, `HALL-014D`, `HINT-NAV-END2-A2` — для «одна ветка пройдена».
+Сверено со spec v2.0 (v2.0-G, H.1, values `test.yaml`) 30.11. Каждый ID текста, на который ссылается spec, есть в этом файле. Где мы назвали одно и то же по-разному, оставлен **ID spec**, кроме пунктов «оставлен ID сценариста» — их прошу внести в spec/values.
+
+### 13.1. Сверка ID (было в texts v2.0 → стало)
+
+| Было | Стало | Где | Почему |
+|---|---|---|---|
+| `DLG-HALL-015D` | `DLG-END2-010` | 3 | ID spec B.3, `early_lines.library_before_p21`; текст сценариста (черновик ЛД не объяснял, при чём Вероника к библиотеке) |
+| `DLG-HALL-014D` | `DLG-END2-011` | 3 | ID spec, `stairs_before_clock` |
+| `DLG-LIV-017` «Пальцы на снимке…» | `DLG-LIV-016` | 2.3 | ID spec 5.4 v2 |
+| `DLG-LIV-016` «Знаки под колёсиками…» | `DLG-LIV-017` | 2.3 | spec: «ID назначит сценарист» |
+| `DLG-LIV-042-H`, `-045` (лампа, резерв), `-046…053` | `DLG-LIV-041…051` по составу spec 5.5 v2: Л 040–044, Н + 045 тень мастера, 046 две кружки, 047 отражение; С + 048 фартуки, 049 шов половиц, 050 тень лампы, 051 ручка тисков | 2.4 | ровно 12; «стёкла окна», «третья кружка», «часы вперёд» (С) — сняты, в составе spec их нет |
+| `DLG-BILJ-006` (вопрос Клары), `-007` (версия) | `DLG-BILJ-008` (вопрос, звучит первым), `DLG-BILJ-006` (версия) | 4.4 | values `versions_def.JULIAN.line: DLG-BILJ-006` |
+| `pz.source.missing` | `pz.tray.missing` | 11.1 | spec C.4 |
+| `sfx.knock` | `UI-KNOCK` | 11.1 | spec v2.0-G |
+| `speaker.door_voice` | `ui.speaker.voice_door` | 11.1 | spec v2.0-G |
+| `pz.kit02.step1/2/3` | `pz.kit02.step.till/line/explain` | 11.1 | values `steps` |
+| `pz.case01.not_heard` | `pz.case01.not_asked` «Ещё не спрашивала» | 8.1 | spec H.1 |
+| `pz.case01.mid.julian` | `card.inf_asleep_at_desk` | 6.0 | узел `INF-ASLEEP-AT-DESK` |
+| `doc.passport.*`, `{bob_mark}`, `{anchor_teeth}` | `doc.clock_passport.*`, `{bob_mark_from_bottom}`, `{anchor_span_teeth}` | 5.8 | values `PZ-HALL-01.passport` |
+| `fact.martha.tea` | `fact.tea_at_21` | 6.0 | values `true_trap` |
+| `nb.tab.chronicle` | `nb.timeline` | 6.1 | spec 5.11 v2 |
+| `pz.case01.p1.tape/.barrel/.easy`, `p2`, `p3/.easy/.hard`, `final` (абзацы целиком) | `pz.case01.s.<фраза>`: `rain_tape`, `rain_barrel`, `dry`, `when`, `path`, `returned`, `bell_place`, `tea`, `letter_lead`, `letter_to`, `letter_date`, `teapot_who`, `verdict`, `verdict_after`; пропуск — `{gap}` | 8.1 | values `report.*_sentences` и `blanks` — по фразам; абзац собирает экран по уровню |
+| `pz.case01.chip.after/before/during/not_back/drawing/dining/clara/d17/d15/d7`, время `chip.rain_end/…` | `chip.after_rain/before_rain/during_rain/did_not_come_back/drawing_room/dining_room/clara_west/oct17/oct15/oct7`; время — само значение из values | 8.1 | ID фишек = values `chips` |
+| `pz.case01.p3.title` «Чай и письмо» | «Чай и нотариус» | 8.1 | название spec |
+| `hud.added_bag`, `hud.added_notebook`, `btn.next` (зона 1) | + `ui.added_bag`, `ui.added_notebook`, `ui.next` (новые, `{item}`) | 11.1 | spec C.1, C.3; **программисту:** оставить одну пару ключей на обе зоны |
+| — | новые: `ui.take_all`, `ui.leave`, `pz.tray.wrong`, `pz.reset.done`, `pz.kit02.check_till`, `FB-KIT02-N2`, `snap.workshop_1901`, `snap.workshop_copy` | 11.1, 8.3 | строки, которые spec называет словами, без ID |
+
+**Оставлен ID сценариста** (прошу ЛД поправить spec/values):
+- `DLG-STUDY-006` — край промокашки под совой (= `locked_line` spec) и **`DLG-STUDY-006B`** — промокашка после `STUDY-02`. В spec — «`-006` (два состояния)»; в данных два ID проще.
+- `DLG-STUDY-017` — три уровня: `-017-E` (Л), `-017` (Н), `-017-H` (С).
+- **Версия Феликса, фраза б:** «Он каждый день ходит к озеру», а не «Пальто — его, светлое» (spec 5.11 v2, values `true_trap: { b: fact.coat_is_tarns }`). О пальто дом не знает (`GATEM-051`, Вероника удивлена в `P21-006`), оговорки Феликса о пальто нет (решение 3). Прошу в values убрать `true_trap` у Феликса: фраза б просто не опровергается.
+
+### 13.2. Ответы на вопросы ЛД
+
+1. **Единственность моих поправок** — проверено по values `versions_def` и `blanks`:
+   - Вероника: опровержима только б (← `CL-NOTARY-NOTE`); а «уехал» — ни одной улике прямо не противоречит; в — правда (`fact.tarn.dinner`). Без «23:10» в цитате не остаётся фразы, зависящей от необязательного осмотра.
+   - Феликс: опровержима только в (← `CL-PRINTS`); а «пошёл гулять, как всегда» не опровергается (сухое пальто говорит, **когда положили вещи**, а не гулял ли Тарн); б — не опровергается. Две неверных фраз нет.
+   - Юлиан: б не опровергается одной уликой — `CL-DIARY-LAST` даёт только «в 21:30 писал», `CL-BED` — только «постель не тронута»; вместе → `INF-ASLEEP-AT-DESK`. а — правда (`fact.tea_at_21`), в — не опровергается.
+   - Абзац 3 «Кому: [человек]»: верна одна фишка — нотариус. «Клара Вест» не подходит: её имя во втором отпечатке, но то письмо адресовано «Атласу». «Вероника», «доктор» ни в одном письме не адресаты. «Приехать: [дата]» — только 17 октября (15-е — день приезда Клары, но письмо нотариусу говорит «семнадцатого»; 7-е — дата записки «Полночи»).
+   - Итог «Обычная прогулка: [нет/да]» — один ответ; «да» противоречит заверенным абзацам 1–3.
+   - `teapot_who` (С): «неизвестно» — единственное, что доказано в акте I; любое имя — больше доказанного.
+2. **Числа паспорта** (values `passport`: `bob_mark_from_bottom: 2`, `anchor_span_teeth: 3`, `spring: short`) — в текст идут параметрами после двоеточия, без падежа; совпадают с `door_smudged: [bob_target, anchor_span]` (что затёрто на дверце, то даёт паспорт). Числа 2 и 3 не код и не время, с запрещёнными значениями (09:40, 17:20, 5:20, 3:50) не пересекаются. Пружина — словом «короткая» (= `spring: short`).
+3. **Камин из холла не виден** (`slice-02-layout-actual.md`): камин — на южной стене гостиной (северо-запад дома), вход из холла — под углом 321°; в VP-HALL-1 зоны камина нет. Поэтому `DLG-HOOK-003` переписана: Вероника у телефона **слышала** стук изразцов («Это вы стучали у камина?») и говорит это при следующем касании, вместо вступления. Опора — звук, а не взгляд.
+
+### 13.3. Прочее
+
+- **Тема Юлиана** — только на С (Л и Н — прежняя граница `BILJ-005`); тема Марты — после `PIER-01` (spec H.1).
+- **Хроника 19:00–10:00** — тестировщик проверяет, что она не решает `GATE-04`.
+- **LEGACY 10.9 и 11.2** — удалить из данных вместе с переключением графа и экранов. Реплики, переименованные в 13.1 (`HALL-014D/015D`, `BILJ-007`, `LIV-042-H/052/053`), в данных ни на что не завязаны: sync покажет их как «no longer in the texts» — удалить.
+- **Конец зоны** — после обеих веток; `DLG-END2-010/011`, `HINT-NAV-END2-A2` — для «одна ветка пройдена».
+- **Программисту, после sync:** `DLG-BILJ-006` уже есть в `lines_zone2.yaml` с говорящим `CLARA` (раньше это был вопрос Клары); sync сохраняет служебные поля — вручную поставить `speaker_id: JULIAN`, `style: speech`, `emotion: smile`. Остальные переименованные строки — Клара, правки не нужны.

@@ -3,8 +3,8 @@
 # status: approved (сценарист, spec v1.1), test, draft, needed.
 # text_en: null → в сборке на EN показывается RU с пометкой [EN]. text_ru: null → [TEXT NEEDED: <id>].
 #
-# КАНОН ТЕКСТОВ — docs/levels/slice-01-spec.md, разделы 4 и 7.3. Тексты сюда переносит
-#   python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-01-spec.md, разделы 4 и 7.3 (зона 1) и docs/levels/slice-02-texts.md (зона 2).
+#   Тексты сюда переносит   python3 game/tools/sync_lines_from_spec.py
 # Здесь правьте только служебные поля (говорящий, эмоция, стиль, аудио, template_ru/en для реплик-шаблонов,
 # где значения зависят от уровня) — тексты text_ru/text_en перезапишутся из спецификации.
 lines:
@@ -299,8 +299,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Ворота помнят, кто уходил ночью. Отличное место для начала великого дела.
-    text_en: The gate remembers who left in the night. A fine place to start a great case.
+    text_ru: Начну с ворот. Отличное место для начала великого дела.
+    text_en: I'll start at the gate. A fine place to begin a great case.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-001
@@ -347,16 +347,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Дождемер и флюгер. Лента тянется до самого утра.
-    text_en: A rain gauge and a wind vane. The tape runs right up to this morning.
+    text_ru: 'Самописец погоды: дождемер и флюгер. Лента тянется до самого утра.'
+    text_en: 'The weather recorder: a rain gauge and a wind vane. The tape runs right up to this morning.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-007
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Почерк Тарна. Каждый вечер переписывал сюда ленту. Последняя запись — за четырнадцатое.
-    text_en: Tarn's hand. He copied the tape out here every evening. The last entry is for the fourteenth.
+    text_ru: Почерк Тарна. Каждый вечер переписывал сюда ленту погоды. Последняя запись — за четырнадцатое.
+    text_en: Tarn's hand. He copied the weather tape out here every evening. The last entry is for the fourteenth.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GLASS-001
@@ -387,8 +387,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Пальто сухое. А лента помнит ночь.
-    text_en: The coat is dry. And the tape remembers the night.
+    text_ru: Пальто сухое. А лента погоды помнит ночь.
+    text_en: The coat is dry. And the weather tape remembers the night.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-011
@@ -411,8 +411,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Вода стоит вровень со сливом. Дождь её не сбил.
-    text_en: The water sits level with the overflow hole. The rain hasn't changed it.
+    text_ru: Вода стоит вровень со сливом. Лишнее уходит — уровень не меняется.
+    text_en: The water sits level with the overflow hole. Anything extra drains off — the level stays put.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-003
@@ -491,7 +491,7 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Дверь кабинета на террасу. Заперто. Постель в алькове не тронута.
+    text_ru: Дверь кабинета на террасу. Заперто. Постель в нише не тронута.
     text_en: The study's terrace door. Locked. The bed in the alcove hasn't been slept in.
     audio_ru: null
     audio_en: null
@@ -584,7 +584,7 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Сверху сухое, снизу подмокло. Его положили на мокрые доски, когда дождь уже кончился.
+    text_ru: Сверху сухое, изнанка подмокла. Его положили на мокрые доски, когда дождь уже кончился.
     text_en: Dry on top, damp underneath. It was laid on the wet boards after the rain had stopped.
     audio_ru: null
     audio_en: null
@@ -602,8 +602,8 @@ lines:
     status: approved
     params:
     - rain_end_words
-    text_ru: 'Лента: ночной дождь кончился около {rain_end_words}. А верх пальто сухой — под дождём оно не лежало. Его принесли потом.'
-    text_en: 'The tape: the night rain stopped at around {rain_end_words}. But the top of the coat is dry — it never lay out in the rain. It was brought later.'
+    text_ru: 'Лента погоды: ночной дождь кончился около {rain_end_words}. А верх пальто сухой — под дождём оно не лежало. Его принесли потом.'
+    text_en: 'The weather tape: the night rain stopped at around {rain_end_words}. But the top of the coat is dry — it never lay out in the rain. It was brought later.'
     audio_ru: null
     audio_en: null
   - line_id: LOGIC-GATE-03
@@ -672,16 +672,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ворота видят всех, кто уходит ночью. Сначала осмотрю сторожку.
-    text_en: The gate sees everyone who leaves at night. I'll search the gatehouse first.
+    text_ru: У ворот есть сторожка. Сначала осмотрю её.
+    text_en: There's a gatehouse by the gate. I'll search it first.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-GATE01-A2
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ворота видят всех. Сначала — сторожка.
-    text_en: The gate sees everyone. The gatehouse first.
+    text_ru: Сначала — сторожка у ворот.
+    text_en: The gatehouse by the gate first.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-GATE01-P1
@@ -856,16 +856,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Пальто сухое. А какой была ночь? Тарн записывал погоду.
-    text_en: The coat is dry. But what was the night like? Tarn kept track of the weather.
+    text_ru: Пальто сухое. А какой была ночь? Где-то в усадьбе это наверняка записано.
+    text_en: The coat is dry. But what was the night like? Somewhere on the estate it's bound to be written down.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-GATE02-A2
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: В сторожке есть самописец погоды. Что он помнит о той ночи?
-    text_en: There's a weather recorder in the gatehouse. What does it remember about that night?
+    text_ru: Может, в сторожке у ворот знают, какая была погода ночью?
+    text_en: Perhaps the gatehouse by the gate knows what the weather did in the night?
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-GATE02-P1
@@ -880,8 +880,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Лента в сторожке помнит ночь. А пальто — когда его положили?
-    text_en: The tape in the gatehouse remembers the night. And the coat — when was it put there?
+    text_ru: Лента погоды в сторожке помнит ночь. А пальто — когда его положили?
+    text_en: The weather tape in the gatehouse remembers the night. And the coat — when was it put there?
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-GATE02-R
@@ -1092,23 +1092,13 @@ lines:
     text_en: I'll work it out again.
     audio_ru: null
     audio_en: null
-  # ======================================================================================================
-  # v1.3 (28.11.2026) — 47 записей, УТВЕРЖДЕНЫ сценаристом 28.11 (status: approved). Канон текстов —
-  # slice-01-spec.md: 4.3 (DLG-GATE-002-E/N, DLG-PIER-010…027), 4.4 (FB-PIER01-E6…E15), 4.8 (REACT-*),
-  # 7.3 (HINT-NAV-PIER01-P3/R2). sync_lines_from_spec.py подхватывает всё, кроме REACT-* (префикса нет в ID_RE,
-  # spec 13.4) — их тексты перенесены сюда вручную, тем же форматом.
-  # engine: tone — тон реакции после решения (satisfied / surprised / worried / wry), для выбора варианта и
-  #   будущей озвучки; emotion — только из эмоций портрета Клары (calm, thoughtful, surprised), см. spec 13.2.
-  # engine: params только у REACT-GATE02-2 — тот же параметр, что у LOGIC-GATE-02 (у REACT-GATE03-1 снят).
-  # ======================================================================================================
-  # --- GATE-01: первый осмотр замка по уровням (spec 5.1, п. 5) ---
   - line_id: DLG-GATE-002-E
     speaker_id: CLARA
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: "Барабаны с цифрами. Над каждым — столбик со своим знаком, как на воротах, и чаша сверху."
-    text_en: "Number drums. Above each, a little pillar with its own sign, like the gateposts, and a bowl on top."
+    text_ru: Барабаны с цифрами. Над каждым — столбик со своим знаком, как на воротах, и чаша сверху.
+    text_en: Number drums. Above each, a little pillar with its own sign, like the gateposts, and a bowl on top.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-002-N
@@ -1116,429 +1106,416 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: "Барабаны с цифрами. Над ними гравюра: четыре столбика, точь-в-точь ворота, на каждом чаша. А медальоны пустые."
-    text_en: "Number drums. Above them, an engraving: four little pillars, just like the gateposts, each with a bowl on top. But the medallions are blank."
+    text_ru: 'Барабаны с цифрами. Над ними гравюра: четыре столбика, точь-в-точь ворота, на каждом чаша. А медальоны пустые.'
+    text_en: 'Number drums. Above them, an engraving: four little pillars, just like the gateposts, each with a bowl on top. But the medallions are blank.'
     audio_ru: null
     audio_en: null
-  # --- PIER-01: наблюдения при касании предметов (spec 4.3, 5.2) ---
   - line_id: DLG-PIER-010
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Пальто Тарна, аккуратно сложено. Сукно сверху сухое, ворс торчит. И ни листика."
-    text_en: "Tarn's coat, neatly folded. The cloth on top is dry, the nap standing up. And not a single leaf on it."
+    text_ru: Пальто Тарна, аккуратно сложено. Сукно сверху сухое, ворс торчит. И ни листика.
+    text_en: Tarn's coat, neatly folded. The cloth on top is dry, the nap standing up. And not a single leaf on it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-011
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Угол полы отвёрнут. Изнанка тёмная, сырая — там, где лежала на досках. Выше сухо."
-    text_en: "A corner of the hem is turned back. The underside is dark and damp, where it lay on the boards. Above that, it's dry."
+    text_ru: Угол полы отвёрнут. Изнанка тёмная, сырая — там, где лежала на досках. Выше сухо.
+    text_en: A corner of the hem is turned back. The underside is dark and damp, where it lay on the boards. Above that, it's dry.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-012
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Фетровая шляпа на пальто. Сухая целиком, фетр мягкий."
-    text_en: "A felt hat on the coat. Dry all over, the felt still soft."
+    text_ru: Фетровая шляпа на пальто. Сухая целиком, фетр мягкий.
+    text_en: A felt hat on the coat. Dry all over, the felt still soft.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-013
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "В выемке доски — лужица. В ней отражается небо."
-    text_en: "A puddle in a dip in the boards. The sky shows in it."
+    text_ru: В выемке доски — лужица. В ней отражается небо.
+    text_en: A puddle in a dip in the boards. The sky shows in it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-014
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Кленовые листья прилипли к мокрым доскам. По всему настилу."
-    text_en: "Maple leaves stuck to the wet boards. All over the decking."
+    text_ru: Кленовые листья прилипли к мокрым доскам. По всему настилу.
+    text_en: Maple leaves stuck to the wet boards. All over the decking.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-015
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Ведро под жёлобом сарая. Полно воды до самого края."
-    text_en: "A bucket under the boathouse gutter. Full of water right to the brim."
+    text_ru: Ведро под жёлобом сарая. Полно воды до самого края.
+    text_en: A bucket under the boathouse gutter. Full of water right to the brim.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-016
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Брезент на ящике с сетями. Мокрый насквозь, от края до края."
-    text_en: "Tarpaulin over a box of nets. Soaked through, edge to edge."
+    text_ru: Брезент на ящике с сетями. Мокрый насквозь, от края до края.
+    text_en: Tarpaulin over a box of nets. Soaked through, edge to edge.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-017
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Доски тёмные, набухли. В щелях стоит вода."
-    text_en: "The boards are dark and swollen. Water stands in the cracks."
+    text_ru: Доски тёмные, набухли. В щелях стоит вода.
+    text_en: The boards are dark and swollen. Water stands in the cracks.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-018
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Стекло фонаря запотело. Это туман."
-    text_en: "The lamp glass has misted over. That's the fog."
+    text_ru: Стекло фонаря запотело. Это туман.
+    text_en: The lamp glass has misted over. That's the fog.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-019
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Спасательный круг на крюке. Краска облезла."
-    text_en: "A lifebuoy on a hook. The paint's peeling."
+    text_ru: Спасательный круг на крюке. Краска облезла.
+    text_en: A lifebuoy on a hook. The paint's peeling.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-020
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Бухта швартовой верёвки. Конец свисает в воду."
-    text_en: "A coil of mooring rope. One end trails in the water."
+    text_ru: Бухта швартовой верёвки. Конец свисает в воду.
+    text_en: A coil of mooring rope. One end trails in the water.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-021
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Удочка у перил. Похоже, Тарн ходил сюда по утрам."
-    text_en: "A fishing rod by the rail. Looks like Tarn came down here in the mornings."
+    text_ru: Удочка у перил. Похоже, Тарн ходил сюда по утрам.
+    text_en: A fishing rod by the rail. Looks like Tarn came down here in the mornings.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-022
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Чайка. Ей до меня дела нет."
-    text_en: "A gull. It couldn't care less about me."
+    text_ru: Чайка. Ей до меня дела нет.
+    text_en: A gull. It couldn't care less about me.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-023
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Серое перо. Чайкино."
-    text_en: "A grey feather. The gull's."
+    text_ru: Серое перо. Чайкино.
+    text_en: A grey feather. The gull's.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-024
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Сарай на замке. С крыши в ведро спускается жёлоб."
-    text_en: "The boathouse is padlocked. A gutter runs off the roof into the bucket."
+    text_ru: Сарай на замке. С крыши в ведро спускается жёлоб.
+    text_en: The boathouse is padlocked. A gutter runs off the roof into the bucket.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-025
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Рыбацкий плащ на крюке. Мокрый весь, сверху донизу."
-    text_en: "A fisherman's oilskin on a hook. Wet all over, top to bottom."
+    text_ru: Рыбацкий плащ на крюке. Мокрый весь, сверху донизу.
+    text_en: A fisherman's oilskin on a hook. Wet all over, top to bottom.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-026
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Зюйдвестка на перилах. Мокрая насквозь."
-    text_en: "A sou'wester on the rail. Wet right through."
+    text_ru: Зюйдвестка на перилах. Мокрая насквозь.
+    text_en: A sou'wester on the rail. Wet right through.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-027
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Последняя свая. Дальше — только вода."
-    text_en: "The last post. Beyond it, only water."
+    text_ru: Последняя свая. Дальше — только вода.
+    text_en: The last post. Beyond it, only water.
     audio_ru: null
     audio_en: null
-  # --- PIER-01: реакции на ошибку, лёгкий уровень (spec 4.4, 5.2). E1–E5, N1 — LEGACY экрана search ---
   - line_id: FB-PIER01-E6
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Это не след дождя."
-    text_en: "That's no sign of rain."
+    text_ru: Это не след дождя.
+    text_en: That's no sign of rain.
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E7
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Стекло запотело от тумана. Дождь тут ни при чём."
-    text_en: "The glass is misted from the fog. The rain has nothing to do with it."
+    text_ru: Стекло запотело от тумана. Дождь тут ни при чём.
+    text_en: The glass is misted from the fog. The rain has nothing to do with it.
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E8
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Мокрое — да. А само пальто под дождём мокло?"
-    text_en: "Wet, yes. But did the coat itself get rained on?"
+    text_ru: Мокрое — да. А само пальто под дождём мокло?
+    text_en: Wet, yes. But did the coat itself get rained on?
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E9
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Низ-то как раз сырой. А что сверху?"
-    text_en: "The bottom's the damp part. What about the top?"
+    text_ru: Изнанка-то как раз сырая. А что сверху?
+    text_en: The underside's the damp part. What about the top?
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E10
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Это не про пальто."
-    text_en: "That's nothing to do with the coat."
+    text_ru: Это не про пальто.
+    text_en: That's nothing to do with the coat.
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E11
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Доски мокрые сейчас. А в ту минуту, когда на них легло пальто?"
-    text_en: "The boards are wet now. But were they when the coat went down?"
+    text_ru: Доски мокрые сейчас. А в ту минуту, когда на них легло пальто?
+    text_en: The boards are wet now. But were they when the coat went down?
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E12
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Дождь был, это ясно. А на что легло пальто?"
-    text_en: "It rained, that's clear. But what did the coat land on?"
+    text_ru: Дождь был, это ясно. А на что легло пальто?
+    text_en: It rained, that's clear. But what did the coat land on?
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E13
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Это сухое. А что было под пальто?"
-    text_en: "That's dry. But what was under the coat?"
+    text_ru: Это сухое. А что было под пальто?
+    text_en: That's dry. But what was under the coat?
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E14
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "По этому не понять, на что легло пальто."
-    text_en: "That won't tell me what the coat was laid on."
+    text_ru: По этому не понять, на что легло пальто.
+    text_en: That won't tell me what the coat was laid on.
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E15
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Доводы верные. А вывод из них другой."
-    text_en: "The points are right. They add up to something else."
+    text_ru: Доводы верные. А вывод из них другой.
+    text_en: The points are right. They add up to something else.
     audio_ru: null
     audio_en: null
-  # --- PIER-01: навигационные мысли вместо HINT-NAV-PIER01-P1 / -R (spec 7.3; P1, R — LEGACY) ---
   - line_id: HINT-NAV-PIER01-P3
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Мостки. Пролежало ли пальто там всю ночь?"
-    text_en: "The pier. Has that coat been lying there all night?"
+    text_ru: Мостки. Пролежало ли пальто там всю ночь?
+    text_en: The pier. Has that coat been lying there all night?
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-PIER01-R2
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Всё, что нужно про пальто, — на мостках. Осталось сложить доводы."
-    text_en: "Everything I need about the coat is on the pier. I just have to put my case together."
+    text_ru: Всё, что нужно про пальто, — на мостках. Осталось сложить доводы.
+    text_en: Everything I need about the coat is on the pier. I just have to put my case together.
     audio_ru: null
     audio_en: null
-  # --- Реакции после решения (решение №20; spec 4.8, 5.7). tag выбора — в progression.yaml on_solved_flow ---
   - line_id: REACT-GATE01-1
     speaker_id: CLARA
     emotion: calm
-    tone: satisfied
     style: thought
     status: approved
-    text_ru: "Щёлк. Загадка для умных гостей. Выходит, я из них."
-    text_en: "Click. A puzzle for clever guests. So I must be one."
+    text_ru: Щёлк. Загадка для умных гостей. Выходит, я из них.
+    text_en: Click. A puzzle for clever guests. So I must be one.
     audio_ru: null
     audio_en: null
+    tone: satisfied
   - line_id: REACT-GATE01-2
     speaker_id: CLARA
     emotion: thoughtful
-    tone: worried
     style: thought
     status: approved
-    text_ru: "Открыто. Кого же ворота видели этой ночью?"
-    text_en: "Open. So who did the gate see last night?"
+    text_ru: Открыто. Посмотрим, что сторожка знает об этой ночи.
+    text_en: Open. Let's see what the gatehouse knows about last night.
     audio_ru: null
     audio_en: null
+    tone: worried
   - line_id: REACT-GATE01-3
     speaker_id: CLARA
     emotion: calm
-    tone: wry
     style: thought
     status: approved
-    text_ru: "Не с первой попытки. Кто считает? Я. Работа такая."
-    text_en: "Not first time. Who's counting? Me. It's my job."
+    text_ru: Не с первой попытки. Кто считает? Я. Работа такая.
+    text_en: Not first time. Who's counting? Me. It's my job.
     audio_ru: null
     audio_en: null
+    tone: wry
   - line_id: REACT-PIER01-1
     speaker_id: CLARA
     emotion: surprised
-    tone: surprised
     style: thought
     status: approved
-    text_ru: "Вот вам и прогулка к озеру."
-    text_en: "So much for a stroll by the lake."
+    text_ru: Вот вам и прогулка к озеру.
+    text_en: So much for a stroll by the lake.
     audio_ru: null
     audio_en: null
+    tone: surprised
   - line_id: REACT-PIER01-2
     speaker_id: CLARA
     emotion: thoughtful
-    tone: worried
     style: thought
     status: approved
-    text_ru: "Всю ночь оно здесь не пролежало. Тогда кто его принёс — и зачем так аккуратно сложил?"
-    text_en: "It didn't lie here all night. Then who brought it — and why fold it so neatly?"
+    text_ru: Всю ночь оно здесь не пролежало. Тогда кто его принёс — и зачем так аккуратно сложил?
+    text_en: It didn't lie here all night. Then who brought it — and why fold it so neatly?
     audio_ru: null
     audio_en: null
+    tone: worried
   - line_id: REACT-PIER01-3
     speaker_id: CLARA
     emotion: calm
-    tone: wry
     style: thought
     status: approved
-    text_ru: "Упрямое пальто. Но я упрямее."
-    text_en: "A stubborn coat. But I'm more stubborn."
+    text_ru: Упрямое пальто. Но я упрямее.
+    text_en: A stubborn coat. But I'm more stubborn.
     audio_ru: null
     audio_en: null
+    tone: wry
   - line_id: REACT-ALLEY01-1
     speaker_id: CLARA
     emotion: calm
-    tone: satisfied
     style: thought
     status: approved
-    text_ru: "Тропа и правда помнит. Спасибо, гравий."
-    text_en: "The path really does remember. Thank you, gravel."
+    text_ru: Тропа и правда помнит. Спасибо, гравий.
+    text_en: The path really does remember. Thank you, gravel.
     audio_ru: null
     audio_en: null
+    tone: satisfied
   - line_id: REACT-ALLEY01-2
     speaker_id: CLARA
     emotion: thoughtful
-    tone: worried
     style: thought
     status: approved
-    text_ru: "Кто-то сходил к мосткам и вернулся. И никто мне об этом не сказал."
-    text_en: "Someone went down to the pier and came back. And nobody told me."
+    text_ru: Кто-то сходил к мосткам и вернулся. И никто мне об этом не сказал.
+    text_en: Someone went down to the pier and came back. And nobody told me.
     audio_ru: null
     audio_en: null
+    tone: worried
   - line_id: REACT-ALLEY01-3
     speaker_id: CLARA
     emotion: calm
-    tone: wry
     style: thought
     status: approved
-    text_ru: "Гравий не путается. Чего не скажешь обо мне."
-    text_en: "Gravel doesn't get muddled. Can't say the same for me."
+    text_ru: Гравий не путается. Чего не скажешь обо мне.
+    text_en: Gravel doesn't get muddled. Can't say the same for me.
     audio_ru: null
     audio_en: null
+    tone: wry
   - line_id: REACT-GATE02-1
     speaker_id: CLARA
     emotion: calm
-    tone: satisfied
     style: thought
     status: approved
-    text_ru: "Теперь это не догадка, а запись прибора."
-    text_en: "Not a guess any more — the instrument wrote it down."
+    text_ru: Теперь это не догадка, а запись прибора.
+    text_en: Not a guess any more — the instrument wrote it down.
     audio_ru: null
     audio_en: null
+    tone: satisfied
   - line_id: REACT-GATE02-2
     speaker_id: CLARA
     emotion: thoughtful
-    tone: worried
     style: thought
     status: approved
     params:
     - rain_end_words
-    text_ru: "После {rain_end_words} ночи кому-то не спалось. Кому — и зачем ему пальто Тарна?"
-    text_en: "Someone couldn't sleep after {rain_end_words} in the morning. Who — and what did they want with Tarn's coat?"
+    text_ru: После {rain_end_words} ночи кому-то не спалось. Кому — и зачем ему пальто Тарна?
+    text_en: Someone couldn't sleep after {rain_end_words} in the morning. Who — and what did they want with Tarn's coat?
     audio_ru: null
     audio_en: null
+    tone: worried
   - line_id: REACT-GATE02-3
     speaker_id: CLARA
     emotion: calm
-    tone: wry
     style: thought
     status: approved
-    text_ru: "Синоптик из меня так себе. Но ленту я дочитала."
-    text_en: "I'd make a poor weather forecaster. But I read the tape to the end."
+    text_ru: Синоптик из меня так себе. Но ленту я дочитала.
+    text_en: I'd make a poor weather forecaster. But I read the tape to the end.
     audio_ru: null
     audio_en: null
+    tone: wry
   - line_id: REACT-GATE03-1
     speaker_id: CLARA
     emotion: surprised
-    tone: surprised
     style: thought
     status: approved
-    text_ru: "До минуты. Чего ещё ждать от часовщика."
-    text_en: "To the minute. What else would you expect from a clockmaker?"
+    text_ru: До минуты. Чего ещё ждать от часовщика.
+    text_en: To the minute. What else would you expect from a clockmaker?
     audio_ru: null
     audio_en: null
+    tone: surprised
   - line_id: REACT-GATE03-2
     speaker_id: CLARA
     emotion: thoughtful
-    tone: worried
     style: thought
     status: approved
-    text_ru: "Ключ, бирка, время — всё приготовлено заранее. Он знал, что сам меня не встретит?"
-    text_en: "Key, tag, time — all arranged in advance. Did he know he wouldn't be there to meet me?"
+    text_ru: Ключ, бирка, время — всё приготовлено заранее. Он знал, что сам меня не встретит?
+    text_en: Key, tag, time — all arranged in advance. Did he know he wouldn't be there to meet me?
     audio_ru: null
     audio_en: null
+    tone: worried
   - line_id: REACT-GATE03-3
     speaker_id: CLARA
     emotion: calm
-    tone: wry
     style: thought
     status: approved
-    text_ru: "Сложить два числа — и столько попыток. Отец бы только покачал головой."
-    text_en: "Adding up two numbers — and all those tries. My father would have just shaken his head."
+    text_ru: Сложить два числа — и столько попыток. Отец бы только покачал головой.
+    text_en: Adding up two numbers — and all those tries. My father would have just shaken his head.
     audio_ru: null
     audio_en: null
-  # ======================================================================================================
-  # v1.4 (29.11.2026) — 51 запись, УТВЕРЖДЕНЫ сценаристом 29.11 (круглый стол 29.11, решения 1–3, 5–7, 11).
-  # Канон текстов — slice-01-spec.md: 4.1 (вступление-слайдшоу), 4.2.1–4.2.3 (разговоры с выбором тем), 4.3.
-  # Схема ID: DLG-GATEM-* — Марта у ворот, DLG-FOUNT-* — Вероника и Феликс у фонтана, DLG-PORCH-* — Марта
-  #   у крыльца; 001–009 вступление, 010–069 темы (десяток на тему), 090–099 прощание. Темы и подписи
-  #   кнопок (topic.<npc>.<тема>) — spec 4.2.4, people/npcs.yaml.
-  # Архив: DLG-INTRO-003/004/005 — status: draft (spec 4.1).
-  # ======================================================================================================
-  # --- Вступление-слайдшоу (spec 4.1) ---
+    tone: wry
   - line_id: DLG-INTRO-031
     speaker_id: TARN
     style: letter
     status: approved
-    text_ru: "Если меня не будет на платформе, значит, я был прав…"
-    text_en: "If I am not on the platform, then I was right…"
+    text_ru: Если меня не будет на платформе, значит, я был прав…
+    text_en: If I am not on the platform, then I was right…
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-032
     speaker_id: TARN
     style: letter
     status: approved
-    text_ru: "Сову возьмите с собой. А. Т."
-    text_en: "Bring the owl. A. T."
+    text_ru: Сову возьмите с собой. А. Т.
+    text_en: Bring the owl. A. T.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-033
@@ -1546,28 +1523,26 @@ lines:
     emotion: thoughtful
     style: letter
     status: approved
-    text_ru: "Дело Тарна. Улик: 0. Версий: уже три."
-    text_en: "The Tarn case. Clues: 0. Theories: three already."
+    text_ru: 'Дело Тарна. Улик: 0. Версий: уже три.'
+    text_en: 'The Tarn case. Clues: 0. Theories: three already.'
     audio_ru: null
     audio_en: null
-    note: почерк Клары в блокноте (карандаш), слайд С-4; без голоса
   - line_id: DLG-INTRO-030
     speaker_id: MARTHA
     emotion: upset
     style: speech
     status: approved
-    text_ru: "Госпожа Вест? Хозяина нет с ночи."
-    text_en: "Miss West? The master's been gone since last night."
+    text_ru: Госпожа Вест? Хозяина нет с ночи.
+    text_en: Miss West? The master's been gone since last night.
     audio_ru: null
     audio_en: null
-  # --- Марта у ворот (spec 4.2.1) ---
   - line_id: DLG-GATEM-001
     speaker_id: MARTHA
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Приехали. Довезти вас до крыльца?"
-    text_en: "Here we are. Shall I drive you up to the door?"
+    text_ru: Приехали. Довезти вас до крыльца?
+    text_en: Here we are. Shall I drive you up to the door?
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-002
@@ -1575,8 +1550,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: "Нет, я отсюда. Сыщик осматривает всё с самых ворот."
-    text_en: "No, I'll start here. A detective takes everything in from the gate onwards."
+    text_ru: Нет, я отсюда. Сыщик осматривает всё с самых ворот.
+    text_en: No, I'll start here. A detective takes everything in from the gate onwards.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-003
@@ -1584,8 +1559,8 @@ lines:
     emotion: surprised
     style: speech
     status: approved
-    text_ru: "Сыщик? Я думала, вы из страховой."
-    text_en: "A detective? I thought you were from the insurers."
+    text_ru: Сыщик? Я думала, вы из страховой.
+    text_en: A detective? I thought you were from the insurers.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-004
@@ -1593,8 +1568,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: "Из страховой — по службе. Сыщик — по призванию."
-    text_en: "The insurers are my job. Detective is my calling."
+    text_ru: Из страховой — по службе. Сыщик — по призванию.
+    text_en: The insurers are my job. Detective is my calling.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-020
@@ -1602,8 +1577,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: "В семь я постучала к хозяину — заперто."
-    text_en: "At seven I knocked at the master's door. Locked."
+    text_ru: В семь я постучала к хозяину — заперто.
+    text_en: At seven I knocked at the master's door. Locked.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-021
@@ -1611,8 +1586,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: "Заглянула с террасы: кабинет пуст, постель не тронута."
-    text_en: "I looked in from the terrace. The study was empty, the bed not slept in."
+    text_ru: 'Заглянула с террасы: кабинет пуст, постель не тронута.'
+    text_en: I looked in from the terrace. The study was empty, the bed not slept in.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-010
@@ -1620,8 +1595,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Марта Ленц, экономка. Хозяин велел вас встретить."
-    text_en: "Martha Lenz, housekeeper. The master told me to meet you."
+    text_ru: Марта Ленц, экономка. Хозяин велел вас встретить.
+    text_en: Martha Lenz, housekeeper. The master told me to meet you.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-030
@@ -1629,8 +1604,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: "Пятеро. Один уезжал. Записываю — пока без выводов."
-    text_en: "Five of them. One went out. Noted — no conclusions yet."
+    text_ru: Пятеро. Один уезжал. Записываю — пока без выводов.
+    text_en: Five of them. One went out. Noted — no conclusions yet.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-040
@@ -1638,8 +1613,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Сторожа у нас нет. Там хозяйские самописцы. Он говорит, ворота сами всё помнят."
-    text_en: "We've no gatekeeper. The master keeps his recorders in there. He says the gate remembers everything itself."
+    text_ru: Сторожа у нас нет. Там хозяйские самописцы. Он говорит, ворота сами всё помнят.
+    text_en: We've no gatekeeper. The master keeps his recorders in there. He says the gate remembers everything itself.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-041
@@ -1647,8 +1622,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "А дверь заперта его загадкой. Говорит: умный гость откроет сам."
-    text_en: "And the door's locked with one of his puzzles. He says a clever guest will open it."
+    text_ru: 'А дверь заперта его загадкой. Говорит: умный гость откроет сам.'
+    text_en: And the door's locked with one of his puzzles. He says a clever guest will open it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-042
@@ -1656,8 +1631,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: "Значит, умный гость приехал вовремя."
-    text_en: "Then the clever guest has arrived just in time."
+    text_ru: Значит, умный гость приехал вовремя.
+    text_en: Then the clever guest has arrived just in time.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-050
@@ -1665,8 +1640,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: "Я его только с дороги видела. Не остановилась: хозяин велел встретить поезд."
-    text_en: "I only saw it from the road. I didn't stop — the master told me to meet the train."
+    text_ru: 'Я его только с дороги видела. Не остановилась: хозяин велел встретить поезд.'
+    text_en: I only saw it from the road. I didn't stop — the master told me to meet the train.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-051
@@ -1674,8 +1649,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: "В доме про него ещё не знают."
-    text_en: "No one in the house knows about it yet."
+    text_ru: В доме про него ещё не знают.
+    text_en: No one in the house knows about it yet.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-052
@@ -1683,8 +1658,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: "Пусть пока так и будет. Я посмотрю первой."
-    text_en: "Let's keep it that way. I'll look first."
+    text_ru: Пусть пока так и будет. Я посмотрю первой.
+    text_en: Let's keep it that way. I'll look first.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-060
@@ -1692,8 +1667,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Его рука. Седьмого он сам отвёз письма на почту. Обычно туда хожу я."
-    text_en: "His hand. On the seventh he took the letters to the post himself. Usually I'm the one who goes."
+    text_ru: Его рука. Седьмого он сам отвёз письма на почту. Обычно туда хожу я.
+    text_en: His hand. On the seventh he took the letters to the post himself. Usually I'm the one who goes.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-061
@@ -1701,8 +1676,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: "Сам — ни экономке, ни секретарю. Кому в доме он не доверял?"
-    text_en: "Himself — not the housekeeper, not the secretary. Who in the house didn't he trust?"
+    text_ru: Сам — ни экономке, ни секретарю. Кому в доме он не доверял?
+    text_en: Himself — not the housekeeper, not the secretary. Who in the house didn't he trust?
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-091
@@ -1710,8 +1685,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Сторожку гляньте. Там хозяйские самописцы."
-    text_en: "Have a look in the gatehouse. The master's recorders are in there."
+    text_ru: Сторожку гляньте. Там хозяйские самописцы.
+    text_en: Have a look in the gatehouse. The master's recorders are in there.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-090
@@ -1719,8 +1694,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Пойду скажу в доме, что вы приехали. К озеру с утра никто не ходил — и пусть не ходят."
-    text_en: "I'll tell the house you've arrived. No one's been down to the lake this morning — and no one will."
+    text_ru: Пойду скажу в доме, что вы приехали. К озеру с утра никто не ходил — и пусть не ходят.
+    text_en: I'll tell the house you've arrived. No one's been down to the lake this morning — and no one will.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-092
@@ -1728,18 +1703,17 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Вероника и господин Ром выйдут к вам к фонтану."
-    text_en: "Veronica and Mr Rom will come out to meet you at the fountain."
+    text_ru: Вероника и господин Ром выйдут к вам к фонтану.
+    text_en: Veronica and Mr Rom will come out to meet you at the fountain.
     audio_ru: null
     audio_en: null
-  # --- Вероника и Феликс у фонтана (spec 4.2.2) ---
   - line_id: DLG-FOUNT-011
     speaker_id: CLARA
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: "Секретарь, который не знал о проверке. Любопытно."
-    text_en: "A secretary who didn't know about an inspection. Interesting."
+    text_ru: Секретарь, который не знал о проверке. Любопытно.
+    text_en: A secretary who didn't know about an inspection. Interesting.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FOUNT-030
@@ -1747,8 +1721,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: "Вечером я ездил в город — отправить телеграмму нотариусу. Вернулся последним автобусом."
-    text_en: "In the evening I went into town to send a telegram to the notary. I came back on the last bus."
+    text_ru: Вечером я ездил в город — отправить телеграмму нотариусу. Вернулся последним автобусом.
+    text_en: In the evening I went into town to send a telegram to the notary. I came back on the last bus.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FOUNT-090
@@ -1756,8 +1730,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Я буду в доме. Марта вам всё покажет."
-    text_en: "I'll be in the house. Martha will show you everything."
+    text_ru: Я буду в доме. Марта вам всё покажет.
+    text_en: I'll be in the house. Martha will show you everything.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FOUNT-091
@@ -1765,18 +1739,17 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: "Понадоблюсь — я при ключах и бумагах. Как всегда."
-    text_en: "If you need me, I'm with the keys and papers. As ever."
+    text_ru: Понадоблюсь — я при ключах и бумагах. Как всегда.
+    text_en: If you need me, I'm with the keys and papers. As ever.
     audio_ru: null
     audio_en: null
-  # --- Марта у крыльца (spec 4.2.3; тема «Кадка» в срезе не дана — решение 2) ---
   - line_id: DLG-PORCH-001
     speaker_id: MARTHA
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Чемодан ваш отнесу в дом. Спрашивайте, если что."
-    text_en: "I'll take your case inside. Ask if you need anything."
+    text_ru: Чемодан ваш отнесу в дом. Спрашивайте, если что.
+    text_en: I'll take your case inside. Ask if you need anything.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-020
@@ -1784,8 +1757,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Сегодня на ней ездила только я: за вами и обратно."
-    text_en: "Only I've driven it today: to fetch you and back."
+    text_ru: 'Сегодня на ней ездила только я: за вами и обратно.'
+    text_en: 'Only I''ve driven it today: to fetch you and back.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-030
@@ -1793,8 +1766,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: "Кто-то утром ходил к мосткам. Не вы?"
-    text_en: "Someone went down to the pier this morning. Not you?"
+    text_ru: Кто-то утром ходил к мосткам. Не вы?
+    text_en: Someone went down to the pier this morning. Not you?
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-031
@@ -1802,8 +1775,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: "Не я. Я ж говорила — только с дороги видела."
-    text_en: "Not me. I told you — I only saw it from the road."
+    text_ru: Не я. Я ж говорила — только с дороги видела.
+    text_en: Not me. I told you — I only saw it from the road.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-032
@@ -1811,8 +1784,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: "А кто ещё — не знаю. Спросите в доме."
-    text_en: "Who else — I couldn't say. Ask in the house."
+    text_ru: А кто ещё — не знаю. Спросите в доме.
+    text_en: Who else — I couldn't say. Ask in the house.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-040
@@ -1820,8 +1793,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "Нашли ключ? Кабинет в восточном крыле, я покажу."
-    text_en: "Found the key? The study's in the east wing. I'll show you."
+    text_ru: Нашли ключ? Кабинет в восточном крыле, я покажу.
+    text_en: Found the key? The study's in the east wing. I'll show you.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-041
@@ -1829,184 +1802,171 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: "А потом загляните ко мне на кухню. У меня со вчерашнего вечера звонок не в порядке."
-    text_en: "And look in on me in the kitchen after. My bell's been playing up since last night."
+    text_ru: А потом загляните ко мне на кухню. У меня со вчерашнего вечера звонок не в порядке.
+    text_en: And look in on me in the kitchen after. My bell's been playing up since last night.
     audio_ru: null
     audio_en: null
-  # --- Сторожка, лента, развилка (spec 4.3) ---
   - line_id: DLG-GATE-007B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "А ночи на пятнадцатое здесь нет. Она осталась только на ленте."
-    text_en: "But the night before the fifteenth isn't in here. Only the tape has it."
+    text_ru: А ночи на пятнадцатое здесь нет. Она осталась только на ленте погоды.
+    text_en: But the night before the fifteenth isn't in here. Only the weather tape has it.
     audio_ru: null
     audio_en: null
-    note: Л и Н, сразу после DLG-GLASS-001
   - line_id: DLG-GATE-007C
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Дальше страница пустая."
-    text_en: "After that, the page is blank."
+    text_ru: Дальше страница пустая.
+    text_en: After that, the page is blank.
     audio_ru: null
     audio_en: null
-    note: С, сразу после DLG-GLASS-001
   - line_id: DLG-GATE-012-E
     speaker_id: CLARA
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: "Облако с каплями — дождь: перо поднялось, значит, лило. Сетка — часы, у полуночи — число."
-    text_en: "The cloud with drops is rain: when the pen rises, it's raining. The grid is hours; at each midnight, the date."
+    text_ru: 'Облако с каплями — дождь: перо самописца поднялось, значит, лило. Сетка — часы, у полуночи — число.'
+    text_en: 'The cloud with drops is rain: when the recorder pen rises, it''s raining. The grid is hours; at each midnight, the date.'
     audio_ru: null
     audio_en: null
-    note: Л, первый крупный план ленты HS-GATE-WEATHERREC
   - line_id: DLG-GATE-012-N
     speaker_id: CLARA
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: "Два пера. Верхнее трубкой связано с дождемером за окном. Как оно пишет дождь — сверю с журналом."
-    text_en: "Two pens. The upper one has a tube running to the rain gauge outside. How it writes the rain — I'll check against the log."
+    text_ru: Два пера самописца. Верхнее трубкой связано с дождемером за окном. Как оно пишет дождь — сверю с журналом погоды.
+    text_en: Two recorder pens. The upper one has a tube running to the rain gauge outside. How it writes the rain — I'll check against the weather log.
     audio_ru: null
     audio_en: null
-    note: Н, первый крупный план ленты HS-GATE-WEATHERREC
   - line_id: DLG-GATE-012
     speaker_id: CLARA
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: "Два пера, сетка часов, число у каждой полуночи. Что пишет каждое перо — выясню."
-    text_en: "Two pens, an hour grid, a date at every midnight. What each pen writes — I'll find out."
+    text_ru: Два пера самописца, сетка часов, число у каждой полуночи. Что пишет каждое перо — выясню.
+    text_en: Two recorder pens, an hour grid, a date at every midnight. What each pen writes — I'll find out.
     audio_ru: null
     audio_en: null
-    note: С, первый крупный план ленты HS-GATE-WEATHERREC
   - line_id: DLG-GATE-013
     speaker_id: CLARA
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: "Ворота открыли в 23:10, дождь пошёл в 23:15. Если Тарн ушёл тогда — почему его пальто сухое?"
-    text_en: "The gate opened at 23:10; the rain began at 23:15. If Tarn left then — why is his coat dry?"
+    text_ru: Ворота открыли в 23:10, дождь пошёл в 23:15. Если Тарн ушёл тогда — почему его пальто сухое?
+    text_en: The gate opened at 23:10; the rain began at 23:15. If Tarn left then — why is his coat dry?
     audio_ru: null
     audio_en: null
-    note: только С, после решения PZ-GATE-02 и плашки цели, если есть CL-GATE-2310
   - line_id: DLG-ALLEY-013
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Колея — от машины Марты. Утром на станцию и обратно."
-    text_en: "Those ruts are Martha's car. To the station this morning, and back."
+    text_ru: Колея — от машины Марты. Утром на станцию и обратно.
+    text_en: Those ruts are Martha's car. To the station this morning, and back.
     audio_ru: null
     audio_en: null
-    note: зона HS-ALLEY-RUTS (VP-ALLEY-2), всегда
-  # --- Запертые двери: варианты b, c по кругу (spec 4.3, решение 11) ---
   - line_id: DLG-ALLEY-012B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Стекло крепкое, замок тоже. Сыщики двери не выбивают."
-    text_en: "Strong glass, strong lock. Detectives don't kick doors in."
+    text_ru: Стекло крепкое, замок тоже. Сыщики двери не выбивают.
+    text_en: Strong glass, strong lock. Detectives don't kick doors in.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-012C
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Снаружи не открыть. Войду через дом — с ключом."
-    text_en: "No way in from out here. I'll go in through the house — with a key."
+    text_ru: Снаружи не открыть. Войду через дом — с ключом.
+    text_en: No way in from out here. I'll go in through the house — with a key.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-005B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Без ключа от кабинета в доме мне пока делать нечего."
-    text_en: "Without the study key, there's nothing for me in the house yet."
+    text_ru: Без ключа от кабинета в доме мне пока делать нечего.
+    text_en: Without the study key, there's nothing for me in the house yet.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-005C
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Ключ, Клара. Сначала ключ."
-    text_en: "The key, Clara. Key first."
+    text_ru: Ключ, Клара. Сначала ключ.
+    text_en: The key, Clara. Key first.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-004B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Стучать без толку. Изнутри ни звука."
-    text_en: "No use knocking. Not a sound from inside."
+    text_ru: Стучать без толку. Изнутри ни звука.
+    text_en: No use knocking. Not a sound from inside.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-004C
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Даже великому сыщику нужна дверь с ручкой."
-    text_en: "Even a great detective needs a door with a handle."
+    text_ru: Даже великому сыщику нужна дверь с ручкой.
+    text_en: Even a great detective needs a door with a handle.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-002B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Дёргать замок — не метод. Нужен ключ."
-    text_en: "Rattling a padlock is not a method. I need the key."
+    text_ru: Дёргать замок — не метод. Нужен ключ.
+    text_en: Rattling a padlock is not a method. I need the key.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-002C
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Сарай никуда не денется. Ключ найдётся."
-    text_en: "The boathouse isn't going anywhere. The key will turn up."
+    text_ru: Сарай никуда не денется. Ключ найдётся.
+    text_en: The boathouse isn't going anywhere. The key will turn up.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-008B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Сад никуда не убежит."
-    text_en: "The garden won't run away."
+    text_ru: Сад никуда не убежит.
+    text_en: The garden won't run away.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-008C
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Сначала ворота и озеро. Порядок — половина метода."
-    text_en: "The gate and the lake first. Order is half the method."
+    text_ru: Сначала ворота и озеро. Порядок — половина метода.
+    text_en: The gate and the lake first. Order is half the method.
     audio_ru: null
     audio_en: null
-  # --- v1.4, тексты из spec 14.11 (утв. сценаристом 29.11; канон — spec 4.3, 4.4). DLG-PIER-011 переписана выше ---
   - line_id: DLG-PIER-030
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Под навесом сарая доски светлые, сухие. Сюда не капало."
-    text_en: "Under the boathouse eaves, the boards are pale and dry. Nothing dripped in here."
+    text_ru: Под навесом сарая доски светлые, сухие. Сюда не капало.
+    text_en: Under the boathouse eaves, the boards are pale and dry. Nothing dripped in here.
     audio_ru: null
     audio_en: null
-    note: layouts PZ-PIER-01 eave_dry (только С) — обманка для довода 2
   - line_id: DLG-PIER-031
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Тут всё промокло насквозь. А пальто?"
-    text_en: "Everything here is soaked through. And the coat?"
+    text_ru: Тут всё промокло насквозь. А пальто?
+    text_en: Everything here is soaked through. And the coat?
     audio_ru: null
     audio_en: null
-    note: layouts PZ-PIER-01 scene.intro_line_by_level — первое открытие сцены, Л и Н
   - line_id: FB-PIER01-E16
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: "Сухо — так ведь под крышей. А пальто лежит под открытым небом."
-    text_en: "Dry, yes — but that's under a roof. The coat is lying out in the open."
+    text_ru: Сухо — так ведь под крышей. А пальто лежит под открытым небом.
+    text_en: Dry, yes — but that's under a roof. The coat is lying out in the open.
     audio_ru: null
     audio_en: null
-    note: progression PZ-PIER-01 feedback_rules not_coat (довод 2 ← сухие доски под навесом)

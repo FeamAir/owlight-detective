@@ -135,6 +135,9 @@ def load_all(rep: Report) -> dict:
     data["pano_fx"] = load_yaml("world/pano_fx.yaml") if (DATA_DIR / "world" / "pano_fx.yaml").exists() else {}
     ps = DATA_DIR / "world" / "people_sprites.yaml"
     data["people_sprites"] = (load_yaml("world/people_sprites.yaml") or {}).get("sprites", []) if ps.exists() else []
+    # rework 30.11 (designer 2.3): layers of the things the player takes (tools/render_layers.sh) — the game reads them
+    il = DATA_DIR / "world" / "item_layers.yaml"
+    data["item_layers"] = (load_yaml("world/item_layers.yaml") or {}).get("items", {}) if il.exists() else {}
     npcs = DATA_DIR / "people" / "npcs.yaml"
     npc_doc = (load_yaml("people/npcs.yaml") or {}) if npcs.exists() else {}
     data["npc_anchors_src"] = npc_doc.get("anchors", []) or []
@@ -765,6 +768,37 @@ def check_ticket(d: dict, rep: Report) -> None:
                     rep.err(f"{fw}: «{x}» reads as {tt} — the answer or a usual slip (spec 5.5 п. 8)")
         for k in ("ticket.railway", "ticket.header", "ticket.fmt.duration", "ticket.fmt.duration_h", "ticket.fmt.duration_m"):
             check_string(d, rep, k, w)
+
+
+ICON_PX = 256
+
+
+def check_item_icons_and_layers(d: dict, rep: Report) -> None:
+    """Rework 30.11 (owner note 8, designer 3.3): every item of the bag has its own icon — assets/items/<inspect asset>.png,
+    256×256 with transparency (tools/render_icons.sh); the placeholder (assets/placeholder/items) is a build error.
+    Item layers (item_layers.yaml, tools/render_layers.sh): every image exists, every place names a known item,
+    document or decoy, every target is a known viewpoint or a close-up with its picture."""
+    from PIL import Image
+    for iid, it in d["items"].items():
+        asset = (it.get("inspect") or {}).get("asset")
+        p = GAME_DIR / "assets" / "items" / f"{asset}.png"
+        if not asset or not p.exists():
+            rep.err(f"item {iid}: no icon of its own (assets/items/{asset}.png — tools/render_icons.sh); the placeholder is not allowed")
+            continue
+        with Image.open(p) as im:
+            if im.size != (ICON_PX, ICON_PX) or im.mode != "RGBA":
+                rep.err(f"item {iid}: icon {p.name} must be {ICON_PX}×{ICON_PX} RGBA, got {im.size} {im.mode}")
+    for iid, ent in (d.get("item_layers") or {}).items():
+        known = iid in d["items"] or iid in d["documents"] or iid in d["snapshots"] or iid.startswith("DECOY-")
+        if not known:
+            rep.warn(f"item_layers: {iid} is not an item, document or snapshot yet (layer kept for the screens)")
+        for sh in ent.get("shown_in", []):
+            if not (GAME_DIR / "assets" / "layers" / f"{sh.get('image')}.png").exists():
+                rep.err(f"item_layers {iid}: image {sh.get('image')} missing (tools/render_layers.sh)")
+            if "vp" in sh and sh["vp"] not in d["viewpoints"]:
+                rep.err(f"item_layers {iid}: unknown viewpoint {sh['vp']}")
+            if "closeup" in sh and not (GAME_DIR / "assets" / "cu" / f"{sh['closeup']}.jpg").exists():
+                rep.err(f"item_layers {iid}: close-up {sh['closeup']} has no picture (tools/render_closeups.sh)")
 
 
 def check_closeups_and_people(d: dict, rep: Report) -> None:
@@ -1668,6 +1702,7 @@ def main() -> int:
     check_puzzle_values(d, rep)
     check_ticket(d, rep)
     check_closeups_and_people(d, rep)
+    check_item_icons_and_layers(d, rep)
     check_npcs(d, rep)
     check_solve_flow(d, rep)
     check_lines_against_spec(d, rep)
