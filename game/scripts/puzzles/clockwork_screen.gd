@@ -46,9 +46,20 @@ func _reset_restore(snap: Variant) -> void:
 
 func _reset_stage() -> void:
 	if int(pr["stage"]) == 1:
-		pr["bob"] = 0; pr["wheel"] = null; pr["anchor"] = null; pr["dir"] = "up"; pr["spring"] = null; pr["fork"] = null
+		var sl := ClockworkLogic.slots(_v, pr)     # only the current parts stage; a done one stays
+		if sl.has("bob"):
+			pr["bob"] = 0
+		if sl.has("wheel"):
+			pr["wheel"] = null
+		if sl.has("anchor"):
+			pr["anchor"] = null
+			pr["dir"] = "up"
+		if sl.has("spring"):
+			pr["spring"] = null
+		if sl.has("fork"):
+			pr["fork"] = null
 	else:
-		pr["wound"] = []; pr["pushed"] = false; pr["minute12"] = false
+		pr["wound"] = []; pr["pushed"] = false; pr["minute12"] = false; pr["seq"] = []
 	refresh_reset()
 	redraw()
 
@@ -56,9 +67,23 @@ func _reset_stage() -> void:
 var _lever: Button
 
 
+const STAGE_KEYS := {"mechanism": "pz.hall01.stage1", "suspension": "pz.hall01.stage_hang", "going": "pz.hall01.stage_train"}
+var _release: Button
+
+
+## The stages of this level (v2.0 5.10): easy / normal «Механизм», «Голос»; hard «Подвес», «Ход», «Голос».
+func node_stages() -> Array:
+	var by: Variant = node().get("stages_by_level", {}).get(level())
+	return Array(by) if typeof(by) == TYPE_ARRAY else Array(node().get("stages", []))
+
+
 func _stage_ui() -> void:
+	if not pr.has("part"):                   # an old save: the parts stage counter
+		pr["part"] = 0
+		pr["seq"] = []
 	if int(pr["stage"]) == 1:
-		set_title(Game.t("pz.hall01.title") + " · " + Game.t("pz.hall01.stage1"))
+		var st := ClockworkLogic.part_stage(_v, pr)
+		set_title(Game.t("pz.hall01.title") + " · " + Game.t(str(STAGE_KEYS.get(st, "pz.hall01.stage1"))))
 		if _lever == null:
 			_lever = add_action_button(Game.t("pz.hall01.start"), 300)
 			_lever.pressed.connect(start)
@@ -66,6 +91,10 @@ func _stage_ui() -> void:
 		set_title(Game.t("pz.hall01.title") + " · " + Game.t("pz.hall01.stage2"))
 		if _lever:
 			_lever.visible = false
+		if ClockworkLogic.voice_strict(_v) and _release == null and not _done:
+			# hard: the lever behind the dial — «отпустить стопор боя» (the back of the note, ③)
+			_release = add_action_button(Game.t("pz.hall01.release"), 340)
+			_release.pressed.connect(release)
 	redraw()
 
 
@@ -113,11 +142,13 @@ func set_spring(id: String) -> void:
 func start() -> void:
 	if _done or int(pr["stage"]) != 1 or locked():
 		return
+	var done_idx := int(pr.get("part", 0))
 	var r := ClockworkLogic.start(_v, pr)
 	if r["ok"]:
 		right_action()
 		Audio.play("clock_step")
-		stage_done(str(node()["stages"][0].get("logic_line", "")))
+		var ns := node_stages()
+		stage_done(str(ns[mini(done_idx, ns.size() - 1)].get("logic_line", "")))
 		_stage_ui()
 	else:
 		Audio.play("clock_wrong")
@@ -133,34 +164,63 @@ func start() -> void:
 func wind(hole: int) -> void:
 	if _done or locked():
 		return
-	ClockworkLogic.wind(_v, pr, hole)
+	if ClockworkLogic.voice_strict(_v):
+		# hard: the hole of the going train (the first) and of the strike (the second) — the order matters
+		var hs := ClockworkLogic.holes(_v)
+		if int(pr["stage"]) == 2 and hs.has(hole):
+			if not pr["wound"].has(hole):
+				pr["wound"].append(hole)
+			ClockworkLogic.voice_action(_v, pr, "wind_going" if hole == int(hs[0]) else "wind_strike")
+	else:
+		ClockworkLogic.wind(_v, pr, hole)
 	Audio.play("lock_drum")
 	refresh_reset()
 	redraw()
 
 
 func push() -> void:
-	if _done:
-		return
+	if _done or locked() or ClockworkLogic.voice_strict(_v):
+		return                                # hard: the pendulum goes when the strike stop is released
 	var r := ClockworkLogic.push(_v, pr)
 	_after(r)
 
 
 func set_hand(hand: String) -> void:
-	if _done:
+	if _done or locked():
+		return
+	if ClockworkLogic.voice_strict(_v):
+		if hand == "minute":
+			_after(ClockworkLogic.voice_action(_v, pr, "minute_to_12"))
+		else:
+			_after({"ok": false, "rule": "hour_hand", "done": false})
 		return
 	var r := ClockworkLogic.set_hand(_v, pr, hand)
 	_after(r)
 
 
+## Hard «Голос», ③: release the strike stop behind the dial.
+func release() -> void:
+	if _done or locked() or int(pr["stage"]) != 2:
+		return
+	ClockworkLogic.voice_action(_v, pr, "release_strike_stop")
+	Audio.play("clock_step")
+	refresh_reset()
+	redraw()
+
+
 func _after(r: Dictionary) -> void:
 	if r["done"]:
-		Game.state.note_line(str(node()["stages"][1].get("logic_line", "")))
+		var ns := node_stages()
+		Game.state.note_line(str(ns[ns.size() - 1].get("logic_line", "")))
 		Audio.play("clock_melody")
 		finish()
 	elif r["rule"] != "":
 		Audio.play("clock_wrong")
 		wrong(r["rule"])
+		if level() != "easy":
+			if ClockworkLogic.voice_strict(_v):
+				_reset_stage()                  # hard: the order starts over
+			lock_pause()
 	else:
 		hide_card()
 	redraw()
@@ -183,14 +243,26 @@ func mark_pos(m: int) -> Vector2:
 
 func _tray_items() -> Array:
 	var out: Array = []
+	var sl := ClockworkLogic.slots(_v, pr)          # hard: only the parts of «Подвес» or of «Ход»
+	if not sl.has("wheel"):
+		return _tray_rest(sl)
 	for w in _v.get("wheels", []):
 		out.append({"kind": "wheel", "id": str(w)})
-	for f in _v.get("forks", []):
-		out.append({"kind": "fork", "id": str(f)})
-	for a in _v.get("anchors", []):
-		out.append({"kind": "anchor", "id": str(a)})
-	for s in _v.get("springs", []):
-		out.append({"kind": "spring", "id": str(s)})
+	out.append_array(_tray_rest(sl))
+	return out
+
+
+func _tray_rest(sl: Array) -> Array:
+	var out: Array = []
+	if sl.has("fork"):
+		for f in _v.get("forks", []):
+			out.append({"kind": "fork", "id": str(f)})
+	if sl.has("anchor"):
+		for a in _v.get("anchors", []):
+			out.append({"kind": "anchor", "id": str(a)})
+	if sl.has("spring"):
+		for s in _v.get("springs", []):
+			out.append({"kind": "spring", "id": str(s)})
 	return out
 
 
@@ -273,7 +345,9 @@ func _draw_board() -> void:
 	if _v.get("spring_target") != null:
 		_spring(Vector2(sc.position.x + 300, y + 120), str(_v["spring_target"]), UiKit.INK)
 	board.draw_string(font, Vector2(sc.position.x + 20, sc.end.y - 20), Game.t("pz.hall01.scheme"), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiKit.WALNUT)
-	draw_stage_dots(board, Vector2(sc.end.x + 30, 104), mini(int(pr["stage"]) - 1, 2), 2)
+	var n_st := ClockworkLogic.stages(_v).size()
+	var done_st := n_st if _done else (int(pr.get("part", 0)) if int(pr["stage"]) == 1 else n_st - 1)
+	draw_stage_dots(board, Vector2(sc.end.x + 30, 104), done_st, n_st)
 	if int(pr["stage"]) == 1:
 		var top := _rod_top()
 		board.draw_line(top, top + Vector2(0, 120 + n * 52), Color(0.7, 0.6, 0.35), 6.0)

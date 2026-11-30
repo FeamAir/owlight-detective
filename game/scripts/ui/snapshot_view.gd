@@ -41,6 +41,9 @@ func turn() -> void:
 	_pic.queue_redraw()
 
 
+var _tex_rect: TextureRect
+
+
 func _draw_pic() -> void:
 	var s := _pic.size
 	var side := minf(s.x, s.y)
@@ -53,7 +56,21 @@ func _draw_pic() -> void:
 		if tex == null and not asset.begins_with("snap_"):
 			tex = Game.data.texture(kind, asset)
 	if tex != null:
-		_pic.draw_texture_rect(tex, r, false)
+		# a picture file is shown by a TextureRect (draw_texture_rect drew item icons as white squares on the
+		# software GL renderer — the same fix as RewardView); the turn is the rect's rotation around its centre
+		if _tex_rect == null:
+			_tex_rect = TextureRect.new()
+			_tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			_tex_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			_tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_pic.add_child(_tex_rect)
+		_tex_rect.texture = tex
+		_tex_rect.size = r.size
+		_tex_rect.position = c - r.size * 0.5
+		_tex_rect.pivot_offset = r.size * 0.5
+		_tex_rect.rotation = rotation_q * PI / 2.0
+		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	else:
 		Zone2Draw.snapshot_draw(_pic, Game.data, snap_id, Game.state.difficulty, Game.lang(), r)
 	_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

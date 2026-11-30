@@ -39,11 +39,15 @@ var _things: Control
 ## A taken thing is gone from the close-up at once.
 func refresh_layers() -> void:
 	if _things:
-		_things.queue_redraw()
+		_place_things()
 
 
-func _draw_things() -> void:
-	if _bg == null or _bg.texture == null:
+## The things still lying here — TextureRects over the picture (draw_texture_rect drew mipmapped PNG layers white on
+## the software GL renderer, see RewardView).
+func _place_things() -> void:
+	for ch in _things.get_children():
+		ch.queue_free()
+	if _bg == null or _bg.texture == null or size.x <= 0.0:
 		return
 	var ts := _bg.texture.get_size()
 	var ss := size
@@ -54,8 +58,14 @@ func _draw_things() -> void:
 		if not ResourceLoader.exists(path):
 			continue
 		var r: Array = L.get("rect", [0, 0, 0, 0])
-		var dst := Rect2(pic.position + Vector2(float(r[0]), float(r[1])) * pic.size, Vector2(float(r[2]), float(r[3])) * pic.size)
-		_things.draw_texture_rect(load(path) as Texture2D, dst, false)
+		var tr := TextureRect.new()
+		tr.texture = load(path) as Texture2D
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.position = pic.position + Vector2(float(r[0]), float(r[1])) * pic.size
+		tr.size = Vector2(float(r[2]), float(r[3])) * pic.size
+		_things.add_child(tr)
 
 
 func _ready() -> void:
@@ -72,8 +82,8 @@ func _ready() -> void:
 	_things = Control.new()                 # v2.0-C.1: the things still lying here (item_layers.yaml)
 	UiKit.full_rect(_things)
 	_things.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_things.draw.connect(_draw_things)
 	add_child(_things)
+	_things.resized.connect(_place_things)
 	_layer = Control.new()
 	UiKit.full_rect(_layer)
 	_layer.mouse_filter = Control.MOUSE_FILTER_PASS

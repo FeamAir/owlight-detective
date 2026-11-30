@@ -80,3 +80,4 @@ strings:
   nb.tab.chapter:          { ru: "Глава 1", en: "Chapter 1" }
   nb.tab.bag:              { ru: "Сумка", en: "Bag" }
   pz.liv03.found:          { ru: "Найдено: {n}", en: "Found: {n}" }
+  pz.hall01.release:       { ru: "Отпустить стопор боя", en: "Release the strike stop" }

@@ -372,6 +372,9 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	tw2.tween_property(_fade, "color:a", 0.0, FADE)
 	await tw2.finished
 	_busy = false
+	for t in Game.state.get_meta("hook_toasts", []):
+		_toast_queue.append(Game.t(str(t)))              # the typewriter behind Felix's door falls silent
+	Game.state.set_meta("hook_toasts", [])
 	say(lines + enter_lines)
 	Game.state_changed.emit()
 
@@ -476,6 +479,10 @@ func _handle(res: Dictionary) -> void:
 func talk_to(npc_id: String) -> void:
 	var pl := NpcLogic.placement(Game.data, npc_id, NpcLogic.where(Game.state, npc_id))
 	if pl.is_empty():
+		return
+	var hk := Zone2.reactions(Game.state, "talk", npc_id)    # v2.0 «Дом живёт»: Veronica speaks first
+	if not hk["lines"].is_empty():
+		say(hk["lines"])
 		return
 	open_dialog(str(pl.get("dialog", "")), npc_id)
 
@@ -646,6 +653,7 @@ func _on_solved(pz: String) -> void:
 	for g in up["given"]:
 		_toast_given(g)
 	lines.append_array(up["lines"])
+	lines.append_array(Zone2.reactions(Game.state, "solved", pz)["lines"])   # v2.0 «Дом живёт»: the clock strikes
 	var asl: Dictionary = node.get("after_solved_line", {})
 	if not asl.is_empty() and Game.state.difficulty in Array(asl.get("levels", [])) and Game.state.has(str(asl.get("when", ""))):
 		lines.append(str(asl["line"]))     # CASE-01, normal: the bell card was tried in S4 (FB-CASE01-N2)

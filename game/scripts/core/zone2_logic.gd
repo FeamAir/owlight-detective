@@ -305,3 +305,31 @@ static func sediment_desc(st: GameState) -> String:
 	var v := st.data.values("PZ-STUDY-01", st.difficulty)
 	var branch := "teapot" if st.has("sample.teapot") else "cup"
 	return str(v.get("item_desc", {}).get(branch, "item.sediment_jar.desc"))
+
+
+# ------------------------------------------------------------ v2.0 «Дом живёт» (texts 4.7)
+
+## One-time reactions of the house (slice_02.yaml house_reactions) for a trigger: on = enter / talk / solved / tap,
+## key = the viewpoint / npc / puzzle / hotspot. Returns {lines, toasts}; at most one reaction per call (the next one
+## waits). Marks hook.<id>.
+static func reactions(st: GameState, on: String, key: String) -> Dictionary:
+	var out := {"lines": [], "toasts": []}
+	if on == "enter":
+		st.line_cycle["enter." + key] = int(st.line_cycle.get("enter." + key, 0)) + 1
+	for r in slice2(st.data).get("house_reactions", []):
+		if str(r.get("on", "")) != on or st.has("hook." + str(r["id"])):
+			continue
+		var k := str(r.get({"enter": "vp", "talk": "npc", "solved": "pz", "tap": "hotspot"}.get(on, "vp"), ""))
+		if k != key:
+			continue
+		if r.has("enter_count") and int(st.line_cycle.get("enter." + key, 0)) < int(r["enter_count"]):
+			continue
+		if not st.cond_ok(r.get("when")):
+			continue
+		st.set_flag("hook." + str(r["id"]))
+		for ln in r.get("lines", []):
+			out["lines"].append(str(ln))
+		if r.get("toast") != null:
+			out["toasts"].append(str(r["toast"]))
+		break
+	return out

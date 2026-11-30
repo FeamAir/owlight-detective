@@ -71,3 +71,18 @@ events:
   - { id: EV-P21-READY,     kind: progression, requires: { all_of: [PZ-CASE-01] } }
   - { id: EV-P21,           kind: npc }        # Вероника пустила наверх (тема VERONICA.notstroll)
   - { id: EV-ZONE2-END,     kind: zone_end }
+
+# v2.0 «Дом живёт» (texts 4.7, writer.md 3): one-time reactions to Clara's finds. engine: the person speaks first
+#   when Clara next comes into their viewpoint after the event (on: enter), or touches them (on: talk), or at once
+#   after a puzzle (on: solved); one reaction per entry (the next one waits for the next entry). enter_count — the
+#   n-th entry into the viewpoint. toast — a subtitle string (the typewriter falls silent), not a line.
+house_reactions:
+  - { id: HOOK-001, on: enter, vp: VP-KIT-1,  when: taken.IT-JAR,          lines: [DLG-HOOK-001] }
+  - { id: HOOK-002, on: enter, vp: VP-KIT-1,  when: solved.PZ-KIT-01,      lines: [DLG-HOOK-002] }
+  - { id: HOOK-003, on: talk,  npc: VERONICA, when: solved.PZ-LIV-01,      lines: [DLG-HOOK-003] }
+  - { id: HOOK-004, on: enter, vp: VP-HALL-1, when: has.IT-PENDULUM-BOB,   lines: [DLG-HOOK-004] }
+  - { id: HOOK-005, on: solved, pz: PZ-HALL-01,                           lines: [DLG-HOOK-005, DLG-HOOK-006, DLG-HOOK-007] }
+  - { id: HOOK-009, on: enter, vp: VP-KIT-1,  enter_count: 3,             lines: [DLG-HOOK-009] }
+  - { id: HOOK-010, on: enter, vp: VP-HALL-1, when: [solved.PZ-CASE-01, { not_flag: ev.EV-P21 }], lines: [DLG-HOOK-010] }
+  - { id: HOOK-011, on: tap,   hotspot: HS-DIN-BILLIARDDOOR, when: solved.PZ-HALL-01, lines: [DLG-HOOK-011] }
+  - { id: TYPEWRITER, on: enter, vp: VP-CORR-1, when: solved.PZ-STUDY-03, toast: sfx.felix.typewriter_stop }

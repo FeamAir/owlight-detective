@@ -149,6 +149,10 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 			_boundary(st, hs_id, res)
 		_:
 			Zone2.tap_kind(st, hs_id, a, res)          # zone 2: take, door, zone_end, door_dialog
+	if str(res["kind"]) in ["line", "locked"]:
+		var hk := Zone2.reactions(st, "tap", hs_id)      # v2.0 «Дом живёт»: Julian behind the door after the clock
+		if not hk["lines"].is_empty():
+			res["lines"] = hk["lines"]
 	_after_tap(st, res, hs_id)
 	return res
 
@@ -324,6 +328,10 @@ static func enter_viewpoint(st: GameState, vp_id: String) -> Array:
 		lines.append(eo["line"])
 	elif eo != null and first and st.cond_ok(eo):
 		st.set_flag("once." + vp_id)
+	if Zone2.in_house(st):
+		var hk := Zone2.reactions(st, "enter", vp_id)      # v2.0 «Дом живёт»
+		lines.append_array(hk["lines"])
+		st.set_meta("hook_toasts", hk["toasts"])
 	return lines
 
 

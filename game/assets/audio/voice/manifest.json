@@ -16,16 +16,16 @@
    "bytes": 19937
   },
   "en/DLG-ALLEY-002": {
-   "hash": "107f4d6fcd4d4b4e",
+   "hash": "b2eee63b1ea54047",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The water sits level with the overflow hole. The rain hasn't changed it.",
-   "dur": 4.49,
-   "bytes": 23236
+   "text": "The water sits level with the overflow hole. Anything extra drains off — the level stays put.",
+   "dur": 6.12,
+   "bytes": 31387
   },
   "en/DLG-ALLEY-003": {
    "hash": "8b9954c5b6fc832c",
@@ -38,18 +38,6 @@
    "text": "Full to overflowing. When was it last emptied?",
    "dur": 3.5,
    "bytes": 18221
-  },
-  "en/DLG-ALLEY-003B": {
-   "hash": "f555512f6a3ee123",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "Martha emptied it at eight last night. And now it's overflowing.",
-   "dur": 4.13,
-   "bytes": 21358
   },
   "en/DLG-ALLEY-004": {
    "hash": "45825c35943adb88",
@@ -279,6 +267,18 @@
    "dur": 4.34,
    "bytes": 22589
   },
+  "en/DLG-BARREL-001": {
+   "hash": "e355e754668c482a",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Martha emptied the barrel by the fountain at eight in the evening. By morning it was brimming over.",
+   "dur": 5.76,
+   "bytes": 28679
+  },
   "en/DLG-BILJ-005": {
    "hash": "3d00c3dcd2c5abee",
    "speaker": "JULIAN",
@@ -315,6 +315,30 @@
    "dur": 4.19,
    "bytes": 21573
   },
+  "en/DLG-BILJ-006": {
+   "hash": "389c623214aeb120",
+   "speaker": "JULIAN",
+   "style": "speech",
+   "voice": "bdl",
+   "rate": 108,
+   "pitch": 132,
+   "lufs": -18.0,
+   "text": "Uncle drank his tea and turned in early, in his alcove. Then went out on his own in the morning — he's up before dawn.",
+   "dur": 6.36,
+   "bytes": 34768
+  },
+  "en/DLG-BILJ-008": {
+   "hash": "3e9591d8bd5d9cb6",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "Julian, what do you think happened to your uncle?",
+   "dur": 3.13,
+   "bytes": 17245
+  },
   "en/DLG-BILJ-031": {
    "hash": "83ca68e3e6695ecd",
    "speaker": "JULIAN",
@@ -326,18 +350,6 @@
    "text": "About half past eleven Felix looked in. Soaked. 'Just off the bus.'",
    "dur": 4.38,
    "bytes": 26062
-  },
-  "en/DLG-CASE-010": {
-   "hash": "79df45e9c5f261b1",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "I'll show Veronica everything at once — when I know what Tarn left me in the study.",
-   "dur": 5.03,
-   "bytes": 25984
   },
   "en/DLG-CLIP-001": {
    "hash": "e0d1bc16ca2540b8",
@@ -412,40 +424,52 @@
    "bytes": 18830
   },
   "en/DLG-CORR-010": {
-   "hash": "8cd7545bc7891e90",
+   "hash": "e2b6a4bfff59e69d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The secretary's office. Locked; papers rustling behind the door.",
-   "dur": 4.49,
-   "bytes": 23447
+   "text": "The door beside Tarn's study. I knock — no answer. Papers rustle inside.",
+   "dur": 5.56,
+   "bytes": 28691
   },
   "en/DLG-CORR-010B": {
-   "hash": "ff70e98e3ace12b5",
+   "hash": "942470b455f00f9a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Felix is in. Tarn's study first.",
-   "dur": 2.89,
-   "bytes": 16155
+   "text": "The rustling stops for a moment. Then starts again.",
+   "dur": 3.59,
+   "bytes": 19442
   },
   "en/DLG-CORR-010C": {
-   "hash": "3a55ad28659706e2",
+   "hash": "bf1723c5fa860e2d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Keys all go to him. This door's included, naturally.",
-   "dur": 4.12,
-   "bytes": 21786
+   "text": "Someone's working. Tarn's study first.",
+   "dur": 3.09,
+   "bytes": 16753
+  },
+  "en/DLG-CORR-020": {
+   "hash": "e4c487b67e48624a",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "Mr Rom?",
+   "dur": 1.17,
+   "bytes": 7805
   },
   "en/DLG-DIN-001": {
    "hash": "5792ca5e601f8f00",
@@ -484,28 +508,28 @@
    "bytes": 22622
   },
   "en/DLG-DIN-101": {
-   "hash": "51fa81538e080f0f",
+   "hash": "13c3ef8915a6b7af",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The dresser's lower door: a lock of three patterned rings. Like the borders on the cups.",
-   "dur": 5.09,
-   "bytes": 26560
+   "text": "The dresser's lower door: a lock of three patterned rings. Like the patterns on the cups.",
+   "dur": 5.19,
+   "bytes": 26978
   },
   "en/DLG-DIN-102": {
-   "hash": "0099c777c4538ebd",
+   "hash": "ec66521cf4f1d22f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Five cups, each with its own border. The sixth saucer is empty.",
-   "dur": 4.68,
-   "bytes": 24748
+   "text": "Five cups, each with its own pattern round the rim — a border. The sixth saucer is empty.",
+   "dur": 5.96,
+   "bytes": 30951
   },
   "en/DLG-DIN-103": {
    "hash": "8eb2ddf81b9f9eef",
@@ -520,16 +544,16 @@
    "bytes": 24302
   },
   "en/DLG-DIN-104": {
-   "hash": "b8ef2bd1cd051857",
+   "hash": "23b1b917e26ce355",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The door's open. The velvet's bare — the key's with me.",
-   "dur": 3.43,
-   "bytes": 18672
+   "text": "Behind the door, a velvet-lined compartment. In it, a key with a square head. The kind that fits a clock face.",
+   "dur": 6.76,
+   "bytes": 34904
   },
   "en/DLG-DIN-105": {
    "hash": "452cbc0cd10febe5",
@@ -543,29 +567,77 @@
    "dur": 3.7,
    "bytes": 19691
   },
+  "en/DLG-DIN-106": {
+   "hash": "53d308dad7b17bb5",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The compartment's empty. The winding key is in my bag.",
+   "dur": 3.66,
+   "bytes": 19449
+  },
+  "en/DLG-DIN-107": {
+   "hash": "f35988b24ea934df",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Under the key, a folded sheet with a drawing of a clock. A manual?",
+   "dur": 4.32,
+   "bytes": 22799
+  },
+  "en/DLG-END2-010": {
+   "hash": "971e244cf600ce16",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The key fits. I'll look in the library once I've got to the bottom of that night.",
+   "dur": 4.46,
+   "bytes": 23567
+  },
+  "en/DLG-END2-011": {
+   "hash": "0522f4cbdd82c8da",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "I can go up now. But the hall clock is silent — that comes first.",
+   "dur": 4.32,
+   "bytes": 23349
+  },
   "en/DLG-FELIX-001": {
-   "hash": "59f5c3b9e5fe8032",
+   "hash": "378b3c429fb2b123",
    "speaker": "FELIX",
    "style": "speech",
    "voice": "alan",
    "rate": 104,
    "pitch": 103,
    "lufs": -18.0,
-   "text": "You got it open? The master didn't give even me the code to the box.",
-   "dur": 4.01,
-   "bytes": 21996
+   "text": "You got it open? The master didn't give even me the code to the key box.",
+   "dur": 4.28,
+   "bytes": 23087
   },
   "en/DLG-FELIX-002": {
-   "hash": "4b97006290bcaf60",
+   "hash": "294efc0981c7d354",
    "speaker": "CLARA",
    "style": "speech",
    "voice": "slt",
    "rate": 100,
    "pitch": 110,
    "lufs": -18.0,
-   "text": "The box was waiting for the guest off the train.",
-   "dur": 2.62,
-   "bytes": 15283
+   "text": "The box in the gatehouse was waiting for the guest off the train. Me.",
+   "dur": 3.95,
+   "bytes": 21298
   },
   "en/DLG-FELIX-003": {
    "hash": "054ce30a1dc66e2f",
@@ -674,6 +746,30 @@
    "text": "Forgive me. I'd rather not think about it.",
    "dur": 3.03,
    "bytes": 17127
+  },
+  "en/DLG-FELIX-023": {
+   "hash": "93c318b184a450b4",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "And what do you think, Mr Rom?",
+   "dur": 2.22,
+   "bytes": 13042
+  },
+  "en/DLG-FELIX-024": {
+   "hash": "12516233d1915d27",
+   "speaker": "FELIX",
+   "style": "speech",
+   "voice": "alan",
+   "rate": 104,
+   "pitch": 103,
+   "lufs": -18.0,
+   "text": "Went for a walk, as ever. He goes down to the lake every day. And nobody's been down to the pier since — not in this damp.",
+   "dur": 7.28,
+   "bytes": 38388
   },
   "en/DLG-FELIX-030": {
    "hash": "4a8fcbaa782ab286",
@@ -916,40 +1012,40 @@
    "bytes": 30725
   },
   "en/DLG-GATE-006": {
-   "hash": "7dd9cc3f787f5296",
+   "hash": "617a35c1afac2d8d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "A rain gauge and a wind vane. The tape runs right up to this morning.",
-   "dur": 4.33,
-   "bytes": 22312
+   "text": "The weather recorder: a rain gauge and a wind vane. The tape runs right up to this morning.",
+   "dur": 5.65,
+   "bytes": 28574
   },
   "en/DLG-GATE-007": {
-   "hash": "269377fe8fd60bc0",
+   "hash": "45882ae4a6b3db03",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Tarn's hand. He copied the tape out here every evening. The last entry is for the fourteenth.",
-   "dur": 6.43,
-   "bytes": 32473
+   "text": "Tarn's hand. He copied the weather tape out here every evening. The last entry is for the fourteenth.",
+   "dur": 6.75,
+   "bytes": 33918
   },
   "en/DLG-GATE-007B": {
-   "hash": "a437a16a6a500995",
+   "hash": "7bc0382832d92f4b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "But the night before the fifteenth isn't in here. Only the tape has it.",
-   "dur": 4.18,
-   "bytes": 21940
+   "text": "But the night before the fifteenth isn't in here. Only the weather tape has it.",
+   "dur": 4.37,
+   "bytes": 22756
   },
   "en/DLG-GATE-007C": {
    "hash": "5fa97a95424f8424",
@@ -988,16 +1084,16 @@
    "bytes": 17712
   },
   "en/DLG-GATE-010": {
-   "hash": "763389227944ec74",
+   "hash": "ec24f187f753e814",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The coat is dry. And the tape remembers the night.",
-   "dur": 3.21,
-   "bytes": 17579
+   "text": "The coat is dry. And the weather tape remembers the night.",
+   "dur": 3.41,
+   "bytes": 18448
   },
   "en/DLG-GATE-011": {
    "hash": "06c5841ffae2b1d6",
@@ -1012,40 +1108,40 @@
    "bytes": 13374
   },
   "en/DLG-GATE-012": {
-   "hash": "88a5c20759dff4d6",
+   "hash": "8df9b3305de4f35f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Two pens, an hour grid, a date at every midnight. What each pen writes — I'll find out.",
-   "dur": 5.53,
-   "bytes": 28656
+   "text": "Two recorder pens, an hour grid, a date at every midnight. What each pen writes — I'll find out.",
+   "dur": 6.07,
+   "bytes": 31287
   },
   "en/DLG-GATE-012-E": {
-   "hash": "667758654d0e3e77",
+   "hash": "659c895202dd23b8",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The cloud with drops is rain: when the pen rises, it's raining. The grid is hours; at each midnight, the date.",
-   "dur": 6.88,
-   "bytes": 34543
+   "text": "The cloud with drops is rain: when the recorder pen rises, it's raining. The grid is hours; at each midnight, the date.",
+   "dur": 7.41,
+   "bytes": 37249
   },
   "en/DLG-GATE-012-N": {
-   "hash": "2fe9ae1af862a3eb",
+   "hash": "171aea29f2a7065b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Two pens. The upper one has a tube running to the rain gauge outside. How it writes the rain — I'll check against the log.",
-   "dur": 7.42,
-   "bytes": 37685
+   "text": "Two recorder pens. The upper one has a tube running to the rain gauge outside. How it writes the rain — I'll check against the weather log.",
+   "dur": 8.3,
+   "bytes": 41530
   },
   "en/DLG-GATE-013": {
    "hash": "a4d4c4460992034e",
@@ -1396,16 +1492,16 @@
    "bytes": 16206
   },
   "en/DLG-HALL-010": {
-   "hash": "67a2b1a27ef3889e",
+   "hash": "35a247c487887540",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The big clock is silent. No bob on the pendulum, no winding key.",
-   "dur": 4.75,
-   "bytes": 24367
+   "text": "The big clock is silent. The pendulum has lost its bob; there's no winding key in the dial.",
+   "dur": 5.99,
+   "bytes": 30638
   },
   "en/DLG-HALL-010B": {
    "hash": "0a84e8debddd416d",
@@ -1586,6 +1682,150 @@
    "text": "My case. It can wait until I know where I'm sleeping.",
    "dur": 3.57,
    "bytes": 19241
+  },
+  "en/DLG-HALL-019": {
+   "hash": "243752134f342573",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The clock has stopped. The pendulum has no bob.",
+   "dur": 3.3,
+   "bytes": 17999
+  },
+  "en/DLG-HALL-020": {
+   "hash": "19c234788cc760ba",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "A tray slides out of the base: a key, a punched card, a brass feather and a note.",
+   "dur": 4.95,
+   "bytes": 26009
+  },
+  "en/DLG-HOOK-001": {
+   "hash": "022e0079b01437ed",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Took the jar? Go ahead. Just tell me after what's in it.",
+   "dur": 4.42,
+   "bytes": 22499
+  },
+  "en/DLG-HOOK-002": {
+   "hash": "34684a6e690143ea",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Ringing again… Forty years that board never once broke. Not once.",
+   "dur": 5.08,
+   "bytes": 25069
+  },
+  "en/DLG-HOOK-003": {
+   "hash": "37335e2dfb7ff466",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 112,
+   "pitch": 112,
+   "lufs": -18.0,
+   "text": "Was that you knocking about at the fireplace? Father doesn't like it touched.",
+   "dur": 4.77,
+   "bytes": 21753
+  },
+  "en/DLG-HOOK-004": {
+   "hash": "a3952daf17e1d8a0",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 112,
+   "pitch": 112,
+   "lufs": -18.0,
+   "text": "You opened the box? He showed me its secret when I was six. I'd long forgotten.",
+   "dur": 5.27,
+   "bytes": 22828
+  },
+  "en/DLG-HOOK-005": {
+   "hash": "16b27cacfb79f2e3",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Going again! The master would…",
+   "dur": 2.57,
+   "bytes": 13778
+  },
+  "en/DLG-HOOK-006": {
+   "hash": "9487f09b903965ce",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 112,
+   "pitch": 112,
+   "lufs": -18.0,
+   "text": "For a second I thought it was him.",
+   "dur": 2.13,
+   "bytes": 10924
+  },
+  "en/DLG-HOOK-007": {
+   "hash": "e51be47c30a9e149",
+   "speaker": "FELIX",
+   "style": "speech",
+   "voice": "alan",
+   "rate": 104,
+   "pitch": 103,
+   "lufs": -18.0,
+   "text": "The clock? Remarkable. The master never let anyone touch it.",
+   "dur": 4.38,
+   "bytes": 23725
+  },
+  "en/DLG-HOOK-009": {
+   "hash": "a239a0ef6db08ba2",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "I'll cook lunch all the same. He'll come back — and nothing to eat.",
+   "dur": 4.54,
+   "bytes": 22483
+  },
+  "en/DLG-HOOK-010": {
+   "hash": "b6df8801dd31e833",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 112,
+   "pitch": 112,
+   "lufs": -18.0,
+   "text": "…No, not found. Yes. I'll ring.",
+   "dur": 2.76,
+   "bytes": 12500
+  },
+  "en/DLG-HOOK-011": {
+   "hash": "f59f5bfb35fe0f6c",
+   "speaker": "JULIAN",
+   "style": "speech",
+   "voice": "bdl",
+   "rate": 108,
+   "pitch": 132,
+   "lufs": -18.0,
+   "text": "The clock's going? So someone in this house still plays by uncle's rules.",
+   "dur": 4.54,
+   "bytes": 25899
   },
   "en/DLG-INTRO-002": {
    "hash": "5c3472cd044ad5a9",
@@ -1876,16 +2116,16 @@
    "bytes": 22059
   },
   "en/DLG-INTRO-026": {
-   "hash": "8ad2297c69a6c9e2",
+   "hash": "d1da61da93097b4b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The gate remembers who left in the night. A fine place to start a great case.",
-   "dur": 4.69,
-   "bytes": 25098
+   "text": "I'll start at the gate. A fine place to begin a great case.",
+   "dur": 3.84,
+   "bytes": 20984
   },
   "en/DLG-INTRO-027": {
    "hash": "35ffa073dd0ce215",
@@ -2008,16 +2248,16 @@
    "bytes": 26336
   },
   "en/DLG-KIT-012": {
-   "hash": "3cd3c4ddc615d64f",
+   "hash": "3a0cdbf39f30adec",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Maybe. But the papers say only one thing: a mark.",
-   "dur": 3.83,
-   "bytes": 20062
+   "text": "Maybe. But the papers give no name — only a mark.",
+   "dur": 3.6,
+   "bytes": 19083
   },
   "en/DLG-KIT-020": {
    "hash": "02281ccd20321ffc",
@@ -2066,18 +2306,6 @@
    "text": "It's in the book. I write everything down.",
    "dur": 3.12,
    "bytes": 15804
-  },
-  "en/DLG-KIT-032": {
-   "hash": "09ab27676ca80cfa",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "Empty in the evening, brimming by morning. It poured in the night.",
-   "dur": 4.08,
-   "bytes": 20983
   },
   "en/DLG-KIT-040": {
    "hash": "6e86c40940e3e104",
@@ -2139,6 +2367,30 @@
    "dur": 4.46,
    "bytes": 23257
   },
+  "en/DLG-KIT-045": {
+   "hash": "b91ed157f68d1fc5",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "Martha, what do you think happened to the master?",
+   "dur": 3.08,
+   "bytes": 17149
+  },
+  "en/DLG-KIT-046": {
+   "hash": "dd6aa30c42b5f2da",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 96,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Went down to the lake at night, in the pouring rain, and left his coat there… Drowned, poor soul.",
+   "dur": 5.88,
+   "bytes": 30327
+  },
   "en/DLG-KIT-050": {
    "hash": "85d61c0c3bbd4570",
    "speaker": "CLARA",
@@ -2152,16 +2404,16 @@
    "bytes": 12191
   },
   "en/DLG-KIT-051": {
-   "hash": "d87ca22f5ade370b",
+   "hash": "b9a190d0b5e07f9d",
    "speaker": "MARTHA",
    "style": "speech",
    "voice": "clb",
    "rate": 96,
    "pitch": 88,
    "lufs": -18.0,
-   "text": "In the study, in the alcove. He never hangs his things in the hall.",
-   "dur": 4.95,
-   "bytes": 24230
+   "text": "In the study, in the alcove by his bed. He never hangs his things in the hall.",
+   "dur": 5.66,
+   "bytes": 27866
   },
   "en/DLG-KIT-060": {
    "hash": "d5b25952d85744e4",
@@ -2284,16 +2536,16 @@
    "bytes": 25570
   },
   "en/DLG-KIT-104": {
-   "hash": "890b3e368fc68320",
+   "hash": "fa0adbda400744d2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The shop's price list and the postal rates. On a nail by the door.",
-   "dur": 4.11,
-   "bytes": 21919
+   "text": "The shop's prices and the postal rates. On a nail by the door.",
+   "dur": 3.96,
+   "bytes": 21485
   },
   "en/DLG-KIT-105": {
    "hash": "ec67f477cf1e8401",
@@ -2331,6 +2583,18 @@
    "dur": 3.37,
    "bytes": 18377
   },
+  "en/DLG-KIT-107B": {
+   "hash": "69d6ee0affd95f07",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "There's a gap on the shelf — I have the jar.",
+   "dur": 2.62,
+   "bytes": 14923
+  },
   "en/DLG-KIT-108": {
    "hash": "43a217e2fb631731",
    "speaker": "CLARA",
@@ -2354,18 +2618,6 @@
    "text": "With pepper in it? That would spoil the sample — I need a clean one.",
    "dur": 4.33,
    "bytes": 22691
-  },
-  "en/DLG-KIT-110": {
-   "hash": "5bcf5c2e1ad8886d",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "'Emptied the barrel by the fountain' — at eight in the evening. And by morning it was brimming over.",
-   "dur": 5.63,
-   "bytes": 28435
   },
   "en/DLG-KIT-120": {
    "hash": "a3dbccd3a461794a",
@@ -2476,52 +2728,52 @@
    "bytes": 42989
   },
   "en/DLG-LIV-003": {
-   "hash": "94c4b31bbcf6f60c",
+   "hash": "a134f233af65e93b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The signs are back in place. The table's in my notebook.",
-   "dur": 3.7,
-   "bytes": 19742
+   "text": "The signs are back in place. The sign table's in my notebook, under 'Signs'.",
+   "dur": 4.94,
+   "bytes": 25907
   },
   "en/DLG-LIV-004": {
-   "hash": "2af4241fe60d91fc",
+   "hash": "ce4c251b992a6f8b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "A heavy box. Empty — yet something rolls about inside.",
-   "dur": 4.13,
-   "bytes": 21816
+   "text": "A heavy box, lid open, nothing inside. Yet tilt it and something rolls — beneath the base.",
+   "dur": 6.22,
+   "bytes": 31548
   },
   "en/DLG-LIV-005": {
-   "hash": "b22ed5ebe7c7b22f",
+   "hash": "da662966212096d2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I've seen this base somewhere… In the album, perhaps?",
-   "dur": 3.34,
-   "bytes": 18086
+   "text": "I've seen this base — in the photo where Tarn holds the box. His fingers held the secret.",
+   "dur": 5.53,
+   "bytes": 28961
   },
   "en/DLG-LIV-005-H": {
-   "hash": "90666540aa1c40bb",
+   "hash": "3297d078e01c93a2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Rosettes. Some of them must be pressed.",
-   "dur": 2.61,
-   "bytes": 14883
+   "text": "A base with flowers on it. I've seen it somewhere.",
+   "dur": 3.25,
+   "bytes": 17452
   },
   "en/DLG-LIV-006": {
    "hash": "b65f06580b24b4f9",
@@ -2547,6 +2799,18 @@
    "dur": 3.2,
    "bytes": 17389
   },
+  "en/DLG-LIV-007B": {
+   "hash": "6809727cee175c51",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The mirror was here. I have it now.",
+   "dur": 2.4,
+   "bytes": 13685
+  },
   "en/DLG-LIV-008": {
    "hash": "a2e204aad5734e73",
    "speaker": "CLARA",
@@ -2558,6 +2822,42 @@
    "text": "A poker. Heavy. I'll take it, just in case.",
    "dur": 3.69,
    "bytes": 20076
+  },
+  "en/DLG-LIV-008B": {
+   "hash": "eac2eb589fb08eea",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "I have the poker.",
+   "dur": 1.44,
+   "bytes": 9194
+  },
+  "en/DLG-LIV-009": {
+   "hash": "7354b919d96a91da",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "A base with flowers. How did Tarn open it himself? Something must be left to show.",
+   "dur": 5.73,
+   "bytes": 29560
+  },
+  "en/DLG-LIV-009-H": {
+   "hash": "c8f92da73e68ed87",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "How did he open it?",
+   "dur": 1.41,
+   "bytes": 8960
   },
   "en/DLG-LIV-010": {
    "hash": "5b8e539e053cbb98",
@@ -2572,16 +2872,16 @@
    "bytes": 23898
   },
   "en/DLG-LIV-011": {
-   "hash": "8c98049ad4c271aa",
+   "hash": "8eb765b14fdd69bc",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Tarn, not yet grey, by this very fireplace. A little girl on his knee — and that same box, base to the camera.",
-   "dur": 7.56,
-   "bytes": 38455
+   "text": "Tarn, not yet grey, by this very fireplace. A little girl on his knee, a box in his hands, base to the camera.",
+   "dur": 7.81,
+   "bytes": 39670
   },
   "en/DLG-LIV-011-H": {
    "hash": "e82bc1d6d6856a3f",
@@ -2594,18 +2894,6 @@
    "text": "Another photo with a box.",
    "dur": 1.98,
    "bytes": 11951
-  },
-  "en/DLG-LIV-012": {
-   "hash": "90567c18e625e7af",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "'The Workshop'. The same photo as in the album? Almost.",
-   "dur": 4.2,
-   "bytes": 22096
   },
   "en/DLG-LIV-013": {
    "hash": "a5bacb9eb4e03659",
@@ -2620,16 +2908,76 @@
    "bytes": 14350
   },
   "en/DLG-LIV-013B": {
-   "hash": "145db170939041c0",
+   "hash": "dc50ec14014b9269",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The bell pull works again. Somewhere in the kitchen, a flag's gone up.",
-   "dur": 4.56,
-   "bytes": 23729
+   "text": "The bell pull works again. Somewhere in the kitchen a flag has dropped.",
+   "dur": 4.37,
+   "bytes": 22925
+  },
+  "en/DLG-LIV-014": {
+   "hash": "0484d996ad4ffee0",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "By the window: an album on a side table and a framed photo of a workshop.",
+   "dur": 5.1,
+   "bytes": 26493
+  },
+  "en/DLG-LIV-015": {
+   "hash": "366d5e449b31eac7",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The same workshop as in the frame. I'll compare them later.",
+   "dur": 3.94,
+   "bytes": 20546
+  },
+  "en/DLG-LIV-016": {
+   "hash": "cda33447f22e84b5",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The fingers in the photo. How was he holding the box?",
+   "dur": 3.66,
+   "bytes": 19094
+  },
+  "en/DLG-LIV-017": {
+   "hash": "09bb3162792ff99a",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Signs under the wheels. What they mean — I don't know yet.",
+   "dur": 3.87,
+   "bytes": 20039
+  },
+  "en/DLG-LIV-018": {
+   "hash": "6dd4ff2de8ac2a92",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "In the hidden space under the base, a brass disc with a hook. The pendulum bob.",
+   "dur": 4.92,
+   "bytes": 26089
   },
   "en/DLG-LIV-030": {
    "hash": "e70242b7cd45e904",
@@ -2764,28 +3112,88 @@
    "bytes": 17124
   },
   "en/DLG-LIV-045": {
-   "hash": "79f132a9845880e5",
+   "hash": "ef647eb984c8d8c2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The lamp's shadow falls differently.",
-   "dur": 2.6,
-   "bytes": 14694
+   "text": "A man's shadow on the floor by the bench. Yet on the copy there's no man.",
+   "dur": 4.96,
+   "bytes": 25645
   },
   "en/DLG-LIV-046": {
-   "hash": "e2821f6fbef3accf",
+   "hash": "6e8c3386b5870d64",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "A reflection in the window. On the copy, the glass is blank.",
-   "dur": 4.29,
-   "bytes": 22611
+   "text": "Two mugs on the bench. Yet on the copy there's only one craftsman.",
+   "dur": 4.54,
+   "bytes": 23506
+  },
+  "en/DLG-LIV-047": {
+   "hash": "1ea484930ebfa706",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "On the copy a man is reflected in the window glass. Yet he isn't in the workshop.",
+   "dur": 5.16,
+   "bytes": 26847
+  },
+  "en/DLG-LIV-048": {
+   "hash": "89788e2f1acedfe1",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Two aprons on the hook, and only one craftsman.",
+   "dur": 3.36,
+   "bytes": 18086
+  },
+  "en/DLG-LIV-049": {
+   "hash": "6bcd6e3a779f4c86",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The floorboards behind the bench don't line up. A seam, as if from a retoucher's scissors.",
+   "dur": 5.64,
+   "bytes": 29251
+  },
+  "en/DLG-LIV-050": {
+   "hash": "c50ffcb4f194ec0e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The lamp's shadow falls the wrong way.",
+   "dur": 2.6,
+   "bytes": 14519
+  },
+  "en/DLG-LIV-051": {
+   "hash": "7ce03c76755ea249",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "On the copy the vice has no handle.",
+   "dur": 2.61,
+   "bytes": 14643
   },
   "en/DLG-P21-001": {
    "hash": "efb13b2fe8931d05",
@@ -3280,66 +3688,54 @@
    "bytes": 30861
   },
   "en/DLG-STUDY-002": {
-   "hash": "2fba04a8c0df08a6",
+   "hash": "b116303dc2d272e9",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Midnight. A brass owl, eyelids lowered. How to wake her? Tarn must have drawn it somewhere.",
-   "dur": 6.45,
-   "bytes": 32390
-  },
-  "en/DLG-STUDY-003": {
-   "hash": "ceca4a37c440fafc",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "A sketch of Midnight under the glass. A cup ring has covered some of the numbers.",
-   "dur": 4.69,
-   "bytes": 25089
-  },
-  "en/DLG-STUDY-003-E": {
-   "hash": "e3ce15281d46ac94",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "A sketch of Midnight under the glass. The parts are numbered.",
-   "dur": 3.68,
-   "bytes": 20193
+   "text": "Midnight. A brass owl, eyelids lowered. She's standing right on the blotter — and won't budge.",
+   "dur": 6.01,
+   "bytes": 30281
   },
   "en/DLG-STUDY-004": {
-   "hash": "0d0863e6a96fbdb0",
+   "hash": "41627b1dd0978e2e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Her eyes glow amber. Midnight has said her piece.",
-   "dur": 3.33,
-   "bytes": 18054
+   "text": "Her eyes glow amber. She's given me the note.",
+   "dur": 3.04,
+   "bytes": 16371
   },
   "en/DLG-STUDY-005": {
-   "hash": "6a4915cd2d78ac72",
+   "hash": "076df9dbfe29b6a9",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Tarn's cup. Its border: leaves, owl eyes, gear teeth. Bitter sediment at the bottom.",
-   "dur": 6.1,
-   "bytes": 31317
+   "text": "Tarn's cup. A border round the rim: leaves, owl eyes, gear teeth. Bitter sediment at the bottom.",
+   "dur": 6.5,
+   "bytes": 32777
   },
   "en/DLG-STUDY-006": {
+   "hash": "ead11f0e8bf6f35e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The edge of a blotter shows beneath the owl. The letters run backwards.",
+   "dur": 4.32,
+   "bytes": 22643
+  },
+  "en/DLG-STUDY-006B": {
    "hash": "9dca5c168258ea68",
    "speaker": "CLARA",
    "style": "thought",
@@ -3424,16 +3820,16 @@
    "bytes": 21394
   },
   "en/DLG-STUDY-011C": {
-   "hash": "b4624bd2ed160958",
+   "hash": "91c179680e14628a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Felix's office lies beyond. On this side — silence.",
-   "dur": 4.18,
-   "bytes": 22166
+   "text": "The secretary's office lies beyond. On this side — silence.",
+   "dur": 4.46,
+   "bytes": 23644
   },
   "en/DLG-STUDY-012": {
    "hash": "9ba31ead370e9a30",
@@ -3495,17 +3891,89 @@
    "dur": 4.97,
    "bytes": 26634
   },
-  "en/DLG-STUDY-020-E": {
-   "hash": "86c87bfa32a0eb5e",
+  "en/DLG-STUDY-017": {
+   "hash": "e4be9aaaf52d9295",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I should keep this. I need a clean jar — there's a spice shelf in the kitchen.",
-   "dur": 4.7,
-   "bytes": 25168
+   "text": "A folded sheet: an owl in parts, with numbers and notes. A cup stain hides some of the numbers. A mechanism. Whose?",
+   "dur": 7.66,
+   "bytes": 38410
+  },
+  "en/DLG-STUDY-017-E": {
+   "hash": "25de3063b78b9130",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "A folded sheet: an owl in parts, with numbers and pencil notes. A mechanism. Whose?",
+   "dur": 5.79,
+   "bytes": 29942
+  },
+  "en/DLG-STUDY-017-H": {
+   "hash": "bf6d51b5581426ab",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "A drawing of an owl.",
+   "dur": 1.65,
+   "bytes": 10000
+  },
+  "en/DLG-STUDY-018": {
+   "hash": "262194da928d4ccf",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Three numbered drawings on the back. How to give it back its voice?",
+   "dur": 4.02,
+   "bytes": 21540
+  },
+  "en/DLG-STUDY-018-H": {
+   "hash": "611e72b4208091f3",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Numbered drawings on the back. How to give it back its voice?",
+   "dur": 3.82,
+   "bytes": 20412
+  },
+  "en/DLG-STUDY-019": {
+   "hash": "895bb361cb0b772d",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Bills for brass and a letter to a supplier. Workshop business.",
+   "dur": 4.09,
+   "bytes": 22042
+  },
+  "en/DLG-STUDY-020-E": {
+   "hash": "43f5bfd275fb3e61",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "I should keep this. I need a clean jar — the kitchen's bound to have one.",
+   "dur": 4.44,
+   "bytes": 23353
   },
   "en/DLG-STUDY-020-N": {
    "hash": "781efc0c4bb42a2a",
@@ -3519,6 +3987,18 @@
    "dur": 2.76,
    "bytes": 15442
   },
+  "en/DLG-STUDY-021-H": {
+   "hash": "3b9357c5c3a8ce01",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Another drawing: a little man in livery, a key in his hand. Another mechanism.",
+   "dur": 5.35,
+   "bytes": 27170
+  },
   "en/DLG-STUDY-022": {
    "hash": "e240e26994def430",
    "speaker": "CLARA",
@@ -3531,17 +4011,41 @@
    "dur": 1.91,
    "bytes": 11345
   },
-  "en/DLG-STUDY-031": {
-   "hash": "9ade74dded3d0655",
+  "en/DLG-STUDY-023": {
+   "hash": "c79a3cdb5de60678",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "'Give it back its voice.' The clock already strikes. So I'd started the Owl Path without knowing it.",
-   "dur": 6.05,
-   "bytes": 31530
+   "text": "Midnight has let go of her catch. Beneath her, a blotter covered in imprints.",
+   "dur": 4.74,
+   "bytes": 24779
+  },
+  "en/DLG-STUDY-024": {
+   "hash": "c0531e90e23686e7",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The bitter sediment's in the jar. Let the doctor say what it is.",
+   "dur": 3.89,
+   "bytes": 20765
+  },
+  "en/DLG-STUDY-040": {
+   "hash": "7cc283bcf67e6f59",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "That's Tarn's hand. The notary — on the seventeenth. And the will — at the end of the path he laid for me.",
+   "dur": 6.79,
+   "bytes": 34054
   },
   "en/DLG-VER-001": {
    "hash": "8b77d0dc83893e0d",
@@ -3602,6 +4106,30 @@
    "text": "Proof. Then we'll be talking again.",
    "dur": 2.53,
    "bytes": 14190
+  },
+  "en/DLG-VER-014": {
+   "hash": "5d537980e541aca3",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "slt",
+   "rate": 100,
+   "pitch": 110,
+   "lufs": -18.0,
+   "text": "What do you think happened to your father?",
+   "dur": 2.42,
+   "bytes": 14193
+  },
+  "en/DLG-VER-015": {
+   "hash": "974d94c970e6931c",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "clb",
+   "rate": 112,
+   "pitch": 112,
+   "lufs": -18.0,
+   "text": "Father has gone away. He'd been meaning to for a long time — away from all of us. He said so at dinner: I'll put an old wrong right.",
+   "dur": 8.28,
+   "bytes": 33260
   },
   "en/DLG-VER-020": {
    "hash": "d9fa9c290589ee76",
@@ -3747,77 +4275,149 @@
    "dur": 3.72,
    "bytes": 20127
   },
-  "en/FB-CASE01-E1": {
-   "hash": "9dfed0f71c605184",
+  "en/FB-CASE01-N": {
+   "hash": "6a7e2eaa00811749",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The gate opened at twenty-three ten. This point is about something else.",
-   "dur": 4.67,
-   "bytes": 24532
+   "text": "That doesn't hold.",
+   "dur": 1.59,
+   "bytes": 10096
   },
-  "en/FB-CASE01-E2": {
-   "hash": "eb881556884574e6",
+  "en/FB-CASE01-P1": {
+   "hash": "c14f59a8caf1e693",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The cards are in the right places; the conclusion isn't. The coat was never rained on. So how did he go out in the rain?",
-   "dur": 7.3,
-   "bytes": 36360
+   "text": "Something's wrong in the part about the coat. I'll reread what I saw on the pier.",
+   "dur": 4.88,
+   "bytes": 25138
   },
-  "en/FB-CASE01-E3": {
-   "hash": "d545c93ac7983526",
+  "en/FB-CASE01-P3": {
+   "hash": "f453d9e572ce3c8f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The cards are in the right places; the conclusion isn't. A man expecting his notary doesn't leave in the night.",
-   "dur": 6.23,
-   "bytes": 31982
+   "text": "Something's wrong in the part about the tea and the letter.",
+   "dur": 3.22,
+   "bytes": 17447
   },
-  "en/FB-CASE01-E4": {
-   "hash": "81fcc7a0ad4b46d9",
+  "en/FB-CASE01-R": {
+   "hash": "6ef25679f94f0132",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The cards are in the right places; the conclusion isn't. Out in the rain since evening, that coat would be soaked.",
-   "dur": 6.48,
-   "bytes": 32974
+   "text": "The report doesn't hold together. I'll reread my notes.",
+   "dur": 3.64,
+   "bytes": 19578
   },
-  "en/FB-CASE01-N1": {
-   "hash": "354cae4a8eebc269",
+  "en/FB-CASE01-T1": {
+   "hash": "6738e2b1158b1c99",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The slots are right. The conclusion doesn't fit them.",
-   "dur": 3.27,
-   "bytes": 17941
+   "text": "No arguing with that — it's true.",
+   "dur": 2.26,
+   "bytes": 12937
   },
-  "en/FB-CASE01-N2": {
-   "hash": "cc797bcf6e23cec0",
+  "en/FB-CASE01-T2": {
+   "hash": "c416e6392419112a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The bell says Martha was drawn away. Only the residue says the tea was bitter.",
-   "dur": 4.99,
-   "bytes": 25675
+   "text": "The clue's good. It just argues with a different line.",
+   "dur": 3.64,
+   "bytes": 19466
+  },
+  "en/FB-CASE01-T3": {
+   "hash": "eef00bde288c05da",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Martha's talking about the rain and the coat. What did I note about those?",
+   "dur": 4.43,
+   "bytes": 23207
+  },
+  "en/FB-CASE01-T4": {
+   "hash": "ce52d093c3a090a3",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Veronica's talking about his plans. What was Tarn meaning to do next?",
+   "dur": 4.7,
+   "bytes": 24452
+  },
+  "en/FB-CASE01-T5": {
+   "hash": "3f527d375f967467",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Felix is talking about the path to the pier. What did I see there?",
+   "dur": 4.36,
+   "bytes": 23405
+  },
+  "en/FB-CASE01-T6": {
+   "hash": "3a7ff3eb682ac14f",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "That alone isn't enough. What else do I know about that evening in the study?",
+   "dur": 4.45,
+   "bytes": 23247
+  },
+  "en/FB-CONF-RESET": {
+   "hash": "4a0ae8ecb3152935",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Stop. I've tangled myself up. I'll start again — from my notes, not by guesswork.",
+   "dur": 6.16,
+   "bytes": 31997
+  },
+  "en/FB-CONF-RESET-2": {
+   "hash": "a1f2a7239c85cd44",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Once more. Slowly.",
+   "dur": 2.11,
+   "bytes": 11764
   },
   "en/FB-DIN01-E1": {
    "hash": "d04e655aa9be2bbc",
@@ -3844,16 +4444,16 @@
    "bytes": 13908
   },
   "en/FB-DIN01-N2": {
-   "hash": "9df963c4c1f1de3e",
+   "hash": "645269abdd710612",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Outer and inner look right… but the middle one's moved.",
-   "dur": 2.89,
-   "bytes": 15741
+   "text": "Outer and inner are right… but the catch has pushed the middle one.",
+   "dur": 3.38,
+   "bytes": 18244
   },
   "en/FB-GATE01-E1": {
    "hash": "c1c37382e11285ac",
@@ -4096,16 +4696,16 @@
    "bytes": 6498
   },
   "en/FB-HALL01-E1": {
-   "hash": "396d8efa64e151ae",
+   "hash": "6172c552224504ca",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The drive stops at the anchor: it isn't catching the teeth.",
-   "dur": 3.88,
-   "bytes": 20800
+   "text": "The wheels won't catch: the anchor's teeth are pointing up.",
+   "dur": 3.8,
+   "bytes": 20354
   },
   "en/FB-HALL01-E2": {
    "hash": "66f4a813bb045a39",
@@ -4120,16 +4720,16 @@
    "bytes": 21911
   },
   "en/FB-HALL01-E3": {
-   "hash": "03acc0428b9f5928",
+   "hash": "cdbe246ad17ec4d9",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The clock's going, but silent. The striking side isn't wound.",
-   "dur": 4.18,
-   "bytes": 22505
+   "text": "The clock's going but won't strike. The second winding — for the chime — is empty.",
+   "dur": 5.37,
+   "bytes": 27375
   },
   "en/FB-HALL01-E4": {
    "hash": "cdbf06bace51a655",
@@ -4191,6 +4791,18 @@
    "dur": 1.41,
    "bytes": 9177
   },
+  "en/FB-HALL01-N5": {
+   "hash": "52f63d86e840e842",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Wound — and silence.",
+   "dur": 1.82,
+   "bytes": 10948
+  },
   "en/FB-KIT01-E1": {
    "hash": "b6b91a8f280734c0",
    "speaker": "CLARA",
@@ -4216,16 +4828,16 @@
    "bytes": 15043
   },
   "en/FB-KIT02-E1": {
-   "hash": "e122e4f1c4901cac",
+   "hash": "b69584fb2308f8ab",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Right line. But the gap from the postage is different.",
-   "dur": 3.48,
-   "bytes": 19097
+   "text": "Right line. But the post charges two crowns a letter. Where did the rest go?",
+   "dur": 5.13,
+   "bytes": 26589
   },
   "en/FB-KIT02-E2": {
    "hash": "5510ad2d63cd407a",
@@ -4252,16 +4864,28 @@
    "bytes": 16759
   },
   "en/FB-KIT02-N1": {
-   "hash": "12b29b2553dd85ea",
+   "hash": "7f8358369086df4d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Did I read the price list to the end?",
-   "dur": 2.34,
-   "bytes": 13732
+   "text": "Did I read the shop prices to the end?",
+   "dur": 2.54,
+   "bytes": 14855
+  },
+  "en/FB-KIT02-N2": {
+   "hash": "a7426cc6c53815f8",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "I'll count again.",
+   "dur": 1.5,
+   "bytes": 9320
   },
   "en/FB-LIV01-E1": {
    "hash": "f23d17b43728cc9e",
@@ -4300,16 +4924,16 @@
    "bytes": 24235
   },
   "en/FB-LIV02-E2": {
-   "hash": "d08a631d60f6847b",
+   "hash": "7d5fa87a9ee83131",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Numbers from the table, but the wheels look at the walls, not at the order.",
-   "dur": 4.48,
-   "bytes": 23165
+   "text": "Right numbers, wrong order. I'll look where the arrow above each wheel points.",
+   "dur": 4.8,
+   "bytes": 24660
   },
   "en/FB-LIV02-E3": {
    "hash": "a1f562a435855348",
@@ -4322,6 +4946,18 @@
    "text": "The dots are for the walls. The wheels want the signs.",
    "dur": 3.47,
    "bytes": 18447
+  },
+  "en/FB-LIV02-L1": {
+   "hash": "a648d735d5f6ef42",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Click — the base has locked. Turn it over, turn it round — and again.",
+   "dur": 4.6,
+   "bytes": 23955
   },
   "en/FB-LIV02-N1": {
    "hash": "f5d576476b84f4a4",
@@ -4346,6 +4982,18 @@
    "text": "Not that. The stamp in the photo isn't where it is on mine.",
    "dur": 3.96,
    "bytes": 20527
+  },
+  "en/FB-LIV02-N3": {
+   "hash": "fb49af045ba039fe",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Locked.",
+   "dur": 0.89,
+   "bytes": 6445
   },
   "en/FB-LIV03-E1": {
    "hash": "88aae6785736377a",
@@ -4540,16 +5188,16 @@
    "bytes": 17981
   },
   "en/FB-PIER01-E9": {
-   "hash": "fd8acb775a16acc9",
+   "hash": "edd5fb784f461d5c",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The bottom's the damp part. What about the top?",
-   "dur": 3.31,
-   "bytes": 17696
+   "text": "The underside's the damp part. What about the top?",
+   "dur": 3.65,
+   "bytes": 19589
   },
   "en/FB-PIER01-N1": {
    "hash": "f925f93851ed84cf",
@@ -4564,16 +5212,16 @@
    "bytes": 6498
   },
   "en/HINT-EX-01": {
-   "hash": "69a8f8bca0875bdf",
+   "hash": "ee1f9446133f046a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The gate sees everyone who leaves at night. I'll search the gatehouse first.",
-   "dur": 4.42,
-   "bytes": 23667
+   "text": "There's a gatehouse by the gate. I'll search it first.",
+   "dur": 3.27,
+   "bytes": 18558
   },
   "en/HINT-EX-02": {
    "hash": "14e46c8aa454e6b3",
@@ -4707,41 +5355,53 @@
    "dur": 5.84,
    "bytes": 30068
   },
-  "en/HINT-NAV-CASE01-P1": {
-   "hash": "588493cb75027920",
+  "en/HINT-NAV-CASE01-M-VER": {
+   "hash": "48dab05e958ba5d2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The board in my notebook. Did Tarn leave on his own?",
-   "dur": 3.35,
-   "bytes": 17733
+   "text": "What does the house think? I haven't asked everyone yet.",
+   "dur": 3.75,
+   "bytes": 20312
+  },
+  "en/HINT-NAV-CASE01-P1": {
+   "hash": "a26bd835be01b631",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The case board in my notebook. Did Tarn leave on his own?",
+   "dur": 3.72,
+   "bytes": 19675
   },
   "en/HINT-NAV-CASE01-P2": {
-   "hash": "e844a87deca32d7b",
+   "hash": "a5ede5718e05c3eb",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The 'Did Tarn leave on his own?' board is waiting for cards.",
-   "dur": 3.68,
-   "bytes": 19317
+   "text": "The 'Did Tarn leave on his own?' board is waiting for clues.",
+   "dur": 3.65,
+   "bytes": 18996
   },
   "en/HINT-NAV-CASE01-R": {
-   "hash": "4448d6ebcc37fe18",
+   "hash": "9094f556d164085d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I've got enough cards for the board.",
-   "dur": 2.27,
-   "bytes": 13537
+   "text": "I've got enough clues for the case board.",
+   "dur": 2.58,
+   "bytes": 15136
   },
   "en/HINT-NAV-DIN01-A1": {
    "hash": "e76c1e420ce1f64d",
@@ -4840,52 +5500,52 @@
    "bytes": 22324
   },
   "en/HINT-NAV-END2-A1": {
-   "hash": "02d5d10685478f6f",
+   "hash": "663a9612fbd0622a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I have the library key.",
-   "dur": 1.88,
-   "bytes": 11114
+   "text": "I have the library key, and Veronica has let me go upstairs. The house is waiting.",
+   "dur": 5.48,
+   "bytes": 28222
   },
   "en/HINT-NAV-END2-A2": {
-   "hash": "8d2e55054dd209dd",
+   "hash": "44685edd00027fcb",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I can go upstairs now. Veronica has said so.",
-   "dur": 3.79,
-   "bytes": 20241
+   "text": "The library can wait. First, that night — and Veronica.",
+   "dur": 3.85,
+   "bytes": 20560
   },
   "en/HINT-NAV-END2-P1": {
-   "hash": "52b1706a870d295b",
+   "hash": "f409e7c56cadfa19",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The library door, in the hall. The key will fit.",
-   "dur": 3.46,
-   "bytes": 18186
+   "text": "The library and the stairs — both in the hall.",
+   "dur": 2.87,
+   "bytes": 15808
   },
   "en/HINT-NAV-GATE01-A2": {
-   "hash": "f37e994a72c97bb8",
+   "hash": "42cb18ca41c61394",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The gate sees everyone. The gatehouse first.",
-   "dur": 3.18,
-   "bytes": 17563
+   "text": "The gatehouse by the gate first.",
+   "dur": 2.04,
+   "bytes": 12399
   },
   "en/HINT-NAV-GATE01-M": {
    "hash": "c9f4bfb7b365a20d",
@@ -4936,28 +5596,28 @@
    "bytes": 19017
   },
   "en/HINT-NAV-GATE02-A1": {
-   "hash": "f80f9b058f477bc6",
+   "hash": "38cafab097c91bf0",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The coat is dry. But what was the night like? Tarn kept track of the weather.",
-   "dur": 4.71,
-   "bytes": 24555
+   "text": "The coat is dry. But what was the night like? Somewhere on the estate it's bound to be written down.",
+   "dur": 5.96,
+   "bytes": 30631
   },
   "en/HINT-NAV-GATE02-A2": {
-   "hash": "32f4cfc6fd75c986",
+   "hash": "bef84a59b93d8598",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "There's a weather recorder in the gatehouse. What does it remember about that night?",
-   "dur": 4.71,
-   "bytes": 24924
+   "text": "Perhaps the gatehouse by the gate knows what the weather did in the night?",
+   "dur": 3.8,
+   "bytes": 20676
   },
   "en/HINT-NAV-GATE02-M": {
    "hash": "9ad074ccf05060e4",
@@ -4984,16 +5644,16 @@
    "bytes": 21845
   },
   "en/HINT-NAV-GATE02-P2": {
-   "hash": "7630cb9b4cb566cb",
+   "hash": "1e52f75c4209986c",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The tape in the gatehouse remembers the night. And the coat — when was it put there?",
-   "dur": 4.57,
-   "bytes": 23697
+   "text": "The weather tape in the gatehouse remembers the night. And the coat — when was it put there?",
+   "dur": 4.89,
+   "bytes": 25439
   },
   "en/HINT-NAV-GATE02-R": {
    "hash": "85805ab47a40b254",
@@ -5127,6 +5787,18 @@
    "dur": 3.88,
    "bytes": 20505
   },
+  "en/HINT-NAV-HALL01-M-NOTE": {
+   "hash": "0ab9c684393b3dd1",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The clock can wait. What did Tarn leave me in the study?",
+   "dur": 3.55,
+   "bytes": 18941
+  },
   "en/HINT-NAV-HALL01-P1": {
    "hash": "45779c0e2d3efa98",
    "speaker": "CLARA",
@@ -5150,6 +5822,18 @@
    "text": "The diagram on the clock door. Tarn drew how it all goes together.",
    "dur": 4.37,
    "bytes": 23249
+  },
+  "en/HINT-NAV-HALL01-P3": {
+   "hash": "0e67c6e216ea391e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Tarn drew how to give the clock back its voice on the back of his note.",
+   "dur": 4.13,
+   "bytes": 22773
   },
   "en/HINT-NAV-HALL01-R": {
    "hash": "bdce36d5adf00ff2",
@@ -5246,18 +5930,6 @@
    "text": "Martha's accounts. An accountant's daughter can't walk past.",
    "dur": 3.81,
    "bytes": 20803
-  },
-  "en/HINT-NAV-KIT02-M": {
-   "hash": "8047b2c462382590",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "The accounts can wait. That night comes first.",
-   "dur": 3.14,
-   "bytes": 17435
   },
   "en/HINT-NAV-KIT02-P1": {
    "hash": "66abec0e543705cd",
@@ -5380,16 +6052,28 @@
    "bytes": 24084
   },
   "en/HINT-NAV-LIV02-M": {
-   "hash": "f6a4bda2c37827e8",
+   "hash": "d21af6995e39631f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I can't read these signs yet. Where did Tarn explain them?",
-   "dur": 3.84,
-   "bytes": 20399
+   "text": "I can't read the signs on the box yet. They're bound to turn up somewhere else in the house.",
+   "dur": 5.42,
+   "bytes": 28260
+  },
+  "en/HINT-NAV-LIV02-M-PHOTO": {
+   "hash": "6bf3ab9843d7cd5e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "I don't know how the base opens. Perhaps Tarn was photographed with this box once?",
+   "dur": 5.4,
+   "bytes": 28190
   },
   "en/HINT-NAV-LIV02-P1": {
    "hash": "237bed15878196b3",
@@ -5692,16 +6376,16 @@
    "bytes": 23268
   },
   "en/HINT-NAV-STUDY01-M": {
-   "hash": "fd813a67682295db",
+   "hash": "2d19d353ccae6283",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I need a clean jar. Martha has a spice shelf in the kitchen.",
-   "dur": 4.05,
-   "bytes": 21573
+   "text": "I need a clean jar. Martha's kitchen is bound to have one.",
+   "dur": 4.06,
+   "bytes": 21247
   },
   "en/HINT-NAV-STUDY01-P1": {
    "hash": "1deb011a6b22bc12",
@@ -5763,6 +6447,18 @@
    "dur": 2.97,
    "bytes": 16285
   },
+  "en/HINT-NAV-STUDY02-M": {
+   "hash": "8e9f9709fbad806d",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "I don't know how to wake Midnight. Tarn must have drawn it somewhere.",
+   "dur": 4.46,
+   "bytes": 23126
+  },
   "en/HINT-NAV-STUDY02-P1": {
    "hash": "981edd5805df048e",
    "speaker": "CLARA",
@@ -5776,16 +6472,16 @@
    "bytes": 20431
   },
   "en/HINT-NAV-STUDY02-P2": {
-   "hash": "14058b07c9169c16",
+   "hash": "43242a5479e48e91",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Tarn must have drawn how to wake Midnight. His desk has a glass top.",
-   "dur": 4.87,
-   "bytes": 25840
+   "text": "Tarn must have drawn how to wake Midnight. His desk has a drawer.",
+   "dur": 4.49,
+   "bytes": 23853
   },
   "en/HINT-NAV-STUDY02-R": {
    "hash": "e5c1606ec8e74322",
@@ -5824,16 +6520,28 @@
    "bytes": 18732
   },
   "en/HINT-NAV-STUDY03-M": {
-   "hash": "37a977a7032ada9b",
+   "hash": "b98b17d744d37cf5",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I need a mirror, a small one. There was one on the drawing-room mantelpiece.",
-   "dur": 4.82,
-   "bytes": 24658
+   "text": "I need a small mirror. There'll be one in the house — by a fireplace, a window?",
+   "dur": 5.1,
+   "bytes": 25835
+  },
+  "en/HINT-NAV-STUDY03-M-OWL": {
+   "hash": "dcef489879898aaa",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The blotter's under Midnight. While the owl sleeps, she won't budge.",
+   "dur": 4.13,
+   "bytes": 21790
   },
   "en/HINT-NAV-STUDY03-P1": {
    "hash": "751da16b4edc6af2",
@@ -5956,28 +6664,16 @@
    "bytes": 42957
   },
   "en/LOGIC-CASE-01": {
-   "hash": "fc92d7e84e88d73f",
+   "hash": "7ba27d1e6ee1daef",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The rain stopped at around two. The coat and hat are dry on top — they were laid later, on wet boards. Fresh tracks, bitter tea, a notary expected. No — this was no stroll.",
-   "dur": 11.71,
-   "bytes": 58371
-  },
-  "en/LOGIC-CASE-01-B": {
-   "hash": "6bb07a8ac0104e0d",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "It poured in the night — the barrel was full by morning. Yet the coat and hat are dry on top: they were laid after the rain. Fresh tracks, bitter tea, a notary expected. No — this was no stroll.",
+   "text": "It poured in the night — yet the coat and hat are dry on top: they were laid after the rain. Tarn had asked the notary to come on the seventeenth, and his tea was bitter that evening. No — this was no stroll.",
    "dur": 12.52,
-   "bytes": 61493
+   "bytes": 61369
   },
   "en/LOGIC-DIN-01": {
    "hash": "0f28580da84dedd0",
@@ -5992,40 +6688,64 @@
    "bytes": 34738
   },
   "en/LOGIC-GATE-02": {
-   "hash": "478ab485b55d19ad",
+   "hash": "23ee00e8412ebce3",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The tape: the night rain stopped at around two. But the top of the coat is dry — it never lay out in the rain. It was brought later.",
-   "dur": 8.09,
-   "bytes": 40638
+   "text": "The weather tape: the night rain stopped at around two. But the top of the coat is dry — it never lay out in the rain. It was brought later.",
+   "dur": 8.4,
+   "bytes": 41910
   },
   "en/LOGIC-HALL-01": {
-   "hash": "785baf21fa9e24b6",
+   "hash": "e70970ff352f3839",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The diagram on the door, the bob from the box, the key from the dresser — and the clock speaks again.",
-   "dur": 5.96,
-   "bytes": 31007
+   "text": "The diagram on the door, the bob from the box, the key from the dresser, the drawings from the note — and the clock speaks again.",
+   "dur": 7.32,
+   "bytes": 37240
+  },
+  "en/LOGIC-HALL-01-S0-H": {
+   "hash": "15e4604e0bc15244",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "Spring, bob, crutch — by the clock's manual: both the length and the mark agree.",
+   "dur": 5.54,
+   "bytes": 28219
   },
   "en/LOGIC-HALL-01-S1": {
-   "hash": "6662ab6f3c4a7ff0",
+   "hash": "01c6be139b32dbf4",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Bob on its mark, the five-spoke wheel, claws down — as Tarn drew it.",
-   "dur": 4.7,
-   "bytes": 24793
+   "text": "Bob on its mark, the five-spoke wheel, anchor teeth down — as in the diagram.",
+   "dur": 5.32,
+   "bytes": 28111
+  },
+  "en/LOGIC-HALL-01-S1-H": {
+   "hash": "91b45af8f916a58d",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The five-spoke wheel, the anchor spanning the right number of teeth, teeth down. The diagram and the manual agree.",
+   "dur": 7.28,
+   "bytes": 36358
   },
   "en/LOGIC-HALL-01-S2": {
    "hash": "bd8ec13efcb8d32a",
@@ -6039,29 +6759,41 @@
    "dur": 4.98,
    "bytes": 25887
   },
-  "en/LOGIC-KIT-01": {
-   "hash": "aeddbbfd37e44568",
+  "en/LOGIC-HALL-01-S2-H": {
+   "hash": "ac412044aa8fd2f1",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "The bell works; the contact was torn. And a spare splice runs off the drawing-room wire — down, towards the cellar.",
-   "dur": 7.55,
-   "bytes": 38196
+   "text": "First the chime winding, then the going, the catch released, the owl hand to twelve — as on the back of the note.",
+   "dur": 6.55,
+   "bytes": 33147
+  },
+  "en/LOGIC-KIT-01": {
+   "hash": "b06dbe5801da09e6",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The bell's fine — the contact was yanked loose. And a spare wire runs off the drawing-room line — down, towards the cellar.",
+   "dur": 7.82,
+   "bytes": 39158
   },
   "en/LOGIC-KIT-02": {
-   "hash": "693196960d66e75d",
+   "hash": "5e0cbda55b150146",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "A letter costs two crowns, yet fifty-two are entered. The till balances, and the receipt explains it: fifty went inside. Every week, to whoever owns that mark.",
-   "dur": 10.92,
-   "bytes": 53951
+   "text": "A letter costs two crowns, yet fifty-two are entered. The receipt explains it: fifty crowns went inside the letter. Every week — to whoever owns that mark.",
+   "dur": 10.43,
+   "bytes": 51281
   },
   "en/LOGIC-LIV-01": {
    "hash": "713847ed84dcdbf3",
@@ -6076,52 +6808,76 @@
    "bytes": 36737
   },
   "en/LOGIC-LIV-02": {
-   "hash": "e3ce4dbf9d161176",
+   "hash": "c5e6b8cbd11d1c17",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Dots for the order of the walls, the signs beneath for the digits, Tarn's photo for the rosettes.",
-   "dur": 5.83,
-   "bytes": 30252
+   "text": "Dots for the order of the walls, signs for the digits, Tarn's photo for which flowers to press.",
+   "dur": 6.08,
+   "bytes": 31799
   },
   "en/LOGIC-LIV-02-S1": {
-   "hash": "bcbd8d95d0a1dff5",
+   "hash": "ff8caf9f0a7c3a18",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "From one dot to four — that's the order.",
-   "dur": 2.74,
-   "bytes": 15078
+   "text": "The walls slide in dot order: first the one with one dot, then two — up to four. Each the way its arrow points.",
+   "dur": 7.17,
+   "bytes": 36357
+  },
+  "en/LOGIC-LIV-02-S1-E": {
+   "hash": "f97a9f3e02983105",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The walls slide in dot order: first the one with one dot, then two — up to three.",
+   "dur": 5.16,
+   "bytes": 26522
+  },
+  "en/LOGIC-LIV-02-S1-H": {
+   "hash": "e4c05ad7c2ec5e1d",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "slt",
+   "rate": 94,
+   "pitch": 110,
+   "lufs": -21.0,
+   "text": "The walls slide in dot order: from one to five. Each the way its arrow points.",
+   "dur": 5.24,
+   "bytes": 26882
   },
   "en/LOGIC-LIV-02-S2": {
-   "hash": "bb1b73284ea97f67",
+   "hash": "a5f45c365a51b8e5",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Each arrow points to a wall; each wall hides a sign; each sign has a number.",
-   "dur": 5.76,
-   "bytes": 28909
+   "text": "Each arrow points at a wall. Under the wall is a sign; the table gives the sign's number.",
+   "dur": 5.98,
+   "bytes": 30048
   },
   "en/LOGIC-LIV-02-S3": {
-   "hash": "8468c5e3e59773e2",
+   "hash": "77232094c83d31e8",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "In the photo the box is upside down — the stamp's on the other side. So are his fingers.",
-   "dur": 6.15,
-   "bytes": 31802
+   "text": "In the photo the box is the other way up — the stamp's on the other side. So Tarn's fingers move to the other side too.",
+   "dur": 7.54,
+   "bytes": 38118
   },
   "en/LOGIC-LIV-02-S3-E": {
    "hash": "60eca674a86814e8",
@@ -6170,18 +6926,6 @@
    "text": "Dry on top, damp underneath. It was laid on the wet boards after the rain had stopped.",
    "dur": 5.56,
    "bytes": 29117
-  },
-  "en/LOGIC-STUDY-01": {
-   "hash": "5492aad1fc9d8cec",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "The residue is bitter — and now it's in a jar. There's a doctor in the house: let him say what it is.",
-   "dur": 5.95,
-   "bytes": 30605
   },
   "en/LOGIC-STUDY-02": {
    "hash": "ddc642fb7f37392b",
@@ -6292,16 +7036,16 @@
    "bytes": 22387
   },
   "en/REACT-CASE01-3": {
-   "hash": "17687d077c73bbc0",
+   "hash": "b5b6d54efa47557d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "I moved those cards around more than once. Good thing it was in pencil.",
-   "dur": 4.43,
-   "bytes": 23284
+   "text": "I moved those theories around more than once. Good thing it was in pencil.",
+   "dur": 4.51,
+   "bytes": 23575
   },
   "en/REACT-DIN01-1": {
    "hash": "8b0b3ff67e61d9ff",
@@ -6352,16 +7096,16 @@
    "bytes": 21879
   },
   "en/REACT-GATE01-2": {
-   "hash": "98830281f9f3c732",
+   "hash": "7876261079eea809",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "slt",
    "rate": 94,
    "pitch": 110,
    "lufs": -21.0,
-   "text": "Open. So who did the gate see last night?",
-   "dur": 2.93,
-   "bytes": 16547
+   "text": "Open. Let's see what the gatehouse knows about last night.",
+   "dur": 3.87,
+   "bytes": 20794
   },
   "en/REACT-GATE01-3": {
    "hash": "80926bba10224a7e",
@@ -6699,42 +7443,6 @@
    "dur": 2.81,
    "bytes": 15657
   },
-  "en/REACT-STUDY01-1": {
-   "hash": "c922532fb8b568c3",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "A spice jar — the best evidence of the morning. Martha will forgive me.",
-   "dur": 4.9,
-   "bytes": 25260
-  },
-  "en/REACT-STUDY01-2": {
-   "hash": "053370b904c6993d",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "Bitter. He drank this last night. And what happened after?",
-   "dur": 4.14,
-   "bytes": 21678
-  },
-  "en/REACT-STUDY01-3": {
-   "hash": "61e8b37ef54db4b3",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "slt",
-   "rate": 94,
-   "pitch": 110,
-   "lufs": -21.0,
-   "text": "Neatness isn't my strong point. But the sample's intact.",
-   "dur": 3.96,
-   "bytes": 21010
-  },
   "en/REACT-STUDY02-1": {
    "hash": "5086deb2d95bb7c9",
    "speaker": "CLARA",
@@ -6820,16 +7528,16 @@
    "bytes": 17419
   },
   "ru/DLG-ALLEY-002": {
-   "hash": "eabc14790a7d37d7",
+   "hash": "47b82478f0140b1c",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Вода стоит вровень со сливом. Дождь её не сбил.",
-   "dur": 3.58,
-   "bytes": 19654
+   "text": "Вода стоит вровень со сливом. Лишнее уходит — уровень не меняется.",
+   "dur": 4.74,
+   "bytes": 25480
   },
   "ru/DLG-ALLEY-003": {
    "hash": "f3578255547d5c9b",
@@ -6842,18 +7550,6 @@
    "text": "Полна через край. Когда её вылили в последний раз?",
    "dur": 3.63,
    "bytes": 20070
-  },
-  "ru/DLG-ALLEY-003B": {
-   "hash": "fe35b8c34382260b",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Ма́рта вылила её в восемь вечера. А теперь — через край.",
-   "dur": 3.93,
-   "bytes": 21617
   },
   "ru/DLG-ALLEY-004": {
    "hash": "a73b5eb483efe0dc",
@@ -7024,16 +7720,16 @@
    "bytes": 20311
   },
   "ru/DLG-ALLEY-012": {
-   "hash": "fa6991bf1908e8fd",
+   "hash": "684cd544455e07a0",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Дверь кабинета на террасу. Заперто. Постель в алькове не тронута.",
-   "dur": 4.67,
-   "bytes": 25488
+   "text": "Дверь кабинета на террасу. Заперто. Постель в нише не тронута.",
+   "dur": 4.54,
+   "bytes": 24865
   },
   "ru/DLG-ALLEY-012B": {
    "hash": "58b8b87625acdc79",
@@ -7083,6 +7779,18 @@
    "dur": 3.86,
    "bytes": 20995
   },
+  "ru/DLG-BARREL-001": {
+   "hash": "92c7902accf09445",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Кадку у фонтана Ма́рта вылила в восемь вечера. А утром она была полна через край.",
+   "dur": 5.35,
+   "bytes": 28309
+  },
   "ru/DLG-BILJ-005": {
    "hash": "f1f6c20a98d229fc",
    "speaker": "JULIAN",
@@ -7119,6 +7827,30 @@
    "dur": 3.68,
    "bytes": 20495
   },
+  "ru/DLG-BILJ-006": {
+   "hash": "784db191f660ac70",
+   "speaker": "JULIAN",
+   "style": "speech",
+   "voice": "aleksandr",
+   "rate": 112,
+   "pitch": 112,
+   "lufs": -18.0,
+   "text": "Дядя выпил свой чай и лёг пораньше, у себя в нише. А утром ушёл сам — он встаёт затемно.",
+   "dur": 6.99,
+   "bytes": 34715
+  },
+  "ru/DLG-BILJ-008": {
+   "hash": "3fe192138843739a",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "Юлиа́н, что, по-вашему, случилось с дядей?",
+   "dur": 3.18,
+   "bytes": 18285
+  },
   "ru/DLG-BILJ-031": {
    "hash": "f3a8d42791fa26c5",
    "speaker": "JULIAN",
@@ -7130,18 +7862,6 @@
    "text": "Около половины двенадцатого заглянул Фе́ликс. Мокрый: \"Только что с автобуса\".",
    "dur": 5.43,
    "bytes": 27679
-  },
-  "ru/DLG-CASE-010": {
-   "hash": "2e7de28c8f952e0a",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Верони́ке я покажу всё разом — когда узнаю, что Та́рн оставил мне в кабинете.",
-   "dur": 5.19,
-   "bytes": 27697
   },
   "ru/DLG-CLIP-001": {
    "hash": "90f85a83f10a6072",
@@ -7216,40 +7936,52 @@
    "bytes": 16516
   },
   "ru/DLG-CORR-010": {
-   "hash": "3353501c1390b3e2",
+   "hash": "8f27c8497a18f103",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Кабинет секретаря. Заперто, за дверью шуршат бумаги.",
-   "dur": 3.99,
-   "bytes": 22414
+   "text": "Дверь рядом с кабинетом Та́рна. Стучу — не открывают. За дверью шуршат бумаги.",
+   "dur": 5.55,
+   "bytes": 29639
   },
   "ru/DLG-CORR-010B": {
-   "hash": "0d83dc370b4e2fcb",
+   "hash": "abb20446a0277a3e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Фе́ликс у себя. Сначала — кабинет Та́рна.",
-   "dur": 3.21,
-   "bytes": 18482
+   "text": "Шуршание на миг стихло. И снова.",
+   "dur": 2.66,
+   "bytes": 15232
   },
   "ru/DLG-CORR-010C": {
-   "hash": "89dcc2c9a8950804",
+   "hash": "a2b1aa84ddec4ea5",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ключи — всё к нему. И от этой двери, разумеется.",
-   "dur": 3.64,
-   "bytes": 20268
+   "text": "Кто-то работает. Сначала — кабинет Та́рна.",
+   "dur": 3.26,
+   "bytes": 18784
+  },
+  "ru/DLG-CORR-020": {
+   "hash": "aea0595ec76f852a",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "Господин Ро́м?",
+   "dur": 1.23,
+   "bytes": 8152
   },
   "ru/DLG-DIN-001": {
    "hash": "37b70ce43e44df04",
@@ -7288,28 +8020,28 @@
    "bytes": 22687
   },
   "ru/DLG-DIN-101": {
-   "hash": "18c911b44b7174b5",
+   "hash": "9a0d8d123f504143",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Нижняя дверца буфета: замо́к из трёх колец с узорами. Как каймы чашек.",
-   "dur": 5.2,
-   "bytes": 27868
+   "text": "Нижняя дверца буфета: замо́к из трёх колец с узорами. Как узоры на чашках.",
+   "dur": 5.38,
+   "bytes": 28776
   },
   "ru/DLG-DIN-102": {
-   "hash": "2801c28332fb169e",
+   "hash": "6d8b4c438ff3545a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Пять чашек, у каждой своя кайма. Шестое блюдце пустое.",
-   "dur": 4.24,
-   "bytes": 23882
+   "text": "Пять чашек, у каждой свой узор по краю — кайма. Шестое блюдце пустое.",
+   "dur": 5.12,
+   "bytes": 28163
   },
   "ru/DLG-DIN-103": {
    "hash": "1f28bafaedf9cf6a",
@@ -7324,16 +8056,16 @@
    "bytes": 22473
   },
   "ru/DLG-DIN-104": {
-   "hash": "2a7965815fd73fb6",
+   "hash": "6a47a4e8a07a3149",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Дверца открыта. Бархат пустой — ключ у меня.",
-   "dur": 3.64,
-   "bytes": 20449
+   "text": "За дверцей — отделение, обитое бархатом. В нём ключ с квадратной головкой. Такой вставляют в циферблат.",
+   "dur": 7.43,
+   "bytes": 38834
   },
   "ru/DLG-DIN-105": {
    "hash": "2b9dc02bf3fe8394",
@@ -7347,29 +8079,77 @@
    "dur": 3.57,
    "bytes": 20069
   },
+  "ru/DLG-DIN-106": {
+   "hash": "2915e8a9147eae53",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Отделение пустое. Ключ завода — в сумке.",
+   "dur": 3.34,
+   "bytes": 18696
+  },
+  "ru/DLG-DIN-107": {
+   "hash": "9079ed976771a1f3",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Под ключом — сложенный лист с рисунком часов. Паспорт?",
+   "dur": 3.99,
+   "bytes": 21927
+  },
+  "ru/DLG-END2-010": {
+   "hash": "15a2fcc9f89fb195",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Ключ подходит. Загляну в библиотеку, когда разберусь с той ночью.",
+   "dur": 4.7,
+   "bytes": 25855
+  },
+  "ru/DLG-END2-011": {
+   "hash": "2b368fc3067ac8e9",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Наверх теперь можно. Но часы в холле молчат — сначала они.",
+   "dur": 4.3,
+   "bytes": 23297
+  },
   "ru/DLG-FELIX-001": {
-   "hash": "097441c39111dc5f",
+   "hash": "7bf25c22a75676b6",
    "speaker": "FELIX",
    "style": "speech",
    "voice": "aleksandr",
    "rate": 118,
    "pitch": 97,
    "lufs": -18.0,
-   "text": "Открыли? Хозяин и мне кода от ящика не сказал.",
-   "dur": 3.6,
-   "bytes": 19248
+   "text": "Открыли? Хозяин и мне кода от ящика с ключами не сказал.",
+   "dur": 4.26,
+   "bytes": 22413
   },
   "ru/DLG-FELIX-002": {
-   "hash": "3eae8a97827b89d7",
+   "hash": "9f2ada68e81ca849",
    "speaker": "CLARA",
    "style": "speech",
    "voice": "elena",
    "rate": 100,
    "pitch": 94,
    "lufs": -18.0,
-   "text": "Ящик ждал гостя с по́езда.",
-   "dur": 1.96,
-   "bytes": 12300
+   "text": "Ящик в сторожке ждал гостя с по́езда. Меня.",
+   "dur": 3.11,
+   "bytes": 18464
   },
   "ru/DLG-FELIX-003": {
    "hash": "943faf0f79f4a322",
@@ -7478,6 +8258,30 @@
    "text": "Простите. Не хочу об этом думать.",
    "dur": 2.6,
    "bytes": 14457
+  },
+  "ru/DLG-FELIX-023": {
+   "hash": "ca99cc62a24f00f4",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "А вы что думаете, господин Ро́м?",
+   "dur": 2.32,
+   "bytes": 14125
+  },
+  "ru/DLG-FELIX-024": {
+   "hash": "8f5efa11fd3b31a2",
+   "speaker": "FELIX",
+   "style": "speech",
+   "voice": "aleksandr",
+   "rate": 118,
+   "pitch": 97,
+   "lufs": -18.0,
+   "text": "Пошёл гулять, как всегда. Он каждый день ходит к озеру. А к мосткам с тех пор никто не ходил — в такую-то сырость.",
+   "dur": 8.06,
+   "bytes": 40546
   },
   "ru/DLG-FELIX-030": {
    "hash": "c06f23a79fe6f541",
@@ -7720,40 +8524,40 @@
    "bytes": 31087
   },
   "ru/DLG-GATE-006": {
-   "hash": "74b4afe5106c6e2b",
+   "hash": "718393b13fdecbe5",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Дождемер и флюгер. Лента тянется до са́мого утра́.",
-   "dur": 3.63,
-   "bytes": 20477
+   "text": "Самописец погоды: дождемер и флюгер. Лента тянется до са́мого утра́.",
+   "dur": 5.06,
+   "bytes": 27607
   },
   "ru/DLG-GATE-007": {
-   "hash": "0097b7b8fa03a8f7",
+   "hash": "7f4a1853db097300",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Почерк Та́рна. Каждый вечер переписывал сюда ленту. Последняя запись — за четырнадцатое.",
-   "dur": 6.15,
-   "bytes": 33240
+   "text": "Почерк Та́рна. Каждый вечер переписывал сюда ленту погоды. Последняя запись — за четырнадцатое.",
+   "dur": 6.63,
+   "bytes": 35779
   },
   "ru/DLG-GATE-007B": {
-   "hash": "03dcd4e8e8d044f1",
+   "hash": "764a7216008be43f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "А ночи на пятнадцатое здесь нет. Она осталась только на ленте.",
-   "dur": 4.07,
-   "bytes": 22477
+   "text": "А ночи на пятнадцатое здесь нет. Она осталась только на ленте погоды.",
+   "dur": 4.52,
+   "bytes": 24749
   },
   "ru/DLG-GATE-007C": {
    "hash": "0187695c0cb4fb36",
@@ -7792,16 +8596,16 @@
    "bytes": 19717
   },
   "ru/DLG-GATE-010": {
-   "hash": "593bfbb900e19dd6",
+   "hash": "e7f0db1e42ffc5f2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Пальто сухое. А лента помнит ночь.",
-   "dur": 2.77,
-   "bytes": 15845
+   "text": "Пальто сухое. А лента погоды помнит ночь.",
+   "dur": 3.19,
+   "bytes": 17983
   },
   "ru/DLG-GATE-011": {
    "hash": "4118544bc21323de",
@@ -7816,40 +8620,40 @@
    "bytes": 9675
   },
   "ru/DLG-GATE-012": {
-   "hash": "50c7bc84d3efc7d9",
+   "hash": "cdb2c9138302ebe1",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Два пера, сетка часов, число у каждой полуночи. Что пишет каждое перо — выясню.",
-   "dur": 5.93,
-   "bytes": 32399
+   "text": "Два пера самописца, сетка часов, число у каждой полуночи. Что пишет каждое перо — выясню.",
+   "dur": 6.69,
+   "bytes": 35984
   },
   "ru/DLG-GATE-012-E": {
-   "hash": "61ebdfe4c5b8f080",
+   "hash": "09ca64403743b45d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Облако с каплями — дождь: перо поднялось, значит, лило. Сетка — часы, у полуночи — число.",
-   "dur": 7.05,
-   "bytes": 37088
+   "text": "Облако с каплями — дождь: перо самописца поднялось, значит, лило. Сетка — часы, у полуночи — число.",
+   "dur": 7.72,
+   "bytes": 40484
   },
   "ru/DLG-GATE-012-N": {
-   "hash": "fb4b8a0551db9916",
+   "hash": "1ec1f19bae60d97a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Два пера. Верхнее трубкой связано с дождемером за окном. Как оно пишет дождь — сверю с журналом.",
-   "dur": 6.69,
-   "bytes": 35167
+   "text": "Два пера самописца. Верхнее трубкой связано с дождемером за окном. Как оно пишет дождь — сверю с журналом погоды.",
+   "dur": 7.87,
+   "bytes": 41080
   },
   "ru/DLG-GATE-013": {
    "hash": "8ba18cf2bf42793d",
@@ -8200,16 +9004,16 @@
    "bytes": 17787
   },
   "ru/DLG-HALL-010": {
-   "hash": "91160b10c205b781",
+   "hash": "3666e581eb2d45fc",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Большие часы молчат. Маятник без груза, ключа завода нет.",
-   "dur": 4.44,
-   "bytes": 23766
+   "text": "Большие часы молчат. У маятника снят груз, в циферблате нет ключа завода.",
+   "dur": 5.5,
+   "bytes": 29180
   },
   "ru/DLG-HALL-010B": {
    "hash": "654d4a2093c43e22",
@@ -8390,6 +9194,150 @@
    "text": "Мой чемодан. Подождёт, пока не станет ясно, где мне ночевать.",
    "dur": 4.63,
    "bytes": 25251
+  },
+  "ru/DLG-HALL-019": {
+   "hash": "9600d2c64d26a108",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Часы стоят. Маятник без груза.",
+   "dur": 2.58,
+   "bytes": 15221
+  },
+  "ru/DLG-HALL-020": {
+   "hash": "ba0ff85f66ca6ee6",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Из основания выехал лоток: ключ, карточка с прорезями, латунное перо и записка.",
+   "dur": 5.78,
+   "bytes": 30673
+  },
+  "ru/DLG-HOOK-001": {
+   "hash": "198fbea0e7aa2d7a",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Баночку взяли? Берите. Только скажите потом, что там.",
+   "dur": 5.18,
+   "bytes": 27555
+  },
+  "ru/DLG-HOOK-002": {
+   "hash": "e0f121155697b429",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Звенит… Сорок лет щит ни разу не ломался. Ни разу.",
+   "dur": 3.97,
+   "bytes": 21482
+  },
+  "ru/DLG-HOOK-003": {
+   "hash": "f83616585bbbdf75",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "anna",
+   "rate": 106,
+   "pitch": 92,
+   "lufs": -18.0,
+   "text": "Это вы стучали у камина? Отец не любит, когда его трогают.",
+   "dur": 3.6,
+   "bytes": 21035
+  },
+  "ru/DLG-HOOK-004": {
+   "hash": "660b4362c7c36d66",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "anna",
+   "rate": 106,
+   "pitch": 92,
+   "lufs": -18.0,
+   "text": "Шкатулку открыли? Он показал мне её секрет, когда мне было шесть. Я давно забыла.",
+   "dur": 5.17,
+   "bytes": 29011
+  },
+  "ru/DLG-HOOK-005": {
+   "hash": "63c6b73a2bb519b2",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Пошли! Хозяин бы…",
+   "dur": 2.08,
+   "bytes": 12264
+  },
+  "ru/DLG-HOOK-006": {
+   "hash": "4bd63deb1584f614",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "anna",
+   "rate": 106,
+   "pitch": 92,
+   "lufs": -18.0,
+   "text": "На секунду я подумала — это он.",
+   "dur": 1.97,
+   "bytes": 11957
+  },
+  "ru/DLG-HOOK-007": {
+   "hash": "ebb89a0afa1edfe8",
+   "speaker": "FELIX",
+   "style": "speech",
+   "voice": "aleksandr",
+   "rate": 118,
+   "pitch": 97,
+   "lufs": -18.0,
+   "text": "Часы? Удивительно. Хозяин никому не позволял их трогать.",
+   "dur": 4.17,
+   "bytes": 21928
+  },
+  "ru/DLG-HOOK-009": {
+   "hash": "f7347839dc9f7265",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Обед всё равно сварю. Вернётся — а есть нечего.",
+   "dur": 4.48,
+   "bytes": 24713
+  },
+  "ru/DLG-HOOK-010": {
+   "hash": "d58762f82cb6f0d3",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "anna",
+   "rate": 106,
+   "pitch": 92,
+   "lufs": -18.0,
+   "text": "…Нет, не нашли. Да. Я позвоню.",
+   "dur": 2.28,
+   "bytes": 13300
+  },
+  "ru/DLG-HOOK-011": {
+   "hash": "e62957e5d18220b8",
+   "speaker": "JULIAN",
+   "style": "speech",
+   "voice": "aleksandr",
+   "rate": 112,
+   "pitch": 112,
+   "lufs": -18.0,
+   "text": "Часы пошли? Значит, кто-то в доме ещё играет по правилам дяди.",
+   "dur": 5.16,
+   "bytes": 26050
   },
   "ru/DLG-INTRO-002": {
    "hash": "002d5b0bbfada1c6",
@@ -8680,16 +9628,16 @@
    "bytes": 20282
   },
   "ru/DLG-INTRO-026": {
-   "hash": "55ff4229a01a6068",
+   "hash": "4ff07cd2238e371e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ворота помнят, кто уходил ночью. Отличное место для начала великого дела.",
-   "dur": 5.29,
-   "bytes": 28497
+   "text": "Начну с ворот. Отличное место для начала великого дела.",
+   "dur": 3.9,
+   "bytes": 21316
   },
   "ru/DLG-INTRO-027": {
    "hash": "5e348f1c6b7efa0c",
@@ -8812,16 +9760,16 @@
    "bytes": 23094
   },
   "ru/DLG-KIT-012": {
-   "hash": "c8f96de29bc68204",
+   "hash": "adac21a2aca91d61",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Может быть. Но документы говорят только одно: знак.",
-   "dur": 3.87,
-   "bytes": 21126
+   "text": "Может быть. Но в бумагах нет имени — только метка.",
+   "dur": 3.6,
+   "bytes": 19891
   },
   "ru/DLG-KIT-020": {
    "hash": "3c4dc063e8bebcd9",
@@ -8870,18 +9818,6 @@
    "text": "В книге записано. Я всё записываю.",
    "dur": 3.3,
    "bytes": 18171
-  },
-  "ru/DLG-KIT-032": {
-   "hash": "c67e311dab31b4d9",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Вечером пустая, утром через край. Ночью лило, и сильно.",
-   "dur": 4.16,
-   "bytes": 22714
   },
   "ru/DLG-KIT-040": {
    "hash": "77b825980822457e",
@@ -8943,6 +9879,30 @@
    "dur": 4.64,
    "bytes": 25129
   },
+  "ru/DLG-KIT-045": {
+   "hash": "ec058f266d2f1a9a",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "Ма́рта, что, по-вашему, случилось с хозяином?",
+   "dur": 3.39,
+   "bytes": 19593
+  },
+  "ru/DLG-KIT-046": {
+   "hash": "f95465ca709f1f75",
+   "speaker": "MARTHA",
+   "style": "speech",
+   "voice": "irina",
+   "rate": 92,
+   "pitch": 88,
+   "lufs": -18.0,
+   "text": "Пошёл к озеру ночью, в самый дождь, и пальто там бросил… Утонул, бедный.",
+   "dur": 6.27,
+   "bytes": 32579
+  },
   "ru/DLG-KIT-050": {
    "hash": "228815730464f863",
    "speaker": "CLARA",
@@ -8956,16 +9916,16 @@
    "bytes": 11142
   },
   "ru/DLG-KIT-051": {
-   "hash": "2ebcfe3c34b6d550",
+   "hash": "f21b599a58805d11",
    "speaker": "MARTHA",
    "style": "speech",
    "voice": "irina",
    "rate": 92,
    "pitch": 88,
    "lufs": -18.0,
-   "text": "В кабинете, в алькове. В прихожей он своё не вешает.",
-   "dur": 4.3,
-   "bytes": 23521
+   "text": "В кабинете, в нише у кровати. В прихожей он своё не вешает.",
+   "dur": 5.22,
+   "bytes": 27217
   },
   "ru/DLG-KIT-060": {
    "hash": "20d0e8c5988326ba",
@@ -9088,16 +10048,16 @@
    "bytes": 25727
   },
   "ru/DLG-KIT-104": {
-   "hash": "b4fc3d7044eabee1",
+   "hash": "81185ee1cbd33c0a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Прейскурант лавки и почтовые сборы. На гвозде у двери.",
-   "dur": 3.83,
-   "bytes": 21094
+   "text": "Цены лавки и почты. Висят на гвозде у двери.",
+   "dur": 3.3,
+   "bytes": 18665
   },
   "ru/DLG-KIT-105": {
    "hash": "e501cff2854950bb",
@@ -9135,6 +10095,18 @@
    "dur": 3.42,
    "bytes": 19548
   },
+  "ru/DLG-KIT-107B": {
+   "hash": "7684d32cf78a757f",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "На полке пустое место — баночка у меня.",
+   "dur": 2.87,
+   "bytes": 16525
+  },
   "ru/DLG-KIT-108": {
    "hash": "9d5d000655ef7862",
    "speaker": "CLARA",
@@ -9158,18 +10130,6 @@
    "text": "С перцем? Проба испортится — нужна чистая.",
    "dur": 3.37,
    "bytes": 19085
-  },
-  "ru/DLG-KIT-110": {
-   "hash": "9f111b833a530178",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "\"Кадку у фонтана вылила\" — в восемь вечера. А утром она была полна через край.",
-   "dur": 5.27,
-   "bytes": 27857
   },
   "ru/DLG-KIT-120": {
    "hash": "0b1d17845c780333",
@@ -9280,52 +10240,52 @@
    "bytes": 36703
   },
   "ru/DLG-LIV-003": {
-   "hash": "0627342b2c0dab0a",
+   "hash": "33ab12a4e51fa079",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Знаки на своих местах. Таблица — в блокноте.",
-   "dur": 3.66,
-   "bytes": 20269
+   "text": "Знаки на своих местах. Таблица знаков — в блокноте, вкладка \"Знаки\".",
+   "dur": 5.23,
+   "bytes": 28094
   },
   "ru/DLG-LIV-004": {
-   "hash": "1aa77fa3b96da2a6",
+   "hash": "963399366fc74a91",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Тяжёлая шкатулка. Пустая, а внутри что-то перекатывается.",
-   "dur": 4.21,
-   "bytes": 23691
+   "text": "Тяжёлая шкатулка, крышка открыта, внутри пусто. Но при наклоне что-то перекатывается — под дном.",
+   "dur": 6.86,
+   "bytes": 36685
   },
   "ru/DLG-LIV-005": {
-   "hash": "449d70cb0b2a2aa5",
+   "hash": "90fc95bc0a7ba3d8",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Где-то я уже видела это дно… Не в альбоме ли?",
-   "dur": 2.74,
-   "bytes": 15931
+   "text": "Это дно я видела — на снимке, где Та́рн держит шкатулку. Его пальцы держали секрет.",
+   "dur": 5.97,
+   "bytes": 31702
   },
   "ru/DLG-LIV-005-H": {
-   "hash": "47cfa33eac645ebe",
+   "hash": "c63a60380c56525d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Розетки. Нажать какие-то из них.",
-   "dur": 2.62,
-   "bytes": 15539
+   "text": "Дно с цветками. Где-то я его уже видела.",
+   "dur": 3.08,
+   "bytes": 17688
   },
   "ru/DLG-LIV-006": {
    "hash": "ab66ee3bc94cb3e9",
@@ -9351,6 +10311,18 @@
    "dur": 3.44,
    "bytes": 18918
   },
+  "ru/DLG-LIV-007B": {
+   "hash": "0c69f90b7744c1d2",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Здесь лежало зеркальце. Оно у меня.",
+   "dur": 2.67,
+   "bytes": 15546
+  },
   "ru/DLG-LIV-008": {
    "hash": "e358db40f527647a",
    "speaker": "CLARA",
@@ -9362,6 +10334,42 @@
    "text": "Кочерга. Тяжёлая. Возьму, мало ли что.",
    "dur": 3.29,
    "bytes": 18170
+  },
+  "ru/DLG-LIV-008B": {
+   "hash": "1c529bf04dac4eb6",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Кочерга у меня.",
+   "dur": 1.28,
+   "bytes": 8573
+  },
+  "ru/DLG-LIV-009": {
+   "hash": "0520140448966a92",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Дно с цветками. Как Та́рн открывал её сам? Должно же что-то остаться.",
+   "dur": 4.99,
+   "bytes": 27286
+  },
+  "ru/DLG-LIV-009-H": {
+   "hash": "7b2c4c6cba350603",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Как он её открывал?",
+   "dur": 1.62,
+   "bytes": 10116
   },
   "ru/DLG-LIV-010": {
    "hash": "5f46d49c7cae6aba",
@@ -9376,16 +10384,16 @@
    "bytes": 20919
   },
   "ru/DLG-LIV-011": {
-   "hash": "afe531f55341acfd",
+   "hash": "5749da0052e5955b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Та́рн, ещё без седины, у этого камина. Девочка на коленях — и та самая шкатулка, дном к объективу.",
-   "dur": 7.11,
-   "bytes": 37295
+   "text": "Та́рн, ещё без седины, у этого камина. Девочка у него на коленях, в руках — шкатулка, дном к объективу.",
+   "dur": 7.51,
+   "bytes": 38970
   },
   "ru/DLG-LIV-011-H": {
    "hash": "94208eb6795ead52",
@@ -9398,18 +10406,6 @@
    "text": "Ещё один снимок со шкатулкой.",
    "dur": 2.33,
    "bytes": 14242
-  },
-  "ru/DLG-LIV-012": {
-   "hash": "f8cbd172ea2e5b57",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "\"Мастерская\". Тот же снимок, что в альбоме? Почти.",
-   "dur": 3.92,
-   "bytes": 21371
   },
   "ru/DLG-LIV-013": {
    "hash": "914f32c201e4f2af",
@@ -9424,16 +10420,76 @@
    "bytes": 14863
   },
   "ru/DLG-LIV-013B": {
-   "hash": "db96ee281ec6f57b",
+   "hash": "aae32997eabe4751",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Шнур снова работает. Где-то на кухне поднялся флажок.",
-   "dur": 3.94,
-   "bytes": 21546
+   "text": "Шнур снова работает. Где-то на кухне упал флажок.",
+   "dur": 3.7,
+   "bytes": 20352
+  },
+  "ru/DLG-LIV-014": {
+   "hash": "2515279a681e6c34",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "У окна — альбом на столике и снимок мастерской в рамке.",
+   "dur": 3.83,
+   "bytes": 20884
+  },
+  "ru/DLG-LIV-015": {
+   "hash": "8849ed4dd3131495",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Та же мастерская, что в рамке. Сравню потом.",
+   "dur": 3.43,
+   "bytes": 19407
+  },
+  "ru/DLG-LIV-016": {
+   "hash": "bcbb57ce2c663496",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Пальцы на снимке. Как он держал шкатулку?",
+   "dur": 3.17,
+   "bytes": 17994
+  },
+  "ru/DLG-LIV-017": {
+   "hash": "9965103f3c5730fe",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Знаки под колёсиками. Что они значат — пока не знаю.",
+   "dur": 4.01,
+   "bytes": 22518
+  },
+  "ru/DLG-LIV-018": {
+   "hash": "ff73899774b4c613",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "В потайном отделении под дном — латунный диск с крюком. Груз маятника.",
+   "dur": 5.05,
+   "bytes": 26542
   },
   "ru/DLG-LIV-030": {
    "hash": "3088dc1ba75c55aa",
@@ -9568,28 +10624,88 @@
    "bytes": 17318
   },
   "ru/DLG-LIV-045": {
-   "hash": "a7ee3cf811a10472",
+   "hash": "6812ad6384f832d7",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Тень от лампы легла иначе.",
-   "dur": 1.91,
-   "bytes": 11632
+   "text": "На полу у верстака тень человека. А са́мого человека на копии нет.",
+   "dur": 4.44,
+   "bytes": 24214
   },
   "ru/DLG-LIV-046": {
-   "hash": "9473d4d8638081db",
+   "hash": "a4a70791010e300d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "В окне отражение. На копии стекло пустое.",
-   "dur": 3.27,
-   "bytes": 18349
+   "text": "На верстаке две кружки. А мастер на копии один.",
+   "dur": 3.42,
+   "bytes": 19447
+  },
+  "ru/DLG-LIV-047": {
+   "hash": "825f3ad352899afb",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "На копии в стекле окна отражается человек. А в самой мастерской его нет.",
+   "dur": 4.86,
+   "bytes": 26244
+  },
+  "ru/DLG-LIV-048": {
+   "hash": "45e88083bc76d62c",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "На крюке два фартука, а мастер один.",
+   "dur": 2.76,
+   "bytes": 16045
+  },
+  "ru/DLG-LIV-049": {
+   "hash": "cf68953e6ed461c4",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Половицы за верстаком не сходятся. Шов, как от ножниц ретушёра.",
+   "dur": 4.64,
+   "bytes": 25529
+  },
+  "ru/DLG-LIV-050": {
+   "hash": "19556d8af11d9c0b",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Тень от лампы легла не туда.",
+   "dur": 1.94,
+   "bytes": 11896
+  },
+  "ru/DLG-LIV-051": {
+   "hash": "98fe67b4a4219574",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "У тисков на копии нет ручки.",
+   "dur": 2.12,
+   "bytes": 12791
   },
   "ru/DLG-P21-001": {
    "hash": "1f37b7f020a7a92e",
@@ -10084,66 +11200,54 @@
    "bytes": 28203
   },
   "ru/DLG-STUDY-002": {
-   "hash": "376e85679d2b3268",
+   "hash": "b78fa5fda0b95ccf",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "\"По́лночь\". Латунная сова, веки опущены. Как её разбудить? Та́рн наверняка где-то это зарисовал.",
-   "dur": 6.56,
-   "bytes": 34311
-  },
-  "ru/DLG-STUDY-003": {
-   "hash": "2694d30844ecfd46",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Эскиз \"По́лночи\" под стеклом. Часть номеров закрыло кольцо от чашки.",
-   "dur": 4.68,
-   "bytes": 25731
-  },
-  "ru/DLG-STUDY-003-E": {
-   "hash": "b0ee811b8edf8bb7",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Эскиз \"По́лночи\" под стеклом. Части пронумерованы.",
-   "dur": 3.54,
-   "bytes": 19730
+   "text": "\"По́лночь\". Латунная сова, веки опущены. Стоит прямо на промокашке — и не сдвинуть.",
+   "dur": 5.84,
+   "bytes": 31230
   },
   "ru/DLG-STUDY-004": {
-   "hash": "60194459e868bec6",
+   "hash": "0f1d1598ebbb053b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Глаза горят янтарём. Своё \"По́лночь\" сказала.",
-   "dur": 3.46,
-   "bytes": 19200
+   "text": "Глаза горят янтарём. Записку она мне отдала.",
+   "dur": 3.44,
+   "bytes": 19090
   },
   "ru/DLG-STUDY-005": {
-   "hash": "3f7d05c7fd3c80fc",
+   "hash": "3ebfb4d561375eee",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Чашка Та́рна. Кайма: листья, совиные глаза, зубцы. На дне — горький осадок.",
-   "dur": 6.06,
-   "bytes": 31729
+   "text": "Чашка Та́рна. По краю узор: листья, совиные глаза, зубцы. На дне — горький осадок.",
+   "dur": 6.53,
+   "bytes": 33998
   },
   "ru/DLG-STUDY-006": {
+   "hash": "60a8e121ff154d4b",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Из-под совы виден край промокашки. Буквы задом наперёд.",
+   "dur": 3.95,
+   "bytes": 21989
+  },
+  "ru/DLG-STUDY-006B": {
    "hash": "fe013e436af96b66",
    "speaker": "CLARA",
    "style": "thought",
@@ -10228,16 +11332,16 @@
    "bytes": 26222
   },
   "ru/DLG-STUDY-011C": {
-   "hash": "945155c1c176e5c5",
+   "hash": "380c73a3b00f2b35",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "С той стороны — кабинет Фе́ликса. С этой — тишина.",
-   "dur": 3.57,
-   "bytes": 20475
+   "text": "С той стороны — кабинет секретаря. С этой — тишина.",
+   "dur": 3.66,
+   "bytes": 20970
   },
   "ru/DLG-STUDY-012": {
    "hash": "50135c0b80ad31dd",
@@ -10299,17 +11403,89 @@
    "dur": 5.11,
    "bytes": 27862
   },
-  "ru/DLG-STUDY-020-E": {
-   "hash": "2488051d53362d35",
+  "ru/DLG-STUDY-017": {
+   "hash": "e2fde7f9e12b5218",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Это надо сохранить. Нужна чистая баночка — на кухне есть полка специй.",
-   "dur": 5.08,
-   "bytes": 27883
+   "text": "Сложенный лист: сова по частям, с номерами и приписками. Часть номеров закрыл след от чашки. Механизм. Чей?",
+   "dur": 8.05,
+   "bytes": 41798
+  },
+  "ru/DLG-STUDY-017-E": {
+   "hash": "961868a32d11a194",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Сложенный лист: сова по частям, с номерами и приписками карандашом. Механизм. Чей?",
+   "dur": 6.21,
+   "bytes": 32662
+  },
+  "ru/DLG-STUDY-017-H": {
+   "hash": "e96080679efaf256",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Рисунок совы.",
+   "dur": 1.32,
+   "bytes": 8842
+  },
+  "ru/DLG-STUDY-018": {
+   "hash": "f35b06ec527e2169",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "На обороте — три рисунка, пронумерованы. Как вернуть голос?",
+   "dur": 4.2,
+   "bytes": 22890
+  },
+  "ru/DLG-STUDY-018-H": {
+   "hash": "1a4d18bf537c8a73",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "На обороте — рисунки, пронумерованы. Как вернуть голос?",
+   "dur": 4.0,
+   "bytes": 22177
+  },
+  "ru/DLG-STUDY-019": {
+   "hash": "3d810cbf411e29c0",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Счета за латунь и письмо поставщику. Дела мастерской.",
+   "dur": 3.75,
+   "bytes": 20913
+  },
+  "ru/DLG-STUDY-020-E": {
+   "hash": "2ddc2e932cacdf4c",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Это надо сохранить. Нужна чистая баночка — на кухне наверняка найдётся.",
+   "dur": 4.99,
+   "bytes": 27235
   },
   "ru/DLG-STUDY-020-N": {
    "hash": "ecb4536f814381b1",
@@ -10323,6 +11499,18 @@
    "dur": 3.13,
    "bytes": 18140
   },
+  "ru/DLG-STUDY-021-H": {
+   "hash": "3615697f34d45baf",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Ещё рисунок: человечек в ливрее, с ключом в руке. Тоже механизм.",
+   "dur": 5.14,
+   "bytes": 27004
+  },
   "ru/DLG-STUDY-022": {
    "hash": "4ed4fbb524b1b1d9",
    "speaker": "CLARA",
@@ -10335,17 +11523,41 @@
    "dur": 1.35,
    "bytes": 8866
   },
-  "ru/DLG-STUDY-031": {
-   "hash": "0ac4564d5386e375",
+  "ru/DLG-STUDY-023": {
+   "hash": "1f7dc6767bb09955",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "\"Верните им голос\". Часы уже бьют. Выходит, Совиный путь я начала, не зная о нём.",
-   "dur": 6.22,
-   "bytes": 31996
+   "text": "\"По́лночь\" отпустила стопор. Под ней — промокашка, вся в отпечатках.",
+   "dur": 4.82,
+   "bytes": 26556
+  },
+  "ru/DLG-STUDY-024": {
+   "hash": "bae0f072b24a16a7",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Горький осадок — в баночке. Пусть доктор скажет, что это.",
+   "dur": 4.22,
+   "bytes": 23551
+  },
+  "ru/DLG-STUDY-040": {
+   "hash": "8f19c8b587db9e4d",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Это рука Та́рна. Нотариус — семнадцатого. И завещание — в конце пути, кото́рый он проложил для меня.",
+   "dur": 7.11,
+   "bytes": 37929
   },
   "ru/DLG-VER-001": {
    "hash": "649c8718a6420ff6",
@@ -10406,6 +11618,30 @@
    "text": "Доказательства. Значит, разговор у нас ещё будет.",
    "dur": 3.89,
    "bytes": 21828
+  },
+  "ru/DLG-VER-014": {
+   "hash": "297ca0187a66e63e",
+   "speaker": "CLARA",
+   "style": "speech",
+   "voice": "elena",
+   "rate": 100,
+   "pitch": 94,
+   "lufs": -18.0,
+   "text": "Что, по-вашему, случилось с отцом?",
+   "dur": 2.66,
+   "bytes": 15918
+  },
+  "ru/DLG-VER-015": {
+   "hash": "c8543ba0ab8ad536",
+   "speaker": "VERONICA",
+   "style": "speech",
+   "voice": "anna",
+   "rate": 106,
+   "pitch": 92,
+   "lufs": -18.0,
+   "text": "Отец уехал. Он давно собирался — от нас всех. Ещё за ужином сказал: исправлю старую несправедливость.",
+   "dur": 6.36,
+   "bytes": 34968
   },
   "ru/DLG-VER-020": {
    "hash": "ebbed88d3ff09e8d",
@@ -10551,77 +11787,149 @@
    "dur": 3.41,
    "bytes": 19348
   },
-  "ru/FB-CASE01-E1": {
-   "hash": "40d8b15436311db0",
+  "ru/FB-CASE01-N": {
+   "hash": "fb996cefcf1df93b",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ворота открывали в двадцать три десять. А этот довод — о другом.",
-   "dur": 4.3,
-   "bytes": 24236
+   "text": "Не сходится.",
+   "dur": 1.22,
+   "bytes": 8226
   },
-  "ru/FB-CASE01-E2": {
-   "hash": "7856be87a75351aa",
+  "ru/FB-CASE01-P1": {
+   "hash": "65b63f7ec33c6822",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Карточки легли верно, а вывод — нет. Пальто под дождём не мокло. Как же он ушёл в дождь?",
-   "dur": 6.09,
-   "bytes": 32446
+   "text": "В абзаце о пальто что-то не так. Перечитаю, что видела на мостках.",
+   "dur": 4.69,
+   "bytes": 26080
   },
-  "ru/FB-CASE01-E3": {
-   "hash": "cef75c7d76bce50c",
+  "ru/FB-CASE01-P3": {
+   "hash": "b5e1fabc9503a722",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Карточки легли верно, а вывод — нет. Человек, кото́рый ждёт нотариуса, не уезжает в ночь.",
-   "dur": 6.35,
-   "bytes": 33837
+   "text": "В абзаце о чае и письме что-то не так.",
+   "dur": 2.61,
+   "bytes": 15466
   },
-  "ru/FB-CASE01-E4": {
-   "hash": "a4e5e45e32e9adca",
+  "ru/FB-CASE01-R": {
+   "hash": "8d7abc1b0ae28ab3",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Карточки легли верно, а вывод — нет. С вечера под дождём пальто промокло бы насквозь.",
-   "dur": 5.92,
-   "bytes": 31753
+   "text": "Отчёт не сходится. Перечитаю записи.",
+   "dur": 3.04,
+   "bytes": 17626
   },
-  "ru/FB-CASE01-N1": {
-   "hash": "5b0030690bd8dcc0",
+  "ru/FB-CASE01-T1": {
+   "hash": "8d7ca7acd516dfe2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Слоты верны. Вывод с ними не сходится.",
-   "dur": 2.99,
-   "bytes": 17004
+   "text": "С этим не поспоришь — так и было.",
+   "dur": 2.39,
+   "bytes": 14468
   },
-  "ru/FB-CASE01-N2": {
-   "hash": "47d53489f5c197b5",
+  "ru/FB-CASE01-T2": {
+   "hash": "9f9c5511e600a1f5",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Звонок говорит, что Ма́рту увели. Что в чае была горечь, говорит только осадок.",
-   "dur": 5.5,
-   "bytes": 29763
+   "text": "Улика годится. Только спорит она с другой фразой.",
+   "dur": 3.49,
+   "bytes": 19657
+  },
+  "ru/FB-CASE01-T3": {
+   "hash": "e91a4b91758dfc94",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Ма́рта говорит о дожде и о пальто. Что я записала о них?",
+   "dur": 3.79,
+   "bytes": 21381
+  },
+  "ru/FB-CASE01-T4": {
+   "hash": "3262133dd141a06c",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Верони́ка говорит о его планах. Что Та́рн собирался делать дальше?",
+   "dur": 4.4,
+   "bytes": 24157
+  },
+  "ru/FB-CASE01-T5": {
+   "hash": "f5b8a8bdc9abc01b",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Фе́ликс говорит о тропе к мосткам. Что я там видела?",
+   "dur": 3.85,
+   "bytes": 21725
+  },
+  "ru/FB-CASE01-T6": {
+   "hash": "71cdd08b12cfb423",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Одного этого мало. Что ещё я знаю о том вечере в кабинете?",
+   "dur": 4.2,
+   "bytes": 22836
+  },
+  "ru/FB-CONF-RESET": {
+   "hash": "ce3799dc16e71872",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Стоп. Я запуталась. Начну сначала — по записям, не наугад.",
+   "dur": 4.83,
+   "bytes": 26210
+  },
+  "ru/FB-CONF-RESET-2": {
+   "hash": "9222a69044a9b746",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Ещё раз. Медленно.",
+   "dur": 1.78,
+   "bytes": 11067
   },
   "ru/FB-DIN01-E1": {
    "hash": "24f27081f566552a",
@@ -10648,16 +11956,16 @@
    "bytes": 13599
   },
   "ru/FB-DIN01-N2": {
-   "hash": "9b50710151d73b6f",
+   "hash": "21d4874008c1a548",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Внешнее и внутреннее вроде на месте… а среднее ушло.",
-   "dur": 3.43,
-   "bytes": 18584
+   "text": "Внешнее и внутреннее на месте… а среднее сдвинул стопор.",
+   "dur": 3.63,
+   "bytes": 19711
   },
   "ru/FB-GATE01-E1": {
    "hash": "16cd4148aa078224",
@@ -10900,16 +12208,16 @@
    "bytes": 5876
   },
   "ru/FB-HALL01-E1": {
-   "hash": "1f2e804550108c55",
+   "hash": "5576680e0799e6c8",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Передача обрывается на анкере: он не цепляет зубья.",
-   "dur": 3.55,
-   "bytes": 20039
+   "text": "Колёса не цепляются: якорь стоит зубцами вверх.",
+   "dur": 3.64,
+   "bytes": 20665
   },
   "ru/FB-HALL01-E2": {
    "hash": "dedfb9ce3110295a",
@@ -10924,16 +12232,16 @@
    "bytes": 19753
   },
   "ru/FB-HALL01-E3": {
-   "hash": "222b22a728b4501d",
+   "hash": "401931c4959ba331",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Часы идут, но молчат. Завод боя пустой.",
-   "dur": 3.34,
-   "bytes": 18693
+   "text": "Часы идут, но не бьют. Второй завод — для боя — пустой.",
+   "dur": 4.34,
+   "bytes": 23493
   },
   "ru/FB-HALL01-E4": {
    "hash": "51c3da4f55f20d11",
@@ -10995,6 +12303,18 @@
    "dur": 0.93,
    "bytes": 6777
   },
+  "ru/FB-HALL01-N5": {
+   "hash": "3eec98b9d02d404c",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Заведено — и тишина.",
+   "dur": 1.72,
+   "bytes": 10736
+  },
   "ru/FB-KIT01-E1": {
    "hash": "c324d80cdca7bf72",
    "speaker": "CLARA",
@@ -11020,16 +12340,16 @@
    "bytes": 11541
   },
   "ru/FB-KIT02-E1": {
-   "hash": "08425673de5a03dc",
+   "hash": "5b7c715035a8eb8f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Строка та. А разница с почтовым сбором другая.",
-   "dur": 3.51,
-   "bytes": 19812
+   "text": "Строка та. Но почта берёт за письмо две кроны. Куда́ делось остальное?",
+   "dur": 4.88,
+   "bytes": 26419
   },
   "ru/FB-KIT02-E2": {
    "hash": "59c673df51e3e2d9",
@@ -11056,16 +12376,28 @@
    "bytes": 14569
   },
   "ru/FB-KIT02-N1": {
-   "hash": "2f41b6a8b2bb0475",
+   "hash": "353342deb31f16b9",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Прейскурант я прочла до конца?",
-   "dur": 2.29,
-   "bytes": 13881
+   "text": "Цены лавки я прочла до конца?",
+   "dur": 2.27,
+   "bytes": 13709
+  },
+  "ru/FB-KIT02-N2": {
+   "hash": "e7b05e10cf0c2528",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Пересчитаю.",
+   "dur": 1.1,
+   "bytes": 7807
   },
   "ru/FB-LIV01-E1": {
    "hash": "32aa62cb5fb220bb",
@@ -11104,16 +12436,16 @@
    "bytes": 26700
   },
   "ru/FB-LIV02-E2": {
-   "hash": "54fe3c9d9aaf4043",
+   "hash": "6e600e67114bbd03",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Числа из таблицы, но колёсики смотрят на стенки, а не на порядок.",
-   "dur": 4.68,
-   "bytes": 25448
+   "text": "Числа верные, но не по порядку. Посмотрю, куда́ указывает стрелка над каждым колёсиком.",
+   "dur": 6.18,
+   "bytes": 32968
   },
   "ru/FB-LIV02-E3": {
    "hash": "d04b519897bec75e",
@@ -11126,6 +12458,18 @@
    "text": "Точки — для стенок. Для колёсиков — знаки.",
    "dur": 3.55,
    "bytes": 19579
+  },
+  "ru/FB-LIV02-L1": {
+   "hash": "d25c428f7bcdc06c",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Щёлк — дно заперлось. Перевернуть, повернуть — и заново.",
+   "dur": 4.14,
+   "bytes": 22207
   },
   "ru/FB-LIV02-N1": {
    "hash": "816dfebb2b943301",
@@ -11150,6 +12494,18 @@
    "text": "Не то. Клеймо на снимке не там, где у меня.",
    "dur": 3.24,
    "bytes": 17879
+  },
+  "ru/FB-LIV02-N3": {
+   "hash": "c4809aebf42fabd6",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Заперлось.",
+   "dur": 1.05,
+   "bytes": 7569
   },
   "ru/FB-LIV03-E1": {
    "hash": "8fd36828153be4b1",
@@ -11344,16 +12700,16 @@
    "bytes": 19106
   },
   "ru/FB-PIER01-E9": {
-   "hash": "325d84326358ec35",
+   "hash": "0050b496fa8ee42e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Низ-то как раз сырой. А что сверху?",
-   "dur": 2.66,
-   "bytes": 15796
+   "text": "Изнанка-то как раз сырая. А что сверху?",
+   "dur": 3.05,
+   "bytes": 17655
   },
   "ru/FB-PIER01-N1": {
    "hash": "5bf10da51dba671b",
@@ -11368,16 +12724,16 @@
    "bytes": 5876
   },
   "ru/HINT-EX-01": {
-   "hash": "6fe68b17b372fdb1",
+   "hash": "506694369a9de641",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ворота видят всех, кто уходит ночью. Сначала осмотрю сторожку.",
-   "dur": 4.92,
-   "bytes": 26457
+   "text": "У ворот есть сторожка. Сначала осмотрю её.",
+   "dur": 3.35,
+   "bytes": 18831
   },
   "ru/HINT-EX-02": {
    "hash": "8e0e5133c8bc3ef8",
@@ -11511,41 +12867,53 @@
    "dur": 5.49,
    "bytes": 30251
   },
-  "ru/HINT-NAV-CASE01-P1": {
-   "hash": "f995c6240b7f095f",
+  "ru/HINT-NAV-CASE01-M-VER": {
+   "hash": "3b011177de302d69",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Доска в блокноте. Ушёл ли Та́рн сам?",
-   "dur": 2.84,
-   "bytes": 16287
+   "text": "Что думают в доме? Я спросила ещё не всех.",
+   "dur": 3.32,
+   "bytes": 18698
+  },
+  "ru/HINT-NAV-CASE01-P1": {
+   "hash": "e1ea33bd640ef4bf",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Доска дела в блокноте. Ушёл ли Та́рн сам?",
+   "dur": 3.17,
+   "bytes": 18084
   },
   "ru/HINT-NAV-CASE01-P2": {
-   "hash": "9298e8bca6a1f265",
+   "hash": "f0d8abb07fd40c5a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Доска \"Ушёл ли Та́рн сам?\" ждёт карточек.",
-   "dur": 3.12,
-   "bytes": 18055
+   "text": "Доска \"Ушёл ли Та́рн сам?\" ждёт улик.",
+   "dur": 2.82,
+   "bytes": 16281
   },
   "ru/HINT-NAV-CASE01-R": {
-   "hash": "8b61a29a4f90e088",
+   "hash": "6573681cae76486f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Карточек для доски́ у меня достаточно.",
-   "dur": 2.69,
-   "bytes": 16385
+   "text": "Улик для доски́ дела у меня достаточно.",
+   "dur": 2.76,
+   "bytes": 16271
   },
   "ru/HINT-NAV-DIN01-A1": {
    "hash": "4fda4ec34ce34360",
@@ -11644,52 +13012,52 @@
    "bytes": 18119
   },
   "ru/HINT-NAV-END2-A1": {
-   "hash": "27c96969d0f2d137",
+   "hash": "9f1e419e080797f5",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ключ от библиотеки у меня.",
-   "dur": 2.04,
-   "bytes": 12472
+   "text": "Ключ от библиотеки у меня, и Верони́ка пустила наверх. Дом ждёт дальше.",
+   "dur": 5.05,
+   "bytes": 27330
   },
   "ru/HINT-NAV-END2-A2": {
-   "hash": "45e8b278017a1e7a",
+   "hash": "30a7bbb4e0e382e9",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Наверх теперь можно. Верони́ка разрешила.",
-   "dur": 3.16,
-   "bytes": 17822
+   "text": "Библиотека подождёт. Сначала — та ночь и Верони́ка.",
+   "dur": 3.91,
+   "bytes": 21869
   },
   "ru/HINT-NAV-END2-P1": {
-   "hash": "19af35dab7e3e6ab",
+   "hash": "b1ecc806f355442e",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Дверь библиотеки в холле. Ключ подойдёт.",
-   "dur": 3.18,
-   "bytes": 18266
+   "text": "Библиотека и лестница — обе в холле.",
+   "dur": 2.66,
+   "bytes": 15412
   },
   "ru/HINT-NAV-GATE01-A2": {
-   "hash": "ded0549ca2a72c83",
+   "hash": "d3f04ed370ba71d3",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Ворота видят всех. Сначала — сторожка.",
-   "dur": 3.31,
-   "bytes": 18619
+   "text": "Сначала — сторожка у ворот.",
+   "dur": 2.2,
+   "bytes": 13564
   },
   "ru/HINT-NAV-GATE01-M": {
    "hash": "a18588e73ab0ed72",
@@ -11740,28 +13108,28 @@
    "bytes": 19976
   },
   "ru/HINT-NAV-GATE02-A1": {
-   "hash": "9b7efd29280b55a3",
+   "hash": "2d77a3ab02abec43",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Пальто сухое. А какой была ночь? Та́рн записывал погоду.",
-   "dur": 4.14,
-   "bytes": 22616
+   "text": "Пальто сухое. А какой была ночь? Где-то в усадьбе это наверняка записано.",
+   "dur": 5.07,
+   "bytes": 27482
   },
   "ru/HINT-NAV-GATE02-A2": {
-   "hash": "1240d82f46341a99",
+   "hash": "e685b5f85e2c23e4",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "В сторожке есть самописец погоды. Что он помнит о той ночи?",
+   "text": "Может, в сторожке у ворот знают, какая была погода ночью?",
    "dur": 4.26,
-   "bytes": 24115
+   "bytes": 23716
   },
   "ru/HINT-NAV-GATE02-M": {
    "hash": "d9dc591a63b2313e",
@@ -11788,16 +13156,16 @@
    "bytes": 24105
   },
   "ru/HINT-NAV-GATE02-P2": {
-   "hash": "23ea2ec8584a95d9",
+   "hash": "0683ee3685badd5c",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Лента в сторожке помнит ночь. А пальто — когда его положили?",
-   "dur": 4.31,
-   "bytes": 23684
+   "text": "Лента погоды в сторожке помнит ночь. А пальто — когда его положили?",
+   "dur": 4.75,
+   "bytes": 26012
   },
   "ru/HINT-NAV-GATE02-R": {
    "hash": "b46f34a083fe983a",
@@ -11931,6 +13299,18 @@
    "dur": 3.79,
    "bytes": 21108
   },
+  "ru/HINT-NAV-HALL01-M-NOTE": {
+   "hash": "265c5028f0b37c42",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Часы подождут. Что Та́рн оставил мне в кабинете?",
+   "dur": 3.52,
+   "bytes": 20078
+  },
   "ru/HINT-NAV-HALL01-P1": {
    "hash": "c45fd3430206a349",
    "speaker": "CLARA",
@@ -11954,6 +13334,18 @@
    "text": "Схема на дверце часов. Та́рн нарисовал, как всё собрать.",
    "dur": 4.09,
    "bytes": 22455
+  },
+  "ru/HINT-NAV-HALL01-P3": {
+   "hash": "5e4826802cb23386",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Как вернуть часам голос, Та́рн нарисовал на обороте записки.",
+   "dur": 4.06,
+   "bytes": 22793
   },
   "ru/HINT-NAV-HALL01-R": {
    "hash": "b9b3740ab59ef144",
@@ -12050,18 +13442,6 @@
    "text": "Касса Ма́рты. Дочь счетовода не может пройти мимо.",
    "dur": 3.56,
    "bytes": 19986
-  },
-  "ru/HINT-NAV-KIT02-M": {
-   "hash": "34c79ec48c2f3f84",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Касса подождёт. Сначала разберусь с той ночью.",
-   "dur": 3.42,
-   "bytes": 19697
   },
   "ru/HINT-NAV-KIT02-P1": {
    "hash": "71a163ca253f7256",
@@ -12184,16 +13564,28 @@
    "bytes": 22040
   },
   "ru/HINT-NAV-LIV02-M": {
-   "hash": "7ccd721eedf572ed",
+   "hash": "5eeebed9e3ec7e17",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Знаков на шкатулке я пока не понимаю. Где Та́рн их объяснял?",
-   "dur": 4.45,
-   "bytes": 24744
+   "text": "Знаков на шкатулке я пока не понимаю. Наверняка они встречаются в доме ещё где-то.",
+   "dur": 5.79,
+   "bytes": 30990
+  },
+  "ru/HINT-NAV-LIV02-M-PHOTO": {
+   "hash": "f5daf228d9f91056",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Как открывается дно, я не знаю. Может, Та́рна когда-то снимали с этой шкатулкой?",
+   "dur": 5.49,
+   "bytes": 30316
   },
   "ru/HINT-NAV-LIV02-P1": {
    "hash": "146427a040ea3e1a",
@@ -12496,16 +13888,16 @@
    "bytes": 24048
   },
   "ru/HINT-NAV-STUDY01-M": {
-   "hash": "cd86aac4df114d44",
+   "hash": "c37e3692777923a4",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Нужна чистая баночка. У Ма́рты на кухне полка специй.",
-   "dur": 3.88,
-   "bytes": 21652
+   "text": "Нужна чистая баночка. На кухне у Ма́рты такая наверняка есть.",
+   "dur": 4.34,
+   "bytes": 23940
   },
   "ru/HINT-NAV-STUDY01-P1": {
    "hash": "96527cef9ec2a8c1",
@@ -12567,6 +13959,18 @@
    "dur": 2.71,
    "bytes": 15824
   },
+  "ru/HINT-NAV-STUDY02-M": {
+   "hash": "e82ffbadbd109f8e",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Как будить \"По́лночь\" — не знаю. Та́рн наверняка где-то это зарисовал.",
+   "dur": 4.3,
+   "bytes": 23689
+  },
   "ru/HINT-NAV-STUDY02-P1": {
    "hash": "bc3a608a116d3b16",
    "speaker": "CLARA",
@@ -12580,16 +13984,16 @@
    "bytes": 19548
   },
   "ru/HINT-NAV-STUDY02-P2": {
-   "hash": "86acf8e89be6881f",
+   "hash": "de656b1fcc27057a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Как будить \"По́лночь\", Та́рн наверняка зарисовал. Стол у него под стеклом.",
-   "dur": 4.59,
-   "bytes": 25146
+   "text": "Как будить \"По́лночь\", Та́рн наверняка зарисовал. У него в столе есть ящик.",
+   "dur": 4.73,
+   "bytes": 25622
   },
   "ru/HINT-NAV-STUDY02-R": {
    "hash": "e540800a450cc7f7",
@@ -12628,28 +14032,40 @@
    "bytes": 20720
   },
   "ru/HINT-NAV-STUDY03-M": {
-   "hash": "dcac2b013a4a1e40",
+   "hash": "f7b4a038ce5ce471",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Нужно зеркало, маленькое, по руке. В гостиной на камине было одно.",
-   "dur": 4.75,
-   "bytes": 25132
+   "text": "Нужно маленькое зеркало. В доме такое найдётся — у камина, у окна?",
+   "dur": 4.95,
+   "bytes": 25954
+  },
+  "ru/HINT-NAV-STUDY03-M-OWL": {
+   "hash": "f5c92c6fd7fd41ed",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Промокашка под \"Полночью\". Пока сова спит, её не сдвинуть.",
+   "dur": 4.29,
+   "bytes": 23778
   },
   "ru/HINT-NAV-STUDY03-P1": {
-   "hash": "16cb52ae5a5c5150",
+   "hash": "63fdbe1f3ddbe718",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Промокашка на бюваре. Буквы на ней задом наперёд.",
-   "dur": 3.4,
-   "bytes": 19222
+   "text": "Промокашка на столе. Буквы на ней задом наперёд.",
+   "dur": 3.31,
+   "bytes": 18966
   },
   "ru/HINT-NAV-STUDY03-P2": {
    "hash": "f5eb1a35f62c22fa",
@@ -12760,28 +14176,16 @@
    "bytes": 41046
   },
   "ru/LOGIC-CASE-01": {
-   "hash": "5b5829df9c6a5391",
+   "hash": "5b69df8b3b5bfc8a",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Дождь кончился около двух. Пальто и шляпа сверху сухие — их положили потом, на мокрые доски. Следы свежие, чай горький, нотариус ждал. Нет, это не прогулка.",
-   "dur": 11.42,
-   "bytes": 58508
-  },
-  "ru/LOGIC-CASE-01-B": {
-   "hash": "8ad8b1239b6dc0c1",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Ночью лило — кадка к утру полна. А пальто и шляпа сверху сухие: их положили после дождя. Следы свежие, чай горький, нотариус ждал. Нет, это не прогулка.",
-   "dur": 11.13,
-   "bytes": 57457
+   "text": "Ночью лило — а пальто и шляпа сверху сухие: их положили после дождя. Та́рн звал нотариуса на семнадцатое, а чай в тот вечер горчил. Нет, это не прогулка.",
+   "dur": 10.78,
+   "bytes": 55823
   },
   "ru/LOGIC-DIN-01": {
    "hash": "9b44ce074e51481e",
@@ -12796,40 +14200,64 @@
    "bytes": 37558
   },
   "ru/LOGIC-GATE-02": {
-   "hash": "c741b05173de739e",
+   "hash": "a7ef23222c6aaf08",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Лента: ночной дождь кончился около двух. А верх пальто сухой — под дождём оно не лежало. Его принесли потом.",
-   "dur": 7.74,
-   "bytes": 40458
+   "text": "Лента погоды: ночной дождь кончился около двух. А верх пальто сухой — под дождём оно не лежало. Его принесли потом.",
+   "dur": 8.22,
+   "bytes": 42801
   },
   "ru/LOGIC-HALL-01": {
-   "hash": "02979e52a7f94fe4",
+   "hash": "53be6136aad14e7f",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Схема на дверце, груз из шкатулки, ключ из буфета — и часы снова говорят.",
-   "dur": 5.51,
-   "bytes": 29741
+   "text": "Схема на дверце, груз из шкатулки, ключ из буфета, рисунки с записки — и часы снова говорят.",
+   "dur": 6.85,
+   "bytes": 36592
+  },
+  "ru/LOGIC-HALL-01-S0-H": {
+   "hash": "0031326ce5504c01",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Пружина, груз, вилка — по паспорту часов: и длина, и метка сошлись.",
+   "dur": 5.22,
+   "bytes": 27800
   },
   "ru/LOGIC-HALL-01-S1": {
-   "hash": "c87da88a3201d222",
+   "hash": "a01e75d95a49ee46",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Груз на своей риске, колесо с пятью спицами, когти вниз — как нарисовал Та́рн.",
-   "dur": 5.59,
-   "bytes": 30556
+   "text": "Груз — на метку, колесо с пятью спицами, якорь зубцами вниз — как на схеме.",
+   "dur": 5.54,
+   "bytes": 29877
+  },
+  "ru/LOGIC-HALL-01-S1-H": {
+   "hash": "8ca165f3977fbd20",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Колесо с пятью спицами, якорь — на нужное число зубьев, зубцами вниз. Схема и паспорт сошлись.",
+   "dur": 6.97,
+   "bytes": 36408
   },
   "ru/LOGIC-HALL-01-S2": {
    "hash": "faa2db6864ac4416",
@@ -12843,29 +14271,41 @@
    "dur": 5.97,
    "bytes": 31548
   },
-  "ru/LOGIC-KIT-01": {
-   "hash": "52bd1e3d1386cd91",
+  "ru/LOGIC-HALL-01-S2-H": {
+   "hash": "754e6ab1832fa140",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Звонок цел, контакт оборвали. А от провода \"Гостиной\" уходит лишняя скрутка — вниз, к погребу.",
-   "dur": 6.76,
-   "bytes": 35604
+   "text": "Сначала завод боя, потом хода, стопор отпущен, стрелка с совой на двенадцать — как на обороте записки.",
+   "dur": 7.08,
+   "bytes": 37974
+  },
+  "ru/LOGIC-KIT-01": {
+   "hash": "641c23043eeffd19",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Звонок цел — контакт сорвали рывком. А от провода \"Гостиной\" уходит лишний провод — вниз, к погребу.",
+   "dur": 6.96,
+   "bytes": 36555
   },
   "ru/LOGIC-KIT-02": {
-   "hash": "3908068ff3cb51a9",
+   "hash": "f4fb25abfbede8ed",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Письмо сто́ит две кроны, а записано пятьдесят две. Касса сходится, квитанция объясняет: пятьдесят — внутри. Каждую неделю, тому, чей это знак.",
-   "dur": 10.39,
-   "bytes": 54099
+   "text": "Письмо сто́ит две кроны, а записано пятьдесят две. Квитанция объясняет: пятьдесят крон лежали в самом письме. Каждую неделю — тому, чья это метка.",
+   "dur": 10.03,
+   "bytes": 52304
   },
   "ru/LOGIC-LIV-01": {
    "hash": "cd3ed370179fe33e",
@@ -12880,52 +14320,76 @@
    "bytes": 38887
   },
   "ru/LOGIC-LIV-02": {
-   "hash": "057c053d1b9d2bcc",
+   "hash": "ab110a430e30aa83",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Точки — порядок стенок, знаки под ними — цифры, снимок Та́рна — розетки дна.",
-   "dur": 5.66,
-   "bytes": 30373
+   "text": "Точки — порядок стенок, знаки — цифры, снимок Та́рна — какие цветки на дне нажать.",
+   "dur": 6.1,
+   "bytes": 32702
   },
   "ru/LOGIC-LIV-02-S1": {
-   "hash": "08ab0145245bb608",
+   "hash": "8a15fb30b16189a2",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "От одной точки к четырём — так и сдвигаются.",
-   "dur": 3.06,
-   "bytes": 17910
+   "text": "Стенки сдвигаются по точкам: сначала та, где одна точка, потом две — и до четырёх. Каждая — куда́ показывает её стрелка.",
+   "dur": 8.75,
+   "bytes": 46422
+  },
+  "ru/LOGIC-LIV-02-S1-E": {
+   "hash": "d5eec5203b166e8a",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Стенки сдвигаются по точкам: сначала та, где одна точка, потом две — и до трёх.",
+   "dur": 5.89,
+   "bytes": 32094
+  },
+  "ru/LOGIC-LIV-02-S1-H": {
+   "hash": "791ed19a936a9c6a",
+   "speaker": "CLARA",
+   "style": "thought",
+   "voice": "elena",
+   "rate": 94,
+   "pitch": 94,
+   "lufs": -21.0,
+   "text": "Стенки сдвигаются по точкам: от одной до пяти. Каждая — куда́ показывает её стрелка.",
+   "dur": 6.06,
+   "bytes": 33106
   },
   "ru/LOGIC-LIV-02-S2": {
-   "hash": "e4e27653fe30a3dc",
+   "hash": "3186237665e5b978",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Каждая стрелка — к своей стенке, под стенкой знак, у знака число.",
-   "dur": 4.89,
-   "bytes": 26803
+   "text": "Каждая стрелка смотрит на стенку. Под стенкой — знак, у знака в таблице — число.",
+   "dur": 5.97,
+   "bytes": 32377
   },
   "ru/LOGIC-LIV-02-S3": {
-   "hash": "04afd5f7197ac06f",
+   "hash": "5615dc4b4489ce0d",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "На снимке шкатулка вверх дном: клеймо с другой стороны. Значит, и пальцы — с другой.",
-   "dur": 5.98,
-   "bytes": 31587
+   "text": "На снимке шкатулка перевёрнута — клеймо с другой стороны. Значит, и пальцы Та́рна нужно перенести на другую сторону.",
+   "dur": 7.63,
+   "bytes": 39999
   },
   "ru/LOGIC-LIV-02-S3-E": {
    "hash": "1047735ee6fc52d5",
@@ -12964,28 +14428,16 @@
    "bytes": 27367
   },
   "ru/LOGIC-PIER-01": {
-   "hash": "a75fa137e2eab995",
+   "hash": "ac1604195d701297",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Сверху сухое, снизу подмокло. Его положили на мокрые доски, когда дождь уже кончился.",
-   "dur": 6.46,
-   "bytes": 34262
-  },
-  "ru/LOGIC-STUDY-01": {
-   "hash": "cb71ec8a075a39a8",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Осадок горчит — и теперь он в баночке. В доме есть врач: пусть скажет, что это.",
-   "dur": 5.79,
-   "bytes": 31783
+   "text": "Сверху сухое, изнанка подмокла. Его положили на мокрые доски, когда дождь уже кончился.",
+   "dur": 6.55,
+   "bytes": 35106
   },
   "ru/LOGIC-STUDY-02": {
    "hash": "7159f8407f7132a6",
@@ -13096,16 +14548,16 @@
    "bytes": 23248
   },
   "ru/REACT-CASE01-3": {
-   "hash": "fc720057e2b731ca",
+   "hash": "821f367ac4da1ae8",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Карточки я перекладывала не раз. Хорошо, что карандашом.",
-   "dur": 4.09,
-   "bytes": 22846
+   "text": "Версии я перекладывала не раз. Хорошо, что карандашом.",
+   "dur": 4.06,
+   "bytes": 22246
   },
   "ru/REACT-DIN01-1": {
    "hash": "c07185f4bd967885",
@@ -13156,16 +14608,16 @@
    "bytes": 23519
   },
   "ru/REACT-GATE01-2": {
-   "hash": "c09d2aa3fe4288d8",
+   "hash": "b425b9fe959662d7",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Открыто. Кого же ворота видели этой ночью?",
-   "dur": 3.11,
-   "bytes": 17893
+   "text": "Открыто. Посмотрим, что сторожка знает об этой ночи.",
+   "dur": 3.97,
+   "bytes": 22552
   },
   "ru/REACT-GATE01-3": {
    "hash": "a5ec651d83bfa72f",
@@ -13336,16 +14788,16 @@
    "bytes": 27557
   },
   "ru/REACT-KIT02-2": {
-   "hash": "241848e257ee2fe4",
+   "hash": "6e3be32953cc6319",
    "speaker": "CLARA",
    "style": "thought",
    "voice": "elena",
    "rate": 94,
    "pitch": 94,
    "lufs": -21.0,
-   "text": "Пятьдесят крон в неделю — и вме́сто имени знак. Кому Та́рн платит так тихо?",
-   "dur": 5.0,
-   "bytes": 27288
+   "text": "Пятьдесят крон в неделю — и вме́сто имени метка. Кому Та́рн платит так тихо?",
+   "dur": 5.01,
+   "bytes": 27355
   },
   "ru/REACT-KIT02-3": {
    "hash": "1411cb789068aa82",
@@ -13502,42 +14954,6 @@
    "text": "Упрямое пальто. Но я упрямее.",
    "dur": 2.51,
    "bytes": 14532
-  },
-  "ru/REACT-STUDY01-1": {
-   "hash": "eaab9d90c2818a8e",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Баночка для специй — лучшая улика утра. Ма́рта простит.",
-   "dur": 4.14,
-   "bytes": 22870
-  },
-  "ru/REACT-STUDY01-2": {
-   "hash": "a65dbd8e0b8dbde6",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Горько. Он пил это вчера вечером. А что было потом?",
-   "dur": 3.76,
-   "bytes": 20462
-  },
-  "ru/REACT-STUDY01-3": {
-   "hash": "9b2ac8871843c908",
-   "speaker": "CLARA",
-   "style": "thought",
-   "voice": "elena",
-   "rate": 94,
-   "pitch": 94,
-   "lufs": -21.0,
-   "text": "Аккуратность — не мой конёк. Но проба цела.",
-   "dur": 3.23,
-   "bytes": 18037
   },
   "ru/REACT-STUDY02-1": {
    "hash": "22de5cec53d88b32",
