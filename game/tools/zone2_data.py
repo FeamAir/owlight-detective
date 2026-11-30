@@ -750,6 +750,71 @@ def check_liv03(d: dict, rep) -> None:
         rep.warn(f"PZ-LIV-03: differences without a place in puzzles/layouts.yaml (programmer A): {sorted(missing)}")
 
 
+# ====================================================================== LIV-03 renders (owner notes v3 21)
+
+def liv03_rects_and_check(d: dict, rep) -> None:
+    """The tap zone of each difference = its own rectangle (from A's ID passes, art_src/ids/photo_workshop_*_id.png:
+    the object's pixels in the original or the copy). The build checks the renders: inside every difference's
+    rectangle the original and the copy differ visibly; outside all of them the two photos match. Result →
+    d["liv03_rects"] {level: {diff: [x, y, w, h] in fractions}} and d["liv03_render_check"] (failures, for A)."""
+    try:
+        import numpy as np
+        from PIL import Image
+    except ImportError:
+        rep.warn("LIV-03 render check skipped: numpy / PIL missing")
+        return
+    game = _DATA_DIR[0].parent
+    ids_dir = game / "art_src" / "ids"
+    orig_p = game / "assets" / "cu" / "photo_workshop_orig.jpg"
+    if not (ids_dir / "photo_workshop_orig_id.json").exists() or not orig_p.exists():
+        rep.warn("LIV-03 render check skipped: renders or ID passes missing")
+        return
+    import json as _json
+    orig = np.asarray(Image.open(orig_p).convert("L"), dtype=np.float32)
+    h, w = orig.shape
+    id_o = np.asarray(Image.open(ids_dir / "photo_workshop_orig_id.png").convert("RGB"))
+    out, fails = {}, []
+    for lvl in LEVELS:
+        v = _v(d, "test", "PZ-LIV-03", lvl)
+        copy_p = game / "assets" / "cu" / f"photo_workshop_copy_{lvl}.jpg"
+        meta_p = ids_dir / f"photo_workshop_copy_{lvl}_id.json"
+        if not copy_p.exists() or not meta_p.exists():
+            continue
+        cols = _json.loads(meta_p.read_text())["ids"]
+        id_c = np.asarray(Image.open(ids_dir / f"photo_workshop_copy_{lvl}_id.png").convert("RGB"))
+        copy = np.asarray(Image.open(copy_p).convert("L"), dtype=np.float32)
+        diff = np.abs(orig - copy)
+        inside = np.zeros((h, w), dtype=bool)
+        rects = {}
+        for df in v.get("diffs") or []:
+            c = cols.get(df)
+            if c is None:
+                fails.append(f"{lvl}: {df} has no colour in the ID pass")
+                continue
+            m = np.all(id_o == c, axis=-1) | np.all(id_c == c, axis=-1)
+            ys, xs = np.nonzero(m)
+            if xs.size == 0:
+                fails.append(f"{lvl}: {df} is not in the ID passes")
+                continue
+            x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+            pad = 6
+            x0, y0, x1, y1 = max(0, x0 - pad), max(0, y0 - pad), min(w, x1 + pad), min(h, y1 + pad)
+            inside[y0:y1, x0:x1] = True
+            rects[df] = [round(x0 / w, 4), round(y0 / h, 4), round((x1 - x0) / w, 4), round((y1 - y0) / h, 4)]
+            score = float((diff[y0:y1, x0:x1] > 24).mean())
+            if score < 0.04:
+                fails.append(f"{lvl}: {df} — no visible change inside its zone ({score:.1%} of pixels differ)")
+        outside = float((diff[~inside] > 40).mean()) if (~inside).any() else 0.0
+        if outside > 0.002:
+            fails.append(f"{lvl}: {outside:.2%} of the pixels outside the differences differ")
+        out[lvl] = rects
+    d["liv03_rects"] = out
+    d["liv03_render_check"] = fails
+    if fails:
+        # A's renders (art pilot in progress): reported, the build goes on; the list goes to the director
+        rep.warn("LIV-03 renders: " + "; ".join(fails))
+
+
 # ====================================================================== times (spec 9 п. 12)
 
 def check_times(d: dict, rep) -> None:
@@ -1304,6 +1369,7 @@ def check(d: dict, rep, check_line, check_condition) -> dict:
     check_study03(d, rep)
     check_case01(d, rep)
     check_liv03(d, rep)
+    liv03_rects_and_check(d, rep)
     check_times(d, rep)
     check_world(d, rep, check_line, check_condition)
     check_v2(d, rep, _DATA_DIR[0])
