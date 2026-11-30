@@ -321,10 +321,10 @@ hotspots:
           give: [DOC-DIARY-1014, CL-DIARY-LAST]
         document: DOC-DIARY-1014
       - id: sketch
-        x: 0.55
-        y: 0.3
-        size: 0.14
-        on_first:                       # v2.0-D: the desk drawer (A: move this zone to the drawer, spec D)
+        x: 0.55                         # v2.0-D: the desk drawer (cu_zones cu_study_desk.drawer ≈ 0.555 / 0.80)
+        y: 0.78
+        size: 0.16
+        on_first:
           line_by_level: {easy: DLG-STUDY-017-E, hard: DLG-STUDY-017-H}
           line: DLG-STUDY-017
           set: [seen.midnight_sketch]
