@@ -203,6 +203,38 @@ func obox(center: Vector3, sz: Vector3, b: Basis, m: Material, parent: Node3D = 
 	return mi
 
 
+## Art pilot 01: a material with a texture from art_src/models/ (generated + cleaned, loaded from the file — the
+## folder is not imported). uv: repeats across the surface (1 = once). Missing file → the plain colour.
+func _tex_mat(file: String, tint: Color = Color.WHITE, uv: Vector2 = Vector2.ONE, emission: float = 0.0) -> StandardMaterial3D:
+	var key := "tex/%s/%s/%s/%.2f" % [file, tint.to_html(), str(uv), emission]
+	if _mats.has(key):
+		return _mats[key]
+	var m := StandardMaterial3D.new()
+	m.albedo_color = tint
+	m.roughness = 0.95
+	var img := Image.load_from_file(ProjectSettings.globalize_path("res://art_src/models/" + file))
+	if img != null and not img.is_empty():
+		img.generate_mipmaps()
+		m.albedo_texture = ImageTexture.create_from_image(img)
+		m.uv1_scale = Vector3(uv.x, uv.y, 1.0)
+	if emission > 0.0:
+		m.emission_enabled = true
+		m.emission_texture = m.albedo_texture
+		m.emission = tint
+		m.emission_energy_multiplier = emission
+	_mats[key] = m
+	return m
+
+
+## A flat textured sheet (QuadMesh: the texture once over the face, unlike BoxMesh's 3×2 atlas) facing `b.z`.
+func tquad(center: Vector3, w: float, h: float, b: Basis, m: Material) -> MeshInstance3D:
+	var qm := QuadMesh.new()
+	qm.size = Vector2(w, h)
+	var mi := _mesh(qm, Transform3D(b, center), Color.WHITE, 0.0)
+	mi.material_override = m
+	return mi
+
+
 ## Capsule between two points (arms, sleeves, legs, folded sleeves of the coat).
 func capsule(a: Vector3, b: Vector3, r: float, m: Material, parent: Node3D = null) -> MeshInstance3D:
 	var cm := CapsuleMesh.new()

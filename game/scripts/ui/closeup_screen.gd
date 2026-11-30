@@ -294,6 +294,8 @@ func _draw_layer() -> void:
 	# the sheets on the wall: a thin frame says «this can be read» (QA pass 3 K4)
 	for sv in subviews():
 		_layer.draw_rect(sv["rect"], Color(UiKit.LAMP, 0.8), false, 3.0)
+	for sh in SheetText.sheets_of(asset):          # art pilot 01: the real text on the paper (world/cu_zones.yaml sheets)
+		SheetText.draw(_layer, _zone_rect(str(sh.get("zone", ""))), sh)
 	if asset == "cu_liv_album":
 		_draw_album()
 	# Tarn's desk, first look (owner note 18, QA C7): every thing has its name until it was looked at

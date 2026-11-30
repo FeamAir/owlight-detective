@@ -466,6 +466,59 @@ func _price_list(c: Vector3, n: Vector3) -> void:
 		_plate(c, n, 0.13, y, 0.05, 0.012, 0.006, INK)                                # price
 
 
+## Art pilot 01 (vision designer 4.1): «Лавка. Цены» as a THING — a cork board in a thin wooden frame, the price list
+## pinned to it with two pins (paper texture, a slight tilt, a curled lower corner), a shop receipt and an empty pin
+## beside it. The sheet carries no fake ink bars: the engine writes the real text of doc.pricelist on it in the close-up
+## (obj price_list_sheet → cu_zones.yaml sheets), RU and EN alike; only the printed scales emblem is part of the paper.
+func _price_board(c: Vector3, n: Vector3) -> void:
+	var right := (-n).cross(Vector3.UP).normalized()
+	var face := Basis(right, Vector3.UP, n)
+	_plate(c, n, 0, 0, 0.56, 0.84, 0.0, WALNUT.darkened(0.1))                          # frame
+	tquad(c + n * 0.006, 0.5, 0.78, face, _tex_mat("tex_cork.png", Color("#E2D2BA"), Vector2(1.0, 1.55)))
+	var keep := _obj
+	_obj = "price_list_sheet"
+	var tilt := Basis(n, deg_to_rad(-2.0)) * face
+	var sc := c + n * 0.012 + Vector3.UP * 0.03 + right * -0.02
+	tquad(sc, 0.34, 0.6, tilt, _tex_mat("tex_paper.png", Color("#F4ECD8"), Vector2.ONE, 0.12))
+	_obj = keep
+	var tu := tilt * Vector3.RIGHT
+	var tv := tilt * Vector3.UP
+	# the printed emblem: scales (the shop's sign) at the top of the sheet
+	for e in [[0.0, 0.245, 0.11, 0.01], [0.0, 0.222, 0.008, 0.045]]:
+		obox(sc + tu * float(e[0]) + tv * float(e[1]) + n * 0.002, Vector3(float(e[2]), float(e[3]), 0.002), tilt, _mat(INK))
+	for sx in [-0.05, 0.05]:
+		obox(sc + tu * sx + tv * 0.228 + n * 0.002, Vector3(0.036, 0.01, 0.002), tilt, _mat(INK))
+	# curled lower right corner: a small lighter triangle-ish fold lifted off the cork
+	obox(sc + tu * 0.15 + tv * -0.282 + n * 0.008, Vector3(0.05, 0.05, 0.002), Basis(tu, deg_to_rad(-25.0)) * tilt, _mat(PAPER.darkened(0.12)))
+	# pins: red and brass heads with a short shadowed stem
+	for pin in [[-0.13, 0.27, Color("#A8322A")], [0.13, 0.272, Color("#B08A3A")]]:
+		var pp: Vector3 = sc + tu * float(pin[0]) + tv * float(pin[1])
+		cyl(pp + n * 0.004, 0.002, 0.012, IRON, false, 8).basis = face * Basis(Vector3.RIGHT, PI / 2)
+		var hd := MeshInstance3D.new()
+		var sm := SphereMesh.new()
+		sm.radius = 0.011
+		sm.height = 0.018
+		hd.mesh = sm
+		hd.position = pp + n * 0.014
+		hd.material_override = _mat2(pin[2], 0.35, 0.3 if pin[2] == Color("#B08A3A") else 0.0)
+		_geo.add_child(hd)
+	# a shop receipt pinned beside (narrow strip, greyer paper) and an empty pin
+	var rc := c + n * 0.011 + right * 0.19 + Vector3.UP * -0.24
+	var rb := Basis(n, deg_to_rad(4.0)) * face
+	tquad(rc, 0.08, 0.2, rb, _tex_mat("tex_paper.png", Color("#D9D2C2")))
+	for k in 5:
+		obox(rc + rb * Vector3(-0.005, 0.06 - k * 0.025, 0.002), Vector3(0.05, 0.004, 0.002), rb, _mat(Color("#6A6A70")))
+	var ep := c + n * 0.016 + right * 0.2 + Vector3.UP * 0.3
+	var eh := MeshInstance3D.new()
+	var esm := SphereMesh.new()
+	esm.radius = 0.01
+	esm.height = 0.016
+	eh.mesh = esm
+	eh.position = ep
+	eh.material_override = _mat2(Color("#2E5A7A"), 0.35, 0.0)
+	_geo.add_child(eh)
+
+
 ## Postal rates (designer 1.3): square sheet with the toothed edge of a stamp, a post horn, two real stamps.
 func _postal(c: Vector3, n: Vector3, wall: Color) -> void:
 	_plate(c, n, 0, 0, 0.42, 0.42, 0.0, PAPER, 0.08)
@@ -1493,7 +1546,7 @@ func _kitchen() -> void:
 	var plst := Vector3(-5.5 - TX - 0.025, F + 1.6, -61.4)
 	# two sheets of different silhouettes (designer 1.3): the tall price list on a nail, the square postal rates
 	_obj = "price_list"
-	_price_list(plst + Vector3(0, 0.02, -0.26), Vector3(-1, 0, 0))
+	_price_board(plst + Vector3(0, 0.02, -0.26), Vector3(-1, 0, 0))
 	_obj = "postal_fees"
 	_postal(plst + Vector3(0, 0.05, 0.27), Vector3(-1, 0, 0), KIT_WALL)
 	_obj = ""
