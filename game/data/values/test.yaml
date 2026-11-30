@@ -25,9 +25,15 @@ PZ-PIER-01:
   #   (LEGACY conclusions / answer.conclusion / conclusion_keys удалены 29.11 при переключении экрана на v1.4 —
   #    программист; data_build запрещает их вместе с auto_conclusion, spec 14.8 п. 4.)
   #   seen_marks — отметка «рассмотрено» (чернильная точка): Л, Н — да; С — нет.
-  easy:   { deduce: { claims_shown: true, keep_right: true, seen_marks: true } }
-  normal: { deduce: { claims_shown: true, keep_right: true, seen_marks: true } }
-  hard:   { deduce: { claims_shown: true, keep_right: true, seen_marks: false } }
+  # engine: v2.0 (slice-01-spec 15, круглый стол 30.11 «против перебора»): на Н и С keep_right: false и без счётчика
+  #   «N из 3» (feedback: whole) — проверка целиком; ошибка −1 «уверенности» (GAME-RULES.confidence), на нуле сброс
+  #   доводов (FB-CONF-RESET). На Л — как было: верные доводы остаются, реплика по первому неверному.
+  easy:   { deduce: { claims_shown: true, keep_right: true, seen_marks: true },
+            anti_brute: { check: whole, feedback: line, confidence: null } }
+  normal: { deduce: { claims_shown: true, keep_right: false, seen_marks: true },
+            anti_brute: { check: whole, feedback: whole, confidence: 5, on_zero: reset_stage } }
+  hard:   { deduce: { claims_shown: true, keep_right: false, seen_marks: false },
+            anti_brute: { check: whole, feedback: wrong, confidence: 3, on_zero: reset_stage } }
   # engine: логика экрана deduce, одинакова на всех уровнях (spec 5.2 «Решение», «Обратная связь»).
   #   Детали (detail) и реплики-наблюдения (look) — у предметов в puzzles/layouts.yaml.
   #   answer: для каждого довода — какие детали его доказывают (засчитывается любая из списка, если она есть на уровне).
@@ -51,7 +57,7 @@ PZ-PIER-01:
                     other: not_dry }
       from_below: { by_detail: { boards_wet: boards_now }, by_role: { rain: rain_not_below, dry: dry_not_below },
                     other: not_below }
-    count_parts: 3                           # engine: v1.4 — Н: «Неверно. Верно N из 3» (только доводы; вывода нет)
+    count_parts: 3                           # engine: v2.0 — число частей ответа; счётчик «Верно N из 3» на экран НЕ выводится (anti_brute.feedback)
     auto_conclusion: { text: pz.pier01.concl.D, line: LOGIC-PIER-01, anchor: question_bar }   # engine: v1.4
     toast_anchor: question_bar               # engine: v1.4 — «Неверно…» и ответ — в строке вопроса, сцену не закрывают
 PZ-ALLEY-01:
@@ -64,7 +70,15 @@ PZ-ALLEY-01:
             overlap: heavy, washed_pits: 10, calibration: car_ruts, select_mode: group,
             extra_decoys: [gull_tracks], fog_layer: true }
   answer: { fresh: [A, B], dir: { A: to_pier, B: to_alley } }
+  # engine: v2.0 (slice-01-spec 15): Н без «Верно n из 2»; ошибка −1 уверенности, на нуле сброс отметок. Л — реплики E1…E5.
+  anti_brute: { easy: { check: whole, feedback: line, confidence: null },
+                normal: { check: whole, feedback: whole, confidence: 5, on_zero: reset_stage },
+                hard: { check: whole, feedback: wrong, confidence: 3, on_zero: reset_stage } }
 PZ-GATE-02:
+  # engine: v2.0 (slice-01-spec 15): anti_brute ниже — Н без «Верно N из 3», уверенность Н 5 / С 3, на нуле сброс выбора.
+  anti_brute: { easy: { check: whole, feedback: line, confidence: null },
+                normal: { check: whole, feedback: whole, confidence: 5, on_zero: reset_stage },
+                hard: { check: whole, feedback: wrong, confidence: 3, on_zero: reset_stage } }
   # engine: v1.4 (spec 5.4, 14.5; круглый стол 29.11 п. 5) — лента-бланк метеографа и выводы по времени:
   #   copy_marks — карандашные галочки Тарна «переписано» на ленте (вечер каждого дня, который есть в журнале);
   #     после последней лента идёт дальше без отметок — это ночь, которой нет в журнале. Не выбираются.
@@ -188,6 +202,16 @@ PZ-GATE-03:
         - { id: price,     label: ticket.lbl.price,     raw: "4.50", style: print, decoy: true }                 # = decoys.price
     # Ограничение (проверка data_build, spec 14.8): ни одно raw/значение не равно target_time и не похоже на частые
     #   ошибки сложения (09:35, 09:50, 08:40, 10:40); id «arrival» запрещён. Движок берёт ticket.<уровень>.
+# engine: v2.0 — общие правила против перебора для обеих зон (slice-02-spec 0.5, slice-01-spec 15).
+#   confidence — «уверенность Клары» на экранах-выводах (PIER-01, ALLEY-01, GATE-02, KIT-02, CASE-01): −1 за ошибку,
+#     на нуле сброс ТЕКУЩЕГО этапа + FB-CONF-RESET (второй и дальше — FB-CONF-RESET-2); найденное не теряется.
+#   lock_delay_s — пауза-событие в мире у механизмов после 1-й, 2-й, 3-й и дальше ошибки подряд (защёлка, скрежет, откат).
+#   reset_undo_s — плашка «Этап сброшен · Вернуть» после кнопки «Сбросить» (дизайн 5). Сброс не снимает паузу.
+#   wrong_resets_input — после ошибки поля ввода механизма возвращаются в начальное положение (GATE-01 барабаны,
+#     GATE-03 стрелки, LIV-02 колёсики, DIN-01 кольца) — Н и С.
+GAME-RULES:
+  all: { confidence: { easy: null, normal: 5, hard: 3 }, lock_delay_s: [3, 6, 10], reset_undo_s: 4,
+         wrong_resets_input: { easy: false, normal: true, hard: true }, brute_force_test_s: 120 }
 IT-OWL:
   all: { owl_base_signs: [key, moon, owl, wave] }     # LL-1, [ТЕСТ]
 SNAP-GATE-TAPE:
@@ -274,9 +298,18 @@ PZ-KIT-02:
     envelope: 50
     post_318: { kind: insured_letter, declared: 50, fee: 2, addressee: poste_restante }
     note_rows: [["14 Oct", "20:00", barrel], ["14 Oct", "21:00", meter]]   # без денег; = DOC-MARTHA-LEDGER
-    claims: [line, explain, till]
-    answer: { line: [post_letter_mark], explain: [post_318], till: [purse] }
-    count_parts: 3
+    # engine: v2.0 (slice-02-spec 5.2 v2): три проверки с видимым итогом (галочка / крестик), по порядку.
+    #   till — шаг 1 «Касса»: игрок вводит сумму в кошельке; верно = weekly_cash − сумма строк (Н 43, С 37; на Л
+    #     сумма уже записана — totals_written.left — и шаг 1 только сверяет её с кошельком тапом «Сходится?»).
+    #   line + explain — шаги 2 и 3 проверяются ОДНОЙ ПАЧКОЙ на Н и С (на Л — по одному с репликами FB-KIT02-E*).
+    #   decoy_coin — С: в кошельке пуговица (не деньги, не считается).
+    steps: [till, line, explain]
+    batch: { easy: [[till], [line], [explain]], normal: [[till], [line, explain]], hard: [[till], [line, explain]] }
+    till_input: number
+    decoys_in_purse: { hard: [button] }
+    answer: { till: { easy: 110, normal: 43, hard: 37 }, line: [post_letter_mark], explain: [post_318] }
+    claims: [till, line, explain]   # LEGACY-имя для экрана v1.0; программист Б переименует вместе с экраном
+    count_parts: 3                  # engine: v2.0 — счётчик «N из 3» на экран не выводится
 PZ-LIV-01:
   # T07. Панно 3×3 над очагом, в центре роза ветров (север — луч с совой; букв нет). Изразец со знаком стоит на своей
   #   стороне света: N сова, NE ключ, E шестерня, SE луна (signs.yaml — сюжет, одинаково на всех уровнях и в release).
@@ -287,6 +320,11 @@ PZ-LIV-01:
     edges:  { N: [A,A,D,R], NE: [R,P,D,A], E: [D,D,A,R], SE: [A,R,P,R], S: [A,R,D,R], W: [A,A,R,R], NW: [P,R,A,P] }
     where:  { N: hearth, E: hearth, NE: basket, SE: basket_under_log }   # где лежат знаковые изразцы
     newspaper: { date: "7 Oct" }   # изразцы завёрнуты в газету от 7 октября (решение директора 4) — дата видна
+  # engine: v2.0 (slice-02-spec 5.3 v2): check_at — Л each_tile (чужое гнездо отталкивает); Н и С all_filled —
+  #   изразцы встают в любое гнездо, проверка когда заполнены все гнёзда; неверно — лампа не загорается, на С
+  #   изразцы осыпаются на очаг (wrong_action). Есть «Сбросить».
+  check_at: { easy: each_tile, normal: all_filled, hard: all_filled }
+  wrong_action: { normal: lamp_stays_dark, hard: tiles_fall_to_hearth }
   easy:   { gaps: [N, NE, E, SE], smooth: [], pencil_outlines: true, start_rotation: {}, shard: false }
   normal: { gaps: [N, NE, E, SE, S, W], smooth: [S, W], pencil_outlines: false, start_rotation: {}, shard: false }
   hard:   { gaps: [N, NE, E, SE, S, W, NW], smooth: [S, W, NW], pencil_outlines: false,
@@ -303,27 +341,59 @@ PZ-LIV-02:
   #     симметрична относительно центра и читалась одинаково при повороте снимка в любую сторону).
   #   Правило: стрелки Н/С содержат переход к противоположной стенке (код не равен никакому обходу по кругу, с любой
   #     стенки и в любую сторону); пара розеток Н/С не переходит в себя при повороте на 180° и при отражениях.
-  easy:   { s1_dots: { front: 3, right: 1, left: 2 }, s2_signs: { front: gear, right: moon, left: owl },
+  # v2.0 (slice-02-spec 5.4 v2, круглый стол 30.11):
+  #   s1_dirs — направление сдвига каждой панели (стрелка инкрустации); проверка этапа 1 — после последней панели
+  #     (s1_check_at: end на Н и С), неверно — панели защёлкиваются обратно + lock_delay.
+  #   s2: стрелки могут смотреть на одну стенку (повтор цифры) — Н 4 колёсика, С 5 (пятое на крышке).
+  #     Правило «код ≠ обход по кругу» v1.0.1 снято: повтор цифры его снимает. Остаются: код не начинается как донце
+  #     IT-OWL, ≠ порядку сдвига, ≠ точкам по стрелкам. Неверно — колёсики на 0 + lock_delay.
+  #   s3: дно — сетка цветков (Л, Н 3×3; С 4×4), ячейки rRcC так, как их видит Клара; s3_photo — ячейки на снимке.
+  #     Нажатие парой одновременно (второе касание, пока держится первое). Неверно — дно запирается, шкатулка
+  #     переворачивается крышкой вверх, этап заново с переворота; пауза lock_delay_s (3 → 6 → 10).
+  #     s3_hint_after — после стольких неверных пар на Л и Н звучит DLG-LIV-016 (о снимке, без ответа).
+  #   Пара Н и С не переходит в себя при повороте на 180° и при отражениях (проверено: spec 5.4 v2).
+  easy:   { s1_dots: { front: 3, right: 1, left: 2 }, s1_dirs: { right: down, left: up, front: right }, s1_check_at: each,
+            s2_signs: { front: gear, right: moon, left: owl },
             s2_arrows: [left, right, front], code: "143",
-            s3_rotation: 0, s3_photo: { thumb: b_right }, s3_target: [b_right], decoy_photo: false }
-  normal: { s1_dots: { front: 3, right: 1, back: 4, left: 2 }, s2_signs: { front: gear, right: moon, back: key, left: owl },
-            s2_arrows: [left, right, back, front], code: "1423",
-            s3_rotation: 180, s3_photo: { thumb: b_mid, index: t_left }, s3_target: [t_mid, b_right], decoy_photo: false }
+            s3_grid: [3, 3], s3_rotation: 0, s3_photo: { thumb: r3c3 }, s3_target: [r3c3], s3_pair: false,
+            s3_hint_after: 2, decoy_photo: false }
+  normal: { s1_dots: { front: 3, right: 1, back: 4, left: 2 },
+            s1_dirs: { right: down, left: up, front: left, back: right }, s1_check_at: end,
+            s2_signs: { front: gear, right: moon, back: key, left: owl },
+            s2_arrows: [left, left, right, front], code: "1143",
+            s3_grid: [3, 3], s3_rotation: 180, s3_photo: { thumb: r3c2, index: r1c1 }, s3_target: [r1c2, r3c3],
+            s3_pair: true, s3_hint_after: 2, decoy_photo: false }
   hard:   { s1_dots: { front: 3, right: 5, back: 1, left: 4, lid: 2 },
+            s1_dirs: { back: left, lid: up, front: right, left: down, right: up }, s1_check_at: end,
             s2_signs: { front: gear, left: key, back: owl, right: moon, lid: key },
-            s2_arrows: [front, back, right, left], code: "3142",
-            s3_rotation: 90, s3_photo: { thumb: r2c1, index: r1c2 }, s3_target: [b_mid, t_left], decoy_photo: true }
-  all: { stamp: { edge: left, near_row: top }, photo_tray: [SNAP-LIV-BOXPHOTO], signs_tray: CL-SIGNS-1,
+            s2_arrows: [front, back, back, lid, right], code: "31124",
+            s3_grid: [4, 4], s3_rotation: 90, s3_photo: { thumb: r3c1, index: r1c2 }, s3_target: [r4c3, r3c1],
+            s3_pair: true, s3_hint_after: null, decoy_photo: true }
+  all: { stamp: { edge: left, near_row: top }, photo_tray: [SNAP-LIV-BOXPHOTO], signs_tray: CL-SIGNS-1,   # LEGACY-имена
+         sources: [CL-SIGNS-1, SNAP-LIV-BOXPHOTO],   # v2.0: лоток «Рядом» пуст, пока не найдено (spec 0.4)
          # параметр LOGIC-LIV-02-S1 «От одной точки к {max_dots}…» = число панелей уровня (дательный падеж RU)
          max_dots_words: { easy: { ru: "трём", en: "three" }, normal: { ru: "четырём", en: "four" },
                            hard: { ru: "пяти", en: "five" } } }
 PZ-LIV-03:
-  # T09 (бонус). Решено по главному отличию (key); остальные — по желанию, счётчик «N из M».
-  #   spam — защита от частых тапов: misses промахов за window_s → пауза pause_s и строка pz.liv03.slow.
-  easy:   { diffs: [worker, sign_board, wall_clock], pencil_frame_after_found: 1 }
-  normal: { diffs: [worker, sign_board, wall_clock, crate_year, cat] }
-  hard:   { diffs: [worker, sign_board, wall_clock, crate_year, cat, lamp_shadow, window_reflection] }
-  all: { key: worker, min_zone_dp: 48, key_share_of_frame: 0.15, spam: { misses: 3, window_s: 10, pause_s: 2 } }
+  # T09 (бонус). v2.0 (spec 5.5 v2): Л 5 / Н 8 / С 12 отличий; logical — следы ретуши на копии (объясняют, что
+  #   человека убрали). solved_when — Л: key + ещё 2 любых; Н и С: все. Счётчик «найдено N» (Л, Н — «N из M»; С —
+  #   без «из M»): это поиск, не угадывание ответа. size_dp — минимальный размер отличия при 100 % (зона касания
+  #   всегда ≥ 48 dp). spam — misses промахов за window_s → снимки тускнеют на pause_s, строка pz.liv03.slow.
+  #   Новые ID отличий нужно добавить в puzzles/layouts.yaml PZ-LIV-03 (программист А).
+  easy:   { diffs: [worker, sign_board, wall_clock, crate_year, cat], logical: [],
+            solved_when: { key: true, plus_any: 2 }, pencil_frame_after_found: 1, size_dp: 48, counter_total: true }
+  normal: { diffs: [worker, sign_board, wall_clock, crate_year, cat,
+                    worker_shadow_left, two_mugs_one_man, window_reflection],
+            logical: [worker_shadow_left, two_mugs_one_man, window_reflection],
+            solved_when: all, size_dp: 32, counter_total: true }
+  hard:   { diffs: [worker, sign_board, wall_clock, crate_year, cat,
+                    worker_shadow_left, two_mugs_one_man, window_reflection,
+                    two_aprons_one_man, floorboard_seam, lamp_shadow, vice_handle],
+            logical: [worker_shadow_left, two_mugs_one_man, window_reflection, two_aprons_one_man, floorboard_seam,
+                      lamp_shadow],
+            solved_when: all, size_dp: 20, counter_total: false }
+  all: { key: worker, min_zone_dp: 48, key_share_of_frame: 0.15, spam: { misses: 3, window_s: 5, pause_s: 3 },
+         sources: [SNAP-LIV-WORKSHOP-1901, SNAP-LIV-WORKSHOP-COPY] }
 PZ-DIN-01:
   # T05. rings — сегменты по ходу через окошко при повороте по часовой (индекс 0 — сейчас в окошке);
   #   links — штифты (drive крутит driven на столько же щелчков, dir +1 — в ту же сторону, −1 — в обратную);
@@ -354,14 +424,22 @@ PZ-DIN-01:
     cups: [[oak_acorns, owl_eyes_closed, gear_small], [vine, lace, checker], null, [wave, check, zigzag], [dots, beads, braid], [wheat, shells, bricks]]
   all: { tarn_cup: { easy: [oak_leaves, owl_eyes, gear_teeth], normal: [oak_leaves, owl_eyes, gear_teeth],
                      hard: [oak_leaves, owl_eyes, gear_large] },
-         photo_tray: [SNAP-STUDY-CUP] }    # «источник рядом»: снимок каймы чашки — слева на экране замка
+         photo_tray: [SNAP-STUDY-CUP],     # LEGACY-имя; v2.0 — sources (лоток «Рядом» по правилу spec 0.4)
+         sources: [SNAP-STUDY-CUP],
+         # v2.0 (spec 5.6 v2): замок сам не открывается — защёлка «Потянуть» (check: latch). Неверно — кольца
+         #   возвращаются в начальное положение (Н, С) + lock_delay. Награда: отделение, ключ на сукне; на С под ключом
+         #   паспорт часов DOC-CLOCK-PASSPORT (источник HALL-01 С).
+         check: latch,
+         reward: { easy: [IT-CLOCK-KEY], normal: [IT-CLOCK-KEY], hard: [IT-CLOCK-KEY, DOC-CLOCK-PASSPORT] } }
 PZ-STUDY-01:
-  # T06. Применить IT-JAR к чашке (VP-STUDY-1) ИЛИ к чайнику (VP-KIT-1); жест ложкой strokes раз. После пробы
-  #   вторая ёмкость отвечает DLG-STUDY-022 «Проба уже есть». hint_line — реплика у ёмкости без баночки по уровню.
+  # v2.0: ДЕЙСТВИЕ, не головоломка (kind: action; круглый стол 30.11). Применить IT-JAR к чашке (VP-STUDY-1) ИЛИ к
+  #   чайнику (VP-KIT-1): подпись действия pz.study01.action «Собрать осадок со дна», ОДИН свайп ложкой (gesture),
+  #   осадок видно перетекает в баночку → «Взять». Счёта проходов нет. После пробы вторая ёмкость — DLG-STUDY-022.
+  #   hint_line — реплика у ёмкости без баночки по уровню.
   easy:   { hint_line: DLG-STUDY-020-E, decoy_jar: false }
   normal: { hint_line: DLG-STUDY-020-N, decoy_jar: false }
   hard:   { hint_line: null, decoy_jar: pepper }     # С: на полке ещё баночка с остатками перца (DLG-KIT-109, не ошибка)
-  all: { targets: [cup, teapot], tool: IT-JAR, gives: IT-SEDIMENT-JAR, strokes: 3,
+  all: { targets: [cup, teapot], tool: IT-JAR, gives: IT-SEDIMENT-JAR, gesture: single_swipe, strokes: 1,
          item_desc: { cup: item.sediment_jar.desc, teapot: item.sediment_jar.desc_pot } }   # карточка CL-SEDIMENT одна
 PZ-STUDY-02:
   # T11. sequence — верный порядок; visible — номера на эскизе, не закрытые кольцом от чашки; rules — рисунки и поля.
@@ -369,7 +447,16 @@ PZ-STUDY-02:
   normal: { sequence: [wind, ears, eyes, wings, tail, beak], visible: [1, 6], rules: [ears<eyes, eyes<wings, wings<tail] }
   hard:   { sequence: [wind, ears, eyes, wings, tail, claws, beak], visible: [1, 7],
             rules: [ears<eyes, eyes<wings, wings<tail, claws=6], false_rule: "tail=2" }   # зачёркнутая строка
-  all: { report_step: { easy: true, normal: false, hard: false }, gives_doc: DOC-PATH-000 }
+  all: { report_step: { easy: true, normal: false, hard: false }, gives_doc: DOC-PATH-000,
+         # v2.0 (spec 5.8 v2): check_at — Л each_step (сбилось на шаге N); Н и С end — сова принимает все действия,
+         #   проверка по нажатию на клюв; неверно — скрежет, откат всех частей + lock_delay. Эскиз — из ящика стола.
+         check_at: { easy: each_step, normal: end, hard: end },
+         sources: [SNAP-MIDNIGHT-SKETCH],
+         sketch_place: desk_drawer,
+         drawer_decoys: { easy: [], normal: [bills, letter], hard: [bills, letter, sketch_doorkeeper] },
+         # оборот записки DOC-PATH-000 — источник этапа «Голос» HALL-01 (строки doc.path000.back.*)
+         note_back: { easy: [wind_both, push_pendulum, minute_to_12], normal: [wind_both, push_pendulum, minute_to_12],
+                      hard: [wind_strike, wind_going, release_strike_stop, minute_to_12] } }
 PZ-STUDY-03:
   # T06, класс C. Строки отпечатков — текст движка (strings doc.notary.*), отражён трансформацией: RU и EN одинаково.
   #   key — строка письма нотариусу (свежая и тёмная); lens — ширина линзы зеркальца; key_segments — сколько частей
@@ -377,39 +464,115 @@ PZ-STUDY-03:
   easy:   { imprints: [notary], lens: wide, key_segments: 1, blot: false }
   normal: { imprints: [notary, shop_order], lens: wide, key_segments: 1, blot: false }
   hard:   { imprints: [notary, shop_order, atlas_draft], lens: narrow, key_segments: 3, blot: { over: as_agreed } }
-  all: { key: notary, hold_s: 1.0, notary_day: 17, tool: IT-HAND-MIRROR, consumes_tool: true,   # 17-е — сюжет
+  # v2.0 (spec 5.9 v2): требует STUDY-02 («Полночь» стоит на промокашке, пока спит). Линза ничего не засчитывает
+  #   сама: прочитан главный отпечаток → текст на весь экран без таймера → «Дальше» (ui.next) → DLG-STUDY-040 →
+  #   карточка решения → «Добавлено в блокнот». После решения зеркальце лежит на столе у промокашки (mirror_left_on).
+  # 17-е — сюжет
+  all: { key: notary, hold_s: 1.0, notary_day: 17, tool: IT-HAND-MIRROR, consumes_tool: true, mirror_left_on: desk_blotter,
+         read_flow: [full_text, next, line, card, toast],
          strings: { notary: doc.notary.main, shop_order: doc.notary.decoy1, atlas_draft: doc.notary.decoy2 } }
 PZ-HALL-01:
-  # T04, 2 этапа. v1.0 зоны 2: требует только груз и ключ завода (CL-OWLPATH-1 снят — решение директора 4).
-  easy:   { bob_marks: 3, bob_target: 2, wheels: [], wheel_target: null, anchors: [claws],
-            anchor_target: { id: claws, dir: down }, springs: [], spring_target: null, show_break: true }
-  normal: { bob_marks: 3, bob_target: 2, wheels: [5, 6], wheel_target: 5, anchors: [claws, smooth],
-            anchor_target: { id: claws, dir: down }, springs: [], spring_target: null, show_break: false }
-  hard:   { bob_marks: 5, bob_target: 2, wheels: [5, 6], wheel_target: 5, anchors: [claws_narrow, claws_wide, smooth],
-            anchor_target: { id: claws_narrow, dir: down }, springs: [long, short], spring_target: short, show_break: false }
+  # T04. v2.0 (spec 5.10 v2, круглый стол 30.11): требует STUDY-02 (записка) + груз + ключ завода.
+  #   stages — этапы по уровню; slots этапа — какие детали ставятся. Каждая лишняя деталь отличается от схемы видимым
+  #   свойством (спицы прямые/изогнутые/число, концы якоря, размах дуги, длина пружины по линейке на корпусе, штифт вилки).
+  #   Источники: door — схема на дверце; note_back — оборот DOC-PATH-000 (этап «Голос»); passport — DOC-CLOCK-PASSPORT
+  #     (только С; на С на дверце затёрты door_smudged — их даёт паспорт).
+  #   wrong: Л — реплика о детали (show_break); Н — поведение механизма + lock_delay; С — то же + детали этапа падают
+  #     обратно в лоток (wrong_returns_parts).
+  #   Словарь (сценарист): «якорь» (не «анкер»), «метка» (не «риска»), «груз маятника», «ключ завода».
+  easy:   { stages: [mechanism, voice], bob_marks: 3, bob_target: 2, wheels: [], wheel_target: null, anchors: [claws],
+            anchor_target: { id: claws, dir: down }, forks: [], fork_target: null, springs: [], spring_target: null,
+            show_break: true, wrong_returns_parts: false, sources: [door, note_back] }
+  normal: { stages: [mechanism, voice], bob_marks: 3, bob_target: 2,
+            wheels: [spokes5_straight, spokes5_curved, spokes6], wheel_target: spokes5_straight,
+            anchors: [claws, smooth, claws_wide], anchor_target: { id: claws, dir: down },
+            forks: [pin, no_pin], fork_target: pin, springs: [], spring_target: null,
+            show_break: false, wrong_returns_parts: false, sources: [door, note_back] }
+  hard:   { stages: [suspension, going, voice], bob_marks: 5, bob_target: 2,
+            springs: [short, long, short_bent], spring_target: short, forks: [pin, no_pin], fork_target: pin,
+            wheels: [spokes5_straight, spokes5_curved, spokes6], wheel_target: spokes5_straight,
+            anchors: [claws_narrow, claws_wide, smooth, claws_chipped], anchor_target: { id: claws_narrow, dir: down },
+            anchor_span_teeth: 3, door_smudged: [bob_target, anchor_span],
+            show_break: false, wrong_returns_parts: true, sources: [door, note_back, passport] }
+  stage_slots: { mechanism: [bob, wheel, anchor, fork], suspension: [spring, bob, fork], going: [wheel, anchor],
+                 voice: [start_sequence] }
+  passport: { bob_mark_from_bottom: 2, anchor_span_teeth: 3, spring: short }   # = hard; строки doc.clock_passport.*
+  # start — этап «Голос» (по обороту записки, PZ-STUDY-02.all.note_back): Л и Н — завод обоих отверстий первым,
+  #   остальное в любом порядке; С — строгий порядок 4 действий (start_hard), маятник качает рычаг «Пустить» этапа «Ход».
+  start_hard: [wind_strike, wind_going, release_strike_stop, minute_to_12]
   all: { wind_holes: [4, 8], start: [wind_both, push_pendulum, minute_to_12],   # завод — первым, остальное в любом порядке
          stopped_at: "03:50", shown_after_start: "04:00",                       # не 09:40, 17:20, 05:20 (spec 9)
          melody: [[red, circle], [blue, diamond], [blue, diamond], [yellow, square], [green, triangle]],   # LL-3
          dial_windows: { 10: ring_empty, 11: two_arcs, 12: dash } }             # CL-HALL-DIAL, библия 9.2
 PZ-CASE-01:
-  # T20. Карточки: K1 CL-RAIN | K1b CL-BARREL (ветка «кадка», Ф-I-3) — обе в слот S1; в пуле только полученные.
-  #   refuted_by — каким набором слотов опровергается неверный вывод (проверка единственности, spec 5.11 и 9).
-  #   Выводы — редакция сценариста (slice-02-texts 8.1): A «в дождь… утонул» и D «до дождя» — против S2; B «уехал
-  #   в 23:10» — против S5. Поэтому на Л хватает трёх слотов. S4 на С принимает и CL-STUDY-CUP (в ней «горький осадок»).
-  easy:   { slots: [S2, S4, S5], pool: [K2, K5, K6, K7],
-            links: { S2: [K2], S4: [K5], S5: [K6] }, mark_wrong_slot: true }
-  normal: { slots: [S1, S2, S3, S4, S5], pool: [K1, K1b, K2, K3, K4, K5, K6, K7, K8],
-            links: { S1: [K1, K1b], S2: [K2, K3], S3: [K4], S4: [K5], S5: [K6] }, count_parts: true }
-  hard:   { slots: [S1, S2, S3, S4, S5, S6], pool: act1_owned,
-            links: { S1: [K1, K1b], S2: [K2, K3], S3: [K4], S4: [K5, CL-STUDY-CUP], S5: [K6], S6: [K8] } }
+  # T20, v2.0 (slice-02-spec 5.11 v2; круглый стол 30.11 + 8 поправок сценариста, writer.md 5).
+  #   Этап 1 versions — «Версии дома»: версию сначала слышат в разговоре (topic), потом она на доске. Игрок жмёт
+  #     фразу, потом улику из блокнота, потом «Возразить» (pz.case01.object). wrong — неверная фраза; refute — какой
+  #     улики хватает (любая из списка); two_step — сначала свести пару улик в промежуточный вывод (infer), им возразить.
+  #     true_trap — правдивая фраза-ловушка (её подтверждает улика; возражение против неё — ошибка).
+  #   Этап 2 report — «Отчёт Клары»: пропуски (blanks) заполняются фишками своего типа; фишки — только из найденного
+  #     (chips: значение — откуда фишка появляется; always — есть с начала доски). Проверка: Л и Н — по абзацу
+  #     («Заверить»), С — весь отчёт («Проверить отчёт»). Итог (verdict) — после трёх заверенных абзацев.
+  #     Готовый отчёт → глава блокнота nb.chapter1.
+  #   Ошибка: Л — без цены, реплики FB-CASE01-T*/P*; Н и С — FB-CASE01-N / -R, −1 уверенности (GAME-RULES), на нуле
+  #     сброс текущего этапа (FB-CONF-RESET). Счётчика «N из M» нет ни на одном уровне.
+  #   LEGACY v1.0 (slots/links/conclusions/refuted_by) удалены; проверки zone2_data.py для CASE-01 переписывает
+  #     программист Б (spec 9 v2).
+  easy:
+    versions: [VERONICA, FELIX]
+    report: { paragraphs: [p1, p3], p1_sentences: [dry, when], p3_sentences: [tea, letter_to, letter_date] }
+    check: per_paragraph
+  normal:
+    versions: [MARTHA, VERONICA, FELIX]
+    report: { paragraphs: [p1, p2, p3], p1_sentences: [rain, dry, when],
+              p3_sentences: [bell_place, tea, letter_to, letter_date] }
+    check: per_paragraph
+  hard:
+    versions: [MARTHA, VERONICA, FELIX, JULIAN]
+    report: { paragraphs: [p1, p2, p3], p1_sentences: [rain, dry, when],
+              p3_sentences: [bell_place, tea, letter_to, letter_date, teapot_who] }
+    check: whole_report
   all:
     pool_owned_only: true
-    cards: { K1: CL-RAIN, K1b: CL-BARREL, K2: CL-COAT-DRY, K3: CL-HAT, K4: CL-PRINTS, K5: CL-SEDIMENT,
-             K6: CL-NOTARY-NOTE, K7: CL-GATE-2310, K8: CL-BELL }
-    conclusions: [A_drowned, B_left_at_gate, C_no_stroll, D_evening_walk]   # строки pz.case01.concl.A…D
-    answer: C_no_stroll
-    refuted_by: { A_drowned: [[S2]], B_left_at_gate: [[S5]], D_evening_walk: [[S2]] }
-    logic_line_by_card: { CL-RAIN: LOGIC-CASE-01, CL-BARREL: LOGIC-CASE-01-B }   # по карточке в S1; на Л — по владению
+    requires_cards: [CL-COAT-DRY, CL-PRINTS, CL-SEDIMENT, CL-NOTARY-NOTE, CL-BELL]   # + CL-RAIN или CL-BARREL
+    versions_def:
+      MARTHA:   { topic: MARTHA.theory,   line: DLG-KIT-046,   phrases: [a, b, c], wrong: b,
+                  refute: [CL-COAT-DRY, CL-HAT], open_after: PZ-PIER-01 }
+      VERONICA: { topic: VERONICA.theory, line: DLG-VER-015,   phrases: [a, b, c], wrong: b,
+                  refute: [CL-NOTARY-NOTE], true_trap: { c: fact.tarn.dinner } }
+      FELIX:    { topic: FELIX.theory,    line: DLG-FELIX-024, phrases: [a, b, c], wrong: c,
+                  refute: [CL-PRINTS], true_trap: { b: fact.coat_is_tarns } }
+      JULIAN:   { topic: JULIAN.theory,   line: DLG-BILJ-006,  phrases: [a, b, c], wrong: b,
+                  two_step: { combine: [CL-DIARY-LAST, CL-BED], infer: INF-ASLEEP-AT-DESK },
+                  refute: [INF-ASLEEP-AT-DESK], true_trap: { a: fact.tea_at_21 } }
+    blanks:
+      p1: { rain: { tape: { type: time, answer: ["02:00"] }, barrel: { type: clue, answer: [CL-BARREL] } },
+            dry:  { type: clue, answer: [CL-COAT-DRY, CL-HAT] },
+            when: { type: when, answer: [after_rain] } }
+      p2: { path: { type: clue, answer: [CL-PRINTS] }, returned: { type: choice_tracks, answer: [came_back] } }
+      p3: { bell_place:  { type: place, answer: [drawing_room] },
+            tea:         { type: clue, answer: { easy: [CL-SEDIMENT], normal: [CL-SEDIMENT],
+                                                 hard: [CL-SEDIMENT, CL-STUDY-CUP] } },
+            letter_to:   { type: person, answer: [notary] },
+            letter_date: { type: date, answer: [oct17] },
+            teapot_who:  { type: person_teapot, answer: [unknown] } }
+      verdict: { type: choice_verdict, answer: ["no"] }     # «Обычная прогулка: [нет]. Это не прогулка.»
+    rain_branch: { tape_if_owned: CL-RAIN, else: barrel }   # ветка Ф-I-3 выбирает фразу абзаца 1, не порядок
+    chips:
+      time:           { "02:00": CL-RAIN, "23:15": CL-RAIN, "23:10": CL-GATE-2310, "20:00": DOC-MARTHA-LEDGER,
+                        "21:30": { from: CL-DIARY-LAST, levels: [hard] } }
+      when:           { after_rain: always, before_rain: always, during_rain: always }
+      choice_tracks:  { came_back: always, did_not_come_back: always }
+      place:          { drawing_room: CL-BELL, kitchen: always, study: always,
+                        dining_room: { from: always, levels: [hard] } }
+      person:         { notary: CL-NOTARY-NOTE, veronica: always,
+                        clara_west: { from: DOC-NOTARY-DECOY2, levels: [normal, hard] },
+                        doctor: { from: always, levels: [hard] } }
+      person_teapot:  { unknown: always, martha: always, felix: always, julian: always, tarn: always }   # только С
+      date:           { oct17: CL-NOTARY-NOTE, oct15: always, oct7: DOC-PATH-000 }
+      choice_verdict: { "no": always, "yes": always }
+    logic_line: LOGIC-CASE-01                               # одна строка для обеих веток дождя (writer 5.4)
+    chapter_page: nb.chapter1.title
 CL-BARREL:
   all: { emptied: "20:00" }          # = DOC-MARTHA-LEDGER.note_rows; сюжет (KIT-030 «в восемь»), в release то же
 DOC-MARTHA-LEDGER:

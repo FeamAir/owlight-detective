@@ -3,7 +3,7 @@
 strings:
   # --- главное меню / новая игра ---
   menu.title:            { ru: "Совиный Холм", en: "Owl Hill" }
-  menu.subtitle:         { ru: "Срез 01 · тестовая сборка", en: "Slice 01 · test build" }
+  menu.subtitle:         { ru: "Тестовая сборка", en: "Test build" }   # v1.5: «Срез 01» устарело (в сборке две зоны)
   menu.continue:         { ru: "Продолжить", en: "Continue" }
   menu.new_game:         { ru: "Новая игра", en: "New game" }
   menu.settings:         { ru: "Настройки", en: "Settings" }
@@ -169,9 +169,9 @@ strings:
   pz.alley01.drive:      { ru: "главная аллея", en: "main drive" }
   # GATE-02 (T15): сравнение документов (тексты фрагментов = строки утверждённых документов 5.4;
   #   data_build.py проверяет, что каждый фрагмент дословно есть в документе своего уровня)
-  pz.gate02.doc.tape:    { ru: "Лента погодного самописца", en: "Weather recorder tape" }
+  pz.gate02.doc.tape:    { ru: "Лента самописца погоды", en: "Weather recorder tape" }   # v1.5 словарь
   pz.gate02.doc.notes:   { ru: "Записи с мостков", en: "Notes from the pier" }
-  pz.gate02.doc.journal: { ru: "Метеожурнал", en: "Weather log" }
+  pz.gate02.doc.journal: { ru: "Журнал погоды", en: "Weather log" }   # v1.5 словарь
   pz.gate02.doc.gate:    { ru: "Лента ворот", en: "Gate tape" }
   pz.gate02.picked:      { ru: "Выбрано: {n} из 2", en: "Picked: {n} of 2" }
   pz.gate02.concl.A:     { ru: "А. Пальто пролежало на мостках всю ночь.", en: "A. The coat lay on the pier all night." }
@@ -187,7 +187,7 @@ strings:
   pz.gate02.concl.v14.C: { ru: "Пальто принесли ночью, под дождём, между {rain_start} и {rain_end}.", en: "The coat was brought in the night, in the rain, between {rain_start} and {rain_end}." }
   pz.gate02.concl.v14.D: { ru: "Пальто принесли не раньше {rain_end} — когда дождь кончился.", en: "The coat was brought no earlier than {rain_end}, once the rain had stopped." }
   # v1.4 — бланк ленты и образец (spec 4.6, 14.11), утв. сценаристом 29.11
-  pz.gate02.sheet.title: { ru: "МЕТЕОГРАФ · ЛЕНТА НЕДЕЛЬНАЯ", en: "METEOGRAPH · WEEKLY CHART" }
+  pz.gate02.sheet.title: { ru: "САМОПИСЕЦ ПОГОДЫ · ЛЕНТА НЕДЕЛЬНАЯ", en: "WEATHER RECORDER · WEEKLY CHART" }   # v1.5 словарь
   pz.gate02.sheet.station: { ru: "Станция: {station}", en: "Station: {station}" }
   pz.gate02.sample:      { ru: "образец", en: "sample" }
   pz.gate02.month:       { ru: "{d} окт.", en: "{d} Oct" }
@@ -285,29 +285,29 @@ strings:
   q.shed:                { ru: "Лодочный сарай на замке", en: "The boathouse is padlocked" }
   q.prints:              { ru: "Кто ходил к мосткам после дождя?", en: "Who went down to the pier after the rain?" }   # v1.3, утв. сценаристом 28.11
   # --- улики (тексты карточек — черновик, сценарист) ---
-  card.cl_gate_2310:     { ru: "Ночью ворота открывали в 23:10", en: "The gate was opened at 23:10 at night" }
-  card.cl_coat_dry:      { ru: "Пальто сверху сухое, снизу подмокло от досок", en: "The coat is dry on top, damp beneath" }   # v1.3: = К2 CASE-01 (test-set), итог PIER-01
+  card.cl_gate_2310:     { ru: "Ночью ворота открывали в 23:10", en: "The gate opened at 23:10 that night" }   # v1.5: EN = библия 6.8
+  card.cl_coat_dry:      { ru: "Пальто сверху сухое, снизу подмокло от досок", en: "The coat is dry on top, damp underneath from the boards" }   # v1.3: = К2 CASE-01 (test-set), итог PIER-01; v1.5: EN = RU
   card.cl_hat:           { ru: "Шляпа лежит на пальто, тоже сухая", en: "The hat lies on the coat, dry too" }
   card.cl_prints:        { ru: "Свежие следы к мосткам и обратно", en: "Fresh tracks to the pier and back" }
   card.cl_rain:          { ru: "Дождь шёл с {rain_start} до {rain_end}", en: "Rain fell from {rain_start} to {rain_end}" }
   # --- документы ---
   doc.letter.title:      { ru: "Письмо Тарна", en: "Tarn's letter" }
   doc.ticket.title:      { ru: "Билет на поезд", en: "Train ticket" }
-  doc.weather_log.title: { ru: "Метеожурнал", en: "Weather log" }
+  doc.weather_log.title: { ru: "Журнал погоды", en: "Weather log" }   # v1.5 словарь
   doc.pier_notes.title:  { ru: "Записи с мостков", en: "Notes from the pier" }
   doc.ticket.easy:       { ru: "Железная дорога. Билет пассажирский.\nГород — Совиный Холм.\n15 октября. Утренний.\nОтправление: 07:40.\nВ пути: 2 ч.\nПоезд 17. Вагон 3, место 24.", en: "Railway. Passenger ticket.\nCity — Owl Hill.\n15 October. Morning.\nDeparture: 07:40.\nJourney: 2 h.\nTrain 17. Carriage 3, seat 24." }
   doc.ticket.normal:     { ru: "Железная дорога. Билет пассажирский.\nГород — Совиный Холм.\n15 октября. Утренний.\nОтправление: 06:55.\nВ пути: 2 ч 45 мин.\nПоезд 17. Вагон 3, место 24.", en: "Railway. Passenger ticket.\nCity — Owl Hill.\n15 October. Morning.\nDeparture: 06:55.\nJourney: 2 h 45 min.\nTrain 17. Carriage 3, seat 24." }
   doc.ticket.hard:       { ru: "Железная дорога. Билет пассажирский.\n15 октября. Утренний.\nОтправление: 06:52.\nГород — Узловая: 1 ч 20 мин.\nСтоянка на Узловой: 6 мин.\nУзловая — Совиный Холм: 1 ч 22 мин.\nБилет № 0915. Вагон 3, место 24.", en: "Railway. Passenger ticket.\n15 October. Morning.\nDeparture: 06:52.\nCity — Junction: 1 h 20 min.\nStop at Junction: 6 min.\nJunction — Owl Hill: 1 h 22 min.\nTicket No. 0915. Carriage 3, seat 24." }
-  doc.weather_log.easy:  { ru: "Метеожурнал. Переписано с ленты.\n12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.\n13 окт.  Сухо. Ветер с дороги. Туман до полудня.\n14 окт.  Сухо. Ветер с озера, к вечеру крепче.", en: "Weather log. Copied from the tape.\n12 Oct.  Rain 14:00 to 16:30, light. Wind off the lake.\n13 Oct.  Dry. Wind from the road. Fog till noon.\n14 Oct.  Dry. Wind off the lake, stronger by evening." }
-  doc.weather_log.normal: { ru: "Метеожурнал. Переписано с ленты.\n12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.\n13 окт.  Сухо. Ветер с дороги. Туман до полудня.\n14 окт.  Сухо. Ветер с озера, к вечеру крепче.", en: "Weather log. Copied from the tape.\n12 Oct.  Rain 14:00 to 16:30, light. Wind off the lake.\n13 Oct.  Dry. Wind from the road. Fog till noon.\n14 Oct.  Dry. Wind off the lake, stronger by evening." }
-  doc.weather_log.hard:  { ru: "Метеожурнал. Переписано с ленты.\n10 окт.  Дождь с 06:00 до 09:00. Ветер с дороги.\n11 окт.  Сухо. Ветер с озера.\n12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.\n13 окт.  Сухо. Ветер с дороги. Туман до полудня.\n14 окт.  Сухо. Ветер с озера, к вечеру крепче. К ночи, похоже, польёт.", en: "Weather log. Copied from the tape.\n10 Oct.  Rain 06:00 to 09:00. Wind from the road.\n11 Oct.  Dry. Wind off the lake.\n12 Oct.  Rain 14:00 to 16:30, light. Wind off the lake.\n13 Oct.  Dry. Wind from the road. Fog till noon.\n14 Oct.  Dry. Wind off the lake, stronger by evening. Looks like rain by night." }
+  doc.weather_log.easy:  { ru: "Журнал погоды. Переписано с ленты.\n12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.\n13 окт.  Сухо. Ветер с дороги. Туман до полудня.\n14 окт.  Сухо. Ветер с озера, к вечеру крепче.", en: "Weather log. Copied from the tape.\n12 Oct.  Rain 14:00 to 16:30, light. Wind off the lake.\n13 Oct.  Dry. Wind from the road. Fog till noon.\n14 Oct.  Dry. Wind off the lake, stronger by evening." }
+  doc.weather_log.normal: { ru: "Журнал погоды. Переписано с ленты.\n12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.\n13 окт.  Сухо. Ветер с дороги. Туман до полудня.\n14 окт.  Сухо. Ветер с озера, к вечеру крепче.", en: "Weather log. Copied from the tape.\n12 Oct.  Rain 14:00 to 16:30, light. Wind off the lake.\n13 Oct.  Dry. Wind from the road. Fog till noon.\n14 Oct.  Dry. Wind off the lake, stronger by evening." }
+  doc.weather_log.hard:  { ru: "Журнал погоды. Переписано с ленты.\n10 окт.  Дождь с 06:00 до 09:00. Ветер с дороги.\n11 окт.  Сухо. Ветер с озера.\n12 окт.  Дождь с 14:00 до 16:30, небольшой. Ветер с озера.\n13 окт.  Сухо. Ветер с дороги. Туман до полудня.\n14 окт.  Сухо. Ветер с озера, к вечеру крепче. К ночи, похоже, польёт.", en: "Weather log. Copied from the tape.\n10 Oct.  Rain 06:00 to 09:00. Wind from the road.\n11 Oct.  Dry. Wind off the lake.\n12 Oct.  Rain 14:00 to 16:30, light. Wind off the lake.\n13 Oct.  Dry. Wind from the road. Fog till noon.\n14 Oct.  Dry. Wind off the lake, stronger by evening. Looks like rain by night." }
   doc.pier_notes.easy:   { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. Пола отвёрнута — изнанка сырая.\n5. В выемке доски — лужица.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. Hem turned back — the underside is damp.\n5. A puddle in a dip in the boards." }
   doc.pier_notes.normal: { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. Пола отвёрнута — изнанка сырая.\n5. В выемке доски — лужица.\n6. Листья по всему настилу мокрые.\n7. Ведро под жёлобом сарая — полное до края.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. Hem turned back — the underside is damp.\n5. A puddle in a dip in the boards.\n6. Wet leaves all over the decking.\n7. Bucket under the boathouse gutter — full to the brim." }
   doc.pier_notes.hard:   { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. Пола отвёрнута — изнанка сырая.\n5. В выемке доски — лужица.\n6. Листья по всему настилу мокрые.\n7. Ведро под жёлобом сарая — полное до края.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. Hem turned back — the underside is damp.\n5. A puddle in a dip in the boards.\n6. Wet leaves all over the decking.\n7. Bucket under the boathouse gutter — full to the brim." }
   # --- снимки и коды ---
   snap.owl_base:         { ru: "Донце совы", en: "Base of the owl" }
   snap.gate_tape:        { ru: "Лента самописца ворот: 14 окт. — 17:30, 23:10; 15 окт. — 08:55", en: "Gate recorder tape: 14 Oct — 17:30, 23:10; 15 Oct — 08:55" }
-  snap.weather_tape:     { ru: "Лента погодного самописца", en: "Weather recorder tape" }
+  snap.weather_tape:     { ru: "Лента самописца погоды", en: "Weather recorder tape" }   # v1.5 словарь
   snap.pillars:          { ru: "Столбы ворот", en: "Gate pillars" }
   snap.fountain:         { ru: "Чаши фонтана", en: "Fountain bowls" }
   snap.pier_scene:       { ru: "Мостки: пальто и шляпа", en: "The pier: coat and hat" }

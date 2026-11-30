@@ -38,9 +38,13 @@ PZ-GATE-01:   # подобрать окончательно позже
 PZ-PIER-01:   # подобрать окончательно позже
   # Механика экрана deduce одинакова с test (claims_shown на всех уровнях, auto_conclusion, плащ на всех уровнях).
   # Релизные отличия — состав и положение предметов в puzzles/layouts.yaml (раскладка сцены), не здесь.
-  easy:   { deduce: { claims_shown: true, keep_right: true, seen_marks: true } }
-  normal: { deduce: { claims_shown: true, keep_right: true, seen_marks: true } }
-  hard:   { deduce: { claims_shown: true, keep_right: true, seen_marks: false } }
+  # v2.0 (slice-01-spec 15): Н и С — без keep_right и без счётчика; уверенность (GAME-RULES). Как в test.
+  easy:   { deduce: { claims_shown: true, keep_right: true, seen_marks: true },
+            anti_brute: { check: whole, feedback: line, confidence: null } }
+  normal: { deduce: { claims_shown: true, keep_right: false, seen_marks: true },
+            anti_brute: { check: whole, feedback: whole, confidence: 5, on_zero: reset_stage } }
+  hard:   { deduce: { claims_shown: true, keep_right: false, seen_marks: false },
+            anti_brute: { check: whole, feedback: wrong, confidence: 3, on_zero: reset_stage } }
   deduce_logic:
     question: pz.pier01.question
     claims: [rain, dry, from_below]
@@ -72,7 +76,13 @@ PZ-ALLEY-01:   # подобрать окончательно позже
             overlap: heavy, washed_pits: 9, calibration: car_ruts, select_mode: group,
             extra_decoys: [gull_tracks], fog_layer: true }
   answer: { fresh: [A, B], dir: { A: to_pier, B: to_alley } }
+  anti_brute: { easy: { check: whole, feedback: line, confidence: null },          # v2.0, как в test
+                normal: { check: whole, feedback: whole, confidence: 5, on_zero: reset_stage },
+                hard: { check: whole, feedback: wrong, confidence: 3, on_zero: reset_stage } }
 PZ-GATE-02:   # подобрать окончательно позже
+  anti_brute: { easy: { check: whole, feedback: line, confidence: null },          # v2.0, как в test
+                normal: { check: whole, feedback: whole, confidence: 5, on_zero: reset_stage },
+                hard: { check: whole, feedback: wrong, confidence: 3, on_zero: reset_stage } }
   # Ночь: дождь 23:40–03:00 (сильный). Ложные дожди: 12.10 09:00–11:30 (слабый), С: 10.10 13:00–16:00 (средний).
   # Галочки «переписано» — 17:00 каждого дня журнала (после ложных дождей, не позже 14 Oct 18:00).
   # Лента до 15 Oct 11:00 (Клара в сторожке после прибытия в 10:15).
@@ -175,6 +185,9 @@ PZ-GATE-03:   # подобрать окончательно позже
         - { id: seat,      label: ticket.lbl.seat,      raw: "11",   style: stamp, decoy: true }
         - { id: ticket_no, label: ticket.lbl.ticket_no, raw: "0614", style: print, decoy: true, corner: true }   # = decoys.ticket_no
         - { id: price,     label: ticket.lbl.price,     raw: "3.80", style: print, decoy: true }                 # = decoys.price
+GAME-RULES:   # v2.0 — правила, не значения головоломок: в релизе те же, что в test
+  all: { confidence: { easy: null, normal: 5, hard: 3 }, lock_delay_s: [3, 6, 10], reset_undo_s: 4,
+         wrong_resets_input: { easy: false, normal: true, hard: true }, brute_force_test_s: 120 }
 IT-OWL:   # подобрать окончательно позже (LL-1: тот же набор — в головоломках, куда ведёт дальняя связь)
   all: { owl_base_signs: [moon, gear, wave, owl] }
 SNAP-GATE-TAPE:   # подобрать окончательно позже
@@ -231,25 +244,41 @@ PZ-KIT-02:   # подобрать окончательно позже. Н: 8+6+1
     envelope: 60                     # ≠ ни одной цене и сбору
     post_318: { kind: insured_letter, declared: 60, fee: 2, addressee: poste_restante }
     note_rows: [["14 Oct", "20:00", barrel], ["14 Oct", "21:00", meter]]
-    claims: [line, explain, till]
-    answer: { line: [post_letter_mark], explain: [post_318], till: [purse] }
-    count_parts: 3
+    # v2.0 (spec 5.2 v2): касса — ввод числа; строка + квитанция — пачкой на Н и С
+    steps: [till, line, explain]
+    batch: { easy: [[till], [line], [explain]], normal: [[till], [line, explain]], hard: [[till], [line, explain]] }
+    till_input: number
+    decoys_in_purse: { hard: [button] }
+    answer: { till: { easy: 133, normal: 55, hard: 49 }, line: [post_letter_mark], explain: [post_318] }
+    claims: [till, line, explain]   # LEGACY-имя экрана v1.0
+    count_parts: 3                  # счётчик на экран не выводится
 PZ-LIV-02:   # подобрать окончательно позже. Л 142, Н 2134, С 3214 — не «43…» (донце release: moon, gear)
   # v1.0.1 (spec 5.4): Н — стрелки [left, right, back, front], код 2134 (был 3241 = обход по часовой от задней стенки).
   #   Стрелки Н/С содержат переход к противоположной стенке — код не равен никакому обходу по кругу.
-  easy:   { s1_dots: { front: 2, right: 3, left: 1 }, s2_signs: { front: moon, right: owl, left: key },
+  # v2.0 (spec 5.4 v2): повтор цифр в коде (Н 4, С 5 колёсиков), направления панелей, дно 3×3 / 4×4, пара цветков.
+  #   Н 1123: right, right, left, back → Сова, Сова, Ключ, Шестерня; С 41123: left, front, front, back, right.
+  #   Ни один код не начинается как донце release (moon, gear → «43»), ≠ порядку сдвига (Н 3421, С 43112), ≠ точкам.
+  #   Этап 3: Н поворот 180 → base = (4−r, 4−c); С поворот 270 по часовой → base = (c, n+1−r).
+  #   Ловушки С (другой поворот r2c4→r1c2, r4c2→r3c4; без поворота; отражения) — все ≠ ответу.
+  easy:   { s1_dots: { front: 2, right: 3, left: 1 }, s1_dirs: { left: up, front: right, right: down }, s1_check_at: each,
+            s2_signs: { front: moon, right: owl, left: key },
             s2_arrows: [right, front, left], code: "142",
-            s3_rotation: 0, s3_photo: { thumb: b_left }, s3_target: [b_left], decoy_photo: false }
-  normal: { s1_dots: { front: 2, right: 4, back: 1, left: 3 }, s2_signs: { front: moon, right: owl, back: gear, left: key },
-            s2_arrows: [left, right, back, front], code: "2134",
-            s3_rotation: 180, s3_photo: { thumb: t_mid, index: b_right }, s3_target: [b_mid, t_left], decoy_photo: false }
+            s3_grid: [3, 3], s3_rotation: 0, s3_photo: { thumb: r3c1 }, s3_target: [r3c1], s3_pair: false,
+            s3_hint_after: 2, decoy_photo: false }
+  normal: { s1_dots: { front: 2, right: 4, back: 1, left: 3 },
+            s1_dirs: { back: left, front: up, left: right, right: down }, s1_check_at: end,
+            s2_signs: { front: moon, right: owl, back: gear, left: key },
+            s2_arrows: [right, right, left, back], code: "1123",
+            s3_grid: [3, 3], s3_rotation: 180, s3_photo: { thumb: r1c3, index: r2c1 }, s3_target: [r3c1, r2c3],
+            s3_pair: true, s3_hint_after: 2, decoy_photo: false }
   hard:   { s1_dots: { front: 4, right: 2, back: 5, left: 1, lid: 3 },
+            s1_dirs: { left: down, right: up, lid: left, front: right, back: up }, s1_check_at: end,
             s2_signs: { front: owl, left: moon, back: key, right: gear, lid: owl },
-            s2_arrows: [right, back, front, left], code: "3214",
-            s3_rotation: 270, s3_photo: { thumb: r2c2, index: r1c1 }, s3_target: [b_mid, t_right], decoy_photo: true }
-            # 270 по часовой = 90 против: ряды снимка r1 (TR, BR), r2 (TM, BM), r3 (TL, BL); при ошибочном повороте
-            #   по часовой те же точки дают t_mid + b_left — другой ответ
+            s2_arrows: [left, front, front, back, right], code: "41123",
+            s3_grid: [4, 4], s3_rotation: 270, s3_photo: { thumb: r2c4, index: r4c2 }, s3_target: [r4c3, r2c1],
+            s3_pair: true, s3_hint_after: null, decoy_photo: true }
   all: { stamp: { edge: left, near_row: top }, photo_tray: [SNAP-LIV-BOXPHOTO], signs_tray: CL-SIGNS-1,
+         sources: [CL-SIGNS-1, SNAP-LIV-BOXPHOTO],
          max_dots_words: { easy: { ru: "трём", en: "three" }, normal: { ru: "четырём", en: "four" },
                            hard: { ru: "пяти", en: "five" } } }
 PZ-DIN-01:   # подобрать окончательно позже: узоры чашек — арт (те же), кольца повёрнуты, цель другая
@@ -279,14 +308,28 @@ PZ-DIN-01:   # подобрать окончательно позже: узор�
     cups: [[oak_acorns, owl_eyes_closed, gear_small], [vine, lace, checker], null, [wave, check, zigzag], [dots, beads, braid], [wheat, shells, bricks]]
   all: { tarn_cup: { easy: [oak_leaves, owl_eyes, gear_teeth], normal: [oak_leaves, owl_eyes, gear_teeth],
                      hard: [oak_leaves, owl_eyes, gear_large] },
-         photo_tray: [SNAP-STUDY-CUP] }
+         photo_tray: [SNAP-STUDY-CUP], sources: [SNAP-STUDY-CUP], check: latch,       # v2.0, как в test
+         reward: { easy: [IT-CLOCK-KEY], normal: [IT-CLOCK-KEY], hard: [IT-CLOCK-KEY, DOC-CLOCK-PASSPORT] } }
 PZ-HALL-01:  # подобрать окончательно позже; мелодия LL-3 — вместе с приёмником MECH-05 (акт VI)
-  easy:   { bob_marks: 3, bob_target: 1, wheels: [], wheel_target: null, anchors: [claws],
-            anchor_target: { id: claws, dir: down }, springs: [], spring_target: null, show_break: true }
-  normal: { bob_marks: 3, bob_target: 1, wheels: [5, 6], wheel_target: 6, anchors: [claws, smooth],
-            anchor_target: { id: claws, dir: down }, springs: [], spring_target: null, show_break: false }
-  hard:   { bob_marks: 5, bob_target: 4, wheels: [5, 6], wheel_target: 6, anchors: [claws_narrow, claws_wide, smooth],
-            anchor_target: { id: claws_wide, dir: down }, springs: [long, short], spring_target: long, show_break: false }
+  # v2.0 (spec 5.10 v2): структура как в test; другие цели (метка, спицы, якорь, пружина).
+  easy:   { stages: [mechanism, voice], bob_marks: 3, bob_target: 1, wheels: [], wheel_target: null, anchors: [claws],
+            anchor_target: { id: claws, dir: down }, forks: [], fork_target: null, springs: [], spring_target: null,
+            show_break: true, wrong_returns_parts: false, sources: [door, note_back] }
+  normal: { stages: [mechanism, voice], bob_marks: 3, bob_target: 1,
+            wheels: [spokes5_straight, spokes5_curved, spokes6], wheel_target: spokes6,
+            anchors: [claws, smooth, claws_wide], anchor_target: { id: claws, dir: down },
+            forks: [pin, no_pin], fork_target: pin, springs: [], spring_target: null,
+            show_break: false, wrong_returns_parts: false, sources: [door, note_back] }
+  hard:   { stages: [suspension, going, voice], bob_marks: 5, bob_target: 4,
+            springs: [short, long, short_bent], spring_target: long, forks: [pin, no_pin], fork_target: pin,
+            wheels: [spokes5_straight, spokes5_curved, spokes6], wheel_target: spokes5_curved,
+            anchors: [claws_narrow, claws_wide, smooth, claws_chipped], anchor_target: { id: claws_wide, dir: down },
+            anchor_span_teeth: 5, door_smudged: [bob_target, anchor_span],
+            show_break: false, wrong_returns_parts: true, sources: [door, note_back, passport] }
+  stage_slots: { mechanism: [bob, wheel, anchor, fork], suspension: [spring, bob, fork], going: [wheel, anchor],
+                 voice: [start_sequence] }
+  passport: { bob_mark_from_bottom: 4, anchor_span_teeth: 5, spring: long }
+  start_hard: [wind_strike, wind_going, release_strike_stop, minute_to_12]
   all: { wind_holes: [4, 8], start: [wind_both, push_pendulum, minute_to_12],
          stopped_at: "04:25", shown_after_start: "05:00",
          melody: [[blue, diamond], [red, circle], [yellow, square], [yellow, square], [green, triangle]],
