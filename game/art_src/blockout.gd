@@ -55,6 +55,11 @@ var _anchors: Node3D
 var _vps: Node3D
 var _people: Node3D       # figures and props rendered as separate sprites (hidden in panoramas): render_people.gd
 var _closeups: Node3D     # close-up cameras (Marker3D, meta look_at / fov / size / key_light / hide)
+## Things the player takes (rework 30.11, designer 2.3): never baked into panoramas or close-ups — built under the
+## hidden node Takeables (one child per item and place, meta item / vps / cus) and rendered as separate layers by
+## art_src/render_layers.gd, so a taken item vanishes everywhere (data/world/item_layers.yaml, shown_in).
+var _takeables: Node3D
+var _take_prev: Node3D
 var _obj := ""            # current obj_id: meshes built while it is set get meta obj_id (ID pass → touch zones)
 
 
@@ -72,6 +77,8 @@ func build() -> void:
 	_people = _node("People")
 	_people.visible = false
 	_closeups = _node("Closeups")
+	_takeables = _node("Takeables")
+	_takeables.visible = false
 	_environment()
 	_terrain()
 	_ground_paths()
@@ -88,6 +95,25 @@ func build() -> void:
 	_people_figures()
 	_viewpoints()
 	_closeup_cameras()
+
+
+## Start building a takeable item: meshes go under Takeables/<name> until take_end(). vps — viewpoints whose panorama
+## shows it, cus — close-ups that show it; state — the reveal state of the close-up it lies in ("" = always).
+func take_begin(item_id: String, place: String, vps: Array, cus: Array) -> Node3D:
+	var n := Node3D.new()
+	n.name = "%s@%s" % [item_id, place]
+	n.set_meta("item", item_id)
+	n.set_meta("place", place)
+	n.set_meta("vps", vps)
+	n.set_meta("cus", cus)
+	_takeables.add_child(n)
+	_take_prev = _geo
+	_geo = n
+	return n
+
+
+func take_end() -> void:
+	_geo = _take_prev
 
 
 func _node(n: String) -> Node3D:
@@ -658,7 +684,20 @@ func _gatehouse() -> void:
 	# keybox: dark oak, glass door, brass dial, white tag on the handle (HS-GATE-KEYBOX)
 	var kb := Vector3(ix1 - 0.09, 1.5, GH_DOOR_Z)
 	box(kb, Vector3(0.16, 0.9, 0.7), WALNUT)
+	# glass door: closed in the panorama; open in the reveal close-up of GATE-03 (rework 30.11, spec v2.0-C.1)
+	var door_closed := Node3D.new()
+	door_closed.set_meta("hide_for", ["state:keybox_open"])
+	_geo.add_child(door_closed)
+	var g0 := _geo
+	_geo = door_closed
 	box(kb + Vector3(-0.09, 0.08, 0), Vector3(0.02, 0.6, 0.56), Color("#8FA3A8"), 0.0, false, 0.15)
+	_geo = g0
+	var door_open := Node3D.new()
+	door_open.set_meta("show_for", ["state:keybox_open"])
+	_geo.add_child(door_open)
+	_geo = door_open
+	obox(kb + Vector3(-0.38, 0.08, -0.3), Vector3(0.56, 0.6, 0.02), Basis(Vector3.UP, deg_to_rad(-80.0)), _mat2(Color("#8FA3A8"), 0.05, 0.9, 0.15, 0.4))
+	_geo = g0
 	disc(kb + Vector3(-0.1, -0.32, 0), 0.09, 0.02, 270.0, BRASS, 0.2)
 	box(kb + Vector3(-0.11, -0.05, -0.31), Vector3(0.02, 0.12, 0.07), IVORY, 0.0, false, 0.3)
 	# behind the glass: six hooks, one key «Кабинет» with a white tag, pale outlines of the keys taken away
@@ -669,10 +708,13 @@ func _gatehouse() -> void:
 			continue
 		box(kb + Vector3(-0.075, 0.12, hz - kb.z), Vector3(0.004, 0.16, 0.035), PLASTER.lightened(0.15), 0.0, false)
 	var key_z := kb.z - 0.22 + 2 * 0.088
+	# the key «Кабинет» is a separate layer (taken in GATE-03 → the hook is empty everywhere)
+	take_begin("IT-STUDY-KEY", "keybox", ["VP-GATE-2"], ["cu_gate_keybox_open"])
 	torus_at(Vector3(kb.x - 0.06, kb.y + 0.2, key_z), 0.012, 0.026, _mat2(BRASS, 0.3, 0.8))
 	box(Vector3(kb.x - 0.06, kb.y + 0.12, key_z), Vector3(0.008, 0.12, 0.012), BRASS, 0.0, false)
 	box(Vector3(kb.x - 0.06, kb.y + 0.07, key_z + 0.012), Vector3(0.008, 0.02, 0.02), BRASS, 0.0, false)
 	box(Vector3(kb.x - 0.065, kb.y + 0.14, key_z + 0.035), Vector3(0.004, 0.06, 0.04), IVORY, 0.0, false, 0.2)
+	take_end()
 	anchor("HS-GATE-KEYBOX", kb + Vector3(-0.1, 0, 0), ["VP-GATE-2"], 0.42)
 	# lamp over the keybox
 	box(Vector3(ix1 - 0.2, 2.25, GH_DOOR_Z), Vector3(0.18, 0.12, 0.18), LAMP, 0.0, false, 3.0)
@@ -1735,6 +1777,10 @@ func cu_camera(id: String, pos: Vector3, look: Vector3, fov: float, size: Vector
 
 
 func _closeup_cameras() -> void:
+	# GATE-03 reveal (rework 30.11): the key box open, the key on its hook (layer IT-STUDY-KEY@keybox)
+	var kb := Vector3(GH_X1 - GH_WALL - 0.09, 1.5, GH_DOOR_Z)
+	cu_camera("cu_gate_keybox_open", kb + Vector3(-0.95, 0.12, 0.25), kb + Vector3(-0.1, 0.05, 0.0), 42.0, Vector2i(1600, 720), {}, true)
+	_closeups.get_child(_closeups.get_child_count() - 1).set_meta("vp", "state:keybox_open")
 	# CAM-PIER-01: Clara crouches on the pier, looking at the end; the coat in the middle; light from the fog on it.
 	# Frame = the scene of the deduce screen (1600 × (720 − strip 170)), rendered at 2×.
 	var cam := _pl(COAT_T - 1.95, 0.05, 1.08)
