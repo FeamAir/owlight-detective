@@ -447,6 +447,10 @@ static func end_door_open(st: GameState, hs_id: String) -> bool:
 	var end := end_config(st)
 	if end.get("trigger", {}).get("tap", "") != hs_id:
 		return false
+	# owner notes v3 2: once in the house (the key was used on the study, P18) the front door stays open for good
+	var ho: Dictionary = st.data.slice().get("handoff", {})
+	if not ho.is_empty() and st.has("ev." + str(ho.get("event", "EV-ZONE2-ENTER"))):
+		return true
 	for it in end.get("requires", {}).get("items", []):
 		if not st.inventory.has(it):
 			return false

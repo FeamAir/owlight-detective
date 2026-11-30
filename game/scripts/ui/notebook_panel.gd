@@ -67,6 +67,15 @@ func _ready() -> void:
 	_select("case")
 
 
+## One viewer at a time (owner notes v3 16): a repeated tap does not stack windows.
+func _open_once(ov: Control) -> void:
+	for c in get_children():
+		if (c is SnapshotView or c is DocumentView) and not c.is_queued_for_deletion():
+			ov.queue_free()
+			return
+	add_child(ov)
+
+
 func _select(t: String) -> void:
 	if _tab != "" and _tab != t:
 		Audio.play("page_turn")
@@ -343,7 +352,7 @@ func _docs() -> void:
 		_text(Game.t("nb.empty"), UiKit.FOG.darkened(0.3))
 	for id in Game.state.documents:
 		var b := UiKit.button(Game.t(Game.data.document(id).get("title", id)))
-		b.pressed.connect(func() -> void: add_child(DocumentView.new().setup(id)))
+		b.pressed.connect(func() -> void: _open_once(DocumentView.new().setup(id)))
 		_content.add_child(b)
 
 
@@ -427,5 +436,5 @@ func _snaps() -> void:
 		_text(Game.t("nb.empty"), UiKit.FOG.darkened(0.3))
 	for id in Game.state.snapshots:
 		var b := UiKit.button(Game.t(Game.data.snapshot(id).get("title", id)))
-		b.pressed.connect(func() -> void: add_child(SnapshotView.new().setup(id)))
+		b.pressed.connect(func() -> void: _open_once(SnapshotView.new().setup(id)))
 		_content.add_child(b)

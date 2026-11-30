@@ -804,6 +804,11 @@ func _on_hint() -> void:
 # ------------------------------------------------------------ overlays, subtitles, toasts
 
 func _open(ov: Control) -> void:
+	# owner notes v3 16: a button that opens a window never stacks a second one of the same kind
+	for c in _overlays.get_children():
+		if c.get_script() == ov.get_script() and not c.is_queued_for_deletion() and ov.get_script() != null:
+			ov.queue_free()
+			return
 	_overlays.add_child(ov)
 	_overlays.mouse_filter = Control.MOUSE_FILTER_IGNORE
 

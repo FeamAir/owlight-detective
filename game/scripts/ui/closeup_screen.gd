@@ -84,6 +84,8 @@ func _ready() -> void:
 	_things.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_things)
 	_things.resized.connect(_place_things)
+	_place_things.call_deferred()             # owner notes v3 3: the jar stands on the shelf from the first frame
+	resized.connect(_place_things)
 	_layer = Control.new()
 	UiKit.full_rect(_layer)
 	_layer.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -159,6 +161,9 @@ func subviews() -> Array:
 
 
 func open_subview(id: String) -> void:
+	for c in get_children():
+		if (c is SnapshotView or c is DocumentView) and not c.is_queued_for_deletion():
+			return                                  # owner notes v3 16: one viewer at a time
 	var d: Dictionary = SUBVIEW_DOCS.get(id, {})
 	if d.has("snap"):
 		add_child(SnapshotView.new().setup(str(d["snap"])))
@@ -301,10 +306,12 @@ func _draw_layer() -> void:
 			var txt := Game.t(key)
 			_layer.draw_rect(Rect2(p + Vector2(-6, -24), Vector2(232, 32)), Color(UiKit.INK, 0.75))
 			_layer.draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_CENTER, 220, 22, UiKit.IVORY)
-	for ch in children():
-		var cr := child_circle(ch)
-		var seen := Game.state.has("seen.hs.%s.%s" % [hotspot, ch["id"]])
-		_layer.draw_arc(cr[0], cr[1], 0, TAU, 40, Color(UiKit.LAMP, 0.35 if seen else 0.8), 3.0)
+	# owner notes v3 3: touch circles only on easy (difficulty_profile highlight); normal / hard — no outlines
+	if Game.data.difficulty_profile(Game.state.difficulty).get("highlight") == "shimmer" or Game.debug_overlay_on():
+		for ch in children():
+			var cr := child_circle(ch)
+			var seen := Game.state.has("seen.hs.%s.%s" % [hotspot, ch["id"]])
+			_layer.draw_arc(cr[0], cr[1], 0, TAU, 40, Color(UiKit.LAMP, 0.35 if seen else 0.8), 3.0)
 	match asset:
 		"cu_gate_pillars":
 			_draw_pillars()

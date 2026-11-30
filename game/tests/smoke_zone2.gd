@@ -588,6 +588,12 @@ func _full_path_normal() -> void:
 	await _tap_hs(ex, "HS-KIT-SPICES")
 	cu = _find(ex, "CloseupScreen")
 	if cu:
+		await _frames(4)
+		var jar_layer := false
+		for ch in cu._things.get_children():
+			jar_layer = jar_layer or ch is TextureRect
+		_expect(jar_layer, "the jar stands on the shelf before it is taken (owner notes v3 3)")
+		await _shot("spices_before_take")
 		ex._on_child(cu, "HS-KIT-SPICES", "jar")
 		await _take_pickup(ex, "jar")
 		await _close_overlays(ex)

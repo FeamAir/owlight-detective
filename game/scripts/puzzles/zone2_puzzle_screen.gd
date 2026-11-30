@@ -325,8 +325,16 @@ func _draw_source(ci: CanvasItem, id: String, r: Rect2) -> void:
 
 
 ## A tap on the tray: the snapshot large (with «Повернуть снимок»); with several — the next one comes on top first.
+## One viewer at a time (owner notes v3 16).
+func _viewer_open() -> bool:
+	for c in get_children():
+		if (c is SnapshotView or c is DocumentView or c is ReadView) and not c.is_queued_for_deletion():
+			return true
+	return is_instance_valid(_attach_panel) and not _attach_panel.is_queued_for_deletion()
+
+
 func open_source() -> void:
-	if tray.is_empty():
+	if tray.is_empty() or _viewer_open():
 		return
 	var id := str(tray[_tray_sel % tray.size()])
 	if id.begins_with("SNAP-"):
@@ -338,8 +346,14 @@ func open_source() -> void:
 
 
 ## «Приложить из блокнота»: a list of everything found; the player chooses.
+var _attach_panel: Control
+
+
 func open_attach() -> void:
+	if _viewer_open():
+		return                                  # owner notes v3 16: never a second picker
 	var panel := PanelContainer.new()
+	_attach_panel = panel
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(UiKit.LAKE_DUSK, 0.97)
 	sb.border_color = UiKit.BRASS
@@ -347,12 +361,14 @@ func open_attach() -> void:
 	sb.set_corner_radius_all(12)
 	sb.content_margin_left = 18; sb.content_margin_right = 18; sb.content_margin_top = 14; sb.content_margin_bottom = 14
 	panel.add_theme_stylebox_override("panel", sb)
-	panel.anchor_left = 0.2; panel.anchor_right = 0.8; panel.anchor_top = 0.08; panel.anchor_bottom = 0.92
+	# owner notes v3 18: the list scrolls and ends above «Назад» (any screen height / aspect)
+	panel.anchor_left = 0.2; panel.anchor_right = 0.8; panel.anchor_top = 0.0; panel.anchor_bottom = 1.0
+	panel.offset_top = 12; panel.offset_bottom = -24 - UiKit.BIG_TAP - 12
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
 	v.add_child(UiKit.label(Game.t("pz.attach"), UiKit.FONT_UI, UiKit.LAMP))
-	var sc := ScrollContainer.new()
+	var sc := TouchScroll.new()
 	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
@@ -360,7 +376,13 @@ func open_attach() -> void:
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 8)
 	sc.add_child(list)
-	for id in attach_candidates():
+	var cands := attach_candidates()
+	if level() == "normal":
+		# the found sources of this puzzle first (owner notes v3 18)
+		var first: Array = cands.filter(func(x: String) -> bool: return x in sources)
+		var rest: Array = cands.filter(func(x: String) -> bool: return not (x in sources))
+		cands = first + rest
+	for id in cands:
 		var b := UiKit.button(source_name(str(id)), 600, false)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size.y = UiKit.TAP
@@ -369,6 +391,7 @@ func open_attach() -> void:
 			panel.queue_free())
 		list.add_child(b)
 	var close_b := UiKit.button(Game.t("btn.back"), 260, false)
+	close_b.custom_minimum_size.y = UiKit.TAP
 	close_b.pressed.connect(panel.queue_free)
 	v.add_child(close_b)
 	add_child(panel)

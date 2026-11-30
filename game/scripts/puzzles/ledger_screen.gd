@@ -36,12 +36,24 @@ func _setup_puzzle() -> void:
 	tapped_rows = pr["rows"]
 	active = _first_open()
 	var cols := HBoxContainer.new()
-	cols.anchor_left = 0.02; cols.anchor_right = 0.98; cols.anchor_top = 0.14; cols.anchor_bottom = 0.75
+	# owner notes v3 6–10: the lists end above the step panel (they scroll), the fees have their own block
+	cols.anchor_left = 0.02; cols.anchor_right = 0.98; cols.anchor_top = 0.14; cols.anchor_bottom = 0.78
 	cols.add_theme_constant_override("separation", 16)
 	add_child(cols)
 	cols.add_child(_column(_book_entries(), 1.3))
 	cols.add_child(_column(_purse_entries(), 1.0))
-	cols.add_child(_column(_tariff_entries(), 1.0))
+	var tariffs := VBoxContainer.new()
+	tariffs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tariffs.add_theme_constant_override("separation", 4)
+	tariffs.add_child(UiKit.label(Game.t("doc.pricelist.title"), UiKit.FONT_UI - 8, UiKit.LAMP))
+	var prices := _column(_price_entries(), 1.0)
+	prices.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	tariffs.add_child(prices)
+	tariffs.add_child(UiKit.label(Game.t("doc.postal.title"), UiKit.FONT_UI - 8, UiKit.LAMP))
+	var fees := _column(_fee_entries(), 1.0)
+	fees.custom_minimum_size.y = 4 * 52
+	tariffs.add_child(fees)
+	cols.add_child(tariffs)
 	var right := VBoxContainer.new()
 	right.custom_minimum_size = Vector2(180, 0)
 	right.size_flags_stretch_ratio = 0.5
@@ -50,7 +62,7 @@ func _setup_puzzle() -> void:
 	right.add_child(_margin)
 	cols.add_child(right)
 	var row := HBoxContainer.new()
-	row.anchor_left = 0.16; row.anchor_right = 0.79; row.anchor_top = 0.77; row.anchor_bottom = 0.97
+	row.anchor_left = 0.16; row.anchor_right = 0.79; row.anchor_top = 0.8; row.anchor_bottom = 0.97
 	row.add_theme_constant_override("separation", 12)
 	add_child(row)
 	var row_steps := LedgerLogic.steps(_v).duplicate()
@@ -87,7 +99,7 @@ func _column(entries: Array, ratio: float) -> Control:
 			v.add_child(UiKit.label(str(e["text"]), UiKit.FONT_UI - 6, UiKit.FOG))
 			continue
 		var b := UiKit.button(str(e["text"]))
-		b.custom_minimum_size = Vector2(0, 64)
+		b.custom_minimum_size = Vector2(0, 48)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART     # the columns keep their share of the width
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 6)
@@ -155,7 +167,7 @@ func _purse_entries() -> Array:
 	return out
 
 
-func _tariff_entries() -> Array:
+func _price_entries() -> Array:
 	var out: Array = []
 	var pl := Game.t("doc.pricelist").split("\n")
 	var items: Array = Dictionary(_v.get("prices", {})).keys()
@@ -164,20 +176,32 @@ func _tariff_entries() -> Array:
 			out.append({"id": "price:" + str(items[i]), "text": pl[i]})
 	if _v.has("price_note") and pl.size() > items.size():
 		out.append({"id": "", "text": "✎ " + pl[pl.size() - 1]})       # pencilled at the bottom (the trap of normal)
-	var fees := Game.t("doc.postal").split(". ")
+	return out
+
+
+## The postal fees: every «X — n» part of doc.postal (the letter first — owner note v3 10).
+func _fee_entries() -> Array:
+	var out: Array = []
+	var parts: Array = []
+	for f in Game.t("doc.postal").replace("\n", ". ").split(". "):
+		if str(f).contains("—"):
+			parts.append(str(f).strip_edges().trim_suffix("."))
 	var kinds: Array = Dictionary(_v.get("post_fees", {})).keys()
 	for i in kinds.size():
-		if i + 1 < fees.size():
-			out.append({"id": "fee:" + str(kinds[i]), "text": fees[i + 1].trim_suffix(".")})
+		if i < parts.size():
+			out.append({"id": "fee:" + str(kinds[i]), "text": parts[i]})
 	return out
 
 
 func _ready() -> void:
 	super._ready()
+	add_reset_button()                    # owner note v3 8: «Сбросить» was missing here
 	if _conf_label:
-		# QA pass 3 C5: not over «Поля Клары» — above «Проверка», bottom right
-		_conf_label.anchor_top = 1.0; _conf_label.anchor_bottom = 1.0
-		_conf_label.offset_top = -24 - UiKit.BIG_TAP - 50; _conf_label.offset_bottom = -24 - UiKit.BIG_TAP - 10
+		# QA pass 3 C5 / owner v3: top left of the question row — over no list, no panel
+		_conf_label.anchor_left = 0.0; _conf_label.anchor_right = 0.0
+		_conf_label.offset_left = 8; _conf_label.offset_right = 262; _conf_label.offset_top = 30; _conf_label.offset_bottom = 66
+		_conf_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_conf_label.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
 
 
 func _first_open() -> String:
@@ -411,11 +435,9 @@ func _refresh() -> void:
 		(_step_btns[c] as Button).text = txt
 		(_step_btns[c] as Button).modulate = Color(1, 1, 1) if (c == active or done_steps.has(c)) else Color(0.7, 0.7, 0.7)
 	var m := LedgerLogic.margin(_v, tapped_rows)
-	var lines: Array = []
+	var lines: Array = [Game.t("pz.kit02.total_row", {"n": m["total"]}), "———"]   # the total always on top (owner v3 7)
 	for s in m["sums"]:
 		lines.append(str(s))
-	lines.append("———")
-	lines.append(Game.t("pz.kit02.total_row", {"n": m["total"]}))
 	if LedgerLogic.till_typed(_v):
 		# Clara writes the book's «left» on the margin (spec 5.2 v2: the player counts the purse)
 		lines.append("%d − %d = %d" % [int(_v.get("weekly_cash", 0)), LedgerLogic.spent(_v), int(_v.get("weekly_cash", 0)) - LedgerLogic.spent(_v)])

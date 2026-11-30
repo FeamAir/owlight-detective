@@ -31,6 +31,11 @@ func test_entry_into_the_house() -> void:
 	for ln in ["DLG-HALL-001", "DLG-HALL-005", "DLG-HALL-008"]:
 		check(st.has("line." + ln), "entry line %s noted (also on «Пропустить»)" % ln)
 	eq(NpcLogic.where(st, "MARTHA"), "kitchen", "Martha: kitchen till the end of the zone")
+	# owner notes v3 2: the key went to the study door — the front door still opens (out by the terrace, in again)
+	_study(st)
+	check(not st.inventory.has("IT-STUDY-KEY"), "the key is used up on the study")
+	st.vp = "VP-ALLEY-1"
+	eq(Interactions.tap_hotspot(st, "HS-ALLEY-FRONTDOOR")["kind"], "move", "the front door stays open after the entry")
 	eq(NpcLogic.where(st, "VERONICA"), "hall_stairs", "Veronica at the stairs")
 	eq(NpcLogic.where(st, "FELIX"), "", "Felix: behind his door, no figure")
 	check(st.inventory.has("IT-STUDY-KEY"), "the front door does not use up the study key")
