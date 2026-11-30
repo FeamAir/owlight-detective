@@ -1508,7 +1508,9 @@ AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_ope
                 "key_taken", "key_found", "discovery", "search_found", "track_mark", "tape_scroll", "pen_mark",
                 "train_whistle", "car_drive_away",
                 # zone 2: door before DLG-FELIX (npcs.yaml sound_before), wiring_screen, hotspots.yaml, clockwork_screen
-                "door_secretary", "bell_ring", "bell_ring_far", "clock_melody")
+                "door_secretary", "bell_ring", "bell_ring_far", "clock_melody",
+                # v2.0: Clara knocks (explore_screen.knock, hotspots/npcs knock: true)
+                "door_knock")
 
 
 def audio_file_exists(rel: str) -> bool:
