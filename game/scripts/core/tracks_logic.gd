@@ -161,3 +161,69 @@ static func check(selected: Array, dirs: Dictionary, v: Dictionary) -> Dictionar
 			return res
 	res["rule"] = "direction"
 	return res
+
+
+# ------------------------------------------------------------ v1.5.1 (slice-01-spec 16.4): marking by print on N / H
+## Normal / hard: every fresh print of a man is marked one by one (a tap; a swipe along the row marks all under the
+## finger), the decoys never; the arrow of a chain appears when all its prints are marked; then «Что это значит?» —
+## one of four conclusions. All of it is checked at once.
+
+static func select_mode(v: Dictionary, level: String) -> String:
+	return str(v.get("select_mode_by_level", {}).get(level, v.get("select_mode", "group")))
+
+
+## What a point hits in print mode: "print:<i>", "pits:<i>", "gull:<i>", "trampled", "ruts" or "".
+static func hit_mark(lay: Dictionary, p: Vector2) -> String:
+	var best := ""
+	var best_d := INF
+	var prints: Array = lay["prints"]
+	for i in prints.size():
+		var d := (prints[i]["pos"] as Vector2).distance_to(p)
+		if d < float(prints[i]["len"]) * 0.55 and d < best_d:
+			best_d = d
+			best = "print:%d" % i
+	var pits: Array = lay["pits"]
+	for i in pits.size():
+		var d2 := (pits[i]["pos"] as Vector2).distance_to(p)
+		if d2 < 48.0 and d2 < best_d:
+			best_d = d2
+			best = "pits:%d" % i
+	var gull: Array = lay["gull"]
+	for i in gull.size():
+		var d3 := (gull[i]["pos"] as Vector2).distance_to(p)
+		if d3 < 44.0 and d3 < best_d:
+			best_d = d3
+			best = "gull:%d" % i
+	if best != "":
+		return best
+	if (lay["trampled"] as Rect2).has_point(p):
+		return "trampled"
+	if (lay["ruts"] as Rect2).has_point(p):
+		return "ruts"
+	return ""
+
+
+static func chain_marked(lay: Dictionary, marked: Array, chain: String) -> bool:
+	var prints: Array = lay["prints"]
+	for i in prints.size():
+		if str(prints[i]["group"]) == chain and not marked.has("print:%d" % i):
+			return false
+	return true
+
+
+## {ok, rule}: decoy groups (pits / gull / ruts / trampled) first, then a missing print (one_chain), the direction,
+## the conclusion (explain).
+static func check_prints(v: Dictionary, lay: Dictionary, marked: Array, dirs: Dictionary, explain: String) -> Dictionary:
+	for m in marked:
+		var g := str(m).split(":")[0]
+		if g in GROUPS_FIXED:
+			return {"ok": false, "rule": g}
+	var ans: Dictionary = v.get("answer", {})
+	for c in Array(ans.get("fresh", [])):
+		if not chain_marked(lay, marked, str(c)):
+			return {"ok": false, "rule": "one_chain"}
+		if str(dirs.get(str(c), "")) != str(ans.get("dir", {}).get(str(c), "")):
+			return {"ok": false, "rule": "direction"}
+	if explain != str(v.get("explain", {}).get("answer", "")):
+		return {"ok": false, "rule": "explain"}
+	return {"ok": true, "rule": "correct"}

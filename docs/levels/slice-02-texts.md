@@ -532,7 +532,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 ### 5.7. Оборот записки «Полночи» — этап «Голос» `HALL-01` (кнопка «Перевернуть», `doc.flip`)
 
-Рисунки пронумерованы; подпись — рядом с рисунком. На С подписи есть (QA pass 3 Б2: без них порядок не выводился), но говорят о **деталях** (молоточек, маятник), а не о номерах отверстий: какое отверстие у 4, какое у 8 — даёт паспорт часов (5.8). Порядок — по ЛД 3.6.
+Рисунки пронумерованы; подпись — рядом с рисунком. На С подписи есть (QA pass 3 Б2: без них порядок не выводился), но говорят о **деталях** (молоточек, маятник), а не о номерах отверстий: какое отверстие — ход, какое — бой, даёт паспорт часов (5.8). Направление рычажка — параметр `{stop_free_dir}`. Порядок — по ЛД 3.6.
 
 | Ключ | Где | RU | EN | Заметка |
 |---|---|---|---|---|
@@ -540,24 +540,28 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | doc.path000.back.1 | Л, Н: ① ключ в двух отверстиях циферблата | завести оба | wind both | |
 | doc.path000.back.2 | Л, Н: ② рука у маятника | качнуть | give it a push | |
 | doc.path000.back.3 | Л, Н: ③ стрелка с совой на 12 | на двенадцать | to twelve | |
-| doc.path000.back.hard | С: полный текст оборота (просмотрщик, QA pass 3 Б2) | ① Завести бой — молоточек.\n② Завести ход — маятник.\n③ Рычажок за циферблатом — отпустить.\n④ Стрелку с совой — на двенадцать. | ① Wind the strike — the hammer.\n② Wind the going train — the pendulum.\n③ The lever behind the dial — release it.\n④ The owl hand — to twelve. | порядок — по номерам; **какое отверстие — бой, какое — ход, здесь не сказано**: это даёт паспорт часов (5.8). Так на С порядок выводится из двух источников |
+| doc.path000.back.hard | С: полный текст оборота (просмотрщик, QA pass 3 Б2) | ① Завести бой — молоточек.\n② Завести ход — маятник.\n③ Рычажок за циферблатом — отпустить: {stop_free_dir}.\n④ Стрелку с совой — на двенадцать. | ① Wind the strike — the hammer.\n② Wind the going train — the pendulum.\n③ The lever behind the dial — release it: {stop_free_dir}.\n④ The owl hand — to twelve. | `{stop_free_dir}` = слово из `dir.<values strike_stop.free>` (test: right → «вправо», release: left → «влево»); | порядок — по номерам; **какое отверстие — бой, какое — ход, здесь не сказано**: это даёт паспорт часов (5.8). Так на С порядок выводится из двух источников |
 | doc.path000.back.h1 | С: подпись у рисунка ① (ключ, рядом молоточек у колокола) | завести бой | wind the strike | художнику: молоточек и колокол — крупно |
 | doc.path000.back.h2 | С: подпись у рисунка ② (ключ, рядом маятник) | завести ход | wind the going train | |
-| doc.path000.back.h3 | С: подпись у рисунка ③ (рука на рычажке за циферблатом, стрелка «вниз») | отпустить стопор боя | release the strike stop | |
+| doc.path000.back.h3 | С: подпись у рисунка ③ (рука на рычажке за циферблатом, стрелка по `strike_stop.free`) | отпустить стопор боя: {stop_free_dir} | release the strike stop: {stop_free_dir} | |
+| dir.left | слово направления для `{stop_free_dir}` | влево | to the left | |
+| dir.right | то же | вправо | to the right | |
+| spring.short | слово длины для `{spring_len}` | короткая | short | |
+| spring.long | то же | длинная | long | |
 | doc.path000.back.h4 | С: подпись у рисунка ④ (минутная стрелка с совой на 12) | на двенадцать | to twelve | |
 
 ### 5.8. Паспорт часов (только С; отделение буфета под ключом завода, `DOC-CLOCK-PASSPORT`)
 
-Числа — [ТЕСТ] из values `PZ-HALL-01.passport` (`bob_mark_from_bottom: 2`, `anchor_span_teeth: 3`, `spring: short`); число стоит после двоеточия — без падежа, RU и EN одинаково. Пружина названа словом: при смене `spring` в values меняется и эта строка.
+Все значения — параметры из values `PZ-HALL-01.passport` (в release отверстия и пружина другие): `{bob_mark_from_bottom}`, `{anchor_span_teeth}`, `{spring_len}` (слово из `spring.short` / `spring.long`), `{going_hole}`, `{strike_hole}`. Число стоит после двоеточия или после «цифры» — без падежа, RU и EN одинаково.
 
 | Ключ | Где | RU | EN | Заметка |
 |---|---|---|---|---|
-| doc.clock_passport | полный текст документа (просмотрщик и «Документы»; `notebook.yaml text: doc.clock_passport`, QA pass 3 Б1) | Совиные часы. Напольные. Паспорт. 1901\nГруз маятника — на 2-й метке снизу. [ТЕСТ]\nЯкорь — на 3 зуба. [ТЕСТ]\nПружина подвеса — короткая (см. линейку на корпусе).\nЗавод: отверстие у цифры 4 — ход, отверстие у цифры 8 — бой.\nБой держит стопор за циферблатом. | Owl Clocks. Longcase. Manual. 1901\nPendulum bob — on the 2nd mark from the bottom. [TEST]\nAnchor — spans 3 teeth. [TEST]\nSuspension spring — short (see the rule on the case).\nWinding: the hole by the 4 — going train; the hole by the 8 — strike.\nThe strike is held by a stop behind the dial. | числа = values `passport` (2, 3); при смене значений править текст или перевести на `{bob_mark_from_bottom}`, `{anchor_span_teeth}`, если просмотрщик подставляет параметры; отверстия = допущение кода (4 — ход, 8 — бой). Строки ниже — для подписей у рисунков |
+| doc.clock_passport | полный текст документа (просмотрщик и «Документы»; `notebook.yaml text: doc.clock_passport`, QA pass 3 Б1) | Совиные часы. Напольные. Паспорт. 1901\nГруз маятника — метка снизу: {bob_mark_from_bottom}.\nЯкорь — зубьев под ним: {anchor_span_teeth}.\nПружина подвеса — {spring_len} (см. линейку на корпусе).\nЗавод: у цифры {going_hole} — ход, у цифры {strike_hole} — бой.\nБой держит стопор за циферблатом. | Owl Clocks. Longcase. Manual. 1901\nPendulum bob — mark from the bottom: {bob_mark_from_bottom}.\nAnchor — teeth it spans: {anchor_span_teeth}.\nSuspension spring — {spring_len} (see the rule on the case).\nWinding: by the {going_hole} — going train; by the {strike_hole} — strike.\nThe strike is held by a stop behind the dial. | все значения — values `PZ-HALL-01.passport` (test: 2, 3, short, ход 4 / бой 8; release: 4, 5, long, ход 8 / бой 4); `{spring_len}` = `spring.<passport.spring>`; числа — после двоеточия или после «цифры», без падежа |
 | doc.clock_passport.title | заголовок | Совиные часы. Напольные. Паспорт. 1901 | Owl Clocks. Longcase. Manual. 1901 | рисунок корпуса, клеймо фабрики |
-| doc.clock_passport.holes | строка 4, рисунок циферблата с двумя отверстиями | Завод: у 4 — ход, у 8 — бой | Winding: by the 4 — going train, by the 8 — strike | v2.0-QA |
+| doc.clock_passport.holes | строка 4, рисунок циферблата с двумя отверстиями | Завод: у {going_hole} — ход, у {strike_hole} — бой | Winding: by the {going_hole} — going train, by the {strike_hole} — strike | values `passport.dial` |
 | doc.clock_passport.bob | строка 1, рисунок маятника | Груз — метка снизу: {bob_mark_from_bottom} | Bob — mark from the bottom: {bob_mark_from_bottom} | |
 | doc.clock_passport.anchor | строка 2, рисунок якоря | Якорь — зубьев под ним: {anchor_span_teeth} | Anchor — teeth it spans: {anchor_span_teeth} | |
-| doc.clock_passport.spring | строка 3, рисунок пружины 1:1 | Пружина подвеса — короткая (см. линейку) | Suspension spring — short (see the rule) | = `spring: short`; линейка на корпусе |
+| doc.clock_passport.spring | строка 3, рисунок пружины 1:1 | Пружина подвеса — {spring_len} (см. линейку) | Suspension spring — {spring_len} (see the rule) | `{spring_len}` = `spring.<passport.spring>`; линейка на корпусе |
 
 ### 5.9. Семейный альбом (VP-LIV-2, отдельный предмет, 6 листов)
 
@@ -1158,6 +1162,8 @@ LEGACY-ключи старой доски — 11.2.
 | pz.kit02.step.explain | шаг 3 «Куда», цель | Куда ушла разница? | Where did the difference go? | было `step3`; без числа (у ЛД «Куда ушли 50?» — сумма [ТЕСТ] в тексте не нужна) |
 | pz.kit02.sum | шаг 1, поле (Н, С) | В кошельке: | In the purse: | |
 | pz.kit02.check_till | шаг 1, Л: кнопка | Сходится? | Does it balance? | spec 5.2 v2 |
+| pz.kit02.diff | шаг 3, Н и С: поле перед вводом (spec v2.0.1) | Разница: | Difference: | после поля — «крон» / "crowns": `pz.kit02.crowns` |
+| pz.kit02.crowns | единица после поля | крон | crowns | |
 | pz.kit02.ok | итог шага | Сходится | It balances | галочка |
 | pz.kit02.bad | итог шага | Не сходится | It doesn't balance | крестик |
 | pz.liv01.title | `LIV-01` | Рамка изразцов | The tile frame | |
@@ -1274,6 +1280,17 @@ LEGACY-ключи старой доски — 11.2.
 | goal.s05.where_nocup | LEGACY | Чьей чашки нет в буфете? Спросить Марту о чашках | Whose cup is missing from the dresser? Ask Martha about the cups | |
 | q.barrel.line2 | LEGACY | Марта вылила её в 20:00. | Martha emptied it at 20:00. | |
 | pz.hall01.stage2_old | LEGACY: старая подпись этапа | Завод и бой | Winding and striking | |
+
+### 11.3. Зона 1, `ALLEY-01` на Н и С (`slice-01-spec` 16.4; строки общие, sync кладёт их в `strings_zone2.yaml`)
+
+| Ключ | Где | RU | EN | Заметка |
+|---|---|---|---|---|
+| pz.alley01.task.print | строка задания, Н и С (отметка по отпечатку) | Отметьте каждый свежий отпечаток человека и куда он ведёт | Mark every fresh human footprint and which way it leads | на Л — прежний `pz.alley01.task` |
+| pz.alley01.explain.question | шаг «вывод», Н и С | Что это значит? | What does this mean? | |
+| pz.alley01.explain.went_and_back | вывод, **верный** | Кто-то сходил к мосткам после дождя и вернулся. | Someone went down to the pier after the rain and came back. | = `LOGIC-ALLEY-01`, `CL-PRINTS` |
+| pz.alley01.explain.two_went | вывод | К мосткам после дождя спустились двое. | Two people went down to the pier after the rain. | ловушка: две цепочки — один шаг, туда и обратно |
+| pz.alley01.explain.came_from_pier | вывод | Кто-то поднялся с мостков, а вниз не спускался. | Someone came up from the pier without ever going down. | ловушка: есть и цепочка к озеру |
+| pz.alley01.explain.old_tracks | вывод | Следы старые — их оставили до дождя. | The tracks are old — left before the rain. | ловушка: края острые, воды нет |
 
 ---
 

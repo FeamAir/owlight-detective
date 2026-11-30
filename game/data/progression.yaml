@@ -31,7 +31,7 @@ nodes:
     unlocks: [GT-P03]
     logic_line: LOGIC-GATE-01
     feedback: { easy: [FB-GATE01-E1, FB-GATE01-E2, FB-GATE01-E3, FB-GATE01-E4],
-                normal: [FB-GATE01-N1, FB-GATE01-N2, FB-GATE01-N3], hard: wrong_only }
+                normal: wrong_only, hard: wrong_only }   # v1.5.1 (slice-01-spec 16.4): N, H — no part named
     # engine: какая реакция на какую ошибку (проверяются сверху вниз; на С всегда UI-FB-WRONG).
     #   owl_base_order   — набраны уровни воды знаков с донца совы (5.1 п.3)
     #   sign_numbers     — набраны номера знаков (таблица знаков) в порядке столбов
@@ -39,11 +39,11 @@ nodes:
     #   right_digits_wrong_order — цифры верные, порядок нет
     #   other            — всё остальное
     feedback_rules:
-      - { when: owl_base_order,           easy: FB-GATE01-E4, normal: FB-GATE01-N1 }
-      - { when: sign_numbers,             easy: FB-GATE01-E2, normal: FB-GATE01-N2 }
-      - { when: digit_not_in_bowls,       easy: FB-GATE01-E3, normal: FB-GATE01-N3 }
-      - { when: right_digits_wrong_order, easy: FB-GATE01-E1, normal: FB-GATE01-N1 }
-      - { when: other,                    easy: FB-GATE01-E1, normal: FB-GATE01-N3 }
+      - { when: owl_base_order,           easy: FB-GATE01-E4 }
+      - { when: sign_numbers,             easy: FB-GATE01-E2 }
+      - { when: digit_not_in_bowls,       easy: FB-GATE01-E3 }
+      - { when: right_digits_wrong_order, easy: FB-GATE01-E1 }
+      - { when: other,                    easy: FB-GATE01-E1 }
     nav: { area: [HINT-EX-01, HINT-NAV-GATE01-A2], precise: [HINT-NAV-GATE01-P1, HINT-NAV-GATE01-P2],
            ready: HINT-NAV-GATE01-R, missing: HINT-NAV-GATE01-M }
     on_solved_flow:                       # engine: v1.3 (spec 5.7.1)
@@ -142,6 +142,8 @@ nodes:
       - { when: trampled,  easy: FB-ALLEY01-E3 }
       - { when: one_chain, easy: FB-ALLEY01-E4 }
       - { when: direction, easy: FB-ALLEY01-E5 }
+    # v1.5.1 (slice-01-spec 16.4): N, H — marking by print; one check of [prints, dirs, explain]
+    check_parts: { easy: [groups, dirs], normal: [prints, dirs, explain], hard: [prints, dirs, explain] }
     nav: { area: [HINT-NAV-ALLEY01-A1, HINT-NAV-ALLEY01-A2], precise: [HINT-NAV-ALLEY01-P1, HINT-NAV-ALLEY01-P2],
            ready: HINT-NAV-ALLEY01-R, missing: HINT-NAV-ALLEY01-M }
     on_solved_flow:                       # engine: v1.3 (spec 5.7.3)

@@ -18,6 +18,7 @@ func _build() -> void:
 	var saved: Dictionary = Game.state.puzzle_progress.get(pz, {})
 	selected = Array(saved.get("selected", []))
 	dirs = Dictionary(saved.get("dirs", {}))
+	explain = str(saved.get("explain", ""))
 	_view = Control.new()
 	UiKit.full_rect(_view)
 	_view.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -43,7 +44,7 @@ func _build() -> void:
 
 
 func _save_progress() -> void:
-	Game.state.puzzle_progress[pz] = {"selected": selected, "dirs": dirs}
+	Game.state.puzzle_progress[pz] = {"selected": selected, "dirs": dirs, "explain": explain}
 
 
 # ------------------------------------------------------------ design space ↔ screen
@@ -81,15 +82,36 @@ func _place_toggles() -> void:
 		var x := anchor.x - 250 - 70 if side == "left" else anchor.x + 70
 		b.position = Vector2(x, maxf(8.0, anchor.y - UiKit.BIG_TAP * 0.5))
 		b.size = Vector2(250, UiKit.BIG_TAP)
-		b.visible = cid in selected and not _done
+		b.visible = (TracksLogic.chain_marked(_lay, selected, cid) if by_print() else cid in selected) and not _done
 		var d := str(dirs.get(cid, ""))
 		b.text = Game.t("pz.alley01." + d) if d != "" else Game.t("pz.alley01.dir_unset")
 
 
 # ------------------------------------------------------------ input
 
+var explain := ""                     # normal / hard: the chosen conclusion (slice-01-spec 16.4)
+var _swipe := false
+var _explain_box: VBoxContainer
+
+
+func by_print() -> bool:
+	return TracksLogic.select_mode(_v, level()) == "print"
+
+
 func _input_view(ev: InputEvent) -> void:
-	if _done or not (ev is InputEventScreenTouch) or not ev.pressed:
+	if _done or locked():
+		return
+	if by_print() and ev is InputEventScreenDrag:
+		# a swipe along a row marks every print under the finger (never unmarks)
+		var h := TracksLogic.hit_mark(_lay, to_design(ev.position))
+		if h.begins_with("print:") and not selected.has(h):
+			selected.append(h)
+			_swipe = true
+			_place_toggles()
+			_view.queue_redraw()
+		accept_event()
+		return
+	if not (ev is InputEventScreenTouch) or not ev.pressed:
 		return
 	accept_event()
 	tap_design(to_design(ev.position))
@@ -97,7 +119,7 @@ func _input_view(ev: InputEvent) -> void:
 
 ## Tap at a design-space point (also used by the smoke test). Returns the group tapped.
 func tap_design(p: Vector2) -> String:
-	var g := TracksLogic.hit(_lay, p)
+	var g := TracksLogic.hit_mark(_lay, p) if by_print() else TracksLogic.hit(_lay, p)
 	if g == "":
 		return ""
 	if g in selected:
@@ -123,7 +145,7 @@ func _toggle_dir(cid: String) -> void:
 func _check() -> void:
 	if _done:
 		return
-	var r := TracksLogic.check(selected, dirs, _v)
+	var r := TracksLogic.check_prints(_v, _lay, selected, dirs, explain) if by_print() else TracksLogic.check(selected, dirs, _v)
 	if r["ok"]:
 		finish()
 		_place_toggles()
@@ -216,6 +238,16 @@ func _oval(c: Vector2, half: Vector2, col: Color) -> void:
 
 func _draw_selection(g: String, s: float) -> void:
 	var ink := Color(UiKit.LAMP, 0.95)
+	if g.contains(":"):
+		# print mode: one mark per print / pit / gull track
+		var kind := g.split(":")[0]
+		var i := int(g.split(":")[1])
+		var src: Array = _lay["prints"] if kind == "print" else _lay.get(kind, [])
+		if i < src.size():
+			var c0 := to_screen(src[i]["pos"])
+			var rr: float = (float(src[i].get("len", 60.0)) * 0.5 if kind == "print" else 34.0) * s
+			_view.draw_arc(c0, rr, 0, TAU, 24, ink, 3.0)
+		return
 	var pts := PackedVector2Array()
 	for pr in _lay["prints"]:
 		if pr["group"] == g:
@@ -244,10 +276,13 @@ func _draw_selection(g: String, s: float) -> void:
 func _ready() -> void:
 	super._ready()
 	add_reset_button()
+	_build_explain()
+	if by_print():
+		_task.text = Game.t("pz.alley01.task_print")
 
 
 func _stage_dirty() -> bool:
-	return not selected.is_empty() or not dirs.is_empty()
+	return not selected.is_empty() or not dirs.is_empty() or explain != ""
 
 
 func _reset_snapshot() -> Variant:
@@ -264,5 +299,44 @@ func _reset_restore(snap: Variant) -> void:
 func _reset_stage() -> void:
 	selected = []
 	dirs = {}
+	explain = ""
+	_sync_explain()
 	_place_toggles()
 	_view.queue_redraw()
+
+
+# ------------------------------------------------------------ «Что это значит?» (normal / hard, slice-01-spec 16.4)
+
+func _build_explain() -> void:
+	if not by_print() or not (level() in Array(_v.get("explain", {}).get("levels", []))):
+		return
+	_explain_box = VBoxContainer.new()
+	_explain_box.position = Vector2(28, 330)
+	_explain_box.custom_minimum_size = Vector2(440, 0)
+	_explain_box.add_theme_constant_override("separation", 8)
+	add_child(_explain_box)
+	_explain_box.add_child(UiKit.label(Game.t("pz.alley01.explain.question"), UiKit.FONT_UI - 6, UiKit.LAMP))
+	for c in Array(_v.get("explain", {}).get("conclusions", [])):
+		var b := UiKit.button(Game.t("pz.alley01.explain." + str(c)), 440, false)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
+		b.set_meta("id", str(c))
+		b.pressed.connect(choose_explain.bind(str(c)))
+		_explain_box.add_child(b)
+	_sync_explain()
+
+
+func choose_explain(c: String) -> void:
+	if _done or locked():
+		return
+	explain = c
+	_sync_explain()
+	refresh_reset()
+
+
+func _sync_explain() -> void:
+	if _explain_box == null:
+		return
+	for b in _explain_box.get_children():
+		if b is Button:
+			(b as Button).modulate = Color(1, 1, 0.7) if str(b.get_meta("id")) == explain else Color(1, 1, 1)

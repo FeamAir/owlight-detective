@@ -22,3 +22,11 @@ strings:
   room.orangery:         { ru: "Оранжерея", en: "Orangery" }
   debug.sp.zone2_hall:   { ru: "Зона 2: холл (с ключом)", en: "Zone 2: hall (with the key)" }
   debug.sp.zone2_study:  { ru: "Зона 2: кабинет открыт", en: "Zone 2: study open" }
+  # QA pass 3 / slice-01-spec 16.4, slice-02-spec 5.2 v2.0.1 — until the writer adds them (pz.alley01.explain.*, pz.kit02.diff)
+  pz.alley01.task_print:  { ru: "Отметьте каждый свежий отпечаток человека и куда он ведёт", en: "Mark every fresh human print and where it leads" }
+  pz.alley01.explain.question: { ru: "Что это значит?", en: "What does it mean?" }
+  pz.alley01.explain.went_and_back: { ru: "Кто-то сходил к мосткам и вернулся", en: "Someone went down to the pier and came back" }
+  pz.alley01.explain.two_went: { ru: "К мосткам прошли двое", en: "Two people went down to the pier" }
+  pz.alley01.explain.came_from_pier: { ru: "Кто-то пришёл с мостков", en: "Someone came up from the pier" }
+  pz.alley01.explain.old_tracks: { ru: "Следы старые", en: "The tracks are old" }
+  pz.kit02.diff:          { ru: "Разница: {n} крон", en: "Difference: {n} crowns" }
