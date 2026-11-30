@@ -10,6 +10,20 @@ static func entries(data: GameData) -> Dictionary:
 	return data.raw.get("item_layers", {})
 
 
+## Where a layer's place is (item_layers.yaml place, QA pass 3 K1): a starting place — while not taken; a reveal
+## container — once its puzzle is solved (and not taken); an end place — once the thing was put there.
+const PLACE_OPEN := {"buffet": "solved.PZ-DIN-01", "box": "solved.PZ-LIV-02", "clock_tray": "solved.PZ-HALL-01"}
+const PLACE_END := {"clock": "solved.PZ-HALL-01", "desk": "solved.PZ-STUDY-03"}
+
+
+static func shown(st: GameState, id: String, place: String) -> bool:
+	if PLACE_END.has(place):
+		return st.has(str(PLACE_END[place]))       # the bob in the clock, the mirror by the blotter
+	if PLACE_OPEN.has(place) and not st.has(str(PLACE_OPEN[place])):
+		return false
+	return in_world(st, id)
+
+
 ## The thing is still where it lies: an item not taken, a document or snapshot not found; DECOY-… always.
 static func in_world(st: GameState, id: String) -> bool:
 	if id.begins_with("DECOY-"):
@@ -28,10 +42,8 @@ static func for_vp(st: GameState, vp: String) -> Array:
 	var out: Array = []
 	var all := entries(st.data)
 	for id in all:
-		if not in_world(st, str(id)):
-			continue
 		for sh in all[id].get("shown_in", []):
-			if str(sh.get("vp", "")) == vp:
+			if str(sh.get("vp", "")) == vp and shown(st, str(id), str(sh.get("place", ""))):
 				var e: Dictionary = sh.duplicate()
 				e["id"] = str(id)
 				out.append(e)
@@ -43,10 +55,8 @@ static func for_closeup(st: GameState, closeup: String) -> Array:
 	var out: Array = []
 	var all := entries(st.data)
 	for id in all:
-		if not in_world(st, str(id)):
-			continue
 		for sh in all[id].get("shown_in", []):
-			if str(sh.get("closeup", "")) == closeup:
+			if str(sh.get("closeup", "")) == closeup and shown(st, str(id), str(sh.get("place", ""))):
 				var e: Dictionary = sh.duplicate()
 				e["id"] = str(id)
 				out.append(e)

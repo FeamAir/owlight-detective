@@ -5,6 +5,7 @@ extends Overlay
 
 var doc_id := ""
 var extra_text := ""
+var title_text := ""               # a document without an entry (a sheet on the wall, QA pass 3 K4)
 
 
 func setup(id: String, extra: String = "") -> DocumentView:
@@ -48,7 +49,7 @@ func _ready() -> void:
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(v)
-	var title := ""
+	var title := title_text
 	if doc_id != "":
 		title = Game.t(Game.data.document(doc_id).get("title", doc_id))
 	v.add_child(UiKit.label(title, UiKit.FONT_SUB + 4, UiKit.WALNUT))

@@ -140,7 +140,44 @@ func _bowl_positions() -> Dictionary:
 	return out
 
 
+## QA pass 3 K4 (owner notes 2, 7): a sheet on the wall opens in the readable viewer (≥ 18 sp, title and table) —
+## the close-up's subviews (hotspots action.subviews; places from world/cu_zones.yaml).
+const SUBVIEW_DOCS := {"bus_schedule": {"snap": "SNAP-BUS-SCHEDULE"},
+	"price_list": {"title": "doc.pricelist.title", "text": "doc.pricelist"},
+	"postal_fees": {"title": "doc.postal.title", "text": "doc.postal", "split": ". "}}
+
+
+func subviews() -> Array:
+	var out: Array = []
+	var act: Dictionary = Game.data.hotspot(hotspot).get("action", {}) if hotspot != "" else {}
+	var zones: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {})
+	for sv in act.get("subviews", []):
+		if SUBVIEW_DOCS.has(str(sv)) and zones.has(str(sv)):
+			var z: Dictionary = zones[str(sv)]
+			out.append({"id": str(sv), "rect": Rect2(Vector2(float(z["x"]), float(z["y"])) * size, Vector2(float(z["w"]), float(z["h"])) * size)})
+	return out
+
+
+func open_subview(id: String) -> void:
+	var d: Dictionary = SUBVIEW_DOCS.get(id, {})
+	if d.has("snap"):
+		add_child(SnapshotView.new().setup(str(d["snap"])))
+		return
+	var txt := Game.t(str(d.get("text", "")))
+	if d.has("split"):
+		txt = txt.replace(str(d["split"]), ".\n").replace("\\n", "\n")
+	var dv := DocumentView.new().setup("", txt)
+	dv.title_text = Game.t(str(d.get("title", "")))
+	add_child(dv)
+
+
 func _layer_input(ev: InputEvent) -> void:
+	if ev is InputEventScreenTouch and ev.pressed:
+		for sv in subviews():
+			if (sv["rect"] as Rect2).has_point(ev.position):
+				accept_event()
+				open_subview(str(sv["id"]))
+				return
 	if not children().is_empty() and ev is InputEventScreenTouch and ev.pressed:
 		var best := ""
 		var best_r := 1e9
@@ -173,7 +210,27 @@ func _layer_input(ev: InputEvent) -> void:
 		_layer.queue_redraw()
 
 
+const DESK_LABELS := {"cup": "desk.label.cup", "diary": "desk.label.diary", "clips": "desk.label.clips",
+	"blotter": "desk.label.blotter", "tile_sketch": "desk.label.tiles", "photo": "desk.label.photo",
+	"sketch": "desk.label.drawer", "drawer": "desk.label.drawer", "midnight": "desk.label.midnight"}
+
+
 func _draw_layer() -> void:
+	var font := ThemeDB.fallback_font
+	# the sheets on the wall: a thin frame says «this can be read» (QA pass 3 K4)
+	for sv in subviews():
+		_layer.draw_rect(sv["rect"], Color(UiKit.LAMP, 0.8), false, 3.0)
+	# Tarn's desk, first look (owner note 18, QA C7): every thing has its name until it was looked at
+	if asset == "cu_study_desk":
+		for ch in children():
+			var key := str(DESK_LABELS.get(str(ch["id"]), ""))
+			if key == "" or Game.state.has("seen.hs.%s.%s" % [hotspot, ch["id"]]):
+				continue
+			var cr := child_circle(ch)
+			var p: Vector2 = cr[0] + Vector2(-110, float(cr[1]) + 30)
+			var txt := Game.t(key)
+			_layer.draw_rect(Rect2(p + Vector2(-6, -24), Vector2(232, 32)), Color(UiKit.INK, 0.75))
+			_layer.draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_CENTER, 220, 22, UiKit.IVORY)
 	for ch in children():
 		var cr := child_circle(ch)
 		var seen := Game.state.has("seen.hs.%s.%s" % [hotspot, ch["id"]])

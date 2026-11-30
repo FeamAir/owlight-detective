@@ -8,6 +8,10 @@ PZ-GATE-01:
             decoys: { plinth_year: "1896", birdbath_level: 8 }, code: "2946",
             engraving: blank_medallions, medallions: standard, tick_major_every: 3 }
   fountain_order: [gear, owl, moon, key]     # engine: обход чаш по часовой от аллеи (test-set GATE-01), все уровни
+  # engine: v2.0.1 (QA pass 3 С6; slice-01-spec 16.4): реплика «цифры верные, порядок нет» — ТОЛЬКО на Л.
+  #   Н и С — одна общая реакция замка без указания части (UI-FB-WRONG + щелчок «не открылось»), барабаны на 0,
+  #   пауза GAME-RULES.lock_delay_s. FB-GATE01-N1 («цифры, кажется, правильные…») на Н больше не показывается.
+  feedback_by_level: { easy: line, normal: generic, hard: generic }
   # engine: v1.3 (spec 5.1, решение №22) — гравюра над барабанами, слой экрана code_lock:
   #   engraving: signs — над каждым барабаном столбик с медальоном-знаком (знак = pillars[i]) и чашей с волной воды;
   #   engraving: blank_medallions — столбики в профиль ворот (низкий, высокий, высокий, низкий; на Л не используется),
@@ -70,7 +74,15 @@ PZ-ALLEY-01:
             overlap: heavy, washed_pits: 10, calibration: car_ruts, select_mode: group,
             extra_decoys: [gull_tracks], fog_layer: true }
   answer: { fresh: [A, B], dir: { A: to_pier, B: to_alley } }
-  # engine: v2.0 (slice-01-spec 15): Н без «Верно n из 2»; ошибка −1 уверенности, на нуле сброс отметок. Л — реплики E1…E5.
+  # engine: v2.0.1 (QA pass 3 К3; slice-01-spec 16.4): на Н и С отмечаются ОТДЕЛЬНЫЕ отпечатки (select_mode: print;
+  #   свайп вдоль ряда отмечает отпечатки под пальцем), цепочки не подсвечиваются группой. Верно — ровно все свежие
+  #   отпечатки человека (Н 16; С 16, из них 3 «без пятки» тоже), ни одной ямки, колеи, чайки, истоптанного.
+  #   Стрелка направления появляется у цепочки, когда в ней отмечены все отпечатки. Затем шаг explain — что это
+  #   значит (один из conclusions). Проверка всего целиком. Л — без изменений (группы, реплики E1…E5, без explain).
+  select_mode_by_level: { easy: group, normal: print, hard: print }
+  explain: { levels: [normal, hard], conclusions: [went_and_back, two_went, came_from_pier, old_tracks],
+             answer: went_and_back }
+  # engine: v2.0 (slice-01-spec 16): Н без «Верно n из 2»; ошибка −1 уверенности, на нуле сброс отметок. Л — реплики E1…E5.
   anti_brute: { easy: { check: whole, feedback: line, confidence: null },
                 normal: { check: whole, feedback: whole, confidence: 5, on_zero: reset_stage },
                 hard: { check: whole, feedback: wrong, confidence: 3, on_zero: reset_stage } }
@@ -303,11 +315,17 @@ PZ-KIT-02:
     #     сумма уже записана — totals_written.left — и шаг 1 только сверяет её с кошельком тапом «Сходится?»).
     #   line + explain — шаги 2 и 3 проверяются ОДНОЙ ПАЧКОЙ на Н и С (на Л — по одному с репликами FB-KIT02-E*).
     #   decoy_coin — С: в кошельке пуговица (не деньги, не считается).
+    # v2.0.1 (QA pass 3 С4): на Н и С в шаге 3 ещё поле «Разница: [__] крон» (diff, ввод числа 0–99) — строка +
+    #   квитанция + разница проверяются ОДНОЙ пачкой (Н 11 × 3 × 100 = 3 300, С 13 × 4 × 100 = 5 200). На нуле
+    #   уверенности сбрасываются ВСЕ шаги, включая кассу (reset_scope: all_steps) — касса вводится заново.
     steps: [till, line, explain]
-    batch: { easy: [[till], [line], [explain]], normal: [[till], [line, explain]], hard: [[till], [line, explain]] }
+    batch: { easy: [[till], [line], [explain]], normal: [[till], [line, explain, diff]],
+             hard: [[till], [line, explain, diff]] }
     till_input: number
+    diff_input: { levels: [normal, hard], digits: 2 }
+    reset_scope: { normal: all_steps, hard: all_steps }
     decoys_in_purse: { hard: [button] }
-    answer: { till: { easy: 110, normal: 43, hard: 37 }, line: [post_letter_mark], explain: [post_318] }
+    answer: { till: { easy: 110, normal: 43, hard: 37 }, line: [post_letter_mark], explain: [post_318], diff: 50 }
 PZ-LIV-01:
   # T07. Панно 3×3 над очагом, в центре роза ветров (север — луч с совой; букв нет). Изразец со знаком стоит на своей
   #   стороне света: N сова, NE ключ, E шестерня, SE луна (signs.yaml — сюжет, одинаково на всех уровнях и в release).

@@ -35,6 +35,7 @@ PZ-GATE-01:   # подобрать окончательно позже
             decoys: { plinth_year: "1891", birdbath_level: 6 }, code: "7953",
             engraving: blank_medallions, medallions: standard, tick_major_every: 3 }
   fountain_order: [moon, key, owl, gear]     # обход чаш по часовой от аллеи (релизная раскладка фонтана) — подобрать окончательно позже
+  feedback_by_level: { easy: line, normal: generic, hard: generic }   # v2.0.1, как в test: «порядок не тот» — только Л
 PZ-PIER-01:   # подобрать окончательно позже
   # Механика экрана deduce одинакова с test (claims_shown на всех уровнях, auto_conclusion, плащ на всех уровнях).
   # Релизные отличия — состав и положение предметов в puzzles/layouts.yaml (раскладка сцены), не здесь.
@@ -79,6 +80,9 @@ PZ-ALLEY-01:   # подобрать окончательно позже
   anti_brute: { easy: { check: whole, feedback: line, confidence: null },          # v2.0, как в test
                 normal: { check: whole, feedback: whole, confidence: 5, on_zero: reset_stage },
                 hard: { check: whole, feedback: wrong, confidence: 3, on_zero: reset_stage } }
+  select_mode_by_level: { easy: group, normal: print, hard: print }                 # v2.0.1, как в test
+  explain: { levels: [normal, hard], conclusions: [went_and_back, two_went, came_from_pier, old_tracks],
+             answer: went_and_back }
 PZ-GATE-02:   # подобрать окончательно позже
   anti_brute: { easy: { check: whole, feedback: line, confidence: null },          # v2.0, как в test
                 normal: { check: whole, feedback: whole, confidence: 5, on_zero: reset_stage },
@@ -246,10 +250,13 @@ PZ-KIT-02:   # подобрать окончательно позже. Н: 8+6+1
     note_rows: [["14 Oct", "20:00", barrel], ["14 Oct", "21:00", meter]]
     # v2.0 (spec 5.2 v2): касса — ввод числа; строка + квитанция — пачкой на Н и С
     steps: [till, line, explain]
-    batch: { easy: [[till], [line], [explain]], normal: [[till], [line, explain]], hard: [[till], [line, explain]] }
+    batch: { easy: [[till], [line], [explain]], normal: [[till], [line, explain, diff]],
+             hard: [[till], [line, explain, diff]] }     # v2.0.1, как в test
     till_input: number
+    diff_input: { levels: [normal, hard], digits: 2 }
+    reset_scope: { normal: all_steps, hard: all_steps }
     decoys_in_purse: { hard: [button] }
-    answer: { till: { easy: 133, normal: 55, hard: 49 }, line: [post_letter_mark], explain: [post_318] }
+    answer: { till: { easy: 133, normal: 55, hard: 49 }, line: [post_letter_mark], explain: [post_318], diff: 60 }
 PZ-LIV-02:   # подобрать окончательно позже. Л 142, Н 2134, С 3214 — не «43…» (донце release: moon, gear)
   # v1.0.1 (spec 5.4): Н — стрелки [left, right, back, front], код 2134 (был 3241 = обход по часовой от задней стенки).
   #   Стрелки Н/С содержат переход к противоположной стенке — код не равен никакому обходу по кругу.

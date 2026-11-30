@@ -51,10 +51,12 @@ func _update_title() -> void:
 
 
 func photo_rect(copy: bool) -> Rect2:
-	var w := board.size.x * 0.45
-	var h := minf(w * 0.72, board.size.y - 260)
-	var x := board.size.x * (0.525 if copy else 0.025)
-	return Rect2(Vector2(x, 130), Vector2(w, h))
+	# the renders are 4:3 (1600×1200): keep the aspect so the zones of layouts.yaml sit on what is drawn
+	var w := minf(board.size.x * 0.47, (board.size.y - 210.0) / 0.75)
+	var h := w * 0.75
+	var gap := (board.size.x - 2.0 * w) / 3.0
+	var x := gap * 2.0 + w if copy else gap
+	return Rect2(Vector2(x, 120), Vector2(w, h))
 
 
 ## A tap at a share of the photo (tests call it with the layout position).
@@ -128,39 +130,27 @@ func _draw_board() -> void:
 				board.draw_rect(Rect2(c - r.size * 0.22, r.size * 0.44), Color(0.3, 0.3, 0.3, 0.7), false, 2.0)
 
 
-## The workshop of 1901 in sepia: the bench, the lathe, the window, the masters; the copy lacks / changes the
-## differences of the level.
+## QA pass 3 K2: A's renders of the workshop (assets/cu/photo_workshop_orig.jpg, photo_workshop_copy_<level>.jpg),
+## the zones of the differences from layouts.yaml (generated from the same render's ID pass) — what is tapped is
+## what is seen. TextureRects (not draw_texture_rect, see RewardView).
+var _pics := {}
+
+
 func _draw_photo(r: Rect2, copy: bool) -> void:
-	var diffs: Array = DifferencesLogic.diffs(_v)
-	var sep := Color(0.72, 0.6, 0.44)
-	board.draw_rect(r, sep)
-	board.draw_rect(r, Color(0.3, 0.22, 0.14), false, 4.0)
-	var dark := Color(0.32, 0.24, 0.16)
-	var at := func(x: float, y: float) -> Vector2: return r.position + Vector2(x, y) * r.size
-	board.draw_rect(Rect2(at.call(0.05, 0.08), r.size * Vector2(0.2, 0.28)), Color(0.85, 0.78, 0.62))      # window
-	if not (copy and diffs.has("window_reflection")):
-		board.draw_line(at.call(0.08, 0.12), at.call(0.2, 0.3), Color(1, 1, 1, 0.8), 3.0)
-	board.draw_rect(Rect2(at.call(0.12, 0.62), r.size * Vector2(0.6, 0.06)), dark)                          # the bench
-	board.draw_rect(Rect2(at.call(0.55, 0.4), r.size * Vector2(0.12, 0.22)), dark)                           # the lathe
-	_person(at.call(0.62, 0.42), r.size.y * 0.32, dark)                                                     # first master
-	if not (copy and diffs.has("worker")):
-		_person(at.call(0.3, 0.38), r.size.y * 0.34, Color(0.42, 0.33, 0.23))                               # second, in shade
-	var sign_txt := "TARN & Co" if not (copy and diffs.has("sign_board")) else "TARN"
-	board.draw_rect(Rect2(at.call(0.6, 0.08), r.size * Vector2(0.24, 0.1)), Color(0.5, 0.4, 0.28))
-	board.draw_string(ThemeDB.fallback_font, at.call(0.62, 0.16), sign_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, int(r.size.y * 0.06), Color(0.9, 0.85, 0.7))
-	var cc: Vector2 = at.call(0.86, 0.36)
-	board.draw_circle(cc, r.size.y * 0.05, Color(0.85, 0.78, 0.62))
-	var hand := Vector2(0, -1) if not (copy and diffs.has("wall_clock")) else Vector2(1, 0)
-	board.draw_line(cc, cc + hand * r.size.y * 0.04, dark, 2.0)
-	board.draw_rect(Rect2(at.call(0.56, 0.76), r.size * Vector2(0.14, 0.12)), Color(0.55, 0.42, 0.28))       # crate
-	board.draw_string(ThemeDB.fallback_font, at.call(0.57, 0.85), "1901" if not (copy and diffs.has("crate_year")) else "1907",
-		HORIZONTAL_ALIGNMENT_LEFT, -1, int(r.size.y * 0.05), dark)
-	if not (copy and diffs.has("cat")):
-		board.draw_circle(at.call(0.12, 0.86), r.size.y * 0.035, dark)
-		board.draw_circle(at.call(0.15, 0.82), r.size.y * 0.02, dark)
-	var sh_dir := 1.0 if not (copy and diffs.has("lamp_shadow")) else -1.0
-	board.draw_line(at.call(0.5, 0.2), at.call(0.5, 0.26), dark, 3.0)
-	board.draw_colored_polygon(PackedVector2Array([at.call(0.47, 0.27), at.call(0.53, 0.27), at.call(0.5 + 0.08 * sh_dir, 0.36)]), Color(0.3, 0.22, 0.14, 0.4))
+	var key := "copy" if copy else "orig"
+	if not _pics.has(key):
+		var tr := TextureRect.new()
+		tr.texture = Game.data.texture("cu", "photo_workshop_copy_" + level() if copy else "photo_workshop_orig")
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.show_behind_parent = true
+		board.add_child(tr)
+		_pics[key] = tr
+	var t: TextureRect = _pics[key]
+	t.position = r.position
+	t.size = r.size
+	board.draw_rect(r.grow(3), Color(0.3, 0.22, 0.14), false, 6.0)
 
 
 func _person(foot_top: Vector2, h: float, col: Color) -> void:
