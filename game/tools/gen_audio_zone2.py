@@ -13,7 +13,7 @@ Owlight. Файлы зоны 1 этот скрипт не трогает. Сид
   amb/amb_house_*_loop, amb_hall_clock_big_loop, amb_living_chimney_loop, amb_kitchen_*_loop, amb_study_*_loop
       — бесшовные стерео-лупы комнат (OGG q3, −30 LUFS на слой; громкость в комнате — volume_db в sound_map.yaml)
   amb/amb_house_creak_far_0N, amb/amb_kitchen_crockery_0N — редкие точечные звуки (моно)
-  sfx/door_secretary_open, sfx/bell_ring, sfx/bell_ring_far — события зоны 2
+  sfx/door_secretary_open, sfx/door_knock, sfx/bell_ring, sfx/bell_ring_far — события зоны 2
   sfx/clock_melody (+ clock_melody.notes.json) — бой часов холла (LL-3), см. ниже
 
 Мелодия часов холла (LL-3). Ноты берутся из values/<профиль>.yaml → PZ-HALL-01.all.melody (профиль — debug.values_profile
@@ -266,6 +266,22 @@ def door_secretary():
     return fade(trim_tail(reverb(y, room_ir(0.8, 0.6, 4500, rng, 0.008), 0.22)))
 
 
+def door_knock():
+    """Клара стучит в деревянную дверь (дверь секретаря, v2.0 заметка владельца 1): три удара костяшками,
+    «тук — тук-тук», филёнка дубовой двери гудит коротко, коридор отвечает сухим отзвуком."""
+    rng = np.random.default_rng(221)
+    n = int(1.3 * SR)
+    y = np.zeros(n)
+    panel = [(185, 0.035, 1.0), (310, 0.028, 0.7), (520, 0.02, 0.45), (870, 0.012, 0.3), (1450, 0.006, 0.18)]
+    for at, g in ((0.0, 1.0), (0.24, 0.85), (0.40, 0.92)):
+        ln = int(0.0035 * SR)
+        exc = filt(sos_lp(2600), white(ln, rng)) * np.hanning(ln)               # костяшки: короткий жёсткий удар
+        body = modal(int(0.3 * SR), [(f * rng.uniform(0.98, 1.02), d, a) for f, d, a in panel], exc, rng)
+        place(y, body, int(at * SR), g * rng.uniform(0.92, 1.0))
+        place(y, thud(rng, 120, 0.03, 0.2, 500), int(at * SR), 0.35 * g)         # глухая масса двери
+    return fade(trim_tail(reverb(y, room_ir(0.7, 0.5, 4000, rng, 0.008), 0.2)))
+
+
 def servant_bell(rng, dur=2.4):
     """Колокольчик на пружине (щит звонков): язычок бьёт несколько раз, пружина гасит качание."""
     n = int(dur * SR)
@@ -373,6 +389,7 @@ def build(only):
         ("amb/amb_kitchen_crockery_01", lambda: crockery(331, 2), "amb1"),
         ("amb/amb_kitchen_crockery_02", lambda: crockery(332, 3), "amb1"),
         ("sfx/door_secretary_open", door_secretary, "door"),
+        ("sfx/door_knock", door_knock, "door"),
         ("sfx/bell_ring", bell_ring, "mech"),
         ("sfx/bell_ring_far", bell_ring_far, "door"),
         ("sfx/clock_melody", clock_melody, "sting"),

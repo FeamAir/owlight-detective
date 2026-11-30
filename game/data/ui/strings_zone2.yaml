@@ -334,6 +334,9 @@ strings:
   pz.case01.chip.oct7:    { ru: "7 октября", en: "7 October" }
   pz.case01.chip.no:      { ru: "нет", en: "no" }
   pz.case01.chip.yes:     { ru: "да", en: "yes" }
+  nb.chapter1.title:      { ru: "Глава 1. Ночь на 15 октября", en: "Chapter 1. The night before 15 October" }
+  nb.chapter1.sign:       { ru: "К. Вест, 15 октября", en: "C. West, 15 October" }
+  pz.confidence:          { ru: "Уверенность", en: "Confidence" }
   pz.source:              { ru: "Рядом: {source}", en: "Beside it: {source}" }
   pz.tray.missing:        { ru: "Чего-то не хватает", en: "Something's missing" }
   pz.tray.wrong:          { ru: "Не то — это про другое.", en: "Not that — it's about something else." }

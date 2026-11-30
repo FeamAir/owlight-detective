@@ -12,8 +12,46 @@ extends RefCounted
 
 
 static func new_progress(_v: Dictionary) -> Dictionary:
-	return {"stage": 1, "bob": 0, "wheel": null, "anchor": null, "dir": "up", "spring": null,
-		"wound": [], "pushed": false, "minute12": false}
+	return {"stage": 1, "part": 0, "bob": 0, "wheel": null, "anchor": null, "dir": "up", "spring": null, "fork": null,
+		"wound": [], "pushed": false, "minute12": false, "seq": []}
+
+
+# ------------------------------------------------------------ v2.0 5.10: stages by level
+## values stages: easy / normal [mechanism, voice]; hard [suspension, going, voice]. pr.stage stays 1 (parts) → 2
+## (voice) → 3 (solved); pr.part — the index of the parts stage (hard: 0 «Подвес», 1 «Ход»).
+
+static func stages(v: Dictionary) -> Array:
+	return Array(v.get("stages", ["mechanism", "voice"]))
+
+
+static func part_stages(v: Dictionary) -> Array:
+	return stages(v).filter(func(s: String) -> bool: return s != "voice")
+
+
+static func part_stage(v: Dictionary, pr: Dictionary) -> String:
+	var ps := part_stages(v)
+	return str(ps[mini(int(pr.get("part", 0)), ps.size() - 1)]) if not ps.is_empty() else "mechanism"
+
+
+## The slots of the current parts stage (values stage_slots); bob / wheel / anchor / fork / spring.
+static func slots(v: Dictionary, pr: Dictionary) -> Array:
+	var all: Dictionary = v.get("stage_slots", {})
+	var st := part_stage(v, pr)
+	if all.has(st):
+		return Array(all[st])
+	return ["bob", "wheel", "anchor", "fork", "spring"]
+
+
+## The number of the stage now (1-based) and the total, for the brass dots.
+static func stage_no(v: Dictionary, pr: Dictionary) -> int:
+	if int(pr["stage"]) >= 2:
+		return stages(v).size() if int(pr["stage"]) >= 3 else stages(v).size()
+	return int(pr.get("part", 0)) + 1
+
+
+## Hard «Голос»: the strict order of the back of Midnight's note (start_hard).
+static func voice_strict(v: Dictionary) -> bool:
+	return v.has("start_hard") and stages(v).has("suspension")
 
 
 static func needs_wheel(v: Dictionary) -> bool:
@@ -38,21 +76,49 @@ static func needs_spring(v: Dictionary) -> bool:
 	return v.get("spring_target") != null
 
 
-## The lever: {ok, rule}. ok → stage 2.
+## The lever «Пустить»: checks the slots of the current parts stage. {ok, rule, next}: ok → the next parts stage
+## (hard: «Подвес» → «Ход») or the voice (pr.stage 2).
 static func start(v: Dictionary, pr: Dictionary) -> Dictionary:
+	var sl := slots(v, pr)
 	var at: Dictionary = v.get("anchor_target", {})
-	if str(pr.get("anchor", "")) != str(at.get("id", "")) or str(pr.get("dir", "")) != str(at.get("dir", "down")):
+	if sl.has("anchor") and (str(pr.get("anchor", "")) != str(at.get("id", "")) or str(pr.get("dir", "")) != str(at.get("dir", "down"))):
 		return {"ok": false, "rule": "anchor"}
-	if needs_wheel(v) and (pr.get("wheel") == null or str(pr["wheel"]) != str(v["wheel_target"])):
+	if sl.has("wheel") and needs_wheel(v) and (pr.get("wheel") == null or str(pr["wheel"]) != str(v["wheel_target"])):
 		return {"ok": false, "rule": "anchor"}
-	if needs_fork(v) and str(pr.get("fork", "")) != str(v["fork_target"]):
+	if sl.has("fork") and needs_fork(v) and str(pr.get("fork", "")) != str(v["fork_target"]):
 		return {"ok": false, "rule": "anchor"}
-	if needs_spring(v) and str(pr.get("spring", "")) != str(v["spring_target"]):
+	if sl.has("spring") and needs_spring(v) and str(pr.get("spring", "")) != str(v["spring_target"]):
 		return {"ok": false, "rule": "anchor"}
-	if int(pr.get("bob", 0)) != int(v.get("bob_target", 0)):
+	if sl.has("bob") and int(pr.get("bob", 0)) != int(v.get("bob_target", 0)):
 		return {"ok": false, "rule": "bob"}
+	if int(pr.get("part", 0)) + 1 < part_stages(v).size():
+		pr["part"] = int(pr.get("part", 0)) + 1
+		return {"ok": true, "rule": "", "next": "parts"}
 	pr["stage"] = 2
-	return {"ok": true, "rule": ""}
+	return {"ok": true, "rule": "", "next": "voice"}
+
+
+## Hard «Голос»: an action of the strict sequence (wind_strike, wind_going, release_strike_stop, minute_to_12).
+## {ok, rule, done}: checked when the minute hand goes to 12; wrong → the sequence starts over.
+static func voice_action(v: Dictionary, pr: Dictionary, action: String) -> Dictionary:
+	if int(pr["stage"]) != 2:
+		return {"ok": false, "rule": "", "done": false}
+	if not Array(pr.get("seq", [])).has(action):
+		pr["seq"].append(action)
+	if action != "minute_to_12":
+		return {"ok": true, "rule": "", "done": false}
+	var want: Array = Array(v.get("start_hard", []))
+	var got: Array = Array(pr["seq"])
+	if got == want:
+		pr["stage"] = 3
+		return {"ok": true, "rule": "", "done": true}
+	var rule := "hour_hand"
+	if not got.has("release_strike_stop"):
+		rule = "strike_stop"
+	elif not (got.has("wind_strike") and got.has("wind_going")):
+		rule = "one_hole"
+	pr["seq"] = []
+	return {"ok": false, "rule": rule, "done": false}
 
 
 static func holes(v: Dictionary) -> Array:
