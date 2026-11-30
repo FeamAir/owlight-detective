@@ -224,3 +224,8 @@ func debug_caption(kind: String, asset_name: String, prefix: String = "") -> Str
 		if note != "":
 			parts.append(note)
 	return " · ".join(parts)
+
+
+## «Тест: начать с зоны» (owner, hotfix v3) — only a debug build with the test values profile; never in release.
+static func test_entry_allowed(debug: bool, profile: String) -> bool:
+	return debug and profile == "test"

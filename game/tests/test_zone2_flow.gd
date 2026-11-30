@@ -406,3 +406,14 @@ func test_front_door_open_after_entry() -> void:
 	check(not st.inventory.has("IT-STUDY-KEY"), "the key is used up on the study")
 	st.vp = "VP-ALLEY-1"
 	eq(Interactions.tap_hotspot(st, "HS-ALLEY-FRONTDOOR")["kind"], "move", "the front door stays open after the entry")
+
+
+## Owner (hotfix v3): «Тест: начать с зоны» is in debug / test builds only, never in a release export.
+func test_test_start_entry_never_in_release() -> void:
+	check(GameData.test_entry_allowed(true, "test"), "debug build with test values: the entry is there")
+	check(not GameData.test_entry_allowed(false, "test"), "a release export (not debug): no entry")
+	check(not GameData.test_entry_allowed(true, "release"), "the release values profile: no entry")
+	var ts: Array = data.raw.get("slice2", {}).get("debug", {}).get("test_starts", [])
+	check(ts.size() >= 5, "five checkpoints: %d" % ts.size())
+	for sp in ts:
+		check(data.raw.get("strings", {}).has(str(sp["label_key"])), "label %s" % sp["label_key"])

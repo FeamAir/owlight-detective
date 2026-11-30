@@ -51,6 +51,20 @@ slice:
           events: [EV-ZONE2-ENTER, EV-STUDY-OPEN] }
       - { id: z2_barrel_branch, vp: VP-KIT-1,   label_key: debug.sp.z2_barrel_branch,
           solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01], events: [EV-ZONE2-ENTER] }
+    # «Тест: начать с зоны» (owner, hotfix v3; main menu of a debug / test build, own save slot)
+    test_starts:
+      - { id: after_intro, vp: VP-GATE-1, label_key: debug.test.z1_start }
+      - { id: z2_front_door, vp: VP-ALLEY-1, label_key: debug.test.z2_enter,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02] }
+      - { id: z2_buffet, vp: VP-DIN-1, label_key: debug.test.z2_buffet,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02],
+          events: [EV-ZONE2-ENTER, EV-STUDY-OPEN], give: [CL-STUDY-CUP, SNAP-STUDY-CUP], flags: [line.DLG-DIN-100] }
+      - { id: z2_before_clock, vp: VP-HALL-1, label_key: debug.test.z2_clock,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-02],
+          events: [EV-ZONE2-ENTER, EV-STUDY-OPEN], give: [IT-PENDULUM-BOB, IT-CLOCK-KEY, SNAP-MIDNIGHT-SKETCH] }
+      - { id: z2_before_board, vp: VP-HALL-1, label_key: debug.test.z2_board,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-KIT-01], events: [EV-ZONE2-ENTER, EV-STUDY-OPEN] }
 
 events:
   # Вход в дом (spec 1.2 п. 2–7): DLG-HALL-001…005 в холле, Марта ведёт в коридор (guided_walk, шаги), 006…008,

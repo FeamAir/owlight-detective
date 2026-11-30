@@ -57,6 +57,11 @@ func _build() -> void:
 	var st := UiKit.button(Game.t("menu.settings"), 500)
 	st.pressed.connect(func() -> void: add_child(SettingsPanel.new()))
 	_col.add_child(st)
+	if test_entry_allowed(Game.debug_build, Game.data.values_profile):
+		# owner (hotfix v3): start from a zone checkpoint — debug / test builds only, its own save slot
+		var t := UiKit.button(Game.t("menu.test_start"), 500)
+		t.pressed.connect(open_test_starts)
+		_col.add_child(t)
 	if Game.debug_build:
 		var d := UiKit.button(Game.t("menu.debug"), 500)
 		d.pressed.connect(func() -> void:
@@ -65,6 +70,57 @@ func _build() -> void:
 			dp.start_point.connect(func(lvl: String, sp: Dictionary) -> void: debug_start.emit(lvl, sp))
 			add_child(dp))
 		_col.add_child(d)
+
+
+## «Тест: начать с зоны» is never in a release export: only a debug build with the test values profile.
+static func test_entry_allowed(debug: bool, profile: String) -> bool:
+	return GameData.test_entry_allowed(debug, profile)
+
+
+var _test_panel: Control
+
+
+func open_test_starts() -> void:
+	if is_instance_valid(_test_panel):
+		return
+	var ov := Overlay.new()
+	_test_panel = ov
+	ov.add_child(UiKit.dim_layer(0.8))
+	var sc := TouchScroll.new()
+	sc.anchor_left = 0.2; sc.anchor_right = 0.8; sc.anchor_top = 0.0; sc.anchor_bottom = 1.0
+	sc.offset_top = 16; sc.offset_bottom = -24 - UiKit.BIG_TAP - 12
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	ov.add_child(sc)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 10)
+	sc.add_child(v)
+	v.add_child(UiKit.label(Game.t("menu.test_start") + " · " + Game.t("menu.test_slot"), UiKit.FONT_UI - 4, UiKit.LAMP))
+	var lvl_row := HBoxContainer.new()
+	v.add_child(lvl_row)
+	var chosen := {"lvl": "normal"}
+	var lvl_btns := {}
+	for lvl in GameData.LEVELS:
+		var b := UiKit.button(Game.t("diff." + lvl), 0.0, lvl == "normal")
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func() -> void:
+			chosen["lvl"] = lvl
+			for k in lvl_btns:
+				(lvl_btns[k] as Button).modulate = Color(1, 1, 0.7) if k == lvl else Color(1, 1, 1))
+		lvl_row.add_child(b)
+		lvl_btns[lvl] = b
+	(lvl_btns["normal"] as Button).modulate = Color(1, 1, 0.7)
+	for sp in Game.data.raw.get("slice2", {}).get("debug", {}).get("test_starts", []):
+		var b2 := UiKit.button(Game.t(str(sp.get("label_key", ""))), 0.0, false)
+		b2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b2.custom_minimum_size.y = UiKit.TAP
+		b2.pressed.connect(func() -> void:
+			Game.save_path = Game.SAVE_TEST
+			ov.close()
+			debug_start.emit(str(chosen["lvl"]), sp))
+		v.add_child(b2)
+	ov.add_back_button()
+	add_child(ov)
 
 
 func on_back() -> void:

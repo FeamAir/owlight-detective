@@ -7,6 +7,8 @@ signal language_changed
 signal game_event(kind: String, id: String)   # GameState.event re-emitted (given / attempt_wrong / attempt_ok / solved) — sounds
 
 const SAVE_PATH := "user://save_slot1.json"
+const SAVE_TEST := "user://save_test.json"     # «Тест: начать с зоны» — never overwrites the player's own save
+var save_path := SAVE_PATH
 const SETTINGS_PATH := "user://settings.json"
 
 var data := GameData.new()
@@ -189,29 +191,29 @@ func finish_intro() -> void:
 
 
 func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+	return FileAccess.file_exists(save_path)
 
 
 func save_summary() -> Dictionary:
-	var d := _read_json(SAVE_PATH)
+	var d := _read_json(save_path)
 	return d
 
 
 func autosave() -> void:
 	if state == null or not state.intro_done:
 		return
-	var f := FileAccess.open(SAVE_PATH + ".tmp", FileAccess.WRITE)
+	var f := FileAccess.open(save_path + ".tmp", FileAccess.WRITE)
 	if f == null:
 		last_save_error = "cannot write save: %d" % FileAccess.get_open_error()
 		push_warning(last_save_error)
 		return
 	f.store_string(JSON.stringify(state.to_dict()))
 	f.close()
-	DirAccess.rename_absolute(SAVE_PATH + ".tmp", SAVE_PATH)
+	DirAccess.rename_absolute(save_path + ".tmp", save_path)
 
 
 func load_game() -> bool:
-	var d := _read_json(SAVE_PATH)
+	var d := _read_json(save_path)
 	if d.is_empty():
 		return false
 	var st := GameState.new(data)
@@ -227,7 +229,7 @@ func load_game() -> bool:
 
 func delete_save() -> void:
 	if has_save():
-		DirAccess.remove_absolute(SAVE_PATH)
+		DirAccess.remove_absolute(save_path)
 
 
 func _read_json(path: String) -> Dictionary:

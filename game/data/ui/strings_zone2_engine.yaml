@@ -90,3 +90,10 @@ strings:
   colour.key:              { ru: "золотой", en: "gold" }
   colour.gear:             { ru: "серый", en: "grey" }
   colour.moon:             { ru: "синий", en: "blue" }
+  menu.test_start:         { ru: "Тест: начать с зоны", en: "Test: start from a zone" }
+  menu.test_slot:          { ru: "отдельное сохранение", en: "a separate save" }
+  debug.test.z1_start:     { ru: "Зона 1 — начало (аллея)", en: "Zone 1 — the start (the drive)" }
+  debug.test.z2_enter:     { ru: "Зона 2 — вход в дом", en: "Zone 2 — into the house" }
+  debug.test.z2_buffet:    { ru: "Зона 2 — у буфета (чашка осмотрена, снимок есть)", en: "Zone 2 — at the dresser (cup seen, photo taken)" }
+  debug.test.z2_clock:     { ru: "Зона 2 — перед часами (ключ и груз в сумке)", en: "Zone 2 — before the clock (key and bob in the bag)" }
+  debug.test.z2_board:     { ru: "Зона 2 — доска дела", en: "Zone 2 — the case board" }
