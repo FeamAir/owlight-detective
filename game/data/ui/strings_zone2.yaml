@@ -87,11 +87,21 @@ strings:
   doc.path000.back.1:     { ru: "завести оба", en: "wind both" }
   doc.path000.back.2:     { ru: "качнуть", en: "give it a push" }
   doc.path000.back.3:     { ru: "на двенадцать", en: "to twelve" }
-  doc.path000.back.hard:  { ru: "①  ②  ③  ④", en: "①  ②  ③  ④" }
+  doc.path000.back.hard:  { ru: "① Завести бой — молоточек.\n② Завести ход — маятник.\n③ Рычажок за циферблатом — отпустить: {stop_free_dir}.\n④ Стрелку с совой — на двенадцать.", en: "① Wind the strike — the hammer.\n② Wind the going train — the pendulum.\n③ The lever behind the dial — release it: {stop_free_dir}.\n④ The owl hand — to twelve." }
+  doc.path000.back.h1:    { ru: "завести бой", en: "wind the strike" }
+  doc.path000.back.h2:    { ru: "завести ход", en: "wind the going train" }
+  doc.path000.back.h3:    { ru: "отпустить стопор боя: {stop_free_dir}", en: "release the strike stop: {stop_free_dir}" }
+  dir.left:               { ru: "влево", en: "to the left" }
+  dir.right:              { ru: "вправо", en: "to the right" }
+  spring.short:           { ru: "короткая", en: "short" }
+  spring.long:            { ru: "длинная", en: "long" }
+  doc.path000.back.h4:    { ru: "на двенадцать", en: "to twelve" }
+  doc.clock_passport:     { ru: "Совиные часы. Напольные. Паспорт. 1901\nГруз маятника — метка снизу: {bob_mark_from_bottom}.\nЯкорь — зубьев под ним: {anchor_span_teeth}.\nПружина подвеса — {spring_len} (см. линейку на корпусе).\nЗавод: у цифры {going_hole} — ход, у цифры {strike_hole} — бой.\nБой держит стопор за циферблатом.", en: "Owl Clocks. Longcase. Manual. 1901\nPendulum bob — mark from the bottom: {bob_mark_from_bottom}.\nAnchor — teeth it spans: {anchor_span_teeth}.\nSuspension spring — {spring_len} (see the rule on the case).\nWinding: by the {going_hole} — going train; by the {strike_hole} — strike.\nThe strike is held by a stop behind the dial." }
   doc.clock_passport.title: { ru: "Совиные часы. Напольные. Паспорт. 1901", en: "Owl Clocks. Longcase. Manual. 1901" }
+  doc.clock_passport.holes: { ru: "Завод: у {going_hole} — ход, у {strike_hole} — бой", en: "Winding: by the {going_hole} — going train, by the {strike_hole} — strike" }
   doc.clock_passport.bob: { ru: "Груз — метка снизу: {bob_mark_from_bottom}", en: "Bob — mark from the bottom: {bob_mark_from_bottom}" }
   doc.clock_passport.anchor: { ru: "Якорь — зубьев под ним: {anchor_span_teeth}", en: "Anchor — teeth it spans: {anchor_span_teeth}" }
-  doc.clock_passport.spring: { ru: "Пружина подвеса — короткая (см. линейку)", en: "Suspension spring — short (see the rule)" }
+  doc.clock_passport.spring: { ru: "Пружина подвеса — {spring_len} (см. линейку)", en: "Suspension spring — {spring_len} (see the rule)" }
   album.title:            { ru: "Семейный альбом", en: "Family album" }
   album.cap.wedding:      { ru: "Свадьба", en: "The wedding" }
   album.cap.factory:      { ru: "Фабрика, первый цех", en: "The factory, first shop floor" }
@@ -372,6 +382,8 @@ strings:
   pz.kit02.step.explain:  { ru: "Куда ушла разница?", en: "Where did the difference go?" }
   pz.kit02.sum:           { ru: "В кошельке:", en: "In the purse:" }
   pz.kit02.check_till:    { ru: "Сходится?", en: "Does it balance?" }
+  pz.kit02.diff:          { ru: "Разница:", en: "Difference:" }
+  pz.kit02.crowns:        { ru: "крон", en: "crowns" }
   pz.kit02.ok:            { ru: "Сходится", en: "It balances" }
   pz.kit02.bad:           { ru: "Не сходится", en: "It doesn't balance" }
   pz.liv01.title:         { ru: "Рамка изразцов", en: "The tile frame" }
@@ -462,3 +474,9 @@ strings:
   UI-END2-06:             { ru: "Не осмотрено:", en: "Not yet examined:" }
   UI-END2-07:             { ru: "Продолжить", en: "Continue" }
   UI-END2-08:             { ru: "Остаться", en: "Stay" }
+  pz.alley01.task.print:  { ru: "Отметьте каждый свежий отпечаток человека и куда он ведёт", en: "Mark every fresh human footprint and which way it leads" }
+  pz.alley01.explain.question: { ru: "Что это значит?", en: "What does this mean?" }
+  pz.alley01.explain.went_and_back: { ru: "Кто-то сходил к мосткам после дождя и вернулся.", en: "Someone went down to the pier after the rain and came back." }
+  pz.alley01.explain.two_went: { ru: "К мосткам после дождя спустились двое.", en: "Two people went down to the pier after the rain." }
+  pz.alley01.explain.came_from_pier: { ru: "Кто-то поднялся с мостков, а вниз не спускался.", en: "Someone came up from the pier without ever going down." }
+  pz.alley01.explain.old_tracks: { ru: "Следы старые — их оставили до дождя.", en: "The tracks are old — left before the rain." }

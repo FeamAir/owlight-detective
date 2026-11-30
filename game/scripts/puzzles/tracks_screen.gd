@@ -278,7 +278,7 @@ func _ready() -> void:
 	add_reset_button()
 	_build_explain()
 	if by_print():
-		_task.text = Game.t("pz.alley01.task_print")
+		_task.text = Game.t("pz.alley01.task.print")
 
 
 func _stage_dirty() -> bool:

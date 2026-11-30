@@ -42,9 +42,9 @@ func test_feedback_by_level() -> void:
 	eq(CodeLockLogic.feedback("sign_numbers", "easy", node)["line"], "FB-GATE01-E2", "easy E2")
 	eq(CodeLockLogic.feedback("digit_not_in_bowls", "easy", node)["line"], "FB-GATE01-E3", "easy E3")
 	eq(CodeLockLogic.feedback("owl_base_order", "easy", node)["line"], "FB-GATE01-E4", "easy E4")
-	eq(CodeLockLogic.feedback("right_digits_wrong_order", "normal", node), {"ui": "UI-FB-WRONG", "line": "FB-GATE01-N1"}, "normal N1")
-	eq(CodeLockLogic.feedback("sign_numbers", "normal", node)["line"], "FB-GATE01-N2", "normal N2")
-	eq(CodeLockLogic.feedback("digit_not_in_bowls", "normal", node)["line"], "FB-GATE01-N3", "normal N3")
+	# v1.5.1 (slice-01-spec 16.4, QA pass 3 C6): on normal no line names the right part — only «Неверно»
+	for rule in ["right_digits_wrong_order", "sign_numbers", "digit_not_in_bowls"]:
+		eq(CodeLockLogic.feedback(rule, "normal", node), {"ui": "UI-FB-WRONG", "line": ""}, "normal: generic for " + rule)
 	eq(CodeLockLogic.feedback("sign_numbers", "hard", node), {"ui": "UI-FB-WRONG", "line": ""}, "hard: only Wrong")
 
 
