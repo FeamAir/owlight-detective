@@ -364,10 +364,11 @@ strings:
   pz.kit01.check:         { ru: "Проверка", en: "Test" }
   UI-TUT-12:              { ru: "Коснитесь перемычки, чтобы повернуть", en: "Tap a link to turn it" }
   pz.kit02.question:      { ru: "Куда делись деньги Марты?", en: "Where did Martha's money go?" }
-  pz.kit02.step1:         { ru: "Сначала: не взяла ли Марта себе?", en: "First: did Martha keep some for herself?" }
-  pz.kit02.step2:         { ru: "Какая запись дороже, чем стоит?", en: "Which entry costs more than it should?" }
-  pz.kit02.step3:         { ru: "Куда ушла разница?", en: "Where did the difference go?" }
+  pz.kit02.step.till:     { ru: "Сначала: не взяла ли Марта себе?", en: "First: did Martha keep some for herself?" }
+  pz.kit02.step.line:     { ru: "Какая запись дороже, чем стоит?", en: "Which entry costs more than it should?" }
+  pz.kit02.step.explain:  { ru: "Куда ушла разница?", en: "Where did the difference go?" }
   pz.kit02.sum:           { ru: "В кошельке:", en: "In the purse:" }
+  pz.kit02.check_till:    { ru: "Сходится?", en: "Does it balance?" }
   pz.kit02.ok:            { ru: "Сходится", en: "It balances" }
   pz.kit02.bad:           { ru: "Не сходится", en: "It doesn't balance" }
   pz.liv01.title:         { ru: "Рамка изразцов", en: "The tile frame" }
@@ -427,6 +428,8 @@ strings:
   snap.midnight_sketch:   { ru: "Эскиз «Полночи» (ящик стола)", en: "Sketch of Midnight (desk drawer)" }
   snap.tiles_sketch:      { ru: "Эскиз изразцов", en: "Sketch of the tiles" }
   snap.cup:               { ru: "Чашка Тарна", en: "Tarn's cup" }
+  snap.workshop_1901:     { ru: "Снимок: «Мастерская, 1901» (альбом)", en: "Photo: 'The Workshop, 1901' (album)" }
+  snap.workshop_copy:     { ru: "Снимок: «Мастерская», копия (рамка)", en: "Photo: 'The Workshop', copy (frame)" }
   vp.VP-HALL-1:           { ru: "Холл", en: "The hall" }
   vp.VP-CORR-1:           { ru: "Восточный коридор", en: "East corridor" }
   vp.VP-LIV-1:            { ru: "Гостиная: камин", en: "Drawing room: fireplace" }

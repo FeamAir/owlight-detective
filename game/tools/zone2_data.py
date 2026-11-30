@@ -283,54 +283,59 @@ def box_code(d: dict, v: dict) -> str:
     return "".join(str(_sign_no(d, v["s2_signs"][a])) for a in v["s2_arrows"])
 
 
-WALL_CW = ("front", "right", "back", "left")
-
-
 def box_wrong_codes(d: dict, v: dict) -> dict:
-    """Codes a player may set by mistake: shift order (stage 1), round the walls from the front, dots by the arrows."""
+    """Codes a player may set by mistake (spec v2.0 5.4): the shift order of stage 1 (by the dots), the dots of the
+    walls the arrows look at. The v1.0.1 «walk round the walls» rule is gone: a repeated digit rules it out."""
     signs = v["s2_signs"]
     n = len(v["s2_arrows"])
-    shift = "".join(str(_sign_no(d, signs[w])) for w in sorted(v["s1_dots"], key=lambda k: v["s1_dots"][k]) if w in signs)
-    walls = [w for w in WALL_CW if w in signs]
-    out = {"shift": shift[:n], "dots": "".join(str(v["s1_dots"].get(a, "")) for a in v["s2_arrows"])}
-    # spec 11.4: a walk round the walls from EVERY wall, clockwise and counter-clockwise
-    for i, start in enumerate(walls):
-        cw = walls[i:] + walls[:i]
-        ccw = [cw[0]] + cw[1:][::-1]
-        out[f"circle_cw_{start}"] = "".join(str(_sign_no(d, signs[w])) for w in cw)[:n]
-        out[f"circle_ccw_{start}"] = "".join(str(_sign_no(d, signs[w])) for w in ccw)[:n]
+    order = sorted(v["s1_dots"], key=lambda k: v["s1_dots"][k])
+    shift = "".join(str(_sign_no(d, signs[w])) for w in order if w in signs)
+    return {"shift": shift[:n], "dots": "".join(str(v["s1_dots"].get(a, "")) for a in v["s2_arrows"])}
+
+
+def parse_rc(cell: str) -> tuple[int, int]:
+    m = re.match(r"r(\d+)c(\d+)$", str(cell))
+    if not m:
+        raise ValueError(cell)
+    return int(m.group(1)), int(m.group(2))
+
+
+def rot_cell(cell: str, rotation: int, n: int) -> str:
+    """A cell of the photo (rRcC, 1-based, n×n base) → the flower Clara presses when the photo shows the box turned
+    `rotation`° (spec v2.0-H.3 п. 5: 180° → (n+1−r, n+1−c); 90° → (n+1−c, r); 270° → (c, n+1−r))."""
+    r, c = parse_rc(cell)
+    k = (rotation // 90) % 4
+    for _ in range(k):
+        r, c = n + 1 - c, r
+    return f"r{r}c{c}"
+
+
+def _cells_map(cells, f) -> list:
+    return sorted(f(c) for c in cells)
+
+
+def box_s3_decoys(v: dict) -> dict:
+    """Wrong readings of the photo: without turning, turned the other way; the answer pair turned 180° and mirrored."""
+    rot = int(v.get("s3_rotation", 0))
+    n = int((v.get("s3_grid") or [3, 3])[0])
+    photo = list((v.get("s3_photo") or {}).values())
+    target = sorted(v.get("s3_target") or [])
+    out = {}
+    if rot % 360:
+        out["unrotated"] = sorted(photo)
+    if rot % 180:
+        out["other_way"] = _cells_map(photo, lambda c: rot_cell(c, -rot % 360, n))
+    out["rot180"] = _cells_map(target, lambda c: rot_cell(c, 180, n))
+    out["mirror_lr"] = _cells_map(target, lambda c: "r%dc%d" % (parse_rc(c)[0], n + 1 - parse_rc(c)[1]))
+    out["mirror_tb"] = _cells_map(target, lambda c: "r%dc%d" % (n + 1 - parse_rc(c)[0], parse_rc(c)[1]))
     return out
 
 
-GRID23 = [["t_left", "t_mid", "t_right"], ["b_left", "b_mid", "b_right"]]
-
-
-def photo_cell(name: str) -> tuple[int, int, int, int]:
-    """(row, col, rows, cols) of a cell name on the photo: t_/b_ 2×3, rNcM 3×2 (photo standing upright)."""
-    m = re.match(r"r(\d)c(\d)$", name)
-    if m:
-        return int(m.group(1)) - 1, int(m.group(2)) - 1, 3, 2
-    for r, row in enumerate(GRID23):
-        if name in row:
-            return r, row.index(name), 2, 3
-    raise ValueError(name)
-
-
-def photo_to_box(name: str, rotation: int) -> str:
-    """A cell of the photo → the rosette Clara presses: the photo shows the box turned `rotation`° clockwise, so its
-    picture is turned back (counter-clockwise) onto the base."""
-    r, c, rows, cols = photo_cell(name)
-    k = (rotation // 90) % 4
-    for _ in range(k):                     # one quarter counter-clockwise: (r, c) → (cols-1-c, r)
-        r, c, rows, cols = cols - 1 - c, r, cols, rows
-    if (rows, cols) != (2, 3):
-        return f"r{r + 1}c{c + 1}"
-    return GRID23[r][c]
-
-
 def check_liv02(d: dict, rep) -> None:
+    """spec v2.0-H.3 п. 5."""
     for prof in d["values"]:
-        base = (_v(d, prof, "IT-OWL", "normal").get("owl_base_signs") or [])[:2]
+        base = [str(x) for x in (_v(d, prof, "IT-OWL", "normal").get("owl_base_signs") or [])]
+        base_code = "".join(str(_sign_no(d, s)) for s in base[:2]) if base else ""
         for lvl in LEVELS:
             v = _v(d, prof, "PZ-LIV-02", lvl)
             if not v.get("s2_signs"):
@@ -339,53 +344,47 @@ def check_liv02(d: dict, rep) -> None:
             code = str(v.get("code", ""))
             if box_code(d, v) != code:
                 rep.err(f"{w}: code {code} ≠ arrows → walls → signs → numbers = {box_code(d, v)}")
-            first = [v["s2_signs"][a] for a in v["s2_arrows"][:2]]
-            if base and first == base[:len(first)]:
-                rep.err(f"{w}: code {code} starts like the owl's base {base} (decision 4)")
+            if base_code and code.startswith(base_code):
+                rep.err(f"{w}: code {code} starts like the owl's base {base[:2]} = {base_code}")
             for name, wc in box_wrong_codes(d, v).items():
-                if name.startswith("circle") and lvl == "easy":
-                    continue                     # spec 11.4: walks round the walls are checked on normal and hard
                 if wc == code:
                     rep.err(f"{w}: code {code} equals the {name} reading")
+            arrows = list(v["s2_arrows"])
+            if lvl != "easy" and len(set(arrows)) == len(arrows):
+                rep.err(f"{w}: no wall is looked at twice (normal / hard need a repeated digit)")
+            for a in arrows:
+                if a not in v["s2_signs"]:
+                    rep.err(f"{w}: arrow to {a} — no sign under that wall")
+            dirs = v.get("s1_dirs") or {}
+            if sorted(dirs) != sorted(v.get("s1_dots") or {}):
+                rep.err(f"{w}: s1_dirs walls {sorted(dirs)} ≠ s1_dots walls {sorted(v.get('s1_dots') or {})}")
+            if lvl != "easy" and v.get("s1_check_at") not in ("end",):
+                rep.err(f"{w}: s1_check_at must be end on normal / hard (no step-by-step answer)")
             words = (v.get("max_dots_words") or {}).get(lvl) or {}
             if not words.get("ru") or not words.get("en"):
                 rep.err(f"{w}: max_dots_words.{lvl} ru/en missing")
             rot = int(v.get("s3_rotation", 0))
+            grid = v.get("s3_grid") or [3, 3]
+            n = int(grid[0])
             photo = v.get("s3_photo") or {}
             target = sorted(v.get("s3_target") or [])
-            got = sorted(photo_to_box(c, rot) for c in photo.values())
+            try:
+                got = sorted(rot_cell(c, rot, n) for c in photo.values())
+            except ValueError as e:
+                rep.err(f"{w}: s3 cell {e} is not rRcC")
+                continue
             if got != target:
                 rep.err(f"{w}: s3_target {target} ≠ s3_photo turned by {rot}° = {got}")
-            if rot % 360:
+            for c in target:
+                r, cc = parse_rc(c)
+                if not (1 <= r <= n and 1 <= cc <= int(grid[1])):
+                    rep.err(f"{w}: s3_target {c} outside the {grid} base")
+            if bool(v.get("s3_pair")) != (len(target) == 2):
+                rep.err(f"{w}: s3_pair {v.get('s3_pair')} but {len(target)} target cells")
+            if len(target) == 2:
                 for name, alt in box_s3_decoys(v).items():
                     if alt == target:
-                        # spec 9 п. 4 says it never does; a set of two point-symmetric rosettes reads the same both
-                        # ways — the level designer picks other cells (reported, does not stop the build)
-                        rep.warn(f"{w}: stage 3 answer equals the {name} reading — to the level designer (spec 9 п. 4)")
-
-
-def mirror_h(c: str) -> str:
-    return c.replace("left", "@").replace("right", "left").replace("@", "right")
-
-
-def mirror_v(c: str) -> str:
-    return c.replace("t_", "@").replace("b_", "t_").replace("@", "b_")
-
-
-def box_s3_decoys(v: dict) -> dict:
-    """Wrong readings of the photo (spec 9 п. 4): without turning, turned the other way, mirrored."""
-    rot = int(v.get("s3_rotation", 0))
-    photo = v.get("s3_photo") or {}
-    target = sorted(v.get("s3_target") or [])
-    out = {}
-    cells = list(photo.values())
-    if all(photo_cell(c)[2:] == (2, 3) for c in cells):
-        out["unrotated"] = sorted(cells)
-    if rot % 180:
-        out["other_way"] = sorted(photo_to_box(c, -rot) for c in cells)
-    out["mirror_lr"] = sorted(mirror_h(c) for c in target)
-    out["mirror_tb"] = sorted(mirror_v(c) for c in target)
-    return {k: val for k, val in out.items() if val != target or k.startswith("unrot") or k == "other_way"}
+                        rep.err(f"{w}: the stage 3 pair equals the {name} reading")
 
 
 # ====================================================================== DIN-01 (spec 9 п. 5)

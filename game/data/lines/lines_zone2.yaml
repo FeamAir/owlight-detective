@@ -1727,8 +1727,8 @@ lines:
     audio_ru: null
     audio_en: null
   - line_id: DLG-BILJ-006
-    speaker_id: CLARA
-    emotion: calm
+    speaker_id: JULIAN
+    emotion: smile
     style: speech
     status: approved
     text_ru: Дядя выпил свой чай и лёг пораньше, у себя в нише. А утром ушёл сам — он встаёт затемно.
@@ -2189,6 +2189,14 @@ lines:
     status: approved
     text_ru: Цены лавки я прочла до конца?
     text_en: Did I read the shop prices to the end?
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-KIT02-N2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пересчитаю.
+    text_en: I'll count again.
     audio_ru: null
     audio_en: null
   - line_id: FB-LIV01-E1
@@ -3540,54 +3548,5 @@ lines:
     status: approved
     text_ru: Звонок говорит, что Марту увели. Что в чае была горечь, говорит только осадок.
     text_en: The bell says Martha was drawn away. Only the residue says the tea was bitter.
-    audio_ru: null
-    audio_en: null
-  - line_id: DLG-LIV-042-H
-    speaker_id: CLARA
-    style: thought
-    status: approved
-    text_ru: Часы на копии ушли вперёд. Снимали позже — людей переставляли.
-    text_en: On the copy the clock has moved on. It was taken later — people were moved about.
-    audio_ru: null
-    audio_en: null
-  - line_id: DLG-LIV-052
-    speaker_id: CLARA
-    style: thought
-    status: approved
-    text_ru: У тисков на копии нет ручки.
-    text_en: On the copy the vice has no handle.
-    audio_ru: null
-    audio_en: null
-  - line_id: DLG-LIV-053
-    speaker_id: CLARA
-    style: thought
-    status: approved
-    text_ru: На полке на копии нет третьей кружки.
-    text_en: On the copy there's no third mug on the shelf.
-    audio_ru: null
-    audio_en: null
-  - line_id: DLG-HALL-015D
-    speaker_id: CLARA
-    style: thought
-    status: approved
-    text_ru: Ключ подходит. Загляну в библиотеку, когда разберусь с той ночью.
-    text_en: The key fits. I'll look in the library once I've got to the bottom of that night.
-    audio_ru: null
-    audio_en: null
-  - line_id: DLG-HALL-014D
-    speaker_id: CLARA
-    style: thought
-    status: approved
-    text_ru: Наверх теперь можно. Но часы в холле молчат — сначала они.
-    text_en: I can go up now. But the hall clock is silent — that comes first.
-    audio_ru: null
-    audio_en: null
-  - line_id: DLG-BILJ-007
-    speaker_id: JULIAN
-    emotion: smile
-    style: speech
-    status: approved
-    text_ru: Дядя выпил свой чай и лёг пораньше, у себя в нише. А утром ушёл сам — он встаёт затемно.
-    text_en: Uncle drank his tea and turned in early, in his alcove. Then went out on his own in the morning — he's up before dawn.
     audio_ru: null
     audio_en: null
