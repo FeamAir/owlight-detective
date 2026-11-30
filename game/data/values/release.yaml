@@ -333,8 +333,13 @@ PZ-HALL-01:  # подобрать окончательно позже; мело�
             show_break: false, wrong_returns_parts: true, sources: [door, note_back, passport] }
   stage_slots: { mechanism: [bob, wheel, anchor, fork], suspension: [spring, bob, fork], going: [wheel, anchor],
                  voice: [start_sequence] }
-  passport: { bob_mark_from_bottom: 4, anchor_span_teeth: 5, spring: long }
+  passport: { bob_mark_from_bottom: 4, anchor_span_teeth: 5, spring: long,
+              dial: { going_hole: 8, strike_hole: 4 }, strike_stop: { stop: right, free: left } }   # v2.0.1: стороны другие
   start_hard: [wind_strike, wind_going, release_strike_stop, minute_to_12]
+  winding: { going_hole: 8, strike_hole: 4 }
+  voice_actions_hard: [wind_hole_4, wind_hole_8, release_strike_stop, minute_to_12, hour_to_12, push_pendulum]
+  voice_answer_hard: [wind_hole_4, wind_hole_8, release_strike_stop, minute_to_12]   # бой (4) → ход (8) → стопор → минутная
+  # Оборот записки в релизе на С: ③ рычажок со стрелкой ВЛЕВО (strike_stop.free: left); остальное как в test.
   all: { wind_holes: [4, 8], start: [wind_both, push_pendulum, minute_to_12],
          stopped_at: "04:25", shown_after_start: "05:00",
          melody: [[blue, diamond], [red, circle], [yellow, square], [yellow, square], [green, triangle]],

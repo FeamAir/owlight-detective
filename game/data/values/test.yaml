@@ -471,7 +471,16 @@ PZ-STUDY-02:
          drawer_decoys: { easy: [], normal: [bills, letter], hard: [bills, letter, sketch_doorkeeper] },
          # оборот записки DOC-PATH-000 — источник этапа «Голос» HALL-01 (строки doc.path000.back.*)
          note_back: { easy: [wind_both, push_pendulum, minute_to_12], normal: [wind_both, push_pendulum, minute_to_12],
-                      hard: [wind_strike, wind_going, release_strike_stop, minute_to_12] } }
+                      hard: [wind_strike, wind_going, release_strike_stop, minute_to_12] },
+         # v2.0.1 (QA pass 3 Б2): что именно нарисовано на обороте (рисунки, без слов на С; номера ①–④ — порядок).
+         #   Л и Н: ① ключ в ОБОИХ отверстиях циферблата (у 4 и у 8, номера отверстий не подписаны), подпись
+         #     «завести оба»; ② рука у маятника — «качнуть»; ③ стрелка с совой на 12 — «на двенадцать».
+         #   С: ① ключ + колокольчик (отверстие НЕ показано), ② ключ + маятник (отверстие не показано), ③ рычажок за
+         #     циферблатом сдвинут стрелкой вправо, ④ стрелка с совой на 12. Какое отверстие — бой, какое — ход, игрок
+         #     берёт из паспорта (PZ-HALL-01.passport.dial). Маятник на С качает рычаг «Пустить» этапа «Ход».
+         note_back_pictures: { easy: [key_both_holes, hand_pendulum, owl_hand_12],
+                               normal: [key_both_holes, hand_pendulum, owl_hand_12],
+                               hard: [key_bell, key_pendulum, lever_arrow_right, owl_hand_12] } }
 PZ-STUDY-03:
   # T06, класс C. Строки отпечатков — текст движка (strings doc.notary.*), отражён трансформацией: RU и EN одинаково.
   #   key — строка письма нотариусу (свежая и тёмная); lens — ширина линзы зеркальца; key_segments — сколько частей
@@ -511,7 +520,16 @@ PZ-HALL-01:
             show_break: false, wrong_returns_parts: true, sources: [door, note_back, passport] }
   stage_slots: { mechanism: [bob, wheel, anchor, fork], suspension: [spring, bob, fork], going: [wheel, anchor],
                  voice: [start_sequence] }
-  passport: { bob_mark_from_bottom: 2, anchor_span_teeth: 3, spring: short }   # = hard; строки doc.clock_passport.*
+  passport: { bob_mark_from_bottom: 2, anchor_span_teeth: 3, spring: short,   # = hard; строки doc.clock_passport.*
+              # v2.0.1 (QA pass 3 Б2; spec 5.10 v2.0.1): рисунок циферблата в паспорте — у какого отверстия какой завод
+              #   (пиктограмма маятника = ход, колокольчик = бой) и как стоит стопор боя (рычажок: стоп / свободно).
+              dial: { going_hole: 4, strike_hole: 8 }, strike_stop: { stop: left, free: right } }
+  # v2.0.1: отверстия завода на всех уровнях; на Л и Н «завести оба» в любом порядке, на С — по обороту записки + паспорту.
+  winding: { going_hole: 4, strike_hole: 8 }
+  # v2.0.1: этап «Голос» на С — последовательность из 4 действий из 6 возможных (6·5·4·3 = 360); неверно — часы
+  #   замирают, заводы спускаются, стопор встаёт на место + lock_delay.
+  voice_actions_hard: [wind_hole_4, wind_hole_8, release_strike_stop, minute_to_12, hour_to_12, push_pendulum]
+  voice_answer_hard: [wind_hole_8, wind_hole_4, release_strike_stop, minute_to_12]   # бой (8) → ход (4) → стопор → минутная
   # start — этап «Голос» (по обороту записки, PZ-STUDY-02.all.note_back): Л и Н — завод обоих отверстий первым,
   #   остальное в любом порядке; С — строгий порядок 4 действий (start_hard), маятник качает рычаг «Пустить» этапа «Ход».
   start_hard: [wind_strike, wind_going, release_strike_stop, minute_to_12]
