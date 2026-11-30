@@ -217,13 +217,13 @@ static func check_prints(v: Dictionary, lay: Dictionary, marked: Array, dirs: Di
 	for m in marked:
 		var g := str(m).split(":")[0]
 		if g in GROUPS_FIXED:
-			return {"ok": false, "rule": g}
+			return {"ok": false, "rule": g, "n": 0, "m": 0}
 	var ans: Dictionary = v.get("answer", {})
 	for c in Array(ans.get("fresh", [])):
 		if not chain_marked(lay, marked, str(c)):
-			return {"ok": false, "rule": "one_chain"}
+			return {"ok": false, "rule": "one_chain", "n": 0, "m": 0}
 		if str(dirs.get(str(c), "")) != str(ans.get("dir", {}).get(str(c), "")):
-			return {"ok": false, "rule": "direction"}
+			return {"ok": false, "rule": "direction", "n": 0, "m": 0}
 	if explain != str(v.get("explain", {}).get("answer", "")):
-		return {"ok": false, "rule": "explain"}
-	return {"ok": true, "rule": "correct"}
+		return {"ok": false, "rule": "explain", "n": 0, "m": 0}
+	return {"ok": true, "rule": "correct", "n": 0, "m": 0}

@@ -31,7 +31,7 @@ nodes:
     unlocks: [GT-P03]
     logic_line: LOGIC-GATE-01
     feedback: { easy: [FB-GATE01-E1, FB-GATE01-E2, FB-GATE01-E3, FB-GATE01-E4],
-                normal: wrong_only, hard: wrong_only }   # v1.5.1 (slice-01-spec 16.4): N, H — no part named
+                normal: [], hard: wrong_only }   # v1.5.1 (slice-01-spec 16.4): N, H — no part named
     # engine: какая реакция на какую ошибку (проверяются сверху вниз; на С всегда UI-FB-WRONG).
     #   owl_base_order   — набраны уровни воды знаков с донца совы (5.1 п.3)
     #   sign_numbers     — набраны номера знаков (таблица знаков) в порядке столбов

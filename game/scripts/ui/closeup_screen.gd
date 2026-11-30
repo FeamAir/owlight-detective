@@ -221,8 +221,17 @@ const ALBUM_PICS := {"photo_wedding": "photo_album_house", "photo_workshop": "ph
 var _album_pics := {}
 
 
+## The child's own entry in hotspots.yaml (children_of keeps only its place).
+func _child_def(id: String) -> Dictionary:
+	for c in Game.data.hotspot(hotspot).get("action", {}).get("children", []):
+		if str(c.get("id", "")) == id:
+			return c
+	return {}
+
+
 func _album_slot(ch: Dictionary) -> Rect2:
-	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get(str(ch.get("zone", "")), {})
+	var zone := str(_child_def(str(ch["id"])).get("zone", ""))
+	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get(zone, {})
 	if z.is_empty():
 		var cr := child_circle(ch)
 		return Rect2(cr[0] - Vector2(cr[1], cr[1]), Vector2(cr[1], cr[1]) * 2.0)
@@ -256,7 +265,7 @@ func _draw_album() -> void:
 		else:
 			_layer.draw_rect(r, Color(0.74, 0.62, 0.45))
 			_layer.draw_rect(r.grow(-6), Color(0.55, 0.45, 0.32), false, 2.0)
-		_layer.draw_string(font, r.position + Vector2(-20, r.size.y + 24), Game.t(str(ch.get("caption", ""))),
+		_layer.draw_string(font, r.position + Vector2(-20, r.size.y + 24), Game.t(str(_child_def(id).get("caption", ""))),
 			HORIZONTAL_ALIGNMENT_CENTER, r.size.x + 40, 18, UiKit.INK)
 
 

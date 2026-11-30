@@ -258,6 +258,9 @@ func _kit02(scr: Node) -> void:
 		scr.check()
 	scr.choose_step("explain")
 	scr.pick("rc:post_318")
+	if LedgerLogic.diff_typed(v, _g.state.difficulty):
+		scr.picks["diff"] = str(v["answer"]["diff"])       # v2.0.1: «Разница: 50 крон»
+	scr.choose_step("explain")
 	scr.check()
 
 
@@ -271,6 +274,8 @@ func _kit02_wrong(scr: Node) -> void:
 	scr.pick("row:0")
 	scr.choose_step("explain")
 	scr.pick("rc:post_318")
+	if LedgerLogic.diff_typed(v, _g.state.difficulty):
+		scr.picks["diff"] = "52"
 	scr.check()
 	if _g.state.difficulty == "easy":
 		_g.state.record_attempt(scr.pz, false)
@@ -429,11 +434,11 @@ func _hall01(scr: Node) -> void:
 		scr.start()
 		await _frames(2)
 		await _shot("PZ-HALL-01_hard_voice")
-		var hs := ClockworkLogic.holes(v)
-		scr.wind(int(hs[1]))
-		scr.wind(int(hs[0]))
-		scr.release()
-		scr.set_hand("minute")
+		for a in v["voice_answer_hard"]:
+			match str(a):
+				"release_strike_stop": scr.release()
+				"minute_to_12": scr.set_hand("minute")
+				_: scr.wind(int(str(a).trim_prefix("wind_hole_")))
 		return
 	scr.set_bob(int(v["bob_target"]))
 	if v.get("wheel_target") != null:

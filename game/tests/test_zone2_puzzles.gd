@@ -77,8 +77,14 @@ func test_kit02_three_checks_and_batches() -> void:
 	check(LedgerLogic.till_typed(n) and not LedgerLogic.check_till(n, "normal", 42), "normal: 42 is not the purse")
 	check(LedgerLogic.check_till(h, "hard", 37) and not LedgerLogic.check_till(h, "hard", 38), "hard: 37, the button is not money")
 	eq(LedgerLogic.batches(e, "easy"), [["till"], ["line"], ["explain"]], "easy: every step alone")
-	eq(LedgerLogic.batches(n, "normal"), [["till"], ["line", "explain"]], "normal: the line and the receipt in one batch")
-	eq(LedgerLogic.batch_of(h, "hard", "explain"), ["line", "explain"], "hard: the same")
+	eq(LedgerLogic.batches(n, "normal"), [["till"], ["line", "explain", "diff"]], "normal v2.0.1: line + receipt + difference in one batch")
+	eq(LedgerLogic.batch_of(h, "hard", "explain"), ["line", "explain", "diff"], "hard: the same")
+	check(LedgerLogic.diff_typed(n, "normal") and not LedgerLogic.diff_typed(e, "easy"), "the difference is typed on normal / hard")
+	var okn := {"line": _row_of(n, "post_letter_mark"), "explain": "rc:post_318", "diff": str(n["answer"]["diff"])}
+	check(LedgerLogic.check_steps(n, okn, ["line", "explain", "diff"])["ok"], "normal: the right batch")
+	okn["diff"] = "52"
+	eq(LedgerLogic.check_steps(n, okn, ["line", "explain", "diff"])["rule"], "diff_wrong", "normal: 52 is the row, not the difference")
+	check(LedgerLogic.reset_all(n, "normal"), "normal: at zero all steps start over (reset_scope)")
 	var mark_e := _row_of(e, "post_letter_mark")
 	eq(LedgerLogic.check_steps(e, {"line": "total"}, ["line"])["rule"], "total_row", "«Итого» as the odd row")
 	eq(LedgerLogic.check_steps(e, {"line": mark_e, "explain": "fee:letter"}, ["explain"])["rule"], "fee_as_explain", "the fee as explanation")
@@ -448,18 +454,20 @@ func test_hall01_hard_three_stages() -> void:
 	eq(ClockworkLogic.start(v, pr)["rule"], "anchor", "the wide anchor spans too many teeth")
 	pr["anchor"] = str(v["anchor_target"]["id"])
 	eq(ClockworkLogic.start(v, pr)["next"], "voice", "«Ход» → «Голос»")
-	var wrong := ClockworkLogic.voice_action(v, pr, "wind_going")
-	ClockworkLogic.voice_action(v, pr, "wind_strike")
+	var ans: Array = v["voice_answer_hard"]
+	eq(ans, ["wind_hole_8", "wind_hole_4", "release_strike_stop", "minute_to_12"], "the note's order, the passport's holes")
+	ClockworkLogic.voice_action(v, pr, "wind_hole_4")
+	ClockworkLogic.voice_action(v, pr, "wind_hole_8")
 	ClockworkLogic.voice_action(v, pr, "release_strike_stop")
 	var r := ClockworkLogic.voice_action(v, pr, "minute_to_12")
-	check(wrong["ok"] and not r["ok"] and Array(pr["seq"]).is_empty(), "going before strike — wrong, the order starts over")
+	check(not r["ok"] and Array(pr["seq"]).is_empty(), "going before strike — wrong, the order starts over")
 	var r2 := {}
-	for a in v["start_hard"]:
+	for a in ans:
 		r2 = ClockworkLogic.voice_action(v, pr, str(a))
-	check(r2["done"] and ClockworkLogic.solved(pr), "the strict order of the note — the clock strikes")
+	check(r2["done"] and ClockworkLogic.solved(pr), "the strict order — the clock strikes")
 	pr = ClockworkLogic.new_progress(v)
 	pr["stage"] = 2
-	for a in ["wind_strike", "wind_going", "minute_to_12"]:
+	for a in ["wind_hole_8", "wind_hole_4", "minute_to_12"]:
 		r = ClockworkLogic.voice_action(v, pr, a)
 	eq(r["rule"], "strike_stop", "the strike stop not released (FB-HALL01-N5)")
 	eq(_fb("PZ-HALL-01", "strike_stop", "hard")["line"], "FB-HALL01-N5", "hard N5")

@@ -56,7 +56,7 @@ func text_now() -> String:
 ## The back of Midnight's note (doc.path000.back.*): easy / normal three numbered drawings, hard four (no words).
 static func back_text(level: String) -> String:
 	if level == "hard":
-		return Game.t("doc.path000.back.hard")
+		return Game.t("doc.path000.back.hard", DocumentView.clock_params())
 	var out: Array = []
 	for i in 3:
 		out.append("%d — %s" % [i + 1, Game.t("doc.path000.back.%d" % (i + 1))])
@@ -80,6 +80,13 @@ func _ready() -> void:
 	_body = UiKit.label("", UiKit.FONT_SUB + 2, UiKit.INK)
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(_body)
+	# the back of Midnight's note: Tarn's numbered drawings (values PZ-STUDY-02.all.note_back_pictures, QA pass 3 B2)
+	_pics = Control.new()
+	_pics.custom_minimum_size = Vector2(0, 170)
+	_pics.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_pics.draw.connect(_draw_pics)
+	_pics.visible = false
+	v.add_child(_pics)
 	_next = UiKit.button(Game.t("ui.next"), 260, true)
 	_next.anchor_left = 1.0; _next.anchor_right = 1.0; _next.anchor_top = 1.0; _next.anchor_bottom = 1.0
 	_next.offset_left = -284; _next.offset_right = -24; _next.offset_top = -24 - UiKit.BIG_TAP; _next.offset_bottom = -24
@@ -105,6 +112,9 @@ func _ready() -> void:
 func _show() -> void:
 	_title.text = Game.t("doc.path000.back.title") if _back_side else title_of(doc_id)
 	_body.text = text_now()
+	if _pics:
+		_pics.visible = _back_side
+		_pics.queue_redraw()
 	if _flip:
 		_flip.visible = false
 	_next.visible = false
@@ -115,6 +125,55 @@ func _show_button() -> void:
 	var btn := _flip if (has_back() and not _back_side) else _next
 	if btn:
 		btn.visible = true
+
+
+var _pics: Control
+
+
+func pictures() -> Array:
+	return Array(Game.data.values("PZ-STUDY-02", Game.state.difficulty).get("note_back_pictures", {}).get(Game.state.difficulty, []))
+
+
+## Pencil drawings, no words: a key in both holes / a key with a hammer (strike) / a key with a pendulum (going), a hand
+## at the pendulum, a lever behind the dial with an arrow, the owl hand on 12.
+func _draw_pics() -> void:
+	var ink := Color(0.2, 0.16, 0.12)
+	var pics := pictures()
+	var w := _pics.size.x / maxf(1.0, pics.size())
+	var font := ThemeDB.fallback_font
+	for i in pics.size():
+		var c := Vector2(w * (i + 0.5), 95)
+		_pics.draw_rect(Rect2(c - Vector2(w * 0.42, 80), Vector2(w * 0.84, 160)), ink, false, 2.0)
+		_pics.draw_string(font, c + Vector2(-w * 0.4, -54), "%d" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, ink)
+		var id := str(pics[i])
+		if id.begins_with("key"):
+			_pics.draw_circle(c + Vector2(-20, 0), 10, ink)
+			_pics.draw_line(c + Vector2(-10, 0), c + Vector2(26, 0), ink, 4.0)
+			_pics.draw_line(c + Vector2(18, 0), c + Vector2(18, 10), ink, 3.0)
+			if id == "key_both_holes":
+				_pics.draw_circle(c + Vector2(-30, 36), 6, ink)
+				_pics.draw_circle(c + Vector2(30, 36), 6, ink)
+			elif id == "key_hammer":
+				_pics.draw_line(c + Vector2(0, 30), c + Vector2(30, 50), ink, 4.0)
+				_pics.draw_rect(Rect2(c + Vector2(26, 44), Vector2(16, 10)), ink)
+			elif id == "key_pendulum":
+				_pics.draw_line(c + Vector2(10, 24), c + Vector2(10, 56), ink, 2.0)
+				_pics.draw_circle(c + Vector2(10, 60), 8, ink)
+		elif id == "hand_pendulum":
+			_pics.draw_line(c + Vector2(0, -30), c + Vector2(0, 30), ink, 2.0)
+			_pics.draw_circle(c + Vector2(0, 36), 10, ink)
+			_pics.draw_arc(c + Vector2(-26, 36), 12, 0, TAU, 12, ink, 2.0)
+		elif id.begins_with("lever"):
+			_pics.draw_arc(c, 34, 0, TAU, 24, ink, 2.0)
+			_pics.draw_line(c + Vector2(0, 0), c + Vector2(0, 40), ink, 4.0)
+			var dir := 1.0 if id.ends_with("right") else -1.0
+			_pics.draw_line(c + Vector2(0, 50), c + Vector2(36 * dir, 50), ink, 3.0)
+			_pics.draw_line(c + Vector2(36 * dir, 50), c + Vector2(28 * dir, 44), ink, 3.0)
+			_pics.draw_line(c + Vector2(36 * dir, 50), c + Vector2(28 * dir, 56), ink, 3.0)
+		elif id.begins_with("owl_hand"):
+			_pics.draw_arc(c, 40, 0, TAU, 24, ink, 2.0)
+			_pics.draw_line(c, c + Vector2(0, -34), ink, 3.0)
+			_pics.draw_string(font, c + Vector2(-12, -42), "12", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, ink)
 
 
 ## «Перевернуть»: the back side (DLG-STUDY-018 / -H is Clara's thought on it).

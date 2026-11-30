@@ -1050,13 +1050,14 @@ func _run() -> void:
 	_expect(tracks != null, "tracks screen opened")
 	if tracks:
 		await _shot("alley01_open")
-		for cid in ["A", "B"]:
-			for pr in tracks._lay["prints"]:
-				if pr["group"] == cid:
-					_expect(tracks.tap_design(pr["pos"]) == cid, "tap marks chain " + cid)
-					break
+		# v1.5.1 (slice-01-spec 16.4): normal — every fresh print is marked, then the directions and the conclusion
+		var prs: Array = tracks._lay["prints"]
+		for i in prs.size():
+			_expect(tracks.tap_design(prs[i]["pos"]) == "print:%d" % i, "tap marks print %d" % i)
+		await _shot("alley01_prints")
 		tracks._toggle_dir("A")
 		tracks._toggle_dir("B")       # B → to the lake: wrong
+		tracks.choose_explain("went_and_back")
 		tracks._check()
 		await _frames(3)
 		_expect(tracks.card_visible() and tracks._card_title.text == g.t("UI-FB-WRONG") and tracks.confidence_now() == [4, 5],

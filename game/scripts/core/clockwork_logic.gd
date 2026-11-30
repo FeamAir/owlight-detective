@@ -51,7 +51,15 @@ static func stage_no(v: Dictionary, pr: Dictionary) -> int:
 
 ## Hard «Голос»: the strict order of the back of Midnight's note (start_hard).
 static func voice_strict(v: Dictionary) -> bool:
-	return v.has("start_hard") and stages(v).has("suspension")
+	return (v.has("voice_answer_hard") or v.has("start_hard")) and stages(v).has("suspension")
+
+
+## The action name of winding a hole on hard (values voice_actions_hard: wind_hole_4 / wind_hole_8).
+static func wind_action(v: Dictionary, hole: int) -> String:
+	if v.has("voice_answer_hard"):
+		return "wind_hole_%d" % hole
+	var hs := holes(v)
+	return "wind_going" if hs.size() > 0 and hole == int(hs[0]) else "wind_strike"
 
 
 static func needs_wheel(v: Dictionary) -> bool:
@@ -107,7 +115,8 @@ static func voice_action(v: Dictionary, pr: Dictionary, action: String) -> Dicti
 		pr["seq"].append(action)
 	if action != "minute_to_12":
 		return {"ok": true, "rule": "", "done": false}
-	var want: Array = Array(v.get("start_hard", []))
+	# v2.0.1: the order from the note's back, the holes from the passport (voice_answer_hard: wind_hole_8 …)
+	var want: Array = Array(v.get("voice_answer_hard", v.get("start_hard", [])))
 	var got: Array = Array(pr["seq"])
 	if got == want:
 		pr["stage"] = 3
@@ -115,7 +124,7 @@ static func voice_action(v: Dictionary, pr: Dictionary, action: String) -> Dicti
 	var rule := "hour_hand"
 	if not got.has("release_strike_stop"):
 		rule = "strike_stop"
-	elif not (got.has("wind_strike") and got.has("wind_going")):
+	elif got.filter(func(a: String) -> bool: return a.begins_with("wind")).size() < 2:
 		rule = "one_hole"
 	pr["seq"] = []
 	return {"ok": false, "rule": rule, "done": false}

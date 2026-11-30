@@ -53,7 +53,10 @@ func _setup_puzzle() -> void:
 	row.anchor_left = 0.16; row.anchor_right = 0.79; row.anchor_top = 0.77; row.anchor_bottom = 0.97
 	row.add_theme_constant_override("separation", 12)
 	add_child(row)
-	for c in LedgerLogic.steps(_v):
+	var row_steps := LedgerLogic.steps(_v).duplicate()
+	if LedgerLogic.diff_typed(_v, level()):
+		row_steps.append("diff")                    # v2.0.1: «Разница: [__] крон» in the batch of steps 2 + 3
+	for c in row_steps:
 		var b := UiKit.button("", 0.0)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, UiKit.BIG_TAP)
@@ -192,12 +195,14 @@ func _save() -> void:
 func choose_step(st: String) -> void:
 	if _done or done_steps.has(st):
 		return
-	if st != "till" and not done_steps.has("till"):
+	if st != "till" and st != "diff" and not done_steps.has("till"):
 		show_card("", Game.t("pz.kit02.step.till"), UiKit.LAMP)
 		return
 	active = st
 	if st == "till" and LedgerLogic.till_typed(_v):
 		open_keypad()
+	elif st == "diff":
+		open_keypad("diff")
 	_refresh()
 
 
@@ -229,7 +234,24 @@ func type_sum(s: String) -> void:
 	_refresh()
 
 
-func open_keypad() -> void:
+var _kp_target := "till"
+
+
+func _kp_value() -> String:
+	return typed if _kp_target == "till" else str(picks.get("diff", ""))
+
+
+func _kp_set(val: String) -> void:
+	if _kp_target == "till":
+		type_sum(val)
+	else:
+		picks["diff"] = val
+		_save()
+		_refresh()
+
+
+func open_keypad(target: String = "till") -> void:
+	_kp_target = target
 	if _keypad:
 		_keypad.queue_free()
 	var p := PanelContainer.new()
@@ -237,7 +259,8 @@ func open_keypad() -> void:
 	p.anchor_left = 0.62; p.anchor_right = 0.98; p.anchor_top = 0.12; p.anchor_bottom = 0.76
 	var v := VBoxContainer.new()
 	p.add_child(v)
-	var lbl := UiKit.label(Game.t("pz.kit02.sum") + " " + typed, UiKit.FONT_UI, UiKit.INK)
+	var cap := Game.t("pz.kit02.sum") if target == "till" else Game.t("pz.kit02.diff")
+	var lbl := UiKit.label(cap + " " + _kp_value(), UiKit.FONT_UI, UiKit.INK)
 	v.add_child(lbl)
 	var g := GridContainer.new()
 	g.columns = 3
@@ -248,16 +271,18 @@ func open_keypad() -> void:
 		b.custom_minimum_size = Vector2(96, 72)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(func() -> void:
+			var cur := _kp_value()
 			if k == "⌫":
-				type_sum(typed.substr(0, maxi(0, typed.length() - 1)))
+				_kp_set(cur.substr(0, maxi(0, cur.length() - 1)))
 			elif k == "✓":
 				p.queue_free()
 				_keypad = null
-				check()
+				if _kp_target == "till":
+					check()
 				return
-			elif typed.length() < 4:
-				type_sum(typed + k)
-			lbl.text = Game.t("pz.kit02.sum") + " " + typed)
+			elif cur.length() < (4 if _kp_target == "till" else int(_v.get("diff_input", {}).get("digits", 2))):
+				_kp_set(cur + k)
+			lbl.text = cap + " " + _kp_value())
 		g.add_child(b)
 	add_child(p)
 	_keypad = p
@@ -290,7 +315,7 @@ func check() -> void:
 		return
 	var batch: Array = []
 	for st in LedgerLogic.batch_of(_v, level(), active):
-		if not done_steps.has(st):
+		if not done_steps.has(st) and (st != "diff" or LedgerLogic.diff_typed(_v, level())):
 			batch.append(st)
 	for st in batch:
 		if str(picks.get(st, "")) == "":
@@ -321,6 +346,10 @@ func check() -> void:
 
 
 func _on_confidence_reset() -> void:
+	if LedgerLogic.reset_all(_v, level()):
+		done_steps.clear()                 # v2.0.1: at zero all steps start over, the till too
+		typed = ""
+		picks["diff"] = ""
 	_reset_stage()
 
 
@@ -340,7 +369,7 @@ func _reset_restore(snap: Variant) -> void:
 
 
 func _reset_stage() -> void:
-	for st in ["line", "explain"]:
+	for st in ["line", "explain", "diff"]:
 		if not done_steps.has(st):
 			picks[st] = ""
 	if not done_steps.has("till"):
@@ -372,6 +401,8 @@ func _refresh() -> void:
 			txt += "\n" + _step_result_text(c)
 		elif c == "till" and LedgerLogic.till_typed(_v):
 			txt += "\n" + Game.t("pz.kit02.sum") + " " + (typed if typed != "" else "…")
+		elif c == "diff":
+			txt = "%s %s %s" % [Game.t("pz.kit02.diff"), str(picks.get("diff", "")) if str(picks.get("diff", "")) != "" else "__", Game.t("pz.kit02.crowns")]
 		elif c != "till":
 			var ev := str(picks.get(c, ""))
 			if ev != "" and _ev_btns.has(ev):

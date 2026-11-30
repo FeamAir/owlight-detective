@@ -171,7 +171,7 @@ func wind(hole: int) -> void:
 		if int(pr["stage"]) == 2 and hs.has(hole):
 			if not pr["wound"].has(hole):
 				pr["wound"].append(hole)
-			ClockworkLogic.voice_action(_v, pr, "wind_going" if hole == int(hs[0]) else "wind_strike")
+			ClockworkLogic.voice_action(_v, pr, ClockworkLogic.wind_action(_v, hole))
 	else:
 		ClockworkLogic.wind(_v, pr, hole)
 	Audio.play("lock_drum")
@@ -180,8 +180,12 @@ func wind(hole: int) -> void:
 
 
 func push() -> void:
-	if _done or locked() or ClockworkLogic.voice_strict(_v):
-		return                                # hard: the pendulum goes when the strike stop is released
+	if _done or locked():
+		return
+	if ClockworkLogic.voice_strict(_v):
+		ClockworkLogic.voice_action(_v, pr, "push_pendulum")   # hard: not in the note's order — a decoy action
+		redraw()
+		return
 	var r := ClockworkLogic.push(_v, pr)
 	_after(r)
 
@@ -193,7 +197,8 @@ func set_hand(hand: String) -> void:
 		if hand == "minute":
 			_after(ClockworkLogic.voice_action(_v, pr, "minute_to_12"))
 		else:
-			_after({"ok": false, "rule": "hour_hand", "done": false})
+			ClockworkLogic.voice_action(_v, pr, "hour_to_12")
+			redraw()
 		return
 	var r := ClockworkLogic.set_hand(_v, pr, hand)
 	_after(r)

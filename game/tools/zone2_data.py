@@ -245,7 +245,8 @@ def check_kit02(d: dict, rep) -> None:
                 rep.err(f"{w}: answer.till {till} ≠ weekly_cash − rows = {int(v['weekly_cash']) - spent}")
             steps = v.get("steps") or []
             batch = (v.get("batch") or {}).get(lvl) or []
-            if sorted(x for b in batch for x in b) != sorted(steps):
+            want_steps = list(steps) + (["diff"] if lvl in ((v.get("diff_input") or {}).get("levels") or []) else [])
+            if sorted(x for b in batch for x in b) != sorted(want_steps):
                 rep.err(f"{w}: batch {batch} does not cover the steps {steps}")
             if lvl != "easy" and len(batch) >= len(steps):
                 rep.err(f"{w}: normal / hard check the line and the receipt in one batch (no step-by-step answer)")
@@ -553,8 +554,13 @@ def check_hall01(d: dict, rep) -> None:
                     rep.err(f"{w}: passport bob mark {pas['bob_mark_from_bottom']} ≠ bob_target {v['bob_target']}")
         note_hard = ((_v(d, prof, "PZ-STUDY-02", "hard").get("note_back") or {}).get("hard")
                      if isinstance(_v(d, prof, "PZ-STUDY-02", "hard").get("note_back"), dict) else None)
-        if top.get("start_hard") and note_hard is not None and list(top["start_hard"]) != list(note_hard):
-            rep.err(f"values/{prof}.yaml PZ-HALL-01: start_hard ≠ PZ-STUDY-02.all.note_back.hard")
+        # v2.0.1: the hard «Голос» — the note's order with the passport's holes
+        dial = ((top.get("passport") or {}).get("dial")) or top.get("winding") or {}
+        ans = top.get("voice_answer_hard")
+        if ans and dial:
+            want = [f"wind_hole_{dial['strike_hole']}", f"wind_hole_{dial['going_hole']}", "release_strike_stop", "minute_to_12"]
+            if list(ans) != want:
+                rep.err(f"values/{prof}.yaml PZ-HALL-01: voice_answer_hard {ans} ≠ strike, going, stop, minute = {want}")
 
 
 # ====================================================================== STUDY-03 (spec 9 п. 9)

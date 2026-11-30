@@ -145,7 +145,11 @@ static func check_steps(v: Dictionary, picks: Dictionary, steps_to_check: Array)
 	var rule := ""
 	for st in steps_to_check:
 		var ev := str(picks.get(st, ""))
-		var ok := check_line(v, ev) if st == "line" else check_explain(v, ev)
+		var ok := false
+		match st:
+			"line": ok = check_line(v, ev)
+			"explain": ok = check_explain(v, ev)
+			"diff": ok = ev != "" and int(ev) == int(v.get("answer", {}).get("diff", -1))   # v2.0.1: «Разница»
 		res[st] = ok
 		if ok or rule != "":
 			continue
@@ -156,6 +160,18 @@ static func check_steps(v: Dictionary, picks: Dictionary, steps_to_check: Array)
 				rule = "kerosene"
 			else:
 				rule = "line_wrong"
-		else:
+		elif st == "explain":
 			rule = "fee_as_explain" if ev.begins_with("fee:") else "explain_wrong"
+		else:
+			rule = "diff_wrong"
 	return {"ok": rule == "", "rule": rule, "results": res}
+
+
+## v2.0.1 (spec 5.2): normal / hard type the difference too (diff_input), checked in the batch of steps 2 + 3.
+static func diff_typed(v: Dictionary, level: String) -> bool:
+	return level in Array(v.get("diff_input", {}).get("levels", []))
+
+
+## At zero confidence: all steps (reset_scope all_steps) or only the open batch.
+static func reset_all(v: Dictionary, level: String) -> bool:
+	return str(v.get("reset_scope", {}).get(level, "")) == "all_steps"
