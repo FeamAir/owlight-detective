@@ -160,6 +160,14 @@ func subviews() -> Array:
 	return out
 
 
+## A source on the desk opens as its snapshot (one viewer at a time).
+func open_snapshot(snap: String) -> void:
+	for c in get_children():
+		if (c is SnapshotView or c is DocumentView) and not c.is_queued_for_deletion():
+			return
+	add_child(SnapshotView.new().setup(snap))
+
+
 func open_subview(id: String) -> void:
 	for c in get_children():
 		if (c is SnapshotView or c is DocumentView) and not c.is_queued_for_deletion():

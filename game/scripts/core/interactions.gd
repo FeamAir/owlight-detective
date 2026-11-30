@@ -202,6 +202,9 @@ static func tap_child(st: GameState, hs_id: String, child_id: String) -> Diction
 	if ch.get("document") != null:
 		res["kind"] = "document"
 		res["doc"] = str(ch["document"])
+	elif ch.get("view_snap") != null and str(res["kind"]) == "line" and st.snapshots.has(str(ch["view_snap"])):
+		res["kind"] = "snapshot"                  # owner notes v3: the cup opens again and again (a source)
+		res["snap"] = str(ch["view_snap"])
 	_after_tap(st, res, hs_id)
 	return res
 

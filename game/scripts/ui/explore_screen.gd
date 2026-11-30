@@ -1052,6 +1052,8 @@ func _on_child(cu: CloseupScreen, hs_id: String, cid: String) -> void:
 			_open(DocumentView.new().setup(res["doc"]))
 		"pickup":
 			pickup(str(res["item"]), cu)
+		"snapshot":
+			cu.open_snapshot(str(res["snap"]))
 	Game.autosave()
 	Game.state_changed.emit()
 

@@ -285,12 +285,17 @@ hotspots:
           line: DLG-STUDY-005
           give: [CL-STUDY-CUP]
           autosnap: {all: SNAP-STUDY-CUP}
+        view_snap: SNAP-STUDY-CUP             # owner notes v3: the cup is a source — always viewable (its snapshot)
         states:
         - when: {flag: solved.PZ-STUDY-01}
           line: DLG-STUDY-022
+          give: [CL-STUDY-CUP]
+          autosnap: {all: SNAP-STUDY-CUP}
         - {when: has.IT-JAR, open_puzzle: PZ-STUDY-01, puzzle_arg: cup}
         - when: null
           line_by_level: {easy: DLG-STUDY-020-E, normal: DLG-STUDY-020-N}
+          give: [CL-STUDY-CUP]
+          autosnap: {all: SNAP-STUDY-CUP}
       - id: blotter
         x: 0.47
         y: 0.6

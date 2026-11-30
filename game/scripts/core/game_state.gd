@@ -398,6 +398,16 @@ func to_dict() -> Dictionary:
 	}
 
 
+## Old saves (owner notes v3): a clue whose snapshot is the source of a puzzle, without the snapshot — grant it.
+const CLUE_SNAPS := {"CL-STUDY-CUP": "SNAP-STUDY-CUP"}
+
+
+func _heal_sources() -> void:
+	for c in CLUE_SNAPS:
+		if clues.has(c) and not snapshots.has(CLUE_SNAPS[c]):
+			snapshots.append(CLUE_SNAPS[c])
+
+
 ## Returns "" on success or an error text. Older versions are migrated here when the format changes.
 func from_dict(d: Dictionary) -> String:
 	var ver := int(d.get("version", 0))
@@ -438,6 +448,7 @@ func from_dict(d: Dictionary) -> String:
 	people = d.get("people", {}) if typeof(d.get("people")) == TYPE_DICTIONARY else {}
 	anti = d.get("anti", {}) if typeof(d.get("anti")) == TYPE_DICTIONARY else {}
 	chapter = d.get("chapter", {}) if typeof(d.get("chapter")) == TYPE_DICTIONARY else {}
+	_heal_sources()
 	var gs: Variant = d.get("goals_seen")
 	goals_seen = Array(gs) if typeof(gs) == TYPE_ARRAY else null
 	return ""

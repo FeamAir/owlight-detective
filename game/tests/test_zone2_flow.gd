@@ -31,11 +31,6 @@ func test_entry_into_the_house() -> void:
 	for ln in ["DLG-HALL-001", "DLG-HALL-005", "DLG-HALL-008"]:
 		check(st.has("line." + ln), "entry line %s noted (also on «Пропустить»)" % ln)
 	eq(NpcLogic.where(st, "MARTHA"), "kitchen", "Martha: kitchen till the end of the zone")
-	# owner notes v3 2: the key went to the study door — the front door still opens (out by the terrace, in again)
-	_study(st)
-	check(not st.inventory.has("IT-STUDY-KEY"), "the key is used up on the study")
-	st.vp = "VP-ALLEY-1"
-	eq(Interactions.tap_hotspot(st, "HS-ALLEY-FRONTDOOR")["kind"], "move", "the front door stays open after the entry")
 	eq(NpcLogic.where(st, "VERONICA"), "hall_stairs", "Veronica at the stairs")
 	eq(NpcLogic.where(st, "FELIX"), "", "Felix: behind his door, no figure")
 	check(st.inventory.has("IT-STUDY-KEY"), "the front door does not use up the study key")
@@ -379,3 +374,35 @@ func test_save_roundtrip_in_the_house() -> void:
 	eq(st2.from_dict(JSON.parse_string(JSON.stringify(st.to_dict()))), "", "loads")
 	check(st2.gate_open("GT-P18") and st2.has("ev.EV-MARTA-KITCHEN"), "the house state survives")
 	eq(int(st2.puzzle_progress["PZ-LIV-02"]["stage"]), 2, "the stage of the box survives")
+
+
+## Owner notes v3 (hotfix): the cup gives its snapshot on every level and in every order, it stays viewable, and an
+## old save with the cup card but without the snapshot is healed on load.
+func test_cup_snapshot_every_level_and_order() -> void:
+	for lvl in GameData.LEVELS:
+		for order in ["first", "after_sample"]:
+			var st := _house(lvl)
+			_study(st)
+			if order == "after_sample":
+				st.give("IT-JAR")
+				st.solve("PZ-STUDY-01")
+			Interactions.tap_child(st, "HS-STUDY-DESK", "cup")
+			check(st.clues.has("CL-STUDY-CUP") and st.snapshots.has("SNAP-STUDY-CUP"), "%s %s: card + snapshot" % [lvl, order])
+			var again := Interactions.tap_child(st, "HS-STUDY-DESK", "cup")
+			check(again["kind"] == "snapshot" or again["kind"] == "puzzle", "%s %s: the cup opens again: %s" % [lvl, order, again["kind"]])
+	var old := _house("hard")
+	old.give("CL-STUDY-CUP")
+	var d := old.to_dict()
+	d["snapshots"] = []
+	var st2 := GameState.new(data, "hard")
+	eq(st2.from_dict(d), "", "loads")
+	check(st2.snapshots.has("SNAP-STUDY-CUP"), "an old save gets the cup snapshot back")
+
+
+## Owner notes v3 2: the key went to the study door — the front door still opens (out by the terrace, in again).
+func test_front_door_open_after_entry() -> void:
+	var st := _house("normal")
+	_study(st)
+	check(not st.inventory.has("IT-STUDY-KEY"), "the key is used up on the study")
+	st.vp = "VP-ALLEY-1"
+	eq(Interactions.tap_hotspot(st, "HS-ALLEY-FRONTDOOR")["kind"], "move", "the front door stays open after the entry")
