@@ -19,6 +19,8 @@ func _setup_puzzle() -> void:
 	var y := 168.0                                     # under the «Сумка» label (QA pass 3 N2)
 	var tl := UiKit.label(Game.t("pz.study01.tray"), UiKit.FONT_UI - 4, UiKit.LAMP)
 	tl.position = Vector2(24, 100)
+	tl.size = Vector2(300, 48)
+	tl.autowrap_mode = TextServer.AUTOWRAP_OFF          # QA pass 4: it stood letter by letter
 	add_child(tl)
 	for it in Game.state.inventory:
 		var b := UiKit.button(Game.t(Game.data.item(it).get("name_key", it)), 300)

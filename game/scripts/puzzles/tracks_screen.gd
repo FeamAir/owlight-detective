@@ -277,6 +277,11 @@ func _ready() -> void:
 	super._ready()
 	add_reset_button()
 	_build_explain()
+	if _conf_label:
+		# QA pass 4 С-3: the scale goes top-left, off the chains' «↑ к озеру» buttons
+		_conf_label.anchor_left = 0.0; _conf_label.anchor_right = 0.0
+		_conf_label.offset_left = 28; _conf_label.offset_right = 410; _conf_label.offset_top = 100; _conf_label.offset_bottom = 136
+		_conf_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	if by_print():
 		_task.text = Game.t("pz.alley01.task.print")
 
@@ -310,16 +315,18 @@ func _reset_stage() -> void:
 func _build_explain() -> void:
 	if not by_print() or not (level() in Array(_v.get("explain", {}).get("levels", []))):
 		return
+	# QA pass 4 С-3: on the right, clear of the result card (bottom centre) and of «Готово» (bottom right)
 	_explain_box = VBoxContainer.new()
-	_explain_box.position = Vector2(28, 330)
-	_explain_box.custom_minimum_size = Vector2(440, 0)
-	_explain_box.add_theme_constant_override("separation", 8)
+	_explain_box.anchor_left = 1.0; _explain_box.anchor_right = 1.0
+	_explain_box.offset_left = -24 - 420; _explain_box.offset_right = -24; _explain_box.offset_top = 150
+	_explain_box.add_theme_constant_override("separation", 6)
 	add_child(_explain_box)
 	_explain_box.add_child(UiKit.label(Game.t("pz.alley01.explain.question"), UiKit.FONT_UI - 6, UiKit.LAMP))
 	for c in Array(_v.get("explain", {}).get("conclusions", [])):
-		var b := UiKit.button(Game.t("pz.alley01.explain." + str(c)), 440, false)
+		var b := UiKit.button(Game.t("pz.alley01.explain." + str(c)), 420, false)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
+		b.custom_minimum_size = Vector2(420, 56)
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 12)
 		b.set_meta("id", str(c))
 		b.pressed.connect(choose_explain.bind(str(c)))
 		_explain_box.add_child(b)

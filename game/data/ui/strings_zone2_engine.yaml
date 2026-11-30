@@ -82,3 +82,11 @@ strings:
   pz.liv03.found:          { ru: "Найдено: {n}", en: "Found: {n}" }
   pz.hall01.release:       { ru: "Отпустить стопор боя", en: "Release the strike stop" }
   pz.reset.done_one:       { ru: "Сброшено", en: "Reset" }
+  compass.N:               { ru: "север", en: "north" }
+  compass.NE:              { ru: "северо-восток", en: "north-east" }
+  compass.E:               { ru: "восток", en: "east" }
+  compass.SE:              { ru: "юго-восток", en: "south-east" }
+  colour.owl:              { ru: "белый", en: "white" }
+  colour.key:              { ru: "золотой", en: "gold" }
+  colour.gear:             { ru: "серый", en: "grey" }
+  colour.moon:             { ru: "синий", en: "blue" }

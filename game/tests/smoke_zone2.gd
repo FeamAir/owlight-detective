@@ -554,6 +554,8 @@ func _full_path_normal() -> void:
 	var cu: Node = _find(ex, "CloseupScreen")
 	_expect(cu != null and not cu.children().is_empty(), "the desk close-up has child zones")
 	if cu:
+		await _frames(3)
+		await _shot("desk_first_look")
 		ex._on_child(cu, "HS-STUDY-DESK", "cup")
 		ex._on_child(cu, "HS-STUDY-DESK", "diary")
 		ex._on_child(cu, "HS-STUDY-DESK", "sketch")

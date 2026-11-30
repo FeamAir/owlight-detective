@@ -40,9 +40,13 @@ const CLUE_TEXTS := {"CL-NOTARY-NOTE": "doc.notary.main"}
 
 func text_now() -> String:
 	if doc_id == "CL-SIGNS-1":
+		# QA pass 4 С-5: only the four signs of the tiles (values PZ-LIV-01.layout), with their number, colour and side
 		var rows: Array = []
-		for sg in Game.data.ids("signs"):
-			rows.append("%s — %d" % [Game.t("sign." + str(sg)), int(Game.data.sign_def(str(sg)).get("number", 0))])
+		var lay: Dictionary = Game.data.values("PZ-LIV-01", Game.state.difficulty).get("layout", {})
+		for side in lay:
+			var sg := str(lay[side])
+			rows.append("%s — %d · %s · %s" % [Game.t("sign." + sg), int(Game.data.sign_def(sg).get("number", 0)),
+				Game.t("colour." + sg), Game.t("compass." + str(side))])
 		return "\n".join(rows)
 	if CLUE_TEXTS.has(doc_id):
 		return Game.t(str(CLUE_TEXTS[doc_id]))

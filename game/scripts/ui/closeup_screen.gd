@@ -229,6 +229,13 @@ func _child_def(id: String) -> Dictionary:
 	return {}
 
 
+func _zone_rect(zone: String) -> Rect2:
+	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get(zone, {})
+	if z.is_empty():
+		return Rect2()
+	return Rect2(Vector2(float(z["x"]), float(z["y"])) * size, Vector2(float(z["w"]), float(z["h"])) * size)
+
+
 func _album_slot(ch: Dictionary) -> Rect2:
 	var zone := str(_child_def(str(ch["id"])).get("zone", ""))
 	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get(zone, {})
@@ -282,8 +289,15 @@ func _draw_layer() -> void:
 			var key := str(DESK_LABELS.get(str(ch["id"]), ""))
 			if key == "" or Game.state.has("seen.hs.%s.%s" % [hotspot, ch["id"]]):
 				continue
-			var cr := child_circle(ch)
-			var p: Vector2 = cr[0] + Vector2(-110, float(cr[1]) + 30)
+			# anchored to the thing's rect of the render (world/cu_zones.yaml), under it — or above it at the bottom edge
+			var zr := _zone_rect(str(_child_def(str(ch["id"])).get("zone", ch["id"])))
+			if zr.size == Vector2.ZERO:
+				var cr := child_circle(ch)
+				zr = Rect2(cr[0] - Vector2(cr[1], cr[1]), Vector2(cr[1], cr[1]) * 2.0)
+			var p := Vector2(zr.get_center().x - 110, zr.end.y + 26)
+			if p.y > size.y - 110:
+				p.y = zr.get_center().y + 10          # near the bottom edge: on the thing itself (the drawer front)
+			p.x = clampf(p.x, 8.0, size.x - 240.0)
 			var txt := Game.t(key)
 			_layer.draw_rect(Rect2(p + Vector2(-6, -24), Vector2(232, 32)), Color(UiKit.INK, 0.75))
 			_layer.draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_CENTER, 220, 22, UiKit.IVORY)

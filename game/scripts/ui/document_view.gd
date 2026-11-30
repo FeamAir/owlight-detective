@@ -17,12 +17,21 @@ func setup(id: String, extra: String = "") -> DocumentView:
 ## The parameters of the clock texts (QA pass 3 B1/B2): the passport and the back of Midnight's note, from values
 ## PZ-HALL-01.passport — {bob_mark_from_bottom}, {anchor_span_teeth}, {going_hole}, {strike_hole}, {spring_len},
 ## {stop_free_dir}.
+## JSON numbers come as floats: «2», not «2.0» (QA pass 4 С-1).
+static func _int_str(x: Variant) -> String:
+	if x == null:
+		return ""
+	if typeof(x) == TYPE_FLOAT and float(x) == floorf(float(x)):
+		return str(int(x))
+	return str(x)
+
+
 static func clock_params() -> Dictionary:
 	var v := Game.data.values("PZ-HALL-01", Game.state.difficulty if Game.state else "hard")
 	var pas: Dictionary = v.get("passport", {})
 	var dial: Dictionary = pas.get("dial", v.get("winding", {}))
-	return {"bob_mark_from_bottom": str(pas.get("bob_mark_from_bottom", "")), "anchor_span_teeth": str(pas.get("anchor_span_teeth", "")),
-		"going_hole": str(dial.get("going_hole", "")), "strike_hole": str(dial.get("strike_hole", "")),
+	return {"bob_mark_from_bottom": _int_str(pas.get("bob_mark_from_bottom")), "anchor_span_teeth": _int_str(pas.get("anchor_span_teeth")),
+		"going_hole": _int_str(dial.get("going_hole")), "strike_hole": _int_str(dial.get("strike_hole")),
 		"spring_len": Game.t("spring." + str(pas.get("spring", "short"))),
 		"stop_free_dir": Game.t("dir." + str(pas.get("strike_stop", {}).get("free", "right")))}
 
@@ -36,6 +45,10 @@ static func doc_text(id: String) -> String:
 		out = Game.t("%s.%s" % [d["text_by_level"], Game.state.difficulty])
 	elif d.has("text"):                               # zone 2: one text on every level
 		out = Game.t(str(d["text"]), clock_params())
+	# the title is shown above the text — not again as its first line (QA pass 4 С-1)
+	var ttl := Game.t(str(d.get("title", ""))) if d.has("title") else ""
+	if ttl != "" and out.begins_with(ttl):
+		out = out.substr(ttl.length()).strip_edges(true, false)
 	var extra: Variant = d.get("extra_by_level", {}).get(Game.state.difficulty)
 	if extra != null:                                 # zone 2: the earlier weeks of Martha's book (normal, hard)
 		out += "\n\n" + Game.t(str(extra))
