@@ -27,3 +27,5 @@
 | 10 | 12-01 01:38 | `fal-ai/flux-general` | VP-ALLEY-1 вид 7 (yaw 315.0, pitch 0.0): стиль A2 | 1 | 0.079 | 0.790 | ok → v7/ (1 файл.) |
 | 11 | 12-01 01:38 | `fal-ai/flux-general` | VP-ALLEY-1 вид 8 (yaw 0.0, pitch -55.0): стиль A2 | 1 | 0.079 | 0.869 | ok → v8/ (1 файл.) |
 | 12 | 12-01 01:38 | `fal-ai/flux-general` | VP-ALLEY-1 вид 9 (yaw 90.0, pitch -55.0): стиль A2 | 1 | 0.079 | 0.948 | ok → v9/ (1 файл.) |
+| 13 | 12-01 01:39 | `fal-ai/flux-general` | VP-ALLEY-1 вид 10 (yaw 180.0, pitch -55.0): стиль A2 | 1 | 0.079 | 1.027 | ok → v10/ (1 файл.) |
+| 14 | 12-01 01:39 | `fal-ai/flux-general` | VP-ALLEY-1 вид 11 (yaw 270.0, pitch -55.0): стиль A2 | 1 | 0.079 | 1.106 | ok → v11/ (1 файл.) |
