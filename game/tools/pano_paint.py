@@ -27,7 +27,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
 
-FAL = os.environ.get("FAL_CLIENT", "")          # path of the logging client (scratch tool), set by the caller
+FAL = os.environ.get("FAL_CLIENT", "")
+SEAM_POW = float(os.environ.get("SEAM_POW", "1.5"))   # higher: each pixel from the nearest view centre (less ghosting)          # path of the logging client (scratch tool), set by the caller
 
 
 def views(d: Path) -> dict:
@@ -98,6 +99,20 @@ def paint(d: Path, style_path: Path, only: list[int]) -> None:
                    "enable_safety_checker": True, "output_format": "png",
                    "controlnet_unions": [{"path": "InstantX/FLUX.1-dev-Controlnet-Union", "controls": controls}]}
         model = "fal-ai/flux-general"
+        if st.get("kontext"):                       # FLUX Kontext [pro]: restyle the render, keep the composition
+            model = "fal-ai/flux-pro/kontext"
+            payload = {"image_url": _data_uri(Path(f"{base}_beauty.png")), "prompt": prompt, "guidance_scale": st.get("guidance", 3.5),
+                       "num_images": 1, "output_format": "png", "seed": st.get("seed", 11)}
+            r = subprocess.run([sys.executable, FAL, model, f"{v['vp']} вид {k} (yaw {e['yaw']}, pitch {e['pitch']}): {st.get('name', '')}",
+                                "0.04", str(out / f"v{k}")], input=json.dumps(payload), text=True, capture_output=True)
+            print(r.stdout.strip()[-200:], r.stderr.strip()[-300:])
+            src = out / f"v{k}" / "00.png"
+            if src.exists():
+                im = Image.open(src).convert("RGB")
+                if im.size != (px, px):
+                    im = im.resize((px, px), Image.LANCZOS)
+                im.save(out / f"v{k}.png")
+            continue
         if st.get("img2img"):                       # restyle the blockout render itself (its light and colours)
             model = "fal-ai/flux-general/image-to-image"
             payload["image_url"] = _data_uri(Path(f"{base}_beauty.png"))
@@ -138,7 +153,7 @@ def _sample(img: np.ndarray, dirs: np.ndarray, yaw: float, pitch: float, fov: fl
     # weight: distance to the border of the view (feathered seams)
     bx = np.minimum(x, img.shape[1] - 1 - x) / (img.shape[1] / 2)
     by = np.minimum(yv, img.shape[0] - 1 - yv) / (img.shape[0] / 2)
-    w = np.where(inside, np.clip(np.minimum(bx, by), 0, 1) ** 1.5, 0.0)
+    w = np.where(inside, np.clip(np.minimum(bx, by), 0, 1) ** SEAM_POW, 0.0)
     xi = np.clip(x, 0, img.shape[1] - 2)
     yi = np.clip(yv, 0, img.shape[0] - 2)
     x0, y0 = np.floor(xi).astype(int), np.floor(yi).astype(int)

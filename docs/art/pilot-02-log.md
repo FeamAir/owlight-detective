@@ -48,3 +48,47 @@
 | 31 | 12-01 01:45 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 10 (yaw 180.0, pitch -55.0): стиль B3 (img2img 0.95) | 1 | 0.079 | 2.449 | ok → v10/ (1 файл.) |
 | 32 | 12-01 01:45 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 11 (yaw 270.0, pitch -55.0): стиль B3 (img2img 0.95) | 1 | 0.079 | 2.528 | ok → v11/ (1 файл.) |
 | 33 | 12-01 01:45 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 12 (yaw 0.0, pitch 60.0): стиль B3 (img2img 0.95) | 1 | 0.079 | 2.607 | ok → v12/ (1 файл.) |
+| 34 | 12-01 01:49 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 0 (yaw 0.0, pitch 0.0): стиль B4 | 1 | 0.079 | 2.686 | ok → v0/ (1 файл.) |
+| 35 | 12-01 01:50 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 1 (yaw 45.0, pitch 0.0): стиль B4 | 1 | 0.079 | 2.765 | ok → v1/ (1 файл.) |
+| 36 | 12-01 01:50 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 2 (yaw 90.0, pitch 0.0): стиль B4 | 1 | 0.079 | 2.844 | ok → v2/ (1 файл.) |
+| 37 | 12-01 01:50 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 3 (yaw 135.0, pitch 0.0): стиль B4 | 1 | 0.079 | 2.923 | ok → v3/ (1 файл.) |
+| 38 | 12-01 01:50 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 4 (yaw 180.0, pitch 0.0): стиль B4 | 1 | 0.079 | 3.002 | ok → v4/ (1 файл.) |
+| 39 | 12-01 01:50 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 5 (yaw 225.0, pitch 0.0): стиль B4 | 1 | 0.079 | 3.081 | ok → v5/ (1 файл.) |
+| 40 | 12-01 01:52 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 6 (yaw 270.0, pitch 0.0): стиль B4 | 1 | 0.079 | 3.160 | ok → v6/ (1 файл.) |
+| 41 | 12-01 01:54 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 7 (yaw 315.0, pitch 0.0): стиль B4 | 1 | 0.079 | 3.239 | ok → v7/ (1 файл.) |
+| 42 | 12-01 01:54 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 8 (yaw 0.0, pitch -55.0): стиль B4 | 1 | 0.079 | 3.318 | ok → v8/ (1 файл.) |
+| 43 | 12-01 01:54 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 9 (yaw 90.0, pitch -55.0): стиль B4 | 1 | 0.079 | 3.397 | ok → v9/ (1 файл.) |
+| 44 | 12-01 01:55 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 10 (yaw 180.0, pitch -55.0): стиль B4 | 1 | 0.079 | 3.476 | ok → v10/ (1 файл.) |
+| 45 | 12-01 01:56 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 11 (yaw 270.0, pitch -55.0): стиль B4 | 1 | 0.079 | 3.555 | ok → v11/ (1 файл.) |
+| 46 | 12-01 01:56 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 12 (yaw 0.0, pitch 90.0): стиль B4 | 1 | 0.079 | 3.634 | ok → v12/ (1 файл.) |
+| 47 | 12-01 01:56 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 13 (yaw 0.0, pitch -90.0): стиль B4 | 1 | 0.079 | 3.713 | ok → v13/ (1 файл.) |
+| 48 | 12-01 01:58 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 0: Kontext Pro — рестайл рендера каркаса | 1 | 0.040 | 3.753 | ok → v0/ (1 файл.) |
+| 49 | 12-01 01:58 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 7: Kontext Pro — рестайл рендера каркаса | 1 | 0.040 | 3.793 | ok → v7/ (1 файл.) |
+| 50 | 12-01 01:59 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 0 (yaw 0.0, pitch 0.0): Kontext K1 | 1 | 0.040 | 3.833 | ok → v0/ (1 файл.) |
+| 51 | 12-01 01:59 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 1 (yaw 45.0, pitch 0.0): Kontext K1 | 1 | 0.040 | 3.873 | ok → v1/ (1 файл.) |
+| 52 | 12-01 01:59 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 2 (yaw 90.0, pitch 0.0): Kontext K1 | 1 | 0.040 | 3.913 | ok → v2/ (1 файл.) |
+| 53 | 12-01 02:00 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 3 (yaw 135.0, pitch 0.0): Kontext K1 | 1 | 0.040 | 3.953 | ok → v3/ (1 файл.) |
+| 54 | 12-01 02:00 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 4 (yaw 180.0, pitch 0.0): Kontext K1 | 1 | 0.040 | 3.993 | ok → v4/ (1 файл.) |
+| 55 | 12-01 02:00 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 5 (yaw 225.0, pitch 0.0): Kontext K1 | 1 | 0.040 | 4.033 | ok → v5/ (1 файл.) |
+| 56 | 12-01 02:00 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 6 (yaw 270.0, pitch 0.0): Kontext K1 | 1 | 0.040 | 4.073 | ok → v6/ (1 файл.) |
+| 57 | 12-01 02:00 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 7 (yaw 315.0, pitch 0.0): Kontext K1 | 1 | 0.040 | 4.113 | ok → v7/ (1 файл.) |
+| 58 | 12-01 02:01 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 8 (yaw 0.0, pitch -55.0): Kontext K1 | 1 | 0.040 | 4.153 | ok → v8/ (1 файл.) |
+| 59 | 12-01 02:01 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 9 (yaw 90.0, pitch -55.0): Kontext K1 | 1 | 0.040 | 4.193 | ok → v9/ (1 файл.) |
+| 60 | 12-01 02:01 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 10 (yaw 180.0, pitch -55.0): Kontext K1 | 1 | 0.040 | 4.233 | ok → v10/ (1 файл.) |
+| 61 | 12-01 02:01 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 11 (yaw 270.0, pitch -55.0): Kontext K1 | 1 | 0.040 | 4.273 | ok → v11/ (1 файл.) |
+| 62 | 12-01 02:01 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 12 (yaw 0.0, pitch 90.0): Kontext K1 | 1 | 0.040 | 4.313 | ok → v12/ (1 файл.) |
+| 63 | 12-01 02:02 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 13 (yaw 0.0, pitch -90.0): Kontext K1 | 1 | 0.040 | 4.353 | ok → v13/ (1 файл.) |
+| 64 | 12-01 02:04 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 0 (yaw 0.0, pitch 0.0): Kontext K2 (по видам) | 1 | 0.040 | 4.393 | ok → v0/ (1 файл.) |
+| 65 | 12-01 02:04 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 1 (yaw 45.0, pitch 0.0): Kontext K2 (по видам) | 1 | 0.040 | 4.433 | ok → v1/ (1 файл.) |
+| 66 | 12-01 02:04 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 2 (yaw 90.0, pitch 0.0): Kontext K2 (по видам) | 1 | 0.040 | 4.473 | ok → v2/ (1 файл.) |
+| 67 | 12-01 02:04 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 3 (yaw 135.0, pitch 0.0): Kontext K2 (по видам) | 1 | 0.040 | 4.513 | ok → v3/ (1 файл.) |
+| 68 | 12-01 02:04 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 4 (yaw 180.0, pitch 0.0): Kontext K2 (по видам) | 1 | 0.040 | 4.553 | ok → v4/ (1 файл.) |
+| 69 | 12-01 02:05 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 5 (yaw 225.0, pitch 0.0): Kontext K2 (по видам) | 1 | 0.040 | 4.593 | ok → v5/ (1 файл.) |
+| 70 | 12-01 02:05 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 6 (yaw 270.0, pitch 0.0): Kontext K2 (по видам) | 1 | 0.040 | 4.633 | ok → v6/ (1 файл.) |
+| 71 | 12-01 02:05 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 7 (yaw 315.0, pitch 0.0): Kontext K2 (по видам) | 1 | 0.040 | 4.673 | ok → v7/ (1 файл.) |
+| 72 | 12-01 02:05 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 8 (yaw 0.0, pitch -55.0): Kontext K2 (по видам) | 1 | 0.040 | 4.713 | ok → v8/ (1 файл.) |
+| 73 | 12-01 02:05 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 9 (yaw 90.0, pitch -55.0): Kontext K2 (по видам) | 1 | 0.040 | 4.753 | ok → v9/ (1 файл.) |
+| 74 | 12-01 02:06 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 10 (yaw 180.0, pitch -55.0): Kontext K2 (по видам) | 1 | 0.040 | 4.793 | ok → v10/ (1 файл.) |
+| 75 | 12-01 02:06 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 11 (yaw 270.0, pitch -55.0): Kontext K2 (по видам) | 1 | 0.040 | 4.833 | ok → v11/ (1 файл.) |
+| 76 | 12-01 02:06 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 12 (yaw 0.0, pitch 90.0): Kontext K2 (по видам) | 1 | 0.040 | 4.873 | ok → v12/ (1 файл.) |
+| 77 | 12-01 02:06 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 13 (yaw 0.0, pitch -90.0): Kontext K2 (по видам) | 1 | 0.040 | 4.913 | ok → v13/ (1 файл.) |
