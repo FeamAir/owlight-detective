@@ -12,6 +12,7 @@ extends SceneTree
 
 const Panos := preload("res://art_src/render_panos.gd")
 const Closeups := preload("res://art_src/render_closeups.gd")
+const Blockout := preload("res://art_src/blockout.gd")
 
 var out_dir := ""
 var scene_path := "res://art_src/house_blockout.tscn"
@@ -88,6 +89,7 @@ func _run() -> void:
 		env.ambient_light_energy *= 0.42 if bool(m.get_meta("interior")) else 1.0
 		env.fog_enabled = not bool(m.get_meta("interior"))
 	Panos.show_for_view(scene, vp_id, m.get_meta("rooms", []))
+	Blockout.light_apply(scene, str(m.get_meta("light", "")))
 	var geo: Array = []
 	_collect(scene.get_node("Geometry"), geo)
 	var saved := {}
@@ -110,7 +112,7 @@ func _run() -> void:
 		var p: float = views[k][1]
 		cam.fov = views[k][2]
 		cam.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(-heading - y)) * Basis(Vector3.RIGHT, deg_to_rad(p)), eye)
-		var keep := [env.fog_enabled, env.glow_enabled, env.tonemap_mode]
+		var keep := [env.fog_enabled, env.glow_enabled, env.tonemap_mode, env.background_mode, env.background_color]
 		for pass_name in ["beauty", "depth", "id"]:
 			for g: GeometryInstance3D in geo:
 				if pass_name == "beauty":
@@ -124,6 +126,8 @@ func _run() -> void:
 				env.fog_enabled = false
 				env.glow_enabled = false
 				env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+				env.background_mode = Environment.BG_COLOR             # the sky is «infinitely far» / no thing
+				env.background_color = Color.BLACK
 				sv.msaa_3d = Viewport.MSAA_DISABLED
 			for i in 3:
 				await RenderingServer.frame_post_draw
@@ -133,6 +137,8 @@ func _run() -> void:
 			env.fog_enabled = keep[0]
 			env.glow_enabled = keep[1]
 			env.tonemap_mode = keep[2]
+			env.background_mode = keep[3]
+			env.background_color = keep[4]
 			sv.msaa_3d = Viewport.MSAA_4X
 		for g: GeometryInstance3D in geo:
 			g.material_override = saved[g]

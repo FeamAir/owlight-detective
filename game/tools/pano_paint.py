@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Art pilot 02 (brief 34): paint a viewpoint's panorama over the 3D blockout with FLUX + structure control (fal).
+
+  prep   DIR                       canny edges for every view of art_src/render_guides.gd (from depth + ID + beauty)
+  paint  DIR STYLE.json [k …]      one FLUX [dev] generation per view (fal-ai/flux-general, ControlNet Union:
+                                   depth + canny); STYLE.json: {prompt, seed, depth_scale, canny_scale, steps, …}
+  stitch DIR OUT.jpg [--width W]   views → equirect (pano_math contract: u = 0.5 + yaw/360, v = 0.5 − pitch/180),
+                                   weights falling off to each view's border (seams blended), the colour of every
+                                   view matched to its neighbours in the overlaps first
+  idcheck DIR                      how well the painting kept the skeleton: per view the edges of the ID pass
+                                   (things with touch zones) against the edges of the painting (chamfer distance)
+
+Every fal request goes through the pilot's logger (docs/art/pilot-02-log.md, cap from the env PILOT_CAP).
+"""
+from __future__ import annotations
+
+import base64
+import io
+import json
+import math
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageFilter
+from scipy import ndimage
+
+FAL = os.environ.get("FAL_CLIENT", "")          # path of the logging client (scratch tool), set by the caller
+
+
+def views(d: Path) -> dict:
+    return json.loads((d / "views.json").read_text())
+
+
+def _edges(a: np.ndarray, thr: float) -> np.ndarray:
+    gx = ndimage.sobel(a, 1)
+    gy = ndimage.sobel(a, 0)
+    return np.hypot(gx, gy) > thr
+
+
+def prep(d: Path) -> None:
+    v = views(d)
+    for e in v["views"]:
+        k = e["k"]
+        base = d / f"{v['vp']}_v{k}"
+        dep = np.asarray(Image.open(f"{base}_depth.png").convert("L"), dtype=np.float32) / 255.0
+        idp = np.asarray(Image.open(f"{base}_id.png").convert("RGB"), dtype=np.int32)
+        bea = np.asarray(Image.open(f"{base}_beauty.png").convert("L"), dtype=np.float32) / 255.0
+        idk = idp[..., 0] * 65536 + idp[..., 1] * 256 + idp[..., 2]
+        e1 = _edges(dep, 0.10)
+        e2 = (np.abs(np.diff(idk, axis=0, prepend=idk[:1])) + np.abs(np.diff(idk, axis=1, prepend=idk[:, :1]))) > 0
+        e3 = _edges(ndimage.gaussian_filter(bea, 1.0), 0.35) & (dep > 0.02)   # blockout outlines; not in the sky
+        sky = dep <= 0.004
+        e4 = sky ^ ndimage.binary_erosion(sky, iterations=1)                    # the skyline
+        edge = ndimage.binary_dilation((e1 & ~ndimage.binary_dilation(sky, iterations=2)) | e2 | e3 | e4, iterations=1)
+        Image.fromarray((edge * 255).astype(np.uint8)).save(f"{base}_canny.png")
+        print("canny", base.name)
+
+
+def _data_uri(p: Path) -> str:
+    return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
+
+
+def paint(d: Path, style_path: Path, only: list[int]) -> None:
+    v = views(d)
+    st = json.loads(style_path.read_text())
+    out = d / st.get("out", "paint")
+    out.mkdir(exist_ok=True)
+    px = v["px"]
+    mp = px * px / 1e6
+    for e in v["views"]:
+        k = e["k"]
+        if only and k not in only:
+            continue
+        base = d / f"{v['vp']}_v{k}"
+        prompt = st["prompt"] + (" " + st["view_hints"].get(str(k), "") if st.get("view_hints") else "")
+        controls = [{"control_image_url": _data_uri(Path(f"{base}_depth.png")), "control_mode": "depth",
+                     "conditioning_scale": st.get("depth_scale", 0.6), "end_percentage": st.get("depth_end", 0.8)}]
+        if st.get("canny_scale", 0) > 0:
+            controls.append({"control_image_url": _data_uri(Path(f"{base}_canny.png")), "control_mode": "canny",
+                             "conditioning_scale": st["canny_scale"], "end_percentage": st.get("canny_end", 0.6)})
+        payload = {"prompt": prompt, "image_size": {"width": px, "height": px}, "num_inference_steps": st.get("steps", 28),
+                   "guidance_scale": st.get("guidance", 3.5), "seed": st.get("seed", 7), "num_images": 1,
+                   "enable_safety_checker": True, "output_format": "png",
+                   "controlnet_unions": [{"path": "InstantX/FLUX.1-dev-Controlnet-Union", "controls": controls}]}
+        if st.get("style_image"):
+            payload["ip_adapters"] = [{"path": "XLabs-AI/flux-ip-adapter", "image_encoder_path": "openai/clip-vit-large-patch14",
+                                       "image_url": st["style_image"], "scale": st.get("style_scale", 0.4)}]
+        what = f"{v['vp']} вид {k} (yaw {e['yaw']}, pitch {e['pitch']}): {st.get('name', 'роспись')}"
+        r = subprocess.run([sys.executable, FAL, "fal-ai/flux-general", what, f"{0.075 * mp:.3f}", str(out / f"v{k}")],
+                           input=json.dumps(payload), text=True, capture_output=True)
+        print(r.stdout.strip()[-300:], r.stderr.strip()[-300:])
+        src = out / f"v{k}" / "00.png"
+        if src.exists():
+            src.replace(out / f"v{k}.png")
+
+
+# ------------------------------------------------------------------ stitching
+
+def _view_basis(yaw: float, pitch: float) -> np.ndarray:
+    """rows: right, up, forward of the view camera in the panorama frame (x right at yaw 90, y up, z ahead)."""
+    y, p = math.radians(yaw), math.radians(pitch)
+    fwd = np.array([math.cos(p) * math.sin(y), math.sin(p), math.cos(p) * math.cos(y)])
+    right = np.array([math.cos(y), 0.0, -math.sin(y)])
+    up = np.cross(fwd, right)
+    return np.stack([right, up, fwd])
+
+
+def _sample(img: np.ndarray, dirs: np.ndarray, yaw: float, pitch: float, fov: float):
+    b = _view_basis(yaw, pitch)
+    loc = dirs @ b.T                                   # (…, 3): right, up, fwd
+    f = (img.shape[1] / 2) / math.tan(math.radians(fov / 2))
+    z = loc[..., 2]
+    ok = z > 1e-3
+    x = np.where(ok, loc[..., 0] / np.maximum(z, 1e-3) * f + img.shape[1] / 2, -1)
+    yv = np.where(ok, -loc[..., 1] / np.maximum(z, 1e-3) * f + img.shape[0] / 2, -1)
+    inside = ok & (x >= 0) & (x < img.shape[1] - 1) & (yv >= 0) & (yv < img.shape[0] - 1)
+    # weight: distance to the border of the view (feathered seams)
+    bx = np.minimum(x, img.shape[1] - 1 - x) / (img.shape[1] / 2)
+    by = np.minimum(yv, img.shape[0] - 1 - yv) / (img.shape[0] / 2)
+    w = np.where(inside, np.clip(np.minimum(bx, by), 0, 1) ** 1.5, 0.0)
+    xi = np.clip(x, 0, img.shape[1] - 2)
+    yi = np.clip(yv, 0, img.shape[0] - 2)
+    x0, y0 = np.floor(xi).astype(int), np.floor(yi).astype(int)
+    fx, fy = (xi - x0)[..., None], (yi - y0)[..., None]
+    c = (img[y0, x0] * (1 - fx) * (1 - fy) + img[y0, x0 + 1] * fx * (1 - fy) + img[y0 + 1, x0] * (1 - fx) * fy
+         + img[y0 + 1, x0 + 1] * fx * fy)
+    return c, w
+
+
+def _dirs(W: int) -> np.ndarray:
+    H = W // 2
+    u = (np.arange(W) + 0.5) / W
+    v = (np.arange(H) + 0.5) / H
+    yaw = (u - 0.5) * 2 * math.pi
+    pitch = (0.5 - v) * math.pi
+    Y, P = np.meshgrid(yaw, pitch)
+    return np.stack([np.cos(P) * np.sin(Y), np.sin(P), np.cos(P) * np.cos(Y)], -1)
+
+
+def stitch(d: Path, out_path: Path, width: int, sub: str = "paint", gain_match: bool = True) -> None:
+    v = views(d)
+    dirs = _dirs(width)
+    imgs = {}
+    for e in v["views"]:
+        p = d / sub / f"v{e['k']}.png"
+        if p.exists():
+            imgs[e["k"]] = np.asarray(Image.open(p).convert("RGB"), dtype=np.float32)
+    samples = {}
+    for e in v["views"]:
+        if e["k"] in imgs:
+            samples[e["k"]] = _sample(imgs[e["k"]], dirs, e["yaw"], e["pitch"], e["fov"])
+    gains = {k: np.ones(3) for k in samples}
+    if gain_match and len(samples) > 1:
+        # per-view colour gain so the overlaps agree (a few rounds of averaging towards the neighbours)
+        for _ in range(6):
+            for k, (c, w) in samples.items():
+                num = np.zeros(3)
+                den = np.zeros(3)
+                for k2, (c2, w2) in samples.items():
+                    if k2 == k:
+                        continue
+                    m = (w > 0.05) & (w2 > 0.05)
+                    if m.sum() < 500:
+                        continue
+                    num += (c2[m] * gains[k2]).mean(0) * m.sum()
+                    den += (c[m] * gains[k]).mean(0) * m.sum()
+                if den.sum() > 0:
+                    gains[k] = gains[k] * np.clip((num / np.maximum(den, 1e-3)) ** 0.5, 0.8, 1.25)
+    acc = np.zeros(dirs.shape[:2] + (3,))
+    wsum = np.zeros(dirs.shape[:2])
+    for k, (c, w) in samples.items():
+        acc += c * gains[k] * w[..., None]
+        wsum += w
+    eq = acc / np.maximum(wsum[..., None], 1e-6)
+    holes = wsum < 1e-6
+    if holes.any():
+        eq[holes] = 0
+    Image.fromarray(np.clip(eq, 0, 255).astype(np.uint8)).save(out_path, quality=88)
+    print("stitched", out_path, {k: np.round(g, 3).tolist() for k, g in gains.items()}, "holes", int(holes.sum()))
+
+
+def idcheck(d: Path, sub: str = "paint") -> None:
+    """Chamfer distance (px at 1024) from the ID-pass edges to the nearest painted edge, per view and per thing."""
+    v = views(d)
+    rows = []
+    for e in v["views"]:
+        k = e["k"]
+        p = d / sub / f"v{k}.png"
+        if not p.exists():
+            continue
+        base = d / f"{v['vp']}_v{k}"
+        idp = np.asarray(Image.open(f"{base}_id.png").convert("RGB"), dtype=np.int32)
+        idk = idp[..., 0] * 65536 + idp[..., 1] * 256 + idp[..., 2]
+        pa = np.asarray(Image.open(p).convert("L"), dtype=np.float32) / 255.0
+        pe = _edges(ndimage.gaussian_filter(pa, 1.5), 0.25)
+        dist = ndimage.distance_transform_edt(~pe)
+        for oid, col in v["ids"].items():
+            c = int(col[:2], 16) * 65536 + int(col[2:4], 16) * 256 + int(col[4:6], 16)
+            m = idk == c
+            if m.sum() < 400:
+                continue
+            border = m & ~ndimage.binary_erosion(m, iterations=2)
+            dd = dist[border]
+            rows.append((k, oid, int(m.sum()), float(np.median(dd)), float(np.percentile(dd, 90))))
+    print(f"{'view':>4} {'thing':24} {'px':>7} {'median':>7} {'p90':>6}")
+    for r in rows:
+        print(f"{r[0]:>4} {r[1]:24} {r[2]:>7} {r[3]:7.1f} {r[4]:6.1f}")
+    (d / sub / "idcheck.json").write_text(json.dumps(rows, indent=1))
+
+
+def main() -> int:
+    cmd, d = sys.argv[1], Path(sys.argv[2])
+    if cmd == "prep":
+        prep(d)
+    elif cmd == "paint":
+        paint(d, Path(sys.argv[3]), [int(x) for x in sys.argv[4:]])
+    elif cmd == "stitch":
+        w = int(sys.argv[sys.argv.index("--width") + 1]) if "--width" in sys.argv else 4096
+        sub = sys.argv[sys.argv.index("--sub") + 1] if "--sub" in sys.argv else "paint"
+        stitch(d, Path(sys.argv[3]), w, sub)
+    elif cmd == "idcheck":
+        idcheck(d, sys.argv[3] if len(sys.argv) > 3 else "paint")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
