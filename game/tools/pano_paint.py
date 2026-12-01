@@ -85,11 +85,17 @@ def paint(d: Path, style_path: Path, only: list[int]) -> None:
                    "guidance_scale": st.get("guidance", 3.5), "seed": st.get("seed", 7), "num_images": 1,
                    "enable_safety_checker": True, "output_format": "png",
                    "controlnet_unions": [{"path": "InstantX/FLUX.1-dev-Controlnet-Union", "controls": controls}]}
+        model = "fal-ai/flux-general"
+        if st.get("img2img"):                       # restyle the blockout render itself (its light and colours)
+            model = "fal-ai/flux-general/image-to-image"
+            payload["image_url"] = _data_uri(Path(f"{base}_beauty.png"))
+            payload["strength"] = st["img2img"]
+            payload.pop("image_size")
         if st.get("style_image"):
             payload["ip_adapters"] = [{"path": "XLabs-AI/flux-ip-adapter", "image_encoder_path": "openai/clip-vit-large-patch14",
                                        "image_url": st["style_image"], "scale": st.get("style_scale", 0.4)}]
         what = f"{v['vp']} вид {k} (yaw {e['yaw']}, pitch {e['pitch']}): {st.get('name', 'роспись')}"
-        r = subprocess.run([sys.executable, FAL, "fal-ai/flux-general", what, f"{0.075 * mp:.3f}", str(out / f"v{k}")],
+        r = subprocess.run([sys.executable, FAL, model, what, f"{0.075 * mp:.3f}", str(out / f"v{k}")],
                            input=json.dumps(payload), text=True, capture_output=True)
         print(r.stdout.strip()[-300:], r.stderr.strip()[-300:])
         src = out / f"v{k}" / "00.png"

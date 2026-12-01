@@ -118,7 +118,7 @@ func _run() -> void:
 				if pass_name == "beauty":
 					g.material_override = saved[g]
 				elif pass_name == "depth":
-					g.material_override = depth
+					g.material_override = depth if not _crown(g) else black
 				else:
 					var oid := str(g.get_meta("obj_id", ""))
 					g.material_override = id_mats[oid] if oid != "" else black
@@ -148,3 +148,12 @@ func _run() -> void:
 	fa.store_string(JSON.stringify(meta, "  ", false))
 	fa.close()
 	quit(0)
+
+
+## Tree crowns of the blockout (spheres 2–8 m, as render_fx_masks.gd): left out of the control passes, so the
+## generator paints real trees there instead of following the balls.
+static func _crown(g: GeometryInstance3D) -> bool:
+	if not (g is MeshInstance3D and (g as MeshInstance3D).mesh is SphereMesh):
+		return false
+	var sc := g.global_transform.basis.get_scale().x
+	return sc >= 2.0 and sc <= 8.0
