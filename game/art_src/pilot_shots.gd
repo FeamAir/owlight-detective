@@ -16,12 +16,18 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	if not root.has_node("Game"):
+		printerr("pilot_shots: no Game autoload")
+		quit(1)
+		return
 	for i in 6:
 		await process_frame
 	var g: Node = root.get_node("Game")
+	var keep_lang: String = g.lang()
+	g.new_game("normal")
 	for lang in ["ru", "en"]:
 		g.set_language(lang)
-		var cu: Control = CloseupScreen.new().setup("cu_kit_notices", "", "HS-KIT-NOTICES")
+		var cu: Control = load("res://scripts/ui/closeup_screen.gd").new().setup("cu_kit_notices", "", "HS-KIT-NOTICES")
 		root.add_child(cu)
 		for i in 8:
 			await process_frame
@@ -30,4 +36,5 @@ func _run() -> void:
 		print("shot ", lang)
 		cu.queue_free()
 		await process_frame
+	g.set_language(keep_lang)                      # the settings file is shared: put the language back
 	quit(0)

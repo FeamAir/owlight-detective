@@ -110,7 +110,16 @@ func _run() -> void:
 			else:
 				Panos._toggle(f, vp_id)            # art pilot 01: a model figure on some viewpoints only
 			var lit := Blockout.light_apply(scene, str(v.get_meta("light", "")))
-			var catcher := _shadow_catcher(f)
+			# art pilot 01, a viewpoint with its own light: the buildings cast their shadows on the figure (drawn as
+			# shadow casters only), and the figure's own shadow is caught only where it stands in the sun
+			var casters := not lit.is_empty() and not interior
+			var catcher: MeshInstance3D = null
+			if casters:
+				_geo_casters(scene, geo_nodes, true)
+				if not _in_shade(scene, f):
+					catcher = _shadow_catcher(f)
+			else:
+				catcher = _shadow_catcher(f)
 			var acc: Array = []
 			_aabb(f, acc)
 			var box: AABB = acc[0]
@@ -148,6 +157,8 @@ func _run() -> void:
 			img.convert(Image.FORMAT_RGBA8)
 			var name := "%s@%s" % [str(f.get_meta("sprite")), vp_id]
 			img.save_png("%s/%s.png" % [out_dir, name])
+			if casters:
+				_geo_casters(scene, geo_nodes, false)
 			# occlusion masks: silhouette alone (S) and visible part among the blockout (V)
 			var fig_nodes: Array = []
 			_collect(f, fig_nodes)
@@ -253,3 +264,27 @@ void fragment() { ALBEDO = vec3(0.12, 0.09, 0.07); ALPHA = 0.0; }
 	mi.material_override = sm
 	f.add_child(mi)
 	return mi
+
+
+## Art pilot 01: the scene geometry as invisible shadow casters (on) or back to normal (off; the Geometry node hidden
+## again as for every sprite of zone 1).
+var _cast_keep := {}
+
+
+func _geo_casters(scene: Node3D, geo_nodes: Array, on: bool) -> void:
+	scene.get_node("Geometry").visible = on
+	for g: GeometryInstance3D in geo_nodes:
+		if on:
+			_cast_keep[g] = g.cast_shadow
+			if g.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+				g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		elif _cast_keep.has(g):
+			g.cast_shadow = _cast_keep[g]
+
+
+## Is the figure's chest in a building's shadow? (a ray towards the sun against the solid blockout)
+func _in_shade(scene: Node3D, f: Node3D) -> bool:
+	var to_sun: Vector3 = (scene.get_node("Sun") as Node3D).global_transform.basis.z
+	var p := f.global_position + Vector3(0, 1.1, 0)
+	var q := PhysicsRayQueryParameters3D.create(p, p + to_sun * 80.0)
+	return not scene.get_world_3d().direct_space_state.intersect_ray(q).is_empty()

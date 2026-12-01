@@ -46,6 +46,15 @@ static func draw(ci: CanvasItem, rect: Rect2, sh: Dictionary) -> void:
 	y += float(tfs)
 	ci.draw_string(font, Vector2(-w * 0.5, y), title, HORIZONTAL_ALIGNMENT_CENTER, w, tfs, INK)
 	ci.draw_string(font, Vector2(-w * 0.5 + 0.6, y), title, HORIZONTAL_ALIGNMENT_CENTER, w, tfs, INK)   # printed bold
+	# one size for all the names (the widest one fits), like a printed list
+	var nfs_all := fs
+	for ln in lines:
+		var pp := ln.split(" — ")
+		if pp.size() == 2 and not _addendum(pp[0]):
+			var room := (x1 - x0) - font.get_string_size(pp[1], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x - fs
+			var nw0 := font.get_string_size(pp[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			if nw0 > room:
+				nfs_all = mini(nfs_all, int(fs * room / maxf(nw0, 1.0)))
 	y += lh * 0.25
 	ci.draw_line(Vector2(x0, y), Vector2(x1, y), Color(INK, 0.7), maxf(1.0, fs * 0.08))
 	for ln in lines:
@@ -56,11 +65,13 @@ static func draw(ci: CanvasItem, rect: Rect2, sh: Dictionary) -> void:
 			var price := parts[1]
 			var pw := font.get_string_size(price, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			var nw := font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			var nfs := fs
-			if nw > (x1 - x0) - pw - fs:
-				nfs = int(fs * ((x1 - x0) - pw - fs) / maxf(nw, 1.0))
-				nw = font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs).x
-			ci.draw_string(font, Vector2(x0, y), name, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs, INK)
+			var nfs := nfs_all
+			var col := INK
+			if _addendum(name):                                     # «From 10 October…» — added by hand, in red
+				col = Color("#7A2A22")
+				nfs = mini(fs, int(fs * ((x1 - x0) - pw - fs) / maxf(nw, 1.0)))
+			nw = font.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs).x
+			ci.draw_string(font, Vector2(x0, y), name, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs, col)
 			ci.draw_string(font, Vector2(x1 - pw, y), price, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, INK)
 			var dx := x0 + nw + fs * 0.4
 			while dx < x1 - pw - fs * 0.4:                          # the dotted leader
@@ -73,3 +84,11 @@ static func draw(ci: CanvasItem, rect: Rect2, sh: Dictionary) -> void:
 				lfs = int(fs * (x1 - x0) / lw)
 			ci.draw_string(font, Vector2(x0, y), ln, HORIZONTAL_ALIGNMENT_LEFT, -1, lfs, Color("#7A2A22"))   # the hand-written addendum
 	ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+## A dated line («С 10 октября керосин», "From 10 October, paraffin") is a later note on the printed list.
+static func _addendum(name: String) -> bool:
+	for ch in name:
+		if ch >= "0" and ch <= "9":
+			return true
+	return false
