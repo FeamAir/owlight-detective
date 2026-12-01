@@ -50,7 +50,8 @@ strings:
   doc.receipt.post:       { ru: "Квитанция № 318. Ценное письмо. Объявленная ценность — 50. Сбор — 2. Адресат: до востребования", en: "Receipt No. 318. Insured letter. Declared value — 50. Fee — 2. Addressee: poste restante" }
   doc.receipt.note:       { ru: "Марта, на неделю. А. Т.", en: "Martha, for the week. A. T." }
   doc.receipt.old:        { ru: "Лавка, 3 окт.: керосин 2 л — 10", en: "Shop, 3 Oct.: paraffin 2 l — 10" }
-  doc.purse:              { ru: "Кошелёк на хозяйство", en: "Housekeeping purse" }
+  doc.purse:              { ru: "Кошелёк Марты", en: "Martha's purse" }
+  pz.kit02.weekly:        { ru: "Выдано на неделю: {n} кр.", en: "Given for the week: {n} cr." }
   doc.notary.title:       { ru: "Промокашка: письмо нотариусу", en: "Blotter: letter to the notary" }
   doc.notary.main:        { ru: "Господин нотариус, приезжайте семнадцатого, как условились. Завещание ждёт в конце Совиного пути. А. Т.", en: "Dear Sir, please come on the seventeenth, as agreed. The will awaits at the end of the Owl Path. A. T." }
   doc.notary.decoy1:      { ru: "В лавку: масло для часов, щёточки, фитили.", en: "For the shop: clock oil, small brushes, wicks." }
@@ -480,3 +481,11 @@ strings:
   pz.alley01.explain.two_went: { ru: "К мосткам после дождя спустились двое.", en: "Two people went down to the pier after the rain." }
   pz.alley01.explain.came_from_pier: { ru: "Кто-то поднялся с мостков, а вниз не спускался.", en: "Someone came up from the pier without ever going down." }
   pz.alley01.explain.old_tracks: { ru: "Следы старые — их оставили до дождя.", en: "The tracks are old — left before the rain." }
+  pz.tray.check_first:    { ru: "Сначала сверюсь со снимком чашки.", en: "First I'll check against the photo of the cup." }
+  pz.tray.missing.PZ-DIN-01: { ru: "Нужен снимок чашки — приложите из блокнота", en: "You need the photo of the cup — attach it from the notebook" }
+  q.envelopes:            { ru: "Кому Тарн каждую неделю посылает ценное письмо?", en: "Who does Tarn send an insured letter to every week?" }
+  money.unit:             { ru: "кр.", en: "cr." }
+  nb.tab.people:          { ru: "Люди", en: "People" }
+  nb.tab.materials:       { ru: "Материалы", en: "Materials" }
+  nb.suspect:             { ru: "Подозреваю", en: "I suspect" }
+  pz.alley01.sample:      { ru: "Образец: так идёт один человек", en: "Sample: one person walking" }

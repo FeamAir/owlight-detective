@@ -174,7 +174,8 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-KIT-102 | оборот щита, первое открытие | «На обороте — доска с латунными перемычками. Рукой Тарна: "звонки — по меди".» | "On the back, a board of brass links. In Tarn's hand: 'bells — follow the copper'." | |
 | DLG-KIT-103 | хозяйственная книга | «Хозяйственная книга. Марта записывает всё — до кроны и до минуты.» | "The household book. Martha writes everything down — to the crown and to the minute." | |
 | DLG-KIT-104 | цены лавки и почты у двери (крупный план — документ) | «Цены лавки и почты. Висят на гвозде у двери.» | "The shop's prices and the postal rates. On a nail by the door." | словарь; ЗВ 7 |
-| DLG-KIT-105 | кошелёк на хозяйство | «Кошелёк на хозяйство: купюры, монеты, квитанции.» | "The housekeeping purse: notes, coins, receipts." | |
+| DLG-KIT-105 | кошелёк Марты | «Кошелёк Марты — деньги на покупки для дома. Купюры, монеты, квитанции.» | "Martha's purse — the money for the household shopping. Notes, coins, receipts." | v3 (владелец, зам. 9): было «кошелёк на хозяйство» — непонятно |
+| DLG-KIT-130 | `KIT-02` решена, после плашки «Добавлено в блокнот» · КЛАРА (мысли, thoughtful) | «Каждую неделю, с сентября, — ценное письмо до востребования. Вместо имени — метка. Чья?» | "Every week since September — an insured letter, poste restante. A mark instead of a name. Whose?" | v3 (зам. 12): что дал бонус — словами наблюдения, вопрос без ответа; суммы нет (она в карточке); заменяет заглушку `lines_zone2_stub.yaml` |
 | DLG-KIT-106 | чайник | «Хозяйский чайник со вчерашнего вечера. На дне тёмный осадок. Пахнет горько.» | "The master's teapot, left from last night. Dark sediment at the bottom. It smells bitter." | Ф-I-1 |
 | DLG-KIT-107 | полка специй | «Полка специй. Одна баночка пустая и чистая.» | "A spice shelf. One jar is empty and clean." | |
 | DLG-KIT-108 | баночка, крупный план | «Пустая баночка из-под специй. Возьму.» | "An empty spice jar. I'll take it." | → «Взять» |
@@ -280,6 +281,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-KIT-003 | вступление · МАРТА (upset) | «С тех пор флажок так и висит. А дёрнешь шнур в гостиной — тишина.» | "The flag's been down ever since. And pull the cord in there — nothing." | утв. |
 | DLG-KIT-004 | вступление · КЛАРА (мысли, thoughtful) | «Звонили из пустой комнаты. Или не из комнаты?» | "A bell from an empty room. Or not from the room at all?" | утв.; цель `S-04` |
 | DLG-KIT-010 | MARTHA.book (сразу) · МАРТА (neutral) | «Хозяин даёт на неделю, я записываю до кроны. Проверяйте, раз уж вы из страховой.» | "The master gives me the week's money, and I write down every crown. Check it, since you're from the insurers." | утв.; `KIT-02` открывается после `KIT-01` |
+| DLG-KIT-014 | первый осмотр книги Марты (`DLG-KIT-103`), Марта на кухне, один раз · МАРТА (neutral) | «Хозяин каждую неделю даёт мне деньги на дом — на хлеб, свечи, почту. Сколько дал, сколько потратила — всё здесь, до кроны.» | "Every week the master gives me money for the house — bread, candles, the post. What he gave, what I spent — it's all in here, to the crown." | v3 (зам. 9): откуда «Получено от хозяина на неделю»; сумма — только на странице (values) |
 | DLG-KIT-011 | MARTHA.book · МАРТА (neutral) | «На почту хожу я. Что в письмах — не моё дело.» | "I'm the one who goes to the post. What's in the letters is none of my business." | утв. |
 | DLG-KIT-012 | `KIT-02`: игрок назвал получателя по имени · КЛАРА (мысли, calm) | «Может быть. Но в бумагах нет имени — только метка.» | "Maybe. But the papers give no name — only a mark." | словарь (метка) |
 | DLG-KIT-020 | MARTHA.meter (страница книги получена) · МАРТА (neutral) | «Это служебный телефон, у господина Рома в кабинете. Хозяин велел каждый вечер списывать счётчик.» | "That's the works telephone, in Mr Rom's office. The master had me copy down the meter every evening." | |
@@ -477,7 +479,8 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | doc.receipt.post | кошелёк: квитанция почты | Квитанция № 318. Ценное письмо. Объявленная ценность — 50. Сбор — 2. Адресат: до востребования | Receipt No. 318. Insured letter. Declared value — 50. Fee — 2. Addressee: poste restante | |
 | doc.receipt.note | кошелёк: записка Тарна | Марта, на неделю. А. Т. | Martha, for the week. A. T. | |
 | doc.receipt.old | С: старая квитанция | Лавка, 3 окт.: керосин 2 л — 10 | Shop, 3 Oct.: paraffin 2 l — 10 | |
-| doc.purse | подпись кошелька | Кошелёк на хозяйство | Housekeeping purse | |
+| doc.purse | подпись кошелька | Кошелёк Марты | Martha's purse | v3 (зам. 9) |
+| pz.kit02.weekly | `KIT-02`, строка над кошельком | Выдано на неделю: {n} кр. | Given for the week: {n} cr. | v3 (зам. 9); `{n}` — values (сумма недели) |
 
 ### 5.4. Промокашка Тарна — письмо нотариусу (`STUDY-03`)
 
@@ -1291,6 +1294,21 @@ LEGACY-ключи старой доски — 11.2.
 | pz.alley01.explain.two_went | вывод | К мосткам после дождя спустились двое. | Two people went down to the pier after the rain. | ловушка: две цепочки — один шаг, туда и обратно |
 | pz.alley01.explain.came_from_pier | вывод | Кто-то поднялся с мостков, а вниз не спускался. | Someone came up from the pier without ever going down. | ловушка: есть и цепочка к озеру |
 | pz.alley01.explain.old_tracks | вывод | Следы старые — их оставили до дождя. | The tracks are old — left before the rain. | ловушка: края острые, воды нет |
+
+### 11.4. Строки движка по замечаниям владельца v3 (заглушки программиста Б из `strings_zone2_engine.yaml`, ID те же)
+
+**Программисту:** после sync удалить эти 8 ключей из `strings_zone2_engine.yaml` — `data_build` не допускает двух определений одного ключа.
+
+| Ключ | Где | RU | EN | Заметка |
+|---|---|---|---|---|
+| pz.tray.check_first | `DIN-01`: «Потянуть» без приложенного снимка (без траты уверенности) | Сначала сверюсь со снимком чашки. | First I'll check against the photo of the cup. | Клара говорит, что сделает, а не ответ |
+| pz.tray.missing.PZ-DIN-01 | `DIN-01`, пустой лоток, Л и Н | Нужен снимок чашки — приложите из блокнота | You need the photo of the cup — attach it from the notebook | зам. 17; на С лотка нет. Чашку игрок к этому времени видел (`DIN-01` ← `CL-STUDY-CUP`) |
+| q.envelopes | «Вопросы дела», после `KIT-02` | Кому Тарн каждую неделю посылает ценное письмо? | Who does Tarn send an insured letter to every week? | зам. 12; суммы в вопросе нет — она в карточке |
+| money.unit | валюта после суммы (зам. 11) | кр. | cr. | в речи — словом: «крон» / "crowns" |
+| nb.tab.people | закладка блокнота | Люди | People | |
+| nb.tab.materials | закладка: документы, снимки, коды (зам. 15) | Материалы | Materials | |
+| nb.suspect | отметка в «Людях», ставит игрок | Подозреваю | I suspect | игра не оценивает (видение, п. 5) |
+| pz.alley01.sample | `ALLEY-01`, подпись обучающего образца (зам. 1) | Образец: так идёт один человек | Sample: one person walking | |
 
 ---
 

@@ -575,8 +575,17 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Кошелёк на хозяйство: купюры, монеты, квитанции.'
-    text_en: 'The housekeeping purse: notes, coins, receipts.'
+    text_ru: Кошелёк Марты — деньги на покупки для дома. Купюры, монеты, квитанции.
+    text_en: Martha's purse — the money for the household shopping. Notes, coins, receipts.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-130
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Каждую неделю, с сентября, — ценное письмо до востребования. Вместо имени — метка. Чья?
+    text_en: Every week since September — an insured letter, poste restante. A mark instead of a name. Whose?
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-106
@@ -1151,6 +1160,15 @@ lines:
     status: approved
     text_ru: Хозяин даёт на неделю, я записываю до кроны. Проверяйте, раз уж вы из страховой.
     text_en: The master gives me the week's money, and I write down every crown. Check it, since you're from the insurers.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-014
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Хозяин каждую неделю даёт мне деньги на дом — на хлеб, свечи, почту. Сколько дал, сколько потратила — всё здесь, до кроны.
+    text_en: Every week the master gives me money for the house — bread, candles, the post. What he gave, what I spent — it's all in here, to the crown.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-011
