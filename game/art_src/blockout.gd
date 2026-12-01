@@ -93,6 +93,7 @@ func build() -> void:
 	_hills()
 	_fork_tracks()
 	_people_figures()
+	_pilot_statue()
 	_viewpoints()
 	_closeup_cameras()
 
@@ -310,9 +311,9 @@ static func load_glb(path: String, height: float) -> Node3D:
 				mi.set_surface_override_material(k, bm)
 	if first or box.size.y <= 0.0:
 		return null
-	var k := height / box.size.y
-	scene.scale = Vector3(k, k, k)
-	scene.position = Vector3(-box.get_center().x * k, -box.position.y * k, -box.get_center().z * k)
+	var sc := height / box.size.y
+	scene.scale = Vector3(sc, sc, sc)
+	scene.position = Vector3(-box.get_center().x * sc, -box.position.y * sc, -box.get_center().z * sc)
 	return holder
 
 
@@ -321,6 +322,56 @@ static func _glb_meshes(n: Node, acc: Array) -> void:
 		acc.append(n)
 	for c in n.get_children():
 		_glb_meshes(c, acc)
+
+
+## Art pilot 01 (vision designer 1.1, 1.4): light presets of a viewpoint (Viewpoints/<VP> meta light). "golden" —
+## the golden hour: a low warm sun from the south-west (long shadows across the forecourt), the sky from warm at the
+## horizon to the cool lake blue, warmer fog. Returns what it changed so light_restore() puts it back.
+static func light_apply(scene: Node, preset: String) -> Dictionary:
+	var saved := {}
+	if preset != "golden":
+		return saved
+	var sun: DirectionalLight3D = scene.get_node("Sun")
+	var env: Environment = scene.get_node("WorldEnvironment").environment
+	var sm := env.sky.sky_material as ProceduralSkyMaterial
+	saved = {"sun": [sun.rotation_degrees, sun.light_color, sun.light_energy, sun.shadow_blur],
+		"env": [env.ambient_light_energy, env.fog_light_color, env.fog_density, env.tonemap_exposure],
+		"sky": [sm.sky_top_color, sm.sky_horizon_color, sm.ground_horizon_color, sm.sky_curve] if sm else []}
+	sun.rotation_degrees = Vector3(-17, -42, 0)
+	sun.light_color = Color("#FFC48A")
+	sun.light_energy = 1.0
+	sun.shadow_blur = 1.4
+	env.ambient_light_energy = 0.62
+	env.fog_light_color = Color("#E6CFA6")
+	env.fog_density = 0.0038
+	env.tonemap_exposure = 0.92
+	if sm:
+		sm.sky_top_color = Color("#7E9DB2")
+		sm.sky_horizon_color = Color("#EBC48E")
+		sm.ground_horizon_color = Color("#D8C4A0")
+		sm.sky_curve = 0.18
+	return saved
+
+
+static func light_restore(scene: Node, saved: Dictionary) -> void:
+	if saved.is_empty():
+		return
+	var sun: DirectionalLight3D = scene.get_node("Sun")
+	var env: Environment = scene.get_node("WorldEnvironment").environment
+	sun.rotation_degrees = saved["sun"][0]
+	sun.light_color = saved["sun"][1]
+	sun.light_energy = saved["sun"][2]
+	sun.shadow_blur = saved["sun"][3]
+	env.ambient_light_energy = saved["env"][0]
+	env.fog_light_color = saved["env"][1]
+	env.fog_density = saved["env"][2]
+	env.tonemap_exposure = saved["env"][3]
+	var sm := env.sky.sky_material as ProceduralSkyMaterial
+	if sm and not saved["sky"].is_empty():
+		sm.sky_top_color = saved["sky"][0]
+		sm.sky_horizon_color = saved["sky"][1]
+		sm.ground_horizon_color = saved["sky"][2]
+		sm.sky_curve = saved["sky"][3]
 
 
 static func blob(c: Vector2, rx: float, rz: float, n: int, seed_v: int, rot: float = 0.0) -> PackedVector2Array:
@@ -1770,6 +1821,48 @@ func _part_sphere(root: Node3D, c: Vector3, radii: Vector3, m: Material) -> void
 
 ## Figures and props at their spots (npcs.yaml anchors; spec 14.3). meta: anchor (NPC-* id), sprite id, viewpoints
 ## that see the spot (a sprite is rendered for each). The anchors NPC-* are the centres of the figures of the spot.
+## Art pilot 01 (vision round table 01.12, decision 7; designer 2.2–2.4 A1): the painted-miniature figure — a model
+## from image-to-3D (art_src/models, cleaned by tools/model_clean.py) stands in the scene instead of the blockout
+## figure, only for the listed viewpoints (the rest keep the old figure until the pilot is accepted). Same sun, sky
+## and fog as the panorama; its shadow falls on a shadow-catcher under it (render_people.gd keeps that shadow).
+const PILOT_MODELS := {"martha_porch": {"glb": "res://art_src/models/marta.glb", "height": 1.62, "vps": ["VP-ALLEY-1"], "turn": 0.0}}
+
+
+func _pilot_figure(fig: Node3D, cfg: Dictionary) -> void:
+	var model := load_glb(str(cfg["glb"]), float(cfg["height"]))
+	if model == null:
+		return
+	var old := Node3D.new()
+	old.name = "blockout_figure"
+	old.set_meta("hide_for", cfg["vps"])
+	var parts: Array = fig.get_children()
+	fig.add_child(old)
+	for c in parts:
+		if c is MeshInstance3D and (c as MeshInstance3D).mesh is CylinderMesh and ((c as MeshInstance3D).mesh as CylinderMesh).height < 0.01:
+			continue                                   # the contact shadow disc stays for both
+		fig.remove_child(c)
+		old.add_child(c)
+	model.set_meta("show_for", cfg["vps"])
+	model.rotation_degrees = Vector3(0, 180.0 + float(cfg.get("turn", 0.0)), 0)   # the model faces +z; the figure faces its heading
+	model.set_meta("shadow_catcher", true)
+	fig.add_child(model)
+
+
+## Art pilot 01 (vision designer 3.1): «Дама с фонарём», limestone with moss, on the lawn at the fork where the
+## drive meets the forecourt (by the SE corner of the west wing), turned to the drive. A place «just to look at»: no
+## touch zone yet (her line is writer.md 4; the hotspot comes with the level designer's pass). Shown on VP-ALLEY-1 only
+## while the pilot is on trial (VP-ALLEY-2 is re-rendered when it is accepted).
+func _pilot_statue() -> void:
+	var st := load_glb("res://art_src/models/statue_lantern.glb", 2.75)
+	if st == null:
+		return
+	st.name = "statue_lady_lantern"
+	st.position = _gp(-6.55, -50.6, -0.03)
+	st.rotation_degrees = Vector3(0, 55.0, 0)
+	st.set_meta("show_for", ["VP-ALLEY-1"])
+	_geo.add_child(st)
+
+
 func _people_figures() -> void:
 	var spots := [
 		# id, figure, x, z, heading (the way the figure faces), anchor, viewpoints
@@ -1784,6 +1877,8 @@ func _people_figures() -> void:
 	for sp in spots:
 		var fig := person(str(sp[1]), _gp(float(sp[2]), float(sp[3])), float(sp[4]))
 		fig.name = str(sp[0])
+		if PILOT_MODELS.has(str(sp[0])):
+			_pilot_figure(fig, PILOT_MODELS[str(sp[0])])
 		fig.set_meta("sprite", str(sp[0]))
 		fig.set_meta("figure", str(sp[1]))
 		fig.set_meta("anchor", str(sp[5]))
@@ -1832,6 +1927,7 @@ func _viewpoints() -> void:
 	vp("VP-GATE-1", 0.0, 10.0, 0.0)                               # on the road, facing the gate
 	vp("VP-GATE-2", 8.55, GH_DOOR_Z, 90.0, true, 0.06)             # inside the gatehouse, facing the keybox
 	vp("VP-ALLEY-1", 0.0, -46.0, 0.0)                              # south edge of the forecourt, fountain ahead
+	_vps.get_node("VP-ALLEY-1").set_meta("light", "golden")        # art pilot 01: golden hour (this viewpoint only)
 	vp("VP-ALLEY-2", -5.0, -47.0, 246.0)                           # the fork (spec 3.6 v1.4): yaw 0 down the path to the lake
 	vp("VP-PATH-1", -18.6, -42.1, 238.0)                           # on the path down, pier below ahead
 	var p := _pier_pt(1.0)

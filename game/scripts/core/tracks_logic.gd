@@ -84,16 +84,17 @@ static func layout(v: Dictionary, level: String) -> Dictionary:
 		cand[i] = cand[j]
 		cand[j] = tmp
 	var want := int(v.get("washed_pits", 0))
-	for p in cand:
-		if out["pits"].size() >= want:
-			break
-		var far := true
-		for q in out["pits"]:
-			if (q["pos"] as Vector2).distance_to(p) < 100.0:
-				far = false
+	for min_d in [100.0, 72.0]:            # the chains apart (print mode) leave less gravel: a closer second pass
+		for p in cand:
+			if out["pits"].size() >= want:
 				break
-		if far:
-			out["pits"].append({"pos": p, "r": 30.0})
+			var far := true
+			for q in out["pits"]:
+				if (q["pos"] as Vector2).distance_to(p) < min_d:
+					far = false
+					break
+			if far:
+				out["pits"].append({"pos": p, "r": 30.0})
 	if "gull_tracks" in v.get("extra_decoys", []):
 		for i in 6:
 			out["gull"].append({"pos": Vector2(600 + i * 80, 130 + i * 52), "rot": 0.6})

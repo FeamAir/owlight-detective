@@ -20,6 +20,8 @@ var _bird_every := Vector2.ZERO   # seconds, min/max; 0 = no birds
 var _bird_pitch := Vector2(8, 22)
 var _bird_t := 0.0
 var _time := 0.0
+var _leaf_tex: Texture2D = null   # art pilot 01: painted leaves (atlas of square cells in a row), ambient_fx sprite
+var _bird_tex: Texture2D = null   # painted bird: flap frames in a row (beak to the right)
 
 
 func _init() -> void:
@@ -37,6 +39,8 @@ func configure(leaves_cfg: Dictionary, birds_cfg: Dictionary) -> void:
 		_sector_total += float(s[1])
 	_leaf_count = int(leaves_cfg.get("count", 0)) if _sector_total > 0.0 else 0
 	_leaf_speed = float(leaves_cfg.get("speed", 1.0))
+	_leaf_tex = _sprite(str(leaves_cfg.get("sprite", "")))
+	_bird_tex = _sprite(str(birds_cfg.get("sprite", "")))
 	for i in _leaf_count:
 		leaves.append(_new_leaf(true))
 	var every: Array = birds_cfg.get("every_s", [])
@@ -44,6 +48,13 @@ func configure(leaves_cfg: Dictionary, birds_cfg: Dictionary) -> void:
 	var bp: Array = birds_cfg.get("pitch", [8, 22])
 	_bird_pitch = Vector2(float(bp[0]), float(bp[1]))
 	_bird_t = rng.randf_range(4.0, maxf(5.0, _bird_every.x)) if _bird_every.y > 0.0 else 0.0
+
+
+static func _sprite(name: String) -> Texture2D:
+	if name == "":
+		return null
+	var p := "res://assets/fx/%s.png" % name
+	return load(p) as Texture2D if ResourceLoader.exists(p) else null
 
 
 func active() -> bool:
@@ -78,6 +89,7 @@ func _new_leaf(scatter: bool) -> Dictionary:
 		"spin": rng.randf_range(1.5, 4.0) * (1.0 if rng.randf() < 0.5 else -1.0),
 		"rot": rng.randf() * TAU,
 		"col": LEAF_COLORS[rng.randi() % LEAF_COLORS.size()],
+		"cell": rng.randi() % 64,
 		"near": near,
 	}
 
@@ -135,6 +147,14 @@ func _draw() -> void:
 		var ay := Vector2(-sin(a), cos(a)) * sz * 0.55 * tumble
 		var col: Color = l["col"]
 		col.a = lerpf(0.55, 0.95, l["near"])
+		if _leaf_tex != null:
+			var cs := float(_leaf_tex.get_height())
+			var cells := maxi(1, int(_leaf_tex.get_width() / cs))
+			var src := Rect2(float(int(l["cell"]) % cells) * cs, 0, cs, cs)
+			draw_set_transform(p, a, Vector2(1.0, tumble))
+			draw_texture_rect_region(_leaf_tex, Rect2(-sz, -sz, sz * 2.0, sz * 2.0), src, Color(1, 1, 1, col.a))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			continue
 		draw_colored_polygon(PackedVector2Array([p - ax, p - ay, p + ax * 0.9, p + ay]), col)
 		draw_line(p - ax * 1.15, p + ax * 0.9, Color(col.darkened(0.45), col.a), 1.0)
 	for b in birds:
@@ -144,6 +164,16 @@ func _draw() -> void:
 		var c: Vector2 = s2["pos"]
 		var w: float = b["size"]
 		var f := sin(_time * b["flap"]) * 0.8
+		if _bird_tex != null:
+			var fh := float(_bird_tex.get_height())
+			var fw := fh * 4.0 / 3.0
+			var frames := maxi(1, int(_bird_tex.get_width() / fw))
+			var fi := int(_time * b["flap"] * 0.6 + b["size"]) % frames
+			var bh := w * 1.5
+			draw_set_transform(c, 0.0, Vector2(signf(b["vyaw"]) if b["vyaw"] != 0.0 else 1.0, 1.0))
+			draw_texture_rect_region(_bird_tex, Rect2(-bh * 2.0 / 3.0, -bh * 0.5, bh * 4.0 / 3.0, bh), Rect2(fi * fw, 0, fw, fh), Color(1, 1, 1, 0.9))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+			continue
 		var col2 := Color(0.16, 0.17, 0.19, 0.75)
 		var l1 := c + Vector2(-w, -w * 0.35 * f - w * 0.1)
 		var r1 := c + Vector2(w, -w * 0.35 * f - w * 0.1)

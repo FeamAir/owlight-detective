@@ -12,6 +12,8 @@
 #   water:  { ripple: 0…1, glint: 0…1 }    рябь и блики на воде (только там, где в маске вода)
 #   crowns: { sway: 0…1 }                  лёгкое покачивание крон
 #   birds:  { every_s: [от, до], pitch: [от, до] }   птица (1–3) вдали раз в «от…до» секунд, на высоте pitch°
+#   sprite: имя картинки assets/fx/<имя>.png у leaves / birds — рисованные листья (ячейки в ряд) / кадры взмаха птицы;
+#           нет — простые фигуры, как раньше
 #   lamps:  { flicker: 0…1, sway_deg: град }         фонари из макета: мерцание и покачивание (на подвесе);
 #                                                    sway_deg 0 — фонарь на стене, только мерцает
 #
@@ -30,11 +32,12 @@ viewpoints:
     # внутри сторожки: только лампа над ящиком для ключей
     lamps: { flicker: 0.7, sway_deg: 0 }
   VP-ALLEY-1:
-    leaves: { count: 18, speed: 1.0 }
-    fog: { amount: 0.45, speed: 0.8, lake: 0.6 }
-    water: { ripple: 0.7, glint: 0.4 }       # чаша фонтана, бочка, краешек озера
+    # арт-пилот 01: рисованные листья и птица (assets/fx), золотой час — блики на воде ярче
+    leaves: { count: 18, speed: 1.0, sprite: fx_leaves }
+    fog: { amount: 0.35, speed: 0.8, lake: 0.6 }
+    water: { ripple: 0.85, glint: 0.7 }      # чаша фонтана, бочка, краешек озера
     crowns: { sway: 0.7 }
-    birds: { every_s: [16, 36], pitch: [12, 24] }
+    birds: { every_s: [10, 24], pitch: [10, 22], sprite: fx_bird }
     lamps: { flicker: 0.6, sway_deg: 2.5 }   # фонарь над парадной
   VP-PATH-1:
     leaves: { count: 14, speed: 1.1 }

@@ -17,6 +17,7 @@ extends SceneTree
 ##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_panos.gd -- --out=/abs/dir [--face=2048] [--only=VP-GATE-1] [--no-render] [--scene=res://…] [--ao]
 
 const DEFAULT_SCENE := "res://art_src/slice01_blockout.tscn"
+const Blockout := preload("res://art_src/blockout.gd")
 const AO_FACE := 512              # depth faces: central 512 px = the 90° face, + margin on every side
 const AO_MARGIN := 40
 const DEPTH_FAR := 40.0           # metres mapped to the 16-bit depth range
@@ -137,6 +138,7 @@ func _run() -> void:
 			env.ambient_light_energy = base_ambient * (0.42 if entry["interior"] else 1.0)
 			env.fog_enabled = not entry["interior"]
 		show_for_view(scene, vp_id, m.get_meta("rooms", []))
+		var lit := Blockout.light_apply(scene, str(m.get_meta("light", "")))     # art pilot 01: per-viewpoint light
 		var rig := Basis(Vector3.UP, deg_to_rad(-heading))
 		for face in FACES:
 			var f: Vector3 = FACES[face][0]
@@ -149,6 +151,7 @@ func _run() -> void:
 			img.save_png("%s/%s_%s.png" % [out_dir, vp_id, face])
 		if ao:
 			await _depth_faces(sv, scene, cam, env, depth_mat, vp_id, rig, eye)
+		Blockout.light_restore(scene, lit)
 		print("rendered ", vp_id)
 	env.ambient_light_energy = base_ambient
 	env.tonemap_exposure = base_exposure

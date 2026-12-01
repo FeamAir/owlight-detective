@@ -1667,6 +1667,10 @@ def build_ambient_fx(d: dict, rep: Report) -> dict:
         if not mask_file.exists():
             rep.err(f"{w}: mask image missing: {mask_file.relative_to(GAME_DIR)}")
         e = {"mask": g["mask"]}
+        for k in ("leaves", "birds"):                 # art pilot 01: painted sprites (assets/fx/<name>.png)
+            spr = (cfg.get(k) or {}).get("sprite")
+            if spr and not (GAME_DIR / "assets" / "fx" / f"{spr}.png").exists():
+                rep.err(f"{w}.{k}: sprite assets/fx/{spr}.png missing")
         for k in ("fog", "water", "crowns", "birds"):
             if k in cfg:
                 e[k] = dict(cfg[k])

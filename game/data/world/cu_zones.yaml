@@ -94,7 +94,10 @@ cu_kit_notices:
   size: [1600, 720]
   zones:
     postal_fees: {x: 0.5225, y: 0.25, w: 0.1819, h: 0.4056}
-    price_list: {x: 0.3156, y: 0.1625, w: 0.1506, h: 0.6083}
+    price_list: {x: 0.2737, y: 0.0903, w: 0.2344, h: 0.7361}
+    price_list_sheet: {x: 0.3056, y: 0.1667, w: 0.1525, h: 0.5722}
+  sheets:
+  - {zone: price_list_sheet, title: doc.pricelist.title, text: doc.pricelist, rot: -2.0, top: 0.17, money: true}
 cu_kit_spices:
   size: [1600, 720]
   zones:

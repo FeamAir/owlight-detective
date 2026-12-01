@@ -21,9 +21,11 @@ extends SceneTree
 
 const SCENE := "res://art_src/slice01_blockout.tscn"
 const Panos := preload("res://art_src/render_panos.gd")
+const Blockout := preload("res://art_src/blockout.gd")
 const PX_PER_DEG := 24.0          # ≈ 2.5× the screen density of the panorama view (720 px / 75°): crisp on phones
 const MAX_PX := 768
 const MARGIN := 1.08
+const CATCHER_M := 3.6         # art pilot 01: the shadow-catcher square under a model figure (shadow ≤ 1.8 m long)
 
 var out_dir := ""
 var scene_path := SCENE
@@ -45,6 +47,8 @@ func _initialize() -> void:
 
 
 func _aabb(n: Node, acc: Array) -> void:
+	if n is Node3D and (not (n as Node3D).visible or n.has_meta("catcher")):
+		return
 	if n is GeometryInstance3D:
 		var g: GeometryInstance3D = n
 		var b: AABB = g.global_transform * g.get_aabb()
@@ -99,13 +103,21 @@ func _run() -> void:
 	for f: Node3D in figs:
 		for other: Node3D in figs:
 			other.visible = other == f
-		var acc: Array = []
-		_aabb(f, acc)
-		var box: AABB = acc[0]
 		for vp_id in f.get_meta("vps"):
 			var v: Node3D = vps[vp_id]
 			if interior:
 				Panos.show_for_view(scene, vp_id, v.get_meta("rooms", []))
+			else:
+				Panos._toggle(f, vp_id)            # art pilot 01: a model figure on some viewpoints only
+			var lit := Blockout.light_apply(scene, str(v.get_meta("light", "")))
+			var catcher := _shadow_catcher(f)
+			var acc: Array = []
+			_aabb(f, acc)
+			var box: AABB = acc[0]
+			if catcher:                                 # the frame takes in the shadow on the ground too
+				var sd: Vector3 = -(scene.get_node("Sun") as Node3D).global_transform.basis.z
+				var flat := Vector3(sd.x, 0, sd.z).normalized()
+				box = box.expand(f.global_position + flat * CATCHER_M * 0.5 + Vector3(0, 0.02, 0))
 			var eye: Vector3 = v.global_position
 			var heading := float(v.get_meta("heading"))
 			var c := box.get_center()
@@ -178,6 +190,9 @@ func _run() -> void:
 				"vp": vp_id, "image": name, "tap": bool(f.get_meta("tap", true)), "yaw": snappedf(yaw, 0.1), "pitch": snappedf(pitch, 0.1),
 				"width_deg": snappedf(hdeg, 0.1), "height_deg": snappedf(vdeg, 0.1), "dist": snappedf(eye.distance_to(c), 0.1),
 				"px": [wpx, hpx]})
+			Blockout.light_restore(scene, lit)
+			if catcher:
+				catcher.queue_free()
 			print("rendered sprite ", name, " ", Vector2i(wpx, hpx))
 	var fa := FileAccess.open("%s/people.json" % out_dir, FileAccess.WRITE)
 	fa.store_string(JSON.stringify(out, "  ", false))
@@ -206,4 +221,35 @@ func _collect(n: Node, acc: Array) -> void:
 
 
 func _is_shadow(g: GeometryInstance3D) -> bool:
+	if g.has_meta("catcher"):
+		return true
 	return g is MeshInstance3D and (g as MeshInstance3D).mesh is CylinderMesh and ((g as MeshInstance3D).mesh as CylinderMesh).height < 0.01
+
+
+## Art pilot 01: a model figure (meta shadow_catcher on its model node, visible here) casts its sun shadow on a
+## ground disc that shows ONLY the shadow (shader shadow_to_opacity): the sprite carries the long golden-hour shadow,
+## the panorama under it stays as it is. Returns the catcher (freed after the sprite) or null.
+func _shadow_catcher(f: Node3D) -> MeshInstance3D:
+	var has := false
+	for c in f.get_children():
+		if c is Node3D and c.has_meta("shadow_catcher") and (c as Node3D).visible:
+			has = true
+	if not has:
+		return null
+	var mi := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(CATCHER_M, CATCHER_M)
+	mi.mesh = pm
+	mi.position = Vector3(0, 0.015, 0)
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.set_meta("catcher", true)
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode shadow_to_opacity, unshaded_disabled_placeholder;
+void fragment() { ALBEDO = vec3(0.12, 0.09, 0.07); ALPHA = 0.0; }
+""".replace(", unshaded_disabled_placeholder", "")
+	var sm := ShaderMaterial.new()
+	sm.shader = sh
+	mi.material_override = sm
+	f.add_child(mi)
+	return mi

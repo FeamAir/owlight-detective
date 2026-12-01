@@ -177,14 +177,14 @@ sprites:
   vp: VP-ALLEY-1
   image: martha_porch@VP-ALLEY-1
   tap: true
-  yaw: 339.6
-  pitch: -3.1
-  width_deg: 3.3
-  height_deg: 7.29
-  dist: 13.2
+  yaw: 339.61
+  pitch: -3.2
+  width_deg: 3.28
+  height_deg: 7.12
+  dist: 13.6
   px:
-  - 79
-  - 174
+  - 78
+  - 170
 - id: martha_porch
   figure: fig_martha
   anchor: NPC-PORCH

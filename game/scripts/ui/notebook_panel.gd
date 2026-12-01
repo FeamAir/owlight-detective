@@ -10,7 +10,7 @@ var _tab := "case"
 var _content: VBoxContainer
 var _scroll: ScrollContainer
 var map_view: MapView
-var _tabs: VBoxContainer
+var _tabs: HBoxContainer
 
 
 ## The label key of a tab (texts 13.1: the chronicle is nb.timeline).
@@ -466,9 +466,7 @@ func _people() -> void:
 		for fk in p.get("fact_keys", []):
 			if Game.state.cond_ok(fk.get("when")):
 				facts.append(Game.t(str(fk["key"])))
-		if facts.is_empty():
-			continue
-		var head := HBoxContainer.new()
+		var head := HBoxContainer.new()            # everyone met is listed — the mark is the player's own
 		head.add_child(UiKit.label(Game.t(p["name_key"]), UiKit.FONT_SUB, UiKit.WALNUT))
 		if pid != "TARN":
 			var on := Game.state.has("suspect." + pid)
