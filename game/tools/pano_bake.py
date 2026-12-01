@@ -26,6 +26,7 @@ import argparse
 import json
 import math
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -282,6 +283,13 @@ def main() -> int:
                 continue
             eq = cube_to_equirect(faces, args.width)
             dst = PANO_OUT / f"{name}.jpg"
+            painted = GAME / "art_src" / "painted" / f"{name}.jpg"
+            if painted.exists():
+                # art pilot 02 (brief 34): an AI-painted panorama over this blockout wins; the render is only its skeleton
+                shutil.copyfile(painted, dst)
+                write_import(dst)
+                print(f"{dst.relative_to(GAME)}  painted panorama kept (art_src/painted/{painted.name})")
+                continue
             Image.fromarray(eq).save(dst, quality=args.quality, optimize=True, progressive=True)
             write_import(dst)
             print(f"{dst.relative_to(GAME)}  {eq.shape[1]}x{eq.shape[0]}  {dst.stat().st_size // 1024} KB")

@@ -28,7 +28,9 @@ from PIL import Image, ImageFilter
 from scipy import ndimage
 
 FAL = os.environ.get("FAL_CLIENT", "")
-SEAM_POW = float(os.environ.get("SEAM_POW", "1.5"))   # higher: each pixel from the nearest view centre (less ghosting)          # path of the logging client (scratch tool), set by the caller
+SEAM_POW = float(os.environ.get("SEAM_POW", "1.5"))
+BORDER = int(os.environ.get("BORDER", "6"))
+SKIP = {int(x) for x in os.environ.get("SKIP_VIEWS", "").split(",") if x}   # views left out of the stitch   # higher: each pixel from the nearest view centre (less ghosting)          # path of the logging client (scratch tool), set by the caller
 
 
 def views(d: Path) -> dict:
@@ -149,7 +151,8 @@ def _sample(img: np.ndarray, dirs: np.ndarray, yaw: float, pitch: float, fov: fl
     ok = z > 1e-3
     x = np.where(ok, loc[..., 0] / np.maximum(z, 1e-3) * f + img.shape[1] / 2, -1)
     yv = np.where(ok, -loc[..., 1] / np.maximum(z, 1e-3) * f + img.shape[0] / 2, -1)
-    inside = ok & (x >= 0) & (x < img.shape[1] - 1) & (yv >= 0) & (yv < img.shape[0] - 1)
+    m = BORDER                                         # generated views often have a dark 1–4 px frame
+    inside = ok & (x >= m) & (x < img.shape[1] - 1 - m) & (yv >= m) & (yv < img.shape[0] - 1 - m)
     # weight: distance to the border of the view (feathered seams)
     bx = np.minimum(x, img.shape[1] - 1 - x) / (img.shape[1] / 2)
     by = np.minimum(yv, img.shape[0] - 1 - yv) / (img.shape[0] / 2)
@@ -179,7 +182,7 @@ def stitch(d: Path, out_path: Path, width: int, sub: str = "paint", gain_match: 
     imgs = {}
     for e in v["views"]:
         p = d / sub / f"v{e['k']}.png"
-        if p.exists():
+        if p.exists() and e["k"] not in SKIP:
             imgs[e["k"]] = np.asarray(Image.open(p).convert("RGB"), dtype=np.float32)
     samples = {}
     for e in v["views"]:
@@ -200,8 +203,8 @@ def stitch(d: Path, out_path: Path, width: int, sub: str = "paint", gain_match: 
                         continue
                     num += (c2[m] * gains[k2]).mean(0) * m.sum()
                     den += (c[m] * gains[k]).mean(0) * m.sum()
-                if den.sum() > 0:
-                    gains[k] = gains[k] * np.clip((num / np.maximum(den, 1e-3)) ** 0.5, 0.8, 1.25)
+                if den.sum() > 0:                  # one factor for all channels: brightness only, no colour casts
+                    gains[k] = gains[k] * float(np.clip((num.sum() / max(den.sum(), 1e-3)) ** 0.5, 0.8, 1.25))
     acc = np.zeros(dirs.shape[:2] + (3,))
     wsum = np.zeros(dirs.shape[:2])
     for k, (c, w) in samples.items():
@@ -209,6 +212,21 @@ def stitch(d: Path, out_path: Path, width: int, sub: str = "paint", gain_match: 
         wsum += w
     eq = acc / np.maximum(wsum[..., None], 1e-6)
     holes = wsum < 1e-6
+    if holes.any() and os.environ.get("SKY_FILL", "1") == "1":
+        # the sky above the painted views: each column continues its top colour, fading to one zenith colour
+        H = eq.shape[0]
+        valid = wsum > 0.02
+        top = np.argmax(valid, axis=0)                     # first painted row of each column
+        cols = np.arange(eq.shape[1])
+        edge = np.stack([eq[np.minimum(top + 6, H - 1), cols]], 0)[0]
+        zen = np.median(edge, axis=0) * np.array([0.92, 0.97, 1.08])
+        rows = np.arange(H)[:, None]
+        t = np.clip(1.0 - (top[None, :] - rows) / 60.0, 0, 1)           # the edge colour fades out within 60 rows
+        sky = zen[None, None, :] * (1 - t[..., None] ** 0.7) + ndimage.uniform_filter1d(edge, 41, axis=0)[None, :, :] * (t[..., None] ** 0.7)
+        blend = np.clip(wsum / 0.25, 0, 1)[..., None]
+        upper = (rows < top[None, :] + 40)[..., None]
+        eq = np.where(upper, eq * blend + sky * (1 - blend), eq)
+        holes = holes & ~upper[..., 0]
     if holes.any():
         eq[holes] = 0
     Image.fromarray(np.clip(eq, 0, 255).astype(np.uint8)).save(out_path, quality=88)
