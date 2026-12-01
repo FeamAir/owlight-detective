@@ -1,0 +1,66 @@
+# Паспорт героини — этап A (поиск лица), журнал запросов fal
+
+Решение владельца № 37, паспорт `docs/art/clara-passport.md` раздел 6. Потолок этапа **3 USD** (указание директора). Запрос = блок ID паспорта (6.2) дословно + хвост 6.3 №1 (face); для 3/4 и полного роста — тот же блок ID (+ блок костюма для full) и хвост ниже. В запросах нет имени героини и названия проекта; референс владельца на вход не подавался. Результаты — `game/art_src/characters/clara/candidates/` (в git не кладём).
+
+## Цены (страницы моделей fal, 01.12)
+
+| Модель | Цена | Что выходит за 1024×1536 (1,57 Мп, округление вверх до 2 Мп) |
+|---|---|---|
+| `fal-ai/flux/dev` | 0,025 $ / Мп | 0,050 $ |
+| `fal-ai/flux-pro/v1.1` | 0,04 $ / Мп (в описании страницы встречается 0,055) | 0,080 $ (берём с запасом 0,110 $) |
+
+Хвосты запросов:
+- face — дословно 6.3 №1.
+- 34 — «Head-and-shoulders portrait in three-quarter view, her head turned so her left cheek faces the camera, dark green beret, collar of the mustard coat visible, calm neutral expression, eyes toward the camera. Soft even studio light 5600K, plain neutral mid-grey background, 85mm lens, natural skin texture, subtle 35mm film grain, realistic, unretouched.»
+- full — блок костюма 6.2 + «Full body, head to boots fully in frame, relaxed neutral standing pose, weight on one leg, arms along the body, notebook in her right hand. Even soft studio lighting 5600K, seamless neutral mid-grey background, photorealistic, natural proportions, modest 1930s clothing, high detail wool and leather textures, cinematic 35mm.»
+
+Параметры dev: steps 28, guidance 3.0. Параметры pro: safety_tolerance 2. 1 картинка на запрос.
+
+## Запросы
+
+| # | Время (UTC) | Модель | Вид | Seed | Параметры | ≈ $ | Итого ≈ $ | Файл |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 12-01 01:40 | `fal-ai/flux/dev` | face | 3101 | 1024×1536, steps 28, guidance 3.0 | 0.050 | 0.050 | game/art_src/characters/clara/candidates/clara_cand_01_dev_s3101.png |
+| 2 | 12-01 01:40 | `fal-ai/flux/dev` | face | 3102 | 1024×1536, steps 28, guidance 3.0 | 0.050 | 0.100 | game/art_src/characters/clara/candidates/clara_cand_02_dev_s3102.png |
+| 3 | 12-01 01:40 | `fal-ai/flux/dev` | face | 3103 | 1024×1536, steps 28, guidance 3.0 | 0.050 | 0.150 | game/art_src/characters/clara/candidates/clara_cand_03_dev_s3103.png |
+| 4 | 12-01 01:40 | `fal-ai/flux/dev` | face | 3104 | 1024×1536, steps 28, guidance 3.0 | 0.050 | 0.200 | game/art_src/characters/clara/candidates/clara_cand_04_dev_s3104.png |
+| 5 | 12-01 01:40 | `fal-ai/flux/dev` | face | 3105 | 1024×1536, steps 28, guidance 3.0 | 0.050 | 0.250 | game/art_src/characters/clara/candidates/clara_cand_05_dev_s3105.png |
+| 6 | 12-01 01:41 | `fal-ai/flux/dev` | face | 3106 | 1024×1536, steps 28, guidance 3.0 | 0.050 | 0.300 | game/art_src/characters/clara/candidates/clara_cand_06_dev_s3106.png |
+| 7 | 12-01 01:41 | `fal-ai/flux/dev` | face | 3107 | 1024×1536, steps 28, guidance 3.0 | 0.050 | 0.350 | game/art_src/characters/clara/candidates/clara_cand_07_dev_s3107.png |
+| 8 | 12-01 01:41 | `fal-ai/flux/dev` | face | 3108 | 1024×1536, steps 28, guidance 3.0 | 0.050 | 0.400 | game/art_src/characters/clara/candidates/clara_cand_08_dev_s3108.png |
+| 9 | 12-01 01:41 | `fal-ai/flux-pro/v1.1` | face | 4101 | 1024×1536, safety_tolerance 2 | 0.110 | 0.510 | game/art_src/characters/clara/candidates/clara_cand_09_pro_s4101.png |
+| 10 | 12-01 01:41 | `fal-ai/flux-pro/v1.1` | face | 4102 | 1024×1536, safety_tolerance 2 | 0.110 | 0.620 | game/art_src/characters/clara/candidates/clara_cand_10_pro_s4102.png |
+| 11 | 12-01 01:41 | `fal-ai/flux-pro/v1.1` | face | 4103 | 1024×1536, safety_tolerance 2 | 0.110 | 0.730 | game/art_src/characters/clara/candidates/clara_cand_11_pro_s4103.png |
+| 12 | 12-01 01:41 | `fal-ai/flux-pro/v1.1` | face | 4104 | 1024×1536, safety_tolerance 2 | 0.110 | 0.840 | game/art_src/characters/clara/candidates/clara_cand_12_pro_s4104.png |
+| 13 | 12-01 01:41 | `fal-ai/flux-pro/v1.1` | face | 4105 | 1024×1536, safety_tolerance 2 | 0.110 | 0.950 | game/art_src/characters/clara/candidates/clara_cand_13_pro_s4105.png |
+| 14 | 12-01 01:42 | `fal-ai/flux-pro/v1.1` | face | 4106 | 1024×1536, safety_tolerance 2 | 0.110 | 1.060 | game/art_src/characters/clara/candidates/clara_cand_14_pro_s4106.png |
+| 15 | 12-01 01:42 | `fal-ai/flux-pro/v1.1` | face | 4107 | 1024×1536, safety_tolerance 2 | 0.110 | 1.170 | game/art_src/characters/clara/candidates/clara_cand_15_pro_s4107.png |
+| 16 | 12-01 01:42 | `fal-ai/flux-pro/v1.1` | face | 4108 | 1024×1536, safety_tolerance 2 | 0.110 | 1.280 | game/art_src/characters/clara/candidates/clara_cand_16_pro_s4108.png |
+| 17 | 12-01 01:43 | `fal-ai/flux-pro/kontext` | k34 | 5100 | вход clara_cand_06_dev_s3106.png, 2:3, guidance 3.5 | 0.040 | 1.320 | game/art_src/characters/clara/candidates/clara_cand_06_34.png |
+| 18 | 12-01 01:43 | `fal-ai/flux-pro/kontext` | kfull | 5100 | вход clara_cand_06_dev_s3106.png, 2:3, guidance 3.5 | 0.040 | 1.360 | game/art_src/characters/clara/candidates/clara_cand_06_full.png |
+| 19 | 12-01 01:43 | `fal-ai/flux-pro/kontext` | k34 | 5100 | вход clara_cand_04_dev_s3104.png, 2:3, guidance 3.5 | 0.040 | 1.400 | game/art_src/characters/clara/candidates/clara_cand_04_34.png |
+| 20 | 12-01 01:43 | `fal-ai/flux-pro/kontext` | kfull | 5100 | вход clara_cand_04_dev_s3104.png, 2:3, guidance 3.5 | 0.040 | 1.440 | game/art_src/characters/clara/candidates/clara_cand_04_full.png |
+| 21 | 12-01 01:43 | `fal-ai/flux-pro/kontext` | k34 | 5100 | вход clara_cand_03_dev_s3103.png, 2:3, guidance 3.5 | 0.040 | 1.480 | game/art_src/characters/clara/candidates/clara_cand_03_34.png |
+| 22 | 12-01 01:44 | `fal-ai/flux-pro/kontext` | kfull | 5100 | вход clara_cand_03_dev_s3103.png, 2:3, guidance 3.5 | 0.040 | 1.520 | game/art_src/characters/clara/candidates/clara_cand_03_full_blocked.png (фильтр fal дал ложное срабатывание — чёрный кадр; повтор № 25) |
+| 23 | 12-01 01:44 | `fal-ai/flux-pro/kontext` | k34 | 5100 | вход clara_cand_13_pro_s4105.png, 2:3, guidance 3.5 | 0.040 | 1.560 | game/art_src/characters/clara/candidates/clara_cand_13_34.png |
+| 24 | 12-01 01:44 | `fal-ai/flux-pro/kontext` | kfull | 5100 | вход clara_cand_13_pro_s4105.png, 2:3, guidance 3.5 | 0.040 | 1.600 | game/art_src/characters/clara/candidates/clara_cand_13_full.png |
+| 25 | 12-01 01:44 | `fal-ai/flux-pro/kontext` | kfull | 5101 | вход clara_cand_03_dev_s3103.png, 2:3, guidance 3.5 | 0.040 | 1.640 | game/art_src/characters/clara/candidates/clara_cand_03_full.png |
+
+**Итого этапа A: 25 запросов, ≈ 1,64 $ из потолка 3 $** (16 портретов: 8 dev + 8 pro v1.1; 9 Kontext: 3/4 и полный рост для четырёх лучших, один повтор из-за ложного срабатывания фильтра). Листы: `builds/clara/candidates_sheet.png`, `builds/clara/top4_sheet.png` (локально, не в git). LoRA не обучалась.
+
+## Самопроверка по чек-листу 6.5 (её лево/право)
+
+| № | Модель | Возраст | Брови | Родинка на левой скуле | Пряди у правого виска / узел | Берет вправо | Запрещённое (разд. 5) | Итог |
+|---|---|---|---|---|---|---|---|---|
+| 01 | dev | ~30 | прямые | нет (родинка на лбу) | нет, каре, прямой пробор | по центру | — | отклонить |
+| 02 | dev | 32–35 | прямые | нет (точка на крыле носа) | валики по бокам, узла нет | по центру | — | запас |
+| 03 | dev | 32–35 | прямые, густые | нет (точка на лбу) | волна, узла нет | чуть вправо | — | **топ-4** |
+| 04 | dev | 33–36, «гусиные лапки» | прямые | нет | волна, узла нет | **влево** (ошибка) | — | **топ-4** |
+| 05 | dev | ~30 | прямые | нет (точка над её правым глазом) | волосы темнее канона | по центру | — | отклонить |
+| 06 | dev | 32–35 | прямые | нет | боковой пробор, локоны, узла нет | **вправо** ✓ | — | **топ-4, лучший** |
+| 07 | dev | ~32 | прямые | нет | прямой пробор | по центру | — | запас |
+| 08 | dev | 33–36 | прямые | нет | прямой пробор, валики | по центру | — | запас |
+| 09–12, 14–16 | pro | 23–28 | выщипанные дуги | нет | частично узел | разное | макияж, яркие губы, «модельный» вид; 14 — кепка, не берет; 16 — серьги | отклонить |
+| 13 | pro | ~30 | прямые | нет | узел + выбившиеся пряди с обеих сторон | по центру | — | **топ-4** (лучший из pro) |
+
+Общие расхождения (у всех): родинки на левой скуле нет ни у кого; «низкий узел + две пряди справа» FLUX почти не держит (чаще каре/валики); в полный рост пальто до колена, а не до середины икры, под пальто тёмно-зелёный свитер/рубашка вместо слоновой кости и твида, блокнот в **левой** руке вместо правой; сова в левом кармане видна только у 06. Это правится на этапе C через Kontext с мастер-лицом (точечная правка «добавить родинку», «блокнот в правую руку»), а не перебором сидов. Вывод по модели: `flux/dev` даёт живую кожу и правильный возраст; `flux-pro v1.1` при том же запросе — «глянец» и макияж, для поиска лица не годится.

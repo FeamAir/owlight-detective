@@ -25,3 +25,6 @@ game/assets/placeholder/
 # Python
 __pycache__/
 *.pyc
+
+# Character generation drafts (fal) — not in git
+game/art_src/characters/clara/candidates/
