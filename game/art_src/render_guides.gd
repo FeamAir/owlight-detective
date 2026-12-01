@@ -1,0 +1,144 @@
+extends SceneTree
+## Art pilot 02 (brief 34): the blockout as the SKELETON of an AI-painted panorama. For one viewpoint, a set of
+## perspective views (pano yaw / pitch / fov, square) is rendered in three passes:
+##   <out>/<VP>_v<k>_beauty.png  the blockout with the panorama's lights (composition, light direction)
+##   <out>/<VP>_v<k>_depth.png   linear depth, near = white … far_m = black (control image for the generator)
+##   <out>/<VP>_v<k>_id.png      every mesh with meta obj_id in its own flat colour (render_closeups.id_color), the
+##                               rest black — to check after painting that the things stayed where the touch zones are
+## and <out>/views.json (view list, id colours). tools/pano_paint.py does the generation and the stitching.
+##
+##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_guides.gd -- --out=/abs/dir
+##       --scene=res://art_src/house_blockout.tscn --vp=VP-HALL-1 --views=0:0:90,45:0:90,… [--px=1024] [--far=14]
+
+const Panos := preload("res://art_src/render_panos.gd")
+const Closeups := preload("res://art_src/render_closeups.gd")
+
+var out_dir := ""
+var scene_path := "res://art_src/house_blockout.tscn"
+var vp_id := "VP-HALL-1"
+var views: Array = []
+var px := 1024
+var far_m := 14.0
+
+
+func _initialize() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="):
+			out_dir = a.substr(6)
+		elif a.begins_with("--scene="):
+			scene_path = a.substr(8)
+		elif a.begins_with("--vp="):
+			vp_id = a.substr(5)
+		elif a.begins_with("--px="):
+			px = int(a.substr(5))
+		elif a.begins_with("--far="):
+			far_m = float(a.substr(6))
+		elif a.begins_with("--views="):
+			for v in a.substr(8).split(","):
+				var p := v.split(":")
+				views.append([float(p[0]), float(p[1]), float(p[2])])
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	_run.call_deferred()
+
+
+func _collect(n: Node, acc: Array) -> void:
+	if n is GeometryInstance3D:
+		acc.append(n)
+	for c in n.get_children():
+		_collect(c, acc)
+
+
+func _depth_mat() -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode unshaded, fog_disabled, cull_disabled;
+uniform float far_m = 14.0;
+void fragment() { float d = clamp(-VERTEX.z / far_m, 0.0, 1.0); ALBEDO = vec3(pow(1.0 - d, 1.6)); }
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("far_m", far_m)
+	return m
+
+
+func _run() -> void:
+	var sv := SubViewport.new()
+	sv.size = Vector2i(px, px)
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	sv.msaa_3d = Viewport.MSAA_4X
+	sv.positional_shadow_atlas_size = 4096
+	root.add_child(sv)
+	var scene: Node3D = load(scene_path).instantiate()
+	sv.add_child(scene)
+	var cam := Camera3D.new()
+	cam.near = 0.05
+	cam.far = 500.0
+	sv.add_child(cam)
+	cam.make_current()
+	for i in 4:
+		await physics_frame
+	await process_frame
+	var m: Node3D = scene.get_node("Viewpoints").get_node(vp_id)
+	var heading := float(m.get_meta("heading"))
+	var eye: Vector3 = m.global_position
+	var env: Environment = scene.get_node("WorldEnvironment").environment
+	if bool(scene.get_meta("interior_lighting", false)):
+		env.tonemap_exposure *= float(m.get_meta("exposure", 1.0))
+	else:
+		env.ambient_light_energy *= 0.42 if bool(m.get_meta("interior")) else 1.0
+		env.fog_enabled = not bool(m.get_meta("interior"))
+	Panos.show_for_view(scene, vp_id, m.get_meta("rooms", []))
+	var geo: Array = []
+	_collect(scene.get_node("Geometry"), geo)
+	var saved := {}
+	for g: GeometryInstance3D in geo:
+		saved[g] = g.material_override
+	var ids := {}
+	var id_mats := {}
+	for g: GeometryInstance3D in geo:
+		var oid := str(g.get_meta("obj_id", ""))
+		if oid != "" and not ids.has(oid):
+			ids[oid] = ids.size() + 1
+			id_mats[oid] = Closeups._flat(Closeups.id_color(ids[oid]))
+	var black := Closeups._flat(Color.BLACK)
+	var depth := _depth_mat()
+	var meta := {"vp": vp_id, "heading": heading, "px": px, "far_m": far_m, "views": [], "ids": {}}
+	for oid in ids:
+		meta["ids"][oid] = (Closeups.id_color(ids[oid]) as Color).to_html(false)
+	for k in views.size():
+		var y: float = views[k][0]
+		var p: float = views[k][1]
+		cam.fov = views[k][2]
+		cam.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(-heading - y)) * Basis(Vector3.RIGHT, deg_to_rad(p)), eye)
+		var keep := [env.fog_enabled, env.glow_enabled, env.tonemap_mode]
+		for pass_name in ["beauty", "depth", "id"]:
+			for g: GeometryInstance3D in geo:
+				if pass_name == "beauty":
+					g.material_override = saved[g]
+				elif pass_name == "depth":
+					g.material_override = depth
+				else:
+					var oid := str(g.get_meta("obj_id", ""))
+					g.material_override = id_mats[oid] if oid != "" else black
+			if pass_name != "beauty":
+				env.fog_enabled = false
+				env.glow_enabled = false
+				env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+				sv.msaa_3d = Viewport.MSAA_DISABLED
+			for i in 3:
+				await RenderingServer.frame_post_draw
+			var img := sv.get_texture().get_image()
+			img.convert(Image.FORMAT_RGB8)
+			img.save_png("%s/%s_v%d_%s.png" % [out_dir, vp_id, k, pass_name])
+			env.fog_enabled = keep[0]
+			env.glow_enabled = keep[1]
+			env.tonemap_mode = keep[2]
+			sv.msaa_3d = Viewport.MSAA_4X
+		for g: GeometryInstance3D in geo:
+			g.material_override = saved[g]
+		meta["views"].append({"k": k, "yaw": y, "pitch": p, "fov": views[k][2]})
+		print("rendered view ", k, " yaw ", y, " pitch ", p)
+	var fa := FileAccess.open("%s/views.json" % out_dir, FileAccess.WRITE)
+	fa.store_string(JSON.stringify(meta, "  ", false))
+	fa.close()
+	quit(0)
