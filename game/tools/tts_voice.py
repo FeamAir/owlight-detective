@@ -405,7 +405,16 @@ def main():
     man = json.load(open(MANIFEST, encoding="utf-8")) if os.path.exists(MANIFEST) else {}
     files = man.get("files", {})
     todo, keep = [], set()
+    # Lines already voiced with ElevenLabs (manifest_elevenlabs.json) are owned by that pipeline: RHVoice never
+    # overwrites them, even with --force. Change such a line → re-voice it with the ElevenLabs generator.
+    el_path = os.path.join(OUT, "manifest_elevenlabs.json")
+    el_files = json.load(open(el_path, encoding="utf-8")).get("files", {}) if os.path.exists(el_path) else {}
+    el_owned = set(el_files.keys())
     for j in jobs:
+        if f"{j['lang']}/{j['id']}" in el_owned:
+            skipped.append((j["id"], j["lang"], "ElevenLabs (manifest_elevenlabs.json)"))
+            keep.add(f"{j['lang']}/{j['id']}")      # never treat an ElevenLabs file as stale
+            continue
         c = cast["speakers"][j["speaker"]][j["lang"]]
         mod = cast.get("style_mods", {}).get(j["style"], {})
         rate = round(c.get("rate", 100) * float(mod.get("rate_mul", 1.0)))
