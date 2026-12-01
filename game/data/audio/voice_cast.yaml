@@ -1,4 +1,8 @@
-# Временная озвучка RHVoice (решение директора: вариант 3 раздела 7.3 docs/audio/audio-options.md).
+# ЗОНА 1 (lines_ru_en.yaml) — ElevenLabs, раздел elevenlabs ниже (решение 36 в docs/00-brief.md; журнал docs/audio/voice-zone1.md).
+#   Файлы зоны 1 в game/assets/audio/voice/{ru,en}/ сделаны вне tts_voice.py; их список — voice/manifest_elevenlabs.json.
+#   ВНИМАНИЕ: tts_voice.py пока не знает про раздел elevenlabs. Обычный запуск зону 1 не трогает (хеши в manifest.json
+#   совпадают), но --force или правка текста/голоса RHVoice реплики зоны 1 вернёт её на RHVoice.
+# ЗОНА 2 и остальное — временная озвучка RHVoice (решение директора: вариант 3 раздела 7.3 docs/audio/audio-options.md).
 # Кастинг — ВАРИАНТ A (рабочий), альтернативы — в audio-options.md 7.4. Голоса подберём позже.
 # Только голоса RHVoice под LGPL-2.1+: RU anna, elena, irina, aleksandr; EN slt, clb, bdl, alan.
 # Остальные голоса пакета (CC-BY-NC-ND / CC-BY-SA) НЕ ставить: генератор откажется.
@@ -25,3 +29,24 @@ speakers:
   # Вариант B (ниже, «устал»): ru aleksandr 112/104, en bdl 108/122 — docs/audio/slice-02-audio-map.md, раздел 5.
   JULIAN:   { ru: { voice: aleksandr, rate: 112, pitch: 112 }, en: { voice: bdl,  rate: 108, pitch: 132 } }
   # TARN: только письмо (style: letter) — без голоса. Голос Тарна понадобится для валиков фонографа (позже).
+
+# ------------------------------------------------------------------ ElevenLabs (зона 1, 01.12.2026)
+# Голоса — Voice Design (синтетические, по текстовому описанию; не клоны, не похожи на реальных людей).
+# Один voice_id на оба языка: модель многоязычная, language_code = ru / en.
+# Ударения RU — знаки из pronunciation_ru.yaml (U+0301), время и числа — словами (как у RHVoice).
+# Эмоция: поле emotion реплики → не больше одного тега v3 в начале текста (emotion_tags); calm / neutral / пусто — без тега.
+# Громкость: lufs и style_mods выше (речь −18, мысли −21 LUFS); моно 24 кГц, Vorbis q5.
+elevenlabs:
+  model: eleven_v3
+  zones: [lines_ru_en.yaml]
+  output_format: mp3_44100_128
+  voice_settings: { stability: 0.5, similarity_boost: 0.75 }
+  seed: 1930                     # у 16 реплик взят дубль с seed 1931/1932 (выброс высоты) — в manifest_elevenlabs.json
+  vorbis_quality: 5
+  emotion_tags: { thoughtful: "[thoughtful]", surprised: "[surprised]", upset: "[sad]", guarded: "[hesitant]", smile: "[warmly]" }
+  speakers:
+    CLARA:    { voice_id: QkaQEN3vKEXz4Esvof6f, name: "OWL Clara West (design c3, main)", design: "eleven_ttv_v3 seed 3401 gs 5" }
+    MARTHA:   { voice_id: JoqXVmPCSdSUUb8M5ced, name: "OWL Marta (design r2c1, main)",    design: "eleven_ttv_v3 seed 6102 gs 8" }
+    VERONICA: { voice_id: y2QfLceOyEZHcj4ajiBA, name: "OWL Veronica Tarn (design d3801c2)", design: "eleven_ttv_v3 seed 3801 gs 5" }
+    FELIX:    { voice_id: R8zFcCOA7le5Mk6ZHCCG, name: "OWL Felix Rom (design d3802c1)",     design: "eleven_ttv_v3 seed 3802 gs 5" }
+  # TARN: письмо (style: letter) — без голоса, как раньше.

@@ -103,6 +103,7 @@ func _run() -> void:
 			ids[oid] = ids.size() + 1
 			id_mats[oid] = Closeups._flat(Closeups.id_color(ids[oid]))
 	var black := Closeups._flat(Color.BLACK)
+	var white := Closeups._flat(Color.WHITE)
 	var depth := _depth_mat()
 	var meta := {"vp": vp_id, "heading": heading, "px": px, "far_m": far_m, "views": [], "ids": {}}
 	for oid in ids:
@@ -113,12 +114,14 @@ func _run() -> void:
 		cam.fov = views[k][2]
 		cam.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(-heading - y)) * Basis(Vector3.RIGHT, deg_to_rad(p)), eye)
 		var keep := [env.fog_enabled, env.glow_enabled, env.tonemap_mode, env.background_mode, env.background_color]
-		for pass_name in ["beauty", "depth", "id"]:
+		for pass_name in ["beauty", "depth", "id", "crowns"]:
 			for g: GeometryInstance3D in geo:
 				if pass_name == "beauty":
 					g.material_override = saved[g]
 				elif pass_name == "depth":
-					g.material_override = depth if not _crown(g) else black
+					g.material_override = depth
+				elif pass_name == "crowns":
+					g.material_override = white if _crown(g) else black
 				else:
 					var oid := str(g.get_meta("obj_id", ""))
 					g.material_override = id_mats[oid] if oid != "" else black

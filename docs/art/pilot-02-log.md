@@ -47,3 +47,4 @@
 | 30 | 12-01 01:45 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 9 (yaw 90.0, pitch -55.0): стиль B3 (img2img 0.95) | 1 | 0.079 | 2.370 | ok → v9/ (1 файл.) |
 | 31 | 12-01 01:45 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 10 (yaw 180.0, pitch -55.0): стиль B3 (img2img 0.95) | 1 | 0.079 | 2.449 | ok → v10/ (1 файл.) |
 | 32 | 12-01 01:45 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 11 (yaw 270.0, pitch -55.0): стиль B3 (img2img 0.95) | 1 | 0.079 | 2.528 | ok → v11/ (1 файл.) |
+| 33 | 12-01 01:45 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-1 вид 12 (yaw 0.0, pitch 60.0): стиль B3 (img2img 0.95) | 1 | 0.079 | 2.607 | ok → v12/ (1 файл.) |

@@ -49,12 +49,22 @@ def prep(d: Path) -> None:
         idp = np.asarray(Image.open(f"{base}_id.png").convert("RGB"), dtype=np.int32)
         bea = np.asarray(Image.open(f"{base}_beauty.png").convert("L"), dtype=np.float32) / 255.0
         idk = idp[..., 0] * 65536 + idp[..., 1] * 256 + idp[..., 2]
+        cp = Path(f"{base}_crowns.png")
+        crown = np.asarray(Image.open(cp).convert("L")) > 127 if cp.exists() else np.zeros_like(dep, bool)
+        crown_zone = ndimage.binary_dilation(crown, iterations=12)
+        if crown.any():                     # tree crowns: only a soft blob in the depth (real trees get painted there)
+            soft = ndimage.gaussian_filter(dep, 18)
+            dep = np.where(crown_zone, soft, dep)
+            Image.fromarray((dep * 255).astype(np.uint8)).save(f"{base}_depthc.png")
+        else:
+            Image.fromarray((dep * 255).astype(np.uint8)).save(f"{base}_depthc.png")
         e1 = _edges(dep, 0.10)
         e2 = (np.abs(np.diff(idk, axis=0, prepend=idk[:1])) + np.abs(np.diff(idk, axis=1, prepend=idk[:, :1]))) > 0
         e3 = _edges(ndimage.gaussian_filter(bea, 1.0), 0.35) & (dep > 0.02)   # blockout outlines; not in the sky
         sky = dep <= 0.004
         e4 = sky ^ ndimage.binary_erosion(sky, iterations=1)                    # the skyline
-        edge = ndimage.binary_dilation((e1 & ~ndimage.binary_dilation(sky, iterations=2)) | e2 | e3 | e4, iterations=1)
+        edge = (e1 & ~ndimage.binary_dilation(sky, iterations=2)) | e2 | e3 | e4
+        edge = ndimage.binary_dilation(edge & ~crown_zone, iterations=1)
         Image.fromarray((edge * 255).astype(np.uint8)).save(f"{base}_canny.png")
         print("canny", base.name)
 
@@ -76,7 +86,9 @@ def paint(d: Path, style_path: Path, only: list[int]) -> None:
             continue
         base = d / f"{v['vp']}_v{k}"
         prompt = st["prompt"] + (" " + st["view_hints"].get(str(k), "") if st.get("view_hints") else "")
-        controls = [{"control_image_url": _data_uri(Path(f"{base}_depth.png")), "control_mode": "depth",
+        if str(k) in st.get("view_prompts", {}):     # looking down / up: its own prompt (no walls on the ground)
+            prompt = st["view_prompts"][str(k)]
+        controls = [{"control_image_url": _data_uri(Path(f"{base}_depthc.png")), "control_mode": "depth",
                      "conditioning_scale": st.get("depth_scale", 0.6), "end_percentage": st.get("depth_end", 0.8)}]
         if st.get("canny_scale", 0) > 0:
             controls.append({"control_image_url": _data_uri(Path(f"{base}_canny.png")), "control_mode": "canny",
@@ -89,7 +101,7 @@ def paint(d: Path, style_path: Path, only: list[int]) -> None:
         if st.get("img2img"):                       # restyle the blockout render itself (its light and colours)
             model = "fal-ai/flux-general/image-to-image"
             payload["image_url"] = _data_uri(Path(f"{base}_beauty.png"))
-            payload["strength"] = st["img2img"]
+            payload["strength"] = st.get("view_strength", {}).get(str(k), st["img2img"])
             payload.pop("image_size")
         if st.get("style_image"):
             payload["ip_adapters"] = [{"path": "XLabs-AI/flux-ip-adapter", "image_encoder_path": "openai/clip-vit-large-patch14",
