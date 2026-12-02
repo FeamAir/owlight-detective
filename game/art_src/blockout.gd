@@ -1636,7 +1636,7 @@ func footprint(c: Vector2, dir: Vector2, ridge: Material, sole_m: Material, heel
 
 ## Viewpoints whose panorama is AI-painted over the blockout (brief 34, 38: art_src/painted/<panorama>.jpg). Puzzle
 ## marks must stay exact there, so they are not in the painting: the engine draws them as a layer (MARK-…).
-const PAINTED_VPS := ["VP-ALLEY-1"]
+const PAINTED_VPS := ["VP-GATE-1", "VP-GATE-2", "VP-ALLEY-1", "VP-ALLEY-2", "VP-PATH-1", "VP-PIER-1"]
 
 
 func _fork_tracks() -> void:
