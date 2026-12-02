@@ -58,7 +58,9 @@
   },
   "martha_gate@VP-GATE-1": {
    "character": "fig_martha",
-   "light": "standing on a country road by iron gates at golden hour, warm low sunlight from the right, long soft shadows"
+   "light": "standing on a country road by iron gates at golden hour, warm low sunlight from the right, long soft shadows",
+   "denoise": 0.45,
+   "face_keep": 0.4
   },
   "car_gate@VP-GATE-1": {
    "character": "car",

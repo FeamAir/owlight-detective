@@ -107,8 +107,8 @@ sprites:
   vp: VP-GATE-1
   image: car_gate@VP-GATE-1
   tap: true
-  yaw: 291.35
-  pitch: -6.83
+  yaw: 291.95
+  pitch: -8.63
   width_deg: 32.41
   height_deg: 16.57
   dist: 7.2

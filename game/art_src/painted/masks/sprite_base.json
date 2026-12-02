@@ -1,0 +1,82 @@
+{
+ "veronica_stairs@VP-HALL-1": {
+  "yaw": 71.07,
+  "pitch": -14.94,
+  "stamp": 0
+ },
+ "veronica_phone@VP-HALL-1": {
+  "yaw": 23.4,
+  "pitch": -6.28,
+  "stamp": 0
+ },
+ "martha_hall@VP-HALL-1": {
+  "yaw": 291.0,
+  "pitch": -14.62,
+  "stamp": 0
+ },
+ "felix_corr@VP-CORR-1": {
+  "yaw": 187.9,
+  "pitch": -12.71,
+  "stamp": 0
+ },
+ "martha_corr@VP-CORR-1": {
+  "yaw": 335.29,
+  "pitch": -24.98,
+  "stamp": 0
+ },
+ "martha_kit@VP-KIT-1": {
+  "yaw": 300.88,
+  "pitch": -6.09,
+  "stamp": 0
+ },
+ "martha_gate@VP-GATE-1": {
+  "yaw": 314.84,
+  "pitch": -7.01,
+  "stamp": 1796214514.3249788
+ },
+ "car_gate@VP-GATE-1": {
+  "yaw": 291.35,
+  "pitch": -6.83,
+  "stamp": 1796214516.7689788
+ },
+ "veronica_fount@VP-ALLEY-1": {
+  "yaw": 34.69,
+  "pitch": -6.05,
+  "stamp": 1796214520.0409791
+ },
+ "veronica_fount@VP-ALLEY-2": {
+  "yaw": 176.69,
+  "pitch": -4.07,
+  "stamp": 1796214520.6329792
+ },
+ "felix_fount@VP-ALLEY-1": {
+  "yaw": 48.43,
+  "pitch": -5.54,
+  "stamp": 1796214521.2569792
+ },
+ "felix_fount@VP-ALLEY-2": {
+  "yaw": 184.61,
+  "pitch": -3.5,
+  "stamp": 1796214521.896979
+ },
+ "martha_porch@VP-ALLEY-1": {
+  "yaw": 339.68,
+  "pitch": -3.3,
+  "stamp": 1796214522.192979
+ },
+ "martha_porch@VP-ALLEY-2": {
+  "yaw": 116.05,
+  "pitch": -3.82,
+  "stamp": 1796214522.396979
+ },
+ "car_porch@VP-ALLEY-1": {
+  "yaw": 347.15,
+  "pitch": -3.08,
+  "stamp": 1796214522.8529792
+ },
+ "car_porch@VP-ALLEY-2": {
+  "yaw": 121.22,
+  "pitch": -3.38,
+  "stamp": 1796214523.4929793
+ }
+}

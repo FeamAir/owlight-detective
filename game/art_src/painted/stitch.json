@@ -9,8 +9,8 @@
   "SEAM_POW": 8,
   "BORDER": 28,
   "SKIP_VIEWS": "12,14,15,16,17",
-  "VIEW_BOOST": "0:400",
-  "why": "view 0 (seed 9) is the one with the four gate piers and medallions where the GATE-01 sign overlays are"
+  "VIEW_BOOST": "0:6",
+  "why": "views 0, 1, 7 two-step: piers and medallions exactly under the GATE-01 overlays, no soft seam left of the gate; view 7 got a third Kontext pass (tree crowns, not metal)"
  },
  "VP-GATE-2": {
   "SEAM_POW": 8,
@@ -21,7 +21,9 @@
  "VP-ALLEY-2": {
   "SEAM_POW": 8,
   "BORDER": 28,
-  "SKIP_VIEWS": "12,14,15,16,17"
+  "SKIP_VIEWS": "12,14,15,16,17",
+  "VIEW_BOOST": "3:6,4:12,5:6",
+  "why": "views 3–5 two-step: flux-general img2img 0.9 with depth+canny (exact layout) → Kontext realism pass; fountain, tower, wing where the blockout has them"
  },
  "VP-PATH-1": {
   "SEAM_POW": 8,
@@ -32,7 +34,8 @@
   "SEAM_POW": 8,
   "BORDER": 28,
   "SKIP_VIEWS": "12,14,15,16,17",
-  "VIEW_BOOST": "0:20",
-  "why": "view 0 seed 31: lifebuoy on the left post and rod on the right railing where their hotspots are"
- }
+  "VIEW_BOOST": "",
+  "why": "views 0, 1, 2, 7 two-step (lifebuoy, rod, hut, railings where the blockout has them); view 1 second pass without the extra hut; down views 8, 9 kept from the first painting (two-step down views drew a second pier)"
+ },
+ "_method_two_step": "round 2: views that must match the blockout exactly are made in two steps — flux-general/image-to-image (strength 0.9, ControlNet Union depth 0.75 + canny 0.55) over the blockout render, then FLUX Kontext [pro] 'make photorealistic, move nothing'. Used where neighbours must agree (no seams) and where touch zones / overlays sit."
 }

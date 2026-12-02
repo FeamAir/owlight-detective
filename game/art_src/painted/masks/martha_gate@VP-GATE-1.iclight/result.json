@@ -1,14 +1,14 @@
 {
  "images": [
   {
-   "url": "https://v3b.fal.media/files/b/0ab4ce56/uBU4LiW1-Wy6evExRD2CX.png",
+   "url": "https://v3b.fal.media/files/b/0ab4cedb/8trMblm673aIV9-wPmliy.png",
    "width": 1024,
    "height": 1024,
    "content_type": "image/png"
   }
  ],
  "timings": {
-  "inference": 5.032418511000003
+  "inference": 5.936518207000006
  },
  "seed": 13,
  "has_nsfw_concepts": [

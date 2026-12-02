@@ -1,0 +1,4 @@
+{
+ "_note": "brief 38 round 2: the painted road runs ~2° lower than the blockout's under the car; the sprite is moved so all four wheels stand on the painted road (degrees of the viewpoint; + yaw right, + pitch up).",
+ "car_gate@VP-GATE-1": {"dyaw": 0.6, "dpitch": -1.8}
+}

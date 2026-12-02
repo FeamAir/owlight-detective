@@ -182,3 +182,36 @@
 - Люди и машина во всех точках зоны 1 — модели Rodin + IC-Light v2 с постоянным сидом и описанием на персонажа (`characters_relight.json`) + `sprite_match.py`.
 - Метки головоломок рисует движок поверх росписи: следы ALLEY-01 (`MARK-ALLEY-TRACKS`), пальто и шляпа PIER-01 (`MARK-PIER-COAT`).
 - Крупные планы: 7 расписаны (`game/art_src/painted/cu/`), ключ GATE-03 перенесён на крючок росписи (`layer_rects.json`). `cu_pier_scene_v14` (поиск PIER-01) **оставлен рендером**: Kontext дважды испортил кадр (второе пальто при склейке половин, искажения) — нужен отдельный способ.
+| 168 | 12-02 12:42 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 4 (yaw 180.0, pitch 0.0): VP-ALLEY-2 вид 4 (фонтан на месте, seed 61) | 1 | 0.040 | 8.345 | ok → v4/ (1 файл.) |
+| 169 | 12-02 12:42 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 4 (yaw 180.0, pitch 0.0): VP-ALLEY-2 вид 4 (фонтан на месте, seed 73) | 1 | 0.040 | 8.385 | ok → v4/ (1 файл.) |
+| 170 | 12-02 12:45 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-2 вид 4 (yaw 180.0, pitch 0.0): VP-ALLEY-2 вид 4 (img2img + depth/canny, шаг 1) | 1 | 0.079 | 8.464 | ok → v4/ (1 файл.) |
+| 171 | 12-02 12:45 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 4: Kontext поверх img2img (шаг 2) | 1 | 0.040 | 8.504 | ok → paint_i4k/ (1 файл.) |
+| 172 | 12-02 12:46 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-2 вид 3 (yaw 135.0, pitch 0.0): VP-ALLEY-2 вид 4 (img2img + depth/canny, шаг 1) | 1 | 0.079 | 8.583 | ok → v3/ (1 файл.) |
+| 173 | 12-02 12:46 | `fal-ai/flux-general/image-to-image` | VP-ALLEY-2 вид 5 (yaw 225.0, pitch 0.0): VP-ALLEY-2 вид 4 (img2img + depth/canny, шаг 1) | 1 | 0.079 | 8.662 | ok → v5/ (1 файл.) |
+| 174 | 12-02 12:46 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 3: Kontext поверх img2img (шаг 2) | 1 | 0.040 | 8.702 | ok → paint_i3k/ (1 файл.) |
+| 175 | 12-02 12:47 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 5: Kontext поверх img2img (шаг 2) | 1 | 0.040 | 8.742 | ok → paint_i5k/ (1 файл.) |
+| 176 | 12-02 12:52 | `fal-ai/iclight-v2` | VP-GATE-1 martha_gate@VP-GATE-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 8.847 | ok → martha_gate@VP-GATE-1.iclight/ (1 файл.) |
+| 177 | 12-02 12:55 | `fal-ai/flux-general/image-to-image` | VP-GATE-1 вид 0 (yaw 0.0, pitch 0.0): VP-GATE-1 два шага (1: img2img+depth/canny) | 1 | 0.079 | 8.926 | ok → v0/ (1 файл.) |
+| 178 | 12-02 12:55 | `fal-ai/flux-general/image-to-image` | VP-GATE-1 вид 1 (yaw 45.0, pitch 0.0): VP-GATE-1 два шага (1: img2img+depth/canny) | 1 | 0.079 | 9.005 | ok → v1/ (1 файл.) |
+| 179 | 12-02 12:55 | `fal-ai/flux-general/image-to-image` | VP-GATE-1 вид 7 (yaw 315.0, pitch 0.0): VP-GATE-1 два шага (1: img2img+depth/canny) | 1 | 0.079 | 9.084 | ok → v7/ (1 файл.) |
+| 180 | 12-02 12:55 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 0: два шага (2: Kontext реализм) | 1 | 0.040 | 9.124 | ok → paint_ts2_0/ (1 файл.) |
+| 181 | 12-02 12:56 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 1: два шага (2: Kontext реализм) | 1 | 0.040 | 9.164 | ok → paint_ts2_1/ (1 файл.) |
+| 182 | 12-02 12:56 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 7: два шага (2: Kontext реализм) | 1 | 0.040 | 9.204 | ok → paint_ts2_7/ (1 файл.) |
+| 183 | 12-02 12:56 | `fal-ai/flux-general/image-to-image` | VP-PIER-1 вид 0 (yaw 0.0, pitch 0.0): VP-PIER-1 два шага (1: img2img+depth/canny) | 1 | 0.079 | 9.283 | ok → v0/ (1 файл.) |
+| 184 | 12-02 12:56 | `fal-ai/flux-general/image-to-image` | VP-PIER-1 вид 1 (yaw 45.0, pitch 0.0): VP-PIER-1 два шага (1: img2img+depth/canny) | 1 | 0.079 | 9.362 | ok → v1/ (1 файл.) |
+| 185 | 12-02 12:56 | `fal-ai/flux-general/image-to-image` | VP-PIER-1 вид 7 (yaw 315.0, pitch 0.0): VP-PIER-1 два шага (1: img2img+depth/canny) | 1 | 0.079 | 9.441 | ok → v7/ (1 файл.) |
+| 186 | 12-02 12:57 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 0: два шага (2: Kontext реализм) | 1 | 0.040 | 9.481 | ok → paint_ts2_0/ (1 файл.) |
+| 187 | 12-02 12:57 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 1: два шага (2: Kontext реализм) | 1 | 0.040 | 9.521 | ok → paint_ts2_1/ (1 файл.) |
+| 188 | 12-02 12:57 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 7: два шага (2: Kontext реализм) | 1 | 0.040 | 9.561 | ok → paint_ts2_7/ (1 файл.) |
+| 189 | 12-02 12:57 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 7: кроны вместо «металла» (правка) | 1 | 0.040 | 9.601 | ok → paint_ts3_7/ (1 файл.) |
+| 190 | 12-02 13:03 | `fal-ai/flux-general/image-to-image` | VP-PIER-1 вид 2 (yaw 90.0, pitch 0.0): VP-PIER-1 два шага (1: img2img+depth/canny) | 1 | 0.079 | 9.680 | ok → v2/ (1 файл.) |
+| 191 | 12-02 13:03 | `fal-ai/flux-general/image-to-image` | VP-PIER-1 вид 8 (yaw 0.0, pitch -55.0): VP-PIER-1 два шага (1: img2img+depth/canny) | 1 | 0.079 | 9.759 | ok → v8/ (1 файл.) |
+| 192 | 12-02 13:03 | `fal-ai/flux-general/image-to-image` | VP-PIER-1 вид 9 (yaw 90.0, pitch -55.0): VP-PIER-1 два шага (1: img2img+depth/canny) | 1 | 0.079 | 9.838 | ok → v9/ (1 файл.) |
+| 193 | 12-02 13:03 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 2: два шага (2: Kontext реализм) | 1 | 0.040 | 9.878 | ok → paint_ts2_2/ (1 файл.) |
+| 194 | 12-02 13:03 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 8: два шага (2: Kontext реализм) | 1 | 0.040 | 9.918 | ok → paint_ts2_8/ (1 файл.) |
+| 195 | 12-02 13:04 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 9: два шага (2: Kontext реализм) | 1 | 0.040 | 9.958 | ok → paint_ts2_9/ (1 файл.) |
+| 196 | 12-02 13:10 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 1: без лишней будки (правка) | 1 | 0.040 | 9.998 | ok → paint_ts4_1/ (1 файл.) |
+
+## Раунд 2 (02.12): «фигуры как вклеенные»
+- **Два шага для точных видов:** `flux-general/image-to-image` (0,9, depth 0,75 + canny 0,55) по рендеру каркаса → Kontext «фотореализм, ничего не двигать». Расположение — как в каркасе (медианный сдвиг краёв 0–2 px), реализм — от Kontext. Так переписаны ALLEY-2 виды 3–5 (фонтан на месте, без второго навершия и бледного пятна), GATE-1 виды 0, 1, 7 (столбы и медальоны точно под оверлеями GATE-01, без мягкого шва слева), PIER-1 виды 0, 1, 2, 7 (без размытой полосы справа).
+- **Фигуры:** мягкость по детализации росписи вокруг (глубина резкости) с общей мягкостью для фигур на одном расстоянии; матовый край мягче на 1–2 px росписи, цвет за силуэтом — цвет фигуры (без тёмного контура); подсветка края светом фона сильнее; контактная тень вдоль нижнего контура (колёса, подошвы); машина на GATE-1 опущена на нарисованную дорогу (`VP-GATE-1_sprite_place.json`); Марта на GATE-1 — IC-Light слабее (0,45) + 40 % лица из 3D-рендера.
