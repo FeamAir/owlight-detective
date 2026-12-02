@@ -166,6 +166,11 @@ def _sample(img: np.ndarray, dirs: np.ndarray, yaw: float, pitch: float, fov: fl
     return c, w
 
 
+def _smooth(x: np.ndarray, a: float, b: float) -> np.ndarray:
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
 def _dirs(W: int) -> np.ndarray:
     H = W // 2
     u = (np.arange(W) + 0.5) / W
@@ -185,9 +190,20 @@ def stitch(d: Path, out_path: Path, width: int, sub: str = "paint", gain_match: 
         if p.exists() and e["k"] not in SKIP:
             imgs[e["k"]] = np.asarray(Image.open(p).convert("RGB"), dtype=np.float32)
     samples = {}
+    pitch_px = np.degrees(np.arcsin(np.clip(dirs[..., 1], -1, 1)))
     for e in v["views"]:
         if e["k"] in imgs:
-            samples[e["k"]] = _sample(imgs[e["k"]], dirs, e["yaw"], e["pitch"], e["fov"])
+            c, w = _sample(imgs[e["k"]], dirs, e["yaw"], e["pitch"], e["fov"])
+            # rings have priority by pitch: the level ring owns the band ±35°, the upper / lower rings only beyond,
+            # the straight-down view only near the nadir — fewer ghosts where two paintings disagree
+            p0 = e["pitch"]
+            if p0 >= 30:
+                w = w * _smooth(pitch_px, 30.0, 42.0)
+            elif -70 < p0 <= -30:
+                w = w * _smooth(-pitch_px, 33.0, 45.0)
+            elif p0 <= -70:
+                w = w * _smooth(-pitch_px, 62.0, 75.0)
+            samples[e["k"]] = (c, w)
     gains = {k: np.ones(3) for k in samples}
     if gain_match and len(samples) > 1:
         # per-view colour gain so the overlaps agree (a few rounds of averaging towards the neighbours)
