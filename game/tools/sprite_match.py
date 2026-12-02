@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Brief 38: people, the car and puzzle marks must look like PART of an AI-painted panorama, not pasted on it.
+
+For every viewpoint with a painted panorama (art_src/painted/<panorama>.jpg) this post-processes what the engine lays
+over it, against the painting around each sprite:
+
+  people   assets/people/<sprite>@<VP>.png (render_people.sh keeps the raw render and the silhouette in
+           art_src/painted/masks/): softness and grain of the painting (it is ~11 px/deg, the sprites 24), light and
+           colour pulled to the painting around the figure (luminance gain, warm/cool cast, contrast), a soft matte
+           edge, a contact shadow at the feet, the cast shadow tinted and softened, haze with distance, and occlusion
+           re-derived from the painting where it differs from the blockout (art_src/painted/<VP>_occluders.json:
+           {"<sprite image>": {"ignore_blockout": true, "hide": [[[yaw, pitch], …], …]}} — yaw/pitch of the viewpoint).
+  layers   assets/layers/MARK-*@VP-… (puzzle marks the engine draws exactly): pressed into the painted ground —
+           the ground's own colour, darker, soft edge.
+
+  python3 game/tools/sprite_match.py people|layers|all
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import yaml
+from PIL import Image, ImageDraw
+from scipy import ndimage
+
+GAME = Path(__file__).resolve().parent.parent
+PAINTED = GAME / "art_src" / "painted"
+PX_PER_DEG_PAINT = 4096 / 360.0
+
+
+def painted_vps() -> dict:
+    vps = yaml.safe_load((GAME / "data" / "world" / "viewpoints.yaml").read_text(encoding="utf-8"))["viewpoints"]
+    return {v["id"]: PAINTED / f"{v['panorama']}.jpg" for v in vps if (PAINTED / f"{v.get('panorama')}.jpg").exists()}
+
+
+def _pano_region(pano: np.ndarray, yaw: float, pitch: float, wdeg: float, hdeg: float) -> np.ndarray:
+    H, W = pano.shape[:2]
+    x0 = int(((0.5 + (yaw - wdeg / 2) / 360.0) % 1.0) * W)
+    x1 = x0 + max(2, int(wdeg / 360.0 * W))
+    y0 = int((0.5 - (pitch + hdeg / 2) / 180.0) * H)
+    y1 = int((0.5 - (pitch - hdeg / 2) / 180.0) * H)
+    xs = np.arange(x0, x1) % W
+    return pano[max(y0, 0):min(y1, H)][:, xs]
+
+
+def _ycc(a: np.ndarray) -> np.ndarray:
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    y = 0.299 * r + 0.587 * g + 0.114 * b
+    return np.stack([y, b - y, r - y], -1)
+
+
+def _rgb(c: np.ndarray) -> np.ndarray:
+    y, cb, cr = c[..., 0], c[..., 1], c[..., 2]
+    r = cr + y
+    b = cb + y
+    g = (y - 0.299 * r - 0.114 * b) / 0.587
+    return np.stack([r, g, b], -1)
+
+
+def _polys_mask(polys: list, s: dict, w: int, h: int) -> np.ndarray:
+    m = Image.new("L", (w, h), 0)
+    d = ImageDraw.Draw(m)
+    for poly in polys:
+        pts = []
+        for yw, pt in poly:
+            dy = ((yw - s["yaw"] + 180) % 360) - 180
+            pts.append(((dy / s["width_deg"] + 0.5) * w, (0.5 - (pt - s["pitch"]) / s["height_deg"]) * h))
+        d.polygon(pts, fill=255)
+    return ndimage.gaussian_filter(np.asarray(m, np.float32) / 255.0, 0.8)
+
+
+def people() -> None:
+    vps = painted_vps()
+    sprites = yaml.safe_load((GAME / "data" / "world" / "people_sprites.yaml").read_text(encoding="utf-8"))["sprites"]
+    for vp, pano_path in vps.items():
+        pano = np.asarray(Image.open(pano_path).convert("RGB"), np.float32)
+        occl_path = PAINTED / f"{vp}_occluders.json"
+        occl = json.loads(occl_path.read_text()) if occl_path.exists() else {}
+        for s in sprites:
+            if s["vp"] != vp:
+                continue
+            name = s["image"]
+            raw_p, sil_p = PAINTED / "masks" / f"{name}.raw.png", PAINTED / "masks" / f"{name}.S.png"
+            out_p = GAME / "assets" / "people" / f"{name}.png"
+            if not raw_p.exists() or not sil_p.exists():
+                print(f"sprite_match: {name}: no raw render / silhouette — run tools/render_people.sh")
+                continue
+            o = occl.get(name, {})
+            occ_p = PAINTED / "masks" / f"{name}.occ.png"
+            base = Image.open(raw_p if o.get("ignore_blockout") else occ_p).convert("RGBA")
+            a = np.asarray(base, np.float32) / 255.0
+            rgb, alpha = a[..., :3] * 255.0, a[..., 3]
+            h, w = alpha.shape
+            sil = np.asarray(Image.open(sil_p).convert("L").resize((w, h)), np.float32) / 255.0
+            fig = (sil > 0.5) & (alpha > 0.02)
+            shadow = (alpha > 0.02) & ~fig
+            # --- the painting around the figure: below the waist (ground and wall at the same depth)
+            ring = _pano_region(pano, s["yaw"], s["pitch"] - s["height_deg"] * 0.15, s["width_deg"] * 2.2, s["height_deg"] * 1.1)
+            bg = _ycc(ring.reshape(-1, 3))
+            bg_y, bg_c = np.median(bg[:, 0]), np.median(bg[:, 1:], axis=0)
+            hf = ring.mean(-1) - ndimage.gaussian_filter(ring.mean(-1), 1.2)
+            grain = float(np.std(hf))
+            if fig.sum() < 20:
+                continue
+            c = _ycc(rgb)
+            fy, fstd = np.mean(c[fig, 0]), np.std(c[fig, 0]) + 1e-3
+            gain = float(np.clip(bg_y * 1.0 / max(fy, 1.0), 0.5, 1.45))     # as bright as its surroundings
+            con = float(np.clip(np.std(bg[:, 0]) * 0.95 / (fstd * gain), 0.9, 2.2))   # the surroundings' contrast after the exposure
+            c = c * gain                                     # exposure: luminance and chroma together
+            c[..., 0] = (c[..., 0] - fy * gain) * con + fy * gain
+            # the light's colour: a gentle cast towards the surroundings' tint (their own colours stay — no green faces)
+            c[..., 1:] = c[..., 1:] * 0.95 + np.clip(bg_c, -40, 40) * 0.18
+            # in the shade of a building the painting has no direct sun: flatten the render's sun side, less chroma
+            dark_bg = float(np.clip((90.0 - bg_y) / 50.0, 0.0, 1.0))
+            if dark_bg > 0:
+                yl = c[..., 0]
+                c[..., 0] = yl * (1 - 0.12 * dark_bg) + ndimage.gaussian_filter(yl, 3) * 0.12 * dark_bg
+                c[..., 1:] *= 1.0 - 0.05 * dark_bg
+            # haze with distance (the painting's air): a little of the surroundings' colour
+            haze = float(np.clip((s.get("dist", 10.0) - 8.0) / 150.0, 0.0, 0.08))
+            c = c * (1 - haze) + np.array([bg_y, *bg_c]) * haze
+            out = _rgb(c)
+            # --- softness of the painting: it carries ~11 px/deg, the sprite 24 → blur to the same detail, then grain
+            sig = max(0.5, (s["px"][1] / max(s["height_deg"], 1e-3)) / PX_PER_DEG_PAINT * 0.35)
+            for k in range(3):
+                out[..., k] = ndimage.gaussian_filter(out[..., k], sig)
+            rng = np.random.default_rng(abs(hash(name)) % 2**32)
+            out += rng.normal(0, min(grain * 0.25, 2.0), out.shape[:2])[..., None]   # film grain only, not the painting's texture
+            # --- matte: soft edge, no hard cut-out
+            fa = ndimage.gaussian_filter(np.where(fig, alpha, 0.0), sig * 0.9)
+            fa = np.clip(fa * 1.15, 0, 1) * (ndimage.binary_dilation(fig, iterations=2))
+            # --- cast shadow: the painting's own shade colour, soft, not black
+            shade_col = _rgb(np.array([[bg_y * 0.42, *(bg_c * 0.6)]]))[0]
+            sa = ndimage.gaussian_filter(np.where(shadow, alpha, 0.0), 2.2) * 0.7
+            # --- contact shadow / occlusion at the feet
+            rows = np.where(fig.any(1))[0]
+            cols = np.where(fig.any(0))[0]
+            yb = rows.max()
+            fw = cols.max() - cols.min() + 1
+            yy, xx = np.mgrid[0:h, 0:w]
+            cx = (cols.min() + cols.max()) / 2
+            ell = np.clip(1 - (((xx - cx) / (fw * 0.55)) ** 2 + ((yy - yb) / max(3.0, (rows.max() - rows.min()) * 0.035)) ** 2), 0, 1)
+            ca = ndimage.gaussian_filter(ell, 1.5) * 0.55
+            sa = np.clip(sa + ca * (1 - sa), 0, 0.85)
+            # composite: shadow under the figure
+            A = fa + sa * (1 - fa)
+            col = (out * fa[..., None] + shade_col * (sa * (1 - fa))[..., None]) / np.maximum(A[..., None], 1e-4)
+            # --- occlusion from the painting
+            if o.get("hide"):
+                A = A * (1 - _polys_mask(o["hide"], s, w, h))
+            res = np.dstack([np.clip(col, 0, 255), np.clip(A * 255, 0, 255)]).astype(np.uint8)
+            Image.fromarray(res, "RGBA").save(out_p, optimize=True)
+            print(f"sprite_match: {name}: gain {gain:.2f}, haze {haze:.2f}, blur {sig:.2f}px, grain {grain:.1f}"
+                  + (", painted occluders" if o else ""))
+
+
+def layers() -> None:
+    vps = painted_vps()
+    il = GAME / "data" / "world" / "item_layers.yaml"
+    if not il.exists():
+        return
+    items = (yaml.safe_load(il.read_text(encoding="utf-8")) or {}).get("items") or {}
+    for vp, pano_path in vps.items():
+        pano = np.asarray(Image.open(pano_path).convert("RGB"), np.float32)
+        for iid, ent in items.items():
+            if not iid.startswith("MARK-"):
+                continue
+            for sh in ent.get("shown_in", []):
+                if sh.get("vp") != vp:
+                    continue
+                p = GAME / "assets" / "layers" / f"{sh['image']}.png"
+                im = np.asarray(Image.open(p).convert("RGBA"), np.float32)
+                h, w = im.shape[:2]
+                ground = _pano_region(pano, sh["yaw"], sh["pitch"], sh["width_deg"], sh["height_deg"])
+                g = np.asarray(Image.fromarray(ground.astype(np.uint8)).resize((w, h), Image.BILINEAR), np.float32)
+                a = im[..., 3] / 255.0
+                lum = im[..., :3].mean(-1)
+                dark = np.clip(1.0 - lum / max(lum[a > 0.1].max() if (a > 0.1).any() else 1.0, 1.0), 0.25, 1.0)
+                col = g * (1.0 - 0.55 * dark[..., None])              # pressed into this very ground
+                aa = ndimage.gaussian_filter(a, 0.7) * 0.85
+                Image.fromarray(np.dstack([np.clip(col, 0, 255), aa * 255]).astype(np.uint8), "RGBA").save(p, optimize=True)
+                print(f"sprite_match: layer {sh['image']} pressed into the painted ground")
+
+
+if __name__ == "__main__":
+    what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if what in ("people", "all"):
+        people()
+    if what in ("layers", "all"):
+        layers()

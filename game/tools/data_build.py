@@ -792,7 +792,7 @@ def check_item_icons_and_layers(d: dict, rep: Report) -> None:
             if im.size != (ICON_PX, ICON_PX) or im.mode != "RGBA":
                 rep.err(f"item {iid}: icon {p.name} must be {ICON_PX}×{ICON_PX} RGBA, got {im.size} {im.mode}")
     for iid, ent in (d.get("item_layers") or {}).items():
-        known = iid in d["items"] or iid in d["documents"] or iid in d["snapshots"] or iid.startswith("DECOY-")
+        known = iid in d["items"] or iid in d["documents"] or iid in d["snapshots"] or iid.startswith("DECOY-") or iid.startswith("MARK-")
         if not known:
             rep.warn(f"item_layers: {iid} is not an item, document or snapshot yet (layer kept for the screens)")
         for sh in ent.get("shown_in", []):

@@ -198,17 +198,65 @@ def stitch(d: Path, out_path: Path, width: int, sub: str = "paint", gain_match: 
             # the straight-down view only near the nadir — fewer ghosts where two paintings disagree
             p0 = e["pitch"]
             if p0 >= 30:
-                w = w * _smooth(pitch_px, 30.0, 42.0)
+                w = w * (0.03 + 0.97 * _smooth(pitch_px, 26.0, 44.0))
             elif -70 < p0 <= -30:
-                w = w * _smooth(-pitch_px, 33.0, 45.0)
+                w = w * (0.03 + 0.97 * _smooth(-pitch_px, 30.0, 46.0))
             elif p0 <= -70:
-                w = w * _smooth(-pitch_px, 62.0, 75.0)
+                w = w * (0.03 + 0.97 * _smooth(-pitch_px, 60.0, 76.0))
             samples[e["k"]] = (c, w)
+    # the upper / lower / nadir views take the level ring's colour where they overlap it (mean and spread of each
+    # channel): their sky and ground then continue the level ring's instead of making a band
+    level = [e["k"] for e in v["views"] if e["k"] in samples and abs(e["pitch"]) < 30]
+    matched: set = set()
+    if level:
+        lacc = np.zeros(dirs.shape[:2] + (3,))
+        lw = np.zeros(dirs.shape[:2])
+        for k in level:
+            c, w = samples[k]
+            lacc += c * w[..., None]
+            lw += w
+        lref = lacc / np.maximum(lw[..., None], 1e-6)
+        for e in v["views"]:
+            k = e["k"]
+            if k not in samples or k in level:
+                continue
+            c, w = samples[k]
+            m = (w > 1e-5) & (lw > 1e-5)
+            if m.sum() < 2000:
+                continue
+            src, ref = c[m], lref[m]
+            sm, ss = src.mean(0), src.std(0) + 1e-3
+            rm, rs = ref.mean(0), ref.std(0) + 1e-3
+            scale = np.clip(rs / ss, 0.7, 1.4)
+            samples[k] = ((c - sm) * scale + rm, w)
+            matched.add(k)
+            print(f"  view {k}: colour to the level ring {np.round(sm).tolist()} → {np.round(rm).tolist()}")
+        # the straight-down view: to the level + lower rings around it
+        for e in v["views"]:
+            k = e["k"]
+            if k not in samples or e["pitch"] > -70:
+                continue
+            racc = np.zeros(dirs.shape[:2] + (3,))
+            rw = np.zeros(dirs.shape[:2])
+            for k2, (c2, w2) in samples.items():
+                if k2 != k:
+                    racc += c2 * w2[..., None]
+                    rw += w2
+            c, w = samples[k]
+            m = (w > 1e-5) & (rw > 1e-5)
+            if m.sum() > 2000:
+                ref = racc[m] / rw[m][..., None]
+                src = c[m]
+                samples[k] = ((c - src.mean(0)) * np.clip((ref.std(0) + 1e-3) / (src.std(0) + 1e-3), 0.7, 1.4) + ref.mean(0), w)
+                matched.add(k)
+                print(f"  view {k}: nadir colour to its neighbours")
     gains = {k: np.ones(3) for k in samples}
     if gain_match and len(samples) > 1:
         # per-view colour gain so the overlaps agree (a few rounds of averaging towards the neighbours)
         for _ in range(6):
             for k, (c, w) in samples.items():
+                if k in matched:
+                    continue
                 num = np.zeros(3)
                 den = np.zeros(3)
                 for k2, (c2, w2) in samples.items():
@@ -228,21 +276,25 @@ def stitch(d: Path, out_path: Path, width: int, sub: str = "paint", gain_match: 
         wsum += w
     eq = acc / np.maximum(wsum[..., None], 1e-6)
     holes = wsum < 1e-6
-    if holes.any() and os.environ.get("SKY_FILL", "1") == "1":
-        # the sky above the painted views: each column continues its top colour, fading to one zenith colour
+    if os.environ.get("SKY_FILL", "1") == "1":
+        # the sky above the paintings: a gradient from the painted sky at 35–50° to a deeper zenith blue; where the
+        # views thin out at their upper borders the painting fades into it (no smeared columns)
         H = eq.shape[0]
-        valid = wsum > 0.02
-        top = np.argmax(valid, axis=0)                     # first painted row of each column
-        cols = np.arange(eq.shape[1])
-        edge = np.stack([eq[np.minimum(top + 6, H - 1), cols]], 0)[0]
-        zen = np.median(edge, axis=0) * np.array([0.92, 0.97, 1.08])
-        rows = np.arange(H)[:, None]
-        t = np.clip(1.0 - (top[None, :] - rows) / 60.0, 0, 1)           # the edge colour fades out within 60 rows
-        sky = zen[None, None, :] * (1 - t[..., None] ** 0.7) + ndimage.uniform_filter1d(edge, 41, axis=0)[None, :, :] * (t[..., None] ** 0.7)
-        blend = np.clip(wsum / 0.25, 0, 1)[..., None]
-        upper = (rows < top[None, :] + 40)[..., None]
-        eq = np.where(upper, eq * blend + sky * (1 - blend), eq)
-        holes = holes & ~upper[..., 0]
+        pitch_row = 90.0 - (np.arange(H) + 0.5) / H * 180.0
+        band = (pitch_row > 35) & (pitch_row < 50)
+        sky_px = eq[band][(wsum[band] ** (1.0 / SEAM_POW) > 0.3)]
+        lum = sky_px.mean(-1) if len(sky_px) else np.array([0.0])
+        base = np.median(sky_px[lum > np.percentile(lum, 40)], axis=0) if len(sky_px) > 100 else np.array([150.0, 170.0, 200.0])
+        zen = base * np.array([0.82, 0.9, 1.04])
+        t = np.clip((pitch_row - 35.0) / 50.0, 0, 1)[:, None]
+        sky_row = base[None, :] * (1 - t) + zen[None, :] * t
+        cover = np.clip(wsum, 0, None) ** (1.0 / SEAM_POW)            # back to «how deep inside a view»
+        blend = np.clip(cover / 0.22, 0, 1)
+        blend = np.where(pitch_row[:, None] > 28, blend, 1.0)
+        blend = blend * np.clip((84.0 - pitch_row[:, None]) / 10.0, 0, 1)   # the zenith is always the gradient
+        blend = blend[..., None]
+        eq = eq * blend + sky_row[:, None, :] * (1 - blend)
+        holes = holes & (pitch_row[:, None] <= 28)
     if holes.any():
         eq[holes] = 0
     Image.fromarray(np.clip(eq, 0, 255).astype(np.uint8)).save(out_path, quality=88)

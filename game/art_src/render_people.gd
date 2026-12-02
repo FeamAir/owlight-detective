@@ -109,10 +109,12 @@ func _run() -> void:
 				Panos.show_for_view(scene, vp_id, v.get_meta("rooms", []))
 			else:
 				Panos._toggle(f, vp_id)            # art pilot 01: a model figure on some viewpoints only
-			var lit := Blockout.light_apply(scene, str(v.get_meta("light", "")))
+			var painted: bool = vp_id in Blockout.PAINTED_VPS
+			# a painted panorama: the figures take the PAINTING's light (preset figure_light), not the blockout's
+			var lit := Blockout.light_apply(scene, str(v.get_meta("figure_light", v.get_meta("light", ""))))
 			# art pilot 01, a viewpoint with its own light: the buildings cast their shadows on the figure (drawn as
 			# shadow casters only), and the figure's own shadow is caught only where it stands in the sun
-			var casters := not lit.is_empty() and not interior
+			var casters: bool = not lit.is_empty() and not interior and not painted
 			var catcher: MeshInstance3D = null
 			if casters:
 				_geo_casters(scene, geo_nodes, true)

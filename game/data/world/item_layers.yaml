@@ -106,6 +106,9 @@ items:
       image: IT-STUDY-KEY_at_keybox_at_cu_gate_keybox_open
       place: keybox
       rect: [0.4575, 0.2681, 0.0525, 0.2167]
+  MARK-ALLEY-TRACKS:
+    shown_in:
+    - {height_deg: 19.91, image: MARK-ALLEY-TRACKS_at_fork_at_VP-ALLEY-1, pitch: -18.16, place: fork, vp: VP-ALLEY-1, width_deg: 21.16, yaw: 259.67}
   SNAP-MIDNIGHT-SKETCH:
     shown_in:
     - closeup: cu_study_drawer

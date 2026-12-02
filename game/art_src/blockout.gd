@@ -329,7 +329,7 @@ static func _glb_meshes(n: Node, acc: Array) -> void:
 ## horizon to the cool lake blue, warmer fog. Returns what it changed so light_restore() puts it back.
 static func light_apply(scene: Node, preset: String) -> Dictionary:
 	var saved := {}
-	if preset != "golden":
+	if preset != "golden" and preset != "painted_alley":
 		return saved
 	var sun: DirectionalLight3D = scene.get_node("Sun")
 	var env: Environment = scene.get_node("WorldEnvironment").environment
@@ -340,6 +340,12 @@ static func light_apply(scene: Node, preset: String) -> Dictionary:
 	sun.rotation_degrees = Vector3(-17, -42, 0)
 	sun.light_color = Color("#FFC48A")
 	sun.light_energy = 1.0
+	if preset == "painted_alley":
+		# brief 38: the sun as the painted VP-ALLEY-1 has it — low in the east-south-east (walls facing south and
+		# east glow, shadows fall to the west), a warmer and stronger sky fill, as in the painting's shade
+		sun.rotation_degrees = Vector3(-15, 72, 0)
+		sun.light_color = Color("#FFB97A")
+		sun.light_energy = 1.15
 	sun.shadow_blur = 1.4
 	env.ambient_light_energy = 0.62
 	env.fog_light_color = Color("#E6CFA6")
@@ -1628,7 +1634,29 @@ func footprint(c: Vector2, dir: Vector2, ridge: Material, sole_m: Material, heel
 	drape_poly(blob(c - dir * 0.1, 0.035, 0.032, 10, int(absf(c.x * 97.0 + c.y * 31.0)), dir.angle()), 0.052, heel_m)
 
 
+## Viewpoints whose panorama is AI-painted over the blockout (brief 34, 38: art_src/painted/<panorama>.jpg). Puzzle
+## marks must stay exact there, so they are not in the painting: the engine draws them as a layer (MARK-…).
+const PAINTED_VPS := ["VP-ALLEY-1"]
+
+
 func _fork_tracks() -> void:
+	# the prints and pits of ALLEY-01: in the blockout as before (hidden for painted viewpoints), and once more as
+	# the layer MARK-ALLEY-TRACKS drawn by the engine over the painted panoramas (item_layers.yaml)
+	var keep := _geo
+	var marks := Node3D.new()
+	marks.name = "fork_marks"
+	marks.set_meta("hide_for", PAINTED_VPS)
+	_geo.add_child(marks)
+	_geo = marks
+	_fork_prints()
+	_geo = keep
+	take_begin("MARK-ALLEY-TRACKS", "fork", PAINTED_VPS, [])
+	_fork_prints()
+	take_end()
+	_fork_ruts()
+
+
+func _fork_prints() -> void:
 	var ridge := _mat2(GRAVEL.darkened(0.22), 0.9, 0.2)
 	var sole_m := _mat2(GRAVEL_DARK.darkened(0.38), 0.55, 0.45)
 	var heel_m := _mat2(GRAVEL_DARK.darkened(0.55), 0.4, 0.5)
@@ -1661,6 +1689,9 @@ func _fork_tracks() -> void:
 		drape_poly(blob(c3, 0.13, 0.11, 12, 300 + q), 0.042, pit_rim)
 		drape_poly(blob(c3, 0.1, 0.085, 12, 300 + q), 0.046, pit)
 	_obj = ""
+
+
+func _fork_ruts() -> void:
 	anchor("HS-ALLEY-GRAVEL", _gp(-7.0, -45.8, 0.05), ["VP-ALLEY-2"], 0.68)
 	# Martha's fresh tyre ruts: two tracks with pressed-up ridges along the drive, round the fountain to the wing
 	var rut_m := GRAVEL_DARK.darkened(0.3)
@@ -1934,6 +1965,7 @@ func _viewpoints() -> void:
 	vp("VP-GATE-2", 8.55, GH_DOOR_Z, 90.0, true, 0.06)             # inside the gatehouse, facing the keybox
 	vp("VP-ALLEY-1", 0.0, -46.0, 0.0)                              # south edge of the forecourt, fountain ahead
 	_vps.get_node("VP-ALLEY-1").set_meta("light", "golden")        # art pilot 01: golden hour (this viewpoint only)
+	_vps.get_node("VP-ALLEY-1").set_meta("figure_light", "painted_alley")   # brief 38: the painting's sun
 	vp("VP-ALLEY-2", -5.0, -47.0, 246.0)                           # the fork (spec 3.6 v1.4): yaw 0 down the path to the lake
 	vp("VP-PATH-1", -18.6, -42.1, 238.0)                           # on the path down, pier below ahead
 	var p := _pier_pt(1.0)

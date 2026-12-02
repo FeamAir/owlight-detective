@@ -1,0 +1,6 @@
+{
+ "_note": "brief 38: occlusion of the sprites re-derived from the painted panorama (yaw / pitch of VP-ALLEY-1, degrees). The painted fountain's left bowl, its pedestal and the far rim of the basin stand in front of Martha's car.",
+ "car_porch@VP-ALLEY-1": {"ignore_blockout": true,
+   "hide": [[[-18.9, -4.5], [-9.3, -4.5], [-10.0, -5.6], [-12.4, -6.6], [-12.6, -11], [-15.2, -11], [-15.3, -6.6], [-17.8, -5.7]],
+            [[-30, -7.4], [-20, -7.0], [-12, -6.9], [0, -7.0], [0, -14], [-30, -14]]]}
+}
