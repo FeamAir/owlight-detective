@@ -121,14 +121,14 @@ sprites:
   vp: VP-ALLEY-1
   image: veronica_fount@VP-ALLEY-1
   tap: true
-  yaw: 34.7
+  yaw: 34.69
   pitch: -6.05
-  width_deg: 6.24
-  height_deg: 14.23
+  width_deg: 6.23
+  height_deg: 14.21
   dist: 6.6
   px:
-  - 150
-  - 342
+  - 375
+  - 854
 - id: veronica_fount
   figure: fig_veronica
   anchor: NPC-FOUNT
@@ -149,14 +149,14 @@ sprites:
   vp: VP-ALLEY-1
   image: felix_fount@VP-ALLEY-1
   tap: true
-  yaw: 48.44
-  pitch: -5.55
-  width_deg: 6.13
-  height_deg: 14.83
+  yaw: 48.43
+  pitch: -5.54
+  width_deg: 6.1
+  height_deg: 14.81
   dist: 6.5
   px:
-  - 147
-  - 355
+  - 366
+  - 887
 - id: felix_fount
   figure: fig_felix
   anchor: NPC-FOUNT
@@ -179,12 +179,12 @@ sprites:
   tap: true
   yaw: 339.68
   pitch: -3.3
-  width_deg: 3.25
-  height_deg: 6.98
+  width_deg: 3.24
+  height_deg: 6.94
   dist: 13.6
   px:
-  - 78
-  - 168
+  - 195
+  - 418
 - id: martha_porch
   figure: fig_martha
   anchor: NPC-PORCH
@@ -207,12 +207,12 @@ sprites:
   tap: true
   yaw: 347.15
   pitch: -3.08
-  width_deg: 8.9
+  width_deg: 8.88
   height_deg: 7.27
   dist: 15.5
   px:
-  - 214
-  - 175
+  - 534
+  - 438
 - id: car_porch
   figure: car
   anchor: PROP-CAR-PORCH

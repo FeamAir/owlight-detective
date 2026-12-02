@@ -24,3 +24,12 @@
 | 16 | 12-02 10:36 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 8 (yaw 0.0, pitch -55.0): VP-ALLEY-1 земля (тёмный утоптанный грунт) | 1 | 0.040 | 0.640 | ok → v8/ (1 файл.) |
 | 17 | 12-02 10:36 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 9 (yaw 90.0, pitch -55.0): VP-ALLEY-1 земля (тёмный утоптанный грунт) | 1 | 0.040 | 0.680 | ok → v9/ (1 файл.) |
 | 18 | 12-02 10:37 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 13 (yaw 0.0, pitch -90.0): VP-ALLEY-1 земля (тёмный утоптанный грунт) | 1 | 0.040 | 0.720 | ok → v13/ (1 файл.) |
+| 19 | 12-02 11:00 | `fal-ai/iclight-v2` | VP-ALLEY-1 veronica_fount@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 0.825 | ok → veronica_fount@VP-ALLEY-1.iclight/ (1 файл.) |
+| 20 | 12-02 11:00 | `fal-ai/iclight-v2` | VP-ALLEY-1 felix_fount@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 0.930 | ok → felix_fount@VP-ALLEY-1.iclight/ (1 файл.) |
+| 21 | 12-02 11:00 | `fal-ai/iclight-v2` | VP-ALLEY-1 martha_porch@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.035 | ok → martha_porch@VP-ALLEY-1.iclight/ (1 файл.) |
+| 22 | 12-02 11:00 | `fal-ai/iclight-v2` | VP-ALLEY-1 car_porch@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.140 | ok → car_porch@VP-ALLEY-1.iclight/ (1 файл.) |
+| 23 | 12-02 11:01 | `fal-ai/iclight-v2` | VP-ALLEY-1 veronica_fount@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.245 | ok → veronica_fount@VP-ALLEY-1.iclight/ (1 файл.) |
+| 24 | 12-02 11:01 | `fal-ai/iclight-v2` | VP-ALLEY-1 veronica_fount@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.350 | ok → veronica_fount@VP-ALLEY-1.iclight/ (1 файл.) |
+| 25 | 12-02 11:01 | `fal-ai/iclight-v2` | VP-ALLEY-1 felix_fount@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.455 | ok → felix_fount@VP-ALLEY-1.iclight/ (1 файл.) |
+| 26 | 12-02 11:02 | `fal-ai/iclight-v2` | VP-ALLEY-1 martha_porch@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.560 | ok → martha_porch@VP-ALLEY-1.iclight/ (1 файл.) |
+| 27 | 12-02 11:02 | `fal-ai/iclight-v2` | VP-ALLEY-1 car_porch@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.665 | ok → car_porch@VP-ALLEY-1.iclight/ (1 файл.) |

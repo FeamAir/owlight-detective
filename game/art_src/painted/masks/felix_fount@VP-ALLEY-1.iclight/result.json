@@ -1,0 +1,18 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab4cc43/_S42rRLu46GH1POZO1ajJ.png",
+   "width": 1024,
+   "height": 1024,
+   "content_type": "image/png"
+  }
+ ],
+ "timings": {
+  "inference": 4.265942542999994
+ },
+ "seed": 7,
+ "has_nsfw_concepts": [
+  false
+ ],
+ "prompt": "a man in a dark suit standing in a stone courtyard at the edge of shade, warm low golden hour sunlight from the right on one side, warm bounce light from honey limestone walls, natural shadows, photorealistic"
+}

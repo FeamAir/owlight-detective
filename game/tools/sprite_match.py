@@ -91,6 +91,13 @@ def people() -> None:
             o = occl.get(name, {})
             occ_p = PAINTED / "masks" / f"{name}.occ.png"
             base = Image.open(raw_p if o.get("ignore_blockout") else occ_p).convert("RGBA")
+            relit_p = PAINTED / "masks" / f"{name}.relit.png"
+            relit = relit_p.exists() and relit_p.stat().st_mtime >= raw_p.stat().st_mtime
+            if relit:                      # pilot 02c: IC-Light's figure (colours), the render's alpha / occlusion
+                rl = np.asarray(Image.open(relit_p).convert("RGBA"), np.float32)
+                bb = np.asarray(base, np.float32)
+                bb[..., :3] = rl[..., :3]
+                base = Image.fromarray(bb.astype(np.uint8), "RGBA")
             a = np.asarray(base, np.float32) / 255.0
             rgb, alpha = a[..., :3] * 255.0, a[..., 3]
             h, w = alpha.shape
@@ -108,7 +115,9 @@ def people() -> None:
             c = _ycc(rgb)
             fy, fstd = np.mean(c[fig, 0]), np.std(c[fig, 0]) + 1e-3
             gain = float(np.clip(bg_y * 1.0 / max(fy, 1.0), 0.5, 1.45))     # as bright as its surroundings
-            con = float(np.clip(np.std(bg[:, 0]) * 0.95 / (fstd * gain), 0.9, 2.2))   # the surroundings' contrast after the exposure
+            if relit:                     # IC-Light already lit it: only a nudge (dark clothes stay dark)
+                gain = float(np.clip(gain ** 0.3, 0.85, 1.12))
+            con = float(np.clip(np.std(bg[:, 0]) * 0.95 / (fstd * gain), 0.9, 2.2)) if not relit else 1.0   # the surroundings' contrast after the exposure
             c = c * gain                                     # exposure: luminance and chroma together
             c[..., 0] = (c[..., 0] - fy * gain) * con + fy * gain
             # the light's colour: a gentle cast towards the surroundings' tint (their own colours stay — no green faces)
@@ -122,13 +131,30 @@ def people() -> None:
             # haze with distance (the painting's air): a little of the surroundings' colour
             haze = float(np.clip((s.get("dist", 10.0) - 8.0) / 150.0, 0.0, 0.08))
             c = c * (1 - haze) + np.array([bg_y, *bg_c]) * haze
+            # highlights roll off instead of clipping (pale faces)
+            yv = c[..., 0]
+            c[..., 0] = np.where(yv > 185, 185 + (yv - 185) / (1 + (yv - 185) / 70.0), yv)
             out = _rgb(c)
             # --- softness of the painting: it carries ~11 px/deg, the sprite 24 → blur to the same detail, then grain
             sig = max(0.5, (s["px"][1] / max(s["height_deg"], 1e-3)) / PX_PER_DEG_PAINT * 0.35)
+            # the head (top ~14 % of the figure) is not softened, it gets a little local contrast instead: faces read
+            rows_f = np.where(fig.any(1))[0]
+            head = np.zeros_like(fig, dtype=np.float32)
+            if len(rows_f):
+                hb = rows_f.min() + int((rows_f.max() - rows_f.min()) * 0.14)
+                head[: hb + 1] = 1.0
+                head = ndimage.gaussian_filter(head, 4) * fig
             for k in range(3):
-                out[..., k] = ndimage.gaussian_filter(out[..., k], sig)
+                soft = ndimage.gaussian_filter(out[..., k], sig)
+                sharp = out[..., k] + (out[..., k] - ndimage.gaussian_filter(out[..., k], 2.0)) * 0.35
+                out[..., k] = soft * (1 - head) + sharp * head
             rng = np.random.default_rng(abs(hash(name)) % 2**32)
-            out += rng.normal(0, min(grain * 0.25, 2.0), out.shape[:2])[..., None]   # film grain only, not the painting's texture
+            out += rng.normal(0, min(grain * 0.25, 2.0), out.shape[:2])[..., None] * (1 - head[..., None] * 0.7)   # film grain only, not the painting's texture
+            # --- light wrap: the painting's light bleeds over the figure's rim (2–3 px band), so it sits in the air
+            ring_rgb = np.median(ring.reshape(-1, 3), axis=0)
+            band = fig & ~ndimage.binary_erosion(fig, iterations=max(2, int(sig * 1.5)))
+            bandw = ndimage.gaussian_filter(band.astype(np.float32), 1.0) * fig
+            out = out * (1 - 0.35 * bandw[..., None]) + ring_rgb * 0.35 * bandw[..., None]
             # --- matte: soft edge, no hard cut-out
             fa = ndimage.gaussian_filter(np.where(fig, alpha, 0.0), sig * 0.9)
             fa = np.clip(fa * 1.15, 0, 1) * (ndimage.binary_dilation(fig, iterations=2))

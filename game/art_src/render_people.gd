@@ -146,8 +146,10 @@ func _run() -> void:
 			tv *= MARGIN
 			var vdeg := rad_to_deg(2.0 * atan(tv))
 			var hdeg := rad_to_deg(2.0 * atan(th))
-			var hpx := clampi(int(vdeg * PX_PER_DEG), 64, MAX_PX)
-			var wpx := clampi(int(hpx * th / tv), 32, MAX_PX * 2)
+			# brief 38: over a painted panorama the figure is rendered at 2.5× so faces hold after relighting / matching
+			var k_px := 2.5 if painted else 1.0
+			var hpx := clampi(int(vdeg * PX_PER_DEG * k_px), 64, int(MAX_PX * k_px))
+			var wpx := clampi(int(hpx * th / tv), 32, int(MAX_PX * 2 * k_px))
 			sv.size = Vector2i(wpx, hpx)
 			cam.fov = vdeg
 			cam.global_transform = Transform3D(bas, eye)
