@@ -172,15 +172,20 @@ def layers() -> None:
                 if sh.get("vp") != vp:
                     continue
                 p = GAME / "assets" / "layers" / f"{sh['image']}.png"
-                im = np.asarray(Image.open(p).convert("RGBA"), np.float32)
+                keep = PAINTED / "masks" / f"{sh['image']}.raw.png"       # the render as made (idempotent re-runs)
+                if not keep.exists() or keep.stat().st_mtime < p.stat().st_mtime - 1:
+                    keep.parent.mkdir(parents=True, exist_ok=True)
+                    Image.open(p).save(keep)
+                im = np.asarray(Image.open(keep).convert("RGBA"), np.float32)
                 h, w = im.shape[:2]
                 ground = _pano_region(pano, sh["yaw"], sh["pitch"], sh["width_deg"], sh["height_deg"])
                 g = np.asarray(Image.fromarray(ground.astype(np.uint8)).resize((w, h), Image.BILINEAR), np.float32)
                 a = im[..., 3] / 255.0
                 lum = im[..., :3].mean(-1)
-                dark = np.clip(1.0 - lum / max(lum[a > 0.1].max() if (a > 0.1).any() else 1.0, 1.0), 0.25, 1.0)
-                col = g * (1.0 - 0.55 * dark[..., None])              # pressed into this very ground
-                aa = ndimage.gaussian_filter(a, 0.7) * 0.85
+                top = max(np.percentile(lum[a > 0.1], 95) if (a > 0.1).any() else 1.0, 1.0)
+                rel = np.clip(lum / top, 0, 1.2)                       # ridges light, soles dark, heels darkest
+                col = g * (0.32 + 0.78 * rel[..., None])               # pressed into this very ground
+                aa = np.clip(a * 0.95, 0, 1)
                 Image.fromarray(np.dstack([np.clip(col, 0, 255), aa * 255]).astype(np.uint8), "RGBA").save(p, optimize=True)
                 print(f"sprite_match: layer {sh['image']} pressed into the painted ground")
 

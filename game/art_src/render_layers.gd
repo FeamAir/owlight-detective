@@ -13,7 +13,7 @@ extends SceneTree
 
 const Panos := preload("res://art_src/render_panos.gd")
 const PX_PER_DEG := 24.0
-const MAX_PX := 768
+const MAX_PX := 1600          # brief 38: the ALLEY-01 marks span ~90° and must stay sharp
 const MARGIN := 1.15
 
 var out_dir := ""
