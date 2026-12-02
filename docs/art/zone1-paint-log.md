@@ -33,3 +33,152 @@
 | 25 | 12-02 11:01 | `fal-ai/iclight-v2` | VP-ALLEY-1 felix_fount@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.455 | ok → felix_fount@VP-ALLEY-1.iclight/ (1 файл.) |
 | 26 | 12-02 11:02 | `fal-ai/iclight-v2` | VP-ALLEY-1 martha_porch@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.560 | ok → martha_porch@VP-ALLEY-1.iclight/ (1 файл.) |
 | 27 | 12-02 11:02 | `fal-ai/iclight-v2` | VP-ALLEY-1 car_porch@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 1.665 | ok → car_porch@VP-ALLEY-1.iclight/ (1 файл.) |
+| 28 | 12-02 11:14 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 0 (yaw 0.0, pitch 0.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 1.705 | ok → v0/ (1 файл.) |
+| 29 | 12-02 11:15 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 1 (yaw 45.0, pitch 0.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 1.745 | ok → v1/ (1 файл.) |
+| 30 | 12-02 11:15 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 2 (yaw 90.0, pitch 0.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 1.785 | ok → v2/ (1 файл.) |
+| 31 | 12-02 11:15 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 3 (yaw 135.0, pitch 0.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 1.825 | ok → v3/ (1 файл.) |
+| 32 | 12-02 11:15 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 4 (yaw 180.0, pitch 0.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 1.865 | ok → v4/ (1 файл.) |
+| 33 | 12-02 11:15 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 5 (yaw 225.0, pitch 0.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 1.905 | ok → v5/ (1 файл.) |
+| 34 | 12-02 11:16 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 6 (yaw 270.0, pitch 0.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 1.945 | ok → v6/ (1 файл.) |
+| 35 | 12-02 11:16 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 7 (yaw 315.0, pitch 0.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 1.985 | ok → v7/ (1 файл.) |
+| 36 | 12-02 11:16 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 8 (yaw 0.0, pitch -55.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 2.025 | ok → v8/ (1 файл.) |
+| 37 | 12-02 11:16 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 9 (yaw 90.0, pitch -55.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 2.065 | ok → v9/ (1 файл.) |
+| 38 | 12-02 11:16 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 10 (yaw 180.0, pitch -55.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 2.105 | ok → v10/ (1 файл.) |
+| 39 | 12-02 11:16 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 11 (yaw 270.0, pitch -55.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 2.145 | ok → v11/ (1 файл.) |
+| 40 | 12-02 11:17 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 13 (yaw 0.0, pitch -90.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 2.185 | ok → v13/ (1 файл.) |
+| 41 | 12-02 11:17 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 14 (yaw 0.0, pitch 40.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 2.225 | ok → v14/ (1 файл.) |
+| 42 | 12-02 11:17 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 15 (yaw 90.0, pitch 40.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 2.265 | ok → v15/ (1 файл.) |
+| 43 | 12-02 11:17 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 16 (yaw 180.0, pitch 40.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 2.305 | ok → v16/ (1 файл.) |
+| 44 | 12-02 11:17 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 17 (yaw 270.0, pitch 40.0): VP-GATE-1 K (зона 1) | 1 | 0.040 | 2.345 | ok → v17/ (1 файл.) |
+| 45 | 12-02 11:18 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 0 (yaw 0.0, pitch 0.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.385 | ok → v0/ (1 файл.) |
+| 46 | 12-02 11:18 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 1 (yaw 45.0, pitch 0.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.425 | ok → v1/ (1 файл.) |
+| 47 | 12-02 11:18 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 2 (yaw 90.0, pitch 0.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.465 | ok → v2/ (1 файл.) |
+| 48 | 12-02 11:18 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 3 (yaw 135.0, pitch 0.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.505 | ok → v3/ (1 файл.) |
+| 49 | 12-02 11:18 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 4 (yaw 180.0, pitch 0.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.545 | ok → v4/ (1 файл.) |
+| 50 | 12-02 11:19 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 5 (yaw 225.0, pitch 0.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.585 | ok → v5/ (1 файл.) |
+| 51 | 12-02 11:19 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 6 (yaw 270.0, pitch 0.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.625 | ok → v6/ (1 файл.) |
+| 52 | 12-02 11:19 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 7 (yaw 315.0, pitch 0.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.665 | ok → v7/ (1 файл.) |
+| 53 | 12-02 11:19 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 8 (yaw 0.0, pitch -55.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.705 | ok → v8/ (1 файл.) |
+| 54 | 12-02 11:19 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 9 (yaw 90.0, pitch -55.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.745 | ok → v9/ (1 файл.) |
+| 55 | 12-02 11:20 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 10 (yaw 180.0, pitch -55.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.785 | ok → v10/ (1 файл.) |
+| 56 | 12-02 11:20 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 11 (yaw 270.0, pitch -55.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.825 | ok → v11/ (1 файл.) |
+| 57 | 12-02 11:20 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 12 (yaw 0.0, pitch 90.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.865 | ok → v12/ (1 файл.) |
+| 58 | 12-02 11:20 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 13 (yaw 0.0, pitch -90.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.905 | ok → v13/ (1 файл.) |
+| 59 | 12-02 11:20 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 14 (yaw 0.0, pitch 40.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.945 | ok → v14/ (1 файл.) |
+| 60 | 12-02 11:21 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 15 (yaw 90.0, pitch 40.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 2.985 | ok → v15/ (1 файл.) |
+| 61 | 12-02 11:21 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 16 (yaw 180.0, pitch 40.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 3.025 | ok → v16/ (1 файл.) |
+| 62 | 12-02 11:21 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 17 (yaw 270.0, pitch 40.0): VP-GATE-2 K (зона 1) | 1 | 0.040 | 3.065 | ok → v17/ (1 файл.) |
+| 63 | 12-02 11:21 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 0 (yaw 0.0, pitch 0.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.105 | ok → v0/ (1 файл.) |
+| 64 | 12-02 11:22 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 1 (yaw 45.0, pitch 0.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.145 | ok → v1/ (1 файл.) |
+| 65 | 12-02 11:22 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 2 (yaw 90.0, pitch 0.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.185 | ok → v2/ (1 файл.) |
+| 66 | 12-02 11:22 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 3 (yaw 135.0, pitch 0.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.225 | ok → v3/ (1 файл.) |
+| 67 | 12-02 11:22 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 4 (yaw 180.0, pitch 0.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.265 | ok → v4/ (1 файл.) |
+| 68 | 12-02 11:22 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 5 (yaw 225.0, pitch 0.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.305 | ok → v5/ (1 файл.) |
+| 69 | 12-02 11:23 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 6 (yaw 270.0, pitch 0.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.345 | ok → v6/ (1 файл.) |
+| 70 | 12-02 11:23 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 7 (yaw 315.0, pitch 0.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.385 | ok → v7/ (1 файл.) |
+| 71 | 12-02 11:23 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 8 (yaw 0.0, pitch -55.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.425 | ok → v8/ (1 файл.) |
+| 72 | 12-02 11:23 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 9 (yaw 90.0, pitch -55.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.465 | ok → v9/ (1 файл.) |
+| 73 | 12-02 11:23 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 10 (yaw 180.0, pitch -55.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.505 | ok → v10/ (1 файл.) |
+| 74 | 12-02 11:24 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 11 (yaw 270.0, pitch -55.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.545 | ok → v11/ (1 файл.) |
+| 75 | 12-02 11:24 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 13 (yaw 0.0, pitch -90.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.585 | ok → v13/ (1 файл.) |
+| 76 | 12-02 11:24 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 14 (yaw 0.0, pitch 40.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.625 | ok → v14/ (1 файл.) |
+| 77 | 12-02 11:24 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 15 (yaw 90.0, pitch 40.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.665 | ok → v15/ (1 файл.) |
+| 78 | 12-02 11:24 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 16 (yaw 180.0, pitch 40.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.705 | ok → v16/ (1 файл.) |
+| 79 | 12-02 11:25 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 17 (yaw 270.0, pitch 40.0): VP-ALLEY-2 K (зона 1) | 1 | 0.040 | 3.745 | ok → v17/ (1 файл.) |
+| 80 | 12-02 11:25 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 0 (yaw 0.0, pitch 0.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 3.785 | ok → v0/ (1 файл.) |
+| 81 | 12-02 11:25 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 1 (yaw 45.0, pitch 0.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 3.825 | ok → v1/ (1 файл.) |
+| 82 | 12-02 11:25 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 2 (yaw 90.0, pitch 0.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 3.865 | ok → v2/ (1 файл.) |
+| 83 | 12-02 11:25 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 3 (yaw 135.0, pitch 0.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 3.905 | ok → v3/ (1 файл.) |
+| 84 | 12-02 11:25 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 4 (yaw 180.0, pitch 0.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 3.945 | ok → v4/ (1 файл.) |
+| 85 | 12-02 11:26 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 5 (yaw 225.0, pitch 0.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 3.985 | ok → v5/ (1 файл.) |
+| 86 | 12-02 11:26 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 6 (yaw 270.0, pitch 0.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.025 | ok → v6/ (1 файл.) |
+| 87 | 12-02 11:26 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 7 (yaw 315.0, pitch 0.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.065 | ok → v7/ (1 файл.) |
+| 88 | 12-02 11:26 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 8 (yaw 0.0, pitch -55.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.105 | ok → v8/ (1 файл.) |
+| 89 | 12-02 11:26 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 9 (yaw 90.0, pitch -55.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.145 | ok → v9/ (1 файл.) |
+| 90 | 12-02 11:27 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 10 (yaw 180.0, pitch -55.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.185 | ok → v10/ (1 файл.) |
+| 91 | 12-02 11:27 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 11 (yaw 270.0, pitch -55.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.225 | ok → v11/ (1 файл.) |
+| 92 | 12-02 11:27 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 13 (yaw 0.0, pitch -90.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.265 | ok → v13/ (1 файл.) |
+| 93 | 12-02 11:27 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 14 (yaw 0.0, pitch 40.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.305 | ok → v14/ (1 файл.) |
+| 94 | 12-02 11:27 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 15 (yaw 90.0, pitch 40.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.345 | ok → v15/ (1 файл.) |
+| 95 | 12-02 11:27 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 16 (yaw 180.0, pitch 40.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.385 | ok → v16/ (1 файл.) |
+| 96 | 12-02 11:28 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 17 (yaw 270.0, pitch 40.0): VP-PATH-1 K (зона 1) | 1 | 0.040 | 4.425 | ok → v17/ (1 файл.) |
+| 97 | 12-02 11:28 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 0 (yaw 0.0, pitch 0.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.465 | ok → v0/ (1 файл.) |
+| 98 | 12-02 11:28 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 1 (yaw 45.0, pitch 0.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.505 | ok → v1/ (1 файл.) |
+| 99 | 12-02 11:28 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 2 (yaw 90.0, pitch 0.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.545 | ok → v2/ (1 файл.) |
+| 100 | 12-02 11:28 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 3 (yaw 135.0, pitch 0.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.585 | ok → v3/ (1 файл.) |
+| 101 | 12-02 11:29 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 4 (yaw 180.0, pitch 0.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.625 | ok → v4/ (1 файл.) |
+| 102 | 12-02 11:29 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 5 (yaw 225.0, pitch 0.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.665 | ok → v5/ (1 файл.) |
+| 103 | 12-02 11:29 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 6 (yaw 270.0, pitch 0.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.705 | ok → v6/ (1 файл.) |
+| 104 | 12-02 11:29 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 7 (yaw 315.0, pitch 0.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.745 | ok → v7/ (1 файл.) |
+| 105 | 12-02 11:29 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 8 (yaw 0.0, pitch -55.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.785 | ok → v8/ (1 файл.) |
+| 106 | 12-02 11:29 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 9 (yaw 90.0, pitch -55.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.825 | ok → v9/ (1 файл.) |
+| 107 | 12-02 11:30 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 10 (yaw 180.0, pitch -55.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.865 | ok → v10/ (1 файл.) |
+| 108 | 12-02 11:30 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 11 (yaw 270.0, pitch -55.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.905 | ok → v11/ (1 файл.) |
+| 109 | 12-02 11:30 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 13 (yaw 0.0, pitch -90.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.945 | ok → v13/ (1 файл.) |
+| 110 | 12-02 11:30 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 14 (yaw 0.0, pitch 40.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 4.985 | ok → v14/ (1 файл.) |
+| 111 | 12-02 11:30 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 15 (yaw 90.0, pitch 40.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 5.025 | ok → v15/ (1 файл.) |
+| 112 | 12-02 11:30 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 16 (yaw 180.0, pitch 40.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 5.065 | ok → v16/ (1 файл.) |
+| 113 | 12-02 11:31 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 17 (yaw 270.0, pitch 40.0): VP-PIER-1 K (зона 1) | 1 | 0.040 | 5.105 | ok → v17/ (1 файл.) |
+| 114 | 12-02 11:45 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 3 (yaw 135.0, pitch 0.0): VP-GATE-1 K2 (без лишних домов) | 1 | 0.040 | 5.145 | ok → v3/ (1 файл.) |
+| 115 | 12-02 11:45 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 4 (yaw 180.0, pitch 0.0): VP-GATE-1 K2 (без лишних домов) | 1 | 0.040 | 5.185 | ok → v4/ (1 файл.) |
+| 116 | 12-02 11:45 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 5 (yaw 225.0, pitch 0.0): VP-GATE-1 K2 (без лишних домов) | 1 | 0.040 | 5.225 | ok → v5/ (1 файл.) |
+| 117 | 12-02 11:45 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 6 (yaw 270.0, pitch 0.0): VP-GATE-1 K2 (без лишних домов) | 1 | 0.040 | 5.265 | ok → v6/ (1 файл.) |
+| 118 | 12-02 11:45 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 7 (yaw 315.0, pitch 0.0): VP-GATE-1 K2 (без лишних домов) | 1 | 0.040 | 5.305 | ok → v7/ (1 файл.) |
+| 119 | 12-02 11:46 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 0 (yaw 0.0, pitch 0.0): VP-ALLEY-2 K2 (без лишних домов) | 1 | 0.040 | 5.345 | ok → v0/ (1 файл.) |
+| 120 | 12-02 11:46 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 6 (yaw 270.0, pitch 0.0): VP-ALLEY-2 K2 (без лишних домов) | 1 | 0.040 | 5.385 | ok → v6/ (1 файл.) |
+| 121 | 12-02 11:46 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 7 (yaw 315.0, pitch 0.0): VP-ALLEY-2 K2 (без лишних домов) | 1 | 0.040 | 5.425 | ok → v7/ (1 файл.) |
+| 122 | 12-02 11:46 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 0 (yaw 0.0, pitch 0.0): VP-PATH-1 K2 (без лишних домов) | 1 | 0.040 | 5.465 | ok → v0/ (1 файл.) |
+| 123 | 12-02 11:46 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 1 (yaw 45.0, pitch 0.0): VP-PATH-1 K2 (без лишних домов) | 1 | 0.040 | 5.505 | ok → v1/ (1 файл.) |
+| 124 | 12-02 11:47 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 2 (yaw 90.0, pitch 0.0): VP-PATH-1 K2 (без лишних домов) | 1 | 0.040 | 5.545 | ok → v2/ (1 файл.) |
+| 125 | 12-02 11:47 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 6 (yaw 270.0, pitch 0.0): VP-PATH-1 K2 (без лишних домов) | 1 | 0.040 | 5.585 | ok → v6/ (1 файл.) |
+| 126 | 12-02 11:47 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 0 (yaw 0.0, pitch 0.0): VP-PIER-1 K2 (без лишних домов) | 1 | 0.040 | 5.625 | ok → v0/ (1 файл.) |
+| 127 | 12-02 11:47 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 1 (yaw 45.0, pitch 0.0): VP-PIER-1 K2 (без лишних домов) | 1 | 0.040 | 5.665 | ok → v1/ (1 файл.) |
+| 128 | 12-02 11:47 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 2 (yaw 90.0, pitch 0.0): VP-PIER-1 K2 (без лишних домов) | 1 | 0.040 | 5.705 | ok → v2/ (1 файл.) |
+| 129 | 12-02 11:48 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 8 (yaw 0.0, pitch -55.0): VP-PIER-1 K2 (без лишних домов) | 1 | 0.040 | 5.745 | ok → v8/ (1 файл.) |
+| 130 | 12-02 12:08 | `fal-ai/iclight-v2` | VP-GATE-1 martha_gate@VP-GATE-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 5.850 | ok → martha_gate@VP-GATE-1.iclight/ (1 файл.) |
+| 131 | 12-02 12:08 | `fal-ai/iclight-v2` | VP-GATE-1 car_gate@VP-GATE-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 5.955 | ok → car_gate@VP-GATE-1.iclight/ (1 файл.) |
+| 132 | 12-02 12:08 | `fal-ai/iclight-v2` | VP-ALLEY-1 veronica_fount@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 6.060 | ok → veronica_fount@VP-ALLEY-1.iclight/ (1 файл.) |
+| 133 | 12-02 12:08 | `fal-ai/iclight-v2` | VP-ALLEY-1 felix_fount@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 6.165 | ok → felix_fount@VP-ALLEY-1.iclight/ (1 файл.) |
+| 134 | 12-02 12:08 | `fal-ai/iclight-v2` | VP-ALLEY-1 martha_porch@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 6.270 | ok → martha_porch@VP-ALLEY-1.iclight/ (1 файл.) |
+| 135 | 12-02 12:08 | `fal-ai/iclight-v2` | VP-ALLEY-1 car_porch@VP-ALLEY-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 6.375 | ok → car_porch@VP-ALLEY-1.iclight/ (1 файл.) |
+| 136 | 12-02 12:08 | `fal-ai/iclight-v2` | VP-ALLEY-2 veronica_fount@VP-ALLEY-2: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 6.480 | ok → veronica_fount@VP-ALLEY-2.iclight/ (1 файл.) |
+| 137 | 12-02 12:09 | `fal-ai/iclight-v2` | VP-ALLEY-2 felix_fount@VP-ALLEY-2: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 6.585 | ok → felix_fount@VP-ALLEY-2.iclight/ (1 файл.) |
+| 138 | 12-02 12:09 | `fal-ai/iclight-v2` | VP-ALLEY-2 martha_porch@VP-ALLEY-2: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 6.690 | ok → martha_porch@VP-ALLEY-2.iclight/ (1 файл.) |
+| 139 | 12-02 12:09 | `fal-ai/iclight-v2` | VP-ALLEY-2 car_porch@VP-ALLEY-2: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 6.795 | ok → car_porch@VP-ALLEY-2.iclight/ (1 файл.) |
+| 140 | 12-02 12:11 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 0 (yaw 0.0, pitch 0.0): VP-GATE-2 K2 (ящик для ключей) | 1 | 0.040 | 6.835 | ok → v0/ (1 файл.) |
+| 141 | 12-02 12:11 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 7 (yaw 315.0, pitch 0.0): VP-GATE-2 K2 (ящик для ключей) | 1 | 0.040 | 6.875 | ok → v7/ (1 файл.) |
+| 142 | 12-02 12:14 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 0 (yaw 0.0, pitch 0.0): VP-GATE-1 вид 0 (точнее ворота, seed 5) | 1 | 0.040 | 6.915 | ok → v0/ (1 файл.) |
+| 143 | 12-02 12:14 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 0 (yaw 0.0, pitch 0.0): VP-GATE-1 вид 0 (точнее ворота, seed 9) | 1 | 0.040 | 6.955 | ok → v0/ (1 файл.) |
+| 144 | 12-02 12:19 | `fal-ai/flux-pro/kontext` | Крупный план cu_gate_pillars: роспись Kontext | 1 | 0.040 | 6.995 | ok → cu_gate_pillars/ (1 файл.) |
+| 145 | 12-02 12:19 | `fal-ai/flux-pro/kontext` | Крупный план cu_gate_recorder: роспись Kontext | 1 | 0.040 | 7.035 | ok → cu_gate_recorder/ (1 файл.) |
+| 146 | 12-02 12:19 | `fal-ai/flux-pro/kontext` | Крупный план cu_gate_weatherrec: роспись Kontext | 1 | 0.040 | 7.075 | ok → cu_gate_weatherrec/ (1 файл.) |
+| 147 | 12-02 12:20 | `fal-ai/flux-pro/kontext` | Крупный план cu_gate_keybox_open: роспись Kontext | 1 | 0.040 | 7.115 | ok → cu_gate_keybox_open/ (1 файл.) |
+| 148 | 12-02 12:20 | `fal-ai/flux-pro/kontext` | Крупный план cu_alley_fountain: роспись Kontext | 1 | 0.040 | 7.155 | ok → cu_alley_fountain/ (1 файл.) |
+| 149 | 12-02 12:20 | `fal-ai/flux-pro/kontext` | Крупный план cu_alley_barrel: роспись Kontext | 1 | 0.040 | 7.195 | ok → cu_alley_barrel/ (1 файл.) |
+| 150 | 12-02 12:20 | `fal-ai/flux-pro/kontext` | Крупный план cu_alley_terrace: роспись Kontext | 1 | 0.040 | 7.235 | ok → cu_alley_terrace/ (1 файл.) |
+| 151 | 12-02 12:20 | `fal-ai/flux-pro/kontext` | Крупный план cu_pier_scene_v14: роспись Kontext | 1 | 0.040 | 7.275 | ok → cu_pier_scene_v14/ (1 файл.) |
+| 152 | 12-02 12:21 | `fal-ai/flux-pro/kontext` | Крупный план cu_gate_keybox_open: роспись Kontext (правка) | 1 | 0.040 | 7.315 | ok → r2_cu_gate_keybox_open/ (1 файл.) |
+| 153 | 12-02 12:21 | `fal-ai/flux-pro/kontext` | Крупный план cu_alley_barrel: роспись Kontext (правка) | 1 | 0.040 | 7.355 | ok → r2_cu_alley_barrel/ (1 файл.) |
+| 154 | 12-02 12:22 | `fal-ai/flux-pro/kontext` | Крупный план pier0: роспись Kontext (правка) | 1 | 0.040 | 7.395 | ok → r2_pier0/ (1 файл.) |
+| 155 | 12-02 12:22 | `fal-ai/flux-pro/kontext` | Крупный план pier1: роспись Kontext (правка) | 1 | 0.040 | 7.435 | ok → r2_pier1/ (1 файл.) |
+| 156 | 12-02 12:23 | `fal-ai/flux-pro/kontext` | cu_gate_keybox_open: убрать ключи (правка) | 1 | 0.040 | 7.475 | ok → r3_kb/ (1 файл.) |
+| 157 | 12-02 12:23 | `fal-ai/flux-pro/kontext` | cu_alley_barrel: вода естественная (правка) | 1 | 0.040 | 7.515 | ok → r3_bar/ (1 файл.) |
+| 158 | 12-02 12:24 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 0 (yaw 0.0, pitch 0.0): VP-PIER-1 вид 0 (спасательный круг, удочка, будка; seed 31) | 1 | 0.040 | 7.555 | ok → v0/ (1 файл.) |
+| 159 | 12-02 12:25 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 0 (yaw 0.0, pitch 0.0): VP-PIER-1 вид 0 (спасательный круг, удочка, будка; seed 47) | 1 | 0.040 | 7.595 | ok → v0/ (1 файл.) |
+| 160 | 12-02 12:30 | `fal-ai/iclight-v2` | VP-GATE-1 martha_gate@VP-GATE-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 7.700 | ok → martha_gate@VP-GATE-1.iclight/ (1 файл.) |
+| 161 | 12-02 12:30 | `fal-ai/iclight-v2` | VP-GATE-1 car_gate@VP-GATE-1: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 7.805 | ok → car_gate@VP-GATE-1.iclight/ (1 файл.) |
+| 162 | 12-02 12:30 | `fal-ai/iclight-v2` | VP-ALLEY-2 veronica_fount@VP-ALLEY-2: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 7.910 | ok → veronica_fount@VP-ALLEY-2.iclight/ (1 файл.) |
+| 163 | 12-02 12:30 | `fal-ai/iclight-v2` | VP-ALLEY-2 felix_fount@VP-ALLEY-2: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 8.015 | ok → felix_fount@VP-ALLEY-2.iclight/ (1 файл.) |
+| 164 | 12-02 12:31 | `fal-ai/iclight-v2` | VP-ALLEY-2 martha_porch@VP-ALLEY-2: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 8.120 | ok → martha_porch@VP-ALLEY-2.iclight/ (1 файл.) |
+| 165 | 12-02 12:31 | `fal-ai/iclight-v2` | VP-ALLEY-2 car_porch@VP-ALLEY-2: перелит IC-Light v2 (1 Мп) | 1 | 0.105 | 8.225 | ok → car_porch@VP-ALLEY-2.iclight/ (1 файл.) |
+| 166 | 12-02 12:32 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 5 (yaw 225.0, pitch 0.0): VP-GATE-1 виды 5–6 (озеро вдали) | 1 | 0.040 | 8.265 | ok → v5/ (1 файл.) |
+| 167 | 12-02 12:33 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 6 (yaw 270.0, pitch 0.0): VP-GATE-1 виды 5–6 (озеро вдали) | 1 | 0.040 | 8.305 | ok → v6/ (1 файл.) |
+
+Итого по журналу (02.12): **≈ 8,31 $** из 20 $ (167 запросов). Счёт fal сверить в кабинете.
+
+## Итог зоны 1 (дневные панорамы и крупные планы)
+- Расписаны все 6 точек: VP-GATE-1, VP-GATE-2 (интерьер), VP-ALLEY-1, VP-ALLEY-2, VP-PATH-1, VP-PIER-1 — `game/art_src/painted/<панорама>.jpg`, параметры склейки — `game/art_src/painted/stitch.json`.
+- Перерисованы по видам, где Kontext сдвинул важное: GATE-1 вид 0 (4 столба и медальоны под оверлеи GATE-01; 3 сида), GATE-1 виды 3–7 и 6 (лишние дома, пруд под машиной), GATE-2 вид 0 (ящик для ключей стал дверью), ALLEY-2 0/6/7, PATH-1 0/1/2/6, PIER-1 0/1/2/8 (лишние дома, спасательный круг и удочка на местах зон).
+- Люди и машина во всех точках зоны 1 — модели Rodin + IC-Light v2 с постоянным сидом и описанием на персонажа (`characters_relight.json`) + `sprite_match.py`.
+- Метки головоломок рисует движок поверх росписи: следы ALLEY-01 (`MARK-ALLEY-TRACKS`), пальто и шляпа PIER-01 (`MARK-PIER-COAT`).
+- Крупные планы: 7 расписаны (`game/art_src/painted/cu/`), ключ GATE-03 перенесён на крючок росписи (`layer_rects.json`). `cu_pier_scene_v14` (поиск PIER-01) **оставлен рендером**: Kontext дважды испортил кадр (второе пальто при склейке половин, искажения) — нужен отдельный способ.

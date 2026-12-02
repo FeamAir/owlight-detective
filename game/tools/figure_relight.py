@@ -42,7 +42,16 @@ def _uri(im: Image.Image) -> str:
 def main() -> int:
     vp = sys.argv[1]
     only = set(sys.argv[2:])
-    cfg = json.loads((PAINTED / f"{vp}_relight.json").read_text(encoding="utf-8"))
+    # one look per character for every viewpoint (face identity): fixed seed + fixed subject text from
+    # art_src/painted/characters_relight.json; the spot only says how the light falls there
+    allc = json.loads((PAINTED / "characters_relight.json").read_text(encoding="utf-8"))
+    cfg = {}
+    for sp_name, spot in allc["spots"].items():
+        if not sp_name.endswith("@" + vp):
+            continue
+        ch = allc["characters"][spot["character"]]
+        cfg[sp_name] = {**allc.get("defaults", {}), **ch, **spot,
+                        "prompt": f"{ch['subject']}, {spot['light']}, photorealistic, natural shadows"}
     vps = yaml.safe_load((GAME / "data" / "world" / "viewpoints.yaml").read_text(encoding="utf-8"))["viewpoints"]
     pano_name = next(v["panorama"] for v in vps if v["id"] == vp)
     pano = Image.open(PAINTED / f"{pano_name}.jpg").convert("RGB")
@@ -95,6 +104,14 @@ def main() -> int:
         if c.get("mode", "direct") == "direct":
             # low denoise keeps the pose and costume exactly: take IC-Light's figure as it is (matte cloth, a real face)
             out = np.asarray(raw, np.float32).copy()
+            fk = float(c.get("face_keep", 0.0))
+            if fk > 0:                     # the face drifts between viewpoints: part of it back from the 3D render
+                rows = np.where(S.any(1))[0]
+                head = np.zeros(S.shape, np.float32)
+                head[: rows.min() + int((rows.max() - rows.min()) * 0.13) + 1] = 1.0
+                head = ndimage.gaussian_filter(head, 3) * S
+                Lm, Om = L.reshape(-1, 3)[S.ravel()].mean(0), O.reshape(-1, 3)[S.ravel()].mean(0)
+                L = L * (1 - fk * head[..., None]) + (O * (Lm / np.maximum(Om, 1))) * fk * head[..., None]
             out[..., :3] = np.where(S[..., None], L, out[..., :3])
             Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA").save(PAINTED / "masks" / f"{name}.relit.png")
             print(f"relit {name}: IC-Light figure taken directly")

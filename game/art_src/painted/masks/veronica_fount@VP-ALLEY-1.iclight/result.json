@@ -1,18 +1,18 @@
 {
  "images": [
   {
-   "url": "https://v3b.fal.media/files/b/0ab4cc42/MWwKEEYmO1IkMQIL_qYwJ.png",
+   "url": "https://v3b.fal.media/files/b/0ab4cdd2/s5zQpKOZ0yUFItvRPsd-K.png",
    "width": 1024,
    "height": 1024,
    "content_type": "image/png"
   }
  ],
  "timings": {
-  "inference": 4.297490071999988
+  "inference": 4.1216896000000105
  },
  "seed": 7,
  "has_nsfw_concepts": [
   false
  ],
- "prompt": "a woman in a burgundy coat standing in a stone courtyard, warm low golden hour sunlight from the right, soft warm bounce light from the stone wall, natural shadows, photorealistic"
+ "prompt": "an elegant woman in her thirties with dark bobbed hair in a long belted burgundy wool coat, burgundy hat and dark gloves, standing in a stone courtyard, warm low golden hour sunlight from the right, soft warm bounce light from the stone wall, photorealistic, natural shadows"
 }

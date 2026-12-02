@@ -203,6 +203,9 @@ def stitch(d: Path, out_path: Path, width: int, sub: str = "paint", gain_match: 
                 w = w * (0.03 + 0.97 * _smooth(-pitch_px, 30.0, 46.0))
             elif p0 <= -70:
                 w = w * (0.03 + 0.97 * _smooth(-pitch_px, 60.0, 76.0))
+            boost = dict(x.split(":") for x in os.environ.get("VIEW_BOOST", "").split(",") if x)   # "k:factor"
+            if str(e["k"]) in boost:
+                w = w * float(boost[str(e["k"])])
             samples[e["k"]] = (c, w)
     # the upper / lower / nadir views take the level ring's colour where they overlap it (mean and spread of each
     # channel): their sky and ground then continue the level ring's instead of making a band
@@ -289,7 +292,7 @@ def stitch(d: Path, out_path: Path, width: int, sub: str = "paint", gain_match: 
         t = np.clip((pitch_row - 35.0) / 50.0, 0, 1)[:, None]
         sky_row = base[None, :] * (1 - t) + zen[None, :] * t
         cover = np.clip(wsum, 0, None) ** (1.0 / SEAM_POW)            # back to «how deep inside a view»
-        blend = np.clip(cover / 0.22, 0, 1)
+        blend = np.clip((cover - 0.08) / 0.3, 0, 1) ** 1.5
         blend = np.where(pitch_row[:, None] > 28, blend, 1.0)
         blend = blend * np.clip((84.0 - pitch_row[:, None]) / 10.0, 0, 1)   # the zenith is always the gradient
         blend = blend[..., None]

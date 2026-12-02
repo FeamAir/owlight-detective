@@ -1,0 +1,18 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab4ce56/uBU4LiW1-Wy6evExRD2CX.png",
+   "width": 1024,
+   "height": 1024,
+   "content_type": "image/png"
+  }
+ ],
+ "timings": {
+  "inference": 5.032418511000003
+ },
+ "seed": 13,
+ "has_nsfw_concepts": [
+  false
+ ],
+ "prompt": "an elderly housekeeper with grey hair in a bun in a long bottle-green dress, white apron and rust-brown knitted shawl, standing on a country road by iron gates at golden hour, warm low sunlight from the right, long soft shadows, photorealistic, natural shadows"
+}

@@ -1,0 +1,38 @@
+{
+ "_note": "brief 38: how each painted panorama was stitched (tools/pano_paint.py stitch, env vars) — 18 views of art_src/render_guides.gd: 0–7 level ring (yaw 0…315, fov 90), 8–11 down 55°, 12 up 90°, 13 down 90°, 14–17 up 40°. The views themselves are FLUX Kontext [pro] repaints of the blockout views (prompts in docs/art/zone1-paint-log.md / pilot-02-log.md). Upper ring and zenith skipped outdoors: the sky above ~35° is a gradient.",
+ "VP-ALLEY-1": {
+  "SEAM_POW": 8,
+  "SKIP_VIEWS": "12",
+  "extra": "view 18 (yaw 45, pitch 52) — tower top"
+ },
+ "VP-GATE-1": {
+  "SEAM_POW": 8,
+  "BORDER": 28,
+  "SKIP_VIEWS": "12,14,15,16,17",
+  "VIEW_BOOST": "0:400",
+  "why": "view 0 (seed 9) is the one with the four gate piers and medallions where the GATE-01 sign overlays are"
+ },
+ "VP-GATE-2": {
+  "SEAM_POW": 8,
+  "BORDER": 28,
+  "SKY_FILL": 0,
+  "why": "interior; view 0 repainted so the key box is a small cabinet, not a door"
+ },
+ "VP-ALLEY-2": {
+  "SEAM_POW": 8,
+  "BORDER": 28,
+  "SKIP_VIEWS": "12,14,15,16,17"
+ },
+ "VP-PATH-1": {
+  "SEAM_POW": 8,
+  "BORDER": 28,
+  "SKIP_VIEWS": "12,14,15,16,17"
+ },
+ "VP-PIER-1": {
+  "SEAM_POW": 8,
+  "BORDER": 28,
+  "SKIP_VIEWS": "12,14,15,16,17",
+  "VIEW_BOOST": "0:20",
+  "why": "view 0 seed 31: lifebuoy on the left post and rod on the right railing where their hotspots are"
+ }
+}

@@ -67,7 +67,8 @@ render() {   # scene
     name="$(basename "$f")"
     case "$name" in
       photo_*) python3 "$GAME_DIR/tools/photo_finish.py" "$f" "$CU_DIR/$name" ;;   # sepia, vignette, grain
-      *) cp "$f" "$CU_DIR/$name" ;;
+      *) if [ -f "$GAME_DIR/art_src/painted/cu/$name" ]; then cp "$GAME_DIR/art_src/painted/cu/$name" "$CU_DIR/$name"   # brief 38: AI-painted close-up wins
+         else cp "$f" "$CU_DIR/$name"; fi ;;
     esac
     # lossy import like the panoramas (no VRAM compression, no mipmaps)
     [ -f "$CU_DIR/$name.import" ] || printf '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=1\ncompress/lossy_quality=0.82\nmipmaps/generate=false\n' >"$CU_DIR/$name.import"

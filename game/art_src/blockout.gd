@@ -1243,7 +1243,19 @@ func _lake_and_pier() -> void:
 	box(_pl(PIER_LEN * 0.5, PIER_W * 0.5 - 0.08, 0.95), Vector3(0.08, 0.08, PIER_LEN), PLANK.darkened(0.15), PIER_HEADING, false)
 	box(_pl((HUT_T0 - 1.2) * 0.5, -PIER_W * 0.5 + 0.08, 0.95), Vector3(0.08, 0.08, HUT_T0 - 1.2), PLANK.darkened(0.15), PIER_HEADING, false)
 	_pier_hut(pb)
+	# the coat and hat (PIER-01) must read at once (owner): over the painted panoramas they are not in the painting
+	# but a layer the engine draws (MARK-PIER-COAT), lit by IC-Light like the figures; the close-ups keep them
+	var keep_geo := _geo
+	var coat_n := Node3D.new()
+	coat_n.name = "pier_coat_marks"
+	coat_n.set_meta("hide_for", PAINTED_VPS)
+	_geo.add_child(coat_n)
+	_geo = coat_n
 	_pier_coat()
+	_geo = keep_geo
+	take_begin("MARK-PIER-COAT", "pier", ["VP-PATH-1", "VP-PIER-1"], [])
+	_pier_coat()
+	take_end()
 	_pier_wet_things(pb)
 	# gull on the last pile (animation in the panorama, not a thing of the puzzle)
 	var pile := _pier_pt(PIER_LEN, PIER_W * 0.5 - 0.08)
@@ -1858,10 +1870,12 @@ func _part_sphere(root: Node3D, c: Vector3, radii: Vector3, m: Material) -> void
 ## and fog as the panorama; its shadow falls on a shadow-catcher under it (render_people.gd keeps that shadow).
 ## Pilot 02 (brief 34): realistic people and car (FLUX concept → Kontext back view → Rodin), VP-ALLEY-1 only.
 const PILOT_MODELS := {
-	"martha_porch": {"glb": "res://art_src/models/marta.glb", "height": 1.6, "vps": ["VP-ALLEY-1"], "turn": 0.0},
-	"veronica_fount": {"glb": "res://art_src/models/veronica.glb", "height": 1.68, "vps": ["VP-ALLEY-1"], "turn": 0.0},
-	"felix_fount": {"glb": "res://art_src/models/felix.glb", "height": 1.78, "vps": ["VP-ALLEY-1"], "turn": 0.0},
-	"car_porch": {"glb": "res://art_src/models/car.glb", "height": 1.72, "vps": ["VP-ALLEY-1"], "turn": 0.0},
+	"martha_porch": {"glb": "res://art_src/models/marta.glb", "height": 1.6, "vps": PAINTED_VPS, "turn": 0.0},
+	"veronica_fount": {"glb": "res://art_src/models/veronica.glb", "height": 1.68, "vps": PAINTED_VPS, "turn": 0.0},
+	"felix_fount": {"glb": "res://art_src/models/felix.glb", "height": 1.78, "vps": PAINTED_VPS, "turn": 0.0},
+	"car_porch": {"glb": "res://art_src/models/car.glb", "height": 1.72, "vps": PAINTED_VPS, "turn": 0.0},
+	"martha_gate": {"glb": "res://art_src/models/marta.glb", "height": 1.6, "vps": PAINTED_VPS, "turn": 0.0},
+	"car_gate": {"glb": "res://art_src/models/car.glb", "height": 1.72, "vps": PAINTED_VPS, "turn": 0.0},
 }
 
 

@@ -1,0 +1,18 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab4ce58/t-Th8ujZUlM-tH7gcVzhH.png",
+   "width": 1024,
+   "height": 1024,
+   "content_type": "image/png"
+  }
+ ],
+ "timings": {
+  "inference": 4.2063473329999965
+ },
+ "seed": 7,
+ "has_nsfw_concepts": [
+  false
+ ],
+ "prompt": "an elegant woman in her thirties with dark bobbed hair in a long belted burgundy wool coat, burgundy hat and dark gloves, standing by a fountain in a gravel forecourt, warm low golden hour sunlight from the left behind her, soft warm fill, photorealistic, natural shadows"
+}

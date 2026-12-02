@@ -1,18 +1,18 @@
 {
  "images": [
   {
-   "url": "https://v3b.fal.media/files/b/0ab4cc46/8rXISaTv0ObPg107oDD6E.png",
+   "url": "https://v3b.fal.media/files/b/0ab4cdd4/l2s05l7RAHnQTZ2lnCDRe.png",
    "width": 1024,
    "height": 1024,
    "content_type": "image/png"
   }
  ],
  "timings": {
-  "inference": 4.252173658000004
+  "inference": 4.132469017999995
  },
- "seed": 7,
+ "seed": 17,
  "has_nsfw_concepts": [
   false
  ],
- "prompt": "a 1930s dark green saloon car parked in the deep shade of a stone house at golden hour, soft dim skylight from above, no direct sun, photorealistic"
+ "prompt": "a 1930s dark green saloon car with black mudguards and chrome radiator, parked in the deep shade of a stone house at golden hour, soft dim skylight from above, no direct sun, photorealistic, natural shadows"
 }

@@ -93,28 +93,28 @@ sprites:
   vp: VP-GATE-1
   image: martha_gate@VP-GATE-1
   tap: true
-  yaw: 315.0
-  pitch: -6.81
-  width_deg: 6.85
-  height_deg: 15.72
-  dist: 6.3
+  yaw: 314.84
+  pitch: -7.01
+  width_deg: 6.8
+  height_deg: 14.84
+  dist: 6.1
   px:
-  - 163
-  - 376
+  - 409
+  - 890
 - id: car_gate
   figure: car
   anchor: PROP-CAR-GATE
   vp: VP-GATE-1
   image: car_gate@VP-GATE-1
   tap: true
-  yaw: 291.7
-  pitch: -7.7
-  width_deg: 33.12
-  height_deg: 15.29
+  yaw: 291.35
+  pitch: -6.83
+  width_deg: 32.41
+  height_deg: 16.57
   dist: 7.2
   px:
-  - 831
-  - 366
+  - 2034
+  - 994
 - id: veronica_fount
   figure: fig_veronica
   anchor: NPC-FOUNT
@@ -135,14 +135,14 @@ sprites:
   vp: VP-ALLEY-2
   image: veronica_fount@VP-ALLEY-2
   tap: true
-  yaw: 176.68
-  pitch: -4.04
-  width_deg: 4.01
-  height_deg: 9.75
-  dist: 10.0
+  yaw: 176.69
+  pitch: -4.07
+  width_deg: 3.98
+  height_deg: 9.74
+  dist: 9.6
   px:
-  - 96
-  - 234
+  - 239
+  - 582
 - id: felix_fount
   figure: fig_felix
   anchor: NPC-FOUNT
@@ -163,14 +163,14 @@ sprites:
   vp: VP-ALLEY-2
   image: felix_fount@VP-ALLEY-2
   tap: true
-  yaw: 184.6
-  pitch: -3.58
-  width_deg: 3.96
-  height_deg: 9.38
-  dist: 10.8
+  yaw: 184.61
+  pitch: -3.5
+  width_deg: 3.9
+  height_deg: 9.5
+  dist: 10.4
   px:
-  - 95
-  - 225
+  - 235
+  - 570
 - id: martha_porch
   figure: fig_martha
   anchor: NPC-PORCH
@@ -191,14 +191,14 @@ sprites:
   vp: VP-ALLEY-2
   image: martha_porch@VP-ALLEY-2
   tap: true
-  yaw: 115.98
-  pitch: -3.6
-  width_deg: 3.76
-  height_deg: 8.41
-  dist: 11.4
+  yaw: 116.05
+  pitch: -3.82
+  width_deg: 3.79
+  height_deg: 8.12
+  dist: 10.8
   px:
-  - 90
-  - 201
+  - 226
+  - 485
 - id: car_porch
   figure: car
   anchor: PROP-CAR-PORCH
@@ -219,11 +219,11 @@ sprites:
   vp: VP-ALLEY-2
   image: car_porch@VP-ALLEY-2
   tap: true
-  yaw: 121.4
-  pitch: -3.67
-  width_deg: 9.35
-  height_deg: 7.46
+  yaw: 121.22
+  pitch: -3.38
+  width_deg: 8.65
+  height_deg: 8.07
   dist: 14.1
   px:
-  - 224
-  - 178
+  - 521
+  - 485

@@ -1,0 +1,18 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab4ce5b/mB4d8CV1ahtbFeJVIB31J.png",
+   "width": 1024,
+   "height": 1024,
+   "content_type": "image/png"
+  }
+ ],
+ "timings": {
+  "inference": 4.134854367000003
+ },
+ "seed": 17,
+ "has_nsfw_concepts": [
+  false
+ ],
+ "prompt": "a 1930s dark green saloon car with black mudguards and chrome radiator, parked far away in the shade of a stone house at golden hour, soft dim skylight, photorealistic, natural shadows"
+}

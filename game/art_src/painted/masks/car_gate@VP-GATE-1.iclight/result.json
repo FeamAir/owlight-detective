@@ -1,0 +1,18 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab4ce57/yrhq4IhqIJXFLHUJpGjEE.png",
+   "width": 1024,
+   "height": 1024,
+   "content_type": "image/png"
+  }
+ ],
+ "timings": {
+  "inference": 4.274842383999996
+ },
+ "seed": 17,
+ "has_nsfw_concepts": [
+  false
+ ],
+ "prompt": "a 1930s dark green saloon car with black mudguards and chrome radiator, parked on a country road by iron gates at golden hour, warm low sunlight from the right, long soft shadows, photorealistic, natural shadows"
+}

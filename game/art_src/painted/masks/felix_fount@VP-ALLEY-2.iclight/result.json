@@ -1,0 +1,18 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab4ce59/o9ceygtfN1gxGR08XB5xt.png",
+   "width": 1024,
+   "height": 1024,
+   "content_type": "image/png"
+  }
+ ],
+ "timings": {
+  "inference": 4.1638891510000064
+ },
+ "seed": 11,
+ "has_nsfw_concepts": [
+  false
+ ],
+ "prompt": "a slim man in his forties with neat dark hair and a small moustache in a dark navy three-piece suit holding a thin leather folder, standing by a fountain in a gravel forecourt, warm low golden hour sunlight from the left behind him, soft warm fill, photorealistic, natural shadows"
+}

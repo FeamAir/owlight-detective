@@ -29,6 +29,7 @@ from scipy import ndimage
 GAME = Path(__file__).resolve().parent.parent
 PAINTED = GAME / "art_src" / "painted"
 PX_PER_DEG_PAINT = 4096 / 360.0
+PRESSED = {"MARK-ALLEY-TRACKS"}            # marks pressed into the ground; other MARK- layers are things lying there
 
 
 def painted_vps() -> dict:
@@ -69,7 +70,7 @@ def _polys_mask(polys: list, s: dict, w: int, h: int) -> np.ndarray:
             dy = ((yw - s["yaw"] + 180) % 360) - 180
             pts.append(((dy / s["width_deg"] + 0.5) * w, (0.5 - (pt - s["pitch"]) / s["height_deg"]) * h))
         d.polygon(pts, fill=255)
-    return ndimage.gaussian_filter(np.asarray(m, np.float32) / 255.0, 0.8)
+    return ndimage.gaussian_filter(np.asarray(m, np.float32) / 255.0, 1.6)
 
 
 def people() -> None:
@@ -92,7 +93,9 @@ def people() -> None:
             occ_p = PAINTED / "masks" / f"{name}.occ.png"
             base = Image.open(raw_p if o.get("ignore_blockout") else occ_p).convert("RGBA")
             relit_p = PAINTED / "masks" / f"{name}.relit.png"
-            relit = relit_p.exists() and relit_p.stat().st_mtime >= raw_p.stat().st_mtime
+            # IC-Light result still belongs to this render if it has the same size (a new model / pose changes it);
+            # a re-render with the same figure keeps the relit colours (tools/figure_relight.py costs money)
+            relit = relit_p.exists() and Image.open(relit_p).size == Image.open(raw_p).size
             if relit:                      # pilot 02c: IC-Light's figure (colours), the render's alpha / occlusion
                 rl = np.asarray(Image.open(relit_p).convert("RGBA"), np.float32)
                 bb = np.asarray(base, np.float32)
@@ -159,7 +162,9 @@ def people() -> None:
             fa = ndimage.gaussian_filter(np.where(fig, alpha, 0.0), sig * 0.9)
             fa = np.clip(fa * 1.15, 0, 1) * (ndimage.binary_dilation(fig, iterations=2))
             # --- cast shadow: the painting's own shade colour, soft, not black
-            shade_col = _rgb(np.array([[bg_y * 0.42, *(bg_c * 0.6)]]))[0]
+            # the ground right under the feet (not the wall behind): its own colour in shade
+            gnd = _pano_region(pano, s["yaw"], s["pitch"] - s["height_deg"] * 0.5, s["width_deg"] * 1.4, s["height_deg"] * 0.12)
+            shade_col = (np.median(gnd.reshape(-1, 3), axis=0) if gnd.size else ring_rgb) * 0.38
             sa = ndimage.gaussian_filter(np.where(shadow, alpha, 0.0), 2.2) * 0.7
             # --- contact shadow / occlusion at the feet
             rows = np.where(fig.any(1))[0]
@@ -207,6 +212,26 @@ def layers() -> None:
                 ground = _pano_region(pano, sh["yaw"], sh["pitch"], sh["width_deg"], sh["height_deg"])
                 g = np.asarray(Image.fromarray(ground.astype(np.uint8)).resize((w, h), Image.BILINEAR), np.float32)
                 a = im[..., 3] / 255.0
+                if iid not in PRESSED:
+                    # a thing lying in the world (the pier coat and hat): it must read at once — only the light's
+                    # colour of the spot, a little softness and a soft contact shadow round it; never darker than
+                    # 1.35 × its surroundings
+                    gy = float(np.median(g.mean(-1)))
+                    rgb = im[..., :3]
+                    fy = float(rgb[a > 0.5].mean()) if (a > 0.5).any() else 1.0
+                    gain = float(np.clip(max(gy * 1.35 / max(fy, 1), 0.75), 0.75, 1.15))
+                    tint = np.median(g.reshape(-1, 3), axis=0)
+                    tint = tint / max(tint.mean(), 1)
+                    col = rgb * gain * (0.85 + 0.15 * tint)
+                    for k in range(3):
+                        col[..., k] = ndimage.gaussian_filter(col[..., k], 0.6)
+                    obj = ndimage.gaussian_filter(a, 0.8)
+                    shd = np.clip(ndimage.gaussian_filter(ndimage.binary_dilation(a > 0.5, iterations=3).astype(np.float32), 2.5) - obj, 0, 1) * 0.45
+                    A = obj + shd * (1 - obj)
+                    out = (col * obj[..., None] + g * 0.35 * (shd * (1 - obj))[..., None]) / np.maximum(A[..., None], 1e-4)
+                    Image.fromarray(np.dstack([np.clip(out, 0, 255), np.clip(A, 0, 1) * 255]).astype(np.uint8), "RGBA").save(p, optimize=True)
+                    print(f"sprite_match: object layer {iid} matched (gain {gain:.2f})")
+                    continue
                 lum = im[..., :3].mean(-1)
                 top = max(np.percentile(lum[a > 0.1], 95) if (a > 0.1).any() else 1.0, 1.0)
                 rel = np.clip(lum / top, 0, 1.2)                       # ridges light, soles dark, heels darkest
@@ -216,9 +241,30 @@ def layers() -> None:
                 print(f"sprite_match: layer {sh['image']} pressed into the painted ground")
 
 
+def layer_rects() -> None:
+    """Close-up layers moved onto the painted spot (art_src/painted/layer_rects.json)."""
+    ov_p = PAINTED / "layer_rects.json"
+    il = GAME / "data" / "world" / "item_layers.yaml"
+    if not ov_p.exists() or not il.exists():
+        return
+    ov = json.loads(ov_p.read_text(encoding="utf-8"))
+    text = il.read_text(encoding="utf-8")
+    head = "".join(l for l in text.splitlines(True) if l.startswith("#"))
+    doc = yaml.safe_load(text)
+    n = 0
+    for iid, places in ov.items():
+        for sh in (doc.get("items", {}).get(iid, {}) or {}).get("shown_in", []):
+            if sh.get("closeup") in places:
+                sh["rect"] = places[sh["closeup"]]
+                n += 1
+    il.write_text(head + yaml.safe_dump(doc, allow_unicode=True, sort_keys=True, width=160, default_flow_style=None), encoding="utf-8")
+    print(f"sprite_match: {n} close-up layer rect(s) moved onto the painting")
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     if what in ("people", "all"):
         people()
     if what in ("layers", "all"):
         layers()
+        layer_rects()

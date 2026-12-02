@@ -1,0 +1,18 @@
+{
+ "images": [
+  {
+   "url": "https://v3b.fal.media/files/b/0ab4ce5a/u9Fngp8pYrar1emkrVl-L.png",
+   "width": 1024,
+   "height": 1024,
+   "content_type": "image/png"
+  }
+ ],
+ "timings": {
+  "inference": 4.097845422999995
+ },
+ "seed": 13,
+ "has_nsfw_concepts": [
+  false
+ ],
+ "prompt": "an elderly housekeeper with grey hair in a bun in a long bottle-green dress, white apron and rust-brown knitted shawl, standing far away in the shade of a stone house at golden hour, soft dim skylight, photorealistic, natural shadows"
+}

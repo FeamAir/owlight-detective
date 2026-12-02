@@ -1,0 +1,68 @@
+{
+ "_note": "brief 38: one look per character for all viewpoints — fixed seed and subject (face identity); the spot gives only the light of the painting there. tools/figure_relight.py. face_keep: share of the face taken back from the 3D render if it drifts.",
+ "defaults": {
+  "latent": "None",
+  "denoise": 0.55,
+  "guidance": 3.0
+ },
+ "characters": {
+  "fig_veronica": {
+   "subject": "an elegant woman in her thirties with dark bobbed hair in a long belted burgundy wool coat, burgundy hat and dark gloves",
+   "seed": 7
+  },
+  "fig_felix": {
+   "subject": "a slim man in his forties with neat dark hair and a small moustache in a dark navy three-piece suit holding a thin leather folder",
+   "seed": 11
+  },
+  "fig_martha": {
+   "subject": "an elderly housekeeper with grey hair in a bun in a long bottle-green dress, white apron and rust-brown knitted shawl",
+   "seed": 13
+  },
+  "car": {
+   "subject": "a 1930s dark green saloon car with black mudguards and chrome radiator",
+   "seed": 17
+  }
+ },
+ "spots": {
+  "veronica_fount@VP-ALLEY-1": {
+   "character": "fig_veronica",
+   "light": "standing in a stone courtyard, warm low golden hour sunlight from the right, soft warm bounce light from the stone wall"
+  },
+  "felix_fount@VP-ALLEY-1": {
+   "character": "fig_felix",
+   "light": "standing in a stone courtyard at the edge of shade, warm low golden hour sunlight from the right, warm bounce light from honey limestone walls"
+  },
+  "martha_porch@VP-ALLEY-1": {
+   "character": "fig_martha",
+   "light": "standing in the deep shade of a stone house at golden hour, soft dim skylight from above, warm bounce light from the ground, no direct sun"
+  },
+  "car_porch@VP-ALLEY-1": {
+   "character": "car",
+   "light": "parked in the deep shade of a stone house at golden hour, soft dim skylight from above, no direct sun"
+  },
+  "veronica_fount@VP-ALLEY-2": {
+   "character": "fig_veronica",
+   "light": "standing by a fountain in a gravel forecourt, warm low golden hour sunlight from the left behind her, soft warm fill"
+  },
+  "felix_fount@VP-ALLEY-2": {
+   "character": "fig_felix",
+   "light": "standing by a fountain in a gravel forecourt, warm low golden hour sunlight from the left behind him, soft warm fill"
+  },
+  "martha_porch@VP-ALLEY-2": {
+   "character": "fig_martha",
+   "light": "standing far away in the shade of a stone house at golden hour, soft dim skylight"
+  },
+  "car_porch@VP-ALLEY-2": {
+   "character": "car",
+   "light": "parked far away in the shade of a stone house at golden hour, soft dim skylight"
+  },
+  "martha_gate@VP-GATE-1": {
+   "character": "fig_martha",
+   "light": "standing on a country road by iron gates at golden hour, warm low sunlight from the right, long soft shadows"
+  },
+  "car_gate@VP-GATE-1": {
+   "character": "car",
+   "light": "parked on a country road by iron gates at golden hour, warm low sunlight from the right, long soft shadows"
+  }
+ }
+}
