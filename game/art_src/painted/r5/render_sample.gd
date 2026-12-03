@@ -69,6 +69,18 @@ void fragment() { float d = clamp(-VERTEX.z / far_m, 0.0, 1.0); ALBEDO = vec3(po
 	return m
 
 
+func _normal_mat() -> ShaderMaterial:
+	# r9: world-space normal (x, y, z) * 0.5 + 0.5 — to tell walls from ground exactly (8-bit depth is too coarse)
+	var sh := Shader.new()
+	sh.code = """shader_type spatial;
+render_mode unshaded, fog_disabled, cull_disabled;
+void fragment() { vec3 n = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz); ALBEDO = n * 0.5 + 0.5; }
+"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	return m
+
+
 func _run() -> void:
 	var sv := SubViewport.new()
 	sv.size = Vector2i(pw if pw > 0 else px, px)
@@ -115,6 +127,7 @@ func _run() -> void:
 	var black := Closeups._flat(Color.BLACK)
 	var white := Closeups._flat(Color.WHITE)
 	var depth := _depth_mat()
+	var normal := _normal_mat()
 	var meta := {"vp": vp_id, "heading": heading, "px": px, "pw": pw if pw > 0 else px, "far_m": far_m, "views": [], "ids": {}}
 	for oid in ids:
 		meta["ids"][oid] = (Closeups.id_color(ids[oid]) as Color).to_html(false)
@@ -124,12 +137,14 @@ func _run() -> void:
 		cam.fov = views[k][2]
 		cam.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(-heading - y)) * Basis(Vector3.RIGHT, deg_to_rad(p)), eye)
 		var keep := [env.fog_enabled, env.glow_enabled, env.tonemap_mode, env.background_mode, env.background_color]
-		for pass_name in ["beauty", "depth", "id", "crowns"]:
+		for pass_name in ["beauty", "depth", "id", "crowns", "normal"]:
 			for g: GeometryInstance3D in geo:
 				if pass_name == "beauty":
 					g.material_override = saved[g]
 				elif pass_name == "depth":
 					g.material_override = depth
+				elif pass_name == "normal":
+					g.material_override = normal
 				elif pass_name == "crowns":
 					g.material_override = white if _crown(g) else black
 				else:

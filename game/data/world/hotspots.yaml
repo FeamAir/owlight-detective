@@ -29,7 +29,9 @@ hotspots:
     action: { kind: line, line: DLG-GATE-003 }
   - id: HS-GATE-KEYBOX
     vp: VP-GATE-2
-    pos: { yaw: 0, pitch: -2.6, size_deg: 19.4 }
+    pos: { yaw: 341.6, pitch: -1.5, size_deg: 20.1 }
+    # engine: арт р8 — ящик нарисован крупнее макета (от −32° до −9°, от −17.5° до +14.5°): зона на весь ящик с карнизом
+    hit: { left: 14, right: 9.5, up: 16, down: 16 }
     action: { kind: puzzle, puzzle: PZ-GATE-03 }
     on_first: { line: DLG-GATE-008, set: [seen.keybox_tag],
                 tutorial_if: { not_flag: seen.ticket, ui: UI-TUT-06 } }
@@ -64,16 +66,17 @@ hotspots:
   - id: HS-ALLEY-FOUNTAIN
     vp: VP-ALLEY-1
     pos: { yaw: 0, pitch: -7.1, size_deg: 46.5 }
-    hit: { up: 5.9 }                        # engine: только чаша и сова до плеч; фасад дома над фонтаном — дверь
+    hit: { up: 5.9 }                        # engine: только чаша и сова до плеч (до −1.2°, там начинается дверь); выше — закроет Марту
     action: { kind: closeup, asset: cu_alley_fountain, subviews: [bowl_owl, bowl_key, bowl_gear, bowl_moon] }
     on_first: { line: DLG-ALLEY-002, set: [seen.fountain_levels],
                 autosnap: { easy: SNAP-FOUNTAIN }, autocode: { easy: CODE-FOUNTAIN-LEVELS } }   # engine: ID снимка вместо true
   - id: HS-ALLEY-FRONTDOOR
     vp: VP-ALLEY-1
-    pos: { yaw: 0, pitch: 1.2, size_deg: 4 }
-    # engine: дверь в макете закрыта головой совы на фонтане; зона — портик и фасад над ним (плейтест 29.11, п. 9/20)
-    hit: { left: 7, right: 7, up: 10.5, down: 2.4 }
-    mark: { dyaw: 40, dpitch: -24.2, icon: door, label_key: mark.to_house }   # art-v3 №14: на дорожке к дому справа от фонтана (было на бортике чаши)
+    pos: { yaw: 0, pitch: 6.5, size_deg: 4 }
+    # engine: арт р8 — новая сова закрывает дверь до кончиков ушей (+5.9°): центр зоны (подсветка, подсказка) — на портике;
+    # касание — от верха зоны фонтана (−1.2°) до +18°, без нахлёста (плейтест 29.11, п. 9/20: дом над чашами — дверь)
+    hit: { left: 7, right: 7, up: 11.5, down: 7.7 }
+    mark: { dyaw: 43, dpitch: -32.5, icon: door, label_key: mark.to_house }   # арт р8: 43°/−26° — на гравии правее и ниже конца бортика (значок над точкой не задевает бортик)
     action: {kind: slice_boundary}
   - id: HS-ALLEY-BARREL
     vp: VP-ALLEY-1

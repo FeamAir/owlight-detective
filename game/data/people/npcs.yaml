@@ -29,7 +29,7 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
   - { id: NPC-GATE,  vp: VP-GATE-1,  target: { yaw: 312, pitch: -4, size_deg: 9 },
       note: "у машины на дороге перед воротами, левее крайнего столба; вне зоны HS-GATE-PILLARS (≥ 328°)" }
   - { id: NPC-FOUNT, vp: VP-ALLEY-1, target: { yaw: 40, pitch: -4, size_deg: 12 },
-      note: "двое рядом, справа от фонтана на дорожке к крыльцу; между mark.to_house (27°, −15°) и HS-ALLEY-TOWERDOOR (55°)" }
+      note: "двое рядом, справа от фонтана на дорожке к крыльцу; между mark.to_house (43°, −26°) и HS-ALLEY-TOWERDOOR (55°)" }
   - { id: NPC-PORCH, vp: VP-ALLEY-1, target: { yaw: 338, pitch: -5, size_deg: 8 },
       note: "у машины у крыльца, слева от фонтана; не перекрывает HS-ALLEY-BARREL (323°) и hit фонтана — если не помещается, сдвинуть машину в макете" }
   # --- зона 2 (slice-02-spec 8.4): цели для макета дома; пока фигуры не отрендерены (people_sprites.yaml, программист А),

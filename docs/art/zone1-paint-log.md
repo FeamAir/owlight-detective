@@ -635,6 +635,28 @@
 | 614 | 12-03 18:23 | `fal-ai/flux-pro/kontext` | A2g правка вида yaw 0 pitch -30 (r8) | 1 | 0.040 | 26.842 | ok → v0_0_-30/ (1 файл.) |
 | 615 | 12-03 18:23 | `fal-ai/flux-pro/kontext` | A2g правка вида yaw 186 pitch -24 (r8) | 1 | 0.040 | 26.882 | ok → v1_186_-24/ (1 файл.) |
 | 616 | 12-03 18:24 | `fal-ai/flux-pro/kontext` | A2r правка вида yaw 186 pitch -24 (r8) | 1 | 0.040 | 26.922 | ok → v0_186_-24/ (1 файл.) |
+| 617 | 12-03 18:43 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_sq/1 (yaw 175.0, pitch 48.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 26.962 | ok → A2c_sq_k1/ (1 файл.) |
+| 618 | 12-03 18:43 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_sq/1 (yaw 188.0, pitch 40.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.002 | ok → P1c_sq_k1/ (1 файл.) |
+| 619 | 12-03 18:43 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/4 (yaw 156.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.042 | ok → A2c_ring_k4/ (1 файл.) |
+| 620 | 12-03 18:43 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/9 (yaw 329.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.082 | ok → P1c_ring_k9/ (1 файл.) |
+| 621 | 12-03 18:44 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/5 (yaw 192.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.122 | ok → A2c_ring_k5/ (1 файл.) |
+| 622 | 12-03 18:44 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/0 (yaw 5.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.162 | ok → P1c_ring_k0/ (1 файл.) |
+| 623 | 12-03 18:44 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/3 (yaw 120.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.202 | ok → A2c_ring_k3/ (1 файл.) |
+| 624 | 12-03 18:44 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/5 (yaw 185.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.242 | ok → P1c_ring_k5/ (1 файл.) |
+| 625 | 12-03 18:45 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/8 (yaw 293.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.282 | ok → P1c_ring_k8/ (1 файл.) |
+| 626 | 12-03 18:45 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/6 (yaw 228.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.322 | ok → A2c_ring_k6/ (1 файл.) |
+| 627 | 12-03 18:45 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/2 (yaw 84.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.362 | ok → A2c_ring_k2/ (1 файл.) |
+| 628 | 12-03 18:45 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/1 (yaw 41.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.402 | ok → P1c_ring_k1/ (1 файл.) |
+| 629 | 12-03 18:45 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/7 (yaw 264.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.442 | ok → A2c_ring_k7/ (1 файл.) |
+| 630 | 12-03 18:45 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/4 (yaw 149.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.482 | ok → P1c_ring_k4/ (1 файл.) |
+| 631 | 12-03 18:46 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/1 (yaw 48.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.522 | ok → A2c_ring_k1/ (1 файл.) |
+| 632 | 12-03 18:46 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/6 (yaw 221.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.562 | ok → P1c_ring_k6/ (1 файл.) |
+| 633 | 12-03 18:46 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/8 (yaw 300.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.602 | ok → A2c_ring_k8/ (1 файл.) |
+| 634 | 12-03 18:47 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/2 (yaw 77.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.642 | ok → P1c_ring_k2/ (1 файл.) |
+| 635 | 12-03 18:47 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/0 (yaw 12.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.682 | ok → A2c_ring_k0/ (1 файл.) |
+| 636 | 12-03 18:47 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/7 (yaw 257.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.722 | ok → P1c_ring_k7/ (1 файл.) |
+| 637 | 12-03 18:47 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид A2c_ring/9 (yaw 336.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.762 | ok → A2c_ring_k9/ (1 файл.) |
+| 638 | 12-03 18:48 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид P1c_ring/3 (yaw 113.0, pitch -8.0): перерисовка по блокауту по порядку (r9) | 1 | 0.040 | 27.802 | ok → P1c_ring_k3/ (1 файл.) |
 
 ## Раунд 3 (03.12): чистые панорамы, предметы, портреты, знаки резьбой
 

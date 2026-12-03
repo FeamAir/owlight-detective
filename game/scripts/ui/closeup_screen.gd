@@ -155,7 +155,7 @@ const BOWLS := [
 	{"tap": Vector2(0.666, 0.378), "r": 0.125, "sign": Vector2(0.666, 0.430), "sign_r": 0.054},
 	{"tap": Vector2(0.709, 0.670), "r": 0.165, "sign": Vector2(0.754, 0.728), "sign_r": 0.058}]
 const PLINTH_FRONT := Vector2(0.500, 0.580)       # the owl's plinth, front face (hard: the year cut into it)
-const BIRDBATH := Vector2(0.865, 0.800)           # hard: the small birdbath on the gravel (decoy)
+const BIRDBATH := Vector2(0.900, 0.280)           # hard: the small birdbath on the gravel (decoy); art r8: back right, clear of the water
 
 
 ## The picture's rect on screen (STRETCH_KEEP_ASPECT_COVERED, as the background is shown).

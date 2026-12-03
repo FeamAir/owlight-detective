@@ -95,14 +95,14 @@ func _run() -> void:
 	await _frames(8)
 	await _shot("gate2_cu_keybox_open")
 	await _clear(ex2)
-	ex2.pano.look_at_angles(0.0, 2.0)
+	ex2.pano.look_at_angles(341.0, 0.0)          # art r8: the box painted at −32…−9°, the key layer ≈ 340.6° / +4°
 	ex2.pano.vfov = 30.0
 	await _frames(3)
 	await _shot("gate2_keybox_zoom_key_layer")
 	ex2.pano.vfov = 75.0
 	# the pier coat in the world, close
 	var ex3: Node = await _start("normal", {"vp": "VP-PIER-1"})
-	ex3.pano.look_at_angles(1.0, -4.5)
+	ex3.pano.look_at_angles(3.5, -18.5)          # the coat layer (item_layers.yaml MARK-PIER-COAT: 3.5° / −18.5°)
 	ex3.pano.vfov = 25.0
 	await _frames(3)
 	await _shot("pier1_coat_zoom")

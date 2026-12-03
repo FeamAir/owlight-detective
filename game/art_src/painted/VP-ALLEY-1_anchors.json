@@ -2,5 +2,7 @@
  "_note": "brief 38: touch zones of VP-ALLEY-1 moved onto the painted panorama (measured on art_src/painted/pan_alley_n1_day.jpg, builds/pilot-02b/08_*). pano_bake.py applies them over the blockout's anchors.",
  "HS-ALLEY-TOWERDOOR": {"yaw": 49.7, "pitch": -1.3, "size_deg": 8.0},
  "HS-ALLEY-TERRACE": {"yaw": 76.6, "pitch": -2.0, "size_deg": 10.2},
- "HS-ALLEY-GARDENGATE": {"yaw": 111.5, "pitch": -4.0, "size_deg": 8.2}
+ "HS-ALLEY-GARDENGATE": {"yaw": 111.5, "pitch": -4.0, "size_deg": 8.2},
+ "_note_r8": "art round 8: the new owl on the fountain hides the front door up to its ear tips (pitch +5.9°); only the portico shows above — the door zone stands on it (hotspots.yaml hit: from +5.9° up).",
+ "HS-ALLEY-FRONTDOOR": {"yaw": 0.0, "pitch": 6.5, "size_deg": 4.0}
 }

@@ -13,6 +13,7 @@ Nothing is ever blended from two independent paintings → no half-transparent c
                                           blockout replaced by sky in the input, so real crowns get painted}
 Fal requests through r5/fal_r8.py (logged; round limit). Results per view in DIR/seq/k<k>/00.png (reused)."""
 import base64, io, json, math, subprocess, sys
+
 from pathlib import Path
 
 import numpy as np
@@ -20,6 +21,7 @@ from PIL import Image
 from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pano_paint import _view_basis  # noqa: E402
 
 FAL = __import__("os").environ.get("OWL_FAL") or str(Path(__file__).resolve().parents[1] / "r5" / "fal_r9.py")
@@ -110,7 +112,11 @@ def main():
         x, y, inside, _ = project(dirs, e["yaw"], e["pitch"], e["fov"], px, pw)
         blk = np.asarray(Image.open(e["base"] + "_beauty.png").convert("RGB"), np.float32)
         cp = Path(e["base"] + "_crowns.png")
-        if cfg.get("crowns") and cp.exists():
+        if cfg.get("pretex2"):
+            # r9: perspective-mapped stone / grass / gravel, ruts → tyre tracks, ragged crowns, "land" banks
+            import pretex2
+            blk = pretex2.apply(blk, e["base"], meta[e["dir"]].get("far_m", 90.0), e)
+        elif cfg.get("crowns") and cp.exists():
             # tree-ball crowns: blockout colour × real foliage texture (Kontext then paints trees, not balls)
             cr = np.asarray(Image.open(cp).convert("L")) > 127
             cr = ndimage.binary_dilation(cr, iterations=1)
@@ -124,7 +130,7 @@ def main():
                 ball = ndimage.gaussian_filter(blk, (3, 3, 0))
                 tinted = np.clip(ball * tl * np.array([1.0, 0.95, 0.85]), 0, 255)
                 blk = np.where(cr[..., None], tinted, blk)
-        if cfg.get("pretex") or e.get("pretex"):
+        if (cfg.get("pretex") or e.get("pretex")) and not cfg.get("pretex2"):
             # flat untextured blockout areas (shaded grass slopes, gravel): colour × real texture detail, otherwise
             # Kontext keeps them flat or turns them into slabs
             g = blk.mean(-1)
@@ -165,7 +171,7 @@ def main():
                        "seed": cfg.get("seed", 5) + i}
             r = subprocess.run([sys.executable, FAL, "fal-ai/flux-pro/kontext",
                                 f"{e['vp']} вид {e['dir']}/{e['k']} (yaw {e['yaw']}, pitch {e['pitch']}): "
-                                f"перерисовка по блокауту по порядку (r8)", "0.04", str(od)],
+                                f"перерисовка по блокауту по порядку ({cfg.get('round', 'r8')})", "0.04", str(od)],
                                input=json.dumps(payload), text=True, capture_output=True)
             print(r.stdout.strip()[-160:], r.stderr.strip()[-300:])
         out = np.asarray(Image.open(od / "00.png").convert("RGB").resize((pw, px), Image.LANCZOS), np.float32)

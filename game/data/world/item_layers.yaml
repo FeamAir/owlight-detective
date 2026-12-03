@@ -101,7 +101,7 @@ items:
       rect: [0.265, 0.575, 0.0181, 0.3278]
   IT-STUDY-KEY:
     shown_in:
-    - {height_deg: 0.36, image: IT-STUDY-KEY_at_keybox_at_VP-GATE-2, occluded: 0.884, pitch: 2.1, place: keybox, vp: VP-GATE-2, width_deg: 1.07, yaw: 358.98}
+    - {height_deg: 0.33, image: IT-STUDY-KEY_at_keybox_at_VP-GATE-2, occluded: 0.897, pitch: 4.17, place: keybox, vp: VP-GATE-2, width_deg: 0.96, yaw: 340.64}
     - closeup: cu_gate_keybox_open
       image: IT-STUDY-KEY_at_keybox_at_cu_gate_keybox_open
       place: keybox

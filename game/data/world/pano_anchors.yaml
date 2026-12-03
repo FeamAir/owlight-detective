@@ -30,7 +30,7 @@ viewpoints:
         size_deg: 46.5
       HS-ALLEY-FRONTDOOR:
         yaw: 0.0
-        pitch: 1.2
+        pitch: 6.5
         size_deg: 4.0
       HS-ALLEY-GARDENGATE:
         yaw: 111.5
@@ -232,9 +232,9 @@ viewpoints:
       v: 0.8642
     anchors:
       HS-GATE-KEYBOX:
-        yaw: 0.0
-        pitch: -2.6
-        size_deg: 19.4
+        yaw: 341.6
+        pitch: -1.5
+        size_deg: 20.1
       HS-GATE-RECORDER:
         yaw: 214.0
         pitch: -18.9

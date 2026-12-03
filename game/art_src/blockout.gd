@@ -762,6 +762,9 @@ const GH_Z1 := 3.5
 const GH_WALL := 0.3
 const GH_H := 3.0
 const GH_DOOR_Z := 1.6
+# the key box on the east wall: north of the door line, where art round 8 painted it in pan_gate_n2_day
+# (front centre yaw ≈ −18.5°, pitch ≈ −1.5° from VP-GATE-2; the key on its hook at ≈ −19°, +3°)
+const GH_KEYBOX := Vector3(GH_X1 - GH_WALL - 0.09, 1.6, GH_DOOR_Z - 0.82)
 
 
 func _gatehouse() -> void:
@@ -818,7 +821,7 @@ func _gatehouse() -> void:
 	box(Vector3(cx, GH_H * 0.5, iz0 + 0.01), Vector3(wx - 2 * t, GH_H, 0.02), PLASTER, 0.0, false)
 	box(Vector3(ix1 - 0.01, GH_H * 0.5, cz), Vector3(0.02, GH_H, wz - 2 * t), PLASTER, 0.0, false)
 	# keybox: dark oak, glass door, brass dial, white tag on the handle (HS-GATE-KEYBOX)
-	var kb := Vector3(ix1 - 0.09, 1.5, GH_DOOR_Z)
+	var kb := GH_KEYBOX
 	box(kb, Vector3(0.16, 0.9, 0.7), WALNUT)
 	# glass door: closed in the panorama; open in the reveal close-up of GATE-03 (rework 30.11, spec v2.0-C.1)
 	var door_closed := Node3D.new()
@@ -851,11 +854,12 @@ func _gatehouse() -> void:
 	box(Vector3(kb.x - 0.088, kb.y + 0.07, key_z + 0.012), Vector3(0.008, 0.02, 0.02), BRASS, 0.0, false)
 	box(Vector3(kb.x - 0.0885, kb.y + 0.14, key_z + 0.035), Vector3(0.004, 0.06, 0.04), IVORY, 0.0, false, 0.2)
 	take_end()
-	anchor("HS-GATE-KEYBOX", kb + Vector3(-0.1, 0, 0), ["VP-GATE-2"], 0.42)
+	# the zone: the front of the painted box (it is drawn bigger than this one; hotspots.yaml hit covers all of it)
+	anchor("HS-GATE-KEYBOX", kb + Vector3(-0.1, -0.06, 0), ["VP-GATE-2"], 0.46)
 	# lamp over the keybox
-	box(Vector3(ix1 - 0.2, 2.25, GH_DOOR_Z), Vector3(0.18, 0.12, 0.18), LAMP, 0.0, false, 3.0)
+	box(Vector3(ix1 - 0.2, 2.25, kb.z), Vector3(0.18, 0.12, 0.18), LAMP, 0.0, false, 3.0)
 	var lamp := OmniLight3D.new()
-	lamp.position = Vector3(ix1 - 0.45, 2.2, GH_DOOR_Z)
+	lamp.position = Vector3(ix1 - 0.45, 2.2, kb.z)
 	lamp.light_color = LAMP
 	lamp.light_energy = 1.6
 	lamp.omni_range = 4.5
@@ -2015,7 +2019,7 @@ func cu_camera(id: String, pos: Vector3, look: Vector3, fov: float, size: Vector
 
 func _closeup_cameras() -> void:
 	# GATE-03 reveal (rework 30.11): the key box open, the key on its hook (layer IT-STUDY-KEY@keybox)
-	var kb := Vector3(GH_X1 - GH_WALL - 0.09, 1.5, GH_DOOR_Z)
+	var kb := GH_KEYBOX
 	cu_camera("cu_gate_keybox_open", kb + Vector3(-0.95, 0.12, 0.25), kb + Vector3(-0.1, 0.05, 0.0), 42.0, Vector2i(1600, 720), {}, true)
 	_closeups.get_child(_closeups.get_child_count() - 1).set_meta("vp", "state:keybox_open")
 	# CAM-PIER-01: Clara crouches on the pier, looking at the end; the coat in the middle; light from the fog on it.
