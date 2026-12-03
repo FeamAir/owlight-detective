@@ -1154,8 +1154,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ведро под жёлобом сарая. Полно воды до самого края.
-    text_en: A bucket under the boathouse gutter. Full of water right to the brim.
+    text_ru: Ведро под жёлобом будки. Полно воды до самого края.
+    text_en: A bucket under the net hut's gutter. Full of water right to the brim.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-016
@@ -1226,8 +1226,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Сарай на замке. С крыши в ведро спускается жёлоб — в этой усадьбе всё к чему-нибудь приспособлено.
-    text_en: The boathouse is padlocked. A gutter runs off the roof into the bucket. Everything on this estate is put to some use.
+    text_ru: Будка для сетей. С крыши в ведро спускается жёлоб — в этой усадьбе всё к чему-нибудь приспособлено.
+    text_en: A net hut. A gutter runs off its roof into the bucket. Everything on this estate is put to some use.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-025
@@ -1950,8 +1950,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Под навесом сарая доски светлые, сухие. Сюда не капало.
-    text_en: Under the boathouse eaves, the boards are pale and dry. Nothing dripped in here.
+    text_ru: Под навесом будки доски светлые, сухие. Сюда не капало.
+    text_en: Under the hut's eaves, the boards are pale and dry. Nothing dripped in here.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-031
