@@ -1,0 +1,4 @@
+{"vp": "VP-ALLEY-2", "name": "цельное дерево с мягкой кроной, ствол на месте (вид ниже, до корней)", "yaw": 332, "pitch": 10, "fov": 80, "px": 1024,
+ "prompt": "Repaint the tall tree right of centre as one natural, healthy autumn tree with a full, soft, dense rounded crown of orange leaves and natural branches, no gaps or square patches. Keep its trunk exactly where it is now, same position and same base. Behind it the evening sky is smooth and even, and the distant hazy hill line continues evenly behind the trunk without any break or light rectangle. Keep the small house, the fence, the other trees, the grass, the path and everything else exactly the same and in the same place.",
+ "seed": 29, "boxes": [[300, 0, 1024, 1024]], "keep_all_in": [], "diff_thr": 10, "grow": 10, "soft": 14,
+ "dir": "/home/user/owlight-detective/game/art_src/painted/r5/k/a2_tree2"}

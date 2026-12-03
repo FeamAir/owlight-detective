@@ -225,9 +225,9 @@ func _draw_pressed() -> void:
 		var hr := Vector2(4 + (k % 5) * 2.0, 6 + (k % 4) * 2.5) * s
 		var sh := _wobble(_ell(p, hr, (fposmod(k * 0.37, 1.0) - 0.5) * 1.6), 0.18, k * 7 + 3)
 		if k % 4 == 0:
-			_rel.draw_colored_polygon(sh, Color(0.58, 0.03, 0.0, 0.5))            # a lump squeezed up
+			_rel.draw_colored_polygon(sh, Color(0.56, 0.03, 0.0, 0.35))            # a lump squeezed up
 		else:
-			_dent([sh], (0.8 + 0.4 * (k % 3)) * s, Color(0.42, 0.01, 0.0, 0.8), false)
+			_dent([sh], (0.6 + 0.3 * (k % 3)) * s, Color(0.45, 0.01, 0.0, 0.7), false)
 	# washed pits: soft round dents, slumped edges, no ridge (the water goes on top)
 	var pi := 0
 	for pt in _lay["pits"]:
