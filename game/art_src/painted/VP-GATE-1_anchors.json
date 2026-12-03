@@ -1,0 +1,7 @@
+{
+ "_note": "Zone 1 art round 3: medallion centres of the four gate pillars on the painted panorama (measured by programmer B on art_src/painted/pan_gate_n1_day.jpg, re-checked on the round-3 clean-up: the pillars did not move). pano_bake.py applies them over the blockout's anchors. Re-measure if the gate is repainted.",
+ "medallion_1": {"yaw": 329.4, "pitch": 9.5, "size_deg": 5.2},
+ "medallion_2": {"yaw": 347.5, "pitch": 11.8, "size_deg": 5.9},
+ "medallion_3": {"yaw": 11.0, "pitch": 11.8, "size_deg": 5.9},
+ "medallion_4": {"yaw": 28.5, "pitch": 11.4, "size_deg": 5.2}
+}

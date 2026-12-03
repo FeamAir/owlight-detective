@@ -89,6 +89,11 @@ static func relief_style(style: String) -> Dictionary:
 ## codes become real colours of that stone.
 static func relief(ci: CanvasItem, sign_id: String, c: Vector2, r: float, style: String = "standard", rim: bool = true,
 		stone: Color = Color(0, 0, 0, 0)) -> void:
+	var painted := relief_texture(sign_id, style)
+	if painted != null and stone.a <= 0.0:
+		# art round 3: the sign as a painted carving (tools/sign_paint.py) — light codes over the square c ± r
+		ci.draw_texture_rect(painted, Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0), false)
+		return
 	var st := relief_style(style)
 	if stone.a > 0.0:
 		for k in st:
@@ -101,6 +106,19 @@ static func relief(ci: CanvasItem, sign_id: String, c: Vector2, r: float, style:
 	glyph(ci, sign_id, c + Vector2(d, d), r, st["shadow"], st["shadow"])
 	glyph(ci, sign_id, c - Vector2(d, d) * 0.7, r, st["lit"], st["lit"])
 	glyph(ci, sign_id, c, r, st["face"], st["cut"])
+
+
+## The painted carving of a sign (assets/signs/relief_<sign>_<style>.png, light codes as relief.gdshader reads them),
+## or null when there is none (the sign is then drawn as vector shapes).
+## Kept loaded here: a canvas draw holds only the texture's RID, a texture freed after the draw shows white.
+static var _relief_tex := {}
+
+
+static func relief_texture(sign_id: String, style: String) -> Texture2D:
+	var path := "res://assets/signs/relief_%s_%s.png" % [sign_id, "prominent" if style == "prominent" else "standard"]
+	if not _relief_tex.has(path):
+		_relief_tex[path] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	return _relief_tex[path]
 
 
 ## The colour a light code gives on a known stone colour (same formula as relief.gdshader).

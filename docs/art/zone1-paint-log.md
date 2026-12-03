@@ -249,3 +249,143 @@
 | 228 | 12-03 03:23 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 2 (yaw 90.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.512 | ok → v2/ (1 файл.) |
 | 229 | 12-03 03:24 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 3 (yaw 135.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.552 | ok → v3/ (1 файл.) |
 | 230 | 12-03 03:26 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 4 (yaw 180.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.592 | ok → v4/ (1 файл.) |
+| 231 | 12-03 03:27 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 7 (yaw 315.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.632 | ok → v7/ (1 файл.) |
+| 232 | 12-03 03:28 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 6 (yaw 270.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.672 | ok → v6/ (1 файл.) |
+| 233 | 12-03 03:29 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 5 (yaw 225.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.712 | ok → v5/ (1 файл.) |
+| 234 | 12-03 03:31 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 0 (yaw 0.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.752 | ok → v0/ (1 файл.) |
+| 235 | 12-03 03:32 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 1 (yaw 45.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.792 | ok → v1/ (1 файл.) |
+| 236 | 12-03 03:33 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 2 (yaw 90.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.832 | ok → v2/ (1 файл.) |
+| 237 | 12-03 03:34 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 3 (yaw 135.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.872 | ok → v3/ (1 файл.) |
+| 238 | 12-03 03:35 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 4 (yaw 180.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.912 | ok → v4/ (1 файл.) |
+| 239 | 12-03 03:37 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 7 (yaw 315.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.952 | ok → v7/ (1 файл.) |
+| 240 | 12-03 03:38 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 6 (yaw 270.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 11.992 | ok → v6/ (1 файл.) |
+| 241 | 12-03 03:39 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 5 (yaw 225.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.032 | ok → v5/ (1 файл.) |
+| 242 | 12-03 03:41 | `fal-ai/flux-pro/kontext` | VP-GATE-1: правка «без второго фронтона у сторожки» (yaw 57, pitch 4, fov 44) | 1 | 0.040 | 12.072 | ok → k/ (1 файл.) |
+| 243 | 12-03 03:42 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 8 (yaw 45.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.112 | ok → v8/ (1 файл.) |
+| 244 | 12-03 03:43 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 9 (yaw 135.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.152 | ok → v9/ (1 файл.) |
+| 245 | 12-03 03:45 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 10 (yaw 225.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.192 | ok → v10/ (1 файл.) |
+| 246 | 12-03 03:46 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 11 (yaw 315.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.232 | ok → v11/ (1 файл.) |
+| 247 | 12-03 03:48 | `fal-ai/flux-pro/kontext` | VP-GATE-1 вид 13 (yaw 0.0, pitch -90.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.272 | ok → v13/ (1 файл.) |
+| 248 | 12-03 03:50 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 0 (yaw 0.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.312 | ok → v0/ (1 файл.) |
+| 249 | 12-03 03:52 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 1 (yaw 45.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.352 | ok → v1/ (1 файл.) |
+| 250 | 12-03 03:52 | `fal-ai/flux-pro/kontext` | портрет для диалога: martha (рендер модели → Kontext) | 1 | 0.040 | 12.392 | ok → gen_martha/ (1 файл.) |
+| 251 | 12-03 03:53 | `fal-ai/flux-pro/kontext` | портрет для диалога: veronica (рендер модели → Kontext) | 1 | 0.040 | 12.432 | ok → gen_veronica/ (1 файл.) |
+| 252 | 12-03 03:53 | `fal-ai/flux-pro/kontext` | портрет для диалога: felix (рендер модели → Kontext) | 1 | 0.040 | 12.472 | ok → gen_felix/ (1 файл.) |
+| 253 | 12-03 03:53 | `fal-ai/flux-pro/kontext/multi` | портрет для диалога: clara (рендер модели → Kontext) | 1 | 0.040 | 12.512 | ошибка результата HTTP 422 |
+| 254 | 12-03 03:53 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 2 (yaw 90.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.552 | ok → v2/ (1 файл.) |
+| 255 | 12-03 03:53 | `fal-ai/flux-pro/kontext/multi` | портрет для диалога: clara (рендер модели → Kontext) | 1 | 0.040 | 12.592 | ok → gen_clara/ (1 файл.) |
+| 256 | 12-03 03:55 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 3 (yaw 135.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.632 | ok → v3/ (1 файл.) |
+| 257 | 12-03 03:55 | `fal-ai/birefnet/v2` | портрет martha: вырезать фон (BiRefNet) | 1 | 0.002 | 12.634 | ok → matte_martha/ (1 файл.) |
+| 258 | 12-03 03:55 | `fal-ai/birefnet/v2` | портрет veronica: вырезать фон (BiRefNet) | 1 | 0.002 | 12.636 | ok → matte_veronica/ (1 файл.) |
+| 259 | 12-03 03:55 | `fal-ai/birefnet/v2` | портрет felix: вырезать фон (BiRefNet) | 1 | 0.002 | 12.638 | ok → matte_felix/ (1 файл.) |
+| 260 | 12-03 03:55 | `fal-ai/birefnet/v2` | портрет clara: вырезать фон (BiRefNet) | 1 | 0.002 | 12.640 | ok → matte_clara/ (1 файл.) |
+| 261 | 12-03 03:56 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 4 (yaw 180.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.680 | ok → v4/ (1 файл.) |
+| 262 | 12-03 03:57 | `fal-ai/flux-pro/kontext` | предмет item_owl: рендер → фото (Kontext) | 1 | 0.040 | 12.720 | ok → gen_item_owl/ (1 файл.) |
+| 263 | 12-03 03:57 | `fal-ai/birefnet/v2` | предмет item_owl: вырезать фон (BiRefNet) | 1 | 0.002 | 12.722 | ok → matte_item_owl/ (1 файл.) |
+| 264 | 12-03 03:57 | `fal-ai/flux-pro/kontext` | предмет doc_ticket: рендер → фото (Kontext) | 1 | 0.040 | 12.762 | ok → gen_doc_ticket/ (1 файл.) |
+| 265 | 12-03 03:57 | `fal-ai/birefnet/v2` | предмет doc_ticket: вырезать фон (BiRefNet) | 1 | 0.002 | 12.764 | ok → matte_doc_ticket/ (1 файл.) |
+| 266 | 12-03 03:57 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 7 (yaw 315.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 12.804 | ok → v7/ (1 файл.) |
+| 267 | 12-03 03:57 | `fal-ai/flux-pro/kontext` | предмет item_glasses: рендер → фото (Kontext) | 1 | 0.040 | 12.844 | ok → gen_item_glasses/ (1 файл.) |
+| 268 | 12-03 03:57 | `fal-ai/birefnet/v2` | предмет item_glasses: вырезать фон (BiRefNet) | 1 | 0.002 | 12.846 | ok → matte_item_glasses/ (1 файл.) |
+| 269 | 12-03 03:57 | `fal-ai/flux-pro/kontext` | предмет item_study_key: рендер → фото (Kontext) | 1 | 0.040 | 12.886 | ok → gen_item_study_key/ (1 файл.) |
+| 270 | 12-03 03:57 | `fal-ai/birefnet/v2` | предмет item_study_key: вырезать фон (BiRefNet) | 1 | 0.002 | 12.888 | ok → matte_item_study_key/ (1 файл.) |
+| 271 | 12-03 03:58 | `fal-ai/flux-pro/kontext` | предмет doc_ticket: рендер → фото (Kontext) | 1 | 0.040 | 12.928 | ok → gen_doc_ticket/ (1 файл.) |
+| 272 | 12-03 03:58 | `fal-ai/birefnet/v2` | предмет doc_ticket: вырезать фон (BiRefNet) | 1 | 0.002 | 12.930 | ok → matte_doc_ticket/ (1 файл.) |
+| 273 | 12-03 03:58 | `fal-ai/flux-pro/kontext` | предмет doc_ticket: рендер → фото (Kontext) | 1 | 0.040 | 12.970 | ok → gen_doc_ticket/ (1 файл.) |
+| 274 | 12-03 03:58 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 6 (yaw 270.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 13.010 | ok → v6/ (1 файл.) |
+| 275 | 12-03 03:58 | `fal-ai/birefnet/v2` | предмет doc_ticket: вырезать фон (BiRefNet) | 1 | 0.002 | 13.012 | ok → matte_doc_ticket/ (1 файл.) |
+| 276 | 12-03 03:59 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 5 (yaw 225.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 13.052 | ok → v5/ (1 файл.) |
+| 277 | 12-03 04:00 | `fal-ai/flux-pro/kontext` | Крупный план cu_pier_scene_v14 (PIER-01): роспись Kontext, раунд 3 (поля до 21:9) | 1 | 0.040 | 13.092 | ok → k1/ (1 файл.) |
+| 278 | 12-03 04:00 | `fal-ai/flux-pro/kontext` | cu_pier_scene_v14: предмет «coat» (раунд 3) | 1 | 0.040 | 13.132 | ok → k_coat/ (1 файл.) |
+| 279 | 12-03 04:01 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 8 (yaw 45.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 13.172 | ok → v8/ (1 файл.) |
+| 280 | 12-03 04:01 | `fal-ai/flux-pro/kontext` | cu_pier_scene_v14: предмет «oilskin» (раунд 3) | 1 | 0.040 | 13.212 | ok → k_oilskin/ (1 файл.) |
+| 281 | 12-03 04:01 | `fal-ai/flux-pro/kontext` | cu_pier_scene_v14: предмет «lamp_bucket» (раунд 3) | 1 | 0.040 | 13.252 | ok → k_lamp_bucket/ (1 файл.) |
+| 282 | 12-03 04:01 | `fal-ai/flux-pro/kontext` | cu_pier_scene_v14: предмет «souwester» (раунд 3) | 1 | 0.040 | 13.292 | ok → k_souwester/ (1 файл.) |
+| 283 | 12-03 04:01 | `fal-ai/flux-pro/kontext` | cu_pier_scene_v14: предмет «leaves» (раунд 3) | 1 | 0.040 | 13.332 | ok → k_leaves/ (1 файл.) |
+| 284 | 12-03 04:02 | `fal-ai/flux-general/inpainting` | cu_pier_scene_v14: предмет «coat» (раунд 3, дорисовка маской) | 1 | 0.088 | 13.420 | ok → i_coat/ (1 файл.) |
+| 285 | 12-03 04:02 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 9 (yaw 135.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 13.460 | ok → v9/ (1 файл.) |
+| 286 | 12-03 04:02 | `fal-ai/flux-general/inpainting` | cu_pier_scene_v14: предмет «souwester» (раунд 3, дорисовка маской) | 1 | 0.019 | 13.479 | ok → i_souwester/ (1 файл.) |
+| 287 | 12-03 04:02 | `fal-ai/flux-general/inpainting` | cu_pier_scene_v14: предмет «puddle_l» (раунд 3, дорисовка маской) | 1 | 0.034 | 13.513 | ok → i_puddle_l/ (1 файл.) |
+| 288 | 12-03 04:02 | `fal-ai/flux-general/inpainting` | cu_pier_scene_v14: предмет «puddle_r» (раунд 3, дорисовка маской) | 1 | 0.042 | 13.555 | ok → i_puddle_r/ (1 файл.) |
+| 289 | 12-03 04:04 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 10 (yaw 225.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 13.595 | ok → v10/ (1 файл.) |
+| 290 | 12-03 04:06 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 11 (yaw 315.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 13.635 | ok → v11/ (1 файл.) |
+| 291 | 12-03 04:07 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1 вид 13 (yaw 0.0, pitch -90.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 13.675 | ok → v13/ (1 файл.) |
+| 292 | 12-03 04:09 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 0 (yaw 0.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 13.715 | ok → v0/ (1 файл.) |
+| 293 | 12-03 04:09 | `fal-ai/flux-pro/kontext` | знак «owl» резьбой в камне (prominent) | 1 | 0.040 | 13.755 | ok → owl_prominent/ (1 файл.) |
+| 294 | 12-03 04:09 | `fal-ai/flux-pro/kontext` | знак «owl» резьбой в камне (standard) | 1 | 0.040 | 13.795 | ok → owl_standard/ (1 файл.) |
+| 295 | 12-03 04:10 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 1 (yaw 45.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 13.835 | ok → v1/ (1 файл.) |
+| 296 | 12-03 04:10 | `fal-ai/flux-pro/kontext` | знак «key» резьбой в камне (prominent) | 1 | 0.040 | 13.875 | ok → key_prominent/ (1 файл.) |
+| 297 | 12-03 04:10 | `fal-ai/flux-pro/kontext` | знак «key» резьбой в камне (standard) | 1 | 0.040 | 13.915 | ok → key_standard/ (1 файл.) |
+| 298 | 12-03 04:10 | `fal-ai/flux-pro/kontext` | знак «gear» резьбой в камне (prominent) | 1 | 0.040 | 13.955 | ok → gear_prominent/ (1 файл.) |
+| 299 | 12-03 04:11 | `fal-ai/flux-pro/kontext` | знак «gear» резьбой в камне (standard) | 1 | 0.040 | 13.995 | ok → gear_standard/ (1 файл.) |
+| 300 | 12-03 04:11 | `fal-ai/flux-pro/kontext` | знак «moon» резьбой в камне (prominent) | 1 | 0.040 | 14.035 | ok → moon_prominent/ (1 файл.) |
+| 301 | 12-03 04:11 | `fal-ai/flux-pro/kontext` | знак «moon» резьбой в камне (standard) | 1 | 0.040 | 14.075 | ok → moon_standard/ (1 файл.) |
+| 302 | 12-03 04:11 | `fal-ai/flux-pro/kontext` | знак «lantern» резьбой в камне (prominent) | 1 | 0.040 | 14.115 | ok → lantern_prominent/ (1 файл.) |
+| 303 | 12-03 04:11 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 2 (yaw 90.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.155 | ok → v2/ (1 файл.) |
+| 304 | 12-03 04:11 | `fal-ai/flux-pro/kontext` | знак «lantern» резьбой в камне (standard) | 1 | 0.040 | 14.195 | ok → lantern_standard/ (1 файл.) |
+| 305 | 12-03 04:12 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 3 (yaw 135.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.235 | ok → v3/ (1 файл.) |
+| 306 | 12-03 04:13 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 4 (yaw 180.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.275 | ok → v4/ (1 файл.) |
+| 307 | 12-03 04:15 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 7 (yaw 315.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.315 | ok → v7/ (1 файл.) |
+| 308 | 12-03 04:16 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 6 (yaw 270.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.355 | ok → v6/ (1 файл.) |
+| 309 | 12-03 04:17 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 5 (yaw 225.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.395 | ok → v5/ (1 файл.) |
+| 310 | 12-03 04:17 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1: правка «верх башни целиком» (yaw 46, pitch 34, fov 62) | 1 | 0.040 | 14.435 | ok → k/ (1 файл.) |
+| 311 | 12-03 04:18 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 8 (yaw 45.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.475 | ok → v8/ (1 файл.) |
+| 312 | 12-03 04:19 | `fal-ai/flux-pro/kontext` | VP-ALLEY-1: правка «верх башни целиком» (yaw 46, pitch 40, fov 64) | 1 | 0.040 | 14.515 | ok → k/ (1 файл.) |
+| 313 | 12-03 04:20 | `fal-ai/flux-pro/kontext` | слой IT-STUDY-KEY на крупном плане ящика: ключ с биркой (Kontext) | 1 | 0.040 | 14.555 | ok → k/ (1 файл.) |
+| 314 | 12-03 04:20 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 9 (yaw 135.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.595 | ok → v9/ (1 файл.) |
+| 315 | 12-03 04:21 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 0 (yaw 0.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.635 | ok → v0/ (1 файл.) |
+| 316 | 12-03 04:21 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 10 (yaw 225.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.675 | ok → v10/ (1 файл.) |
+| 317 | 12-03 04:22 | `fal-ai/flux-pro/kontext` | основание совы (вид снизу) для экрана осмотра: дерево (Kontext) | 1 | 0.040 | 14.715 | ok → k/ (1 файл.) |
+| 318 | 12-03 04:22 | `fal-ai/birefnet/v2` | основание совы: вырезать фон (BiRefNet) | 1 | 0.002 | 14.717 | ok → m/ (1 файл.) |
+| 319 | 12-03 04:22 | `fal-ai/flux-pro/kontext` | чаша крупно: каменная стенка (фон под шкалу, Kontext) | 1 | 0.040 | 14.757 | ok → k/ (1 файл.) |
+| 320 | 12-03 04:22 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 1 (yaw 45.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.797 | ok → v1/ (1 файл.) |
+| 321 | 12-03 04:23 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 11 (yaw 315.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.837 | ok → v11/ (1 файл.) |
+| 322 | 12-03 04:23 | `fal-ai/flux-pro/kontext` | слой MARK-PIER-COAT на VP-PIER-1: пальто и шляпа на мостках (Kontext) | 1 | 0.040 | 14.877 | ok → k/ (1 файл.) |
+| 323 | 12-03 04:23 | `fal-ai/birefnet/v2` | пальто на мостках: вырезать (BiRefNet) | 1 | 0.002 | 14.879 | ok → m/ (1 файл.) |
+| 324 | 12-03 04:24 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 2 (yaw 90.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.919 | ok → v2/ (1 файл.) |
+| 325 | 12-03 04:24 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2 вид 13 (yaw 0.0, pitch -90.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.959 | ok → v13/ (1 файл.) |
+| 326 | 12-03 04:25 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 3 (yaw 135.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 14.999 | ok → v3/ (1 файл.) |
+| 327 | 12-03 04:25 | `fal-ai/flux-pro/kontext` | ложная чаша-поилка (сложный уровень) на крупном плане фонтана (Kontext) | 1 | 0.040 | 15.039 | ok → k/ (1 файл.) |
+| 328 | 12-03 04:26 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 0 (yaw 0.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.079 | ok → v0/ (1 файл.) |
+| 329 | 12-03 04:26 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 4 (yaw 180.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.119 | ok → v4/ (1 файл.) |
+| 330 | 12-03 04:27 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2: правка «без сарая у пруда» (yaw 34, pitch -3, fov 40) | 1 | 0.040 | 15.159 | ok → k/ (1 файл.) |
+| 331 | 12-03 04:27 | `fal-ai/flux-pro/kontext` | VP-ALLEY-2: правка «пятно в небе у дерева» (yaw 330, pitch 18, fov 50) | 1 | 0.040 | 15.199 | ok → k/ (1 файл.) |
+| 332 | 12-03 04:27 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 7 (yaw 315.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.239 | ok → v7/ (1 файл.) |
+| 333 | 12-03 04:27 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 1 (yaw 45.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.279 | ok → v1/ (1 файл.) |
+| 334 | 12-03 04:28 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 6 (yaw 270.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.319 | ok → v6/ (1 файл.) |
+| 335 | 12-03 04:28 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 2 (yaw 90.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.359 | ok → v2/ (1 файл.) |
+| 336 | 12-03 04:30 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 3 (yaw 135.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.399 | ok → v3/ (1 файл.) |
+| 337 | 12-03 04:30 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 5 (yaw 225.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.439 | ok → v5/ (1 файл.) |
+| 338 | 12-03 04:31 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 4 (yaw 180.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.479 | ok → v4/ (1 файл.) |
+| 339 | 12-03 04:31 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 14 (yaw 45.0, pitch 55.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.519 | ok → v14/ (1 файл.) |
+| 340 | 12-03 04:32 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 7 (yaw 315.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.559 | ok → v7/ (1 файл.) |
+| 341 | 12-03 04:33 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 15 (yaw 135.0, pitch 55.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.599 | ok → v15/ (1 файл.) |
+| 342 | 12-03 04:33 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 6 (yaw 270.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.639 | ok → v6/ (1 файл.) |
+| 343 | 12-03 04:34 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 16 (yaw 225.0, pitch 55.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.679 | ok → v16/ (1 файл.) |
+| 344 | 12-03 04:34 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 5 (yaw 225.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.719 | ok → v5/ (1 файл.) |
+| 345 | 12-03 04:36 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 17 (yaw 315.0, pitch 55.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.759 | ok → v17/ (1 файл.) |
+| 346 | 12-03 04:36 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 8 (yaw 45.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.799 | ok → v8/ (1 файл.) |
+| 347 | 12-03 04:37 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 18 (yaw 0.0, pitch 90.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.839 | ok → v18/ (1 файл.) |
+| 348 | 12-03 04:37 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 9 (yaw 135.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.879 | ok → v9/ (1 файл.) |
+| 349 | 12-03 04:39 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 8 (yaw 45.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.919 | ok → v8/ (1 файл.) |
+| 350 | 12-03 04:39 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 10 (yaw 225.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.959 | ok → v10/ (1 файл.) |
+| 351 | 12-03 04:40 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 9 (yaw 135.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 15.999 | ok → v9/ (1 файл.) |
+| 352 | 12-03 04:40 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 11 (yaw 315.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.039 | ok → v11/ (1 файл.) |
+| 353 | 12-03 04:42 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 10 (yaw 225.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.079 | ok → v10/ (1 файл.) |
+| 354 | 12-03 04:42 | `fal-ai/flux-pro/kontext` | VP-PATH-1 вид 13 (yaw 0.0, pitch -90.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.119 | ok → v13/ (1 файл.) |
+| 355 | 12-03 04:43 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 11 (yaw 315.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.159 | ok → v11/ (1 файл.) |
+| 356 | 12-03 04:44 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 0 (yaw 0.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.199 | ok → v0/ (1 файл.) |
+| 357 | 12-03 04:45 | `fal-ai/flux-pro/kontext` | VP-GATE-2 вид 13 (yaw 0.0, pitch -90.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.239 | ok → v13/ (1 файл.) |
+| 358 | 12-03 04:45 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 1 (yaw 45.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.279 | ok → v1/ (1 файл.) |
+| 359 | 12-03 04:46 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 2 (yaw 90.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.319 | ok → v2/ (1 файл.) |
+| 360 | 12-03 04:47 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 3 (yaw 135.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.359 | ok → v3/ (1 файл.) |
+| 361 | 12-03 04:48 | `fal-ai/flux-pro/kontext` | VP-GATE-2: правка «размытое пятно у стола с самописцами» (yaw 100, pitch -22, fov 64) | 1 | 0.040 | 16.399 | ok → k/ (1 файл.) |
+| 362 | 12-03 04:48 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 4 (yaw 180.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.439 | ok → v4/ (1 файл.) |
+| 363 | 12-03 04:50 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 7 (yaw 315.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.479 | ok → v7/ (1 файл.) |
+| 364 | 12-03 04:51 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 6 (yaw 270.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.519 | ok → v6/ (1 файл.) |
+| 365 | 12-03 04:52 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 5 (yaw 225.0, pitch 8.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.559 | ok → v5/ (1 файл.) |
+| 366 | 12-03 04:53 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 8 (yaw 45.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.599 | ok → v8/ (1 файл.) |
+| 367 | 12-03 04:55 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 9 (yaw 135.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.639 | ok → v9/ (1 файл.) |
+| 368 | 12-03 04:57 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 10 (yaw 225.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.679 | ok → v10/ (1 файл.) |
+| 369 | 12-03 04:58 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 11 (yaw 315.0, pitch -62.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.719 | ok → v11/ (1 файл.) |
+| 370 | 12-03 05:00 | `fal-ai/flux-pro/kontext` | VP-PIER-1 вид 13 (yaw 0.0, pitch -90.0, fov 100.0): раунд 3, чистка по порядку | 1 | 0.040 | 16.759 | ok → v13/ (1 файл.) |

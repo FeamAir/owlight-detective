@@ -284,7 +284,9 @@ def layers() -> None:
                     continue
                 p = GAME / "assets" / "layers" / f"{sh['image']}.png"
                 keep = PAINTED / "masks" / f"{sh['image']}.raw.png"       # the render as made (idempotent re-runs)
-                if not keep.exists() or keep.stat().st_mtime < p.stat().st_mtime - 1:
+                if (PAINTED / "layers" / f"{sh['image']}.png").exists():
+                    keep = PAINTED / "layers" / f"{sh['image']}.png"         # painted over the render (round 3)
+                elif not keep.exists() or keep.stat().st_mtime < p.stat().st_mtime - 1:
                     keep.parent.mkdir(parents=True, exist_ok=True)
                     Image.open(p).save(keep)
                 im = np.asarray(Image.open(keep).convert("RGBA"), np.float32)
@@ -310,6 +312,8 @@ def layers() -> None:
                     A = obj + shd * (1 - obj)
                     out = (col * obj[..., None] + g * 0.35 * (shd * (1 - obj))[..., None]) / np.maximum(A[..., None], 1e-4)
                     Image.fromarray(np.dstack([np.clip(out, 0, 255), np.clip(A, 0, 1) * 255]).astype(np.uint8), "RGBA").save(p, optimize=True)
+                    if keep.parent.name == "masks":
+                        keep.touch()              # the kept render stays newer than its output: re-runs never re-process
                     print(f"sprite_match: object layer {iid} matched (gain {gain:.2f})")
                     continue
                 lum = im[..., :3].mean(-1)
@@ -318,7 +322,23 @@ def layers() -> None:
                 col = g * (0.32 + 0.78 * rel[..., None])               # pressed into this very ground
                 aa = np.clip(a * 0.95, 0, 1)
                 Image.fromarray(np.dstack([np.clip(col, 0, 255), aa * 255]).astype(np.uint8), "RGBA").save(p, optimize=True)
+                if keep.parent.name == "masks":
+                    keep.touch()                  # the kept render stays newer than its output: re-runs never re-process
                 print(f"sprite_match: layer {sh['image']} pressed into the painted ground")
+
+
+def painted_layers() -> None:
+    """Zone 1 art round 3: item layers painted over their render (art_src/painted/layers/<image>.png) win over what
+    render_layers.sh made. A close-up / item layer is copied as is; a MARK- layer is the source sprite_match
+    processes instead of the render (layers())."""
+    d = PAINTED / "layers"
+    for f in sorted(d.glob("*.png")) if d.exists() else []:
+        if f.stem.startswith("MARK-"):
+            continue
+        dst = GAME / "assets" / "layers" / f.name
+        if not dst.exists() or dst.read_bytes() != f.read_bytes():
+            dst.write_bytes(f.read_bytes())
+            print(f"sprite_match: painted layer {f.stem}")
 
 
 def layer_rects() -> None:
@@ -348,5 +368,6 @@ if __name__ == "__main__":
         SIG_SHARED.update({k: float(np.exp(np.mean(np.log(v)))) for k, v in SIG_COLLECT.items()})
         people()                                   # pass 2: figures of one spot share it
     if what in ("layers", "all"):
+        painted_layers()
         layers()
         layer_rects()

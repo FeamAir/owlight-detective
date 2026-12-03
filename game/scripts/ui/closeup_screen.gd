@@ -411,6 +411,10 @@ func _draw_relief() -> void:
 
 ## Hard: a small stone birdbath on the gravel (a decoy with its own water level) — shaded into the picture.
 func _draw_birdbath(c: Vector2, r: float) -> void:
+	var painted := SignDraw.relief_texture("birdbath", "standard")     # art round 3: painted dish (tools/sign_paint.py note)
+	if painted != null:
+		_relief.draw_texture_rect(painted, Rect2(c - Vector2(r, r) * 1.6, Vector2(r, r) * 3.2), false)
+		return
 	var ell := func(cc: Vector2, rx: float, ry: float) -> PackedVector2Array:
 		var pts := PackedVector2Array()
 		for i in 40:

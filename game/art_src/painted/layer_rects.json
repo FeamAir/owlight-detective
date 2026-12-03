@@ -1,4 +1,11 @@
 {
- "_note": "brief 38: close-ups repainted by AI moved things a little; where a layer (item_layers.yaml) must sit on the painted spot, its rect [x, y, w, h] (fractions of the frame) is set here. Applied by tools/sprite_match.py after tools/render_layers.sh.",
- "IT-STUDY-KEY": {"cu_gate_keybox_open": [0.632, 0.275, 0.034, 0.14]}
+ "_note": "brief 38: close-ups repainted by AI moved things a little; where a layer (item_layers.yaml) must sit on the painted spot, its rect [x, y, w, h] (fractions of the frame) is set here. Applied by tools/sprite_match.py after tools/render_layers.sh. Round 3: the key layer was repainted with its tag on a string (art_src/painted/layers/), its rect grown to hold the tag.",
+ "IT-STUDY-KEY": {
+  "cu_gate_keybox_open": [
+   0.6308,
+   0.2653,
+   0.0461,
+   0.2076
+  ]
+ }
 }

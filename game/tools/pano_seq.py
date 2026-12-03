@@ -11,6 +11,11 @@ a narrow feather at the border to the old part. Nothing is blended from two pain
 Above SKY_CUT the guide's tree crowns and sky are turned into sky before painting: tree tops end inside the level
 views; the sky above TOP is a gradient that continues each column's painted sky (smoothed sideways, straight band).
 
+  wrapseam IN.jpg OUT.jpg        (used) the step at yaw ±180 spread over both sides (see wrapseam())
+  sky IN.jpg OUT.jpg [P0]        (used, last step) the sky above P0° (30) replaced by a smooth model of itself: per
+                                 column block a cubic in pitch fitted to the sky pixels, smoothed sideways; a pixel
+                                 is replaced as far as it is close to the model (branches, roofs and crowns differ
+                                 and stay). Removes view-border arcs, bands and smears when the player looks up.
   clean STYLE.json OUT.jpg       (used) sequential Kontext clean-up of an existing painted panorama, see clean()
   run DIR STYLE.json OUT.jpg     (tried, not used: Kontext keeps grey blockout parts next to painted ones) STYLE: {prompt, view_hints{k}, view_prompts{k}, order[k…], start{k: image used as is},
                                  step1{k: guide image instead of the beauty render}, sky_cut, top, seed}
@@ -274,13 +279,12 @@ def _shift(a: np.ndarray, b: np.ndarray, m: np.ndarray, r: int = 12) -> tuple[in
     return arg
 
 
-def _gain_field(samp: np.ndarray, canvas: np.ndarray, inside: np.ndarray, ref: np.ndarray) -> np.ndarray:
+def _gain_field(samp: np.ndarray, canvas: np.ndarray, inside: np.ndarray, ref: np.ndarray, s: float = 60.0) -> np.ndarray:
     """Multiplicative colour field: where the new view overlaps the finished part, canvas / new (blurred); spread
     over the whole view by normalised convolution — the exposure of the new view follows its neighbours smoothly."""
     m = (inside & ref).astype(np.float32)
     if m.sum() < 2000:
         return samp
-    s = 60.0
     num = np.stack([ndimage.gaussian_filter(canvas[..., c] * m, s) for c in range(3)], -1)
     den = np.stack([ndimage.gaussian_filter(samp[..., c] * m, s) for c in range(3)], -1)
     wm = ndimage.gaussian_filter(m, s)
@@ -363,20 +367,24 @@ def clean(st: dict, outp: Path) -> None:
             out_img = ndimage.shift(out_img, (-dy, -dx, 0), order=1, mode="nearest")
         print(f"  v{k}: shift to the input {dy, dx}")
         x, y, inside = _from_view(e, px, dirs, margin)
-        inside &= (pitch_px <= top + 4) & (pitch_px >= lo)
+        inside &= (pitch_px <= float(e.get("hi", top + 4))) & (pitch_px >= float(e.get("lo", lo)))
         samp = _bilinear(out_img, np.clip(x, 0, px - 1), np.clip(y, 0, px - 1))
-        samp = _gain_field(samp, canvas, inside, done if done.any() else inside)
+        if st.get("gain_ref") == "all":                 # the source is good everywhere: follow its exposure
+            _, _, vis = _from_view(e, px, dirs, margin)
+            samp = _gain_field(samp, canvas, vis, vis, float(st.get("gain_sigma", 120)))
+        else:
+            samp = _gain_field(samp, canvas, inside, done if done.any() else inside)
         # which pixels the new view takes: right / left of a cut seam through the overlap with each finished
         # neighbour (where the two agree best), never pixels deep inside the finished part
         take = inside.copy()
-        if done.any():
+        if done.any() and not e.get("noseam"):
             yk = e["yaw"]
             for nb in st["order"]:
-                if nb == k or not _was_done(sd, nb):
+                if nb == k or not _was_done(sd, nb) or views[nb].get("noseam"):
                     continue
                 yn = views[nb]["yaw"]
                 dyaw = (yn - yk + 540) % 360 - 180
-                if abs(dyaw) > 60:
+                if abs(dyaw) > float(st.get("nb_max", 60)):
                     continue
                 take &= _side_of_seam(canvas, samp, inside, done, yk, yn)
             take &= ~(done & ~inside)
@@ -417,9 +425,126 @@ def clean(st: dict, outp: Path) -> None:
     print("wrote", outp)
 
 
+def patch(st: dict, inp: Path, outp: Path) -> None:
+    """One local fix: the panorama seen through a view (yaw, pitch, fov), edited by Kontext (prompt), pasted back
+    only inside BOX (fractions of the view: x0, y0, x1, y1) with a soft edge, colour-matched around the box."""
+    px = int(st.get("px", 1024))
+    pano = np.asarray(Image.open(inp).convert("RGB").resize((W, H), Image.LANCZOS), np.float32)
+    e = {"yaw": st["yaw"], "pitch": st["pitch"], "fov": st["fov"]}
+    view = _to_view(pano, e, px)
+    sd = Path(st["dir"])
+    sd.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(np.clip(view, 0, 255).astype(np.uint8)).save(sd / "in.png")
+    res = np.asarray(_kontext(Image.fromarray(np.clip(view, 0, 255).astype(np.uint8)), st["prompt"],
+                              f"{st['vp']}: правка «{st['name']}» (yaw {e['yaw']}, pitch {e['pitch']}, fov {e['fov']})",
+                              sd / "k", int(st.get("seed", 7))), np.float32)
+    x0, y0, x1, y1 = [int(round(v * px)) for v in st["box"]]
+    m = np.zeros((px, px), np.float32)
+    m[y0:y1, x0:x1] = 1
+    soft = float(st.get("soft", 24))
+    m = ndimage.gaussian_filter(m, soft / 2)
+    m = np.clip((m - 0.02) / 0.5, 0, 1)
+    ring = (ndimage.gaussian_filter((m > 0).astype(np.float32), soft) > 0.01) & (m < 0.05)
+    if ring.sum() > 500:
+        res = (res - res[ring].mean(0)) * 1.0 + view[ring].mean(0)
+    lf = st.get("lowfreq")
+    if lf:
+        # the view's own slow light and colour (sky gradient) put back onto the repaint, except inside EXCLUDE (the
+        # defect being removed): normalised blur of (view − repaint) with the defect left out
+        wgt = np.ones((px, px), np.float32)
+        ex = [int(round(v * px)) for v in lf.get("exclude", [0, 0, 0, 0])]
+        wgt[ex[1]:ex[3], ex[0]:ex[2]] = 0
+        sg = float(lf.get("sigma", 80))
+        den = ndimage.gaussian_filter(wgt, sg)
+        corr = np.stack([ndimage.gaussian_filter((view - res)[..., c] * wgt, sg) for c in range(3)], -1)
+        res = res + corr / np.maximum(den, 1e-3)[..., None]
+    dirs = _dirs(W)
+    x, y, inside = _from_view(e, px, dirs, 2)
+    mm = _bilinear(m, np.clip(x, 0, px - 1), np.clip(y, 0, px - 1)) * inside
+    rr = _bilinear(res, np.clip(x, 0, px - 1), np.clip(y, 0, px - 1))
+    out = pano * (1 - mm[..., None]) + rr * mm[..., None]
+    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(outp, quality=92)
+    print("patched", outp)
+
+
+def sky(inp: Path, outp: Path, p0: float = 30.0, p1: float = 37.0, thr: float = 38.0, deg: int = 2) -> None:
+    """See the module doc (sky): a smooth sky above p0, everything that is not sky kept."""
+    a = np.asarray(Image.open(inp).convert("RGB"), np.float32)
+    h, w, _ = a.shape
+    pitch = 90.0 - (np.arange(h) + 0.5) * 180.0 / h
+    y0 = int((0.5 - p0 / 180) * h)
+    reg = a[:y0]
+    lum = reg.mean(-1)
+    sd = np.sqrt(np.maximum(ndimage.uniform_filter(lum ** 2, 7) - ndimage.uniform_filter(lum, 7) ** 2, 0))
+    # sky: bright and smooth; blue — or, low over the sunset, warm (a crown is darker or busier, a lit wall warmer)
+    warm_ok = (pitch[:y0] < 30)[:, None]
+    cand = ((reg[..., 2] > reg[..., 0] - 5) | (warm_ok & (reg[..., 0] - reg[..., 2] < 70))) & (lum > 110) & (sd < 6)
+    t = (pitch[:y0] - 60) / 30
+    vand = np.stack([t ** i for i in range(deg + 1)], 1)
+    blk = 8
+    nb = w // blk
+    coef = np.zeros((nb, 3, deg + 1), np.float32)
+    ok = cand
+    rows_all = np.repeat(np.arange(y0)[:, None], blk, 1)
+    model = reg
+    cnt = np.zeros(nb, np.float32)
+    for _ in range(2):
+        for j in range(nb):
+            sl = slice(j * blk, (j + 1) * blk)
+            m = ok[:, sl]
+            rows = rows_all[m]
+            cnt[j] = len(rows)
+            if len(rows) < 40:
+                coef[j] = 0
+                cnt[j] = 0
+                continue
+            for c in range(3):
+                coef[j, c] = np.linalg.lstsq(vand[rows], reg[:, sl, c][m], rcond=None)[0]
+        # sideways: weighted by how much sky each block saw (a block mostly behind a tower or a crown counts little)
+        wv = np.minimum(cnt, 4000.0)[:, None, None]
+        cs = (ndimage.gaussian_filter1d(coef * wv, 24, axis=0, mode="wrap")
+              / np.maximum(ndimage.gaussian_filter1d(np.broadcast_to(wv, coef.shape).copy(), 24, axis=0, mode="wrap"), 1e-3))
+        model = np.repeat(np.einsum("yk,jck->yjc", vand, cs), blk, 1)
+        ok = cand & (np.abs(reg - model).max(-1) < thr * 0.6)
+    # high up only sky, crowns' tips and a tower top are expected: dark streaks there go too (a lit stone stays)
+    thr_p = thr * (1 + np.clip((pitch[:y0] - 40) / 10, 0, 0.6))[:, None]
+    wgt = np.clip(1.6 - np.abs(reg - model).max(-1) / thr_p, 0, 1)
+    wgt = ndimage.gaussian_filter(wgt, 1.0)
+    ramp = np.clip((pitch[:y0] - p0) / (p1 - p0), 0, 1)[:, None]
+    wgt = np.maximum(wgt * ramp, (pitch[:y0] > 78)[:, None].astype(np.float32))
+    grain = ndimage.gaussian_filter(np.random.default_rng(3).normal(0, 2.0, (y0, w)), 0.8)[..., None]
+    out = a.copy()
+    out[:y0] = reg * (1 - wgt[..., None]) + (model + grain) * wgt[..., None]
+    Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).save(outp, quality=93)
+    print("sky smoothed", outp)
+
+
+def wrapseam(inp: Path, outp: Path, reach: int = 220) -> None:
+    """The panorama's own edge (yaw ±180) made continuous: the light and colour step between the first and the last
+    columns (per row, smoothed) is spread half to each side over REACH columns. (The views' exposure fields are
+    computed without wrapping round, so a view centred on yaw 180 can leave a step there.)"""
+    a = np.asarray(Image.open(inp).convert("RGB"), np.float32)
+    h, w, _ = a.shape
+    k = 6
+    d = a[:, -k:].mean(1) - a[:, :k].mean(1)
+    d = np.clip(ndimage.gaussian_filter1d(d, 8, axis=0), -70, 70)
+    t = np.clip(1 - np.arange(reach) / reach, 0, 1)
+    t = t * t * (3 - 2 * t)
+    a[:, :reach] += d[:, None, :] * 0.5 * t[None, :, None]
+    a[:, w - reach:] -= d[:, None, :] * 0.5 * t[::-1][None, :, None]
+    Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(outp, quality=93)
+    print("wrap seam evened", outp)
+
+
 def main() -> int:
     if sys.argv[1] == "run":
         run(Path(sys.argv[2]), json.loads(Path(sys.argv[3]).read_text()), Path(sys.argv[4]))
+    elif sys.argv[1] == "patch":
+        patch(json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[3]), Path(sys.argv[4]))
+    elif sys.argv[1] == "wrapseam":
+        wrapseam(Path(sys.argv[2]), Path(sys.argv[3]))
+    elif sys.argv[1] == "sky":
+        sky(Path(sys.argv[2]), Path(sys.argv[3]), *(float(x) for x in sys.argv[4:5]))
     elif sys.argv[1] == "clean":
         clean(json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[3]))
     return 0
