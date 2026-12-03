@@ -133,6 +133,7 @@ hotspots:
   - id: HS-PIER-ROD                       # v1.4: удочка у перил (из экрана головоломки ушла в панораму)
     vp: VP-PIER-1
     pos: { yaw: 13, pitch: -16, size_deg: 16.3 }
+    hit: { left: 3, right: 12 }             # r5c: зона не заходит на пальто (слой: yaw ±10°, pitch −21°), удочка правее
     action: { kind: line, line: DLG-PIER-021 }
   - id: HS-PIER-LIFEBUOY                  # v1.4: спасательный круг на столбе перил
     vp: VP-PIER-1

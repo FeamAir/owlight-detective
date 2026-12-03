@@ -1194,6 +1194,9 @@ const HUT_S1 := -0.95
 const EAVE_S := -0.55
 const COAT_T := 20.05
 const COAT_S := 0.3
+const COAT_LAYER_T := 5.02                       # round 5c: where the coat LAYER lies (the painted pier shows it there)
+const COAT_LAYER_S := 0.023
+const COAT_LAYER_K := Vector3(1.7505, 1.223, 1.223)  # scale in the coat's own axes (x across, y up, z along)
 
 
 func _lake_and_pier() -> void:
@@ -1253,9 +1256,15 @@ func _lake_and_pier() -> void:
 	_geo = coat_n
 	_pier_coat()
 	_geo = keep_geo
-	take_begin("MARK-PIER-COAT", "pier", ["VP-PATH-1", "VP-PIER-1"], [])
+	var coat_take := take_begin("MARK-PIER-COAT", "pier", ["VP-PIER-1"], [])
 	_pier_coat()
 	take_end()
+	# zone 1 round 5c (director): the coat of the layer lies nearer the shore end — from VP-PIER-1 straight ahead and
+	# below (yaw 0°, pitch −21°, 20° × 7°, the painted layer's proportions); moved and scaled as one piece
+	var c0 := _pl(COAT_T, COAT_S)
+	var cb := _pier_basis(15.0)
+	coat_take.transform = Transform3D(cb * Basis.from_scale(COAT_LAYER_K) * cb.inverse(), _pl(COAT_LAYER_T, COAT_LAYER_S)) \
+			* Transform3D(Basis(), -c0)
 	_pier_wet_things(pb)
 	# gull on the last pile (animation in the panorama, not a thing of the puzzle)
 	var pile := _pier_pt(PIER_LEN, PIER_W * 0.5 - 0.08)
