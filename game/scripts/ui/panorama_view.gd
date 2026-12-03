@@ -71,6 +71,7 @@ var _idle := 0.0                   # seconds without input — the idle frame ca
 
 var idle_fps := 30                 # frame cap while nobody touches the screen and effects run (0 = no cap)
 const IDLE_AFTER := 3.0
+const SPRITE_GRID := Vector2i(8, 4)   # figure / item layer mesh: columns × rows (perspective, round 6b)
 
 const MARK_PULSE_TIME := 3.0      # strong pulse after a mark first appears on screen
 const MARK_LABEL_FONT := 30
@@ -544,20 +545,71 @@ static func draw_lock_icon(ci: CanvasItem, ip: Vector2, kind: String, k: float, 
 			ci.draw_colored_polygon(PackedVector2Array([ip + Vector2(-5, -2) * k, ip + Vector2(5, -2) * k, ip + Vector2(8, 13) * k, ip + Vector2(-8, 13) * k]), ic)
 
 
+## The mesh of a sprite (figure or item layer) on screen: a SPRITE_GRID of vertices, each projected through the
+## camera that rendered the sprite (PanoMath.sprite_dir), so the image keeps its perspective at the edge of the frame
+## instead of being stretched as one flat quad (round 6b); its corners stay where the flat quad had them. A vertex counts only on screen within one screen size —
+## cells reach past the edge, but nothing lands at the ~1e5 px where triangles break (М9); cells with such a vertex
+## are skipped. {"points", "uvs", "indices", "top": screen point of the image's top centre or null}.
+func sprite_mesh(cy: float, cp: float, w: float, h: float, grow_up: float = 1.0) -> Dictionary:
+	var nx := SPRITE_GRID.x
+	var ny := SPRITE_GRID.y
+	var margin := maxf(size.x, size.y)
+	var pts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var ok: Array[bool] = []
+	var fr := PanoMath.sprite_frame(cy, cp, w, h, grow_up)
+	for j in ny + 1:
+		for i in nx + 1:
+			var uv := Vector2(float(i) / nx, float(j) / ny)
+			var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, vfov)
+			var good := PanoMath.on_screen(s, size, margin)
+			ok.append(good)
+			pts.append(s["pos"] if good else Vector2.ZERO)
+			uvs.append(uv)
+	var idx := PackedInt32Array()
+	for j in ny:
+		for i in nx:
+			var a := j * (nx + 1) + i
+			var b := a + 1
+			var d := a + nx + 1
+			var c := d + 1
+			if ok[a] and ok[b] and ok[c] and ok[d]:
+				idx.append_array(PackedInt32Array([a, b, c, a, c, d]))
+	var ti := nx / 2
+	return {"points": pts, "uvs": uvs, "indices": idx, "top": pts[ti] if ok[ti] else null}
+
+
 func _draw_figure(f: Dictionary, marks: bool = true) -> void:
 	var tex: Texture2D = f.get("tex")
 	if tex == null and not f.get("placeholder", false):
 		return
 	var h := float(f["height_deg"])
 	var breathe := 1.0 + (0.004 + 0.004 * sin(_time * TAU / 4.0 + float(f.get("phase", 0.0)))) if f.get("breathe", false) else 1.0
-	var h2 := h * breathe
-	var q := angular_quad(float(f["yaw"]), float(f["pitch"]) + (h2 - h) * 0.5, float(f["width_deg"]), h2)
-	if q.is_empty() or not quad_drawable(q):
-		return
 	var a := clampf(float(f.get("alpha", 1.0)), 0.0, 1.0)
 	if a <= 0.01:
 		return
 	var col := Color(1, 1, 1, a)
+	var q := PackedVector2Array()
+	var top_v: Variant = null
+	if tex != null:
+		var m := sprite_mesh(float(f["yaw"]), float(f["pitch"]), float(f["width_deg"]), h, breathe)
+		var idx: PackedInt32Array = m["indices"]
+		if idx.is_empty():
+			return
+		var pts: PackedVector2Array = m["points"]
+		var cols := PackedColorArray()
+		cols.resize(pts.size())
+		cols.fill(col)
+		# a triangle list — no triangulation (draw_polygon failed on near-degenerate quads)
+		RenderingServer.canvas_item_add_triangle_array(_overlay.get_canvas_item(), idx, pts, cols, m["uvs"],
+			PackedInt32Array(), PackedFloat32Array(), tex.get_rid())
+		top_v = m["top"]
+	else:
+		var h2 := h * breathe
+		q = angular_quad(float(f["yaw"]), float(f["pitch"]) + (h2 - h) * 0.5, float(f["width_deg"]), h2)
+		if q.is_empty() or not quad_drawable(q):
+			return
+		top_v = (q[0] + q[1]) * 0.5
 	if tex == null:
 		# zone 2: the figure is not rendered yet — a dark silhouette (body and head) where the person stands
 		var sil := Color(0.12, 0.1, 0.09, 0.82 * a)
@@ -568,12 +620,8 @@ func _draw_figure(f: Dictionary, marks: bool = true) -> void:
 		_overlay.draw_colored_polygon(PackedVector2Array([top + Vector2(-w * 0.32, hh * 0.22), top + Vector2(w * 0.32, hh * 0.22),
 			bottom + Vector2(w * 0.5, 0), bottom + Vector2(-w * 0.5, 0)]), sil)
 		_overlay.draw_circle(top + Vector2(0, hh * 0.11), w * 0.2, sil)
-	else:
-		# a primitive: two triangles, no triangulation (draw_polygon failed on near-degenerate quads)
-		_overlay.draw_primitive(q, PackedColorArray([col, col, col, col]),
-			PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), tex)
-	if f.get("talk", false) and marks:
-		var top := (q[0] + q[1]) * 0.5
+	if f.get("talk", false) and marks and top_v != null:
+		var top: Vector2 = top_v
 		var bob := sin(_time * 2.2 + float(f.get("phase", 0.0))) * 4.0
 		var c := top + Vector2(0, -42.0 + bob)
 		var bw := 72.0

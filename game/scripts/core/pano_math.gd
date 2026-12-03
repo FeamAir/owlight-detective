@@ -91,3 +91,54 @@ static func px_per_degree(size: Vector2, vfov: float) -> float:
 ## average over the height and is ~15 % smaller at 75°). Used for touch targets: 48 dp must be 48 dp on screen.
 static func px_per_degree_centre(size: Vector2, vfov: float) -> float:
 	return size.y * 0.5 / tan(deg_to_rad(vfov) * 0.5) * PI / 180.0
+
+
+## A projected point (dir_to_screen result) worth drawing: in front of the camera, finite and on screen within
+## margin px. Points just in front of the camera plane project to ~1e5–1e6 px; there float precision breaks the
+## polygons («Invalid polygon data, triangulation failed», QA zone1-gate-r5 М9).
+static func on_screen(s: Dictionary, size: Vector2, margin: float) -> bool:
+	var p: Vector2 = s["pos"]
+	return bool(s["visible"]) and p.is_finite() and Rect2(Vector2.ZERO, size).grow(margin).has_point(p)
+
+
+## Perspective frame of a sprite (figure / item layer) placed by its angular box: centre (yaw, pitch), w × h degrees.
+## The corners stay where the flat quad of the old drawing put them (yaw ± w/2, pitch ± h/2 — the painted layers
+## and the tap/occlusion checks are fitted to them); inside, the image is mapped by the homography between the unit
+## square and those corners on the plane of a pinhole camera aimed at the centre — the camera render_layers.gd /
+## render_people.gd took the sprite with — so it keeps its perspective at the edge of the frame. grow_up stretches
+## the box up from its bottom edge (the figures' breath).
+static func sprite_frame(yaw: float, pitch: float, w: float, h: float, grow_up: float = 1.0) -> Dictionary:
+	var h2 := h * grow_up
+	var cp := pitch + (h2 - h) * 0.5
+	var bas := Basis.looking_at(dir_from(yaw, pitch), Vector3.UP)
+	var inv := bas.inverse()
+	var q: Array[Vector2] = []
+	for c in [Vector2(-0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, -0.5), Vector2(-0.5, -0.5)]:   # TL TR BR BL
+		var l := inv * dir_from(yaw + c.x * w, cp + c.y * h2)
+		var z := maxf(-l.z, 1e-4)
+		q.append(Vector2(l.x / z, l.y / z))
+	# unit square (u right, v down) → quad q: Heckbert's square-to-quad projective map
+	var dx1 := q[1].x - q[2].x
+	var dx2 := q[3].x - q[2].x
+	var dx3 := q[0].x - q[1].x + q[2].x - q[3].x
+	var dy1 := q[1].y - q[2].y
+	var dy2 := q[3].y - q[2].y
+	var dy3 := q[0].y - q[1].y + q[2].y - q[3].y
+	var den := dx1 * dy2 - dx2 * dy1
+	var g := 0.0
+	var hh := 0.0
+	if absf(den) > 1e-12:
+		g = (dx3 * dy2 - dx2 * dy3) / den
+		hh = (dx1 * dy3 - dx3 * dy1) / den
+	var m := PackedFloat64Array([q[1].x - q[0].x + g * q[1].x, q[3].x - q[0].x + hh * q[3].x, q[0].x,
+		q[1].y - q[0].y + g * q[1].y, q[3].y - q[0].y + hh * q[3].y, q[0].y, g, hh])
+	return {"basis": bas, "m": m}
+
+
+## Direction of the image point uv ((0, 0) top-left … (1, 1) bottom-right) of a sprite_frame.
+static func sprite_dir(frame: Dictionary, uv: Vector2) -> Vector3:
+	var m: PackedFloat64Array = frame["m"]
+	var wq := m[6] * uv.x + m[7] * uv.y + 1.0
+	var x := (m[0] * uv.x + m[1] * uv.y + m[2]) / wq
+	var y := (m[3] * uv.x + m[4] * uv.y + m[5]) / wq
+	return ((frame["basis"] as Basis) * Vector3(x, y, -1.0)).normalized()

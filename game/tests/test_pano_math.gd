@@ -83,3 +83,45 @@ func test_fx_leaf_drawn_only_where_it_triangulates() -> void:
 	check(not PanoFxLayer.drawable({"visible": true, "pos": Vector2(NAN, 10)}, size), "NaN is not drawable")
 	check(not PanoFxLayer.drawable({"visible": true, "pos": Vector2(2e5, 10)}, size), "far point is not drawable")
 	check(PanoFxLayer.drawable({"visible": true, "pos": Vector2(-30, 700)}, size), "edge point is drawable")
+
+
+# round 6b: item layers / figures are drawn as a perspective mesh. Corners stay where the flat quad put them
+# (yaw ± w/2, pitch ± h/2), so a centred view is unchanged; the image stays a projective (straight-line) picture.
+func test_sprite_frame_corners_match_angular_box() -> void:
+	for box in [[0.0, -21.0, 20.0, 7.0], [348.6, -18.4, 5.0, 1.7], [120.0, 4.0, 3.0, 9.0]]:
+		var fr := PanoMath.sprite_frame(box[0], box[1], box[2], box[3])
+		var i := 0
+		for c in [Vector2(-0.5, 0.5), Vector2(0.5, 0.5), Vector2(0.5, -0.5), Vector2(-0.5, -0.5)]:
+			var uv: Vector2 = [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)][i]
+			var want := PanoMath.dir_from(box[0] + c.x * box[2], box[1] + c.y * box[3])
+			near(rad_to_deg(PanoMath.sprite_dir(fr, uv).angle_to(want)), 0.0, 1e-4, "corner %d of %s" % [i, str(box)])
+			i += 1
+	# the breath grows the box up from its bottom edge
+	var f2 := PanoMath.sprite_frame(10.0, 0.0, 2.0, 10.0, 1.1)
+	near(PanoMath.yaw_pitch_from(PanoMath.sprite_dir(f2, Vector2(0.5, 1))).y, -5.0, 1e-3, "breath keeps the feet")
+	near(PanoMath.yaw_pitch_from(PanoMath.sprite_dir(f2, Vector2(0.5, 0))).y, 6.0, 1e-3, "breath grows up")
+
+
+func test_sprite_mesh_centre_view_like_flat_quad_and_straight_at_edge() -> void:
+	var size := Vector2(1600, 720)
+	var fr := PanoMath.sprite_frame(0.0, -21.0, 20.0, 7.0)
+	for cam in [Vector2(0, -21), Vector2(45, -21), Vector2(315, -40)]:
+		var vfov := 75.0
+		var sp := func(uv: Vector2) -> Vector2:
+			return PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, cam.x, cam.y, vfov)["pos"]
+		var tl: Vector2 = sp.call(Vector2(0, 0))
+		var tr: Vector2 = sp.call(Vector2(1, 0))
+		var br: Vector2 = sp.call(Vector2(1, 1))
+		var bl: Vector2 = sp.call(Vector2(0, 1))
+		# image lines stay straight on screen (a pinhole re-projection of a plane is projective)
+		for t in [0.25, 0.5, 0.75]:
+			var top: Vector2 = sp.call(Vector2(t, 0))
+			var left: Vector2 = sp.call(Vector2(0, t))
+			near(absf((tr - tl).normalized().cross(top - tl)), 0.0, 0.5, "top edge straight, cam %s" % str(cam))
+			near(absf((bl - tl).normalized().cross(left - tl)), 0.0, 0.5, "left edge straight, cam %s" % str(cam))
+		if cam == Vector2(0, -21):
+			# centred: the mesh is the old flat quad within a pixel
+			var mid: Vector2 = sp.call(Vector2(0.5, 0.5))
+			near(mid.distance_to((tl + tr + br + bl) * 0.25), 0.0, 1.0, "centre of the image")
+			# the middle of an angular box is not exactly its centre direction (≈3 px here at pitch −21°)
+			near(mid.distance_to(size * 0.5), 0.0, 4.0, "the coat is in the middle of the screen")

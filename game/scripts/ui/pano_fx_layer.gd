@@ -137,8 +137,7 @@ func _spawn_birds() -> void:
 ## A point just in front of the camera plane projects to ~1e5–1e6 px; there float precision breaks the leaf
 ## polygon and Godot logs «Invalid polygon data, triangulation failed» (QA zone1-gate-r5, М9).
 static func drawable(s: Dictionary, view_size: Vector2) -> bool:
-	var p: Vector2 = s["pos"]
-	return bool(s["visible"]) and p.is_finite() and Rect2(Vector2.ZERO, view_size).grow(DRAW_MARGIN).has_point(p)
+	return PanoMath.on_screen(s, view_size, DRAW_MARGIN)
 
 
 ## The fallback (unpainted) leaf: a kite of size sz turned by a, squashed by tumble.

@@ -59,7 +59,7 @@ func _run() -> void:
 		ex.pano.reset_marks()
 		await _frames(3)
 		await _shot("pier1_yaw%03d" % y)
-	for yp in [[0, -21], [0, -45], [330, -20], [30, -20]]:
+	for yp in [[0, -21], [0, -45], [330, -20], [30, -20], [45, -21], [315, -21], [45, -40], [315, -40]]:
 		ex.pano.look_at_angles(float(yp[0]), float(yp[1]))
 		await _frames(3)
 		await _shot("pier1_yaw%03d_pitch%+d" % [yp[0], yp[1]])
