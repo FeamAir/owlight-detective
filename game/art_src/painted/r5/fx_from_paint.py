@@ -16,8 +16,9 @@ pano = np.asarray(Image.open(sys.argv[1]).convert("RGB"), np.float32)
 old = np.asarray(Image.open(sys.argv[2]).convert("RGB"), np.float32) / 255.0
 h, w = old.shape[:2]
 H, W = pano.shape[:2]
-cand = sky_cand(pano)
-sky = cand & ~skyline_keep(pano, cand, margin=0)
+cand = sky_cand(pano, bright=False)
+sky = cand & (np.arange(H)[:, None] < H // 2)
+sky = ndimage.binary_opening(sky, iterations=2)
 sky_s = np.asarray(Image.fromarray((sky * 255).astype(np.uint8)).resize((w, h), Image.BOX), np.float32) / 255.0
 a = np.asarray(Image.fromarray(pano.astype(np.uint8)).resize((w, h), Image.BOX), np.float32)
 lum = a.mean(-1)
@@ -37,7 +38,7 @@ band = 0.35 + 0.65 * np.clip((np.abs(pitch + 6.0) - 8.0) / 6.0, 0, 1)
 R = old[..., 0] * (~wood) * (rows > h // 2 - 2) * band
 R = ndimage.gaussian_filter(R, 0.8)
 G = np.clip(sky_s, 0, 1)
-G = ndimage.gaussian_filter(G, 0.8)
+G = ndimage.gaussian_filter(G, 1.5)
 foliage = (sd > 4) & (((a[..., 1] > a[..., 2] + 8)) | ((a[..., 0] - a[..., 2] > 40) & (sat > 0.35)))
 B = old[..., 2] * ndimage.gaussian_filter(foliage.astype(np.float32), 1.0)
 out = np.dstack([R, G, B])

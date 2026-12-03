@@ -192,71 +192,61 @@ func _photo(tex: Texture2D, r: Rect2, at: Vector2 = Vector2.ZERO, mod: Color = C
 func _draw_view() -> void:
 	refresh_reset.call_deferred()
 	var vs := get_viewport_rect().size
-	var s := _scale()
-	var grass := _ground("alley_grass")
-	var earth := _ground("alley_earth")
-	_photo(grass, Rect2(Vector2.ZERO, vs), Vector2.ZERO, Color(0.8, 0.82, 0.78))
-	var path := Rect2(to_screen(Vector2(TracksLogic.PATH_X.x, 0)), Vector2(TracksLogic.PATH_X.y - TracksLogic.PATH_X.x, 604) * s)
-	var drive := Rect2(to_screen(Vector2(0, 596)), Vector2(TracksLogic.W, 124) * s)
-	_photo(earth, path, Vector2(300, 60))
-	_photo(earth, drive, Vector2(0, 600), Color(0.92, 0.9, 0.88))
-	# soft wet edges where the path meets the lawn (no ruler-straight seam)
-	for side in [path.position.x, path.end.x]:
-		var w := 26.0 * s
-		var inner := 1.0 if side == path.position.x else -1.0
-		var c0 := Color(0.1, 0.09, 0.07, 0.55)
-		var c1 := Color(0.1, 0.09, 0.07, 0.0)
-		var x0: float = side
-		var x1: float = side + inner * w
-		_view.draw_polygon(PackedVector2Array([Vector2(x0, path.position.y), Vector2(x1, path.position.y), Vector2(x1, path.end.y), Vector2(x0, path.end.y)]),
-			PackedColorArray([c0, c1, c1, c0]))
-	var top := Color(0.1, 0.09, 0.07, 0.5)
-	var clear := Color(0.1, 0.09, 0.07, 0.0)
-	_view.draw_polygon(PackedVector2Array([drive.position, Vector2(drive.end.x, drive.position.y), Vector2(drive.end.x, drive.position.y + 20 * s), Vector2(drive.position.x, drive.position.y + 20 * s)]),
-		PackedColorArray([top, top, clear, clear]))
+	# round 5b (QA): one photo backing of the fork (assets/puzzles/alley_ground: the leaf-strewn lawn, the muddy path with
+	# ragged trampled verges, the gravel drive with the tyre ruts pressed in); the lawn photo fills any margin
+	_photo(_ground("alley_grass"), Rect2(Vector2.ZERO, vs), Vector2.ZERO, Color(0.62, 0.64, 0.6))
+	var g := _ground("alley_ground")
+	if g != null:
+		_view.draw_texture_rect(g, Rect2(_origin(), Vector2(TracksLogic.W, TracksLogic.H) * _scale()), false)
 	if level() != "hard":
 		_draw_sample_ground()
 
 
 ## Relief codes: a hole in soft ground lit from the top left.
 const RIDGE := Color(0.57, 0.02, 0.0, 0.55)     # pushed-up rim (×1.14, soft)
-const WALL_LIT := Color(0.66, 0.04, 0.0, 0.9)     # lower-right inner wall (×1.32)
-const WALL_DARK := Color(0.19, 0.0, 0.0, 1.0)    # upper-left inner wall in shadow (×0.38)
-const FLOOR := Color(0.31, 0.0, 0.0, 1.0)        # the floor (×0.62)
-const FLOOR_DEEP := Color(0.24, 0.0, 0.0, 1.0)   # the heel, pressed deeper (×0.48)
+const WALL_LIT := Color(0.68, 0.05, 0.0, 0.9)     # lower-right inner wall (×1.32)
+const WALL_DARK := Color(0.24, 0.0, 0.0, 1.0)    # upper-left inner wall in shadow (×0.38)
+const FLOOR := Color(0.39, 0.01, 0.0, 1.0)        # the floor (×0.62)
+const FLOOR_DEEP := Color(0.33, 0.0, 0.0, 1.0)   # the heel, pressed deeper (×0.48)
 
 
 func _draw_pressed() -> void:
 	var s := _scale()
-	# tyre ruts: long sharp grooves with ridges of pushed gravel (the calibration sample: no water)
-	for y in [626.0, 672.0]:
-		var a := to_screen(Vector2(0, y))
-		var b := to_screen(Vector2(TracksLogic.W, y))
-		_rel.draw_line(a - Vector2(0, 14 * s), b - Vector2(0, 14 * s), RIDGE, 5 * s)
-		_rel.draw_line(a + Vector2(0, 14 * s), b + Vector2(0, 14 * s), RIDGE, 5 * s)
-		_rel.draw_line(a + Vector2(0, 3 * s), b + Vector2(0, 3 * s), WALL_LIT, 22 * s)
-		_rel.draw_line(a - Vector2(0, 2 * s), b - Vector2(0, 2 * s), WALL_DARK, 20 * s)
-		_rel.draw_line(a + Vector2(0, 2 * s), b + Vector2(0, 2 * s), FLOOR, 14 * s)
-	# trampled near the drive: overlapping partial prints, none whole
+	# (the tyre ruts are pressed into the photo itself — the calibration sample at the bottom of the frame)
+	# trampled mud near the drive: many partial, overlapping, shallow prints and smears — none whole
 	var tr: Rect2 = _lay["trampled"]
-	for k in 26:
-		var p := to_screen(tr.position + Vector2(fposmod(k * 137.0, tr.size.x), fposmod(k * 53.0, tr.size.y)))
-		var hr := Vector2(14 + (k % 4) * 4, 10 + (k % 3) * 4) * s
-		_dent([_ell(p, hr, k * 0.7)], 4.0 * s, FLOOR)
+	_rel.draw_colored_polygon(_wobble(_ell(to_screen(tr.get_center()), tr.size * s * Vector2(0.52, 0.62), 0.0), 0.06, 77), Color(0.43, 0.0, 0.0, 0.45))
+	for k in 130:
+		var u := fposmod(k * 0.6180339 + 0.13, 1.0)
+		var v2 := fposmod(k * 0.7548777 + 0.41, 1.0)
+		if pow((u - 0.5) * 2.0, 2.0) + pow((v2 - 0.5) * 2.0, 2.0) > 0.85 + 0.3 * fposmod(k * 0.29, 1.0):
+			continue                          # thinning out at the edges of the patch
+		var p := to_screen(tr.position + Vector2(u * tr.size.x, v2 * tr.size.y))
+		var hr := Vector2(4 + (k % 5) * 2.0, 6 + (k % 4) * 2.5) * s
+		var sh := _wobble(_ell(p, hr, (fposmod(k * 0.37, 1.0) - 0.5) * 1.6), 0.18, k * 7 + 3)
+		if k % 4 == 0:
+			_rel.draw_colored_polygon(sh, Color(0.58, 0.03, 0.0, 0.5))            # a lump squeezed up
+		else:
+			_dent([sh], (0.8 + 0.4 * (k % 3)) * s, Color(0.42, 0.01, 0.0, 0.8), false)
 	# washed pits: soft round dents, slumped edges, no ridge (the water goes on top)
+	var pi := 0
 	for pt in _lay["pits"]:
 		var c := to_screen(pt["pos"])
 		var r: float = pt["r"] * s
-		_rel.draw_colored_polygon(_ell(c, Vector2(r + 8 * s, r + 8 * s), 0.0), Color(0.42, 0.0, 0.0, 0.35))
-		_dent([_ell(c, Vector2(r, r * 0.92), 0.0)], 5.0 * s, FLOOR, false)
-	# fresh prints: a shoe pressed into wet earth — toe, waist, heel; the heel deeper; a sharp rim of pushed gravel
+		_rel.draw_colored_polygon(_wobble(_ell(c, Vector2(r + 10 * s, r * 0.92 + 9 * s), 0.0), 0.08, pi * 13 + 2), Color(0.42, 0.0, 0.0, 0.3))
+		_dent([_wobble(_ell(c, Vector2(r, r * 0.9), pi * 0.4), 0.07, pi * 13 + 5)], 4.0 * s, FLOOR, false)
+		pi += 1
+	# fresh prints: a shoe pressed into wet mud — the narrow rounded end (heel) deeper, the wide end shallower;
+	# sharp cut edges with mud squeezed up round them; each print a little different (pressure, roll of the foot)
+	var i := 0
 	for pr in _lay["prints"]:
-		_draw_print(pr, s)
+		_draw_print(pr, s, i)
+		i += 1
 	# gull tracks (hard): three thin toes pressed in
-	for g in _lay["gull"]:
-		var c2 := to_screen(g["pos"])
+	for gl in _lay["gull"]:
+		var c2 := to_screen(gl["pos"])
 		for a2 in [-0.5, 0.0, 0.5]:
-			var d := Vector2(sin(g["rot"] + a2), -cos(g["rot"] + a2)) * 26 * s
+			var d := Vector2(sin(gl["rot"] + a2), -cos(gl["rot"] + a2)) * 26 * s
 			_rel.draw_line(c2 + Vector2(1.5, 1.5) * s, c2 + d + Vector2(1.5, 1.5) * s, WALL_LIT, 6 * s)
 			_rel.draw_line(c2, c2 + d, WALL_DARK, 5 * s)
 	if level() != "hard":
@@ -276,28 +266,72 @@ func _dent(shapes: Array, d: float, floor_code: Color, rim: bool = true) -> void
 		_rel.draw_colored_polygon(_shift(_grow(sh, -d * 0.55), Vector2(d, d) * 0.55), floor_code)
 
 
-func _draw_print(pr: Dictionary, s: float) -> void:
+func _draw_print(pr: Dictionary, s: float, idx: int = 0) -> void:
 	var c := to_screen(pr["pos"])
-	var l: float = float(pr["len"]) * s
+	var h := float((idx * 2654435761) % 1000) / 1000.0         # a fixed per-print variation 0…1
+	var l: float = float(pr["len"]) * s * (0.95 + 0.1 * h)
 	var dir := float(pr["dir"])
 	var foot := float(pr.get("foot", 1))
-	var tilt := 0.08 * foot * dir
-	var toe := c + Vector2(0, -0.2 * l * dir)
-	var heel := c + Vector2(0, 0.3 * l * dir)
-	var sole := [_ell(toe, Vector2(0.2, 0.25) * l, tilt)]
-	var d := maxf(2.5, l * 0.05)
+	var tilt := 0.08 * foot * dir + (h - 0.5) * 0.12
+	var seed := idx * 31 + 7
+	var d := maxf(2.5, l * (0.045 + 0.02 * h))
+	# the sole as one outline: wide rounded end (toe, towards dir · −y), a narrower waist, the narrow rounded heel
+	var ax := Vector2(0, dir).rotated(tilt)                    # from toe to heel
+	var side := Vector2(-ax.y, ax.x)
+	var tip := c - ax * 0.47 * l
+	var left := PackedVector2Array()
+	var right := PackedVector2Array()
+	for k in 15:
+		var t := float(k) / 14.0
+		var wdt := 0.0
+		if t < 0.18:
+			wdt = 0.2 * sqrt(clampf(1.0 - pow((0.18 - t) / 0.18, 2.0), 0.0, 1.0))
+		elif t < 0.5:
+			wdt = lerpf(0.2, 0.12, (t - 0.18) / 0.32)
+		elif t < 0.78:
+			wdt = lerpf(0.12, 0.135, (t - 0.5) / 0.28)
+		else:
+			wdt = 0.135 * sqrt(clampf(1.0 - pow((t - 0.78) / 0.22, 2.0), 0.0, 1.0))
+		wdt *= l * (1.0 + 0.04 * sin(t * 9.0 + seed))
+		var at := tip + ax * t * l * 0.94
+		left.append(at + side * wdt * (1.0 + 0.06 * foot))
+		right.append(at - side * wdt * (1.0 - 0.06 * foot))
+	right.reverse()
+	var sole := _wobble(left + right, 0.025, seed)
+	var heel := tip + ax * 0.82 * l
+	var toe := tip + ax * 0.16 * l
+	# squeezed mud: a few lumps pushed up round the edge (raised, lit)
+	for k in 5:
+		var a := TAU * float(k) / 5.0 + h * 2.0
+		var at2 := c + Vector2(cos(a) * 0.2 * l, sin(a) * 0.52 * l).rotated(tilt)
+		_rel.draw_colored_polygon(_wobble(_ell(at2, Vector2(0.05, 0.035) * l * (0.7 + 0.6 * fposmod(h * (k + 3), 1.0)), a), 0.3, seed + k), RIDGE)
 	if pr["toe_only"]:
-		_dent(sole, d, FLOOR)
+		# only the wide end came out (the rest on firm ground / under the other chain)
+		var cut := PackedVector2Array()
+		for q in sole:
+			if (q - tip).dot(ax) < 0.42 * l:
+				cut.append(q)
+		_dent([cut if cut.size() > 3 else sole], d, FLOOR)
 	else:
-		var waist := _quad(toe + Vector2(0, 0.12 * l * dir), heel - Vector2(0, 0.08 * l * dir), 0.11 * l, 0.09 * l)
-		_dent(sole + [waist], d, FLOOR)
-		_dent([_ell(heel, Vector2(0.13, 0.15) * l, tilt)], d * 1.2, FLOOR_DEEP)
-	# the tread: a few crossing grooves in the sole
-	for k in 3:
-		var y := -0.15 + k * 0.11
-		var a := toe + Vector2(-0.11 * l, y * l * dir)
-		var b := toe + Vector2(0.11 * l, (y + 0.03) * l * dir)
-		_rel.draw_line(a, b, Color(0.22, 0.0, 0.0, 0.9), maxf(1.5, l * 0.025))
+		_dent([sole], d, FLOOR)
+		# the heel pressed deeper (the narrow end): a darker floor, no extra rim
+		_rel.draw_colored_polygon(_shift(_wobble(_ell(heel, Vector2(0.09, 0.1) * l, tilt), 0.06, seed + 9), Vector2(d, d) * 0.4), FLOOR_DEEP)
+	_rel.draw_colored_polygon(_shift(_wobble(_ell(toe, Vector2(0.12, 0.08) * l, tilt), 0.1, seed + 4), Vector2(d, d) * 0.5), Color(0.45, 0.02, 0.0, 0.5))
+
+
+## A contour made uneven (soft ground never takes a perfect shape): every point moved in or out by a fixed noise.
+func _wobble(pts: PackedVector2Array, amp: float, seed: int) -> PackedVector2Array:
+	var c := Vector2.ZERO
+	for p in pts:
+		c += p
+	c /= maxf(1.0, pts.size())
+	var out := PackedVector2Array()
+	var n := pts.size()
+	for i in n:
+		var t := TAU * i / n
+		var k := 1.0 + amp * (0.6 * sin(t * 2.0 + seed * 1.7) + 0.4 * sin(t * 5.0 + seed * 0.9))
+		out.append(c + (pts[i] - c) * k)
+	return out
 
 
 func _ell(c: Vector2, half: Vector2, rot: float) -> PackedVector2Array:
@@ -333,20 +367,26 @@ func _grow(pts: PackedVector2Array, d: float) -> PackedVector2Array:
 func _draw_top() -> void:
 	var vs := get_viewport_rect().size
 	var s := _scale()
-	# water standing in the washed pits: clear and dull grey, the overcast sky in it, a thin bright edge
+	# water standing in the washed pits: flat and still — the overcast sky in it (light at the far side, darker near),
+	# a little muddy at the edge, the wet dark mud round it; no glassy highlights
+	var pi := 0
 	for pt in _lay["pits"]:
 		var c := to_screen(pt["pos"])
 		var r: float = pt["r"] * s
-		var wc := c + Vector2(1.5, 1.5) * s
-		_top.draw_colored_polygon(_ell(wc, Vector2(r * 0.88, r * 0.8), 0.0), Color(0.36, 0.42, 0.45, 0.62))
-		_top.draw_colored_polygon(_ell(wc + Vector2(r * 0.12, r * 0.1), Vector2(r * 0.62, r * 0.54), 0.0), Color(0.18, 0.22, 0.24, 0.35))
-		_top.draw_colored_polygon(_ell(wc + Vector2(-r * 0.25, -r * 0.25), Vector2(r * 0.3, r * 0.1), -0.4), Color(0.85, 0.88, 0.9, 0.18))
-		_top.draw_arc(wc, r * 0.86, PI * 1.1, PI * 1.6, 10, Color(0.9, 0.92, 0.94, 0.3), 1.5)
+		var wc := c + Vector2(1.0, 1.5) * s
+		_top.draw_colored_polygon(_wobble(_ell(c, Vector2(r + 7 * s, r * 0.9 + 6 * s), pi * 0.4), 0.08, pi * 13 + 5), Color(0.08, 0.06, 0.04, 0.28))
+		var shape := _wobble(_ell(wc + Vector2(0, r * 0.06), Vector2(r * 0.76, r * 0.66), pi * 0.4), 0.07, pi * 13 + 5)
+		_top.draw_colored_polygon(shape, Color(0.25, 0.25, 0.23, 0.64))          # flat still water, dull
+		# the sky in it: a soft paler patch off to one side, no hard highlight
+		var cloud := _wobble(_ell(wc + Vector2(-r * 0.18, -r * 0.06), Vector2(r * 0.42, r * 0.26), -0.3 + pi * 0.5), 0.2, pi * 5 + 1)
+		_top.draw_colored_polygon(cloud, Color(0.6, 0.63, 0.64, 0.22))
+		_top.draw_polyline(shape + PackedVector2Array([shape[0]]), Color(0.12, 0.09, 0.07, 0.55), 1.2 * s, true)
+		pi += 1
 	if _v.get("fog_layer", false):
 		_top.draw_rect(Rect2(Vector2.ZERO, vs), Color(0.86, 0.88, 0.9, 0.16))
 	var font := ThemeDB.fallback_font
 	_label(font, to_screen(Vector2(760, 34)), Game.t("pz.alley01.lake"), int(26 * s))
-	_label(font, to_screen(Vector2(1120, 590)), Game.t("pz.alley01.drive"), int(26 * s))
+	_label(font, to_screen(Vector2(296, 592)), Game.t("pz.alley01.drive"), int(26 * s))   # r5b: clear of «Готово»
 	for g2 in selected:
 		_draw_selection(str(g2), s)
 	_draw_sample_text()
@@ -364,14 +404,14 @@ const SAMPLE := Rect2(28, 360, 250, 214)
 
 func _draw_sample_ground() -> void:
 	_view.draw_rect(SAMPLE.grow(3), UiKit.BRASS.darkened(0.3))
-	_photo(_ground("alley_earth"), SAMPLE, Vector2(40, 40))
+	_photo(_ground("alley_ground"), SAMPLE, Vector2(620, 40))
 	_view.draw_rect(Rect2(SAMPLE.position, Vector2(SAMPLE.size.x, 62)), Color(UiKit.INK, 0.82))
 
 
 func _draw_sample_prints() -> void:
 	for i in 4:
 		var c := SAMPLE.position + Vector2(SAMPLE.size.x * 0.5 + (-20 if i % 2 == 0 else 20), SAMPLE.size.y - 30 - i * 34)
-		_draw_print({"pos": to_design(c), "len": 44.0 / _scale(), "dir": 1, "foot": -1 if i % 2 == 0 else 1, "toe_only": false}, _scale())
+		_draw_print({"pos": to_design(c), "len": 44.0 / _scale(), "dir": 1, "foot": -1 if i % 2 == 0 else 1, "toe_only": false}, _scale(), 90 + i)
 
 
 func _draw_sample_text() -> void:
