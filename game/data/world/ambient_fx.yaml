@@ -33,7 +33,7 @@ viewpoints:
     lamps: { flicker: 0.7, sway_deg: 0 }
   VP-ALLEY-1:
     # арт-пилот 01: рисованные листья и птица (assets/fx), золотой час — блики на воде ярче
-    leaves: { count: 18, speed: 1.0, sprite: fx_leaves }
+    leaves: { count: 18, speed: 1.0, sprite: fx_leaves_v2 }
     fog: { amount: 0.35, speed: 0.8, lake: 0.6 }
     water: { ripple: 0.85, glint: 0.7 }      # чаша фонтана, бочка, краешек озера
     crowns: { sway: 0.7 }

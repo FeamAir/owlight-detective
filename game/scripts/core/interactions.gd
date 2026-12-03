@@ -390,7 +390,10 @@ static func pano_targets(st: GameState, vp_id: String) -> Dictionary:
 	var exits := exits_of(st, vp_id)
 	for i in exits.size():
 		var e: Dictionary = exits[i]
-		ex_list.append({"index": i, "yaw": float(e["yaw"]), "pitch": float(e.get("pitch", -22.0)), "locked": e["locked"],
+		# the mark may sit off the exit's direction (mark {dyaw, dpitch}: on the ground, not on an object — art-v3 №14)
+		var emk: Dictionary = e.get("mark", {}) if e.get("mark") is Dictionary else {}
+		ex_list.append({"index": i, "yaw": PanoMath.wrap_yaw(float(e["yaw"]) + float(emk.get("dyaw", 0.0))),
+			"pitch": float(e.get("pitch", -22.0)) + float(emk.get("dpitch", 0.0)), "locked": e["locked"],
 			"icon": e.get("icon", ""), "to": e["to"], "label_key": e.get("label_key"), "fresh": not st.has("vp." + str(e["to"])),
 			"lock_kind": lock_kind(st, str(e.get("gate", "")))})
 	return {"hotspots": hs_list, "exits": ex_list + marks, "badges": door_badges(st, vp_id)}

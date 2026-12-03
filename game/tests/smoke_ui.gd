@@ -1404,10 +1404,10 @@ func _run() -> void:
 		await _tap_front_door(main._screen, lvl, Vector2(0, 2))
 		await create_timer(2.0).timeout
 		_expect(g.state.vp == "VP-HALL-1", "%s: after the entry the door is a plain passage" % lvl)
-	await _check_language_switch()
 	await _house_walk()
 	await _intro_skip()
 	await _tour()
+	await _check_language_switch()
 	g.delete_save()
 	print("SMOKE: %d checks failed" % _fail.size())
 	quit(1 if not _fail.is_empty() else 0)

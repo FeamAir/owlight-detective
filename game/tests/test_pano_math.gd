@@ -125,3 +125,12 @@ func test_sprite_mesh_centre_view_like_flat_quad_and_straight_at_edge() -> void:
 			near(mid.distance_to((tl + tr + br + bl) * 0.25), 0.0, 1.0, "centre of the image")
 			# the middle of an angular box is not exactly its centre direction (≈3 px here at pitch −21°)
 			near(mid.distance_to(size * 0.5), 0.0, 4.0, "the coat is in the middle of the screen")
+
+
+# art-v3 №3: the fallback leaf is a lobed outline (not a rhombus) and a simple polygon at any turn and tumble
+func test_fx_fallback_leaf_shape() -> void:
+	for a in [0.0, 0.7, 2.0, 4.4]:
+		for tumble in [0.4, 0.7, 1.0]:
+			var q := PanoFxLayer.leaf_shape(Vector2(300, 200), 20.0, a, tumble)
+			check(q.size() >= 20, "leaf outline has lobes (%d points)" % q.size())
+			check(not Geometry2D.triangulate_polygon(q).is_empty(), "leaf triangulates (a %s, tumble %s)" % [a, tumble])

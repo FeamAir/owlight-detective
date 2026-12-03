@@ -20,6 +20,7 @@ var _bird_every := Vector2.ZERO   # seconds, min/max; 0 = no birds
 var _bird_pitch := Vector2(8, 22)
 var _bird_t := 0.0
 var _time := 0.0
+const DEFAULT_LEAF_SPRITE := "fx_leaves_v2"   # assets/fx: painted leaves, the light cut-out fringe removed (art-v3 №3)
 const DRAW_MARGIN := 64.0         # px beyond the screen edge a leaf/bird is still drawn (bigger than any of them)
 var _leaf_tex: Texture2D = null   # art pilot 01: painted leaves (atlas of square cells in a row), ambient_fx sprite
 var _bird_tex: Texture2D = null   # painted bird: flap frames in a row (beak to the right)
@@ -40,8 +41,9 @@ func configure(leaves_cfg: Dictionary, birds_cfg: Dictionary) -> void:
 		_sector_total += float(s[1])
 	_leaf_count = int(leaves_cfg.get("count", 0)) if _sector_total > 0.0 else 0
 	_leaf_speed = float(leaves_cfg.get("speed", 1.0))
-	_leaf_tex = _sprite(str(leaves_cfg.get("sprite", "")))
-	_bird_tex = _sprite(str(birds_cfg.get("sprite", "")))
+	# art-v3 №3: painted leaves everywhere (the polygon leaf only if the picture is missing)
+	_leaf_tex = _sprite(str(leaves_cfg.get("sprite", DEFAULT_LEAF_SPRITE)))
+	_bird_tex = _sprite(str(birds_cfg.get("sprite", "fx_bird")))      # painted bird everywhere (art-v3 №3, as the leaves)
 	for i in _leaf_count:
 		leaves.append(_new_leaf(true))
 	var every: Array = birds_cfg.get("every_s", [])
@@ -92,6 +94,9 @@ func _new_leaf(scatter: bool) -> Dictionary:
 		"col": LEAF_COLORS[rng.randi() % LEAF_COLORS.size()],
 		"cell": rng.randi() % 64,
 		"near": near,
+		# art-v3 №3: each painted leaf its own shade (a little lighter / darker, warmer / browner) and a little see-through
+		"tint": Color(1, 1, 1).lerp(Color(1.0, 0.82, 0.62), rng.randf() * 0.5).darkened(rng.randf() * 0.25),
+		"alpha": rng.randf_range(0.78, 0.95),
 	}
 
 
@@ -140,6 +145,24 @@ static func drawable(s: Dictionary, view_size: Vector2) -> bool:
 	return PanoMath.on_screen(s, view_size, DRAW_MARGIN)
 
 
+## The fallback leaf when the painted one is missing (art-v3 №3: not a flat rhombus): a five-lobed maple outline,
+## sz the half-length, turned by a, squashed across by tumble. A simple polygon (star-shaped around p).
+static func leaf_shape(p: Vector2, sz: float, a: float, tumble: float) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	var n := 30
+	for i in n:
+		var t := TAU * i / n
+		# five lobes (the top one longest), deep notches between them, a narrow base at the stalk
+		var lobe := absf(cos(t * 2.5))
+		var r := 0.45 + 0.55 * pow(lobe, 0.6)
+		r *= 0.75 + 0.25 * cos(t)                # longer toward the tip (t = 0 along a)
+		if absf(t - PI) < 0.5:
+			r *= 0.55                              # the base by the stalk
+		var v := Vector2(cos(t) * r * sz, sin(t) * r * sz * 0.95 * tumble)
+		pts.append(p + v.rotated(a))
+	return pts
+
+
 ## The fallback (unpainted) leaf: a kite of size sz turned by a, squashed by tumble.
 static func leaf_quad(p: Vector2, sz: float, a: float, tumble: float) -> PackedVector2Array:
 	var ax := Vector2(cos(a), sin(a)) * sz
@@ -169,11 +192,13 @@ func _draw() -> void:
 			var cells := maxi(1, int(_leaf_tex.get_width() / cs))
 			var src := Rect2(float(int(l["cell"]) % cells) * cs, 0, cs, cs)
 			draw_set_transform(p, a, Vector2(1.0, tumble))
-			draw_texture_rect_region(_leaf_tex, Rect2(-sz, -sz, sz * 2.0, sz * 2.0), src, Color(1, 1, 1, col.a))
+			var tint: Color = l.get("tint", Color(1, 1, 1))
+			tint.a = col.a * float(l.get("alpha", 1.0))
+			draw_texture_rect_region(_leaf_tex, Rect2(-sz, -sz, sz * 2.0, sz * 2.0), src, tint)
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			continue
-		draw_colored_polygon(leaf_quad(p, sz, a, tumble), col)
-		draw_line(p - ax * 1.15, p + ax * 0.9, Color(col.darkened(0.45), col.a), 1.0)
+		draw_colored_polygon(leaf_shape(p, sz, a, tumble), col)
+		draw_line(p - ax * 1.15, p + ax * 0.9, Color(col.darkened(0.45), col.a), 1.0)     # the midrib and the stalk
 	for b in birds:
 		var s2 := view.screen_pos(b["yaw"], b["pitch"])
 		if not drawable(s2, view.size):

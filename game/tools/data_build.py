@@ -289,6 +289,10 @@ def check_references(d: dict, rep: Report) -> None:
             if "gate" in ex and ex["gate"] not in d["gates"]:
                 rep.err(f"{w}: exit gate unknown {ex['gate']}")
             check_line(d, rep, ex.get("first_use_line"), w)
+            emk = ex.get("mark")
+            if emk is not None and (not isinstance(emk, dict) or set(emk) - {"dyaw", "dpitch"} or
+                                    not all(isinstance(v, (int, float)) for v in emk.values())):
+                rep.err(f"{w}: exit to {ex['to']}: mark must be {{dyaw, dpitch}} in degrees, got {emk!r}")
             if ex.get("on_locked", {}).get("open_puzzle") not in (None, *d["nodes"].keys()):
                 rep.err(f"{w}: on_locked puzzle unknown")
         for hs in vp.get("hotspots", []):
@@ -480,6 +484,14 @@ def check_references(d: dict, rep: Report) -> None:
 # ---------------------------------------------------------------- values
 
 ANCHOR_TOL = 0.5   # degrees
+
+
+def exit_mark_yp(e: dict) -> tuple:
+    """Where an exit's mark is drawn and tapped: the exit's own angles (from the 3D scene) plus an optional
+    mark {dyaw, dpitch} — owner notes art-v3 №14: the painted view moves things, a mark must lie on the ground, not on
+    an object, while the exit direction stays the blockout's."""
+    mk = e.get("mark") or {}
+    return ((float(e.get("yaw", 0)) + float(mk.get("dyaw", 0))) % 360.0, float(e.get("pitch", -22.0)) + float(mk.get("dpitch", 0)))
 
 
 def check_pano_anchors(d: dict, rep: Report) -> dict:
@@ -1420,7 +1432,7 @@ def check_touch_zones(d: dict, rep: Report) -> None:
                 if mk:
                     exs.append({"index": -1, "hotspot": hid, "yaw": (t["yaw"] + float(mk.get("dyaw", 0))) % 360.0,
                                 "pitch": t["pitch"] + float(mk.get("dpitch", 0))})
-            plain = [{"index": i, "yaw": float(e.get("yaw", 0)), "pitch": float(e.get("pitch", -22.0)), "to": e["to"]}
+            plain = [{"index": i, "yaw": exit_mark_yp(e)[0], "pitch": exit_mark_yp(e)[1], "to": e["to"]}
                      for i, e in enumerate(vp.get("exits", []) or [])]
             exs = plain + exs
             for t in hss:
@@ -1480,7 +1492,7 @@ def check_marks_on_screen(d: dict, rep: Report) -> None:
     import numpy as np
     w, h = TOUCH_SIZE
     for vid, vp in d["viewpoints"].items():
-        marks = [(e["to"], float(e.get("yaw", 0)), float(e.get("pitch", -22.0))) for e in vp.get("exits", []) or []]
+        marks = [(e["to"], *exit_mark_yp(e)) for e in vp.get("exits", []) or []]
         for hid in vp.get("hotspots", []) or []:
             hs = d["hotspots"].get(hid) or {}
             mk = hs.get("mark")

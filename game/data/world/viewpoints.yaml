@@ -29,7 +29,7 @@ viewpoints:
     panorama: pan_gate_n2_day
     entry_yaw: 0
     first_entry_line: DLG-GATE-004
-    exits: [ { to: VP-GATE-1, yaw: 180, pitch: -21, icon: door, label_key: exit.outside } ]
+    exits: [ { to: VP-GATE-1, yaw: 180, pitch: -21, icon: door, label_key: exit.outside, mark: { dpitch: -6 } } ]   # art-v3 №14: метка на полу у порога, не на двери
     overlays:
       - { id: wallclock, kind: wallclock, yaw: 104.4, pitch: 15.3, size_deg: 11.6, only_if: difficulty.hard }
     hotspots: [HS-GATE-KEYBOX, HS-GATE-WEATHERREC, HS-GATE-WEATHERLOG, HS-GATE-RECORDER, HS-GATE-WALLCLOCK]
@@ -66,8 +66,8 @@ viewpoints:
     panorama: pan_path_n1_day
     entry_yaw: 0
     exits:
-      - { to: VP-PIER-1,  yaw: 346.7,   pitch: -20.6, icon: outdoor, label_key: exit.pier }
-      - { to: VP-ALLEY-2, yaw: 179.6, pitch: 4.3, icon: outdoor, label_key: exit.to_fork }
+      - { to: VP-PIER-1,  yaw: 346.7,   pitch: -20.6, icon: outdoor, label_key: exit.pier, mark: { dpitch: -3 } }   # art-v3 №14: на тропе, не на стене сарая
+      - { to: VP-ALLEY-2, yaw: 179.6, pitch: 4.3, icon: outdoor, label_key: exit.to_fork, mark: { dpitch: -10 } }   # art-v3 №14: на тропе, не на стене дома вдали
     hotspots: []
   - id: VP-PIER-1
     location: LOC-PIER
@@ -135,7 +135,7 @@ viewpoints:
     first_entry_line: DLG-LIV-001
     exits:
       - { to: VP-HALL-1, yaw: 319.2, pitch: -24, icon: door, label_key: exit.to_hall }
-      - { to: VP-LIV-2, yaw: 76.2, pitch: -24.2, icon: door, label_key: exit.to_window }
+      - { to: VP-LIV-2, yaw: 76.2, pitch: -24.2, icon: door, label_key: exit.to_window, mark: { dyaw: -8, dpitch: -2 } }   # art-v3 №14: на полу, не на столике
     hotspots: [HS-LIV-FIREPLACE, HS-LIV-BOX, HS-LIV-MIRROR, HS-LIV-POKER, HS-LIV-BELLCORD]
   - id: VP-LIV-2
     location: LOC-LIV

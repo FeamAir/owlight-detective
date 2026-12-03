@@ -73,7 +73,7 @@ hotspots:
     pos: { yaw: 0, pitch: 1.2, size_deg: 4 }
     # engine: дверь в макете закрыта головой совы на фонтане; зона — портик и фасад над ним (плейтест 29.11, п. 9/20)
     hit: { left: 7, right: 7, up: 10.5, down: 2.4 }
-    mark: { dyaw: 27, dpitch: -15.3, icon: door, label_key: mark.to_house }   # на земле справа от фонтана
+    mark: { dyaw: 40, dpitch: -24.2, icon: door, label_key: mark.to_house }   # art-v3 №14: на дорожке к дому справа от фонтана (было на бортике чаши)
     action: {kind: slice_boundary}
   - id: HS-ALLEY-BARREL
     vp: VP-ALLEY-1
@@ -104,7 +104,7 @@ hotspots:
         kind: move
         to: VP-STUDY-2
         line_once: DLG-ALLEY-012D
-    mark_when: {when: gate.GT-P19, dyaw: 0, dpitch: -12, icon: door, label_key: exit.to_house}
+    mark_when: {when: gate.GT-P19, dyaw: 0, dpitch: -21, icon: door, label_key: exit.to_house}   # art-v3 №14: на мостовой перед ступенями, не на них
   - id: HS-ALLEY-GARDENGATE
     vp: VP-ALLEY-1
     pos: { yaw: 111.5, pitch: -4, size_deg: 8.2 }

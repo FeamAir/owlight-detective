@@ -12,6 +12,7 @@ var sliders := {}                  # key → HSlider (tests)
 ## The screen's own controls under the panel (main menu / pause buttons, titles): hidden while it is open, so they
 ## do not show through the dim (round 7: «Новая игра», «Совиный Холм» ghosting behind the settings).
 var hide_while_open: Array = []
+var _back: Button
 
 
 func _ready() -> void:
@@ -30,8 +31,8 @@ func _ready() -> void:
 	_v = VBoxContainer.new()
 	_v.add_theme_constant_override("separation", 10)
 	card.add_child(_v)
+	_back = add_back_button()
 	_build()
-	add_back_button()
 
 
 func _exit_tree() -> void:
@@ -53,6 +54,8 @@ func _build() -> void:
 	for c in _v.get_children():
 		c.queue_free()
 	sliders.clear()
+	if _back != null:
+		_back.text = Game.t("btn.back")          # owner notes art-v3 №2: re-labelled after a language switch
 	var title := UiKit.label(Game.t("settings.title"), UiKit.FONT_TITLE - 8, UiKit.LAMP)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_v.add_child(title)
