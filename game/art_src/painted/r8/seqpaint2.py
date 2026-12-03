@@ -175,7 +175,7 @@ def main():
                                input=json.dumps(payload), text=True, capture_output=True)
             print(r.stdout.strip()[-160:], r.stderr.strip()[-300:])
         out = np.asarray(Image.open(od / "00.png").convert("RGB").resize((pw, px), Image.LANCZOS), np.float32)
-        if m.sum() > 2000:
+        if m.sum() > 2000 and cfg.get("match", True):
             sel = m > 0.5
             a, b = out[sel], inp[sel]
             out = (out - a.mean(0)) * np.clip((b.std(0) + 1) / (a.std(0) + 1), 0.85, 1.15) + b.mean(0)
