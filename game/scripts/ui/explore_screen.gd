@@ -909,9 +909,12 @@ func _process(delta: float) -> void:
 	# owner notes art v1 п. 5: no marks over a talk, a scene or any window; the corner buttons step aside for a talk
 	var talk := dialog != null or (scene != null and is_instance_valid(scene))
 	pano.marks_hidden = _view_blocked() or talk
+	# QA r4 №10, 25, 26: the corner buttons and the place caption do not show through a window's dimming or a talk
+	var under := talk or _view_blocked()
 	for b in [_map_btn, _bag_btn, _nb_btn, _menu_btn]:
-		b.visible = not talk
-	if talk:
+		b.visible = not under
+	_place.self_modulate.a = 0.0 if under else 1.0
+	if under:
 		_hint_btn.visible = false
 	elif not _hint_btn.visible and Hints.mode(Game.state) != "none":
 		_hint_btn.visible = true
