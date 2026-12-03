@@ -18,7 +18,10 @@ yaw, pitch, fov, pw, px = float(yaw), float(pitch), float(fov), int(pw), int(px)
 can = np.asarray(Image.open(pin).convert("RGB"), np.float32)
 cv = view_from_eq(can, yaw, pitch, fov, px, pw=pw)
 out = np.asarray(Image.open(Path(vd) / "00.png").convert("RGB").resize((pw, px), Image.LANCZOS), np.float32)
-out, valid = align(out, cv)
+if __import__("os").environ.get("NOALIGN"):          # r10: when the auto alignment is fooled (flat walls), use as is
+    valid = np.ones((px, pw), bool)
+else:
+    out, valid = align(out, cv)
 m = np.zeros((px, pw), np.float32)
 for r in rects.split(";"):
     x0, y0, x1, y1 = [float(v) for v in r.split(",")]
