@@ -53,3 +53,33 @@ func test_uv_contract() -> void:
 func test_angular_distance_wraps() -> void:
 	near(PanoMath.angular_distance(355, 0, 5, 0), 10.0, 1e-3, "wrap")
 	near(PanoMath.yaw_delta(350, 10), 20.0, 1e-3, "delta wrap")
+
+
+# QA zone1-gate-r5 М9: a leaf just in front of the camera plane projected to ~1e5 px and its polygon failed to
+# triangulate («Invalid polygon data»). Every leaf the fx layer accepts for drawing must triangulate.
+func test_fx_leaf_drawn_only_where_it_triangulates() -> void:
+	var size := Vector2(1600, 720)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 51
+	var drawn := 0
+	var far := 0
+	var bad := 0
+	for i in 4000:
+		var cam := Vector2(rng.randf_range(0.0, 360.0), rng.randf_range(-40.0, 40.0))
+		var vfov := rng.randf_range(25.0, 75.0)
+		var s := PanoMath.dir_to_screen(PanoMath.dir_from(rng.randf_range(0.0, 360.0), rng.randf_range(-38.0, 40.0)),
+			size, cam.x, cam.y, vfov)
+		if s["visible"] and (s["pos"] as Vector2).length() > 1e5:
+			far += 1
+		if not PanoFxLayer.drawable(s, size):
+			continue
+		drawn += 1
+		var q := PanoFxLayer.leaf_quad(s["pos"], rng.randf_range(9.0, 24.0), rng.randf() * 100.0, rng.randf_range(0.4, 1.0))
+		if Geometry2D.triangulate_polygon(q).is_empty():
+			bad += 1
+	check(far > 0, "the sample has points projected far off screen (%d)" % far)
+	check(drawn > 200, "enough leaves on screen (%d)" % drawn)
+	check(bad == 0, "every drawable leaf triangulates (%d failed)" % bad)
+	check(not PanoFxLayer.drawable({"visible": true, "pos": Vector2(NAN, 10)}, size), "NaN is not drawable")
+	check(not PanoFxLayer.drawable({"visible": true, "pos": Vector2(2e5, 10)}, size), "far point is not drawable")
+	check(PanoFxLayer.drawable({"visible": true, "pos": Vector2(-30, 700)}, size), "edge point is drawable")

@@ -20,6 +20,7 @@ var _bird_every := Vector2.ZERO   # seconds, min/max; 0 = no birds
 var _bird_pitch := Vector2(8, 22)
 var _bird_t := 0.0
 var _time := 0.0
+const DRAW_MARGIN := 64.0         # px beyond the screen edge a leaf/bird is still drawn (bigger than any of them)
 var _leaf_tex: Texture2D = null   # art pilot 01: painted leaves (atlas of square cells in a row), ambient_fx sprite
 var _bird_tex: Texture2D = null   # painted bird: flap frames in a row (beak to the right)
 
@@ -132,19 +133,36 @@ func _spawn_birds() -> void:
 			"size": rng.randf_range(7.0, 11.0), "flap": rng.randf_range(7.0, 10.0) + k})
 
 
+## A projected point worth drawing: in front of the camera and on screen (with a margin for the sprite).
+## A point just in front of the camera plane projects to ~1e5–1e6 px; there float precision breaks the leaf
+## polygon and Godot logs «Invalid polygon data, triangulation failed» (QA zone1-gate-r5, М9).
+static func drawable(s: Dictionary, view_size: Vector2) -> bool:
+	var p: Vector2 = s["pos"]
+	return bool(s["visible"]) and p.is_finite() and Rect2(Vector2.ZERO, view_size).grow(DRAW_MARGIN).has_point(p)
+
+
+## The fallback (unpainted) leaf: a kite of size sz turned by a, squashed by tumble.
+static func leaf_quad(p: Vector2, sz: float, a: float, tumble: float) -> PackedVector2Array:
+	var ax := Vector2(cos(a), sin(a)) * sz
+	var ay := Vector2(-sin(a), cos(a)) * sz * 0.55 * tumble
+	return PackedVector2Array([p - ax, p - ay, p + ax * 0.9, p + ay])
+
+
 func _draw() -> void:
 	if view == null:
 		return
+	# no size yet (before the first layout) — the projection would divide by zero; see drawable() for the rest
+	if view.size.x < 1.0 or view.size.y < 1.0:
+		return
 	for l in leaves:
 		var s := view.screen_pos(l["yaw"], l["pitch"])
-		if not s["visible"]:
+		if not drawable(s, view.size):
 			continue
 		var p: Vector2 = s["pos"]
 		var sz: float = l["size"]
 		var tumble := absf(cos(l["rot"] * 0.7)) * 0.6 + 0.4      # the leaf turns its edge to the camera
 		var a: float = l["rot"]
 		var ax := Vector2(cos(a), sin(a)) * sz
-		var ay := Vector2(-sin(a), cos(a)) * sz * 0.55 * tumble
 		var col: Color = l["col"]
 		col.a = lerpf(0.55, 0.95, l["near"])
 		if _leaf_tex != null:
@@ -155,11 +173,11 @@ func _draw() -> void:
 			draw_texture_rect_region(_leaf_tex, Rect2(-sz, -sz, sz * 2.0, sz * 2.0), src, Color(1, 1, 1, col.a))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			continue
-		draw_colored_polygon(PackedVector2Array([p - ax, p - ay, p + ax * 0.9, p + ay]), col)
+		draw_colored_polygon(leaf_quad(p, sz, a, tumble), col)
 		draw_line(p - ax * 1.15, p + ax * 0.9, Color(col.darkened(0.45), col.a), 1.0)
 	for b in birds:
 		var s2 := view.screen_pos(b["yaw"], b["pitch"])
-		if not s2["visible"]:
+		if not drawable(s2, view.size):
 			continue
 		var c: Vector2 = s2["pos"]
 		var w: float = b["size"]
