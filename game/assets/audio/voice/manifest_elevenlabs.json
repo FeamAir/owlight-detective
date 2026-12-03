@@ -1,5 +1,5 @@
 {
- "_comment": "Озвучка зоны 1 (lines_ru_en.yaml) ElevenLabs, 01.12.2026; журнал docs/audio/voice-zone1.md. Эти файлы НЕ создаются game/tools/tts_voice.py (RHVoice): не запускать его с --force, иначе зона 1 вернётся на RHVoice.",
+ "_comment": "Озвучка зоны 1 (lines_ru_en.yaml) ElevenLabs, 01.12.2026; журнал docs/audio/voice-zone1.md. Эти файлы НЕ создаются game/tools/tts_voice.py (RHVoice): не запускать его с --force, иначе зона 1 вернётся на RHVoice. 03.12.2026: 63 реплики v1.6 (126 файлов) переозвучены по новым текстам, у них поле revoiced.",
  "pipeline": "mp3_44100_128 -> trim-50dB:pad80/200ms:loudnorm2pass-TP-1.5:mono24k:vorbis-q5 (encode() из tts_voice.py)",
  "files": {
   "en/DLG-ALLEY-001": {
@@ -12,11 +12,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A fountain with an owl. Each bowl has its own sign.",
+   "text": "[curious] A fountain with an owl — and the owl is looking straight at me. Each bowl has its own sign.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-ALLEY-001.mp3",
-   "dur": 4.22,
-   "bytes": 30797,
-   "sha256": "6b661d57c036afe8"
+   "dur": 7.93,
+   "bytes": 52212,
+   "sha256": "39962d3b374b15b2",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-ALLEY-002": {
    "speaker": "CLARA",
@@ -156,11 +157,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "I have the key. Now for the study.",
+   "text": "I have the key. Well, Mr Tarn — now for your study.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-ALLEY-006.mp3",
-   "dur": 2.98,
-   "bytes": 22049,
-   "sha256": "93175dbf8d344b48"
+   "dur": 4.76,
+   "bytes": 32676,
+   "sha256": "7e023bdcc58948af",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-ALLEY-007": {
    "speaker": "CLARA",
@@ -348,11 +350,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] A secretary who didn't know about an inspection. Interesting.",
+   "text": "[thoughtful] Every letter goes through him — and he knew nothing of the inspection. Interesting.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-FOUNT-011.mp3",
-   "dur": 4.91,
-   "bytes": 37381,
-   "sha256": "7cdecac3e79ada92"
+   "dur": 5.5,
+   "bytes": 40969,
+   "sha256": "9de28dd4a0a2afe4",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-FOUNT-030": {
    "speaker": "FELIX",
@@ -364,11 +367,12 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] In the evening I went into town to send a telegram to the notary. I came back on the last bus.",
+   "text": "[calmly] In the evening I went into town to send a telegram to the notary. Came back on the last bus. Nothing of note.",
    "source_mp3": "assets/audio/drafts/zone1/felix_en_v3_DLG-FOUNT-030.mp3",
-   "dur": 6.28,
-   "bytes": 39746,
-   "sha256": "b5b4fba1375a3429"
+   "dur": 6.32,
+   "bytes": 39609,
+   "sha256": "1373a83b1ae80f28",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-FOUNT-090": {
    "speaker": "VERONICA",
@@ -380,11 +384,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "I'll be in the house. Martha will show you everything.",
+   "text": "I'll be in the house, should you need me. Martha will show you everything — she knows every nail in the place.",
    "source_mp3": "assets/audio/drafts/zone1/veronica_en_v3_DLG-FOUNT-090.mp3",
-   "dur": 3.22,
-   "bytes": 22906,
-   "sha256": "1a383ad7415fa91a"
+   "dur": 6.34,
+   "bytes": 43433,
+   "sha256": "4c01e17aa4098c0d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-FOUNT-091": {
    "speaker": "FELIX",
@@ -396,11 +401,12 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] If you need me, I'm with the keys and papers. As ever.",
+   "text": "[politely] And I'm with the keys and papers, as ever. You need only call.",
    "source_mp3": "assets/audio/drafts/zone1/felix_en_v3_DLG-FOUNT-091.mp3",
-   "dur": 4.58,
-   "bytes": 28854,
-   "sha256": "bfb311ff69d13763"
+   "dur": 4.43,
+   "bytes": 29126,
+   "sha256": "1d0cd89b224fe675",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATE-001": {
    "speaker": "CLARA",
@@ -412,11 +418,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Signs on the pillars. Even the gate here has character.",
+   "text": "[curious] Signs on the pillars. Even the gate in this house has character — like its master, I expect.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-001.mp3",
-   "dur": 3.56,
-   "bytes": 28108,
-   "sha256": "37ebb2dc19d759d6"
+   "dur": 6.47,
+   "bytes": 50855,
+   "sha256": "7bf0862817b1edad",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATE-002": {
    "speaker": "CLARA",
@@ -492,11 +499,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "No gatekeeper. Recorders instead: one on the table by the window, one by the door.",
+   "text": "Cold, and a smell of old paper. No gatekeeper — recorders instead: one on the table by the window, one by the door.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-004.mp3",
-   "dur": 6.5,
-   "bytes": 47077,
-   "sha256": "aa8310f1309f31b5"
+   "dur": 8.91,
+   "bytes": 64374,
+   "sha256": "8ffe9501ca36c960",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATE-005": {
    "speaker": "CLARA",
@@ -604,11 +612,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A key tagged 'Study'. Tarn left it for me.",
+   "text": "[worried] A key tagged 'Study'. Tarn left it for me. Thank you… but where are you?",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-009.mp3",
-   "dur": 3.18,
-   "bytes": 25199,
-   "sha256": "aa1cc741d5d320ae"
+   "dur": 6.53,
+   "bytes": 47369,
+   "sha256": "f0bba67c0cbb9daa",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATE-010": {
    "speaker": "CLARA",
@@ -636,11 +645,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A wall clock. Still going.",
+   "text": "[thoughtful] A wall clock. Ticking along as if nothing had happened.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-011.mp3",
-   "dur": 2.41,
-   "bytes": 18327,
-   "sha256": "f212c2e3ed25add9"
+   "dur": 4.32,
+   "bytes": 31321,
+   "sha256": "dadcc3e47a899624",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATE-012": {
    "speaker": "CLARA",
@@ -716,11 +726,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Here we are. Shall I drive you up to the door?",
+   "text": "[warmly] Well, here we are… Let me drive you up to the door, shall I? You can't go dragging a case up that gravel.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-001.mp3",
-   "dur": 2.81,
-   "bytes": 21766,
-   "sha256": "4193e2e536cced61"
+   "dur": 7.88,
+   "bytes": 56667,
+   "sha256": "6ba8ae21f4d9eea3",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-002": {
    "speaker": "CLARA",
@@ -732,11 +743,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "No, I'll start here. A detective takes everything in from the gate onwards.",
+   "text": "[warmly] Thank you, I'll walk. A detective, you see, takes everything in from the gate onwards.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATEM-002.mp3",
-   "dur": 5.68,
-   "bytes": 43534,
-   "sha256": "4f4e12827a67d069"
+   "dur": 6.48,
+   "bytes": 49164,
+   "sha256": "f542fb9a916daa8e",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-003": {
    "speaker": "MARTHA",
@@ -748,11 +760,12 @@
    "style": "speech",
    "emotion": "surprised",
    "lufs": -18.0,
-   "text": "[surprised] A detective? I thought you were from the insurers.",
+   "text": "[surprised] A detective? Well I never… And there was me thinking you were from the insurers.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-003.mp3",
-   "dur": 3.55,
-   "bytes": 27123,
-   "sha256": "4865032389062c35"
+   "dur": 6.7,
+   "bytes": 46867,
+   "sha256": "fd669231bf5b294c",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-004": {
    "speaker": "CLARA",
@@ -764,27 +777,29 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "The insurers are my job. Detective is my calling.",
+   "text": "[playfully] The insurers are my job. Detective is my calling. But that's between us.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATEM-004.mp3",
-   "dur": 4.08,
-   "bytes": 32444,
-   "sha256": "fc8e40834196c26d"
+   "dur": 5.58,
+   "bytes": 43425,
+   "sha256": "85fe366f3fb84520",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-010": {
    "speaker": "MARTHA",
    "voice_id": "JoqXVmPCSdSUUb8M5ced",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Martha Lenz, housekeeper. The master told me to meet you.",
-   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-010.mp3",
-   "dur": 3.76,
-   "bytes": 30021,
-   "sha256": "a907ed5c1ea9aac1"
+   "text": "[warmly] Oh, I never even said. Martha Lenz, housekeeper. The master told me to meet you — so here I am.",
+   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-010__s1931.mp3",
+   "dur": 9.44,
+   "bytes": 66700,
+   "sha256": "8acea4109e04b1d7",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-020": {
    "speaker": "MARTHA",
@@ -796,27 +811,29 @@
    "style": "speech",
    "emotion": "upset",
    "lufs": -18.0,
-   "text": "[sad] At seven I knocked at the master's door. Locked.",
+   "text": "[worried] At seven, same as every morning, I knocked at the master's door. Not a sound. I tried it — locked.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-020.mp3",
-   "dur": 3.9,
-   "bytes": 29332,
-   "sha256": "ec391cd75b703053"
+   "dur": 10.73,
+   "bytes": 74494,
+   "sha256": "513aa7e53ec0056d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-021": {
    "speaker": "MARTHA",
    "voice_id": "JoqXVmPCSdSUUb8M5ced",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "upset",
    "lufs": -18.0,
-   "text": "[sad] I looked in from the terrace. The study was empty, the bed not slept in.",
-   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-021.mp3",
-   "dur": 6.59,
-   "bytes": 46503,
-   "sha256": "9edc0e5f513e3342"
+   "text": "[worried] Out to the terrace I went, apron and all, and looked through the glass. The study was empty, the bed not slept in.",
+   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-021__s1931.mp3",
+   "dur": 8.99,
+   "bytes": 66176,
+   "sha256": "d41c133a86294aca",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-030": {
    "speaker": "CLARA",
@@ -828,11 +845,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Five of them. One went out. Noted — no conclusions yet.",
+   "text": "[thoughtful] Five of them. One went out in the evening. Noted — and no conclusions yet, Clara.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATEM-030.mp3",
-   "dur": 5.18,
-   "bytes": 38676,
-   "sha256": "bfc493b47b7f0b7a"
+   "dur": 6.63,
+   "bytes": 48539,
+   "sha256": "f22c5217517f4bea",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-040": {
    "speaker": "MARTHA",
@@ -844,11 +862,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "We've no gatekeeper. The master keeps his recorders in there. He says the gate remembers everything itself.",
+   "text": "[warmly] We've no gatekeeper. The master keeps his recorders in the gatehouse. The gate remembers everything itself, he says — better than any gatekeeper.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-040.mp3",
-   "dur": 8.09,
-   "bytes": 58107,
-   "sha256": "e6ecfef26dbb7f3c"
+   "dur": 10.71,
+   "bytes": 79752,
+   "sha256": "de4c02a50439bb2b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-041": {
    "speaker": "MARTHA",
@@ -860,11 +879,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "And the door's locked with one of his puzzles. He says a clever guest will open it.",
+   "text": "[warmly] And he's locked the door with one of his puzzles. A clever guest will open it, he says. I never managed it.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-041.mp3",
-   "dur": 5.16,
-   "bytes": 39481,
-   "sha256": "e244b2909039ebfb"
+   "dur": 8.76,
+   "bytes": 64408,
+   "sha256": "463ae860250211ed",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-042": {
    "speaker": "CLARA",
@@ -876,11 +896,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Then the clever guest has arrived just in time.",
+   "text": "[playfully] Then the clever guest has arrived just in time. Clever, I hope.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATEM-042.mp3",
-   "dur": 3.16,
-   "bytes": 26938,
-   "sha256": "15f6540a8ef738f5"
+   "dur": 4.55,
+   "bytes": 35337,
+   "sha256": "8bb7513fc982d761",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-050": {
    "speaker": "MARTHA",
@@ -892,11 +913,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] I only saw it from the road. I didn't stop — the master told me to meet the train.",
+   "text": "[worried] I only saw it from the road, from the car. My heart fair stopped… But I didn't dare stop: the master told me to meet the train.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-050.mp3",
-   "dur": 7.0,
-   "bytes": 49213,
-   "sha256": "33d526578a486c20"
+   "dur": 9.48,
+   "bytes": 69254,
+   "sha256": "2e75b21f3e578b51",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-051": {
    "speaker": "MARTHA",
@@ -908,11 +930,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] No one in the house knows about it yet.",
+   "text": "[worried] No one in the house knows about the coat yet — I went straight on to the station. How I'm to tell them, I don't know.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-051.mp3",
-   "dur": 2.52,
-   "bytes": 20447,
-   "sha256": "d6c2d8dc03821a81"
+   "dur": 8.97,
+   "bytes": 62492,
+   "sha256": "d2a821c703bf705d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-052": {
    "speaker": "CLARA",
@@ -924,11 +947,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Let's keep it that way. I'll look first.",
+   "text": "[seriously] Let's keep it that way for now. I want to see it first — while everything's just as it was.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATEM-052.mp3",
-   "dur": 3.12,
-   "bytes": 23316,
-   "sha256": "a7834bcb9ce90391"
+   "dur": 5.48,
+   "bytes": 42236,
+   "sha256": "a3e8524da8207fe8",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-060": {
    "speaker": "MARTHA",
@@ -940,11 +964,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "His hand. On the seventh he took the letters to the post himself. Usually I'm the one who goes.",
+   "text": "[thoughtful] That's his hand, right enough. On the seventh he took the letters to the post himself — and it's always me that goes. I did wonder at it.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-060.mp3",
-   "dur": 7.61,
-   "bytes": 54138,
-   "sha256": "54d3e1b059b98c6b"
+   "dur": 10.2,
+   "bytes": 73731,
+   "sha256": "05f489aad3d43830",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-061": {
    "speaker": "CLARA",
@@ -956,11 +981,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Himself — not the housekeeper, not the secretary. Who in the house didn't he trust?",
+   "text": "[thoughtful] Himself. Not the housekeeper, not the secretary — himself. Who in this house was he keeping his letter from?",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATEM-061.mp3",
-   "dur": 7.18,
-   "bytes": 52156,
-   "sha256": "6ae6e951fc573be6"
+   "dur": 8.63,
+   "bytes": 60904,
+   "sha256": "87668391ef29957b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-090": {
    "speaker": "MARTHA",
@@ -972,11 +998,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "I'll tell the house you've arrived. No one's been down to the lake this morning — and no one will.",
+   "text": "[warmly] I'll drive up and tell the house you're here. No one's been down to the lake this morning — and no one will, I'll see to that.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-090.mp3",
-   "dur": 7.62,
-   "bytes": 53218,
-   "sha256": "89a737afd03ca358"
+   "dur": 9.48,
+   "bytes": 65561,
+   "sha256": "a90a88cc0a661668",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-091": {
    "speaker": "MARTHA",
@@ -988,11 +1015,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Have a look in the gatehouse. The master's recorders are in there.",
+   "text": "[warmly] Do look in at the gatehouse. The master's recorders are in there — he fusses over them like children.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-091.mp3",
-   "dur": 4.14,
-   "bytes": 31456,
-   "sha256": "3e0ab70fe5704ea9"
+   "dur": 6.45,
+   "bytes": 47810,
+   "sha256": "f3c3490474ee94e6",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GATEM-092": {
    "speaker": "MARTHA",
@@ -1004,11 +1032,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Veronica and Mr Rom will come out to meet you at the fountain.",
+   "text": "[warmly] Veronica and Mr Rom will come out to you at the fountain. Don't mind Veronica if she's sharp — it's been a hard night for all of us.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-GATEM-092.mp3",
-   "dur": 3.68,
-   "bytes": 28259,
-   "sha256": "dcba6786b0742716"
+   "dur": 9.72,
+   "bytes": 69409,
+   "sha256": "3a742f0594143f0a",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-GLASS-001": {
    "speaker": "CLARA",
@@ -1100,11 +1129,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Do the police know?",
+   "text": "And the police — have they been told?",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-006.mp3",
-   "dur": 1.27,
-   "bytes": 11654,
-   "sha256": "45f6d489464d7ac8"
+   "dur": 2.5,
+   "bytes": 19933,
+   "sha256": "4ab78ebe75943e8f",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-007": {
    "speaker": "MARTHA",
@@ -1116,11 +1146,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "We rang them. The inspector says old men like to wander. We're to wait two days.",
+   "text": "[worried] We rang, of course. And the inspector just says old men like a wander. Wait two days, we're told.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-007.mp3",
-   "dur": 6.81,
-   "bytes": 49896,
-   "sha256": "16f439063ef6fe08"
+   "dur": 7.88,
+   "bytes": 57750,
+   "sha256": "9f3b262b84a8ae1d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-008": {
    "speaker": "CLARA",
@@ -1132,11 +1163,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "And what do you think?",
+   "text": "And what do you think yourself? Honestly.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-008.mp3",
-   "dur": 1.24,
-   "bytes": 11222,
-   "sha256": "43fdee6c44da2c84"
+   "dur": 2.73,
+   "bytes": 21984,
+   "sha256": "142b5b9452a7e6a2",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-009": {
    "speaker": "MARTHA",
@@ -1148,27 +1180,29 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Forty years I've served this house. The master doesn't walk off and leave his tea.",
+   "text": "[worried] Forty years I've served this house. The master won't stir till he's finished his tea. Off for a walk? I don't believe it.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-009.mp3",
-   "dur": 5.32,
-   "bytes": 39540,
-   "sha256": "ba085b2e58b71717"
+   "dur": 9.32,
+   "bytes": 66093,
+   "sha256": "78fe92d571ebe8c9",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-010": {
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1931,
+   "seed": 1930,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "How did you recognise me?",
-   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-010__s1931.mp3",
-   "dur": 1.56,
-   "bytes": 14557,
-   "sha256": "fd70e84dd86f5a50"
+   "text": "On the platform you knew me at once. How?",
+   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-010.mp3",
+   "dur": 4.38,
+   "bytes": 30242,
+   "sha256": "b94c9d1272b1c69d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-011": {
    "speaker": "MARTHA",
@@ -1180,11 +1214,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Yesterday he showed me a newspaper with your picture. He said, 'If I'm not here in the morning, meet her off the train.'",
+   "text": "[worried] Yesterday he showed me a newspaper with your picture in it. And he says, 'If I'm not here in the morning, you meet her off the train.'",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-011.mp3",
-   "dur": 7.88,
-   "bytes": 57847,
-   "sha256": "71394616ea98fcc7"
+   "dur": 8.68,
+   "bytes": 63636,
+   "sha256": "330df12a0da81ebc",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-012": {
    "speaker": "MARTHA",
@@ -1194,13 +1229,14 @@
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
-   "emotion": "neutral",
+   "emotion": "upset",
    "lufs": -18.0,
-   "text": "I thought he was joking.",
+   "text": "[sad] I laughed, even. He's joking, I thought. He does love a joke… did… Oh, listen to me.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-012.mp3",
-   "dur": 1.75,
-   "bytes": 14493,
-   "sha256": "9860fe8a113ef419"
+   "dur": 9.56,
+   "bytes": 67918,
+   "sha256": "b7ed4659f5ddaef7",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-013": {
    "speaker": "CLARA",
@@ -1212,11 +1248,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] My picture in the paper. He's been keeping an eye on me. Flattering. And odd.",
+   "text": "[thoughtful] My picture in the paper… So he's been following my cases. Flattering. And a little unsettling.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-013.mp3",
-   "dur": 7.26,
-   "bytes": 52854,
-   "sha256": "ec31706b91cc4031"
+   "dur": 8.63,
+   "bytes": 59405,
+   "sha256": "c8c95d3c0fdb0755",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-014": {
    "speaker": "CLARA",
@@ -1228,27 +1265,29 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Who stayed in the house last night?",
+   "text": "Tell me, who stayed in the house last night?",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-014.mp3",
-   "dur": 2.02,
-   "bytes": 17440,
-   "sha256": "a7f25b7d87d2c246"
+   "dur": 2.73,
+   "bytes": 22239,
+   "sha256": "a0dd11c0ef47adaf",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-015": {
    "speaker": "MARTHA",
    "voice_id": "JoqXVmPCSdSUUb8M5ced",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "His daughter, Veronica. His nephew, Julian. Doctor Cord. Miss Ida, who's doing the catalogue. And the secretary, Felix Rom.",
-   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-015.mp3",
-   "dur": 12.1,
-   "bytes": 85951,
-   "sha256": "0c59a9b9a0aa1c1b"
+   "text": "His daughter, Veronica. His nephew, Julian. Doctor Cord — he's staying with us. Miss Ida, who's doing the catalogue. And the secretary, Felix Rom.",
+   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-015__s1931.mp3",
+   "dur": 12.44,
+   "bytes": 90665,
+   "sha256": "55a97d237776fcf0",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-016": {
    "speaker": "MARTHA",
@@ -1260,11 +1299,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Only Felix went into town last night. He came back on the last bus.",
+   "text": "Of them all, only Felix went into town in the evening. Came back on the last bus.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-016.mp3",
-   "dur": 5.08,
-   "bytes": 38472,
-   "sha256": "b1af4566dc054d64"
+   "dur": 6.59,
+   "bytes": 47544,
+   "sha256": "686b9e1b01235d39",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-017": {
    "speaker": "CLARA",
@@ -1276,43 +1316,46 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Has the tower clock stopped?",
+   "text": "[curious] And the tower clock… has it stopped?",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-017.mp3",
-   "dur": 1.83,
-   "bytes": 17114,
-   "sha256": "1de9e806f025b53c"
+   "dur": 3.0,
+   "bytes": 23434,
+   "sha256": "4cec0986d896f2bd",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-018": {
    "speaker": "MARTHA",
    "voice_id": "JoqXVmPCSdSUUb8M5ced",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Long ago. The master lets no one up there.",
-   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-018.mp3",
-   "dur": 3.32,
-   "bytes": 25332,
-   "sha256": "4319c892fc753f35"
+   "text": "[warmly] Long since. The master lets no one up there — not even me with a duster.",
+   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-018__s1931.mp3",
+   "dur": 6.36,
+   "bytes": 46610,
+   "sha256": "9b9369d84b25250a",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-019": {
    "speaker": "VERONICA",
    "voice_id": "y2QfLceOyEZHcj4ajiBA",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Martha says you're from the insurers. Father couldn't have picked a better day.",
-   "source_mp3": "assets/audio/drafts/zone1/veronica_en_v3_DLG-INTRO-019.mp3",
-   "dur": 4.35,
-   "bytes": 31453,
-   "sha256": "793cdf7cceb1b8f6"
+   "text": "[sarcastic] So you're from the insurers. Martha said. Well, Father has chosen his day perfectly, as ever.",
+   "source_mp3": "assets/audio/drafts/zone1/veronica_en_v3_DLG-INTRO-019__s1931.mp3",
+   "dur": 7.32,
+   "bytes": 49823,
+   "sha256": "971047d338de8d7e",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-020": {
    "speaker": "CLARA",
@@ -1324,11 +1367,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "He picked it a week ago.",
+   "text": "He chose it a week ago. And sent me the ticket himself.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-020.mp3",
-   "dur": 1.52,
-   "bytes": 13753,
-   "sha256": "8edadbbe9a731d76"
+   "dur": 3.23,
+   "bytes": 27074,
+   "sha256": "6a1ac554f43f1e40",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-021": {
    "speaker": "VERONICA",
@@ -1340,11 +1384,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] The police think he's out walking. I'd like to believe that.",
+   "text": "[hesitant] The police believe he's simply out walking. I… should like to believe that. Very much.",
    "source_mp3": "assets/audio/drafts/zone1/veronica_en_v3_DLG-INTRO-021.mp3",
-   "dur": 3.34,
-   "bytes": 25097,
-   "sha256": "a84aef2e8e3574bc"
+   "dur": 6.49,
+   "bytes": 45404,
+   "sha256": "04b4b2395841d481",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-022": {
    "speaker": "CLARA",
@@ -1356,11 +1401,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Then I'll help you make sure of it. Or not.",
+   "text": "[warmly] Then let's find out. I'll help you be sure of it — one way or the other.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-022.mp3",
-   "dur": 4.18,
-   "bytes": 28761,
-   "sha256": "6ddaebfe918cd398"
+   "dur": 4.94,
+   "bytes": 37425,
+   "sha256": "fad24d8e174ba239",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-023": {
    "speaker": "FELIX",
@@ -1372,11 +1418,12 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] Felix Rom, secretary. Keys, papers, appointments — all come to me.",
+   "text": "[politely] Felix Rom, Mr Tarn's secretary. At your service. Keys, papers, his appointments — everything goes through me.",
    "source_mp3": "assets/audio/drafts/zone1/felix_en_v3_DLG-INTRO-023.mp3",
-   "dur": 4.84,
-   "bytes": 33016,
-   "sha256": "e84cc5dd1712d356"
+   "dur": 7.24,
+   "bytes": 49104,
+   "sha256": "0f0b674e7131b64d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-024": {
    "speaker": "FELIX",
@@ -1388,11 +1435,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] An insurance inspection? Odd. The master never mentioned it.",
+   "text": "[calmly] An insurance inspection? Is that so. The master never mentioned it. Odd — his letters usually all go through me.",
    "source_mp3": "assets/audio/drafts/zone1/felix_en_v3_DLG-INTRO-024.mp3",
-   "dur": 3.69,
-   "bytes": 25924,
-   "sha256": "d3129dac457dcaae"
+   "dur": 9.24,
+   "bytes": 56969,
+   "sha256": "b7c6223fe82be00d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-025": {
    "speaker": "FELIX",
@@ -1404,11 +1452,12 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] The study is locked, I'm afraid. The master keeps the key on him.",
+   "text": "[politely] The study is locked, I'm afraid. The master always keeps the key on him. There, I fear, I'm quite powerless.",
    "source_mp3": "assets/audio/drafts/zone1/felix_en_v3_DLG-INTRO-025.mp3",
-   "dur": 4.18,
-   "bytes": 28700,
-   "sha256": "0ad79253e2674ce6"
+   "dur": 7.16,
+   "bytes": 45887,
+   "sha256": "5f8f2bbc6585c1e0",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-026": {
    "speaker": "CLARA",
@@ -1420,11 +1469,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] I'll start at the gate. A fine place to begin a great case.",
+   "text": "[playfully] Well then, I'll start at the gate. A fine place to begin a great case. Or just a case.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-INTRO-026.mp3",
-   "dur": 4.18,
-   "bytes": 32584,
-   "sha256": "975833d6c37b8c31"
+   "dur": 7.29,
+   "bytes": 54596,
+   "sha256": "8d38d5267f36111b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-027": {
    "speaker": "FELIX",
@@ -1436,11 +1486,12 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] The spares are in the key box in the gatehouse. But the master changed its code the other day. He didn't tell me.",
+   "text": "[politely] The spare keys are in the key box, in the gatehouse. Only the master changed the box's code the other day. And didn't tell me, if you please.",
    "source_mp3": "assets/audio/drafts/zone1/felix_en_v3_DLG-INTRO-027.mp3",
-   "dur": 6.86,
-   "bytes": 47298,
-   "sha256": "a1839bf999b922a3"
+   "dur": 8.89,
+   "bytes": 58472,
+   "sha256": "fb13a34b08e51b2d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-028": {
    "speaker": "MARTHA",
@@ -1452,11 +1503,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "See that pale shape on the pier? That's his coat.",
+   "text": "[worried] Look, that pale shape on the pier… That's his coat.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-028.mp3",
-   "dur": 3.8,
-   "bytes": 28352,
-   "sha256": "b28dfc8fab53cd35"
+   "dur": 4.92,
+   "bytes": 35973,
+   "sha256": "7f6b2a41f8c92e09",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-INTRO-029": {
    "speaker": "CLARA",
@@ -1484,11 +1536,12 @@
    "style": "speech",
    "emotion": "upset",
    "lufs": -18.0,
-   "text": "[sad] Miss West? The master's been gone since last night.",
+   "text": "[worried] Miss West? Thank heaven you've come… The master's been gone since last night.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-INTRO-030.mp3",
-   "dur": 4.12,
-   "bytes": 30634,
-   "sha256": "1707c0d44029a962"
+   "dur": 5.6,
+   "bytes": 40850,
+   "sha256": "1a2bac7034d5bea1",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-PIER-001": {
    "speaker": "CLARA",
@@ -1500,11 +1553,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Mist over the water. And at the end of the pier, a coat.",
+   "text": "[thoughtful] Mist over the water. Quiet — just the boards creaking. And at the end of the pier, the coat.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-001.mp3",
-   "dur": 5.46,
-   "bytes": 39479,
-   "sha256": "8b088e1b0db5e9f3"
+   "dur": 10.47,
+   "bytes": 69754,
+   "sha256": "08511f58f4a313a7",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-PIER-002": {
    "speaker": "CLARA",
@@ -1884,11 +1938,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "I'll take your case inside. Ask if you need anything.",
+   "text": "[warmly] I've come back for your case. I'll take it in — and you ask me anything, I'm right here.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-PORCH-001.mp3",
-   "dur": 3.64,
-   "bytes": 28952,
-   "sha256": "a88aeea0ba07ede9"
+   "dur": 9.48,
+   "bytes": 65796,
+   "sha256": "3d38f010fc9dee54",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-PORCH-020": {
    "speaker": "MARTHA",
@@ -1900,11 +1955,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Only I've driven it today: to fetch you and back.",
+   "text": "The car? Only I've driven her today: to the station for you, and back. Nobody else has taken her out.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-PORCH-020.mp3",
-   "dur": 3.24,
-   "bytes": 24127,
-   "sha256": "b90be8d20a65f4c6"
+   "dur": 7.34,
+   "bytes": 53604,
+   "sha256": "4f99dcdde0befe88",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-PORCH-030": {
    "speaker": "CLARA",
@@ -1916,11 +1972,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Someone went down to the pier this morning. Not you?",
+   "text": "Someone's been down the path to the pier — after the rain. It wasn't you?",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PORCH-030.mp3",
-   "dur": 2.68,
-   "bytes": 22729,
-   "sha256": "294be78312d29540"
+   "dur": 5.28,
+   "bytes": 39335,
+   "sha256": "f18a04e9791bc15c",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-PORCH-031": {
    "speaker": "MARTHA",
@@ -1932,11 +1989,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] Not me. I told you — I only saw it from the road.",
+   "text": "[surprised] Me? Heavens, no. I told you — I only ever saw it from the road, from the car.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-PORCH-031.mp3",
-   "dur": 4.48,
-   "bytes": 31999,
-   "sha256": "f2c4e9055065162e"
+   "dur": 6.04,
+   "bytes": 43100,
+   "sha256": "a6c095b6688636fe",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-PORCH-032": {
    "speaker": "MARTHA",
@@ -1948,11 +2006,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] Who else — I couldn't say. Ask in the house.",
+   "text": "[worried] Who, then — I can't think. Ask in the house… Only gently: everyone's on edge as it is.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-PORCH-032.mp3",
-   "dur": 4.44,
-   "bytes": 32808,
-   "sha256": "7669de0ff2f4a55c"
+   "dur": 7.8,
+   "bytes": 56597,
+   "sha256": "fc9a9000984f4271",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-PORCH-040": {
    "speaker": "MARTHA",
@@ -1964,27 +2023,29 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Found the key? The study's in the east wing. I'll show you.",
+   "text": "[relieved] You found the key? Oh, thank heaven… The study's in the east wing. Come, I'll show you.",
    "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-PORCH-040.mp3",
-   "dur": 4.14,
-   "bytes": 31977,
-   "sha256": "004f754b8865cde4"
+   "dur": 6.6,
+   "bytes": 44592,
+   "sha256": "75e6afd0e12ac4a3",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/DLG-PORCH-041": {
    "speaker": "MARTHA",
    "voice_id": "JoqXVmPCSdSUUb8M5ced",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "And look in on me in the kitchen after. My bell's been playing up since last night.",
-   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-PORCH-041.mp3",
-   "dur": 4.84,
-   "bytes": 37837,
-   "sha256": "5772ef1e6aef61f7"
+   "text": "[worried] And look in on me in the kitchen after, will you? The bell's been playing up since last night — it's got me all of a flutter.",
+   "source_mp3": "assets/audio/drafts/zone1/marta_en_v3_DLG-PORCH-041__s1931.mp3",
+   "dur": 7.72,
+   "bytes": 57299,
+   "sha256": "91a3cb04de429c1a",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/FB-ALLEY01-E1": {
    "speaker": "CLARA",
@@ -3404,11 +3465,12 @@
    "style": "thought",
    "emotion": "calm",
    "lufs": -21.0,
-   "text": "Not a guess any more — the instrument wrote it down.",
+   "text": "[satisfied] Not a guess any more — the instrument wrote it down. And there's no arguing with an instrument.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_REACT-GATE02-1.mp3",
-   "dur": 3.69,
-   "bytes": 29043,
-   "sha256": "94ea25584fa9732b"
+   "dur": 6.75,
+   "bytes": 47982,
+   "sha256": "b6e846cc9e998191",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/REACT-GATE02-2": {
    "speaker": "CLARA",
@@ -3500,11 +3562,12 @@
    "style": "thought",
    "emotion": "surprised",
    "lufs": -21.0,
-   "text": "[surprised] So much for a stroll by the lake.",
+   "text": "[surprised] So much for a stroll by the lake. My hands have gone cold.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_REACT-PIER01-1.mp3",
-   "dur": 2.28,
-   "bytes": 18938,
-   "sha256": "72ca9686e55fcf6f"
+   "dur": 3.79,
+   "bytes": 29842,
+   "sha256": "1f954cad565967e6",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "en/REACT-PIER01-2": {
    "speaker": "CLARA",
@@ -3548,11 +3611,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Фонтан с совой. У каждой чаши свой знак.",
+   "text": "[curious] Фонтан с совой — и сова глядит прямо на меня. У каждой чаши свой знак.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-ALLEY-001.mp3",
-   "dur": 3.64,
-   "bytes": 25897,
-   "sha256": "ab0fa6bb06aad166"
+   "dur": 6.6,
+   "bytes": 46555,
+   "sha256": "5c10009c7af8ff0b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-ALLEY-002": {
    "speaker": "CLARA",
@@ -3692,11 +3756,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Ключ у меня. Теперь — кабинет.",
+   "text": "Ключ у меня. Что ж, господин Та́рн, — теперь ваш кабинет.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-ALLEY-006.mp3",
-   "dur": 3.27,
-   "bytes": 21873,
-   "sha256": "e709ecadefb79905"
+   "dur": 5.07,
+   "bytes": 35186,
+   "sha256": "50d4f85bed65197d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-ALLEY-007": {
    "speaker": "CLARA",
@@ -3884,11 +3949,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Секретарь, кото́рый не знал о проверке. Любопытно.",
+   "text": "[thoughtful] Все письма — через него, а о проверке он не знал. Любопытно.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-FOUNT-011.mp3",
-   "dur": 4.07,
-   "bytes": 32870,
-   "sha256": "bafd097863acd0a5"
+   "dur": 4.95,
+   "bytes": 36707,
+   "sha256": "9ed37ffd2d2f28c8",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-FOUNT-030": {
    "speaker": "FELIX",
@@ -3900,11 +3966,12 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] Вечером я ездил в город — отправить телеграмму нотариусу. Вернулся последним автобусом.",
+   "text": "[calmly] Вечером я ездил в город — отправить телеграмму нотариусу. Вернулся последним автобусом. Ничего примечательного.",
    "source_mp3": "assets/audio/drafts/zone1/felix_ru_v3_DLG-FOUNT-030.mp3",
-   "dur": 7.0,
-   "bytes": 44330,
-   "sha256": "07b530e54ba4277e"
+   "dur": 8.19,
+   "bytes": 53794,
+   "sha256": "f0f0a59a1fd0b1b8",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-FOUNT-090": {
    "speaker": "VERONICA",
@@ -3916,11 +3983,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Я буду в доме. Ма́рта вам всё покажет.",
+   "text": "Я буду в доме, если понадоблюсь. Ма́рта вам всё покажет — она тут знает каждый гвоздь.",
    "source_mp3": "assets/audio/drafts/zone1/veronica_ru_v3_DLG-FOUNT-090.mp3",
-   "dur": 2.92,
-   "bytes": 23392,
-   "sha256": "038b1448fd8aa32b"
+   "dur": 7.16,
+   "bytes": 51505,
+   "sha256": "4d9fce1f1433cf6a",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-FOUNT-091": {
    "speaker": "FELIX",
@@ -3932,11 +4000,12 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] Понадоблюсь — я при ключах и бумагах. Как всегда.",
+   "text": "[politely] А я, как всегда, при ключах и бумагах. Только позовите.",
    "source_mp3": "assets/audio/drafts/zone1/felix_ru_v3_DLG-FOUNT-091.mp3",
-   "dur": 4.4,
-   "bytes": 30496,
-   "sha256": "8dba1ca1c1c48c55"
+   "dur": 4.2,
+   "bytes": 29875,
+   "sha256": "0b62021c81f9cafc",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATE-001": {
    "speaker": "CLARA",
@@ -3948,11 +4017,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Знаки на столбах. Да́же ворота здесь с характером.",
+   "text": "[curious] Знаки на столбах. Да́же ворота в этом доме с характером — как, наверное, и хозяин.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-001.mp3",
-   "dur": 3.64,
-   "bytes": 26895,
-   "sha256": "37726b521343c51c"
+   "dur": 5.98,
+   "bytes": 45627,
+   "sha256": "dad9aa8297b47cbb",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATE-002": {
    "speaker": "CLARA",
@@ -4028,11 +4098,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "сто́рожа нет. Зато́ самописцы: один на столе у окна, другой у двери.",
+   "text": "Холодно, пахнет старой бумагой. Сто́рожа нет — зато́ самописцы: один на столе у окна, другой у двери.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-004.mp3",
-   "dur": 6.36,
-   "bytes": 47486,
-   "sha256": "f0027eda6e25e9cf"
+   "dur": 8.28,
+   "bytes": 59315,
+   "sha256": "3de812d09b99cca5",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATE-005": {
    "speaker": "CLARA",
@@ -4140,11 +4211,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Ключ с биркой \"Кабинет\". Та́рн оставил его для меня.",
+   "text": "[worried] Ключ с биркой \"Кабинет\". Та́рн оставил его для меня. Спасибо… Только где же вы сами?",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-009.mp3",
-   "dur": 4.19,
-   "bytes": 32035,
-   "sha256": "b6523ccc61d72587"
+   "dur": 6.99,
+   "bytes": 50294,
+   "sha256": "375cab53f9acd289",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATE-010": {
    "speaker": "CLARA",
@@ -4172,11 +4244,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Ходики. Идут.",
+   "text": "[thoughtful] Ходики. Идут себе, бу́дто ничего не случилось.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-011.mp3",
-   "dur": 1.85,
-   "bytes": 15582,
-   "sha256": "16f97b9d7cdcefb5"
+   "dur": 3.93,
+   "bytes": 31174,
+   "sha256": "8dbbf9442b7868b9",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATE-012": {
    "speaker": "CLARA",
@@ -4252,27 +4325,29 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Приехали. Довезти вас до крыльца?",
+   "text": "[warmly] Ну вот и приехали… Давайте до крыльца довезу? Не по гравию же вам с чемоданом.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-001.mp3",
-   "dur": 3.16,
-   "bytes": 23997,
-   "sha256": "62a2f08872c1e292"
+   "dur": 7.8,
+   "bytes": 56269,
+   "sha256": "8bd61bdb6f0dcdc6",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-002": {
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1931,
+   "seed": 1930,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Нет, я отсюда. Сыщик осматривает всё с самых ворот.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATEM-002__s1931.mp3",
-   "dur": 3.95,
-   "bytes": 28981,
-   "sha256": "b8d1a7895bfd542a"
+   "text": "[warmly] Спасибо, я пешком. Сыщик, знаете ли, осматривает всё с самых ворот.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATEM-002.mp3",
+   "dur": 5.28,
+   "bytes": 41395,
+   "sha256": "665491002212d567",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-003": {
    "speaker": "MARTHA",
@@ -4284,11 +4359,12 @@
    "style": "speech",
    "emotion": "surprised",
    "lufs": -18.0,
-   "text": "[surprised] Сыщик? Я думала, вы из страховой.",
+   "text": "[surprised] Сыщик? Вот те на… А я-то думала, вы из страховой.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-003.mp3",
-   "dur": 3.13,
-   "bytes": 23640,
-   "sha256": "228230d48e212b8b"
+   "dur": 5.64,
+   "bytes": 40159,
+   "sha256": "c65b8f4e9c6c2303",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-004": {
    "speaker": "CLARA",
@@ -4300,11 +4376,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Из страховой — по службе. Сыщик — по призванию.",
+   "text": "[playfully] Из страховой — по службе. А сыщик — по призванию. Только это между нами.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATEM-004.mp3",
-   "dur": 3.96,
-   "bytes": 29873,
-   "sha256": "a1dce801092849b7"
+   "dur": 6.28,
+   "bytes": 44490,
+   "sha256": "e81a3c53cf1ee076",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-010": {
    "speaker": "MARTHA",
@@ -4316,11 +4393,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Ма́рта Ле́нц, экономка. Хозяин велел вас встретить.",
+   "text": "[warmly] Ох, я ж и не назвалась. Ма́рта Ле́нц, экономка. Хозяин велел вас встретить — вот я и встретила.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-010.mp3",
-   "dur": 4.57,
-   "bytes": 34101,
-   "sha256": "2f03eae906f9c805"
+   "dur": 9.75,
+   "bytes": 67740,
+   "sha256": "933ef1f6d921a983",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-020": {
    "speaker": "MARTHA",
@@ -4332,11 +4410,12 @@
    "style": "speech",
    "emotion": "upset",
    "lufs": -18.0,
-   "text": "[sad] В семь я постучала к хозяину — заперто.",
+   "text": "[worried] В семь, как всякое утро, постучалась к хозяину. Тишина. Толкнула дверь — заперто.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-020.mp3",
-   "dur": 3.96,
-   "bytes": 30755,
-   "sha256": "e31c21fc08767b5c"
+   "dur": 9.32,
+   "bytes": 65711,
+   "sha256": "f3f925af992a5695",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-021": {
    "speaker": "MARTHA",
@@ -4348,11 +4427,12 @@
    "style": "speech",
    "emotion": "upset",
    "lufs": -18.0,
-   "text": "[sad] Заглянула с террасы: кабинет пуст, постель не тронута.",
+   "text": "[worried] Я на террасу, как была, в фартуке. Глянула через стекло: кабинет пуст, постель не тронута.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-021.mp3",
-   "dur": 5.64,
-   "bytes": 39753,
-   "sha256": "bd6ee20ef7ed83fa"
+   "dur": 9.0,
+   "bytes": 65098,
+   "sha256": "cc216feb31fea958",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-030": {
    "speaker": "CLARA",
@@ -4364,11 +4444,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Пятеро. Один уезжал. Записываю — пока без выводов.",
+   "text": "[thoughtful] Пятеро. Один вечером уезжал. Записываю — и никаких пока выводов, Клара.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATEM-030.mp3",
-   "dur": 4.7,
-   "bytes": 34248,
-   "sha256": "603f683b945e987b"
+   "dur": 6.52,
+   "bytes": 44834,
+   "sha256": "dabb4d8a33f330aa",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-040": {
    "speaker": "MARTHA",
@@ -4380,11 +4461,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Сторожа у нас нет. Там хозяйские самописцы. Он говорит, ворота сами всё помнят.",
+   "text": "[warmly] Сто́рожа у нас нет. В сторожке хозяйские самописцы стоят. Ворота, говорит, сами всё помнят — лучше всякого сто́рожа.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-040.mp3",
-   "dur": 8.04,
-   "bytes": 59390,
-   "sha256": "34b38f2e10cd5f59"
+   "dur": 12.04,
+   "bytes": 87537,
+   "sha256": "f6438dd415b55249",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-041": {
    "speaker": "MARTHA",
@@ -4396,27 +4478,29 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "А дверь заперта его загадкой. Говорит: умный гость откроет сам.",
+   "text": "[warmly] А дверь он запер своей загадкой. Умный гость, говорит, сам откроет. Я вот так и не открыла.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-041.mp3",
-   "dur": 7.3,
-   "bytes": 52299,
-   "sha256": "d6d3a7735392e9b9"
+   "dur": 9.32,
+   "bytes": 65844,
+   "sha256": "6ae575fa1b36690b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-042": {
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1931,
+   "seed": 1930,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Значит, умный гость приехал вовремя.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATEM-042__s1931.mp3",
-   "dur": 2.35,
-   "bytes": 20920,
-   "sha256": "23f57597c9b1ba24"
+   "text": "[playfully] Значит, умный гость приехал как раз вовремя. Надеюсь, что умный.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATEM-042.mp3",
+   "dur": 4.66,
+   "bytes": 35651,
+   "sha256": "b6d1915a86634155",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-050": {
    "speaker": "MARTHA",
@@ -4428,11 +4512,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] Я его только с дороги видела. Не остановилась: хозяин велел встретить поезд.",
+   "text": "[worried] Я его только с дороги и видела, из машины. Сердце так и ёкнуло… А остановиться не посмела: хозяин велел поезд встретить.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-050.mp3",
-   "dur": 6.76,
-   "bytes": 48878,
-   "sha256": "6b603826a3e59ebb"
+   "dur": 10.52,
+   "bytes": 76991,
+   "sha256": "35d09453485c2813",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-051": {
    "speaker": "MARTHA",
@@ -4444,11 +4529,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] В доме про него ещё не знают.",
+   "text": "[worried] В доме про пальто ещё не знают — я ведь сразу на станцию. Как им сказать, ума не приложу.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-051.mp3",
-   "dur": 2.36,
-   "bytes": 19656,
-   "sha256": "d674003d212114c5"
+   "dur": 7.58,
+   "bytes": 56058,
+   "sha256": "473771439ded1b00",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-052": {
    "speaker": "CLARA",
@@ -4460,11 +4546,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Пусть пока так и будет. Я посмотрю первой.",
+   "text": "[seriously] Пусть пока так и останется. Я хочу посмотреть первой — пока там всё как есть.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATEM-052.mp3",
-   "dur": 3.0,
-   "bytes": 25744,
-   "sha256": "1c617668b355ab84"
+   "dur": 5.88,
+   "bytes": 43664,
+   "sha256": "b33d875f60fa067b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-060": {
    "speaker": "MARTHA",
@@ -4476,11 +4563,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Его рука. Седьмого он сам отвёз письма на почту. Обычно туда хожу я.",
+   "text": "[thoughtful] Его рука, его. Седьмого он сам письма на почту повёз — а ведь всегда я ношу. Я ещё удивилась.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-060.mp3",
-   "dur": 8.28,
-   "bytes": 60092,
-   "sha256": "787b9161eccd5cd7"
+   "dur": 11.0,
+   "bytes": 75525,
+   "sha256": "66c724c17f7fa4ee",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-061": {
    "speaker": "CLARA",
@@ -4492,11 +4580,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Сам — ни экономке, ни секретарю. Кому в доме он не доверял?",
+   "text": "[thoughtful] Сам. Не экономке, не секретарю — сам. От кого в этом доме он берёг своё письмо?",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATEM-061.mp3",
-   "dur": 5.25,
-   "bytes": 37314,
-   "sha256": "c5c3396a6bbcc32a"
+   "dur": 7.24,
+   "bytes": 46794,
+   "sha256": "8ccd3f497a2c2da5",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-090": {
    "speaker": "MARTHA",
@@ -4508,11 +4597,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Пойду скажу в доме, что вы приехали. К озеру с утра никто не ходил — и пусть не ходят.",
+   "text": "[warmly] Поеду скажу в доме, что вы здесь. К озеру с утра никто не ходил — и не пойдёт, я уж прослежу.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-090.mp3",
-   "dur": 7.6,
-   "bytes": 56746,
-   "sha256": "c05772e886a051fc"
+   "dur": 8.6,
+   "bytes": 61024,
+   "sha256": "30c982602ce1ba0f",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-091": {
    "speaker": "MARTHA",
@@ -4524,27 +4614,29 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Сторожку гляньте. Там хозяйские самописцы.",
+   "text": "[warmly] Вы в сторожку загляните. Там хозяйские самописцы — он над ними, как над детьми, трясётся.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-091.mp3",
-   "dur": 4.44,
-   "bytes": 33969,
-   "sha256": "ce2e1c39e66f2688"
+   "dur": 8.17,
+   "bytes": 60866,
+   "sha256": "5949d10dcddbd321",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GATEM-092": {
    "speaker": "MARTHA",
    "voice_id": "JoqXVmPCSdSUUb8M5ced",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Верони́ка и господин Ро́м выйдут к вам к фонтану.",
-   "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-092.mp3",
-   "dur": 4.25,
-   "bytes": 33023,
-   "sha256": "2cbc2a06941149c3"
+   "text": "[warmly] Верони́ка с господином Ромом выйдут к вам к фонтану. Вы уж на Верони́ку не серчайте, если резкое скажет: ночь у всех тяжёлая была.",
+   "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-GATEM-092__s1931.mp3",
+   "dur": 11.38,
+   "bytes": 82861,
+   "sha256": "6db19a504cdfa4c3",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-GLASS-001": {
    "speaker": "CLARA",
@@ -4636,11 +4728,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Полиция знает?",
+   "text": "А полиции сообщили?",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-006.mp3",
-   "dur": 1.42,
-   "bytes": 12835,
-   "sha256": "e2aa45b1264f8069"
+   "dur": 1.66,
+   "bytes": 14105,
+   "sha256": "6859e5e04cc9e786",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-007": {
    "speaker": "MARTHA",
@@ -4652,27 +4745,29 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Звонили. Инспектор говорит: старики любят гулять. Велит ждать двое суток.",
+   "text": "[worried] Звонили, как же. А инспектор своё: старики, мол, любят погулять. Ждите, говорит, двое суток.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-007.mp3",
-   "dur": 7.88,
-   "bytes": 60549,
-   "sha256": "f2026b91d445f731"
+   "dur": 9.16,
+   "bytes": 67640,
+   "sha256": "618a96aaba7c8b7d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-008": {
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1932,
+   "seed": 1930,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "А вы что думаете?",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-008__s1932.mp3",
-   "dur": 1.36,
-   "bytes": 12652,
-   "sha256": "b3f97e62624031be"
+   "text": "А вы сами что думаете? Только честно.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-008.mp3",
+   "dur": 2.84,
+   "bytes": 24128,
+   "sha256": "2f5d9337db71ad5c",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-009": {
    "speaker": "MARTHA",
@@ -4684,11 +4779,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Сорок лет служу в этом доме. Хозяин не уходит, не допив чай.",
+   "text": "[worried] Сорок лет я служу в этом доме. Хозяин, пока чай не допьёт, с места не встанет. А тут — гулять? Не верю.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-009.mp3",
-   "dur": 5.8,
-   "bytes": 42811,
-   "sha256": "6e7716f869351921"
+   "dur": 10.6,
+   "bytes": 77177,
+   "sha256": "56d9c2f54b426171",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-010": {
    "speaker": "CLARA",
@@ -4700,11 +4796,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Как вы меня узнали?",
+   "text": "На платформе вы узнали меня сразу. Как?",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-010.mp3",
-   "dur": 1.39,
-   "bytes": 12622,
-   "sha256": "de4746956920563e"
+   "dur": 3.08,
+   "bytes": 25716,
+   "sha256": "d358d90c02c342c7",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-011": {
    "speaker": "MARTHA",
@@ -4716,11 +4813,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Вчера он показал мне газету с вашим снимком. Сказал: \"Если утром меня не будет, встретишь её с по́езда\".",
+   "text": "[worried] Вчера он показал мне газету, а там ваш снимок. И говорит: \"Если утром меня не будет — встретишь её с по́езда\".",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-011.mp3",
-   "dur": 8.81,
-   "bytes": 65352,
-   "sha256": "bd6b0d64599e1f54"
+   "dur": 9.4,
+   "bytes": 65672,
+   "sha256": "d6b69d0734990a36",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-012": {
    "speaker": "MARTHA",
@@ -4730,13 +4828,14 @@
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
-   "emotion": "neutral",
+   "emotion": "upset",
    "lufs": -18.0,
-   "text": "Я решила, шутит.",
+   "text": "[sad] Я ещё посмеялась: шутит, думаю. Он ведь шутник… был… Ох, что это я.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-012.mp3",
-   "dur": 2.28,
-   "bytes": 17859,
-   "sha256": "acd68cc8b05d53a0"
+   "dur": 10.44,
+   "bytes": 70463,
+   "sha256": "d7aed1fb89051d14",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-013": {
    "speaker": "CLARA",
@@ -4748,11 +4847,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Мой снимок в газете. Он за мной следил. Лестно. И странно.",
+   "text": "[thoughtful] Мой снимок в газете… Значит, он следил за моими делами. Лестно. И немного не по себе.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-013.mp3",
-   "dur": 6.63,
-   "bytes": 45601,
-   "sha256": "db4bdf3c0cec18e4"
+   "dur": 8.31,
+   "bytes": 56472,
+   "sha256": "e99b4519e31f0358",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-014": {
    "speaker": "CLARA",
@@ -4764,11 +4864,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Кто ночевал в доме?",
+   "text": "Скажите, кто ночевал в доме этой ночью?",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-014.mp3",
-   "dur": 1.5,
-   "bytes": 13313,
-   "sha256": "12d58742e5674788"
+   "dur": 2.84,
+   "bytes": 24023,
+   "sha256": "fdaa4778414c0563",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-015": {
    "speaker": "MARTHA",
@@ -4780,11 +4881,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Дочь, Верони́ка. Племянник, Юлиа́н. Доктор Ко́рд. Барышня И́да, что пишет каталог. И секретарь, Фе́ликс Ро́м.",
+   "text": "Дочь его, Верони́ка. Племянник, Юлиа́н. Доктор Ко́рд — он гостит. Барышня И́да, что каталог пишет. Ну и секретарь, Фе́ликс Ро́м.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-015.mp3",
-   "dur": 14.52,
-   "bytes": 101958,
-   "sha256": "2c9f23cb22023fa2"
+   "dur": 14.59,
+   "bytes": 104612,
+   "sha256": "e99ee5d484250df2",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-016": {
    "speaker": "MARTHA",
@@ -4796,11 +4898,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Только Фе́ликс ездил вечером в город. Вернулся последним автобусом.",
+   "text": "Из них только Фе́ликс вечером в город уезжал. Вернулся уж последним автобусом.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-016.mp3",
-   "dur": 5.88,
-   "bytes": 42993,
-   "sha256": "b6e92abaacc28760"
+   "dur": 7.48,
+   "bytes": 53033,
+   "sha256": "d9e2ba9b206a2884",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-017": {
    "speaker": "CLARA",
@@ -4812,11 +4915,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Башенные часы стоят?",
+   "text": "[curious] А часы на башне… стоят?",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-017.mp3",
-   "dur": 1.76,
-   "bytes": 15410,
-   "sha256": "bb6b681a624d48fc"
+   "dur": 2.69,
+   "bytes": 22089,
+   "sha256": "14bdf8df74cccede",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-018": {
    "speaker": "MARTHA",
@@ -4828,11 +4932,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Давно. Хозяин никого туда не пускает.",
+   "text": "[warmly] Давно уж. Хозяин туда никого не пускает — да́же меня, с тряпкой.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-018.mp3",
-   "dur": 3.72,
-   "bytes": 28702,
-   "sha256": "a08d102ecda8529e"
+   "dur": 6.72,
+   "bytes": 50407,
+   "sha256": "0c09852993e3d6f9",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-019": {
    "speaker": "VERONICA",
@@ -4844,11 +4949,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Ма́рта сказала, вы из страховой. Отец не мог выбрать день удачнее.",
+   "text": "[sarcastic] Вы, значит, из страховой. Ма́рта сказала. Что ж, отец, как всегда, выбрал день — удачнее некуда.",
    "source_mp3": "assets/audio/drafts/zone1/veronica_ru_v3_DLG-INTRO-019.mp3",
-   "dur": 4.36,
-   "bytes": 31783,
-   "sha256": "e76e085a44d0f9d6"
+   "dur": 8.02,
+   "bytes": 56366,
+   "sha256": "f36483c70d4d7c8c",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-020": {
    "speaker": "CLARA",
@@ -4860,11 +4966,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Он выбрал его неделю назад.",
+   "text": "Он выбрал его неделю назад. И сам прислал мне билет.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-020.mp3",
-   "dur": 2.17,
-   "bytes": 19009,
-   "sha256": "18bde42ff9b3f4e1"
+   "dur": 4.28,
+   "bytes": 31514,
+   "sha256": "05bfed1a818372ce",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-021": {
    "speaker": "VERONICA",
@@ -4876,11 +4983,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] Полиция считает, что он гуляет. Мне хочется в это верить.",
+   "text": "[hesitant] Полиция полагает, что он просто гуляет. Я… хотела бы в это верить. Очень.",
    "source_mp3": "assets/audio/drafts/zone1/veronica_ru_v3_DLG-INTRO-021.mp3",
-   "dur": 4.83,
-   "bytes": 32020,
-   "sha256": "9b30c9082bcd700d"
+   "dur": 7.28,
+   "bytes": 49471,
+   "sha256": "3f184197fcc94f40",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-022": {
    "speaker": "CLARA",
@@ -4892,11 +5000,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Тогда помогу вам в этом убедиться. Или нет.",
+   "text": "[warmly] Тогда давайте выясним. Я помогу вам убедиться — или разубедиться.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-022.mp3",
-   "dur": 3.2,
-   "bytes": 26850,
-   "sha256": "21dd2f633cc944c7"
+   "dur": 5.46,
+   "bytes": 42219,
+   "sha256": "96e98bbfff6b22db",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-023": {
    "speaker": "FELIX",
@@ -4908,27 +5017,29 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] Фе́ликс Ро́м, секретарь. Ключи, бумаги, расписание — всё ко мне.",
+   "text": "[politely] Фе́ликс Ро́м, секретарь господина Та́рна. К вашим услугам. Ключи, бумаги, распорядок дня — всё через меня.",
    "source_mp3": "assets/audio/drafts/zone1/felix_ru_v3_DLG-INTRO-023.mp3",
-   "dur": 6.08,
-   "bytes": 38659,
-   "sha256": "799509bcf623d32d"
+   "dur": 7.88,
+   "bytes": 52654,
+   "sha256": "f4a198c0547d950b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-024": {
    "speaker": "FELIX",
    "voice_id": "R8zFcCOA7le5Mk6ZHCCG",
    "model": "eleven_v3",
-   "seed": 1932,
+   "seed": 1930,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] Страховая проверка? Странно. Хозяин мне не говорил.",
-   "source_mp3": "assets/audio/drafts/zone1/felix_ru_v3_DLG-INTRO-024__s1932.mp3",
-   "dur": 4.89,
-   "bytes": 31556,
-   "sha256": "a7a11c3d6c391ba2"
+   "text": "[calmly] Страховая проверка? Вот как. Хозяин мне не говорил. Странно — обычно его письма все идут через меня.",
+   "source_mp3": "assets/audio/drafts/zone1/felix_ru_v3_DLG-INTRO-024.mp3",
+   "dur": 9.08,
+   "bytes": 54995,
+   "sha256": "1805c4420f6eaf2e",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-025": {
    "speaker": "FELIX",
@@ -4940,11 +5051,12 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] Кабинет, увы, заперт. Ключ хозяин носит с собой.",
+   "text": "[politely] Кабинет, увы, заперт. Ключ хозяин всегда носит при себе. Тут, боюсь, я бессилен.",
    "source_mp3": "assets/audio/drafts/zone1/felix_ru_v3_DLG-INTRO-025.mp3",
-   "dur": 4.13,
-   "bytes": 27370,
-   "sha256": "da80d6db2f0d089e"
+   "dur": 7.3,
+   "bytes": 50426,
+   "sha256": "3133bd7a4f209523",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-026": {
    "speaker": "CLARA",
@@ -4956,11 +5068,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Начну с ворот. Отличное место для начала великого дела.",
+   "text": "[playfully] Что ж, начну с ворот. Отличное место для начала великого дела. Ну, или просто дела.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-INTRO-026.mp3",
-   "dur": 4.32,
-   "bytes": 33933,
-   "sha256": "d7c49644755e3ccc"
+   "dur": 7.19,
+   "bytes": 51319,
+   "sha256": "7a973eadb31b7920",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-027": {
    "speaker": "FELIX",
@@ -4972,11 +5085,12 @@
    "style": "speech",
    "emotion": "smile",
    "lufs": -18.0,
-   "text": "[warmly] Запасные — в ящике в сторожке. Но на днях хозяин сменил код ящика. Мне не сказал.",
+   "text": "[politely] Запасные ключи — в ящике, в сторожке. Только на днях хозяин сменил код ящика. А мне, представьте, не сказал.",
    "source_mp3": "assets/audio/drafts/zone1/felix_ru_v3_DLG-INTRO-027.mp3",
-   "dur": 6.92,
-   "bytes": 45954,
-   "sha256": "e623f1e4ddb5a7e4"
+   "dur": 8.92,
+   "bytes": 58809,
+   "sha256": "cf643a8945dbacd7",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-028": {
    "speaker": "MARTHA",
@@ -4988,11 +5102,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Видите светлое на мостках? Это его пальто.",
+   "text": "[worried] Гляньте, на мостках светлое… Это его пальто.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-028.mp3",
-   "dur": 4.42,
-   "bytes": 32614,
-   "sha256": "47784486f9f1d9ae"
+   "dur": 4.65,
+   "bytes": 34491,
+   "sha256": "2f6ad72c0d342a2d",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-INTRO-029": {
    "speaker": "CLARA",
@@ -5014,17 +5129,18 @@
    "speaker": "MARTHA",
    "voice_id": "JoqXVmPCSdSUUb8M5ced",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "speech",
    "emotion": "upset",
    "lufs": -18.0,
-   "text": "[sad] Госпожа Ве́ст? Хозяина нет с ночи.",
-   "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-030.mp3",
-   "dur": 3.87,
-   "bytes": 28956,
-   "sha256": "edecef99ccdf25f2"
+   "text": "[worried] Госпожа Ве́ст? Слава богу, приехали… Хозяина нет с ночи.",
+   "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-INTRO-030__s1931.mp3",
+   "dur": 6.52,
+   "bytes": 45887,
+   "sha256": "7d44a5ff38c680ad",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-PIER-001": {
    "speaker": "CLARA",
@@ -5036,11 +5152,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Туман над водой. А в конце мостков — пальто.",
+   "text": "[thoughtful] Туман над водой. Тихо — только доски скрипят. А в конце мостков — пальто.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-001.mp3",
-   "dur": 3.89,
-   "bytes": 27484,
-   "sha256": "35b0bbe8d7c2ff07"
+   "dur": 8.01,
+   "bytes": 53927,
+   "sha256": "febb246ec7abcd5b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-PIER-002": {
    "speaker": "CLARA",
@@ -5420,11 +5537,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Чемодан ваш отнесу в дом. Спрашивайте, если что.",
+   "text": "[warmly] А я за вашим чемоданом вернулась. Отнесу в дом, а вы спрашивайте, если что, — я тут.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-PORCH-001.mp3",
-   "dur": 3.96,
-   "bytes": 29505,
-   "sha256": "1b310a4ec4c7d05b"
+   "dur": 9.14,
+   "bytes": 64863,
+   "sha256": "d415af070ab91db3",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-PORCH-020": {
    "speaker": "MARTHA",
@@ -5436,11 +5554,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Сегодня на ней ездила только я: за вами и обратно.",
+   "text": "Машина-то? Сегодня на ней только я и ездила: за вами на станцию и обратно. Больше никто не брал.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-PORCH-020.mp3",
-   "dur": 4.44,
-   "bytes": 34288,
-   "sha256": "9c3baf06c1948fda"
+   "dur": 8.55,
+   "bytes": 64178,
+   "sha256": "2c5841f7e1eccdac",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-PORCH-030": {
    "speaker": "CLARA",
@@ -5452,11 +5571,12 @@
    "style": "speech",
    "emotion": "calm",
    "lufs": -18.0,
-   "text": "Кто-то утром ходил к мосткам. Не вы?",
+   "text": "По тропе к мосткам кто-то ходил — уже после дождя. Это были не вы?",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PORCH-030.mp3",
-   "dur": 2.7,
-   "bytes": 22326,
-   "sha256": "367c3d1ae3def652"
+   "dur": 4.64,
+   "bytes": 37369,
+   "sha256": "2770e502c7f0fec1",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-PORCH-031": {
    "speaker": "MARTHA",
@@ -5468,11 +5588,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] Не я. Я ж говорила — только с дороги видела.",
+   "text": "[surprised] Я? Господь с вами. Я ж говорила — только с дороги и видела, из машины.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-PORCH-031.mp3",
-   "dur": 4.76,
-   "bytes": 35193,
-   "sha256": "e74e749525b43eb7"
+   "dur": 7.33,
+   "bytes": 52160,
+   "sha256": "ba61086cb04ae3b1",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-PORCH-032": {
    "speaker": "MARTHA",
@@ -5484,11 +5605,12 @@
    "style": "speech",
    "emotion": "guarded",
    "lufs": -18.0,
-   "text": "[hesitant] А кто ещё — не знаю. Спросите в доме.",
+   "text": "[worried] А кто — ума не приложу. Спросите в доме… Только помягче: все и так на нервах.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-PORCH-032.mp3",
-   "dur": 4.84,
-   "bytes": 35144,
-   "sha256": "b49efa3147531bfa"
+   "dur": 8.51,
+   "bytes": 61571,
+   "sha256": "33a797e4a0e1179b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-PORCH-040": {
    "speaker": "MARTHA",
@@ -5500,11 +5622,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "Нашли ключ? Кабинет в восточном крыле, я покажу.",
+   "text": "[relieved] Ключ нашли? Ох, слава богу… Кабинет в восточном крыле. Пойдёмте, я покажу.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-PORCH-040.mp3",
-   "dur": 4.49,
-   "bytes": 34723,
-   "sha256": "e3fe74fb39a69b9b"
+   "dur": 7.88,
+   "bytes": 56700,
+   "sha256": "1b542a4220497e70",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/DLG-PORCH-041": {
    "speaker": "MARTHA",
@@ -5516,11 +5639,12 @@
    "style": "speech",
    "emotion": "neutral",
    "lufs": -18.0,
-   "text": "А потом загляните ко мне на кухню. У меня со вчерашнего вечера звонок не в порядке.",
+   "text": "[worried] А после загляните ко мне на кухню, ладно? Там со вчерашнего вечера звонок чудит — у меня аж сердце не на месте.",
    "source_mp3": "assets/audio/drafts/zone1/marta_ru_v3_DLG-PORCH-041.mp3",
-   "dur": 7.08,
-   "bytes": 52043,
-   "sha256": "08a484b252d8d0f5"
+   "dur": 8.86,
+   "bytes": 66094,
+   "sha256": "0f133acfb53ed22b",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/FB-ALLEY01-E1": {
    "speaker": "CLARA",
@@ -6934,17 +7058,18 @@
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": "calm",
    "lufs": -21.0,
-   "text": "Теперь это не догадка, а запись прибора.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_REACT-GATE02-1.mp3",
-   "dur": 2.69,
-   "bytes": 23450,
-   "sha256": "dc49897116343482"
+   "text": "[satisfied] Теперь это не догадка — это записал прибор. А с прибором не поспоришь.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_REACT-GATE02-1__s1931.mp3",
+   "dur": 5.43,
+   "bytes": 40976,
+   "sha256": "904e77dc15acb197",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/REACT-GATE02-2": {
    "speaker": "CLARA",
@@ -7030,17 +7155,18 @@
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1931,
+   "seed": 1930,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": "surprised",
    "lufs": -21.0,
-   "text": "[surprised] Вот вам и прогулка к озеру.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_REACT-PIER01-1__s1931.mp3",
-   "dur": 2.36,
-   "bytes": 18040,
-   "sha256": "0de20061ea2660d4"
+   "text": "[surprised] Вот вам и прогулка к озеру. У меня да́же руки похолодели.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_REACT-PIER01-1.mp3",
+   "dur": 3.7,
+   "bytes": 28848,
+   "sha256": "01a8188b47a94418",
+   "revoiced": "v1.6 (03.12.2026)"
   },
   "ru/REACT-PIER01-2": {
    "speaker": "CLARA",

@@ -43,6 +43,8 @@ elevenlabs:
   voice_settings: { stability: 0.5, similarity_boost: 0.75 }
   seed: 1930                     # у 16 реплик взят дубль с seed 1931/1932 (выброс высоты) — в manifest_elevenlabs.json
   vorbis_quality: 5
+  # v1.6 (03.12): 63 переписанные реплики озвучены с тегом, подобранным по реплике (Марта [worried]/[warmly], Феликс [politely]…);
+  #   отправленный текст с тегом — поле text в manifest_elevenlabs.json; журнал — voice-zone1.md, раздел 9.
   emotion_tags: { thoughtful: "[thoughtful]", surprised: "[surprised]", upset: "[sad]", guarded: "[hesitant]", smile: "[warmly]" }
   speakers:
     CLARA:    { voice_id: QkaQEN3vKEXz4Esvof6f, name: "OWL Clara West (design c3, main)", design: "eleven_ttv_v3 seed 3401 gs 5" }
