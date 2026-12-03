@@ -1,5 +1,5 @@
 {
- "_comment": "Озвучка зоны 1 (lines_ru_en.yaml) ElevenLabs, 01.12.2026; журнал docs/audio/voice-zone1.md. Эти файлы НЕ создаются game/tools/tts_voice.py (RHVoice): не запускать его с --force, иначе зона 1 вернётся на RHVoice. 03.12.2026: 63 реплики v1.6 (126 файлов) переозвучены по новым текстам, у них поле revoiced. 03.12.2026 (2): 18 реплик осмотра Клары (36 файлов, коммит 7b73d7f) переозвучены, revoiced = «осмотр 7b73d7f».",
+ "_comment": "Озвучка зоны 1 (lines_ru_en.yaml) ElevenLabs, 01.12.2026; журнал docs/audio/voice-zone1.md. Эти файлы НЕ создаются game/tools/tts_voice.py (RHVoice): не запускать его с --force, иначе зона 1 вернётся на RHVoice. 03.12.2026: 63 реплики v1.6 (126 файлов) переозвучены по новым текстам, у них поле revoiced. 03.12.2026 (2): 18 реплик осмотра Клары (36 файлов, коммит 7b73d7f) переозвучены, revoiced = «осмотр 7b73d7f». 03.12.2026 (3): PIER-015/024/030 (6 файлов, коммит 5ac7896, «будка» вместо «сарая»), revoiced = «будка 5ac7896».",
  "pipeline": "mp3_44100_128 -> trim-50dB:pad80/200ms:loudnorm2pass-TP-1.5:mono24k:vorbis-q5 (encode() из tts_voice.py)",
  "files": {
   "en/DLG-ALLEY-001": {
@@ -1701,17 +1701,18 @@
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A bucket under the boathouse gutter. Full of water right to the brim.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-015.mp3",
-   "dur": 4.33,
-   "bytes": 34087,
-   "sha256": "561180e7a09b76ef"
+   "text": "A bucket under the net hut's gutter. Full of water right to the brim.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-015__s1931.mp3",
+   "dur": 4.49,
+   "bytes": 33762,
+   "sha256": "71852541aaaa48e5",
+   "revoiced": "будка 5ac7896 (03.12.2026)"
   },
   "en/DLG-PIER-016": {
    "speaker": "CLARA",
@@ -1856,12 +1857,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "[curious] The boathouse is padlocked. A gutter runs off the roof into the bucket. Everything on this estate is put to some use.",
+   "text": "[curious] A net hut. A gutter runs off its roof into the bucket. Everything on this estate is put to some use.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-024.mp3",
-   "dur": 7.51,
-   "bytes": 58188,
-   "sha256": "cb588589447863dc",
-   "revoiced": "осмотр 7b73d7f (03.12.2026)"
+   "dur": 8.0,
+   "bytes": 60502,
+   "sha256": "3f69d06c7d2f1a68",
+   "revoiced": "будка 5ac7896 (03.12.2026)"
   },
   "en/DLG-PIER-025": {
    "speaker": "CLARA",
@@ -1924,11 +1925,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Under the boathouse eaves, the boards are pale and dry. Nothing dripped in here.",
+   "text": "Under the hut's eaves, the boards are pale and dry. Nothing dripped in here.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-030.mp3",
-   "dur": 5.37,
-   "bytes": 40169,
-   "sha256": "40fbc3cabf30a843"
+   "dur": 5.14,
+   "bytes": 37972,
+   "sha256": "5a26a2dd1eb9c84a",
+   "revoiced": "будка 5ac7896 (03.12.2026)"
   },
   "en/DLG-PIER-031": {
    "speaker": "CLARA",
@@ -5324,11 +5326,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Ведро под жёлобом сарая. Полно́ воды́ до са́мого кра́я.",
+   "text": "Ведро под жёлобом бу́дки. Полно́ воды́ до са́мого кра́я.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-015.mp3",
-   "dur": 3.72,
-   "bytes": 27747,
-   "sha256": "9a885c018faa0e35"
+   "dur": 3.95,
+   "bytes": 30785,
+   "sha256": "c1a17ebb9aca38d7",
+   "revoiced": "будка 5ac7896 (03.12.2026)"
   },
   "ru/DLG-PIER-016": {
    "speaker": "CLARA",
@@ -5473,12 +5476,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "[curious] Сарай на замке́. С крыши в ведро спускается жёлоб — в этой усадьбе всё к чему-нибудь приспособлено.",
+   "text": "[curious] Бу́дка для сетей. С крыши в ведро спускается жёлоб — в этой усадьбе всё к чему-нибудь приспособлено.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-024.mp3",
-   "dur": 7.34,
-   "bytes": 54052,
-   "sha256": "21cfd1308525de0d",
-   "revoiced": "осмотр 7b73d7f (03.12.2026)"
+   "dur": 6.79,
+   "bytes": 52150,
+   "sha256": "6889ef0dcb7ffc41",
+   "revoiced": "будка 5ac7896 (03.12.2026)"
   },
   "ru/DLG-PIER-025": {
    "speaker": "CLARA",
@@ -5541,11 +5544,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Под навесом сарая доски светлые, сухие. Сюда не капало.",
+   "text": "Под навесом бу́дки до́ски светлые, сухие. Сюда не капало.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-030.mp3",
-   "dur": 4.23,
-   "bytes": 31430,
-   "sha256": "c3e725d0a998f14d"
+   "dur": 3.91,
+   "bytes": 32641,
+   "sha256": "0ae0b7b547768fe2",
+   "revoiced": "будка 5ac7896 (03.12.2026)"
   },
   "ru/DLG-PIER-031": {
    "speaker": "CLARA",
