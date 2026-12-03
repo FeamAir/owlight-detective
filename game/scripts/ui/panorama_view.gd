@@ -461,9 +461,8 @@ func _draw_overlay() -> void:
 	for dc in decals:
 		if dc.get("kind", "sign") != "wallclock":
 			continue
-		var s := screen_pos(dc["yaw"], dc["pitch"])
-		if s["visible"]:
-			_draw_wallclock(s["pos"], float(dc["size_deg"]) * 0.5 * ppd)
+		if screen_pos(dc["yaw"], dc["pitch"])["visible"]:
+			_draw_wallclock(dc)
 	var marks := marks_allowed()
 	for f in figures:
 		_draw_figure(f, marks)
@@ -644,17 +643,161 @@ func _draw_figure(f: Dictionary, marks: bool = true) -> void:
 				_overlay.draw_circle(c + Vector2((k - 1) * 17.0, 1.0), 5.0, Color(UiKit.INK, a))
 
 
-func _draw_wallclock(p: Vector2, r: float) -> void:
-	# ходики (hard only): round face, two hands, swinging pendulum
-	_overlay.draw_rect(Rect2(p + Vector2(-r * 0.8, -r * 0.9), Vector2(r * 1.6, r * 3.2)), Color(UiKit.WALNUT, 0.95))
-	_overlay.draw_circle(p, r * 0.7, UiKit.IVORY)
-	_overlay.draw_arc(p, r * 0.7, 0, TAU, 24, UiKit.INK, 2.0)
-	_overlay.draw_line(p, p + Vector2(0, -r * 0.5), UiKit.INK, 2.0)
-	_overlay.draw_line(p, p + Vector2(r * 0.35, r * 0.1), UiKit.INK, 2.0)
-	var a := sin(_time * 3.2) * 0.35
-	var bob := p + Vector2(0, r * 0.8) + Vector2(sin(a), cos(a)) * r * 1.2
-	_overlay.draw_line(p + Vector2(0, r * 0.8), bob, UiKit.BRASS, 2.0)
-	_overlay.draw_circle(bob, r * 0.18, UiKit.BRASS)
+## Art of the wall clock when the overlay gives none (viewpoints.yaml → overlay wallclock → art). Degrees are the
+## angular box of the body picture; face u/v — the dial centre in the body picture (0…1 from its top-left corner),
+## r — the dial radius as a share of the picture width; pivot — where the pendulum hangs in the body picture.
+const WALLCLOCK_ART := {"width_deg": 9.3, "height_deg": 18.6, "face": {"u": 0.5, "v": 0.28, "r": 0.44},
+	"pendulum": {"pivot_u": 0.5, "pivot_v": 0.53, "width_deg": 2.6, "height_deg": 7.6, "swing_deg": 6.0, "period_s": 1.0}}
+
+
+## Time the wall clock shows: the overlay's `time_from` path into the active values («PZ-GATE-03.decoys.wall_clock»)
+## for the level; "" when the path does not resolve.
+static func wallclock_time(data: GameData, ov: Dictionary, level: String) -> String:
+	var parts := str(ov.get("time_from", "")).split(".", false)
+	if parts.size() < 2:
+		return ""
+	var v: Variant = data.values(parts[0], level)
+	for k in parts.slice(1):
+		if typeof(v) != TYPE_DICTIONARY or not (v as Dictionary).has(k):
+			return ""
+		v = v[k]
+	return str(v)
+
+
+## Hand angles of a wall clock showing «HH:MM»: (hour, minute) in radians, 0 = 12 o'clock, clockwise.
+static func wallclock_hands(hhmm: String) -> Vector2:
+	var t := ClockLockLogic.to_min(hhmm)
+	return Vector2(ClockLockLogic.hour_angle(t), ClockLockLogic.minute_angle(t))
+
+
+## A point of a sprite frame (image uv) on screen, or null when it is behind the camera or far off the screen.
+func _frame_point(fr: Dictionary, uv: Vector2) -> Variant:
+	var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, vfov)
+	return s["pos"] if PanoMath.on_screen(s, size, maxf(size.x, size.y)) else null
+
+
+## A convex shape given in the frame's image uv, filled on screen (a triangle fan — no triangulation of tiny shapes).
+func _fill_uv(fr: Dictionary, uvs: Array, col: Color) -> void:
+	var pts := PackedVector2Array()
+	for uv in uvs:
+		var p: Variant = _frame_point(fr, uv)
+		if p == null:
+			return
+		pts.append(p)
+	var idx := PackedInt32Array()
+	for i in range(1, pts.size() - 1):
+		idx.append_array(PackedInt32Array([0, i, i + 1]))
+	var cols := PackedColorArray()
+	cols.resize(pts.size())
+	cols.fill(col)
+	RenderingServer.canvas_item_add_triangle_array(_overlay.get_canvas_item(), idx, pts, cols)
+
+
+## Ходики (hard only; spec 1670 — a false time for GATE-03): the painted body (gate_wallclock_body) and pendulum
+## (gate_wallclock_pendulum) in the perspective of the panorama like the other layers (PanoMath.sprite_frame), the
+## pendulum swinging on its pivot behind the body, and two dark hands over the dial showing `time` — the active
+## values' decoy (explore_screen: PZ-GATE-03.decoys.wall_clock). Without the pictures — flat stand-ins in the same
+## frame. The overlay's yaw/pitch is the dial centre.
+func _draw_wallclock(dc: Dictionary) -> void:
+	var art: Dictionary = WALLCLOCK_ART.duplicate(true)
+	art.merge(dc.get("art", {}), true)
+	var face: Dictionary = WALLCLOCK_ART["face"].duplicate()
+	face.merge(art["face"], true)
+	var pend: Dictionary = WALLCLOCK_ART["pendulum"].duplicate()
+	pend.merge(art["pendulum"], true)
+	var w := float(art["width_deg"])
+	var h := float(art["height_deg"])
+	var fu := float(face["u"])
+	var fv := float(face["v"])
+	var cy := float(dc["yaw"]) + (0.5 - fu) * w
+	var cp := float(dc["pitch"]) + (fv - 0.5) * h
+	var fr := PanoMath.sprite_frame(cy, cp, w, h)
+	# degrees on the wall (x right, y down) round a body point → body uv
+	var to_uv := func(o: Vector2, d: Vector2) -> Vector2: return o + Vector2(d.x / w, d.y / h)
+	# pendulum: hangs from its top centre, swings ±swing_deg
+	var a := deg_to_rad(float(pend["swing_deg"])) * sin(_time * TAU / maxf(float(pend["period_s"]), 0.1))
+	var piv := Vector2(float(pend["pivot_u"]), float(pend["pivot_v"]))
+	var pw := float(pend["width_deg"])
+	var ph := float(pend["height_deg"])
+	var pend_uv := func(st: Vector2) -> Vector2: return to_uv.call(piv, Vector2((st.x - 0.5) * pw, st.y * ph).rotated(-a))
+	var ptex: Texture2D = dc.get("pendulum_tex")
+	if ptex != null:
+		var nx := 2
+		var ny := 6
+		var pts := PackedVector2Array()
+		var uvs := PackedVector2Array()
+		var ok := true
+		for j in ny + 1:
+			for i in nx + 1:
+				var st := Vector2(float(i) / nx, float(j) / ny)
+				var p: Variant = _frame_point(fr, pend_uv.call(st))
+				ok = ok and p != null
+				pts.append(p if p != null else Vector2.ZERO)
+				uvs.append(st)
+		if ok:
+			var idx := PackedInt32Array()
+			for j in ny:
+				for i in nx:
+					var q := j * (nx + 1) + i
+					idx.append_array(PackedInt32Array([q, q + 1, q + nx + 2, q, q + nx + 2, q + nx + 1]))
+			var cols := PackedColorArray()
+			cols.resize(pts.size())
+			cols.fill(Color.WHITE)
+			RenderingServer.canvas_item_add_triangle_array(_overlay.get_canvas_item(), idx, pts, cols, uvs,
+				PackedInt32Array(), PackedFloat32Array(), ptex.get_rid())
+	else:
+		var rod := 0.06
+		var br := 0.5 * pw / ph                          # round bob, as wide as the picture
+		_fill_uv(fr, [pend_uv.call(Vector2(0.5 - rod, 0.0)), pend_uv.call(Vector2(0.5 + rod, 0.0)),
+			pend_uv.call(Vector2(0.5 + rod, 1.0 - br)), pend_uv.call(Vector2(0.5 - rod, 1.0 - br))], UiKit.BRASS)
+		var bob: Array = []
+		for k in 16:
+			var t := TAU * k / 16.0
+			bob.append(pend_uv.call(Vector2(0.5 + 0.5 * cos(t), 1.0 - br + br * sin(t))))
+		_fill_uv(fr, bob, UiKit.BRASS)
+	# body with the dial
+	var btex: Texture2D = dc.get("body_tex")
+	var rr := float(face["r"]) * w                     # dial radius, degrees
+	var fc := Vector2(fu, fv)
+	if btex != null:
+		var m := sprite_mesh(cy, cp, w, h)
+		var idx2: PackedInt32Array = m["indices"]
+		if not idx2.is_empty():
+			var bpts: PackedVector2Array = m["points"]
+			var bcols := PackedColorArray()
+			bcols.resize(bpts.size())
+			bcols.fill(Color.WHITE)
+			RenderingServer.canvas_item_add_triangle_array(_overlay.get_canvas_item(), idx2, bpts, bcols, m["uvs"],
+				PackedInt32Array(), PackedFloat32Array(), btex.get_rid())
+	else:
+		_fill_uv(fr, [Vector2(0, 0), Vector2(1, 0), Vector2(1, minf(fv + float(face["r"]) * w / h * 1.3, 1.0)),
+			Vector2(0, minf(fv + float(face["r"]) * w / h * 1.3, 1.0))], Color(UiKit.WALNUT, 0.95))
+		var disc: Array = []
+		var ring: Array = []
+		for k in 32:
+			var t := TAU * k / 32.0
+			disc.append(to_uv.call(fc, Vector2(cos(t), sin(t)) * rr))
+			ring.append(to_uv.call(fc, Vector2(cos(t), sin(t)) * rr * 1.06))
+		_fill_uv(fr, ring, UiKit.INK)
+		_fill_uv(fr, disc, UiKit.IVORY)
+	# hands: the time of the values (never hard-coded)
+	var hhmm := str(dc.get("time", ""))
+	if ClockLockLogic.to_min(hhmm) < 0:
+		return
+	var ang := wallclock_hands(hhmm)
+	for hand in [[ang.x, 0.55, 0.075], [ang.y, 0.85, 0.05]]:        # [angle, length, half-width] × dial radius
+		var dir := Vector2(sin(hand[0]), -cos(hand[0]))
+		var nrm := Vector2(-dir.y, dir.x)
+		var L: float = hand[1] * rr
+		var hw: float = hand[2] * rr
+		_fill_uv(fr, [to_uv.call(fc, -dir * rr * 0.12 + nrm * hw * 0.6), to_uv.call(fc, dir * L * 0.8 + nrm * hw),
+			to_uv.call(fc, dir * L), to_uv.call(fc, dir * L * 0.8 - nrm * hw), to_uv.call(fc, -dir * rr * 0.12 - nrm * hw * 0.6)],
+			UiKit.INK)
+	var cap: Array = []
+	for k in 12:
+		var t := TAU * k / 12.0
+		cap.append(to_uv.call(fc, Vector2(cos(t), sin(t)) * rr * 0.08))
+	_fill_uv(fr, cap, UiKit.INK)
 
 
 ## Clara's ink mark, enlarged for the phone (owner, 27.11): ellipse on the ground + chevron, an icon plate above

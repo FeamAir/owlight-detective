@@ -14,6 +14,7 @@ import argparse
 import itertools
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -309,6 +310,24 @@ def check_references(d: dict, rep: Report) -> None:
                 check_condition(d, rep, ov["only_if"], f"{w} overlay {ov['id']}")
             if ov.get("kind") not in ("sign", "wallclock"):
                 rep.err(f"{w}: overlay {ov['id']} unknown kind {ov.get('kind')}")
+            if ov.get("kind") == "wallclock":
+                # the hands show a time of the values (never drawn from code): every profile, every level it is shown on
+                tf = str(ov.get("time_from", ""))
+                pz, *keys = tf.split(".")
+                levels = [ov["only_if"].split(".", 1)[1]] if str(ov.get("only_if", "")).startswith("difficulty.") else \
+                    ["easy", "normal", "hard"]
+                if not keys:
+                    rep.err(f"{w}: overlay {ov['id']}: wallclock needs time_from: <PZ-ID>.<key>[.<key>…]")
+                for prof, pv in ([] if not keys else d["values"].items()):
+                    entry = pv.get(pz) if isinstance(pv, dict) and pz in pv else d["values"]["test"].get(pz)
+                    for lv in levels:
+                        v = dict((entry or {}).get("all", {}) or {})
+                        v.update({k: x for k, x in (entry or {}).items() if k not in ("all", "easy", "normal", "hard")})
+                        v.update((entry or {}).get(lv, {}) or {})
+                        for k in keys:
+                            v = v.get(k) if isinstance(v, dict) else None
+                        if not (isinstance(v, str) and re.fullmatch(r"\d{1,2}:\d{2}", v)):
+                            rep.err(f"{w}: overlay {ov['id']}: {tf} for {prof}/{lv} is {v!r}, not HH:MM")
             sign = ov.get("sign")
             if sign:
                 pz, _, key = sign["from"].partition(".")

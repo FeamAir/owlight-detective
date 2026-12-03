@@ -284,7 +284,11 @@ func _set_targets(vp_id: String) -> void:
 		if ov.has("only_if") and not Game.state.cond_ok(ov["only_if"]):
 			continue
 		if ov.get("kind") == "wallclock":
-			decals.append({"kind": "wallclock", "sign": "", "yaw": float(ov["yaw"]), "pitch": float(ov["pitch"]), "size_deg": float(ov["size_deg"])})
+			# ходики: hands from the active values (time_from), painted body and pendulum (art; stand-ins until drawn)
+			var art: Dictionary = ov.get("art", {})
+			decals.append({"kind": "wallclock", "sign": "", "yaw": float(ov["yaw"]), "pitch": float(ov["pitch"]), "size_deg": float(ov["size_deg"]),
+				"time": PanoramaView.wallclock_time(Game.data, ov, Game.state.difficulty), "art": art,
+				"body_tex": _layer_tex(str(art.get("body_image", ""))), "pendulum_tex": _layer_tex(str(art.get("pendulum_image", "")))})
 		elif ov.get("kind") == "sign":
 			var sg: Dictionary = ov["sign"]
 			var arr: Variant = Game.data.value_path(sg["from"], Game.state.difficulty)
@@ -298,6 +302,16 @@ func _set_targets(vp_id: String) -> void:
 	pano.decals = decals
 	pano.shimmer = Game.data.difficulty_profile(Game.state.difficulty).get("highlight") == "shimmer"
 	pano.show_debug = Game.debug_overlay_on()
+
+
+## A picture of res://assets/layers (cached); null while it is not drawn yet.
+func _layer_tex(image: String) -> Texture2D:
+	if image == "":
+		return null
+	var path := "res://assets/layers/%s.png" % image
+	if not _tex_cache.has(path):
+		_tex_cache[path] = load(path) as Texture2D if ResourceLoader.exists(path) else null
+	return _tex_cache[path]
 
 
 ## People and props over the panorama (NpcLogic): sprites with «…» while there is something to ask; each person is a

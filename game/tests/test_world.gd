@@ -373,3 +373,32 @@ func test_house_on_the_floor_plan() -> void:
 		check(data.ids("viewpoints").has(vp_id), "%s exists" % vp_id)
 		check(fp.get("viewpoints", {}).has(vp_id), "%s on the floor plan" % vp_id)
 	check(data.texture_path("map", str(fp.get("image", ""))) != "", "floor plan image present")
+
+
+func _wallclock_overlay() -> Dictionary:
+	for ov in data.viewpoint("VP-GATE-2").get("overlays", []):
+		if ov.get("kind") == "wallclock":
+			return ov
+	return {}
+
+
+## Блокер zone1-gate-r8 Б3: the ходики on hard show the decoy time of the active values (spec 1670: 10:35 test,
+## 11:05 release), not a time drawn into the code.
+func test_wallclock_hands_show_values_time() -> void:
+	var ov := _wallclock_overlay()
+	check(not ov.is_empty(), "VP-GATE-2 has the wallclock overlay")
+	var keep := data.values_profile
+	for prof in [["test", "10:35", 317.5, 210.0], ["release", "11:05", 332.5, 30.0]]:
+		data.values_profile = prof[0]
+		var t := PanoramaView.wallclock_time(data, ov, "hard")
+		eq(t, str(data.values("PZ-GATE-03", "hard")["decoys"]["wall_clock"]), "%s: time from values" % prof[0])
+		eq(t, prof[1], "%s: wall clock time" % prof[0])
+		var a := PanoramaView.wallclock_hands(t)
+		near(rad_to_deg(a.x), prof[2], 0.01, "%s %s hour hand" % [prof[0], t])
+		near(rad_to_deg(a.y), prof[3], 0.01, "%s %s minute hand" % [prof[0], t])
+	data.values_profile = keep
+	# the hands follow the time: 3:00 — hour at 90°, minute at 12
+	near(rad_to_deg(PanoramaView.wallclock_hands("03:00").x), 90.0, 0.01, "03:00 hour hand")
+	near(rad_to_deg(PanoramaView.wallclock_hands("03:00").y), 0.0, 0.01, "03:00 minute hand")
+	near(rad_to_deg(PanoramaView.wallclock_hands("12:45").x), 22.5, 0.01, "12:45 hour hand")
+	near(rad_to_deg(PanoramaView.wallclock_hands("12:45").y), 270.0, 0.01, "12:45 minute hand")
