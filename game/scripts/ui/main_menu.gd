@@ -7,6 +7,8 @@ signal new_game
 signal debug_start(level: String, sp: Dictionary)
 
 var _col: VBoxContainer
+var _title: Label
+var _sub: Label
 
 
 func _ready() -> void:
@@ -24,10 +26,12 @@ func _ready() -> void:
 	title.add_theme_color_override("font_outline_color", UiKit.INK)
 	title.add_theme_constant_override("outline_size", 12)
 	add_child(title)
+	_title = title
 	var sub := UiKit.label(Game.t("menu.subtitle"), UiKit.FONT_UI, UiKit.IVORY)
 	sub.position = Vector2(84, 200)
 	sub.size = Vector2(700, 50)
 	add_child(sub)
+	_sub = sub
 	_col = VBoxContainer.new()
 	_col.anchor_left = 1.0; _col.anchor_right = 1.0; _col.anchor_top = 0.5; _col.anchor_bottom = 0.5
 	_col.offset_left = -560; _col.offset_right = -60; _col.offset_top = -260; _col.offset_bottom = 260
@@ -55,7 +59,7 @@ func _build() -> void:
 	n.pressed.connect(func() -> void: new_game.emit())
 	_col.add_child(n)
 	var st := UiKit.button(Game.t("menu.settings"), 500)
-	st.pressed.connect(func() -> void: add_child(SettingsPanel.new()))
+	st.pressed.connect(open_settings)
 	_col.add_child(st)
 	if test_entry_allowed(Game.debug_build, Game.data.values_profile):
 		# owner (hotfix v3): start from a zone checkpoint — debug / test builds only, its own save slot
@@ -70,6 +74,13 @@ func _build() -> void:
 			dp.start_point.connect(func(lvl: String, sp: Dictionary) -> void: debug_start.emit(lvl, sp))
 			add_child(dp))
 		_col.add_child(d)
+
+
+func open_settings() -> SettingsPanel:
+	var sp := SettingsPanel.new()
+	sp.hide_while_open = [_title, _sub, _col]
+	add_child(sp)
+	return sp
 
 
 ## «Тест: начать с зоны» is never in a release export: only a debug build with the test values profile.

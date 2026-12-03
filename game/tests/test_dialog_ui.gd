@@ -92,3 +92,19 @@ func test_marks_step_aside_from_corner_buttons() -> void:
 		if not under:
 			check((m["pos"] as Vector2).is_equal_approx(raw["pos"]), "a free mark at %s is not moved" % str(sp))
 	p.free()
+
+
+# round 7: the difficulty emblems are drawn; the moon's crescent is a simple polygon (else «triangulation failed»)
+func test_difficulty_moon_crescent_triangulates() -> void:
+	for u in [0.5, 1.0, 2.0, 3.3]:
+		var c := Vector2(30, 30)
+		var poly: PackedVector2Array = DifficultyScreen.LevelEmblem.crescent(c + Vector2(-3, -5) * u, 15.0 * u, c + Vector2(3, -7) * u, 12.0 * u)
+		check(poly.size() > 20, "crescent has points at scale %s" % u)
+		check(not Geometry2D.triangulate_polygon(poly).is_empty(), "crescent triangulates at scale %s" % u)
+		var area := 0.0
+		for i in poly.size():
+			area += poly[i].cross(poly[(i + 1) % poly.size()])
+		area = absf(area) * 0.5
+		var want: float = PI * 15.0 * 15.0 * u * u               # less than the full disc, more than a sliver
+		check(area < want * 0.8 and area > want * 0.15, "crescent area %.0f of disc %.0f at scale %s" % [area, want, u])
+	check(DifficultyScreen.LevelEmblem.crescent(Vector2.ZERO, 10, Vector2(40, 0), 5).is_empty(), "discs apart: no crescent")

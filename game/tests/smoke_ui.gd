@@ -772,6 +772,34 @@ func _check_object_lines(ex: Node) -> void:
 	await _frames(2)
 
 
+## Round 7: the difficulty screen on the three phone shapes, RU and EN — every card's text inside its card, the
+## common line and the «can't change» note clear of each other and of the buttons, all on screen.
+func _check_difficulty_layout() -> void:
+	for sz in [Vector2i(1600, 720), Vector2i(1920, 1080), Vector2i(2400, 1080)]:
+		root.size = sz
+		for lang in ["ru", "en"]:
+			_g.settings["lang"] = lang
+			main._choose_difficulty()
+			await _frames(4)
+			var rep: Dictionary = main._screen.layout_report()
+			var tag := "difficulty %s %dx%d" % [lang, sz.x, sz.y]
+			var scr: Rect2 = rep["screen"]
+			for lvl in rep["cards"]:
+				var card: Rect2 = rep["cards"][lvl]["card"]
+				var desc: Rect2 = rep["cards"][lvl]["desc"]
+				_expect(desc.end.y <= card.end.y - 12.0, "%s: %s text inside its card (%.0f ≤ %.0f)" % [tag, lvl, desc.end.y, card.end.y - 12.0])
+				_expect(card.end.y <= (rep["common"] as Rect2).position.y, "%s: %s card above the common line" % [tag, lvl])
+			for k in ["common", "note", "back", "start"]:
+				var r: Rect2 = rep[k]
+				_expect(scr.encloses(r), "%s: %s on screen" % [tag, k])
+			for k in ["back", "start"]:
+				_expect(not (rep["note"] as Rect2).intersects(rep[k]), "%s: the note clear of %s" % [tag, k])
+				_expect((rep["common"] as Rect2).end.y <= (rep[k] as Rect2).position.y, "%s: the common line above %s" % [tag, k])
+	_g.settings["lang"] = "ru"
+	root.size = Vector2i(1600, 720)
+	await _frames(2)
+
+
 func _run() -> void:
 	if DisplayServer.get_name() == "headless":
 		root.size = Vector2i(1600, 720)      # the phone's landscape base (the dummy display is square otherwise)
@@ -798,6 +826,9 @@ func _run() -> void:
 	var diff: Control = main._screen
 	diff._pick("normal")
 	await _shot("difficulty")
+	await _check_difficulty_layout()
+	main._choose_difficulty()
+	await _frames(3)
 	main._start_new("normal")
 	await _frames(5)
 	await _intro_slides()

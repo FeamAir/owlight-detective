@@ -9,17 +9,35 @@ const SLIDERS := ["vol_music", "vol_ambience", "vol_sfx", "vol_voice"]
 
 var _v: VBoxContainer
 var sliders := {}                  # key → HSlider (tests)
+## The screen's own controls under the panel (main menu / pause buttons, titles): hidden while it is open, so they
+## do not show through the dim (round 7: «Новая игра», «Совиный Холм» ghosting behind the settings).
+var hide_while_open: Array = []
 
 
 func _ready() -> void:
 	add_child(UiKit.dim_layer(0.85))
+	for c in hide_while_open:
+		if is_instance_valid(c):
+			(c as CanvasItem).visible = false
+	# round 7: the settings sit on a card, centred in the space above the «Назад» button (never next to it)
+	var area := CenterContainer.new()
+	UiKit.full_rect(area)
+	area.offset_top = 12
+	area.offset_bottom = -(24 + UiKit.BIG_TAP + 12)
+	add_child(area)
+	var card := PanelContainer.new()
+	area.add_child(card)
 	_v = VBoxContainer.new()
-	_v.anchor_left = 0.5; _v.anchor_right = 0.5; _v.anchor_top = 0.5; _v.anchor_bottom = 0.5
-	_v.offset_left = -700; _v.offset_right = 700; _v.offset_top = -300; _v.offset_bottom = 240
-	_v.alignment = BoxContainer.ALIGNMENT_CENTER
-	add_child(_v)
+	_v.add_theme_constant_override("separation", 10)
+	card.add_child(_v)
 	_build()
 	add_back_button()
+
+
+func _exit_tree() -> void:
+	for c in hide_while_open:
+		if is_instance_valid(c):
+			(c as CanvasItem).visible = true
 
 
 func close() -> void:
@@ -35,7 +53,7 @@ func _build() -> void:
 	for c in _v.get_children():
 		c.queue_free()
 	sliders.clear()
-	var title := UiKit.label(Game.t("settings.title"), UiKit.FONT_TITLE, UiKit.LAMP)
+	var title := UiKit.label(Game.t("settings.title"), UiKit.FONT_TITLE - 8, UiKit.LAMP)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_v.add_child(title)
 	var cols := HBoxContainer.new()
@@ -48,7 +66,7 @@ func _build() -> void:
 	right.custom_minimum_size.x = 620
 	cols.add_child(right)
 
-	var lang := UiKit.button(Game.t("settings.language") + "  ⇄", 640)
+	var lang := UiKit.button(Game.t("settings.language"), 640)
 	lang.pressed.connect(func() -> void:
 		Game.set_language("en" if Game.lang() == "ru" else "ru")
 		changed.emit()
