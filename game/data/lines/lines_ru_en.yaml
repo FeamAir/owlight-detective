@@ -315,8 +315,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Барабаны с цифрами. Над ними гравюра: столбики с чашами.'
-    text_en: 'Number drums. Above them, an engraving: little pillars with bowls.'
+    text_ru: 'Вот это замок — сразу видна рука часовщика. Барабаны с цифрами, над ними гравюра: столбики с чашами.'
+    text_en: 'Now that''s a lock — a clockmaker''s hand, plain to see. Number drums, and above them an engraving: little pillars with bowls.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-003
@@ -347,8 +347,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Самописец погоды: дождемер и флюгер. Лента тянется до самого утра.'
-    text_en: 'The weather recorder: a rain gauge and a wind vane. The tape runs right up to this morning.'
+    text_ru: 'Самописец погоды: дождемер и флюгер. Лента тянется до самого утра — прилежный прибор, пишет, даже когда никто не смотрит.'
+    text_en: 'The weather recorder: a rain gauge and a wind vane. The tape runs right up to this morning — a diligent machine, writing even when nobody''s watching.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-007
@@ -491,8 +491,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Дверь кабинета на террасу. Заперто. Постель в нише не тронута.
-    text_en: The study's terrace door. Locked. The bed in the alcove hasn't been slept in.
+    text_ru: Дверь кабинета на террасу — заперта. За стеклом постель в нише, и она не тронута. Где же вы провели ночь, господин Тарн?
+    text_en: The study's terrace door — locked. Through the glass, the bed in the alcove hasn't been slept in. Where did you spend the night, Mr Tarn?
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-001
@@ -1186,72 +1186,72 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Спасательный круг на крюке. Краска облезла.
-    text_en: A lifebuoy on a hook. The paint's peeling.
+    text_ru: Спасательный круг на крюке, краска облезла. Похоже, им давно никого не спасали… Надеюсь, и сегодня не придётся.
+    text_en: A lifebuoy on its hook, the paint peeling. Looks like it hasn't saved anyone in years… I hope it won't have to today.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-020
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Бухта швартовой верёвки. Конец свисает в воду.
-    text_en: A coil of mooring rope. One end trails in the water.
+    text_ru: Бухта швартовой верёвки, а конец свисает в воду. Так и тянет вытащить — но мостки не мои.
+    text_en: A coil of mooring rope, one end trailing in the water. I'm itching to pull it out — but this isn't my pier.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-021
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Удочка у перил. Похоже, Тарн ходил сюда по утрам.
-    text_en: A fishing rod by the rail. Looks like Tarn came down here in the mornings.
+    text_ru: 'Удочка у перил. Похоже, Тарн спускался сюда по утрам… Так и вижу: туман, тишина и поплавок.'
+    text_en: 'A fishing rod by the rail. Looks like Tarn came down here in the mornings… I can just see it: mist, quiet, a float on the water.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-022
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Чайка. Ей до меня дела нет.
-    text_en: A gull. It couldn't care less about me.
+    text_ru: Чайка косится на меня — и отворачивается. Первый свидетель на мостках, а разговаривать со мной не желает.
+    text_en: The gull gives me a sideways look and turns away. My first witness on the pier — and it won't say a word to me.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-023
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Серое перо. Чайкино.
-    text_en: A grey feather. The gull's.
+    text_ru: 'Серое перо — чайка обронила. Уликой его не назовёшь, а жаль: красивое.'
+    text_en: 'A grey feather — the gull dropped it. Hardly a clue, more''s the pity: it''s a lovely one.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-024
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Сарай на замке. С крыши в ведро спускается жёлоб.
-    text_en: The boathouse is padlocked. A gutter runs off the roof into the bucket.
+    text_ru: Сарай на замке. С крыши в ведро спускается жёлоб — в этой усадьбе всё к чему-нибудь приспособлено.
+    text_en: The boathouse is padlocked. A gutter runs off the roof into the bucket. Everything on this estate is put to some use.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-025
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Рыбацкий плащ на крюке. Мокрый весь, сверху донизу.
-    text_en: A fisherman's oilskin on a hook. Wet all over, top to bottom.
+    text_ru: Рыбацкий плащ на крюке. Мокрый весь, сверху донизу. От одного вида зябко.
+    text_en: A fisherman's oilskin on a hook. Wet all over, top to bottom. Just looking at it makes me shiver.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-026
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Зюйдвестка на перилах. Мокрая насквозь.
-    text_en: A sou'wester on the rail. Wet right through.
+    text_ru: Зюйдвестка на перилах. Мокрая насквозь — такую и надеть-то боязно.
+    text_en: A sou'wester on the rail. Wet right through — I wouldn't dare put it on.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-027
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Последняя свая. Дальше — только вода.
-    text_en: The last post. Beyond it, only water.
+    text_ru: Последняя свая. Дальше — только вода и туман. Край света, да и только.
+    text_en: The last post. Beyond it, only water and mist. The very edge of the world.
     audio_ru: null
     audio_en: null
   - line_id: FB-PIER01-E6
@@ -1818,8 +1818,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Дальше страница пустая.
-    text_en: After that, the page is blank.
+    text_ru: Дальше страница пустая — ни строчки, ни помарки.
+    text_en: After that, the page is blank — not a line, not a smudge.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-012-E
@@ -1827,8 +1827,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: 'Облако с каплями — дождь: перо самописца поднялось, значит, лило. Сетка — часы, у полуночи — число.'
-    text_en: 'The cloud with drops is rain: when the recorder pen rises, it''s raining. The grid is hours; at each midnight, the date.'
+    text_ru: 'Ага, облако с каплями — это дождь: где перо самописца поднялось, там лило. А клетки отсчитывают часы, и у каждой полуночи стоит число.'
+    text_en: 'Aha — the cloud with drops means rain: wherever the recorder pen rises, it was pouring. The squares count off the hours, and every midnight has its date.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-012-N
@@ -1836,8 +1836,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Два пера самописца. Верхнее трубкой связано с дождемером за окном. Как оно пишет дождь — сверю с журналом погоды.
-    text_en: Two recorder pens. The upper one has a tube running to the rain gauge outside. How it writes the rain — I'll check against the weather log.
+    text_ru: Перьев у самописца два. От верхнего тянется трубка к дождемеру за окном — хитро придумано. Но как оно рисует дождь? Сверю с журналом погоды.
+    text_en: The recorder has two pens. A tube runs from the upper one to the rain gauge outside — clever. But how does it draw the rain? I'll check against the weather log.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-012
@@ -1845,8 +1845,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Два пера самописца, сетка часов, число у каждой полуночи. Что пишет каждое перо — выясню.
-    text_en: Two recorder pens, an hour grid, a date at every midnight. What each pen writes — I'll find out.
+    text_ru: Два пера самописца, и каждое ведёт свою линию по сетке часов, у полуночи — число. Что пишет каждое — пока загадка. Тем интереснее.
+    text_en: Two recorder pens, each drawing its own line across the hour grid; every midnight has its date. What each one writes is still a mystery. All the better.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-013
@@ -1862,8 +1862,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Колея — от машины Марты. Утром на станцию и обратно.
-    text_en: Those ruts are Martha's car. To the station this morning, and back.
+    text_ru: 'Колея — от машины Марты: утром на станцию и обратно. Эту дорогу я помню — каждую кочку.'
+    text_en: 'Those ruts are Martha''s car: to the station this morning, and back. I remember that ride — every bump of it.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-012B
@@ -1894,8 +1894,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ключ, Клара. Сначала ключ.
-    text_en: The key, Clara. Key first.
+    text_ru: Опять эта дверь, Клара? Сначала ключ от кабинета. Ручку можно не дёргать — она не передумает.
+    text_en: This door again, Clara? The study key first. No use rattling the handle — it won't change its mind.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-004B
