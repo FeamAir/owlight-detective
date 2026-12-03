@@ -92,8 +92,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Полиция знает?
-    text_en: Do the police know?
+    text_ru: А полиции сообщили?
+    text_en: And the police — have they been told?
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-007
@@ -101,8 +101,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'Звонили. Инспектор говорит: старики любят гулять. Велит ждать двое суток.'
-    text_en: We rang them. The inspector says old men like to wander. We're to wait two days.
+    text_ru: 'Звонили, как же. А инспектор своё: старики, мол, любят погулять. Ждите, говорит, двое суток.'
+    text_en: We rang, of course. And the inspector just says old men like a wander. Wait two days, we're told.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-008
@@ -110,8 +110,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: А вы что думаете?
-    text_en: And what do you think?
+    text_ru: А вы сами что думаете? Только честно.
+    text_en: And what do you think yourself? Honestly.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-009
@@ -119,8 +119,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Сорок лет служу в этом доме. Хозяин не уходит, не допив чай.
-    text_en: Forty years I've served this house. The master doesn't walk off and leave his tea.
+    text_ru: Сорок лет я служу в этом доме. Хозяин, пока чай не допьёт, с места не встанет. А тут — гулять? Не верю.
+    text_en: Forty years I've served this house. The master won't stir till he's finished his tea. Off for a walk? I don't believe it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-010
@@ -128,8 +128,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Как вы меня узнали?
-    text_en: How did you recognise me?
+    text_ru: На платформе вы узнали меня сразу. Как?
+    text_en: On the platform you knew me at once. How?
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-011
@@ -137,17 +137,17 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'Вчера он показал мне газету с вашим снимком. Сказал: "Если утром меня не будет, встретишь её с поезда".'
-    text_en: Yesterday he showed me a newspaper with your picture. He said, 'If I'm not here in the morning, meet her off the train.'
+    text_ru: 'Вчера он показал мне газету, а там ваш снимок. И говорит: "Если утром меня не будет — встретишь её с поезда".'
+    text_en: Yesterday he showed me a newspaper with your picture in it. And he says, 'If I'm not here in the morning, you meet her off the train.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-012
     speaker_id: MARTHA
-    emotion: neutral
+    emotion: upset
     style: speech
     status: approved
-    text_ru: Я решила, шутит.
-    text_en: I thought he was joking.
+    text_ru: 'Я ещё посмеялась: шутит, думаю. Он ведь шутник… был… Ох, что это я.'
+    text_en: I laughed, even. He's joking, I thought. He does love a joke… did… Oh, listen to me.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-013
@@ -155,8 +155,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Мой снимок в газете. Он за мной следил. Лестно. И странно.
-    text_en: My picture in the paper. He's been keeping an eye on me. Flattering. And odd.
+    text_ru: Мой снимок в газете… Значит, он следил за моими делами. Лестно. И немного не по себе.
+    text_en: My picture in the paper… So he's been following my cases. Flattering. And a little unsettling.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-014
@@ -164,8 +164,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Кто ночевал в доме?
-    text_en: Who stayed in the house last night?
+    text_ru: Скажите, кто ночевал в доме этой ночью?
+    text_en: Tell me, who stayed in the house last night?
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-015
@@ -173,8 +173,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Дочь, Вероника. Племянник, Юлиан. Доктор Корд. Барышня Ида, что пишет каталог. И секретарь, Феликс Ром.
-    text_en: His daughter, Veronica. His nephew, Julian. Dr Cord. Miss Ida, who's doing the catalogue. And the secretary, Felix Rom.
+    text_ru: Дочь его, Вероника. Племянник, Юлиан. Доктор Корд — он гостит. Барышня Ида, что каталог пишет. Ну и секретарь, Феликс Ром.
+    text_en: His daughter, Veronica. His nephew, Julian. Dr Cord — he's staying with us. Miss Ida, who's doing the catalogue. And the secretary, Felix Rom.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-016
@@ -182,8 +182,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Только Феликс ездил вечером в город. Вернулся последним автобусом.
-    text_en: Only Felix went into town last night. He came back on the last bus.
+    text_ru: Из них только Феликс вечером в город уезжал. Вернулся уж последним автобусом.
+    text_en: Of them all, only Felix went into town in the evening. Came back on the last bus.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-028
@@ -191,8 +191,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Видите светлое на мостках? Это его пальто.
-    text_en: See that pale shape on the pier? That's his coat.
+    text_ru: Гляньте, на мостках светлое… Это его пальто.
+    text_en: Look, that pale shape on the pier… That's his coat.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-029
@@ -209,8 +209,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Башенные часы стоят?
-    text_en: Has the tower clock stopped?
+    text_ru: А часы на башне… стоят?
+    text_en: And the tower clock… has it stopped?
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-018
@@ -218,8 +218,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Давно. Хозяин никого туда не пускает.
-    text_en: Long ago. The master lets no one up there.
+    text_ru: Давно уж. Хозяин туда никого не пускает — даже меня, с тряпкой.
+    text_en: Long since. The master lets no one up there — not even me with a duster.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-019
@@ -227,8 +227,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Марта сказала, вы из страховой. Отец не мог выбрать день удачнее.
-    text_en: Martha says you're from the insurers. Father couldn't have picked a better day.
+    text_ru: Вы, значит, из страховой. Марта сказала. Что ж, отец, как всегда, выбрал день — удачнее некуда.
+    text_en: So you're from the insurers. Martha said. Well, Father has chosen his day perfectly, as ever.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-020
@@ -236,8 +236,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Он выбрал его неделю назад.
-    text_en: He picked it a week ago.
+    text_ru: Он выбрал его неделю назад. И сам прислал мне билет.
+    text_en: He chose it a week ago. And sent me the ticket himself.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-021
@@ -245,8 +245,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Полиция считает, что он гуляет. Мне хочется в это верить.
-    text_en: The police think he's out walking. I'd like to believe that.
+    text_ru: Полиция полагает, что он просто гуляет. Я… хотела бы в это верить. Очень.
+    text_en: The police believe he's simply out walking. I… should like to believe that. Very much.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-022
@@ -254,8 +254,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Тогда помогу вам в этом убедиться. Или нет.
-    text_en: Then I'll help you make sure of it. Or not.
+    text_ru: Тогда давайте выясним. Я помогу вам убедиться — или разубедиться.
+    text_en: Then let's find out. I'll help you be sure of it — one way or the other.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-023
@@ -263,8 +263,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Феликс Ром, секретарь. Ключи, бумаги, расписание — всё ко мне.
-    text_en: Felix Rom, secretary. Keys, papers, appointments — all come to me.
+    text_ru: Феликс Ром, секретарь господина Тарна. К вашим услугам. Ключи, бумаги, распорядок дня — всё через меня.
+    text_en: Felix Rom, Mr Tarn's secretary. At your service. Keys, papers, his appointments — everything goes through me.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-024
@@ -272,8 +272,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Страховая проверка? Странно. Хозяин мне не говорил.
-    text_en: An insurance inspection? Odd. The master never mentioned it.
+    text_ru: Страховая проверка? Вот как. Хозяин мне не говорил. Странно — обычно его письма все идут через меня.
+    text_en: An insurance inspection? Is that so. The master never mentioned it. Odd — his letters usually all go through me.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-025
@@ -281,8 +281,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Кабинет, увы, заперт. Ключ хозяин носит с собой.
-    text_en: The study is locked, I'm afraid. The master keeps the key on him.
+    text_ru: Кабинет, увы, заперт. Ключ хозяин всегда носит при себе. Тут, боюсь, я бессилен.
+    text_en: The study is locked, I'm afraid. The master always keeps the key on him. There, I fear, I'm quite powerless.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-027
@@ -290,8 +290,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Запасные — в ящике в сторожке. Но на днях хозяин сменил код ящика. Мне не сказал.
-    text_en: The spares are in the key box in the gatehouse. But the master changed its code the other day. He didn't tell me.
+    text_ru: Запасные ключи — в ящике, в сторожке. Только на днях хозяин сменил код ящика. А мне, представьте, не сказал.
+    text_en: The spare keys are in the key box, in the gatehouse. Only the master changed the box's code the other day. And didn't tell me, if you please.
     audio_ru: null
     audio_en: null
   - line_id: DLG-INTRO-026
@@ -299,16 +299,16 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Начну с ворот. Отличное место для начала великого дела.
-    text_en: I'll start at the gate. A fine place to begin a great case.
+    text_ru: Что ж, начну с ворот. Отличное место для начала великого дела. Ну, или просто дела.
+    text_en: Well then, I'll start at the gate. A fine place to begin a great case. Or just a case.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-001
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Знаки на столбах. Даже ворота здесь с характером.
-    text_en: Signs on the pillars. Even the gate here has character.
+    text_ru: Знаки на столбах. Даже ворота в этом доме с характером — как, наверное, и хозяин.
+    text_en: Signs on the pillars. Even the gate in this house has character — like its master, I expect.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-002
@@ -331,8 +331,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Сторожа нет. Зато самописцы: один на столе у окна, другой у двери.'
-    text_en: 'No gatekeeper. Recorders instead: one on the table by the window, one by the door.'
+    text_ru: 'Холодно, пахнет старой бумагой. Сторожа нет — зато самописцы: один на столе у окна, другой у двери.'
+    text_en: 'Cold, and a smell of old paper. No gatekeeper — recorders instead: one on the table by the window, one by the door.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-005
@@ -379,8 +379,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ключ с биркой "Кабинет". Тарн оставил его для меня.
-    text_en: A key tagged 'Study'. Tarn left it for me.
+    text_ru: Ключ с биркой "Кабинет". Тарн оставил его для меня. Спасибо… Только где же вы сами?
+    text_en: A key tagged 'Study'. Tarn left it for me. Thank you… but where are you?
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-010
@@ -395,16 +395,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ходики. Идут.
-    text_en: A wall clock. Still going.
+    text_ru: Ходики. Идут себе, будто ничего не случилось.
+    text_en: A wall clock. Ticking along as if nothing had happened.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-001
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Фонтан с совой. У каждой чаши свой знак.
-    text_en: A fountain with an owl. Each bowl has its own sign.
+    text_ru: Фонтан с совой — и сова глядит прямо на меня. У каждой чаши свой знак.
+    text_en: A fountain with an owl — and the owl is looking straight at me. Each bowl has its own sign.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-002
@@ -443,8 +443,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ключ у меня. Теперь — кабинет.
-    text_en: I have the key. Now for the study.
+    text_ru: Ключ у меня. Что ж, господин Тарн, — теперь ваш кабинет.
+    text_en: I have the key. Well, Mr Tarn — now for your study.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-007
@@ -499,8 +499,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Туман над водой. А в конце мостков — пальто.
-    text_en: Mist over the water. And at the end of the pier, a coat.
+    text_ru: Туман над водой. Тихо — только доски скрипят. А в конце мостков — пальто.
+    text_en: Mist over the water. Quiet — just the boards creaking. And at the end of the pier, the coat.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PIER-002
@@ -1385,8 +1385,8 @@ lines:
     emotion: surprised
     style: thought
     status: approved
-    text_ru: Вот вам и прогулка к озеру.
-    text_en: So much for a stroll by the lake.
+    text_ru: Вот вам и прогулка к озеру. У меня даже руки похолодели.
+    text_en: So much for a stroll by the lake. My hands have gone cold.
     audio_ru: null
     audio_en: null
     tone: surprised
@@ -1445,8 +1445,8 @@ lines:
     emotion: calm
     style: thought
     status: approved
-    text_ru: Теперь это не догадка, а запись прибора.
-    text_en: Not a guess any more — the instrument wrote it down.
+    text_ru: Теперь это не догадка — это записал прибор. А с прибором не поспоришь.
+    text_en: Not a guess any more — the instrument wrote it down. And there's no arguing with an instrument.
     audio_ru: null
     audio_en: null
     tone: satisfied
@@ -1532,8 +1532,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: Госпожа Вест? Хозяина нет с ночи.
-    text_en: Miss West? The master's been gone since last night.
+    text_ru: Госпожа Вест? Слава богу, приехали… Хозяина нет с ночи.
+    text_en: Miss West? Thank heaven you've come… The master's been gone since last night.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-001
@@ -1541,8 +1541,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Приехали. Довезти вас до крыльца?
-    text_en: Here we are. Shall I drive you up to the door?
+    text_ru: Ну вот и приехали… Давайте до крыльца довезу? Не по гравию же вам с чемоданом.
+    text_en: Well, here we are… Let me drive you up to the door, shall I? You can't go dragging a case up that gravel.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-002
@@ -1550,8 +1550,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Нет, я отсюда. Сыщик осматривает всё с самых ворот.
-    text_en: No, I'll start here. A detective takes everything in from the gate onwards.
+    text_ru: Спасибо, я пешком. Сыщик, знаете ли, осматривает всё с самых ворот.
+    text_en: Thank you, I'll walk. A detective, you see, takes everything in from the gate onwards.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-003
@@ -1559,8 +1559,8 @@ lines:
     emotion: surprised
     style: speech
     status: approved
-    text_ru: Сыщик? Я думала, вы из страховой.
-    text_en: A detective? I thought you were from the insurers.
+    text_ru: Сыщик? Вот те на… А я-то думала, вы из страховой.
+    text_en: A detective? Well I never… And there was me thinking you were from the insurers.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-004
@@ -1568,8 +1568,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Из страховой — по службе. Сыщик — по призванию.
-    text_en: The insurers are my job. Detective is my calling.
+    text_ru: Из страховой — по службе. А сыщик — по призванию. Только это между нами.
+    text_en: The insurers are my job. Detective is my calling. But that's between us.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-020
@@ -1577,8 +1577,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: В семь я постучала к хозяину — заперто.
-    text_en: At seven I knocked at the master's door. Locked.
+    text_ru: В семь, как всякое утро, постучалась к хозяину. Тишина. Толкнула дверь — заперто.
+    text_en: At seven, same as every morning, I knocked at the master's door. Not a sound. I tried it — locked.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-021
@@ -1586,8 +1586,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: 'Заглянула с террасы: кабинет пуст, постель не тронута.'
-    text_en: I looked in from the terrace. The study was empty, the bed not slept in.
+    text_ru: 'Я на террасу, как была, в фартуке. Глянула через стекло: кабинет пуст, постель не тронута.'
+    text_en: Out to the terrace I went, apron and all, and looked through the glass. The study was empty, the bed not slept in.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-010
@@ -1595,8 +1595,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Марта Ленц, экономка. Хозяин велел вас встретить.
-    text_en: Martha Lenz, housekeeper. The master told me to meet you.
+    text_ru: Ох, я ж и не назвалась. Марта Ленц, экономка. Хозяин велел вас встретить — вот я и встретила.
+    text_en: Oh, I never even said. Martha Lenz, housekeeper. The master told me to meet you — so here I am.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-030
@@ -1604,8 +1604,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Пятеро. Один уезжал. Записываю — пока без выводов.
-    text_en: Five of them. One went out. Noted — no conclusions yet.
+    text_ru: Пятеро. Один вечером уезжал. Записываю — и никаких пока выводов, Клара.
+    text_en: Five of them. One went out in the evening. Noted — and no conclusions yet, Clara.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-040
@@ -1613,8 +1613,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Сторожа у нас нет. Там хозяйские самописцы. Он говорит, ворота сами всё помнят.
-    text_en: We've no gatekeeper. The master keeps his recorders in there. He says the gate remembers everything itself.
+    text_ru: Сторожа у нас нет. В сторожке хозяйские самописцы стоят. Ворота, говорит, сами всё помнят — лучше всякого сторожа.
+    text_en: We've no gatekeeper. The master keeps his recorders in the gatehouse. The gate remembers everything itself, he says — better than any gatekeeper.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-041
@@ -1622,8 +1622,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'А дверь заперта его загадкой. Говорит: умный гость откроет сам.'
-    text_en: And the door's locked with one of his puzzles. He says a clever guest will open it.
+    text_ru: А дверь он запер своей загадкой. Умный гость, говорит, сам откроет. Я вот так и не открыла.
+    text_en: And he's locked the door with one of his puzzles. A clever guest will open it, he says. I never managed it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-042
@@ -1631,8 +1631,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Значит, умный гость приехал вовремя.
-    text_en: Then the clever guest has arrived just in time.
+    text_ru: Значит, умный гость приехал как раз вовремя. Надеюсь, что умный.
+    text_en: Then the clever guest has arrived just in time. Clever, I hope.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-050
@@ -1640,8 +1640,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: 'Я его только с дороги видела. Не остановилась: хозяин велел встретить поезд.'
-    text_en: I only saw it from the road. I didn't stop — the master told me to meet the train.
+    text_ru: 'Я его только с дороги и видела, из машины. Сердце так и ёкнуло… А остановиться не посмела: хозяин велел поезд встретить.'
+    text_en: 'I only saw it from the road, from the car. My heart fair stopped… But I didn''t dare stop: the master told me to meet the train.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-051
@@ -1649,8 +1649,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: В доме про него ещё не знают.
-    text_en: No one in the house knows about it yet.
+    text_ru: В доме про пальто ещё не знают — я ведь сразу на станцию. Как им сказать, ума не приложу.
+    text_en: No one in the house knows about the coat yet — I went straight on to the station. How I'm to tell them, I don't know.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-052
@@ -1658,8 +1658,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Пусть пока так и будет. Я посмотрю первой.
-    text_en: Let's keep it that way. I'll look first.
+    text_ru: Пусть пока так и останется. Я хочу посмотреть первой — пока там всё как есть.
+    text_en: Let's keep it that way for now. I want to see it first — while everything's just as it was.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-060
@@ -1667,8 +1667,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Его рука. Седьмого он сам отвёз письма на почту. Обычно туда хожу я.
-    text_en: His hand. On the seventh he took the letters to the post himself. Usually I'm the one who goes.
+    text_ru: Его рука, его. Седьмого он сам письма на почту повёз — а ведь всегда я ношу. Я ещё удивилась.
+    text_en: That's his hand, right enough. On the seventh he took the letters to the post himself — and it's always me that goes. I did wonder at it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-061
@@ -1676,8 +1676,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Сам — ни экономке, ни секретарю. Кому в доме он не доверял?
-    text_en: Himself — not the housekeeper, not the secretary. Who in the house didn't he trust?
+    text_ru: Сам. Не экономке, не секретарю — сам. От кого в этом доме он берёг своё письмо?
+    text_en: Himself. Not the housekeeper, not the secretary — himself. Who in this house was he keeping his letter from?
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-091
@@ -1685,8 +1685,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Сторожку гляньте. Там хозяйские самописцы.
-    text_en: Have a look in the gatehouse. The master's recorders are in there.
+    text_ru: Вы в сторожку загляните. Там хозяйские самописцы — он над ними, как над детьми, трясётся.
+    text_en: Do look in at the gatehouse. The master's recorders are in there — he fusses over them like children.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-090
@@ -1694,8 +1694,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Пойду скажу в доме, что вы приехали. К озеру с утра никто не ходил — и пусть не ходят.
-    text_en: I'll tell the house you've arrived. No one's been down to the lake this morning — and no one will.
+    text_ru: Поеду скажу в доме, что вы здесь. К озеру с утра никто не ходил — и не пойдёт, я уж прослежу.
+    text_en: I'll drive up and tell the house you're here. No one's been down to the lake this morning — and no one will, I'll see to that.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATEM-092
@@ -1703,8 +1703,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Вероника и господин Ром выйдут к вам к фонтану.
-    text_en: Veronica and Mr Rom will come out to meet you at the fountain.
+    text_ru: 'Вероника с господином Ромом выйдут к вам к фонтану. Вы уж на Веронику не серчайте, если резкое скажет: ночь у всех тяжёлая была.'
+    text_en: Veronica and Mr Rom will come out to you at the fountain. Don't mind Veronica if she's sharp — it's been a hard night for all of us.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FOUNT-011
@@ -1712,8 +1712,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Секретарь, который не знал о проверке. Любопытно.
-    text_en: A secretary who didn't know about an inspection. Interesting.
+    text_ru: Все письма — через него, а о проверке он не знал. Любопытно.
+    text_en: Every letter goes through him — and he knew nothing of the inspection. Interesting.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FOUNT-030
@@ -1721,8 +1721,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Вечером я ездил в город — отправить телеграмму нотариусу. Вернулся последним автобусом.
-    text_en: In the evening I went into town to send a telegram to the notary. I came back on the last bus.
+    text_ru: Вечером я ездил в город — отправить телеграмму нотариусу. Вернулся последним автобусом. Ничего примечательного.
+    text_en: In the evening I went into town to send a telegram to the notary. Came back on the last bus. Nothing of note.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FOUNT-090
@@ -1730,8 +1730,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Я буду в доме. Марта вам всё покажет.
-    text_en: I'll be in the house. Martha will show you everything.
+    text_ru: Я буду в доме, если понадоблюсь. Марта вам всё покажет — она тут знает каждый гвоздь.
+    text_en: I'll be in the house, should you need me. Martha will show you everything — she knows every nail in the place.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FOUNT-091
@@ -1739,8 +1739,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Понадоблюсь — я при ключах и бумагах. Как всегда.
-    text_en: If you need me, I'm with the keys and papers. As ever.
+    text_ru: А я, как всегда, при ключах и бумагах. Только позовите.
+    text_en: And I'm with the keys and papers, as ever. You need only call.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-001
@@ -1748,8 +1748,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Чемодан ваш отнесу в дом. Спрашивайте, если что.
-    text_en: I'll take your case inside. Ask if you need anything.
+    text_ru: А я за вашим чемоданом вернулась. Отнесу в дом, а вы спрашивайте, если что, — я тут.
+    text_en: I've come back for your case. I'll take it in — and you ask me anything, I'm right here.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-020
@@ -1757,8 +1757,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'Сегодня на ней ездила только я: за вами и обратно.'
-    text_en: 'Only I''ve driven it today: to fetch you and back.'
+    text_ru: 'Машина-то? Сегодня на ней только я и ездила: за вами на станцию и обратно. Больше никто не брал.'
+    text_en: 'The car? Only I''ve driven her today: to the station for you, and back. Nobody else has taken her out.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-030
@@ -1766,8 +1766,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Кто-то утром ходил к мосткам. Не вы?
-    text_en: Someone went down to the pier this morning. Not you?
+    text_ru: По тропе к мосткам кто-то ходил — уже после дождя. Это были не вы?
+    text_en: Someone's been down the path to the pier — after the rain. It wasn't you?
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-031
@@ -1775,8 +1775,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Не я. Я ж говорила — только с дороги видела.
-    text_en: Not me. I told you — I only saw it from the road.
+    text_ru: Я? Господь с вами. Я ж говорила — только с дороги и видела, из машины.
+    text_en: Me? Heavens, no. I told you — I only ever saw it from the road, from the car.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-032
@@ -1784,8 +1784,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: А кто ещё — не знаю. Спросите в доме.
-    text_en: Who else — I couldn't say. Ask in the house.
+    text_ru: 'А кто — ума не приложу. Спросите в доме… Только помягче: все и так на нервах.'
+    text_en: 'Who, then — I can''t think. Ask in the house… Only gently: everyone''s on edge as it is.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-040
@@ -1793,8 +1793,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Нашли ключ? Кабинет в восточном крыле, я покажу.
-    text_en: Found the key? The study's in the east wing. I'll show you.
+    text_ru: Ключ нашли? Ох, слава богу… Кабинет в восточном крыле. Пойдёмте, я покажу.
+    text_en: You found the key? Oh, thank heaven… The study's in the east wing. Come, I'll show you.
     audio_ru: null
     audio_en: null
   - line_id: DLG-PORCH-041
@@ -1802,8 +1802,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: А потом загляните ко мне на кухню. У меня со вчерашнего вечера звонок не в порядке.
-    text_en: And look in on me in the kitchen after. My bell's been playing up since last night.
+    text_ru: А после загляните ко мне на кухню, ладно? Там со вчерашнего вечера звонок чудит — у меня аж сердце не на месте.
+    text_en: And look in on me in the kitchen after, will you? The bell's been playing up since last night — it's got me all of a flutter.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-007B
