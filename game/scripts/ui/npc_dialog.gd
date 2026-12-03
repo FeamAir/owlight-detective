@@ -15,7 +15,7 @@ var _menu: PanelContainer
 var _list: VBoxContainer
 var _bye: Button                  # the farewell: always on screen, under the scrolling list
 var _tut: Label
-var _portraits := {}              # speaker → Control (TextureRect or VectorPortrait)
+var _portraits := {}              # speaker → PortraitView (the painting, or the vector draft without one)
 var _box: DialogueBox
 var _farewell_done := false
 var _on_end: Dictionary = {}
@@ -99,41 +99,34 @@ func _exit_tree() -> void:
 	Game.voice_lines.clear()
 
 
+## Portrait slots of the same size as in DialogueBox (painted busts of one scale): Clara on the right, the person
+## (or the pair, the second one a little further in) on the left; the text plate covers only the lower part.
 func _add_portrait(sp: String, right: bool, i: int, n: int) -> void:
-	var tex := DialogueBox.portrait_texture(sp, "")
-	var c: Control
-	if tex != null:
-		var tr := TextureRect.new()
-		tr.texture = tex
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.flip_h = right
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		c = tr
-	else:
-		c = VectorPortrait.new(sp)
+	var c := PortraitView.new(sp)
 	c.anchor_top = 1.0; c.anchor_bottom = 1.0
 	if right:
 		c.anchor_left = 1.0; c.anchor_right = 1.0
-		c.offset_left = -440; c.offset_right = -60
-		c.offset_top = -560; c.offset_bottom = -40
+		c.offset_left = -DialogueBox.SLOT_X - DialogueBox.SLOT_W; c.offset_right = -DialogueBox.SLOT_X
 	else:
-		var x := 30.0 + i * (300.0 if n > 1 else 0.0)
-		c.offset_left = x; c.offset_right = x + 400.0
-		c.offset_top = -600; c.offset_bottom = -40
+		var x := DialogueBox.SLOT_X + i * (280.0 if n > 1 else 0.0)
+		c.offset_left = x; c.offset_right = x + DialogueBox.SLOT_W
+	c.offset_top = DialogueBox.SLOT_BOTTOM - DialogueBox.SLOT_H
+	c.offset_bottom = DialogueBox.SLOT_BOTTOM
 	add_child(c)
 	_portraits[sp] = c
 
 
-## The speaker is brighter and a little higher, the others dimmed 40 % (дизайн 3.9).
+## The speaker is brighter, a little higher and in front of the other person; the others dimmed 40 % (дизайн 3.9).
 func _light(sp: String) -> void:
 	for k in _portraits:
-		var c: Control = _portraits[k]
+		var c: PortraitView = _portraits[k]
 		var on: bool = sp == "" or k == sp
-		c.modulate = Color(1, 1, 1) if on else Color(0.6, 0.6, 0.6)
-		if c is VectorPortrait:
-			c.lit = on
-			c.queue_redraw()
+		c.set_lit(on)
+		var drop := 0.0 if on or sp == "" else DialogueBox.LISTENER_DROP
+		c.offset_top = DialogueBox.SLOT_BOTTOM - DialogueBox.SLOT_H + drop
+		c.offset_bottom = DialogueBox.SLOT_BOTTOM + drop
+		if k == sp:
+			move_child(c, _portraits.values().map(func(p: Control) -> int: return p.get_index()).max())
 
 
 func _build_menu() -> void:

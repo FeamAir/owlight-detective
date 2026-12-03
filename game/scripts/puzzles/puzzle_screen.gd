@@ -560,7 +560,7 @@ func _show_solved(react_line: String, logic: String) -> void:
 	_solved_mode = true
 	_place_card()
 	var ln := Game.data.line(react_line)
-	_portrait.texture = DialogueBox.portrait_texture(str(ln.get("speaker_id", "CLARA")), str(ln.get("emotion", "")))
+	_portrait.texture = DialogueBox.portrait_face(str(ln.get("speaker_id", "CLARA")), str(ln.get("emotion", "")))
 	_portrait.visible = _portrait.texture != null
 	_react.text = SolveFlow.reaction_text(react_line, pz, level(), Game.lang(), Game.data)
 	_react_row.visible = true

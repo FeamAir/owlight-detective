@@ -34,6 +34,7 @@ func child_circle(ch: Dictionary) -> Array:
 
 var _bg: TextureRect
 var _things: Control
+var _relief: ReliefLayer       # signs carved in the painted stone (pillars, bowls); only on the close-ups that have them
 
 
 ## A taken thing is gone from the close-up at once.
@@ -91,6 +92,11 @@ func _ready() -> void:
 	_layer.mouse_filter = Control.MOUSE_FILTER_PASS
 	_layer.draw.connect(_draw_layer)
 	_layer.gui_input.connect(_layer_input)
+	if asset in ["cu_gate_pillars", "cu_alley_fountain"]:
+		_relief = ReliefLayer.add_to(self)
+		_relief.draw.connect(_draw_relief)
+		_layer.draw.connect(_relief.queue_redraw)
+		resized.connect(_relief.queue_redraw)
 	add_child(_layer)
 	match asset:
 		"cu_gate_pillars":
@@ -131,14 +137,57 @@ func _v() -> Dictionary:
 	return Game.data.values("PZ-GATE-01", Game.state.difficulty)
 
 
-func _bowl_positions() -> Dictionary:
-	# top-down: alley side at the bottom; bowls clockwise from the alley side (test-set GATE-01)
+# ------------------------------------------------------------ the painted pictures (owner notes art v1 п. 3, brief 41)
+# Where the painting put the puzzle's places — fractions of the 1600×720 picture (measured on assets/cu/*.jpg; when
+# the artist repaints the close-up, these move with it). The engine draws only the puzzle's marks there, as relief
+# in the painted stone: no grey pillars, no discs, no circles.
+
+## cu_gate_pillars: the iron medallions of the four pillars, left to right; radius as a share of the picture height.
+const PILLAR_MEDALLIONS := [Vector2(0.1731, 0.3944), Vector2(0.3812, 0.3944), Vector2(0.6088, 0.3931), Vector2(0.8075, 0.3931)]
+const MEDALLION_R := 0.068
+## cu_alley_fountain: the four bowls clockwise from the alley side (the camera stands on the alley): front left, back
+## left, back right, front right. tap — the bowl's centre and touch radius; sign — on the front of its stone wall.
+const BOWLS := [
+	{"tap": Vector2(0.300, 0.665), "r": 0.165, "sign": Vector2(0.300, 0.745), "sign_r": 0.048},
+	{"tap": Vector2(0.339, 0.370), "r": 0.125, "sign": Vector2(0.339, 0.418), "sign_r": 0.037},
+	{"tap": Vector2(0.666, 0.378), "r": 0.125, "sign": Vector2(0.666, 0.425), "sign_r": 0.037},
+	{"tap": Vector2(0.709, 0.670), "r": 0.165, "sign": Vector2(0.709, 0.740), "sign_r": 0.048}]
+const PLINTH_FRONT := Vector2(0.500, 0.580)       # the owl's plinth, front face (hard: the year cut into it)
+const BIRDBATH := Vector2(0.865, 0.800)           # hard: the small birdbath on the gravel (decoy)
+
+
+## The picture's rect on screen (STRETCH_KEEP_ASPECT_COVERED, as the background is shown).
+func pic_rect() -> Rect2:
+	if _bg == null or _bg.texture == null:
+		return Rect2(Vector2.ZERO, size)
+	var ts := _bg.texture.get_size()
+	var k := maxf(size.x / ts.x, size.y / ts.y)
+	return Rect2((size - ts * k) * 0.5, ts * k)
+
+
+## A point of the picture (fractions) on screen.
+func pic_point(f: Vector2) -> Vector2:
+	var r := pic_rect()
+	return r.position + f * r.size
+
+
+## Bowls on screen: {sign: {tap, r, sign_at, sign_r}} in the order of `fountain_order` (clockwise from the alley).
+func bowls() -> Dictionary:
 	var order: Array = _v().get("fountain_order", ["gear", "owl", "moon", "key"])
-	var c := size * Vector2(0.5, 0.5)
+	var h := pic_rect().size.y
 	var out := {}
-	for i in order.size():
-		var a := PI / 2 + TAU * i / order.size()       # start at bottom, clockwise on screen
-		out[order[i]] = c + Vector2(cos(a), sin(a)) * Vector2(250, 185)
+	for i in mini(order.size(), BOWLS.size()):
+		var b: Dictionary = BOWLS[i]
+		out[order[i]] = {"tap": pic_point(b["tap"]), "r": maxf(float(b["r"]) * h, UiKit.TAP * 0.5),
+			"sign_at": pic_point(b["sign"]), "sign_r": float(b["sign_r"]) * h}
+	return out
+
+
+func _bowl_positions() -> Dictionary:
+	var out := {}
+	var bw := bowls()
+	for s in bw:
+		out[s] = bw[s]["tap"]
 	return out
 
 
@@ -212,13 +261,14 @@ func _layer_input(ev: InputEvent) -> void:
 		_layer.queue_redraw()
 		return
 	var pos: Vector2 = ev.position
-	for s in _bowl_positions():
-		if pos.distance_to(_bowl_positions()[s]) < 110:
+	var bw := bowls()
+	for s in bw:
+		if pos.distance_to(bw[s]["tap"]) < float(bw[s]["r"]):
 			_bowl_zoom = s
 			_layer.queue_redraw()
 			return
 	var v := _v()
-	if v.has("decoys") and pos.distance_to(size * Vector2(0.86, 0.8)) < 80:
+	if v.has("decoys") and pos.distance_to(pic_point(BIRDBATH)) < maxf(80.0, pic_rect().size.y * 0.09):
 		_bowl_zoom = "birdbath"
 		_layer.queue_redraw()
 
@@ -323,8 +373,6 @@ func _draw_layer() -> void:
 			var seen := Game.state.has("seen.hs.%s.%s" % [hotspot, ch["id"]])
 			_layer.draw_arc(cr[0], cr[1], 0, TAU, 40, Color(UiKit.LAMP, 0.35 if seen else 0.8), 3.0)
 	match asset:
-		"cu_gate_pillars":
-			_draw_pillars()
 		"cu_alley_fountain":
 			if _bowl_zoom == "":
 				_draw_fountain()
@@ -334,44 +382,59 @@ func _draw_layer() -> void:
 			_draw_gate_tape()
 
 
-func _draw_pillars() -> void:
-	var pillars: Array = _v().get("pillars", [])
-	var n := 4
-	for i in n:
-		var x := size.x * (0.2 + 0.2 * i)
-		var top := size.y * 0.25
-		_layer.draw_rect(Rect2(Vector2(x - 70, top), Vector2(140, size.y * 0.62)), Color(0.48, 0.46, 0.42))
-		_layer.draw_rect(Rect2(Vector2(x - 70, top), Vector2(140, size.y * 0.62)), UiKit.INK, false, 4.0)
-		var c := Vector2(x, top + 110)
-		_layer.draw_circle(c, 64, UiKit.BRASS.darkened(0.4))
-		var sign_id: String = pillars[i] if i < pillars.size() else "lantern"
-		SignDraw.draw(_layer, sign_id, c, 58, UiKit.IVORY, Color(0.18, 0.18, 0.18))
+## The puzzle's signs raised in the painted stone. Pillars: the signs of this level on the iron medallions (values:
+## pillars; style by `medallions`), a pillar without a sign (easy: the fourth) carries the lantern. Fountain: each
+## bowl's sign on the front of its wall; hard — the year cut into the owl's plinth and the birdbath (decoys).
+func _draw_relief() -> void:
+	var v := _v()
+	var h := pic_rect().size.y
+	match asset:
+		"cu_gate_pillars":
+			var pillars: Array = v.get("pillars", [])
+			for i in PILLAR_MEDALLIONS.size():
+				var sign_id: String = pillars[i] if i < pillars.size() else "lantern"
+				SignDraw.relief(_relief, sign_id, pic_point(PILLAR_MEDALLIONS[i]), MEDALLION_R * h, str(v.get("medallions", "standard")))
+		"cu_alley_fountain":
+			if _bowl_zoom != "":
+				return
+			var bw := bowls()
+			for s in bw:
+				SignDraw.relief(_relief, s, bw[s]["sign_at"], bw[s]["sign_r"], str(v.get("medallions", "standard")), false)
+			if v.has("decoys"):
+				var year := str(v["decoys"].get("plinth_year", ""))
+				var fs := int(h * 0.05)
+				SignDraw.relief_text(_relief, pic_point(PLINTH_FRONT) + Vector2(-fs * 2.0, fs * 0.4), year, fs, fs * 4.0)
+				_draw_birdbath(pic_point(BIRDBATH), h * 0.07)
+
+
+## Hard: a small stone birdbath on the gravel (a decoy with its own water level) — shaded into the picture.
+func _draw_birdbath(c: Vector2, r: float) -> void:
+	var ell := func(cc: Vector2, rx: float, ry: float) -> PackedVector2Array:
+		var pts := PackedVector2Array()
+		for i in 40:
+			pts.append(cc + Vector2(cos(TAU * i / 40.0) * rx, sin(TAU * i / 40.0) * ry))
+		return pts
+	_relief.draw_colored_polygon(ell.call(c + Vector2(r * 0.12, r * 0.3), r * 1.08, r * 0.5), SignDraw.light(0.45))   # its shadow
+	_relief.draw_colored_polygon(ell.call(c + Vector2(0, r * 0.18), r, r * 0.42), SignDraw.light(1.0, 0.16))           # the bowl's side
+	_relief.draw_colored_polygon(ell.call(c, r, r * 0.42), SignDraw.light(1.15, 0.22))                                  # the rim
+	_relief.draw_colored_polygon(ell.call(c, r * 0.8, r * 0.31), SignDraw.light(0.55, 0.02))                            # the water
 
 
 func _draw_fountain() -> void:
-	var v := _v()
-	var c := size * Vector2(0.5, 0.5)
-	_layer.draw_circle(c, 300, Color(0.35, 0.42, 0.46, 0.85))
-	_layer.draw_arc(c, 300, 0, TAU, 64, UiKit.INK, 6.0)
-	_layer.draw_circle(c, 60, Color(0.6, 0.6, 0.56))                 # owl on the plinth
-	SignDraw.draw(_layer, "owl", c, 50, UiKit.INK, Color(0.6, 0.6, 0.56))
 	var font := ThemeDB.fallback_font
-	if v.has("decoys"):
-		var year := str(v["decoys"].get("plinth_year", ""))
-		_layer.draw_string(font, c + Vector2(-50, 100), year, HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UiKit.IVORY)
-		var bb := size * Vector2(0.86, 0.8)
-		_layer.draw_circle(bb, 46, Color(0.55, 0.55, 0.5))
-		_layer.draw_arc(bb, 46, 0, TAU, 32, UiKit.INK, 4.0)
-	for s in _bowl_positions():
-		var p: Vector2 = _bowl_positions()[s]
-		_layer.draw_circle(p, 84, Color(0.55, 0.55, 0.5))
-		_layer.draw_circle(p, 60, Color(0.3, 0.45, 0.55))
-		_layer.draw_arc(p, 84, 0, TAU, 48, UiKit.INK, 4.0)
-		SignDraw.draw(_layer, s, p + Vector2(0, -56), 28, UiKit.INK, Color(0.75, 0.73, 0.66))
-	_layer.draw_string(font, Vector2(40, size.y - 160), Game.t("cu.tap_bowl"), HORIZONTAL_ALIGNMENT_LEFT, -1, 28, UiKit.LAMP)
-	_layer.draw_string(font, Vector2(size.x * 0.5 - 60, size.y - 24), Game.t("cu.drive_down"), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiKit.FOG)
+	_hint_text(font, Vector2(40, size.y - 150), Game.t("cu.tap_bowl"), 28, UiKit.LAMP)
+	_hint_text(font, Vector2(size.x * 0.5 - 60, size.y - 24), Game.t("cu.drive_down"), 24, UiKit.FOG)
 
 
+## A caption over the picture: outlined, readable on gravel and on sky alike.
+func _hint_text(font: Font, pos: Vector2, text: String, fs: int, col: Color) -> void:
+	_layer.draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 8, Color(UiKit.INK, 0.85))
+	_layer.draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+
+
+## The bowl seen close: its stone wall cut open to the water, the level scale cut into the stone (numbered on easy
+## and normal), the drain hole at the water line, the bowl's sign raised on the rim. The stone takes the colour of the
+## painted bowls, with a granite grain.
 func _draw_bowl_zoom() -> void:
 	var v := _v()
 	var levels: Dictionary = v.get("levels", {})
@@ -383,25 +446,56 @@ func _draw_bowl_zoom() -> void:
 		sign_id = ""
 	else:
 		level = int(levels.get(_bowl_zoom, 0))
-	_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.55))
+	_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.035, 0.03, 0.72))
 	var box := Rect2(size.x * 0.5 - 220, size.y * 0.12, 440, size.y * 0.72)
-	_layer.draw_rect(box, Color(0.62, 0.6, 0.55))
-	_layer.draw_rect(box, UiKit.INK, false, 5.0)
+	var stone := STONE
+	# the stone body with a soft shadow under it and a lit top edge
+	_layer.draw_rect(Rect2(box.position + Vector2(10, 14), box.size), Color(0, 0, 0, 0.45))
+	_layer.draw_rect(box, stone)
+	_granite(box, stone)
 	var inner := box.grow(-40)
-	var font := ThemeDB.fallback_font
+	# the cut: the inside of the wall, a shade darker, with a shadow under the rim
+	_layer.draw_rect(inner, stone.darkened(0.28))
+	_granite(inner, stone.darkened(0.28))
+	_layer.draw_rect(Rect2(inner.position, Vector2(inner.size.x, 10)), Color(0, 0, 0, 0.35))
+	_layer.draw_rect(Rect2(inner.position, Vector2(8, inner.size.y)), Color(0, 0, 0, 0.22))
+	_layer.draw_line(box.position, Vector2(box.end.x, box.position.y), stone.lightened(0.3), 4.0)
+	_layer.draw_line(Vector2(inner.position.x, inner.end.y), inner.end, stone.lightened(0.15), 3.0)
 	var step := inner.size.y / 10.0
 	var water_y := inner.end.y - step * level
-	_layer.draw_rect(Rect2(Vector2(inner.position.x, water_y), Vector2(inner.size.x, inner.end.y - water_y)), Color(0.3, 0.5, 0.62, 0.9))
-	_layer.draw_line(Vector2(inner.position.x, water_y), Vector2(inner.end.x, water_y), Color(0.85, 0.95, 1.0), 4.0)
+	var cut_stone := stone.darkened(0.28)
 	for k in range(1, 10):
 		var y := inner.end.y - step * k
-		_layer.draw_line(Vector2(inner.position.x, y), Vector2(inner.position.x + 60, y), UiKit.INK, 4.0)
+		SignDraw.relief_line(_layer, Vector2(inner.position.x + 6, y), Vector2(inner.position.x + 66, y), 5.0, cut_stone)
 		if numbered:
-			_layer.draw_string(font, Vector2(inner.position.x + 72, y + 10), str(k), HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UiKit.INK)
-	# drain hole at the water level (сливное отверстие)
-	_layer.draw_circle(Vector2(inner.end.x - 30, water_y), 10, UiKit.INK)
+			SignDraw.relief_text(_layer, Vector2(inner.position.x + 78, y + 11), str(k), 32, -1.0, HORIZONTAL_ALIGNMENT_LEFT, cut_stone)
+	# the water: clear and dark over the stone (the marks under it still show), a bright line at its surface
+	_layer.draw_rect(Rect2(Vector2(inner.position.x, water_y), Vector2(inner.size.x, inner.end.y - water_y)), Color(0.13, 0.24, 0.27, 0.62))
+	_layer.draw_line(Vector2(inner.position.x, water_y), Vector2(inner.end.x, water_y), Color(0.86, 0.93, 0.9, 0.95), 3.0)
+	_layer.draw_line(Vector2(inner.position.x, water_y + 4), Vector2(inner.end.x, water_y + 4), Color(0.86, 0.93, 0.9, 0.25), 3.0)
+	# drain hole at the water level (сливное отверстие): a dark hole with a lit lower lip
+	var hole := Vector2(inner.end.x - 30, water_y)
+	_layer.draw_circle(hole + Vector2(1.5, 2.5), 11, stone.lightened(0.2), true, -1.0, true)
+	_layer.draw_circle(hole, 10, Color(0.05, 0.045, 0.04), true, -1.0, true)
 	if sign_id != "":
-		SignDraw.draw(_layer, sign_id, Vector2(box.get_center().x, box.position.y - 2), 44, UiKit.IVORY, Color(0.3, 0.3, 0.3))
+		SignDraw.relief(_layer, sign_id, Vector2(box.get_center().x, box.position.y + 20), 34, str(v.get("medallions", "standard")), false, stone)
+
+
+## Colour of the bowls' stone in the painting (warm grey granite in low sun).
+const STONE := Color(0.56, 0.52, 0.45)
+
+
+## Granite grain over a stone rect: fixed specks, lighter and darker (the same every frame).
+func _granite(r: Rect2, stone: Color) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1891
+	var n := int(r.size.x * r.size.y / 260.0)
+	for i in n:
+		var p := r.position + Vector2(rng.randf() * r.size.x, rng.randf() * r.size.y)
+		var t := rng.randf()
+		var col := stone.lightened(0.22) if t < 0.35 else (stone.darkened(0.35) if t < 0.75 else stone.darkened(0.12))
+		col.a = 0.55
+		_layer.draw_circle(p, 1.0 + rng.randf() * 1.6, col)
 
 
 func _draw_gate_tape() -> void:

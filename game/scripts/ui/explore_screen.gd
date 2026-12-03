@@ -33,6 +33,7 @@ var _nb_btn: Button
 var _exits: Array = []
 var _busy := false
 var _map_btn: Button
+var _menu_btn: Button
 var _place: Label
 var _place_tw: Tween
 var _goal_plate: PanelContainer
@@ -88,6 +89,7 @@ func _build_hud() -> void:
 	add_child(_hud)
 	var menu := _corner_button("≡", Vector2(0, 0), Vector2(32, 24), UiKit.BIG_TAP)
 	menu.pressed.connect(open_pause)
+	_menu_btn = menu
 	_nb_btn = _corner_button(Game.t("hud.notebook"), Vector2(1, 1), Vector2(-32 - 250, -24 - UiKit.BIG_TAP), 250)
 	_nb_btn.pressed.connect(open_notebook)
 	_bag_btn = _corner_button(Game.t("hud.bag"), Vector2(1, 1), Vector2(-32 - 250 - 16 - 220, -24 - UiKit.BIG_TAP), 220)
@@ -276,7 +278,11 @@ func _set_targets(vp_id: String) -> void:
 			var arr: Variant = Game.data.value_path(sg["from"], Game.state.difficulty)
 			var idx := int(sg.get("index", 0))
 			var sign_id: String = str(arr[idx]) if typeof(arr) == TYPE_ARRAY and idx < arr.size() else str(sg.get("missing", ""))
-			decals.append({"sign": sign_id, "yaw": float(ov["yaw"]), "pitch": float(ov["pitch"]), "size_deg": float(ov["size_deg"])})
+			# relief by level: the puzzle's `medallions` value (slice-01-spec 5.1: easy and normal — more noticeable by
+			# style, not size); a sign without one is the plain relief
+			var style: Variant = Game.data.value_path(str(sg["from"]).get_slice(".", 0) + ".medallions", Game.state.difficulty)
+			decals.append({"kind": "sign", "sign": sign_id, "yaw": float(ov["yaw"]), "pitch": float(ov["pitch"]), "size_deg": float(ov["size_deg"]),
+				"style": str(style) if style != null else "standard"})
 	pano.decals = decals
 	pano.shimmer = Game.data.difficulty_profile(Game.state.difficulty).get("highlight") == "shimmer"
 	pano.show_debug = Game.debug_overlay_on()
@@ -900,6 +906,15 @@ func _process(delta: float) -> void:
 	Game.state.yaw = pano.yaw
 	Game.state.pitch = pano.pitch
 	pano.interactive = not _view_blocked() and not _busy
+	# owner notes art v1 п. 5: no marks over a talk, a scene or any window; the corner buttons step aside for a talk
+	var talk := dialog != null or (scene != null and is_instance_valid(scene))
+	pano.marks_hidden = _view_blocked() or talk
+	for b in [_map_btn, _bag_btn, _nb_btn, _menu_btn]:
+		b.visible = not talk
+	if talk:
+		_hint_btn.visible = false
+	elif not _hint_btn.visible and Hints.mode(Game.state) != "none":
+		_hint_btn.visible = true
 	if Game.route_to != _route_seen:
 		_route_seen = Game.route_to
 		pano.route_to = MapRoute.next_step(Game.data, Game.state.vp, Game.route_to) if Game.route_to != "" else ""

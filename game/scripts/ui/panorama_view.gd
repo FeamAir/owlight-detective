@@ -20,17 +20,19 @@ var interactive := true
 var dim := 0.0:
 	set(v):
 		dim = v
-		if _mat:
-			_mat.set_shader_parameter("dim", v)
+		_update_veil()
 var blur := 0.0:
 	set(v):
 		blur = v
-		if _mat:
-			_mat.set_shader_parameter("blur", v)
+		_update_veil()
+## Owner notes art v1 п. 5 (brief 41): no interface marks over a talk or a window. While true (or while the view is
+## blurred for a talk) the transition marks, door badges, «…» bubbles and the easy-level shimmer are not drawn;
+## the world itself (people, things, signs in the stone) stays. Set by the explore screen.
+var marks_hidden := false
 
 var hotspots: Array = []    # [{id, yaw, pitch, size_deg, hit?}]
 var exits: Array = []       # [{index, yaw, pitch, locked, icon, to, label, fresh, hotspot?}] — hotspot: a zone's mark
-var decals: Array = []      # [{kind: "sign"/"wallclock", sign, yaw, pitch, size_deg}]
+var decals: Array = []      # [{kind: "sign"/"wallclock", sign, yaw, pitch, size_deg, style}] — signs: relief in the stone
 ## zone 2 (director decision 6, spec 1.3): signs over door zones [{yaw, pitch, size_deg, kind: keyhole/hand/unvisited}]
 var badges: Array = []
 ## v1.4 people and props over the panorama (sprites of world/people_sprites.yaml, NpcLogic.present / props):
@@ -44,6 +46,9 @@ var shimmer := false
 var _mat: ShaderMaterial
 var _rect: ColorRect
 var _overlay: Control
+var _relief: ReliefLayer          # signs carved in the painted stone (SignDraw.relief)
+var _veil: ColorRect              # talk background: blurs and dims the panorama with everything standing in it
+var _veil_mat: ShaderMaterial
 var _vel := Vector2.ZERO          # deg/s (yaw, pitch)
 var _touch_down := false
 var _touch_start := Vector2.ZERO
@@ -81,13 +86,65 @@ func _ready() -> void:
 	fx.view = self
 	UiKit.full_rect(fx)
 	add_child(fx)
+	_relief = ReliefLayer.add_to(self)
+	_relief.draw.connect(_draw_relief)
 	_overlay = Control.new()
 	UiKit.full_rect(_overlay)
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.draw.connect(_draw_overlay)
 	add_child(_overlay)
-	dim = dim
-	blur = blur
+	var bb := BackBufferCopy.new()
+	bb.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	add_child(bb)
+	_veil = ColorRect.new()
+	UiKit.full_rect(_veil)
+	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_veil_mat = ShaderMaterial.new()
+	_veil_mat.shader = load("res://scripts/ui/pano_veil.gdshader")
+	_veil.material = _veil_mat
+	add_child(_veil)
+	_veil.visibility_changed.connect(func() -> void: bb.visible = _veil.visible)
+	_update_veil()
+
+
+## The talk background: the panorama shader stops its effects (a tiny blur radius switches them off), the veil blurs
+## and dims the whole picture — panorama, people, things and signs alike (blur in panorama uv: × 360° → degrees).
+func _update_veil() -> void:
+	if _mat == null or _veil == null:
+		return
+	_mat.set_shader_parameter("dim", 0.0)
+	_mat.set_shader_parameter("blur", 0.00001 if blur > 0.0 else 0.0)
+	_veil.visible = blur > 0.0 or dim > 0.0
+	var px := blur * 360.0 * PanoMath.px_per_degree(size, vfov) if size.y > 0.0 else 0.0
+	_veil_mat.set_shader_parameter("step_uv", Vector2(px / maxf(size.x, 1.0), px / maxf(size.y, 1.0)))
+	_veil_mat.set_shader_parameter("dim", dim)
+
+
+## True while interface marks may be drawn over the view (not during a talk, a scene or a window).
+func marks_allowed() -> bool:
+	return not marks_hidden and blur <= 0.0
+
+
+## Interface marks on screen now — what _draw_overlay draws over the world: [{kind: exit/badge/talk/shimmer, id}]
+## (tests: none while a dialog or a window is open).
+func marks_on_screen() -> Array:
+	var out: Array = []
+	if not marks_allowed():
+		return out
+	for e in exits:
+		if screen_pos(e["yaw"], e["pitch"])["visible"]:
+			out.append({"kind": "exit", "id": str(e.get("to", e.get("index", "")))})
+	for bd in badges:
+		if screen_pos(float(bd["yaw"]), float(bd["pitch"]))["visible"]:
+			out.append({"kind": "badge", "id": str(bd.get("kind", ""))})
+	for f in figures:
+		if f.get("talk", false) and float(f.get("alpha", 1.0)) > 0.01 and screen_pos(float(f["yaw"]), float(f["pitch"]))["visible"]:
+			out.append({"kind": "talk", "id": str(f["id"])})
+	if shimmer:
+		for h in hotspots:
+			if not str(h["id"]).begins_with("NPC:") and screen_pos(h["yaw"], h["pitch"])["visible"]:
+				out.append({"kind": "shimmer", "id": str(h["id"])})
+	return out
 
 
 func set_texture(tex: Texture2D) -> void:
@@ -184,6 +241,9 @@ func _process(delta: float) -> void:
 		_mat.set_shader_parameter("tan_half", tan(deg_to_rad(vfov) * 0.5))
 		_mat.set_shader_parameter("aspect", sz.x / sz.y)
 	_overlay.queue_redraw()
+	_relief.queue_redraw()
+	if _veil.visible:
+		_update_veil()
 
 
 func _gui_input(ev: InputEvent) -> void:
@@ -299,19 +359,32 @@ func screen_pos(y: float, p: float) -> Dictionary:
 
 # ------------------------------------------------------------ overlay
 
+## Signs of the world (the medallions of the gate pillars): raised in the painted stone, not drawn on top of it.
+func _draw_relief() -> void:
+	var ppd := PanoMath.px_per_degree(size, vfov)
+	for dc in decals:
+		if dc.get("kind", "sign") != "sign":
+			continue
+		var s := screen_pos(dc["yaw"], dc["pitch"])
+		if s["visible"]:
+			SignDraw.relief(_relief, str(dc["sign"]), s["pos"], float(dc["size_deg"]) * 0.5 * ppd, str(dc.get("style", "standard")))
+
+
 func _draw_overlay() -> void:
 	var ppd := PanoMath.px_per_degree(size, vfov)
 	for dc in decals:
-		var s := screen_pos(dc["yaw"], dc["pitch"])
-		if not s["visible"]:
+		if dc.get("kind", "sign") != "wallclock":
 			continue
-		var r := float(dc["size_deg"]) * 0.5 * ppd
-		if dc.get("kind", "sign") == "wallclock":
-			_draw_wallclock(s["pos"], r)
-		else:
-			SignDraw.draw(_overlay, dc["sign"], s["pos"], r, UiKit.IVORY, Color(0.18, 0.18, 0.18))
+		var s := screen_pos(dc["yaw"], dc["pitch"])
+		if s["visible"]:
+			_draw_wallclock(s["pos"], float(dc["size_deg"]) * 0.5 * ppd)
+	var marks := marks_allowed()
 	for f in figures:
-		_draw_figure(f)
+		_draw_figure(f, marks)
+	if not marks:
+		if show_debug:
+			_draw_debug(ppd)
+		return
 	if shimmer:
 		var a := 0.18 + 0.14 * sin(_time * 3.0)
 		for h in hotspots:
@@ -364,7 +437,7 @@ static func draw_lock_icon(ci: CanvasItem, ip: Vector2, kind: String, k: float, 
 			ci.draw_colored_polygon(PackedVector2Array([ip + Vector2(-5, -2) * k, ip + Vector2(5, -2) * k, ip + Vector2(8, 13) * k, ip + Vector2(-8, 13) * k]), ic)
 
 
-func _draw_figure(f: Dictionary) -> void:
+func _draw_figure(f: Dictionary, marks: bool = true) -> void:
 	var tex: Texture2D = f.get("tex")
 	if tex == null and not f.get("placeholder", false):
 		return
@@ -391,7 +464,7 @@ func _draw_figure(f: Dictionary) -> void:
 	else:
 		_overlay.draw_polygon(q, PackedColorArray([col, col, col, col]),
 			PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), tex)
-	if f.get("talk", false):
+	if f.get("talk", false) and marks:
 		var top := (q[0] + q[1]) * 0.5
 		var bob := sin(_time * 2.2 + float(f.get("phase", 0.0))) * 4.0
 		var c := top + Vector2(0, -42.0 + bob)

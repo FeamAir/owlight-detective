@@ -9,6 +9,14 @@ signal finished
 signal line_shown(id: String)      # v1.4: the dialog screen lights the portrait of the speaker
 
 const GUARD_MS := 250
+## Portrait slots (дизайн 3.9; owner notes art v1 п. 4 — painted busts): 600 high from 40 dp above the bottom edge,
+## the speaker 32 dp higher than the listener. The plate covers the lower part, never the face.
+const SLOT_X := 40.0
+const SLOT_W := 480.0
+const SLOT_H := 600.0
+const SLOT_BOTTOM := -40.0
+const LISTENER_DROP := 32.0
+const PORTRAITS_DIR := "res://assets/portraits/"
 
 var lines: Array = []
 var mode := "portraits"
@@ -22,9 +30,10 @@ var _name_label: Label
 var _text: RichTextLabel
 var _more: ContinueHint
 var _pending_tap := false          # tap during the guard: not lost, applied when the guard ends
-var _left: TextureRect
-var _right: TextureRect
+var _left: PortraitView
+var _right: PortraitView
 var _left_speaker := ""
+var _right_speaker := ""
 var _log_btn: Button
 var _replay_slot: Control
 var _letter: PanelContainer
@@ -34,21 +43,17 @@ var _letter_text: RichTextLabel
 func _ready() -> void:
 	UiKit.full_rect(self)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	_left = TextureRect.new()
-	_left.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_left.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	# both sides the same size (painted busts of one scale); the slot's bottom is hidden by the plate
+	_left = PortraitView.new()
 	_left.anchor_left = 0.0; _left.anchor_right = 0.0; _left.anchor_top = 1.0; _left.anchor_bottom = 1.0
-	_left.offset_left = 40; _left.offset_right = 520; _left.offset_top = -640; _left.offset_bottom = -40
-	_left.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_left.offset_left = SLOT_X; _left.offset_right = SLOT_X + SLOT_W
 	add_child(_left)
-	_right = TextureRect.new()
-	_right.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_right.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_right.flip_h = true
+	_right = PortraitView.new()
 	_right.anchor_left = 1.0; _right.anchor_right = 1.0; _right.anchor_top = 1.0; _right.anchor_bottom = 1.0
-	_right.offset_left = -440; _right.offset_right = -60; _right.offset_top = -500; _right.offset_bottom = -40
-	_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_right.offset_left = -SLOT_X - SLOT_W; _right.offset_right = -SLOT_X
 	add_child(_right)
+	_left.visible = false
+	_right.visible = false
 
 	_plate = PanelContainer.new()
 	var sb := StyleBoxFlat.new()
@@ -116,6 +121,7 @@ func play(line_ids: Array, play_mode: String = "portraits") -> void:
 	mode = play_mode
 	_i = -1
 	_left_speaker = ""
+	_right_speaker = ""
 	_next()
 
 
@@ -166,20 +172,46 @@ func _next() -> void:
 	_update_portraits(speaker, str(ln.get("emotion", "")), style)
 
 
-func _portrait(speaker: String, emotion: String) -> Texture2D:
-	return portrait_texture(speaker, emotion)
-
-
-## Portrait of a speaker with an emotion (falls back to the default emotion); null when the speaker has none.
+## Painted portrait of a speaker (owner notes art v1 п. 4): res://assets/portraits/<portrait>_<emotion>.png, else
+## <portrait>_<default emotion>.png, else <portrait>.png (also .webp). Only real paintings: the old flat placeholders
+## (assets/placeholder/portraits) are not shown any more — without a painting the screens draw the VectorPortrait.
+## null when the speaker has no portrait (speakers.yaml portrait: null) or no painting yet.
 static func portrait_texture(speaker: String, emotion: String) -> Texture2D:
+	var p := portrait_path(speaker, emotion)
+	return load(p) as Texture2D if p != "" else null
+
+
+static func portrait_path(speaker: String, emotion: String) -> String:
 	var sp := Game.data.speaker(speaker)
 	if sp.get("portrait") == null:
-		return null
+		return ""
+	var base := str(sp["portrait"])
 	var emo := emotion if emotion != "" and emotion != "<null>" else str(sp.get("default_emotion", ""))
-	var tex := Game.data.texture("portraits", "%s_%s" % [sp["portrait"], emo])
+	for n in ["%s_%s" % [base, emo], "%s_%s" % [base, sp.get("default_emotion", "")], base]:
+		for ext in ["png", "webp"]:
+			var path := "%s%s.%s" % [PORTRAITS_DIR, n, ext]
+			if ResourceLoader.exists(path):
+				return path
+	return ""
+
+
+## True when the speaker is shown with a portrait at all (a painting or the vector draft).
+static func has_portrait(speaker: String) -> bool:
+	return Game.data.speaker(speaker).get("portrait") != null
+
+
+## Head and shoulders of the painted portrait — the top square of the picture (the small portrait on a solve card);
+## null without a painting.
+static func portrait_face(speaker: String, emotion: String) -> Texture2D:
+	var tex := portrait_texture(speaker, emotion)
 	if tex == null:
-		tex = Game.data.texture("portraits", "%s_%s" % [sp["portrait"], sp.get("default_emotion", "")])
-	return tex
+		return null
+	var s := tex.get_size()
+	var side := minf(s.x, s.y)
+	var at := AtlasTexture.new()
+	at.atlas = tex
+	at.region = Rect2((s.x - side) * 0.5, s.y * 0.03, side, side)
+	return at
 
 
 func _update_portraits(speaker: String, emotion: String, _style: String) -> void:
@@ -189,21 +221,31 @@ func _update_portraits(speaker: String, emotion: String, _style: String) -> void
 		return
 	var sp := Game.data.speaker(speaker)
 	var side := str(sp.get("side", "none"))
-	if side == "left":
+	if side == "left" and has_portrait(speaker):
 		_left_speaker = speaker
-		_left.texture = _portrait(speaker, emotion)
-	elif side == "right":
-		_right.texture = _portrait(speaker, emotion)
-	_left.visible = _left.texture != null
-	_right.visible = _right.texture != null
-	# the speaker is brighter and higher; the listener is dimmed 40 % and 16 dp lower (дизайн 3.9)
+		_left.show_speaker(speaker, emotion)
+	elif side == "right" and has_portrait(speaker):
+		_right_speaker = speaker
+		_right.show_speaker(speaker, emotion)
+	_left.visible = _left_speaker != ""
+	_right.visible = _right_speaker != ""
+	# the speaker is brighter and higher; the listener is dimmed 40 % and 32 dp lower (дизайн 3.9)
 	var left_talks := side == "left"
-	_left.modulate = Color(1, 1, 1) if left_talks else Color(0.6, 0.6, 0.6)
-	_right.modulate = Color(1, 1, 1) if side == "right" else Color(0.6, 0.6, 0.6)
-	_left.offset_top = -640.0 if left_talks else -608.0
-	_left.offset_bottom = -40.0 if left_talks else -8.0
-	_right.offset_top = -500.0 if side == "right" else -468.0
-	_right.offset_bottom = -40.0 if side == "right" else -8.0
+	_left.set_lit(left_talks)
+	_right.set_lit(side == "right")
+	_place_slot(_left, left_talks)
+	_place_slot(_right, side == "right")
+
+
+func _place_slot(v: PortraitView, talks: bool) -> void:
+	var drop := 0.0 if talks else LISTENER_DROP
+	v.offset_top = SLOT_BOTTOM - SLOT_H + drop
+	v.offset_bottom = SLOT_BOTTOM + drop
+
+
+## The portrait slots (tests: what is shown on each side).
+func portrait_views() -> Dictionary:
+	return {"left": _left, "right": _right}
 
 
 func _process(delta: float) -> void:
