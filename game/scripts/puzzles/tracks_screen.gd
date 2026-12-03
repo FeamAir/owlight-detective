@@ -207,7 +207,7 @@ const RIDGE := Color(0.57, 0.02, 0.0, 0.55)     # pushed-up rim (×1.14, soft)
 const WALL_LIT := Color(0.68, 0.05, 0.0, 0.9)     # lower-right inner wall (×1.32)
 const WALL_DARK := Color(0.24, 0.0, 0.0, 1.0)    # upper-left inner wall in shadow (×0.38)
 const FLOOR := Color(0.39, 0.01, 0.0, 1.0)        # the floor (×0.62)
-const FLOOR_DEEP := Color(0.33, 0.0, 0.0, 1.0)   # the heel, pressed deeper (×0.48)
+const FLOOR_DEEP := Color(0.27, 0.0, 0.0, 1.0)   # the heel, pressed deeper (×0.48)
 
 
 func _draw_pressed() -> void:
