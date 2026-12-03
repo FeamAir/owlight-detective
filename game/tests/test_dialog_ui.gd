@@ -37,8 +37,10 @@ func test_no_marks_while_a_dialog_or_window_is_open() -> void:
 
 
 func test_portraits_are_paintings_or_the_vector_draft() -> void:
-	for sp in data.raw.get("speakers", []):
-		var id := str(sp["id"])
+	var speakers: Dictionary = data.raw.get("speakers", {})
+	check(speakers.size() >= 4, "speakers in the data")
+	for id in speakers:
+		var sp: Dictionary = speakers[id]
 		var path := DialogueBox.portrait_path(id, "")
 		check(path == "" or path.begins_with(DialogueBox.PORTRAITS_DIR), "%s: only a real painting (got %s)" % [id, path])
 		check(not path.contains("placeholder"), "%s: the old flat placeholder is never shown" % id)

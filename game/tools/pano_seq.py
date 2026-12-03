@@ -274,6 +274,56 @@ def _shift(a: np.ndarray, b: np.ndarray, m: np.ndarray, r: int = 12) -> tuple[in
     return arg
 
 
+def _gain_field(samp: np.ndarray, canvas: np.ndarray, inside: np.ndarray, ref: np.ndarray) -> np.ndarray:
+    """Multiplicative colour field: where the new view overlaps the finished part, canvas / new (blurred); spread
+    over the whole view by normalised convolution — the exposure of the new view follows its neighbours smoothly."""
+    m = (inside & ref).astype(np.float32)
+    if m.sum() < 2000:
+        return samp
+    s = 60.0
+    num = np.stack([ndimage.gaussian_filter(canvas[..., c] * m, s) for c in range(3)], -1)
+    den = np.stack([ndimage.gaussian_filter(samp[..., c] * m, s) for c in range(3)], -1)
+    wm = ndimage.gaussian_filter(m, s)
+    ratio = np.clip((num + 1) / (den + 1), 0.6, 1.6)
+    # outside the overlap: the overlap's ratio, spread wider
+    big = 260.0
+    rn = np.stack([ndimage.gaussian_filter(ratio[..., c] * wm, big) for c in range(3)], -1)
+    rw = ndimage.gaussian_filter(wm, big)[..., None]
+    far = np.where(rw > 1e-4, rn / np.maximum(rw, 1e-4), 1.0)
+    a = np.clip(wm / 0.5, 0, 1)[..., None]
+    field = ratio * a + far * (1 - a)
+    return samp * field
+
+
+def _was_done(sd: Path, k: int) -> bool:
+    return (sd / f"done_v{k}").exists()
+
+
+def _side_of_seam(canvas, samp, inside, done, yk: float, yn: float) -> np.ndarray:
+    """Mask of the pixels on the new view's side of a top-to-bottom cut seam between the view centres yk, yn."""
+    from pano_cut import _cost, _vseam
+    ck = (0.5 + ((yk + 180) % 360 - 180) / 360) * W
+    cn = (0.5 + ((yn + 180) % 360 - 180) / 360) * W
+    d = (cn - ck + W / 2) % W - W / 2                     # signed column distance to the neighbour's centre
+    lo_c, hi_c = (ck + d * 0.12, ck + d * 0.88) if d > 0 else (ck + d * 0.88, ck + d * 0.12)
+    cols = (np.arange(int(lo_c), int(hi_c)) % W)
+    rows = np.where(inside[:, cols].any(1))[0]
+    r0, r1 = rows.min(), rows.max() + 1
+    va = done[r0:r1][:, cols]
+    vb = inside[r0:r1][:, cols]
+    cost = _cost(canvas[r0:r1][:, cols], samp[r0:r1][:, cols], va, vb)
+    cost = np.where(va & vb, cost, 50.0)                  # outside the overlap: cheap to pass, no preference
+    s = _vseam(cost)
+    seam = np.full(H, int((lo_c + hi_c) / 2), float)
+    seam[r0:r1] = int(lo_c) + s
+    seam[:r0] = seam[r0]
+    seam[r1:] = seam[r1 - 1]
+    X = np.arange(W)[None, :].astype(float)
+    xr = (X - ck + W / 2) % W - W / 2                     # column relative to the new view's centre
+    sr = ((seam[:, None] - ck + W / 2) % W - W / 2)
+    return (xr < sr) if d > 0 else (xr > sr)
+
+
 def clean(st: dict, outp: Path) -> None:
     """Sequential Kontext clean-up of an existing painted panorama (STYLE: source, views, order, prompt, …).
 
@@ -315,21 +365,28 @@ def clean(st: dict, outp: Path) -> None:
         x, y, inside = _from_view(e, px, dirs, margin)
         inside &= (pitch_px <= top + 4) & (pitch_px >= lo)
         samp = _bilinear(out_img, np.clip(x, 0, px - 1), np.clip(y, 0, px - 1))
-        ref = inside & done if done.any() else inside
-        a, bb = samp[ref], canvas[ref]
-        gain = np.clip((bb.std(0) + 1) / (a.std(0) + 1), 0.9, 1.12)
-        samp = (samp - a.mean(0)) * gain + bb.mean(0)
-        print(f"  v{k}: colour {np.round(a.mean(0)).tolist()} → {np.round(bb.mean(0)).tolist()}")
-        dist_d = ndimage.distance_transform_edt(~done) if done.any() else np.full(done.shape, 1e9)
-        dist_o = ndimage.distance_transform_edt(inside)              # towards the view's own border
-        new = inside & ~done & (dist_o >= feather * 0.6)
-        if not new.any():
-            continue
-        w = np.clip(np.minimum(dist_d, dist_o) / feather, 0, 1)
+        samp = _gain_field(samp, canvas, inside, done if done.any() else inside)
+        # which pixels the new view takes: right / left of a cut seam through the overlap with each finished
+        # neighbour (where the two agree best), never pixels deep inside the finished part
+        take = inside.copy()
+        if done.any():
+            yk = e["yaw"]
+            for nb in st["order"]:
+                if nb == k or not _was_done(sd, nb):
+                    continue
+                yn = views[nb]["yaw"]
+                dyaw = (yn - yk + 540) % 360 - 180
+                if abs(dyaw) > 60:
+                    continue
+                take &= _side_of_seam(canvas, samp, inside, done, yk, yn)
+            take &= ~(done & ~inside)
+        # bottom / view borders: wide feather into what is there (the source ground)
+        dist_o = ndimage.distance_transform_edt(take)
+        w = np.clip(dist_o / feather, 0, 1)
         w = (w * w * (3 - 2 * w))[..., None]
-        reg = inside & ((~done) | (dist_d < feather))
-        canvas = np.where(reg[..., None], canvas * (1 - w) + samp * w, canvas)
-        done |= new
+        canvas = canvas * (1 - w) + samp * w
+        done |= take & (dist_o >= feather * 0.6)
+        (sd / f"done_v{k}").write_text("1")
         Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8)).save(sd / "canvas.jpg", quality=92)
         print(f"v{k} placed, done {done.mean():.3f}")
         if st.get("stop_after") is not None and k == st["stop_after"]:
