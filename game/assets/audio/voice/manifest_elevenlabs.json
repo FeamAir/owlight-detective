@@ -1,5 +1,5 @@
 {
- "_comment": "Озвучка зоны 1 (lines_ru_en.yaml) ElevenLabs, 01.12.2026; журнал docs/audio/voice-zone1.md. Эти файлы НЕ создаются game/tools/tts_voice.py (RHVoice): не запускать его с --force, иначе зона 1 вернётся на RHVoice. 03.12.2026: 63 реплики v1.6 (126 файлов) переозвучены по новым текстам, у них поле revoiced.",
+ "_comment": "Озвучка зоны 1 (lines_ru_en.yaml) ElevenLabs, 01.12.2026; журнал docs/audio/voice-zone1.md. Эти файлы НЕ создаются game/tools/tts_voice.py (RHVoice): не запускать его с --force, иначе зона 1 вернётся на RHVoice. 03.12.2026: 63 реплики v1.6 (126 файлов) переозвучены по новым текстам, у них поле revoiced. 03.12.2026 (2): 18 реплик осмотра Клары (36 файлов, коммит 7b73d7f) переозвучены, revoiced = «осмотр 7b73d7f».",
  "pipeline": "mp3_44100_128 -> trim-50dB:pad80/200ms:loudnorm2pass-TP-1.5:mono24k:vorbis-q5 (encode() из tts_voice.py)",
  "files": {
   "en/DLG-ALLEY-001": {
@@ -135,17 +135,18 @@
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "The key, Clara. Key first.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-ALLEY-005C.mp3",
-   "dur": 2.49,
-   "bytes": 19526,
-   "sha256": "0301c8595859426c"
+   "text": "[playfully] This door again, Clara? The study key first. No use rattling the handle — it won't change its mind.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-ALLEY-005C__s1931.mp3",
+   "dur": 7.55,
+   "bytes": 53176,
+   "sha256": "6a62b6a3f35f5971",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-ALLEY-006": {
    "speaker": "CLARA",
@@ -286,11 +287,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "The study's terrace door. Locked. The bed in the alcove hasn't been slept in.",
+   "text": "[thoughtful] The study's terrace door — locked. Through the glass, the bed in the alcove hasn't been slept in. Where did you spend the night, Mr Tarn?",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-ALLEY-012.mp3",
-   "dur": 5.65,
-   "bytes": 40683,
-   "sha256": "954f50bdb16ba37f"
+   "dur": 10.44,
+   "bytes": 70553,
+   "sha256": "0bf04541ddec8e9b",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-ALLEY-012B": {
    "speaker": "CLARA",
@@ -334,11 +336,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Those ruts are Martha's car. To the station this morning, and back.",
+   "text": "Those ruts are Martha's car: to the station this morning, and back. I remember that ride — every bump of it.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-ALLEY-013.mp3",
-   "dur": 4.41,
-   "bytes": 32363,
-   "sha256": "2b70c3e624c467ea"
+   "dur": 7.17,
+   "bytes": 51356,
+   "sha256": "a5b8d7ac8a2db491",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-FOUNT-011": {
    "speaker": "CLARA",
@@ -435,11 +438,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Number drums. Above them, an engraving: little pillars with bowls.",
+   "text": "[curious] Now that's a lock — a clockmaker's hand, plain to see. Number drums, and above them an engraving: little pillars with bowls.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-002.mp3",
-   "dur": 5.0,
-   "bytes": 37131,
-   "sha256": "cfd13d96cb1928d7"
+   "dur": 8.81,
+   "bytes": 63591,
+   "sha256": "597571b5fe52b5a2",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-GATE-002-E": {
    "speaker": "CLARA",
@@ -532,11 +536,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "The weather recorder: a rain gauge and a wind vane. The tape runs right up to this morning.",
+   "text": "The weather recorder: a rain gauge and a wind vane. The tape runs right up to this morning — a diligent machine, writing even when nobody's watching.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-006.mp3",
-   "dur": 6.71,
-   "bytes": 48505,
-   "sha256": "ff6946f2279ad8cc"
+   "dur": 10.04,
+   "bytes": 74737,
+   "sha256": "5611f9dce747d63d",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-GATE-007": {
    "speaker": "CLARA",
@@ -580,11 +585,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "After that, the page is blank.",
+   "text": "After that, the page is blank — not a line, not a smudge.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-007C.mp3",
-   "dur": 2.17,
-   "bytes": 18702,
-   "sha256": "85480c8bec5d767d"
+   "dur": 4.38,
+   "bytes": 34071,
+   "sha256": "e91f1fc572de42ea",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-GATE-008": {
    "speaker": "CLARA",
@@ -662,11 +668,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Two recorder pens, an hour grid, a date at every midnight. What each pen writes — I'll find out.",
+   "text": "[thoughtful] Two recorder pens, each drawing its own line across the hour grid; every midnight has its date. What each one writes is still a mystery. All the better.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-012.mp3",
-   "dur": 8.71,
-   "bytes": 62331,
-   "sha256": "ac6f364ac83356fc"
+   "dur": 12.17,
+   "bytes": 86712,
+   "sha256": "66c47e73389029fe",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-GATE-012-E": {
    "speaker": "CLARA",
@@ -678,11 +685,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] The cloud with drops is rain: when the recorder pen rises, it's raining. The grid is hours; at each midnight, the date.",
+   "text": "[curious] Aha — the cloud with drops means rain: wherever the recorder pen rises, it was pouring. The squares count off the hours, and every midnight has its date.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-012-E.mp3",
-   "dur": 10.01,
-   "bytes": 72395,
-   "sha256": "a6a0b1c3ec1c6e96"
+   "dur": 13.16,
+   "bytes": 92451,
+   "sha256": "a05c0387590d5e44",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-GATE-012-N": {
    "speaker": "CLARA",
@@ -694,11 +702,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Two recorder pens. The upper one has a tube running to the rain gauge outside. How it writes the rain — I'll check against the weather log.",
+   "text": "[thoughtful] The recorder has two pens. A tube runs from the upper one to the rain gauge outside — clever. But how does it draw the rain? I'll check against the weather log.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-GATE-012-N.mp3",
-   "dur": 10.2,
-   "bytes": 72230,
-   "sha256": "b6c7fdacb92de786"
+   "dur": 11.83,
+   "bytes": 86545,
+   "sha256": "0455b21da4c49293",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-GATE-013": {
    "speaker": "CLARA",
@@ -1762,11 +1771,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A lifebuoy on a hook. The paint's peeling.",
+   "text": "A lifebuoy on its hook, the paint peeling. Looks like it hasn't saved anyone in years… I hope it won't have to today.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-019.mp3",
-   "dur": 3.3,
-   "bytes": 24400,
-   "sha256": "dc981e164bf978f0"
+   "dur": 9.48,
+   "bytes": 69615,
+   "sha256": "bfbe633337604ef1",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-PIER-020": {
    "speaker": "CLARA",
@@ -1778,11 +1788,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A coil of mooring rope. One end trails in the water.",
+   "text": "[playfully] A coil of mooring rope, one end trailing in the water. I'm itching to pull it out — but this isn't my pier.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-020.mp3",
-   "dur": 3.86,
-   "bytes": 28557,
-   "sha256": "2b20e19a952a5d40"
+   "dur": 8.28,
+   "bytes": 59373,
+   "sha256": "df74a4c7aac24e8b",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-PIER-021": {
    "speaker": "CLARA",
@@ -1794,11 +1805,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A fishing rod by the rail. Looks like Tarn came down here in the mornings.",
+   "text": "[thoughtful] A fishing rod by the rail. Looks like Tarn came down here in the mornings… I can just see it: mist, quiet, a float on the water.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-021.mp3",
-   "dur": 5.21,
-   "bytes": 37707,
-   "sha256": "f0c5ef893679ba49"
+   "dur": 10.71,
+   "bytes": 73948,
+   "sha256": "8ca1f6a4e693ef9f",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-PIER-022": {
    "speaker": "CLARA",
@@ -1810,11 +1822,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A gull. It couldn't care less about me.",
+   "text": "[playfully] The gull gives me a sideways look and turns away. My first witness on the pier — and it won't say a word to me.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-022.mp3",
-   "dur": 2.73,
-   "bytes": 20189,
-   "sha256": "c771ab2b4eff21e2"
+   "dur": 7.93,
+   "bytes": 56774,
+   "sha256": "54553fdcc9ee8110",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-PIER-023": {
    "speaker": "CLARA",
@@ -1826,11 +1839,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A grey feather. The gull's.",
+   "text": "[warmly] A grey feather — the gull dropped it. Hardly a clue, more's the pity: it's a lovely one.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-023.mp3",
-   "dur": 2.76,
-   "bytes": 19634,
-   "sha256": "9d8953911bbdcb58"
+   "dur": 6.76,
+   "bytes": 46688,
+   "sha256": "930c72e9dd0b5af3",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-PIER-024": {
    "speaker": "CLARA",
@@ -1842,43 +1856,46 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "The boathouse is padlocked. A gutter runs off the roof into the bucket.",
+   "text": "[curious] The boathouse is padlocked. A gutter runs off the roof into the bucket. Everything on this estate is put to some use.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-024.mp3",
-   "dur": 4.61,
-   "bytes": 35647,
-   "sha256": "fd409552b41e1510"
+   "dur": 7.51,
+   "bytes": 58188,
+   "sha256": "cb588589447863dc",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-PIER-025": {
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A fisherman's oilskin on a hook. Wet all over, top to bottom.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-025.mp3",
-   "dur": 5.77,
-   "bytes": 43188,
-   "sha256": "04a4b3ca64c49d27"
+   "text": "A fisherman's oilskin on a hook. Wet all over, top to bottom. Just looking at it makes me shiver.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-025__s1931.mp3",
+   "dur": 7.86,
+   "bytes": 57552,
+   "sha256": "33303ff640bc3d65",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-PIER-026": {
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1932,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "A sou'wester on the rail. Wet right through.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-026.mp3",
-   "dur": 3.18,
-   "bytes": 24708,
-   "sha256": "ce3c6af9869a986a"
+   "text": "A sou'wester on the rail. Wet right through — I wouldn't dare put it on.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-026__s1932.mp3",
+   "dur": 5.24,
+   "bytes": 37777,
+   "sha256": "a4fe0564033d2077",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-PIER-027": {
    "speaker": "CLARA",
@@ -1890,11 +1907,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "The last post. Beyond it, only water.",
+   "text": "[thoughtful] The last post. Beyond it, only water and mist. The very edge of the world.",
    "source_mp3": "assets/audio/drafts/zone1/clara_en_v3_DLG-PIER-027.mp3",
-   "dur": 3.98,
-   "bytes": 28750,
-   "sha256": "b427ce5b8f3d2fd3"
+   "dur": 7.22,
+   "bytes": 51479,
+   "sha256": "e72a28b34d4a03c3",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "en/DLG-PIER-030": {
    "speaker": "CLARA",
@@ -3734,17 +3752,18 @@
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Ключ, Клара. Сначала ключ.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-ALLEY-005C.mp3",
-   "dur": 2.74,
-   "bytes": 22522,
-   "sha256": "222885e8e5366cd2"
+   "text": "[playfully] Опять эта дверь, Клара? Сначала ключ от кабинета. Ручку можно не дёргать — она не передумает.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-ALLEY-005C__s1931.mp3",
+   "dur": 6.44,
+   "bytes": 50600,
+   "sha256": "429965b27a391f5f",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-ALLEY-006": {
    "speaker": "CLARA",
@@ -3885,11 +3904,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Дверь кабинета на террасу. Заперто. Постель в нише не тронута.",
+   "text": "[thoughtful] Дверь кабинета на террасу — заперта. За стеклом постель в нише, и она не тронута. Где же вы провели ночь, господин Та́рн?",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-ALLEY-012.mp3",
-   "dur": 4.84,
-   "bytes": 37821,
-   "sha256": "35d6f6ecd51bd39a"
+   "dur": 10.58,
+   "bytes": 70228,
+   "sha256": "8aa5eae1ede9f23d",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-ALLEY-012B": {
    "speaker": "CLARA",
@@ -3927,17 +3947,18 @@
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1932,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Колея — от машины Ма́рты. Утром на станцию и обратно.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-ALLEY-013.mp3",
-   "dur": 4.43,
-   "bytes": 31835,
-   "sha256": "add1b7dbb07da234"
+   "text": "Колея — от машины Ма́рты: утром на станцию и обратно. Эту дорогу я помню — каждую кочку.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-ALLEY-013__s1932.mp3",
+   "dur": 7.24,
+   "bytes": 54009,
+   "sha256": "7c47a85eac2adccd",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-FOUNT-011": {
    "speaker": "CLARA",
@@ -4034,11 +4055,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Барабаны с цифрами. Над ними гравюра: столбики с чашами.",
+   "text": "[curious] Вот это замо́к — сразу видна рука часовщика. Барабаны с цифрами, над ними гравюра: столбики с чашами.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-002.mp3",
-   "dur": 4.1,
-   "bytes": 32751,
-   "sha256": "416f956f520729f1"
+   "dur": 8.75,
+   "bytes": 62719,
+   "sha256": "57809934f48bb55f",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-GATE-002-E": {
    "speaker": "CLARA",
@@ -4131,11 +4153,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Самописец погоды: дождемер и флюгер. Лента тянется до са́мого утра́.",
+   "text": "Самописец погоды: дождемер и флюгер. Лента тянется до са́мого утра́ — прилежный прибор, пишет, да́же когда никто не смотрит.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-006.mp3",
-   "dur": 5.64,
-   "bytes": 42418,
-   "sha256": "e73ae93ab7f7693a"
+   "dur": 8.98,
+   "bytes": 68421,
+   "sha256": "c1480fc5a865f141",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-GATE-007": {
    "speaker": "CLARA",
@@ -4173,17 +4196,18 @@
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Дальше страница пустая.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-007C.mp3",
-   "dur": 1.64,
-   "bytes": 15203,
-   "sha256": "aabbbe531179457b"
+   "text": "Дальше страница пустая — ни строчки, ни помарки.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-007C__s1931.mp3",
+   "dur": 3.88,
+   "bytes": 32134,
+   "sha256": "7a86c85d1cfe82fb",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-GATE-008": {
    "speaker": "CLARA",
@@ -4261,11 +4285,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Два пера самописца, сетка часов, число у каждой полуночи. Что пишет каждое перо — выясню.",
+   "text": "[thoughtful] Два пера самописца, и каждое ведёт свою линию по сетке часов, у полуночи — число. Что пишет каждое — пока загадка. Тем интереснее.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-012.mp3",
-   "dur": 8.22,
-   "bytes": 59323,
-   "sha256": "b24518435f999bd3"
+   "dur": 11.88,
+   "bytes": 82058,
+   "sha256": "7cde1cc228ff37b6",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-GATE-012-E": {
    "speaker": "CLARA",
@@ -4277,11 +4302,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Облако с каплями — дождь: перо самописца поднялось, значит, лило. Сетка — часы, у полуночи — число.",
+   "text": "[curious] Ага, облако с каплями — это дождь: где перо самописца поднялось, там лило. А клетки отсчитывают часы, и у каждой полуночи стои́т число.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-012-E.mp3",
-   "dur": 10.94,
-   "bytes": 77041,
-   "sha256": "d8a62438e5a27c76"
+   "dur": 11.15,
+   "bytes": 81190,
+   "sha256": "a2796fa3f498f541",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-GATE-012-N": {
    "speaker": "CLARA",
@@ -4293,11 +4319,12 @@
    "style": "thought",
    "emotion": "thoughtful",
    "lufs": -21.0,
-   "text": "[thoughtful] Два пера самописца. Верхнее трубкой связано с дождемером за окном. Как оно пишет дождь — сверю с журналом погоды.",
+   "text": "[thoughtful] Перьев у самописца два. От верхнего тянется трубка к дождемеру за окном — хитро придумано. Но как оно рисует дождь? Сверю с журналом погоды.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-GATE-012-N.mp3",
-   "dur": 9.27,
-   "bytes": 68718,
-   "sha256": "6939fa8495698b5b"
+   "dur": 11.42,
+   "bytes": 81346,
+   "sha256": "03eb1b509f900162",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-GATE-013": {
    "speaker": "CLARA",
@@ -5361,11 +5388,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Спасательный круг на крюке. Краска облезла.",
+   "text": "Спасательный круг на крюке, краска облезла. Похоже, им давно никого не спасали… Надеюсь, и сегодня не придётся.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-019.mp3",
-   "dur": 3.4,
-   "bytes": 26522,
-   "sha256": "adfdd852b099be23"
+   "dur": 8.2,
+   "bytes": 59332,
+   "sha256": "c93e2e2c5b419be3",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-PIER-020": {
    "speaker": "CLARA",
@@ -5377,27 +5405,29 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Бухта швартовой верёвки. Конец свисает в воду.",
+   "text": "[playfully] Бухта швартовой верёвки, а конец свисает в воду. Так и тянет вытащить — но мостки не мои.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-020.mp3",
-   "dur": 3.8,
-   "bytes": 27795,
-   "sha256": "cc59a392a64fce70"
+   "dur": 6.83,
+   "bytes": 52592,
+   "sha256": "14f1a08cfb436579",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-PIER-021": {
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1932,
+   "seed": 1930,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Удочка у перил. Похоже, Та́рн ходил сюда по утрам.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-021__s1932.mp3",
-   "dur": 3.96,
-   "bytes": 29520,
-   "sha256": "319fb17e087aab57"
+   "text": "[thoughtful] Удочка у перил. Похоже, Та́рн спускался сюда по утрам… Так и вижу: туман, тишина и поплавок.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-021.mp3",
+   "dur": 8.12,
+   "bytes": 56499,
+   "sha256": "d8a88163bac99018",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-PIER-022": {
    "speaker": "CLARA",
@@ -5409,11 +5439,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Чайка. Ей до меня де́ла нет.",
+   "text": "[playfully] Чайка косится на меня — и отворачивается. Первый свидетель на мостках, а разговаривать со мной не желает.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-022.mp3",
-   "dur": 3.14,
-   "bytes": 20914,
-   "sha256": "d1a1590a5161fc29"
+   "dur": 7.13,
+   "bytes": 52092,
+   "sha256": "007ae14384c37ee2",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-PIER-023": {
    "speaker": "CLARA",
@@ -5425,11 +5456,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Серое перо. Чайкино.",
+   "text": "[warmly] Серое перо — чайка обронила. Уликой его не назовёшь, а жаль: красивое.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-023.mp3",
-   "dur": 3.16,
-   "bytes": 20999,
-   "sha256": "ae54349e3576467d"
+   "dur": 6.61,
+   "bytes": 47766,
+   "sha256": "29cc448f9ae55d26",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-PIER-024": {
    "speaker": "CLARA",
@@ -5441,11 +5473,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Сарай на замке́. С крыши в ведро спускается жёлоб.",
+   "text": "[curious] Сарай на замке́. С крыши в ведро спускается жёлоб — в этой усадьбе всё к чему-нибудь приспособлено.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-024.mp3",
-   "dur": 4.2,
-   "bytes": 31212,
-   "sha256": "7cf4fe112f0d50e4"
+   "dur": 7.34,
+   "bytes": 54052,
+   "sha256": "21cfd1308525de0d",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-PIER-025": {
    "speaker": "CLARA",
@@ -5457,27 +5490,29 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Рыбацкий плащ на крюке. Мокрый весь, сверху донизу.",
+   "text": "Рыбацкий плащ на крюке. Мокрый весь, сверху донизу. От одного вида зябко.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-025.mp3",
-   "dur": 4.25,
-   "bytes": 32284,
-   "sha256": "ad614062501bac2f"
+   "dur": 5.48,
+   "bytes": 43111,
+   "sha256": "9d34ec8f90269d79",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-PIER-026": {
    "speaker": "CLARA",
    "voice_id": "QkaQEN3vKEXz4Esvof6f",
    "model": "eleven_v3",
-   "seed": 1930,
+   "seed": 1931,
    "stability": 0.5,
    "similarity_boost": 0.75,
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Зюйдвестка на перилах. Мокрая насквозь.",
-   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-026.mp3",
-   "dur": 3.72,
-   "bytes": 27738,
-   "sha256": "8fde9c20ce9681a9"
+   "text": "Зюйдвестка на перилах. Мокрая насквозь — такую и надеть-то боязно.",
+   "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-026__s1931.mp3",
+   "dur": 5.6,
+   "bytes": 38222,
+   "sha256": "5cb9231e45bfc24f",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-PIER-027": {
    "speaker": "CLARA",
@@ -5489,11 +5524,12 @@
    "style": "thought",
    "emotion": null,
    "lufs": -21.0,
-   "text": "Последняя свая. Дальше — только вода.",
+   "text": "[thoughtful] Последняя свая. Дальше — только вода и туман. Край света, да и только.",
    "source_mp3": "assets/audio/drafts/zone1/clara_ru_v3_DLG-PIER-027.mp3",
-   "dur": 3.13,
-   "bytes": 22235,
-   "sha256": "2169691a66156b29"
+   "dur": 7.14,
+   "bytes": 48493,
+   "sha256": "00bc97bc6268bc96",
+   "revoiced": "осмотр 7b73d7f (03.12.2026)"
   },
   "ru/DLG-PIER-030": {
    "speaker": "CLARA",
