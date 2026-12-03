@@ -2,7 +2,7 @@
 """Round 5: effect mask of a painted panorama re-derived from the painting (the blockout mask no longer matches it:
 fog and ripples drawn over the pier deck and the hut read as a grey ghost band).
 python3 fx_from_paint.py PANO.jpg OLD_FX.png OUT_FX.png
-R water = the blockout water, minus the painted deck/railings/huts near the camera, lowered in the horizon band;
+R water = the blockout water, minus the painted deck/railings/huts (and warm reflections), lowered in the horizon band;
 G sky = the painting's own sky (smooth, bright, above each column's skyline);
 B crowns = the blockout crowns only where the painting has foliage (textured, green/orange)."""
 import sys
@@ -29,13 +29,12 @@ wood = ndimage.binary_opening(wood, iterations=1)
 wood = ndimage.binary_dilation(wood, iterations=1)
 rows = np.arange(h)[:, None]
 pitch = 90.0 - (rows + 0.5) * 180.0 / h
-# near the camera (below -16°) the deck, the railings and the huts are not water; further down the lake the warm
-# reflections look like wood to the colour test, so there the blockout water stays
-near = pitch < -16
+# the deck, the railings and the huts are not water (warm lake reflections count as wood too: they only lose the
+# ripple, which is the safe side)
 # the horizon band, where the engine's fog wisps are drawn over the water: water weight lowered (the painting has its
 # own haze there; full-strength wisps over it read as a grey ghost band)
 band = 0.35 + 0.65 * np.clip((np.abs(pitch + 6.0) - 8.0) / 6.0, 0, 1)
-R = old[..., 0] * np.where(near, ~wood, True) * (rows > h // 2 - 2) * band
+R = old[..., 0] * (~wood) * (rows > h // 2 - 2) * band
 R = ndimage.gaussian_filter(R, 0.8)
 G = np.clip(sky_s, 0, 1)
 G = ndimage.gaussian_filter(G, 0.8)
