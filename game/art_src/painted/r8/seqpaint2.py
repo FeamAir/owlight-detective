@@ -22,7 +22,7 @@ from scipy import ndimage
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
 from pano_paint import _view_basis  # noqa: E402
 
-FAL = str(Path(__file__).resolve().parents[1] / "r5" / "fal_r8.py")
+FAL = __import__("os").environ.get("OWL_FAL") or str(Path(__file__).resolve().parents[1] / "r5" / "fal_r9.py")
 W, H = 4096, 2048
 HEAD = ("Turn the flat-shaded 3D blockout parts of this image into a realistic photograph. Parts that are already "
         "photographic stay exactly as they are, and the new parts continue them seamlessly. Keep the exact camera, "
