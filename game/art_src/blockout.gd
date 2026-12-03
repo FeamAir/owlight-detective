@@ -1195,8 +1195,8 @@ const HUT_S1 := -0.95
 const EAVE_S := -0.55
 const COAT_T := 20.05
 const COAT_S := 0.3
-const COAT_LAYER_K := Vector3(1.45, 1.2, 1.2)    # scale of the coat LAYER in its own axes (x across, y up, z along)
-const PIER_VP_T := 15.0                          # round 8 (director): VP-PIER-1 two thirds along the pier, near the hut
+const COAT_LAYER_K := Vector3(1.5, 1.2, 1.2)      # scale of the coat LAYER in its own axes (x across, y up, z along)
+const PIER_VP_T := 15.5                          # round 8 (director): VP-PIER-1 two thirds along the pier, near the hut
 
 
 func _lake_and_pier() -> void:
@@ -1269,7 +1269,7 @@ func _lake_and_pier() -> void:
 	var pile := _pier_pt(PIER_LEN, PIER_W * 0.5 - 0.08)
 	ellipsoid(pile + Vector3(0, 1.1, 0), Vector3(0.12, 0.1, 0.22), IVORY)
 	# panorama-only things (spec 3.5 v1.4): lifebuoy on a left railing post, fishing rod along the right railing
-	var buoy := _pl(PIER_VP_T + 1.5, -PIER_W * 0.5 - 0.04, 0.72)   # round 8: on the left railing post ahead of the VP
+	var buoy := _pl(PIER_VP_T + 2.6, -PIER_W * 0.5 - 0.04, 0.72)   # round 8: on the left railing ahead of the VP
 	var tor := TorusMesh.new()
 	tor.inner_radius = 0.17
 	tor.outer_radius = 0.29
@@ -1286,7 +1286,7 @@ func _lake_and_pier() -> void:
 	var rod_b := _pl(PIER_VP_T + 3.3, PIER_W * 0.5 - 0.05, 1.0)
 	capsule(rod_a, rod_b, 0.018, _mat(Color("#8A6A3E")))
 	cyl(_pl(PIER_VP_T + 1.3, PIER_W * 0.5 - 0.22, 0.12), 0.07, 0.07, Color("#555A5E"), false, 12)
-	anchor("HS-PIER-ROD", _pl(PIER_VP_T + 1.9, PIER_W * 0.5 - 0.15, 0.4), ["VP-PIER-1"], 0.4)
+	anchor("HS-PIER-ROD", _pl(PIER_VP_T + 2.5, PIER_W * 0.5 - 0.12, 0.6), ["VP-PIER-1"], 0.4)
 	cyl(_pl(16.5, -0.5, 0.0) + Vector3(0, 0.03, 0), 0.22, 0.08, Color("#8C7B5A"), false, 14)   # rope coil
 	anchor("HS-PIER-SCENE", _pl(HUT_T0 + 0.6, -0.4, 0.6), ["VP-PIER-1"], 1.6)   # round 8: the pier end with the hut
 	anchor("pier_coat", _pl(COAT_T, COAT_S, 0.2), ["VP-PATH-1", "VP-PIER-1"], 0.4)
@@ -1299,10 +1299,11 @@ func _lake_and_pier() -> void:
 	box(sc + Vector3(0, 1.45, 0), Vector3(5.0, 2.8, 7.0), Color("#5A4636"))
 	gable(sc + Vector3(0, 2.85, 0), 7.6, 5.6, 1.6, SLATE.darkened(0.05), 0.0)
 	box(sc + Vector3(-2.52, 1.2, 0.5), Vector3(0.06, 2.2, 3.2), Color("#3A2D22"), 0.0, false)   # wide water door
-	var door := Vector3(-27.2, -6.4, -28.53)
-	box(door + Vector3(0, 1.05, 0), Vector3(1.0, 2.0, 0.06), Color("#4A3829"), 0.0, false)
-	box(door + Vector3(0.32, 1.0, -0.06), Vector3(0.1, 0.14, 0.05), BRASS, 0.0, false, 0.2)
-	anchor("HS-PIER-SHED", door + Vector3(0.32, 1.0, -0.08), ["VP-PIER-1"], 0.45)
+	# round 8: the padlocked door is on the west wall, beside the water door — it faces VP-PIER-1 out on the pier
+	var door := Vector3(-30.03, -6.4, -27.55)
+	box(door + Vector3(0, 1.05, 0), Vector3(0.06, 2.0, 1.0), Color("#4A3829"), 0.0, false)
+	box(door + Vector3(-0.06, 1.0, -0.32), Vector3(0.05, 0.14, 0.1), BRASS, 0.0, false, 0.2)
+	anchor("HS-PIER-SHED", door + Vector3(-0.08, 1.0, -0.32), ["VP-PIER-1"], 0.45)
 	box(sc + Vector3(0, 2.85, -3.75), Vector3(5.8, 0.1, 0.14), STONE_DARK, 0.0, false)   # gutter of the boathouse
 	# path steps down to the pier head
 	exit_mark("VP-PIER-1", "VP-PATH-1", -24.9, -35.4)

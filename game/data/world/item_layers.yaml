@@ -112,10 +112,10 @@ items:
     - {height_deg: 19.91, image: MARK-ALLEY-TRACKS_at_fork_at_VP-ALLEY-1, pitch: -18.12, place: fork, vp: VP-ALLEY-1, width_deg: 21.13, yaw: 259.64}
     - {height_deg: 30.15, image: MARK-ALLEY-TRACKS_at_fork_at_VP-ALLEY-2, pitch: -37.44, place: fork, vp: VP-ALLEY-2, width_deg: 89.39, yaw: 313.88}
     - {height_deg: 47.26, image: MARK-ALLEY-TRACKS_at_fork_at_VP-PATH-1, pitch: -20.07, place: fork, vp: VP-PATH-1, width_deg: 16.09, yaw: 182.79}
-    - {height_deg: 1.65, image: MARK-ALLEY-TRACKS_at_fork_at_VP-PIER-1, pitch: 13.23, place: fork, vp: VP-PIER-1, width_deg: 4.6, yaw: 164.78}
+    - {height_deg: 1.73, image: MARK-ALLEY-TRACKS_at_fork_at_VP-PIER-1, pitch: 7.07, place: fork, vp: VP-PIER-1, width_deg: 2.7, yaw: 172.04}
   MARK-PIER-COAT:
     shown_in:
-    - {height_deg: 6.99, image: MARK-PIER-COAT_at_pier_at_VP-PIER-1, occluded: 0.027, pitch: -21.0, place: pier, vp: VP-PIER-1, width_deg: 19.99, yaw: 0.01}
+    - {height_deg: 5.52, image: MARK-PIER-COAT_at_pier_at_VP-PIER-1, occluded: 0.03, pitch: -18.52, place: pier, vp: VP-PIER-1, width_deg: 15.41, yaw: 3.46}
   SNAP-MIDNIGHT-SKETCH:
     shown_in:
     - closeup: cu_study_drawer

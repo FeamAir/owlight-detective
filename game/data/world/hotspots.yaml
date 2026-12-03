@@ -52,7 +52,7 @@ hotspots:
     on_first: { lines: [DLG-GATE-007, DLG-GLASS-001] }
   - id: HS-GATE-RECORDER
     vp: VP-GATE-2
-    pos: { yaw: 314.3, pitch: -12, size_deg: 12.5 }
+    pos: { yaw: 214, pitch: -18.9, size_deg: 19.2 }
     action: { kind: closeup, asset: cu_gate_recorder }
     on_first: { line: DLG-GATE-005, give: [CL-GATE-2310], autosnap: { all: SNAP-GATE-TAPE },
                 question: Q-GATE-2310, long_link: { id: LL-5, role: source } }
@@ -124,20 +124,20 @@ hotspots:
     action: { kind: line, line: DLG-ALLEY-013 }
   - id: HS-PIER-SCENE
     vp: VP-PIER-1
-    pos: { yaw: 0, pitch: -5.9, size_deg: 46.8 }
+    pos: { yaw: 355.1, pitch: -12.2, size_deg: 37 }
     action: { kind: puzzle, puzzle: PZ-PIER-01 }
   - id: HS-PIER-SHED
     vp: VP-PIER-1
-    pos: { yaw: 292.9, pitch: -10.3, size_deg: 12.9 }
+    pos: { yaw: 195.1, pitch: -4, size_deg: 5.1 }
     action: { kind: locked, gate: GT-P06, line: DLG-PIER-002, lines: [DLG-PIER-002B, DLG-PIER-002C], question: Q-SHED }
   - id: HS-PIER-ROD                       # v1.4: удочка у перил (из экрана головоломки ушла в панораму)
     vp: VP-PIER-1
-    pos: { yaw: 13, pitch: -16, size_deg: 16.3 }
-    hit: { left: 3, right: 12 }             # r5c: зона не заходит на пальто (слой: yaw ±10°, pitch −21°), удочка правее
+    pos: { yaw: 18.4, pitch: -21, size_deg: 16.1 }
+    hit: { left: 3, right: 12 }             # r8: зона не заходит на пальто у будки (слой: yaw ≈ 4 ± 7°), удочка правее
     action: { kind: line, line: DLG-PIER-021 }
   - id: HS-PIER-LIFEBUOY                  # v1.4: спасательный круг на столбе перил
     vp: VP-PIER-1
-    pos: { yaw: 341.7, pitch: -15.7, size_deg: 11.1 }
+    pos: { yaw: 339.2, pitch: -17.7, size_deg: 12.5 }
     action: { kind: line, line: DLG-PIER-019 }
 
   # ---------------------------------------------------------------- ЗОНА 2: дом (docs/levels/slice-02-spec.md 3.2–3.9)

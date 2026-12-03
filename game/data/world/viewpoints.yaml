@@ -74,7 +74,7 @@ viewpoints:
     panorama: pan_pier_n1_day
     entry_yaw: 0
     first_entry_line: DLG-PIER-001
-    exits: [ { to: VP-PATH-1, yaw: 160.4, pitch: -17.8, icon: outdoor, label_key: exit.up_path } ]
+    exits: [ { to: VP-PATH-1, yaw: 176, pitch: -3.8, icon: outdoor, label_key: exit.up_path } ]
     hotspots: [HS-PIER-SCENE, HS-PIER-SHED, HS-PIER-ROD, HS-PIER-LIFEBUOY]
 
   # ---------------------------------------------------------------- ЗОНА 2: дом, первый этаж (акт I)

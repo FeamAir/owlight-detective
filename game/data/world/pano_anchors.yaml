@@ -236,9 +236,9 @@ viewpoints:
         pitch: -2.6
         size_deg: 19.4
       HS-GATE-RECORDER:
-        yaw: 314.3
-        pitch: -12.0
-        size_deg: 12.5
+        yaw: 214.0
+        pitch: -18.9
+        size_deg: 19.2
       HS-GATE-WALLCLOCK:
         yaw: 104.4
         pitch: 15.3
@@ -470,33 +470,33 @@ viewpoints:
     heading: 240.0
     interior: false
     map:
-      u: 0.3144
-      v: 0.5425
+      u: 0.14
+      v: 0.6108
     anchors:
       HS-PIER-LIFEBUOY:
-        yaw: 341.7
-        pitch: -15.7
-        size_deg: 11.1
+        yaw: 339.2
+        pitch: -17.7
+        size_deg: 12.5
       HS-PIER-ROD:
-        yaw: 13.0
-        pitch: -16.0
-        size_deg: 16.3
+        yaw: 18.4
+        pitch: -21.0
+        size_deg: 16.1
       HS-PIER-SCENE:
-        yaw: 0.0
-        pitch: -5.9
-        size_deg: 46.8
+        yaw: 355.1
+        pitch: -12.2
+        size_deg: 37.0
       HS-PIER-SHED:
-        yaw: 292.9
-        pitch: -10.3
-        size_deg: 12.9
+        yaw: 195.1
+        pitch: -4.0
+        size_deg: 5.1
       exit:VP-PIER-1>VP-PATH-1:
-        yaw: 160.4
-        pitch: -17.8
-        size_deg: 17.1
+        yaw: 176.0
+        pitch: -3.8
+        size_deg: 3.8
       pier_coat:
-        yaw: 0.9
-        pitch: -4.2
-        size_deg: 2.4
+        yaw: 3.8
+        pitch: -17.2
+        size_deg: 9.6
   VP-STUDY-1:
     heading: 90.0
     interior: true
