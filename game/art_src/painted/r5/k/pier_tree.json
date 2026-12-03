@@ -1,0 +1,4 @@
+{"vp": "VP-PIER-1", "name": "убрать дерево в воде", "yaw": 24.8, "pitch": 14, "fov": 64, "px": 1024,
+ "prompt": "Remove the single tree that stands in the water in the middle, and its reflection. Keep everything else exactly the same.",
+ "seed": 11, "boxes": [[300, 100, 660, 660], [380, 630, 700, 1024]], "diff_thr": 16, "grow": 8, "soft": 5,
+ "dir": "/home/user/owlight-detective/game/art_src/painted/r5/k/pier_tree"}

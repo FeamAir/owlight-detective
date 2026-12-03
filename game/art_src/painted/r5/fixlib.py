@@ -56,14 +56,17 @@ def grain(shape, s=1.2, seed=1):
     return ndimage.gaussian_filter(np.random.default_rng(seed).normal(0, s, shape), (0.7, 0.7, 0))
 
 
-def sky_cand(a, lum_min=110, blue=-12, sd_max=7.0, specks=0):
+def sky_cand(a, lum_min=110, blue=-12, sd_max=7.0, specks=0, bright=True):
     """Sky-like pixels: smooth, and bright bluish/neutral or very bright pale (sunset glow). SPECKS > 0: islands of
     non-sky smaller than SPECKS px inside the sky (floating twigs, dots) count as sky too."""
     lum = a.mean(-1)
     mx, mn = a.max(-1), a.min(-1)
     sat = (mx - mn) / np.maximum(mx, 1)
     sd = np.sqrt(np.maximum(ndimage.uniform_filter(lum ** 2, 5) - ndimage.uniform_filter(lum, 5) ** 2, 0))
-    c = (sd < sd_max) & (((lum > lum_min) & (a[..., 2] - a[..., 0] > blue)) | ((lum > 150) & (sat < 0.42)))
+    c = (sd < sd_max) & (((lum > lum_min) & (a[..., 2] - a[..., 0] > blue) & (a[..., 2] >= a[..., 1] - 3))
+                         | ((lum > 150) & (sat < 0.42) & (a[..., 1] <= (a[..., 0] + a[..., 2]) / 2 + 6))
+                         | (bright & (lum > 205) & (sd < 4))
+                         | ((lum > 232) & (sat < 0.12) & (sd < 9)))
     if specks:
         lab, n = ndimage.label(~c)
         sz = ndimage.sum(np.ones_like(lum), lab, np.arange(1, n + 1))
@@ -110,7 +113,7 @@ def sky_clean(a, x0, x1, y0, y1, fe=40, cand=None, keep=None, iters=2, thr=14.0)
     return np.roll(out, -sh, axis=1)
 
 
-def sky_global(a, y0, y1, fe=60, cand=None, keep=None, blk=16, side=14, deg=3, iters=3, thr=12.0, xr=None):
+def sky_global(a, y0, y1, fe=60, cand=None, keep=None, blk=16, side=14, deg=3, iters=3, thr=12.0, xr=None, weight=None):
     """All round (or in columns XR=(x0, x1), may wrap): sky-like pixels between rows y0..y1 replaced by a smooth
     model: per column block a polynomial in row fitted to its sky (robust), coefficients smoothed sideways (wrap),
     weighted by how much sky each block saw. Rows near y1 feathered over FE."""
@@ -145,6 +148,8 @@ def sky_global(a, y0, y1, fe=60, cand=None, keep=None, blk=16, side=14, deg=3, i
             model = np.concatenate([model, model[:, -1:].repeat(W - model.shape[1], 1)], 1)
         ok = c[y0:y1] & (np.abs(reg - model).max(-1) < thr * (2.5 if it == 0 else 1.0))
     al = ndimage.gaussian_filter(c[y0:y1].astype(np.float32), 1.0)
+    if weight is not None:
+        al *= weight[y0:y1]
     fade = np.clip((y1 - rows) / max(fe, 1), 0, 1)
     fade = fade * fade * (3 - 2 * fade)
     al *= fade[:, None]
@@ -197,3 +202,19 @@ def detail_equalize(a, protect=None, sig_e=30.0, sig_t=220.0, max_gain=2.2, band
     out = a.copy()
     out[y0:y1] = lo + hp * g[..., None]
     return out
+
+
+def skyline_keep(a, cand, y_hor=None, run=40, frac=0.7, margin=6):
+    """Everything from each column's skyline down: the topmost row from which RUN rows below are at least FRAC
+    non-sky (a hill, a crown, a roof — not a floating speck). Returns a bool mask to KEEP."""
+    H, W = a.shape[:2]
+    y_hor = H // 2 if y_hor is None else y_hor
+    ns = (~cand[:y_hor]).astype(np.float32)
+    k = np.ones((run, 1), np.float32) / run
+    dens = ndimage.convolve(ns, k, mode="nearest", origin=(-(run // 2), 0))   # mean of rows y..y+run-1
+    solid = dens >= frac
+    top = np.where(solid.any(0), solid.argmax(0), y_hor).astype(np.float32)
+    top = np.minimum(top, ndimage.gaussian_filter1d(top, 4, mode="wrap"))
+    top = np.maximum(top - margin, 0)
+    rows = np.arange(H)[:, None]
+    return rows >= top[None, :]

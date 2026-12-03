@@ -1,0 +1,4 @@
+{"vp": "VP-GATE-2", "name": "второй стык штукатурки и кирпича (запад)", "yaw": 282, "pitch": 4, "fov": 70, "px": 1024,
+ "prompt": "Make the straight vertical edges between the white plaster and the red brick wall irregular, naturally broken plaster edges with a few bricks showing through. Keep the lamp, the stove, the table, the cabinet and everything else exactly the same.",
+ "seed": 91, "boxes": [[0, 0, 1024, 1024]], "diff_thr": 12, "grow": 10, "soft": 6,
+ "dir": "/home/user/owlight-detective/game/art_src/painted/r5/k/g2_seam2"}

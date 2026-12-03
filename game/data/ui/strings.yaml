@@ -186,6 +186,7 @@ strings:
   # v1.4 — бланк ленты и образец (spec 4.6, 14.11), утв. сценаристом 29.11
   pz.gate02.sheet.title: { ru: "САМОПИСЕЦ ПОГОДЫ · ЛЕНТА НЕДЕЛЬНАЯ", en: "WEATHER RECORDER · WEEKLY CHART" }   # v1.5 словарь
   pz.gate02.sheet.station: { ru: "Станция: {station}", en: "Station: {station}" }
+  pz.gate02.sheet.station_owl_hill: { ru: "Совиный Холм", en: "Owl Hill" }   # r5 (QA №8): the station name on the tape, translated
   pz.gate02.sample:      { ru: "образец", en: "sample" }
   pz.gate02.month:       { ru: "{d} окт.", en: "{d} Oct" }
   pz.gate02.gate_mark:   { ru: "{d} окт., {t}", en: "{d} Oct, {t}" }

@@ -430,7 +430,7 @@ func _draw_birdbath(c: Vector2, r: float) -> void:
 
 func _draw_fountain() -> void:
 	var font := ThemeDB.fallback_font
-	_hint_text(font, Vector2(40, size.y - 150), Game.t("cu.tap_bowl"), 28, UiKit.LAMP)
+	_hint_text(font, Vector2(40, 130), Game.t("cu.tap_bowl"), 28, UiKit.LAMP)    # r5 (QA №24): on the grass, clear of the bowls
 	_hint_text(font, Vector2(size.x * 0.5 - 60, size.y - 24), Game.t("cu.drive_down"), 24, UiKit.FOG)
 
 
@@ -456,8 +456,11 @@ func bowl_zoom_info() -> Dictionary:
 		sign_id = ""
 	else:
 		level = int(v.get("levels", {}).get(_bowl_zoom, 0))
-	var box := Rect2(size.x * 0.5 - 220, size.y * 0.12, 440, size.y * 0.72)
-	var inner := box.grow_individual(-40, -BOWL_RIM_TOP, -40, -40)     # a broad rim on top carries the bowl's sign
+	# r5 (QA №9): the camera is right at the bowl — its stone runs off the bottom of the screen and fades into the dark
+	# at the sides, no framed panel over the photo
+	# (the lower 190 px stay dark: Clara's line about the bowl goes there and never covers the water line)
+	var box := Rect2(size.x * 0.5 - 300, size.y * 0.1, 600, size.y * 0.9 - 190)
+	var inner := box.grow_individual(-56, -BOWL_RIM_TOP, -56, -24)     # a broad rim on top carries the bowl's sign
 	var step := inner.size.y / 10.0
 	return {"box": box, "inner": inner, "step": step, "level": level, "water_y": inner.end.y - step * level,
 		"sign": sign_id, "numbered": bool(v.get("numbered", true)), "major": int(v.get("tick_major_every", 0))}
@@ -472,9 +475,8 @@ func _draw_bowl_zoom() -> void:
 	var box: Rect2 = z["box"]
 	var inner: Rect2 = z["inner"]
 	var water_y: float = z["water_y"]
-	_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.035, 0.03, 0.72))
+	_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.028, 0.025, 0.86))
 	var stone := STONE
-	_layer.draw_rect(Rect2(box.position + Vector2(10, 14), box.size), Color(0, 0, 0, 0.45))
 	var gran := _granite_tex()
 	if gran:
 		_layer.draw_texture_rect(gran, box, false)
@@ -494,7 +496,6 @@ func _draw_bowl_zoom() -> void:
 	# the cut: a shadow under the rim and down the left side, a lit lip at the top and at the bottom edge
 	_layer.draw_rect(Rect2(inner.position, Vector2(inner.size.x, 14)), Color(0, 0, 0, 0.38))
 	_layer.draw_rect(Rect2(inner.position, Vector2(8, inner.size.y)), Color(0, 0, 0, 0.2))
-	_layer.draw_line(box.position, Vector2(box.end.x, box.position.y), stone.lightened(0.3), 3.0)
 	_layer.draw_line(Vector2(inner.position.x, inner.end.y), inner.end, stone.lightened(0.12), 2.0)
 	if gran == null:
 		_draw_bowl_scale(_layer, z, stone.darkened(0.28))
@@ -514,6 +515,21 @@ func _draw_bowl_zoom() -> void:
 	_layer.draw_circle(hole, 10, Color(0.05, 0.045, 0.04), true, -1.0, true)
 	if gran == null and str(z["sign"]) != "":
 		SignDraw.relief(_layer, str(z["sign"]), Vector2(box.get_center().x, box.position.y + BOWL_RIM_TOP * 0.5), BOWL_RIM_TOP * 0.42, "prominent", false, stone)
+	# the stone turns away into the dark at the sides and above the rim (no hard frame edge)
+	var dark := Color(0.03, 0.028, 0.025, 0.86)
+	var clear := Color(dark, 0.0)
+	var fw := 70.0
+	for side in 2:
+		var x0 := box.position.x if side == 0 else box.end.x
+		var x1 := x0 + (fw if side == 0 else -fw)
+		_layer.draw_polygon(PackedVector2Array([Vector2(x0, box.position.y), Vector2(x1, box.position.y), Vector2(x1, box.end.y), Vector2(x0, box.end.y)]),
+			PackedColorArray([dark, clear, clear, dark]))
+	var top_band := Rect2(box.position, Vector2(box.size.x, 26))
+	_layer.draw_polygon(PackedVector2Array([top_band.position, Vector2(top_band.end.x, top_band.position.y), top_band.end, Vector2(top_band.position.x, top_band.end.y)]),
+		PackedColorArray([dark, dark, clear, clear]))
+	var bot_band := Rect2(Vector2(box.position.x, box.end.y - 22), Vector2(box.size.x, 22))
+	_layer.draw_polygon(PackedVector2Array([bot_band.position, Vector2(bot_band.end.x, bot_band.position.y), bot_band.end, Vector2(bot_band.position.x, bot_band.end.y)]),
+		PackedColorArray([clear, clear, dark, dark]))
 
 
 ## The scale marks 1…9 (every `major`-th longer on hard) and their numbers, cut in the wall.
@@ -525,7 +541,7 @@ func _draw_bowl_scale(ci: CanvasItem, z: Dictionary, stone: Color = Color(0, 0, 
 		var tick_len := 104.0 if major > 0 and k % major == 0 else 60.0
 		SignDraw.relief_line(ci, Vector2(inner.position.x + 6, y), Vector2(inner.position.x + 6 + tick_len, y), 5.0, stone)
 		if z["numbered"]:
-			SignDraw.relief_text(ci, Vector2(inner.position.x + 78, y + 11), str(k), 32, -1.0, HORIZONTAL_ALIGNMENT_LEFT, stone)
+			SignDraw.relief_text(ci, Vector2(inner.position.x + 78, y + 10), str(k), 28, -1.0, HORIZONTAL_ALIGNMENT_LEFT, stone)
 
 
 ## Carvings of the zoomed bowl on the relief layer (over the granite photo): the scale and the bowl's sign on its rim.
@@ -577,26 +593,64 @@ func _granite(r: Rect2, stone: Color) -> void:
 		_layer.draw_circle(p, 1.0 + rng.randf() * 1.6, col)
 
 
+## r5 (QA №15): the chart is a strip of paper pulled off the drum and lying on the desk in front of the device —
+## aged paper (assets/items/ticket_paper), faint red hour rules printed on it, the days and hours printed in ink on the
+## paper itself, the pen's strokes in violet ink with the time written beside each stroke (never under one).
 func _draw_gate_tape() -> void:
 	var p := Game.data.values("SNAP-GATE-TAPE", Game.state.difficulty)
-	var r := Rect2(size.x * 0.08, size.y * 0.42, size.x * 0.84, 140)
-	_layer.draw_rect(r, UiKit.IVORY)
-	_layer.draw_rect(r, UiKit.INK, false, 3.0)
+	var r := Rect2(size.x * 0.1, size.y * 0.47, size.x * 0.8, 150)     # above the line strip (Clara's remark goes under it)
 	var font := ThemeDB.fallback_font
-	# two days: 14 and 15 October, one pen mark per gate opening
+	var ink := Color(0.16, 0.13, 0.11)
+	var rule := Color(0.72, 0.36, 0.3, 0.55)
+	var pen := Color(0.3, 0.2, 0.55)
+	_layer.draw_set_transform(r.get_center(), -0.012, Vector2.ONE)
+	var lr := Rect2(-r.size * 0.5, r.size)
+	for k in 4:                                                     # its shadow on the desk
+		_layer.draw_rect(Rect2(lr.position + Vector2(4 + k * 3, 6 + k * 3), lr.size), Color(0, 0, 0, 0.12))
+	if _paper_tex == null:
+		_paper_tex = Game.data.texture("items", "ticket_paper")
+	if _paper_tex:
+		var ts := _paper_tex.get_size()
+		_layer.draw_texture_rect_region(_paper_tex, lr, Rect2(Vector2(ts.x * 0.04, ts.y * 0.1), Vector2(ts.x * 0.92, ts.y * 0.5)), Color(0.93, 0.9, 0.84))
+	else:
+		_layer.draw_rect(lr, UiKit.IVORY)
+	# the end still curls up towards the drum: darker at the right edge, a lit lip
+	var curl := 46.0
+	_layer.draw_polygon(PackedVector2Array([Vector2(lr.end.x - curl, lr.position.y), Vector2(lr.end.x, lr.position.y), lr.end, Vector2(lr.end.x - curl, lr.end.y)]),
+		PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0.3), Color(0, 0, 0, 0.3), Color(0, 0, 0, 0)]))
+	_layer.draw_line(Vector2(lr.position.x, lr.position.y + 1), Vector2(lr.end.x, lr.position.y + 1), Color(1, 1, 1, 0.25), 1.5)
+	var y_top := lr.position.y + 36.0
+	var y_bot := lr.end.y - 34.0
+	_layer.draw_line(Vector2(lr.position.x, y_top), Vector2(lr.end.x, y_top), rule, 1.0)
+	_layer.draw_line(Vector2(lr.position.x, y_bot), Vector2(lr.end.x, y_bot), rule, 1.0)
+	# two days: 14 and 15 October, one pen stroke per gate opening
 	var days := [["14", p.get("marks_14", [])], ["15", p.get("marks_15", [])]]
 	for di in 2:
-		var x0 := r.position.x + r.size.x * 0.5 * di
-		_layer.draw_line(Vector2(x0, r.position.y), Vector2(x0, r.end.y), UiKit.INK, 2.0)
-		_layer.draw_string(font, Vector2(x0 + 8, r.position.y - 10), Game.t("cu.tape_day", {"d": days[di][0]}), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, UiKit.LAMP)
+		var x0 := lr.position.x + lr.size.x * 0.5 * di
+		_layer.draw_line(Vector2(x0, lr.position.y + 4), Vector2(x0, lr.end.y - 4), Color(ink, 0.7), 2.0)
+		_layer.draw_string(font, Vector2(x0 + 10, lr.position.y + 26), Game.t("cu.tape_day", {"d": days[di][0]}), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, ink)
 		for h in range(0, 24, 3):
-			var xh := x0 + r.size.x * 0.5 * h / 24.0
-			_layer.draw_string(font, Vector2(xh + 2, r.end.y + 28), str(h), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UiKit.IVORY)
+			var xh := x0 + lr.size.x * 0.5 * h / 24.0
+			if h > 0:
+				_layer.draw_line(Vector2(xh, y_top), Vector2(xh, y_bot), rule, 1.0)
+			_layer.draw_string(font, Vector2(xh + 3, lr.end.y - 10), str(h), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(ink, 0.8))
 		var marks: Variant = days[di][1]
 		if typeof(marks) == TYPE_ARRAY:
 			for m in marks:
 				var hm := str(m).split(":")
 				var t := (float(hm[0]) + float(hm[1]) / 60.0) / 24.0
-				var xm := x0 + r.size.x * 0.5 * t
-				_layer.draw_line(Vector2(xm, r.end.y - 20), Vector2(xm, r.position.y + 20), Color("#1d3a7a"), 4.0)
-				_layer.draw_string(font, Vector2(xm - 34, r.position.y + 50), str(m), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UiKit.INK)
+				var xm := x0 + lr.size.x * 0.5 * t
+				var stroke := PackedVector2Array()
+				for k in 7:                                         # a pen stroke: slightly uneven, thicker in the middle
+					stroke.append(Vector2(xm + sin(k * 1.7 + xm) * 0.8, y_bot - 4 - (y_bot - y_top - 8) * k / 6.0))
+				_layer.draw_polyline(stroke, Color(pen, 0.9), 3.5, true)
+				_layer.draw_polyline(stroke, Color(pen.lightened(0.3), 0.4), 1.2, true)
+				var tw := font.get_string_size(str(m), HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+				var tx := xm + 7.0
+				if tx + tw > x0 + lr.size.x * 0.5 - 4.0:              # no room before the day's end: write on the left
+					tx = xm - 7.0 - tw
+				_layer.draw_string(font, Vector2(tx, y_top + 26), str(m), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, pen.darkened(0.2))
+	_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+var _paper_tex: Texture2D

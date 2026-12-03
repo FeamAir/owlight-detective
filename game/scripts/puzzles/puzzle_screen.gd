@@ -369,6 +369,12 @@ func add_reset_button(top: float = 8.0, h: float = 88.0, w: float = 200.0) -> Bu
 	_reset_btn.custom_minimum_size = Vector2(w, h)
 	_reset_btn.pressed.connect(do_reset)
 	add_child(_reset_btn)
+	# r5 (QA №21): the confidence badge never touches the button (it hung right under its bottom edge)
+	if _conf_label != null and _conf_label.anchor_top == 0.0 and _conf_label.offset_left < -w \
+			and _conf_label.offset_top < top + h + 10.0 and _conf_label.offset_bottom > top:
+		var ch := _conf_label.offset_bottom - _conf_label.offset_top
+		_conf_label.offset_top = top + h + 10.0
+		_conf_label.offset_bottom = _conf_label.offset_top + ch
 	refresh_reset()
 	return _reset_btn
 

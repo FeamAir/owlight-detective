@@ -924,10 +924,10 @@ func _process(delta: float) -> void:
 	var want: Node = self if over else _hud
 	if _sub_panel.get_parent() != want:
 		_sub_panel.reparent(want, false)
-		_sub_text.add_theme_font_size_override("normal_font_size", UiKit.FONT_UI - 4 if over else UiKit.FONT_SUB)
-		_sub_text.add_theme_font_size_override("italics_font_size", UiKit.FONT_UI - 4 if over else UiKit.FONT_SUB)
-		_sub_panel.anchor_left = 0.17 if over else 0.2
-		_sub_panel.anchor_right = 0.83 if over else 0.8
+		_sub_text.add_theme_font_size_override("normal_font_size", UiKit.FONT_UI - 6 if over else UiKit.FONT_SUB)
+		_sub_text.add_theme_font_size_override("italics_font_size", UiKit.FONT_UI - 6 if over else UiKit.FONT_SUB)
+		_sub_panel.anchor_left = 0.16 if over else 0.2
+		_sub_panel.anchor_right = 0.84 if over else 0.8
 		_sub_panel.offset_bottom = -24 - UiKit.BIG_TAP - (8 if over else 16)
 		_sub_panel.offset_top = _sub_panel.offset_bottom - (40 if over else 134)
 	if over and _sub_panel.get_index() != get_child_count() - 1:

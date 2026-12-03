@@ -14,6 +14,7 @@ var _shake := 0.0
 var _open := 0.0                # door animation 0…1 after solving
 var _readout: Label
 var ticket: TicketView
+var _tex := {}                  # textures kept alive while drawn (a freed texture renders white)
 
 
 func _build() -> void:
@@ -157,56 +158,169 @@ func _draw_box() -> void:
 	var r := _radius()
 	var sx := sin(_shake * 60.0) * 10.0 * (_shake / 0.4)
 	c.x += sx
-	# oak box with a glass door
-	var box := Rect2(c - Vector2(r * 1.35, r * 1.18), Vector2(r * 2.7, r * 2.36))
-	_dial.draw_rect(box, UiKit.WALNUT)
-	_dial.draw_rect(box, UiKit.INK, false, 6.0)
+	var font := ThemeDB.fallback_font
+	# round 5: a real oak box (assets/puzzles/box_oak), enamel dial in a brass bezel (clock_dial), paper tags
+	var box := Rect2(c - Vector2(r * 1.35, r * 1.12), Vector2(r * 2.7, r * 2.2))
+	for k in 4:                                                     # soft drop shadow on the wall
+		_dial.draw_rect(box.grow(4.0 + k * 6.0), Color(0, 0, 0, 0.16))
+	_wood(box, Color(1, 1, 1))
 	var door := box.grow(-r * 0.1)
+	_bevel(box, door, 0.16, 0.45)
+	_wood(door, Color(0.5, 0.46, 0.42))                             # the back of the box, in shadow
+	for k in 6:                                                     # inner shadow under the top and left edges
+		var w := 3.0 + k * 4.0
+		_dial.draw_rect(Rect2(door.position, Vector2(door.size.x, w)), Color(0, 0, 0, 0.09))
+		_dial.draw_rect(Rect2(door.position, Vector2(w, door.size.y)), Color(0, 0, 0, 0.07))
 	# behind the glass: hooks, faded empty tags, the key "Study"
 	for i in 5:
 		var hx := door.position.x + door.size.x * (0.14 + 0.18 * i)
 		var hy := door.position.y + door.size.y * 0.12
-		_dial.draw_circle(Vector2(hx, hy), 6, UiKit.BRASS)
-		if i == 2:
-			continue
-		_dial.draw_rect(Rect2(Vector2(hx - 12, hy + 10), Vector2(24, 34)), Color(UiKit.IVORY, 0.18))
+		if i != 2:
+			var et := Rect2(Vector2(hx - 13, hy + 10), Vector2(26, 36))
+			_dial.draw_rect(et.grow(1.5), Color(0, 0, 0, 0.25))
+			_paper(et, Color(0.55, 0.5, 0.42))
+			_dial.draw_line(Vector2(hx, hy), et.position + Vector2(13, 0), Color(0.6, 0.55, 0.45, 0.7), 1.5)
+		_brass_dot(Vector2(hx, hy), 6.0)
 	var key_p := Vector2(door.get_center().x, door.position.y + door.size.y * 0.12)
-	_dial.draw_line(key_p, key_p + Vector2(0, 70), UiKit.BRASS, 6.0)
-	_dial.draw_circle(key_p + Vector2(0, 12), 12, UiKit.BRASS)
-	var font := ThemeDB.fallback_font
-	var tag_w := font.get_string_size(Game.t("pz.gate03.key_tag"), HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 16
-	_dial.draw_rect(Rect2(key_p + Vector2(12, 40), Vector2(tag_w, 34)), UiKit.IVORY)
-	_dial.draw_string(font, key_p + Vector2(20, 64), Game.t("pz.gate03.key_tag"), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UiKit.INK)
-	# glass door (swings open after solving)
+	var steel := Color(0.62, 0.5, 0.3)
+	_dial.draw_line(key_p + Vector2(3, 3), key_p + Vector2(3, 73), Color(0, 0, 0, 0.4), 6.0)
+	_dial.draw_line(key_p, key_p + Vector2(0, 70), steel.darkened(0.25), 6.0)
+	_dial.draw_line(key_p + Vector2(-1.5, 0), key_p + Vector2(-1.5, 70), steel.lightened(0.25), 1.5)
+	_dial.draw_rect(Rect2(key_p + Vector2(0, 56), Vector2(12, 6)), steel.darkened(0.25))
+	_dial.draw_rect(Rect2(key_p + Vector2(0, 64), Vector2(9, 5)), steel.darkened(0.25))
+	_dial.draw_arc(key_p + Vector2(0, 12), 10, 0, TAU, 24, steel.darkened(0.25), 5.0)
+	_dial.draw_arc(key_p + Vector2(-1, 11), 11, PI * 0.9, PI * 1.6, 8, steel.lightened(0.3), 1.5)
+	var kt := Game.t("pz.gate03.key_tag")
+	var kfs := 18
+	var tag_w := font.get_string_size(kt, HORIZONTAL_ALIGNMENT_LEFT, -1, kfs).x + 16
+	var krect := Rect2(key_p + Vector2(12, 40), Vector2(tag_w, 30))
+	_dial.draw_rect(krect.grow(1.5), Color(0, 0, 0, 0.3))
+	_paper(krect, Color(0.95, 0.92, 0.85))
+	_dial.draw_string(font, krect.position + Vector2(8, 22), kt, HORIZONTAL_ALIGNMENT_LEFT, -1, kfs, INK_PEN)
+	# glass door (swings open after solving): a faint sheen and two diagonal reflections, brass frame
 	var glass := door
 	glass.size.x *= (1.0 - _open * 0.85)
-	_dial.draw_rect(glass, Color(0.75, 0.85, 0.9, 0.16))
-	_dial.draw_rect(glass, UiKit.BRASS.darkened(0.2), false, 4.0)
-	# the dial: brass, numbers 1–12, no minute marks
+	_dial.draw_rect(glass, Color(0.75, 0.85, 0.9, 0.07))
+	var gp := glass.position
+	var gs := glass.size
+	_dial.draw_colored_polygon(PackedVector2Array([gp + Vector2(gs.x * 0.55, 0), gp + Vector2(gs.x * 0.75, 0),
+			gp + Vector2(gs.x * 0.35, gs.y), gp + Vector2(gs.x * 0.15, gs.y)]), Color(1, 1, 1, 0.045))
+	_dial.draw_colored_polygon(PackedVector2Array([gp + Vector2(gs.x * 0.8, 0), gp + Vector2(gs.x * 0.85, 0),
+			gp + Vector2(gs.x * 0.45, gs.y), gp + Vector2(gs.x * 0.4, gs.y)]), Color(1, 1, 1, 0.05))
+	_dial.draw_rect(glass, Color(0.36, 0.27, 0.13), false, 5.0)
+	_dial.draw_rect(glass.grow(-1.5), Color(0.78, 0.62, 0.34, 0.8), false, 1.5)
+	# the dial: white enamel in a brass bezel, ink numbers 1–12, no minute marks
 	if _open < 0.5:
-		_dial.draw_circle(c, r * 0.72, UiKit.BRASS.darkened(0.1))
-		_dial.draw_arc(c, r * 0.72, 0, TAU, 72, UiKit.INK, 5.0)
+		var rb := r * 0.88                                          # outer edge of the bezel
+		for k in 4:
+			_dial.draw_circle(c + Vector2(4, 6), rb + 2.0 + k * 4.0, Color(0, 0, 0, 0.12))
+		var dt := _t("puzzles", "clock_dial")
+		if dt != null:
+			_dial.draw_texture_rect(dt, Rect2(c - Vector2(rb, rb) * 1.0, Vector2(rb, rb) * 2.0), false)
+		else:
+			_dial.draw_circle(c, rb, UiKit.BRASS.darkened(0.1))
+			_dial.draw_circle(c, rb * 0.9, UiKit.IVORY)
+		var nfs := int(r * 0.14)
 		for h in range(1, 13):
 			var a := TAU * h / 12.0
-			var p := c + Vector2(sin(a), -cos(a)) * r * 0.58
-			_dial.draw_string(font, p + Vector2(-24, 13), str(h), HORIZONTAL_ALIGNMENT_CENTER, 48, int(r * 0.13), UiKit.INK)
+			var p := c + Vector2(sin(a), -cos(a)) * r * 0.6
+			_dial.draw_string(font, p + Vector2(-30, nfs * 0.36), str(h), HORIZONTAL_ALIGNMENT_CENTER, 60, nfs, INK_PEN)
 		_draw_hand(c, ClockLockLogic.hour_angle(t), r * 0.36, 12.0, false)
 		_draw_hand(c, ClockLockLogic.minute_angle(t), r * 0.60, 7.0, true)
-		_dial.draw_circle(c, 12, UiKit.INK)
+		_brass_dot(c, 11.0)
 		# latch under the dial
-		_dial.draw_rect(Rect2(c + Vector2(-22, r * 0.8), Vector2(44, 26 + (0 if not _done else 10))), UiKit.BRASS.darkened(0.35))
-	# tag "For the guest off the train" tied to the handle
-	var tag := Rect2(box.position + Vector2(r * 0.14, box.size.y - r * 0.56), Vector2(r * 0.82, r * 0.42))
-	_dial.draw_line(tag.position + Vector2(tag.size.x * 0.5, 0), tag.position + Vector2(tag.size.x * 0.5, -r * 0.2), UiKit.IVORY, 2.0)
-	_dial.draw_rect(tag, UiKit.IVORY)
-	_dial.draw_multiline_string(font, tag.position + Vector2(10, 30), Game.t("pz.gate03.tag"), HORIZONTAL_ALIGNMENT_CENTER, tag.size.x - 20, 22, -1, UiKit.INK)
+		var lr := Rect2(c + Vector2(-22, r * 0.89), Vector2(44, 16 + (0 if not _done else 6)))
+		_dial.draw_rect(lr.grow(2.0), Color(0, 0, 0, 0.35))
+		_dial.draw_rect(lr, Color(0.55, 0.42, 0.2))
+		_dial.draw_rect(Rect2(lr.position, Vector2(lr.size.x, 4)), Color(0.85, 0.7, 0.4))
+		_dial.draw_rect(Rect2(lr.position + Vector2(0, lr.size.y - 4), Vector2(lr.size.x, 4)), Color(0.3, 0.22, 0.1))
+	# tag "For the guest off the train" tied to the handle: aged paper, a string, handwriting in ink
+	var tag := Rect2(box.position + Vector2(r * 0.12, box.size.y - r * 0.5), Vector2(r * 0.86, r * 0.42))
+	var knot := tag.position + Vector2(tag.size.x * 0.5, -r * 0.18)
+	_dial.draw_line(knot, tag.position + Vector2(tag.size.x * 0.5, 8), Color(0.75, 0.68, 0.55), 2.0)
+	_brass_dot(knot, 4.0)
+	_dial.draw_set_transform(tag.get_center(), -0.04, Vector2.ONE)
+	var lt := Rect2(-tag.size * 0.5, tag.size)
+	_dial.draw_rect(Rect2(lt.position + Vector2(4, 5), lt.size), Color(0, 0, 0, 0.35))
+	_paper(lt, Color(0.97, 0.94, 0.86))
+	_dial.draw_circle(Vector2(0, lt.position.y + 8), 4.0, Color(0.25, 0.2, 0.15))
+	var txt := Game.t("pz.gate03.tag")
+	var tw := lt.size.x - 16
+	var tfs := UiKit.fit_font_size(txt, tw, lt.size.y - 18, 22, 13, font)
+	var th := UiKit.text_height(txt, tw, tfs, font) / 1.08
+	_dial.draw_multiline_string(font, Vector2(lt.position.x + 8, 8 + (lt.size.y - 8 - th) * 0.5 + lt.position.y + tfs * 0.95),
+			txt, HORIZONTAL_ALIGNMENT_CENTER, tw, tfs, -1, INK_PEN)
+	_dial.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+const INK_PEN := Color(0.13, 0.11, 0.1)
+
+
+func _t(kind: String, n: String) -> Texture2D:
+	if not _tex.has(n):
+		_tex[n] = Game.data.texture(kind, n)
+	return _tex[n]
+
+
+func _wood(r: Rect2, mod: Color) -> void:
+	var tex := _t("puzzles", "box_oak")
+	if tex == null:
+		_dial.draw_rect(r, UiKit.WALNUT * mod)
+		return
+	var ts := tex.get_size()
+	var src := Rect2(Vector2(fmod(r.position.x, ts.x - r.size.x * 0.8), fmod(r.position.y * 0.5, ts.y * 0.3)),
+			Vector2(minf(r.size.x * 0.8, ts.x), minf(r.size.y * 0.8, ts.y * 0.7)))
+	_dial.draw_texture_rect_region(tex, r, src, mod)
+
+
+func _paper(r: Rect2, mod: Color) -> void:
+	var tex := _t("items", "ticket_paper")
+	if tex == null:
+		_dial.draw_rect(r, UiKit.IVORY * mod)
+		return
+	var ts := tex.get_size()
+	var src := Rect2(Vector2(ts.x * 0.3, ts.y * 0.3), Vector2(minf(r.size.x * 1.5, ts.x * 0.5), minf(r.size.y * 1.5, ts.y * 0.5)))
+	_dial.draw_texture_rect_region(tex, r, src, mod)
+
+
+## Frame bevel between the outer box edge and the door opening: light on top/left, dark on bottom/right.
+func _bevel(outer: Rect2, inner: Rect2, lit: float, dark: float) -> void:
+	var o0 := outer.position
+	var o1 := outer.end
+	var i0 := inner.position
+	var i1 := inner.end
+	_dial.draw_colored_polygon(PackedVector2Array([o0, Vector2(o1.x, o0.y), Vector2(i1.x, i0.y), i0]), Color(1, 0.9, 0.75, lit))
+	_dial.draw_colored_polygon(PackedVector2Array([o0, i0, Vector2(i0.x, i1.y), Vector2(o0.x, o1.y)]), Color(1, 0.9, 0.75, lit * 0.5))
+	_dial.draw_colored_polygon(PackedVector2Array([Vector2(o0.x, o1.y), Vector2(i0.x, i1.y), i1, o1]), Color(0, 0, 0, dark))
+	_dial.draw_colored_polygon(PackedVector2Array([Vector2(o1.x, o0.y), o1, i1, Vector2(i1.x, i0.y)]), Color(0, 0, 0, dark * 0.6))
+	_dial.draw_rect(outer, Color(0, 0, 0, 0.6), false, 2.0)
+	_dial.draw_rect(inner, Color(0, 0, 0, 0.5), false, 2.0)
+
+
+func _brass_dot(p: Vector2, rad: float) -> void:
+	_dial.draw_circle(p + Vector2(1.5, 2), rad, Color(0, 0, 0, 0.4))
+	_dial.draw_circle(p, rad, Color(0.5, 0.38, 0.17))
+	_dial.draw_circle(p + Vector2(-rad * 0.2, -rad * 0.2), rad * 0.7, Color(0.78, 0.62, 0.32))
+	_dial.draw_circle(p + Vector2(-rad * 0.35, -rad * 0.35), rad * 0.25, Color(1, 0.92, 0.7, 0.8))
 
 
 func _draw_hand(c: Vector2, ang: float, length: float, width: float, owl: bool) -> void:
+	# blued steel hands with a thin highlight and a shadow on the enamel
 	var dir := Vector2(sin(ang), -cos(ang))
+	var nrm := Vector2(-dir.y, dir.x)
+	var blue := Color(0.09, 0.11, 0.17)
 	var tip := c + dir * length
-	_dial.draw_line(c - dir * 18.0, tip, UiKit.INK, width)
+	for pass_i in 2:
+		var off := Vector2(3, 4) if pass_i == 0 else Vector2.ZERO
+		var col := Color(0, 0, 0, 0.28) if pass_i == 0 else blue
+		var tail := c - dir * 18.0 + off
+		var t2 := tip + off
+		_dial.draw_colored_polygon(PackedVector2Array([tail + nrm * width * 0.5, t2 + nrm * width * 0.25,
+				t2 - nrm * width * 0.25, tail - nrm * width * 0.5]), col)
+		if owl:
+			SignDraw.draw(_dial, "owl", t2, 20, col, col)
+		else:
+			_dial.draw_circle(t2, width * 0.9, col)
+	_dial.draw_line(c + nrm * width * 0.2, tip + nrm * width * 0.1, Color(0.45, 0.55, 0.75, 0.55), 1.5)
 	if owl:
-		SignDraw.draw(_dial, "owl", tip, 20, UiKit.INK, UiKit.BRASS.lightened(0.2))
-	else:
-		_dial.draw_circle(tip, width * 0.9, UiKit.INK)
+		SignDraw.draw(_dial, "owl", tip, 20, blue, Color(0.8, 0.66, 0.36))

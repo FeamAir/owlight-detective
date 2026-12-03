@@ -255,7 +255,7 @@ func _place_tip() -> void:
 	var w := right - left
 	var fs := UiKit.fit_font_size(_tip.text, w - 70.0, 66.0, 24, 18)
 	_tip.add_theme_font_size_override("font_size", fs)
-	_tip.position = Vector2(left, BAND_H + 46.0)
+	_tip.position = Vector2(left, BAND_H + 60.0)      # r5 (QA №21): a clear gap under the task line
 	_tip.custom_minimum_size = Vector2(w, 0.0)      # the wrap width first, then the height follows the text
 	_tip.size = Vector2(w, 0.0)
 	_tip.reset_size()
@@ -439,9 +439,33 @@ func _place_look() -> void:
 	_loupe_pic.size = Vector2(r, r) * 2.0
 	_look_label.add_theme_font_size_override("font_size", UiKit.FONT_UI - 2)
 	_look_panel.reset_size()
-	var pw: float = maxf(_look_panel.size.x, 560.0)
-	var px := clampf(centre.x - pw * 0.5, 8.0, sz.x - pw - 8.0)
-	_look_panel.position = Vector2(px, minf(centre.y + r + 8.0, sz.y - _look_panel.size.y - 4.0))
+	_look_panel.position = look_spot(centre, r, Vector2(maxf(_look_panel.size.x, 560.0), _look_panel.size.y))
+
+
+## r5 (QA №14): where the remark goes while looking — of the spots round the loupe and the scene's lower corners, the one
+## that covers least of the scene's things (the main one ×4, see intro_cover) and never the loupe itself.
+func look_spot(centre: Vector2, r: float, psz: Vector2) -> Vector2:
+	var sz := _scene.size
+	var top := BAND_H + 100.0
+	var loupe := Rect2(centre - Vector2(r, r), Vector2(r, r) * 2.0)
+	var cands: Array = [
+		Vector2(centre.x - psz.x * 0.5, centre.y + r + 8.0), Vector2(centre.x - psz.x * 0.5, centre.y - r - 8.0 - psz.y),
+		Vector2(loupe.position.x - psz.x - 12.0, centre.y - psz.y * 0.5), Vector2(loupe.end.x + 12.0, centre.y - psz.y * 0.5),
+		Vector2(16.0, sz.y - psz.y - 8.0), Vector2(sz.x - psz.x - 16.0, sz.y - psz.y - 8.0),
+		Vector2(16.0, top), Vector2(sz.x - psz.x - 16.0, top),
+	]
+	var best := Vector2.ZERO
+	var best_cost := INF
+	for c0: Vector2 in cands:
+		var c := Vector2(clampf(c0.x, 8.0, sz.x - psz.x - 8.0), clampf(c0.y, top, sz.y - psz.y - 4.0))
+		var rc := Rect2(c, psz)
+		var cost := intro_cover(rc)
+		if rc.intersects(loupe):
+			cost += rc.intersection(loupe).get_area() * 8.0
+		if cost < best_cost - 0.5:
+			best_cost = cost
+			best = c
+	return best
 
 
 func _draw_loupe() -> void:

@@ -276,18 +276,29 @@ func _label_rect(p: Vector2, sz: Vector2, bounds: Rect2, taken: Array) -> Rect2:
 		Rect2(p + Vector2(-MARKER_R - 8.0 - sz.x, -sz.y * 0.5), sz),
 		Rect2(p + Vector2(-sz.x * 0.5, -MARKER_R - 6.0 - sz.y), sz),
 		Rect2(p + Vector2(-sz.x * 0.5, MARKER_R + 6.0), sz),
+		# r5 (QA №28): marks close together — further up / down, at the sides
+		Rect2(p + Vector2(-MARKER_R - 8.0 - sz.x, -MARKER_R - 10.0 - sz.y), sz),
+		Rect2(p + Vector2(-MARKER_R - 8.0 - sz.x, MARKER_R + 10.0), sz),
+		Rect2(p + Vector2(MARKER_R + 8.0, -MARKER_R - 10.0 - sz.y), sz),
+		Rect2(p + Vector2(MARKER_R + 8.0, MARKER_R + 10.0), sz),
+		Rect2(p + Vector2(-sz.x * 0.5, -MARKER_R - 20.0 - sz.y * 2.0), sz),
 	]
-	for cand in cands:
-		if not bounds.encloses(cand):
-			continue
-		var free := true
-		for t in taken:
-			if cand.intersects(t):
-				free = false
-				break
-		if free:
+	var best: Rect2 = cands[0]
+	var best_cost := INF
+	for cand: Rect2 in cands:
+		var cost := 0.0 if bounds.encloses(cand) else 1e6
+		for t: Rect2 in taken:
+			if t.has_point(p):
+				continue                              # its own marker
+			var g := cand.grow(10.0)                  # a clear gap between labels, not just «not overlapping»
+			if g.intersects(t):
+				cost += g.intersection(t).get_area() + 1000.0
+		if cost == 0.0:
 			return cand
-	return cands[0]
+		if cost < best_cost:
+			best_cost = cost
+			best = cand
+	return best
 
 
 ## Visited viewpoint under a point (tests), "" if none.

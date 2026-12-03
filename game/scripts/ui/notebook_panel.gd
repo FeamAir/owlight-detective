@@ -467,11 +467,18 @@ func _people() -> void:
 			if Game.state.cond_ok(fk.get("when")):
 				facts.append(Game.t(str(fk["key"])))
 		var head := HBoxContainer.new()            # everyone met is listed — the mark is the player's own
-		head.add_child(UiKit.label(Game.t(p["name_key"]), UiKit.FONT_SUB, UiKit.WALNUT))
+		head.add_theme_constant_override("separation", 24)
+		var nl := UiKit.label(Game.t(p["name_key"]), UiKit.FONT_SUB, UiKit.WALNUT)
+		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL     # r5 (QA №6): a wrapped label in an HBox needs width
+		nl.custom_minimum_size.x = 240
+		nl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		head.add_child(nl)
 		if pid != "TARN":
 			var on := Game.state.has("suspect." + pid)
 			var sb := UiKit.button(("◉ " if on else "○ ") + Game.t("nb.suspect"), 0.0)
 			sb.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+			sb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			sb.custom_minimum_size = Vector2(260, UiKit.TAP)
 			sb.pressed.connect(func() -> void:
 				if Game.state.has("suspect." + pid):
 					Game.state.flags.erase("suspect." + pid)

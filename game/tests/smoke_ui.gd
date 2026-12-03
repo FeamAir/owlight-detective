@@ -1095,6 +1095,9 @@ func _run() -> void:
 		await _frames(2)
 		_expect(cmp.tape_scroll_x() < sx, "GATE-02: date chip «14» scrolls the tape back")
 		await _shot("gate02_sheet_day14")
+		# r5 (QA №7): the weather log (3 rows) now fits whole; the bridge notes (5–7 rows) are the list that scrolls
+		cmp._show_doc("notes")
+		await _frames(3)
 		var sel_before: Array = cmp.selected.duplicate()
 		await _check_scroll(_find(cmp, "TouchScroll"), "GATE-02 «Записи с мостков»")
 		_expect(cmp.selected == sel_before, "GATE-02: scrolling the list marks nothing: %s" % str(cmp.selected))

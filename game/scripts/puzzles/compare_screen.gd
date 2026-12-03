@@ -140,7 +140,7 @@ func _build() -> void:
 		tab_row.add_child(tb)
 		_tabs[d] = tb
 	var sc := TouchScroll.new()
-	sc.offset_left = 264; sc.offset_right = 1150; sc.offset_top = top + 70; sc.anchor_bottom = 1.0; sc.offset_bottom = -12
+	sc.offset_left = 264; sc.offset_right = 1150; sc.offset_top = top + 70; sc.anchor_bottom = 1.0; sc.offset_bottom = -6
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(sc)
 	_rows = VBoxContainer.new()
@@ -171,9 +171,20 @@ func _build() -> void:
 
 func _ready() -> void:
 	super._ready()
-	add_reset_button()
+	# r5 (QA №7): «Сбросить» and «Уверенность» sit in the day-chip row under the tape, not on it; the card hangs
+	# from the very top (over the form header), so the rain and wind lines stay visible
+	var rb := add_reset_button(12.0 + _tape_h, CHIP_H, 200.0)
+	rb.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+	for st in ["normal", "hover", "pressed", "disabled"]:
+		rb.add_theme_stylebox_override(st, _compact(UiKit.INK, UiKit.BRASS, 2))
+	if _conf_label != null:
+		_conf_label.anchor_left = 0.0; _conf_label.anchor_right = 0.0
+		_conf_label.offset_left = 24; _conf_label.offset_right = 24 + 300    # short of the 6 day chips on hard
+		_conf_label.offset_top = 12.0 + _tape_h + 6.0; _conf_label.offset_bottom = 12.0 + _tape_h + CHIP_H - 6.0
+		_conf_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_conf_label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_card_at_top = true
-	_card_top = 296.0                 # over the wind band: the dates, the ticks and the rain stay visible
+	_card_top = 10.0
 	_place_card()
 	tutorial_once("UI-TUT-09")
 
@@ -262,8 +273,8 @@ func _show_doc(d: String) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
-		b.custom_minimum_size.y = 64
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
+		b.custom_minimum_size.y = 46                 # r5 (QA №7): three rows fit without a cut
 		if bool(row["selectable"]):
 			b.pressed.connect(toggle.bind(id))
 			b.set_meta("sfx", "")            # toggle sounds itself (pen_mark)
@@ -275,7 +286,7 @@ func _show_doc(d: String) -> void:
 		h.add_child(b)
 		if sketches:
 			var sk := Control.new()
-			sk.custom_minimum_size = Vector2(120, 56)
+			sk.custom_minimum_size = Vector2(120, 46)
 			sk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			sk.draw.connect(_draw_sketch.bind(sk, id))
 			h.add_child(sk)
@@ -560,7 +571,10 @@ func _draw_tape() -> void:
 		var hx := maxf(_x(mid), _x(_t0)) + 14.0
 		if hx < _x(_t1) - 200.0:
 			var title := Game.t("pz.gate02.sheet.title")
-			var station := Game.t("pz.gate02.sheet.station", {"station": str(_v.get("sheet_station", ""))})
+			var sname := str(_v.get("sheet_station", ""))
+			if sname == Game.data.ui("pz.gate02.sheet.station_owl_hill", "ru", {}):   # r5 (QA №8): values hold the RU name
+				sname = Game.t("pz.gate02.sheet.station_owl_hill")
+			var station := Game.t("pz.gate02.sheet.station", {"station": sname})
 			var tw := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
 			var sw2 := font.get_string_size(station, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
 			_tape.draw_rect(Rect2(Vector2(hx - 6.0, Y_HEAD), Vector2(tw + sw2 + 44.0, 30)), Color(PRINT, 0.8), false, 1.5)

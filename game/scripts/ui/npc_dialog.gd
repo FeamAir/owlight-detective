@@ -15,6 +15,8 @@ var _menu: PanelContainer
 var _list: VBoxContainer
 var _bye: Button                  # the farewell: always on screen, under the scrolling list
 var _tut: Label
+var _more: Control                # r5 (QA №27): «there is more below» — a fade and an arrow over the list's lower edge
+var _topics_sc: ScrollContainer
 var _portraits := {}              # speaker → PortraitView (the painting, or the vector draft without one)
 var _box: DialogueBox
 var _farewell_done := false
@@ -153,8 +155,25 @@ func _build_menu() -> void:
 	v.add_child(sc)
 	_list = VBoxContainer.new()
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list.add_theme_constant_override("separation", 10)
+	_list.add_theme_constant_override("separation", 8)
 	sc.add_child(_list)
+	_topics_sc = sc
+	_more = Control.new()
+	_more.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_more.draw.connect(func() -> void:
+		var w := _more.size.x
+		var h := _more.size.y
+		var clear := Color(UiKit.LAKE_DUSK, 0.0)
+		var solid := Color(UiKit.LAKE_DUSK, 0.96)
+		_more.draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w, h), Vector2(0, h)]),
+			PackedColorArray([clear, clear, solid, solid]))
+		var c := Vector2(w * 0.5, h - 18)
+		_more.draw_colored_polygon(PackedVector2Array([c + Vector2(-16, -8), c + Vector2(16, -8), c + Vector2(0, 8)]), UiKit.LAMP))
+	_more.visible = false
+	add_child(_more)
+	sc.resized.connect(_update_more)
+	sc.get_v_scroll_bar().value_changed.connect(func(_v: float) -> void: _update_more())
+	sc.get_v_scroll_bar().changed.connect(_update_more)
 	_bye = UiKit.button("", 0.0, true)
 	_bye.custom_minimum_size.y = UiKit.BIG_TAP
 	_bye.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -182,7 +201,7 @@ func _show_menu() -> void:
 		elif NpcLogic.is_new(Game.state, tid):
 			text += "   • " + Game.t("UI-TOPIC-NEW")
 		var b := UiKit.button(text)
-		b.custom_minimum_size.y = UiKit.BIG_TAP
+		b.custom_minimum_size.y = UiKit.TAP          # r5 (QA №27): four topics fit above «Спасибо» without a cut
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		if heard:
@@ -194,6 +213,19 @@ func _show_menu() -> void:
 	_bye.text = Game.t(str(fw.get("label", "btn.back")))
 	NpcLogic.mark_shown(Game.state, dialog_id)
 	_menu.visible = true
+	_update_more.call_deferred()
+
+
+## The «more below» fade sits over the lower 56 px of the topic list while the list can still scroll down.
+func _update_more() -> void:
+	if _more == null or _topics_sc == null:
+		return
+	var bar := _topics_sc.get_v_scroll_bar()
+	var r := _topics_sc.get_global_rect()
+	_more.position = Vector2(r.position.x, r.end.y - 56.0) - get_global_rect().position
+	_more.size = Vector2(r.size.x - 24.0, 56.0)
+	_more.visible = _menu.visible and bar.max_value - bar.page - bar.value > 8.0
+	_more.queue_redraw()
 
 
 ## Topic IDs on the menu now (tests).
@@ -222,6 +254,7 @@ func choose(tid: String) -> void:
 		return
 	state = "topic"
 	_menu.visible = false
+	_more.visible = false
 	_play(Array(t.get("lines", [])), func() -> void:
 		given.append_array(NpcLogic.finish_topic(Game.state, dialog_id, tid))
 		Game.state_changed.emit()
@@ -233,6 +266,7 @@ func say_farewell() -> void:
 		return
 	state = "farewell"
 	_menu.visible = false
+	_more.visible = false
 	var lines := NpcLogic.farewell_lines(Game.state, dialog_id)
 	_play(lines, func() -> void:
 		_on_end = NpcLogic.finish_farewell(Game.state, dialog_id)

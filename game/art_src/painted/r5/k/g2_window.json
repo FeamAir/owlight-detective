@@ -1,0 +1,4 @@
+{"vp": "VP-GATE-2", "name": "окно: без серого пятна, живой вид", "yaw": 54, "pitch": 5, "fov": 50, "px": 1024,
+ "prompt": "Remove the dark grey round blot over the upper right of the window and the pale oval spot on the bricks above the window. Through the window glass show a real photograph of autumn hills and trees in soft evening light. Keep the room, the window frame, the lamp and the glass case exactly the same.",
+ "seed": 31, "boxes": [[290, 40, 1000, 740]], "diff_thr": 14, "grow": 10, "soft": 5,
+ "dir": "/home/user/owlight-detective/game/art_src/painted/r5/k/g2_window"}

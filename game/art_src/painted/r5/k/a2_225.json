@@ -1,0 +1,4 @@
+{"vp": "VP-ALLEY-2", "name": "ровная резкость на стыке, без тёмной полосы на дорожке", "yaw": 230, "pitch": -2, "fov": 62, "px": 1024,
+ "prompt": "Make the whole picture equally sharp and detailed, and remove the dark vertical streak on the paved path. Keep every object, its shape and position exactly the same.",
+ "seed": 71, "boxes": [[0, 380, 1024, 1024]], "keep_all_in": [[60, 420, 964, 1000]], "diff_thr": 8, "grow": 8, "soft": 16, "lowfreq": 20,
+ "dir": "/home/user/owlight-detective/game/art_src/painted/r5/k/a2_225"}
