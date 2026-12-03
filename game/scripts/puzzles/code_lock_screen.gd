@@ -136,17 +136,44 @@ func _draw_plate() -> void:
 	_plate.draw_rect(r, UiKit.BRASS.darkened(0.15))
 	_plate.draw_rect(r, UiKit.INK, false, 6.0)
 	_plate.draw_rect(r.grow(-14), UiKit.LAMP.darkened(0.25), false, 2.0)
-	# engraving: little pillars with bowls, one above each drum (detail layer, count = drums)
+	# engraving (slice-01-spec 5.1, values `engraving`): a little pillar with a medallion and a bowl on top over each
+	# drum. signs (easy) — the pillar's own sign in its medallion, as on the gate; blank_medallions (normal, hard) —
+	# the gate in profile (low, high, high, low pillar), the medallions empty: «put the sign from the gate here».
 	var n := _digits.size()
+	var signs := str(_v.get("engraving", "blank_medallions")) == "signs"
+	var pillars: Array = _v.get("pillars", [])
+	var profile := [0.8, 1.0, 1.0, 0.8] if n == 4 and not signs else []
 	for i in n:
 		var x := 80.0 + i * 180.0 + 90.0
-		_plate.draw_rect(Rect2(Vector2(x - 14, 70), Vector2(28, 70)), Color(0, 0, 0, 0), false, 3.0)
-		_plate.draw_line(Vector2(x - 14, 70), Vector2(x - 14, 140), UiKit.INK, 3.0)
-		_plate.draw_line(Vector2(x + 14, 70), Vector2(x + 14, 140), UiKit.INK, 3.0)
-		_plate.draw_arc(Vector2(x, 58), 30, 0, PI, 16, UiKit.INK, 3.0)
-		_plate.draw_line(Vector2(x - 30, 58), Vector2(x + 30, 58), UiKit.INK, 3.0)
+		var hh := 96.0 * (float(profile[i]) if i < profile.size() else 1.0)
+		var base := 158.0
+		var top := base - hh
+		_engrave_line(Vector2(x - 22, top), Vector2(x - 22, base))
+		_engrave_line(Vector2(x + 22, top), Vector2(x + 22, base))
+		_engrave_line(Vector2(x - 28, top), Vector2(x + 28, top))          # the cap
+		_engrave_line(Vector2(x - 30, base), Vector2(x + 30, base))        # the plinth
+		# the bowl on the cap
+		_engrave_arc(Vector2(x, top - 18), 24.0, 0.0, PI)
+		_engrave_line(Vector2(x - 24, top - 18), Vector2(x + 24, top - 18))
+		# the medallion
+		var mc := Vector2(x, top + 30)
+		_engrave_arc(mc, 16.0, 0.0, TAU)
+		if signs:
+			var sign_id: String = str(pillars[i]) if i < pillars.size() else "lantern"
+			SignDraw.glyph(_plate, sign_id, mc, 21.0, UiKit.INK, UiKit.BRASS.darkened(0.15))
 	if _done:
 		_plate.draw_rect(Rect2(Vector2(r.size.x - 70, r.size.y * 0.5 - 20), Vector2(50, 40)), UiKit.INK)
+
+
+## A line cut into the brass: the dark groove and its lit lower lip.
+func _engrave_line(a: Vector2, b: Vector2) -> void:
+	_plate.draw_line(a + Vector2(1.2, 1.6), b + Vector2(1.2, 1.6), UiKit.BRASS.lightened(0.3), 3.0, true)
+	_plate.draw_line(a, b, UiKit.INK, 3.0, true)
+
+
+func _engrave_arc(c: Vector2, r: float, a0: float, a1: float) -> void:
+	_plate.draw_arc(c + Vector2(1.2, 1.6), r, a0, a1, 24, UiKit.BRASS.lightened(0.3), 3.0, true)
+	_plate.draw_arc(c, r, a0, a1, 24, UiKit.INK, 3.0, true)
 
 
 func _draw_drum(d: Control, i: int) -> void:

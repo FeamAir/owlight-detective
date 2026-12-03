@@ -20,10 +20,10 @@ viewpoints:
     patches: [ { id: gatehouse_door_open, when: solved.PZ-GATE-01 } ]
     readability_test: { date: null, missed: [] }
     overlays:
-      - { id: medallion_1, kind: sign, yaw: 330, pitch: 8.4, size_deg: 5.2, sign: { from: PZ-GATE-01.pillars, index: 0, missing: lantern } }
-      - { id: medallion_2, kind: sign, yaw: 348.5, pitch: 9.5, size_deg: 5.9, sign: { from: PZ-GATE-01.pillars, index: 1, missing: lantern } }
-      - { id: medallion_3, kind: sign, yaw: 11.5,  pitch: 9.5, size_deg: 5.9, sign: { from: PZ-GATE-01.pillars, index: 2, missing: lantern } }
-      - { id: medallion_4, kind: sign, yaw: 30,  pitch: 8.4, size_deg: 5.2, sign: { from: PZ-GATE-01.pillars, index: 3, missing: lantern } }
+      - { id: medallion_1, kind: sign, yaw: 329.4, pitch: 9.5, size_deg: 5.2, sign: { from: PZ-GATE-01.pillars, index: 0, missing: lantern } }
+      - { id: medallion_2, kind: sign, yaw: 347.5, pitch: 11.8, size_deg: 5.9, sign: { from: PZ-GATE-01.pillars, index: 1, missing: lantern } }
+      - { id: medallion_3, kind: sign, yaw: 11,  pitch: 11.8, size_deg: 5.9, sign: { from: PZ-GATE-01.pillars, index: 2, missing: lantern } }
+      - { id: medallion_4, kind: sign, yaw: 28.5,  pitch: 11.4, size_deg: 5.2, sign: { from: PZ-GATE-01.pillars, index: 3, missing: lantern } }
   - id: VP-GATE-2
     location: LOC-GATE
     panorama: pan_gate_n2_day

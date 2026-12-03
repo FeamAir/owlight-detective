@@ -46,5 +46,7 @@ func add_title(text: String) -> Label:
 	l.offset_top = 24
 	l.offset_bottom = 90
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_color_override("font_outline_color", Color(UiKit.INK, 0.9))     # readable over a bright painted sky
+	l.add_theme_constant_override("outline_size", 10)
 	add_child(l)
 	return l

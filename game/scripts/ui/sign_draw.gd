@@ -73,12 +73,13 @@ static func light(mul: float, add: float = 0.0, a: float = 1.0) -> Color:
 
 
 ## Relief look by level (values `medallions`): prominent — the easy and normal levels («заметнее стилем, не
-## размером»: a brighter worn face, deeper edges and a worn light rim round the medallion); standard — hard.
+## размером»: the face worn a little lighter, deeper and sharper edges); standard — hard: a low, weathered relief.
+## Never a disc or a ring of its own — the medallion is the painter's.
 static func relief_style(style: String) -> Dictionary:
 	if style == "prominent":
-		return {"face": light(1.55, 0.07), "lit": light(1.95, 0.16), "shadow": light(0.32), "cut": light(0.45),
-			"rim": light(1.35, 0.05), "depth": 0.085}
-	return {"face": light(1.22, 0.02), "lit": light(1.55, 0.06), "shadow": light(0.5), "cut": light(0.62),
+		return {"face": light(1.26, 0.03), "lit": light(1.75, 0.09), "shadow": light(0.36), "cut": light(0.45),
+			"rim": Color(0, 0, 0, 0), "depth": 0.085}
+	return {"face": light(1.12, 0.035), "lit": light(1.45, 0.07), "shadow": light(0.55), "cut": light(0.62),
 		"rim": Color(0, 0, 0, 0), "depth": 0.06}
 
 
@@ -143,10 +144,14 @@ static func glyph(ci: CanvasItem, sign_id: String, c: Vector2, r: float, ink: Co
 		"moon":
 			ci.draw_colored_polygon(crescent(c, r * 0.62, c + Vector2(r * 0.3, -r * 0.12), r * 0.52), ink)
 		"owl":
-			ci.draw_circle(c + Vector2(0, r * 0.1), r * 0.62, ink, true, -1.0, true)
+			var body := PackedVector2Array()                # an owl sitting: taller than wide, not a disc
+			for i in 32:
+				var a := TAU * i / 32.0
+				body.append(c + Vector2(cos(a) * r * 0.48, r * 0.08 + sin(a) * r * 0.64))
+			ci.draw_colored_polygon(body, ink)
 			for s in [-1.0, 1.0]:
-				ci.draw_colored_polygon(PackedVector2Array([c + Vector2(s * r * 0.15, -r * 0.4), c + Vector2(s * r * 0.5, -r * 0.75), c + Vector2(s * r * 0.5, -r * 0.3)]), ink)
-				ci.draw_circle(c + Vector2(s * r * 0.25, -r * 0.05), r * 0.17, cut, true, -1.0, true)
+				ci.draw_colored_polygon(PackedVector2Array([c + Vector2(s * r * 0.12, -r * 0.45), c + Vector2(s * r * 0.42, -r * 0.78), c + Vector2(s * r * 0.44, -r * 0.3)]), ink)
+				ci.draw_circle(c + Vector2(s * r * 0.2, -r * 0.12), r * 0.15, cut, true, -1.0, true)
 			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.08, r * 0.12), c + Vector2(r * 0.08, r * 0.12), c + Vector2(0, r * 0.3)]), cut)
 		"gear":
 			var teeth := 8
@@ -172,30 +177,37 @@ static func glyph(ci: CanvasItem, sign_id: String, c: Vector2, r: float, ink: Co
 			draw(ci, sign_id, c, r, ink)
 
 
-## Crescent = disc (c1, r1) minus disc (c2, r2), as one polygon (no painting over with a background colour).
-static func crescent(c1: Vector2, r1: float, c2: Vector2, r2: float, n: int = 48) -> PackedVector2Array:
-	var outer: Array = []
-	for i in n:
-		var p := c1 + Vector2.from_angle(TAU * i / n) * r1
-		outer.append([p, p.distance_to(c2) > r2])
-	var start := 0
-	for i in n:
-		if outer[i][1] and not outer[(i - 1 + n) % n][1]:
-			start = i
-			break
+## Crescent = disc (c1, r1) minus disc (c2, r2), as one polygon (no painting over with a background colour):
+## the outer arc between the two crossing points that lies outside disc 2, back along the arc of disc 2 inside disc 1.
+static func crescent(c1: Vector2, r1: float, c2: Vector2, r2: float, n: int = 40) -> PackedVector2Array:
+	var dv := c2 - c1
+	var d := dv.length()
 	var pts := PackedVector2Array()
-	for k in n:
-		var e: Array = outer[(start + k) % n]
-		if e[1]:
-			pts.append(e[0])
-	# back along the inner disc, inside the outer one, from the last point to the first
-	var a0 := (pts[pts.size() - 1] - c2).angle()
-	var a1 := (pts[0] - c2).angle()
-	var span := fposmod(a1 - a0, TAU)
-	if (c2 + Vector2.from_angle(a0 + span * 0.5) * r2).distance_to(c1) > r1:
-		span -= TAU                     # that way runs outside the outer disc: take the other one
-	for k in range(1, n):
-		var p := c2 + Vector2.from_angle(a0 + span * k / n) * r2
-		if p.distance_to(c1) <= r1 + 0.5:
-			pts.append(p)
+	if d <= 0.0001 or d >= r1 + r2 or d <= absf(r1 - r2):
+		for i in n:                                   # no crossing: the plain disc
+			pts.append(c1 + Vector2.from_angle(TAU * i / n) * r1)
+		return pts
+	var a := (r1 * r1 - r2 * r2 + d * d) / (2.0 * d)
+	var h := sqrt(maxf(r1 * r1 - a * a, 0.0))
+	var m := c1 + dv / d * a
+	var perp := Vector2(-dv.y, dv.x) / d
+	var i1 := m + perp * h
+	var i2 := m - perp * h
+	pts.append_array(_arc(c1, r1, i1, i2, c2, r2, false, n))
+	pts.append_array(_arc(c2, r2, i2, i1, c1, r1, true, n).slice(1, -1))
 	return pts
+
+
+## Points of the arc of circle (c, r) from p to q (both ends included), going the way whose middle is outside
+## (inside = false) or inside (inside = true) the other circle (oc, orad).
+static func _arc(c: Vector2, r: float, p: Vector2, q: Vector2, oc: Vector2, orad: float, inside: bool, n: int) -> PackedVector2Array:
+	var a0 := (p - c).angle()
+	var span := fposmod((q - c).angle() - a0, TAU)
+	var mid_in := (c + Vector2.from_angle(a0 + span * 0.5) * r).distance_to(oc) < orad
+	if mid_in != inside:
+		span -= TAU
+	var out := PackedVector2Array()
+	var k := maxi(4, int(n * absf(span) / TAU))
+	for i in k + 1:
+		out.append(c + Vector2.from_angle(a0 + span * i / k) * r)
+	return out

@@ -280,6 +280,12 @@ func _advance() -> void:
 		_next()
 
 
+## Shifts the log button left by `dx` (a screen that puts its own button in the top right corner).
+func move_log_button(dx: float) -> void:
+	_log_btn.offset_left += dx
+	_log_btn.offset_right += dx
+
+
 func _open_log() -> void:
 	var log_panel := LogPanel.new()
 	add_child(log_panel)

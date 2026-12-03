@@ -29,6 +29,7 @@ func _ready() -> void:
 		b.offset_left = -324; b.offset_right = -24; b.offset_top = 24; b.offset_bottom = 24 + UiKit.BIG_TAP
 		b.pressed.connect(skip)
 		add_child(b)
+		box.move_log_button(-340.0)        # «Журнал реплик» steps left of «Пропустить» (they overlapped)
 	box.play(lines, "portraits")
 
 

@@ -146,12 +146,13 @@ func _v() -> Dictionary:
 const PILLAR_MEDALLIONS := [Vector2(0.1731, 0.3944), Vector2(0.3812, 0.3944), Vector2(0.6088, 0.3931), Vector2(0.8075, 0.3931)]
 const MEDALLION_R := 0.068
 ## cu_alley_fountain: the four bowls clockwise from the alley side (the camera stands on the alley): front left, back
-## left, back right, front right. tap — the bowl's centre and touch radius; sign — on the front of its stone wall.
+## left, back right, front right. tap — the bowl's centre and touch radius; sign — on the part of its stone wall the
+## camera sees (the front bowls: their outer side, the low ring wall covers their front).
 const BOWLS := [
-	{"tap": Vector2(0.300, 0.665), "r": 0.165, "sign": Vector2(0.300, 0.745), "sign_r": 0.048},
-	{"tap": Vector2(0.339, 0.370), "r": 0.125, "sign": Vector2(0.339, 0.418), "sign_r": 0.037},
-	{"tap": Vector2(0.666, 0.378), "r": 0.125, "sign": Vector2(0.666, 0.425), "sign_r": 0.037},
-	{"tap": Vector2(0.709, 0.670), "r": 0.165, "sign": Vector2(0.709, 0.740), "sign_r": 0.048}]
+	{"tap": Vector2(0.300, 0.665), "r": 0.165, "sign": Vector2(0.255, 0.728), "sign_r": 0.058},
+	{"tap": Vector2(0.339, 0.370), "r": 0.125, "sign": Vector2(0.339, 0.425), "sign_r": 0.054},
+	{"tap": Vector2(0.666, 0.378), "r": 0.125, "sign": Vector2(0.666, 0.430), "sign_r": 0.054},
+	{"tap": Vector2(0.709, 0.670), "r": 0.165, "sign": Vector2(0.754, 0.728), "sign_r": 0.058}]
 const PLINTH_FRONT := Vector2(0.500, 0.580)       # the owl's plinth, front face (hard: the year cut into it)
 const BIRDBATH := Vector2(0.865, 0.800)           # hard: the small birdbath on the gravel (decoy)
 
@@ -399,7 +400,8 @@ func _draw_relief() -> void:
 				return
 			var bw := bowls()
 			for s in bw:
-				SignDraw.relief(_relief, s, bw[s]["sign_at"], bw[s]["sign_r"], str(v.get("medallions", "standard")), false)
+				# the level changes only the pillars' medallions (spec 5.1); a bowl's sign is always clearly cut
+				SignDraw.relief(_relief, s, bw[s]["sign_at"], bw[s]["sign_r"], "prominent", false)
 			if v.has("decoys"):
 				var year := str(v["decoys"].get("plinth_year", ""))
 				var fs := int(h * 0.05)
@@ -464,9 +466,11 @@ func _draw_bowl_zoom() -> void:
 	var step := inner.size.y / 10.0
 	var water_y := inner.end.y - step * level
 	var cut_stone := stone.darkened(0.28)
+	var major := int(v.get("tick_major_every", 0))      # hard: every 3rd mark longer (slice-01-spec 5.1, values)
 	for k in range(1, 10):
 		var y := inner.end.y - step * k
-		SignDraw.relief_line(_layer, Vector2(inner.position.x + 6, y), Vector2(inner.position.x + 66, y), 5.0, cut_stone)
+		var tick_len := 104.0 if major > 0 and k % major == 0 else 60.0
+		SignDraw.relief_line(_layer, Vector2(inner.position.x + 6, y), Vector2(inner.position.x + 6 + tick_len, y), 5.0, cut_stone)
 		if numbered:
 			SignDraw.relief_text(_layer, Vector2(inner.position.x + 78, y + 11), str(k), 32, -1.0, HORIZONTAL_ALIGNMENT_LEFT, cut_stone)
 	# the water: clear and dark over the stone (the marks under it still show), a bright line at its surface
@@ -478,7 +482,7 @@ func _draw_bowl_zoom() -> void:
 	_layer.draw_circle(hole + Vector2(1.5, 2.5), 11, stone.lightened(0.2), true, -1.0, true)
 	_layer.draw_circle(hole, 10, Color(0.05, 0.045, 0.04), true, -1.0, true)
 	if sign_id != "":
-		SignDraw.relief(_layer, sign_id, Vector2(box.get_center().x, box.position.y + 20), 34, str(v.get("medallions", "standard")), false, stone)
+		SignDraw.relief(_layer, sign_id, Vector2(box.get_center().x, box.position.y + 20), 34, "prominent", false, stone)
 
 
 ## Colour of the bowls' stone in the painting (warm grey granite in low sun).

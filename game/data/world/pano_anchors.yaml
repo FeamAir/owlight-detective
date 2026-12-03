@@ -209,20 +209,20 @@ viewpoints:
         pitch: -18.3
         size_deg: 13.9
       medallion_1:
-        yaw: 330.0
-        pitch: 8.4
+        yaw: 329.4
+        pitch: 9.5
         size_deg: 5.2
       medallion_2:
-        yaw: 348.5
-        pitch: 9.5
+        yaw: 347.5
+        pitch: 11.8
         size_deg: 5.9
       medallion_3:
-        yaw: 11.5
-        pitch: 9.5
+        yaw: 11.0
+        pitch: 11.8
         size_deg: 5.9
       medallion_4:
-        yaw: 30.0
-        pitch: 8.4
+        yaw: 28.5
+        pitch: 11.4
         size_deg: 5.2
   VP-GATE-2:
     heading: 90.0
