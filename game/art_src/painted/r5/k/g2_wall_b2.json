@@ -1,0 +1,4 @@
+{"vp": "VP-GATE-2", "name": "убрать плоские светлые листы со стены (над самописцем)", "yaw": 315, "pitch": 10, "fov": 70, "px": 1024,
+ "prompt": "The flat, smooth, light rectangular sheets on the left part of the wall look like cardboard glued to the wall. Remove them: the wall there is the same rough, uneven, textured old lime plaster as the right part of the wall, with the same warm lamp light, and no straight vertical or horizontal edges. Keep the broken plaster edge over the bricks near the bottom, the bricks, the wall lamps, the metal rail, the drum recorder, the tables and the roof beams exactly the same.",
+ "seed": 61, "boxes": [[0, 230, 520, 760]], "diff_thr": 10, "grow": 10, "soft": 10,
+ "dir": "/home/user/owlight-detective/game/art_src/painted/r5/k/g2_wall_b2"}

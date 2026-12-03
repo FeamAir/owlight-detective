@@ -1,0 +1,4 @@
+{"yaw": 268, "pitch": 10, "fov": 70, "px": 1024,
+ "polys": [[[0, 218], [205, 252], [180, 806], [0, 806]]],
+ "tex": [440, 600, 720, 940], "match_from": [], "keep": [], "base_sigma": 22, "tex_off": [11, 23],
+ "dir": "/home/user/owlight-detective/game/art_src/painted/r5/w/g2a"}

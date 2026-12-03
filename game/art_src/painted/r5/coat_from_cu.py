@@ -2,7 +2,8 @@
 """Round 5b: the pier coat layer cut from the puzzle picture (assets/cu/cu_pier_scene_v14.jpg), so the coat in the
 world is the same coat as on the PZ-PIER-01 screen: matte, foreshortened for the low view from VP-PIER-1 (the hat less
 than the flat coat), graded to the painted boards at the place, soft shadow on the boards.
-python3 coat_from_cu.py PANO.jpg YAW PITCH WIDTH_DEG   -> prints HEIGHT_DEG for the place"""
+python3 coat_from_cu.py PANO.jpg YAW PITCH WIDTH_DEG [HEIGHT_DEG]   (no HEIGHT_DEG: prints the one for the place)
+Round 6: warm evening light, the railing shadows of the boards carried over the coat, firmer contact shadow."""
 import math
 import sys
 from pathlib import Path
@@ -15,6 +16,7 @@ from sprite_match import _pano_region  # noqa: E402
 
 pano = np.asarray(Image.open(sys.argv[1]).convert("RGB"), np.float32)
 yaw, pitch, wd = map(float, sys.argv[2:5])
+HD = float(sys.argv[5]) if len(sys.argv) > 5 else None
 SQ_COAT, SQ_HAT = 0.60, 0.85          # vertical foreshortening: flat coat vs upright hat (cu view ~40° down, here ~21°)
 cu = Image.open(GAME / "assets" / "cu" / "cu_pier_scene_v14.jpg").convert("RGB")
 X0, Y0 = 1080, 290
@@ -62,7 +64,10 @@ hw, hh = int(round((h_x1 - h_x0) * sx)), int(round((h_y1 - h_y0) * sx * SQ_HAT))
 hat_im = Image.fromarray(hat_rgba.astype(np.uint8), "RGBA").resize((hw, hh), Image.LANCZOS)
 bottom = int(round(h_y1 * sx * SQ_COAT))
 PAD_X, PAD_TOP, PAD_BOT = 40, max(0, hh - bottom) + 10, 40
-CW, CH = OW + 2 * PAD_X, oh + PAD_TOP + PAD_BOT
+CW = OW + 2 * PAD_X
+if HD:                                  # fit the canvas to the place's box (the extra goes under the coat: shadow room)
+    PAD_BOT = max(PAD_BOT, int(round(CW * HD / (wd * math.cos(math.radians(pitch))))) - oh - PAD_TOP)
+CH = oh + PAD_TOP + PAD_BOT
 can = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
 can.alpha_composite(flat, (PAD_X, PAD_TOP))
 # hide the squashed hat, then put the taller one back
@@ -73,26 +78,42 @@ can.alpha_composite(hat_im, (PAD_X + int(round(h_x0 * sx)), PAD_TOP + bottom - h
 a = np.asarray(can, np.float32)
 col, A = a[..., :3], a[..., 3] / 255.0
 # grade to the painted boards at the place
-CH_DEG = wd * CH / CW * math.cos(math.radians(pitch))
+CH_DEG = HD or wd * CH / CW * math.cos(math.radians(pitch))
 ground = _pano_region(pano, yaw, pitch, wd, CH_DEG)
 gimg = np.asarray(Image.fromarray(ground.astype(np.uint8)).resize((CW, CH), Image.BILINEAR), np.float32)
 pb = np.median(gimg.reshape(-1, 3), axis=0)
-gain = float(np.clip(0.85 * pb.mean() / cu_board.mean(), 0.7, 1.6))
-tint = (pb / pb.mean()) / (cu_board / cu_board.mean())
-tint = 1 + 0.85 * (tint - 1)
-col = col * gain * tint
+# light on the boards here: plank gaps removed (vertical max over a plank), slow part only -> railing shadow bands
+gl = gimg.mean(-1)
+gl = ndimage.maximum_filter(gl, size=(int(CH * 0.09) | 1, 1))
+gl = ndimage.gaussian_filter(gl, CW / 160)
+lit = np.percentile(gl, 88)
+shade = np.clip((gl / lit) ** 1.3, 0.35, 1.0)
+lit_col = np.median(gimg[gl >= np.percentile(gl, 75)].reshape(-1, 3), axis=0)
+# warm low sun: the coat takes the boards' lit hue (relative to the cu's grey daylight), a bit less bright than paper-white
+warm = (lit_col / lit_col.mean()) / (cu_board / cu_board.mean())
+warm = 1 + 0.9 * (warm - 1)
+gain = float(np.clip(0.72 * lit_col.mean() / cu_board.mean(), 0.6, 1.4))
+col = col * gain * warm
 L = col.mean(-1, keepdims=True)
-col = L + (col - L) * 0.9                       # a touch less saturated, it sits in the evening haze
+col = L + (col - L) * 1.05
+# the cloth on top stays dry (spec: the dry coat is the clue); only a touch more contrast in the folds
+Lm = ndimage.gaussian_filter(col.mean(-1), 6)[..., None]
+col = Lm + (col - Lm) * 1.18
+col = col * shade[..., None]
+ao = np.clip(ndimage.gaussian_filter(1 - (A > 0.5).astype(np.float32), 3.0) * 2.2, 0, 1)
+edge_low = np.clip(np.cumsum(np.ones((CH, 1)), 0) / CH * 1.6, 0, 1)
+col = col * (1 - 0.35 * ao * edge_low)[..., None]
 col = np.clip(col, 0, 255)
 # contact + cast shadow (sun ahead and low: shadow falls toward the viewer)
 sol = (A > 0.5).astype(np.float32)
-cast = ndimage.shift(ndimage.gaussian_filter(sol, 6), (9, 3), order=1)
-contact = ndimage.gaussian_filter(ndimage.binary_dilation(sol > 0, iterations=2).astype(np.float32), 2.5)
-shd = np.clip(0.55 * cast + 0.45 * contact, 0, 1) * 0.85 * (1 - A)
+cast = ndimage.shift(ndimage.gaussian_filter(sol, 9), (16, 5), order=1)
+contact = ndimage.gaussian_filter(ndimage.shift(ndimage.binary_dilation(sol > 0, iterations=2).astype(np.float32), (6, 1), order=0), 4.0)
+contact = np.maximum(contact, 0.35 * ndimage.gaussian_filter(sol, 2.0))
+shd = np.clip(0.55 * cast + 0.85 * contact, 0, 1) * 0.9 * (1 - A)
 At = A + shd * (1 - A)
-rgb = (col * A[..., None] + gimg * 0.35 * shd[..., None]) / np.maximum(At[..., None], 1e-4)
+rgb = (col * A[..., None] + gimg * 0.22 * shd[..., None]) / np.maximum(At[..., None], 1e-4)
 out = np.dstack([np.clip(rgb, 0, 255), np.clip(At, 0, 1) * 255]).astype(np.uint8)
 im = Image.fromarray(out, "RGBA")
 for d in (GAME / "art_src" / "painted" / "layers", GAME / "assets" / "layers"):
     im.save(d / "MARK-PIER-COAT_at_pier_at_VP-PIER-1.png", optimize=True)
-print(f"size {CW}x{CH}  yaw {yaw} pitch {pitch} width_deg {wd} height_deg {CH_DEG:.2f}  gain {gain:.2f}")
+print(f"size {CW}x{CH}  yaw {yaw} pitch {pitch} width_deg {wd} height_deg {CH_DEG:.2f}  gain {gain:.2f} warm {np.round(warm, 2)}")

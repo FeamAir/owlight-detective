@@ -1,0 +1,4 @@
+{"vp": "VP-GATE-2", "name": "стена без плоских панелей (северо-запад, над самописцем)", "yaw": 315, "pitch": 10, "fov": 70, "px": 1024,
+ "prompt": "Make the wall one continuous old, uneven, hand-applied lime plaster with natural texture, with no flat smooth panels, no rectangles and no straight seams. Where the plaster has fallen off near the bottom, the bricks show through with a broken, rough plaster edge that has visible thickness and casts a small shadow. Keep the wall lamps and their light, the drum recorder on the table, the metal rail, the tables, the roof beams and everything else exactly the same.",
+ "seed": 59, "boxes": [[0, 240, 520, 880]], "diff_thr": 10, "grow": 10, "soft": 10,
+ "dir": "/home/user/owlight-detective/game/art_src/painted/r5/k/g2_wall_b"}

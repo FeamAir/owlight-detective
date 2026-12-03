@@ -1,0 +1,4 @@
+{"vp": "VP-PIER-1", "name": "убрать второй (маленький) сарай в конце мостков", "yaw": 357, "pitch": 3, "fov": 34, "px": 1024,
+ "prompt": "Remove the small wooden hut at the far end of the pier. Behind where it stood, show the calm lake water, the reeds on the bank and the trees, continuing naturally. Keep the pier, its railings and posts, the moored boat on the left, and everything else exactly the same.",
+ "seed": 31, "boxes": [[240, 140, 600, 560]], "diff_thr": 12, "grow": 8, "soft": 6,
+ "dir": "/home/user/owlight-detective/game/art_src/painted/r5/k/pier_hut"}
