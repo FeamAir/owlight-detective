@@ -918,6 +918,20 @@ func _process(delta: float) -> void:
 		_hint_btn.visible = false
 	elif not _hint_btn.visible and Hints.mode(Game.state) != "none":
 		_hint_btn.visible = true
+	# QA r4 №10, 11: a line said while a puzzle or a window is open is shown over it — a compact strip just above
+	# the window's bottom row of buttons — not under its dimming
+	var over := _view_blocked()
+	var want: Node = self if over else _hud
+	if _sub_panel.get_parent() != want:
+		_sub_panel.reparent(want, false)
+		_sub_text.add_theme_font_size_override("normal_font_size", UiKit.FONT_UI - 4 if over else UiKit.FONT_SUB)
+		_sub_text.add_theme_font_size_override("italics_font_size", UiKit.FONT_UI - 4 if over else UiKit.FONT_SUB)
+		_sub_panel.anchor_left = 0.17 if over else 0.2
+		_sub_panel.anchor_right = 0.83 if over else 0.8
+		_sub_panel.offset_bottom = -24 - UiKit.BIG_TAP - (8 if over else 16)
+		_sub_panel.offset_top = _sub_panel.offset_bottom - (40 if over else 134)
+	if over and _sub_panel.get_index() != get_child_count() - 1:
+		move_child(_sub_panel, -1)
 	# transition marks never sit under a corner button (director review r3: «Сторожка» under «Карта»)
 	var avoid: Array = []
 	for b in [_map_btn, _bag_btn, _nb_btn, _menu_btn, _hint_btn]:

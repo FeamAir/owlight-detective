@@ -219,8 +219,8 @@ func _draw_view() -> void:
 
 
 ## Relief codes: a hole in soft ground lit from the top left.
-const RIDGE := Color(0.62, 0.035, 0.0, 0.85)     # pushed-up rim (×1.24)
-const WALL_LIT := Color(0.7, 0.05, 0.0, 1.0)     # lower-right inner wall (×1.4)
+const RIDGE := Color(0.57, 0.02, 0.0, 0.55)     # pushed-up rim (×1.14, soft)
+const WALL_LIT := Color(0.66, 0.04, 0.0, 0.9)     # lower-right inner wall (×1.32)
 const WALL_DARK := Color(0.19, 0.0, 0.0, 1.0)    # upper-left inner wall in shadow (×0.38)
 const FLOOR := Color(0.31, 0.0, 0.0, 1.0)        # the floor (×0.62)
 const FLOOR_DEEP := Color(0.24, 0.0, 0.0, 1.0)   # the heel, pressed deeper (×0.48)
@@ -232,8 +232,8 @@ func _draw_pressed() -> void:
 	for y in [626.0, 672.0]:
 		var a := to_screen(Vector2(0, y))
 		var b := to_screen(Vector2(TracksLogic.W, y))
-		_rel.draw_line(a - Vector2(0, 14 * s), b - Vector2(0, 14 * s), RIDGE, 6 * s)
-		_rel.draw_line(a + Vector2(0, 14 * s), b + Vector2(0, 14 * s), RIDGE, 6 * s)
+		_rel.draw_line(a - Vector2(0, 14 * s), b - Vector2(0, 14 * s), RIDGE, 5 * s)
+		_rel.draw_line(a + Vector2(0, 14 * s), b + Vector2(0, 14 * s), RIDGE, 5 * s)
 		_rel.draw_line(a + Vector2(0, 3 * s), b + Vector2(0, 3 * s), WALL_LIT, 22 * s)
 		_rel.draw_line(a - Vector2(0, 2 * s), b - Vector2(0, 2 * s), WALL_DARK, 20 * s)
 		_rel.draw_line(a + Vector2(0, 2 * s), b + Vector2(0, 2 * s), FLOOR, 14 * s)
@@ -294,9 +294,9 @@ func _draw_print(pr: Dictionary, s: float) -> void:
 		_dent([_ell(heel, Vector2(0.13, 0.15) * l, tilt)], d * 1.2, FLOOR_DEEP)
 	# the tread: a few crossing grooves in the sole
 	for k in 3:
-		var y := -0.3 + k * 0.17
-		var a := toe + Vector2(-0.13 * l, y * l * dir)
-		var b := toe + Vector2(0.13 * l, (y + 0.03) * l * dir)
+		var y := -0.15 + k * 0.11
+		var a := toe + Vector2(-0.11 * l, y * l * dir)
+		var b := toe + Vector2(0.11 * l, (y + 0.03) * l * dir)
 		_rel.draw_line(a, b, Color(0.22, 0.0, 0.0, 0.9), maxf(1.5, l * 0.025))
 
 
@@ -333,13 +333,15 @@ func _grow(pts: PackedVector2Array, d: float) -> PackedVector2Array:
 func _draw_top() -> void:
 	var vs := get_viewport_rect().size
 	var s := _scale()
-	# water standing in the washed pits: dark, clear, the sky's glint
+	# water standing in the washed pits: clear and dull grey, the overcast sky in it, a thin bright edge
 	for pt in _lay["pits"]:
 		var c := to_screen(pt["pos"])
 		var r: float = pt["r"] * s
-		_top.draw_colored_polygon(_ell(c + Vector2(1.5, 1.5) * s, Vector2(r * 0.86, r * 0.78), 0.0), Color(0.16, 0.22, 0.25, 0.72))
-		_top.draw_colored_polygon(_ell(c + Vector2(-r * 0.2, -r * 0.22), Vector2(r * 0.42, r * 0.14), -0.35), Color(0.8, 0.86, 0.9, 0.35))
-		_top.draw_arc(c + Vector2(1.5, 1.5) * s, r * 0.82, PI * 0.15, PI * 0.85, 12, Color(0.85, 0.9, 0.92, 0.35), 1.5)
+		var wc := c + Vector2(1.5, 1.5) * s
+		_top.draw_colored_polygon(_ell(wc, Vector2(r * 0.88, r * 0.8), 0.0), Color(0.36, 0.42, 0.45, 0.62))
+		_top.draw_colored_polygon(_ell(wc + Vector2(r * 0.12, r * 0.1), Vector2(r * 0.62, r * 0.54), 0.0), Color(0.18, 0.22, 0.24, 0.35))
+		_top.draw_colored_polygon(_ell(wc + Vector2(-r * 0.25, -r * 0.25), Vector2(r * 0.3, r * 0.1), -0.4), Color(0.85, 0.88, 0.9, 0.18))
+		_top.draw_arc(wc, r * 0.86, PI * 1.1, PI * 1.6, 10, Color(0.9, 0.92, 0.94, 0.3), 1.5)
 	if _v.get("fog_layer", false):
 		_top.draw_rect(Rect2(Vector2.ZERO, vs), Color(0.86, 0.88, 0.9, 0.16))
 	var font := ThemeDB.fallback_font
