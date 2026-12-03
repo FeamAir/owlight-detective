@@ -1,11 +1,12 @@
 class_name ItemInspect
 extends Overlay
-## Examining an item (дизайн 3.7): picture, name, description. The owl's base shows its 4 signs as an
-## engine layer from values (IT-OWL.owl_base_signs — LL-1 source); the ticket shows its level text.
+## Examining an item (дизайн 3.7): picture, name, description. «Донце» turns the owl over: its wooden base with the
+## 4 signs carved in it (OwlBaseView, values IT-OWL.owl_base_signs — LL-1 source); the ticket shows its level text.
 
 var item_id := ""
 var _base := false
-var _layer: Control
+var _pic: TextureRect
+var _owl: OwlBaseView
 
 
 func setup(id: String) -> ItemInspect:
@@ -17,17 +18,18 @@ func _ready() -> void:
 	add_child(UiKit.dim_layer(0.85))
 	var it := Game.data.item(item_id)
 	var pic := TextureRect.new()
+	_pic = pic
 	pic.texture = Game.data.texture("items", it.get("inspect", {}).get("asset", ""))
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.anchor_left = 0.08; pic.anchor_right = 0.42; pic.anchor_top = 0.12; pic.anchor_bottom = 0.8
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(pic)
-	_layer = Control.new()
-	_layer.anchor_left = 0.08; _layer.anchor_right = 0.42; _layer.anchor_top = 0.12; _layer.anchor_bottom = 0.8
-	_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_layer.draw.connect(_draw_base)
-	add_child(_layer)
+	# the base seen from below: the wooden disc picture with the 4 signs carved in it (hidden until «Донце»)
+	_owl = OwlBaseView.new().setup(Game.data.values(item_id, Game.state.difficulty).get("owl_base_signs", []))
+	_owl.anchor_left = 0.08; _owl.anchor_right = 0.42; _owl.anchor_top = 0.12; _owl.anchor_bottom = 0.8
+	_owl.visible = false
+	add_child(_owl)
 	var v := VBoxContainer.new()
 	v.anchor_left = 0.46; v.anchor_right = 0.94; v.anchor_top = 0.12; v.anchor_bottom = 0.85
 	add_child(v)
@@ -62,16 +64,7 @@ func _show_base() -> void:
 		if d.get("question") != null:
 			Game.state.give_question(d["question"])
 	Game.state_changed.emit()
-	_layer.queue_redraw()
+	_pic.visible = false
+	_owl.visible = true
+	_owl.redraw()
 
-
-func _draw_base() -> void:
-	if not _base:
-		return
-	var signs: Array = Game.data.values(item_id, Game.state.difficulty).get("owl_base_signs", [])
-	var c := _layer.size * 0.5
-	_layer.draw_circle(c, 230, Color(0.45, 0.33, 0.2))
-	_layer.draw_arc(c, 230, 0, TAU, 64, UiKit.INK, 5.0)
-	for i in signs.size():
-		var a := -PI / 2 + TAU * i / signs.size()
-		SignDraw.draw(_layer, signs[i], c + Vector2(cos(a), sin(a)) * 140, 58, UiKit.IVORY, Color(0.25, 0.18, 0.12))

@@ -44,6 +44,7 @@ func turn() -> void:
 
 
 var _tex_rect: TextureRect
+var _owl: OwlBaseView
 
 
 func _draw_pic() -> void:
@@ -52,6 +53,18 @@ func _draw_pic() -> void:
 	var c := s * 0.5
 	_pic.draw_set_transform(c, rotation_q * PI / 2.0, Vector2.ONE)
 	var r := Rect2(Vector2(-side * 0.7, -side * 0.5), Vector2(side * 1.4, side))
+	if snap_id == "SNAP-OWL-BASE":
+		# the owl's base: the wooden disc picture with its signs carved in it (the same view as examining the owl)
+		if _owl == null:
+			_owl = OwlBaseView.new().setup(Game.data.values("IT-OWL", Game.state.difficulty).get("owl_base_signs", []))
+			_pic.add_child(_owl)
+		_owl.size = Vector2(side, side)
+		_owl.position = c - _owl.size * 0.5
+		_owl.pivot_offset = _owl.size * 0.5
+		_owl.rotation = rotation_q * PI / 2.0
+		_owl.redraw()
+		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	var asset := str(Game.data.snapshot(snap_id).get("asset", ""))
 	var tex: Texture2D = null
 	for kind in ["snap", "cu", "items"]:          # zone 1 snapshots are close-ups / item pictures

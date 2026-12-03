@@ -92,12 +92,13 @@ func _ready() -> void:
 	_layer.mouse_filter = Control.MOUSE_FILTER_PASS
 	_layer.draw.connect(_draw_layer)
 	_layer.gui_input.connect(_layer_input)
+	add_child(_layer)
 	if asset in ["cu_gate_pillars", "cu_alley_fountain"]:
+		# over the engine layer: a bowl seen close (drawn on _layer) gets its scale and sign cut into its stone too
 		_relief = ReliefLayer.add_to(self)
 		_relief.draw.connect(_draw_relief)
 		_layer.draw.connect(_relief.queue_redraw)
 		resized.connect(_relief.queue_redraw)
-	add_child(_layer)
 	match asset:
 		"cu_gate_pillars":
 			add_title(Game.t("cu.pillars.title"))
@@ -397,6 +398,7 @@ func _draw_relief() -> void:
 				SignDraw.relief(_relief, sign_id, pic_point(PILLAR_MEDALLIONS[i]), MEDALLION_R * h, str(v.get("medallions", "standard")))
 		"cu_alley_fountain":
 			if _bowl_zoom != "":
+				_draw_bowl_carvings()
 				return
 			var bw := bowls()
 			for s in bw:
@@ -441,52 +443,121 @@ func _hint_text(font: Font, pos: Vector2, text: String, fs: int, col: Color) -> 
 ## The bowl seen close: its stone wall cut open to the water, the level scale cut into the stone (numbered on easy
 ## and normal), the drain hole at the water line, the bowl's sign raised on the rim. The stone takes the colour of the
 ## painted bowls, with a granite grain.
-func _draw_bowl_zoom() -> void:
+const BOWL_RIM_TOP := 84.0
+
+
+## The zoomed bowl's geometry and reading: {box, inner, step, level, water_y, sign, numbered, major}.
+func bowl_zoom_info() -> Dictionary:
 	var v := _v()
-	var levels: Dictionary = v.get("levels", {})
-	var numbered: bool = v.get("numbered", true)
 	var level := 0
 	var sign_id := _bowl_zoom
 	if _bowl_zoom == "birdbath":
 		level = int(v.get("decoys", {}).get("birdbath_level", 0))
 		sign_id = ""
 	else:
-		level = int(levels.get(_bowl_zoom, 0))
-	_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.035, 0.03, 0.72))
+		level = int(v.get("levels", {}).get(_bowl_zoom, 0))
 	var box := Rect2(size.x * 0.5 - 220, size.y * 0.12, 440, size.y * 0.72)
-	var stone := STONE
-	# the stone body with a soft shadow under it and a lit top edge
-	_layer.draw_rect(Rect2(box.position + Vector2(10, 14), box.size), Color(0, 0, 0, 0.45))
-	_layer.draw_rect(box, stone)
-	_granite(box, stone)
-	var inner := box.grow(-40)
-	# the cut: the inside of the wall, a shade darker, with a shadow under the rim
-	_layer.draw_rect(inner, stone.darkened(0.28))
-	_granite(inner, stone.darkened(0.28))
-	_layer.draw_rect(Rect2(inner.position, Vector2(inner.size.x, 10)), Color(0, 0, 0, 0.35))
-	_layer.draw_rect(Rect2(inner.position, Vector2(8, inner.size.y)), Color(0, 0, 0, 0.22))
-	_layer.draw_line(box.position, Vector2(box.end.x, box.position.y), stone.lightened(0.3), 4.0)
-	_layer.draw_line(Vector2(inner.position.x, inner.end.y), inner.end, stone.lightened(0.15), 3.0)
+	var inner := box.grow_individual(-40, -BOWL_RIM_TOP, -40, -40)     # a broad rim on top carries the bowl's sign
 	var step := inner.size.y / 10.0
-	var water_y := inner.end.y - step * level
-	var cut_stone := stone.darkened(0.28)
-	var major := int(v.get("tick_major_every", 0))      # hard: every 3rd mark longer (slice-01-spec 5.1, values)
-	for k in range(1, 10):
-		var y := inner.end.y - step * k
-		var tick_len := 104.0 if major > 0 and k % major == 0 else 60.0
-		SignDraw.relief_line(_layer, Vector2(inner.position.x + 6, y), Vector2(inner.position.x + 6 + tick_len, y), 5.0, cut_stone)
-		if numbered:
-			SignDraw.relief_text(_layer, Vector2(inner.position.x + 78, y + 11), str(k), 32, -1.0, HORIZONTAL_ALIGNMENT_LEFT, cut_stone)
-	# the water: clear and dark over the stone (the marks under it still show), a bright line at its surface
-	_layer.draw_rect(Rect2(Vector2(inner.position.x, water_y), Vector2(inner.size.x, inner.end.y - water_y)), Color(0.13, 0.24, 0.27, 0.62))
+	return {"box": box, "inner": inner, "step": step, "level": level, "water_y": inner.end.y - step * level,
+		"sign": sign_id, "numbered": bool(v.get("numbered", true)), "major": int(v.get("tick_major_every", 0))}
+
+
+## A bowl seen close (round 4): the bowls' granite as a photo (assets/cu/bowl_granite) — the rim and, in its own
+## shade, the inside of the wall, rounded by light (darker towards the sides); the water clear and dark, deeper
+## downwards, with a bright surface line and the drain hole. The scale and the sign are cut into the stone by the
+## relief layer (_draw_bowl_carvings), so they belong to the picture. Without the photo — the engine granite.
+func _draw_bowl_zoom() -> void:
+	var z := bowl_zoom_info()
+	var box: Rect2 = z["box"]
+	var inner: Rect2 = z["inner"]
+	var water_y: float = z["water_y"]
+	_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.035, 0.03, 0.72))
+	var stone := STONE
+	_layer.draw_rect(Rect2(box.position + Vector2(10, 14), box.size), Color(0, 0, 0, 0.45))
+	var gran := _granite_tex()
+	if gran:
+		_layer.draw_texture_rect(gran, box, false)
+		var ts := gran.get_size()
+		_layer.draw_texture_rect_region(gran, inner, Rect2(ts * 0.1, ts * 0.8), Color(0.74, 0.73, 0.71))
+		# the curve of the bowl: the wall turns away at both sides, the rim is lit from above
+		_shade_h(inner, Color(0, 0, 0, 0.42), Color(0, 0, 0, 0.0), 0.32)
+		_shade_h(Rect2(box.position, Vector2(box.size.x, inner.position.y - box.position.y)), Color(0, 0, 0, 0.25), Color(1, 0.97, 0.9, 0.06), 0.4)
+		_shade_h(Rect2(Vector2(box.position.x, inner.end.y), Vector2(box.size.x, box.end.y - inner.end.y)), Color(0, 0, 0, 0.3), Color(0, 0, 0, 0.05), 0.4)
+		_shade_h(Rect2(box.position, Vector2(inner.position.x - box.position.x, box.size.y)), Color(0, 0, 0, 0.22), Color(0, 0, 0, 0.22), 0.5)
+		_shade_h(Rect2(Vector2(inner.end.x, box.position.y), Vector2(box.end.x - inner.end.x, box.size.y)), Color(0, 0, 0, 0.22), Color(0, 0, 0, 0.22), 0.5)
+	else:
+		_layer.draw_rect(box, stone)
+		_granite(box, stone)
+		_layer.draw_rect(inner, stone.darkened(0.28))
+		_granite(inner, stone.darkened(0.28))
+	# the cut: a shadow under the rim and down the left side, a lit lip at the top and at the bottom edge
+	_layer.draw_rect(Rect2(inner.position, Vector2(inner.size.x, 14)), Color(0, 0, 0, 0.38))
+	_layer.draw_rect(Rect2(inner.position, Vector2(8, inner.size.y)), Color(0, 0, 0, 0.2))
+	_layer.draw_line(box.position, Vector2(box.end.x, box.position.y), stone.lightened(0.3), 3.0)
+	_layer.draw_line(Vector2(inner.position.x, inner.end.y), inner.end, stone.lightened(0.12), 2.0)
+	if gran == null:
+		_draw_bowl_scale(_layer, z, stone.darkened(0.28))
+	# the water: a wet dark band above it, the water itself clear and darker downwards, a bright surface line
+	_layer.draw_rect(Rect2(Vector2(inner.position.x, water_y - 12), Vector2(inner.size.x, 12)), Color(0.05, 0.045, 0.04, 0.25))
+	var wr := Rect2(Vector2(inner.position.x, water_y), Vector2(inner.size.x, inner.end.y - water_y))
+	if wr.size.y > 0.5:
+		var top := Color(0.16, 0.27, 0.28, 0.5)
+		var bottom := Color(0.06, 0.13, 0.15, 0.78)
+		_layer.draw_polygon(PackedVector2Array([wr.position, Vector2(wr.end.x, wr.position.y), wr.end, Vector2(wr.position.x, wr.end.y)]),
+			PackedColorArray([top, top, bottom, bottom]))
 	_layer.draw_line(Vector2(inner.position.x, water_y), Vector2(inner.end.x, water_y), Color(0.86, 0.93, 0.9, 0.95), 3.0)
-	_layer.draw_line(Vector2(inner.position.x, water_y + 4), Vector2(inner.end.x, water_y + 4), Color(0.86, 0.93, 0.9, 0.25), 3.0)
+	_layer.draw_line(Vector2(inner.position.x, water_y + 4), Vector2(inner.end.x, water_y + 4), Color(0.86, 0.93, 0.9, 0.22), 3.0)
 	# drain hole at the water level (сливное отверстие): a dark hole with a lit lower lip
 	var hole := Vector2(inner.end.x - 30, water_y)
 	_layer.draw_circle(hole + Vector2(1.5, 2.5), 11, stone.lightened(0.2), true, -1.0, true)
 	_layer.draw_circle(hole, 10, Color(0.05, 0.045, 0.04), true, -1.0, true)
-	if sign_id != "":
-		SignDraw.relief(_layer, sign_id, Vector2(box.get_center().x, box.position.y + 20), 34, "prominent", false, stone)
+	if gran == null and str(z["sign"]) != "":
+		SignDraw.relief(_layer, str(z["sign"]), Vector2(box.get_center().x, box.position.y + BOWL_RIM_TOP * 0.5), BOWL_RIM_TOP * 0.42, "prominent", false, stone)
+
+
+## The scale marks 1…9 (every `major`-th longer on hard) and their numbers, cut in the wall.
+func _draw_bowl_scale(ci: CanvasItem, z: Dictionary, stone: Color = Color(0, 0, 0, 0)) -> void:
+	var inner: Rect2 = z["inner"]
+	var major: int = z["major"]
+	for k in range(1, 10):
+		var y: float = inner.end.y - float(z["step"]) * k
+		var tick_len := 104.0 if major > 0 and k % major == 0 else 60.0
+		SignDraw.relief_line(ci, Vector2(inner.position.x + 6, y), Vector2(inner.position.x + 6 + tick_len, y), 5.0, stone)
+		if z["numbered"]:
+			SignDraw.relief_text(ci, Vector2(inner.position.x + 78, y + 11), str(k), 32, -1.0, HORIZONTAL_ALIGNMENT_LEFT, stone)
+
+
+## Carvings of the zoomed bowl on the relief layer (over the granite photo): the scale and the bowl's sign on its rim.
+func _draw_bowl_carvings() -> void:
+	if _granite_tex() == null:
+		return
+	var z := bowl_zoom_info()
+	_draw_bowl_scale(_relief, z)
+	if str(z["sign"]) != "":
+		var box: Rect2 = z["box"]
+		SignDraw.relief(_relief, str(z["sign"]), Vector2(box.get_center().x, box.position.y + BOWL_RIM_TOP * 0.5), BOWL_RIM_TOP * 0.42, "prominent", false)
+
+
+## A horizontal light falloff over a rect: `edge` at both sides fading to `mid` over `frac` of the half-width.
+func _shade_h(r: Rect2, edge: Color, mid: Color, frac: float) -> void:
+	var w := r.size.x * 0.5 * frac
+	var pts := [r.position.x, r.position.x + w, r.end.x - w, r.end.x]
+	var cols := [edge, mid, mid, edge]
+	for i in 3:
+		_layer.draw_polygon(PackedVector2Array([Vector2(pts[i], r.position.y), Vector2(pts[i + 1], r.position.y),
+			Vector2(pts[i + 1], r.end.y), Vector2(pts[i], r.end.y)]), PackedColorArray([cols[i], cols[i + 1], cols[i + 1], cols[i]]))
+
+
+var _gran: Texture2D
+var _gran_done := false
+
+
+func _granite_tex() -> Texture2D:
+	if not _gran_done:
+		_gran_done = true
+		_gran = Game.data.texture("cu", "bowl_granite")
+	return _gran
 
 
 ## Colour of the bowls' stone in the painting (warm grey granite in low sun).

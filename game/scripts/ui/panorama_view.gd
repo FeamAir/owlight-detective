@@ -29,6 +29,9 @@ var blur := 0.0:
 ## blurred for a talk) the transition marks, door badges, «…» bubbles and the easy-level shimmer are not drawn;
 ## the world itself (people, things, signs in the stone) stays. Set by the explore screen.
 var marks_hidden := false
+## Screen rects (this view's coordinates) a transition mark must never sit under: the corner buttons. A mark that
+## would touch one is moved the shortest way clear of them, staying on screen (mark_pos); taps follow the moved mark.
+var avoid_rects: Array = []
 
 var hotspots: Array = []    # [{id, yaw, pitch, size_deg, hit?}]
 var exits: Array = []       # [{index, yaw, pitch, locked, icon, to, label, fresh, hotspot?}] — hotspot: a zone's mark
@@ -120,9 +123,91 @@ func _update_veil() -> void:
 	_veil_mat.set_shader_parameter("dim", dim)
 
 
+## The whole drawn mark round its point p: the icon plate above, the ellipse, the label plate below.
+func mark_bounds(p: Vector2, e: Dictionary) -> Rect2:
+	var text := str(e.get("label", ""))
+	var half := 75.0
+	if text != "":
+		half = maxf(half, ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, MARK_LABEL_FONT).x * 0.5 + 18.0)
+	var top := p.y - 22.0 - 30.0 - 27.0
+	var bottom := p.y + 22.0 + 10.0 + (MARK_LABEL_FONT + 18.0 if text != "" else 0.0)
+	return Rect2(Vector2(p.x - half, top), Vector2(half * 2.0, bottom - top))
+
+
+## Where a transition mark is drawn (and tapped): its point in the panorama, moved the shortest way off the corner
+## buttons (avoid_rects) when it would touch one — never under a button (owner/director review r3). {visible, pos}.
+func mark_pos(e: Dictionary) -> Dictionary:
+	var s := screen_pos(e["yaw"], e["pitch"])
+	if not s["visible"]:
+		return s
+	var p: Vector2 = s["pos"]
+	var b := mark_bounds(p, e)
+	if p.x >= 0.0 and p.x <= size.x and b.size.x < size.x:
+		# the icon is on screen: its label too (not cut by the screen edge)
+		p.x += maxf(0.0, -b.position.x) - maxf(0.0, b.end.x - size.x)
+		b = mark_bounds(p, e)
+		s = {"visible": true, "pos": p}
+	if avoid_rects.is_empty():
+		return s
+	var grown: Array = []
+	for r in avoid_rects:
+		grown.append((r as Rect2).grow(10.0))
+	if not _rects_hit(b, grown):
+		return s
+	# candidates: just outside each button on each side; the shortest that clears every button and keeps the icon
+	# on screen wins (a row of buttons along the bottom: «up» clears them all)
+	var screen := Rect2(Vector2.ZERO, size)
+	if not screen.grow(-24.0).has_point(p):
+		# the icon hangs over the screen edge next to a button: bring it in first
+		p = p.clamp(Vector2(24, 24), size - Vector2(24, 24))
+		b = mark_bounds(p, e)
+		if b.size.x < size.x:
+			p.x += maxf(0.0, -b.position.x) - maxf(0.0, b.end.x - size.x)
+			b = mark_bounds(p, e)
+		if not _rects_hit(b, grown):
+			return {"visible": true, "pos": p}
+	var best := Vector2.ZERO
+	var best_len := INF
+	for rr: Rect2 in grown:
+		for m: Vector2 in [Vector2(0, rr.position.y - b.end.y), Vector2(0, rr.end.y - b.position.y),
+				Vector2(rr.position.x - b.end.x, 0), Vector2(rr.end.x - b.position.x, 0)]:
+			if m.length() >= best_len or not screen.has_point(p + m):
+				continue
+			if _rects_hit(Rect2(b.position + m, b.size), grown):
+				continue
+			best = m
+			best_len = m.length()
+	if best_len < INF:
+		p += best
+	return {"visible": true, "pos": p}
+
+
+static func _rects_hit(b: Rect2, rects: Array) -> bool:
+	for r: Rect2 in rects:
+		if r.intersects(b):
+			return true
+	return false
+
+
 ## True while interface marks may be drawn over the view (not during a talk, a scene or a window).
 func marks_allowed() -> bool:
 	return not marks_hidden and blur <= 0.0
+
+
+## Transition marks (icon + label) that still touch a corner button — must stay empty (checks, tests).
+func marks_under_buttons() -> Array:
+	var out: Array = []
+	if not marks_allowed():
+		return out
+	for e in exits:
+		var m := mark_pos(e)
+		if not m["visible"]:
+			continue
+		var b := mark_bounds(m["pos"], e)
+		for r in avoid_rects:
+			if (r as Rect2).intersects(b):
+				out.append({"to": str(e.get("to", e.get("index", ""))), "mark": b, "button": r})
+	return out
 
 
 ## Interface marks on screen now — what _draw_overlay draws over the world: [{kind: exit/badge/talk/shimmer, id}]
@@ -302,7 +387,7 @@ func pick(pos: Vector2) -> Dictionary:
 	for e in exits:
 		var r := maxf(5.0, min_r * 1.3)
 		var dist := PanoMath.angular_distance(yp.x, yp.y, e["yaw"], e["pitch"])
-		var sm := screen_pos(e["yaw"], e["pitch"])
+		var sm := mark_pos(e)
 		# a zone's mark: only its icon, ellipse and label plate (it stands next to the zone, must not eat it)
 		var body := Rect2(Vector2(-75, -80), Vector2(150, 160)) if e.get("hotspot", "") != "" else Rect2(Vector2(-110, -70), Vector2(220, 140))
 		if sm["visible"] and Rect2(sm["pos"] + body.position, body.size).has_point(pos):
@@ -401,12 +486,34 @@ func _draw_overlay() -> void:
 			_overlay.draw_arc(bc, 22.0, 0, TAU, 28, Color(UiKit.BRASS, 0.95), 3.0)
 			draw_lock_icon(_overlay, bc, str(bd["kind"]), 0.85, Color(UiKit.LAMP))
 	for e in exits:
-		var s3 := screen_pos(e["yaw"], e["pitch"])
+		var s3 := mark_pos(e)
 		if not s3["visible"]:
 			continue
 		_draw_mark(s3["pos"], e)
 	if show_debug:
 		_draw_debug(ppd)
+
+
+## A figure's screen quad worth drawing: at least about a pixel in area and not folded. A layer that is only a speck
+## from this viewpoint (the coat from VP-PATH-1: 0.01° × 0.03°) collapses to one point — "triangulation failed".
+static func quad_drawable(q: PackedVector2Array) -> bool:
+	if q.size() != 4:
+		return false
+	var area := 0.0
+	for i in 4:
+		area += q[i].cross(q[(i + 1) % 4])
+	area *= 0.5
+	if absf(area) < 1.0:
+		return false
+	var sign_ := 0.0
+	for i in 4:                                     # convex, all turns the same way
+		var t := (q[(i + 1) % 4] - q[i]).cross(q[(i + 2) % 4] - q[(i + 1) % 4])
+		if absf(t) < 1e-6:
+			continue
+		if sign_ != 0.0 and signf(t) != sign_:
+			return false
+		sign_ = signf(t)
+	return true
 
 
 ## Screen quad of an angular box (yaw ± w/2, pitch ± h/2): [top-left, top-right, bottom-right, bottom-left] or [].
@@ -445,7 +552,7 @@ func _draw_figure(f: Dictionary, marks: bool = true) -> void:
 	var breathe := 1.0 + (0.004 + 0.004 * sin(_time * TAU / 4.0 + float(f.get("phase", 0.0)))) if f.get("breathe", false) else 1.0
 	var h2 := h * breathe
 	var q := angular_quad(float(f["yaw"]), float(f["pitch"]) + (h2 - h) * 0.5, float(f["width_deg"]), h2)
-	if q.is_empty():
+	if q.is_empty() or not quad_drawable(q):
 		return
 	var a := clampf(float(f.get("alpha", 1.0)), 0.0, 1.0)
 	if a <= 0.01:
@@ -462,7 +569,8 @@ func _draw_figure(f: Dictionary, marks: bool = true) -> void:
 			bottom + Vector2(w * 0.5, 0), bottom + Vector2(-w * 0.5, 0)]), sil)
 		_overlay.draw_circle(top + Vector2(0, hh * 0.11), w * 0.2, sil)
 	else:
-		_overlay.draw_polygon(q, PackedColorArray([col, col, col, col]),
+		# a primitive: two triangles, no triangulation (draw_polygon failed on near-degenerate quads)
+		_overlay.draw_primitive(q, PackedColorArray([col, col, col, col]),
 			PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), tex)
 	if f.get("talk", false) and marks:
 		var top := (q[0] + q[1]) * 0.5

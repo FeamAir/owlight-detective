@@ -66,6 +66,9 @@ func _ready() -> void:
 	UiKit.full_rect(_stage)
 	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_stage)
+	var copy := BackBufferCopy.new()            # the screen as drawn up to here (relief layers in a slide copy it earlier)
+	copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	add_child(copy)
 	_post = ColorRect.new()
 	UiKit.full_rect(_post)
 	_post.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -170,7 +173,13 @@ func _go(i: int, xfade: float) -> void:
 	var tn: Array = tones.get(str(sl.get("tone", "sepia")), tones["sepia"])
 	var mat := _post.material as ShaderMaterial
 	mat.set_shader_parameter("tint", tn[0])
-	mat.set_shader_parameter("tint_amount", tn[1])
+	# round 4: realistic pictures (and the painted panoramas) keep their tones — no posterizing or ink hatching, a
+	# lighter tone; the full postcard look stays for a slide still drawn in code
+	var real := nxt.realistic()
+	mat.set_shader_parameter("tint_amount", float(tn[1]) * (0.4 if real else 1.0))
+	mat.set_shader_parameter("levels", 255.0 if real else 6.0)
+	mat.set_shader_parameter("hatch_amount", 0.0 if real else 0.5)
+	mat.set_shader_parameter("grain", 0.03 if real else 0.05)
 	_shown_lines.clear()
 	_title.text = ""
 	_sub.text = ""

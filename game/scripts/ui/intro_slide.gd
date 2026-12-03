@@ -1,9 +1,9 @@
 class_name IntroSlide
 extends Control
-## One picture of the intro slideshow (events.yaml EV-INTRO.slides, writer.md 1.2, designer.md 6.2). Free materials
-## only: S1–S5 are a 2D composition drawn in code (office card with a vector portrait, the letter, the owl's base,
-## the train window with parallax, the misty platform with the blockout figures of Martha and her car); S6–S7 are
-## views of the 3D-blockout panoramas (`vista`) with a slow push-in. No words are baked into the pictures: titles
+## One picture of the intro slideshow (events.yaml EV-INTRO.slides, writer.md 1.2, designer.md 6.2). S1, S2, S4, S5 are
+## realistic pictures (assets/intro/<art>, round 4) with a slow push-in; S3 is the owl's wooden base turning over on a
+## desk (OwlBaseView: the base picture, its signs carved in it from the values); S6–S7 are views of the painted
+## panoramas (`vista`) with a slow push-in. Without a picture a slide falls back to its old 2D composition drawn in code. No words are baked into the pictures: titles
 ## and lines are laid over by the player. The whole stage goes under the postcard shader (IntroPlayer).
 
 var slide: Dictionary = {}
@@ -14,9 +14,17 @@ var _signs: Array = []
 var _martha: Texture2D
 var _car: Texture2D
 var _pano_tex: Texture2D
+var _pic: Texture2D              # the slide's picture (assets/intro/<art>), null — drawn in code
+var owl: OwlBaseView             # S3
 
 
 func _ready() -> void:
+	if str(slide.get("id", "")) == "S3" and ResourceLoader.exists(OwlBaseView.TEX_PATH):
+		owl = OwlBaseView.new().setup(_signs)
+		owl.anchor_left = 0.5; owl.anchor_right = 0.5; owl.anchor_top = 0.48; owl.anchor_bottom = 0.48
+		owl.offset_left = -250; owl.offset_right = 250; owl.offset_top = -250; owl.offset_bottom = 250
+		owl.squash = 0.25
+		add_child(owl)
 	if _vista.is_empty():
 		return
 	pano = PanoramaView.new()
@@ -38,6 +46,9 @@ func setup(sl: Dictionary, signs: Array, pano_tex: Texture2D = null) -> IntroSli
 	UiKit.full_rect(self)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_pano_tex = pano_tex
+	var art := "intro_s3_desk" if str(sl.get("id", "")) == "S3" else str(sl.get("art", ""))
+	if _vista.is_empty() and art != "" and Game.data.texture_path("intro", art).begins_with("res://assets/intro/"):
+		_pic = Game.data.texture("intro", art)
 	if str(sl.get("id", "")) == "S5":
 		_martha = _people_tex("martha_gate@VP-GATE-1")
 		_car = _people_tex("car_gate@VP-GATE-1")
@@ -58,16 +69,30 @@ static func _gate_figures() -> Array:
 	return out
 
 
+## A realistic slide: a picture, the owl's base picture or a painted panorama (IntroPlayer softens the postcard look).
+func realistic() -> bool:
+	return _pic != null or not _vista.is_empty()
+
+
 func _process(delta: float) -> void:
 	t += delta
 	if pano:
 		# slow push-in (Ken Burns) over the slide
 		var k := clampf(t / maxf(float(slide.get("seconds", 4.0)), 0.1), 0.0, 1.0)
 		pano.vfov = lerpf(float(_vista.get("fov", 75)), float(_vista.get("zoom_to", _vista.get("fov", 75))), k)
+	if owl:
+		owl.set_squash(0.25 + 0.75 * clampf(t / 0.6, 0.0, 1.0))      # the owl turns over: the base grows from an edge-on ellipse
 	queue_redraw()
 
 
 func _draw() -> void:
+	if _pic:
+		_push_in()
+		var ts := _pic.get_size()
+		var k := maxf(size.x / ts.x, size.y / ts.y)         # cover the stage
+		draw_texture_rect(_pic, Rect2((size - ts * k) * 0.5, ts * k), false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	match str(slide.get("id", "")):
 		"S1":
 			_draw_office()

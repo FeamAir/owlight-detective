@@ -67,3 +67,28 @@ func test_gate_signs_relief_by_level() -> void:
 	var stone := Color(0.5, 0.5, 0.5)
 	var c := SignDraw.on_stone(SignDraw.light(1.0), stone)
 	near(c.r, 0.5, 0.01, "factor 1: the stone unchanged")
+
+
+## Owner/director review r4: a transition mark and its label are never under a corner button (Карта, Сумка, Блокнот,
+## the menu, the hint) — the mark steps aside the shortest way and stays on screen.
+func test_marks_step_aside_from_corner_buttons() -> void:
+	var p := _pano()
+	var buttons := [Rect2(24, 8, 120, 120), Rect2(1456, 8, 120, 120), Rect2(24, 584, 220, 112), Rect2(1084, 584, 220, 112), Rect2(1320, 584, 256, 112)]
+	p.avoid_rects = buttons
+	var spots := [[-40.0, 22.0], [40.0, 22.0], [-38.0, -24.0], [20.0, -26.0], [33.0, -26.0], [0.0, 0.0]]
+	for sp in spots:
+		p.exits = [{"index": 0, "to": "VP-X", "yaw": sp[0], "pitch": sp[1], "label": "Сторожка"}]
+		var raw := p.screen_pos(sp[0], sp[1])
+		if not raw["visible"]:
+			continue
+		var m := p.mark_pos(p.exits[0])
+		var b := p.mark_bounds(m["pos"], p.exits[0])
+		eq(p.marks_under_buttons(), [], "mark at %s: clear of the buttons (bounds %s)" % [str(sp), str(b)])
+		check(Rect2(Vector2.ZERO, p.size).grow(1.0).encloses(b) or Rect2(Vector2.ZERO, p.size).intersects(b), "mark at %s stays on screen" % str(sp))
+		var under := false
+		for r in buttons:
+			if (r as Rect2).intersects(p.mark_bounds(raw["pos"], p.exits[0])):
+				under = true
+		if not under:
+			check((m["pos"] as Vector2).is_equal_approx(raw["pos"]), "a free mark at %s is not moved" % str(sp))
+	p.free()

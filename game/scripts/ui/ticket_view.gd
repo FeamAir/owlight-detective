@@ -1,7 +1,7 @@
 class_name TicketView
 extends Control
 ## The 1930s railway ticket drawn by code (spec 5.5 п. 8, 14.6; designer.md п. 5; prototype slice01-fixes.html п. 2):
-## paper with guilloche, double frame, a stub with perforation, the header band with a fictional emblem (a wheel,
+## aged cardboard (a picture, assets/items/ticket_paper) with guilloche, double frame, a stub with perforation, the header band with a fictional emblem (a wheel,
 ## no real marks), the route in big letters, fields «label + value» (labels — print, values — the cashier's stamp),
 ## two punch holes and a violet cancel stamp «15.X». Every word is an engine string (RU/EN), nothing is baked into
 ## a picture. Fields by level: values PZ-GATE-03.ticket.<level> (route, punch, class, fields[] — value | from | raw);
@@ -110,7 +110,12 @@ func _draw() -> void:
 	draw_rect(Rect2(-BASE * 0.5, BASE), Color(0, 0, 0, 0.35))
 	draw_set_transform(off + BASE * k * 0.5, deg_to_rad(TILT), Vector2(k, k))
 	var o := -BASE * 0.5
-	draw_rect(Rect2(o, BASE), PAPER)
+	var paper := _paper()
+	if paper:
+		# round 4: aged cardboard with grain and foxing (assets/items/ticket_paper) instead of a flat colour
+		draw_texture_rect(paper, Rect2(o, BASE), false)
+	else:
+		draw_rect(Rect2(o, BASE), PAPER)
 	_guilloche(o)
 	draw_rect(Rect2(o + Vector2(14, 14), BASE - Vector2(28, 28)), GREEN, false, 3.0)
 	draw_rect(Rect2(o + Vector2(22, 22), BASE - Vector2(44, 44)), GREEN, false, 1.0)
@@ -216,6 +221,18 @@ func _draw() -> void:
 	draw_arc(Vector2.ZERO, 48, 0, TAU, 48, stamp, 2.0)
 	_text(Vector2(-60, 12), "%d.%s" % [int(punch.get("day", 0)), str(punch.get("month_roman", ""))], 30, stamp, HORIZONTAL_ALIGNMENT_CENTER, 120, true)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+
+static var _paper_tex: Texture2D
+static var _paper_done := false
+
+
+static func _paper() -> Texture2D:
+	if not _paper_done:
+		_paper_done = true
+		const P := "res://assets/items/ticket_paper.webp"
+		_paper_tex = load(P) as Texture2D if ResourceLoader.exists(P) else null
+	return _paper_tex
 
 
 func _guilloche(o: Vector2) -> void:

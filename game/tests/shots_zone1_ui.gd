@@ -8,6 +8,7 @@ extends SceneTree
 ## Without --shots it runs the checks only (headless is fine). Exit code 1 when a check failed.
 
 var shots_dir := ""
+var only_r4 := false              # --only-r4: the round-4 shots only (intro, owl base, ticket, PIER-01)
 var main: Control
 var _g: Node
 var _n := 0
@@ -18,6 +19,8 @@ func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			shots_dir = a.substr(8)
+		if a == "--only-r4":
+			only_r4 = true
 	_run.call_deferred()
 
 
@@ -105,6 +108,12 @@ func _run() -> void:
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	await _frames(5)
+	if only_r4:
+		await _round4()
+		_g.delete_save()
+		print("SHOTS: %d shots, %d checks failed" % [_n, _fail.size()])
+		quit(1 if not _fail.is_empty() else 0)
+		return
 
 	# --- the talks of zone 1 (normal)
 	var ex: Node = await _start("normal", {"id": "after_intro", "vp": "VP-GATE-1"})
@@ -223,6 +232,94 @@ func _run() -> void:
 		for c in ex._overlays.get_children():
 			c.queue_free()
 		await _frames(3)
+	await _round4()
 	_g.delete_save()
 	print("SHOTS: %d shots, %d checks failed" % [_n, _fail.size()])
 	quit(1 if not _fail.is_empty() else 0)
+
+
+## Round 4: the intro pictures S1–S5 (S3 — the owl's base turning over, then carved), the owl's base when examined
+## and as the notebook snapshot, the ticket (examined, at the key box GATE-03, full screen), PIER-01 on first opening.
+func _round4() -> void:
+	# nav marks never under the corner buttons: every zone-1 viewpoint, 16 directions, three pitches
+	for vp in ["VP-GATE-1", "VP-GATE-2", "VP-ALLEY-1", "VP-ALLEY-2", "VP-PATH-1", "VP-PIER-1"]:
+		var ex0: Node = await _start("normal", {"vp": vp, "solved": ["PZ-GATE-01"]})
+		var bad := 0
+		for yi in 16:
+			for pt in [-15.0, 0.0, 15.0]:
+				ex0.pano.look_at_angles(yi * 22.5, pt)
+				await _frames(2)
+				var under: Array = ex0.pano.marks_under_buttons()
+				_expect(under.is_empty(), "%s yaw %.1f pitch %.0f: a mark under a corner button %s" % [vp, yi * 22.5, pt, str(under)])
+				if not under.is_empty() and bad < 2:
+					bad += 1
+					await _shot("marks_under_%s_%03d" % [vp.to_lower(), int(yi * 22.5)])
+		_expect(not ex0.pano.avoid_rects.is_empty(), "%s: the corner buttons are known to the panorama" % vp)
+		if vp == "VP-GATE-1":
+			ex0.pano.look_at_angles(90.0, 0.0)
+			await _frames(3)
+			await _shot("marks_gate1_yaw090")
+	for lvl in ["normal", "hard"]:
+		main._start_new(lvl)
+		await _frames(6)
+		var intro: Node = main._screen
+		for i in 5:
+			intro.set_process(false)          # the timeline stands still: one slide at a time
+			intro.elapsed = float(intro._starts[i]) + 0.5
+			intro._go(i, 0.0)
+			await _frames(4)
+			var sl: Node = intro._cur
+			sl.t = 3.0
+			sl._process(0.0)
+			await _frames(4)
+			if lvl == "normal" or i == 2:
+				await _shot("intro_%s_%s" % [str(intro.slide_id).to_lower(), lvl])
+			if i == 2:
+				_expect(sl.owl != null and is_equal_approx(sl.owl.squash, 1.0), "S3: the owl's base picture, turned over")
+		var ex: Node = await _start(lvl, {"vp": "VP-GATE-1"})
+		ex._open(load("res://scripts/ui/item_inspect.gd").new().setup("IT-OWL"))
+		await _frames(4)
+		var insp: Node = ex._overlays.get_child(ex._overlays.get_child_count() - 1)
+		insp._show_base()
+		await _frames(4)
+		await _shot("owl_base_inspect_%s" % lvl)
+		insp.close()
+		await _frames(2)
+		ex._open(load("res://scripts/ui/snapshot_view.gd").new().setup("SNAP-OWL-BASE"))
+		await _frames(4)
+		await _shot("owl_base_snapshot_%s" % lvl)
+		for c in ex._overlays.get_children():
+			c.queue_free()
+		await _frames(2)
+		ex._open(load("res://scripts/ui/item_inspect.gd").new().setup("IT-TICKET"))
+		await _frames(4)
+		await _shot("ticket_inspect_%s" % lvl)
+		for c in ex._overlays.get_children():
+			c.queue_free()
+		await _frames(2)
+		ex = await _start(lvl, {"vp": "VP-GATE-1", "solved": ["PZ-GATE-01"]})
+		ex.open_puzzle("PZ-GATE-03")
+		await _frames(6)
+		await _shot("gate03_ticket_%s" % lvl)
+		for c in ex._overlays.get_children():
+			c.queue_free()
+		await _frames(2)
+	for lvl in ["easy", "normal", "hard"]:
+		var ex: Node = await _start(lvl, {"vp": "VP-PIER-1", "solved": ["PZ-GATE-01"]})
+		ex.open_puzzle("PZ-PIER-01")
+		await _frames(8)
+		var ded: Node = null
+		for c in ex._overlays.get_children():
+			if c.get_script() != null and c.get_script().get_global_name() == "DeduceScreen":
+				ded = c
+		_expect(ded != null, "PIER-01 opens (%s)" % lvl)
+		if ded:
+			_expect(ded.tip_visible() and not ded.card_visible(), "PIER-01 %s: the tutorial is a strip, not a card" % lvl)
+			await _shot("pier01_first_open_%s" % lvl)
+			ded.tap_at(Vector2(0.58, 0.55))
+			await _frames(4)
+			_expect(not ded.tip_visible(), "PIER-01: the first look hides the tutorial strip")
+			await _shot("pier01_look_coat_%s" % lvl)
+		for c in ex._overlays.get_children():
+			c.queue_free()
+		await _frames(2)

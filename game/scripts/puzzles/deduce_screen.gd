@@ -46,6 +46,7 @@ var _toast_t := 0.0
 var _auto: Dictionary = {}
 var _intro_label := ""            # first-open line shown under the question bar (easy, normal)
 var _intro_t := 0.0
+var _tip: Label                   # compact first-open tutorial strip under the question bar (tap — hides; first look — hides)
 
 
 func _build() -> void:
@@ -162,9 +163,115 @@ func _build() -> void:
 func _place_intro() -> void:
 	if _intro_t <= 0.0 or look_obj != "":
 		return
+	_look_label.custom_minimum_size.x = 420
 	_look_panel.reset_size()
-	var pw: float = maxf(_look_panel.size.x, 560.0)
-	_look_panel.position = Vector2((_scene.size.x - pw) * 0.5, _scene.size.y - _look_panel.size.y - 16.0)
+	_look_panel.position = intro_spot(_look_panel.size)
+
+
+## Where the first-open remark goes: of the free spots along the scene edges (bottom, then the sides) the one that covers
+## the least of the scene's things (the coat first of all), so the remark never hides what it talks about.
+func intro_spot(psz: Vector2) -> Vector2:
+	var sz := _scene.size
+	var m := 16.0
+	var top := BAND_H + 100.0                 # below the question bar, the task line and the confidence badge
+	var cands: Array = [
+		Vector2(m, sz.y - psz.y - m), Vector2(sz.x - psz.x - m, sz.y - psz.y - m),
+		Vector2((sz.x - psz.x) * 0.5, sz.y - psz.y - m),
+		Vector2(m, top), Vector2(sz.x - psz.x - m, top),
+	]
+	var best: Vector2 = cands[0]
+	var best_cost := INF
+	for c: Vector2 in cands:
+		var cost := intro_cover(Rect2(c, psz))
+		if cost < best_cost - 0.5:
+			best_cost = cost
+			best = c
+	return best
+
+
+## Area of the scene's things (this level) under a rect, px²; the main thing (the first in `main`) weighs ×4.
+func intro_cover(r: Rect2) -> float:
+	var main := str(_layout.get("scene", {}).get("intro_keep_clear", "coat"))
+	var sz := _scene.size
+	var cost := 0.0
+	for o: Dictionary in _layout.get("objects", []):
+		var lv: Variant = o.get("levels")
+		if lv != null and not (level() in lv):
+			continue
+		var orc := _px(o, sz)
+		if orc.size.x >= sz.x * 0.9 and orc.size.y >= sz.y * 0.9:
+			continue                            # the boards: the whole floor
+		var a := orc.intersection(r).get_area() if orc.intersects(r) else 0.0
+		cost += a * (4.0 if str(o.get("id", "")) == main else 1.0)
+	return cost
+
+
+# ------------------------------------------------------------ tutorial strip
+
+## The tutorial as a narrow strip right under the task line (not a card over the scene): one or two short lines,
+## a tap on it or the first look at a thing hides it.
+func show_tip(text: String) -> void:
+	if _tip == null:
+		_tip = Label.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color(UiKit.INK, 0.8)
+		sb.border_color = Color(UiKit.LAMP, 0.55)
+		sb.border_width_bottom = 2
+		sb.set_corner_radius_all(10)
+		sb.content_margin_left = 16; sb.content_margin_right = 48; sb.content_margin_top = 4; sb.content_margin_bottom = 6
+		_tip.add_theme_stylebox_override("normal", sb)
+		_tip.add_theme_color_override("font_color", UiKit.LAMP)
+		_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_tip.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_tip.mouse_filter = Control.MOUSE_FILTER_STOP
+		_tip.gui_input.connect(func(ev: InputEvent) -> void:
+			if (ev is InputEventScreenTouch or ev is InputEventMouseButton) and ev.pressed:
+				accept_event()
+				hide_tip())
+		var x := Label.new()
+		x.text = "×"
+		x.add_theme_font_size_override("font_size", 32)
+		x.add_theme_color_override("font_color", Color(UiKit.IVORY, 0.8))
+		x.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		x.anchor_left = 1.0; x.anchor_right = 1.0; x.anchor_top = 0.0; x.anchor_bottom = 1.0
+		x.offset_left = -40; x.offset_right = -12
+		x.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_tip.add_child(x)
+		add_child(_tip)
+	_tip.text = text
+	_tip.visible = true
+	_place_tip()
+	_place_tip.call_deferred()        # once more after the text is shaped at the new width (the wrap height was stale)
+
+
+## Between «Back» and the confidence badge / «Reset», right under the task line; the font shrinks to two lines.
+func _place_tip() -> void:
+	if _tip == null:
+		return
+	var vs := get_viewport_rect().size
+	var left := 260.0
+	var right := vs.x - (340.0 if _conf_label != null else 260.0)
+	var w := right - left
+	var fs := UiKit.fit_font_size(_tip.text, w - 70.0, 66.0, 24, 18)
+	_tip.add_theme_font_size_override("font_size", fs)
+	_tip.position = Vector2(left, BAND_H + 46.0)
+	_tip.custom_minimum_size = Vector2(w, 0.0)      # the wrap width first, then the height follows the text
+	_tip.size = Vector2(w, 0.0)
+	_tip.reset_size()
+
+
+func hide_tip() -> void:
+	if _tip != null:
+		_tip.visible = false
+
+
+func tip_visible() -> bool:
+	return _tip != null and _tip.visible
+
+
+func tip_text() -> String:
+	return _tip.text if _tip != null else ""
 
 
 ## The question line (or, while solved, the conclusion that built itself).
@@ -203,7 +310,9 @@ func _ready() -> void:
 	_back.anchor_top = 0.0; _back.anchor_bottom = 0.0
 	_back.offset_top = 8; _back.offset_bottom = 8 + UiKit.TAP
 	_back.custom_minimum_size.y = UiKit.TAP
-	tutorial_once("UI-TUT-10")
+	if not Game.state.has("tut.UI-TUT-10"):
+		Game.state.set_flag("tut.UI-TUT-10")
+		show_tip(Game.t("UI-TUT-10"))
 	_place_icons.call_deferred()
 	add_reset_button(4.0, UiKit.TAP)     # v2.0-C.5
 
@@ -265,6 +374,7 @@ func tap_at(p: Vector2) -> Dictionary:
 		close_look()
 		return obj
 	hide_card()
+	hide_tip()
 	open_look(str(obj["id"]), p)
 	return obj
 

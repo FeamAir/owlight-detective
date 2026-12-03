@@ -992,14 +992,16 @@ func _run() -> void:
 	var ded: Node = _find(ex, "DeduceScreen")
 	_expect(ded != null, "deduce screen opened")
 	if ded:
-		_expect(ded.card_visible() and ded._card_body.text == g.t("UI-TUT-10"), "PIER-01: tutorial UI-TUT-10 on the first opening")
+		_expect(ded.tip_visible() and ded.tip_text() == g.t("UI-TUT-10") and not ded.card_visible(), "PIER-01: tutorial UI-TUT-10 on the first opening, as a strip (no card over the scene)")
+		_expect(not ded._look_panel.visible or ded.intro_cover(Rect2(ded._look_panel.position, ded._look_panel.size)) == 0.0,
+			"PIER-01: the first-open remark covers none of the things %s" % str(Rect2(ded._look_panel.position, ded._look_panel.size)))
 		_expect(st.has("line.DLG-PIER-031"), "PIER-01 normal: first-open line DLG-PIER-031")
 		_expect(ded._art != null, "PIER-01: the scene is the render of the blockout")
 		_expect(ded.question_bar_text() == g.t("pz.pier01.question"), "question in the bar")
 		await _shot("pier01_open_normal")
 		var o: Dictionary = ded.tap_at(_pier_zone("oilskin"))
 		_expect(o.get("id", "") == "oilskin" and st.has("line.DLG-PIER-025") and ded.look_obj == "oilskin", "PIER-01: a look at the oilskin")
-		_expect(not ded.card_visible() and ded._action.disabled and st.stats_for("PZ-PIER-01")["attempts"] == 0, "a look counts nothing")
+		_expect(not ded.card_visible() and not ded.tip_visible() and ded._action.disabled and st.stats_for("PZ-PIER-01")["attempts"] == 0, "a look counts nothing")
 		await _shot("pier01_look")
 		ded.tap_claim(1)
 		_put(ded, "leaves", 0)

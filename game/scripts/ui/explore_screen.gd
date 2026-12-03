@@ -915,6 +915,12 @@ func _process(delta: float) -> void:
 		_hint_btn.visible = false
 	elif not _hint_btn.visible and Hints.mode(Game.state) != "none":
 		_hint_btn.visible = true
+	# transition marks never sit under a corner button (director review r3: «Сторожка» under «Карта»)
+	var avoid: Array = []
+	for b in [_map_btn, _bag_btn, _nb_btn, _menu_btn, _hint_btn]:
+		if b.visible:
+			avoid.append(Rect2(b.global_position - pano.global_position, b.size))
+	pano.avoid_rects = avoid
 	if Game.route_to != _route_seen:
 		_route_seen = Game.route_to
 		pano.route_to = MapRoute.next_step(Game.data, Game.state.vp, Game.route_to) if Game.route_to != "" else ""
