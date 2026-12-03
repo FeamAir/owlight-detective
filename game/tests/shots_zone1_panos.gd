@@ -89,7 +89,7 @@ func _run() -> void:
 			await _shot("%s_%s" % [tag, str(pz).to_lower()])
 			await _clear(ex)
 	# the key box open, the key still on its hook (item layer on the painted close-up)
-	var ex2: Node = await _start("normal", {"vp": "VP-GATE-2", "solved": ["PZ-GATE-01", "PZ-GATE-03"]})
+	var ex2: Node = await _start("normal", {"vp": "VP-GATE-2", "solved": ["PZ-GATE-01"]})   # key not taken yet: the open-box asset forced
 	var cu: Control = load("res://scripts/ui/closeup_screen.gd").new().setup("cu_gate_keybox_open", "", "HS-GATE-KEYBOX")
 	ex2._open(cu)
 	await _frames(8)
