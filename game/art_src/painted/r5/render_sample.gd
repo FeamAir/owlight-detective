@@ -20,6 +20,7 @@ var scene_path := "res://art_src/house_blockout.tscn"
 var vp_id := "VP-HALL-1"
 var views: Array = []
 var px := 1024
+var pw := 0
 var far_m := 14.0
 var eye_override := ""
 
@@ -32,6 +33,8 @@ func _initialize() -> void:
 			scene_path = a.substr(8)
 		elif a.begins_with("--vp="):
 			vp_id = a.substr(5)
+		elif a.begins_with("--pw="):
+			pw = int(a.substr(5))
 		elif a.begins_with("--px="):
 			px = int(a.substr(5))
 		elif a.begins_with("--eye="):
@@ -68,7 +71,7 @@ void fragment() { float d = clamp(-VERTEX.z / far_m, 0.0, 1.0); ALBEDO = vec3(po
 
 func _run() -> void:
 	var sv := SubViewport.new()
-	sv.size = Vector2i(px, px)
+	sv.size = Vector2i(pw if pw > 0 else px, px)
 	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	sv.msaa_3d = Viewport.MSAA_4X
 	sv.positional_shadow_atlas_size = 4096
@@ -112,7 +115,7 @@ func _run() -> void:
 	var black := Closeups._flat(Color.BLACK)
 	var white := Closeups._flat(Color.WHITE)
 	var depth := _depth_mat()
-	var meta := {"vp": vp_id, "heading": heading, "px": px, "far_m": far_m, "views": [], "ids": {}}
+	var meta := {"vp": vp_id, "heading": heading, "px": px, "pw": pw if pw > 0 else px, "far_m": far_m, "views": [], "ids": {}}
 	for oid in ids:
 		meta["ids"][oid] = (Closeups.id_color(ids[oid]) as Color).to_html(false)
 	for k in views.size():
