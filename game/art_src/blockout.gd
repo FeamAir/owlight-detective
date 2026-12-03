@@ -925,25 +925,26 @@ func _gatehouse() -> void:
 	# stove by the door (furniture: matte and darker than the active things)
 	box(Vector3(7.25, 0.45, 2.55), Vector3(0.6, 0.9, 0.6), IRON.lightened(0.02))
 	cyl(Vector3(7.25, 0.9, 2.55), 0.07, 2.0, IRON, false)
-	# gate recorder on a cabinet nearer the door (HS-GATE-RECORDER): a HORIZONTAL drum on two brass stands,
-	# one pen, single ticks on its tape — unlike the vertical weather drum; its own sconce above
-	var rc := Vector3(10.55, 0, -0.45)
-	box(rc + Vector3(0, 0.42, 0), Vector3(0.62, 0.84, 0.5), WALNUT.lightened(0.08))
-	for sx in [-0.22, 0.22]:
-		box(rc + Vector3(sx, 0.96, 0), Vector3(0.03, 0.24, 0.05), BRASS, 0.0, false).material_override = _mat2(BRASS, 0.3, 0.8)
+	# gate recorder on a cabinet by the door (HS-GATE-RECORDER; round 8, director: «другой у двери» — against the
+	# west wall left of the door, seen from VP-GATE-2 at ~220°, the door at 180°): a HORIZONTAL drum on two brass
+	# stands, one pen, single ticks on its tape — unlike the vertical weather drum; its own sconce above
+	var rc := Vector3(GH_X0 + GH_WALL + 0.27, 0, GH_DOOR_Z - 0.5 - 0.5)
+	box(rc + Vector3(0, 0.42, 0), Vector3(0.5, 0.84, 0.62), WALNUT.lightened(0.08))
+	for sz in [-0.22, 0.22]:
+		box(rc + Vector3(0, 0.96, sz), Vector3(0.05, 0.24, 0.03), BRASS, 0.0, false).material_override = _mat2(BRASS, 0.3, 0.8)
 	var hdrum := CylinderMesh.new()
 	hdrum.top_radius = 0.1
 	hdrum.bottom_radius = 0.1
 	hdrum.height = 0.4
 	hdrum.radial_segments = 24
-	var hd := _mesh(hdrum, Transform3D(Basis(Vector3.FORWARD, deg_to_rad(90)), rc + Vector3(0, 1.0, 0)), IVORY)
+	var hd := _mesh(hdrum, Transform3D(Basis(Vector3.RIGHT, deg_to_rad(90)), rc + Vector3(0, 1.0, 0)), IVORY)
 	hd.material_override = _drum_material(true)
-	box(rc + Vector3(0.0, 1.13, 0.1), Vector3(0.02, 0.02, 0.2), BRASS, 0.0, false)
+	box(rc + Vector3(0.1, 1.13, 0.0), Vector3(0.2, 0.02, 0.02), BRASS, 0.0, false)
 	cyl(rc + Vector3(0.0, 1.1, 0.0), 0.008, 0.03, Color("#1d3a7a"), false, 6)
 	anchor("HS-GATE-RECORDER", rc + Vector3(0, 1.0, 0), ["VP-GATE-2"], 0.32)
-	box(Vector3(GH_X1 - 0.35, 1.75, -0.45), Vector3(0.08, 0.14, 0.14), LAMP, 0.0, false, 2.0)
+	box(Vector3(GH_X0 + GH_WALL + 0.05, 1.75, rc.z), Vector3(0.08, 0.14, 0.14), LAMP, 0.0, false, 2.0)
 	var sconce := OmniLight3D.new()
-	sconce.position = Vector3(GH_X1 - 0.6, 1.7, -0.45)
+	sconce.position = Vector3(GH_X0 + GH_WALL + 0.3, 1.7, rc.z)
 	sconce.light_color = LAMP
 	sconce.light_energy = 0.9
 	sconce.omni_range = 1.6
@@ -1194,9 +1195,8 @@ const HUT_S1 := -0.95
 const EAVE_S := -0.55
 const COAT_T := 20.05
 const COAT_S := 0.3
-const COAT_LAYER_T := 5.02                       # round 5c: where the coat LAYER lies (the painted pier shows it there)
-const COAT_LAYER_S := 0.023
-const COAT_LAYER_K := Vector3(1.7505, 1.223, 1.223)  # scale in the coat's own axes (x across, y up, z along)
+const COAT_LAYER_K := Vector3(1.45, 1.2, 1.2)    # scale of the coat LAYER in its own axes (x across, y up, z along)
+const PIER_VP_T := 15.0                          # round 8 (director): VP-PIER-1 two thirds along the pier, near the hut
 
 
 func _lake_and_pier() -> void:
@@ -1259,18 +1259,17 @@ func _lake_and_pier() -> void:
 	var coat_take := take_begin("MARK-PIER-COAT", "pier", ["VP-PIER-1"], [])
 	_pier_coat()
 	take_end()
-	# zone 1 round 5c (director): the coat of the layer lies nearer the shore end — from VP-PIER-1 straight ahead and
-	# below (yaw 0°, pitch −21°, 20° × 7°, the painted layer's proportions); moved and scaled as one piece
+	# zone 1 round 8 (director): the coat lies by the hut, beside the gutter and the bucket, as in the close-up
+	# PIER-01 («в конце мостков — пальто»); from VP-PIER-1 (two thirds along) it reads large — scaled in place
 	var c0 := _pl(COAT_T, COAT_S)
 	var cb := _pier_basis(15.0)
-	coat_take.transform = Transform3D(cb * Basis.from_scale(COAT_LAYER_K) * cb.inverse(), _pl(COAT_LAYER_T, COAT_LAYER_S)) \
-			* Transform3D(Basis(), -c0)
+	coat_take.transform = Transform3D(cb * Basis.from_scale(COAT_LAYER_K) * cb.inverse(), c0) * Transform3D(Basis(), -c0)
 	_pier_wet_things(pb)
 	# gull on the last pile (animation in the panorama, not a thing of the puzzle)
 	var pile := _pier_pt(PIER_LEN, PIER_W * 0.5 - 0.08)
 	ellipsoid(pile + Vector3(0, 1.1, 0), Vector3(0.12, 0.1, 0.22), IVORY)
 	# panorama-only things (spec 3.5 v1.4): lifebuoy on a left railing post, fishing rod along the right railing
-	var buoy := _pl(4.0, -PIER_W * 0.5 - 0.04, 0.72)
+	var buoy := _pl(PIER_VP_T + 1.5, -PIER_W * 0.5 - 0.04, 0.72)   # round 8: on the left railing post ahead of the VP
 	var tor := TorusMesh.new()
 	tor.inner_radius = 0.17
 	tor.outer_radius = 0.29
@@ -1282,13 +1281,14 @@ func _lake_and_pier() -> void:
 		var seg := buoy + pb * Vector3(0, cos(a) * 0.23, -sin(a) * 0.23)
 		obox(seg, Vector3(0.07, 0.11, 0.11), pb * Basis(Vector3.RIGHT, -a), _mat(MAPLE.lightened(0.1)))
 	anchor("HS-PIER-LIFEBUOY", buoy, ["VP-PIER-1"], 0.32)
-	var rod_a := _pl(3.0, PIER_W * 0.5 - 0.2, 0.05)
-	var rod_b := _pl(6.6, PIER_W * 0.5 - 0.05, 1.25)
+	# round 8: the rod lies along the right railing between the VP and the coat, butt near, tip up on the railing
+	var rod_a := _pl(PIER_VP_T + 0.9, PIER_W * 0.5 - 0.2, 0.05)
+	var rod_b := _pl(PIER_VP_T + 3.3, PIER_W * 0.5 - 0.05, 1.0)
 	capsule(rod_a, rod_b, 0.018, _mat(Color("#8A6A3E")))
-	cyl(_pl(3.5, PIER_W * 0.5 - 0.22, 0.12), 0.07, 0.07, Color("#555A5E"), false, 12)
-	anchor("HS-PIER-ROD", _pl(4.6, PIER_W * 0.5 - 0.12, 0.55), ["VP-PIER-1"], 0.55)
+	cyl(_pl(PIER_VP_T + 1.3, PIER_W * 0.5 - 0.22, 0.12), 0.07, 0.07, Color("#555A5E"), false, 12)
+	anchor("HS-PIER-ROD", _pl(PIER_VP_T + 1.9, PIER_W * 0.5 - 0.15, 0.4), ["VP-PIER-1"], 0.4)
 	cyl(_pl(16.5, -0.5, 0.0) + Vector3(0, 0.03, 0), 0.22, 0.08, Color("#8C7B5A"), false, 14)   # rope coil
-	anchor("HS-PIER-SCENE", _pl(PIER_LEN * 0.62, 0.0, 0.3), ["VP-PIER-1"], 5.5)
+	anchor("HS-PIER-SCENE", _pl(HUT_T0 + 0.6, -0.4, 0.6), ["VP-PIER-1"], 1.6)   # round 8: the pier end with the hut
 	anchor("pier_coat", _pl(COAT_T, COAT_S, 0.2), ["VP-PATH-1", "VP-PIER-1"], 0.4)
 	# boathouse south of the pier head: door with a padlock facing the pier (HS-PIER-SHED)
 	var sc := Vector3(-27.5, -6.5, -25.0)
@@ -1991,8 +1991,8 @@ func _viewpoints() -> void:
 	_vps.get_node("VP-ALLEY-1").set_meta("figure_light", "painted_alley")   # brief 38: the painting's sun
 	vp("VP-ALLEY-2", -5.0, -47.0, 246.0)                           # the fork (spec 3.6 v1.4): yaw 0 down the path to the lake
 	vp("VP-PATH-1", -18.6, -42.1, 238.0)                           # on the path down, pier below ahead
-	var p := _pier_pt(1.0)
-	vp("VP-PIER-1", p.x, p.z, PIER_HEADING, false, DECK_Y + 0.06)  # shore end of the pier, along it
+	var p := _pier_pt(PIER_VP_T)
+	vp("VP-PIER-1", p.x, p.z, PIER_HEADING, false, DECK_Y + 0.06)  # round 8: two thirds along the pier, facing the hut
 
 
 # ------------------------------------------------------------------ close-up cameras (designer.md п. 0)
