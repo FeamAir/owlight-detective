@@ -772,6 +772,101 @@ func _check_object_lines(ex: Node) -> void:
 	await _frames(2)
 
 
+## Visible texts under a node: labels, buttons, rich labels (parsed).
+func _texts(n: Node, out: Array = []) -> Array:
+	if n is CanvasItem and not (n as CanvasItem).is_visible_in_tree():
+		return out
+	if n is Label and (n as Label).text.strip_edges() != "":
+		out.append((n as Label).text)
+	elif n is Button and (n as Button).text.strip_edges() != "":
+		out.append((n as Button).text)
+	elif n is RichTextLabel and (n as RichTextLabel).get_parsed_text().strip_edges() != "":
+		out.append((n as RichTextLabel).get_parsed_text())
+	for c in n.get_children():
+		_texts(c, out)
+	return out
+
+
+## Texts in the other language: Cyrillic on EN; on RU an English word (3+ Latin letters).
+func _foreign(texts: Array, lang: String) -> Array:
+	var re := RegEx.new()
+	re.compile("[А-Яа-яЁё]" if lang == "en" else "[A-Za-z]{3,}")
+	return texts.filter(func(t: String) -> bool: return re.search(t) != null)
+
+
+func _one_language(where: String, root_n: Node, ex: Node, lang: String) -> void:
+	var texts := _texts(root_n)
+	if ex != null:
+		for m in ex.pano.exits:
+			texts.append(str(m.get("label", "")))
+	var bad := _foreign(texts, lang)
+	_expect(bad.is_empty(), "language %s, %s: all texts in one language (foreign: %s)" % [lang, where, str(bad)])
+
+
+## Owner notes art-v3 №2: after switching the language in the game (pause → settings), every button and mark on the
+## panorama, the bag, the notebook and a talk are in the new language — and back again.
+func _check_language_switch() -> void:
+	_g.settings["lang"] = "ru"
+	_g.new_game_at("normal", {"vp": "VP-ALLEY-1", "solved": ["PZ-GATE-01"], "items": ["IT-OWL", "IT-TICKET"]})
+	main._explore(false)
+	await _frames(6)
+	var ex: Node = main._screen
+	ex.hide_goal_plate()
+	for lang in ["en", "ru"]:
+		ex.open_pause()
+		await _frames(3)
+		var pm: Node = ex._overlays.get_child(ex._overlays.get_child_count() - 1)
+		var sp: Node = pm.open_settings()
+		await _frames(3)
+		for b in _find_all(sp, "Button"):
+			if (b as Button).text == _g.t("settings.language"):
+				(b as Button).pressed.emit()
+				break
+		await _frames(3)
+		_expect(_g.lang() == lang, "settings: the language button switches to %s" % lang)
+		_one_language("settings", sp, null, lang)
+		sp.close()
+		pm.close()
+		await _frames(4)
+		_one_language("panorama HUD and marks", ex, ex, lang)
+		ex._open(load("res://scripts/ui/bag_panel.gd").new())
+		await _frames(4)
+		_one_language("bag", ex._overlays, null, lang)
+		await _clear_overlays(ex)
+		ex.open_notebook()
+		await _frames(4)
+		_one_language("notebook", ex._overlays, null, lang)
+		await _clear_overlays(ex)
+		ex.talk_to("FELIX")
+		await create_timer(0.6).timeout
+		if ex.dialog != null:
+			var box: Node = ex.dialog.box()
+			if box:
+				box._shown_chars = 1e9
+			await _frames(3)
+			_one_language("talk", ex.dialog, null, lang)
+		await _clear_overlays(ex)
+		await _frames(3)
+	_g.settings["lang"] = "ru"
+
+
+func _find_all(n: Node, cls: String, out: Array = []) -> Array:
+	if n.is_class(cls):
+		out.append(n)
+	for c in n.get_children():
+		_find_all(c, cls, out)
+	return out
+
+
+func _clear_overlays(ex: Node) -> void:
+	if ex.dialog != null and is_instance_valid(ex.dialog):
+		ex.dialog.close()
+		await create_timer(0.6).timeout
+	for c in ex._overlays.get_children():
+		c.queue_free()
+	await _frames(3)
+
+
 ## Round 7: the difficulty screen on the three phone shapes, RU and EN — every card's text inside its card, the
 ## common line and the «can't change» note clear of each other and of the buttons, all on screen.
 func _check_difficulty_layout() -> void:
@@ -1309,6 +1404,7 @@ func _run() -> void:
 		await _tap_front_door(main._screen, lvl, Vector2(0, 2))
 		await create_timer(2.0).timeout
 		_expect(g.state.vp == "VP-HALL-1", "%s: after the entry the door is a plain passage" % lvl)
+	await _check_language_switch()
 	await _house_walk()
 	await _intro_skip()
 	await _tour()

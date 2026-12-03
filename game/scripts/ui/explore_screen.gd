@@ -67,6 +67,7 @@ func _ready() -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fade)
 	Game.state_changed.connect(_refresh_hud)
+	Game.language_changed.connect(_on_language_changed)
 	Game.hint_ready.connect(func() -> void: _hint_btn.pulse())
 
 
@@ -191,6 +192,7 @@ func _refresh_hud() -> void:
 	_hint_btn.visible = Hints.mode(Game.state) != "none"
 	var nb := int(Game.state.news.get("notebook", 0))
 	var bag := int(Game.state.news.get("bag", 0))
+	_map_btn.text = Game.t("hud.map")     # owner notes art-v3 №2: was set once, stayed «Карта» after a switch to EN
 	_nb_btn.text = Game.t("hud.notebook") + (" •%d" % nb if nb > 0 else "")
 	_bag_btn.text = "%s %d" % [Game.t("hud.bag"), Game.state.inventory.size()] + (" •" if bag > 0 else "")
 	if _exits.size() > 0 and Game.state.vp != "":
@@ -230,6 +232,16 @@ func _load_vp(vp_id: String) -> void:
 ## «Живая картинка» of the viewpoint, if the setting «Анимация окружения» is on.
 func apply_fx(vp_id: String) -> void:
 	pano.set_fx(Game.data.ambient_fx(vp_id), Game.data.fx_mask(vp_id), bool(Game.settings.get("ambient_fx", true)))
+
+
+## Owner notes art-v3 №2 (mixed languages): everything on this screen that holds a text is rewritten in the new
+## language — the HUD, the exit labels and the place caption (open windows are built again when opened).
+func _on_language_changed() -> void:
+	_refresh_hud()
+	if Game.state != null and Game.state.vp != "":
+		_set_targets(Game.state.vp)
+		if _place.text != "":
+			_place.text = Game.t("vp." + Game.state.vp)
 
 
 ## Short caption with the place name when arriving at a viewpoint.
