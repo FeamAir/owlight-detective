@@ -5,22 +5,24 @@ events:
     # (дорога у озера, ворота) под единым шейдером «открытка» (scripts/ui/postcard.gdshader).
     # seconds — длительность слайда (= таймкоды music/intro_theme.cues.json); min_seconds — тап не уводит раньше.
     # art: vista — кадр панорамы { vp, yaw, pitch, fov, zoom_to }; tone — тонирование открытки (sepia / cold / dusk).
+    # text_at — где на картинке текст (bottom / left / top / right / bottom_left): на тёмном спокойном месте, под ним мягкое затемнение.
     music: music/intro_theme             # таймкоды слайдов — intro_theme.cues.json (S1…S7)
     bed: sfx/intro_sfx_bed               # звуки слайдов, сведённые на таймлайн темы (вариант Б): тап = seek обоих
     tap_crossfade_s: 0.15
     dissolve_s: 0.6
+    text_fade_s: 0.7                     # фраза проявляется целиком (владелец art-v3 п. 5: без переливов и печати по буквам)
     skip_fade_s: 0.8
     slides:
-      - { id: S1, art: intro_s1_office,   titles: [intro.s1.title, intro.s1.sub], seconds: 5, tone: sepia }
+      - { id: S1, art: intro_s1_office,   titles: [intro.s1.title, intro.s1.sub], seconds: 5, tone: sepia, text_at: bottom }
       - { id: S2, art: intro_s2_letter,   lines: [DLG-INTRO-031, DLG-INTRO-032], give_doc: DOC-LETTER, badge: intro.s2.saved,
-          seconds: 6.5, tone: sepia }
+          seconds: 6.5, tone: sepia, text_at: left }
       - { id: S3, art: intro_s3_owlbase,  lines: [DLG-INTRO-002], give: [IT-OWL], autosnap: SNAP-OWL-BASE, min_seconds: 2.5,
-          seconds: 3, tone: sepia }
-      - { id: S4, art: intro_s4_train,    lines: [DLG-INTRO-033], seconds: 4, tone: dusk }
-      - { id: S5, art: intro_s5_platform, lines: [DLG-INTRO-030], seconds: 4, tone: cold }
-      - { id: S6, art: intro_s6_lakeroad, lines: [DLG-INTRO-028, DLG-INTRO-029], seconds: 5.5, tone: cold,   # 028 → S-01
+          seconds: 3, tone: sepia, text_at: bottom }
+      - { id: S4, art: intro_s4_train,    lines: [DLG-INTRO-033], seconds: 4, tone: dusk, text_at: bottom_left }
+      - { id: S5, art: intro_s5_platform, lines: [DLG-INTRO-030], seconds: 4, tone: cold, text_at: bottom }
+      - { id: S6, art: intro_s6_lakeroad, lines: [DLG-INTRO-028, DLG-INTRO-029], seconds: 5.5, tone: cold, text_at: bottom,   # 028 → S-01
           vista: { vp: VP-PATH-1, yaw: 0, pitch: -6, fov: 60, zoom_to: 46 } }
-      - { id: S7, art: intro_s7_gate,     titles: [intro.s7.title], seconds: 2, tone: cold,
+      - { id: S7, art: intro_s7_gate,     titles: [intro.s7.title], seconds: 2, tone: cold, text_at: bottom,
           vista: { vp: VP-GATE-1, yaw: 340, pitch: 0, fov: 75, zoom_to: 70 } }
     give_at_start: [IT-TICKET, IT-GLASSES]
     skippable: true                      # «Пропустить» = выдать всё, что выдали бы слайды (spec 14.2 п. 2)

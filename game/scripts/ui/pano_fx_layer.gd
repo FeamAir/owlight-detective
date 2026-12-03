@@ -198,7 +198,8 @@ func _draw() -> void:
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			continue
 		draw_colored_polygon(leaf_shape(p, sz, a, tumble), col)
-		draw_line(p - ax * 1.15, p + ax * 0.9, Color(col.darkened(0.45), col.a), 1.0)     # the midrib and the stalk
+		draw_line(p - ax * 0.75, p + ax * 0.8, Color(col.darkened(0.45), col.a), 1.0)     # the midrib
+		draw_line(p - ax * 0.75, p - ax * 1.05, Color(col.darkened(0.55), col.a), 1.5)    # the stalk
 	for b in birds:
 		var s2 := view.screen_pos(b["yaw"], b["pitch"])
 		if not drawable(s2, view.size):

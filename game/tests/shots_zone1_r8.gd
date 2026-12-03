@@ -65,21 +65,27 @@ func _switch_language(ex: Node) -> void:
 
 
 func _leaf_zoom(ex: Node, tag: String) -> void:
-	await create_timer(3.0).timeout
-	var fx: Node = ex.pano.fx
-	var best: Dictionary = {}
-	for l in fx.leaves:
-		if absf(PanoMath.yaw_delta(ex.pano.yaw, l["yaw"])) < 40.0 and absf(l["pitch"] - ex.pano.pitch) < 20.0 and (best.is_empty() or l["near"] > best["near"]):
-			best = l
-	if best.is_empty():
-		return
-	fx.set_process(false)
-	var keep: float = ex.pano.vfov
-	ex.pano.vfov = 14.0
-	ex.pano.look_at_angles(best["yaw"], best["pitch"])
+	# the leaves keep falling: crop the frame around the nearest leaves on screen and enlarge ×4
 	await _frames(2)
-	await _shot(tag + "_leaf_zoom")
-	ex.pano.vfov = keep
+	await RenderingServer.frame_post_draw
+	var img: Image = root.get_texture().get_image()
+	var fx: Node = ex.pano.fx
+	var on: Array = []
+	for l in fx.leaves:
+		var s: Dictionary = ex.pano.screen_pos(l["yaw"], l["pitch"])
+		if PanoMath.on_screen(s, ex.pano.size, -40.0):
+			on.append([float(l["size"]), s["pos"]])
+	on.sort_custom(func(x: Array, y: Array) -> bool: return x[0] > y[0])
+	var k := 0
+	for o in on.slice(0, 3):
+		var c: Vector2 = o[1]
+		var r := Rect2i(Vector2i(c) - Vector2i(40, 40), Vector2i(80, 80)).intersection(Rect2i(Vector2i.ZERO, img.get_size()))
+		var part := img.get_region(r)
+		part.resize(r.size.x * 4, r.size.y * 4, Image.INTERPOLATE_NEAREST)
+		_n += 1
+		k += 1
+		if shots_dir != "":
+			part.save_png("%s/%03d_%s_leaf%d_x4.png" % [shots_dir, _n, tag, k])
 
 
 func _run() -> void:

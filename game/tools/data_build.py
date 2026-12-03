@@ -427,6 +427,10 @@ def check_references(d: dict, rep: Report) -> None:
             for sl in ev.get("slides", []) or []:
                 if float(sl.get("min_seconds", 0)) > float(sl.get("seconds", 0)):
                     rep.err(f"{w}: slide {sl.get('id')}: min_seconds > seconds")
+                if sl.get("text_at", "bottom") not in ("bottom", "left", "top", "right", "bottom_left"):
+                    rep.err(f"{w}: slide {sl.get('id')}: text_at must be bottom / left / top / right / bottom_left")
+            if not 0.6 <= float(ev.get("text_fade_s", 0.7)) <= 0.8:
+                rep.err(f"{w}: text_fade_s must be 0.6–0.8 s (owner notes art-v3 п. 5)")
             check_string(d, rep, ev.get("skip_key"), w)
         for ln in ev.get("lines", []) or []:
             check_line(d, rep, ln, w)

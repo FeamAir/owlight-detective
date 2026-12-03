@@ -43,7 +43,9 @@ try:
     result = f"ok → {out.name}/ ({n} файл.)" if n else "пустой ответ"
 except Exception as e:  # noqa: BLE001
     result = f"ошибка: {str(e)[:80]}"
-spent += cost
+_lk = open(str(spend_f) + ".lock", "w")
+fcntl.flock(_lk, fcntl.LOCK_EX)
+spent = (float(spend_f.read_text()) if spend_f.exists() else 0.0) + cost
 spend_f.write_text(f"{spent:.3f}")
 with open(LOG, "r+", encoding="utf-8") as f:
     fcntl.flock(f, fcntl.LOCK_EX)

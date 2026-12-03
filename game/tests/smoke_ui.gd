@@ -329,7 +329,7 @@ func _intro_slides() -> void:
 		await create_timer(float(waits.get(sid, 1.0))).timeout
 		await _shot("intro_%s" % sid.to_lower())
 		if sid == "S2":
-			_expect(intro._hand.text.length() > 10 and intro._badge.text != "", "S2: handwriting appears, «Письмо — в блокноте»")
+			_expect(intro.shown_text().length() > 10 and intro._badge.text != "", "S2: the letter appears, «Письмо — в блокноте»")
 			_expect(_g.state.documents.has("DOC-LETTER"), "S2 gives the letter")
 		if sid == "S3":
 			_expect(_g.state.inventory.has("IT-OWL") and _g.state.snapshots.has("SNAP-OWL-BASE"), "S3 gives the owl and its snapshot")

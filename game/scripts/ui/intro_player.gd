@@ -10,7 +10,6 @@ extends Control
 
 signal finished
 
-const HAND_CPS := 26.0            # handwriting appears at ~26 chars/s
 
 var slides: Array = []
 var index := -1                   # current slide
@@ -27,15 +26,19 @@ var _cur: IntroSlide
 var _ui: Control                  # titles, lines, badge — over the shader
 var _title: Label
 var _sub: Label
-var _caption: RichTextLabel
-var _hand: Label
 var _badge: Label
+var _vig: TextureRect             # the soft darkening under the text
+var _block: VBoxContainer         # titles and phrases of the slide
+var _phrases: Dictionary = {}     # line id → RichTextLabel on this slide
+var _stack: MarginContainer       # speech and thought phrases lie one over another here: a dissolve, no jump
+var _fonts: Dictionary = {}
+var _align := HORIZONTAL_ALIGNMENT_CENTER
+var text_at := "bottom"           # tests
 var _skip: Button
 var _fade: ColorRect
 var _pending_jump := false
 var _shown_lines := {}            # line id → time on the slide it appeared
 var _debug_label: Label
-var _hand_font: FontVariation
 var _pano_paths := {}             # vp → texture path (decoded in the background)
 var _ev: Dictionary = {}
 
@@ -50,10 +53,6 @@ func _ready() -> void:
 		_starts.append(acc)
 		acc += float(sl.get("seconds", 4.0))
 	_total = acc
-	_hand_font = FontVariation.new()
-	_hand_font.base_font = ThemeDB.fallback_font
-	_hand_font.variation_transform = Transform2D(Vector2(1, 0), Vector2(-0.28, 1), Vector2.ZERO)   # slanted «hand»
-	_hand_font.variation_embolden = 0.3
 	# the panoramas of the vista slides decode in the background while the first slides play
 	for sl in slides:
 		var vs: Dictionary = sl.get("vista", {})
@@ -85,48 +84,71 @@ func _ready() -> void:
 	_go(0, float(_ev.get("dissolve_s", 0.6)))
 
 
+const CREAM := Color("#F4E8CC")         # warm paper under a lamp (owner notes art-v3 п. 5)
+const NAME_COL := Color("#E8B877")      # the speaker's name
+const PHRASE_SIZE := 44                 # ≈ 22 sp: a book read on a phone
+const FONT_DIR := "res://assets/fonts/pt_serif/"   # PT Serif, SIL OFL 1.1 (OFL.txt next to the fonts)
+
+
+static func _font(file: String) -> Font:
+	var p := FONT_DIR + file
+	return load(p) as Font if ResourceLoader.exists(p) else ThemeDB.fallback_font
+
+
+## A text of the intro: book serif, cream, a soft shadow — no outline, no plate (owner notes art-v3 п. 5).
+func _book_label(size_px: int, font: Font, col: Color = CREAM) -> Label:
+	var l := UiKit.label("", size_px, col)
+	l.add_theme_font_override("font", font)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	l.add_theme_constant_override("shadow_offset_x", 2)
+	l.add_theme_constant_override("shadow_offset_y", 3)
+	l.add_theme_constant_override("shadow_outline_size", 10)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+func _book_rich() -> RichTextLabel:
+	var r := UiKit.rich(PHRASE_SIZE, CREAM)
+	r.add_theme_font_override("normal_font", _fonts["regular"])
+	r.add_theme_font_override("italics_font", _fonts["italic"])
+	r.add_theme_font_override("bold_font", _fonts["bold"])
+	r.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	r.add_theme_constant_override("shadow_offset_x", 2)
+	r.add_theme_constant_override("shadow_offset_y", 3)
+	r.add_theme_constant_override("shadow_outline_size", 10)
+	r.add_theme_constant_override("line_separation", 6)
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return r
+
+
 func _build_ui() -> void:
+	_fonts = {"regular": _font("PT_Serif-Web-Regular.ttf"), "italic": _font("PT_Serif-Web-Italic.ttf"),
+		"bold": _font("PT_Serif-Web-Bold.ttf")}
 	_ui = Control.new()
 	UiKit.full_rect(_ui)
 	_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_ui)
-	_title = UiKit.label("", UiKit.FONT_TITLE, UiKit.IVORY)
-	_title.anchor_left = 0.03; _title.anchor_right = 0.79; _title.offset_top = 40; _title.offset_bottom = 130    # left of «Пропустить»
-	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.add_theme_color_override("font_outline_color", UiKit.INK)
-	_title.add_theme_constant_override("outline_size", 12)
-	_ui.add_child(_title)
-	_sub = UiKit.label("", UiKit.FONT_SUB, UiKit.LAMP)
-	_sub.anchor_left = 0.03; _sub.anchor_right = 0.79; _sub.offset_top = 132; _sub.offset_bottom = 190
-	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_sub.add_theme_color_override("font_outline_color", UiKit.INK)
-	_sub.add_theme_constant_override("outline_size", 10)
-	_ui.add_child(_sub)
-	_hand = UiKit.label("", 50, UiKit.INK)
-	_hand.add_theme_font_override("font", _hand_font)
-	_hand.anchor_left = 0.24; _hand.anchor_right = 0.78; _hand.anchor_top = 0.2; _hand.anchor_bottom = 0.75
-	_hand.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_ui.add_child(_hand)
-	var plate := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(UiKit.LAKE_DUSK, 0.82)
-	sb.set_corner_radius_all(14)
-	sb.content_margin_left = 28; sb.content_margin_right = 28; sb.content_margin_top = 12; sb.content_margin_bottom = 12
-	plate.add_theme_stylebox_override("panel", sb)
-	plate.anchor_left = 0.15; plate.anchor_right = 0.85; plate.anchor_top = 1.0; plate.anchor_bottom = 1.0
-	plate.offset_top = -170; plate.offset_bottom = -40
-	plate.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_caption = UiKit.rich(UiKit.FONT_SUB)
-	plate.add_child(_caption)
-	plate.visible = false
-	_ui.add_child(plate)
-	_badge = UiKit.label("", UiKit.FONT_UI, UiKit.LAMP)
-	_badge.anchor_left = 0.0; _badge.anchor_top = 1.0; _badge.anchor_bottom = 1.0
-	_badge.offset_left = 40; _badge.offset_right = 700; _badge.offset_top = -80; _badge.offset_bottom = -30
-	_badge.add_theme_color_override("font_outline_color", UiKit.INK)
-	_badge.add_theme_constant_override("outline_size", 8)
+	# a soft darkening where the text stands (no hard plate): a gradient from the slide's text edge
+	_vig = TextureRect.new()
+	UiKit.full_rect(_vig)
+	_vig.stretch_mode = TextureRect.STRETCH_SCALE
+	_vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.add_child(_vig)
+	_block = VBoxContainer.new()
+	_block.add_theme_constant_override("separation", 14)
+	_block.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_ui.add_child(_block)
+	_title = _book_label(UiKit.FONT_TITLE, _fonts["bold"])
+	_block.add_child(_title)
+	_sub = _book_label(UiKit.FONT_SUB + 4, _fonts["italic"], CREAM.darkened(0.06))
+	_block.add_child(_sub)
+	_stack = MarginContainer.new()
+	_stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_block.add_child(_stack)
+	_badge = _book_label(UiKit.FONT_UI, _fonts["italic"], NAME_COL)
+	_badge.anchor_left = 1.0; _badge.anchor_right = 1.0; _badge.anchor_top = 1.0; _badge.anchor_bottom = 1.0
+	_badge.offset_left = -560; _badge.offset_right = -40; _badge.offset_top = -80; _badge.offset_bottom = -30
+	_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_ui.add_child(_badge)
 	_skip = UiKit.button(Game.t(str(_ev.get("skip_key", "intro.skip"))), 260)
 	_skip.anchor_left = 1.0; _skip.anchor_right = 1.0
@@ -140,8 +162,48 @@ func _build_ui() -> void:
 	add_child(_fade)          # over everything; ignores touches, so «Пропустить» stays pressable
 
 
-func caption_plate() -> PanelContainer:
-	return _caption.get_parent()
+## The text block and its darkening for the slide's text_at (events.yaml): bottom / left / top / right.
+func _place_text(at: String) -> void:
+	text_at = at
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+	g.colors = PackedColorArray([Color(0, 0, 0, 0.78), Color(0, 0, 0, 0.42), Color(0, 0, 0, 0.0)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.width = 64
+	gt.height = 64
+	var b := _block
+	var al := HORIZONTAL_ALIGNMENT_LEFT
+	match at:
+		"bottom_left":
+			gt.fill = GradientTexture2D.FILL_RADIAL
+			gt.fill_from = Vector2(0.0, 1.0)
+			gt.fill_to = Vector2(0.62, 0.35)
+			b.anchor_left = 0.03; b.anchor_right = 0.32; b.anchor_top = 0.5; b.anchor_bottom = 1.0
+			b.alignment = BoxContainer.ALIGNMENT_END
+		"left", "right":
+			var left := at == "left"
+			gt.fill_from = Vector2(0.0 if left else 1.0, 0.5)
+			gt.fill_to = Vector2(0.55 if left else 0.45, 0.5)
+			b.anchor_left = 0.025 if left else 0.75; b.anchor_right = 0.25 if left else 0.975
+			b.anchor_top = 0.18; b.anchor_bottom = 0.92
+			b.alignment = BoxContainer.ALIGNMENT_CENTER
+		"top":
+			gt.fill_from = Vector2(0.5, 0.0)
+			gt.fill_to = Vector2(0.5, 0.5)
+			b.anchor_left = 0.06; b.anchor_right = 0.78; b.anchor_top = 0.0; b.anchor_bottom = 0.45
+			b.alignment = BoxContainer.ALIGNMENT_BEGIN
+		_:
+			gt.fill_from = Vector2(0.5, 1.0)
+			gt.fill_to = Vector2(0.5, 0.42)
+			b.anchor_left = 0.08; b.anchor_right = 0.86; b.anchor_top = 0.45; b.anchor_bottom = 1.0
+			b.alignment = BoxContainer.ALIGNMENT_END
+			al = HORIZONTAL_ALIGNMENT_CENTER
+	b.offset_left = 0; b.offset_right = 0; b.offset_top = 40 if at == "top" else 0; b.offset_bottom = -56 if at.begins_with("bottom") else 0
+	_vig.texture = gt
+	for l in [_title, _sub]:
+		(l as Label).horizontal_alignment = al
+	_align = al
 
 
 ## Starts slide i with a crossfade of `xfade` seconds; gives what the slide gives.
@@ -181,11 +243,17 @@ func _go(i: int, xfade: float) -> void:
 	mat.set_shader_parameter("hatch_amount", 0.0 if real else 0.5)
 	mat.set_shader_parameter("grain", 0.03 if real else 0.05)
 	_shown_lines.clear()
+	for id in _phrases:
+		(_phrases[id] as Node).queue_free()
+	_phrases.clear()
 	_title.text = ""
 	_sub.text = ""
-	_hand.text = ""
+	_title.visible = false
+	_sub.visible = false
+	_stack.visible = false
 	_badge.text = ""
-	caption_plate().visible = false
+	_place_text(str(sl.get("text_at", "bottom")))
+	_vig.modulate.a = 0.0
 	_set_debug_caption(sl)
 
 
@@ -213,51 +281,79 @@ func _process(delta: float) -> void:
 	_update_texts(sl, st)
 
 
-## Titles (the second 1.5 s later), lines spread over the slide: letters in handwriting appearing, speech and thoughts
-## on the subtitle plate (voice if there is a file); the «saved to notebook» badge after the letter.
+## Owner notes art-v3 п. 5: every phrase appears whole — a calm fade-in over text_fade_s (0.6–0.8 s) at the moment its
+## voice starts; no shimmer, no letter-by-letter. Titles at 0 and 1.5 s; lines spread over the slide. The letter's lines
+## stay one under another; a new speech or thought dissolves the one before it. The darkening comes up with the text.
+func fade_in(st: float, at: float) -> float:
+	var x := clampf((st - at) / maxf(float(_ev.get("text_fade_s", 0.7)), 0.01), 0.0, 1.0)
+	return x * x * (3.0 - 2.0 * x)
+
+
 func _update_texts(sl: Dictionary, st: float) -> void:
 	var titles: Array = sl.get("titles", [])
+	var first_at := INF
 	if titles.size() > 0:
 		_title.text = Game.t(str(titles[0]))
-		_title.modulate.a = clampf(st / 0.4, 0.0, 1.0)
+		_title.visible = true
+		_title.modulate.a = fade_in(st, 0.0)
+		first_at = 0.0
 	if titles.size() > 1 and st >= 1.5:
 		_sub.text = Game.t(str(titles[1]))
-		_sub.modulate.a = clampf((st - 1.5) / 0.4, 0.0, 1.0)
+		_sub.visible = true
+		_sub.modulate.a = fade_in(st, 1.5)
 	var lines: Array = sl.get("lines", [])
 	var secs := float(sl.get("seconds", 4.0))
-	var hand := ""
+	var times: Array = []
+	for k in lines.size():
+		times.append(0.4 + k * (secs - 0.6) / lines.size())
+	if not times.is_empty():
+		first_at = minf(first_at, times[0])
 	for k in lines.size():
 		var id := str(lines[k])
-		var at := 0.4 + k * (secs - 0.6) / lines.size()
+		var at: float = times[k]
 		if st < at:
 			continue
+		var ln := Game.data.line(id)
+		var style := str(ln.get("style", "speech"))
 		if not _shown_lines.has(id):
-			_shown_lines[id] = st
-			var ln := Game.data.line(id)
-			if ln.get("style") != "letter":
+			_shown_lines[id] = at
+			if style != "letter":
 				Audio.play_line(id)
-		var ln2 := Game.data.line(id)
-		var text := Game.line(id)
-		if ln2.get("style") == "letter":
-			var n := int((st - float(_shown_lines[id])) * HAND_CPS)
-			hand += ("\n\n" if hand != "" else "") + text.substr(0, mini(n, text.length()))
-		else:
-			var body := UiKit.escape_bb(text)
-			if ln2.get("style") == "thought":
-				_caption.text = "[i]%s[/i]" % body
+			var r := _book_rich()
+			r.horizontal_alignment = _align
+			var body := UiKit.escape_bb(Game.line(id))
+			if style == "letter" or style == "thought":
+				r.text = "[i]%s[/i]" % body
 			else:
-				_caption.text = "[color=#F2C98A]%s:[/color] %s" % [Game.speaker_name(id), body]
-			caption_plate().visible = true
-	_hand.text = hand
-	# S4: Clara writes in the notebook at the bottom right; the letter is in the middle of the sheet
-	if slide_id == "S4":
-		_hand.anchor_left = 0.51; _hand.anchor_right = 0.85; _hand.anchor_top = 0.72; _hand.anchor_bottom = 0.96
-		_hand.add_theme_font_size_override("font_size", 38)
-	else:
-		_hand.anchor_left = 0.26; _hand.anchor_right = 0.78; _hand.anchor_top = 0.18; _hand.anchor_bottom = 0.78
-		_hand.add_theme_font_size_override("font_size", 54)
+				r.text = "[color=#%s]%s:[/color] %s" % [NAME_COL.to_html(false), Game.speaker_name(id), body]
+			if style == "letter":
+				_block.add_child(r)       # the letter's lines stand one under another
+			else:
+				if "vertical_alignment" in r:
+					r.set("vertical_alignment", VERTICAL_ALIGNMENT_BOTTOM if text_at.begins_with("bottom") else VERTICAL_ALIGNMENT_CENTER)
+				_stack.add_child(r)
+				_stack.visible = true
+			_phrases[id] = r
+		var a := fade_in(st, at)
+		# a speech or thought gives way to the next phrase (a soft dissolve); the letter's lines stay
+		if style != "letter" and k + 1 < lines.size() and st >= times[k + 1]:
+			a = 1.0 - fade_in(st, times[k + 1])
+		(_phrases[id] as Control).modulate.a = a
+	_vig.modulate.a = fade_in(st, first_at) if first_at < INF else 0.0
 	if sl.get("badge") != null and st >= secs * 0.7:
 		_badge.text = "✎ " + Game.t(str(sl["badge"]))
+		_badge.modulate.a = fade_in(st, secs * 0.7)
+
+
+## The words on screen now (tests): titles and every phrase that has begun to show.
+func shown_text() -> String:
+	var parts: Array = []
+	for l in [_title, _sub]:
+		if (l as Label).visible and (l as Label).text != "":
+			parts.append((l as Label).text)
+	for id in _phrases:
+		parts.append((_phrases[id] as RichTextLabel).get_parsed_text())
+	return "\n".join(parts)
 
 
 ## Tap: the next slide now (0.15 s crossfade, the tracks seek with it); on the owl's base not before min_seconds.
