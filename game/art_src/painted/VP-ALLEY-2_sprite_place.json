@@ -1,5 +1,5 @@
 {
- "_note": "zone 1 r19: the same spot as on VP-ALLEY-1 (blockout ≈ x 4.4, z −50.9): Veronica right of the fountain's rim end (~180.5°) on the gravel, a little farther than before (10.2 m: scale 0.974); Felix 0.8° right so the two touch zones do not overlap (Veronica 179.3–183.3°, Felix from 183.5°).",
- "veronica_fount@VP-ALLEY-2": {"dyaw": 4.61, "dpitch": 0.10, "scale": 0.974},
- "felix_fount@VP-ALLEY-2": {"dyaw": 0.8, "dpitch": 0.0}
+ "_note": "zone 1 r19: the same spot as on VP-ALLEY-1 (blockout ≈ x 4.4, z −50.9): Veronica right of the fountain's rim end (~180.5°) on the gravel, a little farther than before (10.2 m: scale 0.974); Felix 1.4° right (still on the gravel, left of the steps) so the two touch zones do not overlap (Veronica 179.8–183.8°, Felix from 184.0°).",
+ "veronica_fount@VP-ALLEY-2": {"dyaw": 5.11, "dpitch": 0.10, "scale": 0.974},
+ "felix_fount@VP-ALLEY-2": {"dyaw": 1.4, "dpitch": 0.0}
 }
