@@ -848,11 +848,24 @@ func _gatehouse() -> void:
 		box(kb + Vector3(-0.082, 0.12, hz - kb.z), Vector3(0.004, 0.16, 0.035), PLASTER.lightened(0.15), 0.0, false)
 	var key_z := kb.z - 0.22 + 2 * 0.088
 	# the key «Кабинет» is a separate layer (taken in GATE-03 → the hook is empty everywhere)
+	# zone 1 art r16: the painted box is deeper than this one — its hook No. 3 is on the back board (x 11.17,
+	# z 0.657, y 1.835). The key hangs from it upright: ring, shank, bit, a light tag on a string below. The closed
+	# glass door here is opaque, so the key is drawn just in front of it, scaled towards the eye of VP-GATE-2: from
+	# there it covers exactly the painted hook (the empty hook keeps a pale outline of the same key).
 	take_begin("IT-STUDY-KEY", "keybox", ["VP-GATE-2"], ["cu_gate_keybox_open"])
-	torus_at(Vector3(kb.x - 0.088, kb.y + 0.2, key_z), 0.012, 0.026, _mat2(BRASS, 0.3, 0.8))
-	box(Vector3(kb.x - 0.088, kb.y + 0.12, key_z), Vector3(0.008, 0.12, 0.012), BRASS, 0.0, false)
-	box(Vector3(kb.x - 0.088, kb.y + 0.07, key_z + 0.012), Vector3(0.008, 0.02, 0.02), BRASS, 0.0, false)
-	box(Vector3(kb.x - 0.0885, kb.y + 0.14, key_z + 0.035), Vector3(0.004, 0.06, 0.04), IVORY, 0.0, false, 0.2)
+	var k_eye := Vector3(8.55, 1.61, 1.6)
+	var k_s := (kb.x - 0.115 - k_eye.x) / (11.17 - k_eye.x)
+	var kp := func(y: float, z: float) -> Vector3: return k_eye + (Vector3(11.17, y, z) - k_eye) * k_s
+	var kz := 0.657
+	var ring := _mesh(TorusMesh.new(), Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5).scaled(Vector3.ONE * k_s), kp.call(1.80, kz)), BRASS)
+	(ring.mesh as TorusMesh).inner_radius = 0.011
+	(ring.mesh as TorusMesh).outer_radius = 0.02
+	ring.material_override = _mat2(BRASS, 0.3, 0.8)
+	box(kp.call(1.734, kz), Vector3(0.006, 0.098, 0.011) * k_s, BRASS, 0.0, false)
+	box(kp.call(1.697, kz + 0.012), Vector3(0.006, 0.024, 0.014) * k_s, BRASS, 0.0, false)
+	box(kp.call(1.716, kz + 0.009), Vector3(0.006, 0.008, 0.009) * k_s, BRASS, 0.0, false)
+	box(kp.call(1.674, kz), Vector3(0.003, 0.024, 0.002) * k_s, IVORY.darkened(0.3), 0.0, false)
+	box(kp.call(1.636, kz), Vector3(0.004, 0.052, 0.034) * k_s, IVORY, 0.0, false, 0.2)
 	take_end()
 	# the zone: the front of the painted box (it is drawn bigger than this one; hotspots.yaml hit covers all of it)
 	anchor("HS-GATE-KEYBOX", kb + Vector3(-0.1, -0.06, 0), ["VP-GATE-2"], 0.46)

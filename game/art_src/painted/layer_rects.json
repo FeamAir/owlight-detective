@@ -1,11 +1,11 @@
 {
- "_note": "brief 38: close-ups repainted by AI moved things a little; where a layer (item_layers.yaml) must sit on the painted spot, its rect [x, y, w, h] (fractions of the frame) is set here. Applied by tools/sprite_match.py after tools/render_layers.sh. Round 3: the key layer was repainted with its tag on a string (art_src/painted/layers/), its rect grown to hold the tag.",
+ "_note": "brief 38: close-ups repainted by AI moved things a little; where a layer (item_layers.yaml) must sit on the painted spot, its rect [x, y, w, h] (fractions of the frame) is set here. Applied by tools/sprite_match.py after tools/render_layers.sh. Round 3: the key layer was repainted with its tag on a string (art_src/painted/layers/), its rect grown to hold the tag. Zone 1 r16: the close-up redrawn by ray casting the panorama key box (6 hooks, key on hook 3), the key layer drawn with it — rect = its place on hook 3.",
  "IT-STUDY-KEY": {
   "cu_gate_keybox_open": [
-   0.6308,
-   0.2653,
-   0.0461,
-   0.2076
+   0.4462,
+   0.3264,
+   0.0159,
+   0.1514
   ]
  }
 }

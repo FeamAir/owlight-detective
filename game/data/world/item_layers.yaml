@@ -101,11 +101,11 @@ items:
       rect: [0.265, 0.575, 0.0181, 0.3278]
   IT-STUDY-KEY:
     shown_in:
-    - {height_deg: 0.33, image: IT-STUDY-KEY_at_keybox_at_VP-GATE-2, occluded: 0.897, pitch: 4.17, place: keybox, vp: VP-GATE-2, width_deg: 0.96, yaw: 340.64}
+    - {height_deg: 4.32, image: IT-STUDY-KEY_at_keybox_at_VP-GATE-2, pitch: 2.16, place: keybox, vp: VP-GATE-2, width_deg: 0.79, yaw: 340.2}
     - closeup: cu_gate_keybox_open
       image: IT-STUDY-KEY_at_keybox_at_cu_gate_keybox_open
       place: keybox
-      rect: [0.6308, 0.2653, 0.0461, 0.2076]
+      rect: [0.4462, 0.3264, 0.0159, 0.1514]
   MARK-ALLEY-TRACKS:
     shown_in:
     - {height_deg: 0.08, image: MARK-ALLEY-TRACKS_at_fork_at_VP-GATE-1, occluded: 0.769, pitch: -1.56, place: fork, vp: VP-GATE-1, width_deg: 4.32, yaw: 355.39}
