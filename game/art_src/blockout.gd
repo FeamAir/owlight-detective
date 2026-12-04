@@ -1171,7 +1171,7 @@ func _garden_gate() -> void:
 
 const PIER_P0 := Vector2(-26.5, -33.0)
 const PIER_HEADING := 240.0
-const PIER_LEN := 22.0
+const PIER_LEN := 13.0                           # owner (04.12): was 22 — the boathouse a few steps behind VP-PIER-1
 const PIER_W := 1.9
 const DECK_Y := -6.3
 
@@ -1205,15 +1205,25 @@ func _pier_poly(ts: PackedVector2Array, up: float, m: Material) -> MeshInstance3
 # the pier end (spec 5.2 v1.4, camera CAM-PIER-01): a small net hut beside the last metres of the pier, its eave
 # over the deck (dry strip — the «сухо» reference, hard: eave_dry), the gutter and a full bucket, a wet oilskin on
 # the hut wall, a fogged storm lantern on a bollard, a sou'wester on a bollard (hard), the pale coat with the hat
-const HUT_T0 := 19.55
-const HUT_T1 := 22.0
+# owner (04.12): the pier cut from 22 m to 13 m at the shore side — everything from the VP to the end (hut, gutter,
+# bucket, oilskin, coat, buoy, rod, coil, gull) moved 9 m to the shore with the VP, the same distances from the VP
+const HUT_T0 := 10.55
+const HUT_T1 := 13.0
 const HUT_S0 := -2.25
 const HUT_S1 := -0.95
 const EAVE_S := -0.55
-const COAT_T := 20.05
+const COAT_T := 11.05
 const COAT_S := 0.3
 const COAT_LAYER_K := Vector3(1.5, 1.2, 1.2)      # scale of the coat LAYER in its own axes (x across, y up, z along)
-const PIER_VP_T := 15.5                          # round 8 (director): VP-PIER-1 two thirds along the pier, near the hut
+const PIER_VP_T := 6.5                           # VP-PIER-1: half way along the pier, 4.5 m before the hut
+# the boathouse by the shore end, on the left of the pier (pier frame t, s): its gable front with the padlocked door
+# faces the lake end — from VP-PIER-1 turned round it is 3.5 m behind, the door seen nearly face on (owner 04.12)
+const SHED_T0 := -0.5
+const SHED_T1 := 3.0                             # front wall (doors), facing the VP
+const SHED_S0 := -5.15
+const SHED_S1 := -1.15                           # side wall along the pier deck
+const SHED_DOOR_S := -1.85                       # the padlocked door, next to the pier
+const LANDING_T1 := 4.2                          # a deck landing from the pier to that door (no left railing there)
 
 
 func _lake_and_pier() -> void:
@@ -1249,19 +1259,28 @@ func _lake_and_pier() -> void:
 	deck_body.transform = Transform3D(pb, _pl(PIER_LEN * 0.5, 0.0, -0.05))
 	deck_body.add_child(dcs)
 	_geo.add_child(deck_body)
-	# piles and railings (the left railing stops at the hut)
-	t = 0.0
-	while t <= PIER_LEN + 0.01:
+	# piles and railings, counted from the far end (the left railing stops at the hut and starts after the boathouse
+	# landing; a right post at the shore end)
+	var posts: Array = [[0.0, PIER_W * 0.5 - 0.08]]
+	t = PIER_LEN
+	while t >= -0.01:
 		for side in [-PIER_W * 0.5 + 0.08, PIER_W * 0.5 - 0.08]:
-			if side < 0.0 and t > HUT_T0 - 1.2:
+			if side < 0.0 and (t > HUT_T0 - 1.2 or t < LANDING_T1 + 0.1):
 				continue
 			if side > 0.0 and absf(t - (COAT_T - 0.8)) < 1.0:
 				continue                     # keep the close-up frame clear (CAM-PIER-01)
-			var p := _pier_pt(t, side)
-			cyl(Vector3(p.x, WATER_Y - 2.5, p.z), 0.11, 2.5 + (DECK_Y - WATER_Y) + 0.95, PLANK.darkened(0.25), false, 8)
-		t += 2.75
+			posts.append([t, side])
+		t -= 2.75
+	posts.append([LANDING_T1 + 0.1, -PIER_W * 0.5 + 0.08])
+	for ps in posts:
+		var p := _pier_pt(ps[0], ps[1])
+		cyl(Vector3(p.x, WATER_Y - 2.5, p.z), 0.11, 2.5 + (DECK_Y - WATER_Y) + 0.95, PLANK.darkened(0.25), false, 8)
 	box(_pl(PIER_LEN * 0.5, PIER_W * 0.5 - 0.08, 0.95), Vector3(0.08, 0.08, PIER_LEN), PLANK.darkened(0.15), PIER_HEADING, false)
-	box(_pl((HUT_T0 - 1.2) * 0.5, -PIER_W * 0.5 + 0.08, 0.95), Vector3(0.08, 0.08, HUT_T0 - 1.2), PLANK.darkened(0.15), PIER_HEADING, false)
+	var lr0 := LANDING_T1 + 0.1
+	box(_pl((lr0 + HUT_T0 - 1.2) * 0.5, -PIER_W * 0.5 + 0.08, 0.95), Vector3(0.08, 0.08, HUT_T0 - 1.2 - lr0), PLANK.darkened(0.15), PIER_HEADING, false)
+	# the landing from the pier deck to the boathouse door
+	var lw := SHED_DOOR_S - 0.75 + PIER_W * 0.5
+	obox(_pl((SHED_T1 + LANDING_T1) * 0.5, -PIER_W * 0.5 + lw * 0.5, -0.015), Vector3(absf(lw), 0.05, LANDING_T1 - SHED_T1), pb, wet)
 	_pier_hut(pb)
 	# the coat and hat (PIER-01) must read at once (owner): over the painted panoramas they are not in the painting
 	# but a layer the engine draws (MARK-PIER-COAT), lit by IC-Light like the figures; the close-ups keep them
@@ -1277,7 +1296,7 @@ func _lake_and_pier() -> void:
 	_pier_coat()
 	take_end()
 	# zone 1 round 8 (director): the coat lies by the hut, beside the gutter and the bucket, as in the close-up
-	# PIER-01 («в конце мостков — пальто»); from VP-PIER-1 (two thirds along) it reads large — scaled in place
+	# PIER-01 («в конце мостков — пальто»); from VP-PIER-1 (4.5 m before it) it reads large — scaled in place
 	var c0 := _pl(COAT_T, COAT_S)
 	var cb := _pier_basis(15.0)
 	coat_take.transform = Transform3D(cb * Basis.from_scale(COAT_LAYER_K) * cb.inverse(), c0) * Transform3D(Basis(), -c0)
@@ -1304,27 +1323,30 @@ func _lake_and_pier() -> void:
 	capsule(rod_a, rod_b, 0.018, _mat(Color("#8A6A3E")))
 	cyl(_pl(PIER_VP_T + 1.3, PIER_W * 0.5 - 0.22, 0.12), 0.07, 0.07, Color("#555A5E"), false, 12)
 	anchor("HS-PIER-ROD", _pl(PIER_VP_T + 2.5, PIER_W * 0.5 - 0.12, 0.6), ["VP-PIER-1"], 0.4)
-	cyl(_pl(16.5, -0.5, 0.0) + Vector3(0, 0.03, 0), 0.22, 0.08, Color("#8C7B5A"), false, 14)   # rope coil
+	cyl(_pl(PIER_VP_T + 1.0, -0.5, 0.0) + Vector3(0, 0.03, 0), 0.22, 0.08, Color("#8C7B5A"), false, 14)   # rope coil
 	anchor("HS-PIER-SCENE", _pl(HUT_T0 + 0.6, -0.4, 0.6), ["VP-PIER-1"], 1.6)   # round 8: the pier end with the hut
 	anchor("pier_coat", _pl(COAT_T, COAT_S, 0.2), ["VP-PATH-1", "VP-PIER-1"], 0.4)
-	# boathouse south of the pier head: door with a padlock facing the pier (HS-PIER-SHED)
-	var sc := Vector3(-27.5, -6.5, -25.0)
-	var floor := box(sc + Vector3(0, 0.05, 0), Vector3(5.4, 0.1, 7.4), PLANK.darkened(0.2))
+	# boathouse at the shore end, left of the pier, on piles (the back on the bank): gable front with the padlocked
+	# door (HS-PIER-SHED, next to the pier, the landing before it) and the wide water door, facing the lake end
+	var stc := (SHED_T0 + SHED_T1) * 0.5
+	var ssc := (SHED_S0 + SHED_S1) * 0.5
+	var sl := SHED_T1 - SHED_T0
+	var sw := SHED_S1 - SHED_S0
+	var floor := box(_pl(stc, ssc, -0.15), Vector3(sw + 0.3, 0.1, sl + 0.3), PLANK.darkened(0.2), PIER_HEADING)
 	floor.name = "ShedFloor"
 	for q in 4:
-		cyl(Vector3(sc.x - 2.5 + (q % 2) * 5.0, WATER_Y - 2.0, sc.z - 3.5 + (q / 2) * 7.0), 0.13, 2.6, PLANK.darkened(0.3), false, 8)
-	box(sc + Vector3(0, 1.45, 0), Vector3(5.0, 2.8, 7.0), Color("#5A4636"))
-	gable(sc + Vector3(0, 2.85, 0), 7.6, 5.6, 1.6, SLATE.darkened(0.05), 0.0)
-	box(sc + Vector3(-2.52, 1.2, 0.5), Vector3(0.06, 2.2, 3.2), Color("#3A2D22"), 0.0, false)   # wide water door
-	# round 8: the padlocked door is on the west wall, beside the water door — it faces VP-PIER-1 out on the pier
-	var door := Vector3(-30.03, -6.4, -27.55)
-	box(door + Vector3(0, 1.05, 0), Vector3(0.06, 2.0, 1.0), Color("#4A3829"), 0.0, false)
-	box(door + Vector3(-0.06, 1.0, -0.32), Vector3(0.05, 0.14, 0.1), BRASS, 0.0, false, 0.2)
-	anchor("HS-PIER-SHED", door + Vector3(-0.08, 1.0, -0.32), ["VP-PIER-1"], 0.45)
-	box(sc + Vector3(0, 2.85, -3.75), Vector3(5.8, 0.1, 0.14), STONE_DARK, 0.0, false)   # gutter of the boathouse
+		var sp := _pl(SHED_T0 + (q / 2) * sl, SHED_S0 + (q % 2) * sw)
+		cyl(Vector3(sp.x, WATER_Y - 2.0, sp.z), 0.13, 2.6, PLANK.darkened(0.3), false, 8)
+	box(_pl(stc, ssc, 1.25), Vector3(sw, 2.8, sl), Color("#5A4636"), PIER_HEADING)
+	gable(_pl(stc, ssc, 2.65), sl + 0.6, sw + 0.6, 1.6, SLATE.darkened(0.05), PIER_HEADING)
+	box(_pl(SHED_T1 + 0.03, (SHED_S0 + SHED_DOOR_S) * 0.5 - 0.3, 1.0), Vector3(2.1, 2.0, 0.06), Color("#3A2D22"), PIER_HEADING, false)   # wide water door
+	box(_pl(SHED_T1 + 0.03, SHED_DOOR_S, 0.95), Vector3(1.0, 2.0, 0.06), Color("#4A3829"), PIER_HEADING, false)
+	box(_pl(SHED_T1 + 0.08, SHED_DOOR_S + 0.32, 0.9), Vector3(0.1, 0.14, 0.05), BRASS, PIER_HEADING, false, 0.2)
+	anchor("HS-PIER-SHED", _pl(SHED_T1 + 0.11, SHED_DOOR_S + 0.32, 0.9), ["VP-PIER-1"], 0.45)
+	box(_pl(stc, SHED_S1 + 0.25, 2.62), Vector3(0.14, 0.1, sl + 0.7), STONE_DARK, PIER_HEADING, false)   # gutter of the boathouse
 	# path steps down to the pier head
 	exit_mark("VP-PIER-1", "VP-PATH-1", -24.9, -35.4)
-	var deck := _pier_pt(3.0)
+	var deck := _pier_pt(LANDING_T1 + 0.5)          # on the deck just past the boathouse (not on its wall)
 	anchor("exit:VP-PATH-1>VP-PIER-1", deck + Vector3(0, 0.1, 0), ["VP-PATH-1"], 0.6)
 	exit_mark("VP-PATH-1", "VP-ALLEY-2", -13.4, -45.4)
 	# far shore
@@ -2010,7 +2032,7 @@ func _viewpoints() -> void:
 	vp("VP-ALLEY-2", -5.0, -47.0, 246.0)                           # the fork (spec 3.6 v1.4): yaw 0 down the path to the lake
 	vp("VP-PATH-1", -18.6, -42.1, 238.0)                           # on the path down, pier below ahead
 	var p := _pier_pt(PIER_VP_T)
-	vp("VP-PIER-1", p.x, p.z, PIER_HEADING, false, DECK_Y + 0.06)  # round 8: two thirds along the pier, facing the hut
+	vp("VP-PIER-1", p.x, p.z, PIER_HEADING, false, DECK_Y + 0.06)  # half way along the pier, facing the hut
 
 
 # ------------------------------------------------------------------ close-up cameras (designer.md п. 0)
