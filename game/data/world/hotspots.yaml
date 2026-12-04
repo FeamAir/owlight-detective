@@ -131,7 +131,7 @@ hotspots:
     action: { kind: puzzle, puzzle: PZ-PIER-01 }
   - id: HS-PIER-SHED
     vp: VP-PIER-1
-    pos: { yaw: 195.1, pitch: -4, size_deg: 5.1 }
+    pos: { yaw: 204.3, pitch: -10.8, size_deg: 13.6 }
     action: { kind: locked, gate: GT-P06, line: DLG-PIER-002, lines: [DLG-PIER-002B, DLG-PIER-002C], question: Q-SHED }
   - id: HS-PIER-ROD                       # v1.4: удочка у перил (из экрана головоломки ушла в панораму)
     vp: VP-PIER-1

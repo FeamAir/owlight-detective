@@ -459,19 +459,19 @@ viewpoints:
         pitch: 4.3
         size_deg: 11.1
       exit:VP-PATH-1>VP-PIER-1:
-        yaw: 346.7
-        pitch: -20.6
-        size_deg: 4.3
+        yaw: 348.3
+        pitch: -18.7
+        size_deg: 3.9
       pier_coat:
-        yaw: 355.4
-        pitch: -9.9
-        size_deg: 1.4
+        yaw: 352.8
+        pitch: -13.6
+        size_deg: 2.0
   VP-PIER-1:
     heading: 240.0
     interior: false
     map:
-      u: 0.14
-      v: 0.6108
+      u: 0.2482
+      v: 0.5684
     anchors:
       HS-PIER-LIFEBUOY:
         yaw: 339.2
@@ -486,13 +486,13 @@ viewpoints:
         pitch: -12.2
         size_deg: 37.0
       HS-PIER-SHED:
-        yaw: 195.1
-        pitch: -4.0
-        size_deg: 5.1
+        yaw: 204.3
+        pitch: -10.8
+        size_deg: 13.6
       exit:VP-PIER-1>VP-PATH-1:
-        yaw: 176.0
-        pitch: -3.8
-        size_deg: 3.8
+        yaw: 172.0
+        pitch: -7.6
+        size_deg: 7.4
       pier_coat:
         yaw: 3.8
         pitch: -17.2

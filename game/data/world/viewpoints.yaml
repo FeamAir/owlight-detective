@@ -75,7 +75,7 @@ viewpoints:
     panorama: pan_path_n1_day
     entry_yaw: 0
     exits:
-      - { to: VP-PIER-1,  yaw: 346.7,   pitch: -20.6, icon: outdoor, label_key: exit.pier, mark: { dpitch: -3 } }   # art-v3 №14: на тропе, не на стене сарая
+      - { to: VP-PIER-1,  yaw: 348.3,   pitch: -18.7, icon: outdoor, label_key: exit.pier, mark: { dpitch: -3 } }   # art-v3 №14: на тропе, не на стене сарая
       - { to: VP-ALLEY-2, yaw: 179.6, pitch: 4.3, icon: outdoor, label_key: exit.to_fork, mark: { dpitch: -10 } }   # art-v3 №14: на тропе, не на стене дома вдали
     hotspots: []
   - id: VP-PIER-1
@@ -83,7 +83,7 @@ viewpoints:
     panorama: pan_pier_n1_day
     entry_yaw: 0
     first_entry_line: DLG-PIER-001
-    exits: [ { to: VP-PATH-1, yaw: 176, pitch: -3.8, icon: outdoor, label_key: exit.up_path } ]
+    exits: [ { to: VP-PATH-1, yaw: 172, pitch: -7.6, icon: outdoor, label_key: exit.up_path } ]
     hotspots: [HS-PIER-SCENE, HS-PIER-SHED, HS-PIER-ROD, HS-PIER-LIFEBUOY]
 
   # ---------------------------------------------------------------- ЗОНА 2: дом, первый этаж (акт I)
