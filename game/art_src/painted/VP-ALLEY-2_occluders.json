@@ -1,0 +1,4 @@
+{
+ "_note": "zone 1 r19: Veronica moved off the fountain (VP-ALLEY-2_sprite_place.json); the render's occlusion (the blockout rim in front of her old spot) cut her legs — nothing stands in front of her on the gravel.",
+ "veronica_fount@VP-ALLEY-2": {"ignore_blockout": true}
+}

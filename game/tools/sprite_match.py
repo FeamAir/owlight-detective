@@ -13,7 +13,7 @@ over it, against the painting around each sprite:
   layers   assets/layers/MARK-*@VP-… (puzzle marks the engine draws exactly): pressed into the painted ground —
            the ground's own colour, darker, soft edge.
 
-  python3 game/tools/sprite_match.py people|layers|all
+  python3 game/tools/sprite_match.py people|layers|all [--only=<sprite image>,…]
 """
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ PAINTED = GAME / "art_src" / "painted"
 PX_PER_DEG_PAINT = 4096 / 360.0
 PRESSED = {"MARK-ALLEY-TRACKS"}
 SIG_COLLECT: dict = {}        # (vp, anchor) → softness of each figure (first pass)
+ONLY: set = set()             # --only=<image>,<image>: rewrite just these sprites (people)
 SIG_SHARED: dict = {}         # (vp, anchor) → the shared softness (second pass)            # marks pressed into the ground; other MARK- layers are things lying there
 
 
@@ -76,8 +77,10 @@ def _polys_mask(polys: list, s: dict, w: int, h: int) -> np.ndarray:
 
 
 def sprite_place() -> None:
-    """Sprites moved onto the painted ground (art_src/painted/<VP>_sprite_place.json: {image: {dyaw, dpitch}}).
-    The offset is applied once per render: the render's own yaw/pitch are kept in the mask folder."""
+    """Sprites moved onto the painted ground (art_src/painted/<VP>_sprite_place.json: {image: {dyaw, dpitch, scale}}).
+    scale (optional) — the figure moved nearer / farther: its angular size × scale and dist / scale (the bottom of the
+    sprite is then where dpitch puts it, from the scaled centre). The offset is applied once per render: the render's
+    own yaw/pitch/size/dist are kept in the mask folder."""
     sp_path = GAME / "data" / "world" / "people_sprites.yaml"
     text = sp_path.read_text(encoding="utf-8")
     head = "".join(l for l in text.splitlines(True) if l.startswith("#"))
@@ -95,9 +98,16 @@ def sprite_place() -> None:
         if b0 is None or b0.get("stamp") != stamp:     # a fresh render: its own position is the base
             b0 = {"yaw": s["yaw"], "pitch": s["pitch"], "stamp": stamp}
             base[key] = b0
+        for k_, v_ in (("w", s["width_deg"]), ("h", s["height_deg"]), ("dist", s.get("dist"))):
+            b0.setdefault(k_, v_)                       # bases written before `scale` hold the render's own size
         o = ov.get(key, {})
+        k = float(o.get("scale", 1.0))
         s["yaw"] = round((b0["yaw"] + float(o.get("dyaw", 0.0))) % 360, 2)
         s["pitch"] = round(b0["pitch"] + float(o.get("dpitch", 0.0)), 2)
+        s["width_deg"] = round(float(b0["w"]) * k, 2)
+        s["height_deg"] = round(float(b0["h"]) * k, 2)
+        if b0.get("dist") is not None:
+            s["dist"] = round(float(b0["dist"]) / k, 1)
         moved += 1 if o else 0
     base_p.write_text(json.dumps(base, indent=1))
     sp_path.write_text(head + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=160), encoding="utf-8")
@@ -263,6 +273,8 @@ def people() -> None:
             if o.get("hide"):
                 A = A * (1 - _polys_mask(o["hide"], s, w, h))
             res = np.dstack([np.clip(col, 0, 255), np.clip(A * 255, 0, 255)]).astype(np.uint8)
+            if ONLY and name not in ONLY:
+                continue                   # --only: the others are measured (shared softness) but not rewritten
             Image.fromarray(res, "RGBA").save(out_p, optimize=True)
             print(f"sprite_match: {name}: gain {gain:.2f}, haze {haze:.2f}, blur {sig:.2f}px, grain {grain:.1f}"
                   + (", painted occluders" if o else ""))
@@ -363,6 +375,9 @@ def layer_rects() -> None:
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
+    for a in sys.argv[2:]:
+        if a.startswith("--only="):
+            ONLY.update(x for x in a[len("--only="):].split(",") if x)
     if what in ("people", "all"):
         people()                                   # pass 1: each figure's own softness
         SIG_SHARED.update({k: float(np.exp(np.mean(np.log(v)))) for k, v in SIG_COLLECT.items()})

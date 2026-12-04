@@ -121,7 +121,7 @@ sprites:
   vp: VP-ALLEY-1
   image: veronica_fount@VP-ALLEY-1
   tap: true
-  yaw: 34.69
+  yaw: 41.8
   pitch: -6.05
   width_deg: 6.23
   height_deg: 14.21
@@ -135,11 +135,11 @@ sprites:
   vp: VP-ALLEY-2
   image: veronica_fount@VP-ALLEY-2
   tap: true
-  yaw: 176.69
-  pitch: -4.07
-  width_deg: 3.98
-  height_deg: 9.74
-  dist: 9.6
+  yaw: 181.3
+  pitch: -3.97
+  width_deg: 3.88
+  height_deg: 9.49
+  dist: 9.9
   px:
   - 239
   - 582
@@ -163,7 +163,7 @@ sprites:
   vp: VP-ALLEY-2
   image: felix_fount@VP-ALLEY-2
   tap: true
-  yaw: 184.61
+  yaw: 185.41
   pitch: -3.5
   width_deg: 3.9
   height_deg: 9.5

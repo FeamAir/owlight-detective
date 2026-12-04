@@ -2,81 +2,129 @@
  "veronica_stairs@VP-HALL-1": {
   "yaw": 71.07,
   "pitch": -14.94,
-  "stamp": 0
+  "stamp": 0,
+  "w": 14.24,
+  "h": 35.15,
+  "dist": 2.7
  },
  "veronica_phone@VP-HALL-1": {
   "yaw": 23.4,
   "pitch": -6.28,
-  "stamp": 0
+  "stamp": 0,
+  "w": 6.55,
+  "h": 14.99,
+  "dist": 6.6
  },
  "martha_hall@VP-HALL-1": {
   "yaw": 291.0,
   "pitch": -14.62,
-  "stamp": 0
+  "stamp": 0,
+  "w": 13.92,
+  "h": 33.55,
+  "dist": 2.9
  },
  "felix_corr@VP-CORR-1": {
   "yaw": 187.9,
   "pitch": -12.71,
-  "stamp": 0
+  "stamp": 0,
+  "w": 12.66,
+  "h": 32.94,
+  "dist": 3.1
  },
  "martha_corr@VP-CORR-1": {
   "yaw": 335.29,
   "pitch": -24.98,
-  "stamp": 0
+  "stamp": 0,
+  "w": 23.6,
+  "h": 56.93,
+  "dist": 1.5
  },
  "martha_kit@VP-KIT-1": {
   "yaw": 300.88,
   "pitch": -6.09,
-  "stamp": 0
+  "stamp": 0,
+  "w": 6.1,
+  "h": 14.15,
+  "dist": 7.0
  },
  "martha_gate@VP-GATE-1": {
   "yaw": 314.84,
   "pitch": -7.01,
-  "stamp": 1796214514.3249788
+  "stamp": 1796214514.3249788,
+  "w": 6.8,
+  "h": 14.84,
+  "dist": 6.1
  },
  "car_gate@VP-GATE-1": {
   "yaw": 291.35,
   "pitch": -6.83,
-  "stamp": 1796214516.7689788
+  "stamp": 1796214516.7689788,
+  "w": 32.41,
+  "h": 16.57,
+  "dist": 7.2
  },
  "veronica_fount@VP-ALLEY-1": {
   "yaw": 34.69,
   "pitch": -6.05,
-  "stamp": 1796214520.0409791
+  "stamp": 1796214520.0409791,
+  "w": 6.23,
+  "h": 14.21,
+  "dist": 6.6
  },
  "veronica_fount@VP-ALLEY-2": {
   "yaw": 176.69,
   "pitch": -4.07,
-  "stamp": 1796214520.6329792
+  "stamp": 1796214520.6329792,
+  "w": 3.98,
+  "h": 9.74,
+  "dist": 9.6
  },
  "felix_fount@VP-ALLEY-1": {
   "yaw": 48.43,
   "pitch": -5.54,
-  "stamp": 1796214521.2569792
+  "stamp": 1796214521.2569792,
+  "w": 6.1,
+  "h": 14.81,
+  "dist": 6.5
  },
  "felix_fount@VP-ALLEY-2": {
   "yaw": 184.61,
   "pitch": -3.5,
-  "stamp": 1796214521.896979
+  "stamp": 1796214521.896979,
+  "w": 3.9,
+  "h": 9.5,
+  "dist": 10.4
  },
  "martha_porch@VP-ALLEY-1": {
   "yaw": 339.68,
   "pitch": -3.3,
-  "stamp": 1796214522.192979
+  "stamp": 1796214522.192979,
+  "w": 3.24,
+  "h": 6.94,
+  "dist": 13.6
  },
  "martha_porch@VP-ALLEY-2": {
   "yaw": 116.05,
   "pitch": -3.82,
-  "stamp": 1796214522.396979
+  "stamp": 1796214522.396979,
+  "w": 3.79,
+  "h": 8.12,
+  "dist": 10.8
  },
  "car_porch@VP-ALLEY-1": {
   "yaw": 347.15,
   "pitch": -3.08,
-  "stamp": 1796214522.8529792
+  "stamp": 1796214522.8529792,
+  "w": 8.88,
+  "h": 7.27,
+  "dist": 15.5
  },
  "car_porch@VP-ALLEY-2": {
   "yaw": 121.22,
   "pitch": -3.38,
-  "stamp": 1796214523.4929793
+  "stamp": 1796214523.4929793,
+  "w": 8.65,
+  "h": 8.07,
+  "dist": 14.1
  }
 }
