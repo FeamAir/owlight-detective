@@ -1271,7 +1271,6 @@ func _lake_and_pier() -> void:
 				continue                     # keep the close-up frame clear (CAM-PIER-01)
 			posts.append([t, side])
 		t -= 2.75
-	posts.append([LANDING_T1 + 0.1, -PIER_W * 0.5 + 0.08])
 	for ps in posts:
 		var p := _pier_pt(ps[0], ps[1])
 		cyl(Vector3(p.x, WATER_Y - 2.5, p.z), 0.11, 2.5 + (DECK_Y - WATER_Y) + 0.95, PLANK.darkened(0.25), false, 8)
