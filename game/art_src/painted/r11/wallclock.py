@@ -115,11 +115,11 @@ NUM = ["XII", "I", "II", "III", "IIII", "V", "VI", "VII", "VIII", "IX", "X", "XI
 for k, s in enumerate(NUM):
     ang = math.radians(k * 30)
     rr = R * 0.645
-    # numerals set radially (feet towards the centre), as on old wall clocks
+    # numerals upright (QA r9: radial ones read reversed on the left half)
     tw, th = dr.textbbox((0, 0), s, font=font)[2:]
     tile = Image.new("RGBA", (tw + 8, th + 8), (0, 0, 0, 0))
     ImageDraw.Draw(tile).text((4, 2), s, font=font, fill=ink + (255,))
-    tile = tile.rotate(-k * 30, resample=Image.BICUBIC, expand=True)
+    rr = R * (0.60 if s in ("VIII", "IIII") else 0.63 if s == "XII" else 0.645)
     px = C[0] + rr * math.sin(ang) - tile.width / 2; py = C[1] - rr * math.cos(ang) - tile.height / 2
     im.paste(tile, (int(px), int(py)), tile)
 # a small maker's cartouche (no letters that read as anything) and the two winding holes
