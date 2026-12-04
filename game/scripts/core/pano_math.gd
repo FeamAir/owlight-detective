@@ -65,7 +65,7 @@ const PROJECTIONS := {
 	"B": {"max_hfov": 0.0, "pannini": 0.8},
 	"C": {"max_hfov": 105.0, "pannini": 0.5},
 }
-const PROJECTION := "C"
+const PROJECTION := "B"
 ## The variant in use (screenshot / comparison scripts may switch it; the game uses PROJECTION).
 static var projection := PROJECTION
 
