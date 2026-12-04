@@ -233,8 +233,14 @@ func _go(i: int, xfade: float) -> void:
 		tex = ResourceLoader.load_threaded_get(_pano_paths[str(vs["vp"])]) as Texture2D
 		_pano_paths.erase(str(vs["vp"]))
 	var signs: Array = Game.data.values("IT-OWL", Game.state.difficulty).get("owl_base_signs", [])
+	_st = 0.0
+	_hold = 0.0
+	_overrun = false
+	var sc := schedule(sl, _voice_lengths(sl))
+	_at = sc["at"]
+	_len = float(sc["seconds"])
 	var shown := sl.duplicate()
-	shown["seconds"] = _slide_len_for(sl)     # the push-in spans the slide as long as it really stays
+	shown["seconds"] = _len                   # the push-in spans the slide as long as it really stays
 	var nxt := IntroSlide.new().setup(shown, signs, tex)
 	nxt.modulate.a = 0.0
 	_stage.add_child(nxt)
@@ -255,12 +261,6 @@ func _go(i: int, xfade: float) -> void:
 	mat.set_shader_parameter("levels", 255.0 if real else 6.0)
 	mat.set_shader_parameter("hatch_amount", 0.0 if real else 0.5)
 	mat.set_shader_parameter("grain", 0.03 if real else 0.05)
-	_st = 0.0
-	_hold = 0.0
-	_overrun = false
-	var sc := schedule(sl, _voice_lengths(sl))
-	_at = sc["at"]
-	_len = float(sc["seconds"])
 	_shown_lines.clear()
 	for id in _phrases:
 		(_phrases[id] as Node).queue_free()
@@ -305,10 +305,6 @@ func _voice_lengths(sl: Dictionary) -> Array:
 	return out
 
 
-func _slide_len_for(sl: Dictionary) -> float:
-	return float(schedule(sl, _voice_lengths(sl))["seconds"])
-
-
 ## Seconds on the current slide.
 func slide_time() -> float:
 	return _st if index >= 0 else 0.0
@@ -338,7 +334,7 @@ func _process(delta: float) -> void:
 		_pending_jump = false
 		_jump_next()
 		return
-	if st >= maxf(_len, _hold) and _shown_lines.size() >= _voiced_count(sl):
+	if st >= maxf(_len, _hold) and _shown_lines.size() >= (sl.get("lines", []) as Array).size():
 		if index + 1 >= slides.size():
 			_finish()
 		else:
@@ -351,11 +347,6 @@ func _process(delta: float) -> void:
 			_go(index + 1, float(_ev.get("dissolve_s", 0.6)))
 		return
 	_update_texts(sl, st)
-
-
-## Lines of the slide (all must have begun before the slide ends).
-func _voiced_count(sl: Dictionary) -> int:
-	return (sl.get("lines", []) as Array).size()
 
 
 ## Owner notes art-v3 п. 5: every phrase appears whole — a calm fade-in over text_fade_s (0.6–0.8 s) at the moment its
@@ -422,7 +413,7 @@ func _update_texts(sl: Dictionary, st: float) -> void:
 			_phrases[id] = r
 		var a := fade_in(st, at)
 		# a speech or thought gives way to the next phrase (a soft dissolve); the letter's lines stay
-		if style != "letter" and k + 1 < lines.size() and st >= times[k + 1]:
+		if style != "letter" and k + 1 < lines.size() and _shown_lines.has(str(lines[k + 1])) and st >= times[k + 1]:
 			a = 1.0 - fade_in(st, times[k + 1])
 		(_phrases[id] as Control).modulate.a = a
 	_vig.modulate.a = fade_in(st, first_at) if first_at < INF else 0.0
@@ -510,7 +501,7 @@ func _set_debug_caption(sl: Dictionary) -> void:
 		_debug_label.size = Vector2(1100, 40)
 		_debug_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_ui.add_child(_debug_label)
-	_debug_label.text = "intro %s · %s · %.1f s" % [sl.get("id", ""), sl.get("art", ""), float(sl.get("seconds", 0))]
+	_debug_label.text = "intro %s · %s · %.1f s (voice: %.1f s)" % [sl.get("id", ""), sl.get("art", ""), float(sl.get("seconds", 0)), _len]
 	_debug_label.visible = true
 
 

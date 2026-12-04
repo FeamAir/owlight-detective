@@ -4,6 +4,7 @@ extends SceneTree
 
 const TEST_FILES := [
 	"res://tests/test_pano_math.gd",
+	"res://tests/test_projection_layers.gd",
 	"res://tests/test_code_lock.gd",
 	"res://tests/test_game_state.gd",
 	"res://tests/test_hints.gd",
