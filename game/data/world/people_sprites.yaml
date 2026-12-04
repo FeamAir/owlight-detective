@@ -121,7 +121,7 @@ sprites:
   vp: VP-ALLEY-1
   image: veronica_fount@VP-ALLEY-1
   tap: true
-  yaw: 41.8
+  yaw: 41.2
   pitch: -6.05
   width_deg: 6.23
   height_deg: 14.21

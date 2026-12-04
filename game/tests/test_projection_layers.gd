@@ -37,14 +37,15 @@ func test_tap_finds_the_direction_drawn_there() -> void:
 						if not s["visible"] or not Rect2(Vector2.ZERO, size).has_point(s["pos"]):
 							continue
 						var pk := pv.pick(s["pos"])
-						check(PanoMath.angular_distance(pk["yaw"], pk["pitch"], h["yaw"], h["pitch"]) < 0.01,
-							"%s %s %s: tap on the drawn point of %s is that direction" % [v, str(size), vp_id, h["id"]])
+						# yaw / pitch compared directly: angular_distance (acos of a float32 dot) has a 0.02° floor
+						var err := maxf(absf(PanoMath.yaw_delta(pk["yaw"], h["yaw"])), absf(float(pk["pitch"]) - float(h["pitch"])))
+						check(err < 0.01, "%s %s %s: tap on the drawn point of %s is that direction (%.4f°, cam %.1f)" % [v, str(size), vp_id, h["id"], err, cy])
 	)
 	pv.free()
 
 
 func test_touch_target_is_48dp_at_the_edges() -> void:
-	# a tiny zone (min 48 dp): every tap within 23 dp of its drawn point picks it, at the centre and at the edges
+	# a tiny zone (min 48 dp): every tap within 47 units of its drawn point picks it, at the centre and at the edges
 	var pv := PanoramaView.new()
 	_each_variant(func(v: String) -> void:
 		for size in SIZES:
@@ -63,7 +64,7 @@ func test_touch_target_is_48dp_at_the_edges() -> void:
 	)
 	pv.free()
 
-const MIN_R := 24.0     # PanoramaView.MIN_TOUCH_UNITS / 2
+const MIN_R := 48.0     # PanoramaView.MIN_TOUCH_UNITS: the radius of the smallest target, screen units
 
 
 func test_layers_sit_on_their_angular_box() -> void:

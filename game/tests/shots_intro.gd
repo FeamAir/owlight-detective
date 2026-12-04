@@ -33,8 +33,8 @@ func _shot(name: String) -> void:
 	root.get_texture().get_image().save_png("%s/%03d_%s.png" % [shots_dir, _n, name])
 
 
-## [time on the slide, tag] of each phrase: titles at 0 and 1.5 s, lines spread like IntroPlayer._update_texts.
-static func phrases(sl: Dictionary) -> Array:
+## [time on the slide, tag] of each phrase: titles at 0 and 1.5 s, lines at the player's schedule (voice-aware).
+static func phrases(sl: Dictionary, at: Array) -> Array:
 	var out: Array = []
 	var titles: Array = sl.get("titles", [])
 	if titles.size() > 0:
@@ -42,15 +42,15 @@ static func phrases(sl: Dictionary) -> Array:
 	if titles.size() > 1:
 		out.append([1.5, "sub"])
 	var lines: Array = sl.get("lines", [])
-	var secs := float(sl.get("seconds", 4.0))
 	for k in lines.size():
-		out.append([0.4 + k * (secs - 0.6) / lines.size(), "line%d" % (k + 1)])
+		out.append([float(at[k]), "line%d" % (k + 1)])
 	return out
 
 
 func _at(ip: Node, i: int, st: float) -> void:
 	Engine.time_scale = 0.0
 	ip.elapsed = float(ip._starts[i]) + st
+	ip._st = st
 	ip._update_texts(ip.slides[i], st)
 	if ip._cur:
 		ip._cur.t = st
@@ -84,8 +84,8 @@ func _run() -> void:
 				Engine.time_scale = 1.0
 				ip._go(i, 0.01)
 				await _frames(6)
-				var ph := phrases(sl)
-				var secs := float(sl.get("seconds", 4.0))
+				var ph := phrases(sl, ip._at)
+				var secs: float = ip._len
 				for k in ph.size():
 					var t0: float = ph[k][0]
 					var t_next: float = ph[k + 1][0] if k + 1 < ph.size() else secs

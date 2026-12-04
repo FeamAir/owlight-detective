@@ -182,6 +182,44 @@ func test_map_route_walks_transitions() -> void:
 
 # ------------------------------------------------------------ intro
 
+## Owner 04.12: in the intro the slides ran ahead of the voice. A slide lasts at least until each of its voiced lines
+## is said (the real voice file, RU and EN) + a pause, and the next line never starts over the voice before it.
+func test_intro_slide_not_shorter_than_its_voice() -> void:
+	var map := SoundMap.new(data.raw.get("audio", {}))
+	var slides: Array = data.event("EV-INTRO").get("slides", [])
+	var voiced := 0
+	for lang in ["ru", "en"]:
+		for sl in slides:
+			var lines: Array = sl.get("lines", [])
+			var d: Array = []
+			for id in lines:
+				var ln := data.line(str(id))
+				var path := map.voice_path(ln, str(id), lang)
+				var stream: AudioStream = load(path) if path != "" and str(ln.get("style", "")) != "letter" else null
+				d.append(stream.get_length() if stream else 0.0)
+			var sc := IntroPlayer.schedule(sl, d)
+			var at: Array = sc["at"]
+			check(float(sc["seconds"]) >= float(sl.get("seconds", 0)), "%s: never shorter than its cue" % sl["id"])
+			for k in lines.size():
+				if float(d[k]) <= 0.0:
+					continue
+				voiced += 1
+				var said := float(at[k]) + float(d[k])
+				check(float(sc["seconds"]) >= said + 0.4, "%s %s %s: the slide (%.2f s) outlasts the voice (ends %.2f s)" % [
+					lang, sl["id"], lines[k], float(sc["seconds"]), said])
+				if k + 1 < lines.size():
+					check(float(at[k + 1]) >= said + 0.4, "%s %s: %s starts after %s is said" % [lang, sl["id"], lines[k + 1], lines[k]])
+	check(voiced >= 8, "the intro's voiced lines are found in RU and EN (%d)" % voiced)
+	# without a voice — the old timing by the text: lines spread over the slide's seconds, the slide keeps its seconds
+	var s6 := {"lines": ["A", "B"], "seconds": 5.5}
+	var silent := IntroPlayer.schedule(s6, [])
+	near(float(silent["seconds"]), 5.5, 0.001, "no voice: the slide keeps its seconds")
+	near(float(silent["at"][1]), 0.4 + 4.9 / 2.0, 0.001, "no voice: the old spread")
+	var loud := IntroPlayer.schedule(s6, [4.0, 3.0])
+	near(float(loud["at"][1]), 0.4 + 4.0 + IntroPlayer.VOICE_GAP_S, 0.001, "the second line waits for the first voice + the gap")
+	near(float(loud["seconds"]), 0.4 + 4.0 + 3.0 + 2.0 * IntroPlayer.VOICE_GAP_S, 0.001, "the slide waits for the last voice + the gap")
+
+
 func test_intro_slides_and_skip_grants() -> void:
 	var ev := data.event("EV-INTRO")
 	eq(ev.get("kind"), "slideshow", "intro is a slideshow")
