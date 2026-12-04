@@ -134,3 +134,118 @@ func test_fx_fallback_leaf_shape() -> void:
 			var q := PanoFxLayer.leaf_shape(Vector2(300, 200), 20.0, a, tumble)
 			check(q.size() >= 20, "leaf outline has lobes (%d points)" % q.size())
 			check(not Geometry2D.triangulate_polygon(q).is_empty(), "leaf triangulates (a %s, tumble %s)" % [a, tumble])
+
+
+# ---- projection variants (owner 04.12.2026: 2340×1080 phone, edges stretched). The shader and every layer use
+# PanoMath.view_projection → screen_to_dir / dir_to_screen; these tests hold the math of all variants, not only the
+# one in PROJECTION, so the comparison variants stay correct until the owner decides.
+
+const PHONE := Vector2(2340, 1080)
+const HD := Vector2(1920, 1080)
+
+
+func test_projection_variants_are_known() -> void:
+	check(PanoMath.PROJECTIONS.has(PanoMath.PROJECTION), "PROJECTION %s is one of PROJECTIONS" % PanoMath.PROJECTION)
+	eq(PanoMath.projection, PanoMath.PROJECTION, "the game runs the variant of PROJECTION")
+	for v in ["rect", "A", "B", "C"]:
+		check(PanoMath.PROJECTIONS.has(v), "variant %s kept for comparison" % v)
+
+
+func test_rect_is_the_old_projection() -> void:
+	# d = 0 is exactly the projection before 04.12 (pinhole, tan(vfov/2) on the half height)
+	var size := PHONE
+	var t := tan(deg_to_rad(37.5))
+	var d := PanoMath.screen_to_dir(Vector2(0, size.y * 0.5), size, 0.0, 0.0, 75.0, 0.0)
+	near(PanoMath.yaw_pitch_from(d).x, 360.0 - rad_to_deg(atan(t * size.x / size.y)), 1e-3, "left edge azimuth")
+	var pv := PanoMath.view_projection(size, 75.0, "rect")
+	near(pv.x, 75.0, 1e-6, "rect keeps vfov")
+	near(pv.y, 0.0, 1e-6, "rect is not Pannini")
+
+
+func test_variant_fields() -> void:
+	# A: width capped at 100°; C: 105° with Pannini 0.5; B: vfov kept, Pannini 0.8 (a wider view)
+	for size in [PHONE, HD]:
+		var a := PanoMath.view_projection(size, 75.0, "A")
+		near(PanoMath.hfov(size, a.x, a.y), 100.0, 1e-3, "A width on %s" % str(size))
+		check(a.x < 75.0, "A narrows vfov on %s (%.1f)" % [str(size), a.x])
+		var c := PanoMath.view_projection(size, 75.0, "C")
+		near(PanoMath.hfov(size, c.x, c.y), 105.0, 1e-3, "C width on %s" % str(size))
+		near(c.y, 0.5, 1e-6, "C Pannini d")
+		var b := PanoMath.view_projection(size, 75.0, "B")
+		near(b.x, 75.0, 1e-6, "B keeps vfov on %s" % str(size))
+		check(b.y >= 0.7 and b.y <= 1.0, "B Pannini d in 0.7..1")
+	# a zoomed view (intro, close-up shots) is never widened by the cap
+	near(PanoMath.view_projection(PHONE, 30.0, "A").x, 30.0, 1e-6, "zoom-in untouched by the cap")
+	# a narrow (portrait-ish) screen keeps the asked vfov
+	near(PanoMath.view_projection(Vector2(1080, 1080), 75.0, "A").x, 75.0, 1e-6, "square screen keeps vfov")
+
+
+func test_screen_roundtrip_all_variants() -> void:
+	for v in PanoMath.PROJECTIONS:
+		for size in [PHONE, HD]:
+			var pv := PanoMath.view_projection(size, 75.0, v)
+			for cam in [Vector2(0, 0), Vector2(255, -25), Vector2(350, 40), Vector2(100, -40)]:
+				for p in [size * 0.5, Vector2(0, 0), Vector2(size.x, size.y), Vector2(3, size.y * 0.5), Vector2(size.x * 0.8, 40)]:
+					var d := PanoMath.screen_to_dir(p, size, cam.x, cam.y, pv.x, pv.y)
+					var s := PanoMath.dir_to_screen(d, size, cam.x, cam.y, pv.x, pv.y)
+					check(s["visible"], "%s visible %s" % [v, str(p)])
+					near((s["pos"] as Vector2).distance_to(p), 0.0, 0.01, "%s roundtrip %s cam %s size %s" % [v, str(p), str(cam), str(size)])
+				var yp := PanoMath.yaw_pitch_from(PanoMath.screen_to_dir(size * 0.5, size, cam.x, cam.y, pv.x, pv.y))
+				near(absf(PanoMath.yaw_delta(yp.x, cam.x)), 0.0, 1e-3, "%s centre yaw" % v)
+				near(yp.y, cam.y, 1e-3, "%s centre pitch" % v)
+
+
+func test_pannini_keeps_verticals_straight() -> void:
+	# level camera: a vertical edge of the world (one yaw, any pitch) is one screen column in every variant
+	for v in PanoMath.PROJECTIONS:
+		var pv := PanoMath.view_projection(PHONE, 75.0, v)
+		for wy in [-50.0, -30.0, 12.0, 45.0]:
+			var x0: float = PanoMath.dir_to_screen(PanoMath.dir_from(wy, -20.0), PHONE, 0.0, 0.0, pv.x, pv.y)["pos"].x
+			var x1: float = PanoMath.dir_to_screen(PanoMath.dir_from(wy, 25.0), PHONE, 0.0, 0.0, pv.x, pv.y)["pos"].x
+			near(x1, x0, 0.01, "%s vertical at yaw %s" % [v, wy])
+
+
+## Horizontal / vertical screen scale at the middle row at screen x (1 = shapes keep their proportions).
+func _stretch(v: String, size: Vector2, x: float) -> float:
+	var pv := PanoMath.view_projection(size, 75.0, v)
+	var d := PanoMath.screen_to_dir(Vector2(x, size.y * 0.5), size, 0.0, 0.0, pv.x, pv.y)
+	var yp := PanoMath.yaw_pitch_from(d)
+	var sh := func(dy: float, dp: float) -> Vector2:
+		return PanoMath.dir_to_screen(PanoMath.dir_from(yp.x + dy, yp.y + dp), size, 0.0, 0.0, pv.x, pv.y)["pos"]
+	var hx: float = (sh.call(0.05, 0.0) - sh.call(-0.05, 0.0)).length()
+	var hy: float = (sh.call(0.0, 0.05) - sh.call(0.0, -0.05)).length()
+	return hx / hy
+
+
+func test_edge_stretch_by_variant() -> void:
+	# the owner's complaint in numbers: at the left edge of 2340×1080 the rectilinear view widens shapes ~1.9×
+	var r := _stretch("rect", PHONE, 20.0)
+	check(r > 1.8, "rect stretches the edge (%.2f)" % r)
+	near(_stretch("A", PHONE, 20.0), 1.54, 0.05, "A at the edge")
+	check(_stretch("B", PHONE, 20.0) < 1.2, "B at the edge (%.2f)" % _stretch("B", PHONE, 20.0))
+	check(_stretch("C", PHONE, 20.0) < 1.2, "C at the edge (%.2f)" % _stretch("C", PHONE, 20.0))
+	for v in PanoMath.PROJECTIONS:
+		near(_stretch(v, PHONE, PHONE.x * 0.5), 1.0, 0.01, "%s: no stretch at the centre" % v)
+
+
+func test_touch_target_never_shrinks() -> void:
+	# pick() sizes a 48 dp target in degrees by the centre scale (px_per_degree_centre). Away from the centre every
+	# variant only magnifies: one screen pixel never spans more angle than at the centre → 48 dp stays ≥ 48 dp.
+	for v in PanoMath.PROJECTIONS:
+		for size in [PHONE, HD]:
+			var pv := PanoMath.view_projection(size, 75.0, v)
+			var deg_per_px := 1.0 / PanoMath.px_per_degree_centre(size, pv.x)
+			# the centre scale is what it says
+			var c0 := PanoMath.screen_to_dir(size * 0.5, size, 30.0, 0.0, pv.x, pv.y)
+			var c1 := PanoMath.screen_to_dir(size * 0.5 + Vector2(1, 0), size, 30.0, 0.0, pv.x, pv.y)
+			near(rad_to_deg(c0.angle_to(c1)), deg_per_px, deg_per_px * 0.01, "%s centre scale" % v)
+			for cam_p in [0.0, 40.0, -40.0]:
+				var worst := 0.0
+				for i in 13:
+					for j in 7:
+						var p := Vector2(size.x * i / 12.0, size.y * j / 6.0)
+						var a := PanoMath.screen_to_dir(p, size, 30.0, cam_p, pv.x, pv.y)
+						for dlt in [Vector2(1, 0), Vector2(0, 1), Vector2(0.7071, 0.7071)]:
+							var b := PanoMath.screen_to_dir(p + dlt, size, 30.0, cam_p, pv.x, pv.y)
+							worst = maxf(worst, rad_to_deg(a.angle_to(b)) / deg_per_px)
+				check(worst <= 1.01, "%s %s pitch %s: a pixel spans ≤ the centre angle (%.3f)" % [v, str(size), cam_p, worst])

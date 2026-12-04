@@ -10,6 +10,7 @@ uniform float cam_yaw = 0.0;      // radians
 uniform float cam_pitch = 0.0;    // radians
 uniform float tan_half = 0.4;     // tan(vfov/2)
 uniform float aspect = 2.2;
+uniform float pannini_d = 0.0;    // generalized Pannini d (0 = rectilinear) — PanoMath.view_projection / screen_to_dir
 uniform float dim = 0.0;          // 0..1 darkening (dialogue background)
 uniform float blur = 0.0;         // blur radius in uv units (dialogue background)
 
@@ -81,7 +82,19 @@ void fragment() {
 	vec3 f = vec3(sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch), -cos(cam_yaw) * cos(cam_pitch));
 	vec3 r = vec3(cos(cam_yaw), 0.0, sin(cam_yaw));
 	vec3 u = cross(r, f);
-	vec3 d = normalize(f + r * (ndc.x * tan_half * aspect) + u * (ndc.y * tan_half));
+	vec2 pp = vec2(ndc.x * tan_half * aspect, ndc.y * tan_half);   // point on the projection plane
+	vec3 d;
+	if (pannini_d > 0.0) {
+		// inverse Pannini (PanoMath._pannini_inv): azimuth from X, then height tan θ = Y / S
+		float k = pp.x * pp.x / ((pannini_d + 1.0) * (pannini_d + 1.0));
+		float c = (-k * pannini_d + sqrt(1.0 + k * (1.0 - pannini_d * pannini_d))) / (k + 1.0);
+		c = clamp(c, -1.0, 1.0);
+		float sn = sign(pp.x) * sqrt(max(1.0 - c * c, 0.0));
+		float S = (pannini_d + 1.0) / (pannini_d + c);
+		d = normalize(f * c + r * sn + u * (pp.y / S));
+	} else {
+		d = normalize(f + r * pp.x + u * pp.y);
+	}
 	vec2 uv = dir_to_uv(d);
 	vec4 c;
 	if (blur > 0.0) {

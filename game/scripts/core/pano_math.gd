@@ -51,28 +51,93 @@ static func basis_for(cam_yaw: float, cam_pitch: float) -> Array:
 	return [f, r, u]
 
 
-## Screen point → view direction. vfov — vertical field of view in degrees.
-static func screen_to_dir(pos: Vector2, size: Vector2, cam_yaw: float, cam_pitch: float, vfov: float) -> Vector3:
+## Projection of the view (owner, 04.12.2026: on a 2340×1080 phone the rectilinear view at vfov 75° is ~118° wide and
+## stretches what stands near the left/right edge). Variants, switched by PROJECTION (one place for the shader and every
+## layer — the view passes view_projection() to the shader and to all the functions below):
+##   max_hfov — cap of the horizontal field (degrees, at the screen's middle row; 0 = none): on a wide screen the
+##              vertical field shrinks so the width shows at most this angle; a narrower screen keeps vfov;
+##   pannini  — d of the generalized Pannini projection (0 = rectilinear): vertical lines stay straight, the edges
+##              are squeezed instead of stretched (d = 1: shapes on the horizon keep their proportions).
+## "rect" is the projection before 04.12 (kept for comparison until the owner decides).
+const PROJECTIONS := {
+	"rect": {"max_hfov": 0.0, "pannini": 0.0},
+	"A": {"max_hfov": 100.0, "pannini": 0.0},
+	"B": {"max_hfov": 0.0, "pannini": 0.8},
+	"C": {"max_hfov": 105.0, "pannini": 0.5},
+}
+const PROJECTION := "C"
+## The variant in use (screenshot / comparison scripts may switch it; the game uses PROJECTION).
+static var projection := PROJECTION
+
+
+## Effective projection of a view of `size` asked for vertical field `vfov`: Vector2(vfov actually used, Pannini d).
+static func view_projection(size: Vector2, vfov: float, variant: String = "") -> Vector2:
+	var pv: Dictionary = PROJECTIONS.get(variant if variant != "" else projection, PROJECTIONS["rect"])
+	var d := float(pv["pannini"])
+	var cap := float(pv["max_hfov"])
+	var v := vfov
+	if cap > 0.0 and size.y > 0.0:
+		# half-width on the projection plane that shows cap/2 at the middle row → the vertical field of that screen
+		var ph := deg_to_rad(cap * 0.5)
+		var x_edge := (d + 1.0) * sin(ph) / (d + cos(ph))
+		v = minf(vfov, rad_to_deg(2.0 * atan(x_edge / (size.x / size.y))))
+	return Vector2(v, d)
+
+
+## Horizontal field of the view (degrees, at the middle row) for vfov and Pannini d.
+static func hfov(size: Vector2, vfov: float, d: float = 0.0) -> float:
+	var x := tan(deg_to_rad(vfov) * 0.5) * size.x / maxf(size.y, 1.0)
+	return rad_to_deg(2.0 * _pannini_inv(x, d).x)
+
+
+## Pannini plane point (X) → Vector2(azimuth φ in radians, S = (d+1)/(d+cos φ)) at the middle row. d = 0: rectilinear.
+static func _pannini_inv(x: float, d: float) -> Vector2:
+	if d <= 0.0:
+		return Vector2(atan(x), sqrt(1.0 + x * x))
+	var k := x * x / ((d + 1.0) * (d + 1.0))
+	var c := (-k * d + sqrt(1.0 + k * (1.0 - d * d))) / (k + 1.0)
+	return Vector2(signf(x) * acos(clampf(c, -1.0, 1.0)), (d + 1.0) / (d + c))
+
+
+## Screen point → view direction. vfov — vertical field of view in degrees (at the middle column), d — Pannini d.
+## The shader (panorama.gdshader, fragment) does the same.
+static func screen_to_dir(pos: Vector2, size: Vector2, cam_yaw: float, cam_pitch: float, vfov: float, d: float = 0.0) -> Vector3:
 	var b := basis_for(cam_yaw, cam_pitch)
 	var t := tan(deg_to_rad(vfov) * 0.5)
 	var aspect := size.x / maxf(size.y, 1.0)
 	var nx := pos.x / size.x * 2.0 - 1.0
 	var ny := 1.0 - pos.y / size.y * 2.0
-	var d: Vector3 = b[0] + b[1] * (nx * t * aspect) + b[2] * (ny * t)
-	return d.normalized()
+	var px := nx * t * aspect
+	var py := ny * t
+	if d <= 0.0:
+		var r: Vector3 = b[0] + b[1] * px + b[2] * py
+		return r.normalized()
+	var a := _pannini_inv(px, d)
+	# camera frame: horizontal unit (sin φ, cos φ), height tan θ = Y / S
+	var dd: Vector3 = b[0] * cos(a.x) + b[1] * sin(a.x) + b[2] * (py / a.y)
+	return dd.normalized()
 
 
 ## Direction → screen point. Returns {visible: bool, pos: Vector2}. "visible" = in front of the camera
 ## (the point may still be outside the screen rectangle).
-static func dir_to_screen(dir: Vector3, size: Vector2, cam_yaw: float, cam_pitch: float, vfov: float) -> Dictionary:
+static func dir_to_screen(dir: Vector3, size: Vector2, cam_yaw: float, cam_pitch: float, vfov: float, d: float = 0.0) -> Dictionary:
 	var b := basis_for(cam_yaw, cam_pitch)
 	var z := dir.dot(b[0])
 	if z <= 0.01:
 		return {"visible": false, "pos": Vector2.ZERO}
 	var t := tan(deg_to_rad(vfov) * 0.5)
 	var aspect := size.x / maxf(size.y, 1.0)
-	var nx := dir.dot(b[1]) / (z * t * aspect)
-	var ny := dir.dot(b[2]) / (z * t)
+	var x := dir.dot(b[1])
+	var y := dir.dot(b[2])
+	var px := x / z
+	var py := y / z
+	if d > 0.0:
+		var hn := sqrt(x * x + z * z)
+		var s := (d + 1.0) / (d + z / hn)
+		px = s * x / hn
+		py = s * y / hn
+	var nx := px / (t * aspect)
+	var ny := py / t
 	return {"visible": true, "pos": Vector2((nx + 1.0) * 0.5 * size.x, (1.0 - ny) * 0.5 * size.y)}
 
 
@@ -82,13 +147,15 @@ static func angular_distance(yaw_a: float, pitch_a: float, yaw_b: float, pitch_b
 	return rad_to_deg(acos(clampf(a.dot(b), -1.0, 1.0)))
 
 
-## Pixels per degree near the screen centre.
+## Pixels per degree, average over the screen height (vfov — the effective one of view_projection).
 static func px_per_degree(size: Vector2, vfov: float) -> float:
 	return size.y / vfov
 
 
 ## Exact screen pixels per degree at the screen centre of the perspective view (px_per_degree above is the
 ## average over the height and is ~15 % smaller at 75°). Used for touch targets: 48 dp must be 48 dp on screen.
+## The same for every Pannini d (the projection is rectilinear at the centre), and away from the centre both
+## projections only magnify (test_pano_math: touch scale), so a 48 dp target is at least 48 dp anywhere.
 static func px_per_degree_centre(size: Vector2, vfov: float) -> float:
 	return size.y * 0.5 / tan(deg_to_rad(vfov) * 0.5) * PI / 180.0
 

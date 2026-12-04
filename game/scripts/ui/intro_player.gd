@@ -7,6 +7,9 @@ extends Control
 ## «Пропустить» is always on screen: a 0.8 s fade, and everything the slides give is given (Game.grant_intro:
 ## the letter, the owl, its snapshot, the lines — S-01 opens by DLG-INTRO-028). One postcard shader over all slides.
 ## The old linear gate conversation is gone: the talk with Martha is in the world (people/npcs.yaml dialogs.GATE).
+## A voiced line is said to the end (owner 04.12): the next line and the next slide wait for its voice (its real length,
+## + VOICE_GAP_S); meanwhile the theme loops the slide's own cue and the slides bed hushes. Without a voice — the old
+## timing by the slide's seconds.
 
 signal finished
 
@@ -41,6 +44,14 @@ var _shown_lines := {}            # line id → time on the slide it appeared
 var _debug_label: Label
 var _pano_paths := {}             # vp → texture path (decoded in the background)
 var _ev: Dictionary = {}
+var _st := 0.0                    # seconds on the current slide (the slide may outlast its cue while a voice is said)
+var _at: Array = []               # time on the slide each line begins (schedule)
+var _len := 0.0                   # the current slide's length: its seconds, or longer to say its voice
+var _hold := 0.0                  # time on the slide until which the voice now playing (+ the gap) holds things
+var _overrun := false             # the slide outlasted its cue: the theme loops the cue, the bed is hushed
+
+const VOICE_GAP_S := 0.5          # a pause after a voiced line before the next line or slide
+const HOLD_SLACK_S := 1.5         # a voice that reports playing longer than its file (+ this) no longer holds the slide
 
 
 func _ready() -> void:
@@ -222,7 +233,9 @@ func _go(i: int, xfade: float) -> void:
 		tex = ResourceLoader.load_threaded_get(_pano_paths[str(vs["vp"])]) as Texture2D
 		_pano_paths.erase(str(vs["vp"]))
 	var signs: Array = Game.data.values("IT-OWL", Game.state.difficulty).get("owl_base_signs", [])
-	var nxt := IntroSlide.new().setup(sl, signs, tex)
+	var shown := sl.duplicate()
+	shown["seconds"] = _slide_len_for(sl)     # the push-in spans the slide as long as it really stays
+	var nxt := IntroSlide.new().setup(shown, signs, tex)
 	nxt.modulate.a = 0.0
 	_stage.add_child(nxt)
 	var old := _cur
@@ -242,6 +255,12 @@ func _go(i: int, xfade: float) -> void:
 	mat.set_shader_parameter("levels", 255.0 if real else 6.0)
 	mat.set_shader_parameter("hatch_amount", 0.0 if real else 0.5)
 	mat.set_shader_parameter("grain", 0.03 if real else 0.05)
+	_st = 0.0
+	_hold = 0.0
+	_overrun = false
+	var sc := schedule(sl, _voice_lengths(sl))
+	_at = sc["at"]
+	_len = float(sc["seconds"])
 	_shown_lines.clear()
 	for id in _phrases:
 		(_phrases[id] as Node).queue_free()
@@ -257,28 +276,86 @@ func _go(i: int, xfade: float) -> void:
 	_set_debug_caption(sl)
 
 
+## When each line of a slide begins and how long the slide stays: {at: [s…], seconds: s}. voice — seconds of each
+## line's voice (0 — none). Lines spread over the slide's seconds as before; a voiced line holds the next line and the
+## slide's end until it is said + gap. Pure: tests/test_npcs.gd checks it against the real voice files.
+static func schedule(sl: Dictionary, voice: Array, gap: float = VOICE_GAP_S) -> Dictionary:
+	var lines: Array = sl.get("lines", [])
+	var secs := float(sl.get("seconds", 4.0))
+	var at: Array = []
+	var end := secs
+	var free_from := 0.0
+	for k in lines.size():
+		var t := maxf(0.4 + k * (secs - 0.6) / lines.size(), free_from)
+		at.append(t)
+		free_from = t
+		var d := float(voice[k]) if k < voice.size() else 0.0
+		if d > 0.0:
+			free_from = t + d + gap
+			end = maxf(end, free_from)
+	return {"at": at, "seconds": end}
+
+
+## Seconds of the voice of each line of a slide as it will sound now (language, voice on/off); letters are not voiced.
+func _voice_lengths(sl: Dictionary) -> Array:
+	var out: Array = []
+	for id in sl.get("lines", []):
+		var silent := str(Game.data.line(str(id)).get("style", "speech")) == "letter"
+		out.append(0.0 if silent else Audio.line_length(str(id)))
+	return out
+
+
+func _slide_len_for(sl: Dictionary) -> float:
+	return float(schedule(sl, _voice_lengths(sl))["seconds"])
+
+
 ## Seconds on the current slide.
 func slide_time() -> float:
-	return elapsed - float(_starts[index]) if index >= 0 else 0.0
+	return _st if index >= 0 else 0.0
 
 
 func _process(delta: float) -> void:
 	if done or index < 0:
 		return
-	elapsed += delta
+	_st += delta
 	var sl: Dictionary = slides[index]
-	var st := slide_time()
+	var st := _st
+	var cue := maxf(float(sl.get("seconds", 4.0)), 0.1)
+	if Audio.voice_playing():
+		_hold = minf(st + VOICE_GAP_S, _len + HOLD_SLACK_S)
+	if st < cue:
+		elapsed = float(_starts[index]) + st
+	else:
+		# the slide waits for its voice: the theme stays in this slide's cue (a loop), the slide sounds hush
+		if not _overrun:
+			_overrun = true
+			Audio.fade_track("bed", -60.0, 0.4)
+		var pos := fmod(st, cue)
+		if float(_starts[index]) + pos < elapsed - 0.001:
+			Audio.seek_track("music", float(_starts[index]), float(_ev.get("tap_crossfade_s", 0.15)))
+		elapsed = float(_starts[index]) + pos
 	if _pending_jump and st >= float(sl.get("min_seconds", 0.0)):
 		_pending_jump = false
 		_jump_next()
 		return
-	if elapsed >= float(_starts[index]) + float(sl.get("seconds", 4.0)):
+	if st >= maxf(_len, _hold) and _shown_lines.size() >= _voiced_count(sl):
 		if index + 1 >= slides.size():
 			_finish()
 		else:
+			if _overrun:          # back on the theme's timeline: the next slide starts at its cue
+				var to := float(_starts[index + 1])
+				elapsed = to
+				var xf := float(_ev.get("dissolve_s", 0.6))
+				Audio.seek_track("music", to, xf)
+				Audio.seek_track("bed", to, xf)
 			_go(index + 1, float(_ev.get("dissolve_s", 0.6)))
 		return
 	_update_texts(sl, st)
+
+
+## Lines of the slide (all must have begun before the slide ends).
+func _voiced_count(sl: Dictionary) -> int:
+	return (sl.get("lines", []) as Array).size()
 
 
 ## Owner notes art-v3 п. 5: every phrase appears whole — a calm fade-in over text_fade_s (0.6–0.8 s) at the moment its
@@ -303,9 +380,9 @@ func _update_texts(sl: Dictionary, st: float) -> void:
 		_sub.modulate.a = fade_in(st, 1.5)
 	var lines: Array = sl.get("lines", [])
 	var secs := float(sl.get("seconds", 4.0))
-	var times: Array = []
-	for k in lines.size():
-		times.append(0.4 + k * (secs - 0.6) / lines.size())
+	if _at.size() != lines.size():
+		_at = schedule(sl, [])["at"]
+	var times: Array = _at
 	if not times.is_empty():
 		first_at = minf(first_at, times[0])
 	for k in lines.size():
@@ -316,6 +393,15 @@ func _update_texts(sl: Dictionary, st: float) -> void:
 		var ln := Game.data.line(id)
 		var style := str(ln.get("style", "speech"))
 		if not _shown_lines.has(id):
+			if st < _hold and style != "letter":
+				continue              # the voice before it is still being said (or its pause)
+			if st - at > 0.05 and _hold > 0.0:
+				# it waited for the voice before it: this line and the ones after it move on by as much
+				var late := st - at
+				for j in range(k, times.size()):
+					times[j] = float(times[j]) + late
+				_len += late
+				at = times[k]
 			_shown_lines[id] = at
 			if style != "letter":
 				Audio.play_line(id)

@@ -372,6 +372,15 @@ func seek_track(slot: String, t: float, dip_s: float = 0.15) -> void:
 	tw.tween_property(pl, "volume_db", db, dip_s * 0.5)
 
 
+## Fades a slot to `db` over fade_s, keeps it playing (the intro: the slide sounds bed hushes while a slide waits for
+## its voice; seek_track brings it back to its level).
+func fade_track(slot: String, db: float, fade_s: float = 0.4) -> void:
+	var p: Variant = _tracks.get(slot, {}).get("player")
+	if p == null or not is_instance_valid(p):
+		return
+	create_tween().tween_property(p as AudioStreamPlayer, "volume_db", db, maxf(fade_s, 0.01))
+
+
 # ------------------------------------------------------------ footsteps
 
 ## Steps while the screen fades between two viewpoints (surface: exit → target viewpoint → default).
@@ -414,6 +423,19 @@ func play_lines(ids: Array) -> void:
 	_voice_queue = ids.duplicate()
 	if not _voice_queue.is_empty():
 		_start_line(str(_voice_queue.pop_front()))
+
+
+## Seconds of the voice of a line in the current language, nothing plays (0 — voice off, no file). The intro holds
+## a line and its slide until the voice is said (owner 04.12: the slides ran ahead of the voice).
+func line_length(line_id: String) -> float:
+	if not voice_enabled():
+		return 0.0
+	var game := _game()
+	if game == null:
+		return 0.0
+	var path := map.voice_path(game.data.line(line_id), line_id, game.lang())
+	var s := _stream(path) if path != "" else null
+	return s.get_length() if s != null else 0.0
 
 
 func _start_line(line_id: String) -> float:

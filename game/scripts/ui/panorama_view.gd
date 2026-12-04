@@ -15,6 +15,7 @@ const MIN_TOUCH_UNITS := 48.0            # 24 dp radius = 48 dp target (диза
 
 var yaw := 0.0
 var pitch := 0.0
+## Asked vertical field of view; on a wide screen the projection variant may narrow it — projection() is what is drawn.
 var vfov := 75.0
 var interactive := true
 var dim := 0.0:
@@ -119,7 +120,7 @@ func _update_veil() -> void:
 	_mat.set_shader_parameter("dim", 0.0)
 	_mat.set_shader_parameter("blur", 0.00001 if blur > 0.0 else 0.0)
 	_veil.visible = blur > 0.0 or dim > 0.0
-	var px := blur * 360.0 * PanoMath.px_per_degree(size, vfov) if size.y > 0.0 else 0.0
+	var px := blur * 360.0 * PanoMath.px_per_degree(size, projection().x) if size.y > 0.0 else 0.0
 	_veil_mat.set_shader_parameter("step_uv", Vector2(px / maxf(size.x, 1.0), px / maxf(size.y, 1.0)))
 	_veil_mat.set_shader_parameter("dim", dim)
 
@@ -324,7 +325,9 @@ func _process(delta: float) -> void:
 	if sz.y > 0.0:
 		_mat.set_shader_parameter("cam_yaw", deg_to_rad(yaw))
 		_mat.set_shader_parameter("cam_pitch", deg_to_rad(pitch))
-		_mat.set_shader_parameter("tan_half", tan(deg_to_rad(vfov) * 0.5))
+		var pv := projection()
+		_mat.set_shader_parameter("tan_half", tan(deg_to_rad(pv.x) * 0.5))
+		_mat.set_shader_parameter("pannini_d", pv.y)
 		_mat.set_shader_parameter("aspect", sz.x / sz.y)
 	_overlay.queue_redraw()
 	_relief.queue_redraw()
@@ -363,7 +366,7 @@ func _gui_input(ev: InputEvent) -> void:
 			_moved = true
 			swiped.emit()
 		if _moved:
-			var deg_per_px := vfov / maxf(size.y, 1.0)
+			var deg_per_px := projection().x / maxf(size.y, 1.0)
 			var d: Vector2 = ev.position - _touch_last
 			yaw = PanoMath.wrap_yaw(yaw - d.x * deg_per_px)
 			var over := absf(pitch) > PITCH_LIMIT
@@ -380,9 +383,10 @@ func _gui_input(ev: InputEvent) -> void:
 ## size_deg (at least 48 dp) or, with `hit`, a yaw/pitch box around its centre (hotspots.yaml: hit: {left, right,
 ## up, down} in degrees) — so a big zone (the fountain) does not swallow what stands behind it (the house).
 func pick(pos: Vector2) -> Dictionary:
-	var d := PanoMath.screen_to_dir(pos, size, yaw, pitch, vfov)
+	var pv := projection()
+	var d := PanoMath.screen_to_dir(pos, size, yaw, pitch, pv.x, pv.y)
 	var yp := PanoMath.yaw_pitch_from(d)
-	var min_r := MIN_TOUCH_UNITS / PanoMath.px_per_degree_centre(size, vfov)
+	var min_r := MIN_TOUCH_UNITS / PanoMath.px_per_degree_centre(size, pv.x)
 	var best := {"type": "none", "id": "", "index": -1, "yaw": yp.x, "pitch": yp.y}
 	var best_ratio := INF
 	for e in exits:
@@ -440,24 +444,48 @@ static func zone_hit(h: Dictionary, yp: Vector2, min_r: float) -> Vector2:
 
 
 func screen_pos(y: float, p: float) -> Dictionary:
-	return PanoMath.dir_to_screen(PanoMath.dir_from(y, p), size, yaw, pitch, vfov)
+	var pv := projection()
+	return PanoMath.dir_to_screen(PanoMath.dir_from(y, p), size, yaw, pitch, pv.x, pv.y)
+
+
+## The projection drawn now: Vector2(effective vfov, Pannini d) of PanoMath.view_projection — the shader, taps and
+## every layer over the panorama use this one.
+func projection() -> Vector2:
+	return PanoMath.view_projection(size, vfov)
+
+
+## Half of the horizontal field of view, degrees (effects pick their sectors in view by it).
+func half_hfov() -> float:
+	var pv := projection()
+	return PanoMath.hfov(size, pv.x, pv.y) * 0.5 if size.y > 0.0 else vfov * 0.5
+
+
+## Local magnification of the projection at a direction (vertical, 1 at the screen centre): a sign or a glow drawn
+## over the panorama grows at the edge of the frame as the painted world there does, in every projection variant.
+func scale_at(y: float, p: float) -> float:
+	var a := screen_pos(y, p - 0.5)
+	var b := screen_pos(y, p + 0.5)
+	if size.y <= 0.0 or not (a["visible"] and b["visible"]):
+		return 1.0
+	return (b["pos"] as Vector2).distance_to(a["pos"]) / PanoMath.px_per_degree_centre(size, projection().x)
 
 
 # ------------------------------------------------------------ overlay
 
 ## Signs of the world (the medallions of the gate pillars): raised in the painted stone, not drawn on top of it.
 func _draw_relief() -> void:
-	var ppd := PanoMath.px_per_degree(size, vfov)
+	var ppd := PanoMath.px_per_degree(size, projection().x)
 	for dc in decals:
 		if dc.get("kind", "sign") != "sign":
 			continue
 		var s := screen_pos(dc["yaw"], dc["pitch"])
 		if s["visible"]:
-			SignDraw.relief(_relief, str(dc["sign"]), s["pos"], float(dc["size_deg"]) * 0.5 * ppd, str(dc.get("style", "standard")))
+			SignDraw.relief(_relief, str(dc["sign"]), s["pos"], float(dc["size_deg"]) * 0.5 * ppd * scale_at(dc["yaw"], dc["pitch"]),
+				str(dc.get("style", "standard")))
 
 
 func _draw_overlay() -> void:
-	var ppd := PanoMath.px_per_degree(size, vfov)
+	var ppd := PanoMath.px_per_degree(size, projection().x)
 	for dc in decals:
 		if dc.get("kind", "sign") != "wallclock":
 			continue
@@ -477,7 +505,7 @@ func _draw_overlay() -> void:
 				continue
 			var s2 := screen_pos(h["yaw"], h["pitch"])
 			if s2["visible"]:
-				_overlay.draw_circle(s2["pos"], maxf(14.0, float(h["size_deg"]) * 0.12 * ppd), Color(UiKit.LAMP, a))
+				_overlay.draw_circle(s2["pos"], maxf(14.0, float(h["size_deg"]) * 0.12 * ppd * scale_at(h["yaw"], h["pitch"])), Color(UiKit.LAMP, a))
 	for bd in badges:
 		var sb := screen_pos(float(bd["yaw"]), float(bd["pitch"]) + minf(float(bd["size_deg"]) * 0.5, 8.0))
 		if sb["visible"]:
@@ -557,10 +585,11 @@ func sprite_mesh(cy: float, cp: float, w: float, h: float, grow_up: float = 1.0)
 	var uvs := PackedVector2Array()
 	var ok: Array[bool] = []
 	var fr := PanoMath.sprite_frame(cy, cp, w, h, grow_up)
+	var pv := projection()
 	for j in ny + 1:
 		for i in nx + 1:
 			var uv := Vector2(float(i) / nx, float(j) / ny)
-			var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, vfov)
+			var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, pv.x, pv.y)
 			var good := PanoMath.on_screen(s, size, margin)
 			ok.append(good)
 			pts.append(s["pos"] if good else Vector2.ZERO)
@@ -672,7 +701,8 @@ static func wallclock_hands(hhmm: String) -> Vector2:
 
 ## A point of a sprite frame (image uv) on screen, or null when it is behind the camera or far off the screen.
 func _frame_point(fr: Dictionary, uv: Vector2) -> Variant:
-	var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, vfov)
+	var pv := projection()
+	var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, pv.x, pv.y)
 	return s["pos"] if PanoMath.on_screen(s, size, maxf(size.x, size.y)) else null
 
 
@@ -886,10 +916,11 @@ func _cone_points(cy: float, cp: float, radius_deg: float) -> PackedVector2Array
 	var t2 := c.cross(t1).normalized()
 	var pts := PackedVector2Array()
 	var rho := deg_to_rad(radius_deg)
+	var pv := projection()
 	for i in 41:
 		var th := TAU * i / 40.0
 		var d := c * cos(rho) + (t1 * cos(th) + t2 * sin(th)) * sin(rho)
-		var s := PanoMath.dir_to_screen(d, size, yaw, pitch, vfov)
+		var s := PanoMath.dir_to_screen(d, size, yaw, pitch, pv.x, pv.y)
 		if not s["visible"]:
 			return PackedVector2Array()
 		pts.append(s["pos"])
@@ -903,11 +934,18 @@ func _box_points(h: Dictionary, box: Dictionary) -> PackedVector2Array:
 	var p0 := float(h["pitch"]) - float(box.get("down", rr))
 	var p1 := float(h["pitch"]) + float(box.get("up", rr))
 	var pts := PackedVector2Array()
-	for c in [Vector2(y0, p0), Vector2(y1, p0), Vector2(y1, p1), Vector2(y0, p1), Vector2(y0, p0)]:
-		var s := screen_pos(c.x, c.y)
-		if not s["visible"]:
-			return PackedVector2Array()
-		pts.append(s["pos"])
+	# sides subdivided: with the Pannini variants a yaw/pitch box is curved on screen
+	var cs := [Vector2(y0, p0), Vector2(y1, p0), Vector2(y1, p1), Vector2(y0, p1), Vector2(y0, p0)]
+	for i in 4:
+		for k in 8:
+			var c: Vector2 = (cs[i] as Vector2).lerp(cs[i + 1], k / 8.0)
+			var s := screen_pos(c.x, c.y)
+			if not s["visible"]:
+				return PackedVector2Array()
+			pts.append(s["pos"])
+	var s0 := screen_pos(y0, p0)
+	if s0["visible"]:
+		pts.append(s0["pos"])
 	return pts
 
 
@@ -931,6 +969,8 @@ func _draw_debug(_ppd: float) -> void:
 	var c := size * 0.5
 	_overlay.draw_line(c - Vector2(18, 0), c + Vector2(18, 0), Color.WHITE, 2.0)
 	_overlay.draw_line(c - Vector2(0, 18), c + Vector2(0, 18), Color.WHITE, 2.0)
-	var txt := "yaw %.1f°  pitch %.1f°  fov %.0f°   %s" % [yaw, pitch, vfov, _last_tap_info]
+	var pv := projection()
+	var txt := "yaw %.1f°  pitch %.1f°  fov %.0f°/%.0f° %s   %s" % [yaw, pitch, pv.x, PanoMath.hfov(size, pv.x, pv.y),
+		PanoMath.projection, _last_tap_info]
 	_overlay.draw_rect(Rect2(Vector2(size.x * 0.5 - 420, 104), Vector2(840, 40)), Color(0, 0, 0, 0.6))
 	_overlay.draw_string(font, Vector2(size.x * 0.5 - 410, 134), txt, HORIZONTAL_ALIGNMENT_LEFT, 820, 26, Color(1, 1, 0.7))

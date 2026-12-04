@@ -67,7 +67,7 @@ func active() -> bool:
 func _pick_sector_yaw() -> float:
 	# most leaves fall where the player looks (if trees are there) — few leaves, but always some in view
 	if view != null and rng.randf() < 0.65:
-		var half := view.vfov * 0.5 * maxf(size.x / maxf(size.y, 1.0), 1.0) + 8.0
+		var half := view.half_hfov() + 8.0
 		var near: Array = _sectors.filter(func(s: Array) -> bool: return absf(PanoMath.yaw_delta(view.yaw, float(s[0]))) < half)
 		if not near.is_empty():
 			var s2: Array = near[rng.randi() % near.size()]
@@ -127,7 +127,7 @@ func _spawn_birds() -> void:
 	if view == null:
 		return
 	var dir := 1.0 if rng.randf() < 0.5 else -1.0
-	var half := view.vfov * 0.5 * maxf(size.x / maxf(size.y, 1.0), 1.0)
+	var half := view.half_hfov()
 	var yaw0 := view.yaw - dir * (half + rng.randf_range(4.0, 14.0))
 	var pitch0 := rng.randf_range(_bird_pitch.x, _bird_pitch.y)
 	var speed := rng.randf_range(7.0, 11.0)      # deg/s: far away, slow
