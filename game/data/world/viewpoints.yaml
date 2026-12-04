@@ -39,8 +39,8 @@ viewpoints:
       # ходики: yaw/pitch — центр циферблата; время стрелок — из values (time_from), арт — слои художника (art)
       - { id: wallclock, kind: wallclock, yaw: 104.4, pitch: 15.3, size_deg: 11.6, only_if: difficulty.hard, time_from: PZ-GATE-03.decoys.wall_clock,
           art: { body_image: gate_wallclock_body, pendulum_image: gate_wallclock_pendulum, width_deg: 9.3, height_deg: 18.6,
-                 face: { u: 0.5, v: 0.28, r: 0.44 },
-                 pendulum: { pivot_u: 0.5, pivot_v: 0.53, width_deg: 2.6, height_deg: 7.6, swing_deg: 6, period_s: 1.0 } } }
+                 face: { u: 0.5, v: 0.29, r: 0.3 },
+                 pendulum: { pivot_u: 0.5, pivot_v: 0.505, width_deg: 2.6, height_deg: 7.6, swing_deg: 6, period_s: 1.0 } } }
     hotspots: [HS-GATE-KEYBOX, HS-GATE-WEATHERREC, HS-GATE-WEATHERLOG, HS-GATE-RECORDER, HS-GATE-WALLCLOCK]
     patches: [ { id: keybox_open_empty_hook, when: solved.PZ-GATE-03 },
                { id: wallclock, when: difficulty.hard } ]
