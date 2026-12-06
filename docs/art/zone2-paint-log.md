@@ -156,6 +156,10 @@
 | 148 | 12-06 16:49 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид up | 1 | 0.040 | 7.927 | ok → K_up/ (1 файл.) |
 | 149 | 12-06 16:49 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch -90 (глубина) | 1 | 0.079 | 8.006 | ok → st_down.d/ (1 файл.) |
 | 150 | 12-06 16:50 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид down | 1 | 0.040 | 8.046 | ok → K_down/ (1 файл.) |
+| 151 | 12-06 16:53 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch -5 (глубина) | 1 | 0.079 | 8.125 | ok → st2_0.d/ (1 файл.) |
+| 152 | 12-06 16:53 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 0 | 1 | 0.040 | 8.165 | ok → K2_0/ (1 файл.) |
+| 153 | 12-06 16:53 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 90 pitch 0 (глубина) | 1 | 0.079 | 8.244 | ok → st2_90.d/ (1 файл.) |
+| 154 | 12-06 16:54 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 90 | 1 | 0.040 | 8.284 | ok → K2_90/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
