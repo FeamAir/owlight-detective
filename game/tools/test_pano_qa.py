@@ -11,10 +11,13 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import curve_check  # noqa: E402
+import cut_check  # noqa: E402
 import figure_check  # noqa: E402
 import flat_check  # noqa: E402
 import obj_match as om  # noqa: E402
 import pano_geom as pg  # noqa: E402
+import pano_view as pv  # noqa: E402
 import seam_check  # noqa: E402
 
 W = 512
@@ -205,6 +208,124 @@ class FigureTest(unittest.TestCase):
         r2 = figure_check.measure(pano, dark, s, {})
         self.assertLess(r2["light"], 1 / 3.0)
         self.assertLess(r2["shadow"], 0.15)
+
+
+class PanoViewTest(unittest.TestCase):
+    def test_screen_roundtrip_and_verticals(self):
+        d = pv.view_dirs(30.0, 10.0, scale=0.1)
+        x, y = pv.dir_to_screen(d, 30.0, 10.0, scale=0.1)
+        hh, ww = d.shape[:2]
+        gx, gy = np.meshgrid(np.arange(ww), np.arange(hh))
+        np.testing.assert_allclose(x, gx, atol=1e-6)
+        np.testing.assert_allclose(y, gy, atol=1e-6)
+        # Pannini keeps world verticals vertical at pitch 0 (the cut check relies on it)
+        v = pv.dir_from(np.full(5, 47.0), np.linspace(-30, 30, 5))
+        xs, _ = pv.dir_to_screen(v, 30.0, 0.0)
+        self.assertLess(float(np.ptp(xs)), 1e-6)
+
+
+def _sky(h=300, w=400, seed=5):
+    """Plain sky: a soft gradient, JPEG-like noise."""
+    rng = np.random.default_rng(seed)
+    y = np.linspace(0, 1, h)[:, None, None]
+    img = np.zeros((h, w, 3), np.float32) + np.array([150, 175, 215], np.float32) * (1 - 0.15 * y)
+    return img + rng.normal(0, 0.3, img.shape).astype(np.float32)
+
+
+def _crown(h, w, soft, seed=6):
+    """Crown texture: yellow foliage with dark twigs; soft = stretched (blurred), else sharp grain."""
+    from scipy import ndimage
+    rng = np.random.default_rng(seed)
+    n = rng.normal(0, 1, (h, w))
+    n = ndimage.gaussian_filter(n, 2.5 if soft else 0.6)
+    n = n / n.std()
+    base = np.array([200, 160, 60], np.float32)
+    return np.clip(base + n[..., None] * np.array([40, 35, 20], np.float32), 0, 255).astype(np.float32)
+
+
+class CutCheckTest(unittest.TestCase):
+    C = dict(cut_check.DEFAULTS, min_len_deg=6.0)
+    PPD = 10.0                                         # rows per degree of the synthetic frame
+
+    def _place(self, img):
+        ok = np.ones(img.shape[:2], bool)
+        pm = cut_check.plain_map(img, self.C)
+        lines = cut_check.check_lines(pm, ok, self.PPD, self.C, wrap=False)
+        out = []
+        for ln in lines:
+            p = dict(ln, members=[ln])
+            p["cut"] = cut_check.judge(p, self.C)
+            out.append(p)
+        return out
+
+    def test_soft_straight_crown_edge_is_a_cut(self):
+        img = _sky()
+        img[40:260, 220:] = _crown(220, 180, soft=True)          # a pasted strip: crown ends on column 220
+        cuts = [p for p in self._place(img) if p["cut"]]
+        self.assertEqual(len(cuts), 1, cuts)
+        self.assertAlmostEqual((cuts[0]["x0"] + cuts[0]["x1"]) / 2, 220, delta=3)
+        self.assertEqual(cuts[0]["kind"], "sky left")
+
+    def test_ragged_or_sharp_crown_is_not(self):
+        rng = np.random.default_rng(8)
+        img = _sky()
+        edge = 220 + rng.integers(-6, 7, 220)                     # a natural edge: twig tips at any column
+        cr = _crown(220, 400, soft=True)
+        for i, e in enumerate(edge):
+            img[40 + i, int(np.clip(e, 0, 399)):] = cr[i, int(np.clip(e, 0, 399)):]
+        self.assertEqual([p for p in self._place(img) if p["cut"]], [])
+        img2 = _sky()
+        img2[40:260, 220:] = _crown(220, 180, soft=False)         # straight but with the painted grain
+        self.assertEqual([p for p in self._place(img2) if p["cut"]], [])
+
+    def test_sky_step(self):
+        img = _sky()
+        ok = np.ones(img.shape[:2], bool)
+        pl = cut_check.plain_map(img, self.C)[0]
+        self.assertEqual(cut_check.sky_steps(img, pl, ok, self.PPD, self.C), [])
+        img[:, 200:] += np.array([4.0, 2.0, -3.0], np.float32)  # the next strip's sky is a little other
+        pl = cut_check.plain_map(img, self.C)[0]
+        st = cut_check.sky_steps(img, pl, ok, self.PPD, self.C)
+        self.assertEqual(len(st), 1)
+        self.assertAlmostEqual((st[0]["x0"] + st[0]["x1"]) / 2, 200, delta=4)
+
+
+class CurveCheckTest(unittest.TestCase):
+    C = dict(curve_check.DEFAULTS)
+
+    def test_straight_world_edge_is_one_piece(self):
+        Wq = 2048
+        # an eave 6 m up, 10 m away, from x −15 … 15 m: an arch in the panorama, one great circle
+        xs = np.linspace(-15, 15, 400)
+        P = np.stack([xs, np.full_like(xs, 6.0), np.full_like(xs, -10.0)], -1)
+        x, y, _ = pg.project(P, (0, 0, 0), 0.0, Wq)
+        top = np.full(Wq, -1)
+        top[np.round(x).astype(int)] = np.round(y).astype(int)
+        cols = np.nonzero(top >= 0)[0]
+        top[cols.min():cols.max() + 1] = np.round(np.interp(np.arange(cols.min(), cols.max() + 1), cols, top[cols]))
+        self.assertGreater(float(np.ptp(top[top >= 0])), 20)              # really an arch on the image
+        pieces = curve_check.straight_pieces(None, top, dict(self.C, straight_tol_deg=0.3))
+        self.assertEqual(len(pieces), 1)
+        self.assertGreater(len(pieces[0]) / (Wq / 360.0), 60)
+
+    def test_bow_of_the_painted_edge(self):
+        ppd = 2048 / 360.0
+        x = np.arange(200)
+        flat = 0.3 * x / 200 + 2.0                                        # shifted and tilted: fine
+        self.assertLess(curve_check.bow(x, flat)[2] / ppd, 0.1)
+        arch = 2.0 + 8.0 * (1 - ((x - 100) / 100.0) ** 2)                 # bent by 8 px in the middle
+        self.assertGreater(curve_check.bow(x, arch)[2] / ppd, 0.8)        # ~2/3 of it off the best line
+
+    def test_painted_border_found(self):
+        h, w = 200, 50
+        Lb = np.zeros((h, w, 3), np.float32)
+        Lb[:] = (75, -2, -10)                                             # sky
+        rows = (100 + np.arange(w) // 10).astype(int)
+        for i, r in enumerate(rows):
+            Lb[r:, i] = (55, 8, 30)                                       # stone below the eave
+        cols = np.arange(w)
+        pr = curve_check.painted_rows(Lb, cols, rows - 3, self.C, 10.0)
+        np.testing.assert_allclose(pr, rows, atol=1)
 
 
 if __name__ == "__main__":

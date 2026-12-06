@@ -48,7 +48,9 @@ DEFAULTS = {
     "cover_min": 0.6,
     "median_deg": 1.0,        # the offsets are smoothed over this (single-column misses)
     "bow_max_deg": 0.5,
+    "max_dist_m": 60.0,       # farther edges are not judged (haze; the house from the road is 80–90 m away)
     "rise_search_deg": 8.0,   # how far above the blockout outline a painted roof is looked for
+    "rise_pitch_max": 45.0,   # steeper edges (a tower top overhead): a degree is metres there — not compared
     "rise_spread_m": 1.0,     # the same object painted taller from one viewpoint than from another by more than this
     "bow_rel": 0.03,
     "pitch_max": 75.0,
@@ -161,6 +163,25 @@ def bow(xs: np.ndarray, d: np.ndarray):
     return pl, pq, float(gap.max())
 
 
+def _rise(Lb: np.ndarray, G: pg.Geo, cols: np.ndarray, rows0: np.ndarray, k: int, c: dict, ppd: float) -> dict:
+    """The painted outline against the blockout one, in metres at the edge: + painted taller (a roof where the
+    blockout has sky), − lower. Searched rise_search_deg up and down (the topmost strong step: the outline)."""
+    H = Lb.shape[0]
+    cc_ = dict(c, _up_deg=c["rise_search_deg"], search_deg=c["rise_search_deg"])
+    pr = painted_rows(Lb, cols, rows0, cc_, ppd)
+    rise = (rows0 - pr) / ppd
+    p0 = np.radians(90.0 - (rows0 + 0.5) / H * 180.0)
+    rr = G.rng[np.clip(rows0 // k, 0, G.rng.shape[0] - 1), np.asarray(cols) // k]
+    rh = rr * np.cos(p0)
+    p1 = p0 + np.radians(np.nan_to_num(rise, nan=0.0))
+    dh = rh * (np.tan(np.clip(p1, -1.4, 1.4)) - np.tan(p0))
+    ok_ = np.isfinite(rise) & np.isfinite(dh)
+    return {"rise_deg": float(np.median(rise[ok_])) if ok_.any() else 0.0,
+            "rise_m": float(np.median(dh[ok_])) if ok_.any() else 0.0,
+            "rise_cover": float(ok_.mean()),
+            "dist_m": float(np.median(rh[np.isfinite(rh)])) if np.isfinite(rh).any() else 0.0}
+
+
 def check_object(P: np.ndarray, Lb: np.ndarray, G: pg.Geo, mask: np.ndarray, c: dict) -> list[dict]:
     W = P.shape[1]
     k = W // G.width
@@ -180,9 +201,12 @@ def check_object(P: np.ndarray, Lb: np.ndarray, G: pg.Geo, mask: np.ndarray, c: 
         yaw0, p0 = pg.pix_to_angles(cols[0], rows0[0], W)
         yaw1, p1 = pg.pix_to_angles(cols[-1], rows0[-1], W)
         rec = {"cols": [int(cols[0]), int(cols[-1])], "yaw_a": float(yaw0), "yaw_b": float(yaw1),
-               "pitch_a": float(p0), "pitch_b": float(p1), "span_deg": span_deg, "cover": cover}
-        if cover < float(c["cover_min"]):
-            rec.update(judged=False, bow_deg=0.0, bad=False)
+               "pitch_a": float(p0), "pitch_b": float(p1), "span_deg": span_deg, "cover": cover,
+               "rise_bad": False, "bow_bad": False, "bow_deg": 0.0, "shift_deg": 0.0}
+        rec.update(_rise(Lb, G, cols, rows0, k, c, ppd))
+        far = rec["dist_m"] > float(c["max_dist_m"])
+        if cover < float(c["cover_min"]) or far:
+            rec.update(judged=False, bad=False, far=far)
             out.append(rec)
             continue
         xs = np.arange(len(cols))
@@ -192,21 +216,6 @@ def check_object(P: np.ndarray, Lb: np.ndarray, G: pg.Geo, mask: np.ndarray, c: 
         if fin.sum() >= md:
             d = np.where(fin, ndimage.median_filter(np.where(fin, d, np.nanmedian(d)), md, mode="nearest"), np.nan)
         pl, pq, gap = bow(xs, d)
-        # taller than the blockout: the painted outline above the blockout one (a roof where the blockout has sky)
-        pr_up = painted_rows(Lb, cols, rows0, dict(c, _up_deg=c["rise_search_deg"]), ppd)
-        rise = (rows0 - pr_up) / ppd
-        rise_med = float(np.nanmedian(rise)) if np.isfinite(rise).any() else 0.0
-        rec["rise_deg"] = rise_med
-        # in metres at the edge (the blockout range of the outline pixel): comparable between viewpoints
-        p0 = np.radians(90.0 - (rows0 + 0.5) / H * 180.0)
-        rr = G.rng[np.clip(rows0 // k, 0, G.rng.shape[0] - 1), np.asarray(cols) // k]
-        rh = rr * np.cos(p0)
-        p1 = p0 + np.radians(np.nan_to_num(rise, nan=0.0))
-        dh = rh * (np.tan(np.clip(p1, -1.4, 1.4)) - np.tan(p0))
-        ok_ = np.isfinite(rise) & np.isfinite(dh)
-        rec["rise_m"] = float(np.median(dh[ok_])) if ok_.any() else 0.0
-        rec["dist_m"] = float(np.median(rh[np.isfinite(rh)])) if np.isfinite(rh).any() else 0.0
-        rec["rise_bad"] = False                  # judged between viewpoints (run): decision 42
         rec.update(judged=True, bow_deg=gap / ppd, shift_deg=float(np.nanmedian(d)) / ppd,
                    _d=d.tolist(), _rows0=rows0.tolist(), _cols=cols.tolist())
         rec["bow_bad"] = rec["bow_deg"] > float(c["bow_max_deg"]) and rec["bow_deg"] > float(c["bow_rel"]) * span_deg
@@ -265,7 +274,8 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list | No
     # decision 42: one object, one height — the painted rise over the blockout (metres) compared between viewpoints
     by_obj: dict = {}
     for e in res["edges"]:
-        if e.get("judged") and e["cover"] >= float(c["cover_min"]) and e["span_deg"] >= float(c["min_span_deg"]):
+        if (not e.get("far") and e["rise_cover"] >= float(c["cover_min"]) and e["span_deg"] >= float(c["min_span_deg"])
+                and abs(max(e["pitch_a"], e["pitch_b"])) <= float(c["rise_pitch_max"])):
             by_obj.setdefault(e["object"], []).append(e)
     for obj, es in by_obj.items():
         vps = {e["vp"] for e in es}
@@ -291,13 +301,16 @@ def report_lines(res: dict) -> list[str]:
     out = []
     for e in res["edges"]:
         if not e["judged"]:
-            out.append(f"  --   {e['vp']:11s} {e['object']:7s} yaw {e['yaw_a']:5.1f}…{e['yaw_b']:5.1f}° — край виден на "
-                       f"{e['cover'] * 100:.0f}% (не судим)")
+            why = (f"дальше {e['dist_m']:.0f} м" if e.get("far") else f"край у каркаса найден на {e['cover'] * 100:.0f}%")
+            tag = "BAD " if e["bad"] else "--  "
+            out.append(f"  {tag} {e['vp']:11s} {e['object']:7s} yaw {e['yaw_a']:5.1f}…{e['yaw_b']:5.1f}° — изгиб не судим ({why}); "
+                       f"контур росписи {e['rise_m']:+.1f} м к каркасу на {e['dist_m']:.0f} м"
+                       f"{' — ВЫШЕ, ЧЕМ С ДРУГИХ ТОЧЕК' if e.get('rise_bad') else ''}")
             continue
         tag = "BAD " if e["bad"] else ("expl" if e.get("explained") else "ok  ")
         out.append(f"  {tag} {e['vp']:11s} {e['object']:7s} yaw {e['yaw_a']:5.1f}…{e['yaw_b']:5.1f}° pitch "
                    f"{e['pitch_a']:+5.1f}…{e['pitch_b']:+5.1f}°, длина {e['span_deg']:4.1f}°: изгиб {e['bow_deg']:.2f}°, "
-                   f"сдвиг {e['shift_deg']:+.2f}°, выше каркаса на {e['rise_deg']:.1f}° ({e['rise_m']:+.1f} м на {e['dist_m']:.0f} м){' — ВЫШЕ, ЧЕМ С ДРУГИХ ТОЧЕК' if e.get('rise_bad') else ''}, край найден на {e['cover'] * 100:.0f}%")
+                   f"сдвиг {e['shift_deg']:+.2f}°, контур росписи {e['rise_m']:+.1f} м к каркасу на {e['dist_m']:.0f} м{' — ВЫШЕ, ЧЕМ С ДРУГИХ ТОЧЕК' if e.get('rise_bad') else ''}, край найден на {e['cover'] * 100:.0f}%")
     return out
 
 

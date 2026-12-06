@@ -8,12 +8,14 @@ One run over a zone:
   touch     tools/obj_match.py    — the blockout thing under every touch point vs the painted outline
   extra     tools/flat_check.py   — strong painted shapes on plain blockout walls / floors (zones with flat: true)
   figures   tools/figure_check.py — figures vs the painting: light, sharpness, contact shadow
+  cuts      tools/cut_check.py    — straight vertical cuts through crowns / sky (pasted strips), equirect + player views
+  curves    tools/curve_check.py  — eaves / roof edges bent where the blockout is straight; one roof height everywhere
 Output (default builds/pano_qa/<zone>/, local, not committed): report.txt (the list with angles), report.json,
-sheet_objects.jpg, sheet_touch.jpg, sheet_extra.jpg, sheet_figures.jpg (painting crops with the blockout outline,
+sheet_objects.jpg, sheet_touch.jpg, sheet_extra.jpg, sheet_figures.jpg, sheet_cuts.jpg, sheet_curves.jpg (crops,
 bad cells framed in red). Config, thresholds and explained places: game/data/qa/pano_qa.yaml.
 
-  python3 game/tools/pano_qa.py [--zone zone2] [--pano-dir DIR] [--ref-dir BLOCKOUT_DIR] [--out DIR]
-                                [--skip seam,objects,touch,extra,figures]
+  python3 game/tools/pano_qa.py [--zone zone2 | 2] [--pano-dir DIR] [--ref-dir BLOCKOUT_DIR] [--out DIR]
+                                [--skip seam,objects,touch,extra,figures,cuts,curves]
 Exit code: 0 — годно (every check empty or explained), 1 — не годно, 2 — setup error.
 The blockout pass is rendered on first use (Godot under flock /tmp/owlight-godot.lock, ~1–5 min per scene).
 """
@@ -26,6 +28,8 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import curve_check  # noqa: E402
+import cut_check  # noqa: E402
 import figure_check  # noqa: E402
 import flat_check  # noqa: E402
 import obj_match as om  # noqa: E402
@@ -67,6 +71,8 @@ def main() -> int:
     a = ap.parse_args()
     cfg_path = Path(a.config)
     cfg = om.load_config(cfg_path)
+    if a.zone not in cfg["zones"] and f"zone{a.zone}" in cfg["zones"]:
+        a.zone = f"zone{a.zone}"                 # «--zone 1» = «--zone zone1»
     if a.zone not in cfg["zones"]:
         print(f"pano_qa: no zone {a.zone} in {cfg_path}")
         return 2
@@ -136,6 +142,22 @@ def main() -> int:
                              f"тень {f['shadow']:.2f}{' — ' + '; '.join(f['why']) if f['why'] else ''}")
             lines.append("")
             figure_check.sheet(r, out / "sheet_figures.jpg")
+        if "cuts" not in skip and zone.get("cut", True):
+            r = cut_check.run(a.zone, cfg, pano_dir)
+            rep["checks"]["cuts"] = {"cuts": [{k: v for k, v in c.items() if k != "members"} for c in r["cuts"]],
+                                     "fail": r["fail"]}
+            lines.append(f"## Вертикальные срезы в кронах и небе: {'НЕ ГОДНО' if r['fail'] else 'годно'}")
+            lines += cut_check.report_lines(r)
+            lines.append("")
+            cut_check.sheet(r, out / "sheet_cuts.jpg")
+        if "curves" not in skip:
+            r = curve_check.run(a.zone, cfg, pano_dir)
+            rep["checks"]["curves"] = {"edges": [{k: v for k, v in e.items() if not k.startswith("_")}
+                                                 for e in r["edges"]], "fail": r["fail"]}
+            lines.append(f"## Кривая архитектура и высота крыш: {'НЕ ГОДНО' if r['fail'] else 'годно'}")
+            lines += curve_check.report_lines(r)
+            lines.append("")
+            curve_check.sheet(r, out / "sheet_curves.jpg")
     except (FileNotFoundError, KeyError, RuntimeError) as e:
         print(f"pano_qa: setup error: {e}")
         return 2

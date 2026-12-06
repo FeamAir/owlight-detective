@@ -4,18 +4,19 @@
 2026-12-06 zone 2, decision 7).
 
 Where the blockout pass (tools/pano_geom.py) has sky or a tree crown, nothing in the world ends on a long straight
-vertical line: a crown against the sky is ragged — its last twigs stand out at a different column on every row.
-A pasted strip cuts the crown: the texture stops at the same column row after row, plain sky beyond.
-  1. plain = the smooth parts of the painting (mean |∇L| below smooth_max over 5×5, cleaned): sky, mostly;
-  2. on every row the borders plain → texture (sky on the left) and texture → plain (sky on the right);
-  3. borders of one kind are joined along straight lines — vertical or tilted up to tilt_max_deg (looking up, a
-     screen-vertical leans a little) — within ± tol_px; a line hit on fill_min of its rows over min_len_deg,
-     its hits within resid_max_px of the line, is a candidate;
-  4. not a cut when it is a band: a parallel border of the other kind within band_max_deg (a trunk, a pole, a
-     chimney), or when the plain side is not open sky (plain_min of the side_deg beyond the line) or the other side
-     is not texture (texture_min) — gaps between branches;
-  5. kept margin_deg away from every blockout mesh that is not sky / crown: a wall corner is straight by right.
-A cut across plain sky only (a tone step with no texture on either side) is the seam check's business.
+vertical line. Two kinds of evidence:
+  crown edge — the border plain sky → texture (plain = mean |∇L| over 5×5 below smooth_max) is joined along straight
+     lines (vertical or tilted up to tilt_max_deg: looking up, a screen-vertical leans) within ± tol_px, fill_min of
+     the rows over min_len_deg, the hits within resid_max_px of the line;
+  sky step — a colour step at one column across plain sky on both sides, averaged over sky_seg_deg of rows (sky
+     changes smoothly; a pasted strip's own sky does not match its neighbour's): sky_step_min over sky_min_len_deg.
+The same line seen from several views is one place; a crown edge is a cut when, by the median over its views:
+  open sky beyond it (plain_min over beyond_deg), texture before it (texture_min), not a band (a parallel border of
+  the other kind within band_max_deg: a trunk, a pole), no bark grain along it (grain_max), and SOFT (soft_max: fine
+  detail / coarse contrast on the crown side — a pasted, stretched strip is softer than the painted crowns; a
+  natural ragged crown keeps its grain). Mesh edges of the blockout (walls, roofs, trunks) are kept margin_deg away.
+Calibrated on ALLEY-1 v7 (the owner's two places) and r24 (the three places QA r9 confirmed, the five ragged edges
+rejected) — game/data/qa/pano_qa.yaml, section cut.
 
 Two looks at every panorama: the equirect itself and the player's views (tools/pano_view.py: Pannini d 0.8, vfov
 75°, 2340×1080, yaw every frame_step_deg, pitch frame_pitch_deg: looking up at the crowns, as the owner did) — a
@@ -54,15 +55,21 @@ DEFAULTS = {
     "fill_min": 0.8,
     "resid_max_px": 1.5,
     "side_deg": 1.0,
-    "plain_min": 0.85,
+    "beyond_deg": 1.5,        # open sky this far beyond the line
+    "plain_min": 0.95,
     "texture_min": 0.5,
     "band_max_deg": 4.0,
     "band_fill": 0.4,
     "grain_max": 1.6,
-    "near_deg": 0.4,
-    "edge_fill_min": 0.0,
+    "soft_max": 0.66,
     "margin_deg": 2.5,        # away from every blockout mesh that is not sky / crown
     "pitch_max": 70.0,
+    "sky_steps": True,
+    "sky_win_px": 3,          # at half size of the frame
+    "sky_seg_deg": 4.0,
+    "sky_step_min": 2.5,
+    "sky_min_len_deg": 8.0,
+    "equirect": True,
     "frames": True,
     "frame_step_deg": 15.0,
     "frame_pitch_deg": [0.0, 25.0],
@@ -111,7 +118,15 @@ def plain_map(img: np.ndarray, c: dict):
     gy = np.abs(np.diff(L, axis=0, append=L[-1:]))
     T = ndimage.uniform_filter(gx + gy, 5)
     pl = T < float(c["smooth_max"])
-    return ndimage.binary_opening(pl, np.ones((3, 3), bool)), gx.astype(np.float32), gy.astype(np.float32)
+    return ndimage.binary_opening(pl, np.ones((3, 3), bool)), gx.astype(np.float32), gy.astype(np.float32), L
+
+
+def softness_maps(L: np.ndarray):
+    """Fine detail (|L − blur σ 1|) and coarse contrast (|blur σ 1.5 − blur σ 5|): a pasted, upscaled strip is soft —
+    little fine detail for its contrast — where a painted crown keeps its grain."""
+    fine = np.abs(L - ndimage.gaussian_filter(L, 1.0))
+    coarse = np.abs(ndimage.gaussian_filter(L, 1.5) - ndimage.gaussian_filter(L, 5.0))
+    return fine.astype(np.float32), coarse.astype(np.float32)
 
 
 def borders(pl: np.ndarray, wrap: bool):
@@ -231,41 +246,93 @@ def _side_frac(M: np.ndarray, ln: dict, off0: int, off1: int, wrap: bool) -> flo
 
 
 def check_lines(pm, ok: np.ndarray, ppd: float, c: dict, wrap: bool) -> list[dict]:
-    """The cuts of one image (equirect or frame): plain_map pm, allowed area ok, pixels per degree ppd."""
-    pl, gx, gy = pm
+    """Candidate lines of one image (equirect or frame) with their measures; plain_map pm, allowed area ok, pixels
+    per degree ppd. The verdict is taken per place over all the views (judge)."""
+    pl, gx, gy, L = pm
     a, b = borders(pl, wrap)
     a &= ok
     b &= ok
     side = max(3, int(round(float(c["side_deg"]) * ppd)))
+    beyond = max(side, int(round(float(c["beyond_deg"]) * ppd)))
     band = int(round(float(c["band_max_deg"]) * ppd))
-    out = []
     lines = {"L": find_lines(a, ppd, c, wrap), "R": find_lines(b, ppd, c, wrap)}
+    if not lines["L"] and not lines["R"]:
+        return []
+    fine, coarse = softness_maps(L)
+    out = []
     other = {"L": b, "R": a}
     for kind, lns in lines.items():
         sgn = -1 if kind == "L" else 1             # the plain side: left of an «L» line, right of an «R» line
         for ln in lns:
             ln["kind"] = "sky left" if kind == "L" else "sky right"
-            ln["plain"] = _side_frac(pl, ln, sgn * 1, sgn * side, wrap)
+            ln["plain"] = _side_frac(pl, ln, sgn * 3, sgn * beyond, wrap)
             ln["texture"] = 1.0 - _side_frac(pl, ln, -sgn * 0, -sgn * side, wrap)
-            # right at the line: a cut crown is full to the edge, a natural one thins out into twig tips
-            near = max(2, int(round(float(c["near_deg"]) * ppd)))
-            ln["edge_fill"] = 1.0 - _side_frac(pl, ln, -sgn * 0, -sgn * near, wrap)
             # a band: the other kind of border, parallel, on the texture side within band_max_deg
             ln["band"] = 0.0
             o = other[kind]
             for off in range(3, band + 1):
-                f = _side_frac(o, ln, -sgn * off, -sgn * off, wrap)
-                f = max(f, _side_frac(o, ln, -sgn * (off - 1), -sgn * (off + 1), wrap))
-                ln["band"] = max(ln["band"], f)
+                ln["band"] = max(ln["band"], _side_frac(o, ln, -sgn * (off - 1), -sgn * (off + 1), wrap))
             # the grain on the texture side: bark (a trunk, a pole) has its strokes along the line
             gxs = _side_frac(gx, ln, -sgn * 2, -sgn * side, wrap)
             gys = _side_frac(gy, ln, -sgn * 2, -sgn * side, wrap)
             ln["grain"] = gxs / max(gys, 1e-3)
-            ln["cut"] = (ln["plain"] >= float(c["plain_min"]) and ln["texture"] >= float(c["texture_min"])
-                         and ln["band"] < float(c["band_fill"]) and ln["grain"] <= float(c["grain_max"])
-                         and ln["edge_fill"] >= float(c["edge_fill_min"]))
+            fi = _side_frac(fine, ln, -sgn * 3, -sgn * side, wrap)
+            co = _side_frac(coarse, ln, -sgn * 3, -sgn * side, wrap)
+            ln["soft"] = fi / max(co, 1e-3)
             out.append(ln)
-    return [o for o in out if o["cut"]]
+    return out
+
+
+def sky_steps(img: np.ndarray, pl: np.ndarray, ok: np.ndarray, ppd: float, c: dict) -> list[dict]:
+    """Straight vertical tone steps across plain sky (the border of a pasted strip where it runs through open sky:
+    v7 ALLEY-1 at 149°): the signed colour step between win_px columns on each side, both sides plain, averaged over
+    sky_seg_deg of rows — real sky changes smoothly, a strip border steps at one column row after row."""
+    Lb = pg.srgb_to_lab(img).astype(np.float32)
+    H, W = pl.shape
+    w = int(c["sky_win_px"])
+    seg = max(3, int(round(float(c["sky_seg_deg"]) * ppd)))
+    min_len = float(c["sky_min_len_deg"]) * ppd
+    thr = float(c["sky_step_min"])
+    P = (pl & ok).astype(np.float32)
+    found = []
+    tmax = float(c["tilt_max_deg"])
+    for t in np.arange(-tmax, tmax + 1e-6, float(c["tilt_step_deg"])):
+        cols = _shear_cols(H, W, t, False)
+        Ps = np.take_along_axis(P, cols, 1)
+        Ls = np.take_along_axis(Lb, cols[..., None], 1)
+        r, l = _side_means(Ls, w, False)
+        pr, plf = _side_means(Ps, w, False)
+        both = (pr > 0.99) & (plf > 0.99)
+        D = np.where(both[..., None], r - l, 0.0)
+        num = ndimage.uniform_filter1d(D, seg, axis=0, mode="constant")
+        den = ndimage.uniform_filter1d(both.astype(np.float32), seg, axis=0, mode="constant")
+        M = np.linalg.norm(num, axis=-1) / np.maximum(den, 1e-3)
+        M[den < 0.7] = 0.0
+        far = np.maximum(np.roll(M, 3 * w, 1), np.roll(M, -3 * w, 1))
+        hit = (M >= thr) & (M >= ndimage.maximum_filter1d(M, 2 * w + 1, axis=1) - 1e-6) & (far < 0.5 * M)
+        hit = ndimage.maximum_filter1d(hit.astype(np.uint8), 3, axis=1).astype(bool)
+        lab_, _n = ndimage.label(hit, structure=[[0, 1, 0], [0, 1, 0], [0, 1, 0]])
+        tt = math.tan(math.radians(t))
+        for sl in ndimage.find_objects(lab_):
+            if sl is None:
+                continue
+            n = sl[0].stop - sl[0].start + seg
+            if n < min_len:
+                continue
+            x = (sl[1].start + sl[1].stop) // 2
+            y0 = max(0, sl[0].start - seg // 2)
+            y1 = min(H, sl[0].stop + seg // 2)
+            found.append({"x0": x + (y0 - H / 2.0) * tt, "x1": x + (y1 - H / 2.0) * tt, "y0": int(y0), "y1": int(y1),
+                          "tilt": float(t), "step": float(np.median(M[sl[0], x])), "kind": "sky step"})
+    found.sort(key=lambda f: -(f["y1"] - f["y0"]) * f["step"])
+    out: list[dict] = []
+    for f in found:
+        if any(min(f["y1"], o["y1"]) - max(f["y0"], o["y0"]) > 0 and
+               abs((f["x0"] + f["x1"]) / 2 - (o["x0"] + o["x1"]) / 2) < 3 * w + abs(f["x0"] - f["x1"]) / 2 + 4
+               for o in out):
+            continue
+        out.append(f)
+    return out
 
 
 def cuts_equirect(P: np.ndarray, G: pg.Geo, c: dict) -> list[dict]:
@@ -306,7 +373,17 @@ def cuts_frames(P: np.ndarray, G: pg.Geo, c: dict) -> list[dict]:
             okf &= np.abs(el) <= float(c["pitch_max"])
             img = pv.sample(P, d)
             ppd = Hh / pv.VFOV
-            for ln in check_lines(plain_map(img, c), okf, ppd, c, wrap=False):
+            pm = plain_map(img, c)
+            lines = check_lines(pm, okf, ppd, c, wrap=False)
+            if c.get("sky_steps", True):
+                # at half size: a strip border in the sky is a long soft step, the full size only costs time
+                h2, w2 = (Hh // 2) * 2, (Ww // 2) * 2
+                img2 = img[:h2, :w2].reshape(h2 // 2, 2, w2 // 2, 2, 3).mean((1, 3))
+                pl2 = pm[0][:h2:2, :w2:2] & pm[0][1:h2:2, 1:w2:2]
+                ok2 = okf[:h2:2, :w2:2] & okf[1:h2:2, 1:w2:2]
+                for ln in sky_steps(img2, pl2, ok2, ppd / 2.0, c):
+                    lines.append(dict(ln, x0=ln["x0"] * 2, x1=ln["x1"] * 2, y0=ln["y0"] * 2, y1=min(Hh, ln["y1"] * 2)))
+            for ln in lines:
                 yt, pt = _yaw_pitch(d[min(ln["y0"], Hh - 1), int(np.clip(round(ln["x0"]), 0, Ww - 1))])
                 yb, pb = _yaw_pitch(d[min(ln["y1"] - 1, Hh - 1), int(np.clip(round(ln["x1"]), 0, Ww - 1))])
                 ym = (yt + (((yb - yt) + 180) % 360 - 180) / 2.0) % 360
@@ -316,28 +393,52 @@ def cuts_frames(P: np.ndarray, G: pg.Geo, c: dict) -> list[dict]:
 
 
 def merge(cuts: list[dict], merge_deg: float) -> list[dict]:
-    """One place per cut: the equirect and the frames that see the same line (yaw ± merge_deg, rows overlapping)."""
+    """One place per line: the equirect and the frames that see the same line (same kind, yaw ± merge_deg, rows
+    overlapping); members keeps every view's measures."""
     out: list[dict] = []
     for k in sorted(cuts, key=lambda k: -k["len_deg"]):
         for o in out:
+            if o["kind"] != k["kind"]:
+                continue
             dy = abs(((k["yaw"] - o["yaw"]) + 180) % 360 - 180)
             ov = min(k["pitch_top"], o["pitch_top"]) - max(k["pitch_bot"], o["pitch_bot"])
             if dy <= merge_deg and ov > -1.0:
                 o["views"].append(k["view"])
+                o["members"].append(k)
                 o["pitch_top"] = max(o["pitch_top"], k["pitch_top"])
                 o["pitch_bot"] = min(o["pitch_bot"], k["pitch_bot"])
                 o["len_deg"] = o["pitch_top"] - o["pitch_bot"]
                 break
         else:
-            out.append(dict(k, views=[k["view"]]))
+            out.append(dict(k, views=[k["view"]], members=[k]))
     return out
 
 
+def judge(place: dict, c: dict) -> bool:
+    """A place is a cut by the medians over its views (one view can be fooled by its neighbours in the frame).
+    Crown edge («sky left/right»): open sky beyond, texture before, not a band (trunk), no bark grain, and soft —
+    the pasted strip has less fine detail for its contrast than the painted crowns around (soft_max).
+    Sky step: the colour step itself (sky_step_min) over sky_min_len_deg."""
+    ms = place["members"]
+    med = lambda key: float(np.median([m[key] for m in ms]))
+    if place["kind"] == "sky step":
+        place["step"] = med("step")
+        return True
+    for key in ("plain", "texture", "band", "grain", "soft", "fill", "resid"):
+        place[key] = med(key)
+    return (place["plain"] >= float(c["plain_min"]) and place["texture"] >= float(c["texture_min"])
+            and place["band"] < float(c["band_fill"]) and place["grain"] <= float(c["grain_max"])
+            and place["soft"] <= float(c["soft_max"]))
+
+
 def find_cuts(P: np.ndarray, G: pg.Geo, c: dict) -> list[dict]:
-    cuts = cuts_equirect(P, G, c)
+    cuts = cuts_equirect(P, G, c) if c.get("equirect", True) else []
     if c.get("frames", True):
         cuts += cuts_frames(P, G, c)
-    return merge(cuts, float(c["merge_deg"]))
+    places = merge(cuts, float(c["merge_deg"]))
+    for p in places:
+        p["cut"] = judge(p, c)
+    return places
 
 
 def _accepted_at(zone: dict, vp: str, yaw: float) -> bool:
@@ -372,6 +473,9 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list | No
         res["_P"][v] = P
         for k in find_cuts(P, G, c):
             k["vp"] = v
+            if not k["cut"]:
+                res.setdefault("rejected", []).append(k)
+                continue
             k["bad"] = not _accepted_at(zone, v, k["yaw"])
             res["cuts"].append(k)
             if k["bad"]:
@@ -383,10 +487,14 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list | No
 def report_lines(res: dict) -> list[str]:
     out = []
     for k in res["cuts"]:
-        out.append(f"  {'BAD ' if k['bad'] else 'expl'} {k['vp']:11s} yaw {k['yaw']:5.1f}° pitch {k['pitch_bot']:+5.1f}"
-                   f"…{k['pitch_top']:+5.1f}° длина {k['len_deg']:4.1f}° ({k['kind']}), попаданий {k['fill'] * 100:.0f}%, "
-                   f"отклонение {k['resid']:.1f} px, полоса {k['band']:.2f}, волокно {k['grain']:.2f}, у края {k['edge_fill']:.2f}; виды: {len(k['views'])}"
-                   f" ({k['views'][0]}{', …' if len(k['views']) > 1 else ''})")
+        head = (f"  {'BAD ' if k['bad'] else 'expl'} {k['vp']:11s} yaw {k['yaw']:5.1f}° pitch {k['pitch_bot']:+5.1f}"
+                f"…{k['pitch_top']:+5.1f}° длина {k['len_deg']:4.1f}° ({k['kind']})")
+        if k["kind"] == "sky step":
+            tail = f"скачок тона в небе {k['step']:.1f}"
+        else:
+            tail = (f"мягкость {k['soft']:.2f}, небо за линией {k['plain'] * 100:.0f}%, полоса {k['band']:.2f}, "
+                    f"волокно {k['grain']:.2f}")
+        out.append(f"{head}, {tail}; видов: {len(k['views'])} ({k['views'][0]}{', …' if len(k['views']) > 1 else ''})")
     return out
 
 
@@ -437,10 +545,12 @@ def main() -> int:
     ap.add_argument("--json", default="")
     ap.add_argument("--sheet", default="")
     ap.add_argument("--no-frames", action="store_true")
+    ap.add_argument("--all", action="store_true", help="list the rejected lines too (calibration)")
     a = ap.parse_args()
     cfg = om.load_config(Path(a.config))
     try:
-        res = run(a.zone, cfg, Path(a.pano_dir) if a.pano_dir else None, a.only.split(",") if a.only else None,
+        zone = a.zone if a.zone.startswith("zone") else f"zone{a.zone}"
+        res = run(zone, cfg, Path(a.pano_dir) if a.pano_dir else None, a.only.split(",") if a.only else None,
                   False if a.no_frames else None)
     except (FileNotFoundError, KeyError, RuntimeError) as e:
         print(f"cut_check: setup error: {e}")
@@ -448,6 +558,10 @@ def main() -> int:
     print(f"== cut_check {a.zone}")
     for ln in report_lines(res):
         print(ln)
+    if a.all:
+        print("-- отброшено (не срез):")
+        for ln in report_lines({"cuts": [dict(k, bad=False) for k in res.get("rejected", [])]}):
+            print(ln)
     if a.sheet:
         sheet(res, Path(a.sheet))
     if a.json:
