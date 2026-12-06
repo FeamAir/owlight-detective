@@ -66,8 +66,6 @@ static func logic_params(pz: String, level: String, lang: String, data: GameData
 			return {"rain_end_words": str(v.get("rain_end_words", {}).get(lang, ""))}
 		"PZ-GATE-03":
 			return ClockLockLogic.logic_params(v, lang)
-		"PZ-CASE-01":                     # LOGIC-CASE-01 «Дождь кончился около {rain_end_words}…» — the tape's words
-			return {"rain_end_words": str(data.values("PZ-GATE-02", level).get("rain_end_words", {}).get(lang, ""))}
 		"PZ-LIV-02":                      # LOGIC-LIV-02-S1 «От одной точки к {max_dots}…» (values max_dots_words)
 			return {"max_dots": str(v.get("max_dots_words", {}).get(level, {}).get(lang, ""))}
 	return {}

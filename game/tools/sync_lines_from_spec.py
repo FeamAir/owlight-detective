@@ -259,6 +259,11 @@ def _set_text(e: dict, ru: str, en: str | None) -> bool:
         if en is not None and e.get("template_en") != en and "{" in en:
             e["template_en"] = en
             changed = True
+    elif any(k in e for k in ("params", "template_ru", "template_en")):
+        # the spec text has no {param} any more: a stale template would override the new text on screen
+        for k in ("params", "template_ru", "template_en"):
+            e.pop(k, None)
+        changed = True
     return changed
 
 

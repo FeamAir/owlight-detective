@@ -2410,10 +2410,6 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    params:
-    - rain_end_words
-    template_ru: Дождь кончился около {rain_end_words}. Пальто и шляпа сверху сухие — их положили потом, на мокрые доски. Следы свежие, чай горький, нотариус ждал. Нет, это не прогулка.
-    template_en: The rain stopped at around {rain_end_words}. The coat and hat are dry on top — they were laid later, on wet boards. Fresh tracks, bitter tea, a notary expected. No — this was no stroll.
     text_ru: Ночью лило, а пальто и шляпа сверху сухие — их положили после дождя. Тарн ждал нотариуса, а чай горчил. Нет, это не прогулка.
     text_en: It poured in the night, yet the coat and hat are dry on top — laid there after the rain. Tarn was expecting the notary, and the tea was bitter. No — this was no stroll.
     audio_ru: null
