@@ -30,11 +30,11 @@ b = np.asarray(Image.open("eq_beauty.png").convert("RGB").resize((W, W // 2), Im
 lum = b.mean(-1)
 alb = np.where(inrug, np.mean(tex.srgb("#5A2C24")), np.mean(tex.srgb("#3E3024")))
 shade_f = ndimage.gaussian_filter(lum, 2) / alb
-calb = np.mean(tex.srgb("#3A2A20")) * 0.75
+calb = np.mean(tex.srgb("#3A2A20")) * 0.9
 shade_c = ndimage.gaussian_filter(lum, 2) / calb
 init = b.copy()
 init[fl] = (frgb * np.clip(shade_f, 0, 2.5)[..., None] * 0.75)[fl]
-init[ce] = (crgb * np.clip(shade_c, 0, 2.5)[..., None] * 0.36)[ce]
+init[ce] = (crgb * np.clip(shade_c, 0, 2.5)[..., None] * 0.8)[ce]
 Image.fromarray(np.clip(init, 0, 255).astype(np.uint8)).save("init4k.png")
 Image.fromarray(np.clip(init, 0, 255).astype(np.uint8)).resize((2048, 1024), Image.LANCZOS).save("init.png")
 Image.fromarray(np.clip(init, 0, 255).astype(np.uint8)).resize((2048, 1024), Image.LANCZOS).save("init_v.jpg")

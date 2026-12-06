@@ -87,6 +87,7 @@ def floor_rgb(x, z, fp=None):
     return np.where(inside[..., None], r, c), inside
 
 def ceiling_rgb(x, z):
-    pl = srgb("#CBBE9F") * (0.9 + 0.16 * fbm(x * 2.5, z * 2.5, 41, 4))[..., None]
-    pl = pl * (0.97 + 0.05 * fbm(x * 30, z * 30, 43, 2))[..., None]
-    return pl
+    # v2: warm boarded ceiling (narrow boards along z, between the beams), like the gatehouse
+    w = boards(z * 1.0 + 700, x * 1.6)
+    g = w.mean(-1, keepdims=True)
+    return (g + (w - g) * 0.9) * np.array([1.08, 0.97, 0.85]) * 0.72
