@@ -173,7 +173,7 @@ viewpoints:
     sky: 0.0
     crown_sectors: []
     lamps:
-    - {yaw: 117.9, pitch: 0.5, size_deg: 8.2}
+    - {yaw: 110.0, pitch: 0.4, size_deg: 6.6}
   VP-DIN-1:
     mask: pan_din_n1_day_fx
     interior: true

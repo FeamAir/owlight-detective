@@ -214,6 +214,15 @@
 | 206 | 12-06 18:07 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 272 pitch -30 (глубина) | 1 | 0.079 | 10.947 | ok → cons1.d/ (1 файл.) |
 | 207 | 12-06 18:09 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 272 pitch -30 (глубина) | 1 | 0.079 | 11.026 | ok → cons2.d/ (1 файл.) |
 | 208 | 12-06 18:10 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 180 pitch -5 (глубина) | 1 | 0.079 | 11.105 | ok → h180.d/ (1 файл.) |
+| 209 | 12-06 18:42 | `fal-ai/flux/dev` | VP-LIV-1 текстура leather | 1 | 0.030 | 11.135 | ok → tx_leather/ (1 файл.) |
+| 210 | 12-06 18:42 | `fal-ai/flux/dev` | VP-LIV-1 текстура brick | 1 | 0.030 | 11.165 | ok → tx_brick/ (1 файл.) |
+| 211 | 12-06 18:42 | `fal-ai/flux/dev` | VP-LIV-1 текстура stone | 1 | 0.030 | 11.195 | ok → tx_stone/ (1 файл.) |
+| 212 | 12-06 18:42 | `fal-ai/flux/dev` | VP-LIV-1 текстура rug | 1 | 0.030 | 11.225 | ok → tx_rug/ (1 файл.) |
+| 213 | 12-06 18:56 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 135 pitch -26 (глубина) | 1 | 0.079 | 11.304 | ok → v_ch2.d/ (1 файл.) |
+| 214 | 12-06 18:56 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 47 pitch -30 (глубина) | 1 | 0.079 | 11.383 | ok → v_ch1.d/ (1 файл.) |
+| 215 | 12-06 18:56 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 221 pitch -16 (глубина) | 1 | 0.079 | 11.462 | ok → v_sofa.d/ (1 файл.) |
+| 216 | 12-06 18:57 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 135 pitch -26 (глубина) | 1 | 0.079 | 11.541 | ok → v_ch2b.d/ (1 файл.) |
+| 217 | 12-06 18:57 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 47 pitch -30 (глубина) | 1 | 0.079 | 11.620 | ok → v_ch1b.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
