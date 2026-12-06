@@ -194,6 +194,18 @@
 | 186 | 12-06 17:06 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол резкость 90 | 1 | 0.040 | 9.954 | ok → KF_90/ (1 файл.) |
 | 187 | 12-06 17:10 | `fal-ai/flux/dev` | VP-CORR-1 текстура wains | 1 | 0.030 | 9.984 | ok → tx_wains/ (1 файл.) |
 | 188 | 12-06 17:10 | `fal-ai/flux/dev` | VP-CORR-1 текстура floor | 1 | 0.030 | 10.014 | ok → tx_floor/ (1 файл.) |
+| 189 | 12-06 17:20 | `fal-ai/flux-pro/kontext/multi` | VP-CORR-1 башня в окне | 1 | 0.040 | 10.054 | ok → KT1/ (1 файл.) |
+| 190 | 12-06 17:20 | `fal-ai/flux-pro/kontext` | VP-CORR-1 башня в окне | 1 | 0.040 | 10.094 | ok → KT2/ (1 файл.) |
+| 191 | 12-06 17:21 | `fal-ai/flux-pro/kontext` | VP-CORR-1 башня в окне (зеркально) | 1 | 0.040 | 10.134 | ok → KT3/ (1 файл.) |
+| 192 | 12-06 17:23 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 225 pitch -5 (глубина) | 1 | 0.079 | 10.213 | ok → sd1.d/ (1 файл.) |
+| 193 | 12-06 17:24 | `fal-ai/flux-pro/kontext` | VP-CORR-1 дверь секретаря | 1 | 0.040 | 10.253 | ok → KD1/ (1 файл.) |
+| 194 | 12-06 17:24 | `fal-ai/flux/dev` | VP-CORR-1 текстура дверь секретаря | 1 | 0.030 | 10.283 | ok → tx_door/ (1 файл.) |
+| 195 | 12-06 17:28 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 180 pitch -5 (глубина) | 1 | 0.079 | 10.362 | ok → fe1.d/ (1 файл.) |
+| 196 | 12-06 17:29 | `fal-ai/flux-pro/kontext` | VP-CORR-1 конец коридора | 1 | 0.040 | 10.402 | ok → KFE1/ (1 файл.) |
+| 197 | 12-06 17:29 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 180 pitch 0 (глубина) | 1 | 0.079 | 10.481 | ok → fe2.d/ (1 файл.) |
+| 198 | 12-06 17:30 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 180 pitch 0 (глубина) | 1 | 0.079 | 10.560 | ok → fe3.d/ (1 файл.) |
+| 199 | 12-06 17:31 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 180 pitch 0 (глубина) | 1 | 0.079 | 10.639 | ok → fe4.d/ (1 файл.) |
+| 200 | 12-06 17:39 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 80 pitch -22 (глубина) | 1 | 0.079 | 10.718 | ok → sill1.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
