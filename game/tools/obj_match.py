@@ -287,6 +287,24 @@ def pair(PA: np.ndarray, GA: pg.Geo, MA: np.ndarray, PB: np.ndarray, GB: pg.Geo,
     out["dE"] = float(np.linalg.norm(d))
     out["dE_ab"] = float(np.linalg.norm(d[1:]))
     out["dL"] = float(d[0])
+    # patches: the worst part of the object (tiles of tile_deg in A) — a «house from pieces» keeps the mean colour
+    ppd = GA.width / 360.0
+    t = max(4, int(cfg.get("tile_deg", 4.0) * ppd))
+    ya, xa = ys[common], xs[common]
+    key = (ya // t) * 10000 + (xa // t)
+    worst, where = 0.0, None
+    dl = A - Bc
+    for k in np.unique(key):
+        sel = key == k
+        if sel.sum() < cfg.get("tile_min_px", 120):
+            continue
+        e = float(np.linalg.norm(dl[sel].mean(0) - d))       # the tile's colour difference beyond the object's own
+        if e > worst:
+            worst = e
+            where = pg.pix_to_angles(float(xa[sel].mean()), float(ya[sel].mean()), GA.width)
+    out["dE_tile"] = worst
+    if where is not None:
+        out["tile_yaw"], out["tile_pitch"] = round(float(where[0]), 1), round(float(where[1]), 1)
     # detail: band-pass lightness (0.4° … 2°) correlation at the common pixels
     ha = _band(PA, GA.width)
     hb = _band(PB, GB.width)
@@ -375,12 +393,15 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list[str]
                         r1 = r1b
                 r1.update({"object": spec["id"], "a": a, "b": b})
                 if "dE" in r1:
-                    over = r1["dE"] > oc["dE_max"] or r1.get("corr", 1.0) < oc["corr_min"]
+                    over = (r1["dE"] > oc["dE_max"] or r1.get("corr", 1.0) < oc["corr_min"]
+                            or r1.get("dE_tile", 0.0) > oc.get("dE_tile_max", 1e9))
                     exempt = (a, b) in _pairs_exempt(spec) or _accepted(zone, spec["id"], f"{a}~{b}")
                     r1["bad"] = bool(over) and not exempt
                     r1["exempt"] = bool(over) and exempt
                     if r1["bad"]:
-                        res["fail"].append(f"{spec['id']}: {a} ↔ {b}: ΔE {r1['dE']:.1f}, detail corr "
+                        res["fail"].append(f"{spec['id']}: {a} ↔ {b}: ΔE {r1['dE']:.1f}, worst part ΔE "
+                                           f"{r1.get('dE_tile', 0):.1f} (in {a} yaw {r1.get('tile_yaw', 0):.0f}°, "
+                                           f"pitch {r1.get('tile_pitch', 0):+.0f}°), detail corr "
                                            f"{r1.get('corr', float('nan')):.2f} over {r1['n']} px")
                 res["pairs"].append(r1)
     # --- touch points: the blockout thing under every anchor of a hotspot
@@ -484,7 +505,8 @@ def report_lines(res: dict) -> list[str]:
     for r in res["pairs"]:
         if "dE" in r:
             L.append(f"  {'BAD ' if r['bad'] else ('expl' if r.get('exempt') else 'ok  ')}{r['object']:12s} "
-                     f"{r['a']} ↔ {r['b']}: ΔE {r['dE']:5.1f} (ab {r['dE_ab']:4.1f}, dL {r['dL']:+5.1f}), "
+                     f"{r['a']} ↔ {r['b']}: ΔE {r['dE']:5.1f} (ab {r['dE_ab']:4.1f}, dL {r['dL']:+5.1f}), worst part "
+                     f"{r.get('dE_tile', 0):4.1f}, "
                      f"detail corr {r.get('corr', float('nan')):+.2f}, {r['n']} px in common")
         else:
             L.append(f"  --  {r['object']:12s} {r['a']} ↔ {r['b']}: no common surface ({r['n']} px)")
