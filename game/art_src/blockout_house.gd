@@ -1844,12 +1844,7 @@ func _study_living() -> void:
 	for px_ in [10.75, 11.65]:
 		box(Vector3(px_, F + 1.75, -44.0 - TX - 0.03), Vector3(0.5, 0.62, 0.04), WALNUT.darkened(0.1), 0.0, false)
 		box(Vector3(px_, F + 1.75, -44.0 - TX - 0.055), Vector3(0.4, 0.5, 0.01), Color("#C9BB98"), 0.0, false)
-	# a pendant lamp in the middle of the ceiling (warm, low) and two sconces by the bookcase
-	var pl := Vector3(12.9, C, -50.6)
-	cyl(pl + Vector3(0, -0.6, 0), 0.008, 0.6, BRASS.darkened(0.3), false, 6)
-	cyl(pl + Vector3(0, -0.82, 0), 0.25, 0.22, Color("#D9B98A"), false, 16, 0.1)
-	_lamp_shade(pl + Vector3(0, -0.86, 0), Vector3(0.2, 0.06, 0.2), 1.4)
-	_omni(pl + Vector3(0, -0.95, 0), WARM, 0.8, 7.0, false)
+	# two sconces by the bookcase (no pendant: from the centre of the room it filled the sky of the panorama)
 	for sx_ in [11.95, 14.95]:
 		var sc := Vector3(sx_, F + 2.0, -57.0 + TI * 0.5 + 0.1)
 		box(sc, Vector3(0.08, 0.14, 0.05), BRASS.darkened(0.2), 0.0, false)

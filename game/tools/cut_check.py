@@ -58,8 +58,10 @@ DEFAULTS = {
     "texture_min": 0.5,
     "band_max_deg": 4.0,
     "band_fill": 0.4,
-    "grain_max": 2.0,
-    "margin_deg": 1.5,        # away from every blockout mesh that is not sky / crown
+    "grain_max": 1.6,
+    "near_deg": 0.4,
+    "edge_fill_min": 0.0,
+    "margin_deg": 2.5,        # away from every blockout mesh that is not sky / crown
     "pitch_max": 70.0,
     "frames": True,
     "frame_step_deg": 15.0,
@@ -234,6 +236,9 @@ def check_lines(pm, ok: np.ndarray, ppd: float, c: dict, wrap: bool) -> list[dic
             ln["kind"] = "sky left" if kind == "L" else "sky right"
             ln["plain"] = _side_frac(pl, ln, sgn * 1, sgn * side, wrap)
             ln["texture"] = 1.0 - _side_frac(pl, ln, -sgn * 0, -sgn * side, wrap)
+            # right at the line: a cut crown is full to the edge, a natural one thins out into twig tips
+            near = max(2, int(round(float(c["near_deg"]) * ppd)))
+            ln["edge_fill"] = 1.0 - _side_frac(pl, ln, -sgn * 0, -sgn * near, wrap)
             # a band: the other kind of border, parallel, on the texture side within band_max_deg
             ln["band"] = 0.0
             o = other[kind]
@@ -246,7 +251,8 @@ def check_lines(pm, ok: np.ndarray, ppd: float, c: dict, wrap: bool) -> list[dic
             gys = _side_frac(gy, ln, -sgn * 2, -sgn * side, wrap)
             ln["grain"] = gxs / max(gys, 1e-3)
             ln["cut"] = (ln["plain"] >= float(c["plain_min"]) and ln["texture"] >= float(c["texture_min"])
-                         and ln["band"] < float(c["band_fill"]) and ln["grain"] <= float(c["grain_max"]))
+                         and ln["band"] < float(c["band_fill"]) and ln["grain"] <= float(c["grain_max"])
+                         and ln["edge_fill"] >= float(c["edge_fill_min"]))
             out.append(ln)
     return [o for o in out if o["cut"]]
 
@@ -368,7 +374,7 @@ def report_lines(res: dict) -> list[str]:
     for k in res["cuts"]:
         out.append(f"  {'BAD ' if k['bad'] else 'expl'} {k['vp']:11s} yaw {k['yaw']:5.1f}° pitch {k['pitch_bot']:+5.1f}"
                    f"…{k['pitch_top']:+5.1f}° длина {k['len_deg']:4.1f}° ({k['kind']}), попаданий {k['fill'] * 100:.0f}%, "
-                   f"отклонение {k['resid']:.1f} px, полоса {k['band']:.2f}, волокно {k['grain']:.2f}; виды: {len(k['views'])}"
+                   f"отклонение {k['resid']:.1f} px, полоса {k['band']:.2f}, волокно {k['grain']:.2f}, у края {k['edge_fill']:.2f}; виды: {len(k['views'])}"
                    f" ({k['views'][0]}{', …' if len(k['views']) > 1 else ''})")
     return out
 
@@ -405,7 +411,7 @@ def sheet(res: dict, out: Path, only_bad: bool = True, limit: int = 30) -> int:
         crop = Image.fromarray(im[y0:y1, x0:x1])
         crop.thumbnail((300, 300))
         cells.append((crop, f"{k['vp']} yaw {k['yaw']:.0f} pitch {k['pitch_bot']:+.0f}…{k['pitch_top']:+.0f}",
-                      f"{k['len_deg']:.0f}° {k['kind']}, вид pitch {cam_p:+.0f}", k["bad"]))
+                      f"{k['len_deg']:.0f} deg, {k['kind']}, view pitch {cam_p:+.0f}", k["bad"]))
         if len(cells) >= limit:
             break
     return om.write_sheet(cells, out)
