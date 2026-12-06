@@ -91,12 +91,59 @@ events:
 #   after a puzzle (on: solved); one reaction per entry (the next one waits for the next entry). enter_count — the
 #   n-th entry into the viewpoint. toast — a subtitle string (the typewriter falls silent), not a line.
 house_reactions:
+  # v2.1: первый взгляд в щель бильярдной (все уровни, один раз) — при втором входе в столовую (первый занят
+  #   DLG-DIN-100). Не на касание двери: там три фразы a, b, c (spec 1.3, test_zone2_flow) и HOOK-011 / HOOK-018.
+  - { id: BILJ-009, on: enter, vp: VP-DIN-1,  enter_count: 2,             lines: [DLG-BILJ-009] }
   - { id: HOOK-001, on: enter, vp: VP-KIT-1,  when: taken.IT-JAR,          lines: [DLG-HOOK-001] }
   - { id: HOOK-002, on: enter, vp: VP-KIT-1,  when: solved.PZ-KIT-01,      lines: [DLG-HOOK-002] }
   - { id: HOOK-003, on: talk,  npc: VERONICA, when: solved.PZ-LIV-01,      lines: [DLG-HOOK-003] }
-  - { id: HOOK-004, on: enter, vp: VP-HALL-1, when: [solved.PZ-LIV-02, has.IT-PENDULUM-BOB], lines: [DLG-HOOK-004] }
+  # v2.1 (texts 13.4 п. 4): Вероника слышала щелчок шкатулки — говорит первой при следующем касании (груз может быть
+  #   уже в часах, поэтому без has.IT-PENDULUM-BOB)
+  - { id: HOOK-004, on: talk,  npc: VERONICA, when: solved.PZ-LIV-02,      lines: [DLG-HOOK-004] }
   - { id: HOOK-005, on: solved, pz: PZ-HALL-01,                           lines: [DLG-HOOK-005, DLG-HOOK-006, DLG-HOOK-007] }
   - { id: HOOK-009, on: enter, vp: VP-KIT-1,  enter_count: 3,             lines: [DLG-HOOK-009] }
   - { id: HOOK-010, on: enter, vp: VP-HALL-1, when: [solved.PZ-CASE-01, { not_flag: ev.EV-P21 }], lines: [DLG-HOOK-010] }
   - { id: HOOK-011, on: tap,   hotspot: HS-DIN-BILLIARDDOOR, when: solved.PZ-HALL-01, lines: [DLG-HOOK-011] }
   - { id: TYPEWRITER, on: enter, vp: VP-CORR-1, when: solved.PZ-STUDY-03, toast: sfx.felix.typewriter_stop }
+  # --- v2.1 (06.12, texts 4.7 / 13.4 п. 5): новые реакции. Порядок в списке = приоритет (одна реакция на вход).
+  - { id: HOOK-012, on: enter, vp: VP-KIT-1,  when: gate.GT-P18,          lines: [DLG-HOOK-012] }   # кабинет открыт
+  - { id: HOOK-014, on: enter, vp: VP-KIT-1,  when: solved.PZ-STUDY-01,   lines: [DLG-HOOK-014] }   # проба в баночке
+  - { id: HOOK-013, on: enter, vp: VP-KIT-1,  when: taken.IT-POKER,       lines: [DLG-HOOK-013] }   # кочерга в руке
+  - { id: HOOK-015, on: enter, vp: VP-KIT-1,  when: solved.PZ-KIT-02,     lines: [DLG-HOOK-015] }
+  - { id: HOOK-019, on: enter, vp: VP-KIT-1,  enter_count: 5,             lines: [DLG-HOOK-019] }   # оговорка Марты
+  - { id: HOOK-017, on: talk,  npc: VERONICA, when: solved.PZ-DIN-01,     lines: [DLG-HOOK-017] }   # щелчок буфета
+  # engine: tap-реакции сейчас срабатывают только при kind line / locked; у двери секретаря после EV-STUDY-OPEN
+  #   kind talk (door_dialog) — программисту: вызвать reactions(tap) и для door_dialog (стук → реплика вместо FELIX-005).
+  - { id: HOOK-016, on: tap,   hotspot: HS-CORR-SECRDOOR, when: solved.PZ-STUDY-02, lines: [DLG-HOOK-016] }
+  - { id: HOOK-018, on: tap,   hotspot: HS-DIN-BILLIARDDOOR, when: [solved.PZ-HALL-01, hook.HOOK-011], lines: [DLG-HOOK-018] }
+  - { id: HOOK-020, on: enter, vp: VP-HALL-1, when: [solved.PZ-CASE-01, hook.HOOK-010, { not_flag: ev.EV-P21 }],
+      lines: [DLG-HOOK-020] }                                                                       # Вероника у телефона
+  # HOOK-021: машинка смолкла. HOOK-007 звучит всегда вместе с HOOK-005, поэтому условие «если HOOK-007 не было
+  #   видно» не нужно; вход в коридор вместо касания двери (door_dialog, см. выше).
+  - { id: HOOK-021, on: enter, vp: VP-CORR-1, when: solved.PZ-HALL-01,    lines: [DLG-HOOK-021] }
+  - { id: LIFE-002, on: enter, vp: VP-HALL-1, enter_count: 3,             lines: [DLG-LIFE-002] }   # скрип наверху
+
+# v2.1 «Живой дом» (texts 4.8; spec v2.1-D). engine: НЕ РЕАЛИЗОВАНО — данные для программиста и художника.
+#   details — осмотр вещи «просто жизни»: зона касания появится с новой панорамой (id — план), action line, без метки «?»,
+#     без записи в блокнот; реплика один раз, потом — без реплики (только подпись).
+#   ambient — фоновые фразы в точке: строкой внизу, без окна субтитров, не чаще раза в every_s, по кругу; если в точке
+#     идёт разговор или реплика — пропуск.
+life:
+  details:
+    - { line: DLG-LIFE-001, vp: VP-HALL-1,  hotspot: HS-HALL-NOTEBOOK }     # записная книжка Вероники
+    - { line: DLG-LIFE-003, vp: VP-HALL-1,  hotspot: HS-HALL-ASTERS }       # поздние астры
+    - { line: DLG-LIFE-004, vp: VP-LIV-1,   hotspot: HS-LIV-CARDS }         # открытки к 70-летию
+    - { line: DLG-LIFE-005, vp: VP-LIV-1,   hotspot: HS-LIV-CLOCKTAGS }     # бирки коллекции
+    - { line: DLG-LIFE-006, vp: VP-LIV-1,   hotspot: HS-LIV-KNITTING }
+    - { line: DLG-LIFE-007, vp: VP-LIV-1,   hotspot: HS-LIV-READCHAIR }
+    - { line: DLG-LIFE-008, vp: VP-DIN-1,   hotspot: HS-DIN-RIBBON }
+    - { line: DLG-LIFE-009, vp: VP-KIT-1,   hotspot: HS-KIT-POT }
+    - { line: DLG-LIFE-010, vp: VP-KIT-1,   hotspot: HS-KIT-CAT }
+    - { line: DLG-LIFE-011, vp: VP-STUDY-1, hotspot: HS-STUDY-RUG }
+    - { line: DLG-LIFE-012, vp: VP-STUDY-1, hotspot: HS-STUDY-SHELFLABEL }  # не на шкафу-двери П32
+    - { line: DLG-LIFE-013, vp: VP-STUDY-1, hotspot: HS-STUDY-SLIPPERS }
+  ambient:
+    - { vp: VP-KIT-1,  npc: MARTHA,   every_s: [180, 240], lines: [DLG-LIFE-020, DLG-LIFE-021, DLG-LIFE-022] }
+    - { vp: VP-HALL-1, npc: VERONICA, every_s: [180, 240], when: { not_flag: ev.EV-P21 },
+        lines: [DLG-LIFE-023, DLG-LIFE-024, DLG-LIFE-025] }
+    - { vp: VP-DIN-1,  npc: JULIAN,   every_s: [180, 240], lines: [DLG-LIFE-026, DLG-LIFE-027] }

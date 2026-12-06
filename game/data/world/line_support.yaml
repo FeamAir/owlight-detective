@@ -28,3 +28,14 @@ support:
   DLG-HOOK-010:   [solved.PZ-CASE-01]
   DLG-HOOK-011:   [solved.PZ-HALL-01]
   DLG-BARREL-001: [seen.alley_barrel, has_doc.DOC-MARTHA-LEDGER]
+  # v2.1 (06.12, texts 4.7 / 13.4): новые реакции дома. Без опоры (не нужна): HOOK-019 (оговорка Марты), BILJ-009
+  #   (Клара видит молодого человека, имени не называет), DLG-LIFE-* (вещи «просто жизни» и фон, без выводов).
+  DLG-HOOK-012:   [gate.GT-P18]
+  DLG-HOOK-013:   [taken.IT-POKER]
+  DLG-HOOK-014:   [solved.PZ-STUDY-01]
+  DLG-HOOK-015:   [solved.PZ-KIT-02]
+  DLG-HOOK-016:   [solved.PZ-STUDY-02]
+  DLG-HOOK-017:   [solved.PZ-DIN-01]
+  DLG-HOOK-018:   [solved.PZ-HALL-01]
+  DLG-HOOK-020:   [solved.PZ-CASE-01]
+  DLG-HOOK-021:   [solved.PZ-HALL-01]
