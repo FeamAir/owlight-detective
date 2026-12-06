@@ -92,6 +92,17 @@ def allowed_mask(G: pg.Geo, margin_deg: float, width: int) -> np.ndarray:
     return ~near
 
 
+def _side_means(A: np.ndarray, w: int, wrap: bool):
+    """Mean of A over the w columns right of every column border x (x … x+w−1) and left of it (x−w … x−1)."""
+    W = A.shape[1]
+    pad = ((0, 0), (w, w)) + ((0, 0),) * (A.ndim - 2)
+    Ap = np.pad(A, pad, mode="wrap" if wrap else "edge")
+    cs = np.cumsum(Ap, axis=1, dtype=np.float64)
+    cs = np.concatenate([np.zeros_like(cs[:, :1]), cs], axis=1)
+    xs = np.arange(W) + w
+    return (cs[:, xs + w] - cs[:, xs]) / w, (cs[:, xs] - cs[:, xs - w]) / w
+
+
 def plain_map(img: np.ndarray, c: dict):
     """Smooth parts of the painting (sky): mean |∇L| over 5×5 below smooth_max, specks removed; and |∂L/∂x|,
     |∂L/∂y| (the grain of the texture: bark runs along the trunk, a crown has no direction)."""
