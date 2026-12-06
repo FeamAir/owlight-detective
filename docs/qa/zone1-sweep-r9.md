@@ -103,7 +103,8 @@ BAD VP-ALLEY-1 yaw 168.4° pitch +20.5…+26.1° длина  5.7° (sky right)
   Инструмент в работе у программиста (незакоммиченные правки), пороги могут поменяться.
 - `game/tools/run_tests.sh` — см. ниже.
 
-TESTS_PLACEHOLDER
+`run_tests.sh` — **ALL TESTS PASSED** (4 мин 7 с): data_build ok (предупреждения только по зоне 2: рендеры LIV-03,
+12 зон касания ещё без панорам), test_pano_qa 13/13, test_data_build_kit02 4/4, unit 185/0, smoke 0 ошибок, smoke2 OK.
 
 ## Что не проверено и почему
 
