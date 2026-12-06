@@ -2,9 +2,12 @@ extends SceneTree
 ## Geometry pass of a blockout for the panorama auto-checks (round table 2026-12-06 zone 2, decision 7;
 ## tools/pano_qa.py, obj_match.py, flat_check.py). For every viewpoint, six 90° cube faces in the same frame as
 ## render_panos.gd (camera at the eye, -Z = the viewpoint's yaw 0), two passes, no lights, no fog, no MSAA:
-##   <out>/<VP>_<face>_dz.png   linear view depth 0…far_m in R (high byte) + G (low byte); the sky = (255, 255, 0)
-##   <out>/<VP>_<face>_mi.png   mesh index: every visible GeometryInstance3D its own number n ≥ 1, 6 bits per channel
-##                              (byte = 4·k + 2, so a ±1 read-back error still decodes); the sky / nothing = black
+##   <out>/<VP>_<face>_dz.png   linear view depth 0…far_m in 192² steps: R = 64 + high, G = 64 + low, B = 200; the
+##                              sky = (255, 255, 0)
+##   <out>/<VP>_<face>_mi.png   mesh index: every visible GeometryInstance3D its own number n ≥ 1, base 48 per
+##                              channel (byte = 64 + 4·k + 2); the sky / nothing = black
+## Bytes below ~56 do not read back exactly on Mesa/Compatibility (a dark-end curve: 2 → 4, 6 → 9 …), so every code
+## lives in 64…255, with a ±1 margin.
 ## and <out>/qa_pass.json: scene, face_px, far_m, viewpoints {eye, heading, interior, rooms}, anchors {pos, radius,
 ## vps}, meshes [n] = {path, obj_id, crown, glass}. The cube → equirect step and the world positions are in
 ## tools/pano_geom.py. Interior scenes: transparent meshes (glass) are left out (as the close-up ID pass), so the
@@ -69,11 +72,11 @@ static func _glass(g: GeometryInstance3D) -> bool:
 	return g.material_override is BaseMaterial3D and (g.material_override as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED
 
 
-static func _code6(n: int) -> Color:
-	var r := (n >> 12) & 63
-	var gg := (n >> 6) & 63
-	var b := n & 63
-	return Color((4 * r + 2) / 255.0, (4 * gg + 2) / 255.0, (4 * b + 2) / 255.0)
+static func _code48(n: int) -> Color:
+	var r := (n / 2304) % 48
+	var gg := (n / 48) % 48
+	var b := n % 48
+	return Color((64 + 4 * r + 2) / 255.0, (64 + 4 * gg + 2) / 255.0, (64 + 4 * b + 2) / 255.0)
 
 
 func _run() -> void:
@@ -111,8 +114,10 @@ func _run() -> void:
 render_mode unshaded, fog_disabled, cull_disabled, depth_draw_always;
 uniform float far_m = 400.0;
 void fragment() {
-	float v = clamp(-VERTEX.z / far_m, 0.0, 1.0) * 255.0;
-	ALBEDO = vec3(floor(v) / 255.0, fract(v), 0.0);
+	float t = floor(clamp(-VERTEX.z / far_m, 0.0, 1.0) * 36863.0);
+	float hi = floor(t / 192.0);
+	float lo = t - hi * 192.0;
+	ALBEDO = vec3((64.0 + hi) / 255.0, (64.0 + lo) / 255.0, 200.0 / 255.0);
 }
 """)
 	dz_mat.set_shader_parameter("far_m", far_m)
@@ -130,7 +135,7 @@ void fragment() { ALBEDO = code; }
 			"crown": _crown(g), "glass": _glass(g)})
 		var m := ShaderMaterial.new()
 		m.shader = mi_shader
-		m.set_shader_parameter("code", _code6(n))
+		m.set_shader_parameter("code", _code48(n))
 		mi_mats[g] = m
 
 	var out := {"scene": scene_path, "face_px": face_px, "far_m": far_m, "interior": interior, "viewpoints": {},

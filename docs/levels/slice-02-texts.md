@@ -103,15 +103,15 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-HALL-012 | расписание автобуса у телефона (автоснимок, крупный план — документ 5.6) | «Расписание автобуса: в город и обратно, остановка у ворот. Последний — поздно вечером.» | "A bus timetable: to town and back, stopping at the gate. The last one runs late in the evening." | время — только на документе |
 | DLG-HALL-013 | телефон общей линии | «Телефон. Инспектору я позвоню, когда будет что сказать. Пока — нечего.» | "The telephone. I'll ring the inspector when I have something to tell her. Not yet." | |
 | DLG-HALL-016 | вешалка | «Чужие пальто, зонты. А светлого пальто Тарна здесь нет.» | "Other people's coats, umbrellas. But no pale coat of Tarn's." | |
-| DLG-HALL-017 | зеркало | «Зеркало. Берет съехал набок. Поправлю — и за дело.» | "A mirror. My beret's slipped. Straighten it — and back to work." | |
-| DLG-HALL-018 | чемодан у лестницы | «Мой чемодан. Подождёт, пока не станет ясно, где мне ночевать.» | "My case. It can wait until I know where I'm sleeping." | |
+| DLG-HALL-017 | зеркало | «Зеркало. Берет опять съехал набок. Вот так — и за дело.» | "A mirror. My beret's slipped again. There — and back to work." | |
+| DLG-HALL-018 | чемодан у лестницы | «Мой чемодан. Подождёт, пока не станет ясно, где мне сегодня ночевать.» | "My case. It can wait until I know where I'm sleeping tonight." | |
 
 ### 2.2. VP-CORR-1 «Восточный коридор»
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-CORR-002 | окно на башню | «Из окна видна башня. Циферблат тёмный, стрелок не разобрать.» | "The tower, through the window. A dark clock face; the hands can't be made out." | |
-| DLG-CORR-003 | дверь кабинета, первое касание с ключом (→ `EV-STUDY-OPEN`) | «Ключ "Кабинет". Посмотрим, тот ли.» | "The key tagged 'Study'. Let's see if it's the right one." | ключ исчезает после применения |
+| DLG-CORR-002 | окно на башню | «В окне — башня. Циферблат тёмный, стрелок отсюда не разглядеть.» | "The tower, through the window. The clock face is dark; I can't make out the hands from here." | |
+| DLG-CORR-003 | дверь кабинета, первое касание с ключом (→ `EV-STUDY-OPEN`) | «Ключ с биркой "Кабинет". Ну-ка, тот ли?» | "The key tagged 'Study'. Now — is it the right one?" | ключ исчезает после применения |
 
 Дверь кабинета секретаря — 3 и 4.3.
 
@@ -119,34 +119,34 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-LIV-001 | первый вход в гостиную | «Гостиная. В рамке изразцов у камина — пустые гнёзда.» | "The drawing room. The tile frame round the fireplace has empty sockets." | |
-| DLG-LIV-002 | корзина для дров с изразцами | «Изразцы в корзине для дров, завёрнуты в газету от седьмого октября. Не выпали — их сняли. Аккуратно.» | "Tiles in the log basket, wrapped in a newspaper from the seventh of October. They didn't fall out — they were taken down. Carefully." | |
-| DLG-LIV-003 | рамка после `LIV-01` | «Знаки на своих местах. Таблица знаков — в блокноте, вкладка "Знаки".» | "The signs are back in place. The sign table's in my notebook, under 'Signs'." | словарь |
-| DLG-LIV-004 | шкатулка на каминной полке | «Тяжёлая шкатулка, крышка открыта, внутри пусто. Но при наклоне что-то перекатывается — под дном.» | "A heavy box, lid open, nothing inside. Yet tilt it and something rolls — beneath the base." | было противоречие «пустая — перекатывается»; вопрос `Q-BOX` |
+| DLG-LIV-001 | первый вход в гостиную | «Гостиная. Камин в рамке из изразцов — а в рамке пустые гнёзда.» | "The drawing room. A fireplace framed in tiles — with empty sockets in the frame." | |
+| DLG-LIV-002 | корзина для дров с изразцами | «В корзине для дров — изразцы, завёрнутые в газету от седьмого октября. Не выпали: их сняли. И бережно.» | "Tiles in the log basket, wrapped in a newspaper from the seventh of October. They didn't fall out: someone took them down. And gently." | |
+| DLG-LIV-003 | рамка после `LIV-01` | «Знаки снова на своих местах. Таблицу знаков я переписала в блокнот — вкладка "Знаки".» | "The signs are back in place. I've copied the sign table into my notebook, under 'Signs'." | словарь |
+| DLG-LIV-004 | шкатулка на каминной полке | «Тяжёлая шкатулка. Крышка открыта, внутри пусто — а наклонишь, что-то катится. Под дном.» | "A heavy box. Lid open, nothing inside — yet tilt it and something rolls. Under the base." | было противоречие «пустая — перекатывается»; вопрос `Q-BOX` |
 | DLG-LIV-017 | `LIV-02`, этап 2, страницы «Знаки» нет | «Знаки под колёсиками. Что они значат — пока не знаю.» | "Signs under the wheels. What they mean — I don't know yet." | ID назначен сценаристом (spec 5.4 v2 «знаки… пока не знаю») |
-| DLG-LIV-009 | `LIV-02`, этап 3, снимка нет; Л и Н | «Дно с цветками. Как Тарн открывал её сам? Должно же что-то остаться.» | "A base with flowers. How did Tarn open it himself? Something must be left to show." | вместо строки ЛД 3.4 «Есть же семейный альбом» |
+| DLG-LIV-009 | `LIV-02`, этап 3, снимка нет; Л и Н | «Дно с цветками. Как же Тарн открывал её сам? Должно же было что-то остаться.» | "A base with flowers. How did Tarn open it himself? Something must be left to show." | вместо строки ЛД 3.4 «Есть же семейный альбом» |
 | DLG-LIV-009-H | то же, С | «Как он её открывал?» | "How did he open it?" | |
 | DLG-LIV-005 | `LIV-02`, этап 3, первый показ со снимком; Л и Н | «Это дно я видела — на снимке, где Тарн держит шкатулку. Его пальцы держали секрет.» | "I've seen this base — in the photo where Tarn holds the box. His fingers held the secret." | ЗВ 10; заменяет строку ЛД 3.4 |
 | DLG-LIV-005-H | то же, С | «Дно с цветками. Где-то я его уже видела.» | "A base with flowers on it. I've seen it somewhere." | |
 | DLG-LIV-016 | этап 3, вторая неверная пара, Л и Н | «Пальцы на снимке. Как он держал шкатулку?» | "The fingers in the photo. How was he holding the box?" | ID — по spec 5.4 v2; о снимке, без ответа |
-| DLG-LIV-018 | `LIV-02` решена: дно уходит вбок | «В потайном отделении под дном — латунный диск с крюком. Груз маятника.» | "In the hidden space under the base, a brass disc with a hook. The pendulum bob." | → «Взять»; «груз маятника» знает с входа (О1) |
+| DLG-LIV-018 | `LIV-02` решена: дно уходит вбок | «Под дном — потайное отделение. В нём латунный диск с крючком. Груз маятника!» | "Under the base, a hidden space. In it, a brass disc with a hook. The pendulum bob!" | → «Взять»; «груз маятника» знает с входа (О1) |
 | DLG-LIV-006 | шкатулка после `LIV-02` | «Пустая шкатулка. Теперь — по-настоящему.» | "An empty box. Truly empty, now." | |
-| DLG-LIV-007 | зеркальце на полке, крупный план | «Карманное зеркальце. Лёгкое — возьму с собой.» | "A pocket mirror. Light enough to take along." | → «Взять»; назначение не названо |
+| DLG-LIV-007 | зеркальце на полке, крупный план | «Карманное зеркальце. Лёгкое — пусть едет со мной.» | "A pocket mirror. Light enough — it can come along with me." | → «Взять»; назначение не названо |
 | DLG-LIV-007B | пустое место на полке | «Здесь лежало зеркальце. Оно у меня.» | "The mirror was here. I have it now." | ЗВ 11 |
-| DLG-LIV-008 | кочерга, крупный план | «Кочерга. Тяжёлая. Возьму, мало ли что.» | "A poker. Heavy. I'll take it, just in case." | в зоне не нужна |
+| DLG-LIV-008 | кочерга, крупный план | «Кочерга. Тяжёлая. Возьму — мало ли что в этом доме.» | "A poker. Heavy. I'll take it — you never know, in this house." | в зоне не нужна |
 | DLG-LIV-008B | пустое место у камина | «Кочерга у меня.» | "I have the poker." | |
 
 ### 2.4. VP-LIV-2 «Гостиная: у окна»
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-LIV-014 | первый вход в VP-LIV-2 | «У окна — альбом на столике и снимок мастерской в рамке.» | "By the window: an album on a side table and a framed photo of a workshop." | рамка видна всегда раньше альбома |
-| DLG-LIV-010 | фотоальбом, первый осмотр (крупный план, 6 листов, 5.9) | «Семейный альбом. Свадьба, фабрика, пикник у озера…» | "The family album. A wedding, the factory, a picnic by the lake…" | |
+| DLG-LIV-014 | VP-LIV-1, первое касание столика или рамки у окна (v2.1: VP-LIV-2 слита с VP-LIV-1) | «У окна — столик с альбомом, а на стене снимок мастерской в рамке.» | "By the window, a side table with an album — and a framed photo of a workshop on the wall." | рамка видна всегда раньше альбома |
+| DLG-LIV-010 | фотоальбом, первый осмотр (крупный план, 6 листов, 5.9) | «Семейный альбом. Свадьба, фабрика, пикник у озера… Чужая жизнь, лист за листом.» | "The family album. A wedding, the factory, a picnic by the lake… Someone else's life, page by page." | |
 | DLG-LIV-011 | снимок со шкатулкой (в «Снимки», можно вращать) | «Тарн, ещё без седины, у этого камина. Девочка у него на коленях, в руках — шкатулка, дном к объективу.» | "Tarn, not yet grey, by this very fireplace. A little girl on his knee, a box in his hands, base to the camera." | без «та самая»; подпись в альбоме — `album.cap.box` |
 | DLG-LIV-011-H | С: второй снимок со шкатулкой | «Ещё один снимок со шкатулкой.» | "Another photo with a box." | не говорит «другая» |
 | DLG-LIV-015 | альбом, лист «Мастерская» | «Та же мастерская, что в рамке. Сравню потом.» | "The same workshop as in the frame. I'll compare them later." | приглашение к бонусу `LIV-03`; заменяет `LIV-012` |
-| DLG-LIV-013 | шнур звонка до `KIT-01` | «Шнур звонка. Дёргаю — тишина.» | "The bell pull. I tug it — nothing." | |
-| DLG-LIV-013B | шнур после `KIT-01` | «Шнур снова работает. Где-то на кухне упал флажок.» | "The bell pull works again. Somewhere in the kitchen a flag has dropped." | **v2.0: флажок падает** (как `KIT-003`, `KIT-101`) |
+| DLG-LIV-013 | шнур звонка до `KIT-01` | «Шнур звонка. Дёргаю — тишина. Ни звука.» | "The bell pull. I tug it — nothing. Not a sound." | |
+| DLG-LIV-013B | шнур после `KIT-01` | «Шнур снова работает. На кухне, наверное, упал флажок.» | "The bell pull works again. Down in the kitchen a flag must have dropped." | **v2.0: флажок падает** (как `KIT-003`, `KIT-101`) |
 
 Отличия `LIV-03` (касание на любом из двух снимков; состав — spec 5.5 v2: Л 040–044, Н + 045–047, С + 048–051 = 5 / 8 / 12). Логические отличия — следы ретуши на копии.
 
@@ -169,12 +169,12 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-DIN-100 | первый вход | «Столовая. Буфет с чашками — в ряду одно пустое место.» | "The dining room. A dresser full of cups — with one gap in the row." | |
-| DLG-DIN-101 | замок нижней дверцы буфета | «Нижняя дверца буфета: замок из трёх колец с узорами. Как узоры на чашках.» | "The dresser's lower door: a lock of three patterned rings. Like the patterns on the cups." | |
+| DLG-DIN-100 | первый вход | «Столовая. В буфете ряд чашек — и в ряду одно пустое место.» | "The dining room. A row of cups in the dresser — and one gap in the row." | |
+| DLG-DIN-101 | замок нижней дверцы буфета | «Нижняя дверца буфета заперта на три кольца с узорами. Узоры — как на чашках.» | "The dresser's lower door is locked with three patterned rings. The patterns are like the ones on the cups." | |
 | DLG-DIN-102 | ряд чашек | «Пять чашек, у каждой свой узор по краю — кайма. Шестое блюдце пустое.» | "Five cups, each with its own pattern round the rim — a border. The sixth saucer is empty." | словарь: «кайма» вводится здесь |
-| DLG-DIN-103 | карточки рассадки (LL-6, автоснимок) | «Карточки рассадки со вчерашнего ужина. Их так и не убрали.» | "Place cards from last night's dinner. Nobody's cleared them away." | |
+| DLG-DIN-103 | карточки рассадки (LL-6, автоснимок) | «Карточки рассадки со вчерашнего ужина. Так и стоят — никто не убрал.» | "Place cards from last night's dinner. Still standing — nobody's cleared them away." | |
 | DLG-DIN-105 | замок, если `CL-STUDY-CUP` ещё нет (`Q-CUP`) | «Чей узор ждёт этот замок? Чьей чашки здесь нет?» | "Whose pattern does this lock want? Whose cup is missing?" | |
-| DLG-DIN-104 | `DIN-01` решена, «Потянуть» → отделение выдвигается | «За дверцей — отделение, обитое бархатом. В нём ключ с квадратной головкой. Такой вставляют в циферблат.» | "Behind the door, a velvet-lined compartment. In it, a key with a square head. The kind that fits a clock face." | ЗВ 3: ключ виден, потом «Взять»; бархат нарисован |
+| DLG-DIN-104 | `DIN-01` решена, «Потянуть» → отделение выдвигается | «За дверцей — отделение, обитое тканью. На ткани ключ с квадратной головкой — такие вставляют в циферблат.» | "Behind the door, a cloth-lined compartment. On the cloth, a key with a square head — the kind that fits a clock face." | ЗВ 3: ключ виден, потом «Взять»; v2.1: «бархат» → «ткань» (ЗВ 19) |
 | DLG-DIN-107 | С, после «Взять» ключа | «Под ключом — сложенный лист с рисунком часов. Паспорт?» | "Under the key, a folded sheet with a drawing of a clock. A manual?" | → документ 5.8 |
 | DLG-DIN-106 | буфет потом | «Отделение пустое. Ключ завода — в сумке.» | "The compartment's empty. The winding key is in my bag." | |
 
@@ -184,16 +184,16 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-KIT-101 | щит звонков до `KIT-01` | «Щит звонков. Флажок "Гостиная" опущен.» | "The bell board. The 'Drawing room' flag is down." | |
-| DLG-KIT-101B | щит после `KIT-01` | «Все флажки подняты. Щит в порядке.» | "All the flags are up. The board's in order." | |
+| DLG-KIT-101 | щит звонков до `KIT-01` | «Щит звонков. Флажок "Гостиная" опущен — один из всех.» | "The bell board. The 'Drawing room' flag is down — the only one." | |
+| DLG-KIT-101B | щит после `KIT-01` | «Все флажки подняты. Щит снова в порядке.» | "All the flags are up. The board's in order again." | |
 | DLG-KIT-102 | оборот щита, первое открытие | «На обороте — доска с латунными перемычками. Рукой Тарна: "звонки — по меди".» | "On the back, a board of brass links. In Tarn's hand: 'bells — follow the copper'." | |
-| DLG-KIT-103 | хозяйственная книга | «Хозяйственная книга. Марта записывает всё — до кроны и до минуты.» | "The household book. Martha writes everything down — to the crown and to the minute." | |
+| DLG-KIT-103 | хозяйственная книга | «Хозяйственная книга. Марта записывает всё — до кроны и до минуты. Отец бы её зауважал.» | "The household book. Martha writes everything down — to the crown and to the minute. My father would have respected that." | |
 | DLG-KIT-104 | цены лавки и почты у двери (крупный план — документ) | «Цены лавки и почты. Висят на гвозде у двери.» | "The shop's prices and the postal rates. On a nail by the door." | словарь; ЗВ 7 |
 | DLG-KIT-105 | кошелёк Марты | «Кошелёк Марты — деньги на покупки для дома. Купюры, монеты, квитанции.» | "Martha's purse — the money for the household shopping. Notes, coins, receipts." | v3 (владелец, зам. 9): было «кошелёк на хозяйство» — непонятно |
-| DLG-KIT-130 | `KIT-02` решена, после плашки «Добавлено в блокнот» · КЛАРА (мысли, thoughtful) | «Каждую неделю, с сентября, — ценное письмо до востребования. Вместо имени — метка. Чья?» | "Every week since September — an insured letter, poste restante. A mark instead of a name. Whose?" | v3 (зам. 12): что дал бонус — словами наблюдения, вопрос без ответа; суммы нет (она в карточке); заменяет заглушку `lines_zone2_stub.yaml` |
-| DLG-KIT-106 | чайник | «Хозяйский чайник со вчерашнего вечера. На дне тёмный осадок. Пахнет горько.» | "The master's teapot, left from last night. Dark sediment at the bottom. It smells bitter." | Ф-I-1 |
-| DLG-KIT-107 | полка специй | «Полка специй. Одна баночка пустая и чистая.» | "A spice shelf. One jar is empty and clean." | |
-| DLG-KIT-108 | баночка, крупный план | «Пустая баночка из-под специй. Возьму.» | "An empty spice jar. I'll take it." | → «Взять» |
+| DLG-KIT-130 | `KIT-02` решена, после плашки «Добавлено в блокнот» · КЛАРА (мысли, thoughtful) | «Каждую неделю, с сентября, — ценное письмо до востребования. А вместо имени — метка. Чья?» | "Every week since September — an insured letter, poste restante. And a mark instead of a name. Whose?" | v3 (зам. 12): что дал бонус — словами наблюдения, вопрос без ответа; суммы нет; v2.1 Д4: прежние страницы книги теперь и на Л (spec v2.1-E) — «каждую неделю» видно на всех уровнях |
+| DLG-KIT-106 | чайник | «Хозяйский чайник — так и стоит со вчерашнего вечера, немытый. На дне тёмный осадок. Пахнет горько.» | "The master's teapot — still standing here from last night, unwashed. Dark sediment at the bottom. It smells bitter." | Ф-I-1 |
+| DLG-KIT-107 | полка специй | «Полка специй. Одна баночка пустая — и чистая.» | "A spice shelf. One jar is empty — and clean." | |
+| DLG-KIT-108 | баночка, крупный план | «Пустая баночка из-под специй, чистая. Возьму.» | "An empty spice jar, clean. I'll take it." | → «Взять» |
 | DLG-KIT-107B | пустое место на полке | «На полке пустое место — баночка у меня.» | "There's a gap on the shelf — I have the jar." | ЗВ 5 |
 | DLG-KIT-109 | С: баночка с остатками перца | «С перцем? Проба испортится — нужна чистая.» | "With pepper in it? That would spoil the sample — I need a clean one." | |
 | DLG-BARREL-001 | второй из двух фактов получен (кадка `seen.alley_barrel` или страница книги) — где бы ни был игрок; → `CL-BARREL` | «Кадку у фонтана Марта вылила в восемь вечера. А утром она была полна через край.» | "Martha emptied the barrel by the fountain at eight in the evening. By morning it was brimming over." | одна строка при любом порядке; вывода «лило» нет — его делает игрок в отчёте |
@@ -204,7 +204,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-STUDY-001 | первый вход в кабинет | «Кабинет Тарна. Пустое кресло, чашка на столе. Будто он вышел на минуту.» | "Tarn's study. An empty chair, a cup on the desk. As if he'd stepped out for a minute." | |
+| DLG-STUDY-001 | первый вход в кабинет | «Кабинет Тарна. Пустое кресло, чашка на столе… Будто вышел на минуту и сейчас вернётся.» | "Tarn's study. An empty chair, a cup on the desk… As if he'd stepped out for a minute and will be right back." | |
 | DLG-STUDY-002 | «Полночь» до `STUDY-02` | «"Полночь". Латунная сова, веки опущены. Стоит прямо на промокашке — и не сдвинуть.» | "Midnight. A brass owl, eyelids lowered. She's standing right on the blotter — and won't budge." | причина в мире для `STUDY-03` ← `STUDY-02` (решение директора) |
 | DLG-STUDY-017-E | ящик стола, эскиз, Л | «Сложенный лист: сова по частям, с номерами и приписками карандашом. Механизм. Чей?» | "A folded sheet: an owl in parts, with numbers and pencil notes. A mechanism. Whose?" | → `SNAP-MIDNIGHT-SKETCH`; связь с «Полночью» делает игрок |
 | DLG-STUDY-017 | то же, Н | «Сложенный лист: сова по частям, с номерами и приписками. Часть номеров закрыл след от чашки. Механизм. Чей?» | "A folded sheet: an owl in parts, with numbers and notes. A cup stain hides some of the numbers. A mechanism. Whose?" | |
@@ -214,11 +214,11 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-STUDY-004 | «Полночь» после `STUDY-02` | «Глаза горят янтарём. Записку она мне отдала.» | "Her eyes glow amber. She's given me the note." | словарь: было «Своё сказала» |
 | DLG-STUDY-018 | записка `DOC-PATH-000`, «Перевернуть», Л и Н | «На обороте — три рисунка, пронумерованы. Как вернуть голос?» | "Three numbered drawings on the back. How to give it back its voice?" | документ 5.7; Л и Н |
 | DLG-STUDY-018-H | то же, С (рисунков четыре, число не названо) | «На обороте — рисунки, пронумерованы. Как вернуть голос?» | "Numbered drawings on the back. How to give it back its voice?" | |
-| DLG-STUDY-023 | после `STUDY-02`, сова отпускает стопор | «"Полночь" отпустила стопор. Под ней — промокашка, вся в отпечатках.» | "Midnight has let go of her catch. Beneath her, a blotter covered in imprints." | открывает `STUDY-03` |
+| DLG-STUDY-023 | после `STUDY-02`, сова отпускает стопор | «"Полночь" отпустила защёлку. Под ней — промокашка, вся в отпечатках.» | "Midnight has let go of her latch. Beneath her, a blotter covered in imprints." | открывает `STUDY-03` |
 | DLG-STUDY-005 | чашка Тарна (→ `CL-STUDY-CUP`) | «Чашка Тарна. По краю узор: листья, совиные глаза, зубцы. На дне — горький осадок.» | "Tarn's cup. A border round the rim: leaves, owl eyes, gear teeth. Bitter sediment at the bottom." | |
 | DLG-STUDY-020-E | чашка или чайник без баночки, Л | «Это надо сохранить. Нужна чистая баночка — на кухне наверняка найдётся.» | "I should keep this. I need a clean jar — the kitchen's bound to have one." | v2.0: Клара могла не быть на кухне |
 | DLG-STUDY-020-N | то же, Н | «Это надо сохранить. Нужна чистая баночка.» | "I should keep this. I need a clean jar." | на С реплики нет |
-| DLG-STUDY-024 | `STUDY-01` — действие «Собрать осадок со дна» выполнено | «Горький осадок — в баночке. Пусть доктор скажет, что это.» | "The bitter sediment's in the jar. Let the doctor say what it is." | вместо `LOGIC-STUDY-01` и `REACT-STUDY01-*` (действие, не загадка) |
+| DLG-STUDY-024 | `STUDY-01` — действие «Собрать осадок со дна» выполнено | «Горький осадок теперь в баночке. Что это — пусть потом скажет тот, кто в этом смыслит.» | "The bitter sediment's in the jar now. What it is — someone who knows can tell me later." | вместо `LOGIC-STUDY-01` и `REACT-STUDY01-*` (действие, не загадка); v2.1 Д7: без «доктора» — о нём Клара могла не слышать |
 | DLG-STUDY-022 | вторая ёмкость после пробы | «Проба уже есть.» | "I already have a sample." | |
 | DLG-STUDY-006 | промокашка до `STUDY-02` (край из-под совы) | «Из-под совы виден край промокашки. Буквы задом наперёд.» | "The edge of a blotter shows beneath the owl. The letters run backwards." | |
 | DLG-STUDY-006B | промокашка после `STUDY-02` | «Промокашка. Отпечатки букв — задом наперёд.» | "The blotter. The letters are printed backwards." | затем `DLG-GLASS-001`, если не звучала у журнала погоды |
@@ -229,17 +229,17 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-CLIP-002 | сразу после `CLIP-001` | «Двадцать шесть лет в одной папке с моими делами.» | "Twenty-six years, in one folder with my cases." | |
 | DLG-CLIP-003 | сразу после `CLIP-002` | «Мог бы и написать. Хоть строчку за двадцать шесть лет.» | "He could have written. One line in twenty-six years." | |
 | DLG-CLIP-004 | после `DOC-CLIP-004` (некролог) | «Некролог тысяча девятьсот второго года. Зачем Тарн хранит его рядом с моими делами?» | "An obituary from nineteen-oh-two. Why does Tarn keep it with my cases?" | |
-| DLG-STUDY-009 | фотография Тарна на столе | «Тарн на снимке: белая грива, насмешливый взгляд. Таким я его и помню.» | "Tarn in the photograph: white mane, amused eyes. Just as I remember him." | |
+| DLG-STUDY-009 | фотография Тарна на столе | «Тарн на снимке: белая грива, насмешливый взгляд. Таким я его и запомнила — на ярмарке.» | "Tarn in the photograph: white mane, amused eyes. Just as I remember him — from the fair." | |
 | DLG-STUDY-012 | дневник, раскрыт на последней странице | «Последняя запись — вчерашняя. К концу почерк расползается.» | "The last entry is yesterday's. Towards the end the writing sprawls." | затем `DOC-DIARY-1014` → `CL-DIARY-LAST` |
 | DLG-STUDY-013 | после `DOC-DIARY-1014` | «"Девочка с ярмарки" — это обо мне. А последняя строка обрывается на полуслове.» | "'The girl from the fair' — that's me. And the last line breaks off mid-word." | |
 
-### 2.8. VP-STUDY-2 «Кабинет: ниша»
+### 2.8. Кабинет: ниша (v2.1: VP-STUDY-2 слита с VP-STUDY-1, зоны касания те же)
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
 | DLG-STUDY-010 | ниша с кроватью (→ `CL-BED`) | «Постель не тронута. У изголовья два пустых крючка.» | "The bed hasn't been slept in. Two empty hooks by the headboard." | |
-| DLG-STUDY-014 | сейф | «Сейф. Кода я не знаю. Пока.» | "A safe. I don't know the code. Yet." | |
-| DLG-STUDY-015 | книжный шкаф | «Книжный шкаф во всю стену: часы, механика, звёзды.» | "A bookcase the length of the wall: clocks, mechanics, stars." | |
+| DLG-STUDY-014 | сейф | «Сейф. Кода я не знаю. Пока не знаю.» | "A safe. I don't know the code. Not yet." | |
+| DLG-STUDY-015 | книжный шкаф | «Книжный шкаф во всю стену. Часы, механика, звёзды — и ни одного романа. Жаль.» | "A bookcase the length of the wall. Clocks, mechanics, stars — and not a single novel. Pity." | |
 | DLG-STUDY-016 | стеклянная дверь террасы, изнутри (П19) | «Стеклянная дверь на террасу. Изнутри открывается — короткий путь на аллею.» | "The glass door to the terrace. It opens from inside — a short cut to the drive." | |
 | DLG-ALLEY-012D | VP-ALLEY-1, терраса снаружи после П19 | «Терраса кабинета. Дверь я открыла изнутри — так короче.» | "The study terrace. I opened the door from inside — it's quicker this way." | |
 
@@ -254,15 +254,15 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-HALL-015 | библиотека (П20) без ключа, a | «Библиотека. Заперто, скважина под старинный ключ.» | "The library. Locked — an old-fashioned keyhole." | |
 | DLG-HALL-015B | b | «В скважину видны корешки книг. И только.» | "Through the keyhole: the spines of books. Nothing more." | |
 | DLG-HALL-015C | c | «Ключ от библиотеки где-то в доме. Тарн бы не запер её навсегда.» | "The library key is somewhere in the house. Tarn wouldn't lock it up for good." | |
-| DLG-END2-010 | библиотека с ключом до П21 (`early_lines.library_before_p21`) | «Ключ подходит. Загляну в библиотеку, когда разберусь с той ночью.» | "The key fits. I'll look in the library once I've got to the bottom of that night." | ID — spec B.3 (было `HALL-015D`); текст сценариста: черновик ЛД «без её слова… в библиотеку не пойду» не объяснял, при чём Вероника к библиотеке |
+| DLG-END2-010 | библиотека с ключом до П21 (`early_lines.library_before_p21`) · ВЕРОНИКА (guarded), от лестницы — видит Клару у двери | «Не сейчас, госпожа Вест. В библиотеку отец без себя никого не пускает. Сперва скажите мне, что с ним.» | "Not now, Miss West. Father lets no one into the library without him. First tell me what has happened to him." | v2.1 Д6 (spec v2.1-E): причина в мире, а не отказ Клары. **Программисту после sync:** `speaker_id: VERONICA`, `style: speech`, `emotion: guarded` (ID прежний, sync служебные поля не меняет). Вероника в холле до П21 на всех уровнях |
 | DLG-HALL-014 | лестница (П21) до события, Вероника рядом, a | «Наверху гости. Без слова Вероники — неловко.» | "Guests upstairs. Not without Veronica's word." | |
 | DLG-HALL-014B | b | «Вероника стоит у лестницы, как часовой. Без спроса я не поднимусь.» | "Veronica stands by the stairs like a sentry. I won't go up without asking." | |
 | DLG-HALL-014C | c | «Лестница никуда не денется. Гости наверху — тоже.» | "The stairs aren't going anywhere. Nor are the guests." | |
 | DLG-END2-011 | лестница после П21, `HALL-01` ещё нет (`early_lines.stairs_before_clock`) | «Наверх теперь можно. Но часы в холле молчат — сначала они.» | "I can go up now. But the hall clock is silent — that comes first." | ID — spec B.3 (было `HALL-014D`); `STUDY-02` уже есть по дереву |
-| DLG-BILJ-005 | бильярдная (П16), дверь приоткрыта, a · ЮЛИАН (smile), голос из-за двери | «Не сейчас, прошу. Я как раз проигрываю сам себе.» | "Not now, please. I'm busy losing to myself." | граница зоны; на С — тема у двери (4.4) |
-| DLG-BILJ-005B | b | «Юлиан занят партией с самим собой. Не буду мешать — пока.» | "Julian's busy with a game against himself. I won't interrupt — for now." | |
+| DLG-BILJ-005 | бильярдная (П16), дверь приоткрыта, a · ЮЛИАН (smile), голос из-за двери | «Не сейчас, прошу. Я как раз проигрываю сам себе — и, кажется, выигрываю.» | "Not now, please. I'm busy losing to myself — and winning, I think." | граница зоны; на С — тема у двери (4.4) |
+| DLG-BILJ-005B | b | «Тасует колоду одной рукой и делает вид, что меня нет. Не буду мешать — пока.» | "Shuffling a deck one-handed and pretending I'm not here. I won't interrupt — for now." | |
 | DLG-BILJ-005C | c | «Бильярдная подождёт. И Юлиан, похоже, тоже.» | "The billiard room can wait. So, it seems, can Julian." | |
-| DLG-LIV-030 | музыкальный салон (П17), граница, a | «Музыкальный салон. Музыку оставлю на потом.» | "The music room. The music can wait." | |
+| DLG-LIV-030 | музыкальный салон (П17), граница, a | «Музыкальный салон. Музыку, пожалуй, оставлю на потом.» | "The music room. The music, I think, can wait." | |
 | DLG-LIV-030B | b | «Ноты подождут. Дело — нет.» | "The notes can wait. The case can't." | |
 | DLG-LIV-030C | c | «Пианола и шкатулки молчат. Пусть пока молчат.» | "The pianola and the music boxes are silent. Let them be, for now." | |
 | DLG-LIV-031 | оранжерея (П11), a | «Стеклянная дверь в оранжерею разбухла от сырости. Не открыть.» | "The glass door to the orangery has swollen with the damp. It won't open." | |
@@ -275,7 +275,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-KIT-120B | b | «Из-под двери тянет холодом и сыростью.» | "Cold, damp air seeps from under the door." | |
 | DLG-KIT-120C | c | «Погреб подождёт. Вино мне сейчас ни к чему.» | "The cellar can wait. I've no need of wine just now." | |
 | DLG-KIT-120D | погреб после `KIT-01`, заменяет a | «Лишний провод уходит туда, вниз. А погреб заперт. Запомню.» | "The spare wire runs down there. And the cellar's locked. I'll remember that." | |
-| DLG-KIT-121 | кладовая, a | «Кладовая на замке. Марта своё хозяйство бережёт.» | "The pantry's locked. Martha guards her stores." | |
+| DLG-KIT-121 | кладовая, a | «Кладовая на замке. Марта своё хозяйство бережёт — и правильно.» | "The pantry's locked. Martha guards her stores — and quite right too." | |
 | DLG-KIT-121B | b | «Пахнет яблоками и мылом. И только.» | "A smell of apples and soap. Nothing more." | |
 | DLG-KIT-121C | c | «В кладовую — только вместе с Мартой.» | "The pantry — only with Martha." | |
 
@@ -291,35 +291,35 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 | ID | Тема / когда · говорящий | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-KIT-001 | вступление, первый вход · МАРТА (neutral) | «Без десяти девять я заваривала хозяину чай. Тут звонок: гостиная.» | "Ten to nine, I was brewing the master's tea. Then the bell: drawing room." | утв. (библия 13.7) |
-| DLG-KIT-002 | вступление · МАРТА (neutral) | «Пошла туда — никого. Вернулась, налила чай и отнесла в кабинет.» | "I went. Nobody. Came back, poured the tea, took it to the study." | утв. |
-| DLG-KIT-003 | вступление · МАРТА (upset) | «С тех пор флажок так и висит. А дёрнешь шнур в гостиной — тишина.» | "The flag's been down ever since. And pull the cord in there — nothing." | утв. |
-| DLG-KIT-004 | вступление · КЛАРА (мысли, thoughtful) | «Звонили из пустой комнаты. Или не из комнаты?» | "A bell from an empty room. Or not from the room at all?" | утв.; цель `S-04` |
-| DLG-KIT-010 | MARTHA.book (сразу) · МАРТА (neutral) | «Хозяин даёт на неделю, я записываю до кроны. Проверяйте, раз уж вы из страховой.» | "The master gives me the week's money, and I write down every crown. Check it, since you're from the insurers." | утв.; `KIT-02` открывается после `KIT-01` |
-| DLG-KIT-014 | первый осмотр книги Марты (`DLG-KIT-103`), Марта на кухне, один раз · МАРТА (neutral) | «Хозяин каждую неделю даёт мне деньги на дом — на хлеб, свечи, почту. Сколько дал, сколько потратила — всё здесь, до кроны.» | "Every week the master gives me money for the house — bread, candles, the post. What he gave, what I spent — it's all in here, to the crown." | v3 (зам. 9): откуда «Получено от хозяина на неделю»; сумма — только на странице (values) |
-| DLG-KIT-011 | MARTHA.book · МАРТА (neutral) | «На почту хожу я. Что в письмах — не моё дело.» | "I'm the one who goes to the post. What's in the letters is none of my business." | утв. |
-| DLG-KIT-012 | `KIT-02`: игрок назвал получателя по имени · КЛАРА (мысли, calm) | «Может быть. Но в бумагах нет имени — только метка.» | "Maybe. But the papers give no name — only a mark." | словарь (метка) |
-| DLG-KIT-020 | MARTHA.meter (страница книги получена) · МАРТА (neutral) | «Это служебный телефон, у господина Рома в кабинете. Хозяин велел каждый вечер списывать счётчик.» | "That's the works telephone, in Mr Rom's office. The master had me copy down the meter every evening." | |
-| DLG-KIT-021 | MARTHA.meter · КЛАРА (мысли, thoughtful) | «Тарн всё сверяет. Эта привычка мне нравится.» | "Tarn checks everything. I like that habit." | |
-| DLG-KIT-030 | MARTHA.barrel (после `KIT-01`) · МАРТА (neutral) | «В восемь вылила. Хозяин за ужином сказал: к ночи польёт.» | "I emptied it at eight. The master said at dinner it'd rain by night." | |
-| DLG-KIT-031 | MARTHA.barrel · МАРТА (neutral) | «В книге записано. Я всё записываю.» | "It's in the book. I write everything down." | |
-| DLG-KIT-040 | MARTHA.dinner (сразу) · МАРТА (neutral) | «Хозяин сказал за ужином: исправлю старую несправедливость. Нотариус приедет семнадцатого.» | "At dinner the master said: I'll put an old wrong right. The notary comes on the seventeenth." | |
-| DLG-KIT-041 | MARTHA.dinner · МАРТА (guarded) | «Вероника вспылила и ушла. Господин Юлиан опять просил денег.» | "Veronica flared up and left. Mr Julian asked for money again." | |
-| DLG-KIT-042 | MARTHA.dinner · МАРТА (neutral) | «А без четверти восемь господин Ром при мне надел пальто.» | "And at a quarter to eight Mr Rom put on his coat in front of me." | |
-| DLG-KIT-043 | MARTHA.dinner · МАРТА (neutral) | «Сказал: в город, телеграмму нотариусу. Вернусь последним автобусом.» | "Said: into town, a telegram for the notary. Back on the last bus." | |
-| DLG-KIT-044 | MARTHA.dinner · КЛАРА (мысли, calm) | «19:45. Время — это факт. Запишу чернилами.» | "19:45. A time is a fact. That goes down in ink." | |
-| DLG-KIT-045 | MARTHA.theory (после `PIER-01`, spec H.1) · КЛАРА (calm) | «Марта, что, по-вашему, случилось с хозяином?» | "Martha, what do you think happened to the master?" | версия А доски (Н, С); тема есть на всех уровнях |
-| DLG-KIT-046 | MARTHA.theory · МАРТА (upset) | «Пошёл к озеру ночью, в самый дождь, и пальто там бросил… Утонул, бедный.» | "Went down to the lake at night, in the pouring rain, and left his coat there… Drowned, poor soul." | Марта видела пальто с дороги и знает о дожде (кадка, `KIT-030`) |
-| DLG-KIT-050 | MARTHA.things (после П18) · КЛАРА (calm) | «Где Тарн держит пальто?» | "Where does Tarn keep his coat?" | |
-| DLG-KIT-051 | MARTHA.things · МАРТА (neutral) | «В кабинете, в нише у кровати. В прихожей он своё не вешает.» | "In the study, in the alcove by his bed. He never hangs his things in the hall." | словарь |
-| DLG-KIT-060 | MARTHA.teapot (чайник осмотрен) · МАРТА (guarded) | «Хозяйский чайник я не трогала. Утром не до того было.» | "I haven't touched the master's teapot. No time this morning." | |
-| DLG-KIT-070 | MARTHA.seating (карточки осмотрены) · КЛАРА (calm) | «Карточки на столе — со вчерашнего ужина?» | "The place cards on the table — from last night?" | |
-| DLG-KIT-071 | MARTHA.seating · МАРТА (neutral) | «Да. Хозяин ставит их сам и сам снимает. Я не трогаю.» | "Yes. The master sets them out and takes them in himself. I don't touch them." | |
-| DLG-KIT-080 | MARTHA.where (сразу) · МАРТА (neutral) | «Доктор и барышня Ида у себя наверху. Вероника велела не тревожить.» | "The doctor and Miss Ida are in their rooms upstairs. Veronica said not to disturb them." | |
-| DLG-KIT-081 | MARTHA.where · МАРТА (neutral) | «Господин Юлиан в бильярдной, как всегда. Господин Ром у себя, при бумагах.» | "Mr Julian's in the billiard room, as ever. Mr Rom's in his office, with his papers." | |
-| DLG-DIN-001 | MARTHA.cups (столовая осмотрена) · МАРТА (neutral) | «У каждого в семье своя чашка. Хозяин и мне подарил.» | "Everyone in the family has their own cup. The master gave me one too." | утв. |
-| DLG-DIN-002 | MARTHA.cups · МАРТА (neutral) | «А свою он носит в кабинет.» | "His own he takes to the study." | утв. |
-| DLG-KIT-090 | прощание · МАРТА (neutral) | «Я тут, при плите. Спрашивайте, если что.» | "I'll be here at the stove. Just ask." | |
+| DLG-KIT-001 | вступление, первый вход · МАРТА (upset) | «Без десяти девять это было. Я хозяину чай заваривала — и тут звонок: гостиная.» | "Ten to nine, it was. I was brewing the master's tea — and then the bell went: drawing room." | v2.1 (библия 13.7 — смысл тот же): 20:50, звонок «Гостиная» |
+| DLG-KIT-002 | вступление · МАРТА (upset) | «Я туда — а там ни души. Вернулась, налила чай да отнесла хозяину в кабинет.» | "Off I went — not a soul. Came back, poured the tea and took it to the master in the study." | факты `fact.martha.bell`, `fact.tea_at_21` — отдельными фразами |
+| DLG-KIT-003 | вступление · МАРТА (upset) | «С того вечера флажок так и висит. А дёрнешь шнур в гостиной — тишина, хоть плачь.» | "That flag's been down ever since. And pull the cord in there — not a sound, I could weep." | |
+| DLG-KIT-004 | вступление · КЛАРА (мысли, thoughtful) | «Звонили из пустой комнаты. Кто же звонил, если там никого не было?» | "A bell from an empty room. Who rang it, if nobody was there?" | v2.1 Д10: было «Или не из комнаты?» — подсказывало ответ `KIT-01`; цель `S-04` |
+| DLG-KIT-010 | MARTHA.book (сразу) · МАРТА (neutral) | «Хозяин даёт мне на неделю, а я записываю — до кроны. Проверяйте, раз уж вы из страховой, мне скрывать нечего.» | "The master gives me the week's money, and I write down every crown. Check it, since you're from the insurers — I've nothing to hide." | `KIT-02` открывается после `KIT-01` |
+| DLG-KIT-014 | первый осмотр книги Марты (`DLG-KIT-103`), Марта на кухне, один раз · МАРТА (neutral) | «Каждую неделю хозяин даёт мне на дом — на хлеб, свечи, почту. Сколько дал, сколько ушло — всё тут.» | "Every week the master gives me money for the house — bread, candles, the post. What he gave, what went — it's all in here." | v3 (зам. 9); сумма — только на странице (values) |
+| DLG-KIT-011 | MARTHA.book · МАРТА (neutral) | «На почту я хожу, я. А что в письмах — то не моё дело, я и не спрашиваю.» | "I'm the one who goes to the post. What's in the letters is none of my business — I don't ask." | библия 6.1 |
+| DLG-KIT-012 | `KIT-02`: игрок назвал получателя по имени · КЛАРА (мысли, calm) | «Может быть. Но в бумагах имени нет — только метка.» | "Maybe. But the papers give no name — only a mark." | словарь (метка) |
+| DLG-KIT-020 | MARTHA.meter (страница книги получена) · МАРТА (neutral) | «Это служебный телефон, что у господина Рома в кабинете. Хозяин велел каждый вечер счётчик списывать — вот я и списываю.» | "That's the works telephone, in Mr Rom's office. The master had me copy down the meter every evening — so I do." | |
+| DLG-KIT-021 | MARTHA.meter · КЛАРА (мысли, thoughtful) | «Тарн сверяет всё. Привычка, которая мне по душе.» | "Tarn checks everything. A habit after my own heart." | |
+| DLG-KIT-030 | MARTHA.barrel (после `KIT-01`) · МАРТА (neutral) | «Кадку-то я в восемь вылила. Хозяин за ужином сказал: к ночи польёт. А полная — она приямок у погреба заливает.» | "I emptied the barrel at eight. The master said at dinner it'd rain by night. And when it's full it floods the cellar steps." | библия 6.2 (20:00) |
+| DLG-KIT-031 | MARTHA.barrel · МАРТА (neutral) | «Так и в книге записано. Я ж всё записываю.» | "It's in the book, right enough. I write everything down." | |
+| DLG-KIT-040 | MARTHA.dinner (сразу) · МАРТА (neutral) | «За ужином хозяин сказал: исправлю старую несправедливость. И что нотариус приедет семнадцатого.» | "At dinner the master said: I'll put an old wrong right. And that the notary comes on the seventeenth." | `fact.tarn.dinner` |
+| DLG-KIT-041 | MARTHA.dinner · МАРТА (guarded) | «Вероника вспылила и ушла из-за стола. А господин Юлиан опять денег просил… Не моё это дело.» | "Veronica flared up and left the table. And Mr Julian asked for money again… Not that it's my business." | |
+| DLG-KIT-042 | MARTHA.dinner · МАРТА (neutral) | «А господин Ром без четверти восемь при мне пальто надел.» | "And at a quarter to eight Mr Rom put his coat on, right in front of me." | |
+| DLG-KIT-043 | MARTHA.dinner · МАРТА (neutral) | «"В город, — говорит, — телеграмму нотариусу. Вернусь последним автобусом".» | "'Into town,' says he, 'a telegram for the notary. I'll be back on the last bus.'" | LL-5, та же версия, что у фонтана |
+| DLG-KIT-044 | MARTHA.dinner · КЛАРА (мысли, calm) | «Без четверти восемь — 19:45. Время — это факт. Запишу чернилами.» | "A quarter to eight — 19:45. A time is a fact. That goes down in ink." | |
+| DLG-KIT-045 | MARTHA.theory (после `PIER-01`, spec H.1) · КЛАРА (calm) | «Марта, а вы сами что думаете — что с ним случилось?» | "Martha, what do you think happened to him?" | версия А доски (Н, С); тема есть на всех уровнях |
+| DLG-KIT-046 | MARTHA.theory · МАРТА (upset) | «Пошёл к озеру ночью, в самый дождь, и пальто там бросил… Утонул, бедный. Господи, и сказать-то страшно.» | "Went down to the lake at night, in the pouring rain, and left his coat there… Drowned, poor soul. Lord, it's dreadful even to say it." | фразы а, б, в доски — дословно; Марта видела пальто с дороги, о дожде знает (`KIT-030`) |
+| DLG-KIT-050 | MARTHA.things (после П18) · КЛАРА (calm) | «Марта, где Тарн держит своё пальто?» | "Martha, where does Tarn keep his coat?" | |
+| DLG-KIT-051 | MARTHA.things · МАРТА (neutral) | «В кабинете, в нише у кровати, на крючках. В прихожей он своё отродясь не вешал.» | "In the study, in the alcove by his bed, on the hooks. He's never once hung his things in the hall." | `fact.tarn.coat`; словарь |
+| DLG-KIT-060 | MARTHA.teapot (чайник осмотрен) · МАРТА (guarded) | «Хозяйский чайник я не трогала. Утром не до того было — сами знаете.» | "I haven't touched the master's teapot. There was no time this morning — you know how it was." | |
+| DLG-KIT-070 | MARTHA.seating (карточки осмотрены) · КЛАРА (calm) | «Карточки на столе в столовой — со вчерашнего ужина?» | "The place cards in the dining room — from last night?" | |
+| DLG-KIT-071 | MARTHA.seating · МАРТА (neutral) | «С ужина, да. Хозяин их сам ставит и сам убирает. Я их и пальцем не трогаю.» | "From dinner, yes. The master sets them out and clears them himself. I never lay a finger on them." | `fact.tarn.seating` |
+| DLG-KIT-080 | MARTHA.where (сразу) · МАРТА (neutral) | «Доктор с барышней Идой у себя наверху. Вероника велела их не тревожить.» | "The doctor and Miss Ida are in their rooms upstairs. Veronica said they're not to be disturbed." | |
+| DLG-KIT-081 | MARTHA.where · МАРТА (neutral) | «Господин Юлиан в бильярдной — где ж ещё. А господин Ром у себя, при бумагах.» | "Mr Julian's in the billiard room — where else. And Mr Rom's in his office, with his papers." | |
+| DLG-DIN-001 | MARTHA.cups (столовая осмотрена) · МАРТА (neutral) | «У каждого в семье своя чашка, со своим узором. Хозяин и мне подарил — сорок лет ведь служу.» | "Everyone in the family has their own cup, with its own pattern. The master gave me one too — forty years I've served here." | v2.1 (библия 13.7 — смысл тот же) |
+| DLG-DIN-002 | MARTHA.cups · МАРТА (neutral) | «А свою он всегда к себе в кабинет носит.» | "And his own he always takes to the study." | обязательное знание; копии в мире — пустое место в буфете и чашка на столе Тарна |
+| DLG-KIT-090 | прощание · МАРТА (neutral) | «Я тут, при плите. Спрашивайте, если что, — я никуда не денусь.» | "I'll be here at the stove. Just ask — I'm not going anywhere." | |
 
 Переезжают с крыльца без изменений: `DLG-PORCH-030…032`.
 
@@ -327,20 +327,20 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 | ID | Тема / когда · говорящий | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-VER-001 | вступление · ВЕРОНИКА (guarded) | «Госпожа Вест. Я у телефона — жду звонков.» | "Miss West. I'm by the telephone — waiting for calls." | |
-| DLG-VER-010 | VERONICA.police · ВЕРОНИКА (neutral) | «В восемь я звонила инспектору. Ответ вы знаете: двое суток.» | "At eight I rang the inspector. You know the answer: two days." | |
-| DLG-VER-011 | VERONICA.police · КЛАРА (calm) | «А вы сами верите в прогулку?» | "And do you believe in the stroll yourself?" | |
-| DLG-VER-012 | VERONICA.police · ВЕРОНИКА (guarded) | «Я верю в то, что можно доказать.» | "I believe in what can be proved." | |
-| DLG-VER-013 | VERONICA.police · КЛАРА (мысли, thoughtful) | «Доказательства. Значит, разговор у нас ещё будет.» | "Proof. Then we'll be talking again." | |
+| DLG-VER-001 | вступление · ВЕРОНИКА (guarded) | «Госпожа Вест. Я у телефона — жду звонков. Вряд ли приятных.» | "Miss West. I'm by the telephone, waiting for calls. Hardly pleasant ones." | |
+| DLG-VER-010 | VERONICA.police · ВЕРОНИКА (neutral) | «В восемь я звонила инспектору. Ответ, полагаю, вам уже передали: ждать двое суток.» | "At eight I rang the inspector. I expect you've heard the answer: wait two days." | `fact.veronica.police`; «полагаю» — Клара могла не слышать `INTRO-007` |
+| DLG-VER-011 | VERONICA.police · КЛАРА (calm) | «А вы сами — верите в прогулку?» | "And you — do you believe in the stroll?" | |
+| DLG-VER-012 | VERONICA.police · ВЕРОНИКА (guarded) | «Я верю в то, что можно доказать, госпожа Вест.» | "I believe in what can be proved, Miss West." | |
+| DLG-VER-013 | VERONICA.police · КЛАРА (мысли, thoughtful) | «Доказательства. Что ж, значит, разговор у нас ещё будет.» | "Proof. Well then — we'll be talking again." | |
 | DLG-VER-014 | VERONICA.theory (сразу) · КЛАРА (calm) | «Что, по-вашему, случилось с отцом?» | "What do you think happened to your father?" | версия Б доски (все уровни) |
-| DLG-VER-015 | VERONICA.theory · ВЕРОНИКА (guarded) | «Отец уехал. Он давно собирался — от нас всех. Ещё за ужином сказал: исправлю старую несправедливость.» | "Father has gone away. He'd been meaning to for a long time — away from all of us. He said so at dinner: I'll put an old wrong right." | без «23:10» (поправка 1); о пальто Вероника не знает |
+| DLG-VER-015 | VERONICA.theory · ВЕРОНИКА (guarded) | «Отец уехал, только и всего. Давно собирался — от нас всех. Ещё за ужином сказал: исправлю старую несправедливость.» | "Father has gone away, that's all. He'd been meaning to for a long time — away from all of us. He said so at dinner: I'll put an old wrong right." | без «23:10» (поправка 1); о пальто Вероника не знает; фраза б опровергается `CL-NOTARY-NOTE` или `CL-DIARY-LAST` (spec v2.1-E Д3) |
 | DLG-VER-020 | VERONICA.upstairs (или касание лестницы при ней) · КЛАРА (calm) | «Можно подняться наверх?» | "May I go upstairs?" | |
-| DLG-VER-021 | VERONICA.upstairs · ВЕРОНИКА (guarded) | «Наверху гости. Пока отец "просто гуляет", тревожить их не дам.» | "My guests are upstairs. While father is 'just out walking', I won't have them disturbed." | |
-| DLG-VER-030 | VERONICA.meeting (после `HALL-004`) · КЛАРА (calm) | «Вы говорили по телефону о встрече?» | "You mentioned a meeting on the telephone?" | |
-| DLG-VER-031 | VERONICA.meeting · ВЕРОНИКА (guarded) | «Дела фабрики. Они не ждут, даже сегодня.» | "Factory business. It doesn't wait, not even today." | |
-| DLG-VER-032 | VERONICA.meeting · ВЕРОНИКА (guarded) | «Страховой это не касается.» | "That's no concern of the insurers." | |
-| DLG-VER-040 | VERONICA.prints (после `ALLEY-01`) · ВЕРОНИКА (neutral) | «Утром я выходила к крыльцу, искала отца. К озеру — нет.» | "This morning I went out front, looking for father. Not down to the lake." | |
-| DLG-VER-090 | прощание · ВЕРОНИКА (neutral) | «Я буду здесь, у телефона.» | "I'll be here, by the telephone." | |
+| DLG-VER-021 | VERONICA.upstairs · ВЕРОНИКА (guarded) | «Наверху гости. Пока отец, как уверяет полиция, "просто гуляет", тревожить их я не позволю.» | "There are guests upstairs. While Father is, as the police assure us, 'just out walking', I won't have them disturbed." | |
+| DLG-VER-030 | VERONICA.meeting (после `HALL-004`) · КЛАРА (calm) | «Вы говорили по телефону о какой-то встрече?» | "You mentioned some meeting on the telephone?" | |
+| DLG-VER-031 | VERONICA.meeting · ВЕРОНИКА (guarded) | «Дела фабрики. Они не ждут — даже сегодня. Особенно сегодня.» | "Factory business. It doesn't wait — not even today. Least of all today." | |
+| DLG-VER-032 | VERONICA.meeting · ВЕРОНИКА (guarded) | «А страховой это, уж простите, не касается.» | "And that, forgive me, is no concern of the insurers." | |
+| DLG-VER-040 | VERONICA.prints (после `ALLEY-01`) · ВЕРОНИКА (neutral) | «Утром я выходила к крыльцу — искала отца. К озеру не спускалась.» | "This morning I went out front, looking for Father. I didn't go down to the lake." | |
+| DLG-VER-090 | прощание · ВЕРОНИКА (neutral) | «Я здесь, у телефона. Если понадоблюсь.» | "I'll be here by the telephone. Should you need me." | |
 
 ### 4.3. Феликс — дверь кабинета секретаря (VP-CORR-1)
 
@@ -351,40 +351,44 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-CORR-010 | дверь секретаря до `EV-STUDY-OPEN`, a · КЛАРА (мысли, calm), после стука | «Дверь рядом с кабинетом Тарна. Стучу — не открывают. За дверью шуршат бумаги.» | "The door beside Tarn's study. I knock — no answer. Papers rustle inside." | ЗВ 1 |
 | DLG-CORR-010B | b | «Шуршание на миг стихло. И снова.» | "The rustling stops for a moment. Then starts again." | |
 | DLG-CORR-010C | c | «Кто-то работает. Сначала — кабинет Тарна.» | "Someone's working. Tarn's study first." | было «Ключи — всё к нему» (непонятно без контекста) |
-| DLG-FELIX-001 | `EV-STUDY-OPEN`, один раз; дверь секретаря открывается, Феликс выходит в коридор · ФЕЛИКС (smile) | «Открыли? Хозяин и мне кода от ящика с ключами не сказал.» | "You got it open? The master didn't give even me the code to the key box." | словарь |
+| DLG-FELIX-001 | `EV-STUDY-OPEN`, один раз; дверь секретаря открывается, Феликс выходит в коридор · ФЕЛИКС (smile) | «Открыли? Надо же. Хозяин, представьте, и мне не сказал нового кода от ящика с ключами.» | "You got it open? Well, well. The master, if you please, didn't give even me the new code to the key box." | словарь |
 | DLG-FELIX-002 | то же · КЛАРА (calm) | «Ящик в сторожке ждал гостя с поезда. Меня.» | "The box in the gatehouse was waiting for the guest off the train. Me." | |
-| DLG-FELIX-003 | то же · ФЕЛИКС (smile) | «Тогда поздравляю, госпожа Вест. Не буду мешать.» | "Then congratulations, Miss West. I won't be in your way." | уходит к себе |
-| DLG-FELIX-004 | то же · КЛАРА (мысли, thoughtful) | «Улыбается вежливо. А глаза — считают.» | "A polite smile. The eyes are doing sums." | |
+| DLG-FELIX-003 | то же · ФЕЛИКС (smile) | «Тогда примите мои поздравления, госпожа Вест. Не смею мешать.» | "Then my congratulations, Miss West. I shan't be in your way." | уходит к себе |
+| DLG-FELIX-004 | то же · КЛАРА (мысли, thoughtful) | «Улыбается вежливо. А глаза тем временем считают.» | "A polite smile. And all the while the eyes are doing sums." | |
 | DLG-CORR-020 | тап по двери после `EV-STUDY-OPEN`, первая реплика после стука · КЛАРА (calm) | «Господин Ром?» | "Mr Rom?" | **программисту (QA С2):** говорит Клара — подпись `speaker.CLARA`, портрет Клары. Подпись `ui.speaker.voice_door` — только у реплик `speaker_id: FELIX`, пока дверь закрыта (`DLG-FELIX-005` до приоткрытия); после — «Феликс» |
-| DLG-FELIX-005 | вступление: сначала голос за дверью, затем дверь приоткрывается · ФЕЛИКС (smile) | «Госпожа Вест? Простите, не приглашаю — бумаги разложены.» | "Miss West? Forgive me for not asking you in — papers everywhere." | |
+| DLG-FELIX-005 | вступление: сначала голос за дверью, затем дверь приоткрывается · ФЕЛИКС (smile) | «Госпожа Вест? Простите великодушно, не приглашаю: бумаги разложены по всему столу.» | "Miss West? Do forgive me for not asking you in: there are papers all over the desk." | |
 | DLG-FELIX-010 | FELIX.telegram · КЛАРА (calm) | «Что было в телеграмме нотариусу?» | "What was in the telegram to the notary?" | |
-| DLG-FELIX-011 | FELIX.telegram · ФЕЛИКС (smile) | «Подтверждение: семнадцатое, как условились.» | "Confirmation: the seventeenth, as agreed." | |
-| DLG-FELIX-012 | FELIX.telegram · ФЕЛИКС (smile) | «Сдал на почте сам. Квитанция где-то здесь.» | "I handed it in at the post office myself. The receipt's here somewhere." | ложь |
+| DLG-FELIX-011 | FELIX.telegram · ФЕЛИКС (smile) | «Подтверждение, только и всего: семнадцатое, как условились.» | "A confirmation, nothing more: the seventeenth, as agreed." | |
+| DLG-FELIX-012 | FELIX.telegram · ФЕЛИКС (smile) | «Сдал на телеграфе сам. Квитанция где-то здесь, среди бумаг, — если вам угодно.» | "I handed it in at the telegraph office myself. The receipt is here somewhere, among the papers — if you wish." | ложь |
 | DLG-FELIX-020 | FELIX.lake (после `PIER-01`) · КЛАРА (calm) | «Тарн часто ходил к озеру?» | "Did Tarn often go down to the lake?" | |
-| DLG-FELIX-021 | FELIX.lake · ФЕЛИКС (guarded) | «Каждое утро, с удочкой. Туман, скользкие доски…» | "Every morning, with his rod. Mist, slippery boards…" | |
-| DLG-FELIX-022 | FELIX.lake · ФЕЛИКС (guarded) | «Простите. Не хочу об этом думать.» | "Forgive me. I'd rather not think about it." | оговорки о пальто нет |
+| DLG-FELIX-021 | FELIX.lake · ФЕЛИКС (guarded) | «Каждое утро, с удочкой. Туман, скользкие доски… В его годы, боюсь, это неосторожно.» | "Every morning, with his rod. Mist, slippery boards… In his years, I fear, it's hardly wise." | |
+| DLG-FELIX-022 | FELIX.lake · ФЕЛИКС (guarded) | «Простите. Не хочу об этом думать — а не думать, увы, не выходит.» | "Forgive me. I'd rather not think about it — though, alas, I can't help it." | оговорки о пальто нет |
 | DLG-FELIX-023 | FELIX.theory (сразу) · КЛАРА (calm) | «А вы что думаете, господин Ром?» | "And what do you think, Mr Rom?" | версия Г доски (все уровни) |
-| DLG-FELIX-024 | FELIX.theory · ФЕЛИКС (smile) | «Пошёл гулять, как всегда. Он каждый день ходит к озеру. А к мосткам с тех пор никто не ходил — в такую-то сырость.» | "Went for a walk, as ever. He goes down to the lake every day. And nobody's been down to the pier since — not in this damp." | без «до дождя» (поправка 2) и без пальто (дом о нём не знает, решение 3) |
+| DLG-FELIX-024 | FELIX.theory · ФЕЛИКС (smile) | «Пошёл гулять, как всегда. Он, знаете ли, каждый день ходит к озеру. А к мосткам с тех пор никто не ходил — в такую-то сырость.» | "Went for a walk, as ever. He goes down to the lake every day, you see. And nobody's been down to the pier since — not in this damp." | без «до дождя» (поправка 2) и без пальто (дом о нём не знает, решение 3) |
 | DLG-FELIX-030 | FELIX.shed (после `Q-SHED`) · КЛАРА (calm) | «Ключ от лодочного сарая у вас?» | "Do you have the boathouse key?" | |
-| DLG-FELIX-031 | FELIX.shed · ФЕЛИКС (smile) | «Увы. Хозяин держит его в мастерской.» | "Alas, no. The master keeps it in the workshop." | |
-| DLG-FELIX-040 | FELIX.prints (после `ALLEY-01`) · ФЕЛИКС (smile) | «К мосткам? В такую сырость? Я человек кабинетный.» | "Down to the pier? In this damp? I'm an indoor man." | ложь (акт V) |
+| DLG-FELIX-031 | FELIX.shed · ФЕЛИКС (smile) | «Увы, нет. Хозяин держит его в мастерской — при себе, так сказать.» | "Alas, no. The master keeps it in the workshop — close to hand, as it were." | |
+| DLG-FELIX-040 | FELIX.prints (после `ALLEY-01`) · ФЕЛИКС (smile) | «К мосткам? В такую сырость? Помилуйте, я человек кабинетный.» | "Down to the pier? In this damp? Good heavens, I'm an indoor man." | ложь (акт V) |
 | DLG-FELIX-050 | FELIX.office · КЛАРА (calm) | «Можно взглянуть на ваш кабинет?» | "May I look at your office?" | |
-| DLG-FELIX-051 | FELIX.office · ФЕЛИКС (smile) | «Бумаги фабрики, госпожа Вест. Без хозяина — не могу.» | "Factory papers, Miss West. Not without the master." | |
+| DLG-FELIX-051 | FELIX.office · ФЕЛИКС (smile) | «Бумаги фабрики, госпожа Вест. Без позволения хозяина — увы, никак.» | "Factory papers, Miss West. Without the master's leave — alas, I couldn't." | |
 | DLG-FELIX-060 | FELIX.bus · КЛАРА (calm) | «Каким автобусом вы вернулись?» | "Which bus did you come back on?" | |
-| DLG-FELIX-061 | FELIX.bus · ФЕЛИКС (smile) | «Последним, из города. Он останавливается у ворот.» | "The last one, from town. It stops at the gate." | |
-| DLG-FELIX-062 | FELIX.bus · ФЕЛИКС (smile) | «Расписание висит в холле, у телефона. Сверьте, если угодно.» | "The timetable hangs in the hall, by the telephone. Do check, if you like." | |
-| DLG-FELIX-090 | прощание · ФЕЛИКС (smile), дверь закрывается, щёлкает замок | «Бумаги ждут, госпожа Вест. Простите.» | "The papers are waiting, Miss West. Forgive me." | |
+| DLG-FELIX-061 | FELIX.bus · ФЕЛИКС (smile) | «Последним, из города. Он останавливается прямо у ворот — очень удобно.» | "The last one, from town. It stops right at the gate — most convenient." | |
+| DLG-FELIX-062 | FELIX.bus · ФЕЛИКС (smile) | «Расписание висит в холле, у телефона. Сверьте, если угодно, — я не обижусь.» | "The timetable hangs in the hall, by the telephone. Do check, if you like — I shan't be offended." | |
+| DLG-FELIX-090 | прощание · ФЕЛИКС (smile), дверь закрывается, щёлкает замок | «Бумаги ждут, госпожа Вест. К вашим услугам — в другой раз.» | "The papers are waiting, Miss West. At your service — another time." | |
 
 Переезжает с фонтана без изменений: `DLG-FOUNT-030`. Ни одна тема Феликса ничего не открывает (тема `FELIX.theory` даёт версию на доску).
 
 ### 4.4. Юлиан — дверь бильярдной
 
-На Л и Н — только `DLG-BILJ-005` (3). **На С** после первого касания у двери есть тема `JULIAN.theory`.
+**v2.1 (решение директора 10):** Юлиан **виден в щели приоткрытой двери на всех уровнях** (≥ 3 м, spec v2.1-B.4): у стола, тасует колоду одной рукой. Голос — новый. На Л и Н — граница `DLG-BILJ-005` (3) и первая мысль `DLG-BILJ-009`. **На С** после первого касания у двери есть тема `JULIAN.theory`.
+
+| ID | Тема / когда · говорящий | RU | EN | Заметка |
+|---|---|---|---|---|
+| DLG-BILJ-009 | первый взгляд в щель бильярдной (VP-DIN-1), все уровни, один раз · КЛАРА (мысли, thoughtful) | «В щель видно бильярдный стол. Молодой человек тасует колоду одной рукой — ловко, будто от скуки.» | "Through the gap, a billiard table. A young man shuffling a deck one-handed — deftly, as if out of boredom." | v2.1; Клара не называет его по имени: тема `MARTHA.guests` необязательна |
 
 | ID | Тема / когда · говорящий | RU | EN | Заметка |
 |---|---|---|---|---|
 | DLG-BILJ-008 | JULIAN.theory, С, звучит первой · КЛАРА (calm) | «Юлиан, что, по-вашему, случилось с дядей?» | "Julian, what do you think happened to your uncle?" | v2.0-сверка: было `BILJ-006` |
-| DLG-BILJ-006 | JULIAN.theory, С, после `BILJ-008` · ЮЛИАН (smile), голос из-за двери | «Дядя выпил свой чай и лёг пораньше, у себя в нише. А утром ушёл сам — он встаёт затемно.» | "Uncle drank his tea and turned in early, in his alcove. Then went out on his own in the morning — he's up before dawn." | версия Ю; ID — spec 5.11 v2, values `versions_def.JULIAN.line` (было `BILJ-007`); прикрытие визита в 00:30 |
+| DLG-BILJ-006 | JULIAN.theory, С, после `BILJ-008` · ЮЛИАН (smile), голос из-за двери | «Дядя выпил свой чай и лёг пораньше, у себя в нише. А утром ушёл сам — он же встаёт затемно. Всё просто.» | "Uncle drank his tea and turned in early, in his alcove. Then went out on his own in the morning — he's up before dawn. Simple." | версия Ю; фраза б опровергается `CL-BED` или `INF-ASLEEP-AT-DESK` (spec v2.1-E Д2); ID — spec 5.11 v2, values `versions_def.JULIAN.line` (было `BILJ-007`); прикрытие визита в 00:30 |
 | DLG-BILJ-031 | JULIAN.night, акт V · ЮЛИАН (smile) | «Около половины двенадцатого заглянул Феликс. Мокрый: "Только что с автобуса".» | "About half past eleven Felix looked in. Soaked. 'Just off the bus.'" | в данных зоны 2 не звучит |
 
 ### 4.5. П21 — Вероника пускает наверх (тема «Это не прогулка», после `CASE-01`)
@@ -399,9 +403,9 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | DLG-P21-007 | КЛАРА (calm) | «На мостках. Я просила Марту молчать, пока не осмотрю.» | "On the pier. I asked Martha to say nothing until I'd looked." | |
 | DLG-P21-003 | КЛАРА (calm) | «На дне его чашки горький осадок. И он ждал нотариуса.» | "There's a bitter residue at the bottom of his cup. And he was expecting the notary." | абзац 3 |
 | DLG-P21-008 | КЛАРА (calm) | «А мне он оставил записку в "Полночи". Путь по дому — для меня.» | "And he left me a note inside Midnight. A path through the house — for me." | |
-| DLG-P21-009 | ВЕРОНИКА (guarded) | «Его почерк. Он и правда звал вас сюда.» | "His handwriting. He really did call you here." | |
-| DLG-P21-004 | ВЕРОНИКА (upset) | «Значит, не прогулка.» | "Then it wasn't a stroll." | |
-| DLG-P21-005 | ВЕРОНИКА (neutral) | «Комнаты гостей наверху. Смотрите что нужно. Я скажу, что разрешила.» | "The guest rooms are upstairs. Look wherever you need to. I'll say I allowed it." | |
+| DLG-P21-009 | ВЕРОНИКА (guarded) | «Его почерк. Значит, он и правда звал вас сюда… а не нас.» | "His handwriting. So he really did call you here… and not us." | |
+| DLG-P21-004 | ВЕРОНИКА (upset) | «Значит… не прогулка.» | "Then… it wasn't a stroll." | |
+| DLG-P21-005 | ВЕРОНИКА (neutral) | «Комнаты гостей наверху. Смотрите, что нужно. Если спросят — скажете, что я разрешила.» | "The guest rooms are upstairs. Look wherever you need. If anyone asks — I allowed it." | |
 
 ### 4.6. Подписи тем (`ui/strings.yaml`)
 
@@ -441,16 +445,56 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-HOOK-001 | баночка взята, следующий вход на кухню · МАРТА (neutral) | «Баночку взяли? Берите. Только скажите потом, что там.» | "Took the jar? Go ahead. Just tell me after what's in it." | Марта видит пустое место на полке |
-| DLG-HOOK-002 | `KIT-01`, следующий вход на кухню · МАРТА (surprised) | «Звенит… Сорок лет щит ни разу не ломался. Ни разу.» | "Ringing again… Forty years that board never once broke. Not once." | |
-| DLG-HOOK-003 | `LIV-01`, следующее касание Вероники (вместо вступления) · ВЕРОНИКА (guarded) | «Это вы стучали у камина? Отец не любит, когда его трогают.» | "Was that you knocking about at the fireplace? Father doesn't like it touched." | камин из холла не виден (`slice-02-layout-actual.md`: камин на южной стене гостиной, вход из холла под углом); Вероника у телефона в соседней комнате **слышала** стук изразцов |
-| DLG-HOOK-004 | `LIV-02`, Клара проходит холл (груз в руке) · ВЕРОНИКА (upset) | «Шкатулку открыли? Он показал мне её секрет, когда мне было шесть. Я давно забыла.» | "You opened the box? He showed me its secret when I was six. I'd long forgotten." | отвечает на `REACT-LIV02-2` |
+| DLG-HOOK-001 | баночка взята, следующий вход на кухню · МАРТА (neutral) | «Баночку мою взяли? Берите, берите. Только скажите потом, что там такое.» | "Took my jar, did you? Go on, take it. Just tell me after what it's for." | Марта видит пустое место на полке |
+| DLG-HOOK-002 | `KIT-01`, следующий вход на кухню · МАРТА (surprised) | «Звенит!.. Сорок лет щит ни разу не ломался — ни разу. А тут на тебе.» | "It's ringing!.. Forty years that board never once broke — not once. And now this." | |
+| DLG-HOOK-003 | `LIV-01`, следующее касание Вероники (вместо вступления) · ВЕРОНИКА (guarded) | «Это вы стучали у камина? Отец не любит, когда трогают его вещи.» | "Was that you knocking about at the fireplace? Father doesn't like his things touched." | камин из холла не виден (`slice-02-layout-actual.md`: камин на южной стене гостиной, вход из холла под углом); Вероника у телефона в соседней комнате **слышала** стук изразцов |
+| DLG-HOOK-004 | `LIV-02`, следующее касание Вероники (вместо вступления, как `HOOK-003`) · ВЕРОНИКА (upset) | «Это шкатулка щёлкнула? Отец когда-то показывал мне её секрет. Мне было лет пять.» | "Was that the box clicking? Father showed me its secret once. I was about five." | v2.1 Д8: опора — звук (щелчок дна слышен из холла, как стук изразцов), а не груз: что груз лежал в шкатулке, Вероника не знает. Возраст — библия 7.4; секрет она **помнит** (запас акта IV). **ЛД/программисту:** триггер `HOOK-004` в `slice_02.yaml` — `on: talk, npc: VERONICA, when: solved.PZ-LIV-02` |
 | DLG-HOOK-005 | `HALL-01`, сразу после боя, в холле · МАРТА (surprised), входит из кухни | «Пошли! Хозяин бы…» | "Going again! The master would…" | обрыв, как в дневнике |
 | DLG-HOOK-006 | то же · ВЕРОНИКА (upset) | «На секунду я подумала — это он.» | "For a second I thought it was him." | |
-| DLG-HOOK-007 | то же · ФЕЛИКС (smile), дверь секретаря приоткрыта, виден в проёме | «Часы? Удивительно. Хозяин никому не позволял их трогать.» | "The clock? Remarkable. The master never let anyone touch it." | протирает пальцы платком |
-| DLG-HOOK-009 | третий вход на кухню · МАРТА (neutral) | «Обед всё равно сварю. Вернётся — а есть нечего.» | "I'll cook lunch all the same. He'll come back — and nothing to eat." | |
+| DLG-HOOK-007 | то же · ФЕЛИКС (smile), дверь секретаря приоткрыта, виден в проёме | «Часы? Удивительно. Хозяин, сколько я помню, никому не позволял их трогать.» | "The clock? Remarkable. As long as I can remember, the master never let anyone touch it." | протирает пальцы платком |
+| DLG-HOOK-009 | третий вход на кухню · МАРТА (neutral) | «Обед я всё одно сварю. Вернётся хозяин — а есть нечего? Не бывать такому.» | "I'll cook lunch all the same. The master comes back and nothing to eat? Not while I'm here." | |
 | DLG-HOOK-010 | проход холла после `CASE-01`, до П21 · ВЕРОНИКА (guarded), по телефону, субтитр без портрета | «…Нет, не нашли. Да. Я позвоню.» | "…No, not found. Yes. I'll ring." | |
 | DLG-HOOK-011 | касание двери бильярдной после `HALL-01` · ЮЛИАН (smile), голос из-за двери | «Часы пошли? Значит, кто-то в доме ещё играет по правилам дяди.» | "The clock's going? So someone in this house still plays by uncle's rules." | вместо `BILJ-005` один раз |
+| DLG-HOOK-012 | П18 открыт, следующий вход на кухню · МАРТА (guarded) | «Открыли кабинет?.. Я туда с утра так и не входила. Там всё… как было?» | "You've opened the study?.. I haven't been in since this morning. Is everything… as it was?" | v2.1; Марта утром смотрела только через стекло (`GATEM-021`) |
+| DLG-HOOK-013 | кочерга взята, следующий вход на кухню · МАРТА (surprised) | «С кочергой? Господь с вами, от кого ж тут обороняться?» | "With a poker? Heavens, who is there to fend off in this house?" | v2.1; Марта видит кочергу в руке |
+| DLG-HOOK-014 | проба взята (`STUDY-01`), следующий вход на кухню · МАРТА (upset) | «Это вы осадок в мою баночку собрали? Ох… Не нравится мне это, ох не нравится.» | "You've put that sediment in my jar? Oh… I don't like it. I don't like it one bit." | v2.1; без вывода |
+| DLG-HOOK-015 | `KIT-02` решена, следующий вход на кухню · МАРТА (guarded) | «Кассу мою пересчитали? Сошлось ведь, до кроны. А что в письмах — не моё дело, я уж говорила.» | "Counted my money, did you? It balances, to the crown. And the letters are none of my business — I said so." | v2.1; конверты не объясняет (эпилог) |
+| DLG-HOOK-016 | `STUDY-02`, следующий стук в дверь секретаря, до приоткрытия · ФЕЛИКС (smile) | «Я слышал, как зажужжала "Полночь". Хозяин, представьте, при мне её ни разу не заводил.» | "I heard Midnight whirring. The master, if you please, never once wound her in my presence." | v2.1; смежная дверь — звук слышен; вместо `FELIX-005` один раз |
+| DLG-HOOK-017 | `DIN-01`, следующее касание Вероники (вместо вступления) · ВЕРОНИКА (guarded) | «Это буфет щёлкнул? Я девочкой всё гадала, что отец прячет за той дверцей.» | "Was that the dresser? As a girl I always wondered what Father kept behind that door." | v2.1; опора — звук, как `HOOK-003` |
+| DLG-HOOK-018 | `HALL-01`, касание двери бильярдной после `HOOK-011` · ЮЛИАН (smile) | «Дядя в детстве заставлял меня их заводить. Каждое воскресенье. Я эти часы ненавидел.» | "Uncle made me wind that clock when I was a boy. Every Sunday. I hated it." | v2.1; детство Юлиана в доме — библия 4 (код сейфа «с детства»), сейф не назван |
+| DLG-HOOK-019 | пятый вход на кухню · МАРТА (upset) | «Хозяин всегда говорил… говорит. Говорит, конечно. Ох, что это я опять.» | "The master always said… says. Says, of course. Oh, there I go again." | v2.1; оговорка, как `INTRO-012`; не факт |
+| DLG-HOOK-020 | после `CASE-01`, второй проход холла до П21 · ВЕРОНИКА (guarded), по телефону, субтитр без портрета | «…Нет, пока ничего. Да. Я сама вам позвоню.» | "…No, nothing yet. Yes. I'll ring you myself." | v2.1; после `HOOK-010` |
+| DLG-HOOK-021 | касание двери кабинета секретаря после `HALL-01`, если `HOOK-007` не было видно · КЛАРА (мысли, thoughtful) | «Машинка за дверью смолкла. Меня слушают.» | "The typewriter behind the door has stopped. Someone's listening." | v2.1; звук `sfx.felix.typewriter_stop` |
+
+### 4.8. Дом живёт: осмотр вещей и фон (v2.1)
+
+Вещи «просто жизни» (spec v2.1-D, ЛД 2.1–2.6): касание даёт одну мысль Клары, без «?» и без записи в блокнот. Фон — реплики персонажа без окна диалога, строкой внизу, не чаще раза в 3–4 минуты, пока Клара в его комнате; ни одна не содержит фактов загадок. Что можно и нельзя ставить — spec v2.1-D.
+
+| ID | Контекст | RU | EN | Заметка |
+|---|---|---|---|---|
+| DLG-LIFE-001 | VP-HALL-1, записная книжка Вероники у телефона (страница без цифр) · КЛАРА (мысли, thoughtful) | «Записная книжка у телефона. Почерк твёрдый — только одна строка зачёркнута трижды.» | "A notebook by the telephone. A firm hand — except for one line crossed out three times." | без слов на странице (spec v2.1-D) |
+| DLG-LIFE-002 | VP-HALL-1, шаги и скрип двери наверху · КЛАРА (мысли, calm) | «Наверху скрипнула дверь. Гости не спят.» | "A door creaked upstairs. The guests aren't sleeping." | звук, раз за зону |
+| DLG-LIFE-003 | VP-HALL-1, ваза с поздними астрами · КЛАРА (мысли, calm) | «Поздние астры. Лепестки уже осыпаются на столик — их никто не сметает.» | "Late asters. The petals are already dropping on the table — and nobody sweeps them up." | |
+| DLG-LIFE-004 | VP-LIV-1, открытки к 70-летию на каминной полке или столике · КЛАРА (мысли, thoughtful) | «Поздравления к семидесяти годам. Вчера здесь был праздник. А сегодня — тишина.» | "Cards for a seventieth birthday. Yesterday there was a party here. Today — silence." | библия 1; без имён и дат |
+| DLG-LIFE-005 | VP-LIV-1, бирки с номерами на часах коллекции · КЛАРА (мысли, calm) | «На каждых часах — бирка с номером. Кто-то составляет опись коллекции.» | "A numbered tag on every clock. Someone's cataloguing the collection." | бирки без инициалов (spec v2.1-D) |
+| DLG-LIFE-006 | VP-LIV-1, корзина с вязанием Марты · КЛАРА (мысли, calm) | «Вязание на подлокотнике. Спицы брошены посреди ряда.» | "Knitting on the arm of the sofa. The needles dropped mid-row." | |
+| DLG-LIFE-007 | VP-LIV-1, кресло с пледом и раскрытой книгой · КЛАРА (мысли, calm) | «Книга раскрыта корешком вверх. Кто-то читал — и так и не дочитал.» | "A book left open, spine up. Someone was reading — and never finished." | |
+| DLG-LIFE-008 | VP-DIN-1, ленточка от подарка на стуле · КЛАРА (мысли, thoughtful) | «На стуле — ленточка от подарка. Праздник оборвался на полуслове.» | "A ribbon from a present on a chair. The party broke off mid-sentence." | |
+| DLG-LIFE-009 | VP-KIT-1, кастрюля на плите · КЛАРА (мысли, calm) | «На плите что-то булькает, пахнет луком. Марта стряпает, как будто всё как всегда.» | "Something bubbling on the stove, a smell of onions. Martha's cooking as if nothing had happened." | |
+| DLG-LIFE-010 | VP-KIT-1, кошка на табурете (ЛД 2.5) · КЛАРА (мысли, calm) | «Кошка. Ей одной в этом доме сегодня всё равно.» | "A cat. The only one in this house who doesn't care today." | |
+| DLG-LIFE-011 | VP-STUDY-1, плед, сложенный на подлокотнике кресла · КЛАРА (мысли, calm) | «Плед аккуратно сложен на подлокотнике. Хозяин любит порядок.» | "A rug, neatly folded on the arm of the chair. A man who likes things in order." | плед не смят (spec v2.1-D) |
+| DLG-LIFE-012 | VP-STUDY-1, табличка Тарна на полке шкафа (не на шкафу-двери) · КЛАРА (мысли, smile) | «Табличка рукой Тарна: "Брать — можно. Возвращать — обязательно". Узнаю его.» | "A label in Tarn's hand: 'Borrowing allowed. Returning compulsory.' That's him all over." | надпись — класс B (просмотрщик); не на шкафу-двери П32 |
+| DLG-LIFE-013 | VP-STUDY-1, домашние туфли у кровати в нише · КЛАРА (мысли, calm) | «Домашние туфли — ровно у кровати, носок к носку.» | "House slippers by the bed, toe to toe." | вывода «не ложился» нет — он делается на доске |
+| DLG-LIFE-020 | фон VP-KIT-1 · МАРТА (neutral) | «Соли бы не пересыпать… Вот, опять задумалась.» | "Mustn't oversalt it… There, I'm woolgathering again." | |
+| DLG-LIFE-021 | фон VP-KIT-1 · МАРТА (upset) | «Тесто подходит, а на душе — камень.» | "The dough's rising, and my heart's like a stone." | |
+| DLG-LIFE-022 | фон VP-KIT-1 · МАРТА (upset) | «Куда ж вы ушли, хозяин… Куда?» | "Where have you gone, master… where?" | |
+| DLG-LIFE-023 | фон VP-HALL-1 · ВЕРОНИКА (guarded), по телефону | «…Смену не отменять. Да. Приеду сама, когда смогу.» | "…The shift goes ahead. Yes. I'll come myself when I can." | дела фабрики, без «Гримма» и сумм |
+| DLG-LIFE-024 | фон VP-HALL-1 · ВЕРОНИКА (guarded), по телефону | «…Нет, отца нет. Когда будет — не знаю. Всего доброго.» | "…No, Father isn't here. I don't know when he will be. Good day." | |
+| DLG-LIFE-025 | фон VP-HALL-1 · ВЕРОНИКА (neutral), по телефону | «…Заказ отправить в срок. Да, как обычно.» | "…Ship the order on time. Yes, as usual." | |
+| DLG-LIFE-026 | фон VP-DIN-1, из бильярдной · ЮЛИАН (smile) | «Шестой — в угол… Ну конечно. Мимо.» | "Six in the corner… Of course. Missed." | |
+| DLG-LIFE-027 | фон VP-DIN-1, из бильярдной · ЮЛИАН (smile) | «Ещё партию, Юлиан? Ещё партию.» | "Another frame, Julian? Another frame." | имя звучит из его уст — Клара узнаёт его так |
+
+**ЛД/программисту (v2.1):** реплики 4.7 `HOOK-012…021` и 4.8 — новые; триггеры и «Опора» (`line_support.yaml`) по столбцу «Контекст», таблица условий — 13.4. Пока их нет в `slice_02.yaml`, они лежат в данных без вызова (сборку это не ломает).
 
 ---
 
@@ -478,6 +522,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 ### 5.3. Книга Марты — страница 8–14 октября (`KIT-01` сохраняет её в «Документы»; она же документ 1 `KIT-02`)
 
 [знак] — картинка «маятник в квадрате» (в текстах реплик — «метка»), не текст. Числа — [ТЕСТ] из values.
+**v2.1 (решение директора 9):** страницы книги, цены и квитанции ниже — **образец раскладки на тестовом профиле**. В release все суммы и цены другие (`release.yaml PZ-KIT-02`: неделя 240, письмо 62, цены лавки выше). Поэтому в игре эти документы собираются из values (`rows`, `prices`, `price_note`, `post_fees`, `receipts`, `back_pages`, `envelope`, `totals_written`), а строки здесь задают только порядок, слова и формат строки «Статья, кол-во — сумма». Уже параметризованы: `doc.ledger.prev` (`{mark_sum}`), `doc.receipt.post` (`{envelope}`, `{post_fee}`). Задание программисту — 13.4.
 
 | Ключ | Где | RU | EN | Заметка |
 |---|---|---|---|---|
@@ -485,13 +530,13 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | doc.ledger.easy | Л | 8 окт. Получено от хозяина на неделю — 200\nХлеб, 2 буханки — 6\nЧай, 1 пачка — 12\nПочта, письмо [знак] — 52\nЯйца, 2 десятка — 12\nСвечи, 1 пачка — 8\nИтого — 90. Остаток — 110\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412 | 8 Oct. Received from the master for the week — 200\nBread, 2 loaves — 6\nTea, 1 packet — 12\nPost, letter [mark] — 52\nEggs, 2 × ten — 12\nCandles, 1 packet — 8\nTotal — 90. Left — 110\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412 | |
 | doc.ledger.normal | Н | 8 окт. Получено от хозяина на неделю — 200\n8 окт. Хлеб, 2 буханки — 6\n8 окт. Молоко, 3 л — 6\n9 окт. Чай, 1 пачка — 12\n9 окт. Почта, письмо [знак] — 52\n10 окт. Керосин, 2 л — 12\n11 окт. Яйца, 2 десятка — 12\n12 окт. Хлеб, 3 буханки — 9\n12 окт. Мыло, 2 куска — 8\n13 окт. Сахар, 2 кулька — 14\n14 окт. Масло, 2 пачки — 18\n14 окт. Свечи, 1 пачка — 8\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412 | 8 Oct. Received from the master for the week — 200\n8 Oct. Bread, 2 loaves — 6\n8 Oct. Milk, 3 l — 6\n9 Oct. Tea, 1 packet — 12\n9 Oct. Post, letter [mark] — 52\n10 Oct. Paraffin, 2 l — 12\n11 Oct. Eggs, 2 × ten — 12\n12 Oct. Bread, 3 loaves — 9\n12 Oct. Soap, 2 bars — 8\n13 Oct. Sugar, 2 bags — 14\n14 Oct. Butter, 2 packs — 18\n14 Oct. Candles, 1 packet — 8\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412 | |
 | doc.ledger.hard | С: Н + две почтовые строки | как Н; после «10 окт. Керосин» — «11 окт. Почта, открытка — 1»; после «13 окт. Сахар» — «13 окт. Почта, бандероль — 5» | as normal; after "10 Oct. Paraffin" — "11 Oct. Post, postcard — 1"; after "13 Oct. Sugar" — "13 Oct. Post, parcel — 5" | собрать строкой программно |
-| doc.ledger.prev | прежние страницы (Н, С) | 11 сент. Почта, письмо [знак] — 52\n18 сент. Почта, письмо [знак] — 52\n25 сент. Почта, письмо [знак] — 52\n2 окт. Почта, письмо [знак] — 52 | 11 Sept. Post, letter [mark] — 52\n18 Sept. Post, letter [mark] — 52\n25 Sept. Post, letter [mark] — 52\n2 Oct. Post, letter [mark] — 52 | |
+| doc.ledger.prev | прежние страницы (v2.1: все уровни, spec v2.1-E Д4) | 11 сент. Почта, письмо [знак] — {mark_sum}\n18 сент. Почта, письмо [знак] — {mark_sum}\n25 сент. Почта, письмо [знак] — {mark_sum}\n2 окт. Почта, письмо [знак] — {mark_sum} | 11 Sept. Post, letter [mark] — {mark_sum}\n18 Sept. Post, letter [mark] — {mark_sum}\n25 Sept. Post, letter [mark] — {mark_sum}\n2 Oct. Post, letter [mark] — {mark_sum} | v2.1: сумма из values — `{mark_sum}` = `PZ-KIT-02.all.envelope` + `post_fees.letter` (test 52, release 62). **Программисту:** `document_view.gd` подставляет параметры книги и в `extra_by_level` (13.4) |
 | doc.pricelist.title | заголовок листа | Лавка. Цены | Shop prices | v2.0, ЗВ 7 |
 | doc.pricelist | цены лавки (Н, С) | Хлеб, буханка — 3\nМолоко, литр — 2\nЯйца, десяток — 6\nМасло, пачка — 9\nКеросин, литр — 5\nСахар, кулёк — 7\nЧай, пачка — 12\nМыло, кусок — 4\nСвечи, пачка — 8\nС 10 октября керосин — 6 | Bread, per loaf — 3\nMilk, per litre — 2\nEggs, per ten — 6\nButter, per pack — 9\nParaffin, per litre — 5\nSugar, per bag — 7\nTea, per packet — 12\nSoap, per bar — 4\nCandles, per packet — 8\nFrom 10 October, paraffin — 6 | последняя строка — карандашом |
 | doc.postal.title | заголовок листа | Почта. Цены | Post office rates | v2.0 |
 | doc.postal | цены почты | Письмо — 2. Открытка — 1. Бандероль — 5. Заказное письмо — 3. | Letter — 2. Postcard — 1. Parcel — 5. Registered letter — 3. | v2.0: «Почтовые сборы.» ушло в заголовок; на Л — на одном листке с ценами лавки |
 | doc.receipt.shop | кошелёк: квитанция лавки | Лавка, 12 окт.: хлеб 3 — 9, мыло 2 — 8, итого 17 | Shop, 12 Oct.: bread 3 — 9, soap 2 — 8, total 17 | |
-| doc.receipt.post | кошелёк: квитанция почты | Квитанция № 318. Ценное письмо. Объявленная ценность — 50. Сбор — 2. Адресат: до востребования | Receipt No. 318. Insured letter. Declared value — 50. Fee — 2. Addressee: poste restante | |
+| doc.receipt.post | кошелёк: квитанция почты | Квитанция № 318. Ценное письмо. Объявленная ценность — {envelope}. Сбор — {post_fee}. Адресат: до востребования | Receipt No. 318. Insured letter. Declared value — {envelope}. Fee — {post_fee}. Addressee: poste restante | v2.1: values `PZ-KIT-02.all.post_318.declared` / `.fee` (test 50 / 2, release 60 / 2) |
 | doc.receipt.note | кошелёк: записка Тарна | Марта, на неделю. А. Т. | Martha, for the week. A. T. | |
 | doc.receipt.old | С: старая квитанция | Лавка, 3 окт.: керосин 2 л — 10 | Shop, 3 Oct.: paraffin 2 l — 10 | |
 | doc.purse | подпись кошелька | Кошелёк Марты | Martha's purse | v3 (зам. 9) |
@@ -610,13 +655,13 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | card.cl_owlpath_1 | `CL-OWLPATH-1`, `STUDY-02` | Совиный путь начинается с часов | The Owl Path begins with the clock | |
 | card.cl_notary_note | `CL-NOTARY-NOTE`, `STUDY-03` | Тарн ждал нотариуса 17-го | Tarn expected the notary on the 17th | |
 | card.cl_signs_1 | `CL-SIGNS-1`, `LIV-01` или эскиз | Знаки изразцов: число, цвет, сторона | Tile signs: number, colour, direction | |
-| card.cl_envelopes | `CL-ENVELOPES`, `KIT-02` | С сентября: 50 крон в неделю, ценным письмом. Вместо имени — метка | Since September: 50 crowns a week, insured post. A mark, not a name | словарь |
+| card.cl_envelopes | `CL-ENVELOPES`, `KIT-02` | С сентября каждую неделю — деньги ценным письмом. Вместо имени — метка | Since September, money every week by insured post. A mark, not a name | v2.1: без суммы (в release другая — values `PZ-KIT-02.all.envelope`); сумма видна на квитанции |
 | card.cl_weld_cut | `CL-WELD-CUT`, `LIV-03` | С копии снимка убрали второго мастера | The copy of the photo lost its second craftsman | |
 | card.cl_hall_dial | `CL-HALL-DIAL`, `HALL-01` | На циферблате открылись окошки: 0, повтор, конец | Windows opened on the dial: 0, repeat, end | словарь |
 | card.cl_barrel | `CL-BARREL`, `DLG-BARREL-001` | Кадку вылили в 20:00, к утру полна | Barrel emptied at 20:00, full by morning | |
 | card.cl_hall_clock | пул С (не к делу) | Часы холла стоят с 7 октября | The hall clock stopped on 7 October | |
 | card.cl_family_cups | пул С (не к делу) | У каждого в семье своя чашка | Each of the family has their own cup | |
-| card.cl_diary_last | `CL-DIARY-LAST`, дневник | В 21:30 писал дневник, строка оборвалась | At 21:30 he was writing his diary; the line breaks off | v2.0; версия Юлиана (С) |
+| card.cl_diary_last | `CL-DIARY-LAST`, дневник | 21:30, дневник: ждал нотариуса и гостью. Строка оборвалась | 21:30, the diary: expecting the notary and a guest. The line breaks off | v2.1 Д3 (spec v2.1-E): опровергает и версию Вероники «давно собирался уехать»; версия Юлиана (С) — с `CL-BED` |
 | card.cl_bed | `CL-BED`, `STUDY-010` | Постель в нише не тронута | The alcove bed hasn't been slept in | v2.0 |
 | card.inf_asleep_at_desk | `INF-ASLEEP-AT-DESK`, вывод (С): `CL-DIARY-LAST` + `CL-BED` | Он заснул за столом и в постель не ложился | He fell asleep at the desk and never went to bed | карточка вида «вывод»; было `pz.case01.mid.julian` |
 | q.cup | `Q-CUP`, `DIN-105` | Чьей чашки нет в буфете? | Whose cup is missing from the dresser? | |
@@ -692,7 +737,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | nb.clue.cl_sediment.where | `CL-SEDIMENT` | Кабинет Тарна, чашка | Tarn's study, the cup | |
 | nb.clue.cl_sediment.where_pot | то же, ветка чайника | Кухня, хозяйский чайник | The kitchen, the master's teapot | |
 | nb.clue.cl_sediment.seen | | Тёмный горький осадок — теперь в баночке Марты, в сумке. | Dark bitter sediment — now in Martha's jar, in my bag. | |
-| nb.clue.cl_sediment.thought | | Пусть доктор скажет, что это. Сама я только нюхаю. | Let the doctor say what it is. All I can do is sniff. | |
+| nb.clue.cl_sediment.thought | | Что это — скажет тот, кто разбирается. Сама я только нюхаю. | Someone who knows can say what it is. All I can do is sniff. | v2.1 Д7: без «доктора» |
 | nb.clue.cl_sediment.proves | | В тот вечер в чае Тарна было что-то горькое. | That evening there was something bitter in Tarn's tea. | абзац 3 |
 | nb.clue.cl_bell.where | `CL-BELL` | Кухня, щит звонков; со слов Марты — 20:50, 14 окт. | The kitchen, the bell board; Martha's account — 20:50, 14 Oct. | |
 | nb.clue.cl_bell.seen | | Контакт «Гостиной» сорван рывком. Марта ушла на звонок — в гостиной никого. | The drawing-room contact was torn loose. Martha went to answer — nobody in the drawing room. | |
@@ -719,15 +764,15 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | nb.clue.cl_signs_1.thought | | Тарн придумал свой язык. Для кого? | Tarn invented a language. For whom? | |
 | nb.clue.cl_signs_1.proves | | Знаки открыли колёсики шкатулки. | The signs opened the wheels of the box. | после `LIV-02` |
 | nb.clue.cl_diary_last.where | `CL-DIARY-LAST` | Кабинет Тарна, дневник | Tarn's study, the diary | |
-| nb.clue.cl_diary_last.seen | | 14 октября, 21:30. «Чай нынче горчит. Глаза слипаются, а ведь ещё н…» | 14 October, 21:30. 'The tea is bitter tonight. My eyes keep closing, and I still have to w…' | |
+| nb.clue.cl_diary_last.seen | | 14 октября, 21:30. «Семнадцатого приедет нотариус. Завтра — девочка с ярмарки. Только бы дали дождаться». А последняя строка — «Чай нынче горчит. Глаза слипаются, а ведь ещё н…» | 14 October, 21:30. 'The notary comes on the seventeenth. Tomorrow — the girl from the fair. If only they let me wait that long.' And the last line: 'The tea is bitter tonight. My eyes keep closing, and I still have to w…' | v2.1 Д3: дословно из `doc.diary1014` |
 | nb.clue.cl_diary_last.thought | | Строка обрывается на полуслове. Почему? | The line breaks off mid-word. Why? | |
-| nb.clue.cl_diary_last.proves | | Он заснул за столом и в постель не ложился. | He fell asleep at the desk and never went to bed. | С, с `CL-BED` |
+| nb.clue.cl_diary_last.proves | | Он ждал нотариуса и гостью и уезжать не собирался. Строка оборвалась: он заснул за столом. | He was expecting the notary and a guest, and had no plan to leave. The line breaks off: he fell asleep at the desk. | v2.1: после вывода игрока (доска); вторая фраза — С, с `CL-BED` |
 | nb.clue.cl_bed.where | `CL-BED` | Кабинет Тарна, ниша | Tarn's study, the alcove | |
 | nb.clue.cl_bed.seen | | Постель не тронута. У изголовья два пустых крючка. | The bed hasn't been slept in. Two empty hooks by the headboard. | |
 | nb.clue.cl_bed.thought | | Где он провёл эту ночь? | Where did he spend that night? | |
 | nb.clue.cl_bed.proves | | Он заснул за столом и в постель не ложился. | He fell asleep at the desk and never went to bed. | С |
 | nb.clue.cl_envelopes.where | `CL-ENVELOPES` | Кухня, книга Марты и кошелёк | The kitchen, Martha's book and purse | |
-| nb.clue.cl_envelopes.seen | | Каждую неделю — 52 по книге: письмо 2 и 50 внутри, ценным письмом, до востребования. | Every week, 52 in the book: a 2 letter and 50 inside, insured post, poste restante. | [ТЕСТ] суммы |
+| nb.clue.cl_envelopes.seen | | Каждую неделю письмо записано дороже, чем берёт почта. Разница ушла внутри ценного письма, до востребования. | Every week the letter is entered at more than the post charges. The difference went inside an insured letter, poste restante. | v2.1: без сумм (суммы — в документах из values) |
 | nb.clue.cl_envelopes.thought | | Кому Тарн платит так тихо? | Who is Tarn paying so quietly? | |
 | nb.clue.cl_envelopes.proves | | — | — | акт III |
 | nb.clue.cl_weld_cut.where | `CL-WELD-CUT` | Гостиная, альбом и рамка | The drawing room, the album and the frame | |
@@ -753,7 +798,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | chron.1945 | 19:45, `KIT-042` | Феликс надел пальто: в город (Марта) | Felix put on his coat: off to town (Martha) | |
 | chron.2000 | 20:00, книга | Марта вылила кадку | Martha emptied the barrel | |
 | chron.2050 | 20:50, `KIT-01` | Звонок из пустой гостиной | Bell from the empty drawing room | |
-| chron.2100 | 21:00, книга и Марта | Марта отнесла чай в кабинет; счётчик 0412 | Martha took the tea to the study; meter 0412 | счётчик [ТЕСТ] |
+| chron.2100 | 21:00, книга и Марта | Марта отнесла чай в кабинет и записала счётчик | Martha took the tea to the study and noted the meter | v2.1: число — в «Кодах» (`CODE-METER` из values) |
 | chron.2130 | 21:30, дневник | Последняя запись в дневнике обрывается | The last diary entry breaks off | |
 | chron.gate | `{gate_night}`, зона 1 | Ворота открывали | The gate was opened | |
 | chron.rain | `{rain_start}`–`{rain_end}`, `CL-RAIN` | Дождь | Rain | |
@@ -864,7 +909,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | pz.case01.s.letter_lead | абзац 3, связка перед `letter_to` (без пропуска) | Письмо Тарна с промокашки. | Tarn's letter on the blotter. | |
 | pz.case01.s.letter_to | абзац 3, `letter_to` | Кому: {gap}. | To: {gap}. | поправка 5: о письме, а не «кого ждал» |
 | pz.case01.s.letter_date | абзац 3, `letter_date` | Приехать: {gap}. | Come on: {gap}. | |
-| pz.case01.s.teapot_who | абзац 3, `teapot_who` (С) | Кто подходил к чайнику: {gap}. | Who went near the teapot: {gap}. | верно — «неизвестно» |
+| pz.case01.s.teapot_who | абзац 3, `teapot_who` (С) | Кто подходил к чайнику, пока Марты не было: {gap}. | Who went near the teapot while Martha was out: {gap}. | верно — «неизвестно»; v2.1 Д1: Марта сама заваривала и наливала, поэтому «пока Марты не было» (опора — `CL-BELL`) |
 | pz.case01.s.verdict | итог, `verdict` | Обычная прогулка: {gap}. | An ordinary stroll: {gap}. | поправка 4 |
 | pz.case01.s.verdict_after | итог, после верного «нет» | Это не прогулка. | This was no stroll. | |
 | pz.case01.chip.after_rain | фишка `when`, верная | после дождя | after the rain | ID фишек = values `chips` |
@@ -906,8 +951,8 @@ LEGACY-ключи старой доски — 11.2.
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
 | LOGIC-KIT-01 | `KIT-01` | «Звонок цел — контакт сорвали рывком. А от провода "Гостиной" уходит лишний провод — вниз, к погребу.» | "The bell's fine — the contact was yanked loose. And a spare wire runs off the drawing-room line — down, towards the cellar." | словарь |
-| LOGIC-KIT-02 | `KIT-02` | «Письмо стоит две кроны, а записано пятьдесят две. Квитанция объясняет: пятьдесят крон лежали в самом письме. Каждую неделю — тому, чья это метка.» | "A letter costs two crowns, yet fifty-two are entered. The receipt explains it: fifty crowns went inside the letter. Every week — to whoever owns that mark." | суммы — [ТЕСТ] |
-| LOGIC-LIV-01 | `LIV-01` | «Кайма сошлась — каждый изразец на своём месте. Роза ветров в середине: место изразца и есть его сторона.» | "The border runs true — every tile in its place. A compass rose at the centre: where a tile sits is its direction." | |
+| LOGIC-KIT-02 | `KIT-02` | «Письмо записано дороже, чем берёт почта. Квитанция объясняет разницу: деньги лежали в самом письме. Каждую неделю — тому, чья это метка.» | "The letter is entered at more than the post charges. The receipt explains the difference: the money went inside the letter. Every week — to whoever owns that mark." | v2.1: без сумм (решение директора 9) — одна запись для test и release |
+| LOGIC-LIV-01 | `LIV-01` | «Узор рамки сошёлся — каждый изразец на своём месте. В середине роза ветров: где изразец стоит, та и его сторона.» | "The frame pattern runs true — every tile in its place. A compass rose at the centre: where a tile sits is its direction." | |
 | LOGIC-LIV-02-S1 | `LIV-02`, этап 1, Н | «Стенки сдвигаются по точкам: сначала та, где одна точка, потом две — и до четырёх. Каждая — куда показывает её стрелка.» | "The walls slide in dot order: first the one with one dot, then two — up to four. Each the way its arrow points." | ЛД 3.4: порядок и направление |
 | LOGIC-LIV-02-S1-E | то же, Л | «Стенки сдвигаются по точкам: сначала та, где одна точка, потом две — и до трёх.» | "The walls slide in dot order: first the one with one dot, then two — up to three." | |
 | LOGIC-LIV-02-S1-H | то же, С | «Стенки сдвигаются по точкам: от одной до пяти. Каждая — куда показывает её стрелка.» | "The walls slide in dot order: from one to five. Each the way its arrow points." | |
@@ -926,9 +971,9 @@ LEGACY-ключи старой доски — 11.2.
 | LOGIC-HALL-01-S1 | этап «Механизм» (Л, Н) | «Груз — на метку, колесо с пятью спицами, якорь зубцами вниз — как на схеме.» | "Bob on its mark, the five-spoke wheel, anchor teeth down — as in the diagram." | словарь |
 | LOGIC-HALL-01-S1-H | С, этап «Ход» | «Колесо с пятью спицами, якорь — на нужное число зубьев, зубцами вниз. Схема и паспорт сошлись.» | "The five-spoke wheel, the anchor spanning the right number of teeth, teeth down. The diagram and the manual agree." | |
 | LOGIC-HALL-01-S2 | этап «Голос» (Л, Н) | «Один завод — для хода, второй — для боя. Стрелка на двенадцать, и они заговорили.» | "One winding for the going, one for the strike. Hand to twelve — and it speaks." | |
-| LOGIC-HALL-01-S2-H | этап «Голос», С | «Сначала завод боя, потом хода, стопор отпущен, стрелка с совой на двенадцать — как на обороте записки.» | "First the chime winding, then the going, the catch released, the owl hand to twelve — as on the back of the note." | |
+| LOGIC-HALL-01-S2-H | этап «Голос», С | «Сначала завод боя, потом хода, стопор боя отпущен, стрелка с совой на двенадцать — как на обороте записки.» | "First the strike winding, then the going train, the strike stop released, the owl hand to twelve — as on the back of the note." | |
 | LOGIC-HALL-01 | карточка решения | «Схема на дверце, груз из шкатулки, ключ из буфета, рисунки с записки — и часы снова говорят.» | "The diagram on the door, the bob from the box, the key from the dresser, the drawings from the note — and the clock speaks again." | |
-| LOGIC-CASE-01 | `CASE-01` (обе ветки дождя) | «Ночью лило — а пальто и шляпа сверху сухие: их положили после дождя. Тарн звал нотариуса на семнадцатое, а чай в тот вечер горчил. Нет, это не прогулка.» | "It poured in the night — yet the coat and hat are dry on top: they were laid after the rain. Tarn had asked the notary to come on the seventeenth, and his tea was bitter that evening. No — this was no stroll." | одна строка; `{rain_end_words}` не нужен |
+| LOGIC-CASE-01 | `CASE-01` (обе ветки дождя) | «Ночью лило, а пальто и шляпа сверху сухие — их положили после дождя. Тарн ждал нотариуса, а чай горчил. Нет, это не прогулка.» | "It poured in the night, yet the coat and hat are dry on top — laid there after the rain. Tarn was expecting the notary, and the tea was bitter. No — this was no stroll." | одна строка; `{rain_end_words}` не нужен |
 
 ### 8.3. Реакции на ошибку (`FB-*`) — КЛАРА (мысли)
 
@@ -942,14 +987,14 @@ LEGACY-ключи старой доски — 11.2.
 | FB-CONF-RESET-2 | второй и дальше сброс на том же экране | «Ещё раз. Медленно.» | "Once more. Slowly." | |
 | FB-KIT01-N1 | `KIT-01`, «Проверка» при разомкнутой цепи, Н | «Тихо. Где-то разрыв.» | "Silent. There's a break somewhere." | |
 | FB-KIT01-E1 | `KIT-01`, закреплённая перемычка, все уровни | «Эта на винте, не сдвинуть.» | "This one's screwed down. It won't turn." | |
-| FB-KIT02-E1 | `KIT-02`, Л: строка верна, сумма 52 | «Строка та. Но почта берёт за письмо две кроны. Куда делось остальное?» | "Right line. But the post charges two crowns a letter. Where did the rest go?" | словарь |
+| FB-KIT02-E1 | `KIT-02`, Л: строка верна, сумма 52 | «Строка та. Но почта берёт за письмо куда меньше. Куда делось остальное?» | "Right line. But the post charges far less for a letter. Where did the rest go?" | словарь |
 | FB-KIT02-E2 | Л: «Марта взяла себе» | «Касса сходится до кроны. И есть квитанция почты.» | "The till balances to the crown. And there's a post-office receipt." | |
 | FB-KIT02-E3 | Л: ошибка счёта самого игрока | «Итог у Марты верный. Пересчитаю.» | "Martha's total is right. I'll add it up again." | |
 | FB-KIT02-N1 | Н: строка керосина | «Цены лавки я прочла до конца?» | "Did I read the shop prices to the end?" | словарь |
 | FB-KIT02-N2 | Н и С: неверная сумма кассы (без цены — ошибка счёта, spec 5.2 v2) | «Пересчитаю.» | "I'll count again." | |
-| FB-LIV01-E1 | `LIV-01`, Л: изразец не в своё гнездо | «Кайма не сходится. Этому изразцу — в другое гнездо.» | "The border doesn't line up. This tile belongs in another socket." | |
+| FB-LIV01-E1 | `LIV-01`, Л: изразец не в своё гнездо | «Узор рамки не сходится. Этому изразцу — в другое гнездо.» | "The frame pattern doesn't line up. This tile belongs in another socket." | |
 | FB-LIV01-H1 | С: осколок от другой печи | «Не встаёт. Глазурь чужая — от другой печи.» | "It won't sit. The glaze is wrong — from another stove." | |
-| FB-LIV02-E1 | `LIV-02`, Л: этап 1 по убыванию | «Сбилось на первом шаге. Пластинка в центре говорит, откуда начинать.» | "Wrong from the first step. The little plate in the middle says where to begin." | |
+| FB-LIV02-E1 | `LIV-02`, Л: этап 1 по убыванию | «Сбилось на первом шаге. Точки на стенках говорят, с какой начинать.» | "Wrong from the first step. The dots on the walls say which one comes first." | |
 | FB-LIV02-E2 | Л: этап 2, знаки в порядке сдвига | «Числа верные, но не по порядку. Посмотрю, куда указывает стрелка над каждым колёсиком.» | "Right numbers, wrong order. I'll look where the arrow above each wheel points." | словарь |
 | FB-LIV02-E3 | Л: этап 2, точки со стрелок | «Точки — для стенок. Для колёсиков — знаки.» | "The dots are for the walls. The wheels want the signs." | |
 | FB-LIV02-N1 | Н: этап 2 | «Над колёсиками стрелки. Куда они смотрят?» | "There are arrows above the wheels. Where do they point?" | |
@@ -963,7 +1008,7 @@ LEGACY-ключи старой доски — 11.2.
 | FB-STUDY02-E1 | `STUDY-02`, Л | «Сбилось на шаге {step}. На эскизе он другой.» | "It went wrong at step {step}. The sketch shows something else." | на Н и С проверка — на клюве (ЛД 3.8), реплика `FB-GEN-01` |
 | FB-HALL01-E1 | `HALL-01`, Л: якорь зубцами вверх | «Колёса не цепляются: якорь стоит зубцами вверх.» | "The wheels won't catch: the anchor's teeth are pointing up." | словарь |
 | FB-HALL01-E2 | Л: груз не на метке | «Маятник качается, но сбивается: груз не там.» | "The pendulum swings, then falters: the bob's in the wrong place." | |
-| FB-HALL01-E3 | Л: заведено одно отверстие | «Часы идут, но не бьют. Второй завод — для боя — пустой.» | "The clock's going but won't strike. The second winding — for the chime — is empty." | словарь |
+| FB-HALL01-E3 | Л: заведено одно отверстие | «Часы идут, но не бьют. Второй завод — для боя — пустой.» | "The clock's going but won't strike. The second winding — for the strike — is empty." | словарь |
 | FB-HALL01-E4 | Л: на 12 часовая стрелка | «Не та стрелка. На рисунке — с совой.» | "Wrong hand. The drawing shows the one with the owl." | рисунок — оборот записки |
 | FB-HALL01-N1 | Н и С: механизм | «Не идёт.» | "It won't go." | |
 | FB-HALL01-N2 | Н и С: груз не там | «Тикает и останавливается.» | "It ticks, then stops." | |
@@ -975,7 +1020,7 @@ LEGACY-ключи старой доски — 11.2.
 | FB-CASE01-T3 | Л: улика не о том, версия Марты | «Марта говорит о дожде и о пальто. Что я записала о них?» | "Martha's talking about the rain and the coat. What did I note about those?" | |
 | FB-CASE01-T4 | Л: то же, Вероника | «Вероника говорит о его планах. Что Тарн собирался делать дальше?» | "Veronica's talking about his plans. What was Tarn meaning to do next?" | |
 | FB-CASE01-T5 | Л: то же, Феликс | «Феликс говорит о тропе к мосткам. Что я там видела?» | "Felix is talking about the path to the pier. What did I see there?" | |
-| FB-CASE01-T6 | С: Юлиан, одной улики мало (первая ошибка) | «Одного этого мало. Что ещё я знаю о том вечере в кабинете?» | "That alone isn't enough. What else do I know about that evening in the study?" | дальше `FB-CASE01-N` |
+| FB-CASE01-T6 | С: Юлиан, против фразы б — один дневник `CL-DIARY-LAST` (первая ошибка); `CL-BED` одна принимается (v2.1 Д2) | «Одного этого мало. Что ещё я знаю о том вечере в кабинете?» | "That alone isn't enough. What else do I know about that evening in the study?" | дальше `FB-CASE01-N` |
 | FB-CASE01-P1 | Л: неверен абзац 1 | «В абзаце о пальто что-то не так. Перечитаю, что видела на мостках.» | "Something's wrong in the part about the coat. I'll reread what I saw on the pier." | |
 | FB-CASE01-P3 | Л: неверен абзац 3 | «В абзаце о чае и письме что-то не так.» | "Something's wrong in the part about the tea and the letter." | |
 | FB-CASE01-N | Н, С: любая ошибка | «Не сходится.» | "That doesn't hold." | |
@@ -993,13 +1038,13 @@ LEGACY-ключи старой доски — 11.2.
 | REACT-KIT01-2 | story · thoughtful | «Пока Марта ходила на пустой звонок, чайник стоял один. Мне это не нравится.» | "While Martha answered an empty bell, the teapot stood alone. I don't like that." | |
 | REACT-KIT01-3 | after_errors · calm | «Провода победили меня дважды. На третий раз — я их.» | "The wires beat me twice. The third time, I beat them." | |
 | REACT-KIT02-1 | clean · surprised | «Одна статья не сходится — и я её нашла. Лучшая минута в моей работе.» | "One entry doesn't add up — and I found it. The best minute in my line of work." | |
-| REACT-KIT02-2 | story · thoughtful | «Пятьдесят крон в неделю — и вместо имени метка. Кому Тарн платит так тихо?» | "Fifty crowns a week — and a mark instead of a name. Who is Tarn paying so quietly?" | словарь |
+| REACT-KIT02-2 | story · thoughtful | «Деньги в письме каждую неделю — и вместо имени метка. Кому Тарн платит так тихо?» | "Money in a letter every week — and a mark instead of a name. Who is Tarn paying so quietly?" | словарь |
 | REACT-KIT02-3 | after_errors · calm | «Дочь счетовода — и запуталась в кухонной книге. Хорошо, что Марта не видела.» | "An accountant's daughter, tangled in a kitchen ledger. Good thing Martha didn't see." | |
-| REACT-LIV01-1 | clean · calm | «Панно целое. Эти знаки я уже видела — на воротах.» | "The panel's whole. I've seen these signs before — on the gateposts." | |
+| REACT-LIV01-1 | clean · calm | «Рамка изразцов снова целая. Эти знаки я уже видела — на воротах.» | "The tile frame is whole again. I've seen these signs before — on the gateposts." | |
 | REACT-LIV01-2 | story · thoughtful | «Знак, число, цвет, сторона. Тарн придумал свой язык. Для кого?» | "Sign, number, colour, direction. Tarn invented a language. For whom?" | |
 | REACT-LIV01-3 | after_errors · calm | «Изразцы на месте. Не с первого раза — зато все.» | "The tiles are in. Not first time — but every one." | |
 | REACT-LIV02-1 | clean · surprised | «Груз маятника — в шкатулке для безделушек. Тарн, вы неисправимы.» | "A pendulum bob in a trinket box. Tarn, you're incorrigible." | |
-| REACT-LIV02-2 | story · thoughtful | «Этот секрет он когда-то показывал дочери. Знает ли она, что в шкатулке теперь?» | "He once showed this secret to his daughter. Does she know what's in the box now?" | ответ — `HOOK-004` |
+| REACT-LIV02-2 | story · thoughtful | «"В. и шкатулка" — девочка на снимке. Вероника? Знает ли она, что было в шкатулке теперь?» | "'V. and the box' — the girl in the photo. Veronica? Does she know what the box was holding now?" | v2.1 Д10: «В.» — догадка вопросом; ответ — `HOOK-004` |
 | REACT-LIV02-3 | after_errors · calm | «Три замка в одной шкатулке. Попыток я насчитала больше.» | "Three locks in one box. I counted more attempts than that." | |
 | REACT-LIV03-1 | clean · calm | «Хорошая ретушь. Но не безупречная.» | "Good retouching. But not flawless." | |
 | REACT-LIV03-2 | story · thoughtful | «Кого убрали со снимка мастерской? И кто об этом попросил?» | "Who was taken out of the workshop photo? And who asked for it?" | |
@@ -1066,7 +1111,7 @@ LEGACY-ключи старой доски — 11.2.
 | HINT-NAV-DIN01-R | готовность | «Для этого замка у меня всё есть.» | "I have everything for this lock." | |
 | HINT-NAV-DIN01-M | не хватает (нет `CL-STUDY-CUP`) | «Мне не хватает одной чашки. Где Тарн пил свой чай?» | "One cup's missing. Where did Tarn drink his tea?" | |
 | HINT-NAV-STUDY01-A1 | `STUDY-01`, область 1 | «Чашка Тарна пахла горько. Это надо сохранить.» | "Tarn's cup smelt bitter. That should be kept." | |
-| HINT-NAV-STUDY01-A2 | область 2 | «Горький осадок. В доме есть врач — пусть потом посмотрит.» | "A bitter residue. There's a doctor in the house — he can look at it later." | |
+| HINT-NAV-STUDY01-A2 | область 2 | «Горький осадок. Сохранить бы его — пусть потом посмотрит знающий человек.» | "A bitter residue. I should keep it — for someone who knows to look at later." | |
 | HINT-NAV-STUDY01-P1 | точно 1 | «Осадок в чашке Тарна. Нужна чистая баночка.» | "The residue in Tarn's cup. I need a clean jar." | |
 | HINT-NAV-STUDY01-P2 | точно 2 | «Осадок есть и в чашке, и в чайнике на кухне. Хватит одной пробы.» | "There's residue in the cup and in the kitchen teapot. One sample will do." | |
 | HINT-NAV-STUDY01-R | готовность | «Баночка у меня. Осталось взять пробу.» | "I have the jar. Now to take the sample." | |
