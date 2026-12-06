@@ -113,8 +113,9 @@ def borders(pl: np.ndarray, wrap: bool):
     return a, b
 
 
-def _shear_cols(H: int, W: int, t: float, wrap: bool):
-    sh = np.round((np.arange(H) - H / 2.0) * math.tan(math.radians(t))).astype(int)
+def _shear_cols(H: int, W: int, t: float, wrap: bool, yc: float | None = None):
+    yc = H / 2.0 if yc is None else yc
+    sh = np.round((np.arange(H) - yc) * math.tan(math.radians(t))).astype(int)
     cols = np.arange(W)[None, :] + sh[:, None]
     return cols % W if wrap else np.clip(cols, 0, W - 1)
 
@@ -122,10 +123,21 @@ def _shear_cols(H: int, W: int, t: float, wrap: bool):
 def find_lines(E: np.ndarray, ppd_v: float, c: dict, wrap: bool) -> list[dict]:
     """Straight near-vertical lines through the border pixels E.
     Returns [{x0, x1 (columns at y0, y1), y0, y1, fill, resid, tilt}] in image pixels."""
-    H, W = E.shape
     rows = np.nonzero(E.any(1))[0]
     if not len(rows):
         return []
+    if rows[0] > 0 or rows[-1] < E.shape[0] - 1:
+        # only the rows with borders (the shear is about the middle row of the whole image: keep it)
+        return find_lines_rows(E, int(rows[0]), int(rows[-1]) + 1, ppd_v, c, wrap)
+    return find_lines_rows(E, 0, E.shape[0], ppd_v, c, wrap)
+
+
+def find_lines_rows(E: np.ndarray, r0: int, r1: int, ppd_v: float, c: dict, wrap: bool) -> list[dict]:
+    """find_lines on the rows r0 … r1 of E (coordinates stay those of the whole image)."""
+    Hfull, W = E.shape
+    E = E[r0:r1]
+    H = E.shape[0]
+    yc = Hfull / 2.0 - r0               # the shear centre in the sub-image
     min_len = int(round(float(c["min_len_deg"]) * ppd_v))
     gap = max(1, int(round(float(c["gap_deg"]) * ppd_v)))
     tol = int(c["tol_px"])
@@ -133,10 +145,10 @@ def find_lines(E: np.ndarray, ppd_v: float, c: dict, wrap: bool) -> list[dict]:
     Ei = E.astype(np.uint8)
     found = []
     for t in np.arange(-tmax, tmax + 1e-6, float(c["tilt_step_deg"])):
-        cols = _shear_cols(H, W, t, wrap)
+        cols = _shear_cols(H, W, t, wrap, yc)
         Es = np.take_along_axis(Ei, cols, axis=1)
         if not wrap:
-            sh_ok = (np.arange(W)[None, :] + np.round((np.arange(H) - H / 2.0) * math.tan(math.radians(t))).astype(int)[:, None])
+            sh_ok = (np.arange(W)[None, :] + np.round((np.arange(H) - yc) * math.tan(math.radians(t))).astype(int)[:, None])
             Es = Es * ((sh_ok >= 0) & (sh_ok < W))
         Ed = ndimage.maximum_filter1d(Es, 2 * tol + 1, axis=1, mode="wrap" if wrap else "constant").astype(bool)
         Ec = ndimage.binary_closing(Ed, structure=np.ones((gap + 1, 1), bool))
@@ -158,8 +170,8 @@ def find_lines(E: np.ndarray, ppd_v: float, c: dict, wrap: bool) -> list[dict]:
     found.sort(key=lambda f: -f[0])
     out: list[dict] = []
     for _n, t, x, y0, y1, fill, tt in found:
-        xa = x + (y0 - H / 2.0) * tt
-        xb = x + (y1 - H / 2.0) * tt
+        xa = x + (y0 - yc) * tt
+        xb = x + (y1 - yc) * tt
         dup = False
         for o in out:
             if min(y1, o["y1"]) - max(y0, o["y0"]) > 0.3 * min(y1 - y0, o["y1"] - o["y0"]):
@@ -173,7 +185,7 @@ def find_lines(E: np.ndarray, ppd_v: float, c: dict, wrap: bool) -> list[dict]:
             continue
         # straightness: the nearest border pixel of every row against the line
         ys = np.arange(y0, y1)
-        xl = x + (ys - H / 2.0) * tt
+        xl = x + (ys - yc) * tt
         offs = np.arange(-tol, tol + 1)
         idx = np.round(xl).astype(int)[:, None] + offs[None, :]
         idx = idx % W if wrap else np.clip(idx, 0, W - 1)
@@ -186,7 +198,7 @@ def find_lines(E: np.ndarray, ppd_v: float, c: dict, wrap: bool) -> list[dict]:
         resid = float(np.sqrt(np.mean((pos - pos.mean()) ** 2)))
         out.append({"x0": float(xa), "x1": float(xb), "y0": int(y0), "y1": int(y1), "fill": fill, "resid": resid,
                     "tilt": float(t)})
-    return [o for o in out if o["resid"] <= float(c["resid_max_px"])]
+    return [dict(o, y0=o["y0"] + r0, y1=o["y1"] + r0) for o in out if o["resid"] <= float(c["resid_max_px"])]
 
 
 def _side_frac(M: np.ndarray, ln: dict, off0: int, off1: int, wrap: bool) -> float:
