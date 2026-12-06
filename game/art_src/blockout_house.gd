@@ -741,7 +741,15 @@ func _shell() -> void:
 	box(Vector3(0, 3.9, -71.1), Vector3(4.0, 0.25, 2.0), SLATE)
 	box(Vector3(0, 3.6, -71.7), Vector3(0.24, 0.34, 0.24), LAMP, 0.0, false, 2.2)
 	gable(Vector3(-10.25, 7.0, -62.5), 19.6, 10.1, 3.0, SLATE, 0.0)
-	gable(Vector3(13, 7.5, -64), 40.6, 8.6, 4.7, SLATE, 0.0)   # r25: ridge 12.2 m (decision D2)
+	# r25 (D2/D3): wing roof ridge 12.2 m, hipped south end = gable to the ridge end + square pyramid there
+	gable(Vector3(13, 7.5, -66.175), 36.25, 8.6, 4.7, SLATE, 0.0)
+	var wing_hip := CylinderMesh.new()
+	wing_hip.bottom_radius = 0.7071
+	wing_hip.top_radius = 0.0
+	wing_hip.height = 1.0
+	wing_hip.radial_segments = 4
+	wing_hip.rings = 1
+	_mesh(wing_hip, Transform3D(Basis.from_scale(Vector3(8.6, 4.7, 8.6)) * Basis(Vector3.UP, deg_to_rad(45)), Vector3(13, 9.85, -48.05)), SLATE)
 	_window_col(9.0, -70, -57, 5.8, 3, [])
 	cyl(Vector3(-5.35, 0.9, -53.15), 0.06, 6.1, STONE_DARK.darkened(0.2), false, 8)
 	var bar := Vector3(-4.95, 0, -52.55)

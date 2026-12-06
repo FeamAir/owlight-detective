@@ -1129,7 +1129,15 @@ func _house() -> void:
 	anchor("HS-ALLEY-BARREL", bar + Vector3(0, 0.55, 0), ["VP-ALLEY-1"], 0.55)
 	# east wing (Tarn's study) projects south along the forecourt
 	box(Vector3(13, 3.75, -64), Vector3(8, 7.5, 40), PLASTER)
-	gable(Vector3(13, 7.5, -64), 40.6, 8.6, 4.7, SLATE, 0.0)   # r25: ridge 12.2 m (decision D2)
+	# r25 (D2/D3): wing roof ridge 12.2 m, hipped south end = gable to the ridge end + square pyramid there
+	gable(Vector3(13, 7.5, -66.175), 36.25, 8.6, 4.7, SLATE, 0.0)
+	var wing_hip := CylinderMesh.new()
+	wing_hip.bottom_radius = 0.7071
+	wing_hip.top_radius = 0.0
+	wing_hip.height = 1.0
+	wing_hip.radial_segments = 4
+	wing_hip.rings = 1
+	_mesh(wing_hip, Transform3D(Basis.from_scale(Vector3(8.6, 4.7, 8.6)) * Basis(Vector3.UP, deg_to_rad(45)), Vector3(13, 9.85, -48.05)), SLATE)
 	_window_col(9.0, -70, -57, 2.5, 3, [0])
 	_window_col(9.0, -70, -57, 5.8, 3, [])
 	# study terrace: stone platform, railing, glass double door (HS-ALLEY-TERRACE)
