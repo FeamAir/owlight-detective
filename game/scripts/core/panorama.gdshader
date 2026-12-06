@@ -11,6 +11,8 @@ uniform float cam_pitch = 0.0;    // radians
 uniform float tan_half = 0.4;     // tan(vfov/2)
 uniform float aspect = 2.2;
 uniform float pannini_d = 0.0;    // generalized Pannini d (0 = rectilinear) — PanoMath.view_projection / screen_to_dir
+uniform float pannini_s = 0.0;    // vertical squeeze s (PanoMath.view_mode): Y = tan θ · ((1 − s)·S + s / cos φ)
+uniform bool pitch_shift = false; // level camera, the pitch moves the image (PanoMath.view_mode "shift")
 uniform float dim = 0.0;          // 0..1 darkening (dialogue background)
 uniform float blur = 0.0;         // blur radius in uv units (dialogue background)
 
@@ -79,19 +81,31 @@ float lamp_glow(vec2 yp, vec4 lamp) {
 
 void fragment() {
 	vec2 ndc = vec2(UV.x * 2.0 - 1.0, 1.0 - UV.y * 2.0);
-	vec3 f = vec3(sin(cam_yaw) * cos(cam_pitch), sin(cam_pitch), -cos(cam_yaw) * cos(cam_pitch));
+	float cp = pitch_shift ? 0.0 : cam_pitch;
+	vec3 f = vec3(sin(cam_yaw) * cos(cp), sin(cp), -cos(cam_yaw) * cos(cp));
 	vec3 r = vec3(cos(cam_yaw), 0.0, sin(cam_yaw));
 	vec3 u = cross(r, f);
 	vec2 pp = vec2(ndc.x * tan_half * aspect, ndc.y * tan_half);   // point on the projection plane
+	if (pitch_shift) {
+		pp.y += tan(cam_pitch);
+	}
 	vec3 d;
-	if (pannini_d > 0.0) {
-		// inverse Pannini (PanoMath._pannini_inv): azimuth from X, then height tan θ = Y / S
-		float k = pp.x * pp.x / ((pannini_d + 1.0) * (pannini_d + 1.0));
-		float c = (-k * pannini_d + sqrt(1.0 + k * (1.0 - pannini_d * pannini_d))) / (k + 1.0);
-		c = clamp(c, -1.0, 1.0);
+	if (pannini_d > 0.0 || pannini_s > 0.0) {
+		// inverse Pannini (PanoMath._pannini_inv): azimuth from X, then height tan θ = Y / Sy
+		float c;
+		float S;
+		if (pannini_d > 0.0) {
+			float k = pp.x * pp.x / ((pannini_d + 1.0) * (pannini_d + 1.0));
+			c = (-k * pannini_d + sqrt(1.0 + k * (1.0 - pannini_d * pannini_d))) / (k + 1.0);
+			c = clamp(c, -1.0, 1.0);
+			S = (pannini_d + 1.0) / (pannini_d + c);
+		} else {
+			c = 1.0 / sqrt(1.0 + pp.x * pp.x);
+			S = 1.0 / c;
+		}
 		float sn = sign(pp.x) * sqrt(max(1.0 - c * c, 0.0));
-		float S = (pannini_d + 1.0) / (pannini_d + c);
-		d = normalize(f * c + r * sn + u * (pp.y / S));
+		float Sy = (1.0 - pannini_s) * S + pannini_s / max(c, 1e-4);
+		d = normalize(f * c + r * sn + u * (pp.y / Sy));
 	} else {
 		d = normalize(f + r * pp.x + u * pp.y);
 	}

@@ -48,6 +48,7 @@ var show_debug := false
 var shimmer := false
 
 var _mat: ShaderMaterial
+var _mode := PanoMath.view_mode(null)   # per-viewpoint projection (set_projection; viewpoints.yaml projection)
 var _rect: ColorRect
 var _overlay: Control
 var _relief: ReliefLayer          # signs carved in the painted stone (SignDraw.relief)
@@ -328,6 +329,8 @@ func _process(delta: float) -> void:
 		var pv := projection()
 		_mat.set_shader_parameter("tan_half", tan(deg_to_rad(pv.x) * 0.5))
 		_mat.set_shader_parameter("pannini_d", pv.y)
+		_mat.set_shader_parameter("pannini_s", float(_mode["s"]))
+		_mat.set_shader_parameter("pitch_shift", bool(_mode["shift"]))
 		_mat.set_shader_parameter("aspect", sz.x / sz.y)
 	_overlay.queue_redraw()
 	_relief.queue_redraw()
@@ -370,7 +373,13 @@ func _gui_input(ev: InputEvent) -> void:
 			var d: Vector2 = ev.position - _touch_last
 			yaw = PanoMath.wrap_yaw(yaw - d.x * deg_per_px)
 			var over := absf(pitch) > PITCH_LIMIT
-			pitch = clampf(pitch + d.y * deg_per_px * (0.3 if over else 1.0), -PITCH_LIMIT - 8.0, PITCH_LIMIT + 8.0)
+			var k := 0.3 if over else 1.0
+			if bool(_mode["shift"]):
+				# level camera: the image moves by Δ tan(pitch) — the picture stays under the finger at any pitch
+				var tpx := 2.0 * tan(deg_to_rad(projection().x) * 0.5) / maxf(size.y, 1.0)
+				pitch = clampf(rad_to_deg(atan(tan(deg_to_rad(pitch)) + d.y * tpx * k)), -PITCH_LIMIT - 8.0, PITCH_LIMIT + 8.0)
+			else:
+				pitch = clampf(pitch + d.y * deg_per_px * k, -PITCH_LIMIT - 8.0, PITCH_LIMIT + 8.0)
 			var dt := maxf(get_process_delta_time(), 1.0 / 120.0)
 			_last_drag_v = _last_drag_v.lerp(Vector2(-d.x, d.y) * deg_per_px / dt, 0.5)
 		_touch_last = ev.position
@@ -384,7 +393,7 @@ func _gui_input(ev: InputEvent) -> void:
 ## up, down} in degrees) — so a big zone (the fountain) does not swallow what stands behind it (the house).
 func pick(pos: Vector2) -> Dictionary:
 	var pv := projection()
-	var d := PanoMath.screen_to_dir(pos, size, yaw, pitch, pv.x, pv.y)
+	var d := PanoMath.screen_to_dir(pos, size, yaw, pitch, pv.x, pv.y, _mode["s"], _mode["shift"])
 	var yp := PanoMath.yaw_pitch_from(d)
 	var min_r := MIN_TOUCH_UNITS / PanoMath.px_per_degree_centre(size, pv.x)
 	var best := {"type": "none", "id": "", "index": -1, "yaw": yp.x, "pitch": yp.y}
@@ -445,13 +454,29 @@ static func zone_hit(h: Dictionary, yp: Vector2, min_r: float) -> Vector2:
 
 func screen_pos(y: float, p: float) -> Dictionary:
 	var pv := projection()
-	return PanoMath.dir_to_screen(PanoMath.dir_from(y, p), size, yaw, pitch, pv.x, pv.y)
+	return PanoMath.dir_to_screen(PanoMath.dir_from(y, p), size, yaw, pitch, pv.x, pv.y, _mode["s"], _mode["shift"])
 
 
 ## The projection drawn now: Vector2(effective vfov, Pannini d) of PanoMath.view_projection — the shader, taps and
 ## every layer over the panorama use this one.
 func projection() -> Vector2:
-	return PanoMath.view_projection(size, vfov)
+	var pv := PanoMath.view_projection(size, vfov)
+	if float(_mode["d"]) >= 0.0:
+		pv.y = float(_mode["d"])
+	return pv
+
+
+## The viewpoint's projection (viewpoints.yaml `projection`, PanoMath.view_mode); null / {} — the game's variant.
+## Called while the screen is faded between viewpoints (explore_screen._load_vp), so the switch is never seen.
+func set_projection(proj: Variant) -> void:
+	_mode = PanoMath.view_mode(proj)
+
+
+## {d, s, shift} of the projection in use (debug, tests).
+func projection_mode() -> Dictionary:
+	var m := _mode.duplicate()
+	m["d"] = projection().y
+	return m
 
 
 ## Half of the horizontal field of view, degrees (effects pick their sectors in view by it).
@@ -589,7 +614,7 @@ func sprite_mesh(cy: float, cp: float, w: float, h: float, grow_up: float = 1.0)
 	for j in ny + 1:
 		for i in nx + 1:
 			var uv := Vector2(float(i) / nx, float(j) / ny)
-			var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, pv.x, pv.y)
+			var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, pv.x, pv.y, _mode["s"], _mode["shift"])
 			var good := PanoMath.on_screen(s, size, margin)
 			ok.append(good)
 			pts.append(s["pos"] if good else Vector2.ZERO)
@@ -702,7 +727,7 @@ static func wallclock_hands(hhmm: String) -> Vector2:
 ## A point of a sprite frame (image uv) on screen, or null when it is behind the camera or far off the screen.
 func _frame_point(fr: Dictionary, uv: Vector2) -> Variant:
 	var pv := projection()
-	var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, pv.x, pv.y)
+	var s := PanoMath.dir_to_screen(PanoMath.sprite_dir(fr, uv), size, yaw, pitch, pv.x, pv.y, _mode["s"], _mode["shift"])
 	return s["pos"] if PanoMath.on_screen(s, size, maxf(size.x, size.y)) else null
 
 
@@ -920,7 +945,7 @@ func _cone_points(cy: float, cp: float, radius_deg: float) -> PackedVector2Array
 	for i in 41:
 		var th := TAU * i / 40.0
 		var d := c * cos(rho) + (t1 * cos(th) + t2 * sin(th)) * sin(rho)
-		var s := PanoMath.dir_to_screen(d, size, yaw, pitch, pv.x, pv.y)
+		var s := PanoMath.dir_to_screen(d, size, yaw, pitch, pv.x, pv.y, _mode["s"], _mode["shift"])
 		if not s["visible"]:
 			return PackedVector2Array()
 		pts.append(s["pos"])

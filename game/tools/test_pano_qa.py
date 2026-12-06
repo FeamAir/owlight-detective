@@ -286,6 +286,37 @@ class PanoViewTest(unittest.TestCase):
         xs, _ = pv.dir_to_screen(v, 30.0, 0.0)
         self.assertLess(float(np.ptp(xs)), 1e-6)
 
+    def test_street_mode_level_camera(self):
+        """Decision 52: the street viewpoints have their own projection; level camera keeps verticals at any pitch,
+        and the tools and data_build's touch rule draw the same mapping as the game."""
+        street = pv.mode_of("VP-ALLEY-1")
+        self.assertEqual(street, {"d": 0.5, "s": 0.3, "shift": True})
+        self.assertEqual(pv.mode_of("VP-GATE-2"), {"d": pv.PANNINI_D, "s": 0.0, "shift": False})
+        for cp in (0.0, 20.0, -15.0):
+            d = pv.view_dirs(60.0, cp, scale=0.1, mode=street)
+            x, y = pv.dir_to_screen(d, 60.0, cp, scale=0.1, mode=street)
+            hh, ww = d.shape[:2]
+            gx, gy = np.meshgrid(np.arange(ww), np.arange(hh))
+            np.testing.assert_allclose(x, gx, atol=1e-6)
+            np.testing.assert_allclose(y, gy, atol=1e-6)
+        v = pv.dir_from(np.full(5, 85.0), np.linspace(-20, 35, 5))
+        xs, _ = pv.dir_to_screen(v, 60.0, 20.0, mode=street)
+        self.assertLess(float(np.ptp(xs)), 1e-6, "verticals stay vertical at pitch +20")
+        xt, _ = pv.dir_to_screen(v, 60.0, 20.0)
+        self.assertGreater(float(np.ptp(xt)), 5.0, "…while the turned camera leans them")
+        import data_build as db
+        for proj in (None, {"pannini": 0.5, "squeeze": 0.3, "pitch": "shift"}):
+            db._set_mode(proj)
+            pts = np.array([[100.0, 80.0], [800.0, 360.0], [1500.0, 650.0]])
+            for cp in (0.0, 20.0):
+                back, vis = db._to_screen(db._screen_dirs(pts, 40.0, cp), 40.0, cp)
+                self.assertTrue(vis.all())
+                np.testing.assert_allclose(back, pts, atol=1e-6)
+            m = pv.mode_of("VP-ALLEY-1" if proj else "VP-GATE-2")
+            dd = db._screen_dirs(pts, 40.0, 20.0)
+            sx, sy = pv.dir_to_screen(dd, 40.0, 20.0, size=db.TOUCH_SIZE, mode=m)
+            np.testing.assert_allclose(np.stack([sx + 0.5, sy + 0.5], -1), pts, atol=1e-4)
+
 
 def _sky(h=300, w=400, seed=5):
     """Plain sky: a soft gradient, JPEG-like noise."""

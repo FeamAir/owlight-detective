@@ -359,10 +359,11 @@ def cuts_frames(P: np.ndarray, G: pg.Geo, c: dict) -> list[dict]:
     W = P.shape[1]
     ok = allowed_mask(G, float(c["margin_deg"]), W)
     sc = float(c["frame_scale"])
+    mode = pv.mode_of(G.vp)                      # the viewpoint's projection, as in the game (decision 52)
     out = []
     for fp in c["frame_pitch_deg"]:
         for yaw in pv.frames(float(c["frame_step_deg"])):
-            d = pv.view_dirs(yaw, float(fp), scale=sc)
+            d = pv.view_dirs(yaw, float(fp), scale=sc, mode=mode)
             okf = pv.sample(ok, d, nearest=True)
             if not okf.any():
                 continue
@@ -508,14 +509,15 @@ def sheet(res: dict, out: Path, only_bad: bool = True, limit: int = 30) -> int:
         P = res["_P"][k["vp"]]
         pm = (k["pitch_top"] + k["pitch_bot"]) / 2.0
         cam_p = float(k.get("cam", (0.0, 0.0))[1]) if k.get("cam") else 0.0
-        d = pv.view_dirs(k["yaw"], cam_p, scale=0.5)
+        mode = pv.mode_of(k["vp"])
+        d = pv.view_dirs(k["yaw"], cam_p, scale=0.5, mode=mode)
         img = pv.sample(P, d)
         Hh, Ww = img.shape[:2]
         ppd = Hh / pv.VFOV
         dt = pv.dir_from(np.array([k["yaw"]]), np.array([k["pitch_top"]]))
         db = pv.dir_from(np.array([k["yaw"]]), np.array([k["pitch_bot"]]))
-        xt, yt = pv.dir_to_screen(dt, k["yaw"], cam_p, scale=0.5)
-        xb, yb = pv.dir_to_screen(db, k["yaw"], cam_p, scale=0.5)
+        xt, yt = pv.dir_to_screen(dt, k["yaw"], cam_p, scale=0.5, mode=mode)
+        xb, yb = pv.dir_to_screen(db, k["yaw"], cam_p, scale=0.5, mode=mode)
         cx, cy = Ww / 2.0, (float(yt[0]) + float(yb[0])) / 2.0 if np.isfinite(yt[0]) else Hh / 2.0
         half = int(15 * ppd)
         x0, x1 = int(max(0, cx - half)), int(min(Ww, cx + half))

@@ -381,84 +381,53 @@ viewpoints:
     heading: 180.0
     interior: true
     map:
-      u: 0.6042
-      v: 0.0726
+      u: 0.5778
+      v: 0.083
     anchors:
       HS-LIV-ALBUM:
-        yaw: 80.5
-        pitch: -5.5
-        size_deg: 5.2
+        yaw: 88.0
+        pitch: -7.3
+        size_deg: 7.0
       HS-LIV-BELLCORD:
-        yaw: 33.9
-        pitch: 5.1
-        size_deg: 12.5
+        yaw: 16.4
+        pitch: 8.0
+        size_deg: 19.4
       HS-LIV-BOX:
-        yaw: 347.8
-        pitch: 8.6
-        size_deg: 9.1
+        yaw: 308.5
+        pitch: 8.4
+        size_deg: 8.9
       HS-LIV-FIREPLACE:
-        yaw: 0.0
-        pitch: -12.3
-        size_deg: 33.9
+        yaw: 318.0
+        pitch: -13.8
+        size_deg: 37.8
       HS-LIV-FRAME:
-        yaw: 80.9
-        pitch: 1.4
-        size_deg: 5.6
+        yaw: 88.2
+        pitch: 1.8
+        size_deg: 7.4
       HS-LIV-MIRROR:
-        yaw: 13.0
-        pitch: 9.0
-        size_deg: 7.8
+        yaw: 329.6
+        pitch: 12.2
+        size_deg: 10.5
       HS-LIV-ORANGERY:
-        yaw: 140.0
-        pitch: -13.2
-        size_deg: 38.9
+        yaw: 198.4
+        pitch: -9.0
+        size_deg: 27.1
       HS-LIV-POKER:
-        yaw: 340.9
-        pitch: -19.1
-        size_deg: 11.9
+        yaw: 300.5
+        pitch: -16.3
+        size_deg: 14.5
       HS-LIV-SALON:
-        yaw: 102.5
-        pitch: -3.4
-        size_deg: 16.3
+        yaw: 121.5
+        pitch: -4.4
+        size_deg: 21.0
       exit:VP-LIV-1>VP-HALL-1:
-        yaw: 319.2
-        pitch: -24.0
-        size_deg: 21.4
-    floor:
-      page: f1
-      u: 0.2857
-      v: 0.1878
-  VP-LIV-2:
-    heading: 270.0
-    interior: true
-    map:
-      u: 0.5306
-      v: 0.0849
-    anchors:
-      HS-LIV-ALBUM:
-        yaw: 0.0
-        pitch: -17.0
-        size_deg: 16.0
-      HS-LIV-FRAME:
-        yaw: 0.0
-        pitch: 4.1
-        size_deg: 16.2
-      HS-LIV-ORANGERY:
-        yaw: 148.1
-        pitch: -4.6
-        size_deg: 14.2
-      HS-LIV-SALON:
-        yaw: 79.1
-        pitch: -7.6
-        size_deg: 35.4
-      exit:VP-LIV-2>VP-LIV-1:
-        yaw: 166.2
+        yaw: 286.1
         pitch: -24.2
         size_deg: 18.0
     floor:
       page: f1
-      u: 0.1343
-      v: 0.2143
+      u: 0.2314
+      v: 0.2102
   VP-PATH-1:
     heading: 238.0
     interior: false

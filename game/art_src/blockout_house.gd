@@ -118,7 +118,7 @@ const ROOMS := {
 
 # viewpoints: position (x, z) on the floor — the eye is EYE above F (hvp) and the transition marks are placed from it
 const VP_POS := {
-	"VP-HALL-1": Vector2(0.0, -74.6), "VP-CORR-1": Vector2(10.0, -59.4), "VP-LIV-1": Vector2(-6.5, -82.3),
+	"VP-HALL-1": Vector2(0.0, -74.6), "VP-CORR-1": Vector2(10.0, -59.4), "VP-LIV-1": Vector2(-8.4, -81.2),   # spec v2.1 B.1: middle of the room, a step towards the fireplace axis
 	"VP-DIN-1": Vector2(-6.2, -75.2), "VP-KIT-1": Vector2(-7.4, -61.3),
 	"VP-STUDY-1": Vector2(12.8, -51.0), "VP-STUDY-2": Vector2(15.1, -49.45),
 }
@@ -1244,8 +1244,9 @@ func _living() -> void:
 	obox(Vector3(fx + 0.75, F + 0.09, face - 0.45), Vector3(0.26, 0.05, 0.26), Basis(Vector3.UP, 0.4), _mat(NEWSPRINT, 0.05))
 	obox(Vector3(fx + 0.68, F + 0.12, face - 0.38), Vector3(0.1, 0.02, 0.1), Basis(Vector3.UP, 0.8), _mat(IVORY.darkened(0.04), 0.05))
 	_obj = ""
-	# poker on its stand right of the hearth (IT-POKER)
-	var pk := Vector3(fx + 1.0, F, face - 0.3)
+	# poker on its stand beside the firewood basket, left of the hearth (IT-POKER): from VP-LIV-1 in the middle of the
+	# room the right side falls into the fireplace zone and the hall door mark
+	var pk := Vector3(fx - 1.75, F, face - 0.3)
 	_obj = "poker_stand"
 	cyl(pk, 0.09, 0.03, IRON, false, 10)
 	cyl(pk, 0.015, 0.78, IRON, false, 6)
@@ -1255,7 +1256,7 @@ func _living() -> void:
 	capsule(pk + Vector3(0.04, 0.05, 0), pk + Vector3(0.1, 0.1, 0.0), 0.01, _mat(IRON.lightened(0.15)))   # the hook
 	ellipsoid(pk + Vector3(0.06, 0.78, 0.02), Vector3(0.025, 0.035, 0.025), BRASS)
 	take_end()
-	anchor("HS-LIV-POKER", pk + Vector3(0.04, 0.45, 0), ["VP-LIV-1"], 0.35)
+	anchor("HS-LIV-POKER", pk + Vector3(0.04, 0.45, 0), ["VP-LIV-1"], 0.5)
 	# firewood basket left of the hearth: logs, and 4 tiles wrapped in newspaper (date visible in the close-up)
 	var bk := Vector3(fx - 1.25, F, face - 0.35)
 	_obj = "basket"
@@ -1341,8 +1342,8 @@ func _living() -> void:
 	# sofa and armchairs facing the fireplace (background: matte, darker)
 	box(Vector3(-6.6, F + 0.22, -83.3), Vector3(2.0, 0.44, 0.7), Color("#4B3A30"))
 	box(Vector3(-6.6, F + 0.6, -83.55), Vector3(2.0, 0.5, 0.16), Color("#4B3A30"), 0.0, false)
-	for az_ in [-80.4, -82.2]:
-		box(Vector3(-9.4, F + 0.22, az_), Vector3(0.75, 0.44, 0.75), Color("#45382E"))
+	for ac_ in [Vector2(-9.7, -80.0), Vector2(-9.9, -82.7)]:   # armchairs west of VP-LIV-1 (it stands in the middle)
+		box(Vector3(ac_.x, F + 0.22, ac_.y), Vector3(0.75, 0.44, 0.75), Color("#45382E"))
 	# salon double door (boundary) and the orangery glass door (swollen, П11) on the N wall
 	_casing("z", -84.0 + TX, -12.3, 1.5, 2.4, 0.01, WALNUT.darkened(0.2))
 	_obj = "salon_door"

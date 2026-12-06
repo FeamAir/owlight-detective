@@ -383,7 +383,7 @@ hotspots:
     action: {kind: line, line: DLG-STUDY-015}
   - id: HS-LIV-FIREPLACE
     vp: VP-LIV-1
-    pos: { yaw: 0, pitch: -12.3, size_deg: 33.9 }
+    pos: { yaw: 318, pitch: -13.8, size_deg: 37.8 }
     action:
       kind: closeup
       asset: cu_liv_fireplace
@@ -394,7 +394,7 @@ hotspots:
     on_first: {line: DLG-LIV-002, set: [seen.tiles_basket]}
   - id: HS-LIV-BOX
     vp: VP-LIV-1
-    pos: { yaw: 347.8, pitch: 8.6, size_deg: 9.1 }
+    pos: { yaw: 308.5, pitch: 8.4, size_deg: 8.9 }
     min_touch_dp: 56                  # QA m6: key small item — touch ≥ 56 dp
     priority: 2
     action:
@@ -409,19 +409,19 @@ hotspots:
     on_first: {line: DLG-LIV-004, question: Q-BOX}
   - id: HS-LIV-MIRROR
     vp: VP-LIV-1
-    pos: { yaw: 13, pitch: 9, size_deg: 7.8 }
+    pos: { yaw: 329.6, pitch: 12.2, size_deg: 10.5 }
     min_touch_dp: 56                  # QA m6: key small item — touch ≥ 56 dp
     priority: 2
     action: {kind: take, item: IT-HAND-MIRROR, line: DLG-LIV-007}
     only_if: {not_flag: taken.IT-HAND-MIRROR}
   - id: HS-LIV-POKER
     vp: VP-LIV-1
-    pos: { yaw: 340.9, pitch: -19.1, size_deg: 11.9 }
+    pos: { yaw: 300.5, pitch: -16.3, size_deg: 14.5 }
     action: {kind: take, item: IT-POKER, line: DLG-LIV-008}
     only_if: {not_flag: taken.IT-POKER}
   - id: HS-LIV-BELLCORD
     vp: VP-LIV-1
-    pos: { yaw: 33.9, pitch: 5.1, size_deg: 12.5 }
+    pos: { yaw: 16.4, pitch: 8, size_deg: 19.4 }
     action:
       kind: line
       line: DLG-LIV-013
@@ -432,7 +432,7 @@ hotspots:
         sound: bell_ring_far
   - id: HS-LIV-ALBUM
     vp: VP-LIV-1                         # v2.1-B.5
-    pos: { yaw: 80.5, pitch: -5.5, size_deg: 5.2 }
+    pos: { yaw: 88, pitch: -7.3, size_deg: 7 }
     # альбом на столике под рамкой: с VP-LIV-1 оба мелкие (5°) и в 7° друг над другом — граница касания посередине
     hit: { left: 7.5, right: 7.5, up: 3.45, down: 10.0 }
     action:
@@ -460,7 +460,7 @@ hotspots:
     on_first: {lines: [DLG-LIV-010]}
   - id: HS-LIV-FRAME
     vp: VP-LIV-1                         # v2.1-B.5
-    pos: { yaw: 80.9, pitch: 1.4, size_deg: 5.6 }
+    pos: { yaw: 88.2, pitch: 1.8, size_deg: 7.4 }
     hit: { left: 7.5, right: 7.5, up: 10.0, down: 3.45 }   # рамка над альбомом (см. HS-LIV-ALBUM)
     action:
       kind: puzzle
@@ -472,12 +472,12 @@ hotspots:
     on_first: {line: DLG-LIV-014}
   - id: HS-LIV-SALON
     vp: VP-LIV-1                         # v2.1-B.5
-    pos: { yaw: 102.5, pitch: -3.4, size_deg: 16.3 }
+    pos: { yaw: 121.5, pitch: -4.4, size_deg: 21 }
     badge: hand                         # spec 1.3: «ладонь»
     action: {kind: locked, gate: GT-P17, line: DLG-LIV-030, lines: [DLG-LIV-030B, DLG-LIV-030C], boundary: true}
   - id: HS-LIV-ORANGERY
     vp: VP-LIV-1                         # v2.1-B.5
-    pos: { yaw: 140, pitch: -13.2, size_deg: 38.9 }
+    pos: { yaw: 198.4, pitch: -9, size_deg: 27.1 }
     badge: keyhole                         # spec 1.3: «скважина»
     action: {kind: locked, gate: GT-P11, line: DLG-LIV-031, lines: [DLG-LIV-031B, DLG-LIV-031C]}
   - id: HS-DIN-BUFFET

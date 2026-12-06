@@ -236,6 +236,7 @@ func start(play_enter_lines: bool) -> void:
 func _load_vp(vp_id: String) -> void:
 	var vp := Game.data.viewpoint(vp_id)
 	pano.set_texture(Game.data.texture("pano", vp.get("panorama", "")))
+	pano.set_projection(vp.get("projection", {}))   # decision 52: per viewpoint; switched while the screen is black
 	pano.reset_marks()
 	apply_fx(vp_id)
 	_set_targets(vp_id)

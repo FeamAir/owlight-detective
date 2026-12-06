@@ -130,6 +130,7 @@ func test_every_target_has_a_48dp_spot_where_it_wins() -> void:
 				st.solve(pz)
 			for vp_id in data.ids("viewpoints"):
 				var tg := Interactions.pano_targets(st, vp_id)
+				pv.set_projection(data.viewpoint(vp_id).get("projection", {}))   # decision 52: as in the game
 				# v1.4: all the figures that can stand here, as zones of priority 0 (spec 14.8 п. 2)
 				pv.hotspots = tg["hotspots"] + _figures(vp_id)
 				pv.exits = tg["exits"]
@@ -164,6 +165,7 @@ func test_figures_never_win_over_zones() -> void:
 	for vp_id in data.ids("viewpoints"):
 		var tg := Interactions.pano_targets(st, vp_id)
 		var figs := _figures(vp_id)
+		pv.set_projection(data.viewpoint(vp_id).get("projection", {}))
 		pv.hotspots = tg["hotspots"] + figs
 		pv.exits = tg["exits"]
 		for f in figs:
@@ -172,6 +174,78 @@ func test_figures_never_win_over_zones() -> void:
 				var pk := pv.pick(pv.screen_pos(h["yaw"], h["pitch"])["pos"])
 				check(pk["id"] != f["id"], "%s: figure %s does not take the centre of %s" % [vp_id, f["id"], h["id"]])
 	pv.free()
+
+
+## Decision 52 (per-viewpoint projection): on every viewpoint, in both modes (the street's level camera with the
+## pitch as a shift, the house's turned camera) and at pitch 0 and +20, a tap on the screen point of a zone's centre
+## is read back as that direction, and picks the same target as at pitch 0 in the turned camera — the zone where it
+## is the zone's own centre. The marks and zones drawn are where a tap finds them, whatever the projection.
+func test_tap_on_zone_centre_hits_it_in_both_modes() -> void:
+	var pv := PanoramaView.new()
+	pv.size = Vector2(1600, 720)
+	var st := new_state("normal")
+	var modes := [{}, {"pannini": 0.5, "squeeze": 0.3, "pitch": "shift"}]
+	for vp_id in data.ids("viewpoints"):
+		var tg := Interactions.pano_targets(st, vp_id)
+		pv.hotspots = tg["hotspots"]
+		pv.exits = tg["exits"]
+		for h in tg["hotspots"]:
+			pv.set_projection({})
+			pv.look_at_angles(h["yaw"], 0.0)
+			var own: Dictionary = pv.pick(pv.screen_pos(h["yaw"], h["pitch"])["pos"])
+			for m in modes:
+				pv.set_projection(m)
+				for cam_p in [0.0, 20.0]:
+					pv.look_at_angles(h["yaw"], cam_p)
+					var sp := pv.screen_pos(h["yaw"], h["pitch"])
+					if not sp["visible"] or not Rect2(Vector2.ZERO, pv.size).has_point(sp["pos"]):
+						continue
+					var pk := pv.pick(sp["pos"])
+					var w := "%s %s %s pitch %s" % [vp_id, h["id"], "street" if not m.is_empty() else "turn", cam_p]
+					near(PanoMath.angular_distance(pk["yaw"], pk["pitch"], h["yaw"], h["pitch"]), 0.0, 0.05, w + ": the tap reads back the centre")
+					eq([pk["type"], pk["id"]], [own["type"], own["id"]], w + ": the same target as in the default view")
+	pv.free()
+
+
+## Decision 52: in the street mode a drag keeps the picture under the finger at any pitch (no jerk, no slip).
+## The view starts to move once the finger leaves the tap slop (TAP_SLOP): from that point on the picture that was
+## under the finger stays under it.
+func test_street_drag_keeps_the_picture_under_the_finger() -> void:
+	var pv := PanoramaView.new()
+	pv.size = Vector2(1600, 720)
+	pv.set_projection({"pannini": 0.5, "squeeze": 0.3, "pitch": "shift"})
+	for start_p in [0.0, 20.0, -20.0]:
+		for dir in [1.0, -1.0]:
+			pv.look_at_angles(30.0, start_p)
+			var a := Vector2(800, 360)
+			var press := InputEventScreenTouch.new()
+			press.pressed = true
+			press.position = a
+			pv._gui_input(press)
+			var pos := a
+			var grip := Vector3.ZERO          # the world direction under the finger when the view starts to follow
+			for k in 8:
+				var nxt := pos + Vector2(0, 12.0 * dir)
+				if grip == Vector3.ZERO and nxt.distance_to(a) > PanoramaView.TAP_SLOP:
+					grip = _dir_at(pv, pos)
+				var drag := InputEventScreenDrag.new()
+				drag.position = nxt
+				pv._gui_input(drag)
+				pos = nxt
+			var under := _dir_at(pv, pos)
+			near(rad_to_deg(under.angle_to(grip)), 0.0, 0.05,
+				"street, pitch %s, drag %s: the picture stays under the finger (now pitch %.1f)" % [start_p, dir, pv.pitch])
+			var release := InputEventScreenTouch.new()
+			release.pressed = false
+			release.position = pos
+			pv._gui_input(release)
+	pv.free()
+
+
+func _dir_at(pv: PanoramaView, pos: Vector2) -> Vector3:
+	var pj := pv.projection()
+	var m := pv.projection_mode()
+	return PanoMath.screen_to_dir(pos, pv.size, pv.yaw, pv.pitch, pj.x, pj.y, float(m["s"]), bool(m["shift"]))
 
 
 ## Is there a disc of 48 dp (radius 48 units) on screen, with the camera on the target, where every tap picks it?

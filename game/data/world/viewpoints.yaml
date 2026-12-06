@@ -13,10 +13,17 @@
 #         (game/art_src/slice01_blockout.tscn), переписывает game/tools/render_panos.sh из
 #         world/pano_anchors.yaml; data_build.py падает, если значения разошлись с панорамой.
 #         Сдвинуть зону = сдвинуть предмет в макете и перерендерить (или поправить маркер-якорь там же).
+# engine: projection — проекция кадра этой точки (решение 52, 06.12; scripts/core/pano_math.gd view_mode). Нет поля —
+#         как в игре по умолчанию (Панини d=0.8, камера поворачивается вверх/вниз; интерьеры). Поля:
+#         pannini — d; squeeze — вертикальное сжатие s 0…1 (выпрямляет карнизы, вытягивает края по высоте);
+#         pitch: shift — камера ровная, взгляд вверх/вниз сдвигает кадр (вертикали всегда вертикальны) | turn.
+#         Улица: &street — d 0.5, s 0.3, shift (builds/panini-study/compare2.jpg: край по высоте ×2.10, дуга карниза
+#         крыла 15 → 8 px). Смена режима между точками — под затемнением перехода.
 viewpoints:
   - id: VP-GATE-1
     location: LOC-GATE
     panorama: pan_gate_n1_day
+    projection: &street { pannini: 0.5, squeeze: 0.3, pitch: shift }   # улица (решение 52)
     entry_yaw: 0
     exits:
       - { to: VP-ALLEY-1, yaw: 0,  pitch: -16, icon: outdoor, label_key: exit.alley }
@@ -47,6 +54,7 @@ viewpoints:
   - id: VP-ALLEY-1
     location: LOC-ALLEY
     panorama: pan_alley_n1_day
+    projection: *street
     entry_yaw: 0
     first_entry_line: DLG-ALLEY-001
     exits:
@@ -60,6 +68,7 @@ viewpoints:
   - id: VP-ALLEY-2
     location: LOC-ALLEY
     panorama: pan_alley_fork_day
+    projection: *street
     entry_yaw: 0
     entry_from: { VP-PATH-1: { yaw: 180 } }
     entry_override:
@@ -73,6 +82,7 @@ viewpoints:
   - id: VP-PATH-1
     location: LOC-PIER
     panorama: pan_path_n1_day
+    projection: *street
     entry_yaw: 0
     exits:
       - { to: VP-PIER-1,  yaw: 348.3,   pitch: -18.7, icon: outdoor, label_key: exit.pier, mark: { dpitch: -3 } }   # art-v3 №14: на тропе, не на стене сарая
@@ -81,6 +91,7 @@ viewpoints:
   - id: VP-PIER-1
     location: LOC-PIER
     panorama: pan_pier_n1_day
+    projection: *street
     entry_yaw: 0
     first_entry_line: DLG-PIER-001
     exits: [ { to: VP-PATH-1, yaw: 172, pitch: -7.6, icon: outdoor, label_key: exit.up_path } ]
@@ -145,7 +156,7 @@ viewpoints:
     interior: true
     first_entry_line: DLG-LIV-001
     exits:
-      - { to: VP-HALL-1, yaw: 319.2, pitch: -24, icon: door, label_key: exit.to_hall }
+      - { to: VP-HALL-1, yaw: 286.1, pitch: -24.2, icon: door, label_key: exit.to_hall }
     # spec v2.1-B.1/B.5: одна точка на гостиную; альбом, рамка, салон, оранжерея — с VP-LIV-2 (убрана) сюда
     hotspots: [HS-LIV-FIREPLACE, HS-LIV-BOX, HS-LIV-MIRROR, HS-LIV-POKER, HS-LIV-BELLCORD,
                HS-LIV-ALBUM, HS-LIV-FRAME, HS-LIV-SALON, HS-LIV-ORANGERY]

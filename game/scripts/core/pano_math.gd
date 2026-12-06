@@ -99,29 +99,61 @@ static func _pannini_inv(x: float, d: float) -> Vector2:
 	return Vector2(signf(x) * acos(clampf(c, -1.0, 1.0)), (d + 1.0) / (d + c))
 
 
-## Screen point → view direction. vfov — vertical field of view in degrees (at the middle column), d — Pannini d.
+## Per-viewpoint projection (decision 52, 06.12: the street gets a level camera, the house keeps the turn).
+## viewpoints.yaml `projection: {pannini: d, squeeze: s, pitch: shift}`; absent — the game's variant (PROJECTION).
+##   pannini — Pannini d (overrides the variant's);
+##   squeeze — s, 0..1: vertical compression of Sharpless' generalized Pannini, Y = tan θ · ((1 − s)·S + s / cos φ):
+##             s = 1 keeps every horizontal line of a wall facing the camera straight, s = 0 — the plain Pannini;
+##   pitch   — "turn" (default): the camera turns up/down, Pannini is taken in the tilted camera;
+##             "shift": the camera stays level and looking up/down moves the image (Y − tan pitch): verticals stay
+##             vertical at any pitch — the eaves of the street (owner, ALLEY-1 «кольцевое» крыло).
+## Returns {d, s, shift}; d < 0 — keep the variant's d.
+static func view_mode(proj: Variant) -> Dictionary:
+	var m := {"d": -1.0, "s": 0.0, "shift": false}
+	if proj is Dictionary:
+		var pj: Dictionary = proj
+		if pj.has("pannini"):
+			m["d"] = float(pj["pannini"])
+		m["s"] = clampf(float(pj.get("squeeze", 0.0)), 0.0, 1.0)
+		m["shift"] = str(pj.get("pitch", "turn")) == "shift"
+	return m
+
+
+## Vertical scale of the projection at azimuth φ (radians) for Pannini S (its value at φ) and squeeze s.
+static func _sy(phi: float, big_s: float, sq: float) -> float:
+	if sq <= 0.0:
+		return big_s
+	return (1.0 - sq) * big_s + sq / maxf(cos(phi), 1e-4)
+
+
+## Screen point → view direction. vfov — vertical field of view in degrees (at the middle column), d — Pannini d,
+## sq — vertical squeeze, shift — level camera with the pitch as an image shift (view_mode).
 ## The shader (panorama.gdshader, fragment) does the same.
-static func screen_to_dir(pos: Vector2, size: Vector2, cam_yaw: float, cam_pitch: float, vfov: float, d: float = 0.0) -> Vector3:
-	var b := basis_for(cam_yaw, cam_pitch)
+static func screen_to_dir(pos: Vector2, size: Vector2, cam_yaw: float, cam_pitch: float, vfov: float, d: float = 0.0,
+		sq: float = 0.0, shift: bool = false) -> Vector3:
+	var b := basis_for(cam_yaw, 0.0 if shift else cam_pitch)
 	var t := tan(deg_to_rad(vfov) * 0.5)
 	var aspect := size.x / maxf(size.y, 1.0)
 	var nx := pos.x / size.x * 2.0 - 1.0
 	var ny := 1.0 - pos.y / size.y * 2.0
 	var px := nx * t * aspect
 	var py := ny * t
-	if d <= 0.0:
+	if shift:
+		py += tan(deg_to_rad(cam_pitch))
+	if d <= 0.0 and sq <= 0.0:
 		var r: Vector3 = b[0] + b[1] * px + b[2] * py
 		return r.normalized()
 	var a := _pannini_inv(px, d)
-	# camera frame: horizontal unit (sin φ, cos φ), height tan θ = Y / S
-	var dd: Vector3 = b[0] * cos(a.x) + b[1] * sin(a.x) + b[2] * (py / a.y)
+	# camera frame: horizontal unit (sin φ, cos φ), height tan θ = Y / Sy
+	var dd: Vector3 = b[0] * cos(a.x) + b[1] * sin(a.x) + b[2] * (py / _sy(a.x, a.y, sq))
 	return dd.normalized()
 
 
 ## Direction → screen point. Returns {visible: bool, pos: Vector2}. "visible" = in front of the camera
-## (the point may still be outside the screen rectangle).
-static func dir_to_screen(dir: Vector3, size: Vector2, cam_yaw: float, cam_pitch: float, vfov: float, d: float = 0.0) -> Dictionary:
-	var b := basis_for(cam_yaw, cam_pitch)
+## (the point may still be outside the screen rectangle). d, sq, shift — as screen_to_dir.
+static func dir_to_screen(dir: Vector3, size: Vector2, cam_yaw: float, cam_pitch: float, vfov: float, d: float = 0.0,
+		sq: float = 0.0, shift: bool = false) -> Dictionary:
+	var b := basis_for(cam_yaw, 0.0 if shift else cam_pitch)
 	var z := dir.dot(b[0])
 	if z <= 0.01:
 		return {"visible": false, "pos": Vector2.ZERO}
@@ -131,11 +163,14 @@ static func dir_to_screen(dir: Vector3, size: Vector2, cam_yaw: float, cam_pitch
 	var y := dir.dot(b[2])
 	var px := x / z
 	var py := y / z
-	if d > 0.0:
+	if d > 0.0 or sq > 0.0:
 		var hn := sqrt(x * x + z * z)
-		var s := (d + 1.0) / (d + z / hn)
-		px = s * x / hn
-		py = s * y / hn
+		var c := z / hn
+		var big_s := (d + 1.0) / (d + c) if d > 0.0 else 1.0 / c
+		px = big_s * x / hn
+		py = (y / hn) * _sy(atan2(x, z), big_s, sq)
+	if shift:
+		py -= tan(deg_to_rad(cam_pitch))
 	var nx := px / (t * aspect)
 	var ny := py / t
 	return {"visible": true, "pos": Vector2((nx + 1.0) * 0.5 * size.x, (1.0 - ny) * 0.5 * size.y)}

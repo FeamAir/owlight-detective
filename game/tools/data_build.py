@@ -1470,30 +1470,82 @@ def _cam_basis(cy, cp):
     return f, r, np.cross(r, f)
 
 
+GAME_PANNINI_D = 0.8              # scripts/core/pano_math.gd PROJECTIONS[PROJECTION].pannini — the default projection
+_MODE = {"d": GAME_PANNINI_D, "s": 0.0, "shift": False}
+
+
+def view_mode(proj) -> dict:
+    """viewpoints.yaml `projection` → {d, s, shift} (PanoMath.view_mode; absent — the game's default)."""
+    proj = proj or {}
+    return {"d": float(proj.get("pannini", GAME_PANNINI_D)), "s": min(1.0, max(0.0, float(proj.get("squeeze", 0.0)))),
+            "shift": str(proj.get("pitch", "turn")) == "shift"}
+
+
+def _set_mode(proj) -> None:
+    """The projection the touch rule draws with — the viewpoint's (decision 52), as PanoramaView after set_projection."""
+    _MODE.clear()
+    _MODE.update(view_mode(proj))
+
+
 def _to_screen(d, cy, cp):
-    """Direction(s) → screen units (PanoMath.dir_to_screen); returns (pos[..., 2], visible[...])."""
+    """Direction(s) → screen units (PanoMath.dir_to_screen, with the viewpoint's projection _MODE);
+    returns (pos[..., 2], visible[...])."""
     import numpy as np
-    f, r, u = _cam_basis(cy, cp)
+    dd, sq, shift = _MODE["d"], _MODE["s"], _MODE["shift"]
+    f, r, u = _cam_basis(cy, 0.0 if shift else cp)
     t = math.tan(math.radians(TOUCH_VFOV) * 0.5)
     w, h = TOUCH_SIZE
     z = d @ f
     vis = z > 0.01
     zs = np.where(vis, z, 1.0)
-    nx = (d @ r) / (zs * t * (w / h))
-    ny = (d @ u) / (zs * t)
+    x, y = d @ r, d @ u
+    px, py = x / zs, y / zs
+    if dd > 0.0 or sq > 0.0:
+        hn = np.maximum(np.hypot(x, zs), 1e-9)
+        c = zs / hn
+        big_s = (dd + 1.0) / (dd + c) if dd > 0.0 else 1.0 / c
+        px = big_s * x / hn
+        py = (y / hn) * ((1.0 - sq) * big_s + sq / np.maximum(c, 1e-4))
+    if shift:
+        py = py - math.tan(math.radians(cp))
+    nx = px / (t * (w / h))
+    ny = py / t
     return np.stack([(nx + 1) * 0.5 * w, (1 - ny) * 0.5 * h], axis=-1), vis
+
+
+def _screen_dirs(pts, cy, cp):
+    """Screen units → directions (PanoMath.screen_to_dir with _MODE)."""
+    import numpy as np
+    dd, sq, shift = _MODE["d"], _MODE["s"], _MODE["shift"]
+    f, r, u = _cam_basis(cy, 0.0 if shift else cp)
+    t = math.tan(math.radians(TOUCH_VFOV) * 0.5)
+    w, h = TOUCH_SIZE
+    px = (pts[:, 0] / w * 2 - 1) * t * w / h
+    py = (1 - pts[:, 1] / h * 2) * t
+    if shift:
+        py = py + math.tan(math.radians(cp))
+    if dd <= 0.0 and sq <= 0.0:
+        d = f[None, :] + r[None, :] * px[:, None] + u[None, :] * py[:, None]
+    else:
+        if dd > 0.0:
+            k = px * px / ((dd + 1.0) ** 2)
+            c = np.clip((-k * dd + np.sqrt(1.0 + k * (1.0 - dd * dd))) / (k + 1.0), -1.0, 1.0)
+            big_s = (dd + 1.0) / (dd + c)
+        else:
+            c = 1.0 / np.sqrt(1.0 + px * px)
+            big_s = 1.0 / c
+        sn = np.sign(px) * np.sqrt(np.maximum(1.0 - c * c, 0.0))
+        sy = (1.0 - sq) * big_s + sq / np.maximum(c, 1e-4)
+        d = f[None, :] * c[:, None] + r[None, :] * sn[:, None] + u[None, :] * (py / sy)[:, None]
+    return d / np.linalg.norm(d, axis=1, keepdims=True)
 
 
 def _pick_many(pts, cy, cp, hotspots, exits):
     """PanoramaView.pick for many screen points at once. Returns an array of target keys ("hs:<id>" / "ex:<i>" / "")."""
     import numpy as np
-    f, r, u = _cam_basis(cy, cp)
     t = math.tan(math.radians(TOUCH_VFOV) * 0.5)
     w, h = TOUCH_SIZE
-    nx = pts[:, 0] / w * 2 - 1
-    ny = 1 - pts[:, 1] / h * 2
-    d = f[None, :] + r[None, :] * (nx * t * w / h)[:, None] + u[None, :] * (ny * t)[:, None]
-    d /= np.linalg.norm(d, axis=1, keepdims=True)
+    d = _screen_dirs(pts, cy, cp)
     yaw = np.degrees(np.arctan2(d[:, 0], -d[:, 2])) % 360.0
     pitch = np.degrees(np.arcsin(np.clip(d[:, 1], -1, 1)))
     min_r = TOUCH_MIN_UNITS / (h * 0.5 / t * math.pi / 180.0)
@@ -1580,12 +1632,34 @@ def _wins_somewhere(y, p, key, hotspots, exits) -> bool:
     return bool((got == key).all(axis=1).any())
 
 
+def check_projections(d: dict, rep: Report) -> None:
+    """viewpoints.yaml `projection` (decision 52): known keys, d ≥ 0, squeeze 0…1, pitch turn | shift."""
+    for vid, vp in d["viewpoints"].items():
+        pj = vp.get("projection")
+        if pj is None:
+            continue
+        w = f"viewpoint {vid} projection"
+        if not isinstance(pj, dict):
+            rep.err(f"{w}: must be a map {{pannini, squeeze, pitch}}")
+            continue
+        for k in pj:
+            if k not in ("pannini", "squeeze", "pitch"):
+                rep.err(f"{w}: unknown key {k}")
+        if "pannini" in pj and not (isinstance(pj["pannini"], (int, float)) and 0.0 <= float(pj["pannini"]) <= 2.0):
+            rep.err(f"{w}: pannini {pj['pannini']!r} (0…2)")
+        if "squeeze" in pj and not (isinstance(pj["squeeze"], (int, float)) and 0.0 <= float(pj["squeeze"]) <= 1.0):
+            rep.err(f"{w}: squeeze {pj['squeeze']!r} (0…1)")
+        if pj.get("pitch", "turn") not in ("turn", "shift"):
+            rep.err(f"{w}: pitch {pj.get('pitch')!r} (turn | shift)")
+
+
 def check_touch_zones(d: dict, rep: Report) -> None:
     """Designer 2026-11-30 п. 4.1 (урок фонтана): on every viewpoint and level every hotspot, zone mark and transition
     mark has its own ≥ 48 dp spot where it wins the touch rule (PanoramaView.pick: marks first, then priority, then
     the smaller zone, then the nearer centre). Same rule as tests/test_world.gd, but at data-build time, so a crowded
     room (desk, mantel shelf) fails the build before the APK. Hotspots with only_if on another level are skipped."""
     for vid, vp in d["viewpoints"].items():
+        _set_mode(vp.get("projection"))
         for lvl in LEVELS:
             hss, exs = [], []
             for hid in vp.get("hotspots", []) or []:
@@ -1674,6 +1748,7 @@ def check_marks_on_screen(d: dict, rep: Report) -> None:
                 pos = hs.get("pos") or {}
                 marks.append((f"mark of {hid}", float(pos.get("yaw", 0)) + float(mk.get("dyaw", 0)),
                               float(pos.get("pitch", 0)) + float(mk.get("dpitch", 0))))
+        _set_mode(vp.get("projection"))
         for to, yaw, pitch in marks:
             sp, vis = _to_screen(_dir_from(yaw, pitch), yaw, 0.0)
             y = float(np.asarray(sp)[1])
@@ -1907,6 +1982,7 @@ def main() -> int:
     check_solve_flow(d, rep)
     check_lines_against_spec(d, rep)
     check_codes_unique(d, rep)
+    check_projections(d, rep)
     check_touch_zones(d, rep)
     check_marks_on_screen(d, rep)
     graph = check_graph(d, rep)
