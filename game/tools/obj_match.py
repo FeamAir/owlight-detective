@@ -137,7 +137,7 @@ def ang_window(G: pg.Geo, x: float, y: float, half_deg: float):
     hx = int(math.ceil(half_deg * ppd / max(0.2, math.cos(math.radians(abs(90 - (y + 0.5) / H * 180))))))
     hx = min(hx, G.width // 2 - 1)
     cols = np.arange(int(x) - hx, int(x) + hx + 1) % G.width
-    return np.s_[y0:y1, cols] if False else (slice(y0, y1), cols)
+    return slice(y0, y1), cols
 
 
 # ------------------------------------------------------------------ painted edges, outline fit
@@ -191,9 +191,10 @@ def bbox_window(mask: np.ndarray, margin_deg: float, width: int):
     return slice(y0, y1), cols
 
 
-def fit_outline(E: np.ndarray, B: np.ndarray, tol_px: int, search_px: int) -> dict:
+def fit_outline(E: np.ndarray, B: np.ndarray, tol_px: int, search_px: int, near_px: int = 0) -> dict:
     """E: painted edge strength in a window, B: outline pixels in the same window. Returns the outline support at
-    zero shift and at the best shift (both normalised against the window's baseline), and the best shift."""
+    zero shift, the best support within near_px («in place»: the allowed drift), the best support anywhere within
+    search_px and that shift — all normalised against the window's baseline."""
     if B.sum() < 8:
         return {"n": int(B.sum())}
     p90 = float(np.percentile(E, 90)) or 1.0
@@ -203,6 +204,7 @@ def fit_outline(E: np.ndarray, B: np.ndarray, tol_px: int, search_px: int) -> di
     ys, xs = np.nonzero(B)
     H, W = Em.shape
     best = (-1.0, 0, 0)
+    near = -1.0
     s0 = float(Em[ys, xs].mean())
     for dy in range(-search_px, search_px + 1, 1):
         yy = ys + dy
@@ -213,10 +215,13 @@ def fit_outline(E: np.ndarray, B: np.ndarray, tol_px: int, search_px: int) -> di
             if ok.mean() < 0.8:
                 continue
             s = float(Em[yy[ok], xx[ok]].mean())
+            if dx * dx + dy * dy <= near_px * near_px:
+                near = max(near, s)
             if s > best[0] + 1e-9 or (abs(s - best[0]) <= 1e-9 and dx * dx + dy * dy < best[1] ** 2 + best[2] ** 2):
                 best = (s, dx, dy)
     norm = lambda s: float(np.clip((s - base) / max(1e-6, 1.0 - base), 0.0, 1.0))
-    return {"n": int(B.sum()), "support": s0, "baseline": base, "match": norm(s0), "match_best": norm(best[0]),
+    return {"n": int(B.sum()), "support": s0, "baseline": base, "match0": norm(s0), "match": norm(max(near, s0)),
+            "match_best": norm(best[0]),
             "dx": best[1], "dy": best[2]}
 
 
@@ -236,7 +241,8 @@ def silhouette(P: np.ndarray, G: pg.Geo, mask: np.ndarray, cfg: dict, E: np.ndar
     Bw[[0, -1], :] = False
     Bw[:, [0, -1]] = False
     r = fit_outline(Ew, Bw, max(1, int(round(cfg.get("tol_deg", 0.35) * ppd))),
-                    max(1, int(round(cfg.get("search_deg", 3.0) * ppd))))
+                    max(1, int(round(cfg.get("search_deg", 3.0) * ppd))),
+                    int(round(cfg.get("shift_max_deg", 1.5) * ppd)))
     if "match" not in r:
         return None
     lat = abs(90 - (rows.start + rows.stop) / 2 / G.rng.shape[0] * 180)
@@ -357,7 +363,8 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list[str]
             if s["bad"]:
                 res["fail"].append(f"{spec['id']} @ {v}: outline match {s['match']:.2f}, best shift {s['shift_deg']:.1f}° "
                                    f"(yaw {s['yaw']:.0f}°, pitch {s['pitch']:+.0f}°)")
-        names = list(masks)
+        pmin = oc.get("pair_min_deg2", 0.0) * ppd * ppd
+        names = [v for v in masks if masks[v].sum() >= pmin]
         for i in range(len(names)):
             for j in range(i + 1, len(names)):
                 a, b = names[i], names[j]
@@ -381,6 +388,8 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list[str]
         for v in G:
             for aid, an in G[v].anchors.items():
                 if not (aid.startswith("HS-") or aid.startswith("IT-")):
+                    continue
+                if float(an["radius"]) > oc.get("touch_max_radius_m", 2.0):
                     continue
                 m = anchor_mask(G[v], an, oc.get("anchor_grow", 1.25))
                 if m.sum() < oc.get("touch_min_px", 30):
