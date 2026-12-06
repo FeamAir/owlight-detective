@@ -433,8 +433,6 @@ hotspots:
   - id: HS-LIV-ALBUM
     vp: VP-LIV-1                         # v2.1-B.5
     pos: { yaw: 88, pitch: -7.3, size_deg: 7 }
-    # альбом на столике под рамкой: с VP-LIV-1 оба мелкие (5°) и в 7° друг над другом — граница касания посередине
-    hit: { left: 7.5, right: 7.5, up: 3.45, down: 10.0 }
     action:
       kind: closeup
       asset: cu_liv_album
@@ -461,7 +459,6 @@ hotspots:
   - id: HS-LIV-FRAME
     vp: VP-LIV-1                         # v2.1-B.5
     pos: { yaw: 88.2, pitch: 1.8, size_deg: 7.4 }
-    hit: { left: 7.5, right: 7.5, up: 10.0, down: 3.45 }   # рамка над альбомом (см. HS-LIV-ALBUM)
     action:
       kind: puzzle
       puzzle: PZ-LIV-03
