@@ -123,7 +123,9 @@ house_reactions:
   - { id: HOOK-021, on: enter, vp: VP-CORR-1, when: solved.PZ-HALL-01,    lines: [DLG-HOOK-021] }
   - { id: LIFE-002, on: enter, vp: VP-HALL-1, enter_count: 3,             lines: [DLG-LIFE-002] }   # скрип наверху
 
-# v2.1 «Живой дом» (texts 4.8; spec v2.1-D). engine: НЕ РЕАЛИЗОВАНО — данные для программиста и художника.
+# v2.1 «Живой дом» (texts 4.8; spec v2.1-D). engine: scripts/core/house_life.gd (тесты tests/test_house_life.gd).
+#   Зоны касания details пока не в hotspots.yaml — data_build предупреждает; появятся с новыми панорамами (зона с этим
+#   id: касание даёт реплику один раз, дальше только подпись, kind зоны неважен).
 #   details — осмотр вещи «просто жизни»: зона касания появится с новой панорамой (id — план), action line, без метки «?»,
 #     без записи в блокнот; реплика один раз, потом — без реплики (только подпись).
 #   ambient — фоновые фразы в точке: строкой внизу, без окна субтитров, не чаще раза в every_s, по кругу; если в точке

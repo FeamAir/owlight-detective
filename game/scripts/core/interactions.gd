@@ -91,6 +91,12 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 	st.set_flag("seen.hs." + hs_id)
 	if first and hs.has("on_first"):
 		apply_effects(st, hs["on_first"], res)
+	if not HouseLife.detail(st.data, hs_id).is_empty():
+		# v2.1 «Живой дом» (slice_02.yaml life.details): a thing of the house's life — its line once, then the caption
+		res["kind"] = "line"
+		_add_line(res, HouseLife.tap_detail(st, hs_id))
+		_after_tap(st, res, hs_id)
+		return res
 	# pick the state whose condition holds
 	var a: Dictionary = act
 	for state in act.get("states", []):

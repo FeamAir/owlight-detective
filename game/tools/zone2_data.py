@@ -37,7 +37,12 @@ def extend_load(d: dict, rep, data_dir: Path) -> None:
     sl2 = _load(data_dir, "slices/slice_02.yaml") or {}
     d["slice2"] = sl2.get("slice", {})
     if sl2.get("house_reactions"):
-        d["slice2"]["house_reactions"] = sl2["house_reactions"]     # v2.0 «Дом живёт» (texts 4.7)
+        # v2.0 «Дом живёт» (texts 4.7). YAML 1.1 reads the bare key `on:` as the boolean True — put it back to "on",
+        #   else the game sees no `on` and no reaction ever fires
+        d["slice2"]["house_reactions"] = [
+            {("on" if k is True else k): v for k, v in r.items()} for r in sl2["house_reactions"]]
+    if sl2.get("life"):
+        d["slice2"]["life"] = sl2["life"]                           # v2.1 «Живой дом» (texts 4.8; house_life.gd)
     for ev in sl2.get("events", []) or []:
         have = d["events"].get(ev["id"])
         if have is None:
@@ -1231,11 +1236,43 @@ def check_v2(d: dict, rep, data_dir: Path) -> None:
     # icons and item layers: data_build.check_item_icons_and_layers (programmer A, designer 3.3)
     # «Дом живёт»: the lines and subtitles of the house reactions exist
     for r in (d.get("slice2") or {}).get("house_reactions", []) or []:
+        if r.get("on") not in ("enter", "talk", "solved", "tap"):
+            rep.err(f"house_reactions {r.get('id')}: on must be enter / talk / solved / tap, got {r.get('on')!r}")
         for ln in r.get("lines", []) or []:
             if ln not in d["lines"]:
                 rep.err(f"house_reactions {r.get('id')}: line {ln} missing")
         if r.get("toast") and r["toast"] not in d["strings"]:
             rep.err(f"house_reactions {r.get('id')}: string {r['toast']} missing")
+    # v2.1 «Живой дом» (slice_02.yaml life, engine scripts/core/house_life.gd): lines, viewpoints, intervals; the
+    #   touch zones of the details come with the new panoramas — until then one warning, not an error
+    life = (d.get("slice2") or {}).get("life") or {}
+    pending = []
+    for det in life.get("details", []) or []:
+        w = f"life.details {det.get('hotspot')}"
+        if det.get("line") not in d["lines"]:
+            rep.err(f"{w}: line {det.get('line')} missing")
+        if det.get("vp") not in d["viewpoints"]:
+            rep.err(f"{w}: viewpoint {det.get('vp')} unknown")
+        hs = d["hotspots"].get(det.get("hotspot"))
+        if hs is None:
+            pending.append(str(det.get("hotspot")))
+        elif hs.get("vp") != det.get("vp"):
+            rep.err(f"{w}: the zone is in {hs.get('vp')}, the life entry says {det.get('vp')}")
+    if pending:
+        rep.warn(f"life.details: {len(pending)} touch zones not in hotspots.yaml yet (come with the new panoramas): "
+                 + ", ".join(pending))
+    for i, a in enumerate(life.get("ambient", []) or []):
+        w = f"life.ambient[{i}] {a.get('vp')}/{a.get('npc')}"
+        if a.get("vp") not in d["viewpoints"]:
+            rep.err(f"{w}: viewpoint unknown")
+        if not a.get("lines"):
+            rep.err(f"{w}: no lines")
+        for ln in a.get("lines", []) or []:
+            if ln not in d["lines"]:
+                rep.err(f"{w}: line {ln} missing")
+        e = a.get("every_s")
+        if not (isinstance(e, list) and len(e) == 2 and 0 < e[0] <= e[1]) and not (isinstance(e, (int, float)) and e > 0):
+            rep.err(f"{w}: every_s must be [min, max] seconds, min ≤ max (got {e})")
     # п. 11: STUDY-01 is an action, not counted
     counted = ((d.get("slice2") or {}).get("end") or {}).get("puzzles_counted") or []
     for p in counted:
@@ -1330,6 +1367,12 @@ def line_places(d: dict) -> dict:
     for r in s2.get("house_reactions", []) or []:
         for ln in r.get("lines", []) or []:
             put(ln, [r.get("when")] + ([f"solved.{r['pz']}"] if r.get("pz") else []))
+    life = s2.get("life") or {}
+    for det in life.get("details", []) or []:
+        put(det.get("line"), det.get("when"))
+    for amb in life.get("ambient", []) or []:
+        for ln in amb.get("lines", []) or []:
+            put(ln, amb.get("when"))
     end = s2.get("end") or {}
     for e in end.get("early_lines", []) or []:
         trig = next((t for t in end.get("trigger_any", []) if t.get("tap") == e.get("tap")), {})

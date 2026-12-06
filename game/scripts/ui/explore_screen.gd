@@ -25,6 +25,10 @@ var _sub_id := ""
 var _toast: Label
 var _toast_queue: Array = []
 var _toast_time := 0.0
+var _life := HouseLife.new()     # v2.1 «Живой дом»: background phrases of the house (slice_02.yaml life.ambient)
+var _life_rng := RandomNumberGenerator.new()
+var _ambient: Label              # their strip at the bottom — no subtitle window
+var _ambient_time := 0.0
 var _tut: Label
 var _tut_panel: PanelContainer
 var _hint_btn: HintButton
@@ -139,6 +143,16 @@ func _build_hud() -> void:
 	_toast.add_theme_color_override("font_outline_color", UiKit.INK)
 	_toast.add_theme_constant_override("outline_size", 8)
 	_hud.add_child(_toast)
+	_ambient = UiKit.label("", UiKit.FONT_UI - 6, UiKit.FOG)
+	_ambient.anchor_left = 0.2; _ambient.anchor_right = 0.8
+	_ambient.anchor_top = 1.0; _ambient.anchor_bottom = 1.0
+	_ambient.offset_top = -24 - UiKit.BIG_TAP - 60; _ambient.offset_bottom = -24 - UiKit.BIG_TAP - 12
+	_ambient.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ambient.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_ambient.add_theme_color_override("font_outline_color", UiKit.INK)
+	_ambient.add_theme_constant_override("outline_size", 6)
+	_ambient.visible = false
+	_hud.add_child(_ambient)
 
 	# goal plate: non-blocking, replaces itself (never queues more than one), a tap opens «Дело»
 	_goal_plate = PanelContainer.new()
@@ -833,6 +847,29 @@ func _on_hint() -> void:
 	Game.state_changed.emit()
 
 
+# ------------------------------------------------------------ v2.1 «Живой дом»: background phrases
+
+## A background phrase of the person in this viewpoint, as a strip at the bottom (no subtitle window, no voice); a
+## talk, a scene, a line on screen or waiting, a window or a busy step skips it (HouseLife.tick).
+func _tick_life(delta: float, talk: bool) -> void:
+	if _ambient_time > 0.0:
+		_ambient_time -= delta
+		if _ambient_time <= 0.0 or talk or _sub_time > 0.0:
+			_ambient_time = 0.0
+			_ambient.visible = false             # a story line or a talk starts: the background phrase steps aside
+	if not Zone2.in_house(Game.state):
+		return
+	var busy := _busy or talk or _view_blocked() or _sub_time > 0.0 or not _sub_queue.is_empty() or _ambient_time > 0.0
+	var due := _life.tick(Game.state, Game.state.vp, delta, busy, _life_rng)
+	if due.is_empty():
+		return
+	var text := Game.line(str(due["line"]))
+	_ambient.text = "%s: %s" % [Game.t("speaker." + str(due["npc"])), text]
+	_ambient.visible = true
+	_ambient_time = maxf(3.0, 1.5 + 0.06 * text.length())
+	Game.state.note_line(str(due["line"]))
+
+
 # ------------------------------------------------------------ overlays, subtitles, toasts
 
 const ONE_AT_A_TIME := ["NotebookPanel", "BagPanel", "DocumentView", "SnapshotView", "SettingsPanel", "MapView"]
@@ -992,6 +1029,7 @@ func _process(delta: float) -> void:
 		var voice := Audio.play_line(id)          # temporary voice, if there is a file; the next line stops it
 		if voice > 0.0:
 			_sub_time = maxf(_sub_time, voice + 0.4)
+	_tick_life(delta, talk)
 	# goal plate (above the toasts; the toasts and the place caption move below it)
 	_check_goals()
 	if _goal_time > 0.0:
