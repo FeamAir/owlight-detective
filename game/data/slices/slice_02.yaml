@@ -112,8 +112,8 @@ house_reactions:
   - { id: HOOK-015, on: enter, vp: VP-KIT-1,  when: solved.PZ-KIT-02,     lines: [DLG-HOOK-015] }
   - { id: HOOK-019, on: enter, vp: VP-KIT-1,  enter_count: 5,             lines: [DLG-HOOK-019] }   # оговорка Марты
   - { id: HOOK-017, on: talk,  npc: VERONICA, when: solved.PZ-DIN-01,     lines: [DLG-HOOK-017] }   # щелчок буфета
-  # engine: tap-реакции сейчас срабатывают только при kind line / locked; у двери секретаря после EV-STUDY-OPEN
-  #   kind talk (door_dialog) — программисту: вызвать reactions(tap) и для door_dialog (стук → реплика вместо FELIX-005).
+  # engine: tap-реакции срабатывают при kind line / locked и у door_dialog (дверь секретаря после EV-STUDY-OPEN):
+  #   стук → реплика реакции вместо разговора; разговор через дверь — со следующего касания (interactions.gd).
   - { id: HOOK-016, on: tap,   hotspot: HS-CORR-SECRDOOR, when: solved.PZ-STUDY-02, lines: [DLG-HOOK-016] }
   - { id: HOOK-018, on: tap,   hotspot: HS-DIN-BILLIARDDOOR, when: [solved.PZ-HALL-01, hook.HOOK-011], lines: [DLG-HOOK-018] }
   - { id: HOOK-020, on: enter, vp: VP-HALL-1, when: [solved.PZ-CASE-01, hook.HOOK-010, { not_flag: ev.EV-P21 }],

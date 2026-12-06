@@ -149,10 +149,15 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 			_boundary(st, hs_id, res)
 		_:
 			Zone2.tap_kind(st, hs_id, a, res)          # zone 2: take, door, zone_end, door_dialog
-	if str(res["kind"]) in ["line", "locked"]:
+	if str(res["kind"]) in ["line", "locked", "talk"]:
 		var hk := Zone2.reactions(st, "tap", hs_id)      # v2.0 «Дом живёт»: Julian behind the door after the clock
 		if not hk["lines"].is_empty():
 			res["lines"] = hk["lines"]
+			if str(res["kind"]) == "talk":
+				# v2.1 (slice_02.yaml HOOK-016): a door that opens a talk through it (door_dialog) — this tap the
+				# person speaks first (the knock stays); the talk opens on the next tap
+				res["kind"] = "line"
+				res.erase("dialog")
 	_after_tap(st, res, hs_id)
 	return res
 

@@ -35,7 +35,9 @@ documents:
     #   какие доводы выбрал игрок (spec 13.1)
   # --- зона 2 (slice-02-spec 7.2). engine: text — один ключ на все уровни; extra_by_level — вторая страница
   #   (прежние недели книги Марты на Н и С); [знак] / [mark] — картинка «маятник в квадрате» (движок рисует значок).
-  - { id: DOC-MARTHA-LEDGER, text_by_level: doc.ledger, title: doc.ledger.title, font: martha, from: HS-KIT-LEDGER,
+  # engine: builder: ledger — the page is put together from values PZ-KIT-02 (sums, prices; scripts/core/ledger_text.gd,
+  #   slice-02-texts 13.4 v2.1): the strings give the words and the line format; data_build checks they line up.
+  - { id: DOC-MARTHA-LEDGER, text_by_level: doc.ledger, builder: ledger, title: doc.ledger.title, font: martha, from: HS-KIT-LEDGER,
       extra_by_level: { easy: doc.ledger.prev, normal: doc.ledger.prev, hard: doc.ledger.prev } }   # v2.1 Д4: и на Л
   - { id: DOC-CLIP-001,    text: doc.clip001, title: doc.clips.title, from: HS-STUDY-DESK }
   - { id: DOC-CLIP-002,    text: doc.clip002, title: doc.clips.title, from: HS-STUDY-DESK }

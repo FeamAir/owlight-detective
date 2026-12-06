@@ -228,6 +228,11 @@ func open_subview(id: String) -> void:
 		add_child(SnapshotView.new().setup(str(d["snap"])))
 		return
 	var txt := Game.t(str(d.get("text", "")))
+	var kv := DocumentView.kit02_values()               # the shop and the post: numbers from values (13.4 v2.1)
+	if str(d.get("text", "")) == "doc.pricelist":
+		txt = LedgerText.pricelist(kv, Game.t)
+	elif str(d.get("text", "")) == "doc.postal":
+		txt = LedgerText.postal(kv, Game.t)
 	if d.has("split"):
 		txt = txt.replace(str(d["split"]), ".\n").replace("\\n", "\n")
 	var dv := DocumentView.new().setup("", DocumentView.money(txt))

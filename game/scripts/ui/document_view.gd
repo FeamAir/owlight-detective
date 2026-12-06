@@ -46,24 +46,43 @@ static func clock_params() -> Dictionary:
 		"stop_free_dir": Game.t("dir." + str(pas.get("strike_stop", {}).get("free", "right")))}
 
 
+## Every parameter a document text may use: the clock passport (clock_params) and Martha's book — {mark_sum},
+## {envelope}, {post_fee} from values PZ-KIT-02 (slice-02-texts 13.4 v2.1).
+static func doc_params() -> Dictionary:
+	var p := clock_params()
+	p.merge(LedgerText.params(kit02_values()), true)
+	return p
+
+
+static func kit02_values() -> Dictionary:
+	return Game.data.values("PZ-KIT-02", Game.state.difficulty if Game.state else "hard")
+
+
+static func _tr(key: String, params: Dictionary = {}) -> String:
+	return Game.t(key, params)
+
+
 static func doc_text(id: String) -> String:
 	var d := Game.data.document(id)
 	var out := ""
-	if d.has("line"):
+	var lvl: String = Game.state.difficulty if Game.state else "hard"
+	if str(d.get("builder", "")) == "ledger":         # zone 2: Martha's book — numbers from values (13.4 v2.1)
+		out = LedgerText.book_page(kit02_values(), lvl, _tr)
+	elif d.has("line"):
 		out = Game.line(d["line"])
 	elif d.has("text_by_level"):
-		out = Game.t("%s.%s" % [d["text_by_level"], Game.state.difficulty])
+		out = Game.t("%s.%s" % [d["text_by_level"], lvl], doc_params())
 	elif d.has("text"):                               # zone 2: one text on every level
-		out = Game.t(str(d["text"]), clock_params())
+		out = Game.t(str(d["text"]), doc_params())
 	if id in MONEY_DOCS:
 		out = money(out)
 	# the title is shown above the text — not again as its first line (QA pass 4 С-1)
 	var ttl := Game.t(str(d.get("title", ""))) if d.has("title") else ""
 	if ttl != "" and out.begins_with(ttl):
 		out = out.substr(ttl.length()).strip_edges(true, false)
-	var extra: Variant = d.get("extra_by_level", {}).get(Game.state.difficulty)
-	if extra != null:                                 # zone 2: the earlier weeks of Martha's book (normal, hard)
-		out += "\n\n" + Game.t(str(extra))
+	var extra: Variant = d.get("extra_by_level", {}).get(lvl)
+	if extra != null:                                 # zone 2: the earlier weeks of Martha's book (every level, v2.1)
+		out += "\n\n" + Game.t(str(extra), doc_params())
 	# zone 2: the «pendulum in a square» mark is a picture, never a word (spec 5.2) — the engine draws the glyph
 	return out.replace("[знак]", "⧈").replace("[mark]", "⧈")
 

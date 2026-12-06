@@ -120,7 +120,7 @@ func _mark(s: String) -> String:
 
 ## Book rows: the page text of the level (doc.ledger.<lvl>), each row matched to its values row by day and sum.
 func _book_entries() -> Array:
-	var lines := Game.t("doc.ledger." + level()).split("\n")
+	var lines := LedgerText.book_page(_v, level(), Game.t).split("\n")
 	var out: Array = [{"id": "", "text": _mark(lines[0]) if lines.size() > 0 else ""}]
 	var rows := LedgerLogic.rows(_v)
 	var used := {}
@@ -159,17 +159,15 @@ func _purse_entries() -> Array:
 		if "button" in Array(_v.get("decoys_in_purse", {}).get(level(), [])):
 			txt += ", " + Game.t("pz.kit02.button")
 		out.append({"id": "purse", "text": txt})
-	var keys := {"shop_12oct": "doc.receipt.shop", "post_318": "doc.receipt.post", "tarn_note": "doc.receipt.note",
-		"shop_old_kerosene": "doc.receipt.old"}
 	for r in _v.get("receipts", []):
-		out.append({"id": "rc:" + str(r), "text": Game.t(str(keys.get(str(r), "doc.receipt.note"))),
+		out.append({"id": "rc:" + str(r), "text": LedgerText.receipt(str(r), _v, Game.t),
 			"key": bool(_v.get("key_rows_marked", false)) and str(r) == "post_318"})
 	return out
 
 
 func _price_entries() -> Array:
 	var out: Array = []
-	var pl := Game.t("doc.pricelist").split("\n")
+	var pl := LedgerText.pricelist(_v, Game.t).split("\n")
 	var items: Array = Dictionary(_v.get("prices", {})).keys()
 	for i in items.size():
 		if i < pl.size():
@@ -183,7 +181,7 @@ func _price_entries() -> Array:
 func _fee_entries() -> Array:
 	var out: Array = []
 	var parts: Array = []
-	for f in Game.t("doc.postal").replace("\n", ". ").split(". "):
+	for f in LedgerText.postal(_v, Game.t).replace("\n", ". ").split(". "):
 		if str(f).contains("—"):
 			parts.append(str(f).strip_edges().trim_suffix("."))
 	var kinds: Array = Dictionary(_v.get("post_fees", {})).keys()

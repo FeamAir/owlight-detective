@@ -298,7 +298,7 @@ PZ-KIT-02:
   hard:
     weekly_cash: 200
     rows: [["8 Oct", bread, 2, 6], ["8 Oct", milk, 3, 6], ["9 Oct", tea, 1, 12], ["9 Oct", post_letter_mark, 1, 52],
-           ["10 Oct", kerosene, 2, 12], ["11 Oct", eggs, 2, 12], ["11 Oct", post_postcard, 1, 1], ["12 Oct", bread, 3, 9],
+           ["10 Oct", kerosene, 2, 12], ["11 Oct", post_postcard, 1, 1], ["11 Oct", eggs, 2, 12], ["12 Oct", bread, 3, 9],
            ["12 Oct", soap, 2, 8], ["13 Oct", sugar, 2, 14], ["13 Oct", post_parcel, 1, 5], ["14 Oct", butter, 2, 18],
            ["14 Oct", candles, 1, 8]]
     totals_written: false

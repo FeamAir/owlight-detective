@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Seam detector for the panoramas (QA zone1-sweep-r1). REPORT ONLY: never fails a build, never runs in run_tests.sh.
+"""Seam detector for the panoramas (QA zone1-sweep-r1; verdict added for the auto-checks, round table 2026-12-06
+zone 2, decision 7). Not part of run_tests.sh (the panoramas are art, not code); tools/pano_qa.py runs it.
+
+Verdict («годно / не годно», exit code 1) — the 0/360 join only, thresholds in game/data/qa/pano_qa.yaml (seam):
+in the band |pitch| ≤ band_pitch_deg, a panorama fails if more than wrap_max_rows rows are over the row threshold
+or the mean ΔL of the join is over wrap_max_dL. Calibrated on zone 1 r2…r7 (see the YAML). The internal line
+candidates stay a list for a person: accepted panoramas have dozens of them (house corners, posts, the horizon).
+Zone `accepted` entries with what: seam, where: <VP> turn a fail into «explained».
 
 What it looks for: a sharp brightness step along a long straight line in the equirectangular panorama — the trace of
 two pasted pieces meeting (vertical seam = a straight column, horizontal seam = a straight row). Natural edges (a
@@ -19,7 +26,7 @@ Rows near the poles (|pitch| > 80°) are skipped for horizontal lines: there a r
 Usage:
   python3 game/tools/seam_check.py                         # the six zone-1 panoramas from game/assets/pano
   python3 game/tools/seam_check.py path/a.jpg path/b.jpg    # any equirect images
-  options: --min-step 4 --ratio 3 --min-len 10 --top 15 --json out.json
+  options: --min-step 4 --ratio 3 --min-len 10 --top 15 --json out.json --report-only (exit 0 always)
 """
 from __future__ import annotations
 
@@ -29,6 +36,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import yaml
 from PIL import Image
 
 GAME = Path(__file__).resolve().parent.parent
@@ -37,6 +45,7 @@ ZONE1 = ["pan_gate_n1_day", "pan_gate_n2_day", "pan_alley_n1_day", "pan_alley_fo
 VP_OF = {"pan_gate_n1_day": "VP-GATE-1", "pan_gate_n2_day": "VP-GATE-2", "pan_alley_n1_day": "VP-ALLEY-1",
          "pan_alley_fork_day": "VP-ALLEY-2", "pan_path_n1_day": "VP-PATH-1", "pan_pier_n1_day": "VP-PIER-1"}
 WIDTH = 2048
+CONFIG = GAME / "data" / "qa" / "pano_qa.yaml"
 
 
 def load_lum(path: Path) -> np.ndarray:
@@ -222,14 +231,51 @@ def find_lines(L: np.ndarray, axis: int, a) -> list[dict]:
     return cands
 
 
-def wrap_check(L: np.ndarray) -> dict:
-    """The 0/360 join: mean abs difference of the first and the last column vs the typical neighbour difference."""
+def wrap_check(L: np.ndarray, band_pitch: float = 60.0) -> dict:
+    """The 0/360 join: mean abs difference of the first and the last column vs the typical neighbour difference.
+    Also the same within the band |pitch| ≤ band_pitch (what the player sees) — the verdict uses the band."""
     d = np.abs(L[:, 0] - L[:, -1])
     typ = np.median(np.abs(np.diff(L, axis=1)), axis=1)
     H = L.shape[0]
-    rows = np.where(d > np.maximum(18.0, 4 * typ))[0]
+    bad = d > np.maximum(18.0, 4 * typ)
+    rows = np.where(bad)[0]
+    pitch = 90.0 - (np.arange(H) + 0.5) / H * 180.0
+    band = np.abs(pitch) <= band_pitch
     return {"mean_diff": float(d.mean()), "rows_bad": int(len(rows)), "rows_total": H,
+            "band_rows_bad": int(bad[band].sum()), "band_mean_diff": float(d[band].mean()),
+            "band_rows_total": int(band.sum()),
             "pitch_bad": [round(90 - r / H * 180, 1) for r in rows[:: max(1, len(rows) // 8)]] if len(rows) else []}
+
+
+def load_thresholds(path: Path = CONFIG) -> dict:
+    t = {"band_pitch_deg": 60.0, "wrap_max_rows": 44, "wrap_max_dL": 8.0}
+    if path.exists():
+        t.update((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("seam") or {})
+    return t
+
+
+def verdict(wrap: dict, t: dict) -> list[str]:
+    """Reasons the join fails (empty = годно)."""
+    why = []
+    if wrap["band_rows_bad"] > t["wrap_max_rows"]:
+        why.append(f"join 0/360: {wrap['band_rows_bad']} bad rows within ±{t['band_pitch_deg']:.0f}° "
+                   f"(max {t['wrap_max_rows']})")
+    if wrap["band_mean_diff"] > t["wrap_max_dL"]:
+        why.append(f"join 0/360: mean ΔL {wrap['band_mean_diff']:.1f} within ±{t['band_pitch_deg']:.0f}° "
+                   f"(max {t['wrap_max_dL']})")
+    return why
+
+
+def accepted_vps(path: Path = CONFIG) -> set:
+    if not path.exists():
+        return set()
+    cfg = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out = set()
+    for z in (cfg.get("zones") or {}).values():
+        for a in z.get("accepted") or []:
+            if a.get("what") == "seam":
+                out.add(a.get("where"))
+    return out
 
 
 def to_angles(c: dict, W: int, H: int) -> dict:
@@ -265,7 +311,8 @@ def score(r: dict) -> float:
     return r["step"] * r["len_deg"] * (0.5 + r["cover"])
 
 
-def check(path: Path, a) -> dict:
+def check(path: Path, a, t: dict | None = None) -> dict:
+    t = t or load_thresholds()
     L = load_lum(path)
     H, W = L.shape
     found = [to_angles(c, W, H) for c in find_lines(L, 1, a) + find_lines(L, 0, a)]
@@ -273,8 +320,9 @@ def check(path: Path, a) -> dict:
     for f in found:
         f["class"] = "soft" if is_soft(f) else "hard"
     found.sort(key=score, reverse=True)
-    return {"file": str(path), "name": path.stem, "vp": VP_OF.get(path.stem, ""), "wrap": wrap_check(L),
-            "candidates": found}
+    w = wrap_check(L, t["band_pitch_deg"])
+    return {"file": str(path), "name": path.stem, "vp": VP_OF.get(path.stem, ""), "wrap": w,
+            "candidates": found, "fail": verdict(w, t)}
 
 
 def main() -> int:
@@ -286,21 +334,28 @@ def main() -> int:
     ap.add_argument("--max-resid", type=float, default=1.5, help="max deviation from a straight line, px (default 1.5)")
     ap.add_argument("--top", type=int, default=15, help="candidates listed per panorama (default 15)")
     ap.add_argument("--json", default="", help="write all candidates to this file")
+    ap.add_argument("--config", default=str(CONFIG), help="thresholds (section seam) and accepted places")
+    ap.add_argument("--report-only", action="store_true", help="list only, exit code 0 (the old behaviour)")
     a = ap.parse_args()
+    t = load_thresholds(Path(a.config))
+    acc = accepted_vps(Path(a.config))
     paths = [Path(p) for p in a.images] or [GAME / "assets" / "pano" / f"{n}.jpg" for n in ZONE1]
     results = []
     for p in paths:
         if not p.exists():
             print(f"MISSING {p}")
             continue
-        r = check(p, a)
+        r = check(p, a, t)
+        r["explained"] = bool(r["fail"]) and (r["vp"] in acc or r["name"] in acc)
         results.append(r)
         c = r["candidates"]
         nv = sum(1 for f in c if f["kind"] == "vertical")
         nh = len(c) - nv
         w = r["wrap"]
         print(f"\n== {r['vp'] or r['name']}  ({p.name}): {len(c)} candidates ({nv} vertical, {nh} horizontal); "
-              f"wrap 0/360: mean ΔL {w['mean_diff']:.1f}, rows over threshold {w['rows_bad']}/{w['rows_total']}")
+              f"wrap 0/360: mean ΔL {w['mean_diff']:.1f}, rows over threshold {w['rows_bad']}/{w['rows_total']}; "
+              f"within ±{t['band_pitch_deg']:.0f}°: ΔL {w['band_mean_diff']:.1f}, {w['band_rows_bad']} rows → "
+              f"{'НЕ ГОДНО' if r['fail'] and not r['explained'] else ('объяснено' if r['fail'] else 'годно')}")
         for cls, title in (("soft", "soft (tone seams / panel edges in flat areas — most likely art faults)"),
                            ("hard", "hard (strong straight edges — mostly real objects; check the long ones)")):
             sub = [f for f in c if f["class"] == cls]
@@ -313,8 +368,15 @@ def main() -> int:
     if a.json:
         Path(a.json).write_text(json.dumps(results, ensure_ascii=False, indent=1))
         print(f"\nwrote {a.json}")
-    print("\nseam_check: report only (candidates, not verdicts) — confirm each in the sweep shots.")
-    return 0
+    bad = [r for r in results if r["fail"] and not r["explained"]]
+    print("\nseam_check: the internal lines are candidates — confirm each in the sweep shots.")
+    print(f"seam_check: {'НЕ ГОДНО' if bad else 'годно'} — join 0/360 over the thresholds: {len(bad)}")
+    for r in bad:
+        for why in r["fail"]:
+            print(f"  - {r['vp'] or r['name']}: {why}")
+    if a.report_only:
+        return 0
+    return 1 if bad else 0
 
 
 if __name__ == "__main__":

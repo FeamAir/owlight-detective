@@ -626,6 +626,157 @@ def _merged(per: dict, lvl: str) -> dict:
     return out
 
 
+# ------------------------------------------------------------------ PZ-KIT-02 documents from values (13.4 v2.1)
+# Mirror of scripts/core/ledger_text.gd: Martha's book page, the earlier weeks, the shop prices, the postal fees and
+# the receipts are put together from values (the strings give the words and the line format). The check: on the
+# test profile the assembly gives back the strings themselves (every number in the documents IS a values number, in
+# the place the engine puts it), and on both profiles every number has its place (as many row lines as rows, …).
+
+_SUM_RE = re.compile(r"— (\d+)")
+_QTY_RE = re.compile(r"^([^,—]*, )(\d+)( )")
+_KIT02_RECEIPTS = {"shop_12oct": "doc.receipt.shop", "post_318": "doc.receipt.post", "tarn_note": "doc.receipt.note",
+                   "shop_old_kerosene": "doc.receipt.old"}
+
+
+def kit02_params(v: dict) -> dict:
+    p318 = v.get("post_318") or {}
+    fees = v.get("post_fees") or {}
+    env = int(p318.get("declared", v.get("envelope", 0)) or 0)
+    return {"mark_sum": str(int(v.get("envelope", env) or 0) + int(fees.get("letter", 0) or 0)), "envelope": str(env),
+            "post_fee": str(int(p318.get("fee", fees.get("letter", 0)) or 0))}
+
+
+def _fill(text: str, params: dict) -> str:
+    for k, val in params.items():
+        text = text.replace("{%s}" % k, str(val))
+    return text
+
+
+def _sub_sums(line: str, nums: list) -> str:
+    it = iter(nums)
+
+    def rep(m):
+        try:
+            return "— %d" % int(next(it))
+        except StopIteration:
+            return m.group(0)
+    return _SUM_RE.sub(rep, line)
+
+
+def kit02_docs(strings: dict, lang: str, v: dict, lvl: str) -> dict:
+    """key → (assembled text, raw text with params filled, problems) for the KIT-02 documents of one level."""
+    prm = kit02_params(v)
+    out = {}
+
+    def raw(key):
+        return _fill(str((strings.get(key) or {}).get(lang) or ""), prm)
+    # book page
+    key = f"doc.ledger.{lvl}"
+    lines = raw(key).split("\n")
+    rows = v.get("rows") or []
+    tw = v.get("totals_written")
+    ri, header, probs, res = 0, False, [], []
+    for ln in lines:
+        n = len(_SUM_RE.findall(ln))
+        if n and not header:
+            ln, header = _sub_sums(ln, [v.get("weekly_cash", 0)]), True
+        elif n >= 2:
+            if isinstance(tw, dict):
+                ln = _sub_sums(ln, [tw.get("spent", 0), tw.get("left", 0)])
+            else:
+                probs.append("a totals line, but values totals_written is not set")
+        elif n == 1:
+            if ri < len(rows):
+                ln = _sub_sums(ln, [rows[ri][3]])
+                m = _QTY_RE.match(ln)
+                if m:
+                    ln = m.group(1) + str(int(rows[ri][2])) + m.group(3) + ln[m.end():]
+                ri += 1
+            else:
+                probs.append(f"more row lines than values rows ({len(rows)})")
+        res.append(ln)
+    if not header:
+        probs.append("no line with the week's cash")
+    if ri < len(rows):
+        probs.append(f"{len(rows) - ri} values rows have no line on the page")
+    if isinstance(tw, dict) and not any(len(_SUM_RE.findall(x)) >= 2 for x in lines):
+        probs.append("values totals_written is set, the page has no totals line")
+    out[key] = ("\n".join(res), raw(key), probs)
+    out["doc.ledger.prev"] = (raw("doc.ledger.prev"), raw("doc.ledger.prev"), [])
+    # shop prices
+    pl = raw("doc.pricelist").split("\n")
+    prices = list((v.get("prices") or {}).values())
+    probs = []
+    res = []
+    for i, ln in enumerate(pl):
+        if i < len(prices):
+            res.append(_sub_sums(ln, [prices[i]]))
+        elif v.get("price_note"):
+            res.append(_sub_sums(ln, [v["price_note"].get("new", 0)]))
+        # no price_note on this level: the pencilled line is not shown (as on the KIT-02 screen)
+    if len(pl) < len(prices):
+        probs.append(f"{len(prices) - len(pl)} values prices have no line")
+    keep = len(prices) + (1 if v.get("price_note") else 0)
+    out["doc.pricelist"] = ("\n".join(res), "\n".join(pl[:keep]), probs)
+    fees = list((v.get("post_fees") or {}).values())
+    pt = raw("doc.postal")
+    out["doc.postal"] = (_sub_sums(pt, fees), pt,
+                         [] if len(_SUM_RE.findall(pt)) == len(fees) else [f"{len(_SUM_RE.findall(pt))} fees in the "
+                                                                          f"text, {len(fees)} in values"])
+    for rid in v.get("receipts") or []:
+        k = _KIT02_RECEIPTS.get(rid, "doc.receipt.note")
+        t = raw(k)
+        probs = []
+        if rid == "shop_12oct":
+            sums = [int(r[3]) for r in rows if str(r[0]) == "12 Oct"]
+            a = _sub_sums(t, sums)
+            m = re.search(r"(\d+)\s*$", a)
+            if m and sums and a[max(0, m.start() - 2):m.start()] != "— ":
+                a = a[:m.start()] + str(sum(sums))
+            if len(_SUM_RE.findall(t)) != len(sums):
+                probs.append(f"{len(_SUM_RE.findall(t))} sums in the receipt, {len(sums)} rows of 12 Oct in values")
+        elif rid == "shop_old_kerosene":
+            qty = next((int(r[2]) for r in rows if str(r[1]) == "kerosene"), 0)
+            a = _sub_sums(t, [qty * int((v.get("prices") or {}).get("kerosene", 0))])
+        else:
+            a = t
+        out[k] = (a, t, probs)
+    return out
+
+
+def check_kit02_documents(d: dict, rep: Report) -> None:
+    strings = d["strings"]
+    for prof in ("test", "release"):
+        per = (d["values"].get(prof) or {}).get("PZ-KIT-02") or (d["values"]["test"] or {}).get("PZ-KIT-02")
+        if not per:
+            continue
+        for lvl in LEVELS:
+            v = _merged(per, lvl)
+            for lang in ("ru", "en"):
+                for key, (built, raw_t, probs) in kit02_docs(strings, lang, v, lvl).items():
+                    w = f"PZ-KIT-02 {prof}/{lvl} {key} ({lang})"
+                    for pr in probs:
+                        rep.err(f"{w}: {pr} — the document is put together from values (scripts/core/ledger_text.gd)")
+                    if "{" in built:
+                        rep.err(f"{w}: a parameter is left unfilled: {built[built.index('{'):][:20]}")
+                    if prof == "test" and built != raw_t:
+                        a, b = raw_t.split("\n"), built.split("\n")
+                        diff = next((f"«{x}» ≠ values «{y}»" for x, y in zip(a, b) if x != y), "")
+                        rep.err(f"{w}: the text's numbers are not the test values: {diff} (the game shows the values "
+                                f"numbers — fix the string in slice-02-texts or values/test.yaml)")
+            # the page adds up: written totals = the rows; the till answer = the cash − the rows (release too)
+            spent = sum(int(r[3]) for r in v.get("rows") or [])
+            tw = v.get("totals_written")
+            if isinstance(tw, dict) and (int(tw.get("spent", 0)) != spent
+                                         or int(tw.get("left", 0)) != int(v.get("weekly_cash", 0)) - spent):
+                rep.err(f"PZ-KIT-02 {prof}/{lvl}: totals_written {tw} ≠ rows {spent} / left "
+                        f"{int(v.get('weekly_cash', 0)) - spent}")
+            mark = [r for r in v.get("rows") or [] if r[1] == "post_letter_mark"]
+            if mark and int(mark[0][3]) != int(kit02_params(v)["mark_sum"]):
+                rep.err(f"PZ-KIT-02 {prof}/{lvl}: the marked letter row {mark[0][3]} ≠ envelope + letter fee "
+                        f"{kit02_params(v)['mark_sum']} ({{mark_sum}} of the earlier pages)")
+
+
 def _hm(s: str) -> int:
     h, m = str(s).split(":")
     return int(h) * 60 + int(m)
@@ -1749,6 +1900,7 @@ def main() -> int:
     check_gate01_values(d, rep)
     check_puzzle_values(d, rep)
     check_ticket(d, rep)
+    check_kit02_documents(d, rep)
     check_closeups_and_people(d, rep)
     check_item_icons_and_layers(d, rep)
     check_npcs(d, rep)

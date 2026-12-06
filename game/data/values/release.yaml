@@ -234,7 +234,7 @@ PZ-KIT-02:   # подобрать окончательно позже. Н: 8+6+1
   hard:      # 185 + 1 + 5 = 191; 240 − 191 = 49 = 4×10 + 9×1; старая квитанция «керосин 2 л — 12» (цена 6 до 10-го)
     weekly_cash: 240
     rows: [["8 Oct", bread, 2, 8], ["8 Oct", milk, 3, 6], ["9 Oct", tea, 1, 14], ["9 Oct", post_letter_mark, 1, 62],
-           ["10 Oct", kerosene, 2, 14], ["11 Oct", eggs, 2, 14], ["11 Oct", post_postcard, 1, 1], ["12 Oct", bread, 3, 12],
+           ["10 Oct", kerosene, 2, 14], ["11 Oct", post_postcard, 1, 1], ["11 Oct", eggs, 2, 14], ["12 Oct", bread, 3, 12],
            ["12 Oct", soap, 2, 10], ["13 Oct", sugar, 2, 16], ["13 Oct", post_parcel, 1, 5], ["14 Oct", butter, 2, 20],
            ["14 Oct", candles, 1, 9]]
     totals_written: false

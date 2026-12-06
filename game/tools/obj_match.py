@@ -220,7 +220,8 @@ def fit_outline(E: np.ndarray, B: np.ndarray, tol_px: int, search_px: int, near_
             if s > best[0] + 1e-9 or (abs(s - best[0]) <= 1e-9 and dx * dx + dy * dy < best[1] ** 2 + best[2] ** 2):
                 best = (s, dx, dy)
     norm = lambda s: float(np.clip((s - base) / max(1e-6, 1.0 - base), 0.0, 1.0))
-    return {"n": int(B.sum()), "support": s0, "baseline": base, "match0": norm(s0), "match": norm(max(near, s0)),
+    return {"n": int(B.sum()), "support": s0, "baseline": base, "contrast": p90,
+            "outline_edge": float(np.percentile(E[ys, xs], 75)), "match0": norm(s0), "match": norm(max(near, s0)),
             "match_best": norm(best[0]),
             "dx": best[1], "dy": best[2]}
 
@@ -245,6 +246,8 @@ def silhouette(P: np.ndarray, G: pg.Geo, mask: np.ndarray, cfg: dict, E: np.ndar
                     int(round(cfg.get("shift_max_deg", 1.5) * ppd)))
     if "match" not in r:
         return None
+    if r["contrast"] < cfg.get("min_contrast", 2.0):
+        return None                       # a dark or flat window: the outline cannot be judged
     lat = abs(90 - (rows.start + rows.stop) / 2 / G.rng.shape[0] * 180)
     r["shift_deg"] = round(math.hypot(r["dx"] / ppd * math.cos(math.radians(lat)), r["dy"] / ppd), 2)
     ys, xs = np.nonzero(Mw)
@@ -319,20 +322,21 @@ _BAND: dict = {}
 
 
 def _lab_cache(P: np.ndarray, sigma: float) -> np.ndarray:
+    """Per-image cache; the image itself is kept with the entry (an id() alone can be reused by a new array)."""
     k = (id(P), round(sigma, 2))
-    if k not in _LAB:
-        _LAB[k] = lab_blur(P, sigma)
-    return _LAB[k]
+    if k not in _LAB or _LAB[k][0] is not P:
+        _LAB[k] = (P, lab_blur(P, sigma))
+    return _LAB[k][1]
 
 
 def _band(P: np.ndarray, width: int) -> np.ndarray:
     k = id(P)
-    if k not in _BAND:
+    if k not in _BAND or _BAND[k][0] is not P:
         L = _lab_cache(P, 0.0)[..., 0]
         ppd = width / 360.0
-        _BAND[k] = ndimage.gaussian_filter(L, 0.4 * ppd, mode=("nearest", "wrap")) - ndimage.gaussian_filter(
-            L, 2.0 * ppd, mode=("nearest", "wrap"))
-    return _BAND[k]
+        _BAND[k] = (P, ndimage.gaussian_filter(L, 0.4 * ppd, mode=("nearest", "wrap")) - ndimage.gaussian_filter(
+            L, 2.0 * ppd, mode=("nearest", "wrap")))
+    return _BAND[k][1]
 
 
 # ------------------------------------------------------------------ the check of a zone
@@ -370,6 +374,8 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list[str]
             if m.sum() >= min_px:
                 masks[v] = m
         for v, m in masks.items():
+            if spec.get("silhouette", True) is False:
+                continue                  # a whole room seen through a doorway: only the colour pairs
             s = silhouette(P[v], G[v], m, oc, E[v])
             if not s:
                 continue
@@ -395,13 +401,13 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list[str]
                 if "dE" in r1:
                     over = (r1["dE"] > oc["dE_max"] or r1.get("corr", 1.0) < oc["corr_min"]
                             or r1.get("dE_tile", 0.0) > oc.get("dE_tile_max", 1e9))
-                    exempt = (a, b) in _pairs_exempt(spec) or _accepted(zone, spec["id"], f"{a}~{b}")
+                    ex = _pairs_exempt(spec)
+                    exempt = bool({(a, b), (a, "*"), ("*", b), (b, "*"), ("*", a)} & ex) or _accepted(
+                        zone, spec["id"], f"{a}~{b}")
                     r1["bad"] = bool(over) and not exempt
                     r1["exempt"] = bool(over) and exempt
                     if r1["bad"]:
-                        res["fail"].append(f"{spec['id']}: {a} ↔ {b}: ΔE {r1['dE']:.1f}, worst part ΔE "
-                                           f"{r1.get('dE_tile', 0):.1f} (in {a} yaw {r1.get('tile_yaw', 0):.0f}°, "
-                                           f"pitch {r1.get('tile_pitch', 0):+.0f}°), detail corr "
+                        res["fail"].append(f"{spec['id']}: {a} ↔ {b}: ΔE {r1['dE']:.1f}, detail corr "
                                            f"{r1.get('corr', float('nan')):.2f} over {r1['n']} px")
                 res["pairs"].append(r1)
     # --- touch points: the blockout thing under every anchor of a hotspot
@@ -505,8 +511,8 @@ def report_lines(res: dict) -> list[str]:
     for r in res["pairs"]:
         if "dE" in r:
             L.append(f"  {'BAD ' if r['bad'] else ('expl' if r.get('exempt') else 'ok  ')}{r['object']:12s} "
-                     f"{r['a']} ↔ {r['b']}: ΔE {r['dE']:5.1f} (ab {r['dE_ab']:4.1f}, dL {r['dL']:+5.1f}), worst part "
-                     f"{r.get('dE_tile', 0):4.1f}, "
+                     f"{r['a']} ↔ {r['b']}: ΔE {r['dE']:5.1f} (ab {r['dE_ab']:4.1f}, dL {r['dL']:+5.1f}), worst tile "
+                     f"{r.get('dE_tile', 0):4.1f} (info), "
                      f"detail corr {r.get('corr', float('nan')):+.2f}, {r['n']} px in common")
         else:
             L.append(f"  --  {r['object']:12s} {r['a']} ↔ {r['b']}: no common surface ({r['n']} px)")

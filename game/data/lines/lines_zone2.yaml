@@ -925,8 +925,9 @@ lines:
     audio_ru: null
     audio_en: null
   - line_id: DLG-END2-010
-    speaker_id: CLARA
-    style: thought
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
     status: approved
     text_ru: Не сейчас, госпожа Вест. В библиотеку отец без себя никого не пускает. Сперва скажите мне, что с ним.
     text_en: Not now, Miss West. Father lets no one into the library without him. First tell me what has happened to him.
