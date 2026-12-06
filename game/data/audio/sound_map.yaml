@@ -153,13 +153,6 @@ viewpoints:
       - { file: amb/amb_hall_clock_big_loop, volume_db: -17, only_if: solved.PZ-HALL-01 }
     spots:
       - { files: [amb/amb_house_creak_far_01, amb/amb_house_creak_far_02, amb/amb_house_creak_far_03], every_s: [35, 90], volume_db: -12 }
-  VP-LIV-2:                  # у окна: камин дальше, сад за стеклом
-    surface: wood
-    ambience:
-      - { file: amb/amb_living_chimney_loop, volume_db: -6 }
-      - { file: amb/amb_house_dining_loop, volume_db: -6 }
-      - { file: amb/amb_house_clocks_far_loop, volume_db: -13 }
-      - { file: amb/amb_hall_clock_big_loop, volume_db: -18, only_if: solved.PZ-HALL-01 }
   VP-DIN-1:                  # самая светлая комната: окно в сад, за стеной кухня
     surface: wood
     ambience:

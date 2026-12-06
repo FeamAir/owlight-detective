@@ -369,7 +369,7 @@ func test_house_study_door_and_terrace() -> void:
 func test_house_on_the_floor_plan() -> void:
 	var fp: Dictionary = data.raw.get("map", {}).get("pages", {}).get("f1", {})
 	check(not fp.is_empty(), "floor plan page f1 in the data")
-	for vp_id in ["VP-HALL-1", "VP-CORR-1", "VP-LIV-1", "VP-LIV-2", "VP-DIN-1", "VP-KIT-1", "VP-STUDY-1", "VP-STUDY-2"]:
+	for vp_id in ["VP-HALL-1", "VP-CORR-1", "VP-LIV-1", "VP-DIN-1", "VP-KIT-1", "VP-STUDY-1", "VP-STUDY-2"]:
 		check(data.ids("viewpoints").has(vp_id), "%s exists" % vp_id)
 		check(fp.get("viewpoints", {}).has(vp_id), "%s on the floor plan" % vp_id)
 	check(data.texture_path("map", str(fp.get("image", ""))) != "", "floor plan image present")

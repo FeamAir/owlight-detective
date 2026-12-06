@@ -16,7 +16,7 @@ import yaml
 GAME = Path(__file__).resolve().parent.parent
 DATA = GAME / "data" / "world"
 OUT = GAME.parent / "docs" / "levels" / "slice-02-layout-actual.md"
-HOUSE = ["VP-HALL-1", "VP-CORR-1", "VP-LIV-1", "VP-LIV-2", "VP-DIN-1", "VP-KIT-1", "VP-STUDY-1", "VP-STUDY-2"]
+HOUSE = ["VP-HALL-1", "VP-CORR-1", "VP-LIV-1", "VP-DIN-1", "VP-KIT-1", "VP-STUDY-1", "VP-STUDY-2"]
 COMPASS = ["С", "СВ", "В", "ЮВ", "Ю", "ЮЗ", "З", "СЗ"]
 ROOM_RU = {"hall": "Холл", "liv": "Гостиная", "din": "Столовая", "pass": "Буфетная", "kit": "Кухня", "corr": "Восточный коридор",
            "study": "Кабинет Тарна", "lib": "Библиотека (закрыта)", "bil": "Бильярдная (закрыта)", "pantry": "Кладовая (закрыта)",

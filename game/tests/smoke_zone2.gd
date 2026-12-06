@@ -624,8 +624,7 @@ func _full_path_normal() -> void:
 	await _tap_hs(ex, "HS-LIV-MIRROR")
 	await _take_pickup(ex, "mirror")
 	_expect(_g.state.inventory.has("IT-HAND-MIRROR"), "the hand mirror")
-	await _move(ex, "VP-LIV-2")
-	await _tap_hs(ex, "HS-LIV-ALBUM")
+	await _tap_hs(ex, "HS-LIV-ALBUM")             # v2.1-B.5: the album is on VP-LIV-1 now
 	var al: Node = _find(ex, "CloseupScreen")
 	if al:
 		await _frames(3)
@@ -635,7 +634,6 @@ func _full_path_normal() -> void:
 	await _close_overlays(ex)
 	_expect(_g.state.snapshots.has("SNAP-LIV-BOXPHOTO"), "the album photo in «Снимки»")
 	await _solve(ex, "PZ-LIV-03", _liv03, _liv03_wrong)
-	await _move(ex, "VP-LIV-1")
 	await _tap_hs(ex, "HS-LIV-BOX")
 	await _close_overlays(ex)
 	await _solve(ex, "PZ-LIV-02", _liv02, _liv02_wrong)

@@ -692,7 +692,7 @@ func _house_walk() -> void:
 	_expect(plate_h.begins_with(want_g03) and not g.state.active_goals().has("G-01"), "house: goal plate G-03 (got «%s»)" % plate_h)
 	ex.hide_goal_plate()
 	await _look(ex, "hall", [0, 50, 90, 180, 270, 315])
-	for step in [["VP-LIV-1", [0, 40, 180, 320]], ["VP-LIV-2", [0, 60, 300]], ["VP-LIV-1", []], ["VP-HALL-1", []],
+	for step in [["VP-LIV-1", [0, 40, 80, 140, 180, 320]], ["VP-HALL-1", []],
 			["VP-DIN-1", [0, 45, 290]], ["VP-KIT-1", [0, 40, 95, 135, 205]], ["VP-DIN-1", []], ["VP-HALL-1", []],
 			["VP-CORR-1", [0, 52, 180, 270]], ["VP-STUDY-1", [0, 345, 90, 180]], ["VP-STUDY-2", [0, 60, 120, 250, 300]]]:
 		await _walk(main._screen, str(step[0]))
