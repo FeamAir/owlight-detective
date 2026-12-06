@@ -32,6 +32,9 @@
 | **Вероника** (новый) | `y2QfLceOyEZHcj4ajiBA` | OWL Veronica Tarn (design d3801c2) | Voice Design `eleven_ttv_v3`, seed 3801, guidance 5, кандидат 2 | 3 × 2 |
 | **Феликс** (новый) | `R8zFcCOA7le5Mk6ZHCCG` | OWL Felix Rom (design d3802c1) | Voice Design `eleven_ttv_v3`, seed 3802, guidance 5, кандидат 1 | 6 × 2 |
 
+**Юлиан** (зона 2, 06.12.2026): `7MIRmcl394RuoogFP003` (Voice Design `eleven_ttv_v3`, seed 3804, кандидат 3) — выбор и пробы
+в `docs/audio/voice-zone2.md`, раздел 2.
+
 Тарн — письмо, без голоса (как раньше). Других говорящих в зоне 1 нет (водителя в репликах нет; Юлиан — только зона 2).
 Отклонённые кандидаты удалены из аккаунта (`v7nVjN99d3AZyI532M7f` Вероника c1, `ZByCZKjvj6KhZJdMjcAd` Феликс c3).
 Слоты: 21 → 23 из 30. Все голоса синтетические, по текстовому описанию; никого не клонировали и не имитировали.
