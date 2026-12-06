@@ -685,22 +685,46 @@ func _table(c: Vector3, sx: float, sz: float, h: float, col: Color, top: Color =
 
 ## Books as blocks (not single spines): a bookcase against a wall facing `facing`.
 func _bookcase(c: Vector3, width: float, height: float, facing: float, rng_seed: int) -> void:
+	# 06.12 v2: a real piece of furniture — sides, plinth, cornice, back board, shelf boards 0.36 deep, single books
+	# of different heights and colours with gaps, now and then a leaning one or a short lying stack
 	var b := Basis(Vector3.UP, deg_to_rad(-facing))
-	obox(c + Vector3(0, height * 0.5, 0), Vector3(width, height, 0.4), b, _mat(FURN))
+	var fwd := b * Vector3(0, 0, -1)
+	var wood := _mat(WALNUT.darkened(0.12))
+	var D := 0.38
+	obox(c + b * Vector3(0, height * 0.5, 0.17), Vector3(width, height, 0.03), b, wood)                          # back
+	for sx in [-1.0, 1.0]:
+		obox(c + b * Vector3(sx * (width * 0.5 - 0.025), height * 0.5, 0), Vector3(0.05, height, D), b, wood)   # sides
+	obox(c + b * Vector3(0, 0.05, -0.01), Vector3(width, 0.1, D + 0.02), b, wood)                              # plinth
+	obox(c + b * Vector3(0, height + 0.05, -0.03), Vector3(width + 0.12, 0.1, D + 0.08), b, wood)             # cornice
+	obox(c + b * Vector3(0, height - 0.04, 0), Vector3(width, 0.08, D), b, wood)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = rng_seed
-	var fwd := b * Vector3(0, 0, -1)
-	var shelves := int(height / 0.42)
-	for s in shelves:
-		var y := 0.12 + s * 0.42
+	var shelves := int((height - 0.15) / 0.4)
+	var tones := [Color("#5A2A22"), Color("#3E4A36"), Color("#2E3A4A"), Color("#6A4A2A"), Color("#4A3B30"), Color("#7A5A3A"), Color("#3A2A2A")]
+	for s_ in shelves:
+		var y := 0.1 + s_ * 0.4
+		obox(c + b * Vector3(0, y, 0), Vector3(width - 0.1, 0.025, D - 0.02), b, wood)                     # shelf board
 		var x := -width * 0.5 + 0.06
-		while x < width * 0.5 - 0.2:
-			var bw := rng.randf_range(0.25, 0.6)
-			bw = minf(bw, width * 0.5 - 0.06 - x)
-			var bh := rng.randf_range(0.26, 0.34)
-			var tone := Color("#4A3B30").lerp(Color("#5B4A3A"), rng.randf()).lerp(Color("#3E4438"), rng.randf() * 0.4)
-			obox(c + b * Vector3(x + bw * 0.5, y + bh * 0.5, 0) + fwd * 0.05, Vector3(bw - 0.01, bh, 0.3), b, _mat(tone))
-			x += bw + rng.randf_range(0.0, 0.06)
+		while x < width * 0.5 - 0.1:
+			if rng.randf() < 0.08:
+				x += rng.randf_range(0.08, 0.2)                                                          # a gap
+				continue
+			var bw := rng.randf_range(0.025, 0.06)
+			var bh := rng.randf_range(0.2, 0.34)
+			var bd := rng.randf_range(0.17, 0.25)
+			var tone: Color = tones[rng.randi() % tones.size()].lightened(rng.randf_range(-0.05, 0.12))
+			if rng.randf() < 0.04 and x < width * 0.5 - 0.4:                                            # leaning book
+				var lb := b * Basis(Vector3.FORWARD, deg_to_rad(-18.0))
+				obox(c + b * Vector3(x + 0.05, y + 0.0125 + bh * 0.48, 0.02), Vector3(bw, bh, bd), lb, _mat(tone))
+				x += 0.12
+				continue
+			if rng.randf() < 0.03 and x < width * 0.5 - 0.35:                                           # lying stack
+				for k_ in 3:
+					obox(c + b * Vector3(x + 0.13, y + 0.0125 + 0.025 + k_ * 0.045, 0.02), Vector3(0.24, 0.04, bd), b, _mat(tones[(k_ + s_) % tones.size()]))
+				x += 0.3
+				continue
+			obox(c + b * Vector3(x + bw * 0.5, y + 0.0125 + bh * 0.5, 0.17 - 0.015 - bd * 0.5), Vector3(bw - 0.003, bh, bd), b, _mat(tone))
+			x += bw
 
 
 # ------------------------------------------------------------------ shell (exterior, same planes as zone 1)
@@ -1626,7 +1650,11 @@ func _study() -> void:
 	var dk := Vector3(15.2, F, -51.5)
 	var top := 0.77
 	_obj = "desk"
-	box(dk + Vector3(0, 0.38, 0), Vector3(0.95, 0.76, 1.9), WALNUT.darkened(0.15))
+	box(dk + Vector3(0, 0.735, 0), Vector3(0.95, 0.05, 1.9), WALNUT.darkened(0.15))                     # v2: top
+	box(dk + Vector3(0, 0.63, 0), Vector3(0.86, 0.16, 1.8), WALNUT.darkened(0.18))                      # apron (one drawer)
+	for lx_ in [-0.42, 0.42]:
+		for lz_ in [-0.88, 0.88]:
+			box(dk + Vector3(lx_, 0.28, lz_), Vector3(0.07, 0.56, 0.07), WALNUT.darkened(0.2))              # legs
 	box(dk + Vector3(0, 0.765, 0), Vector3(0.9, 0.012, 1.84), Color("#6A3A2E"), 0.0, false)            # oxblood leather, lit
 	_obj = "drawer"
 	var drw_closed := Node3D.new()
@@ -1758,12 +1786,12 @@ func _study() -> void:
 	_lamp_shade(lp + Vector3(-0.08, 0.31, 0), Vector3(0.14, 0.02, 0.26), 2.6)
 	_spot(lp + Vector3(-0.1, 0.32, 0), dk + Vector3(-0.2, 0.77, -0.1), WARM, 3.0, 62.0, true, 2.5)
 	_spot(Vector3(13.6, C - 0.15, -51.6), ow + Vector3(0, 0.25, 0), WARM, 2.2, 14.0, false, 4.0)       # the owl's own light
-	_omni(Vector3(13.0, F + 2.3, -51.0), Color("#D8C9B4"), 0.9, 9.0, false)                            # fill (darkest room)
-	_omni(Vector3(12.0, F + 2.2, -55.0), Color("#D8C9B4"), 0.5, 5.0, false)
+	_omni(Vector3(13.0, F + 2.3, -51.0), Color("#F0CFA0"), 1.2, 9.0, false)                            # fill (darkest room)
+	_omni(Vector3(12.0, F + 2.2, -55.0), Color("#F0CFA0"), 0.7, 5.0, false)
 	# bookcases: N wall and the tower wall (the future cabinet-door), books as blocks
 	# spec v2.1-B (one viewpoint): N wall from W to E — corridor door, safe, bookcase, adjoining door
 	_bookcase(Vector3(13.45, F, -57.0 + TI * 0.5 + 0.2), 2.6, 2.4, 180.0, 11)
-	_bookcase(Vector3(10.0 + 0.21, F, -53.75), 4.2, 2.6, 90.0, 12)
+	_bookcase(Vector3(10.0 + 0.21, F, -53.75), 3.0, 2.35, 90.0, 12)          # v2: plaster of the tower face shows around it
 	anchor("HS-STUDY-BOOKCASE", Vector3(10.25, F + 1.4, -53.75), ["VP-STUDY-1", "VP-STUDY-2"], 0.9)
 	# the adjoining door to the secretary (П26): its own brass plate, locked
 	_casing("z", -57.0, 15.6, 0.9, 2.2, TI * 0.5, WALNUT.darkened(0.25))
@@ -1783,10 +1811,19 @@ func _study() -> void:
 	anchor("HS-STUDY-SAFE", sf + Vector3(0, 0.5, 0.31), ["VP-STUDY-1", "VP-STUDY-2"], 0.45)
 	# the alcove SE: arch with curtains, the untouched bed, a coat on the hook (new world fact, writer.md)
 	var al_x := 13.4
-	box(Vector3(al_x, F + 2.75, -46.2), Vector3(0.14, 0.9, 3.9), STUDY_WALL.darkened(0.1), 0.0, false)        # arch lintel
-	box(Vector3(al_x, F + 1.2, -48.3), Vector3(0.14, 2.4, 0.25), STUDY_WALL.darkened(0.1))
-	for cz in [-47.8, -44.6]:
-		box(Vector3(al_x + 0.08, F + 1.2, cz), Vector3(0.05, 2.3, 0.5), Color("#4A3530"), 0.0, false)          # curtains
+	var al_z := -48.7                                   # v2 (06.12): the niche wall faces north, the arch in it
+	box(Vector3(al_x + 0.07, (F + C) * 0.5, -46.35), Vector3(0.14, C - F, 4.7), STUDY_WALL)                   # W wall of the niche
+	box(Vector3(al_x + 0.15, (F + C) * 0.5, al_z), Vector3(0.3, C - F, 0.14), STUDY_WALL)                     # arch jamb W
+	box(Vector3(16.85, (F + C) * 0.5, al_z), Vector3(0.3, C - F, 0.14), STUDY_WALL)                          # arch jamb E
+	box(Vector3(15.1, F + 2.75 + (C - F - 2.75) * 0.5, al_z), Vector3(3.2, C - F - 2.75, 0.14), STUDY_WALL)  # lintel
+	for k_ in 6:                                                                                              # arch haunches
+		var t_ := (k_ + 0.5) / 6.0
+		var hw := 1.5 * (1.0 - sqrt(1.0 - t_ * t_))
+		box(Vector3(13.7 + hw * 0.5, F + 2.45 + t_ * 0.3, al_z), Vector3(hw + 0.01, 0.06, 0.14), STUDY_WALL)
+		box(Vector3(16.7 - hw * 0.5, F + 2.45 + t_ * 0.3, al_z), Vector3(hw + 0.01, 0.06, 0.14), STUDY_WALL)
+	box(Vector3(15.2, F + 2.82, al_z - 0.09), Vector3(3.3, 0.06, 0.06), WALNUT.darkened(0.2), 0.0, false)  # curtain rod
+	for cz in [[13.9, 0.42], [16.45, 0.55]]:                                                                   # portieres, gathered
+		box(Vector3(cz[0], F + 1.4, al_z - 0.12), Vector3(cz[1], 2.8, 0.12), Color("#5A2420"), 0.0, false)
 	_obj = "alcove_bed"
 	box(Vector3(15.6, F + 0.25, -45.6), Vector3(2.0, 0.5, 1.6), FURN)
 	box(Vector3(15.6, F + 0.52, -45.6), Vector3(1.96, 0.08, 1.56), Color("#A89E8A"), 0.0, false)              # smooth cover
@@ -1800,7 +1837,7 @@ func _study() -> void:
 	anchor("HS-STUDY-ALCOVE", Vector3(15.3, F + 0.9, -45.6), ["VP-STUDY-1", "VP-STUDY-2"], 1.0)
 	_lamp_shade(Vector3(16.55, F + 1.3, -44.75), Vector3(0.14, 0.16, 0.14), 2.2)
 	_omni(Vector3(16.2, F + 1.45, -45.0), WARM, 1.0, 3.5, false)
-	_spot(Vector3(13.0, C - 0.15, -46.0), Vector3(15.6, F + 0.5, -45.6), WARM, 4.5, 38.0, true, 5.5)   # the bed on the light
+	_spot(Vector3(14.6, C - 0.15, -48.2), Vector3(15.6, F + 0.5, -45.6), WARM, 3.5, 40.0, true, 5.5)   # the bed on the light
 	# terrace glass door (П19 — opens from inside, the short way to the drive)
 	_obj = "terrace_door"
 	var td := _leaf("x", 9.0 + TX * 0.5, -47.3 - 0.4, 0.8, 1.95, "closed", 1, -1, WALNUT.lightened(0.05), true)
@@ -1853,6 +1890,14 @@ func _study_living() -> void:
 	box(ch + Vector3(-0.2, 0.91, 0), Vector3(0.45, 0.015, 0.3), BRASS.darkened(0.2), 0.0, false)
 	cyl(ch + Vector3(-0.25, 0.92, 0), 0.06, 0.22, Color("#8A5A3A"), false, 12, 0.03)                          # decanter
 	cyl(ch + Vector3(-0.08, 0.92, 0.02), 0.03, 0.08, Color("#C8C8C0"), false, 10)                            # glass
+	for cx_ in [0.25, 0.45]:
+		cyl(ch + Vector3(cx_, 0.9, 0), 0.045, 0.03, BRASS.darkened(0.2), false, 10)
+		cyl(ch + Vector3(cx_, 0.9, 0), 0.015, 0.22, BRASS.darkened(0.2), false, 8)
+		cyl(ch + Vector3(cx_, 1.12, 0), 0.012, 0.14, Color("#E8E0C8"), false, 8)                            # candles
+	cyl(Vector3(14.35, F, -52.75), 0.15, 0.32, Color("#8A6A42"), false, 14, 0.18)                          # wastepaper basket
+	box(st + Vector3(-0.05, 0.7, -0.08), Vector3(0.22, 0.03, 0.3), Color("#D8D0BC"), 0.0, false)            # papers
+	cyl(Vector3(16.25, F, -49.55), 0.14, 0.75, WALNUT.darkened(0.1), false, 10, 0.1)                       # plant stand
+	ellipsoid(Vector3(16.25, F + 1.0, -49.55), Vector3(0.38, 0.3, 0.38), HEDGE.lightened(0.05))           # fern
 	for px_ in [10.75, 11.65]:
 		box(Vector3(px_, F + 1.75, -44.0 - TX - 0.03), Vector3(0.5, 0.62, 0.04), WALNUT.darkened(0.1), 0.0, false)
 		box(Vector3(px_, F + 1.75, -44.0 - TX - 0.055), Vector3(0.4, 0.5, 0.01), Color("#C9BB98"), 0.0, false)
@@ -2260,7 +2305,7 @@ func _house_closeups() -> void:
 	hcu("cu_study_blotter", dk + Vector3(-0.6, 1.15, 0.05), dk + Vector3(-0.12, 0.79, 0.05), 46.0, ["study"], "VP-STUDY-1")
 	hcu("cu_study_cup", dk + Vector3(-0.55, 1.05, 0.44), dk + Vector3(-0.12, 0.82, 0.44), 34.0, ["study"], "VP-STUDY-1")
 	hcu("cu_study_drawer", dk + Vector3(-1.05, 1.25, 0.15), dk + Vector3(-0.72, 0.55, 0.15), 44.0, ["study"], "state:drawer_open")
-	hcu("cu_study_alcove", Vector3(12.0, F + 1.6, -46.8), Vector3(15.4, F + 0.8, -45.6), 56.0, ["study"], "VP-STUDY-2")
+	hcu("cu_study_alcove", Vector3(14.6, F + 1.6, -50.4), Vector3(15.4, F + 0.8, -45.6), 56.0, ["study"], "VP-STUDY-2")
 	hcu("cu_study_safe", Vector3(11.55, F + 1.05, -55.05), Vector3(11.35, F + 0.5, -56.6), 44.0, ["study"], "VP-STUDY-1")
 	hcu("cu_corr_studydoor", Vector3(10.0, F + 1.4, -59.2), Vector3(10.0, F + 1.15, -57.1), 50.0, ["corr"], "VP-CORR-1")
 	hcu("cu_corr_felixdoor", Vector3(9.55, F + 1.25, -61.6), Vector3(10.86, F + 0.9, -61.6), 56.0, ["corr"], "VP-CORR-1")
