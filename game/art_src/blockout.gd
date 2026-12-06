@@ -1128,7 +1128,12 @@ func _house() -> void:
 	flat_poly(blob(Vector2(bar.x, bar.z), 1.0, 0.85, 18, 77), 0.012, _mat2(GRAVEL_DARK.darkened(0.35), 0.1, 0.9))   # wet ground
 	anchor("HS-ALLEY-BARREL", bar + Vector3(0, 0.55, 0), ["VP-ALLEY-1"], 0.55)
 	# east wing (Tarn's study) projects south along the forecourt
-	box(Vector3(13, 3.75, -64), Vector3(8, 7.5, 40), PLASTER)
+	# r33 (owner v9: «нормальная дверь, стена и крыльцо»): one stone building like the tower — plinth, string course,
+	# cornice and fascia under a hipped roof with 0.3 m eaves, quoins on the free corners, downpipe at the SW corner,
+	# one glass double door (study floor F 0.85, blockout_house.gd) on a stone porch with cheeks; no ground-floor
+	# windows on the study front (inside the study there are none), three windows upstairs
+	var wing_stone := STONE.darkened(0.05)
+	box(Vector3(13, 3.75, -64), Vector3(8, 7.5, 40), wing_stone)
 	# r25 (D2/D3): wing roof ridge 12.2 m, hipped south end = gable to the ridge end + square pyramid there
 	gable(Vector3(13, 7.5, -66.175), 36.25, 8.6, 4.7, SLATE, 0.0)
 	var wing_hip := CylinderMesh.new()
@@ -1138,15 +1143,56 @@ func _house() -> void:
 	wing_hip.radial_segments = 4
 	wing_hip.rings = 1
 	_mesh(wing_hip, Transform3D(Basis.from_scale(Vector3(8.6, 4.7, 8.6)) * Basis(Vector3.UP, deg_to_rad(45)), Vector3(13, 9.85, -48.05)), SLATE)
-	_window_col(9.0, -70, -57, 2.5, 3, [0])
+	# fascia board along the eaves, stone cornice under it, string course between the floors, plinth
+	box(Vector3(8.72, 7.44, -64.0), Vector3(0.06, 0.2, 40.6), SLATE.darkened(0.3), 0.0, false)
+	box(Vector3(13, 7.44, -43.72), Vector3(8.6, 0.2, 0.06), SLATE.darkened(0.3), 0.0, false)
+	box(Vector3(8.92, 7.3, -64.08), Vector3(0.16, 0.26, 40.16), wing_stone.lightened(0.06), 0.0, false)
+	box(Vector3(13, 7.3, -43.92), Vector3(8.16, 0.26, 0.16), wing_stone.lightened(0.06), 0.0, false)
+	box(Vector3(8.95, 3.95, -64.05), Vector3(0.1, 0.18, 40.1), wing_stone.lightened(0.04), 0.0, false)
+	box(Vector3(13, 3.95, -43.95), Vector3(8.1, 0.18, 0.1), wing_stone.lightened(0.04), 0.0, false)
+	box(Vector3(8.96, 0.3, -64.04), Vector3(0.08, 0.6, 40.08), STONE_DARK, 0.0, false)
+	box(Vector3(13, 0.3, -43.96), Vector3(8.08, 0.6, 0.08), STONE_DARK, 0.0, false)
+	# quoins on the free corners (SW, SE): long and short stones in turn
+	for k in 19:
+		var qy := 0.6 + 0.35 * k + 0.175
+		if qy > 7.15:
+			break
+		var lw := 0.55 if k % 2 == 0 else 0.32
+		var ls := 0.32 if k % 2 == 0 else 0.55
+		for cx in [9.0, 17.0]:
+			var sgn := -1.0 if cx == 9.0 else 1.0
+			box(Vector3(cx + sgn * 0.02, qy, -44.0 - lw * 0.5), Vector3(0.04, 0.31, lw), wing_stone.lightened(0.1), 0.0, false)
+			box(Vector3(cx - sgn * ls * 0.5, qy, -43.98), Vector3(ls, 0.31, 0.04), wing_stone.lightened(0.1), 0.0, false)
+	# downpipe at the SW corner, with a hopper under the eaves
+	cyl(Vector3(8.86, 0.0, -44.22), 0.05, 7.25, IRON, false, 8)
+	box(Vector3(8.84, 7.1, -44.22), Vector3(0.18, 0.2, 0.2), IRON, 0.0, false)
+	# upstairs windows: the corridor row to the north, three over the study
 	_window_col(9.0, -70, -57, 5.8, 3, [])
-	# study terrace: stone platform, railing, glass double door (HS-ALLEY-TERRACE)
-	box(Vector3(7.8, 0.2, -47.3), Vector3(2.4, 0.4, 3.2), STONE)
-	box(Vector3(8.94, 1.6, -47.3), Vector3(0.1, 2.4, 1.6), Color("#9FB3B8"), 0.0, false, 0.35)
-	box(Vector3(8.92, 1.6, -47.3), Vector3(0.12, 2.4, 0.06), IVORY.darkened(0.2), 0.0, false)
-	for zz in [-48.85, -45.75]:
-		box(Vector3(7.8, 0.85, zz), Vector3(2.4, 0.06, 0.06), IRON, 0.0, false)
+	for wz in [-50.0, -47.3, -45.2]:
+		box(Vector3(8.94, 5.2, wz), Vector3(0.06, 1.6, 0.95), IVORY.darkened(0.15), 0.0, false)
+		box(Vector3(8.9, 5.2, wz), Vector3(0.04, 1.42, 0.78), Color("#3B4650"), 0.0, false)
+		box(Vector3(8.93, 4.36, wz), Vector3(0.12, 0.08, 1.1), wing_stone.lightened(0.06), 0.0, false)
+	_window_col(9.0, -70, -57, 2.5, 3, [0])
+	# study terrace porch: landing at the study floor (0.85), four steps down to the drive, stone cheeks both sides
+	# glass double door (HS-ALLEY-TERRACE): white frame, glass, centre mullion; stone surround and lintel
+	box(Vector3(8.3, 0.425, -47.3), Vector3(1.4, 0.85, 2.5), STONE)
+	for k in 3:
+		var top := 0.85 - 0.2125 * (k + 1)
+		box(Vector3(7.6 - 0.35 * k - 0.175, top * 0.5, -47.3), Vector3(0.35, top, 2.5), STONE)
+	for zz in [-48.65, -45.95]:
+		box(Vector3(8.3, 0.55, zz), Vector3(1.4, 1.1, 0.2), wing_stone)
+		for k in 3:
+			var ch := 0.85 - 0.2125 * (k + 1) + 0.25
+			box(Vector3(7.6 - 0.35 * k - 0.175, ch * 0.5, zz), Vector3(0.35, ch, 0.2), wing_stone)
+		box(Vector3(8.3, 1.13, zz), Vector3(1.46, 0.06, 0.26), wing_stone.lightened(0.08), 0.0, false)
+	box(Vector3(8.97, 1.85, -47.3), Vector3(0.05, 2.2, 1.95), wing_stone.lightened(0.1), 0.0, false)
+	box(Vector3(8.95, 3.1, -47.3), Vector3(0.1, 0.3, 2.1), wing_stone.lightened(0.1), 0.0, false)
+	box(Vector3(8.95, 1.825, -47.3), Vector3(0.06, 1.95, 1.6), IVORY, 0.0, false)
+	box(Vector3(8.92, 1.825, -47.3), Vector3(0.04, 1.75, 1.42), Color("#9FB3B8"), 0.0, false, 0.35)
+	box(Vector3(8.9, 1.825, -47.3), Vector3(0.04, 1.95, 0.06), IVORY.darkened(0.1), 0.0, false)
 	anchor("HS-ALLEY-TERRACE", Vector3(8.85, 1.6, -47.3), ["VP-ALLEY-1"], 0.8)
+	# wall lantern beside the door
+	box(Vector3(8.9, 2.55, -45.95), Vector3(0.16, 0.3, 0.16), LAMP.darkened(0.3), 0.0, false)
 	# clock tower attached to the east wing (door without a handle; dial high and dark — not readable)
 	box(Vector3(7.75, 12.0, -53.75), Vector3(4.5, 24.0, 4.5), STONE.darkened(0.05))
 	box(Vector3(7.75, 24.3, -53.75), Vector3(5.0, 0.6, 5.0), STONE_DARK)
