@@ -223,6 +223,22 @@
 | 215 | 12-06 18:56 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 221 pitch -16 (глубина) | 1 | 0.079 | 11.462 | ok → v_sofa.d/ (1 файл.) |
 | 216 | 12-06 18:57 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 135 pitch -26 (глубина) | 1 | 0.079 | 11.541 | ok → v_ch2b.d/ (1 файл.) |
 | 217 | 12-06 18:57 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 47 pitch -30 (глубина) | 1 | 0.079 | 11.620 | ok → v_ch1b.d/ (1 файл.) |
+| 218 | 12-06 19:26 | `fal-ai/flux/dev` | VP-LIV-1 текстура вид оранжереи | 1 | 0.030 | 11.650 | ok → tx_orangery/ (1 файл.) |
+| 219 | 12-06 19:31 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 0 pitch 90 (глубина) | 1 | 0.079 | 11.729 | ok → v_ceil1.d/ (1 файл.) |
+| 220 | 12-06 19:32 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 318 pitch -12 (глубина) | 1 | 0.079 | 11.808 | ok → v_fire2.d/ (1 файл.) |
+| 221 | 12-06 19:32 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 318 pitch -12 (глубина) | 1 | 0.079 | 11.887 | ok → v_fire1.d/ (1 файл.) |
+| 222 | 12-06 19:32 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 221 pitch -16 (глубина) | 1 | 0.079 | 11.966 | ok → v_sofac.d/ (1 файл.) |
+| 223 | 12-06 19:32 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 47 pitch -30 (глубина) | 1 | 0.079 | 12.045 | ok → v_ch1c.d/ (1 файл.) |
+| 224 | 12-06 19:32 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 135 pitch -26 (глубина) | 1 | 0.079 | 12.124 | ok → v_ch2c.d/ (1 файл.) |
+| 225 | 12-06 19:33 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 0 pitch 90 (глубина) | 1 | 0.079 | 12.203 | ok → v_ceil2.d/ (1 файл.) |
+| 226 | 12-06 19:33 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 0 pitch 90 (глубина) | 1 | 0.079 | 12.282 | ok → v_ceil3.d/ (1 файл.) |
+| 227 | 12-06 19:33 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 318 pitch -12 (глубина) | 1 | 0.079 | 12.361 | ok → v_fire4.d/ (1 файл.) |
+| 228 | 12-06 19:33 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 318 pitch -12 (глубина) | 1 | 0.079 | 12.440 | ok → v_fire3.d/ (1 файл.) |
+| 229 | 12-06 19:37 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 0 pitch 90 (глубина) | 1 | 0.079 | 12.519 | ok → v_cu.d/ (1 файл.) |
+| 230 | 12-06 19:37 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 90 pitch 42 (глубина) | 1 | 0.079 | 12.598 | ok → v_cw.d/ (1 файл.) |
+| 231 | 12-06 19:38 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 270 pitch 55 (глубина) | 1 | 0.079 | 12.677 | ok → v_ce.d/ (1 файл.) |
+| 232 | 12-06 19:38 | `fal-ai/flux/dev` | VP-LIV-1 текстура rose | 1 | 0.030 | 12.707 | ok → tx_rose/ (1 файл.) |
+| 233 | 12-06 19:38 | `fal-ai/flux/dev` | VP-LIV-1 текстура frieze | 1 | 0.030 | 12.737 | ok → tx_frieze/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 

@@ -95,7 +95,7 @@ hotspots:
   - id: HS-ALLEY-TERRACE                    # P3, можно отключить
     vp: VP-ALLEY-1
     optional: true
-    pos: { yaw: 76.6, pitch: -2, size_deg: 10.2 }
+    pos: { yaw: 81.6, pitch: 0.3, size_deg: 10.2 }
     action:
       kind: locked
       gate: GT-P19
