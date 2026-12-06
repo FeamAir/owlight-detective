@@ -176,6 +176,24 @@
 | 168 | 12-06 16:59 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch -90 (глубина) | 1 | 0.079 | 9.156 | ok → st2_down.d/ (1 файл.) |
 | 169 | 12-06 17:02 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол 90 | 1 | 0.040 | 9.196 | ok → KD_90/ (1 файл.) |
 | 170 | 12-06 17:02 | `fal-ai/flux-pro/kontext` | VP-CORR-1 потолок 0 | 1 | 0.040 | 9.236 | ok → KU_0/ (1 файл.) |
+| 171 | 12-06 17:02 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол 0 | 1 | 0.040 | 9.276 | ok → KD_0/ (1 файл.) |
+| 172 | 12-06 17:02 | `fal-ai/flux-pro/kontext` | VP-CORR-1 потолок 180 | 1 | 0.040 | 9.316 | ok → KU_180/ (1 файл.) |
+| 173 | 12-06 17:02 | `fal-ai/flux-pro/kontext` | VP-CORR-1 потолок 90 | 1 | 0.040 | 9.356 | ok → KU_90/ (1 файл.) |
+| 174 | 12-06 17:02 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол 270 | 1 | 0.040 | 9.396 | ok → KD_270/ (1 файл.) |
+| 175 | 12-06 17:02 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол 180 | 1 | 0.040 | 9.436 | ok → KD_180/ (1 файл.) |
+| 176 | 12-06 17:02 | `fal-ai/flux-pro/kontext` | VP-CORR-1 потолок 270 | 1 | 0.040 | 9.476 | ok → KU_270/ (1 файл.) |
+| 177 | 12-06 17:03 | `fal-ai/flux-pro/kontext` | VP-CORR-1 низ стены 270 | 1 | 0.040 | 9.516 | ok → KS_270/ (1 файл.) |
+| 178 | 12-06 17:03 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол на север | 1 | 0.040 | 9.556 | ok → KS_180/ (1 файл.) |
+| 179 | 12-06 17:03 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол к кабинету | 1 | 0.040 | 9.596 | ok → KS_0/ (1 файл.) |
+| 180 | 12-06 17:03 | `fal-ai/flux-pro/kontext` | VP-CORR-1 низ стены 90 | 1 | 0.040 | 9.636 | ok → KS_90/ (1 файл.) |
+| 181 | 12-06 17:05 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch -72 (глубина) | 1 | 0.079 | 9.715 | ok → fl_0.d/ (1 файл.) |
+| 182 | 12-06 17:05 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 180 pitch -72 (глубина) | 1 | 0.079 | 9.794 | ok → fl_1.d/ (1 файл.) |
+| 183 | 12-06 17:05 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол резкость 0 | 1 | 0.040 | 9.834 | ok → KF_0/ (1 файл.) |
+| 184 | 12-06 17:06 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол резкость 180 | 1 | 0.040 | 9.874 | ok → KF_180/ (1 файл.) |
+| 185 | 12-06 17:06 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол резкость 270 | 1 | 0.040 | 9.914 | ok → KF_270/ (1 файл.) |
+| 186 | 12-06 17:06 | `fal-ai/flux-pro/kontext` | VP-CORR-1 пол резкость 90 | 1 | 0.040 | 9.954 | ok → KF_90/ (1 файл.) |
+| 187 | 12-06 17:10 | `fal-ai/flux/dev` | VP-CORR-1 текстура wains | 1 | 0.030 | 9.984 | ok → tx_wains/ (1 файл.) |
+| 188 | 12-06 17:10 | `fal-ai/flux/dev` | VP-CORR-1 текстура floor | 1 | 0.030 | 10.014 | ok → tx_floor/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
