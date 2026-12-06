@@ -416,7 +416,7 @@ hotspots:
     only_if: {not_flag: taken.IT-HAND-MIRROR}
   - id: HS-LIV-POKER
     vp: VP-LIV-1
-    pos: { yaw: 300.5, pitch: -16.3, size_deg: 14.5 }
+    pos: { yaw: 354.3, pitch: -29.8, size_deg: 25.5 }
     action: {kind: take, item: IT-POKER, line: DLG-LIV-008}
     only_if: {not_flag: taken.IT-POKER}
   - id: HS-LIV-BELLCORD
