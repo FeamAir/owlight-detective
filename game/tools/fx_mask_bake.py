@@ -9,7 +9,8 @@ Output:
                                           (yaw sectors with weights, for falling leaves), share of water / sky,
                                           lamps seen from the viewpoint (yaw/pitch/size_deg)
 
-Usage: python3 game/tools/fx_mask_bake.py --in DIR [--width 1024]
+Usage: python3 game/tools/fx_mask_bake.py --in DIR [--width 1024] [--only VP-A,VP-B]
+  --only: bake just these viewpoints; their masks and pano_fx.yaml entries are replaced, all others are kept as they are
 """
 from __future__ import annotations
 
@@ -46,7 +47,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="src", required=True, nargs="+", help="one directory per scene (zone 1, house)")
     ap.add_argument("--width", type=int, default=1024)
+    ap.add_argument("--only", default="", help="comma-separated viewpoint ids: update only these, keep the rest")
     args = ap.parse_args()
+    only = {v.strip() for v in args.only.split(",") if v.strip()}
     fx = {"viewpoints": {}}
     src_of = {}
     for d in args.src:
@@ -58,7 +61,16 @@ def main() -> int:
     pano_name = {v["id"]: v.get("panorama") for v in vps_yaml}
     OUT.mkdir(parents=True, exist_ok=True)
     doc = {"generated_by": "game/tools/render_fx_masks.sh from game/art_src/slice01_blockout.tscn and house_blockout.tscn", "viewpoints": {}}
+    if only:
+        missing = only - set(fx["viewpoints"])
+        if missing:
+            print("not rendered:", ", ".join(sorted(missing)))
+            return 1
+        old = yaml.safe_load((DATA / "world" / "pano_fx.yaml").read_text(encoding="utf-8")) or {}
+        doc["viewpoints"] = dict(old.get("viewpoints") or {})
     for vp, e in fx["viewpoints"].items():
+        if only and vp not in only:
+            continue
         name = pano_name.get(vp)
         if not name:
             continue
