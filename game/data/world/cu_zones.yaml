@@ -195,7 +195,7 @@ cu_study_blotter:
     cup: {x: 0.755, y: 0.2819, w: 0.2281, h: 0.3694}
     desk: {x: 0.0, y: 0.1389, w: 1.0, h: 0.8611}
     diary: {x: 0.0094, y: 0.1375, w: 0.2213, h: 0.1819}
-    midnight: {x: 0.3081, y: 0.0, w: 0.21, h: 0.4333}
+    midnight: {x: 0.3119, y: 0.0, w: 0.2231, h: 0.4333}
     photo: {x: 0.7469, y: 0.0, w: 0.1156, h: 0.1792}
     tile_sketch: {x: 0.5169, y: 0.1556, w: 0.2013, h: 0.1292, small: true}
     IT-HAND-MIRROR: {x: 0.0, y: 0.2931, w: 0.0275, h: 0.4069, layer: IT-HAND-MIRROR_at_desk_at_cu_study_blotter, small: true}
@@ -218,9 +218,9 @@ cu_study_desk:
     desk: {x: 0.1419, y: 0.3833, w: 0.7163, h: 0.6167}
     diary: {x: 0.3225, y: 0.3889, w: 0.0813, h: 0.0778, small: true}
     drawer: {x: 0.4519, y: 0.7611, w: 0.2069, h: 0.0806, small: true}
-    midnight: {x: 0.4444, y: 0.1542, w: 0.0813, h: 0.3542}
+    midnight: {x: 0.4481, y: 0.1458, w: 0.0788, h: 0.3625}
     photo: {x: 0.6175, y: 0.2986, w: 0.0456, h: 0.1056, small: true}
-    tile_sketch: {x: 0.5188, y: 0.3931, w: 0.0813, h: 0.0597, small: true}
+    tile_sketch: {x: 0.5194, y: 0.3931, w: 0.0806, h: 0.0597, small: true}
     IT-HAND-MIRROR: {x: 0.3337, y: 0.4444, w: 0.0381, h: 0.1444, layer: IT-HAND-MIRROR_at_desk_at_cu_study_desk, small: true}
     hand_mirror: {x: 0.3337, y: 0.4444, w: 0.0381, h: 0.1444, layer: IT-HAND-MIRROR_at_desk_at_cu_study_desk, small: true}
 cu_study_drawer:
@@ -239,12 +239,12 @@ cu_study_midnight:
     clips: {x: 0.0, y: 0.7694, w: 0.2656, h: 0.2306}
     desk: {x: 0.0, y: 0.6556, w: 1.0, h: 0.3444}
     diary: {x: 0.1769, y: 0.6694, w: 0.1775, h: 0.1736}
-    midnight: {x: 0.3906, y: 0.0, w: 0.2406, h: 1.0}
+    midnight: {x: 0.3981, y: 0.0, w: 0.2375, h: 1.0}
     tile_sketch: {x: 0.6581, y: 0.8458, w: 0.2475, h: 0.1542}
 cu_study_safe:
   size: [1600, 720]
   zones:
-    safe: {x: 0.3325, y: 0.1264, w: 0.335, h: 0.8736}
+    safe: {x: 0.3494, y: 0.1722, w: 0.275, h: 0.8083}
 photo_workshop_copy_easy:
   size: [1600, 1200]
   zones:

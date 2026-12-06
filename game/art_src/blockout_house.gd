@@ -741,7 +741,7 @@ func _shell() -> void:
 	box(Vector3(0, 3.9, -71.1), Vector3(4.0, 0.25, 2.0), SLATE)
 	box(Vector3(0, 3.6, -71.7), Vector3(0.24, 0.34, 0.24), LAMP, 0.0, false, 2.2)
 	gable(Vector3(-10.25, 7.0, -62.5), 19.6, 10.1, 3.0, SLATE, 0.0)
-	gable(Vector3(13, 7.5, -64), 40.6, 8.6, 3.2, SLATE, 0.0)
+	gable(Vector3(13, 7.5, -64), 40.6, 8.6, 4.7, SLATE, 0.0)   # r25: ridge 12.2 m (decision D2)
 	_window_col(9.0, -70, -57, 5.8, 3, [])
 	cyl(Vector3(-5.35, 0.9, -53.15), 0.06, 6.1, STONE_DARK.darkened(0.2), false, 8)
 	var bar := Vector3(-4.95, 0, -52.55)
@@ -1718,8 +1718,12 @@ func _study() -> void:
 	ellipsoid(ow + Vector3(0, 0.39, 0), Vector3(0.095, 0.08, 0.09), BRASS).material_override = bm
 	ellipsoid(ow + owl_b * Vector3(0, 0.2, -0.06), Vector3(0.07, 0.11, 0.04), IVORY)                         # breast
 	for s_ in [-1.0, 1.0]:
-		obox(ow + owl_b * Vector3(s_ * 0.1, 0.2, 0.01), Vector3(0.02, 0.2, 0.12), owl_b * Basis(Vector3.FORWARD, s_ * 0.15), bm)   # wings
-		box(ow + owl_b * Vector3(s_ * 0.05, 0.47, 0), Vector3(0.03, 0.06, 0.03), BRASS, 0.0, false)            # ear tufts
+		# wings: three overlapping brass plates each side (06.12: «крылья из пластин» readable from the viewpoint)
+		for k_ in 3:
+			obox(ow + owl_b * Vector3(s_ * (0.1 + k_ * 0.006), 0.26 - k_ * 0.055, 0.015 + k_ * 0.008), Vector3(0.016, 0.1, 0.12 - k_ * 0.015),
+				owl_b * Basis(Vector3.FORWARD, s_ * (0.12 + k_ * 0.05)), _mat2(BRASS.darkened(k_ * 0.08), 0.28, 0.85, 0.12))
+		obox(ow + owl_b * Vector3(s_ * 0.055, 0.475, 0), Vector3(0.025, 0.07, 0.025), owl_b * Basis(Vector3.FORWARD, s_ * 0.3), bm)   # ear tufts
+		box(ow + owl_b * Vector3(s_ * 0.035, 0.045, -0.05), Vector3(0.03, 0.02, 0.04), BRASS, 0.0, false)        # feet
 		var eye := ow + owl_b * Vector3(s_ * 0.038, 0.4, -0.075)
 		ellipsoid(eye, Vector3(0.026, 0.026, 0.012), IVORY)
 		ellipsoid(eye + owl_b * Vector3(0, 0, -0.008), Vector3(0.016, 0.016, 0.008), Color("#101418")).material_override = _mat2(Color("#101418"), 0.05, 1.0, 0.0)

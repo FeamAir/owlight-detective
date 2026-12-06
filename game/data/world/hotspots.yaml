@@ -263,7 +263,7 @@ hotspots:
     on_first: {question: Q-TOWER}
   - id: HS-STUDY-MIDNIGHT
     vp: VP-STUDY-1
-    pos: { yaw: 359, pitch: -9.9, size_deg: 11 }
+    pos: { yaw: 347.4, pitch: -11.2, size_deg: 12.4 }
     min_touch_dp: 56                  # QA m6: key small item — touch ≥ 56 dp
     priority: 2
     action:
@@ -276,7 +276,7 @@ hotspots:
     on_first: {line_if: {when: {not_flag: seen.midnight_sketch}, line: DLG-STUDY-002}}
   - id: HS-STUDY-DESK
     vp: VP-STUDY-1
-    pos: { yaw: 3.2, pitch: -15.5, size_deg: 39.2 }
+    pos: { yaw: 351.3, pitch: -17.9, size_deg: 44.5 }
     action:
       kind: closeup
       asset: cu_study_desk
@@ -359,7 +359,7 @@ hotspots:
     on_first: {line: DLG-STUDY-010, give: [CL-BED]}
   - id: HS-STUDY-SAFE
     vp: VP-STUDY-2
-    pos: { yaw: 219.6, pitch: -17.9, size_deg: 15 }
+    pos: { yaw: 248.4, pitch: -6.7, size_deg: 5.8 }
     action: {kind: line, line: DLG-STUDY-014}
   - id: HS-STUDY-TERRACE
     vp: VP-STUDY-2

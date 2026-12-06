@@ -1129,7 +1129,7 @@ func _house() -> void:
 	anchor("HS-ALLEY-BARREL", bar + Vector3(0, 0.55, 0), ["VP-ALLEY-1"], 0.55)
 	# east wing (Tarn's study) projects south along the forecourt
 	box(Vector3(13, 3.75, -64), Vector3(8, 7.5, 40), PLASTER)
-	gable(Vector3(13, 7.5, -64), 40.6, 8.6, 3.2, SLATE, 0.0)
+	gable(Vector3(13, 7.5, -64), 40.6, 8.6, 4.7, SLATE, 0.0)   # r25: ridge 12.2 m (decision D2)
 	_window_col(9.0, -70, -57, 2.5, 3, [0])
 	_window_col(9.0, -70, -57, 5.8, 3, [])
 	# study terrace: stone platform, railing, glass double door (HS-ALLEY-TERRACE)

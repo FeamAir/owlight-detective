@@ -501,29 +501,49 @@ viewpoints:
     heading: 90.0
     interior: true
     map:
-      u: 0.8667
-      v: 0.3632
+      u: 0.8722
+      v: 0.3679
     anchors:
+      HS-STUDY-ADJDOOR:
+        yaw: 295.5
+        pitch: -4.0
+        size_deg: 9.7
+      HS-STUDY-ALCOVE:
+        yaw: 65.2
+        pitch: -6.2
+        size_deg: 19.0
+      HS-STUDY-BOOKCASE:
+        yaw: 227.2
+        pitch: -2.3
+        size_deg: 27.0
       HS-STUDY-DESK:
-        yaw: 3.2
-        pitch: -15.5
-        size_deg: 39.2
+        yaw: 351.3
+        pitch: -17.9
+        size_deg: 44.5
       HS-STUDY-MIDNIGHT:
-        yaw: 359.0
-        pitch: -9.9
-        size_deg: 11.0
+        yaw: 347.4
+        pitch: -11.2
+        size_deg: 12.4
+      HS-STUDY-SAFE:
+        yaw: 254.6
+        pitch: -10.9
+        size_deg: 9.2
+      HS-STUDY-TERRACE:
+        yaw: 132.6
+        pitch: -6.2
+        size_deg: 18.0
       exit:VP-STUDY-1>VP-CORR-1:
-        yaw: 246.4
+        yaw: 245.0
         pitch: -24.2
         size_deg: 18.0
       exit:VP-STUDY-1>VP-STUDY-2:
-        yaw: 101.0
+        yaw: 108.4
         pitch: -24.2
         size_deg: 18.0
     floor:
       page: f1
-      u: 0.8257
-      v: 0.8163
+      u: 0.8371
+      v: 0.8265
   VP-STUDY-2:
     heading: 110.0
     interior: true
@@ -544,15 +564,15 @@ viewpoints:
         pitch: -1.3
         size_deg: 15.8
       HS-STUDY-SAFE:
-        yaw: 219.6
-        pitch: -17.9
-        size_deg: 15.0
+        yaw: 248.4
+        pitch: -6.7
+        size_deg: 5.8
       HS-STUDY-TERRACE:
         yaw: 157.4
         pitch: -14.0
         size_deg: 38.8
       exit:VP-STUDY-2>VP-STUDY-1:
-        yaw: 261.0
+        yaw: 268.4
         pitch: -24.2
         size_deg: 18.0
     floor:

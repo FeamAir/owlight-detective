@@ -12,3 +12,25 @@
 | 4 | 12-06 02:49 | `fal-ai/flux-general/inpainting` | STUDY-1: одним кадром по блокауту, вариант промпта 2, сид 2604, сила 0.75 | 1 | 0.157 | 0.628 | ok → P4/ (1 файл.) |
 | 5 | 12-06 02:50 | `fal-ai/flux-general/inpainting` | STUDY-1: одним кадром по блокауту, вариант промпта 2, сид 2605, сила 0.75 | 1 | 0.157 | 0.785 | ok → P5/ (1 файл.) |
 | 6 | 12-06 02:50 | `fal-ai/esrgan` | STUDY-1: увеличение развёртки x2 (основа P4) | 1 | 0.010 | 0.795 | ok → U4/ (1 файл.) |
+| 7 | 12-06 02:56 | `fal-ai/flux-general/inpainting` | STUDY-1: книжный шкаф у башни (вид −141°) | 1 | 0.079 | 0.874 | ok → o_book.d/ (1 файл.) |
+| 8 | 12-06 02:58 | `fal-ai/flux-general/inpainting` | STUDY-1: шов 0/360 полосой (стена, столик) | 1 | 0.079 | 0.953 | ok → o_seam.d/ (1 файл.) |
+| 9 | 12-06 02:58 | `fal-ai/flux-general/inpainting` | STUDY-1: шов 0/360 у потолка | 1 | 0.079 | 1.032 | ok → o_seam2.d/ (1 файл.) |
+| 10 | 12-06 02:59 | `fal-ai/flux-general/inpainting` | STUDY-1: сейф у северной стены (вид −105°) | 1 | 0.079 | 1.111 | ok → o_safe.d/ (1 файл.) |
+| 11 | 12-06 03:06 | `fal-ai/flux-general/inpainting` | STUDY-1: стол Тарна и предметы на нём (вид −12°) | 1 | 0.079 | 1.190 | ok → o_desk.d/ (1 файл.) |
+| 12 | 12-06 03:06 | `fal-ai/flux-general/inpainting` | STUDY-1: стол Тарна, вариант 2616 | 1 | 0.079 | 1.269 | ok → o_desk2.d/ (1 файл.) |
+| 13 | 12-06 03:06 | `fal-ai/flux-general/inpainting` | STUDY-1: стол Тарна, вариант 2617 | 1 | 0.079 | 1.348 | ok → o_desk3.d/ (1 файл.) |
+| 14 | 12-06 03:07 | `fal-ai/flux-general/inpainting` | STUDY-1: «Полночь», промокашка, дневник, папка (вид −17°, крупно) | 1 | 0.079 | 1.427 | ok → o_owl.d/ (1 файл.) |
+| 15 | 12-06 03:08 | `fal-ai/flux-pro/kontext` | STUDY-1: «Полночь» крупно по каркасу (Kontext) | 1 | 0.040 | 1.467 | ok → K_owl/ (1 файл.) |
+| 16 | 12-06 03:09 | `fal-ai/flux-pro/kontext` | STUDY-1: стол целиком по каркасу (Kontext) | 1 | 0.040 | 1.507 | ok → K_desk/ (1 файл.) |
+| 17 | 12-06 03:10 | `fal-ai/flux-pro/kontext` | STUDY-1: стол целиком по каркасу, один ящик (Kontext) | 1 | 0.040 | 1.547 | ok → K_desk2/ (1 файл.) |
+| 18 | 12-06 03:10 | `fal-ai/flux-pro/kontext` | STUDY-1: стол — убрать лишний лист, деталь совы (Kontext правка) | 1 | 0.040 | 1.587 | ok → K_desk3/ (1 файл.) |
+| 19 | 12-06 03:11 | `fal-ai/flux-general/inpainting` | STUDY-1: убрать старую лампу и современный стул справа от стола | 1 | 0.079 | 1.666 | ok → o_lampfix.d/ (1 файл.) |
+| 20 | 12-06 03:12 | `fal-ai/flux-general/inpainting` | STUDY-1: убрать старую лампу и стул справа от стола (2) | 1 | 0.079 | 1.745 | ok → o_lampfix2.d/ (1 файл.) |
+| 21 | 12-06 03:12 | `fal-ai/flux-general/inpainting` | STUDY-1: убрать торшер справа от стола | 1 | 0.079 | 1.824 | ok → o_lampfix3.d/ (1 файл.) |
+| 22 | 12-06 03:14 | `fal-ai/flux-general/inpainting` | STUDY-1: южная стена — вместо двух лишних дверей комод и гравюры | 1 | 0.079 | 1.903 | ok → o_swall.d/ (1 файл.) |
+| 23 | 12-06 03:14 | `fal-ai/flux-general/inpainting` | STUDY-1: альков — арка с портьерами, кровать, два пустых крючка | 1 | 0.079 | 1.982 | ok → o_alcove.d/ (1 файл.) |
+| 24 | 12-06 03:14 | `fal-ai/flux-general/inpainting` | STUDY-1: кожаное кресло, плед сложен на подлокотнике | 1 | 0.079 | 2.061 | ok → o_armchair.d/ (1 файл.) |
+| 25 | 12-06 03:15 | `fal-ai/flux-pro/kontext` | STUDY-1: альков — кровать, крючки (Kontext по каркасу) | 1 | 0.040 | 2.101 | ok → K_al/ (1 файл.) |
+| 26 | 12-06 03:15 | `fal-ai/flux-pro/kontext` | STUDY-1: кресло, торшер, столик (Kontext по каркасу) | 1 | 0.040 | 2.141 | ok → K_ac/ (1 файл.) |
+| 27 | 12-06 03:15 | `fal-ai/flux-pro/kontext` | STUDY-1: южная стена — комод, гравюры (Kontext по каркасу) | 1 | 0.040 | 2.181 | ok → K_sw/ (1 файл.) |
+| 28 | 12-06 03:16 | `fal-ai/flux-pro/kontext` | STUDY-1: кресло — убрать плед со спинки (Kontext правка) | 1 | 0.040 | 2.221 | ok → K_ac2/ (1 файл.) |
