@@ -384,6 +384,10 @@ viewpoints:
       u: 0.6042
       v: 0.0726
     anchors:
+      HS-LIV-ALBUM:
+        yaw: 80.5
+        pitch: -5.5
+        size_deg: 5.2
       HS-LIV-BELLCORD:
         yaw: 33.9
         pitch: 5.1
@@ -396,22 +400,30 @@ viewpoints:
         yaw: 0.0
         pitch: -12.3
         size_deg: 33.9
+      HS-LIV-FRAME:
+        yaw: 80.9
+        pitch: 1.4
+        size_deg: 5.6
       HS-LIV-MIRROR:
         yaw: 13.0
         pitch: 9.0
         size_deg: 7.8
+      HS-LIV-ORANGERY:
+        yaw: 140.0
+        pitch: -13.2
+        size_deg: 38.9
       HS-LIV-POKER:
         yaw: 340.9
         pitch: -19.1
         size_deg: 11.9
+      HS-LIV-SALON:
+        yaw: 102.5
+        pitch: -3.4
+        size_deg: 16.3
       exit:VP-LIV-1>VP-HALL-1:
         yaw: 319.2
         pitch: -24.0
         size_deg: 21.4
-      exit:VP-LIV-1>VP-LIV-2:
-        yaw: 76.2
-        pitch: -24.2
-        size_deg: 18.0
     floor:
       page: f1
       u: 0.2857
