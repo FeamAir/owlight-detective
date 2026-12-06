@@ -8,8 +8,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Вот и дом. Чемодан пусть постоит у лестницы.
-    text_en: Here's the house. Your case can wait by the stairs.
+    text_ru: Ну вот он, дом. Чемодан ваш пусть у лестницы постоит — никуда не денется.
+    text_en: Well, here's the house. Leave your case by the stairs — it'll come to no harm there.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-002
@@ -17,8 +17,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Тикает отовсюду. Кроме самых больших часов.
-    text_en: Ticking from every room. Except the biggest clock.
+    text_ru: Тикает из каждой комнаты. Молчат только самые большие часы.
+    text_en: Ticking from every room. Only the biggest clock is silent.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-003
@@ -26,8 +26,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'Хозяин их остановил на прошлой неделе. Сказал: пусть отдохнут.'
-    text_en: The master stopped it last week. Said it could do with a rest.
+    text_ru: Это хозяин их остановил, на прошлой неделе. "Пусть, — говорит, — отдохнут". А мне без них дом как без сердца.
+    text_en: The master stopped it himself, last week. 'Let it rest,' says he. Without it the house feels like it's lost its heart.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-004
@@ -35,8 +35,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: …Нет. Встречу переносим. Не по телефону.
-    text_en: …No. We'll move the meeting. Not over the telephone.
+    text_ru: …Нет. Встречу переносим. И не по телефону, прошу вас.
+    text_en: …No. The meeting is postponed. And not over the telephone, please.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-005
@@ -44,8 +44,8 @@ lines:
     emotion: calm
     style: thought
     status: approved
-    text_ru: Великий сыщик входит в дом. Пока — в прихожую.
-    text_en: The great detective enters the house. The hall, for now.
+    text_ru: Великий сыщик входит в дом. Ну, пока что — в прихожую.
+    text_en: The great detective enters the house. Well — the hall, for now.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-006
@@ -53,8 +53,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: Вот его дверь. Открывайте сами, я не стану.
-    text_en: That's his door. You open it — I won't.
+    text_ru: Вот она, его дверь. Открывайте уж вы сами… Я не смогу.
+    text_en: That's his door. You open it yourself… I can't.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-007
@@ -62,8 +62,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Спасибо, Марта. Я осторожно.
-    text_en: Thank you, Martha. I'll be careful.
+    text_ru: Спасибо, Марта. Я осторожно, обещаю.
+    text_en: Thank you, Martha. I'll be careful, I promise.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-008
@@ -71,32 +71,32 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Я на кухне. Про звонок не забудьте.
-    text_en: I'll be in the kitchen. Don't forget the bell.
+    text_ru: Я на кухне буду, если что. И звонок мой гляньте, не забудьте, — сердце ж не на месте.
+    text_en: I'll be in the kitchen if you need me. And do look at my bell — it's got me all of a flutter.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-010
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Большие часы молчат. У маятника снят груз, в циферблате нет ключа завода.
-    text_en: The big clock is silent. The pendulum has lost its bob; there's no winding key in the dial.
+    text_ru: Большие часы молчат. Маятник висит без груза. А в циферблате пусто — ключа завода нет.
+    text_en: The big clock is silent. The pendulum hangs without its bob. And the dial's empty — no winding key.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-019
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Часы стоят. Маятник без груза.
-    text_en: The clock has stopped. The pendulum has no bob.
+    text_ru: Часы стоят. Маятник так и висит без груза.
+    text_en: The clock's stopped. The pendulum still hangs without its bob.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-010B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Груз у меня. Теперь нужен ключ завода.
-    text_en: I have the bob. Now I need the winding key.
+    text_ru: Груз у меня. Теперь бы ещё ключ завода.
+    text_en: I have the bob. Now for the winding key.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-010C
@@ -111,24 +111,24 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Идут. Ровно, как пульс.
-    text_en: Going. Steady as a pulse.
+    text_ru: Идут. Ровно, как пульс. Дом будто выдохнул.
+    text_en: Going. Steady as a pulse. As if the house has breathed out.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-020
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Из основания выехал лоток: ключ, карточка с прорезями, латунное перо и записка.'
-    text_en: 'A tray slides out of the base: a key, a punched card, a brass feather and a note.'
+    text_ru: Из основания выехал лоток. Ключ, карточка с прорезями, латунное перо — и записка.
+    text_en: A tray slides out of the base. A key, a punched card, a brass feather — and a note.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-011
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: '"Сова над озером". Звёзды, луна, сова смотрит в сторону. Тарн верен себе.'
-    text_en: '''Owl over the Lake''. Stars, a moon, an owl looking aside. Tarn, true to form.'
+    text_ru: '"Сова над озером". Звёзды, луна — а сова смотрит в сторону, будто знает что-то своё. Вполне в духе Тарна.'
+    text_en: '''Owl over the Lake''. Stars, a moon — and an owl looking aside, as if she knows something. Very like Tarn.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-012
@@ -143,80 +143,80 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Телефон. Инспектору пока нечего сказать.
-    text_en: The telephone. Nothing to tell the inspector yet.
+    text_ru: Телефон. Инспектору я позвоню, когда будет что сказать. Пока — нечего.
+    text_en: The telephone. I'll ring the inspector when I have something to tell her. Not yet.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-016
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Вешалка: пальто гостей, зонты. Светлого пальто Тарна здесь нет.'
-    text_en: 'The coat stand: guests'' coats, umbrellas. No pale coat of Tarn''s here.'
+    text_ru: Чужие пальто, зонты. А светлого пальто Тарна здесь нет.
+    text_en: Other people's coats, umbrellas. But no pale coat of Tarn's.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-017
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Зеркало. Берет съехал набок. Поправлю — и за дело.
-    text_en: A mirror. My beret's slipped. Straighten it — and back to work.
+    text_ru: Зеркало. Берет опять съехал набок. Вот так — и за дело.
+    text_en: A mirror. My beret's slipped again. There — and back to work.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-018
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Мой чемодан. Подождёт, пока не станет ясно, где мне ночевать.
-    text_en: My case. It can wait until I know where I'm sleeping.
+    text_ru: Мой чемодан. Подождёт, пока не станет ясно, где мне сегодня ночевать.
+    text_en: My case. It can wait until I know where I'm sleeping tonight.
     audio_ru: null
     audio_en: null
   - line_id: DLG-CORR-002
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Из окна видна башня. Циферблат тёмный, стрелок не разобрать.
-    text_en: The tower, through the window. A dark clock face; the hands can't be made out.
+    text_ru: В окне — башня. Циферблат тёмный, стрелок отсюда не разглядеть.
+    text_en: The tower, through the window. The clock face is dark; I can't make out the hands from here.
     audio_ru: null
     audio_en: null
   - line_id: DLG-CORR-003
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ключ "Кабинет". Посмотрим, тот ли.
-    text_en: The key tagged 'Study'. Let's see if it's the right one.
+    text_ru: Ключ с биркой "Кабинет". Ну-ка, тот ли?
+    text_en: The key tagged 'Study'. Now — is it the right one?
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-001
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Гостиная. В рамке изразцов у камина — пустые гнёзда.
-    text_en: The drawing room. The tile frame round the fireplace has empty sockets.
+    text_ru: Гостиная. Камин в рамке из изразцов — а в рамке пустые гнёзда.
+    text_en: The drawing room. A fireplace framed in tiles — with empty sockets in the frame.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-002
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Изразцы в корзине для дров, завёрнуты в газету от седьмого октября. Не выпали — их сняли. Аккуратно.
-    text_en: Tiles in the log basket, wrapped in a newspaper from the seventh of October. They didn't fall out — they were taken down. Carefully.
+    text_ru: 'В корзине для дров — изразцы, завёрнутые в газету от седьмого октября. Не выпали: их сняли. И бережно.'
+    text_en: 'Tiles in the log basket, wrapped in a newspaper from the seventh of October. They didn''t fall out: someone took them down. And gently.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-003
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Знаки на своих местах. Таблица знаков — в блокноте, вкладка "Знаки".
-    text_en: The signs are back in place. The sign table's in my notebook, under 'Signs'.
+    text_ru: Знаки снова на своих местах. Таблицу знаков я переписала в блокнот — вкладка "Знаки".
+    text_en: The signs are back in place. I've copied the sign table into my notebook, under 'Signs'.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-004
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Тяжёлая шкатулка, крышка открыта, внутри пусто. Но при наклоне что-то перекатывается — под дном.
-    text_en: A heavy box, lid open, nothing inside. Yet tilt it and something rolls — beneath the base.
+    text_ru: Тяжёлая шкатулка. Крышка открыта, внутри пусто — а наклонишь, что-то катится. Под дном.
+    text_en: A heavy box. Lid open, nothing inside — yet tilt it and something rolls. Under the base.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-017
@@ -231,7 +231,7 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Дно с цветками. Как Тарн открывал её сам? Должно же что-то остаться.
+    text_ru: Дно с цветками. Как же Тарн открывал её сам? Должно же было что-то остаться.
     text_en: A base with flowers. How did Tarn open it himself? Something must be left to show.
     audio_ru: null
     audio_en: null
@@ -271,8 +271,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: В потайном отделении под дном — латунный диск с крюком. Груз маятника.
-    text_en: In the hidden space under the base, a brass disc with a hook. The pendulum bob.
+    text_ru: Под дном — потайное отделение. В нём латунный диск с крючком. Груз маятника!
+    text_en: Under the base, a hidden space. In it, a brass disc with a hook. The pendulum bob!
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-006
@@ -287,8 +287,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Карманное зеркальце. Лёгкое — возьму с собой.
-    text_en: A pocket mirror. Light enough to take along.
+    text_ru: Карманное зеркальце. Лёгкое — пусть едет со мной.
+    text_en: A pocket mirror. Light enough — it can come along with me.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-007B
@@ -303,8 +303,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Кочерга. Тяжёлая. Возьму, мало ли что.
-    text_en: A poker. Heavy. I'll take it, just in case.
+    text_ru: Кочерга. Тяжёлая. Возьму — мало ли что в этом доме.
+    text_en: A poker. Heavy. I'll take it — you never know, in this house.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-008B
@@ -319,16 +319,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: У окна — альбом на столике и снимок мастерской в рамке.
-    text_en: 'By the window: an album on a side table and a framed photo of a workshop.'
+    text_ru: У окна — столик с альбомом, а на стене снимок мастерской в рамке.
+    text_en: By the window, a side table with an album — and a framed photo of a workshop on the wall.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-010
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Семейный альбом. Свадьба, фабрика, пикник у озера…
-    text_en: The family album. A wedding, the factory, a picnic by the lake…
+    text_ru: Семейный альбом. Свадьба, фабрика, пикник у озера… Чужая жизнь, лист за листом.
+    text_en: The family album. A wedding, the factory, a picnic by the lake… Someone else's life, page by page.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-011
@@ -359,16 +359,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Шнур звонка. Дёргаю — тишина.
-    text_en: The bell pull. I tug it — nothing.
+    text_ru: Шнур звонка. Дёргаю — тишина. Ни звука.
+    text_en: The bell pull. I tug it — nothing. Not a sound.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-013B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Шнур снова работает. Где-то на кухне упал флажок.
-    text_en: The bell pull works again. Somewhere in the kitchen a flag has dropped.
+    text_ru: Шнур снова работает. На кухне, наверное, упал флажок.
+    text_en: The bell pull works again. Down in the kitchen a flag must have dropped.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-040
@@ -471,16 +471,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Столовая. Буфет с чашками — в ряду одно пустое место.
-    text_en: The dining room. A dresser full of cups — with one gap in the row.
+    text_ru: Столовая. В буфете ряд чашек — и в ряду одно пустое место.
+    text_en: The dining room. A row of cups in the dresser — and one gap in the row.
     audio_ru: null
     audio_en: null
   - line_id: DLG-DIN-101
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Нижняя дверца буфета: замок из трёх колец с узорами. Как узоры на чашках.'
-    text_en: 'The dresser''s lower door: a lock of three patterned rings. Like the patterns on the cups.'
+    text_ru: Нижняя дверца буфета заперта на три кольца с узорами. Узоры — как на чашках.
+    text_en: The dresser's lower door is locked with three patterned rings. The patterns are like the ones on the cups.
     audio_ru: null
     audio_en: null
   - line_id: DLG-DIN-102
@@ -495,8 +495,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Карточки рассадки со вчерашнего ужина. Их так и не убрали.
-    text_en: Place cards from last night's dinner. Nobody's cleared them away.
+    text_ru: Карточки рассадки со вчерашнего ужина. Так и стоят — никто не убрал.
+    text_en: Place cards from last night's dinner. Still standing — nobody's cleared them away.
     audio_ru: null
     audio_en: null
   - line_id: DLG-DIN-105
@@ -511,8 +511,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: За дверцей — отделение, обитое бархатом. В нём ключ с квадратной головкой. Такой вставляют в циферблат.
-    text_en: Behind the door, a velvet-lined compartment. In it, a key with a square head. The kind that fits a clock face.
+    text_ru: За дверцей — отделение, обитое тканью. На ткани ключ с квадратной головкой — такие вставляют в циферблат.
+    text_en: Behind the door, a cloth-lined compartment. On the cloth, a key with a square head — the kind that fits a clock face.
     audio_ru: null
     audio_en: null
   - line_id: DLG-DIN-107
@@ -535,16 +535,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Щит звонков. Флажок "Гостиная" опущен.
-    text_en: The bell board. The 'Drawing room' flag is down.
+    text_ru: Щит звонков. Флажок "Гостиная" опущен — один из всех.
+    text_en: The bell board. The 'Drawing room' flag is down — the only one.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-101B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Все флажки подняты. Щит в порядке.
-    text_en: All the flags are up. The board's in order.
+    text_ru: Все флажки подняты. Щит снова в порядке.
+    text_en: All the flags are up. The board's in order again.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-102
@@ -559,8 +559,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Хозяйственная книга. Марта записывает всё — до кроны и до минуты.
-    text_en: The household book. Martha writes everything down — to the crown and to the minute.
+    text_ru: Хозяйственная книга. Марта записывает всё — до кроны и до минуты. Отец бы её зауважал.
+    text_en: The household book. Martha writes everything down — to the crown and to the minute. My father would have respected that.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-104
@@ -584,32 +584,32 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Каждую неделю, с сентября, — ценное письмо до востребования. Вместо имени — метка. Чья?
-    text_en: Every week since September — an insured letter, poste restante. A mark instead of a name. Whose?
+    text_ru: Каждую неделю, с сентября, — ценное письмо до востребования. А вместо имени — метка. Чья?
+    text_en: Every week since September — an insured letter, poste restante. And a mark instead of a name. Whose?
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-106
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Хозяйский чайник со вчерашнего вечера. На дне тёмный осадок. Пахнет горько.
-    text_en: The master's teapot, left from last night. Dark sediment at the bottom. It smells bitter.
+    text_ru: Хозяйский чайник — так и стоит со вчерашнего вечера, немытый. На дне тёмный осадок. Пахнет горько.
+    text_en: The master's teapot — still standing here from last night, unwashed. Dark sediment at the bottom. It smells bitter.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-107
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Полка специй. Одна баночка пустая и чистая.
-    text_en: A spice shelf. One jar is empty and clean.
+    text_ru: Полка специй. Одна баночка пустая — и чистая.
+    text_en: A spice shelf. One jar is empty — and clean.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-108
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Пустая баночка из-под специй. Возьму.
-    text_en: An empty spice jar. I'll take it.
+    text_ru: Пустая баночка из-под специй, чистая. Возьму.
+    text_en: An empty spice jar, clean. I'll take it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-107B
@@ -640,8 +640,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Кабинет Тарна. Пустое кресло, чашка на столе. Будто он вышел на минуту.
-    text_en: Tarn's study. An empty chair, a cup on the desk. As if he'd stepped out for a minute.
+    text_ru: Кабинет Тарна. Пустое кресло, чашка на столе… Будто вышел на минуту и сейчас вернётся.
+    text_en: Tarn's study. An empty chair, a cup on the desk… As if he'd stepped out for a minute and will be right back.
     audio_ru: null
     audio_en: null
   - line_id: DLG-STUDY-002
@@ -720,8 +720,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: '"Полночь" отпустила стопор. Под ней — промокашка, вся в отпечатках.'
-    text_en: Midnight has let go of her catch. Beneath her, a blotter covered in imprints.
+    text_ru: '"Полночь" отпустила защёлку. Под ней — промокашка, вся в отпечатках.'
+    text_en: Midnight has let go of her latch. Beneath her, a blotter covered in imprints.
     audio_ru: null
     audio_en: null
   - line_id: DLG-STUDY-005
@@ -752,8 +752,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Горький осадок — в баночке. Пусть доктор скажет, что это.
-    text_en: The bitter sediment's in the jar. Let the doctor say what it is.
+    text_ru: Горький осадок теперь в баночке. Что это — пусть потом скажет тот, кто в этом смыслит.
+    text_en: The bitter sediment's in the jar now. What it is — someone who knows can tell me later.
     audio_ru: null
     audio_en: null
   - line_id: DLG-STUDY-022
@@ -840,8 +840,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Тарн на снимке: белая грива, насмешливый взгляд. Таким я его и помню.'
-    text_en: 'Tarn in the photograph: white mane, amused eyes. Just as I remember him.'
+    text_ru: 'Тарн на снимке: белая грива, насмешливый взгляд. Таким я его и запомнила — на ярмарке.'
+    text_en: 'Tarn in the photograph: white mane, amused eyes. Just as I remember him — from the fair.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-STUDY-012
@@ -872,16 +872,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Сейф. Кода я не знаю. Пока.
-    text_en: A safe. I don't know the code. Yet.
+    text_ru: Сейф. Кода я не знаю. Пока не знаю.
+    text_en: A safe. I don't know the code. Not yet.
     audio_ru: null
     audio_en: null
   - line_id: DLG-STUDY-015
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Книжный шкаф во всю стену: часы, механика, звёзды.'
-    text_en: 'A bookcase the length of the wall: clocks, mechanics, stars.'
+    text_ru: Книжный шкаф во всю стену. Часы, механика, звёзды — и ни одного романа. Жаль.
+    text_en: A bookcase the length of the wall. Clocks, mechanics, stars — and not a single novel. Pity.
     audio_ru: null
     audio_en: null
   - line_id: DLG-STUDY-016
@@ -928,8 +928,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ключ подходит. Загляну в библиотеку, когда разберусь с той ночью.
-    text_en: The key fits. I'll look in the library once I've got to the bottom of that night.
+    text_ru: Не сейчас, госпожа Вест. В библиотеку отец без себя никого не пускает. Сперва скажите мне, что с ним.
+    text_en: Not now, Miss West. Father lets no one into the library without him. First tell me what has happened to him.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HALL-014
@@ -969,16 +969,16 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Не сейчас, прошу. Я как раз проигрываю сам себе.
-    text_en: Not now, please. I'm busy losing to myself.
+    text_ru: Не сейчас, прошу. Я как раз проигрываю сам себе — и, кажется, выигрываю.
+    text_en: Not now, please. I'm busy losing to myself — and winning, I think.
     audio_ru: null
     audio_en: null
   - line_id: DLG-BILJ-005B
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Юлиан занят партией с самим собой. Не буду мешать — пока.
-    text_en: Julian's busy with a game against himself. I won't interrupt — for now.
+    text_ru: Тасует колоду одной рукой и делает вид, что меня нет. Не буду мешать — пока.
+    text_en: Shuffling a deck one-handed and pretending I'm not here. I won't interrupt — for now.
     audio_ru: null
     audio_en: null
   - line_id: DLG-BILJ-005C
@@ -993,8 +993,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Музыкальный салон. Музыку оставлю на потом.
-    text_en: The music room. The music can wait.
+    text_ru: Музыкальный салон. Музыку, пожалуй, оставлю на потом.
+    text_en: The music room. The music, I think, can wait.
     audio_ru: null
     audio_en: null
   - line_id: DLG-LIV-030B
@@ -1097,8 +1097,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Кладовая на замке. Марта своё хозяйство бережёт.
-    text_en: The pantry's locked. Martha guards her stores.
+    text_ru: Кладовая на замке. Марта своё хозяйство бережёт — и правильно.
+    text_en: The pantry's locked. Martha guards her stores — and quite right too.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-121B
@@ -1122,8 +1122,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'Без десяти девять я заваривала хозяину чай. Тут звонок: гостиная.'
-    text_en: 'Ten to nine, I was brewing the master''s tea. Then the bell: drawing room.'
+    text_ru: 'Без десяти девять это было. Я хозяину чай заваривала — и тут звонок: гостиная.'
+    text_en: 'Ten to nine, it was. I was brewing the master''s tea — and then the bell went: drawing room.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-002
@@ -1131,8 +1131,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Пошла туда — никого. Вернулась, налила чай и отнесла в кабинет.
-    text_en: I went. Nobody. Came back, poured the tea, took it to the study.
+    text_ru: Я туда — а там ни души. Вернулась, налила чай да отнесла хозяину в кабинет.
+    text_en: Off I went — not a soul. Came back, poured the tea and took it to the master in the study.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-003
@@ -1140,8 +1140,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: С тех пор флажок так и висит. А дёрнешь шнур в гостиной — тишина.
-    text_en: The flag's been down ever since. And pull the cord in there — nothing.
+    text_ru: С того вечера флажок так и висит. А дёрнешь шнур в гостиной — тишина, хоть плачь.
+    text_en: That flag's been down ever since. And pull the cord in there — not a sound, I could weep.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-004
@@ -1149,8 +1149,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Звонили из пустой комнаты. Или не из комнаты?
-    text_en: A bell from an empty room. Or not from the room at all?
+    text_ru: Звонили из пустой комнаты. Кто же звонил, если там никого не было?
+    text_en: A bell from an empty room. Who rang it, if nobody was there?
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-010
@@ -1158,8 +1158,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Хозяин даёт на неделю, я записываю до кроны. Проверяйте, раз уж вы из страховой.
-    text_en: The master gives me the week's money, and I write down every crown. Check it, since you're from the insurers.
+    text_ru: Хозяин даёт мне на неделю, а я записываю — до кроны. Проверяйте, раз уж вы из страховой, мне скрывать нечего.
+    text_en: The master gives me the week's money, and I write down every crown. Check it, since you're from the insurers — I've nothing to hide.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-014
@@ -1167,8 +1167,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Хозяин каждую неделю даёт мне деньги на дом — на хлеб, свечи, почту. Сколько дал, сколько потратила — всё здесь, до кроны.
-    text_en: Every week the master gives me money for the house — bread, candles, the post. What he gave, what I spent — it's all in here, to the crown.
+    text_ru: Каждую неделю хозяин даёт мне на дом — на хлеб, свечи, почту. Сколько дал, сколько ушло — всё тут.
+    text_en: Every week the master gives me money for the house — bread, candles, the post. What he gave, what went — it's all in here.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-011
@@ -1176,8 +1176,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: На почту хожу я. Что в письмах — не моё дело.
-    text_en: I'm the one who goes to the post. What's in the letters is none of my business.
+    text_ru: На почту я хожу, я. А что в письмах — то не моё дело, я и не спрашиваю.
+    text_en: I'm the one who goes to the post. What's in the letters is none of my business — I don't ask.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-012
@@ -1185,7 +1185,7 @@ lines:
     emotion: calm
     style: thought
     status: approved
-    text_ru: Может быть. Но в бумагах нет имени — только метка.
+    text_ru: Может быть. Но в бумагах имени нет — только метка.
     text_en: Maybe. But the papers give no name — only a mark.
     audio_ru: null
     audio_en: null
@@ -1194,8 +1194,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Это служебный телефон, у господина Рома в кабинете. Хозяин велел каждый вечер списывать счётчик.
-    text_en: That's the works telephone, in Mr Rom's office. The master had me copy down the meter every evening.
+    text_ru: Это служебный телефон, что у господина Рома в кабинете. Хозяин велел каждый вечер счётчик списывать — вот я и списываю.
+    text_en: That's the works telephone, in Mr Rom's office. The master had me copy down the meter every evening — so I do.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-021
@@ -1203,8 +1203,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Тарн всё сверяет. Эта привычка мне нравится.
-    text_en: Tarn checks everything. I like that habit.
+    text_ru: Тарн сверяет всё. Привычка, которая мне по душе.
+    text_en: Tarn checks everything. A habit after my own heart.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-030
@@ -1212,8 +1212,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'В восемь вылила. Хозяин за ужином сказал: к ночи польёт.'
-    text_en: I emptied it at eight. The master said at dinner it'd rain by night.
+    text_ru: 'Кадку-то я в восемь вылила. Хозяин за ужином сказал: к ночи польёт. А полная — она приямок у погреба заливает.'
+    text_en: I emptied the barrel at eight. The master said at dinner it'd rain by night. And when it's full it floods the cellar steps.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-031
@@ -1221,8 +1221,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: В книге записано. Я всё записываю.
-    text_en: It's in the book. I write everything down.
+    text_ru: Так и в книге записано. Я ж всё записываю.
+    text_en: It's in the book, right enough. I write everything down.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-040
@@ -1230,8 +1230,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'Хозяин сказал за ужином: исправлю старую несправедливость. Нотариус приедет семнадцатого.'
-    text_en: 'At dinner the master said: I''ll put an old wrong right. The notary comes on the seventeenth.'
+    text_ru: 'За ужином хозяин сказал: исправлю старую несправедливость. И что нотариус приедет семнадцатого.'
+    text_en: 'At dinner the master said: I''ll put an old wrong right. And that the notary comes on the seventeenth.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-041
@@ -1239,8 +1239,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Вероника вспылила и ушла. Господин Юлиан опять просил денег.
-    text_en: Veronica flared up and left. Mr Julian asked for money again.
+    text_ru: Вероника вспылила и ушла из-за стола. А господин Юлиан опять денег просил… Не моё это дело.
+    text_en: Veronica flared up and left the table. And Mr Julian asked for money again… Not that it's my business.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-042
@@ -1248,8 +1248,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: А без четверти восемь господин Ром при мне надел пальто.
-    text_en: And at a quarter to eight Mr Rom put on his coat in front of me.
+    text_ru: А господин Ром без четверти восемь при мне пальто надел.
+    text_en: And at a quarter to eight Mr Rom put his coat on, right in front of me.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-043
@@ -1257,8 +1257,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'Сказал: в город, телеграмму нотариусу. Вернусь последним автобусом.'
-    text_en: 'Said: into town, a telegram for the notary. Back on the last bus.'
+    text_ru: '"В город, — говорит, — телеграмму нотариусу. Вернусь последним автобусом".'
+    text_en: '''Into town,'' says he, ''a telegram for the notary. I''ll be back on the last bus.'''
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-044
@@ -1266,8 +1266,8 @@ lines:
     emotion: calm
     style: thought
     status: approved
-    text_ru: 19:45. Время — это факт. Запишу чернилами.
-    text_en: 19:45. A time is a fact. That goes down in ink.
+    text_ru: Без четверти восемь — 19:45. Время — это факт. Запишу чернилами.
+    text_en: A quarter to eight — 19:45. A time is a fact. That goes down in ink.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-045
@@ -1275,8 +1275,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Марта, что, по-вашему, случилось с хозяином?
-    text_en: Martha, what do you think happened to the master?
+    text_ru: Марта, а вы сами что думаете — что с ним случилось?
+    text_en: Martha, what do you think happened to him?
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-046
@@ -1284,8 +1284,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: Пошёл к озеру ночью, в самый дождь, и пальто там бросил… Утонул, бедный.
-    text_en: Went down to the lake at night, in the pouring rain, and left his coat there… Drowned, poor soul.
+    text_ru: Пошёл к озеру ночью, в самый дождь, и пальто там бросил… Утонул, бедный. Господи, и сказать-то страшно.
+    text_en: Went down to the lake at night, in the pouring rain, and left his coat there… Drowned, poor soul. Lord, it's dreadful even to say it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-050
@@ -1293,8 +1293,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Где Тарн держит пальто?
-    text_en: Where does Tarn keep his coat?
+    text_ru: Марта, где Тарн держит своё пальто?
+    text_en: Martha, where does Tarn keep his coat?
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-051
@@ -1302,8 +1302,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: В кабинете, в нише у кровати. В прихожей он своё не вешает.
-    text_en: In the study, in the alcove by his bed. He never hangs his things in the hall.
+    text_ru: В кабинете, в нише у кровати, на крючках. В прихожей он своё отродясь не вешал.
+    text_en: In the study, in the alcove by his bed, on the hooks. He's never once hung his things in the hall.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-060
@@ -1311,8 +1311,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Хозяйский чайник я не трогала. Утром не до того было.
-    text_en: I haven't touched the master's teapot. No time this morning.
+    text_ru: Хозяйский чайник я не трогала. Утром не до того было — сами знаете.
+    text_en: I haven't touched the master's teapot. There was no time this morning — you know how it was.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-070
@@ -1320,8 +1320,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Карточки на столе — со вчерашнего ужина?
-    text_en: The place cards on the table — from last night?
+    text_ru: Карточки на столе в столовой — со вчерашнего ужина?
+    text_en: The place cards in the dining room — from last night?
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-071
@@ -1329,8 +1329,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Да. Хозяин ставит их сам и сам снимает. Я не трогаю.
-    text_en: Yes. The master sets them out and takes them in himself. I don't touch them.
+    text_ru: С ужина, да. Хозяин их сам ставит и сам убирает. Я их и пальцем не трогаю.
+    text_en: From dinner, yes. The master sets them out and clears them himself. I never lay a finger on them.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-080
@@ -1338,8 +1338,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Доктор и барышня Ида у себя наверху. Вероника велела не тревожить.
-    text_en: The doctor and Miss Ida are in their rooms upstairs. Veronica said not to disturb them.
+    text_ru: Доктор с барышней Идой у себя наверху. Вероника велела их не тревожить.
+    text_en: The doctor and Miss Ida are in their rooms upstairs. Veronica said they're not to be disturbed.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-081
@@ -1347,8 +1347,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Господин Юлиан в бильярдной, как всегда. Господин Ром у себя, при бумагах.
-    text_en: Mr Julian's in the billiard room, as ever. Mr Rom's in his office, with his papers.
+    text_ru: Господин Юлиан в бильярдной — где ж ещё. А господин Ром у себя, при бумагах.
+    text_en: Mr Julian's in the billiard room — where else. And Mr Rom's in his office, with his papers.
     audio_ru: null
     audio_en: null
   - line_id: DLG-DIN-001
@@ -1356,8 +1356,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: У каждого в семье своя чашка. Хозяин и мне подарил.
-    text_en: Everyone in the family has their own cup. The master gave me one too.
+    text_ru: У каждого в семье своя чашка, со своим узором. Хозяин и мне подарил — сорок лет ведь служу.
+    text_en: Everyone in the family has their own cup, with its own pattern. The master gave me one too — forty years I've served here.
     audio_ru: null
     audio_en: null
   - line_id: DLG-DIN-002
@@ -1365,8 +1365,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: А свою он носит в кабинет.
-    text_en: His own he takes to the study.
+    text_ru: А свою он всегда к себе в кабинет носит.
+    text_en: And his own he always takes to the study.
     audio_ru: null
     audio_en: null
   - line_id: DLG-KIT-090
@@ -1374,8 +1374,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Я тут, при плите. Спрашивайте, если что.
-    text_en: I'll be here at the stove. Just ask.
+    text_ru: Я тут, при плите. Спрашивайте, если что, — я никуда не денусь.
+    text_en: I'll be here at the stove. Just ask — I'm not going anywhere.
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-001
@@ -1383,8 +1383,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Госпожа Вест. Я у телефона — жду звонков.
-    text_en: Miss West. I'm by the telephone — waiting for calls.
+    text_ru: Госпожа Вест. Я у телефона — жду звонков. Вряд ли приятных.
+    text_en: Miss West. I'm by the telephone, waiting for calls. Hardly pleasant ones.
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-010
@@ -1392,8 +1392,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: 'В восемь я звонила инспектору. Ответ вы знаете: двое суток.'
-    text_en: 'At eight I rang the inspector. You know the answer: two days.'
+    text_ru: 'В восемь я звонила инспектору. Ответ, полагаю, вам уже передали: ждать двое суток.'
+    text_en: 'At eight I rang the inspector. I expect you''ve heard the answer: wait two days.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-011
@@ -1401,8 +1401,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: А вы сами верите в прогулку?
-    text_en: And do you believe in the stroll yourself?
+    text_ru: А вы сами — верите в прогулку?
+    text_en: And you — do you believe in the stroll?
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-012
@@ -1410,8 +1410,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Я верю в то, что можно доказать.
-    text_en: I believe in what can be proved.
+    text_ru: Я верю в то, что можно доказать, госпожа Вест.
+    text_en: I believe in what can be proved, Miss West.
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-013
@@ -1419,8 +1419,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Доказательства. Значит, разговор у нас ещё будет.
-    text_en: Proof. Then we'll be talking again.
+    text_ru: Доказательства. Что ж, значит, разговор у нас ещё будет.
+    text_en: Proof. Well then — we'll be talking again.
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-014
@@ -1437,8 +1437,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: 'Отец уехал. Он давно собирался — от нас всех. Ещё за ужином сказал: исправлю старую несправедливость.'
-    text_en: 'Father has gone away. He''d been meaning to for a long time — away from all of us. He said so at dinner: I''ll put an old wrong right.'
+    text_ru: 'Отец уехал, только и всего. Давно собирался — от нас всех. Ещё за ужином сказал: исправлю старую несправедливость.'
+    text_en: 'Father has gone away, that''s all. He''d been meaning to for a long time — away from all of us. He said so at dinner: I''ll put an old wrong right.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-020
@@ -1455,8 +1455,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Наверху гости. Пока отец "просто гуляет", тревожить их не дам.
-    text_en: My guests are upstairs. While father is 'just out walking', I won't have them disturbed.
+    text_ru: Наверху гости. Пока отец, как уверяет полиция, "просто гуляет", тревожить их я не позволю.
+    text_en: There are guests upstairs. While Father is, as the police assure us, 'just out walking', I won't have them disturbed.
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-030
@@ -1464,8 +1464,8 @@ lines:
     emotion: calm
     style: speech
     status: approved
-    text_ru: Вы говорили по телефону о встрече?
-    text_en: You mentioned a meeting on the telephone?
+    text_ru: Вы говорили по телефону о какой-то встрече?
+    text_en: You mentioned some meeting on the telephone?
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-031
@@ -1473,8 +1473,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Дела фабрики. Они не ждут, даже сегодня.
-    text_en: Factory business. It doesn't wait, not even today.
+    text_ru: Дела фабрики. Они не ждут — даже сегодня. Особенно сегодня.
+    text_en: Factory business. It doesn't wait — not even today. Least of all today.
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-032
@@ -1482,8 +1482,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Страховой это не касается.
-    text_en: That's no concern of the insurers.
+    text_ru: А страховой это, уж простите, не касается.
+    text_en: And that, forgive me, is no concern of the insurers.
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-040
@@ -1491,8 +1491,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Утром я выходила к крыльцу, искала отца. К озеру — нет.
-    text_en: This morning I went out front, looking for father. Not down to the lake.
+    text_ru: Утром я выходила к крыльцу — искала отца. К озеру не спускалась.
+    text_en: This morning I went out front, looking for Father. I didn't go down to the lake.
     audio_ru: null
     audio_en: null
   - line_id: DLG-VER-090
@@ -1500,8 +1500,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Я буду здесь, у телефона.
-    text_en: I'll be here, by the telephone.
+    text_ru: Я здесь, у телефона. Если понадоблюсь.
+    text_en: I'll be here by the telephone. Should you need me.
     audio_ru: null
     audio_en: null
   - line_id: DLG-CORR-010
@@ -1533,8 +1533,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Открыли? Хозяин и мне кода от ящика с ключами не сказал.
-    text_en: You got it open? The master didn't give even me the code to the key box.
+    text_ru: Открыли? Надо же. Хозяин, представьте, и мне не сказал нового кода от ящика с ключами.
+    text_en: You got it open? Well, well. The master, if you please, didn't give even me the new code to the key box.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-002
@@ -1551,8 +1551,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Тогда поздравляю, госпожа Вест. Не буду мешать.
-    text_en: Then congratulations, Miss West. I won't be in your way.
+    text_ru: Тогда примите мои поздравления, госпожа Вест. Не смею мешать.
+    text_en: Then my congratulations, Miss West. I shan't be in your way.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-004
@@ -1560,8 +1560,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Улыбается вежливо. А глаза — считают.
-    text_en: A polite smile. The eyes are doing sums.
+    text_ru: Улыбается вежливо. А глаза тем временем считают.
+    text_en: A polite smile. And all the while the eyes are doing sums.
     audio_ru: null
     audio_en: null
   - line_id: DLG-CORR-020
@@ -1578,8 +1578,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Госпожа Вест? Простите, не приглашаю — бумаги разложены.
-    text_en: Miss West? Forgive me for not asking you in — papers everywhere.
+    text_ru: 'Госпожа Вест? Простите великодушно, не приглашаю: бумаги разложены по всему столу.'
+    text_en: 'Miss West? Do forgive me for not asking you in: there are papers all over the desk.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-010
@@ -1596,8 +1596,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: 'Подтверждение: семнадцатое, как условились.'
-    text_en: 'Confirmation: the seventeenth, as agreed.'
+    text_ru: 'Подтверждение, только и всего: семнадцатое, как условились.'
+    text_en: 'A confirmation, nothing more: the seventeenth, as agreed.'
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-012
@@ -1605,8 +1605,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Сдал на почте сам. Квитанция где-то здесь.
-    text_en: I handed it in at the post office myself. The receipt's here somewhere.
+    text_ru: Сдал на телеграфе сам. Квитанция где-то здесь, среди бумаг, — если вам угодно.
+    text_en: I handed it in at the telegraph office myself. The receipt is here somewhere, among the papers — if you wish.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-020
@@ -1623,8 +1623,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Каждое утро, с удочкой. Туман, скользкие доски…
-    text_en: Every morning, with his rod. Mist, slippery boards…
+    text_ru: Каждое утро, с удочкой. Туман, скользкие доски… В его годы, боюсь, это неосторожно.
+    text_en: Every morning, with his rod. Mist, slippery boards… In his years, I fear, it's hardly wise.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-022
@@ -1632,8 +1632,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Простите. Не хочу об этом думать.
-    text_en: Forgive me. I'd rather not think about it.
+    text_ru: Простите. Не хочу об этом думать — а не думать, увы, не выходит.
+    text_en: Forgive me. I'd rather not think about it — though, alas, I can't help it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-023
@@ -1650,8 +1650,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Пошёл гулять, как всегда. Он каждый день ходит к озеру. А к мосткам с тех пор никто не ходил — в такую-то сырость.
-    text_en: Went for a walk, as ever. He goes down to the lake every day. And nobody's been down to the pier since — not in this damp.
+    text_ru: Пошёл гулять, как всегда. Он, знаете ли, каждый день ходит к озеру. А к мосткам с тех пор никто не ходил — в такую-то сырость.
+    text_en: Went for a walk, as ever. He goes down to the lake every day, you see. And nobody's been down to the pier since — not in this damp.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-030
@@ -1668,8 +1668,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Увы. Хозяин держит его в мастерской.
-    text_en: Alas, no. The master keeps it in the workshop.
+    text_ru: Увы, нет. Хозяин держит его в мастерской — при себе, так сказать.
+    text_en: Alas, no. The master keeps it in the workshop — close to hand, as it were.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-040
@@ -1677,8 +1677,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: К мосткам? В такую сырость? Я человек кабинетный.
-    text_en: Down to the pier? In this damp? I'm an indoor man.
+    text_ru: К мосткам? В такую сырость? Помилуйте, я человек кабинетный.
+    text_en: Down to the pier? In this damp? Good heavens, I'm an indoor man.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-050
@@ -1695,8 +1695,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Бумаги фабрики, госпожа Вест. Без хозяина — не могу.
-    text_en: Factory papers, Miss West. Not without the master.
+    text_ru: Бумаги фабрики, госпожа Вест. Без позволения хозяина — увы, никак.
+    text_en: Factory papers, Miss West. Without the master's leave — alas, I couldn't.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-060
@@ -1713,8 +1713,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Последним, из города. Он останавливается у ворот.
-    text_en: The last one, from town. It stops at the gate.
+    text_ru: Последним, из города. Он останавливается прямо у ворот — очень удобно.
+    text_en: The last one, from town. It stops right at the gate — most convenient.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-062
@@ -1722,8 +1722,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Расписание висит в холле, у телефона. Сверьте, если угодно.
-    text_en: The timetable hangs in the hall, by the telephone. Do check, if you like.
+    text_ru: Расписание висит в холле, у телефона. Сверьте, если угодно, — я не обижусь.
+    text_en: The timetable hangs in the hall, by the telephone. Do check, if you like — I shan't be offended.
     audio_ru: null
     audio_en: null
   - line_id: DLG-FELIX-090
@@ -1731,8 +1731,17 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Бумаги ждут, госпожа Вест. Простите.
-    text_en: The papers are waiting, Miss West. Forgive me.
+    text_ru: Бумаги ждут, госпожа Вест. К вашим услугам — в другой раз.
+    text_en: The papers are waiting, Miss West. At your service — another time.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BILJ-009
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: В щель видно бильярдный стол. Молодой человек тасует колоду одной рукой — ловко, будто от скуки.
+    text_en: Through the gap, a billiard table. A young man shuffling a deck one-handed — deftly, as if out of boredom.
     audio_ru: null
     audio_en: null
   - line_id: DLG-BILJ-008
@@ -1749,8 +1758,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Дядя выпил свой чай и лёг пораньше, у себя в нише. А утром ушёл сам — он встаёт затемно.
-    text_en: Uncle drank his tea and turned in early, in his alcove. Then went out on his own in the morning — he's up before dawn.
+    text_ru: Дядя выпил свой чай и лёг пораньше, у себя в нише. А утром ушёл сам — он же встаёт затемно. Всё просто.
+    text_en: Uncle drank his tea and turned in early, in his alcove. Then went out on his own in the morning — he's up before dawn. Simple.
     audio_ru: null
     audio_en: null
   - line_id: DLG-BILJ-031
@@ -1821,8 +1830,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Его почерк. Он и правда звал вас сюда.
-    text_en: His handwriting. He really did call you here.
+    text_ru: Его почерк. Значит, он и правда звал вас сюда… а не нас.
+    text_en: His handwriting. So he really did call you here… and not us.
     audio_ru: null
     audio_en: null
   - line_id: DLG-P21-004
@@ -1830,8 +1839,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: Значит, не прогулка.
-    text_en: Then it wasn't a stroll.
+    text_ru: Значит… не прогулка.
+    text_en: Then… it wasn't a stroll.
     audio_ru: null
     audio_en: null
   - line_id: DLG-P21-005
@@ -1839,8 +1848,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Комнаты гостей наверху. Смотрите что нужно. Я скажу, что разрешила.
-    text_en: The guest rooms are upstairs. Look wherever you need to. I'll say I allowed it.
+    text_ru: Комнаты гостей наверху. Смотрите, что нужно. Если спросят — скажете, что я разрешила.
+    text_en: The guest rooms are upstairs. Look wherever you need. If anyone asks — I allowed it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HOOK-001
@@ -1848,8 +1857,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Баночку взяли? Берите. Только скажите потом, что там.
-    text_en: Took the jar? Go ahead. Just tell me after what's in it.
+    text_ru: Баночку мою взяли? Берите, берите. Только скажите потом, что там такое.
+    text_en: Took my jar, did you? Go on, take it. Just tell me after what it's for.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HOOK-002
@@ -1857,8 +1866,8 @@ lines:
     emotion: surprised
     style: speech
     status: approved
-    text_ru: Звенит… Сорок лет щит ни разу не ломался. Ни разу.
-    text_en: Ringing again… Forty years that board never once broke. Not once.
+    text_ru: Звенит!.. Сорок лет щит ни разу не ломался — ни разу. А тут на тебе.
+    text_en: It's ringing!.. Forty years that board never once broke — not once. And now this.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HOOK-003
@@ -1866,8 +1875,8 @@ lines:
     emotion: guarded
     style: speech
     status: approved
-    text_ru: Это вы стучали у камина? Отец не любит, когда его трогают.
-    text_en: Was that you knocking about at the fireplace? Father doesn't like it touched.
+    text_ru: Это вы стучали у камина? Отец не любит, когда трогают его вещи.
+    text_en: Was that you knocking about at the fireplace? Father doesn't like his things touched.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HOOK-004
@@ -1875,8 +1884,8 @@ lines:
     emotion: upset
     style: speech
     status: approved
-    text_ru: Шкатулку открыли? Он показал мне её секрет, когда мне было шесть. Я давно забыла.
-    text_en: You opened the box? He showed me its secret when I was six. I'd long forgotten.
+    text_ru: Это шкатулка щёлкнула? Отец когда-то показывал мне её секрет. Мне было лет пять.
+    text_en: Was that the box clicking? Father showed me its secret once. I was about five.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HOOK-005
@@ -1902,8 +1911,8 @@ lines:
     emotion: smile
     style: speech
     status: approved
-    text_ru: Часы? Удивительно. Хозяин никому не позволял их трогать.
-    text_en: The clock? Remarkable. The master never let anyone touch it.
+    text_ru: Часы? Удивительно. Хозяин, сколько я помню, никому не позволял их трогать.
+    text_en: The clock? Remarkable. As long as I can remember, the master never let anyone touch it.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HOOK-009
@@ -1911,8 +1920,8 @@ lines:
     emotion: neutral
     style: speech
     status: approved
-    text_ru: Обед всё равно сварю. Вернётся — а есть нечего.
-    text_en: I'll cook lunch all the same. He'll come back — and nothing to eat.
+    text_ru: Обед я всё одно сварю. Вернётся хозяин — а есть нечего? Не бывать такому.
+    text_en: I'll cook lunch all the same. The master comes back and nothing to eat? Not while I'm here.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HOOK-010
@@ -1933,6 +1942,285 @@ lines:
     text_en: The clock's going? So someone in this house still plays by uncle's rules.
     audio_ru: null
     audio_en: null
+  - line_id: DLG-HOOK-012
+    speaker_id: MARTHA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Открыли кабинет?.. Я туда с утра так и не входила. Там всё… как было?
+    text_en: You've opened the study?.. I haven't been in since this morning. Is everything… as it was?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HOOK-013
+    speaker_id: MARTHA
+    emotion: surprised
+    style: speech
+    status: approved
+    text_ru: С кочергой? Господь с вами, от кого ж тут обороняться?
+    text_en: With a poker? Heavens, who is there to fend off in this house?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HOOK-014
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Это вы осадок в мою баночку собрали? Ох… Не нравится мне это, ох не нравится.
+    text_en: You've put that sediment in my jar? Oh… I don't like it. I don't like it one bit.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HOOK-015
+    speaker_id: MARTHA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Кассу мою пересчитали? Сошлось ведь, до кроны. А что в письмах — не моё дело, я уж говорила.
+    text_en: Counted my money, did you? It balances, to the crown. And the letters are none of my business — I said so.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HOOK-016
+    speaker_id: FELIX
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Я слышал, как зажужжала "Полночь". Хозяин, представьте, при мне её ни разу не заводил.
+    text_en: I heard Midnight whirring. The master, if you please, never once wound her in my presence.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HOOK-017
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Это буфет щёлкнул? Я девочкой всё гадала, что отец прячет за той дверцей.
+    text_en: Was that the dresser? As a girl I always wondered what Father kept behind that door.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HOOK-018
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Дядя в детстве заставлял меня их заводить. Каждое воскресенье. Я эти часы ненавидел.
+    text_en: Uncle made me wind that clock when I was a boy. Every Sunday. I hated it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HOOK-019
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Хозяин всегда говорил… говорит. Говорит, конечно. Ох, что это я опять.
+    text_en: The master always said… says. Says, of course. Oh, there I go again.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HOOK-020
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: …Нет, пока ничего. Да. Я сама вам позвоню.
+    text_en: …No, nothing yet. Yes. I'll ring you myself.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HOOK-021
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Машинка за дверью смолкла. Меня слушают.
+    text_en: The typewriter behind the door has stopped. Someone's listening.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Записная книжка у телефона, вся в закладках. Здесь ведут дела, а не болтают.
+    text_en: A notebook by the telephone, bristling with bookmarks. Business gets done here, not small talk.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Наверху скрипнула дверь. Гости не спят.
+    text_en: A door creaked upstairs. The guests aren't sleeping.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Поздние астры. Лепестки уже осыпаются на столик — их никто не сметает.
+    text_en: Late asters. The petals are already dropping on the table — and nobody sweeps them up.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-004
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Поздравления к семидесяти годам. Вчера здесь был праздник. А сегодня — тишина.
+    text_en: Cards for a seventieth birthday. Yesterday there was a party here. Today — silence.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-005
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На каждых часах — бирка с номером. Кто-то составляет опись коллекции.
+    text_en: A numbered tag on every clock. Someone's cataloguing the collection.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-006
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Вязание на подлокотнике. Спицы брошены посреди ряда.
+    text_en: Knitting on the arm of the sofa. The needles dropped mid-row.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-007
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Книга раскрыта корешком вверх. Кто-то читал — и так и не дочитал.
+    text_en: A book left open, spine up. Someone was reading — and never finished.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-008
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На стуле — ленточка от подарка. Праздник оборвался на полуслове.
+    text_en: A ribbon from a present on a chair. The party broke off mid-sentence.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-009
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На плите что-то булькает, пахнет луком. Марта стряпает, как будто всё как всегда.
+    text_en: Something bubbling on the stove, a smell of onions. Martha's cooking as if nothing had happened.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-010
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Кошка. Ей одной в этом доме сегодня всё равно.
+    text_en: A cat. The only one in this house who doesn't care today.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-011
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Плед аккуратно сложен на подлокотнике. Хозяин любит порядок.
+    text_en: A rug, neatly folded on the arm of the chair. A man who likes things in order.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-012
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: 'Табличка рукой Тарна: "Брать — можно. Возвращать — обязательно". Узнаю его.'
+    text_en: 'A label in Tarn''s hand: ''Borrowing allowed. Returning compulsory.'' That''s him all over.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-013
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Домашние туфли — ровно у кровати, носок к носку.
+    text_en: House slippers by the bed, toe to toe.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-020
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Соли бы не пересыпать… Вот, опять задумалась.
+    text_en: Mustn't oversalt it… There, I'm woolgathering again.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-021
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Тесто подходит, а на душе — камень.
+    text_en: The dough's rising, and my heart's like a stone.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-022
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Куда ж вы ушли, хозяин… Куда?
+    text_en: Where have you gone, master… where?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-023
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: …Смену не отменять. Да. Приеду сама, когда смогу.
+    text_en: …The shift goes ahead. Yes. I'll come myself when I can.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-024
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: …Нет, отца нет. Когда будет — не знаю. Всего доброго.
+    text_en: …No, Father isn't here. I don't know when he will be. Good day.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-025
+    speaker_id: VERONICA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: …Заказ отправить в срок. Да, как обычно.
+    text_en: …Ship the order on time. Yes, as usual.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-026
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Шестой — в угол… Ну конечно. Мимо.
+    text_en: Six in the corner… Of course. Missed.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIFE-027
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Ещё партию, Юлиан? Ещё партию.
+    text_en: Another frame, Julian? Another frame.
+    audio_ru: null
+    audio_en: null
   - line_id: LOGIC-KIT-01
     speaker_id: CLARA
     style: thought
@@ -1945,16 +2233,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Письмо стоит две кроны, а записано пятьдесят две. Квитанция объясняет: пятьдесят крон лежали в самом письме. Каждую неделю — тому, чья это метка.'
-    text_en: 'A letter costs two crowns, yet fifty-two are entered. The receipt explains it: fifty crowns went inside the letter. Every week — to whoever owns that mark.'
+    text_ru: 'Письмо записано дороже, чем берёт почта. Квитанция объясняет разницу: деньги лежали в самом письме. Каждую неделю — тому, чья это метка.'
+    text_en: 'The letter is entered at more than the post charges. The receipt explains the difference: the money went inside the letter. Every week — to whoever owns that mark.'
     audio_ru: null
     audio_en: null
   - line_id: LOGIC-LIV-01
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: 'Кайма сошлась — каждый изразец на своём месте. Роза ветров в середине: место изразца и есть его сторона.'
-    text_en: 'The border runs true — every tile in its place. A compass rose at the centre: where a tile sits is its direction.'
+    text_ru: 'Узор рамки сошёлся — каждый изразец на своём месте. В середине роза ветров: где изразец стоит, та и его сторона.'
+    text_en: 'The frame pattern runs true — every tile in its place. A compass rose at the centre: where a tile sits is its direction.'
     audio_ru: null
     audio_en: null
   - line_id: LOGIC-LIV-02-S1
@@ -2105,8 +2393,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Сначала завод боя, потом хода, стопор отпущен, стрелка с совой на двенадцать — как на обороте записки.
-    text_en: First the chime winding, then the going, the catch released, the owl hand to twelve — as on the back of the note.
+    text_ru: Сначала завод боя, потом хода, стопор боя отпущен, стрелка с совой на двенадцать — как на обороте записки.
+    text_en: First the strike winding, then the going train, the strike stop released, the owl hand to twelve — as on the back of the note.
     audio_ru: null
     audio_en: null
   - line_id: LOGIC-HALL-01
@@ -2125,8 +2413,8 @@ lines:
     - rain_end_words
     template_ru: Дождь кончился около {rain_end_words}. Пальто и шляпа сверху сухие — их положили потом, на мокрые доски. Следы свежие, чай горький, нотариус ждал. Нет, это не прогулка.
     template_en: The rain stopped at around {rain_end_words}. The coat and hat are dry on top — they were laid later, on wet boards. Fresh tracks, bitter tea, a notary expected. No — this was no stroll.
-    text_ru: 'Ночью лило — а пальто и шляпа сверху сухие: их положили после дождя. Тарн звал нотариуса на семнадцатое, а чай в тот вечер горчил. Нет, это не прогулка.'
-    text_en: 'It poured in the night — yet the coat and hat are dry on top: they were laid after the rain. Tarn had asked the notary to come on the seventeenth, and his tea was bitter that evening. No — this was no stroll.'
+    text_ru: Ночью лило, а пальто и шляпа сверху сухие — их положили после дождя. Тарн ждал нотариуса, а чай горчил. Нет, это не прогулка.
+    text_en: It poured in the night, yet the coat and hat are dry on top — laid there after the rain. Tarn was expecting the notary, and the tea was bitter. No — this was no stroll.
     audio_ru: null
     audio_en: null
   - line_id: FB-GEN-01
@@ -2181,8 +2469,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Строка та. Но почта берёт за письмо две кроны. Куда делось остальное?
-    text_en: Right line. But the post charges two crowns a letter. Where did the rest go?
+    text_ru: Строка та. Но почта берёт за письмо куда меньше. Куда делось остальное?
+    text_en: Right line. But the post charges far less for a letter. Where did the rest go?
     audio_ru: null
     audio_en: null
   - line_id: FB-KIT02-E2
@@ -2221,8 +2509,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Кайма не сходится. Этому изразцу — в другое гнездо.
-    text_en: The border doesn't line up. This tile belongs in another socket.
+    text_ru: Узор рамки не сходится. Этому изразцу — в другое гнездо.
+    text_en: The frame pattern doesn't line up. This tile belongs in another socket.
     audio_ru: null
     audio_en: null
   - line_id: FB-LIV01-H1
@@ -2237,8 +2525,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Сбилось на первом шаге. Пластинка в центре говорит, откуда начинать.
-    text_en: Wrong from the first step. The little plate in the middle says where to begin.
+    text_ru: Сбилось на первом шаге. Точки на стенках говорят, с какой начинать.
+    text_en: Wrong from the first step. The dots on the walls say which one comes first.
     audio_ru: null
     audio_en: null
   - line_id: FB-LIV02-E2
@@ -2354,7 +2642,7 @@ lines:
     style: thought
     status: approved
     text_ru: Часы идут, но не бьют. Второй завод — для боя — пустой.
-    text_en: The clock's going but won't strike. The second winding — for the chime — is empty.
+    text_en: The clock's going but won't strike. The second winding — for the strike — is empty.
     audio_ru: null
     audio_en: null
   - line_id: FB-HALL01-E4
@@ -2526,8 +2814,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Пятьдесят крон в неделю — и вместо имени метка. Кому Тарн платит так тихо?
-    text_en: Fifty crowns a week — and a mark instead of a name. Who is Tarn paying so quietly?
+    text_ru: Деньги в письме каждую неделю — и вместо имени метка. Кому Тарн платит так тихо?
+    text_en: Money in a letter every week — and a mark instead of a name. Who is Tarn paying so quietly?
     audio_ru: null
     audio_en: null
   - line_id: REACT-KIT02-3
@@ -2544,8 +2832,8 @@ lines:
     emotion: calm
     style: thought
     status: approved
-    text_ru: Панно целое. Эти знаки я уже видела — на воротах.
-    text_en: The panel's whole. I've seen these signs before — on the gateposts.
+    text_ru: Рамка изразцов снова целая. Эти знаки я уже видела — на воротах.
+    text_en: The tile frame is whole again. I've seen these signs before — on the gateposts.
     audio_ru: null
     audio_en: null
   - line_id: REACT-LIV01-2
@@ -2580,8 +2868,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Этот секрет он когда-то показывал дочери. Знает ли она, что в шкатулке теперь?
-    text_en: He once showed this secret to his daughter. Does she know what's in the box now?
+    text_ru: '"В. и шкатулка" — девочка на снимке. Вероника? Знает ли она, что было в шкатулке теперь?'
+    text_en: '''V. and the box'' — the girl in the photo. Veronica? Does she know what the box was holding now?'
     audio_ru: null
     audio_en: null
   - line_id: REACT-LIV02-3
@@ -3063,8 +3351,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Горький осадок. В доме есть врач — пусть потом посмотрит.
-    text_en: A bitter residue. There's a doctor in the house — he can look at it later.
+    text_ru: Горький осадок. Сохранить бы его — пусть потом посмотрит знающий человек.
+    text_en: A bitter residue. I should keep it — for someone who knows to look at later.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-STUDY01-P1

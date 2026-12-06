@@ -38,16 +38,16 @@ strings:
   doc.diary.title:        { ru: "Дневник Тарна", en: "Tarn's diary" }
   doc.diary1014:          { ru: "14 октября, 21:30.\nСемьдесят. За ужином сказал то, что должен был сказать тридцать лет назад. Вероника не простит сразу. Юлиан простит, если дать денег, — не дам.\nСемнадцатого приедет нотариус. Завтра — девочка с ярмарки. Только бы дали дождаться.\nЧай нынче горчит. Глаза слипаются, а ведь ещё н", en: "14 October, 21:30.\nSeventy. At dinner I said what I should have said thirty years ago. Veronica won't forgive me at once. Julian will, if I give him money — I shan't.\nThe notary comes on the seventeenth. Tomorrow — the girl from the fair. If only they let me wait that long.\nThe tea is bitter tonight. My eyes keep closing, and I still have to w" }
   doc.ledger.title:       { ru: "Книга Марты", en: "Martha's book" }
-  doc.ledger.easy:        { ru: "8 окт. Получено от хозяина на неделю — 200\nХлеб, 2 буханки — 6\nЧай, 1 пачка — 12\nПочта, письмо [знак] — 52\nЯйца, 2 десятка — 12\nСвечи, 1 пачка — 8\nИтого — 90. Остаток — 110\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412", en: "8 Oct. Received from the master for the week — 200\nBread, 2 loaves — 6\nTea, 1 packet — 12\nPost, letter [mark] — 52\nEggs, 2 × ten — 12\nCandles, 1 packet — 8\nTotal — 90. Left — 110\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412" }
-  doc.ledger.normal:      { ru: "8 окт. Получено от хозяина на неделю — 200\n8 окт. Хлеб, 2 буханки — 6\n8 окт. Молоко, 3 л — 6\n9 окт. Чай, 1 пачка — 12\n9 окт. Почта, письмо [знак] — 52\n10 окт. Керосин, 2 л — 12\n11 окт. Яйца, 2 десятка — 12\n12 окт. Хлеб, 3 буханки — 9\n12 окт. Мыло, 2 куска — 8\n13 окт. Сахар, 2 кулька — 14\n14 окт. Масло, 2 пачки — 18\n14 окт. Свечи, 1 пачка — 8\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412", en: "8 Oct. Received from the master for the week — 200\n8 Oct. Bread, 2 loaves — 6\n8 Oct. Milk, 3 l — 6\n9 Oct. Tea, 1 packet — 12\n9 Oct. Post, letter [mark] — 52\n10 Oct. Paraffin, 2 l — 12\n11 Oct. Eggs, 2 × ten — 12\n12 Oct. Bread, 3 loaves — 9\n12 Oct. Soap, 2 bars — 8\n13 Oct. Sugar, 2 bags — 14\n14 Oct. Butter, 2 packs — 18\n14 Oct. Candles, 1 packet — 8\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412" }
-  doc.ledger.hard:        { ru: "8 окт. Получено от хозяина на неделю — 200\n8 окт. Хлеб, 2 буханки — 6\n8 окт. Молоко, 3 л — 6\n9 окт. Чай, 1 пачка — 12\n9 окт. Почта, письмо [знак] — 52\n10 окт. Керосин, 2 л — 12\n11 окт. Почта, открытка — 1\n11 окт. Яйца, 2 десятка — 12\n12 окт. Хлеб, 3 буханки — 9\n12 окт. Мыло, 2 куска — 8\n13 окт. Сахар, 2 кулька — 14\n13 окт. Почта, бандероль — 5\n14 окт. Масло, 2 пачки — 18\n14 окт. Свечи, 1 пачка — 8\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412", en: "8 Oct. Received from the master for the week — 200\n8 Oct. Bread, 2 loaves — 6\n8 Oct. Milk, 3 l — 6\n9 Oct. Tea, 1 packet — 12\n9 Oct. Post, letter [mark] — 52\n10 Oct. Paraffin, 2 l — 12\n11 Oct. Post, postcard — 1\n11 Oct. Eggs, 2 × ten — 12\n12 Oct. Bread, 3 loaves — 9\n12 Oct. Soap, 2 bars — 8\n13 Oct. Sugar, 2 bags — 14\n13 Oct. Post, parcel — 5\n14 Oct. Butter, 2 packs — 18\n14 Oct. Candles, 1 packet — 8\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412" }
-  doc.ledger.prev:        { ru: "11 сент. Почта, письмо [знак] — 52\n18 сент. Почта, письмо [знак] — 52\n25 сент. Почта, письмо [знак] — 52\n2 окт. Почта, письмо [знак] — 52", en: "11 Sept. Post, letter [mark] — 52\n18 Sept. Post, letter [mark] — 52\n25 Sept. Post, letter [mark] — 52\n2 Oct. Post, letter [mark] — 52" }
+  doc.ledger.easy:        { ru: "8 окт. Получено от хозяина на неделю — 200\nХлеб, 2 буханки — 6\nЧай, 1 пачка — 12\nПочта, письмо [знак] — {mark_sum}\nЯйца, 2 десятка — 12\nСвечи, 1 пачка — 8\nИтого — 90. Остаток — 110\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412", en: "8 Oct. Received from the master for the week — 200\nBread, 2 loaves — 6\nTea, 1 packet — 12\nPost, letter [mark] — {mark_sum}\nEggs, 2 × ten — 12\nCandles, 1 packet — 8\nTotal — 90. Left — 110\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412" }
+  doc.ledger.normal:      { ru: "8 окт. Получено от хозяина на неделю — 200\n8 окт. Хлеб, 2 буханки — 6\n8 окт. Молоко, 3 л — 6\n9 окт. Чай, 1 пачка — 12\n9 окт. Почта, письмо [знак] — {mark_sum}\n10 окт. Керосин, 2 л — 12\n11 окт. Яйца, 2 десятка — 12\n12 окт. Хлеб, 3 буханки — 9\n12 окт. Мыло, 2 куска — 8\n13 окт. Сахар, 2 кулька — 14\n14 окт. Масло, 2 пачки — 18\n14 окт. Свечи, 1 пачка — 8\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412", en: "8 Oct. Received from the master for the week — 200\n8 Oct. Bread, 2 loaves — 6\n8 Oct. Milk, 3 l — 6\n9 Oct. Tea, 1 packet — 12\n9 Oct. Post, letter [mark] — {mark_sum}\n10 Oct. Paraffin, 2 l — 12\n11 Oct. Eggs, 2 × ten — 12\n12 Oct. Bread, 3 loaves — 9\n12 Oct. Soap, 2 bars — 8\n13 Oct. Sugar, 2 bags — 14\n14 Oct. Butter, 2 packs — 18\n14 Oct. Candles, 1 packet — 8\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412" }
+  doc.ledger.hard:        { ru: "8 окт. Получено от хозяина на неделю — 200\n8 окт. Хлеб, 2 буханки — 6\n8 окт. Молоко, 3 л — 6\n9 окт. Чай, 1 пачка — 12\n9 окт. Почта, письмо [знак] — {mark_sum}\n10 окт. Керосин, 2 л — 12\n11 окт. Почта, открытка — 1\n11 окт. Яйца, 2 десятка — 12\n12 окт. Хлеб, 3 буханки — 9\n12 окт. Мыло, 2 куска — 8\n13 окт. Сахар, 2 кулька — 14\n13 окт. Почта, бандероль — 5\n14 окт. Масло, 2 пачки — 18\n14 окт. Свечи, 1 пачка — 8\n14 окт. 20:00 — кадку у фонтана вылила\n14 окт. 21:00 — счётчик служ. телефона (каб. Ф. Р.): 0412", en: "8 Oct. Received from the master for the week — 200\n8 Oct. Bread, 2 loaves — 6\n8 Oct. Milk, 3 l — 6\n9 Oct. Tea, 1 packet — 12\n9 Oct. Post, letter [mark] — {mark_sum}\n10 Oct. Paraffin, 2 l — 12\n11 Oct. Post, postcard — 1\n11 Oct. Eggs, 2 × ten — 12\n12 Oct. Bread, 3 loaves — 9\n12 Oct. Soap, 2 bars — 8\n13 Oct. Sugar, 2 bags — 14\n13 Oct. Post, parcel — 5\n14 Oct. Butter, 2 packs — 18\n14 Oct. Candles, 1 packet — 8\n14 Oct. 20:00 — emptied the barrel by the fountain\n14 Oct. 21:00 — works telephone meter (F. R.'s office): 0412" }
+  doc.ledger.prev:        { ru: "11 сент. Почта, письмо [знак] — {mark_sum}\n18 сент. Почта, письмо [знак] — {mark_sum}\n25 сент. Почта, письмо [знак] — {mark_sum}\n2 окт. Почта, письмо [знак] — {mark_sum}", en: "11 Sept. Post, letter [mark] — {mark_sum}\n18 Sept. Post, letter [mark] — {mark_sum}\n25 Sept. Post, letter [mark] — {mark_sum}\n2 Oct. Post, letter [mark] — {mark_sum}" }
   doc.pricelist.title:    { ru: "Лавка. Цены", en: "Shop prices" }
   doc.pricelist:          { ru: "Хлеб, буханка — 3\nМолоко, литр — 2\nЯйца, десяток — 6\nМасло, пачка — 9\nКеросин, литр — 5\nСахар, кулёк — 7\nЧай, пачка — 12\nМыло, кусок — 4\nСвечи, пачка — 8\nС 10 октября керосин — 6", en: "Bread, per loaf — 3\nMilk, per litre — 2\nEggs, per ten — 6\nButter, per pack — 9\nParaffin, per litre — 5\nSugar, per bag — 7\nTea, per packet — 12\nSoap, per bar — 4\nCandles, per packet — 8\nFrom 10 October, paraffin — 6" }
   doc.postal.title:       { ru: "Почта. Цены", en: "Post office rates" }
   doc.postal:             { ru: "Письмо — 2. Открытка — 1. Бандероль — 5. Заказное письмо — 3.", en: "Letter — 2. Postcard — 1. Parcel — 5. Registered letter — 3." }
   doc.receipt.shop:       { ru: "Лавка, 12 окт.: хлеб 3 — 9, мыло 2 — 8, итого 17", en: "Shop, 12 Oct.: bread 3 — 9, soap 2 — 8, total 17" }
-  doc.receipt.post:       { ru: "Квитанция № 318. Ценное письмо. Объявленная ценность — 50. Сбор — 2. Адресат: до востребования", en: "Receipt No. 318. Insured letter. Declared value — 50. Fee — 2. Addressee: poste restante" }
+  doc.receipt.post:       { ru: "Квитанция № 318. Ценное письмо. Объявленная ценность — {envelope}. Сбор — {post_fee}. Адресат: до востребования", en: "Receipt No. 318. Insured letter. Declared value — {envelope}. Fee — {post_fee}. Addressee: poste restante" }
   doc.receipt.note:       { ru: "Марта, на неделю. А. Т.", en: "Martha, for the week. A. T." }
   doc.receipt.old:        { ru: "Лавка, 3 окт.: керосин 2 л — 10", en: "Shop, 3 Oct.: paraffin 2 l — 10" }
   doc.purse:              { ru: "Кошелёк Марты", en: "Martha's purse" }
@@ -117,13 +117,13 @@ strings:
   card.cl_owlpath_1:      { ru: "Совиный путь начинается с часов", en: "The Owl Path begins with the clock" }
   card.cl_notary_note:    { ru: "Тарн ждал нотариуса 17-го", en: "Tarn expected the notary on the 17th" }
   card.cl_signs_1:        { ru: "Знаки изразцов: число, цвет, сторона", en: "Tile signs: number, colour, direction" }
-  card.cl_envelopes:      { ru: "С сентября: 50 крон в неделю, ценным письмом. Вместо имени — метка", en: "Since September: 50 crowns a week, insured post. A mark, not a name" }
+  card.cl_envelopes:      { ru: "С сентября каждую неделю — деньги ценным письмом. Вместо имени — метка", en: "Since September, money every week by insured post. A mark, not a name" }
   card.cl_weld_cut:       { ru: "С копии снимка убрали второго мастера", en: "The copy of the photo lost its second craftsman" }
   card.cl_hall_dial:      { ru: "На циферблате открылись окошки: 0, повтор, конец", en: "Windows opened on the dial: 0, repeat, end" }
   card.cl_barrel:         { ru: "Кадку вылили в 20:00, к утру полна", en: "Barrel emptied at 20:00, full by morning" }
   card.cl_hall_clock:     { ru: "Часы холла стоят с 7 октября", en: "The hall clock stopped on 7 October" }
   card.cl_family_cups:    { ru: "У каждого в семье своя чашка", en: "Each of the family has their own cup" }
-  card.cl_diary_last:     { ru: "В 21:30 писал дневник, строка оборвалась", en: "At 21:30 he was writing his diary; the line breaks off" }
+  card.cl_diary_last:     { ru: "21:30, дневник: ждал нотариуса и гостью. Строка оборвалась", en: "21:30, the diary: expecting the notary and a guest. The line breaks off" }
   card.cl_bed:            { ru: "Постель в нише не тронута", en: "The alcove bed hasn't been slept in" }
   card.inf_asleep_at_desk: { ru: "Он заснул за столом и в постель не ложился", en: "He fell asleep at the desk and never went to bed" }
   q.cup:                  { ru: "Чьей чашки нет в буфете?", en: "Whose cup is missing from the dresser?" }
@@ -187,7 +187,7 @@ strings:
   nb.clue.cl_sediment.where: { ru: "Кабинет Тарна, чашка", en: "Tarn's study, the cup" }
   nb.clue.cl_sediment.where_pot: { ru: "Кухня, хозяйский чайник", en: "The kitchen, the master's teapot" }
   nb.clue.cl_sediment.seen: { ru: "Тёмный горький осадок — теперь в баночке Марты, в сумке.", en: "Dark bitter sediment — now in Martha's jar, in my bag." }
-  nb.clue.cl_sediment.thought: { ru: "Пусть доктор скажет, что это. Сама я только нюхаю.", en: "Let the doctor say what it is. All I can do is sniff." }
+  nb.clue.cl_sediment.thought: { ru: "Что это — скажет тот, кто разбирается. Сама я только нюхаю.", en: "Someone who knows can say what it is. All I can do is sniff." }
   nb.clue.cl_sediment.proves: { ru: "В тот вечер в чае Тарна было что-то горькое.", en: "That evening there was something bitter in Tarn's tea." }
   nb.clue.cl_bell.where:  { ru: "Кухня, щит звонков; со слов Марты — 20:50, 14 окт.", en: "The kitchen, the bell board; Martha's account — 20:50, 14 Oct." }
   nb.clue.cl_bell.seen:   { ru: "Контакт «Гостиной» сорван рывком. Марта ушла на звонок — в гостиной никого.", en: "The drawing-room contact was torn loose. Martha went to answer — nobody in the drawing room." }
@@ -214,15 +214,15 @@ strings:
   nb.clue.cl_signs_1.thought: { ru: "Тарн придумал свой язык. Для кого?", en: "Tarn invented a language. For whom?" }
   nb.clue.cl_signs_1.proves: { ru: "Знаки открыли колёсики шкатулки.", en: "The signs opened the wheels of the box." }
   nb.clue.cl_diary_last.where: { ru: "Кабинет Тарна, дневник", en: "Tarn's study, the diary" }
-  nb.clue.cl_diary_last.seen: { ru: "14 октября, 21:30. «Чай нынче горчит. Глаза слипаются, а ведь ещё н…»", en: "14 October, 21:30. 'The tea is bitter tonight. My eyes keep closing, and I still have to w…'" }
+  nb.clue.cl_diary_last.seen: { ru: "14 октября, 21:30. «Семнадцатого приедет нотариус. Завтра — девочка с ярмарки. Только бы дали дождаться». А последняя строка — «Чай нынче горчит. Глаза слипаются, а ведь ещё н…»", en: "14 October, 21:30. 'The notary comes on the seventeenth. Tomorrow — the girl from the fair. If only they let me wait that long.' And the last line: 'The tea is bitter tonight. My eyes keep closing, and I still have to w…'" }
   nb.clue.cl_diary_last.thought: { ru: "Строка обрывается на полуслове. Почему?", en: "The line breaks off mid-word. Why?" }
-  nb.clue.cl_diary_last.proves: { ru: "Он заснул за столом и в постель не ложился.", en: "He fell asleep at the desk and never went to bed." }
+  nb.clue.cl_diary_last.proves: { ru: "Он ждал нотариуса и гостью и уезжать не собирался. Строка оборвалась: он заснул за столом.", en: "He was expecting the notary and a guest, and had no plan to leave. The line breaks off: he fell asleep at the desk." }
   nb.clue.cl_bed.where:   { ru: "Кабинет Тарна, ниша", en: "Tarn's study, the alcove" }
   nb.clue.cl_bed.seen:    { ru: "Постель не тронута. У изголовья два пустых крючка.", en: "The bed hasn't been slept in. Two empty hooks by the headboard." }
   nb.clue.cl_bed.thought: { ru: "Где он провёл эту ночь?", en: "Where did he spend that night?" }
   nb.clue.cl_bed.proves:  { ru: "Он заснул за столом и в постель не ложился.", en: "He fell asleep at the desk and never went to bed." }
   nb.clue.cl_envelopes.where: { ru: "Кухня, книга Марты и кошелёк", en: "The kitchen, Martha's book and purse" }
-  nb.clue.cl_envelopes.seen: { ru: "Каждую неделю — 52 по книге: письмо 2 и 50 внутри, ценным письмом, до востребования.", en: "Every week, 52 in the book: a 2 letter and 50 inside, insured post, poste restante." }
+  nb.clue.cl_envelopes.seen: { ru: "Каждую неделю письмо записано дороже, чем берёт почта. Разница ушла внутри ценного письма, до востребования.", en: "Every week the letter is entered at more than the post charges. The difference went inside an insured letter, poste restante." }
   nb.clue.cl_envelopes.thought: { ru: "Кому Тарн платит так тихо?", en: "Who is Tarn paying so quietly?" }
   nb.clue.cl_envelopes.proves: { ru: "—", en: "—" }
   nb.clue.cl_weld_cut.where: { ru: "Гостиная, альбом и рамка", en: "The drawing room, the album and the frame" }
@@ -238,7 +238,7 @@ strings:
   chron.1945:             { ru: "Феликс надел пальто: в город (Марта)", en: "Felix put on his coat: off to town (Martha)" }
   chron.2000:             { ru: "Марта вылила кадку", en: "Martha emptied the barrel" }
   chron.2050:             { ru: "Звонок из пустой гостиной", en: "Bell from the empty drawing room" }
-  chron.2100:             { ru: "Марта отнесла чай в кабинет; счётчик 0412", en: "Martha took the tea to the study; meter 0412" }
+  chron.2100:             { ru: "Марта отнесла чай в кабинет и записала счётчик", en: "Martha took the tea to the study and noted the meter" }
   chron.2130:             { ru: "Последняя запись в дневнике обрывается", en: "The last diary entry breaks off" }
   chron.gate:             { ru: "Ворота открывали", en: "The gate was opened" }
   chron.rain:             { ru: "Дождь", en: "Rain" }
@@ -319,7 +319,7 @@ strings:
   pz.case01.s.letter_lead: { ru: "Письмо Тарна с промокашки.", en: "Tarn's letter on the blotter." }
   pz.case01.s.letter_to:  { ru: "Кому: {gap}.", en: "To: {gap}." }
   pz.case01.s.letter_date: { ru: "Приехать: {gap}.", en: "Come on: {gap}." }
-  pz.case01.s.teapot_who: { ru: "Кто подходил к чайнику: {gap}.", en: "Who went near the teapot: {gap}." }
+  pz.case01.s.teapot_who: { ru: "Кто подходил к чайнику, пока Марты не было: {gap}.", en: "Who went near the teapot while Martha was out: {gap}." }
   pz.case01.s.verdict:    { ru: "Обычная прогулка: {gap}.", en: "An ordinary stroll: {gap}." }
   pz.case01.s.verdict_after: { ru: "Это не прогулка.", en: "This was no stroll." }
   pz.case01.chip.after_rain: { ru: "после дождя", en: "after the rain" }

@@ -377,11 +377,11 @@ Fair play: `DLG-INTRO-016` и `DLG-FOUNT-030` — первое (ложное) а
 | `CL-BELL` | Звонок из пустой гостиной в 20:50 | Bell from the empty drawing room at 20:50 | `KIT-01` | улика 2 |
 | `CL-HAT` | Шляпа лежит на пальто, тоже сухая | The hat lies on the coat, dry too | `PIER-01` | равноправна `CL-COAT-DRY` на доске `CASE-01` |
 | `CL-OWLPATH-1` | Совиный путь начинается с часов | The Owl Path begins with the clock | `STUDY-02` | v6.4: снова условие `HALL-01` (дерево загадок, бриф 28); через `STUDY-03` — и доски |
-| `CL-ENVELOPES` | С сентября: 50 крон в неделю, ценным письмом. Вместо имени — знак | Since September: 50 crowns a week, insured post. A mark, not a name | `KIT-02` (бонус) | знак — маятник в квадрате (6.1, 10) |
+| `CL-ENVELOPES` | С сентября каждую неделю — деньги ценным письмом. Вместо имени — метка | Since September, money every week by insured post. A mark, not a name | `KIT-02` (бонус) | знак — маятник в квадрате (6.1, 10); v6.5: сумма не в карточке — из values (`PZ-KIT-02.all.envelope`), видна на квитанции |
 | `CL-BARREL` (v6.3) | Кадку вылили в 20:00, к утру полна | Barrel emptied at 20:00, full by morning | связь двух источников: строка книги Марты (`KIT-01`) + кадка у фонтана, в любом порядке; одна нейтральная реплика `DLG-BARREL-001` (v6.4) | ветка Ф-I-3; абзац 1 отчёта `CASE-01` («Ночью лило: …») вместо `CL-RAIN`; времени дождя не даёт |
 | `CL-NOTARY-NOTE` (v6.3) | Тарн ждал нотариуса 17-го | Tarn expected the notary on the 17th | `STUDY-03` (промокашка) | v6.4: опровергает версию Вероники «давно собирался уехать»; абзац 3 отчёта; копии — Марта (`KIT-040`), дневник |
 | `CL-BELL-WIRE` (v6.3, ID — левел-дизайн) | От провода «Гостиной» — лишний провод вниз | A spare wire runs down off the drawing-room line | `KIT-01` | улика 2, заготовка `PASS-01` (акт V); v6.4: «скрутка» → «лишний провод» (словарь) |
-| `CL-DIARY-LAST` (v6.4) | В 21:30 писал дневник, строка оборвалась | At 21:30 he was writing his diary; the line breaks off | дневник `DOC-DIARY-1014` | вместе с `CL-BED` опровергает версию Юлиана (С) «лёг пораньше» |
+| `CL-DIARY-LAST` (v6.4, текст v6.5) | 21:30, дневник: ждал нотариуса и гостью. Строка оборвалась | 21:30, diary: expecting the notary and a guest. The line breaks off | дневник `DOC-DIARY-1014` | вместе с `CL-BED` опровергает версию Юлиана «лёг пораньше» (все уровни, spec v2.1 Д2); v6.5: один опровергает версию Вероники «давно собирался уехать» (наравне с `CL-NOTARY-NOTE`, Д3) |
 | `CL-BED` (v6.4) | Постель в нише не тронута | The alcove bed hasn't been slept in | осмотр ниши кабинета (`DLG-STUDY-010`) | то же; копия — Марта у ворот (`GATEM-021`) |
 
 `DOC-PATH-000` (первое послание) — 13.1.
