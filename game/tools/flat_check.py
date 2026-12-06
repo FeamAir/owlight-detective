@@ -120,14 +120,62 @@ def find_blobs(P: np.ndarray, G: pg.Geo, cfg: dict, ref: np.ndarray | None = Non
         surf_name = "sky" if not np.isfinite(G.rng[sl][lab[sl] == i]).any() else G.meshes[mesh_k].get("path", "?")
         out.append({"vp": G.vp, "yaw": round(float(yaw), 1), "pitch": round(float(pitch), 1),
                     "w_deg": round(w_deg, 1), "h_deg": round(h_deg, 1), "fill": round(fill, 2),
-                    "surface": surf_name, "box": [int(sl[0].start), int(sl[0].stop), int(sl[1].start), int(sl[1].stop)]})
+                    "surface": surf_name, "box": [int(sl[0].start), int(sl[0].stop), int(sl[1].start), int(sl[1].stop)],
+                    "mask": lab[sl] == i})
     out.sort(key=lambda b: -(b["w_deg"] * b["h_deg"]))
     return out
+
+
+DECOR_KINDS = ("painting", "engraving", "photo", "mirror")   # «рамка на стене»; часы, календарь, газета — не рамка
+
+
+def decor_frames(zone: dict, cfg: dict) -> list[dict]:
+    """zone `decor_frames`: pictures in frames painted on the walls (decor, not a defect) — declared once in world
+    metres, valid from every viewpoint. A blob inside a declared frame is listed as explained («рамка»), anything
+    elsewhere on the wall is still listed: a clock, a calendar, an owl next to the frame. What the frame shows is not
+    checked by pixels: the frames go to sheet_decor.jpg for the tester's look against spec v2.1-D (owls, signs, dates,
+    words). A frame must be flat against a wall and picture-sized, of a kind in DECOR_KINDS, with a reason."""
+    fc = cfg.get("flat") or {}
+    max_m = float(fc.get("frame_max_m", 1.6))
+    max_thick = float(fc.get("frame_max_thick_m", 0.2))
+    out = []
+    for f in zone.get("decor_frames") or []:
+        w = f"decor_frames {f.get('id')}"
+        if f.get("kind") not in DECOR_KINDS:
+            raise RuntimeError(f"{w}: kind {f.get('kind')!r} is not a frame ({', '.join(DECOR_KINDS)})")
+        if not f.get("why"):
+            raise RuntimeError(f"{w}: no why")
+        lo, hi = (np.asarray(x, float) for x in f["box"])
+        ext = np.sort(np.abs(hi - lo))
+        if ext[0] > max_thick or ext[2] > max_m:
+            raise RuntimeError(f"{w}: box {ext.round(2).tolist()} m is not a frame on a wall "
+                               f"(thickness ≤ {max_thick}, size ≤ {max_m})")
+        out.append(dict(f, lo=np.minimum(lo, hi), hi=np.maximum(lo, hi)))
+    return out
+
+
+def in_frame(G: pg.Geo, b: dict, frames: list[dict], min_share: float = 0.8, grow_m: float = 0.05) -> str:
+    """The id of the declared frame that holds the blob (≥ min_share of its strong pixels), or ''."""
+    if not frames:
+        return ""
+    y0, y1, x0, x1 = b["box"]
+    X = G.xyz[y0:y1][:, np.arange(x0, x1) % G.width].reshape(-1, 3)
+    if b.get("mask") is not None:
+        X = X[b["mask"].reshape(-1)]
+    X = X[np.isfinite(X).all(1)]
+    if not len(X):
+        return ""
+    for f in frames:
+        inside = ((X >= f["lo"] - grow_m) & (X <= f["hi"] + grow_m)).all(1).mean()
+        if inside >= min_share:
+            return str(f["id"])
+    return ""
 
 
 def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list | None = None,
         ref_dir: Path | None = None) -> dict:
     zone = cfg["zones"][zone_name]
+    frames = decor_frames(zone, cfg)
     pano_dir = Path(pano_dir) if pano_dir else pg.GAME / "assets" / "pano"
     pano_of = pg.viewpoints()
     res = {"blobs": [], "fail": [], "_P": {}, "_G": {}}
@@ -143,7 +191,9 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list | No
         rf = Path(ref_dir) / f"{pano_of[v]}.jpg" if ref_dir else None
         ref = pg.load_pano(rf, G.width) if rf is not None and rf.exists() else None
         for b in find_blobs(P, G, cfg, ref):
-            b["bad"] = not om._accepted(zone, "extra", v) and not _accepted_at(zone, b)
+            b["decor"] = in_frame(G, b, frames)
+            b.pop("mask", None)
+            b["bad"] = not om._accepted(zone, "extra", v) and not _accepted_at(zone, b) and not b["decor"]
             res["blobs"].append(b)
             if b["bad"]:
                 res["fail"].append(f"{v}: something on a plain surface ({b['surface'].split('/')[-1]}) at yaw "
@@ -161,10 +211,13 @@ def _accepted_at(zone: dict, b: dict) -> bool:
     return False
 
 
-def sheet(res: dict, out: Path, only_bad: bool = True, limit: int = 40) -> int:
+def sheet(res: dict, out: Path, only_bad: bool = True, limit: int = 40, decor: bool = False) -> int:
+    """only_bad: the listed blobs; decor: the declared frames instead (for the look against spec v2.1-D)."""
     cells = []
     for b in res["blobs"][: limit * 3]:
-        if only_bad and not b["bad"]:
+        if decor and not b.get("decor"):
+            continue
+        if not decor and only_bad and not b["bad"]:
             continue
         P = res["_P"][b["vp"]]
         y0, y1, x0, x1 = b["box"]
@@ -204,7 +257,7 @@ def main() -> int:
     print(f"== flat_check {a.zone}")
     for b in res["blobs"]:
         print(f"  {'BAD ' if b['bad'] else 'expl'} {b['vp']:11s} yaw {b['yaw']:5.1f}° pitch {b['pitch']:+5.1f}° "
-              f"{b['w_deg']:4.1f}×{b['h_deg']:4.1f}° on {b['surface']}")
+              f"{b['w_deg']:4.1f}×{b['h_deg']:4.1f}° on {b['surface']}{' — рамка ' + b['decor'] if b.get('decor') else ''}")
     if a.sheet:
         sheet(res, Path(a.sheet))
     if a.json:

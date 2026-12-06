@@ -92,11 +92,13 @@ def object_mask(G: pg.Geo, spec: dict, defaults: dict | None = None) -> np.ndarr
     return m
 
 
-def anchor_mask(G: pg.Geo, anchor: dict, grow: float = 1.25) -> np.ndarray:
+def anchor_mask(G: pg.Geo, anchor: dict, grow: float = 1.25, composite_min_parts: int = 1 << 30,
+                composite_part_max_m: float = 3.5, info: dict | None = None) -> np.ndarray:
     """The blockout thing at a touch point: the meshes that have the anchor sphere (radius × grow) under most of
     their visible pixels near it; if the mesh under the anchor centre carries an obj_id — every mesh of that obj_id.
     The sphere is a cut, not the outline: a mesh is taken whole (in the window) if ≥ 50 % of its pixels within
-    2 × radius fall inside the sphere, so the outline is the thing's own edge."""
+    2 × radius fall inside the sphere, so the outline is the thing's own edge.
+    composite_min_parts: that many parts or more — a thing of many small parts (_composite_mask)."""
     pos = np.asarray(anchor["pos"], dtype=np.float64)
     r = float(anchor["radius"]) * grow
     x, y, dist = G.project(pos)
@@ -123,8 +125,41 @@ def anchor_mask(G: pg.Geo, anchor: dict, grow: float = 1.25) -> np.ndarray:
         c_in = int(np.count_nonzero(inside & (mesh == i)))
         if c_in >= 0.5 * c and c_in >= 4:
             keep[i] = True
+    if int(keep.sum()) >= composite_min_parts:
+        if info is not None:
+            info["composite"] = True
+        return _composite_mask(G, keep, near, mesh, crown, composite_part_max_m)
     sub_m = keep[mesh] & near
     m[win] = sub_m
+    return m
+
+
+def _composite_mask(G: pg.Geo, keep: np.ndarray, near: np.ndarray, mesh: np.ndarray, crown: np.ndarray,
+                    part_max_m: float) -> np.ndarray:
+    """A thing of many small parts (a bookcase: a hundred spines) — the sphere picks single books, and their own edges
+    are not the outline of the thing: the outline of book groups and of the sphere cut lies inside the painted
+    bookcase, and the window full of spines lifts the baseline (06.12: 0.19 on the untouched blockout).
+    The thing is taken whole: every part within 2 × radius that is not larger than part_max_m (books, sides, back,
+    shelves, plinth, cornice — not the wall or the floor behind), all their pixels, gaps closed and holes filled.
+    Its outline is then the outer edge of the furniture."""
+    keep = keep.copy()
+    for i in np.unique(mesh[near & ~crown]):
+        if i == 0 or keep[i] or "Terrain" in G.meshes[i].get("path", ""):
+            continue
+        xyz = G.xyz[G.mesh == i]
+        xyz = xyz[np.isfinite(xyz).all(-1)]
+        if len(xyz) and float((xyz.max(0) - xyz.min(0)).max()) <= part_max_m:
+            keep[i] = True
+    m = keep[G.mesh] & ~G.is_crown()
+    ppd = G.width / 360.0
+    m = ndimage.binary_closing(m, iterations=max(1, int(round(0.5 * ppd))), border_value=0) | m
+    return ndimage.binary_fill_holes(m)
+
+
+def anchor_mask_cfg(G: pg.Geo, anchor: dict, oc: dict, info: dict | None = None) -> np.ndarray:
+    """anchor_mask with the obj_match section of pano_qa.yaml; info["composite"] — a thing of many parts."""
+    m = anchor_mask(G, anchor, oc.get("anchor_grow", 1.25), int(oc.get("touch_composite_min_parts", 1 << 30)),
+                    float(oc.get("touch_composite_part_max_m", 3.5)), info)
     return m
 
 
@@ -191,16 +226,21 @@ def bbox_window(mask: np.ndarray, margin_deg: float, width: int):
     return slice(y0, y1), cols
 
 
-def fit_outline(E: np.ndarray, B: np.ndarray, tol_px: int, search_px: int, near_px: int = 0) -> dict:
+def fit_outline(E: np.ndarray, B: np.ndarray, tol_px: int, search_px: int, near_px: int = 0,
+                ignore: np.ndarray | None = None) -> dict:
     """E: painted edge strength in a window, B: outline pixels in the same window. Returns the outline support at
     zero shift, the best support within near_px («in place»: the allowed drift), the best support anywhere within
-    search_px and that shift — all normalised against the window's baseline."""
+    search_px and that shift — all normalised against the window's baseline.
+    ignore: pixels that are no evidence (the inside of a thing of many parts) — out of the normalisation, and the
+    outline sliding onto them finds nothing there."""
     if B.sum() < 8:
         return {"n": int(B.sum())}
-    p90 = float(np.percentile(E, 90)) or 1.0
+    ok_px = ~ignore if ignore is not None else np.ones(E.shape, bool)
+    p90 = float(np.percentile(E[ok_px], 90)) if ok_px.any() else 1.0
+    p90 = p90 or 1.0
     En = np.clip(E / p90, 0.0, 1.0)
-    Em = ndimage.maximum_filter(En, size=2 * tol_px + 1, mode="nearest")
-    base = float(Em.mean())
+    Em = ndimage.maximum_filter(np.where(ok_px, En, 0.0), size=2 * tol_px + 1, mode="nearest")
+    base = float(Em[ok_px].mean()) if ok_px.any() else float(Em.mean())
     ys, xs = np.nonzero(B)
     H, W = Em.shape
     best = (-1.0, 0, 0)
@@ -238,12 +278,18 @@ def silhouette(P: np.ndarray, G: pg.Geo, mask: np.ndarray, cfg: dict, E: np.ndar
     Ew = _crop(E, rows, cols)
     Mw = _crop(mask, rows, cols)
     Bw = outline(Mw, _crop(G.is_crown(), rows, cols))
+    if cfg.get("inner_ignore_deg"):
+        # a thing of many parts: its own inside detail (spines) is not evidence of its outline — neither in the
+        # normalisation nor as a place the outline could slide to
+        inner = ndimage.binary_erosion(Mw, iterations=max(1, int(round(float(cfg["inner_ignore_deg"]) * ppd))))
+    else:
+        inner = None
     # the outline against the sky/far and against nearer geometry counts; a cut by the window border does not
     Bw[[0, -1], :] = False
     Bw[:, [0, -1]] = False
     r = fit_outline(Ew, Bw, max(1, int(round(cfg.get("tol_deg", 0.35) * ppd))),
                     max(1, int(round(cfg.get("search_deg", 3.0) * ppd))),
-                    int(round(cfg.get("shift_max_deg", 1.5) * ppd)))
+                    int(round(cfg.get("shift_max_deg", 1.5) * ppd)), inner)
     if "match" not in r:
         return None
     if r["contrast"] < cfg.get("min_contrast", 2.0):
@@ -412,17 +458,23 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list[str]
                 res["pairs"].append(r1)
     # --- touch points: the blockout thing under every anchor of a hotspot
     if zone.get("touch", True):
+        placed = hotspot_vps()
         for v in G:
             for aid, an in G[v].anchors.items():
                 if not (aid.startswith("HS-") or aid.startswith("IT-")):
                     continue
+                if aid in placed and v not in placed[aid]:
+                    continue              # the blockout marks it from here too, but the game touches it elsewhere
                 if float(an["radius"]) > oc.get("touch_max_radius_m", 2.0):
                     continue
-                m = anchor_mask(G[v], an, oc.get("anchor_grow", 1.25))
+                info: dict = {}
+                m = anchor_mask_cfg(G[v], an, oc, info)
                 if m.sum() < oc.get("touch_min_px", 30):
                     continue
                 s = silhouette(P[v], G[v], m, dict(oc, margin_deg=oc.get("touch_margin_deg", 1.5),
-                                                  search_deg=oc.get("touch_search_deg", 2.5)), E[v])
+                                                  search_deg=oc.get("touch_search_deg", 2.5),
+                                                  inner_ignore_deg=oc.get("touch_composite_inner_deg", 1.0)
+                                                  if info.get("composite") else 0.0), E[v])
                 if not s:
                     continue
                 s.update({"anchor": aid, "vp": v})
@@ -435,6 +487,18 @@ def run(zone_name: str, cfg: dict, pano_dir: Path | None = None, only: list[str]
                                        f"{s['shift_deg']:.1f}° (yaw {s['yaw']:.0f}°, pitch {s['pitch']:+.0f}°)")
     res["_P"], res["_G"] = P, G
     return res
+
+
+def hotspot_vps() -> dict:
+    """Hotspot id → the viewpoints where the game has it (data/world/hotspots.yaml: vp + visible_from)."""
+    f = pg.GAME / "data" / "world" / "hotspots.yaml"
+    if not f.exists():
+        return {}
+    out: dict = {}
+    for h in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("hotspots") or []:
+        vs = {h.get("vp")} | {x.get("vp") for x in h.get("visible_from") or []}
+        out[h["id"]] = {x for x in vs if x}
+    return out
 
 
 def _pairs_exempt(spec: dict) -> set:
@@ -478,7 +542,7 @@ def sheet(res: dict, cfg: dict, zone_name: str, out: Path, only_bad: bool = Fals
     for s in res["touch"]:
         if only_bad and not s["bad"]:
             continue
-        m = anchor_mask(G[s["vp"]], G[s["vp"]].anchors[s["anchor"]], cfg["obj_match"].get("anchor_grow", 1.25))
+        m = anchor_mask_cfg(G[s["vp"]], G[s["vp"]].anchors[s["anchor"]], cfg["obj_match"])
         cells.append((crop_pair(P[s["vp"]], G[s["vp"]], m, margin_deg=1.5), f"{s['anchor']} @ {s['vp']}",
                       f"match {s['match']:.2f} shift {s['shift_deg']:.1f}°", s["bad"]))
     return write_sheet(cells, out)

@@ -106,6 +106,35 @@
 | 98 | 12-06 06:01 | `fal-ai/flux-pro/kontext` | STUDY-1 v3: кровать в алькове по каркасу | 1 | 0.040 | 5.225 | ok → K_bed/ (1 файл.) |
 | 99 | 12-06 06:02 | `fal-ai/flux-pro/kontext` | STUDY-1 v3: альков — свести кровать и стены | 1 | 0.040 | 5.265 | ok → K_bed2/ (1 файл.) |
 | 100 | 12-06 06:03 | `fal-ai/flux-pro/kontext` | STUDY-1 v3: альков — панели одной высоты | 1 | 0.040 | 5.305 | ok → K_bed3/ (1 файл.) |
+| 101 | 12-06 14:38 | `fal-ai/flux-general/inpainting` | STUDY-2: дорисовка недостающего (точка в арке алькова), сид 2801 | 1 | 0.157 | 5.462 | ok → S2/ (1 файл.) |
+| 102 | 12-06 14:39 | `fal-ai/flux-general/inpainting` | STUDY-2: одним кадром по каркасу, основа — перенос кабинета, сила 0.62 | 1 | 0.157 | 5.619 | ok → S3/ (1 файл.) |
+| 103 | 12-06 14:40 | `fal-ai/flux-pro/kontext` | STUDY-2: вид на стол из арки алькова (починка переноса) | 1 | 0.040 | 5.659 | ok → K_270/ (1 файл.) |
+| 104 | 12-06 14:42 | `fal-ai/flux-pro/kontext/multi` | VP-STUDY-2 вид yaw10 | 1 | 0.040 | 5.699 | ok → K_0/ (1 файл.) |
+| 105 | 12-06 14:42 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 вид yaw150 | 1 | 0.040 | 5.739 | ok → K_150/ (1 файл.) |
+| 106 | 12-06 14:42 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 вид yaw320 | 1 | 0.040 | 5.779 | ok → K_320/ (1 файл.) |
+| 107 | 12-06 14:42 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 вид yaw200 | 1 | 0.040 | 5.819 | ok → K_200/ (1 файл.) |
+| 108 | 12-06 14:42 | `fal-ai/flux-pro/kontext/multi` | VP-STUDY-2 вид yaw80 | 1 | 0.040 | 5.859 | ok → K_80/ (1 файл.) |
+| 109 | 12-06 14:42 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 вид yaw80 (без образца) | 1 | 0.040 | 5.899 | ok → K_80b/ (1 файл.) |
+| 110 | 12-06 14:42 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 вид yaw10 (без образца) | 1 | 0.040 | 5.939 | ok → K_0b/ (1 файл.) |
+| 111 | 12-06 14:42 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 вид yaw150 (без образца) | 1 | 0.040 | 5.979 | ok → K_150b/ (1 файл.) |
+| 112 | 12-06 14:44 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 правка части вида yaw 90.0 pitch 0.0 (r11) | 1 | 0.079 | 6.058 | ok → c6.png.d/ (1 файл.) |
+| 113 | 12-06 14:45 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 вид yaw85 по каркасу | 1 | 0.040 | 6.098 | ok → K_80c/ (1 файл.) |
+| 114 | 12-06 14:46 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 85 pitch -8 (глубина) | 1 | 0.079 | 6.177 | ok → c6.png.d/ (1 файл.) |
+| 115 | 12-06 14:46 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 вид yaw85 материалы | 1 | 0.040 | 6.217 | ok → K_85d/ (1 файл.) |
+| 116 | 12-06 14:47 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 пол yaw240 | 1 | 0.040 | 6.257 | ok → Ku_240_-60/ (1 файл.) |
+| 117 | 12-06 14:47 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 потолок yaw180 | 1 | 0.040 | 6.297 | ok → Ku_180_55/ (1 файл.) |
+| 118 | 12-06 14:47 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 потолок yaw90 | 1 | 0.040 | 6.337 | ok → Ku_90_55/ (1 файл.) |
+| 119 | 12-06 14:47 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 потолок yaw270 | 1 | 0.040 | 6.377 | ok → Ku_270_55/ (1 файл.) |
+| 120 | 12-06 14:47 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 потолок yaw0 | 1 | 0.040 | 6.417 | ok → Ku_0_55/ (1 файл.) |
+| 121 | 12-06 14:47 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 портьера yaw25 | 1 | 0.040 | 6.457 | ok → Ku_25_0/ (1 файл.) |
+| 122 | 12-06 14:47 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 пол yaw0 | 1 | 0.040 | 6.497 | ok → Ku_0_-60/ (1 файл.) |
+| 123 | 12-06 14:47 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 пол yaw120 | 1 | 0.040 | 6.537 | ok → Ku_120_-60/ (1 файл.) |
+| 124 | 12-06 14:49 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 пол yaw240 (ковёр) | 1 | 0.040 | 6.577 | ok → Kw240/ (1 файл.) |
+| 125 | 12-06 14:49 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 пол yaw120 (ковёр) | 1 | 0.040 | 6.617 | ok → Kw120/ (1 файл.) |
+| 126 | 12-06 14:49 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 зенит | 1 | 0.040 | 6.657 | ok → Kwz/ (1 файл.) |
+| 127 | 12-06 14:50 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 надир (ковёр) | 1 | 0.040 | 6.697 | ok → Kcd/ (1 файл.) |
+| 128 | 12-06 14:51 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 убрать штору над шкафом | 1 | 0.040 | 6.737 | ok → Kr200/ (1 файл.) |
+| 129 | 12-06 14:53 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 стена у окна | 1 | 0.040 | 6.777 | ok → Kj315/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 

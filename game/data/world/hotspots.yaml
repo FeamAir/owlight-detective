@@ -105,7 +105,7 @@ hotspots:
       states:
       - when: {flag: gate.GT-P19}
         kind: move
-        to: VP-STUDY-2
+        to: VP-STUDY-1                      # spec v2.1-B.2: терраса ↔ VP-STUDY-1
         line_once: DLG-ALLEY-012D
     mark_when: {when: gate.GT-P19, dyaw: 0, dpitch: -21, icon: door, label_key: exit.to_house}   # art-v3 №14: на мостовой перед ступенями, не на них
   - id: HS-ALLEY-GARDENGATE
@@ -373,13 +373,13 @@ hotspots:
         kind: move
         to: VP-ALLEY-1
   - id: HS-STUDY-ADJDOOR
-    vp: VP-STUDY-2
-    pos: { yaw: 253.9, pitch: -3.5, size_deg: 8.5 }
+    vp: VP-STUDY-1                         # v2.1-B.5 (север)
+    pos: { yaw: 295.5, pitch: -4.0, size_deg: 9.7 }
     badge: keyhole                         # spec 1.3: «скважина»
     action: {kind: locked, gate: GT-P26, line: DLG-STUDY-011, lines: [DLG-STUDY-011B, DLG-STUDY-011C]}
   - id: HS-STUDY-BOOKCASE
-    vp: VP-STUDY-2
-    pos: { yaw: 201.6, pitch: -1.3, size_deg: 15.8 }
+    vp: VP-STUDY-1                         # v2.1-B.5 (запад)
+    pos: { yaw: 227.2, pitch: -2.3, size_deg: 27.0 }
     action: {kind: line, line: DLG-STUDY-015}
   - id: HS-LIV-FIREPLACE
     vp: VP-LIV-1

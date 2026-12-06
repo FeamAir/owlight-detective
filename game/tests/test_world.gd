@@ -351,7 +351,7 @@ func test_house_study_door_and_terrace() -> void:
 	var r2 := Interactions.use_exit(st2, ex)
 	eq([r2["kind"], r2["to"]], ["door_open", "VP-STUDY-1"], "the mark opens with the key too")
 	check(st2.gate_open("GT-P18") and not st2.inventory.has("IT-STUDY-KEY"), "gate open, the key used up (consumed_by)")
-	# terrace: first tap opens it, then it is a passage to the drive; from the drive into the alcove
+	# terrace: first tap opens it, then it is a passage to the drive; from the drive into the study (v2.1-B.2)
 	var t1 := Interactions.tap_hotspot(st, "HS-STUDY-TERRACE")
 	eq([t1["kind"], t1["to"], t1["lines"]], ["door_open", "", ["DLG-STUDY-016"]], "first tap: DLG-STUDY-016, the door opens")
 	check(st.gate_open("GT-P19"), "П19 opened from inside")
@@ -360,7 +360,7 @@ func test_house_study_door_and_terrace() -> void:
 	var t2 := Interactions.tap_hotspot(st, "HS-STUDY-TERRACE")
 	eq([t2["kind"], t2["to"]], ["move", "VP-ALLEY-1"], "then: out to the drive")
 	var t3 := Interactions.tap_hotspot(st, "HS-ALLEY-TERRACE")
-	eq([t3["kind"], t3["to"]], ["move", "VP-STUDY-2"], "from the drive: into the alcove")
+	eq([t3["kind"], t3["to"]], ["move", "VP-STUDY-1"], "from the drive: into the study (spec v2.1-B.2)")
 	var t4 := Interactions.tap_hotspot(new_state("normal"), "HS-ALLEY-TERRACE")
 	eq(t4["kind"], "locked", "closed from outside before that")
 

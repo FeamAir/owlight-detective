@@ -11,7 +11,7 @@ One run over a zone:
   cuts      tools/cut_check.py    — straight vertical cuts through crowns / sky (pasted strips), equirect + player views
   curves    tools/curve_check.py  — eaves / roof edges bent where the blockout is straight; one roof height everywhere
 Output (default builds/pano_qa/<zone>/, local, not committed): report.txt (the list with angles), report.json,
-sheet_objects.jpg, sheet_touch.jpg, sheet_extra.jpg, sheet_figures.jpg, sheet_cuts.jpg, sheet_curves.jpg (crops,
+sheet_objects.jpg, sheet_touch.jpg, sheet_extra.jpg, sheet_decor.jpg (declared wall frames), sheet_figures.jpg, sheet_cuts.jpg, sheet_curves.jpg (crops,
 bad cells framed in red). Config, thresholds and explained places: game/data/qa/pano_qa.yaml.
 
   python3 game/tools/pano_qa.py [--zone zone2 | 2] [--pano-dir DIR] [--ref-dir BLOCKOUT_DIR] [--out DIR]
@@ -124,9 +124,11 @@ def main() -> int:
                          f"{'' if ref_dir else ' (без --ref-dir: свет и тени каркаса тоже попадают в список)'}")
             for b in r["blobs"]:
                 lines.append(f"  {'BAD ' if b['bad'] else 'expl'} {b['vp']:11s} yaw {b['yaw']:5.1f}° pitch {b['pitch']:+5.1f}° "
-                             f"{b['w_deg']:.1f}×{b['h_deg']:.1f}° на {b['surface'].split('/')[-1]}")
+                             f"{b['w_deg']:.1f}×{b['h_deg']:.1f}° на {b['surface'].split('/')[-1]}"
+                             f"{' — рамка ' + b['decor'] + ' (содержимое — глазами по v2.1-D, sheet_decor.jpg)' if b.get('decor') else ''}")
             lines.append("")
             flat_check.sheet(r, out / "sheet_extra.jpg")
+            flat_check.sheet(r, out / "sheet_decor.jpg", decor=True)
         elif "extra" not in skip:
             lines += ["## Лишние предметы: не проверяется в этой зоне (flat: false)", ""]
         if "figures" not in skip:

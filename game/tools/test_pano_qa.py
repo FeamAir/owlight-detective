@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import curve_check  # noqa: E402
@@ -158,6 +159,43 @@ class ObjMatchTest(unittest.TestCase):
         self.assertGreater((m & thing).sum() / thing.sum(), 0.9)
         self.assertEqual(int((m & ~thing).sum()), 0)
 
+    def test_anchor_on_a_thing_of_many_parts(self):
+        """06.12, HS-STUDY-BOOKCASE: the sphere picks single books; the outline must be the bookcase's outer edge."""
+        G = room(box=self.BOX)
+        front = (G.mesh == 7) & (np.abs(G.xyz[..., 2] + 2.6) < 0.01)
+        front = ndimage.binary_erosion(front, iterations=3)   # the frame (mesh 7) stays round the shelves
+        ys, xs = np.nonzero(front)
+        n = 0
+        for (r_, c_) in sorted({(y // 6, x) for y, x in zip(ys, xs)}):   # «spines» on shelves 6 px high, gaps
+            if c_ % 5 == 4:
+                continue
+            sel = front & (np.arange(G.mesh.shape[0]) // 6 == r_)[:, None] & (np.arange(G.mesh.shape[1]) == c_)[None, :]
+            G.mesh[sel] = 8 + n
+            G.meshes.append({"path": f"Geometry/book{n}", "obj_id": ""})
+            n += 1
+        self.assertGreater(n, 10)
+        thing = G.mesh >= 7
+        P = paint(G)
+        P[G.mesh >= 8] = np.where((G.mesh[G.mesh >= 8] % 2)[:, None] == 1, (230.0, 200, 60), (20.0, 60, 120))
+        an = {"pos": [0.0, 1.3, -2.6], "radius": 0.12}
+        plain = om.anchor_mask(G, an)                    # the old way: only the spines in the sphere
+        self.assertLess((plain & thing).sum() / thing.sum(), 0.6)
+        info: dict = {}
+        m = om.anchor_mask(G, an, composite_min_parts=4, composite_part_max_m=2.0, info=info)
+        self.assertTrue(info.get("composite"))
+        self.assertGreater((m & thing).sum() / thing.sum(), 0.9)
+        self.assertLess((m & ~thing).sum() / thing.sum(), 0.1, "not the wall behind")
+        cfg = dict(self.CFG, inner_ignore_deg=1.0)
+        self.assertGreater(om.silhouette(P, G, m, cfg)["match"], 0.7)
+        sh = int(round(5 * W / 360))
+        self.assertLess(om.silhouette(np.roll(P, sh, axis=1), G, m, cfg)["match"], 0.5, "a moved bookcase is caught")
+
+    def test_touch_judged_where_the_game_has_it(self):
+        """The blockout marks HS-STUDY-ADJDOOR from both study points; the game has it on VP-STUDY-1 only (v2.1-B)."""
+        placed = om.hotspot_vps()
+        self.assertEqual(placed.get("HS-STUDY-ADJDOOR"), {"VP-STUDY-1"})
+        self.assertIn("VP-ALLEY-1", placed.get("HS-ALLEY-TERRACE", set()))
+
     def test_config_loads(self):
         cfg = om.load_config()
         for k in ("silhouette_min", "dE_max", "shift_max_deg"):
@@ -185,6 +223,31 @@ class FlatTest(unittest.TestCase):
         self.assertAlmostEqual(blobs[0]["yaw"], 20.0, delta=2.0)
         # the same thing in the blockout render the painting was made over: expected, not listed
         self.assertEqual(flat_check.find_blobs(P2, G, self.CFG, ref=P2), [])
+
+    def test_declared_wall_frame_is_decor_a_clock_beside_it_is_not(self):
+        G = room()
+        P = paint(G)
+        P += np.random.default_rng(2).normal(0, 1.5, P.shape).astype(np.float32)
+        spots = {}
+        for name, yaw in (("frame", 20.0), ("clock", -25.0)):
+            x, y = (int(v) for v in pg.angles_to_pix(yaw, 5.0, W))
+            P[y - 5:y + 5, x - 5:x + 5] = (30, 30, 30)
+            P[y - 2:y + 2, x - 2:x + 2] = (240, 240, 240)
+            spots[name] = G.xyz[y, x]
+        c = spots["frame"]
+        zone = {"decor_frames": [{"id": "landscape", "kind": "painting", "why": "test",
+                                  "box": [[c[0] - 0.5, c[1] - 0.5, c[2] - 0.05], [c[0] + 0.5, c[1] + 0.5, c[2] + 0.05]]}]}
+        frames = flat_check.decor_frames(zone, self.CFG)
+        blobs = flat_check.find_blobs(P, G, self.CFG)
+        self.assertEqual(len(blobs), 2)
+        got = {("frame" if abs((b["yaw"] - 20 + 180) % 360 - 180) < 3 else "clock"): flat_check.in_frame(G, b, frames)
+               for b in blobs}
+        self.assertEqual(got, {"frame": "landscape", "clock": ""}, "the frame is decor, the clock next to it is listed")
+        for bad in ({"id": "c", "kind": "clock", "why": "x", "box": [[0, 1, -3], [0.4, 1.4, -2.95]]},
+                    {"id": "w", "kind": "painting", "why": "x", "box": [[-3, 0, -3], [3, 3, -2.95]]},
+                    {"id": "n", "kind": "painting", "box": [[0, 1, -3], [0.4, 1.4, -2.95]]}):
+            with self.assertRaises(RuntimeError):
+                flat_check.decor_frames({"decor_frames": [bad]}, self.CFG)
 
 
 class FigureTest(unittest.TestCase):
