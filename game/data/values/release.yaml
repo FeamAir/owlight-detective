@@ -218,7 +218,7 @@ PZ-KIT-02:   # подобрать окончательно позже. Н: 8+6+1
     one_sheet: true
     receipts: [post_318]
     key_rows_marked: true
-    back_pages: false
+    back_pages: ["11 Sep", "18 Sep", "25 Sep", "2 Oct", "9 Oct"]   # v2.1 Д4: как в test — прежние недели и на Л
   normal:
     weekly_cash: 240
     rows: [["8 Oct", bread, 2, 8], ["8 Oct", milk, 3, 6], ["9 Oct", tea, 1, 14], ["9 Oct", post_letter_mark, 1, 62],

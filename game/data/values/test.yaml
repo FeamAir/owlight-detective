@@ -280,7 +280,9 @@ PZ-KIT-02:
     one_sheet: true                # прейскурант и сборы на одном листке
     receipts: [post_318]           # квитанция почты приколота к странице
     key_rows_marked: true
-    back_pages: false
+    # v2.1 (честность Д4): реплики и карточка говорят «каждую неделю, с сентября» на всех уровнях — значит, прежние
+    #   страницы книги нужны и на Л (вторая страница документа, notebook extra_by_level). На счёт загадки не влияют.
+    back_pages: ["11 Sep", "18 Sep", "25 Sep", "2 Oct", "9 Oct"]
   normal:
     weekly_cash: 200
     rows: [["8 Oct", bread, 2, 6], ["8 Oct", milk, 3, 6], ["9 Oct", tea, 1, 12], ["9 Oct", post_letter_mark, 1, 52],
@@ -571,13 +573,20 @@ PZ-CASE-01:
     versions_def:
       MARTHA:   { topic: MARTHA.theory,   line: DLG-KIT-046,   phrases: [a, b, c], wrong: b,
                   refute: [CL-COAT-DRY, CL-HAT], open_after: PZ-PIER-01 }
+      # v2.1 (06.12, честность Д3): «давно собирался уехать» опровергает и дневник — «Семнадцатого приедет нотариус.
+      #   Завтра — девочка с ярмарки. Только бы дали дождаться» (человек ждёт гостей, а не уезжает). fact.tarn.dinner —
+      #   не карточка блокнота (в пул доски не входит), остаётся правдивой ловушкой фразы c.
       VERONICA: { topic: VERONICA.theory, line: DLG-VER-015,   phrases: [a, b, c], wrong: b,
-                  refute: [CL-NOTARY-NOTE], true_trap: { c: fact.tarn.dinner } }
+                  refute: [CL-NOTARY-NOTE, CL-DIARY-LAST], true_trap: { c: fact.tarn.dinner } }
       FELIX:    { topic: FELIX.theory,    line: DLG-FELIX-024, phrases: [a, b, c], wrong: c,
                   refute: [CL-PRINTS] }
+      # v2.1 (06.12, честность Д2, вариант а): «лёг пораньше, у себя в нише» прямо опровергает CL-BED («постель не
+      #   тронута») — принимается одна. Сведение дневник + постель → INF-ASLEEP-AT-DESK остаётся (необязательный,
+      #   более сильный довод, тоже принимается). Один дневник — julian_step / FB-CASE01-T6 «одного этого мало» (честно:
+      #   дневник о постели ничего не говорит).
       JULIAN:   { topic: JULIAN.theory,   line: DLG-BILJ-006,  phrases: [a, b, c], wrong: b,
-                  two_step: { combine: [CL-DIARY-LAST, CL-BED], infer: INF-ASLEEP-AT-DESK },
-                  refute: [INF-ASLEEP-AT-DESK], true_trap: { a: fact.tea_at_21 } }
+                  two_step: { combine: [CL-DIARY-LAST, CL-BED], infer: INF-ASLEEP-AT-DESK, optional: true },
+                  refute: [CL-BED, INF-ASLEEP-AT-DESK], true_trap: { a: fact.tea_at_21 } }
     blanks:
       p1: { rain: { tape: { type: time, answer: ["02:00"] }, barrel: { type: clue, answer: [CL-BARREL] } },
             dry:  { type: clue, answer: [CL-COAT-DRY, CL-HAT] },
@@ -588,6 +597,9 @@ PZ-CASE-01:
                                                  hard: [CL-SEDIMENT, CL-STUDY-CUP] } },
             letter_to:   { type: person, answer: [notary] },
             letter_date: { type: date, answer: [oct17] },
+            # v2.1 (честность Д1): фраза — «Кто подходил к чайнику, пока Марты не было: [_]» (сценарист,
+            #   pz.case01.s.teapot_who). Марта к чайнику подходила (заварила и налила), но в 20:50 её позвали в
+            #   гостиную (CL-BELL) — в эти минуты «Марта» неверно, а кто подходил — неизвестно.
             teapot_who:  { type: person_teapot, answer: [unknown] } }
       verdict: { type: choice_verdict, answer: ["no"] }     # «Обычная прогулка: [нет]. Это не прогулка.»
     rain_branch: { tape_if_owned: CL-RAIN, else: barrel }   # ветка Ф-I-3 выбирает фразу абзаца 1, не порядок
