@@ -1518,7 +1518,9 @@
   `pano_anchors.yaml` и `hotspots.yaml`; obj_match 0.92. От каркаса: `render_panos.sh --scene=slice01` обновил
   `assets/map/map_grounds.jpg` (новая крыша на карте); раскрашенные панорамы сохранены. Не тронуто:
   копия террасы в `blockout_house.gd` (чужой файл). Бюджет: сумма по журналу $39.49 из $40 (решение 43).
-  Кадры: `builds/zone1-r33/` (VP-ALLEY-1_y*_p*.jpg, листы ALLEY-1/ALLEY-2/PATH-1, `owner_compare.jpg`);
+  PIER-1 тоже видит крыло издали (≈14°): pano_qa поймал разницу тона ALLEY-1 ↔ PIER-1 (ΔE 10.8), поэтому крыло
+  перенесено и туда тем же способом; остаток старой высокой крыши за новой вальмой заменён небом с ветками.
+  Кадры: `builds/zone1-r33/` (VP-ALLEY-1_y*_p*.jpg, листы ALLEY-1/ALLEY-2/PATH-1/PIER-1, `owner_compare.jpg`);
   старые файлы — `builds/r33-old/`.
 
 ### r17, решение 42 — PATH-1 и PIER-1: дом, башня и сарай по канону других точек (художник-2)
