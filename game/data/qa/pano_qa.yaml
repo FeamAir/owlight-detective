@@ -155,7 +155,7 @@ zones:
       - {id: room_corr, silhouette: false, mesh_paths: [Geometry/Room_corr/]}
       - {id: room_kit, silhouette: false, mesh_paths: [Geometry/Room_kit/]}
       - {id: room_study, silhouette: false, mesh_paths: [Geometry/Room_study/]}
-    # ref_dir: builds/zone2-blockout   # копия панорам каркаса до росписи (их свет и тени не считаются лишним)
+    ref_dir: builds/zone2-blockout   # копия панорам каркаса до росписи (их свет и тени не считаются лишним)
     # Рамки на стенах (картины, гравюры, фото, зеркала), дорисованные поверх ровной стены каркаса, — декор, не дефект.
     # Одна запись на рамку в метрах мира (art_src/blockout_house.gd), действует со всех точек; пятно «лишнего» внутри
     # рамки печатается как «expl — рамка», всё, что вне рамок, по-прежнему в списке (часы, календарь, сова рядом).
