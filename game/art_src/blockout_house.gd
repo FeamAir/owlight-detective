@@ -119,7 +119,7 @@ const ROOMS := {
 # viewpoints: position (x, z) on the floor — the eye is EYE above F (hvp) and the transition marks are placed from it
 const VP_POS := {
 	"VP-HALL-1": Vector2(0.0, -74.6), "VP-CORR-1": Vector2(10.0, -59.4), "VP-LIV-1": Vector2(-6.5, -82.3),
-	"VP-LIV-2": Vector2(-11.8, -81.0), "VP-DIN-1": Vector2(-6.2, -75.2), "VP-KIT-1": Vector2(-7.4, -61.3),
+	"VP-DIN-1": Vector2(-6.2, -75.2), "VP-KIT-1": Vector2(-7.4, -61.3),
 	"VP-STUDY-1": Vector2(12.8, -51.0), "VP-STUDY-2": Vector2(15.1, -49.45),
 }
 const MARK_PITCH := -24.0       # QA 30.11 M9: a mark and its label are on screen at pitch 0 when facing it
@@ -1280,7 +1280,7 @@ func _living() -> void:
 	_obj = ""
 	anchor("HS-LIV-BELLCORD", Vector3(bc.x, C - 1.2, bc.z), ["VP-LIV-1"], 0.55)
 	_accent(Vector3(bc.x, C - 1.3, bc.z), 0.5, _toward(Vector3(bc.x, C - 1.3, bc.z), "VP-LIV-1", 1.5, 0.6), 4.0)
-	# --- the window end (LIV-2): small table with the family album, the framed copy of «Мастерская, 1901» above
+	# --- the window end (seen from VP-LIV-1): small table with the family album, the framed copy of «Мастерская, 1901» above
 	var at_ := Vector3(-14.25, F, -81.0)
 	cyl(at_, 0.05, 0.72, FURN, true, 8)
 	cyl(at_ + Vector3(0, 0.0, 0), 0.22, 0.04, FURN, false, 12)
@@ -1320,7 +1320,7 @@ func _living() -> void:
 			box(pc_ + Vector3(-0.07, 0.0, 0), Vector3(0.02, 0.003, 0.11), Color("#3B3430"), 0.0, false)   # caption strip (engine text)
 	_obj = ""
 	_geo = g1
-	anchor("HS-LIV-ALBUM", at_ + Vector3(0, 0.8, 0), ["VP-LIV-2"], 0.36)
+	anchor("HS-LIV-ALBUM", at_ + Vector3(0, 0.8, 0), ["VP-LIV-1"], 0.36)
 	var pf := Vector3(-15.0 + TX + 0.04, F + 1.75, -81.0)
 	_obj = "photo_copy"
 	box(pf, Vector3(0.04, 0.5, 0.64), WALNUT.darkened(0.1), 0.0, false)
@@ -1329,9 +1329,9 @@ func _living() -> void:
 	if pm_:
 		print_.material_override = pm_
 	_obj = ""
-	anchor("HS-LIV-FRAME", pf, ["VP-LIV-2"], 0.4)
-	_accent(at_ + Vector3(0, 0.8, 0), 0.34, _toward(at_ + Vector3(0, 0.8, 0), "VP-LIV-2", 1.3, 1.0), 5.5)
-	_accent(pf, 0.38, _toward(pf, "VP-LIV-2", 1.5, 0.6), 3.6)
+	anchor("HS-LIV-FRAME", pf, ["VP-LIV-1"], 0.4)
+	_accent(at_ + Vector3(0, 0.8, 0), 0.34, _toward(at_ + Vector3(0, 0.8, 0), "VP-LIV-1", 1.3, 1.0), 5.5)
+	_accent(pf, 0.38, _toward(pf, "VP-LIV-1", 1.5, 0.6), 3.6)
 	# floor lamp (торшер) — the warm light of the room
 	var fl := Vector3(-13.9, F, -83.2)
 	cyl(fl, 0.15, 0.03, FURN, false, 10)
@@ -1351,17 +1351,15 @@ func _living() -> void:
 	for hx in [-12.42, -12.18]:
 		box(Vector3(hx, F + 1.05, -84.0 + TX + 0.08), Vector3(0.03, 0.12, 0.03), BRASS, 0.0, false)
 	_obj = ""
-	anchor("HS-LIV-SALON", Vector3(-12.3, F + 1.2, -84.0 + TX + 0.06), ["VP-LIV-2"], 0.85)
+	anchor("HS-LIV-SALON", Vector3(-12.3, F + 1.2, -84.0 + TX + 0.06), ["VP-LIV-1"], 0.85)
 	_casing("z", -84.0 + TX, -7.6, 1.1, 2.3, 0.01, WALNUT.darkened(0.2))
 	_obj = "orangery_door"
 	var og := _leaf("z", -84.0 + TX * 0.5, -7.6, 1.1, 2.3, "closed", 1, -1, WALNUT.lightened(0.05), true)
 	_obj = ""
 	og.name = "OrangeryDoor"
-	anchor("HS-LIV-ORANGERY", Vector3(-7.6, F + 1.15, -84.0 + TX + 0.04), ["VP-LIV-2"], 0.62)
+	anchor("HS-LIV-ORANGERY", Vector3(-7.6, F + 1.15, -84.0 + TX + 0.04), ["VP-LIV-1"], 0.62)
 	_omni(Vector3(-9.5, F + 2.2, -81.0), Color("#E9DFCF"), 0.75, 9.0, false)            # fill
 	_mark("VP-LIV-1", "VP-HALL-1", Vector2(-4.6, -80.1))
-	_mark("VP-LIV-1", "VP-LIV-2", VP_POS["VP-LIV-2"])
-	_mark("VP-LIV-2", "VP-LIV-1", VP_POS["VP-LIV-1"])
 
 
 # ------------------------------------------------------------------ dining room (room 5): buffet
@@ -2249,7 +2247,6 @@ func _house_viewpoints() -> void:
 	hvp("VP-HALL-1", VP_POS["VP-HALL-1"].x, VP_POS["VP-HALL-1"].y, 0.0, ["hall", "liv", "din", "corr"], 1.0)
 	hvp("VP-CORR-1", VP_POS["VP-CORR-1"].x, VP_POS["VP-CORR-1"].y, 180.0, ["corr", "hall"], 1.15)
 	hvp("VP-LIV-1", VP_POS["VP-LIV-1"].x, VP_POS["VP-LIV-1"].y, 180.0, ["liv", "hall", "orangery"], 1.05)
-	hvp("VP-LIV-2", VP_POS["VP-LIV-2"].x, VP_POS["VP-LIV-2"].y, 270.0, ["liv", "hall", "orangery"], 1.05)
 	hvp("VP-DIN-1", VP_POS["VP-DIN-1"].x, VP_POS["VP-DIN-1"].y, 270.0, ["din", "hall", "pass", "bil"], 1.1)
 	hvp("VP-KIT-1", VP_POS["VP-KIT-1"].x, VP_POS["VP-KIT-1"].y, 235.0, ["kit", "pass"], 0.95)
 	hvp("VP-STUDY-1", VP_POS["VP-STUDY-1"].x, VP_POS["VP-STUDY-1"].y, 90.0, ["study", "corr"], 1.15)
@@ -2280,8 +2277,8 @@ func _house_closeups() -> void:
 	hcu("cu_liv_basket", Vector3(-7.4, F + 1.3, face - 1.45), Vector3(-7.75, F + 0.45, face - 0.35), 40.0, ["liv"], "VP-LIV-1")
 	hcu("cu_liv_album", Vector3(-13.6, F + 1.45, -81.0), Vector3(-14.23, F + 0.8, -81.0), 36.0, ["liv"], "state:album_open")
 	hcu("cu_liv_box_open", Vector3(-5.82, F + 2.55, face - 0.95), Vector3(-5.82, F + 2.0, face - 0.3), 34.0, ["liv"], "state:box_open")
-	hcu("cu_liv_frame", Vector3(-13.8, F + 1.75, -81.0), Vector3(-15.0 + TX + 0.04, F + 1.75, -81.0), 34.0, ["liv"], "VP-LIV-2")
-	hcu("cu_liv_bellcord", Vector3(-9.0, F + 1.6, -80.6), Vector3(-9.3, F + 1.8, -78.2), 52.0, ["liv"], "VP-LIV-2")
+	hcu("cu_liv_frame", Vector3(-13.8, F + 1.75, -81.0), Vector3(-15.0 + TX + 0.04, F + 1.75, -81.0), 34.0, ["liv"], "VP-LIV-1")
+	hcu("cu_liv_bellcord", Vector3(-9.0, F + 1.6, -80.6), Vector3(-9.3, F + 1.8, -78.2), 52.0, ["liv"], "VP-LIV-1")
 	var bz := -78.0 + TI * 0.5 + 0.25
 	hcu("cu_din_buffet", Vector3(-9.0, F + 1.25, bz + 2.3), Vector3(-9.0, F + 1.05, bz), 50.0, ["din"], "VP-DIN-1")
 	hcu("cu_din_lock", Vector3(-9.0, F + 0.75, bz + 0.95), Vector3(-9.0, F + 0.55, bz + 0.26), 34.0, ["din"], "VP-DIN-1")

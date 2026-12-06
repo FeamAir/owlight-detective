@@ -82,7 +82,7 @@
 | HALL-1 ↔ ALLEY-1 (парадная) | после П04 |
 | DIN-1 ↔ KIT-1 (через буфетную) | всегда |
 | CORR-1 ↔ STUDY-1 | после П18 |
-| STUDY-1 ↔ ALLEY-1 (терраса) | после П19 (было VP-STUDY-2) |
+| STUDY-2 ↔ ALLEY-1 (терраса) | после П19; точка в арке алькова оставлена (запасной вариант B.1), дверь террасы касается с неё — переход симметричный через VP-STUDY-2 (решение директора 06.12, перенос данных зоны 2) |
 
 Самый длинный путь — кухня → кабинет: 4 перехода (было 5). Телепорта нет; маршрут на карте.
 
@@ -214,9 +214,10 @@
   hotspots: [HS-LIV-FIREPLACE, HS-LIV-BOX, HS-LIV-MIRROR, HS-LIV-POKER, HS-LIV-BELLCORD,
              HS-LIV-ALBUM, HS-LIV-FRAME, HS-LIV-SALON, HS-LIV-ORANGERY]
   patches: [ { id: tiles_set, when: solved.PZ-LIV-01 }, { id: box_open, when: solved.PZ-LIV-02 } ]
-# VP-STUDY-2, VP-LIV-2 — удалить вместе с панорамами pan_study_n2_day / pan_liv_n2_day.
-# hotspots.yaml: vp у зон из B.5 → новая точка; HS-ALLEY-TERRACE после П19 → VP-STUDY-1.
-# gates.yaml GT-P19 opens: [VP-STUDY-1]; sound_map.yaml, floorplan_f1.json — VP-STUDY-2 / VP-LIV-2 убрать.
+# Директор 06.12: VP-STUDY-2 ОСТАЁТСЯ (запасной вариант B.1, точка в арке алькова); терраса — с VP-STUDY-2.
+# VP-LIV-2 — удалить вместе с pan_liv_n2_day.
+# hotspots.yaml: vp у зон из B.5 → новая точка; HS-ALLEY-TERRACE после П19 → VP-STUDY-2.
+# gates.yaml GT-P19 opens: [VP-ALLEY-1, VP-STUDY-2]; sound_map.yaml, floorplan_f1.json — VP-LIV-2 убрать.
 ```
 
 Новые проверки `data_build` (предложение):

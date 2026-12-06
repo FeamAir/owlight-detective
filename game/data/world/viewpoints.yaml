@@ -128,7 +128,7 @@ viewpoints:
       - { to: VP-CORR-1, yaw: 245, pitch: -24.2, icon: door, label_key: exit.to_corr }
       - { to: VP-STUDY-2, yaw: 34, pitch: -24, icon: door, label_key: exit.to_alcove }
     # spec v2.1-B.1, запасной вариант (VP-STUDY-2 в арке алькова, 15.1/−49.45): стол, «Полночь», шкаф и смежная
-    # дверь — отсюда; альков, сейф и терраса — с VP-STUDY-2. С аллеи через террасу — сюда (B.2).
+    # дверь — отсюда; альков, сейф и терраса — с VP-STUDY-2. Терраса ↔ аллея — через VP-STUDY-2 (B.2, решение 06.12).
     hotspots: [HS-STUDY-MIDNIGHT, HS-STUDY-DESK, HS-STUDY-BOOKCASE, HS-STUDY-ADJDOOR]
   - id: VP-STUDY-2
     location: LOC-STUDY
