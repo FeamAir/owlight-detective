@@ -120,7 +120,7 @@ const ROOMS := {
 const VP_POS := {
 	"VP-HALL-1": Vector2(0.0, -74.6), "VP-CORR-1": Vector2(10.0, -59.4), "VP-LIV-1": Vector2(-6.5, -82.3),
 	"VP-LIV-2": Vector2(-11.8, -81.0), "VP-DIN-1": Vector2(-6.2, -75.2), "VP-KIT-1": Vector2(-7.4, -61.3),
-	"VP-STUDY-1": Vector2(12.8, -51.0), "VP-STUDY-2": Vector2(11.6, -47.4),
+	"VP-STUDY-1": Vector2(12.8, -51.0), "VP-STUDY-2": Vector2(15.1, -49.65),
 }
 const MARK_PITCH := -24.0       # QA 30.11 M9: a mark and its label are on screen at pitch 0 when facing it
 const MARK_FLOOR_DIST := 3.45    # a floor mark this far is at ≈ −24°

@@ -68,6 +68,26 @@
 | 60 | 12-06 04:21 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: сова на столе — гравировка (Kontext правка) | 1 | 0.040 | 3.705 | ok → KB_desk2/ (1 файл.) |
 | 61 | 12-06 04:22 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: стол на панораме — один ящик, сова, предметы (Kontext по панораме) | 1 | 0.040 | 3.745 | ok → KE_desk/ (1 файл.) |
 | 62 | 12-06 04:22 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: стол — пол под ним ковром (Kontext правка) | 1 | 0.040 | 3.785 | ok → KB_desk3/ (1 файл.) |
+| 63 | 12-06 04:29 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида win (Kontext по панораме) | 1 | 0.040 | 3.825 | ok → KE_win/ (1 файл.) |
+| 64 | 12-06 04:29 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида prints (Kontext по панораме) | 1 | 0.040 | 3.865 | ok → KE_prints/ (1 файл.) |
+| 65 | 12-06 04:56 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: крупный план desk (Kontext, кадр с полями) | 1 | 0.040 | 3.905 | ok → KC_desk/ (1 файл.) |
+| 66 | 12-06 04:56 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: крупный план midnight (Kontext, кадр с полями) | 1 | 0.040 | 3.945 | ok → KC_midnight/ (1 файл.) |
+| 67 | 12-06 04:56 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: крупный план blotter (Kontext, кадр с полями) | 1 | 0.040 | 3.985 | ok → KC_blotter/ (1 файл.) |
+| 68 | 12-06 04:56 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: крупный план cup (Kontext, кадр с полями) | 1 | 0.040 | 4.025 | ok → KC_cup/ (1 файл.) |
+| 69 | 12-06 04:56 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: крупный план drawer (Kontext, кадр с полями) | 1 | 0.040 | 4.065 | ok → KC_drawer/ (1 файл.) |
+| 70 | 12-06 04:57 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: крупный план safe (Kontext, кадр с полями) | 1 | 0.040 | 4.105 | ok → KC_safe/ (1 файл.) |
+| 71 | 12-06 04:57 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: крупный план alcove (Kontext, кадр с полями) | 1 | 0.040 | 4.145 | ok → KC_alcove/ (1 файл.) |
+| 72 | 12-06 04:58 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: KR_midnight (Kontext) | 1 | 0.040 | 4.185 | ok → KR_midnight/ (1 файл.) |
+| 73 | 12-06 04:58 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: KR_desk (Kontext) | 1 | 0.040 | 4.225 | ok → KR_desk/ (1 файл.) |
+| 74 | 12-06 04:58 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: KR_blotter (Kontext) | 1 | 0.040 | 4.265 | ok → KR_blotter/ (1 файл.) |
+| 75 | 12-06 04:58 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: KR_cup (Kontext) | 1 | 0.040 | 4.305 | ok → KR_cup/ (1 файл.) |
+| 76 | 12-06 04:58 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: KR_safe (Kontext) | 1 | 0.040 | 4.345 | ok → KR_safe/ (1 файл.) |
+| 77 | 12-06 04:59 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: KR_alcove (Kontext) | 1 | 0.040 | 4.385 | ok → KR_alcove/ (1 файл.) |
+| 78 | 12-06 05:00 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: бювар — низ совы (Kontext правка) | 1 | 0.040 | 4.425 | ok → KR2_blotter/ (1 файл.) |
+| 79 | 12-06 05:00 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: альков — два пустых крючка (Kontext правка) | 1 | 0.040 | 4.465 | ok → KR2_alcove/ (1 файл.) |
+| 80 | 12-06 05:02 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: сова крупно — крылья из трёх пластин, квадратная головка завода | 1 | 0.040 | 4.505 | ok → KR3_mid/ (1 файл.) |
+| 81 | 12-06 05:02 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: сова крупно — крылья пластинами (вторая попытка, кадр по сове) | 1 | 0.040 | 4.545 | ok → KR4_mid/ (1 файл.) |
+| 82 | 12-06 05:03 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: стол — сова как на крупном плане (пластины, головка завода) | 1 | 0.040 | 4.585 | ok → KR4_deskowl/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 

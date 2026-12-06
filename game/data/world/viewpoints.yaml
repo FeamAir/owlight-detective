@@ -126,7 +126,7 @@ viewpoints:
     first_entry_line: DLG-STUDY-001
     exits:
       - { to: VP-CORR-1, yaw: 245, pitch: -24.2, icon: door, label_key: exit.to_corr }
-      - { to: VP-STUDY-2, yaw: 108.4, pitch: -24.2, icon: door, label_key: exit.to_alcove }
+      - { to: VP-STUDY-2, yaw: 30.4, pitch: -24, icon: door, label_key: exit.to_alcove }
     hotspots: [HS-STUDY-MIDNIGHT, HS-STUDY-DESK]
   - id: VP-STUDY-2
     location: LOC-STUDY
@@ -134,7 +134,7 @@ viewpoints:
     entry_yaw: 0
     interior: true
     exits:
-      - { to: VP-STUDY-1, yaw: 268.4, pitch: -24.2, icon: door, label_key: exit.to_desk }
+      - { to: VP-STUDY-1, yaw: 190.4, pitch: -24, icon: door, label_key: exit.to_desk }
     hotspots: [HS-STUDY-ALCOVE, HS-STUDY-SAFE, HS-STUDY-TERRACE, HS-STUDY-ADJDOOR, HS-STUDY-BOOKCASE]
   - id: VP-LIV-1
     location: LOC-LIV

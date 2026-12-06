@@ -185,8 +185,8 @@ cu_liv_mirror:
 cu_study_alcove:
   size: [1600, 720]
   zones:
-    alcove_bed: {x: 0.3937, y: 0.4667, w: 0.2381, h: 0.3611}
-    alcove_hooks: {x: 0.3013, y: 0.2458, w: 0.0556, h: 0.0208, small: true}
+    alcove_bed: {x: 0.3731, y: 0.5, w: 0.1963, h: 0.2125}
+    alcove_hooks: {x: 0.3175, y: 0.2917, w: 0.0369, h: 0.0264, small: true}
 cu_study_blotter:
   size: [1600, 720]
   zones:
@@ -217,7 +217,7 @@ cu_study_desk:
     cup: {x: 0.6031, y: 0.4583, w: 0.0594, h: 0.1181, small: true}
     desk: {x: 0.1419, y: 0.3833, w: 0.7163, h: 0.6167}
     diary: {x: 0.3225, y: 0.3889, w: 0.0813, h: 0.0778, small: true}
-    drawer: {x: 0.4519, y: 0.7611, w: 0.2069, h: 0.0806, small: true}
+    drawer: {x: 0.4519, y: 0.7597, w: 0.2069, h: 0.0819, small: true}
     midnight: {x: 0.4481, y: 0.1458, w: 0.0788, h: 0.3625}
     photo: {x: 0.6175, y: 0.2986, w: 0.0456, h: 0.1056, small: true}
     tile_sketch: {x: 0.5194, y: 0.3931, w: 0.0806, h: 0.0597, small: true}
@@ -226,7 +226,7 @@ cu_study_desk:
 cu_study_drawer:
   size: [1600, 720]
   zones:
-    desk: {x: 0.0, y: 0.0, w: 1.0, h: 0.5056}
+    desk: {x: 0.0, y: 0.0, w: 1.0, h: 0.4889}
     drawer: {x: 0.2319, y: 0.1458, w: 0.5363, h: 0.8278}
     DECOY-BILLS: {x: 0.3106, y: 0.2069, w: 0.1862, h: 0.2722, layer: DECOY-BILLS_at_drawer_at_cu_study_drawer}
     DECOY-DOORKEEPER: {x: 0.5106, y: 0.4583, w: 0.2362, h: 0.3389, layer: DECOY-DOORKEEPER_at_drawer_at_cu_study_drawer}
