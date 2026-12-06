@@ -51,6 +51,23 @@
 | 43 | 12-06 03:44 | `fal-ai/flux-pro/kontext` | STUDY-1: крупный план desk, кадр с полями (Kontext) | 1 | 0.040 | 2.821 | ok → KP_desk/ (1 файл.) |
 | 44 | 12-06 03:44 | `fal-ai/flux-pro/kontext` | STUDY-1: крупный план cup, кадр с полями (Kontext) | 1 | 0.040 | 2.861 | ok → KP_cup/ (1 файл.) |
 | 45 | 12-06 03:45 | `fal-ai/flux-pro/kontext` | STUDY-1: стол — дорисовать поля кадра (Kontext) | 1 | 0.040 | 2.901 | ok → KO_desk/ (1 файл.) |
+| 46 | 12-06 04:15 | `fal-ai/flux-general/inpainting` | STUDY-1 v2: одним кадром, тёплый свет, сид 2701 | 1 | 0.157 | 3.058 | ok → Q1/ (1 файл.) |
+| 47 | 12-06 04:15 | `fal-ai/flux-general/inpainting` | STUDY-1 v2: одним кадром, тёплый свет, сид 2702 | 1 | 0.157 | 3.215 | ok → Q2/ (1 файл.) |
+| 48 | 12-06 04:16 | `fal-ai/esrgan` | STUDY-1 v2: увеличение x2 (основа Q1) | 1 | 0.010 | 3.225 | ok → UQ1/ (1 файл.) |
+| 49 | 12-06 04:17 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида fern (Kontext по панораме) | 1 | 0.040 | 3.265 | ok → KE_fern/ (1 файл.) |
+| 50 | 12-06 04:17 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида corr (Kontext по панораме) | 1 | 0.040 | 3.305 | ok → KE_corr/ (1 файл.) |
+| 51 | 12-06 04:17 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида terr (Kontext по панораме) | 1 | 0.040 | 3.345 | ok → KE_terr/ (1 файл.) |
+| 52 | 12-06 04:18 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида alc (Kontext по панораме) | 1 | 0.040 | 3.385 | ok → KE_alc/ (1 файл.) |
+| 53 | 12-06 04:18 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида corr2 (Kontext по панораме) | 1 | 0.040 | 3.425 | ok → KE_corr2/ (1 файл.) |
+| 54 | 12-06 04:18 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида terr2 (Kontext по панораме) | 1 | 0.040 | 3.465 | ok → KE_terr2/ (1 файл.) |
+| 55 | 12-06 04:19 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида corr3 (Kontext по панораме) | 1 | 0.040 | 3.505 | ok → KE_corr3/ (1 файл.) |
+| 56 | 12-06 04:19 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: правка вида terr3 (Kontext по панораме) | 1 | 0.040 | 3.545 | ok → KE_terr3/ (1 файл.) |
+| 57 | 12-06 04:19 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: дверь террасы, кадр по проёму (Kontext) | 1 | 0.040 | 3.585 | ok → KE_terr4/ (1 файл.) |
+| 58 | 12-06 04:20 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: KB_terr по рендеру болванки (Kontext) | 1 | 0.040 | 3.625 | ok → KB_terr/ (1 файл.) |
+| 59 | 12-06 04:20 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: KB_desk по рендеру болванки (Kontext) | 1 | 0.040 | 3.665 | ok → KB_desk/ (1 файл.) |
+| 60 | 12-06 04:21 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: сова на столе — гравировка (Kontext правка) | 1 | 0.040 | 3.705 | ok → KB_desk2/ (1 файл.) |
+| 61 | 12-06 04:22 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: стол на панораме — один ящик, сова, предметы (Kontext по панораме) | 1 | 0.040 | 3.745 | ok → KE_desk/ (1 файл.) |
+| 62 | 12-06 04:22 | `fal-ai/flux-pro/kontext` | STUDY-1 v2: стол — пол под ним ковром (Kontext правка) | 1 | 0.040 | 3.785 | ok → KB_desk3/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
