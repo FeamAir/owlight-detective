@@ -39,6 +39,13 @@ viewpoints:
     crowns: { sway: 0.7 }
     birds: { every_s: [10, 24], pitch: [10, 22], sprite: fx_bird }
     lamps: { flicker: 0.6, sway_deg: 2.5 }   # фонарь над парадной
+  VP-ALLEY-2:
+    # QA r15 З1: точка была неподвижной (блока не было); как у ALLEY-1, без фонаря
+    leaves: { count: 16, speed: 1.0, sprite: fx_leaves_v2 }
+    fog: { amount: 0.35, speed: 0.8, lake: 0.6 }
+    water: { ripple: 0.85, glint: 0.7 }      # чаша фонтана
+    crowns: { sway: 0.7 }
+    birds: { every_s: [10, 24], pitch: [10, 22], sprite: fx_bird }
   VP-PATH-1:
     leaves: { count: 14, speed: 1.1 }
     fog: { amount: 0.75, speed: 1.0, lake: 1.0 }
