@@ -184,7 +184,7 @@ func test_tap_on_zone_centre_hits_it_in_both_modes() -> void:
 	var pv := PanoramaView.new()
 	pv.size = Vector2(1600, 720)
 	var st := new_state("normal")
-	var modes := [{}, {"pannini": 0.5, "squeeze": 0.3, "pitch": "shift"}]
+	var modes := [{}, {"pannini": 0.6, "squeeze": 0.2, "pitch": "shift"}]
 	for vp_id in data.ids("viewpoints"):
 		var tg := Interactions.pano_targets(st, vp_id)
 		pv.hotspots = tg["hotspots"]
@@ -213,7 +213,7 @@ func test_tap_on_zone_centre_hits_it_in_both_modes() -> void:
 func test_street_drag_keeps_the_picture_under_the_finger() -> void:
 	var pv := PanoramaView.new()
 	pv.size = Vector2(1600, 720)
-	pv.set_projection({"pannini": 0.5, "squeeze": 0.3, "pitch": "shift"})
+	pv.set_projection({"pannini": 0.6, "squeeze": 0.2, "pitch": "shift"})
 	for start_p in [0.0, 20.0, -20.0]:
 		for dir in [1.0, -1.0]:
 			pv.look_at_angles(30.0, start_p)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The player's view of a panorama in Python (the same projection as scripts/core/pano_math.gd: by default
 PROJECTION "B" — generalized Pannini, d = 0.8, the camera turns up/down; a viewpoint may have its own projection in
-viewpoints.yaml — decision 52: the street is d 0.5, vertical squeeze 0.3, level camera with the pitch as a shift;
+viewpoints.yaml — decision 52: the street is d 0.6, vertical squeeze 0.2, level camera with the pitch as a shift;
 mode_of(vp) gives it, pass it as mode=…; vfov 75° on a 2340×1080 phone). Used by the panorama auto-checks (cut_check.py,
 curve_check.py) to look at a panorama the way the owner sees it in the APK.
 

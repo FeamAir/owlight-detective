@@ -160,6 +160,20 @@
 | 152 | 12-06 16:53 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 0 | 1 | 0.040 | 8.165 | ok → K2_0/ (1 файл.) |
 | 153 | 12-06 16:53 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 90 pitch 0 (глубина) | 1 | 0.079 | 8.244 | ok → st2_90.d/ (1 файл.) |
 | 154 | 12-06 16:54 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 90 | 1 | 0.040 | 8.284 | ok → K2_90/ (1 файл.) |
+| 155 | 12-06 16:54 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 180 pitch -5 (глубина) | 1 | 0.079 | 8.363 | ok → st2_180.d/ (1 файл.) |
+| 156 | 12-06 16:54 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 180 | 1 | 0.040 | 8.403 | ok → K2_180/ (1 файл.) |
+| 157 | 12-06 16:55 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 270 pitch -5 (глубина) | 1 | 0.079 | 8.482 | ok → st2_270.d/ (1 файл.) |
+| 158 | 12-06 16:55 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 270 | 1 | 0.040 | 8.522 | ok → K2_270/ (1 файл.) |
+| 159 | 12-06 16:56 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 45 pitch -5 (глубина) | 1 | 0.079 | 8.601 | ok → st2_45.d/ (1 файл.) |
+| 160 | 12-06 16:56 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 45 | 1 | 0.040 | 8.641 | ok → K2_45/ (1 файл.) |
+| 161 | 12-06 16:57 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 135 pitch -5 (глубина) | 1 | 0.079 | 8.720 | ok → st2_135.d/ (1 файл.) |
+| 162 | 12-06 16:57 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 135 | 1 | 0.040 | 8.760 | ok → K2_135/ (1 файл.) |
+| 163 | 12-06 16:57 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 225 pitch -5 (глубина) | 1 | 0.079 | 8.839 | ok → st2_225.d/ (1 файл.) |
+| 164 | 12-06 16:58 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 225 | 1 | 0.040 | 8.879 | ok → K2_225/ (1 файл.) |
+| 165 | 12-06 16:58 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 315 pitch -5 (глубина) | 1 | 0.079 | 8.958 | ok → st2_315.d/ (1 файл.) |
+| 166 | 12-06 16:58 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 315 | 1 | 0.040 | 8.998 | ok → K2_315/ (1 файл.) |
+| 167 | 12-06 16:59 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch 90 (глубина) | 1 | 0.079 | 9.077 | ok → st2_up.d/ (1 файл.) |
+| 168 | 12-06 16:59 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch -90 (глубина) | 1 | 0.079 | 9.156 | ok → st2_down.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 

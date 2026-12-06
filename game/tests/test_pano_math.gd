@@ -252,12 +252,12 @@ func test_touch_target_never_shrinks() -> void:
 
 
 # ---------------------------------------------------------------- per-viewpoint projection (decision 52, 06.12)
-const STREET := {"pannini": 0.5, "squeeze": 0.3, "pitch": "shift"}
+const STREET := {"pannini": 0.6, "squeeze": 0.2, "pitch": "shift"}
 
 
 func test_view_mode_from_yaml() -> void:
 	var m := PanoMath.view_mode(STREET)
-	eq([m["d"], m["s"], m["shift"]], [0.5, 0.3, true], "street mode")
+	eq([m["d"], m["s"], m["shift"]], [0.6, 0.2, true], "street mode")
 	var dflt := PanoMath.view_mode(null)
 	eq([dflt["d"], dflt["s"], dflt["shift"]], [-1.0, 0.0, false], "no projection: the game's variant, turned camera")
 	eq(PanoMath.view_mode({})["shift"], false, "empty map: turned camera")
@@ -267,11 +267,11 @@ func test_street_screen_roundtrip_and_centre() -> void:
 	for size in [PHONE, Vector2(1600, 720)]:
 		for cam in [Vector2(0, 0), Vector2(90, 20), Vector2(250, -30), Vector2(10, 40)]:
 			for p in [size * 0.5, Vector2(60, 40), Vector2(size.x - 60, size.y - 40), Vector2(size.x * 0.3, size.y * 0.8)]:
-				var d := PanoMath.screen_to_dir(p, size, cam.x, cam.y, 75.0, 0.5, 0.3, true)
-				var s := PanoMath.dir_to_screen(d, size, cam.x, cam.y, 75.0, 0.5, 0.3, true)
+				var d := PanoMath.screen_to_dir(p, size, cam.x, cam.y, 75.0, 0.6, 0.2, true)
+				var s := PanoMath.dir_to_screen(d, size, cam.x, cam.y, 75.0, 0.6, 0.2, true)
 				check(s["visible"], "street visible %s" % str(p))
 				near((s["pos"] as Vector2).distance_to(p), 0.0, 0.01, "street roundtrip %s cam %s" % [str(p), str(cam)])
-			var yp := PanoMath.yaw_pitch_from(PanoMath.screen_to_dir(size * 0.5, size, cam.x, cam.y, 75.0, 0.5, 0.3, true))
+			var yp := PanoMath.yaw_pitch_from(PanoMath.screen_to_dir(size * 0.5, size, cam.x, cam.y, 75.0, 0.6, 0.2, true))
 			near(absf(PanoMath.yaw_delta(yp.x, cam.x)), 0.0, 1e-3, "street: centre yaw = camera yaw")
 			near(yp.y, cam.y, 1e-3, "street: centre pitch = camera pitch")
 
@@ -279,8 +279,8 @@ func test_street_screen_roundtrip_and_centre() -> void:
 func test_street_keeps_verticals_at_any_pitch() -> void:
 	for cam_p in [0.0, 20.0, 40.0, -30.0]:
 		for wy in [-50.0, -20.0, 35.0]:
-			var x0: float = PanoMath.dir_to_screen(PanoMath.dir_from(wy, -20.0), PHONE, 0.0, cam_p, 75.0, 0.5, 0.3, true)["pos"].x
-			var x1: float = PanoMath.dir_to_screen(PanoMath.dir_from(wy, 30.0), PHONE, 0.0, cam_p, 75.0, 0.5, 0.3, true)["pos"].x
+			var x0: float = PanoMath.dir_to_screen(PanoMath.dir_from(wy, -20.0), PHONE, 0.0, cam_p, 75.0, 0.6, 0.2, true)["pos"].x
+			var x1: float = PanoMath.dir_to_screen(PanoMath.dir_from(wy, 30.0), PHONE, 0.0, cam_p, 75.0, 0.6, 0.2, true)["pos"].x
 			near(x1, x0, 0.01, "street: vertical at yaw %s, pitch %s" % [wy, cam_p])
 
 
@@ -292,8 +292,8 @@ func test_street_touch_target_never_shrinks() -> void:
 			for i in 13:
 				for j in 7:
 					var p := Vector2(size.x * i / 12.0, size.y * j / 6.0)
-					var a := PanoMath.screen_to_dir(p, size, 30.0, cam_p, 75.0, 0.5, 0.3, true)
+					var a := PanoMath.screen_to_dir(p, size, 30.0, cam_p, 75.0, 0.6, 0.2, true)
 					for dlt in [Vector2(1, 0), Vector2(0, 1), Vector2(0.7071, 0.7071)]:
-						var b := PanoMath.screen_to_dir(p + dlt, size, 30.0, cam_p, 75.0, 0.5, 0.3, true)
+						var b := PanoMath.screen_to_dir(p + dlt, size, 30.0, cam_p, 75.0, 0.6, 0.2, true)
 						worst = maxf(worst, rad_to_deg(a.angle_to(b)) / deg_per_px)
 			check(worst <= 1.01, "street %s pitch %s: a pixel spans ≤ the centre angle (%.3f)" % [str(size), cam_p, worst])

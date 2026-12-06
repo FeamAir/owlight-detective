@@ -290,7 +290,7 @@ class PanoViewTest(unittest.TestCase):
         """Decision 52: the street viewpoints have their own projection; level camera keeps verticals at any pitch,
         and the tools and data_build's touch rule draw the same mapping as the game."""
         street = pv.mode_of("VP-ALLEY-1")
-        self.assertEqual(street, {"d": 0.5, "s": 0.3, "shift": True})
+        self.assertEqual(street, {"d": 0.6, "s": 0.2, "shift": True})
         self.assertEqual(pv.mode_of("VP-GATE-2"), {"d": pv.PANNINI_D, "s": 0.0, "shift": False})
         for cp in (0.0, 20.0, -15.0):
             d = pv.view_dirs(60.0, cp, scale=0.1, mode=street)
@@ -305,7 +305,7 @@ class PanoViewTest(unittest.TestCase):
         xt, _ = pv.dir_to_screen(v, 60.0, 20.0)
         self.assertGreater(float(np.ptp(xt)), 5.0, "…while the turned camera leans them")
         import data_build as db
-        for proj in (None, {"pannini": 0.5, "squeeze": 0.3, "pitch": "shift"}):
+        for proj in (None, {"pannini": 0.6, "squeeze": 0.2, "pitch": "shift"}):
             db._set_mode(proj)
             pts = np.array([[100.0, 80.0], [800.0, 360.0], [1500.0, 650.0]])
             for cp in (0.0, 20.0):
