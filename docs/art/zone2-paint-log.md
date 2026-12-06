@@ -135,6 +135,27 @@
 | 127 | 12-06 14:50 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 надир (ковёр) | 1 | 0.040 | 6.697 | ok → Kcd/ (1 файл.) |
 | 128 | 12-06 14:51 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 убрать штору над шкафом | 1 | 0.040 | 6.737 | ok → Kr200/ (1 файл.) |
 | 129 | 12-06 14:53 | `fal-ai/flux-pro/kontext` | VP-STUDY-2 стена у окна | 1 | 0.040 | 6.777 | ok → Kj315/ (1 файл.) |
+| 130 | 12-06 16:39 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch -5 (глубина) | 1 | 0.079 | 6.856 | ok → cur.png.d/ (1 файл.) |
+| 131 | 12-06 16:42 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch -5 (глубина) | 1 | 0.079 | 6.935 | ok → st_0.d/ (1 файл.) |
+| 132 | 12-06 16:42 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 0 | 1 | 0.040 | 6.975 | ok → K_0/ (1 файл.) |
+| 133 | 12-06 16:43 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 315 pitch -5 (глубина) | 1 | 0.079 | 7.054 | ok → st_315.d/ (1 файл.) |
+| 134 | 12-06 16:43 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 315 | 1 | 0.040 | 7.094 | ok → K_315/ (1 файл.) |
+| 135 | 12-06 16:43 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 45 pitch -5 (глубина) | 1 | 0.079 | 7.173 | ok → st_45.d/ (1 файл.) |
+| 136 | 12-06 16:44 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 45 | 1 | 0.040 | 7.213 | ok → K_45/ (1 файл.) |
+| 137 | 12-06 16:44 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 90 pitch 0 (глубина) | 1 | 0.079 | 7.292 | ok → st_90.d/ (1 файл.) |
+| 138 | 12-06 16:45 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 90 | 1 | 0.040 | 7.332 | ok → K_90/ (1 файл.) |
+| 139 | 12-06 16:45 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 135 pitch -5 (глубина) | 1 | 0.079 | 7.411 | ok → st_135.d/ (1 файл.) |
+| 140 | 12-06 16:45 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 135 | 1 | 0.040 | 7.451 | ok → K_135/ (1 файл.) |
+| 141 | 12-06 16:46 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 180 pitch -5 (глубина) | 1 | 0.079 | 7.530 | ok → st_180.d/ (1 файл.) |
+| 142 | 12-06 16:46 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 180 | 1 | 0.040 | 7.570 | ok → K_180/ (1 файл.) |
+| 143 | 12-06 16:47 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 225 pitch -5 (глубина) | 1 | 0.079 | 7.649 | ok → st_225.d/ (1 файл.) |
+| 144 | 12-06 16:47 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 225 | 1 | 0.040 | 7.689 | ok → K_225/ (1 файл.) |
+| 145 | 12-06 16:47 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 270 pitch -5 (глубина) | 1 | 0.079 | 7.768 | ok → st_270.d/ (1 файл.) |
+| 146 | 12-06 16:48 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид 270 | 1 | 0.040 | 7.808 | ok → K_270/ (1 файл.) |
+| 147 | 12-06 16:48 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch 90 (глубина) | 1 | 0.079 | 7.887 | ok → st_up.d/ (1 файл.) |
+| 148 | 12-06 16:49 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид up | 1 | 0.040 | 7.927 | ok → K_up/ (1 файл.) |
+| 149 | 12-06 16:49 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 0 pitch -90 (глубина) | 1 | 0.079 | 8.006 | ok → st_down.d/ (1 файл.) |
+| 150 | 12-06 16:50 | `fal-ai/flux-pro/kontext` | VP-CORR-1 материалы вид down | 1 | 0.040 | 8.046 | ok → K_down/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 

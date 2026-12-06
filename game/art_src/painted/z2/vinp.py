@@ -1,6 +1,6 @@
 """vinp.py PANO OUT YAW PITCH FOV MASK PROMPT STRENGTH SEED [INITSRC] — flux inpainting of one vlib view with depth
 (eqx_depth) + canny (blockout id/beauty edges) control; back-projected under the mask. INITSRC=blk uses tinted blockout in the mask."""
-import sys, json, subprocess, numpy as np
+import sys, json, subprocess, os, numpy as np
 sys.path.insert(0, "/home/user/owlight-detective/game/art_src/painted/r10"); import vlib
 sys.path.insert(0, "/home/user/owlight-detective/game/art_src/painted/r8"); from seqpaint2 import uri
 from PIL import Image
@@ -32,7 +32,7 @@ if not os.path.exists(f"{od}/00.png"):
          "seed": int(seed), "num_images": 1, "enable_safety_checker": True, "output_format": "png",
          "controlnet_unions": [{"path": "InstantX/FLUX.1-dev-Controlnet-Union", "controls": controls}]}
     r = subprocess.run([sys.executable, "/home/user/owlight-detective/game/art_src/painted/z2/fal_z2.py", "fal-ai/flux-general/inpainting",
-                        f"VP-STUDY-2 вид yaw {yaw:.0f} pitch {pitch:.0f} (глубина)", "0.079", od], input=json.dumps(p), text=True, capture_output=True)
+                        f"{os.environ.get('VPN','VP-STUDY-2')} вид yaw {yaw:.0f} pitch {pitch:.0f} (глубина)", "0.079", od], input=json.dumps(p), text=True, capture_output=True)
     print(r.stdout.strip()[-120:], r.stderr.strip()[-300:])
 e = np.asarray(Image.open(f"{od}/00.png").convert("RGB").resize((S, S)), np.float32)
 wgt = ndimage.gaussian_filter(mb.astype(np.float32), 8) * mb
