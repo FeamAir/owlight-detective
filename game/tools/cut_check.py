@@ -58,7 +58,8 @@ DEFAULTS = {
     "texture_min": 0.5,
     "band_max_deg": 4.0,
     "band_fill": 0.4,
-    "margin_deg": 3.5,        # away from every blockout mesh that is not sky / crown
+    "grain_max": 2.0,
+    "margin_deg": 1.5,        # away from every blockout mesh that is not sky / crown
     "pitch_max": 70.0,
     "frames": True,
     "frame_step_deg": 15.0,
@@ -89,14 +90,15 @@ def allowed_mask(G: pg.Geo, margin_deg: float, width: int) -> np.ndarray:
     return ~near
 
 
-def plain_map(img: np.ndarray, c: dict) -> np.ndarray:
-    """Smooth parts of the painting (sky): mean |∇L| over 5×5 below smooth_max, specks removed."""
+def plain_map(img: np.ndarray, c: dict):
+    """Smooth parts of the painting (sky): mean |∇L| over 5×5 below smooth_max, specks removed; and |∂L/∂x|,
+    |∂L/∂y| (the grain of the texture: bark runs along the trunk, a crown has no direction)."""
     L = pg.srgb_to_lab(img)[..., 0]
     gx = np.abs(np.diff(L, axis=1, append=L[:, -1:]))
     gy = np.abs(np.diff(L, axis=0, append=L[-1:]))
     T = ndimage.uniform_filter(gx + gy, 5)
     pl = T < float(c["smooth_max"])
-    return ndimage.binary_opening(pl, np.ones((3, 3), bool))
+    return ndimage.binary_opening(pl, np.ones((3, 3), bool)), gx.astype(np.float32), gy.astype(np.float32)
 
 
 def borders(pl: np.ndarray, wrap: bool):
@@ -203,8 +205,9 @@ def _side_frac(M: np.ndarray, ln: dict, off0: int, off1: int, wrap: bool) -> flo
     return float(M[ys[:, None], idx].mean())
 
 
-def check_lines(pl: np.ndarray, ok: np.ndarray, ppd: float, c: dict, wrap: bool) -> list[dict]:
-    """The cuts of one image (equirect or frame): plain map pl, allowed area ok, pixels per degree ppd."""
+def check_lines(pm, ok: np.ndarray, ppd: float, c: dict, wrap: bool) -> list[dict]:
+    """The cuts of one image (equirect or frame): plain_map pm, allowed area ok, pixels per degree ppd."""
+    pl, gx, gy = pm
     a, b = borders(pl, wrap)
     a &= ok
     b &= ok
@@ -226,8 +229,12 @@ def check_lines(pl: np.ndarray, ok: np.ndarray, ppd: float, c: dict, wrap: bool)
                 f = _side_frac(o, ln, -sgn * off, -sgn * off, wrap)
                 f = max(f, _side_frac(o, ln, -sgn * (off - 1), -sgn * (off + 1), wrap))
                 ln["band"] = max(ln["band"], f)
+            # the grain on the texture side: bark (a trunk, a pole) has its strokes along the line
+            gxs = _side_frac(gx, ln, -sgn * 2, -sgn * side, wrap)
+            gys = _side_frac(gy, ln, -sgn * 2, -sgn * side, wrap)
+            ln["grain"] = gxs / max(gys, 1e-3)
             ln["cut"] = (ln["plain"] >= float(c["plain_min"]) and ln["texture"] >= float(c["texture_min"])
-                         and ln["band"] < float(c["band_fill"]))
+                         and ln["band"] < float(c["band_fill"]) and ln["grain"] <= float(c["grain_max"]))
             out.append(ln)
     return [o for o in out if o["cut"]]
 
@@ -348,32 +355,45 @@ def report_lines(res: dict) -> list[str]:
     out = []
     for k in res["cuts"]:
         out.append(f"  {'BAD ' if k['bad'] else 'expl'} {k['vp']:11s} yaw {k['yaw']:5.1f}° pitch {k['pitch_bot']:+5.1f}"
-                   f"…{k['pitch_top']:+5.1f}° длина {k['len_deg']:4.1f}°, скачок {k['step']:4.1f}, "
-                   f"резкость {k['sharp']:.2f}, полоса {k['band']:.2f}; виды: {len(k['views'])}"
+                   f"…{k['pitch_top']:+5.1f}° длина {k['len_deg']:4.1f}° ({k['kind']}), попаданий {k['fill'] * 100:.0f}%, "
+                   f"отклонение {k['resid']:.1f} px, полоса {k['band']:.2f}, волокно {k['grain']:.2f}; виды: {len(k['views'])}"
                    f" ({k['views'][0]}{', …' if len(k['views']) > 1 else ''})")
     return out
 
 
 def sheet(res: dict, out: Path, only_bad: bool = True, limit: int = 30) -> int:
-    """A crop of the equirect around every cut, the line drawn in red beside it (not over it)."""
+    """Every cut as the player sees it: the Pannini view turned to the cut (its middle at the screen centre), a crop
+    of 30° × 30°, red ticks on both sides of the line's ends (the line itself is left clean)."""
     cells = []
     for k in res["cuts"]:
         if only_bad and not k["bad"]:
             continue
         P = res["_P"][k["vp"]]
-        H, W = P.shape[:2]
-        x, _ = pg.angles_to_pix(k["yaw"], 0, W)
-        _, ya = pg.angles_to_pix(0, k["pitch_top"], W)
-        _, yb = pg.angles_to_pix(0, k["pitch_bot"], W)
-        m = int(4 * W / 360)
-        y0, y1 = max(0, int(ya) - m), min(H, int(yb) + m)
-        cols = np.arange(int(x) - m, int(x) + m) % W
-        crop = P[y0:y1][:, cols].astype(np.uint8).copy()
-        crop[int(ya) - y0:int(yb) - y0, max(0, m - 12):max(1, m - 10)] = (255, 0, 0)
-        im = Image.fromarray(crop)
-        im.thumbnail((300, 300))
-        cells.append((im, f"{k['vp']} yaw {k['yaw']:.0f}", f"pitch {k['pitch_bot']:+.0f}…{k['pitch_top']:+.0f}°",
-                      k["bad"]))
+        pm = (k["pitch_top"] + k["pitch_bot"]) / 2.0
+        cam_p = float(k.get("cam", (0.0, 0.0))[1]) if k.get("cam") else 0.0
+        d = pv.view_dirs(k["yaw"], cam_p, scale=0.5)
+        img = pv.sample(P, d)
+        Hh, Ww = img.shape[:2]
+        ppd = Hh / pv.VFOV
+        dt = pv.dir_from(np.array([k["yaw"]]), np.array([k["pitch_top"]]))
+        db = pv.dir_from(np.array([k["yaw"]]), np.array([k["pitch_bot"]]))
+        xt, yt = pv.dir_to_screen(dt, k["yaw"], cam_p, scale=0.5)
+        xb, yb = pv.dir_to_screen(db, k["yaw"], cam_p, scale=0.5)
+        cx, cy = Ww / 2.0, (float(yt[0]) + float(yb[0])) / 2.0 if np.isfinite(yt[0]) else Hh / 2.0
+        half = int(15 * ppd)
+        x0, x1 = int(max(0, cx - half)), int(min(Ww, cx + half))
+        y0, y1 = int(max(0, cy - half)), int(min(Hh, cy + half))
+        im = np.clip(img, 0, 255).astype(np.uint8).copy()
+        for (xx, yy) in ((xt[0], yt[0]), (xb[0], yb[0])):
+            if np.isfinite(xx) and np.isfinite(yy):
+                xi, yi = int(round(xx)), int(np.clip(round(yy), 1, Hh - 2))
+                for side in (-1, 1):
+                    xa, xb_ = sorted((xi + side * 6, xi + side * 18))
+                    im[yi - 1:yi + 2, max(0, xa):min(Ww, xb_)] = (255, 0, 0)
+        crop = Image.fromarray(im[y0:y1, x0:x1])
+        crop.thumbnail((300, 300))
+        cells.append((crop, f"{k['vp']} yaw {k['yaw']:.0f} pitch {k['pitch_bot']:+.0f}…{k['pitch_top']:+.0f}",
+                      f"{k['len_deg']:.0f}° {k['kind']}, вид pitch {cam_p:+.0f}", k["bad"]))
         if len(cells) >= limit:
             break
     return om.write_sheet(cells, out)

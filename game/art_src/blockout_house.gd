@@ -45,7 +45,7 @@ const KIT_PANEL := Color("#7F8E8F")
 const KIT_FLOOR := Color("#8E8578")
 const STUDY_WALL := Color("#3A2A20")
 const STUDY_FLOOR := Color("#3E3024")
-const STUDY_RUG := Color("#4A5234")
+const STUDY_RUG := Color("#5A2C24")             # 06.12: deep madder-red carpet (was green)
 const CORR_WALL := Color("#7A7266")
 const CORR_RUNNER := Color("#4A3A2C")
 const CORE := Color("#5A5048")
@@ -120,7 +120,7 @@ const ROOMS := {
 const VP_POS := {
 	"VP-HALL-1": Vector2(0.0, -74.6), "VP-CORR-1": Vector2(10.0, -59.4), "VP-LIV-1": Vector2(-6.5, -82.3),
 	"VP-LIV-2": Vector2(-11.8, -81.0), "VP-DIN-1": Vector2(-6.2, -75.2), "VP-KIT-1": Vector2(-7.4, -61.3),
-	"VP-STUDY-1": Vector2(12.4, -51.5), "VP-STUDY-2": Vector2(11.6, -47.4),
+	"VP-STUDY-1": Vector2(12.8, -51.0), "VP-STUDY-2": Vector2(11.6, -47.4),
 }
 const MARK_PITCH := -24.0       # QA 30.11 M9: a mark and its label are on screen at pitch 0 when facing it
 const MARK_FLOOR_DIST := 3.45    # a floor mark this far is at ≈ −24°
@@ -1749,24 +1749,26 @@ func _study() -> void:
 	_omni(Vector3(13.0, F + 2.3, -51.0), Color("#D8C9B4"), 0.9, 9.0, false)                            # fill (darkest room)
 	_omni(Vector3(12.0, F + 2.2, -55.0), Color("#D8C9B4"), 0.5, 5.0, false)
 	# bookcases: N wall and the tower wall (the future cabinet-door), books as blocks
-	_bookcase(Vector3(13.9, F, -57.0 + TI * 0.5 + 0.2), 3.4, 2.4, 180.0, 11)
+	# spec v2.1-B (one viewpoint): N wall from W to E — corridor door, safe, bookcase, adjoining door
+	_bookcase(Vector3(13.45, F, -57.0 + TI * 0.5 + 0.2), 2.6, 2.4, 180.0, 11)
 	_bookcase(Vector3(10.0 + 0.21, F, -53.75), 4.2, 2.6, 90.0, 12)
-	anchor("HS-STUDY-BOOKCASE", Vector3(10.25, F + 1.4, -53.75), ["VP-STUDY-2"], 0.9)
+	anchor("HS-STUDY-BOOKCASE", Vector3(10.25, F + 1.4, -53.75), ["VP-STUDY-1", "VP-STUDY-2"], 0.9)
 	# the adjoining door to the secretary (П26): its own brass plate, locked
 	_casing("z", -57.0, 15.6, 0.9, 2.2, TI * 0.5, WALNUT.darkened(0.25))
 	_obj = "secretary_door"
 	box(Vector3(15.6, F + 1.1, -57.0 + TI * 0.5 + 0.03), Vector3(0.88, 2.18, 0.05), WALNUT.darkened(0.05), 0.0, false)
 	_keyhole(Vector3(15.9, F + 1.05, -57.0 + TI * 0.5 + 0.06), 180.0)
 	_obj = ""
-	anchor("HS-STUDY-ADJDOOR", Vector3(15.6, F + 1.1, -57.0 + TI * 0.5 + 0.05), ["VP-STUDY-2"], 0.55)
-	# safe (code — act II): iron box with a brass dial on the W wall south of the tower
-	var sf := Vector3(9.0 + TX + 0.3, F, -50.2)
+	anchor("HS-STUDY-ADJDOOR", Vector3(15.6, F + 1.1, -57.0 + TI * 0.5 + 0.05), ["VP-STUDY-1", "VP-STUDY-2"], 0.55)
+	# safe (code — act II): iron box with a brass dial on the N wall between the corridor door and the bookcase
+	# (spec v2.1-B: north side of VP-STUDY-1), its door facing south into the room
+	var sf := Vector3(11.35, F, -57.0 + TI * 0.5 + 0.32)
 	_obj = "safe"
-	box(sf + Vector3(0, 0.45, 0), Vector3(0.58, 0.9, 0.62), IRON.lightened(0.06))
-	disc(sf + Vector3(0.3, 0.55, 0), 0.07, 0.02, 90.0, BRASS)
-	box(sf + Vector3(0.3, 0.35, 0.15), Vector3(0.02, 0.04, 0.1), BRASS, 0.0, false)
+	box(sf + Vector3(0, 0.45, 0), Vector3(0.62, 0.9, 0.58), IRON.lightened(0.06))
+	disc(sf + Vector3(0, 0.55, 0.3), 0.07, 0.02, 0.0, BRASS)
+	box(sf + Vector3(-0.15, 0.35, 0.3), Vector3(0.1, 0.04, 0.02), BRASS, 0.0, false)
 	_obj = ""
-	anchor("HS-STUDY-SAFE", sf + Vector3(0.31, 0.5, 0), ["VP-STUDY-2"], 0.45)
+	anchor("HS-STUDY-SAFE", sf + Vector3(0, 0.5, 0.31), ["VP-STUDY-1", "VP-STUDY-2"], 0.45)
 	# the alcove SE: arch with curtains, the untouched bed, a coat on the hook (new world fact, writer.md)
 	var al_x := 13.4
 	box(Vector3(al_x, F + 2.75, -46.2), Vector3(0.14, 0.9, 3.9), STUDY_WALL.darkened(0.1), 0.0, false)        # arch lintel
@@ -1783,7 +1785,7 @@ func _study() -> void:
 	for hz in [-47.1, -46.8]:
 		box(Vector3(17.0 - TX - 0.07, F + 1.73, hz), Vector3(0.1, 0.03, 0.03), BRASS, 0.0, false, 0.1)
 	_obj = ""
-	anchor("HS-STUDY-ALCOVE", Vector3(15.3, F + 0.9, -45.6), ["VP-STUDY-2"], 1.0)
+	anchor("HS-STUDY-ALCOVE", Vector3(15.3, F + 0.9, -45.6), ["VP-STUDY-1", "VP-STUDY-2"], 1.0)
 	_lamp_shade(Vector3(16.55, F + 1.3, -44.75), Vector3(0.14, 0.16, 0.14), 2.2)
 	_omni(Vector3(16.2, F + 1.45, -45.0), WARM, 1.0, 3.5, false)
 	_spot(Vector3(13.0, C - 0.15, -46.0), Vector3(15.6, F + 0.5, -45.6), WARM, 4.5, 38.0, true, 5.5)   # the bed on the light
@@ -1798,7 +1800,61 @@ func _study() -> void:
 	_mark("VP-STUDY-1", "VP-CORR-1", Vector2(10.0, -57.0))
 	_mark("VP-STUDY-1", "VP-STUDY-2", VP_POS["VP-STUDY-2"])
 	_mark("VP-STUDY-2", "VP-STUDY-1", VP_POS["VP-STUDY-1"])
-	anchor("HS-STUDY-TERRACE", Vector3(9.0 + TX + 0.05, F + 1.0, -47.3), ["VP-STUDY-2"], 0.8)
+	anchor("HS-STUDY-TERRACE", Vector3(9.0 + TX + 0.05, F + 1.0, -47.3), ["VP-STUDY-1", "VP-STUDY-2"], 0.8)
+	_study_living()
+
+
+## The «lived-in» study (owner 06.12, designer.md 2.2): things of plain life around the puzzle objects, all of them
+## more than 10° from the touch zones of VP-STUDY-1 and none from the v2.1-D list (no clocks, no owls, no dates,
+## no letters, the plaid only folded on the armrest).
+func _study_living() -> void:
+	# reading corner on the W wall between the tower and the terrace door: wing armchair, side table, floor lamp
+	var ac := Vector3(9.0 + TX + 0.55, F, -50.0)
+	var ab := Basis(Vector3.UP, deg_to_rad(-90.0))
+	var lth := LEATHER.darkened(0.1)
+	obox(ac + Vector3(0, 0.25, 0), Vector3(0.78, 0.5, 0.78), ab, _mat(lth))                                  # seat block
+	obox(ac + ab * Vector3(0, 0.75, 0.34), Vector3(0.78, 0.95, 0.14), ab, _mat(lth))                          # back
+	for s_ in [-1.0, 1.0]:
+		obox(ac + ab * Vector3(s_ * 0.36, 0.6, 0.0), Vector3(0.12, 0.3, 0.76), ab, _mat(lth))              # arms
+	obox(ac + ab * Vector3(0.36, 0.77, 0.0), Vector3(0.18, 0.06, 0.5), ab, _mat(Color("#6B5A3E")))         # folded plaid
+	var st := Vector3(9.0 + TX + 0.45, F, -51.0)
+	cyl(st, 0.03, 0.6, WALNUT, false, 8)
+	cyl(st + Vector3(0, 0.6, 0), 0.24, 0.03, WALNUT.lightened(0.05), false, 20)
+	obox(st + Vector3(0.02, 0.66, 0.02), Vector3(0.16, 0.05, 0.22), Basis.IDENTITY, _mat(Color("#3E4A5A")))  # a book
+	var fl := Vector3(9.0 + TX + 0.35, F, -49.2)
+	cyl(fl, 0.13, 0.03, BRASS.darkened(0.35), false, 12)
+	cyl(fl, 0.015, 1.45, BRASS.darkened(0.35), false, 6)
+	cyl(fl + Vector3(0, 1.42, 0), 0.2, 0.26, Color("#E8C89A"), false, 16, 0.12)
+	_lamp_shade(fl + Vector3(0, 1.5, 0), Vector3(0.18, 0.1, 0.18), 1.6)
+	_omni(fl + Vector3(0.1, 1.45, 0), WARM, 0.9, 3.5, false)
+	# E wall north of the desk: a landscape in a heavy gilt frame; the window gets heavy curtains
+	box(Vector3(17.0 - TX - 0.03, F + 1.85, -54.6), Vector3(0.05, 0.75, 1.0), BRASS.darkened(0.25), 0.0, false)
+	box(Vector3(17.0 - TX - 0.06, F + 1.85, -54.6), Vector3(0.02, 0.6, 0.85), Color("#4E5A3E"), 0.0, false)
+	for cz in [-52.25, -50.75]:
+		box(Vector3(17.0 - TX - 0.08, F + 1.65, cz), Vector3(0.08, 2.9, 0.42), Color("#4A2622"), 0.0, false)
+	box(Vector3(17.0 - TX - 0.1, F + 3.12, -51.5), Vector3(0.06, 0.12, 2.0), WALNUT, 0.0, false)              # pelmet
+	# S wall west of the alcove: chest of drawers with a decanter on a tray and two framed prints above
+	var ch := Vector3(11.2, F, -44.0 - TX - 0.25)
+	box(ch + Vector3(0, 0.45, 0), Vector3(1.2, 0.9, 0.48), WALNUT.lightened(0.04))
+	for k in 3:
+		box(ch + Vector3(0, 0.18 + k * 0.26, -0.245), Vector3(1.1, 0.2, 0.01), WALNUT.lightened(0.1), 0.0, false)
+	box(ch + Vector3(-0.2, 0.91, 0), Vector3(0.45, 0.015, 0.3), BRASS.darkened(0.2), 0.0, false)
+	cyl(ch + Vector3(-0.25, 0.92, 0), 0.06, 0.22, Color("#8A5A3A"), false, 12, 0.03)                          # decanter
+	cyl(ch + Vector3(-0.08, 0.92, 0.02), 0.03, 0.08, Color("#C8C8C0"), false, 10)                            # glass
+	for px_ in [10.75, 11.65]:
+		box(Vector3(px_, F + 1.75, -44.0 - TX - 0.03), Vector3(0.5, 0.62, 0.04), WALNUT.darkened(0.1), 0.0, false)
+		box(Vector3(px_, F + 1.75, -44.0 - TX - 0.055), Vector3(0.4, 0.5, 0.01), Color("#C9BB98"), 0.0, false)
+	# a pendant lamp in the middle of the ceiling (warm, low) and two sconces by the bookcase
+	var pl := Vector3(12.9, C, -50.6)
+	cyl(pl + Vector3(0, -0.6, 0), 0.008, 0.6, BRASS.darkened(0.3), false, 6)
+	cyl(pl + Vector3(0, -0.82, 0), 0.25, 0.22, Color("#D9B98A"), false, 16, 0.1)
+	_lamp_shade(pl + Vector3(0, -0.86, 0), Vector3(0.2, 0.06, 0.2), 1.4)
+	_omni(pl + Vector3(0, -0.95, 0), WARM, 0.8, 7.0, false)
+	for sx_ in [11.95, 14.95]:
+		var sc := Vector3(sx_, F + 2.0, -57.0 + TI * 0.5 + 0.1)
+		box(sc, Vector3(0.08, 0.14, 0.05), BRASS.darkened(0.2), 0.0, false)
+		_lamp_shade(sc + Vector3(0, 0.12, 0.1), Vector3(0.12, 0.12, 0.12), 1.8)
+		_omni(sc + Vector3(0, 0.12, 0.2), WARM, 0.5, 2.5, false)
 
 
 # ------------------------------------------------------------------ closed rooms (their floors for door views)
@@ -2198,6 +2254,6 @@ func _house_closeups() -> void:
 	hcu("cu_study_cup", dk + Vector3(-0.55, 1.05, 0.44), dk + Vector3(-0.12, 0.82, 0.44), 34.0, ["study"], "VP-STUDY-1")
 	hcu("cu_study_drawer", dk + Vector3(-1.05, 1.25, 0.15), dk + Vector3(-0.72, 0.55, 0.15), 44.0, ["study"], "state:drawer_open")
 	hcu("cu_study_alcove", Vector3(12.0, F + 1.6, -46.8), Vector3(15.4, F + 0.8, -45.6), 56.0, ["study"], "VP-STUDY-2")
-	hcu("cu_study_safe", Vector3(11.0, F + 1.0, -50.2), Vector3(9.65, F + 0.5, -50.2), 44.0, ["study"], "VP-STUDY-2")
+	hcu("cu_study_safe", Vector3(11.55, F + 1.05, -55.05), Vector3(11.35, F + 0.5, -56.6), 44.0, ["study"], "VP-STUDY-1")
 	hcu("cu_corr_studydoor", Vector3(10.0, F + 1.4, -59.2), Vector3(10.0, F + 1.15, -57.1), 50.0, ["corr"], "VP-CORR-1")
 	hcu("cu_corr_felixdoor", Vector3(9.55, F + 1.25, -61.6), Vector3(10.86, F + 0.9, -61.6), 56.0, ["corr"], "VP-CORR-1")
