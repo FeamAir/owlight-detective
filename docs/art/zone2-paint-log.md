@@ -240,6 +240,19 @@
 | 232 | 12-06 19:38 | `fal-ai/flux/dev` | VP-LIV-1 текстура rose | 1 | 0.030 | 12.707 | ok → tx_rose/ (1 файл.) |
 | 233 | 12-06 19:38 | `fal-ai/flux/dev` | VP-LIV-1 текстура frieze | 1 | 0.030 | 12.737 | ok → tx_frieze/ (1 файл.) |
 | 234 | 12-06 20:09 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 319 pitch -21 (глубина) | 1 | 0.079 | 12.816 | ok → v_fb1.d/ (1 файл.) |
+| 235 | 12-09 10:12 | `fal-ai/flux/dev` | VP-LIV-1 текстура portrait | 1 | 0.030 | 12.846 | ok → tx_portrait/ (1 файл.) |
+| 236 | 12-09 10:12 | `fal-ai/flux/dev` | VP-LIV-1 текстура still | 1 | 0.030 | 12.876 | ok → tx_still/ (1 файл.) |
+| 237 | 12-09 10:20 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 135 pitch -26 (глубина) | 1 | 0.079 | 12.955 | ok → w_ch2.d/ (1 файл.) |
+| 238 | 12-09 10:20 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 167 pitch -18 (глубина) | 1 | 0.079 | 13.034 | ok → w_plant.d/ (1 файл.) |
+| 239 | 12-09 10:20 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 55 pitch 2 (глубина) | 1 | 0.079 | 13.113 | ok → w_book.d/ (1 файл.) |
+| 240 | 12-09 10:20 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 35 pitch -32 (глубина) | 1 | 0.079 | 13.192 | ok → w_ch1.d/ (1 файл.) |
+| 241 | 12-09 10:21 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 232 pitch -24 (глубина) | 1 | 0.079 | 13.271 | ok → w_sofa.d/ (1 файл.) |
+| 242 | 12-09 10:21 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 318 pitch -8 (глубина) | 1 | 0.079 | 13.350 | ok → w_fire.d/ (1 файл.) |
+| 243 | 12-09 10:22 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 167 pitch -18 (глубина) | 1 | 0.079 | 13.429 | ok → w_plantb.d/ (1 файл.) |
+| 244 | 12-09 10:22 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 232 pitch -24 (глубина) | 1 | 0.079 | 13.508 | ok → w_sofab.d/ (1 файл.) |
+| 245 | 12-09 10:22 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 318 pitch -8 (глубина) | 1 | 0.079 | 13.587 | ok → w_fireb.d/ (1 файл.) |
+| 246 | 12-09 10:22 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 318 pitch -8 (глубина) | 1 | 0.079 | 13.666 | ok → w_firec.d/ (1 файл.) |
+| 247 | 12-09 10:22 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 135 pitch -26 (глубина) | 1 | 0.079 | 13.745 | ok → w_ch2b.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
