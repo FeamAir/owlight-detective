@@ -258,6 +258,7 @@
 | 250 | 12-09 10:55 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 167 pitch -18 (глубина) | 1 | 0.079 | 13.982 | ошибка: HTTP Error 403: Forbidden |
 | 251 | 12-09 10:55 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 167 pitch -18 (глубина) | 1 | 0.079 | 14.061 | ошибка: HTTP Error 403: Forbidden |
 | 252 | 12-09 10:56 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 167 pitch -18 (глубина) | 1 | 0.079 | 14.140 | ошибка: HTTP Error 403: Forbidden |
+| 253 | 12-09 12:14 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 156 pitch -32 (глубина) | 1 | 0.079 | 14.219 | ok → w_plant.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
