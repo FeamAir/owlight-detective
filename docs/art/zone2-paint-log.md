@@ -279,6 +279,19 @@
 | 271 | 12-09 13:01 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 81 pitch -15 (глубина) | 1 | 0.079 | 15.494 | ok → w_north3.d/ (1 файл.) |
 | 272 | 12-09 13:05 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 268 pitch 14 (глубина) | 1 | 0.079 | 15.573 | ok → w_hood.d/ (1 файл.) |
 | 273 | 12-09 13:05 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 78 pitch -32 (глубина) | 1 | 0.079 | 15.652 | ok → w_top.d/ (1 файл.) |
+| 274 | 12-09 13:46 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 332 pitch -22 (глубина) | 1 | 0.079 | 15.731 | ok → w_table2.d/ (1 файл.) |
+| 275 | 12-09 13:46 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 339 pitch -2 (глубина) | 1 | 0.079 | 15.810 | ok → w_dresser2.d/ (1 файл.) |
+| 276 | 12-09 13:46 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 316 pitch 9 (глубина) | 1 | 0.079 | 15.889 | ok → w_herbs2.d/ (1 файл.) |
+| 277 | 12-09 13:46 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 315 pitch -3 (глубина) | 1 | 0.079 | 15.968 | ok → w_sink2.d/ (1 файл.) |
+| 278 | 12-09 13:47 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 248 pitch -40 (глубина) | 1 | 0.079 | 16.047 | ok → w_coal.d/ (1 файл.) |
+| 279 | 12-09 13:48 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 332 pitch -22 (глубина) | 1 | 0.079 | 16.126 | ok → w_table3_511.d/ (1 файл.) |
+| 280 | 12-09 13:48 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 332 pitch -22 (глубина) | 1 | 0.079 | 16.205 | ok → w_table3_512.d/ (1 файл.) |
+| 281 | 12-09 13:49 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 248 pitch -40 (глубина) | 1 | 0.079 | 16.284 | ok → w_coal2.d/ (1 файл.) |
+| 282 | 12-09 13:50 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 336 pitch -20 (глубина) | 1 | 0.079 | 16.363 | ok → w_table4.d/ (1 файл.) |
+| 283 | 12-09 13:51 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 332 pitch -22 (глубина) | 1 | 0.079 | 16.442 | ошибка: HTTP Error 422: Unprocessable Entity |
+| 284 | 12-09 13:51 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 332 pitch -22 (глубина) | 1 | 0.079 | 16.521 | ok → w_table5_531.d/ (1 файл.) |
+| 285 | 12-09 13:52 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 331 pitch -20 (глубина) | 1 | 0.079 | 16.600 | ok → w_table6_542.d/ (1 файл.) |
+| 286 | 12-09 13:52 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 331 pitch -20 (глубина) | 1 | 0.079 | 16.679 | ok → w_table6_541.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
