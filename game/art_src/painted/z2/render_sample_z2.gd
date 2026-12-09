@@ -1,5 +1,6 @@
 extends SceneTree
-## zone 2 study (z2) copy of r5/render_sample.gd + an exact distance pass «dist». r8 artist copy of render_guides.gd with --eye=x;y;z (free camera for object samples).
+## zone 2 study (z2) copy of r5/render_sample.gd + an exact distance pass «dist» (format 2, distcode.py; checked on a
+## known wall before rendering). r8 artist copy of render_guides.gd with --eye=x;y;z (free camera for object samples).
 ## Art pilot 02 (brief 34): the blockout as the SKELETON of an AI-painted panorama. For one viewpoint, a set of
 ## perspective views (pano yaw / pitch / fov, square) is rendered in three passes:
 ##   <out>/<VP>_v<k>_beauty.png  the blockout with the panorama's lights (composition, light direction)
@@ -129,7 +130,14 @@ func _run() -> void:
 	var depth := _depth_mat()
 	var normal := _normal_mat()
 	var dist := _dist_mat()
-	var meta := {"vp": vp_id, "heading": heading, "px": px, "pw": pw if pw > 0 else px, "far_m": far_m, "views": [], "ids": {}}
+	var meta := {"vp": vp_id, "heading": heading, "px": px, "pw": pw if pw > 0 else px, "far_m": far_m, "views": [], "ids": {},
+			"dist_code": DIST_CODE}
+	# the dist pass must read a known wall back within 2 cm on this renderer before anything is rendered
+	for pair in await dist_selfcheck(root, far_m, [0.5, 0.75, 1.0, 3.0, far_m * 0.8]):
+		if absf(float(pair[1]) - float(pair[0])) >= 0.02:
+			push_error("dist pass: a wall at %.3f m reads %.3f m (≥ 2 cm off) — not rendering" % [pair[0], pair[1]])
+			quit(1)
+			return
 	for oid in ids:
 		meta["ids"][oid] = (Closeups.id_color(ids[oid]) as Color).to_html(false)
 	for k in views.size():
@@ -192,21 +200,89 @@ static func _crown(g: GeometryInstance3D) -> bool:
 	return sc >= 2.0 and sc <= 8.0
 
 
-## z2 (zone 2 study reference): exact radial distance, 16 bit in R (coarse) + G (fine), metres / far_m.
+## z2 (zone 2 study reference): exact radial distance, format 2 (painted/z2/distcode.py decodes it).
+## The opengl3 renderer does not write dark codes as is: unshaded ALBEDO code 1…56 comes out 0…55 (1…7 → 0), only
+## 57…255 are exact (measured 09.12). Format 1 put the coarse byte below 57 for anything nearer than ~3 m — the study's
+## floor and walls came out ~0.2 m too near. Format 2: both bytes in 64…255, base N = 191:
+##   R = 64 + hi, G = 64 + lo, B = 128 (format mark); d = (hi + lo / N) / N · far_m  (step 0.4 mm at far 14).
+## Background stays black (R < 64 — no geometry).
+const DIST_CODE := 2
+const DIST_BASE := 64
+const DIST_N := 191
+const DIST_MARK := 128
+
+
 func _dist_mat() -> ShaderMaterial:
+	return dist_material(far_m)
+
+
+static func dist_material(far: float) -> ShaderMaterial:
 	var sh := Shader.new()
 	sh.code = """shader_type spatial;
 render_mode unshaded, fog_disabled, cull_disabled;
 uniform float far_m = 14.0;
-vec3 lin(vec3 c) { return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c)); }
 void fragment() {
-	float v = clamp(length(VERTEX) / far_m, 0.0, 0.99999) * 255.0;
-	float hi = floor(v);
-	float lo = floor(fract(v) * 255.0 + 0.5);
-	ALBEDO = vec3(hi / 255.0, lo / 255.0, 0.0);   // the compatibility renderer writes unshaded albedo as is
+	float x = clamp(length(VERTEX) / far_m, 0.0, 0.99999) * %d.0;
+	float hi = floor(x);
+	float lo = floor(fract(x) * %d.0 + 0.5);
+	ALBEDO = vec3((%d.0 + hi) / 255.0, (%d.0 + lo) / 255.0, %d.0 / 255.0);
 }
-"""
+""" % [DIST_N, DIST_N, DIST_BASE, DIST_BASE, DIST_MARK]
 	var m := ShaderMaterial.new()
 	m.shader = sh
-	m.set_shader_parameter("far_m", far_m)
+	m.set_shader_parameter("far_m", far)
 	return m
+
+
+## Byte codes of a dist pixel → metres (distcode.decode); −1 for the background / a non-format-2 pixel.
+static func dist_decode(r8: int, g8: int, b8: int, far: float) -> float:
+	if r8 < DIST_BASE or b8 != DIST_MARK:
+		return -1.0
+	return (float(r8 - DIST_BASE) + float(g8 - DIST_BASE) / DIST_N) / DIST_N * far
+
+
+## Known walls straight ahead at the given distances, rendered with the dist pass in a SubViewport of its own:
+## returns [[distance, decoded], …] (the centre pixel). The render run checks it before the views (< 2 cm, else quit 1);
+## test_dist_pass.gd runs it on its own.
+static func dist_selfcheck(parent: Node, far: float, distances: Array) -> Array:
+	var sv := SubViewport.new()
+	sv.size = Vector2i(64, 64)
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	sv.own_world_3d = true
+	sv.msaa_3d = Viewport.MSAA_DISABLED
+	parent.add_child(sv)
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color.BLACK
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	var we := WorldEnvironment.new()
+	we.environment = env
+	sv.add_child(we)
+	var cam := Camera3D.new()
+	cam.near = 0.05
+	cam.far = 500.0
+	cam.fov = 60.0
+	sv.add_child(cam)
+	cam.make_current()
+	var wall := MeshInstance3D.new()
+	var pm := PlaneMesh.new()
+	pm.size = Vector2(50, 50)
+	pm.orientation = PlaneMesh.FACE_Z
+	wall.mesh = pm
+	wall.material_override = dist_material(far)
+	sv.add_child(wall)
+	var out: Array = []
+	for dd in distances:
+		var dist := float(dd)
+		wall.position = Vector3(0, 0, -dist)
+		for i in 3:
+			await RenderingServer.frame_post_draw
+		var img := sv.get_texture().get_image()
+		img.convert(Image.FORMAT_RGB8)
+		# the four centre pixels are off-axis by half a pixel: their true distance is dist / cos(half-pixel angle)
+		var c := img.get_pixel(32, 32)
+		var half := atan(tan(deg_to_rad(cam.fov) * 0.5) / 32.0 * 0.5)
+		var truth := dist / cos(half) / cos(half)
+		out.append([truth, dist_decode(roundi(c.r * 255.0), roundi(c.g * 255.0), roundi(c.b * 255.0), far)])
+	sv.queue_free()
+	return out

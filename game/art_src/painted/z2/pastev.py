@@ -13,8 +13,9 @@ ids = np.asarray(Image.open(f"{pre}_id.png").convert("RGB"), np.int32)
 m = np.zeros((S, S), bool)
 for hx in sp.get("ids", []):
     c = np.array([int(hx[i:i + 2], 16) for i in (0, 2, 4)]); m |= np.abs(ids - c).max(-1) <= 2
-dd = np.asarray(Image.open(f"{pre}_dist.png").convert("RGB"), np.float32)
-dist = (dd[..., 0] + dd[..., 1] / 255) / 255 * far
+sys.path.insert(0, "/home/user/owlight-detective/game/art_src/painted/z2")
+import distcode   # format 2 (exact near the eye) and the old format 1
+dist = distcode.decode(np.asarray(Image.open(f"{pre}_dist.png").convert("RGB")), far, meta)
 f = (S / 2) / math.tan(math.radians(v["fov"] / 2))
 xs = (np.arange(S) + 0.5 - S / 2) / f
 X, Y = np.meshgrid(xs, -xs)
