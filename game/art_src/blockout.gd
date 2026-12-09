@@ -1107,8 +1107,8 @@ func _house() -> void:
 	_geo.add_child(porch_lamp)
 	# west (service) wing projects south; its SE corner has the downpipe and the rain barrel
 	box(Vector3(-10.25, 3.5, -62.5), Vector3(9.5, 7.0, 19.0), PLASTER.darkened(0.05))
-	gable(Vector3(-10.25, 7.0, -62.5), 19.6, 10.1, 5.0, SLATE, 0.0)          # r36: 45° roof, the south gable reads from the alley
-	box(Vector3(-10.25, 12.0, -54.15), Vector3(1.0, 3.0, 0.9), BRICK, 0.0, false)  # r36: chimney behind the south gable
+	gable(Vector3(-10.25, 7.0, -62.5), 19.6, 10.1, 7.0, SLATE, 0.0)          # r37: 54° roof, the east slope shows from the alley
+	box(Vector3(-10.25, 14.0, -57.45), Vector3(1.0, 3.0, 0.9), BRICK, 0.0, false)  # r37: chimney on the ridge, 4.5 m behind the gable
 	_window_col(-5.5, -70, -54, 2.4, 4, [1])
 	_window_row(-14.5, -6, -53.0, 2.4, 3, 180.0, [])
 	# downpipe + overflowing barrel (HS-ALLEY-BARREL)
