@@ -253,6 +253,8 @@
 | 245 | 12-09 10:22 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 318 pitch -8 (глубина) | 1 | 0.079 | 13.587 | ok → w_fireb.d/ (1 файл.) |
 | 246 | 12-09 10:22 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 318 pitch -8 (глубина) | 1 | 0.079 | 13.666 | ok → w_firec.d/ (1 файл.) |
 | 247 | 12-09 10:22 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 135 pitch -26 (глубина) | 1 | 0.079 | 13.745 | ok → w_ch2b.d/ (1 файл.) |
+| 248 | 12-09 10:43 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 322 pitch 12 (глубина) | 1 | 0.079 | 13.824 | ok → w_mtop102.d/ (1 файл.) |
+| 249 | 12-09 10:44 | `fal-ai/flux-general/inpainting` | VP-LIV-1 вид yaw 322 pitch 12 (глубина) | 1 | 0.079 | 13.903 | ok → w_mtop101.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
