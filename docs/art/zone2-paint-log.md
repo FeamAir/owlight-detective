@@ -292,6 +292,8 @@
 | 284 | 12-09 13:51 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 332 pitch -22 (глубина) | 1 | 0.079 | 16.521 | ok → w_table5_531.d/ (1 файл.) |
 | 285 | 12-09 13:52 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 331 pitch -20 (глубина) | 1 | 0.079 | 16.600 | ok → w_table6_542.d/ (1 файл.) |
 | 286 | 12-09 13:52 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 331 pitch -20 (глубина) | 1 | 0.079 | 16.679 | ok → w_table6_541.d/ (1 файл.) |
+| 287 | 12-09 13:58 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 342 pitch -13 (глубина) | 1 | 0.079 | 16.758 | ok → w_table8_551.d/ (1 файл.) |
+| 288 | 12-09 13:59 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 342 pitch -13 (глубина) | 1 | 0.079 | 16.837 | ok → w_table8_552.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
