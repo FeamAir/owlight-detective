@@ -263,6 +263,22 @@
 | 255 | 12-09 12:15 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 295 pitch -40 (глубина) | 1 | 0.079 | 14.377 | ok → w_cons2.d/ (1 файл.) |
 | 256 | 12-09 12:15 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 156 pitch -32 (глубина) | 1 | 0.079 | 14.456 | ok → w_plant2.d/ (1 файл.) |
 | 257 | 12-09 12:16 | `fal-ai/flux-general/inpainting` | VP-CORR-1 вид yaw 156 pitch -32 (глубина) | 1 | 0.079 | 14.535 | ok → w_plant3.d/ (1 файл.) |
+| 258 | 12-09 12:49 | `fal-ai/flux/dev` | VP-KIT-1 текстура plaster | 1 | 0.030 | 14.565 | ok → tx_plaster/ (1 файл.) |
+| 259 | 12-09 12:49 | `fal-ai/flux/dev` | VP-KIT-1 текстура tiles | 1 | 0.030 | 14.595 | ok → tx_tiles/ (1 файл.) |
+| 260 | 12-09 12:49 | `fal-ai/flux/dev` | VP-KIT-1 текстура flag | 1 | 0.030 | 14.625 | ok → tx_flag/ (1 файл.) |
+| 261 | 12-09 12:58 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 81 pitch -15 (глубина) | 1 | 0.079 | 14.704 | ok → w_north.d/ (1 файл.) |
+| 262 | 12-09 12:58 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 166 pitch -26 (глубина) | 1 | 0.079 | 14.783 | ok → w_corner.d/ (1 файл.) |
+| 263 | 12-09 12:58 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 332 pitch -14 (глубина) | 1 | 0.079 | 14.862 | ok → w_table.d/ (1 файл.) |
+| 264 | 12-09 12:59 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 326 pitch 0 (глубина) | 1 | 0.079 | 14.941 | ok → w_far.d/ (1 файл.) |
+| 265 | 12-09 12:59 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 274 pitch -10 (глубина) | 1 | 0.079 | 15.020 | ok → w_range.d/ (1 файл.) |
+| 266 | 12-09 12:59 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 326 pitch 0 (глубина) | 1 | 0.079 | 15.099 | ok → w_far2.d/ (1 файл.) |
+| 267 | 12-09 12:59 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 81 pitch -15 (глубина) | 1 | 0.079 | 15.178 | ok → w_north2.d/ (1 файл.) |
+| 268 | 12-09 12:59 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 274 pitch -10 (глубина) | 1 | 0.079 | 15.257 | ok → w_range2.d/ (1 файл.) |
+| 269 | 12-09 12:59 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 166 pitch -26 (глубина) | 1 | 0.079 | 15.336 | ok → w_corner2.d/ (1 файл.) |
+| 270 | 12-09 13:01 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 318 pitch 7 (глубина) | 1 | 0.079 | 15.415 | ok → w_herbs.d/ (1 файл.) |
+| 271 | 12-09 13:01 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 81 pitch -15 (глубина) | 1 | 0.079 | 15.494 | ok → w_north3.d/ (1 файл.) |
+| 272 | 12-09 13:05 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 268 pitch 14 (глубина) | 1 | 0.079 | 15.573 | ok → w_hood.d/ (1 файл.) |
+| 273 | 12-09 13:05 | `fal-ai/flux-general/inpainting` | VP-KIT-1 вид yaw 78 pitch -32 (глубина) | 1 | 0.079 | 15.652 | ok → w_top.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
