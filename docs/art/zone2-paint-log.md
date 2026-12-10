@@ -440,6 +440,42 @@
 | 432 | 12-10 22:59 | `fal-ai/flux-pro/kontext` | r8 B STUDY-1 rug kontext | 1 | 0.040 | 27.020 | ok → krg2_603/ (1 файл.) |
 | 433 | 12-10 23:00 | `fal-ai/flux-pro/kontext` | r8 B STUDY-1 bookcase top kontext | 1 | 0.040 | 27.060 | ok → kbc_612/ (1 файл.) |
 | 434 | 12-10 23:00 | `fal-ai/flux-pro/kontext` | r8 B STUDY-1 bookcase top kontext | 1 | 0.040 | 27.100 | ok → kbc_611/ (1 файл.) |
+| 435 | 12-10 23:00 | `fal-ai/flux-pro/kontext` | r8 B STUDY-1 rug corner kontext | 1 | 0.040 | 27.140 | ok → kbp_621/ (1 файл.) |
+| 436 | 12-10 23:03 | `fal-ai/flux-general/image-to-image` | Раунд 8: гостиная целиком img2img (s0.72) | 1 | 0.157 | 27.297 | ok → t72.d/ (1 файл.) |
+| 437 | 12-10 23:04 | `fal-ai/flux-general/image-to-image` | Раунд 8: гостиная целиком img2img (s0.6) | 1 | 0.157 | 27.454 | ok → t60.d/ (1 файл.) |
+| 438 | 12-10 23:04 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext тест | 1 | 0.040 | 27.494 | ok → k215_1/ (1 файл.) |
+| 439 | 12-10 23:06 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 135 | 1 | 0.040 | 27.534 | ok → klv135/ (1 файл.) |
+| 440 | 12-10 23:06 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 270 | 1 | 0.040 | 27.574 | ok → klv270/ (1 файл.) |
+| 441 | 12-10 23:06 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 000 | 1 | 0.040 | 27.614 | ok → klv000/ (1 файл.) |
+| 442 | 12-10 23:06 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 315 | 1 | 0.040 | 27.654 | ok → klv315/ (1 файл.) |
+| 443 | 12-10 23:06 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 225 | 1 | 0.040 | 27.694 | ok → klv225/ (1 файл.) |
+| 444 | 12-10 23:06 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 090 | 1 | 0.040 | 27.734 | ok → klv090/ (1 файл.) |
+| 445 | 12-10 23:06 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 045 | 1 | 0.040 | 27.774 | ok → klv045/ (1 файл.) |
+| 446 | 12-10 23:06 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 180 | 1 | 0.040 | 27.814 | ok → klv180/ (1 файл.) |
+| 447 | 12-10 23:07 | `fal-ai/flux-general/inpainting` | Раунд 8: гостиная VP-LIV-1 вид yaw 0 pitch -5 (глубина) | 1 | 0.079 | 27.893 | ok → v0.d/ (1 файл.) |
+| 448 | 12-10 23:07 | `fal-ai/flux-general/inpainting` | Раунд 8: гостиная VP-LIV-1 вид yaw 315 pitch -5 (глубина) | 1 | 0.079 | 27.972 | ok → v315.d/ (1 файл.) |
+| 449 | 12-10 23:07 | `fal-ai/flux-general/inpainting` | Раунд 8: гостиная VP-LIV-1 вид yaw 45 pitch -5 (глубина) | 1 | 0.079 | 28.051 | ok → v45.d/ (1 файл.) |
+| 450 | 12-10 23:07 | `fal-ai/flux-general/inpainting` | Раунд 8: гостиная VP-LIV-1 вид yaw 270 pitch -5 (глубина) | 1 | 0.079 | 28.130 | ok → v270.d/ (1 файл.) |
+| 451 | 12-10 23:07 | `fal-ai/flux-general/inpainting` | Раунд 8: гостиная VP-LIV-1 вид yaw 180 pitch -5 (глубина) | 1 | 0.079 | 28.209 | ok → v180.d/ (1 файл.) |
+| 452 | 12-10 23:07 | `fal-ai/flux-general/inpainting` | Раунд 8: гостиная VP-LIV-1 вид yaw 225 pitch -5 (глубина) | 1 | 0.079 | 28.288 | ok → v225.d/ (1 файл.) |
+| 453 | 12-10 23:08 | `fal-ai/flux-general/inpainting` | Раунд 8: гостиная VP-LIV-1 вид yaw 90 pitch -5 (глубина) | 1 | 0.079 | 28.367 | ok → v90.d/ (1 файл.) |
+| 454 | 12-10 23:08 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_clock_tray (по каркасу, контуры) | 1 | 0.086 | 28.453 | ok → cu_hall_clock_tray_g5/ (1 файл.) |
+| 455 | 12-10 23:08 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_basket (по каркасу, контуры) | 1 | 0.086 | 28.539 | ok → cu_liv_basket_g5/ (1 файл.) |
+| 456 | 12-10 23:08 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_spices (по каркасу, контуры) | 1 | 0.086 | 28.625 | ok → cu_kit_spices_g5/ (1 файл.) |
+| 457 | 12-10 23:08 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 210 | 1 | 0.040 | 28.665 | ok → kw210/ (1 файл.) |
+| 458 | 12-10 23:08 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 330 | 1 | 0.040 | 28.705 | ok → kw330/ (1 файл.) |
+| 459 | 12-10 23:08 | `fal-ai/flux-general/inpainting` | Раунд 8: гостиная VP-LIV-1 вид yaw 135 pitch -5 (глубина) | 1 | 0.079 | 28.784 | ok → v135.d/ (1 файл.) |
+| 460 | 12-10 23:08 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 120 | 1 | 0.040 | 28.824 | ok → kw120/ (1 файл.) |
+| 461 | 12-10 23:08 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 300 | 1 | 0.040 | 28.864 | ok → kw300/ (1 файл.) |
+| 462 | 12-10 23:08 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 060 | 1 | 0.040 | 28.904 | ok → kw060/ (1 файл.) |
+| 463 | 12-10 23:08 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_phone (по каркасу, контуры) | 1 | 0.086 | 28.990 | ok → cu_hall_phone_g5/ (1 файл.) |
+| 464 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 150 | 1 | 0.040 | 29.030 | ok → kw150/ (1 файл.) |
+| 465 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 000 | 1 | 0.040 | 29.070 | ok → kw000/ (1 файл.) |
+| 466 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 240 | 1 | 0.040 | 29.110 | ok → kw240/ (1 файл.) |
+| 467 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 180 | 1 | 0.040 | 29.150 | ok → kw180/ (1 файл.) |
+| 468 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 090 | 1 | 0.040 | 29.190 | ok → kw090/ (1 файл.) |
+| 469 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 270 | 1 | 0.040 | 29.230 | ok → kw270/ (1 файл.) |
+| 470 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 030 | 1 | 0.040 | 29.270 | ok → kw030/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
