@@ -362,6 +362,75 @@
 | 354 | 12-10 15:08 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 75 pitch -72 (глубина) | 1 | 0.079 | 21.904 | ok → t_thr.d/ (1 файл.) |
 | 355 | 12-10 15:10 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 261 pitch -22 (глубина) | 1 | 0.079 | 21.983 | ok → t_lamp4.d/ (1 файл.) |
 | 356 | 12-10 15:13 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 262 pitch -52 (глубина) | 1 | 0.079 | 22.062 | ok → t_under.d/ (1 файл.) |
+| 357 | 12-10 22:26 | `fal-ai/flux-pro/kontext` | Раунд 8: крупный план cu_hall_clock (Kontext по каркасу) | 1 | 0.040 | 22.102 | ok → cu_hall_clock_a/ (1 файл.) |
+| 358 | 12-10 22:26 | `fal-ai/flux-pro/kontext` | Раунд 8: крупный план cu_liv_fireplace (Kontext по каркасу) | 1 | 0.040 | 22.142 | ok → cu_liv_fireplace_a/ (1 файл.) |
+| 359 | 12-10 22:26 | `fal-ai/flux-pro/kontext` | Раунд 8: крупный план cu_din_buffet (Kontext по каркасу) | 1 | 0.040 | 22.182 | ok → cu_din_buffet_a/ (1 файл.) |
+| 360 | 12-10 22:26 | `fal-ai/flux-pro/kontext` | Раунд 8: крупный план cu_din_cards (Kontext по каркасу) | 1 | 0.040 | 22.222 | ok → cu_din_cards_a/ (1 файл.) |
+| 361 | 12-10 22:26 | `fal-ai/flux-pro/kontext` | Раунд 8: крупный план cu_liv_box (Kontext по каркасу) | 1 | 0.040 | 22.262 | ok → cu_liv_box_a/ (1 файл.) |
+| 362 | 12-10 22:26 | `fal-ai/flux-pro/kontext` | Раунд 8: крупный план cu_kit_bellboard (Kontext по каркасу) | 1 | 0.040 | 22.302 | ok → cu_kit_bellboard_a/ (1 файл.) |
+| 363 | 12-10 22:29 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_clock (по каркасу, контуры) | 1 | 0.086 | 22.388 | ok → cu_hall_clock_g1/ (1 файл.) |
+| 364 | 12-10 22:29 | `fal-ai/flux-general/inpainting` | VP-STUDY-1 вид yaw 295 pitch -3 (глубина) | 1 | 0.079 | 22.467 | ok → door1.d/ (1 файл.) |
+| 365 | 12-10 22:30 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_box (по каркасу, контуры) | 1 | 0.086 | 22.553 | ok → cu_liv_box_g1/ (1 файл.) |
+| 366 | 12-10 22:30 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_din_cards (по каркасу, контуры) | 1 | 0.086 | 22.639 | ok → cu_din_cards_g1/ (1 файл.) |
+| 367 | 12-10 22:30 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_fireplace (по каркасу, контуры) | 1 | 0.086 | 22.725 | ok → cu_liv_fireplace_g1/ (1 файл.) |
+| 368 | 12-10 22:30 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_box (по каркасу, контуры) | 1 | 0.086 | 22.811 | ok → cu_liv_box_g2/ (1 файл.) |
+| 369 | 12-10 22:30 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_din_cards (по каркасу, контуры) | 1 | 0.086 | 22.897 | ok → cu_din_cards_g2/ (1 файл.) |
+| 370 | 12-10 22:30 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_clock (по каркасу, контуры) | 1 | 0.086 | 22.983 | ok → cu_hall_clock_g2/ (1 файл.) |
+| 371 | 12-10 22:30 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_fireplace (по каркасу, контуры) | 1 | 0.086 | 23.069 | ok → cu_liv_fireplace_g2/ (1 файл.) |
+| 372 | 12-10 22:34 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_fireplace (по каркасу, контуры) | 1 | 0.086 | 23.155 | ok → cu_liv_fireplace_g3/ (1 файл.) |
+| 373 | 12-10 22:34 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_phone (по каркасу, контуры) | 1 | 0.086 | 23.241 | ok → cu_hall_phone_g3/ (1 файл.) |
+| 374 | 12-10 22:34 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_painting (по каркасу, контуры) | 1 | 0.086 | 23.327 | ok → cu_hall_painting_g3/ (1 файл.) |
+| 375 | 12-10 22:34 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_din_reveal (по каркасу, контуры) | 1 | 0.086 | 23.413 | ok → cu_din_reveal_g3/ (1 файл.) |
+| 376 | 12-10 22:34 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_din_buffet (по каркасу, контуры) | 1 | 0.086 | 23.499 | ok → cu_din_buffet_g3/ (1 файл.) |
+| 377 | 12-10 22:34 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_clock (по каркасу, контуры) | 1 | 0.086 | 23.585 | ok → cu_hall_clock_g3/ (1 файл.) |
+| 378 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_libdoor (по каркасу, контуры) | 1 | 0.086 | 23.671 | ok → cu_hall_libdoor_g3/ (1 файл.) |
+| 379 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_box_open (по каркасу, контуры) | 1 | 0.086 | 23.757 | ok → cu_liv_box_open_g3/ (1 файл.) |
+| 380 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_basket (по каркасу, контуры) | 1 | 0.086 | 23.843 | ok → cu_liv_basket_g3/ (1 файл.) |
+| 381 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_bellcord (по каркасу, контуры) | 1 | 0.086 | 23.929 | ok → cu_liv_bellcord_g3/ (1 файл.) |
+| 382 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_album (по каркасу, контуры) | 1 | 0.086 | 24.015 | ok → cu_liv_album_g3/ (1 файл.) |
+| 383 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_frame (по каркасу, контуры) | 1 | 0.086 | 24.101 | ok → cu_liv_frame_g3/ (1 файл.) |
+| 384 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_mirror (по каркасу, контуры) | 1 | 0.086 | 24.187 | ok → cu_liv_mirror_g3/ (1 файл.) |
+| 385 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_bellboard (по каркасу, контуры) | 1 | 0.086 | 24.273 | ok → cu_kit_bellboard_g3/ (1 файл.) |
+| 386 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_ledger (по каркасу, контуры) | 1 | 0.086 | 24.359 | ok → cu_kit_ledger_g3/ (1 файл.) |
+| 387 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_din_lock (по каркасу, контуры) | 1 | 0.086 | 24.445 | ok → cu_din_lock_g3/ (1 файл.) |
+| 388 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_notices (по каркасу, контуры) | 1 | 0.086 | 24.531 | ok → cu_kit_notices_g3/ (1 файл.) |
+| 389 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_spices (по каркасу, контуры) | 1 | 0.086 | 24.617 | ok → cu_kit_spices_g3/ (1 файл.) |
+| 390 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_teapot (по каркасу, контуры) | 1 | 0.086 | 24.703 | ok → cu_kit_teapot_g3/ (1 файл.) |
+| 391 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_corr_felixdoor (по каркасу, контуры) | 1 | 0.086 | 24.789 | ok → cu_corr_felixdoor_g3/ (1 файл.) |
+| 392 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_corr_studydoor (по каркасу, контуры) | 1 | 0.086 | 24.875 | ok → cu_corr_studydoor_g3/ (1 файл.) |
+| 393 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Р8 VP-STUDY-2 вид yaw 262 pitch -15 (глубина) | 1 | 0.079 | 24.954 | ok → r8_ol1.d/ (1 файл.) |
+| 394 | 12-10 22:35 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_clock_tray (по каркасу, контуры) | 1 | 0.086 | 25.040 | ok → cu_hall_clock_tray_g3/ (1 файл.) |
+| 395 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_notices (по каркасу, контуры) | 1 | 0.086 | 25.126 | ok → cu_kit_notices_g4/ (1 файл.) |
+| 396 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_spices (по каркасу, контуры) | 1 | 0.086 | 25.212 | ok → cu_kit_spices_g4/ (1 файл.) |
+| 397 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_teapot (по каркасу, контуры) | 1 | 0.086 | 25.298 | ok → cu_kit_teapot_g4/ (1 файл.) |
+| 398 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_basket (по каркасу, контуры) | 1 | 0.086 | 25.384 | ok → cu_liv_basket_g4/ (1 файл.) |
+| 399 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_bellcord (по каркасу, контуры) | 1 | 0.086 | 25.470 | ok → cu_liv_bellcord_g4/ (1 файл.) |
+| 400 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_mirror (по каркасу, контуры) | 1 | 0.086 | 25.556 | ok → cu_liv_mirror_g4/ (1 файл.) |
+| 401 | 12-10 22:37 | `fal-ai/flux-pro/kontext` | Р8 STUDY-2: сова в профиль (Kontext по виду) | 1 | 0.040 | 25.596 | ok → kd_owl/ (1 файл.) |
+| 402 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_corr_studydoor (по каркасу, контуры) | 1 | 0.086 | 25.682 | ok → cu_corr_studydoor_g4/ (1 файл.) |
+| 403 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_phone (по каркасу, контуры) | 1 | 0.086 | 25.768 | ok → cu_hall_phone_g4/ (1 файл.) |
+| 404 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_clock_tray (по каркасу, контуры) | 1 | 0.086 | 25.854 | ok → cu_hall_clock_tray_g4/ (1 файл.) |
+| 405 | 12-10 22:37 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_liv_frame (по каркасу, контуры) | 1 | 0.086 | 25.940 | ok → cu_liv_frame_g4/ (1 файл.) |
+| 406 | 12-10 22:37 | `fal-ai/flux-pro/kontext` | Р8 STUDY-2: кожаное кресло (Kontext по виду) | 1 | 0.040 | 25.980 | ok → kd_chair/ (1 файл.) |
+| 407 | 12-10 22:37 | `fal-ai/flux-pro/kontext` | Р8 STUDY-2: банкирская лампа (Kontext по виду) | 1 | 0.040 | 26.020 | ok → kd_lamp/ (1 файл.) |
+| 408 | 12-10 22:39 | `fal-ai/flux-pro/kontext` | Р8 STUDY-2: сова, лампа, кресло одним кадром (Kontext по виду) | 1 | 0.040 | 26.060 | ok → kd_all_4112/ (1 файл.) |
+| 409 | 12-10 22:39 | `fal-ai/flux-pro/kontext` | Р8 STUDY-2: сова, лампа, кресло одним кадром (Kontext по виду) | 1 | 0.040 | 26.100 | ok → kd_all_4111/ (1 файл.) |
+| 410 | 12-10 22:46 | `fal-ai/flux-pro/kontext` | r8 A plant/window kontext | 1 | 0.040 | 26.140 | ok → kpl_502/ (1 файл.) |
+| 411 | 12-10 22:46 | `fal-ai/flux-pro/kontext` | r8 A plant/window kontext | 1 | 0.040 | 26.180 | ok → kpl_501/ (1 файл.) |
+| 412 | 12-10 22:47 | `fal-ai/flux-pro/kontext` | r8 A window kontext | 1 | 0.040 | 26.220 | ok → kwin_512/ (1 файл.) |
+| 413 | 12-10 22:47 | `fal-ai/flux-pro/kontext` | r8 A window kontext | 1 | 0.040 | 26.260 | ok → kwin_511/ (1 файл.) |
+| 414 | 12-10 22:48 | `fal-ai/flux-pro/kontext` | r8 A alcove picture/hooks kontext | 1 | 0.040 | 26.300 | ok → kal_522/ (1 файл.) |
+| 415 | 12-10 22:48 | `fal-ai/flux-pro/kontext` | r8 A alcove picture/hooks kontext | 1 | 0.040 | 26.340 | ok → kal_521/ (1 файл.) |
+| 416 | 12-10 22:49 | `fal-ai/flux-pro/kontext` | r8 A alcove hooks kontext | 1 | 0.040 | 26.380 | ok → khk_531/ (1 файл.) |
+| 417 | 12-10 22:49 | `fal-ai/flux-pro/kontext` | r8 A alcove hooks kontext | 1 | 0.040 | 26.420 | ok → khk_532/ (1 файл.) |
+| 418 | 12-10 22:49 | `fal-ai/flux-pro/kontext` | r8 A rug kontext | 1 | 0.040 | 26.460 | ok → krug_542/ (1 файл.) |
+| 419 | 12-10 22:49 | `fal-ai/flux-pro/kontext` | r8 A rug kontext | 1 | 0.040 | 26.500 | ok → krug_541/ (1 файл.) |
+| 420 | 12-10 22:50 | `fal-ai/flux-pro/kontext` | r8 A E portiere kontext | 1 | 0.040 | 26.540 | ok → kpe_551/ (1 файл.) |
+| 421 | 12-10 22:50 | `fal-ai/flux-pro/kontext` | r8 A E portiere kontext | 1 | 0.040 | 26.580 | ok → kpe_552/ (1 файл.) |
+| 422 | 12-10 22:50 | `fal-ai/flux-pro/kontext` | r8 A W portiere kontext | 1 | 0.040 | 26.620 | ok → kpw_552/ (1 файл.) |
+| 423 | 12-10 22:50 | `fal-ai/flux-pro/kontext` | r8 A W portiere kontext | 1 | 0.040 | 26.660 | ok → kpw_551/ (1 файл.) |
+| 424 | 12-10 22:54 | `fal-ai/flux-pro/kontext` | r8 A bookcases kontext | 1 | 0.040 | 26.700 | ok → kbk_562/ (1 файл.) |
+| 425 | 12-10 22:54 | `fal-ai/flux-pro/kontext` | r8 A bookcases kontext | 1 | 0.040 | 26.740 | ok → kbk_561/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
