@@ -297,6 +297,19 @@
 | 289 | 12-10 12:00 | `fal-ai/flux/dev` | VP-DIN-1 текстура land | 1 | 0.030 | 16.867 | ok → tx_land/ (1 файл.) |
 | 290 | 12-10 12:00 | `fal-ai/flux/dev` | VP-DIN-1 текстура game | 1 | 0.030 | 16.897 | ok → tx_game/ (1 файл.) |
 | 291 | 12-10 12:00 | `fal-ai/flux/dev` | VP-DIN-1 текстура lady | 1 | 0.030 | 16.927 | ok → tx_lady/ (1 файл.) |
+| 292 | 12-10 12:07 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 119 pitch -15 (глубина) | 1 | 0.079 | 17.006 | ok → w_stand.d/ (1 файл.) |
+| 293 | 12-10 12:07 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 358 pitch 12 (глубина) | 1 | 0.079 | 17.085 | ok → w_lamp.d/ (1 файл.) |
+| 294 | 12-10 12:07 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 17 pitch -23 (глубина) | 1 | 0.079 | 17.164 | ok → w_chairs_n.d/ (1 файл.) |
+| 295 | 12-10 12:07 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 357 pitch -17 (глубина) | 1 | 0.079 | 17.243 | ok → w_table.d/ (1 файл.) |
+| 296 | 12-10 12:08 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 359 pitch 0 (глубина) | 1 | 0.079 | 17.322 | ok → w_curt.d/ (1 файл.) |
+| 297 | 12-10 12:08 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 13 pitch -3 (глубина) | 1 | 0.079 | 17.401 | ok → w_china.d/ (1 файл.) |
+| 298 | 12-10 12:08 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 338 pitch -22 (глубина) | 1 | 0.079 | 17.480 | ok → w_chairs_s.d/ (1 файл.) |
+| 299 | 12-10 12:08 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 17 pitch -23 (глубина) | 1 | 0.079 | 17.559 | ok → w_chairs_n2.d/ (1 файл.) |
+| 300 | 12-10 12:08 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 338 pitch -22 (глубина) | 1 | 0.079 | 17.638 | ok → w_chairs_s2.d/ (1 файл.) |
+| 301 | 12-10 12:10 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 119 pitch -15 (глубина) | 1 | 0.079 | 17.717 | ok → w_stand2.d/ (1 файл.) |
+| 302 | 12-10 12:10 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 358 pitch -11 (глубина) | 1 | 0.079 | 17.796 | ok → w_center.d/ (1 файл.) |
+| 303 | 12-10 12:10 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 359 pitch -4 (глубина) | 1 | 0.079 | 17.875 | ok → w_cand.d/ (1 файл.) |
+| 304 | 12-10 12:10 | `fal-ai/flux-general/inpainting` | VP-DIN-1 вид yaw 119 pitch -15 (глубина) | 1 | 0.079 | 17.954 | ok → w_stand3.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 

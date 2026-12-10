@@ -55,6 +55,8 @@ func speaker(id: String) -> Dictionary: return _entry("speakers", id)
 func people_entry(id: String) -> Dictionary: return _entry("people", id)
 func sign_def(id: String) -> Dictionary: return _entry("signs", id)
 func line(id: String) -> Dictionary: return _entry("lines", id)
+## Item card of a tap (world/item_cards.yaml via data_build): {asset, live, view: {yaw, pitch, tan_w, tan_h}} or {}.
+func item_card(hs_id: String) -> Dictionary: return _entry("item_cards", hs_id)
 func node(id: String) -> Dictionary: return nodes_by_id.get(id, {})
 func layout(id: String) -> Dictionary: return raw.get("layouts", {}).get(id, {})
 func map_data() -> Dictionary: return raw.get("map", {})

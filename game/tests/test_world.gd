@@ -476,3 +476,33 @@ func test_wallclock_hands_show_values_time() -> void:
 	near(rad_to_deg(PanoramaView.wallclock_hands("03:00").y), 0.0, 0.01, "03:00 minute hand")
 	near(rad_to_deg(PanoramaView.wallclock_hands("12:45").x), 22.5, 0.01, "12:45 hour hand")
 	near(rad_to_deg(PanoramaView.wallclock_hands("12:45").y), 270.0, 0.01, "12:45 minute hand")
+
+
+# ---------------------------------------------------------------- item cards (owner 10.12, world/item_cards.yaml)
+
+## Every tap that shows a card has its picture (cut from the panorama or its own; never the placeholder) or is a live
+## card of a thing the engine draws; taps with a screen of their own, doors and the bag's things have none.
+func test_item_cards_have_pictures() -> void:
+	var n := 0
+	for hid in data.ids("hotspots"):
+		var card := data.item_card(hid)
+		var kind := str(data.hotspot(hid).get("action", {}).get("kind", ""))
+		if card.is_empty():
+			continue                    # not a card kind, or skipped in item_cards.yaml (data_build checks that list)
+		n += 1
+		check(kind == "line", "%s: a card only for a line tap, got %s" % [hid, kind])
+		var view: Dictionary = card.get("view", {})
+		check(float(view.get("tan_w", 0.0)) > 0.0 and float(view.get("tan_h", 0.0)) > 0.0, "%s: card view" % hid)
+		if bool(card.get("live", false)):
+			var drawn := false
+			for ov in data.viewpoint(str(data.hotspot(hid)["vp"])).get("overlays", []):
+				drawn = drawn or absf(PanoMath.yaw_delta(float(ov["yaw"]), float(view["yaw"]))) < 5.0
+			check(drawn, "%s: a live card looks at a thing the engine draws there (viewpoint overlay)" % hid)
+			continue
+		var p := data.texture_path("cu", str(card.get("asset", "")))
+		check(p.begins_with("res://assets/cu/") and not p.begins_with("res://assets/placeholder/"), "%s: card picture %s" % [hid, p])
+		var tex := data.texture("cu", str(card.get("asset", "")))
+		check(tex != null and tex.get_width() >= 480 and tex.get_height() >= 480, "%s: card picture loads, ≥ 480 px" % hid)
+	for hid in ["HS-LIV-POKER", "HS-LIV-MIRROR", "HS-ALLEY-BARREL", "HS-ALLEY-TOWERDOOR", "HS-GATE-WEATHERLOG"]:
+		check(data.item_card(hid).is_empty(), "%s: no card (take / close-up / door / document)" % hid)
+	check(n >= 10, "zones 1–2 have their cards (%d)" % n)

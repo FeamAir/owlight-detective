@@ -507,6 +507,8 @@ func _handle(res: Dictionary) -> void:
 		"line", "locked":
 			if res.get("knock", false):
 				await knock(src)
+			if res["kind"] == "line":
+				open_item_card(src)
 			say(res["lines"], src)
 			if Game.debug_build and res.get("boundary_label", false) and res["lines"].size() > 0 and _is_boundary(res.get("hotspot", "")):
 				_toast_queue.append(Game.t("UI-BOUNDARY"))
@@ -518,6 +520,19 @@ func _handle(res: Dictionary) -> void:
 		"slice_end_confirm":
 			_confirm_end(res)
 	Game.state_changed.emit()
+
+
+## Item card (owner 10.12): the thing of a tap shows large in a frame while its line is said (world/item_cards.yaml;
+## taps of other kinds, the bag's things and the skipped ones have none). Returns the card or null.
+func open_item_card(hs_id: String) -> ItemCard:
+	if hs_id == "" or Game.data.item_card(hs_id).is_empty():
+		return null
+	for c in _overlays.get_children():
+		if c is ItemCard and not c.is_queued_for_deletion():
+			c.queue_free()
+	var card := ItemCard.new().setup(hs_id, pano)
+	_open(card)
+	return card
 
 
 # ------------------------------------------------------------ people

@@ -239,6 +239,11 @@ func set_texture(tex: Texture2D) -> void:
 	_mat.set_shader_parameter("pano", tex)
 
 
+## The panorama shown (an item card of a thing the engine draws looks at it close — ItemCard).
+func get_texture() -> Texture2D:
+	return _mat.get_shader_parameter("pano") as Texture2D
+
+
 ## «Живая картинка» of a viewpoint: cfg = GameData.ambient_fx(vp) (world/ambient_fx.yaml + generated pano_fx.yaml);
 ## on = the setting «Анимация окружения». Empty cfg or off → the plain panorama, no extra work per frame.
 func set_fx(cfg: Dictionary, mask: Texture2D, on: bool) -> void:

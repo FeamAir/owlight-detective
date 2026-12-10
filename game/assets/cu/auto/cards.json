@@ -1,0 +1,142 @@
+{
+ "HS-ALLEY-RUTS": {
+  "pano": "pan_alley_fork_day",
+  "pano_sha1": "90639837f362bec2519f4de1a4eadf731c2ecb8c",
+  "spec": {
+   "h": 960,
+   "pitch": -21.1,
+   "tan_h": 0.24696,
+   "tan_w": 0.24696,
+   "w": 960,
+   "yaw": 186.0
+  },
+  "upscale": 3.0,
+  "vp": "VP-ALLEY-2"
+ },
+ "HS-CORR-WINDOW": {
+  "pano": "pan_corr_n1_day",
+  "pano_sha1": "aff13512b8236d30922872269878c4bfabda2b87",
+  "spec": {
+   "h": 960,
+   "pitch": 6.1,
+   "tan_h": 0.44959,
+   "tan_w": 0.44959,
+   "w": 960,
+   "yaw": 75.7
+  },
+  "upscale": 1.7,
+  "vp": "VP-CORR-1"
+ },
+ "HS-HALL-COATRACK": {
+  "pano": "pan_hall_n1_day",
+  "pano_sha1": "e3b68900bb38883ed4f63336e6620e86e7a3d402",
+  "spec": {
+   "h": 960,
+   "pitch": -3.4,
+   "tan_h": 0.16161,
+   "tan_w": 0.16161,
+   "w": 960,
+   "yaw": 245.6
+  },
+  "upscale": 4.6,
+  "vp": "VP-HALL-1"
+ },
+ "HS-HALL-MIRROR": {
+  "pano": "pan_hall_n1_day",
+  "pano_sha1": "e3b68900bb38883ed4f63336e6620e86e7a3d402",
+  "spec": {
+   "h": 960,
+   "pitch": 1.9,
+   "tan_h": 0.18115,
+   "tan_w": 0.18115,
+   "w": 960,
+   "yaw": 222.7
+  },
+  "upscale": 4.1,
+  "vp": "VP-HALL-1"
+ },
+ "HS-HALL-SUITCASE": {
+  "pano": "pan_hall_n1_day",
+  "pano_sha1": "e3b68900bb38883ed4f63336e6620e86e7a3d402",
+  "spec": {
+   "h": 960,
+   "pitch": -25.0,
+   "tan_h": 0.15552,
+   "tan_w": 0.15552,
+   "w": 960,
+   "yaw": 32.9
+  },
+  "upscale": 4.8,
+  "vp": "VP-HALL-1"
+ },
+ "HS-LIV-BELLCORD": {
+  "pano": "pan_liv_n1_day",
+  "pano_sha1": "f5271b8ca9881fe1fb093dcc536ed56b97e147a9",
+  "spec": {
+   "h": 960,
+   "pitch": 8.0,
+   "tan_h": 0.2344,
+   "tan_w": 0.2344,
+   "w": 960,
+   "yaw": 16.4
+  },
+  "upscale": 3.2,
+  "vp": "VP-LIV-1"
+ },
+ "HS-PIER-LIFEBUOY": {
+  "pano": "pan_pier_n1_day",
+  "pano_sha1": "d44572ed9910c8d22c604489543433f7acd73577",
+  "spec": {
+   "h": 960,
+   "pitch": -17.7,
+   "tan_h": 0.14945,
+   "tan_w": 0.14945,
+   "w": 960,
+   "yaw": 339.2
+  },
+  "upscale": 5.0,
+  "vp": "VP-PIER-1"
+ },
+ "HS-PIER-ROD": {
+  "pano": "pan_pier_n1_day",
+  "pano_sha1": "d44572ed9910c8d22c604489543433f7acd73577",
+  "spec": {
+   "h": 960,
+   "pitch": -21.0,
+   "tan_h": 0.19344,
+   "tan_w": 0.17993,
+   "w": 893,
+   "yaw": 22.9
+  },
+  "upscale": 3.9,
+  "vp": "VP-PIER-1"
+ },
+ "HS-STUDY-BOOKCASE": {
+  "pano": "pan_study_n1_day",
+  "pano_sha1": "f366541e2790346814c32ff3ab0e4c6f1cf55ea6",
+  "spec": {
+   "h": 960,
+   "pitch": -2.3,
+   "tan_h": 0.33188,
+   "tan_w": 0.33188,
+   "w": 960,
+   "yaw": 227.2
+  },
+  "upscale": 2.3,
+  "vp": "VP-STUDY-1"
+ },
+ "HS-STUDY-SAFE": {
+  "pano": "pan_study_n2_day",
+  "pano_sha1": "a98b1363e21b79a03683c38d8be24d8d4dd785b8",
+  "spec": {
+   "h": 960,
+   "pitch": -7.7,
+   "tan_h": 0.07849,
+   "tan_w": 0.07849,
+   "w": 960,
+   "yaw": 221.2
+  },
+  "upscale": 9.4,
+  "vp": "VP-STUDY-2"
+ }
+}

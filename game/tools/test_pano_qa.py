@@ -13,6 +13,7 @@ from scipy import ndimage
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import curve_check  # noqa: E402
+import cut_cards  # noqa: E402
 import cut_check  # noqa: E402
 import figure_check  # noqa: E402
 import flat_check  # noqa: E402
@@ -63,6 +64,49 @@ def paint(G: pg.Geo, wall=(180, 170, 150), thing=(60, 40, 30)) -> np.ndarray:
     P += shade[..., None]
     P[G.mesh == 7] = thing
     return P
+
+
+class ItemCardTest(unittest.TestCase):
+    """Owner 10.12 (tools/cut_cards.py, world/item_cards.yaml): who gets a card, and the cut lands on the zone."""
+
+    HS = {
+        "A": {"vp": "V", "pos": {"yaw": 90.0, "pitch": -10.0, "size_deg": 12.0}, "action": {"kind": "line", "line": "L1"}},
+        "B": {"vp": "V", "pos": {"yaw": 0.0, "pitch": 0.0, "size_deg": 8.0}, "action": {"kind": "take", "item": "IT"}},
+        "C": {"vp": "V", "pos": {"yaw": 0.0, "pitch": 0.0, "size_deg": 8.0}, "action": {"kind": "line", "asset": "cu_own"}},
+        "D": {"vp": "V", "pos": {"yaw": 0.0, "pitch": 0.0, "size_deg": 8.0}, "action": {"kind": "line"}},
+        "E": {"vp": "V", "pos": {"yaw": 0.0, "pitch": 0.0, "size_deg": 8.0}, "action": {"kind": "line"}},
+        "F": {"vp": "V", "pos": {"yaw": 0.0, "pitch": 0.0, "size_deg": 8.0}, "action": {"kind": "closeup", "asset": "x"}},
+    }
+    CFG = {"kinds": ["line"], "skip": {"D": "a view"}, "cards": {"E": {"live": True}}}
+
+    def test_targets(self):
+        t = cut_cards.card_targets(self.HS, self.CFG)
+        self.assertEqual(set(t), {"A", "C", "E"})                 # take, close-up and skipped — none
+        self.assertEqual(t["A"], {"asset": "auto/card_A", "cut": True})
+        self.assertEqual(t["C"], {"asset": "cu_own", "cut": False})
+        self.assertTrue(t["E"].get("live"))
+
+    def test_cut_lands_on_the_zone(self):
+        # a synthetic panorama: a red dot at the zone centre (yaw 90, pitch −10 — and a hit box moving it), grey elsewhere
+        w, h = 2048, 1024
+        eq = np.full((h, w, 3), 90, np.uint8)
+        hs = dict(self.HS["A"], hit={"left": 4.0, "right": 10.0, "up": 6.0, "down": 6.0})
+        cy, cp, hw, hh = cut_cards.zone_box(hs)
+        self.assertAlmostEqual(cy, 93.0)
+        self.assertAlmostEqual(hw, 7.0)
+        x = int((0.5 + cy / 360.0) * w)
+        y = int((0.5 - cp / 180.0) * h)
+        eq[y - 3:y + 4, x - 3:x + 4] = (255, 0, 0)
+        spec = cut_cards.cut_spec(hs, 0.18)
+        im = np.asarray(cut_cards.cut(eq, spec))
+        red = np.argwhere((im[..., 0] > 200) & (im[..., 1] < 80))
+        self.assertGreater(len(red), 0)
+        cyx = red.mean(axis=0)
+        self.assertLess(abs(cyx[0] - spec["h"] / 2), spec["h"] * 0.03)
+        self.assertLess(abs(cyx[1] - spec["w"] / 2), spec["w"] * 0.03)
+        # the zone plus 18 % on each side: half-angle 7° · 1.36
+        self.assertAlmostEqual(math.degrees(math.atan(spec["tan_w"])), 7.0 * 1.36, places=2)
+        self.assertEqual(max(spec["w"], spec["h"]), cut_cards.CARD_PX)
 
 
 class GeomTest(unittest.TestCase):

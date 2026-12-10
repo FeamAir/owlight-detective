@@ -629,6 +629,42 @@ func _tour() -> void:
 		wc = wc or dc.get("kind") == "wallclock"
 	_expect(wc, "hard: wall clock overlay in the gatehouse")
 	await _look(ex, "gate2_hard", [0, 60, 180, 300])
+	await _check_item_cards(ex)
+
+
+## Owner 10.12: a real tap on a thing without a close-up of its own shows it large in a frame, its line runs as the
+## subtitle, a tap closes the card and the panorama answers again. The wall clock (hard, drawn by the game) — a live
+## card; the pier's lifebuoy — a card cut from the panorama.
+func _check_item_cards(ex: Node) -> void:
+	for step in [["VP-GATE-2", "HS-GATE-WALLCLOCK", true], ["VP-PIER-1", "HS-PIER-LIFEBUOY", false]]:
+		var hid: String = step[1]
+		if _g.state.vp != step[0]:
+			_g.new_game_at(_g.state.difficulty, {"vp": step[0], "solved": ["PZ-GATE-01"]})
+			main._explore(false)
+			await _frames(6)
+			ex = main._screen
+			await _skip_scenes(ex)
+		ex._sub_queue.clear()
+		ex._sub_time = 0.001
+		var pos: Dictionary = _g.data.hotspot(hid)["pos"]
+		ex.pano.look_at_angles(float(pos["yaw"]), float(pos["pitch"]))
+		await _frames(3)
+		await _real_tap(ex.pano.screen_pos(float(pos["yaw"]), float(pos["pitch"]))["pos"])
+		await _frames(8)
+		var card: Node = _find(ex, "ItemCard")
+		_expect(card != null and card.hotspot == hid, "%s: a real tap shows the item card" % hid)
+		if card == null:
+			continue
+		_expect(card.is_live() == step[2], "%s: live card %s" % [hid, step[2]])
+		if not step[2]:
+			_expect(card.picture() != null and _g.data.texture_path("cu", str(card.card["asset"])).begins_with("res://assets/cu/auto/"), "%s: card picture cut from the panorama" % hid)
+		_expect(ex.current_line().get("src", "") == hid, "%s: its line on screen with the card: %s" % [hid, str(ex.current_line())])
+		_expect(not ex.pano.interactive, "%s: the panorama waits under the card" % hid)
+		await _shot("item_card_%s" % hid)
+		await _real_tap(card.frame_rect().get_center())
+		await _frames(4)
+		_expect(_find(ex, "ItemCard") == null, "%s: a tap closes the card" % hid)
+		_expect(ex.pano.interactive, "%s: the panorama answers again" % hid)
 
 
 ## A real tap (through the viewport) on the house behind the fountain at angles `at` (yaw, pitch).

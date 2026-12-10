@@ -142,6 +142,9 @@ def load_all(rep: Report) -> dict:
     # rework 30.11 (designer 2.3): layers of the things the player takes (tools/render_layers.sh) — the game reads them
     il = DATA_DIR / "world" / "item_layers.yaml"
     data["item_layers"] = (load_yaml("world/item_layers.yaml") or {}).get("items", {}) if il.exists() else {}
+    # owner 10.12: item cards — a thing tapped without a close-up of its own shows large in a frame (tools/cut_cards.py)
+    ic = DATA_DIR / "world" / "item_cards.yaml"
+    data["item_cards_src"] = (load_yaml("world/item_cards.yaml") or {}) if ic.exists() else {}
     npcs = DATA_DIR / "people" / "npcs.yaml"
     npc_doc = (load_yaml("people/npcs.yaml") or {}) if npcs.exists() else {}
     data["npc_anchors_src"] = npc_doc.get("anchors", []) or []
@@ -988,6 +991,59 @@ def check_item_icons_and_layers(d: dict, rep: Report) -> None:
                 rep.err(f"item_layers {iid}: unknown viewpoint {sh['vp']}")
             if "closeup" in sh and not (GAME_DIR / "assets" / "cu" / f"{sh['closeup']}.jpg").exists():
                 rep.err(f"item_layers {iid}: close-up {sh['closeup']} has no picture (tools/render_closeups.sh)")
+
+
+# kinds of tap that never get an item card: they have a screen of their own, lead somewhere or go into the bag
+CARD_NEVER = {"closeup", "puzzle", "document", "take", "locked", "door", "door_dialog", "slice_boundary", "zone_end"}
+
+
+def check_item_cards(d: dict, rep: Report) -> dict:
+    """Owner 10.12 (world/item_cards.yaml, tools/cut_cards.py): every tap of a card kind that is not skipped shows its
+    thing large — a picture cut from the panorama (assets/cu/auto/card_<HS>.jpg), its own picture (action.asset /
+    cards.<HS>.asset under assets/cu/) or, for a thing the engine draws (live: true), the panorama itself seen close.
+    No picture → error; the panorama repainted or the zone moved since the cut → warning (run cut_cards.py).
+    Returns the map for the game: {hotspot: {asset, live, view: {yaw, pitch, tan_w, tan_h}}}."""
+    import cut_cards as cc
+    cfg = d.get("item_cards_src") or {}
+    out: dict = {}
+    if not cfg:
+        return out
+    kinds = cfg.get("kinds") or []
+    for k in kinds:
+        if k in CARD_NEVER:
+            rep.err(f"item_cards: kind {k} has its own screen, a door or the bag — no card for it")
+    m = cfg.get("margin", 0.18)
+    if not isinstance(m, (int, float)) or not 0.05 <= float(m) <= 0.5:
+        rep.err(f"item_cards: margin {m!r} (0.05…0.5 of the zone)")
+    for sect in ("skip", "cards"):
+        for hid, ent in (cfg.get(sect) or {}).items():
+            hs = d["hotspots"].get(hid)
+            if hs is None:
+                rep.err(f"item_cards.{sect}: unknown hotspot {hid}")
+            elif (hs.get("action") or {}).get("kind") not in kinds:
+                rep.err(f"item_cards.{sect}: {hid} is a {(hs.get('action') or {}).get('kind')} tap, not a card kind {kinds}")
+            if sect == "skip" and not str(ent or "").strip():
+                rep.err(f"item_cards.skip: {hid} — say why it gets no card")
+            if sect == "cards" and not isinstance(ent, dict):
+                rep.err(f"item_cards.cards: {hid} must be a map {{margin, asset, live}}")
+    man_p = GAME_DIR / "assets" / "cu" / "auto" / "cards.json"
+    man = json.loads(man_p.read_text(encoding="utf-8")) if man_p.exists() else {}
+    for hid, t in sorted(cc.card_targets(d["hotspots"], cfg).items()):
+        hs = d["hotspots"][hid]
+        spec = cc.cut_spec(hs, cc.card_margin(hid, cfg))
+        view = {k: spec[k] for k in ("yaw", "pitch", "tan_w", "tan_h")}
+        if t.get("live"):
+            out[hid] = {"asset": "", "live": True, "view": view}
+            continue
+        if not any((GAME_DIR / "assets" / "cu" / f"{t['asset']}.{e}").exists() for e in ("jpg", "png", "webp")):
+            rep.err(f"item card {hid}: no picture assets/cu/{t['asset']}.jpg (python3 game/tools/cut_cards.py)")
+            continue
+        if t["cut"]:
+            why = cc.stale(hid, hs, d["viewpoints"], cfg, man)
+            if why:
+                rep.warn(f"item card {hid}: {why} — python3 game/tools/cut_cards.py --stale")
+        out[hid] = {"asset": t["asset"], "live": False, "view": view}
+    return out
 
 
 def check_closeups_and_people(d: dict, rep: Report) -> None:
@@ -1978,6 +2034,7 @@ def main() -> int:
     check_kit02_documents(d, rep)
     check_closeups_and_people(d, rep)
     check_item_icons_and_layers(d, rep)
+    d["item_cards"] = check_item_cards(d, rep)
     check_npcs(d, rep)
     check_solve_flow(d, rep)
     check_lines_against_spec(d, rep)
@@ -2010,7 +2067,7 @@ def main() -> int:
         del d["nodes"]  # GDScript builds its own index from progression.nodes
         del d["pano_anchors"]  # the game needs only d["map"]; angles are already in viewpoints/hotspots
         del d["ambient_fx_src"], d["pano_fx"]  # merged into d["ambient_fx"]
-        del d["npc_anchors_src"], d["_topic_ids"]
+        del d["npc_anchors_src"], d["_topic_ids"], d["item_cards_src"]
         zone2_data.finish(d)
         OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
         OUT_FILE.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
