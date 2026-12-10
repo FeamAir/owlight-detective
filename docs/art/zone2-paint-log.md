@@ -342,6 +342,23 @@
 | 334 | 12-10 13:25 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 340 pitch 0 (глубина) | 1 | 0.079 | 20.324 | ok → t_wall3.d/ (1 файл.) |
 | 335 | 12-10 13:37 | `fal-ai/flux-general/inpainting` | VP-HALL-1 вид yaw 245 pitch -6 (глубина) | 1 | 0.079 | 20.403 | ok → w3_coat.d/ (1 файл.) |
 | 336 | 12-10 13:37 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 221 pitch -8 (глубина) | 1 | 0.079 | 20.482 | ok → t_safe.d/ (1 файл.) |
+| 337 | 12-10 14:14 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 68 pitch -20 (глубина) | 1 | 0.079 | 20.561 | ok → t_throw.d/ (1 файл.) |
+| 338 | 12-10 14:14 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 52 pitch 34 (глубина) | 1 | 0.079 | 20.640 | ok → t_ceil.d/ (1 файл.) |
+| 339 | 12-10 14:16 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 68 pitch -20 (глубина) | 1 | 0.079 | 20.719 | ok → t_throw2.d/ (1 файл.) |
+| 340 | 12-10 14:16 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 68 pitch -20 (глубина) | 1 | 0.079 | 20.798 | ok → t_throw3.d/ (1 файл.) |
+| 341 | 12-10 14:17 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 68 pitch -20 (глубина) | 1 | 0.079 | 20.877 | ok → t_throw4.d/ (1 файл.) |
+| 342 | 12-10 14:22 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 261 pitch -22 (глубина) | 1 | 0.079 | 20.956 | ok → t_lamp.d/ (1 файл.) |
+| 343 | 12-10 14:23 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 276 pitch -24 (глубина) | 1 | 0.079 | 21.035 | ok → t_chair.d/ (1 файл.) |
+| 344 | 12-10 14:27 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 276 pitch -24 (глубина) | 1 | 0.079 | 21.114 | ok → t_chair2.d/ (1 файл.) |
+| 345 | 12-10 14:27 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 261 pitch -22 (глубина) | 1 | 0.079 | 21.193 | ok → t_lamp2.d/ (1 файл.) |
+| 346 | 12-10 14:27 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 276 pitch -24 (глубина) | 1 | 0.079 | 21.272 | ok → t_chair3.d/ (1 файл.) |
+| 347 | 12-10 14:29 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 276 pitch -24 (глубина) | 1 | 0.079 | 21.351 | ok → t_chair4.d/ (1 файл.) |
+| 348 | 12-10 14:29 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 276 pitch -24 (глубина) | 1 | 0.079 | 21.430 | ok → t_chair5.d/ (1 файл.) |
+| 349 | 12-10 14:30 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 270 pitch -22 (глубина) | 1 | 0.079 | 21.509 | ok → t_unify.d/ (1 файл.) |
+| 350 | 12-10 14:34 | `fal-ai/flux-general/inpainting` | VP-STUDY-2 вид yaw 268 pitch -48 (глубина) | 1 | 0.079 | 21.588 | ok → t_floorwin.d/ (1 файл.) |
+| 351 | 12-10 14:35 | `fal-ai/flux-general/inpainting` | VP-HALL-1 вид yaw 245 pitch -9 (глубина) | 1 | 0.079 | 21.667 | ok → t_coat4.d/ (1 файл.) |
+| 352 | 12-10 14:35 | `fal-ai/flux-general/inpainting` | VP-HALL-1 вид yaw 245 pitch -9 (глубина) | 1 | 0.079 | 21.746 | ok → t_coat5.d/ (1 файл.) |
+| 353 | 12-10 14:36 | `fal-ai/flux-general/inpainting` | VP-HALL-1 вид yaw 245 pitch -9 (глубина) | 1 | 0.079 | 21.825 | ok → t_coat6.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
@@ -532,3 +549,19 @@
 - Траты: строки 316–332, 335: 18 inpainting по $0.079 = $1.422.
 - Листы и скрипты: `builds/zone2-study-ref/r5/` (din/hall/study_desk_before_after.jpg, tone_compare.jpg,
   cards_zone2.jpg, qa/, scripts/).
+
+### Раунд 6, VP-STUDY-2 — исправления по QA zone2-sweep-r1 (К1, К2, С1, С3, Н4) — итог
+- К1/С3 альков: внутри ниши (только x 13.4–17.05, z > −48.62 по каркасу) возвращена прежняя чистая роспись; восточная
+  стена ниши, где лёг рваный перенос с STUDY-1, написана заново (текстура западной стены ниши под светом каркаса),
+  на ней картина «гора» STUDY-1 на её настоящем месте и два пустых крючка у изголовья; потолок ниши — тёмные доски;
+  коричневый плед убран — кровать под белым покрывалом, как с STUDY-1 (`alc_fix.py`, `throw_fix.py`).
+- К2 стол: сова — вклейка совы STUDY-1 (бронза, белая грудка) в масштабе фигуры каркаса, за лампой; лампа — тёмно-зелёный
+  абажур, не горит, бирюзовое свечение снято; за столом — кожаное кресло с каретной стяжкой (спинка по старому креслу
+  STUDY-2), стол на новом месте не тронут (`desk_fix.py`, `chair_init.py`, `desk_comp.py`).
+- Н4: плоский лоскут пола у окна — ковёр по границе каркаса (x < 16.3) + полоса досок до стены (`floor_fix.py`);
+  корешки книг в двух шкафах — резкость (`books_sharp.py`).
+- С1 холл: на вешалке три чёрных зонта (один вписан, два дорисованы по месту, `umbrellas.py`), карточка вешалки перерезана.
+- pano_qa: касания STUDY-2 — сейф 0.79, альков 0.64 (было 0.34), терраса 0.62; STUDY-1↔STUDY-2 ΔE 0.5/0.8; «лишнее» на
+  STUDY-2 20 (было 23), у алькова осталась одна отметка — картина «гора» (её видно и с STUDY-1). STUDY-1 не тронут.
+- Траты: строки 337–353: 17 inpainting по $0.079 = $1.343.
+- Листы и скрипты: `builds/zone2-study-ref/r6/` (study_r6_sheet.jpg, qa/, scripts/).

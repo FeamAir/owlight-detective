@@ -29,7 +29,7 @@
  },
  "HS-HALL-COATRACK": {
   "pano": "pan_hall_n1_day",
-  "pano_sha1": "d63154b7fec8383550d2531a970c55198fa56638",
+  "pano_sha1": "cb18bdc2f73e58a614e994fd52773f8d67d93a48",
   "spec": {
    "h": 960,
    "pitch": -3.4,
@@ -43,7 +43,7 @@
  },
  "HS-HALL-MIRROR": {
   "pano": "pan_hall_n1_day",
-  "pano_sha1": "d63154b7fec8383550d2531a970c55198fa56638",
+  "pano_sha1": "cb18bdc2f73e58a614e994fd52773f8d67d93a48",
   "spec": {
    "h": 960,
    "pitch": 1.9,
@@ -57,7 +57,7 @@
  },
  "HS-HALL-SUITCASE": {
   "pano": "pan_hall_n1_day",
-  "pano_sha1": "d63154b7fec8383550d2531a970c55198fa56638",
+  "pano_sha1": "cb18bdc2f73e58a614e994fd52773f8d67d93a48",
   "spec": {
    "h": 960,
    "pitch": -25.0,
@@ -127,7 +127,7 @@
  },
  "HS-STUDY-SAFE": {
   "pano": "pan_study_n2_day",
-  "pano_sha1": "83b135446c7c415cd0d61d67eff2e7d393ccce9d",
+  "pano_sha1": "c71fdbef9db1a11ef9b88cfb04452752a59b27af",
   "spec": {
    "h": 960,
    "pitch": -7.7,
