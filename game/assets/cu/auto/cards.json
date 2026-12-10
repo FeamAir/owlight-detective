@@ -71,7 +71,7 @@
  },
  "HS-LIV-BELLCORD": {
   "pano": "pan_liv_n1_day",
-  "pano_sha1": "6a88409bf7cb49f69967f4a778b25147585a6ef7",
+  "pano_sha1": "cd4906e2514ed7f845d6756b1a163be5a2dd2408",
   "spec": {
    "h": 960,
    "pitch": 8.0,
@@ -113,7 +113,7 @@
  },
  "HS-STUDY-BOOKCASE": {
   "pano": "pan_study_n1_day",
-  "pano_sha1": "f366541e2790346814c32ff3ab0e4c6f1cf55ea6",
+  "pano_sha1": "2219169b86c9f1883cd3ba58951039669e965111",
   "spec": {
    "h": 960,
    "pitch": -2.3,
@@ -127,7 +127,7 @@
  },
  "HS-STUDY-SAFE": {
   "pano": "pan_study_n2_day",
-  "pano_sha1": "c71fdbef9db1a11ef9b88cfb04452752a59b27af",
+  "pano_sha1": "6a9740617cc050cd054e3c09ba61fc12038e0e6f",
   "spec": {
    "h": 960,
    "pitch": -7.7,

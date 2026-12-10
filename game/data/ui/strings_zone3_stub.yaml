@@ -1,0 +1,19 @@
+# ЗАГЛУШКИ зоны 3 (программист): комнаты плана второго этажа, места на карте, подписи меток переходов.
+# В slice-03-texts.md v1.1 этих ключей нет (есть vp.VP-*-1 и map.floor2) — вопрос сценаристу в отчёте каркаса.
+# Настоящая строка с тем же ключом заменит заглушку (data_build.py предупредит, что заглушку пора удалить).
+strings:
+  loc.lib:               { ru: "Библиотека", en: "Library" }
+  loc.gal:               { ru: "Галерея", en: "Gallery" }
+  loc.jul:               { ru: "Комната Юлиана", en: "Julian's room" }
+  loc.bil:               { ru: "Бильярдная", en: "Billiard room" }
+  room.gal:              { ru: "Галерея", en: "Gallery" }
+  room.jul:              { ru: "Комната Юлиана", en: "Julian's room" }
+  room.doc:              { ru: "Комната доктора", en: "The doctor's room" }
+  room.ida:              { ru: "Гостевая", en: "Guest room" }
+  room.nurs:             { ru: "Детская", en: "Nursery" }
+  exit.upstairs:         { ru: "Наверх", en: "Upstairs" }
+  exit.downstairs:       { ru: "Вниз, в холл", en: "Down to the hall" }
+  exit.to_library:       { ru: "В библиотеку", en: "To the library" }
+  exit.to_billiard:      { ru: "В бильярдную", en: "To the billiard room" }
+  exit.to_julian:        { ru: "В комнату Юлиана", en: "To Julian's room" }
+  exit.to_gallery:       { ru: "В галерею", en: "To the gallery" }

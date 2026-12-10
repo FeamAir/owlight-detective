@@ -13,6 +13,8 @@
 #   game/tools/render_panos.sh --fast          preview (faces 768 → 2048×1024)
 #   game/tools/render_panos.sh --if-stale      only the scenes whose sources are newer than their panoramas (build_apk.sh)
 #   game/tools/render_panos.sh --scene=house   only one scene (slice01 | house)
+#   game/tools/render_panos.sh --scene=house --only=VP-LIB-1,VP-GAL-1   only these viewpoints' panoramas (anchors and the
+#                                              floor plans are baked for all; zone 3: the painted zone 2 is not touched)
 #
 # Needs: Godot 4.7.2 (GODOT), an OpenGL context — xvfb-run + Mesa (llvmpipe) is enough on a headless machine,
 # Python 3 with numpy, Pillow, PyYAML. The results are committed, so the APK build does not need a GPU unless a
@@ -31,8 +33,10 @@ face=2048
 width=4096
 if_stale=0
 only=""
+vps_only=""
 for a in "$@"; do
   case "$a" in
+    --only=*) vps_only="$a" ;;
     --fast) face=768; width=2048 ;;
     --if-stale) if_stale=1 ;;
     --scene=*) only="${a#--scene=}" ;;
@@ -44,7 +48,7 @@ done
 src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/render_panos.gd")
 src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_panos.gd")
 out_slice01() { ls "$GAME_DIR"/assets/pano/pan_{gate,alley,path,pier}_*.jpg 2>/dev/null; }
-out_house() { ls "$GAME_DIR"/assets/pano/pan_{hall,corr,liv,din,kit,study}_*.jpg "$GAME_DIR/data/world/floorplan_f1.json" 2>/dev/null; }
+out_house() { ls "$GAME_DIR"/assets/pano/pan_{hall,corr,liv,din,kit,study,lib,gal,jul,bil}_*.jpg "$GAME_DIR/data/world/floorplan_f1.json" 2>/dev/null; }
 
 stale() {   # scene
   local srcs="src_$1[@]" newest oldest outs
@@ -61,7 +65,7 @@ run_scene() {   # scene
   local OUT
   OUT="$(mktemp -d)"
   run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_panos.gd -- "--out=$OUT" "--face=$face"
-       "--scene=res://art_src/${scene}_blockout.tscn" "${extra[@]}")
+       "--scene=res://art_src/${scene}_blockout.tscn" "${extra[@]}" ${vps_only:+"$vps_only"})
   if [ -z "${DISPLAY:-}" ]; then
     command -v xvfb-run >/dev/null || { echo "no DISPLAY and no xvfb-run: cannot render (install xvfb + Mesa)"; rm -rf "$OUT"; exit 1; }
     run=(xvfb-run -a "${run[@]}")

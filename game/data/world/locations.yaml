@@ -9,3 +9,8 @@ locations:
   - { id: LOC-DIN,   name_key: loc.din,   map: { page: f1, node: din },   lighting: [day] }
   - { id: LOC-KIT,   name_key: loc.kit,   map: { page: f1, node: kit },   lighting: [day] }
   - { id: LOC-STUDY, name_key: loc.study, map: { page: f1, node: study }, lighting: [day] }
+  # zone 3 (slice-03 4.1): the library and the billiard room — ground floor; the gallery and Julian's room — page f2
+  - { id: LOC-LIB,   name_key: loc.lib,   map: { page: f1, node: lib },   lighting: [day] }
+  - { id: LOC-BIL,   name_key: loc.bil,   map: { page: f1, node: bil },   lighting: [day] }
+  - { id: LOC-GAL,   name_key: loc.gal,   map: { page: f2, node: gal },   lighting: [day] }
+  - { id: LOC-JUL,   name_key: loc.jul,   map: { page: f2, node: jul },   lighting: [day] }

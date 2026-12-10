@@ -1892,6 +1892,18 @@ func person(id: String, pos: Vector3, heading: float) -> Node3D:
 			_part_box(root, Vector3(-0.33, 1.1, 0), Vector3(0.04, 0.34, 0.26), _mat(IVORY), 0.0)                # folder
 			_part_sphere(root, Vector3(0, 1.62, 0), Vector3(0.105, 0.13, 0.105), _mat(Color("#DDBFA6")))
 			_part_sphere(root, Vector3(0, 1.69, 0.01), Vector3(0.11, 0.07, 0.115), _mat(Color("#1D1D1D")))      # hair
+		"fig_julian":
+			# zone 3 (slice-03 5.2): Julian — young, dinner jacket off, white shirt, dark waistcoat, a deck in hand
+			var trousers := _mat(Color("#25272B"))
+			_part_capsule(root, Vector3(-0.09, 0.05, 0), Vector3(-0.09, 0.84, 0), 0.07, trousers)
+			_part_capsule(root, Vector3(0.09, 0.05, 0), Vector3(0.09, 0.84, 0), 0.07, trousers)
+			_part_capsule(root, Vector3(0, 0.92, 0), Vector3(0, 1.36, 0), 0.18, _mat(Color("#DCD6CA")))   # shirt
+			_part_box(root, Vector3(0, 1.12, -0.16), Vector3(0.34, 0.42, 0.04), _mat(Color("#2E2A30")), 0.0)   # waistcoat
+			_part_capsule(root, Vector3(-0.23, 1.36, 0), Vector3(-0.2, 0.98, -0.16), 0.055, _mat(Color("#DCD6CA")))
+			_part_capsule(root, Vector3(0.23, 1.36, 0), Vector3(0.2, 0.98, -0.16), 0.055, _mat(Color("#DCD6CA")))
+			_part_box(root, Vector3(0, 0.98, -0.22), Vector3(0.09, 0.03, 0.06), _mat(Color("#7A2E2A")), 0.0)    # the deck
+			_part_sphere(root, Vector3(0, 1.58, 0), Vector3(0.1, 0.125, 0.1), _mat(Color("#E0C2A8")))
+			_part_sphere(root, Vector3(0, 1.65, 0.02), Vector3(0.112, 0.07, 0.115), _mat(Color("#5A3A22")))    # hair
 		"car":
 			var body := _mat2(Color("#2C3B35"), 0.35, 0.6)
 			_part_box(root, Vector3(0, 0.6, 0), Vector3(1.7, 0.7, 4.0), body, 0.0)

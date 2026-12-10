@@ -15,7 +15,7 @@ extends SceneTree
 ## rooms / vp choose the visible rooms and the per-viewpoint door states (render_panos.gd show_for_view); the scene
 ## keeps its own interior light (root meta interior_lighting). The SHOTS table below is zone 1 only.
 ##
-##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_closeups.gd -- --out=/abs/dir [--only=asset] [--scene=res://…]
+##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_closeups.gd -- --out=/abs/dir [--only=asset[,asset|prefix*]] [--scene=res://…]
 
 const SCENE := "res://art_src/slice01_blockout.tscn"
 const Panos := preload("res://art_src/render_panos.gd")
@@ -83,13 +83,13 @@ func _run() -> void:
 		vps[str(m.name)] = m
 	var fails := 0
 	for m in scene.get_node("Closeups").get_children():
-		if only != "" and str(m.name) != only:
+		if not Panos.wanted(only, str(m.name)):
 			continue
 		Panos.show_for_view(scene, str(m.get_meta("vp", "")), m.get_meta("rooms", []))
 		await _marker_shot(sv, scene, cam, env, m)
 	Panos.show_for_view(scene, "", [])
 	for asset in (SHOTS if scene_path == SCENE else {}):
-		if only != "" and asset != only:
+		if not Panos.wanted(only, asset):
 			continue
 		var s: Dictionary = SHOTS[asset]
 		var a: Node3D = anchors.get(s["anchor"])

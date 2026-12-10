@@ -307,7 +307,9 @@ def main() -> int:
     for vp, e in (old.get("viewpoints") or {}).items():
         if vp not in bake["viewpoints"]:
             doc["viewpoints"][vp] = e
-    floor = write_floorplan(bake) if bake.get("floorplan") else {}
+    floor = write_floorplan(bake, bake["floorplan"]) if bake.get("floorplan") else {}
+    if bake.get("floorplan_f2"):                     # zone 3: the second floor (gallery, Julian's room) — map page f2
+        floor.update(write_floorplan(bake, bake["floorplan_f2"]))
     for vp, e in bake["viewpoints"].items():
         m = bake["map"]["viewpoints"].get(vp, {})
         doc["viewpoints"][vp] = {
@@ -351,15 +353,18 @@ def main() -> int:
 FLOOR_PX_PER_M = 24
 FLOOR_MARGIN_M = 1.5
 FLOOR_TINT = {"hall": (140, 135, 124), "liv": (94, 100, 80), "din": (110, 60, 58), "pass": (170, 160, 140),
-              "kit": (190, 180, 160), "corr": (122, 114, 102), "study": (74, 82, 52)}
+              "kit": (190, 180, 160), "corr": (122, 114, 102), "study": (74, 82, 52),
+              "gal": (120, 96, 80), "jul": (106, 100, 86)}
 INK_RGB = (52, 56, 66)
 
 
-def write_floorplan(bake: dict) -> dict:
-    """floorplan_f1.json (rooms, doors, windows, stairs, landmarks, viewpoints in image fractions u/v) + the pencil
-    image assets/map/map_floor1.png. Returns {vp: {page, u, v}} for pano_anchors.yaml."""
+def write_floorplan(bake: dict, fp: dict) -> dict:
+    """floorplan_<page>.json (rooms, doors, windows, stairs, landmarks, viewpoints in image fractions u/v) + the pencil
+    image assets/map/map_floor<N>.png; page = fp["floor"] (f1 ground floor, f2 — zone 3 second floor). A viewpoint is
+    on the page whose level its eye stands on. Returns {vp: {page, u, v}} for pano_anchors.yaml."""
     from PIL import ImageDraw
-    fp = bake["floorplan"]
+    page = fp.get("floor", "f1")
+    level = float(fp.get("level_y") or 0.0)
     xs = [p[0] for r in fp["rooms"] for p in r["poly"]]
     zs = [p[1] for r in fp["rooms"] for p in r["poly"]]
     x0, x1 = min(xs) - FLOOR_MARGIN_M, max(xs) + FLOOR_MARGIN_M
@@ -476,26 +481,26 @@ def write_floorplan(bake: dict) -> dict:
             dr.ellipse([cx + 1, cy - 6, cx + 5, cy - 2], outline=INK_RGB, width=1)
     vps = {}
     for vp, e in bake["viewpoints"].items():
-        if not e.get("interior"):
+        if not e.get("interior") or not (level + 1.0 < e["eye"][1] < level + 2.5):
             continue
         cx, cy = px(e["eye"][0], e["eye"][2])
         dr.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], outline=INK_RGB + (200,), width=2)
-        vps[vp] = {"page": "f1", "u": round(cx / W, 4), "v": round(cy / H, 4)}
+        vps[vp] = {"page": page, "u": round(cx / W, 4), "v": round(cy / H, 4)}
     MAP_OUT.mkdir(parents=True, exist_ok=True)
-    dst = MAP_OUT / "map_floor1.png"
+    dst = MAP_OUT / f"map_floor{page[1:]}.png"
     img.save(dst, optimize=True)
     imp = dst.with_name(dst.name + ".import")
     if not imp.exists():
         imp.write_text(IMPORT_LOSSY.replace("compress/mode=1", "compress/mode=0"), encoding="utf-8")
     out = {"generated_by": "game/tools/render_panos.sh from game/art_src/house_blockout.tscn (blockout_house.gd ROOMS/DOORS/WINDOWS)",
-           "page": "f1", "image": "map_floor1", "size_px": [W, H],
+           "page": page, "image": f"map_floor{page[1:]}", "size_px": [W, H],
            "frame_m": {"x0": x0, "z0": z0, "px_per_m": FLOOR_PX_PER_M}, "level_y": fp.get("level_y"),
            "rooms": rooms, "doors": doors,
            "windows": [{**w_, **dict(zip(("u", "v"), [round(v / s, 4) for v, s in zip(px(*((w_["at"], w_["c"]) if w_["ax"] == "x" else (w_["c"], w_["at"]))), (W, H))]))} for w_ in fp["windows"]],
            "stairs": fp.get("stairs", []), "landmarks": [{**lm, "u": round(px(lm["x"], lm["z"])[0] / W, 4), "v": round(px(lm["x"], lm["z"])[1] / H, 4)} for lm in fp.get("landmarks", [])],
            "viewpoints": {vp: {"u": v["u"], "v": v["v"], "heading": bake["viewpoints"][vp]["heading"]} for vp, v in vps.items()}}
-    (DATA / "world" / "floorplan_f1.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{dst.relative_to(GAME)} {W}x{H}, data/world/floorplan_f1.json ({len(rooms)} rooms, {len(doors)} doors)")
+    (DATA / "world" / f"floorplan_{page}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{dst.relative_to(GAME)} {W}x{H}, data/world/floorplan_{page}.json ({len(rooms)} rooms, {len(doors)} doors)")
     return vps
 
 

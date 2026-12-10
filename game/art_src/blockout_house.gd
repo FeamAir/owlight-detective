@@ -29,6 +29,19 @@ const CH := 3.2             # ceiling height
 const C := F + CH
 const TX := 0.35            # exterior wall thickness (inward from the facade plane)
 const TI := 0.18            # partition
+# zone 3 (slice-03-spec 4.1, 4.4): the second floor over the main body — floor F2 = the hall ceiling, height 3.5 m
+# (facade windows 5.8…7.4 m above the ground: with 3.0 m the window head would go into the ceiling); eave at 9.0
+const F2 := F + CH
+const CH2 := 3.5
+const C2 := F2 + CH2
+const LIB_WALL := Color("#3B2B21")
+const LIB_FLOOR := Color("#3E3024")
+const BAIZE := Color("#2F5A3A")
+const GAL_WALL := Color("#5B4A3E")
+const GAL_PANEL := Color("#3A2C22")
+const JUL_WALL := Color("#6A6456")
+const BIL_WALL := Color("#3A4A3C")
+const UPPER_VPS := ["VP-GAL-1", "VP-JUL-1"]
 
 # palette (designer.md 1.2): four signs per room — wall tone, floor, light temperature, landmark
 const HALL_WALL := Color("#8C877C")
@@ -76,7 +89,31 @@ const WINDOWS := [
 	["x", -15.0, -79.6, 1, 1.8, 3.3, 0.9, "liv"],
 	["x", -15.0, -75.0, 1, 1.8, 3.3, 0.9, "din"],
 	["x", 17.0, -51.5, -1, 1.35, 3.45, 0.75, "study"],
+	["z", -84.0, 8.1, 1, 1.89, 3.31, 0.9, "lib"],
+	["z", -84.0, 13.9, 1, 1.89, 3.31, 0.9, "lib"],
 ]
+
+# zone 3, second floor (slice-03 4.1 / 4.4): facade windows = the zone 1 row (x −5.45 / −2.73 / 0 / 2.73), 1.0 × 1.6,
+# sill 1.75 above F2 (5.8 m above the ground), head 3.35 (7.4 m); doors of the gallery
+const WINDOWS2 := [
+	["z", -72.0, -5.45, -1, F2 + 1.75, F2 + 3.35, 1.0, "jul"],
+	["z", -72.0, -2.73, -1, F2 + 1.75, F2 + 3.35, 1.0, "gal"],
+	["z", -72.0, 0.0, -1, F2 + 1.75, F2 + 3.35, 1.0, "gal"],
+	["z", -72.0, 2.73, -1, F2 + 1.75, F2 + 3.35, 1.0, "gal"],
+]
+const DOORS2 := [
+	["x", -4.5, -83.0, 1.0, 2.2, "boundary", "gal", "doc"],
+	["x", -4.5, -73.4, 1.0, 2.2, "key", "gal", "jul"],
+	["x", 4.5, -83.0, 1.0, 2.2, "boundary", "gal", "ida"],
+	["x", 4.5, -74.4, 1.0, 2.2, "boundary", "gal", "nurs"],
+]
+const ROOMS2 := {
+	"gal": [[[-4.5, -84.0], [4.5, -84.0], [4.5, -72.0], [-4.5, -72.0]], "room.gal", "zone"],
+	"jul": [[[-15.0, -78.0], [-4.5, -78.0], [-4.5, -72.0], [-15.0, -72.0]], "room.jul", "zone"],
+	"doc": [[[-15.0, -84.0], [-4.5, -84.0], [-4.5, -78.0], [-15.0, -78.0]], "room.doc", "closed"],
+	"ida": [[[4.5, -84.0], [15.0, -84.0], [15.0, -78.0], [4.5, -78.0]], "room.ida", "closed"],
+	"nurs": [[[4.5, -78.0], [15.0, -78.0], [15.0, -72.0], [4.5, -72.0]], "room.nurs", "closed"],
+}
 
 # doors: [axis, plane, centre, width, height above F, kind, room a, room b]
 # kind (floor plan + map): open / arch / key (needs a key) / event (needs permission) / boundary (closed for the zone)
@@ -121,6 +158,9 @@ const VP_POS := {
 	"VP-HALL-1": Vector2(0.0, -74.6), "VP-CORR-1": Vector2(10.0, -59.4), "VP-LIV-1": Vector2(-8.4, -81.2),   # spec v2.1 B.1: middle of the room, a step towards the fireplace axis
 	"VP-DIN-1": Vector2(-6.2, -75.2), "VP-KIT-1": Vector2(-7.4, -61.3),
 	"VP-STUDY-1": Vector2(12.8, -51.0), "VP-STUDY-2": Vector2(15.1, -49.45),
+	# zone 3 (slice-03 4.2)
+	"VP-LIB-1": Vector2(10.6, -79.6), "VP-GAL-1": Vector2(-0.6, -78.6), "VP-JUL-1": Vector2(-9.8, -75.0),
+	"VP-BIL-1": Vector2(-12.3, -64.4),
 }
 const MARK_PITCH := -24.0       # QA 30.11 M9: a mark and its label are on screen at pitch 0 when facing it
 const MARK_FLOOR_DIST := 3.45    # a floor mark this far is at ≈ −24°
@@ -129,6 +169,7 @@ var _geo_root: Node3D
 var _rooms := {}
 var _ops: Array = []
 var _plan := {}
+var _plan2 := {}
 
 
 func build() -> void:
@@ -138,6 +179,7 @@ func build() -> void:
 	_rooms.clear()
 	_ops.clear()
 	_plan = {"floor": "f1", "level_y": F, "rooms": [], "doors": [], "windows": [], "stairs": [], "landmarks": []}
+	_plan2 = {"floor": "f2", "level_y": F2, "rooms": [], "doors": [], "windows": [], "stairs": [], "landmarks": []}
 	_geo = _node("Geometry")
 	_geo_root = _geo
 	_anchors = _node("Anchors")
@@ -170,6 +212,12 @@ func build() -> void:
 	_kitchen()
 	_study()
 	_closed_rooms()
+	_library()
+	_billiard()
+	_upper_floor()
+	_gallery()
+	_julian_room()
+	_zone3_patches()
 	_annex()
 	_house_people()
 	_workshop_photo()
@@ -180,6 +228,10 @@ func build() -> void:
 		var r: Array = ROOMS[rid]
 		_plan["rooms"].append({"id": rid, "name_key": r[1], "state": r[2], "poly": r[0]})
 	set_meta("floorplan", _plan)
+	for rid in ROOMS2:
+		var r: Array = ROOMS2[rid]
+		_plan2["rooms"].append({"id": rid, "name_key": r[1], "state": r[2], "poly": r[0]})
+	set_meta("floorplan_f2", _plan2)
 
 
 # ------------------------------------------------------------------ environment (designer.md 1.1)
@@ -248,6 +300,12 @@ func _plan_openings() -> void:
 	for d in DOORS:
 		_op(d[0], d[1], d[2], d[3], F - 0.02, F + float(d[4]))
 		_plan["doors"].append({"ax": d[0], "at": d[1], "c": d[2], "w": d[3], "kind": d[5], "a": d[6], "b": d[7]})
+	for w in WINDOWS2:
+		_op(w[0], w[1], w[2], w[6], w[4], w[5])
+		_plan2["windows"].append({"ax": w[0], "at": w[1], "c": w[2], "w": w[6], "room": w[7]})
+	for d in DOORS2:
+		_op(d[0], d[1], d[2], d[3], F2 + 0.01, F2 + float(d[4]))
+		_plan2["doors"].append({"ax": d[0], "at": d[1], "c": d[2], "w": d[3], "kind": d[5], "a": d[6], "b": d[7]})
 
 
 ## Wall in the plane `ax` = at + off (ax "x": runs along z from a0 to a1; "z": along x), thickness t, y0…y1,
@@ -748,7 +806,7 @@ func _shell() -> void:
 	box(Vector3(0, F * 0.5 - 0.03, -78), Vector3(30, F - 0.06, 12), STONE_DARK)
 	box(Vector3(-10.25, F * 0.5 - 0.03, -62.5), Vector3(9.5, F - 0.06, 19), STONE_DARK)
 	box(Vector3(13, F * 0.5 - 0.03, -64), Vector3(8, F - 0.06, 40), STONE_DARK)
-	box(Vector3(0, (C + 9.0) * 0.5, -78), Vector3(30, 9.0 - C, 12), PLASTER)
+	# zone 3: the main body above the ground floor is built by _upper_floor() (gallery, Julian's room, closed rooms)
 	box(Vector3(-10.25, (C + 7.0) * 0.5, -62.5), Vector3(9.5, 7.0 - C, 19), PLASTER.darkened(0.05))
 	box(Vector3(13, (C + 7.5) * 0.5, -64), Vector3(8, 7.5 - C, 40), PLASTER)
 	# zone 1 exterior details (copied from blockout.gd _house: roofs, chimneys, upper windows, porch, tower)
@@ -756,7 +814,15 @@ func _shell() -> void:
 	hip(Vector3(0, 9.0, -78), 31.0, 13.0, 4.0, SLATE)
 	box(Vector3(-6, 13.6, -78), Vector3(0.9, 2.0, 0.9), BRICK.darkened(0.1))
 	box(Vector3(7, 13.6, -79), Vector3(0.9, 2.0, 0.9), BRICK.darkened(0.1))
-	_window_row(-15, 15, -72, 6.6, 11, 180.0, [3, 8])
+	# the zone 1 row of 11 upper windows (blockout.gd _house): the four over the gallery and Julian's room are real
+	# openings now (WINDOWS2, _upper_floor); the rest stay painted-on panels in front of the closed rooms
+	for i in 11:
+		if i in [3, 4, 5, 6]:
+			continue
+		var wx := -15.0 + (i + 0.5) * 30.0 / 11.0
+		var lit := i == 8
+		box(Vector3(wx, 6.6, -72.0 + 0.06), Vector3(1.0, 1.6, 0.06), IVORY.darkened(0.15), 0.0, false)
+		box(Vector3(wx, 6.6, -72.0 + 0.096), Vector3(0.82, 1.42, 0.04), LAMP if lit else Color("#3B4650"), 0.0, false, 1.6 if lit else 0.0)
 	for k in 3:
 		box(Vector3(0, 0.15 + k * 0.3, -70.2 + k * 0.5 - 0.5), Vector3(4.0 - k * 0.3, 0.3, 1.0), STONE)
 	box(Vector3(0, 0.85, -71.3), Vector3(3.6, 0.1, 1.6), STONE_DARK, 0.0, false)
@@ -829,13 +895,13 @@ func _window(w: Array) -> void:
 		obox(Vector3(c, yc, glass_at), Vector3(wd, hh, 0.02), Basis(), pane)
 		obox(Vector3(c, yc, glass_at), Vector3(0.04, hh, 0.04), Basis(), fr)
 		obox(Vector3(c, yc + hh * 0.12, glass_at), Vector3(wd, 0.04, 0.04), Basis(), fr)
-		obox(Vector3(c, yc, at - inward * 0.45), Vector3(wd + 0.3, hh + 0.3, 0.01), Basis(), veil)
+		obox(Vector3(c, yc, at - inward * 0.45), Vector3(wd + 0.3, hh + 0.3, 0.01), Basis(), veil).set_meta("hide_for", ["FACADE"])
 		obox(Vector3(c, y0 - 0.02, at + inward * (TX + 0.08)), Vector3(wd + 0.3, 0.04, 0.18), Basis(), _mat(FRAME.darkened(0.2)))
 	else:
 		obox(Vector3(glass_at, yc, c), Vector3(0.02, hh, wd), Basis(), pane)
 		obox(Vector3(glass_at, yc, c), Vector3(0.04, hh, 0.04), Basis(), fr)
 		obox(Vector3(glass_at, yc + hh * 0.12, c), Vector3(0.04, 0.04, wd), Basis(), fr)
-		obox(Vector3(at - inward * 0.45, yc, c), Vector3(0.01, hh + 0.3, wd + 0.3), Basis(), veil)
+		obox(Vector3(at - inward * 0.45, yc, c), Vector3(0.01, hh + 0.3, wd + 0.3), Basis(), veil).set_meta("hide_for", ["FACADE"])
 		obox(Vector3(at + inward * (TX + 0.08), y0 - 0.02, c), Vector3(0.18, 0.04, wd + 0.3), Basis(), _mat(FRAME.darkened(0.2)))
 	# cold key light through the window: a spot outside, aimed in and down (pool of light on the floor)
 	var room: String = w[7]
@@ -882,6 +948,7 @@ func _hall() -> void:
 			var z := -72.0 - (j + 0.5) * (9.5 / nz)
 			box(Vector3(x, F + 0.004, z), Vector3(0.6, 0.008, 9.5 / nz), HALL_TILE_B, 0.0, false)
 	_ceiling(-4.5, 4.5, -81.5, -72.0, HALL_WALL.darkened(0.25))
+	_geo.get_child(_geo.get_child_count() - 1).set_meta("hide_for", ["VP-GAL-1"])
 	_faces([
 		["z", -72.0, -4.5, 4.5, -1, true],
 		["z", -81.5, -4.5, 4.5, 1],
@@ -1048,7 +1115,7 @@ func _hall() -> void:
 	capsule(Vector3(sx0 + 0.05, F + 0.95, z_bot), Vector3(sx0 + 0.05, F + 0.95 + 3.2, z_top), 0.035, _mat(WALNUT.darkened(0.25)))
 	cyl(Vector3(sx0 + 0.05, F, z_bot + 0.1), 0.07, 1.15, WALNUT.darkened(0.25), true, 8)                   # newel post
 	_obj = ""
-	box(Vector3((sx0 + sx1) * 0.5, C - 0.02, -80.2), Vector3(sx1 - sx0 + 0.1, 0.02, 2.4), Color("#1E1A16"), 0.0, false)   # stairwell
+	box(Vector3((sx0 + sx1) * 0.5, C - 0.02, -80.2), Vector3(sx1 - sx0 + 0.1, 0.02, 2.4), Color("#1E1A16"), 0.0, false).set_meta("hide_for", ["VP-GAL-1"])   # stairwell
 	# the zone is the upper flight (hit box in hotspots.yaml): Veronica stands at the foot, clear of it (QA M1)
 	anchor("HS-HALL-STAIRS", Vector3((sx0 + sx1) * 0.5, F + 2.2, -79.2), ["VP-HALL-1"], 0.9)
 	_plan["stairs"].append({"room": "hall", "x0": sx0, "x1": sx1, "z0": z_top, "z1": z_bot, "up": "north", "kind": "event"})
@@ -1064,6 +1131,8 @@ func _hall() -> void:
 	_plan["landmarks"].append({"room": "hall", "icon": "stairs", "x": 3.75, "z": -78.5})
 	# transition marks on the floor (2.5–3.5 m in front of the eye: below the doors' own zones)
 	_mark("VP-HALL-1", "VP-ALLEY-1", Vector2(0, -72.45))
+	_mark("VP-HALL-1", "VP-LIB-1", Vector2(-2.9, -81.4))          # zone 3: after П20
+	_mark("VP-HALL-1", "VP-GAL-1", Vector2(3.7, -76.0))           # zone 3: the foot of the stairs (П21)
 	_mark("VP-HALL-1", "VP-LIV-1", Vector2(-4.5, -80.2))
 	_mark("VP-HALL-1", "VP-DIN-1", Vector2(-4.5, -74.9))
 	_mark("VP-HALL-1", "VP-CORR-1", Vector2(4.5, -73.8))
@@ -1078,9 +1147,10 @@ func _mark(from_vp: String, to_vp: String, door: Vector2) -> void:
 	var p: Vector3
 	if d >= MARK_FLOOR_DIST:
 		var q := eye + (door - eye).normalized() * MARK_FLOOR_DIST
-		p = Vector3(q.x, F, q.y)
+		p = Vector3(q.x, F2 if from_vp in UPPER_VPS else F, q.y)
 	else:
-		p = Vector3(door.x, F + maxf(0.0, EYE + tan(deg_to_rad(MARK_PITCH)) * d), door.y)
+		var gy := F2 if from_vp in UPPER_VPS else F
+		p = Vector3(door.x, gy + maxf(0.0, EYE + tan(deg_to_rad(MARK_PITCH)) * d), door.y)
 	anchor("exit:%s>%s" % [from_vp, to_vp], p, [from_vp], 0.6)
 
 
@@ -1469,6 +1539,7 @@ func _dining() -> void:
 	# the servery passage door: open
 	_leaf("z", -72.0 + TI * 0.5, -7.5, 1.0, 2.2, "open", 1, 1, WALNUT)
 	_mark("VP-DIN-1", "VP-HALL-1", Vector2(-4.6, -74.9))
+	_mark("VP-DIN-1", "VP-BIL-1", Vector2(-12.4, -72.1))          # zone 3 (GT-P16 open at EV-EVENING-1)
 	_mark("VP-DIN-1", "VP-KIT-1", Vector2(-7.5, -72.1))
 
 
@@ -1803,9 +1874,9 @@ func _study() -> void:
 	# (spec v2.1-B: north side of VP-STUDY-1), its door facing south into the room
 	var sf := Vector3(11.35, F, -57.0 + TI * 0.5 + 0.32)
 	_obj = "safe"
-	box(sf + Vector3(0, 0.45, 0), Vector3(0.62, 0.9, 0.58), IRON.lightened(0.06))
-	disc(sf + Vector3(0, 0.55, 0.3), 0.07, 0.02, 0.0, BRASS)
-	box(sf + Vector3(-0.15, 0.35, 0.3), Vector3(0.1, 0.04, 0.02), BRASS, 0.0, false)
+	box(sf + Vector3(0, 0.45, 0), Vector3(0.62, 0.9, 0.58), IRON.lightened(0.06)).set_meta("hide_for", ["state:safe_open"])
+	disc(sf + Vector3(0, 0.55, 0.3), 0.07, 0.02, 0.0, BRASS).set_meta("hide_for", ["state:safe_open"])
+	box(sf + Vector3(-0.15, 0.35, 0.3), Vector3(0.1, 0.04, 0.02), BRASS, 0.0, false).set_meta("hide_for", ["state:safe_open"])
 	_obj = ""
 	anchor("HS-STUDY-SAFE", sf + Vector3(0, 0.5, 0.31), ["VP-STUDY-1", "VP-STUDY-2"], 0.45)
 	# the alcove SE: arch with curtains, the untouched bed, a coat on the hook (new world fact, writer.md)
@@ -1911,18 +1982,7 @@ func _study_living() -> void:
 # ------------------------------------------------------------------ closed rooms (their floors for door views)
 
 func _closed_rooms() -> void:
-	# billiard (Julian behind the ajar door): warm light seen through the gap
-	_room("bil")
-	_floor(-15.0, -9.5, -72.0, -63.0, DIN_FLOOR.darkened(0.1))
-	_ceiling(-15.0, -9.5, -72.0, -63.0, Color("#2E3A30"))
-	_faces([["z", -72.0, -15.0, -9.5, 1], ["x", -9.5, -72.0, -63.0, -1], ["x", -15.0, -72.0, -63.0, 1, true]], Color("#3A4A3C"))
-	box(Vector3(-12.3, F + 0.4, -67.5), Vector3(1.4, 0.8, 2.6), Color("#2F5A3A"))
-	_lamp_shade(Vector3(-12.3, F + 1.9, -67.5), Vector3(0.5, 0.12, 0.9), 2.4)
-	_omni(Vector3(-12.3, F + 1.8, -69.5), WARM, 1.2, 5.0, false)
-	# library behind the locked door (dark), secretary's office (dark): floors only
-	_room("lib")
-	_floor(-4.5, 17.0, -84.0, -81.5, Color("#3E3024"))
-	_floor(4.5, 17.0, -81.5, -75.0, Color("#3E3024"))
+	# billiard and library: zone 3 rooms (_billiard, _library); secretary's office (dark): floor only
 	_room("sec")
 	_floor(11.0, 17.0, -75.0, -57.0, Color("#3E3024"))
 
@@ -2220,6 +2280,11 @@ func _house_people() -> void:
 		["felix_corr", "fig_felix", Vector3(10.45, F, -62.4), 330.0, "NPC-CORR-FELIX", ["VP-CORR-1"]],
 		["martha_corr", "fig_martha", Vector3(10.55, F, -58.2), 340.0, "NPC-CORR-MARTA", ["VP-CORR-1"]],
 		["martha_kit", "fig_martha", Vector3(-6.9, F, -54.4), 340.0, "NPC-KIT-MARTHA", ["VP-KIT-1"]],
+		# zone 3 (slice-03 5.2 / 5.4 / 7.1): Julian on the bench under the middle facade window; after П22 in the
+		# billiard room at the NW corner of the table — the same spot in the DIN-1 door gap (spec 11.3 п. 13)
+		["julian_gal", "fig_julian", Vector3(0.0, F2, -72.9), 354.0, "NPC-GAL-JULIAN", ["VP-GAL-1"]],
+		# (not seen from DIN-1: the door gap shows x ≤ −14.75 at z −70.4 — see the zone 3 report, question to the LD)
+		["julian_bil", "fig_julian", Vector3(-14.0, F, -70.4), 150.0, "NPC-BIL-JULIAN", ["VP-BIL-1"]],
 	]
 	for sp in spots:
 		var pos: Vector3 = sp[2]
@@ -2252,6 +2317,15 @@ func _house_viewpoints() -> void:
 	hvp("VP-KIT-1", VP_POS["VP-KIT-1"].x, VP_POS["VP-KIT-1"].y, 235.0, ["kit", "pass"], 0.95)
 	hvp("VP-STUDY-1", VP_POS["VP-STUDY-1"].x, VP_POS["VP-STUDY-1"].y, 90.0, ["study", "corr"], 1.15)
 	hvp("VP-STUDY-2", VP_POS["VP-STUDY-2"].x, VP_POS["VP-STUDY-2"].y, 110.0, ["study", "corr"], 1.15)
+	# zone 3 (slice-03 4.2): the gallery and Julian's room — eye 1.55 above F2; the gallery sees the hall through the
+	# stair opening
+	hvp("VP-LIB-1", VP_POS["VP-LIB-1"].x, VP_POS["VP-LIB-1"].y, 270.0, ["lib"], 1.1)
+	hvp("VP-BIL-1", VP_POS["VP-BIL-1"].x, VP_POS["VP-BIL-1"].y, 0.0, ["bil", "din"], 1.15)
+	for up in [["VP-GAL-1", 270.0, ["gal", "hall"]], ["VP-JUL-1", 270.0, ["jul"]]]:
+		vp(up[0], VP_POS[up[0]].x, VP_POS[up[0]].y, up[1], true, F2)
+		var m: Node3D = _vps.get_child(_vps.get_child_count() - 1)
+		m.set_meta("rooms", up[2] + ["shell"])
+		m.set_meta("exposure", 1.1)
 
 
 ## Close-up camera with an ID pass (every puzzle object / inspection: tools/cu_zones.py → zones of the parts).
@@ -2307,3 +2381,570 @@ func _house_closeups() -> void:
 	hcu("cu_study_safe", Vector3(11.55, F + 1.05, -55.05), Vector3(11.35, F + 0.5, -56.6), 44.0, ["study"], "VP-STUDY-1")
 	hcu("cu_corr_studydoor", Vector3(10.0, F + 1.4, -59.2), Vector3(10.0, F + 1.15, -57.1), 50.0, ["corr"], "VP-CORR-1")
 	hcu("cu_corr_felixdoor", Vector3(9.55, F + 1.25, -61.6), Vector3(10.86, F + 0.9, -61.6), 56.0, ["corr"], "VP-CORR-1")
+	_zone3_closeups()
+
+
+## Zone 3 close-ups (slice-03 5.x): one per touch zone and state (cabinet 11 open, the safe open).
+func _zone3_closeups() -> void:
+	var zn := -84.0 + TX + 0.03
+	var zs := -75.0 - TI * 0.5 - 0.02
+	var xw := 4.5 + TI * 0.5 + 0.02
+	hcu("cu_lib_cases_n", Vector3(10.8, F + 1.5, -78.0), Vector3(10.8, F + 1.5, zn), 50.0, ["lib"], "VP-LIB-1")
+	hcu("cu_lib_cases_e", Vector3(11.5, F + 1.5, -79.6), Vector3(16.6, F + 1.5, -79.6), 42.0, ["lib"], "VP-LIB-1")
+	hcu("cu_lib_cases_s", Vector3(11.65, F + 1.5, -80.6), Vector3(11.65, F + 1.5, zs), 48.0, ["lib"], "VP-LIB-1")
+	hcu("cu_lib_case12", Vector3(7.9, F + 1.5, -78.2), Vector3(xw, F + 1.45, -78.2), 56.0, ["lib"], "VP-LIB-1")
+	var dk := Vector3(7.6, F, -80.4)
+	hcu("cu_lib_desk", dk + Vector3(1.0, 1.5, 0.3), dk + Vector3(0.0, 0.8, 0.0), 46.0, ["lib"], "VP-LIB-1")
+	var lc := Vector3(13.0, F, -77.6)
+	hcu("cu_lib_lectern", lc + Vector3(-0.9, 1.6, -0.4), lc + Vector3(0, 1.12, 0), 34.0, ["lib"], "VP-LIB-1")
+	var c11 := Vector3(7.9, F, zs - 0.42)
+	hcu("cu_lib_cab11", c11 + Vector3(0, 1.0, -1.5), c11 + Vector3(0, 0.38, 0), 40.0, ["lib"], "VP-LIB-1")
+	hcu("cu_lib_cab11_open", c11 + Vector3(0, 1.0, -1.5), c11 + Vector3(0, 0.38, 0), 40.0, ["lib"], "state:lib_cab11_open")
+	hcu("cu_gal_wall", Vector3(0.6, F2 + 1.9, -78.6), Vector3(-4.4, F2 + 1.9, -78.6), 46.0, ["gal"], "VP-GAL-1")
+	var bn := Vector3(-3.7, F2, -78.6)
+	hcu("cu_gal_box", bn + Vector3(0.9, 1.3, 0.1), bn + Vector3(0, 0.55, 0.1), 34.0, ["gal"], "VP-GAL-1")
+	hcu("cu_gal_tarn", Vector3(0, F2 + 1.7, -80.2), Vector3(0, F2 + 1.6, -83.9), 40.0, ["gal"], "VP-GAL-1")
+	hcu("cu_gal_hatch", Vector3(-1.0, F2 + 1.55, -81.0), Vector3(-1.0, C2, -83.2), 40.0, ["gal"], "VP-GAL-1")
+	hcu("cu_gal_cuckoo", Vector3(2.3, F2 + 1.6, -77.4), Vector3(4.3, F2 + 1.6, -77.4), 50.0, ["gal"], "VP-GAL-1")
+	hcu("cu_gal_docdoor", Vector3(-2.5, F2 + 1.3, -83.0), Vector3(-4.4, F2 + 1.1, -83.0), 56.0, ["gal"], "VP-GAL-1")
+	hcu("cu_gal_idadoor", Vector3(2.4, F2 + 1.3, -82.7), Vector3(4.4, F2 + 1.1, -83.0), 56.0, ["gal"], "VP-GAL-1")
+	hcu("cu_gal_nursdoor", Vector3(2.4, F2 + 1.3, -74.4), Vector3(4.4, F2 + 1.1, -74.4), 56.0, ["gal"], "VP-GAL-1")
+	var ct := Vector3(-12.6, F2, -76.0)
+	hcu("cu_jul_case", ct + Vector3(0.9, 1.5, 0.3), ct + Vector3(0, 0.82, 0), 34.0, ["jul"], "VP-JUL-1")
+	var st := Vector3(-12.2, F2, -73.4)
+	hcu("cu_jul_stand", st + Vector3(0.75, 1.3, -0.5), st + Vector3(0, 1.18, 0), 40.0, ["jul"], "VP-JUL-1")
+	var mb := Vector3(-11.0, F2, -77.0)
+	hcu("cu_jul_metal", mb + Vector3(0.7, 1.1, 0.4), mb + Vector3(0, 0.5, 0), 34.0, ["jul"], "VP-JUL-1")
+	var jd := Vector3(-7.0, F2, -77.5)
+	hcu("cu_jul_desk", jd + Vector3(0, 1.45, 0.7), jd + Vector3(0, 0.78, 0), 44.0, ["jul"], "VP-JUL-1")
+	hcu("cu_bil_table", Vector3(-12.3, F + 1.6, -69.6), Vector3(-12.3, F + 0.82, -67.3), 50.0, ["bil"], "VP-BIL-1")
+	hcu("cu_bil_table_s", Vector3(-12.3, F + 1.6, -65.4), Vector3(-12.3, F + 0.82, -67.7), 50.0, ["bil"], "VP-BIL-1")
+	var bx := -9.5 - TI * 0.5 - 0.03
+	hcu("cu_bil_board", Vector3(-11.4, F + 1.6, -66.6), Vector3(bx, F + 1.6, -66.6), 44.0, ["bil"], "VP-BIL-1")
+	var rx := -15.0 + TX + 0.05
+	hcu("cu_bil_rack", Vector3(-13.0, F + 1.0, -66.6), Vector3(rx, F + 0.8, -66.6), 56.0, ["bil"], "VP-BIL-1")
+	hcu("cu_study_safe_open", Vector3(11.55, F + 1.05, -55.05), Vector3(11.35, F + 0.5, -56.6), 44.0, ["study"], "state:safe_open")
+
+
+# ================================================================== zone 3 (slice-03-spec v0.3, 4–5)
+# Library, billiard room (ground floor), the second floor over the main body: gallery over the hall with the stair
+# opening, Julian's room over the dining room; the doctor's room, Ida's room and the nursery are closed volumes.
+# Puzzle details that change by level (labels, spines, plaques, canvas dates, beads, balls, ring numbers, notes) are
+# engine layers by values (spec 10.2), not geometry: the blockout gives the carriers (cabinets, frames, board…).
+
+## Box in a local frame: origin o, turned by rot (degrees about Y; local +z = the front of the thing).
+func _lb(o: Vector3, rot: float, lc: Vector3, sz: Vector3, col: Color, emission: float = 0.0) -> MeshInstance3D:
+	var b := Basis(Vector3.UP, deg_to_rad(rot))
+	return obox(o + b * lc, sz, b, _mat(col, emission))
+
+
+## Digits on a brass plate (class A: numbers only) — Label3D, flat on the face.
+func _digits(text: String, pos: Vector3, rot: float, size: float, col: Color = Color("#2A1E14")) -> void:
+	var l := Label3D.new()
+	l.text = text
+	l.pixel_size = size / 64.0
+	l.font_size = 64
+	l.modulate = col
+	l.outline_size = 0
+	l.shaded = false
+	l.double_sided = false
+	l.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(rot)), pos)
+	if _obj != "":
+		l.set_meta("obj_id", _obj)
+	_geo.add_child(l)
+
+
+## A library cabinet (slice-03 5.1): 2.9 m, 7 open shelves of 22 books, a closed cupboard below, a brass number
+## plate on the cornice. o — the floor point under the middle of the front, rot — the front's facing.
+func _lib_case(n: int, o: Vector3, rot: float, open_cab: bool = false) -> void:
+	var w := 1.3
+	var d := 0.42
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3100 + n
+	var wood := WALNUT.darkened(0.05)
+	_lb(o, rot, Vector3(-w * 0.5 + 0.02, 1.45, -d * 0.5), Vector3(0.04, 2.9, d), wood)
+	_lb(o, rot, Vector3(w * 0.5 - 0.02, 1.45, -d * 0.5), Vector3(0.04, 2.9, d), wood)
+	_lb(o, rot, Vector3(0, 1.45, -d + 0.01), Vector3(w, 2.9, 0.02), wood.darkened(0.3))
+	_lb(o, rot, Vector3(0, 2.86, -d * 0.5 + 0.02), Vector3(w + 0.08, 0.1, d + 0.06), wood.darkened(0.1))
+	# cupboard: two doors (cabinet 11: they open after LIB-04 — state:lib_cab11_open, close-up and patch)
+	var hide_open := ["state:lib_cab11_open"] if n == 11 else []
+	_lb(o, rot, Vector3(0, 0.31, -d * 0.5), Vector3(w - 0.04, 0.62, d - 0.02), wood.darkened(0.15)).set_meta("hide_for", hide_open)
+	if not open_cab:
+		for sx in [-0.31, 0.31]:
+			_lb(o, rot, Vector3(sx, 0.32, 0.005), Vector3(0.58, 0.52, 0.02), wood.lightened(0.05)).set_meta("hide_for", hide_open)
+	# shelves and books (spines: matte leathers; labels and stamps are the shelf screen's layer)
+	var pal := [Color("#5A2E26"), Color("#3E4A36"), Color("#2E3442"), Color("#6B5440"), Color("#4A3A2C"), Color("#5E5040")]
+	for k in 8:
+		_lb(o, rot, Vector3(0, 0.63 + k * 0.31, -d * 0.5), Vector3(w - 0.06, 0.025, d - 0.04), wood)
+	for k in 7:
+		var y0 := 0.645 + k * 0.31
+		var x := -w * 0.5 + 0.06
+		for b_ in 22:
+			var bw := 0.051
+			var bh := rng.randf_range(0.2, 0.27)
+			_lb(o, rot, Vector3(x + bw * 0.5, y0 + bh * 0.5, -d * 0.5 + 0.02), Vector3(bw - 0.004, bh, d - 0.12), pal[rng.randi() % pal.size()])
+			x += bw
+	# brass number plate on the cornice (digits — every cabinet, acceptance item 6.1)
+	var plate := Basis(Vector3.UP, deg_to_rad(rot)) * Vector3(0, 2.86, 0.045)
+	_lb(o, rot, Vector3(0, 2.86, 0.03), Vector3(0.26, 0.11, 0.012), BRASS)
+	_digits(str(n), o + plate, rot, 0.085)
+
+
+func _library() -> void:
+	_room("lib")
+	_floor(-4.5, 4.5, -84.0, -81.5, LIB_FLOOR)
+	_floor(4.5, 17.0, -84.0, -75.0, LIB_FLOOR)
+	_ceiling(-4.5, 4.5, -84.0, -81.5, LIB_WALL.darkened(0.2))
+	_ceiling(4.5, 17.0, -84.0, -75.0, LIB_WALL.darkened(0.2))
+	_faces([
+		["z", -84.0, -4.5, 17.0, 1, true],
+		["z", -81.5, -4.5, 4.5, -1],
+		["x", -4.5, -84.0, -81.5, 1],
+		["x", 17.0, -84.0, -75.0, -1, true],
+		["z", -75.0, 4.5, 17.0, -1],
+		["x", 4.5, -81.5, -75.0, 1],
+	], LIB_WALL, F, C, LIB_WALL.darkened(0.35), 0.9)
+	_rug(6.2, 15.4, -82.6, -76.6, Color("#4A2A24"))
+	_rug(-4.2, 4.2, -83.6, -81.9, Color("#4A2A24"))
+	# the library door from inside (П20 open: ajar into the strip)
+	_casing("z", -81.5, -2.9, 1.1, 2.3, TI * 0.5, WALNUT.darkened(0.2))
+	_leaf("z", -81.5 - TI * 0.5, -2.9, 1.08, 2.28, "ajar", -1, 1, WALNUT)
+	# twelve cabinets (5.1): N 1–4, E 5–7, S 8–11, W 12
+	var zn := -84.0 + TX + 0.03
+	var xe := 17.0 - TX - 0.03
+	var zs := -75.0 - TI * 0.5 - 0.02
+	var xw := 4.5 + TI * 0.5 + 0.02
+	var cases := [
+		[1, Vector3(6.1, F, zn + 0.42), 0.0], [2, Vector3(9.9, F, zn + 0.42), 0.0],
+		[3, Vector3(12.2, F, zn + 0.42), 0.0], [4, Vector3(15.5, F, zn + 0.42), 0.0],
+		[5, Vector3(xe - 0.42, F, -82.3), -90.0], [6, Vector3(xe - 0.42, F, -79.6), -90.0], [7, Vector3(xe - 0.42, F, -76.9), -90.0],
+		[8, Vector3(15.4, F, zs - 0.42), 180.0], [9, Vector3(12.9, F, zs - 0.42), 180.0],
+		[10, Vector3(10.4, F, zs - 0.42), 180.0], [11, Vector3(7.9, F, zs - 0.42), 180.0],
+		[12, Vector3(xw + 0.42, F, -78.2), 90.0],
+	]
+	for cs in cases:
+		var wall_id := "cases_n" if cs[0] <= 4 else ("cases_e" if cs[0] <= 7 else ("cases_s" if cs[0] <= 11 else "case_12"))
+		_obj = wall_id
+		_lib_case(cs[0], cs[1], cs[2])
+		_obj = ""
+	# cabinet 11 opened (state:lib_cab11_open, close-up cu_lib_cab11_open): doors swung, the top row of 22 thin
+	# notebooks («Хроника мастерской»), the bottom row of volumes with silhouettes under a brass bar
+	var o11: Vector3 = cases[10][1]
+	var cab := Node3D.new()
+	cab.name = "lib_cab11_open"
+	cab.set_meta("show_for", ["state:lib_cab11_open"])
+	_geo.add_child(cab)
+	var keep := _geo
+	_geo = cab
+	_lb(o11, 180.0, Vector3(0, 0.02, -0.2), Vector3(1.24, 0.04, 0.4), Color("#2A1E16"))
+	_obj = "cab11_inside"
+	_lb(o11, 180.0, Vector3(0, 0.31, -0.2), Vector3(1.24, 0.58, 0.02), Color("#2A1E16"))
+	for k in 22:
+		_lb(o11, 180.0, Vector3(-0.58 + k * 0.055, 0.47, -0.12), Vector3(0.045, 0.24, 0.16), Color("#6E5A44"))
+	for k in 10:
+		_lb(o11, 180.0, Vector3(-0.5 + k * 0.11, 0.17, -0.12), Vector3(0.09, 0.26, 0.18), Color("#2E4A34") if k % 3 != 1 else Color("#5A3E2A"))
+	_lb(o11, 180.0, Vector3(0, 0.33, 0.0), Vector3(1.2, 0.03, 0.03), BRASS)          # the bar over the volumes
+	for sx in [-1.0, 1.0]:                                                            # the doors, swung open
+		_lb(o11, 180.0 + sx * 70.0, Vector3(sx * 0.62, 0.32, 0.3), Vector3(0.02, 0.52, 0.58), WALNUT.lightened(0.05))
+	_obj = ""
+	_geo = keep
+	# the issue desk (green baize, the open loan book, the framed rules, a lamp with a green shade)
+	var dk := Vector3(7.6, F, -80.4)
+	_obj = "desk"
+	_table(dk, 0.7, 1.4, 0.78, WALNUT, BAIZE)
+	box(dk + Vector3(0.05, 0.8, 0.1), Vector3(0.36, 0.02, 0.5), PAPER, 0.0, false)                  # loan book, open
+	box(dk + Vector3(0.05, 0.81, 0.1), Vector3(0.36, 0.005, 0.01), NEWSPRINT, 0.0, false)
+	box(dk + Vector3(-0.12, 0.92, -0.45), Vector3(0.03, 0.26, 0.2), WALNUT.darkened(0.2), 0.0, false)  # framed rules
+	box(dk + Vector3(-0.1, 0.92, -0.45), Vector3(0.005, 0.2, 0.15), PAPER.darkened(0.08), 0.0, false)
+	_obj = ""
+	cyl(dk + Vector3(-0.1, 0.78, 0.5), 0.06, 0.32, BRASS.darkened(0.3), false, 8)
+	_lamp_shade(dk + Vector3(-0.05, 1.14, 0.5), Vector3(0.22, 0.1, 0.22), 1.6)
+	box(dk + Vector3(-0.05, 1.16, 0.5), Vector3(0.24, 0.06, 0.24), Color("#2F5A3A"), 0.0, false)
+	_omni(dk + Vector3(0, 1.3, 0.3), WARM, 0.8, 4.0, false)
+	_chair(dk + Vector3(-0.75, 0, 0.0), 90.0)
+	anchor("HS-LIB-DESK", dk + Vector3(0.1, 0.95, 0.0), ["VP-LIB-1"], 0.7)
+	# the lectern with the telegraph directory (seed for SEC-03)
+	var lc := Vector3(13.0, F, -77.6)
+	_obj = "lectern"
+	cyl(lc, 0.05, 1.05, WALNUT, true, 8)
+	box(lc + Vector3(0, 1.1, 0), Vector3(0.5, 0.04, 0.38), WALNUT.darkened(0.1), -20.0, false)
+	box(lc + Vector3(0, 1.14, 0), Vector3(0.42, 0.05, 0.3), Color("#5A4A3C"), -20.0, false)
+	_obj = ""
+	anchor("HS-LIB-LECTERN", lc + Vector3(0, 1.15, 0), ["VP-LIB-1"], 0.35)
+	# rolling ladder on a rail along the north wall (paint, no touch)
+	box(Vector3(10.8, F + 2.75, zn + 0.5), Vector3(10.8, 0.03, 0.03), BRASS.darkened(0.35), 0.0, false)
+	for sx in [-0.22, 0.22]:
+		box(Vector3(11.1 + sx, F + 1.4, zn + 0.85), Vector3(0.04, 2.8, 0.04), WALNUT.lightened(0.1), 0.0, false)
+	for k in 8:
+		box(Vector3(11.1, F + 0.3 + k * 0.33, zn + 0.85), Vector3(0.44, 0.03, 0.05), WALNUT.lightened(0.1), 0.0, false)
+	# curtains, half drawn (5.1: windows of the north wall)
+	for wx in [8.1, 13.9]:
+		for sx in [-0.62, 0.62]:
+			box(Vector3(wx + sx, F + 1.7, zn + 0.12), Vector3(0.42, 2.9, 0.05), Color("#3E4A36"), 0.0, false)
+	# lamps: pendants with green shades over the hall, a lamp in the strip
+	for p in [Vector3(8.2, C - 0.6, -79.6), Vector3(13.0, C - 0.6, -79.6)]:
+		capsule(p, Vector3(p.x, C, p.z), 0.01, _mat(IRON))
+		_lamp_shade(p, Vector3(0.36, 0.14, 0.36), 2.0)
+		_omni(p + Vector3(0, -0.2, 0), WARM, 0.9, 6.0, false)
+	_omni(Vector3(0.0, C - 0.5, -82.8), WARM, 0.55, 5.0, false)
+	_lamp_shade(Vector3(0.0, C - 0.3, -82.8), Vector3(0.2, 0.1, 0.2), 1.6)
+	_omni(Vector3(10.6, F + 2.0, -79.6), Color("#E4D8CC"), 0.3, 8.0, false)            # fill
+	# touch zones: the walls of cabinets (close-up of the wall → shelf → shelf screen) and cabinet 12
+	anchor("HS-LIB-CASES-N", Vector3(10.8, F + 1.5, zn + 0.5), ["VP-LIB-1"], 2.4)
+	anchor("HS-LIB-CASES-E", Vector3(xe - 0.5, F + 1.5, -79.6), ["VP-LIB-1"], 1.9)
+	anchor("HS-LIB-CASES-S", Vector3(11.65, F + 1.5, zs - 0.5), ["VP-LIB-1"], 2.4)
+	anchor("HS-LIB-CASE-12", Vector3(xw + 0.5, F + 1.5, -78.2), ["VP-LIB-1"], 0.75)
+	_plan["landmarks"].append({"room": "lib", "icon": "book", "x": 10.6, "z": -78.2})
+	_mark("VP-LIB-1", "VP-HALL-1", Vector2(5.2, -82.7))
+
+
+func _billiard() -> void:
+	_room("bil")
+	_floor(-15.0, -9.5, -72.0, -63.0, DIN_FLOOR.darkened(0.1))
+	_ceiling(-15.0, -9.5, -72.0, -63.0, Color("#2E3A30"))
+	_faces([["z", -72.0, -15.0, -9.5, 1], ["x", -9.5, -72.0, -63.0, -1], ["x", -15.0, -72.0, -63.0, 1, true]], BIL_WALL,
+		F, C, WALNUT.darkened(0.1), 1.0)
+	# the south wall in solid panels to the ceiling (5.4: the act V hidden door — no seam, no handle, no zone)
+	_faces([["z", -63.0, -15.0, -9.5, -1]], WALNUT.darkened(0.1))
+	for k in 6:
+		box(Vector3(-14.55 + k * 0.92, F + 1.6, -63.0 - TI * 0.5 - 0.03), Vector3(0.8, 2.9, 0.02), WALNUT.darkened(0.18), 0.0, false)
+	_casing("z", -72.0, -12.4, 1.0, 2.2, TI * 0.5, WALNUT.darkened(0.2))
+	# the table (zone 2 painted the DIN-1 gap with this one: centre z −67.5, 1.4 × 2.6 — kept, see the report)
+	_obj = "table"
+	box(Vector3(-12.3, F + 0.4, -67.5), Vector3(1.4, 0.8, 2.6), BAIZE)
+	box(Vector3(-12.3, F + 0.82, -67.5), Vector3(1.56, 0.05, 2.76), WALNUT, 0.0, false)              # rails
+	for p in [Vector2(-13.05, -68.85), Vector2(-11.55, -68.85), Vector2(-13.05, -67.5), Vector2(-11.55, -67.5),
+			Vector2(-13.05, -66.15), Vector2(-11.55, -66.15)]:
+		cyl(Vector3(p.x, F + 0.78, p.y), 0.06, 0.06, Color("#151515"), false, 10)                  # pockets
+	# the balls (their numbers are the layer by values; 6 on the cloth, hard: one more in a pocket's jaws)
+	for p in [Vector2(-12.0, -68.4), Vector2(-12.6, -68.0), Vector2(-12.2, -67.2), Vector2(-11.8, -66.7),
+			Vector2(-12.7, -66.5), Vector2(-12.4, -66.9)]:
+		ellipsoid(Vector3(p.x, F + 0.835, p.y), Vector3(0.03, 0.03, 0.03), IVORY)
+	box(Vector3(-11.52, F + 0.86, -68.2), Vector3(0.1, 0.005, 0.14), PAPER, 0.0, false)              # Julian's note
+	_obj = ""
+	_lamp_shade(Vector3(-12.3, F + 1.9, -67.5), Vector3(0.5, 0.12, 0.9), 2.4)
+	_omni(Vector3(-12.3, F + 1.8, -69.5), WARM, 1.2, 5.0, false)
+	_omni(Vector3(-12.3, F + 1.6, -65.5), WARM, 0.7, 5.0, false)
+	anchor("HS-BIL-TABLE", Vector3(-12.3, F + 0.9, -67.5), ["VP-BIL-1"], 1.2)
+	# the score board (E wall): frame, 6 brass strings with beads (the beads are the layer), the rules plaque
+	var bx := -9.5 - TI * 0.5 - 0.03
+	_obj = "board"
+	box(Vector3(bx - 0.03, F + 1.55, -67.0), Vector3(0.05, 1.0, 1.1), WALNUT.darkened(0.1), 0.0, false)
+	for k in 6:
+		box(Vector3(bx - 0.06, F + 1.95 - k * 0.16, -67.0), Vector3(0.01, 0.01, 1.0), BRASS, 0.0, false)
+		for j in 4:
+			ellipsoid(Vector3(bx - 0.07, F + 1.95 - k * 0.16, -67.35 + j * 0.06), Vector3(0.02, 0.02, 0.02), IVORY.darkened(0.2))
+	_obj = "rules"
+	box(Vector3(bx - 0.02, F + 1.5, -65.5), Vector3(0.02, 0.4, 0.3), PAPER.darkened(0.1), 0.0, false)
+	_obj = ""
+	_lamp_shade(Vector3(bx - 0.15, F + 2.3, -66.25), Vector3(0.16, 0.12, 0.16), 1.8)
+	_omni(Vector3(bx - 0.4, F + 2.1, -66.25), WARM, 0.5, 3.5, false)
+	anchor("HS-BIL-BOARD", Vector3(bx - 0.08, F + 1.55, -66.6), ["VP-BIL-1"], 0.85)
+	# the cue rack (W wall): cues, at its foot a drum of three numbered rings (numbers — layer)
+	var rx := -15.0 + TX + 0.05
+	_obj = "rack"
+	box(Vector3(rx + 0.05, F + 0.8, -66.6), Vector3(0.08, 1.6, 0.8), WALNUT, 0.0, false)
+	for k in 6:
+		capsule(Vector3(rx + 0.16, F + 0.3, -66.9 + k * 0.12), Vector3(rx + 0.12, F + 1.55, -66.9 + k * 0.12), 0.014, _mat(Color("#B08A5A")))
+	for k in 3:
+		cyl(Vector3(rx + 0.2, F + 0.08 + k * 0.08, -66.6), 0.2, 0.07, BRASS.darkened(0.25 + k * 0.05), false, 18)
+	_obj = ""
+	anchor("HS-BIL-RACK", Vector3(rx + 0.2, F + 0.8, -66.6), ["VP-BIL-1"], 0.8)
+	# side table with a deck and an ashtray («life», no touch)
+	_table(Vector3(-10.2, F, -63.6), 0.5, 0.5, 0.7, WALNUT)
+	box(Vector3(-10.2, F + 0.72, -63.6), Vector3(0.09, 0.03, 0.06), Color("#7A2E2A"), 0.0, false)
+	cyl(Vector3(-10.05, F + 0.7, -63.5), 0.05, 0.02, IRON, false, 10)
+	_chair(Vector3(-14.2, F, -64.0), 45.0)
+	_plan["landmarks"].append({"room": "bil", "icon": "ball", "x": -12.3, "z": -67.5})
+	# the door is behind the table: the mark stands in the doorway, over the table (the floor at 3.45 m is under it)
+	anchor("exit:VP-BIL-1>VP-DIN-1", Vector3(-12.4, F + 1.0, -71.9), ["VP-BIL-1"], 0.6)
+
+
+## Second floor shell (4.1 / 4.4): floor slab, ceiling 3.5 m, exterior walls with the four real facade windows,
+## partitions, the closed rooms as solid volumes, the attic volume up to the eave.
+func _upper_floor() -> void:
+	_shell_node()
+	# exterior walls of the second floor (gallery and Julian's room)
+	wall("z", -72.0, -15.0, 4.5, C, C2 + 0.05, TX, PLASTER, -TX * 0.5)
+	wall("z", -84.0, -4.5, 4.5, C, C2 + 0.05, TX, PLASTER, TX * 0.5)
+	wall("x", -15.0, -78.0, -72.0, C, C2 + 0.05, TX, PLASTER, TX * 0.5)
+	# partitions
+	wall("x", -4.5, -84.0, -72.0, F2, C2, TI, CORE)
+	wall("x", 4.5, -84.0, -72.0, F2, C2, TI, CORE)
+	wall("z", -78.0, -15.0, -4.5, F2, C2, TI, CORE)
+	# closed rooms (doctor; Ida and the nursery to the east) and the attic: solid volumes
+	box(Vector3(-9.75, (F2 + C2) * 0.5, -81.0), Vector3(10.5 - TI, CH2, 6.0 - TX), PLASTER.darkened(0.1))
+	box(Vector3(9.75, (F2 + C2) * 0.5, -78.0), Vector3(10.5 - TI, CH2, 12.0 - TX), PLASTER.darkened(0.1))
+	box(Vector3(0, (C2 + 9.0) * 0.5, -78), Vector3(30, 9.0 - C2, 12), PLASTER)
+	# facade outside between the second floor and the wing roof (x 4.5…15: the closed rooms' face)
+	wall("z", -72.0, 4.5, 15.0, C, C2 + 0.05, TX, PLASTER, -TX * 0.5)
+	wall("x", -15.0, -84.0, -78.0, C, C2 + 0.05, TX, PLASTER, TX * 0.5)
+	wall("x", 15.0, -84.0, -72.0, C, C2 + 0.05, TX, PLASTER, -TX * 0.5)
+	wall("z", -84.0, -15.0, -4.5, C, C2 + 0.05, TX, PLASTER, TX * 0.5)
+	wall("z", -84.0, 4.5, 15.0, C, C2 + 0.05, TX, PLASTER, TX * 0.5)
+	for w in WINDOWS2:
+		_window2(w)
+
+
+## A second-floor window: as _window, light falls on the floor F2; Julian's lamp lights his window (zone 1 «lit»).
+func _window2(w: Array) -> void:
+	var c := float(w[2])
+	var y0 := float(w[4])
+	var y1 := float(w[5])
+	var wd := float(w[6])
+	var yc := (y0 + y1) * 0.5
+	var hh := y1 - y0
+	_shell_node()
+	var fr := _mat(FRAME)
+	var pane := _mat2(GLASS, 0.05, 0.9, 0.18, 0.26)
+	for side in [-1.0, 1.0]:
+		var o: float = -72.0 - TX * 0.5 + side * (TX * 0.5 + 0.03)
+		var bw := 0.09
+		obox(Vector3(c, y1 + bw * 0.5, o), Vector3(wd + 2 * bw, bw, 0.05), Basis(), fr)
+		obox(Vector3(c, y0 - bw * 0.5, o), Vector3(wd + 2 * bw, bw, 0.05), Basis(), fr)
+		obox(Vector3(c - wd * 0.5 - bw * 0.5, yc, o), Vector3(bw, hh, 0.05), Basis(), fr)
+		obox(Vector3(c + wd * 0.5 + bw * 0.5, yc, o), Vector3(bw, hh, 0.05), Basis(), fr)
+	var ga := -72.0 - TX * 0.5
+	obox(Vector3(c, yc, ga), Vector3(wd, hh, 0.02), Basis(), pane)
+	obox(Vector3(c, yc, ga), Vector3(0.04, hh, 0.04), Basis(), fr)
+	obox(Vector3(c, yc + hh * 0.12, ga), Vector3(wd, 0.04, 0.04), Basis(), fr)
+	obox(Vector3(c, y0 - 0.02, -72.0 - TX - 0.08), Vector3(wd + 0.3, 0.04, 0.18), Basis(), _mat(FRAME.darkened(0.2)))
+	_room(str(w[7]))
+	# curtains half drawn (5.2 / 5.3)
+	for sx in [-1.0, 1.0]:
+		box(Vector3(c + sx * (wd * 0.5 + 0.05), (F2 + C2) * 0.5 + 0.2, -72.0 - TX - 0.12), Vector3(0.36, CH2 - 0.6, 0.05),
+			Color("#5A2E26") if w[7] == "gal" else Color("#4E5A4A"), 0.0, false)
+	_spot(Vector3(c, yc + 1.3, -69.8), Vector3(c, F2, -74.6), COLD, 3.2, 38.0, true, 9.0)
+
+
+func _floor2(x0: float, x1: float, z0: float, z1: float, col: Color) -> void:
+	box(Vector3((x0 + x1) * 0.5, F2 + 0.01, (z0 + z1) * 0.5), Vector3(x1 - x0, 0.02, z1 - z0), col)
+
+
+func _ceiling2(x0: float, x1: float, z0: float, z1: float, col: Color) -> void:
+	box(Vector3((x0 + x1) * 0.5, C2 - 0.03, (z0 + z1) * 0.5), Vector3(x1 - x0, 0.06, z1 - z0), col, 0.0, false)
+
+
+## A closed door seen from its room (gallery: doctor, Ida, nursery; Julian's before П22).
+func _door2(ax: String, at: float, c: float, side: float, col: Color, obj: String) -> void:
+	_obj = obj
+	if ax == "x":
+		box(Vector3(at + side * (TI * 0.5 + 0.02), F2 + 1.1, c), Vector3(0.05, 2.2, 0.98), col, 0.0, false)
+		box(Vector3(at + side * (TI * 0.5 + 0.05), F2 + 1.05, c + 0.36), Vector3(0.03, 0.06, 0.06), BRASS.darkened(0.2), 0.0, false)
+	_obj = ""
+	_casing(ax, at, c, 1.0, 2.2, TI * 0.5, col.darkened(0.2))
+
+
+func _gallery() -> void:
+	_room("gal")
+	# floor around the stair opening (x 3.0…4.41, z −81.4…−79.0 — exactly the hall's stairwell, 5.2 / 13.2 п. 1)
+	var ox0 := 3.0
+	var ox1 := 4.5 - TI * 0.5
+	_floor2(-4.5, ox0, -84.0, -72.0, Color("#4A3A2C"))
+	_floor2(ox0, 4.5, -84.0, -81.4, Color("#4A3A2C"))
+	_floor2(ox0, 4.5, -79.0, -72.0, Color("#4A3A2C"))
+	box(Vector3((ox0 + ox1) * 0.5, F2 - 0.12, -81.4 - 0.01), Vector3(ox1 - ox0, 0.24, 0.02), WALNUT.darkened(0.2), 0.0, false)
+	box(Vector3(ox0 - 0.01, F2 - 0.12, -80.2), Vector3(0.02, 0.24, 2.4), WALNUT.darkened(0.2), 0.0, false)
+	box(Vector3((ox0 + ox1) * 0.5, F2 - 0.12, -79.0 + 0.01), Vector3(ox1 - ox0, 0.24, 0.02), WALNUT.darkened(0.2), 0.0, false)
+	_ceiling2(-4.5, 4.5, -84.0, -72.0, GAL_WALL.darkened(0.2))
+	_faces([
+		["z", -72.0, -4.5, 4.5, -1, true],
+		["z", -84.0, -4.5, 4.5, 1, true],
+		["x", -4.5, -84.0, -72.0, 1],
+		["x", 4.5, -84.0, -72.0, -1],
+	], GAL_WALL, F2, C2, GAL_PANEL, 1.0)
+	# runner
+	box(Vector3(-0.6, F2 + 0.024, -78.0), Vector3(1.4, 0.008, 10.6), Color("#5A2C24"), 0.0, false)
+	# balustrade around the opening (W and S sides; N side — the top of the flight)
+	_obj = "stairhead"
+	for seg in [[Vector3(ox0, 0, -81.4), Vector3(ox0, 0, -79.0)], [Vector3(ox0, 0, -79.0), Vector3(ox1, 0, -79.0)]]:
+		var a: Vector3 = seg[0]
+		var b: Vector3 = seg[1]
+		capsule(a + Vector3(0, F2 + 0.95, 0), b + Vector3(0, F2 + 0.95, 0), 0.035, _mat(WALNUT.darkened(0.25)))
+		var n := int(a.distance_to(b) / 0.3)
+		for k in n + 1:
+			cyl(a.lerp(b, float(k) / maxf(1, n)) + Vector3(0, F2, 0), 0.022, 0.95, WALNUT.darkened(0.2), false, 6)
+	cyl(Vector3(ox0, F2, -79.0), 0.06, 1.1, WALNUT.darkened(0.25), true, 8)
+	_obj = ""
+	# portraits of eight ancestors (5.2): W wall x −4.4, columns z −81.3 / −79.5 / −77.7 / −75.9, rows 2.45 / 1.35,
+	# frames 0.9 × 1.1; paired frames (P1–P2, P3–P4, P5–P6, P7–P8 side by side). P1–P4 — top row, P5–P8 — bottom,
+	# numbered left to right as Clara faces the wall (south → north). Plaque frames (empty) on the bottom rails;
+	# the canvas dates, faces and plaques are the GAL-01 layers by values.
+	var wx := -4.5 + TI * 0.5 + 0.015
+	var cols := [-75.9, -77.7, -79.5, -81.3]
+	var frame_col := [Color("#6E5332"), Color("#6E5332"), Color("#5A4630"), Color("#5A4630")]
+	_obj = "portraits"
+	for row in 2:
+		var y := F2 + (2.45 if row == 0 else 1.35)
+		for k in 4:
+			var z: float = cols[k]
+			var fc: Color = frame_col[(k + row * 2) % 4]
+			box(Vector3(wx + 0.03, y, z), Vector3(0.05, 1.1, 0.9), fc, 0.0, false)
+			box(Vector3(wx + 0.06, y + 0.04, z), Vector3(0.01, 0.9, 0.72), Color("#3A3228"), 0.0, false)        # canvas
+			ellipsoid(Vector3(wx + 0.07, y + 0.18, z), Vector3(0.01, 0.13, 0.1), Color("#A88C70"))             # face
+			box(Vector3(wx + 0.07, y - 0.16, z), Vector3(0.01, 0.26, 0.44), Color("#2A2420"), 0.0, false)      # shoulders
+			box(Vector3(wx + 0.065, y - 0.49, z), Vector3(0.012, 0.06, 0.26), BRASS.darkened(0.45), 0.0, false) # empty plaque frame
+	_obj = ""
+	for z in [-76.8, -78.6, -80.4]:
+		_lamp_shade(Vector3(wx + 0.12, F2 + 1.95, z), Vector3(0.1, 0.14, 0.1), 1.4)
+		_omni(Vector3(wx + 0.5, F2 + 2.0, z), WARM, 0.45, 3.0, false)
+	anchor("HS-GAL-WALL", Vector3(wx + 0.1, F2 + 1.9, -78.6), ["VP-GAL-1"], 1.9)
+	# the bench with the box of plaques (lid: Tarn's note)
+	var bn := Vector3(-3.7, F2, -78.6)
+	box(bn + Vector3(0, 0.22, 0), Vector3(0.42, 0.44, 1.3), WALNUT, 0.0, true)
+	_obj = "plaque_box"
+	box(bn + Vector3(0, 0.52, 0.1), Vector3(0.3, 0.14, 0.46), WALNUT.lightened(0.1), 0.0, false)
+	box(bn + Vector3(0, 0.595, 0.1), Vector3(0.28, 0.01, 0.4), PAPER.darkened(0.05), 0.0, false)
+	_obj = ""
+	anchor("HS-GAL-BOX", bn + Vector3(0, 0.55, 0.1), ["VP-GAL-1"], 0.3)
+	# doors: doctor (W, z −83.0), Julian (W, z −73.4), Ida (E, landing, z −83.0), nursery (E, z −74.4)
+	_door2("x", -4.5, -83.0, 1.0, WALNUT, "door_doc")
+	_door2("x", -4.5, -73.4, 1.0, WALNUT, "door_jul")
+	_door2("x", 4.5, -83.0, -1.0, WALNUT, "door_ida")
+	_door2("x", 4.5, -74.4, -1.0, WALNUT, "door_nurs")
+	anchor("HS-GAL-DOCDOOR", Vector3(-4.4, F2 + 1.1, -83.0), ["VP-GAL-1"], 0.55)
+	anchor("HS-GAL-JULDOOR", Vector3(-4.4, F2 + 1.1, -73.4), ["VP-GAL-1"], 0.55)
+	anchor("HS-GAL-IDADOOR", Vector3(4.4, F2 + 1.1, -83.0), ["VP-GAL-1"], 0.55)
+	anchor("HS-GAL-NURSDOOR", Vector3(4.4, F2 + 1.1, -74.4), ["VP-GAL-1"], 0.55)
+	# Tarn's portrait (N wall, centre (0; −83.95), 1.4 × 1.8, bottom at 0.9) with the fixed plaque under it
+	var tz := -84.0 + TX + 0.02
+	_obj = "tarn"
+	box(Vector3(0, F2 + 1.8, tz + 0.03), Vector3(1.4, 1.8, 0.06), Color("#7A5E36"), 0.0, false)
+	box(Vector3(0, F2 + 1.82, tz + 0.065), Vector3(1.16, 1.54, 0.01), Color("#3E3428"), 0.0, false)
+	ellipsoid(Vector3(0, F2 + 2.15, tz + 0.075), Vector3(0.16, 0.2, 0.01), Color("#B09070"))
+	box(Vector3(0, F2 + 1.62, tz + 0.075), Vector3(0.6, 0.6, 0.01), Color("#24201C"), 0.0, false)
+	box(Vector3(0, F2 + 0.8, tz + 0.03), Vector3(0.36, 0.09, 0.015), BRASS.darkened(0.3), 0.0, false)
+	_obj = ""
+	_lamp_shade(Vector3(0, F2 + 2.95, tz + 0.2), Vector3(0.5, 0.05, 0.08), 1.6)
+	anchor("HS-GAL-TARN", Vector3(0, F2 + 1.8, tz + 0.08), ["VP-GAL-1"], 0.8)
+	# the attic hatch in the ceiling (−1.0; −83.2), 0.8 m
+	_obj = "hatch"
+	box(Vector3(-1.0, C2 - 0.07, -83.2), Vector3(0.8, 0.03, 0.8), WALNUT.darkened(0.1), 0.0, false)
+	torus_at(Vector3(-1.0, C2 - 0.1, -83.0), 0.04, 0.05, _mat(IRON))
+	_obj = ""
+	anchor("HS-GAL-HATCH", Vector3(-1.0, C2 - 0.1, -83.2), ["VP-GAL-1"], 0.45)
+	# the cuckoo clock in a tall case (E wall, z −77.4, 1.6 m): two weights on chains, the third hook empty
+	var cx := 4.5 - TI * 0.5 - 0.15
+	_obj = "cuckoo"
+	box(Vector3(cx, F2 + 1.6, -77.4), Vector3(0.24, 1.6, 0.5), WALNUT.darkened(0.05), 0.0, false)
+	box(Vector3(cx - 0.13, F2 + 2.15, -77.4), Vector3(0.01, 0.3, 0.3), IVORY.darkened(0.1), 0.0, false)
+	for k in 3:
+		var zz := -77.55 + k * 0.15
+		box(Vector3(cx - 0.13, F2 + 1.65, zz), Vector3(0.005, 0.6, 0.006), IRON, 0.0, false)
+		if k < 2:
+			cyl(Vector3(cx - 0.14, F2 + 1.15, zz), 0.03, 0.16, IRON.lightened(0.15), false, 8)
+		else:
+			box(Vector3(cx - 0.14, F2 + 1.36, zz), Vector3(0.02, 0.04, 0.02), IRON, 0.0, false)   # the empty hook
+	_obj = ""
+	anchor("HS-GAL-CUCKOO", Vector3(cx - 0.14, F2 + 1.7, -77.4), ["VP-GAL-1"], 0.45)
+	# Julian's bench under the middle facade window (5.2)
+	box(Vector3(0, F2 + 0.23, -72.5), Vector3(1.4, 0.46, 0.42), WALNUT, 0.0, true)
+	box(Vector3(0, F2 + 0.47, -72.5), Vector3(1.4, 0.04, 0.42), Color("#5A2C24"), 0.0, false)
+	_omni(Vector3(0, C2 - 0.6, -78.0), WARM, 0.55, 8.0, false)
+	_omni(Vector3(-0.6, F2 + 2.0, -76.0), Color("#E4D8CC"), 0.3, 8.0, false)
+	_plan2["stairs"].append({"room": "gal", "x0": ox0, "x1": ox1, "z0": -81.4, "z1": -79.0, "up": "south", "kind": "open"})
+	_plan2["landmarks"].append({"room": "gal", "icon": "stairs", "x": 3.75, "z": -80.2})
+	_mark("VP-GAL-1", "VP-HALL-1", Vector2(3.75, -81.0))
+	_mark("VP-GAL-1", "VP-JUL-1", Vector2(-4.5, -73.4))
+
+
+func _julian_room() -> void:
+	_room("jul")
+	_floor2(-15.0, -4.5, -78.0, -72.0, Color("#4A3A2C"))
+	_ceiling2(-15.0, -4.5, -78.0, -72.0, JUL_WALL.darkened(0.25))
+	_faces([
+		["z", -78.0, -15.0, -4.5, 1],
+		["z", -72.0, -15.0, -4.5, -1, true],
+		["x", -15.0, -78.0, -72.0, 1, true],
+		["x", -4.5, -78.0, -72.0, -1],
+	], JUL_WALL, F2, C2, JUL_WALL.darkened(0.3), 0.9)
+	_rug(-12.0, -7.0, -76.8, -73.2, Color("#3E4A5A"))
+	# the door to the gallery (from inside, closed until П22; then the exit)
+	_obj = "door"
+	box(Vector3(-4.5 - TI * 0.5 - 0.02, F2 + 1.1, -73.4), Vector3(0.05, 2.2, 0.98), WALNUT, 0.0, false)
+	_obj = ""
+	_casing("x", -4.5, -73.4, 1.0, 2.2, TI * 0.5, WALNUT.darkened(0.2))
+	# the violin case on the table (lock with wheels) — JUL-01
+	var ct := Vector3(-12.6, F2, -76.0)
+	_table(ct, 1.0, 0.6, 0.75, WALNUT)
+	_obj = "case"
+	box(ct + Vector3(0, 0.82, 0), Vector3(0.78, 0.12, 0.26), Color("#2A2020"), 0.0, false)
+	box(ct + Vector3(0, 0.83, 0.135), Vector3(0.12, 0.05, 0.01), BRASS, 0.0, false)
+	_obj = ""
+	anchor("HS-JUL-CASE", ct + Vector3(0, 0.85, 0), ["VP-JUL-1"], 0.4)
+	# the music stand with the score (1.3 m)
+	var st := Vector3(-12.2, F2, -73.4)
+	_obj = "stand"
+	cyl(st, 0.015, 1.1, IRON, false, 6)
+	box(st + Vector3(0, 1.18, 0), Vector3(0.5, 0.36, 0.02), IRON, 55.0, false)
+	box(st + Vector3(0.01, 1.19, 0.01), Vector3(0.46, 0.32, 0.005), PAPER, 55.0, false)
+	_obj = ""
+	anchor("HS-JUL-STAND", st + Vector3(0, 1.18, 0), ["VP-JUL-1"], 0.35)
+	# the bed along the N wall (head to the east), the bench at its foot with the toy metallophone
+	box(Vector3(-9.2, F2 + 0.25, -77.1), Vector3(2.0, 0.5, 1.4), WALNUT, 0.0, true)
+	box(Vector3(-9.2, F2 + 0.55, -77.1), Vector3(1.9, 0.12, 1.3), Color("#C9C2B2"), 0.0, false)
+	box(Vector3(-9.6, F2 + 0.64, -76.9), Vector3(1.1, 0.08, 1.2), Color("#5A6E7A"), 12.0, false)     # thrown blanket
+	box(Vector3(-8.15, F2 + 0.7, -77.1), Vector3(0.1, 0.9, 1.4), WALNUT.darkened(0.1), 0.0, false)   # headboard
+	var mb := Vector3(-11.0, F2, -77.0)
+	box(mb + Vector3(0, 0.22, 0), Vector3(0.4, 0.44, 1.1), WALNUT.lightened(0.05), 0.0, true)
+	_obj = "metal"
+	box(mb + Vector3(0, 0.47, 0), Vector3(0.28, 0.05, 0.46), Color("#6B5440"), 0.0, false)
+	var bars := [Color("#E2C34A"), Color("#4F8A4A"), Color("#E8E4DA"), Color("#B23A2E"), Color("#3A5AA0")]
+	for k in 5:
+		box(mb + Vector3(0, 0.505, -0.17 + k * 0.085), Vector3(0.2 - k * 0.02, 0.012, 0.06), bars[k], 0.0, false)
+	_obj = ""
+	anchor("HS-JUL-METAL", mb + Vector3(0, 0.5, 0), ["VP-JUL-1"], 0.3)
+	# the desk with three creditors' demands (club, tailor, pawnshop — different paper)
+	var dk := Vector3(-7.0, F2, -77.5)
+	_table(dk, 1.2, 0.6, 0.76, WALNUT)
+	_obj = "desk"
+	box(dk + Vector3(-0.3, 0.775, 0.05), Vector3(0.21, 0.005, 0.28), PAPER, 10.0, false)
+	box(dk + Vector3(0.05, 0.78, -0.05), Vector3(0.18, 0.005, 0.24), Color("#D8CFB0"), -8.0, false)
+	box(dk + Vector3(0.35, 0.785, 0.08), Vector3(0.15, 0.005, 0.2), Color("#C9D0D0"), 20.0, false)
+	_obj = ""
+	_chair(dk + Vector3(0, 0, 0.6), 180.0)
+	anchor("HS-JUL-DESK", dk + Vector3(0, 0.8, 0), ["VP-JUL-1"], 0.45)
+	# the card table (cards, ashtray), the wardrobe, the crumpled dinner jacket on a chair, scattered sheet music
+	_table(Vector3(-11.5, F2, -72.6), 0.6, 0.6, 0.7, WALNUT, BAIZE)
+	box(Vector3(-11.5, F2 + 0.72, -72.6), Vector3(0.2, 0.01, 0.14), PAPER.darkened(0.1), 30.0, false)
+	cyl(Vector3(-11.3, F2 + 0.7, -72.45), 0.05, 0.02, IRON, false, 10)
+	box(Vector3(-14.4, F2 + 1.0, -73.6), Vector3(0.6, 2.0, 1.2), WALNUT.darkened(0.05), 0.0, true)
+	_chair(Vector3(-8.0, F2, -73.0), 200.0)
+	box(Vector3(-8.0, F2 + 0.55, -73.0), Vector3(0.46, 0.12, 0.5), Color("#1E1E22"), 20.0, false)
+	for p in [Vector3(-10.6, F2 + 0.02, -74.2), Vector3(-8.8, F2 + 0.02, -75.6), Vector3(-13.2, F2 + 0.02, -74.8)]:
+		box(p, Vector3(0.22, 0.004, 0.3), PAPER.darkened(0.06), p.x * 37.0, false)
+	# Julian's lamp (zone 1: his window «lit»)
+	cyl(Vector3(-6.6, F2 + 0.76, -77.6), 0.05, 0.35, BRASS.darkened(0.3), false, 8)
+	_lamp_shade(Vector3(-6.6, F2 + 1.15, -77.6), Vector3(0.24, 0.12, 0.24), 2.0)
+	_omni(Vector3(-6.8, F2 + 1.4, -77.0), WARM, 0.8, 5.0, false)
+	_omni(Vector3(-10.0, C2 - 0.5, -75.0), WARM, 0.45, 7.0, false)
+	_plan2["landmarks"].append({"room": "jul", "icon": "note", "x": -12.6, "z": -76.0})
+	_mark("VP-JUL-1", "VP-GAL-1", Vector2(-4.6, -73.4))
+
+
+## Patch layers in the old rooms (5.5): only state close-ups and nodes shown for their states — the zone 2
+## panoramas and close-ups are not re-rendered (painted). STUDY-04: the safe open with the empty cash box.
+func _zone3_patches() -> void:
+	_room("study")
+	var sn := Node3D.new()
+	sn.name = "safe_open"
+	sn.set_meta("show_for", ["state:safe_open"])
+	_geo.add_child(sn)
+	var keep := _geo
+	_geo = sn
+	_obj = "safe_inside"
+	var sf := Vector3(11.35, F, -57.0 + TI * 0.5 + 0.32)
+	var iron := IRON.lightened(0.06)
+	box(sf + Vector3(0, 0.45, -0.27), Vector3(0.62, 0.9, 0.04), iron.darkened(0.3), 0.0, false)       # back
+	for sx in [-0.29, 0.29]:
+		box(sf + Vector3(sx, 0.45, 0), Vector3(0.04, 0.9, 0.58), iron, 0.0, false)
+	box(sf + Vector3(0, 0.88, 0), Vector3(0.62, 0.04, 0.58), iron, 0.0, false)
+	box(sf + Vector3(0, 0.02, 0), Vector3(0.62, 0.04, 0.58), iron, 0.0, false)
+	box(sf + Vector3(0, 0.45, 0), Vector3(0.54, 0.02, 0.5), iron.darkened(0.2), 0.0, false)        # shelf
+	box(sf + Vector3(0, 0.52, -0.02), Vector3(0.3, 0.1, 0.2), WALNUT, 0.0, false)                   # the cash box, empty
+	box(sf + Vector3(0, 0.6, -0.13), Vector3(0.3, 0.14, 0.02), WALNUT, 0.0, false)                  # its lid, up
+	box(sf + Vector3(-0.1, 0.47, 0.1), Vector3(0.12, 0.005, 0.08), PAPER, 0.0, false)               # the folded IOU
+	box(sf + Vector3(0.6, 0.45, 0.6), Vector3(0.58, 0.86, 0.06), iron, -80.0, false)                # the door, swung
+	disc(sf + Vector3(0.62, 0.55, 0.64), 0.07, 0.02, 100.0, BRASS)
+	_obj = ""
+	_geo = keep

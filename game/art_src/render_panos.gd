@@ -14,7 +14,7 @@ extends SceneTree
 ## (the Compatibility renderer has no SSAO). The root meta floorplan goes into bake.json (floor map, pano_bake.py).
 ##
 ## Run (needs a GPU context: xvfb + Mesa is enough):
-##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_panos.gd -- --out=/abs/dir [--face=2048] [--only=VP-GATE-1] [--no-render] [--scene=res://…] [--ao]
+##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_panos.gd -- --out=/abs/dir [--face=2048] [--only=VP-GATE-1[,VP…]] [--no-render] [--scene=res://…] [--ao]
 
 const DEFAULT_SCENE := "res://art_src/slice01_blockout.tscn"
 const Blockout := preload("res://art_src/blockout.gd")
@@ -100,6 +100,8 @@ func _run() -> void:
 	var bake := {"face_px": face_px, "viewpoints": {}, "anchors": {}, "scene": scene_path}
 	if scene.has_meta("floorplan"):
 		bake["floorplan"] = scene.get_meta("floorplan")
+	if scene.has_meta("floorplan_f2"):
+		bake["floorplan_f2"] = scene.get_meta("floorplan_f2")
 	var depth_mat := _depth_material()
 	var anchors: Array = scene.get_node("Anchors").get_children()
 	for a in anchors:
@@ -130,7 +132,7 @@ func _run() -> void:
 			entry["anchors"][a.get_meta("id")] = {"yaw": snappedf(yp.x, 0.1), "pitch": snappedf(yp.y, 0.1),
 				"size_deg": snappedf(size_deg, 0.1), "dist": snappedf(dist, 0.1), "occluded_by": occ}
 		bake["viewpoints"][vp_id] = entry
-		if no_render or (only != "" and vp_id != only):
+		if no_render or not wanted(only, vp_id):
 			continue
 		if own_light:
 			env.tonemap_exposure = base_exposure * float(m.get_meta("exposure", 1.0))
@@ -187,6 +189,17 @@ func _run() -> void:
 	fa.close()
 	print("bake.json written; occlusion problems: ", problems)
 	quit(0)
+
+
+## --only: "" = all; a comma list of names; an entry ending in * is a prefix (zone 3: --only=VP-LIB-1,VP-GAL-1 /
+## render_closeups --only=cu_lib_*,cu_gal_* — the painted zone 2 is not re-rendered).
+static func wanted(only: String, name: String) -> bool:
+	if only == "":
+		return true
+	for o in only.split(","):
+		if o == name or (o.ends_with("*") and name.begins_with(o.trim_suffix("*"))):
+			return true
+	return false
 
 
 ## Per-viewpoint visibility: Geometry/Room_<id> nodes listed in `rooms` (all when the list is empty), nodes with
