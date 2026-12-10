@@ -476,6 +476,8 @@
 | 468 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 090 | 1 | 0.040 | 29.190 | ok → kw090/ (1 файл.) |
 | 469 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 270 | 1 | 0.040 | 29.230 | ok → kw270/ (1 файл.) |
 | 470 | 12-10 23:09 | `fal-ai/flux-pro/kontext` | r8 C гостиная kontext вид 030 | 1 | 0.040 | 29.270 | ok → kw030/ (1 файл.) |
+| 471 | 12-10 23:15 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_hall_clock_tray (по каркасу, контуры) | 1 | 0.086 | 29.356 | ok → cu_hall_clock_tray_g6/ (1 файл.) |
+| 472 | 12-10 23:17 | `fal-ai/flux-general/inpainting` | Раунд 8: крупный план cu_kit_spices (по каркасу, контуры) | 1 | 0.086 | 29.442 | ok → cu_kit_spices_g6/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
