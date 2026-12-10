@@ -29,7 +29,7 @@
  },
  "HS-HALL-COATRACK": {
   "pano": "pan_hall_n1_day",
-  "pano_sha1": "e3b68900bb38883ed4f63336e6620e86e7a3d402",
+  "pano_sha1": "d63154b7fec8383550d2531a970c55198fa56638",
   "spec": {
    "h": 960,
    "pitch": -3.4,
@@ -43,7 +43,7 @@
  },
  "HS-HALL-MIRROR": {
   "pano": "pan_hall_n1_day",
-  "pano_sha1": "e3b68900bb38883ed4f63336e6620e86e7a3d402",
+  "pano_sha1": "d63154b7fec8383550d2531a970c55198fa56638",
   "spec": {
    "h": 960,
    "pitch": 1.9,
@@ -57,7 +57,7 @@
  },
  "HS-HALL-SUITCASE": {
   "pano": "pan_hall_n1_day",
-  "pano_sha1": "e3b68900bb38883ed4f63336e6620e86e7a3d402",
+  "pano_sha1": "d63154b7fec8383550d2531a970c55198fa56638",
   "spec": {
    "h": 960,
    "pitch": -25.0,
@@ -71,7 +71,7 @@
  },
  "HS-LIV-BELLCORD": {
   "pano": "pan_liv_n1_day",
-  "pano_sha1": "f5271b8ca9881fe1fb093dcc536ed56b97e147a9",
+  "pano_sha1": "6a88409bf7cb49f69967f4a778b25147585a6ef7",
   "spec": {
    "h": 960,
    "pitch": 8.0,
@@ -127,7 +127,7 @@
  },
  "HS-STUDY-SAFE": {
   "pano": "pan_study_n2_day",
-  "pano_sha1": "a98b1363e21b79a03683c38d8be24d8d4dd785b8",
+  "pano_sha1": "83b135446c7c415cd0d61d67eff2e7d393ccce9d",
   "spec": {
    "h": 960,
    "pitch": -7.7,
