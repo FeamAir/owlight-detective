@@ -431,6 +431,15 @@
 | 423 | 12-10 22:50 | `fal-ai/flux-pro/kontext` | r8 A W portiere kontext | 1 | 0.040 | 26.660 | ok → kpw_551/ (1 файл.) |
 | 424 | 12-10 22:54 | `fal-ai/flux-pro/kontext` | r8 A bookcases kontext | 1 | 0.040 | 26.700 | ok → kbk_562/ (1 файл.) |
 | 425 | 12-10 22:54 | `fal-ai/flux-pro/kontext` | r8 A bookcases kontext | 1 | 0.040 | 26.740 | ok → kbk_561/ (1 файл.) |
+| 426 | 12-10 22:55 | `fal-ai/flux-pro/kontext` | r8 A bookcase2 kontext | 1 | 0.040 | 26.780 | ok → kbk2_572/ (1 файл.) |
+| 427 | 12-10 22:55 | `fal-ai/flux-pro/kontext` | r8 A bookcase2 kontext | 1 | 0.040 | 26.820 | ok → kbk2_571/ (1 файл.) |
+| 428 | 12-10 22:57 | `fal-ai/flux-pro/kontext` | r8 A window top kontext | 1 | 0.040 | 26.860 | ok → kwt_581/ (1 файл.) |
+| 429 | 12-10 22:57 | `fal-ai/flux-pro/kontext` | r8 A window top kontext | 1 | 0.040 | 26.900 | ok → kwt_582/ (1 файл.) |
+| 430 | 12-10 22:59 | `fal-ai/flux-pro/kontext` | r8 B STUDY-1 rug kontext | 1 | 0.040 | 26.940 | ok → krg_601/ (1 файл.) |
+| 431 | 12-10 22:59 | `fal-ai/flux-pro/kontext` | r8 B STUDY-1 rug kontext | 1 | 0.040 | 26.980 | ok → krg_602/ (1 файл.) |
+| 432 | 12-10 22:59 | `fal-ai/flux-pro/kontext` | r8 B STUDY-1 rug kontext | 1 | 0.040 | 27.020 | ok → krg2_603/ (1 файл.) |
+| 433 | 12-10 23:00 | `fal-ai/flux-pro/kontext` | r8 B STUDY-1 bookcase top kontext | 1 | 0.040 | 27.060 | ok → kbc_612/ (1 файл.) |
+| 434 | 12-10 23:00 | `fal-ai/flux-pro/kontext` | r8 B STUDY-1 bookcase top kontext | 1 | 0.040 | 27.100 | ok → kbc_611/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
