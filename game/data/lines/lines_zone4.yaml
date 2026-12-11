@@ -1,0 +1,1599 @@
+# Реплики зоны 4 «Ужин, доктор, ночь 1». GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-04-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-SUPPER-001
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Суп, господа. А хозяйское место я оставила как есть — не обессудьте.
+    text_en: Soup, everyone. And I've left the master's place as it is — don't hold it against me.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-002
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Барышня Ида попросила ужин к себе. Она всегда так, когда пишет.
+    text_en: Miss Ida asked for a tray in her room. She always does when she's writing.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-003
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Садитесь, госпожа Вест. Отец вас пригласил — значит, и ужинать вам за него.
+    text_en: Sit down, Miss West. Father invited you — so you may as well dine in his place.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-004
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Корд. Сайлас Корд, лечу это семейство с тех пор, как Вероника носила косички. Рад, хоть и не к случаю.
+    text_en: Cord. Silas Cord — I've doctored this family since Veronica wore plaits. Glad to meet you, though hardly the occasion.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-005
+    speaker_id: DOCTOR
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Аврелий найдётся, вот увидите. В его годы память, знаете ли, шутит, а ноги ещё ходят.
+    text_en: Aurelius will turn up, you'll see. At his age the memory plays tricks, I dare say, but the legs still work.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-006
+    speaker_id: JULIAN
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Соль, будьте добры. И нет, госпожа Вест, сегодня я не играю. Ни во что.
+    text_en: The salt, if you would. And no, Miss West, I'm not playing tonight. Not at anything.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-007
+    speaker_id: FELIX
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Позвольте, я налью. Хозяин не любит, когда за столом молчат.
+    text_en: Allow me to pour. The master dislikes a silent table.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-008
+    speaker_id: VERONICA
+    emotion: angry
+    style: speech
+    status: approved
+    text_ru: Хозяина здесь нет, Феликс.
+    text_en: The master isn't here, Felix.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-009
+    speaker_id: DOCTOR
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Вероника, вы ничего не едите.
+    text_en: Veronica, you've eaten nothing.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-010
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Я не голодна, доктор.
+    text_en: I'm not hungry, Doctor.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-011
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Доктор весь ужин смотрит в тарелку Вероники. А на меня — ни разу.
+    text_en: All through supper the doctor watches Veronica's plate. And not once at me.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER-012
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Четверо за столом, два пустых места — и ни слова о вчерашнем вечере.
+    text_en: Four at the table, two empty places — and not a word about last night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EVE-010
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Восемь. Ужин кончился. Доктор вернулся — а у меня для него проба осадка.
+    text_en: Eight o'clock. Supper's over. The doctor's back — and I have a sample for him.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-001
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: А, госпожа Вест. Присаживайтесь к огню. Позвольте, протру пенсне — совсем запотело.
+    text_en: Ah, Miss West. Do sit by the fire. Allow me to wipe my pince-nez — quite misted over.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-002
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Снова вы? Так-так. Спрашивайте.
+    text_en: You again? Well, well. Ask away.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Вы давно знаете семью, доктор?
+    text_en: Have you known the family long, Doctor?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-011
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Целую жизнь. Приехал вчера к вечеру — на юбилей Аврелия. Хорош юбилей вышел…
+    text_en: A lifetime. I arrived yesterday towards evening — for Aurelius's birthday. Some birthday it turned out.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-012
+    speaker_id: DOCTOR
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: А сегодня с обеда был в деревне, у больного. Вернулся к самому ужину.
+    text_en: And today, from lunch on, I was in the village with a patient. Got back just in time for supper.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-020
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Как здоровье господина Тарна?
+    text_en: How is Mr Tarn's health?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-021
+    speaker_id: DOCTOR
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Крепок, как дуб. Но сердце, голубушка… и память в его годы шалит. Мог выйти — и забыть, куда шёл.
+    text_en: Sound as an oak. But the heart, my dear… and the memory, at his age, plays up. He could step out and forget where he was going.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-022
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'Удобная версия: ушёл и забыл. Для кого удобная? Карандашом.'
+    text_en: 'A convenient theory: he wandered off and forgot. Convenient for whom? Pencil.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-030
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Можно взять гирю с ваших весов?
+    text_en: May I borrow a weight from your scales?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-032
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Гирю? Берите, мне не жалко. Только по одной — у меня всё по счёту.
+    text_en: A weight? Take one, by all means. Only one at a time — I keep count of everything.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-040
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: 'Доктор, ещё раз: где вы были вчера, с десяти до одиннадцати?'
+    text_en: 'Doctor, once more: where were you last night, between ten and eleven?'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-041
+    speaker_id: DOCTOR
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Спал. Как убитый, с десяти. Я ведь уже говорил.
+    text_en: Asleep. Dead to the world, from ten. I did tell you.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-042
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Повторил слово в слово. Так повторяют заученное.
+    text_en: Word for word, the same. That's how people repeat something learnt by heart.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-090
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Газета, камин — и в постель. Доброй ночи, госпожа Вест. Который час… уже девятый.
+    text_en: The paper, the fire — and bed. Good night, Miss West. What's the time… gone eight already.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P23-001
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Доктор, понюхайте. Это осадок из хозяйского чая.
+    text_en: Doctor, smell this. It's the residue from the master's tea.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P23-002
+    speaker_id: DOCTOR
+    emotion: surprised
+    style: speech
+    status: approved
+    text_ru: Горечь… знакомая. Помилуйте, это же мои капли, снотворные. Откуда?..
+    text_en: That bitterness… I know it. Good heavens, those are my drops, the sleeping drops. Where on earth…
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P23-003
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Где вы были прошлой ночью, доктор?
+    text_en: Where were you last night, Doctor?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P23-004
+    speaker_id: DOCTOR
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Спал. Как убитый, с десяти. Я, знаете ли, рано ложусь.
+    text_en: Asleep. Dead to the world, from ten. I keep early hours, you know.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P23-005
+    speaker_id: DOCTOR
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: А саквояж весь вечер стоял внизу, на вешалке в холле. Любой мог открыть, понимаете? Любой.
+    text_en: And my bag stood downstairs all evening, on the hall stand. Anyone could have opened it, you see? Anyone.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P23-006
+    speaker_id: DOCTOR
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Пойдёмте наверх, проверим. Смотрите что угодно — мне скрывать нечего.
+    text_en: Come upstairs, let's check. Look at anything you like — I've nothing to hide.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P23-007
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"С десяти" — ответил раньше, чем я договорила. Карандашом.'
+    text_en: '''From ten'' — he answered before I''d finished asking. Pencil.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DOCDOOR-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Доктор вернулся — он внизу, в гостиной. Без него в его комнату не войду.
+    text_en: The doctor's back — he's downstairs in the drawing room. I won't go into his room without him.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JULB-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Доктор говорит, что ночью спал как убитый.
+    text_en: The doctor says he slept like the dead last night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JULB-011
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Доктор? Спал? Ну-ну. В этом доме ночью все спят — особенно те, кто не спит.
+    text_en: The doctor? Slept? Well, well. Everyone in this house sleeps at night — especially the ones who don't.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DOCR-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Порядок, как в аптеке, и пахнет карболкой. Кровать застелена по линейке. На кресле — раскрытый саквояж.
+    text_en: Order as in a chemist's, and a smell of carbolic. The bed made as if with a ruler. On the armchair, an open bag.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DOCR-004
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'Саквояж пустой. На ручке латунная табличка: "Д-р С. Корд".'
+    text_en: 'The bag is empty. A brass plate on the handle: ''Dr S. Cord''.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DOCR-002
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: 'Журнал выдачи: дата, кому, сколько капель. У заголовка "Снотворные капли" — луна. Педант. Отец бы его полюбил.'
+    text_en: 'A dispensing journal: date, patient, how many drops. A moon beside the heading ''Sleeping drops''. A stickler. Father would have liked him.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DOCR-007
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Пузырёк снотворного. На стекле шкала, на этикетке — луна.
+    text_en: The vial of sleeping drops. A scale on the glass, a moon on the label.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DOCR-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Аптекарские весы и коробка гирь — латунные цилиндры с кольцом. На донце у каждой выбито число.
+    text_en: Apothecary's scales and a box of weights — brass cylinders with a ring. Each has a number stamped on its base.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DOCR-005
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'Аптечка на замке: латунное коромысло с чашками. Под стеклом крышки — таблица рецептов.'
+    text_en: 'The medicine chest is locked: a brass beam with two pans. Under the glass of the lid, a table of prescriptions.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-031
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: '"Открывается по рецепту". Даже замок у доктора — с рецептом.'
+    text_en: '''Opens by prescription.'' Even the doctor''s lock needs a prescription.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DOCR-006
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Из окна видна стеклянная крыша оранжереи. Внизу темно.
+    text_en: From the window you can see the glass roof of the orangery. Dark below.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DOCR-008
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Капли доктора, недостача записана. Остальное здесь — его, не моё.
+    text_en: The doctor's drops, the shortfall noted. The rest of this room is his business, not mine.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-250
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Марта, у вас не найдётся маслёнки?
+    text_en: Martha, would you have an oil can?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-251
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Маслёнка? На полке у двери кладовой, где ж ей быть. Я её весь день с собой таскала — после сырой ночи все замки заело.
+    text_en: The oil can? On the shelf by the pantry door, where else. I carried it round all day — every lock in the house stuck after that wet night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-252
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Берите. Только назад поставьте.
+    text_en: Take it. Just put it back after.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-260
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Калитка в сад заперта?
+    text_en: Is the garden gate locked?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-261
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Да кто ж её запирает? Сад хозяйский. Лабиринт он сам стриг, никого не подпускал.
+    text_en: Who'd lock it? It's the master's garden. He clipped the maze himself, wouldn't let anyone near it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-262
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Дальше полки не ходите, госпожа Вест. Там мой порядок.
+    text_en: Not past the shelf, Miss West. That's my order in there.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIV-100
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Дверь в оранжерею разбухла — и петли скрипят.
+    text_en: The orangery door has swollen — and the hinges creak.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIV-100-E
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Петли сухие, рыжие. А у притвора щель — на уровне ручки.
+    text_en: The hinges are dry and rusty. And there's a gap at the edge of the door — level with the handle.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CONS-001
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Тепло, сыро, пальмы. За одной дверью — другой климат.
+    text_en: Warm, damp, palms. One door, and a whole other climate.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CONS-004
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На скамье две чашки и плед. Здесь сидели двое — и не убрали за собой.
+    text_en: Two cups and a rug on the bench. Two people sat here — and didn't clear up after themselves.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CONS-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: В земле у пальмы — клочки бумаги. Их не сожгли. Их спрятали.
+    text_en: Scraps of paper in the soil under the palm. Not burnt. Hidden.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CONS-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: У каждого растения — табличка с номером.
+    text_en: Every plant has a numbered label.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CONS-005
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Схема труб, вентили и график полива. Карандашные галочки — и вдруг обрываются.
+    text_en: A pipe diagram, valves and a watering chart. Pencil ticks — and then they stop.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CONS-007
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тумба насоса заперта. Ни скважины, ни кода — только ручка насоса.
+    text_en: The pump housing is locked. No keyhole, no code — just the pump handle.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CONS-006
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Наружная дверь заложена засовом снаружи — на зиму, от ветра. В сад отсюда не выйти, только с аллеи.
+    text_en: The outer door is barred from the outside — for winter, against the wind. No way into the garden from here; only from the drive.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CUCKOO-022
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Гиря висит на скобе — её можно снять.
+    text_en: The weight hangs on a hook — it comes off.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CUCKOO-020-E
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Две гири одинаковые. Третья должна быть такой же.
+    text_en: The two weights are the same. The third should match them.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CUCKOO-021
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Часы пошли — и кукушка вынесла свёрнутую бумажку!
+    text_en: The clock's going — and the cuckoo has brought out a rolled-up slip of paper!
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CUCKOO-023
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Для В." — и подпись: "Папа". Эти часы он делал не для гостей.'
+    text_en: '''For V.'' — and signed ''Papa''. He didn''t make this clock for guests.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GGATE-110
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Калитка не заперта. Мастерская — утром, как просил Тарн. А сад можно посмотреть и сейчас.
+    text_en: The gate isn't locked. The workshop can wait till morning, as Tarn asked. But the garden I can see now.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GARD-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Лабиринт. Изгородь выше моего роста. На столбике у калитки — табличка с планом.
+    text_en: The maze. The hedge is taller than I am. On the post by the gate, a plate with the plan.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GARD-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На развилках плана — знаки, как у Тарна. Но что они велят?
+    text_en: Signs at the forks on the plan, Tarn's kind. But what do they tell me to do?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GARD-004
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Легенда у меня. Теперь знаки на плане читаются.
+    text_en: I have the key now. The signs on the plan can be read.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GARD-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Наугад, в сумерках? Нет уж. Сначала пойму план.
+    text_en: At random, in the dusk? No, thank you. The plan first.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GARD-002B
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Великий сыщик, заблудившийся в кустах. Такой заголовок мне не нужен.
+    text_en: Great detective lost in the shrubbery. That's one headline I can do without.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GARD-002C
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: План у калитки. С него и начну.
+    text_en: The plan's by the gate. I'll start with that.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Центр. Солнце уже село. Часы без стержня, часовня заперта — это до утра.
+    text_en: The centre. The sun's already down. A sundial with no rod, a locked chapel — that's for the morning.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Солнечные часы, а гнездо для стержня пустое. Без него тени не будет.
+    text_en: A sundial — and the socket for its rod is empty. Without it, no shadow.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-011
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Статуи не поворачиваются. Будто под плитами что-то сцеплено.
+    text_en: The statues won't turn. As if something under the flagstones holds them fast.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-012
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Дверь часовни на замке со знаками. Кода у меня нет.
+    text_en: The chapel door has a lock of signs. I don't have the code.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALL-200
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: 'Ваша комната готова, госпожа Вест. За кухней, где кухарка жила: наверху все гостевые заняты. Поздно уже.'
+    text_en: Your room's ready, Miss West. Behind the kitchen, where the cook used to sleep — the guest rooms upstairs are all taken. It's late.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALL-201
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Иду. День вышел длиннее, чем казался утром.
+    text_en: Coming. The day turned out longer than it looked this morning.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NIGHT1-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Не спится. Часы в холле бьют три.
+    text_en: Can't sleep. The hall clock strikes three.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NIGHT1-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Под дверью бильярдной — полоска света. В три часа ночи?
+    text_en: A strip of light under the billiard-room door. At three in the morning?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NIGHT1-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: …Погасла. Кто-то ещё не спит в этом доме. Утром.
+    text_en: …Gone out. Someone else in this house isn't sleeping. Morning.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CONS-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сухие петли — смазать, разбухшую створку — отжать рычагом. Сначала масло, потом сила.
+    text_en: Dry hinges — oil them; a swollen door — lever it. Oil first, then force.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CONS-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Две бумаги, два почерка. Одна записка зовёт в десять, другая обещает прийти до одиннадцати.
+    text_en: Two papers, two hands. One note asks for ten o'clock, the other promises to come until eleven.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-DOC-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Получено, минус выдано — столько должно остаться. На шкале меньше. Разница — ровно доза на крепкий сон.
+    text_en: Received, minus given out — that's what should be left. The scale shows less. The difference is exactly one dose for a deep sleep.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-DOC-01-H
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Миллилитры — в капли по этикетке, зачёркнутую выдачу — не считать. Разница с шкалой — доза на крепкий сон.
+    text_en: Millilitres into drops by the label, the struck-out entry not counted. The gap to the scale is one dose for a deep sleep.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-DOC-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Длинное плечо втрое длиннее — значит, ровно встаёт при грузах один к трём. А вместе — доза из строки "сон".
+    text_en: The long arm is three times the short one — so the beam levels at one part to three. Together they make the dose from the 'sleep' line.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-GAL-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Гири у таких часов одинаковые. Не хватало третьей — точно такой же, с тем же клеймом.
+    text_en: The weights on such a clock are all the same. The third was missing — the very same, with the same stamp.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-GAL-02-H
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Клейма нет — я взвесила гирю кукушки на весах доктора. Третья должна весить столько же.
+    text_en: No stamp — so I weighed the cuckoo's weight on the doctor's scales. The third must weigh the same.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CONS-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Галочки кончаются вчерашним числом — значит, сегодня следующее. Вода только к тем, кому сегодня полив, и ни одного лишнего вентиля.
+    text_en: The ticks end at yesterday's date — so today is the next one. Water only to the plants due today, and not one valve too many.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CONS-03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Точки в первом пустом столбце — сегодняшний полив. Открыла путь воды только к ним.
+    text_en: The dots in the first empty column are today's watering. I opened the way for water to those alone.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MAZE-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Легенда: знаки по порядку их чисел, от Совы и дальше. На каждой развилке — ветка со следующим знаком.'
+    text_en: 'The key: the signs in the order of their numbers, starting from the Owl. At every fork, the branch with the next sign.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MAZE-01-H
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'По порядку чисел — и мимо перевёрнутых знаков: в легенде перевёрнутый перечёркнут.'
+    text_en: 'In number order — and past the upside-down signs: the key crosses an upside-down sign out.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CASE-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Оба солгали, но не о том. Юлиан — о себе, доктор — о ночи. А капли до четверти одиннадцатого стояли в холле — бери кто хочет.
+    text_en: Both lied, but not about that. Julian about himself, the doctor about the night. And until a quarter past ten the drops stood in the hall — for anyone to take.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CONS01-1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Петли визжат и держат. Створка ни с места.
+    text_en: The hinges shriek and hold. The door won't budge.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CONS01-E1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сухие петли держат. Сначала — они.
+    text_en: Dry hinges hold. They come first.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CONS02-E1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Этот клочок — с другого листа: бумага другая.'
+    text_en: 'This scrap belongs to the other note: different paper.'
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CONS02-E2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Края не сходятся. И строчки не продолжаются.
+    text_en: The edges don't meet. And the lines don't run on.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CONS02-N1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Клочки разлетелись.
+    text_en: The scraps scatter.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-DOC01-E1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не сходится. Сколько получено, сколько выдано — и сколько на шкале?
+    text_en: That doesn't add up. How much came in, how much went out — and what does the scale say?
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-DOC01-E2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Такой дозы в таблице нет — или она другая.
+    text_en: There's no such dose in the table — or it's a different one.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-DOC01-N1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не сходится. Пересчитаю журнал.
+    text_en: That doesn't hold. I'll go through the journal again.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-DOC02-E1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Коромысло не ровно.
+    text_en: The beam isn't level.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-DOC02-E2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ровно — а на чашках не та доза.
+    text_en: Level — but the pans don't hold the right dose.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-DOC02-N1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Замок не щёлкнул.
+    text_en: The lock doesn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-GAL02-E1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Эта гиря не такая, как две другие.
+    text_en: This weight isn't like the other two.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-GAL02-N1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шнур с гирей сполз до упора. Хода нет.
+    text_en: The cord runs down to the stop. No ticking.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CONS03-E1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Течь! Открыт лишний вентиль.
+    text_en: A leak! One valve too many is open.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CONS03-E2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Вода не дошла туда, где сегодня полив.
+    text_en: The water didn't reach a plant that's due today.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CONS03-N1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Насос захрипел. Не так.
+    text_en: The pump wheezes. Not like that.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MAZE01-E1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тупик. Знак на этой ветке — не следующий по счёту.
+    text_en: Dead end. The sign on this branch isn't the next in line.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MAZE01-N1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тупик. Назад, к калитке.
+    text_en: Dead end. Back to the gate.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE02-E1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это не сходится с записями.
+    text_en: That doesn't match my notes.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE02-N1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Абзац не сходится. Перечитаю карточки.
+    text_en: The paragraph doesn't hold. I'll reread the cards.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS01-1
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Треск — и дверь поддалась. Пахнуло теплом и землёй.
+    text_en: A crack — and the door gives. A breath of warmth and earth.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Разбухла к утру, после дождя. А вчера вечером, выходит, открывалась легко?
+    text_en: Swollen by morning, after the rain. So last night it opened easily?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Сначала сила, потом ум. Обычно я делаю наоборот.
+    text_en: Force first, brains second. I usually do it the other way round.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS02-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Две записки из кучи клочков. Великий сыщик за пазлом — мама бы гордилась, она их любила.
+    text_en: Two notes from a heap of scraps. The great detective at a jigsaw — Mother would be proud; she loved them.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"В десять" — "до одиннадцати". Кто были эти двое — и почему молчат?'
+    text_en: '''At ten'' — ''till eleven''. Who were these two — and why do they keep quiet?'
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Клочки упрямее свидетелей. Но и они сдались.
+    text_en: Scraps are more stubborn than witnesses. But they gave in too.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-DOC01-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Журнал не врёт. Врёт шкала — вернее, тот, кто к ней прикасался.
+    text_en: The journal doesn't lie. The scale does — or rather, whoever got at it.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-DOC01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ровно доза на крепкий сон. Кто знал, сколько капель нужно?
+    text_en: Exactly one dose for a deep sleep. Who knew how many drops it takes?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-DOC01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Счёт капель — не счёт крон. Отец бы покачал головой.
+    text_en: Counting drops isn't counting crowns. Father would have shaken his head.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-DOC02-1
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Коромысло встало ровно — и замок щёлкнул.
+    text_en: The beam settles level — and the lock clicks.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-DOC02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Пузырёк — с биркой, а под ним письмо. Что ещё доктор хранит под замком?
+    text_en: The vial, with a tag — and under it, a letter. What else does the doctor keep under lock?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-DOC02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Аптекарь из меня так себе. Зато весы я теперь понимаю.
+    text_en: I'd make a poor apothecary. But I understand scales now.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-GAL02-1
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Ход, щелчок — кукушка! И не с пустыми руками.
+    text_en: Ticking, a click — the cuckoo! And not empty-handed.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-GAL02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Часы стояли годами, а бумажка ждала внутри. Кому она предназначалась?
+    text_en: The clock stood still for years, and the paper waited inside. Who was it meant for?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-GAL02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Туда-сюда по галерее с гирями. Кукушка, надеюсь, оценила.
+    text_en: Back and forth along the gallery with weights. I hope the cuckoo appreciated it.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS03-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Вода пошла ровно туда, куда надо. Тумба открылась.
+    text_en: The water runs exactly where it should. The housing opens.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Он поливал сад четырнадцатого — и ждал гостя. А утром его уже не было.
+    text_en: He watered the garden on the fourteenth — and expected a guest. By morning he was gone.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS03-2B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Полив пущен по графику Тарна. Кто будет поливать завтра?
+    text_en: The watering's running to Tarn's chart. Who'll water tomorrow?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CONS03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Залила полоранжереи. Пальмы, надеюсь, не в обиде.
+    text_en: Flooded half the orangery. I hope the palms don't mind.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MAZE01-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Знак за знаком — и изгородь расступилась. Центр.
+    text_en: Sign after sign — and the hedge opens up. The centre.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MAZE01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Он выстриг целый лабиринт под свой язык знаков. Что он прячет в центре?
+    text_en: He clipped an entire maze to fit his language of signs. What is he hiding at the centre?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MAZE01-3
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Пару раз я поздоровалась с одними и теми же кустами. Но дошла.
+    text_en: Once or twice I said good evening to the same bushes. But I got there.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Две лжи — и обе не о Тарне. Глава закрыта, дело — нет.
+    text_en: Two lies — and neither of them about Tarn. A chapter closed, but not the case.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Капли стояли в холле — бери кто хочет. Кто же взял?
+    text_en: The drops stood in the hall for anyone to take. So who took them?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Перебирала карточки, как пасьянс. Юлиан бы оценил.
+    text_en: Shuffled the cards like a game of patience. Julian would have approved.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-P23-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Доктор вернулся к ужину. А у меня для него проба осадка.
+    text_en: The doctor came back for supper. And I have a sample for him.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-P23-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Доктор внизу, в гостиной, у камина. Покажу ему баночку.
+    text_en: The doctor's downstairs in the drawing room, by the fire. I'll show him the jar.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В гостевой доктора — его журнал.
+    text_en: The doctor's journal is in his room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC01-A2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Доктор педант. Такой записывает каждую каплю.
+    text_en: The doctor's a stickler. That sort writes down every drop.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'В журнале есть всё: сколько получено, сколько выдано и что осталось по шкале.'
+    text_en: 'The journal has it all: how much came in, how much went out, and what''s left by the scale.'
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC01-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На форзаце журнала — таблица доз.
+    text_en: There's a dose table inside the journal's cover.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC01-R
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Всё для счёта — в комнате доктора.
+    text_en: Everything for the count is in the doctor's room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC01-M
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Без доктора в его комнату не войти. Он внизу.
+    text_en: I can't go into the doctor's room without him. He's downstairs.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Аптечка доктора заперта странным замком.
+    text_en: The doctor's medicine chest has an odd sort of lock.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На крышке аптечки — таблица рецептов. А замок — те же весы.
+    text_en: There's a table of prescriptions on the lid. And the lock is a pair of scales.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC02-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Какое лекарство пропало? Его строка в таблице.
+    text_en: Which medicine went missing? Its line in the table.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DOC02-R
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Гирьки и таблица — в аптечке. Всё у меня перед глазами.
+    text_en: The weights and the table are both at the chest. It's all in front of me.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GAL02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Кукушка в галерее стоит: одной гири нет.'
+    text_en: 'The cuckoo clock in the gallery has stopped: a weight is missing.'
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GAL02-A2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Где в доме есть гири похожей формы?
+    text_en: Where in this house are there weights of that shape?
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GAL02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У доктора на столике — весы с гирями.
+    text_en: The doctor has scales with weights on his side table.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GAL02-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Две гири на часах одинаковые. Сколько весит каждая?
+    text_en: The two weights on the clock are the same. How much does each weigh?
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GAL02-R
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Гиря у меня. Часы ждут.
+    text_en: I have the weight. The clock is waiting.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GAL02-M
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Без доктора к его весам не попасть.
+    text_en: I can't get to the doctor's scales without him.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OIL-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кладовую Марта обещала открыть к ужину.
+    text_en: Martha promised to open the pantry for supper.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Дверь из гостиной в оранжерею заело.
+    text_en: The door from the drawing room to the orangery is stuck.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Петли сухие. Чем в этом доме смазывают петли — знает Марта.
+    text_en: The hinges are dry. Martha knows what oils the hinges in this house.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS01-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У притвора щель. Нужно что-то длинное и крепкое — в гостиной такое было.
+    text_en: There's a gap at the edge of the door. I need something long and strong — there was such a thing in the drawing room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS01-R
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Всё для двери у меня в сумке.
+    text_en: I've got everything for the door in my bag.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В оранжерее что-то спрятано.
+    text_en: Something is hidden in the orangery.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В кадке большой пальмы — клочки бумаги.
+    text_en: Scraps of paper in the big palm's tub.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS02-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Бумага двух сортов. Разложу по сортам.
+    text_en: Two kinds of paper. I'll sort them.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS02-R
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Все клочки — в одной кадке. Больше их нигде нет.
+    text_en: All the scraps are in one tub. There are none anywhere else.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS02-M
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Оранжерея заперта — дверь разбухла.
+    text_en: The orangery's shut — the door has swollen.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тумба насоса в оранжерее заперта.
+    text_en: The pump housing in the orangery is locked.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Схема труб, вентили и график полива — у южной стены.
+    text_en: The pipe diagram, the valves and the watering chart — on the south wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS03-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Галочки в графике обрываются. На каком числе?
+    text_en: The ticks on the chart stop. On which date?
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS03-R
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Всё для полива — в оранжерее.
+    text_en: Everything for the watering is in the orangery.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CONS03-M
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Оранжерея заперта — дверь разбухла.
+    text_en: The orangery's shut — the door has swollen.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В сад с аллеи можно пройти. Я там ещё не была.
+    text_en: You can get into the garden from the drive. I haven't been yet.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE01-A2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Лабиринт — за восточным крылом.
+    text_en: The maze is beyond the east wing.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У входа в лабиринт — план с теми же знаками.
+    text_en: At the maze entrance there's a plan with the same signs.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE01-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Легенда показала, как читать знаки. Сверю с планом.
+    text_en: The key showed how to read the signs. I'll check it against the plan.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE01-R
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Легенда и план у меня. Пора в лабиринт.
+    text_en: I have the key and the plan. Time for the maze.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE01-M-CUCKOO
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кукушка в галерее стоит. Может, Тарн доверил ей не только время.
+    text_en: The cuckoo clock in the gallery has stopped. Perhaps Tarn trusted it with more than the time.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE01-M-CONS
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сад Тарн вёл сам. А тумба насоса в оранжерее заперта.
+    text_en: Tarn kept the garden himself. And the pump housing in the orangery is locked.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пора сложить, что я знаю про Юлиана и доктора.
+    text_en: Time to put together what I know about Julian and the doctor.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Доска дела — в блокноте, на странице дела.
+    text_en: The case board is in my notebook, on the case page.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE02-M-P23
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Доктор ещё не видел осадка.
+    text_en: The doctor hasn't seen the residue yet.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE02-M-DOC
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: О каплях доктора я знаю не всё. Его комната наверху.
+    text_en: I don't know everything about the doctor's drops. His room is upstairs.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE02-M-CONS
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Что было в оранжерее той ночью, я ещё не знаю.
+    text_en: I don't yet know what happened in the orangery that night.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-END4-M-MAZE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: До центра лабиринта я так и не дошла.
+    text_en: I never did reach the centre of the maze.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-END4-M-CASE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Про Юлиана и доктора я ещё не сложила всё вместе.
+    text_en: I still haven't put it all together about Julian and the doctor.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-END4-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Поздно. Марта ждёт в холле.
+    text_en: It's late. Martha's waiting in the hall.
+    audio_ru: null
+    audio_en: null

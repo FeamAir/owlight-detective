@@ -1,0 +1,271 @@
+# Строки интерфейса и документы зоны 4. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-04-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  doc.cord.bag_plate:     { ru: "Д-р С. Корд", en: "Dr S. Cord" }
+  doc.cord.journal.title: { ru: "Журнал дозировок. Д-р С. Корд", en: "Dosage journal. Dr S. Cord" }
+  doc.cord.journal.drug:  { ru: "Снотворные капли. Получено {received_date}: {received} кап.", en: "Sleeping drops. Received {received_date}: {received} drops." }
+  doc.cord.journal.ml:    { ru: "1 мл = {drops_per_ml} кап.", en: "1 ml = {drops_per_ml} drops" }
+  doc.cord.journal.cols:  { ru: "Дата · Кому · Сколько", en: "Date · Patient · Amount" }
+  doc.cord.journal.col_left: { ru: "Остаток", en: "Remaining" }
+  doc.cord.journal.row:   { ru: "{date} · {who} · {drops} кап.", en: "{date} · {who} · {drops} drops" }
+  doc.cord.journal.row_ml: { ru: "{date} · {who} · {ml} мл", en: "{date} · {who} · {ml} ml" }
+  doc.cord.journal.row_struck: { ru: "{date} · {who} · {drops} кап. — не дал: отказался", en: "{date} · {who} · {drops} drops — not given: refused" }
+  doc.cord.journal.bag:   { ru: "14 окт. Приехал {bag_in}. Саквояж с лекарствами — на вешалке в холле. В {bag_out} отнёс наверх.", en: "14 Oct. Arrived {bag_in}. Medicine bag on the hall stand. Took it upstairs at {bag_out}." }
+  doc.cord.journal.check: { ru: "15 окт., вечер. Остаток по шкале — {vial_reading} кап.", en: "15 Oct., evening. Remaining by the scale — {vial_reading} drops." }
+  journal.who.town:       { ru: "пациентка в городе", en: "a patient in town" }
+  journal.who.postmaster: { ru: "почтмейстер", en: "the postmaster" }
+  journal.who.miller:     { ru: "вдова мельника", en: "the miller's widow" }
+  journal.who.teacher:    { ru: "учитель", en: "the schoolmaster" }
+  journal.who.village:    { ru: "больной в деревне", en: "a patient in the village" }
+  doc.cord.doses.title:   { ru: "Сколько капель на приём", en: "Drops per dose" }
+  doc.cord.doses.row:     { ru: "{dose} — {drops} кап.", en: "{dose} — {drops} drops" }
+  dose.child:             { ru: "ребёнку", en: "for a child" }
+  dose.calm:              { ru: "успокоить", en: "to calm the nerves" }
+  dose.sleep_light:       { ru: "на лёгкий сон", en: "for a light sleep" }
+  dose.sleep_strong:      { ru: "на крепкий сон", en: "for a deep sleep" }
+  dose.elderly:           { ru: "старику, вполовину", en: "for the elderly, half" }
+  dose.pain:              { ru: "при сильной боли", en: "for severe pain" }
+  doc.cord.vial:          { ru: "Снотворные капли. Получено {received_date}: {received} кап.", en: "Sleeping drops. Received {received_date}: {received} drops." }
+  doc.cord.vial.ml:       { ru: "1 мл = {drops_per_ml} кап.", en: "1 ml = {drops_per_ml} drops" }
+  doc.cord.vial.tag:      { ru: "Остаток по выдаче: {expected} кап.", en: "Remaining by the journal: {expected} drops" }
+  doc.cord.blossom:       { ru: "Засушенный цветок флёрдоранжа", en: "A pressed orange blossom" }
+  doc.kit.note:           { ru: "Открывается по рецепту. С. К.", en: "Opens by prescription. S. C." }
+  doc.kit.table.title:    { ru: "Рецепты", en: "Prescriptions" }
+  doc.kit.table.cols:     { ru: "Части · Доза", en: "Parts · Dose" }
+  doc.kit.table.row:      { ru: "{name} — {a} : {b}, {dose_g} г", en: "{name} — {a} : {b}, {dose_g} g" }
+  kit.name.sleep:         { ru: "Сон", en: "Sleep" }
+  kit.name.heart:         { ru: "Сердце", en: "Heart" }
+  kit.name.cough:         { ru: "Кашель", en: "Cough" }
+  kit.name.fever:         { ru: "Жар", en: "Fever" }
+  kit.name.pain:          { ru: "Боль", en: "Pain" }
+  kit.name.stomach:       { ru: "Желудок", en: "Stomach" }
+  doc.ver.letter.title:   { ru: "Письмо Вероники", en: "Veronica's letter" }
+  doc.ver.letter.title0:  { ru: "Письмо, подписанное «В.»", en: "A letter signed 'V.'" }
+  doc.ver.letter:         { ru: "Силас,\nподожди ещё немного. Когда отец успокоится после семнадцатого, я сама ему скажу.\nВ.", en: "Silas,\nwait a little longer. When Father has calmed down after the seventeenth, I'll tell him myself.\nV." }
+  doc.cons.note_a.title:  { ru: "Записка на бланке рецепта", en: "A note on a prescription form" }
+  doc.cons.note_a:        { ru: "14 окт.\nВ десять, в оранжерее.\nНам надо поговорить, пока не поздно.\nС.", en: "14 Oct.\nAt ten, in the orangery.\nWe must talk before it's too late.\nS." }
+  doc.cons.note_b.title:  { ru: "Записка на кремовой бумаге", en: "A note on cream paper" }
+  doc.cons.note_b:        { ru: "Приду.\nНо до одиннадцати — потом Марта гасит лампы внизу.\nВ.", en: "I'll come.\nBut only till eleven — then Martha puts out the lamps downstairs.\nV." }
+  doc.cons.seeds:         { ru: "Семена…", en: "Seeds…" }
+  doc.cons.schedule.title: { ru: "График полива. Галочка — полито. А. Т.", en: "Watering chart. A tick means watered. A. T." }
+  doc.cons.schedule.row:  { ru: "Растение {n}: {rule}", en: "Plant {n}: {rule}" }
+  cons.rule.even:         { ru: "по чётным числам", en: "on even dates" }
+  cons.rule.odd:          { ru: "по нечётным числам", en: "on odd dates" }
+  cons.rule.days:         { ru: "в дни месяца: {days}", en: "on these dates: {days}" }
+  cons.rule.multiple:     { ru: "в дни, кратные {k}", en: "on dates divisible by {k}" }
+  cons.rule.every_other:  { ru: "через день от последней галочки", en: "every other day from the last tick" }
+  cons.rule.every_k:      { ru: "раз в {k} дня от последней галочки", en: "once every {k} days from the last tick" }
+  cons.pipes.title:       { ru: "Полив", en: "Watering" }
+  cons.pipes.inscription: { ru: "Лишний вентиль — течь. А. Т.", en: "One valve too many means a leak. A. T." }
+  doc.garden.book.title:  { ru: "Садовый блокнот Тарна", en: "Tarn's garden notebook" }
+  doc.garden.book:        { ru: "Сад и лабиринт.\nИзгородь подстричь до заморозков. Знаки на столбиках подкрасить.\nВ. в детстве выходила из лабиринта быстрее меня.\n14 окт. Полил. Лабиринт подстриг. Завтра — гость с утреннего поезда.\nА. Т.", en: "The garden and the maze.\nClip the hedge before the frosts. Touch up the signs on the posts.\nAs a child, V. always got out of the maze faster than I did.\n14 Oct. Watered. Clipped the maze. Tomorrow — a guest off the morning train.\nA. T." }
+  doc.maze.legend.title:  { ru: "Легенда садовых знаков", en: "The key to the garden signs" }
+  doc.cuckoo.note:        { ru: "Для В.\nИди по знакам, как по счёту.\nПапа", en: "For V.\nFollow the signs the way you count.\nPapa" }
+  doc.maze.plan.title:    { ru: "План лабиринта", en: "The maze plan" }
+  card.cl_doc_sleep:      { ru: "Говорит: ночью спал с десяти (доктор)", en: "Says he slept from ten that night (the doctor)" }
+  card.cl_bag_hall:       { ru: "Саквояж доктора до {bag_out} — на вешалке в холле", en: "The doctor's bag stood on the hall stand till {bag_out}" }
+  card.cl_drops_short:    { ru: "В пузырьке доктора не хватает {shortfall} капель", en: "The doctor's vial is {shortfall} drops short" }
+  card.cl_cons_meeting:   { ru: "14-го с десяти до одиннадцати «С.» и «В.» — в оранжерее", en: "On the 14th, from ten till eleven, 'S.' and 'V.' were in the orangery" }
+  card.cl_maze_legend:    { ru: "Легенда садовых знаков", en: "The key to the garden signs" }
+  card.cl_case02:         { ru: "Оба солгали, но не о том", en: "Both lied, but not about that" }
+  q.doc_night:            { ru: "Почему доктор говорит, что спал?", en: "Why does the doctor say he was asleep?" }
+  q.gnomon:               { ru: "Где стержень солнечных часов?", en: "Where is the sundial's rod?" }
+  q.chapel:               { ru: "Часовня заперта знаками", en: "The chapel is locked with signs" }
+  q.statues:              { ru: "Статуи в центре не поворачиваются", en: "The statues at the centre won't turn" }
+  fact.doctor.name:       { ru: "Доктор Сайлас Корд, семейный врач", en: "Dr Silas Cord, the family doctor" }
+  fact.doctor.name0:      { ru: "Д-р С. Корд — табличка на саквояже", en: "Dr S. Cord — the plate on his bag" }
+  fact.doctor.drops:      { ru: "Узнал по горечи свои снотворные капли (доктор)", en: "Recognised his own sleeping drops by the bitterness (the doctor)" }
+  fact.doctor.sleep:      { ru: "Говорит: спал как убитый, с десяти (доктор)", en: "Says: slept like the dead, from ten (the doctor)" }
+  fact.doctor.bag:        { ru: "Говорит: саквояж весь вечер стоял внизу (доктор)", en: "Says: his bag stood downstairs all evening (the doctor)" }
+  fact.doctor.blossom:    { ru: "В журнале закладка — цветок флёрдоранжа", en: "A pressed orange blossom marks his journal" }
+  fact.doctor.letter:     { ru: "В аптечке хранит письмо, подписанное «В.»", en: "Keeps a letter signed 'V.' in his medicine chest" }
+  fact.doctor.letter2:    { ru: "В аптечке хранит письмо Вероники", en: "Keeps Veronica's letter in his medicine chest" }
+  fact.veronica.cons:     { ru: "14-го с десяти до одиннадцати — в оранжерее с доктором", en: "On the 14th, from ten till eleven — in the orangery with the doctor" }
+  fact.veronica.cuckoo:   { ru: "Кукушку в галерее отец сделал для неё", en: "Her father made the gallery cuckoo clock for her" }
+  fact.tarn.garden:       { ru: "14-го поливал сад и ждал гостя с утреннего поезда", en: "On the 14th he watered the garden and expected a guest off the morning train" }
+  fact.julian.doctor:     { ru: "О докторе: «Ночью все спят — особенно те, кто не спит»", en: "On the doctor: 'Everyone sleeps at night — especially those who don't'" }
+  nb.clue.cl_doc_sleep.where: { ru: "Гостиная, со слов доктора", en: "The drawing room, the doctor's account" }
+  nb.clue.cl_doc_sleep.seen: { ru: "«Спал как убитый, с десяти». Ответил раньше, чем я договорила.", en: "'Slept like the dead, from ten.' He answered before I'd finished." }
+  nb.clue.cl_doc_sleep.thought: { ru: "Почему так быстро?", en: "Why so quick?" }
+  nb.clue.cl_doc_sleep.proves: { ru: "—", en: "—" }
+  nb.clue.cl_bag_hall.where: { ru: "Гостевая доктора, журнал дозировок", en: "The doctor's room, the dosage journal" }
+  nb.clue.cl_bag_hall.seen: { ru: "«14 окт. Приехал {bag_in}. Саквояж с лекарствами — на вешалке в холле. В {bag_out} отнёс наверх».", en: "'14 Oct. Arrived {bag_in}. Medicine bag on the hall stand. Took it upstairs at {bag_out}.'" }
+  nb.clue.cl_bag_hall.thought: { ru: "До {bag_out} к саквояжу мог подойти любой, кто шёл через холл. И кто же в {bag_out} был на ногах?", en: "Until {bag_out} anyone passing through the hall could get at that bag. And who was up and about at {bag_out}?" }
+  nb.clue.cl_drops_short.where: { ru: "Гостевая доктора: журнал и пузырёк", en: "The doctor's room: the journal and the vial" }
+  nb.clue.cl_drops_short.seen: { ru: "По журналу в пузырьке должно быть больше. Не хватает ровно дозы «на крепкий сон».", en: "By the journal the vial should hold more. It's short by exactly one dose 'for a deep sleep'." }
+  nb.clue.cl_drops_short.thought: { ru: "Капли его. А чья рука?", en: "His drops. Whose hand?" }
+  nb.clue.cl_drops_short.proves: { ru: "Улика: в чай Тарна попали капли доктора.", en: "Evidence: the doctor's drops ended up in Tarn's tea." }
+  nb.clue.cl_cons_meeting.where: { ru: "Оранжерея, клочки в кадке пальмы", en: "The orangery, the scraps in the palm tub" }
+  nb.clue.cl_cons_meeting.seen: { ru: "Две записки, две бумаги, два почерка. «В десять, в оранжерее. С.» — «Приду. Но до одиннадцати. В.»", en: "Two notes, two papers, two hands. 'At ten, in the orangery. S.' — 'I'll come. But only till eleven. V.'" }
+  nb.clue.cl_cons_meeting.thought: { ru: "Порвали и спрятали, а не сожгли. Кто такие «С.» и «В.»?", en: "Torn up and hidden, not burnt. Who are 'S.' and 'V.'?" }
+  nb.clue.cl_cons_meeting.thought2: { ru: "Доктор и Вероника. Час, о котором оба молчат.", en: "The doctor and Veronica. An hour neither of them mentions." }
+  nb.clue.cl_maze_legend.where: { ru: "Кукушка в галерее — или блокнот Тарна в оранжерее", en: "The gallery cuckoo clock — or Tarn's notebook in the orangery" }
+  nb.clue.cl_maze_legend.seen: { ru: "Знаки в ряд, стрелка к центру.", en: "Signs in a row, an arrow to the centre." }
+  nb.clue.cl_maze_legend.thought: { ru: "Это ключ к плану у калитки лабиринта?", en: "Is this the key to the plan at the maze gate?" }
+  nb.clue.cl_case02.where: { ru: "Доска дела", en: "The case board" }
+  nb.clue.cl_case02.seen: { ru: "Юлиан солгал о себе, доктор — о ночи. Капли мог взять любой.", en: "Julian lied about himself, the doctor about the night. Anyone could have taken the drops." }
+  nb.clue.cl_case02.thought: { ru: "Кто тогда «любой»?", en: "Then who is 'anyone'?" }
+  chron.2200:             { ru: "«С.» и «В.» — в оранжерее", en: "'S.' and 'V.' in the orangery" }
+  chron.2200.named:       { ru: "Доктор и Вероника — в оранжерее", en: "The doctor and Veronica in the orangery" }
+  chron.2215:             { ru: "Доктор уносит саквояж наверх", en: "The doctor takes his bag upstairs" }
+  nb.margin.doctor:       { ru: "Доктор не смотрит в глаза. Смотрит в огонь, в пенсне, на часы.", en: "The doctor won't meet my eyes. He looks at the fire, at his pince-nez, at his watch." }
+  nb.margin.notes:        { ru: "Записку порвали — значит, её было что бояться.", en: "Someone tore up the note — so there was something in it to fear." }
+  nb.margin.cuckoo:       { ru: "«Для В.… Папа». Часы, которые однажды кому-то пели.", en: "'For V.… Papa.' A clock that once sang for someone." }
+  nb.margin.garden:       { ru: "Последняя запись в саду — 14-го: «завтра — гость». Он меня ждал.", en: "His last garden entry, the 14th: 'tomorrow — a guest'. He was expecting me." }
+  nb.casepage.p23:        { ru: "15 октября, вечер. Горечь в чае — снотворные капли доктора. Доктор говорит, что спал.", en: "15 October, evening. The bitterness in the tea — the doctor's sleeping drops. The doctor says he was asleep." }
+  nb.casepage.cons02:     { ru: "Той ночью в оранжерее были двое: «С.» и «В.».", en: "That night two people were in the orangery: 'S.' and 'V.'." }
+  nb.casepage.maze:       { ru: "Центр лабиринта: часы без стержня, часовня на замке. До утра.", en: "The maze centre: a sundial with no rod, a chapel under lock. Until morning." }
+  nb.casepage.night1:     { ru: "Три часа ночи, свет в бильярдной. Кто-то не спит.", en: "Three in the morning, a light in the billiard room. Someone is awake." }
+  snap.doc_vial:          { ru: "Шкала на пузырьке доктора", en: "The scale on the doctor's vial" }
+  snap.maze_plan:         { ru: "План лабиринта у калитки", en: "The maze plan at the gate" }
+  snap.cons_pipes:        { ru: "Схема труб и график полива", en: "The pipe diagram and the watering chart" }
+  goal.g13:               { ru: "Доктор вернулся: показать ему осадок", en: "The doctor's back: show him the residue" }
+  goal.g13.where:         { ru: "Показать доктору осадок: он в гостиной, у камина", en: "Show the doctor the residue: he's in the drawing room, by the fire" }
+  goal.g13.hard:          { ru: "Что скажет доктор о горечи?", en: "What will the doctor say about the bitterness?" }
+  goal.s13:               { ru: "Улика в гостевой доктора", en: "Evidence in the doctor's room" }
+  goal.s13.where:         { ru: "Улика в гостевой доктора: дверь из галереи", en: "Evidence in the doctor's room: the door off the gallery" }
+  goal.s13.hard:          { ru: "Чьи это капли — и сколько их пропало?", en: "Whose drops are these — and how many are gone?" }
+  goal.s14:               { ru: "Оранжерея: дверь разбухла", en: "The orangery: the door has swollen" }
+  goal.s14.where:         { ru: "Оранжерея: дверь в гостиной разбухла", en: "The orangery: the drawing-room door has swollen" }
+  goal.s14.hard:          { ru: "Как открыть оранжерею?", en: "How to get into the orangery?" }
+  goal.s15:               { ru: "Что спрятано в оранжерее?", en: "What's hidden in the orangery?" }
+  goal.s15.where:         { ru: "Что спрятано в оранжерее? Кадка большой пальмы", en: "What's hidden in the orangery? The big palm's tub" }
+  goal.s15.hard:          { ru: "Что спрятали в оранжерее?", en: "What was hidden in the orangery?" }
+  goal.s16:               { ru: "Лабиринт: как дойти до центра?", en: "The maze: how to reach the centre?" }
+  goal.s16.where:         { ru: "Лабиринт: как дойти до центра? Калитка в сад с аллеи", en: "The maze: how to reach the centre? The garden gate off the drive" }
+  goal.s16.hard:          { ru: "Что в центре лабиринта?", en: "What's at the centre of the maze?" }
+  goal.g14:               { ru: "Доска: Юлиан и доктор", en: "The board: Julian and the doctor" }
+  goal.g14.where:         { ru: "Доска: Юлиан и доктор — страница дела в блокноте", en: "The board: Julian and the doctor — the case page in my notebook" }
+  goal.g14.hard:          { ru: "Кто из них лгал — и о чём?", en: "Which of them lied — and about what?" }
+  goal.g15:               { ru: "Пора спать", en: "Time for bed" }
+  goal.g15.where:         { ru: "Пора спать: Марта в холле", en: "Time for bed: Martha is in the hall" }
+  goal.g15.hard:          { ru: "Конец долгого дня", en: "The end of a long day" }
+  pz.case02.title:        { ru: "Юлиан и доктор", en: "Julian and the doctor" }
+  pz.case02.report.title: { ru: "Отчёт для «Атласа». Ночь на 15 октября: Юлиан и доктор", en: "Report for Atlas. The night before 15 October: Julian and the doctor" }
+  pz.case02.p1.title:     { ru: "Юлиан", en: "Julian" }
+  pz.case02.p2.title:     { ru: "Что это значит", en: "What it means" }
+  pz.case02.p3.title:     { ru: "Доктор", en: "The doctor" }
+  pz.case02.p4.title:     { ru: "Капли", en: "The drops" }
+  pz.case02.p5.title:     { ru: "Планы дома", en: "The house plans" }
+  pz.case02.s.jul_said:   { ru: "Юлиан говорил, что в тот вечер {gap}.", en: "Julian said that, that evening, he {gap}." }
+  pz.case02.s.jul_time:   { ru: "На деле он был в кабинете Тарна в {gap}.", en: "In fact he was in Tarn's study at {gap}." }
+  pz.case02.s.jul_took:   { ru: "Он взял оттуда {gap}.", en: "He took {gap} from there." }
+  pz.case02.s.jul_study:  { ru: "Кабинет в тот час был {gap}.", en: "At that hour the study was {gap}." }
+  pz.case02.s.gone:       { ru: "Значит, в {gap} Тарна в кабинете уже не было.", en: "So at {gap} Tarn was already gone from his study." }
+  pz.case02.s.julian_saw: { ru: "Куда Тарн делся, Юлиан {gap}.", en: "Where Tarn went, Julian {gap}." }
+  pz.case02.s.doc_said:   { ru: "Доктор говорит, что ночью {gap}.", en: "The doctor says that during the night he {gap}." }
+  pz.case02.s.doc_where:  { ru: "Но с десяти до одиннадцати «С.» был {gap}.", en: "But from ten till eleven 'S.' was {gap}." }
+  pz.case02.s.s_is:       { ru: "«С.» на бланке рецепта — первая буква имени, как на табличке «Д-р С. Корд»: это {gap}.", en: "The 'S.' on the prescription form is the initial of a first name, as on the plate 'Dr S. Cord': it is {gap}." }
+  pz.case02.s.v_is:       { ru: "А «В.» на кремовой бумаге — тоже по имени: это {gap}.", en: "And the 'V.' on the cream paper is a first name too: it is {gap}." }
+  pz.case02.s.drops_whose: { ru: "Снотворное в чае Тарна — из пузырька {gap}.", en: "The sleeping drops in Tarn's tea came from {gap}'s vial." }
+  pz.case02.s.drops_short: { ru: "В пузырьке не хватает {gap}.", en: "The vial is short by {gap}." }
+  pz.case02.s.bag_where:  { ru: "Но до {bag_out} саквояж стоял {gap}.", en: "But until {bag_out} the bag stood {gap}." }
+  pz.case02.s.when_poured: { ru: "В чайник капли попали, пока Марту отозвали звонком: в {gap}.", en: "The drops went into the teapot while Martha was called away by the bell: at {gap}." }
+  pz.case02.s.who_could:  { ru: "Значит, взять капли мог {gap}.", en: "So the drops could have been taken by {gap}." }
+  pz.case02.s.plans_who:  { ru: "«Строительные планы» в сентябре взял {gap} — и не вернул.", en: "'Building Plans' were taken in September by {gap} — and never returned." }
+  pz.case02.s.plans_why:  { ru: "Кто-то изучал {gap}.", en: "Someone was studying {gap}." }
+  pz.case02.s.verdict:    { ru: "Оба солгали: Юлиан — о себе, доктор — {gap}.", en: "Both lied: Julian about himself, the doctor {gap}." }
+  pz.case02.s.verdict_after: { ru: "Капли мог взять любой в доме. Кто — пока не знаю.", en: "Anyone in the house could have taken the drops. Who — I don't know yet." }
+  pz.case02.chip.played_alone: { ru: "играл один и лёг рано", en: "played alone and went to bed early" }
+  pz.case02.chip.uncle_early: { ru: "видел, как дядя лёг пораньше", en: "saw his uncle turn in early" }
+  pz.case02.chip.safe_money: { ru: "деньги из сейфа", en: "the money from the safe" }
+  pz.case02.chip.iou:     { ru: "свою расписку", en: "his own IOU" }
+  pz.case02.chip.empty:   { ru: "пуст", en: "empty" }
+  pz.case02.chip.tarn_asleep: { ru: "Тарн спал в кресле", en: "Tarn was asleep in the chair" }
+  pz.case02.chip.slam:    { ru: "захлопнут", en: "slammed shut" }
+  pz.case02.chip.did_not_see: { ru: "не видел", en: "didn't see" }
+  pz.case02.chip.led_him: { ru: "увёл его сам", en: "led him away himself" }
+  pz.case02.chip.slept_from_ten: { ru: "спал с десяти", en: "slept from ten" }
+  pz.case02.chip.in_orangery: { ru: "в оранжерее", en: "in the orangery" }
+  pz.case02.chip.in_billiard: { ru: "в бильярдной", en: "in the billiard room" }
+  pz.case02.chip.in_drawing: { ru: "в гостиной", en: "in the drawing room" }
+  pz.case02.chip.doctor:  { ru: "доктор Корд", en: "Dr Cord" }
+  pz.case02.chip.veronica: { ru: "Вероника", en: "Veronica" }
+  pz.case02.chip.ida:     { ru: "Ида", en: "Ida" }
+  pz.case02.chip.julian:  { ru: "Юлиан", en: "Julian" }
+  pz.case02.chip.doctor_gen: { ru: "доктора", en: "the doctor" }
+  pz.case02.chip.tarn_gen: { ru: "самого Тарна", en: "Tarn" }
+  pz.case02.chip.martha_gen: { ru: "Марты", en: "Martha" }
+  pz.case02.chip.deep_sleep_dose: { ru: "дозы на крепкий сон", en: "one dose for a deep sleep" }
+  pz.case02.chip.nothing: { ru: "ничего", en: "nothing" }
+  pz.case02.chip.in_hall: { ru: "на вешалке в холле", en: "on the hall stand" }
+  pz.case02.chip.in_his_room: { ru: "у него в комнате", en: "in his room" }
+  pz.case02.chip.anyone:  { ru: "любой в доме", en: "anyone in the house" }
+  pz.case02.chip.only_doctor: { ru: "только доктор", en: "only the doctor" }
+  pz.case02.chip.only_veronica: { ru: "только Вероника", en: "only Veronica" }
+  pz.case02.chip.fr:      { ru: "«Ф.Р.»", en: "'F.R.'" }
+  pz.case02.chip.at:      { ru: "«А.Т.»", en: "'A.T.'" }
+  pz.case02.chip.sc:      { ru: "«С.К.»", en: "'S.C.'" }
+  pz.case02.chip.how_house_built: { ru: "устройство дома", en: "how the house is built" }
+  pz.case02.chip.garden:  { ru: "сад", en: "the garden" }
+  pz.case02.chip.factory: { ru: "фабрику", en: "the factory" }
+  pz.case02.chip.about_night: { ru: "о ночи", en: "about the night" }
+  pz.case02.chip.about_drops: { ru: "о каплях", en: "about the drops" }
+  pz.case02.chip.about_tarn: { ru: "о Тарне", en: "about Tarn" }
+  nb.chapter2.title:      { ru: "Глава 2. Юлиан и доктор", en: "Chapter 2. Julian and the doctor" }
+  nb.chapter2.sign:       { ru: "К. Вест, 15 октября", en: "C. West, 15 October" }
+  item.oil_can:           { ru: "Маслёнка", en: "Oil can" }
+  item.oil_can.desc:      { ru: "Маслёнка Марты, носик в масле. С полки у кладовой.", en: "Martha's oil can, the spout still oily. From the shelf by the pantry." }
+  item.doc_weight:        { ru: "Гиря доктора", en: "The doctor's weight" }
+  item.doc_weight.desc:   { ru: "Латунная гиря-цилиндр с кольцом, с весов доктора. На донце клеймо: {stamp}.", en: "A brass cylinder weight with a ring, from the doctor's scales. Stamped on the base: {stamp}." }
+  item.cuckoo_weight:     { ru: "Гиря кукушки", en: "The cuckoo's weight" }
+  item.cuckoo_weight.desc: { ru: "Гиря-цилиндр с часов в галерее. Клейма нет.", en: "A cylinder weight from the gallery clock. No stamp." }
+  loc.doc:                { ru: "Гостевая доктора", en: "The doctor's room" }
+  loc.cons:               { ru: "Оранжерея", en: "Orangery" }
+  loc.gard:               { ru: "Вход в лабиринт", en: "Maze entrance" }
+  loc.maze:               { ru: "Центр лабиринта", en: "Maze centre" }
+  vp.VP-DOC-1:            { ru: "Гостевая доктора", en: "The doctor's room" }
+  vp.VP-CONS-1:           { ru: "Оранжерея", en: "Orangery" }
+  vp.VP-GARD-1:           { ru: "Вход в лабиринт", en: "Maze entrance" }
+  vp.VP-MAZE-C:           { ru: "Центр лабиринта", en: "Maze centre" }
+  map.garden:             { ru: "Сад", en: "Garden" }
+  exit.to_doctor:         { ru: "В комнату доктора", en: "To the doctor's room" }
+  exit.to_orangery:       { ru: "В оранжерею", en: "To the orangery" }
+  exit.to_garden:         { ru: "В сад", en: "Into the garden" }
+  exit.to_maze:           { ru: "В лабиринт", en: "Into the maze" }
+  exit.back_to_gate:      { ru: "Назад, к калитке", en: "Back to the gate" }
+  exit.to_alley:          { ru: "На аллею", en: "To the drive" }
+  end.zone.LOC-DOC:       { ru: "гостевая доктора", en: "the doctor's room" }
+  end.zone.LOC-CONS:      { ru: "оранжерея", en: "the orangery" }
+  end.zone.LOC-GARD:      { ru: "вход в лабиринт", en: "the maze entrance" }
+  end.zone.LOC-MAZE:      { ru: "центр лабиринта", en: "the maze centre" }
+  slice.04.title:         { ru: "Первый вечер: доктор и сад", en: "The first evening: the doctor and the garden" }
+  pz.cons02.assemble:     { ru: "Сложить", en: "Put together" }
+  pz.cons02.rotate:       { ru: "Повернуть", en: "Rotate" }
+  pz.cons02.flip:         { ru: "Перевернуть", en: "Turn over" }
+  pz.doc01.step1:         { ru: "Не хватает, капель:", en: "Short by, drops:" }
+  pz.doc01.step2:         { ru: "Это доза:", en: "That's the dose:" }
+  pz.doc01.write:         { ru: "Записать", en: "Note it down" }
+  pz.doc02.left:          { ru: "Левая чашка", en: "Left pan" }
+  pz.doc02.right:         { ru: "Правая чашка", en: "Right pan" }
+  pz.doc02.box:           { ru: "Коробка", en: "Box" }
+  pz.doc02.close:         { ru: "Закрыть крышку", en: "Close the lid" }
+  pz.gal02.take:          { ru: "Взять гирю", en: "Take a weight" }
+  pz.gal02.put_back:      { ru: "Положить на место", en: "Put it back" }
+  pz.gal02.hang:          { ru: "Повесить", en: "Hang it" }
+  pz.gal02.take_off:      { ru: "Снять гирю", en: "Take the weight off" }
+  pz.gal02.weigh:         { ru: "Уравновесить", en: "Balance" }
+  pz.cons03.pump:         { ru: "Качнуть насос", en: "Work the pump" }
+  pz.maze01.go:           { ru: "Пройти", en: "Walk it" }
+  pz.maze01.clear:        { ru: "Стереть маршрут", en: "Clear the route" }
+  pz.maze01.snap:         { ru: "Снять план", en: "Photograph the plan" }
+  pz.maze01.walking:      { ru: "Клара проходит лабиринт…", en: "Clara walks the maze…" }
+  topic.cord.who:         { ru: "Кто вы?", en: "Who are you?" }
+  topic.cord.tarn:        { ru: "Господин Тарн", en: "Mr Tarn" }
+  topic.cord.sediment:    { ru: "Осадок", en: "The residue" }
+  topic.cord.weight:      { ru: "Гиря", en: "A weight" }
+  topic.cord.night:       { ru: "Где вы были ночью?", en: "Where were you that night?" }
+  topic.cord.bye:         { ru: "Доброй ночи", en: "Good night" }
+  topic.martha.oil:       { ru: "Маслёнка", en: "The oil can" }
+  topic.martha.garden:    { ru: "Сад", en: "The garden" }
+  topic.julian.doctor:    { ru: "Доктор", en: "The doctor" }
+  UI-END4-01:             { ru: "Конец зоны 4", en: "End of zone 4" }
+  UI-END4-02:             { ru: "Утро второго дня — следующая зона", en: "The morning of day two — next zone" }
+  UI-END4-03:             { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END4-04:             { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
+  UI-END4-05:             { ru: "Остались необязательные загадки. Идти спать?", en: "Some optional puzzles are left. Go to bed?" }
+  UI-END4-06:             { ru: "Не осмотрено:", en: "Not yet examined:" }
+  UI-END4-07:             { ru: "Спать", en: "Go to bed" }
+  UI-END4-08:             { ru: "Остаться", en: "Stay" }

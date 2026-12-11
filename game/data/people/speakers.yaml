@@ -8,3 +8,4 @@ speakers:
   - { id: TARN,     name_key: speaker.TARN,     side: none,  portrait: null,     emotions: [], default_emotion: null }
   - { id: JULIAN,   name_key: speaker.JULIAN,   side: left,  portrait: julian,   emotions: [smile, guarded, surprised, upset, angry], default_emotion: smile }   # зона 2: голос за дверью; зона 3: в лицо (портрет — художник, пока заглушка)
   - { id: IDA,      name_key: speaker.IDA,      side: none,  portrait: null,     emotions: [guarded], default_emotion: guarded }   # зона 3: только голос за дверью (портрет — акт III; в рамке — дверь)
+  - { id: DOCTOR,   name_key: speaker.DOCTOR,   side: left,  portrait: cord,     emotions: [smile, thoughtful, guarded, neutral, surprised, upset], default_emotion: smile }   # зона 4: доктор Корд (портрет — художник, пока заглушка)

@@ -314,8 +314,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Часы-кукушка. Две гири на цепях, а третий крюк пуст. Стоят.
-    text_en: A cuckoo clock. Two weights on their chains, the third hook empty. Stopped.
+    text_ru: Часы-кукушка. Две гири на шнурах, а третий крюк пуст. Стоят.
+    text_en: A cuckoo clock. Two weights on their cords, the third hook empty. Stopped.
     audio_ru: null
     audio_en: null
   - line_id: DLG-HATCH-001

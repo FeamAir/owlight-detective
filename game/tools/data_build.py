@@ -23,6 +23,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import zone2_data  # noqa: E402  zone 2 (slice-02-spec 8–9): loading, checks
 import zone3_data  # noqa: E402  zone 3 (slice-03-spec 11): loading, solvers, checks
+import zone4_data  # noqa: E402  zone 4 (slice-04-spec 11): loading, solvers, checks
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
@@ -33,7 +34,9 @@ SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare",
            "wiring", "ledger", "tiles", "box", "differences", "rings", "apply", "automaton", "mirror_lens", "clockwork",
            "board",
            # zone 3 (slice-03-spec 6, 11.2): tools/zone3_data.py ZONE3_SCREENS
-           *zone3_data.ZONE3_SCREENS)
+           *zone3_data.ZONE3_SCREENS,
+           # zone 4 (slice-04-spec 6, 11.2): tools/zone4_data.py ZONE4_SCREENS
+           *zone4_data.ZONE4_SCREENS)
 SPEC_FILE = GAME_DIR.parent / "docs" / "levels" / "slice-01-spec.md"
 
 
@@ -2098,6 +2101,7 @@ def main() -> int:
         return 1
     zone2_data.extend_load(d, rep, DATA_DIR)     # zone 2: slice_02, its events and start points
     zone3_data.extend_load(d, rep, DATA_DIR)     # zone 3: slice_03, its events and start points
+    zone4_data.extend_load(d, rep, DATA_DIR)     # zone 4: slice_04, its events and start points
     check_references(d, rep)
     d["map"] = check_pano_anchors(d, rep)
     check_gate01_values(d, rep)
@@ -2118,6 +2122,7 @@ def main() -> int:
     graph = check_graph(d, rep)
     graph2 = zone2_data.check(d, rep, check_line, check_condition)   # zone 2: spec 9
     graph3 = zone3_data.check(d, rep, check_line)                      # zone 3: spec 11.3
+    graph4 = zone4_data.check(d, rep, check_line)                      # zone 4: spec 11.2
     check_audio(d, rep)
     d["ambient_fx"] = build_ambient_fx(d, rep)
 

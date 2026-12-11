@@ -852,3 +852,485 @@ EV-EVENING-1:     # сюжетный час (DLG-EVE-001 «шесть»): в rel
   all: { clock: "18:00" }
 EV-SUPPER-BELL:   # сюжетный час (DLG-SUP-002, DLG-KIT-240 «семь»): в release то же — исключение 10.2
   all: { clock: "19:00" }
+# ---------------------------------------------------------------- зона 4 (slice-04-spec v0.3, 10.1 / 10.2)
+PZ-CONS-01:   # предметная загадка (item_gate, spec 6.9): маслёнка — на петли, потом кочерга — в щель
+  all:
+    item_gate: true
+    order: [hinges, gap]
+    items: {hinges: IT-OIL-CAN, gap: IT-POKER}
+  easy: {line_hint: DLG-LIV-100-E}
+  normal: {line_hint: DLG-LIV-100}
+  hard: {line_hint: null}
+PZ-CONS-02:   # [ТЕСТ]; края — генерация: python3 game/tools/zone4_data.py --gen cons02 --seed 42
+  all:
+    meeting: {from: '22:00', to: '23:00'}
+  easy:
+    pieces_a: 4
+    pieces_b: 4
+    decoys: 0
+    rotate: false
+    flip: false
+    outline: true
+    check: per_sheet
+    edges:
+      a:
+        h:
+        - [-2, -2, 0, -1, -1, -1]
+        - [-2, 2, -2, 2, 1, -2]
+        v:
+        - [-2, -2, -1, -1, 2, 2]
+        - [-2, 2, -1, 2, 1, -1]
+      b:
+        h:
+        - [1, 2, 0, -2, -1, 1]
+        - [0, 0, -1, -1, 0, -2]
+        v:
+        - [-2, 1, -2, 0, 0, 2]
+        - [0, -2, 1, 2, -2, 1]
+  normal:
+    pieces_a: 6
+    pieces_b: 6
+    decoys: 0
+    rotate: true
+    flip: false
+    outline: false
+    check: both
+    edges:
+      a:
+        h:
+        - [-2, 0, -1, 1, 0, -2]
+        - [1, 2, 1, 2, -2, 2]
+        - [1, 2, 0, 2, 2, 1]
+        - [1, -1, -2, -2, -2, 1]
+        v:
+        - [-1, -2, -1, 2, 1, -1]
+        - [1, 2, 2, 0, 2, -1]
+        - [1, -2, -2, 2, -2, -1]
+      b:
+        h:
+        - [-2, -1, 0, 0, -2, 2]
+        - [2, -2, 2, -2, -2, 2]
+        - [1, 0, 0, 2, 1, -1]
+        - [-1, -2, 0, -2, 2, 0]
+        v:
+        - [0, -1, 2, -2, 2, -2]
+        - [0, 1, 0, 1, -2, 1]
+        - [1, 2, -2, 0, -1, -2]
+  hard:
+    pieces_a: 8
+    pieces_b: 8
+    decoys: 2
+    rotate: true
+    flip: true
+    outline: false
+    check: both
+    edges:
+      a:
+        h:
+        - [0, 2, 1, -2, 0, 0]
+        - [-1, -1, -1, -2, 1, 1]
+        - [0, 1, -2, 0, 2, -1]
+        - [0, 2, 2, 0, -1, -2]
+        - [-1, 2, 1, -2, 2, 0]
+        - [1, -1, 1, 0, -1, -1]
+        v:
+        - [2, 0, 2, -2, 0, 0]
+        - [1, -1, -2, -2, 1, 1]
+        - [1, 2, 2, 1, -1, -1]
+        - [-1, -1, -2, 0, 0, -2]
+      b:
+        h:
+        - [2, -1, 2, -1, -1, -1]
+        - [2, -2, -2, -2, -2, 1]
+        - [2, 2, -2, 0, 1, -1]
+        - [0, -1, 2, -2, 0, 2]
+        - [2, 0, 2, 0, -2, -2]
+        - [-1, -2, -1, -2, -1, -2]
+        v:
+        - [-1, 2, -2, -1, 1, 0]
+        - [1, 0, -1, 2, 0, -1]
+        - [0, 0, 1, -1, -1, 1]
+        - [-1, 0, 1, 1, 1, 0]
+PZ-DOC-01:   # [ТЕСТ]; пузырёк один: vial_reading / expected — общие с PZ-DOC-02; bag — сюжет (одно в test и release)
+  all:
+    received: 100
+    received_date: '1.10'
+    drops_per_ml: 20
+    vial_reading: 30
+    expected: 50
+    answer: {shortfall: 20, dose: sleep_strong}
+    bag: {in: '17:30', out: '22:15'}
+  easy:
+    entries:
+    - {date: '3.10', who: town, drops: 15}
+    - {date: '7.10', who: postmaster, drops: 15}
+    - {date: '15.10', who: village, drops: 20}
+    left_column: [85, 70, 50]
+    dose_table: {calm: 10, sleep_strong: 20, pain: 30}
+    check: per_step
+  normal:
+    entries:
+    - {date: '3.10', who: town, drops: 15}
+    - {date: '7.10', who: postmaster, drops: 10}
+    - {date: '10.10', who: miller, drops: 15}
+    - {date: '15.10', who: village, drops: 10}
+    dose_table: {child: 5, calm: 10, sleep_light: 15, sleep_strong: 20, pain: 30}
+    check: batch
+  hard:
+    entries:
+    - {date: '3.10', who: town, drops: 10}
+    - {date: '5.10', who: teacher, ml: 0.5}
+    - {date: '7.10', who: postmaster, drops: 10}
+    - {date: '9.10', who: miller, drops: 15, struck: true}
+    - {date: '10.10', who: teacher, drops: 10}
+    - {date: '15.10', who: village, drops: 10}
+    dose_table: {child: 5, elderly: 10, calm: 12, sleep_light: 15, sleep_strong: 20, pain: 30}
+    check: batch
+PZ-DOC-02:   # [ТЕСТ]; плечи 3 : 1 → грузы 1 : 3; доза строки «сон»
+  all:
+    recipe_sleep:
+      ratio: [1, 3]
+      dose_g: 8
+    arms: [3, 1]
+    vial_reading: 30
+    expected: 50
+    recipes:
+    - {name: sleep, a: 1, b: 3, dose_g: 8}
+    - {name: heart, a: 1, b: 2, dose_g: 9}
+    - {name: cough, a: 2, b: 3, dose_g: 10}
+    - {name: fever, a: 1, b: 1, dose_g: 6}
+    - {name: pain, a: 1, b: 4, dose_g: 5}
+    - {name: stomach, a: 3, b: 4, dose_g: 7}
+  easy:
+    weights: [2, 4, 6]
+    answer:
+      left: [2]
+      right: [6]
+    ribbon: true
+  normal:
+    weights: [1, 2, 4, 5, 7, 9]
+    answer:
+      left: [2]
+      right: [1, 5]
+  hard:
+    weights: [1, 2, 3, 4, 5, 7, 9]
+    answer:
+      left: [2]
+      right: [1, 5]
+    names: false
+PZ-GAL-02:   # масса гири кукушки — сюжетная (размер нарисован), одна в test и release; набор доктора — [ТЕСТ]
+  all:
+    cuckoo_weight: 500
+    doctor_set: [20, 50, 100, 200, 500, 1000]
+    stopped_at: '12:00'
+    item_gate: true
+  easy: {stamp: bottom, line: DLG-CUCKOO-020-E}
+  normal: {stamp: bottom}
+  hard: {stamp: none}
+PZ-CONS-03:   # [ТЕСТ]; сегодня 15-е (сюжет); ветка A — растения 1–3, B — 4–6, C — 7–9
+  all:
+    today: 15
+    branches:
+      A: [1, 2, 3]
+      B: [4, 5, 6]
+      C: [7, 8, 9]
+  easy:
+    dots: [2, 5, 7]
+    valve_plants: [2, 5, 7]
+    rules:
+      1: {kind: even}
+      2: {kind: odd}
+      3:
+        kind: days
+        days: [1]
+      4:
+        kind: days
+        days: [10, 20, 30]
+      5: {kind: multiple, k: 5}
+      6:
+        kind: days
+        days: [1]
+      7: {kind: odd}
+      8: {kind: even}
+      9:
+        kind: days
+        days: [3, 9, 21]
+    answer: [A, B, C, '2', '5', '7']
+  normal:
+    rules:
+      1: {kind: even}
+      2: {kind: odd}
+      3:
+        kind: days
+        days: [1, 15]
+      4:
+        kind: days
+        days: [10, 20, 30]
+      5: {kind: multiple, k: 5}
+      6:
+        kind: days
+        days: [1]
+      7: {kind: odd}
+      8: {kind: even}
+      9: {kind: multiple, k: 3}
+    answer: [A, B, C, '2', '3', '5', '7', '9']
+  hard:
+    rules:
+      1: {kind: even}
+      2: {kind: odd}
+      3:
+        kind: days
+        days: [1, 15]
+      4: {kind: every_other}
+      5: {kind: multiple, k: 5}
+      6:
+        kind: days
+        days: [1]
+      7: {kind: odd}
+      8: {kind: even}
+      9: {kind: every_k, k: 3}
+    last_ticks: {4: 13, 9: 14}
+    answer: [A, B, C, '2', '3', '4', '5', '7']
+PZ-MAZE-01:   # [ТЕСТ]; граф — генерация: python3 game/tools/zone4_data.py --gen maze --seed 41
+  all: {plan_snap: true}
+  easy:
+    sequence: [owl, key, gear, moon]
+    answer: [G, F5, F2, F1, C]
+    check: per_fork
+    graph:
+      nodes:
+        F0: [0, 1]
+        F1: [1, 1]
+        F2: [2, 1]
+        F3: [0, 2]
+        G: [1, 2]
+        F5: [2, 2]
+        C: [1, 0]
+      edges:
+      - {a: G, b: F5, sa: owl, sb: pendulum}
+      - {a: F5, b: F2, sa: key, sb: owl}
+      - {a: F2, b: F1, sa: gear, sb: feather}
+      - {a: F1, b: C, sa: moon}
+      - {a: F0, b: F1, sa: star, sb: gear}
+      - {a: F0, b: F3, sa: pendulum, sb: key}
+      - {a: F1, b: G, sa: owl, sb: star}
+      - {a: F3, b: G, sa: moon, sb: feather}
+      - {a: F0, b: C, sa: key}
+    legend_numbered: 3
+  normal:
+    sequence: &id001 [owl, key, gear, moon, feather, pendulum, star]
+    answer: [G, F6, F2, F1, F5, F4, F0, C]
+    check: route
+    graph:
+      nodes:
+        F0: [0, 1]
+        F1: [1, 1]
+        F2: [2, 1]
+        F3: [3, 1]
+        F4: [0, 2]
+        F5: [1, 2]
+        F6: [2, 2]
+        F7: [3, 2]
+        F8: [0, 3]
+        F9: [1, 3]
+        G: [2, 3]
+        C: [2, 0]
+      edges:
+      - {a: G, b: F6, sa: owl, sb: pendulum}
+      - {a: F6, b: F2, sa: key, sb: pendulum}
+      - {a: F2, b: F1, sa: gear, sb: star}
+      - {a: F1, b: F5, sa: moon, sb: moon}
+      - {a: F5, b: F4, sa: feather, sb: gear}
+      - {a: F4, b: F0, sa: pendulum, sb: owl}
+      - {a: F0, b: C, sa: star}
+      - {a: F0, b: F1, sa: feather, sb: gear}
+      - {a: F0, b: F5, sa: gear, sb: pendulum}
+      - {a: F1, b: F6, sa: key, sb: moon}
+      - {a: F2, b: F3, sa: moon, sb: gear}
+      - {a: F2, b: F7, sa: feather, sb: feather}
+      - {a: F3, b: F7, sa: star, sb: gear}
+      - {a: F4, b: F8, sa: star, sb: owl}
+      - {a: F4, b: F9, sa: key, sb: owl}
+      - {a: F5, b: F6, sa: key, sb: star}
+      - {a: F5, b: F9, sa: gear, sb: pendulum}
+      - {a: F5, b: G, sa: owl, sb: star}
+      - {a: F6, b: F7, sa: gear, sb: pendulum}
+      - {a: F8, b: F9, sa: feather, sb: key}
+      - {a: F9, b: G, sa: gear, sb: moon}
+      - {a: F2, b: C, sa: owl}
+      - {a: F1, b: C, sa: feather}
+      - {a: F3, b: C, sa: key}
+  hard:
+    sequence: *id001
+    answer: [G, F10, F6, F7, F3, F2, F1, C]
+    check: route
+    graph:
+      nodes:
+        F0: [0, 1]
+        F1: [1, 1]
+        F2: [2, 1]
+        F3: [3, 1]
+        F4: [0, 2]
+        F5: [1, 2]
+        F6: [2, 2]
+        F7: [3, 2]
+        F8: [0, 3]
+        F9: [1, 3]
+        F10: [2, 3]
+        F11: [1, 4]
+        G: [2, 4]
+        F13: [3, 4]
+        C: [2, 0]
+      edges:
+      - {a: G, b: F10, sa: owl, sb: gear}
+      - {a: F10, b: F6, sa: key, sb: star}
+      - {a: F6, b: F7, sa: gear, sb: gear}
+      - {a: F7, b: F3, sa: moon, sb: pendulum}
+      - {a: F3, b: F2, sa: feather, sb: moon}
+      - {a: F2, b: F1, sa: pendulum, sb: owl}
+      - {a: F1, b: C, sa: star}
+      - {a: F0, b: F1, sa: gear, sb: moon}
+      - {a: F0, b: F4, sa: star, sb: owl}
+      - {a: F0, b: F5, sa: moon, sb: moon}
+      - {a: F1, b: F5, sa: key, sb: gear}
+      - {a: F1, b: F6, sa: gear, sb: gear, ib: true}
+      - {a: F2, b: F6, sa: key, sb: feather}
+      - {a: F4, b: F5, sa: star, sb: star}
+      - {a: F4, b: F8, sa: pendulum, sb: key}
+      - {a: F4, b: F9, sa: key, sb: pendulum}
+      - {a: F5, b: F6, sa: feather, sb: pendulum}
+      - {a: F5, b: F9, sa: key, sb: owl}
+      - {a: F5, b: F10, sa: owl, sb: key, ib: true}
+      - {a: F8, b: F9, sa: owl, sb: key}
+      - {a: F8, b: F11, sa: moon, sb: key}
+      - {a: F9, b: F10, sa: moon, sb: moon}
+      - {a: F9, b: F11, sa: feather, sb: owl}
+      - {a: F9, b: G, sa: gear, sb: star}
+      - {a: F10, b: F13, sa: owl, sb: key}
+      - {a: F11, b: G, sa: gear, sb: key}
+      - {a: G, b: F13, sa: moon, sb: gear}
+      - {a: F3, b: C, sa: moon}
+      - {a: F2, b: C, sa: star}
+    inverted_dead_ends: 2
+PZ-CASE-02:   # доска «Юлиан и доктор» (spec 6.8, тексты 11): только «Отчёт Клары»; фишки — только найденное
+  all:
+    key_prefix: pz.case02
+    pool_owned_only: true
+    requires_cards: [CL-DOC-SLEEP, CL-BAG-HALL, CL-DROPS-SHORT, CL-CONS-MEETING, CL-JULIAN-0030, CL-SAFE-EMPTY]
+    chips:
+      said: {played_alone: always, uncle_early: always, slept_from_ten: CL-DOC-SLEEP}
+      time:
+        00:30: CL-JULIAN-0030
+        '23:10': always
+        '21:30':
+          from: always
+          levels: [normal, hard]
+        '20:50':
+          from: CL-BELL
+          levels: [hard]
+        '22:15': CL-BAG-HALL
+      took: {safe_money: CL-SAFE-EMPTY, iou: always}
+      study: {empty: CL-JULIAN-0030, tarn_asleep: always, slam: CL-STUDY-SLAM}
+      saw: {did_not_see: CL-STUDY-SLAM, led_him: always}
+      place: {in_orangery: CL-CONS-MEETING, in_billiard: always, in_drawing: always, in_hall: CL-BAG-HALL, in_his_room: always}
+      person: {doctor: always, veronica: always, ida: always, julian: always}
+      whose: {doctor_gen: CL-DROPS-SHORT, tarn_gen: always, martha_gen: always}
+      amount: {deep_sleep_dose: CL-DROPS-SHORT, nothing: always}
+      who: {anyone: CL-BAG-HALL, only_doctor: always, only_veronica: always}
+      initials: {fr: CL-PLANS-FR, at: always, sc: always}
+      studied: {how_house_built: CL-PLANS-FR, garden: always, factory: always}
+      about: {about_night: CL-CONS-MEETING, about_drops: always, about_tarn: always}
+    blanks:
+      p1:
+        jul_said:
+          type: said
+          answer: [played_alone]
+        jul_time:
+          type: time
+          answer: ['00:30']
+        jul_took:
+          type: took
+          answer: [safe_money]
+        jul_study:
+          type: study
+          answer: [empty]
+      p2:
+        gone:
+          type: time
+          answer: ['00:30']
+        julian_saw:
+          type: saw
+          answer: [did_not_see]
+      p3:
+        doc_said:
+          type: said
+          answer: [slept_from_ten]
+        doc_where:
+          type: place
+          answer: [in_orangery]
+        s_is:
+          type: person
+          answer: [doctor]
+        v_is:
+          type: person
+          answer: [veronica]
+      p4:
+        drops_whose:
+          type: whose
+          answer: [doctor_gen]
+        drops_short:
+          type: amount
+          answer: [deep_sleep_dose]
+        bag_where:
+          type: place
+          answer: [in_hall]
+        when_poured:
+          type: time
+          answer: ['20:50']
+        who_could:
+          type: who
+          answer: [anyone]
+      p5:
+        plans_who:
+          type: initials
+          answer: [fr]
+        plans_why:
+          type: studied
+          answer: [how_house_built]
+      verdict:
+        type: about
+        answer: [about_night]
+  easy:
+    versions: []
+    report:
+      paragraphs: [p1, p3, p4]
+      p1_sentences: [jul_said, jul_time, jul_took, jul_study]
+      p3_sentences: [doc_said, doc_where, s_is, v_is]
+      p4_sentences: [drops_whose, drops_short, bag_where, who_could]
+    check: per_blank
+  normal:
+    versions: []
+    report:
+      paragraphs: [p1, p2, p3, p4, p5]
+      p1_sentences: [jul_said, jul_time, jul_took, jul_study]
+      p2_sentences: [gone, julian_saw]
+      p3_sentences: [doc_said, doc_where, s_is, v_is]
+      p4_sentences: [drops_whose, drops_short, bag_where, who_could]
+      p5_sentences: [plans_who, plans_why]
+    check: per_paragraph
+  hard:
+    versions: []
+    report:
+      paragraphs: [p1, p2, p3, p4, p5]
+      p1_sentences: [jul_said, jul_time, jul_took, jul_study]
+      p2_sentences: [gone, julian_saw]
+      p3_sentences: [doc_said, doc_where, s_is, v_is]
+      p4_sentences: [drops_whose, drops_short, bag_where, when_poured, who_could]
+      p5_sentences: [plans_who, plans_why]
+    check: per_paragraph
+EV-AFTER-SUPPER:   # сюжетный час: часы холла бьют восемь (в release то же)
+  all: {clock: '20:00'}
+GT-P11:   # сюжетный час: оранжерея открыта (7.1)
+  all: {clock: '21:00'}
+EV-NIGHT1:   # сюжетный час: конец вечера (7.1); ночь — «часы бьют три» словами
+  all: {clock: '22:00'}
