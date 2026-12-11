@@ -152,7 +152,7 @@ cu_jul_metal:
 cu_jul_stand:
   size: [1600, 720]
   zones:
-    stand: {x: 0.4419, y: 0.1903, w: 0.1556, h: 0.8097}
+    stand: {x: 0.3231, y: 0.2222, w: 0.3531, h: 0.7778}
 cu_kit_bellboard:
   size: [1600, 720]
   zones:

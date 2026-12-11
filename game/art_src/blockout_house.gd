@@ -2905,8 +2905,8 @@ func _julian_room() -> void:
 	var st := Vector3(-12.2, F2, -73.4)
 	_obj = "stand"
 	cyl(st, 0.015, 1.1, IRON, false, 6)
-	box(st + Vector3(0, 1.18, 0), Vector3(0.5, 0.36, 0.02), IRON, 124.0, false)                 # the score faces VP-JUL-1
-	box(st + Vector3(0.013, 1.19, -0.009), Vector3(0.46, 0.32, 0.005), PAPER, 124.0, false)
+	box(st + Vector3(0, 1.18, 0), Vector3(0.5, 0.36, 0.02), IRON, -124.0, false)                 # the score faces VP-JUL-1
+	box(st + Vector3(0.013, 1.19, -0.009), Vector3(0.46, 0.32, 0.005), PAPER, -124.0, false)
 	_spot(st + Vector3(1.0, 1.9, -0.7), st + Vector3(0, 1.18, 0), WARM, 2.5, 35.0, false, 2.5)
 	_obj = ""
 	anchor("HS-JUL-STAND", st + Vector3(0, 1.18, 0), ["VP-JUL-1"], 0.35)

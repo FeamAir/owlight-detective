@@ -233,7 +233,8 @@ func _talk(ex: Node, npc: String, tid: String) -> void:
 		await create_timer(0.05).timeout
 	await create_timer(0.6).timeout
 	await _skip_scenes(ex)
-	_expect(ex.dialog == null, "the talk with %s is over" % npc)
+	# the last talk can end the zone: the explore screen is gone then (EndScreen3)
+	_expect(not is_instance_valid(ex) or ex.dialog == null, "the talk with %s is over" % npc)
 
 
 func _run() -> void:

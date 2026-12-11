@@ -684,10 +684,14 @@ func _full_path_normal() -> void:
 	_expect(_g.state.has("ev.EV-P21"), "EV-P21")
 	# decision 55 (slice-03-spec 2.1): the stairs hand over to zone 3 — no confirm card, no «Конец зоны 2» screen;
 	# the clock strikes six, Clara goes up to the gallery
+	for c in ex._overlays.get_children():      # the solved case board stays open on its «Дальше ›» card
+		if c.has_method("close"):
+			c.close()
+	await _frames(3)
 	await _tap_hs(ex, "HS-HALL-STAIRS")
 	await create_timer(0.9).timeout
 	await _skip_scenes(ex)
-	_expect(main._screen == ex and not ex.has_overlay(), "the stairs: no end screen, no confirm card")
+	_expect(main._screen == ex and not ex.has_overlay(), "the stairs: no end screen, no confirm card %s" % [ex._overlays.get_children().map(func(c): return c.name)])
 	_expect(_g.state.vp == "VP-GAL-1" and _g.state.has("ev.EV-ZONE2-END") and _g.state.has("ev.EV-ZONE3-ENTER"),
 		"the stairs lead into zone 3 (%s)" % _g.state.vp)
 	await _shot("zone3_gallery")
