@@ -269,3 +269,8 @@ strings:
   UI-END4-06:             { ru: "Не осмотрено:", en: "Not yet examined:" }
   UI-END4-07:             { ru: "Спать", en: "Go to bed" }
   UI-END4-08:             { ru: "Остаться", en: "Stay" }
+  cu.open.PZ-CONS-01:     { ru: "Заняться дверью", en: "Work on the door" }
+  cu.open.PZ-GAL-02:      { ru: "Заняться гирями", en: "Work on the weights" }
+  cu.open.PZ-MAZE-01:     { ru: "Проложить путь", en: "Plot the route" }
+  cu.cons_door.hinges:    { ru: "Петли", en: "Hinges" }
+  cu.cons_door.gap:       { ru: "Щель у притвора", en: "Gap at the door's edge" }
