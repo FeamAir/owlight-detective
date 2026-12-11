@@ -125,7 +125,8 @@ func _initial_rot() -> Dictionary:
 func _clear_side() -> void:
 	for c in side.get_children():
 		side.remove_child(c)
-		c.queue_free()
+		if c != info_label:
+			c.queue_free()
 
 
 func _btn(text: String, on: bool, cb: Callable, w: float = 0.0) -> Button:

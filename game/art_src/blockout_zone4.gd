@@ -32,6 +32,14 @@ const F2 := C
 const CH2 := 3.5
 const C2 := F2 + CH2
 const EYE := 1.55
+const H_FRAME := Color("#A9A293")
+const H_FURN_LIGHT := Color("#54443A")
+const H_GLASS := Color("#AFC0C4")
+const H_LEATHER := Color("#5A2E26")
+const H_NEWSPRINT := Color("#BDB6A4")
+const H_PAPER := Color("#EDE5CF")
+const H_VELVET := Color("#4A1F24")
+const H_WARM := Color("#F2C98A")
 
 const DOC_WALL := Color("#4B4F34")         # dark olive (5.1)
 const DOC_FLOOR := Color("#4A3A2C")
@@ -303,15 +311,12 @@ func _all_nodes(n: Node, acc: Array) -> Array:
 
 func _doc_room() -> void:
 	var shell: Node3D = b._room("shell")
-	# the closed volume of zone 3 goes; the north wall gets the window, the gallery partition the doctor's door
+	# the closed volume of zone 3 goes; the north wall gets the window (the gallery partition already has the door, DOORS)
 	_remove_box(shell, Vector3(-9.75, (F2 + C2) * 0.5, -81.0), Vector3(10.5 - TI, CH2, 6.0 - TX))
 	_remove_box(shell, Vector3(-9.75, (C + C2 + 0.05) * 0.5, -84.0 + TX * 0.5), Vector3(10.5, C2 + 0.05 - C, TX))
-	_remove_box(shell, Vector3(-4.5, (F2 + C2) * 0.5, -78.0), Vector3(TI, CH2, 12.0))
 	b._op("z", -84.0, -9.8, 1.1, F2 + 0.9, F2 + 2.6)
-	b._op("x", -4.5, -83.0, 1.0, F2, F2 + 2.2)
 	b._geo = shell
 	b.wall("z", -84.0, -15.0, -4.5, C, C2 + 0.05, TX, BO.PLASTER, TX * 0.5)
-	b.wall("x", -4.5, -84.0, -72.0, F2, C2, TI, Color("#5A5048"))
 	b._room("doc")
 	b._floor2(-15.0, -4.5, -84.0, -78.0, DOC_FLOOR)
 	b._ceiling2(-15.0, -4.5, -84.0, -78.0, DOC_WALL.darkened(0.3))
@@ -332,7 +337,7 @@ func _doc_room() -> void:
 	b._table(dk, 1.25, 0.66, 0.78, BO.WALNUT)
 	b._chair(dk + Vector3(0.0, 0, 0.62), 0.0)
 	b._obj = "journal"
-	b.obox(dk + Vector3(0.05, 0.792, 0.02), Vector3(0.46, 0.012, 0.32), Basis(Vector3.UP, deg_to_rad(8.0)), _mat(b.PAPER, 0.05))
+	b.obox(dk + Vector3(0.05, 0.792, 0.02), Vector3(0.46, 0.012, 0.32), Basis(Vector3.UP, deg_to_rad(8.0)), _mat(H_PAPER, 0.05))
 	b.obox(dk + Vector3(0.05, 0.799, 0.02), Vector3(0.012, 0.004, 0.3), Basis(Vector3.UP, deg_to_rad(8.0)), _mat(Color("#7A6A54")))
 	for k in 6:                                        # ruled lines (the text is a document, class B)
 		b.obox(dk + Vector3(-0.07 + (k % 2) * 0.24, 0.8, -0.08 + int(k / 2.0) * 0.07), Vector3(0.17, 0.002, 0.006),
@@ -343,7 +348,7 @@ func _doc_room() -> void:
 	b.cyl(dk + Vector3(-0.45, 0.78, -0.18), 0.07, 0.02, BO.BRASS.darkened(0.3), false, 12)
 	b.cyl(dk + Vector3(-0.45, 0.8, -0.18), 0.012, 0.32, BO.BRASS.darkened(0.3), false, 8)
 	b.box(dk + Vector3(-0.45, 1.14, -0.14), Vector3(0.3, 0.1, 0.14), Color("#2E5A3A"), 0.0, false, 0.6)   # green banker's shade
-	b._omni(dk + Vector3(-0.35, 1.05, 0.0), b.WARM, 0.9, 3.5, true)
+	b._omni(dk + Vector3(-0.35, 1.05, 0.0), H_WARM, 0.9, 3.5, true)
 	b.anchor("HS-DOC-DESK", dk + Vector3(0.05, 0.8, 0.02), ["VP-DOC-1"], 0.42)
 	_accent(dk + Vector3(0.05, 0.8, 0.02), 0.32, "VP-DOC-1", 1.2, 1.2, 2.4)
 	# --- HS-DOC-KIT: the chest of drawers by the west wall, the oak medicine box with the balance lock on its lid
@@ -356,7 +361,7 @@ func _doc_room() -> void:
 	b._obj = "kit_box"
 	b.box(kb + Vector3(0, 0.12, 0), Vector3(0.36, 0.24, 0.52), Color("#7A5A34"), 0.0, false)
 	b._obj = "kit_table"
-	b.box(kb + Vector3(0, 0.245, 0.06), Vector3(0.3, 0.006, 0.3), b.PAPER.darkened(0.08), 0.0, false, 0.04)   # the table under glass
+	b.box(kb + Vector3(0, 0.245, 0.06), Vector3(0.3, 0.006, 0.3), H_PAPER.darkened(0.08), 0.0, false, 0.04)   # the table under glass
 	b.box(kb + Vector3(0, 0.25, 0.06), Vector3(0.31, 0.006, 0.31), Color.WHITE, 0.0, false).material_override = b._mat2(Color("#C9D4D6"), 0.05, 0.9, 0.0, 0.3)
 	b._obj = "kit_lock"
 	b.box(kb + Vector3(0, 0.29, -0.16), Vector3(0.03, 0.06, 0.03), BO.BRASS, 0.0, false).material_override = _brass()
@@ -366,7 +371,7 @@ func _doc_room() -> void:
 	for pz in [-0.075 - 0.075, 0.075 + 0.025]:
 		b.cyl(beam + Vector3(0, -0.03, pz), 0.035, 0.008, BO.BRASS, false, 16).material_override = _brass()
 	b._obj = "kit_note"
-	b.box(kb + Vector3(0.12, 0.25, -0.2), Vector3(0.08, 0.004, 0.05), b.PAPER, 15.0, false, 0.05)          # «по рецепту. С. К.»
+	b.box(kb + Vector3(0.12, 0.25, -0.2), Vector3(0.08, 0.004, 0.05), H_PAPER, 15.0, false, 0.05)          # «по рецепту. С. К.»
 	b._obj = ""
 	b.anchor("HS-DOC-KIT", kb + Vector3(0, 0.2, 0), ["VP-DOC-1"], 0.34)
 	_accent(kb + Vector3(0, 0.25, 0), 0.3, "VP-DOC-1", 1.3, 1.1, 2.6)
@@ -379,7 +384,7 @@ func _doc_room() -> void:
 	b.box(kb + Vector3(0, 0.226, 0.06), Vector3(0.16, 0.004, 0.22), Color("#E8DCC0"), 8.0, false, 0.05)
 	b._obj = "kit_vial"
 	b.cyl(kb + Vector3(0.02, 0.23, 0.05), 0.022, 0.1, Color("#3A5A6A"), false, 12).material_override = b._mat2(Color("#4A6E7E"), 0.08, 0.9, 0.05, 0.75)
-	b.box(kb + Vector3(0.02, 0.27, 0.073), Vector3(0.03, 0.04, 0.002), b.PAPER, 0.0, false, 0.05)            # label (moon, scale — layer)
+	b.box(kb + Vector3(0.02, 0.27, 0.073), Vector3(0.03, 0.04, 0.002), H_PAPER, 0.0, false, 0.05)            # label (moon, scale — layer)
 	b._obj = ""
 	b._geo = pv
 	# --- HS-DOC-SCALES (−7.0; −79.0), 0.8: the two-pan balance and the box of six brass cylinder weights
@@ -394,7 +399,7 @@ func _doc_room() -> void:
 		b.cyl(sc + Vector3(-0.18 + px, 0.92, 0), 0.07, 0.01, BO.BRASS, false, 18).material_override = _brass()
 	b._obj = "weights"
 	b.box(sc + Vector3(0.2, 0.83, 0), Vector3(0.34, 0.06, 0.2), Color("#4A2E22"), 0.0, false)
-	b.box(sc + Vector3(0.2, 0.86, 0), Vector3(0.32, 0.004, 0.18), b.VELVET, 0.0, false)
+	b.box(sc + Vector3(0.2, 0.86, 0), Vector3(0.32, 0.004, 0.18), H_VELVET, 0.0, false)
 	# 20 … 1000 g; size ∝ mass^(1/3), the 500 g one = the cuckoo's weight (cylinder Ø 6 cm, 16 cm — the blockout cuckoo)
 	var masses := [20, 50, 100, 200, 500, 1000]
 	var wx := 0.06
@@ -408,10 +413,10 @@ func _doc_room() -> void:
 	_accent(sc + Vector3(0.05, 0.9, 0), 0.34, "VP-DOC-1", 1.2, 1.0, 2.6)
 	# --- the open bag on the armchair (−11.5; −78.6): empty, brass plate «Д-р С. Корд»
 	var ac := Vector3(-11.5, F2, -78.6)
-	b.box(ac + Vector3(0, 0.22, 0), Vector3(0.8, 0.44, 0.75), b.LEATHER)
-	b.box(ac + Vector3(0, 0.7, 0.3), Vector3(0.8, 0.6, 0.16), b.LEATHER)
+	b.box(ac + Vector3(0, 0.22, 0), Vector3(0.8, 0.44, 0.75), H_LEATHER)
+	b.box(ac + Vector3(0, 0.7, 0.3), Vector3(0.8, 0.6, 0.16), H_LEATHER)
 	for sx in [-0.36, 0.36]:
-		b.box(ac + Vector3(sx, 0.55, 0), Vector3(0.1, 0.25, 0.75), b.LEATHER.darkened(0.1))
+		b.box(ac + Vector3(sx, 0.55, 0), Vector3(0.1, 0.25, 0.75), H_LEATHER.darkened(0.1))
 	b._obj = "bag"
 	b.box(ac + Vector3(0, 0.6, -0.02), Vector3(0.42, 0.28, 0.22), Color("#1E1A18"), 0.0, false)
 	b.box(ac + Vector3(0, 0.75, -0.13), Vector3(0.42, 0.02, 0.1), Color("#2A2420"), -20.0, false)             # open jaws
@@ -429,7 +434,7 @@ func _doc_room() -> void:
 	b.box(Vector3(-8.0, F2 + 0.3, -83.45), Vector3(0.45, 0.6, 0.38), BO.WALNUT)                               # night table
 	b.cyl(Vector3(-8.0, F2 + 0.6, -83.45), 0.05, 0.25, BO.BRASS.darkened(0.35), false, 8)
 	b._lamp_shade(Vector3(-8.0, F2 + 0.92, -83.45), Vector3(0.2, 0.14, 0.2), 1.8)
-	b._omni(Vector3(-8.0, F2 + 1.1, -83.0), b.WARM, 0.6, 4.0, false)
+	b._omni(Vector3(-8.0, F2 + 1.1, -83.0), H_WARM, 0.6, 4.0, false)
 	var ws := Vector3(-4.95, F2, -80.4)
 	b.box(ws + Vector3(0, 0.42, 0), Vector3(0.48, 0.84, 0.8), BO.WALNUT.darkened(0.05))
 	b.cyl(ws + Vector3(0, 0.84, 0), 0.17, 0.08, Color("#D9D4C8"), false, 18)
@@ -442,7 +447,7 @@ func _doc_room() -> void:
 	b.box(cs + Vector3(0, 1.72, 0), Vector3(0.4, 0.06, 0.1), Color("#1A1A1E"), 0.0, false)
 	b.capsule(Vector3(-9.8, C2, -81.0), Vector3(-9.8, C2 - 0.7, -81.0), 0.008, _mat(BO.IRON))
 	b._lamp_shade(Vector3(-9.8, C2 - 0.75, -81.0), Vector3(0.3, 0.12, 0.3), 1.6)
-	b._omni(Vector3(-9.8, C2 - 1.0, -81.0), b.WARM, 0.85, 8.0, false)
+	b._omni(Vector3(-9.8, C2 - 1.0, -81.0), H_WARM, 0.85, 8.0, false)
 	b._omni(Vector3(-11.5, F2 + 2.0, -80.0), Color("#E4D8CC"), 0.25, 7.0, false)
 	_mark("VP-DOC-1", "VP-GAL-1", Vector2(-4.5, -83.0), F2)
 
@@ -480,7 +485,7 @@ func _leaf2(hinge: Vector3, along: Vector3, into: Vector3, ang: float, w: float,
 	b.obox(c, Vector3(w, h, 0.05), bas, _mat(col), root)
 	if glass:
 		for k in 2:
-			b.obox(c + Vector3(0, -h * 0.22 + k * h * 0.47, 0), Vector3(w - 0.2, h * 0.36, 0.06), bas, b._mat2(b.GLASS, 0.05, 0.9, 0.15, 0.4), root)
+			b.obox(c + Vector3(0, -h * 0.22 + k * h * 0.47, 0), Vector3(w - 0.2, h * 0.36, 0.06), bas, b._mat2(H_GLASS, 0.05, 0.9, 0.15, 0.4), root)
 	else:
 		for k in 2:
 			b.obox(c + Vector3(0, -h * 0.2 + k * h * 0.42, 0), Vector3(w - 0.24, h * 0.34, 0.06), bas, _mat(col.darkened(0.12)), root)
@@ -494,17 +499,17 @@ func _doc_window() -> void:
 	var y0 := F2 + 0.9
 	var y1 := F2 + 2.6
 	var wd := 1.1
-	var fr := _mat(b.FRAME)
+	var fr := _mat(H_FRAME)
 	for side in [-1.0, 1.0]:
 		var o: float = -84.0 + TX * 0.5 + side * (TX * 0.5 + 0.03)
 		b.obox(Vector3(c, y1 + 0.045, o), Vector3(wd + 0.18, 0.09, 0.05), Basis(), fr)
 		b.obox(Vector3(c, y0 - 0.045, o), Vector3(wd + 0.18, 0.09, 0.05), Basis(), fr)
 		b.obox(Vector3(c - wd * 0.5 - 0.045, (y0 + y1) * 0.5, o), Vector3(0.09, y1 - y0, 0.05), Basis(), fr)
 		b.obox(Vector3(c + wd * 0.5 + 0.045, (y0 + y1) * 0.5, o), Vector3(0.09, y1 - y0, 0.05), Basis(), fr)
-	b.obox(Vector3(c, (y0 + y1) * 0.5, -84.0 + TX * 0.5), Vector3(wd, y1 - y0, 0.02), Basis(), b._mat2(b.GLASS, 0.05, 0.9, 0.0, 0.18))
+	b.obox(Vector3(c, (y0 + y1) * 0.5, -84.0 + TX * 0.5), Vector3(wd, y1 - y0, 0.02), Basis(), b._mat2(H_GLASS, 0.05, 0.9, 0.0, 0.18))
 	b.obox(Vector3(c, (y0 + y1) * 0.5, -84.0 + TX * 0.5), Vector3(0.04, y1 - y0, 0.04), Basis(), fr)
 	b.obox(Vector3(c, y0 + (y1 - y0) * 0.6, -84.0 + TX * 0.5), Vector3(wd, 0.04, 0.04), Basis(), fr)
-	b.obox(Vector3(c, y0 - 0.02, -84.0 + TX + 0.08), Vector3(wd + 0.3, 0.04, 0.18), Basis(), _mat(b.FRAME.darkened(0.2)))
+	b.obox(Vector3(c, y0 - 0.02, -84.0 + TX + 0.08), Vector3(wd + 0.3, 0.04, 0.18), Basis(), _mat(H_FRAME.darkened(0.2)))
 	for sx in [-1.0, 1.0]:                                  # curtains open, dark green
 		b.box(Vector3(c + sx * (wd * 0.5 + 0.2), F2 + 1.75, -84.0 + TX + 0.1), Vector3(0.36, 3.0, 0.05), Color("#2E3A2A"), 0.0, false)
 	b.anchor("HS-DOC-WINDOW", Vector3(c, (y0 + y1) * 0.5, -84.0 + TX + 0.05), ["VP-DOC-1"], 0.6)
@@ -536,7 +541,7 @@ func _orangery() -> void:
 	_casing2("z", bz - 0.02, -7.6, 1.1, 2.3, BO.WALNUT.darkened(0.2), F)
 	# north and east: low brick knee wall, then glass in a cast-iron frame; 6 bays per side (crosscheck DOC-1, GARD-1)
 	var knee := 0.45
-	var gm := b._mat2(Color("#9FB2B4"), 0.04, 0.9, 0.0, 0.16)
+	var gm: StandardMaterial3D = b._mat2(Color("#9FB2B4"), 0.04, 0.9, 0.0, 0.16)
 	var im := _mat(CAST_IRON)
 	b.box(Vector3(-7.0, F + knee * 0.5, z0 + 0.1), Vector3(5.0, knee, 0.2), BRICK_IN)
 	b.box(Vector3(x1 - 0.1, F + knee * 0.5, -86.5), Vector3(0.2, knee, 5.0), BRICK_IN)
@@ -587,9 +592,9 @@ func _orangery() -> void:
 	for k in 7:
 		var a := rng.randf() * TAU
 		var rr := rng.randf_range(0.08, 0.3)
-		b.box(pt + Vector3(cos(a) * rr, 0.68, sin(a) * rr), Vector3(0.06, 0.004, 0.045), b.PAPER if k % 2 == 0 else Color("#DCE6F0"), rng.randf() * 180.0, false, 0.06)
+		b.box(pt + Vector3(cos(a) * rr, 0.68, sin(a) * rr), Vector3(0.06, 0.004, 0.045), H_PAPER if k % 2 == 0 else Color("#DCE6F0"), rng.randf() * 180.0, false, 0.06)
 	for k in 2:
-		b.box(pt + Vector3(0.36 + k * 0.05, 0.165, 0.2 - k * 0.12), Vector3(0.05, 0.004, 0.04), b.PAPER, 30.0 + k * 50.0, false, 0.06)
+		b.box(pt + Vector3(0.36 + k * 0.05, 0.165, 0.2 - k * 0.12), Vector3(0.05, 0.004, 0.04), H_PAPER, 30.0 + k * 50.0, false, 0.06)
 	b._obj = ""
 	b.cyl(pt + Vector3(0, 0.66, 0), 0.09, 1.7, Color("#5A4632"), false, 10, 0.06)
 	for k in 9:
@@ -639,7 +644,7 @@ func _orangery() -> void:
 	var pw := Vector3(-5.6, F, -84.0 - 0.045)
 	b._obj = "pipe_scheme"
 	b.box(pw + Vector3(0, 1.45, -0.01), Vector3(0.62, 0.46, 0.03), BO.WALNUT, 0.0, false)
-	b.box(pw + Vector3(0, 1.45, -0.03), Vector3(0.54, 0.38, 0.005), b.PAPER, 0.0, false, 0.05)
+	b.box(pw + Vector3(0, 1.45, -0.03), Vector3(0.54, 0.38, 0.005), H_PAPER, 0.0, false, 0.05)
 	var ink := Color("#2A3440")
 	b.box(pw + Vector3(0, 1.58, -0.034), Vector3(0.01, 0.05, 0.002), ink, 0.0, false)                          # pump → 3 → 9
 	b.box(pw + Vector3(0, 1.555, -0.034), Vector3(0.34, 0.008, 0.002), ink, 0.0, false)
@@ -656,7 +661,7 @@ func _orangery() -> void:
 		b.box(pw + Vector3(vx, 0.96, -0.08), Vector3(0.02, 0.08, 0.02), Color("#6E5A3A"), 0.0, false)
 		b.disc(pw + Vector3(vx, 1.07, -0.09), 0.032, 0.01, 180.0, BO.BRASS).material_override = _brass(0.15)
 	b._obj = "schedule"
-	b.box(pw + Vector3(0.62, 1.35, -0.02), Vector3(0.3, 0.4, 0.004), b.PAPER.darkened(0.04), 0.0, false, 0.05)
+	b.box(pw + Vector3(0.62, 1.35, -0.02), Vector3(0.3, 0.4, 0.004), H_PAPER.darkened(0.04), 0.0, false, 0.05)
 	for k in 5:
 		b.box(pw + Vector3(0.62, 1.48 - k * 0.06, -0.024), Vector3(0.26, 0.003, 0.002), Color("#8A8478"), 0.0, false)
 	b._obj = ""
@@ -687,13 +692,13 @@ func _orangery() -> void:
 		b.box(bn + Vector3(0, 0.2, zz), Vector3(0.4, 0.4, 0.06), BO.IRON, 0.0, false)
 	b.box(bn + Vector3(0.05, 0.47, 0.25), Vector3(0.4, 0.05, 0.6), Color("#6A3A2E"), 8.0, false)                 # plaid
 	for k in 2:
-		b.cyl(bn + Vector3(-0.05, 0.45, -0.25 - k * 0.2), 0.035, 0.065, b.IVORY.darkened(0.15), false, 12, 0.045)
+		b.cyl(bn + Vector3(-0.05, 0.45, -0.25 - k * 0.2), 0.035, 0.065, BO.IVORY.darkened(0.15), false, 12, 0.045)
 	b.cyl(bn + Vector3(0, 0.45, -0.6), 0.06, 0.08, BO.BRASS.darkened(0.3), false, 10)
 	var lit := _show_node(["VP-CONS-1", "state:orangery_open", "state:orangery_lit"])
 	var pl := _with(lit)
 	b.cyl(bn + Vector3(0, 0.53, -0.6), 0.05, 0.16, BO.LAMP, false, 10).material_override = _mat(BO.LAMP, 2.6)
-	b._omni(bn + Vector3(-0.2, 0.9, -0.6), b.WARM, 1.6, 6.0, true)
-	b._omni(Vector3(-7.0, F + 2.6, -86.5), b.WARM, 0.45, 6.0, false)
+	b._omni(bn + Vector3(-0.2, 0.9, -0.6), H_WARM, 1.6, 6.0, true)
+	b._omni(Vector3(-7.0, F + 2.6, -86.5), H_WARM, 0.45, 6.0, false)
 	b._geo = pl
 	b._omni(Vector3(-7.0, F + 2.2, -86.0), Color("#C8CED8"), 0.12, 7.0, false)        # the dusk through the glass
 	_mark("VP-CONS-1", "VP-LIV-1", Vector2(-7.6, -84.0), F)
@@ -703,7 +708,7 @@ func _orangery() -> void:
 func _plate(pos: Vector3, facing: float, txt: String) -> void:
 	var bas := Basis(Vector3.UP, deg_to_rad(-facing))
 	b._obj = "plate_" + txt
-	b.obox(pos, Vector3(0.11, 0.08, 0.008), bas, _mat(b.IVORY, 0.08))
+	b.obox(pos, Vector3(0.11, 0.08, 0.008), bas, _mat(BO.IVORY, 0.08))
 	var fwd: Vector3 = bas * Vector3(0, 0, -1)
 	b._digits(txt, pos + fwd * 0.006, 180.0 - facing, 0.07, Color("#14110E"))
 	b._obj = ""
@@ -989,7 +994,7 @@ func _garden_lamps_house() -> void:
 	for wx in [8.1, 13.9]:
 		var l := _show_node(OUT_KEYS + ["MAZECHECK"])
 		var p := _with(l)
-		b._omni(Vector3(wx, F + 2.2, -82.6), b.WARM, 1.6, 6.0, false)
+		b._omni(Vector3(wx, F + 2.2, -82.6), H_WARM, 1.6, 6.0, false)
 		b._geo = p
 	if _want_patch("orangery_lit"):
 		b._room("orangery")
@@ -1038,20 +1043,20 @@ func _old_points() -> void:
 	var po := _show_node(["state:pantry_open"])
 	pv = _with(po)
 	b._obj = "pantry_door_open"
-	_leaf2(Vector3(-12.0 + TI * 0.5, F, -57.55), Vector3(0, 0, -1), Vector3(-1, 0, 0), 100.0, 0.86, 1.78, b.FURN_LIGHT.darkened(0.1))
+	_leaf2(Vector3(-12.0 + TI * 0.5, F, -57.55), Vector3(0, 0, -1), Vector3(-1, 0, 0), 100.0, 0.86, 1.78, H_FURN_LIGHT.darkened(0.1))
 	b._obj = ""
 	b._geo = pv
 	b._room("pantry")
 	b._floor(-15.0, -12.0, -63.0, -53.0, Color("#4A4238"))
 	var shp := Vector3(-12.45, F, -58.4)
 	b._obj = "pantry_shelf"
-	b.box(shp + Vector3(0, 1.0, 0), Vector3(0.5, 0.03, 0.7), b.FURN_LIGHT, 0.0, false)
-	b.box(shp + Vector3(0, 1.45, 0), Vector3(0.5, 0.03, 0.7), b.FURN_LIGHT, 0.0, false)
+	b.box(shp + Vector3(0, 1.0, 0), Vector3(0.5, 0.03, 0.7), H_FURN_LIGHT, 0.0, false)
+	b.box(shp + Vector3(0, 1.45, 0), Vector3(0.5, 0.03, 0.7), H_FURN_LIGHT, 0.0, false)
 	for k in 3:
 		b.cyl(shp + Vector3(-0.1, 1.47, -0.25 + k * 0.2), 0.06, 0.16, Color("#6A6A5A"), false, 10)
 	b._obj = ""
 	b.box(Vector3(-13.6, F + 1.5, -58.0), Vector3(0.05, 3.0, 9.6), Color("#2A2520"), 0.0, false)              # dark depth
-	b._spot(Vector3(-10.8, F + 2.4, -58.6), shp + Vector3(0, 1.1, 0), b.WARM, 2.4, 25.0, false, 4.0)
+	b._spot(Vector3(-10.8, F + 2.4, -58.6), shp + Vector3(0, 1.1, 0), H_WARM, 2.4, 25.0, false, 4.0)
 	b.take_begin("IT-OIL-CAN", "pantry", [], ["cu_kit_pantry"])
 	_oil_can(shp + Vector3(0.05, 1.015, 0.12))
 	b.take_end()
@@ -1093,7 +1098,7 @@ func _old_points() -> void:
 
 
 func _oil_can(p: Vector3) -> void:
-	var cu := b._mat2(Color("#B8783A"), 0.32, 0.8, 0.12)
+	var cu: StandardMaterial3D = b._mat2(Color("#B8783A"), 0.32, 0.8, 0.12)
 	var body: MeshInstance3D = b.cyl(p, 0.06, 0.07, Color("#B8783A"), false, 16, 0.03)
 	body.material_override = cu
 	b.capsule(p + Vector3(0.0, 0.06, 0.0), p + Vector3(0.0, 0.2, -0.12), 0.007, cu)
@@ -1122,7 +1127,7 @@ func _cord_seated(root: Node3D, o: Vector3, chair: bool) -> void:
 	var skin := _mat(Color("#D9B79A"))
 	var hair := _mat(Color("#D8D4CC"))
 	if chair:
-		var lc := _mat(b.LEATHER.darkened(0.1))
+		var lc := _mat(H_LEATHER.darkened(0.1))
 		b._part_box(root, o + Vector3(0, 0.22, 0.05), Vector3(0.8, 0.44, 0.78), lc, 0.0)
 		b._part_box(root, o + Vector3(0, 0.75, 0.38), Vector3(0.8, 0.75, 0.16), lc, -8.0)
 		for sx in [-0.38, 0.38]:
@@ -1134,11 +1139,11 @@ func _cord_seated(root: Node3D, o: Vector3, chair: bool) -> void:
 		b._part_box(root, o + Vector3(sx, 0.04, -0.5), Vector3(0.1, 0.06, 0.24), _mat(Color("#141414")), 0.0)
 	b._part_capsule(root, o + Vector3(0, 0.62, 0.12), o + Vector3(0, 1.08, 0.08), 0.2, coat)                  # stout torso
 	b._part_box(root, o + Vector3(0, 0.88, -0.09), Vector3(0.28, 0.36, 0.04), _mat(Color("#4E4A3E")), 0.0)    # waistcoat
-	b._part_box(root, o + Vector3(0, 1.08, -0.1), Vector3(0.12, 0.1, 0.02), _mat(b.IVORY), 0.0)
+	b._part_box(root, o + Vector3(0, 1.08, -0.1), Vector3(0.12, 0.1, 0.02), _mat(BO.IVORY), 0.0)
 	b._part_sphere(root, o + Vector3(0.08, 0.85, -0.12), Vector3(0.03, 0.006, 0.006), _mat(BO.BRASS))        # watch chain
 	b._part_capsule(root, o + Vector3(-0.24, 1.1, 0.08), o + Vector3(-0.26, 0.72, -0.18), 0.065, coat)
 	b._part_capsule(root, o + Vector3(0.24, 1.1, 0.08), o + Vector3(0.22, 0.72, -0.2), 0.065, coat)
-	b._part_box(root, o + Vector3(0, 0.66, -0.26), Vector3(0.36, 0.02, 0.26), _mat(b.NEWSPRINT), 10.0)       # the newspaper
+	b._part_box(root, o + Vector3(0, 0.66, -0.26), Vector3(0.36, 0.02, 0.26), _mat(H_NEWSPRINT), 10.0)       # the newspaper
 	b._part_sphere(root, o + Vector3(0, 1.3, 0.04), Vector3(0.115, 0.135, 0.115), skin)
 	b._part_sphere(root, o + Vector3(0, 1.37, 0.07), Vector3(0.12, 0.08, 0.12), hair)
 	for sx in [-0.1, 0.1]:
@@ -1181,7 +1186,7 @@ func _frames() -> void:
 		b.cyl(tc + Vector3(x, 0.765, 0), 0.04, 0.05, BO.BRASS.darkened(0.2), false, 10)
 		b.cyl(tc + Vector3(x, 0.815, 0), 0.015, 0.22, BO.IVORY, false, 8)
 		b.box(tc + Vector3(x, 1.06, 0), Vector3(0.02, 0.04, 0.02), BO.LAMP, 0.0, false, 4.0)
-		b._omni(tc + Vector3(x, 1.15, 0), b.WARM, 0.5, 3.0, false)
+		b._omni(tc + Vector3(x, 1.15, 0), H_WARM, 0.5, 3.0, false)
 	b.box(tc + Vector3(0.3, 0.8, 0), Vector3(0.36, 0.08, 0.24), Color("#E2DCCF"), 0.0, false)                  # tureen
 	var mf: Node3D = b.person("fig_martha", Vector3(-11.6, F, -76.4), 120.0)
 	mf.get_parent().remove_child(mf)
@@ -1210,7 +1215,7 @@ func _frames() -> void:
 	var strip := _show_node(["state:night1_hall", "state:night1_dining"], b._room("din"))
 	pv = _with(strip)
 	b.box(Vector3(-12.4, F + 0.008, -72.0 + TI * 0.5 + 0.12), Vector3(0.9, 0.01, 0.16), BO.LAMP, 0.0, false, 2.6)
-	b._spot(Vector3(-12.4, F + 0.05, -71.4), Vector3(-12.4, F, -73.6), b.WARM, 1.6, 40.0, false, 3.0)
+	b._spot(Vector3(-12.4, F + 0.05, -71.4), Vector3(-12.4, F, -73.6), H_WARM, 1.6, 40.0, false, 3.0)
 	b._geo = pv
 
 

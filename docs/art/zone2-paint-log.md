@@ -542,6 +542,7 @@
 | 534 | 12-11 13:59 | `fal-ai/flux-pro/kontext` | CORR-1: cu_corr_felixdoor — обои/панели/бра как в коридоре (Kontext) | 1 | 0.040 | 32.098 | ok → k_cfelix/ (1 файл.) |
 | 535 | 12-11 13:59 | `fal-ai/flux-pro/kontext` | HALL-1: cu_hall_clock — обои и панели как в холле (Kontext) | 1 | 0.040 | 32.138 | ok → k_hclock/ (1 файл.) |
 | 536 | 12-11 13:59 | `fal-ai/flux-pro/kontext` | HALL-1: cu_hall_phone — обои как в холле, повтор (Kontext) | 1 | 0.040 | 32.178 | ok → k_hphone2/ (1 файл.) |
+| 537 | 12-11 14:15 | `fal-ai/flux-pro/kontext` | KIT-1: стена вокруг вытяжки — копоть, без светлых пятен (Kontext) | 1 | 0.040 | 32.218 | ok → k_hood2/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 

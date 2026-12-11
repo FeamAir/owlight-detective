@@ -17,7 +17,7 @@ slice:
                      DLG-SUPPER-007, DLG-SUPPER-008, DLG-SUPPER-009, DLG-SUPPER-010, DLG-SUPPER-011, DLG-SUPPER-012] }
     to: VP-DIN-1
     lines: [DLG-EVE-010]
-    sound: clock_strike
+    sound: clock_melody          # часы холла бьют восемь (звук часов зоны 3; свой бой — звукорежиссёр)
     goal: G-13
     autosave: true
   locations: [LOC-DOC, LOC-CONS, LOC-GARD, LOC-MAZE]

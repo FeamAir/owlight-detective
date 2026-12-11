@@ -74,10 +74,13 @@ func _run() -> void:
 		await RenderingServer.frame_post_draw
 	sv.get_texture().get_image().save_png("%s/map_garden.png" % out_dir)
 	var vps := {}
+	var vpn := scene.get_node_or_null("Viewpoints")
 	for vp in [["VP-ALLEY-1", Vector2(0, -46)], ["VP-GARD-1", Vector2(9, -94)], ["VP-MAZE-C", Vector2(9, -108)]]:
 		var p: Vector2 = vp[1]
-		vps[vp[0]] = {"u": snappedf((p.x - X0) / (X1 - X0), 0.0001), "v": snappedf((p.y - Z0) / (Z1 - Z0), 0.0001)}
-	vps["VP-ALLEY-1"]["v"] = snappedf((-46.0 - Z0) / (Z1 - Z0), 0.0001)
+		if vpn != null and vpn.get_node_or_null(str(vp[0])) != null:
+			var g: Vector3 = (vpn.get_node(str(vp[0])) as Node3D).global_position
+			p = Vector2(g.x, g.z)
+		vps[vp[0]] = {"x": p.x, "z": p.y, "u": snappedf((p.x - X0) / (X1 - X0), 0.0001), "v": snappedf((p.y - Z0) / (Z1 - Z0), 0.0001)}
 	var fa := FileAccess.open("%s/map_garden.json" % out_dir, FileAccess.WRITE)
 	fa.store_string(JSON.stringify({"size_px": [size.x, size.y], "center_m": [c.x, c.y], "px_per_m": PX_PER_M,
 		"frame_m": {"x": [X0, X1], "z": [Z0, Z1]}, "viewpoints": vps}, "  "))
