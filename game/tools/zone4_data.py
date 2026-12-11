@@ -240,6 +240,40 @@ def maze01_simple_paths(v: dict, cap: int = 100000) -> int:
     return n
 
 
+def maze01_plan_faults(g: dict, cap: int = 20000) -> list[str]:
+    """spec 6.7 / 11.2 п. 7 (v0.4): no dead ends on the plan — every fork has ≥ 2 ways on (degree ≥ 3), the gate ≥ 2,
+    and every fork lies on some simple route gate → centre (no line that only runs into a hedge)."""
+    adj = _maze_adj(g)
+    faults = []
+    for n in g["nodes"]:
+        deg = len(adj.get(n, []))
+        if n == "G" and deg < 2:
+            faults.append(f"gate has {deg} way(s)")
+        elif n not in ("G", "C") and deg < 3:
+            faults.append(f"fork {n} has {deg - 1} way(s) on")
+    seen_on: set = set()
+    count = 0
+
+    def go(node, path):
+        nonlocal count
+        if count >= cap:
+            return
+        for nxt, _s, _i, _e in adj.get(node, []):
+            if nxt in path:
+                continue
+            if nxt == "C":
+                count += 1
+                seen_on.update(path)
+                continue
+            go(nxt, path + [nxt])
+
+    go("G", ["G"])
+    for n in g["nodes"]:
+        if n not in ("C",) and n not in seen_on:
+            faults.append(f"{n} is on no route to the centre")
+    return faults
+
+
 def maze01_route_signs(v: dict, route: list[str]) -> list[str]:
     adj = _maze_adj(v["graph"])
     out = []
@@ -366,6 +400,8 @@ def gen_maze(seed: int, cols: int, rows: int, forks: int, seq: list, inverted: i
             continue
         # the easy check goes fork by fork: a wrong turn is shown at once — the route must not reach a fork where the
         # next sign is missing because of the walk so far (always true for a unique route)
+        if maze01_plan_faults(g):
+            continue
         np_ = maze01_simple_paths(v)
         if np_ < min_paths or (max_paths is not None and np_ > max_paths):
             continue
@@ -595,9 +631,11 @@ def check_maze01(d, rep, prof, vals) -> None:
         if forks != want:
             rep.err(f"{w}: {forks} forks on the plan, spec 6.7 says {want}")
         n = maze01_simple_paths(v)
-        need = {"easy": 0, "normal": 300, "hard": 1000}[lvl]
-        if n < need:
-            rep.err(f"{w}: {n} simple routes < {need} (spec 6.7)")
+        need, most = {"easy": (6, 12), "normal": (300, None), "hard": (1000, None)}[lvl]
+        if n < need or (most is not None and n > most):
+            rep.err(f"{w}: {n} simple routes, spec 6.7 v0.4 wants {need}…{most or '∞'}")
+        for f in maze01_plan_faults(v["graph"]):
+            rep.err(f"{w}: {f} — a dead end visible on the plan (spec 6.7 v0.4)")
         inv = sum(1 for e in v["graph"]["edges"] if e.get("ia") or e.get("ib"))
         if lvl == "hard" and inv != int(v.get("inverted_dead_ends", 2)):
             rep.err(f"{w}: {inv} inverted signs, values say {v.get('inverted_dead_ends')}")
@@ -851,7 +889,7 @@ def main() -> int:
     if args.gen == "maze":
         seq7 = list(SIGNS[:7])
         out = {
-            "easy": gen_maze(args.seed, 3, 2, 6, list(SIGNS[:4]), max_paths=60),
+            "easy": gen_maze(args.seed, 3, 2, 6, list(SIGNS[:4]), min_paths=6, max_paths=12, diag=0.6, orth=1.0, centre_links=(1, 2)),
             "normal": gen_maze(args.seed + 1, 4, 3, 11, seq7, min_paths=300, diag=1.0, orth=1.0, centre_links=(2, 3)),
             "hard": gen_maze(args.seed + 2, 4, 4, 14, seq7, inverted=2, min_paths=1000, diag=0.9, orth=0.95),
         }

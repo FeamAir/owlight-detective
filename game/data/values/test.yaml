@@ -1207,34 +1207,65 @@ PZ-CASE-02:   # доска «Юлиан и доктор» (spec 6.8, текст�
     key_prefix: pz.case02
     pool_owned_only: true
     requires_cards: [CL-DOC-SLEEP, CL-BAG-HALL, CL-DROPS-SHORT, CL-CONS-MEETING, CL-JULIAN-0030, CL-SAFE-EMPTY]
-    chips:
-      said: {played_alone: always, uncle_early: always, slept_from_ten: CL-DOC-SLEEP}
+    chips:   # v0.4 (spec 6.8): пул по уровням — Л 19, Н 33, С 41 (без JULIAN.evening — на 1 меньше и пропуск jul_said скрыт)
+      said:
+        played_alone: {from: line.DLG-JULT-021}
+        uncle_early: {from: line.DLG-JULT-021, levels: [normal, hard]}
+        slept_from_ten: CL-DOC-SLEEP
       time:
         00:30: CL-JULIAN-0030
         '23:10': always
-        '21:30':
-          from: always
-          levels: [normal, hard]
-        '20:50':
-          from: CL-BELL
-          levels: [hard]
-        '22:15': CL-BAG-HALL
+        '21:30': {from: always, levels: [normal, hard]}
+        '20:50': {from: CL-BELL, levels: [hard]}
+        '22:15': {from: always, levels: [hard]}
       took: {safe_money: CL-SAFE-EMPTY, iou: always}
-      study: {empty: CL-JULIAN-0030, tarn_asleep: always, slam: CL-STUDY-SLAM}
-      saw: {did_not_see: CL-STUDY-SLAM, led_him: always}
-      place: {in_orangery: CL-CONS-MEETING, in_billiard: always, in_drawing: always, in_hall: CL-BAG-HALL, in_his_room: always}
-      person: {doctor: always, veronica: always, ida: always, julian: always}
-      whose: {doctor_gen: CL-DROPS-SHORT, tarn_gen: always, martha_gen: always}
-      amount: {deep_sleep_dose: CL-DROPS-SHORT, nothing: always}
-      who: {anyone: CL-BAG-HALL, only_doctor: always, only_veronica: always}
-      initials: {fr: CL-PLANS-FR, at: always, sc: always}
-      studied: {how_house_built: CL-PLANS-FR, garden: always, factory: always}
-      about: {about_night: CL-CONS-MEETING, about_drops: always, about_tarn: always}
+      study:
+        empty: CL-JULIAN-0030
+        tarn_asleep: always
+        slam: {from: CL-STUDY-SLAM, levels: [normal, hard]}
+      saw:
+        did_not_see: {from: CL-JULIAN-0030, levels: [normal, hard]}
+        led_him: {from: always, levels: [normal, hard]}
+      place:
+        in_orangery: CL-CONS-MEETING
+        in_billiard: always
+        in_drawing: {from: always, levels: [normal, hard]}
+        in_hall: CL-BAG-HALL
+        in_his_room: {from: always, levels: [normal, hard]}
+      person:
+        doctor: always
+        veronica: always
+        ida: always
+        julian: {from: always, levels: [normal, hard]}
+      whose:
+        doctor_gen: CL-DROPS-SHORT
+        tarn_gen: {from: always, levels: [normal, hard]}
+        martha_gen: {from: always, levels: [hard]}
+      amount:
+        deep_sleep_dose: CL-DROPS-SHORT
+        nothing: {from: always, levels: [hard]}
+      who:
+        anyone: CL-BAG-HALL
+        only_doctor: always
+        only_veronica: {from: always, levels: [hard]}
+      initials:
+        fr: {from: CL-PLANS-FR, levels: [normal, hard]}
+        at: {from: always, levels: [normal, hard]}
+        sc: {from: always, levels: [hard]}
+      studied:
+        how_house_built: {from: CL-PLANS-FR, levels: [normal, hard]}
+        garden: {from: always, levels: [normal, hard]}
+        factory: {from: always, levels: [hard]}
+      about:
+        about_night: CL-CONS-MEETING
+        about_drops: {from: always, levels: [normal, hard]}
+        about_tarn: {from: always, levels: [hard]}
     blanks:
       p1:
         jul_said:
           type: said
           answer: [played_alone]
+          when: line.DLG-JULT-021    # v0.4: только если тема JULIAN.evening слышана; иначе предложения нет
         jul_time:
           type: time
           answer: ['00:30']
