@@ -340,6 +340,12 @@
 | 332 | 12-11 14:02 | `fal-ai/flux-general/inpainting` | gal p3 sweep 4101 0.6 | 1 | 0.039 | 19.015 | ok → sw_4101/ (1 файл.) |
 | 333 | 12-11 14:02 | `fal-ai/flux-general/inpainting` | gal p3 final 4101 0.62 (2048) | 1 | 0.157 | 19.172 | ok → F1/ (1 файл.) |
 | 334 | 12-11 14:03 | `fal-ai/esrgan` | gal p3 ESRGAN x2 | 1 | 0.010 | 19.182 | ok → F1x2/ (1 файл.) |
+| 335 | 12-11 18:22 | `fal-ai/flux-general/inpainting` | jul p3 sweep 4202 0.6 | 1 | 0.039 | 19.221 | ok → sw_4202/ (1 файл.) |
+| 336 | 12-11 18:23 | `fal-ai/flux-general/inpainting` | jul p3 sweep 4201 0.6 | 1 | 0.039 | 19.260 | ok → sw_4201/ (1 файл.) |
+| 337 | 12-11 18:23 | `fal-ai/flux-general/inpainting` | jul p3 sweep 4201 0.72 | 1 | 0.039 | 19.299 | ok → sw_4201_72/ (1 файл.) |
+| 338 | 12-11 18:23 | `fal-ai/flux-general/inpainting` | jul p3 sweep 4201 0.80 | 1 | 0.039 | 19.338 | ok → sw_4201_80/ (1 файл.) |
+| 339 | 12-11 18:23 | `fal-ai/flux-general/inpainting` | jul p3 final 4201 0.72 (2048) | 1 | 0.157 | 19.495 | ok → F1/ (1 файл.) |
+| 340 | 12-11 18:24 | `fal-ai/esrgan` | jul p3 ESRGAN x2 | 1 | 0.010 | 19.505 | ok → F1x2/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 

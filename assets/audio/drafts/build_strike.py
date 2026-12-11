@@ -25,7 +25,8 @@ def write(name,y):
             f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(y,-1,1)*32767).astype("<i2").tobytes())
         subprocess.run(["ffmpeg","-loglevel","error","-y","-i",w,"-c:a","libvorbis","-q:a","5","-map_metadata","-1",path],check=True)
     print(name, f"{len(y)/SR:.2f}s", f"{m.integrated_loudness(y):.1f} LUFS", f"peak {20*np.log10(np.abs(y).max()):.1f} dBFS")
+GAP8=1.5
 g=[0,-0.6,-0.2,-0.9,-0.3,-0.7,0,-0.5]          # молоток бьёт не идеально ровно
 print("strike", f"{len(x)/SR:.2f}s")
-write("clock_strike_8", build(8, 1.9, g))
-write("clock_strike_3", build(3, 2.2, [0,-0.5,-0.2]))
+if "3only" not in sys.argv[3:]: write("clock_strike_8", build(8, GAP8, g))
+if "8only" not in sys.argv[3:]: write("clock_strike_3", build(3, 2.2, [0,-0.5,-0.2]))

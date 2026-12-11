@@ -48,7 +48,7 @@ const BRICK_IN := Color("#7A4636")
 const TERRACOTTA := Color("#8A5A44")
 const CAST_IRON := Color("#23272B")
 const HEDGE_DARK := Color("#2F3A22")
-const GRAVEL_EVE := Color("#8C8578")
+const GRAVEL_EVE := Color("#6E695F")
 const STONE_CH := Color("#8E897E")
 const LEAF := Color("#3F5A2E")
 
@@ -484,9 +484,10 @@ func _doc_room() -> void:
 	b.cyl(cs, 0.025, 1.75, BO.WALNUT, false, 8)
 	b.box(cs + Vector3(0, 1.25, 0.0), Vector3(0.5, 0.95, 0.18), Color("#26262A"), 0.0, false)                # frock coat
 	b.box(cs + Vector3(0, 1.72, 0), Vector3(0.4, 0.06, 0.1), Color("#1A1A1E"), 0.0, false)
-	b.capsule(Vector3(-9.8, C2, -81.0), Vector3(-9.8, C2 - 0.7, -81.0), 0.008, _mat(BO.IRON))
-	b._lamp_shade(Vector3(-9.8, C2 - 0.75, -81.0), Vector3(0.3, 0.12, 0.3), 1.6)
-	b._omni(Vector3(-9.8, C2 - 1.0, -81.0), H_WARM, 0.85, 8.0, false)
+	var pend := Vector3(-11.0, 0, -80.6)                 # pendant lamp off the viewpoint's axis (the zenith stays clean)
+	b.capsule(Vector3(pend.x, C2, pend.z), Vector3(pend.x, C2 - 0.7, pend.z), 0.008, _mat(BO.IRON))
+	b._lamp_shade(Vector3(pend.x, C2 - 0.75, pend.z), Vector3(0.3, 0.12, 0.3), 1.6)
+	b._omni(Vector3(pend.x, C2 - 1.0, pend.z), H_WARM, 0.85, 8.0, false)
 	b._omni(Vector3(-11.5, F2 + 2.0, -80.0), Color("#E4D8CC"), 0.25, 7.0, false)
 	_mark("VP-DOC-1", "VP-GAL-1", Vector2(-4.5, -83.0), F2)
 
@@ -733,6 +734,7 @@ func _orangery() -> void:
 	for k in 2:
 		b.cyl(bn + Vector3(-0.05, 0.45, -0.25 - k * 0.2), 0.035, 0.065, BO.IVORY.darkened(0.15), false, 12, 0.045)
 	b.cyl(bn + Vector3(0, 0.45, -0.6), 0.06, 0.08, BO.BRASS.darkened(0.3), false, 10)
+	b.anchor("HS-CONS-BENCH", bn + Vector3(0, 0.5, -0.3), ["VP-CONS-1"], 0.45)
 	var lit := _show_node(["VP-CONS-1", "state:orangery_open", "state:orangery_lit"])
 	var pl := _with(lit)
 	b.cyl(bn + Vector3(0, 0.53, -0.6), 0.05, 0.16, BO.LAMP, false, 10).material_override = _mat(BO.LAMP, 2.6)
@@ -861,7 +863,7 @@ func _maze() -> void:
 		var p0 := MZ_C + Vector2(sin(a0), -cos(a0)) * rr
 		var p1 := MZ_C + Vector2(sin(a1), -cos(a1)) * rr
 		var pm := (p0 + p1) * 0.5
-		var m: MeshInstance3D = b.box(Vector3(pm.x, HEDGE_H * 0.5, pm.y), Vector3(p0.distance_to(p1) + 0.12, HEDGE_H, HEDGE_T), hm, rad_to_deg(am) + 90.0)
+		var m: MeshInstance3D = b.box(Vector3(pm.x, HEDGE_H * 0.5, pm.y), Vector3(p0.distance_to(p1) + 0.12, HEDGE_H, HEDGE_T), hm, rad_to_deg(am))
 		m.set_meta("z4_mask", "hedge")
 	# the gate of the maze (9; −98): wrought iron, two stone posts; the plaque with the plan on the right post
 	for sx in [-1.0, 1.0]:
@@ -901,7 +903,7 @@ func _wkey(a: Vector2i, c: Vector2i) -> String:
 func _plaza() -> void:
 	var c3 := Vector3(MZ_C.x, 0.0, MZ_C.y)
 	# paving with an 8-ray compass rose (no signs)
-	var pav: MeshInstance3D = b.cyl(c3, PLAZA_R + 0.4, 0.04, Color("#9A9488"), false, 40)
+	var pav: MeshInstance3D = b.cyl(c3, PLAZA_R + 0.4, 0.04, Color("#77736A"), false, 40)
 	pav.set_meta("z4_mask", "statue")
 	for k in 8:
 		var a := TAU * k / 8.0
@@ -987,8 +989,8 @@ func _lantern(p: Vector2, h: float = 2.4) -> void:
 	var l := OmniLight3D.new()
 	l.position = base + Vector3(0, h + 0.1, 0)
 	l.light_color = BO.LAMP
-	l.light_energy = 1.4
-	l.omni_range = 8.0
+	l.light_energy = 0.9
+	l.omni_range = 7.0
 	l.shadow_enabled = true
 	b._geo.add_child(l)
 
