@@ -2,6 +2,8 @@
 # yaw/pitch/size_deg of hotspots, overlays and transition marks as seen from each viewpoint;
 # heading — world direction of the viewpoint's yaw 0 (clockwise from north); map — position on the zone map (0..1).
 # hotspots.yaml / viewpoints.yaml are rewritten from this file; data_build.py fails if they diverge.
+# The one hand edit allowed: `locked: true` on an anchor an artist placed on a painted panorama — the bake
+# then keeps its yaw/pitch/size_deg (tools/pano_bake.py apply_locks).
 generated_by: game/tools/render_panos.sh from game/art_src/slice01_blockout.tscn and house_blockout.tscn
 map:
   image: map_grounds
