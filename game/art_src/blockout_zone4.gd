@@ -107,6 +107,7 @@ func build_house() -> void:
 	build_garden()
 	_secretary_window()
 	_garden_lamps_house()
+	_gardengate_ajar()
 	_old_points()
 	_frames()
 	_viewpoints()
@@ -1045,6 +1046,43 @@ func _secretary_window() -> void:
 		b.obox(Vector3(17.06, y0 + (y1 - y0) * (k + 1) / 3.0, wz), Vector3(0.05, 0.04, wd), Basis(), fr)
 	b.box(Vector3(17.1, y0 - 0.12, wz), Vector3(0.16, 0.08, wd + 0.3), ws.lightened(0.06), 0.0, false)
 	b._obj = ""
+
+
+## VP-ALLEY-1: the garden gate ajar after GT-P08 (spec 5.5, QA r1 Н5). The point belongs to the zone 1 scene; the house
+## scene has the same street (blockout.gd builders), so the patch is rendered here from a marker that only
+## render_patches.gd reads (node PatchViewpoints — render_panos never renders it). The closed bars of blockout.gd
+## _garden_gate are hidden in the state, an open leaf (35° into the garden) replaces them.
+func _gardengate_ajar() -> void:
+	if not _want_patch("gardengate_ajar"):
+		return
+	var pv := Node3D.new()
+	pv.name = "PatchViewpoints"
+	b.add_child(pv)
+	var m := Marker3D.new()
+	m.name = "VP-ALLEY-1"
+	m.position = Vector3(0.0, b.h(0.0, -46.0) + BO.EYE, -46.0)
+	m.set_meta("heading", 0.0)
+	m.set_meta("interior", false)
+	m.set_meta("rooms", ["shell"])
+	pv.add_child(m)
+	var geo: Node3D = b.get_node("Geometry")
+	for c in geo.get_children():
+		if c is MeshInstance3D:
+			var p: Vector3 = (c as Node3D).position
+			if absf(p.x - 13.0) < 0.05 and p.y > 0.8 and p.y < 1.8 and p.z > -42.0 and p.z < -40.3:
+				_add_list_meta(c, "hide_for", ["state:gardengate_ajar"])
+	var prev: Node3D = b._geo
+	b._geo = geo
+	b.patch_begin("gardengate_ajar", ["VP-ALLEY-1"], [])
+	var hinge := Vector3(13.0, 0.0, -40.36)
+	var dir := Vector3(sin(deg_to_rad(35.0)), 0, -cos(deg_to_rad(35.0)))
+	for k in 8:
+		b.box(hinge + dir * (0.06 + k * 0.215) + Vector3(0, 0.95, 0), Vector3(0.03, 1.7, 0.03), BO.IRON, 0.0, false)
+	var mid := hinge + dir * 0.82
+	b.obox(mid + Vector3(0, 1.75, 0), Vector3(0.05, 0.06, 1.65), Basis(Vector3.UP, atan2(dir.x, dir.z)), _mat(BO.IRON))
+	b.obox(mid + Vector3(0, 0.2, 0), Vector3(0.04, 0.05, 1.65), Basis(Vector3.UP, atan2(dir.x, dir.z)), _mat(BO.IRON))
+	b.patch_end()
+	b._geo = prev
 
 
 ## House windows seen from VP-GARD-1 (5.3): the two library windows glow warm (the library is shown through them),

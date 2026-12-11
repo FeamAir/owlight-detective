@@ -106,6 +106,9 @@ func _run() -> void:
 	var vps := {}
 	for m in scene.get_node("Viewpoints").get_children():
 		vps[str(m.name)] = m
+	if scene.has_node("PatchViewpoints"):             # zone 1 points seen from the house scene for patches only
+		for m in scene.get_node("PatchViewpoints").get_children():   # (blockout_zone4.gd: VP-ALLEY-1, gardengate_ajar)
+			vps[str(m.name)] = m
 	var cus := {}
 	for m in scene.get_node("Closeups").get_children():
 		cus[str(m.name)] = m

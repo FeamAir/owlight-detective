@@ -10,7 +10,7 @@ patches:
   libdoor_ajar:  { when: gate.GT-P20, note: "П20: дверь библиотеки открыта ключом из часов — приоткрыта, в щели полоса библиотеки" }
   safe_open:     { when: solved.PZ-STUDY-04, note: "сейф открыт, пустая денежная шкатулка (обе точки кабинета)" }
   # --- зона 4 (slice-04-spec 5.5, 7.1): слои — каркас зоны 4 (blockout_zone4.gd, tools/render_patches.sh).
-  #   gardengate_ajar ждёт: точка VP-ALLEY-1 в сцене зоны 1 (blockout.gd) — не каркас зоны 4.
+  #   gardengate_ajar: VP-ALLEY-1 снимается из сцены дома (та же улица; маркер PatchViewpoints в blockout_zone4.gd).
   clock_20:      { when: { all: [ev.EV-AFTER-SUPPER, { not: gate.GT-P11 }, { not: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } }] },
                    clock: { values: EV-AFTER-SUPPER.clock, shows: "20:00" }, note: "после ужина часы бьют восемь" }
   clock_21:      { when: { all: [gate.GT-P11, { not: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } }] },
@@ -21,5 +21,5 @@ patches:
   orangery_open: { when: gate.GT-P11, note: "VP-LIV-1: дверь оранжереи открыта, в проёме — вид с VP-CONS-1; маслёнка и кочерга у двери" }
   orangery_lit:  { when: gate.GT-P11, note: "VP-GARD-1: лампа в оранжерее горит после GT-P11" }
   docdoor_ajar:  { when: gate.GT-P23, note: "VP-GAL-1: дверь доктора приоткрыта, в щели — вид с VP-DOC-1" }
-  # gardengate_ajar: { when: gate.GT-P08, note: "VP-ALLEY-1: калитка в сад приоткрыта" }
+  gardengate_ajar: { when: gate.GT-P08, note: "VP-ALLEY-1: калитка в сад приоткрыта" }
   din_after_supper: { when: ev.EV-AFTER-SUPPER, note: "VP-DIN-1: посуда убрана, одна неубранная чашка хозяина; карточки рассадки НЕ стираются (spec 9.7)" }
