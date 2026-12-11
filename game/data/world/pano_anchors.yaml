@@ -130,6 +130,41 @@ viewpoints:
       page: f1
       u: 0.12
       v: 0.5531
+  VP-CONS-1:
+    heading: 0.0
+    interior: true
+    map:
+      u: 0.5972
+      v: 0.0302
+    anchors:
+      HS-CONS-OUTDOOR:
+        yaw: 0.0
+        pitch: -9.5
+        size_deg: 34.0
+      HS-CONS-PALM:
+        yaw: 311.2
+        pitch: -22.7
+        size_deg: 20.7
+      HS-CONS-PIPES:
+        yaw: 152.6
+        pitch: -4.7
+        size_deg: 20.4
+      HS-CONS-PLANTS:
+        yaw: 260.8
+        pitch: -14.2
+        size_deg: 63.9
+      HS-CONS-PUMP:
+        yaw: 138.4
+        pitch: -18.8
+        size_deg: 14.7
+      exit:VP-CONS-1>VP-LIV-1:
+        yaw: 192.1
+        pitch: -24.0
+        size_deg: 21.7
+    floor:
+      page: f1
+      u: 0.2714
+      v: 0.0959
   VP-CORR-1:
     heading: 180.0
     interior: true
@@ -208,6 +243,41 @@ viewpoints:
       page: f1
       u: 0.2943
       v: 0.3327
+  VP-DOC-1:
+    heading: 270.0
+    interior: true
+    map:
+      u: 0.5583
+      v: 0.0849
+    anchors:
+      HS-DOC-BAG:
+        yaw: 305.9
+        pitch: -17.8
+        size_deg: 11.3
+      HS-DOC-DESK:
+        yaw: 21.8
+        pitch: -10.0
+        size_deg: 11.1
+      HS-DOC-KIT:
+        yaw: 340.4
+        pitch: -5.4
+        size_deg: 8.1
+      HS-DOC-SCALES:
+        yaw: 215.5
+        pitch: -9.9
+        size_deg: 11.8
+      HS-DOC-WINDOW:
+        yaw: 90.0
+        pitch: 4.4
+        size_deg: 25.9
+      exit:VP-DOC-1>VP-GAL-1:
+        yaw: 159.3
+        pitch: -24.2
+        size_deg: 18.0
+    floor:
+      page: f2
+      u: 0.203
+      v: 0.3
   VP-GAL-1:
     heading: 270.0
     interior: true
@@ -255,6 +325,10 @@ viewpoints:
         yaw: 264.0
         pitch: -7.0
         size_deg: 16.7
+      exit:VP-GAL-1>VP-DOC-1:
+        yaw: 48.4
+        pitch: -24.2
+        size_deg: 18.0
       exit:VP-GAL-1>VP-HALL-1:
         yaw: 151.1
         pitch: -24.2
@@ -267,6 +341,41 @@ viewpoints:
       page: f2
       u: 0.4818
       v: 0.46
+  VP-GARD-1:
+    heading: 0.0
+    interior: false
+    map:
+      u: 0.8194
+      v: -0.0377
+    anchors:
+      HS-GARD-GATE:
+        yaw: 0.0
+        pitch: -6.4
+        size_deg: 25.2
+      HS-GARD-PLAN:
+        yaw: 35.4
+        pitch: -3.8
+        size_deg: 9.8
+      exit:VP-GARD-1>VP-ALLEY-1:
+        yaw: 95.7
+        pitch: -24.2
+        size_deg: 18.0
+      exit:VP-GARD-1>VP-MAZE-C:
+        yaw: 0.0
+        pitch: -24.5
+        size_deg: 18.2
+      garden_library_windows:
+        yaw: 168.7
+        pitch: 10.6
+        size_deg: 34.3
+      garden_orangery:
+        yaw: 252.6
+        pitch: 3.8
+        size_deg: 17.6
+      maze_fork_1:
+        yaw: 0.0
+        pitch: -4.9
+        size_deg: 1.8
   VP-GATE-1:
     heading: 0.0
     interior: false
@@ -490,6 +599,10 @@ viewpoints:
         yaw: 358.5
         pitch: -7.7
         size_deg: 10.2
+      HS-KIT-PANTRY-IN:
+        yaw: 2.6
+        pitch: -4.2
+        size_deg: 8.3
       HS-KIT-SPICES:
         yaw: 289.0
         pitch: 1.1
@@ -592,6 +705,14 @@ viewpoints:
         yaw: 121.5
         pitch: -4.4
         size_deg: 21.0
+      NPC-LIV-CORD:
+        yaw: 55.3
+        pitch: -12.5
+        size_deg: 27.7
+      exit:VP-LIV-1>VP-CONS-1:
+        yaw: 195.9
+        pitch: -24.0
+        size_deg: 21.3
       exit:VP-LIV-1>VP-HALL-1:
         yaw: 286.1
         pitch: -24.2
@@ -600,6 +721,41 @@ viewpoints:
       page: f1
       u: 0.2314
       v: 0.2102
+  VP-MAZE-C:
+    heading: 0.0
+    interior: false
+    map:
+      u: 0.8194
+      v: -0.1698
+    anchors:
+      HS-MAZE-CHAPEL:
+        yaw: 0.0
+        pitch: 1.3
+        size_deg: 6.9
+      HS-MAZE-DIAL:
+        yaw: 0.0
+        pitch: -22.9
+        size_deg: 27.1
+      HS-MAZE-STATUES:
+        yaw: 79.7
+        pitch: 0.5
+        size_deg: 14.3
+      exit:VP-MAZE-C>VP-GARD-1:
+        yaw: 180.0
+        pitch: -24.5
+        size_deg: 18.2
+      maze_statue_n:
+        yaw: 0.0
+        pitch: 0.4
+        size_deg: 12.3
+      maze_statue_s:
+        yaw: 180.0
+        pitch: 0.6
+        size_deg: 17.7
+      maze_statue_w:
+        yaw: 280.3
+        pitch: 0.5
+        size_deg: 14.3
   VP-PATH-1:
     heading: 238.0
     interior: false
@@ -721,9 +877,9 @@ viewpoints:
         pitch: -7.7
         size_deg: 6.6
       HS-STUDY-TERRACE:
-        yaw: 142.4
-        pitch: -5.0
-        size_deg: 17.0
+        yaw: 139.3
+        pitch: -5.2
+        size_deg: 14.9
       exit:VP-STUDY-2>VP-STUDY-1:
         yaw: 194.0
         pitch: -24.0

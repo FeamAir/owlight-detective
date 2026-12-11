@@ -3,6 +3,20 @@
 # in the viewpoint's frame, angular size width_deg × height_deg (the overlay quad), anchor — NPC-* of npcs.yaml
 # (PROP-CAR-* — Martha's car, patches martha_car_gate / martha_car_porch). Shadow included in the sprite.
 sprites:
+- id: cord_liv
+  figure: fig_cord
+  anchor: NPC-LIV-CORD
+  vp: VP-LIV-1
+  image: cord_liv@VP-LIV-1
+  tap: true
+  yaw: 54.25
+  pitch: -11.66
+  width_deg: 17.33
+  height_deg: 34.82
+  dist: 3.3
+  px:
+  - 322
+  - 657
 - id: veronica_stairs
   figure: fig_veronica
   anchor: NPC-HALL-VER
@@ -37,56 +51,84 @@ sprites:
   vp: VP-HALL-1
   image: martha_hall@VP-HALL-1
   tap: true
-  yaw: 291.0
-  pitch: -14.62
-  width_deg: 13.92
-  height_deg: 33.55
+  yaw: 293.41
+  pitch: -13.93
+  width_deg: 18.74
+  height_deg: 34.94
   dist: 2.9
   px:
-  - 243
-  - 602
+  - 327
+  - 627
 - id: felix_corr
   figure: fig_felix
   anchor: NPC-CORR-FELIX
   vp: VP-CORR-1
   image: felix_corr@VP-CORR-1
   tap: false
-  yaw: 187.9
-  pitch: -12.71
-  width_deg: 12.66
-  height_deg: 32.94
+  yaw: 188.5
+  pitch: -14.62
+  width_deg: 24.6
+  height_deg: 36.76
   dist: 3.1
   px:
-  - 231
-  - 620
+  - 449
+  - 692
 - id: martha_corr
   figure: fig_martha
   anchor: NPC-CORR-MARTA
   vp: VP-CORR-1
   image: martha_corr@VP-CORR-1
   tap: true
-  yaw: 335.29
-  pitch: -24.98
-  width_deg: 23.6
-  height_deg: 56.93
+  yaw: 329.47
+  pitch: -23.8
+  width_deg: 35.23
+  height_deg: 59.28
   dist: 1.5
   px:
-  - 217
-  - 557
+  - 324
+  - 580
 - id: martha_kit
   figure: fig_martha
   anchor: NPC-KIT-MARTHA
   vp: VP-KIT-1
   image: martha_kit@VP-KIT-1
   tap: true
-  yaw: 300.88
-  pitch: -6.09
-  width_deg: 6.1
-  height_deg: 14.15
+  yaw: 301.61
+  pitch: -5.48
+  width_deg: 7.57
+  height_deg: 15.36
   dist: 7.0
   px:
-  - 145
-  - 339
+  - 180
+  - 368
+- id: julian_gal
+  figure: fig_julian
+  anchor: NPC-GAL-JULIAN
+  vp: VP-GAL-1
+  image: julian_gal@VP-GAL-1
+  tap: true
+  yaw: 264.0
+  pitch: -7.69
+  width_deg: 7.38
+  height_deg: 18.62
+  dist: 5.8
+  px:
+  - 176
+  - 447
+- id: julian_bil
+  figure: fig_julian
+  anchor: NPC-BIL-JULIAN
+  vp: VP-BIL-1
+  image: julian_bil@VP-BIL-1
+  tap: true
+  yaw: 345.42
+  pitch: -5.56
+  width_deg: 9.26
+  height_deg: 17.73
+  dist: 6.3
+  px:
+  - 220
+  - 424
 - id: martha_gate
   figure: fig_martha
   anchor: NPC-GATE
@@ -227,31 +269,3 @@ sprites:
   px:
   - 521
   - 485
-- id: julian_gal
-  figure: fig_julian
-  anchor: NPC-GAL-JULIAN
-  vp: VP-GAL-1
-  image: julian_gal@VP-GAL-1
-  tap: true
-  yaw: 264.0
-  pitch: -7.02
-  width_deg: 7.38
-  height_deg: 17.29
-  dist: 5.8
-  px:
-  - 176
-  - 415
-- id: julian_bil
-  figure: fig_julian
-  anchor: NPC-BIL-JULIAN
-  vp: VP-BIL-1
-  image: julian_bil@VP-BIL-1
-  tap: true
-  yaw: 345.42
-  pitch: -5.56
-  width_deg: 9.26
-  height_deg: 17.73
-  dist: 6.3
-  px:
-  - 220
-  - 424

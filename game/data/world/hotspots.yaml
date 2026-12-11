@@ -402,7 +402,7 @@ hotspots:
   # просто проход. Значок двери перед ней виден всегда (как с аллеи: dpitch −20).
   - id: HS-STUDY-TERRACE
     vp: VP-STUDY-2
-    pos: { yaw: 142.4, pitch: -5.0, size_deg: 17.0 }
+    pos: { yaw: 139.3, pitch: -5.2, size_deg: 14.9 }
     action: &terrace_door
       kind: door
       gate: GT-P19
@@ -877,7 +877,7 @@ hotspots:
   # --- гостевая доктора (5.1)
   - id: HS-DOC-DESK
     vp: VP-DOC-1
-    pos: { yaw: 292, pitch: -16, size_deg: 18 }
+    pos: { yaw: 21.8, pitch: -10, size_deg: 11.1 }
     action:
       kind: puzzle
       puzzle: PZ-DOC-01
@@ -888,7 +888,7 @@ hotspots:
     on_first: { line: DLG-DOCR-002, give: [DOC-CORD-JOURNAL, CL-BAG-HALL] }
   - id: HS-DOC-KIT
     vp: VP-DOC-1
-    pos: { yaw: 252, pitch: -12, size_deg: 14 }
+    pos: { yaw: 340.4, pitch: -5.4, size_deg: 8.1 }
     action:
       kind: puzzle
       puzzle: PZ-DOC-02
@@ -899,21 +899,21 @@ hotspots:
     on_first: { line: DLG-DOCR-005, lines: [DLG-CORD-031], give: [DOC-KIT-TABLE] }
   - id: HS-DOC-SCALES
     vp: VP-DOC-1
-    pos: { yaw: 125, pitch: -17, size_deg: 16 }
+    pos: { yaw: 215.5, pitch: -9.9, size_deg: 11.8 }
     action: { kind: puzzle, puzzle: ACT-DOC-SCALES }
     on_first: { line: DLG-DOCR-003 }
   - id: HS-DOC-BAG
     vp: VP-DOC-1
-    pos: { yaw: 215, pitch: -20, size_deg: 14 }
+    pos: { yaw: 305.9, pitch: -17.8, size_deg: 11.3 }
     action: { kind: line, line: DLG-DOCR-004, asset: cu_doc_bag }
   - id: HS-DOC-WINDOW
     vp: VP-DOC-1
-    pos: { yaw: 0, pitch: 2, size_deg: 16 }
+    pos: { yaw: 90, pitch: 4.4, size_deg: 25.9 }
     action: { kind: line, line: DLG-DOCR-006 }
   # --- оранжерея (5.2)
   - id: HS-CONS-PALM
     vp: VP-CONS-1
-    pos: { yaw: 311, pitch: -22, size_deg: 16 }
+    pos: { yaw: 311.2, pitch: -22.7, size_deg: 20.7 }
     action:
       kind: puzzle
       puzzle: PZ-CONS-02
@@ -923,17 +923,17 @@ hotspots:
         line: DLG-CONS-002
   - id: HS-CONS-PLANTS
     vp: VP-CONS-1
-    pos: { yaw: 330, pitch: -8, size_deg: 60 }
+    pos: { yaw: 260.8, pitch: -14.2, size_deg: 63.9 }
     action: { kind: closeup, asset: cu_cons_plants }
     on_first: { line: DLG-CONS-003 }
   - id: HS-CONS-PIPES
     vp: VP-CONS-1
-    pos: { yaw: 153, pitch: -4, size_deg: 18 }
+    pos: { yaw: 152.6, pitch: -4.7, size_deg: 20.4 }
     action: { kind: puzzle, puzzle: PZ-CONS-03 }
     on_first: { line: DLG-CONS-005, give: [DOC-CONS-SCHEDULE], autosnap: { all: SNAP-CONS-PIPES } }
   - id: HS-CONS-PUMP
     vp: VP-CONS-1
-    pos: { yaw: 140, pitch: -25, size_deg: 14 }
+    pos: { yaw: 138.4, pitch: -18.8, size_deg: 14.7 }
     action:
       kind: line
       line: DLG-CONS-007
@@ -947,13 +947,13 @@ hotspots:
     action: { kind: line, line: DLG-CONS-004 }
   - id: HS-CONS-OUTDOOR
     vp: VP-CONS-1
-    pos: { yaw: 0, pitch: -4, size_deg: 14 }
+    pos: { yaw: 0, pitch: -9.5, size_deg: 34 }
     badge: hand
     action: { kind: line, line: DLG-CONS-006 }
   # --- вход в лабиринт (5.3); калитка лабиринта — выход VP-GARD-1 → VP-MAZE-C за GT-MAZE (viewpoints.yaml)
   - id: HS-GARD-PLAN
     vp: VP-GARD-1
-    pos: { yaw: 22, pitch: -5, size_deg: 15 }   # spec ~15°: at 15° the maze-gate mark (0°) takes the whole zone
+    pos: { yaw: 35.4, pitch: -3.8, size_deg: 9.8 }   # spec ~15°: at 15° the maze-gate mark (0°) takes the whole zone
     action:
       kind: closeup
       asset: cu_gard_plan
@@ -970,16 +970,16 @@ hotspots:
   # --- центр лабиринта (5.4): только мир и вопросы акта III
   - id: HS-MAZE-DIAL
     vp: VP-MAZE-C
-    pos: { yaw: 0, pitch: -25, size_deg: 16 }
+    pos: { yaw: 0, pitch: -22.9, size_deg: 27.1 }
     action: { kind: line, line: DLG-MAZE-010 }
     on_first: { question: Q-GNOMON }
   - id: HS-MAZE-STATUES
     vp: VP-MAZE-C
-    pos: { yaw: 90, pitch: 2, size_deg: 14 }
+    pos: { yaw: 79.7, pitch: 0.5, size_deg: 14.3 }
     action: { kind: line, line: DLG-MAZE-011 }
     on_first: { question: Q-STATUES }
   - id: HS-MAZE-CHAPEL
     vp: VP-MAZE-C
-    pos: { yaw: 0, pitch: 5, size_deg: 10 }
+    pos: { yaw: 0, pitch: 1.3, size_deg: 6.9 }
     action: { kind: line, line: DLG-MAZE-012 }
     on_first: { question: Q-CHAPEL }

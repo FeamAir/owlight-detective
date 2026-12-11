@@ -238,7 +238,7 @@ viewpoints:
     interior: true
     first_entry_line: DLG-DOCR-001
     exits:
-      - { to: VP-GAL-1, yaw: 69, pitch: -24.2, icon: door, label_key: exit.to_gallery, bend: true }
+      - { to: VP-GAL-1, yaw: 159.3, pitch: -24.2, icon: door, label_key: exit.to_gallery, bend: true }
     hotspots: [HS-DOC-DESK, HS-DOC-KIT, HS-DOC-SCALES, HS-DOC-BAG, HS-DOC-WINDOW]
   - id: VP-CONS-1
     location: LOC-CONS
@@ -247,7 +247,7 @@ viewpoints:
     interior: true
     first_entry_line: DLG-CONS-001
     exits:
-      - { to: VP-LIV-1, yaw: 192, pitch: -24.2, icon: door, label_key: exit.to_living }
+      - { to: VP-LIV-1, yaw: 192.1, pitch: -24, icon: door, label_key: exit.to_living }
     hotspots: [HS-CONS-PALM, HS-CONS-PLANTS, HS-CONS-PIPES, HS-CONS-PUMP, HS-CONS-BENCH, HS-CONS-OUTDOOR]
   - id: VP-GARD-1
     location: LOC-GARD
@@ -256,8 +256,8 @@ viewpoints:
     entry_yaw: 0
     first_entry_line: DLG-GARD-001
     exits:
-      - { to: VP-ALLEY-1, yaw: 141, pitch: -16.6, icon: outdoor, label_key: exit.to_alley }
-      - { to: VP-MAZE-C, yaw: 0, pitch: -16.6, icon: outdoor, label_key: exit.to_maze, gate: GT-MAZE,
+      - { to: VP-ALLEY-1, yaw: 95.7, pitch: -24.2, icon: outdoor, label_key: exit.to_alley }
+      - { to: VP-MAZE-C, yaw: 0, pitch: -24.5, icon: outdoor, label_key: exit.to_maze, gate: GT-MAZE,
           on_locked: { line: DLG-GARD-002, lines: [DLG-GARD-002B, DLG-GARD-002C] } }
     hotspots: [HS-GARD-PLAN]
   - id: VP-MAZE-C
@@ -267,5 +267,5 @@ viewpoints:
     entry_yaw: 0
     first_entry_line: DLG-MAZE-001
     exits:
-      - { to: VP-GARD-1, yaw: 180, pitch: -16.6, icon: outdoor, label_key: exit.back_to_gate }
+      - { to: VP-GARD-1, yaw: 180, pitch: -24.5, icon: outdoor, label_key: exit.back_to_gate }
     hotspots: [HS-MAZE-DIAL, HS-MAZE-STATUES, HS-MAZE-CHAPEL]

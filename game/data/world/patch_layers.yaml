@@ -30,6 +30,63 @@ patches:
       image: clock_19_at_cu_hall_clock
       px: [110, 117]
       rect: [0.4612, 0.1403, 0.0688, 0.1625]
+  clock_20:
+    shown_in:
+    - height_deg: 2.82
+      image: clock_20_at_VP-HALL-1
+      pitch: 4.31
+      px: [147, 135]
+      vp: VP-HALL-1
+      width_deg: 3.07
+      yaw: 359.79
+    - closeup: cu_hall_clock
+      image: clock_20_at_cu_hall_clock
+      px: [110, 104]
+      rect: [0.4612, 0.1417, 0.0688, 0.1444]
+  clock_21:
+    shown_in:
+    - height_deg: 2.73
+      image: clock_21_at_VP-HALL-1
+      pitch: 4.34
+      px: [146, 130]
+      vp: VP-HALL-1
+      width_deg: 3.07
+      yaw: 359.79
+    - closeup: cu_hall_clock
+      image: clock_21_at_cu_hall_clock
+      px: [110, 100]
+      rect: [0.4612, 0.1431, 0.0688, 0.1389]
+  clock_22:
+    shown_in:
+    - height_deg: 2.73
+      image: clock_22_at_VP-HALL-1
+      pitch: 4.34
+      px: [146, 130]
+      vp: VP-HALL-1
+      width_deg: 3.07
+      yaw: 359.79
+    - closeup: cu_hall_clock
+      image: clock_22_at_cu_hall_clock
+      px: [110, 100]
+      rect: [0.4612, 0.1431, 0.0688, 0.1389]
+  din_after_supper:
+    shown_in:
+    - height_deg: 1.72
+      image: din_after_supper_at_VP-DIN-1
+      pitch: -7.77
+      px: [119, 82]
+      vp: VP-DIN-1
+      width_deg: 2.5
+      yaw: 358.94
+  docdoor_ajar:
+    shown_in:
+    - height_deg: 29.34
+      image: docdoor_ajar_at_VP-GAL-1
+      pitch: -4.46
+      px: [419, 1408]
+      vp: VP-GAL-1
+      width_deg: 8.93
+      yaw: 49.12
   libdoor_ajar:
     shown_in:
     - height_deg: 24.51
@@ -39,6 +96,24 @@ patches:
       vp: VP-HALL-1
       width_deg: 11.16
       yaw: 336.76
+  orangery_open:
+    shown_in:
+    - height_deg: 70.54
+      image: orangery_open_at_VP-LIV-1
+      pitch: -8.58
+      px: [698, 1600]
+      vp: VP-LIV-1
+      width_deg: 32.9
+      yaw: 194.66
+  pantry_open:
+    shown_in:
+    - height_deg: 25.86
+      image: pantry_open_at_VP-KIT-1
+      pitch: -6.68
+      px: [503, 1241]
+      vp: VP-KIT-1
+      width_deg: 10.65
+      yaw: 358.75
   safe_open:
     shown_in:
     - height_deg: 15.44
