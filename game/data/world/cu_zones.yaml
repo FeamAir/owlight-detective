@@ -417,8 +417,7 @@ cu_liv_orangery:
 cu_maze_chapel:
   size: [1600, 720]
   zones:
-    chapel: {x: 0.27, y: 0.0, w: 0.46, h: 0.4417}
-    statues: {x: 0.3844, y: 0.0, w: 0.2313, h: 1.0}
+    chapel: {x: 0.2112, y: 0.0, w: 0.5775, h: 0.8944}
 cu_maze_dial:
   size: [1600, 720]
   zones:

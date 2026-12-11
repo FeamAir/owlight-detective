@@ -107,6 +107,7 @@ func _run() -> void:
 			var v: Node3D = vps[vp_id]
 			if interior:
 				Panos.show_for_view(scene, vp_id, v.get_meta("rooms", []))
+				_geo_show(scene, false)            # show_for_view switches tagged meshes back on: not in the figure pass
 			else:
 				Panos._toggle(f, vp_id)            # art pilot 01: a model figure on some viewpoints only
 			var painted: bool = vp_id in Blockout.PAINTED_VPS

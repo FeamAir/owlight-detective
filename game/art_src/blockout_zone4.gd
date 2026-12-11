@@ -200,17 +200,6 @@ func _remove_box(parent: Node, center: Vector3, size: Vector3) -> int:
 
 
 func _add_list_meta(n: Node, key: String, vals: Array) -> void:
-	# a mesh gets a wrapper node carrying the list: render_people.gd hides every mesh for its figure pass and then
-	# show_for_view would switch a tagged mesh back on (it would land in the sprite of a figure in front of it)
-	if n is GeometryInstance3D and not n.has_meta(key) and n.get_parent() != null:
-		var par := n.get_parent()
-		var w := Node3D.new()
-		w.name = "z4w_" + str(n.name)
-		par.add_child(w)
-		par.move_child(w, n.get_index())
-		par.remove_child(n)
-		w.add_child(n)
-		n = w
 	var cur: Array = n.get_meta(key, [])
 	for v in vals:
 		if not (v in cur):
