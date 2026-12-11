@@ -96,6 +96,15 @@ patches:
       vp: VP-HALL-1
       width_deg: 11.16
       yaw: 336.76
+  orangery_lit:
+    shown_in:
+    - height_deg: 0.81
+      image: orangery_lit_at_VP-GARD-1
+      pitch: -0.33
+      px: [51, 63]
+      vp: VP-GARD-1
+      width_deg: 0.66
+      yaw: 247.57
   orangery_open:
     shown_in:
     - height_deg: 70.54
