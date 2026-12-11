@@ -1041,6 +1041,11 @@ func _garden_lamps_house() -> void:
 	if _want_patch("orangery_lit"):
 		b._room("orangery")
 		b.patch_begin("orangery_lit", ["VP-GARD-1"], [])
+		# the bench lamp seen from the garden through the glass: its shade glowing and the warm light in the panes
+		var bl := Vector3(-5.05, F + 0.53, -88.2)
+		b.cyl(bl, 0.05, 0.16, BO.LAMP, false, 10).material_override = _mat(BO.LAMP, 2.6)
+		b._omni(bl + Vector3(-0.2, 0.4, 0.0), H_WARM, 1.6, 6.0, false)
+		b._omni(Vector3(-7.0, F + 2.6, -86.5), H_WARM, 0.45, 6.0, false)
 		b.patch_end()
 
 

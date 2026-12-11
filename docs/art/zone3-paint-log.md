@@ -354,6 +354,50 @@
 | 346 | 12-11 19:47 | `fal-ai/flux/dev` | z3 p4: текстура julrug | 1 | 0.038 | 19.813 | ok → tx_julrug/ (1 файл.) |
 | 347 | 12-11 19:47 | `fal-ai/flux/dev` | z3 p4: текстура galrunner | 1 | 0.025 | 19.838 | ok → tx_galrunner/ (1 файл.) |
 | 348 | 12-11 19:47 | `fal-ai/flux/dev` | z3 p4: текстура bilrug | 1 | 0.038 | 19.876 | ok → tx_bilrug/ (1 файл.) |
+| 349 | 12-11 20:16 | `fal-ai/flux-pro/kontext` | z3 p4 gal: вид 180 (Kontext) | 1 | 0.040 | 19.916 | ok → KV_180/ (1 файл.) |
+| 350 | 12-11 20:16 | `fal-ai/flux-pro/kontext` | z3 p4 gal: вид 240 (Kontext) | 1 | 0.040 | 19.956 | ok → KV_240/ (1 файл.) |
+| 351 | 12-11 20:16 | `fal-ai/flux-pro/kontext` | z3 p4 gal: вид 0 (Kontext) | 1 | 0.040 | 19.996 | ok → KV_0/ (1 файл.) |
+| 352 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 gal: вид 60 (Kontext) | 1 | 0.040 | 20.036 | ok → KV_60/ (1 файл.) |
+| 353 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 gal: вид 300 (Kontext) | 1 | 0.040 | 20.076 | ok → KV_300/ (1 файл.) |
+| 354 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 gal: вид 120 (Kontext) | 1 | 0.040 | 20.116 | ok → KV_120/ (1 файл.) |
+| 355 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 jul: вид 90 (Kontext) | 1 | 0.040 | 20.156 | ok → KV_90/ (1 файл.) |
+| 356 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 jul: вид 270 (Kontext) | 1 | 0.040 | 20.196 | ok → KV_270/ (1 файл.) |
+| 357 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 jul: вид 330 (Kontext) | 1 | 0.040 | 20.236 | ok → KV_330/ (1 файл.) |
+| 358 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 jul: вид 30 (Kontext) | 1 | 0.040 | 20.276 | ok → KV_30/ (1 файл.) |
+| 359 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 jul: вид 150 (Kontext) | 1 | 0.040 | 20.316 | ok → KV_150/ (1 файл.) |
+| 360 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 jul: вид 210 (Kontext) | 1 | 0.040 | 20.356 | ok → KV_210/ (1 файл.) |
+| 361 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 bil: вид 60 (Kontext) | 1 | 0.040 | 20.396 | ok → KV_60/ (1 файл.) |
+| 362 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 bil: вид 240 (Kontext) | 1 | 0.040 | 20.436 | ok → KV_240/ (1 файл.) |
+| 363 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 bil: вид 300 (Kontext) | 1 | 0.040 | 20.476 | ok → KV_300/ (1 файл.) |
+| 364 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 bil: вид 180 (Kontext) | 1 | 0.040 | 20.516 | ok → KV_180/ (1 файл.) |
+| 365 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 bil: вид 0 (Kontext) | 1 | 0.040 | 20.556 | ok → KV_0/ (1 файл.) |
+| 366 | 12-11 20:17 | `fal-ai/flux-pro/kontext` | z3 p4 bil: вид 120 (Kontext) | 1 | 0.040 | 20.596 | ok → KV_120/ (1 файл.) |
+| 367 | 12-11 20:18 | `fal-ai/flux-pro/kontext` | z3 p4 jul: тест материалов 270 | 1 | 0.040 | 20.636 | ok → KT_270/ (1 файл.) |
+| 368 | 12-11 20:18 | `fal-ai/flux-pro/kontext` | z3 p4 bil: тест материалов 300 | 1 | 0.040 | 20.676 | ok → KT_300/ (1 файл.) |
+| 369 | 12-11 20:18 | `fal-ai/flux-pro/kontext` | z3 p4 gal: тест материалов 300 | 1 | 0.040 | 20.716 | ok → KT_300/ (1 файл.) |
+| 370 | 12-11 20:18 | `fal-ai/flux-pro/kontext` | z3 p4 gal: материалы 60 | 1 | 0.040 | 20.756 | ok → KM_60/ (1 файл.) |
+| 371 | 12-11 20:18 | `fal-ai/flux-pro/kontext` | z3 p4 gal: материалы 0 | 1 | 0.040 | 20.796 | ok → KM_0/ (1 файл.) |
+| 372 | 12-11 20:18 | `fal-ai/flux-pro/kontext` | z3 p4 gal: материалы 180 | 1 | 0.040 | 20.836 | ok → KM_180/ (1 файл.) |
+| 373 | 12-11 20:18 | `fal-ai/flux-pro/kontext` | z3 p4 gal: материалы 120 | 1 | 0.040 | 20.876 | ok → KM_120/ (1 файл.) |
+| 374 | 12-11 20:18 | `fal-ai/flux-pro/kontext` | z3 p4 gal: материалы 240 | 1 | 0.040 | 20.916 | ok → KM_240/ (1 файл.) |
+| 375 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 jul: материалы 150 | 1 | 0.040 | 20.956 | ok → KM_150/ (1 файл.) |
+| 376 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 jul: материалы 330 | 1 | 0.040 | 20.996 | ok → KM_330/ (1 файл.) |
+| 377 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 jul: материалы 90 | 1 | 0.040 | 21.036 | ok → KM_90/ (1 файл.) |
+| 378 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 jul: материалы 30 | 1 | 0.040 | 21.076 | ok → KM_30/ (1 файл.) |
+| 379 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 jul: материалы 210 | 1 | 0.040 | 21.116 | ok → KM_210/ (1 файл.) |
+| 380 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 bil: материалы 0 | 1 | 0.040 | 21.156 | ok → KM_0/ (1 файл.) |
+| 381 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 bil: материалы 60 | 1 | 0.040 | 21.196 | ok → KM_60/ (1 файл.) |
+| 382 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 bil: материалы 120 | 1 | 0.040 | 21.236 | ok → KM_120/ (1 файл.) |
+| 383 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 bil: материалы 240 | 1 | 0.040 | 21.276 | ok → KM_240/ (1 файл.) |
+| 384 | 12-11 20:19 | `fal-ai/flux-pro/kontext` | z3 p4 bil: материалы 180 | 1 | 0.040 | 21.316 | ok → KM_180/ (1 файл.) |
+| 385 | 12-11 20:20 | `fal-ai/flux-pro/kontext` | z3 p4 jul: добавить 210 | 1 | 0.040 | 21.356 | ok → KA_210/ (1 файл.) |
+| 386 | 12-11 20:20 | `fal-ai/flux-pro/kontext` | z3 p4 gal: добавить 300 | 1 | 0.040 | 21.396 | ok → KA_300/ (1 файл.) |
+| 387 | 12-11 20:20 | `fal-ai/flux-pro/kontext` | z3 p4 gal: добавить 120 | 1 | 0.040 | 21.436 | ok → KA_120/ (1 файл.) |
+| 388 | 12-11 20:20 | `fal-ai/flux-pro/kontext` | z3 p4 jul: добавить 270 | 1 | 0.040 | 21.476 | ok → KA_270/ (1 файл.) |
+| 389 | 12-11 20:20 | `fal-ai/flux-pro/kontext` | z3 p4 bil: добавить 180 | 1 | 0.040 | 21.516 | ok → KA_180/ (1 файл.) |
+| 390 | 12-11 20:20 | `fal-ai/flux-pro/kontext` | z3 p4 bil: добавить 300 | 1 | 0.040 | 21.556 | ok → KA_300/ (1 файл.) |
+| 391 | 12-11 20:20 | `fal-ai/flux-pro/kontext` | z3 p4 bil: добавить 120 | 1 | 0.040 | 21.596 | ok → KA_120/ (1 файл.) |
+| 392 | 12-11 20:20 | `fal-ai/flux-pro/kontext` | z3 p4 bil: добавить 60 | 1 | 0.040 | 21.636 | ok → KA_60/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 
