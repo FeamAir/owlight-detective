@@ -1045,6 +1045,9 @@ def check_patch_layers(d: dict, rep: Report) -> None:
                 rep.err(f"{w}: image {sh.get('image')} missing (tools/render_patches.sh)")
             if "vp" in sh and sh["vp"] not in d["viewpoints"]:
                 rep.err(f"{w}: unknown viewpoint {sh['vp']}")
+            # QA zone 4: a panorama layer is placed through the camera it was rendered with (PanoMath.cam_frame)
+            if "vp" in sh and not all(k in (sh.get("cam") or {}) for k in ("yaw", "pitch", "tx", "ty", "rect")):
+                rep.err(f"{w} @ {sh['vp']}: no cam (yaw, pitch, tx, ty, rect) — re-run tools/render_patches.sh")
             if "closeup" in sh and not (GAME_DIR / "assets" / "cu" / f"{sh['closeup']}.jpg").exists():
                 rep.err(f"{w}: close-up {sh['closeup']} has no picture (tools/render_closeups.sh)")
 

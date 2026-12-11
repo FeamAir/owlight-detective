@@ -607,14 +607,15 @@ static func draw_lock_icon(ci: CanvasItem, ip: Vector2, kind: String, k: float, 
 ## instead of being stretched as one flat quad (round 6b); its corners stay where the flat quad had them. A vertex counts only on screen within one screen size —
 ## cells reach past the edge, but nothing lands at the ~1e5 px where triangles break (М9); cells with such a vertex
 ## are skipped. {"points", "uvs", "indices", "top": screen point of the image's top centre or null}.
-func sprite_mesh(cy: float, cp: float, w: float, h: float, grow_up: float = 1.0) -> Dictionary:
+func sprite_mesh(cy: float, cp: float, w: float, h: float, grow_up: float = 1.0, frame: Dictionary = {}) -> Dictionary:
 	var nx := SPRITE_GRID.x
 	var ny := SPRITE_GRID.y
 	var margin := maxf(size.x, size.y)
 	var pts := PackedVector2Array()
 	var uvs := PackedVector2Array()
 	var ok: Array[bool] = []
-	var fr := PanoMath.sprite_frame(cy, cp, w, h, grow_up)
+	# a patch layer brings the camera it was rendered with (PanoMath.cam_frame); figures and items the corner quad
+	var fr := frame if not frame.is_empty() else PanoMath.sprite_frame(cy, cp, w, h, grow_up)
 	var pv := projection()
 	for j in ny + 1:
 		for i in nx + 1:
@@ -650,7 +651,7 @@ func _draw_figure(f: Dictionary, marks: bool = true) -> void:
 	var q := PackedVector2Array()
 	var top_v: Variant = null
 	if tex != null:
-		var m := sprite_mesh(float(f["yaw"]), float(f["pitch"]), float(f["width_deg"]), h, breathe)
+		var m := sprite_mesh(float(f["yaw"]), float(f["pitch"]), float(f["width_deg"]), h, breathe, f.get("frame", {}))
 		var idx: PackedInt32Array = m["indices"]
 		if idx.is_empty():
 			return

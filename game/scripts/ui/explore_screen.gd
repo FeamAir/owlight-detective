@@ -382,7 +382,9 @@ func _set_figures(vp_id: String) -> void:
 			continue
 		figs.push_front({"id": "PATCH:" + str(P["id"]), "tex": _tex_cache[ppath], "yaw": float(P["yaw"]), "pitch": float(P["pitch"]),
 			"width_deg": float(P["width_deg"]), "height_deg": float(P["height_deg"]), "talk": false, "alpha": 1.0,
-			"breathe": false, "phase": 0.0, "dialog": ""})
+			"breathe": false, "phase": 0.0, "dialog": "",
+			# placed through the camera it was rendered with (QA zone 4: the corner quad drifted on wide layers)
+			"frame": PanoMath.cam_frame(P["cam"]) if P.has("cam") else {}})
 	pano.figures = figs + _anim_figs
 	pano.hotspots = pano.hotspots + zones
 

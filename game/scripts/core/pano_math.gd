@@ -237,6 +237,22 @@ static func sprite_frame(yaw: float, pitch: float, w: float, h: float, grow_up: 
 	return {"basis": bas, "m": m}
 
 
+## Frame of a patch layer by the camera it was rendered with (patch_layers.yaml `cam`, tools/render_patches.sh): a
+## pinhole aimed at (yaw, pitch), tangents of its half fov tx / ty, the layer a crop rect [u0, v0, u1, v1] of its
+## picture. Exact for any width — the corner quad of sprite_frame drifts up to 3° on wide layers (QA zone 4: the
+## dinner table doubled). Same {"basis", "m"} as sprite_frame (an affine m), read by sprite_dir.
+static func cam_frame(cam: Dictionary) -> Dictionary:
+	var bas := Basis.looking_at(dir_from(float(cam["yaw"]), float(cam["pitch"])), Vector3.UP)
+	var r: Array = cam["rect"]
+	var tx := float(cam["tx"])
+	var ty := float(cam["ty"])
+	var u0 := float(r[0])
+	var v0 := float(r[1])
+	var m := PackedFloat64Array([2.0 * (float(r[2]) - u0) * tx, 0.0, (2.0 * u0 - 1.0) * tx,
+		0.0, -2.0 * (float(r[3]) - v0) * ty, (1.0 - 2.0 * v0) * ty, 0.0, 0.0])
+	return {"basis": bas, "m": m}
+
+
 ## Direction of the image point uv ((0, 0) top-left … (1, 1) bottom-right) of a sprite_frame.
 static func sprite_dir(frame: Dictionary, uv: Vector2) -> Vector3:
 	var m: PackedFloat64Array = frame["m"]

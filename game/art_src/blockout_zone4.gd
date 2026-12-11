@@ -1066,21 +1066,35 @@ func _gardengate_ajar() -> void:
 	m.set_meta("rooms", ["shell"])
 	pv.add_child(m)
 	var geo: Node3D = b.get_node("Geometry")
-	for c in geo.get_children():
-		if c is MeshInstance3D:
-			var p: Vector3 = (c as Node3D).position
-			if absf(p.x - 13.0) < 0.05 and p.y > 0.8 and p.y < 1.8 and p.z > -42.0 and p.z < -40.3:
-				_add_list_meta(c, "hide_for", ["state:gardengate_ajar"])
 	var prev: Node3D = b._geo
 	b._geo = geo
 	b.patch_begin("gardengate_ajar", ["VP-ALLEY-1"], [])
-	var hinge := Vector3(13.0, 0.0, -40.36)
+	# QA zone4 r1 (artist): the painted gate of pan_alley_n1_day stands lower than the blockout one — the leaf spans
+	# yaw 110…115°, pitch −3…−11° there (the blockout gate: +1…−6°). The ajar leaf is drawn where the painting has
+	# the gate: the gate the painting implies (hinge at yaw 115° on the x = 13 line, 1.33 m leaf to yaw 110°, bottom
+	# at −11°, 1.97 m tall), opened 35° into the garden, then scaled ×0.5 towards the eye — the same picture, but in
+	# front of the blockout ground (the real-size one would be under it). The blockout's own gate is left alone (the
+	# painting has nothing there). A layer for the artist to repaint, not a world object.
+	var eye: Vector3 = m.position
+	var sc := 0.5
+	var hz := -46.0 + 13.0 / -tan(deg_to_rad(115.0))
+	var hd := Vector2(13.0, hz + 46.0).length()
+	var bot := eye.y - hd * tan(deg_to_rad(11.0))
+	var tall := hd * (tan(deg_to_rad(11.0)) - tan(deg_to_rad(3.0)))
+	var hinge := Vector3(13.0, bot, hz)
 	var dir := Vector3(sin(deg_to_rad(35.0)), 0, -cos(deg_to_rad(35.0)))
+	var leaf := 1.33
+	var to := func(q: Vector3) -> Vector3: return eye + (q - eye) * sc
+	var rb := Basis(Vector3.UP, atan2(dir.x, dir.z))
+	var bars: Array[MeshInstance3D] = []
 	for k in 8:
-		b.box(hinge + dir * (0.06 + k * 0.215) + Vector3(0, 0.95, 0), Vector3(0.03, 1.7, 0.03), BO.IRON, 0.0, false)
-	var mid := hinge + dir * 0.82
-	b.obox(mid + Vector3(0, 1.75, 0), Vector3(0.05, 0.06, 1.65), Basis(Vector3.UP, atan2(dir.x, dir.z)), _mat(BO.IRON))
-	b.obox(mid + Vector3(0, 0.2, 0), Vector3(0.04, 0.05, 1.65), Basis(Vector3.UP, atan2(dir.x, dir.z)), _mat(BO.IRON))
+		var q: Vector3 = hinge + dir * (0.05 + k * (leaf - 0.1) / 7.0) + Vector3(0, tall * 0.5, 0)
+		bars.append(b.box(to.call(q), Vector3(0.03, tall, 0.03) * sc, BO.IRON, 0.0, false))
+	for ry in [tall - 0.06, 0.12]:
+		var q2: Vector3 = hinge + dir * (leaf * 0.5) + Vector3(0, ry, 0)
+		bars.append(b.obox(to.call(q2), Vector3(0.05, 0.06, leaf) * sc, rb, _mat(BO.IRON)))
+	for mi in bars:
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	b.patch_end()
 	b._geo = prev
 
