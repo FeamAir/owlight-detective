@@ -334,6 +334,8 @@
 | 326 | 12-11 13:43 | `fal-ai/flux/dev` | lib p3: текстура oakboards | 1 | 0.025 | 18.854 | ok → tx_oakboards/ (1 файл.) |
 | 327 | 12-11 13:43 | `fal-ai/flux/dev` | lib p3: текстура flock | 1 | 0.025 | 18.879 | ok → tx_flock/ (1 файл.) |
 | 328 | 12-11 13:43 | `fal-ai/flux/dev` | lib p3: текстура rugcalm | 1 | 0.038 | 18.917 | ok → tx_rugcalm/ (1 файл.) |
+| 329 | 12-11 13:44 | `fal-ai/esrgan` | zone3 p3: ESRGAN x4 текстуры rugcalm | 1 | 0.010 | 18.927 | ok → tx_rugcalm4/ (1 файл.) |
+| 330 | 12-11 13:44 | `fal-ai/esrgan` | zone3 p3: ESRGAN x4 текстуры runner | 1 | 0.010 | 18.937 | ok → tx_runner4/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 

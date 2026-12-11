@@ -754,28 +754,18 @@ PZ-CONS-03:   # подобрать окончательно позже; сего
       A: [1, 2, 3]
       B: [4, 5, 6]
       C: [7, 8, 9]
-  easy:
-    dots: [1, 6, 8]
-    valve_plants: [1, 6, 8]
+  easy:   # v0.4: два правила «чёт/нечет», полная схема 12 вентилей; сегодня 15 → нечётные 3, 8; ветка B закрыта
     rules:
-      1: {kind: odd}
+      1: {kind: even}
       2: {kind: even}
-      3:
-        kind: days
-        days: [2, 12]
-      4:
-        kind: days
-        days: [10, 20]
-      5:
-        kind: days
-        days: [1]
-      6: {kind: multiple, k: 5}
+      3: {kind: odd}
+      4: {kind: even}
+      5: {kind: even}
+      6: {kind: even}
       7: {kind: even}
-      8: {kind: multiple, k: 3}
-      9:
-        kind: days
-        days: [4, 24]
-    answer: [A, B, C, '1', '6', '8']
+      8: {kind: odd}
+      9: {kind: even}
+    answer: [A, C, '3', '8']
   normal:
     rules:
       1: {kind: odd}

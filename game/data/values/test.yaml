@@ -1034,28 +1034,18 @@ PZ-CONS-03:   # [ТЕСТ]; сегодня 15-е (сюжет); ветка A — 
       A: [1, 2, 3]
       B: [4, 5, 6]
       C: [7, 8, 9]
-  easy:
-    dots: [2, 5, 7]
-    valve_plants: [2, 5, 7]
+  easy:   # v0.4: два правила «чёт/нечет», полная схема 12 вентилей; сегодня 15 → нечётные 2, 5; ветка C закрыта
     rules:
       1: {kind: even}
       2: {kind: odd}
-      3:
-        kind: days
-        days: [1]
-      4:
-        kind: days
-        days: [10, 20, 30]
-      5: {kind: multiple, k: 5}
-      6:
-        kind: days
-        days: [1]
-      7: {kind: odd}
+      3: {kind: even}
+      4: {kind: even}
+      5: {kind: odd}
+      6: {kind: even}
+      7: {kind: even}
       8: {kind: even}
-      9:
-        kind: days
-        days: [3, 9, 21]
-    answer: [A, B, C, '2', '5', '7']
+      9: {kind: even}
+    answer: [A, B, '2', '5']
   normal:
     rules:
       1: {kind: even}

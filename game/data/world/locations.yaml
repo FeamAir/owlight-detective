@@ -14,9 +14,11 @@ locations:
   - { id: LOC-BIL,   name_key: loc.bil,   map: { page: f1, node: bil },   lighting: [day] }
   - { id: LOC-GAL,   name_key: loc.gal,   map: { page: f2, node: gal },   lighting: [day] }
   - { id: LOC-JUL,   name_key: loc.jul,   map: { page: f2, node: jul },   lighting: [day] }
-  # zone 4 (slice-04 4.1, 4.5): the doctor's room — page f2; the orangery — f1 (an annex of the drawing room); the
-  #   maze entrance and centre — the grounds page until the «Сад» sheet exists (spec 4.5, spec v0.4 — question to the LD)
-  - { id: LOC-DOC,   name_key: loc.doc,   map: { page: f2, node: doc },   lighting: [day] }
-  - { id: LOC-CONS,  name_key: loc.cons,  map: { page: f1, node: orangery }, lighting: [day] }
-  - { id: LOC-GARD,  name_key: loc.gard,  map: { page: grounds, node: gard }, lighting: [dusk] }
-  - { id: LOC-MAZE,  name_key: loc.maze,  map: { page: grounds, node: maze }, lighting: [dusk] }
+  # zone 4 (slice-04 4.1, 4.5): the doctor's room — page f2; the orangery — f1 (an annex of the drawing room); the maze
+  #   entrance and centre — the «Сад» sheet (spec 4.5; v0.4 of the LD). engine: map.page is set when the second
+  #   programmer's render puts the viewpoint on that floor plan (data_build: «on map page … but not on the floor plan»);
+  #   until then page_after_render says where it goes and the map shows the grounds sheet without a mark.
+  - { id: LOC-DOC,   name_key: loc.doc,   map: { node: doc, page_after_render: f2 },       lighting: [day] }
+  - { id: LOC-CONS,  name_key: loc.cons,  map: { node: orangery, page_after_render: f1 },  lighting: [day] }
+  - { id: LOC-GARD,  name_key: loc.gard,  map: { node: gard, page_after_render: garden },  lighting: [dusk] }
+  - { id: LOC-MAZE,  name_key: loc.maze,  map: { node: maze, page_after_render: garden },  lighting: [dusk] }
