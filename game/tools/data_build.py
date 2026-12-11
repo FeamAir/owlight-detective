@@ -561,7 +561,8 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
         for hid in vp.get("hotspots", []):
             hs = d["hotspots"].get(hid)
             if hs:
-                cmp(f"hotspot {hid}", hs.get("pos", {}), anc.get(hid))
+                # a twin of the same thing on another viewpoint names the scene's anchor (anchor: HS-STUDY-TERRACE)
+                cmp(f"hotspot {hid}", hs.get("pos", {}), anc.get(hs.get("anchor") or hid))
     for hid, hs in d["hotspots"].items():
         for vf in hs.get("visible_from", []) or []:
             if vf.get("vp") in vps:

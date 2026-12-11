@@ -193,16 +193,19 @@ def set_nums(line: str, vals: dict) -> str:
 
 def rewrite_hotspots(text: str, anchors: dict) -> tuple[str, int]:
     out, n = [], 0
-    cur_id = cur_vp = None
+    cur_id = cur_vp = cur_anchor = None
     for line in text.splitlines(keepends=True):
         m = re.match(r"\s*- id:\s*(HS-[\w-]+)", line)
         if m:
-            cur_id, cur_vp = m.group(1), None
+            cur_id, cur_vp, cur_anchor = m.group(1), None, None
         m = re.match(r"\s*vp:\s*(VP-[\w-]+)", line)
         if m and cur_id:
             cur_vp = m.group(1)
+        m = re.match(r"\s*anchor:\s*(HS-[\w-]+)", line)     # a twin zone names the scene's anchor
+        if m and cur_id:
+            cur_anchor = m.group(1)
         if cur_id and cur_vp and re.match(r"\s*pos:\s*\{", line):
-            a = anchors.get(cur_vp, {}).get(cur_id)
+            a = anchors.get(cur_vp, {}).get(cur_anchor or cur_id)
             if a:
                 new = set_nums(line, {"yaw": a["yaw"], "pitch": a["pitch"], "size_deg": a["size_deg"]})
                 n += new != line

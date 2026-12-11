@@ -390,17 +390,28 @@ hotspots:
       - when: {flag: ev.EV-ZONE3-ENTER}
         kind: line
         line: DLG-STUDY-100
+  # Терраса (П19), решение директора 11.12 (заменяет 06.12 «только через VP-STUDY-2»): одна и та же стеклянная
+  # дверь с обеих точек кабинета. Одно касание: DLG-STUDY-016, GT-P19 открыт и сразу выход на VP-ALLEY-1; дальше —
+  # просто проход. Значок двери перед ней виден всегда (как с аллеи: dpitch −20).
   - id: HS-STUDY-TERRACE
     vp: VP-STUDY-2
     pos: { yaw: 139.3, pitch: -5.2, size_deg: 14.9 }
-    action:
+    action: &terrace_door
       kind: door
       gate: GT-P19
       line: DLG-STUDY-016
+      to: VP-ALLEY-1
       states:
       - when: {flag: gate.GT-P19}
         kind: move
         to: VP-ALLEY-1
+    mark: &terrace_mark {dyaw: 0, dpitch: -20, icon: door, label_key: exit.to_terrace}
+  - id: HS-STUDY-TERRACE-1                 # та же дверь с VP-STUDY-1; якорь — HS-STUDY-TERRACE этой точки
+    vp: VP-STUDY-1
+    anchor: HS-STUDY-TERRACE
+    pos: { yaw: 132.6, pitch: -6.2, size_deg: 18 }
+    action: *terrace_door
+    mark: *terrace_mark
   - id: HS-STUDY-ADJDOOR
     vp: VP-STUDY-1                         # v2.1-B.5 (север)
     pos: { yaw: 295.5, pitch: -4, size_deg: 9.7 }

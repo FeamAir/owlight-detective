@@ -497,7 +497,8 @@ def hotspot_vps() -> dict:
     out: dict = {}
     for h in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("hotspots") or []:
         vs = {h.get("vp")} | {x.get("vp") for x in h.get("visible_from") or []}
-        out[h["id"]] = {x for x in vs if x}
+        # a twin zone (anchor: HS-…) is the same thing seen from another viewpoint
+        out.setdefault(h.get("anchor") or h["id"], set()).update(x for x in vs if x)
     return out
 
 

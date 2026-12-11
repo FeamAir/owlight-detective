@@ -425,9 +425,11 @@ func test_house_study_door_and_terrace() -> void:
 	var r2 := Interactions.use_exit(st2, ex)
 	eq([r2["kind"], r2["to"]], ["door_open", "VP-STUDY-1"], "the mark opens with the key too")
 	check(st2.gate_open("GT-P18") and not st2.inventory.has("IT-STUDY-KEY"), "gate open, the key used up (consumed_by)")
-	# terrace: first tap opens it, then it is a passage to the drive; from the drive into the alcove arch (v2.1-B.2)
+	# terrace (director 11.12): ONE tap — DLG-STUDY-016, the door opens and Clara is out on the drive; then a passage;
+	# from the drive into the alcove arch (v2.1-B.2)
 	var t1 := Interactions.tap_hotspot(st, "HS-STUDY-TERRACE")
-	eq([t1["kind"], t1["to"], t1["lines"]], ["door_open", "", ["DLG-STUDY-016"]], "first tap: DLG-STUDY-016, the door opens")
+	eq([t1["kind"], t1["to"], t1["lines"]], ["door_open", "VP-ALLEY-1", ["DLG-STUDY-016"]],
+		"one tap: DLG-STUDY-016, the door opens and leads out")
 	check(st.gate_open("GT-P19"), "П19 opened from inside")
 	for ln in t1["lines"]:
 		st.set_flag("line." + str(ln))
@@ -506,3 +508,35 @@ func test_item_cards_have_pictures() -> void:
 	for hid in ["HS-LIV-POKER", "HS-LIV-MIRROR", "HS-ALLEY-BARREL", "HS-ALLEY-TOWERDOOR", "HS-GATE-WEATHERLOG"]:
 		check(data.item_card(hid).is_empty(), "%s: no card (take / close-up / door / document)" % hid)
 	check(n >= 10, "zones 1–2 have their cards (%d)" % n)
+
+
+## Director 11.12 (owner: «раньше нажималась»): the terrace door is the same door from both study viewpoints —
+## VP-STUDY-1 has it (the twin on the scene's anchor HS-STUDY-TERRACE), one tap opens П19 and leads out, and a door
+## mark stands in front of it on both points, before and after it is opened.
+func test_terrace_door_from_both_study_points() -> void:
+	for vp in ["VP-STUDY-1", "VP-STUDY-2"]:
+		var st := new_state("normal")
+		st.give("GT-P18")
+		st.vp = vp
+		var hid := ""
+		for h in data.viewpoint(vp).get("hotspots", []):
+			if str(h).begins_with("HS-STUDY-TERRACE"):
+				hid = str(h)
+		check(hid != "", "%s: a terrace door zone" % vp)
+		var tg := Interactions.pano_targets(st, vp)
+		var zone: Array = tg["hotspots"].filter(func(t: Dictionary) -> bool: return t["id"] == hid)
+		check(zone.size() == 1, "%s: the zone is active" % vp)
+		var mark: Array = tg["exits"].filter(func(e: Dictionary) -> bool: return str(e.get("hotspot", "")) == hid)
+		check(mark.size() == 1 and mark[0]["icon"] == "door", "%s: a door mark before it is opened" % vp)
+		if mark.size() == 1 and zone.size() == 1:
+			check(absf(float(mark[0]["pitch"]) - (float(zone[0]["pitch"]) - 20.0)) < 0.01, "%s: the mark in front of the door (dpitch −20)" % vp)
+		var r := Interactions.tap_hotspot(st, hid)
+		eq([r["kind"], r["to"], r["lines"]], ["door_open", "VP-ALLEY-1", ["DLG-STUDY-016"]], "%s: one tap opens and leads out" % vp)
+		check(st.gate_open("GT-P19"), "%s: П19 open" % vp)
+		var tg2 := Interactions.pano_targets(st, vp)
+		check(tg2["exits"].any(func(e: Dictionary) -> bool: return str(e.get("hotspot", "")) == hid), "%s: the mark stays after" % vp)
+		var r2 := Interactions.tap_hotspot(st, hid)
+		eq([r2["kind"], r2["to"]], ["move", "VP-ALLEY-1"], "%s: then a passage" % vp)
+	var tw := data.hotspot("HS-STUDY-TERRACE-1")
+	check(str(tw.get("anchor", "")) == "HS-STUDY-TERRACE", "the twin names the scene's anchor")
+	eq([float(tw["pos"]["yaw"]), float(tw["pos"]["pitch"])], [132.6, -6.2], "the twin sits on the VP-STUDY-1 door anchor")

@@ -735,16 +735,11 @@ func _house_walk() -> void:
 		if not step[1].is_empty():
 			await _look(main._screen, str(step[0]).to_lower().replace("vp-", ""), step[1])
 			await _house_closeups(main._screen, str(step[0]))
-	# the terrace from inside: first tap opens, the second goes out to the drive
-	main._screen._on_tapped({"type": "hotspot", "id": "HS-STUDY-TERRACE"})
-	await create_timer(1.0).timeout
-	_expect(g.state.gate_open("GT-P19"), "terrace opened from inside")
-	main._screen._sub_queue.clear()
-	main._screen._sub_time = 0.001
-	g.state.set_flag("line." + str(g.data.hotspot("HS-STUDY-TERRACE")["action"]["line"]))   # heard (the subtitle was skipped)
+	# the terrace from inside (director 11.12): one tap opens it and goes out to the drive
 	main._screen._on_tapped({"type": "hotspot", "id": "HS-STUDY-TERRACE"})
 	await create_timer(1.5).timeout
-	_expect(g.state.vp == "VP-ALLEY-1", "out through the terrace to the drive: %s" % g.state.vp)
+	_expect(g.state.gate_open("GT-P19"), "terrace opened from inside")
+	_expect(g.state.vp == "VP-ALLEY-1", "one tap: out through the terrace to the drive: %s" % g.state.vp)
 	g.delete_save()
 
 

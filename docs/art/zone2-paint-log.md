@@ -504,6 +504,7 @@
 | 496 | 12-11 12:59 | `fal-ai/flux-general/inpainting` | Р10 VP-STUDY-2 вид yaw 75 pitch 2 (v1) | 1 | 0.079 | 30.460 | ok → v1.d/ (1 файл.) |
 | 497 | 12-11 13:01 | `fal-ai/flux-general/inpainting` | Р10 VP-STUDY-2 вид yaw 160 pitch -4 (v2) | 1 | 0.079 | 30.539 | ok → v2.d/ (1 файл.) |
 | 498 | 12-11 13:02 | `fal-ai/flux-pro/kontext` | Р10 STUDY-2: убрать призрак кресла, пятна на стене (Kontext) | 1 | 0.040 | 30.579 | ok → kv2a/ (1 файл.) |
+| 499 | 12-11 13:05 | `fal-ai/flux-general/inpainting` | Р10 VP-STUDY-2 вид yaw 149 pitch 9 (wtop) | 1 | 0.079 | 30.658 | ok → wtop.d/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
