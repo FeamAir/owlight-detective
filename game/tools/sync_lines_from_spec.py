@@ -16,6 +16,8 @@ A UI key that strings.yaml already defines keeps its zone-1 text; a difference i
 
 Zone 3: docs/levels/slice-03-texts.md the same way → game/data/lines/lines_zone3.yaml, game/data/ui/strings_zone3.yaml
         (IDs and keys that zones 1–2 already own are skipped and reported if the text differs).
+Zone 4: docs/levels/slice-04-texts.md («## 1. Ужин» … «## 13. Строки интерфейса») → lines_zone4.yaml,
+        strings_zone4.yaml (zones 1–3 own their IDs and keys). First run: `--zone 4`; after that «all» includes it.
 
 Usage:
     python3 game/tools/sync_lines_from_spec.py            # rewrite the YAML
@@ -45,7 +47,7 @@ PARAM_RE = re.compile(r"\{([a-z_]+)\}")
 FIELD_ORDER = ("line_id", "speaker_id", "emotion", "style", "status", "params",
                "template_ru", "template_en", "text_ru", "text_en", "audio_ru", "audio_en", "note")
 SPEAKERS = {"МАРТА": "MARTHA", "ВЕРОНИКА": "VERONICA", "ФЕЛИКС": "FELIX", "ЮЛИАН": "JULIAN", "КЛАРА": "CLARA",
-            "ТАРН": "TARN", "ГОЛОС ЗА ДВЕРЬЮ": "IDA"}
+            "ТАРН": "TARN", "ГОЛОС ЗА ДВЕРЬЮ": "IDA", "ДОКТОР": "DOCTOR"}
 EMOTIONS = ("calm", "thoughtful", "surprised", "neutral", "guarded", "upset", "smile", "angry")
 HEADER = """\
 # Все реплики, мысли, подсказки, показ логики и реакции на ошибку (решение №11).
@@ -412,46 +414,88 @@ def sync_strings(dry: bool) -> int:
     return 0
 
 
-# ---------------------------------------------------------------- zone 3
+# ---------------------------------------------------------------- zones 3, 4 (one routine)
 
 LINES3 = ROOT / "game" / "data" / "lines" / "lines_zone3.yaml"
 STRINGS3 = ROOT / "game" / "data" / "ui" / "strings_zone3.yaml"
 HEADER3 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I»", "зоны 3 «Вечер дня 1: библиотека, галерея, Юлиан»") \
     .replace("slice-02-texts.md", "slice-03-texts.md")
 HEADER_S3 = HEADER_S2.replace("зоны 2", "зоны 3").replace("slice-02-texts.md", "slice-03-texts.md")
+TEXTS4 = ROOT / "docs" / "levels" / "slice-04-texts.md"
+LINES4 = ROOT / "game" / "data" / "lines" / "lines_zone4.yaml"
+STRINGS4 = ROOT / "game" / "data" / "ui" / "strings_zone4.yaml"
+HEADER4 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I»", "зоны 4 «Ужин, доктор, ночь 1»") \
+    .replace("slice-02-texts.md", "slice-04-texts.md")
+HEADER_S4 = HEADER_S2.replace("зоны 2", "зоны 4").replace("slice-02-texts.md", "slice-04-texts.md")
+
+# Zone n ≥ 3: texts file, the body with the line tables (from the first section to «## 13. Строки интерфейса»),
+# output files, headers. The earlier zones' files own their IDs and keys (a repeat is skipped and reported).
+LATER_ZONES = {
+    "3": {"texts": TEXTS3, "first": "## 1. Вход и вечер", "lines": LINES3, "strings": STRINGS3,
+          "header": HEADER3, "header_s": HEADER_S3, "title": "slice-03-texts"},
+    "4": {"texts": TEXTS4, "first": "## 1. Ужин", "lines": LINES4, "strings": STRINGS4,
+          "header": HEADER4, "header_s": HEADER_S4, "title": "slice-04-texts"},
+}
 
 
-def zone3_lines() -> dict[str, tuple[str, str, str]]:
-    """Every line table of slice-03-texts.md (sections 1–12). DLG-SUP-001 is a sound without a line («—»): the
-    subtitle is the key sfx.supper_bell (texts 6.4), so it is not a line."""
-    text = TEXTS3.read_text(encoding="utf-8")
-    body = section(text, "## 1. Вход и вечер", "## 13. Строки интерфейса")
-    return parse_rows_ctx(body)
+def _zone_body(z: str) -> str:
+    text = LATER_ZONES[z]["texts"].read_text(encoding="utf-8")
+    # headings at a line start: the texts' own rules (section 0) quote these headings in running text
+    return section(text, "\n" + LATER_ZONES[z]["first"], "\n## 13. Строки интерфейса")
 
 
-def zone3_strings() -> dict[str, tuple[str, str]]:
-    text = TEXTS3.read_text(encoding="utf-8")
+def zone_lines(z: str) -> dict[str, tuple[str, str, str]]:
+    """Every line table of the zone's texts (sections 1–12). Zone 3: DLG-SUP-001 is a sound without a line («—»):
+    the subtitle is the key sfx.supper_bell (texts 6.4), so it is not a line."""
+    return parse_rows_ctx(_zone_body(z))
+
+
+def zone_strings(z: str) -> dict[str, tuple[str, str]]:
+    text = LATER_ZONES[z]["texts"].read_text(encoding="utf-8")
     return {k: (TEST_MARK.sub("", ru), TEST_MARK.sub("", en)) for k, ru, en in _key_tables(text)}
 
 
-def sync_zone3(dry: bool) -> int:
-    if not TEXTS3.exists():
+def zone3_lines() -> dict[str, tuple[str, str, str]]:
+    return zone_lines("3")
+
+
+def zone3_strings() -> dict[str, tuple[str, str]]:
+    return zone_strings("3")
+
+
+def _earlier(z: str) -> tuple[list[Path], list[Path]]:
+    """Line and string files of the zones before z."""
+    lines, strings = [LINES, LINES2], [STRINGS, STRINGS2]
+    for k in sorted(LATER_ZONES):
+        if k < z:
+            lines.append(LATER_ZONES[k]["lines"])
+            strings.append(LATER_ZONES[k]["strings"])
+    return lines, strings
+
+
+def sync_zone(z: str, dry: bool) -> int:
+    cfg = LATER_ZONES[z]
+    if not cfg["texts"].exists():
         return 0
-    z3 = zone3_lines()
+    lines_path, strings_path = cfg["lines"], cfg["strings"]
+    earlier = f"1–{int(z) - 1}"
+    zl = zone_lines(z)
+    line_files, string_files = _earlier(z)
     owned: dict[str, tuple] = {}
-    for path in (LINES, LINES2):
+    for path in line_files:
         for e in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("lines", []) if path.exists() else []:
             owned[e["line_id"]] = (e.get("text_ru"), e.get("text_en"))
-    old3 = (yaml.safe_load(LINES3.read_text(encoding="utf-8")) or {}).get("lines", []) if LINES3.exists() else []
-    index3 = {e["line_id"]: e for e in old3}
+    old_l = (yaml.safe_load(lines_path.read_text(encoding="utf-8")) or {}).get("lines", []) \
+        if lines_path.exists() else []
+    index = {e["line_id"]: e for e in old_l}
     changed, added, repeated = [], [], []
-    out3: list[dict] = []
-    for line_id, (ru, en, ctx) in z3.items():
+    out: list[dict] = []
+    for line_id, (ru, en, ctx) in zl.items():
         if line_id in owned:
             if owned[line_id] != (ru, en):
                 repeated.append(line_id)
             continue
-        e = index3.get(line_id)
+        e = index.get(line_id)
         if e is None:
             e = {"line_id": line_id, **meta_from_context(ctx), "status": "approved",
                  "text_ru": None, "text_en": None, "audio_ru": None, "audio_en": None}
@@ -459,25 +503,29 @@ def sync_zone3(dry: bool) -> int:
             added.append(line_id)
         elif _set_text(e, ru, en):
             changed.append(line_id)
-        out3.append(e)
-    gone = [e for e in old3 if e["line_id"] not in z3]
-    out3.extend(gone)
-    print(f"zone 3 (slice-03-texts → lines_zone3.yaml): {len(z3)} lines; changed {len(changed)}, added {len(added)}")
+        out.append(e)
+    gone = [e for e in old_l if e["line_id"] not in zl]
+    out.extend(gone)
+    print(f"zone {z} ({cfg['title']} → {lines_path.name}): {len(zl)} lines; changed {len(changed)}, "
+          f"added {len(added)}")
     if repeated:
-        print("  ID of zones 1–2 with another text (zone 1–2 text kept; writer to align):", ", ".join(repeated))
+        print(f"  ID of zones {earlier} with another text (zone {earlier} text kept; writer to align):",
+              ", ".join(repeated))
     if gone:
         print("  no longer in the texts (kept, check):", ", ".join(e["line_id"] for e in gone))
-    if not dry and (changed or added or not LINES3.exists()):
-        _write_lines(LINES3, HEADER3, out3)
-        print(f"wrote {LINES3.relative_to(ROOT)}")
+    if not dry and (changed or added or not lines_path.exists()):
+        _write_lines(lines_path, cfg["header"], out)
+        print(f"wrote {lines_path.relative_to(ROOT)}")
     # UI strings
-    z3s = zone3_strings()
-    base = dict((yaml.safe_load(STRINGS.read_text(encoding="utf-8")) or {}).get("strings", {}))
-    if STRINGS2.exists():
-        base.update((yaml.safe_load(STRINGS2.read_text(encoding="utf-8")) or {}).get("strings", {}))
-    old = (yaml.safe_load(STRINGS3.read_text(encoding="utf-8")) or {}).get("strings", {}) if STRINGS3.exists() else {}
+    zs = zone_strings(z)
+    base: dict = {}
+    for path in string_files:
+        if path.exists():
+            base.update((yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("strings", {}))
+    old = (yaml.safe_load(strings_path.read_text(encoding="utf-8")) or {}).get("strings", {}) \
+        if strings_path.exists() else {}
     block, differ, changed_s = [], [], []
-    for key, (ru, en) in z3s.items():
+    for key, (ru, en) in zs.items():
         ru_t, en_t = ru.replace("\\n", "\n"), en.replace("\\n", "\n")
         if key in base:
             if base[key].get("ru") != ru_t or base[key].get("en") != en_t:
@@ -487,21 +535,25 @@ def sync_zone3(dry: bool) -> int:
             changed_s.append(key)
         pad = max(1, 24 - len(key) - 1)
         block.append(f"  {key}:{' ' * pad}{{ ru: {_yaml_str(ru)}, en: {_yaml_str(en)} }}")
-    removed = [k for k in old if k not in z3s]
-    print(f"zone 3 UI strings (slice-03-texts → strings_zone3.yaml): {len(z3s)} keys; written {len(block)} "
+    removed = [k for k in old if k not in zs]
+    print(f"zone {z} UI strings ({cfg['title']} → {strings_path.name}): {len(zs)} keys; written {len(block)} "
           f"(new or changed {len(changed_s)})")
     if differ:
-        print("  key of zones 1–2 with another text (kept there; writer to align):", ", ".join(differ))
-    if dry or (not changed_s and not removed and STRINGS3.exists()):
+        print(f"  key of zones {earlier} with another text (kept there; writer to align):", ", ".join(differ))
+    if dry or (not changed_s and not removed and strings_path.exists()):
         return 0
-    out = HEADER_S3 + "strings:\n" + "\n".join(block) + "\n"
-    parsed = yaml.safe_load(out)["strings"]
-    for key, (ru, en) in z3s.items():
+    text_out = cfg["header_s"] + "strings:\n" + "\n".join(block) + "\n"
+    parsed = yaml.safe_load(text_out)["strings"]
+    for key, (ru, en) in zs.items():
         if key in parsed and parsed[key] != {"ru": ru.replace("\\n", "\n"), "en": en.replace("\\n", "\n")}:
-            raise SystemExit(f"strings_zone3: {key} does not round-trip")
-    STRINGS3.write_text(out, encoding="utf-8")
-    print(f"wrote {STRINGS3.relative_to(ROOT)}")
+            raise SystemExit(f"{strings_path.name}: {key} does not round-trip")
+    strings_path.write_text(text_out, encoding="utf-8")
+    print(f"wrote {strings_path.relative_to(ROOT)}")
     return 0
+
+
+def sync_zone3(dry: bool) -> int:
+    return sync_zone("3", dry)
 
 
 def canon_line_ids() -> set[str]:
@@ -509,22 +561,28 @@ def canon_line_ids() -> set[str]:
     ids = set(zone1_lines())
     if TEXTS2.exists():
         ids |= set(zone2_lines())
-    if TEXTS3.exists():
-        ids |= set(zone3_lines())
+    for z, cfg in LATER_ZONES.items():
+        # zone 4 joins the canon once its lines file exists (the first `--zone 4` run, after spec v0.3)
+        if cfg["texts"].exists() and (z == "3" or cfg["lines"].exists()):
+            ids |= set(zone_lines(z))
     return ids
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--zone", choices=("1", "2", "3", "all"), default="all")
+    ap.add_argument("--zone", choices=("1", "2", "3", "4", "all"), default="all")
     args = ap.parse_args()
-    zones = {"1", "2", "3"} if args.zone == "all" else {args.zone}
-    rc = sync_lines(zones - {"3"}, args.dry_run) if zones - {"3"} else 0
+    # «all» = zones 1–3, and zone 4 only once lines_zone4.yaml exists: the first zone-4 run is an explicit
+    # `--zone 4`, after the level designer's spec v0.3 (coordinator, 11.12)
+    zones = ({"1", "2", "3"} | ({"4"} if LINES4.exists() else set())) if args.zone == "all" else {args.zone}
+    early = zones - set(LATER_ZONES)
+    rc = sync_lines(early, args.dry_run) if early else 0
     if "2" in zones:
         rc = rc or sync_strings(args.dry_run)
-    if "3" in zones:
-        rc = rc or sync_zone3(args.dry_run)
+    for z in sorted(LATER_ZONES):
+        if z in zones:
+            rc = rc or sync_zone(z, args.dry_run)
     return rc
 
 

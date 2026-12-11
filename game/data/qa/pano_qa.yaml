@@ -169,3 +169,39 @@ zones:
           кабинет v3 (06.12): пейзаж в золочёной раме на северной стене над сейфом (VP-STUDY-1, курс 256°); в
           пятно попадает и тёмный предмет на сейфе под рамой
     accepted: []
+  zone3:
+    # Зона 3 (slice-03-spec v0.3): второй этаж и библиотека. Предметы — obj_id каркаса (art_src/blockout_house.gd,
+    # _library / _billiard / _gallery / _julian_room); obj_id «desk» есть и в библиотеке, и у Юлиана — поэтому
+    # предмет ограничен своей точкой (vps).
+    viewpoints: [VP-LIB-1, VP-GAL-1, VP-JUL-1, VP-BIL-1]
+    touch: true
+    flat: true
+    objects:
+      - {id: lib_plates, obj_id: [plate_1, plate_2, plate_3, plate_4, plate_5, plate_6, plate_7, plate_8, plate_9,
+                                  plate_10, plate_11, plate_12], vps: [VP-LIB-1]}   # латунные номера шкафов
+      - {id: lib_desk, obj_id: desk, vps: [VP-LIB-1]}
+      - {id: lectern, obj_id: lectern}
+      - {id: billiard_table, obj_id: table}
+      - {id: score_board, obj_id: board}
+      - {id: rules, obj_id: rules}
+      - {id: cue_rack, obj_id: rack}
+      - {id: stairhead, obj_id: stairhead}
+      - {id: portraits, obj_id: portraits}
+      - {id: plaque_box, obj_id: plaque_box}
+      - {id: tarn_portrait, obj_id: tarn}
+      - {id: hatch, obj_id: hatch}
+      - {id: cuckoo, obj_id: cuckoo}
+      - {id: julian_door, obj_id: door}
+      - {id: julian_case, obj_id: case}
+      - {id: julian_stand, obj_id: stand}
+      - {id: julian_desk, obj_id: desk, vps: [VP-JUL-1]}
+      # виды через проём: комната-сосед целиком, сравнение точки с проёмом и точки внутри
+      - {id: room_lib, silhouette: false, mesh_paths: [Geometry/Room_lib/]}
+      - {id: room_bil, silhouette: false, mesh_paths: [Geometry/Room_bil/]}
+      - {id: room_gal, silhouette: false, mesh_paths: [Geometry/Room_gal/]}
+      - {id: room_jul, silhouette: false, mesh_paths: [Geometry/Room_jul/]}
+    # Каркас до росписи: панорамы зоны 3 из коммита a6546a2 («zone 3 blockout fixes», последний чистый каркас перед
+    # первым проходом художника 9f08c7d). Папка локальная: git show a6546a2:game/assets/pano/pan_<lib|gal|jul|bil>_n1_day.jpg
+    ref_dir: builds/zone3-blockout/ref
+    decor_frames: []
+    accepted: []
