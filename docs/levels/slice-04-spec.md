@@ -780,7 +780,7 @@ VP-MAZE-C стоит в (9; −108): на 1,3 м южнее часов, чтоб
 | Пропусков | 13 (12, если `fact.julian.evening` не известен) | 17 (16) | 18 (17) |
 | Верных фишек (разных) | 13: `played_alone`, 00:30, `safe_money`, `empty`, `slept_from_ten`, `in_orangery`, `doctor`, `veronica`, `doctor_gen`, `deep_sleep_dose`, `in_hall`, `anyone`, `about_night` | 16: Л + `did_not_see`, `fr`, `how_house_built` (00:30 — дважды) | 17: Н + 20:50 |
 | Ложных | 6: `iou`, `tarn_asleep`, `in_billiard`, `ida`, `only_doctor`, 23:10 | 17: Л + `uncle_early`, `slam`, `led_him`, `in_drawing`, `julian`, `tarn_gen`, `in_his_room`, `at`, `garden`, `about_drops`, 21:30 | все 21 словесная ложная + 23:10, 21:30, 22:15 = 24 |
-| **Фишек в пуле** | **19** (18) | **33** (32) | **41** (40) |
+| **Фишек в пуле** | **19** (18) | **33** (31) | **41** (39) |
 | Проверка | по пропуску | по абзацу | по абзацу |
 
 В скобках — без `played_alone` и `uncle_early`/пропуска `jul_said` (правило ниже). Прежние числа 10 / 18 / 24 (v0.3) неверны: они не покрывали пропуски текстов.

@@ -20,7 +20,7 @@ fi
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 CU_DIR="$GAME_DIR/assets/cu"
-HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_ photo_ cu_lib_ cu_gal_ cu_jul_ cu_bil_)
+HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_ photo_ cu_lib_ cu_gal_ cu_jul_ cu_bil_ cu_doc_ cu_cons_ cu_gard_ cu_maze_)
 if_stale=0
 only=""
 cu_only=""
@@ -34,9 +34,9 @@ for a in "$@"; do
 done
 
 src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/render_closeups.gd")
-src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_closeups.gd")
+src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_closeups.gd")
 out_slice01() { ls "$CU_DIR"/cu_{gate,alley,pier}_*.jpg 2>/dev/null; }
-out_house() { ls "$CU_DIR"/cu_{hall,corr,liv,din,kit,study,lib,gal,jul,bil}_*.jpg "$CU_DIR"/photo_*.jpg "$GAME_DIR/data/world/cu_zones.yaml" 2>/dev/null; }
+out_house() { ls "$CU_DIR"/cu_{hall,corr,liv,din,kit,study,lib,gal,jul,bil,doc,cons,gard,maze}_*.jpg "$CU_DIR"/photo_*.jpg "$GAME_DIR/data/world/cu_zones.yaml" 2>/dev/null; }
 
 stale() {
   local srcs="src_$1[@]" newest oldest outs

@@ -46,9 +46,9 @@ done
 
 # scene → sources and the panoramas it produces
 src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/render_panos.gd")
-src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_panos.gd")
+src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_panos.gd")
 out_slice01() { ls "$GAME_DIR"/assets/pano/pan_{gate,alley,path,pier}_*.jpg 2>/dev/null; }
-out_house() { ls "$GAME_DIR"/assets/pano/pan_{hall,corr,liv,din,kit,study,lib,gal,jul,bil}_*.jpg "$GAME_DIR/data/world/floorplan_f1.json" 2>/dev/null; }
+out_house() { ls "$GAME_DIR"/assets/pano/pan_{hall,corr,liv,din,kit,study,lib,gal,jul,bil,doc,cons,gard,maze}_*.jpg "$GAME_DIR/data/world/floorplan_f1.json" 2>/dev/null; }
 
 stale() {   # scene
   local srcs="src_$1[@]" newest oldest outs
