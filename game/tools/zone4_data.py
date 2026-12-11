@@ -749,6 +749,15 @@ def check_maze01(d, rep, prof, vals) -> None:
             rep.err(f"{w}: {inv} inverted signs, values say {v.get('inverted_dead_ends')}")
         if lvl != "hard" and inv:
             rep.err(f"{w}: inverted signs on {lvl} (only hard)")
+        # the legend (QA К1, texts v1.2 doc.maze.legend.*): rows «{n} — {sign}» only on easy, the first signs of the way;
+        # normal / hard — no rows, the numbers come from the «Знаки» page (CL-SIGNS-1/2, check_graph4)
+        rows = v.get("legend_rows")
+        if not isinstance(rows, list):
+            rep.err(f"{w}: no legend_rows (a list; [] — no rows)")
+        elif lvl == "easy" and (not rows or rows != seq[:len(rows)]):
+            rep.err(f"{w}: legend_rows {rows} must be the first signs of the sequence {seq}")
+        elif lvl != "easy" and rows:
+            rep.err(f"{w}: legend_rows {rows} — on {lvl} the legend has no rows (director, QA К1)")
 
 
 def check_cons02(d, rep, prof, vals) -> None:
@@ -944,6 +953,30 @@ def check_lines(d, rep) -> None:
                 rep.err(f"{lid}: mentions «{bad}» (spec 11.2 п. 9)")
 
 
+# What zones 1–3 leave at the start of zone 4 (the graph below starts from it).
+START4 = ("ev.EV-ZONE4-ENTER", "ev.EV-SUPPER", "ev.EV-AFTER-SUPPER", "IT-SEDIMENT-JAR", "IT-POKER",
+          "IT-OIL-CAN", "gate.GT-P08", "GT-P08", "CL-SIGNS-1", "CL-SIGNS-2", "PZ-LIB-01", "PZ-JUL-01",
+          "EV-JCONF", "ev.EV-JCONF", "solved.PZ-LIB-01", "solved.PZ-JUL-01")
+
+
+def check_start_clues4(d, rep) -> None:
+    """The clues the zone 4 graph takes as given (START4 — the «Знаки» page CL-SIGNS-1/2 for MAZE-01, QA К1) are sure by
+    the end of zone 3: a mandatory node of zones 1–3 unlocks the clue or needs it (the graphs of those zones prove
+    the mandatory nodes reachable)."""
+    for c in (x for x in START4 if x.startswith("CL-")):
+        sure = False
+        for n in d["nodes"].values():
+            if n.get("mandatory") is not True or int(n.get("zone", 0) or 0) >= 4:
+                continue
+            r = n.get("requires") or {}
+            if c in (n.get("unlocks") or []) or c in (r.get("clues") or []):
+                sure = True
+                break
+        if not sure:
+            rep.err(f"zone 4 graph: {c} is taken as given at the start, but no mandatory node of zones 1–3 unlocks "
+                    f"or needs it")
+
+
 def check_graph4(d, rep) -> dict:
     """11.2 п. 1: the tree of zone 4 by the orders «GAL-02 + DOC-01», «CONS-03 + DOC-02», «mixed» × 3 levels; the
     end (EV-NIGHT1) is reached in every order; each branch of a fork alone is enough."""
@@ -956,9 +989,7 @@ def check_graph4(d, rep) -> dict:
     states = 0
     for lvl in LEVELS:
         for name, prefer in order_sets.items():
-            have = {"ev.EV-ZONE4-ENTER", "ev.EV-SUPPER", "ev.EV-AFTER-SUPPER", "IT-SEDIMENT-JAR", "IT-POKER",
-                    "IT-OIL-CAN", "gate.GT-P08", "GT-P08", "CL-SIGNS-1", "CL-SIGNS-2", "PZ-LIB-01", "PZ-JUL-01",
-                    "EV-JCONF", "ev.EV-JCONF", "solved.PZ-LIB-01", "solved.PZ-JUL-01"}
+            have = set(START4)
             done: list[str] = []
             for _step in range(30):
                 states += 1
@@ -1025,6 +1056,7 @@ def check(d: dict, rep, check_line=None) -> dict:
     for n, node in d["nodes"].items():
         if node.get("zone") == 4 and node.get("kind") in ("puzzle", "action") and node.get("screen") not in ZONE4_SCREENS:
             rep.err(f"node {n}: screen {node.get('screen')} is not a zone 4 screen {ZONE4_SCREENS}")
+    check_start_clues4(d, rep)
     out.update(check_graph4(d, rep))
     return out
 

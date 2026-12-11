@@ -92,12 +92,12 @@ documents:
   - { id: DOC-CONS-NOTE-A,   text: doc.cons.note_a,     title: doc.cons.note_a.title,  from: PZ-CONS-02 }
   - { id: DOC-CONS-NOTE-B,   text: doc.cons.note_b,     title: doc.cons.note_b.title,  from: PZ-CONS-02 }
   - { id: DOC-CONS-SCHEDULE, text: doc.cons.schedule.row, builder: schedule, title: doc.cons.schedule.title, from: HS-CONS-PIPES }
-  - { id: DOC-MAZE-LEGEND,   text: doc.maze.legend.title, title: doc.maze.legend.title, font: tarn, from: PZ-GAL-02,
-      asset: doc_maze_legend }    # рисунок (класс A): ряд знаков по values PZ-MAZE-01.<lvl>.sequence
+  - { id: DOC-MAZE-LEGEND,   text: doc.maze.legend.rule, builder: maze_legend, title: doc.maze.legend.title, font: tarn,
+      from: PZ-GAL-02 }   # рисунок рисует движок (MazeLegendView, класс A) + текст doc.maze.legend.* по values legend_rows
   - { id: DOC-GARDEN-BOOK,   text: doc.garden.book,     title: doc.garden.book.title,  font: tarn, from: PZ-CONS-03 }
   - { id: DOC-VER-LETTER,    text: doc.ver.letter,      title: doc.ver.letter.title,
       title_when: [ { when: { not_flag: solved.PZ-CASE-02 }, title: doc.ver.letter.title0 } ], from: PZ-DOC-02 }
-  - { id: DOC-CUCKOO-NOTE,   text: doc.cuckoo.note,     title: doc.maze.legend.title,  font: tarn, from: PZ-GAL-02 }
+  - { id: DOC-CUCKOO-NOTE,   text: doc.cuckoo.note,     title: doc.cuckoo.note.title,  font: tarn, from: PZ-GAL-02 }
   - { id: DOC-CORD-BLOSSOM,  text: doc.cord.blossom,    title: doc.cord.journal.title, from: PZ-DOC-01 }
 
 snapshots:

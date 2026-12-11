@@ -25,7 +25,7 @@ func _ready() -> void:
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.custom_minimum_size = Vector2(420, 0)
 	h.add_child(side)
-	side.add_child(UiKit.label(Game.t("map.title"), UiKit.FONT_SUB + 4, UiKit.WALNUT))
+	side.add_child(UiKit.label(view.page_title(), UiKit.FONT_SUB + 4, UiKit.WALNUT))
 	side.add_child(UiKit.label("● " + Game.t("vp." + Game.state.vp) + " — " + Game.t("map.you_are_here"), UiKit.FONT_UI, UiKit.INK))
 	side.add_child(UiKit.label(Game.t("map.hint"), UiKit.FONT_UI - 2, UiKit.INK.lightened(0.15)))
 	side.add_child(UiKit.label("?  " + Game.t("map.not_visited"), UiKit.FONT_UI - 2, UiKit.INK.lightened(0.25)))

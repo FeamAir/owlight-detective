@@ -140,6 +140,8 @@ func _clues() -> void:
 		var l := UiKit.label(str(row[1]), int(row[2]), row[3])
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		card.add_child(l)
+	if _clue_sel == "CL-MAZE-LEGEND":           # zone 4: Tarn's drawing and its text on the card (QA zone 4 r1 К1)
+		card.add_child(MazeLegendView.new().setup(Game.state.difficulty))
 
 
 ## The fields of a clue card: [[field, text, size, colour]…] (tests read it too).

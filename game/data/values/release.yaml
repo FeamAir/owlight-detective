@@ -829,11 +829,12 @@ PZ-MAZE-01:   # подобрать окончательно позже; граф
       - {a: F2, b: C, sa: moon}
       - {a: F3, b: G, sa: owl, sb: owl}
       - {a: G, b: F4, sa: star, sb: pendulum}
-    legend_numbered: 3
+    legend_rows: [owl, key, gear]   # 6.7: Л — первые три знака подписаны числами (doc.maze.legend.row + .more)
   normal:
     sequence: &id001 [owl, key, gear, moon, feather, pendulum, star]
     answer: [G, F6, F7, F3, F2, F1, F0, C]
     check: route
+    legend_rows: []   # решение директора (QA К1): на Н и С строк нет — числа со страницы «Знаки»
     graph:
       nodes:
         F0: [0, 1]
@@ -877,6 +878,7 @@ PZ-MAZE-01:   # подобрать окончательно позже; граф
     sequence: *id001
     answer: [G, F12, F9, F8, F4, F5, F1, C]
     check: route
+    legend_rows: []   # решение директора (QA К1): на Н и С строк нет — числа со страницы «Знаки»
     graph:
       nodes:
         F0: [0, 1]

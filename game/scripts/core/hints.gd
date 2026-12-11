@@ -18,6 +18,8 @@ static func wait_seconds(st: GameState, precise: bool) -> float:
 ## Front of the slice graph (каркас 3.5 п.1–3), in priority order:
 ## the puzzle the player touched last and left → mandatory puzzles in data order → others → slice end.
 static func front(st: GameState) -> Array:
+	if Zone4.in_zone(st):
+		return _front_zone4(st)
 	if Zone2.in_house(st):
 		return _front_house(st)
 	var mandatory: Array = []
@@ -88,6 +90,83 @@ static func _front_house(st: GameState) -> Array:
 	return out
 
 
+## Zone 4 queue (slice-04-spec 8.3, QA zone 4 r1 С1): the doctor and the residue (П23: «вернулся к ужину» → «внизу, у
+## камина») → his room (DOC-01 or DOC-02, one is enough) → the orangery (CONS-01, CONS-02) → the key to the signs (GAL-02
+## or CONS-03, the nearer one) → the maze → the board → Martha («Пора спать»). Only zone 4: the bonuses of zones 2–3 are
+## never named; the second branch of a fork of zone 4 comes after Martha. A step that cannot be opened yet stays in the
+## queue — its «-M» line (missing_line_z4) says what holds it.
+static func _front_zone4(st: GameState) -> Array:
+	var out: Array = []
+	if not st.has("ev.EV-P23"):
+		out.append("EV-P23")
+	var bonus: Array = []
+	for fork in [["PZ-DOC-01", "PZ-DOC-02"], ["PZ-GAL-02", "PZ-CONS-03"]]:
+		if st.is_solved(fork[0]) or st.is_solved(fork[1]):
+			for f in fork:
+				if not st.is_solved(f) and st.requirements_met(st.data.node(f)):
+					bonus.append(f)
+	if not (st.is_solved("PZ-DOC-01") or st.is_solved("PZ-DOC-02")):
+		out.append("PZ-DOC-02" if st.last_puzzle == "PZ-DOC-02" else "PZ-DOC-01")
+	for id in ["PZ-CONS-01", "PZ-CONS-02"]:
+		if not st.is_solved(id):
+			out.append(id)
+	if not st.clues.has("CL-MAZE-LEGEND") and not (st.is_solved("PZ-GAL-02") or st.is_solved("PZ-CONS-03")):
+		out.append("PZ-CONS-03" if _legend_by_orangery(st) else "PZ-GAL-02")
+	for id in ["PZ-MAZE-01", "PZ-CASE-02"]:
+		if not st.is_solved(id):
+			out.append(id)
+	if st.is_solved("PZ-MAZE-01") and st.is_solved("PZ-CASE-02") and not st.has("ev.EV-NIGHT1"):
+		out.append("EV-NIGHT1")
+	out += bonus
+	var lp := st.last_puzzle
+	if lp != "" and out.has(lp) and not st.is_solved(lp) and st.requirements_met(st.data.node(lp)) and not bonus.has(lp):
+		out.erase(lp)
+		out.push_front(lp)
+	return out
+
+
+## The key to the signs: by the orangery (CONS-03) when it is open and nearer — Clara is downstairs or outside, or the
+## doctor's room is still shut; else the cuckoo (GAL-02) (spec 6.7: «-M» — the nearer branch, chosen when said).
+static func _legend_by_orangery(st: GameState) -> bool:
+	if not st.gate_open("GT-P11"):
+		return false
+	if not st.gate_open("GT-P23"):
+		return true
+	var loc := str(st.data.viewpoint(st.vp).get("location", ""))
+	return not loc in ["LOC-GAL", "LOC-DOC", "LOC-JUL", "LOC-LIB"]
+
+
+## Zone 4: the line of a step that cannot be played yet ("" — it can: its own area / precise lines).
+static func missing_line_z4(st: GameState, id: String) -> String:
+	var nav: Dictionary = st.data.node(id).get("nav", {})
+	match id:
+		"PZ-CONS-01":
+			if not st.inventory.has("IT-OIL-CAN") and not st.is_solved(id):
+				return "HINT-NAV-OIL-A1"
+		"PZ-CONS-02", "PZ-CONS-03":
+			if not st.gate_open("GT-P11"):
+				return str(nav.get("missing", ""))
+		"PZ-DOC-01", "PZ-DOC-02", "PZ-GAL-02":
+			if not st.gate_open("GT-P23"):
+				return str(nav.get("missing", "HINT-NAV-DOC01-M"))
+		"PZ-MAZE-01":
+			if not st.clues.has("CL-MAZE-LEGEND"):
+				return str(nav.get("missing_cons", "")) if _legend_by_orangery(st) else str(nav.get("missing", ""))
+		"PZ-CASE-02":
+			if not st.has("ev.EV-P23"):
+				return str(nav.get("missing", ""))
+			if not (st.is_solved("PZ-DOC-01") or st.is_solved("PZ-DOC-02")):
+				return str(nav.get("missing_doc", ""))
+			if not st.is_solved("PZ-CONS-02"):
+				return str(nav.get("missing_cons", ""))
+		"EV-NIGHT1":
+			var ml: Dictionary = st.data.node(id).get("missing_lines", {})
+			for pz in ["PZ-MAZE-01", "PZ-CASE-02"]:
+				if not st.is_solved(pz) and ml.has(pz):
+					return str(ml[pz])
+	return ""
+
+
 static func _closed(st: GameState, n: Dictionary) -> bool:
 	var c: Dictionary = n.get("closed_by", {})
 	if c.is_empty():
@@ -151,7 +230,11 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 		else:
 			stage = "precise"
 	var tn := st.data.node(target)
-	if Zone2.in_house(st) and tn.get("kind") in ["puzzle", "action"] and not st.requirements_met(tn) and tn.get("nav", {}).has("missing"):
+	if Zone4.in_zone(st):
+		var m4 := missing_line_z4(st, target)
+		if m4 != "":
+			return {"target": target, "stage": "missing", "line": m4}
+	elif Zone2.in_house(st) and tn.get("kind") in ["puzzle", "action"] and not st.requirements_met(tn) and tn.get("nav", {}).has("missing"):
 		var ml := missing_line(st, target)
 		if ml != "":
 			return {"target": target, "stage": "missing", "line": ml}
@@ -159,6 +242,8 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 	var lines: Array = nav2.get(stage, [])
 	if lines.is_empty():
 		lines = nav2.get("area", [])
+	if lines.is_empty():                  # a step with one precise line only (END4: «Поздно. Марта ждёт в холле»)
+		lines = nav2.get("precise", [])
 	var key := "%s:%s" % [target, stage]
 	var counts: Dictionary = st.hint.get("counts", {})
 	var idx := int(counts.get(key, 0))

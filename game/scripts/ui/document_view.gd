@@ -76,6 +76,8 @@ static func doc_text(id: String) -> String:
 		out = Zone4.kit_table_text(Game.data, lvl, _tr)
 	elif str(d.get("builder", "")) == "schedule":    # zone 4: the watering chart of the orangery (spec 6.6)
 		out = Zone4.schedule_text(Game.data, lvl, _tr)
+	elif str(d.get("builder", "")) == "maze_legend": # zone 4: Tarn's key to the garden signs — its text layer (QA К1)
+		out = "\n".join(MazeLegendView.text_lines(Game.data, lvl, _tr))
 	elif d.has("text_by_level_keys"):                 # zone 3: a key per level (the lid note of the gallery box)
 		out = Game.t(str(d["text_by_level_keys"].get(lvl, d.get("text", ""))), doc_params())
 	elif d.has("line"):
@@ -120,6 +122,10 @@ func _ready() -> void:
 	if doc_id != "":
 		title = Game.t(Game.data.document(doc_id).get("title", doc_id))
 	v.add_child(UiKit.label(title, UiKit.FONT_SUB + 4, UiKit.WALNUT))
+	# zone 4: Tarn's drawing of the key to the garden signs above its text; the garden notebook has the same drawing
+	# (slice-04-texts doc.garden.book, QA К1)
+	if doc_id != "" and (str(Game.data.document(doc_id).get("builder", "")) == "maze_legend" or doc_id == "DOC-GARDEN-BOOK"):
+		v.add_child(MazeLegendView.new().setup(Game.state.difficulty if Game.state else "hard", UiKit.INK, false))
 	var body := UiKit.label(doc_text(doc_id) if doc_id != "" else extra_text, UiKit.FONT_SUB + 2, UiKit.INK)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(body)

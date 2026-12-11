@@ -78,6 +78,8 @@ func test_the_hand_over_starts_the_supper() -> void:
 	check(Array(en["scene"]).size() == 12 and str(en["frame"]) == "scene_supper", "the supper scene: 12 lines over its frame")
 	check(str(en["to"]) == "VP-DIN-1" and Array(en["lines"]).has("DLG-EVE-010"), "after it — the dining room, the clock strikes eight")
 	check(st.has("ev.EV-AFTER-SUPPER") and st.gate_open("GT-P08"), "after supper: the garden gate is open")
+	check(Zone4.pending_entry(st), "closed during the supper scene → it plays again on load (QA r1 С6)")
+	Zone4.supper_seen(st)
 	check(not Zone4.pending_entry(st) and Zone4.in_zone(st), "zone 4 entered once")
 	check(Zone4.clock_hour(st) == 20, "the hall clock: 20")
 	check(NpcLogic.where(st, "DOCTOR") == "cord_liv", "the doctor in the drawing room")
@@ -149,3 +151,86 @@ func test_texts_take_their_numbers_from_values() -> void:
 		check(not k.contains("{"), "%s: the prescriptions are filled" % lvl)
 		var sch := Zone4.schedule_text(data, lvl, tr)
 		check(not sch.contains("{") and sch.split("\n").size() == 9, "%s: the watering chart has 9 rows" % lvl)
+
+
+# ------------------------------------------------------------ QA zone 4 blockout r1
+
+func test_cons02_field_is_shuffled_and_the_sheets_are_alike() -> void:
+	for lvl in GameData.LEVELS:
+		var v := data.values("PZ-CONS-02", lvl)
+		var field := Zone4Puzzles.cons02_field(v, hash("PZ-CONS-02" + lvl))
+		check(field.size() == Zone4Puzzles.cons02_pieces(v).size(), "%s CONS-02: every piece is in the field" % lvl)
+		check(field != Zone4Puzzles.cons02_pieces(v) and Zone4Puzzles.cons02_field_ok(field),
+			"%s CONS-02: the field order tells nothing (К2): %s" % [lvl, str(field)])
+		check(field == Zone4Puzzles.cons02_field(v, hash("PZ-CONS-02" + lvl)), "%s CONS-02: the same field after a reload" % lvl)
+		# the paper A on the second backing sheet and B on the first — as good as the other way round
+		var ans: Dictionary = Zone4Puzzles.solution(data, "PZ-CONS-02", lvl)
+		var swapped := {}
+		for p in ans:
+			var pl: Dictionary = Dictionary(ans[p]).duplicate()
+			pl["sheet"] = "b" if str(pl["sheet"]) == "a" else "a"
+			swapped[p] = pl
+		check(Zone4Puzzles.cons02_check(v, swapped)["ok"], "%s CONS-02: the sheets are alike" % lvl)
+
+
+func test_the_legend_text_by_level() -> void:
+	var tr := func(k: String, p: Dictionary) -> String: return data.ui(k, "ru", p)
+	var e := MazeLegendView.text_lines(data, "easy", tr)
+	check(e.size() == 5 and str(e[0]) == data.ui("doc.maze.legend.rule", "ru") and str(e[1]).begins_with("1 — ")
+		and str(e[3]).begins_with("3 — ") and str(e[4]) == data.ui("doc.maze.legend.more", "ru"),
+		"easy: the rule, three rows «n — sign», «дальше» (%s)" % str(e))
+	var n := MazeLegendView.text_lines(data, "normal", tr)
+	check(n.size() == 1, "normal: the rule only — the numbers come from the «Знаки» page (%s)" % str(n))
+	var h := MazeLegendView.text_lines(data, "hard", tr)
+	check(h.size() == 2 and str(h[1]) == data.ui("doc.maze.legend.upside", "ru"), "hard: the rule and the upside-down sign")
+	for lvl in GameData.LEVELS:
+		check(not "\n".join(MazeLegendView.text_lines(data, lvl, tr)).contains("{"), "%s: the legend is filled" % lvl)
+
+
+func test_the_watering_chart_ticks_end_yesterday() -> void:
+	for lvl in GameData.LEVELS:
+		var v := data.values("PZ-CONS-03", lvl)
+		var t := Zone4Puzzles.cons03_ticks(v)
+		var last := 0
+		for p in t:
+			for d in t[p]:
+				last = maxi(last, int(d))
+				check(int(d) < int(v.get("today", 15)), "%s: no tick on today" % lvl)
+		check(last == int(v.get("today", 15)) - 1, "%s: the ticks go up to the 14th (С2): %d" % [lvl, last])
+	var hv := data.values("PZ-CONS-03", "hard")
+	var ht := Zone4Puzzles.cons03_ticks(hv)
+	check(Array(ht[4]).max() == 13 and Array(ht[9]).max() == 14, "hard: the last ticks of 4 and 9 are those of values")
+
+
+func test_zone4_hints_queue() -> void:
+	for lvl in GameData.LEVELS:
+		var st := _z4(lvl)
+		Zone4.enter(st)
+		var fr := Hints.front(st)
+		check(not fr.is_empty() and str(fr[0]) == "EV-P23", "%s: after supper — the doctor first (%s)" % [lvl, str(fr)])
+		for id in fr:
+			check(int(data.node(str(id)).get("zone", 0)) == 4, "%s: only zone 4 in the queue (%s)" % [lvl, str(id)])
+		check(str(Hints.select(st)["line"]).begins_with("HINT-NAV-P23"), "%s: the line of П23" % lvl)
+		# everything but the end: Martha
+		for id in ["EV-P23"]:
+			st.set_flag("ev." + id)
+		for pz in ["PZ-DOC-01", "PZ-CONS-01", "PZ-CONS-02", "PZ-GAL-02", "PZ-MAZE-01", "PZ-CASE-02"]:
+			st.solve(pz)
+		fr = Hints.front(st)
+		check(str(fr[0]) == "EV-NIGHT1", "%s: then Martha (%s)" % [lvl, str(fr)])
+		check(Hints.select(st)["line"] == "HINT-NAV-END4-P1", "%s: «Поздно. Марта ждёт в холле»" % lvl)
+	var st2 := _z4("normal")
+	Zone4.enter(st2)
+	st2.set_flag("ev.EV-P23")
+	st2.solve("PZ-DOC-01")
+	st2.solve("PZ-CONS-01")
+	st2.solve("PZ-CONS-02")
+	var s2 := Hints.front(st2)
+	check(str(s2[0]) in ["PZ-GAL-02", "PZ-CONS-03"], "the key to the signs before the maze (%s)" % str(s2))
+	check(s2.find("PZ-MAZE-01") < s2.find("PZ-CASE-02"), "the maze before the board")
+
+
+func test_opened_names_of_zone4_gates() -> void:
+	for g in ["GT-P11", "GT-MAZE"]:
+		var n := SolveFlow.opened_name(g, data, "ru")
+		check(not n.begins_with("opened."), "%s has a name in «Открылось» (N1): %s" % [g, n])

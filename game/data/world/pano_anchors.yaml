@@ -877,9 +877,9 @@ viewpoints:
         pitch: -7.7
         size_deg: 6.6
       HS-STUDY-TERRACE:
-        yaw: 139.3
-        pitch: -5.2
-        size_deg: 14.9
+        yaw: 142.4
+        pitch: -5.0
+        size_deg: 17.0
       exit:VP-STUDY-2>VP-STUDY-1:
         yaw: 194.0
         pitch: -24.0

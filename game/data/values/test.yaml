@@ -1107,11 +1107,12 @@ PZ-MAZE-01:   # [ТЕСТ]; граф — генерация: python3 game/tools/
       - {a: F2, b: C, sa: moon}
       - {a: F3, b: G, sa: star, sb: key}
       - {a: G, b: F4, sa: owl, sb: star}
-    legend_numbered: 3
+    legend_rows: [owl, key, gear]   # 6.7: Л — первые три знака подписаны числами (doc.maze.legend.row + .more)
   normal:
     sequence: &id001 [owl, key, gear, moon, feather, pendulum, star]
     answer: [G, F8, F5, F6, F7, F3, F2, C]
     check: route
+    legend_rows: []   # решение директора (QA К1): на Н и С строк нет — числа со страницы «Знаки»
     graph:
       nodes:
         F0: [0, 1]
@@ -1155,6 +1156,7 @@ PZ-MAZE-01:   # [ТЕСТ]; граф — генерация: python3 game/tools/
     sequence: *id001
     answer: [G, F10, F11, F7, F6, F5, F1, C]
     check: route
+    legend_rows: []   # решение директора (QA К1): на Н и С строк нет — числа со страницы «Знаки»
     graph:
       nodes:
         F0: [0, 1]

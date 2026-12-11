@@ -166,5 +166,40 @@ class ValuesUnique(unittest.TestCase):
             self.assertNotEqual(z4.values(t, "PZ-GAL-02", lvl)["doctor_set"], z4.values(r, "PZ-GAL-02", lvl)["doctor_set"])
 
 
+class Checks(unittest.TestCase):
+    """QA zone 4 r1 К1: the start clues of the zone 4 graph and the legend rows are checked by data_build."""
+
+    class Rep:
+        def __init__(self):
+            self.errors = []
+
+        def err(self, m):
+            self.errors.append(m)
+
+        def warn(self, m):
+            pass
+
+    def test_start_clues_must_be_sure(self):
+        sure = {"PZ-LIV-02": {"zone": 2, "mandatory": True, "requires": {"clues": ["CL-SIGNS-1"]}},
+                "PZ-GAL-01": {"zone": 3, "mandatory": True, "unlocks": ["CL-SIGNS-2"]}}
+        r = self.Rep()
+        z4.check_start_clues4({"nodes": sure}, r)
+        self.assertEqual(r.errors, [])
+        r = self.Rep()
+        z4.check_start_clues4({"nodes": {"PZ-GAL-01": dict(sure["PZ-GAL-01"], mandatory="any_of:F-X")}}, r)
+        self.assertEqual(len(r.errors), 2)          # CL-SIGNS-1 nowhere, CL-SIGNS-2 only from a branch
+
+    def test_legend_rows(self):
+        import yaml
+        vals = yaml.safe_load((DATA / "values" / "test.yaml").read_text(encoding="utf-8"))
+        for lvl, rows, bad in (("easy", ["key"], True), ("easy", ["owl", "key", "gear"], False),
+                               ("normal", ["owl"], True), ("normal", [], False)):
+            v = {k: (dict(x) if isinstance(x, dict) else x) for k, x in vals["PZ-MAZE-01"].items()}
+            v[lvl] = dict(v[lvl], legend_rows=rows)
+            r = self.Rep()
+            z4.check_maze01({}, r, "test", dict(vals, **{"PZ-MAZE-01": v}))
+            self.assertEqual(any("legend_rows" in e for e in r.errors), bad, (lvl, rows, r.errors))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

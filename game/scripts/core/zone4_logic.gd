@@ -12,6 +12,8 @@ const SUPPER := "EV-SUPPER"
 const AFTER := "EV-AFTER-SUPPER"
 const NIGHT := "EV-NIGHT1"
 const SCALES := "ACT-DOC-SCALES"
+## Set by enter(), cleared when the supper scene has been seen to its end: a save in between replays it (QA r1 С6).
+const SUPPER_UNSEEN := "zone4.supper_unseen"
 ## Locations of zone 4 inside the house (the garden and the maze are outdoors).
 const HOUSE_LOCS := ["LOC-DOC", "LOC-CONS"]
 
@@ -40,6 +42,8 @@ static func enter(st: GameState) -> Dictionary:
 	for g in en.get("gates", []):
 		st.give(str(g))
 	var sc: Dictionary = en.get("scene", {})
+	if not Array(sc.get("lines", [])).is_empty():
+		st.set_flag(SUPPER_UNSEEN)
 	NpcLogic.refresh(st)
 	return {"scene": Array(sc.get("lines", [])).duplicate(), "frame": str(sc.get("frame", "")),
 		"to": str(en.get("to", "VP-DIN-1")), "lines": Array(en.get("lines", [])).duplicate(),
@@ -48,8 +52,17 @@ static func enter(st: GameState) -> Dictionary:
 
 ## A save made on the «Конец зоны 3» screen of an earlier build (or between the end and the supper): the game goes on
 ## into zone 4.
+## Also a save made during the supper scene (the game was closed before its end, QA zone 4 r1 С6): the scene plays again
+## (enter() only sets what is set already).
 static func pending_entry(st: GameState) -> bool:
+	if available(st.data) and st.has(SUPPER_UNSEEN):
+		return true
 	return available(st.data) and st.has("ev." + Zone3.end_cfg(st.data).get("event", "EV-ZONE3-END")) and not in_zone(st)
+
+
+## The supper scene has been seen to its end.
+static func supper_seen(st: GameState) -> void:
+	st.flags.erase(SUPPER_UNSEEN)
 
 
 # ------------------------------------------------------------ derived progression
@@ -180,9 +193,13 @@ static func kit_table_text(data: GameData, level: String, tr: Callable) -> Strin
 	var v := data.values("PZ-DOC-02", level)
 	var out: Array = [str(tr.call("doc.kit.table.cols", {}))]
 	for r in v.get("recipes", []):
-		var name := str(tr.call("kit.name." + str(r.get("name", "")), {})) if bool(v.get("names", true)) else "—"
-		out.append(str(tr.call("doc.kit.table.row", {"name": name, "a": _num(r.get("a", "")), "b": _num(r.get("b", "")),
-			"dose_g": _num(r.get("dose_g", ""))})))
+		var named := bool(v.get("names", true))
+		var name := str(tr.call("kit.name." + str(r.get("name", "")), {})) if named else ""
+		var row := str(tr.call("doc.kit.table.row", {"name": name, "a": _num(r.get("a", "")), "b": _num(r.get("b", "")),
+			"dose_g": _num(r.get("dose_g", ""))}))
+		if not named:                                # hard: the row is the pictogram and the numbers (QA zone 4 r1 С3)
+			row = row.trim_prefix(" — ").trim_prefix("— ").strip_edges()
+		out.append(row)
 	return "\n".join(out)
 
 
@@ -270,6 +287,11 @@ static func end_stats(st: GameState) -> Dictionary:
 
 static func finish_zone(st: GameState) -> void:
 	st.set_flag("ev." + str(end_cfg(st.data).get("event", "EV-ZONE4-END")))
+	# hard: the cuckoo weight taken off for weighing and never hung back (the key came from the orangery) goes back
+	# on its hook for the night — the clock is whole again (QA zone 4 r1 N9)
+	if st.inventory.has("IT-CUCKOO-WEIGHT"):
+		st.remove_item("IT-CUCKOO-WEIGHT")
+		st.flags.erase("taken.IT-CUCKOO-WEIGHT")
 
 
 ## «Остаться» on the confirm card: Night 1 is taken back (Martha stays in the hall, her «Дальше» ends again).

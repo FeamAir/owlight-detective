@@ -1335,7 +1335,7 @@ func _closeups() -> void:
 	_cu("cu_cons_bench", Vector3(-6.4, F + 1.3, -87.4), Vector3(-5.05, F + 0.5, -87.6), 46.0, ["orangery"], "VP-CONS-1")
 	var pq := Vector3(11.2, 1.3, -97.1)                # the plaque (build_garden), seen square from in front
 	var pdir := (Vector3(9.0, 1.3, -94.0) - pq).normalized()
-	_cu("cu_gard_plan", pq + pdir * 0.78 + Vector3(0, 0.33, 0), pq, 34.0, ["garden"], "VP-GARD-1")
+	_cu("cu_gard_plan", pq + pdir * 0.62 + Vector3(0, 0.27, 0), pq, 34.0, ["garden"], "VP-GARD-1")
 	_cu("cu_gard_gate", Vector3(9.0, 1.6, -94.6), Vector3(9.0, 1.1, -98.0), 50.0, ["garden"], "VP-GARD-1")
 	_cu("cu_maze_dial", Vector3(9.0, 1.75, -108.2), Vector3(9.0, 0.98, -109.3), 40.0, ["garden"], "VP-MAZE-C")
 	_cu("cu_maze_statues", Vector3(12.0, 1.6, -108.0), Vector3(14.5, 1.6, -109.0), 50.0, ["garden"], "VP-MAZE-C")

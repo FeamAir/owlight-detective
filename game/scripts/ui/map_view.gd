@@ -66,6 +66,13 @@ func image_rect() -> Rect2:
 	return Rect2((size - s) * 0.5, s)
 
 
+## The title of the sheet shown (QA zone 4 r1 С7): the floors of the house, the garden, else the grounds.
+func page_title() -> String:
+	var pg: Dictionary = _page if not _page.is_empty() else Game.data.map_page_of(Game.state.vp)
+	var key := {"f1": "map.floor1", "f2": "map.floor2", "garden": "map.garden"}.get(str(pg.get("page", "")), "map.title")
+	return Game.t(str(key))
+
+
 func _pvp(vp_id: String) -> Dictionary:
 	return _page.get("viewpoints", {}).get(vp_id, {})
 
@@ -88,6 +95,9 @@ func known() -> Array:
 			if not (vp_id in out):
 				out.append(vp_id)
 			for ex in Game.data.viewpoint(vp_id).get("exits", []):
+				# map_hidden: a place behind a shut gate is not on the map at all (the maze centre, spec 4.5)
+				if bool(ex.get("map_hidden", false)) and ex.get("gate") != null and not Game.state.gate_open(str(ex["gate"])):
+					continue
 				if not (ex["to"] in out) and not _pvp(ex["to"]).is_empty():
 					out.append(ex["to"])
 	return out

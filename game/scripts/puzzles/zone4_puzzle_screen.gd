@@ -12,13 +12,18 @@ extends PuzzleScreen
 const BG := {"door_oil": "cu_liv_orangery", "torn_notes": "cu_cons_palm", "dose_journal": "cu_doc_desk",
 	"balance_lock": "cu_doc_kit", "cuckoo": "cu_gal_cuckoo", "valves": "cu_cons_pipes", "maze_plan": "cu_gard_plan",
 	"scales": "cu_doc_scales", "board": ""}
-const TITLE := {"door_oil": "item.oil_can", "torn_notes": "pz.cons02.assemble", "dose_journal": "doc.cord.journal.title",
+const TITLE := {"door_oil": "goal.s14", "torn_notes": "pz.cons02.assemble", "dose_journal": "doc.cord.journal.title",
 	"balance_lock": "doc.kit.table.title", "cuckoo": "pz.gal02.hang", "valves": "cons.pipes.title",
 	"maze_plan": "doc.maze.plan.title", "scales": "pz.gal02.take", "board": "pz.case02.report.title"}
 const PAPER_A := Color(0.78, 0.86, 0.95)
 const PAPER_B := Color(0.95, 0.9, 0.78)
 const KRAFT := Color(0.62, 0.42, 0.22)
 const BRASS := Color(0.69, 0.54, 0.24)
+
+## The modes whose left side is text (the journal, the prescriptions, the watering chart, the report): it scrolls.
+const SCROLL_MODES := ["dose_journal", "balance_lock", "valves", "board"]
+## Text on the puzzle screens: 16 sp (QA zone 4 r1 С4).
+const TXT := UiKit.FONT_UI
 
 var mode := ""
 var input: Dictionary = {}
@@ -50,21 +55,34 @@ func _build() -> void:
 	title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(title_label)
 	board = Control.new()
-	board.anchor_right = 0.6; board.anchor_bottom = 1.0
-	board.offset_left = 24; board.offset_top = 96; board.offset_bottom = -36 - UiKit.BIG_TAP
 	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.draw.connect(_draw_board)
-	add_child(board)
+	if mode == "torn_notes":                       # the pieces are taken and laid by a tap on the board (К2)
+		board.mouse_filter = Control.MOUSE_FILTER_STOP
+		board.gui_input.connect(_on_board_input)
+	elif mode == "maze_plan":                      # the way is laid by taps on the forks (К3)
+		board.mouse_filter = Control.MOUSE_FILTER_STOP
+		board.gui_input.connect(_on_plan_input)
+	var holder: Control = board
+	if mode in SCROLL_MODES:                       # text sources at ≥ 16 sp scroll instead of being cut (QA С4)
+		var bs := TouchScroll.new()
+		bs.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		board.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bs.add_child(board)
+		holder = bs
+	holder.anchor_right = 0.6; holder.anchor_bottom = 1.0
+	holder.offset_left = 24; holder.offset_top = 96; holder.offset_bottom = -36 - UiKit.BIG_TAP
+	add_child(holder)
 	var scroll := TouchScroll.new()
 	scroll.anchor_left = 0.62; scroll.anchor_right = 1.0; scroll.anchor_bottom = 1.0
-	scroll.offset_right = -24; scroll.offset_top = 88; scroll.offset_bottom = -32 - UiKit.BIG_TAP
+	scroll.offset_right = -24; scroll.offset_top = 140; scroll.offset_bottom = -32 - UiKit.BIG_TAP
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	side = VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.add_theme_constant_override("separation", 6)
 	scroll.add_child(side)
-	info_label = UiKit.label("", UiKit.FONT_UI - 6, UiKit.FOG)
+	info_label = UiKit.label("", UiKit.FONT_UI, UiKit.FOG)
 	info_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	var saved: Variant = Game.state.puzzle_progress.get(pz)
 	input = (saved as Dictionary).duplicate(true) if mode != "scales" and typeof(saved) == TYPE_DICTIONARY \
@@ -156,23 +174,36 @@ func _refresh() -> void:
 	board.queue_redraw()
 
 
-func _txt(pos: Vector2, s: String, size: int = 22, col: Color = UiKit.IVORY) -> void:
+func _txt(pos: Vector2, s: String, size: int = TXT, col: Color = UiKit.IVORY) -> void:
 	board.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, -1, size, col)
 
 
-func _lines(pos: Vector2, text: String, size: int = 22, col: Color = UiKit.IVORY, step: float = 30.0) -> float:
+## Text lines from pos (the baseline of the first), each wrapped to the board width; returns the y under the last.
+func _lines(pos: Vector2, text: String, size: int = TXT, col: Color = UiKit.IVORY, _step: float = 0.0) -> float:
 	var y := pos.y
+	var w := maxf(board.size.x - pos.x - 8.0, 100.0)
+	var lh := _font.get_height(size) + 4.0
 	for ln in text.split("\n"):
-		_txt(Vector2(pos.x, y), ln, size, col)
-		y += step
+		var h := _font.get_multiline_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, w, size).y
+		board.draw_multiline_string(_font, Vector2(pos.x, y), ln, HORIZONTAL_ALIGNMENT_LEFT, w, size, -1, col)
+		y += maxf(h, lh) + 2.0
 	return y
 
 
+var _content_h := 0.0                 # SCROLL_MODES: the height the last draw needed
+
+
 func _draw_board() -> void:
+	var bottom := 0.0
 	if mode == "board":
-		_lines(Vector2(10, 30), report_text(), 22)          # the report itself (CASE-02)
+		bottom = _lines(Vector2(10, 40), report_text())        # the report itself (CASE-02)
 	elif has_method("_draw_" + mode):
-		call("_draw_" + mode)
+		var r: Variant = call("_draw_" + mode)
+		if typeof(r) == TYPE_FLOAT:
+			bottom = float(r)
+	if mode in SCROLL_MODES and absf(bottom + 30.0 - _content_h) > 1.0:
+		_content_h = bottom + 30.0
+		board.set_deferred("custom_minimum_size", Vector2(0, _content_h))
 
 
 # ------------------------------------------------------------ check (all modes)
@@ -299,7 +330,7 @@ func _side_door_oil() -> void:
 		if Game.state.has("has." + it):
 			items.append(it)
 	for part in ["hinges", "gap"]:
-		side.add_child(UiKit.label(Game.t("cu.cons_door." + part), UiKit.FONT_UI - 4, UiKit.LAMP))
+		side.add_child(UiKit.label(Game.t("cu.cons_door." + part), UiKit.FONT_UI, UiKit.LAMP))
 		var bs: Array = []
 		for it in items:
 			var hl := level() == "easy"                          # easy: the tray «Рядом» lights both things
@@ -323,22 +354,15 @@ func _draw_door_oil() -> void:
 
 # ============================================================ CONS-02 «Записки в горшке» (6.2)
 
+## The field and the two backing sheets are on the board: a tap on a piece takes it in hand (again — puts it down), a
+## tap on a place of a sheet lays the piece in hand there (QA zone 4 r1 К2: no numbers on the pieces, no named places —
+## the pieces are told apart only by their paper, ink and torn edges). Right — turn / flip / back to the field.
 func _side_torn_notes() -> void:
-	var pieces := Zone4Puzzles.cons02_pieces(_v)
-	var free: Array = []
-	for p in pieces:
+	var free := 0
+	for p in Zone4Puzzles.cons02_pieces(_v):
 		if not input["placed"].has(p):
-			free.append(p)
-	side.add_child(UiKit.label("%d" % free.size(), UiKit.FONT_UI - 4, UiKit.FOG))
-	var row: Array = []
-	for i in pieces.size():
-		var p: String = pieces[i]
-		row.append(_btn(str(i + 1), p == _selected, func() -> void: _selected = "" if _selected == p else p, 88))
-		if row.size() == 5:
-			side.add_child(_row(row))
-			row = []
-	if not row.is_empty():
-		side.add_child(_row(row))
+			free += 1
+	side.add_child(UiKit.label(Game.t("pz.cons02.assemble") + " · %d" % free, UiKit.FONT_UI, UiKit.FOG))
 	if _selected == "":
 		return
 	if bool(_v.get("rotate", false)):
@@ -346,16 +370,44 @@ func _side_torn_notes() -> void:
 		if bool(_v.get("flip", false)):
 			tools.append(_btn(Game.t("pz.cons02.flip"), false, func() -> void: _turn(_selected, 0, true), 220))
 		side.add_child(_row(tools))
-	var g := Zone4Puzzles.cons02_grid(int(_v.get("pieces_a", 4)))
-	for sheet in ["a", "b"]:
-		var bs: Array = []
-		for s in g.x * g.y:
-			var taken := _piece_at(sheet, s)
-			bs.append(_btn("%s%d" % ["I" if sheet == "a" else "II", s + 1], taken == _selected, func() -> void: _place(_selected, sheet, s), 96))
-		side.add_child(_row(bs))
-	side.add_child(_btn("↩", false, func() -> void:
-		input["placed"].erase(_selected)
-		_save_progress(), 96))
+	if input["placed"].has(_selected):
+		side.add_child(_btn("↩", false, func() -> void:
+			input["placed"].erase(_selected)
+			_selected = ""
+			_save_progress(), 120))
+
+
+## The field order (Zone4Puzzles.cons02_field, a fixed seed per puzzle and level).
+func field_order() -> Array:
+	return Zone4Puzzles.cons02_field(_v, hash(pz + level()))
+
+
+var _hits: Array = []                # torn_notes: [[Rect2, piece or "", sheet, slot]] of the last draw
+
+
+## A tap on the board (torn_notes).
+func _on_board_input(ev: InputEvent) -> void:
+	if mode != "torn_notes" or locked() or _done:
+		return
+	var tap := ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
+	if not tap and not (ev is InputEventScreenTouch and ev.pressed):
+		return
+	tap_board(ev.position)
+
+
+## Tests / input: what lies under a board point — a piece (in the field or on a sheet) or an empty place of a sheet.
+func tap_board(at: Vector2) -> void:
+	for h in _hits:
+		if not Rect2(h[0]).has_point(at):
+			continue
+		var p := str(h[1])
+		if p != "" and (_selected == "" or p == _selected or str(h[2]) == ""):
+			_selected = "" if _selected == p else p
+		elif str(h[2]) != "" and _selected != "":
+			_place(_selected, str(h[2]), int(h[3]))
+			_selected = ""
+		_refresh()
+		return
 
 
 func _piece_at(sheet: String, slot: int) -> String:
@@ -428,18 +480,20 @@ func _draw_piece(p: String, at: Vector2, sz: float, rot: int, flip: bool) -> voi
 		var n := (b - a).normalized().rotated(-PI / 2)
 		var pts := PackedVector2Array([a])
 		for j in prof.size():
-			pts.append(a.lerp(b, float(j + 1) / (prof.size() + 1)) + n * float(prof[j]) * sz * 0.04)
+			pts.append(a.lerp(b, float(j + 1) / (prof.size() + 1)) + n * float(prof[j]) * sz * 0.07)
 		pts.append(b)
-		board.draw_polyline(pts, UiKit.INK, 3.0)
+		board.draw_polyline(pts, UiKit.INK, 4.0)
 
 
 func _draw_torn_notes() -> void:
+	_hits = []
 	var g := Zone4Puzzles.cons02_grid(int(_v.get("pieces_a", 4)))
-	var sz := 96.0
+	var sz := minf(130.0, (board.size.y - 50.0) / g.y)
+	var sheet_w := g.x * sz
 	for si in 2:
 		var sheet := "a" if si == 0 else "b"
-		var o := Vector2(20 + si * (g.x * sz + 60), 30)
-		_txt(o + Vector2(0, -6), "I" if si == 0 else "II", 24, UiKit.LAMP)
+		var o := Vector2(20 + si * (sheet_w + 40), 40)
+		board.draw_rect(Rect2(o - Vector2(6, 6), Vector2(sheet_w + 12, g.y * sz + 12)), Color(0.16, 0.13, 0.1, 0.85))
 		for s in g.x * g.y:
 			var at := o + Vector2((s % g.x) * sz, (s / g.x) * sz)
 			if bool(_v.get("outline", false)):
@@ -448,27 +502,33 @@ func _draw_torn_notes() -> void:
 			if p != "":
 				var pl: Dictionary = input["placed"][p]
 				_draw_piece(p, at, sz, int(pl.get("rot", 0)), bool(pl.get("flip", false)))
-	var pieces := Zone4Puzzles.cons02_pieces(_v)
-	var fy := 60 + g.y * sz
-	var x := 20.0
-	for i in pieces.size():
-		var p: String = pieces[i]
+				if p == _selected:
+					board.draw_rect(Rect2(at, Vector2(sz, sz)), UiKit.MAPLE, false, 5.0)
+			_hits.append([Rect2(at, Vector2(sz, sz)), p, sheet, s])
+	# the field: right of the sheets, the pieces in the shuffled order
+	var fx0 := 20 + 2 * (sheet_w + 40) + 20
+	var psz := 110.0
+	var x := fx0
+	var y := 40.0
+	for p in field_order():
 		if input["placed"].has(p):
 			continue
 		var r: Dictionary = input["rot"].get(p, {"rot": 0, "flip": false})
-		var at := Vector2(x, fy)
-		_draw_piece(p, at, 72, int(r.get("rot", 0)), bool(r.get("flip", false)))
-		_txt(at + Vector2(4, 22), str(i + 1), 20, UiKit.MAPLE if p == _selected else UiKit.INK)
-		x += 84
-		if x > board.size.x - 80:
-			x = 20.0
-			fy += 84
+		var at := Vector2(x, y)
+		_draw_piece(p, at, psz, int(r.get("rot", 0)), bool(r.get("flip", false)))
+		if p == _selected:
+			board.draw_rect(Rect2(at - Vector2(4, 4), Vector2(psz + 8, psz + 8)), UiKit.MAPLE, false, 5.0)
+		_hits.append([Rect2(at, Vector2(psz, psz)), p, "", -1])
+		x += psz + 16
+		if x + psz > board.size.x:
+			x = fx0
+			y += psz + 16
 
 
 # ============================================================ DOC-01 «Журнал дозировок» (6.3)
 
 func _side_dose_journal() -> void:
-	side.add_child(UiKit.label(Game.t("pz.doc01.step1"), UiKit.FONT_UI - 4, UiKit.LAMP))
+	side.add_child(UiKit.label(Game.t("pz.doc01.step1"), UiKit.FONT_UI, UiKit.LAMP))
 	var val := UiKit.label(str(int(input["shortfall"])), UiKit.FONT_UI, UiKit.LAMP)
 	val.custom_minimum_size.x = 90
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -479,14 +539,17 @@ func _side_dose_journal() -> void:
 	for d in [1, 5]:
 		steps.append(_btn("+%d" % d, false, func() -> void: input["shortfall"] = mini(200, int(input["shortfall"]) + d), 80))
 	side.add_child(_row(steps))
-	side.add_child(UiKit.label(Game.t("pz.doc01.step2"), UiKit.FONT_UI - 4, UiKit.LAMP))
+	side.add_child(UiKit.label(Game.t("pz.doc01.step2"), UiKit.FONT_UI, UiKit.LAMP))
 	for row in Zone4.dose_rows(Game.data, level(), func(k: String, p: Dictionary) -> String: return Game.t(k, p)):
 		var k := str(row[0])
 		side.add_child(_btn(str(row[1]), str(input["dose"]) == k, func() -> void: input["dose"] = k))
 
 
-func _draw_dose_journal() -> void:
-	_lines(Vector2(10, 30), Zone4.journal_text(Game.data, level(), func(k: String, p: Dictionary) -> String: return Game.t(k, p)), 22)
+func _draw_dose_journal() -> float:
+	var text := Zone4.journal_text(Game.data, level(), func(k: String, p: Dictionary) -> String: return Game.t(k, p))
+	# the moon by the heading «Снотворные капли» (DLG-DOCR-002; the support of the «sleep» row of DOC-02 on hard)
+	board.draw_colored_polygon(SignDraw.crescent(Vector2(24, 30), 15, Vector2(31, 27), 13), UiKit.LAMP)
+	return _lines(Vector2(50, 40), text)
 
 
 # ============================================================ DOC-02 «Аптечка на пропорции» (6.4)
@@ -513,11 +576,30 @@ func _cycle_weight(w: Variant) -> void:
 	_save_progress()
 
 
-func _draw_balance_lock() -> void:
-	var y := _lines(Vector2(10, 30), Zone4.kit_table_text(Game.data, level(), func(k: String, p: Dictionary) -> String: return Game.t(k, p)), 22)
+## The prescription table under the glass (6.4): a pictogram per row (the moon — sleep, a crescent without a circle, not
+## the sign Moon), the name (easy, normal; hard — the pictogram only), the parts and the dose from values. Easy: the
+## «sleep» row under a ribbon. Below — the beam: the left arm 3 notches long, the right 1, pans at the ends.
+func _draw_balance_lock() -> float:
+	var y := 44.0
+	_txt(Vector2(10, y), Game.t("doc.kit.table.title"), TXT + 4, UiKit.LAMP)
+	y += 16
+	var names := bool(_v.get("names", true))
+	for r in _v.get("recipes", []):
+		var nm := str(r.get("name", ""))
+		var row_y := y + 40
+		if bool(_v.get("ribbon", false)) and nm == "sleep":          # easy: the ribbon over the «sleep» row
+			board.draw_rect(Rect2(Vector2(4, row_y - 32), Vector2(board.size.x - 20, 42)), Color(0.64, 0.28, 0.18, 0.55))
+		_picto(Vector2(30, row_y - 11), nm, 15.0)
+		# hard: no word — the pictogram stands for the name (values names: false)
+		var t := Game.t("doc.kit.table.row", {"name": Game.t("kit.name." + nm) if names else "", "a": Zone4._num(r.get("a", "")),
+			"b": Zone4._num(r.get("b", "")), "dose_g": Zone4._num(r.get("dose_g", ""))})
+		if not names:
+			t = t.trim_prefix(" — ").trim_prefix("— ").strip_edges()
+		_txt(Vector2(60, row_y), t)
+		y = row_y + 4
 	var arms: Array = _v.get("arms", [3, 1])
-	var pivot := Vector2(300, y + 120)
-	var unit := 50.0
+	var pivot := Vector2(330, y + 110)
+	var unit := 70.0
 	var lsum := 0.0
 	var rsum := 0.0
 	for w in input["left"]:
@@ -527,20 +609,64 @@ func _draw_balance_lock() -> void:
 	var tilt := clampf((rsum * float(arms[1]) - lsum * float(arms[0])) * 0.02, -0.3, 0.3)
 	var a := pivot + Vector2(-float(arms[0]) * unit, 0).rotated(tilt)
 	var b := pivot + Vector2(float(arms[1]) * unit, 0).rotated(tilt)
-	board.draw_line(a, b, BRASS, 6.0)
-	board.draw_circle(pivot, 8, UiKit.INK)
-	if bool(_v.get("ribbon", false)):                            # easy: the ribbon marks the long arm «1»
-		_txt(a + Vector2(-10, -14), "1", 22, UiKit.MAPLE)
-		_txt(b + Vector2(-6, -14), "3", 22, UiKit.MAPLE)
-	_txt(a + Vector2(-30, 40), ", ".join(Array(input["left"]).map(func(x: Variant) -> String: return str(int(x)))), 22)
-	_txt(b + Vector2(-10, 40), ", ".join(Array(input["right"]).map(func(x: Variant) -> String: return str(int(x)))), 22)
+	board.draw_line(pivot + Vector2(0, 8), pivot + Vector2(0, 90), UiKit.FOG, 6.0)     # the post
+	board.draw_line(a, b, BRASS, 8.0)
+	for k in range(1, int(arms[0]) + 1):                          # the notches: 3 on the left arm, 1 on the right
+		var nk := pivot + Vector2(-k * unit, 0).rotated(tilt)
+		board.draw_line(nk + Vector2(0, -12).rotated(tilt), nk + Vector2(0, 12).rotated(tilt), UiKit.INK, 3.0)
+	for k in range(1, int(arms[1]) + 1):
+		var nk := pivot + Vector2(k * unit, 0).rotated(tilt)
+		board.draw_line(nk + Vector2(0, -12).rotated(tilt), nk + Vector2(0, 12).rotated(tilt), UiKit.INK, 3.0)
+	_txt(pivot + Vector2(-float(arms[0]) * unit * 0.5 - 8, -22), str(int(arms[0])), TXT, UiKit.LAMP)
+	_txt(pivot + Vector2(float(arms[1]) * unit * 0.5 - 8, -22), str(int(arms[1])), TXT, UiKit.LAMP)
+	board.draw_circle(pivot, 9, UiKit.INK)
+	for end in [[a, input["left"]], [b, input["right"]]]:          # the pans and the weights on them
+		var c: Vector2 = end[0]
+		board.draw_line(c, c + Vector2(0, 40), UiKit.FOG, 2.0)
+		board.draw_arc(c + Vector2(0, 40), 34, 0, PI, 16, BRASS, 5.0)
+		var wx := -20.0
+		for w in end[1]:
+			_weight_small(c + Vector2(wx, 52), int(w))
+			wx += 22.0
+	return pivot.y + 140
+
+
+## A lock weight on a pan: a small brass block with its stamp.
+func _weight_small(c: Vector2, mass: int) -> void:
+	board.draw_rect(Rect2(c - Vector2(9, 22), Vector2(18, 22)), BRASS)
+	_txt(c + Vector2(-8, -28), str(mass), TXT - 4, UiKit.LAMP)
+
+
+## The pictograms of the prescription rows (class A).
+func _picto(c: Vector2, name: String, r: float) -> void:
+	var col := UiKit.LAMP
+	match name:
+		"sleep":                                                    # a crescent, no circle round it
+			board.draw_colored_polygon(SignDraw.crescent(c, r, c + Vector2(r * 0.45, -r * 0.2), r * 0.85), col)
+		"heart":
+			board.draw_circle(c + Vector2(-r * 0.45, -r * 0.2), r * 0.5, col)
+			board.draw_circle(c + Vector2(r * 0.45, -r * 0.2), r * 0.5, col)
+			board.draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.92, 0), c + Vector2(r * 0.92, 0), c + Vector2(0, r)]), col)
+		"cough":
+			for k in 3:
+				board.draw_arc(c + Vector2(-r * 0.6, 0), r * (0.4 + k * 0.3), -0.7, 0.7, 8, col, 3.0)
+		"fever":
+			board.draw_line(c + Vector2(0, -r), c + Vector2(0, r * 0.4), col, 5.0)
+			board.draw_circle(c + Vector2(0, r * 0.6), r * 0.35, col)
+		"pain":
+			board.draw_polyline(PackedVector2Array([c + Vector2(-r * 0.3, -r), c + Vector2(r * 0.3, -r * 0.1),
+				c + Vector2(-r * 0.2, 0), c + Vector2(r * 0.3, r)]), col, 4.0)
+		"stomach":
+			board.draw_arc(c, r * 0.8, 0.3, TAU - 0.3, 20, col, 5.0)
+		_:
+			board.draw_circle(c, r * 0.4, col)
 
 
 # ============================================================ GAL-02 «Часы-кукушка» (6.5)
 
 func _side_cuckoo() -> void:
 	var held := Zone4.held_weight(Game.state)
-	side.add_child(UiKit.label(Game.t("item.doc_weight") + (": %d" % held if held > 0 else ""), UiKit.FONT_UI - 4, UiKit.LAMP))
+	side.add_child(UiKit.label(Game.t("item.doc_weight") + (": %d" % held if held > 0 else ""), UiKit.FONT_UI, UiKit.LAMP))
 
 
 func _draw_cuckoo() -> void:
@@ -565,7 +691,7 @@ func _weight(c: Vector2, mass: int, stamp: bool) -> void:
 	board.draw_rect(Rect2(c - Vector2(w / 2, 0), Vector2(w, h)), BRASS)
 	board.draw_arc(c - Vector2(0, 6), 7, 0, TAU, 12, BRASS, 3.0)
 	if stamp:
-		_txt(c + Vector2(-w / 2, h + 24), str(mass), 20, UiKit.LAMP)
+		_txt(c + Vector2(-w / 2, h + 24), str(mass), TXT - 4, UiKit.LAMP)
 
 
 # ============================================================ the doctor's scales (ACT-DOC-SCALES)
@@ -574,11 +700,15 @@ func _side_scales() -> void:
 	var held := Zone4.held_weight(Game.state)
 	for m in Zone4.doctor_set(Game.data, level()):
 		var mm := int(m)
-		side.add_child(_btn("%d" % mm, held == mm, func() -> void: Zone4.take_weight(Game.state, mm)))
+		side.add_child(_btn("%d" % mm, held == mm, func() -> void:
+			Zone4.take_weight(Game.state, mm)
+			Game.autosave()))                 # the weight in hand survives closing the game (QA zone 4 r1 N10)
 	if held > 0:
-		side.add_child(_btn(Game.t("pz.gal02.put_back"), false, func() -> void: Zone4.put_weight_back(Game.state)))
+		side.add_child(_btn(Game.t("pz.gal02.put_back"), false, func() -> void:
+			Zone4.put_weight_back(Game.state)
+			Game.autosave()))
 	if Game.state.has("has.IT-CUCKOO-WEIGHT"):                    # hard: weigh the cuckoo's weight here
-		side.add_child(UiKit.label(Game.t("pz.gal02.weigh"), UiKit.FONT_UI - 4, UiKit.LAMP))
+		side.add_child(UiKit.label(Game.t("pz.gal02.weigh"), UiKit.FONT_UI, UiKit.LAMP))
 		var row: Array = []
 		for m in Zone4.doctor_set(Game.data, level()):
 			var mm := int(m)
@@ -633,43 +763,101 @@ func _side_valves() -> void:
 		side.add_child(_row(row))
 
 
-func _draw_valves() -> void:
-	var y := _lines(Vector2(10, 30), Zone4.schedule_text(Game.data, level(), func(k: String, p: Dictionary) -> String: return Game.t(k, p)), 22)
-	_txt(Vector2(10, y + 10), "15", 40, UiKit.MAPLE)                    # today (story): the 15th
+## The watering chart (6.6): its title «Галочка — полито», the rule of every plant (text, values), the grid of the days
+## 1…15 with the pencil ticks up to the 14th (Zone4Puzzles.cons03_ticks) — today's column empty; then the pipe scheme
+## with Tarn's inscription «Лишний вентиль — течь» (QA zone 4 r1 С2).
+func _draw_valves() -> float:
+	var tr := func(k: String, p: Dictionary) -> String: return Game.t(k, p)
+	var y := _lines(Vector2(10, 40), Game.t("doc.cons.schedule.title"), TXT, UiKit.LAMP)
+	y = _lines(Vector2(10, y + 4), Zone4.schedule_text(Game.data, level(), tr))
+	var today := int(_v.get("today", 15))
+	var ticks := Zone4Puzzles.cons03_ticks(_v)
+	var cell := minf(46.0, (board.size.x - 70.0) / today)
+	var gx := 60.0
+	y += 20
+	for d in range(1, today + 1):                                  # the day numbers
+		_txt(Vector2(gx + (d - 1) * cell + 4, y + 24), str(d), TXT - 6, UiKit.FOG)
+	y += 34
+	var plants: Array = ticks.keys()
+	plants.sort()
+	for p in plants:
+		_txt(Vector2(14, y + 30), str(p), TXT, UiKit.IVORY)
+		for d in range(1, today + 1):
+			var r := Rect2(Vector2(gx + (d - 1) * cell, y), Vector2(cell, 40))
+			board.draw_rect(r, Color(1, 1, 1, 0.25), false, 1.0)
+			if Array(ticks[p]).has(d):                              # a pencil tick
+				var o := r.position
+				board.draw_polyline(PackedVector2Array([o + Vector2(cell * 0.22, 20), o + Vector2(cell * 0.42, 31),
+					o + Vector2(cell * 0.8, 8)]), Color(0.75, 0.75, 0.72), 3.0)
+		y += 40
+	# the pipe scheme: the pump, the branches, the plants; Tarn's inscription under it
+	y += 40
+	_txt(Vector2(10, y), Game.t("cons.pipes.title"), TXT, UiKit.LAMP)
+	y += 20
 	var br := Zone4Puzzles.cons03_branches(_v)
 	var keys: Array = br.keys()
 	keys.sort()
-	var x := 120.0
+	var x := 150.0
+	board.draw_rect(Rect2(Vector2(50, y + 20), Vector2(40, 40)), UiKit.FOG)
 	for b in keys:
 		var on := Array(input["open"]).has(str(b))
-		board.draw_line(Vector2(60, y + 60), Vector2(x, y + 100), UiKit.LAMP if on else UiKit.FOG, 4.0)
-		_txt(Vector2(x - 8, y + 96), str(b), 22, UiKit.LAMP)
+		board.draw_line(Vector2(90, y + 40), Vector2(x, y + 100), UiKit.LAMP if on else UiKit.FOG, 4.0)
+		_txt(Vector2(x - 10, y + 100), str(b), TXT, UiKit.LAMP)
 		for i in Array(br[b]).size():
-			var p := str(int(br[b][i]))
-			var px := Vector2(x - 40 + i * 40, y + 170)
-			board.draw_line(Vector2(x, y + 104), px, UiKit.LAMP if on and Array(input["open"]).has(p) else UiKit.FOG, 2.0)
-			_txt(px + Vector2(-6, 26), p, 22, UiKit.IVORY)
-		x += 150
+			var pl := str(int(br[b][i]))
+			var px := Vector2(x - 60 + i * 60, y + 190)
+			board.draw_line(Vector2(x, y + 108), px, UiKit.LAMP if on and Array(input["open"]).has(pl) else UiKit.FOG, 3.0)
+			_txt(px + Vector2(-9, 36), pl, TXT, UiKit.IVORY)
+		x += 230
+	y += 270
+	return _lines(Vector2(10, y), Game.t("cons.pipes.inscription"), TXT, UiKit.LAMP)
 
 
 # ============================================================ MAZE-01 «Путь по знакам изгороди» (6.7)
 
+## The way is laid on the plan itself: a tap on a fork joined to the last one by a hedge path walks there, a tap on the
+## last fork steps back (QA zone 4 r1 К3: no service names F0…F12 to choose from).
 func _side_maze_plan() -> void:
+	side.add_child(_btn(Game.t("pz.maze01.clear"), false, func() -> void: input["route"] = ["G"], 0))
+
+
+## The screen position of a plan node (MazePlanDraw — the same drawing as the plate of the close-up).
+func plan_pos(n: String) -> Vector2:
+	return MazePlanDraw.node_pos(_v.get("graph", {}), n, Rect2(Vector2.ZERO, board.size))
+
+
+## Tests / input: a tap on a plan node.
+func tap_node(n: String) -> void:
+	if locked() or _done:
+		return
 	var route: Array = input["route"]
 	var here := str(route[route.size() - 1])
-	var adj := Zone4Puzzles.maze_adj(_v.get("graph", {}))
-	var row: Array = []
-	for x in adj.get(here, []):
-		var to := str(x["to"])
-		if route.has(to):
-			continue
-		row.append(_btn(to, false, func() -> void: _step(to), 110))
-		if row.size() == 3:
-			side.add_child(_row(row))
-			row = []
-	if not row.is_empty():
-		side.add_child(_row(row))
-	side.add_child(_btn(Game.t("pz.maze01.clear"), false, func() -> void: input["route"] = ["G"], 0))
+	if n == here and route.size() > 1:
+		route.pop_back()
+		_save_progress()
+	elif not route.has(n):
+		for x in Zone4Puzzles.maze_adj(_v.get("graph", {})).get(here, []):
+			if str(x["to"]) == n:
+				_step(n)
+				break
+	_refresh()
+
+
+func _on_plan_input(ev: InputEvent) -> void:
+	if mode != "maze_plan":
+		return
+	var tap := ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
+	if not tap and not (ev is InputEventScreenTouch and ev.pressed):
+		return
+	var best := ""
+	var bd := 40.0
+	for n in _v.get("graph", {}).get("nodes", {}):
+		var d := plan_pos(str(n)).distance_to(ev.position)
+		if d < bd:
+			bd = d
+			best = str(n)
+	if best != "":
+		tap_node(best)
 
 
 func _step(to: String) -> void:
@@ -685,41 +873,13 @@ func _step(to: String) -> void:
 
 
 func _draw_maze_plan() -> void:
-	var g: Dictionary = _v.get("graph", {})
-	var nodes: Dictionary = g.get("nodes", {})
-	var mx := 1.0
-	var my := 1.0
-	for n in nodes:
-		mx = maxf(mx, float(nodes[n][0]))
-		my = maxf(my, float(nodes[n][1]))
-	var area := board.size - Vector2(80, 80)
-	var pos := func(n: String) -> Vector2:
-		return Vector2(40, 40) + Vector2(float(nodes[n][0]) / mx * area.x, float(nodes[n][1]) / my * area.y)
 	var route: Array = input["route"]
-	for e in g.get("edges", []):
-		var a: Vector2 = pos.call(str(e["a"]))
-		var b: Vector2 = pos.call(str(e["b"]))
-		var on := false
-		for i in route.size() - 1:
-			if (str(route[i]) == str(e["a"]) and str(route[i + 1]) == str(e["b"])) or (str(route[i]) == str(e["b"]) and str(route[i + 1]) == str(e["a"])):
-				on = true
-		board.draw_line(a, b, UiKit.LAMP if on else Color(0.3, 0.45, 0.3), 5.0 if on else 3.0)
-		# the sign on the post at the start of the branch (a third of the way from each end)
-		if e.has("sa"):
-			_sign(a.lerp(b, 0.28), str(e["sa"]), bool(e.get("ia", false)))
-		if e.has("sb"):
-			_sign(b.lerp(a, 0.28), str(e["sb"]), bool(e.get("ib", false)))
-	for n in nodes:
-		var c: Vector2 = pos.call(str(n))
-		board.draw_circle(c, 16, UiKit.IVORY if not route.has(n) else UiKit.LAMP)
-		_txt(c + Vector2(-14, 6), str(n), 16, UiKit.INK)
-
-
-func _sign(c: Vector2, s: String, inverted: bool) -> void:
-	board.draw_circle(c, 13, UiKit.INK)
-	_txt(c + Vector2(-10, 5), Game.t("sign." + s).substr(0, 2), 14, UiKit.MAPLE if inverted else UiKit.LAMP)
-	if inverted:
-		board.draw_line(c + Vector2(-12, -12), c + Vector2(12, 12), UiKit.MAPLE, 2.0)
+	var here := str(route[route.size() - 1])
+	var next: Array = []
+	for x in Zone4Puzzles.maze_adj(_v.get("graph", {})).get(here, []):
+		if not route.has(str(x["to"])):
+			next.append(str(x["to"]))
+	MazePlanDraw.draw(board, _v.get("graph", {}), Rect2(Vector2.ZERO, board.size), route, next)
 
 
 # ============================================================ CASE-02 «Юлиан и доктор» (6.8)

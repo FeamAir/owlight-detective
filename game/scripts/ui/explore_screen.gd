@@ -1060,10 +1060,11 @@ func _process(delta: float) -> void:
 		# QA zone 3 r1 Р8: over a zone-3 puzzle the strip sits in the bottom row between «Назад» and the action, so it
 		# never covers the sources (the shelf labels of LIB-01); elsewhere just above that row, as before
 		var top_ov: Node = _overlays.get_child(_overlays.get_child_count() - 1) if _overlays.get_child_count() > 0 else null
-		var low := top_ov is Zone3PuzzleScreen
+		# (zone 4 too, QA zone 4 r1 К3: the strip covered the gate of the maze plan)
+		var low := top_ov is Zone3PuzzleScreen or top_ov is Zone4PuzzleScreen
 		# … and while the screen's feedback card («Неверно») holds that row the strip steps out of sight (the line
 		# keeps running and stays in the line log): raised, it would cover the sources again
-		var veil := low and (top_ov as Zone3PuzzleScreen).card_visible()
+		var veil := low and (top_ov as PuzzleScreen).card_visible()
 		_sub_panel.modulate.a = 0.0 if veil else 1.0
 		_sub_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE if veil else Control.MOUSE_FILTER_STOP
 		_sub_panel.anchor_left = 0.23 if low else 0.16
@@ -1447,6 +1448,8 @@ func enter_zone4() -> void:
 		Audio.play(str(en["sound"]))
 	_check_goals()
 	_move_to(str(en["to"]), en["lines"])
+	Zone4.supper_seen(Game.state)        # seen to its end: a later save no longer replays it (QA zone 4 r1 С6)
+	Game.autosave()
 	Game.state_changed.emit()
 
 

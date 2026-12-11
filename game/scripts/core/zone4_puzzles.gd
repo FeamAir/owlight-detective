@@ -54,15 +54,64 @@ static func cons02_pieces(v: Dictionary) -> Array:
 	return out
 
 
-## placed: {piece: {sheet: "a"|"b", slot: int, rot: 0..3, flip: bool}}. A piece of the other paper (or a decoy) on a
-## sheet → «paper»; the right paper in the wrong place or turned → «edge».
+## The order of the pieces in the field (QA zone 4 r1 К2): shuffled by a fixed seed (a reload shows the same field), so
+## that no piece lies next to its neighbour of the answer and the papers are mixed — the order tells nothing.
+static func cons02_field(v: Dictionary, seed: int) -> Array:
+	var pieces := cons02_pieces(v)
+	var rng := RandomNumberGenerator.new()
+	for t in 200:
+		rng.seed = seed + t * 7919
+		var out := pieces.duplicate()
+		for i in range(out.size() - 1, 0, -1):
+			var j := rng.randi_range(0, i)
+			var x: Variant = out[i]
+			out[i] = out[j]
+			out[j] = x
+		if cons02_field_ok(out):
+			return out
+	return pieces
+
+
+## No two neighbours of the field are neighbours of the answer (the same paper, numbers one apart) and no run of three
+## pieces of one paper.
+static func cons02_field_ok(field: Array) -> bool:
+	for i in field.size() - 1:
+		var p := str(field[i])
+		var q := str(field[i + 1])
+		if p.substr(0, 1) == q.substr(0, 1) and absi(int(p.substr(1)) - int(q.substr(1))) == 1:
+			return false
+		if i + 2 < field.size() and p.substr(0, 1) == q.substr(0, 1) and q.substr(0, 1) == str(field[i + 2]).substr(0, 1):
+			return false
+	return true
+
+
+## placed: {piece: {sheet: "a"|"b", slot: int, rot: 0..3, flip: bool}}. The two backing sheets are alike (QA zone 4 r1
+## К2: nothing on the screen says which paper goes on which): a sheet takes the paper most of its pieces are of (a tie
+## or both sheets of one paper — sheet «a» takes paper a). A piece of the other paper (or a decoy) on a sheet →
+## «paper»; the right paper in the wrong place or turned → «edge».
+static func cons02_sheet_papers(placed: Dictionary) -> Dictionary:
+	var out := {"a": "a", "b": "b"}
+	var cnt := {"a": {"a": 0, "b": 0}, "b": {"a": 0, "b": 0}}
+	for p in placed:
+		var paper := str(p).substr(0, 1)
+		var sh := str(placed[p].get("sheet", ""))
+		if cnt.has(sh) and paper in ["a", "b"]:
+			cnt[sh][paper] += 1
+	var ma := "b" if cnt["a"]["b"] > cnt["a"]["a"] else "a"
+	var mb := "a" if cnt["b"]["a"] > cnt["b"]["b"] else "b"
+	if ma != mb:
+		out = {"a": ma, "b": mb}
+	return out
+
+
 static func cons02_check(v: Dictionary, placed: Dictionary) -> Dictionary:
 	var wrong: Array = []
 	var rule := ""
+	var papers := cons02_sheet_papers(placed)
 	for p in placed:
 		var pl: Dictionary = placed[p]
 		var paper := str(p).substr(0, 1)
-		if paper == "d" or str(pl.get("sheet", "")) != paper:
+		if paper == "d" or str(papers.get(str(pl.get("sheet", "")), "")) != paper:
 			rule = "paper"
 			wrong.append(p)
 		elif int(pl.get("slot", -1)) != int(str(p).substr(1)) or int(pl.get("rot", 0)) % 4 != 0 or bool(pl.get("flip", false)):
@@ -148,6 +197,30 @@ static func _rule_due(rule: Dictionary, day: int, last_tick: Variant) -> bool:
 		"every_k":
 			return last_tick != null and day > int(last_tick) and (day - int(last_tick)) % int(rule.get("k", 1)) == 0
 	return false
+
+
+## The pencil ticks of the watering chart (6.6: «полито» up to the 14th, the column of today empty): {plant: [days]} —
+## the days before today the plant's rule waters it; a rule counted from the last tick (hard) — that tick and every
+## step back from it.
+static func cons03_ticks(v: Dictionary) -> Dictionary:
+	var today := int(v.get("today", 15))
+	var last: Dictionary = v.get("last_ticks", {})
+	var out := {}
+	var rules: Dictionary = v.get("rules", {})
+	for p in rules:
+		var r: Dictionary = rules[p]
+		var days: Array = []
+		var lt: Variant = last.get(str(p), last.get(int(str(p)), null))
+		var kind := str(r.get("kind", ""))
+		for d in range(1, today):
+			if kind in ["every_other", "every_k"]:
+				var step := 2 if kind == "every_other" else int(r.get("k", 1))
+				if lt != null and d <= int(lt) and (int(lt) - d) % step == 0:
+					days.append(d)
+			elif _rule_due(r, d, lt):
+				days.append(d)
+		out[int(str(p))] = days
+	return out
 
 
 static func cons03_due(v: Dictionary) -> Array:
@@ -347,7 +420,7 @@ static func mistake(data: GameData, pz: String, level: String, owned: Callable =
 		"PZ-CONS-01":
 			return [["gap", "IT-POKER"]]
 		"PZ-CONS-02":
-			return {"a0": {"sheet": "b", "slot": 0, "rot": 0, "flip": false}}
+			return {"a0": {"sheet": "a", "slot": 0, "rot": 0, "flip": false}, "b0": {"sheet": "a", "slot": 1, "rot": 0, "flip": false}}
 		"PZ-DOC-01":
 			return [int(v["answer"]["shortfall"]) + 5, str(v["answer"]["dose"])]
 		"PZ-DOC-02":

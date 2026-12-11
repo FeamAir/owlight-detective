@@ -402,7 +402,8 @@ hotspots:
   # просто проход. Значок двери перед ней виден всегда (как с аллеи: dpitch −20).
   - id: HS-STUDY-TERRACE
     vp: VP-STUDY-2
-    pos: { yaw: 139.3, pitch: -5.2, size_deg: 14.9 }
+    pos: { yaw: 142.4, pitch: -5.0, size_deg: 17.0 }   # якорь художника (zone2-paint-log р10, п.5)
+    hit: { left: 4.2, right: 4.3, up: 8.3, down: 8.5 }  # QA zone2-sweep-r6 Р6-2: вся дверь — от верха (+3.3°) до пола (−13.5°), 138.2…146.7°
     action: &terrace_door
       kind: door
       gate: GT-P19

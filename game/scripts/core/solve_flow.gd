@@ -94,13 +94,25 @@ static func opened_name(id: String, data: GameData, lang: String) -> String:
 		return data.ui(str(data.code(id).get("title", id)), lang)
 	if id == "GT-P03":
 		return data.ui("opened.gatehouse", lang)
-	return data.ui("opened." + id.to_lower(), lang)
+	var key := "opened." + id.to_lower()
+	if id.begins_with("GT-") and not data.raw.get("strings", {}).has(key):
+		# zone 4 (QA zone 4 r1 N1): a gate without its own «opened» name is named by the place it opens — the location
+		# of its last viewpoint (GT-P11 → «Оранжерея», GT-MAZE → «Центр лабиринта»)
+		var opens: Array = data.gate(id).get("opens", [])
+		if not opens.is_empty():
+			var loc := str(data.viewpoint(str(opens[opens.size() - 1])).get("location", ""))
+			var ld: Dictionary = data._entry("locations", loc)
+			if ld.has("name_key"):
+				return data.ui(str(ld["name_key"]), lang)
+	return data.ui(key, lang)
 
 
 static func opened_text(pz: String, st: GameState, lang: String) -> String:
 	var names: Array = []
 	for id in opened_ids(pz, st):
-		names.append(opened_name(id, st.data, lang))
+		var n := opened_name(id, st.data, lang)
+		if not names.has(n):                 # a clue and its document of one name are said once (QA zone 4 r1 N2)
+			names.append(n)
 	if names.is_empty():
 		return ""
 	return st.data.ui("pz.card.opened", lang, {"list": "; ".join(names)})

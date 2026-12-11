@@ -62,6 +62,11 @@ strings:
   doc.garden.book.title:  { ru: "Садовый блокнот Тарна", en: "Tarn's garden notebook" }
   doc.garden.book:        { ru: "Сад и лабиринт.\nИзгородь подстричь до заморозков. Знаки на столбиках подкрасить.\nВ. в детстве выходила из лабиринта быстрее меня.\n14 окт. Полил. Лабиринт подстриг. Завтра — гость с утреннего поезда.\nА. Т.", en: "The garden and the maze.\nClip the hedge before the frosts. Touch up the signs on the posts.\nAs a child, V. always got out of the maze faster than I did.\n14 Oct. Watered. Clipped the maze. Tomorrow — a guest off the morning train.\nA. T." }
   doc.maze.legend.title:  { ru: "Легенда садовых знаков", en: "The key to the garden signs" }
+  doc.maze.legend.rule:   { ru: "К центру — по знакам, по порядку их чисел: от первого к следующему, и так до конца.", en: "To the centre — follow the signs in the order of their numbers: from the first to the next, and so on to the end." }
+  doc.maze.legend.row:    { ru: "{n} — {sign}", en: "{n} — {sign}" }
+  doc.maze.legend.more:   { ru: "Дальше — по тому же счёту.", en: "Then on, counting the same way." }
+  doc.maze.legend.upside: { ru: "Знак вверх ногами — тупик.", en: "A sign upside down means a dead end." }
+  doc.cuckoo.note.title:  { ru: "Записка «Для В.»", en: "The note 'For V.'" }
   doc.cuckoo.note:        { ru: "Для В.\nИди по знакам, как по счёту.\nПапа", en: "For V.\nFollow the signs the way you count.\nPapa" }
   doc.maze.plan.title:    { ru: "План лабиринта", en: "The maze plan" }
   card.cl_doc_sleep:      { ru: "Говорит: ночью спал с десяти (доктор)", en: "Says he slept from ten that night (the doctor)" }
