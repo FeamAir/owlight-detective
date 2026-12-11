@@ -146,6 +146,174 @@
 | 138 | 12-11 04:21 | `fal-ai/flux-pro/kontext` | заплатка libdoor_ajar HALL-1 (уже щель) | 1 | 0.040 | 9.488 | ok → doorc/ (1 файл.) |
 | 139 | 12-11 04:21 | `fal-ai/flux-pro/kontext` | заплатка safe_open STUDY-2: крышка шкатулки | 1 | 0.040 | 9.528 | ok → safe2c/ (1 файл.) |
 | 140 | 12-11 04:21 | `fal-ai/flux-pro/kontext` | заплатка safe_open STUDY-1: крышка шкатулки | 1 | 0.040 | 9.568 | ok → safe1c/ (1 файл.) |
+| 141 | 12-11 10:16 | `fal-ai/flux-pro/v1/depth` | lib: вид 2, поверхности (Depth pro) | 1 | 0.050 | 9.618 | ok → S_v2/ (1 файл.) |
+| 142 | 12-11 10:18 | `fal-ai/flux-general/image-to-image` | lib: вид 2 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 9.697 | ok → H1_v2/ (1 файл.) |
+| 143 | 12-11 10:18 | `fal-ai/flux-pro/v1/depth` | lib: вид 5, поверхности (Depth pro) | 1 | 0.050 | 9.747 | ошибка: HTTP Error 422: Unprocessable Entity |
+| 144 | 12-11 10:19 | `fal-ai/flux-pro/v1/depth` | lib: вид 0, поверхности (Depth pro) | 1 | 0.050 | 9.797 | ok → S_v0/ (1 файл.) |
+| 145 | 12-11 10:19 | `fal-ai/flux-pro/v1/depth` | lib: вид 7, поверхности (Depth pro) | 1 | 0.050 | 9.847 | ошибка: HTTP Error 422: Unprocessable Entity |
+| 146 | 12-11 10:19 | `fal-ai/flux-pro/v1/depth` | lib: вид 4, поверхности (Depth pro) | 1 | 0.050 | 9.897 | ok → S_v4/ (1 файл.) |
+| 147 | 12-11 10:19 | `fal-ai/flux-pro/v1/depth` | lib: вид 3, поверхности (Depth pro) | 1 | 0.050 | 9.947 | ok → S_v3/ (1 файл.) |
+| 148 | 12-11 10:20 | `fal-ai/flux-pro/v1/depth` | lib: вид 1, поверхности (Depth pro) | 1 | 0.050 | 9.997 | ok → S_v1/ (1 файл.) |
+| 149 | 12-11 10:20 | `fal-ai/flux-pro/v1/depth` | lib: вид 6, поверхности (Depth pro) | 1 | 0.050 | 10.047 | ok → S_v6/ (1 файл.) |
+| 150 | 12-11 10:20 | `fal-ai/flux-pro/v1/depth` | lib: вид 9, поверхности (Depth pro) | 1 | 0.050 | 10.097 | ok → S_v9/ (1 файл.) |
+| 151 | 12-11 10:20 | `fal-ai/flux-pro/v1/depth` | lib: проба вида 5 (поиск причины ошибки 422), вручную | 1 | 0.050 | 10.147 | ok (проба, не используется) |
+| 152 | 12-11 10:20 | `fal-ai/flux-pro/v1/depth` | lib: вид 5, поверхности (Depth pro) | 1 | 0.050 | 10.197 | ошибка: HTTP Error 422: Unprocessable Entity |
+| 153 | 12-11 10:20 | `fal-ai/flux-pro/v1/depth` | lib: вид 7, поверхности (Depth pro) | 1 | 0.050 | 10.247 | ошибка: HTTP Error 422: Unprocessable Entity |
+| 154 | 12-11 10:21 | `fal-ai/flux-general/image-to-image` | lib: вид 2 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 10.326 | ok → H1_v2/ (1 файл.) |
+| 155 | 12-11 10:21 | `fal-ai/flux-general/image-to-image` | lib: вид 0 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 10.405 | ok → H1_v0/ (1 файл.) |
+| 156 | 12-11 10:21 | `fal-ai/flux-general/image-to-image` | lib: вид 1 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 10.484 | ok → H1_v1/ (1 файл.) |
+| 157 | 12-11 10:21 | `fal-ai/flux-general/image-to-image` | lib: вид 3 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 10.563 | ok → H1_v3/ (1 файл.) |
+| 158 | 12-11 10:21 | `fal-ai/flux-general/image-to-image` | lib: вид 4 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 10.642 | ok → H1_v4/ (1 файл.) |
+| 159 | 12-11 10:22 | `fal-ai/flux-general/image-to-image` | lib: вид 5 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 10.721 | ok → H1_v5/ (1 файл.) |
+| 160 | 12-11 10:22 | `fal-ai/flux-general/image-to-image` | lib: вид 7 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 10.800 | ok → H1_v7/ (1 файл.) |
+| 161 | 12-11 10:22 | `fal-ai/flux-general/image-to-image` | lib: вид 9 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 10.879 | ok → H1_v9/ (1 файл.) |
+| 162 | 12-11 10:22 | `fal-ai/flux-general/image-to-image` | lib: вид 6 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 10.958 | ok → H1_v6/ (1 файл.) |
+| 163 | 12-11 10:24 | `fal-ai/flux-pro/v1/depth` | lib: вид 8, поверхности (Depth pro) | 1 | 0.050 | 11.008 | ok → S_v8/ (1 файл.) |
+| 164 | 12-11 10:26 | `fal-ai/flux-general/inpainting` | lib: потолок над/под точкой (дорисовка шапки) | 1 | 0.079 | 11.087 | ok → P_up/ (1 файл.) |
+| 165 | 12-11 10:27 | `fal-ai/flux-general/inpainting` | lib: пол над/под точкой (дорисовка шапки) | 1 | 0.079 | 11.166 | ok → P_down/ (1 файл.) |
+| 166 | 12-11 10:28 | `fal-ai/flux-general/inpainting` | lib: потолок над/под точкой (дорисовка шапки) | 1 | 0.079 | 11.245 | ok → P_up/ (1 файл.) |
+| 167 | 12-11 10:29 | `fal-ai/flux-general/inpainting` | lib: пол над/под точкой (дорисовка шапки) | 1 | 0.079 | 11.324 | ok → P_down/ (1 файл.) |
+| 168 | 12-11 10:29 | `fal-ai/flux-general/image-to-image` | lib: потолок — шапка (img2img 0.45) | 1 | 0.079 | 11.403 | ok → Q_up/ (1 файл.) |
+| 169 | 12-11 10:30 | `fal-ai/flux-general/image-to-image` | lib: пол — шапка (img2img 0.45) | 1 | 0.079 | 11.482 | ok → Q_down/ (1 файл.) |
+| 170 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | gal: вид 2, поверхности (Depth pro) | 1 | 0.050 | 11.532 | ok → S_v2/ (1 файл.) |
+| 171 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | gal: вид 4, поверхности (Depth pro) | 1 | 0.050 | 11.582 | ok → S_v4/ (1 файл.) |
+| 172 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | gal: вид 0, поверхности (Depth pro) | 1 | 0.050 | 11.632 | ok → S_v0/ (1 файл.) |
+| 173 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | gal: вид 1, поверхности (Depth pro) | 1 | 0.050 | 11.682 | ok → S_v1/ (1 файл.) |
+| 174 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | gal: вид 3, поверхности (Depth pro) | 1 | 0.050 | 11.732 | ok → S_v3/ (1 файл.) |
+| 175 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | gal: вид 5, поверхности (Depth pro) | 1 | 0.050 | 11.782 | ok → S_v5/ (1 файл.) |
+| 176 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | gal: вид 6, поверхности (Depth pro) | 1 | 0.050 | 11.832 | ok → S_v6/ (1 файл.) |
+| 177 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | gal: вид 7, поверхности (Depth pro) | 1 | 0.050 | 11.882 | ok → S_v7/ (1 файл.) |
+| 178 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | jul: вид 1, поверхности (Depth pro) | 1 | 0.050 | 11.932 | ok → S_v1/ (1 файл.) |
+| 179 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | jul: вид 4, поверхности (Depth pro) | 1 | 0.050 | 11.982 | ok → S_v4/ (1 файл.) |
+| 180 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | jul: вид 2, поверхности (Depth pro) | 1 | 0.050 | 12.032 | ok → S_v2/ (1 файл.) |
+| 181 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | jul: вид 0, поверхности (Depth pro) | 1 | 0.050 | 12.082 | ok → S_v0/ (1 файл.) |
+| 182 | 12-11 10:38 | `fal-ai/flux-pro/v1/depth` | jul: вид 3, поверхности (Depth pro) | 1 | 0.050 | 12.132 | ok → S_v3/ (1 файл.) |
+| 183 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | jul: вид 5, поверхности (Depth pro) | 1 | 0.050 | 12.182 | ok → S_v5/ (1 файл.) |
+| 184 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | jul: вид 6, поверхности (Depth pro) | 1 | 0.050 | 12.232 | ok → S_v6/ (1 файл.) |
+| 185 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | jul: вид 7, поверхности (Depth pro) | 1 | 0.050 | 12.282 | ok → S_v7/ (1 файл.) |
+| 186 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | bil: вид 2, поверхности (Depth pro) | 1 | 0.050 | 12.332 | ok → S_v2/ (1 файл.) |
+| 187 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | bil: вид 1, поверхности (Depth pro) | 1 | 0.050 | 12.382 | ok → S_v1/ (1 файл.) |
+| 188 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | bil: вид 0, поверхности (Depth pro) | 1 | 0.050 | 12.432 | ok → S_v0/ (1 файл.) |
+| 189 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | bil: вид 3, поверхности (Depth pro) | 1 | 0.050 | 12.482 | ok → S_v3/ (1 файл.) |
+| 190 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | bil: вид 4, поверхности (Depth pro) | 1 | 0.050 | 12.532 | ok → S_v4/ (1 файл.) |
+| 191 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | bil: вид 5, поверхности (Depth pro) | 1 | 0.050 | 12.582 | ok → S_v5/ (1 файл.) |
+| 192 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | bil: вид 6, поверхности (Depth pro) | 1 | 0.050 | 12.632 | ok → S_v6/ (1 файл.) |
+| 193 | 12-11 10:39 | `fal-ai/flux-pro/v1/depth` | bil: вид 7, поверхности (Depth pro) | 1 | 0.050 | 12.682 | ok → S_v7/ (1 файл.) |
+| 194 | 12-11 10:44 | `fal-ai/flux-general/image-to-image` | gal: вид 0 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 12.761 | ok → H1_v0/ (1 файл.) |
+| 195 | 12-11 10:45 | `fal-ai/flux-general/image-to-image` | gal: потолок — шапка (img2img 0.45) | 1 | 0.079 | 12.840 | ok → Q_up/ (1 файл.) |
+| 196 | 12-11 10:46 | `fal-ai/flux-general/image-to-image` | gal: пол — шапка (img2img 0.45) | 1 | 0.079 | 12.919 | ok → Q_down/ (1 файл.) |
+| 197 | 12-11 10:50 | `fal-ai/flux-general/image-to-image` | gal: потолок — шапка (img2img 0.45) | 1 | 0.079 | 12.998 | ok → Q_up/ (1 файл.) |
+| 198 | 12-11 10:51 | `fal-ai/flux-general/image-to-image` | gal: пол — шапка (img2img 0.45) | 1 | 0.079 | 13.077 | ok → Q_down/ (1 файл.) |
+| 199 | 12-11 10:51 | `fal-ai/flux-general/image-to-image` | gal: потолок — шапка (img2img 0.45) | 1 | 0.079 | 13.156 | ok → Q_up/ (1 файл.) |
+| 200 | 12-11 10:52 | `fal-ai/flux-general/image-to-image` | gal: пол — шапка (img2img 0.45) | 1 | 0.079 | 13.235 | ok → Q_down/ (1 файл.) |
+| 201 | 12-11 10:56 | `fal-ai/flux-general/image-to-image` | gal: потолок — шапка (img2img 0.45) | 1 | 0.079 | 13.314 | ok → Q_up/ (1 файл.) |
+| 202 | 12-11 10:57 | `fal-ai/flux-general/inpainting` | gal: потолок — шапка (дорисовка по кольцу) | 1 | 0.079 | 13.393 | ok → I_up/ (1 файл.) |
+| 203 | 12-11 10:57 | `fal-ai/flux-general/inpainting` | gal: потолок — шапка (дорисовка по кольцу) | 1 | 0.079 | 13.472 | ok → I_upb/ (1 файл.) |
+| 204 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P5 (картина) | 1 | 0.025 | 13.497 | ok → P5/ (1 файл.) |
+| 205 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P3 (картина) | 1 | 0.025 | 13.522 | ok → P3/ (1 файл.) |
+| 206 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P1 (картина) | 1 | 0.025 | 13.547 | ok → P1/ (1 файл.) |
+| 207 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P4 (картина) | 1 | 0.025 | 13.572 | ok → P4/ (1 файл.) |
+| 208 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P2 (картина) | 1 | 0.025 | 13.597 | ok → P2/ (1 файл.) |
+| 209 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P6 (картина) | 1 | 0.025 | 13.622 | ok → P6/ (1 файл.) |
+| 210 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P7 (картина) | 1 | 0.025 | 13.647 | ok → P7/ (1 файл.) |
+| 211 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет TARN (картина) | 1 | 0.025 | 13.672 | ok → TARN/ (1 файл.) |
+| 212 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P8 (картина) | 1 | 0.025 | 13.697 | ok → P8/ (1 файл.) |
+| 213 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P6 (картина) | 1 | 0.025 | 13.722 | ok → P6/ (1 файл.) |
+| 214 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P2 (картина) | 1 | 0.025 | 13.747 | ok → P2/ (1 файл.) |
+| 215 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P1 (картина) | 1 | 0.025 | 13.772 | ok → P1/ (1 файл.) |
+| 216 | 12-11 10:59 | `fal-ai/flux/dev` | gal: портрет P5 (картина) | 1 | 0.025 | 13.797 | ok → P5/ (1 файл.) |
+| 217 | 12-11 11:00 | `fal-ai/flux-pro/kontext` | gal: портрет P5 — бакенбарды (Kontext) | 1 | 0.040 | 13.837 | ok → P5k/ (1 файл.) |
+| 218 | 12-11 11:00 | `fal-ai/flux-pro/kontext` | gal: портрет P5 — бакенбарды (Kontext 2) | 1 | 0.040 | 13.877 | ok → P5m/ (1 файл.) |
+| 219 | 12-11 11:17 | `fal-ai/flux-general/image-to-image` | jul: вид 3 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 13.956 | ok → H1_v3/ (1 файл.) |
+| 220 | 12-11 11:18 | `fal-ai/flux-general/image-to-image` | jul: вид 4 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 14.035 | ok → H1_v4/ (1 файл.) |
+| 221 | 12-11 11:18 | `fal-ai/flux-general/image-to-image` | jul: вид 5 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 14.114 | ok → H1_v5/ (1 файл.) |
+| 222 | 12-11 11:18 | `fal-ai/flux-general/image-to-image` | jul: вид 6 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 14.193 | ok → H1_v6/ (1 файл.) |
+| 223 | 12-11 11:18 | `fal-ai/flux-general/image-to-image` | jul: вид 2 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 14.272 | ok → H1_v2/ (1 файл.) |
+| 224 | 12-11 11:18 | `fal-ai/flux-general/image-to-image` | jul: вид 1 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 14.351 | ok → H1_v1/ (1 файл.) |
+| 225 | 12-11 11:18 | `fal-ai/flux-general/image-to-image` | jul: вид 7 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 14.430 | ok → H1_v7/ (1 файл.) |
+| 226 | 12-11 11:18 | `fal-ai/flux-general/image-to-image` | jul: вид 0 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 14.509 | ok → H1_v0/ (1 файл.) |
+| 227 | 12-11 11:20 | `fal-ai/flux-pro/kontext` | jul: bed (Kontext по виду панорамы) | 1 | 0.040 | 14.549 | ok → K_bed/ (1 файл.) |
+| 228 | 12-11 11:21 | `fal-ai/flux-pro/kontext` | jul: stand (Kontext по виду панорамы) | 1 | 0.040 | 14.589 | ok → K_stand/ (1 файл.) |
+| 229 | 12-11 11:22 | `fal-ai/flux-pro/kontext` | jul: chair (Kontext по виду панорамы) | 1 | 0.040 | 14.629 | ok → K_chair/ (1 файл.) |
+| 230 | 12-11 11:22 | `fal-ai/flux-pro/kontext` | jul: door (Kontext по виду панорамы) | 1 | 0.040 | 14.669 | ok → K_door/ (1 файл.) |
+| 231 | 12-11 11:24 | `fal-ai/flux-pro/kontext` | jul: desk (Kontext по виду панорамы) | 1 | 0.040 | 14.709 | ok → K_desk/ (1 файл.) |
+| 232 | 12-11 11:25 | `fal-ai/flux-general/image-to-image` | jul: пол — шапка (img2img 0.45) | 1 | 0.079 | 14.788 | ok → Q_down/ (1 файл.) |
+| 233 | 12-11 11:33 | `fal-ai/flux-pro/kontext` | jul: bed (Kontext по виду панорамы) | 1 | 0.040 | 14.828 | ok → K_bed/ (1 файл.) |
+| 234 | 12-11 11:36 | `fal-ai/flux-general/image-to-image` | bil: вид 2 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 14.907 | ok → H1_v2/ (1 файл.) |
+| 235 | 12-11 11:36 | `fal-ai/flux-general/image-to-image` | bil: вид 0 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 14.986 | ok → H1_v0/ (1 файл.) |
+| 236 | 12-11 11:36 | `fal-ai/flux-general/image-to-image` | bil: вид 5 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 15.065 | ok → H1_v5/ (1 файл.) |
+| 237 | 12-11 11:36 | `fal-ai/flux-general/image-to-image` | bil: вид 3 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 15.144 | ok → H1_v3/ (1 файл.) |
+| 238 | 12-11 11:36 | `fal-ai/flux-general/image-to-image` | bil: вид 6 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 15.223 | ok → H1_v6/ (1 файл.) |
+| 239 | 12-11 11:36 | `fal-ai/flux-general/image-to-image` | bil: вид 7 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 15.302 | ok → H1_v7/ (1 файл.) |
+| 240 | 12-11 11:36 | `fal-ai/flux-general/image-to-image` | bil: вид 4 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 15.381 | ok → H1_v4/ (1 файл.) |
+| 241 | 12-11 11:36 | `fal-ai/flux-general/image-to-image` | bil: вид 1 по каркасу (глубина+контуры), сила 0.5 | 1 | 0.079 | 15.460 | ok → H1_v1/ (1 файл.) |
+| 242 | 12-11 11:38 | `fal-ai/flux-general/image-to-image` | bil: пол — шапка (img2img 0.45) | 1 | 0.079 | 15.539 | ok → Q_down/ (1 файл.) |
+| 243 | 12-11 11:40 | `fal-ai/flux-pro/kontext` | bil: swall (Kontext по виду панорамы) | 1 | 0.040 | 15.579 | ok → K_swall/ (1 файл.) |
+| 244 | 12-11 11:40 | `fal-ai/flux-pro/kontext` | bil: shutters (Kontext по виду панорамы) | 1 | 0.040 | 15.619 | ok → K_shutters/ (1 файл.) |
+| 245 | 12-11 11:42 | `fal-ai/flux-pro/kontext` | bil: board (Kontext по виду панорамы) | 1 | 0.040 | 15.659 | ok → K_board/ (1 файл.) |
+| 246 | 12-11 11:43 | `fal-ai/flux-pro/kontext` | bil: c130 (Kontext по виду панорамы) | 1 | 0.040 | 15.699 | ok → K_c130/ (1 файл.) |
+| 247 | 12-11 11:44 | `fal-ai/flux-pro/kontext` | bil: cm130 (Kontext по виду панорамы) | 1 | 0.040 | 15.739 | ok → K_cm130/ (1 файл.) |
+| 248 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_lib_case12: крупный план (Kontext по каркасу) | 1 | 0.040 | 15.779 | ok → cu_lib_case12/ (1 файл.) |
+| 249 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_lib_cab11_open: крупный план (Kontext по каркасу) | 1 | 0.040 | 15.819 | ok → cu_lib_cab11_open/ (1 файл.) |
+| 250 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_lib_cab11: крупный план (Kontext по каркасу) | 1 | 0.040 | 15.859 | ok → cu_lib_cab11/ (1 файл.) |
+| 251 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_lib_cases_n: крупный план (Kontext по каркасу) | 1 | 0.040 | 15.899 | ok → cu_lib_cases_n/ (1 файл.) |
+| 252 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_lib_cases_e: крупный план (Kontext по каркасу) | 1 | 0.040 | 15.939 | ok → cu_lib_cases_e/ (1 файл.) |
+| 253 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_lib_lectern: крупный план (Kontext по каркасу) | 1 | 0.040 | 15.979 | ok → cu_lib_lectern/ (1 файл.) |
+| 254 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_lib_cases_s: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.019 | ok → cu_lib_cases_s/ (1 файл.) |
+| 255 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_lib_desk: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.059 | ok → cu_lib_desk/ (1 файл.) |
+| 256 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_gal_box: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.099 | ok → cu_gal_box/ (1 файл.) |
+| 257 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_gal_cuckoo: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.139 | ok → cu_gal_cuckoo/ (1 файл.) |
+| 258 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_gal_docdoor: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.179 | ok → cu_gal_docdoor/ (1 файл.) |
+| 259 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_gal_hatch: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.219 | ok → cu_gal_hatch/ (1 файл.) |
+| 260 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_gal_idadoor: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.259 | ok → cu_gal_idadoor/ (1 файл.) |
+| 261 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_gal_nursdoor: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.299 | ok → cu_gal_nursdoor/ (1 файл.) |
+| 262 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_gal_tarn: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.339 | ok → cu_gal_tarn/ (1 файл.) |
+| 263 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_jul_case: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.379 | ok → cu_jul_case/ (1 файл.) |
+| 264 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_gal_wall: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.419 | ok → cu_gal_wall/ (1 файл.) |
+| 265 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_jul_desk: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.459 | ok → cu_jul_desk/ (1 файл.) |
+| 266 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_jul_metal: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.499 | ok → cu_jul_metal/ (1 файл.) |
+| 267 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_jul_stand: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.539 | ok → cu_jul_stand/ (1 файл.) |
+| 268 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_bil_board: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.579 | ok → cu_bil_board/ (1 файл.) |
+| 269 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_bil_rack: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.619 | ok → cu_bil_rack/ (1 файл.) |
+| 270 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_study_safe_open: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.659 | ok → cu_study_safe_open/ (1 файл.) |
+| 271 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_bil_table_s: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.699 | ok → cu_bil_table_s/ (1 файл.) |
+| 272 | 12-11 11:49 | `fal-ai/flux-pro/kontext` | cu_bil_table: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.739 | ok → cu_bil_table/ (1 файл.) |
+| 273 | 12-11 11:50 | `fal-ai/flux-pro/kontext` | cu_lib_case12: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.779 | ok → cu_lib_case12/ (1 файл.) |
+| 274 | 12-11 11:50 | `fal-ai/flux-pro/kontext` | cu_lib_cab11_open: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.819 | ok → cu_lib_cab11_open/ (1 файл.) |
+| 275 | 12-11 11:50 | `fal-ai/flux-pro/kontext` | cu_lib_cases_e: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.859 | ok → cu_lib_cases_e/ (1 файл.) |
+| 276 | 12-11 11:50 | `fal-ai/flux-pro/kontext` | cu_lib_cab11: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.899 | ok → cu_lib_cab11/ (1 файл.) |
+| 277 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_lib_cases_n: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.939 | ok → cu_lib_cases_n/ (1 файл.) |
+| 278 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_lib_desk: крупный план (Kontext по каркасу) | 1 | 0.040 | 16.979 | ok → cu_lib_desk/ (1 файл.) |
+| 279 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_lib_lectern: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.019 | ok → cu_lib_lectern/ (1 файл.) |
+| 280 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_gal_box: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.059 | ok → cu_gal_box/ (1 файл.) |
+| 281 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_lib_cases_s: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.099 | ok → cu_lib_cases_s/ (1 файл.) |
+| 282 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_gal_cuckoo: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.139 | ok → cu_gal_cuckoo/ (1 файл.) |
+| 283 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_gal_hatch: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.179 | ok → cu_gal_hatch/ (1 файл.) |
+| 284 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_gal_docdoor: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.219 | ok → cu_gal_docdoor/ (1 файл.) |
+| 285 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_gal_idadoor: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.259 | ok → cu_gal_idadoor/ (1 файл.) |
+| 286 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_gal_nursdoor: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.299 | ok → cu_gal_nursdoor/ (1 файл.) |
+| 287 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_gal_tarn: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.339 | ok → cu_gal_tarn/ (1 файл.) |
+| 288 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_gal_wall: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.379 | ok → cu_gal_wall/ (1 файл.) |
+| 289 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_jul_case: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.419 | ok → cu_jul_case/ (1 файл.) |
+| 290 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_jul_desk: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.459 | ok → cu_jul_desk/ (1 файл.) |
+| 291 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_jul_metal: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.499 | ok → cu_jul_metal/ (1 файл.) |
+| 292 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_jul_stand: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.539 | ok → cu_jul_stand/ (1 файл.) |
+| 293 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_bil_board: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.579 | ok → cu_bil_board/ (1 файл.) |
+| 294 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_bil_rack: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.619 | ok → cu_bil_rack/ (1 файл.) |
+| 295 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_bil_table_s: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.659 | ok → cu_bil_table_s/ (1 файл.) |
+| 296 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_bil_table: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.699 | ok → cu_bil_table/ (1 файл.) |
+| 297 | 12-11 11:51 | `fal-ai/flux-pro/kontext` | cu_study_safe_open: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.739 | ok → cu_study_safe_open/ (1 файл.) |
+| 298 | 12-11 11:54 | `fal-ai/flux-pro/kontext` | cu_bil_rack: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.779 | ok → cu_bil_rack/ (1 файл.) |
+| 299 | 12-11 11:54 | `fal-ai/flux-pro/kontext` | cu_bil_table: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.819 | ok → cu_bil_table/ (1 файл.) |
+| 300 | 12-11 11:54 | `fal-ai/flux-pro/kontext` | cu_jul_case: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.859 | ok → cu_jul_case/ (1 файл.) |
+| 301 | 12-11 11:55 | `fal-ai/flux-pro/kontext` | cu_jul_case: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.899 | ok → cu_jul_case/ (1 файл.) |
+| 302 | 12-11 11:56 | `fal-ai/flux-pro/kontext` | cu_bil_rack: крупный план (Kontext по сборке) | 1 | 0.040 | 17.939 | ok → K_rack/ (1 файл.) |
+| 303 | 12-11 11:59 | `fal-ai/flux-pro/kontext` | cu_gal_hatch: крупный план (Kontext по каркасу) | 1 | 0.040 | 17.979 | ok → cu_gal_hatch/ (1 файл.) |
+| 304 | 12-11 11:59 | `fal-ai/flux-pro/kontext` | cu_gal_wall: крупный план (Kontext по каркасу) | 1 | 0.040 | 18.019 | ok → cu_gal_wall/ (1 файл.) |
+| 305 | 12-11 11:59 | `fal-ai/flux-pro/kontext` | cu_gal_docdoor: крупный план (Kontext по каркасу) | 1 | 0.040 | 18.059 | ok → cu_gal_docdoor/ (1 файл.) |
+| 306 | 12-11 12:04 | `fal-ai/flux-pro/kontext` | cu_gal_hatch: крупный план (Kontext по сборке) | 1 | 0.040 | 18.099 | ok → K_hatch/ (1 файл.) |
+| 307 | 12-11 12:08 | `fal-ai/flux-pro/kontext` | lib: desklamp (Kontext по виду панорамы) | 1 | 0.040 | 18.139 | ok → K_desklamp/ (1 файл.) |
+| 308 | 12-11 12:13 | `fal-ai/flux-pro/kontext` | safe_open STUDY-2: открытый сейф по росписи (Kontext) | 1 | 0.040 | 18.179 | ok → K1/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 
@@ -159,3 +327,10 @@
 - Заплатки старых точек: часы 6:00 и 7:00 (холл и крупный план) — расчётом по росписи, без ИИ; открытый сейф (STUDY-1, STUDY-2) — Kontext по росписи + прозрачность каркаса. Стоят в `game/art_src/painted/patches/` и `game/assets/patches/`. Дверь библиотеки (`libdoor_ajar`) не поставлена: Kontext распахивает её слишком широко и меняет кадр, а полоса в щели должна браться с готовой росписи библиотеки.
 - Тесты на общем дереве: run_tests — ALL TESTS PASSED (unit 207/0, smoke, smoke2, smoke3 OK).
 - Траты: $9.57 из $12 (строки 1–140). Библиотека $2.80, галерея $2.11, комната Юлиана $2.11, бильярдная $2.19, заплатки $0.36. Строки с ошибкой 422 (4 шт., $0.20) в журнале посчитаны, хотя сервис, скорее всего, за них не брал.
+
+## Итог прохода 2 (12-11)
+- Метод: стены, пол и потолок — живой вариант (FLUX Depth по каркасу), предметы — точный вариант; таблички шкафов 1–12 с цифрами из каркаса; портреты P1–P8 и Тарн написаны отдельно по описаниям values и вставлены в рамы.
+- Панорамы: библиотека, галерея, комната Юлиана, бильярдная — поставлены (`pan_*_n1_day.jpg`, копии в `game/art_src/painted/`). В библиотеке убрана «табличка с надписями» вместо настольной лампы: теперь зелёная лампа и пустая карточка в рамке.
+- Крупные планы (25): Kontext по каркасу с полями 21:9 (кадр не уезжает), затем доводка: таблички с номерами на шкафах; портреты в галерее (стена P1–P8, у двери доктора P8, Тарн); подгонка кадра стены, двери доктора и люка по каркасу; стойка — 6 киев; стол — 6 шаров, без цифр на шарах; надписи на нотах стёрты; футляр закрыт. Копии в `game/art_src/painted/cu/`.
+- Заплатки: дверь библиотеки приоткрыта (`libdoor_ajar_at_VP-HALL-1`) — створка из росписи холла, в щели стена, панели и ковёр с росписи библиотеки; открытый сейф STUDY-2 — поднят и сужен под силуэт закрытого, старый сейф больше не торчит, пол без шва.
+- Траты прохода 2 (строки 141–308): $8.61 из $16. Крупные планы $2.36, библиотека $1.95, галерея $1.60 (с портретами), комната Юлиана $1.35, бильярдная $1.31, сейф $0.04. Всего по журналу $18.18.
