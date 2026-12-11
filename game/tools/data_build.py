@@ -1164,7 +1164,13 @@ def check_npcs(d: dict, rep: Report) -> None:
         fw = dl.get("farewell") or {}
         check_string(d, rep, fw.get("label"), f"{w} farewell")
         for it in fw.get("lines", []) or []:
-            check_line(d, rep, it.get("line"), f"{w} farewell")
+            if "cycle" in it:                  # a circle of lines, one per farewell (zone 3 DLG-JULB-001/B/C)
+                if it.get("line") is not None or not isinstance(it["cycle"], list) or len(it["cycle"]) < 2:
+                    rep.err(f"{w} farewell: cycle is a list of ≥ 2 lines and replaces line")
+                for ln in it["cycle"] if isinstance(it["cycle"], list) else []:
+                    check_line(d, rep, ln, f"{w} farewell cycle")
+            else:
+                check_line(d, rep, it.get("line"), f"{w} farewell")
             check_condition(d, rep, it.get("when"), f"{w} farewell")
         oe = fw.get("on_end") or {}
         if oe.get("event") is not None and oe["event"] not in d["events"]:

@@ -301,7 +301,8 @@ dialogs:
                  DLG-JCONF-013, DLG-JCONF-007, DLG-JCONF-008, DLG-JCONF-009, DLG-JCONF-010, DLG-JCONF-011-H,
                  DLG-JCONF-014-H, DLG-JCONF-012]
         on_end: { event: EV-JCONF }
-    farewell: { label: topic.julian.bye, lines: [ { line: DLG-JULB-001, when: ev.EV-JCONF } ] }
+    farewell: { label: topic.julian.bye,         # engine: по кругу 001 → 001B → 001C → 001 (npc_logic farewell cycle)
+                lines: [ { cycle: [DLG-JULB-001, DLG-JULB-001B, DLG-JULB-001C], when: ev.EV-JCONF } ] }
 
   - id: IDADOOR                        # Ида через дверь гостевой: голос, вместо портрета — картинка закрытой двери (v0.3)
     participants: [IDA, CLARA]

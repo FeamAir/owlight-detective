@@ -13,14 +13,14 @@ cu_bil_rack:
 cu_bil_table:
   size: [1600, 720]
   zones:
-    board: {x: 0.0, y: 0.0, w: 0.0988, h: 0.3819}
-    rack: {x: 0.7719, y: 0.1361, w: 0.1769, h: 0.6083}
-    rules: {x: 0.1525, y: 0.1056, w: 0.0375, h: 0.1194, small: true}
-    table: {x: 0.1125, y: 0.3736, w: 0.775, h: 0.6264}
+    board: {x: 0.0, y: 0.0, w: 0.1219, h: 0.3819}
+    rack: {x: 0.7575, y: 0.1361, w: 0.1594, h: 0.5722}
+    rules: {x: 0.1694, y: 0.1069, w: 0.0338, h: 0.1139, small: true}
+    table: {x: 0.1, y: 0.3736, w: 0.8, h: 0.6264}
 cu_bil_table_s:
   size: [1600, 720]
   zones:
-    table: {x: 0.1125, y: 0.3736, w: 0.775, h: 0.6264}
+    table: {x: 0.1, y: 0.3736, w: 0.8, h: 0.6264}
 cu_corr_felixdoor:
   size: [1600, 720]
   zones:
@@ -195,22 +195,34 @@ cu_lib_cab11_open:
 cu_lib_case12:
   size: [1600, 720]
   zones:
-    case_12: {x: 0.3956, y: 0.0125, w: 0.2087, h: 0.9611}
+    case_12: {x: 0.3962, y: 0.0153, w: 0.2075, h: 0.9514}
+    plate_12: {x: 0.4625, y: 0.0083, w: 0.075, h: 0.0694, small: true}
 cu_lib_cases_e:
   size: [1600, 720]
   zones:
-    cases_e: {x: 0.0725, y: 0.1042, w: 0.855, h: 0.8111}
-    cases_n: {x: 0.0, y: 0.0583, w: 0.0563, h: 0.9028, small: true}
+    cases_e: {x: 0.0219, y: 0.0583, w: 0.9563, h: 0.9056}
+    cases_n: {x: 0.0, y: 0.0583, w: 0.0044, h: 0.0347, small: true}
+    plate_5: {x: 0.0856, y: 0.05, w: 0.0712, h: 0.0639, small: true}
+    plate_6: {x: 0.465, y: 0.05, w: 0.07, h: 0.0639, small: true}
+    plate_7: {x: 0.8431, y: 0.05, w: 0.0712, h: 0.0639, small: true}
 cu_lib_cases_n:
   size: [1600, 720]
   zones:
-    cases_n: {x: 0.0, y: 0.2056, w: 1.0, h: 0.6042}
-    desk: {x: 0.0, y: 0.7486, w: 0.0563, h: 0.2514, small: true}
+    cases_n: {x: 0.0, y: 0.2083, w: 1.0, h: 0.5986}
+    desk: {x: 0.0, y: 0.7611, w: 0.0338, h: 0.2389, small: true}
+    plate_1: {x: 0.0413, y: 0.2028, w: 0.0475, h: 0.0431, small: true}
+    plate_2: {x: 0.3931, y: 0.2028, w: 0.0469, h: 0.0431, small: true}
+    plate_3: {x: 0.6062, y: 0.2028, w: 0.0469, h: 0.0431, small: true}
+    plate_4: {x: 0.9113, y: 0.2028, w: 0.0475, h: 0.0431, small: true}
 cu_lib_cases_s:
   size: [1600, 720]
   zones:
-    cases_s: {x: 0.0531, y: 0.1847, w: 0.8938, h: 0.6472}
-    lectern: {x: 0.2194, y: 0.6167, w: 0.0981, h: 0.3833}
+    cases_s: {x: 0.0144, y: 0.1569, w: 0.9712, h: 0.7042}
+    lectern: {x: 0.2219, y: 0.65, w: 0.1294, h: 0.35}
+    plate_10: {x: 0.6088, y: 0.1514, w: 0.055, h: 0.0486, small: true}
+    plate_11: {x: 0.8806, y: 0.1514, w: 0.0556, h: 0.0486, small: true}
+    plate_8: {x: 0.0638, y: 0.1514, w: 0.0556, h: 0.0486, small: true}
+    plate_9: {x: 0.3362, y: 0.1514, w: 0.055, h: 0.0486, small: true}
 cu_lib_desk:
   size: [1600, 720]
   zones:
@@ -220,8 +232,8 @@ cu_lib_desk:
 cu_lib_lectern:
   size: [1600, 720]
   zones:
-    cases_e: {x: 0.0, y: 0.0, w: 0.4894, h: 0.4778}
-    cases_s: {x: 0.5994, y: 0.0, w: 0.4006, h: 0.8194}
+    cases_e: {x: 0.0, y: 0.0, w: 0.5069, h: 0.4236}
+    cases_s: {x: 0.6062, y: 0.0, w: 0.3937, h: 0.7111}
     lectern: {x: 0.2994, y: 0.3097, w: 0.4175, h: 0.6903}
 cu_liv_album:
   size: [1600, 720]

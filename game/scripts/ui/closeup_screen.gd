@@ -320,7 +320,9 @@ func plate_labels() -> Array:
 		var r := Rect2(pic.position + Vector2(x, float(z["y"])) * pic.size, Vector2(w, float(z["h"])) * pic.size)
 		if r.position.x < 0.0 or r.end.x > size.x:
 			continue                               # outside the phone's crop
-		out.append({"n": str(zid).substr(6), "rect": r, "fs": maxi(int(r.size.y * 0.8), PLATE_MIN_PX)})
+		# the floor is in the screen's real pixels (the canvas is stretched to the phone: final transform)
+		var px_k := maxf(get_viewport().get_final_transform().get_scale().x, 0.01) if is_inside_tree() else 1.0
+		out.append({"n": str(zid).substr(6), "rect": r, "fs": maxi(int(r.size.y * 0.8), ceili(PLATE_MIN_PX / px_k))})
 	return out
 
 

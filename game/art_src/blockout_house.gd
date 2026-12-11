@@ -2512,8 +2512,8 @@ func _lib_case(n: int, o: Vector3, rot: float, open_cab: bool = false) -> void:
 	# CloseupScreen, ≥ 28 px at 2340×1080) — the baked digits are for the panorama only
 	var keep_obj := _obj
 	_obj = "plate_%d" % n
-	var plate := Basis(Vector3.UP, deg_to_rad(rot)) * Vector3(0, 2.84, 0.045)
-	_lb(o, rot, Vector3(0, 2.84, 0.03), Vector3(0.5, 0.2, 0.012), BRASS)
+	var plate := Basis(Vector3.UP, deg_to_rad(rot)) * Vector3(0, 2.84, 0.083)                # in front of the cornice (0.05)
+	_lb(o, rot, Vector3(0, 2.84, 0.07), Vector3(0.5, 0.2, 0.012), BRASS)
 	_digits(str(n), o + plate, rot, 0.16)
 	_obj = keep_obj
 

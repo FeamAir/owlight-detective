@@ -230,13 +230,34 @@ static func farewell(data: GameData, dialog_id: String) -> Dictionary:
 	return dialog(data, dialog_id).get("farewell", {})
 
 
-## Farewell lines that hold now (GATEM-091 only if the gatehouse was not visited).
+## Farewell lines that hold now (GATEM-091 only if the gatehouse was not visited). An item with `cycle: [a, b, c]`
+## says the next line of its circle each time (zone 3 DLG-JULB-001/B/C); the circle moves on in finish_farewell.
 static func farewell_lines(st: GameState, dialog_id: String) -> Array:
 	var out: Array = []
-	for it in farewell(st.data, dialog_id).get("lines", []):
-		if st.cond_ok(it.get("when")):
+	var items: Array = farewell(st.data, dialog_id).get("lines", [])
+	for i in items.size():
+		var it: Dictionary = items[i]
+		if not st.cond_ok(it.get("when")):
+			continue
+		if it.has("cycle"):
+			var cyc: Array = it["cycle"]
+			out.append(str(cyc[_farewell_turn(st, dialog_id, i, cyc.size())]))
+		else:
 			out.append(str(it["line"]))
 	return out
+
+
+static func _farewell_turn(st: GameState, dialog_id: String, item: int, n: int) -> int:
+	return (int(st.line_cycle.get("farewell.%s.%d" % [dialog_id, item], -1)) + 1) % n
+
+
+## The circles of the farewell said now move on (after farewell_lines was played).
+static func _advance_farewell_cycles(st: GameState, dialog_id: String) -> void:
+	var items: Array = farewell(st.data, dialog_id).get("lines", [])
+	for i in items.size():
+		var it: Dictionary = items[i]
+		if it.has("cycle") and st.cond_ok(it.get("when")):
+			st.line_cycle["farewell.%s.%d" % [dialog_id, i]] = _farewell_turn(st, dialog_id, i, (it["cycle"] as Array).size())
 
 
 ## The farewell sounded: its lines noted (G-00 closes, G-01 opens by DLG-INTRO-026), its event set, people
@@ -245,6 +266,7 @@ static func finish_farewell(st: GameState, dialog_id: String) -> Dictionary:
 	for ln in farewell_lines(st, dialog_id):
 		if not st.has("line." + ln):
 			st.note_line(ln)
+	_advance_farewell_cycles(st, dialog_id)
 	var on_end: Dictionary = farewell(st.data, dialog_id).get("on_end", {})
 	if on_end.get("event") != null:
 		st.set_flag("ev." + str(on_end["event"]))

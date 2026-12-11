@@ -285,3 +285,21 @@ func test_library_cabinet_numbers_read_on_a_phone() -> void:
 			check(x0 > 0.0 and x1 < 2340.0 and float(z["y"]) > 0.002, "%s: plate %d whole on the phone" % [a, n])
 			var px := float(z["h"]) * 720.0 * k * 0.8
 			check(px >= 28.0, "%s: number %d is %.0f px high on the phone (≥ 28)" % [a, n, px])
+
+
+## Coordinator 11.12: after the admission Julian's farewell goes round DLG-JULB-001 → 001B → 001C → 001; the line
+## does not move until the farewell is said (the screen asks for the lines before it plays them).
+func test_julian_farewell_goes_round() -> void:
+	var st := _z3("normal")
+	eq(NpcLogic.farewell_lines(st, "BILJUL"), [], "no farewell line before the admission")
+	st.set_flag("ev.EV-JCONF")
+	var heard := []
+	for k in 4:
+		var a := NpcLogic.farewell_lines(st, "BILJUL")
+		eq(NpcLogic.farewell_lines(st, "BILJUL"), a, "asking again does not move the circle")
+		heard.append_array(a)
+		NpcLogic.finish_farewell(st, "BILJUL")
+	eq(heard, ["DLG-JULB-001", "DLG-JULB-001B", "DLG-JULB-001C", "DLG-JULB-001"], "the circle of three")
+	var st2 := GameState.new(data)
+	eq(st2.from_dict(JSON.parse_string(JSON.stringify(st.to_dict()))), "", "load ok")
+	eq(NpcLogic.farewell_lines(st2, "BILJUL"), ["DLG-JULB-001B"], "the circle survives the save")
