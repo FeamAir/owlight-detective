@@ -15,8 +15,8 @@ const PATH := Color(0.42, 0.6, 0.4)
 const BRASS := Color(0.69, 0.54, 0.24)
 
 
-## The position of a node inside rect: the cell at most 1.6 times wider than high, so the diagonals stay clear of the
-## signs of their neighbours; the plan is centred.
+## The position of a node inside rect: the plan uses the width (a cell at most 2.8 times wider than high) so the signs of
+## a horizontal and a diagonal branch of one fork stand apart; the plan is centred.
 static func node_pos(g: Dictionary, n: String, rect: Rect2) -> Vector2:
 	var nodes: Dictionary = g.get("nodes", {})
 	var mx := 1.0
@@ -26,7 +26,7 @@ static func node_pos(g: Dictionary, n: String, rect: Rect2) -> Vector2:
 		my = maxf(my, float(nodes[k][1]))
 	var area := rect.size - Vector2(120, 90)
 	var cy := area.y / my
-	var cx := minf(area.x / mx, cy * 1.6)
+	var cx := minf(area.x / mx, cy * 2.8)
 	var x0 := rect.position.x + (rect.size.x - cx * mx) / 2.0
 	var p: Array = nodes.get(n, [0, 0])
 	return Vector2(x0 + float(p[0]) * cx, rect.position.y + 45 + float(p[1]) * cy)
@@ -47,7 +47,8 @@ static func draw(ci: CanvasItem, g: Dictionary, rect: Rect2, route: Array = [], 
 	for e in edges:
 		var a := node_pos(g, str(e["a"]), rect)
 		var b := node_pos(g, str(e["b"]), rect)
-		var off := (NODE_R + SIGN_R + 4.0) / maxf(a.distance_to(b), 1.0)
+		var ln := maxf(a.distance_to(b), 1.0)
+		var off := maxf(0.3 * ln, NODE_R + SIGN_R + 4.0) / ln
 		if e.has("sa"):
 			sign_mark(ci, a.lerp(b, off), str(e["sa"]), bool(e.get("ia", false)))
 		if e.has("sb"):

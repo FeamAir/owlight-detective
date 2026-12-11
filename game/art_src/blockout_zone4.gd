@@ -1153,7 +1153,7 @@ func _old_points() -> void:
 		b._omni(Vector3(-7.5, F2 + 1.2, -80.5), H_WARM, 0.8, 4.0, false)
 		b.patch_end()
 	# QA r1 Н6: the locked-door zone sits on the keyhole, not over the whole narrow door (the mark → room is below it)
-	var dd := b.get_node("Anchors").get_node_or_null("HS-GAL-DOCDOOR") if b.has_node("Anchors") else null
+	var dd: Node = b.get_node("Anchors").get_node_or_null("HS-GAL-DOCDOOR") if b.has_node("Anchors") else null
 	if dd == null:
 		for c in _all_nodes(b, []):
 			if c is Marker3D and str(c.get_meta("id", "")) == "HS-GAL-DOCDOOR":
@@ -1200,7 +1200,7 @@ func _old_points() -> void:
 		# table (a shade lighter than the painted wood, so the layer covers the table; the artist paints over it),
 		# the place cards stay (9.7, they stand above it), the host's cup is left
 		var tt := Vector3(-9.8, F + 0.769, -75.1)
-		b.box(tt, Vector3(4.16, 0.008, 1.06), Color("#4A3A2C"), 0.0, false)
+		b.box(tt, Vector3(4.16, 0.008, 1.06), Color("#D9D3C4"), 0.0, false)
 		var cp := Vector3(-11.6, F + 0.773, -75.1)
 		b.cyl(cp, 0.085, 0.012, BO.IVORY.darkened(0.05), false, 18)
 		b.cyl(cp + Vector3(0, 0.012, 0), 0.045, 0.085, BO.IVORY, false, 18, 0.06)

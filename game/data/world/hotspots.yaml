@@ -772,7 +772,7 @@ hotspots:
     on_first: { question: Q-CUCKOO }
   - id: HS-GAL-DOCDOOR
     vp: VP-GAL-1
-    pos: { yaw: 49.2, pitch: -4.4, size_deg: 10.8 }
+    pos: { yaw: 46.6, pitch: -5.5, size_deg: 5.4 }
     badge: keyhole
     action:
       kind: locked

@@ -362,7 +362,7 @@ func _side_torn_notes() -> void:
 	for p in Zone4Puzzles.cons02_pieces(_v):
 		if not input["placed"].has(p):
 			free += 1
-	side.add_child(UiKit.label(Game.t("pz.cons02.assemble") + " · %d" % free, UiKit.FONT_UI, UiKit.FOG))
+	side.add_child(UiKit.label("%d" % free, UiKit.FONT_UI, UiKit.FOG))
 	if _selected == "":
 		return
 	if bool(_v.get("rotate", false)):
@@ -389,7 +389,7 @@ var _hits: Array = []                # torn_notes: [[Rect2, piece or "", sheet, 
 func _on_board_input(ev: InputEvent) -> void:
 	if mode != "torn_notes" or locked() or _done:
 		return
-	var tap := ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
+	var tap: bool = ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
 	if not tap and not (ev is InputEventScreenTouch and ev.pressed):
 		return
 	tap_board(ev.position)
@@ -507,7 +507,16 @@ func _draw_torn_notes() -> void:
 			_hits.append([Rect2(at, Vector2(sz, sz)), p, sheet, s])
 	# the field: right of the sheets, the pieces in the shuffled order
 	var fx0 := 20 + 2 * (sheet_w + 40) + 20
-	var psz := 110.0
+	var n_free := 0
+	for p in field_order():
+		if not input["placed"].has(p):
+			n_free += 1
+	var psz := 110.0                      # as large as the field lets every free piece lie in view
+	while psz > 56.0:
+		var per := maxi(1, int((board.size.x - fx0) / (psz + 16)))
+		if ceili(float(maxi(n_free, 1)) / per) * (psz + 16) <= board.size.y - 40:
+			break
+		psz -= 4.0
 	var x := fx0
 	var y := 40.0
 	for p in field_order():
@@ -580,9 +589,7 @@ func _cycle_weight(w: Variant) -> void:
 ## the sign Moon), the name (easy, normal; hard — the pictogram only), the parts and the dose from values. Easy: the
 ## «sleep» row under a ribbon. Below — the beam: the left arm 3 notches long, the right 1, pans at the ends.
 func _draw_balance_lock() -> float:
-	var y := 44.0
-	_txt(Vector2(10, y), Game.t("doc.kit.table.title"), TXT + 4, UiKit.LAMP)
-	y += 16
+	var y := 0.0
 	var names := bool(_v.get("names", true))
 	for r in _v.get("recipes", []):
 		var nm := str(r.get("name", ""))
@@ -846,7 +853,7 @@ func tap_node(n: String) -> void:
 func _on_plan_input(ev: InputEvent) -> void:
 	if mode != "maze_plan":
 		return
-	var tap := ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
+	var tap: bool = ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
 	if not tap and not (ev is InputEventScreenTouch and ev.pressed):
 		return
 	var best := ""

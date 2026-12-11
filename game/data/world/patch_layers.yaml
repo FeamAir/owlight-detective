@@ -71,22 +71,35 @@ patches:
       rect: [0.4612, 0.1431, 0.0688, 0.1389]
   din_after_supper:
     shown_in:
-    - height_deg: 1.72
+    - height_deg: 26.26
       image: din_after_supper_at_VP-DIN-1
-      pitch: -7.77
-      px: [119, 82]
+      pitch: -17.24
+      px: [1742, 992]
       vp: VP-DIN-1
-      width_deg: 2.5
-      yaw: 358.94
+      width_deg: 45.04
+      yaw: 356.69
+    - closeup: cu_din_cards
+      image: din_after_supper_at_cu_din_cards
+      px: [902, 577]
+      rect: [0.2181, 0.1986, 0.5637, 0.8014]
   docdoor_ajar:
     shown_in:
-    - height_deg: 28.71
+    - height_deg: 30.88
       image: docdoor_ajar_at_VP-GAL-1
-      pitch: -4.21
-      px: [419, 1378]
+      pitch: -4.44
+      px: [465, 1482]
       vp: VP-GAL-1
-      width_deg: 8.93
-      yaw: 49.12
+      width_deg: 9.91
+      yaw: 49.33
+  gardengate_ajar:
+    shown_in:
+    - height_deg: 9.51
+      image: gardengate_ajar_at_VP-ALLEY-1
+      pitch: -2.5
+      px: [399, 456]
+      vp: VP-ALLEY-1
+      width_deg: 8.34
+      yaw: 110.56
   libdoor_ajar:
     shown_in:
     - height_deg: 24.51
@@ -98,13 +111,13 @@ patches:
       yaw: 336.76
   orangery_lit:
     shown_in:
-    - height_deg: 0.81
+    - height_deg: 14.54
       image: orangery_lit_at_VP-GARD-1
-      pitch: -0.33
-      px: [51, 63]
+      pitch: 2.43
+      px: [1396, 697]
       vp: VP-GARD-1
-      width_deg: 0.66
-      yaw: 247.57
+      width_deg: 28.68
+      yaw: 244.89
   orangery_open:
     shown_in:
     - height_deg: 70.54

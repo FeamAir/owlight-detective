@@ -298,9 +298,9 @@ viewpoints:
         pitch: 1.8
         size_deg: 10.6
       HS-GAL-DOCDOOR:
-        yaw: 49.2
-        pitch: -4.4
-        size_deg: 10.8
+        yaw: 46.6
+        pitch: -5.5
+        size_deg: 5.4
       HS-GAL-HATCH:
         yaw: 85.0
         pitch: 21.8
@@ -749,9 +749,9 @@ viewpoints:
         pitch: 0.4
         size_deg: 11.8
       maze_statue_s:
-        yaw: 180.0
+        yaw: 204.0
         pitch: 0.6
-        size_deg: 17.7
+        size_deg: 16.2
       maze_statue_w:
         yaw: 280.3
         pitch: 0.5

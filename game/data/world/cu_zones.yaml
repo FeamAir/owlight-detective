@@ -32,7 +32,7 @@ cu_cons_palm:
     palm_scraps: {x: 0.44, y: 0.4278, w: 0.1475, h: 0.5722}
     palm_tub: {x: 0.3444, y: 0.3347, w: 0.3106, h: 0.6556}
     plate_1: {x: 0.1269, y: 0.4167, w: 0.0656, h: 0.1083, small: true}
-    plate_9: {x: 0.3588, y: 0.725, w: 0.0294, h: 0.1069, small: true}
+    plate_9: {x: 0.4769, y: 0.8764, w: 0.0494, h: 0.0528, small: true}
 cu_cons_pipes:
   size: [1600, 720]
   zones:
@@ -49,8 +49,7 @@ cu_cons_plants:
     plate_2: {x: 0.5737, y: 0.5125, w: 0.0288, h: 0.0431, small: true}
     plate_3: {x: 0.3981, y: 0.5153, w: 0.03, h: 0.0444, small: true}
     plate_4: {x: 0.2175, y: 0.5194, w: 0.0338, h: 0.0444, small: true}
-    plate_5: {x: 0.0, y: 0.6819, w: 0.0075, h: 0.0389, small: true}
-    plate_9: {x: 0.8631, y: 0.7833, w: 0.0362, h: 0.0875, small: true}
+    plate_5: {x: 0.0406, y: 0.6639, w: 0.05, h: 0.0708, small: true}
 cu_cons_plants_n:
   size: [1600, 720]
   zones:
@@ -194,11 +193,10 @@ cu_gard_gate:
     chapel: {x: 0.4387, y: 0.1264, w: 0.1225, h: 0.0833, small: true}
     maze_gate: {x: 0.405, y: 0.2611, w: 0.19, h: 0.5514}
     plan_plaque: {x: 0.8594, y: 0.3958, w: 0.1331, h: 0.1667}
-    statues: {x: 0.4925, y: 0.1764, w: 0.015, h: 0.0333, small: true}
 cu_gard_plan:
   size: [1600, 720]
   zones:
-    plan_plaque: {x: 0.2669, y: 0.1639, w: 0.4662, h: 0.7403}
+    plan_plaque: {x: 0.2031, y: 0.0722, w: 0.5938, h: 0.9278}
 cu_hall_clock:
   size: [1600, 720]
   zones:
@@ -422,7 +420,7 @@ cu_maze_dial:
   size: [1600, 720]
   zones:
     dial: {x: 0.34, y: 0.3319, w: 0.32, h: 0.6681}
-    statues: {x: 0.4625, y: 0.0, w: 0.075, h: 0.0278, small: true}
+    statues: {x: 0.6644, y: 0.0, w: 0.0862, h: 0.0278, small: true}
 cu_maze_statues:
   size: [1600, 720]
   zones:
