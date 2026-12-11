@@ -51,7 +51,8 @@ run() {   # name, script
 run unit res://tests/run_tests.gd
 run smoke res://tests/smoke_ui.gd
 run smoke2 res://tests/smoke_zone2.gd     # zone 2: the real screens of the house (slice-02-spec 10.1)
-run smoke3 res://tests/smoke_zone3.gd     # zone 3: the evening to «Конец зоны 3» on every level (slice-03-spec, decision 55)
+run smoke3 res://tests/smoke_zone3.gd     # zone 3: the evening to the supper (zone 4) on every level (slice-03-spec, decision 55)
+run smoke4 res://tests/smoke_zone4.gd     # zone 4: after supper to «Конец зоны 4» on every level (slice-04-spec v0.4)
 
 if [ "$fail" -ne 0 ]; then
   echo "TESTS FAILED"

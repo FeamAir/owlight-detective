@@ -5,7 +5,7 @@ extends SceneTree
 ##   Julian) → LIB-03 (F2, Tarn's note) → the billiard room (BIL-01) → the study safe (STUDY-04, the IOU) → Julian:
 ##   «Расписка» (П22, the key) → his door → JUL-01 (the money, the debt book) → Julian: «Деньги» (the admission, the
 ##   supper bell) → easy / normal: the bonuses BIL-02, JUL-02 → Martha in the hall → (hard: the confirm card) →
-##   «Конец зоны 3» → the save. Every puzzle screen with one typical mistake and its reaction, then solved.
+##   the supper scene and zone 4 (decision 55: no «Конец зоны 3» screen) → the save. Every puzzle screen with one typical mistake and its reaction, then solved.
 ##   headless:     godot --headless --path game -s res://tests/smoke_zone3.gd
 ##   screenshots:  xvfb-run -a godot --path game --rendering-driver opengl3 --resolution 1600x720 -s res://tests/smoke_zone3.gd -- --shots=/abs/dir
 
@@ -376,14 +376,19 @@ func _zone3(lvl: String) -> void:
 		_expect(main._screen == ex and ex.has_overlay(), "hard: the confirm card (bonuses left)")
 		await _shot("end3_confirm")
 		ex.finish_zone3()
-	for i in 100:
-		if main._screen != ex:
+	# decision 55: no «Конец зоны 3» screen — the supper scene, then zone 4 in the dining room (smoke_zone4 goes on)
+	for i in 60:
+		if _g.state.has("ev.EV-ZONE4-ENTER"):
 			break
 		await create_timer(0.05).timeout
-	await _frames(5)
-	var end: Node = main._screen
-	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen3", "«Конец зоны 3»")
-	await _shot("end3")
+	await create_timer(1.0).timeout
+	await _skip_scenes(ex)
+	await create_timer(0.9).timeout
+	await _skip_scenes(ex)
+	_expect(main._screen == ex and _g.state.vp == "VP-DIN-1" and _g.state.has("ev.EV-ZONE4-ENTER"),
+		"Martha's «Дальше» → the supper → zone 4, the dining room (%s)" % _g.state.vp)
+	_expect(_g.state.has("line.DLG-SUPPER-001") and not _g.state.slice_ended, "the supper scene; the game goes on")
+	await _shot("supper_after")
 	var stats := Zone3.end_stats(_g.state)
 	_expect(stats["puzzles"] == (8 if lvl == "hard" else 10) and stats["puzzles_total"] == 10, "puzzles %s" % str(stats))
-	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE3-END") and _g.state.slice_ended, "the save after the end")
+	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE3-END") and _g.state.has("ev.EV-ZONE4-ENTER"), "the save after the hand-over")
