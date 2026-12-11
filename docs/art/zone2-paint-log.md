@@ -499,6 +499,11 @@
 | 491 | 12-11 00:29 | `fal-ai/flux-pro/kontext` | r9 N1 rlock | 1 | 0.040 | 30.202 | ok → 9242/ (1 файл.) |
 | 492 | 12-11 12:47 | `fal-ai/flux/dev` | Р10 STUDY: текстура красного ковра | 1 | 0.030 | 30.232 | ok → rug_red/ (1 файл.) |
 | 493 | 12-11 12:47 | `fal-ai/flux/dev` | Р10 STUDY: текстура дубового пола | 1 | 0.030 | 30.262 | ok → oak/ (1 файл.) |
+| 494 | 12-11 12:57 | `fal-ai/flux-general/inpainting` | Р10 VP-STUDY-2 вид yaw 62 pitch -16 (bed1) | 1 | 0.079 | 30.341 | ok → bed1.d/ (1 файл.) |
+| 495 | 12-11 12:58 | `fal-ai/flux-pro/kontext` | Р10 STUDY-2: кровать в алькове — покрывало, подушки (Kontext) | 1 | 0.040 | 30.381 | ok → kbed1/ (1 файл.) |
+| 496 | 12-11 12:59 | `fal-ai/flux-general/inpainting` | Р10 VP-STUDY-2 вид yaw 75 pitch 2 (v1) | 1 | 0.079 | 30.460 | ok → v1.d/ (1 файл.) |
+| 497 | 12-11 13:01 | `fal-ai/flux-general/inpainting` | Р10 VP-STUDY-2 вид yaw 160 pitch -4 (v2) | 1 | 0.079 | 30.539 | ok → v2.d/ (1 файл.) |
+| 498 | 12-11 13:02 | `fal-ai/flux-pro/kontext` | Р10 STUDY-2: убрать призрак кресла, пятна на стене (Kontext) | 1 | 0.040 | 30.579 | ok → kv2a/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
