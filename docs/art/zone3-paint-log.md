@@ -116,3 +116,6 @@
 | 108 | 12-11 04:17 | `fal-ai/flux-pro/v1/depth` | lib: вид 9, FLUX Depth pro по глубине каркаса | 1 | 0.050 | 8.058 | ok → D2_v9/ (1 файл.) |
 | 109 | 12-11 04:17 | `fal-ai/flux-pro/v1/depth` | jul: вид 5, FLUX Depth pro по глубине каркаса | 1 | 0.050 | 8.108 | ok → D2_v5/ (1 файл.) |
 | 110 | 12-11 04:17 | `fal-ai/flux-pro/v1/depth` | jul: вид 6, FLUX Depth pro по глубине каркаса | 1 | 0.050 | 8.158 | ok → D2_v6/ (1 файл.) |
+| 111 | 12-11 04:17 | `fal-ai/flux-pro/v1/depth` | jul: вид 9, FLUX Depth pro по глубине каркаса | 1 | 0.050 | 8.208 | ok → D2_v9/ (1 файл.) |
+| 112 | 12-11 04:17 | `fal-ai/flux-pro/v1/depth` | gal: вид 3, FLUX Depth pro по глубине каркаса | 1 | 0.050 | 8.258 | ok → D2_v3/ (1 файл.) |
+| 113 | 12-11 04:17 | `fal-ai/flux-pro/v1/depth` | jul: вид 7, FLUX Depth pro по глубине каркаса | 1 | 0.050 | 8.308 | ok → D2_v7/ (1 файл.) |
