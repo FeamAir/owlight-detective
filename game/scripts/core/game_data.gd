@@ -185,6 +185,8 @@ func zone_text_params() -> Dictionary:
 	var key := values_profile + ":" + text_level
 	if not _text_params.has(key):
 		_text_params[key] = Zone3.text_params(self, text_level)
+		if raw.has("slice4"):                 # zone 4: the journal, the vial, the bag times (slice-04-spec 10.1)
+			_text_params[key].merge(Zone4.text_params(self, text_level))
 	return _text_params[key]
 
 

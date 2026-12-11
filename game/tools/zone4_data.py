@@ -409,6 +409,92 @@ def gen_maze(seed: int, cols: int, rows: int, forks: int, seq: list, inverted: i
     raise RuntimeError("no maze found — loosen the constraints")
 
 
+def _cross(p1, p2, p3, p4) -> bool:
+    """Two plan segments cross (sharing an end is not a crossing)."""
+    if len({tuple(p1), tuple(p2), tuple(p3), tuple(p4)}) < 4:
+        return False
+
+    def o(a, b, c):
+        v = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+        return (v > 1e-9) - (v < -1e-9)
+
+    return o(p1, p2, p3) != o(p1, p2, p4) and o(p3, p4, p1) != o(p3, p4, p2)
+
+
+def gen_maze_small(seed: int, seq: list, min_paths: int = 6, max_paths: int = 12, tries: int = 200000) -> dict:
+    """Easy plan (spec 6.7 v0.4): the gate, 5 forks in two rows of three (the middle of the bottom row is the gate),
+    the centre above; hedges between neighbours (straight or diagonal) without crossings; every fork has ≥ 2 ways
+    on, no hedge runs into nothing, 6…12 simple routes, the sign route is the only one."""
+    rnd = random.Random(seed)
+    use = [s for s in SIGNS if s != "wave"]
+    pos = {"F0": [0, 1], "F1": [1, 1], "F2": [2, 1], "F3": [0, 2], "G": [1, 2], "F4": [2, 2], "C": [1, 0]}
+    names = [n for n in pos if n != "C"]
+    cand = []
+    for a, b in itertools.combinations(list(pos), 2):
+        if {a, b} == {"G", "C"}:
+            continue
+        dx, dy = abs(pos[a][0] - pos[b][0]), abs(pos[a][1] - pos[b][1])
+        if max(dx, dy) == 1 or (("C" in (a, b)) and dy == 1):
+            cand.append((a, b))
+    for _t in range(tries):
+        es = [c for c in cand if rnd.random() < 0.55]
+        if any(_cross(pos[a], pos[b], pos[c], pos[d]) for (a, b), (c, d) in itertools.combinations(es, 2)):
+            continue
+        g0 = {"nodes": pos, "edges": [{"a": a, "b": b} for a, b in es]}
+        if maze01_plan_faults(g0):
+            continue
+        n = maze01_simple_paths({"graph": g0})
+        if not (min_paths <= n <= max_paths):
+            continue
+        # the sign route: a simple path G → C of exactly len(seq) branches
+        adj = {x: [] for x in pos}
+        for a, b in es:
+            adj[a].append(b)
+            adj[b].append(a)
+        routes = []
+
+        def walk(path):
+            if len(path) == len(seq):
+                if "C" in adj[path[-1]]:
+                    routes.append(path + ["C"])
+                return
+            for nx in adj[path[-1]]:
+                if nx not in path and nx != "C":
+                    walk(path + [nx])
+
+        walk(["G"])
+        if not routes:
+            continue
+        route = rnd.choice(routes)
+        edges = [{"a": a, "b": b, "sa": None, "sb": None} for a, b in es]
+        used: dict = {}
+        for i in range(len(route) - 1):
+            a, b = route[i], route[i + 1]
+            e = next(e for e in edges if {e["a"], e["b"]} == {a, b})
+            e["sa" if e["a"] == a else "sb"] = seq[i]
+            used.setdefault(a, set()).add(seq[i])
+        bad = False
+        for e in edges:
+            for end, sk in (("a", "sa"), ("b", "sb")):
+                node = e[end]
+                if node == "C" or e[sk] is not None:
+                    continue
+                free = [x for x in use if x not in used.get(node, set())]
+                if not free:
+                    bad = True
+                    break
+                x = rnd.choice(free)
+                e[sk] = x
+                used.setdefault(node, set()).add(x)
+        if bad:
+            continue
+        g = {"nodes": pos, "edges": [{k: x for k, x in e.items() if x is not None} for e in edges]}
+        if len(maze01_routes({"graph": g, "sequence": seq})) != 1:
+            continue
+        return g
+    raise RuntimeError("no easy maze found")
+
+
 # ---------------------------------------------------------------------- CONS-02
 
 def _variants(p: list) -> list[tuple]:
@@ -486,6 +572,28 @@ def extend_load(d: dict, rep, data_dir: Path) -> None:
 def zone4_vp(d: dict, vid: str) -> bool:
     loc = (d["viewpoints"].get(vid) or {}).get("location", "")
     return loc in (d.get("slice4") or {}).get("locations", [])
+
+
+def awaiting_render(d: dict, vid: str) -> bool:
+    """Staged check (coordinator, zone 4 split): a zone-4 viewpoint whose blockout panorama is not rendered yet — its
+    close-ups and item cards are cut from / rendered with that blockout, so until then a missing picture is a warning.
+    Turns back into an error by itself as soon as the panorama exists (assets/pano/<panorama>.jpg)."""
+    if not zone4_vp(d, vid):
+        return False
+    pano = str((d["viewpoints"].get(vid) or {}).get("panorama", ""))
+    root = Path(__file__).resolve().parent.parent / "assets" / "pano"
+    return not any((root / f"{pano}.{e}").exists() for e in ("jpg", "png", "webp"))
+
+
+def item_awaiting_render(d: dict, iid: str) -> bool:
+    """A zone-4 item (every node that consumes it is a zone-4 node) while no zone-4 panorama is rendered: its bag icon
+    comes from the same blockout (IconModels, tools/render_icons.sh)."""
+    it = d["items"].get(iid) or {}
+    used = list(it.get("consumed_by") or [])
+    if not used or any(int((d["nodes"].get(n) or {}).get("zone", 0) or 0) != 4 for n in used):
+        return False
+    vps = [v for v in d["viewpoints"] if zone4_vp(d, v)]
+    return bool(vps) and all(awaiting_render(d, v) for v in vps)
 
 
 # ====================================================================== data_build: checks (spec 11.2)
@@ -662,39 +770,102 @@ def check_cons02(d, rep, prof, vals) -> None:
             rep.err(f"{w}: decoys on {lvl} (only hard)")
 
 
-def check_case02(d, rep, prof, vals) -> None:
-    """11.2 п. 8: every blank has exactly one right chip in its pool, the right chips come from things found before
-    the board (or are always there)."""
-    v = values(vals, "PZ-CASE-02", "normal")
+CASE02_POOL = {"easy": 19, "normal": 33, "hard": 41}      # spec 6.8 v0.4, the conversation heard
+CASE02_BLANKS = {"easy": 13, "normal": 17, "hard": 18}
+
+
+def case02_chip_src(c) -> str:
+    return c.get("from", "always") if isinstance(c, dict) else str(c)
+
+
+def case02_pool(v: dict, lvl: str, heard: bool) -> dict:
+    """{chip: type} the board gives on a level; a chip whose source is a line is given only if the line was heard
+    (v0.4: played_alone / uncle_early ← DLG-JULT-021)."""
+    out = {}
+    for typ, chips in (v.get("chips") or {}).items():
+        for cid, c in (chips or {}).items():
+            levels = c.get("levels") if isinstance(c, dict) else None
+            if levels and lvl not in levels:
+                continue
+            if case02_chip_src(c).startswith("line.") and not heard:
+                continue
+            out[str(cid)] = typ
+    return out
+
+
+def case02_blanks(v: dict, lvl: str, heard: bool) -> list:
+    """[(paragraph, blank id, blank)] shown on a level; a blank with `when: line.X` is hidden if X was not heard."""
     blanks = v.get("blanks") or {}
-    chips = v.get("chips") or {}
-    req = set(((d["nodes"].get("PZ-CASE-02") or {}).get("requires") or {}).get("all_of", []) or [])
+    rep_ = v.get("report") or {}
+    out = []
+    for para in list(rep_.get("paragraphs", [])) + ["verdict"]:
+        if para == "verdict":
+            items = [("verdict", blanks.get("verdict") or {})]
+        else:
+            pb = blanks.get(para) or {}
+            items = [(s, pb.get(s) or {}) for s in (rep_.get(para + "_sentences") or list(pb.keys()))]
+        for sid, b in items:
+            if str(b.get("when", "")).startswith("line.") and not heard:
+                continue
+            out.append((para, sid, b))
+    return out
+
+
+def case02_answer(b: dict, lvl: str) -> list:
+    ans = b.get("answer")
+    if isinstance(ans, dict):
+        ans = ans.get(lvl, [])
+    return [str(a) for a in (ans or [])]
+
+
+def case02_run(v: dict, lvl: str, heard: bool) -> list:
+    """Plays the board: places the right chip in every blank from the pool the player holds; returns problems."""
+    pool = case02_pool(v, lvl, heard)
+    used, errs = {}, []
+    for para, sid, b in case02_blanks(v, lvl, heard):
+        ans = case02_answer(b, lvl)
+        typ = b.get("type", "")
+        if len(ans) != 1 or ans[0] not in pool or pool[ans[0]] != typ:
+            errs.append(f"{para}.{sid}: right chips {ans} — one, given on the level, of type {typ}")
+            continue
+        if typ != "time" and ans[0] in used:
+            errs.append(f"{para}.{sid}: chip {ans[0]} already stands in {used[ans[0]]} (one chip — one place, "
+                        f"except time)")
+        used.setdefault(ans[0], f"{para}.{sid}")
+        if len([c for c, t in pool.items() if t == typ]) < 1:
+            errs.append(f"{para}.{sid}: empty pool of type {typ}")
+    return errs
+
+
+def check_case02(d, rep, prof, vals) -> None:
+    """11.2 п. 8 (v0.4): every blank has exactly one right chip of its type in the level's pool; chips come from
+    things found before the board (or are always there); pools 19 / 33 / 41; the conditional blank jul_said and its
+    chips exist only if DLG-JULT-021 was heard; the board is played in both variants on every level."""
     for lvl in LEVELS:
-        lv = values(vals, "PZ-CASE-02", lvl)
-        for para in (lv.get("report") or {}).get("paragraphs", []) + ["verdict"]:
-            if para == "verdict":                 # the verdict is one blank, not a paragraph of sentences
-                sents, pblanks = ["verdict"], {"verdict": blanks.get("verdict") or {}}
-            else:
-                sents = (lv.get("report") or {}).get(para + "_sentences") or list((blanks.get(para) or {}).keys())
-                pblanks = blanks.get(para) or {}
-            for s in sents:
-                b = pblanks.get(s) or {}
-                ans = b.get("answer")
-                if isinstance(ans, dict):
-                    ans = ans.get(lvl, [])
-                ans = list(ans or [])
-                pool = chips.get(b.get("type", ""), {})
-                if len(ans) != 1 or ans[0] not in pool:
-                    rep.err(f"values/{prof}.yaml PZ-CASE-02.{lvl} {para}.{s}: right chips {ans} — one, in the pool "
-                            f"of type {b.get('type')}")
-                    continue
-                src = pool[ans[0]]
-                src = src.get("from", "always") if isinstance(src, dict) else src
-                if src != "always" and not (src.startswith("CL-") or src.startswith("DOC-") or src.startswith("line.")
-                                            or src.startswith("PZ-")):
-                    rep.err(f"PZ-CASE-02 chip {ans[0]}: source {src}")
-                if src.startswith("CL-") and d.get("slice4") and src not in d["clues"]:
-                    rep.err(f"PZ-CASE-02 chip {ans[0]}: clue {src} does not exist")
+        v = values(vals, "PZ-CASE-02", lvl)
+        for heard in (True, False):
+            tag = "heard" if heard else "not heard"
+            for e in case02_run(v, lvl, heard):
+                rep.err(f"values/{prof}.yaml PZ-CASE-02.{lvl} ({tag} JULT-021) {e}")
+        n_pool = len(case02_pool(v, lvl, True))
+        n_bl = len(case02_blanks(v, lvl, True))
+        if n_pool != CASE02_POOL[lvl] or n_bl != CASE02_BLANKS[lvl]:
+            rep.err(f"values/{prof}.yaml PZ-CASE-02.{lvl}: pool {n_pool} / blanks {n_bl}, spec 6.8 — "
+                    f"{CASE02_POOL[lvl]} / {CASE02_BLANKS[lvl]}")
+        if len(case02_blanks(v, lvl, False)) != n_bl - 1:
+            rep.err(f"values/{prof}.yaml PZ-CASE-02.{lvl}: without JULT-021 exactly one blank (jul_said) is hidden")
+    sources = {}
+    for lvl in LEVELS:
+        for typ, chips in (values(vals, "PZ-CASE-02", lvl).get("chips") or {}).items():
+            for cid, c in (chips or {}).items():
+                sources[str(cid)] = case02_chip_src(c)
+    for cid, src in sources.items():
+        if src != "always" and not src.startswith(("CL-", "DOC-", "line.", "PZ-")):
+            rep.err(f"values/{prof}.yaml PZ-CASE-02 chip {cid}: source {src}")
+        if src.startswith("CL-") and d.get("slice4") and src not in d["clues"]:
+            rep.err(f"values/{prof}.yaml PZ-CASE-02 chip {cid}: clue {src} does not exist")
+        if src.startswith("line.") and d.get("lines") is not None and src[5:] not in d["lines"]:
+            rep.err(f"values/{prof}.yaml PZ-CASE-02 chip {cid}: line {src[5:]} does not exist")
 
 
 def check_v_initial(d, rep) -> None:
@@ -889,9 +1060,9 @@ def main() -> int:
     if args.gen == "maze":
         seq7 = list(SIGNS[:7])
         out = {
-            "easy": gen_maze(args.seed, 3, 2, 6, list(SIGNS[:4]), min_paths=6, max_paths=12, diag=0.6, orth=1.0, centre_links=(1, 2)),
-            "normal": gen_maze(args.seed + 1, 4, 3, 11, seq7, min_paths=300, diag=1.0, orth=1.0, centre_links=(2, 3)),
-            "hard": gen_maze(args.seed + 2, 4, 4, 14, seq7, inverted=2, min_paths=1000, diag=0.9, orth=0.95),
+            "easy": gen_maze_small(args.seed, list(SIGNS[:4])),
+            "normal": gen_maze(args.seed + 1, 4, 3, 11, seq7, min_paths=300, diag=1.0, orth=1.0, centre_links=(2, 3), tries=20000),
+            "hard": gen_maze(args.seed + 2, 4, 4, 14, seq7, inverted=2, min_paths=1000, diag=0.9, orth=0.95, tries=20000),
         }
         for lvl, g in out.items():
             v = {"graph": g, "sequence": list(SIGNS[:4]) if lvl == "easy" else seq7}

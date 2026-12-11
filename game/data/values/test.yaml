@@ -1085,7 +1085,7 @@ PZ-MAZE-01:   # [ТЕСТ]; граф — генерация: python3 game/tools/
   all: {plan_snap: true}
   easy:
     sequence: [owl, key, gear, moon]
-    answer: [G, F5, F2, F1, C]
+    answer: [G, F4, F1, F2, C]
     check: per_fork
     graph:
       nodes:
@@ -1094,22 +1094,23 @@ PZ-MAZE-01:   # [ТЕСТ]; граф — генерация: python3 game/tools/
         F2: [2, 1]
         F3: [0, 2]
         G: [1, 2]
-        F5: [2, 2]
+        F4: [2, 2]
         C: [1, 0]
       edges:
-      - {a: G, b: F5, sa: owl, sb: pendulum}
-      - {a: F5, b: F2, sa: key, sb: owl}
-      - {a: F2, b: F1, sa: gear, sb: feather}
-      - {a: F1, b: C, sa: moon}
-      - {a: F0, b: F1, sa: star, sb: gear}
-      - {a: F0, b: F3, sa: pendulum, sb: key}
-      - {a: F1, b: G, sa: owl, sb: star}
-      - {a: F3, b: G, sa: moon, sb: feather}
-      - {a: F0, b: C, sa: key}
+      - {a: F0, b: F1, sa: star, sb: pendulum}
+      - {a: F0, b: F3, sa: key, sb: owl}
+      - {a: F0, b: C, sa: owl}
+      - {a: F1, b: F2, sa: gear, sb: owl}
+      - {a: F1, b: F3, sa: feather, sb: key}
+      - {a: F1, b: F4, sa: owl, sb: key}
+      - {a: F2, b: F4, sa: star, sb: moon}
+      - {a: F2, b: C, sa: moon}
+      - {a: F3, b: G, sa: star, sb: key}
+      - {a: G, b: F4, sa: owl, sb: star}
     legend_numbered: 3
   normal:
     sequence: &id001 [owl, key, gear, moon, feather, pendulum, star]
-    answer: [G, F6, F2, F1, F5, F4, F0, C]
+    answer: [G, F8, F5, F6, F7, F3, F2, C]
     check: route
     graph:
       nodes:
@@ -1121,38 +1122,38 @@ PZ-MAZE-01:   # [ТЕСТ]; граф — генерация: python3 game/tools/
         F5: [1, 2]
         F6: [2, 2]
         F7: [3, 2]
-        F8: [0, 3]
-        F9: [1, 3]
+        F8: [1, 3]
         G: [2, 3]
+        F10: [3, 3]
         C: [2, 0]
       edges:
-      - {a: G, b: F6, sa: owl, sb: pendulum}
-      - {a: F6, b: F2, sa: key, sb: pendulum}
-      - {a: F2, b: F1, sa: gear, sb: star}
-      - {a: F1, b: F5, sa: moon, sb: moon}
-      - {a: F5, b: F4, sa: feather, sb: gear}
-      - {a: F4, b: F0, sa: pendulum, sb: owl}
-      - {a: F0, b: C, sa: star}
-      - {a: F0, b: F1, sa: feather, sb: gear}
-      - {a: F0, b: F5, sa: gear, sb: pendulum}
-      - {a: F1, b: F6, sa: key, sb: moon}
-      - {a: F2, b: F3, sa: moon, sb: gear}
-      - {a: F2, b: F7, sa: feather, sb: feather}
-      - {a: F3, b: F7, sa: star, sb: gear}
-      - {a: F4, b: F8, sa: star, sb: owl}
-      - {a: F4, b: F9, sa: key, sb: owl}
-      - {a: F5, b: F6, sa: key, sb: star}
-      - {a: F5, b: F9, sa: gear, sb: pendulum}
-      - {a: F5, b: G, sa: owl, sb: star}
-      - {a: F6, b: F7, sa: gear, sb: pendulum}
-      - {a: F8, b: F9, sa: feather, sb: key}
-      - {a: F9, b: G, sa: gear, sb: moon}
-      - {a: F2, b: C, sa: owl}
-      - {a: F1, b: C, sa: feather}
-      - {a: F3, b: C, sa: key}
+      - {a: G, b: F8, sa: owl, sb: star}
+      - {a: F8, b: F5, sa: key, sb: owl}
+      - {a: F5, b: F6, sa: gear, sb: key}
+      - {a: F6, b: F7, sa: moon, sb: moon}
+      - {a: F7, b: F3, sa: feather, sb: gear}
+      - {a: F3, b: F2, sa: pendulum, sb: feather}
+      - {a: F2, b: C, sa: star}
+      - {a: F0, b: F1, sa: feather, sb: star}
+      - {a: F0, b: F4, sa: star, sb: gear}
+      - {a: F0, b: F5, sa: key, sb: feather}
+      - {a: F1, b: F2, sa: key, sb: gear}
+      - {a: F1, b: F5, sa: owl, sb: key}
+      - {a: F1, b: F6, sa: feather, sb: pendulum}
+      - {a: F2, b: F6, sa: moon, sb: owl}
+      - {a: F2, b: F7, sa: key, sb: star}
+      - {a: F4, b: F5, sa: star, sb: moon}
+      - {a: F4, b: F8, sa: feather, sb: feather}
+      - {a: F5, b: G, sa: star, sb: key}
+      - {a: F6, b: G, sa: feather, sb: star}
+      - {a: F6, b: F10, sa: gear, sb: gear}
+      - {a: F7, b: F10, sa: key, sb: moon}
+      - {a: G, b: F10, sa: gear, sb: star}
+      - {a: F3, b: C, sa: owl}
+      - {a: F0, b: C, sa: gear}
   hard:
     sequence: *id001
-    answer: [G, F10, F6, F7, F3, F2, F1, C]
+    answer: [G, F10, F11, F7, F6, F5, F1, C]
     check: route
     graph:
       nodes:
@@ -1167,40 +1168,42 @@ PZ-MAZE-01:   # [ТЕСТ]; граф — генерация: python3 game/tools/
         F8: [0, 3]
         F9: [1, 3]
         F10: [2, 3]
-        F11: [1, 4]
+        F11: [3, 3]
+        F12: [1, 4]
         G: [2, 4]
-        F13: [3, 4]
         C: [2, 0]
       edges:
-      - {a: G, b: F10, sa: owl, sb: gear}
-      - {a: F10, b: F6, sa: key, sb: star}
-      - {a: F6, b: F7, sa: gear, sb: gear}
-      - {a: F7, b: F3, sa: moon, sb: pendulum}
-      - {a: F3, b: F2, sa: feather, sb: moon}
-      - {a: F2, b: F1, sa: pendulum, sb: owl}
+      - {a: G, b: F10, sa: owl, sb: star}
+      - {a: F10, b: F11, sa: key, sb: pendulum}
+      - {a: F11, b: F7, sa: gear, sb: gear}
+      - {a: F7, b: F6, sa: moon, sb: owl}
+      - {a: F6, b: F5, sa: feather, sb: key}
+      - {a: F5, b: F1, sa: pendulum, sb: feather}
       - {a: F1, b: C, sa: star}
-      - {a: F0, b: F1, sa: gear, sb: moon}
-      - {a: F0, b: F4, sa: star, sb: owl}
-      - {a: F0, b: F5, sa: moon, sb: moon}
-      - {a: F1, b: F5, sa: key, sb: gear}
-      - {a: F1, b: F6, sa: gear, sb: gear, ib: true}
-      - {a: F2, b: F6, sa: key, sb: feather}
-      - {a: F4, b: F5, sa: star, sb: star}
-      - {a: F4, b: F8, sa: pendulum, sb: key}
-      - {a: F4, b: F9, sa: key, sb: pendulum}
-      - {a: F5, b: F6, sa: feather, sb: pendulum}
-      - {a: F5, b: F9, sa: key, sb: owl}
-      - {a: F5, b: F10, sa: owl, sb: key, ib: true}
-      - {a: F8, b: F9, sa: owl, sb: key}
-      - {a: F8, b: F11, sa: moon, sb: key}
-      - {a: F9, b: F10, sa: moon, sb: moon}
-      - {a: F9, b: F11, sa: feather, sb: owl}
-      - {a: F9, b: G, sa: gear, sb: star}
-      - {a: F10, b: F13, sa: owl, sb: key}
-      - {a: F11, b: G, sa: gear, sb: key}
-      - {a: G, b: F13, sa: moon, sb: gear}
-      - {a: F3, b: C, sa: moon}
-      - {a: F2, b: C, sa: star}
+      - {a: F0, b: F1, sa: star, sb: gear}
+      - {a: F0, b: F4, sa: gear, sb: gear}
+      - {a: F0, b: F5, sa: moon, sb: owl}
+      - {a: F1, b: F2, sa: key, sb: gear}
+      - {a: F1, b: F6, sa: pendulum, sb: gear}
+      - {a: F2, b: F3, sa: moon, sb: key}
+      - {a: F2, b: F6, sa: feather, sb: pendulum}
+      - {a: F2, b: F7, sa: owl, sb: star}
+      - {a: F3, b: F7, sa: star, sb: owl}
+      - {a: F4, b: F5, sa: feather, sb: star}
+      - {a: F4, b: F8, sa: pendulum, sb: moon}
+      - {a: F4, b: F9, sa: key, sb: owl}
+      - {a: F5, b: F9, sa: gear, sb: feather}
+      - {a: F5, b: F10, sa: moon, sb: key, ib: true}
+      - {a: F6, b: F10, sa: key, sb: pendulum}
+      - {a: F6, b: F11, sa: moon, sb: gear, ib: true}
+      - {a: F8, b: F9, sa: gear, sb: star}
+      - {a: F8, b: F12, sa: star, sb: pendulum}
+      - {a: F9, b: F10, sa: gear, sb: owl}
+      - {a: F9, b: F12, sa: pendulum, sb: gear}
+      - {a: F9, b: G, sa: key, sb: star}
+      - {a: F12, b: G, sa: key, sb: gear}
+      - {a: F3, b: C, sa: owl}
+      - {a: F2, b: C, sa: key}
     inverted_dead_ends: 2
 PZ-CASE-02:   # доска «Юлиан и доктор» (spec 6.8, тексты 11): только «Отчёт Клары»; фишки — только найденное
   all:

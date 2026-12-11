@@ -113,7 +113,7 @@
  },
  "HS-STUDY-BOOKCASE": {
   "pano": "pan_study_n1_day",
-  "pano_sha1": "2219169b86c9f1883cd3ba58951039669e965111",
+  "pano_sha1": "ae02663c93f24b7dc383769743e3d1486f0243c7",
   "spec": {
    "h": 960,
    "pitch": -2.3,
@@ -127,7 +127,7 @@
  },
  "HS-STUDY-SAFE": {
   "pano": "pan_study_n2_day",
-  "pano_sha1": "6a9740617cc050cd054e3c09ba61fc12038e0e6f",
+  "pano_sha1": "9a646f732469066b894e4a13736094dc82c7910e",
   "spec": {
    "h": 960,
    "pitch": -7.7,

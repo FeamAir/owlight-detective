@@ -1,0 +1,151 @@
+extends TestCase
+## Zone 4 (slice-04-spec v0.4): the hand-over from zone 3 (no «Конец зоны 3» screen — the supper), the checks of the
+## eight puzzles on every level and both value profiles (the answer passes, the typical mistakes give their rule), the
+## doctor's scales, П23, the board CASE-02 in both variants (JULIAN.evening heard / not heard), the end and its
+## statistics, the numbers of the texts and the built documents.
+
+const PUZZLES := ["PZ-CONS-01", "PZ-CONS-02", "PZ-DOC-01", "PZ-DOC-02", "PZ-GAL-02", "PZ-CONS-03", "PZ-MAZE-01"]
+
+
+## A state after «Конец зоны 3» (slice_04.yaml debug test_starts z4_enter), before the supper.
+func _z4(level: String) -> GameState:
+	var st := new_state(level)
+	var sp: Dictionary = data.raw["slice4"]["debug"]["test_starts"][0]
+	for pz in sp["solved"]:
+		st.solve(pz)
+	for ev in sp["events"]:
+		st.set_flag("ev." + ev)
+	for g in sp["give"]:
+		st.give(g)
+	st.vp = str(sp["vp"])
+	NpcLogic.refresh(st)
+	return st
+
+
+func _check(pz: String, level: String, ans: Variant) -> Dictionary:
+	var v := data.values(pz, level)
+	match pz:
+		"PZ-CONS-01":
+			return Zone4Puzzles.cons01_check(v, ans)
+		"PZ-CONS-02":
+			return Zone4Puzzles.cons02_check(v, ans)
+		"PZ-DOC-01":
+			return Zone4Puzzles.doc01_check(v, ans[0], ans[1])
+		"PZ-DOC-02":
+			return Zone4Puzzles.doc02_check(v, ans[0], ans[1])
+		"PZ-GAL-02":
+			return Zone4Puzzles.gal02_check(v, ans)
+		"PZ-CONS-03":
+			return Zone4Puzzles.cons03_check(v, ans)
+		"PZ-MAZE-01":
+			return Zone4Puzzles.maze01_check(v, ans)
+	return {}
+
+
+func test_the_answers_pass_and_mistakes_fail_on_every_level_and_profile() -> void:
+	var keep := data.values_profile
+	for prof in ["test", "release"]:
+		data.values_profile = prof
+		for lvl in GameData.LEVELS:
+			for pz in PUZZLES:
+				var ans: Variant = Zone4Puzzles.solution(data, pz, lvl)
+				var r := _check(pz, lvl, ans)
+				check(r.get("ok", false), "%s %s %s: the answer passes (%s → %s)" % [prof, lvl, pz, str(ans), str(r)])
+				var bad := _check(pz, lvl, Zone4Puzzles.mistake(data, pz, lvl))
+				check(not bad.get("ok", true), "%s %s %s: a mistake fails" % [prof, lvl, pz])
+				var rules: Array = Array(data.node(pz).get("feedback_rules", [])).map(func(x: Dictionary) -> String: return str(x["when"]))
+				check(rules.has(str(bad.get("rule", ""))), "%s %s %s: the rule %s has its feedback" % [prof, lvl, pz, str(bad.get("rule"))])
+	data.values_profile = keep
+
+
+func test_the_gdscript_checks_agree_with_the_solvers() -> void:
+	for lvl in GameData.LEVELS:
+		var d1 := Zone4Puzzles.doc01_count(data.values("PZ-DOC-01", lvl))
+		check(d1["rows"] == ["sleep_strong"], "%s DOC-01: one dose row «на крепкий сон» (%s)" % [lvl, str(d1)])
+		var c3 := data.values("PZ-CONS-03", lvl)
+		check(Zone4Puzzles.cons03_valves(c3).size() == 12, "%s CONS-03: 12 valves" % lvl)
+		var want: Array = Array(c3.get("answer", [])).map(func(x: Variant) -> String: return str(x))
+		var got := Zone4Puzzles.cons03_answer(c3)
+		want.sort(); got.sort()
+		check(want == got, "%s CONS-03: due plants by the rules = values answer (%s / %s)" % [lvl, str(got), str(want)])
+		check(Zone4Puzzles.cons03_check(c3, got.slice(1))["rule"] == "dry", "%s CONS-03: a valve short → dry" % lvl)
+
+
+func test_the_hand_over_starts_the_supper() -> void:
+	var st := _z4("normal")
+	check(Zone4.pending_entry(st), "after «Конец зоны 3» zone 4 is pending")
+	var en := Zone4.enter(st)
+	check(Array(en["scene"]).size() == 12 and str(en["frame"]) == "scene_supper", "the supper scene: 12 lines over its frame")
+	check(str(en["to"]) == "VP-DIN-1" and Array(en["lines"]).has("DLG-EVE-010"), "after it — the dining room, the clock strikes eight")
+	check(st.has("ev.EV-AFTER-SUPPER") and st.gate_open("GT-P08"), "after supper: the garden gate is open")
+	check(not Zone4.pending_entry(st) and Zone4.in_zone(st), "zone 4 entered once")
+	check(Zone4.clock_hour(st) == 20, "the hall clock: 20")
+	check(NpcLogic.where(st, "DOCTOR") == "cord_liv", "the doctor in the drawing room")
+	check(NpcLogic.where(st, "MARTHA") == "kitchen4", "Martha in the kitchen")
+
+
+func test_p23_opens_the_doctors_room_and_the_scales_give_one_weight() -> void:
+	var st := _z4("hard")
+	Zone4.enter(st)
+	st.set_flag("ev.EV-P23")
+	var up := Zone4.update(st)
+	check(st.gate_open("GT-P23") and st.has("has_clue.CL-DOC-SLEEP"), "П23: the room and the card (%s)" % str(up))
+	Zone4.take_weight(st, 200)
+	Zone4.take_weight(st, 500)
+	check(Zone4.held_weight(st) == 500 and st.inventory.count("IT-DOC-WEIGHT") == 1, "one weight in hand")
+	check(Zone4.scales_level(st, [500]) and not Zone4.scales_level(st, [200, 100]), "hard: the cuckoo weight balances 500")
+	Zone4.put_weight_back(st)
+	check(Zone4.held_weight(st) == 0 and not st.has("has.IT-DOC-WEIGHT"), "put back")
+
+
+func test_case02_in_both_variants() -> void:
+	for lvl in GameData.LEVELS:
+		var v := data.values("PZ-CASE-02", lvl)
+		for heard in [true, false]:
+			var own := func(src: String) -> bool: return heard or not src.begins_with("line.")
+			var pool := Zone4Puzzles.case02_pool(v, lvl, own)
+			var blanks := Zone4Puzzles.case02_blanks(v, own)
+			var want_pool: int = {"easy": 19, "normal": 33, "hard": 41}[lvl] - (0 if heard else (1 if lvl == "easy" else 2))
+			check(pool.size() == want_pool, "%s heard=%s: pool %d (want %d)" % [lvl, str(heard), pool.size(), want_pool])
+			check(blanks.size() == {"easy": 13, "normal": 17, "hard": 18}[lvl] - (0 if heard else 1), "%s heard=%s: blanks" % [lvl, str(heard)])
+			var sol: Dictionary = Zone4Puzzles.solution(data, "PZ-CASE-02", lvl, own)
+			check(Zone4Puzzles.case02_check(v, lvl, own, sol)["ok"], "%s heard=%s: the report passes" % [lvl, str(heard)])
+			for bid in sol:
+				check(pool.has(sol[bid]), "%s heard=%s: chip %s is given" % [lvl, str(heard), sol[bid]])
+			var bad: Dictionary = sol.duplicate()
+			bad["doc_where"] = "in_billiard"
+			var r := Zone4Puzzles.case02_check(v, lvl, own, bad)
+			check(not r["ok"] and r["rule"] == "p3", "%s: a wrong place of the doctor → paragraph 3 (%s)" % [lvl, str(r)])
+
+
+func test_the_end_and_its_statistics() -> void:
+	var st := _z4("easy")
+	Zone4.enter(st)
+	check(not Zone4.end_ready(st), "the end waits for CASE-02 and MAZE-01")
+	st.solve("PZ-CASE-02")
+	st.solve("PZ-MAZE-01")
+	check(Zone4.end_ready(st), "CASE-02 + MAZE-01 → the end")
+	NpcLogic.refresh(st)
+	check(NpcLogic.where(st, "MARTHA") == "hall_end4", "Martha in the hall («Пора спать»)")
+	check(NpcLogic.where(st, "DOCTOR") == "", "the doctor went to his room")
+	check(Zone4.clock_hour(st) == 22, "the hall clock: 22")
+	var u := Zone4.end_unsolved(st)
+	check(not u["all_done"] and Array(u["rooms"]).size() > 0, "bonuses left are listed by rooms on easy")
+	check(Zone4.night_frames(data).size() == 3, "Night 1: three frames")
+	Zone4.finish_zone(st)
+	check(st.has("ev.EV-ZONE4-END"), "the end event")
+	var s := Zone4.end_stats(st)
+	check(int(s["puzzles"]) == 2 and int(s["puzzles_total"]) == 8, "stats: 2 of 8 (%s)" % str(s))
+
+
+func test_texts_take_their_numbers_from_values() -> void:
+	var tr := func(k: String, p: Dictionary) -> String: return data.ui(k, "ru", p)
+	for lvl in GameData.LEVELS:
+		var p := Zone4.text_params(data, lvl)
+		check(p.has("bag_out") and p.has("vial_reading") and p.has("received"), "%s: params" % lvl)
+		var j := Zone4.journal_text(data, lvl, tr)
+		check(not j.contains("{") and j.contains(str(p["vial_reading"])), "%s: the journal is filled" % lvl)
+		var k := Zone4.kit_table_text(data, lvl, tr)
+		check(not k.contains("{"), "%s: the prescriptions are filled" % lvl)
+		var sch := Zone4.schedule_text(data, lvl, tr)
+		check(not sch.contains("{") and sch.split("\n").size() == 9, "%s: the watering chart has 9 rows" % lvl)

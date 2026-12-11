@@ -43,7 +43,7 @@ strings:
   kit.name.stomach:       { ru: "Желудок", en: "Stomach" }
   doc.ver.letter.title:   { ru: "Письмо Вероники", en: "Veronica's letter" }
   doc.ver.letter.title0:  { ru: "Письмо, подписанное «В.»", en: "A letter signed 'V.'" }
-  doc.ver.letter:         { ru: "Силас,\nподожди ещё немного. Когда отец успокоится после семнадцатого, я сама ему скажу.\nВ.", en: "Silas,\nwait a little longer. When Father has calmed down after the seventeenth, I'll tell him myself.\nV." }
+  doc.ver.letter:         { ru: "Сайлас,\nподожди ещё немного. Когда отец успокоится после семнадцатого, я сама ему скажу.\nВ.", en: "Silas,\nwait a little longer. When Father has calmed down after the seventeenth, I'll tell him myself.\nV." }
   doc.cons.note_a.title:  { ru: "Записка на бланке рецепта", en: "A note on a prescription form" }
   doc.cons.note_a:        { ru: "14 окт.\nВ десять, в оранжерее.\nНам надо поговорить, пока не поздно.\nС.", en: "14 Oct.\nAt ten, in the orangery.\nWe must talk before it's too late.\nS." }
   doc.cons.note_b.title:  { ru: "Записка на кремовой бумаге", en: "A note on cream paper" }
@@ -150,7 +150,7 @@ strings:
   pz.case02.p4.title:     { ru: "Капли", en: "The drops" }
   pz.case02.p5.title:     { ru: "Планы дома", en: "The house plans" }
   pz.case02.s.jul_said:   { ru: "Юлиан говорил, что в тот вечер {gap}.", en: "Julian said that, that evening, he {gap}." }
-  pz.case02.s.jul_time:   { ru: "На деле он был в кабинете Тарна в {gap}.", en: "In fact he was in Tarn's study at {gap}." }
+  pz.case02.s.jul_time:   { ru: "В {gap} Юлиан был в кабинете Тарна.", en: "At {gap} Julian was in Tarn's study." }
   pz.case02.s.jul_took:   { ru: "Он взял оттуда {gap}.", en: "He took {gap} from there." }
   pz.case02.s.jul_study:  { ru: "Кабинет в тот час был {gap}.", en: "At that hour the study was {gap}." }
   pz.case02.s.gone:       { ru: "Значит, в {gap} Тарна в кабинете уже не было.", en: "So at {gap} Tarn was already gone from his study." }

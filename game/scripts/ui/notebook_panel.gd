@@ -323,6 +323,7 @@ func _case() -> void:
 	for k in ["UI-CASE-01", "UI-CASE-02", "UI-CASE-03"]:
 		_text(Game.t(k), UiKit.WALNUT)
 	_board_button()
+	_board2_button()
 	var goals := Game.state.active_goals()
 	if not goals.is_empty():
 		# the current text of a goal (text_when: «what and where» on easy / normal — spec 2.3, 13.2 п. 6)
@@ -418,6 +419,19 @@ func _board_button() -> void:
 	b.disabled = not ready
 	b.pressed.connect(func() -> void:
 		open_puzzle.emit("PZ-CASE-01")
+		close())
+	_content.add_child(b)
+
+
+## Zone 4: the board CASE-02 «Юлиан и доктор» (slice-04-spec 6.8) opens from «Дело» once it can be played (G-14).
+func _board2_button() -> void:
+	var node := Game.data.node("PZ-CASE-02")
+	if node.is_empty() or Game.state.is_solved("PZ-CASE-02") or not Game.state.requirements_met(node):
+		return
+	var b := UiKit.button(Game.t("pz.case02.title"), 0.0, true)
+	b.custom_minimum_size.y = UiKit.BIG_TAP
+	b.pressed.connect(func() -> void:
+		open_puzzle.emit("PZ-CASE-02")
 		close())
 	_content.add_child(b)
 

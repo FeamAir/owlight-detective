@@ -111,7 +111,14 @@ hotspots:
   - id: HS-ALLEY-GARDENGATE
     vp: VP-ALLEY-1
     pos: { yaw: 111.5, pitch: -4, size_deg: 8.2 }
-    action: { kind: slice_boundary }
+    action:
+      kind: slice_boundary
+      states:                         # zone 4 (slice-04-spec 4.3): П08 after supper — the path to the maze
+      - when: {flag: gate.GT-P08}
+        kind: move
+        to: VP-GARD-1
+        line_once: DLG-GGATE-110
+    mark_when: { when: gate.GT-P08, icon: outdoor, label_key: exit.to_garden }
   - id: HS-ALLEY-GRAVEL                   # v1.4: переехала в VP-ALLEY-2 (развилка); ID прежний — на него ссылается progression
     vp: VP-ALLEY-2
     pos: { yaw: 353, pitch: -32.7, size_deg: 27.6 }
@@ -520,7 +527,25 @@ hotspots:
     vp: VP-LIV-1                         # v2.1-B.5
     pos: { yaw: 198.4, pitch: -9, size_deg: 27.1 }
     badge: keyhole                         # spec 1.3: «скважина»
-    action: {kind: locked, gate: GT-P11, line: DLG-LIV-031, lines: [DLG-LIV-031B, DLG-LIV-031C]}
+    badge_until: gate.GT-P11
+    action:
+      kind: locked
+      gate: GT-P11
+      line: DLG-LIV-031
+      lines: [DLG-LIV-031B, DLG-LIV-031C]
+      asset: cu_liv_orangery
+      states:                         # zone 4 (slice-04-spec 6.1): after supper the door is a close-up; oil + poker → CONS-01
+      - when: {flag: gate.GT-P11}
+        kind: move
+        to: VP-CONS-1
+      - when: [ev.EV-AFTER-SUPPER, has.IT-OIL-CAN, has.IT-POKER]
+        kind: closeup
+        open_puzzle: PZ-CONS-01
+        line_by_level: {easy: DLG-LIV-100-E, normal: DLG-LIV-100}
+      - when: {flag: ev.EV-AFTER-SUPPER}
+        kind: closeup
+        line_by_level: {easy: DLG-LIV-100-E, normal: DLG-LIV-100}
+    mark_when: { when: gate.GT-P11, icon: door, label_key: exit.to_orangery }
   - id: HS-DIN-BUFFET
     vp: VP-DIN-1
     pos: { yaw: 38.9, pitch: -6.3, size_deg: 30.9 }
@@ -624,7 +649,19 @@ hotspots:
     vp: VP-KIT-1
     pos: { yaw: 358.5, pitch: -7.7, size_deg: 10.2 }
     badge: keyhole                         # spec 1.3: «скважина»
-    action: {kind: locked, gate: GT-PANTRY, line: DLG-KIT-121, lines: [DLG-KIT-121B, DLG-KIT-121C]}
+    action:
+      kind: locked
+      gate: GT-PANTRY
+      line: DLG-KIT-121
+      lines: [DLG-KIT-121B, DLG-KIT-121C]
+      states:                         # zone 4 (slice-04-spec 5.5, 8.1): the pantry is open at supper — the oil can
+      - when: [ev.EV-SUPPER, {not_flag: taken.IT-OIL-CAN}]
+        kind: take
+        item: IT-OIL-CAN
+      - when: {flag: ev.EV-SUPPER}
+        kind: line
+        line: DLG-KIT-262
+    badge_until: ev.EV-SUPPER
   - id: HS-KIT-CELLAR
     vp: VP-KIT-1
     pos: { yaw: 58.9, pitch: -8.2, size_deg: 16.2 }
@@ -712,7 +749,25 @@ hotspots:
   - id: HS-GAL-CUCKOO
     vp: VP-GAL-1
     pos: { yaw: 194.3, pitch: 1.8, size_deg: 10.6 }
-    action: { kind: line, line: DLG-CUCKOO-001, asset: cu_gal_cuckoo }
+    action:
+      kind: line
+      line: DLG-CUCKOO-001
+      asset: cu_gal_cuckoo
+      states:                         # zone 4 (slice-04-spec 6.5): after supper — the close-up and the third hook
+      - when: {flag: solved.PZ-GAL-02}
+        kind: line
+        line: DLG-CUCKOO-021
+      - when: {flag: has.IT-DOC-WEIGHT}
+        kind: closeup
+        open_puzzle: PZ-GAL-02
+      - when: [ev.EV-AFTER-SUPPER, difficulty.hard, {not_flag: taken.IT-CUCKOO-WEIGHT}]
+        kind: take                    # hard: no stamp — take one weight off to weigh it at the doctor's scales
+        item: IT-CUCKOO-WEIGHT
+        line: DLG-CUCKOO-022
+      - when: {flag: ev.EV-AFTER-SUPPER}
+        kind: closeup
+        line: DLG-CUCKOO-022
+        line_by_level: {easy: DLG-CUCKOO-020-E}
     on_first: { question: Q-CUCKOO }
   - id: HS-GAL-DOCDOOR
     vp: VP-GAL-1
@@ -724,9 +779,17 @@ hotspots:
       line: DLG-DOCDOOR-001
       lines: [DLG-DOCDOOR-001B, DLG-DOCDOOR-001C]
       states:                         # after Martha's «Кто наверху?» — the doctor's room, he is away till supper
+      - when: {flag: gate.GT-P23}     # zone 4: П23 — the doctor opened his room
+        kind: move
+        to: VP-DOC-1
+      - when: {flag: ev.EV-AFTER-SUPPER}
+        kind: line
+        line: DLG-DOCDOOR-003
       - when: {heard: MARTHA.upstairs}
         kind: line
         line: DLG-DOCDOOR-002
+    badge_until: gate.GT-P23
+    mark_when: { when: gate.GT-P23, icon: door, label_key: exit.to_doctor }
   - id: HS-GAL-IDADOOR
     vp: VP-GAL-1
     pos: { yaw: 138.7, pitch: -3.9, size_deg: 9.4 }
@@ -807,3 +870,116 @@ hotspots:
         kind: puzzle
         puzzle: PZ-BIL-02
     on_first: { question: Q-RACK }
+  # ======================================================================== зона 4 (slice-04-spec v0.4, 5.1–5.4, 6, 9)
+  # Углы — ПОКА из таблиц spec 5.x (азимут / угол / размер); каркас зоны 4 (второй программист) перепишет pos по
+  #   pano_anchors.yaml, как в зонах 2–3. Весы доктора — узел ACT-DOC-SCALES (выбор одной гири, на С — взвесить
+  #   гирю кукушки), не головоломка.
+  # --- гостевая доктора (5.1)
+  - id: HS-DOC-DESK
+    vp: VP-DOC-1
+    pos: { yaw: 292, pitch: -16, size_deg: 18 }
+    action:
+      kind: puzzle
+      puzzle: PZ-DOC-01
+      doc: DOC-CORD-JOURNAL
+      states:
+      - when: {flag: solved.PZ-DOC-01}
+        kind: document
+    on_first: { line: DLG-DOCR-002, give: [DOC-CORD-JOURNAL, CL-BAG-HALL] }
+  - id: HS-DOC-KIT
+    vp: VP-DOC-1
+    pos: { yaw: 252, pitch: -12, size_deg: 14 }
+    action:
+      kind: puzzle
+      puzzle: PZ-DOC-02
+      states:
+      - when: {flag: solved.PZ-DOC-02}
+        kind: line
+        line: DLG-DOCR-007
+    on_first: { line: DLG-DOCR-005, lines: [DLG-CORD-031], give: [DOC-KIT-TABLE] }
+  - id: HS-DOC-SCALES
+    vp: VP-DOC-1
+    pos: { yaw: 125, pitch: -17, size_deg: 16 }
+    action: { kind: puzzle, puzzle: ACT-DOC-SCALES }
+    on_first: { line: DLG-DOCR-003 }
+  - id: HS-DOC-BAG
+    vp: VP-DOC-1
+    pos: { yaw: 215, pitch: -20, size_deg: 14 }
+    action: { kind: line, line: DLG-DOCR-004, asset: cu_doc_bag }
+  - id: HS-DOC-WINDOW
+    vp: VP-DOC-1
+    pos: { yaw: 0, pitch: 2, size_deg: 16 }
+    action: { kind: line, line: DLG-DOCR-006 }
+  # --- оранжерея (5.2)
+  - id: HS-CONS-PALM
+    vp: VP-CONS-1
+    pos: { yaw: 311, pitch: -22, size_deg: 16 }
+    action:
+      kind: puzzle
+      puzzle: PZ-CONS-02
+      states:
+      - when: {flag: solved.PZ-CONS-02}
+        kind: line
+        line: DLG-CONS-002
+  - id: HS-CONS-PLANTS
+    vp: VP-CONS-1
+    pos: { yaw: 330, pitch: -8, size_deg: 60 }
+    action: { kind: closeup, asset: cu_cons_plants }
+    on_first: { line: DLG-CONS-003 }
+  - id: HS-CONS-PIPES
+    vp: VP-CONS-1
+    pos: { yaw: 153, pitch: -4, size_deg: 18 }
+    action: { kind: puzzle, puzzle: PZ-CONS-03 }
+    on_first: { line: DLG-CONS-005, give: [DOC-CONS-SCHEDULE], autosnap: { all: SNAP-CONS-PIPES } }
+  - id: HS-CONS-PUMP
+    vp: VP-CONS-1
+    pos: { yaw: 140, pitch: -25, size_deg: 14 }
+    action:
+      kind: line
+      line: DLG-CONS-007
+      doc: DOC-GARDEN-BOOK
+      states:
+      - when: {flag: solved.PZ-CONS-03}
+        kind: document
+  - id: HS-CONS-BENCH
+    vp: VP-CONS-1
+    pos: { yaw: 70, pitch: -18, size_deg: 14 }
+    action: { kind: line, line: DLG-CONS-004 }
+  - id: HS-CONS-OUTDOOR
+    vp: VP-CONS-1
+    pos: { yaw: 0, pitch: -4, size_deg: 14 }
+    badge: hand
+    action: { kind: line, line: DLG-CONS-006 }
+  # --- вход в лабиринт (5.3); калитка лабиринта — выход VP-GARD-1 → VP-MAZE-C за GT-MAZE (viewpoints.yaml)
+  - id: HS-GARD-PLAN
+    vp: VP-GARD-1
+    pos: { yaw: 22, pitch: -5, size_deg: 15 }   # spec ~15°: at 15° the maze-gate mark (0°) takes the whole zone
+    action:
+      kind: closeup
+      asset: cu_gard_plan
+      states:
+      - when: {flag: solved.PZ-MAZE-01}
+        kind: closeup
+      - when: {flag: has_clue.CL-MAZE-LEGEND}
+        kind: closeup
+        line_once: DLG-GARD-004
+        open_puzzle: PZ-MAZE-01
+      - when: null
+        kind: closeup
+        line: DLG-GARD-003
+  # --- центр лабиринта (5.4): только мир и вопросы акта III
+  - id: HS-MAZE-DIAL
+    vp: VP-MAZE-C
+    pos: { yaw: 0, pitch: -25, size_deg: 16 }
+    action: { kind: line, line: DLG-MAZE-010 }
+    on_first: { question: Q-GNOMON }
+  - id: HS-MAZE-STATUES
+    vp: VP-MAZE-C
+    pos: { yaw: 90, pitch: 2, size_deg: 14 }
+    action: { kind: line, line: DLG-MAZE-011 }
+    on_first: { question: Q-STATUES }
+  - id: HS-MAZE-CHAPEL
+    vp: VP-MAZE-C
+    pos: { yaw: 0, pitch: 5, size_deg: 10 }
+    action: { kind: line, line: DLG-MAZE-012 }
+    on_first: { question: Q-CHAPEL }

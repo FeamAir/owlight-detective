@@ -193,6 +193,27 @@ viewpoints:
     ambience:
       - { file: amb/amb_house_dining_loop, volume_db: -3 }
       - { file: amb/amb_house_clocks_far_loop, volume_db: -12 }
+  # зона 4 (заготовки из звуков дома и сада; свои петли — звукорежиссёр): вечер после ужина, сумерки в саду
+  VP-DOC-1:                  # гостевая доктора: тихо, часы холла внизу
+    surface: wood
+    ambience:
+      - { file: amb/amb_study_room_loop, volume_db: -3 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -16 }
+  VP-CONS-1:                 # оранжерея: влажно, капель, ветер за стеклом
+    surface: tile
+    ambience:
+      - { file: amb/amb_drip_after_rain_loop, volume_db: -8 }
+      - { file: amb/amb_wind_light_loop, volume_db: -16 }
+  VP-GARD-1:                 # сад за домом в сумерках: ветер, листва
+    surface: gravel
+    ambience:
+      - { file: amb/amb_wind_light_loop, volume_db: -6 }
+      - { file: amb/amb_leaves_loop, volume_db: -6 }
+  VP-MAZE-C:                 # центр лабиринта: изгородь глушит ветер
+    surface: gravel
+    ambience:
+      - { file: amb/amb_leaves_loop, volume_db: -8 }
+      - { file: amb/amb_wind_light_loop, volume_db: -12 }
   VP-STUDY-1:                # тёплая и тёмная комната: почти тишина, каминные часы
     surface: wood
     ambience:

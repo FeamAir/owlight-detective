@@ -1,0 +1,11 @@
+# Служебные строки зоны 4, которых нет в slice-04-texts.md (отладка). Тексты сценариста — strings_zone4.yaml (генерируется).
+strings:
+  debug.sp.z4_enter:    { ru: "Зона 4: после ужина", en: "Zone 4: after supper" }
+  debug.test.z4_enter:  { ru: "Зона 4 (вечер, после ужина)", en: "Zone 4 (evening, after supper)" }
+  # кнопка крупного плана, открывающая головоломку (closeup_screen.gd: cu.open.<PZ>); в текстах v1.2 их нет — заглушки
+  cu.open.PZ-CONS-01:   { ru: "Открыть дверь", en: "Open the door" }
+  cu.open.PZ-GAL-02:    { ru: "Повесить гирю", en: "Hang the weight" }
+  cu.open.PZ-MAZE-01:   { ru: "Проложить путь", en: "Trace the path" }
+  # экран CONS-01 на каркасе (spec 6.1: «две части крупного плана»); в текстах v1.2 подписей частей нет — заглушки
+  pz4.part.hinges:      { ru: "Петли", en: "Hinges" }
+  pz4.part.gap:         { ru: "Щель у притвора", en: "The gap by the latch" }

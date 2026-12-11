@@ -807,7 +807,7 @@ PZ-MAZE-01:   # подобрать окончательно позже; граф
   all: {plan_snap: true}
   easy:
     sequence: [owl, key, gear, moon]
-    answer: [G, F3, F0, F1, C]
+    answer: [G, F3, F1, F2, C]
     check: per_fork
     graph:
       nodes:
@@ -816,19 +816,19 @@ PZ-MAZE-01:   # подобрать окончательно позже; граф
         F2: [2, 1]
         F3: [0, 2]
         G: [1, 2]
-        F5: [2, 2]
+        F4: [2, 2]
         C: [1, 0]
       edges:
-      - {a: G, b: F3, sa: owl, sb: star}
-      - {a: F3, b: F0, sa: key, sb: feather}
-      - {a: F0, b: F1, sa: gear, sb: gear}
-      - {a: F1, b: C, sa: moon}
-      - {a: F1, b: F2, sa: feather, sb: pendulum}
-      - {a: F1, b: G, sa: pendulum, sb: feather}
-      - {a: F2, b: F5, sa: gear, sb: feather}
-      - {a: G, b: F5, sa: moon, sb: star}
-      - {a: F0, b: C, sa: key}
-      - {a: F2, b: C, sa: star}
+      - {a: F0, b: F1, sa: moon, sb: moon}
+      - {a: F0, b: F3, sa: owl, sb: gear}
+      - {a: F0, b: C, sa: pendulum}
+      - {a: F1, b: F2, sa: gear, sb: owl}
+      - {a: F1, b: F3, sa: key, sb: key}
+      - {a: F1, b: F4, sa: feather, sb: star}
+      - {a: F2, b: F4, sa: key, sb: key}
+      - {a: F2, b: C, sa: moon}
+      - {a: F3, b: G, sa: owl, sb: owl}
+      - {a: G, b: F4, sa: star, sb: pendulum}
     legend_numbered: 3
   normal:
     sequence: &id001 [owl, key, gear, moon, feather, pendulum, star]

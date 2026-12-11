@@ -21,7 +21,8 @@ static func in_house(st: GameState) -> bool:
 static func house_hotspot(data: GameData, hs_id: String) -> bool:
 	var vp := data.viewpoint(str(data.hotspot(hs_id).get("vp", "")))
 	var loc := str(vp.get("location", ""))
-	return loc in Array(slice2(data).get("locations", [])) or loc in Array(Zone3.slice3(data).get("locations", []))
+	return loc in Array(slice2(data).get("locations", [])) or loc in Array(Zone3.slice3(data).get("locations", [])) \
+		or loc in Zone4.HOUSE_LOCS
 
 
 # ------------------------------------------------------------ zone kinds (Interactions.tap_hotspot)
@@ -241,6 +242,9 @@ static func update(st: GameState, from: String = "") -> Dictionary:
 	out["given"].append_array(z3["given"])
 	out["lines"].append_array(z3["lines"])
 	out["sound"] = z3["sound"]
+	var z4 := Zone4.update(st)          # zone 4: П23 → the doctor's room, Night 1
+	out["given"].append_array(z4["given"])
+	out["lines"].append_array(z4["lines"])
 	return out
 
 
@@ -325,7 +329,8 @@ static func reactions(st: GameState, on: String, key: String) -> Dictionary:
 	var out := {"lines": [], "toasts": []}
 	if on == "enter":
 		st.line_cycle["enter." + key] = int(st.line_cycle.get("enter." + key, 0)) + 1
-	for r in Array(slice2(st.data).get("house_reactions", [])) + Array(Zone3.slice3(st.data).get("house_reactions", [])):
+	for r in Array(slice2(st.data).get("house_reactions", [])) + Array(Zone3.slice3(st.data).get("house_reactions", [])) \
+			+ Array(Zone4.slice4(st.data).get("house_reactions", [])):
 		if str(r.get("on", "")) != on or st.has("hook." + str(r["id"])):
 			continue
 		var k := str(r.get({"enter": "vp", "talk": "npc", "solved": "pz", "tap": "hotspot"}.get(on, "vp"), ""))

@@ -1,0 +1,86 @@
+extends SceneTree
+## The «Сад» map sheet (slice-04-spec v0.4 4.5): orthographic top view of art_src/zone4_check.tscn, north up, frame
+## x −25…+35, z −36…−140 at the scale of «Усадьба» (render_panos.gd MAP_PX_PER_M = 12 px/m). The maze is drawn as
+## a solid hedge block (its paths are the MAZE-01 puzzle — never on the map), the chapel grey («закрыто»).
+## Output: <out>/map_garden.png + map_garden.json (frame, viewpoint positions u/v).
+##
+##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_zone4_map.gd -- --out=/abs/dir
+
+const X0 := -25.0
+const X1 := 35.0
+const Z0 := -140.0
+const Z1 := -36.0
+const PX_PER_M := 12.0
+
+var out_dir := ""
+
+
+func _initialize() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="):
+			out_dir = a.substr(6)
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	_run.call_deferred()
+
+
+func _hide_tagged(n: Node, acc: Array) -> void:
+	if n is GeometryInstance3D and n.has_meta("z4_mask"):
+		acc.append(n)
+	for c in n.get_children():
+		_hide_tagged(c, acc)
+
+
+func _run() -> void:
+	var size := Vector2i(int((X1 - X0) * PX_PER_M), int((Z1 - Z0) * PX_PER_M))
+	var sv := SubViewport.new()
+	sv.size = size
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	sv.msaa_3d = Viewport.MSAA_4X
+	root.add_child(sv)
+	var scene: Node3D = load("res://art_src/zone4_check.tscn").instantiate()
+	sv.add_child(scene)
+	var Blockout = load("res://art_src/blockout.gd")
+	var tagged: Array = []
+	_hide_tagged(scene, tagged)
+	var hedge_m := StandardMaterial3D.new()
+	hedge_m.albedo_color = Color("#2F3A22")
+	var chap_m := StandardMaterial3D.new()
+	chap_m.albedo_color = Color("#8A8A86")
+	for g: GeometryInstance3D in tagged:
+		if str(g.get_meta("z4_mask")) == "chapel":
+			g.material_override = chap_m
+		else:
+			g.visible = false
+	var blk := MeshInstance3D.new()                   # the maze as one block (no paths)
+	var bm := BoxMesh.new()
+	bm.size = Vector3(22.7, 2.2, 22.7)
+	blk.mesh = bm
+	blk.position = Vector3(9.0, 1.1, -109.0)
+	blk.material_override = hedge_m
+	scene.add_child(blk)
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.keep_aspect = Camera3D.KEEP_HEIGHT
+	cam.size = Z1 - Z0
+	cam.far = 400.0
+	sv.add_child(cam)
+	var c := Vector2((X0 + X1) * 0.5, (Z0 + Z1) * 0.5)
+	cam.global_transform = Transform3D(Basis(Vector3(1, 0, 0), Vector3(0, 0, -1), Vector3(0, 1, 0)), Vector3(c.x, 120.0, c.y))
+	cam.make_current()
+	var env: Environment = scene.get_node("WorldEnvironment").environment
+	env.fog_enabled = false
+	(scene.get_node("Sun") as DirectionalLight3D).directional_shadow_max_distance = 200.0
+	for i in 4:
+		await RenderingServer.frame_post_draw
+	sv.get_texture().get_image().save_png("%s/map_garden.png" % out_dir)
+	var vps := {}
+	for vp in [["VP-ALLEY-1", Vector2(0, -46)], ["VP-GARD-1", Vector2(9, -94)], ["VP-MAZE-C", Vector2(9, -108)]]:
+		var p: Vector2 = vp[1]
+		vps[vp[0]] = {"u": snappedf((p.x - X0) / (X1 - X0), 0.0001), "v": snappedf((p.y - Z0) / (Z1 - Z0), 0.0001)}
+	vps["VP-ALLEY-1"]["v"] = snappedf((-46.0 - Z0) / (Z1 - Z0), 0.0001)
+	var fa := FileAccess.open("%s/map_garden.json" % out_dir, FileAccess.WRITE)
+	fa.store_string(JSON.stringify({"size_px": [size.x, size.y], "center_m": [c.x, c.y], "px_per_m": PX_PER_M,
+		"frame_m": {"x": [X0, X1], "z": [Z0, Z1]}, "viewpoints": vps}, "  "))
+	fa.close()
+	print("rendered map_garden ", size)
+	quit(0)

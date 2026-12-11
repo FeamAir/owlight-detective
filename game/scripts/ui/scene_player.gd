@@ -7,9 +7,11 @@ extends Overlay
 signal finished(skipped: bool)
 
 var lines: Array = []
+var frames: Array = []              # zone 4: still frames [{frame, lines}] — the picture of the line on screen
 var skippable := true
 var box: DialogueBox
 var _done := false
+var _pic: TextureRect
 
 
 func setup(line_ids: Array, can_skip: bool = true) -> ScenePlayer:
@@ -18,7 +20,44 @@ func setup(line_ids: Array, can_skip: bool = true) -> ScenePlayer:
 	return self
 
 
+## Zone 4 (slice-04-spec 2.1, 9.5): a scene over still frames (supper, Night 1) — [{frame, lines}]; the frame of the
+## line on screen is shown (a dark plate while the picture is not painted).
+func setup_frames(frame_list: Array, can_skip: bool = true) -> ScenePlayer:
+	frames = frame_list.duplicate(true)
+	lines = []
+	for f in frames:
+		lines.append_array(Array(f.get("lines", [])))
+	skippable = can_skip
+	return self
+
+
+func _frame_of(line_id: String) -> String:
+	for f in frames:
+		if Array(f.get("lines", [])).has(line_id):
+			return str(f.get("frame", ""))
+	return ""
+
+
+func _show_frame(name: String) -> void:
+	if _pic == null or name == "":
+		return
+	_pic.texture = Game.data.texture("cu", name)
+	_pic.set_meta("frame", name)
+
+
 func _ready() -> void:
+	if not frames.is_empty():
+		var plate := ColorRect.new()
+		plate.color = UiKit.LAKE_DUSK.darkened(0.5)
+		UiKit.full_rect(plate)
+		add_child(plate)
+		_pic = TextureRect.new()
+		UiKit.full_rect(_pic)
+		_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_pic)
+		_show_frame(str(frames[0].get("frame", "")))
 	add_child(UiKit.dim_layer(0.25))
 	box = DialogueBox.new()
 	add_child(box)
@@ -30,6 +69,8 @@ func _ready() -> void:
 		b.pressed.connect(skip)
 		add_child(b)
 		box.move_log_button(-340.0)        # «Журнал реплик» steps left of «Пропустить» (they overlapped)
+	if not frames.is_empty():
+		box.line_shown.connect(func(id: String) -> void: _show_frame(_frame_of(id)))
 	box.play(lines, "portraits")
 
 

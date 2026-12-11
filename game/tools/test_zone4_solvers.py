@@ -85,6 +85,38 @@ class SpecExamples(unittest.TestCase):
         self.assertFalse(z4.cons02_edges_unique({"edges": {"a": {"h": [[1, -2, 0, 2]], "v": [[2, 0, -2, 1]]}, "b": {}}}))
 
 
+    def test_maze_plan_faults(self):
+        # v0.4: a fork with one way on is a dead end seen on the plan; a fork off every route — too
+        g = {"nodes": {"G": [0, 1], "F1": [0, 0], "F2": [1, 1], "C": [1, 0]},
+             "edges": [{"a": "G", "b": "F1"}, {"a": "F1", "b": "C"}, {"a": "G", "b": "F2"}, {"a": "F2", "b": "C"},
+                       {"a": "F1", "b": "F2"}]}
+        self.assertEqual(z4.maze01_plan_faults(g), [])
+        g2 = {"nodes": {**g["nodes"], "F3": [2, 1]},
+              "edges": g["edges"] + [{"a": "F2", "b": "F3"}]}
+        self.assertTrue(any("F3" in f for f in z4.maze01_plan_faults(g2)))
+
+    def test_cons03_easy_v04(self):
+        # v0.4 Л: only «even / odd» rules, the whole 12-valve scheme, today 15 → the odd plants
+        v = {"today": 15, "rules": {i: {"kind": "odd" if i in (2, 5) else "even"} for i in range(1, 10)}}
+        self.assertEqual(len(z4.cons03_valves(v)), 12)
+        self.assertEqual(z4.cons03_due(v), [2, 5])
+        self.assertEqual(z4.cons03_solutions(v), [("2", "5", "A", "B")])
+
+    def test_case02_conditional_blank(self):
+        v = {"chips": {"said": {"played_alone": {"from": "line.X"}, "uncle_early": {"from": "line.X"}},
+                       "time": {"00:30": "always", "23:10": "always"}},
+             "blanks": {"p1": {"jul_said": {"type": "said", "answer": ["played_alone"], "when": "line.X"},
+                               "jul_time": {"type": "time", "answer": ["00:30"]}},
+                        "p2": {"gone": {"type": "time", "answer": ["00:30"]}},
+                        "verdict": {"type": "time", "answer": ["23:10"]}},
+             "report": {"paragraphs": ["p1", "p2"]}}
+        self.assertEqual(len(z4.case02_pool(v, "easy", True)), 4)
+        self.assertEqual(len(z4.case02_pool(v, "easy", False)), 2)
+        self.assertEqual([b[1] for b in z4.case02_blanks(v, "easy", False)], ["jul_time", "gone", "verdict"])
+        self.assertEqual(z4.case02_run(v, "easy", True), [])            # time chips stand twice
+        self.assertEqual(z4.case02_run(v, "easy", False), [])
+
+
 class ValuesUnique(unittest.TestCase):
     def _vals(self):
         import yaml
@@ -111,6 +143,17 @@ class ValuesUnique(unittest.TestCase):
                         self.assertGreaterEqual(z4.maze01_simple_paths(m), 300 if lvl == "normal" else 1000)
                         self.assertGreaterEqual(z4.doc02_space(d2), 300)
                     self.assertTrue(z4.cons02_edges_unique(z4.values(vals, "PZ-CONS-02", lvl)))
+                    self.assertEqual(z4.maze01_plan_faults(m["graph"]), [])
+                    if lvl == "easy":
+                        self.assertTrue(6 <= z4.maze01_simple_paths(m) <= 12)
+                        self.assertTrue(all(r.get("kind") in ("even", "odd") for r in c3["rules"].values()))
+                        self.assertEqual(len(z4.cons03_valves(c3)), 12)
+                    v2 = z4.values(vals, "PZ-CASE-02", lvl)
+                    for heard in (True, False):
+                        self.assertEqual(z4.case02_run(v2, lvl, heard), [])
+                    self.assertEqual(len(z4.case02_pool(v2, lvl, True)), z4.CASE02_POOL[lvl])
+                    self.assertEqual(len(z4.case02_blanks(v2, lvl, True)), z4.CASE02_BLANKS[lvl])
+                    self.assertEqual(len(z4.case02_blanks(v2, lvl, False)), z4.CASE02_BLANKS[lvl] - 1)
 
     def test_release_differs(self):
         vals = dict(self._vals())

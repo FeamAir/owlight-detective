@@ -57,7 +57,14 @@ func _continue() -> void:
 	if not Game.load_game():
 		show_main_menu()
 		return
-	if Game.state.slice_ended and Game.state.has("ev.EV-ZONE3-END"):
+	if Game.state.slice_ended and Game.state.has("ev.EV-ZONE4-END"):
+		_show_end4()
+	elif Zone4.pending_entry(Game.state):
+		# decision 55: a save from the «Конец зоны 3» screen (or before the supper): the game goes on into zone 4
+		Game.state.slice_ended = false
+		var e := _explore(false)
+		e.enter_zone4()
+	elif Game.state.slice_ended and Game.state.has("ev.EV-ZONE3-END"):
 		_show_end3()
 	elif Game.state.slice_ended and Game.state.has("ev.EV-ZONE2-END") and not Zone3.handoff(Game.data).is_empty():
 		# a save from the «Конец зоны 2» screen of an earlier build: the game goes on — the hall door leads into zone 3
@@ -71,14 +78,16 @@ func _continue() -> void:
 		_explore(false)
 
 
-func _explore(fresh: bool) -> void:
+func _explore(fresh: bool) -> ExploreScreen:
 	var e := ExploreScreen.new()
 	e.request_main_menu.connect(show_main_menu)
 	e.slice_finished.connect(_show_end)
 	e.zone2_finished.connect(_show_end2)
 	e.zone3_finished.connect(_show_end3)
+	e.zone4_finished.connect(_show_end4)
 	_set_screen(e)
 	e.start(fresh)
+	return e
 
 
 func _show_end() -> void:
@@ -115,6 +124,20 @@ func _show_end3() -> void:
 	s.back_to_house.connect(func() -> void:
 		Game.state.slice_ended = false
 		Zone3.cancel_end(Game.state)
+		Game.autosave()
+		_explore(false))
+	s.new_game.connect(_choose_difficulty)
+	s.main_menu.connect(show_main_menu)
+	_set_screen(s)
+
+
+## «Конец зоны 4» (slice-04-spec 2.2 п. 9); «Вернуться в дом» — back to the hall, Martha ends the zone again.
+func _show_end4() -> void:
+	Audio.set_screen("end")
+	var s := EndScreen4.new()
+	s.back_to_house.connect(func() -> void:
+		Game.state.slice_ended = false
+		Zone4.cancel_end(Game.state)
 		Game.autosave()
 		_explore(false))
 	s.new_game.connect(_choose_difficulty)

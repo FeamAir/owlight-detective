@@ -989,6 +989,9 @@ def check_item_icons_and_layers(d: dict, rep: Report) -> None:
     for iid, it in d["items"].items():
         asset = (it.get("inspect") or {}).get("asset")
         p = GAME_DIR / "assets" / "items" / f"{asset}.png"
+        if (not asset or not p.exists()) and zone4_data.item_awaiting_render(d, iid):
+            rep.warn(f"item {iid}: no icon yet (assets/items/{asset}.png) — zone 4, waiting for the blockout render")
+            continue
         if not asset or not p.exists():
             rep.err(f"item {iid}: no icon of its own (assets/items/{asset}.png — tools/render_icons.sh); the placeholder is not allowed")
             continue
@@ -1101,6 +1104,10 @@ def check_item_cards(d: dict, rep: Report) -> dict:
         if t.get("live"):
             out[hid] = {"asset": "", "live": True, "view": view}
             continue
+        if not any((GAME_DIR / "assets" / "cu" / f"{t['asset']}.{e}").exists() for e in ("jpg", "png", "webp")) \
+                and zone4_data.awaiting_render(d, hs.get("vp", "")):
+            rep.warn(f"item card {hid}: no picture yet — zone 4, waiting for the blockout render")
+            continue
         if not any((GAME_DIR / "assets" / "cu" / f"{t['asset']}.{e}").exists() for e in ("jpg", "png", "webp")):
             rep.err(f"item card {hid}: no picture assets/cu/{t['asset']}.jpg (python3 game/tools/cut_cards.py)")
             continue
@@ -1124,6 +1131,8 @@ def check_closeups_and_people(d: dict, rep: Report) -> None:
                 # zone 2: the house close-ups are rendered by programmer A — until then a placeholder (warning)
                 if zone2_data.house_vp(d, hs.get("vp", "")):
                     rep.warn(msg + " — house, waiting for the render; placeholder used")
+                elif zone4_data.awaiting_render(d, hs.get("vp", "")):
+                    rep.warn(msg + " — zone 4, waiting for the blockout render")
                 else:
                     rep.err(msg)
     pa = (d.get("pano_anchors") or {}).get("viewpoints") or {}
@@ -2135,7 +2144,8 @@ def main() -> int:
               f"{len(d['hotspots'])} hotspots, {len(d['nodes'])} progression nodes; "
               f"graph: {graph['states']} states, max front {graph['max_front']}; "
               f"zone 2 graph: {graph2['states']} states, max front {graph2['max_front']} rooms; "
-              f"zone 3 graph: {graph3['states']} states, max front {graph3['max_front']} rooms")
+              f"zone 3 graph: {graph3['states']} states, max front {graph3['max_front']} rooms; "
+              f"zone 4 graph: {graph4.get('states', 0)} steps (3 orders × 3 levels)")
         for w in rep.warnings:
             print(f"warning: {w}")
     for e in rep.errors:

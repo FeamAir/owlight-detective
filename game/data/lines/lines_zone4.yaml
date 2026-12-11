@@ -800,8 +800,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Точки в первом пустом столбце — сегодняшний полив. Открыла путь воды только к ним.
-    text_en: The dots in the first empty column are today's watering. I opened the way for water to those alone.
+    text_ru: 'Галочки кончаются четырнадцатым — значит, сегодня пятнадцатое, нечётное. Вода только тем, кого поливают по нечётным. А третью ветку не трогать: там сегодня поливать некого.'
+    text_en: 'The ticks end on the fourteenth — so today is the fifteenth, an odd date. Water only for the plants watered on odd dates. And leave the third branch alone: nothing on it needs water today.'
     audio_ru: null
     audio_en: null
   - line_id: LOGIC-MAZE-01
@@ -1489,8 +1489,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Лабиринт — за восточным крылом.
-    text_en: The maze is beyond the east wing.
+    text_ru: Лабиринт — за домом, с северной стороны.
+    text_en: The maze is behind the house, on the north side.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-MAZE01-P1

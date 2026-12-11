@@ -8,7 +8,8 @@ extends Control
 signal request_main_menu
 signal slice_finished
 signal zone2_finished              # zone 2: the library or the stairs → «Конец зоны 2» (main.gd; a build without zone 3)
-signal zone3_finished              # zone 3: Martha in the hall, «Ужин на столе» → «Конец зоны 3» (main.gd)
+signal zone3_finished              # zone 3: Martha in the hall, «Ужин на столе» → «Конец зоны 3» (a build without zone 4)
+signal zone4_finished              # zone 4: Martha in the hall, «Пора спать» → Night 1 → «Конец зоны 4» (main.gd)
 
 const FADE := 0.35
 const GOAL_PLATE_S := 4.0
@@ -616,6 +617,8 @@ func _on_dialog_ended(did: String, farewell: bool, on_end: Dictionary, given: Ar
 	if farewell and str(on_end.get("event", "")) == str(Zone3.end_cfg(Game.data).get("event", "EV-ZONE3-END")) \
 			and not Zone3.end_cfg(Game.data).is_empty():
 		_end_zone3()
+	elif farewell and str(on_end.get("event", "")) == Zone4.NIGHT and Zone4.available(Game.data):
+		_end_zone4()
 
 
 ## The one leave in view (decision of the director): Martha's car drives through the gate and down the drive
@@ -703,7 +706,10 @@ func open_puzzle(pz: String) -> void:
 		"clockwork":
 			scr = ClockworkScreen.new().setup(pz)
 		"board":
-			scr = BoardScreen.new().setup(pz)
+			if int(node.get("zone", 0)) == 4:
+				scr = Zone4PuzzleScreen.new().setup(pz)     # CASE-02: Clara's report (slice-04-spec 6.8)
+			else:
+				scr = BoardScreen.new().setup(pz)
 		"code_lock":
 			scr = CodeLockScreen.new().setup(pz)
 		"clock_lock":
@@ -719,6 +725,9 @@ func open_puzzle(pz: String) -> void:
 				"cue_rack", "metallophone":
 			scr = Zone3PuzzleScreen.new().setup(pz)
 			(scr as Zone3PuzzleScreen).arg = arg
+		# zone 4 (slice-04-spec 6): one blockout screen, a mode per puzzle; the doctor's scales are an action
+		"door_oil", "torn_notes", "dose_journal", "balance_lock", "cuckoo", "valves", "maze_plan", "scales":
+			scr = Zone4PuzzleScreen.new().setup(pz)
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -1403,6 +1412,9 @@ func _end_zone3() -> void:
 func finish_zone3() -> void:
 	_busy = true
 	Zone3.finish_zone(Game.state)
+	if Zone4.available(Game.data):
+		await enter_zone4()          # decision 55: the continuous game — no «Конец зоны 3» screen, supper begins
+		return
 	var tw := create_tween()
 	tw.tween_interval(1.0)
 	tw.tween_property(_fade, "color:a", 1.0, 0.6)
@@ -1410,3 +1422,86 @@ func finish_zone3() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone3_finished.emit()
+
+
+# ------------------------------------------------------------ zone 4: the entry and the end (slice-04-spec 2.1, 2.2)
+
+## Martha's «Дальше» after «Ужин на столе» (or a save from the «Конец зоны 3» screen): the supper scene over its frame,
+## the clock strikes eight (DLG-EVE-010), Clara in the dining room; П08, the doctor downstairs, G-13; autosave.
+func enter_zone4() -> void:
+	_busy = true
+	var en := Zone4.enter(Game.state)
+	Game.autosave()
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	if not Array(en["scene"]).is_empty():
+		interrupt_line()
+		_sub_queue.clear()
+		scene = ScenePlayer.new().setup_frames([{"frame": en["frame"], "lines": en["scene"]}], true)
+		_open(scene)
+		await scene.finished
+		scene = null
+	_busy = false
+	if str(en.get("sound", "")) != "":
+		Audio.play(str(en["sound"]))
+	_check_goals()
+	_move_to(str(en["to"]), en["lines"])
+	Game.state_changed.emit()
+
+
+## Martha's «Дальше» after «Пора спать» (EV-NIGHT1): a branch of a fork left → the confirm card (UI-END4-05…08,
+## on easy / normal «Не осмотрено:» by rooms); «Остаться» takes the end back.
+func _end_zone4() -> void:
+	var u := Zone4.end_unsolved(Game.state)
+	if u["all_done"]:
+		finish_zone4()
+		return
+	var ov := Overlay.new()
+	ov.add_child(UiKit.dim_layer(0.6))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.paper_box())
+	card.anchor_left = 0.2; card.anchor_right = 0.8; card.anchor_top = 0.2
+	ov.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(UiKit.label(Game.t("UI-END4-05"), UiKit.FONT_SUB, UiKit.INK))
+	if not u["rooms"].is_empty():
+		var zones: Array = u["rooms"].map(func(z: String) -> String: return Game.t("end.zone." + z))
+		v.add_child(UiKit.label(Game.t("UI-END4-06") + " " + ", ".join(zones), UiKit.FONT_UI, UiKit.WALNUT))
+	var row := HBoxContainer.new()
+	var stay := UiKit.button(Game.t("UI-END4-08"), 260)
+	stay.pressed.connect(func() -> void:
+		Zone4.cancel_end(Game.state)
+		Game.autosave()
+		ov.close())
+	row.add_child(stay)
+	var go := UiKit.button(Game.t("UI-END4-07"), 300, true)
+	go.pressed.connect(func() -> void:
+		ov.close()
+		finish_zone4())
+	row.add_child(go)
+	v.add_child(row)
+	_open(ov)
+
+
+## Night 1 (two still frames, the light under the billiard door goes out), then «Конец зоны 4».
+func finish_zone4() -> void:
+	_busy = true
+	var frames := Zone4.night_frames(Game.data)
+	if not frames.is_empty():
+		interrupt_line()
+		_sub_queue.clear()
+		scene = ScenePlayer.new().setup_frames(frames, true)
+		_open(scene)
+		await scene.finished
+		scene = null
+	Game.state.solve(Zone4.NIGHT)
+	Zone4.finish_zone(Game.state)
+	var tw := create_tween()
+	tw.tween_interval(0.6)
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone4_finished.emit()

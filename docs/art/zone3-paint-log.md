@@ -336,6 +336,10 @@
 | 328 | 12-11 13:43 | `fal-ai/flux/dev` | lib p3: текстура rugcalm | 1 | 0.038 | 18.917 | ok → tx_rugcalm/ (1 файл.) |
 | 329 | 12-11 13:44 | `fal-ai/esrgan` | zone3 p3: ESRGAN x4 текстуры rugcalm | 1 | 0.010 | 18.927 | ok → tx_rugcalm4/ (1 файл.) |
 | 330 | 12-11 13:44 | `fal-ai/esrgan` | zone3 p3: ESRGAN x4 текстуры runner | 1 | 0.010 | 18.937 | ok → tx_runner4/ (1 файл.) |
+| 331 | 12-11 14:01 | `fal-ai/flux-general/inpainting` | gal p3 sweep 4102 0.6 | 1 | 0.039 | 18.976 | ok → sw_4102/ (1 файл.) |
+| 332 | 12-11 14:02 | `fal-ai/flux-general/inpainting` | gal p3 sweep 4101 0.6 | 1 | 0.039 | 19.015 | ok → sw_4101/ (1 файл.) |
+| 333 | 12-11 14:02 | `fal-ai/flux-general/inpainting` | gal p3 final 4101 0.62 (2048) | 1 | 0.157 | 19.172 | ok → F1/ (1 файл.) |
+| 334 | 12-11 14:03 | `fal-ai/esrgan` | gal p3 ESRGAN x2 | 1 | 0.010 | 19.182 | ok → F1x2/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 

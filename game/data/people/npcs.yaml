@@ -42,12 +42,17 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
   # --- зона 3 (slice-03-spec 7.1): Юлиан в галерее (скамья под средним окном, 5,8 м) и в бильярдной (6,3 м)
   - { id: NPC-GAL-JULIAN,  vp: VP-GAL-1,  target: { yaw: 264, pitch: -7, size_deg: 16.7 }, note: "скамья под средним окном фасада" }
   - { id: NPC-BIL-JULIAN,  vp: VP-BIL-1,  target: { yaw: 344.2, pitch: -6.4, size_deg: 15.4 }, note: "у СЗ угла стола (после П22)" }
+  # --- зона 4 (slice-04-spec 5.5, 7.1): доктор в кресле у камина гостиной (−11,0; −79,4), 3,2 м, сидит
+  - { id: NPC-LIV-CORD,    vp: VP-LIV-1,  target: { yaw: 235, pitch: -8, size_deg: 21 }, note: "кресло у камина, после ужина" }
 
 npcs:
   - id: MARTHA
     speaker: MARTHA
     figure: fig_martha                 # фигура из примитивов в 3D-макете: седой пучок, шаль, связка ключей; без лица
     placements:
+      # зона 4 (slice-04-spec 7.1): CASE-02 + MAZE-01 → в холле («Пора спать», конец зоны); после ужина — на кухне
+      - { id: hall_end4, anchor: NPC-HALL-MARTHA, dialog: END4, when: [solved.PZ-CASE-02, solved.PZ-MAZE-01] }
+      - { id: kitchen4, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-AFTER-SUPPER }
       # зона 3 (slice-03-spec 7.1): под звук колокольчика к ужину переходит в холл — «Ужин на столе» (конец зоны)
       - { id: hall_supper, anchor: NPC-HALL-MARTHA, dialog: SUP, when: ev.EV-SUPPER-BELL }
       # зона 2 (spec 6.1): после входа в дом Марта довела до кабинета и ушла на кухню — до конца зоны
@@ -98,6 +103,15 @@ npcs:
     placements:
       - { id: julian_bil, anchor: NPC-BIL-JULIAN, dialog: BILJUL, when: ev.EV-P22 }
       - { id: julian_gal, anchor: NPC-GAL-JULIAN, dialog: GALJUL, when: ev.EV-EVENING-1 }
+    priority: 0
+
+  # --- зона 4 (slice-04-spec 7.1): доктор после ужина — в гостиной; после CASE-02 + MAZE-01 уходит к себе
+  - id: DOCTOR
+    speaker: DOCTOR
+    figure: fig_doctor
+    placements:
+      - { id: cord_liv, anchor: NPC-LIV-CORD, dialog: LIVCORD,
+          when: { all: [ ev.EV-AFTER-SUPPER, { not: { all: [ solved.PZ-CASE-02, solved.PZ-MAZE-01 ] } } ] } }
     priority: 0
 
 dialogs:
@@ -213,7 +227,10 @@ dialogs:
           lines: [DLG-KIT-210, DLG-KIT-211] }
       - { id: MARTHA.nursery, label: topic.martha.nursery, when: line.DLG-NURSDOOR-001, lines: [DLG-KIT-220, DLG-KIT-221] }
       - { id: MARTHA.julian, label: topic.martha.julian, when: ev.EV-P22, lines: [DLG-KIT-230, DLG-KIT-231] }
-      - { id: MARTHA.supper, label: topic.martha.supper, when: ev.EV-ZONE3-ENTER, lines: [DLG-KIT-240] }
+      - { id: MARTHA.supper, label: topic.martha.supper, when: [ev.EV-ZONE3-ENTER, { not: ev.EV-SUPPER }], lines: [DLG-KIT-240] }
+      # --- зона 4 (slice-04-spec 7.2): необязательные; MARTHA.room — текстов нет (вопрос сценаристу), копия — Марта в холле
+      - { id: MARTHA.oil, label: topic.martha.oil, when: ev.EV-AFTER-SUPPER, lines: [DLG-KIT-250, DLG-KIT-251, DLG-KIT-252] }
+      - { id: MARTHA.garden, label: topic.martha.garden, when: ev.EV-AFTER-SUPPER, lines: [DLG-KIT-260, DLG-KIT-261] }
     carried_from: [GATE, PORCH]
     farewell: { label: topic.martha.bye, lines: [ { line: DLG-KIT-090 } ] }
 
@@ -301,6 +318,8 @@ dialogs:
                  DLG-JCONF-013, DLG-JCONF-007, DLG-JCONF-008, DLG-JCONF-009, DLG-JCONF-010, DLG-JCONF-011-H,
                  DLG-JCONF-014-H, DLG-JCONF-012]
         on_end: { event: EV-JCONF }
+      # --- зона 4 (slice-04-spec 7.2): после П23, необязательная — намёк без факта
+      - { id: JULIAN.doctor, label: topic.julian.doctor, when: ev.EV-P23, lines: [DLG-JULB-010, DLG-JULB-011] }
     farewell: { label: topic.julian.bye,         # engine: по кругу 001 → 001B → 001C → 001 (npc_logic farewell cycle)
                 lines: [ { cycle: [DLG-JULB-001, DLG-JULB-001B, DLG-JULB-001C], when: ev.EV-JCONF } ] }
 
@@ -316,6 +335,26 @@ dialogs:
     intro: [DLG-SUP-010, DLG-SUP-011, DLG-SUP-012]
     farewell: { label: ui.next, lines: [], on_end: { event: EV-ZONE3-END } }
 
+  # --- зона 4 (slice-04-spec 7.2): доктор в гостиной; П23 — тема с последствием (сцена под экраном диалога)
+  - id: LIVCORD
+    participants: [DOCTOR, CLARA]
+    intro: [DLG-CORD-001]
+    intro_again: [DLG-CORD-002]
+    topics:
+      - { id: CORD.who, label: topic.cord.who, lines: [DLG-CORD-010, DLG-CORD-011, DLG-CORD-012] }
+      - { id: CORD.tarn, label: topic.cord.tarn, lines: [DLG-CORD-020, DLG-CORD-021, DLG-CORD-022] }
+      - { id: CORD.sediment, label: topic.cord.sediment, when: has.IT-SEDIMENT-JAR, mark: important,
+          lines: [DLG-P23-001, DLG-P23-002, DLG-P23-003, DLG-P23-004, DLG-P23-005, DLG-P23-006, DLG-P23-007],
+          on_end: { event: EV-P23 } }
+      - { id: CORD.weight, label: topic.cord.weight, when: ev.EV-P23, lines: [DLG-CORD-030, DLG-CORD-032] }
+      - { id: CORD.night, label: topic.cord.night, when: solved.PZ-CONS-02, lines: [DLG-CORD-040, DLG-CORD-041, DLG-CORD-042] }
+    farewell: { label: topic.cord.bye, lines: [ { line: DLG-CORD-090 } ] }
+
+  - id: END4                           # Марта в холле: «Пора спать» → кадры «Ночь 1» → конец зоны 4
+    participants: [MARTHA, CLARA]
+    intro: [DLG-HALL-200, DLG-HALL-201]
+    farewell: { label: ui.next, lines: [], on_end: { event: EV-NIGHT1 } }
+
 voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)
   - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C],
       # v2.0 (spec 5.11 v2): on hard, after the first touch, the theory through the door (dialog BILJDOOR)
@@ -328,3 +367,5 @@ events:   # engine: v1.4 — события разговоров (флаги ev.
   - { id: EV-P22, by: GALJUL.topics.JULIAN.iou }        # зона 3
   - { id: EV-JCONF, by: BILJUL.topics.JULIAN.money }     # зона 3
   - { id: EV-ZONE3-END, by: SUP.farewell }              # зона 3
+  - { id: EV-P23, by: LIVCORD.topics.CORD.sediment }  # зона 4
+  - { id: EV-NIGHT1, by: END4.farewell }                # зона 4

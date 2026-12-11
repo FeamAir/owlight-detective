@@ -70,6 +70,12 @@ static func doc_text(id: String) -> String:
 		out = LedgerText.book_page(kit02_values(), lvl, _tr)
 	elif str(d.get("builder", "")) == "loanbook":    # zone 3: the loan book of the library — rows from values (spec 6.2)
 		out = Zone3.loanbook_text(Game.data, lvl, _tr)
+	elif str(d.get("builder", "")) == "journal":     # zone 4: the doctor's journal — rows from values (spec 6.3)
+		out = Zone4.journal_text(Game.data, lvl, _tr)
+	elif str(d.get("builder", "")) == "kit_table":   # zone 4: the prescriptions of the medicine chest (spec 6.4)
+		out = Zone4.kit_table_text(Game.data, lvl, _tr)
+	elif str(d.get("builder", "")) == "schedule":    # zone 4: the watering chart of the orangery (spec 6.6)
+		out = Zone4.schedule_text(Game.data, lvl, _tr)
 	elif d.has("text_by_level_keys"):                 # zone 3: a key per level (the lid note of the gallery box)
 		out = Game.t(str(d["text_by_level_keys"].get(lvl, d.get("text", ""))), doc_params())
 	elif d.has("line"):
