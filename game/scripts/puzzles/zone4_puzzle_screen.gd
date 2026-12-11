@@ -299,7 +299,7 @@ func _side_door_oil() -> void:
 		if Game.state.has("has." + it):
 			items.append(it)
 	for part in ["hinges", "gap"]:
-		side.add_child(UiKit.label(Game.t("pz4.part." + part), UiKit.FONT_UI - 4, UiKit.LAMP))
+		side.add_child(UiKit.label(Game.t("cu.cons_door." + part), UiKit.FONT_UI - 4, UiKit.LAMP))
 		var bs: Array = []
 		for it in items:
 			var hl := level() == "easy"                          # easy: the tray «Рядом» lights both things
