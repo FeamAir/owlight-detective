@@ -651,6 +651,7 @@ hotspots:
       - when: {flag: solved.PZ-LIB-03}
         kind: puzzle
         puzzle: PZ-LIB-04
+        puzzle_arg: S
       - when: [solved.PZ-LIB-02, solved.PZ-GAL-01]
         kind: puzzle
         puzzle: PZ-LIB-03

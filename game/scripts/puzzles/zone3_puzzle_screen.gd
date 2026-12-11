@@ -19,7 +19,7 @@ const METAL := ["red", "yellow", "green", "blue", "white"]
 const METAL_COLOR := {"red": Color(0.78, 0.2, 0.18), "yellow": Color(0.92, 0.78, 0.2), "green": Color(0.3, 0.62, 0.3),
 	"blue": Color(0.25, 0.42, 0.8), "white": Color(0.95, 0.94, 0.9)}
 
-var arg := ""                       # the wall of the library close-up (HS-LIB-CASES-N/E/S, CASE-12)
+var arg := ""                       # LIB-04: the wall of the library (hotspots.yaml puzzle_arg N / E / S / W)
 var mode := ""
 var input: Dictionary = {}          # the current input of the mode (saved in puzzle_progress)
 var board: Control                  # the sources
@@ -50,21 +50,27 @@ func _build() -> void:
 	add_child(title_label)
 	board = Control.new()
 	board.anchor_right = 0.6; board.anchor_bottom = 1.0
-	board.offset_left = 24; board.offset_top = 96; board.offset_bottom = -24
+	board.offset_left = 24; board.offset_top = 96; board.offset_bottom = -36 - UiKit.BIG_TAP   # clear of «Назад»
 	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.draw.connect(_draw_board)
 	add_child(board)
+	# the input column (QA zone 3 r1 Р2): everything fits a 2340×1080 phone without scrolling — 506 px of the 738 of
+	# the canvas between the title and the bottom row of buttons; the scroll stays only as a safety net
 	var scroll := TouchScroll.new()
 	scroll.anchor_left = 0.62; scroll.anchor_right = 1.0; scroll.anchor_bottom = 1.0
-	scroll.offset_right = -24; scroll.offset_top = 96; scroll.offset_bottom = -32 - UiKit.BIG_TAP
+	scroll.offset_right = -24; scroll.offset_top = 88; scroll.offset_bottom = -32 - UiKit.BIG_TAP
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.visible = not (mode in ["lib_cipher", "volumes"])
 	add_child(scroll)
+	_lists["scroll"] = scroll
 	side = VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	side.add_theme_constant_override("separation", 8)
+	side.add_theme_constant_override("separation", 6)
 	scroll.add_child(side)
 	var saved: Variant = Game.state.puzzle_progress.get(pz)
 	input = (saved as Dictionary).duplicate(true) if typeof(saved) == TYPE_DICTIONARY and not saved.is_empty() else _fresh()
+	if mode == "lib_cipher" and lib_cases().size() == 1 and int(input.get("case", 0)) == 0:
+		input["case"] = lib_cases()[0]          # bookcase 12 stands alone: it is open at once
 	call("_build_" + mode)
 	if mode == "metallophone":
 		var again := add_action_button(Game.t("pz3.reset"), 320)       # start the phrase again (no check)
@@ -72,7 +78,7 @@ func _build() -> void:
 			if not locked() and not _done:
 				input["played"] = []
 				_refresh())
-	elif mode != "volumes":                # the volumes check themselves when the series is out (spec 6.5)
+	elif not (mode in ["volumes", "lib_cipher"]):   # the volumes check themselves (6.5); a book checks on the tap (6.1)
 		var act := add_action_button(Game.t(_action_key()), 320)
 		act.pressed.connect(check)
 	_refresh()
@@ -80,6 +86,16 @@ func _build() -> void:
 
 func _save_progress() -> void:
 	Game.state.puzzle_progress[pz] = input.duplicate(true)
+
+
+## «Уверенность ●●●○○» (LIB-01, BIL-01 on normal / hard) in the top-right corner beside the title, not over the first
+## row of the input column (QA zone 3 r1 Р2).
+func _build_confidence() -> void:
+	super._build_confidence()
+	if _conf_label != null:
+		_conf_label.offset_left = -330
+		_conf_label.offset_top = 24
+		_conf_label.offset_bottom = 62
 
 
 func _action_key() -> String:
@@ -91,7 +107,7 @@ func _action_key() -> String:
 func _fresh() -> Dictionary:
 	match mode:
 		"lib_cipher":
-			return {"case": 1, "shelf": 1, "book": 1}
+			return {"case": 0, "shelf": 0, "book": 0}
 		"lib_shelf":
 			return {"number": 0, "entry": ""}
 		"stencil":
@@ -121,18 +137,29 @@ func _fresh() -> Dictionary:
 
 # ------------------------------------------------------------ input helpers
 
-## A row «label ‹ value ›» changing input[key] within lo…hi (step; big — a second pair ««» »» by big).
-func _stepper(text: String, key: String, lo: int, hi: int, big: int = 0, getter: Callable = Callable(), setter: Callable = Callable()) -> HBoxContainer:
+## A row «label ‹ value ›» changing input[key] within lo…hi (step; big — a second pair ««» »» by big). A short label
+## (≤ 9 letters: «Шкаф», «Кольцо 1») stands in the row with a fixed width, a longer one on its own line above it, never
+## wrapped letter by letter (QA zone 3 r1 Р2).
+func _stepper(text: String, key: String, lo: int, hi: int, big: int = 0, getter: Callable = Callable(), setter: Callable = Callable()) -> Control:
 	var row := HBoxContainer.new()
-	row.add_child(UiKit.label(text, UiKit.FONT_UI - 4, UiKit.IVORY))
+	row.add_theme_constant_override("separation", 6)
+	var inline := text != "" and text.length() <= 9
+	if inline:
+		var l := UiKit.label(text, UiKit.FONT_UI - 6, UiKit.IVORY)
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		l.custom_minimum_size.x = 150
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(l)
 	var val := UiKit.label("", UiKit.FONT_UI, UiKit.LAMP)
-	val.custom_minimum_size.x = 90
+	val.custom_minimum_size.x = 84
+	val.autowrap_mode = TextServer.AUTOWRAP_OFF
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	val.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var get_v := getter if getter.is_valid() else func() -> int: return int(input[key])
 	var set_v := setter if setter.is_valid() else func(x: int) -> void: input[key] = x
 	var steps: Array = [-1, 1] if big == 0 else [-big, -1, 1, big]
 	for st in steps:
-		var b := UiKit.button(("‹" if st < 0 else "›") if absi(st) == 1 else ("«" if st < 0 else "»"), 64)
+		var b := UiKit.button(("‹" if st < 0 else "›") if absi(st) == 1 else ("«" if st < 0 else "»"), 72)
 		b.pressed.connect(func() -> void:
 			if locked() or _done:
 				return
@@ -148,7 +175,15 @@ func _stepper(text: String, key: String, lo: int, hi: int, big: int = 0, getter:
 		row.add_child(b)
 	_lists["val:" + text + key] = val
 	val.set_meta("get", get_v)
-	return row
+	if text == "" or inline:
+		return row
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 2)
+	var lab := UiKit.label(text, UiKit.FONT_UI - 6, UiKit.IVORY)
+	lab.autowrap_mode = TextServer.AUTOWRAP_WORD
+	box.add_child(lab)
+	box.add_child(row)
+	return box
 
 
 func _refresh() -> void:
@@ -295,50 +330,263 @@ func set_answer(ans: Variant) -> void:
 
 
 # ============================================================ LIB-04 «Оборот карточки» (6.1)
+# QA zone 3 r1 Р4 (director): as in spec 6.1 — open a bookcase of the wall (its brass plate), a shelf, tap the book.
+# The labels on the spines are «шкаф.полка.номер»; hard: the right book's label has faded (its neighbours read) and
+# faded labels are scattered over every bookcase; easy: Tarn's «Сова в круге» on the right spine. The card back is on
+# the left (from the bag); the legend of the dial is not here — it is in the world and the notebook.
+
+const LIB_WALLS := {"N": [1, 2, 3, 4], "E": [5, 6, 7], "S": [8, 9, 10, 11], "W": [12]}   # hotspots.yaml puzzle_arg
+const BRASS := Color(0.69, 0.54, 0.24)
+
 
 func _build_lib_cipher() -> void:
-	var lib: Dictionary = _v.get("library", {})
-	side.add_child(_stepper(Game.t("pz3.case"), "case", 1, int(lib.get("cabinets", 12))))
-	side.add_child(_stepper(Game.t("pz3.shelf"), "shelf", 1, int(lib.get("shelves", 7))))
-	side.add_child(_stepper(Game.t("pz3.book"), "book", 1, int(lib.get("books_per_shelf", 22)), 5))
-	var lab := UiKit.label("", UiKit.FONT_SUB, UiKit.LAMP)
-	side.add_child(lab)
-	_lists["label"] = lab
+	board.anchor_right = 0.33
+	var stage := Control.new()
+	stage.anchor_left = 0.34; stage.anchor_right = 1.0; stage.anchor_bottom = 1.0
+	stage.offset_right = -24; stage.offset_top = 96; stage.offset_bottom = -36 - UiKit.BIG_TAP   # the bottom row stays free
+	add_child(stage)
+	_lists["lib"] = stage
+	stage.resized.connect(_refresh)
+
+
+## The bookcases of the wall the player came from (any wall: all twelve).
+func lib_cases() -> Array:
+	if LIB_WALLS.has(arg):
+		return LIB_WALLS[arg]
+	var out: Array = []
+	for i in int(_v.get("library", {}).get("cabinets", 12)):
+		out.append(i + 1)
+	return out
+
+
+## The label on a spine as the player reads it ("" — faded).
+func lib_label(c: int, s: int, b: int) -> String:
+	var ans := str(_v.get("answer", ""))
+	var p := ans.split(".")
+	var tc := int(p[0]) if p.size() == 3 else -1
+	var ts := int(p[1]) if p.size() == 3 else -1
+	var tb := int(p[2]) if p.size() == 3 else -1
+	if bool(_v.get("target_label_faded", false)):
+		if c == tc and s == ts and b == tb:
+			return ""
+		var neighbour := c == tc and s == ts and absi(b - tb) == 1
+		if not neighbour and (c * 31 + s * 7 + b * 13) % 9 == 0:
+			return ""                                   # faded labels all over the library (spec 6.1, hard)
+	return "%d.%d.%02d" % [c, s, b]
 
 
 func _refresh_lib_cipher() -> void:
-	var cur := "%d.%d.%02d" % [int(input["case"]), int(input["shelf"]), int(input["book"])]
-	var target := cur == str(_v.get("answer", ""))
-	if target and bool(_v.get("target_label_faded", false)):
-		cur = "%d.%d.··" % [int(input["case"]), int(input["shelf"])]     # hard: the lever's label has faded
-	(_lists["label"] as Label).text = cur + ("   ◎" if target and bool(_v.get("lever_mark", false)) else "")
+	var stage: Control = _lists["lib"]
+	for ch in stage.get_children():
+		stage.remove_child(ch)
+		ch.queue_free()
+	var sz := stage.size if stage.size.x > 10.0 else Vector2(1000, 600)
+	var lib: Dictionary = _v.get("library", {})
+	var c := int(input["case"])
+	var s := int(input["shelf"])
+	if c == 0:
+		# the wall: its bookcases, each with its brass number plate
+		var cases := lib_cases()
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 16)
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.size = sz
+		stage.add_child(row)
+		var w := minf(240.0, (sz.x - 16.0 * (cases.size() - 1)) / cases.size())
+		for n in cases:
+			var b := _lib_button(str(n), Vector2(w, sz.y), UiKit.FONT_TITLE)
+			b.set_meta("case", n)
+			b.pressed.connect(func() -> void:
+				if not locked() and not _done:
+					input["case"] = n
+					input["shelf"] = 0
+					_save_progress()
+					_refresh())
+			row.add_child(b)
+		return
+	var plate := _lib_plate(str(c))
+	stage.add_child(plate)
+	if s == 0:
+		# the bookcase open: its seven shelves, top to bottom
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 6)
+		col.position = Vector2(0, 70)
+		col.size = Vector2(sz.x, sz.y - 70)
+		stage.add_child(col)
+		var n := int(lib.get("shelves", 7))
+		var h := (sz.y - 70 - 6.0 * (n - 1)) / n
+		for k in n:
+			var b := _lib_button("", Vector2(sz.x, h), UiKit.FONT_UI)
+			b.set_meta("shelf", k + 1)
+			b.draw.connect(func() -> void: _draw_shelf_row(b))
+			b.pressed.connect(func() -> void:
+				if not locked() and not _done:
+					input["shelf"] = k + 1
+					_save_progress()
+					_refresh())
+			col.add_child(b)
+		return
+	# the shelf: its books, every spine with its label (tap — pull it)
+	var row2 := HBoxContainer.new()
+	row2.add_theme_constant_override("separation", 3)
+	row2.anchor_right = 1.0; row2.anchor_bottom = 1.0; row2.offset_top = 70   # follows the stage, not a stale size
+	stage.add_child(row2)
+	var nb := int(lib.get("books_per_shelf", 22))
+	var bw := (sz.x - 3.0 * (nb - 1)) / nb
+	for k in nb:
+		var lab := lib_label(c, s, k + 1)
+		var txt := "\n".join(lab.split(".")) if lab != "" else "··\n··\n··"
+		var target := "%d.%d.%02d" % [c, s, k + 1] == str(_v.get("answer", ""))
+		if target and bool(_v.get("lever_mark", false)):
+			txt = "◎\n" + txt
+		var b := _lib_button(txt, Vector2(bw, sz.y - 70), UiKit.FONT_UI - 12)
+		b.clip_text = true                     # 22 spines must fit the stage width (QA r1 re-check: the last one ran off)
+		b.custom_minimum_size.x = 8.0
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		for side in [SIDE_LEFT, SIDE_RIGHT]:
+			for st in ["normal", "hover", "pressed"]:
+				(b.get_theme_stylebox(st) as StyleBoxFlat).set_content_margin(side, 0)
+		b.set_meta("book", k + 1)
+		if lab == "":
+			b.modulate = Color(0.75, 0.72, 0.66)
+		b.pressed.connect(func() -> void:
+			if not locked() and not _done:
+				input["book"] = k + 1
+				check())
+		row2.add_child(b)
+
+
+func _lib_button(text: String, sz: Vector2, font: int) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.custom_minimum_size = sz
+	b.size = sz
+	b.add_theme_font_size_override("font_size", font)
+	b.add_theme_color_override("font_color", UiKit.IVORY)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.32, 0.2, 0.14)
+	sb.border_color = Color(0.18, 0.11, 0.08)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(4)
+	b.add_theme_stylebox_override("normal", sb)
+	var sh := sb.duplicate() as StyleBoxFlat
+	sh.bg_color = Color(0.42, 0.28, 0.18)
+	b.add_theme_stylebox_override("hover", sh)
+	b.add_theme_stylebox_override("pressed", sh)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.clip_text = true
+	return b
+
+
+## The brass number plate of the open bookcase (as on its cornice).
+func _lib_plate(n: String) -> Control:
+	var l := UiKit.label(n, UiKit.FONT_TITLE - 12, UiKit.INK)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = BRASS
+	sb.set_corner_radius_all(4)
+	l.add_theme_stylebox_override("normal", sb)
+	l.size = Vector2(140, 58)
+	l.position = Vector2(0, 0)
+	return l
+
+
+## A shelf seen from the open bookcase: a row of spines, no labels (they read when the shelf is opened).
+func _draw_shelf_row(b: Button) -> void:
+	var r := Rect2(Vector2.ZERO, b.size).grow(-6)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 700 + int(b.get_meta("shelf")) * 13 + int(input["case"])
+	var x := r.position.x
+	var pal := [Color("#5A2E26"), Color("#3E4A36"), Color("#2E3442"), Color("#6B5440"), Color("#4A3A2C")]
+	while x < r.end.x - 8:
+		var w := rng.randf_range(14, 24)
+		var h := r.size.y * rng.randf_range(0.7, 1.0)
+		b.draw_rect(Rect2(x, r.end.y - h, w - 2, h), pal[rng.randi() % pal.size()])
+		x += w
 
 
 func _draw_lib_cipher() -> void:
-	_txt(board, Vector2(0, 30), Game.t("pz3.card_back"), 24, UiKit.LAMP)
-	var x := 0.0
-	var parts := ["lib.part.case", "lib.part.shelf", "lib.part.book"]
+	# the back of the clock card: the groups one under another; easy / normal — a pictogram before each group
+	# (bookcase, shelf, book), hard — none
 	var groups: Array = _v.get("card_back", [])
+	board.draw_rect(Rect2(0, 0, board.size.x, 70 + groups.size() * 110), Color(0.93, 0.89, 0.8, 0.95))
+	_txt(board, Vector2(16, 44), Game.t("pz3.card_back"), 26, UiKit.INK)
 	for gi in groups.size():
-		if bool(_v.get("group_icons", false)):
-			_txt(board, Vector2(x, 70), Game.t(parts[gi]) if gi < 3 else "", 18, UiKit.FOG)
+		var y := 70.0 + gi * 110 + 55
+		var x := 16.0
+		if bool(_v.get("group_icons", false)) and gi < 3:
+			_lib_icon(gi, Vector2(x + 30, y))
+			x += 76
 		for h in groups[gi]:
-			_clock(Vector2(x + 34, 112), 28, int(h))
-			x += 68
-		x += 40
-	if Game.state.clues.has("CL-HALL-DIAL"):
-		_txt(board, Vector2(0, 200), Game.t("pz3.hall_dial"), 20, UiKit.FOG)
-		for i in 3:
-			_clock(Vector2(34 + i * 90, 250), 26, 10 + i)
-			_txt(board, Vector2(68 + i * 90, 258), ["0", "↻", "|"][i], 22, UiKit.LAMP)
+			_clock(Vector2(x + 40, y), 36, int(h))
+			x += 90
+
+
+## Pictograms of the card (easy / normal): 0 — a bookcase, 1 — a shelf with books, 2 — one book.
+func _lib_icon(kind: int, c: Vector2) -> void:
+	var ink := UiKit.INK
+	match kind:
+		0:
+			board.draw_rect(Rect2(c + Vector2(-22, -34), Vector2(44, 68)), ink, false, 3.0)
+			for k in 3:
+				board.draw_line(c + Vector2(-22, -14 + k * 16), c + Vector2(22, -14 + k * 16), ink, 2.0)
+		1:
+			board.draw_line(c + Vector2(-26, 18), c + Vector2(26, 18), ink, 4.0)
+			for k in 5:
+				board.draw_rect(Rect2(c + Vector2(-24 + k * 10, -10), Vector2(7, 28)), ink)
+		2:
+			board.draw_rect(Rect2(c + Vector2(-9, -30), Vector2(18, 60)), ink, false, 3.0)
+			board.draw_line(c + Vector2(-9, -16), c + Vector2(9, -16), ink, 2.0)
+
+
+## Android Back / «Назад» on the library screen: the shelf → the bookcase → the wall → close.
+func on_back() -> bool:
+	if mode == "lib_cipher" and not _done:
+		if int(input["shelf"]) > 0:
+			input["shelf"] = 0
+			_refresh()
+			return true
+		if int(input["case"]) > 0 and lib_cases().size() > 1:
+			input["case"] = 0
+			_refresh()
+			return true
+	return super.on_back()
 
 
 # ============================================================ LIB-01 «Пустое место на полке» (6.2)
 
 func _build_lib_shelf() -> void:
-	side.add_child(_stepper(Game.t("pz.lib01.step1"), "number", 0, 99, 10))
-	side.add_child(UiKit.label(Game.t("pz.lib01.step2"), UiKit.FONT_UI - 4, UiKit.LAMP))
+	# the number (the title asks «Какого тома нет?»), then the loan book, three rows a page (QA r1 Р2: no scrolling)
+	side.add_child(_stepper("", "number", 0, 99, 10))
+	var nav := HBoxContainer.new()
+	nav.add_theme_constant_override("separation", 6)
+	var q := UiKit.label(Game.t("pz.lib01.step2"), UiKit.FONT_UI - 6, UiKit.LAMP)
+	q.autowrap_mode = TextServer.AUTOWRAP_OFF
+	q.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	nav.add_child(q)
+	var pages := maxi(1, ceili(Array(_v.get("loan_entries", [])).size() / float(LOAN_PER_PAGE)))
+	var prev := UiKit.button("‹", 72)
+	var page := UiKit.label("", UiKit.FONT_UI - 6, UiKit.FOG)
+	page.custom_minimum_size.x = 76
+	page.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	page.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var next := UiKit.button("›", 72)
+	prev.pressed.connect(func() -> void:
+		input["page"] = (int(input.get("page", 0)) + pages - 1) % pages
+		_refresh())
+	next.pressed.connect(func() -> void:
+		input["page"] = (int(input.get("page", 0)) + 1) % pages
+		_refresh())
+	nav.add_child(prev)
+	nav.add_child(page)
+	nav.add_child(next)
+	side.add_child(nav)
+	_lists["page"] = page
 	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 6)
 	side.add_child(list)
 	_lists["entries"] = list
 	for e in _v.get("loan_entries", []):
@@ -347,6 +595,7 @@ func _build_lib_shelf() -> void:
 		b.toggle_mode = true
 		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.custom_minimum_size.y = UiKit.TAP
 		b.set_meta("entry", str(e["id"]))
 		b.pressed.connect(func() -> void:
 			if not locked() and not _done:
@@ -355,9 +604,18 @@ func _build_lib_shelf() -> void:
 		list.add_child(b)
 
 
+const LOAN_PER_PAGE := 3
+
+
 func _refresh_lib_shelf() -> void:
-	for b in (_lists["entries"] as Control).get_children():
-		(b as Button).button_pressed = str(b.get_meta("entry")) == str(input["entry"])
+	var kids := (_lists["entries"] as Control).get_children()
+	var pages := maxi(1, ceili(kids.size() / float(LOAN_PER_PAGE)))
+	var pg := clampi(int(input.get("page", 0)), 0, pages - 1)
+	(_lists["page"] as Label).text = "%d/%d" % [pg + 1, pages]
+	for i in kids.size():
+		var b := kids[i] as Button
+		b.visible = i / LOAN_PER_PAGE == pg
+		b.button_pressed = str(b.get_meta("entry")) == str(input["entry"])
 
 
 func _draw_lib_shelf() -> void:
@@ -371,14 +629,24 @@ func _draw_lib_shelf() -> void:
 			board.draw_rect(r, Color(0.55, 0.5, 0.42, 0.35))                     # the clean trace in the dust
 			if Array(_v.get("placeholders", [])).has(num):
 				board.draw_rect(r.grow(-8), Color(0.45, 0.3, 0.18))
-				_txt(board, r.position + Vector2(6, 40), Game.t("pz3.standin"), 14, UiKit.IVORY)
-				_txt(board, r.position + Vector2(6, 64), sec + "." + num, 16, UiKit.LAMP)
+				_txt_up(r, Game.t("pz3.standin"), UiKit.IVORY)
+				_txt(board, r.position + Vector2(5, 200), sec + "." + num, 18, UiKit.LAMP)
 			elif Array(_v.get("on_desk", [])).has(num):
-				_txt(board, r.position + Vector2(4, 40), Game.t("pz3.on_desk"), 13, UiKit.FOG)
-				_txt(board, r.position + Vector2(6, 64), sec + "." + num, 16, UiKit.LAMP)
+				_txt_up(r, Game.t("pz3.on_desk"), UiKit.IVORY)
+				_txt(board, r.position + Vector2(5, 200), sec + "." + num, 18, UiKit.LAMP)
 			continue
 		board.draw_rect(r, Color(0.35, 0.18, 0.14))
-		_txt(board, r.position + Vector2(6, 190), sec + "." + num, 16, UiKit.LAMP)
+		_txt(board, r.position + Vector2(5, 200), sec + "." + num, 18, UiKit.LAMP)
+
+
+## A note written up the spine (QA r1: «заместитель» / «на столе выдачи» do not fit across a 74 px spine).
+func _txt_up(r: Rect2, s: String, col: Color) -> void:
+	var fs := 20
+	while fs > 12 and _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > r.size.y - 50:
+		fs -= 1
+	board.draw_set_transform(r.position + Vector2(r.size.x * 0.5 + fs * 0.35, r.size.y - 40), -PI / 2)
+	board.draw_string(_font, Vector2.ZERO, s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+	board.draw_set_transform(Vector2.ZERO)
 
 
 # ============================================================ LIB-02 «Трафарет из часов» (6.3)
@@ -387,50 +655,46 @@ func _build_stencil() -> void:
 	var spines: Array = _v.get("spines", [])
 	side.add_child(_stepper(Game.t("pz3.spine"), "spine", 1, spines.size(), 5))
 	side.add_child(_stepper(Game.t("pz3.cell"), "top", 1, 8))
+	# QA r1 Р7: no «side 1 / side 2» caption — which side faces Clara reads only by the card's dot (top / bottom)
 	var flip := UiKit.button(Game.t("pz.lib02.flip"))
 	flip.pressed.connect(func() -> void:
 		if not locked() and not _done:
 			input["face"] = "back" if str(input["face"]) == "front" else "front"
 			_refresh())
 	side.add_child(flip)
-	var face := UiKit.label("", UiKit.FONT_UI - 4, UiKit.LAMP)
-	side.add_child(face)
-	_lists["face"] = face
-
-
-func _refresh_stencil() -> void:
-	(_lists["face"] as Label).text = Game.t("pz3.face_front" if str(input["face"]) == "front" else "pz3.face_back")
 
 
 func _draw_stencil() -> void:
 	var spines: Array = _v.get("spines", [])
 	var w := minf(42.0, board.size.x / maxf(1, spines.size()))
-	var h := minf(44.0, (board.size.y - 40) / 12.0)
+	var h := minf(44.0, (board.size.y - 70) / 12.0)
+	var y0 := 22.0                                  # room above the cells for the card's top margin (the dot)
 	for si in spines.size():
 		var x := si * w
-		board.draw_rect(Rect2(x + 2, 0, w - 4, h * 12 + 8), Color(0.3, 0.2, 0.15))
-		_txt(board, Vector2(x + 6, h * 12 + 34), str(si + 1), 14, UiKit.FOG)
+		board.draw_rect(Rect2(x + 2, y0, w - 4, h * 12 + 8), Color(0.3, 0.2, 0.15))
+		_txt(board, Vector2(x + 6, y0 + h * 12 + 40), str(si + 1), 18, UiKit.FOG)
 		for ci in Array(spines[si]).size():
-			var c := Vector2(x + w / 2, 4 + h * ci + h / 2)
+			var c := Vector2(x + w / 2, y0 + 4 + h * ci + h / 2)
 			var s := str(spines[si][ci])
 			if s == "rosette":
-				board.draw_arc(c, h * 0.22, 0, TAU, 12, Color(0.75, 0.62, 0.35), 2.0)
+				board.draw_arc(c, h * 0.26, 0, TAU, 12, Color(0.75, 0.62, 0.35), 2.0)
 			else:
-				SignDraw.draw(board, s, c, h * 0.4, Color(0.9, 0.78, 0.45))
-	# the card: five slots over cells top…top+4 of the chosen spine; the dot (easy: the owl) at the top slot when the
-	# front is towards Clara, at the bottom when turned over; Tarn's mark only on the front
+				SignDraw.draw(board, s, c, minf(w * 0.5, h * 0.5), Color(0.9, 0.78, 0.45))    # ≥ 28 px on the phone (Н3)
+	# the card: five slots over cells top…top+4 of the chosen spine, inside the spine's own column; its margins carry
+	# the dot (easy: the owl) and the pierced «Сова в круге»: above the top slot when the front faces Clara, below the
+	# bottom slot when turned over — on every level, both sides (the outline is cut through)
 	var sx := (int(input["spine"]) - 1) * w
 	var top := int(input["top"]) - 1
-	var card := Rect2(sx - 6, 4 + h * top - 4, w + 12, h * 5 + 8)
+	var card := Rect2(sx + 1, y0 + 4 + h * top - 20, w - 2, h * 5 + 40)
 	board.draw_rect(card, Color(0.95, 0.92, 0.82, 0.9), false, 4.0)
-	var dot_i := 0 if str(input["face"]) == "front" else 4
-	var dc := Vector2(sx + w + 14, 4 + h * (top + dot_i) + h / 2)
+	var front := str(input["face"]) == "front"
+	var my := card.position.y + 10 if front else card.end.y - 10
+	var dc := Vector2(sx + w * 0.3, my)
 	if str(_v.get("check_mark", "")) == "owl_picture":
-		SignDraw.draw(board, "owl", dc, 10, UiKit.LAMP)
+		SignDraw.draw(board, "owl", dc, 9, UiKit.LAMP)
 	else:
 		board.draw_circle(dc, 5, UiKit.LAMP)
-	if str(input["face"]) == "front":
-		board.draw_arc(Vector2(sx - 12, card.position.y + 6), 7, 0, TAU, 16, UiKit.LAMP, 2.0)     # «Сова в круге»
+	board.draw_arc(Vector2(sx + w * 0.72, my), 6, 0, TAU, 16, UiKit.LAMP, 2.0)      # «Сова в круге», cut through
 
 
 # ============================================================ GAL-01 «Чей портрет?» (6.4)
@@ -444,21 +708,82 @@ func _frame_ids() -> Array:
 func _build_portraits() -> void:
 	var grid := GridContainer.new()
 	grid.columns = 4
-	grid.anchor_right = 0.6; grid.anchor_bottom = 1.0
-	grid.offset_left = 24; grid.offset_top = 96; grid.offset_bottom = -24
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	grid.offset_left = 24; grid.offset_top = 96
 	add_child(grid)
 	_lists["frames"] = grid
 	for f in _frame_ids():
 		var b := UiKit.button("", 220)
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 12)
-		b.custom_minimum_size = Vector2(220, 250)
+		b.custom_minimum_size = Vector2(222, 246)
+		b.clip_text = true
 		b.set_meta("frame", f)
 		b.pressed.connect(func() -> void: _tap_frame(str(f)))
+		b.draw.connect(func() -> void: _draw_frame(b, str(f)))
 		grid.add_child(b)
-	side.add_child(UiKit.label(Game.t("pz.gal01.tray"), UiKit.FONT_UI - 4, UiKit.LAMP))
-	var tray := VBoxContainer.new()
+	# the box of nameplates: two columns, the full name and the years on each (QA r1 Р1, Р2)
+	var tray := GridContainer.new()
+	tray.columns = 2
+	tray.add_theme_constant_override("h_separation", 6)
+	tray.add_theme_constant_override("v_separation", 6)
 	side.add_child(tray)
 	_lists["tray"] = tray
+
+
+## A portrait on the blockout (QA zone 3 r1 Р1): the sitter's sex and age read from the picture itself — the head and
+## shoulders of a man (short hair, broad coat) or a woman (long hair, a gown's neckline), dark hair young, grey hair
+## older; the date painted in the corner of the canvas (value layer canvas_dates); the dress detail of the volumes
+## (sil.*) under it; at the bottom the plaque fixed on the frame.
+func _draw_frame(b: Button, f: String) -> void:
+	var fr: Dictionary = _v["frames"][f]
+	var r := Rect2(Vector2.ZERO, b.size)
+	var canvas := Rect2(r.position + Vector2(12, 10), Vector2(r.size.x - 24, r.size.y - 74))
+	b.draw_rect(canvas, Color(0.24, 0.2, 0.16))
+	var man := str(fr["sex"]) == "m"
+	var young := str(fr["band"]) == "young"
+	var hair := Color(0.2, 0.13, 0.08) if young else Color(0.8, 0.8, 0.78)
+	var skin := Color(0.86, 0.74, 0.62)
+	var c := canvas.get_center() + Vector2(0, 6)
+	var hr := canvas.size.y * 0.16
+	if man:
+		b.draw_colored_polygon(PackedVector2Array([c + Vector2(-hr * 2.3, canvas.end.y - c.y), c + Vector2(-hr * 1.9, hr * 1.25),
+			c + Vector2(hr * 1.9, hr * 1.25), c + Vector2(hr * 2.3, canvas.end.y - c.y)]), Color(0.12, 0.14, 0.2))
+		b.draw_colored_polygon(PackedVector2Array([c + Vector2(-hr * 0.5, hr * 1.1), c + Vector2(0, hr * 2.0), c + Vector2(hr * 0.5, hr * 1.1)]),
+			Color(0.92, 0.9, 0.85))                                                  # the shirt in the coat's V
+		b.draw_circle(c, hr, skin)
+		b.draw_colored_polygon(PackedVector2Array([c + Vector2(-hr * 1.05, -hr * 0.1), c + Vector2(-hr * 0.9, -hr * 0.85),
+			c + Vector2(0, -hr * 1.15), c + Vector2(hr * 0.9, -hr * 0.85), c + Vector2(hr * 1.05, -hr * 0.1),
+			c + Vector2(hr * 0.7, -hr * 0.55), c + Vector2(-hr * 0.7, -hr * 0.55)]), hair)   # short hair
+	else:
+		b.draw_rect(Rect2(c + Vector2(-hr * 1.25, -hr * 0.6), Vector2(hr * 2.5, hr * 2.3)), hair)   # long hair behind
+		b.draw_colored_polygon(PackedVector2Array([c + Vector2(-hr * 1.9, canvas.end.y - c.y), c + Vector2(-hr * 1.4, hr * 1.35),
+			c + Vector2(hr * 1.4, hr * 1.35), c + Vector2(hr * 1.9, canvas.end.y - c.y)]), Color(0.45, 0.16, 0.2))
+		b.draw_arc(c + Vector2(0, hr * 1.3), hr * 0.7, 0, PI, 16, skin, hr * 0.35)                  # the gown's neckline
+		b.draw_circle(c, hr * 0.92, skin)
+		b.draw_arc(c, hr * 0.98, PI * 1.05, PI * 1.95, 20, hair, hr * 0.42)                         # hair over the brow
+	if not young:
+		for k in 2:                                                                                     # lines of age
+			b.draw_line(c + Vector2(-hr * 0.4, -hr * 0.45 + k * 9), c + Vector2(hr * 0.4, -hr * 0.45 + k * 9), Color(0.6, 0.48, 0.4), 2.0)
+	_txt_on(b, canvas.position + Vector2(8, 26), str(int(fr["date"])), 22, Color(0.85, 0.72, 0.45))   # the canvas date
+	_txt_on(b, canvas.end + Vector2(-44, -8), f, 18, Color(0.6, 0.55, 0.48))
+	var who := Zone3Puzzles.gal01_answer(_v, f)
+	var anc: Dictionary = _v.get("ancestors", {})
+	if who != "":
+		_txt_on(b, Vector2(12, canvas.end.y + 22), Game.t("sil." + str(anc[who].get("silhouette", ""))), 15, UiKit.FOG, r.size.x - 24)
+	var placed: Dictionary = input["placed"]
+	var plq := who if Array(_v.get("in_place", [])).has(f) else str(placed.get(f, ""))
+	b.draw_rect(Rect2(Vector2(20, r.size.y - 36), Vector2(r.size.x - 40, 30)), BRASS if plq != "" else Color(0.15, 0.12, 0.1))
+	if plq != "":
+		_txt_on(b, Vector2(24, r.size.y - 14), _plaque_text(plq).replace("\n", " "), 15, UiKit.INK, r.size.x - 48)
+
+
+func _txt_on(ci: CanvasItem, pos: Vector2, s: String, size: int, col: Color, width: float = -1.0) -> void:
+	var fs := size
+	if width > 0.0:
+		var tw := _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		if tw > width:
+			fs = maxi(10, int(fs * width / tw))
+	ci.draw_string(_font, pos, s, HORIZONTAL_ALIGNMENT_LEFT, width, fs, col)
 
 
 ## A tap on a frame: puts the plaque in hand there, or takes its plaque back to the box. Easy checks every plaque.
@@ -499,25 +824,18 @@ func _plaque_text(id: String) -> String:
 
 func _refresh_portraits() -> void:
 	var placed: Dictionary = input["placed"]
-	var anc: Dictionary = _v.get("ancestors", {})
 	for b in (_lists["frames"] as Control).get_children():
-		var f := str(b.get_meta("frame"))
-		var fr: Dictionary = _v["frames"][f]
-		var who := Zone3Puzzles.gal01_answer(_v, f)
-		var lines := ["%s · %d" % [f, int(fr["date"])],
-			Game.t("pz3.man" if str(fr["sex"]) == "m" else "pz3.woman") + ", " + Game.t("pz3.young" if str(fr["band"]) == "young" else "pz3.older"),
-			Game.t("sil." + str(anc[who].get("silhouette", ""))) if who != "" else ""]
-		var plq := who if Array(_v.get("in_place", [])).has(f) else str(placed.get(f, ""))
-		lines.append("— " + (_plaque_text(plq).replace("\n", " ") if plq != "" else "[    ]") + " —")
-		(b as Button).text = "\n".join(lines)
+		(b as Button).queue_redraw()
 	var tray: Control = _lists["tray"]
 	for c in tray.get_children():
+		tray.remove_child(c)
 		c.queue_free()
 	for id in Zone3Puzzles.gal01_tray(_v):
 		if placed.values().has(id):
 			continue
-		var b := UiKit.button(_plaque_text(id).replace("\n", " "))
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+		var b := UiKit.button(_plaque_text(id), 280)
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
+		b.custom_minimum_size = Vector2(280, UiKit.TAP)
 		b.toggle_mode = true
 		b.button_pressed = _selected == id
 		b.pressed.connect(func() -> void:
@@ -534,8 +852,9 @@ func _draw_portraits() -> void:
 
 func _build_volumes() -> void:
 	var row := HBoxContainer.new()
-	row.anchor_right = 0.6
-	row.offset_left = 24; row.offset_top = 150; row.offset_bottom = 520
+	row.anchor_right = 1.0                          # the whole width: no input column on this screen
+	row.offset_left = 24; row.offset_right = -24; row.offset_top = 150; row.offset_bottom = 520
+	row.add_theme_constant_override("separation", 8)
 	add_child(row)
 	_lists["vols"] = row
 	var vols: Array = _v.get("volumes", [])
@@ -544,13 +863,30 @@ func _build_volumes() -> void:
 		var a := str(vols[i])
 		var sil := str(anc[a].get("silhouette", "")) if anc.has(a) else a
 		var b := UiKit.button("%d\n%s" % [i + 1, Game.t("sil." + sil)], 0)
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 14)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.custom_minimum_size = Vector2(90, 300)
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 12)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD            # whole words only (QA r1 Н2: no «мужч / ина»)
+		b.custom_minimum_size = Vector2(120, 300)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.set_meta("pos", i + 1)
 		b.pressed.connect(func() -> void: pull(i + 1))
 		row.add_child(b)
+	# QA r1 re-check: the longest word must fit a volume whole («коричневый», «подбородка») — narrow margins and,
+	# if needed, a smaller type, the same for every volume
+	if vols.size() > 0:
+		var w := (get_viewport_rect().size.x - 48.0 - 8.0 * (vols.size() - 1)) / vols.size() - 12.0
+		var font := (row.get_child(0) as Button).get_theme_font("font")
+		var fs := UiKit.FONT_UI - 12
+		var longest := 0.0
+		for b in row.get_children():
+			for word in (b as Button).text.replace("\n", " ").split(" "):
+				longest = maxf(longest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x / fs)
+		fs = clampi(int(floor(w / maxf(longest, 0.01))), 14, UiKit.FONT_UI - 12)
+		for b in row.get_children():
+			(b as Button).add_theme_font_size_override("font_size", fs)
+			for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+				var sb := (b as Button).get_theme_stylebox(st).duplicate() as StyleBox
+				sb.content_margin_left = 6; sb.content_margin_right = 6
+				(b as Button).add_theme_stylebox_override(st, sb)
 
 
 ## A volume pulled out a finger's breadth (no way back until the series is checked; easy checks each one).
@@ -586,13 +922,15 @@ func _draw_volumes() -> void:
 
 func _build_scoreboard() -> void:
 	side.add_child(_stepper(Game.t("pz.bil01.pocketed"), "pocketed", 0, 120, 10))
-	side.add_child(UiKit.label(Game.t("pz.bil01.pick"), UiKit.FONT_UI - 4, UiKit.LAMP))
-	var list := VBoxContainer.new()
+	var list := GridContainer.new()                 # three a row (QA r1 Р2: the column fits without scrolling)
+	list.columns = 3
+	list.add_theme_constant_override("h_separation", 6)
+	list.add_theme_constant_override("v_separation", 6)
 	side.add_child(list)
 	_lists["rails"] = list
 	var rails: Array = _v.get("rails", [])
 	for i in rails.size():
-		var b := UiKit.button("%02d" % int(rails[i]))
+		var b := UiKit.button("%02d" % int(rails[i]), 170)
 		b.toggle_mode = true
 		b.set_meta("i", i)
 		b.pressed.connect(func() -> void:
@@ -679,10 +1017,11 @@ func _draw_safe_dial() -> void:
 	_txt(board, Vector2(0, 30), Game.t("pz3.arrows"), 22, UiKit.LAMP)
 	var arrows: Array = _v.get("arrows", [])
 	for i in arrows.size():
-		var c := Vector2(40 + i * 90, 90)
+		# QA r1 Р3: 180 px apart, each 72 long — a gap of 108 px (1.5 lengths) between neighbours, «→ ←» never merge into one
+		var c := Vector2(60 + i * 180, 90)
 		var d := 1.0 if str(arrows[i]) == "R" else -1.0
-		board.draw_line(c - Vector2(30 * d, 0), c + Vector2(30 * d, 0), UiKit.LAMP, 5.0)
-		board.draw_colored_polygon(PackedVector2Array([c + Vector2(30 * d, -12), c + Vector2(48 * d, 0), c + Vector2(30 * d, 12)]), UiKit.LAMP)
+		board.draw_line(c - Vector2(36 * d, 0), c + Vector2(16 * d, 0), UiKit.LAMP, 5.0)
+		board.draw_colored_polygon(PackedVector2Array([c + Vector2(14 * d, -13), c + Vector2(36 * d, 0), c + Vector2(14 * d, 13)]), UiKit.LAMP)
 	if Game.state.clues.has("CL-SAFE-CODE"):
 		_txt(board, Vector2(0, 190), Game.t("card.cl_safe_code"), 20, UiKit.FOG)
 
@@ -690,11 +1029,36 @@ func _draw_safe_dial() -> void:
 # ============================================================ JUL-01 «Футляр скрипки» (6.8)
 
 func _build_violin_lock() -> void:
+	# the wheels side by side, each «›» over its digit over «‹», its number on top (QA r1 Р2: five fit on hard)
 	var d: Array = input["digits"]
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	side.add_child(row)
 	for i in d.size():
-		side.add_child(_stepper("%d" % (i + 1), "w%d" % i, 0, 9, 0,
-			func() -> int: return int(input["digits"][i]),
-			func(x: int) -> void: input["digits"][i] = x))
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 4)
+		var num := UiKit.label("%d" % (i + 1), UiKit.FONT_UI - 8, UiKit.FOG)
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		num.autowrap_mode = TextServer.AUTOWRAP_OFF
+		col.add_child(num)
+		var up := UiKit.button("▲", 100)
+		var val := UiKit.label("", UiKit.FONT_TITLE - 8, UiKit.LAMP)
+		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		val.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var dn := UiKit.button("▼", 100)
+		for pair in [[up, 1], [dn, -1]]:
+			var st: int = pair[1]
+			(pair[0] as Button).pressed.connect(func() -> void:
+				if locked() or _done:
+					return
+				input["digits"][i] = (int(input["digits"][i]) + st + 10) % 10
+				_refresh())
+		col.add_child(up)
+		col.add_child(val)
+		col.add_child(dn)
+		_lists["val:w%d" % i] = val
+		val.set_meta("get", func() -> int: return int(input["digits"][i]))
+		row.add_child(col)
 
 
 func _spade(c: Vector2, r: float, col: Color) -> void:

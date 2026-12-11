@@ -208,6 +208,21 @@ static func finish_topic(st: GameState, dialog_id: String, topic_id: String) -> 
 	var ev: Variant = t.get("on_end", {}).get("event")
 	if ev != null and not st.has("ev." + str(ev)):
 		st.set_flag("ev." + str(ev))
+		given.append_array(talk_goal_unlocks(st))
+	return given
+
+
+## A talk goal (progression kind goal_talk, e.g. G-06 «Это не прогулка») done by the event of its topic gives its
+## unlocks (G-06 → GT-P21, the stairs: QA zone 3 r1 Р5). Returns what was given.
+static func talk_goal_unlocks(st: GameState) -> Array:
+	var given: Array = []
+	for id in st.data.node_order:
+		var n := st.data.node(id)
+		if str(n.get("kind", "")) != "goal_talk" or not st.has(str(n.get("done_when", "-"))):
+			continue
+		for u in n.get("unlocks", []):
+			if st.give(str(u)) != "":
+				given.append(u)
 	return given
 
 

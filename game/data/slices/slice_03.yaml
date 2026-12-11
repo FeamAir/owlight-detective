@@ -62,13 +62,13 @@ slice:
           solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
                    PZ-KIT-01, PZ-CASE-01, PZ-HALL-01],
           events: [EV-ZONE2-ENTER, EV-MARTA-KITCHEN, EV-STUDY-OPEN, EV-P21-READY, EV-P21],
-          give: [IT-LIB-KEY, IT-CLOCK-CARD, CL-HALL-DIAL, SNAP-HALL-DIAL, GT-P18, GT-P21, CL-SIGNS-1] }
+          give: [IT-LIB-KEY, IT-CLOCK-CARD, CL-HALL-DIAL, SNAP-HALL-DIAL, GT-P18, CL-SIGNS-1] }
     test_starts:
       - { id: z3_enter, vp: VP-HALL-1, label_key: debug.test.z3_enter,
           solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
                    PZ-KIT-01, PZ-CASE-01, PZ-HALL-01],
           events: [EV-ZONE2-ENTER, EV-MARTA-KITCHEN, EV-STUDY-OPEN, EV-P21-READY, EV-P21],
-          give: [IT-LIB-KEY, IT-CLOCK-CARD, CL-HALL-DIAL, SNAP-HALL-DIAL, GT-P18, GT-P21, CL-SIGNS-1] }
+          give: [IT-LIB-KEY, IT-CLOCK-CARD, CL-HALL-DIAL, SNAP-HALL-DIAL, GT-P18, CL-SIGNS-1] }
 
 events:
   - { id: EV-ZONE3-ENTER, kind: sequence }     # вход в зону 3 (Zone3.enter): часы, вечер, G-08, автосохранение

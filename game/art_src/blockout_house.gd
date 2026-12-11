@@ -2415,7 +2415,7 @@ func _zone3_closeups() -> void:
 	hcu("cu_lib_cases_n", Vector3(10.8, F + 1.5, -78.4), Vector3(10.8, F + 1.5, zn), 54.0, ["lib"], "VP-LIB-1")
 	hcu("cu_lib_cases_e", Vector3(12.2, F + 1.5, -79.6), Vector3(16.6, F + 1.5, -79.6), 44.0, ["lib"], "VP-LIB-1")
 	hcu("cu_lib_cases_s", Vector3(11.65, F + 1.5, -80.2), Vector3(11.65, F + 1.5, zs), 48.0, ["lib"], "VP-LIB-1")
-	hcu("cu_lib_case12", Vector3(7.6, F + 1.5, -78.2), Vector3(xw, F + 1.45, -78.2), 62.0, ["lib"], "VP-LIB-1")
+	hcu("cu_lib_case12", Vector3(7.6, F + 1.5, -78.2), Vector3(xw, F + 1.6, -78.2), 62.0, ["lib"], "VP-LIB-1")
 	var dk := Vector3(7.6, F, -80.4)
 	hcu("cu_lib_desk", dk + Vector3(1.0, 1.5, 0.3), dk + Vector3(0.0, 0.8, 0.0), 46.0, ["lib"], "VP-LIB-1")
 	var lc := Vector3(12.6, F, -77.9)

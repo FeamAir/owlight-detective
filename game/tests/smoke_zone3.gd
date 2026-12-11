@@ -113,6 +113,7 @@ func _solve_at(ex: Node, hs: String, pz: String, wrong: Callable) -> void:
 			opened = true
 	_expect(opened, "%s opens %s" % [hs, pz])
 	await _close_all(ex)
+	ex._puzzle_arg = str(_g.data.hotspot(hs).get("action", {}).get("puzzle_arg", ""))   # LIB-04: the wall
 	await _solve(ex, pz, wrong)
 
 
@@ -261,13 +262,26 @@ func _run() -> void:
 
 
 func _zone3(lvl: String) -> void:
-	var sp: Dictionary = _g.data.raw["slice3"]["debug"]["test_starts"][0]
+	# QA zone 3 r1 Р5: the real path from the end of zone 2 — both branches done, П21 not yet: Veronica's «Это не
+	# прогулка» (G-06) gives the stairs GT-P21, the stairs hand over to zone 3, then down to the library door
+	var sp: Dictionary = (_g.data.raw["slice3"]["debug"]["test_starts"][0] as Dictionary).duplicate(true)
+	sp["events"] = Array(sp["events"]).filter(func(e: Variant) -> bool: return str(e) != "EV-P21")
 	_g.new_game_at(lvl, sp)
 	_g.autosave()
 	main._explore(false)
 	await _frames(5)
 	var ex := _ex()
-	# the library door with the key: zone 3 begins (no «Конец зоны 2»), the clock strikes six
+	_expect(not _g.state.gate_open("GT-P21") and _g.state.active_goals().has("G-06"), "before П21: G-06, the stairs closed")
+	await _talk(ex, "VERONICA", "VERONICA.notstroll")
+	_expect(_g.state.has("ev.EV-P21") and _g.state.gate_open("GT-P21"), "П21: Veronica lets Clara upstairs (GT-P21 by G-06)")
+	await _tap_hs(ex, "HS-HALL-STAIRS")
+	await create_timer(0.9).timeout
+	await _skip_scenes(ex)
+	_expect(main._screen == ex and _g.state.vp == "VP-GAL-1" and _g.state.has("ev.EV-ZONE3-ENTER"),
+		"the stairs lead into zone 3, the gallery (%s)" % _g.state.vp)
+	_expect(Hints.front(_g.state).has("PZ-GAL-01"), "the hints know the gallery (QA r1 Р5): %s" % str(Hints.front(_g.state)))
+	await _move(ex, "VP-HALL-1")
+	# the library door with the key
 	await _tap_hs(ex, "HS-HALL-LIBDOOR")
 	await create_timer(0.9).timeout
 	await _skip_scenes(ex)

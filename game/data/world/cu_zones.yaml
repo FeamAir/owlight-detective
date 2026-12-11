@@ -195,34 +195,34 @@ cu_lib_cab11_open:
 cu_lib_case12:
   size: [1600, 720]
   zones:
-    case_12: {x: 0.3962, y: 0.0153, w: 0.2075, h: 0.9514}
-    plate_12: {x: 0.4625, y: 0.0083, w: 0.075, h: 0.0694, small: true}
+    case_12: {x: 0.3994, y: 0.0708, w: 0.2013, h: 0.9292}
+    plate_12: {x: 0.4631, y: 0.0556, w: 0.0737, h: 0.0667, small: true}
 cu_lib_cases_e:
   size: [1600, 720]
   zones:
     cases_e: {x: 0.0219, y: 0.0583, w: 0.9563, h: 0.9056}
     cases_n: {x: 0.0, y: 0.0583, w: 0.0044, h: 0.0347, small: true}
-    plate_5: {x: 0.0856, y: 0.05, w: 0.0712, h: 0.0639, small: true}
-    plate_6: {x: 0.465, y: 0.05, w: 0.07, h: 0.0639, small: true}
-    plate_7: {x: 0.8431, y: 0.05, w: 0.0712, h: 0.0639, small: true}
+    plate_5: {x: 0.0813, y: 0.0458, w: 0.0719, h: 0.0639, small: true}
+    plate_6: {x: 0.4644, y: 0.0458, w: 0.0712, h: 0.0639, small: true}
+    plate_7: {x: 0.8469, y: 0.0458, w: 0.0719, h: 0.0639, small: true}
 cu_lib_cases_n:
   size: [1600, 720]
   zones:
     cases_n: {x: 0.0, y: 0.2083, w: 1.0, h: 0.5986}
     desk: {x: 0.0, y: 0.7611, w: 0.0338, h: 0.2389, small: true}
-    plate_1: {x: 0.0413, y: 0.2028, w: 0.0475, h: 0.0431, small: true}
-    plate_2: {x: 0.3931, y: 0.2028, w: 0.0469, h: 0.0431, small: true}
-    plate_3: {x: 0.6062, y: 0.2028, w: 0.0469, h: 0.0431, small: true}
-    plate_4: {x: 0.9113, y: 0.2028, w: 0.0475, h: 0.0431, small: true}
+    plate_1: {x: 0.0375, y: 0.2014, w: 0.0475, h: 0.0347, small: true}
+    plate_2: {x: 0.3925, y: 0.2014, w: 0.0469, h: 0.0347, small: true}
+    plate_3: {x: 0.6075, y: 0.2014, w: 0.0469, h: 0.0347, small: true}
+    plate_4: {x: 0.915, y: 0.2014, w: 0.0475, h: 0.0347, small: true}
 cu_lib_cases_s:
   size: [1600, 720]
   zones:
     cases_s: {x: 0.0144, y: 0.1569, w: 0.9712, h: 0.7042}
     lectern: {x: 0.2219, y: 0.65, w: 0.1294, h: 0.35}
-    plate_10: {x: 0.6088, y: 0.1514, w: 0.055, h: 0.0486, small: true}
-    plate_11: {x: 0.8806, y: 0.1514, w: 0.0556, h: 0.0486, small: true}
-    plate_8: {x: 0.0638, y: 0.1514, w: 0.0556, h: 0.0486, small: true}
-    plate_9: {x: 0.3362, y: 0.1514, w: 0.055, h: 0.0486, small: true}
+    plate_10: {x: 0.61, y: 0.1486, w: 0.055, h: 0.0486, small: true}
+    plate_11: {x: 0.8838, y: 0.1486, w: 0.0563, h: 0.0486, small: true}
+    plate_8: {x: 0.06, y: 0.1486, w: 0.0563, h: 0.0486, small: true}
+    plate_9: {x: 0.335, y: 0.1486, w: 0.055, h: 0.0486, small: true}
 cu_lib_desk:
   size: [1600, 720]
   zones:

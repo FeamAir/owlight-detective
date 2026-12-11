@@ -32,6 +32,7 @@ static func handoff(data: GameData) -> Dictionary:
 ## П16 opens (the billiard room), the library door uses the key (П20). res: kind zone3_enter {to, lines, sound}.
 static func enter(st: GameState, hs_id: String, res: Dictionary) -> void:
 	Zone2.finish_zone(st)
+	NpcLogic.talk_goal_unlocks(st)          # saves from before the fix: EV-P21 is there, GT-P21 was never given (QA r1 Р5)
 	var en: Dictionary = slice3(st.data).get("enter", {})
 	for ev in en.get("events", []):
 		st.set_flag("ev." + str(ev))

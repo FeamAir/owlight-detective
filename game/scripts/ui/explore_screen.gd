@@ -18,6 +18,7 @@ var _overlays: Control
 var _hud: Control
 var _fade: ColorRect
 var _sub_panel: PanelContainer
+var _place_top_base := 96.0        # the place caption's own top (the goal plate / a toast push it down)
 var _sub_text: RichTextLabel
 var _sub_queue: Array = []       # [{id, src}]: src — the zone the line came from (looking at objects), "" — story
 var _sub_time := 0.0
@@ -131,7 +132,7 @@ func _build_hud() -> void:
 	_sub_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_sub_panel.visible = false
 	_sub_panel.gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventScreenTouch and ev.pressed:
+		if (ev is InputEventScreenTouch and ev.pressed) or (ev is InputEventMouseButton and ev.pressed):
 			_sub_time = 0.0)
 	_sub_text = UiKit.rich(UiKit.FONT_SUB)
 	_sub_panel.add_child(_sub_text)
@@ -268,6 +269,7 @@ func _show_place(vp_id: String) -> void:
 	_place.add_theme_font_size_override("font_size", UiKit.FONT_SUB + 8 if tut else UiKit.FONT_TITLE)
 	_place.offset_top = 22.0 if tut else 96.0
 	_place.offset_bottom = _place.offset_top + 84.0
+	_place_top_base = _place.offset_top
 	if _place_tw:
 		_place_tw.kill()
 	_place.modulate.a = 0.0
@@ -1031,6 +1033,23 @@ func _process(delta: float) -> void:
 		_sub_panel.offset_top = _sub_panel.offset_bottom - (40 if over else 134)
 	if over and _sub_panel.get_index() != get_child_count() - 1:
 		move_child(_sub_panel, -1)
+	if not over:
+		_sub_panel.modulate.a = 1.0
+		_sub_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	if over:
+		# QA zone 3 r1 Р8: over a zone-3 puzzle the strip sits in the bottom row between «Назад» and the action, so it
+		# never covers the sources (the shelf labels of LIB-01); elsewhere just above that row, as before
+		var top_ov: Node = _overlays.get_child(_overlays.get_child_count() - 1) if _overlays.get_child_count() > 0 else null
+		var low := top_ov is Zone3PuzzleScreen
+		# … and while the screen's feedback card («Неверно») holds that row the strip steps out of sight (the line
+		# keeps running and stays in the line log): raised, it would cover the sources again
+		var veil := low and (top_ov as Zone3PuzzleScreen).card_visible()
+		_sub_panel.modulate.a = 0.0 if veil else 1.0
+		_sub_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE if veil else Control.MOUSE_FILTER_STOP
+		_sub_panel.anchor_left = 0.23 if low else 0.16
+		_sub_panel.anchor_right = 0.77 if low else 0.84
+		_sub_panel.offset_bottom = -24 if low else -24 - UiKit.BIG_TAP - 8
+		_sub_panel.offset_top = _sub_panel.offset_bottom - (UiKit.BIG_TAP if low else 40)
 	# transition marks never sit under a corner button (director review r3: «Сторожка» under «Карта»)
 	var avoid: Array = []
 	for b in [_map_btn, _bag_btn, _nb_btn, _menu_btn, _hint_btn]:
@@ -1085,10 +1104,16 @@ func _process(delta: float) -> void:
 	_toast.visible = not covered
 	var below := _goal_plate.get_rect().end.y + 8.0 if _goal_plate.visible else 24.0
 	_toast.offset_top = below
-	_toast.offset_bottom = below + 66.0
-	if _goal_plate.visible and _place.offset_top < below:
-		_place.offset_top = below
-		_place.offset_bottom = below + 84.0
+	_toast.offset_bottom = below + maxf(66.0, _toast.get_combined_minimum_size().y)
+	# the place caption never sits under the goal plate or a toast (QA zone 3 r1 Н1: a two-line «Добавлено…» over
+	# «Комната Юлиана»): it goes below whichever is shown
+	var place_top := _place_top_base
+	if _goal_plate.visible:
+		place_top = maxf(place_top, below)
+	if _toast.visible and _toast.text != "":
+		place_top = maxf(place_top, below + maxf(66.0, _toast.get_combined_minimum_size().y) + 8.0)
+	_place.offset_top = place_top
+	_place.offset_bottom = place_top + 84.0
 	# toasts
 	if covered and _toast_time <= 0.0:
 		pass                                  # toasts wait until the overlay closes

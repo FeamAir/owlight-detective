@@ -303,3 +303,21 @@ func test_julian_farewell_goes_round() -> void:
 	var st2 := GameState.new(data)
 	eq(st2.from_dict(JSON.parse_string(JSON.stringify(st.to_dict()))), "", "load ok")
 	eq(NpcLogic.farewell_lines(st2, "BILJUL"), ["DLG-JULB-001B"], "the circle survives the save")
+
+
+## QA zone 3 r1 Р5: Veronica's «Это не прогулка» (EV-P21) closes G-06 and gives its unlock GT-P21 — the stairs, the
+## gallery puzzle's requirement; an old save with EV-P21 and no gate gets it on entering zone 3.
+func test_p21_talk_gives_the_stairs_gate() -> void:
+	var st := _z3("normal")
+	st.flags.erase("ev.EV-P21")
+	st.flags.erase("gate.GT-P21")
+	check(not st.gate_open("GT-P21"), "no stairs before П21")
+	NpcLogic.open_dialog(st, "HALL")
+	var given := NpcLogic.finish_topic(st, "HALL", "VERONICA.notstroll")
+	check(st.has("ev.EV-P21") and st.gate_open("GT-P21") and given.has("GT-P21"), "П21 gives GT-P21 (%s)" % str(given))
+	check(not st.active_goals().has("G-06"), "G-06 closed")
+	var old := _z3("normal")
+	old.flags.erase("gate.GT-P21")
+	Zone3.enter(old, "HS-HALL-LIBDOOR", Interactions._result())
+	check(old.gate_open("GT-P21"), "an old save gets the stairs on entering zone 3")
+	check(old.requirements_met(data.node("PZ-GAL-01")), "the gallery puzzle can be played")
