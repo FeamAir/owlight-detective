@@ -364,7 +364,7 @@ func _doc_room() -> void:
 		["x", -15.0, -84.0, -78.0, 1, true],
 		["x", -4.5, -84.0, -78.0, -1],
 	], DOC_WALL, F2, C2, DOC_WALL.darkened(0.35), 0.95)
-	_rug2(-12.6, -6.4, -82.6, -79.0, DOC_RUG)
+	_rug2(-12.6, -7.6, -81.8, -79.3, DOC_RUG)
 	_doc_window()
 	# the door to the gallery: casing on the room side, the leaf open 70° into the room (hinge at the north jamb);
 	# the same leaf is seen from the gallery when the patch docdoor_ajar is on (decision 42)
@@ -462,17 +462,18 @@ func _doc_room() -> void:
 	b.box(ac + Vector3(0, 0.61, -0.13), Vector3(0.11, 0.035, 0.004), BO.BRASS, 0.0, false).material_override = _brass(0.15)
 	b._obj = ""
 	b.anchor("HS-DOC-BAG", ac + Vector3(0, 0.62, -0.05), ["VP-DOC-1"], 0.3)
-	# --- life: bed (NE), washstand (E), frock coat on a stand (S), a pendant lamp
-	var bd := Vector3(-6.9, F2, -82.6)
+	# --- life: bed (N wall, west of the window; the NE corner stays free for the door), washstand (E), frock coat on a
+	# stand (S), a pendant lamp
+	var bd := Vector3(-11.95, F2, -82.95)
 	b.box(bd + Vector3(0, 0.25, 0), Vector3(1.4, 0.5, 2.0), BO.WALNUT)
 	b.box(bd + Vector3(0, 0.55, 0.05), Vector3(1.34, 0.12, 1.86), Color("#C9C2B2"), 0.0, false)
 	b.box(bd + Vector3(0, 0.63, 0.25), Vector3(1.38, 0.06, 1.5), Color("#4A5A44"), 0.0, false)                # smooth cover, made
 	b.box(bd + Vector3(0, 0.66, -0.75), Vector3(0.9, 0.12, 0.35), Color("#DAD4C6"), 0.0, false)              # pillow
 	b.box(bd + Vector3(0, 0.75, -0.98), Vector3(1.4, 1.0, 0.08), BO.WALNUT.darkened(0.1), 0.0, false)
-	b.box(Vector3(-8.0, F2 + 0.3, -83.45), Vector3(0.45, 0.6, 0.38), BO.WALNUT)                               # night table
-	b.cyl(Vector3(-8.0, F2 + 0.6, -83.45), 0.05, 0.25, BO.BRASS.darkened(0.35), false, 8)
-	b._lamp_shade(Vector3(-8.0, F2 + 0.92, -83.45), Vector3(0.2, 0.14, 0.2), 1.8)
-	b._omni(Vector3(-8.0, F2 + 1.1, -83.0), H_WARM, 0.6, 4.0, false)
+	b.box(Vector3(-10.72, F2 + 0.3, -83.55), Vector3(0.45, 0.6, 0.38), BO.WALNUT)                               # night table
+	b.cyl(Vector3(-10.72, F2 + 0.6, -83.55), 0.05, 0.25, BO.BRASS.darkened(0.35), false, 8)
+	b._lamp_shade(Vector3(-10.72, F2 + 0.92, -83.55), Vector3(0.2, 0.14, 0.2), 1.8)
+	b._omni(Vector3(-10.72, F2 + 1.1, -83.1), H_WARM, 0.6, 4.0, false)
 	var ws := Vector3(-4.95, F2, -80.4)
 	b.box(ws + Vector3(0, 0.42, 0), Vector3(0.48, 0.84, 0.8), BO.WALNUT.darkened(0.05))
 	b.cyl(ws + Vector3(0, 0.84, 0), 0.17, 0.08, Color("#D9D4C8"), false, 18)
@@ -889,7 +890,6 @@ func _maze() -> void:
 	b._obj = "fork_sign_1"
 	b.disc(fp + Vector3(0, 1.0, 0.07), 0.09, 0.02, 180.0, BO.BRASS.darkened(0.25))
 	b._obj = ""
-	b.anchor("maze_fork_1", fp + Vector3(0, 1.0, 0.08), ["VP-GARD-1"], 0.1)
 
 
 func _wkey(a: Vector2i, c: Vector2i) -> String:
@@ -1349,7 +1349,7 @@ func _closeups() -> void:
 	b._spot(wb + Vector3(0.25, -0.35, 0.45), wb, BO.LAMP, 2.2, 30.0, true, 2.0)
 	b._omni(wb + Vector3(-0.3, 0.2, 0.4), Color("#C8B8A0"), 0.4, 2.0, false)
 	b._geo = pv
-	b.cu_camera("cu_gal_cuckoo_weight", wb + Vector3(0.0, -0.13, 0.11), wb + Vector3(0, 0.01, 0), 40.0, Vector2i(1600, 720), {"ambient": 0.6}, true)
+	b.cu_camera("cu_gal_cuckoo_weight", wb + Vector3(0.0, -0.13, 0.11), wb + Vector3(0, 0.01, 0), 40.0, Vector2i(1600, 720), {"ambient": 0.6, "pos": wb + Vector3(0.3, -0.4, 0.5), "target": wb, "color": Color("#FFE2B8"), "energy": 1.2, "angle": 30.0}, true)
 	b._closeups.get_child(b._closeups.get_child_count() - 1).set_meta("rooms", ["none"])
 	b._closeups.get_child(b._closeups.get_child_count() - 1).set_meta("vp", "state:cuckoo_weight")
 	# frames (no panorama): the supper from Clara's place, «Ночь 1» hall and dining room
