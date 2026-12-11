@@ -262,7 +262,7 @@ EN: доктор — старомодно-учтивый ("dear me", "I dare say
 | kit.name.stomach | строка | Желудок | Stomach | |
 | doc.ver.letter.title | бонус `DOC-02`, в аптечке под пузырьком | Письмо Вероники | Veronica's letter | заголовок просмотрщика — после доски `CASE-02`; до неё — `doc.ver.letter.title0` |
 | doc.ver.letter.title0 | то же, до `CASE-02` | Письмо, подписанное «В.» | A letter signed 'V.' | правило знания |
-| doc.ver.letter | текст, кремовая бумага | Силас,\nподожди ещё немного. Когда отец успокоится после семнадцатого, я сама ему скажу.\nВ. | Silas,\nwait a little longer. When Father has calmed down after the seventeenth, I'll tell him myself.\nV. | «семнадцатое» — нотариус (сюжет); строка эпилога |
+| doc.ver.letter | текст, кремовая бумага | Сайлас,\nподожди ещё немного. Когда отец успокоится после семнадцатого, я сама ему скажу.\nВ. | Silas,\nwait a little longer. When Father has calmed down after the seventeenth, I'll tell him myself.\nV. | «семнадцатое» — нотариус (сюжет); строка эпилога |
 
 ### 8.2. Оранжерея
 
