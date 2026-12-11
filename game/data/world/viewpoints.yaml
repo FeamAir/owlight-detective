@@ -225,3 +225,47 @@ viewpoints:
     exits:
       - { to: VP-DIN-1, yaw: 359.2, pitch: -4.2, icon: door, label_key: exit.to_dining, mark: { dyaw: 7, dpitch: 4 }, bend: true }   # right of Julian (NW corner)
     hotspots: [HS-BIL-TABLE, HS-BIL-BOARD, HS-BIL-RACK]
+  # ---------------------------------------------------------------- зона 4 (slice-04-spec v0.3, 4.2–4.3, 5.1–5.4)
+  # Каркас и панорамы — второй программист (game/art_src, отдельный файл каркаса зоны 4); yaw/pitch/size_deg ниже —
+  #   цели spec 5.x, render_panos.sh перепишет их по pano_anchors.yaml после рендера. Пока рендера нет — заглушки.
+  # Вход: гостевая — дверь-зона HS-GAL-DOCDOOR (после П23 — проход), оранжерея — HS-LIV-ORANGERY (после CONS-01),
+  #   сад — калитка HS-ALLEY-GARDENGATE (после ужина). В центр лабиринта — только решением MAZE-01 (GT-MAZE): Клара
+  #   проходит маршрут сама (затемнение, progression on_solved_flow goto).
+  - id: VP-DOC-1
+    location: LOC-DOC
+    panorama: pan_doc_n1_day
+    entry_yaw: 0
+    interior: true
+    first_entry_line: DLG-DOCR-001
+    exits:
+      - { to: VP-GAL-1, yaw: 69, pitch: -24.2, icon: door, label_key: exit.to_gallery, bend: true }
+    hotspots: [HS-DOC-DESK, HS-DOC-KIT, HS-DOC-SCALES, HS-DOC-BAG, HS-DOC-WINDOW]
+  - id: VP-CONS-1
+    location: LOC-CONS
+    panorama: pan_cons_n1_day
+    entry_yaw: 0
+    interior: true
+    first_entry_line: DLG-CONS-001
+    exits:
+      - { to: VP-LIV-1, yaw: 192, pitch: -24.2, icon: door, label_key: exit.to_living }
+    hotspots: [HS-CONS-PALM, HS-CONS-PLANTS, HS-CONS-PIPES, HS-CONS-PUMP, HS-CONS-BENCH, HS-CONS-OUTDOOR]
+  - id: VP-GARD-1
+    location: LOC-GARD
+    panorama: pan_gard_n1_dusk
+    projection: *street
+    entry_yaw: 0
+    first_entry_line: DLG-GARD-001
+    exits:
+      - { to: VP-ALLEY-1, yaw: 180, pitch: -16.6, icon: outdoor, label_key: exit.to_alley }
+      - { to: VP-MAZE-C, yaw: 0, pitch: -16.6, icon: outdoor, label_key: exit.to_maze, gate: GT-MAZE,
+          on_locked: { line: DLG-GARD-002, lines: [DLG-GARD-002B, DLG-GARD-002C] } }
+    hotspots: [HS-GARD-PLAN]
+  - id: VP-MAZE-C
+    location: LOC-MAZE
+    panorama: pan_maze_c_dusk
+    projection: *street
+    entry_yaw: 0
+    first_entry_line: DLG-MAZE-001
+    exits:
+      - { to: VP-GARD-1, yaw: 180, pitch: -16.6, icon: outdoor, label_key: exit.back_to_gate }
+    hotspots: [HS-MAZE-DIAL, HS-MAZE-STATUES, HS-MAZE-CHAPEL]

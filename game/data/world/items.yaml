@@ -17,7 +17,8 @@ items:
       desc_by: values.PZ-STUDY-01.item_desc }
   - { id: IT-HAND-MIRROR, name_key: item.hand_mirror, desc_key: item.hand_mirror.desc, inspect: { asset: item_hand_mirror, sides: 2 },
       consumed_by: [PZ-STUDY-03] }
-  - { id: IT-POKER, name_key: item.poker, desc_key: item.poker.desc, inspect: { asset: item_poker, sides: 1 } }
+  - { id: IT-POKER, name_key: item.poker, desc_key: item.poker.desc, inspect: { asset: item_poker, sides: 1 },
+      consumed_by: [PZ-CONS-01] }   # зона 4: остаётся у двери оранжереи (слой)
   - { id: IT-PENDULUM-BOB, name_key: item.pendulum_bob, desc_key: item.pendulum_bob.desc, inspect: { asset: item_pendulum_bob, sides: 2 },
       consumed_by: [PZ-HALL-01] }       # остаётся в часах
   - { id: IT-CLOCK-KEY, name_key: item.clock_key, desc_key: item.clock_key.desc, inspect: { asset: item_clock_key, sides: 2 } }   # нужен в WORK-02
@@ -30,5 +31,12 @@ items:
   - { id: IT-IOU, name_key: item.iou, desc_key: item.iou.desc, inspect: { asset: item_iou, sides: 2 } }          # → П22, CASE-02
   - { id: IT-JUL-KEY, name_key: item.jul_key, desc_key: item.jul_key.desc, inspect: { asset: item_jul_key, sides: 1 } }   # тратится на П22
   - { id: IT-MONEY, name_key: item.money, desc_key: item.money.desc, inspect: { asset: item_money, sides: 2 } }    # → признание, CASE-02
+  # --- зона 4 (slice-04-spec 8.1)
+  - { id: IT-OIL-CAN, name_key: item.oil_can, desc_key: item.oil_can.desc, inspect: { asset: item_oil_can, sides: 1 },
+      consumed_by: [PZ-CONS-01] }                     # остаётся у двери оранжереи (слой)
+  - { id: IT-DOC-WEIGHT, name_key: item.doc_weight, desc_key: item.doc_weight.desc, inspect: { asset: item_doc_weight, sides: 2 },
+      consumed_by: [PZ-GAL-02] }                      # одна гиря с весов доктора; висит на скобе кукушки
+  - { id: IT-CUCKOO-WEIGHT, name_key: item.cuckoo_weight, desc_key: item.cuckoo_weight.desc,
+      inspect: { asset: item_cuckoo_weight, sides: 2 }, consumed_by: [PZ-GAL-02] }   # только С: снята для взвешивания
   - { id: IT-FEATHER-2, name_key: item.feather2, desc_key: item.feather2.desc, inspect: { asset: item_feather2, sides: 2 },
       removable: false }                                                                                  # F2, слот «Совиный путь»

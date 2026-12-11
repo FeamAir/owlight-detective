@@ -1,0 +1,87 @@
+# Зона 4 «Ужин, доктор, ночь 1» — docs/levels/slice-04-spec.md v0.3, 2, 11.1.
+# Игра непрерывная: зона 3 передаёт управление сюда — «Дальше» Марты в холле (EV-ZONE3-END) запускает сцену ужина
+#   (статичный кадр scene_supper, DLG-SUPPER-*), после неё часы бьют восемь (EV-AFTER-SUPPER), Клара в столовой.
+#   Экрана «Конец зоны 3» больше нет (scripts/core/zone4_logic.gd Zone4.enter).
+# engine: события зоны 4 (events) data_build складывает с world/events.yaml (tools/zone4_data.py extend_load).
+slice:
+  id: SLICE-04
+  title_key: slice.04.title
+  continues_from: SLICE-03
+  # Вход (spec 2.1): EV-ZONE4-ENTER → сцена ужина EV-SUPPER (кадр, без выбора) → EV-AFTER-SUPPER (часы бьют восемь,
+  #   DLG-EVE-010), кладовая открыта, калитка в сад не заперта (GT-P08), G-13, автосохранение, Клара в столовой.
+  enter:
+    events: [EV-ZONE4-ENTER, EV-SUPPER, EV-AFTER-SUPPER]
+    gates: [GT-P08]
+    scene: { id: EV-SUPPER, frame: scene_supper,
+             lines: [DLG-SUPPER-001, DLG-SUPPER-002, DLG-SUPPER-003, DLG-SUPPER-004, DLG-SUPPER-005, DLG-SUPPER-006,
+                     DLG-SUPPER-007, DLG-SUPPER-008, DLG-SUPPER-009, DLG-SUPPER-010, DLG-SUPPER-011, DLG-SUPPER-012] }
+    to: VP-DIN-1
+    lines: [DLG-EVE-010]
+    sound: clock_strike
+    goal: G-13
+    autosave: true
+  locations: [LOC-DOC, LOC-CONS, LOC-GARD, LOC-MAZE]
+  viewpoints_new: [VP-DOC-1, VP-CONS-1, VP-GARD-1, VP-MAZE-C]
+  boundary_doors: [HS-GAL-IDADOOR, HS-GAL-NURSDOOR, HS-GAL-HATCH, HS-CONS-OUTDOOR, HS-MAZE-CHAPEL,
+                   HS-LIV-SALON, HS-KIT-CELLAR]
+  forks:
+    - { id: F-II-1, any_of: [PZ-GAL-02, PZ-CONS-03] }
+    - { id: F-II-2, any_of: [PZ-DOC-01, PZ-DOC-02] }
+  # Часы холла (spec 7.1): 20 после ужина, 21 — оранжерея открыта, 22 — доска и лабиринт (Марта в холле).
+  clock: [ { hour: 20, when: ev.EV-AFTER-SUPPER }, { hour: 21, when: gate.GT-P11 },
+           { hour: 22, when: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } ]
+  # Конец (spec 2.2 п. 9, 11.1): после CASE-02 и MAZE-01 Марта в холле (npcs.yaml END4) → «Ночь 1» (два кадра) →
+  #   EV-ZONE4-END → экран «Конец зоны 4». Карточка подтверждения — если осталась вторая ветка развилки.
+  end:
+    event: EV-ZONE4-END
+    requires: { all_of: [PZ-CASE-02, PZ-MAZE-01] }
+    trigger: { npc: MARTHA, at: VP-HALL-1, dialog: END4 }
+    scene: { id: EV-NIGHT1,
+             frames: [ { frame: night1_hall, lines: [DLG-NIGHT1-001] },
+                       { frame: night1_dining, lines: [DLG-NIGHT1-002] },
+                       { frame: night1_dining_dark, lines: [DLG-NIGHT1-003] } ] }
+    confirm_if_unsolved: { puzzles: [PZ-GAL-02, PZ-CONS-03, PZ-DOC-01, PZ-DOC-02], text: UI-END4-05, list_title: UI-END4-06,
+                           list_unsolved: { easy: true, normal: true, hard: false }, buttons: [UI-END4-07, UI-END4-08] }
+    screen: { title: UI-END4-01, sub: UI-END4-02, stats: [UI-END4-03, UI-END4-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    puzzles_counted: [PZ-CONS-01, PZ-CONS-02, PZ-DOC-01, PZ-DOC-02, PZ-GAL-02, PZ-CONS-03, PZ-MAZE-01, PZ-CASE-02]
+    stats_total: 8
+    clues_counted: [CL-DOC-SLEEP, CL-BAG-HALL, CL-DROPS-SHORT, CL-CONS-MEETING, CL-MAZE-LEGEND, CL-CASE02]
+    next_slice: SLICE-05
+  fronts: { max: 4, count_by: room, scope: zone }
+  # spec 5.4 / 5.8 / 10.2: что идёт слоем по values (не росписью). На каркасе их рисует движок на экранах загадок
+  #   (Zone4PuzzleScreen) из values; слои поверх росписи — с росписью (второй программист / художник).
+  value_layers:
+    vial_scale:         { where: [cu_doc_kit_open], values: PZ-DOC-01 }
+    kit_weights:        { where: [cu_doc_kit], values: PZ-DOC-02 }
+    doctor_weights:     { where: [cu_doc_scales], values: PZ-GAL-02 }
+    cuckoo_stamp:       { where: [cu_gal_cuckoo_weight], values: PZ-GAL-02 }
+    plant_numbers:      { where: [cu_cons_plants], values: PZ-CONS-03 }
+    maze_plan:          { where: [cu_gard_plan], values: PZ-MAZE-01 }
+    maze_first_sign:    { where: [pan_gard_n1_dusk], values: PZ-MAZE-01 }
+    hall_clock_hands:   { where: [pan_hall_n1_day], values: [EV-AFTER-SUPPER, GT-P11, EV-NIGHT1] }
+  debug:
+    # «Тест: начать с зоны»: зона 4 — после «Конца зоны 3» (обе ветки зон 2–3 пройдены, бонусы зоны 3 не решены)
+    start_points:
+      - &z4 { id: z4_enter, vp: VP-HALL-1, label_key: debug.sp.z4_enter,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-KIT-01, PZ-CASE-01, PZ-HALL-01, PZ-LIB-04, PZ-LIB-01, PZ-LIB-02, PZ-GAL-01, PZ-LIB-03, PZ-BIL-01,
+                   PZ-STUDY-04, EV-P22, PZ-JUL-01, EV-JCONF, EV-SUPPER-BELL],
+          events: [EV-ZONE2-ENTER, EV-MARTA-KITCHEN, EV-STUDY-OPEN, EV-P21-READY, EV-P21, EV-ZONE2-END, EV-ZONE3-ENTER,
+                   EV-EVENING-1, EV-P22, EV-JCONF, EV-SUPPER-BELL, EV-ZONE3-END],
+          give: [IT-SEDIMENT-JAR, IT-IOU, IT-MONEY, IT-FEATHER-2, CL-SIGNS-1, CL-SIGNS-2, CL-PLANS-FR,
+                 CL-SAFE-EMPTY, CL-JULIAN-0030, CL-STUDY-SLAM, CL-SEDIMENT, CL-BELL, CL-BED, CL-GAL-DATES, CL-SAFE-CODE,
+                 CL-SHELF-NO, CL-WORKSHOP-SIGNS, GT-P16, GT-P18, GT-P20, GT-P21, GT-P22, DOC-JUL-DEBTS, DOC-PATH-002] }
+    test_starts:
+      - { <<: *z4, label_key: debug.test.z4_enter }
+
+events:
+  - { id: EV-ZONE4-ENTER,  kind: sequence }     # вход в зону 4 (Zone4.enter): ужин, восемь часов, G-13, автосохранение
+  - { id: EV-SUPPER,       kind: scene }        # сцена ужина: кадр scene_supper, DLG-SUPPER-001…012
+  - { id: EV-AFTER-SUPPER, kind: progression }  # часы бьют восемь: доктор в гостиной, кладовая открыта, калитка в сад
+  - { id: EV-P23,          kind: npc }          # тема CORD.sediment: доктор узнал капли и открыл гостевую
+  - { id: EV-NIGHT1,       kind: scene }        # «Ночь 1»: тёмный холл, полоска света под дверью бильярдной
+  - { id: EV-ZONE4-END,    kind: zone_end }     # после «Ночи 1» — экран «Конец зоны 4»
+
+# Реакции дома зоны 4 (как slice_03 house_reactions; Zone2.reactions читает все списки; одна реакция на вход).
+house_reactions:
+  - { id: Z4-DOC-008, on: enter, vp: VP-DOC-1, when: [has_clue.CL-DROPS-SHORT], lines: [DLG-DOCR-008] }

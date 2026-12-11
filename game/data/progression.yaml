@@ -1015,5 +1015,267 @@ nodes:
         - { line: REACT-JUL02-3, tag: after_errors }
       show_logic: true
       goal_toast: true
+  # ================================================================== ЗОНА 4 «Ужин, доктор, ночь 1»
+  # docs/levels/slice-04-spec.md v0.3, 3 и 11.2. engine: zone: 4 — граф зоны 4 проверяет tools/zone4_data.py
+  #   (порядки «GAL-02 + DOC-01», «CONS-03 + DOC-02», «вперемешку» × 3 уровня; конец ждёт CASE-02 и MAZE-01).
+  #   EV-P23 ставит разговор с доктором (npcs.yaml on_end), Zone4.update (zone4_logic.gd) решает событийные узлы.
+  #   item_gate: true — предметная загадка (CONS-01, GAL-02): проверка «≥ 300» к ней не применяется (6.9).
+  - id: EV-P23
+    zone: 4
+    kind: event
+    location: LOC-LIV
+    requires: { items: [IT-SEDIMENT-JAR], flags: [ev.EV-AFTER-SUPPER] }
+    trigger: { topic: CORD.sediment }
+    unlocks: [GT-P23, CL-DOC-SLEEP]
+    nav: { area: [HINT-NAV-P23-A1], precise: [HINT-NAV-P23-P1] }
+  - id: PZ-CONS-01
+    zone: 4
+    kind: puzzle
+    type: T06
+    screen: door_oil
+    location: LOC-LIV
+    hotspot: HS-LIV-ORANGERY
+    rating: 1
+    mandatory: true
+    loc_class: A
+    item_gate: true
+    requires: { items: [IT-OIL-CAN, IT-POKER], flags: [ev.EV-AFTER-SUPPER] }
+    unlocks: [GT-P11]
+    logic_line: LOGIC-CONS-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: lever_first, easy: FB-CONS01-E1, normal: FB-CONS01-1, hard: FB-CONS01-1 } ]
+    nav: { area: [HINT-NAV-CONS01-A1, HINT-NAV-OIL-A1], precise: [HINT-NAV-CONS01-P1, HINT-NAV-CONS01-P2],
+           ready: HINT-NAV-CONS01-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CONS01-1, tag: clean }
+        - { line: REACT-CONS01-2, tag: story }
+        - { line: REACT-CONS01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      goto: VP-CONS-1
+  - id: PZ-CONS-02
+    zone: 4
+    kind: puzzle
+    type: T07
+    screen: torn_notes
+    location: LOC-CONS
+    hotspot: HS-CONS-PALM
+    rating: 3
+    mandatory: true
+    loc_class: C
+    requires: { all_of: [GT-P11] }
+    reward: { reveal: notes, read: [DOC-CONS-NOTE-A, DOC-CONS-NOTE-B] }
+    unlocks: [CL-CONS-MEETING, DOC-CONS-NOTE-A, DOC-CONS-NOTE-B]
+    logic_line: LOGIC-CONS-02
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: paper, easy: FB-CONS02-E1, normal: FB-CONS02-N1, hard: FB-CONS02-N1 },
+                      { when: edge, easy: FB-CONS02-E2, normal: FB-CONS02-N1, hard: FB-CONS02-N1 } ]
+    nav: { area: [HINT-NAV-CONS02-A1], precise: [HINT-NAV-CONS02-P1, HINT-NAV-CONS02-P2],
+           ready: HINT-NAV-CONS02-R, missing: HINT-NAV-CONS02-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CONS02-1, tag: clean }
+        - { line: REACT-CONS02-2, tag: story }
+        - { line: REACT-CONS02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      question: Q-DOC-NIGHT
+  - id: PZ-DOC-01
+    zone: 4
+    kind: puzzle
+    type: T15
+    screen: dose_journal
+    location: LOC-DOC
+    hotspot: HS-DOC-DESK
+    rating: 3
+    mandatory: false
+    fork: F-II-2
+    loc_class: B
+    requires: { all_of: [GT-P23] }
+    sources: [DOC-CORD-JOURNAL]
+    unlocks: [CL-DROPS-SHORT]
+    bonus_if_second: { doc: DOC-CORD-BLOSSOM }
+    logic_line: LOGIC-DOC-01
+    logic_line_by_level: { hard: LOGIC-DOC-01-H }
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: shortfall, easy: FB-DOC01-E1, normal: FB-DOC01-N1, hard: FB-DOC01-N1 },
+                      { when: dose, easy: FB-DOC01-E2, normal: FB-DOC01-N1, hard: FB-DOC01-N1 } ]
+    nav: { area: [HINT-NAV-DOC01-A1, HINT-NAV-DOC01-A2], precise: [HINT-NAV-DOC01-P1, HINT-NAV-DOC01-P2],
+           ready: HINT-NAV-DOC01-R, missing: HINT-NAV-DOC01-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-DOC01-1, tag: clean }
+        - { line: REACT-DOC01-2, tag: story }
+        - { line: REACT-DOC01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-DOC-02
+    zone: 4
+    kind: puzzle
+    type: T18
+    screen: balance_lock
+    location: LOC-DOC
+    hotspot: HS-DOC-KIT
+    rating: 2
+    mandatory: false
+    fork: F-II-2
+    loc_class: A
+    requires: { all_of: [GT-P23] }
+    sources: [DOC-KIT-TABLE]
+    reward: { reveal: kit, take: manual, read: [DOC-VER-LETTER] }
+    unlocks: [CL-DROPS-SHORT, SNAP-DOC-VIAL, DOC-VER-LETTER]
+    logic_line: LOGIC-DOC-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: tilted, easy: FB-DOC02-E1, normal: FB-DOC02-N1, hard: FB-DOC02-N1 },
+                      { when: dose, easy: FB-DOC02-E2, normal: FB-DOC02-N1, hard: FB-DOC02-N1 } ]
+    nav: { area: [HINT-NAV-DOC02-A1], precise: [HINT-NAV-DOC02-P1, HINT-NAV-DOC02-P2], ready: HINT-NAV-DOC02-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-DOC02-1, tag: clean }
+        - { line: REACT-DOC02-2, tag: story }
+        - { line: REACT-DOC02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # Весы доктора (spec 5.1, 6.5 п. 1): взять одну гирю (выбор из набора); на С — взвесить гирю кукушки. Не загадка
+  #   и не решается: экран выдаёт IT-DOC-WEIGHT (масса — в puzzle_progress PZ-GAL-02) и закрывается.
+  - id: ACT-DOC-SCALES
+    zone: 4
+    kind: action
+    type: T06
+    screen: scales
+    location: LOC-DOC
+    hotspot: HS-DOC-SCALES
+    rating: 1
+    mandatory: false
+    loc_class: A
+    requires: { all_of: [GT-P23] }
+    unlocks: []
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
+    feedback_rules: []
+    on_solved_flow: { show_logic: false, goal_toast: false }
+  - id: PZ-GAL-02
+    zone: 4
+    kind: puzzle
+    type: T06
+    screen: cuckoo
+    location: LOC-GAL
+    hotspot: HS-GAL-CUCKOO
+    rating: 2
+    mandatory: false
+    fork: F-II-1
+    loc_class: A
+    item_gate: true
+    requires: { items: [IT-DOC-WEIGHT] }
+    reward: { reveal: cuckoo, take: manual, read: [DOC-MAZE-LEGEND, DOC-CUCKOO-NOTE], after_line: DLG-CUCKOO-023 }
+    unlocks: [CL-MAZE-LEGEND, DOC-MAZE-LEGEND, DOC-CUCKOO-NOTE]
+    on_solved_line: DLG-CUCKOO-021
+    logic_line: LOGIC-GAL-02
+    logic_line_by_level: { hard: LOGIC-GAL-02-H }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: weight, easy: FB-GAL02-E1, normal: FB-GAL02-N1, hard: FB-GAL02-N1 } ]
+    nav: { area: [HINT-NAV-GAL02-A1, HINT-NAV-GAL02-A2], precise: [HINT-NAV-GAL02-P1, HINT-NAV-GAL02-P2],
+           ready: HINT-NAV-GAL02-R, missing: HINT-NAV-GAL02-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-GAL02-1, tag: clean }
+        - { line: REACT-GAL02-2, tag: story }
+        - { line: REACT-GAL02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-CONS-03
+    zone: 4
+    kind: puzzle
+    type: T04
+    screen: valves
+    location: LOC-CONS
+    hotspot: HS-CONS-PIPES
+    rating: 3
+    mandatory: false
+    fork: F-II-1
+    loc_class: A
+    requires: { all_of: [GT-P11] }
+    sources: [DOC-CONS-SCHEDULE, SNAP-CONS-PIPES]
+    reward: { reveal: pump, take: manual, read: [DOC-GARDEN-BOOK] }
+    unlocks: [CL-MAZE-LEGEND, DOC-GARDEN-BOOK]
+    logic_line: LOGIC-CONS-03
+    logic_line_by_level: { easy: LOGIC-CONS-03-E }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: leak, easy: FB-CONS03-E1, normal: FB-CONS03-N1, hard: FB-CONS03-N1 },
+                      { when: dry, easy: FB-CONS03-E2, normal: FB-CONS03-N1, hard: FB-CONS03-N1 } ]
+    nav: { area: [HINT-NAV-CONS03-A1], precise: [HINT-NAV-CONS03-P1, HINT-NAV-CONS03-P2],
+           ready: HINT-NAV-CONS03-R, missing: HINT-NAV-CONS03-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CONS03-1, tag: clean }
+        - { line: REACT-CONS03-2, tag: story }
+        - { line: REACT-CONS03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MAZE-01
+    zone: 4
+    kind: puzzle
+    type: T14
+    screen: maze_plan
+    location: LOC-GARD
+    hotspot: HS-GARD-PLAN
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-P08], any_of: [[PZ-GAL-02], [PZ-CONS-03]], clues: [CL-MAZE-LEGEND, CL-SIGNS-1, CL-SIGNS-2] }
+    sources: [CL-MAZE-LEGEND, CL-SIGNS-1, CL-SIGNS-2, SNAP-MAZE-PLAN]
+    unlocks: [GT-MAZE]
+    logic_line: LOGIC-MAZE-01
+    logic_line_by_level: { hard: LOGIC-MAZE-01-H }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: dead_end, easy: FB-MAZE01-E1, normal: FB-MAZE01-N1, hard: FB-MAZE01-N1 } ]
+    nav: { area: [HINT-NAV-MAZE01-A1, HINT-NAV-MAZE01-A2], precise: [HINT-NAV-MAZE01-P1, HINT-NAV-MAZE01-P2],
+           ready: HINT-NAV-MAZE01-R, missing: HINT-NAV-MAZE01-M-CUCKOO, missing_cons: HINT-NAV-MAZE01-M-CONS }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MAZE01-1, tag: clean }
+        - { line: REACT-MAZE01-2, tag: story }
+        - { line: REACT-MAZE01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      question: Q-GNOMON
+      goto: VP-MAZE-C
+  - id: PZ-CASE-02
+    zone: 4
+    kind: puzzle
+    type: T20
+    screen: board                         # board on the CASE-01 engine: only «Отчёт Клары» (values PZ-CASE-02)
+    location: NOTEBOOK
+    rating: 3
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [PZ-LIB-01, PZ-JUL-01, EV-JCONF, EV-P23, PZ-CONS-02], any_of: [[PZ-DOC-01], [PZ-DOC-02]] }
+    unlocks: [CL-CASE02]
+    logic_line: LOGIC-CASE-02
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: p1, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
+                      { when: p2, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
+                      { when: p3, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
+                      { when: p4, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
+                      { when: p5, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
+                      { when: verdict, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 } ]
+    nav: { area: [HINT-NAV-CASE02-A1], precise: [HINT-NAV-CASE02-P1],
+           missing: HINT-NAV-CASE02-M-P23, missing_doc: HINT-NAV-CASE02-M-DOC, missing_cons: HINT-NAV-CASE02-M-CONS }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CASE02-1, tag: clean }
+        - { line: REACT-CASE02-2, tag: story }
+        - { line: REACT-CASE02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      chapter: nb.chapter2.title          # the report goes to the notebook as chapter 2
+  - id: EV-NIGHT1
+    zone: 4
+    kind: event
+    location: LOC-HALL
+    requires: { all_of: [PZ-CASE-02, PZ-MAZE-01] }
+    trigger: { npc: MARTHA, dialog: END4 }
+    nav: { precise: [HINT-NAV-END4-P1] }
+    missing_lines: { PZ-MAZE-01: HINT-NAV-END4-M-MAZE, PZ-CASE-02: HINT-NAV-END4-M-CASE }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

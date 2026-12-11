@@ -6,6 +6,20 @@
 patches:
   clock_18:      { when: { all: [ev.EV-EVENING-1, { not: ev.EV-SUPPER-BELL }] }, clock: { values: EV-EVENING-1.clock, shows: "18:00" },
                    note: "часы бьют шесть — вход в зону 3" }
-  clock_19:      { when: ev.EV-SUPPER-BELL, clock: { values: EV-SUPPER-BELL.clock, shows: "19:00" }, note: "колокольчик к ужину" }
+  clock_19:      { when: { all: [ev.EV-SUPPER-BELL, { not: ev.EV-AFTER-SUPPER }] }, clock: { values: EV-SUPPER-BELL.clock, shows: "19:00" },
+                   note: "колокольчик к ужину" }
   libdoor_ajar:  { when: gate.GT-P20, note: "П20: дверь библиотеки открыта ключом из часов — приоткрыта, в щели полоса библиотеки" }
   safe_open:     { when: solved.PZ-STUDY-04, note: "сейф открыт, пустая денежная шкатулка (обе точки кабинета)" }
+  # --- зона 4 (slice-04-spec 5.5, 7.1): часы холла 20 → 21 → 22; двери, открытые по ходу вечера; стол после ужина
+  clock_20:      { when: { all: [ev.EV-AFTER-SUPPER, { not: gate.GT-P11 }, { not: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } }] },
+                   clock: { values: EV-AFTER-SUPPER.clock, shows: "20:00" }, note: "после ужина часы бьют восемь" }
+  clock_21:      { when: { all: [gate.GT-P11, { not: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } }] },
+                   clock: { values: GT-P11.clock, shows: "21:00" }, note: "оранжерея открыта" }
+  clock_22:      { when: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] }, clock: { values: EV-NIGHT1.clock, shows: "22:00" },
+                   note: "доска и лабиринт решены — Марта в холле" }
+  pantry_open:   { when: ev.EV-SUPPER, note: "VP-KIT-1: дверь кладовой открыта, маслёнка на полке у двери (пока не взята)" }
+  orangery_open: { when: gate.GT-P11, note: "VP-LIV-1: дверь оранжереи открыта, в проёме — вид с VP-CONS-1; маслёнка и кочерга у двери" }
+  docdoor_ajar:  { when: gate.GT-P23, note: "VP-GAL-1: дверь доктора приоткрыта, в щели — вид с VP-DOC-1" }
+  gardengate_ajar: { when: gate.GT-P08, note: "VP-ALLEY-1: калитка в сад приоткрыта" }
+  din_after_supper: { when: ev.EV-AFTER-SUPPER, note: "VP-DIN-1: посуда убрана, одна неубранная чашка хозяина; карточки рассадки НЕ стираются (spec 9.7)" }
+

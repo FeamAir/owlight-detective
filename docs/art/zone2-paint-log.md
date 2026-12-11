@@ -518,6 +518,12 @@
 | 510 | 12-11 13:29 | `fal-ai/flux-pro/kontext` | Р10 cu_kit_teapot: плитка как в комнате | 1 | 0.040 | 31.118 | ok → k_tea2/ (1 файл.) |
 | 511 | 12-11 13:34 | `fal-ai/flux-pro/kontext` | Р10 патч сейфа VP-STUDY-2: открытый сейф, шкатулка с поднятой крышкой | 1 | 0.040 | 31.158 | ok → k_safe/ (1 файл.) |
 | 512 | 12-11 13:36 | `fal-ai/flux-pro/v1/fill` | Р10 cu_study_alcove: заполнение (Fill) | 1 | 0.060 | 31.218 | ok → f_alc/ (1 файл.) |
+| 513 | 12-11 13:36 | `fal-ai/flux-pro/kontext/multi` | Р10 cu_study_safe: как в комнате (Kontext multi, образец — перепроекция панорамы) | 1 | 0.040 | 31.258 | ok → k_ssafe/ (1 файл.) |
+| 514 | 12-11 13:36 | `fal-ai/flux-pro/kontext` | Р10 cu_study_safe: материалы как в комнате | 1 | 0.040 | 31.298 | ok → k_ssafe2/ (1 файл.) |
+| 515 | 12-11 13:37 | `fal-ai/flux-pro/kontext` | Р10 патч сейфа VP-STUDY-2: вторая попытка | 1 | 0.040 | 31.338 | ok → k_safe2/ (1 файл.) |
+| 516 | 12-11 13:37 | `fal-ai/flux-pro/kontext` | Р10 cu_study_safe_open: открытый сейф по закрытому | 1 | 0.040 | 31.378 | ok → k_sopen/ (1 файл.) |
+| 517 | 12-11 13:37 | `fal-ai/flux-pro/kontext` | Р10 cu_study_safe_open: шкатулка с поднятой крышкой | 1 | 0.040 | 31.418 | ok → k_sopen2/ (1 файл.) |
+| 518 | 12-11 13:37 | `fal-ai/flux-pro/kontext` | Р10 патч сейфа VP-STUDY-2: шкатулка с поднятой крышкой | 1 | 0.040 | 31.458 | ok → k_safe3/ (1 файл.) |
 
 ## Раунд 1 — эталонная комната «кабинет» (VP-STUDY-1), итог
 
