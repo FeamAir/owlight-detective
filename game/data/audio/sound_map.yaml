@@ -78,7 +78,7 @@ events:
   clock_melody:     { files: [sfx/clock_melody], bus: SFX, volume_db: -1, cooldown_s: 6.0 }
   # зона 4 (звукорежиссёр, 11.12): бой напольных часов холла — глубокий гонг с долгим хвостом. Удар — проба ElevenLabs
   # (assets/audio/drafts/clock_strike_v2.mp3), счёт собран из одного удара (повтора в звуковой системе нет):
-  #   clock_strike_8 — «часы бьют восемь» после ужина (slice_04 enter.sound), 8 ударов через 1,9 с, 18 с;
+  #   clock_strike_8 — «часы бьют восемь» после ужина (slice_04 enter.sound), 8 ударов через 1,5 с, 15 с;
   #   clock_strike_3 — «Ночь 1», кадр тёмного холла (slice_04 end.scene.frames[0].sound), 3 удара через 2,2 с, 9 с.
   # Счёт ударов дублирован текстом: DLG-EVE-010 и DLG-NIGHT1-001 (субтитры) — слух для сюжета не нужен.
   clock_strike_8:   { files: [sfx/clock_strike_8], bus: SFX, volume_db: -1, cooldown_s: 20.0 }
