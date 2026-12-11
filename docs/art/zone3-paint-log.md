@@ -329,6 +329,11 @@
 | 321 | 12-11 13:08 | `fal-ai/flux-pro/kontext` | lib p3: стол выдачи — лампа с зелёным абажуром, раскрытая книга, чистая рамка (Kontext) | 1 | 0.040 | 18.705 | ok → KD/ (1 файл.) |
 | 322 | 12-11 13:15 | `fal-ai/flux-pro/kontext` | lib p3: подвесная лампа 1 — зелёный абажур (Kontext) | 1 | 0.040 | 18.745 | ok → KP0/ (1 файл.) |
 | 323 | 12-11 13:15 | `fal-ai/flux-pro/kontext` | lib p3: подвесная лампа 2 — зелёный абажур (Kontext) | 1 | 0.040 | 18.785 | ok → KP1/ (1 файл.) |
+| 324 | 12-11 13:43 | `fal-ai/flux/dev` | lib p3: текстура runner | 1 | 0.019 | 18.804 | ok → tx_runner/ (1 файл.) |
+| 325 | 12-11 13:43 | `fal-ai/flux/dev` | lib p3: текстура stripes | 1 | 0.025 | 18.829 | ok → tx_stripes/ (1 файл.) |
+| 326 | 12-11 13:43 | `fal-ai/flux/dev` | lib p3: текстура oakboards | 1 | 0.025 | 18.854 | ok → tx_oakboards/ (1 файл.) |
+| 327 | 12-11 13:43 | `fal-ai/flux/dev` | lib p3: текстура flock | 1 | 0.025 | 18.879 | ok → tx_flock/ (1 файл.) |
+| 328 | 12-11 13:43 | `fal-ai/flux/dev` | lib p3: текстура rugcalm | 1 | 0.038 | 18.917 | ok → tx_rugcalm/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 
