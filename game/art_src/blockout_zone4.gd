@@ -241,6 +241,17 @@ func _with(n: Node3D) -> Node3D:
 	return prev
 
 
+## Glass of the evening rooms (orangery, the doctor's window): dark blue, half opaque, no lamp light on it — the
+## lamp-lit interior must not wash the dusk outside into a pale day (QA zone 4 r1 С5).
+func _dusk_glass() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(0.04, 0.06, 0.12, 0.62)
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return m
+
+
 func _mat(c: Color, e: float = 0.0) -> StandardMaterial3D:
 	return b._mat(c, e)
 
@@ -369,7 +380,7 @@ func _doc_room() -> void:
 	# the door to the gallery: casing on the room side, the leaf open 70° into the room (hinge at the north jamb);
 	# the same leaf is seen from the gallery when the patch docdoor_ajar is on (decision 42)
 	_casing2("x", -4.5 - TI * 0.5 - 0.025, -83.0, 1.0, 2.2, BO.WALNUT.darkened(0.2))
-	_leaf2(Vector3(-4.5 - TI * 0.5, F2, -83.5), Vector3(0, 0, 1), Vector3(-1, 0, 0), 70.0, 0.96, 2.18, BO.WALNUT)
+	_leaf2(Vector3(-4.5 - TI * 0.5, F2, -83.5), Vector3(0, 0, 1), Vector3(-1, 0, 0), 100.0, 0.96, 2.18, BO.WALNUT)   # wide open: the room reads through the doorway (QA r1 Н6)
 	# --- HS-DOC-DESK (−13.8; −82.6), 0.78: the open journal, the lamp, pince-nez in its case; no vial (v0.3)
 	var dk := Vector3(-13.8, F2, -82.6)
 	b._table(dk, 1.25, 0.66, 0.78, BO.WALNUT)
@@ -525,7 +536,7 @@ func _leaf2(hinge: Vector3, along: Vector3, into: Vector3, ang: float, w: float,
 	b.obox(c, Vector3(w, h, 0.05), bas, _mat(col), root)
 	if glass:
 		for k in 2:
-			b.obox(c + Vector3(0, -h * 0.22 + k * h * 0.47, 0), Vector3(w - 0.2, h * 0.36, 0.06), bas, b._mat2(H_GLASS, 0.05, 0.9, 0.15, 0.4), root)
+			b.obox(c + Vector3(0, -h * 0.22 + k * h * 0.47, 0), Vector3(w - 0.2, h * 0.36, 0.06), bas, _dusk_glass(), root)
 	else:
 		for k in 2:
 			b.obox(c + Vector3(0, -h * 0.2 + k * h * 0.42, 0), Vector3(w - 0.24, h * 0.34, 0.06), bas, _mat(col.darkened(0.12)), root)
@@ -546,7 +557,7 @@ func _doc_window() -> void:
 		b.obox(Vector3(c, y0 - 0.045, o), Vector3(wd + 0.18, 0.09, 0.05), Basis(), fr)
 		b.obox(Vector3(c - wd * 0.5 - 0.045, (y0 + y1) * 0.5, o), Vector3(0.09, y1 - y0, 0.05), Basis(), fr)
 		b.obox(Vector3(c + wd * 0.5 + 0.045, (y0 + y1) * 0.5, o), Vector3(0.09, y1 - y0, 0.05), Basis(), fr)
-	b.obox(Vector3(c, (y0 + y1) * 0.5, -84.0 + TX * 0.5), Vector3(wd, y1 - y0, 0.02), Basis(), b._mat2(H_GLASS, 0.05, 0.9, 0.0, 0.18))
+	b.obox(Vector3(c, (y0 + y1) * 0.5, -84.0 + TX * 0.5), Vector3(wd, y1 - y0, 0.02), Basis(), _dusk_glass())
 	b.obox(Vector3(c, (y0 + y1) * 0.5, -84.0 + TX * 0.5), Vector3(0.04, y1 - y0, 0.04), Basis(), fr)
 	b.obox(Vector3(c, y0 + (y1 - y0) * 0.6, -84.0 + TX * 0.5), Vector3(wd, 0.04, 0.04), Basis(), fr)
 	b.obox(Vector3(c, y0 - 0.02, -84.0 + TX + 0.08), Vector3(wd + 0.3, 0.04, 0.18), Basis(), _mat(H_FRAME.darkened(0.2)))
@@ -581,7 +592,7 @@ func _orangery() -> void:
 	_casing2("z", bz - 0.02, -7.6, 1.1, 2.3, BO.WALNUT.darkened(0.2), F)
 	# north and east: low brick knee wall, then glass in a cast-iron frame; 6 bays per side (crosscheck DOC-1, GARD-1)
 	var knee := 0.45
-	var gm: StandardMaterial3D = b._mat2(Color("#9FB2B4"), 0.04, 0.9, 0.0, 0.16)
+	var gm: StandardMaterial3D = _dusk_glass()     # QA r1 С5: dusk behind the glass, not a pale day
 	var im := _mat(CAST_IRON)
 	b.box(Vector3(-7.0, F + knee * 0.5, z0 + 0.1), Vector3(5.0, knee, 0.2), BRICK_IN)
 	b.box(Vector3(x1 - 0.1, F + knee * 0.5, -86.5), Vector3(0.2, knee, 5.0), BRICK_IN)
@@ -645,7 +656,8 @@ func _orangery() -> void:
 		var mid := (bs + tip) * 0.5
 		var dd := (tip - bs).normalized()
 		b.obox(mid, Vector3(0.38, 0.01, 1.15), Basis.looking_at(dd, Vector3.UP), _mat(LEAF.lightened(0.05 * (k % 2))))
-	_plate(pt + Vector3(0.0, 0.48, 0.43), 0.0, "9")
+	var f9 := _face_vp(pt, "VP-CONS-1")             # plates turned to the viewpoint (QA r1 Н7: 5 and 9 unreadable)
+	_plate(pt + Vector3(sin(deg_to_rad(f9)) * 0.45, 0.48, -cos(deg_to_rad(f9)) * 0.45), f9, "9")
 	b.anchor("HS-CONS-PALM", pt + Vector3(0, 0.66, 0), ["VP-CONS-1"], 0.42)
 	_accent(pt + Vector3(0, 0.68, 0), 0.4, "VP-CONS-1", 1.0, 1.4, 3.0)
 	# --- HS-CONS-PLANTS: plants 1–9, white enamel plates with large numbers; W shelf 1–4, a fern on a stand 5,
@@ -662,7 +674,7 @@ func _orangery() -> void:
 	var plants := [
 		[shw + Vector3(0, 0.74, -1.05), 90.0, "1"], [shw + Vector3(0, 0.74, -0.35), 90.0, "2"],
 		[shw + Vector3(0, 0.74, 0.35), 90.0, "3"], [shw + Vector3(0, 0.74, 1.05), 90.0, "4"],
-		[Vector3(-8.9, F + 0.55, -84.75), 150.0, "5"],
+		[Vector3(-8.9, F + 0.55, -84.75), _face_vp(Vector3(-8.9, F, -84.75), "VP-CONS-1"), "5"],
 		[shn + Vector3(-0.38, 0.74, 0), 180.0, "6"], [shn + Vector3(0.38, 0.74, 0), 180.0, "7"],
 	]
 	b.box(Vector3(-8.9, F + 0.27, -84.75), Vector3(0.36, 0.54, 0.36), BO.WALNUT.darkened(0.15))              # fern stand
@@ -743,6 +755,12 @@ func _orangery() -> void:
 	b._geo = pl
 	b._omni(Vector3(-7.0, F + 2.2, -86.0), Color("#C8CED8"), 0.12, 7.0, false)        # the dusk through the glass
 	_mark("VP-CONS-1", "VP-LIV-1", Vector2(-7.6, -84.0), F)
+
+
+## Heading (clockwise from north) from p towards a zone 4 viewpoint.
+func _face_vp(p: Vector3, vp: String) -> float:
+	var e: Vector2 = VP4[vp]
+	return fposmod(rad_to_deg(atan2(e.x - p.x, -(e.y - p.z))), 360.0)
 
 
 ## White enamel number plate on a stick facing a heading (numbers 1–9 are fixed: painted, spec 10.2).
@@ -923,7 +941,7 @@ func _plaza() -> void:
 	b._obj = ""
 	b.anchor("HS-MAZE-DIAL", dc + Vector3(0, 1.0, 0), ["VP-MAZE-C"], 0.34)
 	# four statues on pedestals N (moved 2 m east off the axis MAZE-C → chapel door, director), E, S, W; an empty brass medallion on each pedestal, facing the centre
-	var sts := [Vector2(11.0, -114.5), Vector2(14.5, -109.0), Vector2(9.0, -103.5), Vector2(3.5, -109.0)]
+	var sts := [Vector2(11.0, -114.5), Vector2(14.5, -109.0), Vector2(7.0, -103.5), Vector2(3.5, -109.0)]   # N, S off the axis (QA r1 Н4)
 	b._obj = "statues"
 	for i in sts.size():
 		var s: Vector2 = sts[i]
@@ -942,7 +960,7 @@ func _plaza() -> void:
 	b.anchor("HS-MAZE-STATUES", Vector3(14.5, 1.6, -109.0), ["VP-MAZE-C"], 0.7)
 	b.anchor("maze_statue_n", Vector3(11.0, 1.6, -114.5), ["VP-MAZE-C"], 0.7)
 	b.anchor("maze_statue_w", Vector3(3.5, 1.6, -109.0), ["VP-MAZE-C"], 0.7)
-	b.anchor("maze_statue_s", Vector3(9.0, 1.6, -103.5), ["VP-MAZE-C"], 0.7)
+	b.anchor("maze_statue_s", Vector3(7.0, 1.6, -103.5), ["VP-MAZE-C"], 0.7)
 	# the iron gate on the north axis in the outer hedge (see-through: the chapel door is seen from the centre)
 	for k in 9:
 		var gb: MeshInstance3D = b.box(Vector3(9.0 - 0.8 + k * 0.2, 0.95, MZ_Z1), Vector3(0.025, 1.8, 0.025), BO.IRON, 0.0, false)
@@ -1046,6 +1064,14 @@ func _garden_lamps_house() -> void:
 		b.cyl(bl, 0.05, 0.16, BO.LAMP, false, 10).material_override = _mat(BO.LAMP, 2.6)
 		b._omni(bl + Vector3(-0.2, 0.4, 0.0), H_WARM, 1.6, 6.0, false)
 		b._omni(Vector3(-7.0, F + 2.6, -86.5), H_WARM, 0.45, 6.0, false)
+		# QA r1 Н5: from VP-GARD-1 the lit orangery must read at phone size — the whole glass glows warm (a soft
+		# warm volume just inside the panes), not only the lamp (0.66° before)
+		var gl := StandardMaterial3D.new()
+		gl.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		gl.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		gl.albedo_color = Color(1.0, 0.72, 0.38, 0.55)
+		gl.cull_mode = BaseMaterial3D.CULL_DISABLED
+		b.obox(Vector3(-7.0, F + 1.45, -86.5), Vector3(4.7, 2.5, 4.7), Basis(), gl)
 		b.patch_end()
 
 
@@ -1084,7 +1110,20 @@ func _old_points() -> void:
 		_add_list_meta(n, "hide_for", ["state:docdoor_ajar", "VP-DOC-1"])
 	if _want_patch("docdoor_ajar"):
 		b.patch_begin("docdoor_ajar", ["VP-GAL-1"], [], ["doc"])
+		# QA r1 Н6: the doctor's room seen through the doorway must read — the lamps of the room light its east part
+		b._omni(Vector3(-6.2, F2 + 1.9, -82.4), H_WARM, 1.4, 4.5, false)
+		b._omni(Vector3(-7.5, F2 + 1.2, -80.5), H_WARM, 0.8, 4.0, false)
 		b.patch_end()
+	# QA r1 Н6: the locked-door zone sits on the keyhole, not over the whole narrow door (the mark → room is below it)
+	var dd := b.get_node("Anchors").get_node_or_null("HS-GAL-DOCDOOR") if b.has_node("Anchors") else null
+	if dd == null:
+		for c in _all_nodes(b, []):
+			if c is Marker3D and str(c.get_meta("id", "")) == "HS-GAL-DOCDOOR":
+				dd = c
+				break
+	if dd:
+		(dd as Node3D).position = Vector3(-4.4, F2 + 1.02, -82.62)
+		dd.set_meta("radius", 0.26)
 	_mark("VP-GAL-1", "VP-DOC-1", Vector2(-4.5, -83.0), F2)
 	# --- VP-KIT-1: the pantry door open, the oil can on the shelf by the door (layer IT-OIL-CAN on cu_kit_pantry)
 	var kit: Node3D = b._room("kit")
@@ -1118,8 +1157,13 @@ func _old_points() -> void:
 	# --- VP-DIN-1: after supper — the host's cup left at the head of the table (cards stay, 9.7)
 	if _want_patch("din_after_supper"):
 		b._room("din")
-		b.patch_begin("din_after_supper", ["VP-DIN-1"], [])
-		var cp := Vector3(-11.6, F + 0.765, -75.1)
+		b.patch_begin("din_after_supper", ["VP-DIN-1"], ["cu_din_cards"])
+		# QA r1 С5: the crockery of the painted table is cleared — a bare, freshly wiped table top over the whole
+		# table (a shade lighter than the painted wood, so the layer covers the table; the artist paints over it),
+		# the place cards stay (9.7, they stand above it), the host's cup is left
+		var tt := Vector3(-9.8, F + 0.769, -75.1)
+		b.box(tt, Vector3(4.16, 0.008, 1.06), Color("#4A3A2C"), 0.0, false)
+		var cp := Vector3(-11.6, F + 0.773, -75.1)
 		b.cyl(cp, 0.085, 0.012, BO.IVORY.darkened(0.05), false, 18)
 		b.cyl(cp + Vector3(0, 0.012, 0), 0.045, 0.085, BO.IVORY, false, 18, 0.06)
 		b.patch_end()
