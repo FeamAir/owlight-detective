@@ -1317,7 +1317,8 @@ func _closeups() -> void:
 	var sc := Vector3(-7.0, F2, -79.0)
 	_cu("cu_doc_scales", sc + Vector3(-0.4, 1.35, -0.8), sc + Vector3(0.1, 0.92, 0), 34.0, ["doc"], "VP-DOC-1")
 	var ac := Vector3(-11.5, F2, -78.6)
-	_cu("cu_doc_bag", ac + Vector3(0.1, 1.25, -0.95), ac + Vector3(0, 0.62, -0.08), 36.0, ["doc"], "VP-DOC-1")
+	_cu("cu_doc_bag", ac + Vector3(0.1, 1.25, -0.95), ac + Vector3(0, 0.62, -0.08), 36.0, ["doc"], "VP-DOC-1",
+		{"pos": ac + Vector3(0.6, 1.6, -0.9), "target": ac + Vector3(0, 0.6, -0.05), "color": Color("#FFE6C0"), "energy": 3.0, "angle": 22.0})
 	_cu("cu_doc_window", Vector3(-9.8, F2 + 1.6, -82.6), Vector3(-8.5, F2 - 0.6, -95.0), 50.0, ["doc", "orangery", "salon", "garden"], "VP-DOC-1")
 	var pt := Vector3(-8.6, F, -88.2)
 	_cu("cu_cons_palm", pt + Vector3(0.9, 1.6, 0.8), pt + Vector3(0, 0.66, 0), 44.0, ["orangery"], "VP-CONS-1")
