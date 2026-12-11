@@ -2635,7 +2635,9 @@ func _billiard() -> void:
 	# the table (zone 2 painted the DIN-1 gap with this one: centre z −67.5, 1.4 × 2.6 — kept, see the report)
 	_obj = "table"
 	box(Vector3(-12.3, F + 0.4, -67.5), Vector3(1.4, 0.8, 2.6), BAIZE)
-	box(Vector3(-12.3, F + 0.82, -67.5), Vector3(1.56, 0.05, 2.76), WALNUT, 0.0, false)              # rails
+	for sx in [-1.0, 1.0]:                                                                             # rails (the cloth stays green)
+		box(Vector3(-12.3 + sx * 0.74, F + 0.83, -67.5), Vector3(0.08, 0.06, 2.76), WALNUT, 0.0, false)
+		box(Vector3(-12.3, F + 0.83, -67.5 + sx * 1.34), Vector3(1.56, 0.06, 0.08), WALNUT, 0.0, false)
 	for p in [Vector2(-13.05, -68.85), Vector2(-11.55, -68.85), Vector2(-13.05, -67.5), Vector2(-11.55, -67.5),
 			Vector2(-13.05, -66.15), Vector2(-11.55, -66.15)]:
 		cyl(Vector3(p.x, F + 0.78, p.y), 0.06, 0.06, Color("#151515"), false, 10)                  # pockets
@@ -2648,6 +2650,7 @@ func _billiard() -> void:
 	_lamp_shade(Vector3(-12.3, F + 1.9, -67.5), Vector3(0.5, 0.12, 0.9), 2.4)
 	_omni(Vector3(-12.3, F + 1.8, -69.5), WARM, 1.2, 5.0, false)
 	_omni(Vector3(-12.3, F + 1.6, -65.5), WARM, 0.7, 5.0, false)
+	_spot(Vector3(-12.3, F + 1.84, -67.5), Vector3(-12.3, F + 0.8, -67.5), WARM, 4.0, 60.0, true, 3.0)   # the lamp on the cloth
 	anchor("HS-BIL-TABLE", Vector3(-12.3, F + 0.9, -67.5), ["VP-BIL-1"], 1.2)
 	# the score board (E wall): frame, 6 brass strings with beads (the beads are the layer), the rules plaque
 	var bx := -9.5 - TI * 0.5 - 0.03
@@ -2673,6 +2676,7 @@ func _billiard() -> void:
 		cyl(Vector3(rx + 0.2, F + 0.08 + k * 0.08, -66.6), 0.2, 0.07, BRASS.darkened(0.25 + k * 0.05), false, 18)
 	_obj = ""
 	anchor("HS-BIL-RACK", Vector3(rx + 0.2, F + 0.8, -66.6), ["VP-BIL-1"], 0.8)
+	_spot(Vector3(rx + 1.4, F + 2.4, -66.6), Vector3(rx + 0.1, F + 0.7, -66.6), WARM, 3.0, 35.0, false, 3.5)
 	# side table with a deck and an ashtray («life», no touch)
 	_table(Vector3(-10.2, F, -63.6), 0.5, 0.5, 0.7, WALNUT)
 	box(Vector3(-10.2, F + 0.72, -63.6), Vector3(0.09, 0.03, 0.06), Color("#7A2E2A"), 0.0, false)
@@ -2839,6 +2843,7 @@ func _gallery() -> void:
 	box(Vector3(0, F2 + 0.8, tz + 0.03), Vector3(0.36, 0.09, 0.015), BRASS.darkened(0.3), 0.0, false)
 	_obj = ""
 	_lamp_shade(Vector3(0, F2 + 2.95, tz + 0.2), Vector3(0.5, 0.05, 0.08), 1.6)
+	_spot(Vector3(0, F2 + 2.9, tz + 0.5), Vector3(0, F2 + 1.8, tz), WARM, 3.5, 40.0, false, 3.0)          # the picture light
 	anchor("HS-GAL-TARN", Vector3(0, F2 + 1.8, tz + 0.08), ["VP-GAL-1"], 0.8)
 	# the attic hatch in the ceiling (−1.0; −83.2), 0.8 m
 	_obj = "hatch"
@@ -2860,6 +2865,7 @@ func _gallery() -> void:
 			box(Vector3(cx - 0.14, F2 + 1.36, zz), Vector3(0.02, 0.04, 0.02), IRON, 0.0, false)   # the empty hook
 	_obj = ""
 	anchor("HS-GAL-CUCKOO", Vector3(cx - 0.14, F2 + 1.7, -77.4), ["VP-GAL-1"], 0.45)
+	_spot(Vector3(cx - 1.2, F2 + 2.6, -77.4), Vector3(cx, F2 + 1.6, -77.4), WARM, 3.0, 35.0, false, 3.5)
 	# Julian's bench under the middle facade window (5.2)
 	box(Vector3(0, F2 + 0.23, -72.5), Vector3(1.4, 0.46, 0.42), WALNUT, 0.0, true)
 	box(Vector3(0, F2 + 0.47, -72.5), Vector3(1.4, 0.04, 0.42), Color("#5A2C24"), 0.0, false)
@@ -2899,8 +2905,9 @@ func _julian_room() -> void:
 	var st := Vector3(-12.2, F2, -73.4)
 	_obj = "stand"
 	cyl(st, 0.015, 1.1, IRON, false, 6)
-	box(st + Vector3(0, 1.18, 0), Vector3(0.5, 0.36, 0.02), IRON, 55.0, false)
-	box(st + Vector3(0.01, 1.19, 0.01), Vector3(0.46, 0.32, 0.005), PAPER, 55.0, false)
+	box(st + Vector3(0, 1.18, 0), Vector3(0.5, 0.36, 0.02), IRON, 124.0, false)                 # the score faces VP-JUL-1
+	box(st + Vector3(0.013, 1.19, -0.009), Vector3(0.46, 0.32, 0.005), PAPER, 124.0, false)
+	_spot(st + Vector3(1.0, 1.9, -0.7), st + Vector3(0, 1.18, 0), WARM, 2.5, 35.0, false, 2.5)
 	_obj = ""
 	anchor("HS-JUL-STAND", st + Vector3(0, 1.18, 0), ["VP-JUL-1"], 0.35)
 	# the bed along the N wall (head to the east), the bench at its foot with the toy metallophone

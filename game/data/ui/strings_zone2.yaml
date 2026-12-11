@@ -449,6 +449,7 @@ strings:
   vp.VP-HALL-1:           { ru: "Холл", en: "The hall" }
   vp.VP-CORR-1:           { ru: "Восточный коридор", en: "East corridor" }
   vp.VP-LIV-1:            { ru: "Гостиная: камин", en: "Drawing room: fireplace" }
+  vp.VP-LIV-2:            { ru: "Гостиная: у окна", en: "Drawing room: window" }
   vp.VP-DIN-1:            { ru: "Столовая", en: "Dining room" }
   vp.VP-KIT-1:            { ru: "Кухня", en: "Kitchen" }
   vp.VP-STUDY-1:          { ru: "Кабинет: стол", en: "Study: desk" }
@@ -456,6 +457,8 @@ strings:
   exit.to_hall:           { ru: "В холл", en: "To the hall" }
   exit.to_corr:           { ru: "В восточный коридор", en: "To the east corridor" }
   exit.to_living:         { ru: "В гостиную", en: "To the drawing room" }
+  exit.to_window:         { ru: "К окну", en: "To the window" }
+  exit.to_fireplace:      { ru: "К камину", en: "To the fireplace" }
   exit.to_dining:         { ru: "В столовую", en: "To the dining room" }
   exit.to_kitchen:        { ru: "На кухню", en: "To the kitchen" }
   exit.to_study:          { ru: "В кабинет", en: "To the study" }

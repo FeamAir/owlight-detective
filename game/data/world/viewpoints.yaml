@@ -190,7 +190,7 @@ viewpoints:
     interior: true
     first_entry_line: DLG-LIB-001
     exits:
-      - { to: VP-HALL-1, yaw: 29.9, pitch: -24.2, icon: door, label_key: exit.to_hall }
+      - { to: VP-HALL-1, yaw: 29.9, pitch: -24.2, icon: door, label_key: exit.to_hall, bend: true }   # the door is in the NE corner, the hall beyond it
     hotspots: [HS-LIB-CASES-N, HS-LIB-CASES-E, HS-LIB-CASES-S, HS-LIB-CASE-12, HS-LIB-DESK, HS-LIB-LECTERN]
   - id: VP-GAL-1
     location: LOC-GAL
@@ -198,10 +198,10 @@ viewpoints:
     entry_yaw: 0
     entry_from: {VP-HALL-1: {yaw: 0}, VP-JUL-1: {yaw: 120}}
     interior: true
-    first_entry_line: DLG-GAL-001
+    first_entry_line: DLG-EVE-002           # first climb (texts 74); DLG-GAL-001 — reaction Z3-GAL-001 after it
     exits:
-      - { to: VP-HALL-1, yaw: 151.1, pitch: -24.2, icon: stairs, label_key: exit.downstairs }
-      - { to: VP-JUL-1, yaw: 306.9, pitch: -24.2, icon: door, label_key: exit.to_julian, gate: GT-P22,
+      - { to: VP-HALL-1, yaw: 151.1, pitch: -24.2, icon: stairs, label_key: exit.downstairs, bend: true }   # the stair opening
+      - { to: VP-JUL-1, yaw: 306.9, pitch: -24.2, icon: door, label_key: exit.to_julian, gate: GT-P22, bend: true,
           on_locked: {door: {consumes: true, gate: GT-P22, item: IT-JUL-KEY, to: VP-JUL-1,
                              else: {lines: [DLG-JULDOOR-001, DLG-JULDOOR-001B, DLG-JULDOOR-001C]}}} }
     hotspots: [HS-GAL-WALL, HS-GAL-BOX, HS-GAL-TARN, HS-GAL-HATCH, HS-GAL-CUCKOO, HS-GAL-DOCDOOR, HS-GAL-IDADOOR,
@@ -213,7 +213,7 @@ viewpoints:
     interior: true
     first_entry_line: DLG-JULR-001
     exits:
-      - { to: VP-GAL-1, yaw: 197.1, pitch: -24.2, icon: door, label_key: exit.to_gallery }
+      - { to: VP-GAL-1, yaw: 197.1, pitch: -24.2, icon: door, label_key: exit.to_gallery, bend: true }
     hotspots: [HS-JUL-CASE, HS-JUL-STAND, HS-JUL-METAL, HS-JUL-DESK]
   - id: VP-BIL-1
     location: LOC-BIL
@@ -222,5 +222,5 @@ viewpoints:
     interior: true
     first_entry_line: DLG-BIL-001
     exits:
-      - { to: VP-DIN-1, yaw: 359.2, pitch: -4.2, icon: door, label_key: exit.to_dining, mark: { dyaw: 7 } }   # right of Julian (NW corner)
+      - { to: VP-DIN-1, yaw: 359.2, pitch: -4.2, icon: door, label_key: exit.to_dining, mark: { dyaw: 7, dpitch: 4 }, bend: true }   # right of Julian (NW corner)
     hotspots: [HS-BIL-TABLE, HS-BIL-BOARD, HS-BIL-RACK]

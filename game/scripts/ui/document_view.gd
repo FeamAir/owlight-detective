@@ -68,6 +68,10 @@ static func doc_text(id: String) -> String:
 	var lvl: String = Game.state.difficulty if Game.state else "hard"
 	if str(d.get("builder", "")) == "ledger":         # zone 2: Martha's book — numbers from values (13.4 v2.1)
 		out = LedgerText.book_page(kit02_values(), lvl, _tr)
+	elif str(d.get("builder", "")) == "loanbook":    # zone 3: the loan book of the library — rows from values (spec 6.2)
+		out = Zone3.loanbook_text(Game.data, lvl, _tr)
+	elif d.has("text_by_level_keys"):                 # zone 3: a key per level (the lid note of the gallery box)
+		out = Game.t(str(d["text_by_level_keys"].get(lvl, d.get("text", ""))), doc_params())
 	elif d.has("line"):
 		out = Game.line(d["line"])
 	elif d.has("text_by_level"):

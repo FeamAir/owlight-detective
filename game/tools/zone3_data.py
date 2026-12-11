@@ -288,6 +288,8 @@ def gen_bil02(seed: int, answers: dict) -> dict:
 def extend_load(d: dict, rep, data_dir: Path) -> None:
     sl3 = _load(data_dir, "slices/slice_03.yaml") or {}
     d["slice3"] = sl3.get("slice", {})
+    if sl3.get("house_reactions"):
+        d["slice3"]["house_reactions"] = sl3["house_reactions"]     # Zone2.reactions reads slice2 + slice3
     for ev in sl3.get("events", []) or []:
         have = d["events"].get(ev["id"])
         if have is None:
@@ -635,6 +637,15 @@ def check_graph3(d, rep) -> dict:
         "mixed": ["PZ-GAL-01", "PZ-BIL-01", "PZ-LIB-04", "PZ-STUDY-04", "PZ-LIB-01", "EV-P22", "PZ-LIB-02",
                   "PZ-JUL-01", "PZ-LIB-03", "EV-JCONF", "PZ-BIL-02", "PZ-JUL-02"],
     }
+    # doors that open with an item (viewpoints.yaml exit on_locked.door: Julian's door — IT-JUL-KEY → GT-P22)
+    doors = []
+    for vid, vp in d["viewpoints"].items():
+        if not zone3_vp(d, vid):
+            continue
+        for ex in vp.get("exits", []) or []:
+            door = (ex.get("on_locked") or {}).get("door") or {}
+            if door.get("item") and door.get("gate"):
+                doors.append((door["item"], door["gate"]))
     states = 0
     max_front = 0
     for lvl in LEVELS:
@@ -657,6 +668,10 @@ def check_graph3(d, rep) -> dict:
                     have.add(u)
                 for g in (nodes[n].get("gives") or []):
                     have.add(g)
+                for item, gate in doors:
+                    if item in have:
+                        have.add("gate." + gate)
+                        have.add(gate)
                 bell = nodes.get("EV-SUPPER-BELL", {})
                 if "ev.EV-SUPPER-BELL" not in have and _req3(bell, have):
                     have.add("ev.EV-SUPPER-BELL")

@@ -16,11 +16,11 @@ cu_bil_table:
     board: {x: 0.0, y: 0.0, w: 0.0988, h: 0.3819}
     rack: {x: 0.7719, y: 0.1361, w: 0.1769, h: 0.6083}
     rules: {x: 0.1525, y: 0.1056, w: 0.0375, h: 0.1194, small: true}
-    table: {x: 0.1187, y: 0.3778, w: 0.7625, h: 0.6222}
+    table: {x: 0.1125, y: 0.3736, w: 0.775, h: 0.6264}
 cu_bil_table_s:
   size: [1600, 720]
   zones:
-    table: {x: 0.1187, y: 0.3778, w: 0.7625, h: 0.6222}
+    table: {x: 0.1125, y: 0.3736, w: 0.775, h: 0.6264}
 cu_corr_felixdoor:
   size: [1600, 720]
   zones:
@@ -152,7 +152,7 @@ cu_jul_metal:
 cu_jul_stand:
   size: [1600, 720]
   zones:
-    stand: {x: 0.3225, y: 0.2222, w: 0.3531, h: 0.7778}
+    stand: {x: 0.4419, y: 0.1903, w: 0.1556, h: 0.8097}
 cu_kit_bellboard:
   size: [1600, 720]
   zones:

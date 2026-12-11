@@ -1832,6 +1832,8 @@ AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_ope
                 "train_whistle", "car_drive_away",
                 # zone 2: door before DLG-FELIX (npcs.yaml sound_before), wiring_screen, hotspots.yaml, clockwork_screen
                 "door_secretary", "bell_ring", "bell_ring_far", "clock_melody",
+                # zone 3: the supper bell (progression EV-SUPPER-BELL sound, Zone3.update)
+                "supper_bell",
                 # v2.0: Clara knocks (explore_screen.knock, hotspots/npcs knock: true)
                 "door_knock")
 

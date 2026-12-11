@@ -112,9 +112,9 @@ func test_barrel_branch_reaches_both_ends_on_every_level() -> void:
 		st.give("IT-LIB-KEY")
 		st.vp = "VP-HALL-1"
 		var stairs := Interactions.tap_hotspot(st, "HS-HALL-STAIRS")
-		check(str(stairs["kind"]).begins_with("zone_end"), "%s: the stairs end the zone: %s" % [lvl, stairs["kind"]])
+		eq(stairs["kind"], "zone3_enter", "%s: the stairs end the zone (into zone 3)" % lvl)
 		var lib := Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")
-		check(str(lib["kind"]).begins_with("zone_end"), "%s: the library ends the zone: %s" % [lvl, lib["kind"]])
+		eq([lib["kind"], lib["to"]], ["door_open", "VP-LIB-1"], "%s: the library opens with the key" % lvl)
 
 
 ## Section 4 (save): leaving in the middle of the entry scene and loading the save — the scene is finished, Clara is at the

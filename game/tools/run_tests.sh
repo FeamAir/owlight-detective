@@ -26,6 +26,9 @@ python3 "$GAME_DIR/tools/test_pano_qa.py" 2>&1 | tail -3
 echo "== tools: data_build — PZ-KIT-02 documents from values (tools/test_data_build_kit02.py)"
 python3 "$GAME_DIR/tools/test_data_build_kit02.py" 2>&1 | tail -3
 
+echo "== tools: zone 3 solvers — spec examples and unique answers (tools/test_zone3_solvers.py)"
+python3 "$GAME_DIR/tools/test_zone3_solvers.py" 2>&1 | tail -3
+
 echo "== import"
 "$GODOT" --headless --path "$GAME_DIR" --import >"$LOG_DIR/import.log" 2>&1 || { cat "$LOG_DIR/import.log"; exit 1; }
 
@@ -46,6 +49,7 @@ run() {   # name, script
 run unit res://tests/run_tests.gd
 run smoke res://tests/smoke_ui.gd
 run smoke2 res://tests/smoke_zone2.gd     # zone 2: the real screens of the house (slice-02-spec 10.1)
+run smoke3 res://tests/smoke_zone3.gd     # zone 3: the evening to «Конец зоны 3» on every level (slice-03-spec, decision 55)
 
 if [ "$fail" -ne 0 ]; then
   echo "TESTS FAILED"

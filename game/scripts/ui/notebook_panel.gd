@@ -146,7 +146,7 @@ func _clues() -> void:
 static func clue_card(id: String) -> Array:
 	var out: Array = []
 	var c := Game.data.clue(id)
-	out.append(["title", Game.t(str(c.get("text", id)), c.get("params", {})), UiKit.FONT_SUB, UiKit.WALNUT])
+	out.append(["title", Game.t(Zone3.clue_text_key(Game.state, id), c.get("params", {})), UiKit.FONT_SUB, UiKit.WALNUT])
 	var key := "nb.clue." + id.to_lower().replace("-", "_").replace("cl_", "cl_")
 	var params: Dictionary = {}
 	for k in ["rain_start", "rain_end", "gate_night"]:
@@ -160,6 +160,10 @@ static func clue_card(id: String) -> Array:
 		var k: String = key + "." + str(f[0])
 		if f[0] == "where" and params.get("where_key", "") == "pot" and Game.data.raw.get("strings", {}).has(k + "_pot"):
 			k += "_pot"
+		# zone 3: the thought changes with a later text (CL-WORKSHOP-SIGNS after DOC-PATH-002 — .thought2)
+		if f[0] == "thought" and Zone3.clue_text_key(Game.state, id) != str(c.get("text", id)) \
+				and Game.data.raw.get("strings", {}).has(k + "2"):
+			k += "2"
 		if Game.data.raw.get("strings", {}).has(k):
 			out.append([f[0], "%s: %s" % [Game.t(str(f[1])), Game.t(k, params)], UiKit.FONT_UI - 6,
 				UiKit.INK.lightened(0.25) if f[0] == "thought" else UiKit.INK])
@@ -312,7 +316,7 @@ func _list(rows: Array) -> void:
 func _clue_text(id: String) -> String:
 	var c := Game.data.clue(id)
 	var params: Dictionary = c.get("params", {})
-	return Game.t(c.get("text", id), params)
+	return Game.t(Zone3.clue_text_key(Game.state, id), params)
 
 
 func _case() -> void:

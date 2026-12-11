@@ -917,7 +917,7 @@ nodes:
     location: LOC-GAL
     requires: { items: [IT-IOU] }
     trigger: { topic: JULIAN.iou }
-    unlocks: [IT-JUL-KEY, GT-P22]
+    unlocks: [IT-JUL-KEY]                 # GT-P22 — the door with the key (viewpoints.yaml GAL→JUL on_locked.door)
     nav: { area: [HINT-NAV-P22-A1], precise: [HINT-NAV-P22-P1] }
   - id: PZ-JUL-01
     zone: 3

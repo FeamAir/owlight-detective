@@ -20,7 +20,8 @@ static func in_house(st: GameState) -> bool:
 ## A zone of the house (its viewpoint is in a location of zone 2).
 static func house_hotspot(data: GameData, hs_id: String) -> bool:
 	var vp := data.viewpoint(str(data.hotspot(hs_id).get("vp", "")))
-	return str(vp.get("location", "")) in Array(slice2(data).get("locations", []))
+	var loc := str(vp.get("location", ""))
+	return loc in Array(slice2(data).get("locations", [])) or loc in Array(Zone3.slice3(data).get("locations", []))
 
 
 # ------------------------------------------------------------ zone kinds (Interactions.tap_hotspot)
@@ -42,7 +43,10 @@ static func tap_kind(st: GameState, hs_id: String, a: Dictionary, res: Dictionar
 			return true
 		"zone_end":
 			if st.cond_ok(a.get("requires")):
-				if end_ready(st):
+				if end_ready(st) and not Zone3.handoff(st.data).is_empty():
+					# decision 55 / slice-03-spec 2.1: the continuous game — zone 3 begins at this door (no end screen)
+					Zone3.enter(st, hs_id, res)
+				elif end_ready(st):
 					zone_end(st, hs_id, res)
 				else:
 					# v2.0-B.3: this door is open, the other branch is not done — one line, the door stays shut
@@ -57,6 +61,7 @@ static func tap_kind(st: GameState, hs_id: String, a: Dictionary, res: Dictionar
 			if st.cond_ok(a.get("when")):
 				res["kind"] = "talk"
 				res["dialog"] = str(a.get("dialog", ""))
+				res["npc"] = str(a.get("npc", "FELIX"))      # zone 3: Ida behind the guest-room door
 				res["knock"] = bool(a.get("knock", false))
 			else:
 				res["kind"] = "locked"
@@ -216,7 +221,7 @@ static func finish_zone(st: GameState) -> void:
 ## cards), EV-P21-READY (STUDY-02 + CASE-01). Returns {given: [ids], lines: [line ids]}. `from` — the zone just tapped
 ## ("HS-ALLEY-BARREL": the barrel line DLG-ALLEY-003B was already said instead of ALLEY-003).
 static func update(st: GameState, from: String = "") -> Dictionary:
-	var out := {"given": [], "lines": []}
+	var out := {"given": [], "lines": [], "sound": ""}
 	var cl := st.data.clue("CL-BARREL")
 	if not cl.is_empty() and not st.clues.has("CL-BARREL") and st.has("seen.alley_barrel") \
 			and st.documents.has("DOC-MARTHA-LEDGER"):
@@ -232,6 +237,10 @@ static func update(st: GameState, from: String = "") -> Dictionary:
 	var ready := st.data.node("EV-P21-READY")
 	if not ready.is_empty() and not st.has("ev.EV-P21-READY") and st.requirements_met(ready):
 		st.set_flag("ev.EV-P21-READY")
+	var z3 := Zone3.update(st)          # zone 3: the key after П22, the slammed door, the supper bell
+	out["given"].append_array(z3["given"])
+	out["lines"].append_array(z3["lines"])
+	out["sound"] = z3["sound"]
 	return out
 
 
@@ -316,7 +325,7 @@ static func reactions(st: GameState, on: String, key: String) -> Dictionary:
 	var out := {"lines": [], "toasts": []}
 	if on == "enter":
 		st.line_cycle["enter." + key] = int(st.line_cycle.get("enter." + key, 0)) + 1
-	for r in slice2(st.data).get("house_reactions", []):
+	for r in Array(slice2(st.data).get("house_reactions", [])) + Array(Zone3.slice3(st.data).get("house_reactions", [])):
 		if str(r.get("on", "")) != on or st.has("hook." + str(r["id"])):
 			continue
 		var k := str(r.get({"enter": "vp", "talk": "npc", "solved": "pz", "tap": "hotspot"}.get(on, "vp"), ""))

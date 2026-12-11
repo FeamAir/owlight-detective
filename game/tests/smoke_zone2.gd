@@ -3,7 +3,7 @@ extends SceneTree
 ##   1. normal, «порядок 1»: the front door with the key → the entry scene → the study door, Felix → STUDY-02 → the
 ##      kitchen (KIT-01, the jar) → STUDY-01 at the teapot → the drawing room (LIV-01, the mirror, the album, LIV-02,
 ##      LIV-03) → STUDY-03 → DIN-01 → HALL-01 → the board CASE-01 from the notebook → П21 → the stairs (the confirm
-##      card, «Остаться») → KIT-02 → the library → «Конец зоны 2» → the save;
+##      into zone 3 (decision 55: no end screen) → KIT-02 → the library with the key → the save;
 ##   2. easy and hard: every one of the 11 puzzle screens with one typical mistake and its reaction, then solved.
 ##   headless:     godot --headless --path game -s res://tests/smoke_zone2.gd
 ##   screenshots:  xvfb-run -a godot --path game --rendering-driver opengl3 --resolution 1600x720 -s res://tests/smoke_zone2.gd -- --shots=/abs/dir
@@ -682,27 +682,28 @@ func _full_path_normal() -> void:
 	NpcLogic.open_dialog(_g.state, "HALL")
 	NpcLogic.finish_topic(_g.state, "HALL", "VERONICA.notstroll")
 	_expect(_g.state.has("ev.EV-P21"), "EV-P21")
-	# the stairs: KIT-02 not solved → the confirm card; «Остаться»
+	# decision 55 (slice-03-spec 2.1): the stairs hand over to zone 3 — no confirm card, no «Конец зоны 2» screen;
+	# the clock strikes six, Clara goes up to the gallery
 	await _tap_hs(ex, "HS-HALL-STAIRS")
-	_expect(ex.has_overlay(), "the confirm card «Остались нерешённые загадки»")
-	await _shot("end2_confirm")
-	await _close_overlays(ex)
-	for vp in ["VP-DIN-1", "VP-KIT-1"]:
+	await create_timer(0.9).timeout
+	await _skip_scenes(ex)
+	_expect(main._screen == ex and not ex.has_overlay(), "the stairs: no end screen, no confirm card")
+	_expect(_g.state.vp == "VP-GAL-1" and _g.state.has("ev.EV-ZONE2-END") and _g.state.has("ev.EV-ZONE3-ENTER"),
+		"the stairs lead into zone 3 (%s)" % _g.state.vp)
+	await _shot("zone3_gallery")
+	# a zone-2 bonus can still be played in the evening
+	for vp in ["VP-HALL-1", "VP-DIN-1", "VP-KIT-1"]:
 		await _move(ex, vp)
 	await _solve(ex, "PZ-KIT-02", _kit02, _kit02_wrong)
 	for vp in ["VP-DIN-1", "VP-HALL-1"]:
 		await _move(ex, vp)
 	await _tap_hs(ex, "HS-HALL-LIBDOOR")
-	for i in 100:
-		if main._screen != ex:
-			break
-		await create_timer(0.05).timeout
-	await _frames(5)
-	var end: Node = main._screen
-	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen2", "«Конец зоны 2»")
-	await _shot("end2")
-	_expect(Zone2.end_stats(_g.state)["puzzles"] == 10, "10 of 10 puzzles (STUDY-01 is an action)")
-	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE2-END"), "the save after the end")
+	await create_timer(0.9).timeout
+	await _skip_scenes(ex)
+	_expect(_g.state.vp == "VP-LIB-1" and _g.state.gate_open("GT-P20") and not _g.state.inventory.has("IT-LIB-KEY"),
+		"the library opens with the key (%s)" % _g.state.vp)
+	_expect(Zone2.end_stats(_g.state)["puzzles"] == 10, "10 of 10 puzzles of zone 2 (STUDY-01 is an action)")
+	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE2-END") and _g.state.vp == "VP-LIB-1", "the save in zone 3")
 
 
 ## Every puzzle screen on a level with one typical mistake (spec 5.x tables), from a prepared state.

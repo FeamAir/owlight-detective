@@ -1,0 +1,31 @@
+# ЗАГЛУШКИ реплик зоны 3 (программист, шаг 2 решения 55): в slice-03-texts v1.1 нет строк запертой двери Юлиана до П22
+# (spec 4.3: GAL-1 ↔ JUL-1 «после П22»). Сценарист заменит текстом в slice-03-texts — настоящая строка с тем же ID
+# заглушку перекрывает (data_build предупредит, что заглушку можно удалить).
+lines:
+  - line_id: DLG-JULDOOR-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: draft
+    text_ru: Заперто. Это комната Юлиана.
+    text_en: Locked. This is Julian's room.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JULDOOR-001B
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: draft
+    text_ru: Без ключа — никак.
+    text_en: Not without the key.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JULDOOR-001C
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: draft
+    text_ru: Ключ у Юлиана.
+    text_en: Julian has the key.
+    audio_ru: null
+    audio_en: null

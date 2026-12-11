@@ -27,3 +27,51 @@ strings:
   debug.sp.z3_enter:    { ru: "Зона 3: у двери библиотеки", en: "Zone 3: at the library door" }
   debug.test.z3_enter:  { ru: "Зона 3 (вечер)", en: "Zone 3 (evening)" }
   slice.03.title:       { ru: "Вечер дня 1", en: "Evening of day 1" }
+  end.zone.LOC-LIB:     { ru: "библиотека", en: "the library" }
+  end.zone.LOC-GAL:     { ru: "галерея", en: "the gallery" }
+  end.zone.LOC-JUL:     { ru: "комната Юлиана", en: "Julian's room" }
+  end.zone.LOC-BIL:     { ru: "бильярдная", en: "the billiard room" }
+  # каркасный экран загадок зоны 3 (Zone3PuzzleScreen): подписи источников и кнопок, которых нет в texts v1.1
+  pz3.card_back:        { ru: "Оборот карточки", en: "Back of the card" }
+  pz3.hall_dial:        { ru: "Окошки часов холла: 10 — ○, 11 — ⌒⌒, 12 — —", en: "Hall clock windows: 10 — ○, 11 — ⌒⌒, 12 — —" }
+  pz3.case:             { ru: "Шкаф", en: "Case" }
+  pz3.shelf:            { ru: "Полка", en: "Shelf" }
+  pz3.book:             { ru: "Книга", en: "Book" }
+  pz3.take_book:        { ru: "Потянуть книгу", en: "Pull the book" }
+  pz3.ordinary_book:    { ru: "Обычная книга", en: "An ordinary book" }
+  pz3.shelf_row:        { ru: "Полка «Усадьба»", en: "'The Estate' shelf" }
+  pz3.standin:          { ru: "заместитель", en: "stand-in" }
+  pz3.on_desk:          { ru: "на столе выдачи", en: "on the loan desk" }
+  pz3.spine:            { ru: "Корешок", en: "Spine" }
+  pz3.cell:             { ru: "Клетка", en: "Cell" }
+  pz3.face_front:       { ru: "Лицевая (сова к себе)", en: "Front (owl towards me)" }
+  pz3.face_back:        { ru: "Оборот", en: "Back" }
+  pz3.frame:            { ru: "Рама", en: "Frame" }
+  pz3.young:            { ru: "молодой", en: "young" }
+  pz3.older:            { ru: "в возрасте", en: "older" }
+  pz3.man:              { ru: "мужчина", en: "man" }
+  pz3.woman:            { ru: "женщина", en: "woman" }
+  pz3.pull:             { ru: "Выдвинуть", en: "Pull out" }
+  pz3.reset:            { ru: "Сбросить", en: "Reset" }
+  pz3.ring:             { ru: "Кольцо", en: "Ring" }
+  pz3.balls:            { ru: "Шары на сукне", en: "Balls on the cloth" }
+  pz3.in_jaw:           { ru: "в челюстях лузы", en: "in the pocket jaws" }
+  pz3.face_down:        { ru: "номером вниз", en: "number down" }
+  pz3.bars:             { ru: "Такты", en: "Bars" }
+  pz3.dial_dir:         { ru: "Направление", en: "Direction" }
+  pz3.arrows:           { ru: "Стрелки на табличке", en: "Arrows on the plate" }
+  pz3.wheels:           { ru: "Колёсики", en: "Wheels" }
+  pz3.marks:            { ru: "Пометки над нотами", en: "Marks above the notes" }
+  pz3.smudged:          { ru: "залито кофе", en: "coffee stain" }
+  pz3.marks_elsewhere:  { ru: "те же ноты в других тактах", en: "the same notes in other bars" }
+  pz3.bars_metal:       { ru: "Пластинки", en: "Bars" }
+  sil.wig_bow:          { ru: "парик с косичкой и бантом", en: "wig with a queue and bow" }
+  sil.lace_cap:         { ru: "кружевной чепец", en: "lace cap" }
+  sil.high_collar:      { ru: "высокий воротник, бакенбарды", en: "high collar, side-whiskers" }
+  sil.turban:           { ru: "высокий тюрбан", en: "tall turban" }
+  sil.cravat:           { ru: "шейный платок узлом", en: "knotted cravat" }
+  sil.curls:            { ru: "локоны у висков", en: "curls at the temples" }
+  sil.muttonchops:      { ru: "бакенбарды-«котлеты»", en: "mutton-chop whiskers" }
+  sil.hair_net:         { ru: "гладкий пробор, сетка", en: "smooth parting, hair net" }
+  sil.D1:               { ru: "мужчина с трубкой (коричневый переплёт)", en: "man with a pipe (brown binding)" }
+  sil.D2:               { ru: "женщина с зонтиком (коричневый переплёт)", en: "woman with a parasol (brown binding)" }

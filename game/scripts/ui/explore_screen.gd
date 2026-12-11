@@ -7,7 +7,8 @@ extends Control
 
 signal request_main_menu
 signal slice_finished
-signal zone2_finished              # zone 2: the library or the stairs → «Конец зоны 2» (main.gd)
+signal zone2_finished              # zone 2: the library or the stairs → «Конец зоны 2» (main.gd; a build without zone 3)
+signal zone3_finished              # zone 3: Martha in the hall, «Ужин на столе» → «Конец зоны 3» (main.gd)
 
 const FADE := 0.35
 const GOAL_PLATE_S := 4.0
@@ -492,7 +493,7 @@ func _handle(res: Dictionary) -> void:
 			if res.get("knock", false):
 				await knock(src)
 			say(res["lines"], src)
-			open_dialog(str(res.get("dialog", "")), "FELIX")
+			open_dialog(str(res.get("dialog", "")), str(res.get("npc", "FELIX")))
 		"pickup":
 			say(res["lines"], src)
 			pickup(str(res["item"]))
@@ -501,6 +502,10 @@ func _handle(res: Dictionary) -> void:
 			finish_zone2()
 		"zone_end_confirm":
 			_confirm_end2(res)
+		"zone3_enter":
+			# decision 55 (slice-03-spec 2.1): no end screen — the clock strikes six, Clara goes through the door
+			_check_goals()
+			_move_to(str(res["to"]), res["lines"])
 		"document":
 			_open(DocumentView.new().setup(res["doc"]))
 			say(res["lines"], src)
@@ -575,7 +580,8 @@ func open_dialog(did: String, npc_id: String) -> void:
 
 func _on_dialog_ended(did: String, farewell: bool, on_end: Dictionary, given: Array) -> void:
 	dialog = null
-	given = given + Zone2.update(Game.state)["given"]     # zone 2: a talk may complete a condition (EV-P21)
+	var up := Zone2.update(Game.state)     # zone 2: a talk may complete a condition (EV-P21); zone 3: the key, the bell
+	given = given + up["given"]
 	var tw := create_tween().set_parallel(true)
 	tw.tween_property(pano, "dim", 0.0, 0.35)
 	tw.tween_property(pano, "blur", 0.0, 0.35)
@@ -587,9 +593,16 @@ func _on_dialog_ended(did: String, farewell: bool, on_end: Dictionary, given: Ar
 			_drive_away(la)
 		if on_end.get("sound") != null:
 			Audio.play(str(on_end["sound"]))
+	if str(up.get("sound", "")) != "":
+		Audio.play(str(up["sound"]))
+	if not up["lines"].is_empty():
+		say(up["lines"])
 	_set_targets(Game.state.vp)
 	Game.autosave()
 	Game.state_changed.emit()
+	if farewell and str(on_end.get("event", "")) == str(Zone3.end_cfg(Game.data).get("event", "EV-ZONE3-END")) \
+			and not Zone3.end_cfg(Game.data).is_empty():
+		_end_zone3()
 
 
 ## The one leave in view (decision of the director): Martha's car drives through the gate and down the drive
@@ -688,6 +701,11 @@ func open_puzzle(pz: String) -> void:
 			scr = TracksScreen.new().setup(pz)
 		"compare":
 			scr = CompareScreen.new().setup(pz)
+		# zone 3 (slice-03-spec 6): one blockout screen, a mode per puzzle
+		"lib_cipher", "lib_shelf", "stencil", "portraits", "volumes", "scoreboard", "safe_dial", "violin_lock", \
+				"cue_rack", "metallophone":
+			scr = Zone3PuzzleScreen.new().setup(pz)
+			(scr as Zone3PuzzleScreen).arg = arg
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -715,6 +733,8 @@ func _on_solved(pz: String) -> void:
 	for g in up["given"]:
 		_toast_given(g)
 	lines.append_array(up["lines"])
+	if str(up.get("sound", "")) != "":
+		Audio.play(str(up["sound"]))          # zone 3: the supper bell
 	lines.append_array(Zone2.reactions(Game.state, "solved", pz)["lines"])   # v2.0 «Дом живёт»: the clock strikes
 	var asl: Dictionary = node.get("after_solved_line", {})
 	if not asl.is_empty() and Game.state.difficulty in Array(asl.get("levels", [])) and Game.state.has(str(asl.get("when", ""))):
@@ -1305,3 +1325,52 @@ func finish_zone2() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone2_finished.emit()
+
+
+# ------------------------------------------------------------ zone 3: the end (slice-03-spec 2.2 п. 13)
+
+## Martha's «Дальше» after «Ужин на столе» (EV-ZONE3-END): bonuses left → the confirm card (UI-END3-05…08, on easy /
+## normal «Не осмотрено:» by rooms); «Остаться» takes the end back.
+func _end_zone3() -> void:
+	var u := Zone3.end_unsolved(Game.state)
+	if u["all_done"]:
+		finish_zone3()
+		return
+	var ov := Overlay.new()
+	ov.add_child(UiKit.dim_layer(0.6))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.paper_box())
+	card.anchor_left = 0.2; card.anchor_right = 0.8; card.anchor_top = 0.2
+	ov.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(UiKit.label(Game.t("UI-END3-05"), UiKit.FONT_SUB, UiKit.INK))
+	if not u["rooms"].is_empty():
+		var zones: Array = u["rooms"].map(func(z: String) -> String: return Game.t("end.zone." + z))
+		v.add_child(UiKit.label(Game.t("UI-END3-06") + " " + ", ".join(zones), UiKit.FONT_UI, UiKit.WALNUT))
+	var row := HBoxContainer.new()
+	var stay := UiKit.button(Game.t("UI-END3-08"), 260)
+	stay.pressed.connect(func() -> void:
+		Zone3.cancel_end(Game.state)
+		Game.autosave()
+		ov.close())
+	row.add_child(stay)
+	var go := UiKit.button(Game.t("UI-END3-07"), 300, true)
+	go.pressed.connect(func() -> void:
+		ov.close()
+		finish_zone3())
+	row.add_child(go)
+	v.add_child(row)
+	_open(ov)
+
+
+func finish_zone3() -> void:
+	_busy = true
+	Zone3.finish_zone(Game.state)
+	var tw := create_tween()
+	tw.tween_interval(1.0)
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone3_finished.emit()

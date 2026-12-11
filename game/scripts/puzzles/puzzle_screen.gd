@@ -43,6 +43,7 @@ var _lock: Control                 # the pause after a wrong mechanism (v2.0-C.2
 var _lock_left := 0.0
 var multi_stage := false           # LIV-02, HALL-01, CASE-01: «Этап сброшен»; others «Сброшено» (QA pass 3 N4)
 var logic_ctx: Dictionary = {}     # zone 2: context of the logic line (CASE-01: the card in S1, the owned cards)
+var fb_params: Dictionary = {}     # zone 3: params of the feedback line (FB-LIB04-E1 «не совпадает {part}»)
 
 
 func setup(puzzle_id: String) -> PuzzleScreen:
@@ -253,7 +254,7 @@ func show_feedback(fb: Dictionary) -> void:
 	var body := ""
 	if str(fb.get("line", "")) != "":
 		Game.state.note_line(fb["line"])
-		body = Game.line(fb["line"])
+		body = Game.line(fb["line"], fb_params)
 	if title == "" and body == "":
 		return
 	show_card(title, body, UiKit.LAMP)

@@ -3,7 +3,7 @@ extends RefCounted
 ## What happens on a tap at a hotspot or a transition mark, entering a viewpoint, the slice end.
 ## Mutates GameState and returns a description for the UI:
 ##   {kind, lines: [line_id], given: [ids], puzzle, asset, doc, to, tutorial, unseen_zones, boundary_label}
-## kind: closeup | puzzle | line | document | locked | move | slice_end | slice_end_confirm | zone_enter | none
+## kind: closeup | puzzle | line | document | locked | move | slice_end | slice_end_confirm | zone_enter | zone3_enter | none
 
 
 static func _result() -> Dictionary:
@@ -175,6 +175,8 @@ static func _after_tap(st: GameState, res: Dictionary, from: String) -> void:
 		res["given"].append(g)
 	for ln in up["lines"]:
 		_add_line(res, ln)
+	if str(up.get("sound", "")) != "":
+		res["sound"] = str(up["sound"])            # zone 3: the supper bell
 
 
 ## Zone 2: a tap on a child zone of a close-up (the desk of Tarn, the spice shelf — hotspots.yaml children): its

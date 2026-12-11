@@ -637,7 +637,7 @@ hotspots:
     on_first: { line: DLG-LIB-004, lines: [DLG-LIB-009] }
   - id: HS-LIB-CASES-E
     vp: VP-LIB-1
-    pos: { yaw: 180.0, pitch: -0.5, size_deg: 38.0 }
+    pos: { yaw: 180, pitch: -0.5, size_deg: 38 }
     action: { kind: puzzle, puzzle: PZ-LIB-04, puzzle_arg: E }
     on_first: { line: DLG-LIB-010 }
   - id: HS-LIB-CASES-S
@@ -680,7 +680,7 @@ hotspots:
   # --- галерея (5.2): стена портретов (GAL-01), ящик с табличками, портрет Тарна; двери второго этажа — граница
   - id: HS-GAL-WALL
     vp: VP-GAL-1
-    pos: { yaw: 0.0, pitch: 5.4, size_deg: 54.2 }
+    pos: { yaw: 0, pitch: 5.4, size_deg: 54.2 }
     action: { kind: puzzle, puzzle: PZ-GAL-01 }
     on_first: { autosnap: { all: SNAP-GAL-WALL } }
   - id: HS-GAL-BOX
@@ -695,7 +695,7 @@ hotspots:
     on_first: { line: DLG-GAL-003, lines: [DLG-GAL-004], give: [SNAP-GAL-TARN] }   # v0.3: the snapshot by itself, every level
   - id: HS-GAL-HATCH
     vp: VP-GAL-1
-    pos: { yaw: 85.0, pitch: 21.8, size_deg: 10.3 }
+    pos: { yaw: 85, pitch: 21.8, size_deg: 10.3 }
     action: { kind: locked, gate: GT-P30, line: DLG-HATCH-001, question: Q-HATCH }
   - id: HS-GAL-CUCKOO
     vp: VP-GAL-1
@@ -728,7 +728,7 @@ hotspots:
       else: { kind: locked, knock: true, line: DLG-IDADOOR-002, lines: [DLG-IDADOOR-003] }
   - id: HS-GAL-NURSDOOR
     vp: VP-GAL-1
-    pos: { yaw: 220.0, pitch: -3.9, size_deg: 9.6 }
+    pos: { yaw: 220, pitch: -3.9, size_deg: 9.6 }
     badge: keyhole
     action: { kind: locked, gate: GT-P28, line: DLG-NURSDOOR-001, lines: [DLG-NURSDOOR-001B, DLG-NURSDOOR-001C],
               question: Q-NURSERY }
@@ -759,7 +759,7 @@ hotspots:
     on_first: { autosnap: { all: SNAP-JUL-SCORE } }
   - id: HS-JUL-METAL
     vp: VP-JUL-1
-    pos: { yaw: 59.0, pitch: -24.2, size_deg: 13.4 }
+    pos: { yaw: 59, pitch: -24.2, size_deg: 13.4 }
     action: { kind: puzzle, puzzle: PZ-JUL-02 }
     on_first: { line: DLG-JULR-005 }
   - id: HS-JUL-DESK
@@ -770,7 +770,7 @@ hotspots:
   # --- бильярдная (5.4)
   - id: HS-BIL-TABLE
     vp: VP-BIL-1
-    pos: { yaw: 0.0, pitch: -11.8, size_deg: 41.5 }
+    pos: { yaw: 0, pitch: -11.8, size_deg: 41.5 }
     hit: { left: 9, right: 20, up: 4, down: 20 }    # the doorway above the far rail and Julian at the NW corner (after П22) stay free
     action:
       kind: document
@@ -779,7 +779,7 @@ hotspots:
                 line_by_level: { hard: DLG-BIL-009 }, lines: [DLG-BIL-002] }
   - id: HS-BIL-BOARD
     vp: VP-BIL-1
-    pos: { yaw: 49.8, pitch: 0.0, size_deg: 28.0 }
+    pos: { yaw: 49.8, pitch: 0, size_deg: 28 }
     action: { kind: puzzle, puzzle: PZ-BIL-01 }
     on_first: { line: DLG-BIL-003, give: [DOC-BIL-RULES], autosnap: { all: SNAP-BIL-BOARD } }
   - id: HS-BIL-RACK

@@ -70,6 +70,8 @@ events:
   door_knock:       { files: [sfx/door_knock], bus: SFX, volume_db: -2, cooldown_s: 0.8 }   # v2.0: Клара стучит в дверь секретаря (explore_screen knock, субтитр UI-KNOCK «[Тук-тук.]»)
   bell_ring:        { files: [sfx/bell_ring], bus: SFX }                            # PZ-KIT-01: цепь замкнута, звенит щит (wiring_screen)
   bell_ring_far:    { files: [sfx/bell_ring_far], bus: SFX, volume_db: -2, cooldown_s: 2.0 }   # шнур в гостиной → звонок на кухне (house_staging)
+  # зона 3 (slice-03-spec 2.2 п. 12): колокольчик к ужину — пока тот же дальний звонок (заготовка; свой звук — звукорежиссёр)
+  supper_bell:      { files: [sfx/bell_ring_far], bus: SFX, volume_db: 0, cooldown_s: 2.0 }
   # Бой часов холла, мелодия LL-3 (clockwork_screen при решении; тап по часам после — interactions). Ноты — из values
   # (PZ-HALL-01.all.melody), цвет → высота — gen_audio_zone2.py NOTE_COLORS; по каким нотам собран — sfx/clock_melody.notes.json.
   # Ноты на экране и в «Кодах и числах» — картинкой (цвет + форма молоточка): слух для решения не нужен.
@@ -168,6 +170,29 @@ viewpoints:
       - { file: amb/amb_kitchen_kettle_loop, volume_db: -6 }
     spots:
       - { files: [amb/amb_kitchen_crockery_01, amb/amb_kitchen_crockery_02], every_s: [12, 35], volume_db: -6 }
+  # зона 3 (заготовки из звуков дома; свои петли — звукорежиссёр): вечер, лампы, часы холла внизу
+  VP-LIB-1:                  # библиотека: тишина книг, часы холла через дверь
+    surface: wood
+    ambience:
+      - { file: amb/amb_study_room_loop, volume_db: -2 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -16 }
+  VP-GAL-1:                  # галерея второго этажа: сквозняк, часы снизу
+    surface: wood
+    ambience:
+      - { file: amb/amb_house_corridor_loop, volume_db: 0 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -12 }
+    spots:
+      - { files: [amb/amb_house_creak_far_01, amb/amb_house_creak_far_02, amb/amb_house_creak_far_03], every_s: [25, 70], volume_db: -10 }
+  VP-JUL-1:                  # комната Юлиана: тихо, окно фасада
+    surface: wood
+    ambience:
+      - { file: amb/amb_study_room_loop, volume_db: -4 }
+      - { file: amb/amb_wind_light_loop, volume_db: -18 }
+  VP-BIL-1:                  # бильярдная: за дверью столовая и кухня
+    surface: wood
+    ambience:
+      - { file: amb/amb_house_dining_loop, volume_db: -3 }
+      - { file: amb/amb_house_clocks_far_loop, volume_db: -12 }
   VP-STUDY-1:                # тёплая и тёмная комната: почти тишина, каминные часы
     surface: wood
     ambience:
