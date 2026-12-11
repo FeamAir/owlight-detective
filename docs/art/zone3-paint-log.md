@@ -350,6 +350,10 @@
 | 342 | 12-11 18:38 | `fal-ai/flux-general/inpainting` | bil p3 sweep 4301 0.66 | 1 | 0.039 | 19.583 | ok → sw_4301/ (1 файл.) |
 | 343 | 12-11 18:39 | `fal-ai/flux-general/inpainting` | bil p3 final 4301 0.66 (2048) | 1 | 0.157 | 19.740 | ok → F1/ (1 файл.) |
 | 344 | 12-11 18:39 | `fal-ai/esrgan` | bil p3 ESRGAN x2 | 1 | 0.010 | 19.750 | ok → F1x2/ (1 файл.) |
+| 345 | 12-11 19:47 | `fal-ai/flux/dev` | z3 p4: текстура julpaper | 1 | 0.025 | 19.775 | ok → tx_julpaper/ (1 файл.) |
+| 346 | 12-11 19:47 | `fal-ai/flux/dev` | z3 p4: текстура julrug | 1 | 0.038 | 19.813 | ok → tx_julrug/ (1 файл.) |
+| 347 | 12-11 19:47 | `fal-ai/flux/dev` | z3 p4: текстура galrunner | 1 | 0.025 | 19.838 | ok → tx_galrunner/ (1 файл.) |
+| 348 | 12-11 19:47 | `fal-ai/flux/dev` | z3 p4: текстура bilrug | 1 | 0.038 | 19.876 | ok → tx_bilrug/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 

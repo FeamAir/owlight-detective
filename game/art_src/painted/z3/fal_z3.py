@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LOG = Path(__file__).resolve().parents[4] / "docs" / "art" / "zone3-paint-log.md"
-CEILING = 22.94   # pass 3 rooms (gal/jul/bil): 18.94 spent + 4 USD (director)
+CEILING = 23.75   # pass 4 rooms (gal/jul/bil): 19.75 spent + 4 USD (director)
 model, what, cost, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), Path(sys.argv[4])
 if (out / "00.png").exists():
     print("cached", out); sys.exit(0)
