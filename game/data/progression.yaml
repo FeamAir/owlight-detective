@@ -708,5 +708,312 @@ nodes:
       fair_play: [PZ-CASE-01], stays_until_heard: true }
   - { id: JULIAN.theory, zone: 2, kind: topic, npc: JULIAN, dialog: BILJDOOR, levels: [hard], gives: [version.JULIAN],
       fair_play: [PZ-CASE-01], stays_until_heard: true }
+  # ================================================================== ЗОНА 3 «Вечер дня 1: библиотека, галерея, Юлиан»
+  # docs/levels/slice-03-spec.md v0.3, 3 и 11.2. engine: zone: 3 — граф зоны 3 проверяет tools/zone3_data.py
+  #   (порядки «Путь первым», «Юлиан первым», «вперемешку» × 3 уровня; колокольчик ждёт все три ветки).
+  #   События EV-P22 / EV-JCONF ставят разговоры (npcs.yaml on_end), EV-SUPPER-BELL — Zone3.update (zone3_logic.gd).
+  #   requires: flags — флаги (ev.*), clues — карточки блокнота (CL-HALL-DIAL — «легенда» циферблата).
+  - id: PZ-LIB-04
+    zone: 3
+    kind: puzzle
+    type: T02
+    screen: lib_cipher
+    location: LOC-LIB
+    hotspot: HS-LIB-CASES-S
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-P20], items: [IT-CLOCK-CARD], clues: [CL-HALL-DIAL] }
+    sources: [SNAP-CARD-BACK, SNAP-HALL-DIAL]
+    unlocks: [CL-SHELF-NO]
+    on_solved_line: DLG-LIB-012
+    logic_line: LOGIC-LIB-04
+    feedback_mode: { easy: line, normal: line, hard: wrong }
+    feedback_rules: [ { when: book, easy: FB-LIB04-E1, normal: FB-LIB04-N1 } ]
+    nav: { area: [HINT-NAV-LIB04-A1, HINT-NAV-LIB04-A2], precise: [HINT-NAV-LIB04-P1, HINT-NAV-LIB04-P2],
+           ready: HINT-NAV-LIB04-R, missing: HINT-NAV-LIB04-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-LIB04-1, tag: clean }
+        - { line: REACT-LIB04-2, tag: story }
+        - { line: REACT-LIB04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      thought: { line: DLG-LIB-013 }
+  - id: PZ-LIB-01
+    zone: 3
+    kind: puzzle
+    type: T15
+    screen: lib_shelf
+    location: LOC-LIB
+    hotspot: HS-LIB-CASES-N
+    rating: 2
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [GT-P20] }
+    sources: [DOC-LIB-LOANBOOK]
+    unlocks: [CL-PLANS-FR]
+    logic_line: LOGIC-LIB-01
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: out_of_section, easy: FB-LIB01-E1, normal: FB-LIB01-N1, hard: FB-LIB01-N1 },
+                      { when: returned_row, easy: FB-LIB01-E2, normal: FB-LIB01-N1, hard: FB-LIB01-N1 },
+                      { when: on_shelf, easy: FB-LIB01-E3, normal: FB-LIB01-N1, hard: FB-LIB01-N1 },
+                      { when: batch, easy: FB-LIB01-E3, normal: FB-LIB01-N1, hard: FB-LIB01-N1 } ]
+    nav: { area: [HINT-NAV-LIB01-A1, HINT-NAV-LIB01-A2], precise: [HINT-NAV-LIB01-P1, HINT-NAV-LIB01-P2],
+           ready: HINT-NAV-LIB01-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-LIB01-1, tag: clean }
+        - { line: REACT-LIB01-2, tag: story }
+        - { line: REACT-LIB01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      question: Q-FR
+      thought: { line: DLG-LIB-030 }
+  - id: PZ-LIB-02
+    zone: 3
+    kind: puzzle
+    type: T03
+    screen: stencil
+    location: LOC-LIB
+    hotspot: HS-LIB-CASES-S
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [PZ-LIB-04], items: [IT-CLOCK-CARD] }
+    locked_line: DLG-LIB-020
+    sources: [CL-SIGNS-1]
+    unlocks: [CL-WORKSHOP-SIGNS]
+    logic_line: LOGIC-LIB-02
+    logic_line_by_level: { easy: LOGIC-LIB-02-E }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: owl_slot, easy: FB-LIB02-E1, normal: FB-LIB02-N1, hard: FB-LIB02-N1 },
+                      { when: rosettes, easy: FB-LIB02-E2, normal: FB-LIB02-N1, hard: FB-LIB02-N1 },
+                      { when: flipped, easy: FB-LIB02-E3, normal: FB-LIB02-N1, hard: FB-LIB02-N1 } ]
+    nav: { area: [HINT-NAV-LIB02-A1, HINT-NAV-LIB02-A2], precise: [HINT-NAV-LIB02-P1, HINT-NAV-LIB02-P2],
+           ready: HINT-NAV-LIB02-R, missing: HINT-NAV-LIB02-M }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-LIB02-1, tag: clean }
+        - { line: REACT-LIB02-2, tag: story }
+        - { line: REACT-LIB02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      thought: { line: DLG-LIB-017 }
+  - id: PZ-GAL-01
+    zone: 3
+    kind: puzzle
+    type: T10
+    screen: portraits
+    location: LOC-GAL
+    hotspot: HS-GAL-WALL
+    rating: 2
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [GT-P21] }
+    sources: [SNAP-GAL-WALL, DOC-GAL-LID]
+    unlocks: [CL-GAL-DATES, CL-SIGNS-2]
+    on_solved_line: DLG-GAL-006
+    logic_line: LOGIC-GAL-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: dates, easy: FB-GAL01-E1, normal: FB-GAL01-N1, hard: FB-GAL01-N1 },
+                      { when: pair, easy: FB-GAL01-E2, normal: FB-GAL01-N1, hard: FB-GAL01-N1 },
+                      { when: sex, easy: FB-GAL01-E3, normal: FB-GAL01-N1, hard: FB-GAL01-N1 } ]
+    nav: { area: [HINT-NAV-GAL01-A1, HINT-NAV-GAL01-A2], precise: [HINT-NAV-GAL01-P1, HINT-NAV-GAL01-P2],
+           ready: HINT-NAV-GAL01-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-GAL01-1, tag: clean }
+        - { line: REACT-GAL01-2, tag: story }
+        - { line: REACT-GAL01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-LIB-03
+    zone: 3
+    kind: puzzle
+    type: T11
+    screen: volumes
+    location: LOC-LIB
+    hotspot: HS-LIB-CASES-S
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [PZ-LIB-02, PZ-GAL-01] }
+    locked_lines: { before_bar: DLG-LIB-015, no_dates: DLG-LIB-016 }
+    sources: [CL-GAL-DATES]
+    reward: { reveal: niche, take: manual, read: [DOC-PATH-002], after_line: DLG-LIB-018 }
+    unlocks: [IT-FEATHER-2, DOC-PATH-002]
+    logic_line: LOGIC-LIB-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: order, easy: FB-LIB03-E1, normal: FB-LIB03-N1, hard: FB-LIB03-N1 } ]
+    nav: { area: [HINT-NAV-LIB03-A1, HINT-NAV-LIB03-A2], precise: [HINT-NAV-LIB03-P1, HINT-NAV-LIB03-P2],
+           ready: HINT-NAV-LIB03-R, missing: HINT-NAV-LIB03-M, missing_bar: HINT-NAV-LIB03-M-BAR }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-LIB03-1, tag: clean }
+        - { line: REACT-LIB03-2, tag: story }
+        - { line: REACT-LIB03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      question: Q-WORKSHOP
+  - id: PZ-BIL-01
+    zone: 3
+    kind: puzzle
+    type: T16
+    screen: scoreboard
+    location: LOC-BIL
+    hotspot: HS-BIL-BOARD
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { flags: [ev.EV-EVENING-1] }
+    sources: [SNAP-BIL-BOARD, SNAP-BIL-TABLE, DOC-BIL-RULES]
+    unlocks: [CL-SAFE-CODE]
+    logic_line: LOGIC-BIL-01
+    logic_line_by_level: { hard: LOGIC-BIL-01-H }
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: pocketed, easy: FB-BIL01-E1, normal: FB-BIL01-N1, hard: FB-BIL01-N1 },
+                      { when: rails, easy: FB-BIL01-E2, normal: FB-BIL01-N1, hard: FB-BIL01-N1 } ]
+    nav: { area: [HINT-NAV-BIL01-A1, HINT-NAV-BIL01-A2], precise: [HINT-NAV-BIL01-P1, HINT-NAV-BIL01-P2],
+           ready: HINT-NAV-BIL01-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BIL01-1, tag: clean }
+        - { line: REACT-BIL01-2, tag: story }
+        - { line: REACT-BIL01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-STUDY-04
+    zone: 3
+    kind: puzzle
+    type: T01
+    screen: safe_dial
+    location: LOC-STUDY
+    hotspot: HS-STUDY-SAFE
+    rating: 1
+    mandatory: true
+    loc_class: A
+    requires: { clues: [CL-SAFE-CODE] }
+    locked_line: DLG-STUDY-100
+    sources: [CL-SAFE-CODE]
+    reward: { reveal: safe, take: manual, read: [DOC-IOU], after_line: DLG-STUDY-102 }
+    unlocks: [IT-IOU, CL-SAFE-EMPTY, DOC-IOU]
+    logic_line: LOGIC-STUDY-04
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: order, easy: FB-STUDY04-E1, normal: FB-STUDY04-N1, hard: FB-STUDY04-N1 },
+                      { when: direction, easy: FB-STUDY04-E2, normal: FB-STUDY04-N1, hard: FB-STUDY04-N1 } ]
+    nav: { area: [HINT-NAV-STUDY04-A1, HINT-NAV-STUDY04-A2], precise: [HINT-NAV-STUDY04-P1, HINT-NAV-STUDY04-P2],
+           ready: HINT-NAV-STUDY04-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-STUDY04-1, tag: clean }
+        - { line: REACT-STUDY04-2, tag: story }
+        - { line: REACT-STUDY04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: EV-P22
+    zone: 3
+    kind: event
+    location: LOC-GAL
+    requires: { items: [IT-IOU] }
+    trigger: { topic: JULIAN.iou }
+    unlocks: [IT-JUL-KEY, GT-P22]
+    nav: { area: [HINT-NAV-P22-A1], precise: [HINT-NAV-P22-P1] }
+  - id: PZ-JUL-01
+    zone: 3
+    kind: puzzle
+    type: T01
+    screen: violin_lock
+    location: LOC-JUL
+    hotspot: HS-JUL-CASE
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-P22] }
+    sources: [SNAP-JUL-SCORE]
+    reward: { reveal: case, take: manual, read: [DOC-JUL-DEBTS], caption_line: DLG-JULR-009, after_line: DLG-JULR-008 }
+    unlocks: [IT-MONEY, DOC-JUL-DEBTS, CL-JULIAN-0030]
+    logic_line: LOGIC-JUL-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: no_repeat, easy: FB-JUL01-E1, normal: FB-JUL01-N1, hard: FB-JUL01-N1 },
+                      { when: code, easy: FB-JUL01-E1, normal: FB-JUL01-N1, hard: FB-JUL01-N1 } ]
+    nav: { area: [HINT-NAV-JUL01-A1, HINT-NAV-JUL01-A2], precise: [HINT-NAV-JUL01-P1, HINT-NAV-JUL01-P2],
+           ready: HINT-NAV-JUL01-R }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-JUL01-1, tag: clean }
+        - { line: REACT-JUL01-2, tag: story }
+        - { line: REACT-JUL01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: EV-JCONF
+    zone: 3
+    kind: event
+    location: LOC-BIL
+    requires: { all_of: [PZ-JUL-01] }
+    trigger: { topic: JULIAN.money }
+    unlocks: [CL-STUDY-SLAM]
+    nav: { precise: [HINT-NAV-JCONF-P1] }
+  - id: EV-SUPPER-BELL
+    zone: 3
+    kind: event
+    location: LOC-HALL
+    requires: { all_of: [PZ-LIB-03, PZ-LIB-01], flags: [ev.EV-JCONF] }
+    lines: [DLG-SUP-002]
+    sound: supper_bell
+    subtitle: sfx.supper_bell
+    nav: { precise: [HINT-NAV-SUP-P1] }
+    missing_lines: { PZ-LIB-03: HINT-NAV-END3-M-LIB, EV-JCONF: HINT-NAV-END3-M-JUL, PZ-LIB-01: HINT-NAV-END3-M-SHELF,
+                     shelf_unseen: HINT-NAV-END3-M-SHELF0 }
+  - id: PZ-BIL-02
+    zone: 3
+    kind: puzzle
+    type: T05
+    screen: cue_rack
+    location: LOC-BIL
+    hotspot: HS-BIL-RACK
+    rating: 2
+    mandatory: false
+    loc_class: A
+    requires: { all_of: [PZ-BIL-01] }
+    locked_line: DLG-BIL-006
+    sources: [SNAP-BIL-TABLE]
+    unlocks: [CL-MARKED-DECK]
+    logic_line: LOGIC-BIL-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: ball, easy: FB-BIL02-E1, normal: FB-BIL02-N1, hard: FB-BIL02-N1 } ]
+    nav: { area: [HINT-NAV-BIL02-A1], precise: [HINT-NAV-BIL02-P1], ready: HINT-NAV-BIL02-R, bonus: true }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BIL02-1, tag: clean }
+        - { line: REACT-BIL02-2, tag: story }
+        - { line: REACT-BIL02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-JUL-02
+    zone: 3
+    kind: puzzle
+    type: T12
+    screen: metallophone
+    location: LOC-JUL
+    hotspot: HS-JUL-METAL
+    rating: 2
+    mandatory: false
+    loc_class: A
+    requires: { all_of: [GT-P22] }
+    sources: [SNAP-JUL-SCORE]
+    reward: { reveal: letter, read: [DOC-JUL-LETTER] }
+    unlocks: [DOC-JUL-LETTER]
+    logic_line: LOGIC-JUL-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: phrase, easy: FB-JUL02-E1, normal: FB-JUL02-N1, hard: FB-JUL02-N1 } ]
+    nav: { area: [HINT-NAV-JUL02-A1], precise: [HINT-NAV-JUL02-P1], ready: HINT-NAV-JUL02-R, bonus: true }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-JUL02-1, tag: clean }
+        - { line: REACT-JUL02-2, tag: story }
+        - { line: REACT-JUL02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

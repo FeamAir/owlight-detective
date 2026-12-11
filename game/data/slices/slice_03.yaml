@@ -1,0 +1,86 @@
+# Зона 3 «Вечер дня 1: библиотека, галерея, Юлиан» — docs/levels/slice-03-spec.md v0.3, 2, 11.1.
+# Игра непрерывная: зона 2 передаёт управление сюда (slice_02.yaml end.handoff) — первое касание двери библиотеки
+#   с ключом или лестницы после П21 (scripts/core/zone3_logic.gd Zone3.enter). Экрана «Конец зоны 2» больше нет.
+# engine: события зоны 3 (events) data_build складывает с world/events.yaml (tools/zone3_data.py extend_load).
+slice:
+  id: SLICE-03
+  title_key: slice.03.title
+  continues_from: SLICE-02
+  # Вход (spec 2.1): EV-ZONE3-ENTER → часы бьют шесть (EV-EVENING-1, мелодия LL-3, DLG-EVE-001), вечер, G-08, автосохранение.
+  #   Дверь библиотеки — П20 (ключ тратится) → VP-LIB-1; лестница → VP-GAL-1.
+  enter:
+    events: [EV-ZONE3-ENTER, EV-EVENING-1]
+    gates: [GT-P16]                       # бильярдная открыта с вечера (Юлиан ушёл в галерею)
+    lines: [DLG-EVE-001]
+    sound: clock_melody
+    goal: G-08
+    autosave: true
+    by_door:
+      HS-HALL-LIBDOOR: { to: VP-LIB-1, gate: GT-P20, item: IT-LIB-KEY, consumes: true }
+      HS-HALL-STAIRS:  { to: VP-GAL-1 }
+  locations: [LOC-LIB, LOC-GAL, LOC-JUL, LOC-BIL]
+  viewpoints_new: [VP-LIB-1, VP-GAL-1, VP-JUL-1, VP-BIL-1]
+  boundary_doors: [HS-GAL-DOCDOOR, HS-GAL-IDADOOR, HS-GAL-NURSDOOR, HS-GAL-HATCH,
+                   HS-LIV-SALON, HS-KIT-PANTRY, HS-KIT-CELLAR]
+  # Колокольчик (spec 2.2 п. 12): после F2 (LIB-03), улики 4 (LIB-01) и признания — progression EV-SUPPER-BELL.
+  #   Марта под звук переходит в холл (npcs.yaml MARTHA.hall_supper); часовая стрелка холла — 19 (слой).
+  bell: { event: EV-SUPPER-BELL, sound: supper_bell, subtitle: sfx.supper_bell, lines: [DLG-SUP-002] }
+  end:
+    event: EV-ZONE3-END
+    requires: { flags: [ev.EV-SUPPER-BELL] }
+    trigger: { npc: MARTHA, at: VP-HALL-1, dialog: SUP }
+    confirm_if_unsolved: { puzzles: [PZ-BIL-02, PZ-JUL-02], text: UI-END3-05, list_title: UI-END3-06,
+                           list_unsolved: { easy: true, normal: true, hard: false }, buttons: [UI-END3-07, UI-END3-08] }
+    screen: { title: UI-END3-01, sub: UI-END3-02, stats: [UI-END3-03, UI-END3-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    puzzles_counted: [PZ-LIB-04, PZ-LIB-01, PZ-LIB-02, PZ-GAL-01, PZ-LIB-03, PZ-BIL-01, PZ-STUDY-04, PZ-JUL-01,
+                      PZ-BIL-02, PZ-JUL-02]
+    clues_counted: [CL-SHELF-NO, CL-WORKSHOP-SIGNS, CL-PLANS-FR, CL-GAL-DATES, CL-SIGNS-2, CL-SAFE-CODE, CL-SAFE-EMPTY,
+                    CL-JULIAN-0030, CL-STUDY-SLAM, CL-MARKED-DECK]
+    next_slice: SLICE-04
+  fronts: { max: 4, count_by: room, scope: zone }
+  # spec 11.3 п. 15 / 10.2: объекты, которые идут слоем по values (не росписью). На каркасе их рисует движок на экранах
+  #   головоломок (Zone3PuzzleScreen) из values; слои поверх росписи — когда будет роспись (художник).
+  value_layers:
+    spine_labels:       { where: [cu_lib_cases_n, cu_lib_cases_e, cu_lib_cases_s, cu_lib_case12], values: PZ-LIB-04 }
+    estate_titles:      { where: [cu_lib_cases_n], values: PZ-LIB-01 }
+    chronicle_signs:    { where: [cu_lib_cab11_open], values: PZ-LIB-02 }
+    volume_silhouettes: { where: [cu_lib_cab11_open], values: PZ-LIB-03 }
+    plaques:            { where: [cu_gal_wall, cu_gal_box, cu_gal_tarn], values: PZ-GAL-01 }
+    canvas_dates:       { where: [cu_gal_wall, cu_gal_tarn], values: [PZ-GAL-01, PZ-MUS-02] }
+    bar_inscription:    { where: [cu_lib_cab11_open], values: lang }
+    board_beads:        { where: [cu_bil_board], values: PZ-BIL-01 }
+    balls:              { where: [cu_bil_table, cu_bil_table_s], values: PZ-BIL-01 }
+    rack_numbers:       { where: [cu_bil_rack], values: PZ-BIL-02 }
+    score_marks:        { where: [cu_jul_stand], values: PZ-JUL-01 }
+    metal_marks:        { where: [cu_jul_stand, cu_jul_metal], values: PZ-JUL-02 }
+    safe_arrows:        { where: [cu_study_safe_open], values: PZ-STUDY-04 }
+    hall_clock_hands:   { where: [pan_hall_n1_day], values: [EV-EVENING-1, EV-SUPPER-BELL] }
+  debug:
+    # «Тест: начать с зоны» (owner, hotfix v3): зона 3 — прямо у двери библиотеки, обе ветки зоны 2 пройдены
+    start_points:
+      - { id: z3_enter, vp: VP-HALL-1, label_key: debug.sp.z3_enter,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-KIT-01, PZ-CASE-01, PZ-HALL-01],
+          events: [EV-ZONE2-ENTER, EV-MARTA-KITCHEN, EV-STUDY-OPEN, EV-P21-READY, EV-P21],
+          give: [IT-LIB-KEY, IT-CLOCK-CARD, CL-HALL-DIAL, SNAP-HALL-DIAL, GT-P18, GT-P21, CL-SIGNS-1] }
+    test_starts:
+      - { id: z3_enter, vp: VP-HALL-1, label_key: debug.test.z3_enter,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-KIT-01, PZ-CASE-01, PZ-HALL-01],
+          events: [EV-ZONE2-ENTER, EV-MARTA-KITCHEN, EV-STUDY-OPEN, EV-P21-READY, EV-P21],
+          give: [IT-LIB-KEY, IT-CLOCK-CARD, CL-HALL-DIAL, SNAP-HALL-DIAL, GT-P18, GT-P21, CL-SIGNS-1] }
+
+events:
+  - { id: EV-ZONE3-ENTER, kind: sequence }     # вход в зону 3 (Zone3.enter): часы, вечер, G-08, автосохранение
+  - { id: EV-EVENING-1,   kind: progression }  # часы бьют шесть (values EV-EVENING-1.clock): Юлиан в галерее, П16 открыт
+  - { id: EV-P22,         kind: npc }          # тема JULIAN.iou: ключ брошен, Юлиан уходит в бильярдную
+  - { id: EV-JCONF,       kind: npc }          # тема JULIAN.money: признание → CL-STUDY-SLAM (Zone3.update)
+  - { id: EV-SUPPER-BELL, kind: progression }  # колокольчик к ужину (progression EV-SUPPER-BELL, Zone3.update)
+  - { id: EV-ZONE3-END,   kind: zone_end }     # Марта в холле: «Ужин на столе» (npcs.yaml SUP.farewell)
+
+# Реакции дома зоны 3 (как slice_02 house_reactions, Zone2.reactions читает оба списка; одна реакция на вход).
+house_reactions:
+  - { id: Z3-GAL-001,  on: enter, vp: VP-GAL-1, lines: [DLG-GAL-001] }                           # после DLG-EVE-002
+  - { id: Z3-BIL-008B, on: enter, vp: VP-BIL-1, when: [ev.EV-P22, { not_flag: has.IT-MONEY }], lines: [DLG-BIL-008B] }
+  - { id: Z3-BIL-008,  on: enter, vp: VP-BIL-1, when: [ev.EV-P22, has.IT-MONEY, { not_flag: ev.EV-JCONF }],
+      lines: [DLG-BIL-008] }

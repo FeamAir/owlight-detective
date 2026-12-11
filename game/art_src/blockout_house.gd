@@ -2201,7 +2201,9 @@ func _icon_models() -> void:
 	add_child(root)
 	var prev := _geo
 	var models := ["item_owl", "item_glasses", "doc_ticket", "item_study_key", "item_jar", "item_sediment_jar",
-		"item_hand_mirror", "item_poker", "item_pendulum_bob", "item_clock_key", "item_lib_key", "item_clock_card", "item_owlpath"]
+		"item_hand_mirror", "item_poker", "item_pendulum_bob", "item_clock_key", "item_lib_key", "item_clock_card", "item_owlpath",
+		# zone 3 (slice-03 8.1): Julian's IOU, his room key, the banded bundle, the second brass feather (F2)
+		"item_iou", "item_jul_key", "item_money", "item_feather2"]
 	for i in models.size():
 		var n := Node3D.new()
 		n.name = models[i]
@@ -2267,6 +2269,27 @@ func _icon_model(asset: String) -> void:
 			_clock_card(o)
 		"item_owlpath":
 			_feather(o)
+		"item_iou":                                   # a folded sheet: three ink lines and a signature flourish
+			box(o, Vector3(0.09, 0.004, 0.13), PAPER, 0.0, false)
+			obox(o + Vector3(0, 0.006, -0.035), Vector3(0.09, 0.003, 0.06), Basis(Vector3.RIGHT, deg_to_rad(-18.0)), _mat(PAPER.darkened(0.08)))
+			for k in 3:
+				box(o + Vector3(-0.005, 0.003, 0.0 + k * 0.016), Vector3(0.06 - k * 0.012, 0.002, 0.004), INK, 0.0, false)
+			box(o + Vector3(0.022, 0.003, 0.05), Vector3(0.03, 0.002, 0.006), INK, 25.0, false)
+		"item_jul_key":                               # a small steel key, the bow a spade (♠ — the card player)
+			var sm := _mat(IRON.lightened(0.35))
+			ellipsoid(o + Vector3(0, 0.005, -0.035), Vector3(0.018, 0.005, 0.02), IRON.lightened(0.35)).material_override = sm
+			box(o + Vector3(0, 0.005, -0.012), Vector3(0.006, 0.006, 0.012), IRON.lightened(0.35), 0.0, false)
+			box(o + Vector3(0, 0.005, 0.02), Vector3(0.008, 0.008, 0.05), IRON.lightened(0.35), 0.0, false)
+			box(o + Vector3(0.008, 0.005, 0.04), Vector3(0.012, 0.008, 0.01), IRON.lightened(0.35), 0.0, false)
+		"item_money":                                 # a stack of notes, a paper bank band with Tarn's seal (owl in a circle)
+			box(o, Vector3(0.14, 0.03, 0.07), Color("#B8C4A0"), 0.0, false)
+			box(o + Vector3(0, 0.001, 0), Vector3(0.035, 0.034, 0.074), IVORY, 0.0, false)
+			cyl(o + Vector3(0, 0.017, 0), 0.012, 0.002, Color("#8A2A20"), false, 16)
+		"item_feather2":                              # F2: a brass feather, a clock-face mark on the back
+			ellipsoid(o + Vector3(0, 0.004, 0), Vector3(0.025, 0.004, 0.08), BRASS).material_override = bm
+			for k in 4:
+				box(o + Vector3(0, 0.008, -0.05 + k * 0.03), Vector3(0.042, 0.001, 0.006), BRASS.darkened(0.35), 0.0, false)
+			box(o + Vector3(0, 0.004, 0.1), Vector3(0.004, 0.004, 0.05), BRASS.darkened(0.1), 0.0, false)
 
 
 # ------------------------------------------------------------------ people (sprites; render_people.gd)

@@ -17,3 +17,13 @@ strings:
   exit.to_billiard:      { ru: "В бильярдную", en: "To the billiard room" }
   exit.to_julian:        { ru: "В комнату Юлиана", en: "To Julian's room" }
   exit.to_gallery:       { ru: "В галерею", en: "To the gallery" }
+  # --- программист (шаг 2 решения 55): строк нет в slice-03-texts v1.1 — вопрос сценаристу
+  item.iou.desc:        { ru: "Расписка Юлиана из сейфа Тарна.", en: "Julian's IOU from Tarn's safe." }
+  item.jul_key.desc:    { ru: "Ключ, который Юлиан бросил мне в галерее.", en: "The key Julian threw me in the gallery." }
+  item.money.desc:      { ru: "Пачка в банковской ленте с печатью Тарна.", en: "A bundle in a bank band with Tarn's seal." }
+  item.feather2.desc:   { ru: "Второе латунное перо Совиного пути.", en: "The second brass feather of the Owl Path." }
+  speaker.IDA:          { ru: "Ида", en: "Ida" }
+  speaker.DOCTOR:       { ru: "Доктор", en: "The doctor" }
+  debug.sp.z3_enter:    { ru: "Зона 3: у двери библиотеки", en: "Zone 3: at the library door" }
+  debug.test.z3_enter:  { ru: "Зона 3 (вечер)", en: "Zone 3 (evening)" }
+  slice.03.title:       { ru: "Вечер дня 1", en: "Evening of day 1" }

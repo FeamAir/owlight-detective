@@ -22,6 +22,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import zone2_data  # noqa: E402  zone 2 (slice-02-spec 8–9): loading, checks
+import zone3_data  # noqa: E402  zone 3 (slice-03-spec 11): loading, solvers, checks
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
@@ -30,7 +31,9 @@ LEVELS = ("easy", "normal", "hard")
 SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare",
            # zone 2 (slice-02-spec 11.4, programmer B): tools/zone2_data.py ZONE2_SCREENS
            "wiring", "ledger", "tiles", "box", "differences", "rings", "apply", "automaton", "mirror_lens", "clockwork",
-           "board")
+           "board",
+           # zone 3 (slice-03-spec 6, 11.2): tools/zone3_data.py ZONE3_SCREENS
+           *zone3_data.ZONE3_SCREENS)
 SPEC_FILE = GAME_DIR.parent / "docs" / "levels" / "slice-01-spec.md"
 
 
@@ -560,17 +563,20 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
                 cmp(f"hotspot {hid} visible_from {vf['vp']}", vf, vps[vf["vp"]].get("anchors", {}).get(hid), ("yaw", "pitch"))
     if vps and not out_map["image"]:
         rep.err("pano_anchors.yaml: map.image missing")
-    # zone 2: the pencil floor plan of the house (tools/pano_bake.py → floorplan_f1.json) as map page f1
-    fp_path = DATA_DIR / "world" / "floorplan_f1.json"
-    if fp_path.exists():
+    # zone 2: the pencil floor plan of the house (tools/pano_bake.py → floorplan_f1.json) as map page f1;
+    #   zone 3 (slice-03-spec 4.1): the second floor (floorplan_f2.json) as page f2
+    for page in ("f1", "f2"):
+        fp_path = DATA_DIR / "world" / f"floorplan_{page}.json"
+        if not fp_path.exists():
+            continue
         fp = json.loads(fp_path.read_text(encoding="utf-8"))
-        out_map["pages"] = {"f1": fp}
+        out_map.setdefault("pages", {})[page] = fp
         if not (GAME_DIR / "assets" / "map" / f"{fp.get('image')}.png").exists():
-            rep.err(f"floorplan_f1.json: image {fp.get('image')} missing (tools/render_panos.sh)")
+            rep.err(f"floorplan_{page}.json: image {fp.get('image')} missing (tools/render_panos.sh)")
         for vid, vp in d["viewpoints"].items():
             loc = d["locations"].get(vp.get("location"), {})
-            if (loc.get("map") or {}).get("page") == "f1" and vid not in fp.get("viewpoints", {}):
-                rep.err(f"viewpoint {vid}: on map page f1 but not on the floor plan (re-render the house)")
+            if (loc.get("map") or {}).get("page") == page and vid not in fp.get("viewpoints", {}):
+                rep.err(f"viewpoint {vid}: on map page {page} but not on the floor plan (re-render the house)")
         for r in fp.get("rooms", []):
             check_string(d, rep, r.get("name_key"), f"floorplan room {r.get('id')}")
     return out_map
@@ -2026,6 +2032,7 @@ def main() -> int:
         print(f"ERROR: cannot load data: {exc}", file=sys.stderr)
         return 1
     zone2_data.extend_load(d, rep, DATA_DIR)     # zone 2: slice_02, its events and start points
+    zone3_data.extend_load(d, rep, DATA_DIR)     # zone 3: slice_03, its events and start points
     check_references(d, rep)
     d["map"] = check_pano_anchors(d, rep)
     check_gate01_values(d, rep)
@@ -2044,6 +2051,7 @@ def main() -> int:
     check_marks_on_screen(d, rep)
     graph = check_graph(d, rep)
     graph2 = zone2_data.check(d, rep, check_line, check_condition)   # zone 2: spec 9
+    graph3 = zone3_data.check(d, rep, check_line)                      # zone 3: spec 11.3
     check_audio(d, rep)
     d["ambient_fx"] = build_ambient_fx(d, rep)
 
@@ -2055,7 +2063,8 @@ def main() -> int:
               f"{len(d['strings'])} UI strings, {len(d['viewpoints'])} viewpoints, "
               f"{len(d['hotspots'])} hotspots, {len(d['nodes'])} progression nodes; "
               f"graph: {graph['states']} states, max front {graph['max_front']}; "
-              f"zone 2 graph: {graph2['states']} states, max front {graph2['max_front']} rooms")
+              f"zone 2 graph: {graph2['states']} states, max front {graph2['max_front']} rooms; "
+              f"zone 3 graph: {graph3['states']} states, max front {graph3['max_front']} rooms")
         for w in rep.warnings:
             print(f"warning: {w}")
     for e in rep.errors:

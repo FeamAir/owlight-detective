@@ -7,12 +7,19 @@ gates:
   - { id: GT-P04, kind: open,   slice_boundary: true }
   - { id: GT-P08, kind: open,   slice_boundary: true }
   # зона 2 (программист А, заглушки до slice-02-spec.md): двери дома, закрытые в зоне 2
-  - { id: GT-P20, kind: item,   by: IT-LIB-KEY,   opens: [],  outside_slice: true }   # библиотека — ключ из часов (HALL-01)
-  - { id: GT-P21, kind: event,  by: EV-P21,       opens: [],  outside_slice: true }   # лестница — разрешение Вероники
+  - { id: GT-P20, kind: item,   by: IT-LIB-KEY,   opens: [VP-HALL-1, VP-LIB-1], consumes: true }   # библиотека — ключ из часов (HALL-01); зона 3: ключ тратится
+  - { id: GT-P21, kind: event,  by: EV-P21,       opens: [VP-HALL-1, VP-GAL-1] }   # лестница — разрешение Вероники (зона 3: вход наверх)
   - { id: GT-P11, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # оранжерея, акт II
-  - { id: GT-P16, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # бильярдная — граница зоны
+  - { id: GT-P16, kind: event,  by: EV-EVENING-1, opens: [VP-DIN-1, VP-BIL-1] }   # бильярдная: граница зоны 2, открыта с вечера (зона 3)
   - { id: GT-P17, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # музыкальный салон — граница зоны
   - { id: GT-P24, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # погреб
   - { id: GT-P26, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # кабинет ↔ кабинет секретаря
   - { id: GT-P27, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # кабинет секретаря из коридора
   - { id: GT-PANTRY, kind: event, by: EV-ACT2, opens: [], outside_slice: true }   # людская/кладовая
+  # зона 3 (slice-03-spec 11.1): комната Юлиана — ключ, брошенный в сцене П22 (тратится на двери)
+  - { id: GT-P22, kind: item,   by: IT-JUL-KEY,   opens: [VP-GAL-1, VP-JUL-1], event: EV-P22, consumes: true }
+  # зона 3 (slice-03-spec 1.4): двери второго этажа видны, но закрыты — границы с причиной в мире
+  - { id: GT-P23, kind: event,  by: EV-ACT2-DOCTOR, opens: [], outside_slice: true }   # гостевая доктора — зона 4
+  - { id: GT-P25, kind: event,  by: EV-ACT3,        opens: [], outside_slice: true }   # гостевая Иды — утро дня 2
+  - { id: GT-P28, kind: item,   by: IT-NURSERY-KEY, opens: [], outside_slice: true }   # детская — акт IV
+  - { id: GT-P30, kind: event,  by: EV-ACT4,        opens: [], outside_slice: true }   # люк в мансарду — акт IV

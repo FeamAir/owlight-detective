@@ -39,12 +39,17 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
   - { id: NPC-HALL-PHONE,  vp: VP-HALL-1, target: { yaw: 94, pitch: -3, size_deg: 9 }, note: "после EV-P21; правее телефона" }
   - { id: NPC-CORR-FELIX,  vp: VP-CORR-1, target: { yaw: 52, pitch: -2, size_deg: 8 }, note: "в проёме, только во время FELIX_OUT" }
   - { id: NPC-KIT-MARTHA,  vp: VP-KIT-1,  target: { yaw: 65, pitch: -4, size_deg: 9 }, note: "между щитом и чайником" }
+  # --- зона 3 (slice-03-spec 7.1): Юлиан в галерее (скамья под средним окном, 5,8 м) и в бильярдной (6,3 м)
+  - { id: NPC-GAL-JULIAN,  vp: VP-GAL-1,  target: { yaw: 264, pitch: -7, size_deg: 16.7 }, note: "скамья под средним окном фасада" }
+  - { id: NPC-BIL-JULIAN,  vp: VP-BIL-1,  target: { yaw: 344.2, pitch: -6.4, size_deg: 15.4 }, note: "у СЗ угла стола (после П22)" }
 
 npcs:
   - id: MARTHA
     speaker: MARTHA
     figure: fig_martha                 # фигура из примитивов в 3D-макете: седой пучок, шаль, связка ключей; без лица
     placements:
+      # зона 3 (slice-03-spec 7.1): под звук колокольчика к ужину переходит в холл — «Ужин на столе» (конец зоны)
+      - { id: hall_supper, anchor: NPC-HALL-MARTHA, dialog: SUP, when: ev.EV-SUPPER-BELL }
       # зона 2 (spec 6.1): после входа в дом Марта довела до кабинета и ушла на кухню — до конца зоны
       - { id: kitchen, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-MARTA-KITCHEN }
       - { id: gate,  anchor: NPC-GATE,  dialog: GATE,
@@ -84,6 +89,15 @@ npcs:
       # P2, не в данных (spec 4.2.3): Феликс у ворот после ключа (DLG-FELIX-001…004, writer.md 4.2).
       #   Когда тексты будут: placement { anchor: NPC-GATE, when: { all: [has.IT-STUDY-KEY, ev.EV-FOUNT-LEAVE] },
       #   once_per_vp_visit: true }, диалог с carried_from: [FOUNT].
+    priority: 0
+
+  # --- зона 3 (slice-03-spec 7.1): Юлиан с вечера — в галерее, после П22 (под экраном диалога) — в бильярдной
+  - id: JULIAN
+    speaker: JULIAN
+    figure: fig_julian
+    placements:
+      - { id: julian_bil, anchor: NPC-BIL-JULIAN, dialog: BILJUL, when: ev.EV-P22 }
+      - { id: julian_gal, anchor: NPC-GAL-JULIAN, dialog: GALJUL, when: ev.EV-EVENING-1 }
     priority: 0
 
 dialogs:
@@ -193,6 +207,13 @@ dialogs:
           gives: { version: MARTHA } }
       - { id: MARTHA.cups, label: topic.martha.cups, when: line.DLG-DIN-100, lines: [DLG-DIN-001, DLG-DIN-002],
           gives: { clue: CL-FAMILY-CUPS } }                                   # обязательная тема, две копии в мире
+      # --- зона 3 (slice-03-spec 7.2): новые темы, все необязательны
+      - { id: MARTHA.upstairs, label: topic.martha.upstairs, when: ev.EV-ZONE3-ENTER, lines: [DLG-KIT-200, DLG-KIT-201, DLG-KIT-202] }
+      - { id: MARTHA.pantry, label: topic.martha.pantry, when: [ev.EV-ZONE3-ENTER, seen.hs.HS-KIT-PANTRY],
+          lines: [DLG-KIT-210, DLG-KIT-211] }
+      - { id: MARTHA.nursery, label: topic.martha.nursery, when: line.DLG-NURSDOOR-001, lines: [DLG-KIT-220, DLG-KIT-221] }
+      - { id: MARTHA.julian, label: topic.martha.julian, when: ev.EV-P22, lines: [DLG-KIT-230, DLG-KIT-231] }
+      - { id: MARTHA.supper, label: topic.martha.supper, when: ev.EV-ZONE3-ENTER, lines: [DLG-KIT-240] }
     carried_from: [GATE, PORCH]
     farewell: { label: topic.martha.bye, lines: [ { line: DLG-KIT-090 } ] }
 
@@ -238,6 +259,9 @@ dialogs:
       - { id: FELIX.office, label: topic.felix.office, lines: [DLG-FELIX-050, DLG-FELIX-051] }
       - { id: FELIX.bus, label: topic.felix.bus, lines: [DLG-FELIX-060, DLG-FELIX-061, DLG-FELIX-062], carry: true }
       - { id: FELIX.theory, label: topic.felix.theory, lines: [DLG-FELIX-023, DLG-FELIX-024], gives: { version: FELIX } }
+      # зона 3 (slice-03-spec 7.2): «Ф.Р.» в книге выдачи — ложь Феликса; ответ Клары карандашом
+      - { id: FELIX.plans, label: topic.felix.plans, when: solved.PZ-LIB-01, lines: [DLG-FELIX-100, DLG-FELIX-101, DLG-FELIX-102],
+          carry: true }
     carried_from: { FOUNT: { speaker: FELIX } }
     farewell: { label: topic.felix.bye, lines: [ { line: DLG-FELIX-090 } ] }
 
@@ -248,6 +272,49 @@ dialogs:
       - { id: JULIAN.theory, label: topic.julian.theory, lines: [DLG-BILJ-008, DLG-BILJ-006], gives: { version: JULIAN } }
     farewell: { label: topic.felix.bye, lines: [] }
 
+  # ---------------------------------------------------------------- зона 3 (slice-03-spec 7.2)
+  - id: GALJUL                         # Юлиан в галерее, тасует колоду (EV-EVENING-1 … П22)
+    participants: [JULIAN, CLARA]
+    intro: [DLG-JULT-001]
+    intro_again: [DLG-JULT-002]        # engine: второе и следующие открытия — «Опять вы. Ваш ход»
+    topics:
+      - { id: JULIAN.uncle, label: topic.julian.uncle, lines: [DLG-JULT-010, DLG-JULT-011, DLG-JULT-012] }
+      - { id: JULIAN.evening, label: topic.julian.evening, lines: [DLG-JULT-020, DLG-JULT-021, DLG-JULT-022] }
+      - { id: JULIAN.board, label: topic.julian.board, when: seen.hs.HS-BIL-BOARD, lines: [DLG-JULT-030, DLG-JULT-031] }
+      # П22 (spec 2.2 п. 9): расписка → ключ брошен «Ищите», Юлиан уходит вниз под экраном диалога (EV-P22 → IT-JUL-KEY)
+      - { id: JULIAN.iou, label: topic.julian.iou, when: has.IT-IOU, mark: important,
+          lines: [DLG-P22-001, DLG-P22-002, DLG-P22-003, DLG-P22-004, DLG-P22-005, DLG-P22-006, DLG-P22-007],
+          on_end: { event: EV-P22 } }
+    farewell: { label: topic.julian.bye, lines: [ { line: DLG-JULT-090 } ] }
+
+  - id: BILJUL                         # Юлиан в бильярдной после П22; признание — после JUL-01
+    participants: [JULIAN, CLARA]
+    topics:
+      - id: JULIAN.money
+        label: topic.julian.money
+        when: solved.PZ-JUL-01
+        mark: important
+        lines: [DLG-JCONF-001, DLG-JCONF-002, DLG-JCONF-003, DLG-JCONF-004, DLG-JCONF-005, DLG-JCONF-006,
+                DLG-JCONF-013, DLG-JCONF-007, DLG-JCONF-008, DLG-JCONF-009, DLG-JCONF-010, DLG-JCONF-012]
+        lines_by_level:                # engine: на С — его утренняя версия (доска зоны 2), spec 7.2 / 9.8
+          hard: [DLG-JCONF-001, DLG-JCONF-002, DLG-JCONF-003, DLG-JCONF-004, DLG-JCONF-005, DLG-JCONF-006,
+                 DLG-JCONF-013, DLG-JCONF-007, DLG-JCONF-008, DLG-JCONF-009, DLG-JCONF-010, DLG-JCONF-011-H,
+                 DLG-JCONF-014-H, DLG-JCONF-012]
+        on_end: { event: EV-JCONF }
+    farewell: { label: topic.julian.bye, lines: [ { line: DLG-JULB-001, when: ev.EV-JCONF } ] }
+
+  - id: IDADOOR                        # Ида через дверь гостевой: голос, вместо портрета — картинка закрытой двери (v0.3)
+    participants: [IDA, CLARA]
+    voice_only: true
+    door_image: cu_gal_idadoor         # engine: кадр двери вместо портрета (ассет door_ida — дизайнер, из росписи галереи)
+    intro: [DLG-IDADOOR-001]
+    farewell: { label: ui.next, lines: [] }
+
+  - id: SUP                            # Марта в холле после колокольчика: «Ужин на столе» → конец зоны 3
+    participants: [MARTHA, CLARA]
+    intro: [DLG-SUP-010, DLG-SUP-011, DLG-SUP-012]
+    farewell: { label: ui.next, lines: [], on_end: { event: EV-ZONE3-END } }
+
 voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)
   - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C],
       # v2.0 (spec 5.11 v2): on hard, after the first touch, the theory through the door (dialog BILJDOOR)
@@ -257,3 +324,6 @@ events:   # engine: v1.4 — события разговоров (флаги ev.
   - { id: EV-MARTA-DRIVE, by: GATE.farewell }
   - { id: EV-FOUNT-LEAVE, by: FOUNT.farewell }
   - { id: EV-MARTA-PORCH, by: MARTHA.placements.porch }
+  - { id: EV-P22, by: GALJUL.topics.JULIAN.iou }        # зона 3
+  - { id: EV-JCONF, by: BILJUL.topics.JULIAN.money }     # зона 3
+  - { id: EV-ZONE3-END, by: SUP.farewell }              # зона 3

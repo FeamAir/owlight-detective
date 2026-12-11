@@ -43,6 +43,7 @@ func _ready() -> void:
 	# «Голос за дверью»; Felix's door opens a crack after his first line (voice_first), Julian's stays shut (voice_only)
 	var voice: Array = []
 	if bool(dl.get("voice_only", false)):
+		voice.append_array(Array(dl.get("intro", [])) + Array(dl.get("intro_again", [])))   # zone 3: Ida's door
 		for t in dl.get("topics", []):
 			for ln in t.get("lines", []):
 				if NpcLogic.speaker_of(Game.data, str(ln)) != "CLARA":
@@ -54,7 +55,7 @@ func _ready() -> void:
 		if NpcLogic.speaker_of(Game.data, str(ln)) != "CLARA":     # Clara's own «Господин Ром?» keeps her name
 			Game.voice_lines[ln] = true
 	if not voice.is_empty():
-		_door_portrait(left)
+		_door_portrait(left, str(dl.get("door_image", "cu_corr_felixdoor")))
 	var intro := NpcLogic.open_dialog(Game.state, dialog_id)
 	if intro.is_empty():
 		_show_menu()
@@ -70,11 +71,12 @@ func _ready() -> void:
 var _door: Control
 
 
-func _door_portrait(left: Array) -> void:
+## The closed door instead of the portrait: Felix's (cu_corr_felixdoor) or the dialog's own door_image (zone 3: Ida).
+func _door_portrait(left: Array, image: String = "cu_corr_felixdoor") -> void:
 	for sp in left:
 		if _portraits.has(sp):
 			(_portraits[sp] as Control).visible = false
-	var tex := Game.data.texture("cu", "cu_corr_felixdoor")
+	var tex := Game.data.texture("cu", image)
 	var tr := TextureRect.new()
 	tr.texture = tex
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

@@ -117,11 +117,6 @@ viewpoints:
       - { to: VP-LIV-1, yaw: 321.2, pitch: -24.2, icon: door, label_key: exit.to_living }
       - { to: VP-DIN-1, yaw: 273.8, pitch: -24.2, icon: door, label_key: exit.to_dining }
       - { to: VP-CORR-1, yaw: 100.1, pitch: -24.2, icon: door, label_key: exit.to_corr, bend: true }
-      # zone 3 (slice-03 4.3; engine: `when` — the mark exists only after the zone 3 entry). The library door opens
-      # with the key (П20) if the zone was entered by the stairs; the stairs are open since П21.
-      - { to: VP-LIB-1, yaw: 336.9, pitch: -24.2, icon: door, label_key: exit.to_library, gate: GT-P20, when: ev.EV-ZONE3-ENTER,
-          on_locked: {door: {consumes: true, gate: GT-P20, item: IT-LIB-KEY, to: VP-LIB-1}} }
-      - { to: VP-GAL-1, yaw: 69.3, pitch: -24.2, icon: stairs, label_key: exit.upstairs, gate: GT-P21, when: ev.EV-ZONE3-ENTER }
     hotspots: [HS-HALL-CLOCK, HS-HALL-LIBDOOR, HS-HALL-STAIRS, HS-HALL-PHONE, HS-HALL-PAINTING, HS-HALL-COATRACK,
                HS-HALL-MIRROR, HS-HALL-SUITCASE]
   - id: VP-CORR-1
@@ -174,8 +169,6 @@ viewpoints:
     exits:
       - { to: VP-HALL-1, yaw: 190.6, pitch: -24, icon: door, label_key: exit.to_hall }
       - { to: VP-KIT-1, yaw: 292.8, pitch: -24, icon: door, label_key: exit.to_kitchen }
-      # zone 3: the billiard door (GT-P16 opens at EV-EVENING-1; in zone 2 — the boundary zone HS-DIN-BILLIARDDOOR)
-      - { to: VP-BIL-1, yaw: 333.4, pitch: -24.2, icon: door, label_key: exit.to_billiard, gate: GT-P16, when: ev.EV-ZONE3-ENTER }
     hotspots: [HS-DIN-BUFFET, HS-DIN-PLACECARDS, HS-DIN-BILLIARDDOOR]
   - id: VP-KIT-1
     location: LOC-KIT
@@ -187,6 +180,8 @@ viewpoints:
     hotspots: [HS-KIT-BELLBOARD, HS-KIT-LEDGER, HS-KIT-NOTICES, HS-KIT-TEAPOT, HS-KIT-SPICES, HS-KIT-PANTRY, HS-KIT-CELLAR]
   # ---------------------------------------------------------------- зона 3 (slice-03-spec v0.3, 4.2–4.3, 5.1–5.4)
   # Каркас без росписи (шаг 2 решения 55). Вечер дня 1: дневная роспись, лампы горят (библия 7.3).
+  # Из холла и столовой в зону 3 ведут двери-зоны (HS-HALL-LIBDOOR, HS-HALL-STAIRS, HS-DIN-BILLIARDDOOR: состояние move),
+  #   а не метки: до вечера там граница зоны 2. Дверь Юлиана — метка перехода с ключом (П22, IT-JUL-KEY тратится).
   - id: VP-LIB-1
     location: LOC-LIB
     panorama: pan_lib_n1_day
@@ -210,7 +205,7 @@ viewpoints:
           on_locked: {door: {consumes: true, gate: GT-P22, item: IT-JUL-KEY, to: VP-JUL-1,
                              else: {lines: [DLG-JULDOOR-001, DLG-JULDOOR-001B, DLG-JULDOOR-001C]}}} }
     hotspots: [HS-GAL-WALL, HS-GAL-BOX, HS-GAL-TARN, HS-GAL-HATCH, HS-GAL-CUCKOO, HS-GAL-DOCDOOR, HS-GAL-IDADOOR,
-               HS-GAL-NURSDOOR, HS-GAL-JULDOOR]
+               HS-GAL-NURSDOOR]
   - id: VP-JUL-1
     location: LOC-JUL
     panorama: pan_jul_n1_day
@@ -227,5 +222,5 @@ viewpoints:
     interior: true
     first_entry_line: DLG-BIL-001
     exits:
-      - { to: VP-DIN-1, yaw: 359.2, pitch: -4.2, icon: door, label_key: exit.to_dining }
+      - { to: VP-DIN-1, yaw: 359.2, pitch: -4.2, icon: door, label_key: exit.to_dining, mark: { dyaw: 7 } }   # right of Julian (NW corner)
     hotspots: [HS-BIL-TABLE, HS-BIL-BOARD, HS-BIL-RACK]

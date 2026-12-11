@@ -178,9 +178,20 @@ hotspots:
     pos: { yaw: 336.8, pitch: -3.1, size_deg: 9.6 }
     badge: keyhole                         # spec 1.3: «скважина»
     badge_until: has.IT-LIB-KEY
+    mark_when: { when: gate.GT-P20, icon: door, label_key: exit.to_library }   # zone 3: the door is a passage
     action:
       kind: zone_end
       requires: has.IT-LIB-KEY
+      states:                              # zone 3 (slice-03 2.1): after the entry — П20 with the key, then a passage
+      - when: {flag: gate.GT-P20}
+        kind: move
+        to: VP-LIB-1
+      - when: [ev.EV-ZONE3-ENTER, has.IT-LIB-KEY]
+        kind: door
+        gate: GT-P20
+        item: IT-LIB-KEY
+        consumes: true
+        to: VP-LIB-1
       else:
         kind: locked
         gate: GT-P20
@@ -192,9 +203,14 @@ hotspots:
     badge: hand                         # spec 1.3: «ладонь»
     badge_until: ev.EV-P21
     hit: { left: 7, right: 7, up: 14, down: 6 }   # верхний марш: Вероника у подножия свободна (QA 30.11 M1)
+    mark_when: { when: ev.EV-ZONE3-ENTER, icon: stairs, label_key: exit.upstairs }   # zone 3: the way up
     action:
       kind: zone_end
       requires: ev.EV-P21
+      states:                              # zone 3 (slice-03 4.3): the stairs lead to the gallery
+      - when: {flag: ev.EV-ZONE3-ENTER}
+        kind: move
+        to: VP-GAL-1
       else:
         kind: locked
         gate: GT-P21
@@ -360,7 +376,20 @@ hotspots:
   - id: HS-STUDY-SAFE
     vp: VP-STUDY-2
     pos: { yaw: 221.2, pitch: -7.7, size_deg: 6.6 }
-    action: {kind: line, line: DLG-STUDY-014}
+    action:
+      kind: line
+      line: DLG-STUDY-014
+      states:                          # zone 3 (slice-03 6.7): the safe — DLG-STUDY-100 before the code, then the dial
+      - when: {flag: solved.PZ-STUDY-04}
+        kind: line
+        line: DLG-STUDY-103
+      - when: {flag: has_clue.CL-SAFE-CODE}
+        kind: puzzle
+        puzzle: PZ-STUDY-04
+        line_once: DLG-STUDY-101
+      - when: {flag: ev.EV-ZONE3-ENTER}
+        kind: line
+        line: DLG-STUDY-100
   - id: HS-STUDY-TERRACE
     vp: VP-STUDY-2
     pos: { yaw: 139.3, pitch: -5.2, size_deg: 14.9 }
@@ -503,6 +532,8 @@ hotspots:
     vp: VP-DIN-1
     pos: { yaw: 332.7, pitch: -3.7, size_deg: 9.8 }
     badge: hand                         # spec 1.3: «ладонь»
+    badge_until: gate.GT-P16
+    mark_when: { when: gate.GT-P16, icon: door, label_key: exit.to_billiard }   # zone 3
     action:
       kind: locked
       gate: GT-P16
@@ -510,6 +541,9 @@ hotspots:
       lines: [DLG-BILJ-005B, DLG-BILJ-005C]
       boundary: true
       states:                           # v2.0 (spec 5.11 v2): on hard, after the first touch — Julian's theory
+      - when: {flag: gate.GT-P16}       # zone 3 (slice-03 2.1): open from the evening — a passage to the billiard room
+        kind: move
+        to: VP-BIL-1
       - when: [difficulty.hard, line.DLG-BILJ-005, {not_flag: heard.JULIAN.theory}]
         kind: door_dialog
         dialog: BILJDOOR
@@ -591,3 +625,173 @@ hotspots:
       lines: [DLG-KIT-120B, DLG-KIT-120C]
       lines_when:
       - {when: solved.PZ-KIT-01, line: DLG-KIT-120D}
+
+  # ======================================================================== зона 3 (slice-03-spec v0.3, 5.1–5.4, 6, 9)
+  # Углы — из каркаса (pano_anchors.yaml, tools/render_panos.sh). Библиотека: шкафы 1–4 север, 5–7 восток, 8–11 юг,
+  #   12 запад; любой шкаф открывает экран полок (LIB-04, ярлыки «шкаф.полка.номер»; полка 3.5 — раздел «Усадьба»).
+  #   Шкафчик шкафа 11 (юг) после LIB-04: тетради хроники (LIB-02), потом тома с силуэтами (LIB-03).
+  - id: HS-LIB-CASES-N
+    vp: VP-LIB-1
+    pos: { yaw: 93.3, pitch: -0.8, size_deg: 68.5 }
+    action: { kind: puzzle, puzzle: PZ-LIB-04, puzzle_arg: N }
+    on_first: { line: DLG-LIB-004, lines: [DLG-LIB-009] }
+  - id: HS-LIB-CASES-E
+    vp: VP-LIB-1
+    pos: { yaw: 180.0, pitch: -0.5, size_deg: 38.0 }
+    action: { kind: puzzle, puzzle: PZ-LIB-04, puzzle_arg: E }
+    on_first: { line: DLG-LIB-010 }
+  - id: HS-LIB-CASES-S
+    vp: VP-LIB-1
+    pos: { yaw: 255.3, pitch: -0.7, size_deg: 60.4 }
+    action:
+      kind: puzzle
+      puzzle: PZ-LIB-04
+      puzzle_arg: S
+      states:                         # the cupboard of cabinet 11 (no keyhole: DLG-LIB-020 inside the shelf screen)
+      - when: {flag: solved.PZ-LIB-03}
+        kind: puzzle
+        puzzle: PZ-LIB-04
+      - when: [solved.PZ-LIB-02, solved.PZ-GAL-01]
+        kind: puzzle
+        puzzle: PZ-LIB-03
+      - when: {flag: solved.PZ-LIB-02}
+        kind: line
+        line: DLG-LIB-016
+      - when: [solved.PZ-LIB-04, has.IT-CLOCK-CARD]
+        kind: puzzle
+        puzzle: PZ-LIB-02
+        line_once: DLG-LIB-013
+  - id: HS-LIB-CASE-12
+    vp: VP-LIB-1
+    pos: { yaw: 345.7, pitch: -0.5, size_deg: 15.1 }
+    action: { kind: puzzle, puzzle: PZ-LIB-04, puzzle_arg: W }
+    on_first: { line: DLG-LIB-008 }
+  - id: HS-LIB-DESK
+    vp: VP-LIB-1
+    pos: { yaw: 15.4, pitch: -11.3, size_deg: 25.7 }
+    action: { kind: puzzle, puzzle: PZ-LIB-01 }
+    on_first: { line: DLG-LIB-002, lines: [DLG-GLASS-002], give: [DOC-LIB-LOANBOOK] }
+  - id: HS-LIB-LECTERN
+    vp: VP-LIB-1
+    pos: { yaw: 219.8, pitch: -7.3, size_deg: 12.7 }
+    min_touch_dp: 56
+    action: { kind: document, doc: DOC-LIB-RULES }
+    on_first: { line: DLG-LIB-003 }
+  # --- галерея (5.2): стена портретов (GAL-01), ящик с табличками, портрет Тарна; двери второго этажа — граница
+  - id: HS-GAL-WALL
+    vp: VP-GAL-1
+    pos: { yaw: 0.0, pitch: 5.4, size_deg: 54.2 }
+    action: { kind: puzzle, puzzle: PZ-GAL-01 }
+    on_first: { autosnap: { all: SNAP-GAL-WALL } }
+  - id: HS-GAL-BOX
+    vp: VP-GAL-1
+    pos: { yaw: 358.2, pitch: -17.9, size_deg: 10.5 }
+    action: { kind: document, doc: DOC-GAL-LID }
+    on_first: { line: DLG-GAL-002 }
+  - id: HS-GAL-TARN
+    vp: VP-GAL-1
+    pos: { yaw: 96.9, pitch: 2.9, size_deg: 18.2 }
+    action: { kind: line, line: DLG-GAL-004, asset: cu_gal_tarn }
+    on_first: { line: DLG-GAL-003, lines: [DLG-GAL-004], give: [SNAP-GAL-TARN] }   # v0.3: the snapshot by itself, every level
+  - id: HS-GAL-HATCH
+    vp: VP-GAL-1
+    pos: { yaw: 85.0, pitch: 21.8, size_deg: 10.3 }
+    action: { kind: locked, gate: GT-P30, line: DLG-HATCH-001, question: Q-HATCH }
+  - id: HS-GAL-CUCKOO
+    vp: VP-GAL-1
+    pos: { yaw: 194.3, pitch: 1.8, size_deg: 10.6 }
+    action: { kind: line, line: DLG-CUCKOO-001, asset: cu_gal_cuckoo }
+    on_first: { question: Q-CUCKOO }
+  - id: HS-GAL-DOCDOOR
+    vp: VP-GAL-1
+    pos: { yaw: 49.2, pitch: -4.4, size_deg: 10.8 }
+    badge: keyhole
+    action:
+      kind: locked
+      gate: GT-P23
+      line: DLG-DOCDOOR-001
+      lines: [DLG-DOCDOOR-001B, DLG-DOCDOOR-001C]
+      states:                         # after Martha's «Кто наверху?» — the doctor's room, he is away till supper
+      - when: {heard: MARTHA.upstairs}
+        kind: line
+        line: DLG-DOCDOOR-002
+  - id: HS-GAL-IDADOOR
+    vp: VP-GAL-1
+    pos: { yaw: 138.7, pitch: -3.9, size_deg: 9.4 }
+    badge: hand
+    action:
+      kind: door_dialog
+      dialog: IDADOOR
+      npc: IDA
+      knock: true
+      when: {not_flag: met.IDADOOR}   # the first time — her voice (the door picture instead of a portrait), then Clara
+      else: { kind: locked, knock: true, line: DLG-IDADOOR-002, lines: [DLG-IDADOOR-003] }
+  - id: HS-GAL-NURSDOOR
+    vp: VP-GAL-1
+    pos: { yaw: 220.0, pitch: -3.9, size_deg: 9.6 }
+    badge: keyhole
+    action: { kind: locked, gate: GT-P28, line: DLG-NURSDOOR-001, lines: [DLG-NURSDOOR-001B, DLG-NURSDOOR-001C],
+              question: Q-NURSERY }
+  # --- комната Юлиана (5.3)
+  - id: HS-JUL-CASE
+    vp: VP-JUL-1
+    pos: { yaw: 19.7, pitch: -13.2, size_deg: 14.9 }
+    action:
+      kind: puzzle
+      puzzle: PZ-JUL-01
+      states:
+      - when: {flag: solved.PZ-JUL-01}
+        kind: line
+        line: DLG-JULR-007
+    on_first: { line: DLG-JULR-002 }
+  - id: HS-JUL-STAND
+    vp: VP-JUL-1
+    pos: { yaw: 326.3, pitch: -7.3, size_deg: 13.7 }
+    action:
+      kind: line
+      line: DLG-JULR-003
+      asset: cu_jul_stand
+      states:                         # the second look: the coloured dots (Q-METAL, bonus JUL-02)
+      - when: {flag: line.DLG-JULR-003}
+        kind: line
+        line: DLG-JULR-006
+        question: Q-METAL
+    on_first: { autosnap: { all: SNAP-JUL-SCORE } }
+  - id: HS-JUL-METAL
+    vp: VP-JUL-1
+    pos: { yaw: 59.0, pitch: -24.2, size_deg: 13.4 }
+    action: { kind: puzzle, puzzle: PZ-JUL-02 }
+    on_first: { line: DLG-JULR-005 }
+  - id: HS-JUL-DESK
+    vp: VP-JUL-1
+    pos: { yaw: 138.2, pitch: -11.3, size_deg: 13.4 }
+    action: { kind: document, doc: DOC-JUL-IOUS }
+    on_first: { line: DLG-JULR-004 }
+  # --- бильярдная (5.4)
+  - id: HS-BIL-TABLE
+    vp: VP-BIL-1
+    pos: { yaw: 0.0, pitch: -11.8, size_deg: 41.5 }
+    hit: { left: 9, right: 20, up: 4, down: 20 }    # the doorway above the far rail and Julian at the NW corner (after П22) stay free
+    action:
+      kind: document
+      doc: DOC-BIL-NOTE
+    on_first: { line: DLG-BIL-002, autosnap: { all: SNAP-BIL-TABLE },
+                line_by_level: { hard: DLG-BIL-009 }, lines: [DLG-BIL-002] }
+  - id: HS-BIL-BOARD
+    vp: VP-BIL-1
+    pos: { yaw: 49.8, pitch: 0.0, size_deg: 28.0 }
+    action: { kind: puzzle, puzzle: PZ-BIL-01 }
+    on_first: { line: DLG-BIL-003, give: [DOC-BIL-RULES], autosnap: { all: SNAP-BIL-BOARD } }
+  - id: HS-BIL-RACK
+    vp: VP-BIL-1
+    pos: { yaw: 316.3, pitch: -13.9, size_deg: 28.7 }
+    action:
+      kind: line
+      line: DLG-BIL-006
+      question: Q-RACK
+      asset: cu_bil_rack
+      states:
+      - when: {flag: solved.PZ-BIL-01}
+        kind: puzzle
+        puzzle: PZ-BIL-02
+    on_first: { question: Q-RACK }

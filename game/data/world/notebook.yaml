@@ -26,6 +26,20 @@ clues:                                   # карточки «Улики», те
   - { id: CL-DIARY-LAST,  text: card.cl_diary_last,  source: HS-STUDY-DESK,   from: DOC-DIARY-1014 }
   - { id: CL-BED,         text: card.cl_bed,         source: HS-STUDY-ALCOVE }
   - { id: INF-ASLEEP-AT-DESK, text: card.inf_asleep_at_desk, kind: inference, from: [CL-DIARY-LAST, CL-BED], levels: [hard] }
+  # --- зона 3 (slice-03-spec 8.2). Числа в текстах карточек — из values (Zone3.text_params: {shelf_label}, {safe_code},
+  #   {money}, {plans_date}); case_card — коды доски CASE-02 (зона 4) появятся вместе с ней.
+  - { id: CL-SHELF-NO,       text: card.cl_shelf_no,       source: PZ-LIB-04 }
+  - { id: CL-WORKSHOP-SIGNS, text: card.cl_workshop_signs, source: PZ-LIB-02,
+      text_when: [ { when: has_doc.DOC-PATH-002, text: card.cl_workshop_signs.door } ] }
+  - { id: CL-PLANS-FR,       text: card.cl_plans_fr,       source: PZ-LIB-01, evidence_no: 4 }
+  - { id: CL-GAL-DATES,      text: card.cl_gal_dates,      source: PZ-GAL-01 }
+  - { id: CL-SIGNS-2,        text: card.cl_signs_2,        source: PZ-GAL-01 }
+  - { id: CL-SAFE-CODE,      text: card.cl_safe_code,      source: PZ-BIL-01 }
+  - { id: CL-SAFE-EMPTY,     text: card.cl_safe_empty,     source: PZ-STUDY-04 }
+  - { id: CL-JULIAN-0030,    text: card.cl_julian_0030,    source: PZ-JUL-01, from: DOC-JUL-DEBTS }
+  - { id: CL-STUDY-SLAM,     text: card.cl_study_slam,     source: EV-JCONF }
+  - { id: CL-MARKED-DECK,    text: card.cl_marked_deck,    source: PZ-BIL-02 }
+
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
   - { id: DOC-TICKET,      text_by_level: doc.ticket, from: PZ-GATE-03, title: doc.ticket.title }
@@ -49,6 +63,21 @@ documents:
   - { id: DOC-CLOCK-PASSPORT, text: doc.clock_passport, title: doc.clock_passport.title, from: PZ-DIN-01, levels: [hard],
       params_from: values.PZ-HALL-01.passport }
   - { id: DOC-PATH-META,   text: doc.path.meta, title: doc.path.meta, from: PZ-HALL-01 }
+  # --- зона 3 (slice-03-spec 8.2). builder: loanbook — строки книги выдачи из values PZ-LIB-01.<lvl>.loan_entries
+  #   (doc.lib.loanbook.row, Zone3.loanbook_text); числа расписки и тетради — из values (Zone3.text_params).
+  #   after_read_line — мысль Клары сразу после чтения (spec 11.3 п. 16: опора DLG-LIB-019, DLG-JULR-008).
+  - { id: DOC-LIB-RULES,    text: doc.lib.rules,    title: doc.lib.rules.title,    from: HS-LIB-LECTERN }
+  - { id: DOC-LIB-LOANBOOK, text: doc.lib.loanbook.cols, builder: loanbook, title: doc.lib.loanbook.title, from: HS-LIB-DESK }
+  - { id: DOC-GAL-LID,      text_by_level_keys: { easy: doc.gal.lid, normal: doc.gal.lid, hard: doc.gal.lid.hard },
+      text: doc.gal.lid, title: doc.gal.lid.title, font: tarn, from: HS-GAL-BOX }
+  - { id: DOC-BIL-RULES,    text: doc.bil.rules,    title: doc.bil.rules.title,    from: HS-BIL-BOARD }
+  - { id: DOC-BIL-NOTE,     text: doc.bil.note,     title: doc.bil.note,           from: HS-BIL-TABLE }
+  - { id: DOC-PATH-002,     text: doc.path002,      title: doc.path002.title, font: tarn, from: PZ-LIB-03, after_read_line: DLG-LIB-019 }
+  - { id: DOC-IOU,          text: doc.iou,          title: doc.iou.title,          from: PZ-STUDY-04 }
+  - { id: DOC-JUL-IOUS,     text: doc.jul.ious,     title: doc.jul.ious.title,     from: HS-JUL-DESK }
+  - { id: DOC-JUL-DEBTS,    text: doc.jul.debts,    title: doc.jul.debts.title,    from: PZ-JUL-01, after_read_line: DLG-JULR-008 }
+  - { id: DOC-JUL-LETTER,   text: doc.jul.letter,   title: doc.jul.letter.title,   from: PZ-JUL-02 }
+
 snapshots:
   - { id: SNAP-OWL-BASE,     asset: item_owl_base, auto: all, title: snap.owl_base }
   - { id: SNAP-GATE-TAPE,    asset: doc_gate_tape, auto: all, params: { marks_14: ["17:30", "23:10"], marks_15: ["08:55"] }, title: snap.gate_tape }
@@ -65,6 +94,14 @@ snapshots:
   - { id: SNAP-HALL-DIAL,       asset: snap_hall_dial,       auto: all, title: card.cl_hall_dial, params_from: values.PZ-HALL-01.dial_windows }
   - { id: SNAP-TILES-SKETCH,    asset: snap_tiles_sketch,    auto: all, title: snap.tiles_sketch }
   - { id: SNAP-MIDNIGHT-SKETCH, asset: snap_midnight_sketch, auto: all, title: snap.midnight_sketch }   # v2.0: desk drawer, by touch
+  # --- зона 3 (slice-03-spec 8.2): картинки снимков рисует движок по values (как зона 2); на каркасе — крупный план
+  - { id: SNAP-CARD-BACK, asset: item_clock_card, auto: all, title: snap.card_back, params_from: values.PZ-LIB-04 }
+  - { id: SNAP-BIL-BOARD, asset: cu_bil_board,    auto: all, title: snap.bil_board, params_from: values.PZ-BIL-01 }
+  - { id: SNAP-BIL-TABLE, asset: cu_bil_table,    auto: all, title: snap.bil_table, params_from: values.PZ-BIL-01 }
+  - { id: SNAP-JUL-SCORE, asset: cu_jul_stand,    auto: all, title: snap.jul_score, params_from: values.PZ-JUL-01 }
+  - { id: SNAP-GAL-WALL,  asset: cu_gal_wall,     auto: all, title: snap.gal_wall,  params_from: values.PZ-GAL-01 }
+  - { id: SNAP-GAL-TARN,  asset: cu_gal_tarn,     auto: all, title: snap.gal_tarn,  params_from: values.PZ-MUS-02 }   # сам, все уровни (MUS-02)
+
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
   - { id: CODE-PILLARS-ORDER,   from: values.PZ-GATE-01.pillars, kind: signs, title: code.pillars }
   - { id: CODE-FOUNTAIN-LEVELS, from: values.PZ-GATE-01.levels, kind: sign_levels, title: code.fountain }
@@ -93,6 +130,16 @@ questions:
 # engine: v1.4 — цель не открывается, если её closes_on уже выполнено (G-01 при порядке «замок раньше Марты»).
 # engine: v1.4 G-00 — первая цель (main: false: в «Деле» строкой побочных; главной цели на старте ещё нет).
 #   Открывается после вступления (и после «Пропустить»), закрывается прощанием с Мартой (DLG-INTRO-026 звучит всегда).
+  # --- зона 3 (slice-03-spec 8.2): Л и Н — сами; С — только запертое
+  - { id: Q-CUCKOO,   text: q.cuckoo,   levels: [easy, normal] }
+  - { id: Q-HATCH,    text: q.hatch,    levels: [easy, normal, hard], kind: locked }
+  - { id: Q-NURSERY,  text: q.nursery,  levels: [easy, normal, hard], kind: locked,
+      notes: [ { text: q.nursery.known, when: line.DLG-KIT-221 } ] }
+  - { id: Q-RACK,     text: q.rack,     levels: [easy, normal], closes_on: solved.PZ-BIL-02 }
+  - { id: Q-METAL,    text: q.metal,    levels: [easy, normal], closes_on: solved.PZ-JUL-02 }
+  - { id: Q-WORKSHOP, text: q.workshop, levels: [easy, normal, hard], kind: locked }
+  - { id: Q-FR,       text: q.fr,       levels: [easy, normal] }
+
 goals:
   - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0,
       closes_on_any: [ev.EV-ZONE2-ENTER] }   # zone 2: the steps to the house are done once inside
@@ -138,6 +185,27 @@ goals:
       text_when: [ { when: seen.board_cards3, levels: [easy, normal], text: goal.s08.where } ] }
 # v1.4: факты = topics[].facts из people/npcs.yaml (тот же список); показывается только услышанное
 #   (line.<ID> прозвучала). DLG-INTRO-005 (архив) заменён на DLG-GATEM-021 «кабинет пуст» (spec 4.1).
+  # --- зона 3 (slice-03-spec 8.2, texts 9). G-07 зоны 2 закрывает EV-ZONE2-END (ставится при входе в зону 3).
+  - { id: G-08, text: goal.g08, opens_on: ev.EV-ZONE3-ENTER, closes_on: solved.PZ-LIB-03, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-ZONE3-ENTER, levels: [easy, normal], text: goal.g08.where } ], text_hard: goal.g08.hard }
+  - { id: G-12, text: goal.g12, opens_on: ev.EV-SUPPER-BELL, closes_on: ev.EV-ZONE3-END, main: true, toast_priority: 1,
+      final: true, text_when: [ { when: ev.EV-SUPPER-BELL, levels: [easy, normal], text: goal.g12.where } ],
+      text_hard: goal.g12.hard }
+  - { id: G-09, text: goal.g09, opens_on: solved.PZ-STUDY-04, closes_on: ev.EV-P22, toast_priority: 1,
+      text_when: [ { when: solved.PZ-STUDY-04, levels: [easy, normal], text: goal.g09.where } ], text_hard: goal.g09.hard }
+  - { id: G-10, text: goal.g10, opens_on: ev.EV-P22, closes_on: solved.PZ-JUL-01, toast_priority: 2,
+      text_when: [ { when: ev.EV-P22, levels: [easy, normal], text: goal.g10.where } ], text_hard: goal.g10.hard }
+  - { id: G-11, text: goal.g11, opens_on: solved.PZ-JUL-01, closes_on: ev.EV-JCONF, toast_priority: 1,
+      text_when: [ { when: solved.PZ-JUL-01, levels: [easy, normal], text: goal.g11.where } ], text_hard: goal.g11.hard }
+  - { id: S-09, text: goal.s09, opens_on: seen.hs.HS-BIL-BOARD, closes_on: solved.PZ-BIL-01, toast_priority: 4,
+      text_when: [ { when: seen.hs.HS-BIL-BOARD, levels: [easy, normal], text: goal.s09.where } ], text_hard: goal.s09.hard }
+  - { id: S-10, text: goal.s10, opens_on: has_clue.CL-SAFE-CODE, closes_on: solved.PZ-STUDY-04, toast_priority: 3,
+      text_when: [ { when: has_clue.CL-SAFE-CODE, levels: [easy, normal], text: goal.s10.where } ], text_hard: goal.s10.hard }
+  - { id: S-11, text: goal.s11, opens_on: line.DLG-LIB-005, closes_on: solved.PZ-LIB-01, toast_priority: 3,
+      text_when: [ { when: line.DLG-LIB-005, levels: [easy, normal], text: goal.s11.where } ], text_hard: goal.s11.hard }
+  - { id: S-12, text: goal.s12, opens_on: line.DLG-GAL-001, closes_on: solved.PZ-GAL-01, toast_priority: 3,
+      text_when: [ { when: line.DLG-GAL-001, levels: [easy, normal], text: goal.s12.where } ], text_hard: goal.s12.hard }
+
 people:                                  # engine: карточки «Дело» → люди
   # engine: зона 2 — fact_keys: факты-строки (strings fact.*) «Люди», когда прозвучала реплика (spec 7.2, T6)
   - { id: TARN,     name_key: speaker.TARN,     facts: [DLG-INTRO-001, DLG-GATEM-060],
@@ -151,7 +219,17 @@ people:                                  # engine: карточки «Дело»
       fact_keys: [ { key: fact.veronica.police, when: line.DLG-VER-010 } ] }
   - { id: FELIX,    name_key: speaker.FELIX,    facts: [DLG-INTRO-023, DLG-INTRO-024, DLG-INTRO-025, DLG-INTRO-027,
                                                         DLG-FOUNT-030],
-      fact_keys: [ { key: fact.felix.left, when: line.DLG-KIT-044 } ] }
+      fact_keys: [ { key: fact.felix.left, when: line.DLG-KIT-044 },
+                   { key: fact.felix.name, when: { any: [line.DLG-CORR-020, line.DLG-FELIX-023, line.DLG-INTRO-023] } },
+                   { key: fact.felix.fr, when: solved.PZ-LIB-01, pencil: true },
+                   { key: fact.felix.plans, when: line.DLG-FELIX-101, pencil: true } ] }
+  # --- зона 3 (slice-03-spec 8.2 «Люди»): Ида — голос за дверью, без портрета; доктор — со слов Марты
+  - { id: JULIAN,   name_key: speaker.JULIAN, facts: [],
+      fact_keys: [ { key: fact.julian.evening, when: line.DLG-JULT-021, pencil: true },
+                   { key: fact.julian.iou, when: solved.PZ-STUDY-04 },
+                   { key: fact.julian.0030, when: ev.EV-JCONF }, { key: fact.julian.slam, when: ev.EV-JCONF } ] }
+  - { id: IDA,      name_key: speaker.IDA, facts: [], fact_keys: [ { key: fact.ida.door, when: line.DLG-IDADOOR-001 } ] }
+  - { id: DOCTOR,   name_key: speaker.DOCTOR, facts: [], fact_keys: [ { key: fact.doctor.away, when: line.DLG-KIT-201 } ] }
 # v2.0 «дневник дела» (designer 6, texts 6.1–6.5). engine: chronicle — «Хроника ночи» 19:00 → 10:00: an event stands on
 #   the scale only once it is found (when); time may be a values param ({gate_night}, {rain_start}). The tester checks
 #   that it never solves GATE-04 early (no bus, no gate mark around 19:50).
@@ -169,6 +247,9 @@ chronicle:
     - { at: values.PZ-GATE-02.rain_start, until: values.PZ-GATE-02.rain_end, text: chron.rain, when: has_clue.CL-RAIN }
     - { at: "", text: chron.rain_barrel, when: [has_clue.CL-BARREL, { not_flag: has_clue.CL-RAIN }] }
     - { at: "08:00", text: chron.morning, when: has_clue.CL-COAT-DRY }
+    # зона 3 (slice-03-spec 8.2): 00:30 — Юлиан в кабинете; до признания — строка из тетради
+    - { at: "00:30", text: chron.0030, when: ev.EV-JCONF }
+    - { at: "00:30", text: chron.0030.debt, when: [has_doc.DOC-JUL-DEBTS, { not_flag: ev.EV-JCONF }] }
 # engine: «Вопросы дела» (texts 6.2): open when `when` holds; closed (struck through) when `closed_by` holds.
 case_questions:
   - { id: q.coat_dry, when: solved.PZ-PIER-01, closed_by: report.p1 }
@@ -190,3 +271,4 @@ clue_proves_after:
   CL-SIGNS-1: solved.PZ-LIV-02
   CL-DIARY-LAST: chapter.case01
   CL-BED: chapter.case01
+  CL-SAFE-CODE: solved.PZ-STUDY-04

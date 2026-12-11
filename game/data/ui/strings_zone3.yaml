@@ -1,0 +1,222 @@
+# Строки интерфейса и документы зоны 3. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-03-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  doc.lib.rules.title:    { ru: "Правила библиотеки", en: "Library rules" }
+  doc.lib.rules:          { ru: "1. Ярлык книги: шкаф, полка, номер.\n2. Взял книгу — поставь на её место заместитель и запиши в книгу выдачи.\n3. Вернул — поставь в книге выдачи галочку.\n4. Книга в переплётной — на её месте заместитель с пометкой.\nА. Т.", en: "1. A book's label: bookcase, shelf, number.\n2. Take a book — put a stand-in in its place and enter it in the loan book.\n3. Returned it — put a tick in the loan book.\n4. A book at the binder's — a stand-in with a note in its place.\nA. T." }
+  doc.lib.loanbook.title: { ru: "Книга выдачи", en: "Loan book" }
+  doc.lib.loanbook.cols:  { ru: "Ярлык · Книга · Взята · Кто · Возврат", en: "Label · Book · Taken · By · Returned" }
+  doc.lib.loanbook.row:   { ru: "{label} · {title} · {date} · {who} · {returned}", en: "{label} · {title} · {date} · {who} · {returned}" }
+  who.FR:                 { ru: "Ф.Р.", en: "F.R." }
+  who.AT:                 { ru: "А.Т.", en: "A.T." }
+  who.VT:                 { ru: "В.Т.", en: "V.T." }
+  who.JT:                 { ru: "Ю.Т.", en: "J.T." }
+  who.SC:                 { ru: "С.К.", en: "S.C." }
+  who.ML:                 { ru: "М.Л.", en: "M.L." }
+  loan.title.plans:       { ru: "Строительные планы усадьбы", en: "Building Plans of the Estate" }
+  loan.title.garden:      { ru: "Сад и оранжерея", en: "The Garden and Orangery" }
+  loan.title.vanes:       { ru: "Флюгеры и водостоки", en: "Weathervanes and Gutters" }
+  loan.title.lake:        { ru: "Озеро и берега", en: "The Lake and Its Shores" }
+  loan.title.clocks:      { ru: "Башенные часы", en: "Tower Clocks" }
+  loan.title.stars:       { ru: "Звёздный атлас", en: "Star Atlas" }
+  loan.title.springs:     { ru: "Пружины и маятники", en: "Springs and Pendulums" }
+  loan.title.ledger:      { ru: "Счетоводство для фабрик", en: "Book-keeping for Manufacturers" }
+  loan.title.patents:     { ru: "Патентное право", en: "Patent Law" }
+  loan.title.violin:      { ru: "Этюды для скрипки", en: "Studies for the Violin" }
+  loan.title.cards:       { ru: "Карточные игры и их правила", en: "Card Games and Their Rules" }
+  loan.title.birds:       { ru: "Птицы озёрного края", en: "Birds of the Lake Country" }
+  loan.title.house:       { ru: "Домоводство", en: "Household Management" }
+  loan.title.preserves:   { ru: "Варенья и соленья", en: "Jams and Pickles" }
+  loan.title.textile:     { ru: "Ткацкие станки", en: "Looms" }
+  loan.title.trade:       { ru: "Торговое право", en: "Commercial Law" }
+  loan.title.optics:      { ru: "Оптика", en: "Optics" }
+  loan.title.bells:       { ru: "Колокола и звонницы", en: "Bells and Belfries" }
+  loan.title.automata:    { ru: "Автоматы старых мастеров", en: "Automata of the Old Masters" }
+  loan.title.weather:     { ru: "Погода по приметам", en: "Weather Lore" }
+  doc.lib.standin:        { ru: "В переплётной. А. Т.", en: "At the binder's. A. T." }
+  doc.lib.standin.blank:  { ru: "Нет тома: {n}", en: "Missing volume: {n}" }
+  lib.section.estate:     { ru: "Усадьба", en: "The Estate" }
+  lib.chronicle.spine:    { ru: "Хроника мастерской", en: "Workshop Chronicle" }
+  lib.bar.inscription:    { ru: "Сначала — старшие.", en: "Eldest first." }
+  lib.part.case:          { ru: "шкаф", en: "the bookcase" }
+  lib.part.shelf:         { ru: "полка", en: "the shelf" }
+  lib.part.book:          { ru: "номер книги", en: "the book number" }
+  doc.gal.lid.title:      { ru: "Записка на крышке", en: "The note on the lid" }
+  doc.gal.lid:            { ru: "Каждый — рядом с тем, с кем прожил жизнь.\nПортрет пишут с живого.\nА. Т.", en: "Each beside the one they shared a life with.\nA portrait is painted from the living.\nA. T." }
+  doc.gal.lid.hard:       { ru: "Каждый — рядом с тем, с кем прожил жизнь.\nА. Т.", en: "Each beside the one they shared a life with.\nA. T." }
+  gal.plaque:             { ru: "{name}\n{born}–{died}", en: "{name}\n{born}–{died}" }
+  gal.name.AN1:           { ru: "Бенедикт Тарн", en: "Benedict Tarn" }
+  gal.name.AN2:           { ru: "Гертруда Тарн", en: "Gertrude Tarn" }
+  gal.name.AN3:           { ru: "Леопольд Тарн", en: "Leopold Tarn" }
+  gal.name.AN4:           { ru: "Доротея Тарн", en: "Dorothea Tarn" }
+  gal.name.AN5:           { ru: "Конрад Тарн", en: "Conrad Tarn" }
+  gal.name.AN6:           { ru: "Луиза Тарн", en: "Louisa Tarn" }
+  gal.name.AN7:           { ru: "Генрих Тарн", en: "Heinrich Tarn" }
+  gal.name.AN8:           { ru: "Клементина Тарн", en: "Clementine Tarn" }
+  gal.name.ELIZA:         { ru: "Элиза Тарн", en: "Eliza Tarn" }
+  gal.name.MATTHIAS:      { ru: "Матиас Тарн", en: "Matthias Tarn" }
+  gal.plaque.tarn:        { ru: "Аврелий Тарн\nПисан в год, когда родилась дочь", en: "Aurelius Tarn\nPainted in the year his daughter was born" }
+  doc.bil.rules.title:    { ru: "Правила игры", en: "Rules of the game" }
+  doc.bil.rules:          { ru: "1. Забитый шар приносит столько очков, сколько на нём номер.\n2. Шаров на столе — пятнадцать.\n3. Шар, застрявший в лузе, считается забитым.\n4. Очки ведут на табло: десятки — слева, единицы — справа.", en: "1. A pocketed ball scores as many points as the number on it.\n2. There are fifteen balls on the table.\n3. A ball stuck in a pocket counts as pocketed.\n4. Points are kept on the scoreboard: tens on the left, units on the right." }
+  doc.bil.note:           { ru: "Партия не окончена. Не трогать! Ю.", en: "Game not finished. Do not touch! J." }
+  doc.iou.title:          { ru: "Расписка", en: "IOU" }
+  doc.iou:                { ru: "Я, Юлиан Тарн, взял в долг у дяди, Аврелия Тарна, {iou_sum} крон и обязуюсь вернуть.\nСовиный Холм, июль.\nЮ. Тарн", en: "I, Julian Tarn, have borrowed {iou_sum} crowns from my uncle, Aurelius Tarn, and undertake to repay them.\nOwl Hill, July.\nJ. Tarn" }
+  doc.jul.ious.title:     { ru: "Бумаги на столе Юлиана", en: "Papers on Julian's desk" }
+  doc.jul.ious:           { ru: "Клуб: напоминаем о долге за сентябрь. Просим погасить к пятнице.\n—\nПортной: счёт за смокинг всё ещё не оплачен.\n—\nЛомбард: срок выкупа заклада истекает в конце месяца.", en: "The club: a reminder of your September debt. Kindly settle by Friday.\n—\nThe tailor: the bill for the dinner jacket remains unpaid.\n—\nThe pawnbroker: the redemption date for your pledge expires at the end of the month." }
+  doc.jul.letter.title:   { ru: "Черновик письма Юлиана", en: "Julian's draft letter" }
+  doc.jul.letter:         { ru: "Дядя,\nпятый раз начинаю это письмо.\nСкрипку, что ты мне подарил, я заложил. Прости.\nПомоги в последний раз — и я брошу карты. Честно.\nТы сам говорил, когда сделал мне этот металлофон: «Музыка — да, карты — нет».\nЮ.", en: "Uncle,\nthis is the fifth time I've started this letter.\nThe violin you gave me — I've pawned it. Forgive me.\nHelp me one last time and I'll give up cards. Honestly.\nYou said it yourself when you made me this metallophone: 'Music, yes. Cards, no.'\nJ." }
+  doc.jul.debts.title:    { ru: "Тетрадь долгов Юлиана", en: "Julian's debt book" }
+  doc.jul.debts:          { ru: "Должен:\n— клубу, за сентябрь — {debt_club} кр.\n— портному — {debt_tailor} кр.\n— выкуп скрипки — {debt_pawn} кр.\n— дяде, по расписке — {iou_sum} кр.\n15 окт., 00:30. Дяде — ещё {money} кр., из сейфа.\nДядю не застал: кабинет открыт, кресло пустое, чай холодный. Взял сам. Верну всё.\nЮ.", en: "I owe:\n— the club, for September — {debt_club} cr.\n— the tailor — {debt_tailor} cr.\n— to redeem the violin — {debt_pawn} cr.\n— uncle, by IOU — {iou_sum} cr.\n15 Oct., 00:30. Uncle — another {money} cr., from the safe.\nUncle wasn't there: study open, chair empty, tea cold. Took it myself. Will pay it all back.\nJ." }
+  doc.path002.title:      { ru: "Записка при втором пере", en: "The note with the second feather" }
+  doc.path002:            { ru: "Перо второе.\nПуть шёл через мою семью, а дальше ведёт в мою мастерскую.\nЗнаки её двери вы уже нашли: те четыре, что стояли под Совой.\nИдите туда утром, при дневном свете. Главное там видно только на просвет.\nА. Т.", en: "Feather two.\nThe path ran through my family; from here it leads to my workshop.\nYou have already found the signs for its door: the four that stood beneath the Owl.\nGo there in the morning, by daylight. What matters most there can only be seen against the light.\nA. T." }
+  card.cl_shelf_no:       { ru: "Оборот карточки — книга {shelf_label}", en: "The back of the card: book {shelf_label}" }
+  card.cl_workshop_signs: { ru: "Хроника мастерской: четыре знака под Совой", en: "The Workshop Chronicle: four signs beneath the Owl" }
+  card.cl_workshop_signs.door: { ru: "Знаки двери мастерской", en: "The signs for the workshop door" }
+  card.cl_plans_fr:       { ru: "«Строительные планы» взял «Ф.Р.» в сентябре. Не вернул", en: "'Building Plans' taken by 'F.R.' in September. Not returned" }
+  card.cl_gal_dates:      { ru: "Годы жизни восьми предков Тарна", en: "Life dates of Tarn's eight forebears" }
+  card.cl_signs_2:        { ru: "Знаки пластинки: число, цвет, сторона", en: "Signs on the plate: number, colour, direction" }
+  card.cl_safe_code:      { ru: "Табло — не только счёт. Остальные струны: {safe_code}", en: "The scoreboard isn't just a score. The other strings: {safe_code}" }
+  card.cl_safe_empty:     { ru: "Денежная шкатулка в сейфе пуста", en: "The cash box in the safe is empty" }
+  card.cl_julian_0030:    { ru: "00:30: кабинет открыт и пуст, чай холодный", en: "00:30: study open and empty, tea cold" }
+  card.cl_study_slam:     { ru: "Уходя, Юлиан захлопнул дверь кабинета", en: "Leaving, Julian slammed the study door shut" }
+  card.cl_marked_deck:    { ru: "В тайнике стойки — краплёная колода", en: "A marked deck hidden in the cue rack" }
+  q.cuckoo:               { ru: "Где третья гиря кукушки?", en: "Where is the cuckoo clock's third weight?" }
+  q.hatch:                { ru: "Люк в потолке галереи — чем достать?", en: "The hatch in the gallery ceiling — how to reach it?" }
+  q.nursery:              { ru: "Запертая комната наверху", en: "The locked room upstairs" }
+  q.nursery.known:        { ru: "Детская заперта много лет", en: "The nursery has been locked for years" }
+  q.rack:                 { ru: "Барабан с номерами на стойке для киёв", en: "The numbered drum on the cue rack" }
+  q.metal:                { ru: "Цветные точки над нотами Юлиана", en: "Coloured dots above Julian's music" }
+  q.workshop:             { ru: "Мастерская Тарна — утром", en: "Tarn's workshop — in the morning" }
+  q.fr:                   { ru: "«Ф.Р.» — Феликс Ром? Зачем ему планы?", en: "'F.R.' — Felix Rom? Why the plans?" }
+  fact.julian.evening:    { ru: "Говорит: вчера играл один и лёг рано (Юлиан)", en: "Says: last night he played alone and went to bed early (Julian)" }
+  fact.julian.iou:        { ru: "Должен дяде по расписке — она в сейфе", en: "Owes his uncle by IOU — it's in the safe" }
+  fact.julian.0030:       { ru: "В 00:30 взял деньги из сейфа: кабинет открыт и пуст (Юлиан)", en: "At 00:30 took money from the safe: study open and empty (Julian)" }
+  fact.julian.slam:       { ru: "Уходя, захлопнул дверь кабинета: замок английский (Юлиан)", en: "Leaving, slammed the study door: it's a latch lock (Julian)" }
+  fact.felix.name:        { ru: "Секретарь Тарна, господин Феликс Ром", en: "Mr Tarn's secretary, Mr Felix Rom" }
+  fact.felix.plans:       { ru: "Говорит: брал планы для кровельщика, в тот же день отдал хозяину (Феликс)", en: "Says: took the plans for the roofer, gave them back to the master that day (Felix)" }
+  fact.felix.fr:          { ru: "«Ф.Р.» в книге выдачи — он?", en: "'F.R.' in the loan book — him?" }
+  fact.doctor.away:       { ru: "После обеда уехал к больному в деревню, вернётся к ужину (Марта)", en: "Drove to a patient in the village after lunch, back for supper (Martha)" }
+  fact.ida.door:          { ru: "За дверью гостевой: «Я работаю. Позже»", en: "Behind her door: 'I'm working. Later.'" }
+  nb.clue.cl_shelf_no.where: { ru: "Библиотека, шкаф с книгой-рычагом", en: "The library, the bookcase with the lever book" }
+  nb.clue.cl_shelf_no.seen: { ru: "Стрелки на обороте карточки дали ярлык. Книга не вынимается — наклоняется и открывает шкафчик.", en: "The hands on the back of the card gave a label. The book won't come out — it tilts and opens the cupboard." }
+  nb.clue.cl_shelf_no.thought: { ru: "Часы в холле были ключом к библиотеке дважды.", en: "The hall clock was the key to the library twice over." }
+  nb.clue.cl_workshop_signs.where: { ru: "Библиотека, шкафчик, тетради «Хроники мастерской»", en: "The library, the cupboard, the Workshop Chronicle notebooks" }
+  nb.clue.cl_workshop_signs.seen: { ru: "Карточка с прорезями легла на один корешок: Сова — и под ней четыре знака подряд.", en: "The punched card fitted one spine: the Owl — and four signs in a row beneath it." }
+  nb.clue.cl_workshop_signs.thought: { ru: "Четыре знака — что ими запирают?", en: "Four signs — what do they lock?" }
+  nb.clue.cl_workshop_signs.thought2: { ru: "Тарн написал: это знаки двери его мастерской.", en: "Tarn wrote it: these are the signs for his workshop door." }
+  nb.clue.cl_plans_fr.where: { ru: "Библиотека, раздел «Усадьба»; книга выдачи", en: "The library, 'The Estate' section; the loan book" }
+  nb.clue.cl_plans_fr.seen: { ru: "На полке пустое место, вокруг пыль. В книге выдачи: «Строительные планы усадьбы», {plans_date}, «Ф.Р.», галочки нет.", en: "A gap on the shelf, dust all round. In the loan book: 'Building Plans of the Estate', {plans_date}, 'F.R.', no tick." }
+  nb.clue.cl_plans_fr.thought: { ru: "Записал — а заместителя не поставил. Почему одно правило соблюдено, а другое нет?", en: "Signed for it — but left no stand-in. Why keep one rule and not the other?" }
+  nb.clue.cl_plans_fr.proves: { ru: "—", en: "—" }
+  nb.clue.cl_gal_dates.where: { ru: "Галерея, таблички портретов", en: "The gallery, the portrait nameplates" }
+  nb.clue.cl_gal_dates.seen: { ru: "Восемь Тарнов, четыре пары, от основателя рода до родителей Аврелия.", en: "Eight Tarns, four couples, from the founder of the line to Aurelius's parents." }
+  nb.clue.cl_gal_dates.thought: { ru: "Таблички снял он сам. Зачем ему, чтобы я знала его предков?", en: "He took the nameplates down himself. Why does he want me to know his forebears?" }
+  nb.clue.cl_signs_2.where: { ru: "Галерея, второе дно ящика с табличками", en: "The gallery, the false bottom of the nameplate box" }
+  nb.clue.cl_signs_2.seen: { ru: "Три знака: перо, маятник, звезда. У каждого — точки, цвет, стрелка. Те же знаки — в руках трёх предков.", en: "Three signs: feather, pendulum, star. Each with dots, a colour, an arrow. The same signs are in three forebears' hands." }
+  nb.clue.cl_signs_2.thought: { ru: "Язык Тарна стал длиннее.", en: "Tarn's language has grown longer." }
+  nb.clue.cl_safe_code.where: { ru: "Бильярдная, табло", en: "The billiard room, the scoreboard" }
+  nb.clue.cl_safe_code.seen: { ru: "Две струны — партия Юлиана: сходится с шарами на столе. Остальные струны счётом быть не могут.", en: "Two strings are Julian's game: they match the balls on the table. The other strings can't be a score." }
+  nb.clue.cl_safe_code.thought: { ru: "Чья это запись — и что она открывает?", en: "Whose record is this — and what does it open?" }
+  nb.clue.cl_safe_code.proves: { ru: "Код сейфа Тарна.", en: "The code to Tarn's safe." }
+  nb.clue.cl_safe_empty.where: { ru: "Кабинет Тарна, сейф", en: "Tarn's study, the safe" }
+  nb.clue.cl_safe_empty.seen: { ru: "Денежная шкатулка с печатью «сова в круге» пуста. Под ней — расписка Юлиана.", en: "The cash box with the owl-in-a-circle seal is empty. Under it, Julian's IOU." }
+  nb.clue.cl_safe_empty.thought: { ru: "Деньги взяли, долг оставили. Странный вор.", en: "The money taken, the debt left. An odd sort of thief." }
+  nb.clue.cl_julian_0030.where: { ru: "Комната Юлиана, тетрадь долгов в футляре скрипки", en: "Julian's room, the debt book in the violin case" }
+  nb.clue.cl_julian_0030.seen: { ru: "«15 окт., 00:30. Дяде — ещё {money} кр., из сейфа. Дядю не застал: кабинет открыт, кресло пустое, чай холодный».", en: "'15 Oct., 00:30. Uncle — another {money} cr., from the safe. Uncle wasn't there: study open, chair empty, tea cold.'" }
+  nb.clue.cl_julian_0030.thought: { ru: "Дневник обрывается в половине десятого. В половине первого кресло уже пустое.", en: "The diary breaks off at half past nine. By half past midnight the chair is empty." }
+  nb.clue.cl_julian_0030.proves: { ru: "—", en: "—" }
+  nb.clue.cl_study_slam.where: { ru: "Бильярдная, со слов Юлиана", en: "The billiard room, Julian's account" }
+  nb.clue.cl_study_slam.seen: { ru: "Уходя, Юлиан захлопнул дверь. Замок английский, защёлкивается сам.", en: "Leaving, Julian slammed the door. It's a latch lock; it locks itself." }
+  nb.clue.cl_study_slam.thought: { ru: "Вот кто запер кабинет. Но не вот кто его опустошил.", en: "So that's who locked the study. Not who emptied it." }
+  nb.clue.cl_marked_deck.where: { ru: "Бильярдная, тайник в стойке для киёв", en: "The billiard room, the hiding place in the cue rack" }
+  nb.clue.cl_marked_deck.seen: { ru: "Колода с крапом на рубашках. Новая, почти не тронутая.", en: "A deck with marks on the backs. New, barely used." }
+  nb.clue.cl_marked_deck.thought: { ru: "Его обыгрывали — или он собирался отыграться так?", en: "Was he being cheated — or planning to win it back like this?" }
+  chron.0030:             { ru: "Юлиан в кабинете: пусто, чай холодный. Взял деньги, захлопнул дверь", en: "Julian in the study: empty, tea cold. Took the money, slammed the door" }
+  chron.0030.debt:        { ru: "Юлиан: «кабинет открыт, кресло пустое» (тетрадь)", en: "Julian: 'study open, chair empty' (debt book)" }
+  nb.margin.feather2:     { ru: "Перо второе. Он считает мои шаги — и знает, сколько их ещё.", en: "Feather two. He's counting my steps — and knows how many are left." }
+  nb.margin.plaques:      { ru: "Восемь лиц на стене — и все отводят глаза. Только Тарн смотрит прямо.", en: "Eight faces on the wall — and all of them look away. Only Tarn looks straight at me." }
+  nb.margin.iou:          { ru: "Отец говорил: кто берёт деньги и оставляет расписку, тот ещё собирается вернуть.", en: "Father used to say: whoever takes the money and leaves the IOU still means to pay it back." }
+  nb.casepage.lib01:      { ru: "15 октября, вечер. «Строительные планы усадьбы» взяты в сентябре и не возвращены. Взял «Ф.Р.».", en: "15 October, evening. 'Building Plans of the Estate' taken in September and never returned. Taken by 'F.R.'." }
+  nb.casepage.lib03:      { ru: "Второе перо — за томами предков. Тарн ведёт в мастерскую, утром.", en: "The second feather — behind the forebears' volumes. Tarn leads me to the workshop, in the morning." }
+  nb.casepage.jconf:      { ru: "В половине первого ночи кабинет был открыт и пуст. Деньги взял Юлиан; дверь захлопнул он же.", en: "At half past midnight the study was open and empty. Julian took the money; he slammed the door too." }
+  nb.casepage.sup:        { ru: "Конец первого дня. Улик больше, чем ответов.", en: "The end of the first day. More clues than answers." }
+  snap.gal_tarn:          { ru: "Портрет Тарна: дата холста и табличка", en: "Tarn's portrait: the canvas date and nameplate" }
+  snap.card_back:         { ru: "Оборот карточки из часов", en: "The back of the clock card" }
+  snap.bil_board:         { ru: "Табло в бильярдной", en: "The billiard-room scoreboard" }
+  snap.bil_table:         { ru: "Шары на столе", en: "The balls on the table" }
+  snap.jul_score:         { ru: "Ноты Юлиана", en: "Julian's music" }
+  snap.gal_wall:          { ru: "Стена портретов", en: "The portrait wall" }
+  goal.g08:               { ru: "Что Тарн оставил в библиотеке?", en: "What did Tarn leave in the library?" }
+  goal.g08.where:         { ru: "Что Тарн оставил в библиотеке? Дверь в холле", en: "What did Tarn leave in the library? The door in the hall" }
+  goal.g08.hard:          { ru: "Куда ведёт Совиный путь?", en: "Where does the Owl Path lead?" }
+  goal.s09:               { ru: "Странный счёт на табло", en: "An odd score on the board" }
+  goal.s09.where:         { ru: "Странный счёт на табло: бильярдная", en: "An odd score on the board: the billiard room" }
+  goal.s09.hard:          { ru: "Чей это счёт?", en: "Whose score is this?" }
+  goal.s10:               { ru: "Сейф Тарна", en: "Tarn's safe" }
+  goal.s10.where:         { ru: "Сейф Тарна: кабинет", en: "Tarn's safe: the study" }
+  goal.s10.hard:          { ru: "Что открывают эти числа?", en: "What do these numbers open?" }
+  goal.g09:               { ru: "Расписка Юлиана", en: "Julian's IOU" }
+  goal.g09.where:         { ru: "Расписка Юлиана: он в галерее", en: "Julian's IOU: he's in the gallery" }
+  goal.g09.hard:          { ru: "Спросить Юлиана о расписке", en: "Ask Julian about the IOU" }
+  goal.g10:               { ru: "Что Юлиан прячет у себя?", en: "What is Julian hiding in his room?" }
+  goal.g10.where:         { ru: "Что Юлиан прячет у себя? Его комната — дверь из галереи", en: "What is Julian hiding in his room? His door is off the gallery" }
+  goal.g10.hard:          { ru: "Что прячет Юлиан?", en: "What is Julian hiding?" }
+  goal.g11:               { ru: "Поговорить с Юлианом о деньгах", en: "Talk to Julian about the money" }
+  goal.g11.where:         { ru: "Поговорить с Юлианом о деньгах: бильярдная", en: "Talk to Julian about the money: the billiard room" }
+  goal.g11.hard:          { ru: "Деньги нашлись. Что скажет Юлиан?", en: "The money's turned up. What will Julian say?" }
+  goal.s11:               { ru: "Пустое место на полке", en: "A gap on the shelf" }
+  goal.s11.where:         { ru: "Пустое место на полке «Усадьба»: кто брал книгу?", en: "A gap on 'The Estate' shelf: who took the book?" }
+  goal.s11.hard:          { ru: "Какой книги нет — и у кого она?", en: "Which book is missing — and who has it?" }
+  goal.s12:               { ru: "Портреты без табличек", en: "Portraits without nameplates" }
+  goal.s12.where:         { ru: "Портреты без табличек: ящик на скамье в галерее", en: "Portraits without nameplates: the box on the gallery bench" }
+  goal.s12.hard:          { ru: "Кто есть кто на портретах?", en: "Who is who in the portraits?" }
+  goal.g12:               { ru: "К ужину", en: "To supper" }
+  goal.g12.where:         { ru: "К ужину: Марта в холле", en: "To supper: Martha is in the hall" }
+  goal.g12.hard:          { ru: "Марта звонила к ужину", en: "Martha rang for supper" }
+  item.iou:               { ru: "Расписка Юлиана", en: "Julian's IOU" }
+  item.jul_key:           { ru: "Ключ от комнаты Юлиана", en: "Key to Julian's room" }
+  item.money:             { ru: "Пачка в банковской ленте", en: "Bundle in a bank band" }
+  item.feather2:          { ru: "Латунное перо: второе", en: "Brass feather: the second" }
+  pz.lib01.step1:         { ru: "Какого тома нет?", en: "Which volume is missing?" }
+  pz.lib01.step2:         { ru: "Кто взял?", en: "Who took it?" }
+  pz.lib01.write:         { ru: "Записать", en: "Note it down" }
+  pz.lib02.flip:          { ru: "Перевернуть", en: "Turn over" }
+  pz.lib02.press:         { ru: "Прижать", en: "Press" }
+  pz.gal01.fix:           { ru: "Закрепить", en: "Fix in place" }
+  pz.gal01.tray:          { ru: "Таблички", en: "Nameplates" }
+  pz.lib03.title:         { ru: "Тома с профилями", en: "The silhouette volumes" }
+  pz.bil01.pocketed:      { ru: "Забито очков:", en: "Points scored:" }
+  pz.bil01.pick:          { ru: "Струны партии — касанием", en: "Tap the strings of the game" }
+  pz.bil01.check:         { ru: "Это партия", en: "That's the game" }
+  pz.bil01.done:          { ru: "Числа записаны", en: "Numbers noted" }
+  pz.bil01.flip_view:     { ru: "Другой торец", en: "Other end" }
+  pz.study04.open:        { ru: "Открыть", en: "Open" }
+  pz.jul01.open:          { ru: "Открыть", en: "Open" }
+  pz.bil02.check:         { ru: "Проверить", en: "Check" }
+  pz.lib02.done:          { ru: "Знаки записаны", en: "Signs noted" }
+  sfx.supper_bell:        { ru: "[колокольчик к ужину]", en: "[the supper bell]" }
+  map.floor2:             { ru: "Второй этаж", en: "Upper floor" }
+  vp.VP-LIB-1:            { ru: "Библиотека", en: "Library" }
+  vp.VP-GAL-1:            { ru: "Галерея", en: "Gallery" }
+  vp.VP-JUL-1:            { ru: "Комната Юлиана", en: "Julian's room" }
+  vp.VP-BIL-1:            { ru: "Бильярдная", en: "Billiard room" }
+  topic.julian.uncle:     { ru: "Дядя", en: "Your uncle" }
+  topic.julian.evening:   { ru: "Вчерашний вечер", en: "Last night" }
+  topic.julian.board:     { ru: "Табло", en: "The scoreboard" }
+  topic.julian.iou:       { ru: "Расписка", en: "The IOU" }
+  topic.julian.money:     { ru: "Деньги", en: "The money" }
+  topic.martha.upstairs:  { ru: "Кто наверху?", en: "Who's upstairs?" }
+  topic.martha.pantry:    { ru: "Кладовая", en: "The pantry" }
+  topic.martha.nursery:   { ru: "Запертая комната", en: "The locked room" }
+  topic.martha.julian:    { ru: "Юлиан", en: "Julian" }
+  topic.martha.supper:    { ru: "Ужин", en: "Supper" }
+  topic.felix.plans:      { ru: "Строительные планы", en: "The building plans" }
+  UI-END3-01:             { ru: "Конец зоны 3", en: "End of zone 3" }
+  UI-END3-02:             { ru: "Ужин — следующая зона", en: "Supper — next zone" }
+  UI-END3-03:             { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END3-04:             { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
+  UI-END3-05:             { ru: "Остались необязательные загадки. Идти к ужину?", en: "Some optional puzzles are left. Go to supper?" }
+  UI-END3-06:             { ru: "Не осмотрено:", en: "Not yet examined:" }
+  UI-END3-07:             { ru: "Продолжить", en: "Continue" }
+  UI-END3-08:             { ru: "Остаться", en: "Stay" }

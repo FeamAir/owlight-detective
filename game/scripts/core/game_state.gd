@@ -52,6 +52,8 @@ var people: Dictionary = {}       # v1.4: who stands where — npc → placement
 func _init(game_data: GameData = null, level: String = "normal") -> void:
 	data = game_data
 	difficulty = level
+	if data:
+		data.text_level = level           # zone 3: the numbers of the texts by the level in play (GameData.zone_text_params)
 	reset_hint()
 	tutorial = {"step": 0, "done": false, "extra_shown": false}
 
@@ -416,6 +418,8 @@ func from_dict(d: Dictionary) -> String:
 	difficulty = str(d.get("difficulty", "normal"))
 	if not (difficulty in GameData.LEVELS):
 		return "bad difficulty %s" % difficulty
+	if data:
+		data.text_level = difficulty
 	flags.clear()
 	for f in d.get("flags", []):
 		flags[str(f)] = true

@@ -227,3 +227,31 @@ sprites:
   px:
   - 521
   - 485
+- id: julian_gal
+  figure: fig_julian
+  anchor: NPC-GAL-JULIAN
+  vp: VP-GAL-1
+  image: julian_gal@VP-GAL-1
+  tap: true
+  yaw: 264.0
+  pitch: -7.02
+  width_deg: 7.38
+  height_deg: 17.29
+  dist: 5.8
+  px:
+  - 176
+  - 415
+- id: julian_bil
+  figure: fig_julian
+  anchor: NPC-BIL-JULIAN
+  vp: VP-BIL-1
+  image: julian_bil@VP-BIL-1
+  tap: true
+  yaw: 345.42
+  pitch: -5.56
+  width_deg: 9.26
+  height_deg: 17.73
+  dist: 6.3
+  px:
+  - 220
+  - 424

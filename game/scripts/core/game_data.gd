@@ -23,6 +23,7 @@ func load_file(path: String = DEFAULT_PATH) -> bool:
 		load_error = "content is not valid JSON: %s" % path
 		return false
 	raw = parsed
+	_text_params.clear()
 	nodes_by_id.clear()
 	node_order.clear()
 	for n in raw.get("progression", {}).get("nodes", []):
@@ -141,7 +142,7 @@ func ui(key: String, lang: String, params: Dictionary = {}) -> String:
 			if lang != "ru":
 				text = "[%s] " % lang.to_upper()
 		text += str(v)
-	return fill(text, params)
+	return fill(fill(text, params), zone_text_params())
 
 
 ## Line text in the language. Missing EN → RU with "[EN]" mark; missing RU → [TEXT NEEDED: id].
@@ -161,7 +162,7 @@ func line_text(id: String, lang: String, params: Dictionary = {}) -> String:
 		mark = "[%s] " % lang.to_upper()
 	if text == null:
 		return "[TEXT NEEDED: %s]" % id
-	return mark + fill(str(text), params)
+	return mark + fill(fill(str(text), params), zone_text_params())
 
 
 static func fill(text: String, params: Dictionary) -> String:
@@ -169,6 +170,22 @@ static func fill(text: String, params: Dictionary) -> String:
 	for k in params.keys():
 		out = out.replace("{%s}" % k, str(params[k]))
 	return out
+
+
+## Zone 3 (slice-03-spec 10.1): numbers of the texts that come from values ({iou_sum}, {money}, {plans_date},
+## {shelf_label}, {safe_code}, {pocketed}, {veronica_year}, the debts) — filled into every UI string and line after
+## the explicit params. The level is the one of the game in play (GameState sets text_level).
+var text_level := ""
+var _text_params: Dictionary = {}
+
+
+func zone_text_params() -> Dictionary:
+	if text_level == "" or not raw.has("slice3"):
+		return {}
+	var key := values_profile + ":" + text_level
+	if not _text_params.has(key):
+		_text_params[key] = Zone3.text_params(self, text_level)
+	return _text_params[key]
 
 
 # ------------------------------------------------------------ assets

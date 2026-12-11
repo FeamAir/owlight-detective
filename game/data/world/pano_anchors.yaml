@@ -99,6 +99,37 @@ viewpoints:
         yaw: 23.2
         pitch: -12.5
         size_deg: 9.6
+  VP-BIL-1:
+    heading: 0.0
+    interior: true
+    map:
+      u: 0.5236
+      v: 0.2415
+    anchors:
+      HS-BIL-BOARD:
+        yaw: 49.8
+        pitch: 0.0
+        size_deg: 28.0
+      HS-BIL-RACK:
+        yaw: 316.3
+        pitch: -13.9
+        size_deg: 28.7
+      HS-BIL-TABLE:
+        yaw: 0.0
+        pitch: -11.8
+        size_deg: 41.5
+      NPC-BIL-JULIAN:
+        yaw: 344.2
+        pitch: -6.4
+        size_deg: 15.4
+      exit:VP-BIL-1>VP-DIN-1:
+        yaw: 359.2
+        pitch: -4.2
+        size_deg: 9.1
+    floor:
+      page: f1
+      u: 0.12
+      v: 0.5531
   VP-CORR-1:
     heading: 180.0
     interior: true
@@ -161,6 +192,10 @@ viewpoints:
         yaw: 358.4
         pitch: -11.8
         size_deg: 21.5
+      exit:VP-DIN-1>VP-BIL-1:
+        yaw: 333.4
+        pitch: -24.2
+        size_deg: 18.0
       exit:VP-DIN-1>VP-HALL-1:
         yaw: 190.6
         pitch: -24.0
@@ -173,6 +208,65 @@ viewpoints:
       page: f1
       u: 0.2943
       v: 0.3327
+  VP-GAL-1:
+    heading: 270.0
+    interior: true
+    map:
+      u: 0.6861
+      v: 0.1075
+    anchors:
+      HS-GAL-BOX:
+        yaw: 358.2
+        pitch: -17.9
+        size_deg: 10.5
+      HS-GAL-CUCKOO:
+        yaw: 194.3
+        pitch: 1.8
+        size_deg: 10.6
+      HS-GAL-DOCDOOR:
+        yaw: 49.2
+        pitch: -4.4
+        size_deg: 10.8
+      HS-GAL-HATCH:
+        yaw: 85.0
+        pitch: 21.8
+        size_deg: 10.3
+      HS-GAL-IDADOOR:
+        yaw: 138.7
+        pitch: -3.9
+        size_deg: 9.4
+      HS-GAL-JULDOOR:
+        yaw: 306.2
+        pitch: -4.0
+        size_deg: 9.7
+      HS-GAL-NURSDOOR:
+        yaw: 220.0
+        pitch: -3.9
+        size_deg: 9.6
+      HS-GAL-TARN:
+        yaw: 96.9
+        pitch: 2.9
+        size_deg: 18.2
+      HS-GAL-WALL:
+        yaw: 0.0
+        pitch: 5.4
+        size_deg: 54.2
+      NPC-GAL-JULIAN:
+        yaw: 264.0
+        pitch: -7.0
+        size_deg: 16.7
+      exit:VP-GAL-1>VP-HALL-1:
+        yaw: 151.1
+        pitch: -24.2
+        size_deg: 18.0
+      exit:VP-GAL-1>VP-JUL-1:
+        yaw: 306.9
+        pitch: -24.2
+        size_deg: 18.0
+    floor:
+      page: f2
+      u: 0.4818
+      v: 0.46
   VP-GATE-1:
     heading: 0.0
     interior: false
@@ -322,6 +416,14 @@ viewpoints:
         yaw: 273.8
         pitch: -24.2
         size_deg: 18.0
+      exit:VP-HALL-1>VP-GAL-1:
+        yaw: 69.3
+        pitch: -24.2
+        size_deg: 18.0
+      exit:VP-HALL-1>VP-LIB-1:
+        yaw: 336.9
+        pitch: -24.2
+        size_deg: 18.0
       exit:VP-HALL-1>VP-LIV-1:
         yaw: 321.2
         pitch: -24.2
@@ -330,6 +432,37 @@ viewpoints:
       page: f1
       u: 0.4714
       v: 0.3449
+  VP-JUL-1:
+    heading: 270.0
+    interior: true
+    map:
+      u: 0.5583
+      v: 0.1415
+    anchors:
+      HS-JUL-CASE:
+        yaw: 19.7
+        pitch: -13.2
+        size_deg: 14.9
+      HS-JUL-DESK:
+        yaw: 138.2
+        pitch: -11.3
+        size_deg: 13.4
+      HS-JUL-METAL:
+        yaw: 59.0
+        pitch: -24.2
+        size_deg: 13.4
+      HS-JUL-STAND:
+        yaw: 326.3
+        pitch: -7.3
+        size_deg: 13.7
+      exit:VP-JUL-1>VP-GAL-1:
+        yaw: 197.1
+        pitch: -24.2
+        size_deg: 18.0
+    floor:
+      page: f2
+      u: 0.203
+      v: 0.7
   VP-KIT-1:
     heading: 235.0
     interior: true
@@ -377,6 +510,45 @@ viewpoints:
       page: f1
       u: 0.26
       v: 0.6163
+  VP-LIB-1:
+    heading: 270.0
+    interior: true
+    map:
+      u: 0.8417
+      v: 0.0981
+    anchors:
+      HS-LIB-CASE-12:
+        yaw: 345.7
+        pitch: -0.5
+        size_deg: 15.1
+      HS-LIB-CASES-E:
+        yaw: 180.0
+        pitch: -0.5
+        size_deg: 38.0
+      HS-LIB-CASES-N:
+        yaw: 93.3
+        pitch: -0.8
+        size_deg: 68.5
+      HS-LIB-CASES-S:
+        yaw: 255.3
+        pitch: -0.7
+        size_deg: 60.4
+      HS-LIB-DESK:
+        yaw: 15.4
+        pitch: -11.3
+        size_deg: 25.7
+      HS-LIB-LECTERN:
+        yaw: 219.8
+        pitch: -7.3
+        size_deg: 12.7
+      exit:VP-LIB-1>VP-HALL-1:
+        yaw: 29.9
+        pitch: -24.2
+        size_deg: 18.0
+    floor:
+      page: f1
+      u: 0.7743
+      v: 0.2429
   VP-LIV-1:
     heading: 180.0
     interior: true

@@ -631,3 +631,224 @@ SNAP-HALL-PAINTING:
   all: { stars: 7, moon: { phase: first_quarter, pos: upper_right }, owl_gaze: west }   # LL-2 [ТЕСТ]; приёмник — акт VI
 DOC-CLIP-001:
   all: { found_at: "17:20" }         # «ярмарка» [ТЕСТ], приёмник MECH-04 (VI)
+# ======================================================================== зона 3 (slice-03-spec v0.3, 10.1)
+# Решатели и проверки — tools/zone3_data.py (data_build, spec 11.3); отчёт: python3 game/tools/zone3_data.py --report
+PZ-LIB-04:   # [ТЕСТ]; шифр Тарна: 1–9 цифра, 10 → 0, 11 → повтор, 12 → конец (CL-HALL-DIAL)
+  all: { answer: "11.4.10", library: { cabinets: 12, shelves: 7, books_per_shelf: 22 } }
+  easy:   { card_back: [[1, 1, 12], [4, 12], [1, 10, 12]], group_icons: true,  target_label_faded: false, lever_mark: true }
+  normal: { card_back: [[1, 11, 12], [4, 12], [1, 10, 12]], group_icons: true,  target_label_faded: false, lever_mark: false }
+  hard:   { card_back: [[1, 11, 12], [4, 12], [1, 10, 12]], group_icons: false, target_label_faded: true,  lever_mark: false }
+PZ-LIB-02:   # [ТЕСТ]; корешки — генерация: python3 game/tools/zone3_data.py --gen lib02 --seed 31
+  all: { answer: {cell: 3, face: front, spine: 14}, payload: [moon, gear, star, key] }    # payload = PZ-WORK-01.code (акт III)
+  easy:
+    check_mark: owl_picture
+    owl_decoys: 2
+    spines:
+      - [rosette, moon, pendulum, rosette, rosette, rosette, feather, star, rosette, pendulum, gear, gear]
+      - [rosette, star, rosette, rosette, key, rosette, star, rosette, rosette, rosette, rosette, feather]
+      - [wave, rosette, rosette, pendulum, rosette, wave, star, rosette, feather, gear, rosette, rosette]
+      - [gear, rosette, star, star, rosette, key, rosette, rosette, wave, wave, moon, key]
+      - [gear, rosette, star, rosette, rosette, rosette, star, rosette, rosette, star, rosette, rosette]
+      - [rosette, moon, rosette, gear, key, key, pendulum, rosette, rosette, rosette, star, feather]
+      - [moon, wave, feather, rosette, rosette, feather, pendulum, gear, rosette, pendulum, pendulum, rosette]
+      - [key, feather, rosette, pendulum, rosette, wave, pendulum, gear, star, pendulum, wave, key]
+      - [gear, pendulum, pendulum, rosette, rosette, rosette, rosette, star, pendulum, moon, star, moon]
+      - [owl, rosette, rosette, rosette, wave, rosette, pendulum, feather, rosette, star, rosette, rosette]
+      - [star, star, wave, rosette, pendulum, key, moon, rosette, rosette, feather, rosette, rosette]
+      - [rosette, rosette, gear, wave, key, star, key, rosette, rosette, rosette, feather, pendulum]
+      - [wave, rosette, rosette, gear, moon, key, rosette, key, rosette, star, rosette, rosette]
+      - [rosette, moon, owl, moon, gear, star, key, rosette, feather, moon, rosette, rosette]
+      - [rosette, star, rosette, moon, moon, rosette, gear, gear, rosette, rosette, moon, rosette]
+      - [rosette, rosette, rosette, gear, rosette, key, gear, rosette, rosette, wave, pendulum, key]
+      - [star, gear, feather, rosette, moon, key, key, rosette, feather, rosette, rosette, owl]
+      - [moon, moon, pendulum, gear, star, pendulum, key, rosette, rosette, rosette, pendulum, rosette]
+      - [feather, feather, rosette, rosette, rosette, moon, rosette, gear, rosette, rosette, key, pendulum]
+      - [rosette, key, star, rosette, key, rosette, moon, key, star, wave, star, wave]
+      - [rosette, moon, star, rosette, rosette, rosette, rosette, feather, star, moon, rosette, rosette]
+      - [rosette, feather, rosette, rosette, rosette, key, star, rosette, rosette, gear, gear, moon]
+  normal:
+    check_mark: dot1
+    owl_decoys: 5
+    spines:
+      - [rosette, key, rosette, gear, key, gear, rosette, rosette, gear, rosette, rosette, rosette]
+      - [owl, rosette, rosette, moon, feather, rosette, rosette, key, rosette, rosette, rosette, pendulum]
+      - [rosette, gear, key, rosette, wave, rosette, rosette, wave, star, owl, rosette, moon]
+      - [rosette, key, rosette, moon, wave, rosette, rosette, rosette, pendulum, rosette, rosette, wave]
+      - [star, rosette, wave, rosette, rosette, rosette, rosette, rosette, rosette, pendulum, rosette, rosette]
+      - [wave, feather, wave, moon, rosette, rosette, rosette, star, key, rosette, wave, wave]
+      - [gear, wave, rosette, rosette, rosette, owl, rosette, rosette, rosette, rosette, rosette, star]
+      - [rosette, rosette, rosette, rosette, wave, rosette, key, rosette, rosette, gear, pendulum, feather]
+      - [feather, rosette, rosette, feather, rosette, moon, rosette, feather, wave, rosette, rosette, rosette]
+      - [rosette, feather, rosette, wave, rosette, rosette, gear, owl, gear, rosette, rosette, rosette]
+      - [gear, rosette, rosette, gear, star, rosette, wave, rosette, gear, wave, moon, feather]
+      - [gear, rosette, rosette, rosette, star, pendulum, feather, pendulum, wave, rosette, feather, rosette]
+      - [gear, pendulum, star, gear, rosette, rosette, moon, rosette, wave, key, key, gear]
+      - [star, moon, owl, moon, gear, star, key, wave, rosette, pendulum, rosette, rosette]
+      - [moon, gear, key, key, wave, rosette, rosette, wave, rosette, pendulum, rosette, pendulum]
+      - [key, moon, rosette, rosette, key, pendulum, key, key, key, rosette, wave, rosette]
+      - [owl, pendulum, rosette, wave, rosette, rosette, wave, moon, pendulum, gear, gear, pendulum]
+      - [rosette, star, pendulum, feather, rosette, key, rosette, rosette, moon, feather, pendulum, pendulum]
+      - [pendulum, pendulum, rosette, moon, wave, rosette, moon, wave, rosette, rosette, rosette, rosette]
+      - [rosette, rosette, rosette, key, moon, wave, moon, gear, wave, rosette, rosette, rosette]
+      - [rosette, wave, rosette, feather, rosette, feather, rosette, rosette, rosette, pendulum, key, moon]
+      - [star, feather, key, wave, rosette, moon, rosette, gear, key, pendulum, key, pendulum]
+  hard:
+    check_mark: dot1
+    owl_decoys: 8          # 2 из них — ловушки переворота (4 знака над Совой)
+    spines:
+      - [rosette, rosette, gear, gear, star, rosette, moon, rosette, gear, moon, rosette, rosette]
+      - [rosette, star, key, rosette, gear, feather, rosette, key, pendulum, feather, star, rosette]
+      - [pendulum, rosette, star, gear, moon, pendulum, feather, owl, rosette, rosette, moon, rosette]
+      - [pendulum, pendulum, rosette, feather, rosette, pendulum, rosette, wave, rosette, key, wave, rosette]
+      - [rosette, rosette, star, wave, moon, rosette, rosette, pendulum, key, owl, feather, rosette]
+      - [key, pendulum, rosette, wave, rosette, rosette, wave, wave, key, feather, owl, wave]
+      - [gear, rosette, rosette, gear, wave, gear, wave, rosette, wave, feather, rosette, gear]
+      - [moon, gear, rosette, feather, moon, key, rosette, owl, rosette, gear, star, rosette]
+      - [feather, rosette, rosette, star, rosette, owl, moon, key, rosette, moon, feather, rosette]
+      - [rosette, rosette, star, moon, rosette, rosette, rosette, gear, rosette, moon, rosette, rosette]
+      - [wave, star, feather, rosette, key, pendulum, wave, rosette, wave, wave, feather, wave]
+      - [rosette, rosette, feather, gear, pendulum, rosette, rosette, wave, rosette, owl, rosette, wave]
+      - [key, rosette, pendulum, rosette, rosette, owl, rosette, feather, rosette, rosette, rosette, rosette]
+      - [feather, key, owl, moon, gear, star, key, feather, rosette, feather, rosette, pendulum]
+      - [feather, star, pendulum, key, wave, rosette, rosette, rosette, rosette, rosette, feather, rosette]
+      - [rosette, rosette, rosette, gear, rosette, rosette, key, rosette, rosette, gear, rosette, feather]
+      - [feather, key, rosette, rosette, rosette, rosette, rosette, rosette, moon, moon, rosette, rosette]
+      - [rosette, rosette, rosette, rosette, rosette, rosette, pendulum, owl, rosette, rosette, rosette, rosette]
+      - [rosette, rosette, rosette, rosette, rosette, moon, gear, pendulum, pendulum, feather, star, rosette]
+      - [moon, rosette, feather, rosette, key, pendulum, gear, moon, feather, star, gear, moon]
+      - [wave, rosette, rosette, rosette, rosette, rosette, rosette, rosette, rosette, moon, star, rosette]
+      - [pendulum, moon, feather, rosette, rosette, rosette, gear, moon, wave, rosette, wave, moon]
+PZ-LIB-01:   # [ТЕСТ]; раздел «Усадьба» 3.5, книги 01–22; who → who.*, title_key → loan.title.*
+  all: { section: "3.5", books: 22, answer: { number: "09", entry: E_FR }, plans_date: "9.09" }
+  easy:
+    absent: [09]
+    pages: 1
+    rows: 6
+    loan_entries:
+      - {date: '2.1929', id: E01, label: 1.2.07, returned: true, title_key: loan.title.stars, who: AT}
+      - {date: '5.1931', id: E02, label: 6.3.15, returned: true, title_key: loan.title.violin, who: JT}
+      - {date: '8.1931', id: E03, label: 4.1.02, returned: true, title_key: loan.title.birds, who: SC}
+      - {date: '7.09', id: E04, label: 8.6.11, returned: true, title_key: loan.title.preserves, who: ML}
+      - {date: '14.09', id: E05, label: 2.7.19, returned: false, title_key: loan.title.cards, who: JT}
+      - {date: '9.09', id: E_FR, label: 3.5.09, returned: false, title_key: loan.title.plans, who: FR}
+  normal:
+    absent: [09, '14']
+    placeholders: ['14']
+    pages: 1
+    rows: 12
+    loan_entries:
+      - {date: '2.1929', id: E01, label: 1.2.07, returned: true, title_key: loan.title.stars, who: AT}
+      - {date: '5.1931', id: E02, label: 6.3.15, returned: true, title_key: loan.title.violin, who: JT}
+      - {date: '8.1931', id: E03, label: 4.1.02, returned: true, title_key: loan.title.birds, who: SC}
+      - {date: '1928', id: E06, label: 3.5.09, returned: true, title_key: loan.title.plans, who: AT}
+      - {date: '7.09', id: E04, label: 8.6.11, returned: true, title_key: loan.title.preserves, who: ML}
+      - {date: '14.09', id: E05, label: 2.7.19, returned: false, title_key: loan.title.cards, who: JT}
+      - {date: '1927', id: E07, label: 5.2.04, returned: true, title_key: loan.title.textile, who: VT}
+      - {date: '11.1930', id: E08, label: 9.4.21, returned: true, title_key: loan.title.house, who: ML}
+      - {date: '3.1930', id: E09, label: 1.5.08, returned: true, title_key: loan.title.optics, who: AT}
+      - {date: '6.1931', id: E10, label: 7.1.12, returned: true, title_key: loan.title.patents, who: VT}
+      - {date: '2.09', id: E11, label: 2.2.16, returned: false, title_key: loan.title.springs, who: AT}
+      - {date: '9.09', id: E_FR, label: 3.5.09, returned: false, title_key: loan.title.plans, who: FR}
+  hard:
+    absent: [09, '14', '17']
+    placeholders: ['14']
+    on_desk: ['17']
+    pages: 2
+    rows: 20
+    loan_entries:
+      - {date: '1924', id: E12, label: 3.5.09, returned: true, title_key: loan.title.plans, who: VT}
+      - {date: '2.1929', id: E01, label: 1.2.07, returned: true, title_key: loan.title.stars, who: AT}
+      - {date: '5.1931', id: E02, label: 6.3.15, returned: true, title_key: loan.title.violin, who: JT}
+      - {date: '8.1931', id: E03, label: 4.1.02, returned: true, title_key: loan.title.birds, who: SC}
+      - {date: '1928', id: E06, label: 3.5.09, returned: true, title_key: loan.title.plans, who: AT}
+      - {date: '4.1929', id: E15, label: 12.2.09, returned: true, title_key: loan.title.weather, who: AT}
+      - {date: '10.1930', id: E16, label: 4.6.18, returned: true, title_key: loan.title.bells, who: AT}
+      - {date: '1.1931', id: E17, label: 6.4.03, returned: true, title_key: loan.title.trade, who: VT}
+      - {date: '7.09', id: E04, label: 8.6.11, returned: true, title_key: loan.title.preserves, who: ML}
+      - {date: '14.09', id: E05, label: 2.7.19, returned: false, title_key: loan.title.cards, who: JT}
+      - {date: '1927', id: E07, label: 5.2.04, returned: true, title_key: loan.title.textile, who: VT}
+      - {date: '11.1930', id: E08, label: 9.4.21, returned: true, title_key: loan.title.house, who: ML}
+      - {date: '3.1930', id: E09, label: 1.5.08, returned: true, title_key: loan.title.optics, who: AT}
+      - {date: '21.08', id: E14, label: 10.3.05, returned: true, title_key: loan.title.ledger, who: FR}
+      - {date: '9.1930', id: E18, label: 3.1.14, returned: true, title_key: loan.title.lake, who: SC}
+      - {date: '3.09', id: E19, label: 8.2.20, returned: true, title_key: loan.title.automata, who: AT}
+      - {date: '6.1931', id: E10, label: 7.1.12, returned: true, title_key: loan.title.patents, who: VT}
+      - {date: '2.09', id: E11, label: 2.2.16, returned: false, title_key: loan.title.springs, who: AT}
+      - {date: '12.10', id: E13, label: 3.5.17, returned: false, title_key: loan.title.vanes, who: AT}
+      - {date: '9.09', id: E_FR, label: 3.5.09, returned: false, title_key: loan.title.plans, who: FR}
+PZ-GAL-01:   # [ТЕСТ]; таблица 6.4 (v0.3: AN4 1760, AN8 1826); пары рам P1–P2, P3–P4, P5–P6, P7–P8
+  all:
+    age_bands: { young_max: 30, older_min: 40 }
+    ancestors:
+      AN1: { sex: m, born: 1725, died: 1792, portrait: P3, silhouette: wig_bow, object: quill }
+      AN2: { sex: f, born: 1731, died: 1800, portrait: P4, silhouette: lace_cap, object: fan }
+      AN3: { sex: m, born: 1758, died: 1821, portrait: P1, silhouette: high_collar, object: pendulum }
+      AN4: { sex: f, born: 1760, died: 1830, portrait: P2, silhouette: turban, object: book }
+      AN5: { sex: m, born: 1790, died: 1858, portrait: P7, silhouette: cravat, object: star_chart }
+      AN6: { sex: f, born: 1796, died: 1871, portrait: P8, silhouette: curls, object: shawl }
+      AN7: { sex: m, born: 1824, died: 1889, portrait: P5, silhouette: muttonchops, object: top_hat }
+      AN8: { sex: f, born: 1826, died: 1899, portrait: P6, silhouette: hair_net, object: cameo }
+    frames:
+      P1: {band: older, date: 1801, sex: m}
+      P2: {band: older, date: 1801, sex: f}
+      P3: {band: older, date: 1786, sex: m}
+      P4: {band: older, date: 1786, sex: f}
+      P5: {band: older, date: 1866, sex: m}
+      P6: {band: older, date: 1866, sex: f}
+      P7: {band: young, date: 1817, sex: m}
+      P8: {band: young, date: 1817, sex: f}
+  easy:   { in_place: [P1, P2, P3, P4], decoy_plaques: [], lid: both_arrow }
+  normal: { in_place: [P1, P2], decoy_plaques: [], lid: both }
+  hard:
+    in_place: []
+    lid: first
+    decoy_plaques: [{born: 1868, died: 1920, id: ELIZA, sex: f}, {born: 1867, died: 1912, id: MATTHIAS, sex: m}]
+PZ-MUS-02:   # дата холста портрета Тарна в галерее (слой); источник MUS-02 (акт IV), снимок SNAP-GAL-TARN
+  all: { veronica_year: 1893, signs_reward: [feather, pendulum, star] }
+PZ-LIB-03:   # [ТЕСТ]; тома слева направо, ответ — позиции от старшего к младшему (D* — обманки)
+  easy: { volumes: [AN5, AN1, AN7, AN3], answer: [2, 4, 1, 3], check_at: each }
+  normal: { volumes: [AN5, AN2, AN7, AN1, AN6, AN3], answer: [4, 2, 6, 1, 5, 3], check_at: end }
+  hard: { volumes: [AN6, D1, AN3, AN8, AN1, AN5, D2, AN2, AN7, AN4], answer: [5, 8, 3, 10, 6, 1, 9, 4], check_at: end }
+PZ-BIL-01:   # [ТЕСТ]; забито = 120 − шары на сукне (шар в лузе — забит); партия — ровно 2 струны; код — остальные сверху вниз
+  easy: {balls_on_cloth: [3, 7, 10, 11, 14, 15], chalk: true, code: [21, 35, 7], game_rails: [26, 34], pocketed: 60, rails: [21, 26, 35, 34, 7]}
+  normal: {balls_on_cloth: [1, 4, 6, 9, 13, 15], code: [38, 16, 53, 9], game_rails: [27, 45], pocketed: 72, rails: [38, 27, 16, 53, 45, 9]}
+  hard: {ball_in_jaw: 6, balls_on_cloth: [2, 5, 8, 11, 12, 14], code: [31, 8, 42, 57], face_down: [11, 14], game_rails: [27, 41], pocketed: 68, rails: [31, 27, 8, 42, 41, 57]}
+PZ-STUDY-04:   # код — PZ-BIL-01.<lvl>.code (один источник, spec 11.3 п. 8)
+  all: { iou_sum: 1200 }
+  easy:   { arrows: [R, L, R] }
+  normal: { arrows: [R, L, R, L] }
+  hard:   { arrows: [R, L, R, L] }
+PZ-JUL-01:   # [ТЕСТ]; код — такты с ♠ в порядке исполнения (повтор, на С — вольты)
+  all: { money: 300, debts: { club: 450, tailor: 120, pawn: 200 } }
+  easy: {bars: 6, code: '335', repeat: [2, 3], repeat_arrow: true, spades: [3, 5], wheels: 3}
+  normal: {bars: 8, code: '2447', repeat: [3, 5], repeat_arrow: true, spades: [2, 4, 7], wheels: 4}
+  hard: {bars: 10, code: '46479', repeat: [3, 6], repeat_arrow: false, spades: [4, 6, 7, 9], teacher_circles: [2, 8], volta_marks: true, voltas: {1: 6, 2: 7}, wheels: 5}
+PZ-BIL-02:   # [ТЕСТ]; кольца — генерация (zone3_data.py --gen bil02); гнёзда — позиции 0 и 7
+  all: { slots: [0, 7] }
+  easy:
+    answer: [[3, 14], [7, 11], [10, 15]]
+    chalk: true
+    rings:
+      - [11, 12, 10, 7, 15, 13, 3, 4, 5, 8, 2, 1, 9, 14, 6]
+      - [12, 8, 9, 7, 2, 10, 15, 14, 3, 4, 11, 13, 5, 6, 1]
+      - [4, 9, 8, 15, 7, 1, 12, 5, 11, 13, 10, 6, 2, 3, 14]
+  normal:
+    answer: [[15, 1], [9, 4], [13, 6]]
+    rings:
+      - [8, 11, 4, 15, 5, 7, 6, 13, 9, 3, 14, 1, 2, 10, 12]
+      - [5, 15, 11, 4, 12, 3, 6, 13, 8, 10, 7, 9, 1, 14, 2]
+      - [8, 11, 12, 14, 5, 13, 4, 9, 2, 15, 1, 3, 6, 10, 7]
+  hard:
+    answer: [[2, 14], [11, 5], [8, 12]]
+    rings:
+      - [12, 11, 8, 10, 2, 5, 1, 4, 3, 6, 13, 14, 15, 9, 7]
+      - [6, 13, 4, 7, 5, 14, 10, 1, 9, 8, 12, 11, 15, 3, 2]
+      - [2, 12, 7, 10, 14, 1, 11, 6, 15, 8, 5, 4, 3, 13, 9]
+PZ-JUL-02:   # [ТЕСТ]; цвета пластинок; ≠ мелодии часов холла (LL-3) и не содержит её
+  easy: {phrase: [yellow, green, white, red]}
+  normal: {phrase: [yellow, green, green, white, red, blue]}
+  hard: {marks_elsewhere: [green, blue], phrase: [yellow, green, green, white, red, blue, yellow], smudged: [3, 6]}
+EV-EVENING-1:     # сюжетный час (DLG-EVE-001 «шесть»): в release то же — исключение 10.2
+  all: { clock: "18:00" }
+EV-SUPPER-BELL:   # сюжетный час (DLG-SUP-002, DLG-KIT-240 «семь»): в release то же — исключение 10.2
+  all: { clock: "19:00" }

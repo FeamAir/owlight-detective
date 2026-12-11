@@ -1055,7 +1055,8 @@ def check_graph2(d: dict, rep) -> dict:
     """Every order of solving zones 1 and 2 (a state = the set of solved puzzles; looking around is free and taken
     at once): no dead ends, the zone end reachable, fronts by room ≤ max (spec 2.2)."""
     nodes = d["nodes"]
-    puzzles = [n for n, v in nodes.items() if v.get("kind") in ("puzzle", "action")]   # STUDY-01 — an action (v2.0)
+    # STUDY-01 — an action (v2.0); zone 3 nodes have their own graph (tools/zone3_data.py check_graph3)
+    puzzles = [n for n, v in nodes.items() if v.get("kind") in ("puzzle", "action") and v.get("zone", 1) in (1, 2)]
     mandatory = {p for p in puzzles if nodes[p].get("mandatory")}
     zone2 = {p for p in puzzles if nodes[p].get("zone") == 2}
     fronts_max = int(((d.get("slice2") or {}).get("fronts") or {}).get("max", 4))

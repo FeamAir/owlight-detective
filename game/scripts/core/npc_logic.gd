@@ -122,6 +122,10 @@ static func topics(st: GameState, dialog_id: String) -> Array:
 		if st.cond_ok(t.get("when")):
 			var e: Dictionary = t.duplicate()
 			e["carried"] = false
+			# zone 3 (JULIAN.money): the level's own lines (lines_by_level.hard — the hard admission)
+			var by_level: Dictionary = t.get("lines_by_level", {})
+			if by_level.has(st.difficulty):
+				e["lines"] = by_level[st.difficulty]
 			out.append(e)
 	# carried_from: [DIALOG…] or (zone 2) {DIALOG: {speaker: X}} — only the topics of that speaker move with them
 	var cf: Variant = dl.get("carried_from", [])
@@ -177,7 +181,8 @@ static func open_dialog(st: GameState, dialog_id: String) -> Array:
 	if dl.is_empty():
 		return []
 	if st.has("met." + dialog_id):
-		return []
+		# zone 3 (GALJUL): a short greeting on each later opening (intro_again)
+		return Array(dl.get("intro_again", [])).duplicate()
 	st.set_flag("met." + dialog_id)
 	return Array(dl.get("intro", [])).duplicate()
 
