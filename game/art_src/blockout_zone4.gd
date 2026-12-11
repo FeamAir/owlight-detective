@@ -200,6 +200,17 @@ func _remove_box(parent: Node, center: Vector3, size: Vector3) -> int:
 
 
 func _add_list_meta(n: Node, key: String, vals: Array) -> void:
+	# a mesh gets a wrapper node carrying the list: render_people.gd hides every mesh for its figure pass and then
+	# show_for_view would switch a tagged mesh back on (it would land in the sprite of a figure in front of it)
+	if n is GeometryInstance3D and not n.has_meta(key) and n.get_parent() != null:
+		var par := n.get_parent()
+		var w := Node3D.new()
+		w.name = "z4w_" + str(n.name)
+		par.add_child(w)
+		par.move_child(w, n.get_index())
+		par.remove_child(n)
+		w.add_child(n)
+		n = w
 	var cur: Array = n.get_meta(key, [])
 	for v in vals:
 		if not (v in cur):
@@ -1333,7 +1344,7 @@ func _closeups() -> void:
 	_cu("cu_gard_gate", Vector3(9.0, 1.6, -94.6), Vector3(9.0, 1.1, -98.0), 50.0, ["garden"], "VP-GARD-1")
 	_cu("cu_maze_dial", Vector3(9.0, 1.75, -108.2), Vector3(9.0, 0.98, -109.3), 40.0, ["garden"], "VP-MAZE-C")
 	_cu("cu_maze_statues", Vector3(12.0, 1.6, -108.0), Vector3(14.5, 1.6, -109.0), 50.0, ["garden"], "VP-MAZE-C")
-	_cu("cu_maze_chapel", Vector3(9.0, 1.7, -112.6), Vector3(9.0, 2.2, -123.0), 44.0, ["garden"], "VP-MAZE-C")
+	_cu("cu_maze_chapel", Vector3(9.0, 1.7, -115.4), Vector3(9.0, 2.2, -123.0), 44.0, ["garden"], "VP-MAZE-C")
 	_cu("cu_liv_orangery", Vector3(-7.6, F + 1.3, -82.2), Vector3(-7.6, F + 1.15, -84.0), 56.0, ["liv", "orangery"], "VP-LIV-1")
 	_cu("cu_kit_pantry", Vector3(-10.6, F + 1.5, -58.6), Vector3(-12.45, F + 1.05, -58.3), 44.0, ["kit", "pantry"], "state:pantry_open")
 	# cu_gal_cuckoo_weight (5.8): the underside of a weight (the stamp — a values layer by level) — a small studio far
@@ -1348,10 +1359,10 @@ func _closeups() -> void:
 	b.cyl(wb + Vector3(0, -0.001, 0), 0.027, 0.002, Color("#9A7436"), false, 24)
 	b._obj = ""
 	b.capsule(wb + Vector3(0, 0.19, 0), wb + Vector3(0, 0.6, 0), 0.0015, _mat(Color("#CDBFA2")))
-	b._spot(wb + Vector3(0.25, -0.35, 0.45), wb, BO.LAMP, 2.2, 30.0, true, 2.0)
+	b._spot(wb + Vector3(0.25, -0.35, 0.45), wb, BO.LAMP, 0.6, 30.0, true, 2.0)
 	b._omni(wb + Vector3(-0.3, 0.2, 0.4), Color("#C8B8A0"), 0.4, 2.0, false)
 	b._geo = pv
-	b.cu_camera("cu_gal_cuckoo_weight", wb + Vector3(0.0, -0.13, 0.11), wb + Vector3(0, 0.01, 0), 40.0, Vector2i(1600, 720), {"ambient": 0.6, "pos": wb + Vector3(0.3, -0.4, 0.5), "target": wb, "color": Color("#FFE2B8"), "energy": 1.2, "angle": 30.0}, true)
+	b.cu_camera("cu_gal_cuckoo_weight", wb + Vector3(0.0, -0.13, 0.11), wb + Vector3(0, 0.01, 0), 40.0, Vector2i(1600, 720), {"ambient": 0.6, "pos": wb + Vector3(0.3, -0.4, 0.5), "target": wb, "color": Color("#FFE2B8"), "energy": 0.35, "angle": 30.0}, true)
 	b._closeups.get_child(b._closeups.get_child_count() - 1).set_meta("rooms", ["none"])
 	b._closeups.get_child(b._closeups.get_child_count() - 1).set_meta("vp", "state:cuckoo_weight")
 	# frames (no panorama): the supper from Clara's place, «Ночь 1» hall and dining room

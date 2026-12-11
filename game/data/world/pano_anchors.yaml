@@ -137,6 +137,10 @@ viewpoints:
       u: 0.5972
       v: 0.0302
     anchors:
+      HS-CONS-BENCH:
+        yaw: 60.6
+        pitch: -25.1
+        size_deg: 20.6
       HS-CONS-OUTDOOR:
         yaw: 0.0
         pitch: -9.5
@@ -372,10 +376,6 @@ viewpoints:
         yaw: 252.6
         pitch: 3.8
         size_deg: 17.6
-      maze_fork_1:
-        yaw: 0.0
-        pitch: -4.9
-        size_deg: 1.8
   VP-GATE-1:
     heading: 0.0
     interior: false

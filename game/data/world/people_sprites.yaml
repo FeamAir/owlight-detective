@@ -51,13 +51,13 @@ sprites:
   vp: VP-HALL-1
   image: martha_hall@VP-HALL-1
   tap: true
-  yaw: 293.41
+  yaw: 291.4
   pitch: -13.93
-  width_deg: 18.74
+  width_deg: 14.72
   height_deg: 34.94
   dist: 2.9
   px:
-  - 327
+  - 257
   - 627
 - id: felix_corr
   figure: fig_felix
@@ -65,14 +65,14 @@ sprites:
   vp: VP-CORR-1
   image: felix_corr@VP-CORR-1
   tap: false
-  yaw: 188.5
-  pitch: -14.62
-  width_deg: 24.6
-  height_deg: 36.76
+  yaw: 185.21
+  pitch: -12.71
+  width_deg: 18.03
+  height_deg: 32.94
   dist: 3.1
   px:
-  - 449
-  - 692
+  - 329
+  - 620
 - id: martha_corr
   figure: fig_martha
   anchor: NPC-CORR-MARTA
@@ -108,13 +108,13 @@ sprites:
   image: julian_gal@VP-GAL-1
   tap: true
   yaw: 264.0
-  pitch: -7.69
+  pitch: -7.02
   width_deg: 7.38
-  height_deg: 18.62
+  height_deg: 17.29
   dist: 5.8
   px:
   - 176
-  - 447
+  - 415
 - id: julian_bil
   figure: fig_julian
   anchor: NPC-BIL-JULIAN

@@ -943,7 +943,7 @@ hotspots:
         kind: document
   - id: HS-CONS-BENCH
     vp: VP-CONS-1
-    pos: { yaw: 70, pitch: -18, size_deg: 14 }
+    pos: { yaw: 60.6, pitch: -25.1, size_deg: 20.6 }
     action: { kind: line, line: DLG-CONS-004 }
   - id: HS-CONS-OUTDOOR
     vp: VP-CONS-1

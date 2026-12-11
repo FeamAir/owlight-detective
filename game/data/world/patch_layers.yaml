@@ -80,10 +80,10 @@ patches:
       yaw: 358.94
   docdoor_ajar:
     shown_in:
-    - height_deg: 29.34
+    - height_deg: 28.71
       image: docdoor_ajar_at_VP-GAL-1
-      pitch: -4.46
-      px: [419, 1408]
+      pitch: -4.21
+      px: [419, 1378]
       vp: VP-GAL-1
       width_deg: 8.93
       yaw: 49.12

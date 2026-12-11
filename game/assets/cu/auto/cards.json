@@ -13,6 +13,48 @@
   "upscale": 3.0,
   "vp": "VP-ALLEY-2"
  },
+ "HS-CONS-BENCH": {
+  "pano": "pan_cons_n1_day",
+  "pano_sha1": "e587c79d721c37ec18562bc525469d8bb2a855e4",
+  "spec": {
+   "h": 960,
+   "pitch": -25.1,
+   "tan_h": 0.24948,
+   "tan_w": 0.24948,
+   "w": 960,
+   "yaw": 60.6
+  },
+  "upscale": 3.0,
+  "vp": "VP-CONS-1"
+ },
+ "HS-CONS-OUTDOOR": {
+  "pano": "pan_cons_n1_day",
+  "pano_sha1": "e587c79d721c37ec18562bc525469d8bb2a855e4",
+  "spec": {
+   "h": 960,
+   "pitch": -9.5,
+   "tan_h": 0.42695,
+   "tan_w": 0.42695,
+   "w": 960,
+   "yaw": 0.0
+  },
+  "upscale": 1.8,
+  "vp": "VP-CONS-1"
+ },
+ "HS-CONS-PUMP": {
+  "pano": "pan_cons_n1_day",
+  "pano_sha1": "e587c79d721c37ec18562bc525469d8bb2a855e4",
+  "spec": {
+   "h": 960,
+   "pitch": -18.8,
+   "tan_h": 0.17625,
+   "tan_w": 0.17625,
+   "w": 960,
+   "yaw": 138.4
+  },
+  "upscale": 4.2,
+  "vp": "VP-CONS-1"
+ },
  "HS-CORR-WINDOW": {
   "pano": "pan_corr_n1_day",
   "pano_sha1": "aff13512b8236d30922872269878c4bfabda2b87",
@@ -26,6 +68,20 @@
   },
   "upscale": 1.7,
   "vp": "VP-CORR-1"
+ },
+ "HS-DOC-WINDOW": {
+  "pano": "pan_doc_n1_day",
+  "pano_sha1": "2862e0253f894220e011ea324f8a58152c62fdd7",
+  "spec": {
+   "h": 960,
+   "pitch": 4.4,
+   "tan_h": 0.31745,
+   "tan_w": 0.31745,
+   "w": 960,
+   "yaw": 90.0
+  },
+  "upscale": 2.4,
+  "vp": "VP-DOC-1"
  },
  "HS-HALL-COATRACK": {
   "pano": "pan_hall_n1_day",
@@ -82,6 +138,48 @@
   },
   "upscale": 3.2,
   "vp": "VP-LIV-1"
+ },
+ "HS-MAZE-CHAPEL": {
+  "pano": "pan_maze_c_dusk",
+  "pano_sha1": "b31dc24fd77b6a2b3957ac0e4705a3432d5d6ae9",
+  "spec": {
+   "h": 960,
+   "pitch": 1.3,
+   "tan_h": 0.08207,
+   "tan_w": 0.08207,
+   "w": 960,
+   "yaw": 0.0
+  },
+  "upscale": 9.0,
+  "vp": "VP-MAZE-C"
+ },
+ "HS-MAZE-DIAL": {
+  "pano": "pan_maze_c_dusk",
+  "pano_sha1": "b31dc24fd77b6a2b3957ac0e4705a3432d5d6ae9",
+  "spec": {
+   "h": 960,
+   "pitch": -22.9,
+   "tan_h": 0.3332,
+   "tan_w": 0.3332,
+   "w": 960,
+   "yaw": 0.0
+  },
+  "upscale": 2.3,
+  "vp": "VP-MAZE-C"
+ },
+ "HS-MAZE-STATUES": {
+  "pano": "pan_maze_c_dusk",
+  "pano_sha1": "b31dc24fd77b6a2b3957ac0e4705a3432d5d6ae9",
+  "spec": {
+   "h": 960,
+   "pitch": 0.5,
+   "tan_h": 0.17136,
+   "tan_w": 0.17136,
+   "w": 960,
+   "yaw": 79.7
+  },
+  "upscale": 4.3,
+  "vp": "VP-MAZE-C"
  },
  "HS-PIER-LIFEBUOY": {
   "pano": "pan_pier_n1_day",
