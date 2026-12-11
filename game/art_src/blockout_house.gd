@@ -2412,13 +2412,13 @@ func _zone3_closeups() -> void:
 	var zn := -84.0 + TX + 0.03
 	var zs := -75.0 - TI * 0.5 - 0.02
 	var xw := 4.5 + TI * 0.5 + 0.02
-	hcu("cu_lib_cases_n", Vector3(10.8, F + 1.5, -78.0), Vector3(10.8, F + 1.5, zn), 50.0, ["lib"], "VP-LIB-1")
-	hcu("cu_lib_cases_e", Vector3(11.5, F + 1.5, -79.6), Vector3(16.6, F + 1.5, -79.6), 42.0, ["lib"], "VP-LIB-1")
-	hcu("cu_lib_cases_s", Vector3(11.65, F + 1.5, -80.6), Vector3(11.65, F + 1.5, zs), 48.0, ["lib"], "VP-LIB-1")
-	hcu("cu_lib_case12", Vector3(7.9, F + 1.5, -78.2), Vector3(xw, F + 1.45, -78.2), 56.0, ["lib"], "VP-LIB-1")
+	hcu("cu_lib_cases_n", Vector3(10.8, F + 1.5, -78.4), Vector3(10.8, F + 1.5, zn), 54.0, ["lib"], "VP-LIB-1")
+	hcu("cu_lib_cases_e", Vector3(12.2, F + 1.5, -79.6), Vector3(16.6, F + 1.5, -79.6), 44.0, ["lib"], "VP-LIB-1")
+	hcu("cu_lib_cases_s", Vector3(11.65, F + 1.5, -80.2), Vector3(11.65, F + 1.5, zs), 48.0, ["lib"], "VP-LIB-1")
+	hcu("cu_lib_case12", Vector3(7.6, F + 1.5, -78.2), Vector3(xw, F + 1.45, -78.2), 62.0, ["lib"], "VP-LIB-1")
 	var dk := Vector3(7.6, F, -80.4)
 	hcu("cu_lib_desk", dk + Vector3(1.0, 1.5, 0.3), dk + Vector3(0.0, 0.8, 0.0), 46.0, ["lib"], "VP-LIB-1")
-	var lc := Vector3(13.0, F, -77.6)
+	var lc := Vector3(12.6, F, -77.9)
 	hcu("cu_lib_lectern", lc + Vector3(-0.9, 1.6, -0.4), lc + Vector3(0, 1.12, 0), 34.0, ["lib"], "VP-LIB-1")
 	var c11 := Vector3(7.9, F, zs - 0.42)
 	hcu("cu_lib_cab11", c11 + Vector3(0, 1.0, -1.5), c11 + Vector3(0, 0.38, 0), 40.0, ["lib"], "VP-LIB-1")
@@ -2440,8 +2440,8 @@ func _zone3_closeups() -> void:
 	hcu("cu_jul_metal", mb + Vector3(0.7, 1.1, 0.4), mb + Vector3(0, 0.5, 0), 34.0, ["jul"], "VP-JUL-1")
 	var jd := Vector3(-7.0, F2, -77.5)
 	hcu("cu_jul_desk", jd + Vector3(0, 1.45, 0.7), jd + Vector3(0, 0.78, 0), 44.0, ["jul"], "VP-JUL-1")
-	hcu("cu_bil_table", Vector3(-12.3, F + 1.6, -69.6), Vector3(-12.3, F + 0.82, -67.3), 50.0, ["bil"], "VP-BIL-1")
-	hcu("cu_bil_table_s", Vector3(-12.3, F + 1.6, -65.4), Vector3(-12.3, F + 0.82, -67.7), 50.0, ["bil"], "VP-BIL-1")
+	hcu("cu_bil_table", Vector3(-12.3, F + 1.6, -69.8), Vector3(-12.3, F + 0.82, -67.5), 50.0, ["bil"], "VP-BIL-1")
+	hcu("cu_bil_table_s", Vector3(-12.3, F + 1.6, -65.6), Vector3(-12.3, F + 0.82, -67.9), 50.0, ["bil"], "VP-BIL-1")
 	var bx := -9.5 - TI * 0.5 - 0.03
 	hcu("cu_bil_board", Vector3(-11.4, F + 1.6, -66.6), Vector3(bx, F + 1.6, -66.6), 44.0, ["bil"], "VP-BIL-1")
 	var rx := -15.0 + TX + 0.05
@@ -2507,10 +2507,15 @@ func _lib_case(n: int, o: Vector3, rot: float, open_cab: bool = false) -> void:
 			var bh := rng.randf_range(0.2, 0.27)
 			_lb(o, rot, Vector3(x + bw * 0.5, y0 + bh * 0.5, -d * 0.5 + 0.02), Vector3(bw - 0.004, bh, d - 0.12), pal[rng.randi() % pal.size()])
 			x += bw
-	# brass number plate on the cornice (digits — every cabinet, acceptance item 6.1)
-	var plate := Basis(Vector3.UP, deg_to_rad(rot)) * Vector3(0, 2.86, 0.045)
-	_lb(o, rot, Vector3(0, 2.86, 0.03), Vector3(0.26, 0.11, 0.012), BRASS)
-	_digits(str(n), o + plate, rot, 0.085)
+	# brass number plate on the cornice (digits — every cabinet, acceptance item 6.1). Director 11.12: 0.5 × 0.2 m so the
+	# number reads on a phone; in the close-ups the engine writes the number over the plate (cu_zones plate_<n>,
+	# CloseupScreen, ≥ 28 px at 2340×1080) — the baked digits are for the panorama only
+	var keep_obj := _obj
+	_obj = "plate_%d" % n
+	var plate := Basis(Vector3.UP, deg_to_rad(rot)) * Vector3(0, 2.84, 0.045)
+	_lb(o, rot, Vector3(0, 2.84, 0.03), Vector3(0.5, 0.2, 0.012), BRASS)
+	_digits(str(n), o + plate, rot, 0.16)
+	_obj = keep_obj
 
 
 func _library() -> void:
@@ -2587,7 +2592,7 @@ func _library() -> void:
 	_chair(dk + Vector3(-0.75, 0, 0.0), 90.0)
 	anchor("HS-LIB-DESK", dk + Vector3(0.1, 0.95, 0.0), ["VP-LIB-1"], 0.7)
 	# the lectern with the telegraph directory (seed for SEC-03)
-	var lc := Vector3(13.0, F, -77.6)
+	var lc := Vector3(12.6, F, -77.9)
 	_obj = "lectern"
 	cyl(lc, 0.05, 1.05, WALNUT, true, 8)
 	box(lc + Vector3(0, 1.1, 0), Vector3(0.5, 0.04, 0.38), WALNUT.darkened(0.1), -20.0, false)
@@ -2632,26 +2637,38 @@ func _billiard() -> void:
 	for k in 6:
 		box(Vector3(-14.55 + k * 0.92, F + 1.6, -63.0 - TI * 0.5 - 0.03), Vector3(0.8, 2.9, 0.02), WALNUT.darkened(0.18), 0.0, false)
 	_casing("z", -72.0, -12.4, 1.0, 2.2, TI * 0.5, WALNUT.darkened(0.2))
-	# the table (zone 2 painted the DIN-1 gap with this one: centre z −67.5, 1.4 × 2.6 — kept, see the report)
+	# the table (spec 5.4, director 11.12): centre (−12.3; −67.7), 1.45 × 2.6 m
+	var tz := -67.7
 	_obj = "table"
-	box(Vector3(-12.3, F + 0.4, -67.5), Vector3(1.4, 0.8, 2.6), BAIZE)
+	box(Vector3(-12.3, F + 0.4, tz), Vector3(1.45, 0.8, 2.6), BAIZE)
 	for sx in [-1.0, 1.0]:                                                                             # rails (the cloth stays green)
-		box(Vector3(-12.3 + sx * 0.74, F + 0.83, -67.5), Vector3(0.08, 0.06, 2.76), WALNUT, 0.0, false)
-		box(Vector3(-12.3, F + 0.83, -67.5 + sx * 1.34), Vector3(1.56, 0.06, 0.08), WALNUT, 0.0, false)
-	for p in [Vector2(-13.05, -68.85), Vector2(-11.55, -68.85), Vector2(-13.05, -67.5), Vector2(-11.55, -67.5),
-			Vector2(-13.05, -66.15), Vector2(-11.55, -66.15)]:
-		cyl(Vector3(p.x, F + 0.78, p.y), 0.06, 0.06, Color("#151515"), false, 10)                  # pockets
+		box(Vector3(-12.3 + sx * 0.765, F + 0.83, tz), Vector3(0.08, 0.06, 2.76), WALNUT, 0.0, false)
+		box(Vector3(-12.3, F + 0.83, tz + sx * 1.34), Vector3(1.61, 0.06, 0.08), WALNUT, 0.0, false)
+	for p in [Vector2(-13.075, -1.35), Vector2(-11.525, -1.35), Vector2(-13.075, 0.0), Vector2(-11.525, 0.0),
+			Vector2(-13.075, 1.35), Vector2(-11.525, 1.35)]:
+		cyl(Vector3(p.x, F + 0.78, tz + p.y), 0.06, 0.06, Color("#151515"), false, 10)             # pockets
 	# the balls (their numbers are the layer by values; 6 on the cloth, hard: one more in a pocket's jaws)
-	for p in [Vector2(-12.0, -68.4), Vector2(-12.6, -68.0), Vector2(-12.2, -67.2), Vector2(-11.8, -66.7),
-			Vector2(-12.7, -66.5), Vector2(-12.4, -66.9)]:
-		ellipsoid(Vector3(p.x, F + 0.835, p.y), Vector3(0.03, 0.03, 0.03), IVORY)
-	box(Vector3(-11.52, F + 0.86, -68.2), Vector3(0.1, 0.005, 0.14), PAPER, 0.0, false)              # Julian's note
+	for p in [Vector2(-12.0, -0.9), Vector2(-12.6, -0.5), Vector2(-12.2, 0.3), Vector2(-11.8, 0.8),
+			Vector2(-12.7, 1.0), Vector2(-12.4, 0.6)]:
+		ellipsoid(Vector3(p.x, F + 0.835, tz + p.y), Vector3(0.03, 0.03, 0.03), IVORY)
+	box(Vector3(-11.5, F + 0.86, tz - 0.7), Vector3(0.1, 0.005, 0.14), PAPER, 0.0, false)            # Julian's note
 	_obj = ""
-	_lamp_shade(Vector3(-12.3, F + 1.9, -67.5), Vector3(0.5, 0.12, 0.9), 2.4)
-	_omni(Vector3(-12.3, F + 1.8, -69.5), WARM, 1.2, 5.0, false)
-	_omni(Vector3(-12.3, F + 1.6, -65.5), WARM, 0.7, 5.0, false)
-	_spot(Vector3(-12.3, F + 1.84, -67.5), Vector3(-12.3, F + 0.8, -67.5), WARM, 4.0, 60.0, true, 3.0)   # the lamp on the cloth
-	anchor("HS-BIL-TABLE", Vector3(-12.3, F + 0.9, -67.5), ["VP-BIL-1"], 1.2)
+	_lamp_shade(Vector3(-12.3, F + 1.9, tz), Vector3(0.5, 0.12, 0.9), 2.4)
+	_omni(Vector3(-12.3, F + 1.8, tz - 2.0), WARM, 1.2, 5.0, false)
+	_omni(Vector3(-12.3, F + 1.6, tz + 2.0), WARM, 0.7, 5.0, false)
+	_spot(Vector3(-12.3, F + 1.84, tz), Vector3(-12.3, F + 0.8, tz), WARM, 4.0, 60.0, true, 3.0)   # the lamp on the cloth
+	anchor("HS-BIL-TABLE", Vector3(-12.3, F + 0.9, tz), ["VP-BIL-1"], 1.2)
+	# the west wall (director 11.12): two windows as on the zone-1 painting, closed from inside by wooden shutters —
+	# no daylight, no touch (the wing stays one storey; the outside is zone 1's)
+	var wx := -15.0 + TX + 0.02
+	for wz in [-70.2, -64.6]:
+		box(Vector3(wx + 0.03, F + 1.7, wz), Vector3(0.06, 1.75, 1.2), WALNUT.darkened(0.25), 0.0, false)   # casing
+		for sz in [-1.0, 1.0]:
+			box(Vector3(wx + 0.07, F + 1.7, wz + sz * 0.26), Vector3(0.03, 1.6, 0.5), WALNUT.lightened(0.05), 0.0, false)
+			for k in 3:                                                                                     # panels
+				box(Vector3(wx + 0.09, F + 1.2 + k * 0.5, wz + sz * 0.26), Vector3(0.01, 0.38, 0.38), WALNUT.darkened(0.1), 0.0, false)
+		box(Vector3(wx + 0.11, F + 1.7, wz), Vector3(0.03, 0.05, 1.1), IRON, 0.0, false)                   # the bar across
+		box(Vector3(wx + 0.06, F + 0.8, wz), Vector3(0.14, 0.05, 1.3), WALNUT.darkened(0.2), 0.0, false)   # sill
 	# the score board (E wall): frame, 6 brass strings with beads (the beads are the layer), the rules plaque
 	var bx := -9.5 - TI * 0.5 - 0.03
 	_obj = "board"
@@ -2682,7 +2699,7 @@ func _billiard() -> void:
 	box(Vector3(-10.2, F + 0.72, -63.6), Vector3(0.09, 0.03, 0.06), Color("#7A2E2A"), 0.0, false)
 	cyl(Vector3(-10.05, F + 0.7, -63.5), 0.05, 0.02, IRON, false, 10)
 	_chair(Vector3(-14.2, F, -64.0), 45.0)
-	_plan["landmarks"].append({"room": "bil", "icon": "ball", "x": -12.3, "z": -67.5})
+	_plan["landmarks"].append({"room": "bil", "icon": "ball", "x": -12.3, "z": -67.7})
 	# the door is behind the table: the mark stands in the doorway, over the table (the floor at 3.45 m is under it)
 	anchor("exit:VP-BIL-1>VP-DIN-1", Vector3(-12.4, F + 1.0, -71.9), ["VP-BIL-1"], 0.6)
 

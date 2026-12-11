@@ -306,7 +306,7 @@ dialogs:
   - id: IDADOOR                        # Ида через дверь гостевой: голос, вместо портрета — картинка закрытой двери (v0.3)
     participants: [IDA, CLARA]
     voice_only: true
-    door_image: cu_gal_idadoor         # engine: кадр двери вместо портрета (ассет door_ida — дизайнер, из росписи галереи)
+    door_image: door_ida               # engine: кадр двери вместо портрета (assets/cu/door_ida.jpg — кадр из cu_gal_idadoor; при росписи галереи — заново)
     intro: [DLG-IDADOOR-001]
     farewell: { label: ui.next, lines: [] }
 

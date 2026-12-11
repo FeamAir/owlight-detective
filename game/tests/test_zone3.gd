@@ -250,7 +250,8 @@ func test_door_dialog_and_intro_again() -> void:
 	st.vp = "VP-GAL-1"
 	var r := Interactions.tap_hotspot(st, "HS-GAL-IDADOOR")
 	eq([r["kind"], r.get("dialog", ""), r.get("npc", "")], ["talk", "IDADOOR", "IDA"], "Ida answers through the door")
-	eq(str(NpcLogic.dialog(data, "IDADOOR").get("door_image", "")), "cu_gal_idadoor", "a door instead of a portrait")
+	eq(str(NpcLogic.dialog(data, "IDADOOR").get("door_image", "")), "door_ida", "a door instead of a portrait")
+	check(data.texture_path("cu", "door_ida").begins_with("res://assets/cu/"), "the door picture door_ida exists")
 	eq(NpcLogic.open_dialog(st, "GALJUL"), ["DLG-JULT-001"], "Julian: the first meeting")
 	eq(NpcLogic.open_dialog(st, "GALJUL"), ["DLG-JULT-002"], "Julian: «Опять вы»")
 
@@ -262,3 +263,25 @@ func test_workshop_signs_card_after_the_note() -> void:
 	eq(Zone3.clue_text_key(st, "CL-WORKSHOP-SIGNS"), "card.cl_workshop_signs", "before the note")
 	st.give("DOC-PATH-002")
 	eq(Zone3.clue_text_key(st, "CL-WORKSHOP-SIGNS"), "card.cl_workshop_signs.door", "after the note")
+
+
+## Director 11.12: every library cabinet's number reads in a close-up — the brass plate is whole in at least one
+## close-up of its wall, and the engine's digits (CloseupScreen.plate_labels, 0.8 of the plate) are ≥ 28 px on a
+## 2340×1080 phone (the 1600×720 picture covers the screen: × 1.5, 30 px cut off each side).
+func test_library_cabinet_numbers_read_on_a_phone() -> void:
+	var walls := {"cu_lib_cases_n": [1, 2, 3, 4], "cu_lib_cases_e": [5, 6, 7], "cu_lib_cases_s": [8, 9, 10, 11],
+		"cu_lib_case12": [12]}
+	var k := maxf(2340.0 / 1600.0, 1080.0 / 720.0)
+	var cut := (1600.0 * k - 2340.0) * 0.5
+	for a in walls:
+		var zones: Dictionary = data.raw["cu_zones"].get(a, {}).get("zones", {})
+		for n in walls[a]:
+			var z: Dictionary = zones.get("plate_%d" % n, {})
+			check(not z.is_empty(), "%s: plate %d in the ID pass" % [a, n])
+			if z.is_empty():
+				continue
+			var x0 := float(z["x"]) * 1600.0 * k - cut
+			var x1 := (float(z["x"]) + float(z["w"])) * 1600.0 * k - cut
+			check(x0 > 0.0 and x1 < 2340.0 and float(z["y"]) > 0.002, "%s: plate %d whole on the phone" % [a, n])
+			var px := float(z["h"]) * 720.0 * k * 0.8
+			check(px >= 28.0, "%s: number %d is %.0f px high on the phone (≥ 28)" % [a, n, px])

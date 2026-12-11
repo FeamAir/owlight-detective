@@ -413,6 +413,33 @@ lines:
     text_en: This door isn't waiting for today. I'll remember it.
     audio_ru: null
     audio_en: null
+  - line_id: DLG-JULDOOR-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Заперто. А Юлиан тасует колоду в двух шагах и даже не поднимает головы.
+    text_en: Locked. And Julian sits shuffling his deck two steps away, without so much as looking up.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JULDOOR-001B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ключ, надо думать, у него в кармане. Просто так он его не отдаст.
+    text_en: The key's in his pocket, I'd imagine. He won't hand it over for nothing.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JULDOOR-001C
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Ломать двери в чужом доме я не стану. Сначала нужен повод спросить.
+    text_en: I'm not breaking down doors in someone else's house. First I need a reason to ask.
+    audio_ru: null
+    audio_en: null
   - line_id: FB-GAL01-E1
     speaker_id: CLARA
     style: thought

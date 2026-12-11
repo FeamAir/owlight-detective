@@ -1,6 +1,6 @@
-# ЗАГЛУШКИ зоны 3 (программист): комнаты плана второго этажа, места на карте, подписи меток переходов.
-# В slice-03-texts.md v1.1 этих ключей нет (есть vp.VP-*-1 и map.floor2) — вопрос сценаристу в отчёте каркаса.
-# Настоящая строка с тем же ключом заменит заглушку (data_build.py предупредит, что заглушку пора удалить).
+# Строки зоны 3, которых не было в slice-03-texts v1.1. С v1.2 их канон — slice-03-texts.md 13.1а и 13.1б, текст
+# здесь тот же (сценарист). После python3 game/tools/sync_lines_from_spec.py они попадут в strings_zone3.yaml, и
+# эти строки можно удалить (data_build предупредит, что заглушка перекрыта). Отладочные debug.* — программиста.
 strings:
   loc.lib:               { ru: "Библиотека", en: "Library" }
   loc.gal:               { ru: "Галерея", en: "Gallery" }
@@ -8,8 +8,8 @@ strings:
   loc.bil:               { ru: "Бильярдная", en: "Billiard room" }
   room.gal:              { ru: "Галерея", en: "Gallery" }
   room.jul:              { ru: "Комната Юлиана", en: "Julian's room" }
-  room.doc:              { ru: "Комната доктора", en: "The doctor's room" }
-  room.ida:              { ru: "Гостевая", en: "Guest room" }
+  room.doc:              { ru: "Западная гостевая", en: "West guest room" }
+  room.ida:              { ru: "Восточная гостевая", en: "East guest room" }
   room.nurs:             { ru: "Детская", en: "Nursery" }
   exit.upstairs:         { ru: "Наверх", en: "Upstairs" }
   exit.downstairs:       { ru: "Вниз, в холл", en: "Down to the hall" }
@@ -17,61 +17,60 @@ strings:
   exit.to_billiard:      { ru: "В бильярдную", en: "To the billiard room" }
   exit.to_julian:        { ru: "В комнату Юлиана", en: "To Julian's room" }
   exit.to_gallery:       { ru: "В галерею", en: "To the gallery" }
-  # --- программист (шаг 2 решения 55): строк нет в slice-03-texts v1.1 — вопрос сценаристу
-  item.iou.desc:        { ru: "Расписка Юлиана из сейфа Тарна.", en: "Julian's IOU from Tarn's safe." }
-  item.jul_key.desc:    { ru: "Ключ, который Юлиан бросил мне в галерее.", en: "The key Julian threw me in the gallery." }
-  item.money.desc:      { ru: "Пачка в банковской ленте с печатью Тарна.", en: "A bundle in a bank band with Tarn's seal." }
-  item.feather2.desc:   { ru: "Второе латунное перо Совиного пути.", en: "The second brass feather of the Owl Path." }
+  item.iou.desc:        { ru: "Расписка Юлиана на имя дяди. Лежала в сейфе Тарна, рядом с пустой денежной шкатулкой.", en: "Julian's IOU to his uncle. It lay in Tarn's safe, next to the empty cash box." }
+  item.jul_key.desc:    { ru: "Ключ от комнаты Юлиана. Бросил на скамью сам: «Ищите — сколько влезет».", en: "The key to Julian's room. He tossed it onto the bench himself: 'Search all you like.'" }
+  item.money.desc:      { ru: "Пачка в банковской ленте, на ленте печать — сова в круге. Нашлась в футляре скрипки Юлиана.", en: "A bundle in a bank band, sealed with an owl in a circle. Found in Julian's violin case." }
+  item.feather2.desc:   { ru: "Второе латунное перо Совиного пути. Лежало в нише за томами предков, с запиской Тарна.", en: "The second brass feather of the Owl Path. It lay in the niche behind the forebears' volumes, with a note from Tarn." }
   speaker.IDA:          { ru: "Ида", en: "Ida" }
-  speaker.DOCTOR:       { ru: "Доктор", en: "The doctor" }
+  speaker.DOCTOR:       { ru: "Доктор Корд", en: "Dr Cord" }
   debug.sp.z3_enter:    { ru: "Зона 3: у двери библиотеки", en: "Zone 3: at the library door" }
   debug.test.z3_enter:  { ru: "Зона 3 (вечер)", en: "Zone 3 (evening)" }
-  slice.03.title:       { ru: "Вечер дня 1", en: "Evening of day 1" }
+  slice.03.title:       { ru: "Вечер первого дня", en: "The first evening" }
   end.zone.LOC-LIB:     { ru: "библиотека", en: "the library" }
   end.zone.LOC-GAL:     { ru: "галерея", en: "the gallery" }
   end.zone.LOC-JUL:     { ru: "комната Юлиана", en: "Julian's room" }
   end.zone.LOC-BIL:     { ru: "бильярдная", en: "the billiard room" }
-  # каркасный экран загадок зоны 3 (Zone3PuzzleScreen): подписи источников и кнопок, которых нет в texts v1.1
+  # экраны загадок зоны 3 (Zone3PuzzleScreen) — подписи только называют то, что на экране (texts 13.1б)
   pz3.card_back:        { ru: "Оборот карточки", en: "Back of the card" }
-  pz3.hall_dial:        { ru: "Окошки часов холла: 10 — ○, 11 — ⌒⌒, 12 — —", en: "Hall clock windows: 10 — ○, 11 — ⌒⌒, 12 — —" }
-  pz3.case:             { ru: "Шкаф", en: "Case" }
+  pz3.hall_dial:        { ru: "Окошки на циферблате в холле", en: "The windows on the hall clock face" }
+  pz3.case:             { ru: "Шкаф", en: "Bookcase" }
   pz3.shelf:            { ru: "Полка", en: "Shelf" }
-  pz3.book:             { ru: "Книга", en: "Book" }
+  pz3.book:             { ru: "Номер", en: "Book" }
   pz3.take_book:        { ru: "Потянуть книгу", en: "Pull the book" }
-  pz3.ordinary_book:    { ru: "Обычная книга", en: "An ordinary book" }
-  pz3.shelf_row:        { ru: "Полка «Усадьба»", en: "'The Estate' shelf" }
+  pz3.ordinary_book:    { ru: "Обычная книга", en: "Just a book" }
+  pz3.shelf_row:        { ru: "Полка раздела", en: "Section shelf" }
   pz3.standin:          { ru: "заместитель", en: "stand-in" }
   pz3.on_desk:          { ru: "на столе выдачи", en: "on the loan desk" }
   pz3.spine:            { ru: "Корешок", en: "Spine" }
-  pz3.cell:             { ru: "Клетка", en: "Cell" }
-  pz3.face_front:       { ru: "Лицевая (сова к себе)", en: "Front (owl towards me)" }
-  pz3.face_back:        { ru: "Оборот", en: "Back" }
+  pz3.cell:             { ru: "Верхняя прорезь: клетка", en: "Top slot: cell" }
+  pz3.face_front:       { ru: "Сторона 1", en: "Side 1" }
+  pz3.face_back:        { ru: "Сторона 2", en: "Side 2" }
   pz3.frame:            { ru: "Рама", en: "Frame" }
-  pz3.young:            { ru: "молодой", en: "young" }
+  pz3.young:            { ru: "в молодости", en: "young" }
   pz3.older:            { ru: "в возрасте", en: "older" }
   pz3.man:              { ru: "мужчина", en: "man" }
   pz3.woman:            { ru: "женщина", en: "woman" }
   pz3.pull:             { ru: "Выдвинуть", en: "Pull out" }
-  pz3.reset:            { ru: "Сбросить", en: "Reset" }
+  pz3.reset:            { ru: "Заново", en: "Start again" }
   pz3.ring:             { ru: "Кольцо", en: "Ring" }
   pz3.balls:            { ru: "Шары на сукне", en: "Balls on the cloth" }
-  pz3.in_jaw:           { ru: "в челюстях лузы", en: "in the pocket jaws" }
+  pz3.in_jaw:           { ru: "застрял в лузе", en: "stuck in the pocket" }
   pz3.face_down:        { ru: "номером вниз", en: "number down" }
   pz3.bars:             { ru: "Такты", en: "Bars" }
-  pz3.dial_dir:         { ru: "Направление", en: "Direction" }
+  pz3.dial_dir:         { ru: "Куда крутить", en: "Which way" }
   pz3.arrows:           { ru: "Стрелки на табличке", en: "Arrows on the plate" }
-  pz3.wheels:           { ru: "Колёсики", en: "Wheels" }
-  pz3.marks:            { ru: "Пометки над нотами", en: "Marks above the notes" }
-  pz3.smudged:          { ru: "залито кофе", en: "coffee stain" }
-  pz3.marks_elsewhere:  { ru: "те же ноты в других тактах", en: "the same notes in other bars" }
-  pz3.bars_metal:       { ru: "Пластинки", en: "Bars" }
+  pz3.wheels:           { ru: "Колёсики замка", en: "Lock wheels" }
+  pz3.marks:            { ru: "Цветные точки над нотами", en: "Coloured dots above the notes" }
+  pz3.smudged:          { ru: "залито кофе", en: "coffee-stained" }
+  pz3.marks_elsewhere:  { ru: "Другие такты", en: "Other bars" }
+  pz3.bars_metal:       { ru: "Пластинки", en: "Tone bars" }
   sil.wig_bow:          { ru: "парик с косичкой и бантом", en: "wig with a queue and bow" }
   sil.lace_cap:         { ru: "кружевной чепец", en: "lace cap" }
   sil.high_collar:      { ru: "высокий воротник, бакенбарды", en: "high collar, side-whiskers" }
   sil.turban:           { ru: "высокий тюрбан", en: "tall turban" }
   sil.cravat:           { ru: "шейный платок узлом", en: "knotted cravat" }
   sil.curls:            { ru: "локоны у висков", en: "curls at the temples" }
-  sil.muttonchops:      { ru: "бакенбарды-«котлеты»", en: "mutton-chop whiskers" }
+  sil.muttonchops:      { ru: "густые бакенбарды до подбородка", en: "mutton-chop whiskers" }
   sil.hair_net:         { ru: "гладкий пробор, сетка", en: "smooth parting, hair net" }
-  sil.D1:               { ru: "мужчина с трубкой (коричневый переплёт)", en: "man with a pipe (brown binding)" }
-  sil.D2:               { ru: "женщина с зонтиком (коричневый переплёт)", en: "woman with a parasol (brown binding)" }
+  sil.D1:               { ru: "мужчина с трубкой · коричневый переплёт", en: "man with a pipe · brown binding" }
+  sil.D2:               { ru: "женщина с зонтиком · коричневый переплёт", en: "woman with a parasol · brown binding" }

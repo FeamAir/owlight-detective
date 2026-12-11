@@ -487,8 +487,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Пять чашек, у каждой свой узор по краю — кайма. Шестое блюдце пустое.
-    text_en: Five cups, each with its own pattern round the rim — a border. The sixth saucer is empty.
+    text_ru: Пять чашек, у каждой свой узор по краю — кайма. А одно блюдце пустое.
+    text_en: Five cups, each with its own pattern round the rim — a border. And one saucer is empty.
     audio_ru: null
     audio_en: null
   - line_id: DLG-DIN-103

@@ -673,7 +673,7 @@ hotspots:
     on_first: { line: DLG-LIB-002, lines: [DLG-GLASS-002], give: [DOC-LIB-LOANBOOK] }
   - id: HS-LIB-LECTERN
     vp: VP-LIB-1
-    pos: { yaw: 219.8, pitch: -7.3, size_deg: 12.7 }
+    pos: { yaw: 220.4, pitch: -8.7, size_deg: 15 }
     min_touch_dp: 56
     action: { kind: document, doc: DOC-LIB-RULES }
     on_first: { line: DLG-LIB-003 }
@@ -770,7 +770,7 @@ hotspots:
   # --- бильярдная (5.4)
   - id: HS-BIL-TABLE
     vp: VP-BIL-1
-    pos: { yaw: 0, pitch: -11.8, size_deg: 41.5 }
+    pos: { yaw: 0, pitch: -11.1, size_deg: 39.3 }
     hit: { left: 9, right: 20, up: 4, down: 20 }    # the doorway above the far rail and Julian at the NW corner (after П22) stay free
     action:
       kind: document

@@ -299,6 +299,45 @@ func _child_def(id: String) -> Dictionary:
 	return {}
 
 
+## Library cabinets (zone 3, director 11.12): every brass number plate a close-up shows whole (world/cu_zones.yaml
+## plate_<n>, from the ID pass) gets its number written by the engine over the baked one — digits, the same in RU and
+## EN, at least PLATE_MIN_PX high on the screen (2340×1080: ≥ 28 px). [{n, rect (plate on screen), fs}]
+const PLATE_MIN_PX := 28
+
+
+func plate_labels() -> Array:
+	var out := []
+	var zones: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {})
+	var pic := pic_rect()
+	for zid in zones:
+		if not str(zid).begins_with("plate_"):
+			continue
+		var z: Dictionary = zones[zid]
+		var x := float(z["x"])
+		var w := float(z["w"])
+		if x <= 0.002 or x + w >= 0.998 or float(z["y"]) <= 0.002:
+			continue                               # cut by the frame: a part of a plate carries no number
+		var r := Rect2(pic.position + Vector2(x, float(z["y"])) * pic.size, Vector2(w, float(z["h"])) * pic.size)
+		if r.position.x < 0.0 or r.end.x > size.x:
+			continue                               # outside the phone's crop
+		out.append({"n": str(zid).substr(6), "rect": r, "fs": maxi(int(r.size.y * 0.8), PLATE_MIN_PX)})
+	return out
+
+
+func _draw_plate(pl: Dictionary) -> void:
+	var font := ThemeDB.fallback_font
+	var fs: int = pl["fs"]
+	var txt := str(pl["n"])
+	var r: Rect2 = pl["rect"]
+	var tw := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var pr := Rect2(r.get_center() - Vector2(maxf(r.size.x, tw + fs * 0.5), maxf(r.size.y, fs * 1.15)) * 0.5,
+		Vector2(maxf(r.size.x, tw + fs * 0.5), maxf(r.size.y, fs * 1.15)))
+	_layer.draw_rect(pr, Color("#B08A3E"))
+	_layer.draw_rect(pr, Color("#5A4420"), false, maxf(1.0, fs * 0.06))
+	var base := pr.get_center().y + font.get_ascent(fs) * 0.5 - font.get_descent(fs) * 0.25
+	_layer.draw_string(font, Vector2(pr.position.x, base), txt, HORIZONTAL_ALIGNMENT_CENTER, pr.size.x, fs, Color("#2A1E14"))
+
+
 func _zone_rect(zone: String) -> Rect2:
 	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get(zone, {})
 	if z.is_empty():
@@ -353,6 +392,8 @@ func _draw_layer() -> void:
 		_layer.draw_rect(sv["rect"], Color(UiKit.LAMP, 0.8), false, 3.0)
 	for sh in SheetText.sheets_of(asset):          # art pilot 01: the real text on the paper (world/cu_zones.yaml sheets)
 		SheetText.draw(_layer, _zone_rect(str(sh.get("zone", ""))), sh)
+	for pl in plate_labels():                      # library cabinets: the numbers on the brass plates (director 11.12)
+		_draw_plate(pl)
 	if asset == "cu_liv_album":
 		_draw_album()
 	# Tarn's desk, first look (owner note 18, QA C7): every thing has its name until it was looked at
