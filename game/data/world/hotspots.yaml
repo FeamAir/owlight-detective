@@ -949,7 +949,7 @@ hotspots:
   - id: HS-CONS-OUTDOOR
     vp: VP-CONS-1
     pos: { yaw: 0, pitch: -9.5, size_deg: 34 }
-    badge: hand
+    badge: keyhole                         # на засове изнутри (QA zone 4 r1 N7)
     action: { kind: line, line: DLG-CONS-006 }
   # --- вход в лабиринт (5.3); калитка лабиринта — выход VP-GARD-1 → VP-MAZE-C за GT-MAZE (viewpoints.yaml)
   - id: HS-GARD-PLAN

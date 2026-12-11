@@ -23,6 +23,8 @@ python3 "$GAME_DIR/tools/gen_placeholders.py"
 
 echo "== tools: panorama auto-checks, unit tests on synthetic data (tools/test_pano_qa.py)"
 python3 "$GAME_DIR/tools/test_pano_qa.py" 2>&1 | tail -3
+echo "== tools: pano_bake — anchors locked by artists stay put (tools/test_pano_bake_locks.py)"
+python3 "$GAME_DIR/tools/test_pano_bake_locks.py" 2>&1 | tail -3
 echo "== tools: data_build — PZ-KIT-02 documents from values (tools/test_data_build_kit02.py)"
 python3 "$GAME_DIR/tools/test_data_build_kit02.py" 2>&1 | tail -3
 

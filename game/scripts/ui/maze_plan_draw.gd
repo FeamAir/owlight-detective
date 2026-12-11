@@ -1,86 +1,67 @@
 class_name MazePlanDraw
 extends RefCounted
 ## The plan of the maze on the brass plate at the maze gate (PZ-MAZE-01, slice-04-spec 6.7; QA zone 4 r1 К3) — one
-## drawing, made by the engine from values PZ-MAZE-01.<lvl>.graph, for the puzzle screen and for the plate of the
-## close-up cu_gard_plan (the painted plate stays blank; the plan is laid over it — the same plan in RU / EN, class A).
-## Forks — rings; the gate — two posts and an arch; the centre — rings of hedge; on every branch, just past its fork,
-## the sign of its post (SignDraw, ≥ 28 px across), upside down where it stands upside down (hard) — only the legend
-## crosses such a sign out. The paths are straight lines between neighbours of the plan grid (the generator keeps them
-## from crossing).
+## drawing for the plate of the close-up cu_gard_plan and for the puzzle screen: the picture and the layout made by
+## tools/maze_plan.py from values PZ-MAZE-01.<lvl>.graph (assets/cu/plan/maze_plan_<profile>_<level>.png,
+## world/maze_plan.json → raw["maze_plan"]). Forks, paths without crossings, the workshop signs as pictures (class A,
+## the same in RU / EN). Here the engine only lays the picture into a rect and, on the puzzle screen, lights the way
+## walked and rings the forks one step on.
 
-const NODE_R := 15.0
-const SIGN_R := 15.0                 # 30 px across at 720 high (≈ 45 px on a 1080 screen)
-const PLATE := Color(0.2, 0.16, 0.1, 0.92)
-const PATH := Color(0.42, 0.6, 0.4)
-const BRASS := Color(0.69, 0.54, 0.24)
+const WALKED := Color("#F2C98A")
+const NEXT := Color("#A4472F")
 
 
-## The position of a node inside rect: the plan uses the width (a cell at most 2.8 times wider than high) so the signs of
-## a horizontal and a diagonal branch of one fork stand apart; the plan is centred.
-static func node_pos(g: Dictionary, n: String, rect: Rect2) -> Vector2:
-	var nodes: Dictionary = g.get("nodes", {})
-	var mx := 1.0
-	var my := 1.0
-	for k in nodes:
-		mx = maxf(mx, float(nodes[k][0]))
-		my = maxf(my, float(nodes[k][1]))
-	var area := rect.size - Vector2(120, 90)
-	var cy := area.y / my
-	var cx := minf(area.x / mx, cy * 2.8)
-	var x0 := rect.position.x + (rect.size.x - cx * mx) / 2.0
-	var p: Array = nodes.get(n, [0, 0])
-	return Vector2(x0 + float(p[0]) * cx, rect.position.y + 45 + float(p[1]) * cy)
+## The drawn plan of a level for the current values profile: {size_px, forks {id: [u, v]}, paths [{a, b, ctrl, …}],
+## fork_r, sign_r, image} ({} — not drawn yet).
+static func plan(data: GameData, level: String) -> Dictionary:
+	return data.raw.get("maze_plan", {}).get("plans", {}).get(data.values_profile, {}).get(level, {})
 
 
-## route — the forks walked (lit), next — the forks one step on (ringed); both empty on the close-up.
-static func draw(ci: CanvasItem, g: Dictionary, rect: Rect2, route: Array = [], next: Array = []) -> void:
-	ci.draw_rect(rect, PLATE)
-	var edges: Array = g.get("edges", [])
-	for e in edges:
-		var a := node_pos(g, str(e["a"]), rect)
-		var b := node_pos(g, str(e["b"]), rect)
-		var on := false
-		for i in route.size() - 1:
-			if {str(route[i]): 1, str(route[i + 1]): 1}.has(str(e["a"])) and {str(route[i]): 1, str(route[i + 1]): 1}.has(str(e["b"])):
-				on = true
-		ci.draw_line(a, b, UiKit.LAMP if on else PATH, 6.0 if on else 4.0)
-	for e in edges:
-		var a := node_pos(g, str(e["a"]), rect)
-		var b := node_pos(g, str(e["b"]), rect)
-		var ln := maxf(a.distance_to(b), 1.0)
-		var off := maxf(0.3 * ln, NODE_R + SIGN_R + 4.0) / ln
-		if e.has("sa"):
-			sign_mark(ci, a.lerp(b, off), str(e["sa"]), bool(e.get("ia", false)))
-		if e.has("sb"):
-			sign_mark(ci, b.lerp(a, off), str(e["sb"]), bool(e.get("ib", false)))
-	for n in g.get("nodes", {}):
-		var c := node_pos(g, str(n), rect)
-		if str(n) == "G":
-			gate_mark(ci, c)
-		elif str(n) == "C":
-			for k in 3:
-				ci.draw_arc(c, NODE_R + 2 + k * 6, 0, TAU, 32, UiKit.LAMP, 3.0)
-			ci.draw_circle(c, 6, UiKit.LAMP)
-		else:
-			ci.draw_circle(c, NODE_R, UiKit.LAMP if route.has(n) else UiKit.IVORY)
-		if str(n) in next:
-			ci.draw_arc(c, NODE_R + 6, 0, TAU, 32, UiKit.MAPLE, 3.0)
+static func texture(data: GameData, level: String) -> Texture2D:
+	var img := str(plan(data, level).get("image", ""))           # "cu/plan/maze_plan_test_hard"
+	if img == "":
+		return null
+	return data.texture(img.get_base_dir(), img.get_file())
 
 
-## The maze gate: two posts and an arch.
-static func gate_mark(ci: CanvasItem, c: Vector2) -> void:
-	ci.draw_rect(Rect2(c + Vector2(-18, -10), Vector2(7, 24)), UiKit.LAMP)
-	ci.draw_rect(Rect2(c + Vector2(11, -10), Vector2(7, 24)), UiKit.LAMP)
-	ci.draw_arc(c + Vector2(0, -10), 14, PI, TAU, 16, UiKit.LAMP, 4.0)
+## The picture's rect inside rect (its aspect kept, centred).
+static func pic_rect(data: GameData, level: String, rect: Rect2) -> Rect2:
+	var sz: Array = plan(data, level).get("size_px", [1320, 900])
+	var ts := Vector2(float(sz[0]), float(sz[1]))
+	var k := minf(rect.size.x / ts.x, rect.size.y / ts.y)
+	return Rect2(rect.position + (rect.size - ts * k) * 0.5, ts * k)
 
 
-## The sign of a post in its brass ring; upside down as it stands.
-static func sign_mark(ci: CanvasItem, c: Vector2, s: String, inverted: bool) -> void:
-	ci.draw_circle(c, SIGN_R, UiKit.INK)
-	ci.draw_arc(c, SIGN_R, 0, TAU, 24, BRASS, 2.0)
-	if inverted:
-		ci.draw_set_transform(c, PI, Vector2.ONE)
-		SignDraw.draw(ci, s, Vector2.ZERO, SIGN_R, UiKit.IVORY, UiKit.INK)
-		ci.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	else:
-		SignDraw.draw(ci, s, c, SIGN_R, UiKit.IVORY, UiKit.INK)
+## A fork on screen.
+static func node_pos(data: GameData, level: String, n: String, rect: Rect2) -> Vector2:
+	var f: Array = plan(data, level).get("forks", {}).get(n, [0.5, 0.5])
+	var pr := pic_rect(data, level, rect)
+	return pr.position + Vector2(float(f[0]), float(f[1])) * pr.size
+
+
+## The plan in rect; route — the forks walked (their paths lit), next — the forks one step on (ringed).
+static func draw(ci: CanvasItem, data: GameData, level: String, rect: Rect2, route: Array = [], next: Array = []) -> void:
+	var tex := texture(data, level)
+	var pr := pic_rect(data, level, rect)
+	if tex != null:
+		ci.draw_texture_rect(tex, pr, false)
+	var p := plan(data, level)
+	var fr := float(p.get("fork_r", 0.02)) * pr.size.x
+	for i in route.size() - 1:
+		for path in p.get("paths", []):
+			var ends := [str(path["a"]), str(path["b"])]
+			if not (ends.has(str(route[i])) and ends.has(str(route[i + 1]))):
+				continue
+			var a := node_pos(data, level, str(path["a"]), rect)
+			var b := node_pos(data, level, str(path["b"]), rect)
+			var c: Array = path.get("ctrl", [])
+			var cp := pr.position + Vector2(float(c[0]), float(c[1])) * pr.size if c.size() == 2 else (a + b) * 0.5
+			var pts := PackedVector2Array()
+			for k in 25:
+				var t := k / 24.0
+				pts.append(a * (1 - t) * (1 - t) + cp * 2.0 * (1 - t) * t + b * t * t)
+			ci.draw_polyline(pts, Color(WALKED, 0.85), maxf(5.0, fr * 0.5))
+	for n in route:
+		ci.draw_circle(node_pos(data, level, str(n), rect), fr, WALKED)
+	for n in next:
+		ci.draw_arc(node_pos(data, level, str(n), rect), fr + 6.0, 0, TAU, 32, NEXT, 4.0)

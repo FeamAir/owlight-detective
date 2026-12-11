@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import json
 import random
 import sys
 from pathlib import Path
@@ -549,6 +550,9 @@ def gen_cons02(seed: int, pieces: int, length: int = 6) -> dict:
 def extend_load(d: dict, rep, data_dir: Path) -> None:
     sl4 = _load(data_dir, "slices/slice_04.yaml") or {}
     d["slice4"] = sl4.get("slice", {})
+    # the plan of the maze, one drawing for the plate of cu_gard_plan and the puzzle screen (tools/maze_plan.py)
+    mp = data_dir / "world" / "maze_plan.json"
+    d["maze_plan"] = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
     if sl4.get("house_reactions"):
         d["slice4"]["house_reactions"] = sl4["house_reactions"]
     for ev in sl4.get("events", []) or []:
@@ -758,6 +762,27 @@ def check_maze01(d, rep, prof, vals) -> None:
             rep.err(f"{w}: legend_rows {rows} must be the first signs of the sequence {seq}")
         elif lvl != "easy" and rows:
             rep.err(f"{w}: legend_rows {rows} — on {lvl} the legend has no rows (director, QA К1)")
+
+
+def check_maze_plan(d, rep, prof, vals) -> None:
+    """The drawn plan (tools/maze_plan.py → world/maze_plan.json, assets/cu/plan/*.png) is the plan of values: the same
+    forks and paths, its picture exists (QA zone 4 r1 К3 — the plate and the puzzle screen show one drawing)."""
+    plans = ((d.get("maze_plan") or {}).get("plans") or {}).get(prof) or {}
+    for lvl in LEVELS:
+        w = f"world/maze_plan.json {prof}.{lvl}"
+        g = values(vals, "PZ-MAZE-01", lvl).get("graph") or {}
+        p = plans.get(lvl)
+        if not p:
+            rep.err(f"{w}: no drawn plan — python3 game/tools/maze_plan.py")
+            continue
+        if set(p.get("forks", {})) != set(g.get("nodes", {})):
+            rep.err(f"{w}: the forks differ from values — python3 game/tools/maze_plan.py")
+        drawn = {frozenset((x["a"], x["b"])) for x in p.get("paths", [])}
+        if drawn != {frozenset((e["a"], e["b"])) for e in g.get("edges", [])}:
+            rep.err(f"{w}: the paths differ from values — python3 game/tools/maze_plan.py")
+        img = Path(__file__).resolve().parent.parent / "assets" / (str(p.get("image", "")) + ".png")
+        if not img.exists():
+            rep.err(f"{w}: picture {img.name} missing")
 
 
 def check_cons02(d, rep, prof, vals) -> None:
@@ -1039,6 +1064,7 @@ def check(d: dict, rep, check_line=None) -> dict:
         check_gal02(d, rep, prof, vals, test_vals)
         out["cons03"][prof] = check_cons03(d, rep, prof, vals)
         check_maze01(d, rep, prof, vals)
+        check_maze_plan(d, rep, prof, vals)
         check_cons02(d, rep, prof, vals)
         check_case02(d, rep, prof, vals)
         check_codes(d, rep, prof, vals)

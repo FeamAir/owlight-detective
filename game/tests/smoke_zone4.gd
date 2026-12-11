@@ -343,6 +343,10 @@ func _zone4(lvl: String) -> void:
 	await _move(ex, "VP-LIV-1")
 	await _move(ex, "VP-HALL-1")
 	await _move(ex, "VP-GAL-1")
+	if shots_dir != "":                              # the doctor's door with its mark (QA zone 4 r1 N6)
+		ex.pano.yaw = 46.6
+		ex.pano.pitch = -5.5
+		await _shot("gal_docdoor")
 	await _tap_hs(ex, "HS-GAL-DOCDOOR")
 	await create_timer(0.9).timeout
 	await _skip_scenes(ex)

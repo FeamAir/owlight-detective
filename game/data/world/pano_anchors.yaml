@@ -880,6 +880,7 @@ viewpoints:
         yaw: 142.4
         pitch: -5.0
         size_deg: 17.0
+        locked: true
       exit:VP-STUDY-2>VP-STUDY-1:
         yaw: 194.0
         pitch: -24.0

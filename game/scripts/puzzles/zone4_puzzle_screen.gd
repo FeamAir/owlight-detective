@@ -830,7 +830,7 @@ func _side_maze_plan() -> void:
 
 ## The screen position of a plan node (MazePlanDraw — the same drawing as the plate of the close-up).
 func plan_pos(n: String) -> Vector2:
-	return MazePlanDraw.node_pos(_v.get("graph", {}), n, Rect2(Vector2.ZERO, board.size))
+	return MazePlanDraw.node_pos(Game.data, level(), n, Rect2(Vector2.ZERO, board.size))
 
 
 ## Tests / input: a tap on a plan node.
@@ -886,7 +886,7 @@ func _draw_maze_plan() -> void:
 	for x in Zone4Puzzles.maze_adj(_v.get("graph", {})).get(here, []):
 		if not route.has(str(x["to"])):
 			next.append(str(x["to"]))
-	MazePlanDraw.draw(board, _v.get("graph", {}), Rect2(Vector2.ZERO, board.size), route, next)
+	MazePlanDraw.draw(board, Game.data, level(), Rect2(Vector2.ZERO, board.size), route, next)
 
 
 # ============================================================ CASE-02 «Юлиан и доктор» (6.8)

@@ -101,6 +101,17 @@ func _ready() -> void:
 	_things.resized.connect(_place_things)
 	_place_things.call_deferred()             # owner notes v3 3: the jar stands on the shelf from the first frame
 	resized.connect(_place_things)
+	if asset == "cu_gard_plan":
+		# zone 4: the plan of the maze on the plate (QA zone 4 r1 К3) — the same drawing as the puzzle screen
+		# (MazePlanDraw, tools/maze_plan.py), laid into the plate's rect of cu_zones.yaml
+		_plan = TextureRect.new()
+		_plan.texture = MazePlanDraw.texture(Game.data, Game.state.difficulty)
+		_plan.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_plan.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		_plan.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_plan)
+		resized.connect(_place_plan)
+		_place_plan.call_deferred()
 	_layer = Control.new()
 	UiKit.full_rect(_layer)
 	_layer.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -136,6 +147,23 @@ func _ready() -> void:
 		b.offset_left = -460; b.offset_right = -24; b.offset_top = -24 - UiKit.BIG_TAP; b.offset_bottom = -24
 		b.pressed.connect(func() -> void: open_puzzle.emit(puzzle))
 		add_child(b)
+
+
+var _plan: TextureRect                # cu_gard_plan: the plan on the plate
+
+
+## The plan in the plate's rect (cu_zones.yaml cu_gard_plan.plan_plaque, fractions of the picture).
+func _place_plan() -> void:
+	if _plan == null:
+		return
+	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get("plan_plaque", {})
+	if z.is_empty():
+		_plan.visible = false
+		return
+	var a := pic_point(Vector2(float(z["x"]), float(z["y"])))
+	var b := pic_point(Vector2(float(z["x"]) + float(z["w"]), float(z["y"]) + float(z["h"])))
+	_plan.position = a
+	_plan.size = b - a
 
 
 func on_back() -> bool:
