@@ -12,6 +12,7 @@ var skippable := true
 var box: DialogueBox
 var _done := false
 var _pic: TextureRect
+var _sounded := {}                  # frame → its sound already played
 
 
 func setup(line_ids: Array, can_skip: bool = true) -> ScenePlayer:
@@ -43,6 +44,10 @@ func _show_frame(name: String) -> void:
 		return
 	_pic.texture = Game.data.texture("cu", name)
 	_pic.set_meta("frame", name)
+	for f in frames:                    # zone 4: a frame's own sound (Night 1: the hall clock strikes three), once
+		if str(f.get("frame", "")) == name and str(f.get("sound", "")) != "" and not _sounded.has(name):
+			_sounded[name] = true
+			Audio.play(str(f["sound"]))
 
 
 func _ready() -> void:

@@ -771,6 +771,7 @@ def check_cons02(d, rep, prof, vals) -> None:
 
 
 CASE02_POOL = {"easy": 19, "normal": 33, "hard": 41}      # spec 6.8 v0.4, the conversation heard
+CASE02_POOL_NOT_HEARD = {"easy": 18, "normal": 31, "hard": 39}   # spec 6.8 v0.5: easy loses one chip, N / H two
 CASE02_BLANKS = {"easy": 13, "normal": 17, "hard": 18}
 
 
@@ -852,6 +853,10 @@ def check_case02(d, rep, prof, vals) -> None:
         if n_pool != CASE02_POOL[lvl] or n_bl != CASE02_BLANKS[lvl]:
             rep.err(f"values/{prof}.yaml PZ-CASE-02.{lvl}: pool {n_pool} / blanks {n_bl}, spec 6.8 — "
                     f"{CASE02_POOL[lvl]} / {CASE02_BLANKS[lvl]}")
+        n_pool0 = len(case02_pool(v, lvl, False))
+        if n_pool0 != CASE02_POOL_NOT_HEARD[lvl]:
+            rep.err(f"values/{prof}.yaml PZ-CASE-02.{lvl}: pool without JULT-021 {n_pool0}, spec 6.8 v0.5 — "
+                    f"{CASE02_POOL_NOT_HEARD[lvl]}")
         if len(case02_blanks(v, lvl, False)) != n_bl - 1:
             rep.err(f"values/{prof}.yaml PZ-CASE-02.{lvl}: without JULT-021 exactly one blank (jul_said) is hidden")
     sources = {}

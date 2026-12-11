@@ -17,7 +17,7 @@ slice:
                      DLG-SUPPER-007, DLG-SUPPER-008, DLG-SUPPER-009, DLG-SUPPER-010, DLG-SUPPER-011, DLG-SUPPER-012] }
     to: VP-DIN-1
     lines: [DLG-EVE-010]
-    sound: clock_melody          # часы холла бьют восемь (звук часов зоны 3; свой бой — звукорежиссёр)
+    sound: clock_strike_8        # часы холла бьют восемь (бой напольных часов, audio/sound_map.yaml)
     goal: G-13
     autosave: true
   locations: [LOC-DOC, LOC-CONS, LOC-GARD, LOC-MAZE]
@@ -37,7 +37,7 @@ slice:
     requires: { all_of: [PZ-CASE-02, PZ-MAZE-01] }
     trigger: { npc: MARTHA, at: VP-HALL-1, dialog: END4 }
     scene: { id: EV-NIGHT1,
-             frames: [ { frame: night1_hall, lines: [DLG-NIGHT1-001] },
+             frames: [ { frame: night1_hall, lines: [DLG-NIGHT1-001], sound: clock_strike_3 },   # часы бьют три
                        { frame: night1_dining, lines: [DLG-NIGHT1-002] },
                        { frame: night1_dining_dark, lines: [DLG-NIGHT1-003] } ] }
     confirm_if_unsolved: { puzzles: [PZ-GAL-02, PZ-CONS-03, PZ-DOC-01, PZ-DOC-02], text: UI-END4-05, list_title: UI-END4-06,

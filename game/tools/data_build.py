@@ -1910,7 +1910,9 @@ AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_ope
                 # zone 3: the supper bell (progression EV-SUPPER-BELL sound, Zone3.update)
                 "supper_bell",
                 # v2.0: Clara knocks (explore_screen.knock, hotspots/npcs knock: true)
-                "door_knock")
+                "door_knock",
+                # zone 4: the hall clock strikes eight (slice enter.sound) / three (Night 1 frame sound, ScenePlayer)
+                "clock_strike_8", "clock_strike_3")
 
 
 def audio_file_exists(rel: str) -> bool:

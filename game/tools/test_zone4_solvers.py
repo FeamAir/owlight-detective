@@ -152,6 +152,7 @@ class ValuesUnique(unittest.TestCase):
                     for heard in (True, False):
                         self.assertEqual(z4.case02_run(v2, lvl, heard), [])
                     self.assertEqual(len(z4.case02_pool(v2, lvl, True)), z4.CASE02_POOL[lvl])
+                    self.assertEqual(len(z4.case02_pool(v2, lvl, False)), z4.CASE02_POOL_NOT_HEARD[lvl])
                     self.assertEqual(len(z4.case02_blanks(v2, lvl, True)), z4.CASE02_BLANKS[lvl])
                     self.assertEqual(len(z4.case02_blanks(v2, lvl, False)), z4.CASE02_BLANKS[lvl] - 1)
 

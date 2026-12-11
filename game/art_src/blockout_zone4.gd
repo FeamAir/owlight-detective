@@ -111,6 +111,44 @@ func build_house() -> void:
 	_frames()
 	_viewpoints()
 	_closeups()
+	# bag icons (render_icons.gd reads IconModels, built by blockout_house.gd after this call): add ours when it is there
+	b.set_meta("z4_module", self)                      # keeps this RefCounted alive until the signal
+	b.ready.connect(_icon_models4, CONNECT_ONE_SHOT)
+
+
+## Zone 4 bag icons (items.yaml inspect assets): the oil can, the doctor's 500 g weight (stamp on the underside),
+## the cuckoo's own weight (same shape — 6.5 — darker, worn, with the chain hook).
+func _icon_models4() -> void:
+	var root: Node3D = b.get_node_or_null("IconModels")
+	if root == null:
+		return
+	var prev: Node3D = b._geo
+	var i := root.get_child_count()
+	for asset in ["item_oil_can", "item_doc_weight", "item_cuckoo_weight"]:
+		var n := Node3D.new()
+		n.name = asset
+		n.position = Vector3(500.0 + i * 3.0, 0, 0)
+		root.add_child(n)
+		b._geo = n
+		i += 1
+		var o := Vector3.ZERO
+		match asset:
+			"item_oil_can":                                 # the same copper oil can as on the pantry shelf
+				_oil_can(o)
+			"item_doc_weight":                              # the 500 g brass cylinder of the doctor's set
+				_weight(o, 0.03, 0.16)
+				b.cyl(o + Vector3(0, -0.001, 0), 0.027, 0.002, Color("#9A7436"), false, 24)
+			"item_cuckoo_weight":                           # the cuckoo's own weight: same size, older brass, chain hook
+				_weight(o, 0.03, 0.16)
+				for m in n.get_children():
+					if m is MeshInstance3D:
+						(m as MeshInstance3D).material_override = b._mat2(BO.BRASS.darkened(0.3), 0.5, 0.6, 0.0)
+				var hk: MeshInstance3D = b.torus_at(o + Vector3(0, 0.21, 0), 0.006, 0.011, _mat(BO.IRON.lightened(0.25)))
+				hk.transform.basis = Basis(Vector3.FORWARD, deg_to_rad(90.0))
+				for k in 3:
+					var lk: MeshInstance3D = b.torus_at(o + Vector3(0, 0.235 + k * 0.022, 0), 0.005, 0.009, _mat(BO.IRON.lightened(0.25)))
+					lk.transform.basis = Basis(Vector3.RIGHT if k % 2 == 0 else Vector3.FORWARD, deg_to_rad(90.0))
+	b._geo = prev
 
 
 func build_garden() -> void:
@@ -836,13 +874,15 @@ func _maze() -> void:
 		b.box(Vector3(MZ_GATE.x, yy, MZ_GATE.y), Vector3(1.7, 0.04, 0.04), BO.IRON, 0.0, false)
 	b._obj = ""
 	b.anchor("HS-GARD-GATE", Vector3(MZ_GATE.x, 1.1, MZ_GATE.y), ["VP-GARD-1"], 0.9)
-	var pq := Vector3(10.0, 0.0, -97.6)
+	# the plaque on its own lectern right of the gate, turned to VP-GARD-1 (~35°: apart from the gate mark at 0°)
+	var pq := Vector3(11.2, 0.0, -97.1)
+	var pb := Basis(Vector3.UP, atan2(VP4["VP-GARD-1"].x - pq.x, VP4["VP-GARD-1"].y - pq.z))
 	b.box(pq + Vector3(0, 0.6, 0), Vector3(0.14, 1.2, 0.14), BO.STONE_DARK, 0.0, false)
 	b._obj = "plan_plaque"
-	b.obox(pq + Vector3(0, 1.3, 0.04), Vector3(0.5, 0.36, 0.03), Basis(Vector3.RIGHT, deg_to_rad(-25.0)), _brass(0.2))
-	b.obox(pq + Vector3(0, 1.3, 0.06), Vector3(0.44, 0.3, 0.006), Basis(Vector3.RIGHT, deg_to_rad(-25.0)), _mat(Color("#D8CBA4"), 0.1))
+	b.obox(pq + pb * Vector3(0, 1.3, 0.04), Vector3(0.5, 0.36, 0.03), pb * Basis(Vector3.RIGHT, deg_to_rad(-25.0)), _brass(0.2))
+	b.obox(pq + pb * Vector3(0, 1.3, 0.06), Vector3(0.44, 0.3, 0.006), pb * Basis(Vector3.RIGHT, deg_to_rad(-25.0)), _mat(Color("#D8CBA4"), 0.1))
 	b._obj = ""
-	b.anchor("HS-GARD-PLAN", pq + Vector3(0, 1.3, 0.06), ["VP-GARD-1"], 0.32)
+	b.anchor("HS-GARD-PLAN", pq + pb * Vector3(0, 1.3, 0.06), ["VP-GARD-1"], 0.32)
 	# the first fork post behind the gate (9; −100.5): an empty medallion (the sign is a values layer)
 	var fp := Vector3(9.0, 0.0, -100.5)
 	b.box(fp + Vector3(0, 0.55, 0), Vector3(0.12, 1.1, 0.12), BO.STONE_DARK, 0.0, false).set_meta("z4_mask", "hedge")
@@ -1025,6 +1065,9 @@ func _old_points() -> void:
 	b._geo = pv
 	if _want_patch("orangery_open"):
 		b.patch_begin("orangery_open", ["VP-LIV-1"], [])
+		# CONS-01 used them: the oil can on the floor by the jamb, the poker leaning on the wall (spec 893)
+		_oil_can(Vector3(-6.85, F, -83.55))
+		b.capsule(Vector3(-6.55, F + 0.02, -83.45), Vector3(-6.45, F + 0.78, -83.72), 0.009, _mat(BO.IRON.lightened(0.2)))
 		b.patch_end()
 	_mark("VP-LIV-1", "VP-CONS-1", Vector2(-7.6, -84.0), F)
 	# --- VP-GAL-1: the doctor's door — the closed leaf hidden in the ajar state and for VP-DOC-1 (the leaf of the
@@ -1282,8 +1325,9 @@ func _closeups() -> void:
 	_cu("cu_cons_pump", Vector3(-5.9, F + 1.15, -85.3), Vector3(-4.95, F + 0.55, -84.6), 46.0, ["orangery"], "VP-CONS-1")
 	_cu("cu_cons_pump_open", Vector3(-5.9, F + 1.15, -85.3), Vector3(-4.95, F + 0.55, -84.6), 46.0, ["orangery"], "state:pump_open")
 	_cu("cu_cons_bench", Vector3(-6.4, F + 1.3, -87.4), Vector3(-5.05, F + 0.5, -87.6), 46.0, ["orangery"], "VP-CONS-1")
-	var pq := Vector3(10.0, 1.3, -97.54)
-	_cu("cu_gard_plan", pq + Vector3(-0.05, 0.3, 0.75), pq, 34.0, ["garden"], "VP-GARD-1")
+	var pq := Vector3(11.2, 1.3, -97.1)                # the plaque (build_garden), seen square from in front
+	var pdir := (Vector3(9.0, 1.3, -94.0) - pq).normalized()
+	_cu("cu_gard_plan", pq + pdir * 0.78 + Vector3(0, 0.33, 0), pq, 34.0, ["garden"], "VP-GARD-1")
 	_cu("cu_gard_gate", Vector3(9.0, 1.6, -94.6), Vector3(9.0, 1.1, -98.0), 50.0, ["garden"], "VP-GARD-1")
 	_cu("cu_maze_dial", Vector3(9.0, 1.75, -108.2), Vector3(9.0, 0.98, -109.3), 40.0, ["garden"], "VP-MAZE-C")
 	_cu("cu_maze_statues", Vector3(12.0, 1.6, -108.0), Vector3(14.5, 1.6, -109.0), 50.0, ["garden"], "VP-MAZE-C")
