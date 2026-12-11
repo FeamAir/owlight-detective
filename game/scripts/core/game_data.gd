@@ -62,7 +62,8 @@ func node(id: String) -> Dictionary: return nodes_by_id.get(id, {})
 func layout(id: String) -> Dictionary: return raw.get("layouts", {}).get(id, {})
 func map_data() -> Dictionary: return raw.get("map", {})
 func map_vp(id: String) -> Dictionary: return map_data().get("viewpoints", {}).get(id, {})
-## Map page of a viewpoint (zone 2): the house floor plan map.pages.<page> when its location says map.page (f1),
+## Map page of a viewpoint (zone 2): the house floor plan map.pages.<page> when its location says map.page (f1, f2;
+## zone 4: garden — the sheet behind the house),
 ## else the grounds map. A page has image, size_px and viewpoints {id: {u, v, heading}} like the grounds map.
 func map_page_of(vp_id: String) -> Dictionary:
 	var loc := _entry("locations", str(viewpoint(vp_id).get("location", "")))

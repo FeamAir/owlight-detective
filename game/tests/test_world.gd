@@ -4,7 +4,8 @@ extends TestCase
 
 func test_every_viewpoint_on_map_with_heading() -> void:
 	for vp_id in data.ids("viewpoints"):
-		var m := data.map_vp(vp_id)
+		# a viewpoint is on the map page of its location (zones 2–4: the floor plans f1, f2 and the garden sheet)
+		var m: Dictionary = data.map_page_of(vp_id).get("viewpoints", {}).get(vp_id, {})
 		check(not m.is_empty(), "%s on the zone map" % vp_id)
 		if m.is_empty():
 			continue

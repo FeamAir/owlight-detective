@@ -324,7 +324,7 @@
   {
    "id": "orangery",
    "name_key": "room.orangery",
-   "state": "closed",
+   "state": "zone",
    "poly": [
     [
      0.2,

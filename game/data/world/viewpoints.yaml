@@ -256,7 +256,7 @@ viewpoints:
     entry_yaw: 0
     first_entry_line: DLG-GARD-001
     exits:
-      - { to: VP-ALLEY-1, yaw: 95.7, pitch: -24.2, icon: outdoor, label_key: exit.to_alley }
+      - { to: VP-ALLEY-1, yaw: 95.7, pitch: -24.2, icon: outdoor, label_key: exit.to_alley, bend: true }   # the path turns round the wing corner
       - { to: VP-MAZE-C, yaw: 0, pitch: -24.5, icon: outdoor, label_key: exit.to_maze, gate: GT-MAZE,
           on_locked: { line: DLG-GARD-002, lines: [DLG-GARD-002B, DLG-GARD-002C] } }
     hotspots: [HS-GARD-PLAN]

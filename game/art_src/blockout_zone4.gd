@@ -922,8 +922,8 @@ func _plaza() -> void:
 	b.cyl(dc + Vector3(0, 1.0, 0), 0.025, 0.008, Color("#111111"), false, 10)        # the empty gnomon socket
 	b._obj = ""
 	b.anchor("HS-MAZE-DIAL", dc + Vector3(0, 1.0, 0), ["VP-MAZE-C"], 0.34)
-	# four statues on pedestals N, E, S, W; an empty brass medallion on each pedestal, facing the centre
-	var sts := [Vector2(9.0, -114.5), Vector2(14.5, -109.0), Vector2(9.0, -103.5), Vector2(3.5, -109.0)]
+	# four statues on pedestals N (moved 2 m east off the axis MAZE-C → chapel door, director), E, S, W; an empty brass medallion on each pedestal, facing the centre
+	var sts := [Vector2(11.0, -114.5), Vector2(14.5, -109.0), Vector2(9.0, -103.5), Vector2(3.5, -109.0)]
 	b._obj = "statues"
 	for i in sts.size():
 		var s: Vector2 = sts[i]
@@ -940,7 +940,7 @@ func _plaza() -> void:
 		arm.set_meta("z4_mask", "statue")
 	b._obj = ""
 	b.anchor("HS-MAZE-STATUES", Vector3(14.5, 1.6, -109.0), ["VP-MAZE-C"], 0.7)
-	b.anchor("maze_statue_n", Vector3(9.0, 1.6, -114.5), ["VP-MAZE-C"], 0.7)
+	b.anchor("maze_statue_n", Vector3(11.0, 1.6, -114.5), ["VP-MAZE-C"], 0.7)
 	b.anchor("maze_statue_w", Vector3(3.5, 1.6, -109.0), ["VP-MAZE-C"], 0.7)
 	b.anchor("maze_statue_s", Vector3(9.0, 1.6, -103.5), ["VP-MAZE-C"], 0.7)
 	# the iron gate on the north axis in the outer hedge (see-through: the chapel door is seen from the centre)

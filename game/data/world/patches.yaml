@@ -19,6 +19,7 @@ patches:
                    note: "доска и лабиринт решены — Марта в холле" }
   pantry_open:   { when: ev.EV-SUPPER, note: "VP-KIT-1: дверь кладовой открыта, маслёнка на полке у двери (пока не взята)" }
   orangery_open: { when: gate.GT-P11, note: "VP-LIV-1: дверь оранжереи открыта, в проёме — вид с VP-CONS-1; маслёнка и кочерга у двери" }
+  orangery_lit:  { when: gate.GT-P11, note: "VP-GARD-1: лампа в оранжерее горит после GT-P11" }
   docdoor_ajar:  { when: gate.GT-P23, note: "VP-GAL-1: дверь доктора приоткрыта, в щели — вид с VP-DOC-1" }
   # gardengate_ajar: { when: gate.GT-P08, note: "VP-ALLEY-1: калитка в сад приоткрыта" }
   din_after_supper: { when: ev.EV-AFTER-SUPPER, note: "VP-DIN-1: посуда убрана, одна неубранная чашка хозяина; карточки рассадки НЕ стираются (spec 9.7)" }

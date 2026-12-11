@@ -573,8 +573,9 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
     if vps and not out_map["image"]:
         rep.err("pano_anchors.yaml: map.image missing")
     # zone 2: the pencil floor plan of the house (tools/pano_bake.py → floorplan_f1.json) as map page f1;
-    #   zone 3 (slice-03-spec 4.1): the second floor (floorplan_f2.json) as page f2
-    for page in ("f1", "f2"):
+    #   zone 3 (slice-03-spec 4.1): the second floor (floorplan_f2.json) as page f2;
+    #   zone 4 (slice-04-spec 4.5): the «Сад» sheet behind the house (floorplan_garden.json) as page garden
+    for page in ("f1", "f2", "garden"):
         fp_path = DATA_DIR / "world" / f"floorplan_{page}.json"
         if not fp_path.exists():
             continue

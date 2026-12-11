@@ -745,9 +745,9 @@ viewpoints:
         pitch: -24.5
         size_deg: 18.2
       maze_statue_n:
-        yaw: 0.0
+        yaw: 17.1
         pitch: 0.4
-        size_deg: 12.3
+        size_deg: 11.8
       maze_statue_s:
         yaw: 180.0
         pitch: 0.6
