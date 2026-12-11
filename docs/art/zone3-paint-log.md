@@ -314,6 +314,10 @@
 | 306 | 12-11 12:04 | `fal-ai/flux-pro/kontext` | cu_gal_hatch: крупный план (Kontext по сборке) | 1 | 0.040 | 18.099 | ok → K_hatch/ (1 файл.) |
 | 307 | 12-11 12:08 | `fal-ai/flux-pro/kontext` | lib: desklamp (Kontext по виду панорамы) | 1 | 0.040 | 18.139 | ok → K_desklamp/ (1 файл.) |
 | 308 | 12-11 12:13 | `fal-ai/flux-pro/kontext` | safe_open STUDY-2: открытый сейф по росписи (Kontext) | 1 | 0.040 | 18.179 | ok → K1/ (1 файл.) |
+| 309 | 12-11 12:52 | `fal-ai/flux/dev` | lib p3: текстура damask | 1 | 0.025 | 18.204 | ok → tx_damask/ (1 файл.) |
+| 310 | 12-11 12:52 | `fal-ai/flux/dev` | lib p3: текстура boards | 1 | 0.025 | 18.229 | ok → tx_boards/ (1 файл.) |
+| 311 | 12-11 12:52 | `fal-ai/flux/dev` | lib p3: текстура parquet | 1 | 0.025 | 18.254 | ok → tx_parquet/ (1 файл.) |
+| 312 | 12-11 12:52 | `fal-ai/flux/dev` | lib p3: текстура rug | 1 | 0.038 | 18.292 | ok → tx_rug/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 
