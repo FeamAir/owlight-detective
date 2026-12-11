@@ -965,12 +965,19 @@ func _hall() -> void:
 	_casing("x", -4.5, -74.9, 1.1, 2.25, TI * 0.5, HALL_PANEL.darkened(0.2))
 	_casing("z", -81.5, -2.9, 1.1, 2.3, TI * 0.5, HALL_PANEL.darkened(0.2))
 	# library door (П20): closed walnut, brass plate with the keyhole on the light
+	patch_hide_begin(["libdoor_ajar"])
 	box(Vector3(-2.9, F + 1.15, -81.38), Vector3(1.08, 2.28, 0.05), WALNUT, 0.0, false)
 	box(Vector3(-2.9, F + 1.7, -81.35), Vector3(0.84, 0.7, 0.02), WALNUT.darkened(0.12), 0.0, false)
 	box(Vector3(-2.9, F + 0.6, -81.35), Vector3(0.84, 0.8, 0.02), WALNUT.darkened(0.12), 0.0, false)
 	_obj = "libdoor_keyhole"
 	_keyhole(Vector3(-2.52, F + 1.08, -81.33), 180.0)
 	_obj = ""
+	patch_end()
+	# zone 3 patch libdoor_ajar (slice-03 5.5, after П20): the closed leaf gone, the library shown — its own leaf,
+	# ajar 28° on the east hinge (_library: the same leaf VP-LIB-1 sees, decision 42), and in the gap a strip of the
+	# library. The patch node has no meshes of its own: the change is the hidden leaf plus the library room.
+	patch_begin("libdoor_ajar", ["VP-HALL-1"], [], ["lib"])
+	patch_end()
 	anchor("HS-HALL-LIBDOOR", Vector3(-2.9, F + 1.15, -81.35), ["VP-HALL-1"], 0.62)
 	# corridor arch (E wall, south): an open arch, the corridor beyond in its own light
 	box(Vector3(4.5, F + 2.56, -73.8), Vector3(TI + 0.06, 0.12, 2.24), HALL_PANEL.darkened(0.2), 0.0, false)
@@ -989,11 +996,23 @@ func _hall() -> void:
 	for k in 12:
 		var a := TAU * k / 12.0
 		box(ck + Vector3(sin(a) * 0.185, 1.98 + cos(a) * 0.185, 0.237), Vector3(0.016, 0.03 if k % 3 else 0.05, 0.004), INK, -rad_to_deg(a), false)
+	patch_hide_begin(["clock_18", "clock_19"])
 	for hand in [[115.0, 0.11, 0.022], [300.0, 0.17, 0.014]]:            # 3:50 (hour near 4, minute on 10)
 		var ha := deg_to_rad(float(hand[0]))
 		var hl := float(hand[1])
 		obox(ck + Vector3(sin(ha) * hl * 0.5, 1.98 + cos(ha) * hl * 0.5, 0.242), Vector3(float(hand[2]), hl, 0.005),
 			Basis(Vector3.FORWARD, -ha), _mat(INK))
+	patch_end()
+	# zone 3 patches (slice-03 5.5; values EV-EVENING-1.clock 18:00, EV-SUPPER-BELL.clock 19:00): the clock goes
+	# again — six, then seven
+	for pt in [["clock_18", 180.0], ["clock_19", 210.0]]:
+		patch_begin(str(pt[0]), ["VP-HALL-1"], ["cu_hall_clock"])
+		for hand in [[float(pt[1]), 0.11, 0.022], [0.0, 0.17, 0.014]]:
+			var ha2 := deg_to_rad(float(hand[0]))
+			var hl2 := float(hand[1])
+			obox(ck + Vector3(sin(ha2) * hl2 * 0.5, 1.98 + cos(ha2) * hl2 * 0.5, 0.242), Vector3(float(hand[2]), hl2, 0.005),
+				Basis(Vector3.FORWARD, -ha2), _mat(INK))
+		patch_end()
 	for wx in [-0.075, 0.075]:                                       # two winding holes
 		disc(ck + Vector3(wx, 1.91, 0.238), 0.016, 0.004, 180.0, Color("#1A1A1A"))
 	_obj = "clock_trunk_glass"
@@ -2973,12 +2992,9 @@ func _julian_room() -> void:
 ## panoramas and close-ups are not re-rendered (painted). STUDY-04: the safe open with the empty cash box.
 func _zone3_patches() -> void:
 	_room("study")
-	var sn := Node3D.new()
-	sn.name = "safe_open"
-	sn.set_meta("show_for", ["state:safe_open"])
-	_geo.add_child(sn)
-	var keep := _geo
-	_geo = sn
+	# the close-up cu_study_safe_open renders this state too (its key "state:safe_open"); the panoramas get it as
+	# a patch layer
+	patch_begin("safe_open", ["VP-STUDY-1", "VP-STUDY-2"], [])
 	_obj = "safe_inside"
 	var sf := Vector3(11.35, F, -57.0 + TI * 0.5 + 0.32)
 	var iron := IRON.lightened(0.06)
@@ -2994,4 +3010,4 @@ func _zone3_patches() -> void:
 	box(sf + Vector3(0.6, 0.45, 0.6), Vector3(0.58, 0.86, 0.06), iron, -80.0, false)                # the door, swung
 	disc(sf + Vector3(0.62, 0.55, 0.64), 0.07, 0.02, 100.0, BRASS)
 	_obj = ""
-	_geo = keep
+	patch_end()

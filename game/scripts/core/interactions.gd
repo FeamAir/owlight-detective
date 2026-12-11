@@ -129,6 +129,8 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 			else:
 				res["kind"] = "puzzle"
 				res["puzzle"] = pz
+				# zone 3 LIB-04: which wall of bookcases was tapped (hotspots.yaml puzzle_arg N / E / S / W, QA r2 Н-р2-2)
+				res["puzzle_arg"] = str(a.get("puzzle_arg", act.get("puzzle_arg", "")))
 				st.last_puzzle = pz
 		"line":
 			res["kind"] = "line"

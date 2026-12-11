@@ -52,7 +52,7 @@ slice:
       - { id: z2_before_board,  vp: VP-HALL-1,  label_key: debug.sp.z2_before_board,
           solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-03, PZ-STUDY-02,
                    PZ-KIT-01],
-          events: [EV-ZONE2-ENTER, EV-STUDY-OPEN] }
+          events: [EV-ZONE2-ENTER, EV-STUDY-OPEN], give: [CL-STUDY-CUP, SNAP-STUDY-CUP] }   # QA z3 r2 Н-р2-3: STUDY-01 решена — улика чашки есть, DIN-01 открывается
       - { id: z2_barrel_branch, vp: VP-KIT-1,   label_key: debug.sp.z2_barrel_branch,
           solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01], events: [EV-ZONE2-ENTER] }
     # «Тест: начать с зоны» (owner, hotfix v3; main menu of a debug / test build, own save slot)
@@ -68,7 +68,7 @@ slice:
           events: [EV-ZONE2-ENTER, EV-STUDY-OPEN], give: [IT-PENDULUM-BOB, IT-CLOCK-KEY, SNAP-MIDNIGHT-SKETCH] }
       - { id: z2_before_board, vp: VP-HALL-1, label_key: debug.test.z2_board,
           solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
-                   PZ-KIT-01], events: [EV-ZONE2-ENTER, EV-STUDY-OPEN] }
+                   PZ-KIT-01], events: [EV-ZONE2-ENTER, EV-STUDY-OPEN], give: [CL-STUDY-CUP, SNAP-STUDY-CUP] }
 
 events:
   # Вход в дом (spec 1.2 п. 2–7): DLG-HALL-001…005 в холле, Марта ведёт в коридор (guided_walk, шаги), 006…008,

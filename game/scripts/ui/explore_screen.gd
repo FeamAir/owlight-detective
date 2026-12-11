@@ -371,6 +371,17 @@ func _set_figures(vp_id: String) -> void:
 		figs.push_front({"id": "LAYER:" + str(L["id"]), "tex": _tex_cache[path], "yaw": float(L["yaw"]), "pitch": float(L["pitch"]),
 			"width_deg": float(L["width_deg"]), "height_deg": float(L["height_deg"]), "talk": false, "alpha": 1.0,
 			"breathe": false, "phase": 0.0, "dialog": ""})
+	# zone 3 (slice-03 5.5): later states of the painted rooms — the clock hands, the library door ajar, the safe open —
+	# under everything else (patch_layers.yaml, patches.yaml)
+	for P in PatchLayers.for_vp(st, vp_id):
+		var ppath := "res://assets/patches/%s.png" % str(P.get("image", ""))
+		if not _tex_cache.has(ppath):
+			_tex_cache[ppath] = load(ppath) as Texture2D if ResourceLoader.exists(ppath) else null
+		if _tex_cache[ppath] == null:
+			continue
+		figs.push_front({"id": "PATCH:" + str(P["id"]), "tex": _tex_cache[ppath], "yaw": float(P["yaw"]), "pitch": float(P["pitch"]),
+			"width_deg": float(P["width_deg"]), "height_deg": float(P["height_deg"]), "talk": false, "alpha": 1.0,
+			"breathe": false, "phase": 0.0, "dialog": ""})
 	pano.figures = figs + _anim_figs
 	pano.hotspots = pano.hotspots + zones
 

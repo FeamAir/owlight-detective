@@ -145,6 +145,11 @@ def load_all(rep: Report) -> dict:
     # rework 30.11 (designer 2.3): layers of the things the player takes (tools/render_layers.sh) — the game reads them
     il = DATA_DIR / "world" / "item_layers.yaml"
     data["item_layers"] = (load_yaml("world/item_layers.yaml") or {}).get("items", {}) if il.exists() else {}
+    # zone 3 (slice-03 5.5): patch layers of painted viewpoints — when (patches.yaml), where (patch_layers.yaml, generated)
+    pz = DATA_DIR / "world" / "patches.yaml"
+    data["patches"] = (load_yaml("world/patches.yaml") or {}).get("patches", {}) if pz.exists() else {}
+    pl = DATA_DIR / "world" / "patch_layers.yaml"
+    data["patch_layers"] = (load_yaml("world/patch_layers.yaml") or {}).get("patches", {}) if pl.exists() else {}
     # owner 10.12: item cards — a thing tapped without a close-up of its own shows large in a frame (tools/cut_cards.py)
     ic = DATA_DIR / "world" / "item_cards.yaml"
     data["item_cards_src"] = (load_yaml("world/item_cards.yaml") or {}) if ic.exists() else {}
@@ -997,6 +1002,57 @@ def check_item_icons_and_layers(d: dict, rep: Report) -> None:
                 rep.err(f"item_layers {iid}: unknown viewpoint {sh['vp']}")
             if "closeup" in sh and not (GAME_DIR / "assets" / "cu" / f"{sh['closeup']}.jpg").exists():
                 rep.err(f"item_layers {iid}: close-up {sh['closeup']} has no picture (tools/render_closeups.sh)")
+
+
+def check_patch_layers(d: dict, rep: Report) -> None:
+    """Patch layers of painted viewpoints (slice-03 5.5; world/patches.yaml — when, world/patch_layers.yaml — where,
+    tools/render_patches.sh): every patch has a condition and at least one layer, every layer a patch with a
+    condition, an image, a known viewpoint or a close-up with its picture; the hall clock shows the time of values."""
+    patches, layers = d.get("patches") or {}, d.get("patch_layers") or {}
+    gates = {g.get("id") for g in (d.get("gates") or {}).values()} if isinstance(d.get("gates"), dict) else set()
+    for pid, p in patches.items():
+        w = f"patches {pid}"
+        if "when" not in p:
+            rep.err(f"{w}: no when — the layer would always be drawn")
+        check_condition(d, rep, p.get("when"), w)
+        for f in _flags_of(p.get("when")):
+            if f.startswith("gate.") and gates and f[5:] not in gates:
+                rep.err(f"{w}: {f} — unknown gate")
+        if not (layers.get(pid) or {}).get("shown_in"):
+            rep.err(f"{w}: no layer rendered (tools/render_patches.sh; blockout patch_begin)")
+        ck = p.get("clock")
+        if ck:
+            ident, _, key = str(ck.get("values", "")).partition(".")
+            for kind in ("test", "release"):
+                v = ((d["values"][kind].get(ident) or {}).get("all") or {}).get(key)
+                if str(v) != str(ck.get("shows")):
+                    rep.err(f"{w}: the hands show {ck.get('shows')}, values {kind} {ck.get('values')} = {v} "
+                            f"(re-render the patch: art_src/blockout_house.gd, tools/render_patches.sh)")
+    for pid, ent in layers.items():
+        w = f"patch_layers {pid}"
+        if pid not in patches:
+            rep.err(f"{w}: no entry in world/patches.yaml (when is it shown?)")
+        for sh in ent.get("shown_in", []):
+            if not (GAME_DIR / "assets" / "patches" / f"{sh.get('image')}.png").exists():
+                rep.err(f"{w}: image {sh.get('image')} missing (tools/render_patches.sh)")
+            if "vp" in sh and sh["vp"] not in d["viewpoints"]:
+                rep.err(f"{w}: unknown viewpoint {sh['vp']}")
+            if "closeup" in sh and not (GAME_DIR / "assets" / "cu" / f"{sh['closeup']}.jpg").exists():
+                rep.err(f"{w}: close-up {sh['closeup']} has no picture (tools/render_closeups.sh)")
+
+
+def _flags_of(cond) -> list:
+    if isinstance(cond, str):
+        return [cond]
+    if isinstance(cond, list):
+        return [f for c in cond for f in _flags_of(c)]
+    if isinstance(cond, dict):
+        out = [cond[k] for k in ("flag", "not_flag") if k in cond]
+        out += _flags_of(cond.get("not"))
+        for k in ("all", "any"):
+            out += _flags_of(cond.get(k) or [])
+        return out
+    return []
 
 
 # kinds of tap that never get an item card: they have a screen of their own, lead somewhere or go into the bag
@@ -2049,6 +2105,7 @@ def main() -> int:
     check_kit02_documents(d, rep)
     check_closeups_and_people(d, rep)
     check_item_icons_and_layers(d, rep)
+    check_patch_layers(d, rep)
     d["item_cards"] = check_item_cards(d, rep)
     check_npcs(d, rep)
     check_solve_flow(d, rep)

@@ -69,6 +69,10 @@ func _build() -> void:
 	scroll.add_child(side)
 	var saved: Variant = Game.state.puzzle_progress.get(pz)
 	input = (saved as Dictionary).duplicate(true) if typeof(saved) == TYPE_DICTIONARY and not saved.is_empty() else _fresh()
+	if mode == "lib_cipher" and int(input.get("case", 0)) != 0 and not lib_cases().has(int(input["case"])):
+		input["case"] = 0                       # QA r2 Н-р2-2: another wall tapped — its bookcases, not the last shelf seen
+		input["shelf"] = 0
+		input["book"] = 0
 	if mode == "lib_cipher" and lib_cases().size() == 1 and int(input.get("case", 0)) == 0:
 		input["case"] = lib_cases()[0]          # bookcase 12 stands alone: it is open at once
 	call("_build_" + mode)
@@ -922,17 +926,24 @@ func _draw_volumes() -> void:
 
 func _build_scoreboard() -> void:
 	side.add_child(_stepper(Game.t("pz.bil01.pocketed"), "pocketed", 0, 120, 10))
-	var list := GridContainer.new()                 # three a row (QA r1 Р2: the column fits without scrolling)
-	list.columns = 3
-	list.add_theme_constant_override("h_separation", 6)
-	list.add_theme_constant_override("v_separation", 6)
-	side.add_child(list)
+	# spec 6.6: the strings have no captions — the player reads each number off its beads and taps the string itself
+	# (QA zone 3 r2 Н-р2-1: no number on a button); a tap zone the width of the board along each string
+	var list := Control.new()
+	list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	list.set_anchors_preset(Control.PRESET_FULL_RECT)
+	board.add_child(list)
 	_lists["rails"] = list
 	var rails: Array = _v.get("rails", [])
 	for i in rails.size():
-		var b := UiKit.button("%02d" % int(rails[i]), 170)
+		var b := Button.new()
+		b.flat = true
 		b.toggle_mode = true
+		b.focus_mode = Control.FOCUS_NONE
+		b.position = Vector2(0, RAIL_Y0 + i * RAIL_STEP - RAIL_STEP * 0.5)
+		b.size = Vector2(RAIL_W, RAIL_STEP)
 		b.set_meta("i", i)
+		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+			b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 		b.pressed.connect(func() -> void:
 			if locked() or _done:
 				return
@@ -951,16 +962,26 @@ func _build_scoreboard() -> void:
 		side.add_child(other)
 
 
+const RAIL_Y0 := 30.0
+const RAIL_STEP := 56.0
+const RAIL_W := 560.0
+
+
 func _refresh_scoreboard() -> void:
 	for b in (_lists["rails"] as Control).get_children():
 		(b as Button).button_pressed = Array(input["picked"]).has(int(b.get_meta("i")))
+	board.queue_redraw()
 
 
 func _draw_scoreboard() -> void:
 	var rails: Array = _v.get("rails", [])
 	var game := Zone3Puzzles.bil01_game(_v)
+	var picked: Array = input.get("picked", [])
 	for i in rails.size():
-		var y := 20.0 + i * 44
+		var y := RAIL_Y0 + i * RAIL_STEP
+		if picked.has(i):                                   # the string chosen: a lamp band behind it
+			board.draw_rect(Rect2(0, y - RAIL_STEP * 0.5 + 3, RAIL_W, RAIL_STEP - 6), Color(UiKit.LAMP, 0.28))
+			board.draw_rect(Rect2(0, y - RAIL_STEP * 0.5 + 3, RAIL_W, RAIL_STEP - 6), UiKit.LAMP, false, 2.0)
 		board.draw_line(Vector2(0, y), Vector2(520, y), UiKit.FOG, 2.0)
 		var n := int(rails[i])
 		for k in n / 10:
@@ -970,20 +991,21 @@ func _draw_scoreboard() -> void:
 			board.draw_circle(Vector2(262 + k * 22, y), 9, Color(0.85, 0.75, 0.5))
 		if bool(_v.get("chalk", false)) and game.has(i):
 			board.draw_circle(Vector2(540, y), 8, Color(0.55, 0.75, 1.0))     # easy: Julian's blue chalk
-	_txt(board, Vector2(0, rails.size() * 44 + 60), Game.t("pz3.balls"), 22, UiKit.LAMP)
+	var by := RAIL_Y0 + rails.size() * RAIL_STEP
+	_txt(board, Vector2(0, by + 16), Game.t("pz3.balls"), 22, UiKit.LAMP)
 	var balls: Array = _v.get("balls_on_cloth", [])
 	var down: Array = _v.get("face_down", [])
 	for i in balls.size():
-		var c := Vector2(30 + i * 70, rails.size() * 44 + 110)
+		var c := Vector2(30 + i * 70, by + 62)
 		board.draw_circle(c, 26, UiKit.IVORY)
 		var shown := not down.has(balls[i]) or bool(input.get("other_end", false))
 		_txt(board, c + Vector2(-14, 9), str(int(balls[i])) if shown else "?", 24, UiKit.INK)
 	if _v.has("ball_in_jaw"):
-		var c2 := Vector2(30 + balls.size() * 70 + 40, rails.size() * 44 + 110)
+		var c2 := Vector2(30 + balls.size() * 70 + 40, by + 62)
 		board.draw_arc(c2, 34, PI, TAU, 16, UiKit.FOG, 6.0)
 		board.draw_circle(c2, 22, UiKit.IVORY)
 		_txt(board, c2 + Vector2(-8, 8), str(int(_v["ball_in_jaw"])), 22, UiKit.INK)
-		_txt(board, c2 + Vector2(-40, 60), Game.t("pz3.in_jaw"), 16, UiKit.FOG)
+		_txt(board, c2 + Vector2(44, 8), Game.t("pz3.in_jaw"), 18, UiKit.FOG)
 
 
 # ============================================================ STUDY-04 «Сейф Тарна» (6.7)

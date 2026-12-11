@@ -107,14 +107,17 @@ func _close_all(ex: Node) -> void:
 func _solve_at(ex: Node, hs: String, pz: String, wrong: Callable) -> void:
 	await _close_all(ex)
 	await _tap_hs(ex, hs)
-	var opened := false
+	var opened: Node = null
 	for c in ex._overlays.get_children():
 		if "pz" in c and c.pz == pz:
-			opened = true
-	_expect(opened, "%s opens %s" % [hs, pz])
-	await _close_all(ex)
-	ex._puzzle_arg = str(_g.data.hotspot(hs).get("action", {}).get("puzzle_arg", ""))   # LIB-04: the wall
-	await _solve(ex, pz, wrong)
+			opened = c
+	_expect(opened != null, "%s opens %s" % [hs, pz])
+	# QA r2 Н-р2-2: the wall comes with the tap (Interactions → puzzle_arg), the screen shows only its bookcases
+	if opened != null and pz == "PZ-LIB-04":
+		var want := str(_g.data.hotspot(hs).get("action", {}).get("puzzle_arg", ""))
+		_expect(str(opened.arg) == want and opened.lib_cases() == opened.LIB_WALLS[want],
+			"%s: the wall %s, its bookcases %s (got %s)" % [hs, want, str(opened.LIB_WALLS.get(want)), str(opened.lib_cases())])
+	await _solve(ex, pz, wrong)       # on the screen the tap opened
 
 
 func _answer(pz: String) -> Variant:
@@ -141,12 +144,16 @@ func _mistake(scr: Node, pz: String) -> void:
 
 
 func _solve(ex: Node, pz: String, _w: Callable = Callable()) -> void:
-	ex.open_puzzle(pz)
-	await _frames(4)
 	var scr: Node = null
 	for c in ex._overlays.get_children():
 		if "pz" in c and c.pz == pz:
 			scr = c
+	if scr == null:
+		ex.open_puzzle(pz)
+		await _frames(4)
+		for c in ex._overlays.get_children():
+			if "pz" in c and c.pz == pz:
+				scr = c
 	_expect(scr != null, "%s: the screen opens" % pz)
 	if scr == null:
 		return

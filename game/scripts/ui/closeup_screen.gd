@@ -54,6 +54,20 @@ func _place_things() -> void:
 	var ss := size
 	var k := maxf(ss.x / ts.x, ss.y / ts.y)        # STRETCH_KEEP_ASPECT_COVERED
 	var pic := Rect2((ss - ts * k) * 0.5, ts * k)
+	# zone 3 (slice-03 5.5): a later state of the painted close-up (the hall clock at six / seven) under the things
+	for P in PatchLayers.for_closeup(Game.state, asset):
+		var ppath := "res://assets/patches/%s.png" % str(P.get("image", ""))
+		if not ResourceLoader.exists(ppath):
+			continue
+		var pr: Array = P.get("rect", [0, 0, 0, 0])
+		var ptr := TextureRect.new()
+		ptr.texture = load(ppath) as Texture2D
+		ptr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ptr.stretch_mode = TextureRect.STRETCH_SCALE
+		ptr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ptr.position = pic.position + Vector2(float(pr[0]), float(pr[1])) * pic.size
+		ptr.size = Vector2(float(pr[2]), float(pr[3])) * pic.size
+		_things.add_child(ptr)
 	for L in ItemLayers.for_closeup(Game.state, asset):
 		var path := "res://assets/layers/%s.png" % str(L.get("image", ""))
 		if not ResourceLoader.exists(path):

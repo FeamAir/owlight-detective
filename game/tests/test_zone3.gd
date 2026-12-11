@@ -321,3 +321,46 @@ func test_p21_talk_gives_the_stairs_gate() -> void:
 	Zone3.enter(old, "HS-HALL-LIBDOOR", Interactions._result())
 	check(old.gate_open("GT-P21"), "an old save gets the stairs on entering zone 3")
 	check(old.requirements_met(data.node("PZ-GAL-01")), "the gallery puzzle can be played")
+
+
+## QA zone 3 r1 Р6 / r2: the later states of the painted rooms are layers (patches.yaml + patch_layers.yaml): the
+## hall clock at six on entering zone 3, at seven with the bell; the library door ajar after П20; the safe open on
+## both study viewpoints after STUDY-04 — and none of them in zone 2.
+func test_patch_layers_follow_the_evening() -> void:
+	var st := _z3("normal")
+	var ids := func(vp: String) -> Array:
+		return PatchLayers.for_vp(st, vp).map(func(e: Dictionary) -> String: return str(e["id"]))
+	st.flags.erase("ev.EV-EVENING-1")
+	st.flags.erase("gate.GT-P20")
+	eq(ids.call("VP-HALL-1"), [], "zone 2: the hall as painted")
+	st.set_flag("ev.EV-EVENING-1")
+	eq(ids.call("VP-HALL-1"), ["clock_18"], "the clock strikes six")
+	eq(PatchLayers.for_closeup(st, "cu_hall_clock").size(), 1, "the clock close-up shows six too")
+	st.set_flag("gate.GT-P20")
+	check(ids.call("VP-HALL-1").has("libdoor_ajar"), "after П20 the library door stands ajar")
+	st.set_flag("ev.EV-SUPPER-BELL")
+	check(ids.call("VP-HALL-1").has("clock_19") and not ids.call("VP-HALL-1").has("clock_18"), "the bell: seven, not six")
+	eq(ids.call("VP-STUDY-1"), [], "the safe closed before STUDY-04")
+	st.set_flag("solved.PZ-STUDY-04")
+	eq(ids.call("VP-STUDY-1"), ["safe_open"], "STUDY-1: the safe open")
+	eq(ids.call("VP-STUDY-2"), ["safe_open"], "STUDY-2: the safe open")
+	for e in PatchLayers.for_vp(st, "VP-HALL-1") + PatchLayers.for_vp(st, "VP-STUDY-1"):
+		check(ResourceLoader.exists("res://assets/patches/%s.png" % str(e["image"])), "picture of %s" % str(e["image"]))
+
+
+## QA zone 3 r2 Н-р2-3: the debug start «before the board» has STUDY-01 solved — so it has the cup's clue, and the
+## buffet (DIN-01) opens from it.
+func test_z2_before_board_start_has_the_cup() -> void:
+	for list in ["start_points", "test_starts"]:
+		for sp in data.raw["slice2"]["debug"][list]:
+			if str(sp.get("id")) != "z2_before_board":
+				continue
+			var st := new_state("normal")
+			for pz in sp.get("solved", []):
+				st.solve(pz)
+			for ev in sp.get("events", []):
+				st.set_flag("ev." + ev)
+			for g in sp.get("give", []):
+				st.give(g)
+			check(st.clues.has("CL-STUDY-CUP"), "%s z2_before_board: CL-STUDY-CUP" % list)
+			check(st.requirements_met(data.node("PZ-DIN-01")), "%s z2_before_board: DIN-01 opens" % list)

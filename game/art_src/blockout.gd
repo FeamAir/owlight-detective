@@ -117,6 +117,43 @@ func take_end() -> void:
 	_geo = _take_prev
 
 
+## Patch layers of painted viewpoints (slice-03 5.5): a later state of a room — the clock hands moved, a door ajar,
+## the safe open — built under a node shown only for the view key "state:<id>" (render_panos.gd _toggle), so the
+## panoramas and close-ups keep the earlier state; art_src/render_patches.gd renders each patch from its viewpoints
+## (vps) and close-ups (cus) as a sprite over the panorama (assets/patches, data/world/patch_layers.yaml; the
+## conditions — data/world/patches.yaml). rooms — rooms seen only in that state (the library through the door).
+var _patch_prev: Array = []
+
+
+func patch_begin(id: String, vps: Array, cus: Array, rooms: Array = []) -> Node3D:
+	var n := Node3D.new()
+	n.name = "patch_" + id
+	n.set_meta("show_for", ["state:" + id])
+	n.set_meta("patch", id)
+	n.set_meta("vps", vps)
+	n.set_meta("cus", cus)
+	n.set_meta("rooms", rooms)
+	_geo.add_child(n)
+	_patch_prev.append(_geo)
+	_geo = n
+	return n
+
+
+## The earlier state that a patch replaces (the closed door, the old hands): hidden for "state:<id>" of each id.
+func patch_hide_begin(ids: Array) -> Node3D:
+	var n := Node3D.new()
+	n.name = "before_" + "_".join(ids)
+	n.set_meta("hide_for", ids.map(func(i: String) -> String: return "state:" + i))
+	_geo.add_child(n)
+	_patch_prev.append(_geo)
+	_geo = n
+	return n
+
+
+func patch_end() -> void:
+	_geo = _patch_prev.pop_back()
+
+
 func _node(n: String) -> Node3D:
 	var x := Node3D.new()
 	x.name = n
