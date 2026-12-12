@@ -259,7 +259,8 @@ def _profiles(d: dict):
 
 
 def check(d: dict, rep, check_line=None) -> dict:
-    signs = sign_table(d.get("signs_src") or d.get("signs") or [])
+    sg = d.get("signs") or {}
+    signs = list(sg.values()) if isinstance(sg, dict) else sign_table(sg)
     if not signs:
         return {}
     test_vals = d["values"].get("test") or {}

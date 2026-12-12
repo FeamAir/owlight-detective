@@ -1372,7 +1372,7 @@ PZ-WORK-01:   # код — PZ-LIB-02.all.payload (сквозной ключ, с�
 PZ-WORK-02:   # предметная (item_gate): ключ завода на вал станка
   all: { item: IT-CLOCK-KEY, item_gate: true }
 PZ-WORK-03:   # [ТЕСТ]; шифр Тарна: 1–7 — число знака, 11 — повтор, 12 — конец (CL-HALL-DIAL); нет 8, 9, 10
-  easy:   { strip: [3, 1, 4, 2, 12], dial_face: numerals_all, wheels: 4, answer: [gear, owl, moon, key], check: each }
+  easy:   { strip: [3, 4, 1, 2, 12], dial_face: numerals_all, wheels: 4, answer: [gear, moon, owl, key], check: each }   # spec 10.1 [3,1,4,2] = порядок фонтана GATE-01 (11.2 п. 11) — переставлено
   normal: { strip: [5, 11, 2, 6, 3, 12], dial_face: marks_quarters, wheels: 5, answer: [feather, feather, key, pendulum, gear], check: end }
   hard:   { strip: [4, 7, 11, 1, 3, 11, 12], dial_face: ticks_only, wheels: 6, answer: [moon, star, star, owl, gear, gear], check: end }
 PZ-CHAP-02:   # [ТЕСТ]; звёзды — позиции LL-2 (SNAP-HALL-PAINTING.all.star_pos, те же ключи); блик звезды → знак плиты

@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import zone2_data  # noqa: E402  zone 2 (slice-02-spec 8–9): loading, checks
 import zone3_data  # noqa: E402  zone 3 (slice-03-spec 11): loading, solvers, checks
 import zone4_data  # noqa: E402  zone 4 (slice-04-spec 11): loading, solvers, checks
+import zone5_data  # noqa: E402  zone 5 (slice-05-spec 11.2): solvers, checks
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
@@ -2138,6 +2139,7 @@ def main() -> int:
     graph2 = zone2_data.check(d, rep, check_line, check_condition)   # zone 2: spec 9
     graph3 = zone3_data.check(d, rep, check_line)                      # zone 3: spec 11.3
     graph4 = zone4_data.check(d, rep, check_line)                      # zone 4: spec 11.2
+    zone5_data.check(d, rep, check_line)                               # zone 5: spec 11.2 (staged, v0.2)
     check_audio(d, rep)
     d["ambient_fx"] = build_ambient_fx(d, rep)
 
