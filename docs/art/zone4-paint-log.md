@@ -36,6 +36,29 @@
 | 26 | 12-12 00:03 | `fal-ai/flux-pro/kontext` | DOC-1 стол с журналом, проба 3 (Kontext) | 1 | 0.040 | 1.123 | ok → KO_desk3/ (1 файл.) |
 | 27 | 12-12 00:03 | `fal-ai/flux-pro/kontext` | DOC-1 весы и гири, проба 3 (Kontext) | 1 | 0.040 | 1.163 | ok → KO_scales3/ (1 файл.) |
 | 28 | 12-12 00:28 | `fal-ai/flux-pro/kontext` | DOC-1 вешалка с сюртуком (Kontext) | 1 | 0.040 | 1.203 | ok → KO_coat/ (1 файл.) |
+| 29 | 12-12 00:49 | `fal-ai/flux-general/inpainting` | DOC-1 окно и шторы по прямым (flux inpaint) | 1 | 0.079 | 1.282 | ok → KW1/ (1 файл.) |
+| 30 | 12-12 00:52 | `fal-ai/flux-pro/kontext` | DOC-1 мягкий саквояж (Kontext) | 1 | 0.040 | 1.322 | ok → KO_bag2/ (1 файл.) |
+| 31 | 12-12 00:53 | `fal-ai/flux-general/inpainting` | DOC-1 мягкий саквояж (flux inpaint) | 1 | 0.037 | 1.359 | ok → KB_bag/ (1 файл.) |
+| 32 | 12-12 00:53 | `fal-ai/flux-general/inpainting` | DOC-1 мягкий саквояж, проба 2 (flux inpaint) | 1 | 0.037 | 1.396 | ok → KB_bag2/ (1 файл.) |
+| 33 | 12-12 00:53 | `fal-ai/flux-pro/kontext` | DOC-1 саквояж раскрыть (Kontext) | 1 | 0.040 | 1.436 | ok → KO_bag3/ (1 файл.) |
+| 34 | 12-12 00:54 | `fal-ai/flux-general/inpainting` | DOC-1 саквояж раскрытый, проба 3 (flux inpaint) | 1 | 0.037 | 1.473 | ok → KB_bag3/ (1 файл.) |
+| 35 | 12-12 01:02 | `fal-ai/flux-general/inpainting` | cu_doc_desk: крупный план по каркасу (контуры) | 1 | 0.086 | 1.559 | ok → cu_doc_desk_4402/ (1 файл.) |
+| 36 | 12-12 01:02 | `fal-ai/flux-general/inpainting` | cu_doc_window: крупный план по каркасу (контуры) | 1 | 0.086 | 1.645 | ok → cu_doc_window_4406/ (1 файл.) |
+| 37 | 12-12 01:02 | `fal-ai/flux-general/inpainting` | cu_doc_kit_open: крупный план по каркасу (контуры) | 1 | 0.086 | 1.731 | ok → cu_doc_kit_open_4404/ (1 файл.) |
+| 38 | 12-12 01:02 | `fal-ai/flux-general/inpainting` | cu_doc_scales: крупный план по каркасу (контуры) | 1 | 0.086 | 1.817 | ok → cu_doc_scales_4405/ (1 файл.) |
+| 39 | 12-12 01:02 | `fal-ai/flux-general/inpainting` | cu_doc_kit: крупный план по каркасу (контуры) | 1 | 0.086 | 1.903 | ok → cu_doc_kit_4403/ (1 файл.) |
+| 40 | 12-12 01:02 | `fal-ai/flux-general/inpainting` | cu_doc_bag: крупный план по каркасу (контуры) | 1 | 0.086 | 1.989 | ok → cu_doc_bag_4401/ (1 файл.) |
+| 41 | 12-12 01:02 | `fal-ai/flux-pro/kontext` | cu_doc_desk: крупный план (Kontext по каркасу) | 1 | 0.040 | 2.029 | ok → cu_doc_desk_k1/ (1 файл.) |
+| 42 | 12-12 01:02 | `fal-ai/flux-pro/kontext` | cu_doc_scales: крупный план (Kontext по каркасу) | 1 | 0.040 | 2.069 | ok → cu_doc_scales_k1/ (1 файл.) |
+| 43 | 12-12 01:02 | `fal-ai/flux-pro/kontext` | cu_doc_kit: крупный план (Kontext по каркасу) | 1 | 0.040 | 2.109 | ok → cu_doc_kit_k1/ (1 файл.) |
+| 44 | 12-12 01:03 | `fal-ai/flux-general/inpainting` | cu_doc_scales: крупный план по каркасу (контуры) | 1 | 0.086 | 2.195 | ok → cu_doc_scales_4415/ (1 файл.) |
+| 45 | 12-12 01:03 | `fal-ai/flux-general/inpainting` | cu_doc_desk: крупный план по каркасу (контуры) | 1 | 0.086 | 2.281 | ok → cu_doc_desk_4412/ (1 файл.) |
+| 46 | 12-12 01:03 | `fal-ai/flux-general/inpainting` | cu_doc_bag: крупный план по каркасу (контуры) | 1 | 0.086 | 2.367 | ok → cu_doc_bag_4421/ (1 файл.) |
+| 47 | 12-12 01:03 | `fal-ai/flux-general/inpainting` | cu_doc_kit_open: крупный план по каркасу (контуры) | 1 | 0.086 | 2.453 | ok → cu_doc_kit_open_4424/ (1 файл.) |
+| 48 | 12-12 01:03 | `fal-ai/flux-general/inpainting` | cu_doc_kit: крупный план по каркасу (контуры) | 1 | 0.086 | 2.539 | ok → cu_doc_kit_4423/ (1 файл.) |
+| 49 | 12-12 01:03 | `fal-ai/flux-general/inpainting` | cu_doc_window: крупный план по каркасу (контуры) | 1 | 0.086 | 2.625 | ok → cu_doc_window_4426/ (1 файл.) |
+| 50 | 12-12 01:04 | `fal-ai/flux-general/inpainting` | cu_doc_bag: раскрыть саквояж (flux inpaint) | 1 | 0.040 | 2.665 | ok → cu_doc_bag_open/ (1 файл.) |
+| 51 | 12-12 01:05 | `fal-ai/flux-general/inpainting` | DOC-1 аптечка как в каркасе (flux inpaint) | 1 | 0.079 | 2.744 | ok → KK1/ (1 файл.) |
 
 ## Пилот — гостевая доктора VP-DOC-1 (второй художник)
 - Каркас: проходы точки (render_sample_z2, 10 видов) → equirect 4096 (расстояния, нормали, id); богатый каркас по

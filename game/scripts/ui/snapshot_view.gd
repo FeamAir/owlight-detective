@@ -95,7 +95,8 @@ func _draw_pic() -> void:
 				_tarn.draw.connect(func() -> void:
 					var ts := tex.get_size()
 					var k := minf(_tarn.size.x / ts.x, _tarn.size.y / ts.y)
-					CloseupScreen.draw_tarn_layers(_tarn, Rect2((_tarn.size - ts * k) * 0.5, ts * k), ThemeDB.fallback_font))
+					CloseupScreen.draw_tarn_layers(_tarn, Rect2((_tarn.size - ts * k) * 0.5, ts * k), ThemeDB.fallback_font,
+						CloseupScreen.tarn_year(), Game.t("gal.plaque.tarn")))
 				_pic.add_child(_tarn)
 			_tarn.size = r.size
 			_tarn.position = c - r.size * 0.5

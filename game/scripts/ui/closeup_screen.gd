@@ -391,19 +391,23 @@ const TARN_PLAQUE := Rect2(0.4675, 0.775, 0.0725, 0.0486)
 
 
 func _draw_tarn_portrait(font: Font) -> void:
-	draw_tarn_layers(_layer, pic_rect(), font)
+	draw_tarn_layers(_layer, pic_rect(), font, tarn_year(), Game.t("gal.plaque.tarn"))
+
+
+## The canvas date: Veronica's birth year (values PZ-MUS-02, slice-03 texts 9).
+static func tarn_year() -> String:
+	var g: Node = Engine.get_main_loop().root.get_node("Game")
+	return str(g.data.values("PZ-MUS-02", g.state.difficulty).get("veronica_year", ""))
 
 
 ## The date and the plaque over the picture shown in pic (screen rect of the whole 1600×720 picture) — the close-up and
 ## the snapshot SNAP-GAL-TARN in the notebook draw the same.
-static func draw_tarn_layers(ci: CanvasItem, pic: Rect2, font: Font) -> void:
-	var year := str(Game.data.values("PZ-MUS-02", Game.state.difficulty).get("veronica_year", ""))
+static func draw_tarn_layers(ci: CanvasItem, pic: Rect2, font: Font, year: String, txt: String) -> void:
 	var fs := maxi(UiKit.FONT_SUB, int(pic.size.y * 0.045))
 	var end := pic.position + TARN_DATE_AT * pic.size
 	var w := font.get_string_size(year, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	ci.draw_string(font, Vector2(end.x - w, end.y), year, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#C9A86A"))
 	# the plaque: grown round its text when the painted plate is too small to hold it at a readable size
-	var txt := Game.t("gal.plaque.tarn")
 	var pfs := UiKit.FONT_UI - 4
 	var tsz := font.get_multiline_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, pfs)
 	var r := Rect2(pic.position + TARN_PLAQUE.position * pic.size, TARN_PLAQUE.size * pic.size)

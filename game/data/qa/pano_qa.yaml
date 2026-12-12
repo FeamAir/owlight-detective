@@ -438,3 +438,33 @@ zones:
       - {what: extra, where: VP-BIL-1, yaw: 136.5, pitch: -7.1, why: "бильярдная: филёнки панелей, бордюр и пояс обшивки (spec 5.4: панели по пояс, на южной стене до потолка)"}   # #170
       - {what: extra, where: VP-BIL-1, yaw: 194.2, pitch: -14.9, why: "бильярдная: кожаные диваны «честерфилд» (стёжка, пуговицы) — мебель"}   # #171
       - {what: extra, where: VP-BIL-1, yaw: 7.1, pitch: 55.1, why: "бильярдная: лампа над столом и её подвес (spec 5.4)"}   # #172
+  zone4:
+    # Зона 4 (slice-04-spec v0.6): гостевая доктора, оранжерея, сад у ворот лабиринта, центр лабиринта. Предметы —
+    # obj_id каркаса (art_src/blockout_zone4.gd: _doc_room / _orangery / _maze / _chapel).
+    viewpoints: [VP-DOC-1, VP-CONS-1, VP-GARD-1, VP-MAZE-C]
+    touch: true
+    flat: true
+    objects:
+      - {id: doc_journal, obj_id: journal}
+      - {id: doc_pincenez, obj_id: pincenez}
+      - {id: doc_kit, obj_id: [kit_box, kit_table, kit_lock]}
+      - {id: doc_scales, obj_id: [scales, weights]}
+      - {id: doc_bag, obj_id: bag}
+      - {id: cons_palm, obj_id: palm_tub}
+      - {id: cons_pipes, obj_id: [pipe_scheme, valves]}
+      - {id: cons_schedule, obj_id: schedule}
+      - {id: cons_pump, obj_id: pump}
+      - {id: cons_book, obj_id: garden_book}
+      - {id: maze_gate, obj_id: maze_gate}
+      - {id: plan_plaque, obj_id: plan_plaque}
+      - {id: fork_sign, obj_id: fork_sign_1}
+      - {id: sundial, obj_id: dial}
+      - {id: statues, obj_id: statues}
+      - {id: chapel, obj_id: chapel}
+      - {id: room_doc, silhouette: false, mesh_paths: [Geometry/Room_doc/]}
+      - {id: room_orangery, silhouette: false, mesh_paths: [Geometry/Room_orangery/]}
+    # Каркас до росписи: панорамы зоны 4 из коммита 51a23f8 (последний каркас перед пилотом художника 070d6f7).
+    ref_dir: builds/zone4-blockout/ref
+    ref_commit: 51a23f8
+    decor_frames: []
+    accepted: []

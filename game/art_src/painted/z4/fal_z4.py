@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LOG = Path(__file__).resolve().parents[4] / "docs" / "art" / "zone4-paint-log.md"
-CEILING = 1.5  # zone 4 painting (second artist): pilot VP-DOC-1 limit; whole zone limit 8 USD
+CEILING = 8.0  # zone 4 painting (second artist): whole zone limit 8 USD (pilot VP-DOC-1 was 1.5)
 model, what, cost, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), Path(sys.argv[4])
 if (out / "00.png").exists():
     print("cached", out); sys.exit(0)

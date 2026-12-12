@@ -310,7 +310,7 @@ func _zone3(lvl: String) -> void:
 	await _shot("gallery")
 	if shots_dir != "":
 		# QA zone3-paint-r1 С4: the snapshot of Tarn's portrait carries the canvas date and the plaque
-		ex._open(SnapshotView.new().setup("SNAP-GAL-TARN"))
+		ex._open(load("res://scripts/ui/snapshot_view.gd").new().setup("SNAP-GAL-TARN"))   # by path: -s scripts compile before the autoloads
 		await _shot("snap_tarn")
 		await _close_all(ex)
 	await _tap_hs(ex, "HS-GAL-BOX")
