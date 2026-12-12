@@ -21,6 +21,24 @@ cu_bil_table_s:
   size: [1600, 720]
   zones:
     table: {x: 0.1, y: 0.3736, w: 0.8, h: 0.6264}
+cu_chap_altar_glass:
+  size: [1600, 720]
+  zones:
+    chap_altar: {x: 0.4113, y: 0.6458, w: 0.1775, h: 0.3542}
+    chap_glass: {x: 0.4412, y: 0.2236, w: 0.1175, h: 0.3403}
+cu_chap_board:
+  size: [1600, 720]
+  zones:
+    chap_board: {x: 0.3281, y: 0.0, w: 0.3438, h: 0.9931}
+cu_chap_glass:
+  size: [1600, 720]
+  zones:
+    chap_glass: {x: 0.37, y: 0.2208, w: 0.26, h: 0.7}
+cu_chap_slabs:
+  size: [1600, 720]
+  zones:
+    chap_altar: {x: 0.4181, y: 0.0708, w: 0.1638, h: 0.3458}
+    chap_slabs: {x: 0.2131, y: 0.3958, w: 0.5737, h: 0.35}
 cu_cons_bench:
   size: [1600, 720]
   zones:
@@ -412,19 +430,37 @@ cu_liv_orangery:
     orangery_door: {x: 0.3488, y: 0.0, w: 0.2919, h: 1.0}
     orangery_gap: {x: 0.6525, y: 0.4222, w: 0.01, h: 0.2958, small: true}
     orangery_hinges: {x: 0.325, y: 0.0, w: 0.0319, h: 1.0, small: true}
+cu_maze_chapel_day:
+  size: [1600, 720]
+  zones:
+    chapel: {x: 0.2112, y: 0.0, w: 0.5775, h: 0.8944}
 cu_maze_chapel:
   size: [1600, 720]
   zones:
     chapel: {x: 0.2112, y: 0.0, w: 0.5775, h: 0.8944}
+cu_maze_dial_day:
+  size: [1600, 720]
+  zones:
+    dial: {x: 0.34, y: 0.3319, w: 0.32, h: 0.6681}
+    statues: {x: 0.6644, y: 0.0, w: 0.0862, h: 0.0278, small: true}
 cu_maze_dial:
   size: [1600, 720]
   zones:
     dial: {x: 0.34, y: 0.3319, w: 0.32, h: 0.6681}
     statues: {x: 0.6644, y: 0.0, w: 0.0862, h: 0.0278, small: true}
+cu_maze_statues_day:
+  size: [1600, 720]
+  zones:
+    statues: {x: 0.4119, y: 0.0, w: 0.1644, h: 1.0}
 cu_maze_statues:
   size: [1600, 720]
   zones:
     statues: {x: 0.4119, y: 0.0, w: 0.1644, h: 1.0}
+cu_maze_top:
+  size: [1600, 720]
+  zones:
+    dial: {x: 0.4888, y: 0.4528, w: 0.0225, h: 0.0486, small: true}
+    statues: {x: 0.305, y: 0.0681, w: 0.39, h: 0.8667}
 cu_study_alcove:
   size: [1600, 720]
   zones:
@@ -492,6 +528,35 @@ cu_study_safe_open:
   size: [1600, 720]
   zones:
     safe_inside: {x: 0.3494, y: 0.1722, w: 0.5644, h: 0.8278}
+cu_work_automaton:
+  size: [1600, 720]
+  zones:
+    work_automaton: {x: 0.3244, y: 0.0347, w: 0.2737, h: 0.9653}
+    work_cabinet: {x: 0.7662, y: 0.0, w: 0.2338, h: 1.0}
+cu_work_bench:
+  size: [1600, 720]
+  zones:
+    work_drawer: {x: 0.2644, y: 0.9514, w: 0.3631, h: 0.0486, small: true}
+    work_gnomon: {x: 0.4612, y: 0.2708, w: 0.0856, h: 0.1333}
+cu_work_cipher:
+  size: [1600, 720]
+  zones:
+    work_cipher: {x: 0.3006, y: 0.2389, w: 0.3781, h: 0.7611}
+    work_note: {x: 0.5581, y: 0.4403, w: 0.035, h: 0.0236, small: true}
+cu_work_door:
+  size: [1600, 720]
+  zones:
+    work_door: {x: 0.2888, y: 0.0, w: 0.4225, h: 1.0}
+cu_work_drive:
+  size: [1600, 720]
+  zones:
+    work_drive: {x: 0.2844, y: 0.0264, w: 0.4313, h: 0.6597}
+    work_pen: {x: 0.3881, y: 0.7861, w: 0.2238, h: 0.0528, small: true}
+cu_work_vice:
+  size: [1600, 720]
+  zones:
+    work_vice: {x: 0.3962, y: 0.3069, w: 0.3356, h: 0.5097}
+    work_vice_key: {x: 0.4813, y: 0.1125, w: 0.0475, h: 0.3153, small: true}
 photo_workshop_copy_easy:
   size: [1600, 1200]
   zones:

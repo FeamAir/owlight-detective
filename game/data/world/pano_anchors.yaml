@@ -132,6 +132,37 @@ viewpoints:
       page: f1
       u: 0.12
       v: 0.5531
+  VP-CHAP-1:
+    heading: 0.0
+    interior: true
+    map:
+      u: 0.8194
+      v: -0.3302
+    anchors:
+      HS-CHAP-ALTAR:
+        yaw: 0.0
+        pitch: -6.7
+        size_deg: 16.7
+      HS-CHAP-BELL:
+        yaw: 112.4
+        pitch: 14.5
+        size_deg: 10.5
+      HS-CHAP-BOARD:
+        yaw: 299.3
+        pitch: 0.7
+        size_deg: 16.0
+      HS-CHAP-GLASS:
+        yaw: 0.0
+        pitch: 13.4
+        size_deg: 13.7
+      HS-CHAP-SLABS:
+        yaw: 0.0
+        pitch: -20.7
+        size_deg: 37.8
+      exit:VP-CHAP-1>VP-MAZE-C:
+        yaw: 180.0
+        pitch: -24.0
+        size_deg: 37.8
   VP-CONS-1:
     heading: 0.0
     interior: true
@@ -370,6 +401,10 @@ viewpoints:
         yaw: 0.0
         pitch: -24.5
         size_deg: 18.2
+      exit:VP-GARD-1>VP-WORK-0:
+        yaw: 95.7
+        pitch: -24.2
+        size_deg: 18.0
       garden_library_windows:
         yaw: 168.7
         pitch: 10.6
@@ -742,6 +777,10 @@ viewpoints:
         yaw: 79.7
         pitch: 0.5
         size_deg: 14.3
+      exit:VP-MAZE-C>VP-CHAP-1:
+        yaw: 0.0
+        pitch: -8.0
+        size_deg: 6.2
       exit:VP-MAZE-C>VP-GARD-1:
         yaw: 180.0
         pitch: -24.5
@@ -891,3 +930,73 @@ viewpoints:
       page: f1
       u: 0.9029
       v: 0.8582
+  VP-WORK-0:
+    heading: 0.0
+    interior: false
+    map:
+      u: 0.9653
+      v: 0.2594
+    anchors:
+      HS-WORK0-DOOR:
+        yaw: 2.6
+        pitch: -3.1
+        size_deg: 15.7
+      HS-WORK0-SECWIN:
+        yaw: 325.1
+        pitch: 12.6
+        size_deg: 18.2
+      exit:VP-WORK-0>VP-ALLEY-1:
+        yaw: 183.3
+        pitch: -23.9
+        size_deg: 17.8
+      exit:VP-WORK-0>VP-GARD-1:
+        yaw: 34.6
+        pitch: -23.7
+        size_deg: 17.7
+      exit:VP-WORK-0>VP-WORK-1:
+        yaw: 3.3
+        pitch: -19.4
+        size_deg: 14.6
+  VP-WORK-1:
+    heading: 0.0
+    interior: true
+    map:
+      u: 0.9694
+      v: 0.1755
+    anchors:
+      HS-WORK-AUTOMATON:
+        yaw: 323.8
+        pitch: -8.0
+        size_deg: 19.8
+      HS-WORK-CABINET:
+        yaw: 2.3
+        pitch: -11.2
+        size_deg: 43.5
+      HS-WORK-CARDS:
+        yaw: 108.7
+        pitch: -1.1
+        size_deg: 14.0
+      HS-WORK-CIPHER:
+        yaw: 141.6
+        pitch: -11.1
+        size_deg: 22.0
+      HS-WORK-DRIVE:
+        yaw: 278.4
+        pitch: -1.0
+        size_deg: 16.0
+      HS-WORK-GNOMON:
+        yaw: 84.6
+        pitch: -15.1
+        size_deg: 13.5
+      HS-WORK-LIGHTTABLE:
+        yaw: 219.3
+        pitch: -13.6
+        size_deg: 17.5
+      HS-WORK-VICE:
+        yaw: 43.7
+        pitch: -7.9
+        size_deg: 14.9
+      exit:VP-WORK-1>VP-WORK-0:
+        yaw: 180.9
+        pitch: -24.0
+        size_deg: 20.1
