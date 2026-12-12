@@ -60,6 +60,42 @@
 | 50 | 12-12 01:04 | `fal-ai/flux-general/inpainting` | cu_doc_bag: раскрыть саквояж (flux inpaint) | 1 | 0.040 | 2.665 | ok → cu_doc_bag_open/ (1 файл.) |
 | 51 | 12-12 01:05 | `fal-ai/flux-general/inpainting` | DOC-1 аптечка как в каркасе (flux inpaint) | 1 | 0.079 | 2.744 | ok → KK1/ (1 файл.) |
 | 52 | 12-12 01:06 | `fal-ai/flux-general/inpainting` | cu_cons_palm: крупный план по каркасу (контуры) | 1 | 0.086 | 2.830 | ok → cu_cons_palm_4502/ (1 файл.) |
+| 53 | 12-12 01:06 | `fal-ai/flux-general/inpainting` | cu_cons_pump_open: крупный план по каркасу (контуры) | 1 | 0.086 | 2.916 | ok → cu_cons_pump_open_4507/ (1 файл.) |
+| 54 | 12-12 01:06 | `fal-ai/flux-general/inpainting` | cu_cons_pipes: крупный план по каркасу (контуры) | 1 | 0.086 | 3.002 | ok → cu_cons_pipes_4503/ (1 файл.) |
+| 55 | 12-12 01:07 | `fal-ai/flux-general/inpainting` | cu_cons_pump: крупный план по каркасу (контуры) | 1 | 0.086 | 3.088 | ok → cu_cons_pump_4506/ (1 файл.) |
+| 56 | 12-12 01:07 | `fal-ai/flux-general/inpainting` | cu_cons_plants_n: крупный план по каркасу (контуры) | 1 | 0.086 | 3.174 | ok → cu_cons_plants_n_4505/ (1 файл.) |
+| 57 | 12-12 01:07 | `fal-ai/flux-general/inpainting` | cu_cons_plants: крупный план по каркасу (контуры) | 1 | 0.086 | 3.260 | ok → cu_cons_plants_4504/ (1 файл.) |
+| 58 | 12-12 01:08 | `fal-ai/flux-general/inpainting` | cu_cons_bench: крупный план по каркасу (контуры) | 1 | 0.086 | 3.346 | ok → cu_cons_bench_4501/ (1 файл.) |
+| 59 | 12-12 01:08 | `fal-ai/flux-general/inpainting` | cu_cons_plants: крупный план по каркасу (контуры) | 1 | 0.086 | 3.432 | ok → cu_cons_plants_4514/ (1 файл.) |
+| 60 | 12-12 01:08 | `fal-ai/flux-general/inpainting` | cu_cons_plants_n: крупный план по каркасу (контуры) | 1 | 0.086 | 3.518 | ok → cu_cons_plants_n_4515/ (1 файл.) |
+| 61 | 12-12 01:08 | `fal-ai/flux-general/inpainting` | cu_cons_pipes: крупный план по каркасу (контуры) | 1 | 0.086 | 3.604 | ok → cu_cons_pipes_4513/ (1 файл.) |
+| 62 | 12-12 01:08 | `fal-ai/flux-general/inpainting` | cu_cons_palm: крупный план по каркасу (контуры) | 1 | 0.086 | 3.690 | ok → cu_cons_palm_4512/ (1 файл.) |
+| 63 | 12-12 01:09 | `fal-ai/flux-general/inpainting` | cu_cons_plants: крупный план по каркасу (контуры) | 1 | 0.086 | 3.776 | ok → cu_cons_plants_4524/ (1 файл.) |
+| 64 | 12-12 01:10 | `fal-ai/flux-general/inpainting` | cu_gard_plan: крупный план по каркасу (контуры) | 1 | 0.086 | 3.862 | ok → cu_gard_plan_4602/ (1 файл.) |
+| 65 | 12-12 01:11 | `fal-ai/flux-general/inpainting` | cu_maze_chapel: крупный план по каркасу (контуры) | 1 | 0.086 | 3.948 | ok → cu_maze_chapel_4603/ (1 файл.) |
+| 66 | 12-12 01:11 | `fal-ai/flux-general/inpainting` | cu_maze_dial: крупный план по каркасу (контуры) | 1 | 0.086 | 4.034 | ok → cu_maze_dial_4604/ (1 файл.) |
+| 67 | 12-12 01:11 | `fal-ai/flux-general/inpainting` | cu_gard_gate: крупный план по каркасу (контуры) | 1 | 0.086 | 4.120 | ok → cu_gard_gate_4601/ (1 файл.) |
+| 68 | 12-12 01:11 | `fal-ai/flux-general/inpainting` | cu_maze_statues: крупный план по каркасу (контуры) | 1 | 0.086 | 4.206 | ok → cu_maze_statues_4605/ (1 файл.) |
+| 69 | 12-12 01:11 | `fal-ai/flux-general/inpainting` | cu_liv_orangery: крупный план по каркасу (контуры) | 1 | 0.086 | 4.292 | ok → cu_liv_orangery_4608/ (1 файл.) |
+| 70 | 12-12 01:11 | `fal-ai/flux-general/inpainting` | cu_gal_cuckoo_weight: крупный план по каркасу (контуры) | 1 | 0.086 | 4.378 | ok → cu_gal_cuckoo_weight_4606/ (1 файл.) |
+| 71 | 12-12 01:12 | `fal-ai/flux-general/inpainting` | cu_kit_pantry: крупный план по каркасу (контуры) | 1 | 0.086 | 4.464 | ok → cu_kit_pantry_4607/ (1 файл.) |
+| 72 | 12-12 01:12 | `fal-ai/flux-general/inpainting` | cu_gard_gate: крупный план по каркасу (контуры) | 1 | 0.086 | 4.550 | ok → cu_gard_gate_4611/ (1 файл.) |
+| 73 | 12-12 01:14 | `fal-ai/flux-general/inpainting` | CONS-1 одним кадром 2048 сид 4701 сила 0.86 | 1 | 0.157 | 4.707 | ok → F1/ (1 файл.) |
+| 74 | 12-12 01:14 | `fal-ai/esrgan` | CONS-1 ESRGAN x2 | 1 | 0.010 | 4.717 | ok → F1x2/ (1 файл.) |
+| 75 | 12-12 01:15 | `fal-ai/flux-general/inpainting` | CONS-1 одним кадром, листва мягче, сид 4702 | 1 | 0.157 | 4.874 | ok → F2/ (1 файл.) |
+| 76 | 12-12 01:16 | `fal-ai/flux-general/inpainting` | CONS-1 сведение F1+F2, сила 0.5 | 1 | 0.157 | 5.031 | ok → F3/ (1 файл.) |
+| 77 | 12-12 01:16 | `fal-ai/esrgan` | CONS-1 F3 ESRGAN x2 | 1 | 0.010 | 5.041 | ok → F3x2/ (1 файл.) |
+| 78 | 12-12 01:17 | `fal-ai/flux-general/inpainting` | CONS-1 крона пальмы без фонаря | 1 | 0.013 | 5.054 | ok → palm_fix/ (1 файл.) |
+| 79 | 12-12 01:17 | `fal-ai/flux-general/inpainting` | CONS-1 крона пальмы, повтор (чёрный кадр) | 1 | 0.013 | 5.067 | ok → palm_fix2/ (1 файл.) |
+| 80 | 12-12 01:17 | `fal-ai/flux-general/inpainting` | CONS-1 ствол пальмы | 1 | 0.006 | 5.073 | ok → trunk_fix/ (1 файл.) |
+| 81 | 12-12 01:18 | `fal-ai/flux-general/inpainting` | CONS-1 растение на тумбе слева | 1 | 0.004 | 5.077 | ok → egL_fix/ (1 файл.) |
+| 82 | 12-12 01:18 | `fal-ai/flux-general/inpainting` | CONS-1 большое дерево в кадке справа | 1 | 0.010 | 5.087 | ok → egR_fix/ (1 файл.) |
+| 83 | 12-12 01:18 | `fal-ai/flux-general/inpainting` | CONS-1 большое дерево справа, повтор | 1 | 0.010 | 5.097 | ok → egR_fix2/ (1 файл.) |
+| 84 | 12-12 01:20 | `fal-ai/flux-general/inpainting` | CONS-1 лампа и чашки на скамье | 1 | 0.011 | 5.108 | ok → res/ (1 файл.) |
+| 85 | 12-12 01:20 | `fal-ai/flux-general/inpainting` | CONS-1 насос, вентили, расписание | 1 | 0.025 | 5.133 | ok → res/ (1 файл.) |
+| 86 | 12-12 01:20 | `fal-ai/flux-general/inpainting` | CONS-1 лампа и чашки, повтор | 1 | 0.011 | 5.144 | ok → res/ (1 файл.) |
+| 87 | 12-12 01:20 | `fal-ai/flux-general/inpainting` | CONS-1 лампа и чашки крупно | 1 | 0.079 | 5.223 | ok → res/ (1 файл.) |
+| 88 | 12-12 01:21 | `fal-ai/flux-general/inpainting` | CONS-1 общее сведение заплаток, сила 0.42 | 1 | 0.157 | 5.380 | ok → F4/ (1 файл.) |
 
 ## Пилот — гостевая доктора VP-DOC-1 (второй художник)
 - Каркас: проходы точки (render_sample_z2, 10 видов) → equirect 4096 (расстояния, нормали, id); богатый каркас по
