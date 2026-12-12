@@ -91,6 +91,7 @@ func build_house() -> void:
 	_morning_frame()
 	_lunch_frame()
 	_ida_maze()
+	_ida_window_out()
 	# bag icons (render_icons.gd reads IconModels, built by blockout_house.gd after this call): add ours when it is there
 	b.set_meta("z5_module", self)                      # keeps this RefCounted alive until the signal
 	b.ready.connect(_icon_models5, CONNECT_ONE_SHOT)
@@ -1182,3 +1183,31 @@ func _icon_models5() -> void:
 				for k in 4:
 					b.box(o + Vector3(0.004, 0.006, 0.083 + k * 0.009), Vector3(0.006, 0.003, 0.003), BO.INK, 0.0, false)
 	b._geo = prev
+
+
+## Ida's window on the north facade, seen from outside (slice-06 4.4, brief 60.1): above the left library window
+## (x 8.1), the doctor's size and height (1.1 × 1.7, sill F2 + 0.9). Built on the face of the wall, not cut through
+## it — the room behind stays closed until zone 6 builds it. Dark glass; in its lower half from inside the pale
+## tracing sheets show as one pale band (their number is a difficulty value, not readable from the garden).
+## No anchor: the window is touched from inside only (HS-IDA-WINDOW, zone 6). The painted dusk VP-GARD-1 and VP-MAZE-C
+## are protected (patch ida_window_dusk later — revisit.md).
+func _ida_window_out() -> void:
+	b._room("shell")
+	var c := 8.1
+	var f2 := 0.85 + 3.2                                   # blockout_house.gd F2
+	var y0 := f2 + 0.9
+	var y1 := f2 + 2.6
+	var wd := 1.1
+	var zf := -84.0                                       # the facade plane (the wall goes inward, +z)
+	var fr := _mat(Color("#A9A293"))                      # window frames as blockout_zone4.gd H_FRAME
+	b.obox(Vector3(c, (y0 + y1) * 0.5, zf - 0.012), Vector3(wd, y1 - y0, 0.02), Basis(), _mat(Color("#232A33")))
+	b.obox(Vector3(c, y0 + (y1 - y0) * 0.22, zf - 0.026), Vector3(wd - 0.16, (y1 - y0) * 0.34, 0.006), Basis(),
+		_mat(Color("#B9B29C")))                           # the tracings behind the glass: pale, dimmed by it
+	var zo := zf - 0.05
+	b.obox(Vector3(c, y1 + 0.045, zo), Vector3(wd + 0.18, 0.09, 0.06), Basis(), fr)
+	b.obox(Vector3(c, y0 - 0.045, zo), Vector3(wd + 0.18, 0.09, 0.06), Basis(), fr)
+	b.obox(Vector3(c - wd * 0.5 - 0.045, (y0 + y1) * 0.5, zo), Vector3(0.09, y1 - y0, 0.06), Basis(), fr)
+	b.obox(Vector3(c + wd * 0.5 + 0.045, (y0 + y1) * 0.5, zo), Vector3(0.09, y1 - y0, 0.06), Basis(), fr)
+	b.obox(Vector3(c, (y0 + y1) * 0.5, zo), Vector3(0.04, y1 - y0, 0.04), Basis(), fr)
+	b.obox(Vector3(c, y0 + (y1 - y0) * 0.6, zo), Vector3(wd, 0.04, 0.04), Basis(), fr)
+	b.obox(Vector3(c, y0 - 0.11, zf - 0.09), Vector3(wd + 0.3, 0.05, 0.18), Basis(), _mat(Color("#8E8778")))   # sill
