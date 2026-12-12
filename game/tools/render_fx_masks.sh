@@ -45,6 +45,9 @@ if [ "$if_stale" -eq 1 ]; then
   echo "sources changed → re-rendering effect masks"
 fi
 
+if [ -z "$only" ] && python3 "$GAME_DIR/tools/render_guard.py" protected data/world/pano_fx.yaml; then
+  echo "effect masks: fitted to the paintings and protected (art_src/painted/protected.txt) — not rendered"; exit 0
+fi
 OUT="$(mktemp -d)"
 trap 'guard_end; rm -rf "$OUT"' EXIT
 guard_begin

@@ -24,6 +24,10 @@ SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAM
 . "$GAME_DIR/tools/render_guard.sh"
 if [ "${1:-}" = "--stamp" ]; then guard_stamp people "${SRC[@]}"; echo "people: stamp recorded"; exit 0; fi   # outputs declared current
 if [ "${1:-}" = "--if-stale" ] && ! guard_stale people "${SRC[@]}"; then echo "people sprites are up to date"; exit 0; fi
+# the whole set painted and frozen (art_src/painted/protected.txt): a render could only be thrown away — skip it
+if python3 "$GAME_DIR/tools/render_guard.py" protected data/world/people_sprites.yaml; then
+  echo "people sprites: painted and protected (art_src/painted/protected.txt) — not rendered"; exit 0
+fi
 # both scenes (zone 1 outdoors, zone 2 house) every time: the sprites and the YAML are rewritten as a whole
 OUT="$(mktemp -d)"
 trap 'guard_end; rm -rf "$OUT"' EXIT

@@ -67,9 +67,12 @@ render() {   # scene
   for f in "$OUT"/*_id.png "$OUT"/*_id.json; do
     [ -e "$f" ] && cp "$f" "$GAME_DIR/art_src/ids/"
   done
+  local prot
+  prot="$(python3 "$GAME_DIR/tools/render_guard.py" list)"
   for f in "$OUT"/*.jpg; do
     [ -e "$f" ] || continue
     name="$(basename "$f")"
+    if grep -qxF "assets/cu/$name" <<<"$prot"; then continue; fi   # painted: not even for a moment (guard_end checks)
     case "$name" in
       photo_*) python3 "$GAME_DIR/tools/photo_finish.py" "$f" "$CU_DIR/$name" ;;   # sepia, vignette, grain
       *) if [ -f "$GAME_DIR/art_src/painted/cu/$name" ]; then cp "$GAME_DIR/art_src/painted/cu/$name" "$CU_DIR/$name"   # brief 38: AI-painted close-up wins

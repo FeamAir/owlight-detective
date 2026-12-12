@@ -15,7 +15,7 @@ fail=0
 for s in panos fx_masks closeups people layers icons; do
   out=$(cd "$WT" && OWLIGHT_LOCK_HELD=1 GODOT=false DISPLAY=:0 "game/tools/render_$s.sh" --if-stale 2>&1)
   rc=$?
-  if [ $rc -ne 0 ] || ! echo "$out" | grep -qiE "up to date"; then
+  if [ $rc -ne 0 ] || ! echo "$out" | grep -qiE "up to date|not rendered"; then
     echo "FAIL: render_$s.sh --if-stale wants to render on a clean tree (its sources differ from art_src/render_stamps.json):"
     echo "$out" | tail -5 | sed 's/^/    /'
     fail=1

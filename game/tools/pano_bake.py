@@ -344,7 +344,10 @@ def main() -> int:
             Image.fromarray(eq).save(dst, quality=args.quality, optimize=True, progressive=True)
             write_import(dst)
             print(f"{dst.relative_to(GAME)}  {eq.shape[1]}x{eq.shape[0]}  {dst.stat().st_size // 1024} KB")
-        if (src / "map.png").exists():
+        import render_guard
+        if (src / "map.png").exists() and render_guard.is_protected("assets/map/map_grounds.jpg"):
+            print("assets/map/map_grounds.jpg  painted map kept (art_src/painted/protected.txt)")
+        elif (src / "map.png").exists():
             MAP_OUT.mkdir(parents=True, exist_ok=True)
             dst = MAP_OUT / "map_grounds.jpg"
             Image.open(src / "map.png").convert("RGB").save(dst, quality=86, optimize=True)

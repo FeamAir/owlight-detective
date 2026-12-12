@@ -22,6 +22,7 @@ sprites, effect masks and the grounds map, and deleted the hand-made gate_wallcl
   render_guard.py save <dir>                copy the protected files into dir (with a list of the missing ones)
   render_guard.py restore <dir>             put them back; prints what was restored («painted kept»)
   render_guard.py list                      the protected files that exist now
+  render_guard.py protected <rel>…          exit 0 if all of them are protected
 """
 from __future__ import annotations
 
@@ -211,6 +212,8 @@ def main(argv: list[str]) -> int:
             print(f"painted kept: {rel} (the render's version thrown away)")
         print(f"render guard: {len(back)} protected file(s) put back")
         return 0
+    if cmd == "protected":                  # exit 0 if every given file (relative to game/) is protected
+        return 0 if rest and all(is_protected(r) for r in rest) else 1
     if cmd == "list":
         print("\n".join(protected_files()))
         return 0
