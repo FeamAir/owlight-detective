@@ -107,6 +107,12 @@
 | 97 | 12-12 01:35 | `fal-ai/flux-general/inpainting` | GARD-1 дом в сумерках, окна (bl) | 1 | 0.027 | 5.854 | ok → res/ (1 файл.) |
 | 98 | 12-12 01:35 | `fal-ai/flux-general/inpainting` | GARD-1 дом в сумерках, окна (br) | 1 | 0.011 | 5.865 | ok → res/ (1 файл.) |
 | 99 | 12-12 01:37 | `fal-ai/flux-general/inpainting` | MAZE-C сумерки одним кадром, сид 4901 | 1 | 0.157 | 6.022 | ok → F1/ (1 файл.) |
+| 100 | 12-12 01:38 | `fal-ai/esrgan` | MAZE-C ESRGAN x2 | 1 | 0.010 | 6.032 | ok → F1x2/ (1 файл.) |
+| 101 | 12-12 01:38 | `fal-ai/flux-general/inpainting` | MAZE-C изгородь, часть 1 | 1 | 0.022 | 6.054 | ok → res0/ (1 файл.) |
+| 102 | 12-12 01:38 | `fal-ai/flux-general/inpainting` | MAZE-C изгородь, часть 2 | 1 | 0.022 | 6.076 | ok → res1/ (1 файл.) |
+| 103 | 12-12 01:39 | `fal-ai/flux-general/inpainting` | MAZE-C солнечные часы без гномона | 1 | 0.063 | 6.139 | ok → res/ (1 файл.) |
+| 104 | 12-12 01:48 | `fal-ai/flux-general/inpainting` | MAZE-C часовня за изгородью | 1 | 0.052 | 6.191 | ok → res/ (1 файл.) |
+| 105 | 12-12 01:48 | `fal-ai/flux-general/inpainting` | MAZE-C часовня, второй проход фактуры | 1 | 0.052 | 6.243 | ok → res2/ (1 файл.) |
 
 ## Пилот — гостевая доктора VP-DOC-1 (второй художник)
 - Каркас: проходы точки (render_sample_z2, 10 видов) → equirect 4096 (расстояния, нормали, id); богатый каркас по
