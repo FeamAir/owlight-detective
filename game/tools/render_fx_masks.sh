@@ -34,7 +34,7 @@ for a in "$@"; do
   esac
 done
 
-SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_fx_masks.gd" "$GAME_DIR/tools/fx_mask_bake.py" "$GAME_DIR/data/world/ambient_fx.yaml")
+SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/blockout_zone5.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_fx_masks.gd" "$GAME_DIR/tools/fx_mask_bake.py" "$GAME_DIR/data/world/ambient_fx.yaml")
 . "$GAME_DIR/tools/render_guard.sh"
 if [ "$stamp_only" -eq 1 ]; then guard_stamp fx_masks "${SRC[@]}"; echo "fx_masks: stamp recorded"; exit 0; fi
 if [ "$if_stale" -eq 1 ]; then

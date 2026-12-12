@@ -9,7 +9,7 @@ set -euo pipefail
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 OUT_ASSETS="$GAME_DIR/assets/items"
-SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_icons.gd" "$GAME_DIR/tools/icon_finish.py")
+SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/blockout_zone5.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_icons.gd" "$GAME_DIR/tools/icon_finish.py")
 while IFS= read -r f; do SRC+=("$f"); done < <(ls "$GAME_DIR"/art_src/painted/items/*.png 2>/dev/null)
 . "$GAME_DIR/tools/render_guard.sh"
 if [ "${1:-}" = "--stamp" ]; then guard_stamp icons "${SRC[@]}"; echo "icons: stamp recorded"; exit 0; fi   # outputs declared current

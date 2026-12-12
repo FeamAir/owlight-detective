@@ -1,5 +1,5 @@
 {
- "generated_by": "game/art_src/render_zone4_map.gd (art_src/zone4_check.tscn; slice-04-spec v0.4 4.5) — do not edit",
+ "generated_by": "game/art_src/render_zone4_map.gd (art_src/zone4_check.tscn; slice-04-spec v0.4 4.5; zone 5 points slice-05-spec 4.3) — do not edit",
  "page": "garden",
  "image": "map_garden",
  "size_px": [
@@ -25,6 +25,21 @@
   "VP-MAZE-C": {
    "u": 0.5667,
    "v": 0.3077,
+   "heading": 0.0
+  },
+  "VP-WORK-0": {
+   "u": 0.7417,
+   "v": 0.7452,
+   "heading": 0.0
+  },
+  "VP-WORK-1": {
+   "u": 0.7467,
+   "v": 0.6596,
+   "heading": 0.0
+  },
+  "VP-CHAP-1": {
+   "u": 0.5667,
+   "v": 0.1442,
    "heading": 0.0
   }
  }

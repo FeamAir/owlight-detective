@@ -93,7 +93,7 @@ func build_house() -> void:
 func build_annex() -> void:
 	var prev: Node3D = b._geo
 	b._geo = b.get_node("Geometry")
-	var first := b._geo.get_child_count()
+	var first: int = b._geo.get_child_count()
 	_annex_shell()
 	for i in range(first, b._geo.get_child_count()):
 		var c: Node = b._geo.get_child(i)
@@ -248,7 +248,7 @@ func _annex_shell() -> void:
 	rs.size = Vector3((rx1 - WX0) / cos(_slope), ROOF_T, absf(rz1 - rz0))
 	b._solid(rs, Transform3D(Basis(Vector3(0, 0, 1), -_slope), Vector3((WX0 + rx1) * 0.5, roof_y((WX0 + rx1) * 0.5) - ROOF_T * 0.5, (rz0 + rz1) * 0.5)))
 	b.box(Vector3(rx1, roof_y(rx1) - 0.12, (rz0 + rz1) * 0.5), Vector3(0.05, 0.22, absf(rz1 - rz0)), BO.SLATE.darkened(0.3), 0.0, false)
-	var glass := b._mat2(Color("#AFC3C8"), 0.05, 0.9, 0.0, 0.35)
+	var glass: StandardMaterial3D = b._mat2(Color("#AFC3C8"), 0.05, 0.9, 0.0, 0.35)
 	for rz: Vector2 in RL_Z:
 		for e in [[RL_X.x, RL_X.x + 0.08], [RL_X.y - 0.08, RL_X.y]]:
 			_roof_rect(e[0], e[1], rz.x, rz.y, BO.IRON.lightened(0.1), 0.12, 0.3)
@@ -695,7 +695,7 @@ func _altar() -> void:
 	b.box(a + Vector3(0, 0.47, 0), Vector3(1.5, 0.94, 0.75), Color("#A49E92"))
 	b.box(a + Vector3(0, 0.97, 0), Vector3(1.66, 0.06, 0.86), Color("#B2AC9F"), 0.0, false)
 	b.box(Vector3(9.0, FLC + 0.075, -130.2), Vector3(1.6, 0.15, 0.4), Color("#9A958A"), 0.0, false)
-	var br := b._mat2(BO.BRASS, 0.3, 0.8, 0.1)
+	var br: StandardMaterial3D = b._mat2(BO.BRASS, 0.3, 0.8, 0.1)
 	b.cyl(a + Vector3(0, 1.0, 0), 0.12, 0.03, BO.BRASS, false, 24).material_override = br
 	var hl: MeshInstance3D = b.torus_at(a + Vector3(0, 1.04, 0), 0.1, 0.125, br)           # azimuth limb
 	hl.name = "limb_az"

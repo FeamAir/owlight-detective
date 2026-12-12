@@ -39,7 +39,7 @@ done
 
 tools_src=("$GAME_DIR/art_src/render_closeups.gd" "$GAME_DIR/tools/photo_finish.py" "$GAME_DIR/tools/cu_zones.py")
 src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "${tools_src[@]}")
-src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/house_blockout.tscn" "${tools_src[@]}")
+src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/blockout_zone5.gd" "$GAME_DIR/art_src/house_blockout.tscn" "${tools_src[@]}")
 . "$GAME_DIR/tools/render_guard.sh"
 trap guard_end EXIT
 if [ "$stamp_only" -eq 1 ]; then

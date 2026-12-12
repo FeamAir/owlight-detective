@@ -20,7 +20,7 @@ GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 OUT_ASSETS="$GAME_DIR/assets/layers"
 YAML="$GAME_DIR/data/world/item_layers.yaml"
-SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_layers.gd" "$GAME_DIR/tools/sprite_match.py")
+SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/blockout_zone5.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_layers.gd" "$GAME_DIR/tools/sprite_match.py")
 . "$GAME_DIR/tools/render_guard.sh"
 if [ "${1:-}" = "--stamp" ]; then guard_stamp layers "${SRC[@]}"; echo "layers: stamp recorded"; exit 0; fi   # outputs declared current
 if [ "${1:-}" = "--if-stale" ] && ! guard_stale layers "${SRC[@]}"; then echo "item layers are up to date"; exit 0; fi
