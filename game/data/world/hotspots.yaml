@@ -471,6 +471,12 @@ hotspots:
     pos: { yaw: 354.3, pitch: -29.8, size_deg: 25.5 }
     action: {kind: take, item: IT-POKER, line: DLG-LIV-008}
     only_if: [{not_flag: taken.IT-POKER}, {not_flag: ev.EV-ZONE5-ENTER}]   # zone 5: the poker is by the orangery door
+  - id: HS-POKER-AGAIN                  # zone 5 (slice-05-spec 5.5, 8.1): the poker left on the floor by the orangery door
+    vp: VP-LIV-1                         #   after CONS-01 (patch poker_orangery); taken again — the door gives nothing
+    pos: { yaw: 191.9, pitch: -32.7, size_deg: 11 }
+    only_if: [ev.EV-ZONE5-ENTER, {not_flag: seen.z5_poker_again}]
+    action: {kind: line, line: DLG-LIV-110}
+    on_first: { give: [IT-POKER], set: [seen.z5_poker_again] }
   - id: HS-LIV-BELLCORD
     vp: VP-LIV-1
     pos: { yaw: 16.4, pitch: 8, size_deg: 19.4 }
@@ -540,13 +546,6 @@ hotspots:
       lines: [DLG-LIV-031B, DLG-LIV-031C]
       asset: cu_liv_orangery
       states:                         # zone 4 (slice-04-spec 6.1): after supper the door is a close-up; oil + poker → CONS-01
-      # zone 5 (slice-05-spec 5.5, 8.1 HS-POKER-AGAIN): the poker left by the door after CONS-01 is taken again —
-      #   the first tap at the door in zone 5 (no anchor of its own yet: the door's close-up, then the door is a passage)
-      - when: [ev.EV-ZONE5-ENTER, {not_flag: seen.z5_poker_again}]
-        kind: closeup
-        line: DLG-LIV-110
-        give: [IT-POKER]
-        set: [seen.z5_poker_again]
       - when: {flag: gate.GT-P11}
         kind: move
         to: VP-CONS-1

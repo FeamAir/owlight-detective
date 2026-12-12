@@ -317,7 +317,9 @@ func _set_targets(vp_id: String) -> void:
 			# relief by level: the puzzle's `medallions` value (slice-01-spec 5.1: easy and normal — more noticeable by
 			# style, not size); a sign without one is the plain relief
 			var style: Variant = Game.data.value_path(str(sg["from"]).get_slice(".", 0) + ".medallions", Game.state.difficulty)
-			decals.append({"kind": "sign", "sign": sign_id, "yaw": float(ov["yaw"]), "pitch": float(ov["pitch"]), "size_deg": float(ov["size_deg"]),
+			# zone 5: `scale` — the sign on a bigger thing (a chapel slab: size_deg is the slab of the anchor)
+			decals.append({"kind": "sign", "sign": sign_id, "yaw": float(ov["yaw"]), "pitch": float(ov["pitch"]),
+				"size_deg": float(ov["size_deg"]) * float(ov.get("scale", 1.0)),
 				"style": str(style) if style != null else "standard"})
 	pano.decals = decals
 	pano.shimmer = Game.data.difficulty_profile(Game.state.difficulty).get("highlight") == "shimmer"

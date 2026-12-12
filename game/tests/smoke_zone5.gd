@@ -376,9 +376,15 @@ func _zone5(lvl: String) -> void:
 	await _move(ex, "VP-DIN-1")
 	await _move(ex, "VP-HALL-1")
 	await _move(ex, "VP-LIV-1")
-	await _tap_hs(ex, "HS-LIV-ORANGERY")
+	var door_gives := false
+	for st5 in _g.data.hotspot("HS-LIV-ORANGERY").get("action", {}).get("states", []):
+		door_gives = door_gives or Array(st5.get("give", [])).has("IT-POKER")
+	_expect(not door_gives, "the orangery door does not give the poker")
+	_expect(not _g.state.inventory.has("IT-POKER") and PatchLayers.shown(_g.state, "poker_orangery"), "the poker lies by the door")
+	await _tap_hs(ex, "HS-POKER-AGAIN")
 	await _close_all(ex)
-	_expect(_g.state.inventory.has("IT-POKER"), "the poker in the bag again")
+	_expect(_g.state.inventory.has("IT-POKER"), "the poker in the bag again (its own touch point by the door)")
+	_expect(not Interactions.hotspot_active(_g.state, _g.data.hotspot("HS-POKER-AGAIN")) and not PatchLayers.shown(_g.state, "poker_orangery"), "the poker's point and picture are gone")
 	await _move(ex, "VP-HALL-1")
 	await _move(ex, "VP-ALLEY-1")
 	await _tap_hs(ex, "HS-ALLEY-GARDENGATE")

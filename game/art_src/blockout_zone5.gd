@@ -87,6 +87,7 @@ func build_house() -> void:
 	_chapel_lock_and_noon_line()
 	_viewpoints()
 	_closeups()
+	_poker_orangery()
 	_morning_frame()
 	_lunch_frame()
 	_ida_maze()
@@ -1003,6 +1004,20 @@ func _morning_frame() -> void:
 	root.add_child(mf)
 	b._geo = pv
 	_cu("scene_morning2", Vector3(-9.9, HF + 1.5, -62.2), Vector3(-8.4, HF + 1.05, -54.0), 60.0, ["kit", "pass"], "state:morning2")
+
+
+## Patch `poker_orangery` on VP-LIV-1 (5.5, 8.1 HS-POKER-AGAIN): the poker left after CONS-01 lies on the floor at
+## the orangery threshold until it is taken again (world/patches.yaml). The painted layer is
+## art_src/painted/patches/poker_orangery_at_VP-LIV-1.png (the hearth poker's pixels, over the painted room);
+## tools/render_patches.sh takes its frame from this blockout poker. Touch: HS-POKER-AGAIN (pano_anchors, locked).
+func _poker_orangery() -> void:
+	var prev: Node3D = b._geo
+	b._room("liv")
+	b.patch_begin("poker_orangery", ["VP-LIV-1"], [])
+	b.capsule(Vector3(-8.11, HF + 0.012, -83.74), Vector3(-7.73, HF + 0.012, -83.38), 0.012, _mat(BO.IRON.lightened(0.2)))
+	b.ellipsoid(Vector3(-8.13, HF + 0.02, -83.76), Vector3(0.025, 0.02, 0.025), BO.BRASS)
+	b.patch_end()
+	b._geo = prev
 
 
 ## A house room by day for a static frame `key`: its lamps out (lights and glowing shades), the parts `objs` put

@@ -160,7 +160,7 @@ viewpoints:
       - { to: VP-HALL-1, yaw: 286.1, pitch: -24.2, icon: door, label_key: exit.to_hall }
     # spec v2.1-B.1/B.5: одна точка на гостиную; альбом, рамка, салон, оранжерея — с VP-LIV-2 (убрана) сюда
     hotspots: [HS-LIV-FIREPLACE, HS-LIV-BOX, HS-LIV-MIRROR, HS-LIV-POKER, HS-LIV-BELLCORD,
-               HS-LIV-ALBUM, HS-LIV-FRAME, HS-LIV-SALON, HS-LIV-ORANGERY]
+               HS-LIV-ALBUM, HS-LIV-FRAME, HS-LIV-SALON, HS-LIV-ORANGERY, HS-POKER-AGAIN]
   - id: VP-DIN-1
     location: LOC-DIN
     panorama: pan_din_n1_day
@@ -281,6 +281,12 @@ viewpoints:
       - { to: VP-CHAP-1, yaw: 0, pitch: -8.0, icon: door, label_key: exit.to_chapel, gate: GT-P09,
           only_if: { flag: gate.GT-P09 } }
     hotspots: [HS-MAZE-DIAL, HS-MAZE-STATUES, HS-MAZE-CHAPEL]
+    # zone 5 (spec 6.5): the medallions of the pedestals — signs of the values (index 0–3 = N, E, S, W), by day only
+    overlays:
+      - { id: maze_medal_n, kind: sign, yaw: 16.9, pitch: -7.1, size_deg: 2.1, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 0 } }
+      - { id: maze_medal_e, kind: sign, yaw: 79.0, pitch: -8.7, size_deg: 2.6, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 1 } }
+      - { id: maze_medal_s, kind: sign, yaw: 204.3, pitch: -9.9, size_deg: 3.0, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 2 } }
+      - { id: maze_medal_w, kind: sign, yaw: 281.0, pitch: -8.7, size_deg: 2.6, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 3 } }
   # ---------------------------------------------------------------- зона 5 (slice-05-spec v0.5, 4.2–4.3, 5.1–5.4)
   # Утро дня 2: мастерская (двор + внутри) и часовня — новые точки; сад и центр лабиринта — дневные двойники.
   - id: VP-WORK-0
@@ -315,3 +321,14 @@ viewpoints:
     exits:
       - { to: VP-MAZE-C, yaw: 180, pitch: -24, icon: door, label_key: exit.to_maze_centre }
     hotspots: [HS-CHAP-ALTAR, HS-CHAP-GLASS, HS-CHAP-SLABS, HS-CHAP-BOARD, HS-CHAP-BELL]
+    # zone 5 (spec 6.7): the signs cut in the slabs (west → east = values slabs 0–7); size_deg — the slab (anchor),
+    #   the sign is drawn at `scale` of it
+    overlays:
+      - { id: chap_slab_1, kind: sign, yaw: 326.9, pitch: -15.7, size_deg: 7.2, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 0 } }
+      - { id: chap_slab_2, kind: sign, yaw: 331.7, pitch: -18.3, size_deg: 8.4, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 1 } }
+      - { id: chap_slab_3, kind: sign, yaw: 340.2, pitch: -21.0, size_deg: 9.5, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 2 } }
+      - { id: chap_slab_4, kind: sign, yaw: 352.8, pitch: -22.9, size_deg: 10.4, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 3 } }
+      - { id: chap_slab_5, kind: sign, yaw: 7.2, pitch: -22.9, size_deg: 10.4, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 4 } }
+      - { id: chap_slab_6, kind: sign, yaw: 19.8, pitch: -21.0, size_deg: 9.5, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 5 } }
+      - { id: chap_slab_7, kind: sign, yaw: 28.3, pitch: -18.3, size_deg: 8.4, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 6 } }
+      - { id: chap_slab_8, kind: sign, yaw: 33.1, pitch: -15.7, size_deg: 7.2, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 7 } }
