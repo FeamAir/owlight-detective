@@ -1215,15 +1215,17 @@ func _ida_window_out() -> void:
 
 
 ## The archive window in the north slope of the main roof, outside (slice-07 4.4 / 5.2, brief 63.4): centre (3.0; −81.75)
-## on the hip of blockout_house.gd (eave 9.0 at z −84.5, ridge 13.0 at z −78 → slope 31.6°, 10.69 m there). A roof
+## on the hip of blockout_house.gd (eave 9.0 at z −84.5; blockout.gd hip() is a truncated pyramid, top 0.255 of the base:
+## the slope reaches 13.0 at z −79.66 → 39.5°, 11.27 m there). A roof
 ## window in the slope plane: a low curb and dark glass on it (the attic behind is built in zone 7). No anchor.
 func _archive_skylight_out() -> void:
 	b._room("shell")
-	var th := atan2(4.0, 6.5)
+	var run := 6.5 * (1.0 - 0.18 / 0.7071)                # eave → top edge of the truncated hip
+	var th := atan2(4.0, run)
 	var n := Vector3(0.0, cos(th), -sin(th))              # the slope's outward normal (north and up)
 	var d := Vector3(0.0, sin(th), cos(th))               # up the slope
 	var basis := Basis(Vector3(1, 0, 0), n, d)
-	var p := Vector3(3.0, 9.0 + 4.0 * (-81.75 + 84.5) / 6.5, -81.75)
+	var p := Vector3(3.0, 9.0 + 4.0 * (-81.75 + 84.5) / run, -81.75)
 	b.obox(p + n * 0.06, Vector3(1.0, 0.16, 1.25), basis, _mat(Color("#5A5650")))            # curb (lead / timber)
 	b.obox(p + n * 0.145, Vector3(0.82, 0.02, 1.05), basis, _mat(Color("#232A33")))           # glass
 	b.obox(p + n * 0.15, Vector3(0.04, 0.02, 1.05), basis, _mat(Color("#5A5650")))            # glazing bar
