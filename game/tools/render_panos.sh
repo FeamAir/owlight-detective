@@ -11,7 +11,9 @@
 #
 #   game/tools/render_panos.sh                 full quality (cube faces 2048 → equirect 4096×2048)
 #   game/tools/render_panos.sh --fast          preview (faces 768 → 2048×1024)
-#   game/tools/render_panos.sh --if-stale      only the scenes whose sources are newer than their panoramas (build_apk.sh)
+#   game/tools/render_panos.sh --if-stale      only the scenes whose sources changed since their last full render
+#                                              (hash stamps, tools/render_guard.py; build_apk.sh). Painted files
+#                                              (art_src/painted/protected.txt: panoramas, the grounds map) are put back.
 #   game/tools/render_panos.sh --scene=house   only one scene (slice01 | house)
 #   game/tools/render_panos.sh --scene=house --only=VP-LIB-1,VP-GAL-1   only these viewpoints' panoramas (anchors and the
 #                                              floor plans are baked for all; zone 3: the painted zone 2 is not touched)
@@ -32,6 +34,7 @@ GODOT="${GODOT:-godot}"
 face=2048
 width=4096
 if_stale=0
+stamp_only=0
 only=""
 vps_only=""
 for a in "$@"; do
@@ -39,30 +42,30 @@ for a in "$@"; do
     --only=*) vps_only="$a" ;;
     --fast) face=768; width=2048 ;;
     --if-stale) if_stale=1 ;;
+    --stamp) stamp_only=1 ;;     # declare the outputs in the tree current for the sources as they are (no render)
     --scene=*) only="${a#--scene=}" ;;
     *) echo "unknown option $a"; exit 2 ;;
   esac
 done
 
 # scene → sources and the panoramas it produces
-src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/render_panos.gd")
-src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_panos.gd")
-out_slice01() { ls "$GAME_DIR"/assets/pano/pan_{gate,alley,path,pier}_*.jpg 2>/dev/null; }
-out_house() { ls "$GAME_DIR"/assets/pano/pan_{hall,corr,liv,din,kit,study,lib,gal,jul,bil,doc,cons,gard,maze}_*.jpg "$GAME_DIR/data/world/floorplan_f1.json" 2>/dev/null; }
+tools_src=("$GAME_DIR/art_src/render_panos.gd" "$GAME_DIR/tools/pano_bake.py")
+src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "${tools_src[@]}")
+src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/house_blockout.tscn" "${tools_src[@]}")
+. "$GAME_DIR/tools/render_guard.sh"
+trap guard_end EXIT
+if [ "$stamp_only" -eq 1 ]; then
+  for sc in slice01 house; do s_="src_$sc[@]"; guard_stamp "panos_$sc" "${!s_}"; done
+  echo "panos: stamps recorded"; exit 0
+fi
 
-stale() {   # scene
-  local srcs="src_$1[@]" newest oldest outs
-  newest=$(stat -c %Y "${!srcs}" | sort -n | tail -1)
-  outs=$("out_$1" || true)
-  [ -z "$outs" ] && return 0
-  oldest=$(echo "$outs" | xargs stat -c %Y | sort -n | head -1)
-  [ "$oldest" -lt "$newest" ]
-}
+stale() { local srcs="src_$1[@]"; guard_stale "panos_$1" "${!srcs}"; }
 
 run_scene() {   # scene
   local scene="$1" extra=()
   [ "$scene" = "house" ] && extra=(--ao)
   local OUT
+  guard_begin
   OUT="$(mktemp -d)"
   run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_panos.gd -- "--out=$OUT" "--face=$face"
        "--scene=res://art_src/${scene}_blockout.tscn" "${extra[@]}" ${vps_only:+"$vps_only"})
@@ -78,6 +81,8 @@ run_scene() {   # scene
   local rc=0
   python3 "$GAME_DIR/tools/pano_bake.py" --in "$OUT" --width "$width" || rc=$?
   rm -rf "$OUT"
+  guard_end
+  if [ "$rc" -eq 0 ] && [ -z "$vps_only" ] && [ "$face" -eq 2048 ]; then local srcs="src_$scene[@]"; guard_stamp "panos_$scene" "${!srcs}"; fi
   return $rc
 }
 

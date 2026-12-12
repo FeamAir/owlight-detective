@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Unit tests of tools/render_guard.py — the render scripts never overwrite painted art, and «stale» is by the hash
+of each job's own sources (QA: build_apk.sh re-rendered the blockout over painted close-ups, layers, sprites).
+Run by game/tools/run_tests.sh:  python3 game/tools/test_render_guard.py"""
+from __future__ import annotations
+
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render_guard as rg  # noqa: E402
+
+GAME = Path(__file__).resolve().parent.parent
+TOOLS = GAME / "tools"
+
+
+class Protect(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name) / "game"
+        for rel, data in {"assets/cu/cu_a.jpg": b"painted", "assets/cu/photo_x.jpg": b"blockout",
+                          "assets/layers/wall.png": b"hand", "art_src/painted/z/deep/m.png": b"mask",
+                          "assets/cu/sub/cu_b.jpg": b"other"}.items():
+            p = self.root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(data)
+        self.rl = [(True, "assets/cu/*.jpg"), (False, "assets/cu/photo_*"), (True, "assets/layers/*"),
+                   (True, "art_src/painted/**")]
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_globs(self):
+        got = rg.protected_files(self.root, self.rl)
+        self.assertEqual(got, ["art_src/painted/z/deep/m.png", "assets/cu/cu_a.jpg", "assets/layers/wall.png"])
+
+    def test_overwritten_and_deleted_files_come_back(self):
+        bak = Path(self.tmp.name) / "bak"
+        rg.save(bak, self.root, self.rl)
+        (self.root / "assets/cu/cu_a.jpg").write_bytes(b"blockout render")
+        (self.root / "assets/layers/wall.png").unlink()                     # rm -f assets/layers/*.png
+        (self.root / "assets/cu/photo_x.jpg").write_bytes(b"new photo")     # not protected: stays new
+        back = rg.restore(bak, self.root)
+        self.assertEqual(sorted(back), ["assets/cu/cu_a.jpg", "assets/layers/wall.png"])
+        self.assertEqual((self.root / "assets/cu/cu_a.jpg").read_bytes(), b"painted")
+        self.assertEqual((self.root / "assets/layers/wall.png").read_bytes(), b"hand")
+        self.assertEqual((self.root / "assets/cu/photo_x.jpg").read_bytes(), b"new photo")
+        self.assertEqual(rg.restore(bak, self.root), [])                    # nothing to do the second time
+
+
+class Stamps(unittest.TestCase):
+    def test_stale_by_content_not_mtime(self):
+        with tempfile.TemporaryDirectory() as d:
+            src = Path(d) / "a.gd"
+            st = Path(d) / "stamps.json"
+            src.write_text("x = 1")
+            self.assertTrue(rg.is_stale("job", [str(src)], st))             # no stamp yet
+            rg.stamp("job", [str(src)], st)
+            self.assertFalse(rg.is_stale("job", [str(src)], st))
+            src.write_text("x = 1")                                          # touched, same content: still current
+            self.assertFalse(rg.is_stale("job", [str(src)], st))
+            src.write_text("x = 2")
+            self.assertTrue(rg.is_stale("job", [str(src)], st))
+            self.assertTrue(rg.is_stale("other", [str(src)], st))
+
+
+class Repository(unittest.TestCase):
+    """The real manifest and scripts."""
+
+    def test_known_painted_files_are_protected(self):
+        for rel in ("assets/cu/cu_cons_bench.jpg", "assets/cu/cu_maze_dial.jpg", "assets/cu/scene_supper.jpg",
+                    "assets/cu/night1_hall.jpg", "assets/cu/cu_liv_orangery.jpg", "assets/layers/gate_wallclock_body.png",
+                    "assets/layers/gate_wallclock_pendulum.png", "assets/map/map_grounds.jpg", "assets/pano/pan_hall_n1_day.jpg",
+                    "assets/pano_fx/pan_gate_n1_day_fx.png", "data/world/item_layers.yaml", "data/world/people_sprites.yaml",
+                    "data/world/pano_fx.yaml", "art_src/painted/cu/cu_lib_desk.jpg"):
+            self.assertTrue(rg.is_protected(rel), rel)
+            self.assertTrue((GAME / rel).exists(), f"{rel} is in the tree")
+        self.assertFalse(rg.is_protected("assets/cu/photo_workshop_orig.jpg"))
+
+    def test_every_rule_matches_something(self):
+        rl = rg.rules()
+        self.assertTrue(rl, "art_src/painted/protected.txt")
+        files = set()
+        for inc, pat in rl:
+            if not inc:
+                continue
+            top = GAME / pat.split("/", 1)[0]
+            hit = any(rg._match(p.relative_to(GAME).as_posix(), pat) for p in top.rglob("*") if p.is_file())
+            self.assertTrue(hit, f"protected.txt: {pat} matches no file (a typo?)")
+
+    def test_render_scripts_use_the_guard(self):
+        for name in ("panos", "fx_masks", "closeups", "people", "layers", "icons"):
+            t = (TOOLS / f"render_{name}.sh").read_text(encoding="utf-8")
+            self.assertIn("render_guard.sh", t, name)
+            self.assertIn("guard_begin", t, name)
+            self.assertIn("guard_stale", t, name)
+            self.assertIsNone(re.search(r"stat -c %Y", t), f"render_{name}.sh: staleness by mtime is gone")
+            self.assertIn("--if-stale", (TOOLS / "build_apk.sh").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

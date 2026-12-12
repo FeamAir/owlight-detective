@@ -23,6 +23,10 @@ python3 "$GAME_DIR/tools/gen_placeholders.py"
 
 echo "== tools: panorama auto-checks, unit tests on synthetic data (tools/test_pano_qa.py)"
 python3 "$GAME_DIR/tools/test_pano_qa.py" 2>&1 | tail -3
+echo "== tools: render guard — painted art never overwritten, staleness by source hash (tools/test_render_guard.py)"
+python3 "$GAME_DIR/tools/test_render_guard.py" 2>&1 | tail -3
+echo "== tools: render_*.sh --if-stale on a clean checkout of HEAD renders nothing (tools/test_render_if_stale.sh)"
+"$GAME_DIR/tools/test_render_if_stale.sh" HEAD
 echo "== tools: pano_bake — anchors locked by artists stay put (tools/test_pano_bake_locks.py)"
 python3 "$GAME_DIR/tools/test_pano_bake_locks.py" 2>&1 | tail -3
 echo "== tools: data_build — PZ-KIT-02 documents from values (tools/test_data_build_kit02.py)"

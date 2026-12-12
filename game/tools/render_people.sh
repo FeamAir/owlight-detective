@@ -6,7 +6,8 @@
 # of figures over the panoramas (spec 14.3, 14.9 п. 4). The anchors NPC-* themselves are in pano_anchors.yaml.
 #
 #   game/tools/render_people.sh              (~10 s)
-#   game/tools/render_people.sh --if-stale   only if the blockout is newer than the sprites (used by build_apk.sh)
+#   game/tools/render_people.sh --if-stale   only if its sources changed (hash stamp, tools/render_guard.py; build_apk.sh)
+# Painted / matched sprites and people_sprites.yaml (art_src/painted/protected.txt) are put back after the render.
 set -euo pipefail
 
 # one Godot run at a time (CLAUDE.md, owlight-build): take the shared lock unless the caller (build_apk.sh) holds it
@@ -19,14 +20,14 @@ GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 OUT_ASSETS="$GAME_DIR/assets/people"
 YAML="$GAME_DIR/data/world/people_sprites.yaml"
-if [ "${1:-}" = "--if-stale" ]; then
-  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/blockout.gd "$GAME_DIR"/art_src/blockout_house.gd "$GAME_DIR"/art_src/render_people.gd | sort -n | tail -1)
-  oldest_out=$(stat -c %Y "$OUT_ASSETS"/*.png "$YAML" 2>/dev/null | sort -n | head -1 || echo 0)
-  if [ -n "$oldest_out" ] && [ "$oldest_out" -ge "$newest_src" ]; then echo "people sprites are up to date"; exit 0; fi
-fi
+SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_people.gd" "$GAME_DIR/tools/sprite_match.py")
+. "$GAME_DIR/tools/render_guard.sh"
+if [ "${1:-}" = "--stamp" ]; then guard_stamp people "${SRC[@]}"; echo "people: stamp recorded"; exit 0; fi   # outputs declared current
+if [ "${1:-}" = "--if-stale" ] && ! guard_stale people "${SRC[@]}"; then echo "people sprites are up to date"; exit 0; fi
 # both scenes (zone 1 outdoors, zone 2 house) every time: the sprites and the YAML are rewritten as a whole
 OUT="$(mktemp -d)"
-trap 'rm -rf "$OUT"' EXIT
+trap 'guard_end; rm -rf "$OUT"' EXIT
+guard_begin
 for scene in slice01 house; do
   mkdir -p "$OUT/$scene"
   run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_people.gd -- "--out=$OUT/$scene" "--scene=res://art_src/${scene}_blockout.tscn")
@@ -112,3 +113,5 @@ ypath.write_text(head + yaml.safe_dump({"sprites": doc["sprites"]}, allow_unicod
 print(f"{len(doc['sprites'])} sprites → {dst}, {ypath.name}")
 PY
 python3 "$GAME_DIR/tools/sprite_match.py" people
+guard_end
+guard_stamp people "${SRC[@]}"

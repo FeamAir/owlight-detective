@@ -6,7 +6,8 @@
 # contain these things: a taken item vanishes by not drawing its layer.
 #
 #   game/tools/render_layers.sh              both scenes (~1 min)
-#   game/tools/render_layers.sh --if-stale   only if a blockout changed (used by build_apk.sh)
+#   game/tools/render_layers.sh --if-stale   only if its sources changed (hash stamp, tools/render_guard.py; build_apk.sh)
+# Painted / hand-made layers and item_layers.yaml (art_src/painted/protected.txt) are put back after the render.
 set -euo pipefail
 
 # one Godot run at a time (CLAUDE.md, owlight-build): take the shared lock unless the caller (build_apk.sh) holds it
@@ -19,13 +20,13 @@ GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 OUT_ASSETS="$GAME_DIR/assets/layers"
 YAML="$GAME_DIR/data/world/item_layers.yaml"
-if [ "${1:-}" = "--if-stale" ]; then
-  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/blockout.gd "$GAME_DIR"/art_src/blockout_house.gd "$GAME_DIR"/art_src/render_layers.gd | sort -n | tail -1)
-  oldest_out=$(stat -c %Y "$OUT_ASSETS"/*.png "$YAML" 2>/dev/null | sort -n | head -1 || echo 0)
-  if [ -n "$oldest_out" ] && [ "$oldest_out" -ge "$newest_src" ]; then echo "item layers are up to date"; exit 0; fi
-fi
+SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_layers.gd" "$GAME_DIR/tools/sprite_match.py")
+. "$GAME_DIR/tools/render_guard.sh"
+if [ "${1:-}" = "--stamp" ]; then guard_stamp layers "${SRC[@]}"; echo "layers: stamp recorded"; exit 0; fi   # outputs declared current
+if [ "${1:-}" = "--if-stale" ] && ! guard_stale layers "${SRC[@]}"; then echo "item layers are up to date"; exit 0; fi
 OUT="$(mktemp -d)"
-trap 'rm -rf "$OUT"' EXIT
+trap 'guard_end; rm -rf "$OUT"' EXIT
+guard_begin
 for scene in slice01 house; do
   mkdir -p "$OUT/$scene"
   run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_layers.gd -- "--out=$OUT/$scene" "--scene=res://art_src/${scene}_blockout.tscn")
@@ -93,3 +94,5 @@ ypath.write_text(head + yaml.safe_dump({"items": items}, allow_unicode=True, sor
 print(f"{n} item layers → {dst}, {ypath.name}")
 PY
 python3 "$GAME_DIR/tools/sprite_match.py" layers     # brief 38: marks pressed into painted panoramas
+guard_end
+guard_stamp layers "${SRC[@]}"

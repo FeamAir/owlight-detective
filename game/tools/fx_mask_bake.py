@@ -68,8 +68,15 @@ def main() -> int:
             return 1
         old = yaml.safe_load((DATA / "world" / "pano_fx.yaml").read_text(encoding="utf-8")) or {}
         doc["viewpoints"] = dict(old.get("viewpoints") or {})
+    # a mask only where «Живая картинка» is switched on (ambient_fx.yaml) or a mask exists already: the masks are
+    # drawn from the blockout, and on the painted zones 3–4 nothing uses them (QA: build_apk.sh made 8 new ones)
+    amb = yaml.safe_load((DATA / "world" / "ambient_fx.yaml").read_text(encoding="utf-8")) or {}
+    wanted = set((amb.get("viewpoints") or {}).keys()) | {vp for vp in fx["viewpoints"]
+                                                         if pano_name.get(vp) and (OUT / f"{pano_name[vp]}_fx.png").exists()}
     for vp, e in fx["viewpoints"].items():
         if only and vp not in only:
+            continue
+        if vp not in wanted:
             continue
         name = pano_name.get(vp)
         if not name:

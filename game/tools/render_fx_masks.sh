@@ -4,7 +4,9 @@
 #   game/data/world/pano_fx.yaml            where the crowns and the lamps are, per viewpoint (generated)
 #
 #   game/tools/render_fx_masks.sh              (~20 s)
-#   game/tools/render_fx_masks.sh --if-stale   only if the blockout is newer than the masks (used by build_apk.sh)
+#   game/tools/render_fx_masks.sh --if-stale   only if its sources changed (hash stamp, tools/render_guard.py; build_apk.sh)
+# The masks fitted to the painted panoramas and pano_fx.yaml (art_src/painted/protected.txt) are put back after it;
+# a viewpoint gets a mask only if «Живая картинка» is switched on there (ambient_fx.yaml) or it had one already.
 #   game/tools/render_fx_masks.sh --only=VP-STUDY-1[,VP-…]   only these viewpoints: renders just the scene they are in
 #                                              (zone 2 → house) and updates only their masks and pano_fx.yaml entries
 #
@@ -21,27 +23,31 @@ fi
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 if_stale=0
+stamp_only=0
 only=""
 for a in "$@"; do
   case "$a" in
     --if-stale) if_stale=1 ;;
+    --stamp) stamp_only=1 ;;     # declare the masks in the tree current for the sources as they are (no render)
     --only=*) only="${a#--only=}" ;;
     *) echo "unknown option $a"; exit 2 ;;
   esac
 done
 
+SRC=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_fx_masks.gd" "$GAME_DIR/tools/fx_mask_bake.py" "$GAME_DIR/data/world/ambient_fx.yaml")
+. "$GAME_DIR/tools/render_guard.sh"
+if [ "$stamp_only" -eq 1 ]; then guard_stamp fx_masks "${SRC[@]}"; echo "fx_masks: stamp recorded"; exit 0; fi
 if [ "$if_stale" -eq 1 ]; then
-  newest_src=$(stat -c %Y "$GAME_DIR"/art_src/blockout.gd "$GAME_DIR"/art_src/blockout_house.gd "$GAME_DIR"/art_src/*.tscn "$GAME_DIR"/art_src/render_fx_masks.gd | sort -n | tail -1)
-  oldest_out=$(stat -c %Y "$GAME_DIR"/assets/pano_fx/*.png "$GAME_DIR"/data/world/pano_fx.yaml 2>/dev/null | sort -n | head -1 || echo 0)
-  if [ -n "$oldest_out" ] && [ "$oldest_out" -ge "$newest_src" ]; then
+  if ! guard_stale fx_masks "${SRC[@]}"; then
     echo "effect masks are up to date"
     exit 0
   fi
-  echo "blockout changed → re-rendering effect masks"
+  echo "sources changed → re-rendering effect masks"
 fi
 
 OUT="$(mktemp -d)"
-trap 'rm -rf "$OUT"' EXIT
+trap 'guard_end; rm -rf "$OUT"' EXIT
+guard_begin
 scenes=(slice01 house)                # both scenes (~20 s each): pano_fx.yaml is rewritten as a whole
 if [ -n "$only" ]; then                # --only: the house scene for zone 2 viewpoints (VP-HALL/CORR/STUDY/LIV/DIN/KIT), else slice01
   if echo "$only" | grep -qE '(^|,)VP-(HALL|CORR|STUDY|LIV|DIN|KIT)'; then scenes=(house); else scenes=(slice01); fi
@@ -64,3 +70,6 @@ if [ -n "$only" ]; then
 else
   python3 "$GAME_DIR/tools/fx_mask_bake.py" --in "$OUT/slice01" "$OUT/house"
 fi
+guard_end
+[ -z "$only" ] && guard_stamp fx_masks "${SRC[@]}"
+exit 0

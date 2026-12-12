@@ -5,7 +5,9 @@
 # game/data/world/cu_zones.yaml, the touch zones of the parts).
 #
 #   game/tools/render_closeups.sh                  render all close-ups
-#   game/tools/render_closeups.sh --if-stale       only the scenes whose sources are newer (used by build_apk.sh)
+#   game/tools/render_closeups.sh --if-stale       only the scenes whose sources changed since their last full render
+#                                                  (hash stamps, tools/render_guard.py; used by build_apk.sh)
+# Painted close-ups (art_src/painted/protected.txt) are never overwritten: they are saved before and put back after.
 #   game/tools/render_closeups.sh --scene=house    one scene (slice01 | house)
 #
 # Needs: Godot 4.7.2 (GODOT) and an OpenGL context (xvfb-run + Mesa is enough). Results are committed.
@@ -22,33 +24,34 @@ GODOT="${GODOT:-godot}"
 CU_DIR="$GAME_DIR/assets/cu"
 HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_ photo_ cu_lib_ cu_gal_ cu_jul_ cu_bil_ cu_doc_ cu_cons_ cu_gard_ cu_maze_)
 if_stale=0
+stamp_only=0
 only=""
 cu_only=""
 for a in "$@"; do
   case "$a" in
     --only=*) cu_only="$a" ;;   # assets: a comma list, prefix* allowed (zone 3: --only=cu_lib_*,cu_gal_*,…)
     --if-stale) if_stale=1 ;;
+    --stamp) stamp_only=1 ;;     # declare the outputs in the tree current for the sources as they are (no render)
     --scene=*) only="${a#--scene=}" ;;
     *) echo "unknown option $a"; exit 2 ;;
   esac
 done
 
-src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "$GAME_DIR/art_src/render_closeups.gd")
-src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/house_blockout.tscn" "$GAME_DIR/art_src/render_closeups.gd")
-out_slice01() { ls "$CU_DIR"/cu_{gate,alley,pier}_*.jpg 2>/dev/null; }
-out_house() { ls "$CU_DIR"/cu_{hall,corr,liv,din,kit,study,lib,gal,jul,bil,doc,cons,gard,maze}_*.jpg "$CU_DIR"/photo_*.jpg "$GAME_DIR/data/world/cu_zones.yaml" 2>/dev/null; }
+tools_src=("$GAME_DIR/art_src/render_closeups.gd" "$GAME_DIR/tools/photo_finish.py" "$GAME_DIR/tools/cu_zones.py")
+src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "${tools_src[@]}")
+src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/house_blockout.tscn" "${tools_src[@]}")
+. "$GAME_DIR/tools/render_guard.sh"
+trap guard_end EXIT
+if [ "$stamp_only" -eq 1 ]; then
+  for sc in slice01 house; do s_="src_$sc[@]"; guard_stamp "closeups_$sc" "${!s_}"; done
+  echo "closeups: stamps recorded"; exit 0
+fi
 
-stale() {
-  local srcs="src_$1[@]" newest oldest outs
-  newest=$(stat -c %Y "${!srcs}" | sort -n | tail -1)
-  outs=$("out_$1" || true)
-  [ -z "$outs" ] && return 0
-  oldest=$(echo "$outs" | xargs stat -c %Y | sort -n | head -1)
-  [ "$oldest" -lt "$newest" ]
-}
+stale() { local srcs="src_$1[@]"; guard_stale "closeups_$1" "${!srcs}"; }
 
 render() {   # scene
   local scene="$1" OUT
+  guard_begin
   OUT="$(mktemp -d)"
   run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_closeups.gd -- "--out=$OUT" "--scene=res://art_src/${scene}_blockout.tscn" ${cu_only:+"$cu_only"})
   if [ -z "${DISPLAY:-}" ]; then
@@ -76,6 +79,7 @@ render() {   # scene
     [ -f "$CU_DIR/$name.import" ] || printf '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=1\ncompress/lossy_quality=0.82\nmipmaps/generate=false\n' >"$CU_DIR/$name.import"
   done
   rm -rf "$OUT"
+  guard_end                                      # painted close-ups back before anything reads them
   if [ "$scene" = "slice01" ]; then
     # touch zones of the PIER-01 scene and the thumbnails of its points from the ID pass (layouts.yaml is rewritten)
     python3 "$GAME_DIR/tools/cu_zones.py" --asset cu_pier_scene_v14 --puzzle PZ-PIER-01
@@ -83,6 +87,7 @@ render() {   # scene
     python3 "$GAME_DIR/tools/cu_zones.py" --zones-yaml "${HOUSE_PREFIXES[@]}"
     python3 "$GAME_DIR/tools/cu_zones.py" --liv03     # LIV-03 differences from the ID passes of the photographs
   fi
+  if [ -z "$cu_only" ]; then local srcs="src_$scene[@]"; guard_stamp "closeups_$scene" "${!srcs}"; fi   # a full render only
 }
 
 any=0
