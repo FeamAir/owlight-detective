@@ -19,6 +19,7 @@ import figure_check  # noqa: E402
 import flat_check  # noqa: E402
 import obj_match as om  # noqa: E402
 import pano_geom as pg  # noqa: E402
+import pano_qa  # noqa: E402
 import pano_view as pv  # noqa: E402
 import seam_check  # noqa: E402
 
@@ -107,6 +108,21 @@ class ItemCardTest(unittest.TestCase):
         # the zone plus 18 % on each side: half-angle 7° · 1.36
         self.assertAlmostEqual(math.degrees(math.atan(spec["tan_w"])), 7.0 * 1.36, places=2)
         self.assertEqual(max(spec["w"], spec["h"]), cut_cards.CARD_PX)
+
+
+class RefDirTest(unittest.TestCase):
+    """QA zone3-paint-r1: without the blockout panoramas pano_qa must not run silently with a noisy «extra» list."""
+
+    def test_missing_ref_is_reported_or_built(self):
+        import tempfile
+        vps = pg.viewpoints()
+        v = next(iter(vps))
+        with tempfile.TemporaryDirectory() as t:
+            ref = Path(t) / "ref"
+            self.assertEqual(pano_qa.ensure_ref({"viewpoints": [v]}, ref), [vps[v]])
+            (ref).mkdir()
+            (ref / f"{vps[v]}.jpg").write_bytes(b"x")
+            self.assertEqual(pano_qa.ensure_ref({"viewpoints": [v]}, ref), [])
 
 
 class GeomTest(unittest.TestCase):

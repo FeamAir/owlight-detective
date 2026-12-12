@@ -22,6 +22,7 @@ The blockout pass is rendered on first use (Godot under flock /tmp/owlight-godot
 from __future__ import annotations
 
 import argparse
+import subprocess
 import json
 import sys
 import time
@@ -60,6 +61,26 @@ def run_seam(zone: dict, pano_dir: Path, cfg_path: Path) -> dict:
     return out
 
 
+def ensure_ref(zone: dict, ref_dir: Path, explicit: bool = False) -> list[str]:
+    """The blockout panoramas the painting was made over (flat_check compares with them). A missing folder is filled
+    from git (zone «ref_commit»: game/assets/pano/<pano>.jpg at that commit) unless --ref-dir was given by hand.
+    Returns the panoramas still missing — main stops with a clear message instead of a silently noisy «extra» list."""
+    pano_of = pg.viewpoints()
+    need = sorted({pano_of[v] for v in zone["viewpoints"] if v in pano_of})
+    miss = [n for n in need if not (ref_dir / f"{n}.jpg").exists()]
+    commit = str(zone.get("ref_commit") or "")
+    if miss and commit and not explicit:
+        ref_dir.mkdir(parents=True, exist_ok=True)
+        for n in list(miss):
+            r = subprocess.run(["git", "-C", str(pg.REPO), "show", f"{commit}:game/assets/pano/{n}.jpg"],
+                               capture_output=True)
+            if r.returncode == 0 and r.stdout:
+                (ref_dir / f"{n}.jpg").write_bytes(r.stdout)
+                miss.remove(n)
+                print(f"pano_qa: ref {n}.jpg <- {commit}")
+    return miss
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--zone", default="zone2")
@@ -80,6 +101,14 @@ def main() -> int:
     pano_dir = Path(a.pano_dir) if a.pano_dir else pg.GAME / "assets" / "pano"
     ref = a.ref_dir or zone.get("ref_dir") or ""
     ref_dir = (pg.REPO / ref if ref and not Path(ref).is_absolute() else Path(ref)) if ref else None
+    if ref_dir is not None and "extra" not in (set(a.skip.split(",")) if a.skip else set()) and zone.get("flat", True):
+        miss = ensure_ref(zone, ref_dir, explicit=bool(a.ref_dir))
+        if miss:
+            print(f"pano_qa: {a.zone}: нет панорам каркаса в {ref_dir}: {', '.join(miss)}.\n"
+                  f"  Без них свет и тени каркаса считаются «лишним предметом». Положите туда панорамы каркаса до росписи,\n"
+                  f"  или задайте в {cfg_path} у зоны ref_commit (коммит чистого каркаса) — тогда папка соберётся сама,\n"
+                  f"  или запустите с --skip extra.", file=sys.stderr)
+            return 2
     out = Path(a.out) if a.out else pg.REPO / "builds" / "pano_qa" / a.zone
     out.mkdir(parents=True, exist_ok=True)
     skip = set(a.skip.split(",")) if a.skip else set()

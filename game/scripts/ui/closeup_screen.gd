@@ -382,6 +382,39 @@ func _draw_plate(pl: Dictionary) -> void:
 	_layer.draw_string(font, Vector2(pr.position.x, base), txt, HORIZONTAL_ALIGNMENT_CENTER, pr.size.x, fs, Color("#2A1E14"))
 
 
+## Tarn's portrait (slice-03-spec 5.2, QA zone3-paint-r1 С4): the date in the lower right corner of the canvas — a value
+## layer (values PZ-MUS-02.all.veronica_year, digits ≥ 18 sp) — and the fixed plaque under the frame, gal.plaque.tarn
+## (a text layer per language, no years). Places measured on assets/cu/cu_gal_tarn.jpg (fractions of 1600×720; when the
+## artist repaints the close-up they move with it).
+const TARN_DATE_AT := Vector2(0.612, 0.668)       # the baseline end of the date, inside the canvas corner
+const TARN_PLAQUE := Rect2(0.4675, 0.775, 0.0725, 0.0486)
+
+
+func _draw_tarn_portrait(font: Font) -> void:
+	draw_tarn_layers(_layer, pic_rect(), font)
+
+
+## The date and the plaque over the picture shown in pic (screen rect of the whole 1600×720 picture) — the close-up and
+## the snapshot SNAP-GAL-TARN in the notebook draw the same.
+static func draw_tarn_layers(ci: CanvasItem, pic: Rect2, font: Font) -> void:
+	var year := str(Game.data.values("PZ-MUS-02", Game.state.difficulty).get("veronica_year", ""))
+	var fs := maxi(UiKit.FONT_SUB, int(pic.size.y * 0.045))
+	var end := pic.position + TARN_DATE_AT * pic.size
+	var w := font.get_string_size(year, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	ci.draw_string(font, Vector2(end.x - w, end.y), year, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#C9A86A"))
+	# the plaque: grown round its text when the painted plate is too small to hold it at a readable size
+	var txt := Game.t("gal.plaque.tarn")
+	var pfs := UiKit.FONT_UI - 4
+	var tsz := font.get_multiline_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, pfs)
+	var r := Rect2(pic.position + TARN_PLAQUE.position * pic.size, TARN_PLAQUE.size * pic.size)
+	var sz := Vector2(maxf(r.size.x, tsz.x + pfs), maxf(r.size.y, tsz.y + pfs * 0.4))
+	var pr := Rect2(r.get_center() - sz * 0.5, sz)
+	ci.draw_rect(pr, Color("#B08A3E"))
+	ci.draw_rect(pr, Color("#5A4420"), false, 2.0)
+	ci.draw_multiline_string(font, Vector2(pr.position.x, pr.position.y + pfs * 0.2 + font.get_ascent(pfs)), txt,
+		HORIZONTAL_ALIGNMENT_CENTER, pr.size.x, pfs, -1, Color("#2A1E14"))
+
+
 func _zone_rect(zone: String) -> Rect2:
 	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get(zone, {})
 	if z.is_empty():
@@ -440,6 +473,8 @@ func _draw_layer() -> void:
 		_draw_plate(pl)
 	if asset == "cu_liv_album":
 		_draw_album()
+	if asset == "cu_gal_tarn":
+		_draw_tarn_portrait(font)
 	# Tarn's desk, first look (owner note 18, QA C7): every thing has its name until it was looked at
 	if asset == "cu_study_desk":
 		for ch in children():

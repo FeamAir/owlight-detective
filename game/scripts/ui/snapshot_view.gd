@@ -13,6 +13,9 @@ func setup(id: String) -> SnapshotView:
 	return self
 
 
+var _tarn: Control                   # SNAP-GAL-TARN: the date and the plaque over the picture
+
+
 func _ready() -> void:
 	if Game.state:
 		Game.state.set_flag("viewed." + snap_id)    # owner notes v3 17: looked at in the notebook — counts as at hand
@@ -84,6 +87,21 @@ func _draw_pic() -> void:
 		_tex_rect.position = c - r.size * 0.5
 		_tex_rect.pivot_offset = r.size * 0.5
 		_tex_rect.rotation = rotation_q * PI / 2.0
+		if snap_id == "SNAP-GAL-TARN":
+			# zone 3: the date on the canvas and the plaque — the same layers as on the close-up (QA zone3-paint-r1 С4)
+			if _tarn == null:
+				_tarn = Control.new()
+				_tarn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				_tarn.draw.connect(func() -> void:
+					var ts := tex.get_size()
+					var k := minf(_tarn.size.x / ts.x, _tarn.size.y / ts.y)
+					CloseupScreen.draw_tarn_layers(_tarn, Rect2((_tarn.size - ts * k) * 0.5, ts * k), ThemeDB.fallback_font))
+				_pic.add_child(_tarn)
+			_tarn.size = r.size
+			_tarn.position = c - r.size * 0.5
+			_tarn.pivot_offset = r.size * 0.5
+			_tarn.rotation = rotation_q * PI / 2.0
+			_tarn.queue_redraw()
 		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
 	else:
