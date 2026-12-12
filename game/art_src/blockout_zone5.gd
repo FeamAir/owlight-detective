@@ -902,6 +902,19 @@ func _viewpoints() -> void:
 	b.anchor("exit:VP-GARD-1>VP-WORK-0", Vector3(to_corner.x, 0.0, to_corner.y), ["VP-GARD-1", "VP-GARD-1-DAY"], 0.6)
 	b.anchor("exit:VP-MAZE-C>VP-CHAP-1", Vector3(9.0, 0.0, -119.0), ["VP-MAZE-C", "VP-MAZE-C-DAY"], 0.6)
 	_mark("VP-CHAP-1", "VP-MAZE-C", Vector2(9.0, CZ_S - CT), FLC)
+	# values seen right on the panoramas (programmer 1): the brass medallions of the four pedestals on VP-MAZE-C (the
+	# dusk and the day twin share the point; statues of blockout_zone4.gd: medallion r 0.12 at 0.75 m, facing the
+	# centre) and the 8 slabs on VP-CHAP-1, west to east (_slabs)
+	var mz := Vector2(9.0, -109.0)
+	var sts := {"n": Vector2(11.0, -114.5), "e": Vector2(14.5, -109.0), "s": Vector2(7.0, -103.5), "w": Vector2(3.5, -109.0)}
+	for k in sts:
+		var st: Vector2 = sts[k]
+		var toc := (mz - st).normalized()
+		b.anchor("maze_medal_" + str(k), Vector3(st.x + toc.x * 0.36, 0.75, st.y + toc.y * 0.36), ["VP-MAZE-C"], 0.12)
+	var a0 := asin(3.0 / 5.0)
+	for k in 8:
+		var a := -a0 + 2.0 * a0 * k / 7.0
+		b.anchor("chap_slab_%d" % (k + 1), Vector3(9.0 + sin(a) * 5.0, FLC + 0.006, -133.6 + cos(a) * 5.0), ["VP-CHAP-1"], 0.36)
 
 
 func _cu(id: String, pos: Vector3, look: Vector3, fov: float, rooms: Array, key: String, light: Dictionary = {}) -> void:
@@ -1094,8 +1107,7 @@ func _mat2(c: Color) -> StandardMaterial3D:
 
 ## Zone 5 bag icons (8.1; items.yaml inspect assets), the same shapes as in the world: the boiler-room key with its
 ## tag (as on the vice), the sundial's own gnomon (old dark brass) and the spare (bright, new), Veld's seal
-## «a pendulum in a square» (face turned to the camera), the fourth brass feather. Replace the flat placeholders of
-## tools/zone5_item_icons.py.
+## «a pendulum in a square» (face turned to the camera), the fourth brass feather.
 func _icon_models5() -> void:
 	var root: Node3D = b.get_node_or_null("IconModels")
 	if root == null:

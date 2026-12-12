@@ -159,6 +159,38 @@ viewpoints:
         yaw: 0.0
         pitch: -20.7
         size_deg: 37.8
+      chap_slab_1:
+        yaw: 326.9
+        pitch: -15.7
+        size_deg: 7.2
+      chap_slab_2:
+        yaw: 331.7
+        pitch: -18.3
+        size_deg: 8.4
+      chap_slab_3:
+        yaw: 340.2
+        pitch: -21.0
+        size_deg: 9.5
+      chap_slab_4:
+        yaw: 352.8
+        pitch: -22.9
+        size_deg: 10.4
+      chap_slab_5:
+        yaw: 7.2
+        pitch: -22.9
+        size_deg: 10.4
+      chap_slab_6:
+        yaw: 19.8
+        pitch: -21.0
+        size_deg: 9.5
+      chap_slab_7:
+        yaw: 28.3
+        pitch: -18.3
+        size_deg: 8.4
+      chap_slab_8:
+        yaw: 33.1
+        pitch: -15.7
+        size_deg: 7.2
       exit:VP-CHAP-1>VP-MAZE-C:
         yaw: 180.0
         pitch: -24.0
@@ -742,6 +774,11 @@ viewpoints:
         yaw: 121.5
         pitch: -4.4
         size_deg: 21.0
+      HS-POKER-AGAIN:
+        yaw: 191.9
+        pitch: -32.7
+        size_deg: 11.0
+        locked: true
       NPC-LIV-CORD:
         yaw: 55.3
         pitch: -12.5
@@ -785,6 +822,22 @@ viewpoints:
         yaw: 180.0
         pitch: -24.5
         size_deg: 18.2
+      maze_medal_e:
+        yaw: 79.0
+        pitch: -8.7
+        size_deg: 2.6
+      maze_medal_n:
+        yaw: 16.9
+        pitch: -7.1
+        size_deg: 2.1
+      maze_medal_s:
+        yaw: 204.3
+        pitch: -9.9
+        size_deg: 3.0
+      maze_medal_w:
+        yaw: 281.0
+        pitch: -8.7
+        size_deg: 2.6
       maze_statue_n:
         yaw: 17.1
         pitch: 0.4

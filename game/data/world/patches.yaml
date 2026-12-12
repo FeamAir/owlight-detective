@@ -23,3 +23,6 @@ patches:
   docdoor_ajar:  { when: gate.GT-P23, note: "VP-GAL-1: дверь доктора приоткрыта, в щели — вид с VP-DOC-1" }
   gardengate_ajar: { when: gate.GT-P08, note: "VP-ALLEY-1: калитка в сад приоткрыта" }
   din_after_supper: { when: ev.EV-AFTER-SUPPER, note: "VP-DIN-1: посуда убрана, одна неубранная чашка хозяина; карточки рассадки НЕ стираются (spec 9.7)" }
+  # --- зона 5 (slice-05-spec 5.5, 8.1 HS-POKER-AGAIN): кочерга, оставленная у двери оранжереи после CONS-01, лежит на полу
+  #   у порога, пока её не взяли снова (слой из пикселей слоя кочерги у камина, поверх расписанной панорамы и orangery_open).
+  poker_orangery: { when: { all: [ev.EV-ZONE5-ENTER, { not: seen.z5_poker_again }] }, note: "VP-LIV-1: кочерга на полу у порога оранжереи (зона 5)" }

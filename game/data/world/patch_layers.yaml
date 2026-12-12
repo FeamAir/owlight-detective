@@ -237,3 +237,18 @@ patches:
       vp: VP-STUDY-2
       width_deg: 8.6
       yaw: 222.55
+  poker_orangery:
+    shown_in:
+    - cam:
+        pitch: -8.58
+        rect: [0.197653, 0.80375, 0.387635, 0.8475]
+        tx: 0.4898
+        ty: 0.707292
+        yaw: 204.32
+      height_deg: 3.97
+      image: poker_orangery_at_VP-LIV-1
+      pitch: -32.69
+      px: [421, 140]
+      vp: VP-LIV-1
+      width_deg: 10.9
+      yaw: 191.87
