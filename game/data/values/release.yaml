@@ -1080,3 +1080,33 @@ GT-P11:   # сюжетный час: оранжерея открыта (7.1)
   all: {clock: '21:00'}
 EV-NIGHT1:   # сюжетный час: конец вечера (7.1); ночь — «часы бьют три» словами
   all: {clock: '22:00'}
+# ============================================================ зона 5 (slice-05-spec v0.2, 10.1) — релиз (10.2)
+# MAZE-02, MAZE-03, CHAP-01, CHAP-03, WORK-06 — ждут spec v0.3 (координатор 12.12): значения добавятся после неё.
+PZ-WORK-01:   # код — PZ-LIB-02.all.payload (сквозной ключ, своей копии нет)
+  all: { code_from: PZ-LIB-02.payload }
+  easy: { check: each }
+  normal: { check: end }
+  hard: { check: end }
+PZ-WORK-02:   # предметная (item_gate): ключ завода на вал станка
+  all: { item: IT-CLOCK-KEY, item_gate: true }
+PZ-WORK-03:   # шифр Тарна: 1–7 — число знака, 11 — повтор, 12 — конец (CL-HALL-DIAL); нет 8, 9, 10
+  easy:   { strip: [2, 4, 1, 3, 12], dial_face: numerals_all, wheels: 4, answer: [key, moon, owl, gear], check: each }
+  normal: { strip: [6, 3, 11, 7, 1, 12], dial_face: marks_quarters, wheels: 5, answer: [pendulum, gear, gear, star, owl], check: end }
+  hard:   { strip: [5, 2, 11, 6, 4, 11, 12], dial_face: ticks_only, wheels: 6, answer: [feather, key, key, pendulum, moon, moon], check: end }
+PZ-CHAP-02:   # звёзды — позиции LL-2 (SNAP-HALL-PAINTING.all.star_pos, те же ключи); блик звезды → знак плиты
+  all:
+    stars_from: SNAP-HALL-PAINTING
+    glint: { s1: pendulum, s2: gear, s3: key, s4: owl, s5: star, s6: moon, s7: wave }
+    slabs: [moon, gear, owl, star, wave, key, pendulum, feather]
+  easy:   { line: [s3, s6, s2, s4], mirror_grid: [4, 3], line_visible: from_start, numbered_marks: true }
+  normal: { line: [s3, s6, s2, s4, s7], mirror_grid: [5, 4], line_visible: after_eye, numbered_marks: false }
+  hard:   { line: [s3, s6, s2, s4, s7, s1, s5], mirror_grid: [6, 5], line_visible: after_eye, numbered_marks: false }
+PZ-CHAP-04:   # фото «Мастерская, 1901»: фигуры f1…; варианты знака лацкана (знак_круг / знак_квадрат)
+  all: { answer_mark: pendulum_square }
+  easy:   { figures: 4, tarn: f1, weld: f3, mark_options: [star_square, key_circle, pendulum_square, owl_circle] }
+  normal: { figures: 6, tarn: f2, weld: f5, mark_options: all16, options_seed: 7 }
+  hard:   { figures: 8, tarn: f2, weld: f6, mark_options: all16, options_seed: 7, pencil_decoys: [f4, f7] }
+EV-ZONE5-ENTER:   # сюжетный час: часы холла бьют девять (в release то же)
+  all: { clock: '09:00' }
+EV-ZONE5-END:     # сюжетный час: часы бьют двенадцать (в release то же)
+  all: { clock: '12:00' }

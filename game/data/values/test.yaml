@@ -628,7 +628,9 @@ SNAP-BUS-SCHEDULE:
   #   вечерний в город — через 5–10 мин после 19:45 (Феликс надел пальто при Марте).
   all: { to_town: ["07:20", "13:10", "19:50"], to_gate: ["12:05", "18:45", "23:25"], felix_seen: "23:30" }
 SNAP-HALL-PAINTING:
-  all: { stars: 7, moon: { phase: first_quarter, pos: upper_right }, owl_gaze: west }   # LL-2 [ТЕСТ]; приёмник — акт VI
+  all: { stars: 7, moon: { phase: first_quarter, pos: upper_right }, owl_gaze: west,
+         star_pos: { s1: [0.35, 0.5], s2: [0.1, 0.15], s3: [0.85, 0.15], s4: [0.6, 0.85], s5: [0.35, 0.15], s6: [0.6, 0.5], s7: [0.85, 0.5] },
+         eye: [0.1, 0.85] }   # LL-2 [ТЕСТ]; приёмник — акт VI
 DOC-CLIP-001:
   all: { found_at: "17:20" }         # «ярмарка» [ТЕСТ], приёмник MECH-04 (VI)
 # ======================================================================== зона 3 (slice-03-spec v0.3, 10.1)
@@ -1360,3 +1362,33 @@ GT-P11:   # сюжетный час: оранжерея открыта (7.1)
   all: {clock: '21:00'}
 EV-NIGHT1:   # сюжетный час: конец вечера (7.1); ночь — «часы бьют три» словами
   all: {clock: '22:00'}
+# ============================================================ зона 5 (slice-05-spec v0.2, 10.1) — [ТЕСТ]
+# MAZE-02, MAZE-03, CHAP-01, CHAP-03, WORK-06 — ждут spec v0.3 (координатор 12.12): значения добавятся после неё.
+PZ-WORK-01:   # код — PZ-LIB-02.all.payload (сквозной ключ, своей копии нет)
+  all: { code_from: PZ-LIB-02.payload }
+  easy: { check: each }
+  normal: { check: end }
+  hard: { check: end }
+PZ-WORK-02:   # предметная (item_gate): ключ завода на вал станка
+  all: { item: IT-CLOCK-KEY, item_gate: true }
+PZ-WORK-03:   # [ТЕСТ]; шифр Тарна: 1–7 — число знака, 11 — повтор, 12 — конец (CL-HALL-DIAL); нет 8, 9, 10
+  easy:   { strip: [3, 1, 4, 2, 12], dial_face: numerals_all, wheels: 4, answer: [gear, owl, moon, key], check: each }
+  normal: { strip: [5, 11, 2, 6, 3, 12], dial_face: marks_quarters, wheels: 5, answer: [feather, feather, key, pendulum, gear], check: end }
+  hard:   { strip: [4, 7, 11, 1, 3, 11, 12], dial_face: ticks_only, wheels: 6, answer: [moon, star, star, owl, gear, gear], check: end }
+PZ-CHAP-02:   # [ТЕСТ]; звёзды — позиции LL-2 (SNAP-HALL-PAINTING.all.star_pos, те же ключи); блик звезды → знак плиты
+  all:
+    stars_from: SNAP-HALL-PAINTING
+    glint: { s1: moon, s2: owl, s3: pendulum, s4: wave, s5: key, s6: gear, s7: feather }
+    slabs: [star, key, wave, owl, gear, moon, feather, pendulum]
+  easy:   { line: [s2, s5, s1, s6], mirror_grid: [4, 3], line_visible: from_start, numbered_marks: true }
+  normal: { line: [s2, s5, s1, s6, s3], mirror_grid: [5, 4], line_visible: after_eye, numbered_marks: false }
+  hard:   { line: [s2, s5, s1, s6, s3, s7, s4], mirror_grid: [6, 5], line_visible: after_eye, numbered_marks: false }
+PZ-CHAP-04:   # [ТЕСТ]; фото «Мастерская, 1901»: фигуры f1…; варианты знака лацкана (знак_круг / знак_квадрат)
+  all: { answer_mark: pendulum_square }
+  easy:   { figures: 4, tarn: f1, weld: f3, mark_options: [owl_circle, pendulum_square, star_square, key_circle] }
+  normal: { figures: 6, tarn: f2, weld: f5, mark_options: all16 }
+  hard:   { figures: 8, tarn: f2, weld: f6, mark_options: all16, pencil_decoys: [f4, f7] }
+EV-ZONE5-ENTER:   # сюжетный час: часы холла бьют девять (в release то же)
+  all: { clock: '09:00' }
+EV-ZONE5-END:     # сюжетный час: часы бьют двенадцать (в release то же)
+  all: { clock: '12:00' }
