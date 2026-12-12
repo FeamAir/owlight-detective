@@ -113,6 +113,12 @@
 | 103 | 12-12 01:39 | `fal-ai/flux-general/inpainting` | MAZE-C солнечные часы без гномона | 1 | 0.063 | 6.139 | ok → res/ (1 файл.) |
 | 104 | 12-12 01:48 | `fal-ai/flux-general/inpainting` | MAZE-C часовня за изгородью | 1 | 0.052 | 6.191 | ok → res/ (1 файл.) |
 | 105 | 12-12 01:48 | `fal-ai/flux-general/inpainting` | MAZE-C часовня, второй проход фактуры | 1 | 0.052 | 6.243 | ok → res2/ (1 файл.) |
+| 106 | 12-12 01:53 | `fal-ai/flux-general/inpainting` | scene_supper: крупный план по каркасу (контуры) | 1 | 0.086 | 6.329 | ok → scene_supper_4950/ (1 файл.) |
+| 107 | 12-12 01:54 | `fal-ai/flux-general/inpainting` | scene_supper: крупный план по каркасу (контуры) | 1 | 0.086 | 6.415 | ok → scene_supper_4951/ (1 файл.) |
+| 108 | 12-12 01:54 | `fal-ai/flux-general/inpainting` | night1_hall: крупный план по каркасу (контуры) | 1 | 0.086 | 6.501 | ok → night1_hall_4960/ (1 файл.) |
+| 109 | 12-12 01:55 | `fal-ai/flux-pro/kontext` | night1_hall: крупный план (Kontext по каркасу) | 1 | 0.040 | 6.541 | ok → night1_hall_k1/ (1 файл.) |
+| 110 | 12-12 01:56 | `fal-ai/flux-pro/kontext` | night1_dining: крупный план (Kontext по каркасу) | 1 | 0.040 | 6.581 | ok → night1_dining_k1/ (1 файл.) |
+| 111 | 12-12 01:56 | `fal-ai/flux-pro/kontext` | night1_dining: крупный план (Kontext по каркасу) | 1 | 0.040 | 6.621 | ok → night1_dining_k2/ (1 файл.) |
 
 ## Пилот — гостевая доктора VP-DOC-1 (второй художник)
 - Каркас: проходы точки (render_sample_z2, 10 видов) → equirect 4096 (расстояния, нормали, id); богатый каркас по

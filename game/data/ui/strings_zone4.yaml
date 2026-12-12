@@ -257,6 +257,13 @@ strings:
   pz.maze01.clear:        { ru: "Стереть маршрут", en: "Clear the route" }
   pz.maze01.snap:         { ru: "Снять план", en: "Photograph the plan" }
   pz.maze01.walking:      { ru: "Клара проходит лабиринт…", en: "Clara walks the maze…" }
+  pz.title.PZ-CONS-01:    { ru: "Разбухшая дверь", en: "The swollen door" }
+  pz.title.PZ-CONS-02:    { ru: "Клочки в кадке", en: "Scraps in the tub" }
+  pz.title.PZ-DOC-01:     { ru: "Журнал доктора", en: "The doctor's journal" }
+  pz.title.PZ-DOC-02:     { ru: "Аптечка с замком-коромыслом", en: "The chest with the balance lock" }
+  pz.title.PZ-GAL-02:     { ru: "Кукушка без гири", en: "The cuckoo short of a weight" }
+  pz.title.PZ-CONS-03:    { ru: "График полива", en: "The watering chart" }
+  pz.title.PZ-MAZE-01:    { ru: "План лабиринта", en: "The maze plan" }
   topic.cord.who:         { ru: "Кто вы?", en: "Who are you?" }
   topic.cord.tarn:        { ru: "Господин Тарн", en: "Mr Tarn" }
   topic.cord.sediment:    { ru: "Осадок", en: "The residue" }

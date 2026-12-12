@@ -44,8 +44,17 @@ PAPER = (226, 214, 180, 255)
 FORK_FILL = (244, 236, 214, 255)
 OFFSETS = (0.0, 0.32, -0.32, 0.6, -0.6, 0.9, -0.9)      # bend of a path, in grid units, perpendicular to it
 SIGN_AT = 0.42                      # sign centre: this far (grid units) from the fork along its path
-SIGN_R = 0.145                       # sign radius, grid units
+SIGN_R = 0.145                       # sign radius, grid units — on a roomy plan (easy, normal)
+SIGN_R_MAX = 0.17                    # … up to this on a dense one (hard), so that a sign stays readable:
+SIGN_MIN_PX = 30                     # radius in picture px wanted at least — on the puzzle screen (the picture fit
+                                     # into ~936 × 476, ×0.53) ≥ 28 px across (QA zone 4: 22 px on hard before)
+
+
+def sign_ratio(s: float) -> float:
+    """Sign radius in grid units for a plan whose unit is s supersampled px."""
+    return min(max(SIGN_R, SIGN_MIN_PX * SS / s), SIGN_R_MAX)
 FORK_R = 0.11
+PAD_CELLS = 0.3                     # room beyond the outer forks, grid units (the plaza and the gate fit in it)
 
 
 # ---------------------------------------------------------------------------------------------------- geometry
@@ -100,10 +109,10 @@ def to_px(graph: dict) -> tuple[dict, float]:
     xs = [p[0] for p in g.values()]
     ys = [p[1] for p in g.values()]
     W, H = PLAN_W * SS, PLAN_H * SS
-    mx, my = 0.06 * W, 0.07 * H
-    cw = (W - 2 * mx) / (max(xs) - min(xs) + 1.0)
-    ch = (H - 2 * my) / (max(ys) - min(ys) + 1.0)
-    nodes = {k: np.array([mx + (p[0] - min(xs) + 0.5) * cw, my + (p[1] - min(ys) + 0.5) * ch]) for k, p in g.items()}
+    mx, my = 0.06 * W, 0.055 * H
+    cw = (W - 2 * mx) / (max(xs) - min(xs) + 2 * PAD_CELLS)
+    ch = (H - 2 * my) / (max(ys) - min(ys) + 2 * PAD_CELLS)
+    nodes = {k: np.array([mx + (p[0] - min(xs) + PAD_CELLS) * cw, my + (p[1] - min(ys) + PAD_CELLS) * ch]) for k, p in g.items()}
     return nodes, min(cw, ch)
 
 
@@ -255,7 +264,8 @@ def draw_plan(lay: dict) -> tuple[Image.Image, dict]:
     # forks
     # sign distance from its fork: far enough that the signs of two paths leaving the fork at a small angle do not
     # touch (chord ≥ 2 r + gap), never past 0.45 of the path (the sign of the other end)
-    r_s0 = SIGN_R * s
+    sr = sign_ratio(s)
+    r_s0 = sr * s
     ends = {}                                        # fork → [(edge index, key, direction angle)]
     for i, e in enumerate(lay["edges"]):
         for sign_key, poly, fork in (("sa", e["poly"], e["a"]), ("sb", e["poly"][::-1], e["b"])):
@@ -264,7 +274,7 @@ def draw_plan(lay: dict) -> tuple[Image.Image, dict]:
     dist = {}
     for fork, lst in ends.items():
         for i, key, ang in lst:
-            need = (FORK_R * (1.8 if fork in ("G", "C") else 1.0) + SIGN_R) * s * 1.1   # the gate and the plaza are wider
+            need = (FORK_R * (1.8 if fork in ("G", "C") else 1.0) + sr) * s * 1.1   # the gate and the plaza are wider
             for j, key2, ang2 in lst:
                 if (j, key2) == (i, key):
                     continue
@@ -312,7 +322,7 @@ def draw_plan(lay: dict) -> tuple[Image.Image, dict]:
         else:
             d.ellipse([x - r_f, y - r_f, x + r_f, y + r_f], fill=FORK_FILL, outline=INK, width=lw)
     # signs next to their forks: a paper disc so the path line does not run through the picture
-    r_s = SIGN_R * s
+    r_s = sr * s
     for me in meta_edges:
         for key, p in me["spots"].items():
             e = next(x for x in lay["edges"] if x["a"] == me["a"] and x["b"] == me["b"])

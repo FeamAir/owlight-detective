@@ -234,3 +234,16 @@ func test_opened_names_of_zone4_gates() -> void:
 	for g in ["GT-P11", "GT-MAZE"]:
 		var n := SolveFlow.opened_name(g, data, "ru")
 		check(not n.begins_with("opened."), "%s has a name in «Открылось» (N1): %s" % [g, n])
+
+
+## QA zone4-blockout-r1 Н11 / Н12 (slice-04-texts 13.1, 1): every zone 4 puzzle has its pz.title (RU and EN) for its
+## screen; after the supper the place cards say DIN-110, not DIN-103.
+func test_zone4_titles_and_place_cards_after_supper() -> void:
+	for pz in ["PZ-CONS-01", "PZ-CONS-02", "PZ-DOC-01", "PZ-DOC-02", "PZ-GAL-02", "PZ-CONS-03", "PZ-MAZE-01"]:
+		for lang in ["ru", "en"]:
+			var t := data.ui("pz.title." + pz, lang)
+			check(t != "" and not t.begins_with("["), "pz.title.%s %s: %s" % [pz, lang, t])
+	var st := _z4("normal")
+	check(st.has("ev.EV-SUPPER"), "the zone 4 start is after the supper")
+	var r := Interactions.tap_hotspot(st, "HS-DIN-PLACECARDS")
+	check(r["lines"].has("DLG-DIN-110") and not r["lines"].has("DLG-DIN-103"), "place cards after supper: %s" % str(r["lines"]))

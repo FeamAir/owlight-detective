@@ -563,8 +563,15 @@ hotspots:
   - id: HS-DIN-PLACECARDS
     vp: VP-DIN-1
     pos: { yaw: 358.4, pitch: -11.8, size_deg: 21.5 }
-    action: {kind: closeup, asset: cu_din_cards, autosnap: {all: SNAP-DIN-SEATING}}
-    on_first: {line: DLG-DIN-103, set: [seen.placecards], long_link: {id: LL-6, role: source}}
+    action:
+      kind: closeup
+      asset: cu_din_cards
+      autosnap: {all: SNAP-DIN-SEATING}
+      states:                         # zone 4 (slice-04-texts 1, QA Н12): after the supper — DIN-110 instead of DIN-103
+      - when: {flag: ev.EV-SUPPER}
+        line_once: DLG-DIN-110
+    on_first: {line: DLG-DIN-103, line_if: {when: {flag: ev.EV-SUPPER}, line: DLG-DIN-110}, set: [seen.placecards],
+      long_link: {id: LL-6, role: source}}
   - id: HS-DIN-BILLIARDDOOR
     vp: VP-DIN-1
     pos: { yaw: 332.7, pitch: -3.7, size_deg: 9.8 }

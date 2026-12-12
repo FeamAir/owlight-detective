@@ -467,4 +467,111 @@ zones:
     ref_dir: builds/zone4-blockout/ref
     ref_commit: 51a23f8
     decor_frames: []
-    accepted: []
+    accepted:   # QA zone4 r1 (второй художник): места «лишний предмет» и «шов в небе», просмотрены глазами по листам builds/pano_qa/zone4
+      - {what: extra, where: VP-DOC-1, yaw: 74.6, pitch: -7.6, why: "гостевая: складки штор у окна — ткань (пилот принят)"}
+      - {what: extra, where: VP-DOC-1, yaw: 288.2, pitch: -17.9, why: "гостевая: пальто на вешалке — одежда у двери"}
+      - {what: extra, where: VP-DOC-1, yaw: 149.0, pitch: -11.4, why: "гостевая: наличник и створка двери — дерево двери"}
+      - {what: extra, where: VP-DOC-1, yaw: 72.3, pitch: -8.2, why: "гостевая: складки штор у окна — ткань (пилот принят)"}
+      - {what: extra, where: VP-DOC-1, yaw: 355.0, pitch: -14.9, why: "гостевая: край ковра и плинтус — пол"}
+      - {what: extra, where: VP-DOC-1, yaw: 40.0, pitch: -12.3, why: "гостевая: умывальник с тазом и кувшином — мебель"}
+      - {what: extra, where: VP-DOC-1, yaw: 310.8, pitch: -11.2, why: "гостевая: мягкий докторский саквояж (правка 3 координатора) и его тень"}
+      - {what: extra, where: VP-DOC-1, yaw: 355.2, pitch: -8.3, why: "гостевая: край ковра и плинтус — пол"}
+      - {what: extra, where: VP-DOC-1, yaw: 83.5, pitch: -25.3, why: "гостевая: складки штор у окна — ткань (пилот принят)"}
+      - {what: extra, where: VP-DOC-1, yaw: 340.8, pitch: 64.4, why: "гостевая: цепь и чаша потолочной лампы"}
+      - {what: extra, where: VP-DOC-1, yaw: 72.3, pitch: -17.1, why: "гостевая: складки штор у окна — ткань (пилот принят)"}
+      - {what: extra, where: VP-DOC-1, yaw: 57.9, pitch: -15.0, why: "гостевая: умывальник с тазом и кувшином — мебель"}
+      - {what: extra, where: VP-DOC-1, yaw: 62.8, pitch: -19.2, why: "гостевая: умывальник с тазом и кувшином — мебель"}
+      - {what: extra, where: VP-DOC-1, yaw: 340.9, pitch: 57.9, why: "гостевая: цепь и чаша потолочной лампы"}
+      - {what: extra, where: VP-DOC-1, yaw: 349.3, pitch: 46.1, why: "гостевая: цепь и чаша потолочной лампы"}
+      - {what: extra, where: VP-DOC-1, yaw: 343.9, pitch: 50.4, why: "гостевая: цепь и чаша потолочной лампы"}
+      - {what: extra, where: VP-DOC-1, yaw: 220.1, pitch: -9.7, why: "гостевая: латунная фурнитура шкафа"}
+      - {what: extra, where: VP-DOC-1, yaw: 310.0, pitch: -13.5, why: "гостевая: мягкий докторский саквояж (правка 3 координатора) и его тень"}
+      - {what: extra, where: VP-DOC-1, yaw: 288.7, pitch: -21.3, why: "гостевая: пальто на вешалке — одежда у двери"}
+      - {what: extra, where: VP-CONS-1, yaw: 211.2, pitch: 2.5, why: "оранжерея: настенный термометр (круглый, есть в каркасе)"}
+      - {what: extra, where: VP-CONS-1, yaw: 112.2, pitch: 0.5, why: "оранжерея: листья и плоды апельсинового дерева в кадке на фоне стекла"}
+      - {what: extra, where: VP-CONS-1, yaw: 341.6, pitch: 21.3, why: "оранжерея: латунные розетки на раме двери в сад и вайи пальмы на стекле"}
+      - {what: extra, where: VP-CONS-1, yaw: 8.7, pitch: 15.7, why: "оранжерея: латунные розетки на раме двери в сад и вайи пальмы на стекле"}
+      - {what: extra, where: VP-CONS-1, yaw: 351.7, pitch: 15.7, why: "оранжерея: латунные розетки на раме двери в сад и вайи пальмы на стекле"}
+      - {what: extra, where: VP-CONS-1, yaw: 141.0, pitch: -17.1, why: "оранжерея: рычаг насоса и его тень (HS-CONS-PUMP)"}
+      - {what: extra, where: VP-CONS-1, yaw: 107.1, pitch: -4.8, why: "оранжерея: листья и плоды апельсинового дерева в кадке на фоне стекла"}
+      - {what: extra, where: VP-CONS-1, yaw: 182.2, pitch: 7.1, why: "оранжерея: свет и наличник двери в гостиную"}
+      - {what: extra, where: VP-CONS-1, yaw: 31.2, pitch: 0.4, why: "оранжерея: стеклянный колпак над растением на скамье"}
+      - {what: extra, where: VP-CONS-1, yaw: 102.6, pitch: -12.4, why: "оранжерея: листья и плоды апельсинового дерева в кадке на фоне стекла"}
+      - {what: extra, where: VP-CONS-1, yaw: 173.2, pitch: -5.3, why: "оранжерея: кирпичная кладка и стена с вентилями"}
+      - {what: extra, where: VP-CONS-1, yaw: 190.5, pitch: 8.6, why: "оранжерея: свет и наличник двери в гостиную"}
+      - {what: extra, where: VP-CONS-1, yaw: 104.0, pitch: -9.3, why: "оранжерея: листья и плоды апельсинового дерева в кадке на фоне стекла"}
+      - {what: extra, where: VP-CONS-1, yaw: 340.8, pitch: -1.9, why: "оранжерея: латунные розетки на раме двери в сад и вайи пальмы на стекле"}
+      - {what: extra, where: VP-CONS-1, yaw: 125.0, pitch: -22.0, why: "оранжерея: листья и плоды апельсинового дерева в кадке на фоне стекла"}
+      - {what: extra, where: VP-CONS-1, yaw: 342.0, pitch: -1.8, why: "оранжерея: латунные розетки на раме двери в сад и вайи пальмы на стекле"}
+      - {what: extra, where: VP-CONS-1, yaw: 108.8, pitch: -1.7, why: "оранжерея: листья и плоды апельсинового дерева в кадке на фоне стекла"}
+      - {what: extra, where: VP-CONS-1, yaw: 117.5, pitch: 0.9, why: "оранжерея: листья и плоды апельсинового дерева в кадке на фоне стекла"}
+      - {what: extra, where: VP-CONS-1, yaw: 105.3, pitch: -25.9, why: "оранжерея: листья и плоды апельсинового дерева в кадке на фоне стекла"}
+      - {what: extra, where: VP-CONS-1, yaw: 4.0, pitch: 14.8, why: "оранжерея: латунные розетки на раме двери в сад и вайи пальмы на стекле"}
+      - {what: extra, where: VP-GARD-1, yaw: 164.1, pitch: 5.6, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 185.0, pitch: 23.0, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 213.8, pitch: 5.4, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 164.5, pitch: 21.6, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 283.3, pitch: 0.4, why: "сад: дальние фонари, кроны и холмы на горизонте в сумерках"}
+      - {what: extra, where: VP-GARD-1, yaw: 267.5, pitch: 0.1, why: "сад: дальние фонари, кроны и холмы на горизонте в сумерках"}
+      - {what: extra, where: VP-GARD-1, yaw: 191.6, pitch: 0.6, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 229.7, pitch: -39.5, why: "сад: каменный бордюр гравийной дорожки"}
+      - {what: extra, where: VP-GARD-1, yaw: 198.4, pitch: -0.4, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 142.4, pitch: -46.5, why: "сад: каменный бордюр гравийной дорожки"}
+      - {what: extra, where: VP-GARD-1, yaw: 129.7, pitch: -39.8, why: "сад: каменный бордюр гравийной дорожки"}
+      - {what: extra, where: VP-GARD-1, yaw: 253.3, pitch: 17.8, why: "сад: дальние фонари, кроны и холмы на горизонте в сумерках"}
+      - {what: extra, where: VP-GARD-1, yaw: 145.5, pitch: -41.4, why: "сад: каменный бордюр гравийной дорожки"}
+      - {what: extra, where: VP-GARD-1, yaw: 133.3, pitch: -47.4, why: "сад: каменный бордюр гравийной дорожки"}
+      - {what: extra, where: VP-GARD-1, yaw: 50.4, pitch: 3.5, why: "сад: неровный верх стриженой изгороди"}
+      - {what: extra, where: VP-GARD-1, yaw: 203.5, pitch: -2.2, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 197.8, pitch: -6.1, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 228.8, pitch: -45.2, why: "сад: каменный бордюр гравийной дорожки"}
+      - {what: extra, where: VP-GARD-1, yaw: 15.7, pitch: 13.1, why: "сад: дальние фонари, кроны и холмы на горизонте в сумерках"}
+      - {what: extra, where: VP-GARD-1, yaw: 59.3, pitch: 1.6, why: "сад: неровный верх стриженой изгороди"}
+      - {what: extra, where: VP-GARD-1, yaw: 235.2, pitch: -41.3, why: "сад: каменный бордюр гравийной дорожки"}
+      - {what: extra, where: VP-GARD-1, yaw: 232.7, pitch: -42.7, why: "сад: каменный бордюр гравийной дорожки"}
+      - {what: extra, where: VP-GARD-1, yaw: 131.7, pitch: -45.1, why: "сад: каменный бордюр гравийной дорожки"}
+      - {what: extra, where: VP-GARD-1, yaw: 73.7, pitch: 16.8, why: "сад: дальние фонари, кроны и холмы на горизонте в сумерках"}
+      - {what: extra, where: VP-GARD-1, yaw: 183.2, pitch: -7.6, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 162.4, pitch: 10.1, why: "сад: фасад дома — освещённые окна, водосточные трубы, карниз"}
+      - {what: extra, where: VP-GARD-1, yaw: 95.5, pitch: 9.9, why: "сад: дальние фонари, кроны и холмы на горизонте в сумерках"}
+      - {what: extra, where: VP-MAZE-C, yaw: 175.9, pitch: 9.2, why: "лабиринт: дом за изгородью — окна, крыша, фонарь"}
+      - {what: extra, where: VP-MAZE-C, yaw: 177.6, pitch: 26.2, why: "лабиринт: дальние фонари и кроны над изгородью"}
+      - {what: extra, where: VP-MAZE-C, yaw: 166.1, pitch: 9.4, why: "лабиринт: дом за изгородью — окна, крыша, фонарь"}
+      - {what: extra, where: VP-MAZE-C, yaw: 78.0, pitch: -7.5, why: "лабиринт: постамент статуи с медальоном из каркаса"}
+      - {what: extra, where: VP-MAZE-C, yaw: 205.1, pitch: -10.0, why: "лабиринт: постамент статуи с медальоном из каркаса"}
+      - {what: extra, where: VP-MAZE-C, yaw: 171.9, pitch: 9.6, why: "лабиринт: дом за изгородью — окна, крыша, фонарь"}
+      - {what: extra, where: VP-MAZE-C, yaw: 200.7, pitch: 9.1, why: "лабиринт: дом за изгородью — окна, крыша, фонарь"}
+      - {what: extra, where: VP-MAZE-C, yaw: 314.0, pitch: 6.8, why: "лабиринт: дальние фонари и кроны над изгородью"}
+      - {what: extra, where: VP-MAZE-C, yaw: 184.2, pitch: 8.3, why: "лабиринт: дом за изгородью — окна, крыша, фонарь"}
+      - {what: extra, where: VP-MAZE-C, yaw: 46.3, pitch: 6.9, why: "лабиринт: дальние фонари и кроны над изгородью"}
+      - {what: extra, where: VP-MAZE-C, yaw: 281.2, pitch: -6.6, why: "лабиринт: постамент статуи с медальоном из каркаса"}
+      - {what: extra, where: VP-MAZE-C, yaw: 208.1, pitch: -5.3, why: "лабиринт: постамент статуи с медальоном из каркаса"}
+      - {what: extra, where: VP-MAZE-C, yaw: 184.4, pitch: 10.9, why: "лабиринт: дом за изгородью — окна, крыша, фонарь"}
+      - {what: extra, where: VP-MAZE-C, yaw: 203.0, pitch: -3.2, why: "лабиринт: постамент статуи с медальоном из каркаса"}
+      - {what: extra, where: VP-MAZE-C, yaw: 184.0, pitch: 1.8, why: "лабиринт: обжитые мелочи у изгороди"}
+      - {what: extra, where: VP-MAZE-C, yaw: 180.9, pitch: 28.3, why: "лабиринт: дальние фонари и кроны над изгородью"}
+      - {what: extra, where: VP-MAZE-C, yaw: 74.6, pitch: -5.1, why: "лабиринт: постамент статуи с медальоном из каркаса"}
+      - {what: extra, where: VP-MAZE-C, yaw: 183.8, pitch: -9.8, why: "лабиринт: обжитые мелочи у изгороди"}
+      - {what: cut, where: VP-GARD-1, yaw: 299.9, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 62.7, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 250.3, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 90.5, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 109.4, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 104.0, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 260.1, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 83.9, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 94.6, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 100.5, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 86.0, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 239.8, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 292.8, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-GARD-1, yaw: 65.8, why: "мягкий край кроны дерева на фоне сумеречного неба"}
+      - {what: cut, where: VP-MAZE-C, yaw: 225.1, why: "кроны деревьев за изгородью на фоне неба"}
+      - {what: cut, where: VP-MAZE-C, yaw: 154.8, why: "кроны деревьев за изгородью на фоне неба"}
+      - {what: cut, where: VP-MAZE-C, yaw: 205.1, why: "кроны деревьев за изгородью на фоне неба"}
+      - {what: cut, where: VP-MAZE-C, yaw: 168.8, why: "кроны деревьев за изгородью на фоне неба"}
+      - {what: cut, where: VP-MAZE-C, yaw: 210.9, why: "кроны деревьев за изгородью на фоне неба"}
+      - {what: cut, where: VP-MAZE-C, yaw: 214.1, why: "кроны деревьев за изгородью на фоне неба"}
+      - {what: cut, where: VP-MAZE-C, yaw: 208.1, why: "кроны деревьев за изгородью на фоне неба"}
+      - {what: cut, where: VP-MAZE-C, yaw: 222.3, why: "кроны деревьев за изгородью на фоне неба"}
+      - {what: chapel, where: "VP-GARD-1~VP-MAZE-C", why: "из сада видна только крыша часовни за воротами (925 px против 12927) — сравнение цвета по крохотному куску; крыша нарисована той же сланцевой, как на MAZE-C"}

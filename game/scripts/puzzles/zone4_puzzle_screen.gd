@@ -48,7 +48,10 @@ func _build() -> void:
 	bg.modulate = Color(0.3, 0.3, 0.3)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
-	title_label = UiKit.label(Game.t(str(TITLE.get(mode, ""))), UiKit.FONT_SUB, UiKit.LAMP)
+	# QA zone4-blockout-r1 Н11 (slice-04-texts 13.1): a puzzle's screen is titled pz.title.<id>, as in zones 1–2;
+	#   the screens without a puzzle of their own (the case board) keep their key
+	var tkey := "pz.title." + pz if pz != "" and Game.data.raw.get("strings", {}).has("pz.title." + pz) else str(TITLE.get(mode, ""))
+	title_label = UiKit.label(Game.t(tkey), UiKit.FONT_SUB, UiKit.LAMP)
 	title_label.anchor_right = 1.0
 	title_label.offset_left = 260; title_label.offset_right = -260; title_label.offset_top = 18; title_label.offset_bottom = 80
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

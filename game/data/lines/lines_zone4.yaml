@@ -120,6 +120,15 @@ lines:
     text_en: Eight o'clock. Supper's over. The doctor's back — and I have a sample for him.
     audio_ru: null
     audio_en: null
+  - line_id: DLG-DIN-110
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Карточки рассадки — всё ещё с ужина четырнадцатого. Сегодня мы ужинали при них, и никто их не тронул.
+    text_en: The place cards are still from the dinner on the fourteenth. We ate tonight with them still there, and nobody touched them.
+    audio_ru: null
+    audio_en: null
   - line_id: DLG-CORD-001
     speaker_id: DOCTOR
     emotion: smile
