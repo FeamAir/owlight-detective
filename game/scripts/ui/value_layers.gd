@@ -129,10 +129,11 @@ static func tarn_plaque_rect(pic: Rect2, font: Font, txt: String) -> Array:
 
 static func draw_tarn(ci: CanvasItem, pic: Rect2, font: Font, year: String, txt: String) -> void:
 	# the date: in the canvas corner on the plain background, painted-gold digits
-	var fs := clampi(int(pic.size.y * 0.04), 14, UiKit.FONT_UI)
+	var fs := clampi(int(pic.size.y * 0.05), 18, UiKit.FONT_UI)
 	var end := pic.position + TARN_DATE_AT * pic.size
 	var w := font.get_string_size(year, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	ci.draw_string(font, Vector2(end.x - w, end.y), year, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#8A6A32"))
+	# dark umber on the light background of the canvas (QA v14 С-8: readable, not over the coat)
+	ci.draw_string(font, Vector2(end.x - w, end.y), year, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#2E2014"))
 	var pr_fs := tarn_plaque_rect(pic, font, txt)
 	var pr: Rect2 = pr_fs[0]
 	var pfs: int = pr_fs[1]

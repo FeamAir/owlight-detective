@@ -145,6 +145,13 @@ func _ready() -> void:
 		var b := UiKit.button("› " + Game.t(key if Game.data.raw.get("strings", {}).has(key) else "cu.open_puzzle"), 420, true)
 		b.anchor_left = 1.0; b.anchor_right = 1.0; b.anchor_top = 1.0; b.anchor_bottom = 1.0
 		b.offset_left = -460; b.offset_right = -24; b.offset_top = -24 - UiKit.BIG_TAP; b.offset_bottom = -24
+		if asset == "cu_gard_plan":
+			# QA release-v14 С-5: the plan fills the plate down to the bottom; the button stands right of the plate,
+			#   mid-height (two lines when the label is long), clear of its corner and its nodes
+			b.custom_minimum_size = Vector2(0, UiKit.BIG_TAP)
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			b.anchor_top = 0.5; b.anchor_bottom = 0.5
+			b.offset_left = -24 - 280; b.offset_top = -UiKit.BIG_TAP * 0.8; b.offset_bottom = UiKit.BIG_TAP * 0.8
 		b.pressed.connect(func() -> void: open_puzzle.emit(puzzle))
 		add_child(b)
 
@@ -162,10 +169,10 @@ func _place_plan() -> void:
 		return
 	var a := pic_point(Vector2(float(z["x"]), float(z["y"])))
 	var b := pic_point(Vector2(float(z["x"]) + float(z["w"]), float(z["y"]) + float(z["h"])))
-	# QA release-v14 С-5: between the subtitle strip at the top (explore_screen: 8 + BIG_TAP) and the bottom row of
-	#   buttons («Назад», «Проложить путь») — the plan shrinks (keeping its aspect) instead of going under them
+	# QA release-v14 С-5: below the subtitle strip at the top (explore_screen: 8 + BIG_TAP) and left of the action
+	#   button (right of the plate, mid-height) — the plan shrinks (keeping its aspect) instead of going under them
 	a.y = maxf(a.y, 8.0 + UiKit.BIG_TAP + 12.0)
-	b.y = minf(b.y, size.y - 24.0 - UiKit.BIG_TAP - 12.0)
+	b.x = minf(b.x, size.x - 24.0 - 280.0 - 12.0)
 	_plan.position = a
 	_plan.size = b - a
 
