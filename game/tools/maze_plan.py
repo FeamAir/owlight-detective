@@ -45,8 +45,8 @@ FORK_FILL = (244, 236, 214, 255)
 OFFSETS = (0.0, 0.32, -0.32, 0.6, -0.6, 0.9, -0.9)      # bend of a path, in grid units, perpendicular to it
 SIGN_AT = 0.42                      # sign centre: this far (grid units) from the fork along its path
 SIGN_R = 0.145                       # sign radius, grid units — on a roomy plan (easy, normal)
-SIGN_R_MAX = 0.17                    # … up to this on a dense one (hard), so that a sign stays readable:
-SIGN_MIN_PX = 30                     # radius in picture px wanted at least — on the puzzle screen (the picture fit
+SIGN_R_MAX = 0.18                    # … up to this on a dense one (hard), so that a sign stays readable:
+SIGN_MIN_PX = 33                     # radius in picture px wanted at least — on the puzzle screen (the picture fit
                                      # into ~936 × 476, ×0.53) ≥ 28 px across (QA zone 4: 22 px on hard before)
 
 
