@@ -1,6 +1,6 @@
 # Зона 5 «Утро дня 2: мастерская, солнечные часы, часовня» — тексты RU/EN
 
-Статус: **v0.2 (12.12.2026), сценарист, черновик.** v0.2 — по spec **v0.3**: строка чтения тени убрана; `DLG-MAZE-112`, `-114`, `LOGIC-MAZE-03`, `LOGIC-CHAP-01` — под три кольца; замок часовни — `DLG-MAZE-114`, сова у черты — `DLG-MAZE-113`; EN `WORK0-001` "discs"; документы `DOC-MAZE-GUARDS`, `DOC-CHAP-ALTAR`, `DOC-WORK-OWL`; раздел 13 — запрещённые слова для проверки сборки. v0.1 написана по `docs/levels/slice-05-spec.md` **v0.1** и решению директора 59 (`docs/00-brief.md`). Механика, ID узлов и значения берутся из spec. Если ID здесь и в spec разойдутся, ID берётся из spec, а текст отсюда. Новые ID перечислены в разделе 12.
+Статус: **v0.3 (12.12.2026), сценарист, черновик.** v0.3 — по сборке программиста: строки пера 4 (`item.feather4`, `.desc`, `nb.margin.feather4`, `DLG-CHAP-032`), метки мастеров `mark.*`, кочерга `DLG-LIV-110`; ответы — 0.4. v0.2 — по spec **v0.3**: строка чтения тени убрана; `DLG-MAZE-112`, `-114`, `LOGIC-MAZE-03`, `LOGIC-CHAP-01` — под три кольца; замок часовни — `DLG-MAZE-114`, сова у черты — `DLG-MAZE-113`; EN `WORK0-001` "discs"; документы `DOC-MAZE-GUARDS`, `DOC-CHAP-ALTAR`, `DOC-WORK-OWL`; раздел 13 — запрещённые слова для проверки сборки. v0.1 написана по `docs/levels/slice-05-spec.md` **v0.1** и решению директора 59 (`docs/00-brief.md`). Механика, ID узлов и значения берутся из spec. Если ID здесь и в spec разойдутся, ID берётся из spec, а текст отсюда. Новые ID перечислены в разделе 12.
 Опоры:
 - библия **v6.8**: 4 — Ида, Вельд; 5 — утро дня 2; 6.1; 6.2; 6.7 — F4; 7.2 — П09, П10, П25; 7.4 — локации 14, 16, 18; 9.1; 10; 13.1; 13.6; 13.10;
 - `docs/story/dialogue-style.md`;
@@ -73,6 +73,23 @@
 
 EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get back to work"), без сокращений.
 
+### 0.4. Ответы программисту по сборке зоны 5 (v0.3)
+
+1. **Перо 4 и перо 3.**
+   - Строки F4 — `item.feather4`, `.desc` (раздел 10), пометка `nb.margin.feather4` (7.1), реплика `DLG-CHAP-032` (4.2). Заглушки `strings_zone5_stub.yaml` заменить ими.
+   - Отдельного предмета для F3 в зоне 5 быть не должно — так верно. В зоне 4 пера не было. F3 «Шестерня» лежит в шкафу чертежей мастерской (`WORK-05`), а шкаф открывается в зоне 6/7 по каталогу Иды. `IT-FEATHER-3` заводится там. Значит, F4 приходит раньше F3. Это не ошибка, Клара это замечает (`DLG-CHAP-032`, `nb.margin.feather4`).
+   - Проверить в данных: слот «Совиный путь» показывает пропуск на месте третьего пера (F1, F2, —, F4), а не сдвигает F4 на третье место. Если `IT-OWLPATH` считает перья числом `{n}`, после зоны 5 будет «3», хотя четвёртое уже есть. Текст «Латунных перьев: {n}» при этом верен.
+2. **Метки мастеров.** 18 ключей `mark.*` (раздел 10, после печатки): все 9 знаков из `sign.*` × круг/квадрат, программист берёт нужные 8 по values. Строки готовые, без шаблона.
+3. **Цель «Чьей чашки нет в буфете?» (`S-05`, `Q-CUP`, зона 2).**
+   - Утром зоны 5 она висеть не должна. Новое событие не нужно. В данных уже стоит закрытие `S-05` по `solved.PZ-DIN-01`, а `Q-CUP` закрывается по `has_clue.CL-STUDY-CUP`.
+   - `PZ-DIN-01` обязательна: даёт ключ завода, без которого нет `HALL-01`, а в зоне 5 — `WORK-02`. Значит, в обычной игре к утру зоны 5 цель закрыта ещё в зоне 2.
+   - Если она висит, скорее всего, отладочный вход «Зона 5 (утро, после «Ночи 1»)» выдаёт `IT-CLOCK-KEY`, но не ставит `solved.PZ-DIN-01`. Тогда чинить стартовое состояние отладочного входа: отметить решёнными все обязательные головоломки зон 1–4. Условие цели трогать не надо.
+   - Если цель висит и в сквозной игре — это ошибка данных, сюжетного ответа тут нет.
+4. **Кочерга (`HS-POKER-AGAIN`).**
+   - `DLG-LIV-008` не годится: «Возьму — мало ли что в этом доме» — первая встреча с кочергой. Своя реплика — `DLG-LIV-110` (1.3).
+   - Место — у двери оранжереи, не у камина: в зоне 4 Клара оставила её там после `CONS-01`, туда же ведёт подсказка `WORK-06`. У камина её быть не может, подставка пуста (`DLG-LIV-008B`).
+   - Лучше своя маленькая точка на самой кочерге (VP-LIV-1, у низа двери, слой зоны 4), а не первое касание двери. Иначе игрок, который шёл в оранжерею, сначала получит кочергу и лишь потом пройдёт. Если отдельной точки не будет, текущая схема годится, но с `DLG-LIV-110`.
+
 ---
 
 ## 1. Утро (`EV-ZONE5-ENTER`)
@@ -107,6 +124,12 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 |---|---|---|---|---|
 | DLG-CORD-003 | гостиная, вступление в зоне 5 · ДОКТОР (thoughtful) | «Доброе утро, госпожа Вест. Об Аврелии ничего? Так-так… Я, знаете ли, тоже почти не спал.» | "Good morning, Miss West. No news of Aurelius? Well, well… I hardly slept myself, you know." | новый ID; заменяет `CORD-002` в зоне 5; «почти не спал» — без связи с «Ночью 1» |
 | DLG-JULB-020 | бильярдная, вступление в зоне 5 · ЮЛИАН (smile) | «Утро, госпожа Вест. Я всё ещё не играю. Даже сам с собой.» | "Morning, Miss West. Still not playing. Not even against myself." | новый ID |
+
+### 1.3. Гостиная — кочерга у двери оранжереи (`HS-POKER-AGAIN`)
+
+| ID | Контекст | RU | EN | Заметка |
+|---|---|---|---|---|
+| DLG-LIV-110 | VP-LIV-1, кочерга у двери оранжереи (слой зоны 4), взять снова · КЛАРА (мысли, calm) | «Кочерга так и стоит у двери оранжереи, где я её оставила. Заберу. Ещё пригодится.» | "The poker's still leaning by the orangery door, where I left it. I'll take it. It may come in handy again." | v0.3, новый ID; вместо `DLG-LIV-008` («Возьму — мало ли что…» — это первая встреча, в зоне 5 не годится); звучит один раз, вместе с выдачей `IT-POKER` |
 
 ---
 
@@ -188,6 +211,7 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | DLG-CHAP-031 | после `CHAP-03`, ниша открылась · surprised | «Плита под алтарём ушла в сторону. Перо… и печатка!» | "The slab under the altar slides aside. A feather… and a seal!" | новый ID; «Взять» |
 | DLG-CHAP-060 | после «Взять» · thoughtful | «Маятник в квадрате. Где-то я его уже видела…» | "A pendulum in a square. I've seen it somewhere before…" | если `KIT-02` не решена |
 | DLG-CHAP-060-K | то же, `KIT-02` решена · thoughtful | «Маятник в квадрате. В книге Марты — вместо имени.» | "A pendulum in a square. In Martha's book — instead of a name." | |
+| DLG-CHAP-032 | после «Взять», после `CHAP-060`/`-K`, перо легло в «Совиный путь» · thoughtful | «Перо четвёртое — со звездой. А третьего у меня нет. Пропустила? Или до него я ещё не дошла.» | "The fourth feather — with a star. But I don't have the third. Did I miss it? Or have I just not reached it yet?" | v0.3, новый ID; без места F3 (шкаф чертежей `WORK-05` — зона 6/7); звучит всегда, т. к. F3 в зоне 5 не взять |
 | DLG-CHAP-040 | доска · thoughtful | «Оскар Вельд. Тарн поставил ему доску — и сам написал слова.» | "Oscar Veld. Tarn put up a plaque to him — and wrote the words himself." | |
 | DLG-CHAP-041 | доска, после чтения · thoughtful | «"Его руки — в каждых моих часах". Это не простая благодарность.» | "'His hands are in every clock of mine.' That's more than simple gratitude." | новый ID; без «соавтор» |
 | DLG-CHAP-042 | доска, некролог не читан · thoughtful | «Оскар Вельд… О нём я где-то читала. В папке Тарна?» | "Oscar Veld… I've read about him somewhere. In Tarn's folder?" | |
@@ -284,6 +308,7 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | fact.ida.brooch | `IDAM-006` | Брошь — маятник в квадрате. «Просто брошь» | Brooch — a pendulum in a square. 'Just a brooch' | карандаш |
 | fact.veronica.guards | «Люди → Вероника», бонус колонны | В детстве первой прошла стражей лабиринта | As a child, the first to get past the maze guardians | «В.» уже известна по доске `CASE-02` |
 | nb.margin.workshop | `WORK-01` | Тарн звал меня сюда при дневном свете. Теперь понятно почему. | Tarn asked me here by daylight. Now I see why. | |
+| nb.margin.feather4 | `DOC-PATH-004` | Перо четвёртое — раньше третьего. Тарн считает шаги по-своему. | Feather four — before feather three. Tarn counts the steps his own way. | v0.3; ряд к `nb.margin.feather` (з. 2) и `nb.margin.feather2` (з. 3) |
 | nb.margin.seal | `CHAP-03` | Печатка и перо лежали вместе. «Наши метки» — чьи «наши»? | The seal and the feather lay together. 'Our marks' — whose? | |
 | nb.casepage.zone5 | страница дела, после `EV-ZONE5-END` | 16 октября, полдень. Мастерская открыта, часовня тоже. Четвёртое перо и печатка с маятником в квадрате. Тот же знак — на броши Иды. | 16 October, noon. The workshop is open, and the chapel too. The fourth feather, and a seal with a pendulum in a square. The same sign is on Ida's brooch. | |
 | snap.work_strip | `SNAP-WORK-STRIP` | Полоска со станка | The strip from the machine | |
@@ -468,6 +493,37 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | item.gnomon_spare.desc | осмотр | Латунный треугольник с квадратной пяткой. С верстака мастерской. | A brass triangle with a square heel. From the workshop bench. | |
 | item.weld_seal | сумка | Печатка | Seal | имя Вельда не в названии |
 | item.weld_seal.desc | осмотр | Латунная печатка, знак — маятник в квадрате. Из ниши под алтарём. | A brass seal, its sign a pendulum in a square. From the niche under the altar. | |
+| item.feather4 | сумка, слот «Совиный путь» | Латунное перо: четвёртое | Brass feather: the fourth | v0.3; = заглушка `strings_zone5_stub.yaml`, как `item.feather2` |
+| item.feather4.desc | осмотр | Четвёртое латунное перо Совиного пути. На нём звезда. Лежало в нише под алтарём часовни, рядом с печаткой. | The fourth brass feather of the Owl Path. A star is cut into it. It lay in the niche under the chapel altar, beside a seal. | v0.3; знак пера — звезда (spec, `CHAP-03` «Даёт»: F4 «Звезда») |
+
+**Метки мастеров (v0.3).** Метка — личный знак мастера, всегда «знак + рамка» (библия 9.1). Канон: Тарн — «Сова в круге», Вельд — «Маятник в квадрате». Подписи для экранов (табличка вариантов `CHAP-04` шаг 3, крупные планы, сумка). Ключ — `mark.<знак>_<рамка>`, знак — как в `sign.*`. Готовыми строками, а не шаблоном «{sign} в круге»: в других языках знак склоняется или меняет порядок. На Л в табличке 4 варианта, на Н и С — 16 (8 знаков × 2 рамки): какие 8 знаков — по values `mark_options`, ответ всегда `pendulum_square`. Имена мастеров в подписях не звучат: табличка не должна подсказывать.
+
+| Ключ | Где | RU | EN | Заметка |
+|---|---|---|---|---|
+| mark.owl_circle | метка Тарна | Сова в круге | Owl in a circle | дверь мастерской, перстень на фото |
+| mark.pendulum_square | метка Вельда | Маятник в квадрате | Pendulum in a square | ответ `CHAP-04`; печатка, брошь, книга Марты |
+| mark.owl_square | вариант | Сова в квадрате | Owl in a square | |
+| mark.pendulum_circle | вариант | Маятник в круге | Pendulum in a circle | |
+| mark.key_circle | вариант | Ключ в круге | Key in a circle | |
+| mark.key_square | вариант | Ключ в квадрате | Key in a square | |
+| mark.gear_circle | вариант | Шестерня в круге | Gear in a circle | |
+| mark.gear_square | вариант | Шестерня в квадрате | Gear in a square | |
+| mark.moon_circle | вариант | Луна в круге | Moon in a circle | |
+| mark.moon_square | вариант | Луна в квадрате | Moon in a square | |
+| mark.feather_circle | вариант | Перо в круге | Feather in a circle | |
+| mark.feather_square | вариант | Перо в квадрате | Feather in a square | |
+| mark.star_circle | вариант | Звезда в круге | Star in a circle | |
+| mark.star_square | вариант | Звезда в квадрате | Star in a square | |
+| mark.wave_circle | вариант | Волна в круге | Wave in a circle | |
+| mark.wave_square | вариант | Волна в квадрате | Wave in a square | |
+| mark.lantern_circle | вариант | Фонарь в круге | Lantern in a circle | |
+| mark.lantern_square | вариант | Фонарь в квадрате | Lantern in a square | |
+| mark.title | заголовок таблички `CHAP-04` | Метка | Mark | короче, чем `pz.chap04.step3`; по желанию |
+
+**Прочие строки интерфейса зоны 5.**
+
+| Ключ | Где | RU | EN | Заметка |
+|---|---|---|---|---|
 | loc.work | карта | Мастерская | Workshop | = `room.workshop` |
 | loc.chap | карта | Часовня | Chapel | = `room.chapel` |
 | room.workshop | подпись комнаты | Мастерская | Workshop | |
@@ -563,7 +619,9 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
     - логика: `LOGIC-MAZE-02-E`, `LOGIC-MAZE-03-E`;
     - реакции на ошибку: все `FB-*-E`;
     - подсказки: `HINT-NAV-GNOMON-*`, `HINT-NAV-MAZE02-P1`, `HINT-NAV-CHAP01-P2` (v0.2);
-    - строки: `doc.maze.guards.title`, `doc.chap.altar.title`, `snap.maze_dial` (v0.2).
+    - строки: `doc.maze.guards.title`, `doc.chap.altar.title`, `snap.maze_dial` (v0.2);
+    - v0.3: `DLG-CHAP-032`, `DLG-LIV-110`, `nb.margin.feather4`, `item.feather4`, `item.feather4.desc`, `mark.*` (18 + `mark.title`).
+14. **Точка кочерги (v0.3).** Предлагаю отдельную точку `HS-POKER-AGAIN` на кочерге у двери оранжереи (VP-LIV-1), а не первое касание двери (см. 0.4, п. 4).
 11. **Эскиз совы (LL-1).** В 5.2 нет точки «ящик верстака». Если она будет, эскиз — силуэт без донца и без знаков (правило 5.7: знаки в мастерской только на перечисленных вещах).
 12. **Ида и знаки.** Ида знает код двери мастерской (видела днём). Это канон для зоны 6: признание может это подтвердить. В зоне 5 об этом ни слова.
 13. **Встреча с Идой.** Спрайт стоит у прохода к калитке (между В и Ю). Тогда реплика «у прохода» верна. Если стоит у прохода к часовне — `DLG-IDAM-001` годится и так.
