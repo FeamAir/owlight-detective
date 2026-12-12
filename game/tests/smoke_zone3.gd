@@ -106,9 +106,24 @@ func _value_layers_everywhere(ex: Node) -> void:
 			_expect(v.find_child("ValueLayer", true, false) != null, "snapshot %s (%s) draws its value layers" % [sn, a2])
 			await _shot("snap_" + sn)
 			seen[a2] = true
+	# zone 5: the close-ups of touch zones (any state) draw the layers in their own layer (CloseupScreen._draw_layer)
+	for hs2: String in _g.data.raw.get("hotspots", {}):
+		var act: Dictionary = _g.data.hotspot(hs2).get("action", {})
+		var cas: Array = [act.get("asset", "")]
+		for stt in act.get("states", []):
+			cas.append(stt.get("asset", ""))
+		for a4 in cas:
+			if str(a4) in assets and not seen.has(str(a4)):
+				await _close_all(ex)
+				var cu: Node = load("res://scripts/ui/closeup_screen.gd").new().setup(str(a4), "", hs2)
+				ex._open(cu)
+				await _frames(4)
+				_expect(cu.is_inside_tree() and vl.has_layer(str(a4)), "close-up %s (%s) draws its value layers" % [hs2, a4])
+				await _shot("cu_" + str(a4))
+				seen[str(a4)] = true
 	await _close_all(ex)
 	for a3 in assets:
-		_expect(seen.has(a3), "value layers of %s are shown by some card or snapshot" % a3)
+		_expect(seen.has(a3), "value layers of %s are shown by some card, snapshot or close-up" % a3)
 
 
 func _move(ex: Node, vp: String) -> void:
