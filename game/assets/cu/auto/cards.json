@@ -15,7 +15,7 @@
  },
  "HS-CONS-BENCH": {
   "pano": "pan_cons_n1_day",
-  "pano_sha1": "c82bee2fae6ca8fba656e7f5b6c7c7138b992386",
+  "pano_sha1": "9e365533bd19acc3136f7face774733a5645ed0f",
   "spec": {
    "h": 960,
    "pitch": -25.1,
@@ -29,7 +29,7 @@
  },
  "HS-CONS-OUTDOOR": {
   "pano": "pan_cons_n1_day",
-  "pano_sha1": "c82bee2fae6ca8fba656e7f5b6c7c7138b992386",
+  "pano_sha1": "9e365533bd19acc3136f7face774733a5645ed0f",
   "spec": {
    "h": 960,
    "pitch": -9.5,
@@ -43,7 +43,7 @@
  },
  "HS-CONS-PUMP": {
   "pano": "pan_cons_n1_day",
-  "pano_sha1": "c82bee2fae6ca8fba656e7f5b6c7c7138b992386",
+  "pano_sha1": "9e365533bd19acc3136f7face774733a5645ed0f",
   "spec": {
    "h": 960,
    "pitch": -18.8,
@@ -71,7 +71,7 @@
  },
  "HS-DOC-WINDOW": {
   "pano": "pan_doc_n1_day",
-  "pano_sha1": "d2826fbc1c1fefec3c2ebe21914613830c0f2977",
+  "pano_sha1": "8f9394fcf0c0e5fb4866de90ab3bee3b2de49e84",
   "spec": {
    "h": 960,
    "pitch": 4.4,
@@ -141,7 +141,7 @@
  },
  "HS-MAZE-CHAPEL": {
   "pano": "pan_maze_c_dusk",
-  "pano_sha1": "d4511aaa6b6f6ffc0f0f8b876f05cc25111136ef",
+  "pano_sha1": "ba242a6048b3c5cfd4cb108dfb1f5d741004dd7e",
   "spec": {
    "h": 960,
    "pitch": 1.3,
@@ -155,7 +155,7 @@
  },
  "HS-MAZE-DIAL": {
   "pano": "pan_maze_c_dusk",
-  "pano_sha1": "d4511aaa6b6f6ffc0f0f8b876f05cc25111136ef",
+  "pano_sha1": "ba242a6048b3c5cfd4cb108dfb1f5d741004dd7e",
   "spec": {
    "h": 960,
    "pitch": -22.9,
@@ -169,7 +169,7 @@
  },
  "HS-MAZE-STATUES": {
   "pano": "pan_maze_c_dusk",
-  "pano_sha1": "d4511aaa6b6f6ffc0f0f8b876f05cc25111136ef",
+  "pano_sha1": "ba242a6048b3c5cfd4cb108dfb1f5d741004dd7e",
   "spec": {
    "h": 960,
    "pitch": 0.5,
