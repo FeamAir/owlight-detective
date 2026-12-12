@@ -41,8 +41,8 @@
 RU: «Чернила или карандаш? „Вдове нужны были деньги“. Чем бы вы это записали — и почему? Ответ завтра.»
 
 ## Ответ (вс 27.12, ответом на закреплённый комментарий, EN)
-`Pencil. The pawn ticket proves she pawned the coat the day before the fire. It doesn't prove why. Facts go in ink; reasons stay in pencil until someone shows them.`
-RU: «Карандашом. Квитанция доказывает, что она заложила шубу за день до пожара. Почему — она не доказывает. Факты — чернилами; причины — карандашом, пока их не покажут.»
+`Pencil. The pawn ticket proves she pawned the coat the day before the fire. It proves she wanted cash that day. Not that she needed it — or why. Facts go in ink; reasons stay in pencil.`
+RU: «Карандашом. Квитанция доказывает, что она заложила шубу за день до пожара. Что в тот день ей нужны были наличные — да. Что деньги были нужны по-настоящему и зачем — нет. Факты — чернилами; причины — карандашом.»
 
 ## Обложка
 Шаблон **CLARA'S NOTEBOOK**. Заголовок: **INK = FACTS · PENCIL = THEORIES**. Картинка: разворот блокнота, слева строки чернилами, справа карандашом, одна зачёркнута.
