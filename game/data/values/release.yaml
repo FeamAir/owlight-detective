@@ -1092,14 +1092,20 @@ PZ-WORK-03:   # шифр Тарна: 1–7 — число знака, 11 — п�
   easy:   { strip: [2, 4, 1, 3, 12], dial_face: numerals_all, wheels: 4, answer: [key, moon, owl, gear], check: each }
   normal: { strip: [6, 3, 11, 7, 1, 12], dial_face: marks_quarters, wheels: 5, answer: [pendulum, gear, gear, star, owl], check: end }
   hard:   { strip: [5, 2, 11, 6, 4, 11, 12], dial_face: ticks_only, wheels: 6, answer: [feather, key, key, pendulum, moon, moon], check: end }
+SNAP-HALL-PAINTING:   # LL-2 релиз (slice-05-spec v0.4 6.8a п. 6): луна, сова, глаз — как на картине (те же, что в test);
+  #   звёзды — слой painting_stars поверх картины, свои позиции. Доли полотна, x слева направо, y сверху вниз.
+  all: { stars: 7, moon: { phase: full, pos: upper_left }, owl_gaze: viewer,
+         star_pos: { s1: [0.46, 0.20], s2: [0.80, 0.36], s3: [0.12, 0.42], s4: [0.90, 0.20], s5: [0.76, 0.10], s6: [0.40, 0.06], s7: [0.36, 0.40] },
+         eye: [0.61, 0.31] }
 PZ-CHAP-02:   # звёзды — позиции LL-2 (SNAP-HALL-PAINTING.all.star_pos, те же ключи); блик звезды → знак плиты
   all:
     stars_from: SNAP-HALL-PAINTING
     glint: { s1: pendulum, s2: gear, s3: key, s4: owl, s5: star, s6: moon, s7: wave }
     slabs: [moon, gear, owl, star, wave, key, pendulum, feather]
-  easy:   { line: [s3, s6, s2, s4], mirror_grid: [4, 3], line_visible: from_start, numbered_marks: true }
-  normal: { line: [s3, s6, s2, s4, s7], mirror_grid: [5, 4], line_visible: after_eye, numbered_marks: false }
-  hard:   { line: [s3, s6, s2, s4, s7, s1, s5], mirror_grid: [6, 5], line_visible: after_eye, numbered_marks: false }
+  # v0.4 6.8a п. 6: линия под релизные звёзды — без самопересечений, не ближе 0,04 к звёздам вне линии
+  easy:   { line: [s7, s3, s6, s1], mirror_grid: [4, 3], line_visible: from_start, numbered_marks: true }
+  normal: { line: [s7, s3, s6, s1, s2], mirror_grid: [5, 4], line_visible: after_eye, numbered_marks: false }
+  hard:   { line: [s7, s3, s6, s1, s2, s5, s4], mirror_grid: [6, 5], line_visible: after_eye, numbered_marks: false }
 PZ-CHAP-04:   # фото «Мастерская, 1901»: фигуры f1…; варианты знака лацкана (знак_круг / знак_квадрат)
   all: { answer_mark: pendulum_square }
   easy:   { figures: 4, tarn: f1, weld: f3, mark_options: [star_square, key_circle, pendulum_square, owl_circle] }
@@ -1116,6 +1122,7 @@ PZ-MAZE-03:   # стороны — signs.yaml; тень NW — арт (утро)
   all: { shadow: NW, shadow_axis_tol_deg: 10, shadow_max_width_deg: 20 }
   easy:
     plugs_to_place: [owl, gear, feather, star]
+    plugs_seated: [key, moon, pendulum, wave]      # v0.4: с начала в своих отверстиях, не вынимаются
     owl_mark_at_noon: true
     glint_on_shadow: true
     check_plugs: each
@@ -1138,13 +1145,14 @@ PZ-MAZE-03:   # стороны — signs.yaml; тень NW — арт (утро)
     answer: [key, feather, wave]
 PZ-CHAP-01:   # код — PZ-MAZE-03.<lvl>.answer [inner, middle, outer] (сквозной ключ)
   all: { rings: 3, code_from: PZ-MAZE-03.answer, order: [inner, middle, outer] }
-  easy: { check: each }
-  normal: { check: end }
-  hard: { check: end }
+  # start (v0.4): знак под чертой у каждого кольца при первом показе [inner, middle, outer]; ≠ ответу по каждому кольцу
+  easy: { check: each, start: [star, key, owl] }
+  normal: { check: end, start: [star, key, owl] }
+  hard: { check: end, start: [moon, gear, owl] }
 PZ-CHAP-03:   # ответ — блики звёзд по линии от глаза совы (PZ-CHAP-02 glint по line)
-  easy:   { answer: [key, moon, gear, owl], check: each }
-  normal: { answer: [key, moon, gear, owl, wave], check: end }
-  hard:   { answer: [key, moon, gear, owl, wave, pendulum, star], check: end }
+  easy:   { answer: [wave, key, moon, pendulum], check: each }
+  normal: { answer: [wave, key, moon, pendulum, gear], check: end }
+  hard:   { answer: [wave, key, moon, pendulum, gear, star, owl], check: end }
 EV-ZONE5-ENTER:   # сюжетный час: часы холла бьют девять (в release то же)
   all: { clock: '09:00' }
 EV-ZONE5-END:     # сюжетный час: часы бьют двенадцать (в release то же)

@@ -142,13 +142,11 @@ static func maze02_warm(data: GameData, v: Dictionary, pos: Dictionary) -> Array
 
 # ------------------------------------------------------------ MAZE-03 (6.6): the sundial
 
-## The plugs sitting already (easy: the signs not in plugs_to_place) — {hole index: sign}.
+## The plugs sitting from the start, fixed (values plugs_seated, v0.4 — easy) — {hole index: sign}.
 static func maze03_seated(data: GameData, v: Dictionary) -> Dictionary:
 	var out := {}
-	var plugs: Array = v.get("plugs_to_place", [])
-	for s in SIGNS:
-		if not plugs.has(s):
-			out[side_of(data, s)] = s
+	for s in v.get("plugs_seated", []):
+		out[side_of(data, str(s))] = str(s)
 	return out
 
 
@@ -192,6 +190,11 @@ static func chap01_code(data: GameData, level: String) -> Array:
 	return Array(data.values(parts[0], level).get(parts[1], []))
 
 
+## The signs under the line when the lock is first shown, [inner, middle, outer] (values start, v0.4 — never the code).
+static func chap01_start(data: GameData, level: String) -> Array:
+	return Array(data.values("PZ-CHAP-01", level).get("start", []))
+
+
 ## rings: the signs under the engraved line, [inner, middle, outer].
 static func chap01_check(data: GameData, level: String, rings: Array) -> Dictionary:
 	var v := data.values("PZ-CHAP-01", level)
@@ -222,10 +225,17 @@ static func chap02_cells(data: GameData, level: String) -> Dictionary:
 	return out
 
 
+## The sky of the composition (slice-05-spec v0.4 6.8a п. 4): x0, y0, x1, y1 in fractions of the canvas, y down.
+## The mirror's grid lies over it — the stars and the owl's eye are all there (tools/zone5_data.py chap02_cell).
+const SKY := [0.05, 0.04, 0.95, 0.48]
+
+
 static func _cell(pos: Array, grid: Array) -> Vector2i:
 	var cols := int(grid[0])
 	var rows := int(grid[1])
-	return Vector2i(mini(cols - 1, int(float(pos[0]) * cols)), mini(rows - 1, int(float(pos[1]) * rows)))
+	var x := (float(pos[0]) - SKY[0]) / (SKY[2] - SKY[0])
+	var y := (float(pos[1]) - SKY[1]) / (SKY[3] - SKY[1])
+	return Vector2i(clampi(int(x * cols), 0, cols - 1), clampi(int(y * rows), 0, rows - 1))
 
 
 ## What the spot lights at mirror cell c: "eye", a star id or "".

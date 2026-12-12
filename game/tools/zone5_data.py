@@ -15,8 +15,11 @@ values of both profiles):
   maze02_targets(v, signs)      → each statue's target side index (the side of its pedestal's sign, 0 N … 7 NW)
   maze02_solve(v, signs)        → all turn vectors (mod 8) that bring the statues from start to target through the
                                   links — must be exactly one (11.2 п. 4)
-  maze03_placements(v, signs)   → 6.12a п. 1: every placement of the level's plugs where each plug sits in the hole of
-                                  its sign's side (the owl on the noon line = N); decoys have no side → rejected
+  maze03_placements(v, signs)   → 6.12a п. 1: plugs_seated in their holes, then every placement of plugs_to_place
+                                  where each plug sits in the hole of its sign's side (the owl on the noon line = N);
+                                  decoys have no side → rejected
+  painting_* / chap02_line_*    → 6.8a п. 4, 7: the stars of LL-2 in the sky of the hall painting, the lead line from
+                                  the owl's eye without self-crossing and clear of the stars off the line
   maze03_wave_by_exclusion(...) → 6.12a п. 2: the hole left when the 7 signs with a known side are placed
   maze03_code(v, outer)         → 6.12a п. 3: (inner[s], middle[s], outer[s]) under the shadow
   chap01_code(vals, lvl)        → the lock's code = PZ-MAZE-03.answer, order inner, middle, outer (6.12a п. 5)
@@ -114,8 +117,11 @@ def chap02_stars(all_vals: dict, v: dict, lvl: str) -> tuple[dict, list]:
 
 
 def chap02_cell(pos: list, grid: list) -> tuple[int, int]:
+    """The mirror's grid lies over the sky of the composition (SKY, 6.8a п. 4) — where the stars and the eye are."""
     cols, rows = int(grid[0]), int(grid[1])
-    return min(cols - 1, int(float(pos[0]) * cols)), min(rows - 1, int(float(pos[1]) * rows))
+    x = (float(pos[0]) - SKY[0]) / (SKY[2] - SKY[0])
+    y = (float(pos[1]) - SKY[1]) / (SKY[3] - SKY[1])
+    return min(cols - 1, max(0, int(x * cols))), min(rows - 1, max(0, int(y * rows)))
 
 
 def chap02_cells(all_vals: dict, v: dict, lvl: str) -> dict[str, tuple[int, int]]:
@@ -130,6 +136,73 @@ def chap02_cells(all_vals: dict, v: dict, lvl: str) -> dict[str, tuple[int, int]
 def chap02_slab_order(v: dict) -> list[str]:
     g = v.get("glint") or {}
     return [str(g.get(s)) for s in v.get("line") or []]
+
+
+# 6.8a п. 4: where a star may stand on the hall painting (fractions of the canvas, y down)
+SKY = (0.05, 0.04, 0.95, 0.48)
+MOON_BOX = (0.12, 0.02, 0.32, 0.27)
+OWL_BOX = (0.53, 0.22, 0.70, 0.50)
+STAR_MIN_GAP = 0.08
+LINE_CLEARANCE = 0.04
+
+
+def _inside(p, box) -> bool:
+    return box[0] <= p[0] <= box[2] and box[1] <= p[1] <= box[3]
+
+
+def painting_star_faults(stars: dict) -> list[str]:
+    out = []
+    for sid, p in sorted(stars.items()):
+        if not _inside(p, SKY):
+            out.append(f"{sid} {p} is not in the sky {SKY}")
+        if _inside(p, MOON_BOX):
+            out.append(f"{sid} {p} is on the moon {MOON_BOX}")
+        if _inside(p, OWL_BOX):
+            out.append(f"{sid} {p} is on the owl {OWL_BOX}")
+    ids = sorted(stars)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            if _dist(stars[a], stars[b]) < STAR_MIN_GAP:
+                out.append(f"{a} and {b} closer than {STAR_MIN_GAP}")
+    return out
+
+
+def _dist(a, b) -> float:
+    return ((float(a[0]) - float(b[0])) ** 2 + (float(a[1]) - float(b[1])) ** 2) ** 0.5
+
+
+def _seg_dist(p, a, b) -> float:
+    ax, ay, bx, by, px, py = float(a[0]), float(a[1]), float(b[0]), float(b[1]), float(p[0]), float(p[1])
+    dx, dy = bx - ax, by - ay
+    L = dx * dx + dy * dy
+    t = 0.0 if L == 0 else max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / L))
+    return _dist(p, (ax + t * dx, ay + t * dy))
+
+
+def _cross(a, b, c, d) -> bool:
+    """Segments ab and cd cross (proper crossing; touching ends do not count)."""
+    def o(p, q, r):
+        return (float(q[0]) - float(p[0])) * (float(r[1]) - float(p[1])) - \
+               (float(q[1]) - float(p[1])) * (float(r[0]) - float(p[0]))
+    return o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0
+
+
+def chap02_line_faults(stars: dict, eye: list, line: list) -> list[str]:
+    """6.8a п. 7: the line eye → line[0] → … has no self-crossing and passes no nearer than 0.04 to a star off it."""
+    pts = [eye] + [stars[s] for s in line if s in stars]
+    segs = list(zip(pts, pts[1:]))
+    out = []
+    for i in range(len(segs)):
+        for j in range(i + 2, len(segs)):
+            if _cross(*segs[i], *segs[j]):
+                out.append(f"segments {i + 1} and {j + 1} cross")
+    for sid, p in sorted(stars.items()):
+        if sid in line:
+            continue
+        near = min((_seg_dist(p, a, b) for a, b in segs), default=9)
+        if near < LINE_CLEARANCE:
+            out.append(f"the line passes {near:.3f} from {sid} (off the line; ≥ {LINE_CLEARANCE})")
+    return out
 
 
 def chap04_options(v: dict, signs: list[dict]) -> list[str]:
@@ -180,7 +253,7 @@ def maze03_placements(v: dict, signs: list[dict]) -> list[dict[int, str]]:
     """6.12a п. 1 — backtracking over the holes: a plug goes only where its side is (a decoy has none → nowhere)."""
     sd = side_of(signs)
     plugs = list(v.get("plugs_to_place") or []) + list(v.get("decoys") or [])
-    seated = {sd[x]: x for x in sd if x not in plugs}          # easy: the other plugs already sit in their holes
+    seated = {sd[x]: x for x in v.get("plugs_seated") or [] if x in sd}   # v0.4: an explicit list (easy)
     need = 8 - len(seated)
     found: list[dict[int, str]] = []
 
@@ -239,17 +312,32 @@ def _contains(seq: list, sub: list) -> bool:
     return any(seq[i:i + len(sub)] == sub for i in range(len(seq) - len(sub) + 1))
 
 
+def _triples(seq: list) -> set:
+    return {tuple(seq[i:i + 3]) for i in range(len(seq) - 2)}
+
+
+def code_clash(code: list, other: list) -> str:
+    """11.2 п. 11 (v0.4): codes of one length are not equal; no common run of three (for a 3-sign code — the whole
+    code inside the other sequence)."""
+    if len(code) == len(other) and list(code) == list(other):
+        return "equal"
+    common = _triples(code) & _triples(other)
+    return f"common run {list(sorted(common)[0])}" if common else ""
+
+
 def check_codes(d, rep, prof, vals, signs: list[dict]) -> None:
-    """11.2 п. 11: the sign codes of zone 5 never run as a sequence inside the codes of zones 1–4 (nor they in it)."""
+    """11.2 п. 11 (v0.4): the sign codes of zone 5 (WORK-03, CHAP-01 = MAZE-03 code, CHAP-03, MAZE-02 pedestals)
+    against every sign sequence of zones 1–4 in the values (codes, payloads, the fountain, pillars, LL-1 …)."""
     ids = {str(s["id"]) for s in signs}
     seqs = _sign_seqs(vals, ids)
     mine = {k: s for k, s in seqs.items() if k.split(".")[0] in ZONE5_PUZZLES and k.endswith((".answer", ".pedestals"))}
     for k, s in mine.items():
         for k2, s2 in seqs.items():
-            if k2.split(".")[0] in ZONE5_PUZZLES or len(s2) > 8:
+            if k2.split(".")[0] in ZONE5_PUZZLES:
                 continue
-            if _contains(s2, s) or _contains(s, s2):
-                rep.err(f"values/{prof}.yaml: {k} {s} runs inside {k2} {s2} as a sequence (spec 11.2 п. 11)")
+            why = code_clash(s, s2)
+            if why:
+                rep.err(f"values/{prof}.yaml: {k} {s} vs {k2} {s2}: {why} (spec 11.2 п. 11)")
 
 
 def check_work01(d, rep, prof, vals, signs) -> None:
@@ -304,6 +392,10 @@ def check_chap02(d, rep, prof, vals, signs) -> None:
         line = list(v.get("line") or [])
         if len(set(line)) != len(line) or any(s not in stars for s in line):
             rep.err(f"{w}.line {line}: stars of the window, no repeats")
+        for f in painting_star_faults(stars):
+            rep.err(f"values/{prof}.yaml {src}.star_pos: {f} (6.8a п. 4)")
+        for f in chap02_line_faults(stars, eye, line):
+            rep.err(f"{w}.line {line}: {f} (6.8a п. 7)")
         want = {"easy": 4, "normal": 5, "hard": 7}[lvl]
         if len(line) != want:
             rep.err(f"{w}.line: {len(line)} stars, spec 6.8 — {want}")
@@ -384,7 +476,10 @@ def check_maze03(d, rep, prof, vals, signs) -> None:
         want = {"easy": 4, "normal": 8, "hard": 8}[lvl]
         if len(v.get("plugs_to_place") or []) != want:
             rep.err(f"{w}.plugs_to_place: {len(v.get('plugs_to_place') or [])} plugs, spec 6.6 — {want}")
-        if lvl == "easy" and "wave" in (v.get("plugs_to_place") or []):
+        seat, put = list(v.get("plugs_seated") or []), list(v.get("plugs_to_place") or [])
+        if set(seat) & set(put) or sorted(seat + put) != sorted(ids):
+            rep.err(f"{w}: plugs_seated {seat} ∪ plugs_to_place {put} — the 8 signs, no overlap (6.12a п. 1, v0.4)")
+        if lvl == "easy" and "wave" in put:
             rep.err(f"{w}: the Wave sits already on Л (6.12a п. 1)")
         pl = maze03_placements(v, signs)
         if len(pl) != 1:
@@ -424,6 +519,51 @@ def check_maze03(d, rep, prof, vals, signs) -> None:
             rep.err(f"values/{prof}.yaml {pid}: refers to PZ-MAZE-03 — the rings stay hidden before stage 2 (6.12a п. 4)")
 
 
+# 6.12a п. 4 (v0.4): the texts that must not give away the rings — lines / string keys by pattern
+HIDDEN_TEXT_IDS = (r"DLG-MAZE-1\d*", r"DLG-CHAP-0\d*", r"HINT-NAV-MAZE03-.*", r"HINT-NAV-CHAP01-.*", r"FB-MAZE03-.*",
+                   r"FB-CHAP01-.*", r"LOGIC-MAZE-03", r"LOGIC-CHAP-01", r"doc\.maze\..*", r"doc\.work\..*",
+                   r"doc\.chap\..*", r"doc\.path004.*", r"card\.cl_chapel_code.*", r"nb\.clue\.cl_chapel_code\..*",
+                   r"card\.cl_signs.*", r"nb\.clue\.cl_signs.*", r"goal\.g17", r"q\.gnomon", r"q\.chapel",
+                   r"snap\.(maze|work|chap)_.*", r"snap\.painting.*")
+NW_WORDS = {"ru": r"северо-?запад\w*|\bСЗ\b", "en": r"north-?west\w*|\bNW\b"}
+
+
+def _name_re(name: str) -> str:
+    """A sign's name in any case form: «Луна» → «Лун» + up to 3 letters, «Ключ» → «Ключ» + up to 3."""
+    stem = name[:-1] if len(name) > 3 and name[-1].lower() in "аяоеыиуюь" else name
+    return r"\b" + re.escape(stem) + r"\w{0,3}\b"
+
+
+def hidden_ring_hits(text: str, lang: str, code: list[str], names: dict) -> str:
+    """«Contains» (6.12a п. 4): the whole code, or a sign of the inner / middle ring next to the NW sector."""
+    fl = re.IGNORECASE | re.UNICODE
+    has = [bool(re.search(_name_re(names.get((c, lang), c)), text, fl)) for c in code]
+    if all(has):
+        return f"names the whole code {code}"
+    if re.search(NW_WORDS[lang], text, fl) and (has[0] or has[1]):
+        return f"ties a ring sign of {code[:2]} to the NW sector"
+    return ""
+
+
+def check_rings_hidden(d, rep, prof, vals, signs) -> None:
+    st = d.get("strings") or {}
+    names = {(str(s["id"]), lang): str((st.get(f"sign.{s['id']}") or {}).get(lang) or s["id"])
+             for s in signs for lang in ("ru", "en")}
+    pats = [re.compile(x + "$") for x in HIDDEN_TEXT_IDS]
+    texts = [(k, lang, str(ln.get(f"text_{lang}") or "")) for k, ln in (d.get("lines") or {}).items()
+             for lang in ("ru", "en") if any(pt.match(k) for pt in pats)]
+    texts += [(k, lang, str(v.get(lang) or "")) for k, v in st.items() if isinstance(v, dict)
+              for lang in ("ru", "en") if any(pt.match(k) for pt in pats)]
+    for lvl in LEVELS:
+        code = chap01_code(vals, lvl)
+        if len(code) != 3:
+            continue
+        for k, lang, t in texts:
+            why = hidden_ring_hits(t, lang, code, names)
+            if why:
+                rep.err(f"{k}.{lang} ({prof} {lvl}): {why} — the rings stay hidden before MAZE-03 stage 2 (6.12a п. 4)")
+
+
 def check_chap01(d, rep, prof, vals, signs) -> None:
     ids = {str(s["id"]) for s in signs}
     seqs = _sign_seqs(vals, ids)
@@ -440,10 +580,17 @@ def check_chap01(d, rep, prof, vals, signs) -> None:
         if v.get("check") not in ("each", "end") or (lvl == "easy") != (v.get("check") == "each"):
             rep.err(f"{w}.check: Л each, Н/С end (6.7)")
         for k2, s2 in seqs.items():
-            if k2.split(".")[0] in ZONE5_PUZZLES or len(s2) > 8:
+            if k2.split(".")[0] in ZONE5_PUZZLES:
                 continue
-            if _contains(s2, code):
-                rep.err(f"{w}: the code {code} runs inside {k2} {s2} as a sequence (6.12a п. 5)")
+            why = code_clash(code, s2)
+            if why:
+                rep.err(f"{w}: the code {code} vs {k2} {s2}: {why} (6.12a п. 5, 11.2 п. 11)")
+        st = list(v.get("start") or [])
+        if len(st) != 3 or any(x not in ids for x in st):
+            rep.err(f"{w}.start {st}: the sign under the line of each ring at first sight, 3 signs (v0.4)")
+        elif any(a == b for a, b in zip(st, code)):
+            rep.err(f"{w}.start {st}: a ring starts on its answer {code} — the code would be read off the door "
+                    f"(6.12a п. 4)")
 
 
 def check_chap03(d, rep, prof, vals, signs) -> None:
@@ -557,6 +704,7 @@ def check(d: dict, rep, check_line=None) -> dict:
         check_maze02(d, rep, prof, vals, signs, test_vals)
         check_maze03(d, rep, prof, vals, signs)
         check_chap01(d, rep, prof, vals, signs)
+        check_rings_hidden(d, rep, prof, vals, signs)
         check_chap02(d, rep, prof, vals, signs)
         check_chap03(d, rep, prof, vals, signs)
         check_chap04(d, rep, prof, vals, signs)

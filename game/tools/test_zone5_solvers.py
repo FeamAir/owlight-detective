@@ -59,8 +59,9 @@ class SpecExamples(unittest.TestCase):
 
     def test_chap02_cells_and_order(self):
         v = {"mirror_grid": [4, 3], "line": ["s2", "s1"], "glint": {"s1": "moon", "s2": "owl"}, "stars_from": "P"}
-        vals = {"P": {"all": {"star_pos": {"s1": [0.35, 0.5], "s2": [0.1, 0.15]}, "eye": [0.1, 0.85]}}}
-        self.assertEqual(z5.chap02_cells(vals, v, "easy"), {"eye": (0, 2), "s1": (1, 1), "s2": (0, 0)})
+        # the grid lies over the sky x 0.05…0.95, y 0.04…0.48 (6.8a п. 4): 4 × 3 cells of 0.225 × 0.147
+        vals = {"P": {"all": {"star_pos": {"s1": [0.35, 0.25], "s2": [0.1, 0.1]}, "eye": [0.61, 0.31]}}}
+        self.assertEqual(z5.chap02_cells(vals, v, "easy"), {"eye": (2, 1), "s1": (1, 1), "s2": (0, 0)})
         self.assertEqual(z5.chap02_slab_order(v), ["owl", "moon"])
 
     def test_chap04_space(self):
@@ -96,16 +97,17 @@ class SpecExamples(unittest.TestCase):
         self.assertEqual(pl[0][7], "wave")
         self.assertEqual(z5.maze03_code(v, pl[0]), ["moon", "pendulum", "wave"])
         self.assertEqual(z5.maze03_wave_by_exclusion(SIGNS), [7])
-        # Л: four seated (key, moon, pendulum, wave), four to place
-        pl = z5.maze03_placements({"plugs_to_place": ["owl", "gear", "feather", "star"]}, SIGNS)
+        # Л: four seated (key, moon, pendulum, wave — values plugs_seated, v0.4), four to place
+        pl = z5.maze03_placements({"plugs_to_place": ["owl", "gear", "feather", "star"],
+                                   "plugs_seated": ["key", "moon", "pendulum", "wave"]}, SIGNS)
         self.assertEqual(len(pl), 1)
         self.assertEqual(sorted(pl[0].values()), sorted(all8))
         # С: the two masters' marks have no side — never placed
         pl = z5.maze03_placements({"plugs_to_place": all8, "decoys": ["owl_circle", "pendulum_square"]}, SIGNS)
         self.assertEqual(len(pl), 1)
         self.assertNotIn("owl_circle", pl[0].values())
-        # signs missing from plugs_to_place sit already (Л): seated + placed = the 8 holes
-        self.assertEqual(len(z5.maze03_placements({"plugs_to_place": []}, SIGNS)), 1)
+        # v0.4: nothing is seated unless listed — four plugs alone never fill the eight holes
+        self.assertEqual(z5.maze03_placements({"plugs_to_place": ["owl", "gear", "feather", "star"]}, SIGNS), [])
 
     def test_maze03_checks_catch_bad_values(self):
         vals = _profile("test")
@@ -139,6 +141,49 @@ class SpecExamples(unittest.TestCase):
         rep = _Rep()
         z5.check_maze02({}, rep, "test", bad, SIGNS, vals)
         self.assertTrue(any("Wave" in e for e in rep.errors))
+
+    def test_code_clash_v04(self):
+        # 11.2 п. 11 v0.4: equal codes, a common run of three, a 3-sign code inside a longer sequence
+        self.assertEqual(z5.code_clash(["a", "b", "c"], ["a", "b", "c"]), "equal")
+        self.assertTrue(z5.code_clash(["key", "moon", "owl", "gear"], ["key", "moon", "owl", "wave"]))
+        self.assertTrue(z5.code_clash(["moon", "owl", "wave"], ["key", "moon", "owl", "wave"]))
+        self.assertEqual(z5.code_clash(["key", "moon", "gear", "owl"], ["key", "moon", "owl", "wave"]), "")
+
+    def test_seated_and_start_checks(self):
+        vals = _profile("test")
+        bad = dict(vals)
+        m = {k: dict(x) if isinstance(x, dict) else x for k, x in vals["PZ-MAZE-03"].items()}
+        m["easy"] = dict(m["easy"], plugs_seated=["key", "moon", "pendulum", "owl"])     # owl twice, wave nowhere
+        bad["PZ-MAZE-03"] = m
+        rep = _Rep()
+        z5.check_maze03({"slice5": _slice5()}, rep, "test", bad, SIGNS)
+        self.assertTrue(any("no overlap" in e for e in rep.errors), rep.errors)
+        bad = dict(vals)
+        bad["PZ-CHAP-01"] = dict(vals["PZ-CHAP-01"], hard={"check": "end", "start": ["pendulum", "owl", "gear"]})
+        rep = _Rep()
+        z5.check_chap01({}, rep, "test", bad, SIGNS)
+        self.assertTrue(any("starts on its answer" in e for e in rep.errors), rep.errors)
+
+    def test_painting_stars_and_line(self):
+        sky = {"s1": [0.72, 0.07], "s2": [0.20, 0.10]}
+        self.assertTrue(any("moon" in f for f in z5.painting_star_faults(sky)))
+        self.assertTrue(any("sky" in f for f in z5.painting_star_faults({"s1": [0.5, 0.7]})))
+        self.assertTrue(any("closer" in f for f in z5.painting_star_faults({"s1": [0.8, 0.1], "s2": [0.82, 0.12]})))
+        eye = [0.61, 0.31]
+        stars = {"a": [0.9, 0.1], "b": [0.9, 0.4], "c": [0.4, 0.1], "d": [0.75, 0.25]}
+        self.assertTrue(any("cross" in f for f in z5.chap02_line_faults(stars, eye, ["a", "b", "c"])))
+        self.assertTrue(any("from d" in f for f in z5.chap02_line_faults(stars, eye, ["a"])))
+        self.assertEqual(z5.chap02_line_faults(stars, eye, ["d", "a"]), [])
+
+    def test_rings_hidden_texts(self):
+        names = {("moon", "ru"): "Луна", ("pendulum", "ru"): "Маятник", ("wave", "ru"): "Волна",
+                 ("moon", "en"): "Moon", ("pendulum", "en"): "Pendulum", ("wave", "en"): "Wave"}
+        code = ["moon", "pendulum", "wave"]
+        self.assertTrue(z5.hidden_ring_hits("Луну, маятник и волну — на кольца.", "ru", code, names))
+        self.assertTrue(z5.hidden_ring_hits("На северо-западе под тенью — Луна.", "ru", code, names))
+        self.assertTrue(z5.hidden_ring_hits("Moon in the north-west sector.", "en", code, names))
+        self.assertEqual(z5.hidden_ring_hits("Где сова смотрит на север — там полдень.", "ru", code, names), "")
+        self.assertEqual(z5.hidden_ring_hits("Три знака с часов.", "ru", code, names), "")
 
     def test_item_gate_only_two(self):
         vals = _profile("test")

@@ -130,6 +130,8 @@ func test_chap01_lock_is_the_dial_code() -> void:
 			var code := Zone5Puzzles.chap01_code(data, lvl)
 			check(code == Array(data.values("PZ-MAZE-03", lvl)["answer"]), "%s %s: the lock = the dial %s" % [prof, lvl, code])
 			check(Zone5Puzzles.chap01_check(data, lvl, code)["ok"], "%s %s: opens" % [prof, lvl])
+			var st := Zone5Puzzles.chap01_start(data, lvl)
+			check(st.size() == 3 and st[0] != code[0] and st[1] != code[1] and st[2] != code[2], "%s %s: no ring starts on its answer %s" % [prof, lvl, st])
 			var r := Zone5Puzzles.chap01_check(data, lvl, Zone5Puzzles.mistake(data, "PZ-CHAP-01", lvl))
 			check(not r["ok"] and r["rule"] == "wrong_ring", "%s %s: reversed rings stay shut" % [prof, lvl]))
 
@@ -144,3 +146,22 @@ func test_chap03_slabs_follow_the_line() -> void:
 			var r := Zone5Puzzles.chap03_check(v, Zone5Puzzles.mistake(data, "PZ-CHAP-03", lvl))
 			check(not r["ok"] and r["rule"] == "wrong_slab", "%s %s: reversed slabs spring back" % [prof, lvl])
 			check(r["params"].has("index") == (lvl == "easy"), "%s %s: only easy names the slab" % [prof, lvl]))
+
+
+## slice-05-spec v0.4 6.8a: the stars of LL-2 are a layer over the painted hall painting — on the canvas, in its sky,
+## off the painted moon and owl; the snapshot of the painting is the painting itself (with the layer).
+func test_painting_stars_layer() -> void:
+	check(ValueLayers.has_layer("cu_hall_painting"), "the hall painting has a value layer")
+	check(str(data.snapshot("SNAP-HALL-PAINTING").get("asset", "")) == "cu_hall_painting", "the snapshot shows the painting")
+	var pic := Rect2(Vector2.ZERO, Vector2(1600, 720))
+	var canvas := Rect2(ValueLayers.HALL_CANVAS.position * pic.size, ValueLayers.HALL_CANVAS.size * pic.size)
+	var moon := ValueLayers.painting_point(pic, [0.22, 0.14])
+	_profiles(func(prof: String) -> void:
+		var v := data.values("SNAP-HALL-PAINTING", "normal")
+		var stars: Dictionary = v.get("star_pos", {})
+		check(stars.size() == 7, "%s: 7 stars" % prof)
+		for sid in stars:
+			var p := ValueLayers.painting_point(pic, stars[sid])
+			check(canvas.has_point(p) and p.y < canvas.position.y + canvas.size.y * 0.5, "%s %s on the canvas sky: %s" % [prof, sid, p])
+			check(p.distance_to(moon) > 40.0, "%s %s off the moon" % [prof, sid])
+		check(Array(v.get("eye", [])) == [0.61, 0.31], "%s: the eye is the painted one" % prof))

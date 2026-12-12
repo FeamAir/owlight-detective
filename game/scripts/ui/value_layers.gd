@@ -6,11 +6,13 @@ extends RefCounted
 ## (SnapshotView): QA release-v14 К-3 — the card of the stand and of Tarn's portrait showed the bare painting.
 ##   cu_jul_stand — Julian's pencil rings with ♠ round the spade bars (PZ-JUL-01), the teacher's red rings (hard), the
 ##                  coloured dots of the phrase above the notes (PZ-JUL-02; coffee on the smudged ones);
-##   cu_gal_tarn  — the canvas date (PZ-MUS-02 veronica_year) and the plaque text gal.plaque.tarn.
+##   cu_gal_tarn  — the canvas date (PZ-MUS-02 veronica_year) and the plaque text gal.plaque.tarn;
+##   cu_hall_painting — painting_stars (slice-05-spec v0.4 6.8a, LL-2): 7 small dim stars in the painted night sky at
+##                  SNAP-HALL-PAINTING star_pos (fractions of the canvas, y down); the moon and the owl are painted.
 ## Places are fractions of the painted picture (1600×720), measured on the frames of 2026-12-12; when the artist
 ## repaints a close-up they move with it.
 
-const ASSETS := ["cu_jul_stand", "cu_gal_tarn"]
+const ASSETS := ["cu_jul_stand", "cu_gal_tarn", "cu_hall_painting"]
 
 # --- the stand: the open score. Pages as quads (TL, TR, BL, BR); staves of the right page in page v.
 const STAND_RIGHT := [Vector2(0.503, 0.215), Vector2(0.678, 0.208), Vector2(0.466, 0.722), Vector2(0.644, 0.764)]
@@ -25,6 +27,12 @@ const STAND_COLS := [0.2, 0.5, 0.8]
 const TARN_FRAME := Rect2(0.3625, 0.104, 0.2813, 0.646)
 const TARN_DATE_AT := Vector2(0.606, 0.215)        # baseline end of the date: upper right corner of the canvas, background
 const TARN_PLATE := Rect2(0.4675, 0.775, 0.0725, 0.0486)
+
+# --- the hall painting «Сова над озером»: the canvas inside the frame (measured on the painted frame, 2026-12-12:
+#     x 478…1124, y 126…584 px of 1600 × 720; the moon centre 0.22 / 0.14 and the owl's eye 0.61 / 0.30 of it).
+const HALL_CANVAS := Rect2(0.2988, 0.175, 0.4038, 0.636)
+const STAR_R := 0.0045                              # the star's core, of the picture's height
+const STAR_COL := Color(0.93, 0.92, 0.8, 0.75)
 
 
 static func has_layer(asset: String) -> bool:
@@ -49,6 +57,8 @@ static func draw(ci: CanvasItem, asset: String, pic: Rect2, font: Font = null) -
 		"cu_gal_tarn":
 			var y: Variant = g.data.values("PZ-MUS-02", g.state.difficulty).get("veronica_year", "")
 			draw_tarn(ci, pic, f, str(int(y)) if (y is float or y is int) else str(y), g.t("gal.plaque.tarn"))
+		"cu_hall_painting":
+			draw_painting_stars(ci, pic, g.data.values("SNAP-HALL-PAINTING", g.state.difficulty))
 
 
 ## A Control over a picture of texture size tex_size shown KEEP_ASPECT (centred) in the control's own rect: add it as a
@@ -141,3 +151,21 @@ static func draw_tarn(ci: CanvasItem, pic: Rect2, font: Font, year: String, txt:
 	ci.draw_rect(pr, Color("#5A4420"), false, 2.0)
 	ci.draw_multiline_string(font, Vector2(pr.position.x + pfs * 0.5, pr.position.y + pfs * 0.2 + font.get_ascent(pfs)), txt,
 		HORIZONTAL_ALIGNMENT_CENTER, pr.size.x - pfs, pfs, -1, Color("#2A1E14"))
+
+
+## The screen point of a canvas fraction of the hall painting.
+static func painting_point(pic: Rect2, at: Array) -> Vector2:
+	var c := Rect2(pic.position + HALL_CANVAS.position * pic.size, HALL_CANVAS.size * pic.size)
+	return c.position + Vector2(float(at[0]), float(at[1])) * c.size
+
+
+## painting_stars: a faint halo and a small four-pointed glint per star — dim, as if painted in the night sky.
+static func draw_painting_stars(ci: CanvasItem, pic: Rect2, v: Dictionary) -> void:
+	var stars: Dictionary = v.get("star_pos", {})
+	var r := maxf(1.5, STAR_R * pic.size.y)
+	for sid in stars:
+		var p := painting_point(pic, stars[sid])
+		ci.draw_circle(p, r * 2.6, Color(STAR_COL, 0.12))
+		ci.draw_line(p - Vector2(r * 2.2, 0), p + Vector2(r * 2.2, 0), Color(STAR_COL, 0.35), maxf(1.0, r * 0.35))
+		ci.draw_line(p - Vector2(0, r * 2.2), p + Vector2(0, r * 2.2), Color(STAR_COL, 0.35), maxf(1.0, r * 0.35))
+		ci.draw_circle(p, r, STAR_COL)

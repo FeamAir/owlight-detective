@@ -108,7 +108,7 @@ snapshots:
   - { id: SNAP-FOUNTAIN,     asset: cu_alley_fountain, auto: easy, title: snap.fountain }       # engine: autosnap Л у фонтана
   - { id: SNAP-PIER-SCENE,   asset: cu_pier_scene_v14, auto: all, title: snap.pier_scene }
   # --- зона 2 (slice-02-spec 7.2): картинки снимков рисует движок (snap_*), детали — из values; вращать можно любой
-  - { id: SNAP-HALL-PAINTING,   asset: snap_hall_painting,   auto: all, title: snap.painting, params_from: values.SNAP-HALL-PAINTING }
+  - { id: SNAP-HALL-PAINTING,   asset: cu_hall_painting,     auto: all, title: snap.painting, params_from: values.SNAP-HALL-PAINTING }   # картина + слой звёзд (slice-05-spec v0.4 6.8a)
   - { id: SNAP-BUS-SCHEDULE,    asset: snap_bus_schedule,    auto: all, title: snap.bus, params_from: values.SNAP-BUS-SCHEDULE }
   - { id: SNAP-STUDY-CUP,       asset: snap_study_cup,       auto: all, title: snap.cup, params_from: values.PZ-DIN-01.tarn_cup }
   - { id: SNAP-LIV-BOXPHOTO,    asset: snap_box_photo,       auto: all, title: snap.box_photo }
