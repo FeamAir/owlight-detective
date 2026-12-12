@@ -142,6 +142,9 @@ func _ready() -> void:
 	if puzzle != "":
 		# the label names this puzzle (zone 2: cu.open.<PZ>); zone 1's weather tape keeps «Сравнить документы»
 		var key := "cu.open." + puzzle
+		# zone 5 (QA r1 Б-1, М-3): a solved screen opened again to read it — its own label when there is one
+		if Game.state.is_solved(puzzle) and Game.data.raw.get("strings", {}).has("cu.review." + puzzle):
+			key = "cu.review." + puzzle
 		var b := UiKit.button("› " + Game.t(key if Game.data.raw.get("strings", {}).has(key) else "cu.open_puzzle"), 420, true)
 		b.anchor_left = 1.0; b.anchor_right = 1.0; b.anchor_top = 1.0; b.anchor_bottom = 1.0
 		b.offset_left = -460; b.offset_right = -24; b.offset_top = -24 - UiKit.BIG_TAP; b.offset_bottom = -24

@@ -318,7 +318,15 @@ func _list(rows: Array) -> void:
 func _clue_text(id: String) -> String:
 	var c := Game.data.clue(id)
 	var params: Dictionary = c.get("params", {})
-	return Game.t(Zone3.clue_text_key(Game.state, id), params)
+	var txt := Game.t(Zone3.clue_text_key(Game.state, id), params)
+	# zone 5 (QA r1 М-3, Н-6): a code card names its signs, in order, from the values (params_from: values.<PZ>.<key>)
+	var pf := str(c.get("params_from", ""))
+	if pf.begins_with("values."):
+		var arr: Variant = Game.data.value_path(pf.trim_prefix("values."), Game.state.difficulty)
+		if arr is Array and not (arr as Array).is_empty():
+			var names: Array = (arr as Array).map(func(sg: Variant) -> String: return Game.t("sign." + str(sg)))
+			txt += ": " + " · ".join(PackedStringArray(names))
+	return txt
 
 
 func _case() -> void:

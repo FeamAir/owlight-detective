@@ -28,7 +28,7 @@ func _on_node_added(n: Node) -> void:
 		_pass_tree.call_deferred(n)        # after the node's own _ready (it may set its filter there)
 
 
-func _pass_tree(n: Node) -> void:
+func _pass_tree(n: Variant) -> void:      # Variant: a deferred call may come after the node was freed (rebuilt rows)
 	if not is_instance_valid(n) or n is ScrollBar:
 		return
 	if n != self and n is Control and (n as Control).mouse_filter == Control.MOUSE_FILTER_STOP:

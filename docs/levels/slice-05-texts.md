@@ -557,6 +557,8 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | cu.open.PZ-CHAP-02 | то же | Повернуть зеркало | Turn the mirror | |
 | cu.open.PZ-CHAP-03 | то же | К плитам | To the slabs | |
 | cu.open.PZ-CHAP-04 | то же | Сверить снимок | Compare the photograph | |
+| cu.review.PZ-MAZE-03 | кнопка крупного плана после решения | Рассмотреть циферблат | Look at the dial | QA r1 М-3: открытый циферблат крупно (программист) |
+| cu.review.PZ-CHAP-02 | то же | Рассмотреть витраж | Look at the window | QA r1 Б-1: пометки «звезда → плита» крупно (программист) |
 | pz.work01.open | кнопка | Открыть | Open | |
 | pz.work03.punch | рычаг | Пробить | Punch | |
 | pz.maze03.fix | кнопка | Закрепить | Fix in place | |

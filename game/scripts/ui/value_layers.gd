@@ -288,17 +288,20 @@ static func draw_dial(ci: CanvasItem, pic: Rect2, data: GameData, st: GameState)
 	for h in outer:
 		SignDraw.draw(ci, str(outer[h]), _dial_pt(pic, float(h), DIAL_HOLE_R), r, ink, BRASS.lightened(0.2))
 	var shadow := float(Zone5Puzzles.SIDES.find(str(v.get("shadow", "NW"))))
+	# the gnomon's shadow: a see-through band under the signs, so the code stays readable (QA zone 5 r1 М-3)
+	if solved or st.has("seen.z5_gnomon_set"):
+		var tip := _dial_pt(pic, shadow, 1.0 if solved else DIAL_HOLE_R * 0.8)
+		ci.draw_line(_dial_pt(pic, 0.0, 0.0), tip, Color(0.08, 0.06, 0.03, 0.3), maxf(3.0, r * 1.2))
 	if solved:
 		var rings: Dictionary = v.get("rings", {})
 		for ri in 2:
 			var arr: Array = rings.get("inner" if ri == 0 else "middle", [])
 			for k in mini(arr.size(), 8):
 				var lit := k == int(shadow) and bool(v.get("glint_on_shadow", false))
-				SignDraw.draw(ci, str(arr[k]), _dial_pt(pic, float(k), DIAL_RINGS[ri]), r * 0.8, ink,
-					Color(1.0, 0.86, 0.5) if lit else BRASS)
-	if solved or st.has("seen.z5_gnomon_set"):
-		var tip := _dial_pt(pic, shadow, 1.0 if solved else DIAL_HOLE_R * 0.8)
-		ci.draw_line(_dial_pt(pic, 0.0, 0.0), tip, Color(0.08, 0.06, 0.03, 0.5), maxf(3.0, r * 0.7))
+				var at := _dial_pt(pic, float(k), DIAL_RINGS[ri])
+				if k == int(shadow):
+					ci.draw_arc(at, r * 1.05, 0, TAU, 24, Color(0.1, 0.07, 0.03), maxf(1.5, r * 0.12))   # under the shadow
+				SignDraw.draw(ci, str(arr[k]), at, r * 0.8, ink, Color(1.0, 0.86, 0.5) if lit else BRASS)
 
 
 static func _glass_pt(asset: String, pic: Rect2, uv: Array) -> Vector2:
@@ -335,7 +338,11 @@ static func draw_glass(ci: CanvasItem, asset: String, pic: Rect2, data: GameData
 			ci.draw_string(ThemeDB.fallback_font, p + Vector2(r * 1.6, -r * 1.2), str(line.find(sid) + 1),
 				HORIZONTAL_ALIGNMENT_LEFT, -1, int(maxf(9.0, r * 3.0)), Color(1, 0.9, 0.6))
 		if marked.has(sid) and glint.has(sid):
-			SignDraw.draw(ci, str(glint[sid]), p + Vector2(r * 2.6, r * 2.6), r * 1.6, Color(0.2, 0.15, 0.05), Color(1.0, 0.86, 0.5))
+			# QA zone 5 r1 Б-1: the mark «star → slab» large enough to read (was r × 1.6 ≈ 0.5–1.2 mm on a phone)
+			var mr := maxf(r * 1.6, pic.size.y * 0.022)
+			var mp := p + Vector2(mr * 1.3, -mr * 1.3)
+			ci.draw_line(p, mp, Color(1.0, 0.86, 0.5, 0.8), maxf(1.0, mr * 0.08))
+			SignDraw.draw(ci, str(glint[sid]), mp, mr, Color(0.2, 0.15, 0.05), Color(1.0, 0.86, 0.5))
 
 
 ## The printed strip (6.3): a paper band with a row of small dials, one hand each; the face by level (dial_face).

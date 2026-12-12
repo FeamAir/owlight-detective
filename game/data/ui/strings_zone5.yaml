@@ -137,6 +137,8 @@ strings:
   cu.open.PZ-CHAP-02:     { ru: "Повернуть зеркало", en: "Turn the mirror" }
   cu.open.PZ-CHAP-03:     { ru: "К плитам", en: "To the slabs" }
   cu.open.PZ-CHAP-04:     { ru: "Сверить снимок", en: "Compare the photograph" }
+  cu.review.PZ-MAZE-03:   { ru: "Рассмотреть циферблат", en: "Look at the dial" }
+  cu.review.PZ-CHAP-02:   { ru: "Рассмотреть витраж", en: "Look at the window" }
   pz.work01.open:         { ru: "Открыть", en: "Open" }
   pz.work03.punch:        { ru: "Пробить", en: "Punch" }
   pz.maze03.fix:          { ru: "Закрепить", en: "Fix in place" }

@@ -165,6 +165,12 @@ func _solve(ex: Node, pz: String, _w: Callable = Callable()) -> void:
 	scr.set_answer(_answer(pz))
 	if not scr._done:
 		scr.check()
+	if not scr._done and bool(scr.input.get("open", false)):
+		# MAZE-03 (QA zone 5 r1 М-3): the open dial stays to be read, no card over it; «Дальше ›» brings the card
+		await _frames(3)
+		_expect(not scr.card_visible(), "%s: the open dial is not covered by the card" % pz)
+		await _shot(pz + "_open_dial")
+		scr.check()
 	await _frames(3)
 	_expect(scr._done, "%s: solved on its screen (%s)" % [pz, str(scr.input)])
 	if not scr._done:
@@ -180,6 +186,24 @@ func _solve(ex: Node, pz: String, _w: Callable = Callable()) -> void:
 	await create_timer(0.6).timeout
 	await _skip_scenes(ex)
 	_expect(_g.state.is_solved(pz), "%s: solved in the state" % pz)
+	if pz in ["PZ-CHAP-02", "PZ-MAZE-03"]:
+		# QA zone 5 r1 Б-1, М-3, Н-4: the solved screen opens again in its solved state, to read (nothing to press)
+		ex.open_puzzle(pz)
+		await _frames(4)
+		var rv: Node = null
+		for c in ex._overlays.get_children():
+			if "pz" in c and c.pz == pz and not c.is_queued_for_deletion():
+				rv = c
+		_expect(rv != null and rv._done and not _g.state.puzzle_progress.has(pz), "%s: opens again to read" % pz)
+		if rv != null:
+			if pz == "PZ-CHAP-02":
+				var line: Array = _g.data.values(pz, _lvl).get("line", [])
+				_expect(Array(rv.input["marked"]).size() >= line.size(), "%s: the marks of the whole line" % pz)
+			else:
+				_expect(bool(rv.input.get("open", false)), "%s: the dial open" % pz)
+			await _shot(pz + "_review")
+			rv.close()
+			await _frames(3)
 
 
 func _reward_flow(scr: Node) -> void:

@@ -998,9 +998,10 @@ hotspots:
       kind: line
       line: DLG-MAZE-010
       states:
-      - when: [ev.EV-ZONE5-ENTER, solved.PZ-MAZE-03]
+      - when: [ev.EV-ZONE5-ENTER, solved.PZ-MAZE-03]   # QA zone 5 r1 М-3: the open dial again, large, to read the code
         kind: closeup
         asset: cu_maze_dial_day
+        open_puzzle: PZ-MAZE-03
       - when: [ev.EV-ZONE5-ENTER, {any: [has.IT-GNOMON, has.IT-GNOMON-SPARE, seen.z5_gnomon_set]}]
         kind: closeup
         asset: cu_maze_dial_day
@@ -1187,8 +1188,9 @@ hotspots:
       kind: closeup
       asset: cu_chap_altar_glass
       states:
-      - when: {flag: solved.PZ-CHAP-02}
+      - when: {flag: solved.PZ-CHAP-02}  # QA zone 5 r1 Б-1: the solved window opens again to read «star → slab»
         kind: closeup
+        open_puzzle: PZ-CHAP-02
       - when: null
         kind: closeup
         open_puzzle: PZ-CHAP-02
