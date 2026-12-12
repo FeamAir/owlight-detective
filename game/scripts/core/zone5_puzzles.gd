@@ -1,15 +1,16 @@
 class_name Zone5Puzzles
 extends RefCounted
-## Checks of the zone-5 puzzles (slice-05-spec v0.2, 6.x) on values; the same rules as the solvers of
+## Checks of the zone-5 puzzles (slice-05-spec v0.3, 6.x) on values; the same rules as the solvers of
 ## tools/zone5_data.py (data_build proves the answers unique and derivable). Every check returns
 ## {ok: bool, rule: String, params: {}} — rule is the feedback rule of the node (progression.yaml feedback_rules.when):
-##   wrong_disc / wrong_wheel (easy: params.index — the first wrong one), wrong_figure_tarn / wrong_figure_weld /
-##   wrong_mark. Pure functions — tests/test_zone5.gd.
-## Waiting for spec v0.3 (coordinator, 12.12): MAZE-02, MAZE-03, CHAP-01, CHAP-03, WORK-06.
+##   wrong_disc / wrong_wheel / wrong_plug / wrong_ring / wrong_slab (easy: params.index — the first wrong one),
+##   wrong_item, wrong_figure_tarn / wrong_figure_weld / wrong_mark. Pure functions — tests/test_zone5.gd.
 
 const SIGNS := ["owl", "key", "gear", "moon", "feather", "pendulum", "star", "wave"]
 const STRIP_AGAIN := 11
 const STRIP_END := 12
+const SIDES := ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+const STATUES := ["N", "E", "S", "W"]
 
 
 static func _ok() -> Dictionary:
@@ -50,6 +51,12 @@ static func work02_check(v: Dictionary, item: String) -> Dictionary:
 	return _ok() if item == str(v.get("item", "IT-CLOCK-KEY")) else _bad("wrong_item")
 
 
+# ------------------------------------------------------------ WORK-06 (6.4): the poker in the vice
+
+static func work06_check(v: Dictionary, item: String) -> Dictionary:
+	return _ok() if item == str(v.get("item", "IT-POKER")) else _bad("wrong_item")
+
+
 # ------------------------------------------------------------ WORK-03 (6.3): the cipher machine
 
 ## Tarn's cipher on the printed strip: 1–7 a sign's number, 11 «again», 12 «end» → the numbers.
@@ -77,6 +84,124 @@ static func work03_signs(data: GameData, strip: Array) -> Array:
 
 static func work03_check(v: Dictionary, wheels: Array) -> Dictionary:
 	return _row(Array(v.get("answer", [])), wheels, str(v.get("check", "end")), "wrong_wheel")
+
+
+# ------------------------------------------------------------ signs → sides
+
+## Side index (0 N … 7 NW) of a sign by signs.yaml; -1 for a master's mark (no side).
+static func side_of(data: GameData, sign: String) -> int:
+	var s: Dictionary = data.raw.get("signs", {}).get(sign, {})
+	return SIDES.find(str(s.get("side", "")))
+
+
+# ------------------------------------------------------------ MAZE-02 (6.5): the guardian statues
+
+## Where every statue must look: the side of its pedestal's sign. {"N": 3, "E": 4, …}
+static func maze02_targets(data: GameData, v: Dictionary) -> Dictionary:
+	var out := {}
+	var ped: Array = v.get("pedestals", [])
+	for i in mini(ped.size(), STATUES.size()):
+		out[STATUES[i]] = side_of(data, str(ped[i]))
+	return out
+
+
+static func maze02_start(v: Dictionary) -> Dictionary:
+	var out := {}
+	var st: Dictionary = v.get("start", {})
+	for k in STATUES:
+		out[k] = int(st.get(k, 0))
+	return out
+
+
+## One turn of a statue by step (+1 clockwise, −1 back, 45° each); its neighbour along the links turns with it
+## (the neighbour only — spec 6.5).
+static func maze02_turn(v: Dictionary, pos: Dictionary, statue: String, step: int) -> Dictionary:
+	var out := pos.duplicate()
+	out[statue] = posmod(int(out.get(statue, 0)) + step, 8)
+	for l in v.get("links", []):
+		if str(l[0]) == statue:
+			out[str(l[1])] = posmod(int(out.get(str(l[1]), 0)) + step, 8)
+	return out
+
+
+static func maze02_done(data: GameData, v: Dictionary, pos: Dictionary) -> bool:
+	var t := maze02_targets(data, v)
+	for k in STATUES:
+		if int(pos.get(k, -1)) != int(t.get(k, -2)):
+			return false
+	return true
+
+
+## Easy: the medallions that are warm (the statue looks right).
+static func maze02_warm(data: GameData, v: Dictionary, pos: Dictionary) -> Array:
+	if not bool(v.get("warm_medallion", false)):
+		return []
+	var t := maze02_targets(data, v)
+	return STATUES.filter(func(k: String) -> bool: return int(pos.get(k, -1)) == int(t.get(k, -2)))
+
+
+# ------------------------------------------------------------ MAZE-03 (6.6): the sundial
+
+## The plugs sitting already (easy: the signs not in plugs_to_place) — {hole index: sign}.
+static func maze03_seated(data: GameData, v: Dictionary) -> Dictionary:
+	var out := {}
+	var plugs: Array = v.get("plugs_to_place", [])
+	for s in SIGNS:
+		if not plugs.has(s):
+			out[side_of(data, s)] = s
+	return out
+
+
+## The drawer of the level: the plugs to place + the decoys (hard).
+static func maze03_drawer(v: Dictionary) -> Array:
+	return Array(v.get("plugs_to_place", [])) + Array(v.get("decoys", []))
+
+
+## One plug in one hole — easy («each»): the right one seats with a click.
+static func maze03_plug_ok(data: GameData, sign: String, hole: int) -> bool:
+	return side_of(data, sign) == hole
+
+
+## board: {hole index: sign} (the seated ones included). «Закрепить»: every hole holds the sign of its side.
+static func maze03_check(data: GameData, v: Dictionary, board: Dictionary) -> Dictionary:
+	for h in 8:
+		var s := str(board.get(h, ""))
+		if s == "" or side_of(data, s) != h:
+			return _bad("wrong_plug", {"index": h} if str(v.get("check_plugs", "end")) == "each" else {})
+	return _ok()
+
+
+## The signs under the shadow once the lid is open: [inner, middle, outer] — the code of the chapel lock.
+static func maze03_code(data: GameData, v: Dictionary) -> Array:
+	var s := SIDES.find(str(v.get("shadow", "NW")))
+	var r: Dictionary = v.get("rings", {})
+	var outer := ""
+	for x in SIGNS:
+		if side_of(data, x) == s:
+			outer = x
+	return [str(Array(r.get("inner", []))[s]), str(Array(r.get("middle", []))[s]), outer]
+
+
+# ------------------------------------------------------------ CHAP-01 (6.7): the chapel lock
+
+static func chap01_code(data: GameData, level: String) -> Array:
+	var src := str(data.values("PZ-CHAP-01", level).get("code_from", ""))
+	var parts := src.split(".")
+	if parts.size() != 2:
+		return []
+	return Array(data.values(parts[0], level).get(parts[1], []))
+
+
+## rings: the signs under the engraved line, [inner, middle, outer].
+static func chap01_check(data: GameData, level: String, rings: Array) -> Dictionary:
+	var v := data.values("PZ-CHAP-01", level)
+	return _row(chap01_code(data, level), rings, str(v.get("check", "end")), "wrong_ring")
+
+
+# ------------------------------------------------------------ CHAP-03 (6.9): the floor slabs
+
+static func chap03_check(v: Dictionary, pressed: Array) -> Dictionary:
+	return _row(Array(v.get("answer", [])), pressed, str(v.get("check", "end")), "wrong_slab")
 
 
 # ------------------------------------------------------------ CHAP-02 (6.8): the mirror and the window
@@ -171,8 +296,19 @@ static func solution(data: GameData, pz: String, level: String) -> Variant:
 			return work01_code(data, level)
 		"PZ-WORK-02":
 			return str(v.get("item", "IT-CLOCK-KEY"))
-		"PZ-WORK-03":
+		"PZ-WORK-03", "PZ-CHAP-03":
 			return Array(v.get("answer", []))
+		"PZ-WORK-06":
+			return str(v.get("item", "IT-POKER"))
+		"PZ-MAZE-02":
+			return maze02_targets(data, v)
+		"PZ-MAZE-03":
+			var board := {}
+			for x in SIGNS:
+				board[side_of(data, x)] = x
+			return board
+		"PZ-CHAP-01":
+			return chap01_code(data, level)
 		"PZ-CHAP-02":
 			return Array(v.get("line", []))
 		"PZ-CHAP-04":
@@ -183,12 +319,20 @@ static func solution(data: GameData, pz: String, level: String) -> Variant:
 static func mistake(data: GameData, pz: String, level: String) -> Variant:
 	var ans: Variant = solution(data, pz, level)
 	match pz:
-		"PZ-WORK-01", "PZ-WORK-03":
+		"PZ-WORK-01", "PZ-WORK-03", "PZ-CHAP-01", "PZ-CHAP-03":
 			var a: Array = Array(ans).duplicate()
 			a.reverse()
 			return a
 		"PZ-WORK-02":
 			return "IT-POKER"
+		"PZ-WORK-06":
+			return "IT-CLOCK-KEY"
+		"PZ-MAZE-03":
+			var b: Dictionary = Dictionary(ans).duplicate()
+			var t: Variant = b[0]
+			b[0] = b[4]
+			b[4] = t
+			return b
 		"PZ-CHAP-04":
 			return [str(ans[1]), str(ans[0]), str(ans[2])]
 	return null

@@ -1,7 +1,8 @@
 extends SceneTree
-## Zone 4 visibility check (slice-04-spec v0.4 4.4 п. 1, 2, 2а): six cube faces per viewpoint, flat colours, no MSAA:
+## Zone 4 visibility check (slice-04-spec v0.4 4.4 п. 1, 2, 2а), zone 5 annex check (slice-05-spec 4.4, A6: scene
+## zone5_check.tscn or the house): six cube faces per viewpoint, flat colours, no MSAA:
 ##   <VP>_<face>_mask.png — every mesh black except the zone 4 garden (meta z4_mask): hedge green, statue/plaza blue,
-##                          chapel red. Glass and other transparent surfaces do not hide (as in the ID pass).
+##                          chapel red; zone 5: annex magenta, its path cyan. Glass and other transparent surfaces do not hide (as in the ID pass).
 ##   <VP>_<face>_xray.png — the same garden with nothing in front (where it would be if the painting differs).
 ## tools/zone4_maze_check.py turns them into equirect masks over the painted panoramas and counts the pixels.
 ##
@@ -16,7 +17,8 @@ const FACES := {
 	"up": [Vector3(0, 1, 0), Vector3(0, 0, 1)],
 	"down": [Vector3(0, -1, 0), Vector3(0, 0, -1)],
 }
-const COLS := {"hedge": Color(0, 1, 0), "statue": Color(0, 0, 1), "chapel": Color(1, 0, 0)}
+const COLS := {"hedge": Color(0, 1, 0), "statue": Color(0, 0, 1), "chapel": Color(1, 0, 0),
+	"annex": Color(1, 0, 1), "path": Color(0, 1, 1)}      # zone 5 (A6): the workshop annex and the path round it
 const Panos := preload("res://art_src/render_panos.gd")
 
 var out_dir := ""

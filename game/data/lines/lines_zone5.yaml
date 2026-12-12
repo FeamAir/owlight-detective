@@ -153,7 +153,7 @@ lines:
     style: thought
     status: approved
     text_ru: Мастерская прижалась к крылу, низкая, под одним скатом. На двери — латунная пластина с дисками.
-    text_en: The workshop huddles against the wing, low, under a single slope of roof. On the door, a brass plate with dials.
+    text_en: The workshop huddles against the wing, low, under a single slope of roof. On the door, a brass plate with discs.
     audio_ru: null
     audio_en: null
   - line_id: DLG-WORK0-002
@@ -422,8 +422,8 @@ lines:
     emotion: surprised
     style: thought
     status: approved
-    text_ru: Встал как влитой. Под кольцом щёлкнуло — выдвинулся ящичек с латунными пробками.
-    text_en: It fits like a glove. Something clicks under the ring — a little drawer of brass plugs slides out.
+    text_ru: Встал как влитой. Под ободом щёлкнуло — выдвинулся ящичек с латунными пробками.
+    text_en: It fits like a glove. Something clicks under the rim — a little drawer of brass plugs slides out.
     audio_ru: null
     audio_en: null
   - line_id: DLG-MAZE-113
@@ -440,8 +440,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Кольцо заперлось. Теперь тень читается.
-    text_en: The ring locks. Now the shadow can be read.
+    text_ru: Кольцо заперлось, крышка ушла под обод — под ней ещё два кольца знаков. Тень легла поперёк всех трёх.
+    text_en: The ring locks, and the cover slides away under the rim — two more rings of signs beneath. The shadow lies across all three.
     audio_ru: null
     audio_en: null
   - line_id: DLG-MAZE-114
@@ -449,8 +449,8 @@ lines:
     emotion: calm
     style: thought
     status: approved
-    text_ru: Три знака по тени. Дверь часовни как раз с тремя дисками.
-    text_en: Three signs from the shadow. And the chapel door has exactly three discs.
+    text_ru: Под тенью — по знаку в каждом кольце. А на двери часовни три кольца, как на часах.
+    text_en: Under the shadow, one sign in each ring. And the chapel door has three rings, just like the dial.
     audio_ru: null
     audio_en: null
   - line_id: DLG-CHAP-001
@@ -766,24 +766,24 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Сова — на север, к полуденной черте, остальные — по своим сторонам. Под тенью первый знак, дальше — как велит обод.
-    text_en: The owl goes north, to the noon line, the others to their own sides. The first sign is under the shadow, then on as the rim says.
+    text_ru: Сова — на север, к полуденной черте, остальные — по своим сторонам. Тень легла на три кольца — три знака.
+    text_en: The owl goes north, to the noon line, the others to their own sides. The shadow falls across three rings — three signs.
     audio_ru: null
     audio_en: null
   - line_id: LOGIC-MAZE-03-E
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Четыре пробки — на свои стороны, сова — у полуденной черты. Тень показала, откуда читать.
-    text_en: Four plugs to their sides, the owl by the noon line. The shadow showed where to start reading.
+    text_ru: Четыре пробки — на свои стороны, сова — у полуденной черты. Под тенью — по знаку в каждом кольце.
+    text_en: Four plugs to their sides, the owl by the noon line. Under the shadow — one sign in each ring.
     audio_ru: null
     audio_en: null
   - line_id: LOGIC-CHAP-01
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Три знака с солнечных часов — в том же порядке.
-    text_en: The three signs from the sundial — in the same order.
+    text_ru: Замок — те же три кольца. Знаки из-под тени — каждый на своё кольцо.
+    text_en: The lock has the same three rings. Each sign from under the shadow goes on its own ring.
     audio_ru: null
     audio_en: null
   - line_id: LOGIC-CHAP-02
@@ -1139,8 +1139,8 @@ lines:
     emotion: smile
     style: thought
     status: approved
-    text_ru: Порядок, Клара. Тень первая, не ты.
-    text_en: Order, Clara. The shadow goes first, not you.
+    text_ru: Кольцо к кольцу, Клара. Сначала смотреть, потом крутить.
+    text_en: Ring to ring, Clara. Look first, turn after.
     audio_ru: null
     audio_en: null
   - line_id: REACT-CHAP02-1
@@ -1372,8 +1372,16 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Как читать тень — сказано на ободе.
-    text_en: How to read the shadow — it says so on the rim.
+    text_ru: Когда пробки встанут, у часов откроется ещё кое-что.
+    text_en: Once the plugs are in place, the sundial will show something more.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CHAP01-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Замок часовни похож на солнечные часы. Снимок часов — в блокноте.
+    text_en: The chapel lock looks like the sundial. My photo of the dial is in the notebook.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-MAZE03-M-SIDES

@@ -1,7 +1,6 @@
 extends TestCase
-## Zone 5 (slice-05-spec v0.2): the checks of the puzzles whose rule is settled — WORK-01, WORK-02, WORK-03, CHAP-02,
-## CHAP-04 — on every level and both value profiles: the answer passes, the typical mistake gives its rule, easy names
-## the first wrong part. MAZE-02, MAZE-03, CHAP-01, CHAP-03, WORK-06 wait for spec v0.3.
+## Zone 5 (slice-05-spec v0.3): the checks of every zone-5 puzzle on every level and both value profiles: the answer
+## passes, the typical mistake gives its rule, easy names the first wrong part.
 
 const LEVELS := ["easy", "normal", "hard"]
 
@@ -78,3 +77,70 @@ func test_chap04_board() -> void:
 			check(Zone5Puzzles.chap04_check(v, Zone5Puzzles.solution(data, "PZ-CHAP-04", lvl))["ok"], "%s %s: the answer" % [prof, lvl])
 			var r := Zone5Puzzles.chap04_check(v, Zone5Puzzles.mistake(data, "PZ-CHAP-04", lvl))
 			check(not r["ok"] and r["rule"] == "wrong_figure_tarn", "%s %s: Weld marked as Tarn" % [prof, lvl]))
+
+
+func test_work06_only_the_poker() -> void:
+	var v := data.values("PZ-WORK-06", "normal")
+	check(Zone5Puzzles.work06_check(v, "IT-POKER")["ok"], "the poker goes into the vice")
+	check(Zone5Puzzles.work06_check(v, "IT-CLOCK-KEY")["rule"] == "wrong_item", "the clock key does not")
+
+
+func test_maze02_statues_turn_to_their_sides() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-MAZE-02", lvl)
+			var pos := Zone5Puzzles.maze02_start(v)
+			var t := Zone5Puzzles.maze02_targets(data, v)
+			check(not Zone5Puzzles.maze02_done(data, v, pos), "%s %s: the start is not solved" % [prof, lvl])
+			# along the chain from its head: each statue turned until it looks right (it pulls only the next one)
+			for k in Zone5Puzzles.STATUES:
+				var guard := 0
+				while int(pos[k]) != int(t[k]) and guard < 8:
+					pos = Zone5Puzzles.maze02_turn(v, pos, k, 1)
+					guard += 1
+			check(Zone5Puzzles.maze02_done(data, v, pos), "%s %s: N → E → S → W in order solves it: %s" % [prof, lvl, pos])
+			check(Zone5Puzzles.maze02_warm(data, v, pos).size() == (4 if lvl == "easy" else 0), "%s %s: warm medallions only on easy" % [prof, lvl]))
+	# spec 6.5 (test, normal): turning N by −1 turns E with it, not S
+	var v := data.values("PZ-MAZE-02", "normal")
+	var p := Zone5Puzzles.maze02_turn(v, Zone5Puzzles.maze02_start(v), "N", -1)
+	check(p["N"] == 3 and p["E"] == 5 and p["S"] == 0, "a turn pulls the neighbour only: %s" % p)
+
+
+func test_maze03_plugs_and_code() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-MAZE-03", lvl)
+			var board: Dictionary = Zone5Puzzles.solution(data, "PZ-MAZE-03", lvl)
+			check(Zone5Puzzles.maze03_check(data, v, board)["ok"], "%s %s: every plug at its side" % [prof, lvl])
+			check(board[7] == "wave", "%s %s: the Wave is left for NW" % [prof, lvl])
+			var r := Zone5Puzzles.maze03_check(data, v, Zone5Puzzles.mistake(data, "PZ-MAZE-03", lvl))
+			check(not r["ok"] and r["rule"] == "wrong_plug", "%s %s: owl and feather swapped pop out" % [prof, lvl])
+			check(r["params"].has("index") == (lvl == "easy"), "%s %s: only easy names the hole" % [prof, lvl])
+			var seated := Zone5Puzzles.maze03_seated(data, v)
+			check(seated.size() == (4 if lvl == "easy" else 0), "%s %s: seated plugs %s" % [prof, lvl, seated])
+			for d in Zone5Puzzles.maze03_drawer(v):
+				if str(d).contains("_"):
+					check(Zone5Puzzles.side_of(data, str(d)) == -1, "%s %s: decoy %s has no side" % [prof, lvl, d])
+			check(Zone5Puzzles.maze03_code(data, v) == Array(v["answer"]), "%s %s: the shadow reads %s" % [prof, lvl, v["answer"]]))
+
+
+func test_chap01_lock_is_the_dial_code() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var code := Zone5Puzzles.chap01_code(data, lvl)
+			check(code == Array(data.values("PZ-MAZE-03", lvl)["answer"]), "%s %s: the lock = the dial %s" % [prof, lvl, code])
+			check(Zone5Puzzles.chap01_check(data, lvl, code)["ok"], "%s %s: opens" % [prof, lvl])
+			var r := Zone5Puzzles.chap01_check(data, lvl, Zone5Puzzles.mistake(data, "PZ-CHAP-01", lvl))
+			check(not r["ok"] and r["rule"] == "wrong_ring", "%s %s: reversed rings stay shut" % [prof, lvl]))
+
+
+func test_chap03_slabs_follow_the_line() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-CHAP-03", lvl)
+			var want := Zone5Puzzles.chap02_slab_order(data.values("PZ-CHAP-02", lvl))
+			check(Array(v["answer"]) == want, "%s %s: the slabs = the glints along the line" % [prof, lvl])
+			check(Zone5Puzzles.chap03_check(v, want)["ok"], "%s %s: the niche opens" % [prof, lvl])
+			var r := Zone5Puzzles.chap03_check(v, Zone5Puzzles.mistake(data, "PZ-CHAP-03", lvl))
+			check(not r["ok"] and r["rule"] == "wrong_slab", "%s %s: reversed slabs spring back" % [prof, lvl])
+			check(r["params"].has("index") == (lvl == "easy"), "%s %s: only easy names the slab" % [prof, lvl]))

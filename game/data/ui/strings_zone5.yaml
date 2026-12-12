@@ -9,13 +9,13 @@ strings:
   doc.work.drive.title:   { ru: "Чертёж привода автомата", en: "Drawing of the automaton's drive" }
   doc.work.owl.title:     { ru: "Эскиз заводной совы", en: "Sketch of a clockwork owl" }
   doc.work.owl.margin:    { ru: "Я дал тебе ключ задолго до этого дня.", en: "I gave you the key long before this day." }
+  doc.maze.guards.title:  { ru: "Надпись у колонны стражей", en: "The words by the guardians' column" }
   doc.maze.guards:        { ru: "Каждый страж — лицом к своей стороне.", en: "Each guardian faces his own side." }
   doc.maze.engraving.title: { ru: "Надпись на ободе солнечных часов", en: "The words on the sundial's rim" }
   doc.maze.engraving.noon: { ru: "Где сова смотрит на север — там полдень.", en: "Where the owl looks north — there is noon." }
-  doc.maze.engraving.read.cw: { ru: "Первый знак — под тенью. Дальше — по часовой стрелке, по точкам.", en: "The first sign lies under the shadow. Then on, clockwise, as the dots show." }
-  doc.maze.engraving.read.ccw: { ru: "Первый знак — под тенью. Дальше — против часовой стрелки, по точкам.", en: "The first sign lies under the shadow. Then on, anticlockwise, as the dots show." }
   doc.maze.bonus.title:   { ru: "Детский рисунок из колонны", en: "A child's drawing from the column" }
   doc.maze.bonus:         { ru: "В.\n—\nПервой прошла стражей. Без подсказок.", en: "V.\n—\nThe first to get past the guardians. Without any hints." }
+  doc.chap.altar.title:   { ru: "Надпись на ступени алтаря", en: "The words on the altar step" }
   doc.chap.altar:         { ru: "Куда смотрит сова — туда и иди.", en: "Where the owl looks — that is your way." }
   doc.chap.glass.title:   { ru: "Витраж часовни", en: "The chapel window" }
   doc.chap.board.title:   { ru: "Памятная доска в часовне", en: "The memorial plaque in the chapel" }
@@ -46,6 +46,16 @@ strings:
   snap.work_drive:        { ru: "Чертёж привода", en: "The drive drawing" }
   snap.maze_pedestals:    { ru: "Знаки на постаментах", en: "The signs on the plinths" }
   snap.chap_glass:        { ru: "Витраж с бликами", en: "The window and its glints" }
+  snap.maze_dial:         { ru: "Солнечные часы: три кольца и тень", en: "The sundial: three rings and the shadow" }
+  nb.clue.cl_card_slot.where: { ru: "Мастерская, стойка перфокарт «Полночи»", en: "The workshop, Midnight's card rack" }
+  nb.clue.cl_card_slot.seen: { ru: "Одно гнездо пустое, пыль вокруг стёрта.", en: "One slot empty, the dust around it wiped." }
+  nb.clue.cl_card_slot.thought: { ru: "Кто ходил в мастерскую, куда «никого не пускали»?", en: "Who came into a workshop where 'no one was let in'?" }
+  nb.clue.cl_gears_taken.where: { ru: "Мастерская, автомат-привратник", en: "The workshop, the doorman automaton" }
+  nb.clue.cl_gears_taken.seen: { ru: "Привод пуст; на полке в пыли чистый квадрат от лотка.", en: "The drive is empty; a clean square in the dust where a tray stood." }
+  nb.clue.cl_gears_taken.thought: { ru: "Унесли недавно. Зачем кому-то шестерни?", en: "Taken recently. Why would anyone want gears?" }
+  nb.clue.cl_weld_brooch.where: { ru: "Часовня, памятная доска и снимок 1901 года", en: "The chapel, the plaque and the 1901 photograph" }
+  nb.clue.cl_weld_brooch.seen: { ru: "Тарн — с перстнем, Вельд — с рейсфедером в кармане. На лацкане у Вельда — маятник в квадрате.", en: "Tarn with his signet ring, Veld with a drawing pen in his pocket. On Veld's lapel — a pendulum in a square." }
+  nb.clue.cl_weld_brooch.thought: { ru: "Тот же знак — на печатке из ниши. И на той броши у часовни?", en: "The same sign as on the seal from the niche. And on the brooch I saw by the chapel?" }
   goal.g16:               { ru: "Мастерская Тарна — при дневном свете", en: "Tarn's workshop — by daylight" }
   goal.g16.where:         { ru: "Мастерская Тарна: за садовой калиткой, у восточного крыла", en: "Tarn's workshop: through the garden gate, by the east wing" }
   goal.g16.hard:          { ru: "Что Тарн хотел показать мне днём?", en: "What did Tarn want to show me by daylight?" }
@@ -101,7 +111,7 @@ strings:
   cu.open.PZ-WORK-06:     { ru: "Заняться тисками", en: "Work on the vice" }
   cu.open.PZ-MAZE-02:     { ru: "Повернуть стражей", en: "Turn the guardians" }
   cu.open.PZ-MAZE-03:     { ru: "Заняться часами", en: "Work on the sundial" }
-  cu.open.PZ-CHAP-01:     { ru: "Крутить диски", en: "Turn the discs" }
+  cu.open.PZ-CHAP-01:     { ru: "Крутить кольца", en: "Turn the rings" }
   cu.open.PZ-CHAP-02:     { ru: "Повернуть зеркало", en: "Turn the mirror" }
   cu.open.PZ-CHAP-03:     { ru: "К плитам", en: "To the slabs" }
   cu.open.PZ-CHAP-04:     { ru: "Сверить снимок", en: "Compare the photograph" }

@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Unit tests of the zone-5 solvers (tools/zone5_data.py, slice-05-spec v0.2 6.x / 11.2) on the spec's worked examples
+"""Unit tests of the zone-5 solvers (tools/zone5_data.py, slice-05-spec v0.3 6.x / 6.12a / 11.2) on the spec's worked examples
 and synthetic data, plus the uniqueness / derivability of every answer in values/test.yaml and release.yaml.
-
-MAZE-02, MAZE-03 (+ the 6-step solver 6.12a and CHAP-01), CHAP-03, WORK-06 wait for spec v0.3 (coordinator, 12.12).
 
     python3 game/tools/test_zone5_solvers.py
 """
@@ -20,6 +18,10 @@ import zone5_data as z5  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 SIGNS = z5._load_signs(DATA)
+
+
+def _slice5() -> dict:
+    return (yaml.safe_load((DATA / "slices" / "slice_05.yaml").read_text(encoding="utf-8")) or {})["slice"]
 
 
 def _profile(prof: str) -> dict:
@@ -67,6 +69,122 @@ class SpecExamples(unittest.TestCase):
         self.assertEqual(z5.chap04_space({"figures": 4, "mark_options": ["a", "b", "c", "d"]}, SIGNS), 48)
 
 
+    def test_maze02_spec_6_5(self):
+        start = {"N": 4, "E": 6, "S": 0, "W": 2}
+        chain = [["N", "E"], ["E", "S"], ["S", "W"]]
+        # Н: Луна, Перо, Ключ, Звезда → цель С 3, В 4, Ю 1, З 6; С −1 → В −1 → Ю +2 → З +2 (one neighbour pulled)
+        v = {"start": start, "links": chain, "pedestals": ["moon", "feather", "key", "star"]}
+        self.assertEqual(z5.maze02_targets(v, SIGNS), {"N": 3, "E": 4, "S": 1, "W": 6})
+        self.assertEqual(z5.maze02_solve(v, SIGNS), [{"N": 7, "E": 7, "S": 2, "W": 2}])
+        # Л: no links — С −1, В −2, Ю +1, З +4
+        self.assertEqual(z5.maze02_solve(dict(v, links=[]), SIGNS), [{"N": 7, "E": 6, "S": 1, "W": 4}])
+        # С: Маятник, Сова, Шестерня, Звезда → С +1 → В +1 → Ю +1 → З +3
+        v = {"start": start, "links": chain, "pedestals": ["pendulum", "owl", "gear", "star"]}
+        self.assertEqual(z5.maze02_solve(v, SIGNS), [{"N": 1, "E": 1, "S": 1, "W": 3}])
+        # a closed ring (W → N) breaks uniqueness: the check must see it
+        v2 = dict(v, links=chain + [["W", "N"]])
+        self.assertNotEqual(len(z5.maze02_solve(v2, SIGNS)), 1)
+
+    def test_maze03_spec_6_12a(self):
+        rings_n = {"inner": ["key", "star", "owl", "wave", "pendulum", "gear", "feather", "moon"],
+                   "middle": ["gear", "moon", "wave", "feather", "owl", "star", "key", "pendulum"]}
+        all8 = ["owl", "key", "gear", "moon", "feather", "pendulum", "star", "wave"]
+        # Н: 8 plugs, one placement; the Wave is left for NW
+        v = {"plugs_to_place": all8, "shadow": "NW", "rings": rings_n}
+        pl = z5.maze03_placements(v, SIGNS)
+        self.assertEqual(len(pl), 1)
+        self.assertEqual(pl[0][7], "wave")
+        self.assertEqual(z5.maze03_code(v, pl[0]), ["moon", "pendulum", "wave"])
+        self.assertEqual(z5.maze03_wave_by_exclusion(SIGNS), [7])
+        # Л: four seated (key, moon, pendulum, wave), four to place
+        pl = z5.maze03_placements({"plugs_to_place": ["owl", "gear", "feather", "star"]}, SIGNS)
+        self.assertEqual(len(pl), 1)
+        self.assertEqual(sorted(pl[0].values()), sorted(all8))
+        # С: the two masters' marks have no side — never placed
+        pl = z5.maze03_placements({"plugs_to_place": all8, "decoys": ["owl_circle", "pendulum_square"]}, SIGNS)
+        self.assertEqual(len(pl), 1)
+        self.assertNotIn("owl_circle", pl[0].values())
+        # signs missing from plugs_to_place sit already (Л): seated + placed = the 8 holes
+        self.assertEqual(len(z5.maze03_placements({"plugs_to_place": []}, SIGNS)), 1)
+
+    def test_maze03_checks_catch_bad_values(self):
+        vals = _profile("test")
+        d = {"slice5": _slice5()}
+        bad = dict(vals)
+        m = {k: dict(x) if isinstance(x, dict) else x for k, x in vals["PZ-MAZE-03"].items()}
+        m["normal"] = dict(m["normal"], answer=["moon", "moon", "wave"])
+        bad["PZ-MAZE-03"] = m
+        rep = _Rep()
+        z5.check_maze03(d, rep, "test", bad, SIGNS)
+        self.assertTrue(any("under the shadow" in e for e in rep.errors), rep.errors)
+        rep = _Rep()
+        z5.check_maze03({"slice5": dict(d["slice5"], dial_shadow={"axis_deg": 290, "width_deg": 14})}, rep, "test",
+                        vals, SIGNS)
+        self.assertTrue(any("axis_deg" in e for e in rep.errors), rep.errors)
+        rep = _Rep()
+        z5.check_maze03({"slice5": dict(d["slice5"], dial_shadow={"axis_deg": 315, "width_deg": 30})}, rep, "test",
+                        vals, SIGNS)
+        self.assertTrue(any("width_deg" in e for e in rep.errors), rep.errors)
+
+    def test_chap01_and_chap03_follow_their_sources(self):
+        vals = _profile("test")
+        self.assertEqual(z5.chap01_code(vals, "hard"), vals["PZ-MAZE-03"]["hard"]["answer"])
+        bad = dict(vals)
+        bad["PZ-CHAP-03"] = dict(vals["PZ-CHAP-03"], normal={"answer": ["owl", "key"], "check": "end"})
+        rep = _Rep()
+        z5.check_chap03({}, rep, "test", bad, SIGNS)
+        self.assertTrue(any("glints along the line" in e for e in rep.errors))
+        bad["PZ-MAZE-02"] = dict(vals["PZ-MAZE-02"], hard=dict(vals["PZ-MAZE-02"]["hard"],
+                                                               pedestals=["wave", "owl", "gear", "star"]))
+        rep = _Rep()
+        z5.check_maze02({}, rep, "test", bad, SIGNS, vals)
+        self.assertTrue(any("Wave" in e for e in rep.errors))
+
+    def test_item_gate_only_two(self):
+        vals = _profile("test")
+        bad = dict(vals)
+        bad["PZ-CHAP-01"] = dict(vals["PZ-CHAP-01"], all=dict(vals["PZ-CHAP-01"]["all"], item_gate=True))
+        rep = _Rep()
+        z5.check_item_gates({}, rep, "test", bad)
+        self.assertTrue(any("PZ-CHAP-01" in e for e in rep.errors))
+
+
+class ForbiddenWords(unittest.TestCase):
+    """texts 13: the list catches the surname, the initials and kinship next to Ida — field by field; it lets through
+    Oscar Veld alone, «Иду» the verb without kinship, Veronica's «В.» (13.3)."""
+    FW = (yaml.safe_load((DATA / "world" / "forbidden_words.yaml").read_text(encoding="utf-8")) or {})["forbidden"]
+
+    def hits(self, text, lang="ru", ident="X"):
+        return z5.forbidden_hits(self.FW, ident, lang, text)
+
+    def test_caught(self):
+        for t in ("Это Ида Вельд.", "Письмо Иде Вельд", "барышня Вельд", "Ида В. из каталога", "И. В. — подпись",
+                  "его внучка", "Ида Оскаровна", "Ида — внук?", "У Иды был дед-часовщик", "каталог Вельда"):
+            self.assertTrue(self.hits(t), t)
+        for t in ("Ida Veld", "Miss Veld", "Ida V.", "signed I. V.", "his granddaughter", "Ida's grandfather",
+                  "Veld's catalogue"):
+            self.assertTrue(self.hits(t, "en"), t)
+
+    def test_let_through(self):
+        for t in ("Оскар Вельд, мастер.", "Иду. День вышел длиннее.", "В. — Вероника", "А. Т.", "С. К.",
+                  "Тот же знак — на печатке из ниши. И на той броши у часовни?"):
+            self.assertEqual(self.hits(t), [], t)
+        for t in ("Oscar Veld, master.", "Ida's brooch — the same sign as on the seal?", "A. T."):
+            self.assertEqual(self.hits(t, "en"), [], t)
+
+    def test_field_by_field_and_allow(self):
+        # «Иды» in .thought and «Вельд» in .seen are two fields — no hit (13.4)
+        self.assertEqual(self.hits("И на броши Иды?") + self.hits("На лацкане у Вельда — маятник."), [])
+        fw = dict(self.FW, allow=["DLG-IDA-CONFESS"])
+        self.assertEqual(z5.forbidden_hits(fw, "DLG-IDA-CONFESS", "ru", "Я — Ида Вельд."), [])
+
+    def test_check_reports_a_line(self):
+        rep = _Rep()
+        z5.check_forbidden({"forbidden_words": self.FW, "lines": {"DLG-X": {"text_ru": "Ида Вельд", "text_en": "-"}},
+                            "strings": {"k": {"ru": "-", "en": "Ida's grandpa"}}}, rep)
+        self.assertEqual(len(rep.errors), 2, rep.errors)
+
+
 class ValuesUnique(unittest.TestCase):
     """Both profiles, every level: the answers are unique and follow from what the world shows."""
 
@@ -94,8 +212,24 @@ class ValuesUnique(unittest.TestCase):
                 order = z5.chap02_slab_order(v)
                 self.assertEqual(len(set(order)), len(order), f"{prof} {lvl}: the slabs of the line all differ")
 
+    def test_maze_and_chapel_unique(self):
+        for prof in ("test", "release"):
+            vals = _profile(prof)
+            for lvl in z5.LEVELS:
+                m2 = z5.values(vals, "PZ-MAZE-02", lvl)
+                self.assertEqual(len(z5.maze02_solve(m2, SIGNS)), 1, f"{prof} {lvl} MAZE-02")
+                m3 = z5.values(vals, "PZ-MAZE-03", lvl)
+                pl = z5.maze03_placements(m3, SIGNS)
+                self.assertEqual(len(pl), 1, f"{prof} {lvl} MAZE-03 placements")
+                code = z5.maze03_code(m3, pl[0])
+                self.assertEqual(code, m3["answer"], f"{prof} {lvl}")
+                self.assertEqual(z5.chap01_code(vals, lvl), code, f"{prof} {lvl} CHAP-01")
+                c2 = z5.values(vals, "PZ-CHAP-02", lvl)
+                self.assertEqual(z5.values(vals, "PZ-CHAP-03", lvl)["answer"], z5.chap02_slab_order(c2))
+
     def test_data_build_checks_pass(self):
-        d = {"values": {"test": _profile("test"), "release": yaml.safe_load(
+        d = {"slice5": _slice5(), "forbidden_words": ForbiddenWords.FW,
+             "strings": {k: {"ru": "x", "en": "x"} for k in ("doc.maze.guards", "doc.chap.altar")}, "values": {"test": _profile("test"), "release": yaml.safe_load(
             (DATA / "values" / "release.yaml").read_text(encoding="utf-8"))}, "signs": {s["id"]: s for s in SIGNS}}
         rep = _Rep()
         z5.check(d, rep)

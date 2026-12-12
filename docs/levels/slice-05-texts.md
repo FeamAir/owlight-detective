@@ -304,7 +304,7 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | nb.clue.cl_gears_taken.thought | Унесли недавно. Зачем кому-то шестерни? | Taken recently. Why would anyone want gears? |
 | nb.clue.cl_weld_brooch.where | Часовня, памятная доска и снимок 1901 года | The chapel, the plaque and the 1901 photograph |
 | nb.clue.cl_weld_brooch.seen | Тарн — с перстнем, Вельд — с рейсфедером в кармане. На лацкане у Вельда — маятник в квадрате. | Tarn with his signet ring, Veld with a drawing pen in his pocket. On Veld's lapel — a pendulum in a square. |
-| nb.clue.cl_weld_brooch.thought | Тот же знак — на печатке из ниши. И на броши Иды? | The same sign as on the seal from the niche. And on Ida's brooch? |
+| nb.clue.cl_weld_brooch.thought | Тот же знак — на печатке из ниши. И на той броши у часовни? | The same sign as on the seal from the niche. And on the brooch I saw by the chapel? |
 
 `.thought` у `cl_weld_brooch` — вторая фраза только после `EV-IDA-MAZE` (иначе Клара брошь ещё не видела).
 

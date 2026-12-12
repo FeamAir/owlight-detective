@@ -328,7 +328,9 @@ def main() -> int:
                 continue
             if apply_ao(faces, src, vp):
                 print(f"{vp}: ambient occlusion from the depth faces")
-            name = pano_name.get(vp)
+            # viewpoints.yaml wins; the blockout marker's meta panorama names a new point (zone 5) or a day twin
+            name = pano_name.get(vp) if not bake["viewpoints"][vp].get("variant_of") else None
+            name = name or bake["viewpoints"][vp].get("panorama")
             if not name:
                 print(f"warning: {vp} has no panorama in viewpoints.yaml, skipped")
                 continue
@@ -365,6 +367,8 @@ def main() -> int:
     if bake.get("floorplan_f2"):                     # zone 3: the second floor (gallery, Julian's room) — map page f2
         floor.update(write_floorplan(bake, bake["floorplan_f2"]))
     for vp, e in bake["viewpoints"].items():
+        if e.get("variant_of"):                     # a day twin (zone 5 A5): same place as its viewpoint, no anchors
+            continue
         m = bake["map"]["viewpoints"].get(vp, {})
         doc["viewpoints"][vp] = {
             "heading": e["heading"], "interior": e["interior"],
@@ -540,6 +544,8 @@ def write_floorplan(bake: dict, fp: dict) -> dict:
     vps = {}
     for vp, e in bake["viewpoints"].items():
         if not e.get("interior") or not (level + 1.0 < e["eye"][1] < level + 2.5):
+            continue
+        if not (x0 <= e["eye"][0] <= x1 and z0 <= e["eye"][2] <= z1):   # zone 5: the chapel is not in the house
             continue
         cx, cy = px(e["eye"][0], e["eye"][2])
         dr.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], outline=INK_RGB + (200,), width=2)

@@ -114,6 +114,10 @@ func _run() -> void:
 		var entry := {"heading": heading, "eye": [eye.x, eye.y, eye.z], "interior": bool(m.get_meta("interior")), "anchors": {}}
 		if m.has_meta("rooms"):
 			entry["rooms"] = m.get_meta("rooms")
+		if m.has_meta("panorama"):              # zone 5: the panorama name before viewpoints.yaml has the point
+			entry["panorama"] = m.get_meta("panorama")
+		if m.has_meta("variant_of"):            # zone 5 (A5): a day twin of a viewpoint — image only, no anchors
+			entry["variant_of"] = m.get_meta("variant_of")
 		for a in anchors:
 			if not (vp_id in a.get_meta("vps")):
 				continue

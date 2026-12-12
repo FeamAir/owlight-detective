@@ -5,6 +5,10 @@ extends SceneTree
 ## Output: <out>/map_garden.png + map_garden.json (frame, viewpoint positions u/v).
 ##
 ##   xvfb-run -a godot --path game --rendering-driver opengl3 -s res://art_src/render_zone4_map.gd -- --out=/abs/dir
+##
+## Zone 5 (slice-05-spec 4.3): --overlays also writes transparent sheets of the same frame from zone5_check.tscn —
+## map_garden_workshop.png (the annex and the path round it: shown after the first visit of VP-WORK-0) and
+## map_garden_chapel_open.png (the chapel in its own colours: after GT-P09, over the grey of the base sheet).
 
 const X0 := -25.0
 const X1 := 35.0
@@ -13,12 +17,15 @@ const Z1 := -36.0
 const PX_PER_M := 12.0
 
 var out_dir := ""
+var overlays := false
 
 
 func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="):
 			out_dir = a.substr(6)
+		elif a == "--overlays":
+			overlays = true
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	_run.call_deferred()
 
@@ -75,7 +82,8 @@ func _run() -> void:
 	sv.get_texture().get_image().save_png("%s/map_garden.png" % out_dir)
 	var vps := {}
 	var vpn := scene.get_node_or_null("Viewpoints")
-	for vp in [["VP-ALLEY-1", Vector2(0, -46)], ["VP-GARD-1", Vector2(9, -94)], ["VP-MAZE-C", Vector2(9, -108)]]:
+	for vp in [["VP-ALLEY-1", Vector2(0, -46)], ["VP-GARD-1", Vector2(9, -94)], ["VP-MAZE-C", Vector2(9, -108)],
+			["VP-WORK-0", Vector2(19.5, -62.5)], ["VP-WORK-1", Vector2(19.8, -71.4)], ["VP-CHAP-1", Vector2(9, -125)]]:   # zone 5 (4.3)
 		var p: Vector2 = vp[1]
 		if vpn != null and vpn.get_node_or_null(str(vp[0])) != null:
 			var g: Vector3 = (vpn.get_node(str(vp[0])) as Node3D).global_position
@@ -86,4 +94,38 @@ func _run() -> void:
 		"frame_m": {"x": [X0, X1], "z": [Z0, Z1]}, "viewpoints": vps}, "  "))
 	fa.close()
 	print("rendered map_garden ", size)
+	if overlays:
+		sv.remove_child(scene)
+		scene.free()
+		await _overlay(sv, cam, ["annex", "path"], "map_garden_workshop")
+		await _overlay(sv, cam, ["chapel"], "map_garden_chapel_open")
 	quit(0)
+
+
+## Only the meshes tagged z4_mask in `tags`, in their own colours, lit as the base sheet, on a transparent background.
+func _overlay(sv: SubViewport, cam: Camera3D, tags: Array, name: String) -> void:
+	var scene: Node3D = load("res://art_src/zone5_check.tscn").instantiate()
+	sv.add_child(scene)
+	sv.transparent_bg = true
+	var env: Environment = scene.get_node("WorldEnvironment").environment
+	env.fog_enabled = false
+	env.background_mode = Environment.BG_CLEAR_COLOR
+	(scene.get_node("Sun") as DirectionalLight3D).directional_shadow_max_distance = 200.0
+	var all: Array = []
+	_all_geo(scene, all)
+	for g: GeometryInstance3D in all:
+		g.visible = str(g.get_meta("z4_mask", "")) in tags
+	cam.make_current()
+	for i in 4:
+		await RenderingServer.frame_post_draw
+	sv.get_texture().get_image().save_png("%s/%s.png" % [out_dir, name])
+	print("rendered ", name)
+	sv.remove_child(scene)
+	scene.free()
+
+
+func _all_geo(n: Node, acc: Array) -> void:
+	if n is GeometryInstance3D:
+		acc.append(n)
+	for c in n.get_children():
+		_all_geo(c, acc)

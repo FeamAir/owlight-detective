@@ -24,7 +24,8 @@ GAME = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(GAME / "tools"))
 from pano_bake import FACES, cube_to_equirect  # noqa: E402
 
-CLASSES = {"hedge": (0, 255, 0), "statue": (0, 0, 255), "chapel": (255, 0, 0)}
+CLASSES = {"hedge": (0, 255, 0), "statue": (0, 0, 255), "chapel": (255, 0, 0),
+           "annex": (255, 0, 255), "path": (0, 255, 255)}    # zone 5 A6 (slice-05-spec 4.4)
 
 
 def classify(eq: np.ndarray) -> dict:

@@ -167,8 +167,10 @@ def zone2_legacy() -> set[str]:
 
 
 def _key_tables(text: str):
-    """Rows of tables whose header starts with «Ключ»: (key, ru, en)."""
+    """Rows of tables whose header starts with «Ключ»: (key, ru, en). The usual table is «Ключ | Контекст | RU | EN»;
+    a table headed «Ключ | RU | EN» (zone 5 texts 7.2) has no context column — the columns are taken by the header."""
     in_key_table = False
+    ru_i, en_i = 2, 3
     for raw in text.splitlines():
         if not raw.startswith("|"):
             in_key_table = False
@@ -176,13 +178,14 @@ def _key_tables(text: str):
         cells = _cells(raw)
         if cells and cells[0] == "Ключ":
             in_key_table = True
+            ru_i, en_i = (1, 2) if cells[1:3] == ["RU", "EN"] else (2, 3)
             continue
         if not in_key_table or set(cells[0]) <= {"-", ":"}:
             continue
         m = KEY_RE.match(cells[0])
-        if not m or len(cells) < 4:
+        if not m or len(cells) <= en_i:
             continue
-        yield m.group(1), cells[2], cells[3]
+        yield m.group(1), cells[ru_i], cells[en_i]
 
 
 def _ledger_hard(ru_hint: str, en_hint: str, base: tuple[str, str]) -> tuple[str, str]:

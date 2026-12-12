@@ -220,6 +220,7 @@ func build() -> void:
 	_zone3_patches()
 	_annex()
 	preload("res://art_src/blockout_zone4.gd").new(self).build_house()   # zone 4 (slice-04 v0.4): own file
+	preload("res://art_src/blockout_zone5.gd").new(self).build_house()   # zone 5 (slice-05 v0.3): own file
 	_house_people()
 	_workshop_photo()
 	_icon_models()

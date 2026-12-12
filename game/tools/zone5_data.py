@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zone 5 «Утро дня 2: мастерская, солнечные часы, часовня» (docs/levels/slice-05-spec.md v0.2): solvers, checks.
+"""Zone 5 «Утро дня 2: мастерская, солнечные часы, часовня» (docs/levels/slice-05-spec.md v0.3): solvers, checks.
 
 data_build.py calls check() — spec 11.2. The solvers are plain functions (tools/test_zone5_solvers.py calls them on the
 values of both profiles):
@@ -12,21 +12,32 @@ values of both profiles):
   chap02_slab_order(v)          → the slabs lit along the lead line, in order — the answer of CHAP-03 (11.2 п. 7–8)
   chap04_space(v)               → the search space of the three answers (figure, figure, mark)
 
-Waiting for spec v0.3 (coordinator, 12.12 — the rule must be seen in the world): MAZE-02, MAZE-03 (and the 6-step
-solver 6.12a with CHAP-01), CHAP-03, WORK-06. Their checks join when their values do.
+  maze02_targets(v, signs)      → each statue's target side index (the side of its pedestal's sign, 0 N … 7 NW)
+  maze02_solve(v, signs)        → all turn vectors (mod 8) that bring the statues from start to target through the
+                                  links — must be exactly one (11.2 п. 4)
+  maze03_placements(v, signs)   → 6.12a п. 1: every placement of the level's plugs where each plug sits in the hole of
+                                  its sign's side (the owl on the noon line = N); decoys have no side → rejected
+  maze03_wave_by_exclusion(...) → 6.12a п. 2: the hole left when the 7 signs with a known side are placed
+  maze03_code(v, outer)         → 6.12a п. 3: (inner[s], middle[s], outer[s]) under the shadow
+  chap01_code(vals, lvl)        → the lock's code = PZ-MAZE-03.answer, order inner, middle, outer (6.12a п. 5)
 
   python3 game/tools/zone5_data.py --report      # solver results for both profiles
 """
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
 import yaml
 
 LEVELS = ("easy", "normal", "hard")
-ZONE5_PUZZLES = ("PZ-WORK-01", "PZ-WORK-02", "PZ-WORK-03", "PZ-CHAP-02", "PZ-CHAP-04")
+ZONE5_PUZZLES = ("PZ-WORK-01", "PZ-WORK-02", "PZ-WORK-03", "PZ-WORK-06", "PZ-MAZE-02", "PZ-MAZE-03", "PZ-CHAP-01",
+                 "PZ-CHAP-02", "PZ-CHAP-03", "PZ-CHAP-04")
+ITEM_GATES = ("PZ-WORK-02", "PZ-WORK-06")       # 11.2 п. 14: only these two are «bring the item»
+SIDES = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
+STATUES = ("N", "E", "S", "W")
 STRIP_AGAIN, STRIP_END = 11, 12
 MARK_SHAPES = ("circle", "square")
 
@@ -133,6 +144,82 @@ def chap04_space(v: dict, signs: list[dict]) -> int:
     return n * (n - 1) * len(chap04_options(v, signs))
 
 
+def side_of(signs: list[dict]) -> dict[str, int]:
+    return {str(s["id"]): SIDES.index(str(s["side"])) for s in signs if s.get("side") in SIDES}
+
+
+def maze02_targets(v: dict, signs: list[dict]) -> dict[str, int]:
+    sd = side_of(signs)
+    return {st: sd.get(str(sg), -1) for st, sg in zip(STATUES, v.get("pedestals") or [])}
+
+
+def maze02_apply(v: dict, turns: dict[str, int]) -> dict[str, int]:
+    """A turn of a statue turns it and its neighbour along the links by the same step — the neighbour only, the pull
+    does not run on (spec 6.5: В 6 + (−1) + (−1) = 4)."""
+    nxt = {a: b for a, b in (v.get("links") or [])}
+    pos = {st: int((v.get("start") or {}).get(st, 0)) for st in STATUES}
+    for st in STATUES:
+        k = turns.get(st, 0)
+        pos[st] = (pos[st] + k) % 8
+        if nxt.get(st):
+            pos[nxt[st]] = (pos[nxt[st]] + k) % 8
+    return pos
+
+
+def maze02_solve(v: dict, signs: list[dict]) -> list[dict[str, int]]:
+    tgt = maze02_targets(v, signs)
+    out = []
+    for n in range(8 ** 4):
+        turns = {st: (n // 8 ** i) % 8 for i, st in enumerate(STATUES)}
+        if maze02_apply(v, turns) == tgt:
+            out.append(turns)
+    return out
+
+
+def maze03_placements(v: dict, signs: list[dict]) -> list[dict[int, str]]:
+    """6.12a п. 1 — backtracking over the holes: a plug goes only where its side is (a decoy has none → nowhere)."""
+    sd = side_of(signs)
+    plugs = list(v.get("plugs_to_place") or []) + list(v.get("decoys") or [])
+    seated = {sd[x]: x for x in sd if x not in plugs}          # easy: the other plugs already sit in their holes
+    need = 8 - len(seated)
+    found: list[dict[int, str]] = []
+
+    def place(i: int, board: dict[int, str], used: int) -> None:
+        if used == need:
+            found.append(dict(board))
+            return
+        if i == len(plugs):
+            return
+        x = plugs[i]
+        if x in sd and sd[x] not in board:                       # the only hole a plug may go to
+            board[sd[x]] = x
+            place(i + 1, board, used + 1)
+            del board[sd[x]]
+        if len(plugs) - i - 1 >= need - used:                    # leave this plug (decoy) in the drawer
+            place(i + 1, board, used)
+
+    place(0, dict(seated), 0)
+    return found
+
+
+def maze03_wave_by_exclusion(signs: list[dict]) -> list[int]:
+    """6.12a п. 2: the seven signs with a side known in zone 5 (not the Wave) fill seven holes; what holes are left."""
+    sd = side_of(signs)
+    return [h for h in range(8) if h not in {sd[x] for x in sd if x != "wave"}]
+
+
+def maze03_code(v: dict, outer: dict[int, str]) -> list[str]:
+    s = SIDES.index(str(v.get("shadow")))
+    r = v.get("rings") or {}
+    return [str((r.get("inner") or [None] * 8)[s]), str((r.get("middle") or [None] * 8)[s]), str(outer.get(s))]
+
+
+def chap01_code(all_vals: dict, lvl: str) -> list[str]:
+    src = str(values(all_vals, "PZ-CHAP-01", lvl).get("code_from", ""))
+    pid, _, key = src.partition(".")
+    return list(values(all_vals, pid, lvl).get(key) or [])
+
+
 # ====================================================================== data_build: checks (spec 11.2)
 
 def _sign_seqs(vals: dict, signs: set) -> dict[str, list[str]]:
@@ -156,7 +243,7 @@ def check_codes(d, rep, prof, vals, signs: list[dict]) -> None:
     """11.2 п. 11: the sign codes of zone 5 never run as a sequence inside the codes of zones 1–4 (nor they in it)."""
     ids = {str(s["id"]) for s in signs}
     seqs = _sign_seqs(vals, ids)
-    mine = {k: s for k, s in seqs.items() if k.split(".")[0] in ZONE5_PUZZLES and k.endswith(".answer")}
+    mine = {k: s for k, s in seqs.items() if k.split(".")[0] in ZONE5_PUZZLES and k.endswith((".answer", ".pedestals"))}
     for k, s in mine.items():
         for k2, s2 in seqs.items():
             if k2.split(".")[0] in ZONE5_PUZZLES or len(s2) > 8:
@@ -247,6 +334,193 @@ def check_chap04(d, rep, prof, vals, signs) -> None:
             rep.err(f"{w}: space {chap04_space(v, signs)} < 300 (11.2 п. 9)")
 
 
+def check_maze02(d, rep, prof, vals, signs, test_vals) -> None:
+    ts = values(test_vals, "PZ-MAZE-02", "normal").get("start")
+    for lvl in LEVELS:
+        v = values(vals, "PZ-MAZE-02", lvl)
+        w = f"values/{prof}.yaml PZ-MAZE-02.{lvl}"
+        ped = list(v.get("pedestals") or [])
+        if len(ped) != 4 or len(set(ped)) != 4 or any(x not in side_of(signs) for x in ped):
+            rep.err(f"{w}.pedestals {ped}: 4 different signs of signs.yaml (N, E, S, W)")
+            continue
+        if "wave" in ped:
+            rep.err(f"{w}.pedestals: the Wave — its side is not known until act IV (11.2 п. 4, 13)")
+        if v.get("start") != ts:
+            rep.err(f"{w}.start {v.get('start')} ≠ test {ts} — the start is the painted panorama (11.2 п. 4)")
+        tgt = maze02_targets(v, signs)
+        st = {k: int(x) for k, x in (v.get("start") or {}).items()}
+        if sum(1 for k in STATUES if tgt[k] != st.get(k)) < 3:
+            rep.err(f"{w}: target {tgt} differs from the start {st} at fewer than 3 statues (11.2 п. 4)")
+        links = [tuple(x) for x in v.get("links") or []]
+        heads = [a for a, _ in links]
+        if len(set(heads)) != len(heads) or any(b in heads[:i + 1] for i, (_, b) in enumerate(links)) \
+                or ("W", "N") in links:
+            rep.err(f"{w}.links {links}: a chain without a cycle (N → E → S → W, 11.2 п. 4)")
+        if lvl != "easy" and links != [("N", "E"), ("E", "S"), ("S", "W")]:
+            rep.err(f"{w}.links: Н, С — the chain N → E → S → W (spec 6.5)")
+        sol = maze02_solve(v, signs)
+        if len(sol) != 1:
+            rep.err(f"{w}: {len(sol)} turn sets bring the statues to their sides — must be exactly 1 (mod 8)")
+
+
+def check_maze03(d, rep, prof, vals, signs) -> None:
+    ids = [str(s["id"]) for s in signs]
+    sl = d.get("slice5") or {}
+    sh = sl.get("dial_shadow") or {}
+    left = maze03_wave_by_exclusion(signs)
+    if left != [SIDES.index("NW")] or side_of(signs).get("wave") != left[0]:
+        rep.err(f"signs.yaml: the hole left after the 7 known sides is {left}, not the Wave's side (6.12a п. 2)")
+    for lvl in LEVELS:
+        v = values(vals, "PZ-MAZE-03", lvl)
+        w = f"values/{prof}.yaml PZ-MAZE-03.{lvl}"
+        if v.get("shadow") != "NW":
+            rep.err(f"{w}.shadow {v.get('shadow')}: NW in test and release (11.2 п. 5)")
+            continue
+        dec = list(v.get("decoys") or [])
+        if any(x in ids for x in dec):
+            rep.err(f"{w}.decoys {dec}: masters' marks, not signs (6.6)")
+        if (lvl == "hard") != bool(dec):
+            rep.err(f"{w}.decoys: only on С (6.6)")
+        want = {"easy": 4, "normal": 8, "hard": 8}[lvl]
+        if len(v.get("plugs_to_place") or []) != want:
+            rep.err(f"{w}.plugs_to_place: {len(v.get('plugs_to_place') or [])} plugs, spec 6.6 — {want}")
+        if lvl == "easy" and "wave" in (v.get("plugs_to_place") or []):
+            rep.err(f"{w}: the Wave sits already on Л (6.12a п. 1)")
+        pl = maze03_placements(v, signs)
+        if len(pl) != 1:
+            rep.err(f"{w}: {len(pl)} placements of the plugs — must be exactly 1 (6.12a п. 1)")
+            continue
+        outer = pl[0]
+        if sorted(outer.values()) != sorted(ids):
+            rep.err(f"{w}: the outer ring {outer} — the 8 signs once each")
+        r = v.get("rings") or {}
+        for ring in ("inner", "middle"):
+            if sorted(r.get(ring) or []) != sorted(ids):
+                rep.err(f"{w}.rings.{ring}: a permutation of the 8 signs (6.12a п. 3)")
+        code = maze03_code(v, outer)
+        if code != list(v.get("answer") or []):
+            rep.err(f"{w}.answer {v.get('answer')} ≠ the signs under the shadow {code} (6.12a п. 3)")
+        if len(set(code)) != 3 or "wave" in code[:2] or code[2] in code[:2]:
+            rep.err(f"{w}: the code {code} — the inner rings under the shadow hold no Wave and not the outer sign "
+                    f"(6.12a п. 6)")
+        if lvl != "easy" and len(v.get("plugs_to_place") or []) < 6:
+            rep.err(f"{w}: stage 2 space < 300 (11.2 п. 5)")
+    if not sh:
+        rep.err("slices/slice_05.yaml dial_shadow: the shadow layer's axis and width are not marked (11.2 п. 5)")
+    else:
+        v = values(vals, "PZ-MAZE-03", "normal")
+        mid = SIDES.index(str(v.get("shadow", "NW"))) * 45
+        if abs(((float(sh.get("axis_deg", -999)) - mid + 180) % 360) - 180) > float(v.get("shadow_axis_tol_deg", 10)):
+            rep.err(f"slice_05 dial_shadow.axis_deg {sh.get('axis_deg')}: off the middle of sector "
+                    f"{v.get('shadow')} ({mid}°) by more than {v.get('shadow_axis_tol_deg')}° (6.12a п. 3)")
+        if float(sh.get("width_deg", 999)) >= float(v.get("shadow_max_width_deg", 20)):
+            rep.err(f"slice_05 dial_shadow.width_deg {sh.get('width_deg')} ≥ {v.get('shadow_max_width_deg')}° "
+                    f"(the shadow would touch the next sector, 6.12a п. 3)")
+    # 6.12a п. 4: the rings are read only by MAZE-03 (screen) and CHAP-01 (via the answer) — no other key points there
+    for pid, e in vals.items():
+        if pid in ("PZ-MAZE-03", "PZ-CHAP-01") or not isinstance(e, dict):
+            continue
+        if "PZ-MAZE-03" in repr(e):
+            rep.err(f"values/{prof}.yaml {pid}: refers to PZ-MAZE-03 — the rings stay hidden before stage 2 (6.12a п. 4)")
+
+
+def check_chap01(d, rep, prof, vals, signs) -> None:
+    ids = {str(s["id"]) for s in signs}
+    seqs = _sign_seqs(vals, ids)
+    for lvl in LEVELS:
+        v = values(vals, "PZ-CHAP-01", lvl)
+        w = f"values/{prof}.yaml PZ-CHAP-01.{lvl}"
+        if "answer" in v or "code" in v:
+            rep.err(f"{w}: keeps a code of its own — it is PZ-MAZE-03.answer (11.2 п. 6)")
+        if int(v.get("rings", 0)) != 3 or list(v.get("order") or []) != ["inner", "middle", "outer"]:
+            rep.err(f"{w}: rings 3, order [inner, middle, outer] (11.2 п. 6)")
+        code = chap01_code(vals, lvl)
+        if len(code) != 3 or any(x not in ids for x in code):
+            rep.err(f"{w}.code_from → {code}: 3 signs")
+        if v.get("check") not in ("each", "end") or (lvl == "easy") != (v.get("check") == "each"):
+            rep.err(f"{w}.check: Л each, Н/С end (6.7)")
+        for k2, s2 in seqs.items():
+            if k2.split(".")[0] in ZONE5_PUZZLES or len(s2) > 8:
+                continue
+            if _contains(s2, code):
+                rep.err(f"{w}: the code {code} runs inside {k2} {s2} as a sequence (6.12a п. 5)")
+
+
+def check_chap03(d, rep, prof, vals, signs) -> None:
+    for lvl in LEVELS:
+        v = values(vals, "PZ-CHAP-03", lvl)
+        w = f"values/{prof}.yaml PZ-CHAP-03.{lvl}"
+        want = chap02_slab_order(values(vals, "PZ-CHAP-02", lvl))
+        if list(v.get("answer") or []) != want:
+            rep.err(f"{w}.answer {v.get('answer')} ≠ the glints along the line {want} (11.2 п. 8)")
+        n = len(want)
+        space = 1
+        for i in range(n):
+            space *= 8 - i
+        if lvl != "easy" and space < 300:
+            rep.err(f"{w}: space {space} < 300 (11.2 п. 8)")
+        if (lvl == "easy") != (v.get("check") == "each"):
+            rep.err(f"{w}.check: Л each, Н/С end (6.9)")
+
+
+def check_item_gates(d, rep, prof, vals) -> None:
+    for pid in ZONE5_PUZZLES:
+        for lvl in LEVELS:
+            v = values(vals, pid, lvl)
+            if bool(v.get("item_gate")) != (pid in ITEM_GATES):
+                rep.err(f"values/{prof}.yaml {pid}.{lvl}.item_gate: only {', '.join(ITEM_GATES)} (11.2 п. 14)")
+            if pid in ITEM_GATES and not str(v.get("item", "")).startswith("IT-"):
+                rep.err(f"values/{prof}.yaml {pid}.{lvl}.item: the item that opens it")
+
+
+# ------------------------------------------------------------ 11.2 п. 10, v0.3: Ida's surname and kinship (C5)
+
+def forbidden_hits(fw: dict, ident: str, lang: str, text: str) -> list[str]:
+    """The rules of world/forbidden_words.yaml (texts 13) one field breaks — every field on its own (13.4)."""
+    if not text or ident in (fw.get("allow") or []):
+        return []
+    fl = re.IGNORECASE | re.UNICODE
+    out = [f"«{r}»" for r in ((fw.get("any") or {}).get(lang) or []) if re.search(r, text, fl)]
+    for t in fw.get("together") or []:
+        if t.get("lang") == lang and re.search(t["a"], text, fl) and re.search(t["b"], text, fl):
+            out.append(f"«{t['a']}» + «{t['b']}»")
+    return out
+
+
+def check_forbidden(d, rep) -> None:
+    fw = d.get("forbidden_words") or {}
+    if not fw:
+        rep.err("world/forbidden_words.yaml: no list (slice-05-spec 11.2 п. 10, texts 13)")
+        return
+    for lid, ln in (d.get("lines") or {}).items():
+        for lang in ("ru", "en"):
+            h = forbidden_hits(fw, lid, lang, str(ln.get(f"text_{lang}") or ""))
+            if h:
+                rep.err(f"line {lid} text_{lang}: {', '.join(h)} — Ida's surname / kinship before her confession "
+                        f"(texts 13)")
+    for k, v in (d.get("strings") or {}).items():
+        if not isinstance(v, dict):
+            continue
+        for lang in ("ru", "en"):
+            h = forbidden_hits(fw, k, lang, str(v.get(lang) or ""))
+            if h:
+                rep.err(f"string {k}.{lang}: {', '.join(h)} — Ida's surname / kinship before her confession "
+                        f"(texts 13)")
+
+
+def check_rule_texts(d, rep) -> None:
+    """11.2 п. 15 (v0.3), the strings' part: the two rule inscriptions exist in RU and EN; MAZE-03 has no «read»
+    keys (the dial is read from the shadow, not from a text)."""
+    st = d.get("strings") or {}
+    for k in ("doc.maze.guards", "doc.chap.altar"):
+        v = st.get(k) or {}
+        if not (v.get("ru") and v.get("en")):
+            rep.err(f"strings: {k} RU/EN — the rule inscription of its screen (11.2 п. 15)")
+    for k in st:
+        if k.startswith("doc.maze.engraving.read."):
+            rep.err(f"strings: {k} — MAZE-03 has no «read» keys (11.2 п. 15)")
+
+
 def _profiles(d: dict):
     for prof in ("test", "release"):
         vals = d["values"].get(prof) or {}
@@ -256,6 +530,15 @@ def _profiles(d: dict):
         merged = dict(d["values"].get("test") or {})
         merged.update(vals)
         yield prof, merged
+
+
+def extend_load(d: dict, rep, data_dir: Path) -> None:
+    """slices/slice_05.yaml → d["slice5"] (11.1). Its events and world join when the blockout (A) lands."""
+    p = data_dir / "slices" / "slice_05.yaml"
+    d["slice5"] = ((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("slice") or {}) if p.exists() else {}
+    fw = data_dir / "world" / "forbidden_words.yaml"
+    d["forbidden_words"] = ((yaml.safe_load(fw.read_text(encoding="utf-8")) or {}).get("forbidden") or {}) \
+        if fw.exists() else {}
 
 
 def check(d: dict, rep, check_line=None) -> dict:
@@ -271,9 +554,16 @@ def check(d: dict, rep, check_line=None) -> dict:
     for prof, vals in _profiles(d):
         check_work01(d, rep, prof, vals, signs)
         check_work03(d, rep, prof, vals, signs)
+        check_maze02(d, rep, prof, vals, signs, test_vals)
+        check_maze03(d, rep, prof, vals, signs)
+        check_chap01(d, rep, prof, vals, signs)
         check_chap02(d, rep, prof, vals, signs)
+        check_chap03(d, rep, prof, vals, signs)
         check_chap04(d, rep, prof, vals, signs)
+        check_item_gates(d, rep, prof, vals)
         check_codes(d, rep, prof, vals, signs)
+    check_forbidden(d, rep)
+    check_rule_texts(d, rep)
     return {}
 
 
@@ -294,9 +584,15 @@ def report(data_dir: Path) -> int:
             w3 = values(vals, "PZ-WORK-03", lvl)
             c2 = values(vals, "PZ-CHAP-02", lvl)
             c4 = values(vals, "PZ-CHAP-04", lvl)
+            m2 = values(vals, "PZ-MAZE-02", lvl)
+            m3 = values(vals, "PZ-MAZE-03", lvl)
+            pl = maze03_placements(m3, signs)
             print(f"  {lvl}: WORK-01 {work01_code(vals, lvl)}; WORK-03 {work03_decode(w3.get('strip'))[0]} → "
                   f"{work03_signs(w3, signs)}; CHAP-02 cells {chap02_cells(vals, c2, lvl)} → slabs along the line "
                   f"{chap02_slab_order(c2)}; CHAP-04 space {chap04_space(c4, signs)}")
+            print(f"    MAZE-02 targets {maze02_targets(m2, signs)} turns {maze02_solve(m2, signs)}; MAZE-03 "
+                  f"placements {len(pl)}, code {maze03_code(m3, pl[0]) if len(pl) == 1 else '—'}; "
+                  f"CHAP-01 {chap01_code(vals, lvl)}")
     return 0
 
 
