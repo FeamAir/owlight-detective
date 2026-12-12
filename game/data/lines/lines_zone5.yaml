@@ -1,0 +1,1466 @@
+# Реплики зоны 5 «Утро дня 2: мастерская, солнечные часы, часовня». GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-05-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-MORN-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Утро. Спала урывками. В три часа ночи в этом доме не спала не я одна.
+    text_en: Morning. I slept in snatches. At three last night I wasn't the only one awake in this house.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MORN-010
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Доброе утро. Садитесь, ешьте, пока горячее.
+    text_en: Morning. Sit down and eat while it's hot.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MORN-011
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Барышня Вероника опять звонила в полицию. Велят ждать до завтрашнего утра.
+    text_en: Miss Veronica rang the police again. They say wait till tomorrow morning.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MORN-012
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Ждать. Будто у господина Тарна есть время ждать.
+    text_en: Wait. As if Mr Tarn had time to wait.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MORN-013
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Барышня Ида с утра у себя, пишет. Остальные — кто где, как всегда.
+    text_en: Miss Ida's been in her room since first thing, writing. The rest are wherever they always are.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MORN-014
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Обед в полдень. Уж не опаздывайте — хозяин этого не любит.
+    text_en: Lunch is at noon. Don't be late, now — the master can't abide it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MORN-015
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Светло. Тарн звал меня в мастерскую при дневном свете. Пора.
+    text_en: Daylight. Tarn asked me to see his workshop by daylight. Time to go.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-300
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Марта, вы бывали в мастерской?
+    text_en: Martha, have you ever been in the workshop?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-301
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Я? Да кто ж меня пустит. У хозяина там свой замок, со знаками. Ключа нет и не было.
+    text_en: Me? Who'd let me in? The master has his own lock out there, with signs. There's no key, never was.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-302
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Электричества во флигеле нет. Днём он там и сидел, пока свет есть.
+    text_en: There's no electric in the workshop. He'd sit out there in the daytime, while the light lasted.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-310
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: А часовня в саду — чья она?
+    text_en: And the chapel in the garden — whose is it?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-311
+    speaker_id: MARTHA
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Хозяин поставил, давно. Ходит туда один, цветы носит. Кому — не спрашивала.
+    text_en: The master built it, long ago. He goes there alone, takes flowers. Who for — I never asked.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-312
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: И колокол там давно не звонит. Не моё это дело.
+    text_en: And the bell there hasn't rung in years. Not my business.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-320
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Обед в полдень, госпожа Вест. Я позову.
+    text_en: Lunch is at noon, Miss West. I'll call you.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD-003
+    speaker_id: DOCTOR
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Доброе утро, госпожа Вест. Об Аврелии ничего? Так-так… Я, знаете ли, тоже почти не спал.
+    text_en: Good morning, Miss West. No news of Aurelius? Well, well… I hardly slept myself, you know.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JULB-020
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Утро, госпожа Вест. Я всё ещё не играю. Даже сам с собой.
+    text_en: Morning, Miss West. Still not playing. Not even against myself.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK0-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Мастерская прижалась к крылу, низкая, под одним скатом. На двери — латунная пластина с дисками.
+    text_en: The workshop huddles against the wing, low, under a single slope of roof. On the door, a brass plate with dials.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK0-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Четыре диска, на каждом знаки. Над ними — сова в круге.
+    text_en: Four discs, signs on each. Above them, an owl in a circle.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK0-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Знаки… Где-то я уже видела их столбиком. В библиотеке?
+    text_en: Signs… I've seen them somewhere, stacked in a column. In the library?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK0-010
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Окно кабинета секретаря. Штора задёрнута — Феликс любит тишину.
+    text_en: The secretary's study window. The curtain's drawn — Felix likes his quiet.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-001
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Стружка, масло, свет столбом из крыши. Вот где он работал. И правда — только днём.
+    text_en: Shavings, oil, light pouring down through the roof. So this is where he worked. Daytime only, true enough.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-002
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Птица без перьев, музыкант без головы. Тарн, вы не любили заканчивать.
+    text_en: A bird without feathers, a musician without a head. Mr Tarn, you didn't like finishing things.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Рукояти нет. Хвостовик вала квадратный — как у ключа от часов.
+    text_en: No crank handle. The shaft ends in a square stub — like the one on a clock key.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-011
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На станине записка. Почерк Тарна.
+    text_en: A note on the frame. Tarn's hand.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-020
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Пошёл! Лента бежит, а на полоске — циферблаты с одной стрелкой. Шифр Тарна.
+    text_en: It's running! The tape moves, and the strip fills with clock faces, each with a single hand. Tarn's cipher.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-021
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Код для шкафа есть. Осталось понять, какой ящик.
+    text_en: I have the cabinet code. Now which drawer?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-030
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ключ в тисках, а воротка нет. Не потерян — снят. Подошёл бы длинный железный прут.
+    text_en: A key in the vice, and no tommy bar. Not lost — taken off. A long iron rod would do.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-032
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ключ с длинной бородкой, на бирке — котёл. Тиски держали его, как замок.
+    text_en: A key with a long bit, a boiler on its tag. The vice held it like a lock.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Латунный треугольник с квадратной пяткой. Похоже на стержень солнечных часов.
+    text_en: A brass triangle with a square heel. Looks like a sundial's rod.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-041
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Запасной уже не нужен.
+    text_en: No need for the spare now.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-045
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Стойка перфокарт. Одно гнездо пустое, пыль вокруг стёрта. Карту взяли недавно.
+    text_en: A rack of punched cards. One slot is empty, the dust around it wiped. The card was taken recently.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-050
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ящиков — десятки, и ни одного ярлыка. Без описи не угадать.
+    text_en: Dozens of drawers and not a single label. Without an inventory, there's no guessing.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-051
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Сначала — какой ящик.
+    text_en: First — which drawer.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-060
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Стол на просвет, для чертежей. Класть пока нечего.
+    text_en: A light table, for drawings. Nothing to put on it yet.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-070
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Привратник в ливрее, рука протянута, будто за письмом.
+    text_en: A doorman in livery, hand held out as if for a letter.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-071
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На груди дверца, а привод пуст. Ни одной шестерни.
+    text_en: A little door in his chest, and the drive is empty. Not one gear.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-072
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На полке в пыли — чистый квадрат. Лоток унесли недавно. Кто?
+    text_en: A clean square in the dust on the shelf. A tray was taken recently. By whom?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-080
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: 'Чертёж передачи, шестерни с числами. Рядом рейсфедер: две стальные щёчки и винтик — тушью чертить.'
+    text_en: 'A drawing of the gearing, wheels with numbers. Beside it, a drawing pen: two steel blades and a little screw — for ink.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-090
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Эскиз заводной совы. Это же моя сова!
+    text_en: A sketch of a clockwork owl. That's my owl!
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-091
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Я дал тебе ключ задолго до этого дня". Какой ключ? Он дал мне сову.'
+    text_en: '''I gave you the key long before this day.'' What key? He gave me an owl.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GARD-020
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Днём лабиринт другой — видно каждую ветку. И не страшно.
+    text_en: By day the maze is different — you can see every branch. And it isn't frightening.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-100
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: У постаментов латунные стопоры! Вчера в сумерках я их не заметила. Вынула.
+    text_en: Brass stop pins at the plinths! I missed them in last night's dusk. Out they come.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-102
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Четыре стража, на медальоне у каждого знак. И надпись у основания колонны.
+    text_en: Four guardians, a sign on each one's medallion. And words at the foot of the column.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-101
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Щелчок — и в колонне часов открылась дверца. Там стержень!
+    text_en: A click — and a little door opens in the sundial's column. The rod is inside!
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-103
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Стержень, а рядом жестянка. Тарн и здесь оставил что-то сверх нужного.
+    text_en: The rod, and a tin beside it. Even here Tarn left something extra.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-110
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Гнездо пустое. Без стержня нет тени.
+    text_en: The socket's empty. No rod, no shadow.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-111
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Встал как влитой. Под кольцом щёлкнуло — выдвинулся ящичек с латунными пробками.
+    text_en: It fits like a glove. Something clicks under the ring — a little drawer of brass plugs slides out.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-113
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: У полуденной черты выгравирована маленькая сова.
+    text_en: A tiny owl is engraved by the noon line.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-112
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Кольцо заперлось. Теперь тень читается.
+    text_en: The ring locks. Now the shadow can be read.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MAZE-114
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Три знака по тени. Дверь часовни как раз с тремя дисками.
+    text_en: Three signs from the shadow. And the chapel door has exactly three discs.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тихо и прохладно. У доски на стене — цветы. Ещё свежие.
+    text_en: Quiet and cool. Flowers by the plaque on the wall. Still fresh.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-010
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Та же сова, что на картине в холле. И те же звёзды.
+    text_en: The same owl as in the painting in the hall. And the same stars.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-011
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На алтаре зеркало на двух осях. А из окошка как раз падает солнце.
+    text_en: A mirror on two pivots on the altar. And the sun is falling right through the little window.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-012
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: 'На ступени алтаря вырезано: "Куда смотрит сова — туда и иди".'
+    text_en: 'Carved on the altar step: ''Where the owl looks — that is your way.'''
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-020
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: От глаза совы вспыхнула тонкая линия. Как взгляд.
+    text_en: A fine line flares from the owl's eye. Like a gaze.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-021
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Звезда бросила цветной блик — прямо на плиту со знаком.
+    text_en: The star throws a coloured glint — right onto a slab with a sign.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-022
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: И эта бликует. Но на линии её нет.
+    text_en: This one glints too. But it isn't on the line.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-030
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Плиты со знаками. Но в каком порядке?
+    text_en: Slabs with signs. But in what order?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-050
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Колокол без языка. Им давно никто не звонит.
+    text_en: A bell with no clapper. No one has rung it for a long time.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-031
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Плита под алтарём ушла в сторону. Перо… и печатка!
+    text_en: The slab under the altar slides aside. A feather… and a seal!
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-060
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Маятник в квадрате. Где-то я его уже видела…
+    text_en: A pendulum in a square. I've seen it somewhere before…
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-060-K
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Маятник в квадрате. В книге Марты — вместо имени.
+    text_en: A pendulum in a square. In Martha's book — instead of a name.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Оскар Вельд. Тарн поставил ему доску — и сам написал слова.
+    text_en: Oscar Veld. Tarn put up a plaque to him — and wrote the words himself.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-041
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Его руки — в каждых моих часах". Это не простая благодарность.'
+    text_en: '''His hands are in every clock of mine.'' That''s more than simple gratitude.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-042
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Оскар Вельд… О нём я где-то читала. В папке Тарна?
+    text_en: Oscar Veld… I've read about him somewhere. In Tarn's folder?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-043
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: 'Под стеклом снимок: "Мастерская, 1901". Мастера у верстака.'
+    text_en: 'A photograph under glass: ''The Workshop, 1901''. Craftsmen at the bench.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-044
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: У Вельда на лацкане — маятник в квадрате. Тот же знак, что на печатке.
+    text_en: On Veld's lapel — a pendulum in a square. The same sign as on the seal.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM-001
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: У прохода кто-то стоит. С цветами.
+    text_en: Someone's standing by the gap in the hedge. With flowers.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM-002
+    speaker_id: IDA
+    emotion: surprised
+    style: speech
+    status: approved
+    text_ru: Ох… Простите. Я не знала, что часовня открыта.
+    text_en: Oh… I'm sorry. I didn't know the chapel was open.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM-003
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Клара Вест, из страховой. А вы, должно быть, Ида?
+    text_en: Clara West, from the insurers. And you must be Ida?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM-004
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Да. Господин Тарн всегда носил сюда цветы. Теперь… некому.
+    text_en: Yes. Mr Tarn always brought flowers here. Now there's… no one to.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM-005
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Вы знаете этот знак?
+    text_en: Do you know this sign?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM-006
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Это… просто брошь.
+    text_en: It's… just a brooch.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM-007
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Простите. Мне нужно работать.
+    text_en: Excuse me. I must get back to work.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM-008
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Маятник в квадрате. На печатке — и у неё на груди.
+    text_en: A pendulum in a square. On the seal — and on her breast.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDADOOR-Z5
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Не сейчас, пожалуйста.
+    text_en: Not now, please.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LUNCH-001
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Полдень, госпожа Вест. Обед на столе — хоть вы поешьте по-людски.
+    text_en: Noon, Miss West. Lunch is on the table — at least you'll eat properly.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LUNCH-002
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: А после обеда пойду убирать у барышни Иды. Хотите — пойдёмте со мной.
+    text_en: And after lunch I'm going to do Miss Ida's room. Come along, if you like.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LUNCH-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ида и маятник в квадрате. После обеда — к ней.
+    text_en: Ida and the pendulum in a square. After lunch — her room.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-WORK-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Четыре знака, что стояли под Совой: сверху вниз — слева направо.'
+    text_en: 'The four signs that stood under the Owl: top to bottom becomes left to right.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-WORK-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Хвостовик квадратный — и у ключа от часов квадратный.
+    text_en: A square stub — and the clock key has a square socket.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-WORK-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Стрелка — число, число — знак. Две дуги — "ещё раз", черта — "конец".
+    text_en: The hand is a number, the number is a sign. Two arcs mean 'again', a bar means 'end'.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-WORK-06
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Воротка нет — значит, нужен прут. Кочерга как раз железная и длинная.
+    text_en: No bar — so a rod is needed. The poker is iron, and long.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MAZE-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Каждый страж — к своей стороне. Под плитами они сцеплены: начинать с того, кто тянет всех.'
+    text_en: 'Each guardian to his own side. Under the flags they''re linked: start with the one who pulls the others.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MAZE-02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Каждый страж смотрит туда, куда велит его знак.
+    text_en: Each guardian faces where his sign tells him to.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MAZE-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сова — на север, к полуденной черте, остальные — по своим сторонам. Под тенью первый знак, дальше — как велит обод.
+    text_en: The owl goes north, to the noon line, the others to their own sides. The first sign is under the shadow, then on as the rim says.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MAZE-03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Четыре пробки — на свои стороны, сова — у полуденной черты. Тень показала, откуда читать.
+    text_en: Four plugs to their sides, the owl by the noon line. The shadow showed where to start reading.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CHAP-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Три знака с солнечных часов — в том же порядке.
+    text_en: The three signs from the sundial — in the same order.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CHAP-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Куда смотрит сова — туда и путь. Каждая звезда на нём светит на свою плиту.
+    text_en: Where the owl looks, there runs the path. Each star along it lights its own slab.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CHAP-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: По линии от глаза совы — звезда за звездой, плита за плитой.
+    text_en: Along the line from the owl's eye — star after star, slab after slab.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CHAP-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тарн — с перстнем, Вельд — с рейсфедером. А на лацкане у Вельда — его знак.
+    text_en: Tarn has the ring, Veld has the drawing pen. And on Veld's lapel — his sign.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK01-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Дверь не поддаётся.
+    text_en: The door won't give.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK01-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Этот диск не щёлкнул.
+    text_en: That disc didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не садится на вал.
+    text_en: It won't fit the shaft.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK02-N2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не то. Нужно что-то с квадратным гнездом.
+    text_en: Not that. It needs something with a square socket.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Рычаг не идёт. Станок заклинило.
+    text_en: The lever won't go. The machine has jammed.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это колесо не щёлкнуло.
+    text_en: That wheel didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK06-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не лезет в отверстие винта.
+    text_en: It won't go into the screw's hole.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK06-N2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Коротко. Тут нужен рычаг подлиннее.
+    text_en: Too short. This needs a longer lever.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MAZE03-N1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пробки выскочили.
+    text_en: The plugs pop out.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MAZE03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Эта пробка сюда не садится.
+    text_en: This plug won't seat here.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CHAP01-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Дверь часовни не открылась.
+    text_en: The chapel door stays shut.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CHAP01-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Этот диск не щёлкнул.
+    text_en: That disc didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CHAP03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Плиты с глухим стуком встали на место.
+    text_en: The slabs thud back into place.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CHAP03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Плита не осталась внизу.
+    text_en: The slab didn't stay down.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CHAP04-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не сходится. Сверю ещё раз — снимок и некролог.
+    text_en: That doesn't fit. I'll compare again — the photo and the obituary.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CHAP04-E1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У этого нет перстня.
+    text_en: This one has no ring.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CHAP04-E2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В кармане у этого не рейсфедер.
+    text_en: That's not a drawing pen in his pocket.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CHAP04-E3
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На лацкане другой знак.
+    text_en: There's a different sign on the lapel.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK01-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Щелчок — и дверь подалась. Пахнуло маслом.
+    text_en: A click — and the door gives. A smell of oil.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Знаки из библиотеки открыли мастерскую. Кто ещё знал их?
+    text_en: The signs from the library opened the workshop. Who else knew them?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Четыре диска, и я крутила каждый трижды. Терпение, Клара.
+    text_en: Four discs, and I turned each one three times. Patience, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK02-1
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Ключ от часов сел как родной.
+    text_en: The clock key fits as if it belonged there.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Один ключ — и часы, и станок. Тарн всё делал под одну руку?
+    text_en: One key for the clock and the machine. Did Tarn make everything for one hand?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK02-3
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Я перепробовала полсумки. Ключ был в ней с самого начала.
+    text_en: I tried half my bag. The key was in it all along.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK03-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Шифр Тарна читаю, как газету. Ну, почти как газету.
+    text_en: I read Tarn's cipher like a newspaper. Well, almost like a newspaper.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Код есть, ящика нет. Кто в этом доме знает опись мастерской?
+    text_en: A code, but no drawer. Who in this house knows the workshop's inventory?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Станок терпеливее меня. Пришлось у него поучиться.
+    text_en: The machine is more patient than I am. I had to learn from it.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK06-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Кочерга провернула винт. Ключ у меня.
+    text_en: The poker turns the screw. The key is mine.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK06-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ключ от котельной. Зачем Тарн прятал его так старательно?
+    text_en: A boiler-room key. Why did Tarn hide it so carefully?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK06-3
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Сходила за кочергой. Великие сыщики тоже ходят пешком.
+    text_en: I fetched the poker. Great detectives walk too.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MAZE02-1
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Последний страж повернулся — и колонна щёлкнула.
+    text_en: The last guardian turns — and the column clicks.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MAZE02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Стражи стерегли стержень. Тарн не хотел, чтобы часы шли без спроса?
+    text_en: The guardians kept the rod. Didn't Tarn want the sundial telling time without leave?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MAZE02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Один страж тянет другого, а я гоняла всех четверых. Терпение, Клара.
+    text_en: One guardian drags the next, and I chased all four. Patience, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MAZE03-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Тень, сова и север — и вот код. Солнце работает на меня. Сегодня, по крайней мере.
+    text_en: Shadow, owl and north — and there's the code. The sun works for me. Today, at least.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MAZE03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Часы скажут код только утром, при солнце. Тарн ждал меня именно днём?
+    text_en: The dial gives its code only by morning sun. Did Tarn expect me in daylight on purpose?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MAZE03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Пробки выскакивали, я вставляла. Упрямство — тоже метод.
+    text_en: The plugs popped out, I put them back. Stubbornness is a method too.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP01-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Три знака — и дверь часовни открыта.
+    text_en: Three signs — and the chapel door is open.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Часовня на замке Тарна. Что он хранит за ней?
+    text_en: A chapel under Tarn's own lock. What is he keeping inside?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP01-3
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Порядок, Клара. Тень первая, не ты.
+    text_en: Order, Clara. The shadow goes first, not you.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP02-1
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Свет пошёл по взгляду совы, от звезды к звезде.
+    text_en: The light ran along the owl's gaze, from star to star.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Те же звёзды, что на картине в холле. Зачем Тарн повторил их здесь?
+    text_en: The same stars as in the hall painting. Why did Tarn repeat them here?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я гоняла зайчика по всему витражу. Зато видела каждую звезду.
+    text_en: I chased that spot of light all over the window. At least I saw every star.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP03-1
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Последняя плита — и под алтарём открылась ниша.
+    text_en: The last slab — and a niche opens under the altar.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Перо и чужая печатка. Чья она?
+    text_en: A feather and someone else's seal. Whose?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Плиты не прощают спешки. Как и этот дом.
+    text_en: The slabs don't forgive haste. Nor does this house.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP04-1
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Перстень, рейсфедер, знак на лацкане. Сошлось.
+    text_en: The ring, the drawing pen, the sign on the lapel. It fits.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Знак Вельда. Почему он на печатке у Тарна?
+    text_en: Veld's sign. Why does Tarn keep it on a seal?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CHAP04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я сверяла лица, а надо было — карманы.
+    text_en: I was comparing faces, when I should have compared pockets.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Мастерская — за садовой калиткой, у восточного крыла.
+    text_en: The workshop is through the garden gate, by the east wing.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Знаки её двери я нашла в библиотеке — те, что под Совой.
+    text_en: I found the signs for its door in the library — the ones under the Owl.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Станок в мастерской стоит без рукояти.
+    text_en: The machine in the workshop has no crank.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Что у меня в сумке с квадратным гнездом?
+    text_en: What in my bag has a square socket?
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK02-M-KEY
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ключ, которым я заводила часы в холле.
+    text_en: The key I wound the hall clock with.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Лента в станке напечатала полоску.
+    text_en: The machine has printed a strip from the tape.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это шифр Тарна. Его легенда — на часах в холле.
+    text_en: It's Tarn's cipher. The key to it is on the hall clock.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK03-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Колёса станка — со знаками. Записка Тарна на станине.
+    text_en: The machine's wheels carry signs. Tarn's note is on the frame.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK03-M-SIGNS
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Знаки и их числа — в блокноте, на странице "Знаки".
+    text_en: The signs and their numbers — in my notebook, on the 'Signs' page.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK06-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тиски в мастерской держат ключ.
+    text_en: The vice in the workshop is holding a key.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK06-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Воротка нет. Нужен длинный железный прут.
+    text_en: No bar. I need a long iron rod.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK06-M-POKER
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кочерга осталась у двери оранжереи.
+    text_en: The poker was left by the orangery door.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GNOMON-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У солнечных часов нет стержня.
+    text_en: The sundial has no rod.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GNOMON-P-STATUES
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Стражи вокруг часов что-то стерегут.
+    text_en: The guardians round the sundial are keeping something.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GNOMON-P-BENCH
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На верстаке в мастерской лежало что-то латунное.
+    text_en: There was something brass on the workshop bench.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У основания колонны надпись про стражей.
+    text_en: There are words about the guardians at the foot of the column.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Солнечные часы в центре лабиринта.
+    text_en: The sundial at the centre of the maze.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На ободе надпись про сову и север.
+    text_en: The words on the rim are about the owl and the north.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE03-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Как читать тень — сказано на ободе.
+    text_en: How to read the shadow — it says so on the rim.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MAZE03-M-SIDES
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У каждого знака своя сторона света — в блокноте.
+    text_en: Each sign has its own point of the compass — in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CHAP01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Дверь часовни — со знаками.
+    text_en: The chapel door has signs on it.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CHAP01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Код — с солнечных часов.
+    text_en: The code comes from the sundial.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CHAP02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Зеркало на алтаре часовни.
+    text_en: The mirror on the chapel altar.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CHAP02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Солнце из окошка. Куда смотрит сова на витраже?
+    text_en: Sun from the little window. Where does the owl on the glass look?
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CHAP03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Плиты перед алтарём.
+    text_en: The slabs before the altar.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CHAP03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Порядок — по линии на витраже.
+    text_en: The order follows the line on the window.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CHAP04-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Доска на стене часовни.
+    text_en: The plaque on the chapel wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CHAP04-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: О Вельде писали в некрологе — он в папке Тарна.
+    text_en: Veld's obituary is in Tarn's folder.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-END5-M-WORK
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В мастерской ещё не всё сделано.
+    text_en: There's still work left in the workshop.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-END5-M-HOUSE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пора в дом — Марта звала к обеду.
+    text_en: Time to go in — Martha called me to lunch.
+    audio_ru: null
+    audio_en: null

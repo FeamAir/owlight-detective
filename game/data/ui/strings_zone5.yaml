@@ -1,0 +1,126 @@
+# Строки интерфейса и документы зоны 5. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-05-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  doc.work.note.title:    { ru: "Записка на станке", en: "The note on the machine" }
+  doc.work.note:          { ru: "Ленту я заправил.\nСтанок говорит моим шифром — вы его уже знаете.\nЧто он скажет, пробейте на бланке: это для шкафа.\nА. Т.", en: "I have loaded the tape.\nThe machine speaks my cipher — you already know it.\nWhatever it says, punch it on the card: it is for the cabinet.\nA. T." }
+  doc.work.strip.title:   { ru: "Полоска со станка", en: "The strip from the machine" }
+  doc.work.drive.title:   { ru: "Чертёж привода автомата", en: "Drawing of the automaton's drive" }
+  doc.work.owl.title:     { ru: "Эскиз заводной совы", en: "Sketch of a clockwork owl" }
+  doc.work.owl.margin:    { ru: "Я дал тебе ключ задолго до этого дня.", en: "I gave you the key long before this day." }
+  doc.maze.guards:        { ru: "Каждый страж — лицом к своей стороне.", en: "Each guardian faces his own side." }
+  doc.maze.engraving.title: { ru: "Надпись на ободе солнечных часов", en: "The words on the sundial's rim" }
+  doc.maze.engraving.noon: { ru: "Где сова смотрит на север — там полдень.", en: "Where the owl looks north — there is noon." }
+  doc.maze.engraving.read.cw: { ru: "Первый знак — под тенью. Дальше — по часовой стрелке, по точкам.", en: "The first sign lies under the shadow. Then on, clockwise, as the dots show." }
+  doc.maze.engraving.read.ccw: { ru: "Первый знак — под тенью. Дальше — против часовой стрелки, по точкам.", en: "The first sign lies under the shadow. Then on, anticlockwise, as the dots show." }
+  doc.maze.bonus.title:   { ru: "Детский рисунок из колонны", en: "A child's drawing from the column" }
+  doc.maze.bonus:         { ru: "В.\n—\nПервой прошла стражей. Без подсказок.", en: "V.\n—\nThe first to get past the guardians. Without any hints." }
+  doc.chap.altar:         { ru: "Куда смотрит сова — туда и иди.", en: "Where the owl looks — that is your way." }
+  doc.chap.glass.title:   { ru: "Витраж часовни", en: "The chapel window" }
+  doc.chap.board.title:   { ru: "Памятная доска в часовне", en: "The memorial plaque in the chapel" }
+  doc.chap.board:         { ru: "Оскар Вельд\n1864–1902\nМастер. Друг.\nЕго руки — в каждых моих часах.\nА. Т.", en: "Oscar Veld\n1864–1902\nCraftsman. Friend.\nHis hands are in every clock of mine.\nA. T." }
+  doc.chap.photo:         { ru: "Мастерская, 1901", en: "The Workshop, 1901" }
+  doc.path004.title:      { ru: "Записка при четвёртом пере", en: "The note with the fourth feather" }
+  doc.path004:            { ru: "Перо четвёртое.\nРядом с ним — печатка друга: я хранил её здесь, у его доски.\nНаверху наши метки должны встать рядом.\nА. Т.", en: "Feather four.\nBeside it lies my friend's seal: I kept it here, by his plaque.\nUp above, our marks must stand side by side.\nA. T." }
+  card.cl_cabinet_cipher: { ru: "Станок дал знаки для колец шкафа", en: "The machine gave the signs for the cabinet rings" }
+  card.cl_gears_taken:    { ru: "Шестерни автомата вынули, лоток унесли", en: "The automaton's gears are gone, tray and all" }
+  card.cl_card_slot:      { ru: "Из стойки «Полночи» недавно взяли перфокарту", en: "A punched card was recently taken from Midnight's rack" }
+  card.cl_chapel_code:    { ru: "Код часовни — три знака по тени", en: "The chapel code — three signs from the shadow" }
+  card.cl_slab_order:     { ru: "Звёзды витража бросают свет на плиты", en: "The window's stars cast light onto the slabs" }
+  card.cl_weld_brooch:    { ru: "На фото 1901 у Вельда — маятник в квадрате", en: "In the 1901 photo, Veld wears a pendulum in a square" }
+  q.cabinet:              { ru: "Какой ящик шкафа чертежей?", en: "Which drawer of the plan cabinet?" }
+  q.cabinet2:             { ru: "Код есть. Какой ящик?", en: "I have the code. Which drawer?" }
+  q.automaton:            { ru: "Кто вынул шестерни автомата?", en: "Who took the automaton's gears?" }
+  q.ida_brooch:           { ru: "Брошь Иды — тот же знак, что на печатке?", en: "Ida's brooch — the same sign as on the seal?" }
+  fact.martha.workshop:   { ru: "В мастерскую хозяин никого не пускал", en: "The master let no one into the workshop" }
+  fact.morning.ida:       { ru: "С утра у себя, «пишет»", en: "In her room since morning, 'writing'" }
+  fact.ida.met:           { ru: "Впервые лицом к лицу — у часовни", en: "First met face to face — by the chapel" }
+  fact.ida.flowers:       { ru: "Говорит: Тарн всегда носил в часовню цветы", en: "Says Tarn always brought flowers to the chapel" }
+  fact.ida.brooch:        { ru: "Брошь — маятник в квадрате. «Просто брошь»", en: "Brooch — a pendulum in a square. 'Just a brooch'" }
+  fact.veronica.guards:   { ru: "В детстве первой прошла стражей лабиринта", en: "As a child, the first to get past the maze guardians" }
+  nb.margin.workshop:     { ru: "Тарн звал меня сюда при дневном свете. Теперь понятно почему.", en: "Tarn asked me here by daylight. Now I see why." }
+  nb.margin.seal:         { ru: "Печатка и перо лежали вместе. «Наши метки» — чьи «наши»?", en: "The seal and the feather lay together. 'Our marks' — whose?" }
+  nb.casepage.zone5:      { ru: "16 октября, полдень. Мастерская открыта, часовня тоже. Четвёртое перо и печатка с маятником в квадрате. Тот же знак — на броши Иды.", en: "16 October, noon. The workshop is open, and the chapel too. The fourth feather, and a seal with a pendulum in a square. The same sign is on Ida's brooch." }
+  snap.work_strip:        { ru: "Полоска со станка", en: "The strip from the machine" }
+  snap.work_drive:        { ru: "Чертёж привода", en: "The drive drawing" }
+  snap.maze_pedestals:    { ru: "Знаки на постаментах", en: "The signs on the plinths" }
+  snap.chap_glass:        { ru: "Витраж с бликами", en: "The window and its glints" }
+  goal.g16:               { ru: "Мастерская Тарна — при дневном свете", en: "Tarn's workshop — by daylight" }
+  goal.g16.where:         { ru: "Мастерская Тарна: за садовой калиткой, у восточного крыла", en: "Tarn's workshop: through the garden gate, by the east wing" }
+  goal.g16.hard:          { ru: "Что Тарн хотел показать мне днём?", en: "What did Tarn want to show me by daylight?" }
+  goal.s17:               { ru: "Станок с лентой", en: "The machine with the tape" }
+  goal.s17.where:         { ru: "Станок с лентой — в мастерской", en: "The machine with the tape — in the workshop" }
+  goal.s17.hard:          { ru: "Что скажет станок Тарна?", en: "What will Tarn's machine say?" }
+  goal.s18:               { ru: "Тиски без воротка", en: "A vice with no bar" }
+  goal.s18.where:         { ru: "Тиски без воротка — нужен длинный железный прут", en: "A vice with no bar — I need a long iron rod" }
+  goal.s18.hard:          { ru: "Как достать ключ из тисков?", en: "How to get the key out of the vice?" }
+  goal.g17:               { ru: "Солнечные часы и часовня", en: "The sundial and the chapel" }
+  goal.g17.where:         { ru: "Солнечные часы и часовня — в центре лабиринта", en: "The sundial and the chapel — at the centre of the maze" }
+  goal.g17.hard:          { ru: "Что Тарн прячет в часовне?", en: "What is Tarn hiding in the chapel?" }
+  goal.g18:               { ru: "Назад к дому", en: "Back to the house" }
+  goal.g18.where:         { ru: "Назад к дому: через сад на аллею", en: "Back to the house: through the garden to the drive" }
+  goal.g18.hard:          { ru: "Ида и маятник в квадрате", en: "Ida and the pendulum in a square" }
+  goal.g19:               { ru: "Обед", en: "Lunch" }
+  goal.g19.where:         { ru: "Обед: Марта в холле", en: "Lunch: Martha's in the hall" }
+  goal.g19.hard:          { ru: "Полдень", en: "Noon" }
+  item.valve_key:         { ru: "Ключ от котельной", en: "Boiler-room key" }
+  item.valve_key.desc:    { ru: "Стальной ключ с длинной бородкой. На бирке — котёл. Из тисков в мастерской.", en: "A steel key with a long bit. A boiler on its tag. From the workshop vice." }
+  item.gnomon:            { ru: "Стержень солнечных часов", en: "Sundial rod" }
+  item.gnomon.desc:       { ru: "Латунный треугольник с квадратной пяткой. Из колонны солнечных часов.", en: "A brass triangle with a square heel. From the sundial's column." }
+  item.gnomon_spare:      { ru: "Запасной стержень", en: "Spare sundial rod" }
+  item.gnomon_spare.desc: { ru: "Латунный треугольник с квадратной пяткой. С верстака мастерской.", en: "A brass triangle with a square heel. From the workshop bench." }
+  item.weld_seal:         { ru: "Печатка", en: "Seal" }
+  item.weld_seal.desc:    { ru: "Латунная печатка, знак — маятник в квадрате. Из ниши под алтарём.", en: "A brass seal, its sign a pendulum in a square. From the niche under the altar." }
+  loc.work:               { ru: "Мастерская", en: "Workshop" }
+  loc.chap:               { ru: "Часовня", en: "Chapel" }
+  room.workshop:          { ru: "Мастерская", en: "Workshop" }
+  room.chapel:            { ru: "Часовня", en: "Chapel" }
+  vp.VP-WORK-0:           { ru: "Двор мастерской", en: "Workshop yard" }
+  vp.VP-WORK-1:           { ru: "Мастерская", en: "Workshop" }
+  vp.VP-CHAP-1:           { ru: "Часовня", en: "Chapel" }
+  exit.to_workshop:       { ru: "В мастерскую", en: "Into the workshop" }
+  exit.to_yard:           { ru: "Во двор", en: "Out to the yard" }
+  exit.to_chapel:         { ru: "В часовню", en: "Into the chapel" }
+  exit.to_maze_centre:    { ru: "В лабиринт", en: "Into the maze" }
+  end.zone.LOC-WORK:      { ru: "мастерская", en: "the workshop" }
+  end.zone.LOC-CHAP:      { ru: "часовня", en: "the chapel" }
+  slice.05.title:         { ru: "Утро второго дня: мастерская и часовня", en: "The second morning: the workshop and the chapel" }
+  pz.title.PZ-WORK-01:    { ru: "Дверь мастерской", en: "The workshop door" }
+  pz.title.PZ-WORK-02:    { ru: "Станок без рукояти", en: "The machine without a crank" }
+  pz.title.PZ-WORK-03:    { ru: "Станок-шифратор", en: "The cipher machine" }
+  pz.title.PZ-WORK-06:    { ru: "Тиски", en: "The vice" }
+  pz.title.PZ-MAZE-02:    { ru: "Стражи", en: "The guardians" }
+  pz.title.PZ-MAZE-03:    { ru: "Солнечные часы", en: "The sundial" }
+  pz.title.PZ-CHAP-01:    { ru: "Дверь часовни", en: "The chapel door" }
+  pz.title.PZ-CHAP-02:    { ru: "Витраж", en: "The stained glass" }
+  pz.title.PZ-CHAP-03:    { ru: "Плиты пола", en: "The floor slabs" }
+  pz.title.PZ-CHAP-04:    { ru: "Памятная доска", en: "The memorial plaque" }
+  cu.open.PZ-WORK-01:     { ru: "Крутить диски", en: "Turn the discs" }
+  cu.open.PZ-WORK-03:     { ru: "Заняться станком", en: "Work the machine" }
+  cu.open.PZ-WORK-06:     { ru: "Заняться тисками", en: "Work on the vice" }
+  cu.open.PZ-MAZE-02:     { ru: "Повернуть стражей", en: "Turn the guardians" }
+  cu.open.PZ-MAZE-03:     { ru: "Заняться часами", en: "Work on the sundial" }
+  cu.open.PZ-CHAP-01:     { ru: "Крутить диски", en: "Turn the discs" }
+  cu.open.PZ-CHAP-02:     { ru: "Повернуть зеркало", en: "Turn the mirror" }
+  cu.open.PZ-CHAP-03:     { ru: "К плитам", en: "To the slabs" }
+  cu.open.PZ-CHAP-04:     { ru: "Сверить снимок", en: "Compare the photograph" }
+  pz.work01.open:         { ru: "Открыть", en: "Open" }
+  pz.work03.punch:        { ru: "Пробить", en: "Punch" }
+  pz.maze03.fix:          { ru: "Закрепить", en: "Fix in place" }
+  pz.chap02.left_right:   { ru: "Влево — вправо", en: "Left — right" }
+  pz.chap02.up_down:      { ru: "Вверх — вниз", en: "Up — down" }
+  pz.chap04.step1:        { ru: "Где Тарн?", en: "Which is Tarn?" }
+  pz.chap04.step2:        { ru: "Где Вельд?", en: "Which is Veld?" }
+  pz.chap04.step3:        { ru: "Знак на лацкане Вельда:", en: "The sign on Veld's lapel:" }
+  pz.chap04.compare:      { ru: "Сравнить", en: "Compare" }
+  topic.martha.workshop:  { ru: "Мастерская", en: "The workshop" }
+  topic.martha.chapel:    { ru: "Часовня", en: "The chapel" }
+  topic.martha.lunch:     { ru: "Обед", en: "Lunch" }
+  UI-END5-01:             { ru: "Конец зоны 5", en: "End of zone 5" }
+  UI-END5-02:             { ru: "День второй, после обеда — следующая зона", en: "Day two, after lunch — next zone" }
+  UI-END5-03:             { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END5-04:             { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
+  UI-END5-05:             { ru: "Остались необязательные загадки. Идти обедать?", en: "Some optional puzzles are left. Go to lunch?" }
+  UI-END5-06:             { ru: "Обедать", en: "Go to lunch" }
+  UI-END5-07:             { ru: "Остаться", en: "Stay" }
