@@ -163,6 +163,14 @@ static func end_cfg(data: GameData) -> Dictionary:
 	return slice5(data).get("end", {})
 
 
+## The lunch frame after Martha's call: [{frame, sound, lines}] for ScenePlayer.setup_frames ([] — none in the data).
+static func lunch_frames(data: GameData) -> Array:
+	var l: Dictionary = end_cfg(data).get("lunch", {})
+	if l.is_empty():
+		return []
+	return [{"frame": str(l.get("frame", "")), "sound": str(l.get("sound", "")), "lines": Array(l.get("lines", [])).duplicate()}]
+
+
 static func end_ready(st: GameState) -> bool:
 	return st.requirements_met({"requires": end_cfg(st.data).get("requires", {})})
 

@@ -55,6 +55,9 @@ slice:
     requires: { all_of: [EV-IDA-MAZE, PZ-WORK-03, PZ-WORK-06] }
     trigger: { npc: MARTHA, at: VP-HALL-1, dialog: END5 }
     clock: 12
+    # Кадр обеда (решение директора к отчёту зоны 5, п. 9): после разговора END5 и карточки подтверждения — часы бьют
+    #   двенадцать, обед, мысль Клары об Иде; «Остаться» на карточке кадр не показывает. Картинка scene_lunch — с росписью.
+    lunch: { frame: scene_lunch, sound: clock_strike_12, lines: [DLG-LUNCH-002, DLG-LUNCH-003] }
     confirm_if_unsolved: { puzzles: [PZ-CHAP-04, PZ-MAZE-02], text: UI-END5-05,
                            list_unsolved: { easy: true, normal: true, hard: false }, buttons: [UI-END5-06, UI-END5-07] }
     screen: { title: UI-END5-01, sub: UI-END5-02, stats: [UI-END5-03, UI-END5-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }

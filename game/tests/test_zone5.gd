@@ -275,6 +275,11 @@ func test_the_end_and_its_statistics() -> void:
 	var u := Zone5.end_unsolved(st)
 	check(not u["all_done"] and Array(u["puzzles"]).has("PZ-CHAP-04") and Array(u["rooms"]).size() > 0,
 		"bonuses left are listed by rooms on easy (%s)" % str(u))
+	var lf := Zone5.lunch_frames(data)
+	check(lf.size() == 1 and str(lf[0]["sound"]) == "clock_strike_12", "the lunch frame: the clock strikes twelve")
+	for ln in lf[0]["lines"]:
+		check(data.has_line(str(ln)), "the lunch line %s exists" % ln)
+	check(not Array(NpcLogic.dialog(data, "END5").get("intro", [])).has(lf[0]["lines"][0]), "the lunch is not in Martha's call")
 	Zone5.finish_zone(st)
 	check(st.has("ev.EV-ZONE5-END") and Zone5.clock_hour(st) == 12, "the end event; the clock strikes twelve")
 	var s := Zone5.end_stats(st)

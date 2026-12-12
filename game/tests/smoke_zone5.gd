@@ -425,9 +425,14 @@ func _zone5(lvl: String) -> void:
 		_expect(main._screen == ex and ex.has_overlay(), "%s: the confirm card (a bonus left)" % lvl)
 		await _shot("end5_confirm")
 		ex.finish_zone5()
-	for i in 200:
+	for i in 300:
 		if main._screen != ex:
 			break
+		var sc: Node = ex.scene if is_instance_valid(ex) else null
+		if sc != null and is_instance_valid(sc):
+			if i == 5:
+				await _shot("lunch_frame")
+			sc.box._advance()                  # the lunch frame: read every line (not skipped)
 		await create_timer(0.05).timeout
 	await _frames(5)
 	var end: Node = main._screen
@@ -436,5 +441,5 @@ func _zone5(lvl: String) -> void:
 	var stats := Zone5.end_stats(_g.state)
 	var want: int = {"normal": 9, "easy": 10, "hard": 9}[lvl]
 	_expect(stats["puzzles"] == want and stats["puzzles_total"] == 10, "puzzles %s (want %d)" % [str(stats), want])
-	_expect(_g.state.has("line.DLG-LUNCH-001"), "the lunch")
+	_expect(_g.state.has("line.DLG-LUNCH-001") and _g.state.has("line.DLG-LUNCH-003"), "Martha's call; the lunch frame")
 	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE5-END") and _g.state.slice_ended, "the save after the end")

@@ -66,7 +66,7 @@ const PANO := {
 }
 ## The morning (A5): these view keys get the day sun from the SE instead of the house sun / the zone 4 dusk.
 const DAY_KEYS := ["VP-WORK-0", "VP-WORK-1", "VP-CHAP-1", "VP-GARD-1-DAY", "VP-MAZE-C-DAY", "state:maze_top",
-	"state:work_door", "state:chap_slabs", "Z5DAY"]
+	"state:work_door", "state:chap_slabs", "state:morning2", "Z5DAY"]
 
 var b      # the builder: blockout_house.gd (house scene) or blockout_zone5_check.gd (zone 1 street + garden)
 var _slope := 0.0
@@ -87,6 +87,11 @@ func build_house() -> void:
 	_chapel_lock_and_noon_line()
 	_viewpoints()
 	_closeups()
+	_morning_frame()
+	_ida_maze()
+	# bag icons (render_icons.gd reads IconModels, built by blockout_house.gd after this call): add ours when it is there
+	b.set_meta("z5_module", self)                      # keeps this RefCounted alive until the signal
+	b.ready.connect(_icon_models5, CONNECT_ONE_SHOT)
 
 
 ## The annex outside (walls, roof, roof lights, door, step) and the path round it — also in the zone 1 street scene
@@ -677,8 +682,18 @@ func _chapel_inside() -> void:
 	_slabs()
 	_board()
 	_bell_and_benches()
-	b._omni(Vector3(9.0, FLC + 2.6, -127.0), Color("#E4E6EA"), 0.55, 8.0, false)
-	b._omni(Vector3(9.0, FLC + 3.2, -130.6), Color("#D8DCEC"), 0.45, 4.0, false)
+	var o1: Node = b._omni(Vector3(9.0, FLC + 2.6, -127.0), Color("#E4E6EA"), 0.55, 8.0, false)
+	var o2: Node = b._omni(Vector3(9.0, FLC + 3.2, -130.6), Color("#D8DCEC"), 0.45, 4.0, false)
+	# the CHAP-03 screen (slabs from above): the room light low, the morning light from the round east window falls
+	# across the arc of slabs — light slabs, dark joints, the corners in shade (a real picture, not a flat floor)
+	for o in [o1, o2]:
+		_add_list_meta(o, "hide_for", ["state:chap_slabs"])
+	var sl := _show_node(["state:chap_slabs"], b._geo)
+	var pv: Node3D = b._geo
+	b._geo = sl
+	b._omni(Vector3(9.0, FLC + 2.4, -128.0), Color("#C8CCD8"), 0.18, 6.0, false)
+	b._spot(Vector3(CX1 - CT - 0.1, wy, -126.0), Vector3(8.6, FLC, -129.3), Color("#FFE2B8"), 6.0, 24.0, true, 9.0)
+	b._geo = pv
 
 
 ## 14.3a п. 4, 5 (6.6, 6.7): the chapel door's lock is a round one of three concentric rings in place of the middle

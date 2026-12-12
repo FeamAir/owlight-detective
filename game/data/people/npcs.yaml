@@ -368,9 +368,9 @@ dialogs:
     intro: [DLG-HALL-200, DLG-HALL-201]
     farewell: { label: ui.next, lines: [], on_end: { event: EV-NIGHT1 } }
 
-  - id: END5                           # зона 5: Марта в холле, часы бьют двенадцать — обед → «Конец зоны 5»
+  - id: END5                           # зона 5: Марта в холле зовёт к обеду → кадр обеда (slice_05 end.lunch) → «Конец зоны 5»
     participants: [MARTHA, CLARA]
-    intro: [DLG-LUNCH-001, DLG-LUNCH-002, DLG-LUNCH-003]
+    intro: [DLG-LUNCH-001]
     farewell: { label: ui.next, lines: [], on_end: { event: EV-LUNCH } }
 
 voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)

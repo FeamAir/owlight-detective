@@ -580,9 +580,6 @@ func open_dialog(did: String, npc_id: String) -> void:
 	if _busy or dialog != null or did == "":
 		return
 	_busy = true
-	var dlg_def := NpcLogic.dialog(Game.data, did)
-	if dlg_def.get("sound_before") != null and not Game.state.has("met." + did):
-		Audio.play(str(dlg_def["sound_before"]))      # zone 5: the hall clock strikes twelve (END5)
 	interrupt_line()
 	_sub_queue.clear()
 	var target := -1.0
@@ -1619,9 +1616,17 @@ func _end_zone5() -> void:
 	_open(ov)
 
 
-## The lunch: «Конец зоны 5».
+## The lunch frame (the hall clock strikes twelve, DLG-LUNCH-002/003), then «Конец зоны 5».
 func finish_zone5() -> void:
 	_busy = true
+	var frames := Zone5.lunch_frames(Game.data)
+	if not frames.is_empty():
+		interrupt_line()
+		_sub_queue.clear()
+		scene = ScenePlayer.new().setup_frames(frames, true)
+		_open(scene)
+		await scene.finished
+		scene = null
 	Zone5.finish_zone(Game.state)
 	var tw := create_tween()
 	tw.tween_interval(0.6)
