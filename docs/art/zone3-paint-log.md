@@ -408,6 +408,15 @@
 | 400 | 12-11 22:54 | `fal-ai/flux-pro/kontext` | gallery door ajar retry inward | 1 | 0.040 | 21.956 | ok → kdoc3/ (1 файл.) |
 | 401 | 12-11 22:56 | `fal-ai/flux-pro/kontext` | dining table cleared after supper | 1 | 0.040 | 21.996 | ok → kdin/ (1 файл.) |
 | 402 | 12-11 22:57 | `fal-ai/flux-pro/kontext` | dining table cleared close-up | 1 | 0.040 | 22.036 | ok → kcard/ (1 файл.) |
+| 403 | 12-12 00:17 | `fal-ai/flux-pro/kontext` | billiard cue rack on panorama | 1 | 0.040 | 22.076 | ok → rack_k/ (1 файл.) |
+| 404 | 12-12 00:18 | `fal-ai/flux-pro/kontext` | library carpet patch under lectern | 1 | 0.040 | 22.116 | ok → lect_k/ (1 файл.) |
+| 405 | 12-12 00:18 | `fal-ai/flux-pro/kontext` | gallery portraits P1 pendulum P2 turban | 1 | 0.040 | 22.156 | ok → p12_k/ (1 файл.) |
+| 406 | 12-12 00:19 | `fal-ai/flux-pro/kontext` | gallery portraits P1 pendulum P2 turban retry | 1 | 0.040 | 22.196 | ok → p12_k/ (1 файл.) |
+| 407 | 12-12 00:20 | `fal-ai/flux-pro/kontext` | gallery sofa away from Julian door | 1 | 0.040 | 22.236 | ok → sofa_k/ (1 файл.) |
+| 408 | 12-12 00:21 | `fal-ai/flux-pro/kontext` | gallery sofa removal background | 1 | 0.040 | 22.276 | ok → sofa_k/ (1 файл.) |
+| 409 | 12-12 00:24 | `fal-ai/flux-pro/kontext` | julian metallophone on bench | 1 | 0.040 | 22.316 | ok → metal_k/ (1 файл.) |
+| 410 | 12-12 00:24 | `fal-ai/flux-pro/kontext` | julian desk visible behind bed | 1 | 0.040 | 22.356 | ok → desk_k/ (1 файл.) |
+| 411 | 12-12 00:24 | `fal-ai/flux-pro/kontext` | julian metallophone retry | 1 | 0.040 | 22.396 | ok → metal_k/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 
