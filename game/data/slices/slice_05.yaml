@@ -1,0 +1,26 @@
+# Зона 5 «Утро дня 2: мастерская, солнечные часы, часовня» (docs/levels/slice-05-spec.md v0.3, 11.1).
+# Читает tools/zone5_data.py (проверки 11.2). Мир зоны (точки, касания, узлы) — добавляется по мере каркаса (A, программист 2).
+slice:
+  id: SLICE-05
+  enter: { events: [EV-ZONE5-ENTER], goal: [G-16, G-17], autosave: true, from: SLICE-04, light: day, clock: 9 }
+  viewpoints_new: [VP-WORK-0, VP-WORK-1, VP-CHAP-1]
+  viewpoints_day: [VP-GARD-1, VP-MAZE-C]
+  links_changed:
+    - { was: [VP-ALLEY-1, VP-GARD-1], now: [[VP-ALLEY-1, VP-WORK-0], [VP-WORK-0, VP-GARD-1]] }
+  gates:
+    - { id: GT-P10, by: PZ-WORK-01, opens: [VP-WORK-0, VP-WORK-1] }
+    - { id: GT-P09, by: PZ-CHAP-01, opens: [VP-MAZE-C, VP-CHAP-1] }
+  boundary_doors: [HS-GAL-IDADOOR, HS-GAL-NURSDOOR, HS-GAL-HATCH, HS-CONS-OUTDOOR, HS-LIV-SALON, HS-KIT-CELLAR,
+                   HS-PIER-SHED, HS-WORK-CABINET, HS-WORK-AUTOMATON]
+  forks: [ { id: F-III-2, any_of: [PZ-MAZE-02, "ITEM:IT-GNOMON-SPARE"] } ]
+  items_reuse:
+    IT-CLOCK-KEY: { consumed_by: PZ-WORK-02, layer: cipher_crank }
+    IT-POKER: { repick: HS-POKER-AGAIN, consumed_by: PZ-WORK-06, layer: vice_poker }
+  events:
+    - { id: EV-IDA-MAZE, requires: [PZ-CHAP-03], trigger: { enter: VP-MAZE-C, from: VP-CHAP-1 }, npc: IDA, sprite: ida_maze }
+  end: { event: EV-ZONE5-END, requires: { all_of: [EV-IDA-MAZE, PZ-WORK-03, PZ-WORK-06] },
+         trigger: { npc: MARTHA, at: VP-HALL-1 }, clock: 12, stats_total: 10, next_slice: SLICE-06 }
+  layers_off_in_slice_04: [maze_dial_signs]
+  # Разметка слоя тени гномона (slice-05-spec 6.6, 6.12a п. 3): ось и ширина тени на циферблате, градусы от севера по
+  #   часовой. Рисует её движок по этим числам; data_build сверяет с PZ-MAZE-03 shadow / допусками.
+  dial_shadow: { axis_deg: 315, width_deg: 14 }

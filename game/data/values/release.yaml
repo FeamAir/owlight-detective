@@ -1081,7 +1081,6 @@ GT-P11:   # сюжетный час: оранжерея открыта (7.1)
 EV-NIGHT1:   # сюжетный час: конец вечера (7.1); ночь — «часы бьют три» словами
   all: {clock: '22:00'}
 # ============================================================ зона 5 (slice-05-spec v0.2, 10.1) — релиз (10.2)
-# MAZE-02, MAZE-03, CHAP-01, CHAP-03, WORK-06 — ждут spec v0.3 (координатор 12.12): значения добавятся после неё.
 PZ-WORK-01:   # код — PZ-LIB-02.all.payload (сквозной ключ, своей копии нет)
   all: { code_from: PZ-LIB-02.payload }
   easy: { check: each }
@@ -1106,6 +1105,46 @@ PZ-CHAP-04:   # фото «Мастерская, 1901»: фигуры f1…; в�
   easy:   { figures: 4, tarn: f1, weld: f3, mark_options: [star_square, key_circle, pendulum_square, owl_circle] }
   normal: { figures: 6, tarn: f2, weld: f5, mark_options: all16, options_seed: 7 }
   hard:   { figures: 8, tarn: f2, weld: f6, mark_options: all16, options_seed: 7, pencil_decoys: [f4, f7] }
+PZ-WORK-06:   # предметная (item_gate): кочерга вместо воротка тисков
+  all: { item: IT-POKER, item_gate: true }
+PZ-MAZE-02:   # стороны 0 N … 7 NW; start — арт (все смотрят в центр), одно в test и release
+  all: { start: { N: 4, E: 6, S: 0, W: 2 } }
+  easy:   { pedestals: [star, moon, owl, feather], links: [], links_visible: false, warm_medallion: true }
+  normal: { pedestals: [gear, key, pendulum, owl], links: [[N, E], [E, S], [S, W]], links_visible: true, warm_medallion: false }
+  hard:   { pedestals: [owl, pendulum, star, key], links: [[N, E], [E, S], [S, W]], links_visible: false, warm_medallion: false }
+PZ-MAZE-03:   # стороны — signs.yaml; тень NW — арт (утро), одна; кольца [N, NE, E, SE, S, SW, W, NW] под крышкой
+  all: { shadow: NW, shadow_axis_tol_deg: 10, shadow_max_width_deg: 20 }
+  easy:
+    plugs_to_place: [owl, gear, feather, star]
+    owl_mark_at_noon: true
+    glint_on_shadow: true
+    check_plugs: each
+    rings: { inner: [moon, key, star, owl, wave, feather, pendulum, gear], middle: [star, wave, gear, key, pendulum, moon, feather, owl] }
+    answer: [gear, owl, wave]
+  normal:
+    plugs_to_place: [owl, key, gear, moon, feather, pendulum, star, wave]
+    owl_mark_at_noon: false
+    glint_on_shadow: false
+    check_plugs: end
+    rings: { inner: [moon, key, star, owl, wave, feather, pendulum, gear], middle: [star, wave, gear, key, pendulum, moon, feather, owl] }
+    answer: [gear, owl, wave]
+  hard:
+    plugs_to_place: [owl, key, gear, moon, feather, pendulum, star, wave]
+    decoys: [owl_circle, pendulum_square]
+    owl_mark_at_noon: false
+    glint_on_shadow: false
+    check_plugs: end
+    rings: { inner: [owl, gear, wave, star, moon, pendulum, feather, key], middle: [moon, star, owl, wave, gear, key, pendulum, feather] }
+    answer: [key, feather, wave]
+PZ-CHAP-01:   # код — PZ-MAZE-03.<lvl>.answer [inner, middle, outer] (сквозной ключ)
+  all: { rings: 3, code_from: PZ-MAZE-03.answer, order: [inner, middle, outer] }
+  easy: { check: each }
+  normal: { check: end }
+  hard: { check: end }
+PZ-CHAP-03:   # ответ — блики звёзд по линии от глаза совы (PZ-CHAP-02 glint по line)
+  easy:   { answer: [key, moon, gear, owl], check: each }
+  normal: { answer: [key, moon, gear, owl, wave], check: end }
+  hard:   { answer: [key, moon, gear, owl, wave, pendulum, star], check: end }
 EV-ZONE5-ENTER:   # сюжетный час: часы холла бьют девять (в release то же)
   all: { clock: '09:00' }
 EV-ZONE5-END:     # сюжетный час: часы бьют двенадцать (в release то же)
