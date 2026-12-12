@@ -23,6 +23,7 @@ var _time := 0.0
 var _bg: TextureRect
 var _ink: Control
 var _down := false
+var _overlays: Array[TextureRect] = []     # zone 5: the sheet's overlays (slice_05.yaml map_overlays)
 var _down_at := Vector2.ZERO
 
 
@@ -39,6 +40,19 @@ func _ready() -> void:
 	mat.shader = load("res://scripts/ui/map_pencil.gdshader")
 	_bg.material = mat
 	add_child(_bg)
+	# zone 5 (slice-05-spec 4.3): the «Сад» sheet gets the workshop after the first visit, the open chapel after GT-P09
+	if str(_page.get("page", "")) == "garden":
+		for ov in Game.data.raw.get("slice5", {}).get("map_overlays", []):
+			if not Game.state.cond_ok(ov.get("when")):
+				continue
+			var tr := TextureRect.new()
+			tr.texture = Game.data.texture("map", str(ov.get("image", "")))
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_SCALE
+			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tr.material = mat
+			add_child(tr)
+			_overlays.append(tr)
 	_ink = Control.new()
 	UiKit.full_rect(_ink)
 	_ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -53,6 +67,9 @@ func _process(delta: float) -> void:
 	var r := image_rect()
 	_bg.position = r.position
 	_bg.size = r.size
+	for tr in _overlays:
+		tr.position = r.position
+		tr.size = r.size
 	_ink.queue_redraw()
 
 
@@ -95,6 +112,8 @@ func known() -> Array:
 			if not (vp_id in out):
 				out.append(vp_id)
 			for ex in Game.data.viewpoint(vp_id).get("exits", []):
+				if not Game.state.cond_ok(ex.get("only_if")):
+					continue
 				# map_hidden: a place behind a shut gate is not on the map at all (the maze centre, spec 4.5)
 				if bool(ex.get("map_hidden", false)) and ex.get("gate") != null and not Game.state.gate_open(str(ex["gate"])):
 					continue
@@ -137,7 +156,7 @@ func clear_route() -> void:
 func route() -> Array:
 	if selected == "" or selected == Game.state.vp:
 		return []
-	return MapRoute.path(Game.data, Game.state.vp, selected)
+	return MapRoute.path(Game.data, Game.state.vp, selected, Game.state)
 
 
 ## Card text: title line and the directions («Как дойти: Мостки» / «К фонтану → К озеру → …»).
@@ -171,6 +190,8 @@ func _draw_ink() -> void:
 		if not visited(vp_id):
 			continue
 		for ex in Game.data.viewpoint(vp_id).get("exits", []):
+			if not Game.state.cond_ok(ex.get("only_if")):
+				continue
 			var to: String = ex["to"]
 			var key := "%s|%s" % [mini(vp_id.hash(), to.hash()), maxi(vp_id.hash(), to.hash())]
 			if to in kn and not drawn.has(key):

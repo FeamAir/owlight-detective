@@ -1,11 +1,11 @@
 extends SceneTree
-## Zone 4 smoke run (slice-04-spec v0.4, decision 55): the real screens of the evening after supper, to «Конец зоны 4»,
+## Zone 4 smoke run (slice-04-spec v0.4, decision 55): the real screens of the evening after supper, to Night 1,
 ## on every level. From a save made after «Конец зоны 3» (slice_04.yaml debug test_starts z4_enter): «Продолжить» →
 ## the supper scene → the dining room (the clock strikes eight) → the oil can (pantry) and the poker → the doctor:
 ## «Осадок» (П23, his room) → CONS-01 (the orangery door) → CONS-02 (the notes) → the forks by level
 ## (normal: CONS-03 + DOC-01; easy: GAL-02 + DOC-02, the «JULIAN.evening heard» variant of the board; hard: all four,
 ## the cuckoo weight weighed on the doctor's scales) → MAZE-01 (the garden gate, the plan → the centre) → CASE-02 (the
-## report) → Martha in the hall «Пора спать» → (confirm card) → Night 1 → «Конец зоны 4» → the save.
+## report) → Martha in the hall «Пора спать» → (confirm card) → Night 1 → the morning of zone 5 (smoke_zone5 goes on).
 ## Every puzzle screen with one typical mistake and its reaction, then solved.
 ##   headless:     godot --headless --path game -s res://tests/smoke_zone4.gd
 ##   screenshots:  xvfb-run -a godot --path game --rendering-driver opengl3 --resolution 1600x720 -s res://tests/smoke_zone4.gd -- --shots=/abs/dir
@@ -392,7 +392,7 @@ func _zone4(lvl: String) -> void:
 	_expect(_g.state.requirements_met(_g.data.node("PZ-CASE-02")), "the board can be played")
 	await _solve(ex, "PZ-CASE-02")
 	_expect(_g.state.clues.has("CL-CASE02"), "CL-CASE02 «Оба лгут, но не о том»")
-	# Martha in the hall: «Пора спать» → Night 1 → «Конец зоны 4»
+	# Martha in the hall: «Пора спать» → Night 1 → the morning of day two (decision 55: no «Конец зоны 4» screen)
 	await _move(ex, "VP-DIN-1")
 	await _move(ex, "VP-HALL-1")
 	_expect(NpcLogic.where(_g.state, "MARTHA") == "hall_end4", "Martha in the hall («Пора спать»)")
@@ -403,18 +403,21 @@ func _zone4(lvl: String) -> void:
 		await _shot("end4_confirm")
 		ex.finish_zone4()
 	for i in 200:
-		if main._screen != ex:
+		if _g.state.has("ev.EV-ZONE5-ENTER") and not ex._busy and ex.scene == null:
 			break
 		var sc: Node = ex.scene if is_instance_valid(ex) else null
 		if sc != null and is_instance_valid(sc):
 			sc.skip()
 		await create_timer(0.05).timeout
-	await _frames(5)
-	var end: Node = main._screen
-	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen4", "«Конец зоны 4»")
-	await _shot("end4")
+	await create_timer(0.9).timeout
+	await _skip_scenes(ex)
+	_expect(main._screen == ex and _g.state.vp == "VP-KIT-1" and _g.state.has("ev.EV-ZONE5-ENTER"),
+		"Night 1 → zone 5, the kitchen in the morning (%s)" % _g.state.vp)
+	_expect(_g.state.has("line.DLG-MORN-001") and not _g.state.slice_ended, "the morning frame; the game goes on")
+	await _shot("morning2")
 	var stats := Zone4.end_stats(_g.state)
 	var want: int = {"normal": 6, "easy": 6, "hard": 8}[lvl]
 	_expect(stats["puzzles"] == want and stats["puzzles_total"] == 8, "puzzles %s (want %d)" % [str(stats), want])
 	_expect(_g.state.has("line.DLG-NIGHT1-001") or _g.state.is_solved("EV-NIGHT1"), "Night 1")
-	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE4-END") and _g.state.slice_ended, "the save after the end")
+	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE4-END") and _g.state.has("ev.EV-ZONE5-ENTER") and not _g.state.slice_ended,
+		"the save after the hand-over")

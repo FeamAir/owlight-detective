@@ -180,6 +180,12 @@ static func open_dialog(st: GameState, dialog_id: String) -> Array:
 	var dl := dialog(st.data, dialog_id)
 	if dl.is_empty():
 		return []
+	# zone 5 (slice-05-texts 1.2): a greeting of a new day — once, instead of the intro / intro_again
+	var go: Dictionary = dl.get("greet_once", {})
+	if not go.is_empty() and st.cond_ok(go.get("when")) and not st.has("greeted." + dialog_id):
+		st.set_flag("greeted." + dialog_id)
+		st.set_flag("met." + dialog_id)
+		return Array(go.get("lines", [])).duplicate()
 	if st.has("met." + dialog_id):
 		# zone 3 (GALJUL): a short greeting on each later opening (intro_again)
 		return Array(dl.get("intro_again", [])).duplicate()

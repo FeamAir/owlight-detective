@@ -107,7 +107,7 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 	match kind:
 		"closeup":
 			res["kind"] = "closeup"
-			res["asset"] = str(act.get("asset", "cu_generic"))
+			res["asset"] = str(a.get("asset", act.get("asset", "cu_generic")))   # zone 5: a state's own picture (day twins)
 			var snap: Variant = GameState.level_rule(act.get("autosnap"), st.difficulty)
 			if typeof(snap) == TYPE_STRING:
 				_give(st, res, snap)
@@ -340,6 +340,8 @@ static func enter_viewpoint(st: GameState, vp_id: String) -> Array:
 	st.set_flag("vp." + vp_id)
 	if first and vp.get("first_entry_line") != null:
 		lines.append(vp["first_entry_line"])
+	if first:
+		lines.append_array(vp.get("first_entry_lines", []))    # zone 5: the workshop's second first-entry line
 	var eo: Variant = vp.get("on_enter_once_when")
 	if eo != null and not first and st.cond_ok(eo) and not st.has("once." + vp_id):
 		st.set_flag("once." + vp_id)
@@ -487,6 +489,8 @@ static func end_door_open(st: GameState, hs_id: String) -> bool:
 static func exits_of(st: GameState, vp_id: String) -> Array:
 	var out: Array = []
 	for ex in st.data.viewpoint(vp_id).get("exits", []):
+		if not st.cond_ok(ex.get("only_if")):
+			continue                       # zone 5: a mark that leads elsewhere now (GARD-1 → the workshop yard)
 		var e: Dictionary = ex.duplicate()
 		e["locked"] = ex.get("gate") != null and not st.gate_open(ex["gate"])
 		out.append(e)

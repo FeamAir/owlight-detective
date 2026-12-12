@@ -18,6 +18,8 @@ static func wait_seconds(st: GameState, precise: bool) -> float:
 ## Front of the slice graph (каркас 3.5 п.1–3), in priority order:
 ## the puzzle the player touched last and left → mandatory puzzles in data order → others → slice end.
 static func front(st: GameState) -> Array:
+	if Zone5.in_zone(st):
+		return _front_zone5(st)
 	if Zone4.in_zone(st):
 		return _front_zone4(st)
 	if Zone2.in_house(st):
@@ -167,6 +169,58 @@ static func missing_line_z4(st: GameState, id: String) -> String:
 	return ""
 
 
+## Zone 5 queue (slice-05-spec 8.3): the workshop door → the machine (WORK-02, WORK-03) → the vice → the sundial (the
+## gnomon: the spare on the bench or the statues, the nearer branch) → the chapel door → the window → the slabs → home
+## (Ida on the way out, then Martha's lunch). Only zone 5; the bonuses (CHAP-04, the second gnomon branch) come last.
+static func _front_zone5(st: GameState) -> Array:
+	var out: Array = []
+	for id in ["PZ-WORK-01", "PZ-WORK-02", "PZ-WORK-03", "PZ-WORK-06", "PZ-MAZE-03", "PZ-CHAP-01", "PZ-CHAP-02",
+			"PZ-CHAP-03"]:
+		if not st.is_solved(id):
+			out.append(id)
+	if st.is_solved("PZ-CHAP-03") and not st.has("ev." + Zone5.IDA):
+		out.append(Zone5.IDA)
+	if st.has("ev." + Zone5.IDA) and not st.has("ev." + Zone5.END):
+		out.append(Zone5.END)
+	for id in ["PZ-CHAP-04", "PZ-MAZE-02"]:
+		if not st.is_solved(id) and st.requirements_met(st.data.node(id)) and not (id == "PZ-MAZE-02" and st.has(Zone5.GNOMON_SET)):
+			out.append(id)
+	var lp := st.last_puzzle
+	if lp != "" and out.has(lp) and not st.is_solved(lp) and st.requirements_met(st.data.node(lp)):
+		out.erase(lp)
+		out.push_front(lp)
+	return out
+
+
+## Zone 5: the line of a step that cannot be played yet ("" — it can: its own area / precise lines).
+static func missing_line_z5(st: GameState, id: String) -> String:
+	var nav: Dictionary = st.data.node(id).get("nav", {})
+	var signs := st.clues.has("CL-SIGNS-1") and st.clues.has("CL-SIGNS-2")
+	match id:
+		"PZ-WORK-02":
+			if st.gate_open("GT-P10") and not st.inventory.has("IT-CLOCK-KEY"):
+				return str(nav.get("missing", ""))
+		"PZ-WORK-03":
+			if st.is_solved("PZ-WORK-02") and not signs:
+				return str(nav.get("missing", ""))
+		"PZ-WORK-06":
+			if st.gate_open("GT-P10") and not st.inventory.has("IT-POKER"):
+				return str(nav.get("missing", ""))
+		"PZ-MAZE-03":
+			if not (st.inventory.has("IT-GNOMON") or st.inventory.has("IT-GNOMON-SPARE") or st.has(Zone5.GNOMON_SET)):
+				# Ф-III-2: the nearer branch — the bench when Clara is in the workshop yard or inside, else the statues
+				var loc := str(st.data.viewpoint(st.vp).get("location", ""))
+				return "HINT-NAV-GNOMON-P-BENCH" if st.gate_open("GT-P10") and loc == "LOC-WORK" else "HINT-NAV-GNOMON-P-STATUES"
+			if not signs:
+				return str(nav.get("missing_sides", ""))
+		Zone5.END:
+			var ml: Dictionary = st.data.node(id).get("missing_lines", {})
+			for pz in ["PZ-WORK-03", "PZ-WORK-06"]:
+				if not st.is_solved(pz) and ml.has(pz):
+					return str(ml[pz])
+	return ""
+
+
 static func _closed(st: GameState, n: Dictionary) -> bool:
 	var c: Dictionary = n.get("closed_by", {})
 	if c.is_empty():
@@ -230,7 +284,11 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 		else:
 			stage = "precise"
 	var tn := st.data.node(target)
-	if Zone4.in_zone(st):
+	if Zone5.in_zone(st):
+		var m5 := missing_line_z5(st, target)
+		if m5 != "":
+			return {"target": target, "stage": "missing", "line": m5}
+	elif Zone4.in_zone(st):
 		var m4 := missing_line_z4(st, target)
 		if m4 != "":
 			return {"target": target, "stage": "missing", "line": m4}

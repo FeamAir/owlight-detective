@@ -165,3 +165,156 @@ func test_painting_stars_layer() -> void:
 			check(canvas.has_point(p) and p.y < canvas.position.y + canvas.size.y * 0.5, "%s %s on the canvas sky: %s" % [prof, sid, p])
 			check(p.distance_to(moon) > 40.0, "%s %s off the moon" % [prof, sid])
 		check(Array(v.get("eye", [])) == [0.61, 0.31], "%s: the eye is the painted one" % prof))
+
+
+# ------------------------------------------------------------ the zone's flow (Zone5, slice_05.yaml)
+
+## A state after Night 1 (slice_05.yaml debug test_starts z5_enter), before the morning.
+func _z5(level: String) -> GameState:
+	var st := new_state(level)
+	var sp: Dictionary = data.raw["slice5"]["debug"]["test_starts"][0]
+	for pz in sp["solved"]:
+		st.solve(pz)
+	for ev in sp["events"]:
+		st.set_flag("ev." + ev)
+	for g in sp["give"]:
+		st.give(g)
+	st.vp = str(sp["vp"])
+	NpcLogic.refresh(st)
+	return st
+
+
+func test_the_hand_over_starts_the_morning() -> void:
+	var st := _z5("normal")
+	check(Zone5.available(data) and Zone5.pending_entry(st), "after Night 1 zone 5 is pending")
+	check(not Zone4.pending_entry(st), "zone 4 is not pending any more")
+	check(Zone5.panorama(st, "VP-GARD-1") == "pan_gard_n1_dusk", "before the morning — the dusk garden")
+	var en := Zone5.enter(st)
+	check(str(en["frame"]) == "scene_morning2" and Array(en["scene"]) == ["DLG-MORN-001"], "the morning frame")
+	check(str(en["to"]) == "VP-KIT-1" and Array(en["lines"]).size() == 6 and str(en["sound"]) == "clock_strike_9",
+		"the kitchen, the clock strikes nine, Martha's six lines")
+	check(Zone5.pending_entry(st), "the frame not seen to its end → it plays again on load")
+	Zone5.morning_seen(st)
+	check(not Zone5.pending_entry(st) and Zone5.in_zone(st), "zone 5 entered once")
+	check(Zone5.clock_hour(st) == 9, "the hall clock: nine")
+	check(NpcLogic.where(st, "MARTHA") == "kitchen5", "Martha at the stove (%s)" % NpcLogic.where(st, "MARTHA"))
+	check(Zone5.panorama(st, "VP-GARD-1") == "pan_gard_n1_day" and Zone5.panorama(st, "VP-MAZE-C") == "pan_maze_c_day",
+		"the garden and the maze by day")
+	check(Zone5.panorama(st, "VP-KIT-1") == str(data.viewpoint("VP-KIT-1")["panorama"]), "the rest — their own panoramas")
+
+
+func test_the_garden_gate_and_the_garden_exits_by_day() -> void:
+	var st := _z5("easy")
+	var before := Interactions.exits_of(st, "VP-GARD-1").map(func(e: Dictionary) -> String: return str(e["to"]))
+	check(before.has("VP-ALLEY-1") and not before.has("VP-WORK-0"), "zone 4: the garden leads to the drive (%s)" % str(before))
+	Zone5.enter(st)
+	var after := Interactions.exits_of(st, "VP-GARD-1").map(func(e: Dictionary) -> String: return str(e["to"]))
+	check(after.has("VP-WORK-0") and not after.has("VP-ALLEY-1"), "zone 5: through the workshop yard (%s)" % str(after))
+	var maze := Interactions.exits_of(st, "VP-MAZE-C").map(func(e: Dictionary) -> String: return str(e["to"]))
+	check(not maze.has("VP-CHAP-1"), "the chapel door is shut")
+	st.set_flag("gate.GT-P09")
+	maze = Interactions.exits_of(st, "VP-MAZE-C").map(func(e: Dictionary) -> String: return str(e["to"]))
+	check(maze.has("VP-CHAP-1"), "GT-P09 → into the chapel")
+
+
+func test_the_gnomon_fork() -> void:
+	# the spare from the bench: the statues stay a bonus no one waits for
+	var st := _z5("normal")
+	Zone5.enter(st)
+	st.give("IT-GNOMON-SPARE")
+	check(st.requirements_met(data.node("PZ-MAZE-03")), "the spare opens the sundial")
+	check(Zone5.set_gnomon(st, "IT-GNOMON-SPARE") and st.has(Zone5.GNOMON_SET) and st.has(Zone5.STATUES_DONE),
+		"the spare in the socket; Q-STATUES closes")
+	check(not Zone5.set_gnomon(st, "IT-GNOMON"), "no second gnomon in the bag")
+	st.solve("PZ-MAZE-03")
+	Zone5.after_solved(st, "PZ-MAZE-03")
+	check(not st.inventory.has("IT-GNOMON-SPARE"), "the spare stays in the socket")
+	check(not Array(Zone5.end_unsolved(st)["puzzles"]).has("PZ-MAZE-02"), "the statues are not a bonus left at the end")
+	# the statues after the spare was taken: the original and the tin (DOC-MAZE-BONUS)
+	var st2 := _z5("hard")
+	Zone5.enter(st2)
+	st2.give("IT-GNOMON-SPARE")
+	st2.set_flag("taken.IT-GNOMON-SPARE")
+	st2.solve("PZ-MAZE-02")
+	var up := Zone5.update(st2)
+	check(Array(up["lines"]) == ["DLG-MAZE-103"] and st2.documents.has("DOC-MAZE-BONUS"), "the column: the rod and the tin (%s)" % str(up))
+	check(Zone5.set_gnomon(st2, "IT-GNOMON"), "the original goes in")
+	st2.solve("PZ-MAZE-03")
+	Zone5.after_solved(st2, "PZ-MAZE-03")
+	check(st2.inventory.has("IT-GNOMON-SPARE") and not st2.inventory.has("IT-GNOMON"), "the unused spare comes back to the bag")
+	# the statues first: DLG-MAZE-101, the spare stays on the bench
+	var st3 := _z5("easy")
+	Zone5.enter(st3)
+	st3.solve("PZ-MAZE-02")
+	check(Array(Zone5.update(st3)["lines"]) == ["DLG-MAZE-101"], "the column opens: the rod")
+
+
+func test_ida_in_the_maze_after_the_chapel() -> void:
+	var st := _z5("normal")
+	Zone5.enter(st)
+	check(not Zone5.ida_ready(st, "VP-CHAP-1", "VP-MAZE-C"), "not before CHAP-03")
+	st.solve("PZ-CHAP-03")
+	check(not Zone5.ida_ready(st, "VP-GARD-1", "VP-MAZE-C"), "only on the way out of the chapel")
+	check(Zone5.ida_ready(st, "VP-CHAP-1", "VP-MAZE-C"), "out of the chapel → Ida")
+	var given := Zone5.ida_done(st)
+	check(st.has("ev.EV-IDA-MAZE") and st.questions.has("Q-IDA-BROOCH") and given.has("Q-IDA-BROOCH"), "EV-IDA-MAZE, Q-IDA-BROOCH")
+	check(not Zone5.ida_ready(st, "VP-CHAP-1", "VP-MAZE-C"), "once")
+
+
+func test_the_end_and_its_statistics() -> void:
+	var st := _z5("easy")
+	Zone5.enter(st)
+	check(not Zone5.end_ready(st), "the end waits for Ida, WORK-03 and WORK-06")
+	for pz in ["PZ-WORK-01", "PZ-WORK-02", "PZ-WORK-03", "PZ-WORK-06"]:
+		st.solve(pz)
+	st.solve("PZ-CHAP-03")
+	Zone5.ida_done(st)
+	check(Zone5.end_ready(st), "Ida + the workshop → the end")
+	NpcLogic.refresh(st)
+	check(NpcLogic.where(st, "MARTHA") == "hall_end5", "Martha in the hall at noon (%s)" % NpcLogic.where(st, "MARTHA"))
+	var u := Zone5.end_unsolved(st)
+	check(not u["all_done"] and Array(u["puzzles"]).has("PZ-CHAP-04") and Array(u["rooms"]).size() > 0,
+		"bonuses left are listed by rooms on easy (%s)" % str(u))
+	Zone5.finish_zone(st)
+	check(st.has("ev.EV-ZONE5-END") and Zone5.clock_hour(st) == 12, "the end event; the clock strikes twelve")
+	var s := Zone5.end_stats(st)
+	check(int(s["puzzles"]) == 5 and int(s["puzzles_total"]) == 10, "stats: 5 of 10 (%s)" % str(s))
+	Zone5.cancel_end(st)
+	check(not st.has("ev.EV-ZONE5-END") and not st.is_solved("EV-ZONE5-END"), "«Остаться» takes the end back")
+	var h := _z5("hard")
+	check(not bool(data.raw["slice5"]["end"]["confirm_if_unsolved"]["list_unsolved"]["hard"]), "hard: no list of rooms")
+	Zone5.enter(h)
+	check(Array(Zone5.end_unsolved(h)["rooms"]).is_empty(), "hard: the card names no rooms")
+
+
+func test_zone5_hints_queue() -> void:
+	for lvl in GameData.LEVELS:
+		var st := _z5(lvl)
+		Zone5.enter(st)
+		var fr := Hints.front(st)
+		check(not fr.is_empty() and str(fr[0]) == "PZ-WORK-01", "%s: the morning — the workshop door first (%s)" % [lvl, str(fr)])
+		for id in fr:
+			check(int(data.node(str(id)).get("zone", 0)) == 5, "%s: only zone 5 in the queue (%s)" % [lvl, str(id)])
+		# the sundial without a gnomon: the nearer branch of the fork
+		st.vp = "VP-MAZE-C"
+		check(Hints.missing_line_z5(st, "PZ-MAZE-03") == "HINT-NAV-GNOMON-P-STATUES", "%s: in the maze — the statues" % lvl)
+		st.set_flag("gate.GT-P10")
+		st.vp = "VP-WORK-1"
+		check(Hints.missing_line_z5(st, "PZ-MAZE-03") == "HINT-NAV-GNOMON-P-BENCH", "%s: in the workshop — the bench" % lvl)
+		for pz in ["PZ-WORK-01", "PZ-WORK-02", "PZ-WORK-03", "PZ-WORK-06", "PZ-MAZE-03", "PZ-CHAP-01", "PZ-CHAP-02", "PZ-CHAP-03"]:
+			st.solve(pz)
+		check(str(Hints.front(st)[0]) == Zone5.IDA, "%s: then back through the maze — Ida" % lvl)
+		Zone5.ida_done(st)
+		check(str(Hints.front(st)[0]) == Zone5.END, "%s: then Martha (%s)" % [lvl, str(Hints.front(st))])
+	for line in ["HINT-NAV-GNOMON-P-STATUES", "HINT-NAV-GNOMON-P-BENCH", "HINT-NAV-END5-M-HOUSE"]:
+		check(data.has_line(line), "the hint line %s exists" % line)
+
+
+func test_puzzle_screens_take_the_answers() -> void:
+	# every zone-5 node names a screen the explore screen can open (Zone5PuzzleScreen modes)
+	for pz in ["PZ-WORK-01", "PZ-WORK-02", "PZ-WORK-03", "PZ-WORK-06", "PZ-MAZE-02", "PZ-MAZE-03", "PZ-CHAP-01",
+			"PZ-CHAP-02", "PZ-CHAP-03", "PZ-CHAP-04"]:
+		var scr := str(data.node(pz).get("screen", ""))
+		var s := Zone5PuzzleScreen.new()
+		check(s.has_method("_side_" + scr) and s.has_method("_draw_" + scr), "%s: the screen %s is built" % [pz, scr])
+		s.free()

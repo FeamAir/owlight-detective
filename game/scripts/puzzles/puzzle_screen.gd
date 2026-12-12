@@ -473,6 +473,9 @@ func finish(title_key: String = "pz.solved_generic") -> void:
 	reward_view.done.connect(func() -> void:
 		reward_view = null
 		var after := str(rw.get("after_line_by_level", {}).get(level(), rw.get("after_line", "")))
+		var aw: Dictionary = rw.get("after_line_when", {})
+		if not aw.is_empty() and Game.state.cond_ok(aw.get("when")):
+			after = str(aw.get("line", after))        # zone 5 CHAP-03: Clara's other conclusion after the kitchen ledger
 		if after != "" and Game.data.has_line(after):
 			# Clara's conclusion after the text was read (C.3), then the solve card
 			Game.state.note_line(after)

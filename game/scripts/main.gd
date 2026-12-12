@@ -57,7 +57,14 @@ func _continue() -> void:
 	if not Game.load_game():
 		show_main_menu()
 		return
-	if Game.state.slice_ended and Game.state.has("ev.EV-ZONE4-END"):
+	if Game.state.slice_ended and Game.state.has("ev." + Zone5.END):
+		_show_end5()
+	elif Zone5.pending_entry(Game.state):
+		# decision 55: a save from the «Конец зоны 4» screen (or during the morning frame): the morning of day two
+		Game.state.slice_ended = false
+		var e5 := _explore(false)
+		e5.enter_zone5()
+	elif Game.state.slice_ended and Game.state.has("ev.EV-ZONE4-END"):
 		_show_end4()
 	elif Zone4.pending_entry(Game.state):
 		# decision 55: a save from the «Конец зоны 3» screen (or before the supper): the game goes on into zone 4
@@ -85,6 +92,7 @@ func _explore(fresh: bool) -> ExploreScreen:
 	e.zone2_finished.connect(_show_end2)
 	e.zone3_finished.connect(_show_end3)
 	e.zone4_finished.connect(_show_end4)
+	e.zone5_finished.connect(_show_end5)
 	_set_screen(e)
 	e.start(fresh)
 	return e
@@ -138,6 +146,20 @@ func _show_end4() -> void:
 	s.back_to_house.connect(func() -> void:
 		Game.state.slice_ended = false
 		Zone4.cancel_end(Game.state)
+		Game.autosave()
+		_explore(false))
+	s.new_game.connect(_choose_difficulty)
+	s.main_menu.connect(show_main_menu)
+	_set_screen(s)
+
+
+## «Конец зоны 5» (slice-05-spec 2.2 п. 11); «Вернуться в дом» — back to the hall, Martha calls to lunch again.
+func _show_end5() -> void:
+	Audio.set_screen("end")
+	var s := EndScreen5.new()
+	s.back_to_house.connect(func() -> void:
+		Game.state.slice_ended = false
+		Zone5.cancel_end(Game.state)
 		Game.autosave()
 		_explore(false))
 	s.new_game.connect(_choose_difficulty)

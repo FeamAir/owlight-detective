@@ -10,6 +10,7 @@ signal slice_finished
 signal zone2_finished              # zone 2: the library or the stairs → «Конец зоны 2» (main.gd; a build without zone 3)
 signal zone3_finished              # zone 3: Martha in the hall, «Ужин на столе» → «Конец зоны 3» (a build without zone 4)
 signal zone4_finished              # zone 4: Martha in the hall, «Пора спать» → Night 1 → «Конец зоны 4» (main.gd)
+signal zone5_finished              # zone 5: Martha in the hall at noon, lunch → «Конец зоны 5» (main.gd)
 
 const FADE := 0.35
 const GOAL_PLATE_S := 4.0
@@ -238,7 +239,7 @@ func start(play_enter_lines: bool) -> void:
 
 func _load_vp(vp_id: String) -> void:
 	var vp := Game.data.viewpoint(vp_id)
-	pano.set_texture(Game.data.texture("pano", vp.get("panorama", "")))
+	pano.set_texture(Game.data.texture("pano", Zone5.panorama(Game.state, vp_id)))   # zone 5: the day twins
 	pano.set_projection(vp.get("projection", {}))   # decision 52: per viewpoint; switched while the screen is black
 	pano.reset_marks()
 	apply_fx(vp_id)
@@ -297,7 +298,7 @@ func _set_targets(vp_id: String) -> void:
 	pano.exits = ex_list
 	pano.badges = tg.get("badges", [])        # zone 2: keyhole / hand / «?» over door zones (spec 1.3)
 	_set_figures(vp_id)
-	pano.route_to = MapRoute.next_step(Game.data, vp_id, Game.route_to) if Game.route_to != "" else ""
+	pano.route_to = MapRoute.next_step(Game.data, vp_id, Game.route_to, Game.state) if Game.route_to != "" else ""
 	var decals: Array = []
 	for ov in vp.get("overlays", []):
 		if ov.has("only_if") and not Game.state.cond_ok(ov["only_if"]):
@@ -439,6 +440,10 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	for t in Game.state.get_meta("hook_toasts", []):
 		_toast_queue.append(Game.t(str(t)))              # the typewriter behind Felix's door falls silent
 	Game.state.set_meta("hook_toasts", [])
+	if Zone5.ida_ready(Game.state, from_vp, vp_id):
+		say(lines + enter_lines)
+		await _ida_scene()
+		return
 	say(lines + enter_lines)
 	Game.state_changed.emit()
 
@@ -575,6 +580,9 @@ func open_dialog(did: String, npc_id: String) -> void:
 	if _busy or dialog != null or did == "":
 		return
 	_busy = true
+	var dlg_def := NpcLogic.dialog(Game.data, did)
+	if dlg_def.get("sound_before") != null and not Game.state.has("met." + did):
+		Audio.play(str(dlg_def["sound_before"]))      # zone 5: the hall clock strikes twelve (END5)
 	interrupt_line()
 	_sub_queue.clear()
 	var target := -1.0
@@ -621,6 +629,8 @@ func _on_dialog_ended(did: String, farewell: bool, on_end: Dictionary, given: Ar
 		_end_zone3()
 	elif farewell and str(on_end.get("event", "")) == Zone4.NIGHT and Zone4.available(Game.data):
 		_end_zone4()
+	elif farewell and str(on_end.get("event", "")) == Zone5.LUNCH and Zone5.available(Game.data):
+		_end_zone5()
 
 
 ## The one leave in view (decision of the director): Martha's car drives through the gate and down the drive
@@ -730,6 +740,10 @@ func open_puzzle(pz: String) -> void:
 		# zone 4 (slice-04-spec 6): one blockout screen, a mode per puzzle; the doctor's scales are an action
 		"door_oil", "torn_notes", "dose_journal", "balance_lock", "cuckoo", "valves", "maze_plan", "scales":
 			scr = Zone4PuzzleScreen.new().setup(pz)
+		# zone 5 (slice-05-spec 6): one blockout screen, a mode per puzzle
+		"sign_discs", "crank", "cipher_wheels", "vice", "guardians", "sundial", "chapel_rings", "chapel_mirror", \
+				"chapel_slabs", "memorial":
+			scr = Zone5PuzzleScreen.new().setup(pz)
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -739,6 +753,7 @@ func open_puzzle(pz: String) -> void:
 
 func _on_solved(pz: String) -> void:
 	var given := Game.state.solve(pz)
+	Zone5.after_solved(Game.state, pz)      # zone 5: the second gnomon stays in the bag (Ф-III-2 bonus)
 	var node := Game.data.node(pz)
 	var fl := SolveFlow.flow(node)
 	var q: Variant = fl.get("question")
@@ -1086,7 +1101,7 @@ func _process(delta: float) -> void:
 	pano.avoid_rects = avoid
 	if Game.route_to != _route_seen:
 		_route_seen = Game.route_to
-		pano.route_to = MapRoute.next_step(Game.data, Game.state.vp, Game.route_to) if Game.route_to != "" else ""
+		pano.route_to = MapRoute.next_step(Game.data, Game.state.vp, Game.route_to, Game.state) if Game.route_to != "" else ""
 	# subtitles
 	if _sub_time > 0.0:
 		_sub_time -= delta
@@ -1508,6 +1523,9 @@ func finish_zone4() -> void:
 		scene = null
 	Game.state.solve(Zone4.NIGHT)
 	Zone4.finish_zone(Game.state)
+	if Zone5.available(Game.data):
+		await enter_zone5()          # decision 55: the continuous game — no «Конец зоны 4» screen, the morning begins
+		return
 	var tw := create_tween()
 	tw.tween_interval(0.6)
 	tw.tween_property(_fade, "color:a", 1.0, 0.6)
@@ -1515,3 +1533,100 @@ func finish_zone4() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone4_finished.emit()
+
+
+# ------------------------------------------------------------ zone 5: the entry, Ida, the end (slice-05-spec 2.1, 2.2)
+
+## After Night 1 (or a save from the «Конец зоны 4» screen): the morning frame (DLG-MORN-001), the kitchen — Martha at
+## the stove, the clock strikes nine, her lines; G-16, G-17; autosave.
+func enter_zone5() -> void:
+	_busy = true
+	var en := Zone5.enter(Game.state)
+	Game.autosave()
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	if not Array(en["scene"]).is_empty():
+		interrupt_line()
+		_sub_queue.clear()
+		scene = ScenePlayer.new().setup_frames([{"frame": en["frame"], "lines": en["scene"]}], true)
+		_open(scene)
+		await scene.finished
+		scene = null
+	_busy = false
+	if str(en.get("sound", "")) != "":
+		Audio.play(str(en["sound"]))
+	_check_goals()
+	_move_to(str(en["to"]), en["lines"])
+	Zone5.morning_seen(Game.state)
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## Out of the chapel after CHAP-03: Ida by the gap in the hedge with asters (a scene without choices over the centre
+## of the maze), then Q-IDA-BROOCH, G-18.
+func _ida_scene() -> void:
+	var c := Zone5.ida_cfg(Game.data)
+	_busy = true
+	interrupt_line()
+	_sub_queue.clear()
+	scene = ScenePlayer.new().setup_frames([{"frame": str(c.get("frame", "cu_maze_statues_day")), "lines": c.get("lines", [])}], true)
+	_open(scene)
+	await scene.finished
+	scene = null
+	_busy = false
+	for g in Zone5.ida_done(Game.state):
+		_toast_given(g)
+	NpcLogic.refresh(Game.state)
+	_set_targets(Game.state.vp)
+	Game.autosave()
+	Game.state_changed.emit()
+	_check_goals()
+
+
+## Martha's «Дальше» at noon (EV-LUNCH): a bonus left → the confirm card (UI-END5-05…07, on easy / normal by rooms);
+## «Остаться» takes the end back.
+func _end_zone5() -> void:
+	var u := Zone5.end_unsolved(Game.state)
+	if u["all_done"]:
+		finish_zone5()
+		return
+	var ov := Overlay.new()
+	ov.add_child(UiKit.dim_layer(0.6))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.paper_box())
+	card.anchor_left = 0.2; card.anchor_right = 0.8; card.anchor_top = 0.2
+	ov.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(UiKit.label(Game.t("UI-END5-05"), UiKit.FONT_SUB, UiKit.INK))
+	if not u["rooms"].is_empty():
+		var zones: Array = u["rooms"].map(func(z: String) -> String: return Game.t("end.zone." + z))
+		v.add_child(UiKit.label(Game.t("UI-END4-06") + " " + ", ".join(zones), UiKit.FONT_UI, UiKit.WALNUT))
+	var row := HBoxContainer.new()
+	var stay := UiKit.button(Game.t("UI-END5-07"), 260)
+	stay.pressed.connect(func() -> void:
+		Zone5.cancel_end(Game.state)
+		Game.autosave()
+		ov.close())
+	row.add_child(stay)
+	var go := UiKit.button(Game.t("UI-END5-06"), 300, true)
+	go.pressed.connect(func() -> void:
+		ov.close()
+		finish_zone5())
+	row.add_child(go)
+	v.add_child(row)
+	_open(ov)
+
+
+## The lunch: «Конец зоны 5».
+func finish_zone5() -> void:
+	_busy = true
+	Zone5.finish_zone(Game.state)
+	var tw := create_tween()
+	tw.tween_interval(0.6)
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone5_finished.emit()
