@@ -269,3 +269,17 @@ sprites:
   px:
   - 521
   - 485
+- id: ida_maze
+  figure: fig_ida
+  anchor: NPC-MAZE-IDA
+  vp: VP-MAZE-C
+  image: ida_maze@VP-MAZE-C
+  tap: false
+  yaw: 135.0
+  pitch: -9.09
+  width_deg: 8.48
+  height_deg: 18.03
+  dist: 5.0
+  px:
+  - 202
+  - 433
