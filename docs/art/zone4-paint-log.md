@@ -96,6 +96,17 @@
 | 86 | 12-12 01:20 | `fal-ai/flux-general/inpainting` | CONS-1 лампа и чашки, повтор | 1 | 0.011 | 5.144 | ok → res/ (1 файл.) |
 | 87 | 12-12 01:20 | `fal-ai/flux-general/inpainting` | CONS-1 лампа и чашки крупно | 1 | 0.079 | 5.223 | ok → res/ (1 файл.) |
 | 88 | 12-12 01:21 | `fal-ai/flux-general/inpainting` | CONS-1 общее сведение заплаток, сила 0.42 | 1 | 0.157 | 5.380 | ok → F4/ (1 файл.) |
+| 89 | 12-12 01:24 | `fal-ai/esrgan` | CONS-1 F4 ESRGAN x2 | 1 | 0.010 | 5.390 | ok → F4x2/ (1 файл.) |
+| 90 | 12-12 01:26 | `fal-ai/flux-general/inpainting` | CONS-1 стена у двери в гостиную (шов 180°) | 1 | 0.009 | 5.399 | ok → res/ (1 файл.) |
+| 91 | 12-12 01:29 | `fal-ai/flux-general/inpainting` | GARD-1 сумерки одним кадром, сид 4801 | 1 | 0.157 | 5.556 | ok → F1/ (1 файл.) |
+| 92 | 12-12 01:30 | `fal-ai/flux-general/inpainting` | GARD-1 второй проход: изгородь, тёмные стены, окна | 1 | 0.157 | 5.713 | ok → F2/ (1 файл.) |
+| 93 | 12-12 01:31 | `fal-ai/esrgan` | GARD-1 ESRGAN x2 | 1 | 0.010 | 5.723 | ok → F1x2/ (1 файл.) |
+| 94 | 12-12 01:31 | `fal-ai/flux-general/inpainting` | GARD-1 живая изгородь лабиринта | 1 | 0.053 | 5.776 | ok → res/ (1 файл.) |
+| 95 | 12-12 01:32 | `fal-ai/flux-general/inpainting` | GARD-1 изгородь, повтор без карты глубины | 1 | 0.025 | 5.801 | ok → res2/ (1 файл.) |
+| 96 | 12-12 01:32 | `fal-ai/flux-general/inpainting` | GARD-1 столбик таблички | 1 | 0.026 | 5.827 | ok → res/ (1 файл.) |
+| 97 | 12-12 01:35 | `fal-ai/flux-general/inpainting` | GARD-1 дом в сумерках, окна (bl) | 1 | 0.027 | 5.854 | ok → res/ (1 файл.) |
+| 98 | 12-12 01:35 | `fal-ai/flux-general/inpainting` | GARD-1 дом в сумерках, окна (br) | 1 | 0.011 | 5.865 | ok → res/ (1 файл.) |
+| 99 | 12-12 01:37 | `fal-ai/flux-general/inpainting` | MAZE-C сумерки одним кадром, сид 4901 | 1 | 0.157 | 6.022 | ok → F1/ (1 файл.) |
 
 ## Пилот — гостевая доктора VP-DOC-1 (второй художник)
 - Каркас: проходы точки (render_sample_z2, 10 видов) → equirect 4096 (расстояния, нормали, id); богатый каркас по
