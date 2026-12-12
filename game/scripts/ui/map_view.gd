@@ -229,7 +229,8 @@ func _draw_ink() -> void:
 			if is_cur:
 				var ring := MARKER_R + 6.0 + 5.0 * (0.5 + 0.5 * sin(_time * 4.0))
 				c.draw_arc(p, ring, 0, TAU, 32, UiKit.LAMP, 4.0)
-			c.draw_circle(p, MARKER_R, UiKit.LAMP if is_cur else UiKit.BRASS)
+			# translucent fill (QA zone 5 r1 Н-3): a small building under its mark (the workshop) keeps its outline
+			c.draw_circle(p, MARKER_R, Color(UiKit.LAMP if is_cur else UiKit.BRASS, 0.55))
 			c.draw_arc(p, MARKER_R, 0, TAU, 32, UiKit.INK, 3.0)
 			if is_cur:
 				c.draw_circle(p, 7.0, UiKit.INK)

@@ -1462,7 +1462,10 @@ func enter_zone4() -> void:
 		_sub_queue.clear()
 		scene = ScenePlayer.new().setup_frames([{"frame": en["frame"], "lines": en["scene"]}], true)
 		_open(scene)
+		# the fade (above the overlays) opens onto the still frame — it stayed black over the whole scene (QA zone 5 r1)
+		create_tween().tween_property(_fade, "color:a", 0.0, 0.6)
 		await scene.finished
+		_fade.color.a = 1.0                  # straight to the new place: the old one does not flash between
 		scene = null
 	_busy = false
 	if str(en.get("sound", "")) != "":
@@ -1550,7 +1553,10 @@ func enter_zone5() -> void:
 		_sub_queue.clear()
 		scene = ScenePlayer.new().setup_frames([{"frame": en["frame"], "lines": en["scene"]}], true)
 		_open(scene)
+		# the fade (above the overlays) opens onto the still frame — it stayed black over the whole scene (QA zone 5 r1)
+		create_tween().tween_property(_fade, "color:a", 0.0, 0.6)
 		await scene.finished
+		_fade.color.a = 1.0                  # straight to the new place: the old one does not flash between
 		scene = null
 	_busy = false
 	if str(en.get("sound", "")) != "":

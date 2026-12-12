@@ -52,7 +52,7 @@ func _run() -> void:
 	var hedge_m := StandardMaterial3D.new()
 	hedge_m.albedo_color = Color("#2F3A22")
 	var chap_m := StandardMaterial3D.new()
-	chap_m.albedo_color = Color("#8A8A86")
+	chap_m.albedo_color = Color("#161616")      # «закрыто»: flat dark grey — under the pencil it reads as a grey block, the open chapel (overlay) as the other roofs (QA zone 5 r1 Н-3)
 	for g: GeometryInstance3D in tagged:
 		if str(g.get_meta("z4_mask")) == "chapel":
 			g.material_override = chap_m
