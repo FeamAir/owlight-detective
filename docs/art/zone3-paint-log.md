@@ -417,6 +417,10 @@
 | 409 | 12-12 00:24 | `fal-ai/flux-pro/kontext` | julian metallophone on bench | 1 | 0.040 | 22.316 | ok → metal_k/ (1 файл.) |
 | 410 | 12-12 00:24 | `fal-ai/flux-pro/kontext` | julian desk visible behind bed | 1 | 0.040 | 22.356 | ok → desk_k/ (1 файл.) |
 | 411 | 12-12 00:24 | `fal-ai/flux-pro/kontext` | julian metallophone retry | 1 | 0.040 | 22.396 | ok → metal_k/ (1 файл.) |
+| 412 | 12-12 00:27 | `fal-ai/flux-pro/kontext` | julian stand close-up background | 1 | 0.040 | 22.436 | ok → cust_k/ (1 файл.) |
+| 413 | 12-12 00:28 | `fal-ai/flux-pro/kontext` | kitchen doorway shows dining room | 1 | 0.040 | 22.476 | ok → kdoor_k/ (1 файл.) |
+| 414 | 12-12 00:34 | `fal-ai/flux-pro/kontext` | QA r1: gardengate ajar (VP-ALLEY-1) | 1 | 0.040 | 22.516 | ok → k1/ (1 файл.) |
+| 415 | 12-12 00:34 | `fal-ai/flux-pro/kontext` | QA r1: gardengate ajar crop (VP-ALLEY-1) | 1 | 0.040 | 22.556 | ok → k2/ (1 файл.) |
 
 ## Итог прохода 1 (12-11)
 

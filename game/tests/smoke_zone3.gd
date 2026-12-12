@@ -308,6 +308,11 @@ func _zone3(lvl: String) -> void:
 	await _move(ex, "VP-HALL-1")
 	await _move(ex, "VP-GAL-1")
 	await _shot("gallery")
+	if shots_dir != "":
+		# QA zone3-paint-r1 С4: the snapshot of Tarn's portrait carries the canvas date and the plaque
+		ex._open(SnapshotView.new().setup("SNAP-GAL-TARN"))
+		await _shot("snap_tarn")
+		await _close_all(ex)
 	await _tap_hs(ex, "HS-GAL-BOX")
 	await _close_all(ex)
 	await _solve_at(ex, "HS-GAL-WALL", "PZ-GAL-01", Callable())
