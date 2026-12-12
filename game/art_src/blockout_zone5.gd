@@ -277,10 +277,12 @@ func _annex_shell() -> void:
 
 
 ## The path round the annex on the east (A2: x ≈ 24, z −67…−76), joining the zone 4 path x = 19 south and north.
+## A6: from the painted VP-GARD-1 the lawn east of the wing corner is open (x ≤ 9 + 0.8 (z + 94) is behind the wing)
+## — a square north-east corner at x 24 showed 271 px of gravel there, so the north leg runs back diagonally.
 func _bypass_path() -> void:
-	_gravel(Vector2(19.0, -66.4), Vector2(24.2, -66.4), 1.5)
-	_gravel(Vector2(24.2, -66.4), Vector2(24.2, -76.6), 1.5)
-	_gravel(Vector2(24.2, -76.6), Vector2(19.0, -76.6), 1.5)
+	_gravel(Vector2(19.0, -66.4), Vector2(23.4, -66.4), 1.4)
+	_gravel(Vector2(23.4, -66.4), Vector2(23.4, -74.0), 1.4)
+	_gravel(Vector2(23.4, -74.0), Vector2(19.0, -77.8), 1.4)
 
 
 # ================================================================== A5: the morning light
@@ -336,6 +338,13 @@ void fragment() {
 	fill.light_energy = 0.22
 	fill.rotation_degrees = Vector3(-65, -150, 0)
 	root.add_child(fill)
+	# the house lamps that light the facade through the windows (evening) are out for the day outdoor views
+	for rid in ["lib", "salon", "orangery", "liv", "doc"]:
+		var rn: Node = b.get_node("Geometry").get_node_or_null("Room_" + rid)
+		if rn:
+			for c in _all_nodes(rn, []):
+				if c is Light3D:
+					_add_list_meta(c, "hide_for", ["VP-GARD-1-DAY", "VP-MAZE-C-DAY", "state:maze_top"])
 	# zone 4 lanterns and lamps are out in the morning; the compass rose of the zone 4 plaza paving is not in the
 	# painting (5.3: «розы ветров на плитах нет») — hidden for the day views
 	var garden: Node = b.get_node("Geometry").get_node_or_null("Room_garden")
@@ -350,7 +359,7 @@ void fragment() {
 	for c in _all_nodes(b.get_node("Geometry"), []):
 		if c is Node3D and c.has_meta("hide_for") and "FACADE" in c.get_meta("hide_for"):
 			_add_list_meta(c, "hide_for", ["VP-GARD-1-DAY", "VP-MAZE-C-DAY", "VP-WORK-0", "Z5DAY"])
-	for c in b.get_node("Geometry").get_children():
+	for c in _all_nodes(b.get_node("Geometry"), []):
 		if c is MeshInstance3D and c.mesh is BoxMesh:
 			var s: Vector3 = (c.mesh as BoxMesh).size
 			if absf(s.x - 0.22) < 0.001 and absf(s.y - 0.01) < 0.001 and Vector2(c.position.x, c.position.z).distance_to(Vector2(9, -109)) < 2.0:
@@ -609,7 +618,10 @@ func _shelves_and_hooks(y0: float) -> void:
 # ================================================================== A4: the chapel inside (5.4)
 
 func _chapel_inside() -> void:
-	var g: Node3D = b.get_node("Geometry")
+	# the zone 4 block stands in Room_garden (build_garden: _garden_room() before _chapel) — the new shell goes there too
+	var g: Node3D = b.get_node("Geometry").get_node_or_null("Room_garden")
+	if g == null:
+		g = b.get_node("Geometry")
 	var cc := Vector3((CX0 + CX1) * 0.5, 0.0, (CZ_N + CZ_S) * 0.5)
 	if _remove_box(g, cc + Vector3(0, CWALL * 0.5, 0), Vector3(CX1 - CX0, CWALL, CZ_S - CZ_N)) == 0:
 		return
@@ -851,6 +863,6 @@ func _closeups() -> void:
 
 
 func _hide_statue_figures(keys: Array) -> void:
-	for c in b.get_node("Geometry").get_children():
+	for c in _all_nodes(b.get_node("Geometry"), []):
 		if str(c.get_meta("obj_id", "")) == "statues" and c is MeshInstance3D and (c.mesh is CapsuleMesh or c.mesh is SphereMesh):
 			_add_list_meta(c, "hide_for", keys)

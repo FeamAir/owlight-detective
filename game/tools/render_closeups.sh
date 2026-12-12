@@ -22,7 +22,7 @@ fi
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 CU_DIR="$GAME_DIR/assets/cu"
-HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_ photo_ cu_lib_ cu_gal_ cu_jul_ cu_bil_ cu_doc_ cu_cons_ cu_gard_ cu_maze_)
+HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_ photo_ cu_lib_ cu_gal_ cu_jul_ cu_bil_ cu_doc_ cu_cons_ cu_gard_ cu_maze_ cu_work_ cu_chap_)
 if_stale=0
 stamp_only=0
 only=""
