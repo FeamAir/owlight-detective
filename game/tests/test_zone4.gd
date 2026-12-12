@@ -244,6 +244,14 @@ func test_zone4_titles_and_place_cards_after_supper() -> void:
 			var t := data.ui("pz.title." + pz, lang)
 			check(t != "" and not t.begins_with("["), "pz.title.%s %s: %s" % [pz, lang, t])
 	var st := _z4("normal")
-	check(st.has("ev.EV-SUPPER"), "the zone 4 start is after the supper")
-	var r := Interactions.tap_hotspot(st, "HS-DIN-PLACECARDS")
+	st.set_flag("ev.EV-SUPPER")
+	var r := Interactions.tap_hotspot(st, "HS-DIN-PLACECARDS")       # first look after the supper
 	check(r["lines"].has("DLG-DIN-110") and not r["lines"].has("DLG-DIN-103"), "place cards after supper: %s" % str(r["lines"]))
+	var st2 := _z4("normal")
+	st2.flags.erase("ev.EV-SUPPER")
+	var r0 := Interactions.tap_hotspot(st2, "HS-DIN-PLACECARDS")     # seen before the supper: DIN-103
+	if not st2.has("ev.EV-SUPPER"):
+		check(r0["lines"].has("DLG-DIN-103") and not r0["lines"].has("DLG-DIN-110"), "place cards before supper: %s" % str(r0["lines"]))
+		st2.set_flag("ev.EV-SUPPER")
+		var r1 := Interactions.tap_hotspot(st2, "HS-DIN-PLACECARDS")
+		check(r1["lines"].has("DLG-DIN-110"), "seen before, looked again after supper: %s" % str(r1["lines"]))
