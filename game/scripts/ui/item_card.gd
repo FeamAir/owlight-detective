@@ -60,6 +60,10 @@ func _ready() -> void:
 		_live.mouse_filter = Control.MOUSE_FILTER_IGNORE   # its _ready takes taps; the card's view only shows
 		_live.set_texture(_src.get_texture())
 		_live.decals = _src.decals
+		# zone 5: things the engine lays on the panorama (patch and item layers — the poker by the orangery door);
+		#   not the people
+		_live.figures = _src.figures.filter(func(f: Dictionary) -> bool:
+			return str(f.get("id", "")).begins_with("PATCH:") or str(f.get("id", "")).begins_with("LAYER:"))
 		_live.marks_hidden = true
 		_live.set_projection({"pannini": 0.0})        # rectilinear, as the cut cards
 		_live.vfov = rad_to_deg(2.0 * atan(float(view.get("tan_h", 0.2))))

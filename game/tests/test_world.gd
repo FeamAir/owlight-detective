@@ -500,7 +500,12 @@ func test_item_cards_have_pictures() -> void:
 			var drawn := false
 			for ov in data.viewpoint(str(data.hotspot(hid)["vp"])).get("overlays", []):
 				drawn = drawn or absf(PanoMath.yaw_delta(float(ov["yaw"]), float(view["yaw"]))) < 5.0
-			check(drawn, "%s: a live card looks at a thing the engine draws there (viewpoint overlay)" % hid)
+			var pls: Dictionary = data.raw.get("patch_layers", {})
+			for pid in pls:                  # zone 5: or a patch layer of that viewpoint (the poker by the orangery door)
+				for sh in pls[pid].get("shown_in", []):
+					drawn = drawn or (str(sh.get("vp", "")) == str(data.hotspot(hid)["vp"])
+						and absf(PanoMath.yaw_delta(float(sh["yaw"]), float(view["yaw"]))) < 5.0)
+			check(drawn, "%s: a live card looks at a thing the engine draws there (viewpoint overlay or patch layer)" % hid)
 			continue
 		var p := data.texture_path("cu", str(card.get("asset", "")))
 		check(p.begins_with("res://assets/cu/") and not p.begins_with("res://assets/placeholder/"), "%s: card picture %s" % [hid, p])
