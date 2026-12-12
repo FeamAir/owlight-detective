@@ -750,6 +750,8 @@ def check_flow(d: dict, rep) -> None:
     if frame and not any((assets / k / f"{frame}.{ext}").exists() or (assets / "placeholder" / k / f"{frame}.png").exists()
                          for k in ("cu", "intro", "scenes") for ext in ("png", "jpg", "webp")):
         rep.warn(f"slice_05 enter: the morning frame '{frame}' has no picture yet (the scene plays over a dark screen)")
+    if not d.get("events"):
+        return                       # a partial load (tools/test_zone5_solvers.py): no world to check against
     for key in ("ida_scene", "end"):
         ev = str((s5.get(key) or {}).get("event", ""))
         if ev and ev not in d.get("events", {}) and not any(n.get("id") == ev for n in d.get("progression", {}).get("nodes", []) or []):

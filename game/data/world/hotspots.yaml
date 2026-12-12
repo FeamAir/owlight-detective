@@ -1105,24 +1105,24 @@ hotspots:
       children:
       - id: gnomon                     # the spare rod on its cloth (Ф-III-2); after MAZE-02 it stays (DLG-WORK-041)
         zone: work_gnomon
-        x: 0.504
-        y: 0.338
-        size: 0.12
+        x: 0.556
+        y: 0.288
+        size: 0.08
         only_if: [{not_flag: taken.IT-GNOMON-SPARE}, {not_flag: solved.PZ-MAZE-02}]
         take: IT-GNOMON-SPARE
         line: DLG-WORK-040
       - id: gnomon_left
         zone: work_gnomon
-        x: 0.504
-        y: 0.338
-        size: 0.12
+        x: 0.556
+        y: 0.288
+        size: 0.08
         only_if: [{not_flag: taken.IT-GNOMON-SPARE}, solved.PZ-MAZE-02]
         line: DLG-WORK-041
       - id: drawer                     # v0.3: the bench drawer — the sketch of the clockwork owl (LL-1, not required)
         zone: work_drawer
-        x: 0.446
-        y: 0.975
-        size: 0.1
+        x: 0.481
+        y: 0.640
+        size: 0.16
         on_first: { lines: [DLG-WORK-090, DLG-WORK-091], give: [DOC-WORK-OWL] }
         document: DOC-WORK-OWL
     on_first: { line: DLG-WORK-040, line_if: { when: solved.PZ-MAZE-02, line: DLG-WORK-041 } }

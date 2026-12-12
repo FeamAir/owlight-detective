@@ -15,7 +15,7 @@
  },
  "HS-CHAP-BELL": {
   "pano": "pan_chap_n1_day",
-  "pano_sha1": "43492b96b0915a54b56531728e2da7588e33ac5b",
+  "pano_sha1": "5b21c14a8ceb6c96196c706527ba2807320df337",
   "spec": {
    "h": 960,
    "pitch": 14.5,
@@ -155,7 +155,7 @@
  },
  "HS-MAZE-CHAPEL": {
   "pano": "pan_maze_c_dusk",
-  "pano_sha1": "acaae96b7492e1e391f516f76388203dc3def0d9",
+  "pano_sha1": "57b06c9b72645ce23647105a6dc97d5bd9a24539",
   "spec": {
    "h": 960,
    "pitch": 1.3,
@@ -169,7 +169,7 @@
  },
  "HS-MAZE-DIAL": {
   "pano": "pan_maze_c_dusk",
-  "pano_sha1": "acaae96b7492e1e391f516f76388203dc3def0d9",
+  "pano_sha1": "57b06c9b72645ce23647105a6dc97d5bd9a24539",
   "spec": {
    "h": 960,
    "pitch": -22.9,
@@ -183,7 +183,7 @@
  },
  "HS-MAZE-STATUES": {
   "pano": "pan_maze_c_dusk",
-  "pano_sha1": "acaae96b7492e1e391f516f76388203dc3def0d9",
+  "pano_sha1": "57b06c9b72645ce23647105a6dc97d5bd9a24539",
   "spec": {
    "h": 960,
    "pitch": 0.5,
@@ -253,7 +253,7 @@
  },
  "HS-WORK-CABINET": {
   "pano": "pan_work_n1_day",
-  "pano_sha1": "6cfc022f759e7a9767efecb6a7a05922b57efcfa",
+  "pano_sha1": "73b5c627b7e03196bc56b057b395bdaf129e839a",
   "spec": {
    "h": 960,
    "pitch": -11.2,
@@ -267,7 +267,7 @@
  },
  "HS-WORK-CARDS": {
   "pano": "pan_work_n1_day",
-  "pano_sha1": "6cfc022f759e7a9767efecb6a7a05922b57efcfa",
+  "pano_sha1": "73b5c627b7e03196bc56b057b395bdaf129e839a",
   "spec": {
    "h": 960,
    "pitch": -1.1,
@@ -281,7 +281,7 @@
  },
  "HS-WORK-LIGHTTABLE": {
   "pano": "pan_work_n1_day",
-  "pano_sha1": "6cfc022f759e7a9767efecb6a7a05922b57efcfa",
+  "pano_sha1": "73b5c627b7e03196bc56b057b395bdaf129e839a",
   "spec": {
    "h": 960,
    "pitch": -13.6,
@@ -295,7 +295,7 @@
  },
  "HS-WORK0-SECWIN": {
   "pano": "pan_work_yard_day",
-  "pano_sha1": "457bfdf14fcfc8be61b93ee55a18361a6414a2dd",
+  "pano_sha1": "903698a999a491a2735b5aa79dce4078b82ce885",
   "spec": {
    "h": 960,
    "pitch": 12.6,
