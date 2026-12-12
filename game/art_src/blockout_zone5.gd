@@ -84,6 +84,7 @@ func build_house() -> void:
 	_day()
 	_workshop()
 	_chapel_inside()
+	_chapel_lock_and_noon_line()
 	_viewpoints()
 	_closeups()
 
@@ -448,9 +449,11 @@ func _bench(y0: float) -> void:
 	b.box(v + Vector3(0, 0.05, 0), Vector3(0.16, 0.1, 0.24), BO.IRON)
 	b.box(v + Vector3(0, 0.16, -0.07), Vector3(0.2, 0.14, 0.06), BO.IRON.lightened(0.05), 0.0, false)        # fixed jaw
 	b.box(v + Vector3(0, 0.16, 0.05), Vector3(0.2, 0.14, 0.06), BO.IRON.lightened(0.05), 0.0, false)         # moving jaw
-	var scr: MeshInstance3D = b.capsule(v + Vector3(0, 0.13, 0.08), v + Vector3(0, 0.13, 0.3), 0.014, _mat(BO.IRON.lightened(0.3)))
+	# the screw: a short stub and its boss with the empty cross hole (no tommy bar, nothing long nearby — 5.7, 14.3a п. 3)
+	var scr: MeshInstance3D = b.capsule(v + Vector3(0, 0.13, 0.08), v + Vector3(0, 0.13, 0.13), 0.012, _mat(BO.IRON.lightened(0.3)))
 	scr.name = "vice_screw"
-	b.cyl(v + Vector3(0, 0.105, 0.3), 0.025, 0.05, BO.IRON.lightened(0.2), false, 10)                        # the screw head, its hole empty
+	b.box(v + Vector3(0, 0.13, 0.145), Vector3(0.05, 0.05, 0.03), BO.IRON.lightened(0.2), 0.0, false)
+	b.box(v + Vector3(0, 0.13, 0.161), Vector3(0.014, 0.014, 0.004), Color("#0E0E10"), 0.0, false)
 	b._obj = "work_vice_key"
 	b.box(v + Vector3(0, 0.27, -0.01), Vector3(0.012, 0.16, 0.012), BO.IRON.lightened(0.45), 0.0, false)     # the key's long shank
 	b.box(v + Vector3(0.025, 0.33, -0.01), Vector3(0.05, 0.03, 0.008), BO.IRON.lightened(0.45), 0.0, false)  # its bit
@@ -678,6 +681,37 @@ func _chapel_inside() -> void:
 	b._omni(Vector3(9.0, FLC + 3.2, -130.6), Color("#D8DCEC"), 0.45, 4.0, false)
 
 
+## 14.3a п. 4, 5 (6.6, 6.7): the chapel door's lock is a round one of three concentric rings in place of the middle
+## plate (the zone 4 blockout had three dots; the painted zone 4 dusk already has the rings — the signs are a layer);
+## the dial's noon line from the centre to the north hole (towards the chapel) and the thin seam of the smooth lid.
+func _chapel_lock_and_noon_line() -> void:
+	var g: Node3D = b.get_node("Geometry").get_node_or_null("Room_garden")
+	if g == null:
+		return
+	for c in _all_nodes(g, []):
+		if c is MeshInstance3D and c.mesh is CylinderMesh and absf((c.mesh as CylinderMesh).top_radius - 0.07) < 0.001 \
+				and absf(c.position.y - 1.65) < 0.02 and absf(c.position.z - (CZ_S + 0.11)) < 0.02:
+			c.free()
+	var prev: Node3D = b._geo
+	b._geo = g
+	var br: StandardMaterial3D = b._mat2(BO.BRASS.darkened(0.15), 0.35, 0.8)
+	var lc := Vector3(9.0, 1.65, CZ_S + 0.1)
+	b._obj = "chapel_lock"
+	b.disc(lc, 0.21, 0.02, 180.0, Color("#2A2620"))
+	for r in [0.2, 0.145, 0.09]:
+		var t: MeshInstance3D = b.torus_at(lc + Vector3(0, 0, 0.012), r - 0.045, r, br)
+		t.transform.basis = Basis(Vector3.RIGHT, deg_to_rad(90.0))
+	b.cyl(lc + Vector3(0, 0, 0.012), 0.04, 0.01, BO.BRASS, false, 16).transform.basis = Basis(Vector3.RIGHT, deg_to_rad(90.0))
+	b.box(lc + Vector3(0, 0.15, 0.03), Vector3(0.008, 0.11, 0.004), Color("#1A1612"), 0.0, false)        # the engraved shadow line, top
+	b._obj = "dial"
+	var dc := Vector3(9.0, 1.006, -109.3)
+	b.box(dc + Vector3(0, 0, -0.11), Vector3(0.012, 0.002, 0.2), Color("#1A1612"), 0.0, false)          # noon line → the north hole
+	var seam: MeshInstance3D = b.torus_at(dc, 0.192, 0.198, _mat(Color("#3A3020")))
+	seam.scale = Vector3(1, 0.1, 1)
+	b._obj = ""
+	b._geo = prev
+
+
 func _approx(a: Vector3, c: Vector3) -> bool:
 	return a.distance_to(c) < 0.02
 
@@ -723,21 +757,46 @@ func _altar() -> void:
 	b.anchor("HS-CHAP-ALTAR", a + Vector3(0, 0.9, 0.3), ["VP-CHAP-1"], _r_for("VP-CHAP-1", a, 16.0))
 
 
-## Stained glass in the north wall (9; −132), 2.0–4.2 m, 1.4 wide: an owl and the moon in pale glass (lit from
-## behind). The 7 stars are the values layer (LL-2), the lead line too (5.4, 10.2) — none here.
+## Stained glass in the north wall (9; −132), 2.0–4.2 m, 1.4 wide — the hall painting «Сова над озером» (6.8a, 14.3a
+## п. 1): its composition fills the top 1.0 m of the window (1.4 × 1.0, the canvas's proportions): the full moon upper
+## left (canvas 0.22 / 0.14), the owl on a post right of the middle (eye 0.61 / 0.31), the horizon at 0.58; below it the
+## post and the grass go on in lead lines. The mirror grid and the 7 stars (values LL-2, by level) and the lead line are
+## layers — only the composition's frame is drawn here.
+const GLASS_W := 1.4
+const GLASS_COMP_H := 1.0
+
+
+## Canvas fractions (u from the left, v from the top) of the composition → the window's local x, y (centre = 0).
+func glass_uv(u: float, v: float) -> Vector2:
+	return Vector2(-GLASS_W * 0.5 + u * GLASS_W, 1.1 - v * GLASS_COMP_H)
+
+
 func _glass() -> void:
 	var gz := CZ_N + CT + 0.03
 	var c := Vector3(9.0, FLC + 3.1, gz)
+	var lead := Color("#2A2A2E")
 	b._obj = "chap_glass"
 	b.box(c + Vector3(0, 0, -0.005), Vector3(1.56, 2.36, 0.03), STONE_CH.darkened(0.05), 0.0, false)
-	b.box(c, Vector3(1.4, 2.2, 0.01), Color("#C6D0D4"), 0.0, false, 0.9)
+	var hz := glass_uv(0.5, 0.58).y
+	b.box(c + Vector3(0, (1.1 + hz) * 0.5, 0), Vector3(GLASS_W, 1.1 - hz, 0.01), Color("#5A6E8E"), 0.0, false, 0.7)    # night sky
+	b.box(c + Vector3(0, (hz - 1.1) * 0.5, 0), Vector3(GLASS_W, hz + 1.1, 0.01), Color("#8EA07A"), 0.0, false, 0.6)    # grass
+	# lead: the window frame, the composition's lower edge, the horizon, a few landscape lines below
+	var cb := glass_uv(0.5, 1.0).y
+	for y in [1.1, cb, hz, -1.1]:
+		b.box(c + Vector3(0, y, 0.008), Vector3(GLASS_W, 0.02, 0.004), lead, 0.0, false)
+	for x in [-0.7, 0.7]:
+		b.box(c + Vector3(x, 0, 0.008), Vector3(0.02, 2.2, 0.004), lead, 0.0, false)
 	for k in 3:
-		b.box(c + Vector3(-0.35 + k * 0.35, 0, 0.008), Vector3(0.015, 2.2, 0.004), Color("#2A2A2E"), 0.0, false)
-	for k in 5:
-		b.box(c + Vector3(0, -0.88 + k * 0.44, 0.008), Vector3(1.4, 0.015, 0.004), Color("#2A2A2E"), 0.0, false)
-	b.ellipsoid(c + Vector3(-0.15, -0.45, 0.012), Vector3(0.26, 0.42, 0.01), Color("#6A5A46"))          # the owl
-	b.ellipsoid(c + Vector3(-0.15, -0.05, 0.014), Vector3(0.18, 0.15, 0.01), Color("#7A6A54"))
-	b.disc(c + Vector3(0.38, 0.7, 0.014), 0.16, 0.005, 180.0, Color("#E8E2C0"), 0.8)                  # the moon
+		b.box(c + Vector3(-0.45 + k * 0.45, (cb - 1.1) * 0.5 - 0.1 * k, 0.008), Vector3(0.6, 0.012, 0.004), lead, 0.0, false)
+	# the moon (full) upper left, the owl on its post right of the middle
+	var mo := glass_uv(0.22, 0.14)
+	b.disc(c + Vector3(mo.x, mo.y, 0.014), 0.12, 0.005, 180.0, Color("#EEE6C4"), 0.9)
+	var eye := glass_uv(0.61, 0.31)
+	b.ellipsoid(c + Vector3(eye.x + 0.02, eye.y - 0.13, 0.012), Vector3(0.1, 0.16, 0.01), Color("#5A4A38"))     # body
+	b.ellipsoid(c + Vector3(eye.x + 0.02, eye.y + 0.01, 0.013), Vector3(0.08, 0.07, 0.01), Color("#6A5A44"))    # head
+	b.disc(c + Vector3(eye.x, eye.y, 0.02), 0.014, 0.004, 180.0, Color("#F0D890"), 0.6)                       # the eye
+	var post_top := eye.y - 0.28
+	b.box(c + Vector3(eye.x + 0.02, (post_top - 1.1) * 0.5, 0.01), Vector3(0.05, post_top + 1.1, 0.006), Color("#4A3E30"), 0.0, false)
 	b._obj = ""
 	b.anchor("HS-CHAP-GLASS", c + Vector3(0, 0, 0.05), ["VP-CHAP-1"], _r_for("VP-CHAP-1", c, 14.0))
 
@@ -841,7 +900,8 @@ func _closeups() -> void:
 	var v := Vector3(21.9, FLW + 1.1, -73.6)
 	_cu("cu_work_vice", v + Vector3(-0.75, 0.45, 0.45), v, 36.0, ["workshop"], "VP-WORK-1")
 	var g := Vector3(21.85, FLW + 0.95, -71.6)
-	_cu("cu_work_bench", g + Vector3(-0.95, 0.65, 0.05), g + Vector3(-0.15, -0.05, 0.0), 44.0, ["workshop"], "VP-WORK-1")
+	# 14.3a п. 2: the front edge with the drawer (HS-WORK-DRAWER) under the gnomon on its cloth
+	_cu("cu_work_bench", Vector3(20.55, FLW + 1.3, -71.25), Vector3(21.45, FLW + 0.84, -71.6), 50.0, ["workshop"], "VP-WORK-1")
 	var c := Vector3(21.5, FLW + 0.95, -69.0)
 	_cu("cu_work_cipher", c + Vector3(-1.15, 0.5, -0.35), c, 46.0, ["workshop"], "VP-WORK-1")
 	var a := Vector3(17.9, FLW + 1.1, -74.0)
@@ -852,7 +912,8 @@ func _closeups() -> void:
 	_cu("cu_maze_dial_day", Vector3(9.0, 1.75, -108.2), Vector3(9.0, 0.98, -109.3), 40.0, ["garden"], "VP-MAZE-C-DAY")
 	_cu("cu_maze_statues_day", Vector3(12.0, 1.6, -108.0), Vector3(14.5, 1.6, -109.0), 50.0, ["garden"], "VP-MAZE-C-DAY")
 	_cu("cu_maze_chapel_day", Vector3(9.0, 1.7, -115.4), Vector3(9.0, 2.2, -123.0), 44.0, ["garden"], "VP-MAZE-C-DAY")
-	_cu("cu_maze_top", Vector3(9.0, 17.0, -109.0 + 0.2), Vector3(9.0, 0.0, -109.0), 46.0, ["garden"], "state:maze_top")
+	# 14.3a п. 6: the passage and the chapel door at the top (north), the passage to the gate at the bottom (z −99…−125)
+	_cu("cu_maze_top", Vector3(9.0, 26.0, -112.0 + 0.2), Vector3(9.0, 0.0, -112.0), 53.0, ["garden"], "state:maze_top")
 	_hide_statue_figures(["state:maze_top"])
 	# the chapel (5.4): the CHAP-02 screen (the altar below, the whole glass above), the glass, the slabs from above
 	# (CHAP-03), the memorial board (CHAP-04)

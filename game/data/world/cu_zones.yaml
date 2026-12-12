@@ -33,7 +33,7 @@ cu_chap_board:
 cu_chap_glass:
   size: [1600, 720]
   zones:
-    chap_glass: {x: 0.37, y: 0.2208, w: 0.26, h: 0.7}
+    chap_glass: {x: 0.37, y: 0.2194, w: 0.26, h: 0.7014}
 cu_chap_slabs:
   size: [1600, 720]
   zones:
@@ -434,6 +434,7 @@ cu_maze_chapel_day:
   size: [1600, 720]
   zones:
     chapel: {x: 0.2112, y: 0.0, w: 0.5775, h: 0.8944}
+    chapel_lock: {x: 0.4844, y: 0.5556, w: 0.0312, h: 0.0681, small: true}
 cu_maze_chapel:
   size: [1600, 720]
   zones:
@@ -459,8 +460,10 @@ cu_maze_statues:
 cu_maze_top:
   size: [1600, 720]
   zones:
-    dial: {x: 0.4888, y: 0.4528, w: 0.0225, h: 0.0486, small: true}
-    statues: {x: 0.305, y: 0.0681, w: 0.39, h: 0.8667}
+    chapel: {x: 0.4188, y: 0.0, w: 0.1625, h: 0.1056, small: true}
+    chapel_lock: {x: 0.4963, y: 0.0486, w: 0.0075, h: 0.0083, small: true}
+    dial: {x: 0.4938, y: 0.5944, w: 0.0125, h: 0.0278, small: true}
+    statues: {x: 0.3937, y: 0.3847, w: 0.2125, h: 0.4722}
 cu_study_alcove:
   size: [1600, 720]
   zones:
@@ -536,8 +539,11 @@ cu_work_automaton:
 cu_work_bench:
   size: [1600, 720]
   zones:
-    work_drawer: {x: 0.2644, y: 0.9514, w: 0.3631, h: 0.0486, small: true}
-    work_gnomon: {x: 0.4612, y: 0.2708, w: 0.0856, h: 0.1333}
+    work_cards: {x: 0.8194, y: 0.0, w: 0.1806, h: 0.0403, small: true}
+    work_drawer: {x: 0.3325, y: 0.4875, w: 0.2975, h: 0.3056}
+    work_gnomon: {x: 0.52, y: 0.2667, w: 0.0712, h: 0.0431, small: true}
+    work_vice: {x: 0.0362, y: 0.0583, w: 0.1025, h: 0.1444}
+    work_vice_key: {x: 0.0669, y: 0.0, w: 0.0281, h: 0.0625, small: true}
 cu_work_cipher:
   size: [1600, 720]
   zones:
@@ -555,7 +561,7 @@ cu_work_drive:
 cu_work_vice:
   size: [1600, 720]
   zones:
-    work_vice: {x: 0.3962, y: 0.3069, w: 0.3356, h: 0.5097}
+    work_vice: {x: 0.3962, y: 0.3069, w: 0.2156, h: 0.5097}
     work_vice_key: {x: 0.4813, y: 0.1125, w: 0.0475, h: 0.3153, small: true}
 photo_workshop_copy_easy:
   size: [1600, 1200]
