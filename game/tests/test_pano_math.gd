@@ -297,3 +297,48 @@ func test_street_touch_target_never_shrinks() -> void:
 						var b := PanoMath.screen_to_dir(p + dlt, size, 30.0, cam_p, 75.0, 0.6, 0.2, true)
 						worst = maxf(worst, rad_to_deg(a.angle_to(b)) / deg_per_px)
 			check(worst <= 1.01, "street %s pitch %s: a pixel spans ≤ the centre angle (%.3f)" % [str(size), cam_p, worst])
+
+
+## QA zone 4 (artist): a patch layer is a crop of a perspective render; the game maps it back through that camera
+## (patch_layers.yaml `cam` → PanoMath.cam_frame), not through the corner quad that drifted up to 3.1° on wide
+## layers. Every panorama layer of the game data: the frame's centre and edge midpoints land on the angular box the
+## bake measured through the same camera (the bake itself checks `cam` against the render's rays, < 0.2°), and
+## for wide layers the corner quad would have missed.
+func test_patch_layers_mapped_by_their_camera() -> void:
+	var f := FileAccess.open("res://content/game_data.json", FileAccess.READ)
+	check(f != null, "game_data.json built")
+	if f == null:
+		return
+	var all: Dictionary = (JSON.parse_string(f.get_as_text()) as Dictionary).get("patch_layers", {})
+	var n := 0
+	for pid in all:
+		for sh: Dictionary in all[pid].get("shown_in", []):
+			if not sh.has("vp"):
+				continue
+			n += 1
+			var w := "%s @ %s" % [pid, sh["vp"]]
+			check(sh.has("cam"), "%s: cam" % w)
+			if not sh.has("cam"):
+				continue
+			var fr := PanoMath.cam_frame(sh["cam"])
+			var c := PanoMath.yaw_pitch_from(PanoMath.sprite_dir(fr, Vector2(0.5, 0.5)))
+			near(absf(PanoMath.yaw_delta(c.x, float(sh["yaw"]))), 0.0, 0.02, "%s: centre yaw" % w)
+			near(c.y, float(sh["pitch"]), 0.02, "%s: centre pitch" % w)
+			var wd := rad_to_deg(PanoMath.sprite_dir(fr, Vector2(0, 0.5)).angle_to(PanoMath.sprite_dir(fr, Vector2(1, 0.5))))
+			var hd := rad_to_deg(PanoMath.sprite_dir(fr, Vector2(0.5, 0)).angle_to(PanoMath.sprite_dir(fr, Vector2(0.5, 1))))
+			near(wd, float(sh["width_deg"]), 0.02, "%s: width" % w)
+			near(hd, float(sh["height_deg"]), 0.02, "%s: height" % w)
+	check(n >= 10, "panorama patch layers checked: %d" % n)
+
+
+func test_cam_frame_is_the_pinhole() -> void:
+	# a camera at yaw 30 / pitch −10, 40° × 20° picture; the layer its right-bottom quarter
+	var ty := tan(deg_to_rad(10.0))
+	var tx := tan(deg_to_rad(20.0))
+	var fr := PanoMath.cam_frame({"yaw": 30.0, "pitch": -10.0, "tx": tx, "ty": ty, "rect": [0.5, 0.5, 1.0, 1.0]})
+	var c := PanoMath.yaw_pitch_from(PanoMath.sprite_dir(fr, Vector2(0, 0)))   # the crop's top-left = the camera's axis
+	near(absf(PanoMath.yaw_delta(c.x, 30.0)), 0.0, 1e-3, "axis yaw")
+	near(c.y, -10.0, 1e-3, "axis pitch")
+	var bas := Basis.looking_at(PanoMath.dir_from(30.0, -10.0), Vector3.UP)
+	var want := (bas * Vector3(tx, -ty, -1.0)).normalized()                     # the picture's bottom-right corner
+	near(rad_to_deg(PanoMath.sprite_dir(fr, Vector2(1, 1)).angle_to(want)), 0.0, 1e-3, "corner")

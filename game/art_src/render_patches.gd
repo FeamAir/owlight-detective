@@ -228,6 +228,18 @@ func _run() -> void:
 			env.fog_enabled = keep[0]
 			env.glow_enabled = keep[1]
 			env.tonemap_mode = keep[2]
+			if kind == "vp":
+				# the camera's own rays at nine points of the picture (pano space: minus the heading) — the bake checks
+				# the `cam` the game maps the layer with against them (QA zone 4: layers must land < 0.2° from the render)
+				var rays := []
+				var hd := float(mk.get_meta("heading"))
+				for v in [0.0, 0.5, 1.0]:
+					for u in [0.0, 0.5, 1.0]:
+						var r := cam.project_ray_normal(Vector2(u, v) * Vector2(sv.size))
+						var yw := fposmod(rad_to_deg(atan2(r.x, -r.z)) - hd, 360.0)
+						var pt := rad_to_deg(atan2(r.y, Vector2(r.x, r.z).length()))
+						rays.append([u, v, yw, pt])
+				entry["rays"] = rays
 			entry["image"] = name
 			out["patches"].append(entry)
 			print("rendered patch ", name)

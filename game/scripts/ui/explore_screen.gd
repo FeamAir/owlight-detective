@@ -1063,10 +1063,11 @@ func _process(delta: float) -> void:
 		# never covers the sources (the shelf labels of LIB-01); elsewhere just above that row, as before
 		var top_ov: Node = _overlays.get_child(_overlays.get_child_count() - 1) if _overlays.get_child_count() > 0 else null
 		# (zone 4 too, QA zone 4 r1 К3: the strip covered the gate of the maze plan)
-		var low := top_ov is Zone3PuzzleScreen or top_ov is Zone4PuzzleScreen
+		var low := top_ov is Zone3PuzzleScreen or top_ov is Zone4PuzzleScreen \
+			or (top_ov is CloseupScreen and (top_ov as CloseupScreen).asset == "cu_gard_plan")   # the plan on the plate
 		# … and while the screen's feedback card («Неверно») holds that row the strip steps out of sight (the line
 		# keeps running and stays in the line log): raised, it would cover the sources again
-		var veil := low and (top_ov as PuzzleScreen).card_visible()
+		var veil := low and top_ov is PuzzleScreen and (top_ov as PuzzleScreen).card_visible()
 		_sub_panel.modulate.a = 0.0 if veil else 1.0
 		_sub_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE if veil else Control.MOUSE_FILTER_STOP
 		_sub_panel.anchor_left = 0.23 if low else 0.16

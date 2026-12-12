@@ -40,11 +40,9 @@ static func node_pos(data: GameData, level: String, n: String, rect: Rect2) -> V
 
 
 ## The plan in rect; route — the forks walked (their paths lit), next — the forks one step on (ringed).
+## (The picture itself is a TextureRect under ci — picture() — fitted the same way as pic_rect.)
 static func draw(ci: CanvasItem, data: GameData, level: String, rect: Rect2, route: Array = [], next: Array = []) -> void:
-	var tex := texture(data, level)
 	var pr := pic_rect(data, level, rect)
-	if tex != null:
-		ci.draw_texture_rect(tex, pr, false)
 	var p := plan(data, level)
 	var fr := float(p.get("fork_r", 0.02)) * pr.size.x
 	for i in route.size() - 1:
@@ -65,3 +63,14 @@ static func draw(ci: CanvasItem, data: GameData, level: String, rect: Rect2, rou
 		ci.draw_circle(node_pos(data, level, str(n), rect), fr, WALKED)
 	for n in next:
 		ci.draw_arc(node_pos(data, level, str(n), rect), fr + 6.0, 0, TAU, 32, NEXT, 4.0)
+
+
+## The picture of the plan as a full-rect TextureRect (aspect kept, centred — the same fit as pic_rect).
+static func picture(data: GameData, level: String) -> TextureRect:
+	var tr := TextureRect.new()
+	tr.texture = texture(data, level)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+	return tr

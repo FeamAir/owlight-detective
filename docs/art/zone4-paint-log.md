@@ -21,3 +21,17 @@
 | 11 | 12-11 23:49 | `fal-ai/flux-pro/kontext` | DOC-1 вид -30: материалы + предметы (Kontext) | 1 | 0.040 | 0.523 | ok → KM_-30/ (1 файл.) |
 | 12 | 12-11 23:49 | `fal-ai/flux-pro/kontext` | DOC-1 вид 90: материалы + предметы (Kontext) | 1 | 0.040 | 0.563 | ok → KM_90/ (1 файл.) |
 | 13 | 12-11 23:49 | `fal-ai/flux-pro/kontext` | DOC-1 вид 30: материалы + предметы (Kontext) | 1 | 0.040 | 0.603 | ok → KM_30/ (1 файл.) |
+| 14 | 12-11 23:52 | `fal-ai/flux-pro/kontext` | DOC-1 вид -30: только материалы (Kontext) | 1 | 0.040 | 0.643 | ok → KM_-30/ (1 файл.) |
+| 15 | 12-11 23:52 | `fal-ai/flux-pro/kontext` | DOC-1 вид -90: только материалы (Kontext) | 1 | 0.040 | 0.683 | ok → KM_-90/ (1 файл.) |
+| 16 | 12-11 23:52 | `fal-ai/flux-pro/kontext` | DOC-1 вид -150: только материалы (Kontext) | 1 | 0.040 | 0.723 | ok → KM_-150/ (1 файл.) |
+| 17 | 12-11 23:52 | `fal-ai/flux-pro/kontext` | DOC-1 вид 30: только материалы (Kontext) | 1 | 0.040 | 0.763 | ok → KM_30/ (1 файл.) |
+| 18 | 12-11 23:52 | `fal-ai/flux-pro/kontext` | DOC-1 вид 90: только материалы (Kontext) | 1 | 0.040 | 0.803 | ok → KM_90/ (1 файл.) |
+| 19 | 12-11 23:52 | `fal-ai/flux-pro/kontext` | DOC-1 вид 150: только материалы (Kontext) | 1 | 0.040 | 0.843 | ok → KM_150/ (1 файл.) |
+| 20 | 12-11 23:57 | `fal-ai/flux-pro/kontext` | DOC-1 стол с журналом (Kontext) | 1 | 0.040 | 0.883 | ok → KO_desk/ (1 файл.) |
+| 21 | 12-11 23:57 | `fal-ai/flux-pro/kontext` | DOC-1 весы и гири (Kontext) | 1 | 0.040 | 0.923 | ok → KO_scales/ (1 файл.) |
+| 22 | 12-11 23:57 | `fal-ai/flux-pro/kontext` | DOC-1 аптечка на комоде (Kontext) | 1 | 0.040 | 0.963 | ok → KO_chest/ (1 файл.) |
+| 23 | 12-11 23:57 | `fal-ai/flux-pro/kontext` | DOC-1 саквояж (Kontext) | 1 | 0.040 | 1.003 | ok → KO_bag/ (1 файл.) |
+| 24 | 12-11 23:57 | `fal-ai/flux-pro/kontext` | DOC-1 весы и гири, проба 2 (Kontext) | 1 | 0.040 | 1.043 | ok → KO_scales2/ (1 файл.) |
+| 25 | 12-11 23:57 | `fal-ai/flux-pro/kontext` | DOC-1 стол с журналом, проба 2 (Kontext) | 1 | 0.040 | 1.083 | ok → KO_desk2/ (1 файл.) |
+| 26 | 12-12 00:03 | `fal-ai/flux-pro/kontext` | DOC-1 стол с журналом, проба 3 (Kontext) | 1 | 0.040 | 1.123 | ok → KO_desk3/ (1 файл.) |
+| 27 | 12-12 00:03 | `fal-ai/flux-pro/kontext` | DOC-1 весы и гири, проба 3 (Kontext) | 1 | 0.040 | 1.163 | ok → KO_scales3/ (1 файл.) |

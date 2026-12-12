@@ -63,6 +63,12 @@ func _build() -> void:
 	elif mode == "maze_plan":                      # the way is laid by taps on the forks (К3)
 		board.mouse_filter = Control.MOUSE_FILTER_STOP
 		board.gui_input.connect(_on_plan_input)
+		board.add_child(MazePlanDraw.picture(Game.data, level()))   # the drawn plan (tools/maze_plan.py)
+		_plan_marks = Control.new()                                  # the way walked, over the picture
+		_plan_marks.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_plan_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_plan_marks.draw.connect(_draw_maze_plan)
+		board.add_child(_plan_marks)
 	var holder: Control = board
 	if mode in SCROLL_MODES:                       # text sources at ≥ 16 sp scroll instead of being cut (QA С4)
 		var bs := TouchScroll.new()
@@ -193,8 +199,15 @@ func _lines(pos: Vector2, text: String, size: int = TXT, col: Color = UiKit.IVOR
 var _content_h := 0.0                 # SCROLL_MODES: the height the last draw needed
 
 
+var _plan_marks: Control               # maze_plan: the marks over the plan picture
+
+
 func _draw_board() -> void:
 	var bottom := 0.0
+	if mode == "maze_plan":
+		if _plan_marks != null:
+			_plan_marks.queue_redraw()
+		return
 	if mode == "board":
 		bottom = _lines(Vector2(10, 40), report_text())        # the report itself (CASE-02)
 	elif has_method("_draw_" + mode):
@@ -886,7 +899,7 @@ func _draw_maze_plan() -> void:
 	for x in Zone4Puzzles.maze_adj(_v.get("graph", {})).get(here, []):
 		if not route.has(str(x["to"])):
 			next.append(str(x["to"]))
-	MazePlanDraw.draw(board, Game.data, level(), Rect2(Vector2.ZERO, board.size), route, next)
+	MazePlanDraw.draw(_plan_marks, Game.data, level(), Rect2(Vector2.ZERO, board.size), route, next)
 
 
 # ============================================================ CASE-02 «Юлиан и доктор» (6.8)
