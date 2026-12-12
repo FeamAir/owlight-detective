@@ -252,11 +252,18 @@ viewpoints:
   - id: VP-GARD-1
     location: LOC-GARD
     panorama: pan_gard_n1_dusk
+    # zone 5 (slice-05-spec 4.2, 5.3): the day twin over the same geometry and touch zones (Zone5.panorama)
+    panorama_day: pan_gard_n1_day
     projection: *street
     entry_yaw: 0
     first_entry_line: DLG-GARD-001
+    on_enter_once_when: { flag: ev.EV-ZONE5-ENTER, line: DLG-GARD-020 }   # zone 5: the garden by day
     exits:
-      - { to: VP-ALLEY-1, yaw: 95.7, pitch: -24.2, icon: outdoor, label_key: exit.to_alley, bend: true }   # the path turns round the wing corner
+      # zone 5 (spec 4.3): the path along the wing leads to the workshop yard now (same mark, 96°); before — to the alley
+      - { to: VP-ALLEY-1, yaw: 95.7, pitch: -24.2, icon: outdoor, label_key: exit.to_alley, bend: true,   # the path turns round the wing corner
+          only_if: { not_flag: ev.EV-ZONE5-ENTER } }
+      - { to: VP-WORK-0, yaw: 95.7, pitch: -24.2, icon: outdoor, label_key: exit.to_yard, bend: true,
+          only_if: { flag: ev.EV-ZONE5-ENTER } }
       - { to: VP-MAZE-C, yaw: 0, pitch: -24.5, icon: outdoor, label_key: exit.to_maze, gate: GT-MAZE,
           map_hidden: true,   # spec 4.5: the centre is not on the «Сад» sheet until MAZE-01 (QA zone 4 r1 С7)
           on_locked: { line: DLG-GARD-002, lines: [DLG-GARD-002B, DLG-GARD-002C] } }
@@ -264,9 +271,47 @@ viewpoints:
   - id: VP-MAZE-C
     location: LOC-MAZE
     panorama: pan_maze_c_dusk
+    panorama_day: pan_maze_c_day          # zone 5 (spec 5.3)
     projection: *street
     entry_yaw: 0
     first_entry_line: DLG-MAZE-001
     exits:
       - { to: VP-GARD-1, yaw: 180, pitch: -24.5, icon: outdoor, label_key: exit.back_to_gate }
+      # zone 5 (spec 4.3): the chapel door after CHAP-01 (GT-P09); before it the door is the close-up of the lock
+      - { to: VP-CHAP-1, yaw: 0, pitch: -8.0, icon: door, label_key: exit.to_chapel, gate: GT-P09,
+          only_if: { flag: gate.GT-P09 } }
     hotspots: [HS-MAZE-DIAL, HS-MAZE-STATUES, HS-MAZE-CHAPEL]
+  # ---------------------------------------------------------------- зона 5 (slice-05-spec v0.5, 4.2–4.3, 5.1–5.4)
+  # Утро дня 2: мастерская (двор + внутри) и часовня — новые точки; сад и центр лабиринта — дневные двойники.
+  - id: VP-WORK-0
+    location: LOC-WORK
+    panorama: pan_work_yard_day
+    projection: *street
+    entry_yaw: 0
+    first_entry_line: DLG-WORK0-001
+    exits:
+      - { to: VP-ALLEY-1, yaw: 183.3, pitch: -23.9, icon: outdoor, label_key: exit.to_alley, bend: true }   # through the garden gate, round the wing corner
+      - { to: VP-GARD-1, yaw: 34.6, pitch: -23.7, icon: outdoor, label_key: exit.to_garden, bend: true }
+      - { to: VP-WORK-1, yaw: 3.3, pitch: -19.4, icon: door, label_key: exit.to_workshop, gate: GT-P10,
+          only_if: { flag: gate.GT-P10 } }
+    hotspots: [HS-WORK0-DOOR, HS-WORK0-SECWIN]
+  - id: VP-WORK-1
+    location: LOC-WORK
+    panorama: pan_work_n1_day
+    entry_yaw: 0
+    interior: true
+    first_entry_line: DLG-WORK-001
+    first_entry_lines: [DLG-WORK-002]
+    exits:
+      - { to: VP-WORK-0, yaw: 180.9, pitch: -24, icon: door, label_key: exit.to_yard }
+    hotspots: [HS-WORK-CABINET, HS-WORK-VICE, HS-WORK-GNOMON, HS-WORK-CARDS, HS-WORK-CIPHER, HS-WORK-LIGHTTABLE,
+               HS-WORK-DRIVE, HS-WORK-AUTOMATON]
+  - id: VP-CHAP-1
+    location: LOC-CHAP
+    panorama: pan_chap_n1_day
+    entry_yaw: 0
+    interior: true
+    first_entry_line: DLG-CHAP-001
+    exits:
+      - { to: VP-MAZE-C, yaw: 180, pitch: -24, icon: door, label_key: exit.to_maze_centre }
+    hotspots: [HS-CHAP-ALTAR, HS-CHAP-GLASS, HS-CHAP-SLABS, HS-CHAP-BOARD, HS-CHAP-BELL]

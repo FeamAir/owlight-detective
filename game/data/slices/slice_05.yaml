@@ -1,9 +1,27 @@
-# Зона 5 «Утро дня 2: мастерская, солнечные часы, часовня» (docs/levels/slice-05-spec.md v0.3, 11.1).
-# Читает tools/zone5_data.py (проверки 11.2). Мир зоны (точки, касания, узлы) — добавляется по мере каркаса (A, программист 2).
+# Зона 5 «Утро дня 2: мастерская, солнечные часы, часовня» — docs/levels/slice-05-spec.md v0.5, 2, 11.1.
+# Игра непрерывная: «Ночь 1» зоны 4 передаёт управление сюда — экрана «Конец зоны 4» больше нет
+#   (scripts/core/zone5_logic.gd Zone5.enter): кадр «Утро» (scene_morning2, DLG-MORN-001) → кухня днём, часы бьют
+#   девять, разговор с Мартой без выбора (DLG-MORN-010…015), G-16, G-17, автосохранение.
+# engine: события зоны (events) data_build складывает с world/events.yaml (tools/zone5_data.py extend_load).
 slice:
   id: SLICE-05
-  enter: { events: [EV-ZONE5-ENTER], goal: [G-16, G-17], autosave: true, from: SLICE-04, light: day, clock: 9 }
+  title_key: slice.05.title
+  continues_from: SLICE-04
+  enter:
+    events: [EV-ZONE5-ENTER]
+    scene: { id: EV-MORNING2, frame: scene_morning2, lines: [DLG-MORN-001] }
+    to: VP-KIT-1
+    lines: [DLG-MORN-010, DLG-MORN-011, DLG-MORN-012, DLG-MORN-013, DLG-MORN-014, DLG-MORN-015]
+    sound: clock_strike_9        # часы холла бьют девять
+    goal: [G-16, G-17]
+    autosave: true
+    from: SLICE-04
+    light: day
+    clock: 9
+  locations: [LOC-WORK, LOC-CHAP]
   viewpoints_new: [VP-WORK-0, VP-WORK-1, VP-CHAP-1]
+  # День (spec 4.2, 5.3): те же точки и та же расстановка, дневные панорамы; зоны касания — сумеречные
+  #   (viewpoints.yaml panorama_day; Zone5.panorama).
   viewpoints_day: [VP-GARD-1, VP-MAZE-C]
   links_changed:
     - { was: [VP-ALLEY-1, VP-GARD-1], now: [[VP-ALLEY-1, VP-WORK-0], [VP-WORK-0, VP-GARD-1]] }
@@ -16,11 +34,79 @@ slice:
   items_reuse:
     IT-CLOCK-KEY: { consumed_by: PZ-WORK-02, layer: cipher_crank }
     IT-POKER: { repick: HS-POKER-AGAIN, consumed_by: PZ-WORK-06, layer: vice_poker }
-  events:
-    - { id: EV-IDA-MAZE, requires: [PZ-CHAP-03], trigger: { enter: VP-MAZE-C, from: VP-CHAP-1 }, npc: IDA, sprite: ida_maze }
-  end: { event: EV-ZONE5-END, requires: { all_of: [EV-IDA-MAZE, PZ-WORK-03, PZ-WORK-06] },
-         trigger: { npc: MARTHA, at: VP-HALL-1 }, clock: 12, stats_total: 10, next_slice: SLICE-06 }
+  # Сцена с Идой (spec 2.2 п. 10, 9.5): после CHAP-03 — при переходе из часовни в центр лабиринта. Без выбора;
+  #   на каркасе — реплики поверх дневной панорамы (спрайт ida_maze — с росписью).
+  ida_scene:
+    event: EV-IDA-MAZE
+    requires: [solved.PZ-CHAP-03]
+    enter: VP-MAZE-C
+    from: VP-CHAP-1
+    lines: [DLG-IDAM-001, DLG-IDAM-002, DLG-IDAM-003, DLG-IDAM-004, DLG-IDAM-005, DLG-IDAM-006, DLG-IDAM-007,
+            DLG-IDAM-008]
+    give: [Q-IDA-BROOCH]
+    set: [fact.ida.met, fact.ida.brooch, fact.ida.flowers]
+    npc: IDA
+    sprite: ida_maze
+  # Конец (spec 2.2 п. 11): CHAP-03, WORK-03, WORK-06 и сцена с Идой → Марта в холле (npcs.yaml END5) → часы бьют
+  #   двенадцать, обед (DLG-LUNCH-001…003) → EV-ZONE5-END → экран «Конец зоны 5». Карточка подтверждения — если
+  #   остались необязательные загадки (CHAP-04, вторая ветка Ф-III-2).
+  end:
+    event: EV-ZONE5-END
+    requires: { all_of: [EV-IDA-MAZE, PZ-WORK-03, PZ-WORK-06] }
+    trigger: { npc: MARTHA, at: VP-HALL-1, dialog: END5 }
+    clock: 12
+    confirm_if_unsolved: { puzzles: [PZ-CHAP-04, PZ-MAZE-02], text: UI-END5-05,
+                           list_unsolved: { easy: true, normal: true, hard: false }, buttons: [UI-END5-06, UI-END5-07] }
+    screen: { title: UI-END5-01, sub: UI-END5-02, stats: [UI-END5-03, UI-END5-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    puzzles_counted: [PZ-WORK-01, PZ-WORK-02, PZ-WORK-03, PZ-WORK-06, PZ-MAZE-02, PZ-MAZE-03, PZ-CHAP-01, PZ-CHAP-02,
+                      PZ-CHAP-03, PZ-CHAP-04]
+    stats_total: 10
+    clues_counted: [CL-CABINET-CIPHER, CL-GEARS-TAKEN, CL-CARD-SLOT, CL-CHAPEL-CODE, CL-SLAB-ORDER, CL-WELD-BROOCH]
+    next_slice: SLICE-06
+  # Часы холла (spec 2.1, 2.2): девять всю зону, двенадцать — на обеде.
+  clock: [ { hour: 9, when: ev.EV-ZONE5-ENTER }, { hour: 12, when: ev.EV-ZONE5-END } ]
+  fronts: { max: 3, count_by: room, scope: zone }
   layers_off_in_slice_04: [maze_dial_signs]
   # Разметка слоя тени гномона (slice-05-spec 6.6, 6.12a п. 3): ось и ширина тени на циферблате, градусы от севера по
   #   часовой. Рисует её движок по этим числам; data_build сверяет с PZ-MAZE-03 shadow / допусками.
   dial_shadow: { axis_deg: 315, width_deg: 14 }
+  # Карта «Сад» (spec 4.3): контур мастерской — после первого прихода на VP-WORK-0; часовня — после GT-P09.
+  map_overlays:
+    - { image: map_garden_workshop, when: vp.VP-WORK-0 }
+    - { image: map_garden_chapel_open, when: gate.GT-P09 }
+  # spec 5.3, 10.1: что идёт слоем по values (не росписью). На каркасе их рисует движок на экранах загадок
+  #   (Zone5PuzzleScreen) из values; слои поверх росписи панорам — с росписью.
+  value_layers:
+    maze_pedestal_signs: { where: [cu_maze_top, cu_maze_statues_day], values: PZ-MAZE-02 }
+    maze_guards_text:    { where: [cu_maze_top], string: doc.maze.guards }
+    maze_dial_open:      { where: [cu_maze_dial_day], values: PZ-MAZE-03 }
+    chapel_lock_rings:   { where: [cu_maze_chapel_day], values: PZ-CHAP-01 }
+    work_strip:          { where: [cu_work_cipher], values: PZ-WORK-03 }
+    chap_glass_stars:    { where: [cu_chap_glass, cu_chap_altar_glass], values: [SNAP-HALL-PAINTING, PZ-CHAP-02] }
+    chap_slab_signs:     { where: [cu_chap_slabs], values: PZ-CHAP-02 }
+    chap_step_text:      { where: [cu_chap_slabs, cu_chap_altar_glass], string: doc.chap.altar }
+  debug:
+    # «Тест: начать с зоны»: зона 5 — после «Ночи 1» (обе ветки зон 2–4 пройдены, бонусы не решены)
+    start_points:
+      - &z5 { id: z5_enter, vp: VP-HALL-1, label_key: debug.sp.z5_enter,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-KIT-01, PZ-CASE-01, PZ-HALL-01, PZ-LIB-04, PZ-LIB-01, PZ-LIB-02, PZ-GAL-01, PZ-LIB-03, PZ-BIL-01,
+                   PZ-STUDY-04, EV-P22, PZ-JUL-01, EV-JCONF, EV-SUPPER-BELL, EV-P23, PZ-CONS-01, PZ-CONS-02,
+                   PZ-DOC-01, PZ-GAL-02, PZ-MAZE-01, PZ-CASE-02, EV-NIGHT1],
+          events: [EV-ZONE2-ENTER, EV-MARTA-KITCHEN, EV-STUDY-OPEN, EV-P21-READY, EV-P21, EV-ZONE2-END, EV-ZONE3-ENTER,
+                   EV-EVENING-1, EV-P22, EV-JCONF, EV-SUPPER-BELL, EV-ZONE3-END, EV-ZONE4-ENTER, EV-SUPPER,
+                   EV-AFTER-SUPPER, EV-P23, EV-NIGHT1, EV-ZONE4-END],
+          give: [IT-SEDIMENT-JAR, IT-IOU, IT-MONEY, IT-FEATHER-2, IT-CLOCK-KEY, CL-SIGNS-1, CL-SIGNS-2, CL-PLANS-FR,
+                 CL-SAFE-EMPTY, CL-JULIAN-0030, CL-STUDY-SLAM, CL-SEDIMENT, CL-BELL, CL-BED, CL-GAL-DATES, CL-SAFE-CODE,
+                 CL-SHELF-NO, CL-WORKSHOP-SIGNS, CL-HALL-DIAL, CL-DOC-SLEEP, CL-BAG-HALL, CL-DROPS-SHORT,
+                 CL-MAZE-LEGEND, GT-P16, GT-P18, GT-P20, GT-P21, GT-P22, GT-P08, GT-P11, GT-P23, GT-MAZE,
+                 DOC-JUL-DEBTS, DOC-PATH-002, DOC-CLIP-004, Q-GNOMON, Q-STATUES, Q-CHAPEL] }
+    test_starts:
+      - { <<: *z5, label_key: debug.test.z5_enter }
+
+events:
+  - { id: EV-ZONE5-ENTER, kind: sequence }     # вход в зону 5 (Zone5.enter): утро, девять часов, G-16/G-17, автосохранение
+  - { id: EV-MORNING2,    kind: scene }        # кадр «Утро» scene_morning2, DLG-MORN-001
+  - { id: EV-IDA-MAZE,    kind: scene }        # Ида в центре лабиринта после CHAP-03 (DLG-IDAM-001…008)
+  - { id: EV-LUNCH,       kind: scene }        # обед: часы бьют двенадцать (DLG-LUNCH-001…003)
+  - { id: EV-ZONE5-END,   kind: zone_end }     # после обеда — экран «Конец зоны 5»

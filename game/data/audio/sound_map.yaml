@@ -83,6 +83,10 @@ events:
   # Счёт ударов дублирован текстом: DLG-EVE-010 и DLG-NIGHT1-001 (субтитры) — слух для сюжета не нужен.
   clock_strike_8:   { files: [sfx/clock_strike_8], bus: SFX, volume_db: -1, cooldown_s: 20.0 }
   clock_strike_3:   { files: [sfx/clock_strike_3], bus: SFX, volume_db: -2, cooldown_s: 10.0 }
+  # зона 5 (slice-05-spec 2.1, 2.2): утро — девять, обед — двенадцать; собраны из того же удара clock_strike_8
+  #   (последний удар с хвостом добавлен через 1,5 с). Счёт дублирован текстом (DLG-MORN-010, DLG-LUNCH-001).
+  clock_strike_9:   { files: [sfx/clock_strike_9], bus: SFX, volume_db: -1, cooldown_s: 20.0 }
+  clock_strike_12:  { files: [sfx/clock_strike_12], bus: SFX, volume_db: -1, cooldown_s: 25.0 }
 
 # Звук исхода головоломки (решение директора 28.11): неверный ответ в замках — механика, музыкальный акцент неудачи
 # (puzzle_wrong) — только GATE-02 и ALLEY-01. Нет головоломки здесь — общие puzzle_wrong / puzzle_solved.
@@ -221,6 +225,24 @@ viewpoints:
     ambience:
       - { file: amb/amb_leaves_loop, volume_db: -8 }
       - { file: amb/amb_wind_light_loop, volume_db: -12 }
+  # зона 5 (заготовки из звуков дома и сада; свои петли — звукорежиссёр): утро дня 2, мастерская и часовня
+  VP-WORK-0:                 # двор мастерской: утро, ветер, вороны вдали
+    surface: gravel
+    ambience:
+      - { file: amb/amb_wind_light_loop, volume_db: -8 }
+      - { file: amb/amb_leaves_loop, volume_db: -10 }
+    spots:
+      - { files: [amb/amb_crow_far_01, amb/amb_crow_far_02], every_s: [30, 80], volume_db: -16 }
+  VP-WORK-1:                 # мастерская внутри: тихо, часы на стенах
+    surface: wood
+    ambience:
+      - { file: amb/amb_study_room_loop, volume_db: -2 }
+      - { file: amb/amb_house_clocks_far_loop, volume_db: -10 }
+  VP-CHAP-1:                 # часовня: каменная тишина, ветер за стеной
+    surface: tile
+    ambience:
+      - { file: amb/amb_study_room_loop, volume_db: -6 }
+      - { file: amb/amb_wind_light_loop, volume_db: -20 }
   VP-STUDY-1:                # тёплая и тёмная комната: почти тишина, каминные часы
     surface: wood
     ambience:

@@ -38,6 +38,9 @@ import yaml
 LEVELS = ("easy", "normal", "hard")
 ZONE5_PUZZLES = ("PZ-WORK-01", "PZ-WORK-02", "PZ-WORK-03", "PZ-WORK-06", "PZ-MAZE-02", "PZ-MAZE-03", "PZ-CHAP-01",
                  "PZ-CHAP-02", "PZ-CHAP-03", "PZ-CHAP-04")
+# one blockout screen class, a mode per puzzle (scripts/puzzles/zone5_puzzle_screen.gd)
+ZONE5_SCREENS = ("sign_discs", "crank", "cipher_wheels", "vice", "guardians", "sundial", "chapel_rings", "chapel_mirror",
+                 "chapel_slabs", "memorial")
 ITEM_GATES = ("PZ-WORK-02", "PZ-WORK-06")       # 11.2 п. 14: only these two are «bring the item»
 SIDES = ("N", "NE", "E", "SE", "S", "SW", "W", "NW")
 STATUES = ("N", "E", "S", "W")
@@ -682,7 +685,22 @@ def _profiles(d: dict):
 def extend_load(d: dict, rep, data_dir: Path) -> None:
     """slices/slice_05.yaml → d["slice5"] (11.1). Its events and world join when the blockout (A) lands."""
     p = data_dir / "slices" / "slice_05.yaml"
-    d["slice5"] = ((yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("slice") or {}) if p.exists() else {}
+    raw = (yaml.safe_load(p.read_text(encoding="utf-8")) or {}) if p.exists() else {}
+    d["slice5"] = raw.get("slice") or {}
+    # its events and debug start points join the common lists (as zone 4, zone4_data.extend_load)
+    for ev in raw.get("events", []) or []:
+        have = d["events"].get(ev["id"])
+        if have is None:
+            d["events"][ev["id"]] = dict(ev)
+        else:
+            have.update(ev)
+    dbg = d["slice"].setdefault("debug", {})
+    for key in ("start_points", "test_starts"):
+        lst = dbg.setdefault(key, dbg.get(key) or [])
+        known = {sp.get("id") for sp in lst}
+        for sp in (d["slice5"].get("debug") or {}).get(key, []) or []:
+            if sp.get("id") not in known:
+                lst.append(sp)
     fw = data_dir / "world" / "forbidden_words.yaml"
     d["forbidden_words"] = ((yaml.safe_load(fw.read_text(encoding="utf-8")) or {}).get("forbidden") or {}) \
         if fw.exists() else {}
@@ -712,7 +730,30 @@ def check(d: dict, rep, check_line=None) -> dict:
         check_codes(d, rep, prof, vals, signs)
     check_forbidden(d, rep)
     check_rule_texts(d, rep)
+    check_flow(d, rep)
     return {}
+
+
+def check_flow(d: dict, rep) -> None:
+    """The engine side of zone 5: every puzzle node names a built screen (Zone5PuzzleScreen), the «Сад» sheet's overlays
+    and the morning frame exist, the Ida scene and the end name real events."""
+    assets = Path(__file__).resolve().parents[1] / "assets"
+    for n in d.get("progression", {}).get("nodes", []) or []:
+        if n.get("zone") == 5 and n.get("kind") == "puzzle" and n.get("screen") not in ZONE5_SCREENS:
+            rep.err(f"{n.get('id')}: zone-5 screen '{n.get('screen')}' is not built (Zone5PuzzleScreen: {', '.join(ZONE5_SCREENS)})")
+    s5 = d.get("slice5") or {}
+    for ov in s5.get("map_overlays", []) or []:
+        img = str(ov.get("image", ""))
+        if not any((assets / "map" / f"{img}.{ext}").exists() for ext in ("png", "webp", "jpg")):
+            rep.err(f"slice_05 map_overlays: assets/map/{img} is missing")
+    frame = str(((s5.get("enter") or {}).get("scene") or {}).get("frame", ""))
+    if frame and not any((assets / k / f"{frame}.{ext}").exists() or (assets / "placeholder" / k / f"{frame}.png").exists()
+                         for k in ("cu", "intro", "scenes") for ext in ("png", "jpg", "webp")):
+        rep.warn(f"slice_05 enter: the morning frame '{frame}' has no picture yet (the scene plays over a dark screen)")
+    for key in ("ida_scene", "end"):
+        ev = str((s5.get(key) or {}).get("event", ""))
+        if ev and ev not in d.get("events", {}) and not any(n.get("id") == ev for n in d.get("progression", {}).get("nodes", []) or []):
+            rep.err(f"slice_05 {key}: event {ev} is unknown")
 
 
 # ====================================================================== report

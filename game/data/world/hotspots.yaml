@@ -114,6 +114,9 @@ hotspots:
     action:
       kind: slice_boundary
       states:                         # zone 4 (slice-04-spec 4.3): П08 after supper — the path to the maze
+      - when: {flag: ev.EV-ZONE5-ENTER}   # zone 5 (slice-05-spec 4.3, 5.5): the gate leads to the workshop yard
+        kind: move
+        to: VP-WORK-0
       - when: {flag: gate.GT-P08}
         kind: move
         to: VP-GARD-1
@@ -467,7 +470,7 @@ hotspots:
     vp: VP-LIV-1
     pos: { yaw: 354.3, pitch: -29.8, size_deg: 25.5 }
     action: {kind: take, item: IT-POKER, line: DLG-LIV-008}
-    only_if: {not_flag: taken.IT-POKER}
+    only_if: [{not_flag: taken.IT-POKER}, {not_flag: ev.EV-ZONE5-ENTER}]   # zone 5: the poker is by the orangery door
   - id: HS-LIV-BELLCORD
     vp: VP-LIV-1
     pos: { yaw: 16.4, pitch: 8, size_deg: 19.4 }
@@ -537,6 +540,13 @@ hotspots:
       lines: [DLG-LIV-031B, DLG-LIV-031C]
       asset: cu_liv_orangery
       states:                         # zone 4 (slice-04-spec 6.1): after supper the door is a close-up; oil + poker → CONS-01
+      # zone 5 (slice-05-spec 5.5, 8.1 HS-POKER-AGAIN): the poker left by the door after CONS-01 is taken again —
+      #   the first tap at the door in zone 5 (no anchor of its own yet: the door's close-up, then the door is a passage)
+      - when: [ev.EV-ZONE5-ENTER, {not_flag: seen.z5_poker_again}]
+        kind: closeup
+        line: DLG-LIV-008
+        give: [IT-POKER]
+        set: [seen.z5_poker_again]
       - when: {flag: gate.GT-P11}
         kind: move
         to: VP-CONS-1
@@ -810,6 +820,10 @@ hotspots:
       knock: true
       when: {not_flag: met.IDADOOR}   # the first time — her voice (the door picture instead of a portrait), then Clara
       else: { kind: locked, knock: true, line: DLG-IDADOOR-002, lines: [DLG-IDADOOR-003] }
+      states:                         # zone 5 (slice-05-spec 7.2): after the maze scene — «Не сейчас, пожалуйста»
+      - when: {flag: ev.EV-IDA-MAZE}
+        kind: line
+        line: DLG-IDADOOR-Z5
   - id: HS-GAL-NURSDOOR
     vp: VP-GAL-1
     pos: { yaw: 220, pitch: -3.9, size_deg: 9.6 }
@@ -977,18 +991,268 @@ hotspots:
         kind: closeup
         line: DLG-GARD-003
   # --- центр лабиринта (5.4): только мир и вопросы акта III
+  # zone 5 (slice-05-spec 5.3, 6.5–6.7): by day the same zones open the close-ups of the day twins and the puzzles
   - id: HS-MAZE-DIAL
     vp: VP-MAZE-C
     pos: { yaw: 0, pitch: -22.9, size_deg: 27.1 }
-    action: { kind: line, line: DLG-MAZE-010 }
+    action:
+      kind: line
+      line: DLG-MAZE-010
+      states:
+      - when: [ev.EV-ZONE5-ENTER, solved.PZ-MAZE-03]
+        kind: closeup
+        asset: cu_maze_dial_day
+      - when: [ev.EV-ZONE5-ENTER, {any: [has.IT-GNOMON, has.IT-GNOMON-SPARE, seen.z5_gnomon_set]}]
+        kind: closeup
+        asset: cu_maze_dial_day
+        open_puzzle: PZ-MAZE-03
+      - when: {flag: ev.EV-ZONE5-ENTER}
+        kind: closeup
+        asset: cu_maze_dial_day
+        line: DLG-MAZE-110
+        open_puzzle: PZ-MAZE-03
     on_first: { question: Q-GNOMON }
   - id: HS-MAZE-STATUES
     vp: VP-MAZE-C
     pos: { yaw: 79.7, pitch: 0.5, size_deg: 14.3 }
-    action: { kind: line, line: DLG-MAZE-011 }
+    action:
+      kind: line
+      line: DLG-MAZE-011
+      states:
+      - when: [ev.EV-ZONE5-ENTER, solved.PZ-MAZE-02]
+        kind: closeup
+        asset: cu_maze_statues_day
+      - when: {flag: ev.EV-ZONE5-ENTER}     # the first touch by day: the stop pins come out (DLG-MAZE-100)
+        kind: closeup
+        asset: cu_maze_statues_day
+        line_once: DLG-MAZE-100
+        set: [seen.z5_stoppers_out]
+        autosnap: { normal: SNAP-MAZE-PEDESTALS, hard: SNAP-MAZE-PEDESTALS }
+        open_puzzle: PZ-MAZE-02
     on_first: { question: Q-STATUES }
   - id: HS-MAZE-CHAPEL
     vp: VP-MAZE-C
     pos: { yaw: 0, pitch: 1.3, size_deg: 6.9 }
-    action: { kind: line, line: DLG-MAZE-012 }
+    only_if: {not_flag: gate.GT-P09}      # zone 5: once open, the door is the mark → VP-CHAP-1
+    action:
+      kind: line
+      line: DLG-MAZE-012
+      states:
+      - when: {flag: gate.GT-P09}
+        kind: move
+        to: VP-CHAP-1
+      - when: [ev.EV-ZONE5-ENTER, has_clue.CL-CHAPEL-CODE]
+        kind: closeup
+        asset: cu_maze_chapel_day
+        line_once: DLG-MAZE-114
+        open_puzzle: PZ-CHAP-01
+      - when: {flag: ev.EV-ZONE5-ENTER}
+        kind: closeup
+        asset: cu_maze_chapel_day
+        open_puzzle: PZ-CHAP-01
     on_first: { question: Q-CHAPEL }
+  # ======================================================================== зона 5 (slice-05-spec v0.6, 5.1–5.4, 6, 9)
+  # Углы — из каркаса (pano_anchors.yaml). Мастерская: двор (дверь с дисками, окно секретаря) и внутри; часовня.
+  # --- двор мастерской (5.1)
+  - id: HS-WORK0-DOOR
+    vp: VP-WORK-0
+    pos: { yaw: 2.6, pitch: -3.1, size_deg: 15.7 }
+    action:
+      kind: closeup
+      asset: cu_work_door
+      states:
+      - when: {flag: gate.GT-P10}
+        kind: move
+        to: VP-WORK-1
+      - when: {flag: has_clue.CL-WORKSHOP-SIGNS}
+        kind: closeup
+        open_puzzle: PZ-WORK-01
+      - when: null                     # the discs turn and the check is there; without the card — where the signs were
+        kind: closeup
+        line: DLG-WORK0-003
+        open_puzzle: PZ-WORK-01
+    on_first: { line: DLG-WORK0-002 }
+  - id: HS-WORK0-SECWIN
+    vp: VP-WORK-0
+    pos: { yaw: 325.1, pitch: 12.6, size_deg: 18.2 }
+    action: { kind: line, line: DLG-WORK0-010 }
+  # --- мастерская (5.2)
+  - id: HS-WORK-CABINET
+    vp: VP-WORK-1
+    pos: { yaw: 2.3, pitch: -11.2, size_deg: 43.5 }
+    action: { kind: line, line: DLG-WORK-050, lines: [DLG-WORK-051] }   # the rings are locked till zone 6 (WORK-05)
+    on_first: { question: Q-CABINET }
+  - id: HS-WORK-VICE
+    vp: VP-WORK-1
+    pos: { yaw: 43.7, pitch: -7.9, size_deg: 14.9 }
+    action:
+      kind: closeup
+      asset: cu_work_vice
+      states:
+      - when: {flag: solved.PZ-WORK-06}
+        kind: closeup
+        line: DLG-WORK-032
+      - when: null                     # an item puzzle: any thing from the bag can be tried (item_gate, 6.4)
+        kind: closeup
+        open_puzzle: PZ-WORK-06
+    on_first: { line_by_level: { easy: DLG-WORK-030, normal: DLG-WORK-030 }, set: [seen.vice] }
+  - id: HS-WORK-GNOMON
+    vp: VP-WORK-1
+    pos: { yaw: 84.6, pitch: -15.1, size_deg: 13.5 }
+    action:
+      kind: closeup
+      asset: cu_work_bench
+      children:
+      - id: gnomon                     # the spare rod on its cloth (Ф-III-2); after MAZE-02 it stays (DLG-WORK-041)
+        zone: work_gnomon
+        x: 0.504
+        y: 0.338
+        size: 0.12
+        only_if: [{not_flag: taken.IT-GNOMON-SPARE}, {not_flag: solved.PZ-MAZE-02}]
+        take: IT-GNOMON-SPARE
+        line: DLG-WORK-040
+      - id: gnomon_left
+        zone: work_gnomon
+        x: 0.504
+        y: 0.338
+        size: 0.12
+        only_if: [{not_flag: taken.IT-GNOMON-SPARE}, solved.PZ-MAZE-02]
+        line: DLG-WORK-041
+      - id: drawer                     # v0.3: the bench drawer — the sketch of the clockwork owl (LL-1, not required)
+        zone: work_drawer
+        x: 0.446
+        y: 0.975
+        size: 0.1
+        on_first: { lines: [DLG-WORK-090, DLG-WORK-091], give: [DOC-WORK-OWL] }
+        document: DOC-WORK-OWL
+    on_first: { line: DLG-WORK-040, line_if: { when: solved.PZ-MAZE-02, line: DLG-WORK-041 } }
+  - id: HS-WORK-CARDS
+    vp: VP-WORK-1
+    pos: { yaw: 108.7, pitch: -1.1, size_deg: 14.0 }
+    action: { kind: line, line: DLG-WORK-045 }
+    on_first: { give: [CL-CARD-SLOT] }
+  - id: HS-WORK-CIPHER
+    vp: VP-WORK-1
+    pos: { yaw: 141.6, pitch: -11.1, size_deg: 22.0 }
+    action:
+      kind: closeup
+      asset: cu_work_cipher
+      states:
+      - when: {flag: solved.PZ-WORK-03}
+        kind: closeup
+        line: DLG-WORK-021
+      - when: {flag: solved.PZ-WORK-02}   # the machine runs: the strip is printed (stage 2, 6.3)
+        kind: closeup
+        line_once: DLG-WORK-020
+        open_puzzle: PZ-WORK-03
+      - when: null                     # no crank: the clock key from the bag (WORK-02)
+        kind: closeup
+        open_puzzle: PZ-WORK-02
+      children:
+      - id: note                       # Tarn's note on the frame (DOC-WORK-NOTE)
+        zone: work_note
+        x: 0.575
+        y: 0.452
+        size: 0.08
+        on_first: { give: [DOC-WORK-NOTE] }
+        document: DOC-WORK-NOTE
+    on_first: { line_by_level: { easy: DLG-WORK-010, normal: DLG-WORK-010 }, lines: [DLG-WORK-011] }
+  - id: HS-WORK-LIGHTTABLE
+    vp: VP-WORK-1
+    pos: { yaw: 219.3, pitch: -13.6, size_deg: 17.5 }
+    action: { kind: line, line: DLG-WORK-060 }
+  - id: HS-WORK-DRIVE
+    vp: VP-WORK-1
+    pos: { yaw: 278.4, pitch: -1.0, size_deg: 16.0 }
+    action:
+      kind: closeup
+      asset: cu_work_drive
+      children:
+      - id: pen                        # the drawing pen under the drawing (v0.3: its look — the support of CHAP-04 hard)
+        zone: work_pen
+        x: 0.5
+        y: 0.812
+        size: 0.1
+        line: DLG-WORK-080
+    on_first: { line: DLG-WORK-080, set: [seen.drawing_pen], autosnap: { all: SNAP-WORK-DRIVE } }
+  - id: HS-WORK-AUTOMATON
+    vp: VP-WORK-1
+    pos: { yaw: 323.8, pitch: -8.0, size_deg: 19.8 }
+    action: { kind: closeup, asset: cu_work_automaton }
+    on_first: { line: DLG-WORK-070, lines: [DLG-WORK-071, DLG-WORK-072], give: [CL-GEARS-TAKEN], question: Q-AUTOMATON }
+  # --- часовня (5.4)
+  - id: HS-CHAP-ALTAR
+    vp: VP-CHAP-1
+    pos: { yaw: 0.0, pitch: -6.7, size_deg: 16.7 }
+    action:
+      kind: closeup
+      asset: cu_chap_altar_glass
+      states:
+      - when: {flag: solved.PZ-CHAP-02}
+        kind: closeup
+      - when: null
+        kind: closeup
+        open_puzzle: PZ-CHAP-02
+      children:
+      - id: step                       # v0.3: the words on the altar step (DOC-CHAP-ALTAR, class C)
+        zone: chap_altar
+        x: 0.5
+        y: 0.96
+        size: 0.08
+        on_first: { line: DLG-CHAP-012, give: [DOC-CHAP-ALTAR] }
+        document: DOC-CHAP-ALTAR
+    on_first: { line: DLG-CHAP-011 }
+  - id: HS-CHAP-GLASS
+    vp: VP-CHAP-1
+    pos: { yaw: 0.0, pitch: 13.4, size_deg: 13.7 }
+    action: { kind: closeup, asset: cu_chap_glass }
+    on_first: { line: DLG-CHAP-010, autosnap: { all: SNAP-CHAP-GLASS } }
+  - id: HS-CHAP-SLABS
+    vp: VP-CHAP-1
+    pos: { yaw: 0.0, pitch: -20.7, size_deg: 37.8 }
+    action:
+      kind: closeup
+      asset: cu_chap_slabs
+      states:
+      - when: {flag: solved.PZ-CHAP-03}
+        kind: closeup
+      - when: {flag: has_clue.CL-SLAB-ORDER}
+        kind: closeup
+        open_puzzle: PZ-CHAP-03
+      - when: null                     # before the order: the slabs with signs — in what order? (DLG-CHAP-030)
+        kind: closeup
+        line: DLG-CHAP-030
+      children:
+      - id: step
+        zone: chap_altar
+        x: 0.5
+        y: 0.36
+        size: 0.08
+        on_first: { line: DLG-CHAP-012, give: [DOC-CHAP-ALTAR] }
+        document: DOC-CHAP-ALTAR
+  - id: HS-CHAP-BOARD
+    vp: VP-CHAP-1
+    pos: { yaw: 299.3, pitch: 0.7, size_deg: 16.0 }
+    action:
+      kind: closeup
+      asset: cu_chap_board
+      states:
+      - when: {flag: solved.PZ-CHAP-04}
+        kind: closeup
+      - when: null                     # a bonus: open always; without the obituary DLG-CHAP-042 (6.10)
+        kind: closeup
+        open_puzzle: PZ-CHAP-04
+      children:
+      - id: plaque
+        zone: chap_board
+        x: 0.5
+        y: 0.3
+        size: 0.14
+        on_first: { line: DLG-CHAP-041 }
+        document: DOC-CHAP-BOARD
+    on_first: { line: DLG-CHAP-042, line_if: { when: has_doc.DOC-CLIP-004, line: DLG-CHAP-040 }, lines: [DLG-CHAP-043],
+                give: [DOC-CHAP-BOARD] }
+  - id: HS-CHAP-BELL
+    vp: VP-CHAP-1
+    pos: { yaw: 112.4, pitch: 14.5, size_deg: 10.5 }
+    action: { kind: line, line: DLG-CHAP-050 }

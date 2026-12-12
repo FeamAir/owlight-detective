@@ -13,6 +13,20 @@
   "upscale": 3.0,
   "vp": "VP-ALLEY-2"
  },
+ "HS-CHAP-BELL": {
+  "pano": "pan_chap_n1_day",
+  "pano_sha1": "43492b96b0915a54b56531728e2da7588e33ac5b",
+  "spec": {
+   "h": 960,
+   "pitch": 14.5,
+   "tan_h": 0.12527,
+   "tan_w": 0.12527,
+   "w": 960,
+   "yaw": 112.4
+  },
+  "upscale": 5.9,
+  "vp": "VP-CHAP-1"
+ },
  "HS-CONS-BENCH": {
   "pano": "pan_cons_n1_day",
   "pano_sha1": "66494d78583af903d7e27ec8cedf5ed9223f2ea1",
@@ -236,5 +250,61 @@
   },
   "upscale": 9.4,
   "vp": "VP-STUDY-2"
+ },
+ "HS-WORK-CABINET": {
+  "pano": "pan_work_n1_day",
+  "pano_sha1": "6cfc022f759e7a9767efecb6a7a05922b57efcfa",
+  "spec": {
+   "h": 960,
+   "pitch": -11.2,
+   "tan_h": 0.56762,
+   "tan_w": 0.56762,
+   "w": 960,
+   "yaw": 2.3
+  },
+  "upscale": 1.4,
+  "vp": "VP-WORK-1"
+ },
+ "HS-WORK-CARDS": {
+  "pano": "pan_work_n1_day",
+  "pano_sha1": "6cfc022f759e7a9767efecb6a7a05922b57efcfa",
+  "spec": {
+   "h": 960,
+   "pitch": -1.1,
+   "tan_h": 0.1677,
+   "tan_w": 0.1677,
+   "w": 960,
+   "yaw": 108.7
+  },
+  "upscale": 4.4,
+  "vp": "VP-WORK-1"
+ },
+ "HS-WORK-LIGHTTABLE": {
+  "pano": "pan_work_n1_day",
+  "pano_sha1": "6cfc022f759e7a9767efecb6a7a05922b57efcfa",
+  "spec": {
+   "h": 960,
+   "pitch": -13.6,
+   "tan_h": 0.21073,
+   "tan_w": 0.21073,
+   "w": 960,
+   "yaw": 219.3
+  },
+  "upscale": 3.5,
+  "vp": "VP-WORK-1"
+ },
+ "HS-WORK0-SECWIN": {
+  "pano": "pan_work_yard_day",
+  "pano_sha1": "457bfdf14fcfc8be61b93ee55a18361a6414a2dd",
+  "spec": {
+   "h": 960,
+   "pitch": 12.6,
+   "tan_h": 0.21943,
+   "tan_w": 0.21943,
+   "w": 960,
+   "yaw": 325.1
+  },
+  "upscale": 3.4,
+  "vp": "VP-WORK-0"
  }
 }

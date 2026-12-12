@@ -18,10 +18,12 @@ items:
   - { id: IT-HAND-MIRROR, name_key: item.hand_mirror, desc_key: item.hand_mirror.desc, inspect: { asset: item_hand_mirror, sides: 2 },
       consumed_by: [PZ-STUDY-03] }
   - { id: IT-POKER, name_key: item.poker, desc_key: item.poker.desc, inspect: { asset: item_poker, sides: 1 },
-      consumed_by: [PZ-CONS-01] }   # зона 4: остаётся у двери оранжереи (слой)
+      consumed_by: [PZ-CONS-01, PZ-WORK-06] }   # зона 4: остаётся у двери оранжереи (слой); зона 5: снова берётся
+                                                 #   (HS-LIV-ORANGERY, состояние после CONS-01) → в тисках (vice_poker)
   - { id: IT-PENDULUM-BOB, name_key: item.pendulum_bob, desc_key: item.pendulum_bob.desc, inspect: { asset: item_pendulum_bob, sides: 2 },
       consumed_by: [PZ-HALL-01] }       # остаётся в часах
-  - { id: IT-CLOCK-KEY, name_key: item.clock_key, desc_key: item.clock_key.desc, inspect: { asset: item_clock_key, sides: 2 } }   # нужен в WORK-02
+  - { id: IT-CLOCK-KEY, name_key: item.clock_key, desc_key: item.clock_key.desc, inspect: { asset: item_clock_key, sides: 2 },
+      consumed_by: [PZ-WORK-02] }   # зона 5: остаётся на валу станка (слой cipher_crank)
   - { id: IT-LIB-KEY, name_key: item.lib_key, desc_key: item.lib_key.desc, inspect: { asset: item_lib_key, sides: 2 } }
   - { id: IT-CLOCK-CARD, name_key: item.clock_card, desc_key: item.clock_card.desc, inspect: { asset: item_clock_card, sides: 2 },
       consumed_by: [PZ-LIB-02] }   # зона 3: остаётся прижатой к корешку в шкафчике шкафа 11
@@ -40,3 +42,13 @@ items:
       inspect: { asset: item_cuckoo_weight, sides: 2 }, consumed_by: [PZ-GAL-02] }   # только С: снята для взвешивания
   - { id: IT-FEATHER-2, name_key: item.feather2, desc_key: item.feather2.desc, inspect: { asset: item_feather2, sides: 2 },
       removable: false }                                                                                  # F2, слот «Совиный путь»
+  # --- зона 5 (slice-05-spec v0.6, 8.1). Иконки — временные, рисованные (tools/zone5_item_icons.py), пока моделей нет в
+  #   IconModels каркаса; F4 — слот «Совиный путь» (строки item.feather4 — заглушка strings_zone5_stub.yaml).
+  - { id: IT-VALVE-KEY, name_key: item.valve_key, desc_key: item.valve_key.desc, inspect: { asset: item_valve_key, sides: 2 } }   # акт V (CEL-05, П31)
+  - { id: IT-GNOMON, name_key: item.gnomon, desc_key: item.gnomon.desc, inspect: { asset: item_gnomon, sides: 2 },
+      consumed_by: [PZ-MAZE-03] }                     # из колонны часов (MAZE-02); остаётся в гнезде
+  - { id: IT-GNOMON-SPARE, name_key: item.gnomon_spare, desc_key: item.gnomon_spare.desc, inspect: { asset: item_gnomon_spare, sides: 2 },
+      consumed_by: [PZ-MAZE-03] }                     # с верстака мастерской (Ф-III-2)
+  - { id: IT-WELD-SEAL, name_key: item.weld_seal, desc_key: item.weld_seal.desc, inspect: { asset: item_weld_seal, sides: 2 } }   # финал, OBS-05
+  - { id: IT-FEATHER-4, name_key: item.feather4, desc_key: item.feather4.desc, inspect: { asset: item_feather4, sides: 2 },
+      removable: false }                              # F4, слот «Совиный путь» (CHAP-03)

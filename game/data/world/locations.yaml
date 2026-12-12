@@ -18,5 +18,8 @@ locations:
   #   entrance and centre — the «Сад» sheet (spec 4.5; v0.4 of the LD; floorplan_garden.json, map_garden.png).
   - { id: LOC-DOC,   name_key: loc.doc,   map: { page: f2, node: doc },       lighting: [day] }
   - { id: LOC-CONS,  name_key: loc.cons,  map: { page: f1, node: orangery },  lighting: [day] }
-  - { id: LOC-GARD,  name_key: loc.gard,  map: { page: garden, node: gard },  lighting: [dusk] }
-  - { id: LOC-MAZE,  name_key: loc.maze,  map: { page: garden, node: maze },  lighting: [dusk] }
+  - { id: LOC-GARD,  name_key: loc.gard,  map: { page: garden, node: gard },  lighting: [dusk, day] }
+  - { id: LOC-MAZE,  name_key: loc.maze,  map: { page: garden, node: maze },  lighting: [dusk, day] }
+  # zone 5 (slice-05-spec 4.1, 4.3): the workshop (yard + inside) and the chapel — the «Сад» sheet
+  - { id: LOC-WORK,  name_key: loc.work,  map: { page: garden, node: work },  lighting: [day] }
+  - { id: LOC-CHAP,  name_key: loc.chap,  map: { page: garden, node: chap },  lighting: [day] }

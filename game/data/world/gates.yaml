@@ -21,6 +21,9 @@ gates:
   # зона 3 (slice-03-spec 1.4): двери второго этажа видны, но закрыты — границы с причиной в мире
   - { id: GT-P23, kind: event,  by: EV-P23,         opens: [VP-GAL-1, VP-DOC-1] }   # гостевая доктора: открыл сам доктор (зона 4, П23)
   - { id: GT-MAZE, kind: event,  by: PZ-MAZE-01,     opens: [VP-GARD-1, VP-MAZE-C], transition: walk_fade }   # зона 4: маршрут по плану
+  # zone 5 (slice-05-spec 3.2, 4.3): the workshop door (WORK-01), the chapel door (CHAP-01) — open for good
+  - { id: GT-P10, kind: event,  by: PZ-WORK-01,     opens: [VP-WORK-0, VP-WORK-1] }
+  - { id: GT-P09, kind: event,  by: PZ-CHAP-01,     opens: [VP-MAZE-C, VP-CHAP-1] }
   - { id: GT-P25, kind: event,  by: EV-ACT3,        opens: [], outside_slice: true }   # гостевая Иды — утро дня 2
   - { id: GT-P28, kind: item,   by: IT-NURSERY-KEY, opens: [], outside_slice: true }   # детская — акт IV
   - { id: GT-P30, kind: event,  by: EV-ACT4,        opens: [], outside_slice: true }   # люк в мансарду — акт IV

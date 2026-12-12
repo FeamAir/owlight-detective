@@ -37,7 +37,9 @@ SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare",
            # zone 3 (slice-03-spec 6, 11.2): tools/zone3_data.py ZONE3_SCREENS
            *zone3_data.ZONE3_SCREENS,
            # zone 4 (slice-04-spec 6, 11.2): tools/zone4_data.py ZONE4_SCREENS
-           *zone4_data.ZONE4_SCREENS)
+           *zone4_data.ZONE4_SCREENS,
+           # zone 5 (slice-05-spec 6, 11.2): tools/zone5_data.py ZONE5_SCREENS
+           *zone5_data.ZONE5_SCREENS)
 SPEC_FILE = GAME_DIR.parent / "docs" / "levels" / "slice-01-spec.md"
 
 
@@ -1795,6 +1797,50 @@ def check_projections(d: dict, rep: Report) -> None:
             rep.err(f"{w}: pitch {pj.get('pitch')!r} (turn | shift)")
 
 
+def _cond_flags(cond) -> set:
+    """The plain flags a condition reads (flag / not_flag / strings / lists / all / any / not)."""
+    if cond is None:
+        return set()
+    if isinstance(cond, str):
+        return {cond}
+    if isinstance(cond, list):
+        return set().union(*[_cond_flags(c) for c in cond]) if cond else set()
+    if isinstance(cond, dict):
+        out = set()
+        for k in ("flag", "not_flag"):
+            if k in cond:
+                out.add(str(cond[k]))
+        for k in ("all", "any"):
+            for c in cond.get(k, []) or []:
+                out |= _cond_flags(c)
+        if "not" in cond:
+            out |= _cond_flags(cond["not"])
+        return out
+    return set()
+
+
+def _cond_eval(cond, asg: dict) -> bool:
+    """GameState.cond_ok over an assignment of flags (a flag not assigned counts as set)."""
+    if cond is None or cond == "":
+        return True
+    if isinstance(cond, str):
+        return asg.get(cond, True)
+    if isinstance(cond, list):
+        return all(_cond_eval(c, asg) for c in cond)
+    if isinstance(cond, dict):
+        if "flag" in cond and not asg.get(str(cond["flag"]), True):
+            return False
+        if "not_flag" in cond and asg.get(str(cond["not_flag"]), False):
+            return False
+        if "all" in cond and not all(_cond_eval(c, asg) for c in cond["all"] or []):
+            return False
+        if "any" in cond and not any(_cond_eval(c, asg) for c in cond["any"] or []):
+            return False
+        if "not" in cond and _cond_eval(cond["not"], asg):
+            return False
+    return True
+
+
 def check_touch_zones(d: dict, rep: Report) -> None:
     """Designer 2026-11-30 п. 4.1 (урок фонтана): on every viewpoint and level every hotspot, zone mark and transition
     mark has its own ≥ 48 dp spot where it wins the touch rule (PanoramaView.pick: marks first, then priority, then
@@ -1802,11 +1848,27 @@ def check_touch_zones(d: dict, rep: Report) -> None:
     room (desk, mantel shelf) fails the build before the APK. Hotspots with only_if on another level are skipped."""
     for vid, vp in d["viewpoints"].items():
         _set_mode(vp.get("projection"))
+        # zone 5: marks that exist only in some state of the world (exit only_if — GARD-1 leads to the alley, then to the
+        #   workshop yard; the chapel door after GT-P09) never stand together: each state of their flags is checked
+        #   alone. A zone whose only_if uses only those flags follows the same state; other zones stay as before.
+        evars = sorted({f for e in vp.get("exits", []) or [] for f in _cond_flags(e.get("only_if"))})
+        scenarios, seen_sets = [], set()
+        for bits in range(1 << len(evars)):
+            asg = {f: bool(bits >> i & 1) for i, f in enumerate(evars)}
+            ex_on = tuple(i for i, e in enumerate(vp.get("exits", []) or []) if _cond_eval(e.get("only_if"), asg))
+            hs_on = tuple(h for h in vp.get("hotspots", []) or []
+                          if not (_cond_flags((d["hotspots"].get(h) or {}).get("only_if")) - {""})
+                          or not (_cond_flags((d["hotspots"].get(h) or {}).get("only_if")) <= set(evars))
+                          or _cond_eval((d["hotspots"].get(h) or {}).get("only_if"), asg))
+            if (ex_on, hs_on) not in seen_sets:
+                seen_sets.add((ex_on, hs_on))
+                scenarios.append((ex_on, hs_on))
         for lvl in LEVELS:
+          for ex_on, hs_on in scenarios:
             hss, exs = [], []
             for hid in vp.get("hotspots", []) or []:
                 hs = d["hotspots"].get(hid)
-                if not hs:
+                if not hs or hid not in hs_on:
                     continue
                 oi = hs.get("only_if")
                 if isinstance(oi, str) and oi.startswith("difficulty.") and oi != f"difficulty.{lvl}":
@@ -1823,7 +1885,7 @@ def check_touch_zones(d: dict, rep: Report) -> None:
                     exs.append({"index": -1, "hotspot": hid, "yaw": (t["yaw"] + float(mk.get("dyaw", 0))) % 360.0,
                                 "pitch": t["pitch"] + float(mk.get("dpitch", 0))})
             plain = [{"index": i, "yaw": exit_mark_yp(e)[0], "pitch": exit_mark_yp(e)[1], "to": e["to"]}
-                     for i, e in enumerate(vp.get("exits", []) or [])]
+                     for i, e in enumerate(vp.get("exits", []) or []) if i in ex_on]
             exs = plain + exs
             for t in hss:
                 if not _wins_somewhere(t["yaw"], t["pitch"], "hs:" + t["id"], hss, exs):
@@ -1836,7 +1898,7 @@ def check_touch_zones(d: dict, rep: Report) -> None:
             # box ± max(w/2, 2°), up h/2 + 2° for the «…», down h/2) must stay tappable — zones and marks always win over
             # it, so they may cover at most a quarter of it, and never its head and «…» (top third). A figure is often
             # narrower than 48 dp, so this is an area rule, not the 48 dp disc of the zones.
-            if lvl == "normal":
+            if lvl == "normal" and (ex_on, hs_on) == scenarios[0]:
                 for sp in d.get("people_sprites") or []:
                     if sp.get("vp") != vid or str(sp.get("figure")) == "car":
                         continue
@@ -1917,7 +1979,9 @@ AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_ope
                 # v2.0: Clara knocks (explore_screen.knock, hotspots/npcs knock: true)
                 "door_knock",
                 # zone 4: the hall clock strikes eight (slice enter.sound) / three (Night 1 frame sound, ScenePlayer)
-                "clock_strike_8", "clock_strike_3")
+                "clock_strike_8", "clock_strike_3",
+                # zone 5: nine in the morning (slice_05 enter.sound) / noon (Martha's lunch, Zone5 end)
+                "clock_strike_9", "clock_strike_12")
 
 
 def audio_file_exists(rel: str) -> bool:

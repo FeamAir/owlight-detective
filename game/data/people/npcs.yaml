@@ -50,6 +50,10 @@ npcs:
     speaker: MARTHA
     figure: fig_martha                 # фигура из примитивов в 3D-макете: седой пучок, шаль, связка ключей; без лица
     placements:
+      # зона 5 (slice-05-spec 7.1): утром — на кухне у плиты; когда WORK-03, WORK-06 и сцена с Идой — в холле (обед)
+      - { id: hall_end5, anchor: NPC-HALL-MARTHA, dialog: END5,
+          when: [ev.EV-ZONE5-ENTER, ev.EV-IDA-MAZE, solved.PZ-WORK-03, solved.PZ-WORK-06] }
+      - { id: kitchen5, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-ZONE5-ENTER }
       # зона 4 (slice-04-spec 7.1): CASE-02 + MAZE-01 → в холле («Пора спать», конец зоны); после ужина — на кухне
       - { id: hall_end4, anchor: NPC-HALL-MARTHA, dialog: END4, when: [solved.PZ-CASE-02, solved.PZ-MAZE-01] }
       - { id: kitchen4, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-AFTER-SUPPER }
@@ -110,6 +114,8 @@ npcs:
     speaker: DOCTOR
     figure: fig_doctor
     placements:
+      # зона 5 (slice-05-spec 7.1): утром снова в кресле гостиной, прежние темы; приветствие дня 2 — DLG-CORD-003
+      - { id: cord_liv5, anchor: NPC-LIV-CORD, dialog: LIVCORD, when: ev.EV-ZONE5-ENTER }
       - { id: cord_liv, anchor: NPC-LIV-CORD, dialog: LIVCORD,
           when: { all: [ ev.EV-AFTER-SUPPER, { not: { all: [ solved.PZ-CASE-02, solved.PZ-MAZE-01 ] } } ] } }
     priority: 0
@@ -231,6 +237,11 @@ dialogs:
       # --- зона 4 (slice-04-spec 7.2): необязательные; MARTHA.room — текстов нет (вопрос сценаристу), копия — Марта в холле
       - { id: MARTHA.oil, label: topic.martha.oil, when: ev.EV-AFTER-SUPPER, lines: [DLG-KIT-250, DLG-KIT-251, DLG-KIT-252] }
       - { id: MARTHA.garden, label: topic.martha.garden, when: ev.EV-AFTER-SUPPER, lines: [DLG-KIT-260, DLG-KIT-261] }
+      # --- зона 5 (slice-05-spec 7.2): утро дня 2, все необязательны (MARTHA.morning2 — вступление на кухне, EV-ZONE5-ENTER)
+      - { id: MARTHA.workshop, label: topic.martha.workshop, when: ev.EV-ZONE5-ENTER, lines: [DLG-KIT-300, DLG-KIT-301, DLG-KIT-302] }
+      - { id: MARTHA.chapel, label: topic.martha.chapel, when: [ev.EV-ZONE5-ENTER, seen.hs.HS-MAZE-CHAPEL],
+          lines: [DLG-KIT-310, DLG-KIT-311, DLG-KIT-312] }
+      - { id: MARTHA.lunch, label: topic.martha.lunch, when: ev.EV-ZONE5-ENTER, lines: [DLG-KIT-320] }
     carried_from: [GATE, PORCH]
     farewell: { label: topic.martha.bye, lines: [ { line: DLG-KIT-090 } ] }
 
@@ -306,6 +317,7 @@ dialogs:
 
   - id: BILJUL                         # Юлиан в бильярдной после П22; признание — после JUL-01
     participants: [JULIAN, CLARA]
+    greet_once: { when: ev.EV-ZONE5-ENTER, lines: [DLG-JULB-020] }   # зона 5: приветствие дня 2
     topics:
       - id: JULIAN.money
         label: topic.julian.money
@@ -340,6 +352,7 @@ dialogs:
     participants: [DOCTOR, CLARA]
     intro: [DLG-CORD-001]
     intro_again: [DLG-CORD-002]
+    greet_once: { when: ev.EV-ZONE5-ENTER, lines: [DLG-CORD-003] }   # зона 5: вместо CORD-002 один раз утром
     topics:
       - { id: CORD.who, label: topic.cord.who, lines: [DLG-CORD-010, DLG-CORD-011, DLG-CORD-012] }
       - { id: CORD.tarn, label: topic.cord.tarn, lines: [DLG-CORD-020, DLG-CORD-021, DLG-CORD-022] }
@@ -355,6 +368,11 @@ dialogs:
     intro: [DLG-HALL-200, DLG-HALL-201]
     farewell: { label: ui.next, lines: [], on_end: { event: EV-NIGHT1 } }
 
+  - id: END5                           # зона 5: Марта в холле, часы бьют двенадцать — обед → «Конец зоны 5»
+    participants: [MARTHA, CLARA]
+    intro: [DLG-LUNCH-001, DLG-LUNCH-002, DLG-LUNCH-003]
+    farewell: { label: ui.next, lines: [], on_end: { event: EV-LUNCH } }
+
 voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)
   - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C],
       # v2.0 (spec 5.11 v2): on hard, after the first touch, the theory through the door (dialog BILJDOOR)
@@ -369,3 +387,4 @@ events:   # engine: v1.4 — события разговоров (флаги ev.
   - { id: EV-ZONE3-END, by: SUP.farewell }              # зона 3
   - { id: EV-P23, by: LIVCORD.topics.CORD.sediment }  # зона 4
   - { id: EV-NIGHT1, by: END4.farewell }                # зона 4
+  - { id: EV-LUNCH, by: END5.farewell }                 # зона 5

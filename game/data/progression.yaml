@@ -1277,5 +1277,286 @@ nodes:
     trigger: { npc: MARTHA, dialog: END4 }
     nav: { precise: [HINT-NAV-END4-P1] }
     missing_lines: { PZ-MAZE-01: HINT-NAV-END4-M-MAZE, PZ-CASE-02: HINT-NAV-END4-M-CASE }
+  # ================================================================== ЗОНА 5 «Утро дня 2: мастерская, часы, часовня»
+  # docs/levels/slice-05-spec.md v0.6, 3 и 11.2. engine: zone: 5 — граф зоны 5 проверяет tools/zone5_data.py
+  #   (порядки «гномон с верстака», «статуи», «сначала часовня, потом мастерская» × 3 уровня; конец ждёт WORK-03,
+  #   WORK-06 и сцену с Идой). Экраны — Zone5PuzzleScreen (scripts/puzzles/zone5_puzzle_screen.gd), режим = screen.
+  #   item_gate: true — только WORK-02 и WORK-06 (11.2 п. 14).
+  - id: PZ-WORK-01
+    zone: 5
+    kind: puzzle
+    type: T01
+    screen: sign_discs
+    location: LOC-WORK
+    hotspot: HS-WORK0-DOOR
+    rating: 1
+    mandatory: true
+    loc_class: A
+    requires: { clues: [CL-WORKSHOP-SIGNS], flags: [ev.EV-ZONE5-ENTER] }
+    sources: [CL-WORKSHOP-SIGNS]
+    unlocks: [GT-P10]
+    logic_line: LOGIC-WORK-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_disc, easy: FB-WORK01-E, normal: FB-WORK01-N, hard: FB-WORK01-N } ]
+    nav: { area: [HINT-NAV-WORK01-A1], precise: [HINT-NAV-WORK01-P1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-WORK01-1, tag: clean }
+        - { line: REACT-WORK01-2, tag: story }
+        - { line: REACT-WORK01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      goto: VP-WORK-1
+  - id: PZ-WORK-02
+    zone: 5
+    kind: puzzle
+    type: T06
+    screen: crank
+    location: LOC-WORK
+    hotspot: HS-WORK-CIPHER
+    rating: 1
+    mandatory: true
+    loc_class: A
+    item_gate: true
+    requires: { all_of: [GT-P10], items: [IT-CLOCK-KEY] }
+    unlocks: []
+    logic_line: LOGIC-WORK-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_item, easy: FB-WORK02-N2, normal: FB-WORK02-N2, hard: FB-WORK02-N } ]
+    nav: { area: [HINT-NAV-WORK02-A1], precise: [HINT-NAV-WORK02-P1], missing: HINT-NAV-WORK02-M-KEY }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-WORK02-1, tag: clean }
+        - { line: REACT-WORK02-2, tag: story }
+        - { line: REACT-WORK02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-WORK-03
+    zone: 5
+    kind: puzzle
+    type: T02
+    screen: cipher_wheels
+    location: LOC-WORK
+    hotspot: HS-WORK-CIPHER
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [PZ-WORK-02], clues: [CL-HALL-DIAL, CL-SIGNS-1, CL-SIGNS-2] }
+    sources: [CL-HALL-DIAL, CL-SIGNS-1, CL-SIGNS-2, DOC-WORK-NOTE, SNAP-WORK-STRIP]
+    unlocks: [CL-CABINET-CIPHER, SNAP-WORK-STRIP]
+    logic_line: LOGIC-WORK-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_wheel, easy: FB-WORK03-E, normal: FB-WORK03-N, hard: FB-WORK03-N } ]
+    nav: { area: [HINT-NAV-WORK03-A1], precise: [HINT-NAV-WORK03-P1, HINT-NAV-WORK03-P2],
+           missing: HINT-NAV-WORK03-M-SIGNS }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-WORK03-1, tag: clean }
+        - { line: REACT-WORK03-2, tag: story }
+        - { line: REACT-WORK03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-WORK-06
+    zone: 5
+    kind: puzzle
+    type: T06
+    screen: vice
+    location: LOC-WORK
+    hotspot: HS-WORK-VICE
+    rating: 1
+    mandatory: true
+    loc_class: A
+    item_gate: true
+    requires: { all_of: [GT-P10], items: [IT-POKER] }
+    reward: { reveal: vice, take: manual }
+    unlocks: [IT-VALVE-KEY]
+    logic_line: LOGIC-WORK-06
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_item, easy: FB-WORK06-N2, normal: FB-WORK06-N2, hard: FB-WORK06-N } ]
+    nav: { area: [HINT-NAV-WORK06-A1], precise: [HINT-NAV-WORK06-P1], missing: HINT-NAV-WORK06-M-POKER }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-WORK06-1, tag: clean }
+        - { line: REACT-WORK06-2, tag: story }
+        - { line: REACT-WORK06-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # Ф-III-2: стержень солнечных часов — из колонны (MAZE-02) или запасной с верстака (HS-WORK-GNOMON, без загадки)
+  - id: PZ-MAZE-02
+    zone: 5
+    kind: puzzle
+    type: T04
+    screen: guardians
+    location: LOC-MAZE
+    hotspot: HS-MAZE-STATUES
+    rating: 3
+    mandatory: false
+    fork: F-III-2
+    loc_class: A
+    requires: { flags: [ev.EV-ZONE5-ENTER], clues: [CL-SIGNS-1, CL-SIGNS-2] }
+    sources: [DOC-MAZE-GUARDS, CL-SIGNS-1, CL-SIGNS-2]
+    reward: { reveal: column, take: manual }
+    unlocks: [IT-GNOMON]
+    logic_line: LOGIC-MAZE-02
+    logic_line_by_level: { easy: LOGIC-MAZE-02-E }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: []
+    nav: { area: [HINT-NAV-GNOMON-A1], precise: [HINT-NAV-GNOMON-P-STATUES, HINT-NAV-MAZE02-P1],
+           missing: HINT-NAV-MAZE03-M-SIDES }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MAZE02-1, tag: clean }
+        - { line: REACT-MAZE02-2, tag: story }
+        - { line: REACT-MAZE02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MAZE-03
+    zone: 5
+    kind: puzzle
+    type: T19
+    screen: sundial
+    location: LOC-MAZE
+    hotspot: HS-MAZE-DIAL
+    rating: 4
+    mandatory: true
+    loc_class: A
+    requires: { flags: [ev.EV-ZONE5-ENTER], any_of: [[IT-GNOMON], [IT-GNOMON-SPARE]], clues: [CL-SIGNS-1, CL-SIGNS-2] }
+    sources: [DOC-MAZE-ENGRAVING, CL-SIGNS-1, CL-SIGNS-2]
+    unlocks: [CL-CHAPEL-CODE, SNAP-MAZE-DIAL, DOC-MAZE-ENGRAVING]
+    logic_line: LOGIC-MAZE-03
+    logic_line_by_level: { easy: LOGIC-MAZE-03-E }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_plug, easy: FB-MAZE03-E, normal: FB-MAZE03-N1, hard: FB-MAZE03-N1 } ]
+    nav: { area: [HINT-NAV-MAZE03-A1], precise: [HINT-NAV-MAZE03-P1, HINT-NAV-MAZE03-P2],
+           missing: HINT-NAV-GNOMON-A1, missing_sides: HINT-NAV-MAZE03-M-SIDES }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MAZE03-1, tag: clean }
+        - { line: REACT-MAZE03-2, tag: story }
+        - { line: REACT-MAZE03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-CHAP-01
+    zone: 5
+    kind: puzzle
+    type: T01
+    screen: chapel_rings
+    location: LOC-MAZE
+    hotspot: HS-MAZE-CHAPEL
+    rating: 1
+    mandatory: true
+    loc_class: A
+    requires: { clues: [CL-CHAPEL-CODE] }
+    sources: [CL-CHAPEL-CODE, SNAP-MAZE-DIAL]
+    unlocks: [GT-P09]
+    logic_line: LOGIC-CHAP-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_ring, easy: FB-CHAP01-E, normal: FB-CHAP01-N, hard: FB-CHAP01-N } ]
+    nav: { area: [HINT-NAV-CHAP01-A1], precise: [HINT-NAV-CHAP01-P1, HINT-NAV-CHAP01-P2] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CHAP01-1, tag: clean }
+        - { line: REACT-CHAP01-2, tag: story }
+        - { line: REACT-CHAP01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      goto: VP-CHAP-1
+  - id: PZ-CHAP-02
+    zone: 5
+    kind: puzzle
+    type: T13
+    screen: chapel_mirror
+    location: LOC-CHAP
+    hotspot: HS-CHAP-ALTAR
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-P09] }
+    sources: [SNAP-CHAP-GLASS]
+    unlocks: [CL-SLAB-ORDER, SNAP-CHAP-GLASS]
+    logic_line: LOGIC-CHAP-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: []
+    nav: { area: [HINT-NAV-CHAP02-A1], precise: [HINT-NAV-CHAP02-P1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CHAP02-1, tag: clean }
+        - { line: REACT-CHAP02-2, tag: story }
+        - { line: REACT-CHAP02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-CHAP-03
+    zone: 5
+    kind: puzzle
+    type: T11
+    screen: chapel_slabs
+    location: LOC-CHAP
+    hotspot: HS-CHAP-SLABS
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { clues: [CL-SLAB-ORDER] }
+    sources: [CL-SLAB-ORDER, SNAP-CHAP-GLASS, DOC-CHAP-ALTAR]
+    reward: { reveal: niche, take: manual, read: [DOC-PATH-004], after_line: DLG-CHAP-060,
+              after_line_when: { when: solved.PZ-KIT-02, line: DLG-CHAP-060-K } }
+    unlocks: [IT-FEATHER-4, IT-WELD-SEAL, DOC-PATH-004]
+    on_solved_line: DLG-CHAP-031
+    logic_line: LOGIC-CHAP-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_slab, easy: FB-CHAP03-E, normal: FB-CHAP03-N, hard: FB-CHAP03-N } ]
+    nav: { area: [HINT-NAV-CHAP03-A1], precise: [HINT-NAV-CHAP03-P1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CHAP03-1, tag: clean }
+        - { line: REACT-CHAP03-2, tag: story }
+        - { line: REACT-CHAP03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-CHAP-04
+    zone: 5
+    kind: puzzle
+    type: T15
+    screen: memorial
+    location: LOC-CHAP
+    hotspot: HS-CHAP-BOARD
+    rating: 3
+    mandatory: false
+    fork: F-III-1
+    loc_class: C
+    requires: { all_of: [GT-P09] }
+    sources: [DOC-CHAP-BOARD, DOC-CLIP-004]
+    unlocks: [CL-WELD-BROOCH]
+    on_solved_line: DLG-CHAP-044
+    logic_line: LOGIC-CHAP-04
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: wrong_figure_tarn, easy: FB-CHAP04-E1, normal: FB-CHAP04-N, hard: FB-CHAP04-N },
+                      { when: wrong_figure_weld, easy: FB-CHAP04-E2, normal: FB-CHAP04-N, hard: FB-CHAP04-N },
+                      { when: wrong_mark, easy: FB-CHAP04-E3, normal: FB-CHAP04-N, hard: FB-CHAP04-N } ]
+    nav: { area: [HINT-NAV-CHAP04-A1], precise: [HINT-NAV-CHAP04-P1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CHAP04-1, tag: clean }
+        - { line: REACT-CHAP04-2, tag: story }
+        - { line: REACT-CHAP04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # Ида в центре лабиринта (slice_05.yaml ida_scene): выход из часовни после CHAP-03 — сцена без выбора (Zone5)
+  - id: EV-IDA-MAZE
+    zone: 5
+    kind: event
+    location: LOC-MAZE
+    requires: { all_of: [PZ-CHAP-03] }
+    trigger: { enter: VP-MAZE-C, from: VP-CHAP-1 }
+    unlocks: [Q-IDA-BROOCH]
+    nav: { precise: [HINT-NAV-END5-M-HOUSE] }    # «Пора в дом»: on the way out of the chapel
+  # обед: Марта в холле (dialog END5) после WORK-03, WORK-06 и сцены с Идой → «Конец зоны 5»
+  - id: EV-ZONE5-END
+    zone: 5
+    kind: event
+    location: LOC-HALL
+    requires: { all_of: [EV-IDA-MAZE, PZ-WORK-03, PZ-WORK-06] }
+    trigger: { npc: MARTHA, dialog: END5 }
+    nav: { precise: [HINT-NAV-END5-M-HOUSE] }
+    missing_lines: { PZ-WORK-03: HINT-NAV-END5-M-WORK, PZ-WORK-06: HINT-NAV-END5-M-WORK }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)
