@@ -313,6 +313,9 @@ func _zone3(lvl: String) -> void:
 		ex._open(load("res://scripts/ui/snapshot_view.gd").new().setup("SNAP-GAL-TARN"))   # by path: -s scripts compile before the autoloads
 		await _shot("snap_tarn")
 		await _close_all(ex)
+		ex._open(load("res://scripts/ui/snapshot_view.gd").new().setup("SNAP-JUL-SCORE"))
+		await _shot("snap_jul_score")
+		await _close_all(ex)
 	await _tap_hs(ex, "HS-GAL-BOX")
 	await _close_all(ex)
 	await _solve_at(ex, "HS-GAL-WALL", "PZ-GAL-01", Callable())

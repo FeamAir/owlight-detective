@@ -59,6 +59,7 @@
 | 49 | 12-12 01:03 | `fal-ai/flux-general/inpainting` | cu_doc_window: крупный план по каркасу (контуры) | 1 | 0.086 | 2.625 | ok → cu_doc_window_4426/ (1 файл.) |
 | 50 | 12-12 01:04 | `fal-ai/flux-general/inpainting` | cu_doc_bag: раскрыть саквояж (flux inpaint) | 1 | 0.040 | 2.665 | ok → cu_doc_bag_open/ (1 файл.) |
 | 51 | 12-12 01:05 | `fal-ai/flux-general/inpainting` | DOC-1 аптечка как в каркасе (flux inpaint) | 1 | 0.079 | 2.744 | ok → KK1/ (1 файл.) |
+| 52 | 12-12 01:06 | `fal-ai/flux-general/inpainting` | cu_cons_palm: крупный план по каркасу (контуры) | 1 | 0.086 | 2.830 | ok → cu_cons_palm_4502/ (1 файл.) |
 
 ## Пилот — гостевая доктора VP-DOC-1 (второй художник)
 - Каркас: проходы точки (render_sample_z2, 10 видов) → equirect 4096 (расстояния, нормали, id); богатый каркас по

@@ -13,7 +13,7 @@ func setup(id: String) -> SnapshotView:
 	return self
 
 
-var _tarn: Control                   # SNAP-GAL-TARN: the date and the plaque over the picture
+var _tarn: Control                   # SNAP-GAL-TARN / SNAP-JUL-SCORE: the value layer over the picture (date, plaque, marks)
 
 
 func _ready() -> void:
@@ -87,7 +87,7 @@ func _draw_pic() -> void:
 		_tex_rect.position = c - r.size * 0.5
 		_tex_rect.pivot_offset = r.size * 0.5
 		_tex_rect.rotation = rotation_q * PI / 2.0
-		if snap_id == "SNAP-GAL-TARN":
+		if snap_id in ["SNAP-GAL-TARN", "SNAP-JUL-SCORE"]:
 			# zone 3: the date on the canvas and the plaque — the same layers as on the close-up (QA zone3-paint-r1 С4)
 			if _tarn == null:
 				_tarn = Control.new()
@@ -95,8 +95,13 @@ func _draw_pic() -> void:
 				_tarn.draw.connect(func() -> void:
 					var ts := tex.get_size()
 					var k := minf(_tarn.size.x / ts.x, _tarn.size.y / ts.y)
-					CloseupScreen.draw_tarn_layers(_tarn, Rect2((_tarn.size - ts * k) * 0.5, ts * k), ThemeDB.fallback_font,
-						CloseupScreen.tarn_year(), Game.t("gal.plaque.tarn")))
+					var pr := Rect2((_tarn.size - ts * k) * 0.5, ts * k)
+					if snap_id == "SNAP-JUL-SCORE":   # the circles, ♠ and the coloured dots (QA zone3-paint-r1 С3)
+						CloseupScreen.draw_score_marks(_tarn, pr, Game.data.values("PZ-JUL-01", Game.state.difficulty),
+							Game.data.values("PZ-JUL-02", Game.state.difficulty))
+					else:
+						CloseupScreen.draw_tarn_layers(_tarn, pr, ThemeDB.fallback_font, CloseupScreen.tarn_year(),
+							Game.t("gal.plaque.tarn")))
 				_pic.add_child(_tarn)
 			_tarn.size = r.size
 			_tarn.position = c - r.size * 0.5
