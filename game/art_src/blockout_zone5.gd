@@ -66,7 +66,7 @@ const PANO := {
 }
 ## The morning (A5): these view keys get the day sun from the SE instead of the house sun / the zone 4 dusk.
 const DAY_KEYS := ["VP-WORK-0", "VP-WORK-1", "VP-CHAP-1", "VP-GARD-1-DAY", "VP-MAZE-C-DAY", "state:maze_top",
-	"state:work_door", "state:chap_slabs", "state:morning2", "Z5DAY"]
+	"state:work_door", "state:chap_slabs", "state:morning2", "state:lunch", "Z5DAY"]
 
 var b      # the builder: blockout_house.gd (house scene) or blockout_zone5_check.gd (zone 1 street + garden)
 var _slope := 0.0
@@ -88,6 +88,7 @@ func build_house() -> void:
 	_viewpoints()
 	_closeups()
 	_morning_frame()
+	_lunch_frame()
 	_ida_maze()
 	# bag icons (render_icons.gd reads IconModels, built by blockout_house.gd after this call): add ours when it is there
 	b.set_meta("z5_module", self)                      # keeps this RefCounted alive until the signal
@@ -957,24 +958,7 @@ func _morning_frame() -> void:
 	var kit: Node = b.get_node("Geometry").get_node_or_null("Room_kit")
 	if kit == null:
 		return
-	for rid in ["kit", "pass"]:
-		var rn: Node = b.get_node("Geometry").get_node_or_null("Room_" + rid)
-		if rn == null:
-			continue
-		for c in _all_nodes(rn, []):
-			if c is Light3D:
-				_add_list_meta(c, "hide_for", ["state:morning2"])
-			elif c is GeometryInstance3D:
-				var mm = (c as GeometryInstance3D).material_override
-				if mm is BaseMaterial3D and (mm as BaseMaterial3D).emission_enabled:
-					_add_list_meta(c, "hide_for", ["state:morning2"])
-	for c in _all_nodes(kit, []):
-		if str(c.get_meta("obj_id", "")) in ["marta_book", "receipts"]:
-			_add_list_meta(c, "hide_for", ["state:morning2"])
-	# the misty veils behind the windows (FACADE) are off: the morning light comes in
-	for c in _all_nodes(b.get_node("Geometry"), []):
-		if c is Node3D and c.has_meta("hide_for") and "FACADE" in c.get_meta("hide_for"):
-			_add_list_meta(c, "hide_for", ["state:morning2"])
+	_daylit(["kit", "pass"], "state:morning2", ["marta_book", "receipts"])
 	var root := _show_node(["state:morning2"], kit as Node3D)
 	var pv: Node3D = b._geo
 	b._geo = root
@@ -1006,6 +990,64 @@ func _morning_frame() -> void:
 	root.add_child(mf)
 	b._geo = pv
 	_cu("scene_morning2", Vector3(-9.9, HF + 1.5, -62.2), Vector3(-8.4, HF + 1.05, -54.0), 60.0, ["kit", "pass"], "state:morning2")
+
+
+## A house room by day for a static frame `key`: its lamps out (lights and glowing shades), the parts `objs` put
+## away, the misty veils behind all windows (FACADE) off so that the daylight comes in.
+func _daylit(rids: Array, key: String, objs: Array) -> void:
+	for rid in rids:
+		var rn: Node = b.get_node("Geometry").get_node_or_null("Room_" + str(rid))
+		if rn == null:
+			continue
+		for c in _all_nodes(rn, []):
+			if c is Light3D:
+				_add_list_meta(c, "hide_for", [key])
+			elif c is GeometryInstance3D:
+				var mm = (c as GeometryInstance3D).material_override
+				if mm is BaseMaterial3D and (mm as BaseMaterial3D).emission_enabled:
+					_add_list_meta(c, "hide_for", [key])
+			if str(c.get_meta("obj_id", "")) in objs:
+				_add_list_meta(c, "hide_for", [key])
+	for c in _all_nodes(b.get_node("Geometry"), []):
+		if c is Node3D and c.has_meta("hide_for") and "FACADE" in c.get_meta("hide_for"):
+			_add_list_meta(c, "hide_for", [key])
+
+
+## Static frame «Обед» `scene_lunch` (2.2 п. 11, DLG-LUNCH-001…003): the dining room at noon, seen from Clara's
+## place at the east end (as the zone 4 supper): daylight from the west window, the lamps out, no place cards;
+## one place laid for Clara, the soup tureen and bread; Martha at the far end of the table. Key state:lunch.
+func _lunch_frame() -> void:
+	var din: Node = b.get_node("Geometry").get_node_or_null("Room_din")
+	if din == null:
+		return
+	var cards := []
+	for i in 6:
+		cards.append("place_card_%d" % (i + 1))
+	_daylit(["din", "hall", "pass"], "state:lunch", cards)
+	var root := _show_node(["state:lunch"], din as Node3D)
+	var pv: Node3D = b._geo
+	b._geo = root
+	var tc := Vector3(-9.8, HF, -75.1)
+	var top := tc.y + 0.77
+	var china := BO.IVORY.lightened(0.05)
+	var me := tc + Vector3(1.6, 0.0, 0.0)
+	b.cyl(Vector3(me.x, top, me.z), 0.13, 0.012, china, false, 20)                                             # Clara's plate
+	b.cyl(Vector3(me.x, top + 0.012, me.z), 0.09, 0.03, china.darkened(0.04), false, 20)                      # soup plate
+	b.cyl(Vector3(me.x, top + 0.034, me.z), 0.078, 0.012, Color("#C89A5A"), false, 16)                        # the soup
+	b.box(Vector3(me.x, top + 0.004, me.z - 0.2), Vector3(0.02, 0.006, 0.18), BO.IRON.lightened(0.5), 0.0, false)   # spoon
+	b.cyl(Vector3(me.x - 0.05, top, me.z + 0.22), 0.03, 0.13, Color("#C9D4D6"), false, 10)                    # glass
+	b.cyl(Vector3(tc.x + 0.6, top, tc.z), 0.15, 0.16, china, false, 20, 0.12)                                 # tureen
+	b.ellipsoid(Vector3(tc.x + 0.6, top + 0.19, tc.z), Vector3(0.12, 0.05, 0.12), china)
+	b.box(Vector3(tc.x + 0.1, top + 0.012, tc.z + 0.25), Vector3(0.3, 0.02, 0.18), BO.WALNUT.lightened(0.2), -10.0, false)
+	b.ellipsoid(Vector3(tc.x + 0.1, top + 0.06, tc.z + 0.25), Vector3(0.12, 0.05, 0.06), Color("#B87A3C"))    # bread
+	# noon daylight: a soft fill and the beam of the west window onto the table
+	b._omni(Vector3(-9.0, HF + 2.4, -75.1), Color("#F2EEE6"), 1.4, 11.0, false)
+	b._spot(Vector3(-14.6, HF + 2.2, -75.0), Vector3(-10.5, HF + 0.6, -75.4), Color("#FFF0DC"), 2.4, 30.0, true, 8.0)
+	var mf: Node3D = b.person("fig_martha", Vector3(-12.2, HF, -76.2), 100.0)
+	mf.get_parent().remove_child(mf)
+	root.add_child(mf)
+	b._geo = pv
+	_cu("scene_lunch", Vector3(-6.9, HF + 1.28, -75.1), Vector3(-11.8, HF + 0.85, -75.1), 50.0, ["din", "hall", "pass"], "state:lunch")
 
 
 ## Ida at the maze centre (EV-IDA-MAZE, 9.5, B11): a sprite at (12,5; −104,5) between the east and south guardians,

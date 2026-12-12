@@ -109,6 +109,15 @@ npcs:
       - { id: julian_gal, anchor: NPC-GAL-JULIAN, dialog: GALJUL, when: ev.EV-EVENING-1 }
     priority: 0
 
+  # --- зона 5 (slice-05-spec 2.2 п. 10, 9.5): Ида в центре лабиринта — только на время сцены после CHAP-03 (без касания)
+  - id: IDA
+    speaker: IDA
+    figure: fig_ida
+    placements: []
+    patches:                           # спрайт без касания (people_sprites ida_maze, tap: false) — как машина Марты
+      - { vp: VP-MAZE-C, id: ida_maze_scene, sprite: ida_maze, when: [seen.z5_ida_here, {not_flag: ev.EV-IDA-MAZE}] }
+    priority: 0
+
   # --- зона 4 (slice-04-spec 7.1): доктор после ужина — в гостиной; после CASE-02 + MAZE-01 уходит к себе
   - id: DOCTOR
     speaker: DOCTOR

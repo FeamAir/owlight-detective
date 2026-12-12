@@ -1565,12 +1565,13 @@ func enter_zone5() -> void:
 func _ida_scene() -> void:
 	var c := Zone5.ida_cfg(Game.data)
 	_busy = true
-	interrupt_line()
-	_sub_queue.clear()
-	scene = ScenePlayer.new().setup_frames([{"frame": str(c.get("frame", "cu_maze_statues_day")), "lines": c.get("lines", [])}], true)
-	_open(scene)
-	await scene.finished
-	scene = null
+	Game.state.set_flag("seen.z5_ida_here")          # her figure by the gap in the hedge (people_sprites ida_maze)
+	NpcLogic.refresh(Game.state)
+	_set_targets(Game.state.vp)
+	for p in NpcLogic.props(Game.state, Game.state.vp):
+		if str(p["npc"]) == "IDA":
+			pano.look_at_angles(float(p["sprite"]["yaw"]), 0.0)
+	await _play_scene(Array(c.get("lines", [])), true)
 	_busy = false
 	for g in Zone5.ida_done(Game.state):
 		_toast_given(g)

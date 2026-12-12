@@ -453,31 +453,55 @@ func _side_guardians() -> void:
 			_btn("↻", false, func() -> void: turn(s, 1), 100)]))
 
 
+## The part of cu_maze_top under the board: the chapel (top) to below the plaza (fractions of the picture).
+const TOP_CROP := Rect2(0.28, 0.0, 0.44, 1.0)
+
+
+## The top view itself (cu_maze_top, its crop) fitted into the board; the statues stand on their pedestals of the
+## picture (ValueLayers.TOP_PED), the column at ValueLayers.TOP_COL. Returns the rect of the whole picture on the board.
+func _guardians_pic() -> Rect2:
+	var tex: Texture2D = Game.data.texture("cu", "cu_maze_top")
+	var full := Vector2(1600, 720) if tex == null else Vector2(tex.get_size())
+	var crop := Rect2(TOP_CROP.position * full, TOP_CROP.size * full)
+	var k := minf(board.size.x / crop.size.x, board.size.y / crop.size.y)
+	var shown := Rect2((board.size - crop.size * k) / 2.0, crop.size * k)
+	if tex != null:
+		board.draw_texture_rect_region(tex, shown, crop)
+	return Rect2(shown.position - crop.position * k, full * k)
+
+
 func _draw_guardians() -> void:
-	var c := Vector2(minf(board.size.x, 640) / 2.0, minf(board.size.y, 600) / 2.0 + 10)
-	var d := minf(c.x, c.y) * 0.62
-	board.draw_circle(c, d * 0.32, STONE)                                     # the column of the sundial
+	var pic := _guardians_pic()
+	var at := func(f: Vector2) -> Vector2: return pic.position + f * pic.size
+	var ped_at := {}
+	for s in STATUE_DIR:
+		ped_at[s] = at.call(ValueLayers.TOP_PED[s])
+	var r := maxf(14.0, (Vector2(ped_at["E"]) - Vector2(ped_at["W"])).length() * 0.16)
+	var north := -PI / 2                                                    # the top view: the chapel is straight up
+	var col: Vector2 = at.call(ValueLayers.TOP_COL)
 	var words := Game.t("doc.maze.guards")
-	_txt(c + Vector2(-d * 0.9, d * 0.32 + 26), words, TXT - 4, UiKit.LAMP)  # the words round its base (v0.3)
-	board.draw_rect(Rect2(c + Vector2(-30, -d * 1.6), Vector2(60, 30)), BRASS_DARK)   # the way to the chapel, up
+	var fs := TXT - 6
+	var w := _font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	board.draw_string(_font, col + Vector2(-w / 2.0 + 1, r * 0.9 + 1), words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0, 0, 0, 0.7))
+	board.draw_string(_font, col + Vector2(-w / 2.0, r * 0.9), words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.LAMP)
 	var ped: Array = _v.get("pedestals", [])
 	var warm := Zone5Puzzles.maze02_warm(Game.data, _v, input["pos"])
 	if bool(_v.get("links_visible", false)):
 		for l in _v.get("links", []):                                       # the gears between linked pedestals
-			var a: Vector2 = c + STATUE_DIR[str(l[0])] * d
-			var b: Vector2 = c + STATUE_DIR[str(l[1])] * d
+			var a: Vector2 = ped_at[str(l[0])]
+			var b: Vector2 = ped_at[str(l[1])]
 			board.draw_line(a, b, BRASS, 3.0)
-			board.draw_arc((a + b) / 2.0, 14, 0, TAU, 12, BRASS, 4.0)
+			board.draw_arc((a + b) / 2.0, r * 0.35, 0, TAU, 12, BRASS, 4.0)
 	for i in Zone5Puzzles.STATUES.size():
 		var s := str(Zone5Puzzles.STATUES[i])
-		var p: Vector2 = c + STATUE_DIR[s] * d
-		board.draw_circle(p, 44, STONE)
+		var p: Vector2 = ped_at[s]
+		board.draw_circle(p, r, Color(STONE, 0.85))
 		var look := int(input["pos"].get(s, 0))
-		var ang := TAU * look / 8.0 - PI / 2                                  # 0 — north (up), clockwise
-		board.draw_line(p, p + Vector2(cos(ang), sin(ang)) * 58, UiKit.INK, 8.0)
-		board.draw_circle(p, 18, UiKit.WALNUT)
+		var ang := north + TAU * look / 8.0                                  # 0 — the chapel, clockwise
+		board.draw_line(p, p + Vector2(cos(ang), sin(ang)) * r * 1.35, UiKit.INK, maxf(3.0, r * 0.18))
+		board.draw_circle(p, r * 0.42, UiKit.WALNUT)
 		if i < ped.size():
-			_mark(p + Vector2(0, 0), 14, str(ped[i]), UiKit.INK, Color(1.0, 0.8, 0.4) if warm.has(s) else BRASS)
+			_mark(p, r * 0.33, str(ped[i]), UiKit.INK, Color(1.0, 0.8, 0.4) if warm.has(s) else BRASS)
 
 
 # ============================================================ MAZE-03 «Солнечные часы» (6.6)

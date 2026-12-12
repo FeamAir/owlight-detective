@@ -35,7 +35,8 @@ slice:
     IT-CLOCK-KEY: { consumed_by: PZ-WORK-02, layer: cipher_crank }
     IT-POKER: { repick: HS-POKER-AGAIN, consumed_by: PZ-WORK-06, layer: vice_poker }
   # Сцена с Идой (spec 2.2 п. 10, 9.5): после CHAP-03 — при переходе из часовни в центр лабиринта. Без выбора;
-  #   на каркасе — реплики поверх дневной панорамы (спрайт ida_maze — с росписью).
+  #   реплики поверх дневной панорамы, Ида — спрайт ida_maze@VP-MAZE-C у якоря NPC-MAZE-IDA (npcs.yaml IDA maze_scene,
+  #   флаг seen.z5_ida_here на время сцены).
   ida_scene:
     event: EV-IDA-MAZE
     requires: [solved.PZ-CHAP-03]

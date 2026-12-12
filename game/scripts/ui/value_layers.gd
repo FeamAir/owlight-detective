@@ -112,7 +112,7 @@ static func draw(ci: CanvasItem, asset: String, pic: Rect2, font: Font = null) -
 			_step_text(ci, pic, f, STEP_AT[asset], g.t("doc.chap.altar"))
 		"cu_maze_chapel_day":
 			if not g.state.gate_open("GT-P09"):
-				draw_lock(ci, pic, Zone5Puzzles.chap01_start(g.data, g.state.difficulty))
+				draw_lock(ci, pic, Zone5Puzzles.chap01_start(g.data, g.state.difficulty), _zone_rect(g.data, asset, "chapel_lock"))
 		"cu_work_cipher":
 			if g.state.is_solved("PZ-WORK-02"):          # the machine ran: the strip is printed (6.3 stage 2)
 				draw_strip(ci, pic, g.data.values("PZ-WORK-03", g.state.difficulty))
@@ -229,6 +229,14 @@ static func draw_painting_stars(ci: CanvasItem, pic: Rect2, v: Dictionary) -> vo
 
 
 # ------------------------------------------------------------ zone 5
+
+## A zone of world/cu_zones.yaml in fractions of the picture (Rect2() when there is none).
+static func _zone_rect(data: GameData, asset: String, zone: String) -> Rect2:
+	var z: Dictionary = data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get(zone, {})
+	if z.is_empty():
+		return Rect2()
+	return Rect2(float(z.get("x", 0)), float(z.get("y", 0)), float(z.get("w", 0)), float(z.get("h", 0)))
+
 
 static func _at(pic: Rect2, f: Vector2) -> Vector2:
 	return pic.position + f * pic.size
@@ -361,9 +369,12 @@ static func draw_strip(ci: CanvasItem, pic: Rect2, v: Dictionary) -> void:
 
 
 ## The chapel lock (6.7): three rings, the engraved «shadow» line up, the sign under it on each ring (values start).
-static func draw_lock(ci: CanvasItem, pic: Rect2, under_line: Array) -> void:
+static func draw_lock(ci: CanvasItem, pic: Rect2, under_line: Array, zone: Rect2 = Rect2()) -> void:
 	var c := _at(pic, LOCK_AT)
 	var r := LOCK_R * pic.size.y
+	if zone.size != Vector2.ZERO:                    # the render's zone (cu_zones chapel_lock) wins over the constant
+		c = _at(pic, zone.get_center())
+		r = zone.size.y * 0.5 * pic.size.y
 	ci.draw_line(c, c + Vector2(0, -r), Color(0.1, 0.08, 0.04, 0.7), 1.5)
 	for i in mini(under_line.size(), 3):
 		var rr := r * (0.35 + 0.3 * i)
