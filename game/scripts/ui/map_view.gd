@@ -217,6 +217,9 @@ func _draw_ink() -> void:
 		c.draw_polyline(pts + PackedVector2Array([cp]), Color(UiKit.INK, 0.7), 2.0)
 	var font := ThemeDB.fallback_font
 	var taken: Array = []          # label rects + marker boxes already used (labels must not cover each other)
+	# the compass in the corner (QA zone 5 r2 О-4: «Часовня · Вы здесь» went under it)
+	taken.append(Rect2(Vector2(r.end.x - 70.0, r.position.y + 70.0) - Vector2(62, 82), Vector2(124, 144)))
+	_draw_closed_chapel(r)
 	for vp_id in kn:
 		var mp := marker_pos(vp_id)
 		taken.append(Rect2(mp - Vector2(MARKER_R, MARKER_R), Vector2(MARKER_R, MARKER_R) * 2.0))
@@ -258,6 +261,33 @@ func _draw_ink() -> void:
 	_draw_compass(Vector2(r.end.x - 70.0, r.position.y + 70.0), hd)
 	if show_card:
 		_draw_card(r)
+
+
+## Zone 5 (slice-05-spec 4.3; QA r2 О-4): before GT-P09 the chapel on the «Сад» sheet is crossed out in pencil —
+## «закрыто»; once open, its roof in its own colours (map_overlays) and no hatching.
+func _draw_closed_chapel(r: Rect2) -> void:
+	if str(_page.get("page", "")) != "garden" or Game.state.has("gate.GT-P09") or _pvp("VP-CHAP-1").is_empty():
+		return
+	var c := _ink
+	var w_m := float(Array(_page.get("size_px", [720, 0]))[0]) / maxf(float(_page.get("frame_m", {}).get("px_per_m", 12)), 1.0)
+	var px_m := r.size.x / maxf(w_m, 1.0)
+	var half := Vector2(4.5, 6.0) * px_m                      # the chapel's footprint, about 9 × 12 m
+	var ctr := marker_pos("VP-CHAP-1") + Vector2(0, -4.0 * px_m)    # the viewpoint stands in its south part
+	var box := Rect2(ctr - half, half * 2.0)
+	c.draw_rect(box, Color(UiKit.INK, 0.25))
+	var col := Color(UiKit.INK, 0.8)
+	var step := 12.0
+	var x := box.position.x - box.size.y
+	while x < box.end.x:                                     # pencil hatching, clipped to the box
+		var a := Vector2(x, box.end.y)
+		var b := Vector2(x + box.size.y, box.position.y)
+		if a.x < box.position.x:
+			a = Vector2(box.position.x, box.end.y - (box.position.x - a.x))
+		if b.x > box.end.x:
+			b = Vector2(box.end.x, box.position.y + (b.x - box.end.x))
+		c.draw_line(a, b, col, 2.0)
+		x += step
+	c.draw_rect(box, UiKit.INK, false, 3.0)
 
 
 ## Compass of the gaze (N up): where Clara looks now.

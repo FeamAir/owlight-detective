@@ -68,7 +68,12 @@ func _build() -> void:
 	side = VBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	side.add_theme_constant_override("separation", 6)
-	scroll.add_child(side)
+	# the scroll bar keeps its own strip — never over the right column of buttons (QA zone 5 r2 О-3)
+	var pad := MarginContainer.new()
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_theme_constant_override("margin_right", int(TouchScroll.BAR) + 8)
+	scroll.add_child(pad)
+	pad.add_child(side)
 	info_label = UiKit.label("", UiKit.FONT_UI, UiKit.FOG)
 	info_label.autowrap_mode = TextServer.AUTOWRAP_WORD
 	var saved: Variant = Game.state.puzzle_progress.get(pz)
@@ -259,14 +264,26 @@ func _mark(c: Vector2, r: float, s: String, ink: Color = UiKit.INK, bg: Color = 
 	_mark_on(board, c, r, s, ink, bg)
 
 
+## A master's mark is a tile of its own shape — a round disc in a thick light ring, or a square tile in a thick light
+## frame — so «в круге» / «в квадрате» and the decoys of the sundial read at a glance on a phone (QA zone 5 r2 О-1, О-2).
 func _mark_on(ci: CanvasItem, c: Vector2, r: float, s: String, ink: Color = UiKit.INK, bg: Color = BRASS) -> void:
 	var parts := s.split("_")
-	SignDraw.draw(ci, parts[0], c, r, ink, bg)
-	if parts.size() > 1:
-		if parts[1] == "circle":
-			ci.draw_arc(c, r * 1.15, 0, TAU, 32, ink, maxf(2.0, r * 0.1))
-		else:
-			ci.draw_rect(Rect2(c - Vector2(r, r) * 1.15, Vector2(r, r) * 2.3), ink, false, maxf(2.0, r * 0.1))
+	if parts.size() < 2:
+		SignDraw.draw(ci, parts[0], c, r, ink, bg)
+		return
+	var big := r * 1.22
+	var fw := maxf(3.0, r * 0.22)
+	var frame := Color(0.97, 0.95, 0.88)
+	if parts[1] == "circle":
+		ci.draw_circle(c, big, bg)
+		ci.draw_arc(c, big - fw * 0.5, 0, TAU, 40, frame, fw)
+		ci.draw_arc(c, big, 0, TAU, 40, ink, 2.0)
+	else:
+		var sq := Rect2(c - Vector2(big, big), Vector2(big, big) * 2.0)
+		ci.draw_rect(sq, bg)
+		ci.draw_rect(sq.grow(-fw * 0.5), frame, false, fw)
+		ci.draw_rect(sq, ink, false, 2.0)
+	SignDraw.draw(ci, parts[0], c, r * 0.72, ink, bg)
 
 
 func _cycle(s: String, step: int) -> String:
@@ -290,7 +307,7 @@ func _side_turners(key: String) -> void:
 			_btn("▼", false, func() -> void:
 				input[key][idx] = _cycle(str(input[key][idx]), 1)
 				_save_progress(), 84)]))
-	var h := clampf(440.0 / maxf(arr.size(), 1) - 6.0, 56.0, 72.0)    # 6 wheels of the hard level fit without scrolling
+	var h := clampf(400.0 / maxf(arr.size(), 1) - 6.0, 54.0, 72.0)    # 6 wheels of the hard level fit without scrolling
 	for r in side.get_children():
 		if r is HBoxContainer:
 			(r.get_child(0) as Control).custom_minimum_size.x = 44
@@ -299,6 +316,15 @@ func _side_turners(key: String) -> void:
 			for b in r.get_children():
 				if b is Button:
 					b.custom_minimum_size.y = h
+					if h < 72.0:                             # the button's own text/margins must not keep it taller
+						b.add_theme_font_size_override("font_size", 24)
+						for st in ["normal", "hover", "pressed", "disabled"]:
+							var sb: StyleBox = b.get_theme_stylebox(st).duplicate()
+							sb.content_margin_top = 4
+							sb.content_margin_bottom = 4
+							b.add_theme_stylebox_override(st, sb)
+				elif b is Label:
+					b.add_theme_font_size_override("font_size", TXT - 4)
 
 
 func _items_in_bag() -> Array:
@@ -695,7 +721,7 @@ func _side_sundial() -> void:
 	# the drawer of plugs as pictures, 5 in a row (QA zone 5 r1 М-7: the words of the hard level's decoys ran off)
 	side.add_child(_sign_grid(left, 5, func(p: String) -> bool: return str(input.get("sel", "")) == p,
 		func(p: String) -> void:
-			input["sel"] = "" if str(input.get("sel", "")) == p else p, Vector2(104, 84)))
+			input["sel"] = "" if str(input.get("sel", "")) == p else p, Vector2(100, 84)))
 	if str(input.get("sel", "")) != "":
 		side.add_child(_row_label(_sign_name(str(input["sel"]))))
 
@@ -736,8 +762,8 @@ func _draw_sundial() -> void:
 				var p := c + Vector2(cos(a2), sin(a2)) * rr
 				var lit := k == shadow and bool(_v.get("glint_on_shadow", false))
 				var sz := clampf(rr * 0.3, 16.0, 24.0)
-				if k == shadow and in_socket:
-					board.draw_arc(p, sz * 1.3, 0, TAU, 24, Color(0.1, 0.07, 0.03), 3.0)   # under the shadow
+				if lit and in_socket:                                 # easy only (6.6; QA r2 О-5): the signs under the shadow
+					board.draw_arc(p, sz * 1.3, 0, TAU, 24, Color(0.1, 0.07, 0.03), 3.0)
 				_mark(p, sz, str(arr[k]), UiKit.INK, Color(1.0, 0.85, 0.5) if lit else BRASS)
 	if in_socket:
 		board.draw_rect(Rect2(c - Vector2(8, 8), Vector2(16, 16)), BRASS_DARK)
@@ -953,7 +979,7 @@ func _side_memorial() -> void:
 	side.add_child(_sign_grid(opts, 4 if opts.size() <= 4 else 8, func(m: String) -> bool: return str(input["mark"]) == m,
 		func(m: String) -> void:
 			input["mark"] = m
-			_save_progress(), Vector2(62, 72) if opts.size() > 4 else Vector2(120, 88)))
+			_save_progress(), Vector2(60, 72) if opts.size() > 4 else Vector2(120, 88)))
 	if str(input["mark"]) != "":
 		side.add_child(_row_label(_sign_name(str(input["mark"]))))
 

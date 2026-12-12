@@ -121,6 +121,15 @@ func _solve_at(ex: Node, hs: String, pz: String, wrong: Callable) -> void:
 	await _solve(ex, pz, wrong)       # on the screen the tap opened
 
 
+## The map over the place (its sheet), a shot, closed again.
+func _map_shot(ex: Node, name: String) -> void:
+	await _close_all(ex)
+	ex.open_map()
+	await _frames(4)
+	await _shot(name)
+	await _close_all(ex)
+
+
 func _answer(pz: String) -> Variant:
 	return Zone5Puzzles.solution(_g.data, pz, _lvl)
 
@@ -358,9 +367,11 @@ func _maze(ex: Node, statues: bool) -> void:
 	await _solve_cu(ex, "HS-MAZE-DIAL", "PZ-MAZE-03")
 	_expect(_g.state.clues.has("CL-CHAPEL-CODE") and _g.state.has(Zone5.GNOMON_SET), "the sundial: the chapel code")
 	_expect(_g.state.has(Zone5.STATUES_DONE), "Q-STATUES closes")
+	await _map_shot(ex, "map_before_chapel")          # QA zone 5 r2 О-4: the closed chapel crossed out
 	await _solve_cu(ex, "HS-MAZE-CHAPEL", "PZ-CHAP-01")
 	_expect(_g.state.gate_open("GT-P09") and _g.state.vp == "VP-CHAP-1", "the chapel opens (%s)" % _g.state.vp)
 	await _shot("chapel")
+	await _map_shot(ex, "map_chapel_open")
 	await _solve_cu(ex, "HS-CHAP-ALTAR", "PZ-CHAP-02")
 	_expect(_g.state.clues.has("CL-SLAB-ORDER"), "CL-SLAB-ORDER")
 	await _solve_cu(ex, "HS-CHAP-SLABS", "PZ-CHAP-03")

@@ -299,7 +299,7 @@ static func draw_dial(ci: CanvasItem, pic: Rect2, data: GameData, st: GameState)
 			for k in mini(arr.size(), 8):
 				var lit := k == int(shadow) and bool(v.get("glint_on_shadow", false))
 				var at := _dial_pt(pic, float(k), DIAL_RINGS[ri])
-				if k == int(shadow):
+				if lit:                                   # easy only (spec 6.6; QA zone 5 r2 О-5)
 					ci.draw_arc(at, r * 1.05, 0, TAU, 24, Color(0.1, 0.07, 0.03), maxf(1.5, r * 0.12))   # under the shadow
 				SignDraw.draw(ci, str(arr[k]), at, r * 0.8, ink, Color(1.0, 0.86, 0.5) if lit else BRASS)
 
