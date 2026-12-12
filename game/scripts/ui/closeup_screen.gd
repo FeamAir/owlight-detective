@@ -162,6 +162,10 @@ func _place_plan() -> void:
 		return
 	var a := pic_point(Vector2(float(z["x"]), float(z["y"])))
 	var b := pic_point(Vector2(float(z["x"]) + float(z["w"]), float(z["y"]) + float(z["h"])))
+	# QA release-v14 С-5: between the subtitle strip at the top (explore_screen: 8 + BIG_TAP) and the bottom row of
+	#   buttons («Назад», «Проложить путь») — the plan shrinks (keeping its aspect) instead of going under them
+	a.y = maxf(a.y, 8.0 + UiKit.BIG_TAP + 12.0)
+	b.y = minf(b.y, size.y - 24.0 - UiKit.BIG_TAP - 12.0)
 	_plan.position = a
 	_plan.size = b - a
 
@@ -382,87 +386,6 @@ func _draw_plate(pl: Dictionary) -> void:
 	_layer.draw_string(font, Vector2(pr.position.x, base), txt, HORIZONTAL_ALIGNMENT_CENTER, pr.size.x, fs, Color("#2A1E14"))
 
 
-## Tarn's portrait (slice-03-spec 5.2, QA zone3-paint-r1 С4): the date in the lower right corner of the canvas — a value
-## layer (values PZ-MUS-02.all.veronica_year, digits ≥ 18 sp) — and the fixed plaque under the frame, gal.plaque.tarn
-## (a text layer per language, no years). Places measured on assets/cu/cu_gal_tarn.jpg (fractions of 1600×720; when the
-## artist repaints the close-up they move with it).
-const TARN_DATE_AT := Vector2(0.612, 0.668)       # the baseline end of the date, inside the canvas corner
-const TARN_PLAQUE := Rect2(0.4675, 0.775, 0.0725, 0.0486)
-
-
-func _draw_tarn_portrait(font: Font) -> void:
-	draw_tarn_layers(_layer, pic_rect(), font, tarn_year(), Game.t("gal.plaque.tarn"))
-
-
-## The canvas date: Veronica's birth year (values PZ-MUS-02, slice-03 texts 9).
-static func tarn_year() -> String:
-	var g: Node = Engine.get_main_loop().root.get_node("Game")
-	var y: Variant = g.data.values("PZ-MUS-02", g.state.difficulty).get("veronica_year", "")
-	return str(int(y)) if y is float or y is int else str(y)      # values come as floats from JSON: «1893», not «1893.0»
-
-
-## cu_jul_stand: the open score on the stand (slice_03.yaml value_layers score_marks / metal_marks; texts DLG-JULR-003
-## «часть тактов обведена, рядом пиковая масть», DLG-JULR-006 «над нотами цветные точки»). The pages are quads in
-## picture fractions (the painted frame of 2026-12-12); a bar b sits on staff (b − 1) % 8 of the right page. Julian's
-## pencil rings with ♠ — the spade bars; on hard the teacher's red rings too; the coloured dots of the phrase above the
-## first staff of the left page (coffee on the smudged ones). The full score with numbers is on the puzzle screen.
-const STAND_RIGHT := [Vector2(0.503, 0.215), Vector2(0.678, 0.208), Vector2(0.466, 0.722), Vector2(0.644, 0.764)]
-const STAND_LEFT := [Vector2(0.375, 0.222), Vector2(0.494, 0.215), Vector2(0.325, 0.715), Vector2(0.459, 0.722)]
-const STAND_STAVES := [0.16, 0.28, 0.37, 0.46, 0.59, 0.67, 0.74, 0.87]
-
-
-static func _quad(q: Array, u: float, v: float) -> Vector2:
-	return (q[0] as Vector2).lerp(q[1], u).lerp((q[2] as Vector2).lerp(q[3], u), v)
-
-
-static func draw_score_marks(ci: CanvasItem, pic: Rect2, v1: Dictionary, v2: Dictionary) -> void:
-	var at := func(q: Array, u: float, v: float) -> Vector2: return pic.position + _quad(q, u, v) * pic.size
-	var r := pic.size.y * 0.03
-	var pencil := Color(0.22, 0.2, 0.2, 0.9)
-	for b in Array(v1.get("spades", [])):
-		var c: Vector2 = at.call(STAND_RIGHT, 0.5, STAND_STAVES[(int(b) - 1) % 8])
-		ci.draw_arc(c, r * 1.6, 0, TAU, 28, pencil, maxf(2.0, r * 0.18))
-		_spade_at(ci, c + Vector2(r * 2.6, 0), r * 0.7, pencil)
-	for b in Array(v1.get("teacher_circles", [])):
-		var c2: Vector2 = at.call(STAND_RIGHT, 0.3, STAND_STAVES[(int(b) - 1) % 8])
-		ci.draw_arc(c2, r * 1.6, 0, TAU, 28, Color(0.75, 0.15, 0.12), maxf(2.0, r * 0.18))
-	var phrase: Array = v2.get("phrase", [])
-	var smudged: Array = Array(v2.get("smudged", [])).map(func(x: Variant) -> int: return int(x))
-	for i in phrase.size():
-		var d: Vector2 = at.call(STAND_LEFT, 0.12 + 0.8 * (i + 0.5) / phrase.size(), 0.07)
-		if smudged.has(i + 1):
-			ci.draw_circle(d, r * 0.9, Color(0.4, 0.25, 0.12, 0.85))        # coffee
-		else:
-			ci.draw_circle(d, r * 0.5, Zone3PuzzleScreen.METAL_COLOR.get(str(phrase[i]), Color.WHITE))
-			ci.draw_arc(d, r * 0.5, 0, TAU, 16, pencil, 1.5)
-
-
-static func _spade_at(ci: CanvasItem, c: Vector2, r: float, col: Color) -> void:
-	ci.draw_circle(c + Vector2(-r * 0.45, r * 0.1), r * 0.5, col)
-	ci.draw_circle(c + Vector2(r * 0.45, r * 0.1), r * 0.5, col)
-	ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.95, 0), c + Vector2(0, -r * 1.1), c + Vector2(r * 0.95, 0)]), col)
-	ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, r * 0.2), c + Vector2(-r * 0.4, r * 1.0), c + Vector2(r * 0.4, r * 1.0)]), col)
-
-
-## The date and the plaque over the picture shown in pic (screen rect of the whole 1600×720 picture) — the close-up and
-## the snapshot SNAP-GAL-TARN in the notebook draw the same.
-static func draw_tarn_layers(ci: CanvasItem, pic: Rect2, font: Font, year: String, txt: String) -> void:
-	var fs := maxi(UiKit.FONT_UI, int(pic.size.y * 0.04))      # ≥16sp (QA C4)
-	var end := pic.position + TARN_DATE_AT * pic.size
-	var w := font.get_string_size(year, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	ci.draw_string(font, Vector2(end.x - w, end.y), year, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#C9A86A"))
-	# the plaque: grown round its text when the painted plate is too small to hold it at a readable size
-	var pfs := UiKit.FONT_UI
-	var tsz := font.get_multiline_string_size(txt, HORIZONTAL_ALIGNMENT_CENTER, -1, pfs)
-	var r := Rect2(pic.position + TARN_PLAQUE.position * pic.size, TARN_PLAQUE.size * pic.size)
-	var sz := Vector2(maxf(r.size.x, tsz.x + pfs), maxf(r.size.y, tsz.y + pfs * 0.4))
-	var pr := Rect2(Vector2(r.get_center().x - sz.x * 0.5, r.position.y), sz)   # grows down, off the canvas
-	ci.draw_rect(pr, Color("#B08A3E"))
-	ci.draw_rect(pr, Color("#5A4420"), false, 2.0)
-	ci.draw_multiline_string(font, Vector2(pr.position.x, pr.position.y + pfs * 0.2 + font.get_ascent(pfs)), txt,
-		HORIZONTAL_ALIGNMENT_CENTER, pr.size.x, pfs, -1, Color("#2A1E14"))
-
-
 func _zone_rect(zone: String) -> Rect2:
 	var z: Dictionary = Game.data.raw.get("cu_zones", {}).get(asset, {}).get("zones", {}).get(zone, {})
 	if z.is_empty():
@@ -521,11 +444,9 @@ func _draw_layer() -> void:
 		_draw_plate(pl)
 	if asset == "cu_liv_album":
 		_draw_album()
-	if asset == "cu_gal_tarn":
-		_draw_tarn_portrait(font)
-	if asset == "cu_jul_stand":
-		draw_score_marks(_layer, pic_rect(), Game.data.values("PZ-JUL-01", Game.state.difficulty),
-			Game.data.values("PZ-JUL-02", Game.state.difficulty))
+	# value layers over the painted picture (the stand's marks, Tarn's date and plaque) — shared with the item card and
+	#   the notebook snapshot (QA release-v14 К-3)
+	ValueLayers.draw(_layer, asset, pic_rect(), font)
 	# Tarn's desk, first look (owner note 18, QA C7): every thing has its name until it was looked at
 	if asset == "cu_study_desk":
 		for ch in children():

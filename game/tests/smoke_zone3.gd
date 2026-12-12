@@ -81,6 +81,36 @@ func _quiet(ex: Node) -> void:
 	await _frames(2)
 
 
+## QA release-v14 К-3: every window that shows a picture with value layers (ValueLayers.ASSETS) draws them — the item
+## card of a tap and the notebook snapshot (the close-up draws them in its own layer). Shots: each of them.
+func _value_layers_everywhere(ex: Node) -> void:
+	var vl: GDScript = load("res://scripts/ui/value_layers.gd")       # by path: -s scripts compile before the autoloads
+	var assets: Array = vl.get_script_constant_map()["ASSETS"]
+	var seen := {}
+	for hs: String in _g.data.raw.get("hotspots", {}):
+		var a := str(_g.data.item_card(hs).get("asset", ""))
+		if a in assets:
+			await _close_all(ex)
+			var card: Node = ex.open_item_card(hs)
+			await _frames(4)
+			_expect(card != null and card.find_child("ValueLayer", true, false) != null, "item card %s (%s) draws its value layers" % [hs, a])
+			await _shot("card_" + hs)
+			seen[a] = true
+	for sn: String in _g.data.raw.get("snapshots", {}):
+		var a2 := str(_g.data.snapshot(sn).get("asset", ""))
+		if a2 in assets:
+			await _close_all(ex)
+			var v: Node = load("res://scripts/ui/snapshot_view.gd").new().setup(sn)
+			ex._open(v)
+			await _frames(4)
+			_expect(v.find_child("ValueLayer", true, false) != null, "snapshot %s (%s) draws its value layers" % [sn, a2])
+			await _shot("snap_" + sn)
+			seen[a2] = true
+	await _close_all(ex)
+	for a3 in assets:
+		_expect(seen.has(a3), "value layers of %s are shown by some card or snapshot" % a3)
+
+
 func _move(ex: Node, vp: String) -> void:
 	await _close_all(ex)
 	await _quiet(ex)
@@ -308,14 +338,7 @@ func _zone3(lvl: String) -> void:
 	await _move(ex, "VP-HALL-1")
 	await _move(ex, "VP-GAL-1")
 	await _shot("gallery")
-	if shots_dir != "":
-		# QA zone3-paint-r1 С4: the snapshot of Tarn's portrait carries the canvas date and the plaque
-		ex._open(load("res://scripts/ui/snapshot_view.gd").new().setup("SNAP-GAL-TARN"))   # by path: -s scripts compile before the autoloads
-		await _shot("snap_tarn")
-		await _close_all(ex)
-		ex._open(load("res://scripts/ui/snapshot_view.gd").new().setup("SNAP-JUL-SCORE"))
-		await _shot("snap_jul_score")
-		await _close_all(ex)
+	await _value_layers_everywhere(ex)
 	await _tap_hs(ex, "HS-GAL-BOX")
 	await _close_all(ex)
 	await _solve_at(ex, "HS-GAL-WALL", "PZ-GAL-01", Callable())

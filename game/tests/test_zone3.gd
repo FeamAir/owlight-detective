@@ -364,3 +364,28 @@ func test_z2_before_board_start_has_the_cup() -> void:
 				st.give(g)
 			check(st.clues.has("CL-STUDY-CUP"), "%s z2_before_board: CL-STUDY-CUP" % list)
 			check(st.requirements_met(data.node("PZ-DIN-01")), "%s z2_before_board: DIN-01 opens" % list)
+
+
+## QA release-v14 С-7 / С-8: every bar of every level has its own place on the stand (rings and ♠ never overlap, bar
+## 9 is not on bar 1's place), in reading order; Tarn's plaque stays within the frame's width and inside the picture.
+func test_value_layer_places() -> void:
+	var pic := Rect2(0, 0, 1600, 720)
+	var r := ValueLayers.BAR_RING * pic.size.y
+	for lvl in ["easy", "normal", "hard"]:
+		if true:
+			var v := data.values("PZ-JUL-01", lvl)
+			var n := int(v.get("bars", 0))
+			check(n <= ValueLayers.STAND_ROWS.size() * ValueLayers.STAND_COLS.size(), "%s: %d bars fit the stand" % [lvl, n])
+			var pts: Array = []
+			for b in range(1, n + 1):
+				pts.append(ValueLayers.bar_slot(b) * pic.size)
+			for i in pts.size():
+				for j in range(i + 1, pts.size()):
+					check((pts[i] as Vector2).distance_to(pts[j]) > 2.4 * r, "%s: bars %d and %d apart" % [lvl, i + 1, j + 1])
+					var later_lower: bool = (pts[j] as Vector2).y > (pts[i] as Vector2).y + r or \
+						(absf((pts[j] as Vector2).y - (pts[i] as Vector2).y) < r and (pts[j] as Vector2).x > (pts[i] as Vector2).x)
+					check(later_lower, "%s: bar %d reads after bar %d" % [lvl, j + 1, i + 1])
+	for w in [1600.0, 880.0, 705.0]:
+		var p := Rect2(0, 0, w, w * 0.45)
+		var pr: Rect2 = ValueLayers.tarn_plaque_rect(p, ThemeDB.fallback_font, "Аврелий Тарн\nПисан в год, когда родилась дочь")[0]
+		check(pr.size.x <= ValueLayers.TARN_FRAME.size.x * w + 0.5 and pr.end.y <= p.end.y, "plaque within the frame at %d: %s" % [w, pr])

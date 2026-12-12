@@ -457,6 +457,7 @@ func finish(title_key: String = "pz.solved_generic") -> void:
 	if items.is_empty() and reads.is_empty():
 		_finish_card(title_key)
 		return
+	hide_card()        # QA release-v14 Н-5: the last mistake's card («Неверно…») must not show through the reading
 	if _action:
 		_action.visible = false
 	if _back:

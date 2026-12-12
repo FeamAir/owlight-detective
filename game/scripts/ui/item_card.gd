@@ -16,6 +16,7 @@ var _src: PanoramaView                  # live card: the panorama of the screen 
 var _frame: Panel
 var _pic: TextureRect
 var _live: PanoramaView
+var _values: Control                   # ValueLayers over _pic (same rect)
 var _aspect := 1.0
 var _closing := false
 
@@ -73,6 +74,11 @@ func _ready() -> void:
 		if _pic.texture != null:
 			var ts := _pic.texture.get_size()
 			_aspect = ts.x / maxf(ts.y, 1.0)
+			# the picture's value layers (QA release-v14 К-3: the stand's marks, Tarn's date and plaque on the card too)
+			var asset := str(card.get("asset", ""))
+			if ValueLayers.has_layer(asset):
+				_values = ValueLayers.overlay(asset, ts)
+				_frame.add_child(_values)
 	add_back_button()
 	resized.connect(_layout)
 	_layout()
@@ -100,7 +106,7 @@ func _layout() -> void:
 	_frame.position = Vector2((size.x - _frame.size.x) * 0.5, top + (max_h - h) * 0.5)
 	_frame.pivot_offset = _frame.size * 0.5
 	var inner := Rect2(Vector2(FRAME, FRAME), Vector2(w, h))
-	for c: Control in [_pic, _live]:
+	for c: Control in [_pic, _live, _values]:
 		if c != null:
 			c.position = inner.position
 			c.size = inner.size

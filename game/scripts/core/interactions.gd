@@ -439,6 +439,11 @@ static func door_badges(st: GameState, vp_id: String) -> Array:
 			var has_mark := false                   # the exit mark of the same door already shows its «?» (QA N4)
 			for ex in st.data.viewpoint(vp_id).get("exits", []):
 				has_mark = has_mark or str(ex.get("to", "")) == to
+			# … and so does the door's own mark (mark / mark_when once open): one sign, the doorway stays in view
+			#   (QA release-v14 С-2, Н-3, Н-4: the «?» badge sat on the passage mark over the open door)
+			var own_mw: Dictionary = hs.get("mark_when", {})
+			has_mark = has_mark or not (hs.get("mark", {}) as Dictionary).is_empty() \
+				or (not own_mw.is_empty() and st.has(str(own_mw.get("when", ""))))
 			if to != "" and not st.has("vp." + to) and not has_mark:
 				kind = "unvisited"
 		if kind == "":

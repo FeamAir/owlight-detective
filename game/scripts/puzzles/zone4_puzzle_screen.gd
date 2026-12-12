@@ -509,11 +509,15 @@ func _draw_torn_notes() -> void:
 	for si in 2:
 		var sheet := "a" if si == 0 else "b"
 		var o := Vector2(20 + si * (sheet_w + 40), 40)
-		board.draw_rect(Rect2(o - Vector2(6, 6), Vector2(sheet_w + 12, g.y * sz + 12)), Color(0.16, 0.13, 0.1, 0.85))
+		# QA release-v14 Н-5: the sheet — where the pieces go — stands out on every level (a light paper ground and a
+		#   brass edge); the cells are drawn only where the level gives the outline (easy)
+		var sheet_r := Rect2(o - Vector2(6, 6), Vector2(sheet_w + 12, g.y * sz + 12))
+		board.draw_rect(sheet_r, Color(0.36, 0.31, 0.24, 0.95))
+		board.draw_rect(sheet_r, UiKit.BRASS, false, 3.0)
 		for s in g.x * g.y:
 			var at := o + Vector2((s % g.x) * sz, (s / g.x) * sz)
 			if bool(_v.get("outline", false)):
-				board.draw_rect(Rect2(at, Vector2(sz, sz)), Color(1, 1, 1, 0.25), false, 2.0)
+				board.draw_rect(Rect2(at, Vector2(sz, sz)), Color(1, 1, 1, 0.35), false, 2.0)
 			var p := _piece_at(sheet, s)
 			if p != "":
 				var pl: Dictionary = input["placed"][p]
