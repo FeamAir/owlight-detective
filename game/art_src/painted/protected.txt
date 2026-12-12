@@ -16,6 +16,31 @@ assets/map/map_grounds.jpg*
 # and their touch zones: an entry of cu_zones.yaml follows its painted picture, not a moved blockout part
 assets/cu/*.jpg*
 !assets/cu/photo_*
+
+# zone 5 blockout outputs, NOT painted yet: the blockout render must still update them (slice-05 14.3a). One asset per
+# line, each one built by art_src/blockout_zone5.gd (tools/test_render_guard.py checks it). Remove the line when the
+# artist paints the file (снять, когда художник распишет).
+!assets/pano/pan_work_yard_day.jpg*
+!assets/pano/pan_work_n1_day.jpg*
+!assets/pano/pan_chap_n1_day.jpg*
+!assets/pano/pan_gard_n1_day.jpg*
+!assets/pano/pan_maze_c_day.jpg*
+!assets/cu/cu_work_door.jpg*
+!assets/cu/cu_work_vice.jpg*
+!assets/cu/cu_work_bench.jpg*
+!assets/cu/cu_work_cipher.jpg*
+!assets/cu/cu_work_automaton.jpg*
+!assets/cu/cu_work_drive.jpg*
+!assets/cu/cu_maze_dial_day.jpg*
+!assets/cu/cu_maze_statues_day.jpg*
+!assets/cu/cu_maze_chapel_day.jpg*
+!assets/cu/cu_maze_top.jpg*
+!assets/cu/cu_chap_altar_glass.jpg*
+!assets/cu/cu_chap_glass.jpg*
+!assets/cu/cu_chap_slabs.jpg*
+!assets/cu/cu_chap_board.jpg*
+!assets/cu/scene_morning2.jpg*
+!assets/cu/scene_lunch.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand

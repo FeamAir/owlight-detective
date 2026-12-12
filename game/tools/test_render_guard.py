@@ -138,5 +138,36 @@ class Repository(unittest.TestCase):
             self.assertIn("--if-stale", (TOOLS / "build_apk.sh").read_text(encoding="utf-8"))
 
 
+
+class UnpaintedExclusions(unittest.TestCase):
+    """protected.txt takes some blockout outputs back out (`!`): photo_* (made from the blockout) and the zone 5
+    blockout files not painted yet. None of them may be a painted file: each names ONE asset, built by the blockout
+    (zone 5: art_src/blockout_zone5.gd), and has no painted source in art_src/painted/ or art_src/painted/cu/."""
+
+    def test_no_painted_file_is_taken_out(self):
+        rl = rg.rules()
+        z5 = (GAME / "art_src" / "blockout_zone5.gd").read_text(encoding="utf-8")
+        painted = {p.stem for p in (GAME / "art_src" / "painted").glob("*.jpg")}
+        painted |= {p.stem for p in (GAME / "art_src" / "painted" / "cu").glob("*.jpg")}
+        n = 0
+        for inc, pat in rl:
+            if inc or pat == "assets/cu/photo_*":
+                continue
+            m = re.fullmatch(r"assets/(pano|cu)/([a-z0-9_]+)\.jpg\*", pat)
+            self.assertIsNotNone(m, f"protected.txt !{pat}: one asset per line (assets/pano|cu/<name>.jpg*)")
+            name = m.group(2)
+            self.assertIn(f'"{name}"', z5, f"!{pat}: not a zone 5 blockout output (art_src/blockout_zone5.gd)")
+            self.assertNotIn(name, painted, f"!{pat}: painted (art_src/painted) — take the line out of protected.txt")
+            jpg = GAME / "assets" / m.group(1) / f"{name}.jpg"
+            if jpg.exists():
+                self.assertFalse(rg.is_protected(f"assets/{m.group(1)}/{name}.jpg", rl), pat)
+            n += 1
+        self.assertGreater(n, 0)
+        # the painted zone 4 dusk / night pictures of the same places stay protected
+        for rel in ("assets/pano/pan_gard_n1_dusk.jpg", "assets/cu/cu_maze_dial.jpg", "assets/cu/scene_supper.jpg"):
+            if (GAME / rel).exists():
+                self.assertTrue(rg.is_protected(rel, rl), rel)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
