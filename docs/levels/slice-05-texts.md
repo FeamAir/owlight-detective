@@ -1,6 +1,6 @@
 # Зона 5 «Утро дня 2: мастерская, солнечные часы, часовня» — тексты RU/EN
 
-Статус: **v0.1 (12.12.2026), сценарист, черновик.** Работа по `docs/levels/slice-05-spec.md` **v0.1** и решению директора 59 (`docs/00-brief.md`). Механика, ID узлов и значения берутся из spec. Если ID здесь и в spec разойдутся, ID берётся из spec, а текст отсюда. Новые ID перечислены в разделе 12.
+Статус: **v0.2 (12.12.2026), сценарист, черновик.** v0.2 — по spec **v0.3**: строка чтения тени убрана; `DLG-MAZE-112`, `-114`, `LOGIC-MAZE-03`, `LOGIC-CHAP-01` — под три кольца; замок часовни — `DLG-MAZE-114`, сова у черты — `DLG-MAZE-113`; EN `WORK0-001` "discs"; документы `DOC-MAZE-GUARDS`, `DOC-CHAP-ALTAR`, `DOC-WORK-OWL`; раздел 13 — запрещённые слова для проверки сборки. v0.1 написана по `docs/levels/slice-05-spec.md` **v0.1** и решению директора 59 (`docs/00-brief.md`). Механика, ID узлов и значения берутся из spec. Если ID здесь и в spec разойдутся, ID берётся из spec, а текст отсюда. Новые ID перечислены в разделе 12.
 Опоры:
 - библия **v6.8**: 4 — Ида, Вельд; 5 — утро дня 2; 6.1; 6.2; 6.7 — F4; 7.2 — П09, П10, П25; 7.4 — локации 14, 16, 18; 9.1; 10; 13.1; 13.6; 13.10;
 - `docs/story/dialogue-style.md`;
@@ -116,7 +116,7 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 
 | ID | Контекст | RU | EN | Заметка |
 |---|---|---|---|---|
-| DLG-WORK0-001 | первый приход · thoughtful | «Мастерская прижалась к крылу, низкая, под одним скатом. На двери — латунная пластина с дисками.» | "The workshop huddles against the wing, low, under a single slope of roof. On the door, a brass plate with dials." | |
+| DLG-WORK0-001 | первый приход · thoughtful | «Мастерская прижалась к крылу, низкая, под одним скатом. На двери — латунная пластина с дисками.» | "The workshop huddles against the wing, low, under a single slope of roof. On the door, a brass plate with discs." | v0.2: "discs", не "dials" (не путать с циферблатами `WORK-03`) |
 | DLG-WORK0-002 | крупный план двери · calm | «Четыре диска, на каждом знаки. Над ними — сова в круге.» | "Four discs, signs on each. Above them, an owl in a circle." | новый ID; метка Тарна — без толкования |
 | DLG-WORK0-003 | диски без `CL-WORKSHOP-SIGNS` · thoughtful | «Знаки… Где-то я уже видела их столбиком. В библиотеке?» | "Signs… I've seen them somewhere, stacked in a column. In the library?" | |
 | DLG-WORK0-010 | окно секретаря · calm | «Окно кабинета секретаря. Штора задёрнута — Феликс любит тишину.» | "The secretary's study window. The curtain's drawn — Felix likes his quiet." | единственное имя Феликса в зоне: принадлежность комнаты, без вывода (spec 9.2) |
@@ -158,10 +158,10 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | DLG-MAZE-101 | после `MAZE-02` · surprised | «Щелчок — и в колонне часов открылась дверца. Там стержень!» | "A click — and a little door opens in the sundial's column. The rod is inside!" | |
 | DLG-MAZE-103 | после `MAZE-02`, если запасной уже взят · smile | «Стержень, а рядом жестянка. Тарн и здесь оставил что-то сверх нужного.» | "The rod, and a tin beside it. Even here Tarn left something extra." | новый ID; → `DOC-MAZE-BONUS` |
 | DLG-MAZE-110 | часы без стержня · thoughtful | «Гнездо пустое. Без стержня нет тени.» | "The socket's empty. No rod, no shadow." | |
-| DLG-MAZE-111 | стержень вставлен · surprised | «Встал как влитой. Под кольцом щёлкнуло — выдвинулся ящичек с латунными пробками.» | "It fits like a glove. Something clicks under the ring — a little drawer of brass plugs slides out." | |
+| DLG-MAZE-111 | стержень вставлен · surprised | «Встал как влитой. Под ободом щёлкнуло — выдвинулся ящичек с латунными пробками.» | "It fits like a glove. Something clicks under the rim — a little drawer of brass plugs slides out." | |
 | DLG-MAZE-113 | Л, сова у полуденной черты · calm | «У полуденной черты выгравирована маленькая сова.» | "A tiny owl is engraved by the noon line." | новый ID; `.easy.owl_mark_at_noon` |
-| DLG-MAZE-112 | после «Закрепить» · thoughtful | «Кольцо заперлось. Теперь тень читается.» | "The ring locks. Now the shadow can be read." | этап 3 — чтение без проверки |
-| DLG-MAZE-114 | после `CL-CHAPEL-CODE` · calm | «Три знака по тени. Дверь часовни как раз с тремя дисками.» | "Three signs from the shadow. And the chapel door has exactly three discs." | новый ID; «три» — сюжетно (дисков 3 на всех уровнях) |
+| DLG-MAZE-112 | после «Закрепить», крышка ушла (этап 3) · surprised | «Кольцо заперлось, крышка ушла под обод — под ней ещё два кольца знаков. Тень легла поперёк всех трёх.» | "The ring locks, and the cover slides away under the rim — two more rings of signs beneath. The shadow lies across all three." | v0.2 (spec v0.3 9.3) |
+| DLG-MAZE-114 | после `CL-CHAPEL-CODE` или первый взгляд на замок часовни · thoughtful | «Под тенью — по знаку в каждом кольце. А на двери часовни три кольца, как на часах.» | "Under the shadow, one sign in each ring. And the chapel door has three rings, just like the dial." | v0.2: замок часовни — копия циферблата; «три» — сюжет (колец 3 на всех уровнях) |
 
 ---
 
@@ -232,18 +232,17 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | doc.work.note | записка Тарна, 7 октября | Ленту я заправил.\nСтанок говорит моим шифром — вы его уже знаете.\nЧто он скажет, пробейте на бланке: это для шкафа.\nА. Т. | I have loaded the tape.\nThe machine speaks my cipher — you already know it.\nWhatever it says, punch it on the card: it is for the cabinet.\nA. T. | «вы»; способа нет (библия 13.10) |
 | doc.work.strip.title | `DOC-WORK-STRIP` / `SNAP-WORK-STRIP` | Полоска со станка | The strip from the machine | рисунок без слов, values `PZ-WORK-03.<lvl>.strip` |
 | doc.work.drive.title | `SNAP-WORK-DRIVE` | Чертёж привода автомата | Drawing of the automaton's drive | числа шестерён — слой зоны 6 |
-| doc.work.owl.title | эскиз в ящике верстака (опц.) | Эскиз заводной совы | Sketch of a clockwork owl | рисунок: силуэт, **без донца и знаков** |
+| doc.work.owl.title | `DOC-WORK-OWL`, эскиз в ящике верстака `HS-WORK-DRAWER` (необязательно) | Эскиз заводной совы | Sketch of a clockwork owl | рисунок: силуэт, **без донца и знаков**; слов на эскизе, кроме строки на полях, нет |
 | doc.work.owl.margin | поля эскиза, рукой Тарна | Я дал тебе ключ задолго до этого дня. | I gave you the key long before this day. | LL-1, «ты» (библия 3, 7.5) |
 
 ### 6.2. Сад
 
 | Ключ | Где | RU | EN | Заметка |
 |---|---|---|---|---|
-| doc.maze.guards | надпись у основания колонны часов (C), видна на экране стражей | Каждый страж — лицом к своей стороне. | Each guardian faces his own side. | **предложение** (12 п. 4): правило `MAZE-02` в мире |
+| doc.maze.guards.title | `DOC-MAZE-GUARDS` | Надпись у колонны стражей | The words by the guardians' column | |
+| doc.maze.guards | надпись у основания колонны часов (C, слой `maze_guards_text`), видна на экране стражей | Каждый страж — лицом к своей стороне. | Each guardian faces his own side. | spec v0.3: принято; правило `MAZE-02` |
 | doc.maze.engraving.title | `DOC-MAZE-ENGRAVING` | Надпись на ободе солнечных часов | The words on the sundial's rim | |
 | doc.maze.engraving.noon | гравировка (C), все уровни | Где сова смотрит на север — там полдень. | Where the owl looks north — there is noon. | spec 6.6 |
-| doc.maze.engraving.read.cw | гравировка (C), если `rule.dir` = cw | Первый знак — под тенью. Дальше — по часовой стрелке, по точкам. | The first sign lies under the shadow. Then on, clockwise, as the dots show. | **предложение** (12 п. 1, решение 59): чтение тени словами; число знаков — точки пиктограммы, не текст |
-| doc.maze.engraving.read.ccw | то же, если `rule.dir` = ccw (release) | Первый знак — под тенью. Дальше — против часовой стрелки, по точкам. | The first sign lies under the shadow. Then on, anticlockwise, as the dots show. | |
 | doc.maze.bonus.title | `DOC-MAZE-BONUS`, жестянка в колонне | Детский рисунок из колонны | A child's drawing from the column | |
 | doc.maze.bonus | рисунок [LOC-IMG]: четыре стража вокруг часов; детская подпись, приписка карандашом | В.\n—\nПервой прошла стражей. Без подсказок. | V.\n—\nThe first to get past the guardians. Without any hints. | детство Вероники; года нет (библия 13.10) |
 
@@ -251,7 +250,8 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 
 | Ключ | Где | RU | EN | Заметка |
 |---|---|---|---|---|
-| doc.chap.altar | надпись на ступени алтаря (C) | Куда смотрит сова — туда и иди. | Where the owl looks — that is your way. | **предложение** (12 п. 5): правило `CHAP-03` |
+| doc.chap.altar.title | `DOC-CHAP-ALTAR` | Надпись на ступени алтаря | The words on the altar step | |
+| doc.chap.altar | надпись на ступени алтаря (C, слой `chap_step_text`; видна на экранах `CHAP-02` и `CHAP-03`) | Куда смотрит сова — туда и иди. | Where the owl looks — that is your way. | spec v0.3: принято; правило `CHAP-03` |
 | doc.chap.glass.title | `SNAP-CHAP-GLASS` | Витраж часовни | The chapel window | пометки «звезда → плита» — движок |
 | doc.chap.board.title | `DOC-CHAP-BOARD` | Памятная доска в часовне | The memorial plaque in the chapel | |
 | doc.chap.board | доска [LOC-IMG] | Оскар Вельд\n1864–1902\nМастер. Друг.\nЕго руки — в каждых моих часах.\nА. Т. | Oscar Veld\n1864–1902\nCraftsman. Friend.\nHis hands are in every clock of mine.\nA. T. | годы — сюжет, совпадают с некрологом |
@@ -290,6 +290,7 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | snap.work_drive | `SNAP-WORK-DRIVE` | Чертёж привода | The drive drawing | |
 | snap.maze_pedestals | `SNAP-MAZE-PEDESTALS` | Знаки на постаментах | The signs on the plinths | |
 | snap.chap_glass | `SNAP-CHAP-GLASS` | Витраж с бликами | The window and its glints | |
+| snap.maze_dial | `SNAP-MAZE-DIAL` | Солнечные часы: три кольца и тень | The sundial: three rings and the shadow | v0.2 |
 
 ### 7.2. Поля карточек (`.where` / `.seen` / `.thought`)
 
@@ -346,9 +347,9 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | LOGIC-WORK-06 | `WORK-06` | «Воротка нет — значит, нужен прут. Кочерга как раз железная и длинная.» | "No bar — so a rod is needed. The poker is iron, and long." | |
 | LOGIC-MAZE-02 | `MAZE-02`, Н и С | «Каждый страж — к своей стороне. Под плитами они сцеплены: начинать с того, кто тянет всех.» | "Each guardian to his own side. Under the flags they're linked: start with the one who pulls the others." | без «с севера» — способ (0) |
 | LOGIC-MAZE-02-E | `MAZE-02`, Л (без сцепления) | «Каждый страж смотрит туда, куда велит его знак.» | "Each guardian faces where his sign tells him to." | |
-| LOGIC-MAZE-03 | `MAZE-03`, Н и С | «Сова — на север, к полуденной черте, остальные — по своим сторонам. Под тенью первый знак, дальше — как велит обод.» | "The owl goes north, to the noon line, the others to their own sides. The first sign is under the shadow, then on as the rim says." | |
-| LOGIC-MAZE-03-E | `MAZE-03`, Л (4 пробки) | «Четыре пробки — на свои стороны, сова — у полуденной черты. Тень показала, откуда читать.» | "Four plugs to their sides, the owl by the noon line. The shadow showed where to start reading." | |
-| LOGIC-CHAP-01 | `CHAP-01` | «Три знака с солнечных часов — в том же порядке.» | "The three signs from the sundial — in the same order." | |
+| LOGIC-MAZE-03 | `MAZE-03`, Н и С | «Сова — на север, к полуденной черте, остальные — по своим сторонам. Тень легла на три кольца — три знака.» | "The owl goes north, to the noon line, the others to their own sides. The shadow falls across three rings — three signs." | v0.2: по кольцам |
+| LOGIC-MAZE-03-E | `MAZE-03`, Л (4 пробки) | «Четыре пробки — на свои стороны, сова — у полуденной черты. Под тенью — по знаку в каждом кольце.» | "Four plugs to their sides, the owl by the noon line. Under the shadow — one sign in each ring." | v0.2 |
+| LOGIC-CHAP-01 | `CHAP-01` | «Замок — те же три кольца. Знаки из-под тени — каждый на своё кольцо.» | "The lock has the same three rings. Each sign from under the shadow goes on its own ring." | v0.2 (spec v0.3 6.7) |
 | LOGIC-CHAP-02 | `CHAP-02` | «Куда смотрит сова — туда и путь. Каждая звезда на нём светит на свою плиту.» | "Where the owl looks, there runs the path. Each star along it lights its own slab." | |
 | LOGIC-CHAP-03 | `CHAP-03` | «По линии от глаза совы — звезда за звездой, плита за плитой.» | "Along the line from the owl's eye — star after star, slab after slab." | |
 | LOGIC-CHAP-04 | `CHAP-04` | «Тарн — с перстнем, Вельд — с рейсфедером. А на лацкане у Вельда — его знак.» | "Tarn has the ring, Veld has the drawing pen. And on Veld's lapel — his sign." | |
@@ -404,7 +405,7 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | REACT-MAZE03-3 | after_errors · calm | «Пробки выскакивали, я вставляла. Упрямство — тоже метод.» | "The plugs popped out, I put them back. Stubbornness is a method too." |
 | REACT-CHAP01-1 | clean · calm | «Три знака — и дверь часовни открыта.» | "Three signs — and the chapel door is open." |
 | REACT-CHAP01-2 | story · thoughtful | «Часовня на замке Тарна. Что он хранит за ней?» | "A chapel under Tarn's own lock. What is he keeping inside?" |
-| REACT-CHAP01-3 | after_errors · smile | «Порядок, Клара. Тень первая, не ты.» | "Order, Clara. The shadow goes first, not you." |
+| REACT-CHAP01-3 | after_errors · smile | «Кольцо к кольцу, Клара. Сначала смотреть, потом крутить.» | "Ring to ring, Clara. Look first, turn after." |
 | REACT-CHAP02-1 | clean · surprised | «Свет пошёл по взгляду совы, от звезды к звезде.» | "The light ran along the owl's gaze, from star to star." |
 | REACT-CHAP02-2 | story · thoughtful | «Те же звёзды, что на картине в холле. Зачем Тарн повторил их здесь?» | "The same stars as in the hall painting. Why did Tarn repeat them here?" |
 | REACT-CHAP02-3 | after_errors · calm | «Я гоняла зайчика по всему витражу. Зато видела каждую звезду.» | "I chased that spot of light all over the window. At least I saw every star." |
@@ -436,10 +437,11 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | HINT-NAV-GNOMON-A1 | Ф-III-2, область | «У солнечных часов нет стержня.» | "The sundial has no rod." | |
 | HINT-NAV-GNOMON-P-STATUES | ближе центр | «Стражи вокруг часов что-то стерегут.» | "The guardians round the sundial are keeping something." | выбор при выдаче |
 | HINT-NAV-GNOMON-P-BENCH | ближе мастерская | «На верстаке в мастерской лежало что-то латунное.» | "There was something brass on the workshop bench." | |
-| HINT-NAV-MAZE02-P1 | `MAZE-02`, точно | «У основания колонны надпись про стражей.» | "There are words about the guardians at the foot of the column." | если принят `doc.maze.guards` |
+| HINT-NAV-MAZE02-P1 | `MAZE-02`, точно | «У основания колонны надпись про стражей.» | "There are words about the guardians at the foot of the column." | `DOC-MAZE-GUARDS` |
 | HINT-NAV-MAZE03-A1 | `MAZE-03`, область | «Солнечные часы в центре лабиринта.» | "The sundial at the centre of the maze." | |
 | HINT-NAV-MAZE03-P1 | точно 1 | «На ободе надпись про сову и север.» | "The words on the rim are about the owl and the north." | |
-| HINT-NAV-MAZE03-P2 | точно 2 | «Как читать тень — сказано на ободе.» | "How to read the shadow — it says so on the rim." | без «первый — под тенью» (это способ) |
+| HINT-NAV-MAZE03-P2 | точно 2 | «Когда пробки встанут, у часов откроется ещё кое-что.» | "Once the plugs are in place, the sundial will show something more." | v0.2: без строки чтения; не называет кольца и тень (способ) |
+| HINT-NAV-CHAP01-P2 | `CHAP-01`, точно 2 | «Замок часовни похож на солнечные часы. Снимок часов — в блокноте.» | "The chapel lock looks like the sundial. My photo of the dial is in the notebook." | новый ID; `SNAP-MAZE-DIAL` |
 | HINT-NAV-MAZE03-M-SIDES | нет сторон 5–7 | «У каждого знака своя сторона света — в блокноте.» | "Each sign has its own point of the compass — in my notebook." | |
 | HINT-NAV-CHAP01-A1 | `CHAP-01`, область | «Дверь часовни — со знаками.» | "The chapel door has signs on it." | |
 | HINT-NAV-CHAP01-P1 | точно | «Код — с солнечных часов.» | "The code comes from the sundial." | |
@@ -495,7 +497,7 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | cu.open.PZ-WORK-06 | то же | Заняться тисками | Work on the vice | |
 | cu.open.PZ-MAZE-02 | то же | Повернуть стражей | Turn the guardians | |
 | cu.open.PZ-MAZE-03 | то же | Заняться часами | Work on the sundial | |
-| cu.open.PZ-CHAP-01 | то же | Крутить диски | Turn the discs | |
+| cu.open.PZ-CHAP-01 | то же | Крутить кольца | Turn the rings | v0.2: замок — три кольца |
 | cu.open.PZ-CHAP-02 | то же | Повернуть зеркало | Turn the mirror | |
 | cu.open.PZ-CHAP-03 | то же | К плитам | To the slabs | |
 | cu.open.PZ-CHAP-04 | то же | Сверить снимок | Compare the photograph | |
@@ -529,11 +531,11 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 | `WORK-02` | вид хвостовика; ключ завода в сумке; `DLG-WORK-010` на Л и Н | ✓ |
 | `WORK-03` | записка на станке (шифр Тарна), легенда циферблата холла, страница «Знаки» (числа 1–7) | ✓; на С без цифр — по толстым штрихам у 3, 6, 9, 12 |
 | `WORK-06` | пустое отверстие винта; кочерга — у двери оранжереи (зона 4) | ✓ |
-| `MAZE-02` | знаки медальонов, стороны знаков (страница «Знаки»), север — часовня | **⚠ правило «страж — к своей стороне» в мире не написано.** Нужна надпись `doc.maze.guards` (12 п. 4) |
-| `MAZE-03` | гравировка «сова — север», полуденная черта к часовне, стороны знаков, тень | **⚠ решение 59:** пиктограммы мало, около 6 кандидатов. Нужна строка чтения словами `doc.maze.engraving.read.*` (12 п. 1). С ней чтение однозначно на всех уровнях |
+| `MAZE-02` | знаки медальонов, стороны знаков (страница «Знаки»), север — часовня | ✓ надпись `DOC-MAZE-GUARDS` (spec v0.3) |
+| `MAZE-03` | гравировка «сова — север», полуденная черта к часовне, стороны знаков, тень | ✓ spec v0.3: под тенью по одному знаку в каждом из трёх колец, замок — копия трёх колец; кандидат один без надписи (решение 59 выполнено) |
 | `CHAP-01` | `CL-CHAPEL-CODE` | ✓ |
 | `CHAP-02` | витраж, линия, блики | ✓ исследование |
-| `CHAP-03` | снимок с пометками; линия от глаза | **⚠ правило «порядок — по линии» держится на догадке.** Нужна надпись `doc.chap.altar` (12 п. 5) |
+| `CHAP-03` | снимок с пометками; линия от глаза | ✓ надпись `DOC-CHAP-ALTAR` (spec v0.3) |
 | `CHAP-04` | некролог `DOC-CLIP-004` (рейсфедер), перстень Тарна (портреты), вид рейсфедера (`DLG-WORK-080`) | ✓, если рейсфедер на фото и у чертежа рисуются одинаково; карандаши С — круглые, без щёчек |
 
 Сюжет:
@@ -547,7 +549,7 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
 
 ## 12. Вопросы левел-дизайнеру (spec v0.1 не менял)
 
-1. **Чтение тени (решение директора 59).** Предлагаю дописать на обод вторую строку словами: «Первый знак — под тенью. Дальше — по часовой стрелке, по точкам». В release — «против часовой», по `rule.dir`. Число знаков дают точки пиктограммы. Так кандидат один на всех уровнях, а уровни различаются только подсказками (сова у черты на Л). Пиктограмма остаётся. Ключи — `doc.maze.engraving.read.cw/ccw`.
+1. **(Снят в spec v0.3: кольца дают код без надписи; ключи `doc.maze.engraving.read.*` удалены.)** ~~Чтение тени.~~ Было: предлагаю дописать на обод вторую строку словами: «Первый знак — под тенью. Дальше — по часовой стрелке, по точкам». В release — «против часовой», по `rule.dir`. Число знаков дают точки пиктограммы. Так кандидат один на всех уровнях, а уровни различаются только подсказками (сова у черты на Л). Пиктограмма остаётся. Ключи — `doc.maze.engraving.read.cw/ccw`.
 2. **Тиски.** «Вороток потерян» и «подпиливал бородку и бросил» спорят с актом V: недопиленный ключ должен открыть котельную (П31). Взамен: вороток Тарн снял сам — тиски держат ключ, как замок (библия v6.8, 6.1). Поменяла смысл `DLG-WORK-030` и `-032`.
 3. **Рейсфедер на «сложном».** Некролог (`DOC-CLIP-004`; в spec ID ошибочно `DOC-STUDY-OBIT`) называет рейсфедер, но не описывает его. Предлагаю дать вид рейсфедера в мире: он лежит у чертежа привода в мастерской (`DLG-WORK-080`: «две стальные щёчки и винтик»). Карандаши на фото С должны быть круглые, без щёчек. Если игрок идёт в часовню раньше мастерской, бонус `CHAP-04` на С можно решить и позже. Тупика нет: доска не закрывается.
 4. **Правило `MAZE-02`** в мире не написано. Предлагаю надпись у основания колонны (класс C): «Каждый страж — лицом к своей стороне» (`doc.maze.guards`). Добавить в 5.7 как разрешённую надпись. Подсказка `HINT-NAV-MAZE02-P1` — после этого.
@@ -560,7 +562,52 @@ EN: Ида — сухо-вежливая ("I'm sorry", "Mr Tarn", "I must get ba
     - реплики: `DLG-KIT-312`, `DLG-CORD-003`, `DLG-JULB-020`, `DLG-WORK0-002`, `DLG-WORK-002`, `DLG-WORK-011`, `DLG-WORK-090/091` (эскиз совы, опц.), `DLG-MAZE-102/103/113/114`, `DLG-CHAP-011/012/022/031/041/043/044`;
     - логика: `LOGIC-MAZE-02-E`, `LOGIC-MAZE-03-E`;
     - реакции на ошибку: все `FB-*-E`;
-    - подсказки: `HINT-NAV-GNOMON-*`, `HINT-NAV-MAZE02-P1`.
+    - подсказки: `HINT-NAV-GNOMON-*`, `HINT-NAV-MAZE02-P1`, `HINT-NAV-CHAP01-P2` (v0.2);
+    - строки: `doc.maze.guards.title`, `doc.chap.altar.title`, `snap.maze_dial` (v0.2).
 11. **Эскиз совы (LL-1).** В 5.2 нет точки «ящик верстака». Если она будет, эскиз — силуэт без донца и без знаков (правило 5.7: знаки в мастерской только на перечисленных вещах).
 12. **Ида и знаки.** Ида знает код двери мастерской (видела днём). Это канон для зоны 6: признание может это подтвердить. В зоне 5 об этом ни слова.
 13. **Встреча с Идой.** Спрайт стоит у прохода к калитке (между В и Ю). Тогда реплика «у прохода» верна. Если стоит у прохода к часовне — `DLG-IDAM-001` годится и так.
+
+---
+
+## 13. Запрещённые слова — для проверки сборки (data_build)
+
+**Зачем.** До признания Иды (зона 6, после доски `CASE-03`; ID сцены даст ЛД) её фамилия и родство с Вельдом не должны появиться ни в одной строке игры. Иначе связь «Ида — Вельд» (развилка Ф-III-1) решается без загадок (библия v6.8, 4). Имя **Оскара** Вельда при этом законно: некролог, доска, `CL-WELD-BROOCH`, `LOGIC-CHAP-04` и другие строки о нём.
+
+**Область проверки.** Текстовые поля RU и EN (`text_ru`, `text_en`, строки `ui/*.yaml`, документы) всех строк, доступных до зоны 6 включительно, кроме строк признания Иды и всего, что после него. Столбцы «Контекст» и «Заметка» в spec и текстах — не игровые, не проверяются.
+
+### 13.1. Запрещено в любой строке (зоны 1–5)
+
+Регистр не важен, регулярные выражения — Python `re`, флаг `IGNORECASE | UNICODE`.
+
+| # | RU | EN | Что ловит |
+|---|---|---|---|
+| 1 | `Ид[аыеуо]й?\s+Вельд` | `Ida\s+Veld` | имя + фамилия: «Ида Вельд», «Иды Вельд», «Иде Вельд», «Иду Вельд», «Идой Вельд» |
+| 2 | `(барышн\w*|госпож\w*|фрейлейн)\s+Вельд` | `(Miss|Mrs|Ms|Madam|Fräulein)\.?\s+Veld` | обращение по фамилии |
+| 3 | `Ид[аыеуо]й?\s+В\.` · `\bИ\.\s?В\.` | `Ida\s+V\.` · `\bI\.\s?V\.` | инициал фамилии («Ида В.», «И. В.»). Не путать с «В.» Вероники — правило 1 требует имени Иды рядом, правило 3b — двух инициалов подряд |
+| 4 | `внук\w*` · `внуч\w*` · `дед\w*` (в строках об Иде) | `grandchild\w*` · `granddaughter\w*` · `grandfather\w*` · `grandpa\w*` (в строках об Иде) | родство. «Дед», «grandfather» запрещены, если в той же строке есть имя Иды (правило 13.2). «Внучка» и "granddaughter" запрещены везде |
+| 5 | `Вельд\w*` рядом с «каталог\w*» | `Veld\w*` рядом с `catalogu?e\w*` | «каталог Вельда» и подобное — каталог ведёт Ида |
+| 6 | `Ида\s+Оскаровна` и любые отчества на `-овна` рядом с «Ида» | — | отчество от «Оскар» |
+
+### 13.2. Запрещено в одной строке вместе (зоны 1–5)
+
+Строка нарушает правило, если в ней одновременно есть **A** и **B**.
+
+| A (Ида) | B (Вельд, родство) |
+|---|---|
+| RU `\bИд(а|ы|е|у|ой)\b` | RU `Вельд\w*`, `дед\w*`, `бабушк\w*`, `внуч\w*` |
+| EN `\bIda('s)?\b` | EN `Veld\w*`, `grandfather\w*`, `grandmother\w*`, `granddaughter\w*`, `grandpa\w*`, `grandma\w*` |
+
+**Исключения (белый список ID):** пока пусто. «Письма бабушки» в зоне 6 (`IDA-02`) — после П25, вне области 13.1, но в той же строке с «Ида» нельзя и там до признания (заголовок документа — «Письма в каталоге» / "Letters in the catalogue"; в spec зоны 6 учесть).
+
+### 13.3. Ложные срабатывания, которые надо пропускать
+
+- `Ид[ау]` внутри других слов: «Иду» как глагол («Иду. День вышел длиннее…», `DLG-HALL-201`; «Иду. Посмотрим…», `DLG-SUP-012`). Правило 13.2 для RU ищет `\bИд(а|ы|е|у|ой)\b` — **«Иду»-глагол попадёт**. Поэтому для формы «Иду» проверять только вместе с B; в строках выше B нет, нарушения нет.
+- «Вельд» без Иды — законно (Оскар Вельд).
+- «В.» — Вероника (зона 4), «С. К.», «А. Т.» — не трогать.
+
+### 13.4. Что сейчас в текстах (проверено сценаристом вручную)
+
+- Зоны 1–5: «Ида Вельд» / "Ida Veld" встречается только в столбцах «Заметка» (`slice-04-texts.md`, `pz.case02.chip.ida`, раздел 15) и в библии — в игру не идёт.
+- Игровые строки с «Вельд»: `doc.clip004` (зона 2), `DLG-CHAP-040/042/044`, `doc.chap.board`, `card.cl_weld_brooch`, `nb.clue.cl_weld_brooch.*`, `LOGIC-CHAP-04`, `REACT-CHAP04-2`, `HINT-NAV-CHAP04-P1`, `pz.chap04.step2/3`. Ни в одной нет имени Иды.
+- `nb.clue.cl_weld_brooch.thought` («…И на броши Иды?») — **есть «Иды» без «Вельд»**, но в той же карточке `.seen` называет Вельда. Это разные поля, проверка по полю — нарушения нет. Если проверка будет по карточке целиком, переписать вторую фразу `.thought` на «И на той броши у часовни?» / "And on the brooch I saw by the chapel?".
