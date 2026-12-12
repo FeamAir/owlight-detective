@@ -141,7 +141,7 @@
  },
  "HS-MAZE-CHAPEL": {
   "pano": "pan_maze_c_dusk",
-  "pano_sha1": "0f00eb2e440a7de71a7387142cb65a776cdad86c",
+  "pano_sha1": "acaae96b7492e1e391f516f76388203dc3def0d9",
   "spec": {
    "h": 960,
    "pitch": 1.3,
@@ -155,7 +155,7 @@
  },
  "HS-MAZE-DIAL": {
   "pano": "pan_maze_c_dusk",
-  "pano_sha1": "0f00eb2e440a7de71a7387142cb65a776cdad86c",
+  "pano_sha1": "acaae96b7492e1e391f516f76388203dc3def0d9",
   "spec": {
    "h": 960,
    "pitch": -22.9,
@@ -169,7 +169,7 @@
  },
  "HS-MAZE-STATUES": {
   "pano": "pan_maze_c_dusk",
-  "pano_sha1": "0f00eb2e440a7de71a7387142cb65a776cdad86c",
+  "pano_sha1": "acaae96b7492e1e391f516f76388203dc3def0d9",
   "spec": {
    "h": 960,
    "pitch": 0.5,
