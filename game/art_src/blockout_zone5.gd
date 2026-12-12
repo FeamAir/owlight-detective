@@ -810,7 +810,8 @@ func _slabs() -> void:
 	for k in 8:
 		var a := -a0 + 2.0 * a0 * k / 7.0
 		var p := Vector2(o.x + sin(a) * r, o.y + cos(a) * r)
-		b.box(Vector3(p.x, FLC + 0.004, p.y), Vector3(0.74, 0.01, 0.74), Color("#A39D90"), rad_to_deg(a), false)
+		b.box(Vector3(p.x, FLC + 0.003, p.y), Vector3(0.8, 0.008, 0.8), Color("#3A3632"), rad_to_deg(a), false)    # dark joint
+		b.box(Vector3(p.x, FLC + 0.006, p.y), Vector3(0.72, 0.01, 0.72), Color("#D2CBBB"), rad_to_deg(a), false)
 	b._obj = ""
 	b.anchor("HS-CHAP-SLABS", Vector3(9.0, FLC, -129.1), ["VP-CHAP-1"], 1.5)
 

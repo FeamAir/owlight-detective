@@ -38,7 +38,7 @@ cu_chap_slabs:
   size: [1600, 720]
   zones:
     chap_altar: {x: 0.4181, y: 0.0708, w: 0.1638, h: 0.3458}
-    chap_slabs: {x: 0.2131, y: 0.3958, w: 0.5737, h: 0.35}
+    chap_slabs: {x: 0.21, y: 0.3903, w: 0.58, h: 0.3625}
 cu_cons_bench:
   size: [1600, 720]
   zones:
