@@ -12,7 +12,40 @@ extends RefCounted
 ## Places are fractions of the painted picture (1600×720), measured on the frames of 2026-12-12; when the artist
 ## repaints a close-up they move with it.
 
-const ASSETS := ["cu_jul_stand", "cu_gal_tarn", "cu_hall_painting"]
+const ASSETS := ["cu_jul_stand", "cu_gal_tarn", "cu_hall_painting",
+	"cu_maze_statues_day", "cu_maze_top", "cu_maze_dial_day", "cu_chap_glass", "cu_chap_altar_glass", "cu_chap_slabs",
+	"cu_work_cipher", "cu_maze_chapel_day"]
+
+# --- zone 5 (slice_05.yaml value_layers; slice-05-spec 5.3, 6.x): places projected from the blockout cameras of
+#     art_src/blockout_zone5.gd (_closeups) and its geometry (statues blockout_zone4.gd _plaza, glass _glass, slabs
+#     _slabs, altar step _altar, cipher _cipher) — fractions of the 1600 × 720 picture, computed 2026-12-12. When the
+#     artist repaints a close-up they move with it.
+## cu_maze_statues_day: the east statue's medallion (centre, radius of the picture's height).
+const STAT_MED := Vector2(0.4726, 0.8865)
+const STAT_MED_R := 0.05
+## cu_maze_top: the pedestals N, E, S, W from above; the column (the guards' words round its base).
+const TOP_PED := {"N": Vector2(0.5362, 0.3991), "E": Vector2(0.5998, 0.6206), "S": Vector2(0.4637, 0.8429), "W": Vector2(0.4002, 0.6206)}
+const TOP_COL := Vector2(0.5, 0.608)
+## cu_maze_dial_day: the dial plane, a square ±0.3 m round the gnomon (TL = NW, TR = NE, BL = SW, BR = SE corner).
+const DIAL_QUAD := [Vector2(0.3824, 0.3359), Vector2(0.6176, 0.3359), Vector2(0.3291, 0.697), Vector2(0.6709, 0.697)]
+const DIAL_HOLE_R := 0.8              # the holes' circle, of the half-square (0.24 m of 0.3)
+const DIAL_RINGS := [0.32, 0.56]      # the inner and the middle ring under the lid
+## The glass composition (the hall painting's canvas, 1.4 × 1.0 m) on each picture: TL, TR, BL, BR.
+const GLASS_QUAD := {"cu_chap_glass": [Vector2(0.4018, 0.1629), Vector2(0.5982, 0.1629), Vector2(0.3945, 0.464), Vector2(0.6055, 0.464)],
+	"cu_chap_altar_glass": [Vector2(0.4488, 0.1918), Vector2(0.5512, 0.1918), Vector2(0.448, 0.3514), Vector2(0.552, 0.3514)]}
+## The words on the altar step (centre of its top face) on the pictures that show it.
+const STEP_AT := {"cu_chap_slabs": Vector2(0.5, 0.372), "cu_chap_altar_glass": Vector2(0.5, 0.955)}
+## cu_chap_slabs: the 8 slabs of the arc, west to east (PZ-CHAP-02 slabs in this order); half a slab, of the width.
+const SLABS := [Vector2(0.2541, 0.4821), Vector2(0.3115, 0.5678), Vector2(0.3813, 0.6303), Vector2(0.4595, 0.6633),
+	Vector2(0.5405, 0.6633), Vector2(0.6187, 0.6303), Vector2(0.6885, 0.5678), Vector2(0.7459, 0.4821)]
+const SLAB_HALF := 0.0265
+## cu_work_cipher: where the paper strip leaves the printing head; the printed strip is shown pulled out to the right
+## along the table (it is 12 cm long — at this distance its dials would be a few pixels).
+const STRIP_AT := Vector2(0.372, 0.468)
+const BRASS := Color(0.69, 0.54, 0.24)
+## cu_maze_chapel_day: the round lock on the door (cu_zones chapel_lock), its radius of the picture's height.
+const LOCK_AT := Vector2(0.5, 0.5897)
+const LOCK_R := 0.034
 
 # --- the stand: the open score. Pages as quads (TL, TR, BL, BR); staves of the right page in page v.
 const STAND_RIGHT := [Vector2(0.503, 0.215), Vector2(0.678, 0.208), Vector2(0.466, 0.722), Vector2(0.644, 0.764)]
@@ -59,6 +92,30 @@ static func draw(ci: CanvasItem, asset: String, pic: Rect2, font: Font = null) -
 			draw_tarn(ci, pic, f, str(int(y)) if (y is float or y is int) else str(y), g.t("gal.plaque.tarn"))
 		"cu_hall_painting":
 			draw_painting_stars(ci, pic, g.data.values("SNAP-HALL-PAINTING", g.state.difficulty))
+		"cu_maze_statues_day":
+			var ped: Array = g.data.values("PZ-MAZE-02", g.state.difficulty).get("pedestals", [])
+			if ped.size() > 1:
+				var r := STAT_MED_R * pic.size.y
+				SignDraw.draw(ci, str(ped[1]), _at(pic, STAT_MED), r * 0.8, Color(0.18, 0.13, 0.06), BRASS.darkened(0.1))
+		"cu_maze_top":
+			draw_maze_top(ci, pic, f, g.data.values("PZ-MAZE-02", g.state.difficulty), g.t("doc.maze.guards"))
+		"cu_maze_dial_day":
+			draw_dial(ci, pic, g.data, g.state)
+		"cu_chap_glass", "cu_chap_altar_glass":
+			draw_glass(ci, asset, pic, g.data, g.state)
+			if STEP_AT.has(asset):
+				_step_text(ci, pic, f, STEP_AT[asset], g.t("doc.chap.altar"))
+		"cu_chap_slabs":
+			var slabs: Array = g.data.values("PZ-CHAP-02", g.state.difficulty).get("slabs", [])
+			for k in mini(slabs.size(), SLABS.size()):
+				SignDraw.draw(ci, str(slabs[k]), _at(pic, SLABS[k]), SLAB_HALF * pic.size.x * 0.62, Color(0.25, 0.23, 0.2))
+			_step_text(ci, pic, f, STEP_AT[asset], g.t("doc.chap.altar"))
+		"cu_maze_chapel_day":
+			if not g.state.gate_open("GT-P09"):
+				draw_lock(ci, pic, Zone5Puzzles.chap01_start(g.data, g.state.difficulty))
+		"cu_work_cipher":
+			if g.state.is_solved("PZ-WORK-02"):          # the machine ran: the strip is printed (6.3 stage 2)
+				draw_strip(ci, pic, g.data.values("PZ-WORK-03", g.state.difficulty))
 
 
 ## A Control over a picture of texture size tex_size shown KEEP_ASPECT (centred) in the control's own rect: add it as a
@@ -169,3 +226,146 @@ static func draw_painting_stars(ci: CanvasItem, pic: Rect2, v: Dictionary) -> vo
 		ci.draw_line(p - Vector2(r * 2.2, 0), p + Vector2(r * 2.2, 0), Color(STAR_COL, 0.35), maxf(1.0, r * 0.35))
 		ci.draw_line(p - Vector2(0, r * 2.2), p + Vector2(0, r * 2.2), Color(STAR_COL, 0.35), maxf(1.0, r * 0.35))
 		ci.draw_circle(p, r, STAR_COL)
+
+
+# ------------------------------------------------------------ zone 5
+
+static func _at(pic: Rect2, f: Vector2) -> Vector2:
+	return pic.position + f * pic.size
+
+
+static func _step_text(ci: CanvasItem, pic: Rect2, font: Font, at: Vector2, txt: String) -> void:
+	var fs := int(maxf(10.0, pic.size.y * 0.026))
+	var w := font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var p := _at(pic, at) + Vector2(-w * 0.5, fs * 0.35)
+	ci.draw_string(font, p + Vector2(1, 1), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.95, 0.92, 0.85, 0.5))
+	ci.draw_string(font, p, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.22, 0.2, 0.17))
+
+
+## The plaza from above: the sign of each pedestal's medallion, the guards' words round the column.
+static func draw_maze_top(ci: CanvasItem, pic: Rect2, font: Font, v: Dictionary, words: String) -> void:
+	var ped: Array = v.get("pedestals", [])
+	var keys := ["N", "E", "S", "W"]
+	for i in mini(ped.size(), 4):
+		SignDraw.draw(ci, str(ped[i]), _at(pic, TOP_PED[keys[i]]), pic.size.y * 0.02, Color(0.18, 0.13, 0.06), BRASS)
+	var fs := int(maxf(10.0, pic.size.y * 0.022))
+	var w := font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var p := _at(pic, TOP_COL) + Vector2(-w * 0.5, pic.size.y * 0.06)
+	ci.draw_string(font, p + Vector2(1, 1), words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0, 0, 0, 0.6))
+	ci.draw_string(font, p, words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.95, 0.9, 0.75))
+
+
+## A point of the dial plane: side index (0 N … 7 NW, clockwise from the noon line) at radius rr of the half-square.
+static func _dial_pt(pic: Rect2, side: float, rr: float) -> Vector2:
+	var a := TAU * side / 8.0
+	var u := 0.5 + 0.5 * rr * sin(a)
+	var w := 0.5 - 0.5 * rr * cos(a)          # north (the chapel) is away from the camera: the top of the quad
+	return _at(pic, _quad(DIAL_QUAD, u, w))
+
+
+## The sundial: the plugs seated from the start (easy), once the gnomon is in — its shadow to the NW; after MAZE-03 —
+## the outer ring locked (every sign on its side), the lid gone, the inner and middle rings, the shadow across all three
+## (the code of the chapel — SNAP-MAZE-DIAL).
+static func draw_dial(ci: CanvasItem, pic: Rect2, data: GameData, st: GameState) -> void:
+	var v := data.values("PZ-MAZE-03", st.difficulty)
+	var solved := st.is_solved("PZ-MAZE-03")
+	var r := pic.size.y * 0.024
+	var ink := Color(0.16, 0.12, 0.05)
+	var outer := {}
+	if solved:
+		for sg in Zone5Puzzles.SIGNS:
+			outer[Zone5Puzzles.side_of(data, sg)] = sg
+	else:
+		outer = Zone5Puzzles.maze03_seated(data, v)
+	for h in outer:
+		SignDraw.draw(ci, str(outer[h]), _dial_pt(pic, float(h), DIAL_HOLE_R), r, ink, BRASS.lightened(0.2))
+	var shadow := float(Zone5Puzzles.SIDES.find(str(v.get("shadow", "NW"))))
+	if solved:
+		var rings: Dictionary = v.get("rings", {})
+		for ri in 2:
+			var arr: Array = rings.get("inner" if ri == 0 else "middle", [])
+			for k in mini(arr.size(), 8):
+				var lit := k == int(shadow) and bool(v.get("glint_on_shadow", false))
+				SignDraw.draw(ci, str(arr[k]), _dial_pt(pic, float(k), DIAL_RINGS[ri]), r * 0.8, ink,
+					Color(1.0, 0.86, 0.5) if lit else BRASS)
+	if solved or st.has("seen.z5_gnomon_set"):
+		var tip := _dial_pt(pic, shadow, 1.0 if solved else DIAL_HOLE_R * 0.8)
+		ci.draw_line(_dial_pt(pic, 0.0, 0.0), tip, Color(0.08, 0.06, 0.03, 0.5), maxf(3.0, r * 0.7))
+
+
+static func _glass_pt(asset: String, pic: Rect2, uv: Array) -> Vector2:
+	return _at(pic, _quad(GLASS_QUAD[asset], float(uv[0]), float(uv[1])))
+
+
+## The chapel glass: the 7 faceted stars at LL-2's places; the lead line from the owl's eye through the stars of the
+## level's line (easy — from the start, numbered; normal / hard — once the spot found the eye); the marks «star → slab»
+## (the glint's sign) of the stars lit (PZ-CHAP-02 progress, all of the line once solved).
+static func draw_glass(ci: CanvasItem, asset: String, pic: Rect2, data: GameData, st: GameState) -> void:
+	var v := data.values("PZ-CHAP-02", st.difficulty)
+	var src := data.values(str(v.get("stars_from", "SNAP-HALL-PAINTING")), st.difficulty)
+	var stars: Dictionary = src.get("star_pos", {})
+	var line: Array = v.get("line", [])
+	var solved := st.is_solved("PZ-CHAP-02")
+	var prog: Dictionary = st.puzzle_progress.get("PZ-CHAP-02", {}) if typeof(st.puzzle_progress.get("PZ-CHAP-02")) == TYPE_DICTIONARY else {}
+	var marked: Array = line.duplicate() if solved else Array(prog.get("marked", []))
+	var show_line := str(v.get("line_visible", "after_eye")) == "from_start" or solved or st.has("seen.z5_glass_eye")
+	var r := maxf(2.0, pic.size.y * (0.006 if asset == "cu_chap_glass" else 0.004))
+	if show_line:
+		var prev := _glass_pt(asset, pic, Array(src.get("eye", [0.61, 0.31])))
+		for i in line.size():
+			if not stars.has(line[i]):
+				continue
+			var p := _glass_pt(asset, pic, stars[line[i]])
+			ci.draw_line(prev, p, Color(0.12, 0.12, 0.13, 0.9), maxf(1.0, r * 0.4))
+			prev = p
+	var glint: Dictionary = v.get("glint", {})
+	for sid in stars:
+		var p := _glass_pt(asset, pic, stars[sid])
+		ci.draw_circle(p, r * 1.8, Color(0.75, 0.85, 1.0, 0.25))
+		ci.draw_circle(p, r, Color(0.85, 0.92, 1.0))
+		if show_line and bool(v.get("numbered_marks", false)) and line.has(sid):
+			ci.draw_string(ThemeDB.fallback_font, p + Vector2(r * 1.6, -r * 1.2), str(line.find(sid) + 1),
+				HORIZONTAL_ALIGNMENT_LEFT, -1, int(maxf(9.0, r * 3.0)), Color(1, 0.9, 0.6))
+		if marked.has(sid) and glint.has(sid):
+			SignDraw.draw(ci, str(glint[sid]), p + Vector2(r * 2.6, r * 2.6), r * 1.6, Color(0.2, 0.15, 0.05), Color(1.0, 0.86, 0.5))
+
+
+## The printed strip (6.3): a paper band with a row of small dials, one hand each; the face by level (dial_face).
+static func draw_strip(ci: CanvasItem, pic: Rect2, v: Dictionary) -> void:
+	var strip: Array = v.get("strip", [])
+	if strip.is_empty():
+		return
+	var rr := pic.size.y * 0.03
+	var gap := rr * 0.35
+	var start := _at(pic, STRIP_AT)
+	var band := Rect2(start + Vector2(0, -rr - gap), Vector2(strip.size() * (rr * 2 + gap) + gap, rr * 2 + gap * 2))
+	ci.draw_line(start, band.position + Vector2(0, band.size.y * 0.5), Color(0.93, 0.9, 0.82), maxf(2.0, rr * 0.3))
+	ci.draw_rect(band, Color(0.93, 0.9, 0.82))
+	var face := str(v.get("dial_face", "numerals_all"))
+	var ink := Color(0.1, 0.1, 0.1)
+	var font := ThemeDB.fallback_font
+	var fs := int(maxf(7.0, rr * 0.42))
+	for i in strip.size():
+		var c := band.position + Vector2(gap + rr + i * (rr * 2 + gap), band.size.y * 0.5)
+		ci.draw_arc(c, rr, 0, TAU, 28, ink, 1.5)
+		for h in range(1, 13):
+			var a := TAU * h / 12.0 - PI / 2
+			var dir := Vector2(cos(a), sin(a))
+			if face == "numerals_all" or (face == "marks_quarters" and h % 3 == 0):
+				ci.draw_string(font, c + dir * rr * 0.7 + Vector2(-fs * 0.3, fs * 0.35), str(h), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
+			else:
+				ci.draw_line(c + dir * rr * 0.95, c + dir * rr * (0.72 if h % 3 == 0 else 0.84), ink, 2.0 if h % 3 == 0 else 1.0)
+		var ha := TAU * int(strip[i]) / 12.0 - PI / 2
+		ci.draw_line(c, c + Vector2(cos(ha), sin(ha)) * rr * 0.78, ink, 2.0)
+		ci.draw_circle(c, 2.0, ink)
+
+
+## The chapel lock (6.7): three rings, the engraved «shadow» line up, the sign under it on each ring (values start).
+static func draw_lock(ci: CanvasItem, pic: Rect2, under_line: Array) -> void:
+	var c := _at(pic, LOCK_AT)
+	var r := LOCK_R * pic.size.y
+	ci.draw_line(c, c + Vector2(0, -r), Color(0.1, 0.08, 0.04, 0.7), 1.5)
+	for i in mini(under_line.size(), 3):
+		var rr := r * (0.35 + 0.3 * i)
+		ci.draw_arc(c, rr + r * 0.15, 0, TAU, 24, Color(0.3, 0.22, 0.08), 1.0)
+		SignDraw.draw(ci, str(under_line[i]), c + Vector2(0, -rr), maxf(2.0, r * 0.12), Color(0.16, 0.12, 0.05), BRASS.lightened(0.2))

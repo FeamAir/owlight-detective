@@ -189,11 +189,7 @@ func _lines(pos: Vector2, text: String, size: int = TXT, col: Color = UiKit.IVOR
 
 
 func _sign_name(s: String) -> String:
-	var parts := s.split("_")
-	var nm := Game.t("sign." + parts[0])
-	if parts.size() > 1:
-		nm += " ○" if parts[1] == "circle" else " □"           # a master's mark: the sign in a circle / a square
-	return nm
+	return Game.t("mark." + s) if s.contains("_") else Game.t("sign." + s)    # a master's mark: mark.<sign>_circle / _square
 
 
 ## A sign, or a master's mark (the sign in a circle / a square), drawn by the engine.
@@ -327,6 +323,7 @@ func set_answer(ans: Variant) -> void:
 			input = {"rings": Array(ans).duplicate()}
 		"chapel_mirror":
 			input["eye"] = true
+			Game.state.set_flag("seen.z5_glass_eye")
 			input["marked"] = Array(ans).duplicate()
 		"chapel_slabs":
 			input = {"pressed": Array(ans).duplicate()}
@@ -644,6 +641,7 @@ func move_mirror(dx: int, dy: int) -> void:
 	input["cell"] = [clampi(int(cell[0]) + dx, 0, int(g[0]) - 1), clampi(int(cell[1]) + dy, 0, int(g[1]) - 1)]
 	var hit := Zone5Puzzles.chap02_target(Zone5Puzzles.chap02_cells(Game.data, level()), Vector2i(input["cell"][0], input["cell"][1]))
 	if hit == "eye":
+		Game.state.set_flag("seen.z5_glass_eye")     # the lead line shows on the glass everywhere now (ValueLayers)
 		if not bool(input.get("eye", false)):
 			input["eye"] = true
 			_say("DLG-CHAP-020")                 # the lead line flashes: «like a gaze»
@@ -775,6 +773,7 @@ func _side_memorial() -> void:
 				_save_progress(), 80))
 		side.add_child(_row(row))
 	side.add_child(UiKit.label(Game.t("pz.chap04.step3"), TXT, UiKit.LAMP))
+	side.add_child(UiKit.label(Game.t("mark.title"), TXT - 4, UiKit.FOG))       # the plate of the options
 	var row2: Array = []
 	for m in Zone5Puzzles.chap04_options(_v):
 		var mk := str(m)

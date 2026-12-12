@@ -692,7 +692,7 @@ func _chapel_inside() -> void:
 	var pv: Node3D = b._geo
 	b._geo = sl
 	b._omni(Vector3(9.0, FLC + 2.4, -128.0), Color("#C8CCD8"), 0.18, 6.0, false)
-	b._spot(Vector3(CX1 - CT - 0.1, wy, -126.0), Vector3(8.6, FLC, -129.3), Color("#FFE2B8"), 6.0, 24.0, true, 9.0)
+	b._spot(Vector3(CX1 - CT - 0.1, wy, -126.0), Vector3(8.6, FLC, -129.3), Color("#FFE2B8"), 4.2, 24.0, true, 9.0)
 	b._geo = pv
 
 
@@ -943,3 +943,173 @@ func _hide_statue_figures(keys: Array) -> void:
 	for c in _all_nodes(b.get_node("Geometry"), []):
 		if str(c.get_meta("obj_id", "")) == "statues" and c is MeshInstance3D and (c.mesh is CapsuleMesh or c.mesh is SphereMesh):
 			_add_list_meta(c, "hide_for", keys)
+
+
+# ================================================================== the morning frame, Ida in the maze, bag icons
+
+const HF := 0.85            # the house's ground floor (blockout_house.gd F)
+
+
+## Static frame «Утро» `scene_morning2` (2.2 п. 1, DLG-MORN-001): the kitchen by day — the morning sun through the two
+## south windows onto the table, breakfast laid (Martha's book, purse and receipts put away), Martha by the range.
+## The lamps are out. Key state:morning2 (in DAY_KEYS: the morning sun and the sky instead of the house night).
+func _morning_frame() -> void:
+	var kit: Node = b.get_node("Geometry").get_node_or_null("Room_kit")
+	if kit == null:
+		return
+	for rid in ["kit", "pass"]:
+		var rn: Node = b.get_node("Geometry").get_node_or_null("Room_" + rid)
+		if rn == null:
+			continue
+		for c in _all_nodes(rn, []):
+			if c is Light3D:
+				_add_list_meta(c, "hide_for", ["state:morning2"])
+			elif c is GeometryInstance3D:
+				var mm = (c as GeometryInstance3D).material_override
+				if mm is BaseMaterial3D and (mm as BaseMaterial3D).emission_enabled:
+					_add_list_meta(c, "hide_for", ["state:morning2"])
+	for c in _all_nodes(kit, []):
+		if str(c.get_meta("obj_id", "")) in ["marta_book", "receipts"]:
+			_add_list_meta(c, "hide_for", ["state:morning2"])
+	# the misty veils behind the windows (FACADE) are off: the morning light comes in
+	for c in _all_nodes(b.get_node("Geometry"), []):
+		if c is Node3D and c.has_meta("hide_for") and "FACADE" in c.get_meta("hide_for"):
+			_add_list_meta(c, "hide_for", ["state:morning2"])
+	var root := _show_node(["state:morning2"], kit as Node3D)
+	var pv: Node3D = b._geo
+	b._geo = root
+	var tc := Vector3(-8.75, HF, -58.5)
+	var top := tc.y + 0.79
+	var china := BO.IVORY.lightened(0.05)
+	b.box(Vector3(tc.x, top + 0.002, tc.z), Vector3(1.3, 0.004, 0.75), Color("#E8E2D4"), 0.0, false)          # cloth
+	for pl in [Vector2(-0.4, 0.22), Vector2(0.35, 0.22), Vector2(-0.4, -0.22)]:
+		var pp := Vector3(tc.x + pl.x, top + 0.006, tc.z + pl.y)
+		b.cyl(pp, 0.12, 0.012, china, false, 20)
+		b.cyl(pp + Vector3(0.17, 0, 0.0), 0.04, 0.07, china, false, 12)                                          # cup
+		b.cyl(pp + Vector3(0.17, -0.002, 0.0), 0.065, 0.006, china, false, 16)                                   # saucer
+	b.cyl(Vector3(tc.x - 0.4, top + 0.02, tc.z + 0.22), 0.025, 0.04, china, false, 10)                         # egg cup
+	b.ellipsoid(Vector3(tc.x - 0.4, top + 0.075, tc.z + 0.22), Vector3(0.022, 0.03, 0.022), Color("#E8D8BC"))  # the egg
+	b.box(Vector3(tc.x + 0.05, top + 0.012, tc.z - 0.05), Vector3(0.34, 0.02, 0.2), BO.WALNUT.lightened(0.2), 8.0, false)   # board
+	b.ellipsoid(Vector3(tc.x + 0.03, top + 0.07, tc.z - 0.05), Vector3(0.13, 0.06, 0.07), Color("#B87A3C"))   # the loaf
+	b.cyl(Vector3(tc.x + 0.3, top + 0.006, tc.z - 0.15), 0.06, 0.03, Color("#EDE2B0"), false, 14)            # butter
+	b.cyl(Vector3(tc.x - 0.1, top + 0.006, tc.z + 0.02), 0.035, 0.08, Color("#8A2A2A"), false, 12)      # jam jar
+	var tp := Vector3(tc.x + 0.05, top + 0.006, tc.z + 0.12)                                                     # teapot
+	b.cyl(tp, 0.085, 0.13, china, false, 16, 0.07)
+	b.capsule(tp + Vector3(0.07, 0.06, 0), tp + Vector3(0.15, 0.12, 0), 0.012, _mat(china))
+	# daylight in the room: a soft fill and the two window beams onto the table and the floor
+	b._omni(Vector3(-8.7, HF + 2.4, -57.0), Color("#F2ECE0"), 0.9, 10.0, false)
+	for wx in [-10.25, -7.42]:
+		b._spot(Vector3(wx, HF + 2.0, -53.3), Vector3(wx - 0.9, HF + 0.6, -57.5), Color("#FFE8C8"), 2.2, 32.0, true, 7.0)
+	# Martha by the range, turned to the table
+	var mf: Node3D = b.person("fig_martha", Vector3(-6.75, HF, -57.6), 295.0)
+	mf.get_parent().remove_child(mf)
+	root.add_child(mf)
+	b._geo = pv
+	_cu("scene_morning2", Vector3(-9.9, HF + 1.5, -62.2), Vector3(-8.4, HF + 1.05, -54.0), 60.0, ["kit", "pass"], "state:morning2")
+
+
+## Ida at the maze centre (EV-IDA-MAZE, 9.5, B11): a sprite at (12,5; −104,5) between the east and south guardians,
+## by the passage to the gate, 4.9 m from VP-MAZE-C, turned to the viewpoint; asters from the garden in her hands.
+## Bible 4: small, short dark hair, knitted cardigan, midi skirt, blouse with a round collar, dust sleeves, the
+## brooch «a pendulum in a square». Rendered with the morning light (VP-MAZE-C-DAY); the sprite's vp is VP-MAZE-C.
+func _ida_maze() -> void:
+	var pos := Vector3(12.5, BO.h(12.5, -104.5), -104.5)
+	var fig: Node3D = b.person("fig_ida", pos, 315.0)
+	fig.name = "ida_maze"
+	fig.set_meta("sprite", "ida_maze")
+	fig.set_meta("figure", "fig_ida")
+	fig.set_meta("anchor", "NPC-MAZE-IDA")
+	fig.set_meta("vps", ["VP-MAZE-C-DAY"])
+	fig.set_meta("tap", false)
+	var skin := _mat(Color("#E2C4AC"))
+	var hair := _mat(Color("#2A2220"))
+	var cardigan := _mat(Color("#6A5A48"))
+	var skirt := _mat(Color("#3A3E4A"))
+	b._part_capsule(fig, Vector3(-0.07, 0.05, 0), Vector3(-0.07, 0.42, 0), 0.045, _mat(Color("#2A2624")))        # stockings
+	b._part_capsule(fig, Vector3(0.07, 0.05, 0), Vector3(0.07, 0.42, 0), 0.045, _mat(Color("#2A2624")))
+	b._part_cone(fig, Vector3(0, 0.36, 0), 0.24, 0.15, 0.56, skirt)                                              # midi skirt
+	b._part_capsule(fig, Vector3(0, 0.92, 0), Vector3(0, 1.24, 0), 0.155, cardigan)                               # cardigan
+	b._part_box(fig, Vector3(0, 1.27, -0.13), Vector3(0.11, 0.05, 0.03), _mat(BO.IVORY), 0.0)                   # round collar
+	b._part_sphere(fig, Vector3(0.07, 1.16, -0.15), Vector3(0.018, 0.018, 0.008), _mat2(BO.BRASS))             # the brooch
+	b._part_capsule(fig, Vector3(-0.19, 1.24, 0), Vector3(-0.12, 0.96, -0.16), 0.05, cardigan)                    # arms to the flowers
+	b._part_capsule(fig, Vector3(0.19, 1.24, 0), Vector3(0.1, 0.98, -0.17), 0.05, cardigan)
+	b._part_capsule(fig, Vector3(-0.12, 0.98, -0.16), Vector3(-0.05, 0.98, -0.2), 0.042, _mat(Color("#C9C4B6"))) # dust sleeves
+	b._part_capsule(fig, Vector3(0.1, 1.0, -0.17), Vector3(0.04, 0.99, -0.2), 0.042, _mat(Color("#C9C4B6")))
+	b._part_sphere(fig, Vector3(0, 1.42, 0), Vector3(0.095, 0.115, 0.095), skin)
+	b._part_sphere(fig, Vector3(0, 1.47, 0.015), Vector3(0.105, 0.08, 0.105), hair)                             # short dark hair
+	b._part_sphere(fig, Vector3(0, 1.41, 0.04), Vector3(0.1, 0.07, 0.08), hair)
+	# the asters: stems down from the hands, purple and white heads up to the chin
+	b._part_capsule(fig, Vector3(0, 0.82, -0.22), Vector3(0, 1.12, -0.24), 0.03, _mat(Color("#4E6A34")))
+	var cols := [Color("#7A4A9A"), Color("#9A6AB8"), Color("#E8E2EE"), Color("#6A3A8A"), Color("#B48AC8")]
+	for k in 7:
+		var a := TAU * k / 7.0
+		b._part_sphere(fig, Vector3(cos(a) * 0.06, 1.15 + 0.03 * sin(a * 2.0), -0.25 + sin(a) * 0.04), Vector3(0.032, 0.028, 0.032), _mat(cols[k % cols.size()]))
+
+
+func _mat2(c: Color) -> StandardMaterial3D:
+	return b._mat2(c, 0.3, 0.8, 0.1)
+
+
+## Zone 5 bag icons (8.1; items.yaml inspect assets), the same shapes as in the world: the boiler-room key with its
+## tag (as on the vice), the sundial's own gnomon (old dark brass) and the spare (bright, new), Veld's seal
+## «a pendulum in a square» (face turned to the camera), the fourth brass feather. Replace the flat placeholders of
+## tools/zone5_item_icons.py.
+func _icon_models5() -> void:
+	var root: Node3D = b.get_node_or_null("IconModels")
+	if root == null:
+		return
+	var prev: Node3D = b._geo
+	var i := root.get_child_count()
+	for asset in ["item_valve_key", "item_gnomon", "item_gnomon_spare", "item_weld_seal", "item_feather4"]:
+		var n := Node3D.new()
+		n.name = asset
+		n.position = Vector3(500.0 + i * 3.0, 0, 0)
+		root.add_child(n)
+		b._geo = n
+		i += 1
+		var o := Vector3.ZERO
+		match asset:
+			"item_valve_key":
+				var steel := _mat(BO.IRON.lightened(0.45))
+				b.box(o, Vector3(0.16, 0.012, 0.012), BO.IRON.lightened(0.45), 0.0, false).material_override = steel     # shank
+				b.box(o + Vector3(0.07, 0, 0.025), Vector3(0.03, 0.012, 0.05), BO.IRON.lightened(0.45), 0.0, false).material_override = steel  # bit
+				b.torus_at(o + Vector3(-0.1, 0, 0), 0.015, 0.027, steel)                                          # bow
+				b.capsule(o + Vector3(-0.1, 0, 0.027), o + Vector3(-0.08, 0, 0.07), 0.002, _mat(Color("#8A7A5A")))   # string
+				b.box(o + Vector3(-0.065, 0, 0.095), Vector3(0.06, 0.003, 0.04), BO.IVORY.darkened(0.08), 15.0, false)  # tag
+				b.box(o + Vector3(-0.065, 0.003, 0.095), Vector3(0.026, 0.002, 0.018), BO.INK, 15.0, false)       # a boiler, drawn
+			"item_gnomon", "item_gnomon_spare":
+				var col: Color = BO.BRASS.darkened(0.35) if asset == "item_gnomon" else BO.BRASS.lightened(0.08)
+				var bm: StandardMaterial3D = b._mat2(col, 0.45 if asset == "item_gnomon" else 0.25, 0.8, 0.1)
+				var pm := PrismMesh.new()
+				pm.left_to_right = 0.0
+				pm.size = Vector3(0.2, 0.11, 0.008)
+				var gm: MeshInstance3D = b._mesh(pm, Transform3D(Basis(), o + Vector3(0, 0.055, 0)), col)
+				gm.material_override = bm
+				b.box(o + Vector3(-0.11, 0.0, 0), Vector3(0.04, 0.04, 0.04), col, 0.0, false).material_override = bm   # square heel
+			"item_weld_seal":
+				var s := Node3D.new()
+				var d := Vector3(-0.45, 0.62, 0.64).normalized()                     # render_icons.gd view direction
+				# the face (+y) half-way to the camera: the engraving and the handle both read
+				s.transform = Transform3D(Basis(Quaternion(Vector3.UP, (d + Vector3.UP * 0.35).normalized())), o)
+				n.add_child(s)
+				b._geo = s
+				var bm: StandardMaterial3D = b._mat2(BO.BRASS, 0.3, 0.85, 0.1)
+				b.cyl(Vector3(0, -0.075, 0), 0.012, 0.06, BO.BRASS, false, 14).material_override = bm            # handle
+				b.ellipsoid(Vector3(0, -0.08, 0), Vector3(0.02, 0.016, 0.02), BO.BRASS).material_override = bm
+				b.cyl(Vector3(0, -0.018, 0), 0.03, 0.018, BO.BRASS, false, 24).material_override = bm           # the face (+y)
+				var ink := BO.INK
+				for e in [Vector3(0, 0.0005, -0.016), Vector3(0, 0.0005, 0.016)]:
+					b.box(e, Vector3(0.034, 0.002, 0.003), ink, 0.0, false)                                     # the square
+				for e in [Vector3(-0.016, 0.0005, 0), Vector3(0.016, 0.0005, 0)]:
+					b.box(e, Vector3(0.003, 0.002, 0.034), ink, 0.0, false)
+				b.box(Vector3(0, 0.0007, -0.003), Vector3(0.002, 0.002, 0.02), ink, 0.0, false)                  # the pendulum rod
+				b.cyl(Vector3(0, 0.0, 0.008), 0.004, 0.002, ink, false, 10)                                       # its bob
+			"item_feather4":                                                         # as F2; four notches by the quill
+				var bm: StandardMaterial3D = b._mat2(BO.BRASS, 0.28, 0.85, 0.12)
+				b.ellipsoid(o + Vector3(0, 0.004, 0), Vector3(0.025, 0.004, 0.08), BO.BRASS).material_override = bm
+				for k in 4:
+					b.box(o + Vector3(0, 0.008, -0.05 + k * 0.03), Vector3(0.042, 0.001, 0.006), BO.BRASS.darkened(0.35), 0.0, false)
+				b.box(o + Vector3(0, 0.004, 0.1), Vector3(0.004, 0.004, 0.05), BO.BRASS.darkened(0.1), 0.0, false)
+				for k in 4:
+					b.box(o + Vector3(0.004, 0.006, 0.083 + k * 0.009), Vector3(0.006, 0.003, 0.003), BO.INK, 0.0, false)
+	b._geo = prev

@@ -40,6 +40,7 @@ strings:
   fact.ida.brooch:        { ru: "Брошь — маятник в квадрате. «Просто брошь»", en: "Brooch — a pendulum in a square. 'Just a brooch'" }
   fact.veronica.guards:   { ru: "В детстве первой прошла стражей лабиринта", en: "As a child, the first to get past the maze guardians" }
   nb.margin.workshop:     { ru: "Тарн звал меня сюда при дневном свете. Теперь понятно почему.", en: "Tarn asked me here by daylight. Now I see why." }
+  nb.margin.feather4:     { ru: "Перо четвёртое — раньше третьего. Тарн считает шаги по-своему.", en: "Feather four — before feather three. Tarn counts the steps his own way." }
   nb.margin.seal:         { ru: "Печатка и перо лежали вместе. «Наши метки» — чьи «наши»?", en: "The seal and the feather lay together. 'Our marks' — whose?" }
   nb.casepage.zone5:      { ru: "16 октября, полдень. Мастерская открыта, часовня тоже. Четвёртое перо и печатка с маятником в квадрате. Тот же знак — на броши Иды.", en: "16 October, noon. The workshop is open, and the chapel too. The fourth feather, and a seal with a pendulum in a square. The same sign is on Ida's brooch." }
   snap.work_strip:        { ru: "Полоска со станка", en: "The strip from the machine" }
@@ -82,6 +83,27 @@ strings:
   item.gnomon_spare.desc: { ru: "Латунный треугольник с квадратной пяткой. С верстака мастерской.", en: "A brass triangle with a square heel. From the workshop bench." }
   item.weld_seal:         { ru: "Печатка", en: "Seal" }
   item.weld_seal.desc:    { ru: "Латунная печатка, знак — маятник в квадрате. Из ниши под алтарём.", en: "A brass seal, its sign a pendulum in a square. From the niche under the altar." }
+  item.feather4:          { ru: "Латунное перо: четвёртое", en: "Brass feather: the fourth" }
+  item.feather4.desc:     { ru: "Четвёртое латунное перо Совиного пути. На нём звезда. Лежало в нише под алтарём часовни, рядом с печаткой.", en: "The fourth brass feather of the Owl Path. A star is cut into it. It lay in the niche under the chapel altar, beside a seal." }
+  mark.owl_circle:        { ru: "Сова в круге", en: "Owl in a circle" }
+  mark.pendulum_square:   { ru: "Маятник в квадрате", en: "Pendulum in a square" }
+  mark.owl_square:        { ru: "Сова в квадрате", en: "Owl in a square" }
+  mark.pendulum_circle:   { ru: "Маятник в круге", en: "Pendulum in a circle" }
+  mark.key_circle:        { ru: "Ключ в круге", en: "Key in a circle" }
+  mark.key_square:        { ru: "Ключ в квадрате", en: "Key in a square" }
+  mark.gear_circle:       { ru: "Шестерня в круге", en: "Gear in a circle" }
+  mark.gear_square:       { ru: "Шестерня в квадрате", en: "Gear in a square" }
+  mark.moon_circle:       { ru: "Луна в круге", en: "Moon in a circle" }
+  mark.moon_square:       { ru: "Луна в квадрате", en: "Moon in a square" }
+  mark.feather_circle:    { ru: "Перо в круге", en: "Feather in a circle" }
+  mark.feather_square:    { ru: "Перо в квадрате", en: "Feather in a square" }
+  mark.star_circle:       { ru: "Звезда в круге", en: "Star in a circle" }
+  mark.star_square:       { ru: "Звезда в квадрате", en: "Star in a square" }
+  mark.wave_circle:       { ru: "Волна в круге", en: "Wave in a circle" }
+  mark.wave_square:       { ru: "Волна в квадрате", en: "Wave in a square" }
+  mark.lantern_circle:    { ru: "Фонарь в круге", en: "Lantern in a circle" }
+  mark.lantern_square:    { ru: "Фонарь в квадрате", en: "Lantern in a square" }
+  mark.title:             { ru: "Метка", en: "Mark" }
   loc.work:               { ru: "Мастерская", en: "Workshop" }
   loc.chap:               { ru: "Часовня", en: "Chapel" }
   room.workshop:          { ru: "Мастерская", en: "Workshop" }

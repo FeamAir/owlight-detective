@@ -1,7 +1,4 @@
-# Служебные строки зоны 5, которых нет в slice-05-texts.md v0.2: отладка и четвёртое перо (F4 — заглушка, текст —
-# сценаристу: по образцу item.feather2). Тексты сценариста — strings_zone5.yaml (генерируется).
+# Служебные строки зоны 5, которых нет в slice-05-texts.md: отладка. Тексты сценариста — strings_zone5.yaml (генерируется).
 strings:
   debug.sp.z5_enter:    { ru: "Зона 5: утро дня 2", en: "Zone 5: the second morning" }
   debug.test.z5_enter:  { ru: "Зона 5 (утро, после «Ночи 1»)", en: "Zone 5 (morning, after Night 1)" }
-  item.feather4:        { ru: "Латунное перо: четвёртое", en: "Brass feather: the fourth" }
-  item.feather4.desc:   { ru: "Четвёртое латунное перо Совиного пути. Лежало в нише под алтарём часовни, рядом с печаткой.", en: "The fourth brass feather of the Owl Path. It lay in the niche under the chapel altar, beside a seal." }

@@ -544,7 +544,7 @@ hotspots:
       #   the first tap at the door in zone 5 (no anchor of its own yet: the door's close-up, then the door is a passage)
       - when: [ev.EV-ZONE5-ENTER, {not_flag: seen.z5_poker_again}]
         kind: closeup
-        line: DLG-LIV-008
+        line: DLG-LIV-110
         give: [IT-POKER]
         set: [seen.z5_poker_again]
       - when: {flag: gate.GT-P11}

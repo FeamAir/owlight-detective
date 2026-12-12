@@ -147,7 +147,7 @@ snapshots:
   # --- зона 5 (slice-05-spec v0.6, 8.2): значения — слои ValueLayers поверх крупных планов
   - { id: SNAP-WORK-STRIP,     asset: cu_work_cipher,    auto: all, title: snap.work_strip,     params_from: values.PZ-WORK-03 }
   - { id: SNAP-WORK-DRIVE,     asset: cu_work_drive,     auto: all, title: snap.work_drive }
-  - { id: SNAP-MAZE-PEDESTALS, asset: cu_maze_statues_day, auto: all, title: snap.maze_pedestals, params_from: values.PZ-MAZE-02 }
+  - { id: SNAP-MAZE-PEDESTALS, asset: cu_maze_top, auto: all, title: snap.maze_pedestals, params_from: values.PZ-MAZE-02 }
   - { id: SNAP-MAZE-DIAL,      asset: cu_maze_dial_day,  auto: all, title: snap.maze_dial,      params_from: values.PZ-MAZE-03 }
   - { id: SNAP-CHAP-GLASS,     asset: cu_chap_glass,     auto: all, title: snap.chap_glass,     params_from: values.PZ-CHAP-02 }
 

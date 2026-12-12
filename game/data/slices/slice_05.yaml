@@ -89,10 +89,12 @@ slice:
     chap_slab_signs:     { where: [cu_chap_slabs], values: PZ-CHAP-02 }
     chap_step_text:      { where: [cu_chap_slabs, cu_chap_altar_glass], string: doc.chap.altar }
   debug:
-    # «Тест: начать с зоны»: зона 5 — после «Ночи 1» (обе ветки зон 2–4 пройдены, бонусы не решены)
+    # «Тест: начать с зоны»: зона 5 — после «Ночи 1»: решены все обязательные головоломки зон 1–4 (тесты 0.4 п. 3:
+    #   иначе висят цели прошлых зон — «Чьей чашки нет в буфете?»), бонусы не решены
     start_points:
       - &z5 { id: z5_enter, vp: VP-HALL-1, label_key: debug.sp.z5_enter,
           solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-LIV-01, PZ-DIN-01, PZ-LIV-02,
                    PZ-KIT-01, PZ-CASE-01, PZ-HALL-01, PZ-LIB-04, PZ-LIB-01, PZ-LIB-02, PZ-GAL-01, PZ-LIB-03, PZ-BIL-01,
                    PZ-STUDY-04, EV-P22, PZ-JUL-01, EV-JCONF, EV-SUPPER-BELL, EV-P23, PZ-CONS-01, PZ-CONS-02,
                    PZ-DOC-01, PZ-GAL-02, PZ-MAZE-01, PZ-CASE-02, EV-NIGHT1],

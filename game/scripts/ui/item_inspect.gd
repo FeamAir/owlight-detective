@@ -36,7 +36,18 @@ func _ready() -> void:
 	v.add_child(UiKit.label(Game.t(it.get("name_key", item_id)), UiKit.FONT_UI + 8, UiKit.LAMP))
 	# zone 2: the sample's description follows the branch (cup / teapot); F1 names the count of feathers
 	var desc_key := Zone2.sediment_desc(Game.state) if it.has("desc_by") else str(it.get("desc_key", ""))
-	v.add_child(UiKit.label(Game.t(desc_key, it.get("desc_params", {}))))
+	var params: Dictionary = it.get("desc_params", {})
+	if item_id == "IT-OWLPATH":
+		# the pouch: the count of feathers, and their places — a gap where one is not found yet (F1, F2, —, F4)
+		var op := Zone5.owl_path(Game.state)
+		params = {"n": op["n"]}
+		var row: Array = []
+		for i in op["slots"].size():
+			row.append(str(i + 1) if str(op["slots"][i]) != "" else "—")
+		v.add_child(UiKit.label(Game.t(desc_key, params), UiKit.FONT_UI))
+		v.add_child(UiKit.label("  ·  ".join(row), UiKit.FONT_UI + 4, UiKit.LAMP))
+	else:
+		v.add_child(UiKit.label(Game.t(desc_key, params)))
 	if item_id == "IT-TICKET":
 		# v1.4: the ticket drawn by code, the fields of the level (TicketView) instead of a text and a picture
 		pic.visible = false

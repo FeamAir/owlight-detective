@@ -43,7 +43,7 @@ items:
   - { id: IT-FEATHER-2, name_key: item.feather2, desc_key: item.feather2.desc, inspect: { asset: item_feather2, sides: 2 },
       removable: false }                                                                                  # F2, слот «Совиный путь»
   # --- зона 5 (slice-05-spec v0.6, 8.1). Иконки — временные, рисованные (tools/zone5_item_icons.py), пока моделей нет в
-  #   IconModels каркаса; F4 — слот «Совиный путь» (строки item.feather4 — заглушка strings_zone5_stub.yaml).
+  #   IconModels каркаса; F4 — слот «Совиный путь» (пропуск на месте F3 до зоны 6/7 — Zone5.owl_path).
   - { id: IT-VALVE-KEY, name_key: item.valve_key, desc_key: item.valve_key.desc, inspect: { asset: item_valve_key, sides: 2 } }   # акт V (CEL-05, П31)
   - { id: IT-GNOMON, name_key: item.gnomon, desc_key: item.gnomon.desc, inspect: { asset: item_gnomon, sides: 2 },
       consumed_by: [PZ-MAZE-03] }                     # из колонны часов (MAZE-02); остаётся в гнезде

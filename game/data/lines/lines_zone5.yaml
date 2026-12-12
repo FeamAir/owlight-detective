@@ -147,6 +147,15 @@ lines:
     text_en: Morning, Miss West. Still not playing. Not even against myself.
     audio_ru: null
     audio_en: null
+  - line_id: DLG-LIV-110
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Кочерга так и стоит у двери оранжереи, где я её оставила. Заберу. Ещё пригодится.
+    text_en: The poker's still leaning by the orangery door, where I left it. I'll take it. It may come in handy again.
+    audio_ru: null
+    audio_en: null
   - line_id: DLG-WORK0-001
     speaker_id: CLARA
     emotion: thoughtful
@@ -559,6 +568,15 @@ lines:
     status: approved
     text_ru: Маятник в квадрате. В книге Марты — вместо имени.
     text_en: A pendulum in a square. In Martha's book — instead of a name.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CHAP-032
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Перо четвёртое — со звездой. А третьего у меня нет. Пропустила? Или до него я ещё не дошла.
+    text_en: The fourth feather — with a star. But I don't have the third. Did I miss it? Or have I just not reached it yet?
     audio_ru: null
     audio_en: null
   - line_id: DLG-CHAP-040

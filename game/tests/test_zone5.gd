@@ -323,3 +323,72 @@ func test_puzzle_screens_take_the_answers() -> void:
 		var s := Zone5PuzzleScreen.new()
 		check(s.has_method("_side_" + scr) and s.has_method("_draw_" + scr), "%s: the screen %s is built" % [pz, scr])
 		s.free()
+
+
+
+## The value layers of zone 5 (slice_05.yaml value_layers; «видно в мире»): every picture that shows a layer's thing
+## draws it — the close-ups of the touch zones (every state), the snapshots, the item cards with their own picture.
+func test_value_layers_everywhere_their_thing_is_seen() -> void:
+	var where := {}
+	for lid in data.raw["slice5"].get("value_layers", {}):
+		for a in data.raw["slice5"]["value_layers"][lid].get("where", []):
+			where[str(a)] = lid
+			check(ValueLayers.has_layer(str(a)), "layer %s: %s draws it" % [lid, a])
+	var shown := 0
+	for hid in data.ids("hotspots"):
+		var act: Dictionary = data.hotspot(hid).get("action", {})
+		var assets: Array = [act.get("asset", "")]
+		for stt in act.get("states", []):
+			assets.append(stt.get("asset", ""))
+		for a in assets:
+			if where.has(str(a)):
+				shown += 1
+				check(ValueLayers.has_layer(str(a)), "%s: its close-up %s draws %s" % [hid, a, where[a]])
+	for sid in data.ids("snapshots"):
+		var a2 := str(data.snapshot(sid).get("asset", ""))
+		if where.has(a2):
+			shown += 1
+			check(ValueLayers.has_layer(a2), "snapshot %s (%s) draws %s" % [sid, a2, where[a2]])
+	check(shown >= 10, "the layers' pictures are used (%d)" % shown)
+	# the snapshots that carry a puzzle's source show it: the pedestals — all four (the top view), the dial, the glass, the strip
+	for pair in [["SNAP-MAZE-PEDESTALS", "maze_pedestal_signs"], ["SNAP-MAZE-DIAL", "maze_dial_open"],
+			["SNAP-CHAP-GLASS", "chap_glass_stars"], ["SNAP-WORK-STRIP", "work_strip"]]:
+		var a3 := str(data.snapshot(pair[0]).get("asset", ""))
+		check(Array(data.raw["slice5"]["value_layers"][pair[1]]["where"]).has(a3), "%s shows %s (%s)" % [pair[0], pair[1], a3])
+
+
+## Texts 0.4 п. 1: F4 before F3 — the pouch shows a gap at the third place, not F4 moved up; the count is of feathers.
+func test_owl_path_keeps_the_gap_of_the_third_feather() -> void:
+	var st := _z5("normal")
+	var op := Zone5.owl_path(st)
+	check(op["slots"] == ["IT-OWLPATH", "IT-FEATHER-2"] and int(op["n"]) == 2, "before the chapel: F1, F2 (%s)" % str(op))
+	st.give("IT-FEATHER-4")
+	op = Zone5.owl_path(st)
+	check(op["slots"] == ["IT-OWLPATH", "IT-FEATHER-2", "", "IT-FEATHER-4"], "F4: a gap at the third place (%s)" % str(op))
+	check(int(op["n"]) == 3, "three feathers (%s)" % str(op))
+	check(data.has_line("DLG-CHAP-032") and data.raw["strings"].has("item.feather4") and data.raw["strings"].has("nb.margin.feather4"),
+		"the writer's F4 lines")
+	Zone5.enter(st)
+	st.solve("PZ-CHAP-03")
+	check(Array(Zone5.update(st)["lines"]).has("DLG-CHAP-032"), "Clara notices the missing third feather")
+	check(not Array(Zone5.update(st)["lines"]).has("DLG-CHAP-032"), "once")
+
+
+## Texts 0.4 п. 3: the debug entry into zone 5 has every mandatory puzzle of zones 1–4 solved, and then no goal of the
+## earlier zones is left open (S-05 «Чьей чашки нет в буфете?» closes by PZ-DIN-01, as in a real play-through).
+func test_no_goal_of_the_earlier_zones_is_left_open() -> void:
+	var sp: Dictionary = data.raw["slice5"]["debug"]["test_starts"][0]
+	for n in data.raw["progression"]["nodes"]:
+		var zn := int(n["zone"]) if n.get("zone") != null else 1
+		if typeof(n.get("mandatory")) == TYPE_BOOL and n["mandatory"] and zn <= 4 and str(n.get("kind", "")) == "puzzle":
+			check(Array(sp["solved"]).has(n["id"]), "the debug start solves %s (zone %d)" % [n["id"], zn])
+	var z5 := ["G-16", "S-17", "S-18", "G-17", "G-18", "G-19"]
+	for lvl in GameData.LEVELS:
+		var st := _z5(lvl)
+		Zone5.enter(st)
+		for gid in data.ids("goals"):
+			if z5.has(gid):
+				continue
+			check(st.goal_closed(data.goal(gid)), "%s: the goal %s of an earlier zone is closed in the morning" % [lvl, gid])
+		for gid in st.active_goals():
+			check(z5.has(gid), "%s: only zone-5 goals are open (%s)" % [lvl, gid])

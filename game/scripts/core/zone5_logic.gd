@@ -103,7 +103,29 @@ static func update(st: GameState) -> Dictionary:
 			out["lines"].append("DLG-MAZE-103")
 		else:
 			out["lines"].append("DLG-MAZE-101")
+	if st.is_solved("PZ-CHAP-03") and st.inventory.has("IT-FEATHER-4") and not st.has("zone5.feather4_said"):
+		st.set_flag("zone5.feather4_said")
+		out["lines"].append("DLG-CHAP-032")     # the fourth feather before the third (texts 0.4 п. 1)
 	return out
+
+
+# ------------------------------------------------------------ the Owl Path (texts 0.4 п. 1)
+
+## The feathers of the pouch «Совиный путь» by their number: F1 is the pouch itself (IT-OWLPATH), Fn — IT-FEATHER-n.
+## A feather not found yet leaves a gap at its place ("" — F4 before F3 stays the fourth). {slots: [ids or ""], n}.
+static func owl_path(st: GameState) -> Dictionary:
+	var top := 0
+	var have := {}
+	for it in st.inventory:
+		var id := str(it)
+		var k := 1 if id == "IT-OWLPATH" else (int(id.substr(11)) if id.begins_with("IT-FEATHER-") else 0)
+		if k > 0:
+			have[k] = id
+			top = maxi(top, k)
+	var slots: Array = []
+	for k in range(1, top + 1):
+		slots.append(str(have.get(k, "")))
+	return {"slots": slots, "n": have.size()}
 
 
 ## The sundial screen, stage 1: the gnomon goes into the socket (the item stays in the bag till MAZE-03 is solved — the
