@@ -1,0 +1,101 @@
+# Ролик 4 недели 1 — «сова в праздничный вечер» (scripts/week1/04-thu-1224-owl-holiday-eve.md).
+# Координаты x, y, h — в пикселях исходной картинки фона (bg). Камера: центр x/y и высота окна h (ширина = h*9/16).
+# Спрайт: x — центр, y — низ (где стоит на столе), h — высота. Время в эффектах — от начала кадра, секунды.
+id: pilot-04-owl-holiday-eve
+script: scripts/week1/04-thu-1224-owl-holiday-eve.md
+game_ref: origin/ccr-ef3093fc-rjldw9
+sources:
+  office: game/assets/intro/intro_s1_office.webp   # контора «Атласа», зелёная лампа, окно с дождём
+  desk: game/assets/intro/intro_s3_desk.webp       # стол под лампой
+  owl: game/art_src/painted/items/item_owl.png     # заводная сова Клары (1024, прозрачный фон)
+voice:
+  voice_id: QkaQEN3vKEXz4Esvof6f
+  model_id: eleven_v3
+  language_code: en
+  stability: 0.5
+  similarity_boost: 0.75
+  seed: 1930
+badge: AI character
+max_pause: 0.55   # паузы внутри реплики длиннее — укорачиваются
+crossfade: 0.4
+grade: {vignette: 0.38, grain: 0.05, fade_in: 0.2, fade_out: 0.7}
+ambience: {rain: 0.05, keys: [[0, 0.7], [3, 1.0], [8, 0.6], [19, 0.4], [23, 0.3]]}
+cover: {label: "FROM CLARA'S DESK", title: "HOLIDAY EVENING", shot: 4, t: 1.2}
+contact_out: team/video/pilot-04-contact.png
+contact: [1.8, 6.6, 16.4, 21.8]
+
+owl_tilt: &owl_eyes [[0.369, 0.227], [0.724, 0.231]]
+
+shots:
+  - name: owl-key            # 0–3: крупно сова, «тр-р-р»
+    dur: 3.0
+    bg: desk
+    bg_blur: 1.5
+    pad: 300
+    cam: {from: {x: 820, y: 520, h: 820}, to: {x: 820, y: 470, h: 640}}
+    sprites:
+      - {src: owl, x: 820, y: 650, h: 380, warm: 0.06, shade: 0.95, side_light: 0.15,
+         glints: [{t: 2.3, w: 0.25, eyes: *owl_eyes}]}
+    fx:
+      glow: [{x: 830, y: 120, r: 420, strength: 0.18, flicker: 0.08}]
+    vo: {tag: "[softly]", text: "Everyone went home at four.", at: 0.85}
+    sub: "Everyone went home at four."
+    sfx: [{name: trr, at: 0.1, dur: 1.2, turns: 3, gain: 0.34}]
+
+  - name: office-empty       # 3–8: пустая контора, дождь -> снег (вешалки с пальто нет: рисунок кодом выглядел грубо)
+    dur: 5.0
+    bg: office
+    pad: 260
+    cam: {from: {x: 980, y: 420, h: 720}, to: {x: 470, y: 400, h: 660}}
+    fx:
+      glow: [{x: 1270, y: 360, r: 300, strength: 0.25, flicker: 0.12}]
+      rain: {rects: [[165, 15, 368, 488], [392, 15, 575, 488]], keys: [[0, 1], [2.4, 1], [4.6, 0.1]]}
+      snow: {rects: [[165, 15, 368, 488], [392, 15, 575, 488]], keys: [[1.4, 0], [4.6, 1]]}
+    vo: {tag: "[dryly]", text: "The office is empty. The archive isn't.", at: 0.5}
+    sub: "The office is empty. The archive isn't."
+
+  - name: folders            # 8–13: стол под лампой, папка «1» отодвигается к краю
+    dur: 5.0
+    bg: office
+    pad: 260
+    cam: {from: {x: 1230, y: 560, h: 640}, to: {x: 1200, y: 600, h: 520}}
+    sprites:
+      - {src: "@folders", x: 1140, y: 645, h: 80, shade: 0.8, warm: 0.08, side_light: 0.3}
+      - {src: "@folder:1", x: 1146, y: 616, h: 60, x_keys: [[1.4, 1146], [3.4, 1108]], y_keys: [[1.4, 616], [3.4, 652]],
+         shade: 0.85, warm: 0.08, side_light: 0.3}
+    fx:
+      glow: [{x: 1270, y: 360, r: 260, strength: 0.3, flicker: 0.12}]
+    vo: {tag: "[dryly]", text: "Case one can wait one evening... [sighs] Almost.", at: 0.5}
+    sub: "Case 1 can wait. Almost."
+
+  - name: owl-lamp           # 13–19: сова у лампы, наклон головы + «тр-р-р», блик в глазах, снег в окне
+    dur: 6.0
+    bg: office
+    pad: 260
+    cam: {from: {x: 600, y: 560, h: 720}, to: {x: 600, y: 610, h: 560}}
+    sprites:
+      - {src: owl, x: 600, y: 700, h: 250, warm: 0.12, shade: 0.8, side_light: 0.4,
+         tilt: {cut: 0.375, pivot: [0.5, 0.375], keys: [[2.0, 0], [2.7, -6], [4.2, -6], [4.9, 0]]},
+         glints: [{t: 3.3, w: 0.3, eyes: *owl_eyes}]}
+    fx:
+      glow: [{x: 1250, y: 380, r: 700, strength: 0.35, flicker: 0.1}]
+      snow: {rects: [[165, 15, 368, 488], [392, 15, 575, 488]], keys: [[0, 1], [6, 1]]}
+    vo: {tag: "[warmly]", text: "Even on a holiday, someone is counting. Tonight it's me. Twelve turns of the key.", at: 0.15}
+    sub: "Even on a holiday, someone is counting."
+    sfx: [{name: trr, at: 2.0, dur: 1.4, turns: 3, gain: 0.22}]
+
+  - name: lamp-off           # 19–22: лампа гаснет, светлое окно со снегом и силуэт совы
+    dur: 3.0
+    xfade: false
+    bg: office
+    pad: 260
+    cam: {from: {x: 600, y: 610, h: 560}, to: {x: 570, y: 570, h: 680}, ease: false}
+    sprites:
+      - {src: owl, x: 600, y: 700, h: 250, warm: 0.12, shade: 0.8, side_light: 0.4, lamp_dark: 0.06}
+    fx:
+      glow: [{x: 1250, y: 380, r: 700, strength: 0.35, flicker: 0.1}]
+      snow: {rects: [[165, 15, 368, 488], [392, 15, 575, 488]], keys: [[0, 1], [3, 1]]}
+      lamp_off: {t: 0.5, fade: 0.3, dark: 0.2, keep: [[160, 10, 580, 495]], keep_level: 0.9}
+    vo: {tag: "[warmly]", text: "Warm evening to you.", at: 0.9}
+    sub: "Warm evening to you."
+    sfx: [{name: click, at: 0.48, gain: 0.22}]
