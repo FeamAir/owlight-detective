@@ -9,6 +9,9 @@ sprites, effect masks and the grounds map, and deleted the hand-made gate_wallcl
    takes files back out). A render script saves them before it writes anything (`save`) and puts them back byte for
    byte when it ends, also on failure (`restore`): whatever the render produced for them, and files it deleted.
    To let a render replace one of them, take it off the list on purpose (the painted version is then lost).
+   `frozen <glob>` — protected, and the set is fixed: files the render adds there are removed again (their data
+   file is protected too, so they would be orphans). `keyed <yaml> <asset with {}>` — a generated YAML keyed by
+   asset (cu_zones.yaml: close-up → touch zones): the entries of protected assets are put back, the others stay new.
 
 2. Stamps — art_src/render_stamps.json: per render job (script + scene) the SHA-256 of its source files. `--if-stale`
    renders a job only when the hash of its sources differs from the stamp (mtimes play no part: a fresh checkout
@@ -34,15 +37,31 @@ MANIFEST = GAME / "art_src" / "painted" / "protected.txt"
 STAMPS = GAME / "art_src" / "render_stamps.json"
 
 
+def _lines(manifest: Path):
+    if manifest.exists():
+        for line in manifest.read_text(encoding="utf-8").splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line:
+                yield line
+
+
 def rules(manifest: Path = MANIFEST) -> list[tuple[bool, str]]:
     out = []
-    if not manifest.exists():
-        return out
-    for line in manifest.read_text(encoding="utf-8").splitlines():
-        line = line.split("#", 1)[0].strip()
-        if line:
-            out.append((not line.startswith("!"), line.lstrip("!").strip()))
+    for line in _lines(manifest):
+        if line.startswith("keyed "):
+            continue
+        if line.startswith("frozen "):
+            line = line[7:].strip()
+        out.append((not line.startswith("!"), line.lstrip("!").strip()))
     return out
+
+
+def frozen(manifest: Path = MANIFEST) -> list[str]:
+    return [line[7:].strip() for line in _lines(manifest) if line.startswith("frozen ")]
+
+
+def keyed(manifest: Path = MANIFEST) -> list[tuple[str, str]]:
+    return [tuple(line.split()[1:3]) for line in _lines(manifest) if line.startswith("keyed ")]
 
 
 def _match(rel: str, pat: str) -> bool:
@@ -76,8 +95,13 @@ def protected_files(root: Path = GAME, rl: list[tuple[bool, str]] | None = None)
     return sorted(out)
 
 
-def save(dst: Path, root: Path = GAME, rl=None) -> int:
+def save(dst: Path, root: Path = GAME, rl=None, manifest: Path = MANIFEST) -> int:
     files = protected_files(root, rl)
+    for y, _ in keyed(manifest):
+        if (root / y).exists():
+            t = dst / "keyed" / y
+            t.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(root / y, t)
     for rel in files:
         t = dst / "files" / rel
         t.parent.mkdir(parents=True, exist_ok=True)
@@ -86,19 +110,60 @@ def save(dst: Path, root: Path = GAME, rl=None) -> int:
     return len(files)
 
 
-def restore(src: Path, root: Path = GAME) -> list[str]:
-    """Put every saved file back as it was; returns those that the render had changed or deleted."""
+def restore(src: Path, root: Path = GAME, manifest: Path = MANIFEST) -> list[str]:
+    """Put every saved file back as it was, drop what the render added in frozen sets, merge keyed YAMLs; returns
+    what changed back."""
     lf = src / "list.json"
     if not lf.exists():
         return []
+    saved = json.loads(lf.read_text(encoding="utf-8"))
     back = []
-    for rel in json.loads(lf.read_text(encoding="utf-8")):
+    for rel in saved:
         s, d = src / "files" / rel, root / rel
         if not d.exists() or d.read_bytes() != s.read_bytes():
             d.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(s, d)
             back.append(rel)
+    known = set(saved)
+    for pat in frozen(manifest):
+        base = root / pat.split("*", 1)[0].rsplit("/", 1)[0]
+        if base.exists():
+            for p in base.rglob("*"):
+                rel = p.relative_to(root).as_posix()
+                if p.is_file() and _match(rel, pat) and rel not in known:
+                    p.unlink()
+                    back.append(rel + " (added by the render, removed)")
+    for y, asset in keyed(manifest):
+        if _merge_keyed(src / "keyed" / y, root / y, asset, root):
+            back.append(y + " (entries of protected assets)")
     return back
+
+
+def _merge_keyed(old_p: Path, new_p: Path, asset: str, root: Path) -> bool:
+    import yaml
+    if not old_p.exists() or not new_p.exists():
+        return False
+    old_t, new_t = old_p.read_text(encoding="utf-8"), new_p.read_text(encoding="utf-8")
+    if old_t == new_t:
+        return False
+    old, new = yaml.safe_load(old_t) or {}, yaml.safe_load(new_t) or {}
+    rl = rules()
+    merged = dict(new)
+    for k, v in old.items():
+        a = asset.replace("{}", str(k))
+        if (root / a).exists() and is_protected(a, rl):
+            merged[k] = v
+    if merged == old:                       # only protected entries differed: the file as it was, byte for byte
+        new_p.write_text(old_t, encoding="utf-8")
+        return True
+    if merged == new:
+        return False
+    if list(new) == sorted(new):
+        merged = dict(sorted(merged.items()))
+    head = "".join(l for l in new_t.splitlines(keepends=True) if l.startswith("#"))
+    new_p.write_text(head + yaml.safe_dump(merged, allow_unicode=True, sort_keys=False, width=140,
+                                           default_flow_style=None), encoding="utf-8")
+    return True
 
 
 def digest(srcs: list[str]) -> str:

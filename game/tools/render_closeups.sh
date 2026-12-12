@@ -79,7 +79,6 @@ render() {   # scene
     [ -f "$CU_DIR/$name.import" ] || printf '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=1\ncompress/lossy_quality=0.82\nmipmaps/generate=false\n' >"$CU_DIR/$name.import"
   done
   rm -rf "$OUT"
-  guard_end                                      # painted close-ups back before anything reads them
   if [ "$scene" = "slice01" ]; then
     # touch zones of the PIER-01 scene and the thumbnails of its points from the ID pass (layouts.yaml is rewritten)
     python3 "$GAME_DIR/tools/cu_zones.py" --asset cu_pier_scene_v14 --puzzle PZ-PIER-01
@@ -87,6 +86,7 @@ render() {   # scene
     python3 "$GAME_DIR/tools/cu_zones.py" --zones-yaml "${HOUSE_PREFIXES[@]}"
     python3 "$GAME_DIR/tools/cu_zones.py" --liv03     # LIV-03 differences from the ID passes of the photographs
   fi
+  guard_end                                      # painted close-ups and their touch zones back
   if [ -z "$cu_only" ]; then local srcs="src_$scene[@]"; guard_stamp "closeups_$scene" "${!srcs}"; fi   # a full render only
 }
 

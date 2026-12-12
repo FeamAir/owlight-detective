@@ -51,6 +51,43 @@ class Protect(unittest.TestCase):
         self.assertEqual(rg.restore(bak, self.root), [])                    # nothing to do the second time
 
 
+class FrozenAndKeyed(unittest.TestCase):
+    def test_frozen_set_and_keyed_yaml(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "game"
+            (root / "assets/layers").mkdir(parents=True)
+            (root / "assets/cu").mkdir(parents=True)
+            (root / "data").mkdir()
+            (root / "assets/layers/a.png").write_bytes(b"a")
+            (root / "assets/cu/cu_p.jpg").write_bytes(b"painted")
+            zones = "# head\ncu_n:\n  zones: {x: 1}\ncu_p:\n  zones: {x: 2}\n"
+            (root / "data/z.yaml").write_text(zones)
+            man = Path(d) / "m.txt"
+            man.write_text("frozen assets/layers/*\nassets/cu/*.jpg\nkeyed data/z.yaml assets/cu/{}.jpg\n")
+            old_rules, old_man = rg.rules, rg.MANIFEST
+            rg.MANIFEST = man
+            rg.rules = lambda manifest=man: old_rules(manifest)
+            try:
+                bak = Path(d) / "bak"
+                rg.save(bak, root, rg.rules(man), man)
+                (root / "assets/layers/new.png").write_bytes(b"orphan")       # a render adds a layer
+                (root / "data/z.yaml").write_text("# head\ncu_n:\n  zones: {x: 9}\ncu_p:\n  zones: {x: 7}\n")
+                rg.restore(bak, root, man)
+                self.assertFalse((root / "assets/layers/new.png").exists())
+                import yaml
+                z = yaml.safe_load((root / "data/z.yaml").read_text())
+                self.assertEqual(z["cu_p"]["zones"]["x"], 2, "the painted close-up keeps its zones")
+                self.assertEqual(z["cu_n"]["zones"]["x"], 9, "a blockout close-up takes the new ones")
+                # only the protected entry moved: the file comes back byte for byte
+                rg.save(bak, root, rg.rules(man), man)
+                before = (root / "data/z.yaml").read_text()
+                (root / "data/z.yaml").write_text(before.replace("x: 2", "x: 5"))
+                rg.restore(bak, root, man)
+                self.assertEqual((root / "data/z.yaml").read_text(), before)
+            finally:
+                rg.rules, rg.MANIFEST = old_rules, old_man
+
+
 class Stamps(unittest.TestCase):
     def test_stale_by_content_not_mtime(self):
         with tempfile.TemporaryDirectory() as d:

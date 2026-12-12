@@ -1,6 +1,8 @@
 # Painted / hand-made files that no render script may overwrite or delete (tools/render_guard.py; QA: build_apk.sh
 # re-rendered the blockout over them). Globs relative to game/; `**` crosses folders; `!glob` takes files back out.
 # A render script saves these before it writes and puts them back byte for byte when it ends.
+# `frozen <glob>`: the set is fixed too (files a render adds there are removed: their YAML is protected).
+# `keyed <yaml> <asset>`: a YAML keyed by asset — entries of protected assets are put back, new ones stay.
 # Painted something new over a blockout render? Add it here. Need the blockout render back? Take it off on purpose.
 
 # the artists' sources, raw sprites and masks
@@ -10,18 +12,20 @@ art_src/painted/**
 assets/pano/pan_*.jpg*
 assets/map/map_grounds.jpg*
 
-# close-ups and scene frames (zones 1–4 painted; the photographs of LIV-03 are made from the blockout by photo_finish.py)
+# close-ups and scene frames (zones 1–4 painted; the photographs of LIV-03 are made from the blockout by photo_finish.py),
+# and their touch zones: an entry of cu_zones.yaml follows its painted picture, not a moved blockout part
 assets/cu/*.jpg*
 !assets/cu/photo_*
+keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand
-assets/layers/*
+frozen assets/layers/*
 data/world/item_layers.yaml
 
 # people sprites (matched to the paintings by sprite_match.py) and where they stand
-assets/people/*
+frozen assets/people/*
 data/world/people_sprites.yaml
 
 # «Живая картинка»: effect masks fitted to the painted panoramas, and their numbers
-assets/pano_fx/*
+frozen assets/pano_fx/*
 data/world/pano_fx.yaml
