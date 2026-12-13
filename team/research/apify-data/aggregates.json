@@ -1,0 +1,1095 @@
+{
+ "per_account": {
+  "funcolle": {
+   "n": 65,
+   "median_views": 362700,
+   "mean_views": 1865114,
+   "median_comments_per_1k_views": 0.72,
+   "median_likes_per_100_views": 10.64,
+   "median_shares_per_1k": 0.43,
+   "median_saves_per_1k": 1.81,
+   "followers": 712700,
+   "total_videos_on_account": 65,
+   "first": "2020-11-21",
+   "last": "2024-03-25",
+   "median_duration_s": 33,
+   "format": "scene \"what is wrong\" (funcolle)"
+  },
+  "granddetective": {
+   "n": 81,
+   "median_views": 137300,
+   "mean_views": 275521,
+   "median_comments_per_1k_views": 0.8,
+   "median_likes_per_100_views": 6.42,
+   "median_shares_per_1k": 1.32,
+   "median_saves_per_1k": 3.59,
+   "followers": 852200,
+   "total_videos_on_account": 81,
+   "first": "2026-10-23",
+   "last": "2026-12-12",
+   "median_duration_s": 152,
+   "format": "story-riddle w/ solution, 70-215s"
+  },
+  "midnight.case.fil7": {
+   "n": 100,
+   "median_views": 1101,
+   "mean_views": 40831,
+   "median_comments_per_1k_views": 7.25,
+   "median_likes_per_100_views": 3.54,
+   "median_shares_per_1k": 1.15,
+   "median_saves_per_1k": 5.76,
+   "followers": 9247,
+   "total_videos_on_account": 466,
+   "first": "2026-08-27",
+   "last": "2026-12-12",
+   "median_duration_s": 12,
+   "format": "creepy \"Do you know?\" 12s"
+  },
+  "mr_riddles1": {
+   "n": 80,
+   "median_views": 11100,
+   "mean_views": 194543,
+   "median_comments_per_1k_views": 5.47,
+   "median_likes_per_100_views": 2.27,
+   "median_shares_per_1k": 6.12,
+   "median_saves_per_1k": 1.82,
+   "followers": 140300,
+   "total_videos_on_account": 162,
+   "first": "2025-03-16",
+   "last": "2026-10-24",
+   "median_duration_s": 61,
+   "format": "\"Which one is X?\" pick-one ~65s"
+  },
+  "riddle.tang": {
+   "n": 100,
+   "median_views": 61050,
+   "mean_views": 121213,
+   "median_comments_per_1k_views": 2.2,
+   "median_likes_per_100_views": 1.32,
+   "median_shares_per_1k": 2.28,
+   "median_saves_per_1k": 1.08,
+   "followers": 359400,
+   "total_videos_on_account": 409,
+   "first": "2025-03-07",
+   "last": "2025-05-16",
+   "median_duration_s": 63,
+   "format": "animated riddle test ~60s"
+  },
+  "themainriddleman": {
+   "n": 80,
+   "median_views": 4281,
+   "mean_views": 8700,
+   "median_comments_per_1k_views": 1.71,
+   "median_likes_per_100_views": 1.61,
+   "median_shares_per_1k": 0.32,
+   "median_saves_per_1k": 1.64,
+   "followers": 66300,
+   "total_videos_on_account": 354,
+   "first": "2024-04-29",
+   "last": "2026-07-29",
+   "median_duration_s": 60,
+   "format": "riddle of the day / prev. answer"
+  }
+ },
+ "per_hashtag_class": {
+  "#riddle|puzzle": {
+   "n": 119,
+   "median_views": 290800,
+   "mean_views": 1434894,
+   "median_comments_per_1k_views": 2.45,
+   "median_likes_per_100_views": 2.46,
+   "median_shares_per_1k": 1.35,
+   "median_saves_per_1k": 3.26
+  },
+  "#riddle|fandom/other": {
+   "n": 31,
+   "median_views": 139000,
+   "mean_views": 501497,
+   "median_comments_per_1k_views": 0.54,
+   "median_likes_per_100_views": 14.03,
+   "median_shares_per_1k": 11.96,
+   "median_saves_per_1k": 39.84
+  },
+  "#whoslying|puzzle": {
+   "n": 52,
+   "median_views": 3896,
+   "mean_views": 398120,
+   "median_comments_per_1k_views": 0.74,
+   "median_likes_per_100_views": 2.65,
+   "median_shares_per_1k": 0.37,
+   "median_saves_per_1k": 2.03
+  },
+  "#whoslying|game-show": {
+   "n": 58,
+   "median_views": 1050000,
+   "mean_views": 1888074,
+   "median_comments_per_1k_views": 0.21,
+   "median_likes_per_100_views": 6.99,
+   "median_shares_per_1k": 0.27,
+   "median_saves_per_1k": 2.76
+  },
+  "#whoslying|fandom/other": {
+   "n": 40,
+   "median_views": 392000,
+   "mean_views": 1060459,
+   "median_comments_per_1k_views": 0.38,
+   "median_likes_per_100_views": 6.82,
+   "median_shares_per_1k": 0.41,
+   "median_saves_per_1k": 3.19
+  },
+  "#mystery|mystery-story": {
+   "n": 100,
+   "median_views": 393500,
+   "mean_views": 2351613,
+   "median_comments_per_1k_views": 0.58,
+   "median_likes_per_100_views": 4.21,
+   "median_shares_per_1k": 1.96,
+   "median_saves_per_1k": 5.41
+  }
+ },
+ "puzzle_sample_size": 635,
+ "duration_puzzle_all": {
+  "0 slideshow": {
+   "n": 28,
+   "median_views": 1950,
+   "mean_views": 928332,
+   "median_comments_per_1k_views": 3.61,
+   "median_likes_per_100_views": 2.21,
+   "median_shares_per_1k": 0.64,
+   "median_saves_per_1k": 2.58
+  },
+  "01-15s": {
+   "n": 122,
+   "median_views": 1833,
+   "mean_views": 583196,
+   "median_comments_per_1k_views": 6.22,
+   "median_likes_per_100_views": 3.42,
+   "median_shares_per_1k": 0.96,
+   "median_saves_per_1k": 5.34
+  },
+  "16-30s": {
+   "n": 47,
+   "median_views": 135200,
+   "mean_views": 1917258,
+   "median_comments_per_1k_views": 0.77,
+   "median_likes_per_100_views": 2.43,
+   "median_shares_per_1k": 0.43,
+   "median_saves_per_1k": 2.09
+  },
+  "181s+": {
+   "n": 13,
+   "median_views": 38100,
+   "mean_views": 490362,
+   "median_comments_per_1k_views": 0.7,
+   "median_likes_per_100_views": 3.68,
+   "median_shares_per_1k": 1.5,
+   "median_saves_per_1k": 5.61
+  },
+  "31-60s": {
+   "n": 129,
+   "median_views": 34900,
+   "mean_views": 617607,
+   "median_comments_per_1k_views": 1.92,
+   "median_likes_per_100_views": 2.19,
+   "median_shares_per_1k": 0.95,
+   "median_saves_per_1k": 1.89
+  },
+  "61-90s": {
+   "n": 204,
+   "median_views": 44800,
+   "mean_views": 308161,
+   "median_comments_per_1k_views": 2.24,
+   "median_likes_per_100_views": 1.67,
+   "median_shares_per_1k": 1.78,
+   "median_saves_per_1k": 1.52
+  },
+  "91-180s": {
+   "n": 92,
+   "median_views": 50850,
+   "mean_views": 206810,
+   "median_comments_per_1k_views": 0.69,
+   "median_likes_per_100_views": 5.75,
+   "median_shares_per_1k": 1.07,
+   "median_saves_per_1k": 3.33
+  }
+ },
+ "duration_puzzle_2025_2026": {
+  "0 slideshow": {
+   "n": 23,
+   "median_views": 1807,
+   "mean_views": 1865,
+   "median_comments_per_1k_views": 3.78,
+   "median_likes_per_100_views": 2.26,
+   "median_shares_per_1k": 0.7,
+   "median_saves_per_1k": 2.52
+  },
+  "01-15s": {
+   "n": 114,
+   "median_views": 1671,
+   "mean_views": 262728,
+   "median_comments_per_1k_views": 6.57,
+   "median_likes_per_100_views": 3.47,
+   "median_shares_per_1k": 1.03,
+   "median_saves_per_1k": 5.68
+  },
+  "16-30s": {
+   "n": 18,
+   "median_views": 72600,
+   "mean_views": 149648,
+   "median_comments_per_1k_views": 3.09,
+   "median_likes_per_100_views": 1.29,
+   "median_shares_per_1k": 0.8,
+   "median_saves_per_1k": 2.48
+  },
+  "181s+": {
+   "n": 11,
+   "median_views": 16000,
+   "mean_views": 189228,
+   "median_comments_per_1k_views": 0.5,
+   "median_likes_per_100_views": 3.68,
+   "median_shares_per_1k": 1.5,
+   "median_saves_per_1k": 5.27
+  },
+  "31-60s": {
+   "n": 66,
+   "median_views": 42800,
+   "mean_views": 300812,
+   "median_comments_per_1k_views": 5.32,
+   "median_likes_per_100_views": 2.39,
+   "median_shares_per_1k": 3.44,
+   "median_saves_per_1k": 2.03
+  },
+  "61-90s": {
+   "n": 162,
+   "median_views": 72850,
+   "mean_views": 298565,
+   "median_comments_per_1k_views": 2.44,
+   "median_likes_per_100_views": 1.68,
+   "median_shares_per_1k": 2.72,
+   "median_saves_per_1k": 1.48
+  },
+  "91-180s": {
+   "n": 88,
+   "median_views": 55400,
+   "mean_views": 215241,
+   "median_comments_per_1k_views": 0.69,
+   "median_likes_per_100_views": 5.93,
+   "median_shares_per_1k": 1.12,
+   "median_saves_per_1k": 3.35
+  }
+ },
+ "duration_hashtag_puzzle_only": {
+  "0 slideshow": {
+   "n": 4,
+   "median_views": 2600000,
+   "mean_views": 6475267,
+   "median_comments_per_1k_views": 5.57,
+   "median_likes_per_100_views": 3.22,
+   "median_shares_per_1k": 4.09,
+   "median_saves_per_1k": 4.68
+  },
+  "01-15s": {
+   "n": 31,
+   "median_views": 100900,
+   "mean_views": 2163951,
+   "median_comments_per_1k_views": 2.51,
+   "median_likes_per_100_views": 2.14,
+   "median_shares_per_1k": 0.63,
+   "median_saves_per_1k": 3.08
+  },
+  "16-30s": {
+   "n": 19,
+   "median_views": 87600,
+   "mean_views": 152003,
+   "median_comments_per_1k_views": 2.35,
+   "median_likes_per_100_views": 1.29,
+   "median_shares_per_1k": 0.74,
+   "median_saves_per_1k": 2.2
+  },
+  "181s+": {
+   "n": 11,
+   "median_views": 309400,
+   "mean_views": 576042,
+   "median_comments_per_1k_views": 0.7,
+   "median_likes_per_100_views": 3.67,
+   "median_shares_per_1k": 2.0,
+   "median_saves_per_1k": 5.74
+  },
+  "31-60s": {
+   "n": 32,
+   "median_views": 373550,
+   "mean_views": 1273481,
+   "median_comments_per_1k_views": 2.4,
+   "median_likes_per_100_views": 2.43,
+   "median_shares_per_1k": 1.17,
+   "median_saves_per_1k": 3.24
+  },
+  "61-90s": {
+   "n": 43,
+   "median_views": 540400,
+   "mean_views": 893918,
+   "median_comments_per_1k_views": 4.12,
+   "median_likes_per_100_views": 3.21,
+   "median_shares_per_1k": 1.96,
+   "median_saves_per_1k": 3.04
+  },
+  "91-180s": {
+   "n": 31,
+   "median_views": 11500,
+   "mean_views": 324409,
+   "median_comments_per_1k_views": 0.22,
+   "median_likes_per_100_views": 2.5,
+   "median_shares_per_1k": 0.28,
+   "median_saves_per_1k": 2.09
+  }
+ },
+ "duration_bucket_composition": {
+  "91-180s": {
+   "@granddetective": 61,
+   "hashtag": 28,
+   "@funcolle": 2,
+   "@themainriddleman": 1
+  },
+  "61-90s": {
+   "@riddle.tang": 86,
+   "hashtag": 36,
+   "@mr_riddles1": 31,
+   "@themainriddleman": 27
+  },
+  "16-30s": {
+   "@funcolle": 27,
+   "hashtag": 19,
+   "@midnight.case.fil7": 1
+  },
+  "31-60s": {
+   "@themainriddleman": 32,
+   "hashtag": 32,
+   "@funcolle": 30,
+   "@mr_riddles1": 21
+  },
+  "01-15s": {
+   "@midnight.case.fil7": 92,
+   "hashtag": 28,
+   "@funcolle": 1,
+   "@themainriddleman": 1
+  },
+  "181s+": {
+   "hashtag": 10,
+   "@granddetective": 2,
+   "@midnight.case.fil7": 1
+  },
+  "0 slideshow": {
+   "@themainriddleman": 19,
+   "@midnight.case.fil7": 5,
+   "hashtag": 4
+  }
+ },
+ "duration_puzzle_without_midnight": {
+  "0 slideshow": {
+   "n": 23,
+   "median_views": 2035,
+   "mean_views": 1129965,
+   "median_comments_per_1k_views": 3.93,
+   "median_likes_per_100_views": 2.73,
+   "median_shares_per_1k": 0.98,
+   "median_saves_per_1k": 2.52
+  },
+  "01-15s": {
+   "n": 30,
+   "median_views": 120250,
+   "mean_views": 2235752,
+   "median_comments_per_1k_views": 1.96,
+   "median_likes_per_100_views": 1.49,
+   "median_shares_per_1k": 0.55,
+   "median_saves_per_1k": 2.24
+  },
+  "16-30s": {
+   "n": 46,
+   "median_views": 213000,
+   "mean_views": 1958913,
+   "median_comments_per_1k_views": 0.76,
+   "median_likes_per_100_views": 2.34,
+   "median_shares_per_1k": 0.43,
+   "median_saves_per_1k": 2.08
+  },
+  "181s+": {
+   "n": 12,
+   "median_views": 173750,
+   "mean_views": 531214,
+   "median_comments_per_1k_views": 0.6,
+   "median_likes_per_100_views": 4.29,
+   "median_shares_per_1k": 1.75,
+   "median_saves_per_1k": 5.67
+  },
+  "31-60s": {
+   "n": 129,
+   "median_views": 34900,
+   "mean_views": 617607,
+   "median_comments_per_1k_views": 1.92,
+   "median_likes_per_100_views": 2.19,
+   "median_shares_per_1k": 0.95,
+   "median_saves_per_1k": 1.89
+  },
+  "61-90s": {
+   "n": 203,
+   "median_views": 45400,
+   "mean_views": 309677,
+   "median_comments_per_1k_views": 2.25,
+   "median_likes_per_100_views": 1.66,
+   "median_shares_per_1k": 1.77,
+   "median_saves_per_1k": 1.53
+  },
+  "91-180s": {
+   "n": 92,
+   "median_views": 50850,
+   "mean_views": 206810,
+   "median_comments_per_1k_views": 0.69,
+   "median_likes_per_100_views": 5.75,
+   "median_shares_per_1k": 1.07,
+   "median_saves_per_1k": 3.33
+  }
+ },
+ "granddetective_by_period": {
+  "videos 1-25 (23.10-02.11, median dur 85s)": {
+   "n": 25,
+   "median_views": 209800,
+   "mean_views": 504276,
+   "median_comments_per_1k_views": 0.84,
+   "median_likes_per_100_views": 5.7,
+   "median_shares_per_1k": 1.3,
+   "median_saves_per_1k": 3.52
+  },
+  "videos 26-50 (03.11-17.11, median dur 158s)": {
+   "n": 25,
+   "median_views": 194100,
+   "mean_views": 296460,
+   "median_comments_per_1k_views": 0.68,
+   "median_likes_per_100_views": 6.34,
+   "median_shares_per_1k": 1.4,
+   "median_saves_per_1k": 3.73
+  },
+  "videos 51-81 (17.11-12.12, median dur 165s)": {
+   "n": 31,
+   "median_views": 32200,
+   "mean_views": 74156,
+   "median_comments_per_1k_views": 0.96,
+   "median_likes_per_100_views": 6.95,
+   "median_shares_per_1k": 1.32,
+   "median_saves_per_1k": 3.46
+  }
+ },
+ "granddetective_by_duration": {
+  "101-160s": {
+   "n": 32,
+   "median_views": 55650,
+   "mean_views": 163649,
+   "median_comments_per_1k_views": 0.89,
+   "median_likes_per_100_views": 7.01,
+   "median_shares_per_1k": 1.44,
+   "median_saves_per_1k": 3.72
+  },
+  "161s+": {
+   "n": 30,
+   "median_views": 131050,
+   "mean_views": 194309,
+   "median_comments_per_1k_views": 0.67,
+   "median_likes_per_100_views": 6.43,
+   "median_shares_per_1k": 1.34,
+   "median_saves_per_1k": 3.47
+  },
+  "<=100s": {
+   "n": 19,
+   "median_views": 418000,
+   "mean_views": 592168,
+   "median_comments_per_1k_views": 0.84,
+   "median_likes_per_100_views": 5.46,
+   "median_shares_per_1k": 1.15,
+   "median_saves_per_1k": 3.36
+  }
+ },
+ "funcolle_by_era": {
+  "2020-11..2021-01 (36 scene videos with question caption)": {
+   "n": 37,
+   "median_views": 1400000,
+   "mean_views": 3275716,
+   "median_comments_per_1k_views": 0.89,
+   "median_likes_per_100_views": 13.15,
+   "median_shares_per_1k": 0.63,
+   "median_saves_per_1k": 2.24
+  },
+  "2024-03 restart (29 videos, mostly no caption)": {
+   "n": 28,
+   "median_views": 814,
+   "mean_views": 1105,
+   "median_comments_per_1k_views": 0.0,
+   "median_likes_per_100_views": 1.71,
+   "median_shares_per_1k": 0.0,
+   "median_saves_per_1k": 0.0
+  }
+ },
+ "funcolle_first10_vs_rest": {
+  "first 10": {
+   "n": 10,
+   "median_views": 5600000,
+   "mean_views": 8550000,
+   "median_comments_per_1k_views": 0.67,
+   "median_likes_per_100_views": 13.0,
+   "median_shares_per_1k": 0.68,
+   "median_saves_per_1k": 2.89
+  },
+  "11-36": {
+   "n": 27,
+   "median_views": 654400,
+   "mean_views": 1322277,
+   "median_comments_per_1k_views": 0.93,
+   "median_likes_per_100_views": 13.41,
+   "median_shares_per_1k": 0.6,
+   "median_saves_per_1k": 2.24
+  }
+ },
+ "top10_vs_rest_puzzle_all": {
+  "n_top": 64,
+  "n_rest": 571,
+  "top_min_value": 1000000,
+  "caption is a question (?)": "top 58% vs rest 35%",
+  "starts Which/Who/What/Why/How/Can/Do": "top 53% vs rest 31%",
+  "pick-one form (Which X / Who is / Who did)": "top 16% vs rest 12%",
+  "explicit \"comment\"/\"answer\" CTA": "top 22% vs rest 9%",
+  "challenge to viewer (\"can you\"/\"only x%\"/\"are you able\")": "top 23% vs rest 4%",
+  "numbered/series (part, pt, #N, day N)": "top 5% vs rest 0%",
+  "emoji in caption": "top 22% vs rest 11%",
+  "no text besides hashtags": "top 3% vs rest 33%",
+  "caption <=40 chars (w/o hashtags)": "top 69% vs rest 53%",
+  "top_median_duration": 46.0,
+  "rest_median_duration": 60,
+  "top_median_comments_per_1k": 1.08,
+  "rest_median_comments_per_1k": 2.17
+ },
+ "top10_vs_rest_hashtag_puzzle": {
+  "n_top": 17,
+  "n_rest": 154,
+  "top_min_value": 2800000,
+  "caption is a question (?)": "top 65% vs rest 47%",
+  "starts Which/Who/What/Why/How/Can/Do": "top 47% vs rest 29%",
+  "pick-one form (Which X / Who is / Who did)": "top 18% vs rest 17%",
+  "explicit \"comment\"/\"answer\" CTA": "top 41% vs rest 22%",
+  "challenge to viewer (\"can you\"/\"only x%\"/\"are you able\")": "top 41% vs rest 15%",
+  "numbered/series (part, pt, #N, day N)": "top 6% vs rest 2%",
+  "emoji in caption": "top 24% vs rest 36%",
+  "no text besides hashtags": "top 6% vs rest 6%",
+  "caption <=40 chars (w/o hashtags)": "top 65% vs rest 58%",
+  "top_median_duration": 53,
+  "rest_median_duration": 61.0,
+  "top_median_comments_per_1k": 3.85,
+  "rest_median_comments_per_1k": 1.53
+ },
+ "top10_vs_rest_within_account_relative": {
+  "n_top": 48,
+  "n_rest": 430,
+  "top_min_value": 8.0,
+  "caption is a question (?)": "top 62% vs rest 30%",
+  "starts Which/Who/What/Why/How/Can/Do": "top 62% vs rest 30%",
+  "pick-one form (Which X / Who is / Who did)": "top 29% vs rest 8%",
+  "explicit \"comment\"/\"answer\" CTA": "top 8% vs rest 5%",
+  "challenge to viewer (\"can you\"/\"only x%\"/\"are you able\")": "top 6% vs rest 2%",
+  "numbered/series (part, pt, #N, day N)": "top 0% vs rest 0%",
+  "emoji in caption": "top 8% vs rest 4%",
+  "no text besides hashtags": "top 12% vs rest 40%",
+  "caption <=40 chars (w/o hashtags)": "top 77% vs rest 51%",
+  "top_median_duration": 60.0,
+  "rest_median_duration": 61.0,
+  "top_median_comments_per_1k": 1.56,
+  "rest_median_comments_per_1k": 2.13
+ },
+ "posting_hour_toronto_puzzle_2025_2026": {
+  "00-02h": {
+   "n": 10,
+   "median_views": 101000,
+   "share_in_top10pct": "3/10"
+  },
+  "03-05h": {
+   "n": 15,
+   "median_views": 2045,
+   "share_in_top10pct": "1/15"
+  },
+  "06-08h": {
+   "n": 45,
+   "median_views": 2655,
+   "share_in_top10pct": "2/45"
+  },
+  "09-11h": {
+   "n": 149,
+   "median_views": 17200,
+   "share_in_top10pct": "11/149"
+  },
+  "12-14h": {
+   "n": 101,
+   "median_views": 19000,
+   "share_in_top10pct": "16/101"
+  },
+  "15-17h": {
+   "n": 47,
+   "median_views": 22700,
+   "share_in_top10pct": "6/47"
+  },
+  "18-20h": {
+   "n": 43,
+   "median_views": 53900,
+   "share_in_top10pct": "5/43"
+  },
+  "21-23h": {
+   "n": 72,
+   "median_views": 74100,
+   "share_in_top10pct": "4/72"
+  }
+ },
+ "posting_weekday_toronto_puzzle_2025_2026": {
+  "Sat": {
+   "n": 82,
+   "median_views": 37650,
+   "in_top10pct": 6
+  },
+  "Fri": {
+   "n": 80,
+   "median_views": 29850,
+   "in_top10pct": 10
+  },
+  "Thu": {
+   "n": 58,
+   "median_views": 43450,
+   "in_top10pct": 8
+  },
+  "Wed": {
+   "n": 61,
+   "median_views": 16300,
+   "in_top10pct": 5
+  },
+  "Tue": {
+   "n": 53,
+   "median_views": 15800,
+   "in_top10pct": 4
+  },
+  "Mon": {
+   "n": 83,
+   "median_views": 28400,
+   "in_top10pct": 11
+  },
+  "Sun": {
+   "n": 65,
+   "median_views": 31700,
+   "in_top10pct": 4
+  }
+ },
+ "comments_by_format": {
+  "@funcolle — scene \"what is wrong\" (funcolle)": {
+   "n": 65,
+   "median_views": 362700,
+   "mean_views": 1865114,
+   "median_comments_per_1k_views": 0.72,
+   "median_likes_per_100_views": 10.64,
+   "median_shares_per_1k": 0.43,
+   "median_saves_per_1k": 1.81
+  },
+  "@granddetective — story-riddle w/ solution, 70-215s": {
+   "n": 81,
+   "median_views": 137300,
+   "mean_views": 275521,
+   "median_comments_per_1k_views": 0.8,
+   "median_likes_per_100_views": 6.42,
+   "median_shares_per_1k": 1.32,
+   "median_saves_per_1k": 3.59
+  },
+  "@riddle.tang — animated riddle test ~60s": {
+   "n": 100,
+   "median_views": 61050,
+   "mean_views": 121213,
+   "median_comments_per_1k_views": 2.2,
+   "median_likes_per_100_views": 1.32,
+   "median_shares_per_1k": 2.28,
+   "median_saves_per_1k": 1.08
+  },
+  "@midnight.case.fil7 — creepy \"Do you know?\" 12s": {
+   "n": 100,
+   "median_views": 1101,
+   "mean_views": 40831,
+   "median_comments_per_1k_views": 7.25,
+   "median_likes_per_100_views": 3.54,
+   "median_shares_per_1k": 1.15,
+   "median_saves_per_1k": 5.76
+  },
+  "@mr_riddles1 — \"Which one is X?\" pick-one ~65s": {
+   "n": 52,
+   "median_views": 28700,
+   "mean_views": 291246,
+   "median_comments_per_1k_views": 9.14,
+   "median_likes_per_100_views": 2.65,
+   "median_shares_per_1k": 8.9,
+   "median_saves_per_1k": 1.89
+  },
+  "@themainriddleman — riddle of the day / prev. answer": {
+   "n": 80,
+   "median_views": 4281,
+   "mean_views": 8700,
+   "median_comments_per_1k_views": 1.71,
+   "median_likes_per_100_views": 1.61,
+   "median_shares_per_1k": 0.32,
+   "median_saves_per_1k": 1.64
+  },
+  "#riddle|puzzle": {
+   "n": 119,
+   "median_views": 290800,
+   "mean_views": 1434894,
+   "median_comments_per_1k_views": 2.45,
+   "median_likes_per_100_views": 2.46,
+   "median_shares_per_1k": 1.35,
+   "median_saves_per_1k": 3.26
+  },
+  "#riddle|fandom/other": {
+   "n": 31,
+   "median_views": 139000,
+   "mean_views": 501497,
+   "median_comments_per_1k_views": 0.54,
+   "median_likes_per_100_views": 14.03,
+   "median_shares_per_1k": 11.96,
+   "median_saves_per_1k": 39.84
+  },
+  "#whoslying|puzzle": {
+   "n": 52,
+   "median_views": 3896,
+   "mean_views": 398120,
+   "median_comments_per_1k_views": 0.74,
+   "median_likes_per_100_views": 2.65,
+   "median_shares_per_1k": 0.37,
+   "median_saves_per_1k": 2.03
+  },
+  "#whoslying|game-show": {
+   "n": 58,
+   "median_views": 1050000,
+   "mean_views": 1888074,
+   "median_comments_per_1k_views": 0.21,
+   "median_likes_per_100_views": 6.99,
+   "median_shares_per_1k": 0.27,
+   "median_saves_per_1k": 2.76
+  },
+  "#whoslying|fandom/other": {
+   "n": 40,
+   "median_views": 392000,
+   "mean_views": 1060459,
+   "median_comments_per_1k_views": 0.38,
+   "median_likes_per_100_views": 6.82,
+   "median_shares_per_1k": 0.41,
+   "median_saves_per_1k": 3.19
+  },
+  "#mystery|mystery-story": {
+   "n": 100,
+   "median_views": 393500,
+   "mean_views": 2351613,
+   "median_comments_per_1k_views": 0.58,
+   "median_likes_per_100_views": 4.21,
+   "median_shares_per_1k": 1.96,
+   "median_saves_per_1k": 5.41
+  }
+ },
+ "top25_puzzle_hits": [
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2022-11-16",
+   "dur_s": 10,
+   "slideshow": false,
+   "views": 30100000,
+   "comments": 75500,
+   "comments_per_1k": 2.51,
+   "shares": 23700,
+   "saves": 84286,
+   "caption": ""
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2024-03-13",
+   "dur_s": 0,
+   "slideshow": true,
+   "views": 20700000,
+   "comments": 41000,
+   "comments_per_1k": 1.98,
+   "shares": 8824,
+   "saves": 67488,
+   "caption": "Previous answer: a comb                  #"
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2026-05-08",
+   "dur_s": 12,
+   "slideshow": false,
+   "views": 20600000,
+   "comments": 39300,
+   "comments_per_1k": 1.91,
+   "shares": 8012,
+   "saves": 23559,
+   "caption": "Can you tell me TikTok the answer to this riddle?"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-11-21",
+   "dur_s": 29,
+   "slideshow": false,
+   "views": 19300000,
+   "comments": 10200,
+   "comments_per_1k": 0.53,
+   "shares": 8363,
+   "saves": 71059,
+   "caption": "Will they both be  in danger?"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-11-22",
+   "dur_s": 22,
+   "slideshow": false,
+   "views": 18500000,
+   "comments": 13600,
+   "comments_per_1k": 0.74,
+   "shares": 11700,
+   "saves": 33410,
+   "caption": "Why?"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-11-26",
+   "dur_s": 28,
+   "slideshow": false,
+   "views": 16000000,
+   "comments": 17900,
+   "comments_per_1k": 1.12,
+   "shares": 21900,
+   "saves": 97717,
+   "caption": "Anything wrong with this room? Come on, my detectives!"
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2024-12-22",
+   "dur_s": 8,
+   "slideshow": false,
+   "views": 9900000,
+   "comments": 37400,
+   "comments_per_1k": 3.78,
+   "shares": 6598,
+   "saves": 10841,
+   "caption": "Can you pass this riddle?"
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2022-07-01",
+   "dur_s": 41,
+   "slideshow": false,
+   "views": 8000000,
+   "comments": 31100,
+   "comments_per_1k": 3.89,
+   "shares": 6356,
+   "saves": 36445,
+   "caption": "Can you solve it?"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-11-25",
+   "dur_s": 31,
+   "slideshow": false,
+   "views": 6800000,
+   "comments": 6573,
+   "comments_per_1k": 0.97,
+   "shares": 9036,
+   "saves": 19073,
+   "caption": "There are 4 details, how many can you figure out"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-11-29",
+   "dur_s": 27,
+   "slideshow": false,
+   "views": 6000000,
+   "comments": 3571,
+   "comments_per_1k": 0.6,
+   "shares": 5592,
+   "saves": 17796,
+   "caption": "Did he make a mistake this time?"
+  },
+  {
+   "src": "@mr_riddles1",
+   "date": "2025-07-28",
+   "dur_s": 65,
+   "slideshow": false,
+   "views": 5700000,
+   "comments": 32500,
+   "comments_per_1k": 5.7,
+   "shares": 19000,
+   "saves": 13162,
+   "caption": "Who is rich?"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-12-13",
+   "dur_s": 30,
+   "slideshow": false,
+   "views": 5500000,
+   "comments": 2485,
+   "comments_per_1k": 0.45,
+   "shares": 2386,
+   "saves": 15948,
+   "caption": "Which one ?"
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2024-08-11",
+   "dur_s": 35,
+   "slideshow": false,
+   "views": 5500000,
+   "comments": 5777,
+   "comments_per_1k": 1.05,
+   "shares": 634,
+   "saves": 4394,
+   "caption": "Can you solve it?"
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2025-07-07",
+   "dur_s": 60,
+   "slideshow": false,
+   "views": 5500000,
+   "comments": 21200,
+   "comments_per_1k": 3.85,
+   "shares": 158300,
+   "saves": 6108,
+   "caption": "Part 11| Are you able to answer all off them?"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-11-24",
+   "dur_s": 37,
+   "slideshow": false,
+   "views": 5200000,
+   "comments": 7737,
+   "comments_per_1k": 1.49,
+   "shares": 10800,
+   "saves": 52820,
+   "caption": "Do you learn it?"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-12-01",
+   "dur_s": 27,
+   "slideshow": false,
+   "views": 5100000,
+   "comments": 3903,
+   "comments_per_1k": 0.77,
+   "shares": 3723,
+   "saves": 27735,
+   "caption": "Why do they go downstairs?"
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2024-05-23",
+   "dur_s": 53,
+   "slideshow": false,
+   "views": 5000000,
+   "comments": 948,
+   "comments_per_1k": 0.19,
+   "shares": 4844,
+   "saves": 11595,
+   "caption": "USA Riddle Quiz - How many did you get? 🤓🧠"
+  },
+  {
+   "src": "#whoslying (creator not stored)",
+   "date": "2023-02-06",
+   "dur_s": 44,
+   "slideshow": false,
+   "views": 4700000,
+   "comments": 22300,
+   "comments_per_1k": 4.74,
+   "shares": 3470,
+   "saves": 10622,
+   "caption": "Which one is  ?"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-12-02",
+   "dur_s": 29,
+   "slideshow": false,
+   "views": 3900000,
+   "comments": 2030,
+   "comments_per_1k": 0.52,
+   "shares": 2837,
+   "saves": 13231,
+   "caption": "Don't ignore the details"
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2023-11-09",
+   "dur_s": 329,
+   "slideshow": false,
+   "views": 3900000,
+   "comments": 5146,
+   "comments_per_1k": 1.32,
+   "shares": 5724,
+   "saves": 22372,
+   "caption": "Hard Riddles with Answers🧠\n."
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2024-03-23",
+   "dur_s": 0,
+   "slideshow": true,
+   "views": 3700000,
+   "comments": 33900,
+   "comments_per_1k": 9.16,
+   "shares": 25400,
+   "saves": 22581,
+   "caption": "Previous answer: shadow"
+  },
+  {
+   "src": "#riddle (creator not stored)",
+   "date": "2025-07-21",
+   "dur_s": 91,
+   "slideshow": false,
+   "views": 3400000,
+   "comments": 633,
+   "comments_per_1k": 0.19,
+   "shares": 4234,
+   "saves": 8932,
+   "caption": "Mind-Twisting Riddles 🧠👻🤔\n..\n..\n..\n..\n..\n..\n..\n..\n..\n.."
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-12-10",
+   "dur_s": 34,
+   "slideshow": false,
+   "views": 3200000,
+   "comments": 1496,
+   "comments_per_1k": 0.47,
+   "shares": 1921,
+   "saves": 5633,
+   "caption": "What’s happening?"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-12-07",
+   "dur_s": 21,
+   "slideshow": false,
+   "views": 3200000,
+   "comments": 1858,
+   "comments_per_1k": 0.58,
+   "shares": 1351,
+   "saves": 4228,
+   "caption": "Why did you call me here and don't answer the phone"
+  },
+  {
+   "src": "@funcolle",
+   "date": "2020-11-22",
+   "dur_s": 33,
+   "slideshow": false,
+   "views": 3200000,
+   "comments": 1311,
+   "comments_per_1k": 0.41,
+   "shares": 1326,
+   "saves": 6498,
+   "caption": "What's the details?"
+  }
+ ]
+}

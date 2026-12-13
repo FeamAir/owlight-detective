@@ -1,0 +1,9 @@
+step,date_utc,actor,input,items,price_per_item_usd,cost_usd,cumulative_usd,note
+1,2026-12-13 01:55,clockworks/tiktok-hashtag-scraper,#riddle test,10,0.003,0.030,0.030,test: fields OK
+2,2026-12-13 01:56,clockworks/tiktok-hashtag-scraper,#riddle + #whoslying x150,300,0.003,0.900,0.930,main hashtag run
+3,2026-12-13 01:57,apidojo/tiktok-profile-scraper,funcolle test,10,0.0003,0.003,0.933,test OK
+4,2026-12-13 01:57,apidojo/tiktok-profile-scraper,6 profiles x100,10,0.0003,0.003,0.936,free plan returns max 10 items per run - switched actor
+5,2026-12-13 01:58,clockworks/tiktok-profile-scraper,granddetective test,5,0.003,0.015,0.951,test OK
+6,2026-12-13 01:58,clockworks/tiktok-profile-scraper,5 profiles x100,446,0.003,1.338,2.289,main profile run
+7,2026-12-13 02:00,clockworks/tiktok-profile-scraper,2 profiles x80,160,0.003,0.480,2.769,replacement for off-topic account
+8,2026-12-13 02:01,clockworks/tiktok-hashtag-scraper,#mystery x100,100,0.003,0.300,3.069,#whoslying was weak
