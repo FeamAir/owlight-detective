@@ -35,15 +35,19 @@ SCALE_H = 1935        # картинки и видео приводятся к 1
 Y0 = 7
 
 FILES = {
-    "hook_vid": GEN / "k_hook_ed83b87f.mp4",
-    "A_vid": GEN / "k_A_d69cd30d.mp4", "A_still": GEN / "cuA_9ee74e51.png",
+    # v2 (13.12, правки владельца/директора): хук — зеркальный кадр (берет на ЕЁ правой стороне, щека закрыта
+    # волосами) и новое оживление; чтобы рассадка совпадала с хуком, все прочие кадры тоже зеркалятся,
+    # поэтому A — женщина (лжец), B — газета, C — красный мужчина.
+    "hook_vid": GEN / "k_hook2_1a09e5e2.mp4",  # уже зеркальный (из hook4), не зеркалить
+    "A_vid": GEN / "k_C_e510b2c5.mp4", "A_still": GEN / "cuC_fix.png",
     "B_vid": GEN / "k_B_c0dd3d32.mp4", "B_still": GEN / "cuB_fix.png",
-    "C_vid": GEN / "k_C_e510b2c5.mp4", "C_still": GEN / "cuC_fix.png",
-    "lineup": GEN / "lineup2_ffaf4c61.png",
+    "C_vid": GEN / "k_A_d69cd30d.mp4", "C_still": GEN / "cuA_9ee74e51.png",
+    "lineup": GEN / "lineup3.png",  # lineup2 + лёд женщины чётче (правка вырезки cropLC_ed)
     "owl": Path("/tmp/claude-0/s/054280334508/scratchpad/tiktok-media/pilot2/gen/owl_white_08cbd459.png"),
 }
 # где стакан на исходной картинке 768×1376 (x0, y0, x1, y1) — область подмены неподвижным стаканом
-GLASS = {"A": (200, 770, 575, 1275), "B": (200, 640, 575, 1280), "C": (240, 760, 525, 1205)}
+# (координаты уже зеркальные: x' = 768 − x)
+GLASS = {"A": (243, 760, 528, 1205), "B": (193, 640, 568, 1280), "C": (193, 770, 568, 1275)}
 # стаканы на общем плане (768×1376): центр x, верх кромки y
 LINEUP_GLASS = {"A": (137, 762), "B": (384, 762), "C": (631, 762)}
 
@@ -52,15 +56,18 @@ F_B, F_I = bc.F_SERIF_B, bc.F_SERIF_I
 
 
 # ----------------------------------------------------------------------------- исходники
-def fit(im):
-    """768×1376 / 1072×1928 → 1080×1935 → срез 1080×1920."""
+def fit(im, mirror=True):
+    """768×1376 / 1072×1928 → 1080×1935 → срез 1080×1920 (по умолчанию зеркально)."""
     im = im.convert("RGB").resize((W, SCALE_H), Image.LANCZOS)
+    if mirror:
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
     return im.crop((0, Y0, W, Y0 + H))
 
 
-def read_video(path, t0, t1):
+def read_video(path, t0, t1, mirror=True):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(t1 - t0), "-i", str(path),
-                          "-vf", f"scale={W}:{SCALE_H}:flags=lanczos,crop={W}:{H}:0:{Y0}", "-f", "rawvideo",
+                          "-vf", f"scale={W}:{SCALE_H}:flags=lanczos,crop={W}:{H}:0:{Y0}" + (",hflip" if mirror else ""),
+                          "-f", "rawvideo",
                           "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
 
@@ -174,7 +181,7 @@ def plan(vos):
     t = 0.0
     # (имя, длина, реплика, начало реплики внутри сегмента)
     seg.append(["hook", max(3.3, L[0] + 0.25), 0, 0.12])
-    seg.append(["lineup1", L[1] + 0.3, 1, 0.12])
+    seg.append(["lineup1", L[1] + 0.15, 1, 0.08])
     seg.append(["A", L[2] + 0.35, 2, 0.12])
     seg.append(["B", L[3] + 0.35, 3, 0.10])
     seg.append(["C", L[4] + 0.45, 4, 0.10])
@@ -187,7 +194,7 @@ def plan(vos):
 
 
 SUBS = ["A brooch vanished from this room 30 minutes ago.",
-        "Every guest gets this lemonade with 4 big ice cubes the moment they sit down.",
+        "Every guest gets 4 big ice cubes the moment they sit down.",
         "A: “I sat down a minute ago.”",
         "B: “I've been here over an hour.”",
         "C: “I sat down a minute ago.”",
@@ -203,7 +210,7 @@ def build(frames_only=False):
 
     # исходники кадров
     src = {}
-    src["hook"] = read_video(FILES["hook_vid"], 0, seg[0][1] + 0.1)
+    src["hook"] = read_video(FILES["hook_vid"], 0, seg[0][1] + 0.1, mirror=False)
     for k in "ABC":
         s = next(x for x in seg if x[0] == k)
         v = read_video(FILES[f"{k}_vid"], 0.3, 0.3 + s[1] + 0.1).astype(np.float32)
@@ -277,7 +284,7 @@ def build(frames_only=False):
             fr = v[min(len(v) - 1, int(u * 24))]
             im = Image.fromarray(fr)
             # лёгкий наезд 1.00→1.04 (неподвижный стакан едет вместе со всем кадром)
-            z0, fy = (1.16, 0.62) if name == "C" else (1.0, 0.6)  # у C стакан мельче — подходим ближе
+            z0, fy = (1.16, 0.62) if name == "A" else (1.0, 0.6)  # у A (женщина) стакан мельче — подходим ближе
             z = z0 + 0.04 * u / dur
             vw, vh = W / z, H / z
             im = im.crop((int((W - vw) / 2), int((H - vh) * fy), int((W - vw) / 2 + vw), int((H - vh) * fy + vh))).resize((W, H), Image.BILINEAR)
@@ -288,7 +295,7 @@ def build(frames_only=False):
             lays.append(lineup_badges(view))
         else:  # lineup2 / final — общий план крупнее, медленно
             uu = (t - seg[5][4]) / (seg[5][1] + seg[6][1])
-            z = 1.10 + 0.06 * uu
+            z = 1.03 + 0.05 * uu
             im, view = lineup_frame(z, 20)
             lays.append(lineup_badges(view))
         im = Image.fromarray(finish(im)).convert("RGBA")
