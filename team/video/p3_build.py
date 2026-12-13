@@ -1,0 +1,388 @@
+#!/usr/bin/env python3
+"""Пилот 3: «Ice in the Lemonade» в стиле игры — мини-история 20 с, 1080×1920.
+
+Кадры — свои генерации (Nano Banana 2 по образцу стиля игры) и 4 оживления Kling 2.5 Turbo.
+В оживлённых крупных планах стакан (улика) подменяется неподвижным стаканом из проверенной картинки:
+лёд в ролике ровно тот, что проверен глазами.
+Код рисует только: заголовок, субтитры (окно диалога), буквы A/B/C, таймер с совой, плашку ИИ.
+
+  python3 team/video/p3_build.py            # собрать
+  python3 team/video/p3_build.py --frames   # только контрольные кадры (без видео)
+"""
+import argparse
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+import yaml
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import build_clip as bc  # noqa: E402
+import clue_layers as cl  # noqa: E402
+import puzzle_clip as pc  # noqa: E402
+
+W, H, FPS, SR = 1080, 1920, 30, 48000
+MEDIA = Path("/tmp/claude-0/s/054280334508/scratchpad/tiktok-media/pilot3")
+GEN = MEDIA / "gen"
+SPEC = yaml.safe_load((HERE / "clips" / "p3-ice-lemonade.yaml").read_text())
+OUT = MEDIA / SPEC["id"]
+TEMPO = 1.12          # голос чуть быстрее (темп ленты)
+SCALE_H = 1935        # картинки и видео приводятся к 1080×1935, затем срез 7..1927
+Y0 = 7
+
+FILES = {
+    "hook_vid": GEN / "k_hook_ed83b87f.mp4",
+    "A_vid": GEN / "k_A_d69cd30d.mp4", "A_still": GEN / "cuA_9ee74e51.png",
+    "B_vid": GEN / "k_B_c0dd3d32.mp4", "B_still": GEN / "cuB_fix.png",
+    "C_vid": GEN / "k_C_e510b2c5.mp4", "C_still": GEN / "cuC_fix.png",
+    "lineup": GEN / "lineup2_ffaf4c61.png",
+    "owl": Path("/tmp/claude-0/s/054280334508/scratchpad/tiktok-media/pilot2/gen/owl_white_08cbd459.png"),
+}
+# где стакан на исходной картинке 768×1376 (x0, y0, x1, y1) — область подмены неподвижным стаканом
+GLASS = {"A": (200, 770, 575, 1275), "B": (200, 640, 575, 1280), "C": (240, 760, 525, 1205)}
+# стаканы на общем плане (768×1376): центр x, верх кромки y
+LINEUP_GLASS = {"A": (137, 762), "B": (384, 762), "C": (631, 762)}
+
+IVORY, MUSTARD, GREEN = bc.IVORY, bc.MUSTARD, bc.GREEN
+F_B, F_I = bc.F_SERIF_B, bc.F_SERIF_I
+
+
+# ----------------------------------------------------------------------------- исходники
+def fit(im):
+    """768×1376 / 1072×1928 → 1080×1935 → срез 1080×1920."""
+    im = im.convert("RGB").resize((W, SCALE_H), Image.LANCZOS)
+    return im.crop((0, Y0, W, Y0 + H))
+
+
+def read_video(path, t0, t1):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(t0), "-t", str(t1 - t0), "-i", str(path),
+                          "-vf", f"scale={W}:{SCALE_H}:flags=lanczos,crop={W}:{H}:0:{Y0}", "-f", "rawvideo",
+                          "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
+
+
+def glass_mask(key):
+    x0, y0, x1, y1 = GLASS[key]
+    k = W / 768
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).rounded_rectangle((x0 * k, y0 * k - Y0, x1 * k, y1 * k - Y0), radius=30, fill=255)
+    return np.asarray(m.filter(ImageFilter.GaussianBlur(14)), np.float32)[..., None] / 255
+
+
+# ----------------------------------------------------------------------------- экранные слои
+def font(p, s):
+    return ImageFont.truetype(p, s)
+
+
+def wrap(d, text, f, maxw):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) <= maxw or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    lines.append(cur)
+    return lines
+
+
+def dialog(text, y, speaker="CLARA", size=50, anchor_bottom=False):
+    """Окно диалога в духе игры: тёмная панель, горчичная рамка, имя говорящего."""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    f, fs = font(F_B, size), font(F_B, 30)
+    x0, x1, pad = 60, 920, 26
+    lines = wrap(d, text, f, x1 - x0 - 2 * pad)
+    lh = int(size * 1.18)
+    h = pad + 38 + lh * len(lines) + pad - 6
+    if anchor_bottom:
+        y = y - h
+    d.rounded_rectangle((x0, y, x1, y + h), radius=18, fill=(12, 16, 13, 205), outline=MUSTARD + (255,), width=3)
+    d.text((x0 + pad, y + pad - 6), speaker, font=fs, fill=MUSTARD + (255,))
+    for i, ln in enumerate(lines):
+        d.text((x0 + pad, y + pad + 34 + i * lh), ln, font=f, fill=IVORY + (255,))
+    return lay
+
+
+def claim(text):
+    """Слова подозреваемого на крупном плане: одна строка вверху (заголовок в это время скрыт)."""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    f, fs = font(F_B, 50), font(F_B, 28)
+    tw = d.textlength(text, font=f)
+    x0, y = 60, 150
+    d.rounded_rectangle((x0, y, x0 + tw + 52, y + 118), radius=18, fill=(12, 16, 13, 215), outline=MUSTARD + (255,), width=3)
+    d.text((x0 + 26, y + 10), "CLARA", font=fs, fill=MUSTARD + (255,))
+    d.text((x0 + 26, y + 44), text, font=f, fill=IVORY + (255,))
+    return lay
+
+
+def badge(lay, letter, cx, cy, r=62):
+    d = ImageDraw.Draw(lay)
+    d.ellipse((cx - r - 6, cy - r - 6, cx + r + 6, cy + r + 6), fill=(12, 16, 13, 170))
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=MUSTARD + (255,), outline=IVORY + (255,), width=5)
+    d.text((cx, cy + 4), letter, font=font(F_B, int(r * 1.45)), fill=GREEN + (255,), anchor="mm")
+
+
+def title_layer():
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.text((60, 150), "WHO'S LYING?", font=font(F_B, 84), fill=IVORY + (255,), stroke_width=5,
+           stroke_fill=(0, 0, 0, 210))
+    # плашка ИИ — по плану канала
+    f = font(bc.F_SANS_B, 24)
+    t = "CASE #1 · Clara West is an AI character"
+    tw = d.textlength(t, font=f)
+    d.rounded_rectangle((60, 252, 60 + tw + 32, 292), radius=20, fill=(12, 16, 13, 180))
+    d.text((76, 258), t, font=f, fill=IVORY + (235,))
+    return lay
+
+
+def final_layer():
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    f = font(F_B, 70)
+    t = "Comment A, B or C"
+    tw = d.textlength(t, font=f)
+    d.rounded_rectangle((540 - tw / 2 - 34, 330, 540 + tw / 2 + 34, 440), radius=24, fill=MUSTARD + (245,))
+    d.text((540, 386), t, font=f, fill=GREEN + (255,), anchor="mm")
+    return lay
+
+
+# ----------------------------------------------------------------------------- голос
+def vo_tracks():
+    out = []
+    for i, vo in enumerate(SPEC["vo"]):
+        p, _ = bc.synth(SPEC, MEDIA, i, vo)
+        tmp = OUT / f"vo{i + 1:02d}_t.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(p), "-af", f"atempo={TEMPO}", "-ar", str(SR), "-ac", "1",
+                        str(tmp)], check=True)
+        v = bc.vo_audio(tmp, SPEC.get("max_pause", 0.3))
+        out.append(v)
+    return out
+
+
+# ----------------------------------------------------------------------------- план
+def plan(vos):
+    L = [len(v) / SR for v in vos]
+    seg = []
+    t = 0.0
+    # (имя, длина, реплика, начало реплики внутри сегмента)
+    seg.append(["hook", max(3.3, L[0] + 0.25), 0, 0.12])
+    seg.append(["lineup1", L[1] + 0.3, 1, 0.12])
+    seg.append(["A", L[2] + 0.35, 2, 0.12])
+    seg.append(["B", L[3] + 0.35, 3, 0.10])
+    seg.append(["C", L[4] + 0.45, 4, 0.10])
+    seg.append(["lineup2", 5.0 + 0.6, 5, 0.10])   # таймер 5→1 стартует через 0,6 с
+    seg.append(["final", 0.75, None, 0])
+    for s in seg:
+        s.append(t)
+        t += s[1]
+    return seg, t
+
+
+SUBS = ["A brooch vanished from this room 30 minutes ago.",
+        "Every guest gets this lemonade with 4 big ice cubes the moment they sit down.",
+        "A: “I sat down a minute ago.”",
+        "B: “I've been here over an hour.”",
+        "C: “I sat down a minute ago.”",
+        "Same lemonade. Same shade. One of them is lying."]
+
+
+def build(frames_only=False):
+    OUT.mkdir(parents=True, exist_ok=True)
+    vos = vo_tracks()
+    seg, total = plan(vos)
+    total = round(total * FPS) / FPS
+    print("план:", [(s[0], round(s[4], 2), round(s[1], 2)) for s in seg], "итого", round(total, 2))
+
+    # исходники кадров
+    src = {}
+    src["hook"] = read_video(FILES["hook_vid"], 0, seg[0][1] + 0.1)
+    for k in "ABC":
+        s = next(x for x in seg if x[0] == k)
+        v = read_video(FILES[f"{k}_vid"], 0.3, 0.3 + s[1] + 0.1).astype(np.float32)
+        still = np.asarray(fit(Image.open(FILES[f"{k}_still"])), np.float32)
+        m = glass_mask(k)
+        src[k] = (v * (1 - m) + still[None] * m).astype(np.uint8)  # улика — неподвижная, проверенная
+    lineup = fit(Image.open(FILES["lineup"]))
+    lineup = lineup.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+    lineup_hi = lineup.resize((W * 2, H * 2), Image.LANCZOS)
+
+    title = title_layer()
+    subs = {}
+    for i, txt in enumerate(SUBS):
+        top = seg[[s[2] for s in seg].index(i)][0] in ("hook", "lineup1", "lineup2")
+        subs[i] = dialog(txt, 320, size=50) if top else claim(txt)
+    owl = cl.owl_cutout(FILES["owl"])
+    timer = pc.Timer({"t": [0, 5], "from": 5, "x": 740, "y": 150, "w": 190, "h": 112}, owl)
+    fin = final_layer()
+
+    # буквы A/B/C на крупных планах: у стакана слева сверху
+    cu_badge = {}
+    for k in "ABC":
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        x0, y0, x1, y1 = GLASS[k]
+        badge(lay, k, int(x1 * W / 768) + 80, int(y0 * W / 768) + 40 if k != "B" else int(y0 * W / 768) + 160)
+        cu_badge[k] = lay
+
+    def lineup_frame(z, cy_shift):
+        cx, cy = W / 2, H * 0.60 + cy_shift
+        vw, vh = W / z, H / z
+        x0 = min(max(0, cx - vw / 2), W - vw)
+        y0 = min(max(0, cy - vh / 2), H - vh)
+        im = lineup_hi.crop((int(x0 * 2), int(y0 * 2), int((x0 + vw) * 2), int((y0 + vh) * 2))).resize((W, H), Image.LANCZOS)
+        return im, (x0, y0, z)
+
+    def lineup_badges(view):
+        x0, y0, z = view
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        for k, (gx, gy) in LINEUP_GLASS.items():
+            X = (gx * W / 768 - x0) * z
+            Y = (gy * W / 768 - Y0 - y0) * z
+            badge(lay, k, int(X), int(Y - 80), r=56)
+        return lay
+
+    grain_rng = np.random.default_rng(5)
+    vign = None
+
+    def finish(im):
+        nonlocal vign
+        a = np.asarray(im, np.float32)
+        if vign is None:
+            yy, xx = np.mgrid[0:H, 0:W]
+            r = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.75)) ** 2)
+            vign = (1 - 0.28 * np.clip(r - 0.35, 0, 1) ** 1.5)[..., None].astype(np.float32)
+        a = a * vign
+        a[..., 0] *= 1.03
+        a[..., 2] *= 0.96   # тёплый общий тон — склеивает кадры
+        a += grain_rng.normal(0, 3.2, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
+        return np.clip(a, 0, 255).astype(np.uint8)
+
+    def render(t):
+        s = [x for x in seg if x[4] <= t][-1]
+        name, dur, vi, vat, t0 = s
+        u = t - t0
+        lays = [] if name in "ABC" else [title]
+        if name == "hook":
+            fr = src["hook"][min(len(src["hook"]) - 1, int(u * 24))]
+            im = Image.fromarray(fr)
+        elif name in "ABC":
+            v = src[name]
+            fr = v[min(len(v) - 1, int(u * 24))]
+            im = Image.fromarray(fr)
+            # лёгкий наезд 1.00→1.04 (неподвижный стакан едет вместе со всем кадром)
+            z0, fy = (1.16, 0.62) if name == "C" else (1.0, 0.6)  # у C стакан мельче — подходим ближе
+            z = z0 + 0.04 * u / dur
+            vw, vh = W / z, H / z
+            im = im.crop((int((W - vw) / 2), int((H - vh) * fy), int((W - vw) / 2 + vw), int((H - vh) * fy + vh))).resize((W, H), Image.BILINEAR)
+            lays.append(cu_badge[name])
+        elif name == "lineup1":
+            z = 1.0 + 0.10 * bc.smooth(u / dur)
+            im, view = lineup_frame(z, 0)
+            lays.append(lineup_badges(view))
+        else:  # lineup2 / final — общий план крупнее, медленно
+            uu = (t - seg[5][4]) / (seg[5][1] + seg[6][1])
+            z = 1.10 + 0.06 * uu
+            im, view = lineup_frame(z, 20)
+            lays.append(lineup_badges(view))
+        im = Image.fromarray(finish(im)).convert("RGBA")
+        # субтитры: пока звучит реплика (+0,25 с)
+        for x in seg:
+            if x[2] is not None:
+                a0 = x[4] + x[3]
+                a1 = a0 + len(vos[x[2]]) / SR + 0.25
+                if a0 - 0.05 <= t < min(a1, x[4] + x[1] + (1.2 if x[0] == "lineup2" else 0)):
+                    lays.append(subs[x[2]])
+        if name in ("lineup2",):
+            tu = t - (seg[5][4] + 0.6)
+            if 0 <= tu < 5:
+                lay, _ = timer.at(tu)
+                if lay is not None:
+                    lays.append(lay)
+        if name == "final":
+            lays.append(fin)
+        for l in lays:
+            im.alpha_composite(l)
+        return im.convert("RGB")
+
+    if frames_only:
+        return seg, total, render
+
+    # звук
+    N = int(total * SR)
+    mix = np.zeros(N + SR, np.float32)
+    bed = pc.air_bed(total + 1, "room")[:N]
+    mix[:N] += bed * 0.05
+    for x in seg:
+        if x[2] is not None:
+            v = vos[x[2]] * 0.85
+            i0 = int((x[4] + x[3]) * SR)
+            mix[i0:i0 + len(v)] += v[:len(mix) - i0]
+    t_timer = seg[5][4] + 0.6
+    for at, d, turns, g in [(t_timer - 0.55, 0.5, 2, 0.30), (seg[6][4], 0.8, 3, 0.30)]:
+        a = bc.trr(d, turns, seed=int(at * 10)) * g
+        i0 = int(at * SR)
+        mix[i0:i0 + len(a)] += a[:len(mix) - i0]
+    for q in range(5):  # ключик совы каждую секунду таймера
+        b = pc.ratchet(3, 22, seed=q + 20) * (0.20 if q < 4 else 0.26)
+        i0 = int((t_timer + q) * SR)
+        mix[i0:i0 + len(b)] += b
+    # «вжух» на открытии: мягкий шум с нарастанием (движение камеры)
+    n = int(0.9 * SR)
+    sw = np.random.default_rng(2).normal(0, 1, n).astype(np.float32)
+    sw = np.convolve(sw, np.ones(40) / 40, mode="same") * np.sin(np.linspace(0, np.pi, n)) * 0.25
+    mix[:n] += sw
+    mix = mix[:N]
+    fo = int(0.25 * SR)
+    mix[-fo:] *= np.linspace(1, 0.3, fo)
+    wav = OUT / "mix.wav"
+    with wave.open(str(wav), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(mix, -1, 1) * 32767).astype(np.int16).tobytes())
+    wavn = pc.normalize_wav(wav)
+
+    mp4 = OUT / f"{SPEC['id']}.mp4"
+    nfr = int(round(total * FPS))
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                           "-r", str(FPS), "-i", "-", "-i", str(wavn), "-c:v", "libx264", "-preset", "medium",
+                           "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+                           "-shortest", "-movflags", "+faststart", str(mp4)], stdin=subprocess.PIPE)
+    for i in range(nfr):
+        ff.stdin.write(render(i / FPS).tobytes())
+    ff.stdin.close()
+    ff.wait()
+    print(mp4)
+    return seg, total, render
+
+
+def sheets(seg, total, render):
+    times = [0.0, seg[0][1] - 0.1, seg[1][4] + 1.5, seg[2][4] + 0.9, seg[3][4] + 0.8, seg[4][4] + 0.9,
+             seg[5][4] + 2.5, seg[6][4] + 0.5]
+    th = [render(t).resize((270, 480), Image.LANCZOS) for t in times]
+    sheet = Image.new("RGB", (4 * 270 + 5 * 12, 2 * 480 + 2 * 44 + 12), (16, 16, 16))
+    d = ImageDraw.Draw(sheet)
+    for k, (im, t) in enumerate(zip(th, times)):
+        x, y = 12 + (k % 4) * 282, 12 + (k // 4) * 536
+        sheet.paste(im, (x, y))
+        d.text((x, y + 486), f"{t:.1f} s", font=font(bc.F_SANS, 24), fill=IVORY)
+    sheet.save(OUT / f"{SPEC['id']}_contact.png")
+    render(0.0).save(OUT / f"{SPEC['id']}_cover.png")
+    for t in times:
+        render(t).save(OUT / f"frame_{t:05.2f}.png")
+    print(OUT / f"{SPEC['id']}_contact.png")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--frames", action="store_true")
+    a = ap.parse_args()
+    seg, total, render = build(a.frames)
+    sheets(seg, total, render)
