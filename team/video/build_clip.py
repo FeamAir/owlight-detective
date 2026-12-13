@@ -14,7 +14,15 @@
 Нужно: Python 3 + Pillow + numpy + PyYAML, ffmpeg/ffprobe, git (исходники берутся из ветки игры только чтением),
 сеть до api.elevenlabs.io (ключ подставляет прокси; в заголовке уходит фиктивное значение).
 
-Всё рисуется кодом (Pillow/numpy), звуки синтезируются (numpy). Платных генераций картинок нет.
+Всё рисуется кодом (Pillow/numpy), звуки синтезируются (numpy).
+
+Режим `mode: puzzle` (пилот 2, 13.12.2026) — ролик-головоломка без материалов игры:
+  фон — свои картинки, сгенерированные на fal.ai (`fal_gen.py`, кэш и журнал трат `fal-usage.csv`);
+  улики — точным слоем кодом (`clue_layers.py`): стаканы/лёд/уровни, предметы, план, клавиатура, письмо;
+  экранный слой — заголовок, условие, реплики, «Case #», плашка «Clara West · AI detective», таймер с совой;
+  камера (наезд) + параллакс фона и слоя улик; звук — голос Клары + «тр-р-р» и тиканье ключика на таймере;
+  петля: последние кадры совпадают с первым; безопасные зоны: низ 20 % и правый край свободны.
+  python3 team/video/build_clip.py team/video/clips/p2-01-ice-lemonade.yaml --media <папка pilot2>
 """
 import argparse
 import csv
@@ -568,7 +576,7 @@ def trr(dur=1.1, turns=3, seed=1):
         clicks = int(turn_len * 0.78 * rate)
         for c in range(clicks):
             tc = t0 + c / rate + rng.uniform(-0.002, 0.002)
-            i0 = int(tc * SR)
+            i0 = max(0, int(tc * SR))
             L = int(0.018 * SR)
             if i0 + L >= n:
                 break
@@ -654,10 +662,14 @@ def main():
     ap.add_argument("--voice", action="store_true")
     ap.add_argument("--stills", action="store_true")
     ap.add_argument("--no-voice", action="store_true")
+    ap.add_argument("--audio-only", action="store_true", help="puzzle: пересвести звук и заменить его в готовом mp4")
     a = ap.parse_args()
 
     spec = yaml.safe_load(Path(a.clip).read_text())
     media = Path(a.media).resolve()
+    if spec.get("mode") == "puzzle":
+        import puzzle_clip
+        return puzzle_clip.main_puzzle(spec, a, media)
     outdir = media / spec["id"]
     outdir.mkdir(parents=True, exist_ok=True)
 

@@ -1,0 +1,54 @@
+# Пилот 2, ролик 2: «The Witness Sketch» — scripts/formats/formats-and-arc.md, образец 2 (с правками редактора логики).
+# v2 (замечания директора 13.12): план — отдельная крупная панель (буквы 62 px), фото и набросок крупнее,
+# новое фото: дверь целиком ближе к окну, чем стол (по полу видно в исходнике), стул — за столом.
+id: p2-02-witness-sketch
+mode: puzzle
+duration: 16
+script: scripts/formats/formats-and-arc.md#образец-2
+voice: {voice_id: QkaQEN3vKEXz4Esvof6f, model_id: eleven_v3, language_code: en, stability: 0.5, similarity_boost: 0.75, seed: 1930}
+max_pause: 0.3
+gen:
+  study: gen/study6_96bf77f7.png   # FLUX 2: кабинет из окна; дверь в правой стене у самого окна; стул за столом
+owl: gen/owl_white_08cbd459.png
+scene: witness
+scene_cfg:
+  crop: [120, 790, 900, 1185]
+  fill_shift:                      # убрать пюпитр генератора со стола: шкаф за ним — копия того же пролёта выше
+    - [200, 845, 575, 1066, 225]
+  chair_back: {x0: 262, x1: 442, top: 905, bottom: 1066}
+  pw: 870
+  ph: 440
+  px: 60
+  photo_y: 276
+  sketch_y: 734
+  shelf: {x: 422, y: 865}          # 5 книг на фото, 4 на наброске
+  vase: [168, 1100]
+  lamp: [244, 1098]
+  frame: [352, 1098]               # строго перед стулом, задником к окну
+  stack: [500, 1100]
+  sketch: {vase: blue, no_lamp: true, books: 4, frame_face: true}
+  plan: {x: 60, y: 1196, size: 330, letter: 62}
+parallax: 1.0
+camera:
+  - [0.0, 540, 960, 1.0]
+  - [5.6, 540, 960, 1.0]
+  - [9.0, 495, 960, 1.04]
+  - [10.0, 495, 960, 1.04]
+  - [13.4, 495, 1010, 1.04]
+  - [15.6, 540, 960, 1.0]
+overlays:
+  - {space: scene, t: [0, 16], text: "HE SAYS HE NEVER CAME IN.", x: 60, y: 150, size: 58, font: serif_b, stroke: 4}
+  - {space: scene, t: [0, 16], text: "“I watched from the window.”", x: 60, y: 216, size: 40, font: serif_i, color: [250, 232, 190], stroke: 3}
+  - {space: scene, t: [0, 16], text: "TOP: MY PHOTO, FROM THAT WINDOW", x: 74, y: 668, size: 26, font: mono, box: [10, 14, 12, 210], pad: 10, radius: 8}
+  - {space: scene, t: [2.0, 13.6], text: "His sketch: 4 differences.\nOnly 3 are mistakes.\nNothing has been moved since last night.", x: 412, y: 1206, size: 37, font: serif_b, maxw: 510, lh: 46, box: [10, 14, 12, 200], pad: 12}
+  - {space: scene, type: plate, t: [0, 16], case: "CASE #2", x: 412, y: 1484, size: 24}
+  - {t: [13.8, 15.7], text: "Where was he really?\nA, B or C.", x: 664, y: 1222, size: 50, font: serif_b, align: center, maxw: 470, lh: 62, color: green, box: [176, 133, 46, 245], pad: 22}
+timer: {t: [5.6, 13.6], from: 8, x: 74, y: 288, w: 190, h: 112}
+vo:
+  - {text: "Memory loses things all the time. It almost never finds new ones.", tag: "[dryly]", at: 0.8}
+sfx:
+  - {name: trr, at: 5.45, dur: 0.5, turns: 2, gain: 0.30}
+  - {name: ticks, at: 5.6, dur: 8, gain: 0.20}
+  - {name: trr, at: 13.6, dur: 0.9, turns: 3, gain: 0.30}
+ambience: {kind: room, gain: 0.06}
+contact: [0, 3.0, 8.0, 12.0, 14.4, 15.97]

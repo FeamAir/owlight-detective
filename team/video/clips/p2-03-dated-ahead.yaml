@@ -1,0 +1,38 @@
+# Пилот 2, ролик 3: The Letter #1 «Dated Ahead» — scripts/formats/formats-and-arc.md, образец 1 (с правками редактора логики).
+# Город на штемпеле: INKHOLLOW (решение директора 13.12; GRAYMARCH ≈ «Greymarch» из чужой игры — не берём).
+# v2: письмо крупнее (шрифт 60, на всю ширину), занимает пустой низ кадра.
+id: p2-03-dated-ahead
+mode: puzzle
+duration: 19.6
+script: scripts/formats/formats-and-arc.md#образец-1
+voice: {voice_id: QkaQEN3vKEXz4Esvof6f, model_id: eleven_v3, language_code: en, stability: 0.5, similarity_boost: 0.75, seed: 1930}
+max_pause: 0.3
+gen:
+  desk: gen/desk_top2_2086d012.png  # FLUX 2: тёмный дубовый стол сверху, машинка, лампа (абажур не зелёный)
+owl: gen/owl_white_08cbd459.png
+scene: letter
+scene_cfg:
+  keyboard: {x: 68, y: 362, pitch: 78, offsets: [0, 0.35, 0.6, 0.95]}
+  envelope: {x: 56, y: 722, w: 600, h: 320, rot: -3, pm_r: 112, city: "INKHOLLOW"}
+  letter: {x: 50, y: 1062, w: 850, h: 455, rot: 0.8, font: 60, body_y: 220, sig_y: 318, margin: 50}
+parallax: 0.8
+camera:
+  - [0.0, 540, 960, 1.0]
+  - [5.6, 540, 960, 1.0]
+  - [14.4, 560, 960, 1.05]
+  - [19.0, 540, 960, 1.0]
+overlays:
+  - {t: [0, 19.6], text: "A LETTER FROM 11 DAYS AHEAD?", x: 60, y: 158, size: 54, font: serif_b, stroke: 4}
+  - {t: [0, 19.6], text: "Posted today. Signed with my name.", x: 60, y: 222, size: 40, font: serif_i, color: [250, 232, 190], stroke: 3}
+  - {type: plate, t: [0, 19.6], case: "LETTER #1", x: 60, y: 278, size: 28}
+  - {t: [5.6, 14.4], text: "PAUSE.\nYou'll need it.", x: 696, y: 886, size: 34, font: serif_b, maxw: 250, lh: 42, box: [176, 133, 46, 235], color: green, pad: 14}
+  - {t: [14.6, 19.2], text: "What does it say?\nComment only the LAST word.", x: 540, y: 770, size: 50, font: serif_b, align: center, maxw: 820, color: green, box: [176, 133, 46, 245], pad: 22, lh: 62}
+timer: {t: [6.4, 14.4], from: 8, x: 700, y: 752, w: 200, h: 112}
+vo:
+  - {text: "Delivered this morning. Dated eleven days from now. Signed... in my own hand.", tag: "[softly]", at: 0.5}
+  - {text: "A letter from the future. I'll write it down. In pencil.", tag: "[dryly]", at: 14.6}
+sfx:
+  - {name: trr, at: 6.25, dur: 0.5, turns: 2, gain: 0.30}
+  - {name: ticks, at: 6.4, dur: 8, gain: 0.20}
+ambience: {kind: room, gain: 0.06}
+contact: [0, 3.0, 8.0, 12.0, 16.0, 19.57]

@@ -1,0 +1,49 @@
+# Пилот 2, ролик 1: «Ice in the Lemonade» — scripts/pilot/candidates-author1.md, сценарий 2 (с правками редактора логики).
+# v2 (замечания директора 13.12): стаканы ×1,3–1,5 и ниже (заполняют середину кадра), лёд C ≈ 60 % кубика A,
+# прозрачный, наполовину в лимонаде; B бледнее; условие — по одной строке; реплики — над головами; «1 clue. 3 alibis.»
+id: p2-01-ice-lemonade
+mode: puzzle
+duration: 15
+script: scripts/pilot/candidates-author1.md#сценарий-2
+voice: {voice_id: QkaQEN3vKEXz4Esvof6f, model_id: eleven_v3, language_code: en, stability: 0.5, similarity_boost: 0.75, seed: 1930}
+max_pause: 0.3
+gen:  # файлы в <media>/gen — fal.ai FLUX 2 (промпт — в .json рядом с картинкой)
+  people: gen/lemon_people3_cd4e6cbf.png
+owl: gen/owl_white_08cbd459.png
+scene: lemonade
+scene_cfg:
+  shift: 355          # фон поднят: лица ~700 px, стол с 1027 px; низ продлён тем же мрамором
+  awning_y: 150
+  glasses:   # 870–1470 px по высоте (низ выше 80 %), C правым краем 865 px (правые 20 % свободны)
+    - {x: 200, bottom: 1470, w: 250, h: 600, level: 0.25, ice: cubes4}             # A: 4 больших кубика, 1/4
+    - {x: 470, bottom: 1470, w: 250, h: 600, level: 0.97, ice: null, pale: true}    # B: полный, без льда, бледнее
+    - {x: 740, bottom: 1470, w: 250, h: 600, level: 0.75, ice: pebbles4}            # C: 4 подтаявших кубика, 3/4
+  badges:
+    - {x: 200, y: 926, l: A}
+    - {x: 470, y: 926, l: B}
+    - {x: 740, y: 926, l: C}
+parallax: 0.75
+camera:   # [t, cx, cy, zoom]; конец = начало (петля)
+  - [0.0, 540, 960, 1.0]
+  - [4.5, 540, 960, 1.0]
+  - [12.5, 520, 932, 1.06]
+  - [14.6, 540, 960, 1.0]
+overlays:
+  - {t: [0, 15], text: "WHO'S LYING?", x: 60, y: 150, size: 92, font: serif_b, color: ivory, stroke: 4}
+  - {t: [0, 15], text: "1 clue. 3 alibis.", x: 62, y: 258, size: 46, font: serif_bi, color: [226, 182, 92], stroke: 3}
+  - {t: [1.0, 3.3], text: "A brooch vanished here 30 min ago.", x: 60, y: 334, size: 44, font: serif_b, maxw: 860, box: [10, 14, 12, 190], lh: 54}
+  - {t: [3.3, 12.5], text: "Everyone gets this lemonade with 4 big ice cubes when they sit down.", x: 60, y: 334, size: 44, font: serif_b, maxw: 860, box: [10, 14, 12, 190], lh: 54}
+  - {t: [12.5, 14.7], text: "Comment A, B or C.", x: 540, y: 344, size: 72, font: serif_b, align: center, maxw: 860, color: green, box: [176, 133, 46, 240], pad: 26}
+  - {t: [4.4, 14.7], text: "A: “I sat down a minute ago.”", x: 60, y: 466, size: 34, font: serif_b, maxw: 250, lh: 40, box: [10, 14, 12, 200], pad: 12, color: [250, 232, 190]}
+  - {t: [4.8, 14.7], text: "B: “I've been here over an hour.”", x: 326, y: 466, size: 34, font: serif_b, maxw: 300, lh: 40, box: [10, 14, 12, 200], pad: 12, color: [250, 232, 190]}
+  - {t: [5.2, 14.7], text: "C: “I sat down a minute ago.”", x: 640, y: 466, size: 34, font: serif_b, maxw: 250, lh: 40, box: [10, 14, 12, 200], pad: 12, color: [250, 232, 190]}
+  - {type: plate, t: [0, 15], case: "CASE #1", x: 60, y: 1486, size: 26}
+timer: {t: [4.5, 12.5], from: 8, x: 740, y: 150, w: 190, h: 112}
+vo:
+  - {text: "Glasses don't lie. They just melt slowly.", tag: "[dryly]", at: 0.9}
+sfx:
+  - {name: trr, at: 4.35, dur: 0.5, turns: 2, gain: 0.30}
+  - {name: ticks, at: 4.5, dur: 8, gain: 0.20}
+  - {name: trr, at: 12.5, dur: 0.9, turns: 3, gain: 0.30}
+ambience: {kind: terrace, gain: 0.05}
+contact: [0, 2.0, 6.0, 10.0, 13.2, 14.97]
