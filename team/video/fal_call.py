@@ -26,9 +26,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 USAGE = HERE / "fal-usage.csv"
 CAP_USD = 10.0
-TEST_START = 0.708  # потрачено до пилота 3
-TEST_CAP = TEST_START + 5.0
-MEDIA = Path("/tmp/claude-0/s/054280334508/scratchpad/tiktok-media/pilot3")
+import os  # noqa: E402
+# потолок текущего ролика: FAL_TEST_START (потрачено до него) + FAL_TEST_BUDGET; папка — FAL_MEDIA
+TEST_START = float(os.environ.get("FAL_TEST_START", 0.708))  # по умолчанию — как в пилоте 3
+TEST_CAP = TEST_START + float(os.environ.get("FAL_TEST_BUDGET", 5.0))
+MEDIA = Path(os.environ.get("FAL_MEDIA", "/tmp/claude-0/s/054280334508/scratchpad/tiktok-media/pilot3"))
 HDR = {"Authorization": "Key proxy-injects-real-key", "Content-Type": "application/json"}
 RES_K = {"0.5K": 0.75, "1K": 1.0, "2K": 1.5, "4K": 2.0}
 

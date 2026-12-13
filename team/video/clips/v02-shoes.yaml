@@ -1,0 +1,11 @@
+# Ролик #2 «Shoes at the Doors» (загадка A4 недели 1, с правками редактора логики). Сборка — v02_build.py. Ответ: A (дверь 2).
+id: v02-shoes
+voice: {voice_id: QkaQEN3vKEXz4Esvof6f, model_id: eleven_v3, language_code: en, stability: 0.5, similarity_boost: 0.75, seed: 1930}
+max_pause: 0.3
+vo:
+  - {tag: "[softly]", text: "Last night, a necklace vanished from this floor."}
+  - {text: "At midnight, the valet shines every pair left out. From the stairs, door by door."}
+  - {text: "He swears his shoes were out by ten."}
+  - {text: "Hers were out by eleven... and he shined only one."}
+  - {text: "His were out by eleven too. Dull as mud."}
+  - {tag: "[dryly]", text: "One empty tin. Three alibis. One of them is lying."}
