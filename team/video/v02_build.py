@@ -214,9 +214,9 @@ def plan(vos):
 
 RULE_SUB = "Midnight: the valet shines every pair — from the stairs, door by door, no skipping."
 SUBS = [RULE_SUB,
-        ("A · MR ASHDOWN", "“Out by eleven. Slept like a log.”"),
-        ("B · MRS FENWICK", "“Out by eleven. The valet did only ONE of mine!”"),
-        ("C · COLONEL HART", "“Out by eleven. Dull as mud.”"),
+        ("CLARA", "A: “Out by eleven. Slept like a log.”"),   # Клара — единственный голос: пересказ, метка CLARA
+        ("CLARA", "B: “Out by eleven. The valet did only ONE of mine!”"),
+        ("CLARA", "C: “Out by eleven. Dull as mud.”"),
         "Three alibis. One of them is lying."]
 RULE = "From the stairs · door by door · no skipping"
 
