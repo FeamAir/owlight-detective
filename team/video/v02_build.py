@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Ролик #2 «Shoes at the Doors» (загадка A4 недели 1) по шаблону стиля игры (копия p3_build.py).
+"""Ролик #2 «Shoes at the Doors» v2 (загадка A4 недели 1; правки по отзывам v02-video-logic / v02-video-analyst).
+
+v2: кадр 0 — общий план с A/B/C (хук — текст на экране), правило одной подписью, A/B/C на табличках дверей,
+все трое «out by eleven», метки говорящих A/B/C, таймер 3 с, «Lock it in», в конце Клара (петля), ~16 с.
 
 Кадры — свои генерации Nano Banana 2 и 4 оживления Kling 2.5 Turbo. Ничего не зеркалится, кроме хука
 (хук сгенерирован на зеркальном коридоре и отзеркален — берет на её правой стороне, коридор совпадает с общим планом).
@@ -31,26 +34,28 @@ MEDIA = Path("/tmp/claude-0/s/054280334508/scratchpad/tiktok-media/v02-shoes")
 GEN = MEDIA / "gen"
 SPEC = yaml.safe_load((HERE / "clips" / "v02-shoes.yaml").read_text())
 OUT = MEDIA / SPEC["id"]
-TEMPO = 1.12          # голос чуть быстрее (темп ленты)
+TEMPO = 1.15          # v2: чуть быстрее, чтобы уложиться в ~16 с
 SCALE_H = 1935        # картинки и видео приводятся к 1080×1935, затем срез 7..1927
 Y0 = 7
 
 FILES = {
-    "hook_vid": GEN / "k_hook_0f550b38.mp4",  # из hook2 (уже зеркальный), не зеркалить
-    "A_vid": GEN / "k_A_f03fc2eb.mp4", "A_still": GEN / "cuA2_4a45d230.png",
-    "B_vid": GEN / "k_B_5d8fa5b4.mp4", "B_still": GEN / "cuB2_1fd1ea92.png",
-    "C_vid": GEN / "k_C_0b28971b.mp4", "C_still": GEN / "cuC2_180680f9.png",
-    "lineup": GEN / "wide_fix.png",  # общий план: лестница слева, двери 1-4, все четыре пары; дверь 3 исправлена вклейкой
+    "hook_vid": GEN / "k_hook_0f550b38.mp4",  # Клара — в конце (петля); из hook2 (уже зеркальный)
+    "A_vid": GEN / "k_A_f03fc2eb.mp4", "A_orig": GEN / "cuA2_4a45d230.png", "A_still": GEN / "cuA_L.png",
+    "B_vid": GEN / "k_B_5d8fa5b4.mp4", "B_orig": GEN / "cuB2_1fd1ea92.png", "B_still": GEN / "cuB_L.png",
+    "C_vid": GEN / "k_C_0b28971b.mp4", "C_orig": GEN / "cuC2_180680f9.png", "C_still": GEN / "cuC_L.png",
+    "lineup": GEN / "wide_v2.png",  # общий план: пара у двери 3 одинаковая, таблички A/B/C, у двери 1 пустая
     "owl": Path("/tmp/claude-0/s/054280334508/scratchpad/tiktok-media/pilot2/gen/owl_white_08cbd459.png"),
 }
-# обувь на крупных планах (768×1376): область подмены неподвижной проверенной картинкой
+# обувь на крупных планах (768×1376): подмена неподвижной проверенной картинкой
 GLASS = {"A": (160, 1065, 625, 1340), "B": (35, 1020, 765, 1340), "C": (168, 1080, 630, 1340)}
-# где ставить букву на крупном плане (центр, 768×1376)
+# табличка двери на крупных планах (768×1376): вклейка буквы там, где табличку никто не заслоняет
+PLATE = {"A": (290, 328, 505, 425), "B": (280, 282, 496, 366), "C": (268, 272, 480, 364)}
 CU_BADGE = {"A": (112, 1010), "B": (700, 960), "C": (110, 1010)}
-# пары на общем плане (768×1376): центр буквы над парой
 LINEUP_GLASS = {"A": (268, 752), "B": (412, 812), "C": (640, 912)}
-# искры-блики на начищенных носках (768×1376): пара у двери 1 и левый туфель двери 3
+# искры-блики на начищенных носках (768×1376): пара у двери 1 и левый туфель двери B
 SPARKS = [(160, 754, 0.8), (126, 763, 0.65), (376, 877, 0.95)]
+# начищенные туфли на общем плане: эллипсы, где усиливается зеркальный блеск (эталон «почищено»)
+SHINY = [(98, 728, 232, 792), (338, 838, 420, 912)]
 
 IVORY, MUSTARD, GREEN = bc.IVORY, bc.MUSTARD, bc.GREEN
 F_B, F_I = bc.F_SERIF_B, bc.F_SERIF_I
@@ -151,11 +156,20 @@ def title_layer():
     return lay
 
 
-def final_layer():
+def hook_layer(text="Shoes don't lie. One guest does."):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
-    f = font(F_B, 70)
-    t = "Comment A, B or C"
+    f = font(F_B, 66)
+    tw = d.textlength(text, font=f)
+    d.rounded_rectangle((60, 322, 60 + tw + 52, 430), radius=20, fill=(12, 16, 13, 215), outline=MUSTARD + (255,), width=3)
+    d.text((86, 376), text, font=f, fill=IVORY + (255,), anchor="lm")
+    return lay
+
+
+def final_layer(t="Lock it in: A, B or C?"):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    f = font(F_B, 64)
     tw = d.textlength(t, font=f)
     d.rounded_rectangle((540 - tw / 2 - 34, 330, 540 + tw / 2 + 34, 440), radius=24, fill=MUSTARD + (245,))
     d.text((540, 386), t, font=f, fill=GREEN + (255,), anchor="mm")
@@ -176,31 +190,34 @@ def vo_tracks():
 
 
 # ----------------------------------------------------------------------------- план
+HOOK_LEAD = 0.7   # кадр 0: хук-текст на общем плане, голос правила вступает после
+TIMER_N = 3
+
+
 def plan(vos):
     L = [len(v) / SR for v in vos]
     seg = []
     t = 0.0
     # (имя, длина, реплика, начало реплики внутри сегмента)
-    seg.append(["hook", max(2.95, L[0] + 0.25), 0, 0.12])
-    seg.append(["lineup1", L[1] + 0.15, 1, 0.08])
-    seg.append(["A", L[2] + 0.35, 2, 0.12])
-    seg.append(["B", L[3] + 0.35, 3, 0.10])
-    seg.append(["C", L[4] + 0.45, 4, 0.10])
-    seg.append(["lineup2", 5.0 + TSTART, 5, 0.10])   # таймер 5→1 стартует через TSTART с
-    seg.append(["final", 0.75, None, 0])
+    seg.append(["wide", HOOK_LEAD + L[0] + 0.1, 0, HOOK_LEAD])
+    seg.append(["A", max(2.0, L[1] + 0.25), 1, 0.08])
+    seg.append(["B", L[2] + 0.2, 2, 0.06])
+    seg.append(["C", max(2.0, L[3] + 0.25), 3, 0.08])
+    seg.append(["timer", float(TIMER_N), 4, 0.05])
+    seg.append(["lock", 1.25, None, 0])
+    seg.append(["clara", 0.6, None, 0])
     for s in seg:
         s.append(t)
         t += s[1]
     return seg, t
 
 
-TSTART = 0.35
-SUBS = ["Last night a necklace vanished from this floor.",
-        "Midnight: the valet shines every pair left out.",   # вторая половина реплики — RULE
-        "A: “Shoes out at ten. Slept like a log.”",
-        "B: “Out by eleven — he did only ONE!”",
-        "C: “Out at eleven. Dull as mud.”",
-        "One empty tin. Three alibis. One of them is lying."]
+RULE_SUB = "Midnight: the valet shines every pair — from the stairs, door by door, no skipping."
+SUBS = [RULE_SUB,
+        ("A · MR ASHDOWN", "“Out by eleven. Slept like a log.”"),
+        ("B · MRS FENWICK", "“Out by eleven. The valet did only ONE of mine!”"),
+        ("C · COLONEL HART", "“Out by eleven. Dull as mud.”"),
+        "Three alibis. One of them is lying."]
 RULE = "From the stairs · door by door · no skipping"
 
 
@@ -240,44 +257,61 @@ def build(frames_only=False):
     seg, total = plan(vos)
     total = round(total * FPS) / FPS
     print("план:", [(s[0], round(s[4], 2), round(s[1], 2)) for s in seg], "итого", round(total, 2))
+    S = {x[0]: x for x in seg}
 
     # исходники кадров
     src = {}
-    src["hook"] = read_video(FILES["hook_vid"], 0, seg[0][1] + 0.1, mirror=False)
+    src["clara"] = read_video(FILES["hook_vid"], 2.1, 2.1 + S["clara"][1] + 0.1)
+    k_px = W / 768
     for k in "ABC":
-        s = next(x for x in seg if x[0] == k)
+        s = S[k]
         v = read_video(FILES[f"{k}_vid"], 0.3, 0.3 + s[1] + 0.1).astype(np.float32)
-        still = np.asarray(fit(Image.open(FILES[f"{k}_still"])), np.float32)
+        still = np.asarray(fit(Image.open(FILES[f"{k}_still"]).resize((768, 1376))), np.float32)
+        orig = np.asarray(fit(Image.open(FILES[f"{k}_orig"]).resize((768, 1376))), np.float32)
         m = glass_mask(k)
-        src[k] = (v * (1 - m) + still[None] * m).astype(np.uint8)  # улика — неподвижная, проверенная
+        v = v * (1 - m) + still[None] * m                     # улика — неподвижная, проверенная
+        # буква на табличке: только там, где кадр совпадает с исходной картинкой (табличку никто не заслоняет)
+        x0, y0, x1, y1 = PLATE[k]
+        X0, Y0_, X1, Y1 = int(x0 * k_px), int(y0 * k_px - Y0), int(x1 * k_px), int(y1 * k_px - Y0)
+        ob = np.asarray(Image.fromarray(orig[Y0_:Y1, X0:X1].astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), np.float32)
+        for i in range(len(v)):
+            reg = v[i, Y0_:Y1, X0:X1]
+            rb = np.asarray(Image.fromarray(reg.astype(np.uint8)).filter(ImageFilter.GaussianBlur(4)), np.float32)
+            occ = (np.abs(rb - ob).mean(-1) > 30).astype(np.uint8) * 255   # заслоняет человек (сдвиг на 1-2 px не в счёт)
+            occ = Image.fromarray(occ).filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(2))
+            a = 1 - np.asarray(occ, np.float32)[..., None] / 255
+            v[i, Y0_:Y1, X0:X1] = reg * (1 - a) + still[Y0_:Y1, X0:X1] * a
+        src[k] = v.astype(np.uint8)
+
     lineup = fit(Image.open(FILES["lineup"]))
+    # v2: светлее коридор и свет на обувь; зеркальный блеск начищенных усилен (одинаково для обоих эталонов)
+    a = np.asarray(lineup, np.float32) / 255
+    a = a ** 0.82
+    yy, xx = np.mgrid[0:H, 0:W]
+    pool = np.exp(-(((yy - 1240) / 330.0) ** 2))[..., None]          # полоса света вдоль обуви
+    a = a * (1.0 + 0.22 * pool)
+    gl = Image.new("L", (W, H), 0)
+    dg = ImageDraw.Draw(gl)
+    for (x0, y0, x1, y1) in SHINY:
+        dg.ellipse((x0 * k_px, y0 * k_px - Y0, x1 * k_px, y1 * k_px - Y0), fill=255)
+    gm = np.asarray(gl.filter(ImageFilter.GaussianBlur(6)), np.float32)[..., None] / 255
+    lum = a.mean(-1, keepdims=True)
+    boosted = np.clip(a + 0.9 * np.clip(lum - 0.32, 0, 1) ** 1.2, 0, 1)   # блики ярче, тёмное не трогаем
+    a = a * (1 - gm) + boosted * gm
+    lineup = Image.fromarray(np.clip(a * 255, 0, 255).astype(np.uint8))
     lineup = lineup.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
     lineup_hi = lineup.resize((W * 2, H * 2), Image.LANCZOS)
 
     title = title_layer()
-    subs = {}
-    for i, txt in enumerate(SUBS):
-        top = seg[[s[2] for s in seg].index(i)][0] in ("hook", "lineup1", "lineup2")
-        subs[i] = dialog(txt, 320, size=50) if top else claim(txt)
-    sub_rule = dialog(RULE, 320, size=50)
-    rule_bottom = rule_layer()
-    # где в реплике 2 пауза между «...left out.» и «From the stairs...»: самый длинный тихий участок в середине
-    v2 = vos[1]
-    hop = SR // 100
-    env = np.array([np.abs(v2[i:i + hop]).mean() for i in range(0, len(v2) - hop, hop)])
-    quiet = env < env.max() * 0.04
-    best, cur, at = 0, 0, len(env) // 2
-    for i in range(int(len(env) * 0.25), int(len(env) * 0.8)):
-        cur = cur + 1 if quiet[i] else 0
-        if cur > best:
-            best, at = cur, i
-    RULE_AT = at / 100.0
-    print("правило в субтитре с", round(RULE_AT, 2), "с реплики 2")
+    hook = hook_layer()
+    subs = {0: dialog(SUBS[0], 320, size=46), 4: dialog(SUBS[4], 320, size=50)}
+    for i in (1, 2, 3):
+        subs[i] = dialog(SUBS[i][1], 150, speaker=SUBS[i][0], size=50)
     owl = cl.owl_cutout(FILES["owl"])
-    timer = pc.Timer({"t": [0, 5], "from": 5, "x": 740, "y": 150, "w": 190, "h": 112}, owl)
-    fin = final_layer()
+    timer = pc.Timer({"t": [0, TIMER_N], "from": TIMER_N, "x": 740, "y": 150, "w": 190, "h": 112}, owl)
+    lock = final_layer()
+    rule_bottom = rule_layer()
 
-    # буквы A/B/C на крупных планах: рядом с обувью (координаты — до наезда)
     cu_badge = {}
     for k in "ABC":
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -286,7 +320,6 @@ def build(frames_only=False):
         cu_badge[k] = lay
 
     def lineup_frame(z, ay):
-        """Наезд z с неподвижной точкой на высоте ay (по центру по горизонтали)."""
         cx = W / 2
         vw, vh = W / z, H / z
         x0 = min(max(0, cx - vw / 2), W - vw)
@@ -320,74 +353,66 @@ def build(frames_only=False):
         if vign is None:
             yy, xx = np.mgrid[0:H, 0:W]
             r = np.sqrt(((xx - W / 2) / (W * 0.75)) ** 2 + ((yy - H / 2) / (H * 0.75)) ** 2)
-            vign = (1 - 0.28 * np.clip(r - 0.35, 0, 1) ** 1.5)[..., None].astype(np.float32)
+            vign = (1 - 0.22 * np.clip(r - 0.35, 0, 1) ** 1.5)[..., None].astype(np.float32)
         a = a * vign
         a[..., 0] *= 1.03
-        a[..., 2] *= 0.96   # тёплый общий тон — склеивает кадры
+        a[..., 2] *= 0.96
         a += grain_rng.normal(0, 3.2, (H // 2, W // 2, 1)).repeat(2, 0).repeat(2, 1)
         return np.clip(a, 0, 255).astype(np.uint8)
+
+    def cu_bright(im):   # крупные планы чуть светлее (v2: «тёмная гамма теряется в ленте»)
+        a = np.asarray(im, np.float32) / 255
+        return Image.fromarray(np.clip(255 * a ** 0.88, 0, 255).astype(np.uint8))
 
     def render(t):
         s = [x for x in seg if x[4] <= t][-1]
         name, dur, vi, vat, t0 = s
         u = t - t0
         lays = [] if name in "ABC" else [title]
-        if name == "hook":
-            fr = src["hook"][min(len(src["hook"]) - 1, int(u * 24))]
-            im = Image.fromarray(fr)
+        if name in ("wide", "timer", "lock"):
+            if name == "wide":   # движение в первую секунду: быстрый отъезд 1.07→1.00, потом стоит
+                z = 1.0 + 0.05 * (1 - bc.smooth(min(1.0, u / 0.9)))
+                ay = 700
+            else:
+                tt = t - S["timer"][4]
+                z = 1.0 + 0.02 * tt / (S["timer"][1] + S["lock"][1])
+                ay = 700
+            im, view = lineup_frame(z, ay)
+            bl = lineup_badges(view)
+            lineup_sparks(bl, view, t)
+            lays.append(bl)
+            if name == "wide" and u < HOOK_LEAD:
+                lays.append(hook)
+            if name in ("timer", "lock"):
+                lays.append(rule_bottom)
+            if name == "lock":
+                lays.append(lock)
         elif name in "ABC":
             v = src[name]
-            fr = v[min(len(v) - 1, int(u * 24))]
-            im = Image.fromarray(fr)
-            # лёгкий наезд 1.00→1.04 (неподвижный стакан едет вместе со всем кадром)
+            im = cu_bright(Image.fromarray(v[min(len(v) - 1, int(u * 24))]))
             z = 1.0 + 0.04 * u / dur
             vw, vh = W / z, H / z
             cx0, cy0 = (W - vw) / 2, (H - vh) * 0.3
             im = im.crop((int(cx0), int(cy0), int(cx0 + vw), int(cy0 + vh))).resize((W, H), Image.BILINEAR)
-            if name == "B":   # искра на начищенном левом туфле B
+            if name == "B":
                 sp = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 ph = 0.5 + 0.5 * np.sin(2 * np.pi * u * 0.9)
                 spark(sp, (165 * W / 768 - cx0) * z, (1149 * W / 768 - Y0 - cy0) * z, 34 * (0.75 + 0.45 * ph), 0.65 + 0.35 * ph)
                 lays.append(sp)
-            bl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            bl.alpha_composite(cu_badge[name])
-            lays.append(bl)
-        elif name == "lineup1":   # обязательный неподвижный общий план: лестница, двери 1-4, все пары
-            z = 1.0 + 0.03 * bc.smooth(u / dur)
-            im, view = lineup_frame(z, 560)   # номера дверей стоят на месте, под окном диалога
-            bl = lineup_badges(view)
-            lineup_sparks(bl, view, t)
-            lays.append(bl)
-        elif name == "lineup2":   # таймер: тот же общий план + правило обхода внизу
-            z = 1.0 + 0.02 * u / dur
-            im, view = lineup_frame(z, 700)
-            bl = lineup_badges(view)
-            lineup_sparks(bl, view, t)
-            lays.append(bl)
-            lays.append(rule_bottom)
-        else:  # final — первый кадр хука: ролик закольцован
-            im = Image.fromarray(src["hook"][0])
+            lays.append(cu_badge[name])
+        else:  # clara — последний кадр перед стыком
+            im = Image.fromarray(src["clara"][min(len(src["clara"]) - 1, int(u * 24))])
         im = Image.fromarray(finish(im)).convert("RGBA")
-        # субтитры: пока звучит реплика (+0,25 с)
         for x in seg:
             if x[2] is not None:
                 a0 = x[4] + x[3]
                 a1 = a0 + len(vos[x[2]]) / SR + 0.25
-                if a0 - 0.05 <= t < min(a1, x[4] + x[1] + (1.2 if x[0] == "lineup2" else 0)):
-                    if x[2] == 1 and t >= a0 + RULE_AT:
-                        lays.append(sub_rule)   # вторая половина реплики 2 — правило обхода
-                    else:
-                        lays.append(subs[x[2]])
-                elif x[2] == 1 and x[4] + x[1] - 0.6 <= t < x[4] + x[1] and name == "lineup1":
-                    lays.append(sub_rule)
-        if name in ("lineup2",):
-            tu = t - (seg[5][4] + TSTART)
-            if 0 <= tu < 5:
-                lay, _ = timer.at(tu)
-                if lay is not None:
-                    lays.append(lay)
-        if name == "final":
-            lays.append(fin)
+                if a0 - 0.05 <= t < min(a1, x[4] + x[1]):
+                    lays.append(subs[x[2]])
+        if name == "timer":
+            lay, _ = timer.at(u)
+            if lay is not None:
+                lays.append(lay)
         for l in lays:
             im.alpha_composite(l)
         return im.convert("RGB")
@@ -405,23 +430,22 @@ def build(frames_only=False):
             v = vos[x[2]] * 0.85
             i0 = int((x[4] + x[3]) * SR)
             mix[i0:i0 + len(v)] += v[:len(mix) - i0]
-    t_timer = seg[5][4] + TSTART
-    for at, d, turns, g in [(t_timer - 0.55, 0.5, 2, 0.30), (seg[6][4], 0.8, 3, 0.30)]:
+    t_timer = S["timer"][4]
+    for at, d, turns, g in [(t_timer - 0.45, 0.45, 2, 0.28), (S["lock"][4], 0.7, 3, 0.30)]:
         a = bc.trr(d, turns, seed=int(at * 10)) * g
         i0 = int(at * SR)
         mix[i0:i0 + len(a)] += a[:len(mix) - i0]
-    for q in range(5):  # ключик совы каждую секунду таймера
-        b = pc.ratchet(3, 22, seed=q + 20) * (0.20 if q < 4 else 0.26)
+    for q in range(TIMER_N):
+        b = pc.ratchet(3, 22, seed=q + 20) * (0.18 if q < TIMER_N - 1 else 0.24)
         i0 = int((t_timer + q) * SR)
         mix[i0:i0 + len(b)] += b
-    # «вжух» на открытии: мягкий шум с нарастанием (движение камеры)
-    n = int(0.9 * SR)
+    n = int(0.8 * SR)   # «вжух» на открытии (отъезд камеры)
     sw = np.random.default_rng(2).normal(0, 1, n).astype(np.float32)
     sw = np.convolve(sw, np.ones(40) / 40, mode="same") * np.sin(np.linspace(0, np.pi, n)) * 0.25
     mix[:n] += sw
     mix = mix[:N]
-    fo = int(0.25 * SR)
-    mix[-fo:] *= np.linspace(1, 0.3, fo)
+    fo = int(0.2 * SR)
+    mix[-fo:] *= np.linspace(1, 0.4, fo)
     wav = OUT / "mix.wav"
     with wave.open(str(wav), "wb") as w:
         w.setnchannels(1)
@@ -445,8 +469,9 @@ def build(frames_only=False):
 
 
 def sheets(seg, total, render):
-    times = [0.0, seg[0][1] - 0.1, seg[1][4] + 1.5, seg[2][4] + 0.9, seg[3][4] + 0.8, seg[4][4] + 0.9,
-             seg[5][4] + 2.5, seg[6][4] + 0.5]
+    S = {x[0]: x for x in seg}
+    times = [0.0, S["wide"][4] + 2.5, S["A"][4] + 1.0, S["B"][4] + 1.4, S["C"][4] + 1.0, S["timer"][4] + 1.5,
+             S["lock"][4] + 0.6, S["clara"][4] + 0.4]
     th = [render(t).resize((270, 480), Image.LANCZOS) for t in times]
     sheet = Image.new("RGB", (4 * 270 + 5 * 12, 2 * 480 + 2 * 44 + 12), (16, 16, 16))
     d = ImageDraw.Draw(sheet)
@@ -456,6 +481,8 @@ def sheets(seg, total, render):
         d.text((x, y + 486), f"{t:.1f} s", font=font(bc.F_SANS, 24), fill=IVORY)
     sheet.save(OUT / f"{SPEC['id']}_contact.png")
     render(0.0).save(OUT / f"{SPEC['id']}_cover.png")
+    for f in OUT.glob("frame_*.png"):
+        f.unlink()
     for t in times:
         render(t).save(OUT / f"frame_{t:05.2f}.png")
     print(OUT / f"{SPEC['id']}_contact.png")
