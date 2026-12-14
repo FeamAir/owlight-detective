@@ -2,7 +2,9 @@
 """Ролик #2 «Shoes at the Doors» v2 (загадка A4 недели 1; правки по отзывам v02-video-logic / v02-video-analyst).
 
 v2: кадр 0 — общий план с A/B/C (хук — текст на экране), правило одной подписью, A/B/C на табличках дверей,
-все трое «out by eleven», метки говорящих A/B/C, таймер 3 с, «Lock it in», в конце Клара (петля), ~16 с.
+все трое «out by eleven», метки говорящих A/B/C, таймер 3 с, ~16 с.
+v2.2: что звучит = что на экране (Клара читает «A: Out by eleven…»); финал — «Comment A, B or C» 2 с на общем
+плане, камера приходит к кадру 0 (петля без скачка); вспышка Клары в конце убрана.
 
 Кадры — свои генерации Nano Banana 2 и 4 оживления Kling 2.5 Turbo. Ничего не зеркалится, кроме хука
 (хук сгенерирован на зеркальном коридоре и отзеркален — берет на её правой стороне, коридор совпадает с общим планом).
@@ -34,7 +36,7 @@ MEDIA = Path("/tmp/claude-0/s/054280334508/scratchpad/tiktok-media/v02-shoes")
 GEN = MEDIA / "gen"
 SPEC = yaml.safe_load((HERE / "clips" / "v02-shoes.yaml").read_text())
 OUT = MEDIA / SPEC["id"]
-TEMPO = 1.15          # v2: чуть быстрее, чтобы уложиться в ~16 с
+TEMPO = 1.2           # v2.2: ×1.2 и паузы ≤0,18 с — ролик ≤17 с при репликах «A: …» целиком
 SCALE_H = 1935        # картинки и видео приводятся к 1080×1935, затем срез 7..1927
 Y0 = 7
 
@@ -192,6 +194,8 @@ def vo_tracks():
 # ----------------------------------------------------------------------------- план
 HOOK_LEAD = 0.7   # кадр 0: хук-текст на общем плане, голос правила вступает после
 TIMER_N = 3
+CTA_DUR = 1.8     # «Comment A, B or C» на общем плане
+Z0 = 1.05         # масштаб общего плана в кадре 0 — к нему же камера приходит в последнем кадре (петля)
 
 
 def plan(vos):
@@ -200,25 +204,26 @@ def plan(vos):
     t = 0.0
     # (имя, длина, реплика, начало реплики внутри сегмента)
     seg.append(["wide", HOOK_LEAD + L[0] + 0.1, 0, HOOK_LEAD])
-    seg.append(["A", max(2.0, L[1] + 0.25), 1, 0.08])
-    seg.append(["B", L[2] + 0.2, 2, 0.06])
-    seg.append(["C", max(2.0, L[3] + 0.25), 3, 0.08])
+    seg.append(["A", max(2.0, L[1] + 0.18), 1, 0.06])
+    seg.append(["B", L[2] + 0.18, 2, 0.06])
+    seg.append(["C", max(2.0, L[3] + 0.18), 3, 0.06])
     seg.append(["timer", float(TIMER_N), 4, 0.05])
-    seg.append(["lock", 1.25, None, 0])
-    seg.append(["clara", 0.6, None, 0])
+    seg.append(["cta", CTA_DUR, None, 0])   # v2.2: финал на общем плане, без вспышки Клары — стык с кадром 0 без скачка
     for s in seg:
         s.append(t)
         t += s[1]
     return seg, t
 
 
-RULE_SUB = "Midnight: the valet shines every pair — from the stairs, door by door, no skipping."
-SUBS = [RULE_SUB,
-        ("CLARA", "A: “Out by eleven. Slept like a log.”"),   # Клара — единственный голос: пересказ, метка CLARA
-        ("CLARA", "B: “Out by eleven. The valet did only ONE of mine!”"),
-        ("CLARA", "C: “Out by eleven. Dull as mud.”"),
-        "Three alibis. One of them is lying."]
-RULE = "From the stairs · door by door · no skipping"
+def _sub(text):
+    """v2.2: субтитр = ровно то, что звучит (текст реплики из yaml). «A: Out by …» → «A: “Out by …”» (кавычки не звучат)."""
+    if len(text) > 2 and text[1:3] == ": " and text[0] in "ABC":
+        return f"{text[:3]}“{text[3:]}”"
+    return text
+
+
+SUBS = [_sub(vo["text"]) for vo in SPEC["vo"]]   # все с меткой CLARA (Клара — единственный голос)
+RULE = "Every pair · from the stairs · door by door"   # напоминание из слов реплики 1
 
 
 def rule_layer(y=1460):
@@ -261,7 +266,6 @@ def build(frames_only=False):
 
     # исходники кадров
     src = {}
-    src["clara"] = read_video(FILES["hook_vid"], 2.1, 2.1 + S["clara"][1] + 0.1)
     k_px = W / 768
     for k in "ABC":
         s = S[k]
@@ -306,10 +310,10 @@ def build(frames_only=False):
     hook = hook_layer()
     subs = {0: dialog(SUBS[0], 320, size=46), 4: dialog(SUBS[4], 320, size=50)}
     for i in (1, 2, 3):
-        subs[i] = dialog(SUBS[i][1], 150, speaker=SUBS[i][0], size=50)
+        subs[i] = dialog(SUBS[i], 150, size=50)
     owl = cl.owl_cutout(FILES["owl"])
     timer = pc.Timer({"t": [0, TIMER_N], "from": TIMER_N, "x": 740, "y": 150, "w": 190, "h": 112}, owl)
-    lock = final_layer()
+    lock = final_layer("Comment A, B or C")
     rule_bottom = rule_layer()
 
     cu_badge = {}
@@ -341,9 +345,10 @@ def build(frames_only=False):
         for j, (gx, gy, k) in enumerate(SPARKS):
             X = (gx * W / 768 - x0) * z
             Y = (gy * W / 768 - Y0 - y0) * z
-            ph = 0.5 + 0.5 * np.sin(2 * np.pi * (t * 0.9 + j * 0.37))
+            ph = 0.5 + 0.5 * np.sin(2 * np.pi * (t * SPARK_F + j * 0.37))
             spark(lay, X, Y, 26 * k * (0.75 + 0.45 * ph), 0.65 + 0.35 * ph)
 
+    SPARK_F = max(1, round(total * 0.9)) / total   # целое число вспышек за ролик: в петле блики не прыгают
     grain_rng = np.random.default_rng(5)
     vign = None
 
@@ -369,23 +374,23 @@ def build(frames_only=False):
         name, dur, vi, vat, t0 = s
         u = t - t0
         lays = [] if name in "ABC" else [title]
-        if name in ("wide", "timer", "lock"):
-            if name == "wide":   # движение в первую секунду: быстрый отъезд 1.07→1.00, потом стоит
-                z = 1.0 + 0.05 * (1 - bc.smooth(min(1.0, u / 0.9)))
-                ay = 700
-            else:
-                tt = t - S["timer"][4]
-                z = 1.0 + 0.02 * tt / (S["timer"][1] + S["lock"][1])
-                ay = 700
+        if name in ("wide", "timer", "cta"):
+            ay = 700
+            if name == "wide":   # движение в первую секунду: быстрый отъезд Z0→1.00, потом стоит
+                z = 1.0 + (Z0 - 1) * (1 - bc.smooth(min(1.0, u / 0.9)))
+            elif name == "timer":
+                z = 1.0 + 0.02 * u / dur
+            else:                # cta: плавный наезд 1.02→Z0, последний кадр = кадр 0 (петля без скачка)
+                z = 1.02 + (Z0 - 1.02) * bc.smooth(min(1.0, u / max(1e-6, dur - 1 / FPS)))
             im, view = lineup_frame(z, ay)
             bl = lineup_badges(view)
             lineup_sparks(bl, view, t)
             lays.append(bl)
             if name == "wide" and u < HOOK_LEAD:
                 lays.append(hook)
-            if name in ("timer", "lock"):
+            if name == "timer":
                 lays.append(rule_bottom)
-            if name == "lock":
+            if name == "cta":
                 lays.append(lock)
         elif name in "ABC":
             v = src[name]
@@ -400,8 +405,6 @@ def build(frames_only=False):
                 spark(sp, (165 * W / 768 - cx0) * z, (1149 * W / 768 - Y0 - cy0) * z, 34 * (0.75 + 0.45 * ph), 0.65 + 0.35 * ph)
                 lays.append(sp)
             lays.append(cu_badge[name])
-        else:  # clara — последний кадр перед стыком
-            im = Image.fromarray(src["clara"][min(len(src["clara"]) - 1, int(u * 24))])
         im = Image.fromarray(finish(im)).convert("RGBA")
         for x in seg:
             if x[2] is not None:
@@ -431,7 +434,7 @@ def build(frames_only=False):
             i0 = int((x[4] + x[3]) * SR)
             mix[i0:i0 + len(v)] += v[:len(mix) - i0]
     t_timer = S["timer"][4]
-    for at, d, turns, g in [(t_timer - 0.45, 0.45, 2, 0.28), (S["lock"][4], 0.7, 3, 0.30)]:
+    for at, d, turns, g in [(t_timer - 0.45, 0.45, 2, 0.28), (S["cta"][4], 0.7, 3, 0.30)]:
         a = bc.trr(d, turns, seed=int(at * 10)) * g
         i0 = int(at * SR)
         mix[i0:i0 + len(a)] += a[:len(mix) - i0]
@@ -471,7 +474,7 @@ def build(frames_only=False):
 def sheets(seg, total, render):
     S = {x[0]: x for x in seg}
     times = [0.0, S["wide"][4] + 2.5, S["A"][4] + 1.0, S["B"][4] + 1.4, S["C"][4] + 1.0, S["timer"][4] + 1.5,
-             S["lock"][4] + 0.6, S["clara"][4] + 0.4]
+             S["cta"][4] + 0.6, total - 1 / FPS]
     th = [render(t).resize((270, 480), Image.LANCZOS) for t in times]
     sheet = Image.new("RGB", (4 * 270 + 5 * 12, 2 * 480 + 2 * 44 + 12), (16, 16, 16))
     d = ImageDraw.Draw(sheet)
@@ -486,6 +489,17 @@ def sheets(seg, total, render):
     for t in times:
         render(t).save(OUT / f"frame_{t:05.2f}.png")
     print(OUT / f"{SPEC['id']}_contact.png")
+    # последние 3 с по 4 кадра в секунду + кадр 0 (проверка финала и стыка петли)
+    tl = [total - 3 + k / 4 for k in range(12)] + [total - 1 / FPS, 0.0]
+    th = [render(t).resize((216, 384), Image.LANCZOS) for t in tl]
+    sheet = Image.new("RGB", (7 * 216 + 8 * 10, 2 * 384 + 2 * 40 + 10), (16, 16, 16))
+    d = ImageDraw.Draw(sheet)
+    for k, (im, t) in enumerate(zip(th, tl)):
+        x, y = 10 + (k % 7) * 226, 10 + (k // 7) * 424
+        sheet.paste(im, (x, y))
+        d.text((x, y + 388), f"{t:.2f} s" + (" (кадр 0)" if k == len(tl) - 1 else ""), font=font(bc.F_SANS, 22), fill=IVORY)
+    sheet.save(OUT / f"{SPEC['id']}_end3s.png")
+    print(OUT / f"{SPEC['id']}_end3s.png")
 
 
 if __name__ == "__main__":

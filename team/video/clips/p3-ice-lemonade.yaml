@@ -1,11 +1,12 @@
 # Пилот 3 v2 (публикуемый ролик #1; кадры зеркальные: A — женщина, C — красный мужчина): «Ice in the Lemonade» в стиле игры (мини-история). Сборка — p3_build.py.
+# v2.1 (14.12): что звучит = что на экране, слово в слово (субтитры берутся из этих реплик; Клара читает слова гостей с буквой).
 id: p3-ice-lemonade
 voice: {voice_id: QkaQEN3vKEXz4Esvof6f, model_id: eleven_v3, language_code: en, stability: 0.5, similarity_boost: 0.75, seed: 1930}
-max_pause: 0.3
+max_pause: 0.22
 vo:
   - {tag: "[softly]", text: "Thirty minutes ago, a brooch vanished from this room."}
   - {text: "Every guest gets four big ice cubes, the moment they sit down."}
-  - {text: "She swears she sat down a minute ago."}
-  - {text: "He's been here over an hour."}
-  - {text: "And he sat down a minute ago."}
+  - {text: "A: I sat down a minute ago."}
+  - {text: "B: I've been here over an hour."}
+  - {text: "C: I sat down a minute ago."}
   - {tag: "[dryly]", text: "Same lemonade. Same shade. One of them is lying."}

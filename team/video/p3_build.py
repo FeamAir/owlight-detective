@@ -193,12 +193,14 @@ def plan(vos):
     return seg, t
 
 
-SUBS = ["A brooch vanished from this room 30 minutes ago.",
-        "Every guest gets 4 big ice cubes the moment they sit down.",
-        "A: “I sat down a minute ago.”",
-        "B: “I've been here over an hour.”",
-        "C: “I sat down a minute ago.”",
-        "Same lemonade. Same shade. One of them is lying."]
+def _sub(text):
+    """v2.1: субтитр = ровно то, что звучит (текст реплики из yaml). «A: I sat …» → «A: “I sat …”» (кавычки не звучат)."""
+    if len(text) > 2 and text[1:3] == ": " and text[0] in "ABC":
+        return f"{text[:3]}“{text[3:]}”"
+    return text
+
+
+SUBS = [_sub(vo["text"]) for vo in SPEC["vo"]]
 
 
 def build(frames_only=False):

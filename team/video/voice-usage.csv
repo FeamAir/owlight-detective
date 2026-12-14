@@ -29,3 +29,13 @@ date,clip,line,chars_sent,credits_header,model,seed,file,text
 2026-12-14,v02-shoes,3,42,18,eleven_v3,1930,vo03_8c2ea80b.mp3,Hers too... and the valet shined only one.
 2026-12-14,v02-shoes,4,21,9,eleven_v3,1930,vo04_230162d4.mp3,His too. Dull as mud.
 2026-12-14,v02-shoes,5,43,19,eleven_v3,1930,vo05_73d3d366.mp3,[dryly] Three alibis. One of them is lying.
+2026-12-14,v02-shoes,2,35,15,eleven_v3,1930,vo02_47033dd8.mp3,A: Out by eleven. Slept like a log.
+2026-12-14,v02-shoes,3,52,23,eleven_v3,1930,vo03_285091e5.mp3,B: Out by eleven. The valet shined only ONE of mine!
+2026-12-14,v02-shoes,4,30,13,eleven_v3,1930,vo04_e2407b88.mp3,C: Out by eleven. Dull as mud.
+2026-12-14,v02-shoes,3,44,19,eleven_v3,1930,vo03_e6285811.mp3,B: Out by eleven. The valet shined just ONE.
+2026-12-14,v02-shoes,2,35,15,eleven_v3,1931,vo02_7ae64fe6.mp3,A: Out by eleven. Slept like a log.
+2026-12-14,p3-ice-lemonade,3,27,12,eleven_v3,1930,vo03_ba55c7a0.mp3,A: I sat down a minute ago.
+2026-12-14,p3-ice-lemonade,4,31,14,eleven_v3,1930,vo04_31a44a75.mp3,B: I've been here over an hour.
+2026-12-14,p3-ice-lemonade,5,27,12,eleven_v3,1930,vo05_bef2ce9e.mp3,C: I sat down a minute ago.
+2026-12-14,v02-shoes,stt,0,0,scribe_v1,,,"STT check refused (401: API key lacks speech_to_text permission); local pocketsphinx check used instead"
+2026-12-14,p3-ice-lemonade,stt,0,0,scribe_v1,,,"STT check refused (401: API key lacks speech_to_text permission); local pocketsphinx check used instead"

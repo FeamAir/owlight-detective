@@ -297,3 +297,26 @@ fal: 2 правки вырезок (пара B на общем плане, пу�
 
 Файлы те же (перезаписаны), длина та же — **16,7 с**. Изменены только субтитры: над словами подозреваемых теперь метка **CLARA**, а текст — её пересказ с буквой впереди, как в ролике #1: `A: “Out by eleven. Slept like a log.”`, `B: “Out by eleven. The valet did only ONE of mine!”`, `C: “Out by eleven. Dull as mud.”`. Таблички A/B/C и всё остальное — как в версии 2. Новых генераций и голоса нет, расход $0.
 Правило добавлено в `style-template-game.md` (§5): Клара — единственный голос; слова подозреваемых — пересказ с меткой CLARA и буквой впереди.
+
+## 14.12.2026 — ролики #1 и #2: что звучит = что на экране (tt-voice-editor); финал #2 без Клары
+
+Замечание владельца: Клара говорит одно, а на экране написано другое. Отчёт со сверкой — `team/reviews/v01-v02-voice-sync.md`.
+
+**Ролик #2 v2.2** — `scratchpad/tiktok-media/v02-shoes/v02-shoes/v02-shoes.mp4`, **17,2 с**, −14,0 LUFS; `_contact.png`, `_end3s.png` (последние 3 с по 4 кадра/с + кадр 0), `_cover.png`.
+1. Клара читает слова подозреваемых с буквой — так же, как на экране: «A: Out by eleven. Slept like a log.» / «B: Out by eleven. The valet shined just ONE.» / «C: Out by eleven. Dull as mud.» Правило на общем плане — субтитр слово в слово с репликой 1; плашка при таймере — «Every pair · from the stairs · door by door».
+2. Субтитры берутся из реплик yaml (`SUBS = [_sub(vo["text"]) …]`) — разойтись не могут.
+3. Финал (указание директора): вспышка Клары со спины убрана. После таймера — общий план с парами и A/B/C, «Comment A, B or C» 1,8 с, камера плавно приходит к масштабу кадра 0 → стык петли без скачка (блики тоже — целое число вспышек за ролик).
+4. Темп голоса ×1,2, паузы ≤0,18 с, поля крупных планов меньше — чтобы уложиться в ~17 с.
+
+| Время | Кадр |
+|---|---|
+| 0–0,7 | Общий план, A/B/C, отъезд камеры, «Shoes don't lie. One guest does.» |
+| 0,7–4,7 | Тот же план: «At midnight the valet shines every pair, from the stairs, door by door.» |
+| 4,7–12,6 | A / B / C крупно: реплики с буквой |
+| 12,6–15,4 | Общий план, таймер 3→1, «Three alibis. One of them is lying.», плашка правила |
+| 15,4–17,2 | «Comment A, B or C» на общем плане, камера приходит к кадру 0 |
+
+**Ролик #1 (p3) v2.1** — `scratchpad/tiktok-media/pilot3/p3-ice-lemonade/p3-ice-lemonade.mp4`, **19,9 с** (было 19,2), −14,0 LUFS. Субтитры 1–2 = как звучит («Thirty minutes ago, a brooch vanished from this room.», «…four big ice cubes, the moment…»); A/B/C переозвучены с буквой: «A: I sat down a minute ago.» / «B: I've been here over an hour.» / «C: I sat down a minute ago.»; паузы ≤0,22 с.
+
+Проверка речи: ElevenLabs speech-to-text — отказ (у ключа нет права `speech_to_text`), скрипт `stt_check.py` готов. Временно — локальный pocketsphinx (`voice_sync_check.py v02|p3`): все реплики совпадают с экраном; букву «A» слабая модель слышит неуверенно — нужна проверка на слух.
+Расход: голос 281 знак / **123 кредита**; fal $0.

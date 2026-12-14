@@ -1,11 +1,12 @@
 # Ролик #2 «Shoes at the Doors» v2 (загадка A4; правки по отзывам team/reviews/v02-video-*.md). Сборка — v02_build.py. Ответ: A (дверь A, вторая от лестницы).
 # Реплика 0 (хук) — только на экране, без голоса.
+# v2.2 (14.12): что звучит = что на экране, слово в слово — Клара читает слова подозреваемых с буквой (субтитры в v02_build.py SUBS).
 id: v02-shoes
 voice: {voice_id: QkaQEN3vKEXz4Esvof6f, model_id: eleven_v3, language_code: en, stability: 0.5, similarity_boost: 0.75, seed: 1930}
-max_pause: 0.3
+max_pause: 0.18
 vo:
   - {text: "At midnight the valet shines every pair, from the stairs, door by door."}
-  - {text: "He swears his were out by eleven."}
-  - {text: "Hers too... and the valet shined only one."}
-  - {text: "His too. Dull as mud."}
+  - {text: "A: Out by eleven. Slept like a log."}
+  - {text: "B: Out by eleven. The valet shined just ONE."}
+  - {text: "C: Out by eleven. Dull as mud."}
   - {tag: "[dryly]", text: "Three alibis. One of them is lying."}
