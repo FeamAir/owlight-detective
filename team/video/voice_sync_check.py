@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Сверка «что звучит — что на экране» для v02/p3. 
-  python3 team/video/voice_sync_check.py v02|p3
+  python3 team/video/voice_sync_check.py v02|p3|v03
 Запасная проверка, пока у ключа ElevenLabs нет права speech_to_text (тогда — stt_check.py).
 Звук берётся из готового mp4 (дорожка ролика), окно каждой реплики — по плану сборки.
 1) выравнивание (pocketsphinx align) текста субтитра без кавычек на звук окна: слова и время;
@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pocketsphinx import Decoder  # pip install pocketsphinx (модель en-us внутри пакета)
 which = sys.argv[1]
-m = importlib.import_module({"v02": "v02_build", "p3": "p3_build"}[which])
+m = importlib.import_module({"v02": "v02_build", "p3": "p3_build", "v03": "v03_build"}[which])
 vos = m.vo_tracks()
 seg, total = m.plan(vos)
 SR = m.SR

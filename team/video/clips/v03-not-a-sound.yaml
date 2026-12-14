@@ -1,0 +1,14 @@
+# Ролик #3 «Not a Sound» (scripts/week1/batch-A.md, «Ролик №3 — финальная версия», с правками редактора логики). Сборка — v03_build.py.
+# Клара — единственный голос; слова подозреваемых — её пересказ с буквой впереди. Что звучит = что на экране (субтитры берутся отсюда).
+# Ответ в ролике не показывается нигде.
+id: v03-not-a-sound
+voice: {voice_id: QkaQEN3vKEXz4Esvof6f, model_id: eleven_v3, language_code: en, stability: 0.5, similarity_boost: 0.75, seed: 1930}
+max_pause: 0.22
+vo:
+  - {tag: "[softly]", text: "Bess lay across this door all night. I sat up — not one bark."}
+  - {text: "She barks at strangers. Never at friends."}
+  - {text: "At dusk the saddle was still here. I locked this gate. The key stayed with me."}
+  - {text: "A: Bess adores me. She'd never bark at me!", take: 1}   # дубль 1: буква «A» отдельно, как «B.»/«C.» (в дубле 0 она сливалась с «Bess»)
+  - {text: "B: Slept in the hayloft. Heard nothing at all."}
+  - {text: "C: Open this gate! Who has the key?"}
+  - {tag: "[dryly]", text: "One of these three took it. Who?"}

@@ -39,3 +39,12 @@ date,clip,line,chars_sent,credits_header,model,seed,file,text
 2026-12-14,p3-ice-lemonade,5,27,12,eleven_v3,1930,vo05_bef2ce9e.mp3,C: I sat down a minute ago.
 2026-12-14,v02-shoes,stt,0,0,scribe_v1,,,"STT check refused (401: API key lacks speech_to_text permission); local pocketsphinx check used instead"
 2026-12-14,p3-ice-lemonade,stt,0,0,scribe_v1,,,"STT check refused (401: API key lacks speech_to_text permission); local pocketsphinx check used instead"
+2026-12-14,v03-not-a-sound,1,70,31,eleven_v3,1930,vo01_040e2024.mp3,[softly] Bess lay across this door all night. I sat up — not one bark.
+2026-12-14,v03-not-a-sound,2,41,18,eleven_v3,1930,vo02_ab71005a.mp3,She barks at strangers. Never at friends.
+2026-12-14,v03-not-a-sound,3,78,34,eleven_v3,1930,vo03_3eeb5997.mp3,At dusk the saddle was still here. I locked this gate. The key stayed with me.
+2026-12-14,v03-not-a-sound,4,42,18,eleven_v3,1930,vo04_1d2ea7d0.mp3,A: Bess adores me. She'd never bark at me!
+2026-12-14,v03-not-a-sound,5,46,20,eleven_v3,1930,vo05_2ecc3d85.mp3,B: Slept in the hayloft. Heard nothing at all.
+2026-12-14,v03-not-a-sound,6,35,15,eleven_v3,1930,vo06_b5d32411.mp3,C: Open this gate! Who has the key?
+2026-12-14,v03-not-a-sound,7,40,18,eleven_v3,1930,vo07_0bdde3e9.mp3,[dryly] One of these three took it. Who?
+2026-12-14,v03-not-a-sound,4,42,18,eleven_v3,1931,vo04_daeb9de2.mp3,A: Bess adores me. She'd never bark at me!
+2026-12-14,v03-not-a-sound,4,42,18,eleven_v3,1932,vo04_84895601.mp3,A: Bess adores me. She'd never bark at me!
