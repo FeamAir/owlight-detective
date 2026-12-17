@@ -10,8 +10,11 @@ static func draw(ci: CanvasItem, sign_id: String, c: Vector2, r: float, ink: Col
 	var w := maxf(2.0, r * 0.12)
 	match sign_id:
 		"moon":
-			ci.draw_circle(c, r * 0.62, ink)
-			ci.draw_circle(c + Vector2(r * 0.3, -r * 0.12), r * 0.52, bg if bg.a > 0.0 else Color(0.2, 0.2, 0.2))
+			if bg.a > 0.0:
+				ci.draw_circle(c, r * 0.62, ink)
+				ci.draw_circle(c + Vector2(r * 0.3, -r * 0.12), r * 0.52, bg)
+			else:                                   # on a painted stone: a clean crescent, not a dark disc (QA zone 5 paint r1 Н-6)
+				ci.draw_colored_polygon(crescent(c, r * 0.62, c + Vector2(r * 0.3, -r * 0.12), r * 0.52), ink)
 		"owl":
 			ci.draw_circle(c + Vector2(0, r * 0.1), r * 0.62, ink)
 			for s in [-1.0, 1.0]:

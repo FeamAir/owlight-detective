@@ -30,6 +30,9 @@ static func look(sp: String) -> Dictionary:
 		"FELIX":
 			return {"coat": Color("#3E4248"), "inner": Color("#EEE4CF"), "hair": Color("#2B2622"), "hair_style": "short",
 				"accent": UiKit.BRASS, "tie": Color("#5A2A2A")}
+		"IDA":       # zone 6 (QA r1 М-9): the draft until her portrait is painted — the brown dress of her figure
+			return {"coat": Color("#5A3F2E"), "inner": Color("#EEE4CF"), "hair": Color("#2E211C"), "hair_style": "bun",
+				"accent": UiKit.BRASS}
 		"TARN":
 			return {"coat": Color("#44403A"), "inner": Color("#EEE4CF"), "hair": Color("#D8D2C6"), "hair_style": "short",
 				"accent": UiKit.BRASS}

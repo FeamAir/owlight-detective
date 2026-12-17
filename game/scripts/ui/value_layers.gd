@@ -14,7 +14,14 @@ extends RefCounted
 
 const ASSETS := ["cu_jul_stand", "cu_gal_tarn", "cu_hall_painting",
 	"cu_maze_statues_day", "cu_maze_top", "cu_maze_dial_day", "cu_chap_glass", "cu_chap_altar_glass", "cu_chap_slabs",
-	"cu_work_cipher", "cu_maze_chapel_day"]
+	"cu_work_cipher", "cu_maze_chapel_day", "cu_ida_window"]
+
+# --- zone 6 (slice-06-spec 6.4, QA r1 М-8): Ida's sheets taped to the lower panes of her window (cu_ida_window, the
+#     blockout frame of art_src/blockout_zone6.gd: the lower panes x 0.369–0.631, y 0.347–0.83), numbered as on the
+#     IDA-03 screen; their drawings from values PZ-IDA-03 sheets_markup.
+const IDA_SHEET_W := 0.09            # of the picture's width; square sheets
+const IDA_SHEET_Y := 0.47           # upper half of the lower panes: clear of the caption plate
+const IDA_SHEET_X := {1: [0.435], 2: [0.435, 0.565], 3: [0.41, 0.5, 0.59]}
 
 # --- zone 5 (slice_05.yaml value_layers; slice-05-spec 5.3, 6.x): places projected from the blockout cameras of
 #     art_src/blockout_zone5.gd (_closeups) and its geometry (statues blockout_zone4.gd _plaza, glass _glass, slabs
@@ -39,6 +46,9 @@ const STEP_AT := {"cu_chap_slabs": Vector2(0.5, 0.372), "cu_chap_altar_glass": V
 const SLABS := [Vector2(0.2541, 0.4821), Vector2(0.3115, 0.5678), Vector2(0.3813, 0.6303), Vector2(0.4595, 0.6633),
 	Vector2(0.5405, 0.6633), Vector2(0.6187, 0.6303), Vector2(0.6885, 0.5678), Vector2(0.7459, 0.4821)]
 const SLAB_HALF := 0.0265
+## The sign's radius, of half a slab (QA zone 5 paint r1 Н-6: 0.62 gave 3–3.5 mm signs on a phone; 0.85 — ≥ 4 mm, the
+## moon's crescent ~65 px on 2340 × 1080, still inside its slab).
+const SLAB_SIGN := 0.85
 ## cu_work_cipher: where the paper strip leaves the printing head; the printed strip is shown pulled out to the right
 ## along the table (it is 12 cm long — at this distance its dials would be a few pixels).
 const STRIP_AT := Vector2(0.372, 0.468)
@@ -108,11 +118,13 @@ static func draw(ci: CanvasItem, asset: String, pic: Rect2, font: Font = null) -
 		"cu_chap_slabs":
 			var slabs: Array = g.data.values("PZ-CHAP-02", g.state.difficulty).get("slabs", [])
 			for k in mini(slabs.size(), SLABS.size()):
-				SignDraw.draw(ci, str(slabs[k]), _at(pic, SLABS[k]), SLAB_HALF * pic.size.x * 0.62, Color(0.25, 0.23, 0.2))
+				SignDraw.draw(ci, str(slabs[k]), _at(pic, SLABS[k]), SLAB_HALF * pic.size.x * SLAB_SIGN, Color(0.25, 0.23, 0.2))
 			_step_text(ci, pic, f, STEP_AT[asset], g.t("doc.chap.altar"))
 		"cu_maze_chapel_day":
 			if not g.state.gate_open("GT-P09"):
 				draw_lock(ci, pic, Zone5Puzzles.chap01_start(g.data, g.state.difficulty), _zone_rect(g.data, asset, "chapel_lock"))
+		"cu_ida_window":
+			draw_ida_sheets(ci, pic, f, g.data.values("PZ-IDA-03", g.state.difficulty))
 		"cu_work_cipher":
 			if g.state.is_solved("PZ-WORK-02"):          # the machine ran: the strip is printed (6.3 stage 2)
 				draw_strip(ci, pic, g.data.values("PZ-WORK-03", g.state.difficulty))
@@ -387,3 +399,18 @@ static func draw_lock(ci: CanvasItem, pic: Rect2, under_line: Array, zone: Rect2
 		var rr := r * (0.35 + 0.3 * i)
 		ci.draw_arc(c, rr + r * 0.15, 0, TAU, 24, Color(0.3, 0.22, 0.08), 1.0)
 		SignDraw.draw(ci, str(under_line[i]), c + Vector2(0, -rr), maxf(2.0, r * 0.12), Color(0.16, 0.12, 0.05), BRASS.lightened(0.2))
+
+
+## cu_ida_window: Ida's sheets on the glass, a bit translucent (the light through them), their numbers above.
+static func draw_ida_sheets(ci: CanvasItem, pic: Rect2, font: Font, v: Dictionary) -> void:
+	var sheets: Array = v.get("sheets", [])
+	var xs: Array = IDA_SHEET_X.get(sheets.size(), [])
+	var side := IDA_SHEET_W * pic.size.x
+	for i in mini(sheets.size(), xs.size()):
+		var c := _at(pic, Vector2(float(xs[i]), IDA_SHEET_Y))
+		var r := Rect2(c - Vector2(side, side) * 0.5, Vector2(side, side))
+		TracingDraw.sheet(ci, r, v.get("sheets_markup", {}).get(str(sheets[i]), []), v.get("grid", [7, 7]),
+			Color(0.2, 0.22, 0.35), Color(0.97, 0.95, 0.88, 0.88), maxf(2.0, side / 60.0))
+		if sheets.size() > 1:
+			ci.draw_string(font, r.position + Vector2(0, -8), "№%d" % (i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1,
+				int(maxf(18.0, pic.size.y * 0.035)), Color(0.97, 0.95, 0.88))

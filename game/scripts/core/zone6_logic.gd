@@ -139,14 +139,21 @@ static func fact_params(data: GameData, level: String, f: Dictionary) -> Diction
 	var p := {}
 	for k in ["gap_scribe_bird", "gap_gate_musician", "bellows_before"]:
 		if v.has(k):
-			p[k] = str(v[k])
+			p[k] = num(v[k])
 	var row := str(f.get("row", ""))
 	var ans: Dictionary = v.get("answer", {}).get(row, {})
 	if str(f.get("year", "")) == "answer" and ans.has("year"):
-		p["year"] = str(ans["year"])
+		p["year"] = num(ans["year"])
 	if str(f.get("drawer", "")) == "answer" and ans.has("drawer"):
 		p["drawer_icon"] = drawer_icon(v, Array(ans["drawer"]))
 	return p
+
+
+## A number of values as the text shows it: JSON brings ints as floats (5.0) — a whole number loses its «.0» (QA r1 М-1).
+static func num(x: Variant) -> String:
+	if typeof(x) == TYPE_FLOAT and is_equal_approx(float(x), roundf(float(x))):
+		return str(int(roundf(float(x))))
+	return str(x)
 
 
 ## The drawer pictogram as text: the cabinet front rows × places, the drawer [row, place] (1-based) filled.

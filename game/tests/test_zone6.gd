@@ -61,7 +61,13 @@ func test_ida02_magnet() -> void:
 			check(pieces.size() == int(v["pieces"]) + int(v["decoys"]), "%s %s: pieces + decoys" % [prof, lvl])
 			var sew: Array = v.get("sewing", [])
 			check(Zone6Puzzles.ida02_available(v, false).size() == pieces.size() - sew.size(), "%s %s: the sewing box holds %s" % [prof, lvl, sew])
-			check(Zone6Puzzles.ida02_fits("a0", "a", 0, 0) and not Zone6Puzzles.ida02_fits("a0", "b", 0, 0), "the magnet: own letter only")
+			# QA r1 М-5: the frames are alike — an empty one takes either letter, then belongs to it
+			check(Zone6Puzzles.ida02_fits("a0", "a", 0, 0) and Zone6Puzzles.ida02_fits("a0", "b", 0, 0), "an empty frame takes either letter")
+			check(Zone6Puzzles.ida02_fits("a0", "b", 0, 0, {"a1": ["b", 1]}) and not Zone6Puzzles.ida02_fits("a0", "a", 0, 0, {"a1": ["b", 1]}),
+				"a letter goes to the frame it has begun in")
+			check(not Zone6Puzzles.ida02_fits("b0", "b", 0, 0, {"a1": ["b", 1]}) and Zone6Puzzles.ida02_fits("b0", "a", 0, 0, {"a1": ["b", 1]}),
+				"a frame of one letter does not take the other")
+			check(not Zone6Puzzles.ida02_fits("a0", "a", 1, 0), "the torn edge: own place only")
 			check(not Zone6Puzzles.ida02_fits("a1", "a", 1, 90) and not Zone6Puzzles.ida02_fits("d0", "a", 0, 0), "turned / decoy do not stick")
 			var rot := Zone6Puzzles.ida02_start_rot(v)
 			var turned := rot.values().any(func(x: Variant) -> bool: return int(x) != 0)
@@ -135,6 +141,8 @@ func test_case03_both_branches() -> void:
 
 
 func test_martha_leaves_and_confession_lines() -> void:
+	# QA r1 М-9: Ida speaks the confession with a portrait (the vector draft until painted), on the left as the others
+	check(data.speaker("IDA").get("portrait") != null and str(data.speaker("IDA").get("side", "")) == "left", "Ida has a portrait in scenes")
 	var st := new_state("normal")
 	st.set_flag("ev." + Zone6.ENTER)
 	check(Zone6.on_exit(st, "VP-IDA-1", "VP-GAL-1").is_empty(), "no leaving before П25")

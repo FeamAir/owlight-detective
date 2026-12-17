@@ -125,11 +125,35 @@ static func ida02_start_rot(v: Dictionary) -> Dictionary:
 	return out
 
 
-## The magnet: a piece sticks only in its own place of its own letter, turned upright; a decoy never sticks.
-static func ida02_fits(piece: String, frame: String, slot: int, rot: int) -> bool:
+## The magnet: a piece sticks only in its own place (the torn edge), turned upright; a decoy never sticks. The two
+## frames are alike (QA r1 М-5: no guessing which frame is «its» one): an empty frame takes either letter and from its
+## first piece on belongs to that letter; a letter that already has its frame goes there only.
+static func ida02_fits(piece: String, frame: String, slot: int, rot: int, placed: Dictionary = {}) -> bool:
 	if piece.begins_with("d") or piece.length() < 2:
 		return false
-	return piece.substr(0, 1) == frame and int(piece.substr(1)) == slot and posmod(rot, 360) == 0
+	if int(piece.substr(1)) != slot or posmod(rot, 360) != 0:
+		return false
+	var letter := piece.substr(0, 1)
+	var own := ida02_frame_of(placed, letter)
+	if own != "":
+		return own == frame
+	return ida02_letter_of(placed, frame) == ""
+
+
+## The letter a frame belongs to now ("" — empty): the letter of a piece placed in it.
+static func ida02_letter_of(placed: Dictionary, frame: String) -> String:
+	for p in placed:
+		if str(placed[p][0]) == frame:
+			return str(p).substr(0, 1)
+	return ""
+
+
+## The frame a letter lies in now ("" — none yet).
+static func ida02_frame_of(placed: Dictionary, letter: String) -> String:
+	for p in placed:
+		if str(p).substr(0, 1) == letter:
+			return str(placed[p][0])
+	return ""
 
 
 static func ida02_done(v: Dictionary, placed: Dictionary) -> bool:

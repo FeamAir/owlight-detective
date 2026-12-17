@@ -204,6 +204,10 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	if scr == null:
 		return
 	await _shot(pz + "_open")
+	if pz == "PZ-IDA-01":
+		await _catalogue_layout(scr)
+	elif pz == "PZ-IDA-02":
+		await _letters_layout(scr)
 	var m: Variant = Zone6Puzzles.mistake(_g.data, pz, _lvl, _own())
 	if mistake and m != null and pz != "PZ-WORK-05":
 		var errs := int(_g.state.stats_for(pz)["errors"])
@@ -247,6 +251,81 @@ func _finish(ex: Node, scr: Node, pz: String) -> void:
 	await create_timer(0.6).timeout
 	await _skip_scenes(ex)
 	_expect(_g.state.is_solved(pz), "%s: solved in the state" % pz)
+
+
+## QA r1 Б-1, Б-2, М-2…М-4 on the real screen (not set_answer): the table's heads, every cell inside the screen, the
+## row names whole and different, the entries with drawer pictograms of ≥ 4 mm in the scrolled column; a cell and a
+## strip chosen by their buttons.
+func _catalogue_layout(scr: Node) -> void:
+	await _frames(3)
+	var vr: Rect2 = scr.get_viewport_rect()
+	var tbl: GridContainer = scr.table
+	_expect(tbl != null and tbl.get_child_count() == 4 * (1 + Zone6Puzzles.ida01_rows(scr._v).size()), "IDA-01: the table with its heads")
+	if tbl == null:
+		return
+	var names := {}
+	for c: Control in tbl.get_children():
+		_expect(vr.grow(1).encloses(c.get_global_rect()), "IDA-01: %s inside the screen (%s)" % [c.name, c.get_global_rect()])
+		if c is Label and str(c.name).begins_with("row_"):
+			var l := c as Label
+			names[l.text] = true
+			_expect(l.get_line_count() * l.get_line_height() <= l.size.y + 1, "IDA-01: the row name «%s» whole" % l.text)
+			_expect(not l.text.begins_with("The"), "IDA-01: the row name without the article (%s)" % l.text)
+	_expect(names.size() == Zone6Puzzles.ida01_rows(scr._v).size(), "IDA-01: the row names differ (%s)" % str(names.keys()))
+	var heads: Array = tbl.get_children().slice(0, 4).map(func(h: Control) -> String: return (h as Label).text)
+	_expect(heads == ["automaton", "year", "mech", "drawer"].map(func(k: String) -> String: return _g.t("pz.ida01.col." + k)),
+		"IDA-01: the heads %s" % str(heads))
+	var icons: Array = scr.side.find_children("drawer_icon*", "", true, false)
+	for ic: Control in icons:
+		_expect(ic.size.x >= 6 * scr.DRAWER_CELL, "IDA-01: the drawer pictogram %s, cells ≥ 4 mm" % str(ic.size))
+	var facts := Zone6.facts_visible(_g.state).filter(func(f: Dictionary) -> bool: return str(f.get("drawer", "")) == "answer")
+	_expect(icons.size() == facts.size(), "IDA-01: a pictogram for every drawer entry (%d / %d)" % [icons.size(), facts.size()])
+	for lb: Node in scr.side.find_children("*", "Label", true, false):
+		_expect(not (lb as Label).text.contains(".0 "), "IDA-01: no «.0» in «%s»" % (lb as Label).text.left(60))
+	# a free cell of the drawer column and a strip by their buttons
+	var row := ""
+	for r in Zone6Puzzles.ida01_rows(scr._v):
+		if not Zone6Puzzles.ida01_preset(scr._v).has(r):
+			row = r
+			break
+	var cell: Button = tbl.find_child("%s_drawer" % row, false, false)
+	_expect(cell != null and not cell.disabled, "IDA-01: the drawer cell of %s" % row)
+	if cell:
+		cell.pressed.emit()
+		await _frames(2)
+		_expect(Array(scr.input["sel"]) == [row, "drawer"], "IDA-01: the cell chosen by its button")
+		var chips: Array = scr.side.find_children("*", "Button", true, false)
+		_expect(not chips.is_empty(), "IDA-01: the strips of the drawer column")
+		if not chips.is_empty():
+			(chips[0] as Button).pressed.emit()
+			await _frames(2)
+			_expect(Array(scr.input["table"][row]["drawer"]).size() == 2, "IDA-01: a strip laid into the cell")
+	await _shot("PZ-IDA-01_layout")
+
+
+## QA r1 М-5, М-6: the pieces in the right column (each in its own square, none overlapping), a piece taken by a tap.
+func _letters_layout(scr: Node) -> void:
+	await _frames(3)
+	var ps: Array = scr.tray_pieces
+	_expect(not ps.is_empty(), "IDA-02: the pieces in the tray")
+	for i in ps.size():
+		for j in range(i + 1, ps.size()):
+			_expect(not (ps[i] as Control).get_global_rect().grow(-1).intersects((ps[j] as Control).get_global_rect().grow(-1)),
+				"IDA-02: pieces %d and %d apart" % [i + 1, j + 1])
+	if ps.is_empty():
+		return
+	var ev := InputEventMouseButton.new()
+	ev.button_index = MOUSE_BUTTON_LEFT
+	ev.pressed = true
+	var first: Control = ps[0]
+	var pid := str(first.name).trim_prefix("piece_")
+	first.gui_input.emit(ev)
+	await _frames(2)
+	_expect(str(scr.input["sel"]) == pid, "IDA-02: a tap takes the piece (%s)" % str(scr.input["sel"]))
+	first = null
+	scr.input["sel"] = ""
+	scr._refresh()
+	await _frames(2)
 
 
 ## The plan cabinet: the drawer and the rings (a mistake: the rings reversed — FB by level, the pause), the drawer opens,

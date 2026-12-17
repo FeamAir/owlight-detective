@@ -83,6 +83,8 @@ func _review() -> void:
 
 func _refresh() -> void:
 	super._refresh()
+	if mode == "catalogue":
+		_build_table()
 	_stage_ui()
 
 
@@ -223,7 +225,7 @@ func _on_confidence_reset() -> void:
 func _col_text(col: String, val: Variant) -> String:
 	match col:
 		"year":
-			return str(val) if int(val) != 0 else "—"
+			return Zone6.num(val) if int(val) != 0 else "—"
 		"mech":
 			return Game.t("mech." + str(val)) if str(val) != "" else "—"
 		"drawer":
@@ -241,13 +243,44 @@ func _used(col: String, except_row: String) -> Array:
 	return out
 
 
-func _side_catalogue() -> void:
+## QA r1 Б-1, Б-2, М-2, М-3: the table is on the left (the board) with its column heads, every column of fixed width
+## (a long mechanism is cut with «…», never pushes the drawer off the screen), the row names wrap instead of being cut
+## to «The»; on the right (scrolled) — the strips of the chosen cell, Clara's line, then the entries read so far with
+## the drawer pictograms large enough to read (М-4).
+const CAT_W := {"automaton": 216.0, "year": 168.0, "mech": 360.0, "drawer": 168.0}
+const CAT_ROW := 84.0
+const CAT_HEAD := 28.0
+const CAT_GAP := 4
+const DRAWER_CELL := 44.0            # ≥ 4 mm on a 6.5″ phone (2340 × 1080: 1 logical px ≈ 1.46 px, 62 px ≈ 4 mm)
+var table: GridContainer = null      # tests: the real layout (every cell inside the screen, the row names whole)
+
+
+func _build_table() -> void:
+	if table != null:
+		board.remove_child(table)
+		table.queue_free()
+	table = GridContainer.new()
+	table.columns = 4
+	table.add_theme_constant_override("h_separation", CAT_GAP)
+	table.add_theme_constant_override("v_separation", CAT_GAP)
+	board.add_child(table)
+	for k in ["automaton", "year", "mech", "drawer"]:
+		var h := UiKit.label(Game.t("pz.ida01.col." + str(k)), TXT - 8, UiKit.FOG)
+		h.custom_minimum_size = Vector2(float(CAT_W[k]), CAT_HEAD)
+		h.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if k == "automaton" else HORIZONTAL_ALIGNMENT_CENTER
+		h.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		table.add_child(h)
 	var sel: Array = input.get("sel", [])
 	for r in Zone6Puzzles.ida01_rows(_v):
 		var row := str(r)
 		var preset := Zone6Puzzles.ida01_preset(_v).has(row)
-		var items: Array = [_row_label(Game.t("auto." + row), TXT - 2,
-			UiKit.MAPLE if str(input.get("bad_row", "")) == row else UiKit.LAMP)]
+		var l := UiKit.label(Game.t("pz.ida01.row." + row), TXT - 6,
+			UiKit.MAPLE if str(input.get("bad_row", "")) == row else UiKit.LAMP)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(float(CAT_W["automaton"]), CAT_ROW)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		l.name = "row_" + row
+		table.add_child(l)
 		for col in ["year", "mech", "drawer"]:
 			var c := str(col)
 			var on := sel.size() == 2 and str(sel[0]) == row and str(sel[1]) == c
@@ -256,46 +289,70 @@ func _side_catalogue() -> void:
 					return
 				input["sel"] = [] if on else [row, c]
 				input["bad_row"] = ""
-				_save_progress(), 150 if c != "mech" else 210)
+				_save_progress())
+			b.custom_minimum_size = Vector2(float(CAT_W[c]), CAT_ROW)
+			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			b.clip_text = true
+			b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			b.disabled = preset
-			items.append(b)
-		side.add_child(_row(items))
+			b.name = "%s_%s" % [row, c]
+			table.add_child(b)
+
+
+func _side_catalogue() -> void:
+	var sel: Array = input.get("sel", [])
 	if sel.size() == 2:
 		var row := str(sel[0])
 		var col := str(sel[1])
+		side.add_child(_row_label("%s · %s" % [Game.t("pz.ida01.row." + row), Game.t("pz.ida01.col." + col)], TXT - 4))
 		var used := _used(col, row)
 		var cs: Array = []
+		var per := 3 if col != "mech" else 2
 		for ch in Zone6Puzzles.ida01_chips(_v, col):
 			var val: Variant = ch
 			if used.has(val) and input["table"][row][col] != val:
 				continue
-			cs.append(_btn(_col_text(col, val), input["table"][row][col] == val, func() -> void:
+			var b := _btn(_col_text(col, val), input["table"][row][col] == val, func() -> void:
 				var empty: Variant = 0 if col == "year" else ([] if col == "drawer" else "")
 				input["table"][row][col] = empty if input["table"][row][col] == val else val
 				input["sel"] = []
-				_save_progress(), 150 if col != "mech" else 210))
-			if cs.size() == 3:
+				_save_progress(), 150 if col != "mech" else 240)
+			b.clip_text = true
+			b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			cs.append(b)
+			if cs.size() == per:
 				side.add_child(_row(cs))
 				cs = []
 		if not cs.is_empty():
 			side.add_child(_row(cs))
-
-
-## Left: the entries read so far (the cards on the desk, the tag, the notebook — values facts by where), with the
-## drawer pictograms drawn as the cabinet front.
-func _draw_catalogue() -> void:
+	side.add_child(info_label)
 	var facts := Zone6.facts_visible(Game.state)
-	var y := _lines(Vector2(10, 34), Game.t("pz.ida01.facts") + "   " + Game.t("pz.ida01.facts_count", {"n": facts.size()}), TXT, UiKit.LAMP)
+	side.add_child(_row_label(Game.t("pz.ida01.facts") + " · " + Game.t("pz.ida01.facts_count", {"n": facts.size()}), TXT - 4))
 	for f in facts:
 		var p := Zone6.fact_params(Game.data, level(), f)
 		var icon: Array = []
 		if p.has("drawer_icon"):
 			icon = Array(Game.data.values("PZ-IDA-01", level()).get("answer", {}).get(str(f.get("row", "")), {}).get("drawer", []))
 			p["drawer_icon"] = "▦"
-		y = _lines(Vector2(10, y + 4), "— " + Game.t(str(f["id"]), p), TXT - 2, UiKit.IVORY)
+		var l := UiKit.label("— " + Game.t(str(f["id"]), p).strip_edges(), TXT - 4, UiKit.IVORY)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		side.add_child(l)
 		if icon.size() == 2:
-			_drawer_grid(Rect2(Vector2(40, y), Vector2(150, 100)), icon)
-			y += 110
+			var grid: Array = Game.data.values("PZ-IDA-01", level()).get("grid", [4, 6])
+			var pic := Control.new()
+			pic.custom_minimum_size = Vector2(int(grid[1]), int(grid[0])) * DRAWER_CELL + Vector2(24, 8)
+			pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			pic.name = "drawer_icon_" + str(f.get("row", ""))
+			pic.draw.connect(func() -> void:
+				_drawer_grid(Rect2(Vector2(24, 4), Vector2(int(grid[1]), int(grid[0])) * DRAWER_CELL), icon, pic))
+			side.add_child(pic)
+
+
+## The board of IDA-01 is the table (Controls, _build_table); behind it — the sheet of the notebook.
+func _draw_catalogue() -> void:
+	if table != null:
+		board.draw_rect(Rect2(Vector2(-8, -4), table.get_combined_minimum_size() + Vector2(16, 8)), Color(0.12, 0.1, 0.08, 0.85))
 
 
 ## The cabinet front 6 × 4 as a pictogram: the drawer [row, place] (1-based) filled.
@@ -306,12 +363,14 @@ func _drawer_grid(r: Rect2, at: Array, ci: CanvasItem = null) -> void:
 	var cols := int(grid[1])
 	var w := r.size.x / cols
 	var h := r.size.y / rows
+	c.draw_rect(r.grow(3), UiKit.INK)
 	for i in rows:
 		for j in cols:
-			var cell := Rect2(r.position + Vector2(j * w, i * h), Vector2(w, h)).grow(-2)
+			var cell := Rect2(r.position + Vector2(j * w, i * h), Vector2(w, h)).grow(-3)
 			var on := at.size() == 2 and int(at[0]) == i + 1 and int(at[1]) == j + 1
-			c.draw_rect(cell, UiKit.LAMP if on else Color(0.3, 0.25, 0.18))
-			c.draw_rect(cell, UiKit.INK, false, 1.0)
+			c.draw_rect(cell, UiKit.LAMP if on else Color(0.42, 0.34, 0.24))
+			if on:
+				c.draw_rect(cell, UiKit.MAPLE, false, 4.0)
 
 
 # ============================================================ IDA-02 «Письма из каталога» (6.2)
@@ -321,7 +380,7 @@ func _half() -> int:
 
 
 func _place(p: String, frame: String, slot: int) -> bool:
-	if Zone6Puzzles.ida02_fits(p, frame, slot, int(input["rot"].get(p, 0))):
+	if Zone6Puzzles.ida02_fits(p, frame, slot, int(input["rot"].get(p, 0)), input["placed"]):
 		input["placed"][p] = [frame, slot]
 		input["sel"] = ""
 		_save_progress()
@@ -336,35 +395,76 @@ func _tray() -> Array:
 	return avail.filter(func(p: String) -> bool: return not input["placed"].has(p))
 
 
+## QA r1 М-6: the pieces lie in the right column (scrolled, two in a row, each in a square of its own — never over one
+## another or under «Назад»), large enough to read; a tap on a piece takes it in hand. With a piece in hand: turn it,
+## then lay it into a place of frame I or II (the magnet decides).
+const PIECE := Vector2(240, 150)
+const PIECE_BOX := 252.0
+var tray_pieces: Array = []          # tests: the piece Controls of the right column
+
+
 func _side_letters() -> void:
+	var sel := str(input.get("sel", ""))
+	if sel != "":
+		if bool(_v.get("rotation", false)):
+			side.add_child(_btn("↻ " + Game.t("pz.common.rotate"), false, func() -> void:
+				input["rot"][sel] = posmod(int(input["rot"].get(sel, 0)) + 90, 360)
+				_save_progress(), 300))
+		for fr in ["a", "b"]:
+			var frame := str(fr)
+			var row: Array = [_row_label(("I" if frame == "a" else "II"))]
+			for s in _half():
+				var slot := int(s)
+				if input["placed"].values().any(func(x: Variant) -> bool: return str(x[0]) == frame and int(x[1]) == slot):
+					continue
+				row.append(_btn(str(slot + 1), false, func() -> void: _place(sel, frame, slot), 72))
+			side.add_child(_row(row))
+	side.add_child(info_label)
+	tray_pieces = []
 	var tray := _tray()
 	var cs: Array = []
 	for i in tray.size():
 		var p := str(tray[i])
-		var lbl := "№%d  %d°" % [i + 1, int(input["rot"].get(p, 0))]
-		cs.append(_btn(lbl, str(input["sel"]) == p, func() -> void:
-			input["sel"] = "" if str(input["sel"]) == p else p, 180))
-		if cs.size() == 3:
+		var n := i + 1
+		var c := Control.new()
+		c.custom_minimum_size = Vector2(PIECE_BOX, PIECE_BOX)
+		c.mouse_filter = Control.MOUSE_FILTER_STOP
+		c.name = "piece_" + p
+		c.draw.connect(func() -> void:
+			var ctr := Vector2(PIECE_BOX, PIECE_BOX) / 2.0
+			_draw_piece(c, ctr, p)
+			c.draw_string(_font, Vector2(4, 26), "№%d" % n, HORIZONTAL_ALIGNMENT_LEFT, -1, TXT - 6, UiKit.LAMP))
+		c.gui_input.connect(func(ev: InputEvent) -> void:
+			var tap: bool = (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) \
+				or (ev is InputEventScreenTouch and ev.pressed)
+			if not tap or locked() or _done:
+				return
+			input["sel"] = "" if str(input["sel"]) == p else p
+			_refresh())
+		cs.append(c)
+		tray_pieces.append(c)
+		if cs.size() == 2:
 			side.add_child(_row(cs))
 			cs = []
 	if not cs.is_empty():
 		side.add_child(_row(cs))
-	var sel := str(input.get("sel", ""))
-	if sel == "":
-		return
-	if bool(_v.get("rotation", false)):
-		side.add_child(_btn("↻ " + Game.t("pz.common.rotate"), false, func() -> void:
-			input["rot"][sel] = posmod(int(input["rot"].get(sel, 0)) + 90, 360)
-			_save_progress(), 300))
-	for fr in ["a", "b"]:
-		var frame := str(fr)
-		var row: Array = [_row_label(("I" if frame == "a" else "II"))]
-		for s in _half():
-			var slot := int(s)
-			if input["placed"].values().any(func(x: Variant) -> bool: return str(x[0]) == frame and int(x[1]) == slot):
-				continue
-			row.append(_btn(str(slot + 1), false, func() -> void: _place(sel, frame, slot), 72))
-		side.add_child(_row(row))
+
+
+## A piece as it lies (turned): the paper of a letter (ruled cream) or of Ida's draft (squared), its words.
+func _draw_piece(ci: CanvasItem, c: Vector2, p: String) -> void:
+	ci.draw_set_transform(c, deg_to_rad(float(input["rot"].get(p, 0))))
+	var r := Rect2(-PIECE / 2.0, PIECE)
+	ci.draw_rect(r, PAPER_CHECK if p.begins_with("d") else PAPER)
+	if p.begins_with("d"):
+		ci.draw_string(_font, r.position + Vector2(8, 34), Game.t("doc.ida.draft").get_slice("\n", int(p.substr(1)) % 3),
+			HORIZONTAL_ALIGNMENT_LEFT, PIECE.x - 16, TXT - 6, Color(0.35, 0.35, 0.4))
+	else:
+		var chunks := _letter_chunks(p.substr(0, 1))
+		ci.draw_multiline_string(_font, r.position + Vector2(8, 28), str(chunks[int(p.substr(1))]), HORIZONTAL_ALIGNMENT_LEFT,
+			PIECE.x - 16, TXT - 10, 4, UiKit.INK)       # 4 lines of 22 px fit the 150 px paper
+	var on := p == str(input.get("sel", ""))
+	ci.draw_rect(r, UiKit.LAMP if on else UiKit.INK, false, 4.0 if on else 1.0)
+	ci.draw_set_transform(Vector2.ZERO)
 
 
 func _letter_chunks(frame: String) -> Array:
@@ -378,17 +478,21 @@ func _letter_chunks(frame: String) -> Array:
 	return out
 
 
-## Left: the two frames (the outline of each sheet, its places top-down) and the tray of pieces as they lie, turned.
+## Left: the two frames side by side (I and II, the outline of each sheet, its places top-down) over the whole board.
 func _draw_letters() -> void:
 	var n := _half()
-	var fw := 300.0
-	var sh := 58.0
+	var fw := minf((board.size.x - 40.0) / 2.0, 440.0)
+	var top := 40.0
+	var sh := minf((board.size.y - top - 6.0) / n, 96.0)
 	var sel := str(input.get("sel", ""))
 	for k in 2:
 		var frame := "a" if k == 0 else "b"
-		var org := Vector2(20 + k * (fw + 30), 30)
-		var chunks := _letter_chunks(frame)
-		var glow: bool = bool(_v.get("frame_glow", false)) and sel != "" and sel.substr(0, 1) == frame
+		var org := Vector2(k * (fw + 30), top)
+		var letter := Zone6Puzzles.ida02_letter_of(input["placed"], frame)
+		var chunks := _letter_chunks(letter) if letter != "" else []
+		var glow: bool = bool(_v.get("frame_glow", false)) and sel != "" and not sel.begins_with("d") \
+			and Zone6Puzzles.ida02_fits(sel, frame, int(sel.substr(1)), 0, input["placed"])
+		_txt(org + Vector2(0, -8), "I" if frame == "a" else "II", TXT, UiKit.LAMP)
 		board.draw_rect(Rect2(org, Vector2(fw, n * sh)), Color(0.2, 0.18, 0.14))
 		board.draw_rect(Rect2(org, Vector2(fw, n * sh)), UiKit.LAMP if glow else UiKit.FOG, false, 3.0 if glow else 1.0)
 		for s in n:
@@ -399,29 +503,10 @@ func _draw_letters() -> void:
 					placed = str(p)
 			if placed != "":
 				board.draw_rect(r, PAPER)
-				board.draw_multiline_string(_font, r.position + Vector2(6, 18), str(chunks[s]), HORIZONTAL_ALIGNMENT_LEFT,
-					r.size.x - 12, TXT - 8, 2, UiKit.INK)
+				board.draw_multiline_string(_font, r.position + Vector2(8, 26), str(chunks[s]), HORIZONTAL_ALIGNMENT_LEFT,
+					r.size.x - 16, TXT - 8, int(maxf(1.0, floorf((sh - 10.0) / 28.0))), UiKit.INK)
 			else:
-				_txt(r.position + Vector2(6, 34), str(s + 1), TXT - 4, UiKit.FOG)
-	# the tray
-	var tray := _tray()
-	var y0 := 50.0 + n * sh
-	for i in tray.size():
-		var p := str(tray[i])
-		var c := Vector2(90 + (i % 4) * 150, y0 + 60 + int(i / 4) * 110)
-		board.draw_set_transform(c, deg_to_rad(float(input["rot"].get(p, 0))))
-		var r := Rect2(Vector2(-65, -38), Vector2(130, 76))
-		board.draw_rect(r, PAPER_CHECK if p.begins_with("d") else PAPER)
-		if p.begins_with("d"):
-			board.draw_string(_font, Vector2(-58, -8), Game.t("doc.ida.draft").get_slice("\n", int(p.substr(1)) % 3),
-				HORIZONTAL_ALIGNMENT_LEFT, 116, TXT - 10, Color(0.35, 0.35, 0.4))
-		else:
-			var chunks := _letter_chunks(p.substr(0, 1))
-			board.draw_multiline_string(_font, Vector2(-58, -16), str(chunks[int(p.substr(1))]), HORIZONTAL_ALIGNMENT_LEFT,
-				116, TXT - 12, 3, UiKit.INK)
-		board.draw_rect(r, UiKit.LAMP if p == str(input.get("sel", "")) else UiKit.INK, false, 3.0 if p == str(input.get("sel", "")) else 1.0)
-		board.draw_set_transform(Vector2.ZERO)
-		_txt(c + Vector2(-66, -44), "№%d" % (i + 1), TXT - 6, UiKit.LAMP)
+				_txt(r.position + Vector2(8, minf(sh * 0.6, 40.0)), str(s + 1), TXT - 4, UiKit.FOG)
 
 
 # ============================================================ WORK-05 «Шкаф чертежей» (6.3)
@@ -449,7 +534,7 @@ func _side_cabinet() -> void:
 			if not locked_front:
 				_side_turners("rings")
 		"take":
-			side.add_child(_btn(Game.t("ui.take"), true, take_feather, 300))
+			pass                                       # «Взять» is the action button (QA r1 Н-1: not twice)
 		"table":
 			_side_mover("sheets", bool(true))
 
@@ -573,42 +658,41 @@ func _side_tracing() -> void:
 		_side_mover("pos", true)
 
 
-func _feature(r: Rect2, f: String, col: Color, w: float = 3.0) -> void:
-	var c := r.get_center()
-	var rad := r.size.x * 0.4
-	match f:
-		"wheel_big":
-			board.draw_arc(c, rad, 0, TAU, 32, col, w)
-			for k in 6:
-				board.draw_line(c, c + Vector2.from_angle(TAU * k / 6.0) * rad, col, 1.0)
-		"wheel_small":
-			board.draw_arc(c, rad * 0.55, 0, TAU, 24, col, w)
-		"lever":
-			board.draw_line(c - Vector2(rad, -rad), c + Vector2(rad, -rad), col, w)
-		"wing":
-			board.draw_arc(c, rad, PI, TAU, 16, col, w)
-		"pendulum_square", "owl_circle":
-			_mark_on(board, c, rad * 0.6, f, col, Color(0, 0, 0, 0))
+func _feature(r: Rect2, f: String, col: Color, w: float = 4.0) -> void:
+	TracingDraw.feature(board, r, f, col, w)
 
 
-## Left: Ida's sheet on the window (its lines), the fragment over it (its lines and marks where it lies now).
+## Left: Ida's sheet on the window — paper with its lines in ink — and the fragment over it (its lines and marks where
+## it lies now, only inside the window's grid). No sheet in hand yet (normal / hard): all of them side by side, numbered
+## as the buttons (QA r1 М-8: the sheets are seen before a choice; thick lines, marks of a cell's size).
 func _draw_tracing() -> void:
 	var g := _grid()
+	var sheet := str(input["sheet"])
+	var sheets: Array = _v.get("sheets", [])
+	var markup: Dictionary = _v.get("sheets_markup", {})
+	if sheet == "":
+		var n := maxi(sheets.size(), 1)
+		var side_px := minf((board.size.x - 20.0 * (n + 1)) / n, board.size.y - 70.0)
+		for i in sheets.size():
+			var r := Rect2(Vector2(20 + i * (side_px + 20), 50), Vector2(side_px, side_px))
+			_txt(r.position + Vector2(0, -12), "№%d" % (i + 1), TXT, UiKit.LAMP)
+			TracingDraw.sheet(board, r, markup.get(str(sheets[i]), []), g, UiKit.INK, TracingDraw.PAPER, 3.0)
+		return
 	var cs := minf((board.size.x - 40) / int(g[0]), (board.size.y - 40) / int(g[1]))
 	var org := Vector2(20, 20)
+	var paper := Rect2(org, Vector2(int(g[0]), int(g[1])) * cs)
+	TracingDraw.sheet(board, paper, markup.get(sheet, []), g, UiKit.INK, TracingDraw.PAPER, 5.0)
 	for x in int(g[0]):
 		for y in int(g[1]):
-			board.draw_rect(_cell_rect(org, cs, x, y), Color(0.95, 0.93, 0.8, 0.22))
-			board.draw_rect(_cell_rect(org, cs, x, y), Color(1, 1, 1, 0.15), false, 1.0)
-	var sheet := str(input["sheet"])
-	if sheet == "":
-		return
-	for p in _v.get("sheets_markup", {}).get(sheet, []):
-		_feature(_cell_rect(org, cs, int(p["at"][0]), int(p["at"][1])), str(p["f"]), UiKit.INK, 4.0)
+			board.draw_rect(_cell_rect(org, cs, x, y), Color(0.3, 0.28, 0.22, 0.25), false, 1.0)
+	if sheets.size() > 1:
+		_txt(org + Vector2(paper.size.x + 16, 34), "№%d" % (sheets.find(sheet) + 1), TXT, UiKit.LAMP)
 	var pos: Dictionary = input["pos"]
 	for p in _v.get("fragment", []):
 		var at := Zone6Puzzles.transform(p["at"], int(pos["rot"]), bool(pos["flip"]))
 		var cx := at.x + int(pos["cell"][0])
 		var cy := at.y + int(pos["cell"][1])
-		_feature(_cell_rect(org, cs, cx, cy), str(p["f"]), TRACE_B, 2.0)
-	board.draw_rect(_cell_rect(org, cs, int(pos["cell"][0]), int(pos["cell"][1])), TRACE_B, false, 3.0)
+		if cx < 0 or cy < 0 or cx >= int(g[0]) or cy >= int(g[1]):
+			continue                               # off the window: not drawn over the title (QA r1 М-8)
+		_feature(_cell_rect(org, cs, cx, cy), str(p["f"]), TRACE_B, 4.0)
+	board.draw_rect(_cell_rect(org, cs, int(pos["cell"][0]), int(pos["cell"][1])), TRACE_B, false, 4.0)

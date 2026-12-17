@@ -160,6 +160,10 @@ func _solve(ex: Node, pz: String, _w: Callable = Callable()) -> void:
 	if scr == null:
 		return
 	await _shot(pz + "_open")
+	if pz == "PZ-MAZE-02":                      # QA zone 5 paint r1 Н-7: the guards' words readable in the right column
+		var gw: Label = scr.side.find_child("GuardWords", true, false)
+		_expect(gw != null and gw.text.contains(_g.t("doc.maze.guards")) and gw.get_theme_font_size("font_size") >= 42,
+			"MAZE-02: the guards' words ≥ 4 mm in the column")
 	var errs := int(_g.state.stats_for(pz)["errors"])
 	_errs_before = errs
 	_mistake(scr, pz)
@@ -360,6 +364,7 @@ func _bench(ex: Node, take: bool) -> void:
 func _maze(ex: Node, statues: bool) -> void:
 	_expect(_g.state.vp == "VP-MAZE-C", "the maze centre (%s)" % _g.state.vp)
 	_expect(Zone5.panorama(_g.state, "VP-MAZE-C") == "pan_maze_c_day", "the maze by day")
+	_expect(not _g.state.has("line.DLG-MAZE-001"), "by day no «Солнце уже село» (QA zone 5 paint r1 М-9: the centre was entered in zone 4)")
 	await _shot("maze_day")
 	if statues:
 		await _solve_cu(ex, "HS-MAZE-STATUES", "PZ-MAZE-02")

@@ -572,6 +572,16 @@ func _side_guardians() -> void:
 			for b in r.get_children():
 				if b is Button:
 					b.custom_minimum_size.y = 64
+	# QA zone 5 paint r1 Н-7: the words round the column shrink to fit the ring (hard: ~1.5 mm) and their meaning is
+	#   given nowhere else — the same words, readable (≥ 4 mm: 42 px of the 720 px screen ≈ 61 px on 2340 × 1080)
+	var words := UiKit.label("«%s»" % Game.t("doc.maze.guards"), GUARD_WORDS_PX, UiKit.LAMP)
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.name = "GuardWords"
+	side.add_child(words)
+
+
+const GUARD_WORDS_PX := 42
 
 
 ## The part of cu_maze_top under the board: the chapel (top) to below the plaza (fractions of the picture).
