@@ -925,3 +925,46 @@ zones:
       - {what: extra, where: VP-CHAP-1, yaw: 147.5, pitch: -74.0, why: "часовня: швы каменных плит пола"}
       - {what: extra, where: VP-CHAP-1, yaw: 308.1, pitch: 47.5, why: "часовня: доски потолка"}
       - {what: extra, where: VP-CHAP-1, yaw: 294.2, pitch: -50.1, why: "часовня: швы каменных плит пола"}
+      # бриф 66: дневные близнецы GARD-1/MAZE-C — те же места, что и в сумерках зоны 4 (просмотрены по листу builds/pano_qa/zone5)
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 203.6, pitch: 4.3, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 198.8, pitch: 4.5, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 191.4, pitch: 2.7, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 207.9, pitch: -2.0, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 195.4, pitch: -2.9, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 198.4, pitch: -6.3, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 204.1, pitch: -6.1, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 183.3, pitch: -7.6, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 170.0, pitch: -6.2, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 157.9, pitch: -6.1, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 158.1, pitch: 14.9, why: "сад днём: фасад дома — водосточные трубы, окна, карниз, цоколь (из сумеречной картины, как VP-GARD-1)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 221.2, pitch: 32.6, why: "сад днём: печная труба на крыше дома (как в сумерках)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 331.6, pitch: 23.1, why: "сад днём: железный фонарь (днём не горит)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 109.3, pitch: 11.2, why: "сад днём: железный фонарь (днём не горит)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 80.8, pitch: 13.4, why: "сад днём: край кроны и ветви на фоне неба (крона из сумеречной картины)"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 14.9, pitch: 13.4, why: "сад днём: каменные навершия столбов калитки"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 344.5, pitch: 13.4, why: "сад днём: каменные навершия столбов калитки"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 0.2, pitch: 5.3, why: "сад днём: кованый верх калитки"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 357.0, pitch: 5.3, why: "сад днём: кованый верх калитки"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 3.3, pitch: 5.3, why: "сад днём: кованый верх калитки"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 266.5, pitch: -0.4, why: "сад днём: дальнее поле и дымка у горизонта"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 284.2, pitch: -0.4, why: "сад днём: дальнее поле и дымка у горизонта"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 73.7, pitch: 2.0, why: "сад днём: дальнее поле и дымка у горизонта"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 31.8, pitch: 7.5, why: "сад днём: неровный верх стриженой изгороди"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 34.7, pitch: 6.9, why: "сад днём: неровный верх стриженой изгороди"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 196.4, pitch: -50.9, why: "сад днём: каменный бордюр дорожки"}
+      - {what: extra, where: VP-GARD-1-DAY, yaw: 341.1, pitch: -21.0, why: "сад днём: подножие изгороди и бордюр у калитки"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 176.4, pitch: 9.2, why: "лабиринт днём: дом за изгородью — окна, крыша (как VP-MAZE-C)"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 184.7, pitch: 9.1, why: "лабиринт днём: дом за изгородью — окна, крыша (как VP-MAZE-C)"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 172.0, pitch: 9.6, why: "лабиринт днём: дом за изгородью — окна, крыша (как VP-MAZE-C)"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 177.4, pitch: 25.7, why: "лабиринт днём: крыша дома с окном архива (дневное отличие по каркасу)"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 175.7, pitch: 21.6, why: "лабиринт днём: крыша дома с окном архива (дневное отличие по каркасу)"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 46.5, pitch: 7.2, why: "лабиринт днём: дальние кроны над изгородью"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 78.0, pitch: -7.6, why: "лабиринт днём: постамент статуи с медальоном из каркаса"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 74.9, pitch: -5.0, why: "лабиринт днём: постамент статуи с медальоном из каркаса"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 183.6, pitch: 2.2, why: "лабиринт днём: обжитые мелочи у изгороди (как VP-MAZE-C)"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 259.5, pitch: -10.0, why: "лабиринт днём: газонная полоса и бордюр у подножия изгороди"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 288.1, pitch: -10.0, why: "лабиринт днём: газонная полоса и бордюр у подножия изгороди"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 299.4, pitch: -10.0, why: "лабиринт днём: газонная полоса и бордюр у подножия изгороди"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 274.0, pitch: -10.0, why: "лабиринт днём: газонная полоса и бордюр у подножия изгороди"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 293.7, pitch: -10.0, why: "лабиринт днём: газонная полоса и бордюр у подножия изгороди"}
+      - {what: extra, where: VP-MAZE-C-DAY, yaw: 339.5, pitch: -10.0, why: "лабиринт днём: газонная полоса и бордюр у подножия изгороди"}
