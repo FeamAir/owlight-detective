@@ -270,7 +270,8 @@ func _talk(ex: Node, npc: String, tid: String) -> void:
 	await create_timer(0.6).timeout
 	await _skip_scenes(ex)
 	# the last talk can end the zone: the explore screen is gone then (EndScreen5)
-	_expect(not is_instance_valid(ex) or ex.dialog == null, "the talk with %s is over" % npc)
+	# zone 6 follows the lunch: Martha's hall talk (AFTN) may already be open — that is the next zone's talk
+	_expect(not is_instance_valid(ex) or ex.dialog == null or _g.state.has("ev." + Zone6.ENTER), "the talk with %s is over" % npc)
 
 
 func _take_pickup(ex: Node, what: String) -> void:
@@ -476,11 +477,22 @@ func _zone5(lvl: String) -> void:
 			sc.box._advance()                  # the lunch frame: read every line (not skipped)
 		await create_timer(0.05).timeout
 	await _frames(5)
-	var end: Node = main._screen
-	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen5", "«Конец зоны 5»")
-	await _shot("end5")
 	var stats := Zone5.end_stats(_g.state)
 	var want: int = {"normal": 9, "easy": 10, "hard": 9}[lvl]
 	_expect(stats["puzzles"] == want and stats["puzzles_total"] == 10, "puzzles %s (want %d)" % [str(stats), want])
 	_expect(_g.state.has("line.DLG-LUNCH-001") and _g.state.has("line.DLG-LUNCH-003"), "Martha's call; the lunch frame")
+	if Zone6.available(_g.data):
+		# decision 55: no «Конец зоны 5» screen — the afternoon of zone 6 begins in the hall (Martha's talk AFTN)
+		for i in 60:
+			if _g.state.vp == "VP-HALL-1" and _g.state.has("ev." + Zone6.ENTER) and is_instance_valid(ex) and ex.dialog != null:
+				break
+			await create_timer(0.05).timeout
+		_expect(main._screen == ex and _g.state.has("ev.EV-ZONE5-END") and _g.state.has("ev." + Zone6.ENTER), "the lunch goes on into zone 6")
+		_expect(_g.state.vp == "VP-HALL-1" and is_instance_valid(ex) and ex.dialog != null, "the hall: Martha's talk opens (%s)" % _g.state.vp)
+		await _shot("zone6_hall")
+		_expect(_g.load_game() and _g.state.has("ev." + Zone6.ENTER) and not _g.state.slice_ended, "the save in zone 6")
+		return
+	var end: Node = main._screen
+	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen5", "«Конец зоны 5»")
+	await _shot("end5")
 	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE5-END") and _g.state.slice_ended, "the save after the end")

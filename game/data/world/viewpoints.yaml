@@ -240,6 +240,18 @@ viewpoints:
     exits:
       - { to: VP-GAL-1, yaw: 159.3, pitch: -24.2, icon: door, label_key: exit.to_gallery, bend: true }
     hotspots: [HS-DOC-DESK, HS-DOC-KIT, HS-DOC-SCALES, HS-DOC-BAG, HS-DOC-WINDOW]
+  # zone 6 (slice-06-spec 4.1, 4.2, 5.1): Ida's room — the doctor's guest room mirrored in x; heading 45°. The panorama
+  #   comes with programmer 2's blockout (blockout_zone6.gd, render_panos.sh rewrites the angles); until then the
+  #   placeholder (tools/gen_placeholders.py) and data_build's staged warnings (tools/zone6_data.py awaiting_render).
+  - id: VP-IDA-1
+    location: LOC-IDA
+    panorama: pan_ida_1_day
+    entry_yaw: 0
+    interior: true
+    first_entry_line: DLG-IDAR-001
+    exits:
+      - { to: VP-GAL-1, yaw: 246, pitch: -24, icon: door, label_key: exit.to_gallery, bend: true }
+    hotspots: [HS-IDA-WINDOW, HS-IDA-BEDSIDE, HS-IDA-DESK, HS-IDA-CHEST, HS-IDA-SEWING]
   - id: VP-CONS-1
     location: LOC-CONS
     panorama: pan_cons_n1_day

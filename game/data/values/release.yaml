@@ -1157,3 +1157,116 @@ EV-ZONE5-ENTER:   # сюжетный час: часы холла бьют дев
   all: { clock: '09:00' }
 EV-ZONE5-END:     # сюжетный час: часы бьют двенадцать (в release то же)
   all: { clock: '12:00' }
+# ============================================================ зона 6 (slice-06-spec v0.3, 10.2) — релиз
+# Сюжет (одно в test и release): Щегол, 1901, анкерный спуск; строки автоматов; механизмы записей (тексты B);
+#   рисунок калек шкафа (sheets.target, разметка); правильный лист Иды. Меняются: годы остальных автоматов, gap_*,
+#   bellows_before, ящики (answer_drawer ≠ [3, 5]), старты калек, раскладка кусков писем, target листа Иды.
+#   Проверки 11.2 п. 3 гоняются и здесь (tools/zone6_data.py).
+PZ-IDA-01:
+  all:
+    grid: [4, 6]
+    gap_scribe_bird: 7
+    gap_gate_musician: 15
+    bellows_before: 1899
+    story: { bird_year: 1901, bird_mech: escapement }
+  easy:
+    rows: [gatekeeper, musician, bird, scribe]
+    preset: [gatekeeper, musician]
+    chips: { years: [1901, 1908], mech: [escapement, comb], drawers: [[1, 3], [2, 3]] }
+    answer:
+      gatekeeper: { year: 1927, mech: cam, drawer: [4, 5] }
+      musician:   { year: 1912, mech: pin_cylinder, drawer: [1, 5] }
+      bird:       { year: 1901, mech: escapement, drawer: [2, 3] }
+      scribe:     { year: 1908, mech: comb, drawer: [1, 3] }
+    answer_drawer: [2, 3]
+    check: row
+    facts:
+      - { id: f.card_musician, where: desk, rule: card, row: musician, mech: pin_cylinder, drawer: answer }
+      - { id: f.card_gatekeeper_full, where: desk, rule: card, row: gatekeeper, mech: cam, year: answer, drawer: answer }
+      - { id: f.scribe_above_escapement, where: desk, rule: over, upper: scribe, lower_mech: escapement }
+      - { id: f.scribe_after_bird, where: desk, rule: after_years, row: scribe, base: bird, gap: gap_scribe_bird }
+      - { id: f.bird_escapement, where: desk, rule: card, row: bird, mech: escapement, extra: true }
+  normal:
+    rows: [gatekeeper, musician, bird, scribe]
+    preset: []
+    chips: { years: [1901, 1908, 1912, 1927], mech: [cam, pin_cylinder, escapement, comb],
+             drawers: [[1, 3], [1, 5], [2, 3], [4, 5]] }
+    answer:
+      gatekeeper: { year: 1927, mech: cam, drawer: [4, 5] }
+      musician:   { year: 1912, mech: pin_cylinder, drawer: [1, 5] }
+      bird:       { year: 1901, mech: escapement, drawer: [2, 3] }
+      scribe:     { year: 1908, mech: comb, drawer: [1, 3] }
+    answer_drawer: [2, 3]
+    check: count_rows
+    facts:
+      - { id: f.card_musician, where: desk, rule: card, row: musician, mech: pin_cylinder, drawer: answer }
+      - { id: f.card_gatekeeper, where: tag, rule: card, row: gatekeeper, mech: cam }
+      - { id: f.gatekeeper_last, where: desk, rule: last, row: gatekeeper }
+      - { id: f.gatekeeper_bottom, where: tag, rule: bottom, row: gatekeeper, extra: true }
+      - { id: f.scribe_above_escapement, where: desk, rule: over, upper: scribe, lower_mech: escapement }
+      - { id: f.scribe_after_bird, where: desk, rule: after_years, row: scribe, base: bird, gap: gap_scribe_bird }
+  hard:
+    rows: [gatekeeper, musician, bird, scribe, ropewalker]
+    preset: []
+    chips: { years: [1896, 1901, 1908, 1912, 1927, 1933], mech: [cam, pin_cylinder, escapement, comb, bellows],
+             drawers: [[1, 3], [1, 5], [2, 3], [2, 6], [4, 2], [4, 5]] }
+    answer:
+      gatekeeper: { year: 1927, mech: cam, drawer: [4, 5] }
+      musician:   { year: 1912, mech: pin_cylinder, drawer: [1, 5] }
+      bird:       { year: 1901, mech: escapement, drawer: [2, 3] }
+      scribe:     { year: 1908, mech: comb, drawer: [1, 3] }
+      ropewalker: { year: 1896, mech: bellows, drawer: [4, 2] }
+    answer_drawer: [2, 3]
+    check: wrong_only
+    facts:
+      - { id: f.card_musician, where: desk, rule: card, row: musician, mech: pin_cylinder, drawer: answer }
+      - { id: f.bellows_before, where: desk, rule: before_year, mech: bellows, year: bellows_before }
+      - { id: f.card_gatekeeper, where: tag, rule: card, row: gatekeeper, mech: cam }
+      - { id: f.bottom_pair, where: tag, rule: same_row_left, left: ropewalker, right: gatekeeper, row: bottom }
+      - { id: f.scribe_above_escapement, where: notebook, rule: over, upper: scribe, lower_mech: escapement }
+      - { id: f.scribe_after_bird, where: notebook, rule: after_years, row: scribe, base: bird, gap: gap_scribe_bird }
+      - { id: f.gate_after_musician, where: notebook, rule: after_years, row: gatekeeper, base: musician, gap: gap_gate_musician }
+PZ-IDA-02:
+  easy:   { pieces: 6, where: { cover: 6 }, sewing: [], rotation: false, decoys: 0, frame_glow: true, tray_seed: 16 }
+  normal: { pieces: 8, where: { cover: 6, sewing: 2 }, sewing: [a3, b1], rotation: true, decoys: 1, frame_glow: false,
+            tray_seed: 18 }
+  hard:   { pieces: 10, where: { cover: 7, sewing: 3 }, sewing: [a1, b4, b2], rotation: true, decoys: 2,
+            frame_glow: false, tray_seed: 20 }
+PZ-WORK-05:
+  all:
+    drawer_from: PZ-IDA-01.answer_drawer
+    code_from: PZ-WORK-03.answer
+    reward: { feather: IT-FEATHER-3, note: DOC-PATH-003, item: IT-BLUEPRINT-FRAG, snap: SNAP-BLUEPRINT }
+    sheets:
+      grid: [7, 7]
+      target: { rot: 0, flip: false, cell: [3, 3] }
+      a: [ { at: [2, 2], mark: owl_circle, half: E }, { at: [4, 3], mark: pendulum_square, half: W },
+           { at: [3, 4], mark: wheel, half: S } ]
+      b: [ { at: [-1, -1], mark: owl_circle, half: W }, { at: [1, 0], mark: pendulum_square, half: E },
+           { at: [0, 1], mark: wheel, half: N } ]
+  easy:   { rings: 4, check_rings: each, wrong_drawer_named: true, rings_start: [star, star, star, star],
+            sheets_start: { rot: 0, flip: false, cell: [5, 1] }, sheets_check: snap_auto,
+            sheets_register_symmetric: false }
+  normal: { rings: 5, check_rings: end, wrong_drawer_named: false, rings_start: [moon, moon, moon, moon, moon],
+            sheets_start: { rot: 180, flip: false, cell: [1, 5] }, sheets_check: button,
+            sheets_register_symmetric: false }
+  hard:   { rings: 6, check_rings: end, wrong_drawer_named: false, rings_start: [owl, owl, owl, owl, owl, owl],
+            sheets_start: { rot: 270, flip: true, cell: [6, 0] }, sheets_check: button,
+            sheets_register_symmetric: true }
+PZ-IDA-03:
+  all:
+    correct: grandfather
+    grid: [7, 7]
+    target: { rot: 270, flip: false, cell: [4, 2] }
+    fragment: [ { at: [0, 0], f: wheel_big }, { at: [1, -1], f: wheel_small }, { at: [-1, 1], f: lever },
+                { at: [1, 1], f: pendulum_square }, { at: [-1, -1], f: owl_circle } ]
+    sheets_markup:
+      grandfather: [ { at: [4, 2], f: wheel_big }, { at: [3, 1], f: wheel_small }, { at: [5, 3], f: lever },
+                     { at: [5, 1], f: pendulum_square } ]
+      wing: [ { at: [3, 4], f: wing } ]
+      wheel_decoy: [ { at: [2, 3], f: wheel_big }, { at: [4, 4], f: wheel_small }, { at: [0, 3], f: wheel_small } ]
+  easy:   { sheets: [grandfather], start: { rot: 270, flip: false, cell: [3, 2] }, check: snap_auto }
+  normal: { sheets: [grandfather, wing], start: { rot: 0, flip: false, cell: [0, 6] }, check: button }
+  hard:   { sheets: [wing, wheel_decoy, grandfather], start: { rot: 90, flip: true, cell: [6, 0] }, check: button }
+EV-ZONE6-ENTER:
+  all: { clock: '13:00' }

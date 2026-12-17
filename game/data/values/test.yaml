@@ -1437,3 +1437,188 @@ EV-ZONE5-ENTER:   # сюжетный час: часы холла бьют дев
   all: { clock: '09:00' }
 EV-ZONE5-END:     # сюжетный час: часы бьют двенадцать (в release то же)
   all: { clock: '12:00' }
+# ============================================================ зона 6 (slice-06-spec v0.3, 10.1) — [ТЕСТ]
+# Решатели и проверки — tools/zone6_data.py (11.2); правила экранов — scripts/core/zone6_puzzles.gd.
+# Ключи: автоматы gatekeeper, musician, bird, scribe, ropewalker; механизмы cam, pin_cylinder, escapement, comb,
+#   bellows; ящик — [ряд, место], ряд сверху (1…4), место слева (1…6), как видит стоящий перед шкафом.
+PZ-IDA-01:   # «Рабочий каталог» (6.1): записи — формулы (rule) с числами из values; where — где лежит запись
+  all:
+    grid: [4, 6]                                  # фасад шкафа: 4 ряда × 6 мест (пиктограмма ящика)
+    gap_scribe_bird: 5
+    gap_gate_musician: 11
+    bellows_before: 1900
+    story: { bird_year: 1901, bird_mech: escapement }   # сюжет: одно в test и release (10.2)
+  easy:
+    rows: [gatekeeper, musician, bird, scribe]
+    preset: [gatekeeper, musician]               # строки заполнены заранее целиком
+    chips: { years: [1901, 1906], mech: [escapement, comb], drawers: [[2, 5], [3, 5]] }
+    answer:
+      gatekeeper: { year: 1924, mech: cam, drawer: [4, 4] }
+      musician:   { year: 1913, mech: pin_cylinder, drawer: [1, 2] }
+      bird:       { year: 1901, mech: escapement, drawer: [3, 5] }
+      scribe:     { year: 1906, mech: comb, drawer: [2, 5] }
+    answer_drawer: [3, 5]
+    check: row
+    facts:
+      - { id: f.card_musician, where: desk, rule: card, row: musician, mech: pin_cylinder, drawer: answer }
+      - { id: f.card_gatekeeper_full, where: desk, rule: card, row: gatekeeper, mech: cam, year: answer, drawer: answer }
+      - { id: f.scribe_above_escapement, where: desk, rule: over, upper: scribe, lower_mech: escapement }
+      - { id: f.scribe_after_bird, where: desk, rule: after_years, row: scribe, base: bird, gap: gap_scribe_bird }
+      - { id: f.bird_escapement, where: desk, rule: card, row: bird, mech: escapement, extra: true }
+  normal:
+    rows: [gatekeeper, musician, bird, scribe]
+    preset: []
+    chips: { years: [1901, 1906, 1913, 1924], mech: [cam, pin_cylinder, escapement, comb],
+             drawers: [[1, 2], [2, 5], [3, 5], [4, 4]] }
+    answer:
+      gatekeeper: { year: 1924, mech: cam, drawer: [4, 4] }
+      musician:   { year: 1913, mech: pin_cylinder, drawer: [1, 2] }
+      bird:       { year: 1901, mech: escapement, drawer: [3, 5] }
+      scribe:     { year: 1906, mech: comb, drawer: [2, 5] }
+    answer_drawer: [3, 5]
+    check: count_rows
+    facts:
+      - { id: f.card_musician, where: desk, rule: card, row: musician, mech: pin_cylinder, drawer: answer }
+      - { id: f.card_gatekeeper, where: tag, rule: card, row: gatekeeper, mech: cam }
+      - { id: f.gatekeeper_last, where: desk, rule: last, row: gatekeeper }
+      - { id: f.gatekeeper_bottom, where: tag, rule: bottom, row: gatekeeper, extra: true }
+      - { id: f.scribe_above_escapement, where: desk, rule: over, upper: scribe, lower_mech: escapement }
+      - { id: f.scribe_after_bird, where: desk, rule: after_years, row: scribe, base: bird, gap: gap_scribe_bird }
+  hard:
+    rows: [gatekeeper, musician, bird, scribe, ropewalker]
+    preset: []
+    chips: { years: [1898, 1901, 1906, 1913, 1924, 1930], mech: [cam, pin_cylinder, escapement, comb, bellows],
+             drawers: [[1, 2], [2, 5], [3, 5], [4, 1], [4, 4], [3, 2]] }
+    answer:
+      gatekeeper: { year: 1924, mech: cam, drawer: [4, 4] }
+      musician:   { year: 1913, mech: pin_cylinder, drawer: [1, 2] }
+      bird:       { year: 1901, mech: escapement, drawer: [3, 5] }
+      scribe:     { year: 1906, mech: comb, drawer: [2, 5] }
+      ropewalker: { year: 1898, mech: bellows, drawer: [4, 1] }
+    answer_drawer: [3, 5]
+    check: wrong_only
+    facts:
+      - { id: f.card_musician, where: desk, rule: card, row: musician, mech: pin_cylinder, drawer: answer }
+      - { id: f.bellows_before, where: desk, rule: before_year, mech: bellows, year: bellows_before }
+      - { id: f.card_gatekeeper, where: tag, rule: card, row: gatekeeper, mech: cam }
+      - { id: f.bottom_pair, where: tag, rule: same_row_left, left: ropewalker, right: gatekeeper, row: bottom }
+      - { id: f.scribe_above_escapement, where: notebook, rule: over, upper: scribe, lower_mech: escapement }
+      - { id: f.scribe_after_bird, where: notebook, rule: after_years, row: scribe, base: bird, gap: gap_scribe_bird }
+      - { id: f.gate_after_musician, where: notebook, rule: after_years, row: gatekeeper, base: musician, gap: gap_gate_musician }
+PZ-IDA-02:   # «Письма из каталога» (6.2): куски a0… — письмо 1, b0… — письмо 2 (сверху вниз), d0… — черновик Иды
+  easy:   { pieces: 6, where: { cover: 6 }, sewing: [], rotation: false, decoys: 0, frame_glow: true, tray_seed: 6 }
+  normal: { pieces: 8, where: { cover: 6, sewing: 2 }, sewing: [a3, b1], rotation: true, decoys: 1, frame_glow: false,
+            tray_seed: 8 }
+  hard:   { pieces: 10, where: { cover: 7, sewing: 3 }, sewing: [a1, b4, b2], rotation: true, decoys: 2,
+            frame_glow: false, tray_seed: 10 }
+PZ-WORK-05:   # «Шкаф чертежей» (6.3): этапы 1–2 — ящик и кольца, этап 3 — две кальки на световом столе
+  all:
+    drawer_from: PZ-IDA-01.answer_drawer
+    code_from: PZ-WORK-03.answer                  # кольца сверху вниз = знаки бланка слева направо
+    reward: { feather: IT-FEATHER-3, note: DOC-PATH-003, item: IT-BLUEPRINT-FRAG, snap: SNAP-BLUEPRINT }
+    sheets:
+      grid: [7, 7]
+      target: { rot: 0, flip: false, cell: [3, 3] }   # рисунок: одно в test и release
+      # разметка рисунка (11.2 п. 4): половины меток и ведущего колеса. Калька A — клетки стола; калька B — от своей
+      #   клетки при повороте 0 без переворота; half — сторона, где у половины срез (E, S, W, N).
+      a: [ { at: [2, 2], mark: owl_circle, half: E }, { at: [4, 3], mark: pendulum_square, half: W },
+           { at: [3, 4], mark: wheel, half: S } ]
+      b: [ { at: [-1, -1], mark: owl_circle, half: W }, { at: [1, 0], mark: pendulum_square, half: E },
+           { at: [0, 1], mark: wheel, half: N } ]
+  easy:   { rings: 4, check_rings: each, wrong_drawer_named: true, rings_start: [owl, owl, owl, owl],
+            sheets_start: { rot: 0, flip: false, cell: [1, 5] }, sheets_check: snap_auto,
+            sheets_register_symmetric: false }
+  normal: { rings: 5, check_rings: end, wrong_drawer_named: false, rings_start: [owl, owl, owl, owl, owl],
+            sheets_start: { rot: 180, flip: false, cell: [5, 1] }, sheets_check: button,
+            sheets_register_symmetric: false }
+  hard:   { rings: 6, check_rings: end, wrong_drawer_named: false, rings_start: [key, key, key, key, key, key],
+            sheets_start: { rot: 90, flip: true, cell: [0, 6] }, sheets_check: button,
+            sheets_register_symmetric: true }
+PZ-IDA-03:   # «Калька на окне» (6.4): фрагмент (метки и колёса от своей клетки) на листы Иды (клетки окна)
+  all:
+    correct: grandfather                          # сюжет
+    grid: [7, 7]
+    target: { rot: 90, flip: false, cell: [2, 4] }
+    fragment: [ { at: [0, 0], f: wheel_big }, { at: [1, -1], f: wheel_small }, { at: [-1, 1], f: lever },
+                { at: [1, 1], f: pendulum_square }, { at: [-1, -1], f: owl_circle } ]
+    # листы Иды: grandfather — образ фрагмента в target без совы (у Иды её нет); wheel_decoy — большое колесо того же
+    #   диаметра, другие малые колёса, без метки; wing — крыло, колёс нет
+    sheets_markup:
+      grandfather: [ { at: [2, 4], f: wheel_big }, { at: [3, 5], f: wheel_small }, { at: [1, 3], f: lever },
+                     { at: [1, 5], f: pendulum_square } ]
+      wing: [ { at: [3, 3], f: wing } ]
+      wheel_decoy: [ { at: [3, 3], f: wheel_big }, { at: [5, 3], f: wheel_small }, { at: [3, 1], f: wheel_small } ]
+  easy:   { sheets: [grandfather], start: { rot: 90, flip: false, cell: [3, 4] }, check: snap_auto }
+  normal: { sheets: [wing, grandfather], start: { rot: 0, flip: false, cell: [6, 6] }, check: button }
+  hard:   { sheets: [wheel_decoy, grandfather, wing], start: { rot: 180, flip: true, cell: [0, 0] }, check: button }
+PZ-CASE-03:   # доска «Кто такая Ида» (6.5) — движок доски CASE-02 (Zone4PuzzleScreen board); фишки меток многоразовые
+  all:
+    key_prefix: pz.case03
+    multi_use: [mark]
+    brooch_proof_any_of: [CL-GRANDMA, CL-WELD-BROOCH]
+    chips:
+      mark:
+        owl_circle: always
+        pendulum_square: always
+        gear: always
+        key: { from: always, levels: [normal, hard] }
+      person:
+        tarn: always
+        weld: always
+        veronica: always
+        ida: { from: always, levels: [normal, hard] }
+        julian: { from: always, levels: [hard] }
+      design:
+        same_design: { from: always, levels: [normal, hard] }
+        other_design: { from: always, levels: [normal, hard] }
+      origin:
+        old_family_copy: { from: always, levels: [hard] }
+        traced_in_workshop: { from: always, levels: [hard] }
+      evidence:
+        cl_grandma: CL-GRANDMA
+        cl_weld_brooch: CL-WELD-BROOCH
+        cl_gear_tray: always
+        cl_card_slot: { from: always, levels: [normal, hard] }
+      verdict:
+        weld_granddaughter: always
+        tarn_family: always
+        hired_stranger: { from: always, levels: [normal, hard] }
+    blanks:
+      p1:
+        mark_a: { type: mark, answer: [owl_circle] }
+        mark_a_whose: { type: person, answer: [tarn] }
+        mark_b: { type: mark, answer: [pendulum_square] }
+        mark_b_whose: { type: person, answer: [weld] }
+      p2:
+        tracing_match: { type: design, answer: [same_design] }
+        tracing_from: { type: origin, answer: [old_family_copy] }
+      p3:
+        brooch_mark: { type: mark, answer: [pendulum_square] }
+        brooch_proof: { type: evidence, answer: [cl_grandma, cl_weld_brooch], any_of: true }
+      p4:
+        ida_is: { type: verdict, answer: [weld_granddaughter] }
+  easy:
+    report:
+      paragraphs: [p1, p3, p4]
+      p1_sentences: [mark_a, mark_a_whose, mark_b, mark_b_whose]
+      p3_sentences: [brooch_mark, brooch_proof]
+      p4_sentences: [ida_is]
+    check: per_blank
+  normal:
+    report:
+      paragraphs: [p1, p2, p3, p4]
+      p1_sentences: [mark_a, mark_a_whose, mark_b, mark_b_whose]
+      p2_sentences: [tracing_match]
+      p3_sentences: [brooch_mark, brooch_proof]
+      p4_sentences: [ida_is]
+    check: per_paragraph
+  hard:
+    report:
+      paragraphs: [p1, p2, p3, p4]
+      p1_sentences: [mark_a, mark_a_whose, mark_b, mark_b_whose]
+      p2_sentences: [tracing_match, tracing_from]
+      p3_sentences: [brooch_mark, brooch_proof]
+      p4_sentences: [ida_is]
+    check: per_paragraph
+EV-ZONE6-ENTER:   # сюжетный час: часы холла стоят на часе дня всю зону (в release то же)
+  all: { clock: '13:00' }

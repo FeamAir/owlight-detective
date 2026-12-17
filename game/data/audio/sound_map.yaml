@@ -210,6 +210,11 @@ viewpoints:
     ambience:
       - { file: amb/amb_study_room_loop, volume_db: -3 }
       - { file: amb/amb_hall_clock_big_loop, volume_db: -16 }
+  VP-IDA-1:                  # зона 6: комната Иды — как гостевая доктора (зеркальная), часы холла внизу; звукорежиссёру
+    surface: wood
+    ambience:
+      - { file: amb/amb_study_room_loop, volume_db: -3 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -16 }
   VP-CONS-1:                 # оранжерея: влажно, капель, ветер за стеклом
     surface: tile
     ambience:

@@ -383,11 +383,15 @@ func test_no_goal_of_the_earlier_zones_is_left_open() -> void:
 		if typeof(n.get("mandatory")) == TYPE_BOOL and n["mandatory"] and zn <= 4 and str(n.get("kind", "")) == "puzzle":
 			check(Array(sp["solved"]).has(n["id"]), "the debug start solves %s (zone %d)" % [n["id"], zn])
 	var z5 := ["G-16", "S-17", "S-18", "G-17", "G-18", "G-19"]
+	var later := ["G-20", "G-21", "S-19", "G-22", "G-23"]       # zone 6 — not opened yet, not «of an earlier zone»
 	for lvl in GameData.LEVELS:
 		var st := _z5(lvl)
 		Zone5.enter(st)
 		for gid in data.ids("goals"):
 			if z5.has(gid):
+				continue
+			if later.has(gid):
+				check(not st.active_goals().has(gid), "%s: the zone-6 goal %s is not open in the morning" % [lvl, gid])
 				continue
 			check(st.goal_closed(data.goal(gid)), "%s: the goal %s of an earlier zone is closed in the morning" % [lvl, gid])
 		for gid in st.active_goals():

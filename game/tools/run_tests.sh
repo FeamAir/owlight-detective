@@ -38,6 +38,8 @@ echo "== tools: zone 4 solvers — spec examples and unique answers (tools/test_
 python3 "$GAME_DIR/tools/test_zone4_solvers.py" 2>&1 | tail -3
 echo "== tools: zone 5 solvers — spec examples and unique answers (tools/test_zone5_solvers.py)"
 python3 "$GAME_DIR/tools/test_zone5_solvers.py" 2>&1 | tail -3
+echo "== tools: zone 6 solvers — spec examples and unique answers (tools/test_zone6_solvers.py)"
+python3 "$GAME_DIR/tools/test_zone6_solvers.py" 2>&1 | tail -3
 
 echo "== import"
 "$GODOT" --headless --path "$GAME_DIR" --import >"$LOG_DIR/import.log" 2>&1 || { cat "$LOG_DIR/import.log"; exit 1; }
@@ -61,7 +63,8 @@ run smoke res://tests/smoke_ui.gd
 run smoke2 res://tests/smoke_zone2.gd     # zone 2: the real screens of the house (slice-02-spec 10.1)
 run smoke3 res://tests/smoke_zone3.gd     # zone 3: the evening to the supper (zone 4) on every level (slice-03-spec, decision 55)
 run smoke4 res://tests/smoke_zone4.gd     # zone 4: after supper to Night 1 → the morning of zone 5 on every level (slice-04-spec v0.4)
-run smoke5 res://tests/smoke_zone5.gd     # zone 5: the morning to «Конец зоны 5» on every level (slice-05-spec v0.6)
+run smoke5 res://tests/smoke_zone5.gd     # zone 5: the morning to the lunch → the afternoon of zone 6 on every level (slice-05-spec v0.6)
+run smoke6 res://tests/smoke_zone6.gd     # zone 6: the afternoon to «Конец зоны 6» on every level, both branches of Ф-III-1
 
 if [ "$fail" -ne 0 ]; then
   echo "TESTS FAILED"

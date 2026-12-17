@@ -1,0 +1,4 @@
+# Служебные строки зоны 6, которых нет в slice-06-texts.md: отладка. Тексты сценариста — strings_zone6.yaml (генерируется).
+strings:
+  debug.sp.z6_enter:    { ru: "Зона 6: после обеда", en: "Zone 6: after lunch" }
+  debug.test.z6_enter:  { ru: "Зона 6 (после обеда, конец зоны 5)", en: "Zone 6 (after lunch, end of zone 5)" }

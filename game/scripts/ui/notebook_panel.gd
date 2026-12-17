@@ -433,17 +433,20 @@ func _board_button() -> void:
 	_content.add_child(b)
 
 
-## Zone 4: the board CASE-02 «Юлиан и доктор» (slice-04-spec 6.8) opens from «Дело» once it can be played (G-14).
+## Zone 4: the board CASE-02 «Юлиан и доктор» (slice-04-spec 6.8) opens from «Дело» once it can be played (G-14);
+## zone 6: the board CASE-03 «Кто такая Ида» (slice-06-spec 6.5, G-22) — the same way.
 func _board2_button() -> void:
-	var node := Game.data.node("PZ-CASE-02")
-	if node.is_empty() or Game.state.is_solved("PZ-CASE-02") or not Game.state.requirements_met(node):
-		return
-	var b := UiKit.button(Game.t("pz.case02.title"), 0.0, true)
-	b.custom_minimum_size.y = UiKit.BIG_TAP
-	b.pressed.connect(func() -> void:
-		open_puzzle.emit("PZ-CASE-02")
-		close())
-	_content.add_child(b)
+	for pz in ["PZ-CASE-02", "PZ-CASE-03"]:
+		var id := str(pz)
+		var node := Game.data.node(id)
+		if node.is_empty() or Game.state.is_solved(id) or not Game.state.requirements_met(node):
+			continue
+		var b := UiKit.button(Game.t("pz.case02.title" if id == "PZ-CASE-02" else "pz.case03.title"), 0.0, true)
+		b.custom_minimum_size.y = UiKit.BIG_TAP
+		b.pressed.connect(func() -> void:
+			open_puzzle.emit(id)
+			close())
+		_content.add_child(b)
 
 
 ## Snapshots: a tap opens the picture; every snapshot can be turned (snaps.rotate — spec 7.2).
@@ -496,7 +499,12 @@ func _people() -> void:
 				facts.append(Game.t(str(fk["key"])))
 		var head := HBoxContainer.new()            # everyone met is listed — the mark is the player's own
 		head.add_theme_constant_override("separation", 24)
-		var nl := UiKit.label(Game.t(p["name_key"]), UiKit.FONT_SUB, UiKit.WALNUT)
+		var name_key := str(p["name_key"])
+		for nw in p.get("name_when", []):           # zone 6: Ida's full name only after her confession (EV-IDA-CONF)
+			if Game.state.cond_ok(nw.get("when")):
+				name_key = str(nw["key"])
+				break
+		var nl := UiKit.label(Game.t(name_key), UiKit.FONT_SUB, UiKit.WALNUT)
 		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL     # r5 (QA №6): a wrapped label in an HBox needs width
 		nl.custom_minimum_size.x = 240
 		nl.size_flags_vertical = Control.SIZE_SHRINK_CENTER

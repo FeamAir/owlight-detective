@@ -18,6 +18,8 @@ static func wait_seconds(st: GameState, precise: bool) -> float:
 ## Front of the slice graph (каркас 3.5 п.1–3), in priority order:
 ## the puzzle the player touched last and left → mandatory puzzles in data order → others → slice end.
 static func front(st: GameState) -> Array:
+	if Zone6.in_zone(st):
+		return _front_zone6(st)
 	if Zone5.in_zone(st):
 		return _front_zone5(st)
 	if Zone4.in_zone(st):
@@ -221,6 +223,58 @@ static func missing_line_z5(st: GameState, id: String) -> String:
 	return ""
 
 
+## Zone 6 queue (slice-06-spec 3.3, 8.3): Martha at Ida's door (П25) → the catalogue → the cabinet (WORK-05) → the
+## window (IDA-03) → the letters when Ф-III-1 is still open → the board → Ida in the library. Only zone 6.
+static func _front_zone6(st: GameState) -> Array:
+	var out: Array = []
+	if not st.gate_open("GT-P25"):
+		out.append("EV-P25")
+	for id in ["PZ-IDA-01", "PZ-WORK-05", "PZ-IDA-03"]:
+		if not st.is_solved(id):
+			out.append(id)
+	if not st.is_solved("PZ-IDA-02") and not st.is_solved("PZ-CHAP-04") and st.gate_open("GT-P25"):
+		out.append("PZ-IDA-02")
+	if not st.is_solved("PZ-CASE-03"):
+		out.append("PZ-CASE-03")
+	elif not st.has("ev." + Zone6.CONF):
+		out.append(Zone6.CONF)
+	var lp := st.last_puzzle
+	if lp != "" and out.has(lp) and not st.is_solved(lp) and st.requirements_met(st.data.node(lp)):
+		out.erase(lp)
+		out.push_front(lp)
+	return out
+
+
+## Zone 6: the line of a step that cannot be played yet, or of what the open screen still lacks ("" — its own lines).
+static func missing_line_z6(st: GameState, id: String, stage: String) -> String:
+	var nav: Dictionary = st.data.node(id).get("nav", {})
+	match id:
+		"PZ-IDA-01":
+			# normal / hard: entries lie on the tag and in the notebook too — once the table was looked at
+			if st.has("line.DLG-IDAR-011"):
+				for f in st.data.values(id, st.difficulty).get("facts", []):
+					if not Zone6.place_read(st, str(f.get("where", "desk"))):
+						return str(nav.get("missing", ""))
+		"PZ-IDA-02":
+			if st.has(Zone6.POCKET) and not st.has("seen.hs.HS-IDA-SEWING") \
+					and not Array(st.data.values(id, st.difficulty).get("sewing", [])).is_empty():
+				return str(nav.get("missing", ""))
+		"PZ-WORK-05":
+			if not st.clues.has("CL-CABINET-DRAWER"):
+				return str(nav.get("missing", ""))
+			if st.has(Zone6.STAGE2):           # stage 3: the light table (HINT-NAV-WORK05-S3-*)
+				var s3: Array = nav.get("stage3", [])
+				if s3.size() >= 2:
+					return str(s3[1] if stage == "precise" else s3[0])
+		"PZ-IDA-03":
+			if not st.inventory.has("IT-BLUEPRINT-FRAG"):
+				return str(nav.get("missing", ""))
+		"PZ-CASE-03":
+			if not (st.is_solved("PZ-IDA-02") or st.is_solved("PZ-CHAP-04")):
+				return str(nav.get("missing", ""))
+	return ""
+
+
 static func _closed(st: GameState, n: Dictionary) -> bool:
 	var c: Dictionary = n.get("closed_by", {})
 	if c.is_empty():
@@ -284,7 +338,11 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 		else:
 			stage = "precise"
 	var tn := st.data.node(target)
-	if Zone5.in_zone(st):
+	if Zone6.in_zone(st):
+		var m6 := missing_line_z6(st, target, stage)
+		if m6 != "":
+			return {"target": target, "stage": "missing" if not m6.contains("-S3-") else stage, "line": m6}
+	elif Zone5.in_zone(st):
 		var m5 := missing_line_z5(st, target)
 		if m5 != "":
 			return {"target": target, "stage": "missing", "line": m5}

@@ -1,0 +1,174 @@
+# Строки интерфейса и документы зоны 6. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-06-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  pz.case03.title:        { ru: "Кто такая Ида", en: "Who is Ida?" }
+  pz.case03.report.title: { ru: "Отчёт для «Атласа». Ида и лист 1901 года", en: "Report for Atlas. Ida and the 1901 sheet" }
+  pz.case03.p1.title:     { ru: "Чертёж из шкафа", en: "The drawing from the cabinet" }
+  pz.case03.p2.title:     { ru: "Калька Иды", en: "Ida's tracing" }
+  pz.case03.p3.title:     { ru: "Брошь", en: "The brooch" }
+  pz.case03.p4.title:     { ru: "Вывод", en: "Conclusion" }
+  pz.case03.s.mark_a:     { ru: "На чертеже из шкафа две метки. Первая — {gap}.", en: "The drawing from the cabinet bears two marks. The first is {gap}." }
+  pz.case03.s.mark_a_whose: { ru: "Чья метка: {gap}.", en: "Whose mark: {gap}." }
+  pz.case03.s.mark_b:     { ru: "Вторая — {gap}.", en: "The second is {gap}." }
+  pz.case03.s.mark_b_whose: { ru: "Чья метка: {gap}.", en: "Whose mark: {gap}." }
+  pz.case03.s.tracing_match: { ru: "Калька на окне Иды и чертёж из шкафа — {gap}.", en: "The tracing on Ida's window and the drawing from the cabinet are {gap}." }
+  pz.case03.s.tracing_from: { ru: "Калька Иды {gap}.", en: "Ida's tracing {gap}." }
+  pz.case03.s.brooch_mark: { ru: "На броши Иды — {gap}.", en: "On Ida's brooch — {gap}." }
+  pz.case03.s.brooch_proof: { ru: "Чей это знак, показывает {gap}.", en: "Whose sign it is, {gap} shows." }
+  pz.case03.s.ida_is:     { ru: "Значит, Ида — {gap}.", en: "So Ida is {gap}." }
+  pz.case03.s.verdict_after: { ru: "Лист 1901 года чертили двое. Остальное пусть скажет она сама.", en: "Two people drew the 1901 sheet. Let her tell the rest herself." }
+  pz.case03.chip.owl_circle: { ru: "сова в круге", en: "an owl in a circle" }
+  pz.case03.chip.pendulum_square: { ru: "маятник в квадрате", en: "a pendulum in a square" }
+  pz.case03.chip.gear:    { ru: "шестерня в круге", en: "a gear in a circle" }
+  pz.case03.chip.key:     { ru: "ключ в квадрате", en: "a key in a square" }
+  pz.case03.chip.tarn:    { ru: "Аврелий Тарн", en: "Aurelius Tarn" }
+  pz.case03.chip.weld:    { ru: "Оскар Вельд", en: "Oscar Veld" }
+  pz.case03.chip.veronica: { ru: "Вероника", en: "Veronica" }
+  pz.case03.chip.julian:  { ru: "Юлиан", en: "Julian" }
+  pz.case03.chip.ida:     { ru: "Ида", en: "Ida" }
+  pz.case03.chip.same_design: { ru: "один и тот же механизм", en: "one and the same mechanism" }
+  pz.case03.chip.other_design: { ru: "разные механизмы", en: "two different mechanisms" }
+  pz.case03.chip.old_family_copy: { ru: "старая: её сняли давно, с другого листа", en: "is old: it was traced long ago, from another sheet" }
+  pz.case03.chip.traced_in_workshop: { ru: "снята в мастерской, с этого листа", en: "was traced in the workshop, from this sheet" }
+  pz.case03.chip.cl_grandma: { ru: "письма из каталога", en: "the letters from the catalogue" }
+  pz.case03.chip.cl_weld_brooch: { ru: "снимок 1901 года в часовне", en: "the 1901 photograph in the chapel" }
+  pz.case03.chip.cl_gear_tray: { ru: "лоток шестерён", en: "the tray of gears" }
+  pz.case03.chip.cl_card_slot: { ru: "пустое гнездо перфокарты", en: "the empty punched-card slot" }
+  pz.case03.chip.weld_granddaughter: { ru: "внучка Оскара Вельда", en: "Oscar Veld's granddaughter" }
+  pz.case03.chip.tarn_family: { ru: "родня Тарна", en: "one of Tarn's family" }
+  pz.case03.chip.hired_stranger: { ru: "чужая, нанятая для каталога", en: "a stranger hired for the catalogue" }
+  doc.ida.cards.title:    { ru: "Карточки каталога", en: "The catalogue cards" }
+  doc.ida.tag.title:      { ru: "Бирка на лотке", en: "The tag on the tray" }
+  doc.ida.tag:            { ru: "Привратник. Опишите каждую.\nА. Т.", en: "The Doorman. Describe every one.\nA. T." }
+  doc.ida.notebook.title: { ru: "Рабочая тетрадь", en: "The working notebook" }
+  doc.ida.notebook:       { ru: "Книги: шкаф 1–11 описаны.\nАвтоматы — со слов г-на Т., по одному в день.\nСпросить про шкаф в мастерской.", en: "Books: cases 1–11 done.\nAutomata — from Mr T.'s words, one a day.\nAsk about the cabinet in the workshop." }
+  f.card_musician:        { ru: "Музыкант: штифтовый валик. Ящик — {drawer_icon}.", en: "The Musician: pinned cylinder. Drawer — {drawer_icon}." }
+  f.card_gatekeeper:      { ru: "Привратник: кулачковый вал.", en: "The Doorman: camshaft." }
+  f.card_gatekeeper_full: { ru: "Привратник: кулачковый вал, {year}. Ящик — {drawer_icon}.", en: "The Doorman: camshaft, {year}. Drawer — {drawer_icon}." }
+  f.gatekeeper_last:      { ru: "Привратника Тарн собрал последним из всех.", en: "Tarn built the Doorman last of all." }
+  f.gatekeeper_bottom:    { ru: "Лист Привратника — в нижнем ряду.", en: "The Doorman's sheet is in the bottom row." }
+  f.scribe_above_escapement: { ru: "Ящик Писаря — прямо над ящиком автомата с анкерным спуском.", en: "The Scribe's drawer is directly above the drawer of the automaton with the anchor escapement." }
+  f.scribe_after_bird:    { ru: "Писаря Тарн собрал через {gap_scribe_bird} лет после Щегла.", en: "Tarn built the Scribe {gap_scribe_bird} years after the Goldfinch." }
+  f.bird_escapement:      { ru: "У Щегла — анкерный спуск.", en: "The Goldfinch has an anchor escapement." }
+  f.bellows_before:       { ru: "Мехи Тарн ставил только в автоматы, собранные до {bellows_before} года.", en: "Tarn only put bellows in automata built before {bellows_before}." }
+  f.bottom_pair:          { ru: "Листы Канатоходца и Привратника — в нижнем ряду. Канатоходец — левее.", en: "The Tightrope Walker's and the Doorman's sheets are in the bottom row. The Tightrope Walker's is further left." }
+  f.gate_after_musician:  { ru: "Привратника Тарн собрал через {gap_gate_musician} лет после Музыканта.", en: "Tarn built the Doorman {gap_gate_musician} years after the Musician." }
+  doc.ida.letters.title:  { ru: "Письма из каталога", en: "Letters from the catalogue" }
+  doc.ida.letter1.title:  { ru: "Письмо первое", en: "The first letter" }
+  doc.ida.letter1:        { ru: "Моя девочка!\nБрошь, что я тебе отдала, носи и не прячь. Это дедова метка — [рисунок: маятник в квадрате]. Он ставил её на каждом своём листе, рядом с совой своего друга.\nУчись хорошо. Пиши.\nТвоя Б.", en: "My dear girl,\nThe brooch I gave you — wear it, and don't hide it. It is your grandfather's mark — [drawing: a pendulum in a square]. He put it on every sheet he drew, beside his friend's owl.\nStudy well. Write to me.\nYour B." }
+  doc.ida.letter2.title:  { ru: "Письмо второе", en: "The second letter" }
+  doc.ida.letter2:        { ru: "Моя девочка!\nТы спрашиваешь про А. Т. Он обещал не оставить нас. Два года помогал, потом — ни строчки.\nА патент так и остался на одно имя.\nНе держи зла. Держи лучше карандаш.\nТвоя Б.", en: "My dear girl,\nYou ask about A. T. He promised not to abandon us. For two years he helped, then — not a line.\nAnd the patent stayed in one name only.\nDon't hold a grudge. Hold a pencil instead.\nYour B." }
+  doc.ida.draft:          { ru: "Господин Т…\n…должна сказать вам…\n…кто я", en: "Mr T…\n…must tell you…\n…who I am" }
+  doc.path003.title:      { ru: "Записка при третьем пере", en: "The note with the third feather" }
+  doc.path003:            { ru: "Перо третье. Оно лежит с листом, с которого всё началось, — 1901 год.\nЭтот лист чертили двое. Тридцать лет я делал вид, что один.\nА. Т.", en: "The third feather. It lies with the sheet where it all began — 1901.\nTwo people drew this sheet. For thirty years I pretended it was one.\nA. T." }
+  card.cl_gear_tray:      { ru: "Шестерни привратника — у Иды; Тарн дал их сам", en: "The doorman's gears are with Ida; Tarn gave them to her himself" }
+  card.cl_cabinet_drawer: { ru: "Лист 1901 года — Щегол; ящик — по таблице", en: "The 1901 sheet — the Goldfinch; the drawer — from the table" }
+  card.cl_grandma:        { ru: "Письма из каталога: брошь — «дедова метка»; А. Т. обещал не оставить семью", en: "Letters from the catalogue: the brooch is 'your grandfather's mark'; A. T. promised not to abandon the family" }
+  card.cl_same_design:    { ru: "Калька Иды и фрагмент из шкафа — один механизм, маятник в квадрате на месте", en: "Ida's tracing and the cabinet fragment — one mechanism, the pendulum in a square in its place" }
+  card.cl_ida_tracing_old: { ru: "Калька Иды старая — снята не со шкафа", en: "Ida's tracing is old — not taken from the cabinet" }
+  card.cl_case03:         { ru: "Ида — внучка Оскара Вельда; лист 1901 года чертили двое", en: "Ida is Oscar Veld's granddaughter; two people drew the 1901 sheet" }
+  q.punch_card:           { ru: "Что прочтёт «Полночь» с перфокарты?", en: "What will Midnight read from the punched card?" }
+  q.cabinet3:             { ru: "Ящик известен. Код — с бланка станка", en: "I know the drawer. The code is on the machine's card" }
+  fact.ida.library:       { ru: "После обеда — в библиотеке, «описывает книги»", en: "After lunch — in the library, 'cataloguing the books'" }
+  fact.martha.tray:       { ru: "Лоток Тарн сам отнёс Иде в начале месяца", en: "Tarn carried the tray up to Ida himself, early this month" }
+  fact.ida.weld:          { ru: "Внучка Оскара Вельда. Сказала сама", en: "Oscar Veld's granddaughter. She said so herself" }
+  people.ida.full:        { ru: "Ида Вельд", en: "Ida Veld" }
+  fact.night.ida_workshop: { ru: "22:00–23:00, мастерская — Ида, с фонарём", en: "22:00–23:00, the workshop — Ida, with a lantern" }
+  nb.margin.feather3:     { ru: "Перо третье. Теперь их четыре, и по порядку. Сколько всего — знает только Тарн.", en: "Feather three. Now I have four, and in order. How many in all — only Tarn knows." }
+  nb.margin.letters:      { ru: "«Не держи зла. Держи лучше карандаш». Карандаш у неё за ухом.", en: "'Don't hold a grudge. Hold a pencil instead.' She keeps a pencil behind her ear." }
+  nb.casepage.zone6:      { ru: "16 октября, час дня. Лист 1901 года: сова Тарна и маятник Вельда рядом. Ида Вельд — внучка мастера. Отдала перфокарту и рукоять фонографа.", en: "16 October, one o'clock. The 1901 sheet: Tarn's owl and Veld's pendulum side by side. Ida Veld is the craftsman's granddaughter. She has handed over the punched card and the phonograph crank." }
+  snap.ida_table:         { ru: "Сводная таблица Иды", en: "Ida's summary table" }
+  snap.ida_letters:       { ru: "Письма из каталога", en: "Letters from the catalogue" }
+  snap.blueprint:         { ru: "Лист 1901 года: две метки", en: "The 1901 sheet: two marks" }
+  snap.ida_tracing:       { ru: "Калька Иды на фрагменте", en: "Ida's tracing over the fragment" }
+  nb.clue.cl_gear_tray.where: { ru: "Комната Иды, комод", en: "Ida's room, the chest of drawers" }
+  nb.clue.cl_gear_tray.seen: { ru: "Лоток с шестернями, бирка рукой Тарна: «Опишите каждую».", en: "A tray of gears, a tag in Tarn's hand: 'Describe every one.'" }
+  nb.clue.cl_gear_tray.thought: { ru: "Не украдены — даны. Тогда кто ходил в мастерскую ночью?", en: "Not stolen — given. Then who was in the workshop at night?" }
+  nb.clue.cl_cabinet_drawer.where: { ru: "Комната Иды, сводная таблица каталога", en: "Ida's room, the catalogue's summary table" }
+  nb.clue.cl_cabinet_drawer.seen: { ru: "Щегол собран по листу 1901 года; его ящик отмечен на сетке.", en: "The Goldfinch was built from the 1901 sheet; its drawer is marked on the grid." }
+  nb.clue.cl_cabinet_drawer.thought: { ru: "Код есть, ящик есть. В мастерскую.", en: "I have the code and the drawer. To the workshop." }
+  nb.clue.cl_grandma.where: { ru: "Комната Иды, обложка каталога и шкатулка для шитья", en: "Ida's room, the catalogue cover and the sewing box" }
+  nb.clue.cl_grandma.seen: { ru: "Два старых письма, подпись «Б.». Брошь — «дедова метка». А. Т. обещал помогать — и перестал.", en: "Two old letters, signed 'B.' The brooch is 'your grandfather's mark'. A. T. promised to help — and stopped." }
+  nb.clue.cl_grandma.thought: { ru: "Метка рядом с «совой друга». Чья сова — я знаю.", en: "A mark beside 'his friend's owl'. I know whose owl that is." }
+  nb.clue.cl_same_design.where: { ru: "Комната Иды, окно", en: "Ida's room, the window" }
+  nb.clue.cl_same_design.seen: { ru: "Калька на окне легла на фрагмент из шкафа — контур и маятник в квадрате совпали. Совы на кальке нет.", en: "The tracing on the window lies over the cabinet fragment — the outline and the pendulum in a square match. There's no owl on the tracing." }
+  nb.clue.cl_same_design.thought: { ru: "Один механизм. Только у неё — одна метка, а в шкафу — две.", en: "One mechanism. Only hers has one mark, and the cabinet's has two." }
+  nb.clue.cl_ida_tracing_old.where: { ru: "Комната Иды, окно", en: "Ida's room, the window" }
+  nb.clue.cl_ida_tracing_old.seen: { ru: "Бумага пожелтела, потёрта по сгибам. Шкаф открылся только сегодня.", en: "The paper has yellowed and worn at the folds. The cabinet opened only today." }
+  nb.clue.cl_ida_tracing_old.thought: { ru: "Значит, был другой лист. У кого?", en: "So there was another sheet. Who had it?" }
+  nb.clue.cl_case03.where: { ru: "Доска «Кто такая Ида»", en: "The board 'Who is Ida?'" }
+  nb.clue.cl_case03.seen: { ru: "Две метки на листе 1901 года. Калька, брошь, знак — всё ведёт к Вельду.", en: "Two marks on the 1901 sheet. The tracing, the brooch, the sign — all lead to Veld." }
+  nb.clue.cl_case03.thought: { ru: "Ида — его внучка. Пусть скажет сама.", en: "Ida is his granddaughter. Let her say it herself." }
+  goal.g20:               { ru: "Комната Иды", en: "Ida's room" }
+  goal.g20.where:         { ru: "Комната Иды: наверху, из галереи. Марта отопрёт", en: "Ida's room: upstairs, off the gallery. Martha will unlock it" }
+  goal.g20.hard:          { ru: "Что в комнате у Иды?", en: "What's in Ida's room?" }
+  goal.g21:               { ru: "Шкаф чертежей", en: "The plan cabinet" }
+  goal.g21.where:         { ru: "Шкаф чертежей — в мастерской", en: "The plan cabinet — in the workshop" }
+  goal.g21.hard:          { ru: "Что лежит в ящике 1901 года?", en: "What lies in the 1901 drawer?" }
+  goal.s19:               { ru: "Письма из каталога", en: "Letters from the catalogue" }
+  goal.s19.where:         { ru: "Письма из каталога — на столе в комнате Иды", en: "Letters from the catalogue — on the desk in Ida's room" }
+  goal.s19.hard:          { ru: "Чья метка на броши?", en: "Whose mark is on the brooch?" }
+  goal.g22:               { ru: "Кто такая Ида", en: "Who is Ida?" }
+  goal.g22.where:         { ru: "Кто такая Ида — доска в блокноте", en: "Who is Ida? — the board in my notebook" }
+  goal.g22.hard:          { ru: "Кто такая Ида?", en: "Who is Ida?" }
+  goal.g23:               { ru: "Разговор с Идой", en: "A talk with Ida" }
+  goal.g23.where:         { ru: "Разговор с Идой — она в библиотеке", en: "A talk with Ida — she's in the library" }
+  goal.g23.hard:          { ru: "Пусть скажет сама", en: "Let her say it herself" }
+  item.feather3:          { ru: "Латунное перо: третье", en: "Brass feather: the third" }
+  item.feather3.desc:     { ru: "Третье латунное перо Совиного пути. На нём шестерня. Лежало в шкафу чертежей, под листом 1901 года.", en: "The third brass feather of the Owl Path. A gear is cut into it. It lay in the plan cabinet, under the 1901 sheet." }
+  item.blueprint_frag:    { ru: "Фрагмент чертежа 1901 года", en: "Fragment of the 1901 drawing" }
+  item.blueprint_frag.desc: { ru: "Две кальки на латунном зажиме. Колёса анкерного спуска, а рядом — сова в круге и маятник в квадрате.", en: "Two tracings in a brass clip. The wheels of an anchor escapement, and side by side — an owl in a circle and a pendulum in a square." }
+  item.punch_card:        { ru: "Перфокарта", en: "Punched card" }
+  item.punch_card.desc:   { ru: "Плотная карта с рядами пробитых отверстий. Из стойки «Полночи» в мастерской. Отдала Ида.", en: "A stiff card with rows of punched holes. From Midnight's rack in the workshop. Ida handed it over." }
+  item.phono_crank:       { ru: "Рукоять фонографа", en: "Phonograph crank" }
+  item.phono_crank.desc:  { ru: "Латунная рукоять с деревянной ручкой. От фонографа в музыкальном салоне. Отдала Ида.", en: "A brass crank with a wooden handle. From the phonograph in the music room. Ida handed it over." }
+  vp.VP-IDA-1:            { ru: "Комната Иды", en: "Ida's room" }
+  loc.ida:                { ru: "Комната Иды", en: "Ida's room" }
+  exit.to_ida:            { ru: "В комнату Иды", en: "Into Ida's room" }
+  end.zone.LOC-IDA:       { ru: "комната Иды", en: "Ida's room" }
+  slice.06.title:         { ru: "После обеда: комната Иды", en: "After lunch: Ida's room" }
+  pz.title.PZ-IDA-01:     { ru: "Рабочий каталог", en: "The working catalogue" }
+  pz.title.PZ-IDA-02:     { ru: "Письма из каталога", en: "Letters from the catalogue" }
+  pz.title.PZ-WORK-05:    { ru: "Шкаф чертежей", en: "The plan cabinet" }
+  pz.title.PZ-WORK-05-S3: { ru: "Световой стол", en: "The light table" }
+  pz.title.PZ-IDA-03:     { ru: "Калька на окне", en: "The tracing in the window" }
+  pz.title.PZ-CASE-03:    { ru: "Кто такая Ида", en: "Who is Ida?" }
+  cu.open.PZ-IDA-01:      { ru: "Заполнить таблицу", en: "Fill in the table" }
+  cu.open.PZ-IDA-02:      { ru: "Сложить письма", en: "Piece the letters together" }
+  cu.open.PZ-WORK-05:     { ru: "К шкафу", en: "To the cabinet" }
+  cu.open.PZ-WORK-05-S3:  { ru: "К световому столу", en: "To the light table" }
+  cu.open.PZ-IDA-03:      { ru: "Приложить фрагмент", en: "Lay the fragment over it" }
+  pz.ida01.col.automaton: { ru: "Автомат", en: "Automaton" }
+  pz.ida01.col.year:      { ru: "Год", en: "Year" }
+  pz.ida01.col.mech:      { ru: "Механизм", en: "Mechanism" }
+  pz.ida01.col.drawer:    { ru: "Ящик", en: "Drawer" }
+  pz.ida01.facts:         { ru: "Записи", en: "Notes" }
+  pz.ida01.facts_count:   { ru: "Прочитано записей: {n}", en: "Notes read: {n}" }
+  pz.ida01.fix:           { ru: "Закрепить", en: "Fix in place" }
+  pz.work05.open:         { ru: "Открыть", en: "Open" }
+  pz.work05.clip:         { ru: "Скрепить", en: "Clip together" }
+  pz.ida03.check:         { ru: "Сверить", en: "Compare" }
+  pz.common.rotate:       { ru: "Повернуть", en: "Rotate" }
+  pz.common.flip:         { ru: "Перевернуть", en: "Flip over" }
+  auto.gatekeeper:        { ru: "Привратник", en: "The Doorman" }
+  auto.musician:          { ru: "Музыкант", en: "The Musician" }
+  auto.bird:              { ru: "Щегол", en: "The Goldfinch" }
+  auto.scribe:            { ru: "Писарь", en: "The Scribe" }
+  auto.ropewalker:        { ru: "Канатоходец", en: "The Tightrope Walker" }
+  mech.cam:               { ru: "кулачковый вал", en: "camshaft" }
+  mech.pin_cylinder:      { ru: "штифтовый валик", en: "pinned cylinder" }
+  mech.escapement:        { ru: "анкерный спуск", en: "anchor escapement" }
+  mech.comb:              { ru: "гребёнка", en: "steel comb" }
+  mech.bellows:           { ru: "мехи", en: "bellows" }
+  topic.martha.ida_room:  { ru: "Комната Иды", en: "Ida's room" }
+  topic.martha.tray:      { ru: "Лоток", en: "The tray" }
+  topic.martha.ida_who:   { ru: "Кто она?", en: "Who is she?" }
+  topic.ida.catalogue:    { ru: "Каталог", en: "The catalogue" }
+  topic.ida.brooch:       { ru: "Брошь", en: "The brooch" }
+  topic.ida.workshop:     { ru: "Мастерская", en: "The workshop" }
+  UI-END6-01:             { ru: "Конец зоны 6", en: "End of zone 6" }
+  UI-END6-02:             { ru: "День второй, вечер — следующая зона", en: "Day two, evening — next zone" }
+  UI-END6-03:             { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END6-04:             { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }

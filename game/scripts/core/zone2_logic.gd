@@ -248,6 +248,9 @@ static func update(st: GameState, from: String = "") -> Dictionary:
 	var z5 := Zone5.update(st)          # zone 5: Q-STATUES closes, what the column held (MAZE-02)
 	out["given"].append_array(z5["given"])
 	out["lines"].append_array(z5["lines"])
+	var z6 := Zone6.update(st)          # zone 6: П25 → Ida's room; what Clara adds after the letters and the window
+	out["given"].append_array(z6["given"])
+	out["lines"].append_array(z6["lines"])
 	return out
 
 

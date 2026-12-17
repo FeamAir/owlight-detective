@@ -1,0 +1,98 @@
+# Зона 6 «После обеда: комната Иды» — docs/levels/slice-06-spec.md v0.3, 2, 11.1; тексты slice-06-texts.md v0.1.
+# Игра непрерывная: обед зоны 5 передаёт управление сюда — экрана «Конец зоны 5» больше нет
+#   (scripts/core/zone6_logic.gd Zone6.enter): холл днём, часы на часе, Марта у лестницы с ведром и ключами — разговор без
+#   выбора (npcs.yaml AFTN, DLG-AFTN-001…005), G-20, автосохранение.
+# engine: события зоны (events) data_build складывает с world/events.yaml (tools/zone6_data.py extend_load).
+slice:
+  id: SLICE-06
+  title_key: slice.06.title
+  continues_from: SLICE-05
+  enter:
+    events: [EV-ZONE6-ENTER]
+    to: VP-HALL-1
+    dialog: AFTN                 # Марта в холле (martha_hall_keys): разговор без выбора открывается сам
+    goal: [G-20]
+    autosave: true
+    from: SLICE-05
+    light: day
+    clock: 13
+  locations: [LOC-IDA]
+  viewpoints_new: [VP-IDA-1]
+  gates:
+    - { id: GT-P25, by: EV-P25, opens: [VP-GAL-1, VP-IDA-1] }      # Марта отпирает; дверь остаётся открытой до конца зоны
+  boundary_doors: [HS-GAL-NURSDOOR, HS-GAL-HATCH, HS-CONS-OUTDOOR, HS-LIV-SALON, HS-KIT-CELLAR,
+                   HS-PIER-SHED, HS-WORK-AUTOMATON]                  # HS-GAL-IDADOOR и HS-WORK-CABINET открыты в зоне 6
+  forks: [ { id: F-III-1, any_of: [PZ-IDA-02, PZ-CHAP-04] } ]      # CHAP-04 — узел зоны 5, доступен и здесь
+  # Новое для каркаса программиста 2 (blockout_zone6.gd): до рендера — предупреждения data_build, не ошибки.
+  items_new: [IT-FEATHER-3, IT-BLUEPRINT-FRAG, IT-PUNCH-CARD, IT-PHONO-CRANK]
+  anchors_new: [NPC-HALL-MARTHA-KEYS, NPC-GAL-MARTHA, NPC-IDA-MARTHA, NPC-LIB-IDA]
+  # Марта (7.1): путь — npcs.yaml MARTHA placements hall6 → gal6 → ida6 → kitchen6. Уход из комнаты Иды — первый выход
+  #   Клары с VP-IDA-1: реплика DLG-IDAM6-010, флаг seen.z6_martha_left (Zone6.on_exit).
+  martha_leaves: { from: VP-IDA-1, line: DLG-IDAM6-010, flag: seen.z6_martha_left, requires: gate.GT-P25 }
+  # Признание (7.2, B8): вход на VP-LIB-1 после CASE-03 — сцена без выбора в рамке диалога; DLG-IDAC-021 — только если
+  #   звучала DLG-IDAR-040 (фото на тумбочке). С этой сцены фамилия Иды разрешена (forbidden_words.yaml allow).
+  confession:
+    event: EV-IDA-CONF
+    requires: [solved.PZ-CASE-03]
+    enter: VP-LIB-1
+    npc: IDA
+    lines: [DLG-IDAC-001, DLG-IDAC-002, DLG-IDAC-003, DLG-IDAC-004, DLG-IDAC-005, DLG-IDAC-006, DLG-IDAC-007,
+            DLG-IDAC-008, DLG-IDAC-009, DLG-IDAC-009-B, DLG-IDAC-010, DLG-IDAC-011, DLG-IDAC-012, DLG-IDAC-013,
+            DLG-IDAC-014, DLG-IDAC-015, DLG-IDAC-016, DLG-IDAC-017, DLG-IDAC-018, DLG-IDAC-019, DLG-IDAC-020,
+            DLG-IDAC-021, DLG-IDAC-022, DLG-IDAC-023, DLG-IDAC-024, DLG-IDAC-025]
+    conditional_lines: [ { line: DLG-IDAC-021, if_heard: DLG-IDAR-040 } ]
+    gives: [IT-PUNCH-CARD, IT-PHONO-CRANK, Q-PUNCH-CARD]
+    closes: [CL-CARD-SLOT]          # карточка «Улики» зачёркнута: перфокарта нашлась (nb: closed.CL-CARD-SLOT)
+    set: [seen.z6_card_found]
+  # Конец (2.2 п. 8): сразу после признания — мысль Клары DLG-END6-001 и экран «Конец зоны 6».
+  end:
+    event: EV-ZONE6-END
+    requires: { all_of: [EV-IDA-CONF] }
+    trigger: { after: EV-IDA-CONF }
+    lines: [DLG-END6-001]
+    screen: { title: UI-END6-01, sub: UI-END6-02, stats: [UI-END6-03, UI-END6-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    puzzles_counted: [PZ-IDA-01, PZ-IDA-02, PZ-WORK-05, PZ-IDA-03, PZ-CASE-03]
+    stats_total: 5
+    clues_counted: [CL-GEAR-TRAY, CL-CABINET-DRAWER, CL-GRANDMA, CL-SAME-DESIGN, CL-IDA-TRACING-OLD, CL-CASE03]
+    next_slice: SLICE-07
+  # Часы холла (2.1): весь вход и вся зона — час дня.
+  clock: [ { hour: 13, when: ev.EV-ZONE6-ENTER } ]
+  fronts: { max: 2, count_by: room, scope: zone }
+  # Слои (11.1 layers): рисует программист 2 (patch_layers.yaml); условия показа — здесь, до рендера движок их не ждёт.
+  layers:
+    - { id: idadoor_open, at: VP-GAL-1, after: gate.GT-P25 }
+    - { id: ida_table_filled, at: VP-IDA-1, after: solved.PZ-IDA-01 }
+    - { id: cabinet_drawer_open, at: VP-WORK-1, after: seen.z6_work05_stage2, value: PZ-IDA-01.answer_drawer }
+    - { id: lighttable_sheets, at: VP-WORK-1, after: solved.PZ-WORK-05, until: has.IT-BLUEPRINT-FRAG }
+    - { id: clock_13, at: VP-HALL-1, during: ev.EV-ZONE6-ENTER }
+  debug:
+    # «Тест: начать с зоны»: зона 6 — после обеда: решены все обязательные головоломки зон 1–5 (CHAP-04 — нет: ветка
+    #   Ф-III-1 «доска часовни» проходится и в зоне 6), бонусы не решены
+    start_points:
+      - &z6 { id: z6_enter, vp: VP-HALL-1, label_key: debug.sp.z6_enter,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-LIV-01, PZ-DIN-01, PZ-LIV-02,
+                   PZ-KIT-01, PZ-CASE-01, PZ-HALL-01, PZ-LIB-04, PZ-LIB-01, PZ-LIB-02, PZ-GAL-01, PZ-LIB-03, PZ-BIL-01,
+                   PZ-STUDY-04, EV-P22, PZ-JUL-01, EV-JCONF, EV-SUPPER-BELL, EV-P23, PZ-CONS-01, PZ-CONS-02,
+                   PZ-DOC-01, PZ-GAL-02, PZ-MAZE-01, PZ-CASE-02, EV-NIGHT1,
+                   PZ-WORK-01, PZ-WORK-02, PZ-WORK-03, PZ-WORK-06, PZ-MAZE-02, PZ-MAZE-03, PZ-CHAP-01, PZ-CHAP-02,
+                   PZ-CHAP-03, EV-IDA-MAZE, EV-ZONE5-END],
+          events: [EV-ZONE2-ENTER, EV-MARTA-KITCHEN, EV-STUDY-OPEN, EV-P21-READY, EV-P21, EV-ZONE2-END, EV-ZONE3-ENTER,
+                   EV-EVENING-1, EV-P22, EV-JCONF, EV-SUPPER-BELL, EV-ZONE3-END, EV-ZONE4-ENTER, EV-SUPPER,
+                   EV-AFTER-SUPPER, EV-P23, EV-NIGHT1, EV-ZONE4-END, EV-ZONE5-ENTER, EV-MORNING2, EV-IDA-MAZE, EV-LUNCH,
+                   EV-ZONE5-END],
+          flags: [seen.z5_gnomon_set, seen.z5_statues_done, line.DLG-IDAM-004, line.DLG-IDAM-006],
+          give: [IT-SEDIMENT-JAR, IT-IOU, IT-MONEY, IT-FEATHER-2, CL-SIGNS-1, CL-SIGNS-2, CL-PLANS-FR,
+                 CL-SAFE-EMPTY, CL-JULIAN-0030, CL-STUDY-SLAM, CL-SEDIMENT, CL-BELL, CL-BED, CL-GAL-DATES, CL-SAFE-CODE,
+                 CL-SHELF-NO, CL-WORKSHOP-SIGNS, CL-HALL-DIAL, CL-DOC-SLEEP, CL-BAG-HALL, CL-DROPS-SHORT,
+                 CL-MAZE-LEGEND, GT-P16, GT-P18, GT-P20, GT-P21, GT-P22, GT-P08, GT-P11, GT-P23, GT-MAZE,
+                 DOC-JUL-DEBTS, DOC-PATH-002, DOC-CLIP-004, Q-GNOMON, Q-STATUES, Q-CHAPEL,
+                 CL-GEARS-TAKEN, CL-CARD-SLOT, Q-CABINET, Q-AUTOMATON, DOC-WORK-NOTE, DOC-CHAP-BOARD] }
+    test_starts:
+      - { <<: *z6, label_key: debug.test.z6_enter }
+
+events:
+  - { id: EV-ZONE6-ENTER, kind: sequence }     # вход в зону 6 (Zone6.enter): холл, час дня, Марта (AFTN), G-20, автосохранение
+  - { id: EV-P25,         kind: npc }          # Марта отпирает дверь Иды (npcs.yaml P25.farewell) → GT-P25
+  - { id: EV-IDA-CONF,    kind: scene }        # признание Иды в библиотеке после CASE-03 (DLG-IDAC-001…025)
+  - { id: EV-ZONE6-END,   kind: zone_end }     # после признания — экран «Конец зоны 6»

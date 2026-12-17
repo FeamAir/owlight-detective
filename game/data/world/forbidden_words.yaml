@@ -4,7 +4,9 @@
 # Проверка (tools/zone5_data.py check_forbidden): регулярные выражения Python re, IGNORECASE | UNICODE, по каждому
 #   полю отдельно (text_ru / text_en реплики, ru / en строки интерфейса — документы, снимки, «Люди», карточки
 #   блокнота хранятся строками), не по карточке целиком (texts 13.4).
-# allow: ID реплик и ключи строк, которым правило не применяется (признание Иды и всё после него; пока пусто, 13.2).
+# allow: ID реплик и ключи строк, которым правило не применяется (признание Иды и всё после него, 13.2). Шаблоны —
+#   как в shell («pz.case03.*»). Зона 6: docs/levels/slice-06-texts.md 14.3 (белый список), slice-06-spec 11.2 п. 8.
+# keys: правила только для отдельных полей (slice-06-texts.md 14.2 п. 2–3): keys — шаблоны ID / ключей, any — как выше.
 forbidden:
   # 13.1 — запрещено в любом поле
   any:
@@ -27,4 +29,16 @@ forbidden:
     - { lang: en, a: "\\bIda('s)?\\b", b: 'Veld\w*|grandfather\w*|grandmother\w*|granddaughter\w*|grandpa\w*|grandma\w*|grandchild\w*' }
     - { lang: ru, a: 'Вельд\w*', b: 'каталог\w*' }       # 5: «каталог Вельда» — каталог ведёт Ида
     - { lang: en, a: 'Veld\w*', b: 'catalogu?e\w*' }
-  allow: []
+    # 13.2 п. 6, зона 6 (slice-06-texts.md 14.2 п. 3): «Берта» — только после признания (сейчас нигде)
+    - { lang: ru, a: '\bБерт\w*', b: '.' }
+    - { lang: en, a: '\bBerth\w*', b: '.' }
+  # slice-06-texts.md 14.2 п. 2: в письмах и черновике Иды — ни имени Иды, ни фамилии, ни имени деда
+  keys:
+    - keys: ['doc.ida.letter*', 'doc.ida.draft']
+      any:
+        ru: ['\bИд(а|ы|е|у|ой)\b', 'Вельд\w*', 'Оскар\w*']
+        en: ['\bIda\b', 'Veld\w*', 'Oscar\w*']
+  # slice-06-texts.md 14.3: доска CASE-03 — это и есть вывод; признание и всё, что открывается с EV-IDA-CONF
+  allow: ['pz.case03.*', card.cl_case03, 'nb.clue.cl_case03.*', LOGIC-CASE-03, 'REACT-CASE03-*', 'DLG-IDAC-*',
+          'DLG-END6-*', 'UI-END6-*', fact.ida.weld, people.ida.full, fact.night.ida_workshop, nb.casepage.zone6,
+          item.punch_card.desc, item.phono_crank.desc]

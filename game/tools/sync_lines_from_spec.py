@@ -18,6 +18,7 @@ Zone 3: docs/levels/slice-03-texts.md the same way → game/data/lines/lines_zon
         (IDs and keys that zones 1–2 already own are skipped and reported if the text differs).
 Zone 4: docs/levels/slice-04-texts.md («## 1. Ужин» … «## 13. Строки интерфейса») → lines_zone4.yaml,
         strings_zone4.yaml (zones 1–3 own their IDs and keys). First run: `--zone 4`; after that «all» includes it.
+Zone 5 / 6: slice-05-texts.md, slice-06-texts.md the same way (zone 6: «## 1. Вход» … «## 11. Строки интерфейса»).
 
 Usage:
     python3 game/tools/sync_lines_from_spec.py            # rewrite the YAML
@@ -48,7 +49,7 @@ FIELD_ORDER = ("line_id", "speaker_id", "emotion", "style", "status", "params",
                "template_ru", "template_en", "text_ru", "text_en", "audio_ru", "audio_en", "note")
 SPEAKERS = {"МАРТА": "MARTHA", "ВЕРОНИКА": "VERONICA", "ФЕЛИКС": "FELIX", "ЮЛИАН": "JULIAN", "КЛАРА": "CLARA",
             "ТАРН": "TARN", "ГОЛОС ЗА ДВЕРЬЮ": "IDA", "ДОКТОР": "DOCTOR", "ИДА": "IDA"}
-EMOTIONS = ("calm", "thoughtful", "surprised", "neutral", "guarded", "upset", "smile", "angry")
+EMOTIONS = ("calm", "thoughtful", "surprised", "neutral", "guarded", "upset", "smile", "angry", "sad")
 HEADER = """\
 # Все реплики, мысли, подсказки, показ логики и реакции на ошибку (решение №11).
 # Поля: line_id, speaker_id, emotion, style (speech / thought / letter), status, text_ru, text_en, audio_ru, audio_en.
@@ -436,6 +437,12 @@ STRINGS5 = ROOT / "game" / "data" / "ui" / "strings_zone5.yaml"
 HEADER5 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I»", "зоны 5 «Утро дня 2: мастерская, солнечные часы, часовня»") \
     .replace("slice-02-texts.md", "slice-05-texts.md")
 HEADER_S5 = HEADER_S2.replace("зоны 2", "зоны 5").replace("slice-02-texts.md", "slice-05-texts.md")
+TEXTS6 = ROOT / "docs" / "levels" / "slice-06-texts.md"
+LINES6 = ROOT / "game" / "data" / "lines" / "lines_zone6.yaml"
+STRINGS6 = ROOT / "game" / "data" / "ui" / "strings_zone6.yaml"
+HEADER6 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I»", "зоны 6 «День 2 после обеда: комната Иды, шкаф чертежей, признание»") \
+    .replace("slice-02-texts.md", "slice-06-texts.md")
+HEADER_S6 = HEADER_S2.replace("зоны 2", "зоны 6").replace("slice-02-texts.md", "slice-06-texts.md")
 
 # Zone n ≥ 3: texts file, the body with the line tables (from the first section to «## 13. Строки интерфейса»),
 # output files, headers. The earlier zones' files own their IDs and keys (a repeat is skipped and reported).
@@ -447,6 +454,9 @@ LATER_ZONES = {
     # zone 5: the line tables end at «## 10. Строки интерфейса» (texts v0.1)
     "5": {"texts": TEXTS5, "first": "## 1. Утро", "end": "## 10. Строки интерфейса", "lines": LINES5,
           "strings": STRINGS5, "header": HEADER5, "header_s": HEADER_S5, "title": "slice-05-texts"},
+    # zone 6: the line tables are sections 1–10, «## 11. Строки интерфейса» ends them (texts v0.1, 0 «Программисту»)
+    "6": {"texts": TEXTS6, "first": "## 1. Вход", "end": "## 11. Строки интерфейса", "lines": LINES6,
+          "strings": STRINGS6, "header": HEADER6, "header_s": HEADER_S6, "title": "slice-06-texts"},
 }
 
 
@@ -583,11 +593,12 @@ def canon_line_ids() -> set[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--zone", choices=("1", "2", "3", "4", "5", "all"), default="all")
+    ap.add_argument("--zone", choices=("1", "2", "3", "4", "5", "6", "all"), default="all")
     args = ap.parse_args()
     # «all» = zones 1–3, and zone 4 only once lines_zone4.yaml exists: the first zone-4 run is an explicit
     # `--zone 4`, after the level designer's spec v0.3 (coordinator, 11.12)
-    zones = ({"1", "2", "3"} | ({"4"} if LINES4.exists() else set()) | ({"5"} if LINES5.exists() else set())) \
+    zones = ({"1", "2", "3"} | ({"4"} if LINES4.exists() else set()) | ({"5"} if LINES5.exists() else set())
+              | ({"6"} if LINES6.exists() else set())) \
         if args.zone == "all" else {args.zone}
     early = zones - set(LATER_ZONES)
     rc = sync_lines(early, args.dry_run) if early else 0

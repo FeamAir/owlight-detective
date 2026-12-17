@@ -44,12 +44,28 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
   - { id: NPC-BIL-JULIAN,  vp: VP-BIL-1,  target: { yaw: 344.2, pitch: -6.4, size_deg: 15.4 }, note: "у СЗ угла стола (после П22)" }
   # --- зона 4 (slice-04-spec 5.5, 7.1): доктор в кресле у камина гостиной (−11,0; −79,4), 3,2 м, сидит
   - { id: NPC-LIV-CORD,    vp: VP-LIV-1,  target: { yaw: 235, pitch: -8, size_deg: 21 }, note: "кресло у камина, после ужина" }
+  # --- зона 6 (slice-06-spec 5.1, 5.3, 7.1): расчёт от точек каркаса (heading GAL-1, LIB-1 — 270°, IDA-1 — 45°);
+  #   спрайты — с рендером programmer 2 (blockout_zone6.gd); до него — силуэт по target (slice_06.yaml anchors_new)
+  - { id: NPC-HALL-MARTHA-KEYS, vp: VP-HALL-1, target: { yaw: 71.2, pitch: -15.9, size_deg: 34 },
+      note: "martha_hall_keys (2,5; −75,45), 2,6 м — у лестницы с ведром и ключами, только разговор входа (AFTN)" }
+  - { id: NPC-GAL-MARTHA,  vp: VP-GAL-1,  target: { yaw: 139.4, pitch: -7.7, size_deg: 16.5 },
+      note: "martha_gal (3,6; −82,2), 5,5 м — перед дверью Иды (HS-GAL-IDADOOR): касание и двери, и Марты открывает П25" }
+  - { id: NPC-IDA-MARTHA,  vp: VP-IDA-1,  target: { yaw: 206.6, pitch: -9.7, size_deg: 20.5 },
+      note: "martha_ida (5,6; −79,6), азимут ~252°, 4,4 м — у умывальника; между выходом (246) и креслом (HS-IDA-SEWING 100)" }
+  - { id: NPC-LIB-IDA,     vp: VP-LIB-1,  target: { yaw: 140.5, pitch: -9.5, size_deg: 16 },
+      note: "ida_lib (14,0; −82,4), 4,4 м, сидит за столом у окна; между HS-LIB-CASES-N (до 127,5) и HS-LIB-CASES-E (от 161)" }
 
 npcs:
   - id: MARTHA
     speaker: MARTHA
     figure: fig_martha                 # фигура из примитивов в 3D-макете: седой пучок, шаль, связка ключей; без лица
     placements:
+      # зона 6 (slice-06-spec 7.1): холл (разговор без выбора AFTN, открывает Zone6 на входе) → у двери Иды до П25 →
+      #   в комнате Иды до первого выхода Клары (Zone6.on_exit, DLG-IDAM6-010) → на кухне до конца зоны
+      - { id: hall6, anchor: NPC-HALL-MARTHA-KEYS, dialog: AFTN, when: [ev.EV-ZONE6-ENTER, {not_flag: line.DLG-AFTN-005}] }
+      - { id: gal6, anchor: NPC-GAL-MARTHA, dialog: P25, when: [ev.EV-ZONE6-ENTER, {not_flag: gate.GT-P25}] }
+      - { id: ida6, anchor: NPC-IDA-MARTHA, dialog: IDAMARTHA, when: [gate.GT-P25, {not_flag: seen.z6_martha_left}] }
+      - { id: kitchen6, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-ZONE6-ENTER }
       # зона 5 (slice-05-spec 7.1): утром — на кухне у плиты; когда WORK-03, WORK-06 и сцена с Идой — в холле (обед)
       - { id: hall_end5, anchor: NPC-HALL-MARTHA, dialog: END5,
           when: [ev.EV-ZONE5-ENTER, ev.EV-IDA-MAZE, solved.PZ-WORK-03, solved.PZ-WORK-06] }
@@ -113,7 +129,9 @@ npcs:
   - id: IDA
     speaker: IDA
     figure: fig_ida
-    placements: []
+    placements:
+      # зона 6 (slice-06-spec 7.1): в библиотеке за столом у окна — до конца зоны (сцена признания — там же)
+      - { id: lib6, anchor: NPC-LIB-IDA, dialog: IDALIB, when: [ev.EV-ZONE6-ENTER, {not_flag: ev.EV-ZONE6-END}] }
     patches:                           # спрайт без касания (people_sprites ida_maze, tap: false) — как машина Марты
       - { vp: VP-MAZE-C, id: ida_maze_scene, sprite: ida_maze, when: [seen.z5_ida_here, {not_flag: ev.EV-IDA-MAZE}] }
     priority: 0
@@ -382,6 +400,35 @@ dialogs:
     intro: [DLG-LUNCH-001]
     farewell: { label: ui.next, lines: [], on_end: { event: EV-LUNCH } }
 
+  # --- зона 6 (slice-06-spec 7.2; тексты 1, 2, 4). Ни одна загадка не требует темы (11.2 п. 11).
+  - id: AFTN                           # холл после обеда: без выбора, открывается сам на входе (Zone6.enter)
+    participants: [MARTHA, CLARA]
+    intro: [DLG-AFTN-001, DLG-AFTN-002, DLG-AFTN-003, DLG-AFTN-004, DLG-AFTN-005]
+    farewell: { label: ui.next, lines: [] }
+
+  - id: P25                            # дверь Иды: Марта отпирает своим ключом (П25) → GT-P25
+    participants: [MARTHA, CLARA]
+    intro: [DLG-IDADOOR-Z6, DLG-P25-001, DLG-P25-002]
+    farewell: { label: ui.next, lines: [], on_end: { event: EV-P25 } }
+
+  - id: IDAMARTHA                      # Марта убирает в комнате Иды
+    participants: [MARTHA, CLARA]
+    topics:
+      - { id: MARTHA.ida_room, label: topic.martha.ida_room, lines: [DLG-IDAM6-001, DLG-IDAM6-002] }
+      - { id: MARTHA.tray, label: topic.martha.tray, when: seen.hs.HS-IDA-CHEST, lines: [DLG-IDAM6-003, DLG-IDAM6-004] }
+      - { id: MARTHA.ida_who, label: topic.martha.ida_who, lines: [DLG-IDAM6-005, DLG-IDAM6-006] }
+    farewell: { label: topic.martha.bye, lines: [] }
+
+  - id: IDALIB                         # Ида в библиотеке до доски: вежливо и коротко
+    participants: [IDA, CLARA]
+    intro: [DLG-IDAL-001]
+    topics:
+      - { id: IDAL.catalogue, label: topic.ida.catalogue, lines: [DLG-IDAL-010, DLG-IDAL-011] }
+      - { id: IDAL.brooch, label: topic.ida.brooch, when: ev.EV-IDA-MAZE, lines: [DLG-IDAL-020, DLG-IDAL-021] }
+      - { id: IDAL.workshop, label: topic.ida.workshop, when: solved.PZ-WORK-05,
+          lines: [DLG-IDAL-030, DLG-IDAL-031, DLG-IDAL-032] }
+    farewell: { label: topic.veronica.bye, lines: [] }
+
 voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)
   - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C],
       # v2.0 (spec 5.11 v2): on hard, after the first touch, the theory through the door (dialog BILJDOOR)
@@ -397,3 +444,4 @@ events:   # engine: v1.4 — события разговоров (флаги ev.
   - { id: EV-P23, by: LIVCORD.topics.CORD.sediment }  # зона 4
   - { id: EV-NIGHT1, by: END4.farewell }                # зона 4
   - { id: EV-LUNCH, by: END5.farewell }                 # зона 5
+  - { id: EV-P25, by: P25.farewell }                    # зона 6

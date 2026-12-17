@@ -1,0 +1,1106 @@
+# Реплики зоны 6 «День 2 после обеда: комната Иды, шкаф чертежей, признание». GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-06-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-AFTN-001
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Ну вот и пообедали. Хоть кто-то в этом доме ест вовремя.
+    text_en: Well, that's lunch done. At least someone in this house eats on time.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-AFTN-002
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Барышня Ида после обеда спустилась в библиотеку. Книги описывает.
+    text_en: Miss Ida went down to the library after lunch. Cataloguing the books.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-AFTN-003
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: А я наверх — убирать у неё. Пойдёте со мной — отопру.
+    text_en: And I'm off upstairs to do her room. Come with me and I'll unlock it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-AFTN-004
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Пойду. Ничего не трону без нужды.
+    text_en: I'll come. I won't touch anything I don't need to.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-AFTN-005
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Я у её двери подожду. Только не мешкайте — вода стынет.
+    text_en: I'll wait at her door. Don't dawdle, mind — the water's getting cold.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDADOOR-Z6
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Заперто. Ида внизу, а ключ — у Марты.
+    text_en: Locked. Ida's downstairs, and Martha has the key.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P25-001
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Сейчас… Вот. Только бумаги её не перекладывайте — барышня аккуратная.
+    text_en: Just a moment… There. Only don't shift her papers about — she's a tidy one.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P25-002
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Посмотрю и положу как было.
+    text_en: I'll look and put things back as they were.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM6-001
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Ида не будет против, что я здесь?
+    text_en: Won't Ida mind my being here?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM6-002
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Она сама просила прибрать, пока её нет. Я пыль вытру, а вы смотрите, раз надо.
+    text_en: She asked me to tidy while she's out. I'll do the dusting, and you look, if you must.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM6-003
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Лоток с шестернями — откуда он у неё?
+    text_en: The tray of gears — how does she come to have it?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM6-004
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Хозяин дал, в начале месяца. Сам нёс по лестнице, мне не доверил. "Пусть опишет каждую шестерёнку".
+    text_en: The master gave it her, early this month. Carried it up the stairs himself, wouldn't trust me with it. 'Let her describe every gear.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM6-005
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Кто она, Марта? Откуда?
+    text_en: Who is she, Martha? Where's she from?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM6-006
+    speaker_id: MARTHA
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Приехала в сентябре. Хозяин сам позвал, письмом. Фамилию говорили раз, при знакомстве, — не запомнила. Барышня Ида, и всё.
+    text_en: She came in September. The master invited her himself, by letter. Her surname was said once, when she arrived — I didn't keep it. Miss Ida, and that's that.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAM6-010
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Я потом закончу. Дверь не запираю — барышня просила проветрить.
+    text_en: I'll finish later. I'm not locking the door — she asked for the room to be aired.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Комната человека, который работает. Бумага, карточки, всё по местам. Своего — почти ничего.
+    text_en: The room of someone who works. Paper, cards, everything in its place. Almost nothing of her own.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'Каталог Тарна: по карточке на каждый автомат, и в каждой чего-то нет. Сводную таблицу Ида начала — и бросила.'
+    text_en: 'Tarn''s catalogue: a card for every automaton, and something missing from each. Ida started a summary table — and abandoned it.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-011
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Год, механизм, ящик — у каждого автомата. И где-то среди них — 1901-й.
+    text_en: Year, mechanism, drawer — for every automaton. And somewhere among them, 1901.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-012
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Щегол, 1901 год. Ида сидела над этим месяц — и не свела. А свела бы — без кода колец ящик всё равно не открыть.
+    text_en: The Goldfinch, 1901. Ida sat over this for a month and never finished it. And if she had — without the ring code, the drawer still wouldn't open.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-020
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Обрывки старых писем. А с ними — клочки другой бумаги.
+    text_en: Scraps of old letters. And mixed in with them — bits of a different paper.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-021
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Старая шкатулка для шитья. Среди ниток — ещё обрывки той же бумаги.
+    text_en: An old sewing box. Among the threads — more scraps of the same paper.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-021-E
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Старая шкатулка для шитья. Нитки, напёрсток. Бережно хранят.
+    text_en: An old sewing box. Threads, a thimble. Kept with care.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-022
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Маятник в квадрате — "дедова метка". И брошь отдала та, кто писала. "Моей девочке".
+    text_en: A pendulum in a square — 'your grandfather's mark'. And the brooch was given by the one who wrote. 'My dear girl.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-023
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тот же знак, что у Вельда на снимке 1901 года.
+    text_en: The same sign Veld wears in the 1901 photograph.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-030
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Кальки на стекле. На одной — колёса, рычаги, а в углу — маятник в квадрате.
+    text_en: Tracings on the glass. On one — wheels, levers, and in the corner a pendulum in a square.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-031
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На просвет — как на столе в мастерской.
+    text_en: Against the light — just like on the workshop table.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-032
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Калька старая — и снята не со шкафа. Шкаф запирал код, а станок выдал его только сегодня.
+    text_en: The tracing is old — and it wasn't taken from the cabinet. The cabinet was locked by a code the machine gave out only today.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-032-B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Значит, был другой лист. И давно.
+    text_en: So there was another sheet. Long ago.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-040
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: 'Выцветший снимок: человек у верстака. Лица не разобрать.'
+    text_en: 'A faded photograph: a man at a workbench. The face can''t be made out.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-041
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Рабочая тетрадь. Мелкий почерк, всё по делу — ни слова о себе.
+    text_en: A working notebook. Small handwriting, all business — not a word about herself.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-041-H
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Рабочая тетрадь. Ни слова о себе — зато со слов Тарна кое-что к таблице.
+    text_en: A working notebook. Not a word about herself — but a few things for the table, in Tarn's words.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-050
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Вот где шестерни привратника. Разложены по гнёздам и описаны. На бирке — рука Тарна.
+    text_en: So this is where the doorman's gears went. Laid out in their slots and described. The tag is in Tarn's hand.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAR-051
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Не украла — ей дали. Но описывала она, кажется, не только шестерни.
+    text_en: She didn't steal them — she was given them. But it seems gears weren't all she was describing.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAL-001
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест. Простите, я работаю.
+    text_en: Miss West. Excuse me, I'm working.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAL-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Что вы описываете?
+    text_en: What are you cataloguing?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAL-011
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Книги. Потом автоматы. Господин Тарн просил — по карточке на каждый.
+    text_en: The books. Then the automata. Mr Tarn asked for a card for each one.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAL-020
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Ваша брошь. Утром вы её прикрыли.
+    text_en: Your brooch. This morning you covered it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAL-021
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Это просто брошь. Простите.
+    text_en: It's just a brooch. I'm sorry.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAL-030
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Вы бывали в мастерской?
+    text_en: Have you been in the workshop?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAL-031
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: С господином Тарном. Днём.
+    text_en: With Mr Tarn. In the daytime.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAL-032
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Похоже на правду. Только не на всю.
+    text_en: It sounds true. Just not the whole truth.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-100
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Тот ящик, что отмечен на сетке. Ряды — сверху, места — слева, как стою.
+    text_en: The drawer marked on the grid. Rows from the top, places from the left, as I stand.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-110
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Ящик поддался. Две кальки — и перо.
+    text_en: The drawer gives. Two tracings — and a feather.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-111
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Перо третье — шестерня. Теперь все по порядку.
+    text_en: The third feather — a gear. Now they're all in order.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-112
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: По отдельности — обрывки. Главное, видно, только на просвет.
+    text_en: Apart, they're just scraps. What matters shows only against the light, it seems.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-120
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Сова и маятник — рядом, на одном листе.
+    text_en: The owl and the pendulum — side by side, on one sheet.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE03-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Надо поговорить с ней. Она в библиотеке.
+    text_en: I need to talk to her. She's in the library.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-001
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Лист из шкафа Тарна. 1901 год.
+    text_en: A sheet from Tarn's cabinet. 1901.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-002
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Сова и маятник… рядом.
+    text_en: The owl and the pendulum… together.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-003
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Маятник в квадрате — на вашей броши. И на кальке у вас на окне.
+    text_en: A pendulum in a square — on your brooch. And on the tracing in your window.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-004
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Не надо дальше. Я скажу сама.
+    text_en: Don't go on. I'll say it myself.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-005
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Меня зовут Ида Вельд. Оскар Вельд — мой дед.
+    text_en: My name is Ida Veld. Oscar Veld was my grandfather.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-006
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Тарн знал, кто вы?
+    text_en: Did Tarn know who you were?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-007
+    speaker_id: IDA
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Не знаю. Он сам позвал меня — описывать коллекцию. Иногда казалось, что знает.
+    text_en: I don't know. He invited me himself — to catalogue the collection. Sometimes it seemed he knew.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-008
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Днём он пускал меня в мастерскую. Знаки двери набирал при мне, не прятался. Я запомнила.
+    text_en: In the daytime he let me into the workshop. He set the door signs in front of me, without hiding them. I remembered.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-009
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: В ту ночь я пришла туда одна, с фонарём. С десяти до одиннадцати.
+    text_en: That night I went there alone, with a lantern. From ten until eleven.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-009-B
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Искала чертежи деда. Шкаф без кода не открылся. Я ушла до дождя.
+    text_en: I was looking for my grandfather's drawings. Without the code the cabinet wouldn't open. I left before the rain.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-010
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Перфокарту я взяла в мастерской той ночью. Вот она.
+    text_en: I took the punched card from the workshop that night. Here it is.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-011
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: И это. Рукоять от фонографа в салоне.
+    text_en: And this. The crank from the phonograph in the music room.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-012
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: На валиках он говорит о деде. Я не хотела, чтобы их слушал кто-то ещё.
+    text_en: On the cylinders he talks about my grandfather. I didn't want anyone else to hear them.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-013
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Зачем вам перфокарта?
+    text_en: Why the punched card?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-014
+    speaker_id: IDA
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Она стояла отдельно от других. Я подумала — вдруг там о деде. Прочесть её я не смогла.
+    text_en: It stood apart from the others. I thought it might be about my grandfather. I couldn't read it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-015
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: А шестерни привратника?
+    text_en: And the doorman's gears?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-016
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Лоток он дал мне сам — описать каждую. Я отнесу его в мастерскую. Сегодня же.
+    text_en: He gave me the tray himself — to describe every one. I'll take it back to the workshop. Today.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-017
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Где Тарн?
+    text_en: Where is Tarn?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-018
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: 'Не знаю. Правда. Утром, когда его не стало, я подумала: из-за меня.'
+    text_en: 'I don''t know. Truly. That morning, when he was gone, I thought: because of me.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-019
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Почему вы молчали?
+    text_en: Why did you keep quiet?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-020
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Кто бы поверил? Чужая девушка с фонарём в мастерской — в ту самую ночь.
+    text_en: Who would have believed me? A stranger with a lantern in the workshop — on that very night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-021
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Снимок у меня на тумбочке — это он. Другой карточки у нас нет.
+    text_en: The photograph on my bedside table — that's him. It's the only one we have.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-022
+    speaker_id: IDA
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: 'Я хотела одного: чтобы рядом с его совой снова стоял дедов маятник.'
+    text_en: 'I wanted only one thing: for my grandfather''s pendulum to stand beside his owl again.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-023
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Две метки на одном листе — это уже не слова. Это доказательство.
+    text_en: Two marks on one sheet — that's no longer just words. That's proof.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-024
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Для кого? Деда нет уже тридцать лет.
+    text_en: Proof for whom? My grandfather has been gone thirty years.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDAC-025
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Перфокарта — от "Полночи". А "Полночь" — в кабинете.
+    text_en: The punched card is Midnight's. And Midnight is in the study.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-END6-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Два мастера — один чертёж. Тарн молчал об этом тридцать лет. А теперь кто-то не даёт ему договорить.
+    text_en: Two masters — one drawing. Tarn kept quiet about it for thirty years. And now someone won't let him finish.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-IDA-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Годы — по разнице, спуск — у того, кто под Писарем. Лист 1901 года — в ящике Щегла.
+    text_en: The years from the gaps, the escapement for whoever sits below the Scribe. The 1901 sheet is in the Goldfinch's drawer.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-IDA-01-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Писарь позже Щегла, и его ящик — над спуском. Значит, 1901 — Щегол.
+    text_en: The Scribe came after the Goldfinch, and his drawer sits above the escapement. So 1901 is the Goldfinch.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-IDA-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пишет женщина, чей муж ставил на листах маятник в квадрате. Брошь с этим знаком она отдала "своей девочке".
+    text_en: The writer is a woman whose husband put a pendulum in a square on his sheets. She gave the brooch with that sign to 'her dear girl'.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-WORK-05
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ящик — по точке на сетке, кольца — по бланку станка, кальки — пока обе метки не станут целыми.
+    text_en: The drawer from the dot on the grid, the rings from the machine's card, the tracings until both marks are whole.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-WORK-05-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ящик — по сетке, кольца — по бланку. А кальки встали сами — метки сошлись.
+    text_en: The drawer from the grid, the rings from the card. And the tracings settled by themselves — the marks came together.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-IDA-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Контур совпал до самой метки: чертёж из шкафа и калька на окне — один механизм.'
+    text_en: 'The outline matches right down to the mark: the cabinet drawing and the tracing on the window are one mechanism.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CASE-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На листе — метки двоих. Калька Иды совпала с ним, а брошь — метка Вельда. Ида — его внучка.
+    text_en: The sheet bears two men's marks. Ida's tracing matches it, and the brooch is Veld's mark. Ida is his granddaughter.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-IDA01-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Эта строка не сходится.
+    text_en: This row doesn't add up.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-IDA01-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    params:
+    - n
+    template_ru: 'Верных строк: {n}.'
+    template_en: 'Correct rows: {n}.'
+    text_ru: 'Верных строк: {n}.'
+    text_en: 'Correct rows: {n}.'
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-IDA01-H
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Неверно.
+    text_en: Wrong.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK05-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это кольцо не щёлкнуло.
+    text_en: That ring didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK05-DRAWER
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кольца сели, а ящик не тот.
+    text_en: The rings have seated, but it's the wrong drawer.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK05-CODE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кольца не сели.
+    text_en: The rings haven't seated.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK05-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не поддаётся.
+    text_en: It won't give.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK05-SHEETS-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Зажим соскользнул. Не сходится.
+    text_en: The clip slips off. It doesn't line up.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-IDA03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не сходится.
+    text_en: It doesn't match.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-IDA03-N2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Колесо легло, а метка — нет.
+    text_en: The wheel lines up, but the mark doesn't.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сюда это не ложится.
+    text_en: That doesn't fit here.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не сходится. Перечитаю абзац.
+    text_en: It doesn't hold together. I'll reread the paragraph.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-IDA01-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Таблица сошлась. Отец-счетовод был бы доволен. Хотя он бы управился быстрее.
+    text_en: The table adds up. My father the bookkeeper would be pleased. Though he'd have done it faster.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-IDA01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Месяц работы — и брошено на середине. Ида боялась ответа?
+    text_en: A month's work — dropped halfway. Was Ida afraid of the answer?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-IDA01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Годы, валики, ящики — я путала всё по очереди. Зато теперь не перепутаю.
+    text_en: Years, cylinders, drawers — I mixed up each in turn. At least I won't again.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-IDA02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Последний клочок лёг на сгиб. Письма целы.
+    text_en: The last scrap settles into its fold. The letters are whole.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-IDA02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Не держи зла". Кто-то всё же держит?'
+    text_en: '''Don''t hold a grudge.'' Is someone holding one all the same?'
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-IDA02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я крутила каждый клочок, как ключ. Бумага терпеливее меня.
+    text_en: I turned every scrap like a key. Paper is more patient than I am.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK05-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Ящик, кольца, кальки — и всё с первого раза. Ну, почти с первого.
+    text_en: Drawer, rings, tracings — all at the first go. Well, nearly the first.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK05-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Две метки на одном листе. Тарн знал, что я до него дойду?
+    text_en: Two marks on one sheet. Did Tarn know I'd get this far?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK05-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я крутила кальки, как карту без компаса. Сначала метки, Клара.
+    text_en: I turned those tracings like a map without a compass. Marks first, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-IDA03-1
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Лист лёг на лист — ни щели. Один механизм.
+    text_en: Sheet over sheet — not a gap. One mechanism.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-IDA03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: У неё та же калька — только старая. Откуда у Иды лист, которого никто не видел?
+    text_en: She has the same tracing — only old. Where did Ida get a sheet no one had seen?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-IDA03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я прикладывала не к тому листу. Глаза быстрее головы.
+    text_en: I kept laying it on the wrong sheet. My eyes are quicker than my head.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE03-1
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сошлось. Ида — внучка Вельда.
+    text_en: It holds. Ida is Veld's granddaughter.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Внучка компаньона — в доме, где тридцать лет молчали о деде. Тарн это и задумал?
+    text_en: His partner's granddaughter — in a house that kept quiet about him for thirty years. Was this what Tarn intended?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я долго не верила собственному отчёту. Теперь верю.
+    text_en: I took a long time to believe my own report. Now I do.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G20-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Марта поднялась наверх, к комнате Иды.
+    text_en: Martha has gone upstairs, to Ida's room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-IDA01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Каталог Иды — у неё на столе.
+    text_en: Ida's catalogue is on her desk.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-IDA01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Таблица брошена на середине. Записи — на карточках.
+    text_en: The table was dropped halfway. The entries are on the cards.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-IDA01-M-FACTS
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не всё записано в каталоге. У Иды в комнате есть и другие записи.
+    text_en: Not everything is in the catalogue. There are other notes in Ida's room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-IDA02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В обложке каталога — старые письма.
+    text_en: There are old letters in the catalogue's cover.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-IDA02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Края рваные, бумага разная.
+    text_en: Torn edges, different papers.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-IDA02-M-SEWING
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кусков не хватает. У Иды есть старая шкатулка.
+    text_en: Pieces are missing. Ida has an old box.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK05-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шкаф чертежей — в мастерской.
+    text_en: The plan cabinet is in the workshop.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK05-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ящик — по таблице Иды, кольца — по бланку станка.
+    text_en: The drawer from Ida's table, the rings from the machine's card.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK05-M-DRAWER
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сначала понять, какой ящик.
+    text_en: First work out which drawer.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK05-S3-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Световой стол в мастерской.
+    text_en: The light table in the workshop.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK05-S3-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Две кальки, и обе метки разрезаны.
+    text_en: Two tracings, and both marks are cut in half.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-IDA03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Калька на окне Иды.
+    text_en: The tracing in Ida's window.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-IDA03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Фрагмент — на просвет, к её листу.
+    text_en: The fragment — against the light, over her sheet.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-IDA03-M-FRAG
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Нужен лист из шкафа.
+    text_en: I need the sheet from the cabinet.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Доска — в блокноте.
+    text_en: The board is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE03-M-BROOCH
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Чей знак на броши? Об этом — письма в каталоге или доска в часовне.
+    text_en: Whose sign is on the brooch? The letters in the catalogue can tell, or the plaque in the chapel.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G23-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ида в библиотеке.
+    text_en: Ida is in the library.
+    audio_ru: null
+    audio_en: null

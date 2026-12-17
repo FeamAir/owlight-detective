@@ -910,11 +910,18 @@ func _draw_maze_plan() -> void:
 
 
 # ============================================================ CASE-02 «Юлиан и доктор» (6.8)
+# zone 6: the board of CASE-03 «Кто такая Ида» on the same screen — keys from values key_prefix (pz.case03), the
+#   multi-use chip types from values multi_use (the marks), the blanks any_of (brooch_proof).
+
+## The key prefix of the board's strings (values key_prefix; CASE-02 — pz.case02).
+func _kp() -> String:
+	return str(_v.get("key_prefix", "pz.case02"))
+
 
 func _chip_text(cid: String, typ: String) -> String:
 	if typ == "time" or cid.contains(":"):
 		return cid
-	return Game.t("pz.case02.chip." + cid)
+	return Game.t(_kp() + ".chip." + cid)
 
 
 func _side_board() -> void:
@@ -925,7 +932,7 @@ func _side_board() -> void:
 		var bid := str(row[1])
 		var typ := str(row[2].get("type", ""))
 		var chip := str(input["placed"].get(bid, ""))
-		var label := Game.t("pz.case02.s." + bid, {"gap": _chip_text(chip, typ) if chip != "" else "____"})
+		var label := Game.t(_kp() + ".s." + bid, {"gap": _chip_text(chip, typ) if chip != "" else "____"})
 		var b := _btn(label, bid == _selected, func() -> void: _selected = "" if _selected == bid else bid, 0)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD
 		side.add_child(b)
@@ -949,7 +956,7 @@ func _put_chip(bid: String, cid: String) -> void:
 	for t in _v.get("chips", {}):
 		if Dictionary(_v["chips"][t]).has(cid):
 			typ = str(t)
-	if typ != "time":
+	if not Array(_v.get("multi_use", ["time"])).has(typ):
 		for other in input["placed"].keys():
 			if str(input["placed"][other]) == cid:
 				input["placed"].erase(other)
@@ -967,8 +974,8 @@ func report_text() -> String:
 		if str(row[0]) != para:
 			para = str(row[0])
 			if para != "verdict":
-				out.append(Game.t("pz.case02.%s.title" % para))
+				out.append(Game.t("%s.%s.title" % [_kp(), para]))
 		var bid := str(row[1])
 		var chip := str(input["placed"].get(bid, ""))
-		out.append("  " + Game.t("pz.case02.s." + bid, {"gap": _chip_text(chip, str(row[2].get("type", ""))) if chip != "" else "____"}))
+		out.append("  " + Game.t(_kp() + ".s." + bid, {"gap": _chip_text(chip, str(row[2].get("type", ""))) if chip != "" else "____"}))
 	return "\n".join(out)

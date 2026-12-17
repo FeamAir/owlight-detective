@@ -1558,5 +1558,165 @@ nodes:
     trigger: { npc: MARTHA, dialog: END5 }
     nav: { precise: [HINT-NAV-END5-M-HOUSE] }
     missing_lines: { PZ-WORK-03: HINT-NAV-END5-M-WORK, PZ-WORK-06: HINT-NAV-END5-M-WORK }
+  # ================================================================== ЗОНА 6 «После обеда: комната Иды»
+  # docs/levels/slice-06-spec.md v0.3, 3 и 11.2. engine: zone: 6 — граф зоны 6 проверяет tools/zone6_data.py (ветки Ф-III-1:
+  #   «письма», «доска часовни из зоны 5», «доска часовни в зоне 6» × 3 уровня). Экраны — Zone6PuzzleScreen
+  #   (scripts/puzzles/zone6_puzzle_screen.gd), режим = screen; доска CASE-03 — экран доски зоны 4 (Zone4PuzzleScreen board).
+  - id: EV-P25
+    zone: 6
+    kind: event
+    location: LOC-GAL
+    requires: { flags: [ev.EV-ZONE6-ENTER] }
+    trigger: { npc: MARTHA, dialog: P25 }
+    unlocks: [GT-P25]
+    nav: { area: [HINT-NAV-G20-A1] }
+  - id: PZ-IDA-01
+    zone: 6
+    kind: puzzle
+    type: T10
+    screen: catalogue
+    location: LOC-IDA
+    hotspot: HS-IDA-DESK
+    rating: 3
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [GT-P25] }
+    sources: [DOC-IDA-CARDS, DOC-IDA-TAG, DOC-IDA-NOTEBOOK]
+    unlocks: [CL-CABINET-DRAWER, SNAP-IDA-TABLE]
+    on_solved_line: DLG-IDAR-012
+    logic_line: LOGIC-IDA-01
+    logic_line_by_level: { easy: LOGIC-IDA-01-E }
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: wrong_rows, easy: FB-IDA01-E, normal: FB-IDA01-N, hard: FB-IDA01-H } ]
+    nav: { area: [HINT-NAV-IDA01-A1], precise: [HINT-NAV-IDA01-P1], missing: HINT-NAV-IDA01-M-FACTS }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-IDA01-1, tag: clean }
+        - { line: REACT-IDA01-2, tag: story }
+        - { line: REACT-IDA01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-IDA-02
+    zone: 6
+    kind: puzzle
+    type: T07
+    screen: letters
+    location: LOC-IDA
+    hotspot: HS-IDA-DESK
+    rating: 3
+    mandatory: false
+    fork: F-III-1
+    loc_class: C
+    requires: { all_of: [GT-P25] }
+    unlocks: [CL-GRANDMA, DOC-IDA-LETTER-1, DOC-IDA-LETTER-2, SNAP-IDA-LETTERS]
+    on_solved_line: DLG-IDAR-022
+    logic_line: LOGIC-IDA-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: []
+    nav: { area: [HINT-NAV-IDA02-A1], precise: [HINT-NAV-IDA02-P1], missing: HINT-NAV-IDA02-M-SEWING }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-IDA02-1, tag: clean }
+        - { line: REACT-IDA02-2, tag: story }
+        - { line: REACT-IDA02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-WORK-05
+    zone: 6
+    kind: puzzle
+    type: T21
+    screen: cabinet                       # этапы 1–2 — фасад шкафа; этап 3 — световой стол (тот же экран, puzzle_arg S3)
+    location: LOC-WORK
+    hotspot: HS-WORK-CABINET
+    rating: 4
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [PZ-IDA-01], clues: [CL-CABINET-DRAWER, CL-CABINET-CIPHER] }
+    sources: [CL-CABINET-DRAWER, CL-CABINET-CIPHER, SNAP-IDA-TABLE, SNAP-WORK-STRIP]
+    unlocks: [IT-FEATHER-3, DOC-PATH-003, IT-BLUEPRINT-FRAG, SNAP-BLUEPRINT]
+    on_solved_line: DLG-WORK-120
+    logic_line: LOGIC-WORK-05
+    logic_line_by_level: { easy: LOGIC-WORK-05-E }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_ring, easy: FB-WORK05-E, normal: FB-WORK05-N, hard: FB-WORK05-N },
+                      { when: wrong_drawer, easy: FB-WORK05-DRAWER, normal: FB-WORK05-N, hard: FB-WORK05-N },
+                      { when: wrong_code, easy: FB-WORK05-CODE, normal: FB-WORK05-N, hard: FB-WORK05-N },
+                      { when: wrong_sheets, easy: FB-WORK05-SHEETS-N, normal: FB-WORK05-SHEETS-N,
+                        hard: FB-WORK05-SHEETS-N } ]
+    nav: { area: [HINT-NAV-WORK05-A1], precise: [HINT-NAV-WORK05-P1], missing: HINT-NAV-WORK05-M-DRAWER,
+           stage3: [HINT-NAV-WORK05-S3-A1, HINT-NAV-WORK05-S3-P1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-WORK05-1, tag: clean }
+        - { line: REACT-WORK05-2, tag: story }
+        - { line: REACT-WORK05-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-IDA-03
+    zone: 6
+    kind: puzzle
+    type: T03
+    screen: tracing
+    location: LOC-IDA
+    hotspot: HS-IDA-WINDOW
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-P25, PZ-WORK-05], items: [IT-BLUEPRINT-FRAG] }
+    sources: [SNAP-BLUEPRINT]
+    unlocks: [CL-SAME-DESIGN, CL-IDA-TRACING-OLD, SNAP-IDA-TRACING]
+    on_solved_line: DLG-IDAR-032
+    logic_line: LOGIC-IDA-03
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: wrong_sheet, easy: FB-IDA03-N, normal: FB-IDA03-N, hard: FB-IDA03-N } ]
+    nav: { area: [HINT-NAV-IDA03-A1], precise: [HINT-NAV-IDA03-P1], missing: HINT-NAV-IDA03-M-FRAG }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-IDA03-1, tag: clean }
+        - { line: REACT-IDA03-2, tag: story }
+        - { line: REACT-IDA03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-CASE-03
+    zone: 6
+    kind: puzzle
+    type: T20
+    screen: board                         # доска зоны 4 (Zone4PuzzleScreen board), ключи pz.case03 (values key_prefix)
+    location: NOTEBOOK
+    rating: 3
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [PZ-IDA-03], any_of: [[PZ-IDA-02], [PZ-CHAP-04]] }
+    unlocks: [CL-CASE03]
+    on_solved_line: DLG-CASE03-001
+    logic_line: LOGIC-CASE-03
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: p1, easy: FB-CASE03-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
+                      { when: p2, easy: FB-CASE03-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
+                      { when: p3, easy: FB-CASE03-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
+                      { when: p4, easy: FB-CASE03-E, normal: FB-CASE03-N, hard: FB-CASE03-N } ]
+    nav: { area: [HINT-NAV-CASE03-A1], missing: HINT-NAV-CASE03-M-BROOCH }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CASE03-1, tag: clean }
+        - { line: REACT-CASE03-2, tag: story }
+        - { line: REACT-CASE03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # признание Иды (slice_06.yaml confession): вход на VP-LIB-1 после CASE-03 — сцена без выбора (Zone6)
+  - id: EV-IDA-CONF
+    zone: 6
+    kind: event
+    location: LOC-LIB
+    requires: { all_of: [PZ-CASE-03] }
+    trigger: { enter: VP-LIB-1 }
+    unlocks: [IT-PUNCH-CARD, IT-PHONO-CRANK, Q-PUNCH-CARD]
+    nav: { area: [HINT-NAV-G23-A1] }
+  - id: EV-ZONE6-END
+    zone: 6
+    kind: event
+    location: LOC-LIB
+    requires: { all_of: [EV-IDA-CONF] }
+    trigger: { after: EV-IDA-CONF }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

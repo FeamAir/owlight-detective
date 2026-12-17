@@ -1,0 +1,466 @@
+extends SceneTree
+## Zone 6 smoke run (slice-06-spec v0.3, decision 55): the real screens of the afternoon of day two, to «Конец зоны 6»,
+## on every level. From a save made at the end of zone 5 (slice_06.yaml debug test_starts z6_enter): «Продолжить» →
+## the hall at one o'clock, Martha's talk (AFTN) → the gallery: Martha unlocks Ida's door (П25) → Ida's room: the
+## chest (the tray, the tag), the bedside (the notebook, the photo), the sewing box, Martha's topic → the catalogue
+## (IDA-01) → out of the room (Martha stays to finish) → the workshop: the cabinet (WORK-05: the drawer and the rings,
+## F3, the light table) → the window (IDA-03) → the board (CASE-03) → the library: Ida's confession → «Конец зоны 6».
+## The branches of Ф-III-1 (spec 11.2 п. 1) by level:
+##   normal — the letters (IDA-02) in Ida's room;
+##   easy   — the chapel plaque already solved in zone 5 (CHAP-04 in the save);
+##   hard   — the chapel plaque now, in zone 6 (the chapel stays open).
+## Every puzzle screen with one typical mistake and its reaction (where it has one), then solved.
+##   headless:     godot --headless --path game -s res://tests/smoke_zone6.gd
+##   screenshots:  xvfb-run -a godot --path game --rendering-driver opengl3 --resolution 1600x720 -s res://tests/smoke_zone6.gd -- --shots=/abs/dir
+
+var shots_dir := ""
+var main: Control
+var _g: Node
+var _fail: Array = []
+var _shot_n := 0
+var _lvl := ""
+
+
+func _initialize() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--shots="):
+			shots_dir = a.substr(8)
+	_run.call_deferred()
+
+
+func _frames(n: int = 3) -> void:
+	for i in n:
+		await process_frame
+
+
+func _shot(name: String) -> void:
+	if shots_dir == "":
+		return
+	await _frames(4)
+	await RenderingServer.frame_post_draw
+	_shot_n += 1
+	root.get_texture().get_image().save_png("%s/z6_%02d_%s_%s.png" % [shots_dir, _shot_n, _lvl, name])
+
+
+func _expect(cond: bool, msg: String) -> void:
+	if not cond:
+		_fail.append(msg)
+		printerr("SMOKE FAIL: [%s] %s" % [_lvl, msg])
+
+
+func _find(node: Node, cls: String) -> Node:
+	for c in node.get_children():
+		if c.get_script() != null and c.get_script().get_global_name() == cls:
+			return c
+		var f := _find(c, cls)
+		if f:
+			return f
+	return null
+
+
+func _ex() -> Node:
+	return main._screen
+
+
+func _skip_scenes(ex: Node) -> void:
+	for i in 300:
+		if not is_instance_valid(ex):
+			return
+		var sc: Node = ex.scene
+		if sc != null and is_instance_valid(sc):
+			if sc.skippable:
+				sc.skip()
+			else:
+				sc.box._advance()
+		elif not ex._busy:
+			break
+		await create_timer(0.05).timeout
+	await _frames(3)
+
+
+func _quiet(ex: Node) -> void:
+	ex._sub_queue.clear()
+	ex._sub_time = 0.001
+	ex.hide_goal_plate()
+	await _frames(2)
+
+
+func _close_all(ex: Node) -> void:
+	for c in ex._overlays.get_children():
+		if c.has_method("close") and not c.is_queued_for_deletion():
+			c.close()
+	await _frames(3)
+
+
+func _move(ex: Node, vp: String) -> void:
+	await _close_all(ex)
+	await _quiet(ex)
+	ex._move_to(vp, [])
+	await create_timer(0.9).timeout
+	await _skip_scenes(ex)
+	_expect(_g.state.vp == vp, "moved to %s (at %s)" % [vp, _g.state.vp])
+
+
+func _tap_hs(ex: Node, hs: String) -> void:
+	await _quiet(ex)
+	ex._on_tapped({"type": "hotspot", "id": hs})
+	await _frames(4)
+
+
+## The talk now open (or opened by a tap): every line, the topic `tid` if given, then the farewell.
+func _drive_dialog(ex: Node, tid: String, who: String) -> void:
+	await create_timer(0.6).timeout
+	var dlg: Node = ex.dialog
+	_expect(dlg != null, "the talk with %s opens" % who)
+	if dlg == null:
+		return
+	await _shot("talk_" + who)
+	var chose := tid == ""
+	for guard in 300:
+		if not is_instance_valid(dlg) or not dlg.is_inside_tree():
+			break
+		var box: Node = dlg.box()
+		if box:
+			box._advance()
+		elif dlg.state == "menu":
+			if not chose:
+				_expect(dlg.menu_topics().has(tid), "%s: topic %s on the menu (%s)" % [who, tid, str(dlg.menu_topics())])
+				dlg.choose(tid)
+				chose = true
+			else:
+				dlg.say_farewell()
+		await create_timer(0.05).timeout
+	await create_timer(0.6).timeout
+	await _skip_scenes(ex)
+	_expect(not is_instance_valid(ex) or ex.dialog == null, "the talk with %s is over" % who)
+
+
+func _talk(ex: Node, npc: String, tid: String) -> void:
+	await _close_all(ex)
+	await _quiet(ex)
+	ex.talk_to(npc)
+	await _drive_dialog(ex, tid, npc)
+
+
+func _closeup(ex: Node, hs: String) -> Node:
+	await _close_all(ex)
+	await _tap_hs(ex, hs)
+	var cu: Node = _find(ex, "CloseupScreen")
+	_expect(cu != null, "%s: the close-up" % hs)
+	await _shot(hs)
+	return cu
+
+
+func _child(ex: Node, hs: String, cid: String) -> void:
+	var cu: Node = await _closeup(ex, hs)
+	if cu == null:
+		return
+	ex._on_child(cu, hs, cid)
+	await _frames(4)
+	await _shot(hs + "_" + cid)
+	await _close_all(ex)
+
+
+func _screen(ex: Node, pz: String) -> Node:
+	for c in ex._overlays.get_children():
+		if "pz" in c and c.pz == pz and not c.is_queued_for_deletion():
+			return c
+	return null
+
+
+func _own() -> Callable:
+	return Zone4.owned_fn(_g.state)
+
+
+func _wait_unlock(scr: Node) -> void:
+	for i in 300:                               # the mechanism pauses after a wrong check (3 → 6 → 10 s)
+		if not scr.locked():
+			break
+		await create_timer(0.05).timeout
+
+
+## A screen already open (or opened from «Дело»): one typical mistake, then the answer; the reward and the card.
+func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
+	var scr: Node = _screen(ex, pz)
+	if scr == null:
+		ex.open_puzzle(pz)
+		await _frames(4)
+		scr = _screen(ex, pz)
+	_expect(scr != null, "%s: the screen opens" % pz)
+	if scr == null:
+		return
+	await _shot(pz + "_open")
+	var m: Variant = Zone6Puzzles.mistake(_g.data, pz, _lvl, _own())
+	if mistake and m != null and pz != "PZ-WORK-05":
+		var errs := int(_g.state.stats_for(pz)["errors"])
+		scr.set_answer(m)
+		scr.check()
+		await _frames(3)
+		var noticed: bool = int(_g.state.stats_for(pz)["errors"]) > errs and scr.card_visible()
+		if pz == "PZ-IDA-03" and _lvl == "easy":
+			noticed = int(_g.state.stats_for(pz)["errors"]) == errs     # easy: the latch — no «Сверить», no mistake
+		_expect(noticed, "%s: the mistake is noticed" % pz)
+		await _shot(pz + "_mistake")
+		await _wait_unlock(scr)
+	scr.set_answer(Zone6Puzzles.solution(_g.data, pz, _lvl, _own()))
+	if not scr._done:
+		scr.check()
+	await _frames(3)
+	_expect(scr._done, "%s: solved on its screen (%s)" % [pz, str(scr.input)])
+	if not scr._done:
+		scr.close()
+		return
+	await _finish(ex, scr, pz)
+
+
+func _finish(ex: Node, scr: Node, pz: String) -> void:
+	for i in 60:
+		var rv: Node = scr.reward_view if is_instance_valid(scr.reward_view) else null
+		if rv == null:
+			break
+		if rv.waiting():
+			rv.take_all()
+		var read: Node = _find(rv, "ReadView")
+		if read and not read.is_queued_for_deletion():
+			read.next()
+		await create_timer(0.3).timeout
+	await _frames(4)
+	var tx: Dictionary = scr.solved_texts()
+	_expect(tx["reaction"] != "" and not tx["reaction"].contains("{"), "%s: Clara's reaction «%s»" % [pz, tx["reaction"]])
+	_expect(tx["logic"] != "" and not tx["logic"].contains("{"), "%s: «Почему»: %s" % [pz, tx["logic"]])
+	await _shot(pz + "_solved")
+	scr._continue.call()
+	await create_timer(0.6).timeout
+	await _skip_scenes(ex)
+	_expect(_g.state.is_solved(pz), "%s: solved in the state" % pz)
+
+
+## The plan cabinet: the drawer and the rings (a mistake: the rings reversed — FB by level, the pause), the drawer opens,
+## «Взять» F3 with its note, then the light table (normal / hard: a mistake turned 90°) → the fragment.
+func _cabinet(ex: Node) -> void:
+	await _close_all(ex)
+	await _tap_hs(ex, "HS-WORK-CABINET")
+	var scr: Node = _screen(ex, "PZ-WORK-05")
+	_expect(scr != null, "the cabinet opens WORK-05")
+	if scr == null:
+		return
+	_expect(_g.state.has("line.DLG-WORK-100"), "DLG-WORK-100: the drawer from the grid")
+	await _shot("cabinet_front")
+	var ans: Dictionary = Zone6Puzzles.solution(_g.data, "PZ-WORK-05", _lvl)
+	var bad: Dictionary = Zone6Puzzles.mistake(_g.data, "PZ-WORK-05", _lvl)
+	var errs := int(_g.state.stats_for("PZ-WORK-05")["errors"])
+	scr.set_answer({"drawer": ans["drawer"], "rings": bad["rings"]})
+	scr.check()
+	await _frames(3)
+	_expect(int(_g.state.stats_for("PZ-WORK-05")["errors"]) > errs and scr.card_visible() and scr.locked(), "the rings reversed: noticed, the pause")
+	var want_fb := "FB-WORK05-E" if _lvl == "easy" else "FB-WORK05-N"
+	_expect(_g.state.has("line." + want_fb), "the feedback %s" % want_fb)
+	await _shot("cabinet_mistake")
+	await _wait_unlock(scr)
+	scr.set_answer(ans)
+	scr.check()
+	await _frames(3)
+	_expect(scr.stage() == "take" and _g.state.has(Zone6.STAGE2), "the drawer is open (%s)" % scr.stage())
+	await _shot("cabinet_open")
+	scr.check()                                   # «Взять»
+	await _frames(3)
+	_expect(_g.state.inventory.has("IT-FEATHER-3") and _g.state.documents.has("DOC-PATH-003"), "F3 and its note")
+	_expect(scr.stage() == "table", "the light table")
+	if _lvl != "easy":
+		errs = int(_g.state.stats_for("PZ-WORK-05")["errors"])
+		scr.set_answer(bad)
+		scr.check()
+		await _frames(3)
+		_expect(int(_g.state.stats_for("PZ-WORK-05")["errors"]) > errs and _g.state.has("line.FB-WORK05-SHEETS-N"), "the tracings turned: «Зажим соскользнул»")
+		await _wait_unlock(scr)
+	await _shot("lighttable")
+	scr.set_answer(ans)
+	scr.check()
+	await _frames(3)
+	_expect(scr._done, "the tracings clip together")
+	if scr._done:
+		await _finish(ex, scr, "PZ-WORK-05")
+	_expect(_g.state.inventory.has("IT-BLUEPRINT-FRAG") and _g.state.snapshots.has("SNAP-BLUEPRINT"), "the fragment and its copy")
+
+
+func _run() -> void:
+	if DisplayServer.get_name() == "headless":
+		root.size = Vector2i(1600, 720)
+		await process_frame
+	_g = root.get_node_or_null("Game")
+	_expect(_g != null, "autoload Game")
+	if _g == null:
+		quit(1)
+		return
+	_g.settings["lang"] = "ru"
+	_g.settings["text_speed"] = "instant"
+	main = load("res://scenes/main.tscn").instantiate()
+	root.add_child(main)
+	await _frames(5)
+	for lvl in ["normal", "easy", "hard"]:
+		_lvl = lvl
+		_g.delete_save()
+		await _zone6(lvl)
+	_g.delete_save()
+	print("SMOKE ZONE 6: %s (%d problems)" % ["OK" if _fail.is_empty() else "FAILED", _fail.size()])
+	quit(0 if _fail.is_empty() else 1)
+
+
+func _to_workshop(ex: Node) -> void:
+	await _move(ex, "VP-GAL-1")
+	await _move(ex, "VP-HALL-1")
+	await _move(ex, "VP-ALLEY-1")
+	await _tap_hs(ex, "HS-ALLEY-GARDENGATE")
+	await create_timer(0.9).timeout
+	await _skip_scenes(ex)
+	_expect(_g.state.vp == "VP-WORK-0", "the garden gate leads to the workshop yard (%s)" % _g.state.vp)
+	await _move(ex, "VP-WORK-1")
+
+
+func _to_ida(ex: Node) -> void:
+	await _move(ex, "VP-WORK-0")
+	await _move(ex, "VP-ALLEY-1")
+	await _move(ex, "VP-HALL-1")
+	await _move(ex, "VP-GAL-1")
+	await _close_all(ex)
+	await _tap_hs(ex, "HS-GAL-IDADOOR")             # the door stays ajar: a passage into her room
+	await create_timer(0.9).timeout
+	await _skip_scenes(ex)
+	_expect(_g.state.vp == "VP-IDA-1", "the open door leads into Ida's room (%s)" % _g.state.vp)
+
+
+func _zone6(lvl: String) -> void:
+	var sp: Dictionary = (_g.data.raw["slice6"]["debug"]["test_starts"][0] as Dictionary).duplicate(true)
+	if lvl == "easy":                                  # Ф-III-1 closed in zone 5: the chapel plaque is solved
+		sp["solved"] = Array(sp["solved"]) + ["PZ-CHAP-04"]
+	_g.new_game_at(lvl, sp)
+	_g.state.slice_ended = true                       # a save made on the «Конец зоны 5» screen of an earlier build
+	_g.autosave()
+	main._continue()
+	await _frames(5)
+	var ex := _ex()
+	_expect(ex != null and ex.get_script().get_global_name() == "ExploreScreen", "«Продолжить» goes on into zone 6")
+	await create_timer(1.6).timeout
+	_expect(_g.state.vp == "VP-HALL-1" and _g.state.has("ev.EV-ZONE6-ENTER"), "the afternoon: the hall (%s)" % _g.state.vp)
+	_expect(Zone6.clock_hour(_g.state) == 13, "the clock: one")
+	_expect(NpcLogic.where(_g.state, "MARTHA") == "hall6", "Martha by the stairs (%s)" % NpcLogic.where(_g.state, "MARTHA"))
+	await _drive_dialog(ex, "", "MARTHA_hall")
+	_expect(_g.state.has("line.DLG-AFTN-005") and not _g.state.has(Zone6.HALL_UNSEEN), "the hall talk was had")
+	_expect(_g.state.active_goals().has("G-20"), "G-20 «Комната Иды»")
+	_expect(NpcLogic.where(_g.state, "MARTHA") == "gal6", "Martha waits at Ida's door (%s)" % NpcLogic.where(_g.state, "MARTHA"))
+	_expect(NpcLogic.where(_g.state, "IDA") == "lib6", "Ida in the library (%s)" % NpcLogic.where(_g.state, "IDA"))
+	await _shot("hall")
+	# П25: the door of Ida's room — Martha unlocks it
+	await _move(ex, "VP-GAL-1")
+	await _shot("gallery_martha")
+	await _close_all(ex)
+	await _tap_hs(ex, "HS-GAL-IDADOOR")
+	await _drive_dialog(ex, "", "MARTHA_p25")
+	_expect(_g.state.gate_open("GT-P25") and _g.state.has("line.DLG-IDADOOR-Z6"), "П25: Martha unlocked the door")
+	_expect(not _g.state.active_goals().has("G-20"), "G-20 done")
+	await _tap_hs(ex, "HS-GAL-IDADOOR")
+	await create_timer(0.9).timeout
+	await _skip_scenes(ex)
+	_expect(_g.state.vp == "VP-IDA-1", "Ida's room (%s)" % _g.state.vp)
+	_expect(NpcLogic.where(_g.state, "MARTHA") == "ida6", "Martha dusting in Ida's room")
+	await _shot("ida_room")
+	# the room: the chest (the tray, the tag), the bedside (the notebook, the photo), the sewing box
+	await _closeup(ex, "HS-IDA-CHEST")
+	await _close_all(ex)
+	_expect(_g.state.clues.has("CL-GEAR-TRAY") and _g.state.documents.has("DOC-IDA-TAG"), "the gear tray, Tarn's tag")
+	await _child(ex, "HS-IDA-BEDSIDE", "notebook")
+	await _child(ex, "HS-IDA-BEDSIDE", "photo")
+	_expect(_g.state.documents.has("DOC-IDA-NOTEBOOK") and _g.state.has("line.DLG-IDAR-040"), "the notebook, the photo")
+	await _closeup(ex, "HS-IDA-SEWING")
+	await _close_all(ex)
+	await _talk(ex, "MARTHA", "MARTHA.tray")
+	_expect(_g.state.has("line.DLG-IDAM6-004"), "Martha: the tray was Tarn's gift")
+	# the catalogue
+	var cu: Node = await _closeup(ex, "HS-IDA-DESK")
+	_expect(cu != null and str(cu.puzzle) == "PZ-IDA-01", "the desk: «Заполнить таблицу»")
+	await _close_all(ex)
+	ex.open_puzzle("PZ-IDA-01")
+	await _frames(4)
+	var sc1: Node = _screen(ex, "PZ-IDA-01")
+	if sc1:
+		_expect(Zone6.facts_visible(_g.state).size() == Array(_g.data.values("PZ-IDA-01", lvl)["facts"]).size(), "every entry read")
+	await _solve(ex, "PZ-IDA-01")
+	_expect(_g.state.clues.has("CL-CABINET-DRAWER") and _g.state.active_goals().has("G-21"), "CL-CABINET-DRAWER, G-21")
+	# the letters (normal)
+	if lvl == "normal":
+		await _child(ex, "HS-IDA-DESK", "pocket")
+		_expect(_g.state.has(Zone6.POCKET) and _g.state.active_goals().has("S-19"), "the pocket: S-19")
+		await _solve(ex, "PZ-IDA-02", false)
+		_expect(_g.state.clues.has("CL-GRANDMA") and _g.state.documents.has("DOC-IDA-LETTER-1"), "CL-GRANDMA, the letters")
+	# out of the room: Martha stays to finish
+	await _move(ex, "VP-GAL-1")
+	_expect(_g.state.has(Zone6.MARTHA_LEFT) and _g.state.has("line.DLG-IDAM6-010"), "Martha: «Я потом закончу»")
+	await _to_workshop(ex)
+	await _cabinet(ex)
+	_expect(not _g.state.active_goals().has("G-21"), "G-21 done")
+	if lvl == "hard":                                  # Ф-III-1 by the chapel plaque, now
+		await _move(ex, "VP-WORK-0")
+		await _move(ex, "VP-GARD-1")
+		await _move(ex, "VP-MAZE-C")
+		await _move(ex, "VP-CHAP-1")
+		await _close_all(ex)
+		await _tap_hs(ex, "HS-CHAP-BOARD")
+		var cub: Node = _find(ex, "CloseupScreen")
+		if cub:
+			cub.close()
+		await _frames(3)
+		ex.open_puzzle("PZ-CHAP-04")
+		await _frames(4)
+		var scb: Node = _screen(ex, "PZ-CHAP-04")
+		_expect(scb != null, "the chapel plaque opens in zone 6")
+		if scb:
+			scb.set_answer(Zone5Puzzles.solution(_g.data, "PZ-CHAP-04", lvl))
+			scb.check()
+			await _frames(3)
+			if scb._done:
+				await _finish(ex, scb, "PZ-CHAP-04")
+		_expect(_g.state.clues.has("CL-WELD-BROOCH"), "CL-WELD-BROOCH in zone 6")
+		await _move(ex, "VP-MAZE-C")
+		await _move(ex, "VP-GARD-1")
+		await _move(ex, "VP-WORK-0")
+		await _move(ex, "VP-WORK-1")
+	await _to_ida(ex)
+	_expect(NpcLogic.where(_g.state, "MARTHA") != "ida6", "Martha is gone from the room")
+	# the window
+	var cuw: Node = await _closeup(ex, "HS-IDA-WINDOW")
+	_expect(cuw != null and str(cuw.puzzle) == "PZ-IDA-03", "the window: «Приложить фрагмент»")
+	await _close_all(ex)
+	await _solve(ex, "PZ-IDA-03")
+	_expect(_g.state.clues.has("CL-SAME-DESIGN") and _g.state.clues.has("CL-IDA-TRACING-OLD"), "the tracing matched")
+	_expect(_g.state.inventory.has("IT-BLUEPRINT-FRAG"), "the fragment stays in the bag")
+	# the board
+	_expect(_g.state.requirements_met(_g.data.node("PZ-CASE-03")), "the board can be played")
+	await _close_all(ex)
+	await _solve(ex, "PZ-CASE-03")
+	_expect(_g.state.clues.has("CL-CASE03") and _g.state.active_goals().has("G-23"), "CL-CASE03, G-23")
+	# the library: the confession
+	await _move(ex, "VP-GAL-1")
+	await _move(ex, "VP-HALL-1")
+	await _close_all(ex)
+	await _quiet(ex)
+	ex._move_to("VP-LIB-1", [])
+	for i in 400:
+		if main._screen != ex:
+			break
+		var sc: Node = ex.scene if is_instance_valid(ex) else null
+		if sc != null and is_instance_valid(sc):
+			if i == 8:
+				await _shot("confession")
+			sc.box._advance()                     # the scene: read every line (not skipped)
+		await create_timer(0.05).timeout
+	await _frames(5)
+	_expect(_g.state.has("ev.EV-IDA-CONF") and _g.state.inventory.has("IT-PUNCH-CARD") and _g.state.inventory.has("IT-PHONO-CRANK"), "the punched card, the crank")
+	_expect(_g.state.has("line.DLG-IDAC-021"), "DLG-IDAC-021 — the photo was looked at")
+	_expect(_g.state.has("line.DLG-END6-001") and _g.state.questions.has("Q-PUNCH-CARD"), "Clara's thought; Q-PUNCH-CARD")
+	var end: Node = main._screen
+	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen6", "«Конец зоны 6»")
+	await _shot("end6")
+	var stats := Zone6.end_stats(_g.state)
+	var want: int = {"normal": 5, "easy": 4, "hard": 4}[lvl]
+	_expect(stats["puzzles"] == want and stats["puzzles_total"] == 5, "puzzles %s (want %d)" % [str(stats), want])
+	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE6-END") and _g.state.slice_ended, "the save after the end")

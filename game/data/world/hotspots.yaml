@@ -819,10 +819,21 @@ hotspots:
       knock: true
       when: {not_flag: met.IDADOOR}   # the first time — her voice (the door picture instead of a portrait), then Clara
       else: { kind: locked, knock: true, line: DLG-IDADOOR-002, lines: [DLG-IDADOOR-003] }
-      states:                         # zone 5 (slice-05-spec 7.2): after the maze scene — «Не сейчас, пожалуйста»
+      states:
+      # zone 6 (slice-06-spec 2.2 п. 1, 3.2): after П25 the door stays ajar to the end — a passage into her room
+      - when: {flag: gate.GT-P25}
+        kind: move
+        to: VP-IDA-1
+      # zone 6: Martha waits at the door (martha_gal) — a tap: Clara's thought, Martha unlocks it (dialog P25 → EV-P25)
+      - when: {flag: ev.EV-ZONE6-ENTER}
+        kind: door_dialog
+        dialog: P25
+        npc: MARTHA
+      # zone 5 (slice-05-spec 7.2): after the maze scene — «Не сейчас, пожалуйста»
       - when: {flag: ev.EV-IDA-MAZE}
         kind: line
         line: DLG-IDADOOR-Z5
+    mark_when: { when: gate.GT-P25, dyaw: 0, dpitch: -9, icon: door, label_key: exit.to_ida }   # zone 6: as the doctor's door
   - id: HS-GAL-NURSDOOR
     vp: VP-GAL-1
     pos: { yaw: 220, pitch: -3.9, size_deg: 9.6 }
@@ -1080,7 +1091,15 @@ hotspots:
   - id: HS-WORK-CABINET
     vp: VP-WORK-1
     pos: { yaw: 2.3, pitch: -11.2, size_deg: 43.5 }
-    action: { kind: line, line: DLG-WORK-050, lines: [DLG-WORK-051] }   # the rings are locked till zone 6 (WORK-05)
+    action:
+      kind: line
+      line: DLG-WORK-050
+      lines: [DLG-WORK-051]             # the rings are locked till zone 6 (WORK-05)
+      states:
+      # zone 6 (slice-06-spec 6.3): with CL-CABINET-DRAWER — the cabinet screen (stages 1–2; after them — to read, F3)
+      - when: {flag: has_clue.CL-CABINET-DRAWER}
+        kind: puzzle
+        puzzle: PZ-WORK-05              # DLG-WORK-100 — on the first opening (Zone6PuzzleScreen)
     on_first: { question: Q-CABINET }
   - id: HS-WORK-VICE
     vp: VP-WORK-1
@@ -1160,7 +1179,15 @@ hotspots:
   - id: HS-WORK-LIGHTTABLE
     vp: VP-WORK-1
     pos: { yaw: 219.3, pitch: -13.6, size_deg: 17.5 }
-    action: { kind: line, line: DLG-WORK-060 }
+    action:
+      kind: line
+      line: DLG-WORK-060
+      states:
+      # zone 6 (slice-06-spec 6.3 stage 3): the two tracings from the drawer go on the light table
+      - when: {all: [seen.z6_work05_stage2, {not_flag: solved.PZ-WORK-05}]}
+        kind: puzzle
+        puzzle: PZ-WORK-05
+        puzzle_arg: S3
   - id: HS-WORK-DRIVE
     vp: VP-WORK-1
     pos: { yaw: 278.4, pitch: -1.0, size_deg: 16.0 }
@@ -1257,3 +1284,95 @@ hotspots:
     vp: VP-CHAP-1
     pos: { yaw: 112.4, pitch: 14.5, size_deg: 10.5 }
     action: { kind: line, line: DLG-CHAP-050 }
+  # ---------------------------------------------------------------- зона 6 «После обеда: комната Иды» (slice-06-spec 5.1)
+  # VP-IDA-1, heading 45°: yaw = азимут spec − 45. Углы — цель для каркаса (программист 2, blockout_zone6.gd);
+  #   render_panos.sh перепишет их по 3D-сцене. Дочерние зоны крупных планов — fallback x / y до cu_zones.yaml.
+  - id: HS-IDA-WINDOW
+    vp: VP-IDA-1
+    pos: { yaw: 282, pitch: 3.7, size_deg: 23 }
+    action:
+      kind: closeup
+      asset: cu_ida_window
+      states:
+      - when: {flag: solved.PZ-IDA-03}
+        kind: closeup
+        line: DLG-IDAR-032-B
+      - when: {flag: has.IT-BLUEPRINT-FRAG}     # с фрагментом — экран IDA-03 (6.4)
+        kind: closeup
+        line: DLG-IDAR-031
+        open_puzzle: PZ-IDA-03
+      - when: null
+        kind: closeup
+        line: DLG-IDAR-030
+    on_first: { line: DLG-IDAR-030 }
+  - id: HS-IDA-BEDSIDE
+    vp: VP-IDA-1
+    pos: { yaw: 304, pitch: -19.1, size_deg: 13.2 }
+    action:
+      kind: closeup
+      asset: cu_ida_bedside
+      children:
+      - id: notebook                    # рабочая тетрадь: на С — записи к таблице IDA-01 (has_doc.DOC-IDA-NOTEBOOK)
+        x: 0.38
+        y: 0.55
+        size: 0.16
+        on_first: { line: DLG-IDAR-041, line_by_level: { hard: DLG-IDAR-041-H }, give: [DOC-IDA-NOTEBOOK] }
+        document: DOC-IDA-NOTEBOOK
+      - id: photo                       # выцветший снимок — атмосфера, не улика (5.5); DLG-IDAC-021 — если слышана 040
+        x: 0.66
+        y: 0.42
+        size: 0.14
+        on_first: { line: DLG-IDAR-040 }
+        line: DLG-IDAR-040
+  - id: HS-IDA-DESK
+    vp: VP-IDA-1
+    pos: { yaw: 23, pitch: -9.3, size_deg: 16 }
+    action:
+      kind: closeup
+      asset: cu_ida_desk
+      states:
+      - when: {flag: solved.PZ-IDA-01}
+        kind: closeup
+        open_puzzle: PZ-IDA-01          # решённая таблица — для чтения (ящик выделен)
+      - when: null
+        kind: closeup
+        open_puzzle: PZ-IDA-01
+      children:
+      - id: cards                       # карточки каталога (DOC-IDA-CARDS: записи стола)
+        x: 0.32
+        y: 0.5
+        size: 0.14
+        document: DOC-IDA-CARDS
+      - id: pocket                      # кармашек обложки — обрывки писем (IDA-02, ветка Ф-III-1)
+        x: 0.7
+        y: 0.62
+        size: 0.14
+        on_first: { line: DLG-IDAR-020, set: [seen.z6_pocket] }
+        states:
+        - when: {flag: solved.PZ-IDA-02}
+          open_puzzle: PZ-IDA-02
+        - {when: null, open_puzzle: PZ-IDA-02}
+    on_first: { line: DLG-IDAR-010, give: [DOC-IDA-CARDS] }
+  - id: HS-IDA-CHEST
+    vp: VP-IDA-1
+    pos: { yaw: 63.9, pitch: -6.8, size_deg: 14 }
+    action:
+      kind: closeup
+      asset: cu_ida_chest
+      line: DLG-IDAR-050
+      children:
+      - id: tag                         # бирка Тарна (DOC-IDA-TAG; на Н и С — записи IDA-01)
+        x: 0.55
+        y: 0.45
+        size: 0.14
+        document: DOC-IDA-TAG
+    on_first: { line: DLG-IDAR-050, lines: [DLG-IDAR-051], give: [CL-GEAR-TRAY, DOC-IDA-TAG] }
+  - id: HS-IDA-SEWING
+    vp: VP-IDA-1
+    pos: { yaw: 98.8, pitch: -19, size_deg: 14 }
+    action:
+      kind: closeup
+      asset: cu_ida_sewing
+      line: DLG-IDAR-021
+      line_by_level: { easy: DLG-IDAR-021-E }
+    on_first: { line: DLG-IDAR-021, line_by_level: { easy: DLG-IDAR-021-E } }

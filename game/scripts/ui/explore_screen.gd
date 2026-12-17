@@ -11,6 +11,7 @@ signal zone2_finished              # zone 2: the library or the stairs → «К�
 signal zone3_finished              # zone 3: Martha in the hall, «Ужин на столе» → «Конец зоны 3» (a build without zone 4)
 signal zone4_finished              # zone 4: Martha in the hall, «Пора спать» → Night 1 → «Конец зоны 4» (main.gd)
 signal zone5_finished              # zone 5: Martha in the hall at noon, lunch → «Конец зоны 5» (main.gd)
+signal zone6_finished              # zone 6: Ida's confession in the library → «Конец зоны 6» (main.gd)
 
 const FADE := 0.35
 const GOAL_PLATE_S := 4.0
@@ -419,6 +420,7 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	var from_vp := Game.state.vp
 	var view := Interactions.entry_view(Game.state, from_vp, vp_id, first)
 	var enter_lines := Interactions.enter_viewpoint(Game.state, vp_id)
+	lines = Zone6.on_exit(Game.state, from_vp, vp_id) + lines    # zone 6: Martha stays to finish Ida's room (DLG-IDAM6-010)
 	NpcLogic.refresh(Game.state)          # people move only while the screen is faded (spec 14.3)
 	_anim_figs.clear()
 	if Game.route_to == vp_id:
@@ -445,6 +447,10 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	if Zone5.ida_ready(Game.state, from_vp, vp_id):
 		say(lines + enter_lines)
 		await _ida_scene()
+		return
+	if Zone6.conf_ready(Game.state, vp_id):
+		say(lines + enter_lines)
+		await _conf_scene()
 		return
 	say(lines + enter_lines)
 	Game.state_changed.emit()
@@ -630,6 +636,9 @@ func _on_dialog_ended(did: String, farewell: bool, on_end: Dictionary, given: Ar
 		_end_zone4()
 	elif farewell and str(on_end.get("event", "")) == Zone5.LUNCH and Zone5.available(Game.data):
 		_end_zone5()
+	if did == str(Zone6.slice6(Game.data).get("enter", {}).get("dialog", "AFTN")):
+		Zone6.hall_seen(Game.state)        # zone 6: the hall talk was had — a later save does not replay it
+		Game.autosave()
 
 
 ## The one leave in view (decision of the director): Martha's car drives through the gate and down the drive
@@ -717,8 +726,8 @@ func open_puzzle(pz: String) -> void:
 		"clockwork":
 			scr = ClockworkScreen.new().setup(pz)
 		"board":
-			if int(node.get("zone", 0)) == 4:
-				scr = Zone4PuzzleScreen.new().setup(pz)     # CASE-02: Clara's report (slice-04-spec 6.8)
+			if int(node.get("zone", 0)) in [4, 6]:
+				scr = Zone4PuzzleScreen.new().setup(pz)     # CASE-02 / CASE-03: Clara's report (slice-04-spec 6.8)
 			else:
 				scr = BoardScreen.new().setup(pz)
 		"code_lock":
@@ -743,6 +752,10 @@ func open_puzzle(pz: String) -> void:
 		"sign_discs", "crank", "cipher_wheels", "vice", "guardians", "sundial", "chapel_rings", "chapel_mirror", \
 				"chapel_slabs", "memorial":
 			scr = Zone5PuzzleScreen.new().setup(pz)
+		# zone 6 (slice-06-spec 6): the screen of zone 5 with the modes of zone 6
+		"catalogue", "letters", "cabinet", "tracing":
+			scr = Zone6PuzzleScreen.new().setup(pz)
+			(scr as Zone6PuzzleScreen).arg = arg
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -1638,6 +1651,9 @@ func finish_zone5() -> void:
 		await scene.finished
 		scene = null
 	Zone5.finish_zone(Game.state)
+	if Zone6.available(Game.data):
+		await enter_zone6()          # decision 55: the continuous game — no «Конец зоны 5» screen, the afternoon begins
+		return
 	var tw := create_tween()
 	tw.tween_interval(0.6)
 	tw.tween_property(_fade, "color:a", 1.0, 0.6)
@@ -1645,3 +1661,56 @@ func finish_zone5() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone5_finished.emit()
+
+
+# ------------------------------------------------------------ zone 6: the entry, the confession, the end (slice-06-spec 2)
+
+## After the lunch (or a save from the «Конец зоны 5» screen): the hall at one o'clock, Martha by the stairs with her
+## bucket and keys — her talk without choices (AFTN) opens by itself; G-20; autosave.
+func enter_zone6() -> void:
+	_busy = true
+	var en := Zone6.enter(Game.state)
+	Game.autosave()
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	_busy = false
+	_check_goals()
+	await _move_to(str(en["to"]), [])
+	Game.autosave()
+	Game.state_changed.emit()
+	open_dialog(str(en["dialog"]), str(en["npc"]))
+
+
+## Into the library after the board: Ida at her desk; the scene without choices in the frame of a talk
+## (DLG-IDAC-001…025, 021 only after the photo), then the punched card, the crank, Clara's thought and the end.
+func _conf_scene() -> void:
+	_busy = true
+	for p in NpcLogic.props(Game.state, Game.state.vp):
+		if str(p["npc"]) == "IDA":
+			pano.look_at_angles(float(p["sprite"]["yaw"]), 0.0)
+	await _play_scene(Zone6.conf_lines(Game.state), true)
+	_busy = false
+	for g in Zone6.conf_done(Game.state):
+		_toast_given(g)
+	_set_targets(Game.state.vp)
+	Game.autosave()
+	Game.state_changed.emit()
+	_check_goals()
+	await finish_zone6()
+
+
+## Clara's thought (DLG-END6-001), then «Конец зоны 6».
+func finish_zone6() -> void:
+	_busy = true
+	var lines: Array = Zone6.end_cfg(Game.data).get("lines", [])
+	if not lines.is_empty():
+		await _play_scene(lines, true)
+	Zone6.finish_zone(Game.state)
+	var tw := create_tween()
+	tw.tween_interval(0.6)
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone6_finished.emit()

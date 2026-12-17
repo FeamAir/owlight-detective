@@ -29,6 +29,7 @@ values of both profiles):
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import re
 import sys
 from pathlib import Path
@@ -627,10 +628,15 @@ def check_item_gates(d, rep, prof, vals) -> None:
 
 def forbidden_hits(fw: dict, ident: str, lang: str, text: str) -> list[str]:
     """The rules of world/forbidden_words.yaml (texts 13) one field breaks — every field on its own (13.4)."""
-    if not text or ident in (fw.get("allow") or []):
+    # the allow list takes shell patterns (zone 6: «pz.case03.*», «DLG-IDAC-*» — slice-06-texts.md 14.3)
+    if not text or any(fnmatch.fnmatchcase(ident, a) for a in (fw.get("allow") or [])):
         return []
     fl = re.IGNORECASE | re.UNICODE
     out = [f"«{r}»" for r in ((fw.get("any") or {}).get(lang) or []) if re.search(r, text, fl)]
+    # rules of some fields only (zone 6, texts 14.2 п. 2: the letters and Ida's draft)
+    for k in fw.get("keys") or []:
+        if any(fnmatch.fnmatchcase(ident, pat) for pat in k.get("keys") or []):
+            out += [f"«{r}»" for r in ((k.get("any") or {}).get(lang) or []) if re.search(r, text, fl)]
     for t in fw.get("together") or []:
         if t.get("lang") == lang and re.search(t["a"], text, fl) and re.search(t["b"], text, fl):
             out.append(f"«{t['a']}» + «{t['b']}»")

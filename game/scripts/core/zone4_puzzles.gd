@@ -342,7 +342,8 @@ static func case02_blanks(v: Dictionary, owned: Callable) -> Array:
 	var rep: Dictionary = v.get("report", {})
 	var out: Array = []
 	var paras: Array = Array(rep.get("paragraphs", [])).duplicate()
-	paras.append("verdict")
+	if blanks.has("verdict"):             # zone 6 (CASE-03): the conclusion is a paragraph of its own, no verdict blank
+		paras.append("verdict")
 	for para in paras:
 		var items: Array = []
 		if para == "verdict":
@@ -359,11 +360,25 @@ static func case02_blanks(v: Dictionary, owned: Callable) -> Array:
 	return out
 
 
-static func case02_answer(b: Dictionary, level: String) -> String:
+static func case02_answer(b: Dictionary, level: String, pool: Dictionary = {}) -> String:
 	var ans: Variant = b.get("answer", [])
 	if typeof(ans) == TYPE_DICTIONARY:
 		ans = ans.get(level, [])
+	if bool(b.get("any_of", false)) and not pool.is_empty():
+		for a in ans:                     # zone 6 (CASE-03 brooch_proof): the first of the answers the player owns
+			if pool.has(str(a)):
+				return str(a)
 	return str(ans[0]) if Array(ans).size() > 0 else ""
+
+
+## Is the chip right for the blank? any_of (zone 6, CASE-03 brooch_proof): any answer the board offers (owned).
+static func case02_fits(b: Dictionary, level: String, pool: Dictionary, chip: String) -> bool:
+	if bool(b.get("any_of", false)):
+		var ans: Variant = b.get("answer", [])
+		if typeof(ans) == TYPE_DICTIONARY:
+			ans = ans.get(level, [])
+		return chip != "" and Array(ans).has(chip) and pool.has(chip)
+	return chip == case02_answer(b, level)
 
 
 ## placed: {blank: chip}. Easy (per_blank): every wrong blank is named; normal / hard (per_paragraph): the first
@@ -371,8 +386,9 @@ static func case02_answer(b: Dictionary, level: String) -> String:
 static func case02_check(v: Dictionary, level: String, owned: Callable, placed: Dictionary) -> Dictionary:
 	var wrong: Array = []
 	var first := ""
+	var pool := case02_pool(v, level, owned)
 	for row in case02_blanks(v, owned):
-		if str(placed.get(row[1], "")) != case02_answer(row[2], level):
+		if not case02_fits(row[2], level, pool, str(placed.get(row[1], ""))):
 			wrong.append(row[1])
 			if first == "":
 				first = str(row[0])
@@ -407,8 +423,9 @@ static func solution(data: GameData, pz: String, level: String, owned: Callable 
 		"PZ-CASE-02":
 			var out := {}
 			var own := owned if owned.is_valid() else func(_s: String) -> bool: return true
+			var pool := case02_pool(v, level, own)
 			for row in case02_blanks(v, own):
-				out[row[1]] = case02_answer(row[2], level)
+				out[row[1]] = case02_answer(row[2], level, pool)
 			return out
 	return null
 

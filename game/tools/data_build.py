@@ -25,6 +25,7 @@ import zone2_data  # noqa: E402  zone 2 (slice-02-spec 8–9): loading, checks
 import zone3_data  # noqa: E402  zone 3 (slice-03-spec 11): loading, solvers, checks
 import zone4_data  # noqa: E402  zone 4 (slice-04-spec 11): loading, solvers, checks
 import zone5_data  # noqa: E402  zone 5 (slice-05-spec 11.2): solvers, checks
+import zone6_data  # noqa: E402  zone 6 (slice-06-spec 11.2): solvers, checks
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
@@ -39,7 +40,9 @@ SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare",
            # zone 4 (slice-04-spec 6, 11.2): tools/zone4_data.py ZONE4_SCREENS
            *zone4_data.ZONE4_SCREENS,
            # zone 5 (slice-05-spec 6, 11.2): tools/zone5_data.py ZONE5_SCREENS
-           *zone5_data.ZONE5_SCREENS)
+           *zone5_data.ZONE5_SCREENS,
+           # zone 6 (slice-06-spec 6, 11.2): tools/zone6_data.py ZONE6_SCREENS (CASE-03 — the board of CASE-02)
+           *zone6_data.ZONE6_SCREENS)
 SPEC_FILE = GAME_DIR.parent / "docs" / "levels" / "slice-01-spec.md"
 
 
@@ -589,6 +592,9 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
         for vid, vp in d["viewpoints"].items():
             loc = d["locations"].get(vp.get("location"), {})
             if (loc.get("map") or {}).get("page") == page and vid not in fp.get("viewpoints", {}):
+                if zone6_data.awaiting_render(d, vid):     # zone 6: Ida's room comes with programmer 2's render
+                    rep.warn(f"viewpoint {vid}: not on the floor plan {page} yet — zone 6, waiting for the blockout render")
+                    continue
                 rep.err(f"viewpoint {vid}: on map page {page} but not on the floor plan (re-render the house)")
         for r in fp.get("rooms", []):
             check_string(d, rep, r.get("name_key"), f"floorplan room {r.get('id')}")
@@ -996,6 +1002,9 @@ def check_item_icons_and_layers(d: dict, rep: Report) -> None:
         if (not asset or not p.exists()) and zone4_data.item_awaiting_render(d, iid):
             rep.warn(f"item {iid}: no icon yet (assets/items/{asset}.png) — zone 4, waiting for the blockout render")
             continue
+        if (not asset or not p.exists()) and zone6_data.item_awaiting_render(d, iid):
+            rep.warn(f"item {iid}: no icon yet (assets/items/{asset}.png) — zone 6, waiting for the blockout render")
+            continue
         if not asset or not p.exists():
             rep.err(f"item {iid}: no icon of its own (assets/items/{asset}.png — tools/render_icons.sh); the placeholder is not allowed")
             continue
@@ -1140,6 +1149,8 @@ def check_closeups_and_people(d: dict, rep: Report) -> None:
                     rep.warn(msg + " — house, waiting for the render; placeholder used")
                 elif zone4_data.awaiting_render(d, hs.get("vp", "")):
                     rep.warn(msg + " — zone 4, waiting for the blockout render")
+                elif zone6_data.awaiting_render(d, hs.get("vp", "")):
+                    rep.warn(msg + " — zone 6, waiting for the blockout render (programmer 2, blockout_zone6.gd)")
                 else:
                     rep.err(msg)
     pa = (d.get("pano_anchors") or {}).get("viewpoints") or {}
@@ -1147,6 +1158,8 @@ def check_closeups_and_people(d: dict, rep: Report) -> None:
     for an in d.get("npc_anchors_src") or []:
         vp = an.get("vp")
         house = zone2_data.house_vp(d, vp)          # zone 2: figures of the house wait for A's render (warning)
+        # zone 6: Martha / Ida of the afternoon wait for programmer 2's render (blockout_zone6.gd, render_people.sh)
+        house = house or zone6_data.anchor_awaiting_render(d, an.get("id", ""))
         if an.get("id") not in ((pa.get(vp) or {}).get("anchors") or {}):
             (rep.warn if house else rep.err)(f"npcs.yaml anchor {an.get('id')}: no marker in the 3D blockout for {vp} (pano_anchors.yaml)")
         if not any(s.get("anchor") == an.get("id") and s.get("vp") == vp for s in sprites):
@@ -1187,6 +1200,8 @@ def check_npcs(d: dict, rep: Report) -> None:
                     pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {})
                     or not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites)):
                 pass                               # zone 2: house figures — warned in check_closeups_and_people
+            elif zone6_data.anchor_awaiting_render(d, pl.get("anchor")):
+                pass                               # zone 6: waits for programmer 2's render — warned above
             elif pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {}):
                 rep.err(f"{pw}: anchor {pl.get('anchor')} not rendered for {an.get('vp')} (pano_anchors.yaml)")
             elif not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites):
@@ -2183,6 +2198,7 @@ def main() -> int:
     zone3_data.extend_load(d, rep, DATA_DIR)     # zone 3: slice_03, its events and start points
     zone4_data.extend_load(d, rep, DATA_DIR)     # zone 4: slice_04, its events and start points
     zone5_data.extend_load(d, rep, DATA_DIR)     # zone 5: slice_05 (11.1)
+    zone6_data.extend_load(d, rep, DATA_DIR)     # zone 6: slice_06 (11.1)
     check_references(d, rep)
     d["map"] = check_pano_anchors(d, rep)
     check_gate01_values(d, rep)
@@ -2205,6 +2221,7 @@ def main() -> int:
     graph3 = zone3_data.check(d, rep, check_line)                      # zone 3: spec 11.3
     graph4 = zone4_data.check(d, rep, check_line)                      # zone 4: spec 11.2
     zone5_data.check(d, rep, check_line)                               # zone 5: spec 11.2 (v0.3)
+    zone6_data.check(d, rep, check_line)                               # zone 6: spec 11.2 (v0.3)
     check_audio(d, rep)
     d["ambient_fx"] = build_ambient_fx(d, rep)
 

@@ -52,3 +52,13 @@ items:
   - { id: IT-WELD-SEAL, name_key: item.weld_seal, desc_key: item.weld_seal.desc, inspect: { asset: item_weld_seal, sides: 2 } }   # финал, OBS-05
   - { id: IT-FEATHER-4, name_key: item.feather4, desc_key: item.feather4.desc, inspect: { asset: item_feather4, sides: 2 },
       removable: false }                              # F4, слот «Совиный путь» (CHAP-03)
+  # --- зона 6 (slice-06-spec v0.3, 8.1). Иконки — из 3D-моделей каркаса зоны 6 (программист 2, render_icons.sh);
+  #   до рендера — предупреждение data_build (tools/zone6_data.py item_awaiting_render, slice_06.yaml items_new).
+  - { id: IT-FEATHER-3, name_key: item.feather3, desc_key: item.feather3.desc, inspect: { asset: item_feather3, sides: 2 },
+      removable: false }                              # F3, слот «Совиный путь» (WORK-05, ящик шкафа)
+  - { id: IT-BLUEPRINT-FRAG, name_key: item.blueprint_frag, desc_key: item.blueprint_frag.desc,
+      inspect: { asset: item_blueprint_frag, sides: 2 } }   # WORK-05 этап 3 → IDA-03, CASE-03; в зоне 6 не тратится (11.2 п. 12)
+  - { id: IT-PUNCH-CARD, name_key: item.punch_card, desc_key: item.punch_card.desc,
+      inspect: { asset: item_punch_card, sides: 2 } }       # EV-IDA-CONF → акт IV, STUDY-05
+  - { id: IT-PHONO-CRANK, name_key: item.phono_crank, desc_key: item.phono_crank.desc,
+      inspect: { asset: item_phono_crank, sides: 2 } }      # EV-IDA-CONF → акт IV, MUS-01
