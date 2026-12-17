@@ -224,6 +224,13 @@
    "kind": "open"
   }
  ],
+ "overlays": [
+  {
+   "image": "map_floor2_ida_open",
+   "when": "gate.GT-P25",
+   "room": "ida"
+  }
+ ],
  "landmarks": [
   {
    "room": "gal",

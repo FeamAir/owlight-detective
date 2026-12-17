@@ -66,6 +66,9 @@ func _want_patch(id: String) -> bool:
 
 
 func build_house() -> void:
+	# the 2nd floor map (spec 4.3): Ida's room hatched «closed» on the sheet, in its own tint after GT-P25 — an overlay
+	# drawn by tools/pano_bake.py (floorplan_f2.json overlays), shown by map_view.gd when `when` holds
+	b._plan2["overlays"] = [{"room": "ida", "image": "map_floor2_ida_open", "when": "gate.GT-P25"}]
 	_ida_room()
 	_old_points()
 	_people()
@@ -474,26 +477,36 @@ func _martha_things(fig: Node3D, keys: bool) -> void:
 		b._part_sphere(fig, Vector3(0.17, 0.78, -0.12), Vector3(0.03, 0.03, 0.006), _mat(BO.IRON.lightened(0.2)))
 
 
-## Ida standing (as ida_maze of zone 5: cardigan, midi skirt, dust sleeves, the brooch), a book open in her hands.
-func _ida_body(fig: Node3D) -> void:
+## Ida seated at a small reading table (the table in front of her, towards the viewer): chair, bent legs, the
+## upright torso, forearms on the table over an open book; cardigan, dust sleeves, the brooch, short dark hair.
+func _ida_seated(fig: Node3D) -> void:
 	var skin := _mat(Color("#E2C4AC"))
 	var hair := _mat(Color("#2A2220"))
 	var cardigan := _mat(CARDIGAN)
-	b._part_capsule(fig, Vector3(-0.07, 0.05, 0), Vector3(-0.07, 0.42, 0), 0.045, _mat(Color("#2A2624")))
-	b._part_capsule(fig, Vector3(0.07, 0.05, 0), Vector3(0.07, 0.42, 0), 0.045, _mat(Color("#2A2624")))
-	b._part_cone(fig, Vector3(0, 0.36, 0), 0.24, 0.15, 0.56, _mat(Color("#3A3E4A")))
-	b._part_capsule(fig, Vector3(0, 0.92, 0), Vector3(0, 1.24, 0), 0.155, cardigan)
-	b._part_box(fig, Vector3(0, 1.27, -0.13), Vector3(0.11, 0.05, 0.03), _mat(BO.IVORY), 0.0)
-	b._part_sphere(fig, Vector3(0.07, 1.16, -0.15), Vector3(0.018, 0.018, 0.008), b._mat2(BO.BRASS, 0.3, 0.8, 0.1))
-	b._part_capsule(fig, Vector3(-0.19, 1.24, 0), Vector3(-0.12, 0.96, -0.16), 0.05, cardigan)
-	b._part_capsule(fig, Vector3(0.19, 1.24, 0), Vector3(0.1, 0.98, -0.17), 0.05, cardigan)
-	b._part_capsule(fig, Vector3(-0.12, 0.98, -0.16), Vector3(-0.05, 0.98, -0.2), 0.042, _mat(Color("#C9C4B6")))
-	b._part_capsule(fig, Vector3(0.1, 1.0, -0.17), Vector3(0.04, 0.99, -0.2), 0.042, _mat(Color("#C9C4B6")))
-	b._part_box(fig, Vector3(0, 1.02, -0.25), Vector3(0.26, 0.02, 0.18), _mat(PAPER), 30.0)                  # the open book
-	b._part_sphere(fig, Vector3(0, 1.42, 0), Vector3(0.095, 0.115, 0.095), skin)
-	b._part_sphere(fig, Vector3(0, 1.47, 0.015), Vector3(0.105, 0.08, 0.105), hair)
-	b._part_sphere(fig, Vector3(0, 1.41, 0.04), Vector3(0.1, 0.07, 0.08), hair)
-	b._part_capsule(fig, Vector3(0.09, 1.48, -0.02), Vector3(0.11, 1.4, 0.05), 0.006, _mat(Color("#C8A040")))   # pencil behind the ear
+	var wood := _mat(BO.WALNUT)
+	b._part_box(fig, Vector3(0, 0.43, 0.05), Vector3(0.42, 0.04, 0.42), wood, 0.0)                              # chair seat
+	b._part_box(fig, Vector3(0, 0.8, 0.25), Vector3(0.42, 0.7, 0.04), wood, 0.0)                                # its back
+	for sx in [-0.18, 0.18]:
+		for sz in [-0.13, 0.23]:
+			b._part_box(fig, Vector3(sx, 0.21, sz), Vector3(0.035, 0.42, 0.035), wood, 0.0)
+	var skirt := _mat(Color("#3A3E4A"))
+	for sx in [-0.08, 0.08]:
+		b._part_capsule(fig, Vector3(sx, 0.5, 0.05), Vector3(sx, 0.5, -0.3), 0.075, skirt)                    # thighs (skirt)
+		b._part_capsule(fig, Vector3(sx, 0.47, -0.32), Vector3(sx, 0.06, -0.34), 0.045, _mat(Color("#2A2624")))   # shins
+		b._part_box(fig, Vector3(sx, 0.03, -0.4), Vector3(0.08, 0.05, 0.18), _mat(Color("#1E1A18")), 0.0)     # shoes
+	b._part_capsule(fig, Vector3(0, 0.62, 0.08), Vector3(0, 0.98, 0.06), 0.15, cardigan)                       # torso
+	b._part_box(fig, Vector3(0, 1.02, -0.07), Vector3(0.11, 0.05, 0.03), _mat(BO.IVORY), 0.0)                  # round collar
+	b._part_sphere(fig, Vector3(0.07, 0.9, -0.09), Vector3(0.018, 0.018, 0.008), b._mat2(BO.BRASS, 0.3, 0.8, 0.1))   # brooch
+	for sx in [-1.0, 1.0]:
+		b._part_capsule(fig, Vector3(sx * 0.18, 0.98, 0.05), Vector3(sx * 0.2, 0.78, -0.12), 0.05, cardigan)  # upper arms
+		b._part_capsule(fig, Vector3(sx * 0.2, 0.78, -0.12), Vector3(sx * 0.08, 0.8, -0.42), 0.042, _mat(Color("#C9C4B6")))   # dust sleeves on the table
+	b._part_sphere(fig, Vector3(0, 1.16, 0.02), Vector3(0.095, 0.115, 0.095), skin)                            # head, bent a little
+	b._part_sphere(fig, Vector3(0, 1.21, 0.04), Vector3(0.105, 0.08, 0.105), hair)
+	b._part_sphere(fig, Vector3(0, 1.15, 0.06), Vector3(0.1, 0.07, 0.08), hair)
+	b._part_capsule(fig, Vector3(0.09, 1.22, 0.0), Vector3(0.11, 1.14, 0.07), 0.006, _mat(Color("#C8A040")))   # pencil behind the ear
+	b._part_box(fig, Vector3(0, 0.38, -0.55), Vector3(0.75, 0.76, 0.5), wood, 0.0)                              # the reading table
+	b._part_box(fig, Vector3(0, 0.775, -0.45), Vector3(0.3, 0.012, 0.22), _mat(PAPER), 0.0)                   # the open book
+	b._part_box(fig, Vector3(0.25, 0.79, -0.65), Vector3(0.12, 0.03, 0.16), _mat(PAPER.darkened(0.08)), 0.0)  # a card stack
 
 
 func _people() -> void:
@@ -504,12 +517,10 @@ func _people() -> void:
 	_martha_things(_figure("martha_gal", "fig_martha", Vector3(4.0, F2, -80.6), 246.0, "NPC-GAL-MARTHA", ["VP-GAL-1"]), true)
 	# IDA-1: Martha dusting the washstand (5.6; −79.6), 4.4 m, three-quarter to the viewpoint
 	_martha_things(_figure("martha_ida", "fig_martha", Vector3(5.6, F2, -79.6), 255.0, "NPC-IDA-MARTHA", ["VP-IDA-1"]), false)
-	# LIB-1: Ida by the east window (14.0; −82.4), 4.4 m, ~51° — between HS-LIB-CASES-N and -E; a small reading
-	# table with a lamp is part of the sprite (no new furniture on the painted library)
+	# LIB-1: Ida at a small reading table by the east window (14.0; −82.4), 4.4 m, ~51° — between HS-LIB-CASES-N and
+	# -E; she sits (spec 5.3); the table and the chair are part of the sprite (no new furniture on the painted library)
 	var ida: Node3D = _figure("ida_lib", "fig_ida", Vector3(14.0, F, -82.4), 230.0, "NPC-LIB-IDA", ["VP-LIB-1"])
-	_ida_body(ida)
-	b._part_box(ida, Vector3(0.45, 0.38, -0.2), Vector3(0.5, 0.76, 0.45), _mat(BO.WALNUT), 0.0)
-	b._part_box(ida, Vector3(0.45, 0.78, -0.2), Vector3(0.24, 0.02, 0.3), _mat(PAPER.darkened(0.05)), 0.0)
+	_ida_seated(ida)
 
 
 # ================================================================== A4: viewpoint, A6: close-ups and screens
@@ -559,8 +570,7 @@ func _conf_frame() -> void:
 	for wx in [8.1, 13.9]:
 		b._spot(Vector3(wx, F + 2.4, -83.4), Vector3(wx + 0.4, F, -80.5), DAY, 1.8, 36.0, true, 7.0)
 	var fig: Node3D = b.person("fig_ida", Vector3(14.0, F, -82.4), 230.0)
-	_ida_body(fig)
-	b._part_box(fig, Vector3(0.45, 0.38, -0.2), Vector3(0.5, 0.76, 0.45), _mat(BO.WALNUT), 0.0)
+	_ida_seated(fig)
 	fig.get_parent().remove_child(fig)
 	root.add_child(fig)
 	b._geo = pv

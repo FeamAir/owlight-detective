@@ -600,6 +600,10 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
                 rep.err(f"viewpoint {vid}: on map page {page} but not on the floor plan (re-render the house)")
         for r in fp.get("rooms", []):
             check_string(d, rep, r.get("name_key"), f"floorplan room {r.get('id')}")
+        for ov in fp.get("overlays", []):           # zone 6: a closed room opened on the sheet (map_view.gd)
+            if not (GAME_DIR / "assets" / "map" / f"{ov.get('image')}.png").exists():
+                rep.err(f"floorplan_{page}.json: overlay {ov.get('image')} missing (tools/render_panos.sh)")
+            check_condition(d, rep, ov.get("when"), f"floorplan_{page}.json overlay {ov.get('image')}")
     return out_map
 
 

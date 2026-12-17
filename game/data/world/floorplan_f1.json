@@ -680,6 +680,7 @@
    "kind": "event"
   }
  ],
+ "overlays": [],
  "landmarks": [
   {
    "room": "hall",

@@ -65,14 +65,14 @@ sprites:
   vp: VP-LIB-1
   image: ida_lib@VP-LIB-1
   tap: true
-  yaw: 137.96
-  pitch: -10.62
-  width_deg: 14.39
-  height_deg: 21.04
-  dist: 4.4
+  yaw: 140.68
+  pitch: -13.18
+  width_deg: 11.48
+  height_deg: 19.58
+  dist: 4.2
   px:
-  - 341
-  - 504
+  - 274
+  - 469
 - id: veronica_stairs
   figure: fig_veronica
   anchor: NPC-HALL-VER

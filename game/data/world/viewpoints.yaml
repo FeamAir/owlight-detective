@@ -260,6 +260,7 @@ viewpoints:
   - id: VP-CONS-1
     location: LOC-CONS
     panorama: pan_cons_n1_day
+    panorama_day: pan_cons_n1_noon        # zone 5+ (decision 59): pan_cons_n1_day + art_src/painted/orangery_day_at_VP-CONS-1.png
     entry_yaw: 0
     interior: true
     first_entry_line: DLG-CONS-001

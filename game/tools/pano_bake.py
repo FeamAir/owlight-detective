@@ -418,6 +418,7 @@ FLOOR_TINT = {"hall": (140, 135, 124), "liv": (94, 100, 80), "din": (110, 60, 58
               "kit": (190, 180, 160), "corr": (122, 114, 102), "study": (74, 82, 52),
               "gal": (120, 96, 80), "jul": (106, 100, 86)}
 INK_RGB = (52, 56, 66)
+OPEN_TINT = (112, 92, 70)            # a closed room once opened (map overlays): warm, like the gallery
 
 
 def write_floorplan(bake: dict, fp: dict) -> dict:
@@ -501,9 +502,12 @@ def write_floorplan(bake: dict, fp: dict) -> dict:
             for k in range(4):
                 dr.line([(mid[0] - 4 + k * 2.7, mid[1] - 2), (mid[0] - 4 + k * 2.7, mid[1] - 10)], fill=INK_RGB, width=2)
         elif d["kind"] == "boundary":
+            box = (int(mid[0]) - 7, int(mid[1]) - 7, int(mid[0]) + 8, int(mid[1]) + 8)
+            d = {**d, "_unmarked": (box, img.crop(box))}               # for a map overlay that opens this door
             dr.line([(mid[0] - 5, mid[1] - 5), (mid[0] + 5, mid[1] + 5)], fill=INK_RGB, width=2)
             dr.line([(mid[0] - 5, mid[1] + 5), (mid[0] + 5, mid[1] - 5)], fill=INK_RGB, width=2)
         doors.append({**d, "u": round(mid[0] / W, 4), "v": round(mid[1] / H, 4)})
+    doors_out = [{k: v for k, v in d.items() if k != "_unmarked"} for d in doors]
     for wdw in fp["windows"]:                                       # windows: thin double line in the wall
         c, w_ = wdw["c"], wdw["w"]
         if wdw["ax"] == "x":
@@ -551,6 +555,40 @@ def write_floorplan(bake: dict, fp: dict) -> dict:
         dr.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], outline=INK_RGB + (200,), width=2)
         vps[vp] = {"page": page, "u": round(cx / W, 4), "v": round(cy / H, 4)}
     MAP_OUT.mkdir(parents=True, exist_ok=True)
+    # overlays (zone 6, Ida's room): a closed room in its own tint, shown by the map when `when` holds — the room's
+    # inside redrawn (paper, squares, tint, viewpoint rings) over the hatching, its walls and doors left to the sheet
+    overlays = []
+    for ov in fp.get("overlays", []):
+        r = next(r for r in fp["rooms"] if r["id"] == ov["room"])
+        poly = [px(p[0], p[1]) for p in r["poly"]]
+        inner = Image.new("RGB", (W, H), (237, 229, 207))           # RGB: the draw blends the translucent fills
+        idr = ImageDraw.Draw(inner, "RGBA")
+        for gx in range(0, W, 24):
+            idr.line([(gx, 0), (gx, H)], fill=(160, 170, 180, 40), width=1)
+        for gy in range(0, H, 24):
+            idr.line([(0, gy), (W, gy)], fill=(160, 170, 180, 40), width=1)
+        idr.polygon(poly, fill=OPEN_TINT + (40,))
+        for vp, v in vps.items():
+            cx, cy = v["u"] * W, v["v"] * H
+            idr.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], outline=INK_RGB + (200,), width=2)
+        mask = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(mask).polygon(poly, fill=255)
+        from PIL import ImageFilter
+        mask = mask.filter(ImageFilter.MinFilter(9))                   # 4 px inside the walls
+        for d in doors:                                                # the room's crossed door: the gap without the cross
+            if ov["room"] not in (d.get("a"), d.get("b")) or "_unmarked" not in d:
+                continue
+            box, snap = d["_unmarked"]
+            inner.paste(Image.composite(inner.crop(box), snap, mask.crop(box)), box[:2])   # the sheet's gap, the room's own inside
+            mask.paste(255, box)
+        inner = inner.convert("RGBA")
+        inner.putalpha(mask)
+        od = MAP_OUT / f"{ov['image']}.png"
+        inner.save(od, optimize=True)
+        oimp = od.with_name(od.name + ".import")
+        if not oimp.exists():
+            oimp.write_text(IMPORT_LOSSY.replace("compress/mode=1", "compress/mode=0"), encoding="utf-8")
+        overlays.append({"image": ov["image"], "when": ov["when"], "room": ov["room"]})
     dst = MAP_OUT / f"map_floor{page[1:]}.png"
     img.save(dst, optimize=True)
     imp = dst.with_name(dst.name + ".import")
@@ -559,9 +597,9 @@ def write_floorplan(bake: dict, fp: dict) -> dict:
     out = {"generated_by": "game/tools/render_panos.sh from game/art_src/house_blockout.tscn (blockout_house.gd ROOMS/DOORS/WINDOWS)",
            "page": page, "image": f"map_floor{page[1:]}", "size_px": [W, H],
            "frame_m": {"x0": x0, "z0": z0, "px_per_m": FLOOR_PX_PER_M}, "level_y": fp.get("level_y"),
-           "rooms": rooms, "doors": doors,
+           "rooms": rooms, "doors": doors_out,
            "windows": [{**w_, **dict(zip(("u", "v"), [round(v / s, 4) for v, s in zip(px(*((w_["at"], w_["c"]) if w_["ax"] == "x" else (w_["c"], w_["at"]))), (W, H))]))} for w_ in fp["windows"]],
-           "stairs": fp.get("stairs", []), "landmarks": [{**lm, "u": round(px(lm["x"], lm["z"])[0] / W, 4), "v": round(px(lm["x"], lm["z"])[1] / H, 4)} for lm in fp.get("landmarks", [])],
+           "stairs": fp.get("stairs", []), "overlays": overlays, "landmarks": [{**lm, "u": round(px(lm["x"], lm["z"])[0] / W, 4), "v": round(px(lm["x"], lm["z"])[1] / H, 4)} for lm in fp.get("landmarks", [])],
            "viewpoints": {vp: {"u": v["u"], "v": v["v"], "heading": bake["viewpoints"][vp]["heading"]} for vp, v in vps.items()}}
     (DATA / "world" / f"floorplan_{page}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{dst.relative_to(GAME)} {W}x{H}, data/world/floorplan_{page}.json ({len(rooms)} rooms, {len(doors)} doors)")

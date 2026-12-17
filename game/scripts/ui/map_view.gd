@@ -41,18 +41,22 @@ func _ready() -> void:
 	_bg.material = mat
 	add_child(_bg)
 	# zone 5 (slice-05-spec 4.3): the «Сад» sheet gets the workshop after the first visit, the open chapel after GT-P09
+	# zone 6 (slice-06-spec 4.3): the floor plans carry their own overlays (Ida's room after GT-P25)
+	var ovs: Array = []
 	if str(_page.get("page", "")) == "garden":
-		for ov in Game.data.raw.get("slice5", {}).get("map_overlays", []):
-			if not Game.state.cond_ok(ov.get("when")):
-				continue
-			var tr := TextureRect.new()
-			tr.texture = Game.data.texture("map", str(ov.get("image", "")))
-			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			tr.stretch_mode = TextureRect.STRETCH_SCALE
-			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			tr.material = mat
-			add_child(tr)
-			_overlays.append(tr)
+		ovs.append_array(Game.data.raw.get("slice5", {}).get("map_overlays", []))
+	ovs.append_array(_page.get("overlays", []))
+	for ov in ovs:
+		if not Game.state.cond_ok(ov.get("when")):
+			continue
+		var tr := TextureRect.new()
+		tr.texture = Game.data.texture("map", str(ov.get("image", "")))
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.material = mat
+		add_child(tr)
+		_overlays.append(tr)
 	_ink = Control.new()
 	UiKit.full_rect(_ink)
 	_ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
