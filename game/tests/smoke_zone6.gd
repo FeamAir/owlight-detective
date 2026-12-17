@@ -272,6 +272,12 @@ func _catalogue_layout(scr: Node) -> void:
 			_expect(l.get_line_count() * l.get_line_height() <= l.size.y + 1, "IDA-01: the row name «%s» whole" % l.text)
 			_expect(not l.text.begins_with("The"), "IDA-01: the row name without the article (%s)" % l.text)
 	_expect(names.size() == Zone6Puzzles.ida01_rows(scr._v).size(), "IDA-01: the row names differ (%s)" % str(names.keys()))
+	# QA r1 Н-3/Н-4: Clara's line over the screen keeps to the bottom row — never over the table
+	var ex := _ex()
+	if ex != null and not ex.current_line().is_empty() and ex._sub_panel.modulate.a > 0.0:
+		await _frames(2)
+		_expect(ex._sub_panel.get_global_rect().position.y >= tbl.get_global_rect().end.y - 1,
+			"IDA-01: the line strip below the table (%s / %s)" % [ex._sub_panel.get_global_rect(), tbl.get_global_rect()])
 	var heads: Array = tbl.get_children().slice(0, 4).map(func(h: Control) -> String: return (h as Label).text)
 	_expect(heads == ["automaton", "year", "mech", "drawer"].map(func(k: String) -> String: return _g.t("pz.ida01.col." + k)),
 		"IDA-01: the heads %s" % str(heads))

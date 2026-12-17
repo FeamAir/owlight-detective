@@ -2,10 +2,3 @@
 strings:
   debug.sp.z6_enter:    { ru: "Зона 6: после обеда", en: "Zone 6: after lunch" }
   debug.test.z6_enter:  { ru: "Зона 6 (после обеда, конец зоны 5)", en: "Zone 6 (after lunch, end of zone 5)" }
-  # QA r1 Б-2: подписи строк таблицы IDA-01 — без артикля в EN (в узкой колонке «The …» читалось как «The»).
-  #   Сценаристке: перенести в slice-06-texts.md, тогда ключи уйдут отсюда.
-  pz.ida01.row.gatekeeper: { ru: "Привратник", en: "Doorman" }
-  pz.ida01.row.musician:   { ru: "Музыкант", en: "Musician" }
-  pz.ida01.row.bird:       { ru: "Щегол", en: "Goldfinch" }
-  pz.ida01.row.scribe:     { ru: "Писарь", en: "Scribe" }
-  pz.ida01.row.ropewalker: { ru: "Канатоходец", en: "Tightrope walker" }

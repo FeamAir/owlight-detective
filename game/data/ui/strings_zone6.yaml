@@ -144,6 +144,11 @@ strings:
   pz.ida01.col.year:      { ru: "Год", en: "Year" }
   pz.ida01.col.mech:      { ru: "Механизм", en: "Mechanism" }
   pz.ida01.col.drawer:    { ru: "Ящик", en: "Drawer" }
+  pz.ida01.row.gatekeeper: { ru: "Привратник", en: "Doorman" }
+  pz.ida01.row.musician:  { ru: "Музыкант", en: "Musician" }
+  pz.ida01.row.bird:      { ru: "Щегол", en: "Goldfinch" }
+  pz.ida01.row.scribe:    { ru: "Писарь", en: "Scribe" }
+  pz.ida01.row.ropewalker: { ru: "Канатоходец", en: "Tightrope walker" }
   pz.ida01.facts:         { ru: "Записи", en: "Notes" }
   pz.ida01.facts_count:   { ru: "Прочитано записей: {n}", en: "Notes read: {n}" }
   pz.ida01.fix:           { ru: "Закрепить", en: "Fix in place" }

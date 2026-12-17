@@ -1053,6 +1053,36 @@ func queued_lines() -> Array:
 	return _sub_queue.map(func(q: Dictionary) -> String: return q["id"])
 
 
+var _fit_key := ""
+
+
+## The strip over a window keeps to max_h: the largest font (FONT_UI − 6 … 18) at which the line's wrapped height fits.
+func _fit_sub(max_h: float) -> void:
+	var txt := _sub_text.get_parsed_text()
+	var key := "%s|%d|%d" % [txt, int(max_h), int(size.x)]
+	if key == _fit_key:
+		return
+	_fit_key = key
+	var f: Font = _sub_text.get_theme_font("italics_font")
+	if f == null:
+		f = ThemeDB.fallback_font
+	var sb := _sub_panel.get_theme_stylebox("panel")
+	var pad_h := sb.content_margin_top + sb.content_margin_bottom if sb else 28.0
+	var avail := (_sub_panel.anchor_right - _sub_panel.anchor_left) * size.x - (sb.content_margin_left + sb.content_margin_right if sb else 56.0)
+	var fs := UiKit.FONT_UI - 6
+	while fs > 18:
+		var h := f.get_multiline_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, avail, fs).y
+		if h + pad_h <= max_h:
+			break
+		fs -= 2
+	_sub_text.add_theme_font_size_override("normal_font_size", fs)
+	_sub_text.add_theme_font_size_override("italics_font_size", fs)
+	sub_font_size = fs
+
+
+var sub_font_size := 0                 # tests: the font the strip over a window uses now
+
+
 ## Line on screen: {id, src} or {} (tests).
 func current_line() -> Dictionary:
 	return {"id": _sub_id, "src": _sub_src} if _sub_time > 0.0 else {}
@@ -1084,6 +1114,7 @@ func _process(delta: float) -> void:
 		_sub_panel.reparent(want, false)
 		_sub_text.add_theme_font_size_override("normal_font_size", UiKit.FONT_UI - 6 if over else UiKit.FONT_SUB)
 		_sub_text.add_theme_font_size_override("italics_font_size", UiKit.FONT_UI - 6 if over else UiKit.FONT_SUB)
+		_fit_key = ""
 		_sub_panel.anchor_left = 0.16 if over else 0.2
 		_sub_panel.anchor_right = 0.84 if over else 0.8
 		_sub_panel.offset_bottom = -24 - UiKit.BIG_TAP - (8 if over else 16)
@@ -1114,6 +1145,10 @@ func _process(delta: float) -> void:
 		_sub_panel.anchor_bottom = 0.0 if top else 1.0
 		_sub_panel.offset_bottom = 8.0 + UiKit.BIG_TAP if top else (-24 if low else -24 - UiKit.BIG_TAP - 8)
 		_sub_panel.offset_top = 8.0 if top else _sub_panel.offset_bottom - (UiKit.BIG_TAP if low else 40)
+		# QA zone 6 r1 Н-3/Н-4: a long line grew the strip upwards over the bottom of the board (the last entries of
+		#   IDA-01, the last line of a document) — the font steps down until the line fits its strip: the bottom row
+		#   over a puzzle, two lines elsewhere
+		_fit_sub(UiKit.BIG_TAP if low and not top else 84.0)
 	# transition marks never sit under a corner button (director review r3: «Сторожка» under «Карта»)
 	var avoid: Array = []
 	for b in [_map_btn, _bag_btn, _nb_btn, _menu_btn, _hint_btn]:

@@ -498,6 +498,11 @@ EN: та же сухая вежливость, без сокращений ("I d
 | pz.ida01.col.year | столбец | Год | Year | |
 | pz.ida01.col.mech | столбец | Механизм | Mechanism | |
 | pz.ida01.col.drawer | столбец | Ящик | Drawer | |
+| pz.ida01.row.gatekeeper | подпись строки таблицы | Привратник | Doorman | без артикля: узкая колонка (QA зоны 6 r1 Б-2); полоски и записи — `auto.*` |
+| pz.ida01.row.musician | то же | Музыкант | Musician | |
+| pz.ida01.row.bird | то же | Щегол | Goldfinch | |
+| pz.ida01.row.scribe | то же | Писарь | Scribe | |
+| pz.ida01.row.ropewalker | то же | Канатоходец | Tightrope walker | |
 | pz.ida01.facts | заголовок списка | Записи | Notes | |
 | pz.ida01.facts_count | счётчик | Прочитано записей: {n} | Notes read: {n} | spec 13.1 |
 | pz.ida01.fix | кнопка | Закрепить | Fix in place | как `GAL-01` |
