@@ -785,3 +785,32 @@ zones:
       - {what: cut, where: VP-MAZE-C, yaw: 208.1, why: "кроны деревьев за изгородью на фоне неба"}
       - {what: cut, where: VP-MAZE-C, yaw: 222.3, why: "кроны деревьев за изгородью на фоне неба"}
       - {what: chapel, where: "VP-GARD-1~VP-MAZE-C", why: "из сада видна только крыша часовни за воротами (925 px против 12927) — сравнение цвета по крохотному куску; крыша нарисована той же сланцевой, как на MAZE-C"}
+  zone5:
+    # Зона 5 (slice-05-spec v0.6): двор мастерской, флигель-мастерская, часовня. Предметы — obj_id каркаса
+    # (art_src/blockout_zone5.gd). Дневные близнецы GARD-1/MAZE-C — не точки обзора, их сверяли глазами
+    # (builds/zone5-paint/before_after.jpg, docs/art/zone5-pano-log.md).
+    viewpoints: [VP-WORK-0, VP-WORK-1, VP-CHAP-1]
+    touch: true
+    flat: true
+    objects:
+      - {id: work_door, obj_id: work_door}
+      - {id: sec_window, obj_id: sec_window}
+      - {id: work_cabinet, obj_id: work_cabinet}
+      - {id: work_cards, obj_id: work_cards}
+      - {id: work_lighttable, obj_id: work_lighttable}
+      - {id: work_cipher, obj_id: work_cipher}
+      - {id: work_drive, obj_id: work_drive}
+      - {id: work_automaton, obj_id: work_automaton}
+      - {id: work_gnomon, obj_id: work_gnomon}
+      - {id: work_vice, obj_id: work_vice}
+      - {id: chap_altar, obj_id: chap_altar}
+      - {id: chap_bell, obj_id: chap_bell}
+      - {id: chap_board, obj_id: chap_board}
+      - {id: chap_glass, obj_id: chap_glass}
+      - {id: chap_slabs, obj_id: chap_slabs}
+      - {id: chapel_lock, obj_id: chapel_lock}
+    # Каркас до росписи: панорамы зоны 5 из коммита 869484a (каркас v0.6 перед росписью).
+    ref_dir: builds/zone5-blockout/ref
+    ref_commit: 869484a
+    decor_frames: []
+    accepted: []

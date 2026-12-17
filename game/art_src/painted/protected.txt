@@ -20,12 +20,7 @@ assets/cu/*.jpg*
 # zone 5 blockout outputs, NOT painted yet: the blockout render must still update them (slice-05 14.3a). One asset per
 # line, each one built by art_src/blockout_zone5.gd (tools/test_render_guard.py checks it). Remove the line when the
 # artist paints the file (снять, когда художник распишет). The zone 5 close-ups and frames are painted (2026-12-17,
-# docs/art/zone5-cu-log.md): only the panoramas are left here.
-!assets/pano/pan_work_yard_day.jpg*
-!assets/pano/pan_work_n1_day.jpg*
-!assets/pano/pan_chap_n1_day.jpg*
-!assets/pano/pan_gard_n1_day.jpg*
-!assets/pano/pan_maze_c_day.jpg*
+# docs/art/zone5-cu-log.md), the zone 5 panoramas too (docs/art/zone5-pano-log.md): nothing is left here.
 # zone 6 blockout outputs, NOT painted yet (slice-06 14.3 A4, A6) — art_src/blockout_zone6.gd; same rule as zone 5
 !assets/pano/pan_ida_1_day.jpg*
 !assets/cu/cu_ida_desk.jpg*
