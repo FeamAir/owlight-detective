@@ -257,7 +257,17 @@ func show_feedback(fb: Dictionary) -> void:
 		body = Game.line(fb["line"], fb_params)
 	if title == "" and body == "":
 		return
+	if body != "" and _bare(body) == _bare(title):              # «Неверно / Неверно.» — one word once (QA zone6 r2 Н-2)
+		body = ""
 	show_card(title, body, UiKit.LAMP)
+
+
+static func _bare(s: String) -> String:
+	var out := ""
+	for ch in s.strip_edges().to_lower():
+		if not ch in ".,!?…:;«»\"' ":
+			out += ch
+	return out
 
 
 ## Wrong answer: stats + reaction; on the «уверенность» screens −1 and, at zero, the current stage resets.

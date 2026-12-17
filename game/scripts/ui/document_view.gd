@@ -131,4 +131,10 @@ func _ready() -> void:
 	var body := UiKit.label(doc_text(doc_id) if doc_id != "" else extra_text, UiKit.FONT_SUB + 2, UiKit.INK)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(body)
+	# the line strip sits in the bottom row over the paper (explore_screen, QA zone 6 r2 Н-4): a long text scrolls
+	# its last line above it
+	var tail := Control.new()
+	tail.name = "StripRoom"
+	tail.custom_minimum_size = Vector2(0, UiKit.BIG_TAP)
+	v.add_child(tail)
 	add_back_button()

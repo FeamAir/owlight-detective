@@ -1131,6 +1131,9 @@ func _process(delta: float) -> void:
 		# (zone 4 too, QA zone 4 r1 К3: the strip covered the gate of the maze plan)
 		# (zone 5 too, QA zone 5 r1 М-6: the strip covered the slabs of CHAP-02, the figures of CHAP-04, the south statue)
 		var low := top_ov is Zone3PuzzleScreen or top_ov is Zone4PuzzleScreen or top_ov is Zone5PuzzleScreen
+		# (a document too, QA zone 6 r2 Н-4: above the bottom row the strip covered the last line of Ida's notebook;
+		#   in the bottom row, right of «Назад», it is over the paper's empty bottom margin — DocumentView keeps one)
+		low = low or top_ov is DocumentView
 		# the plan on the plate (cu_gard_plan) fills the bottom row up to its gate and the action button is wide: the
 		# strip goes to the top edge there, over the empty sky above the centre
 		var top := top_ov is CloseupScreen and (top_ov as CloseupScreen).asset == "cu_gard_plan"

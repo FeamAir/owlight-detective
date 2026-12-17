@@ -171,8 +171,34 @@ func _child(ex: Node, hs: String, cid: String) -> void:
 		return
 	ex._on_child(cu, hs, cid)
 	await _frames(4)
+	_strip_clear_of_document(ex)
 	await _shot(hs + "_" + cid)
 	await _close_all(ex)
+
+
+static func _bare(t: String) -> String:
+	var out := ""
+	for ch in t.strip_edges().to_lower():
+		if not ch in ".,!?…:;«»\"' ":
+			out += ch
+	return out
+
+
+## QA r2 Н-4: Clara's line over a document keeps off its text (Ida's notebook: the last line «Музыканта» was under it).
+func _strip_clear_of_document(ex: Node) -> void:
+	var n: int = ex._overlays.get_child_count()
+	var dv: Node = ex._overlays.get_child(n - 1) if n > 0 else null
+	if dv == null or not "doc_id" in dv or ex.current_line().is_empty() or not ex._sub_panel.visible or ex._sub_panel.modulate.a <= 0.0:
+		return
+	var room: Control = dv.find_child("StripRoom", true, false)
+	_expect(room != null, "a document keeps room for the line strip")
+	if room == null:
+		return
+	var body: Control = room.get_parent().get_child(room.get_index() - 1)
+	var view: Rect2 = room.get_parent().get_parent().get_global_rect()
+	if body.get_global_rect().end.y <= view.end.y:                  # the whole text in view, not scrolled
+		_expect(ex._sub_panel.get_global_rect().position.y >= body.get_global_rect().end.y - 1,
+			"%s: the line strip below the text (%s / %s)" % [dv.doc_id, ex._sub_panel.get_global_rect(), body.get_global_rect()])
 
 
 func _screen(ex: Node, pz: String) -> Node:
@@ -218,6 +244,9 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 		if pz == "PZ-IDA-03" and _lvl == "easy":
 			noticed = int(_g.state.stats_for(pz)["errors"]) == errs     # easy: the latch — no «Сверить», no mistake
 		_expect(noticed, "%s: the mistake is noticed" % pz)
+		if scr.card_visible() and scr._card_title.visible and scr._card_body.visible:     # QA r2 Н-2: no «Неверно / Неверно.»
+			_expect(_bare(scr._card_title.text) != _bare(scr._card_body.text),
+				"%s: the mistake card says one thing once (%s / %s)" % [pz, scr._card_title.text, scr._card_body.text])
 		await _shot(pz + "_mistake")
 		await _wait_unlock(scr)
 	scr.set_answer(Zone6Puzzles.solution(_g.data, pz, _lvl, _own()))
@@ -278,6 +307,13 @@ func _catalogue_layout(scr: Node) -> void:
 		await _frames(2)
 		_expect(ex._sub_panel.get_global_rect().position.y >= tbl.get_global_rect().end.y - 1,
 			"IDA-01: the line strip below the table (%s / %s)" % [ex._sub_panel.get_global_rect(), tbl.get_global_rect()])
+		# QA r2 Н-4: and below the side column (the bottom row of the drawer pictogram)
+		var col: Node = scr.side
+		while col != null and not col is ScrollContainer:
+			col = col.get_parent()
+		if col != null:
+			_expect(ex._sub_panel.get_global_rect().position.y >= (col as Control).get_global_rect().end.y - 1,
+				"IDA-01: the line strip below the side column (%s / %s)" % [ex._sub_panel.get_global_rect(), (col as Control).get_global_rect()])
 	var heads: Array = tbl.get_children().slice(0, 4).map(func(h: Control) -> String: return (h as Label).text)
 	_expect(heads == ["automaton", "year", "mech", "drawer"].map(func(k: String) -> String: return _g.t("pz.ida01.col." + k)),
 		"IDA-01: the heads %s" % str(heads))
