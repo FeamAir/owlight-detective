@@ -328,7 +328,7 @@ def check_references(d: dict, rep: Report) -> None:
         for ov in vp.get("overlays", []) or []:
             if "only_if" in ov:
                 check_condition(d, rep, ov["only_if"], f"{w} overlay {ov['id']}")
-            if ov.get("kind") not in ("sign", "wallclock"):
+            if ov.get("kind") not in ("sign", "wallclock", "drawer"):
                 rep.err(f"{w}: overlay {ov['id']} unknown kind {ov.get('kind')}")
             if ov.get("kind") == "wallclock":
                 # the hands show a time of the values (never drawn from code): every profile, every level it is shown on
@@ -566,6 +566,8 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
             cmp(f"viewpoint {vid} exit → {ex['to']}", ex, anc.get(f"exit:{vid}>{ex['to']}"), ("yaw", "pitch"))
             check_string(d, rep, ex.get("label_key"), f"viewpoint {vid} exit → {ex['to']}")
         for ov in vp.get("overlays", []) or []:
+            if ov.get("kind") == "drawer":
+                continue                   # zone 6: its cells are anchors of their own (zone6_data.drawer_overlays)
             cmp(f"viewpoint {vid} overlay {ov['id']}", ov, anc.get(ov["id"]))
         for hid in vp.get("hotspots", []):
             hs = d["hotspots"].get(hid)
@@ -1158,8 +1160,6 @@ def check_closeups_and_people(d: dict, rep: Report) -> None:
     for an in d.get("npc_anchors_src") or []:
         vp = an.get("vp")
         house = zone2_data.house_vp(d, vp)          # zone 2: figures of the house wait for A's render (warning)
-        # zone 6: Martha / Ida of the afternoon wait for programmer 2's render (blockout_zone6.gd, render_people.sh)
-        house = house or zone6_data.anchor_awaiting_render(d, an.get("id", ""))
         if an.get("id") not in ((pa.get(vp) or {}).get("anchors") or {}):
             (rep.warn if house else rep.err)(f"npcs.yaml anchor {an.get('id')}: no marker in the 3D blockout for {vp} (pano_anchors.yaml)")
         if not any(s.get("anchor") == an.get("id") and s.get("vp") == vp for s in sprites):
@@ -1200,8 +1200,6 @@ def check_npcs(d: dict, rep: Report) -> None:
                     pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {})
                     or not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites)):
                 pass                               # zone 2: house figures — warned in check_closeups_and_people
-            elif zone6_data.anchor_awaiting_render(d, pl.get("anchor")):
-                pass                               # zone 6: waits for programmer 2's render — warned above
             elif pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {}):
                 rep.err(f"{pw}: anchor {pl.get('anchor')} not rendered for {an.get('vp')} (pano_anchors.yaml)")
             elif not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites):

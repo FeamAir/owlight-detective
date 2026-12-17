@@ -5,6 +5,25 @@
 # fractions of the frame); image: assets/patches/<image>.png (px — its size: the painted version keeps it).
 # When each patch is shown — world/patches.yaml.
 patches:
+  clock_13:
+    shown_in:
+    - cam:
+        pitch: 4.34
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.026713
+        ty: 0.023785
+        yaw: 359.79
+      height_deg: 2.73
+      image: clock_13_at_VP-HALL-1
+      pitch: 4.34
+      px: [146, 130]
+      vp: VP-HALL-1
+      width_deg: 3.06
+      yaw: 359.79
+    - closeup: cu_hall_clock
+      image: clock_13_at_cu_hall_clock
+      px: [110, 100]
+      rect: [0.4612, 0.1431, 0.0688, 0.1389]
   clock_18:
     shown_in:
     - cam:
@@ -149,6 +168,40 @@ patches:
       vp: VP-ALLEY-1
       width_deg: 7.07
       yaw: 112.43
+  ida_table_filled:
+    shown_in:
+    - cam:
+        pitch: -9.75
+        rect: [0.361204, 0.0, 0.755853, 1.0]
+        tx: 0.051793
+        ty: 0.011086
+        yaw: 24.17
+      height_deg: 1.27
+      image: ida_table_filled_at_VP-IDA-1
+      pitch: -9.75
+      px: [118, 64]
+      vp: VP-IDA-1
+      width_deg: 2.34
+      yaw: 24.52
+    - closeup: cu_ida_desk
+      image: ida_table_filled_at_cu_ida_desk
+      px: [257, 165]
+      rect: [0.4619, 0.4069, 0.1606, 0.2292]
+  idadoor_open:
+    shown_in:
+    - cam:
+        pitch: -3.87
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.08371
+        ty: 0.237054
+        yaw: 138.54
+      height_deg: 26.67
+      image: idadoor_open_at_VP-GAL-1
+      pitch: -3.87
+      px: [452, 1280]
+      vp: VP-GAL-1
+      width_deg: 9.57
+      yaw: 138.54
   libdoor_ajar:
     shown_in:
     - cam:
@@ -164,6 +217,25 @@ patches:
       vp: VP-HALL-1
       width_deg: 11.16
       yaw: 336.76
+  lighttable_sheets:
+    shown_in:
+    - cam:
+        pitch: -13.12
+        rect: [0.038813, 0.104987, 0.945205, 0.973753]
+        tx: 0.159828
+        ty: 0.069514
+        yaw: 219.3
+      height_deg: 6.91
+      image: lighttable_sheets_at_VP-WORK-1
+      pitch: -13.43
+      px: [794, 331]
+      vp: VP-WORK-1
+      width_deg: 16.49
+      yaw: 219.15
+    - closeup: cu_work_lighttable
+      image: lighttable_sheets_at_cu_work_lighttable
+      px: [966, 522]
+      rect: [0.2, 0.1194, 0.6038, 0.725]
   orangery_lit:
     shown_in:
     - cam:

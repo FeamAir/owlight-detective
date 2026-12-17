@@ -88,6 +88,48 @@ class FrozenAndKeyed(unittest.TestCase):
                 rg.rules, rg.MANIFEST = old_rules, old_man
 
 
+class KeyedList(unittest.TestCase):
+    def test_frozen_exception_and_keyed_list(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "game"
+            (root / "assets/people").mkdir(parents=True)
+            (root / "data").mkdir()
+            (root / "assets/people/p@A.png").write_bytes(b"painted")
+            sprites = "# head\nsprites:\n- id: p\n  image: p@A\n  yaw: 1\n"
+            (root / "data/s.yaml").write_text(sprites)
+            man = Path(d) / "m.txt"
+            man.write_text("frozen assets/people/*\nkeyed data/s.yaml assets/people/{}.png sprites.image\n"
+                           "!assets/people/n@B.png*\n")
+            old_rules, old_man = rg.rules, rg.MANIFEST
+            rg.MANIFEST = man
+            rg.rules = lambda manifest=man: old_rules(manifest)
+            try:
+                bak = Path(d) / "bak"
+                rg.save(bak, root, rg.rules(man), man)
+                (root / "assets/people/p@A.png").write_bytes(b"blockout")     # the render: the painted one over
+                (root / "assets/people/n@B.png").write_bytes(b"new")          # a taken-out figure: may be added
+                (root / "assets/people/x@C.png").write_bytes(b"orphan")       # any other: removed
+                (root / "data/s.yaml").write_text("# head\nsprites:\n- id: p\n  image: p@A\n  yaw: 9\n"
+                                                  "- id: n\n  image: n@B\n  yaw: 5\n- id: x\n  image: x@C\n  yaw: 3\n")
+                rg.restore(bak, root, man)
+                self.assertEqual((root / "assets/people/p@A.png").read_bytes(), b"painted")
+                self.assertTrue((root / "assets/people/n@B.png").exists())
+                self.assertFalse((root / "assets/people/x@C.png").exists())
+                import yaml
+                s = {e["image"]: e["yaw"] for e in yaml.safe_load((root / "data/s.yaml").read_text())["sprites"]}
+                self.assertEqual(s["p@A"], 1, "the painted sprite keeps its place")
+                self.assertEqual(s["n@B"], 5, "the new figure takes the render's")
+                self.assertNotIn("x@C", s, "a sprite the frozen set removes has no entry either")
+                # only the protected entry moved: the file comes back byte for byte
+                rg.save(bak, root, rg.rules(man), man)
+                before = (root / "data/s.yaml").read_text()
+                (root / "data/s.yaml").write_text(before.replace("yaw: 1", "yaw: 4"))
+                rg.restore(bak, root, man)
+                self.assertEqual((root / "data/s.yaml").read_text(), before)
+            finally:
+                rg.rules, rg.MANIFEST = old_rules, old_man
+
+
 class Stamps(unittest.TestCase):
     def test_stale_by_content_not_mtime(self):
         with tempfile.TemporaryDirectory() as d:
@@ -111,11 +153,14 @@ class Repository(unittest.TestCase):
         for rel in ("assets/cu/cu_cons_bench.jpg", "assets/cu/cu_maze_dial.jpg", "assets/cu/scene_supper.jpg",
                     "assets/cu/night1_hall.jpg", "assets/cu/cu_liv_orangery.jpg", "assets/layers/gate_wallclock_body.png",
                     "assets/layers/gate_wallclock_pendulum.png", "assets/map/map_grounds.jpg", "assets/pano/pan_hall_n1_day.jpg",
-                    "assets/pano_fx/pan_gate_n1_day_fx.png", "data/world/item_layers.yaml", "data/world/people_sprites.yaml",
+                    "assets/pano_fx/pan_gate_n1_day_fx.png", "data/world/item_layers.yaml", "assets/people/car_gate@VP-GATE-1.png",
                     "data/world/pano_fx.yaml", "art_src/painted/cu/cu_lib_desk.jpg"):
             self.assertTrue(rg.is_protected(rel), rel)
             self.assertTrue((GAME / rel).exists(), f"{rel} is in the tree")
         self.assertFalse(rg.is_protected("assets/cu/photo_workshop_orig.jpg"))
+        # people_sprites.yaml follows its sprites (keyed list); the zone 6 blockout figures are taken out of the set
+        self.assertIn(("data/world/people_sprites.yaml", "assets/people/{}.png", "sprites.image"), rg.keyed())
+        self.assertFalse(rg.is_protected("assets/people/martha_gal@VP-GAL-1.png"))
 
     def test_every_rule_matches_something(self):
         rl = rg.rules()
@@ -154,8 +199,15 @@ class UnpaintedExclusions(unittest.TestCase):
         for inc, pat in rl:
             if inc or pat == "assets/cu/photo_*":
                 continue
+            f = re.fullmatch(r"assets/people/([a-z0-9_]+)@(VP-[A-Z0-9-]+)\.png\*", pat)
+            if f:                                  # zone 6 blockout figure: its sprite id is a blockout_zone6.gd figure
+                self.assertIn(f'_figure("{f.group(1)}"', z5, f"!{pat}: not a zone 6 blockout figure")
+                self.assertFalse(rg.is_protected(f"assets/people/{f.group(1)}@{f.group(2)}.png", rl), pat)
+                n += 1
+                continue
             m = re.fullmatch(r"assets/(pano|cu)/([a-z0-9_]+)\.jpg\*", pat)
-            self.assertIsNotNone(m, f"protected.txt !{pat}: one asset per line (assets/pano|cu/<name>.jpg*)")
+            self.assertIsNotNone(m, f"protected.txt !{pat}: one asset per line (assets/pano|cu/<name>.jpg*, "
+                                    f"assets/people/<sprite>@<VP>.png*)")
             name = m.group(2)
             self.assertIn(f'"{name}"', z5, f"!{pat}: not a zone 5/6 blockout output (art_src/blockout_zone5.gd, blockout_zone6.gd)")
             self.assertNotIn(name, painted, f"!{pat}: painted (art_src/painted) — take the line out of protected.txt")

@@ -36,7 +36,7 @@ var avoid_rects: Array = []
 
 var hotspots: Array = []    # [{id, yaw, pitch, size_deg, hit?}]
 var exits: Array = []       # [{index, yaw, pitch, locked, icon, to, label, fresh, hotspot?}] — hotspot: a zone's mark
-var decals: Array = []      # [{kind: "sign"/"wallclock", sign, yaw, pitch, size_deg, style}] — signs: relief in the stone
+var decals: Array = []      # [{kind: "sign"/"wallclock"/"drawer", sign, yaw, pitch, size_deg, style}] — signs: relief in the stone
 ## zone 2 (director decision 6, spec 1.3): signs over door zones [{yaw, pitch, size_deg, kind: keyhole/hand/unvisited}]
 var badges: Array = []
 ## v1.4 people and props over the panorama (sprites of world/people_sprites.yaml, NpcLogic.present / props):
@@ -517,6 +517,10 @@ func _draw_relief() -> void:
 func _draw_overlay() -> void:
 	var ppd := PanoMath.px_per_degree(size, projection().x)
 	for dc in decals:
+		if dc.get("kind", "sign") == "drawer":
+			var sd := screen_pos(dc["yaw"], dc["pitch"])
+			if sd["visible"]:
+				_draw_drawer(sd["pos"], float(dc["size_deg"]) * ppd * scale_at(dc["yaw"], dc["pitch"]))
 		if dc.get("kind", "sign") != "wallclock":
 			continue
 		if screen_pos(dc["yaw"], dc["pitch"])["visible"]:
@@ -752,6 +756,29 @@ func _fill_uv(fr: Dictionary, uvs: Array, col: Color) -> void:
 	cols.resize(pts.size())
 	cols.fill(col)
 	RenderingServer.canvas_item_add_triangle_array(_overlay.get_canvas_item(), idx, pts, cols)
+
+
+## Zone 6 (cabinet_drawer_open): a drawer of the plan cabinet pulled out — the dark opening over its closed front,
+## the empty inside of the drawer coming towards the viewer (below: the camera looks down on the cabinet) and its
+## front with the brass pull. Blockout stand-in in the place of the anchor (size w — the width of the front).
+func _draw_drawer(c: Vector2, w: float) -> void:
+	var h := w * 0.72
+	var wood := Color("#8A6A45")
+	var inner := Color("#B79A72")
+	_overlay.draw_rect(Rect2(c - Vector2(w, h) * 0.5, Vector2(w, h)), Color("#1E140C", 0.95))
+	var top := c.y + h * 0.5 - h * 0.15
+	var out := h * 0.55
+	var spread := w * 0.06
+	var pts := PackedVector2Array([Vector2(c.x - w * 0.46, top), Vector2(c.x + w * 0.46, top),
+		Vector2(c.x + w * 0.46 + spread, top + out), Vector2(c.x - w * 0.46 - spread, top + out)])
+	_overlay.draw_colored_polygon(pts, inner)
+	_overlay.draw_polyline(PackedVector2Array([pts[0], pts[3]]), wood.darkened(0.3), maxf(1.0, w * 0.03))
+	_overlay.draw_polyline(PackedVector2Array([pts[1], pts[2]]), wood.darkened(0.3), maxf(1.0, w * 0.03))
+	var fw := w * 0.92 + spread * 2.0
+	var fr := Rect2(Vector2(c.x - fw * 0.5, top + out), Vector2(fw, h * 0.55))
+	_overlay.draw_rect(fr, wood)
+	_overlay.draw_rect(fr, wood.darkened(0.45), false, maxf(1.0, w * 0.025))
+	_overlay.draw_rect(Rect2(fr.get_center() - Vector2(w * 0.14, h * 0.05), Vector2(w * 0.28, h * 0.1)), Color("#C9A24A"))
 
 
 ## Ходики (hard only; spec 1670 — a false time for GATE-03): the painted body (gate_wallclock_body) and pendulum

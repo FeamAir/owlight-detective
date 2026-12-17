@@ -43,9 +43,16 @@ keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 frozen assets/layers/*
 data/world/item_layers.yaml
 
-# people sprites (matched to the paintings by sprite_match.py) and where they stand
+# people sprites (matched to the paintings by sprite_match.py) and where they stand: an entry of people_sprites.yaml
+# follows its protected sprite, new ones stay
 frozen assets/people/*
-data/world/people_sprites.yaml
+keyed data/world/people_sprites.yaml assets/people/{}.png sprites.image
+# zone 6 figures, blockout sprites (decision: people are painted later for the whole game). One sprite per line, each
+# one built by art_src/blockout_zone6.gd; remove the line when it is painted.
+!assets/people/martha_hall_keys@VP-HALL-1.png*
+!assets/people/martha_gal@VP-GAL-1.png*
+!assets/people/martha_ida@VP-IDA-1.png*
+!assets/people/ida_lib@VP-LIB-1.png*
 
 # «Живая картинка»: effect masks fitted to the painted panoramas, and their numbers
 frozen assets/pano_fx/*

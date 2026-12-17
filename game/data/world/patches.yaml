@@ -15,7 +15,7 @@ patches:
                    clock: { values: EV-AFTER-SUPPER.clock, shows: "20:00" }, note: "после ужина часы бьют восемь" }
   clock_21:      { when: { all: [gate.GT-P11, { not: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } }] },
                    clock: { values: GT-P11.clock, shows: "21:00" }, note: "оранжерея открыта" }
-  clock_22:      { when: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] }, clock: { values: EV-NIGHT1.clock, shows: "22:00" },
+  clock_22:      { when: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01, { not: ev.EV-ZONE6-ENTER }] }, clock: { values: EV-NIGHT1.clock, shows: "22:00" },
                    note: "доска и лабиринт решены — Марта в холле" }
   pantry_open:   { when: ev.EV-SUPPER, note: "VP-KIT-1: дверь кладовой открыта, маслёнка на полке у двери (пока не взята)" }
   orangery_open: { when: gate.GT-P11, note: "VP-LIV-1: дверь оранжереи открыта, в проёме — вид с VP-CONS-1; маслёнка и кочерга у двери" }
@@ -26,3 +26,11 @@ patches:
   # --- зона 5 (slice-05-spec 5.5, 8.1 HS-POKER-AGAIN): кочерга, оставленная у двери оранжереи после CONS-01, лежит на полу
   #   у порога, пока её не взяли снова (слой из пикселей слоя кочерги у камина, поверх расписанной панорамы и orangery_open).
   poker_orangery: { when: { all: [ev.EV-ZONE5-ENTER, { not: seen.z5_poker_again }] }, note: "VP-LIV-1: кочерга на полу у порога оранжереи (зона 5)" }
+  # --- зона 6 (slice-06-spec v0.3, 5.5, 7.1, 14.3 A5): слои — каркас зоны 6 (blockout_zone6.gd, tools/render_patches.sh).
+  #   Ящик шкафа cabinet_drawer_open — слой по values (якорь work_drawer_rRcC), не заплатка: item_layers / Zone6.
+  clock_13:      { when: { all: [ev.EV-ZONE6-ENTER, { not: ev.EV-ZONE6-END }] }, clock: { values: EV-ZONE6-ENTER.clock, shows: "13:00" },
+                   note: "VP-HALL-1: часы холла стоят на часе дня всю зону 6 (spec 15 п. 8); clock_22 при этом снят" }
+  idadoor_open:  { when: gate.GT-P25, note: "VP-GAL-1: дверь Иды открыта после П25 (та же створка, что изнутри, решение 42)" }
+  ida_table_filled: { when: solved.PZ-IDA-01, note: "VP-IDA-1: тетрадь сводной таблицы на столе Иды заполнена" }
+  lighttable_sheets: { when: { all: [solved.PZ-WORK-05, { not: has.IT-BLUEPRINT-FRAG }, { not: ev.EV-ZONE6-END }] },
+                   note: "VP-WORK-1: две кальки с латунным зажимом на световом столе, пока фрагмент не в сумке (в зоне 7 его отдают Иде — слой не возвращается)" }

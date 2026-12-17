@@ -101,6 +101,20 @@ func _move(ex: Node, vp: String) -> void:
 	_expect(_g.state.vp == vp, "moved to %s (at %s)" % [vp, _g.state.vp])
 
 
+## The exit mark of this viewpoint that leads to `to` (as a finger on the mark).
+func _tap_exit(ex: Node, to: String) -> void:
+	await _quiet(ex)
+	ex._set_targets(_g.state.vp)
+	var idx := -1
+	for i in ex._exits.size():
+		if str(ex._exits[i].get("to", "")) == to:
+			idx = i
+	_expect(idx >= 0, "the exit mark → %s on %s" % [to, _g.state.vp])
+	if idx >= 0:
+		ex._on_tapped({"type": "exit", "index": idx})
+	await _frames(4)
+
+
 func _tap_hs(ex: Node, hs: String) -> void:
 	await _quiet(ex)
 	ex._on_tapped({"type": "hotspot", "id": hs})
@@ -281,6 +295,16 @@ func _cabinet(ex: Node) -> void:
 	if scr._done:
 		await _finish(ex, scr, "PZ-WORK-05")
 	_expect(_g.state.inventory.has("IT-BLUEPRINT-FRAG") and _g.state.snapshots.has("SNAP-BLUEPRINT"), "the fragment and its copy")
+	# the panorama: the drawer of values pulled out (cabinet_drawer_open), the tracings gone with the fragment
+	ex._set_targets("VP-WORK-1")
+	var drawer: Array = ex.pano.decals.filter(func(dc: Dictionary) -> bool: return dc.get("kind") == "drawer")
+	var rc: Array = _g.data.value_path("PZ-IDA-01.answer_drawer", _lvl)
+	var cell: Dictionary = _g.data.viewpoint("VP-WORK-1")["overlays"][0]["cells"].get("r%dc%d" % [int(rc[0]), int(rc[1])], {})
+	_expect(drawer.size() == 1 and not cell.is_empty() and is_equal_approx(float(drawer[0]["yaw"]), float(cell["yaw"])),
+		"the drawer %s is pulled out on the panorama" % str(rc))
+	_expect(not PatchLayers.shown(_g.state, "lighttable_sheets"), "the tracings left the light table with the fragment")
+	_expect(PatchLayers.shown(_g.state, "ida_table_filled") and PatchLayers.shown(_g.state, "idadoor_open"),
+		"Ida's table filled, her door open")
 
 
 func _run() -> void:
@@ -323,7 +347,7 @@ func _to_ida(ex: Node) -> void:
 	await _move(ex, "VP-HALL-1")
 	await _move(ex, "VP-GAL-1")
 	await _close_all(ex)
-	await _tap_hs(ex, "HS-GAL-IDADOOR")             # the door stays ajar: a passage into her room
+	await _tap_exit(ex, "VP-IDA-1")                 # the door stays ajar: a passage into her room
 	await create_timer(0.9).timeout
 	await _skip_scenes(ex)
 	_expect(_g.state.vp == "VP-IDA-1", "the open door leads into Ida's room (%s)" % _g.state.vp)
@@ -343,6 +367,8 @@ func _zone6(lvl: String) -> void:
 	await create_timer(1.6).timeout
 	_expect(_g.state.vp == "VP-HALL-1" and _g.state.has("ev.EV-ZONE6-ENTER"), "the afternoon: the hall (%s)" % _g.state.vp)
 	_expect(Zone6.clock_hour(_g.state) == 13, "the clock: one")
+	var hall_layers: Array = PatchLayers.for_vp(_g.state, "VP-HALL-1").map(func(e: Dictionary) -> String: return str(e["id"]))
+	_expect(hall_layers.has("clock_13") and not hall_layers.has("clock_22"), "the hall clock layer at one (%s)" % str(hall_layers))
 	_expect(NpcLogic.where(_g.state, "MARTHA") == "hall6", "Martha by the stairs (%s)" % NpcLogic.where(_g.state, "MARTHA"))
 	await _drive_dialog(ex, "", "MARTHA_hall")
 	_expect(_g.state.has("line.DLG-AFTN-005") and not _g.state.has(Zone6.HALL_UNSEEN), "the hall talk was had")
@@ -358,7 +384,10 @@ func _zone6(lvl: String) -> void:
 	await _drive_dialog(ex, "", "MARTHA_p25")
 	_expect(_g.state.gate_open("GT-P25") and _g.state.has("line.DLG-IDADOOR-Z6"), "П25: Martha unlocked the door")
 	_expect(not _g.state.active_goals().has("G-20"), "G-20 done")
-	await _tap_hs(ex, "HS-GAL-IDADOOR")
+	await _frames(3)
+	_expect(not ex.pano.hotspots.any(func(h: Dictionary) -> bool: return str(h["id"]) == "HS-GAL-IDADOOR"),
+		"the open door is no longer a touch point, it is the exit mark")
+	await _tap_exit(ex, "VP-IDA-1")
 	await create_timer(0.9).timeout
 	await _skip_scenes(ex)
 	_expect(_g.state.vp == "VP-IDA-1", "Ida's room (%s)" % _g.state.vp)

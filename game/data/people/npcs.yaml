@@ -45,14 +45,14 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
   # --- зона 4 (slice-04-spec 5.5, 7.1): доктор в кресле у камина гостиной (−11,0; −79,4), 3,2 м, сидит
   - { id: NPC-LIV-CORD,    vp: VP-LIV-1,  target: { yaw: 235, pitch: -8, size_deg: 21 }, note: "кресло у камина, после ужина" }
   # --- зона 6 (slice-06-spec 5.1, 5.3, 7.1): расчёт от точек каркаса (heading GAL-1, LIB-1 — 270°, IDA-1 — 45°);
-  #   спрайты — с рендером programmer 2 (blockout_zone6.gd); до него — силуэт по target (slice_06.yaml anchors_new)
-  - { id: NPC-HALL-MARTHA-KEYS, vp: VP-HALL-1, target: { yaw: 71.2, pitch: -15.9, size_deg: 34 },
+  #   фигуры и спрайты — каркас programmer 2 (blockout_zone6.gd, render_people.sh; спрайты каркасные, люди — роспись позже)
+  - { id: NPC-HALL-MARTHA-KEYS, vp: VP-HALL-1, target: { yaw: 71.2, pitch: -14.8, size_deg: 34.6 },
       note: "martha_hall_keys (2,5; −75,45), 2,6 м — у лестницы с ведром и ключами, только разговор входа (AFTN)" }
-  - { id: NPC-GAL-MARTHA,  vp: VP-GAL-1,  target: { yaw: 139.4, pitch: -7.7, size_deg: 16.5 },
-      note: "martha_gal (3,6; −82,2), 5,5 м — перед дверью Иды (HS-GAL-IDADOOR): касание и двери, и Марты открывает П25" }
-  - { id: NPC-IDA-MARTHA,  vp: VP-IDA-1,  target: { yaw: 206.6, pitch: -9.7, size_deg: 20.5 },
+  - { id: NPC-GAL-MARTHA,  vp: VP-GAL-1,  target: { yaw: 156.5, pitch: -7.9, size_deg: 19.1 },
+      note: "martha_gal (4,0; −80,6), 5,1 м — рядом с дверью Иды, в 17° от касания двери (HS-GAL-IDADOOR); оба открывают П25" }
+  - { id: NPC-IDA-MARTHA,  vp: VP-IDA-1,  target: { yaw: 206.6, pitch: -9.0, size_deg: 21.5 },
       note: "martha_ida (5,6; −79,6), азимут ~252°, 4,4 м — у умывальника; между выходом (246) и креслом (HS-IDA-SEWING 100)" }
-  - { id: NPC-LIB-IDA,     vp: VP-LIB-1,  target: { yaw: 140.5, pitch: -9.5, size_deg: 16 },
+  - { id: NPC-LIB-IDA,     vp: VP-LIB-1,  target: { yaw: 140.5, pitch: -9.0, size_deg: 21.6 },
       note: "ida_lib (14,0; −82,4), 4,4 м, сидит за столом у окна; между HS-LIB-CASES-N (до 127,5) и HS-LIB-CASES-E (от 161)" }
 
 npcs:

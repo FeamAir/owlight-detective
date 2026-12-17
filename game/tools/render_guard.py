@@ -10,8 +10,11 @@ sprites, effect masks and the grounds map, and deleted the hand-made gate_wallcl
    byte when it ends, also on failure (`restore`): whatever the render produced for them, and files it deleted.
    To let a render replace one of them, take it off the list on purpose (the painted version is then lost).
    `frozen <glob>` — protected, and the set is fixed: files the render adds there are removed again (their data
-   file is protected too, so they would be orphans). `keyed <yaml> <asset with {}>` — a generated YAML keyed by
-   asset (cu_zones.yaml: close-up → touch zones): the entries of protected assets are put back, the others stay new.
+   file is protected too, so they would be orphans); a file of the set taken out by `!glob` may be added (zone 6:
+   blockout figures in the frozen people set). `keyed <yaml> <asset with {}>` — a generated YAML keyed by asset
+   (cu_zones.yaml: close-up → touch zones): the entries of protected assets are put back, the others stay new.
+   `keyed <yaml> <asset with {}> <list>.<field>` — the same for a YAML whose entries are a list under <list>, keyed
+   by <field> of each entry (people_sprites.yaml: sprites.image).
 
 2. Stamps — art_src/render_stamps.json: per render job (script + scene) the SHA-256 of its source files. `--if-stale`
    renders a job only when the hash of its sources differs from the stamp (mtimes play no part: a fresh checkout
@@ -61,8 +64,14 @@ def frozen(manifest: Path = MANIFEST) -> list[str]:
     return [line[7:].strip() for line in _lines(manifest) if line.startswith("frozen ")]
 
 
-def keyed(manifest: Path = MANIFEST) -> list[tuple[str, str]]:
-    return [tuple(line.split()[1:3]) for line in _lines(manifest) if line.startswith("keyed ")]
+def keyed(manifest: Path = MANIFEST) -> list[tuple[str, str, str]]:
+    """(yaml, asset with {}, "<list>.<field>" or "" for a YAML keyed by asset at the top)."""
+    out = []
+    for line in _lines(manifest):
+        if line.startswith("keyed "):
+            w = line.split()
+            out.append((w[1], w[2], w[3] if len(w) > 3 else ""))
+    return out
 
 
 def _match(rel: str, pat: str) -> bool:
@@ -98,7 +107,7 @@ def protected_files(root: Path = GAME, rl: list[tuple[bool, str]] | None = None)
 
 def save(dst: Path, root: Path = GAME, rl=None, manifest: Path = MANIFEST) -> int:
     files = protected_files(root, rl)
-    for y, _ in keyed(manifest):
+    for y, _, _ in keyed(manifest):
         if (root / y).exists():
             t = dst / "keyed" / y
             t.parent.mkdir(parents=True, exist_ok=True)
@@ -126,21 +135,22 @@ def restore(src: Path, root: Path = GAME, manifest: Path = MANIFEST) -> list[str
             shutil.copy2(s, d)
             back.append(rel)
     known = set(saved)
+    rl = rules(manifest)
     for pat in frozen(manifest):
         base = root / pat.split("*", 1)[0].rsplit("/", 1)[0]
         if base.exists():
             for p in base.rglob("*"):
                 rel = p.relative_to(root).as_posix()
-                if p.is_file() and _match(rel, pat) and rel not in known:
+                if p.is_file() and _match(rel, pat) and rel not in known and is_protected(rel, rl):
                     p.unlink()
                     back.append(rel + " (added by the render, removed)")
-    for y, asset in keyed(manifest):
-        if _merge_keyed(src / "keyed" / y, root / y, asset, root):
+    for y, asset, lst in keyed(manifest):
+        if _merge_keyed(src / "keyed" / y, root / y, asset, root, rl, lst):
             back.append(y + " (entries of protected assets)")
     return back
 
 
-def _merge_keyed(old_p: Path, new_p: Path, asset: str, root: Path) -> bool:
+def _merge_keyed(old_p: Path, new_p: Path, asset: str, root: Path, rl=None, lst: str = "") -> bool:
     import yaml
     if not old_p.exists() or not new_p.exists():
         return False
@@ -148,7 +158,9 @@ def _merge_keyed(old_p: Path, new_p: Path, asset: str, root: Path) -> bool:
     if old_t == new_t:
         return False
     old, new = yaml.safe_load(old_t) or {}, yaml.safe_load(new_t) or {}
-    rl = rules()
+    rl = rules() if rl is None else rl
+    if lst:
+        return _merge_keyed_list(old, new, old_t, new_t, new_p, asset, root, rl, lst)
     merged = dict(new)
     for k, v in old.items():
         a = asset.replace("{}", str(k))
@@ -164,6 +176,38 @@ def _merge_keyed(old_p: Path, new_p: Path, asset: str, root: Path) -> bool:
     head = "".join(l for l in new_t.splitlines(keepends=True) if l.startswith("#"))
     new_p.write_text(head + yaml.safe_dump(merged, allow_unicode=True, sort_keys=False, width=140,
                                            default_flow_style=None), encoding="utf-8")
+    return True
+
+
+def _merge_keyed_list(old: dict, new: dict, old_t: str, new_t: str, new_p: Path, asset: str, root: Path, rl,
+                      lst: str) -> bool:
+    """keyed «<list>.<field>»: an entry whose asset is protected keeps its old value (and stays even if the render
+    dropped it); a new entry whose asset is protected (a frozen set: the render's file is removed again) is dropped;
+    the others take the render's. The render's order, old protected ones it lost at the end."""
+    import yaml
+    key, field = lst.split(".", 1)
+
+    def prot(e) -> bool:
+        return is_protected(asset.replace("{}", str(e.get(field))), rl)
+    olds = {str(e.get(field)): e for e in (old.get(key) or [])}
+    merged, seen = [], set()
+    for e in new.get(key) or []:
+        k = str(e.get(field))
+        seen.add(k)
+        if not prot(e):
+            merged.append(e)
+        elif k in olds:
+            merged.append(olds[k])
+    merged += [e for k, e in olds.items() if k not in seen and prot(e)]
+    out = dict(new)
+    out[key] = merged
+    if out == old:                          # only protected entries differed: the file as it was, byte for byte
+        new_p.write_text(old_t, encoding="utf-8")
+        return True
+    if out == new:
+        return False
+    head = "".join(l for l in new_t.splitlines(keepends=True) if l.startswith("#"))
+    new_p.write_text(head + yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=160), encoding="utf-8")
     return True
 
 

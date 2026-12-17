@@ -205,6 +205,11 @@ viewpoints:
       - { to: VP-JUL-1, yaw: 306.9, pitch: -24.2, icon: door, label_key: exit.to_julian, gate: GT-P22, bend: true,
           on_locked: {door: {consumes: true, gate: GT-P22, item: IT-JUL-KEY, to: VP-JUL-1,
                              else: {lines: [DLG-JULDOOR-001, DLG-JULDOOR-001B, DLG-JULDOOR-001C]}}} }
+      # zone 6 (slice-06-spec 2.2 п. 1, 3.2): after П25 Ida's door stays ajar — a plain exit; before it the door is
+      #   HS-GAL-IDADOOR (her voice, Martha's P25). The mark is raised into the doorway (as the doctor's door): on the
+      #   floor it would sit in the label of the stairs mark (12° apart) and lose the touch rule
+      - { to: VP-IDA-1, yaw: 139.2, pitch: -24.2, icon: door, label_key: exit.to_ida, gate: GT-P25, bend: true, mark: { dyaw: 0, dpitch: 11 },
+          only_if: { flag: gate.GT-P25 } }
     hotspots: [HS-GAL-WALL, HS-GAL-BOX, HS-GAL-TARN, HS-GAL-HATCH, HS-GAL-CUCKOO, HS-GAL-DOCDOOR, HS-GAL-IDADOOR,
                HS-GAL-NURSDOOR]
   - id: VP-JUL-1
@@ -324,6 +329,11 @@ viewpoints:
       - { to: VP-WORK-0, yaw: 180.9, pitch: -24, icon: door, label_key: exit.to_yard }
     hotspots: [HS-WORK-CABINET, HS-WORK-VICE, HS-WORK-GNOMON, HS-WORK-CARDS, HS-WORK-CIPHER, HS-WORK-LIGHTTABLE,
                HS-WORK-DRIVE, HS-WORK-AUTOMATON]
+    # zone 6 (spec 5.5): the drawer of the cabinet of drawings pulled out after WORK-05 stage 2 — the one of values
+    #   PZ-IDA-01.answer_drawer [row from top, col from left], at the blockout anchor work_drawer_r<row>c<col>
+    overlays:
+      - { id: cabinet_drawer_open, kind: drawer, only_if: seen.z6_work05_stage2, cell_from: PZ-IDA-01.answer_drawer,
+          anchors: "work_drawer_r{r}c{c}" }
   - id: VP-CHAP-1
     location: LOC-CHAP
     panorama: pan_chap_n1_day

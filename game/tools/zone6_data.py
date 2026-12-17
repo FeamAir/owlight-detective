@@ -22,6 +22,7 @@ import itertools
 import sys
 from pathlib import Path
 
+import re
 import yaml
 
 LEVELS = ("easy", "normal", "hard")
@@ -315,6 +316,52 @@ def extend_load(d: dict, rep, data_dir: Path) -> None:
         for sp in (d["slice6"].get("debug") or {}).get(key, []) or []:
             if sp.get("id") not in known:
                 lst.append(sp)
+    drawer_overlays(d, rep)
+
+
+def _drawer_cells(v) -> tuple[int, int] | None:
+    if isinstance(v, (list, tuple)) and len(v) == 2:
+        try:
+            return int(v[0]), int(v[1])
+        except (TypeError, ValueError):
+            return None
+    return None
+
+
+def drawer_overlays(d: dict, rep) -> None:
+    """Overlay `kind: drawer` (zone 6, layer cabinet_drawer_open, spec 5.5): a drawer of a cabinet pulled out — the
+    one of values `cell_from` ([row from top, col from left]). Its place is the blockout anchor `anchors` (with {r},
+    {c}) of pano_anchors.yaml; the game gets every cell's angles (`cells`: "r3c5" → yaw / pitch / size_deg), because
+    the values profile and the level are chosen at run time. Every value of every profile and level needs its anchor."""
+    pa = (d.get("pano_anchors") or {}).get("viewpoints") or {}
+    for vid, vp in d["viewpoints"].items():
+        for ov in vp.get("overlays", []) or []:
+            if ov.get("kind") != "drawer":
+                continue
+            w = f"viewpoint {vid} overlay {ov.get('id')}"
+            anchors = (pa.get(vid) or {}).get("anchors") or {}
+            pat = str(ov.get("anchors", ""))
+            if "{r}" not in pat or "{c}" not in pat:
+                rep.err(f"{w}: drawer needs anchors: <name with {{r}} and {{c}}>")
+                continue
+            cells = {}
+            for name, a in anchors.items():
+                m = re.fullmatch(re.escape(pat).replace(r"\{r\}", r"(\d+)").replace(r"\{c\}", r"(\d+)"), name)
+                if m:
+                    cells[f"r{int(m.group(1))}c{int(m.group(2))}"] = {k: a[k] for k in ("yaw", "pitch", "size_deg")}
+            ov["cells"] = cells
+            pz, _, key = str(ov.get("cell_from", "")).partition(".")
+            for prof, pv in (d.get("values") or {}).items():
+                entry = (pv or {}).get(pz) or {}
+                for lv in ("easy", "normal", "hard"):
+                    v = dict(entry.get("all") or {})
+                    v.update(entry.get(lv) or {})
+                    rc = _drawer_cells(v.get(key))
+                    if rc is None:
+                        rep.err(f"{w}: values {prof} {ov.get('cell_from')} ({lv}) is not [row, col]")
+                    elif f"r{rc[0]}c{rc[1]}" not in cells:
+                        rep.err(f"{w}: values {prof} {ov.get('cell_from')} ({lv}) = {list(rc)} — no anchor "
+                                f"{pat.replace('{r}', str(rc[0])).replace('{c}', str(rc[1]))} in pano_anchors.yaml")
 
 
 def zone6_vp(d: dict, vid: str) -> bool:
@@ -346,12 +393,6 @@ def item_awaiting_render(d: dict, iid: str) -> bool:
     """A zone-6 item (slice_06.yaml items_new) while the zone-6 blockout is not rendered: its bag icon comes from the
     same blockout (IconModels, tools/render_icons.sh)."""
     return iid in ((d.get("slice6") or {}).get("items_new") or []) and blockout_pending(d)
-
-
-def anchor_awaiting_render(d: dict, anchor: str) -> bool:
-    """A figure anchor of zone 6 (slice_06.yaml anchors_new) before programmer 2 renders it (pano_anchors, people
-    sprites): the engine draws the silhouette placeholder by its target (NpcLogic.present), a warning."""
-    return anchor in ((d.get("slice6") or {}).get("anchors_new") or [])
 
 
 # ====================================================================== data_build: checks (spec 11.2)

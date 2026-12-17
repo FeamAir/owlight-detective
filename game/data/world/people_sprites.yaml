@@ -17,6 +17,62 @@ sprites:
   px:
   - 300
   - 508
+- id: martha_hall_keys
+  figure: fig_martha
+  anchor: NPC-HALL-MARTHA-KEYS
+  vp: VP-HALL-1
+  image: martha_hall_keys@VP-HALL-1
+  tap: true
+  yaw: 71.88
+  pitch: -15.41
+  width_deg: 15.85
+  height_deg: 35.07
+  dist: 2.7
+  px:
+  - 255
+  - 583
+- id: martha_gal
+  figure: fig_martha
+  anchor: NPC-GAL-MARTHA
+  vp: VP-GAL-1
+  image: martha_gal@VP-GAL-1
+  tap: true
+  yaw: 156.94
+  pitch: -8.35
+  width_deg: 9.28
+  height_deg: 19.37
+  dist: 5.1
+  px:
+  - 220
+  - 464
+- id: martha_ida
+  figure: fig_martha
+  anchor: NPC-IDA-MARTHA
+  vp: VP-IDA-1
+  image: martha_ida@VP-IDA-1
+  tap: true
+  yaw: 206.15
+  pitch: -9.37
+  width_deg: 10.21
+  height_deg: 21.65
+  dist: 4.5
+  px:
+  - 241
+  - 519
+- id: ida_lib
+  figure: fig_ida
+  anchor: NPC-LIB-IDA
+  vp: VP-LIB-1
+  image: ida_lib@VP-LIB-1
+  tap: true
+  yaw: 137.96
+  pitch: -10.62
+  width_deg: 14.39
+  height_deg: 21.04
+  dist: 4.4
+  px:
+  - 341
+  - 504
 - id: veronica_stairs
   figure: fig_veronica
   anchor: NPC-HALL-VER

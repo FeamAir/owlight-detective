@@ -310,6 +310,14 @@ func _set_targets(vp_id: String) -> void:
 			decals.append({"kind": "wallclock", "sign": "", "yaw": float(ov["yaw"]), "pitch": float(ov["pitch"]), "size_deg": float(ov["size_deg"]),
 				"time": PanoramaView.wallclock_time(Game.data, ov, Game.state.difficulty), "art": art,
 				"body_tex": _layer_tex(str(art.get("body_image", ""))), "pendulum_tex": _layer_tex(str(art.get("pendulum_image", "")))})
+		elif ov.get("kind") == "drawer":
+			# zone 6: the drawer of values cell_from [row from top, col from left] at its blockout anchor (cells)
+			var rc: Variant = Game.data.value_path(str(ov["cell_from"]), Game.state.difficulty)
+			if typeof(rc) == TYPE_ARRAY and rc.size() == 2:
+				var cell: Dictionary = ov.get("cells", {}).get("r%dc%d" % [int(rc[0]), int(rc[1])], {})
+				if not cell.is_empty():
+					decals.append({"kind": "drawer", "sign": "", "yaw": float(cell["yaw"]), "pitch": float(cell["pitch"]),
+						"size_deg": float(cell["size_deg"])})
 		elif ov.get("kind") == "sign":
 			var sg: Dictionary = ov["sign"]
 			var arr: Variant = Game.data.value_path(sg["from"], Game.state.difficulty)
