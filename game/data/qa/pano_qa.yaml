@@ -813,4 +813,111 @@ zones:
     ref_dir: builds/zone5-blockout/ref
     ref_commit: 869484a
     decor_frames: []
-    accepted: []
+    accepted:   # QA zone5 r1 (первый художник): места «лишний предмет», просмотрены глазами (кладка, доски, плиты, кроны, листья)
+      - {what: extra, where: VP-WORK-0, yaw: 72.5, pitch: 2.1, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 131.0, pitch: 7.2, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 57.6, pitch: 2.1, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 127.6, pitch: 13.0, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 151.4, pitch: 1.8, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 91.5, pitch: -51.0, why: "двор: опавшие листья на газоне"}
+      - {what: extra, where: VP-WORK-0, yaw: 39.4, pitch: 14.8, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 138.7, pitch: 5.2, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 173.1, pitch: -1.0, why: "двор: деревья в просвете между изгородями"}
+      - {what: extra, where: VP-WORK-0, yaw: 227.5, pitch: 23.6, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 238.4, pitch: 30.5, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 261.9, pitch: 27.4, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 158.2, pitch: 2.4, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 116.4, pitch: 2.8, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 227.1, pitch: 14.3, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 36.2, pitch: 35.8, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 40.4, pitch: 6.3, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 339.6, pitch: 9.1, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 339.8, pitch: 17.5, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 13.4, pitch: -4.6, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 66.4, pitch: 34.5, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 241.1, pitch: 10.3, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 154.8, pitch: 4.8, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 146.9, pitch: 16.4, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 238.4, pitch: 23.6, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 82.8, pitch: -55.1, why: "двор: опавшие листья на газоне"}
+      - {what: extra, where: VP-WORK-0, yaw: 241.3, pitch: -43.9, why: "двор: опавшие листья на газоне"}
+      - {what: extra, where: VP-WORK-0, yaw: 351.8, pitch: -4.5, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 102.7, pitch: -66.3, why: "двор: опавшие листья на газоне"}
+      - {what: extra, where: VP-WORK-0, yaw: 304.1, pitch: 30.0, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 293.8, pitch: 33.0, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 238.3, pitch: -0.4, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 64.9, pitch: 31.1, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 145.1, pitch: 2.8, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 155.4, pitch: 2.4, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 62.1, pitch: 18.9, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 273.3, pitch: 31.4, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 120.8, pitch: 2.5, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 278.0, pitch: 31.5, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 349.7, pitch: 2.1, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 291.9, pitch: 25.8, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 88.4, pitch: 2.1, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 243.2, pitch: -28.7, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 273.9, pitch: 38.8, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 146.7, pitch: 20.6, why: "двор: кроны деревьев и дальний лес на фоне неба (в каркасе — шары крон и холмы)"}
+      - {what: extra, where: VP-WORK-0, yaw: 69.1, pitch: -49.9, why: "двор: опавшие листья на газоне"}
+      - {what: extra, where: VP-WORK-0, yaw: 141.7, pitch: -55.4, why: "двор: опавшие листья на газоне"}
+      - {what: extra, where: VP-WORK-0, yaw: 10.3, pitch: 7.7, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 71.0, pitch: -52.0, why: "двор: опавшие листья на газоне"}
+      - {what: extra, where: VP-WORK-0, yaw: 53.5, pitch: -61.2, why: "двор: опавшие листья на газоне"}
+      - {what: extra, where: VP-WORK-0, yaw: 244.4, pitch: 28.7, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 276.4, pitch: 34.0, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 282.1, pitch: 34.9, why: "двор: швы каменной кладки, карниз и цоколь — камень стены"}
+      - {what: extra, where: VP-WORK-0, yaw: 72.6, pitch: -71.2, why: "двор: опавшие листья на газоне"}
+      - {what: extra, where: VP-WORK-1, yaw: 176.7, pitch: -50.5, why: "мастерская: доски пола — волокна, сучки, тёмные пятна"}
+      - {what: extra, where: VP-WORK-1, yaw: 66.1, pitch: 17.3, why: "мастерская: доски стен, наличник двери и рама окна"}
+      - {what: extra, where: VP-WORK-1, yaw: 184.9, pitch: 13.5, why: "мастерская: доски стен, наличник двери и рама окна"}
+      - {what: extra, where: VP-WORK-1, yaw: 176.1, pitch: 13.7, why: "мастерская: доски стен, наличник двери и рама окна"}
+      - {what: extra, where: VP-WORK-1, yaw: 281.0, pitch: 48.4, why: "мастерская: доски и балки потолка"}
+      - {what: extra, where: VP-WORK-1, yaw: 358.4, pitch: -40.2, why: "мастерская: доски пола — волокна, сучки, тёмные пятна"}
+      - {what: extra, where: VP-WORK-1, yaw: 297.9, pitch: 48.6, why: "мастерская: доски и балки потолка"}
+      - {what: extra, where: VP-WORK-1, yaw: 266.4, pitch: 50.6, why: "мастерская: доски и балки потолка"}
+      - {what: extra, where: VP-WORK-1, yaw: 358.7, pitch: -65.9, why: "мастерская: доски пола — волокна, сучки, тёмные пятна"}
+      - {what: extra, where: VP-WORK-1, yaw: 352.4, pitch: 33.4, why: "мастерская: доски и балки потолка"}
+      - {what: extra, where: VP-WORK-1, yaw: 263.4, pitch: 50.4, why: "мастерская: доски и балки потолка"}
+      - {what: extra, where: VP-WORK-1, yaw: 181.2, pitch: 5.4, why: "мастерская: доски стен, наличник двери и рама окна"}
+      - {what: extra, where: VP-WORK-1, yaw: 288.9, pitch: 48.8, why: "мастерская: доски и балки потолка"}
+      - {what: extra, where: VP-WORK-1, yaw: 305.2, pitch: 44.4, why: "мастерская: доски и балки потолка"}
+      - {what: extra, where: VP-WORK-1, yaw: 93.2, pitch: 52.6, why: "мастерская: доски и балки потолка"}
+      - {what: extra, where: VP-CHAP-1, yaw: 74.6, pitch: 19.9, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 2.8, pitch: 51.3, why: "часовня: доски потолка"}
+      - {what: extra, where: VP-CHAP-1, yaw: 47.6, pitch: -47.5, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 3.2, pitch: -66.9, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 268.4, pitch: -40.0, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 233.5, pitch: -40.9, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 187.0, pitch: -69.5, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 45.3, pitch: 50.9, why: "часовня: доски потолка"}
+      - {what: extra, where: VP-CHAP-1, yaw: 202.1, pitch: 39.3, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 125.6, pitch: -41.1, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 333.0, pitch: 57.3, why: "часовня: доски потолка"}
+      - {what: extra, where: VP-CHAP-1, yaw: 87.8, pitch: -47.9, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 32.7, pitch: 56.0, why: "часовня: доски потолка"}
+      - {what: extra, where: VP-CHAP-1, yaw: 326.4, pitch: -40.9, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 204.3, pitch: -46.1, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 350.9, pitch: 59.9, why: "часовня: доски потолка"}
+      - {what: extra, where: VP-CHAP-1, yaw: 157.9, pitch: 39.1, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 153.0, pitch: -51.0, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 146.2, pitch: 24.0, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 211.7, pitch: -49.9, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 330.1, pitch: 71.2, why: "часовня: доски потолка"}
+      - {what: extra, where: VP-CHAP-1, yaw: 25.7, pitch: 58.8, why: "часовня: доски потолка"}
+      - {what: extra, where: VP-CHAP-1, yaw: 227.9, pitch: -44.2, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 210.3, pitch: 34.5, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 80.2, pitch: 22.9, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 304.4, pitch: 26.5, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 254.1, pitch: -49.9, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 150.3, pitch: -52.0, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 135.9, pitch: -58.1, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 105.1, pitch: -57.3, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 214.1, pitch: 23.4, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 55.7, pitch: 26.5, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 198.5, pitch: 40.4, why: "часовня: трещины и пятна старой штукатурки, края полок и окна"}
+      - {what: extra, where: VP-CHAP-1, yaw: 89.6, pitch: -39.9, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 215.3, pitch: -52.6, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 147.5, pitch: -74.0, why: "часовня: швы каменных плит пола"}
+      - {what: extra, where: VP-CHAP-1, yaw: 308.1, pitch: 47.5, why: "часовня: доски потолка"}
+      - {what: extra, where: VP-CHAP-1, yaw: 294.2, pitch: -50.1, why: "часовня: швы каменных плит пола"}
