@@ -322,10 +322,13 @@ def load_pano(path: Path, width: int = WIDTH) -> np.ndarray:
 
 
 def viewpoints() -> dict:
-    """VP id → panorama name from data/world/viewpoints.yaml."""
+    """VP id → panorama name from data/world/viewpoints.yaml. A viewpoint with «panorama_day» also gives its day twin
+    «<id>-DAY» (the blockout markers VP-GARD-1-DAY / VP-MAZE-C-DAY, art_src/blockout_zone5.gd)."""
     import yaml
     vps = yaml.safe_load((GAME / "data" / "world" / "viewpoints.yaml").read_text(encoding="utf-8"))["viewpoints"]
-    return {v["id"]: v["panorama"] for v in vps if v.get("panorama")}
+    out = {v["id"]: v["panorama"] for v in vps if v.get("panorama")}
+    out.update({f"{v['id']}-DAY": v["panorama_day"] for v in vps if v.get("panorama_day")})
+    return out
 
 
 # ------------------------------------------------------------------ colour

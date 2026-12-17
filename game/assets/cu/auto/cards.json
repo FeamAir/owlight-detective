@@ -253,7 +253,7 @@
  },
  "HS-WORK-CABINET": {
   "pano": "pan_work_n1_day",
-  "pano_sha1": "d441fc443728a6683c6906cb34a0dd5d43115ffe",
+  "pano_sha1": "7e1e56bf4efe1e0eeaa1fa8f2c838b32b7f0f7aa",
   "spec": {
    "h": 960,
    "pitch": -11.2,
@@ -267,7 +267,7 @@
  },
  "HS-WORK-CARDS": {
   "pano": "pan_work_n1_day",
-  "pano_sha1": "d441fc443728a6683c6906cb34a0dd5d43115ffe",
+  "pano_sha1": "7e1e56bf4efe1e0eeaa1fa8f2c838b32b7f0f7aa",
   "spec": {
    "h": 960,
    "pitch": -1.1,
@@ -281,7 +281,7 @@
  },
  "HS-WORK-LIGHTTABLE": {
   "pano": "pan_work_n1_day",
-  "pano_sha1": "d441fc443728a6683c6906cb34a0dd5d43115ffe",
+  "pano_sha1": "7e1e56bf4efe1e0eeaa1fa8f2c838b32b7f0f7aa",
   "spec": {
    "h": 960,
    "pitch": -13.6,
@@ -295,7 +295,7 @@
  },
  "HS-WORK0-SECWIN": {
   "pano": "pan_work_yard_day",
-  "pano_sha1": "d6cd25804ca7a6b75ed55e9829e39cac14346490",
+  "pano_sha1": "347cd156551e3241dfd6a80b6079f983b00e463d",
   "spec": {
    "h": 960,
    "pitch": 12.6,

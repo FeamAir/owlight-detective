@@ -787,9 +787,9 @@ zones:
       - {what: chapel, where: "VP-GARD-1~VP-MAZE-C", why: "из сада видна только крыша часовни за воротами (925 px против 12927) — сравнение цвета по крохотному куску; крыша нарисована той же сланцевой, как на MAZE-C"}
   zone5:
     # Зона 5 (slice-05-spec v0.6): двор мастерской, флигель-мастерская, часовня. Предметы — obj_id каркаса
-    # (art_src/blockout_zone5.gd). Дневные близнецы GARD-1/MAZE-C — не точки обзора, их сверяли глазами
-    # (builds/zone5-paint/before_after.jpg, docs/art/zone5-pano-log.md).
-    viewpoints: [VP-WORK-0, VP-WORK-1, VP-CHAP-1]
+    # (art_src/blockout_zone5.gd). Дневные близнецы GARD-1/MAZE-C (бриф 66: пересвет сумеречной росписи зоны 4)
+    # проверяются как точки VP-GARD-1-DAY / VP-MAZE-C-DAY.
+    viewpoints: [VP-WORK-0, VP-WORK-1, VP-CHAP-1, VP-GARD-1-DAY, VP-MAZE-C-DAY]
     touch: true
     flat: true
     objects:
@@ -809,6 +809,10 @@ zones:
       - {id: chap_glass, obj_id: chap_glass}
       - {id: chap_slabs, obj_id: chap_slabs}
       - {id: chapel_lock, obj_id: chapel_lock}
+      - {id: statues, obj_id: statues}
+      - {id: dial, obj_id: dial}
+      - {id: chapel, obj_id: chapel}
+      - {id: maze_gate, obj_id: maze_gate}
     # Каркас до росписи: панорамы зоны 5 из коммита 869484a (каркас v0.6 перед росписью).
     ref_dir: builds/zone5-blockout/ref
     ref_commit: 869484a
