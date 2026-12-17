@@ -29,9 +29,6 @@ assets/cu/*.jpg*
 !assets/cu/cu_ida_sewing.jpg*
 !assets/cu/cu_ida_window.jpg*
 !assets/cu/cu_ida_table.jpg*
-!assets/cu/cu_work_cabinet.jpg*
-!assets/cu/cu_work_lighttable.jpg*
-!assets/cu/scene_ida_conf.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand
