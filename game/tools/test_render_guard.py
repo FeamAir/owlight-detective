@@ -141,12 +141,13 @@ class Repository(unittest.TestCase):
 
 class UnpaintedExclusions(unittest.TestCase):
     """protected.txt takes some blockout outputs back out (`!`): photo_* (made from the blockout) and the zone 5
-    blockout files not painted yet. None of them may be a painted file: each names ONE asset, built by the blockout
-    (zone 5: art_src/blockout_zone5.gd), and has no painted source in art_src/painted/ or art_src/painted/cu/."""
+    and 6 blockout files not painted yet. None of them may be a painted file: each names ONE asset, built by the
+    blockout (art_src/blockout_zone5.gd, blockout_zone6.gd), and has no painted source in art_src/painted/ or
+    art_src/painted/cu/."""
 
     def test_no_painted_file_is_taken_out(self):
         rl = rg.rules()
-        z5 = (GAME / "art_src" / "blockout_zone5.gd").read_text(encoding="utf-8")
+        z5 = "".join((GAME / "art_src" / f).read_text(encoding="utf-8") for f in ("blockout_zone5.gd", "blockout_zone6.gd"))
         painted = {p.stem for p in (GAME / "art_src" / "painted").glob("*.jpg")}
         painted |= {p.stem for p in (GAME / "art_src" / "painted" / "cu").glob("*.jpg")}
         n = 0
@@ -156,7 +157,7 @@ class UnpaintedExclusions(unittest.TestCase):
             m = re.fullmatch(r"assets/(pano|cu)/([a-z0-9_]+)\.jpg\*", pat)
             self.assertIsNotNone(m, f"protected.txt !{pat}: one asset per line (assets/pano|cu/<name>.jpg*)")
             name = m.group(2)
-            self.assertIn(f'"{name}"', z5, f"!{pat}: not a zone 5 blockout output (art_src/blockout_zone5.gd)")
+            self.assertIn(f'"{name}"', z5, f"!{pat}: not a zone 5/6 blockout output (art_src/blockout_zone5.gd, blockout_zone6.gd)")
             self.assertNotIn(name, painted, f"!{pat}: painted (art_src/painted) — take the line out of protected.txt")
             jpg = GAME / "assets" / m.group(1) / f"{name}.jpg"
             if jpg.exists():

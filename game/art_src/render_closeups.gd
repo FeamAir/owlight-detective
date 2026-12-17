@@ -202,7 +202,8 @@ func _marker_shot(sv: SubViewport, scene: Node3D, cam: Camera3D, env: Environmen
 			g.visible = false
 			hidden.append(g)
 			continue
-		if oid == "":
+		# numbered only when drawn: the colours repeat after 200 ids (id_color), the whole house has more (zone 6)
+		if oid == "" or not g.is_visible_in_tree():
 			g.material_override = black
 			continue
 		if not ids.has(oid):

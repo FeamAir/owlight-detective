@@ -394,12 +394,20 @@ viewpoints:
         yaw: 264.0
         pitch: -7.0
         size_deg: 16.7
+      NPC-GAL-MARTHA:
+        yaw: 156.5
+        pitch: -7.9
+        size_deg: 19.1
       exit:VP-GAL-1>VP-DOC-1:
         yaw: 48.4
         pitch: -24.2
         size_deg: 18.0
       exit:VP-GAL-1>VP-HALL-1:
         yaw: 151.1
+        pitch: -24.2
+        size_deg: 18.0
+      exit:VP-GAL-1>VP-IDA-1:
+        yaw: 139.2
         pitch: -24.2
         size_deg: 18.0
       exit:VP-GAL-1>VP-JUL-1:
@@ -574,6 +582,10 @@ viewpoints:
         yaw: 291.0
         pitch: -14.1
         size_deg: 33.0
+      NPC-HALL-MARTHA-KEYS:
+        yaw: 71.2
+        pitch: -14.8
+        size_deg: 34.6
       NPC-HALL-PHONE:
         yaw: 23.4
         pitch: -6.1
@@ -610,6 +622,57 @@ viewpoints:
       page: f1
       u: 0.4714
       v: 0.3449
+  VP-IDA-1:
+    heading: 45.0
+    interior: true
+    map:
+      u: 0.8306
+      v: 0.0849
+    anchors:
+      HS-IDA-BEDSIDE:
+        yaw: 303.9
+        pitch: -19.1
+        size_deg: 13.2
+      HS-IDA-CHEST:
+        yaw: 63.9
+        pitch: -6.8
+        size_deg: 13.9
+      HS-IDA-DESK:
+        yaw: 23.4
+        pitch: -9.3
+        size_deg: 15.6
+      HS-IDA-SEWING:
+        yaw: 98.8
+        pitch: -19.3
+        size_deg: 13.5
+      HS-IDA-WINDOW:
+        yaw: 281.8
+        pitch: 3.7
+        size_deg: 22.5
+      NPC-IDA-MARTHA:
+        yaw: 206.6
+        pitch: -9.0
+        size_deg: 21.5
+      exit:VP-IDA-1>VP-GAL-1:
+        yaw: 245.7
+        pitch: -24.2
+        size_deg: 18.0
+      ida_sheet_1:
+        yaw: 277.0
+        pitch: -3.3
+        size_deg: 5.8
+      ida_sheet_2:
+        yaw: 282.0
+        pitch: -3.5
+        size_deg: 6.2
+      ida_sheet_3:
+        yaw: 287.7
+        pitch: -3.7
+        size_deg: 6.6
+    floor:
+      page: f2
+      u: 0.797
+      v: 0.3
   VP-JUL-1:
     heading: 270.0
     interior: true
@@ -723,6 +786,10 @@ viewpoints:
         yaw: 220.4
         pitch: -8.7
         size_deg: 15.0
+      NPC-LIB-IDA:
+        yaw: 140.5
+        pitch: -9.0
+        size_deg: 21.6
       exit:VP-LIB-1>VP-HALL-1:
         yaw: 29.9
         pitch: -24.2
@@ -774,11 +841,6 @@ viewpoints:
         yaw: 121.5
         pitch: -4.4
         size_deg: 21.0
-      HS-POKER-AGAIN:
-        yaw: 191.9
-        pitch: -32.7
-        size_deg: 11.0
-        locked: true
       NPC-LIV-CORD:
         yaw: 55.3
         pitch: -12.5
@@ -791,6 +853,11 @@ viewpoints:
         yaw: 286.1
         pitch: -24.2
         size_deg: 18.0
+      HS-POKER-AGAIN:
+        yaw: 191.9
+        pitch: -32.7
+        size_deg: 11.0
+        locked: true
     floor:
       page: f1
       u: 0.2314
@@ -1053,3 +1120,99 @@ viewpoints:
         yaw: 180.9
         pitch: -24.0
         size_deg: 20.1
+      work_drawer_r1c1:
+        yaw: 342.8
+        pitch: -5.0
+        size_deg: 6.5
+      work_drawer_r1c2:
+        yaw: 350.4
+        pitch: -5.1
+        size_deg: 6.7
+      work_drawer_r1c3:
+        yaw: 358.4
+        pitch: -5.2
+        size_deg: 6.8
+      work_drawer_r1c4:
+        yaw: 6.5
+        pitch: -5.2
+        size_deg: 6.7
+      work_drawer_r1c5:
+        yaw: 14.3
+        pitch: -5.1
+        size_deg: 6.6
+      work_drawer_r1c6:
+        yaw: 21.5
+        pitch: -4.9
+        size_deg: 6.3
+      work_drawer_r2c1:
+        yaw: 342.8
+        pitch: -11.4
+        size_deg: 6.4
+      work_drawer_r2c2:
+        yaw: 350.4
+        pitch: -11.7
+        size_deg: 6.6
+      work_drawer_r2c3:
+        yaw: 358.4
+        pitch: -11.9
+        size_deg: 6.7
+      work_drawer_r2c4:
+        yaw: 6.5
+        pitch: -11.8
+        size_deg: 6.6
+      work_drawer_r2c5:
+        yaw: 14.3
+        pitch: -11.5
+        size_deg: 6.5
+      work_drawer_r2c6:
+        yaw: 21.5
+        pitch: -11.1
+        size_deg: 6.2
+      work_drawer_r3c1:
+        yaw: 342.8
+        pitch: -17.5
+        size_deg: 6.2
+      work_drawer_r3c2:
+        yaw: 350.4
+        pitch: -18.0
+        size_deg: 6.4
+      work_drawer_r3c3:
+        yaw: 358.4
+        pitch: -18.2
+        size_deg: 6.5
+      work_drawer_r3c4:
+        yaw: 6.5
+        pitch: -18.1
+        size_deg: 6.4
+      work_drawer_r3c5:
+        yaw: 14.3
+        pitch: -17.7
+        size_deg: 6.3
+      work_drawer_r3c6:
+        yaw: 21.5
+        pitch: -17.0
+        size_deg: 6.1
+      work_drawer_r4c1:
+        yaw: 342.8
+        pitch: -23.2
+        size_deg: 6.0
+      work_drawer_r4c2:
+        yaw: 350.4
+        pitch: -23.9
+        size_deg: 6.1
+      work_drawer_r4c3:
+        yaw: 358.4
+        pitch: -24.1
+        size_deg: 6.2
+      work_drawer_r4c4:
+        yaw: 6.5
+        pitch: -24.0
+        size_deg: 6.2
+      work_drawer_r4c5:
+        yaw: 14.3
+        pitch: -23.5
+        size_deg: 6.1
+      work_drawer_r4c6:
+        yaw: 21.5
+        pitch: -22.6
+        size_deg: 5.9

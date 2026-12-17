@@ -26,6 +26,17 @@ assets/cu/*.jpg*
 !assets/pano/pan_chap_n1_day.jpg*
 !assets/pano/pan_gard_n1_day.jpg*
 !assets/pano/pan_maze_c_day.jpg*
+# zone 6 blockout outputs, NOT painted yet (slice-06 14.3 A4, A6) — art_src/blockout_zone6.gd; same rule as zone 5
+!assets/pano/pan_ida_1_day.jpg*
+!assets/cu/cu_ida_desk.jpg*
+!assets/cu/cu_ida_bedside.jpg*
+!assets/cu/cu_ida_chest.jpg*
+!assets/cu/cu_ida_sewing.jpg*
+!assets/cu/cu_ida_window.jpg*
+!assets/cu/cu_ida_table.jpg*
+!assets/cu/cu_work_cabinet.jpg*
+!assets/cu/cu_work_lighttable.jpg*
+!assets/cu/scene_ida_conf.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand

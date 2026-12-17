@@ -22,7 +22,7 @@ fi
 GAME_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GODOT="${GODOT:-godot}"
 CU_DIR="$GAME_DIR/assets/cu"
-HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_ photo_ cu_lib_ cu_gal_ cu_jul_ cu_bil_ cu_doc_ cu_cons_ cu_gard_ cu_maze_ cu_work_ cu_chap_)
+HOUSE_PREFIXES=(cu_hall_ cu_corr_ cu_liv_ cu_din_ cu_kit_ cu_study_ photo_ cu_lib_ cu_gal_ cu_jul_ cu_bil_ cu_doc_ cu_cons_ cu_gard_ cu_maze_ cu_work_ cu_chap_ cu_ida_)
 if_stale=0
 stamp_only=0
 only=""
@@ -39,7 +39,7 @@ done
 
 tools_src=("$GAME_DIR/art_src/render_closeups.gd" "$GAME_DIR/tools/photo_finish.py" "$GAME_DIR/tools/cu_zones.py")
 src_slice01=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/slice01_blockout.tscn" "${tools_src[@]}")
-src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/blockout_zone5.gd" "$GAME_DIR/art_src/house_blockout.tscn" "${tools_src[@]}")
+src_house=("$GAME_DIR/art_src/blockout.gd" "$GAME_DIR/art_src/blockout_house.gd" "$GAME_DIR/art_src/blockout_zone4.gd" "$GAME_DIR/art_src/blockout_zone5.gd" "$GAME_DIR/art_src/blockout_zone6.gd" "$GAME_DIR/art_src/house_blockout.tscn" "${tools_src[@]}")
 . "$GAME_DIR/tools/render_guard.sh"
 trap guard_end EXIT
 if [ "$stamp_only" -eq 1 ]; then
