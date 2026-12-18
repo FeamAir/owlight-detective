@@ -1,0 +1,7 @@
+# Panoramas composed from a painted panorama and an artist's full-sphere layer — tools/compose_pano_layers.py writes
+# assets/pano/<name>.jpg (base first, layers alpha-over in order); test_render_guard.py checks they are current.
+# A layer here covers too much of the sphere for a patch frame (render_patches.sh): the state is its own panorama,
+# named by viewpoints.yaml `panorama_day`.
+panoramas:
+  # VP-CONS-1 by day, zone 5+ (decision 59): the orangery glass in daylight (artist 1); zone 4 dusk keeps pan_cons_n1_day
+  pan_cons_n1_noon: { base: pan_cons_n1_day, layers: [orangery_day_at_VP-CONS-1.png] }

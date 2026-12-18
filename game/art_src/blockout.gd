@@ -96,6 +96,8 @@ func build() -> void:
 	_pilot_statue()
 	_viewpoints()
 	_closeup_cameras()
+	if scene_file_path.ends_with("slice01_blockout.tscn"):   # zone 7 (slice-07 v0.2): the boathouse inside, own file
+		load("res://art_src/blockout_zone7.gd").new(self).build_street()
 
 
 ## Start building a takeable item: meshes go under Takeables/<name> until take_end(). vps — viewpoints whose panorama

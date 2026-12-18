@@ -95,6 +95,9 @@ cu_corr_studydoor:
   zones:
     study_door: {x: 0.3794, y: 0.0, w: 0.2412, h: 1.0}
     study_door_lock: {x: 0.4069, y: 0.2333, w: 0.12, h: 0.3653}
+cu_corr_window:
+  size: [1600, 720]
+  zones: {}
 cu_din_buffet:
   size: [1600, 720]
   zones:
@@ -224,6 +227,11 @@ cu_hall_clock:
     libdoor_keyhole: {x: 0.0969, y: 0.5347, w: 0.0156, h: 0.0694, small: true}
     phone: {x: 0.7788, y: 0.3958, w: 0.0638, h: 0.1542}
     stairs: {x: 0.9556, y: 0.0, w: 0.0444, h: 0.9806, small: true}
+cu_hall_clock_mech:
+  size: [1600, 720]
+  zones:
+    clock_case: {x: 0.0, y: 0.0, w: 1.0, h: 1.0}
+    hall_mech_plate: {x: 0.5731, y: 0.3306, w: 0.2106, h: 0.2306}
 cu_hall_clock_tray:
   size: [1600, 720]
   zones:
@@ -550,6 +558,15 @@ cu_study_midnight:
     diary: {x: 0.1769, y: 0.6694, w: 0.1775, h: 0.1736}
     midnight: {x: 0.3981, y: 0.0, w: 0.2375, h: 1.0}
     tile_sketch: {x: 0.6581, y: 0.8458, w: 0.2475, h: 0.1542}
+cu_study_midnight_plate:
+  size: [1600, 720]
+  zones:
+    blotter: {x: 0.0, y: 0.3153, w: 1.0, h: 0.6847}
+    desk: {x: 0.0, y: 0.2361, w: 1.0, h: 0.2042}
+    diary: {x: 0.0, y: 0.1833, w: 0.13, h: 0.2208}
+    midnight: {x: 0.2994, y: 0.0, w: 0.5, h: 0.7083}
+    midnight_plate: {x: 0.4075, y: 0.4167, w: 0.1862, h: 0.1722}
+    tile_sketch: {x: 0.7562, y: 0.3194, w: 0.2437, h: 0.1056, small: true}
 cu_study_safe:
   size: [1600, 720]
   zones:
@@ -585,6 +602,10 @@ cu_work_door:
   size: [1600, 720]
   zones:
     work_door: {x: 0.2888, y: 0.0, w: 0.4225, h: 1.0}
+cu_work_drive_bay:
+  size: [1600, 720]
+  zones:
+    work_automaton: {x: 0.0, y: 0.0, w: 0.8325, h: 1.0}
 cu_work_drive:
   size: [1600, 720]
   zones:

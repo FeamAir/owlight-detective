@@ -101,6 +101,45 @@ viewpoints:
         yaw: 23.2
         pitch: -12.5
         size_deg: 9.6
+  VP-ARCH-1:
+    heading: 32.0
+    interior: true
+    map:
+      u: 0.6944
+      v: 0.1226
+    anchors:
+      HS-ARCH-CHEST:
+        yaw: 264.6
+        pitch: -14.4
+        size_deg: 15.5
+      HS-ARCH-PHOTOS:
+        yaw: 94.9
+        pitch: -15.1
+        size_deg: 13.5
+      HS-ARCH-SKYLIGHT:
+        yaw: 0.4
+        pitch: 20.9
+        size_deg: 18.8
+      HS-ARCH-STOVE:
+        yaw: 237.0
+        pitch: -10.3
+        size_deg: 14.2
+      arch_board_top:
+        yaw: 2.3
+        pitch: -7.8
+        size_deg: 6.4
+      arch_chest_wheels:
+        yaw: 261.5
+        pitch: -14.7
+        size_deg: 4.3
+      exit:VP-ARCH-1>VP-GAL-1:
+        yaw: 318.8
+        pitch: -24.2
+        size_deg: 18.0
+    floor:
+      page: f3
+      u: 0.5
+      v: 0.5667
   VP-BIL-1:
     heading: 0.0
     interior: true
@@ -398,6 +437,14 @@ viewpoints:
         yaw: 156.5
         pitch: -7.9
         size_deg: 19.1
+      NPC-GAL-MARTHA-BELL:
+        yaw: 156.5
+        pitch: -7.9
+        size_deg: 19.1
+      exit:VP-GAL-1>VP-ARCH-1:
+        yaw: 85.0
+        pitch: -24.2
+        size_deg: 18.0
       exit:VP-GAL-1>VP-DOC-1:
         yaw: 48.4
         pitch: -24.2
@@ -618,6 +665,10 @@ viewpoints:
         yaw: 321.2
         pitch: -24.2
         size_deg: 18.0
+      hall_mech_plate:
+        yaw: 1.1
+        pitch: -0.3
+        size_deg: 1.1
     floor:
       page: f1
       u: 0.4714
@@ -653,6 +704,10 @@ viewpoints:
         yaw: 206.6
         pitch: -9.0
         size_deg: 21.5
+      NPC-IDA-ROOM:
+        yaw: 24.4
+        pitch: -11.6
+        size_deg: 27.4
       exit:VP-IDA-1>VP-GAL-1:
         yaw: 245.7
         pitch: -24.2
@@ -963,10 +1018,85 @@ viewpoints:
         yaw: 172.0
         pitch: -7.6
         size_deg: 7.4
+      exit:VP-PIER-1>VP-SHED-1:
+        yaw: 212.5
+        pitch: -25.1
+        size_deg: 18.0
       pier_coat:
         yaw: 3.8
         pitch: -17.2
         size_deg: 9.6
+  VP-SHED-1:
+    heading: 60.0
+    interior: true
+    map:
+      u: 0.3332
+      v: 0.5694
+    anchors:
+      HS-SHED-CHEST:
+        yaw: 81.5
+        pitch: -32.9
+        size_deg: 13.5
+      HS-SHED-HOIST:
+        yaw: 354.0
+        pitch: 2.0
+        size_deg: 42.5
+      HS-SHED-MAP:
+        yaw: 39.0
+        pitch: -4.0
+        size_deg: 18.3
+      HS-SHED-SEARCH:
+        yaw: 234.3
+        pitch: -15.6
+        size_deg: 28.9
+      exit:VP-SHED-1>VP-PIER-1:
+        yaw: 216.6
+        pitch: -24.0
+        size_deg: 28.2
+      shed_beam_mark:
+        yaw: 360.0
+        pitch: 24.1
+        size_deg: 8.6
+      shed_hook:
+        yaw: 241.9
+        pitch: 1.8
+        size_deg: 3.1
+      shed_oar_hook_1:
+        yaw: 53.2
+        pitch: 11.0
+        size_deg: 2.8
+      shed_oar_hook_2:
+        yaw: 61.6
+        pitch: 12.0
+        size_deg: 3.0
+      shed_oar_hook_3:
+        yaw: 71.5
+        pitch: 12.9
+        size_deg: 3.3
+      shed_weight_1:
+        yaw: 349.0
+        pitch: -16.6
+        size_deg: 4.9
+      shed_weight_2:
+        yaw: 341.5
+        pitch: -16.0
+        size_deg: 4.7
+      shed_weight_3:
+        yaw: 334.5
+        pitch: -15.3
+        size_deg: 4.5
+      shed_weight_4:
+        yaw: 328.2
+        pitch: -14.5
+        size_deg: 4.3
+      shed_weight_5:
+        yaw: 322.7
+        pitch: -13.6
+        size_deg: 4.0
+      shed_weight_6:
+        yaw: 317.9
+        pitch: -12.7
+        size_deg: 3.7
   VP-STUDY-1:
     heading: 90.0
     interior: true
@@ -1002,6 +1132,10 @@ viewpoints:
         yaw: 132.6
         pitch: -6.2
         size_deg: 18.0
+      NPC-STUDY-FELIX:
+        yaw: 351.3
+        pitch: -12.0
+        size_deg: 28.4
       exit:VP-STUDY-1>VP-CORR-1:
         yaw: 245.0
         pitch: -24.2
@@ -1010,6 +1144,10 @@ viewpoints:
         yaw: 34.0
         pitch: -24.0
         size_deg: 22.4
+      midnight_plate:
+        yaw: 346.7
+        pitch: -16.7
+        size_deg: 1.8
     floor:
       page: f1
       u: 0.8371
@@ -1042,6 +1180,10 @@ viewpoints:
         pitch: -5.0
         size_deg: 17.0
         locked: true
+      NPC-STUDY-FELIX:
+        yaw: 274.9
+        pitch: -17.2
+        size_deg: 39.5
       exit:VP-STUDY-2>VP-STUDY-1:
         yaw: 194.0
         pitch: -24.0
@@ -1116,6 +1258,26 @@ viewpoints:
         yaw: 43.7
         pitch: -7.9
         size_deg: 14.9
+      drive_sum_1:
+        yaw: 285.7
+        pitch: -5.1
+        size_deg: 2.4
+      drive_sum_2:
+        yaw: 282.1
+        pitch: -2.7
+        size_deg: 2.5
+      drive_sum_3:
+        yaw: 278.4
+        pitch: -5.2
+        size_deg: 2.5
+      drive_sum_4:
+        yaw: 274.7
+        pitch: -2.7
+        size_deg: 2.5
+      drive_sum_5:
+        yaw: 270.8
+        pitch: -5.3
+        size_deg: 2.5
       exit:VP-WORK-1>VP-WORK-0:
         yaw: 180.9
         pitch: -24.0

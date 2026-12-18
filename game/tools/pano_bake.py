@@ -364,8 +364,9 @@ def main() -> int:
         if vp not in bake["viewpoints"]:
             doc["viewpoints"][vp] = e
     floor = write_floorplan(bake, bake["floorplan"]) if bake.get("floorplan") else {}
-    if bake.get("floorplan_f2"):                     # zone 3: the second floor (gallery, Julian's room) — map page f2
-        floor.update(write_floorplan(bake, bake["floorplan_f2"]))
+    for fk in ("floorplan_f2", "floorplan_f3"):      # zone 3: the second floor (map page f2); zone 7: the attic (f3)
+        if bake.get(fk):
+            floor.update(write_floorplan(bake, bake[fk]))
     for vp, e in bake["viewpoints"].items():
         if e.get("variant_of"):                     # a day twin (zone 5 A5): same place as its viewpoint, no anchors
             continue
@@ -416,7 +417,7 @@ FLOOR_PX_PER_M = 24
 FLOOR_MARGIN_M = 1.5
 FLOOR_TINT = {"hall": (140, 135, 124), "liv": (94, 100, 80), "din": (110, 60, 58), "pass": (170, 160, 140),
               "kit": (190, 180, 160), "corr": (122, 114, 102), "study": (74, 82, 52),
-              "gal": (120, 96, 80), "jul": (106, 100, 86)}
+              "gal": (120, 96, 80), "jul": (106, 100, 86), "arch": (118, 104, 84)}
 INK_RGB = (52, 56, 66)
 OPEN_TINT = (112, 92, 70)            # a closed room once opened (map overlays): warm, like the gallery
 

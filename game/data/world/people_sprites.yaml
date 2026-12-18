@@ -73,6 +73,62 @@ sprites:
   px:
   - 274
   - 469
+- id: felix_study
+  figure: fig_felix_seated
+  anchor: NPC-STUDY-FELIX
+  vp: VP-STUDY-1
+  image: felix_study@VP-STUDY-1
+  tap: true
+  yaw: 349.03
+  pitch: -16.14
+  width_deg: 17.7
+  height_deg: 25.12
+  dist: 3.2
+  px:
+  - 385
+  - 556
+- id: felix_study
+  figure: fig_felix_seated
+  anchor: NPC-STUDY-FELIX
+  vp: VP-STUDY-2
+  image: felix_study@VP-STUDY-2
+  tap: true
+  yaw: 267.96
+  pitch: -22.11
+  width_deg: 24.25
+  height_deg: 33.35
+  dist: 2.3
+  px:
+  - 389
+  - 545
+- id: ida_room
+  figure: fig_ida
+  anchor: NPC-IDA-ROOM
+  vp: VP-IDA-1
+  image: ida_room@VP-IDA-1
+  tap: true
+  yaw: 24.61
+  pitch: -15.25
+  width_deg: 11.42
+  height_deg: 21.58
+  dist: 3.6
+  px:
+  - 270
+  - 518
+- id: martha_gal_bell
+  figure: fig_martha
+  anchor: NPC-GAL-MARTHA-BELL
+  vp: VP-GAL-1
+  image: martha_gal_bell@VP-GAL-1
+  tap: true
+  yaw: 156.4
+  pitch: -8.29
+  width_deg: 8.64
+  height_deg: 19.38
+  dist: 5.0
+  px:
+  - 205
+  - 464
 - id: veronica_stairs
   figure: fig_veronica
   anchor: NPC-HALL-VER

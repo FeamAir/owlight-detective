@@ -162,6 +162,12 @@ class Repository(unittest.TestCase):
         self.assertIn(("data/world/people_sprites.yaml", "assets/people/{}.png", "sprites.image"), rg.keyed())
         self.assertFalse(rg.is_protected("assets/people/martha_gal@VP-GAL-1.png"))
 
+    def test_composed_panoramas_are_current(self):
+        """art_src/painted/pano_layers.yaml (zone 5+ day orangery): the panorama = painted base + artist layer."""
+        import subprocess
+        r = subprocess.run([sys.executable, str(GAME / "tools" / "compose_pano_layers.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
     def test_every_rule_matches_something(self):
         rl = rg.rules()
         self.assertTrue(rl, "art_src/painted/protected.txt")
@@ -192,7 +198,8 @@ class UnpaintedExclusions(unittest.TestCase):
 
     def test_no_painted_file_is_taken_out(self):
         rl = rg.rules()
-        z5 = "".join((GAME / "art_src" / f).read_text(encoding="utf-8") for f in ("blockout_zone5.gd", "blockout_zone6.gd"))
+        z5 = "".join((GAME / "art_src" / f).read_text(encoding="utf-8") for f in ("blockout_zone5.gd", "blockout_zone6.gd",
+                                                                                      "blockout_zone7.gd"))
         painted = {p.stem for p in (GAME / "art_src" / "painted").glob("*.jpg")}
         painted |= {p.stem for p in (GAME / "art_src" / "painted" / "cu").glob("*.jpg")}
         n = 0
@@ -201,7 +208,7 @@ class UnpaintedExclusions(unittest.TestCase):
                 continue
             f = re.fullmatch(r"assets/people/([a-z0-9_]+)@(VP-[A-Z0-9-]+)\.png\*", pat)
             if f:                                  # zone 6 blockout figure: its sprite id is a blockout_zone6.gd figure
-                self.assertIn(f'_figure("{f.group(1)}"', z5, f"!{pat}: not a zone 6 blockout figure")
+                self.assertIn(f'_figure("{f.group(1)}"', z5, f"!{pat}: not a zone 6/7 blockout figure")
                 self.assertFalse(rg.is_protected(f"assets/people/{f.group(1)}@{f.group(2)}.png", rl), pat)
                 n += 1
                 continue
@@ -209,7 +216,7 @@ class UnpaintedExclusions(unittest.TestCase):
             self.assertIsNotNone(m, f"protected.txt !{pat}: one asset per line (assets/pano|cu/<name>.jpg*, "
                                     f"assets/people/<sprite>@<VP>.png*)")
             name = m.group(2)
-            self.assertIn(f'"{name}"', z5, f"!{pat}: not a zone 5/6 blockout output (art_src/blockout_zone5.gd, blockout_zone6.gd)")
+            self.assertIn(f'"{name}"', z5, f"!{pat}: not a zone 5–7 blockout output (art_src/blockout_zone5–7.gd)")
             self.assertNotIn(name, painted, f"!{pat}: painted (art_src/painted) — take the line out of protected.txt")
             jpg = GAME / "assets" / m.group(1) / f"{name}.jpg"
             if jpg.exists():

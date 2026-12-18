@@ -1,0 +1,62 @@
+{
+ "generated_by": "game/tools/render_panos.sh from game/art_src/house_blockout.tscn (blockout_house.gd ROOMS/DOORS/WINDOWS)",
+ "page": "f3",
+ "image": "map_floor3",
+ "size_px": [
+  792,
+  360
+ ],
+ "frame_m": {
+  "x0": -16.5,
+  "z0": -85.5,
+  "px_per_m": 24
+ },
+ "level_y": 7.55,
+ "rooms": [
+  {
+   "id": "arch",
+   "name_key": "room.arch",
+   "state": "zone",
+   "poly": [
+    [
+     0.0455,
+     0.1
+    ],
+    [
+     0.9545,
+     0.1
+    ],
+    [
+     0.9545,
+     0.9
+    ],
+    [
+     0.0455,
+     0.9
+    ]
+   ]
+  }
+ ],
+ "doors": [],
+ "windows": [],
+ "stairs": [
+  {
+   "room": "arch",
+   "x0": -1.4,
+   "x1": -0.6,
+   "z0": -83.5999969482422,
+   "z1": -82.7999969482422,
+   "up": "down",
+   "kind": "hatch"
+  }
+ ],
+ "overlays": [],
+ "landmarks": [],
+ "viewpoints": {
+  "VP-ARCH-1": {
+   "u": 0.5,
+   "v": 0.5667,
+   "heading": 32.0
+  }
+ }
+}
