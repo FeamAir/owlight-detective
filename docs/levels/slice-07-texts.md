@@ -264,7 +264,7 @@
 | card.cl_shallow | `CL-SHALLOW` | У мостков мелко; все лодки на месте | It's shallow by the jetty; every boat is in place | бонус |
 | card.cl_patent_no | `CL-PATENT-NO` | Номер патента «Совиных часов» — на табличке каждого изделия | The Owl Clock patent number — on every piece's maker's plate | |
 | card.cl_coauthor | `CL-COAUTHOR` | Лист чертили двое; вторую метку с патента соскоблили | Two people drew the sheet; the second mark was scraped off the patent | без «соавтор» |
-| card.cl_altered_invoice | `CL-ALTERED-INVOICE` | Счёт 1927 года: настоящую копию сожгли, в папке сумма переправлена | The 1927 invoice: the real copy was burned, the one in the folder has an altered sum | |
+| card.cl_altered_invoice | `CL-ALTERED-INVOICE` | Счёт {invoice_year} года: настоящую копию сожгли, в папке сумма переправлена | The {invoice_year} invoice: the real copy was burned, the one in the folder has an altered sum | QA r1: год — из values (`invoice_no`: test 1927, release 1928) |
 | card.cl_tower_door | `CL-TOWER-DOOR` (бывш. `CL-TOWER-SHUTTER`) | С двери башни сняли ручку и скважину — её запирают изнутри | The handle and keyhole were taken off the tower door — it is locked from inside | бонус; v0.2.1 |
 | q.shed | `Q-SHED` | Ключ от сарая — у хозяина в мастерской? | The boathouse key — with the master in the workshop? | |
 | q.tower_door | `Q-TOWER-DOOR` (бывш. `Q-TOWER-SHUTTER`) | Кто запирает башню изнутри? | Who locks the tower from inside? | бонус; v0.2.1; `Q-TOWER` зоны 1 остаётся |
@@ -277,7 +277,7 @@
 | snap.arch_patent | `SNAP-ARCH-PATENT` | Патент и фрагмент на просвет | The patent and the fragment against the light | |
 | snap.arch_tower_old | `SNAP-ARCH-TOWER-OLD` | Старый снимок башни | Old photograph of the tower | |
 | snap.arch_tower_late | `SNAP-ARCH-TOWER-LATE`, только С | Снимок башни поновее | A later photograph of the tower | v0.2.1 |
-| snap.arch_invoice | `SNAP-ARCH-INVOICE` | Два счёта 1927 года | Two invoices from 1927 | |
+| snap.arch_invoice | `SNAP-ARCH-INVOICE` | Два счёта {invoice_year} года | Two invoices from {invoice_year} | QA r1: год — из values |
 
 ### 7.2. Поля карточек (`.where` / `.seen` / `.thought`)
 
@@ -463,6 +463,7 @@ v0.2.1: `REACT-ARCH05-2` цитирует Марту из зоны 1 (`DLG-INTRO
 | pz.title.PZ-PIER-02 | экран | Подъёмник | The hoist | |
 | pz.title.PZ-PIER-03 | экран | Где ночевало пальто | Where the coat spent the night | |
 | pz.title.PZ-PIER-04 | экран | Карта глубин | The depth chart | |
+| pz.title.PZ-ARCH-01 | экран | Люк в потолке | The hatch in the ceiling | QA r1: заголовок экрана люка (spec 3: «Люк в потолке») |
 | pz.title.PZ-ARCH-02 | экран | Сундук с патентами | The chest of patents | |
 | pz.title.PZ-ARCH-03 | экран | Патент на просвет | The patent against the light | |
 | pz.title.PZ-ARCH-04 | экран | Счета в печке | Invoices in the stove | |

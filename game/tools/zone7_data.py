@@ -92,6 +92,20 @@ def work04_turns(v: dict, gears: list) -> int:
     return -1
 
 
+def work04_tray_tells(tray: list, ans: list) -> list[str]:
+    """How the tray's order would tell the answer (QA zone 7 r1 Б-2: the buttons stand in the tray's order, the sums
+    row of the drawing above them column for column): a wheel at its own axle's place, or the answer in the tray in
+    order (as a run or spread out). Empty — the order tells nothing."""
+    out = []
+    same = [g for i, g in enumerate(ans) if i < len(tray) and tray[i] == g]
+    if same:
+        out.append(f"{same} lie at their own axles' places (column for column under the sums)")
+    it = iter(tray)
+    if ans and all(g in it for g in ans):
+        out.append("the answer's wheels come in the answer's order")
+    return out
+
+
 def work04_solutions(v: dict) -> list[tuple]:
     """Every placing of distinct gears of the tray (by place in the tray) on the axles that turns."""
     tray = [int(x) for x in v.get("tray") or []]
@@ -223,6 +237,23 @@ def arch03_holes_only(v: dict) -> list:
     return arch03_matches(w)
 
 
+def arch03_start_unclear(v: dict) -> list[str]:
+    """QA zone 7 r1 Б-3: at the start the whole fragment is seen — every sign of it on the grid, none on a sign or a
+    pinhole of the patent (the pendulum over the patent's owl hid both). Empty — clear."""
+    rot, flip, cell = _pos(v.get("start") or {})
+    gx, gy = v.get("grid") or [7, 7]
+    signs = {tuple(p["at"]) for p in v.get("patent") or []} | arch03_pins(v)
+    out = []
+    for p in v.get("fragment") or []:
+        x, y = transform(p["at"], rot, flip)
+        at = (x + int(cell[0]), y + int(cell[1]))
+        if not (0 <= at[0] < int(gx) and 0 <= at[1] < int(gy)):
+            out.append(f"its {p['f']} at {at} is off the grid")
+        elif at in signs:
+            out.append(f"its {p['f']} at {at} lies on a sign of the patent")
+    return out
+
+
 def _pos(d: dict) -> tuple:
     return int(d.get("rot", 0)) % 360, bool(d.get("flip", False)), tuple(int(x) for x in d.get("cell", [0, 0]))
 
@@ -320,6 +351,8 @@ def check_work04(d, rep, prof, vals) -> None:
         for g in tray:
             if g not in ans and g in chain:
                 rep.err(f"{w}: the spare {g} equals a wheel of the chain (11.2 п. 2)")
+        for why in work04_tray_tells(tray, ans):
+            rep.err(f"{w}: the tray {tray} gives the answer away — {why} (QA zone 7 r1 Б-2)")
         sols = work04_solutions(v)
         if sols != [tuple(ans)]:
             rep.err(f"{w}: {len(sols)} placings turn the drive ({sols[:3]}), must be one (11.2 п. 2)")
@@ -386,6 +419,8 @@ def check_arch03(d, rep, prof, vals) -> None:
             rep.err(f"{w}: the fragment fits at {m}, must be only the target {tgt} (11.2 п. 5)")
         if _pos(v.get("start") or {}) == tgt:
             rep.err(f"{w}: the start is the answer")
+        for why in arch03_start_unclear(v):
+            rep.err(f"{w}: the start {v.get('start')} — {why} (QA zone 7 r1 Б-3)")
         dec = [tuple(p) for p in v.get("decoy_pins") or []]
         if lvl == "hard":
             if len(dec) != 2:
@@ -583,6 +618,13 @@ def check_texts(d, rep) -> None:
             if t and "{" not in t:
                 rep.err(f"string {k}.{lang}: the number must come from values (11.2 п. 8)")
 
+
+    # ARCH-04 (QA zone 7 r1): the invoice's year — {invoice_year}, the year in values invoice_no (release 1928/062)
+    for k in ("card.cl_altered_invoice", "snap.arch_invoice"):
+        for lang in ("ru", "en"):
+            t = str((st.get(k) or {}).get(lang) or "")
+            if "{invoice_year}" not in t or any(y in t for y in ("1927", "1928")):
+                rep.err(f"string {k}.{lang}: the year is {{invoice_year}} from values (invoice_no)")
 
     # ARCH-05 (11.2 п. 11): the years of the photographs only from values
     for k, par in (("doc.arch.photo.back", "photo_year"), ("doc.arch.photo.back_late", "photo_year_late")):

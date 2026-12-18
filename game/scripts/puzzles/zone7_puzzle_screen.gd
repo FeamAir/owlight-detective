@@ -391,13 +391,31 @@ func _side_hoist() -> void:
 		side.add_child(_row(bs))
 
 
-func _tally(pos: Vector2, n: int, col: Color) -> void:
+## Notches in fives (four strokes and a slash); `per_row` groups in a row, then the next row — a weight's notches stay
+## on its own plate (QA zone 7 r1: 11, 12 and 13 ran into each other on the shelf).
+func _tally(pos: Vector2, n: int, col: Color, per_row: int = 99) -> void:
 	for k in n:
-		var x := pos.x + (k % 5) * 8 + (k / 5) * 52
+		var g := k / 5
+		var gx := pos.x + (g % per_row) * TALLY_GROUP
+		var y := pos.y + (g / per_row) * TALLY_ROW
 		if k % 5 == 4:
-			board.draw_line(Vector2(pos.x + (k / 5) * 52 - 4, pos.y + 14), Vector2(x + 2, pos.y - 2), col, 2.0)
+			board.draw_line(Vector2(gx - 3, y + 15), Vector2(gx + 3 * TALLY_STROKE + 3, y + 1), col, 2.0)
 		else:
-			board.draw_line(Vector2(x, pos.y), Vector2(x, pos.y + 18), col, 2.0)
+			board.draw_line(Vector2(gx + (k % 5) * TALLY_STROKE, y), Vector2(gx + (k % 5) * TALLY_STROKE, y + 16), col, 2.0)
+
+
+const TALLY_STROKE := 6.0
+const TALLY_GROUP := 34.0               # a group of five and the gap after it
+const TALLY_ROW := 22.0
+
+
+## Rows of notches of the heaviest marked weight on a plate of the shelf (two groups of five in a row).
+func _tally_rows(ws: Array) -> int:
+	var rows := 1
+	for w in ws:
+		if _notches(int(w)) != "—":
+			rows = maxi(rows, int(ceil(ceil(int(w) / 5.0) / 2.0)))
+	return rows
 
 
 func _draw_hoist() -> void:
@@ -417,12 +435,13 @@ func _draw_hoist() -> void:
 		y += 24
 	if level() == "easy" and int(input.get("needle", 0)) != 0:
 		_txt(Vector2(hx - 60, 120), ("%+d" % int(input["needle"])), TXT, UiKit.LAMP)        # the needle of the hoist
+	var ph := 14.0 + _tally_rows(ws) * TALLY_ROW
 	for i in ws.size():                                                                      # the shelf
-		var p := Vector2(40 + i * 100, board.size.y - 70)
+		var p := Vector2(40 + i * 100, board.size.y - 34 - ph)
 		if not input["hung"].has(i):
-			board.draw_rect(Rect2(p, Vector2(80, 36)), IRON)
+			board.draw_rect(Rect2(p, Vector2(80, ph)), IRON)
 			if _notches(int(ws[i])) != "—":
-				_tally(p + Vector2(6, 8), int(ws[i]), UiKit.IVORY)
+				_tally(p + Vector2(8, 8), int(ws[i]), UiKit.IVORY, 2)
 
 
 # ============================================================ PIER-03 «Где ночевало пальто» (6.3)
@@ -589,34 +608,50 @@ func _side_skylight() -> void:
 
 func _draw_skylight() -> void:
 	var g: Array = _v.get("grid", [7, 7])
-	var cs := minf((board.size.x - 40) / int(g[0]), (board.size.y - 40) / int(g[1]))
-	var org := Vector2(20, 20)
-	board.draw_rect(Rect2(org, Vector2(int(g[0]), int(g[1])) * cs), PAPER)
-	for x in int(g[0]):
-		for y in int(g[1]):
-			board.draw_rect(_cell_rect(org, cs, x, y), Color(0.3, 0.28, 0.22, 0.2), false, 1.0)
+	var gx := int(g[0])
+	var gy := int(g[1])
+	# QA zone 7 r1 Б-3: the board as tall as the screen allows, the pinholes and the fragment's signs large enough to
+	# see on a phone; the fragment is a tracing sheet with all its signs, also where it hangs past the grid
+	var cs := minf((board.size.x - 20) / gx, (board.size.y - 20) / gy)
+	var org := Vector2(10, 10) + Vector2(maxf(0.0, (board.size.x - 20 - gx * cs) * 0.5), 0)
+	board.draw_rect(Rect2(org, Vector2(gx, gy) * cs), PAPER)
+	for x in gx:
+		for y in gy:
+			board.draw_rect(_cell_rect(org, cs, x, y), Color(0.3, 0.28, 0.22, 0.25), false, 1.0)
+	var pin_r := maxf(6.0, cs * 0.09)
 	for p in Zone7Puzzles.arch03_pins(_v):                                                   # fine pinholes
-		board.draw_circle(_cell_rect(org, cs, p.x, p.y).get_center(), 3.0, UiKit.INK)
+		var pc := _cell_rect(org, cs, p.x, p.y).get_center()
+		board.draw_circle(pc, pin_r + 2.0, Color(1, 1, 1, 0.7))
+		board.draw_circle(pc, pin_r, UiKit.INK)
 	var marks := Zone7Puzzles.arch03_marks(_v)
 	if marks.has("owl_circle"):
-		_mark(_cell_rect(org, cs, marks["owl_circle"].x, marks["owl_circle"].y).get_center(), cs * 0.28, "owl_circle",
+		_mark(_cell_rect(org, cs, marks["owl_circle"].x, marks["owl_circle"].y).get_center(), cs * 0.3, "owl_circle",
 			UiKit.INK, PAPER)
 	if marks.has("scraped"):                                                                 # a pale rough patch
-		board.draw_rect(_cell_rect(org, cs, marks["scraped"].x, marks["scraped"].y).grow(-cs * 0.2), Color(1, 1, 1, 0.5))
+		var sr := _cell_rect(org, cs, marks["scraped"].x, marks["scraped"].y).grow(-cs * 0.14)
+		board.draw_rect(sr, Color(1, 1, 1, 0.75))
+		board.draw_rect(sr, Color(0.3, 0.28, 0.22, 0.35), false, 1.5)
 	var pos: Dictionary = input["pos"]
+	var pts: Array = []
 	for p in _v.get("fragment", []):
 		var t := Zone7Puzzles.transform(p["at"], int(pos["rot"]), bool(pos["flip"]))
-		var cx := t.x + int(pos["cell"][0])
-		var cy := t.y + int(pos["cell"][1])
-		if cx < 0 or cy < 0 or cx >= int(g[0]) or cy >= int(g[1]):
-			continue
-		var c := _cell_rect(org, cs, cx, cy).get_center()
-		match str(p["f"]):
+		pts.append([_cell_rect(org, cs, t.x + int(pos["cell"][0]), t.y + int(pos["cell"][1])).get_center(), str(p["f"])])
+	if pts.is_empty():
+		return
+	var box := Rect2(pts[0][0], Vector2.ZERO)
+	for q in pts:
+		box = box.expand(q[0])
+	box = box.grow(cs * 0.5)
+	board.draw_rect(box, Color(TRACE_B, 0.16))                                              # the tracing sheet
+	board.draw_rect(box, TRACE_B, false, 2.0)
+	for q in pts:
+		var c: Vector2 = q[0]
+		match str(q[1]):
 			"hole":
-				board.draw_arc(c, cs * 0.18, 0, TAU, 24, TRACE_B, 4.0)
+				board.draw_arc(c, cs * 0.22, 0, TAU, 32, TRACE_B, 5.0)
 			"owl_circle", "pendulum_square":
-				_mark(c, cs * 0.22, str(p["f"]), TRACE_B, Color(0, 0, 0, 0))
-	board.draw_rect(_cell_rect(org, cs, int(pos["cell"][0]), int(pos["cell"][1])), TRACE_B, false, 3.0)
+				_mark(c, cs * 0.3, str(q[1]), TRACE_B, Color(1, 1, 1, 0.35))
+	board.draw_rect(_cell_rect(org, cs, int(pos["cell"][0]), int(pos["cell"][1])), Color(TRACE_B, 0.6), false, 2.0)
 
 
 # ============================================================ ARCH-04 «Счета в печке» (6.8)

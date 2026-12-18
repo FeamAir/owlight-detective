@@ -1273,10 +1273,10 @@ EV-ZONE6-ENTER:
 # ================================================================== ЗОНА 7 (slice-07-spec v0.2, 10.2)
 PZ-WORK-04:
   all: { drum: 24 }
-  easy:   { axles: 3, drawing: { teeth: [32, 13, 27] }, tray: [32, 13, 27], answer: [32, 13, 27], feedback: break_point }
-  normal: { axles: 4, drawing: { sums: [56, 45, 40, 36] }, tray: [32, 13, 27, 9, 16, 20], answer: [32, 13, 27, 9],
+  easy:   { axles: 3, drawing: { teeth: [32, 13, 27] }, tray: [27, 32, 13], answer: [32, 13, 27], feedback: break_point }
+  normal: { axles: 4, drawing: { sums: [56, 45, 40, 36] }, tray: [16, 27, 9, 32, 20, 13], answer: [32, 13, 27, 9],
             feedback: spins }
-  hard:   { axles: 5, drawing: { wall: [56, 45, 40], ida_cards: [36, 30] }, tray: [32, 13, 27, 9, 21, 15, 20, 26],
+  hard:   { axles: 5, drawing: { wall: [56, 45, 40], ida_cards: [36, 30] }, tray: [20, 9, 32, 21, 15, 26, 13, 27],
             answer: [32, 13, 27, 9, 21], feedback: spins }
 PZ-PIER-02:
   all: { measure_gate: true }
@@ -1335,8 +1335,8 @@ PZ-ARCH-03:
                 { at: [-1, 1], f: pendulum_square } ]
     patent: [ { at: [5, 1], f: pin }, { at: [1, 4], f: pin }, { at: [4, 4], f: owl_circle }, { at: [2, 2], f: scraped } ]
   easy:   { start: { rot: 90, flip: false, cell: [2, 3] }, check: snap_auto }
-  normal: { start: { rot: 270, flip: false, cell: [6, 6] }, check: button }
-  hard:   { start: { rot: 0, flip: true, cell: [0, 0] }, check: button, decoy_pins: [[6, 0], [0, 6]] }
+  normal: { start: { rot: 270, flip: false, cell: [4, 4] }, check: button }
+  hard:   { start: { rot: 0, flip: true, cell: [1, 2] }, check: button, decoy_pins: [[6, 0], [0, 6]] }
 PZ-ARCH-04:
   all:
     invoice_no: '1928/062'

@@ -114,14 +114,23 @@ func _ready() -> void:
 		return
 	var paper := PanelContainer.new()
 	paper.add_theme_stylebox_override("panel", UiKit.paper_box())
-	paper.anchor_left = 0.15; paper.anchor_right = 0.85; paper.anchor_top = 0.05; paper.anchor_bottom = 0.95
+	# the paper ends above the bottom row (Back, the line strip): no line of the text is ever under Clara's thought
+	# (QA zone 7 r1: the last route line of the shed inventory went under it before any scrolling)
+	paper.anchor_left = 0.15; paper.anchor_right = 0.85; paper.anchor_top = 0.05; paper.anchor_bottom = 1.0
+	paper.offset_bottom = -32 - UiKit.BIG_TAP
 	add_child(paper)
 	var scroll := TouchScroll.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	paper.add_child(scroll)
+	# the scroll bar keeps its own strip: the text never runs under it (QA zone 7 r1: the shed inventory's route line
+	# cut by the bar on the right; as zone 5 r2 О-3)
+	var pad := MarginContainer.new()
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	pad.add_theme_constant_override("margin_right", int(TouchScroll.BAR) + 8)
+	scroll.add_child(pad)
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	scroll.add_child(v)
+	pad.add_child(v)
 	var title := title_text
 	if doc_id != "":
 		title = Game.t(Game.data.document(doc_id).get("title", doc_id))
@@ -133,10 +142,10 @@ func _ready() -> void:
 	var body := UiKit.label(doc_text(doc_id) if doc_id != "" else extra_text, UiKit.FONT_SUB + 2, UiKit.INK)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(body)
-	# the line strip sits in the bottom row over the paper (explore_screen, QA zone 6 r2 Н-4): a long text scrolls
-	# its last line above it
+	# the line strip sits in the bottom row (explore_screen, QA zone 6 r2 Н-4), now below the paper: a little air
+	# under the last line
 	var tail := Control.new()
 	tail.name = "StripRoom"
-	tail.custom_minimum_size = Vector2(0, UiKit.BIG_TAP)
+	tail.custom_minimum_size = Vector2(0, 12)
 	v.add_child(tail)
 	add_back_button()

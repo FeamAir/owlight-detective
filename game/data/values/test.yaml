@@ -1624,11 +1624,12 @@ EV-ZONE6-ENTER:   # сюжетный час: часы холла стоят на
   all: { clock: '13:00' }
 # ================================================================== ЗОНА 7 (slice-07-spec v0.2, 10.1) — [ТЕСТ]
 PZ-WORK-04:   # «Автомат-привратник» (6.1): шестерни из лотка на оси привода; между осями — сумма зубцов пары
+              # tray — вперемешку: ни одна шестерня не лежит на месте своей оси, ответ не идёт в лотке по порядку (QA r1 Б-2)
   all: { drum: 20 }
-  easy:   { axles: 3, drawing: { teeth: [30, 15, 25] }, tray: [30, 15, 25], answer: [30, 15, 25], feedback: break_point }
-  normal: { axles: 4, drawing: { sums: [50, 45, 40, 36] }, tray: [30, 15, 25, 11, 18, 22], answer: [30, 15, 25, 11],
+  easy:   { axles: 3, drawing: { teeth: [30, 15, 25] }, tray: [25, 30, 15], answer: [30, 15, 25], feedback: break_point }
+  normal: { axles: 4, drawing: { sums: [50, 45, 40, 36] }, tray: [18, 25, 11, 30, 22, 15], answer: [30, 15, 25, 11],
             feedback: spins }
-  hard:   { axles: 5, drawing: { wall: [50, 45, 40], ida_cards: [36, 29] }, tray: [30, 15, 25, 11, 18, 14, 22, 27],
+  hard:   { axles: 5, drawing: { wall: [50, 45, 40], ida_cards: [36, 29] }, tray: [22, 11, 30, 18, 14, 27, 15, 25],
             answer: [30, 15, 25, 11, 18], feedback: spins }
 PZ-PIER-02:   # «Подъёмник в сарае» (6.2): противовес = вес шеста; measure_gate (решение 63 п. 3)
   all: { measure_gate: true }
@@ -1680,6 +1681,7 @@ PZ-ARCH-02:   # «Сундук с патентами» (6.6): 5 колёс = н�
   normal: { serial_no: [5, 0, 3, 6, 9], check: whole }
   hard:   { serial_no: [5, 0, 3, 6, 9], check: whole }
 PZ-ARCH-03:   # «Патент на просвет» (6.7): отверстия фрагмента — на наколы-реперы, сова на сове, маятник на пятне
+              # start — фрагмент на старте весь на сетке и ни одним знаком не на знаке/наколе патента (QA r1 Б-3)
   all:
     grid: [7, 7]
     target: { rot: 0, flip: false, cell: [4, 2] }
@@ -1687,8 +1689,8 @@ PZ-ARCH-03:   # «Патент на просвет» (6.7): отверстия �
                 { at: [-1, 1], f: pendulum_square } ]
     patent: [ { at: [2, 0], f: pin }, { at: [5, 4], f: pin }, { at: [5, 1], f: owl_circle }, { at: [3, 3], f: scraped } ]
   easy:   { start: { rot: 0, flip: false, cell: [3, 2] }, check: snap_auto }
-  normal: { start: { rot: 180, flip: false, cell: [0, 6] }, check: button }
-  hard:   { start: { rot: 90, flip: true, cell: [6, 0] }, check: button, decoy_pins: [[0, 5], [6, 6]] }
+  normal: { start: { rot: 180, flip: false, cell: [1, 4] }, check: button }
+  hard:   { start: { rot: 90, flip: true, cell: [3, 1] }, check: button, decoy_pins: [[0, 5], [6, 6]] }
 PZ-ARCH-04:   # «Счета в печке» (6.8): клочки (магнит, поворот) → сравнить с экземпляром из папки
   all:
     invoice_no: '1927/114'

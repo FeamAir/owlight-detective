@@ -195,7 +195,10 @@ func _strip_clear_of_document(ex: Node) -> void:
 	if room == null:
 		return
 	var body: Control = room.get_parent().get_child(room.get_index() - 1)
-	var view: Rect2 = room.get_parent().get_parent().get_global_rect()
+	var sc: Node = room.get_parent()
+	while sc != null and not sc is ScrollContainer:
+		sc = sc.get_parent()
+	var view: Rect2 = (sc as Control).get_global_rect() if sc != null else room.get_parent().get_parent().get_global_rect()
 	if body.get_global_rect().end.y <= view.end.y:                  # the whole text in view, not scrolled
 		_expect(ex._sub_panel.get_global_rect().position.y >= body.get_global_rect().end.y - 1,
 			"%s: the line strip below the text (%s / %s)" % [dv.doc_id, ex._sub_panel.get_global_rect(), body.get_global_rect()])

@@ -338,6 +338,19 @@ func _doc(ex: Node, hs: String, doc: String) -> void:
 	var n: int = ex._overlays.get_child_count()
 	var dv: Node = ex._overlays.get_child(n - 1) if n > 0 else null
 	_expect(dv != null and "doc_id" in dv and str(dv.doc_id) == doc, "%s: the document %s on the screen" % [hs, doc])
+	# QA r1: the text keeps clear of the scroll bar (the route line of the shed inventory ran under it)
+	var room: Control = dv.find_child("StripRoom", true, false) if dv else null
+	if room:
+		var sc: Node = room.get_parent()
+		while sc != null and not sc is ScrollContainer:
+			sc = sc.get_parent()
+		if sc:
+			var body: Control = room.get_parent().get_child(room.get_index() - 1)
+			_expect(body.get_global_rect().end.x <= (sc as Control).get_global_rect().end.x - TouchScroll.BAR,
+				"%s: the text clear of the scroll bar" % doc)
+			if ex._sub_panel.visible:                    # ...and of Clara's thought in the bottom row
+				_expect((sc as Control).get_global_rect().end.y <= ex._sub_panel.get_global_rect().position.y + 1,
+					"%s: no line of the text under the line strip" % doc)
 	await _shot(hs)
 	await _close_all(ex)
 

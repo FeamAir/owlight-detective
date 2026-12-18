@@ -108,6 +108,10 @@ static func text_params(data: GameData, level: String) -> Dictionary:
 	for k in ["photo_year", "photo_year_late"]:
 		if v.has(k):
 			p[k] = num(v[k])
+	# ARCH-04: the year of the invoice is the year in its number (QA zone 7 r1: «1927» was in the card and the snapshot)
+	var inv := str(data.values("PZ-ARCH-04", level).get("invoice_no", ""))
+	if inv != "":
+		p["invoice_year"] = inv.split("/")[0]
 	return p
 
 

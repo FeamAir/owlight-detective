@@ -34,7 +34,7 @@ strings:
   card.cl_shallow:        { ru: "У мостков мелко; все лодки на месте", en: "It's shallow by the jetty; every boat is in place" }
   card.cl_patent_no:      { ru: "Номер патента «Совиных часов» — на табличке каждого изделия", en: "The Owl Clock patent number — on every piece's maker's plate" }
   card.cl_coauthor:       { ru: "Лист чертили двое; вторую метку с патента соскоблили", en: "Two people drew the sheet; the second mark was scraped off the patent" }
-  card.cl_altered_invoice: { ru: "Счёт 1927 года: настоящую копию сожгли, в папке сумма переправлена", en: "The 1927 invoice: the real copy was burned, the one in the folder has an altered sum" }
+  card.cl_altered_invoice: { ru: "Счёт {invoice_year} года: настоящую копию сожгли, в папке сумма переправлена", en: "The {invoice_year} invoice: the real copy was burned, the one in the folder has an altered sum" }
   card.cl_tower_door:     { ru: "С двери башни сняли ручку и скважину — её запирают изнутри", en: "The handle and keyhole were taken off the tower door — it is locked from inside" }
   q.tower_door:           { ru: "Кто запирает башню изнутри?", en: "Who locks the tower from inside?" }
   fact.felix.study:       { ru: "С обеда в кабинете Тарна: бумаги для нотариуса", en: "In Tarn's study since lunch: papers for the notary" }
@@ -46,7 +46,7 @@ strings:
   snap.arch_patent:       { ru: "Патент и фрагмент на просвет", en: "The patent and the fragment against the light" }
   snap.arch_tower_old:    { ru: "Старый снимок башни", en: "Old photograph of the tower" }
   snap.arch_tower_late:   { ru: "Снимок башни поновее", en: "A later photograph of the tower" }
-  snap.arch_invoice:      { ru: "Два счёта 1927 года", en: "Two invoices from 1927" }
+  snap.arch_invoice:      { ru: "Два счёта {invoice_year} года", en: "Two invoices from {invoice_year}" }
   nb.clue.cl_coat_shed.where: { ru: "Лодочный сарай, крюк у двери", en: "The boathouse, the hook by the door" }
   nb.clue.cl_coat_shed.seen: { ru: "Сухой крюк, светлые ворсинки, круг от шляпы в пыли.", en: "A dry hook, pale wool fibres, a hat's circle in the dust." }
   nb.clue.cl_coat_shed.thought: { ru: "Ночью пальто было здесь. На мостки его вынесли потом.", en: "At night the coat was here. It was carried out to the jetty later." }
@@ -96,6 +96,7 @@ strings:
   pz.title.PZ-PIER-02:    { ru: "Подъёмник", en: "The hoist" }
   pz.title.PZ-PIER-03:    { ru: "Где ночевало пальто", en: "Where the coat spent the night" }
   pz.title.PZ-PIER-04:    { ru: "Карта глубин", en: "The depth chart" }
+  pz.title.PZ-ARCH-01:    { ru: "Люк в потолке", en: "The hatch in the ceiling" }
   pz.title.PZ-ARCH-02:    { ru: "Сундук с патентами", en: "The chest of patents" }
   pz.title.PZ-ARCH-03:    { ru: "Патент на просвет", en: "The patent against the light" }
   pz.title.PZ-ARCH-04:    { ru: "Счета в печке", en: "Invoices in the stove" }

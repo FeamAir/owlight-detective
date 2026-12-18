@@ -64,6 +64,20 @@ class Work04(unittest.TestCase):
         z7.check_work04({}, rep, "test", vals)
         self.assertTrue(any("normal" in e for e in rep.errors), rep.errors)
 
+    def test_tray_order_tells_nothing(self):
+        """QA r1 Б-2: no wheel at its own axle's place, the answer not in the tray in order — every level, profile."""
+        for prof in ("test", "release"):
+            for lvl in z7.LEVELS:
+                v = z7.values(_profile(prof), "PZ-WORK-04", lvl)
+                self.assertEqual(z7.work04_tray_tells(v["tray"], v["answer"]), [], f"{prof} {lvl}")
+        vals = copy.deepcopy(_profile("test"))
+        vals["PZ-WORK-04"]["normal"]["tray"] = [30, 15, 25, 11, 18, 22]          # the answer first (r1)
+        vals["PZ-WORK-04"]["hard"]["tray"] = [22, 30, 14, 15, 27, 25, 11, 18]    # spread out, in order
+        rep = _Rep()
+        z7.check_work04({}, rep, "test", vals)
+        self.assertTrue(any("normal" in e and "gives the answer away" in e for e in rep.errors), rep.errors)
+        self.assertTrue(any("hard" in e and "in the answer's order" in e for e in rep.errors), rep.errors)
+
 
 class Pier02(unittest.TestCase):
     """6.2: the counterweight weighs as much as the pole; one set only."""
@@ -105,6 +119,16 @@ class Arch03(unittest.TestCase):
             v = z7.values(_profile("test"), "PZ-ARCH-03", lvl)
             s = z7._pos(v["start"])
             self.assertFalse(z7.arch03_fits(v, s[0], s[1], s[2]), lvl)
+
+    def test_start_shows_the_whole_fragment(self):
+        """QA r1 Б-3: at the start every sign of the fragment is on the grid, none on a sign of the patent."""
+        for prof in ("test", "release"):
+            for lvl in z7.LEVELS:
+                v = z7.values(_profile(prof), "PZ-ARCH-03", lvl)
+                self.assertEqual(z7.arch03_start_unclear(v), [], f"{prof} {lvl}")
+        v = dict(z7.values(_profile("test"), "PZ-ARCH-03", "normal"))
+        v["start"] = {"rot": 180, "flip": False, "cell": [0, 6]}                       # r1: one cell frame in the corner
+        self.assertTrue(any("off the grid" in e for e in z7.arch03_start_unclear(v)))
 
 
 class Pier04(unittest.TestCase):
