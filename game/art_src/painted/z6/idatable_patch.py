@@ -1,7 +1,8 @@
 # Ida's summary-table notebook on the desk close-up: clear the painted handwriting, draw the empty grid (same as cu_ida_table),
 # and the filled state (pale slips in the cells) for the ida_table_filled layer at cu_ida_desk.
 import numpy as np, cv2
-a=cv2.resize(cv2.imread('out/cu_ida_desk_61/00.png'),(1600,720),interpolation=cv2.INTER_AREA).astype(np.float32)
+import sys
+a=cv2.imread(sys.argv[1] if len(sys.argv)>1 else 'w/desk_base_r2.png').astype(np.float32)
 L,T,R,B=map(np.array,[(762,364),(877,314),(996,366),(816,459)])
 TL,TR,BR,BL=L,T,R,B
 P=lambda u,v:(1-v)*((1-u)*TL+u*TR)+v*((1-u)*BL+u*BR)
@@ -42,6 +43,17 @@ def grid(img,filled):
     al=(ov*0.38*m)[...,None]; o=o*(1-al)+np.array([120,120,125],np.float32)*al
     return o
 e=grid(empty,False); f=grid(empty,True)
+# r2: the folder with the letter pocket lies over the notebook's far corner, in both states (the layer stays under it)
+if len(sys.argv)>2:
+    tbl=cv2.imread('w/cu_ida_table_fin.png').astype(np.float32)
+    srcq=np.float32([(1185,5),(1595,5),(1595,415),(1185,415)])
+    LT_=np.float32([115,-50]); LB_=np.float32([54,95]); A=np.float32([float(v) for v in sys.argv[2].split(',')])
+    dst=np.float32([A+0.75*LB_,A,A+0.85*LT_,A+0.85*LT_+0.75*LB_])
+    fw=cv2.warpPerspective(tbl,cv2.getPerspectiveTransform(srcq,dst),(W,H),flags=cv2.INTER_AREA)*0.78
+    fm=np.zeros((H,W),np.float32); cv2.fillConvexPoly(fm,dst.astype(np.int32),1.0); fm=cv2.GaussianBlur(fm,(0,0),0.8)[...,None]
+    sh=cv2.GaussianBlur(cv2.warpAffine(fm[...,0],np.float32([[1,0,3],[0,1,4]]),(W,H)),(0,0),3)[...,None]
+    e=e*(1-0.45*sh); e=e*(1-fm)+fw*fm; f=f*(1-0.45*sh); f=f*(1-fm)+fw*fm
+    print('folder quad',dst.round(1).tolist())
 cv2.imwrite('w/cu_ida_desk_fin.png',np.clip(e,0,255).astype(np.uint8))
 x0,y0,w0,h0=739,293,257,165
 d=np.abs(f-e).max(2)[y0:y0+h0,x0:x0+w0]

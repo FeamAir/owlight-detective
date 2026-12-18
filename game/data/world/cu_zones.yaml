@@ -251,8 +251,8 @@ cu_hall_phone:
 cu_ida_bedside:
   size: [1600, 720]
   zones:
-    ida_notebook: {x: 0.4012, y: 0.4917, w: 0.1256, h: 0.1597}
-    ida_photo: {x: 0.5231, y: 0.3444, w: 0.0706, h: 0.1847}
+    ida_notebook: {x: 0.4375, y: 0.5181, w: 0.1313, h: 0.1528}
+    ida_photo: {x: 0.5063, y: 0.3514, w: 0.0856, h: 0.1653}
 cu_ida_chest:
   size: [1600, 720]
   zones:
@@ -263,7 +263,7 @@ cu_ida_desk:
   size: [1600, 720]
   zones:
     catalog: {x: 0.2831, y: 0.4042, w: 0.2087, h: 0.3708}
-    catalog_cover: {x: 0.4988, y: 0.3528, w: 0.1125, h: 0.1097, small: true}
+    catalog_cover: {x: 0.5656, y: 0.3549, w: 0.0864, h: 0.1583}
     summary_table: {x: 0.4744, y: 0.4333, w: 0.1512, h: 0.2125}
 cu_ida_sewing:
   size: [1600, 720]

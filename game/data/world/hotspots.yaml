@@ -1309,15 +1309,15 @@ hotspots:
       asset: cu_ida_bedside
       children:
       - id: notebook                    # рабочая тетрадь: на С — записи к таблице IDA-01 (has_doc.DOC-IDA-NOTEBOOK)
-        x: 0.38
-        y: 0.55
-        size: 0.16
+        x: 0.494
+        y: 0.61
+        size: 0.12
         on_first: { line: DLG-IDAR-041, line_by_level: { hard: DLG-IDAR-041-H }, give: [DOC-IDA-NOTEBOOK] }
         document: DOC-IDA-NOTEBOOK
       - id: photo                       # выцветший снимок — атмосфера, не улика (5.5); DLG-IDAC-021 — если слышана 040
-        x: 0.66
+        x: 0.553
         y: 0.42
-        size: 0.14
+        size: 0.08
         on_first: { line: DLG-IDAR-040 }
         line: DLG-IDAR-040
   - id: HS-IDA-DESK
@@ -1335,14 +1335,14 @@ hotspots:
         open_puzzle: PZ-IDA-01
       children:
       - id: cards                       # карточки каталога (DOC-IDA-CARDS: записи стола)
-        x: 0.32
-        y: 0.5
+        x: 0.38
+        y: 0.52
         size: 0.14
         document: DOC-IDA-CARDS
       - id: pocket                      # кармашек обложки — обрывки писем (IDA-02, ветка Ф-III-1)
-        x: 0.7
-        y: 0.62
-        size: 0.14
+        x: 0.609
+        y: 0.433
+        size: 0.1
         on_first: { line: DLG-IDAR-020, set: [seen.z6_pocket] }
         states:
         - when: {flag: solved.PZ-IDA-02}
@@ -1358,9 +1358,9 @@ hotspots:
       line: DLG-IDAR-050
       children:
       - id: tag                         # бирка Тарна (DOC-IDA-TAG; на Н и С — записи IDA-01)
-        x: 0.55
-        y: 0.45
-        size: 0.14
+        x: 0.535
+        y: 0.64
+        size: 0.06
         document: DOC-IDA-TAG
     on_first: { line: DLG-IDAR-050, lines: [DLG-IDAR-051], give: [CL-GEAR-TRAY, DOC-IDA-TAG] }
   - id: HS-IDA-SEWING
