@@ -35,8 +35,8 @@ assets/cu/*.jpg*
 !assets/cu/cu_arch_stove.jpg*
 !assets/cu/cu_arch_photos.jpg*
 !assets/cu/cu_work_drive_bay.jpg*
-!assets/cu/cu_hall_clock_mech.jpg*
-!assets/cu/cu_study_midnight_plate.jpg*
+!assets/cu/cu_hall_mech_plate.jpg*
+!assets/cu/cu_study_plate.jpg*
 !assets/cu/cu_corr_window.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 

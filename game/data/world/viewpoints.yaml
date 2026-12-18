@@ -98,7 +98,7 @@ viewpoints:
       - { to: VP-PATH-1, yaw: 172, pitch: -7.6, icon: outdoor, label_key: exit.up_path }
       # zone 7 (slice-07-spec 4.3, 3.2): the boathouse door (HS-PIER-SHED until zone 7) — the anchor key opens the
       #   padlock (GT-P06, the key stays in the lock: consumed_by, layer shed_open); without it — the zone-1 lines
-      - { to: VP-SHED-1, yaw: 204.3, pitch: -10.8, icon: door, label_key: exit.to_shed, gate: GT-P06,
+      - { to: VP-SHED-1, yaw: 212.5, pitch: -25.1, icon: door, label_key: exit.to_shed, gate: GT-P06,
           only_if: { flag: ev.EV-ZONE7-ENTER }, first_use_line: DLG-PIER-Z7-001,
           on_locked: { line: DLG-PIER-002, lines: [DLG-PIER-002B, DLG-PIER-002C] } }
     hotspots: [HS-PIER-SCENE, HS-PIER-SHED, HS-PIER-ROD, HS-PIER-LIFEBUOY]
@@ -217,7 +217,7 @@ viewpoints:
       - { to: VP-IDA-1, yaw: 139.2, pitch: -24.2, icon: door, label_key: exit.to_ida, gate: GT-P25, bend: true, mark: { dyaw: 0, dpitch: 11 },
           only_if: { flag: gate.GT-P25 } }
       # zone 7 (slice-07-spec 4.3, 6.5): after ARCH-01 the hatch ladder is down (layer hatch_open) — up to the archive
-      - { to: VP-ARCH-1, yaw: 85, pitch: -24, icon: stairs, label_key: exit.to_archive, gate: GT-P30, bend: true,
+      - { to: VP-ARCH-1, yaw: 85, pitch: -24.2, icon: stairs, label_key: exit.to_archive, gate: GT-P30, bend: true,
           only_if: { flag: gate.GT-P30 } }
     hotspots: [HS-GAL-WALL, HS-GAL-BOX, HS-GAL-TARN, HS-GAL-HATCH, HS-GAL-CUCKOO, HS-GAL-DOCDOOR, HS-GAL-IDADOOR,
                HS-GAL-NURSDOOR]
@@ -375,7 +375,7 @@ viewpoints:
     interior: true
     first_entry_lines: [DLG-SHED-001, DLG-SHED-002, DLG-SHED-003]
     exits:
-      - { to: VP-PIER-1, yaw: 217, pitch: -24, icon: door, label_key: exit.to_pier }
+      - { to: VP-PIER-1, yaw: 216.6, pitch: -24, icon: door, label_key: exit.to_pier }
     hotspots: [HS-SHED-HOIST, HS-SHED-MAP, HS-SHED-CHEST, HS-SHED-SEARCH]
   - id: VP-ARCH-1
     location: LOC-ARCH
@@ -384,5 +384,5 @@ viewpoints:
     interior: true
     first_entry_lines: [DLG-ARCH-001]
     exits:
-      - { to: VP-GAL-1, yaw: 319, pitch: -24, icon: stairs, label_key: exit.to_gallery_down, bend: true }
+      - { to: VP-GAL-1, yaw: 318.8, pitch: -24.2, icon: stairs, label_key: exit.to_gallery_down, bend: true }
     hotspots: [HS-ARCH-SKYLIGHT, HS-ARCH-PHOTOS, HS-ARCH-STOVE, HS-ARCH-CHEST]

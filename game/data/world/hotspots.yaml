@@ -1465,7 +1465,7 @@ hotspots:
   # --- лодочный сарай (5.1)
   - id: HS-SHED-HOIST                    # таль: шест на стропах, пустой крюк противовеса, полка с грузами, вес на балке
     vp: VP-SHED-1
-    pos: { yaw: 0, pitch: 0, size_deg: 40 }
+    pos: { yaw: 354, pitch: 2, size_deg: 42.5 }
     action:
       kind: puzzle
       puzzle: PZ-PIER-02
@@ -1475,7 +1475,7 @@ hotspots:
         line: DLG-SHED-024
   - id: HS-SHED-MAP                      # карта глубин под стеклом и доска с вёслами (бонус PIER-04)
     vp: VP-SHED-1
-    pos: { yaw: 26, pitch: -5, size_deg: 18 }
+    pos: { yaw: 39, pitch: -4, size_deg: 18.3 }
     action:
       kind: puzzle
       puzzle: PZ-PIER-04
@@ -1486,12 +1486,12 @@ hotspots:
     on_first: { line: DLG-SHED-040, lines: [DLG-SHED-041] }
   - id: HS-SHED-CHEST                    # сундук с такелажем, сверху опись Тарна (на С — груз без насечек, хвост маршрута)
     vp: VP-SHED-1
-    pos: { yaw: 82, pitch: -35, size_deg: 16 }
+    pos: { yaw: 81.5, pitch: -32.9, size_deg: 13.5 }
     action: { kind: document, doc: DOC-SHED-INVENTORY }
     on_first: { line: DLG-SHED-005 }
   - id: HS-SHED-SEARCH                   # угол у двери и калитки к воде: поиск PIER-03 (калитка — цель внутри экрана)
     vp: VP-SHED-1
-    pos: { yaw: 255, pitch: -5, size_deg: 30 }
+    pos: { yaw: 234.3, pitch: -15.6, size_deg: 28.9 }
     action:
       kind: puzzle
       puzzle: PZ-PIER-03
@@ -1503,7 +1503,7 @@ hotspots:
   # --- архив в мансарде (5.2)
   - id: HS-ARCH-SKYLIGHT                 # слуховое окно в северном скате и наклонная доска под ним (ARCH-03)
     vp: VP-ARCH-1
-    pos: { yaw: 0, pitch: 5, size_deg: 20 }
+    pos: { yaw: 0.4, pitch: 20.9, size_deg: 18.8 }
     action:
       kind: line
       line: DLG-ARCH-002
@@ -1514,12 +1514,12 @@ hotspots:
         puzzle: PZ-ARCH-03
   - id: HS-ARCH-PHOTOS                   # шляпная коробка со старыми фото: снимок башни (бонус ARCH-05)
     vp: VP-ARCH-1
-    pos: { yaw: 95, pitch: -18, size_deg: 14 }
+    pos: { yaw: 94.9, pitch: -15.1, size_deg: 13.5 }
     action: { kind: closeup, asset: cu_arch_photos, line: DLG-ARCH-050 }
     on_first: { line: DLG-ARCH-050, give: [SNAP-ARCH-TOWER-OLD] }
   - id: HS-ARCH-STOVE                    # чугунная печка с обгорелыми клочками, рядом папка «Счета» (ARCH-04, Ф-IV-1)
     vp: VP-ARCH-1
-    pos: { yaw: 238, pitch: -10, size_deg: 14 }
+    pos: { yaw: 237, pitch: -10.3, size_deg: 14.2 }
     action:
       kind: puzzle
       puzzle: PZ-ARCH-04
@@ -1530,7 +1530,7 @@ hotspots:
     on_first: { line: DLG-ARCH-040 }
   - id: HS-ARCH-CHEST                    # окованный сундук, 5 колёс, пластина фабрики (ARCH-02)
     vp: VP-ARCH-1
-    pos: { yaw: 265, pitch: -14, size_deg: 16 }
+    pos: { yaw: 264.6, pitch: -14.4, size_deg: 15.5 }
     action:
       kind: puzzle
       puzzle: PZ-ARCH-02

@@ -20,7 +20,7 @@ extends RefCounted
 ##      shed_beam_mark, drive_sum_1…5, midnight_plate, hall_mech_plate;
 ##   A4 the close-ups and screens: cu_shed_hoist, cu_shed_map, cu_shed_chest, cu_shed_search, cu_arch_skylight,
 ##      cu_arch_chest, cu_arch_stove, cu_arch_photos, cu_work_drive_bay (WORK-04: the drum and the empty axles),
-##      cu_study_midnight_plate, cu_hall_clock_mech, cu_corr_window (ARCH-05; see the report: the tower is not in it).
+##      cu_study_plate, cu_hall_mech_plate, cu_corr_window (ARCH-05; see the report: the tower is not in it).
 ##
 ## Not a scene script: blockout.gd build() calls build_street() (the boathouse, slice01 scene only) and
 ## blockout_house.gd build() calls build_house() (one line each).
@@ -831,9 +831,9 @@ func _attic_viewpoint() -> void:
 	_mark("VP-GAL-1", Vector2(-0.6, -78.6), "VP-ARCH-1", HATCH, F2)
 	# the map page f3 (the attic): one room, the hatch as a ladder
 	var plan := {"floor": "f3", "level_y": C2, "rooms": [
-			{"id": "arch", "name_key": "room.arch", "state": "zone", "poly": [[-15.0, -84.0], [15.0, -84.0], [15.0, -72.0], [-15.0, -72.0]]}],
+			{"id": "archive", "name_key": "room.archive", "state": "zone", "poly": [[-15.0, -84.0], [15.0, -84.0], [15.0, -72.0], [-15.0, -72.0]]}],
 		"doors": [], "windows": [], "landmarks": [],
-		"stairs": [{"room": "arch", "x0": HATCH.x - 0.4, "x1": HATCH.x + 0.4, "z0": HATCH.y - 0.4, "z1": HATCH.y + 0.4, "up": "down", "kind": "hatch"}]}
+		"stairs": [{"room": "archive", "x0": HATCH.x - 0.4, "x1": HATCH.x + 0.4, "z0": HATCH.y - 0.4, "z1": HATCH.y + 0.4, "up": "down", "kind": "hatch"}]}
 	b.set_meta("floorplan_f3", plan)
 
 
@@ -1075,9 +1075,12 @@ func _tower_shutter() -> void:
 	b.box(Vector3(x + 0.005, y1 + 0.08, z), Vector3(0.1, 0.12, 1.5), BO.STONE_DARK, 0.0, false)
 	b._obj = ""
 	if _want_patch("obs_shutter_ajar"):
-		for v in [["VP-ALLEY-1", 0.0, -46.0, 0.0], ["VP-ALLEY-2", -5.0, -47.0, 246.0], ["VP-PATH-1", -18.6, -42.1, 238.0]]:
+		# PATH-1 only: from ALLEY-1/2 the A/B difference also took in a sky wedge at the tower's roof edge (unexplained,
+		# see the report); and on every painted view the painted tower is not where the blockout's is — the artist
+		# paints this layer (art_src/painted/patches), or the director moves ARCH-05 (spec 13.2 п. 5).
+		for v in [["VP-PATH-1", -18.6, -42.1, 238.0]]:
 			_patch_vp(str(v[0]), Vector3(float(v[1]), b.h(float(v[1]), float(v[2])) + BO.EYE, float(v[2])), float(v[3]))
-		b.patch_begin("obs_shutter_ajar", ["VP-ALLEY-1", "VP-ALLEY-2", "VP-PATH-1"], ["cu_corr_window"])
+		b.patch_begin("obs_shutter_ajar", ["VP-PATH-1"], [])
 		b.box(Vector3(x + 0.01, (y0 + y1) * 0.5, z), Vector3(0.02, y1 - y0, 1.26), Color("#141210"), 0.0, false)
 		b.box(Vector3(x, (y0 + y1) * 0.5, z + 0.33), Vector3(0.05, y1 - y0, 0.64), Color("#4A3A2A"), 0.0, false)
 		var hinge := Vector3(x, (y0 + y1) * 0.5, z - 0.65)
@@ -1120,20 +1123,23 @@ func _seated_base(fig: Node3D, legs: Color, chair: bool, table_y: float, sleeves
 
 
 func _people() -> void:
-	# STUDY-1/2: Felix in Tarn's chair behind the desk (dk + (0.85, 0, 0), facing west), papers in stacks before him
-	var fz := Vector3(15.2 + 0.85, F, -51.5)
-	var fel: Node3D = _figure("felix_study", "fig_felix_seated", fz, 270.0, "NPC-STUDY-FELIX", ["VP-STUDY-1", "VP-STUDY-2"])
+	# STUDY-1/2: Felix at Tarn's desk, on a chair at its north end (dk + (−0.2, 0, −1.45), facing south), papers in stacks
+	# before him. Not in Tarn's chair behind it: from STUDY-1 the desk's zone (HS-STUDY-DESK, r 1.0) covered him
+	# whole (touch rule: a figure ≤ 25 % covered), and STUDY-2 was 2.26 m from that chair (≥ 2.5 m). Here: STUDY-1 3.1 m,
+	# STUDY-2 3.5 m, beside the desk zone.
+	var fz := Vector3(15.0, F, -51.5 - 1.45)
+	var fel: Node3D = _figure("felix_study", "fig_felix_seated", fz, 180.0, "NPC-STUDY-FELIX", ["VP-STUDY-1", "VP-STUDY-2"])
 	var suit := _mat(Color("#4A4D52"))
-	_seated_base(fel, Color("#3A3D42"), false, 0.8, suit)
+	_seated_base(fel, Color("#3A3D42"), true, 0.8, suit)
 	b._part_capsule(fel, Vector3(0, 0.62, 0.06), Vector3(0, 1.0, 0.04), 0.17, suit)
 	b._part_box(fel, Vector3(0, 1.0, -0.11), Vector3(0.1, 0.16, 0.02), _mat(BO.IVORY), 0.0)
 	b._part_sphere(fel, Vector3(0, 1.22, 0.0), Vector3(0.1, 0.125, 0.1), _mat(Color("#DDBFA6")))
 	b._part_sphere(fel, Vector3(0, 1.29, 0.01), Vector3(0.105, 0.065, 0.11), _mat(Color("#1D1D1D")))
-	for k in 3:                                                                   # the stacks of papers on the desk
-		b._part_box(fel, Vector3(-0.3 + k * 0.3, 0.8 + 0.04 * (k % 2 + 1), -0.62), Vector3(0.22, 0.08 + 0.04 * (k % 2), 0.3), _mat(PAPER.darkened(0.04 * k)), 0.0)
-	b._part_box(fel, Vector3(0.05, 0.805, -0.45), Vector3(0.21, 0.006, 0.3), _mat(PAPER), 0.0)
+	# the papers on the desk's end: one tied stack and the sheet he reads (no more — wider, the figure ran under the desk zone)
+	b._part_box(fel, Vector3(-0.12, 0.84, -0.6), Vector3(0.2, 0.08, 0.22), _mat(PAPER.darkened(0.04)), 0.0)
+	b._part_box(fel, Vector3(0.1, 0.805, -0.55), Vector3(0.21, 0.006, 0.26), _mat(PAPER), 0.0)
 	# IDA-1: Ida at her desk (13.0; −82.2), 3.4 m (spec 5.3), facing the desk (east), her own chair
-	var ida: Node3D = _figure("ida_room", "fig_ida", Vector3(13.0, F2, -82.2), 90.0, "NPC-IDA-ROOM", ["VP-IDA-1"])
+	var ida: Node3D = _figure("ida_room", "fig_ida", Vector3(13.0, F2, -82.2), 90.0, "NPC-IDA-IDA", ["VP-IDA-1"])
 	var cardigan := _mat(Color("#6A5A48"))
 	_seated_base(ida, Color("#3A3E4A"), true, 0.79, cardigan)
 	b._part_capsule(ida, Vector3(0, 0.62, 0.08), Vector3(0, 0.98, 0.06), 0.15, cardigan)
@@ -1162,9 +1168,9 @@ func _closeups() -> void:
 	_cu("cu_work_drive_bay", c + Vector3(0, 1.2, 0) + fwd * 0.75, c + Vector3(0, 1.15, 0), 32.0, ["workshop"], "state:work04_bay")
 	# the two plates (Ф-IV-2)
 	var ck := Vector3(0, F, -81.25)
-	_cu("cu_hall_clock_mech", ck + Vector3(0.0, 1.55, 0.75), ck + Vector3(0, 1.5, 0.14), 30.0, ["hall"], "VP-HALL-1")
+	_cu("cu_hall_mech_plate", ck + Vector3(0.0, 1.55, 0.75), ck + Vector3(0, 1.5, 0.14), 30.0, ["hall"], "VP-HALL-1")
 	var ow := Vector3(15.2, F, -51.5) + Vector3(-0.06, 0.79, -0.05) + Vector3(0.12, 0.02, 0.0)
-	_cu("cu_study_midnight_plate", ow + Vector3(-0.42, 0.12, 0.05), ow + Vector3(-0.12, 0.02, 0), 30.0, ["study"], "VP-STUDY-1")
+	_cu("cu_study_plate", ow + Vector3(-0.42, 0.12, 0.05), ow + Vector3(-0.12, 0.02, 0), 30.0, ["study"], "VP-STUDY-1")
 	# ARCH-05: the view of the tower from the corridor window (the window is beside the tower: see the report)
 	_cu("cu_corr_window", Vector3(9.55, F + 1.75, -59.17), Vector3(7.75, 14.0, -55.0), 70.0, ["corr"], "VP-CORR-1")
 

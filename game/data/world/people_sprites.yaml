@@ -79,31 +79,31 @@ sprites:
   vp: VP-STUDY-1
   image: felix_study@VP-STUDY-1
   tap: true
-  yaw: 349.03
-  pitch: -16.14
-  width_deg: 17.7
-  height_deg: 25.12
-  dist: 3.2
+  yaw: 322.18
+  pitch: -17.3
+  width_deg: 20.61
+  height_deg: 26.5
+  dist: 2.9
   px:
-  - 385
-  - 556
+  - 404
+  - 530
 - id: felix_study
   figure: fig_felix_seated
   anchor: NPC-STUDY-FELIX
   vp: VP-STUDY-2
   image: felix_study@VP-STUDY-2
   tap: true
-  yaw: 267.96
-  pitch: -22.11
-  width_deg: 24.25
-  height_deg: 33.35
-  dist: 2.3
+  yaw: 248.41
+  pitch: -14.27
+  width_deg: 11.52
+  height_deg: 21.94
+  dist: 3.4
   px:
-  - 389
-  - 545
+  - 271
+  - 526
 - id: ida_room
   figure: fig_ida
-  anchor: NPC-IDA-ROOM
+  anchor: NPC-IDA-IDA
   vp: VP-IDA-1
   image: ida_room@VP-IDA-1
   tap: true

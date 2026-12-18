@@ -700,14 +700,14 @@ viewpoints:
         yaw: 281.8
         pitch: 3.7
         size_deg: 22.5
+      NPC-IDA-IDA:
+        yaw: 24.4
+        pitch: -11.6
+        size_deg: 27.4
       NPC-IDA-MARTHA:
         yaw: 206.6
         pitch: -9.0
         size_deg: 21.5
-      NPC-IDA-ROOM:
-        yaw: 24.4
-        pitch: -11.6
-        size_deg: 27.4
       exit:VP-IDA-1>VP-GAL-1:
         yaw: 245.7
         pitch: -24.2
@@ -1133,9 +1133,9 @@ viewpoints:
         pitch: -6.2
         size_deg: 18.0
       NPC-STUDY-FELIX:
-        yaw: 351.3
-        pitch: -12.0
-        size_deg: 28.4
+        yaw: 318.4
+        pitch: -13.4
+        size_deg: 31.4
       exit:VP-STUDY-1>VP-CORR-1:
         yaw: 245.0
         pitch: -24.2
@@ -1181,9 +1181,9 @@ viewpoints:
         size_deg: 17.0
         locked: true
       NPC-STUDY-FELIX:
-        yaw: 274.9
-        pitch: -17.2
-        size_deg: 39.5
+        yaw: 248.4
+        pitch: -11.3
+        size_deg: 26.8
       exit:VP-STUDY-2>VP-STUDY-1:
         yaw: 194.0
         pitch: -24.0

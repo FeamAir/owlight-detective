@@ -13,6 +13,20 @@
   "upscale": 3.0,
   "vp": "VP-ALLEY-2"
  },
+ "HS-ARCH-SKYLIGHT": {
+  "pano": "pan_arch_1_day",
+  "pano_sha1": "70868a353313679288fe6fdd59db98b79a0826bc",
+  "spec": {
+   "h": 960,
+   "pitch": 20.9,
+   "tan_h": 0.2269,
+   "tan_w": 0.2269,
+   "w": 960,
+   "yaw": 0.4
+  },
+  "upscale": 3.3,
+  "vp": "VP-ARCH-1"
+ },
  "HS-CHAP-BELL": {
   "pano": "pan_chap_n1_day",
   "pano_sha1": "55b7b534eda8497d70ccb7cfe638cddb1fc5b111",

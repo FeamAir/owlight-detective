@@ -417,7 +417,7 @@ FLOOR_PX_PER_M = 24
 FLOOR_MARGIN_M = 1.5
 FLOOR_TINT = {"hall": (140, 135, 124), "liv": (94, 100, 80), "din": (110, 60, 58), "pass": (170, 160, 140),
               "kit": (190, 180, 160), "corr": (122, 114, 102), "study": (74, 82, 52),
-              "gal": (120, 96, 80), "jul": (106, 100, 86), "arch": (118, 104, 84)}
+              "gal": (120, 96, 80), "jul": (106, 100, 86), "archive": (118, 104, 84)}
 INK_RGB = (52, 56, 66)
 OPEN_TINT = (112, 92, 70)            # a closed room once opened (map overlays): warm, like the gallery
 

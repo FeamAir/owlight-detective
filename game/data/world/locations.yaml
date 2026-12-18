@@ -25,7 +25,7 @@ locations:
   - { id: LOC-CHAP,  name_key: loc.chap,  map: { page: garden, node: chap },  lighting: [day] }
   # zone 6 (slice-06-spec 4.1): Ida's room — page f2 (the grey «closed» room turns normal after GT-P25)
   - { id: LOC-IDA,   name_key: loc.ida,   map: { page: f2, node: ida },       lighting: [day] }
-  # zone 7 (slice-07-spec 4.1): the boathouse inside — the grounds sheet (by the jetty); the attic archive — page f2
+  # zone 7 (slice-07-spec 4.1): the boathouse inside — the grounds sheet (by the jetty); the attic archive — page f3 (the attic floor plan, floorplan_f3.json; programmer 2)
   #   (above the gallery; the hatch HS-GAL-HATCH). Map nodes — programmer 2's render (blockout_zone7.gd)
   - { id: LOC-SHED,  name_key: room.shed,    map: { page: grounds, node: shed },  lighting: [day] }
-  - { id: LOC-ARCH,  name_key: room.archive, map: { page: f2, node: archive },    lighting: [day] }
+  - { id: LOC-ARCH,  name_key: room.archive, map: { page: f3, node: archive },    lighting: [day] }

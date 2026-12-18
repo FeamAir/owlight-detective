@@ -227,7 +227,7 @@ cu_hall_clock:
     libdoor_keyhole: {x: 0.0969, y: 0.5347, w: 0.0156, h: 0.0694, small: true}
     phone: {x: 0.7788, y: 0.3958, w: 0.0638, h: 0.1542}
     stairs: {x: 0.9556, y: 0.0, w: 0.0444, h: 0.9806, small: true}
-cu_hall_clock_mech:
+cu_hall_mech_plate:
   size: [1600, 720]
   zones:
     clock_case: {x: 0.0, y: 0.0, w: 1.0, h: 1.0}
@@ -558,7 +558,7 @@ cu_study_midnight:
     diary: {x: 0.1769, y: 0.6694, w: 0.1775, h: 0.1736}
     midnight: {x: 0.3981, y: 0.0, w: 0.2375, h: 1.0}
     tile_sketch: {x: 0.6581, y: 0.8458, w: 0.2475, h: 0.1542}
-cu_study_midnight_plate:
+cu_study_plate:
   size: [1600, 720]
   zones:
     blotter: {x: 0.0, y: 0.3153, w: 1.0, h: 0.6847}
