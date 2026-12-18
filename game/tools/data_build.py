@@ -487,6 +487,8 @@ def check_references(d: dict, rep: Report) -> None:
         w = f"node {nid}"
         check_line(d, rep, n.get("logic_line"), w)
         check_line(d, rep, n.get("on_solved_line"), w)
+        for ln in (n.get("on_solved_line_by_level") or {}).values():
+            check_line(d, rep, ln, w)
         nav = n.get("nav", {})
         for k in ("area", "precise"):
             for ln in nav.get(k, []):

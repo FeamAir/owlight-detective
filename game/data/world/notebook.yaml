@@ -67,7 +67,7 @@ clues:                                   # карточки «Улики», те
   - { id: CL-PATENT-NO,       text: card.cl_patent_no,       source: HS-STUDY-MIDNIGHT } # или HS-HALL-CLOCK (Ф-IV-2)
   - { id: CL-COAUTHOR,        text: card.cl_coauthor,        source: PZ-ARCH-03 }
   - { id: CL-ALTERED-INVOICE, text: card.cl_altered_invoice, source: PZ-ARCH-04 }        # Ф-IV-1
-  - { id: CL-TOWER-SHUTTER,   text: card.cl_tower_shutter,   source: PZ-ARCH-05 }        # бонус
+  - { id: CL-TOWER-DOOR,      text: card.cl_tower_door,      source: PZ-ARCH-05 }        # бонус (spec v0.3: бывш. ставень)
 
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
@@ -192,6 +192,7 @@ snapshots:
   # --- зона 7 (slice-07-spec v0.2, 8.2): картинки — крупные планы каркаса зоны 7 (до рендера — предупреждение)
   - { id: SNAP-ARCH-PATENT,    asset: cu_arch_skylight, auto: all, title: snap.arch_patent,    params_from: values.PZ-ARCH-03 }
   - { id: SNAP-ARCH-TOWER-OLD, asset: cu_arch_photos,   auto: all, title: snap.arch_tower_old, params_from: values.PZ-ARCH-05 }
+  - { id: SNAP-ARCH-TOWER-LATE, asset: cu_arch_photos,  auto: hard, title: snap.arch_tower_late, params_from: values.PZ-ARCH-05 }   # С: второй снимок (v0.3)
   - { id: SNAP-ARCH-INVOICE,   asset: cu_arch_stove,    auto: all, title: snap.arch_invoice,   params_from: values.PZ-ARCH-04 }
 
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
@@ -244,7 +245,7 @@ questions:
   # --- зона 6 (slice-06-spec v0.3, 8.2): после признания — в зону 7 (выдаёт EV-IDA-CONF)
   - { id: Q-PUNCH-CARD, text: q.punch_card, levels: [easy, normal, hard] }
   # --- зона 7 (slice-07-spec v0.2, 8.2): бонус ARCH-05
-  - { id: Q-TOWER-SHUTTER, text: q.tower_shutter, levels: [easy, normal, hard] }
+  - { id: Q-TOWER-DOOR,    text: q.tower_door,    levels: [easy, normal, hard] }
 
 goals:
   - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0,

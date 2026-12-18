@@ -5,7 +5,7 @@ extends Zone6PuzzleScreen
 ## the weights on the counterweight hook), shed_search (PIER-03, T08 in the corner by the door), depth_chart (PIER-04,
 ## the route of Tarn's caption on the chart), hatch (ARCH-01, an item from the bag), patent_chest (ARCH-02, five
 ## wheels), skylight (ARCH-03, the fragment on the patent by its pinholes), stove (ARCH-04, the scraps, then the
-## comparison with the folder), shutter (ARCH-05, the old photograph ↔ the view from the corridor window).
+## comparison with the folder), tower_door (ARCH-05 v0.3, the old photograph(s) ↔ the tower from the fountain).
 ## Rules and answers: Zone7Puzzles (the same as the solvers of tools/zone7_data.py). Tests drive it with
 ## set_answer(Zone7Puzzles.solution(...)) + check().
 
@@ -14,7 +14,7 @@ const WATER := Color(0.2, 0.32, 0.4)
 const IRON := Color(0.3, 0.3, 0.32)
 const ACT7 := {"drive": "pz.work04.wind", "hoist": "pz.pier02.release", "depth_chart": "pz.pier04.mark",
 	"patent_chest": "pz.arch02.open", "skylight": "pz.arch03.check", "stove": "pz.arch04.compare"}
-const TAP_MODES := ["shed_search", "depth_chart", "shutter"]
+const TAP_MODES := ["shed_search", "depth_chart", "tower_door"]
 
 
 func _build() -> void:
@@ -22,6 +22,8 @@ func _build() -> void:
 	if mode in TAP_MODES:
 		board.mouse_filter = Control.MOUSE_FILTER_STOP
 		board.gui_input.connect(_on_board_tap)
+	if mode == "tower_door":
+		_tower_layout()
 
 
 func _fresh() -> Dictionary:
@@ -33,8 +35,10 @@ func _fresh() -> Dictionary:
 			return {"axles": ax, "stop": -1}
 		"hoist":
 			return {"hung": [], "needle": 0, "pole": "rest"}
-		"shed_search", "shutter":
+		"shed_search":
 			return {"found": []}
+		"tower_door":
+			return {"found": [], "mark": [], "tab": "old"}
 		"depth_chart":
 			return {"path": []}
 		"patent_chest":
@@ -55,8 +59,11 @@ func _on_open() -> void:
 			_say_once("DLG-SHED-020")
 		"skylight":
 			_say_once("DLG-ARCH-030")
-		"shutter":
+		"tower_door":
 			_say_once("DLG-ARCH-051")
+			if Zone7Puzzles.arch05_answer_one(_v):
+				var ans := add_action_button(Game.t("pz.arch05.answer"), 340)
+				ans.pressed.connect(check)
 		"patent_chest":
 			_say("DLG-ARCH-021" if Game.state.clues.has("CL-PATENT-NO") else "DLG-ARCH-020")
 	var key := str(ACT7.get(mode, ""))
@@ -105,10 +112,14 @@ func check() -> void:
 			if Zone7Puzzles.pier03_done(_v, input["found"]):
 				finish("pz.solved_generic")
 			return
-		"shutter":
-			if Zone7Puzzles.arch05_done(_v, input["found"]):
-				finish("pz.solved_generic")
-			return
+		"tower_door":
+			if not Zone7Puzzles.arch05_answer_one(_v):
+				if Zone7Puzzles.arch05_done(_v, input["found"]):
+					finish("pz.solved_generic")
+				return
+			if Array(input["mark"]).size() != 2:
+				return                                     # «Ответить» without a mark: nothing to answer
+			res = Zone7Puzzles.arch05_check(_v, Vector2(float(input["mark"][0]), float(input["mark"][1])))
 		"depth_chart":
 			if Zone7Puzzles.pier04_check(_v, input["path"])["ok"]:
 				finish("pz.solved_generic")
@@ -156,6 +167,9 @@ func _wrong(res: Dictionary) -> void:
 		"skylight":
 			lock_pause()
 			input["pos"] = Zone6Puzzles._pos(_v.get("start", {}))
+		"tower_door":
+			lock_pause()                               # hard: «Ответить» on a wrong mark — 3 → 6 → 10 s (6.9)
+			input["mark"] = []
 		"stove":
 			if res["rule"] == "same_field":
 				input["marked"].erase(str(res["params"].get("field", "")))
@@ -170,8 +184,13 @@ func set_answer(ans: Variant) -> void:
 			input["axles"] = Array(ans).duplicate()
 		"hoist":
 			input["hung"] = Array(ans).duplicate()
-		"shed_search", "shutter":
+		"shed_search":
 			input["found"] = Array(ans).duplicate()
+		"tower_door":
+			if ans is Vector2:
+				input["mark"] = [(ans as Vector2).x, (ans as Vector2).y]
+			else:
+				input["found"] = Array(ans).duplicate()
 		"depth_chart":
 			input["path"] = Array(ans).duplicate(true)
 		"hatch":
@@ -201,6 +220,8 @@ func _on_confidence_reset() -> void:
 
 
 func _on_board_tap(ev: InputEvent) -> void:
+	if mode == "tower_door" and _gui_zoom(ev):
+		return                                         # the zoom works on a solved screen too
 	if _done or locked():
 		return
 	var pos := Vector2.ZERO
@@ -224,8 +245,17 @@ func tap_board(pos: Vector2) -> void:
 				_save_progress()
 				_refresh()
 				check()
-		"shutter":
-			var s2 := Zone7Puzzles.arch05_spot_at(_v, _frac(_photo_rects()[1], pos))
+		"tower_door":
+			var rs := _photo_rects()
+			if not (rs[1] as Rect2).has_point(pos):
+				return                                     # the marks go on the right picture («сейчас»)
+			var f := _zoom_frac(rs[1], pos)
+			if Zone7Puzzles.arch05_answer_one(_v):
+				input["mark"] = [f.x, f.y]                 # one mark; «Ответить» checks it
+				_save_progress()
+				_refresh()
+				return
+			var s2 := Zone7Puzzles.arch05_spot_at(_v, f)
 			if s2 != "" and not input["found"].has(s2):
 				input["found"].append(s2)
 				_save_progress()
@@ -249,10 +279,8 @@ func spot_pos(key: String) -> Vector2:
 		var at: Array = _v.get("spots", {}).get(key, {}).get("at", [0, 0])
 		var r := _search_rect()
 		return r.position + Vector2(float(at[0]) * r.size.x, float(at[1]) * r.size.y)
-	if mode == "shutter":
-		var at2: Array = _v.get("spots", {}).get(key, {}).get("at", [0, 0])
-		var r2: Rect2 = _photo_rects()[1]
-		return r2.position + Vector2(float(at2[0]) * r2.size.x, float(at2[1]) * r2.size.y)
+	if mode == "tower_door":
+		return _zoom_pos(_photo_rects()[1], Zone7Puzzles.spot_frac(_v, key))
 	return Vector2.ZERO
 
 
@@ -652,46 +680,208 @@ func _draw_stove() -> void:
 		UiKit.INK, 2.0)
 
 
-# ============================================================ ARCH-05 «Ставень обсерватории» (6.9)
+# ============================================================ ARCH-05 «Дверь башни» (6.9 v0.3)
+## Left: the photograph (hard — two tabs with the years: photo_tower_old with the layers of the level, photo_tower_late);
+## right: «сейчас» — cu_alley_tower (tools/make_tower_photos.py, a flat crop of the painted pan_alley_n1_day). The marks
+## go on the right picture. One zoom for both halves: pinch / the wheel / «+» «−», a drag pans (the ring on the door).
+
+const ARCH05_LAYER := {"door": 1, "terrace": 2, "ivy": 3, "bed": 4, "shutters": 5, "bench": 6}   # photo_tower_d<N>
+const ARCH05_ASPECT := 1600.0 / 720.0
+const ZOOM_MAX := 3.0
+var _zoom := 1.0
+var _zc := Vector2(0.5, 0.5)                   # the centre of the view, fractions of the picture (both halves)
+var _halves: Array = []                        # [clip Control, [TextureRect…]] × 2
+var _touches := {}
+var _pinch0 := 0.0
+
+
+## A wider board for the two halves (the side column has only the counter / the tabs and the zoom).
+func _tower_layout() -> void:
+	board.anchor_right = 0.76
+	var scroll := side.get_parent().get_parent() as Control
+	if scroll:
+		scroll.anchor_left = 0.78
+
 
 func _photo_rects() -> Array:
-	var w := board.size.x * 0.5 - 20
-	return [Rect2(Vector2(10, 40), Vector2(w, board.size.y - 60)), Rect2(Vector2(w + 30, 40), Vector2(w, board.size.y - 60))]
+	var w := (board.size.x - 30.0) * 0.5
+	var h := minf(w / ARCH05_ASPECT, board.size.y - 50.0)
+	w = h * ARCH05_ASPECT
+	var y := 40.0 + maxf(0.0, (board.size.y - 50.0 - h) * 0.5)
+	return [Rect2(Vector2(10, y), Vector2(w, h)), Rect2(Vector2(20 + w, y), Vector2(w, h))]
 
 
-func _side_shutter() -> void:
+func _tab() -> String:
+	return str(input.get("tab", "old")) if Zone7Puzzles.arch05_answer_one(_v) else "old"
+
+
+func _side_tower_door() -> void:
+	var hard := Zone7Puzzles.arch05_answer_one(_v)
+	var task := UiKit.label(Game.t("pz.arch05.task.hard" if hard else "pz.arch05.task"), TXT - 2, UiKit.IVORY)
+	task.autowrap_mode = TextServer.AUTOWRAP_WORD
+	side.add_child(task)
 	if bool(_v.get("counter", false)):
 		side.add_child(_row_label(Game.t("pz.shed.found", {"n": input["found"].size(),
 			"m": Zone7Puzzles.arch05_needed(_v).size()}), TXT - 2, UiKit.LAMP))
+	if hard:                                   # the tabs: the years of the two photographs
+		var tabs: Array = []
+		for t in ["old", "late"]:
+			var year := Zone7.num(_v.get("photo_year" if t == "old" else "photo_year_late", ""))
+			tabs.append(_view_btn(year, _tab() == t, func() -> void: set_tab(t), 150))
+		side.add_child(_row(tabs))
+	side.add_child(_row([_view_btn("−", false, func() -> void: zoom_by(1.0 / 1.5), 100),
+		_view_btn("+", false, func() -> void: zoom_by(1.5), 100)]))
 
 
-func _tower(r: Rect2, now: bool) -> void:
-	board.draw_rect(r, Color(0.55, 0.6, 0.65) if now else Color(0.6, 0.55, 0.45))
-	board.draw_rect(Rect2(r.position + Vector2(r.size.x * 0.4, r.size.y * 0.15), Vector2(r.size.x * 0.2, r.size.y * 0.85)),
-		Color(0.35, 0.32, 0.3))
-	var spots: Dictionary = _v.get("spots", {})
-	var shutter: Array = spots.get("shutter", {}).get("at", [0.55, 0.3])
-	var sc := r.position + Vector2(float(shutter[0]) * r.size.x, float(shutter[1]) * r.size.y)
-	board.draw_rect(Rect2(sc - Vector2(16, 12), Vector2(32, 24)), IRON)
-	if not now:
-		return
-	for s in _v.get("differences", []):                                                     # what is different now
-		var at: Array = spots.get(str(s), {}).get("at", [0, 0])
-		var c := r.position + Vector2(float(at[0]) * r.size.x, float(at[1]) * r.size.y)
-		if str(s) == "shutter":
-			board.draw_rect(Rect2(sc - Vector2(16, 12), Vector2(10, 24)), Color(0.1, 0.1, 0.1))   # ajar
-		else:
-			board.draw_circle(c, 9, Color(0.2, 0.2, 0.2))
+## A button that only changes the view (the tab, the zoom): works on a solved screen too.
+func _view_btn(text: String, on: bool, cb: Callable, w: float) -> Button:
+	var b := UiKit.button(text, w, on)
+	b.custom_minimum_size.y = 88
+	b.pressed.connect(func() -> void:
+		cb.call()
+		_refresh())
+	return b
 
 
-func _draw_shutter() -> void:
+## Hard: which photograph is on the left («old» / «late»).
+func set_tab(t: String) -> void:
+	input["tab"] = t
+	_save_progress()
+	board.queue_redraw()
+
+
+## The shared zoom (tests and the «+» «−» buttons).
+func zoom_by(k: float, at: Vector2 = Vector2(-1, -1)) -> void:
+	var z := clampf(_zoom * k, 1.0, ZOOM_MAX)
+	if at.x >= 0.0:
+		_zc = at
+	_zoom = z
+	_clamp_view()
+	board.queue_redraw()
+
+
+func _clamp_view() -> void:
+	var half := 0.5 / _zoom
+	_zc = Vector2(clampf(_zc.x, half, 1.0 - half), clampf(_zc.y, half, 1.0 - half))
+
+
+## A point of the board inside a half → the fraction of the picture under it (the zoom applied).
+func _zoom_frac(r: Rect2, p: Vector2) -> Vector2:
+	return _zc + (p - r.get_center()) / (r.size * _zoom)
+
+
+func _zoom_pos(r: Rect2, f: Vector2) -> Vector2:
+	return r.get_center() + (f - _zc) * r.size * _zoom
+
+
+## Pinch (two touches, the trackpad gesture), the wheel and a drag; a single tap stays a mark (tap_board).
+func _gui_zoom(ev: InputEvent) -> bool:
 	var rs := _photo_rects()
-	_tower(rs[0], false)
-	_tower(rs[1], true)
-	_txt(rs[0].position + Vector2(8, -8), Game.t("doc.arch.photo.back", {"photo_year": Zone7.num(_v.get("photo_year", ""))}),
-		TXT - 8, UiKit.FOG)
-	var spots: Dictionary = _v.get("spots", {})
+	var in_pics := (rs[0] as Rect2).has_point(_ev_pos(ev)) or (rs[1] as Rect2).has_point(_ev_pos(ev))
+	if ev is InputEventMagnifyGesture:
+		zoom_by((ev as InputEventMagnifyGesture).factor)
+		return true
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		if in_pics:
+			zoom_by(1.15 if ev.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.15)
+		return true
+	if ev is InputEventScreenTouch:
+		if ev.pressed:
+			_touches[ev.index] = ev.position
+		else:
+			_touches.erase(ev.index)
+		if _touches.size() == 2:
+			var ps: Array = _touches.values()
+			_pinch0 = (ps[0] as Vector2).distance_to(ps[1])
+		return ev.index != 0 or _touches.size() > 1
+	if ev is InputEventScreenDrag:
+		_touches[ev.index] = ev.position
+		if _touches.size() == 2:
+			var ps2: Array = _touches.values()
+			var d := (ps2[0] as Vector2).distance_to(ps2[1])
+			if _pinch0 > 1.0:
+				zoom_by(d / _pinch0)
+			_pinch0 = d
+		elif _zoom > 1.0:
+			_pan(ev.relative, rs[1])
+		return true
+	return false                               # a mouse drag comes as ScreenDrag too (emulate_touch_from_mouse)
+
+
+func _ev_pos(ev: InputEvent) -> Vector2:
+	return ev.position if (ev is InputEventMouse or ev is InputEventScreenTouch or ev is InputEventScreenDrag) else Vector2(-1, -1)
+
+
+func _pan(d: Vector2, r: Rect2) -> void:
+	_zc -= d / (r.size * _zoom)
+	_clamp_view()
+	board.queue_redraw()
+
+
+## The pictures: TextureRects in a clipping box per half (not draw_texture_rect, see RewardView), the zoom as
+## their size and offset.
+func _tower_pics(rs: Array) -> void:
+	var left: Array = ["photo_tower_old"]
+	if _tab() == "late":
+		left = ["photo_tower_late"]
+	else:
+		for d in _v.get("differences", []):
+			left.append("photo_tower_d%d" % int(ARCH05_LAYER.get(str(d), 0)))
+	var sets := [left, ["cu_alley_tower"]]
+	if _halves.is_empty():
+		for i in 2:
+			var clip := Control.new()
+			clip.clip_contents = true
+			clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			clip.show_behind_parent = true
+			board.add_child(clip)
+			_halves.append([clip, []])
+	for i in 2:
+		var clip: Control = _halves[i][0]
+		var trs: Array = _halves[i][1]
+		var names: Array = sets[i]
+		while trs.size() < names.size():
+			var tr := TextureRect.new()
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.stretch_mode = TextureRect.STRETCH_SCALE
+			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			clip.add_child(tr)
+			trs.append(tr)
+		var r: Rect2 = rs[i]
+		clip.position = r.position
+		clip.size = r.size
+		for j in trs.size():
+			var t: TextureRect = trs[j]
+			t.visible = j < names.size()
+			if not t.visible:
+				continue
+			var nm := str(names[j])
+			var tex := Game.data.texture("cu" if nm == "cu_alley_tower" else "photos", nm)
+			if t.texture != tex:
+				t.texture = tex
+			t.size = r.size * _zoom
+			t.position = r.size * 0.5 - _zc * r.size * _zoom
+
+
+func _draw_tower_door() -> void:
+	var rs := _photo_rects()
+	_tower_pics(rs)
+	for r in rs:
+		board.draw_rect((r as Rect2).grow(3), Color(0.3, 0.22, 0.14), false, 6.0)
+	var late := _tab() == "late"
+	var cap := Game.t("doc.arch.photo.back_late" if late else "doc.arch.photo.back", {
+		"photo_year": Zone7.num(_v.get("photo_year", "")), "photo_year_late": Zone7.num(_v.get("photo_year_late", ""))})
+	_txt(rs[0].position + Vector2(0, -10), cap, TXT - 6, UiKit.FOG)
+	var r1: Rect2 = rs[1]
+	var rad := float(_v.get("radius", 0.05)) * r1.size.x * _zoom * 0.45
 	for f in input["found"]:
-		var at: Array = spots.get(str(f), {}).get("at", [0, 0])
-		board.draw_arc(rs[1].position + Vector2(float(at[0]) * rs[1].size.x, float(at[1]) * rs[1].size.y), 22, 0, TAU, 32,
-			UiKit.LAMP, 3.0)
+		var c := _zoom_pos(r1, Zone7Puzzles.spot_frac(_v, str(f)))
+		if r1.grow(-4).has_point(c):
+			board.draw_arc(c, rad, 0, TAU, 32, UiKit.LAMP, 3.0)
+	var m: Array = input.get("mark", [])
+	if m.size() == 2:
+		var c2 := _zoom_pos(r1, Vector2(float(m[0]), float(m[1])))
+		if r1.grow(-4).has_point(c2):
+			board.draw_arc(c2, rad, 0, TAU, 32, UiKit.LAMP, 4.0)
+			board.draw_line(c2 + Vector2(-8, 0), c2 + Vector2(8, 0), UiKit.LAMP, 2.0)
+			board.draw_line(c2 + Vector2(0, -8), c2 + Vector2(0, 8), UiKit.LAMP, 2.0)

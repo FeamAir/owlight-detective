@@ -37,7 +37,6 @@ assets/cu/*.jpg*
 !assets/cu/cu_work_drive_bay.jpg*
 !assets/cu/cu_hall_mech_plate.jpg*
 !assets/cu/cu_study_plate.jpg*
-!assets/cu/cu_corr_window.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand

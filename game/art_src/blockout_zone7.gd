@@ -15,12 +15,13 @@ extends RefCounted
 ##      the map page f3 (floorplan_f3: the attic);
 ##   A3 the old points (5.3): patches automaton_tray, automaton_arm_up (WORK-1), shed_open (PIER-1, from the house
 ##      scene's PatchViewpoints), hatch_open, idadoor_ajar (GAL-1), clock_16 (HALL-1), frag_on_ida_desk (IDA-1),
-##      obs_shutter_ajar — built only when world/patches.yaml has them or OWLIGHT_Z7_ALL is set (preview); the figures
+##      built only when world/patches.yaml has them or OWLIGHT_Z7_ALL is set (preview); the figures
 ##      felix_study (STUDY-1/2), ida_room (IDA-1), martha_gal_bell (GAL-1); the value anchors shed_weight_1…6,
 ##      shed_beam_mark, drive_sum_1…5, midnight_plate, hall_mech_plate;
 ##   A4 the close-ups and screens: cu_shed_hoist, cu_shed_map, cu_shed_chest, cu_shed_search, cu_arch_skylight,
 ##      cu_arch_chest, cu_arch_stove, cu_arch_photos, cu_work_drive_bay (WORK-04: the drum and the empty axles),
-##      cu_study_plate, cu_hall_mech_plate, cu_corr_window (ARCH-05; see the report: the tower is not in it).
+##      cu_study_plate, cu_hall_mech_plate. ARCH-05 (spec v0.3) is not in the blockout: cu_alley_tower and the two
+##      photographs are cut from the painted pan_alley_n1_day by tools/make_tower_photos.py.
 ##
 ## Not a scene script: blockout.gd build() calls build_street() (the boathouse, slice01 scene only) and
 ## blockout_house.gd build() calls build_house() (one line each).
@@ -846,7 +847,6 @@ func _old_points() -> void:
 	_hall_and_study()
 	_ida()
 	_pier_patch()
-	_tower_shutter()
 
 
 ## VP-WORK-1: the tray on the shelf (on the clean square, automaton_tray); after WORK-04 the right arm raised to the
@@ -1059,38 +1059,6 @@ func _pier_patch() -> void:
 	b._geo = prev
 
 
-## The observatory shutter: two wooden leaves under the tower's cornice (closed in the world, the 1911 photo too);
-## obs_shutter_ajar opens one leaf. Placed on the WEST face — the corridor window cannot see the tower's top (report).
-func _tower_shutter() -> void:
-	var prev: Node3D = b._geo
-	b._room("shell")
-	var x := 7.75 - 2.25 - 0.02
-	var y0 := 21.6
-	var y1 := 23.2
-	var z := -53.75
-	b._obj = "obs_shutter"
-	b.patch_hide_begin(["obs_shutter_ajar"])
-	for sz in [-0.33, 0.33]:
-		b.box(Vector3(x, (y0 + y1) * 0.5, z + sz), Vector3(0.05, y1 - y0, 0.64), Color("#4A3A2A"), 0.0, false)
-	b.patch_end()
-	b.box(Vector3(x + 0.005, y1 + 0.08, z), Vector3(0.1, 0.12, 1.5), BO.STONE_DARK, 0.0, false)
-	b._obj = ""
-	if _want_patch("obs_shutter_ajar"):
-		# PATH-1 only: from ALLEY-1/2 the A/B difference also took in a sky wedge at the tower's roof edge (unexplained,
-		# see the report); and on every painted view the painted tower is not where the blockout's is — the artist
-		# paints this layer (art_src/painted/patches), or the director moves ARCH-05 (spec 13.2 п. 5).
-		for v in [["VP-PATH-1", -18.6, -42.1, 238.0]]:
-			_patch_vp(str(v[0]), Vector3(float(v[1]), b.h(float(v[1]), float(v[2])) + BO.EYE, float(v[2])), float(v[3]))
-		b.patch_begin("obs_shutter_ajar", ["VP-PATH-1"], [])
-		b.box(Vector3(x + 0.01, (y0 + y1) * 0.5, z), Vector3(0.02, y1 - y0, 1.26), Color("#141210"), 0.0, false)
-		b.box(Vector3(x, (y0 + y1) * 0.5, z + 0.33), Vector3(0.05, y1 - y0, 0.64), Color("#4A3A2A"), 0.0, false)
-		var hinge := Vector3(x, (y0 + y1) * 0.5, z - 0.65)
-		var dir := Vector3(-sin(deg_to_rad(40.0)), 0, cos(deg_to_rad(40.0)))
-		b.obox(hinge + dir * 0.32, Vector3(0.64, y1 - y0, 0.05), Basis(Vector3.UP, atan2(-dir.z, dir.x)), _mat(Color("#4A3A2A")))
-		b.patch_end()
-	b._geo = prev
-
-
 # ================================================================== people (sprites: render_people.gd)
 
 func _figure(sprite: String, fig_id: String, pos: Vector3, heading: float, anchor: String, vps: Array) -> Node3D:
@@ -1172,8 +1140,6 @@ func _closeups() -> void:
 	_cu("cu_hall_mech_plate", ck + Vector3(0.0, 1.55, 0.75), ck + Vector3(0, 1.5, 0.14), 30.0, ["hall"], "VP-HALL-1")
 	var ow := Vector3(15.2, F, -51.5) + Vector3(-0.06, 0.79, -0.05) + Vector3(0.12, 0.02, 0.0)
 	_cu("cu_study_plate", ow + Vector3(-0.42, 0.12, 0.05), ow + Vector3(-0.12, 0.02, 0), 30.0, ["study"], "VP-STUDY-1")
-	# ARCH-05: the view of the tower from the corridor window (the window is beside the tower: see the report)
-	_cu("cu_corr_window", Vector3(9.55, F + 1.75, -59.17), Vector3(7.75, 14.0, -55.0), 70.0, ["corr"], "VP-CORR-1")
 
 
 # ================================================================== bag icons (items.yaml inspect assets, zone 7)

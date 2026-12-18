@@ -115,9 +115,6 @@ cu_corr_studydoor:
   zones:
     study_door: {x: 0.3794, y: 0.0, w: 0.2412, h: 1.0}
     study_door_lock: {x: 0.4069, y: 0.2333, w: 0.12, h: 0.3653}
-cu_corr_window:
-  size: [1600, 720]
-  zones: {}
 cu_din_buffet:
   size: [1600, 720]
   zones:

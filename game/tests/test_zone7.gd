@@ -157,13 +157,57 @@ func test_arch04_scraps_and_compare() -> void:
 				check(not data.ui(k, "ru").contains("Гримм") and not data.ui(k, "en").contains("Grimm"), "%s: no Grimm (v0.2)" % k))
 
 
-func test_arch05_differences() -> void:
+func test_arch05_tower_door() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-ARCH-05", lvl)
+			var need := Zone7Puzzles.arch05_needed(v)
+			check(need.has("door"), "%s %s: d1 «door» is needed" % [prof, lvl])
+			check(need.size() == ({"easy": 3, "normal": 5, "hard": 1}[lvl]), "%s %s: %s" % [prof, lvl, need])
+			for d in v["differences"]:
+				check(Zone7Puzzles.arch05_spot_at(v, Zone7Puzzles.spot_frac(v, str(d))) == str(d), "%s %s: %s under its mark" % [prof, lvl, d])
+			if not Zone7Puzzles.arch05_answer_one(v):
+				check(Zone7Puzzles.arch05_done(v, need) and not Zone7Puzzles.arch05_done(v, need.slice(1)), "%s %s: done when all found" % [prof, lvl])
+				check(Zone7Puzzles.mistake(data, "PZ-ARCH-05", lvl) == null, "%s %s: a search has no wrong answer" % [prof, lvl])
+				continue
+			# hard: one answer — only the door is right; every other difference is «old», an empty place «same»
+			var ok := 0
+			for d in v["differences"]:
+				var r := Zone7Puzzles.arch05_check(v, Zone7Puzzles.spot_frac(v, str(d)))
+				if r["ok"]:
+					ok += 1
+					check(str(d) == "door", "%s: the answer is the door, not %s" % [prof, d])
+				else:
+					check(r["rule"] == "old" and int(r["params"]["photo_year_late"]) == int(v["photo_year_late"]), "%s: %s is old (%s)" % [prof, d, r])
+			check(ok == 1, "%s hard: one answer (%d)" % [prof, ok])
+			check(Zone7Puzzles.arch05_check(v, Zone7Puzzles.solution(data, "PZ-ARCH-05", lvl))["ok"], "%s hard: the solution" % prof)
+			check(Zone7Puzzles.arch05_check(v, Zone7Puzzles.mistake(data, "PZ-ARCH-05", lvl))["rule"] == "old", "%s hard: the mistake" % prof)
+			check(Zone7Puzzles.arch05_check(v, Vector2(0.97, 0.03))["rule"] == "same", "%s hard: nothing there — same" % prof)
+			check(int(v["photo_year"]) < int(v["photo_year_late"]) and int(v["photo_year_late"]) <= 1930, "%s: the years" % prof)
+			var t := data.line_text("FB-ARCH05-OLD", "ru", {"photo_year_late": Zone7.num(v["photo_year_late"])})
+			check(t.contains(str(v["photo_year_late"])) and not t.contains("{"), "%s: FB-ARCH05-OLD names the year «%s»" % [prof, t]))
+
+
+## v0.3: the comparison is at the fountain (HS-ALLEY-TOWER), after the photographs; hidden once solved; hard — two photos.
+func test_arch05_where_and_photos() -> void:
+	var hs := data.hotspot("HS-ALLEY-TOWER")
+	check(str(hs.get("vp", "")) == "VP-ALLEY-1", "HS-ALLEY-TOWER on VP-ALLEY-1")
 	for lvl in LEVELS:
-		var v := data.values("PZ-ARCH-05", lvl)
-		var need := Zone7Puzzles.arch05_needed(v)
-		check(need.has("shutter"), "%s: the shutter is needed" % lvl)
-		check(need.size() == ({"easy": 3, "normal": 5, "hard": 1}[lvl]), "%s: %s" % [lvl, need])
-		check(Zone7Puzzles.arch05_done(v, need) and not Zone7Puzzles.arch05_done(v, []), "%s: done when all needed" % lvl)
+		var st := new_state(lvl)
+		st.set_flag("ev." + Zone7.ENTER)
+		check(not Interactions.hotspot_active(st, hs), "%s: hidden before the hatch and the photos" % lvl)
+		st.set_flag("gate.GT-P30")
+		check(not Interactions.hotspot_active(st, hs), "%s: hidden before the photos" % lvl)
+		Interactions.tap_hotspot(st, "HS-ARCH-PHOTOS")
+		check(st.snapshots.has("SNAP-ARCH-TOWER-OLD"), "%s: the old photo" % lvl)
+		check(st.snapshots.has("SNAP-ARCH-TOWER-LATE") == (lvl == "hard"), "%s: the late photo only on hard" % lvl)
+		check(Interactions.hotspot_active(st, hs), "%s: the tower at the fountain after the photos" % lvl)
+		st.solve("PZ-ARCH-05")
+		check(not Interactions.hotspot_active(st, hs), "%s: hidden once solved" % lvl)
+		check(st.clues.has("CL-TOWER-DOOR"), "%s: CL-TOWER-DOOR" % lvl)
+	var hc := data.hotspot("HS-CORR-WINDOW")
+	check(not str(hc.get("action", {})).contains("PZ-ARCH-05"), "the corridor window no longer opens ARCH-05")
+	check(str(data.node("PZ-ARCH-05").get("on_solved_line_by_level", {}).get("hard", "")) == "DLG-ARCH-052-H", "hard ending line")
 
 
 func test_plates_give_patent_and_felix_topic() -> void:

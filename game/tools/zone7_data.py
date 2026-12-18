@@ -10,6 +10,8 @@ values of both profiles.
   arch03_matches(v)        → every (rot, flip, cell) of the fragment where its holes are on pinholes, the owl on the
                              owl and the pendulum on the scraped patch (must be only `target` — 11.2 п. 5)
   pier04_waypoints(v)      → the cells of the route on the depth chart, in order (the last — the end of the jetty)
+  arch05_latest(v)         → hard: the differences of the old photo that the late photo does not have yet — the ones
+                             that changed after photo_year_late (must be only `answer` — 11.2 п. 11)
 
   python3 game/tools/zone7_data.py --report     # solver results for both profiles
 """
@@ -29,7 +31,7 @@ ZONE7_PUZZLES = ("PZ-WORK-04", "PZ-PIER-02", "PZ-PIER-03", "PZ-PIER-04", "PZ-ARC
                  "PZ-ARCH-04", "PZ-ARCH-05")
 # one blockout screen class, a mode per puzzle (scripts/puzzles/zone7_puzzle_screen.gd)
 ZONE7_SCREENS = ("drive", "hoist", "shed_search", "depth_chart", "hatch", "patent_chest", "skylight", "stove",
-                 "shutter")
+                 "tower_door")
 ROTS = (0, 90, 180, 270)
 GAME = Path(__file__).resolve().parent.parent
 
@@ -426,8 +428,7 @@ def check_pier04(d, rep, prof, vals) -> None:
 
 
 def check_search(d, rep, prof, vals) -> None:
-    for pz, key, want in (("PZ-PIER-03", "targets", {"easy": 4, "normal": 6, "hard": 8}),
-                          ("PZ-ARCH-05", "differences", {"easy": 3, "normal": 5, "hard": 6})):
+    for pz, key, want in (("PZ-PIER-03", "targets", {"easy": 4, "normal": 6, "hard": 8}),):
         for lvl in LEVELS:
             v = values(vals, pz, lvl)
             w = f"values/{prof}.yaml {pz} ({lvl})"
@@ -443,15 +444,95 @@ def check_search(d, rep, prof, vals) -> None:
             for a, b in itertools.combinations(pts, 2):
                 if ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 < 2 * r:
                     rep.err(f"{w}: two places {a} {b} closer than two tap radii")
-        if pz == "PZ-PIER-03":
-            hard = values(vals, pz, "hard")
-            if "net_pressed" not in (hard.get("targets") or []):
-                rep.err(f"values/{prof}.yaml {pz}: hard — the eighth target is the pressed net (6.3 v0.2)")
-        else:
-            for lvl in LEVELS:
-                v = values(vals, pz, lvl)
-                if "shutter" not in (v.get(key) or []) or not (v.get("spots") or {}).get("shutter", {}).get("significant"):
-                    rep.err(f"values/{prof}.yaml {pz} ({lvl}): the shutter is the significant difference (6.9)")
+        hard = values(vals, pz, "hard")
+        if "net_pressed" not in (hard.get("targets") or []):
+            rep.err(f"values/{prof}.yaml {pz}: hard — the eighth target is the pressed net (6.3 v0.2)")
+
+
+# ====================================================================== ARCH-05: the tower door (6.9 v0.3)
+
+ARCH05_DIFFS = {"easy": 3, "normal": 5, "hard": 6}
+ARCH05_GONE = ("obs_shutter_ajar", "CL-TOWER-SHUTTER", "Q-TOWER-SHUTTER")     # v0.2 → v0.3 (11.2 п. 11)
+
+
+def arch05_latest(v: dict) -> list:
+    """Hard: what the old photo shows and the late one does not yet — what changed after photo_year_late."""
+    late = set(v.get("late_differences") or [])
+    return [d for d in v.get("differences") or [] if d in late]
+
+
+def tower_photo_spots() -> dict:
+    """SPOTS and ORDER of tools/make_tower_photos.py (read as text: the tool needs numpy / PIL, data_build does not)."""
+    import ast
+    src = (GAME / "tools" / "make_tower_photos.py").read_text(encoding="utf-8")
+    out = {}
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) \
+                and node.targets[0].id in ("SPOTS", "ORDER"):
+            out[node.targets[0].id] = ast.literal_eval(node.value)
+    return out
+
+
+def arch05_faults(v_by_level: dict) -> list[str]:
+    """11.2 п. 11 on the values of one profile: {easy: v, normal: v, hard: v}."""
+    out = []
+    diffs = {lvl: list(v_by_level[lvl].get("differences") or []) for lvl in LEVELS}
+    for lvl in LEVELS:
+        v = v_by_level[lvl]
+        if len(diffs[lvl]) != ARCH05_DIFFS[lvl]:
+            out.append(f"{lvl}: {len(diffs[lvl])} differences, the spec has {ARCH05_DIFFS[lvl]}")
+        spots = v.get("spots") or {}
+        for t in diffs[lvl]:
+            if t not in spots:
+                out.append(f"{lvl}: {t} has no place")
+        if "door" not in diffs[lvl]:
+            out.append(f"{lvl}: d1 «door» (the ring and the keyhole) is a difference on every level")
+        want_photos = ["old", "late"] if lvl == "hard" else ["old"]
+        if list(v.get("photos") or []) != want_photos:
+            out.append(f"{lvl}: photos {v.get('photos')}, the spec has {want_photos}")
+        if lvl != "hard" and (v.get("mode") != "find_all" or not v.get("counter")):
+            out.append(f"{lvl}: find_all with a counter (6.9)")
+    for a, b in (("easy", "normal"), ("normal", "hard")):
+        if not set(diffs[a]) <= set(diffs[b]):
+            out.append(f"differences {a} ⊄ {b}")
+    spots = v_by_level["hard"].get("spots") or {}
+    if not set(diffs["hard"]) <= set(spots):
+        out.append("differences hard ⊄ spots")
+    hard = v_by_level["hard"]
+    ans = hard.get("answer")
+    if hard.get("mode") != "answer_one" or hard.get("counter"):
+        out.append("hard: answer_one, no counter (6.9)")
+    if ans != "door" or ans not in diffs["hard"]:
+        out.append(f"hard: the answer is d1 «door», one of the differences (got {ans})")
+    if list(hard.get("late_differences") or []) != [ans]:
+        out.append(f"hard: late_differences must be exactly [answer] (got {hard.get('late_differences')})")
+    if arch05_latest(hard) != [ans]:
+        out.append(f"hard: what changed after the late photo is {arch05_latest(hard)}, must be only the answer")
+    r = float(hard.get("radius", 0.05))
+    pts = [(k, tuple(spots[k]["at"])) for k in spots]
+    for (ka, a), (kb, b) in itertools.combinations(pts, 2):
+        if ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 < 2 * r:
+            out.append(f"spots {ka} {a} and {kb} {b} closer than two radii")
+    for k, (x, y) in pts:
+        if not (r <= x <= 1 - r and r <= y <= 1 - r):
+            out.append(f"spot {k} ({x}, {y}) too close to the edge of cu_alley_tower")
+    y0, y1 = hard.get("photo_year"), hard.get("photo_year_late")
+    if not (isinstance(y0, int) and isinstance(y1, int) and y0 < y1 <= 1930):
+        out.append(f"photo_year {y0} < photo_year_late {y1} ≤ 1930")
+    return out
+
+
+def check_arch05(d, rep, prof, vals) -> None:
+    w = f"values/{prof}.yaml PZ-ARCH-05"
+    for f in arch05_faults({lvl: values(vals, "PZ-ARCH-05", lvl) for lvl in LEVELS}):
+        rep.err(f"{w}: {f}")
+    tp = tower_photo_spots()
+    spots = values(vals, "PZ-ARCH-05", "hard").get("spots") or {}
+    if list(spots) != list(tp.get("ORDER", [])):
+        rep.err(f"{w}: spots {list(spots)} ≠ the layers d1…d6 of tools/make_tower_photos.py {tp.get('ORDER')}")
+    for k, at in (tp.get("SPOTS") or {}).items():
+        if k in spots and [round(float(x), 3) for x in spots[k].get("at", [])] != [round(float(x), 3) for x in at]:
+            rep.err(f"{w}: spot {k} {spots[k].get('at')} ≠ make_tower_photos.py {list(at)}")
 
 
 # ---------------------------------------------------------------- texts (spec 11.2 п. 7; texts 14.2)
@@ -495,12 +576,30 @@ def check_texts(d, rep) -> None:
                 rep.err(f"zone 7 text {ident}.{lang}: Felix with an accusation (slice-07-texts 14.2 п. 4)")
     st = d.get("strings") or {}
     for k in ("doc.shed.inventory.unmarked", "plate.patent", "plate.serial", "doc.arch.invoice",
-              "doc.arch.invoice_folder", "doc.arch.photo.back", "map.route.to_pile"):
+              "doc.arch.invoice_folder", "doc.arch.photo.back", "doc.arch.photo.back_late", "map.route.to_pile"):
         e = st.get(k) or {}
         for lang in ("ru", "en"):
             t = str(e.get(lang) or "")
             if t and "{" not in t:
                 rep.err(f"string {k}.{lang}: the number must come from values (11.2 п. 8)")
+
+
+    # ARCH-05 (11.2 п. 11): the years of the photographs only from values
+    for k, par in (("doc.arch.photo.back", "photo_year"), ("doc.arch.photo.back_late", "photo_year_late")):
+        for lang in ("ru", "en"):
+            if "{%s}" % par not in str((st.get(k) or {}).get(lang) or ""):
+                rep.err(f"string {k}.{lang}: the year is {{{par}}} from values (11.2 п. 11)")
+    lines = d.get("lines") or {}
+    for lid in ("DLG-ARCH-052-H", "LOGIC-ARCH-05-H", "FB-ARCH05-OLD"):
+        ln = lines.get(lid) or {}
+        for lang in ("ru", "en"):
+            if "{photo_year_late}" not in str(ln.get(f"template_{lang}") or ""):
+                rep.err(f"line {lid}.{lang}: the year is {{photo_year_late}} from values (11.2 п. 11)")
+    for f in sorted((GAME / "data").rglob("*.yaml")):
+        txt = f.read_text(encoding="utf-8")
+        for gone in ARCH05_GONE:
+            if gone in txt:
+                rep.err(f"{f.relative_to(GAME)}: «{gone}» — gone in slice-07-spec v0.3 (11.2 п. 11)")
 
 
 # ---------------------------------------------------------------- flow and graph
@@ -612,6 +711,7 @@ def check(d: dict, rep, check_line=None) -> dict:
         check_pier02(d, rep, prof, vals)
         check_pier04(d, rep, prof, vals)
         check_search(d, rep, prof, vals)
+        check_arch05(d, rep, prof, vals)
         check_arch02(d, rep, prof, vals)
         check_arch03(d, rep, prof, vals)
         check_arch04(d, rep, prof, vals)

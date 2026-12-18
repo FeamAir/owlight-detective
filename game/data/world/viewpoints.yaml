@@ -61,7 +61,7 @@ viewpoints:
       - { to: VP-GATE-1, yaw: 180, pitch: -16.6, icon: outdoor, label_key: exit.to_gate }
       - { to: VP-ALLEY-2, yaw: 270, pitch: -20.7, icon: outdoor, label_key: exit.to_lake }   # v1.4: через развилку
     hotspots: [HS-ALLEY-FOUNTAIN, HS-ALLEY-FRONTDOOR, HS-ALLEY-BARREL, HS-ALLEY-TOWERDOOR,
-               HS-ALLEY-TERRACE, HS-ALLEY-GARDENGATE]
+               HS-ALLEY-TERRACE, HS-ALLEY-GARDENGATE, HS-ALLEY-TOWER]   # HS-ALLEY-TOWER: zone 7, бонус ARCH-05
   # v1.4 (spec 3.6, 14.9 п. 2): развилка — основная точка; следы обуви и колея шин — 3D в макете, видны на всех уровнях.
   # engine: entry_from — направление взгляда при первом входе с этой точки; entry_override — один раз при входе
   #         с точки from, когда выполнено once_when: yaw/pitch и реплика (Клара оборачивается к следам).

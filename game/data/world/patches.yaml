@@ -44,4 +44,3 @@ patches:
   shed_open:     { when: gate.GT-P06, note: "VP-PIER-1: дверь сарая приоткрыта, ключ с якорем в навесном замке на петле" }
   hatch_open:    { when: gate.GT-P30, note: "VP-GAL-1: лестница люка опущена, в проёме тёмные стропила мансарды" }
   frag_on_ida_desk: { when: ev.EV-FRAG-IDA, note: "VP-IDA-1: фрагмент (две кальки на латунном зажиме) на столе под лампой — кадр «Ночи 2»" }
-  obs_shutter_ajar: { when: ev.EV-ZONE7-ENTER, note: "VP-CORR-1: ставень обсерватории приоткрыт (крупный план окна; spec 13.2 п. 5 — решает директор)" }

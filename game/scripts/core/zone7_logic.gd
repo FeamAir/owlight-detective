@@ -100,6 +100,17 @@ static func update(st: GameState) -> Dictionary:
 
 # ------------------------------------------------------------ the documents (notebook.yaml builders)
 
+## Numbers of the zone-7 texts from values (slice-07-spec 10.1): the years of the tower photographs (ARCH-05;
+## photo_year_late is only on hard — the texts that name it are hard-only).
+static func text_params(data: GameData, level: String) -> Dictionary:
+	var p := {}
+	var v := data.values("PZ-ARCH-05", level)
+	for k in ["photo_year", "photo_year_late"]:
+		if v.has(k):
+			p[k] = num(v[k])
+	return p
+
+
 static func num(x: Variant) -> String:
 	return Zone6.num(x)
 

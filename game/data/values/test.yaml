@@ -1699,19 +1699,20 @@ PZ-ARCH-04:   # «Счета в печке» (6.8): клочки (магнит, 
   easy:   { pieces: 6, rotate: false, foreign: 0, start_rot: [0, 0, 0, 0, 0, 0] }
   normal: { pieces: 8, rotate: true, foreign: 1, start_rot: [90, 0, 180, 0, 270, 0, 90, 0, 180] }
   hard:   { pieces: 10, rotate: true, foreign: 2, start_rot: [180, 90, 0, 270, 0, 90, 180, 0, 270, 90, 0, 180] }
-PZ-ARCH-05:   # «Ставень обсерватории» (6.9, бонус): старое фото ↔ вид из окна коридора; значимое — ставень
+PZ-ARCH-05:   # «Дверь башни» (6.9 v0.3, бонус): снимок(ки) из архива ↔ башня от фонтана (VP-ALLEY-1, cu_alley_tower)
   all:
     photo_year: 1911
-    spots:
-      shutter: { at: [0.55, 0.30], significant: true }
-      crow:    { at: [0.28, 0.16] }
-      ivy:     { at: [0.18, 0.66] }
-      flag:    { at: [0.74, 0.10] }
-      vane:    { at: [0.50, 0.06] }
-      light:   { at: [0.70, 0.58] }
-    radius: 0.06
-  easy:   { differences: [shutter, crow, ivy], counter: true }
-  normal: { differences: [shutter, crow, ivy, flag, vane], counter: true }
-  hard:   { differences: [shutter, crow, ivy, flag, vane, light], counter: false, only_significant: true }
+    spots:   # центры отличий в долях кадра cu_alley_tower (= tools/make_tower_photos.py SPOTS); d1…d6 = порядок ключей
+      door:     { at: [0.389, 0.703] }   # d1: кольцо-ручка и скважина на двери башни — ответ на С
+      terrace:  { at: [0.650, 0.630] }   # d2: окно вместо стеклянной двери террасы, ступеней нет
+      ivy:      { at: [0.275, 0.722] }   # d3: плющ по низу ствола слева от двери
+      bed:      { at: [0.790, 0.800] }   # d4: клумба с оградкой под окном флигеля
+      shutters: { at: [0.639, 0.246] }   # d5: ставни у верхнего окна флигеля
+      bench:    { at: [0.442, 0.790] }   # d6: каменная скамья у башни справа от двери
+    radius: 0.05
+  easy:   { photos: [old], differences: [door, terrace, ivy], mode: find_all, counter: true }
+  normal: { photos: [old], differences: [door, terrace, ivy, bed, shutters], mode: find_all, counter: true }
+  hard:   { photos: [old, late], differences: [door, terrace, ivy, bed, shutters, bench], late_differences: [door],
+            mode: answer_one, counter: false, answer: door, photo_year_late: 1929 }
 EV-ZONE7-ENTER:   # сюжетный час: часы холла стоят на четырёх всю зону (в release то же)
   all: { clock: '16:00' }

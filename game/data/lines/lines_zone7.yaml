@@ -555,8 +555,17 @@ lines:
     emotion: calm
     style: thought
     status: approved
-    text_ru: Старый снимок башни. На обороте — год.
-    text_en: An old photograph of the tower. A year on the back.
+    text_ru: 'Старый снимок башни. На обороте — год и откуда снимали: от фонтана.'
+    text_en: 'An old photograph of the tower. On the back — the year, and where it was taken: by the fountain.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-050-H
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Два снимка башни, оба от фонтана. Годы на обороте разные.
+    text_en: Two photographs of the tower, both from the fountain. Different years on the back.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ARCH-051
@@ -564,8 +573,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Сравню со снимком — отсюда башню видно.
-    text_en: I'll compare it with the photograph — the tower is visible from here.
+    text_ru: Снимали отсюда. Сравню.
+    text_en: It was taken from here. Let me compare.
     audio_ru: null
     audio_en: null
   - line_id: DLG-ARCH-052
@@ -573,8 +582,21 @@ lines:
     emotion: surprised
     style: thought
     status: approved
-    text_ru: На снимке ставень обсерватории закрыт. А сейчас — приоткрыт. Марта говорит, туда никто не ходит.
-    text_en: In the photograph, the observatory shutter is closed. Now it stands ajar. Martha says no one goes up there.
+    text_ru: На снимке у двери башни ручка и скважина. Теперь — ни того, ни другого. Открыть её можно только изнутри.
+    text_en: In the photograph the tower door has a handle and a keyhole. Now it has neither. It can only be opened from inside.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-052-H
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    params:
+    - photo_year_late
+    template_ru: На снимке {photo_year_late} у двери ещё ручка и скважина. Сняли их позже. Открыть дверь можно только изнутри.
+    template_en: In the {photo_year_late} photograph the door still has its handle and keyhole. They were taken off later. The door can only be opened from inside.
+    text_ru: На снимке {photo_year_late} у двери ещё ручка и скважина. Сняли их позже. Открыть дверь можно только изнутри.
+    text_en: In the {photo_year_late} photograph the door still has its handle and keyhole. They were taken off later. The door can only be opened from inside.
     audio_ru: null
     audio_en: null
   - line_id: DLG-IDADOOR-Z7
@@ -771,8 +793,20 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: На старом снимке ставень закрыт. Сейчас — нет.
-    text_en: In the old photograph the shutter is closed. Now it isn't.
+    text_ru: На старом снимке у двери ручка и скважина. Сейчас их нет — снаружи дверь не открыть.
+    text_en: In the old photograph the door has a handle and a keyhole. Now they're gone — the door can't be opened from outside.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-ARCH-05-H
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    params:
+    - photo_year_late
+    template_ru: Всё, что уже есть на снимке {photo_year_late}, изменилось раньше. Позже изменилась только дверь.
+    template_en: Everything already in the {photo_year_late} photograph changed earlier. After that, only the door changed.
+    text_ru: Всё, что уже есть на снимке {photo_year_late}, изменилось раньше. Позже изменилась только дверь.
+    text_en: Everything already in the {photo_year_late} photograph changed earlier. After that, only the door changed.
     audio_ru: null
     audio_en: null
   - line_id: FB-WORK04-E
@@ -869,6 +903,26 @@ lines:
     status: approved
     text_ru: Здесь одинаково.
     text_en: This part is the same.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-ARCH05-OLD
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    params:
+    - photo_year_late
+    template_ru: На снимке {photo_year_late} уже так. Это старше.
+    template_en: It's already like this in the {photo_year_late} photograph. That's older.
+    text_ru: На снимке {photo_year_late} уже так. Это старше.
+    text_en: It's already like this in the {photo_year_late} photograph. That's older.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-ARCH05-SAME
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Здесь всё как на снимках.
+    text_en: Here everything matches the photographs.
     audio_ru: null
     audio_en: null
   - line_id: REACT-WORK04-1
@@ -1065,8 +1119,8 @@ lines:
     emotion: surprised
     style: thought
     status: approved
-    text_ru: Ставень приоткрыт. На снимке — закрыт.
-    text_en: The shutter is ajar. In the photograph — closed.
+    text_ru: Ни ручки, ни скважины. А на снимке — были.
+    text_en: No handle, no keyhole. Yet in the photograph — there were.
     audio_ru: null
     audio_en: null
   - line_id: REACT-ARCH05-2
@@ -1074,8 +1128,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: '"Туда никто не ходит". Тогда кто открыл?'
-    text_en: '''No one goes up there.'' Then who opened it?'
+    text_ru: '"Хозяин туда никого не пускает". А кто тогда запирает изнутри?'
+    text_en: '''The master lets no one up there.'' Then who locks it from inside?'
     audio_ru: null
     audio_en: null
   - line_id: REACT-ARCH05-3
@@ -1083,8 +1137,8 @@ lines:
     emotion: calm
     style: thought
     status: approved
-    text_ru: Я считала каждую ворону на крыше. Ставень — главное.
-    text_en: I counted every crow on the roof. The shutter is what matters.
+    text_ru: Плющ, клумба, окна — всё менялось. А важна одна дверь.
+    text_en: Ivy, flower bed, windows — everything changed. Only the door matters.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-WORK04-A1

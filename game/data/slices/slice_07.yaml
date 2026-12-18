@@ -62,7 +62,7 @@ slice:
                       PZ-ARCH-05]
     stats_total: 9
     clues_counted: [CL-COAT-SHED, CL-WATERGATE, CL-SHALLOW, CL-PATENT-NO, CL-COAUTHOR, CL-ALTERED-INVOICE,
-                    CL-TOWER-SHUTTER]
+                    CL-TOWER-DOOR]
     next_slice: SLICE-08
   # Часы холла (2.1): вся зона — четыре.
   clock: [ { hour: 16, when: ev.EV-ZONE7-ENTER } ]
@@ -77,7 +77,6 @@ slice:
     - { id: felix_study, at: VP-STUDY-1, during: ev.EV-ZONE7-ENTER }
     - { id: ida_room, at: VP-IDA-1, during: ev.EV-ZONE7-ENTER }
     - { id: frag_on_ida_desk, at: VP-IDA-1, after: ev.EV-FRAG-IDA }
-    - { id: obs_shutter_ajar, at: VP-CORR-1, during: ev.EV-ZONE7-ENTER }
     - { id: martha_gal_bell, at: VP-GAL-1, after: ev.EV-FRAG-IDA }
   debug:
     # «Тест: начать с зоны»: зона 7 — после признания Иды: решены все обязательные зон 1–6, бонусы не решены

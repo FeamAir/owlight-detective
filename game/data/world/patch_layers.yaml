@@ -331,21 +331,6 @@ patches:
       image: lighttable_sheets_at_cu_work_lighttable
       px: [966, 522]
       rect: [0.2, 0.1194, 0.6038, 0.725]
-  obs_shutter_ajar:
-    shown_in:
-    - cam:
-        pitch: 40.86
-        rect: [0.07483, 0.096939, 1.0, 1.0]
-        tx: 0.026855
-        ty: 0.035806
-        yaw: 185.98
-      height_deg: 3.7
-      image: obs_shutter_ajar_at_VP-PATH-1
-      pitch: 40.66
-      px: [136, 177]
-      vp: VP-PATH-1
-      width_deg: 2.85
-      yaw: 186.13
   orangery_lit:
     shown_in:
     - cam:

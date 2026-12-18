@@ -142,6 +142,60 @@ class Graph(unittest.TestCase):
         self.assertTrue(any("stuck" in e for e in rep.errors), rep.errors)
 
 
+class Arch05(unittest.TestCase):
+    """6.9 v0.3 «Дверь башни»: hard has one answer (the door — the only difference still on the late photo); the
+    checks of 11.2 п. 11 catch broken values; the spots are the ones the photographs were drawn with."""
+
+    def _levels(self, prof):
+        vals = _profile(prof)
+        return {lvl: z7.values(vals, "PZ-ARCH-05", lvl) for lvl in z7.LEVELS}
+
+    def test_profiles_clean_and_one_answer(self):
+        for prof in ("test", "release"):
+            lv = self._levels(prof)
+            self.assertEqual(z7.arch05_faults(lv), [], prof)
+            self.assertEqual(z7.arch05_latest(lv["hard"]), ["door"], prof)
+
+    def test_release_years_differ_from_test(self):
+        t, r = self._levels("test")["hard"], self._levels("release")["hard"]
+        self.assertNotEqual((t["photo_year"], t["photo_year_late"]), (r["photo_year"], r["photo_year_late"]))
+
+    def test_spots_match_the_photographs(self):
+        tp = z7.tower_photo_spots()
+        spots = self._levels("test")["hard"]["spots"]
+        self.assertEqual(list(spots), tp["ORDER"])
+        for k, at in tp["SPOTS"].items():
+            self.assertEqual([round(x, 3) for x in spots[k]["at"]], [round(x, 3) for x in at], k)
+
+    def test_photographs_current(self):
+        """The pictures in the tree are what tools/make_tower_photos.py draws now (crop, layers, the late print)."""
+        import subprocess
+        r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "make_tower_photos.py"), "--check"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_bad_values_caught(self):
+        lv = self._levels("test")
+        bad = copy.deepcopy(lv)
+        bad["hard"]["late_differences"] = ["door", "bench"]          # two things changed late — two answers
+        self.assertTrue(any("late_differences" in f for f in z7.arch05_faults(bad)))
+        bad = copy.deepcopy(lv)
+        bad["hard"]["photo_year_late"] = bad["hard"]["photo_year"]
+        self.assertTrue(any("photo_year" in f for f in z7.arch05_faults(bad)))
+        bad = copy.deepcopy(lv)
+        bad["hard"]["photo_year_late"] = 1931
+        self.assertTrue(any("photo_year" in f for f in z7.arch05_faults(bad)))
+        bad = copy.deepcopy(lv)
+        bad["easy"]["differences"] = ["door", "terrace", "bench"]    # easy ⊄ normal
+        self.assertTrue(any("easy ⊄ normal" in f for f in z7.arch05_faults(bad)))
+        bad = copy.deepcopy(lv)
+        bad["hard"]["spots"] = dict(bad["hard"]["spots"], bench={"at": [0.40, 0.72]})
+        self.assertTrue(any("closer than two radii" in f for f in z7.arch05_faults(bad)))
+        bad = copy.deepcopy(lv)
+        bad["normal"]["differences"] = ["terrace", "ivy", "bed", "shutters", "bench"]
+        self.assertTrue(any("door" in f for f in z7.arch05_faults(bad)))
+
+
 class Profiles(unittest.TestCase):
     def test_data_build_checks_pass(self):
         d = {"values": {"test": _profile("test"), "release": yaml.safe_load(

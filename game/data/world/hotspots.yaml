@@ -70,6 +70,11 @@ hotspots:
     action: { kind: closeup, asset: cu_alley_fountain, subviews: [bowl_owl, bowl_key, bowl_gear, bowl_moon] }
     on_first: { line: DLG-ALLEY-002, set: [seen.fountain_levels],
                 autosnap: { easy: SNAP-FOUNTAIN }, autocode: { easy: CODE-FOUNTAIN-LEVELS } }   # engine: ID снимка вместо true
+  - id: HS-ALLEY-TOWER                   # zone 7 (slice-07-spec 6.9 v0.3): башня от фонтана ↔ снимок из архива (бонус ARCH-05)
+    vp: VP-ALLEY-1
+    pos: { yaw: 55, pitch: 22, size_deg: 14 }
+    only_if: [gate.GT-P30, seen.hs.HS-ARCH-PHOTOS, {not_flag: solved.PZ-ARCH-05}]
+    action: { kind: puzzle, puzzle: PZ-ARCH-05 }
   - id: HS-ALLEY-FRONTDOOR
     vp: VP-ALLEY-1
     pos: { yaw: 0, pitch: 6.5, size_deg: 4 }
@@ -306,11 +311,6 @@ hotspots:
     action:
       kind: line
       line: DLG-CORR-002
-      states:
-      # zone 7 (slice-07-spec 6.9): with the old photograph of the tower (HS-ARCH-PHOTOS) — compare it with the view
-      - when: [gate.GT-P30, seen.hs.HS-ARCH-PHOTOS]
-        kind: puzzle
-        puzzle: PZ-ARCH-05
     on_first: {question: Q-TOWER}
   - id: HS-STUDY-MIDNIGHT
     vp: VP-STUDY-1
@@ -1516,7 +1516,8 @@ hotspots:
     vp: VP-ARCH-1
     pos: { yaw: 94.9, pitch: -15.1, size_deg: 13.5 }
     action: { kind: closeup, asset: cu_arch_photos, line: DLG-ARCH-050 }
-    on_first: { line: DLG-ARCH-050, give: [SNAP-ARCH-TOWER-OLD] }
+    on_first: { line: DLG-ARCH-050, line_by_level: { hard: DLG-ARCH-050-H }, give: [SNAP-ARCH-TOWER-OLD],
+                autosnap: { hard: SNAP-ARCH-TOWER-LATE } }   # С: второй, поздний снимок (6.9 v0.3)
   - id: HS-ARCH-STOVE                    # чугунная печка с обгорелыми клочками, рядом папка «Счета» (ARCH-04, Ф-IV-1)
     vp: VP-ARCH-1
     pos: { yaw: 237, pitch: -10.3, size_deg: 14.2 }

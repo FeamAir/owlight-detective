@@ -1919,19 +1919,24 @@ nodes:
     zone: 7
     kind: puzzle
     type: T09
-    screen: shutter
-    location: LOC-CORR
-    hotspot: HS-CORR-WINDOW
+    screen: tower_door
+    location: LOC-ALLEY
+    hotspot: HS-ALLEY-TOWER
     rating: 2
-    mandatory: false                      # бонус: старое фото из архива ↔ вид из окна коридора
+    mandatory: false                      # бонус (6.9 v0.3): снимок из архива ↔ башня от фонтана (VP-ALLEY-1)
     loc_class: A
     requires: { all_of: [GT-P30], flags: [seen.hs.HS-ARCH-PHOTOS] }
     sources: [SNAP-ARCH-TOWER-OLD]
-    unlocks: [CL-TOWER-SHUTTER, Q-TOWER-SHUTTER]
+    unlocks: [CL-TOWER-DOOR, Q-TOWER-DOOR]
     on_solved_line: DLG-ARCH-052
+    on_solved_line_by_level: { hard: DLG-ARCH-052-H }   # engine: explore_screen._on_solved — уровень заменяет on_solved_line
     logic_line: LOGIC-ARCH-05
+    logic_line_by_level: { hard: LOGIC-ARCH-05-H }
     feedback_mode: { easy: line, normal: line, hard: line }
-    feedback_rules: []
+    # С: отметка там, где снимки одинаковы → same; на отличии, которого уже нет на позднем снимке → old (+ пауза 3→6→10 с)
+    feedback_rules:
+      - { when: same, hard: FB-ARCH05-SAME }
+      - { when: old,  hard: FB-ARCH05-OLD }
     on_solved_flow:
       reactions:
         - { line: REACT-ARCH05-1, tag: clean }

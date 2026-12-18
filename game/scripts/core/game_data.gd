@@ -188,6 +188,8 @@ func zone_text_params() -> Dictionary:
 		_text_params[key] = Zone3.text_params(self, text_level)
 		if raw.has("slice4"):                 # zone 4: the journal, the vial, the bag times (slice-04-spec 10.1)
 			_text_params[key].merge(Zone4.text_params(self, text_level))
+		if raw.has("slice7"):                 # zone 7: the years of the tower photographs (slice-07-spec 10.1, ARCH-05)
+			_text_params[key].merge(Zone7.text_params(self, text_level))
 	return _text_params[key]
 
 

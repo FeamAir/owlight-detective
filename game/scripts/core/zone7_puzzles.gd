@@ -5,8 +5,8 @@ extends RefCounted
 ## {ok: bool, rule: String, params: {}} — rule is the feedback rule of the node (progression.yaml feedback_rules.when):
 ##   wrong_axle (WORK-04; easy: params.n — the axle where the drive stops), lighter / heavier (PIER-02; easy:
 ##   params.diff — what the needle shows), wrong_wheel (ARCH-02; easy: params.n — the first wheel that did not click),
-##   wrong_place (ARCH-03), same_field (ARCH-04), wrong_item (ARCH-01). PIER-03, PIER-04, ARCH-05 have no wrong answer
-##   (a search, a bonus route, a comparison). Pure functions — tests/test_zone7.gd.
+##   wrong_place (ARCH-03), same_field (ARCH-04), wrong_item (ARCH-01), same / old (ARCH-05, hard; old: params.photo_year_late).
+##   PIER-03, PIER-04 and ARCH-05 on easy / normal have no wrong answer (a search, a bonus route, a find-all). Pure functions — tests/test_zone7.gd.
 
 const ROTS := [0, 90, 180, 270]
 
@@ -282,20 +282,25 @@ static func arch04_check(v: Dictionary, marked: Array) -> Dictionary:
 	return _ok()
 
 
-# ------------------------------------------------------------ ARCH-05 (6.9): the observatory shutter (bonus)
+# ------------------------------------------------------------ ARCH-05 (6.9 v0.3): the tower door (bonus)
 
-## The differences to find: easy / normal — all of the level; hard — only the significant one(s).
+## The mode of the level: find_all (easy, normal — every difference of the level, with a counter) or answer_one
+## (hard — one mark on the difference that is on both photos, then «Ответить»).
+static func arch05_answer_one(v: Dictionary) -> bool:
+	return str(v.get("mode", "find_all")) == "answer_one"
+
+
+## The differences to find: find_all — all of the level; answer_one — only the answer.
 static func arch05_needed(v: Dictionary) -> Array:
-	var diffs: Array = v.get("differences", [])
-	if not bool(v.get("only_significant", false)):
-		return diffs
-	var spots: Dictionary = v.get("spots", {})
-	return diffs.filter(func(s: Variant) -> bool: return bool(spots.get(str(s), {}).get("significant", false)))
+	if arch05_answer_one(v):
+		return [str(v.get("answer", ""))]
+	return Array(v.get("differences", [])).duplicate()
 
 
+## The difference under a point of the «now» picture (fractions of cu_alley_tower), "" — none.
 static func arch05_spot_at(v: Dictionary, p: Vector2) -> String:
 	var spots: Dictionary = v.get("spots", {})
-	var r := float(v.get("radius", 0.06))
+	var r := float(v.get("radius", 0.05))
 	for s in v.get("differences", []):
 		var at: Array = spots.get(str(s), {}).get("at", [-1, -1])
 		if p.distance_to(Vector2(float(at[0]), float(at[1]))) <= r:
@@ -308,6 +313,17 @@ static func arch05_done(v: Dictionary, found: Array) -> bool:
 		if not found.has(str(s)):
 			return false
 	return true
+
+
+## Hard: the mark at p is answered. On the answer → ok; on a difference the late photo no longer has → «old»
+## (params.photo_year_late); where the photos and the tower are the same → «same».
+static func arch05_check(v: Dictionary, p: Vector2) -> Dictionary:
+	var s := arch05_spot_at(v, p)
+	if s == "":
+		return _bad("same")
+	if s == str(v.get("answer", "")):
+		return _ok()
+	return _bad("old", {"photo_year_late": int(v.get("photo_year_late", 0))})
 
 
 # ------------------------------------------------------------ answers (tests, smoke)
@@ -332,8 +348,16 @@ static func solution(data: GameData, pz: String, level: String) -> Variant:
 		"PZ-ARCH-04":
 			return Array(v.get("differ", [])).duplicate()
 		"PZ-ARCH-05":
-			return arch05_needed(v).duplicate()
+			if arch05_answer_one(v):
+				return spot_frac(v, str(v.get("answer", "")))
+			return arch05_needed(v)
 	return null
+
+
+## The centre of a difference on cu_alley_tower (fractions).
+static func spot_frac(v: Dictionary, key: String) -> Vector2:
+	var at: Array = Dictionary(v.get("spots", {})).get(key, {}).get("at", [-1, -1])
+	return Vector2(float(at[0]), float(at[1]))
 
 
 ## A wrong answer of the same form (smoke: the first try is a mistake); the search screens have none.
@@ -366,4 +390,9 @@ static func mistake(data: GameData, pz: String, level: String) -> Variant:
 					return [str(f)]
 		"PZ-ARCH-01":
 			return "IT-PUNCH-CARD"
+		"PZ-ARCH-05":
+			if arch05_answer_one(v):      # hard: a difference the late photo no longer has
+				for d in v.get("differences", []):
+					if str(d) != str(v.get("answer", "")):
+						return spot_frac(v, str(d))
 	return null

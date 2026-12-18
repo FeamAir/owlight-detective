@@ -778,7 +778,7 @@ func open_puzzle(pz: String) -> void:
 			scr = Zone6PuzzleScreen.new().setup(pz)
 			(scr as Zone6PuzzleScreen).arg = arg
 		# zone 7 (slice-07-spec 6): the screens of zones 5–6 with the modes of zone 7
-		"drive", "hoist", "shed_search", "depth_chart", "hatch", "patent_chest", "skylight", "stove", "shutter":
+		"drive", "hoist", "shed_search", "depth_chart", "hatch", "patent_chest", "skylight", "stove", "tower_door":
 			scr = Zone7PuzzleScreen.new().setup(pz)
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
@@ -798,8 +798,12 @@ func _on_solved(pz: String) -> void:
 	for g in given:
 		_toast_given(g)
 	var lines: Array = []
-	if node.get("on_solved_line") != null:
-		lines.append(node["on_solved_line"])
+	var solved_line: Variant = node.get("on_solved_line")
+	var by_level: Dictionary = node.get("on_solved_line_by_level", {})
+	if by_level.has(Game.state.difficulty):
+		solved_line = by_level[Game.state.difficulty]      # zone 7 ARCH-05: the hard ending names the late photo
+	if solved_line != null:
+		lines.append(solved_line)
 	var thought := SolveFlow.thought_line(node, Game.state)
 	if thought != "":
 		lines.append(thought)

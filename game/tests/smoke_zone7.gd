@@ -7,10 +7,11 @@ extends SceneTree
 ## the chest (ARCH-02), the skylight (ARCH-03) → Ida's room: the fragment stays with her (EV-FRAG-IDA) → the gallery:
 ## Martha's bell (SUPPER2) → «Конец зоны 7».
 ## The branches by level:
-##   normal — the plate in the hall clock; every bonus and the fork (PIER-04, ARCH-04, ARCH-05): supper without a card;
+##   normal — the plate in the hall clock; every bonus and the fork (PIER-04, ARCH-04, ARCH-05 at the fountain): supper without a card;
 ##   easy   — the plate on Midnight (Felix in the study); no bonus: the confirm card, «Остаться», Martha rings again;
 ##   hard   — Ida's gear cards (the bottom of the drawing), the unmarked weight in the inventory, the plate on Midnight,
-##            Felix's «Мансарда» after the hatch, ARCH-04 (Ф-IV-1); the confirm card, «Ужинать».
+##            Felix's «Мансарда» after the hatch, ARCH-04 (Ф-IV-1), ARCH-05 on two photos (a mistake, then the door);
+##            the confirm card, «Ужинать».
 ## Every puzzle screen: its layout on 1600 × 720 (the board and every button inside the screen, buttons ≥ 64 px high),
 ## one typical mistake and its reaction (where it has one), then solved; the searches by taps on the real board.
 ##   headless:     godot --headless --path game -s res://tests/smoke_zone7.gd
@@ -250,7 +251,16 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 		"PZ-PIER-03":
 			await _search(scr, Zone7Puzzles.pier03_targets(scr._v))
 		"PZ-ARCH-05":
-			await _search(scr, Zone7Puzzles.arch05_needed(scr._v))
+			if Zone7Puzzles.arch05_answer_one(scr._v):
+				_expect(_heard("FB-ARCH05-OLD"), "ARCH-05 hard: a difference the late photo has — «на снимке … уже так»")
+				scr.set_tab("late")
+				await _shot(pz + "_late_tab")
+				scr.set_tab("old")
+				await _tap_board(scr, scr.spot_pos(str(scr._v["answer"])))    # one mark on the door, then «Ответить»
+				_expect(Array(scr.input["mark"]).size() == 2, "ARCH-05 hard: the mark by a tap")
+				scr._action.pressed.emit()
+			else:
+				await _search(scr, Zone7Puzzles.arch05_needed(scr._v))
 		"PZ-PIER-04":
 			for c in Zone7Puzzles.pier04_waypoints(scr._v):
 				await _tap_board(scr, scr.cell_pos(c))
@@ -488,6 +498,7 @@ func _zone7(lvl: String) -> void:
 	await _close_all(ex)
 	await _tap_hs(ex, "HS-ARCH-PHOTOS")
 	_expect(_g.state.snapshots.has("SNAP-ARCH-TOWER-OLD"), "the old photograph of the tower")
+	_expect(_g.state.snapshots.has("SNAP-ARCH-TOWER-LATE") == (lvl == "hard"), "the later photograph only on hard")
 	await _close_all(ex)
 	await _tap_exit(ex, "VP-GAL-1")
 	_expect(_g.state.vp == "VP-GAL-1", "down the ladder (%s)" % _g.state.vp)
@@ -497,13 +508,15 @@ func _zone7(lvl: String) -> void:
 		await _talk(ex, "FELIX", ["FELIXSTUDY.archive"])
 		_expect(_heard("DLG-FELS-031"), "Felix on the attic after the hatch: «ничего интересного»")
 		await _walk(ex, ["VP-CORR-1", "VP-HALL-1", "VP-GAL-1"])
-	if lvl == "normal":
-		await _walk(ex, ["VP-HALL-1", "VP-CORR-1"])
+	if lvl != "easy":
+		# the bonus ARCH-05 (6.9 v0.3): the photograph against the tower from the fountain
+		await _move(ex, "VP-ALLEY-1")
 		await _close_all(ex)
-		await _tap_hs(ex, "HS-CORR-WINDOW")
-		await _solve(ex, "PZ-ARCH-05", false)
-		_expect(_g.state.clues.has("CL-TOWER-SHUTTER"), "CL-TOWER-SHUTTER (bonus)")
-		await _walk(ex, ["VP-HALL-1", "VP-GAL-1"])
+		await _tap_hs(ex, "HS-ALLEY-TOWER")
+		await _solve(ex, "PZ-ARCH-05", lvl == "hard")
+		_expect(_g.state.clues.has("CL-TOWER-DOOR"), "CL-TOWER-DOOR (bonus)")
+		_expect(_heard("DLG-ARCH-052-H" if lvl == "hard" else "DLG-ARCH-052"), "ARCH-05: the ending line of the level")
+		await _move(ex, "VP-GAL-1")
 	# Ida's room: the fragment stays with her overnight
 	await _close_all(ex)
 	await _quiet(ex)
