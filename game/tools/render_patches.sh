@@ -5,7 +5,10 @@
 # from its viewpoints and close-ups as painted (A) and in its state (B); here the pixels that differ become
 #   game/assets/patches/<patch>_at_<target>.png   (B with alpha = the changed part, feathered)
 #   game/data/world/patch_layers.yaml             (GENERATED: sprite yaw/pitch/size on a panorama, rect on a close-up)
-# A painted layer (game/art_src/painted/patches/<patch>_at_<target>.png, same size) is copied instead of the render.
+# A painted layer (game/art_src/painted/patches/<patch>_at_<target>.png, same size) is copied instead of the render,
+# byte for byte, and keeps its entry in patch_layers.yaml (the frame it was painted in) even when the blockout render
+# of it moved or is gone. Files of art_src/painted/protected.txt are put back by the render guard (tools/render_guard.py).
+# The .import files of the layers are kept (Godot's uid and import path stay); a new layer gets a minimal one.
 # The conditions of the patches are hand-written in game/data/world/patches.yaml.
 #
 #   game/tools/render_patches.sh                      render, write the layers
@@ -26,8 +29,10 @@ KIT=""
 for a in "$@"; do
   case "$a" in --kit=*) KIT="${a#--kit=}" ;; esac
 done
+. "$GAME_DIR/tools/render_guard.sh"
 OUT="$(mktemp -d)"
-trap 'rm -rf "$OUT"' EXIT
+trap 'guard_end; rm -rf "$OUT"' EXIT
+guard_begin                                       # protected.txt: saved before Godot or this script writes anything
 run=("$GODOT" --path "$GAME_DIR" --rendering-driver opengl3 -s res://art_src/render_patches.gd -- "--out=$OUT" "--scene=res://art_src/house_blockout.tscn")
 if [ -z "${DISPLAY:-}" ]; then
   command -v xvfb-run >/dev/null || { echo "no DISPLAY and no xvfb-run: cannot render"; exit 1; }
@@ -37,9 +42,8 @@ timeout 1800 "${run[@]}" >"$OUT/render.log" 2>&1 || { tail -30 "$OUT/render.log"
 grep -E "^rendered|render_patches:|SCRIPT ERROR" "$OUT/render.log" || true
 if grep -q "SCRIPT ERROR" "$OUT/render.log"; then tail -30 "$OUT/render.log"; exit 1; fi
 mkdir -p "$OUT_ASSETS"
-rm -f "$OUT_ASSETS"/*.png "$OUT_ASSETS"/*.png.import
 python3 - "$OUT" "$OUT_ASSETS" "$YAML" "$GAME_DIR" "$KIT" <<'PY'
-import json, math, sys
+import json, math, shutil, sys
 from pathlib import Path
 import numpy as np
 import yaml
@@ -112,6 +116,32 @@ def dir_yp(yaw: float, pitch: float) -> np.ndarray:
     return np.array([math.sin(y) * math.cos(p), math.sin(p), -math.cos(y) * math.cos(p)])
 
 
+old_entries = {}  # image → its entry in the patch_layers.yaml before this run (a painted layer keeps it)
+if ypath.exists():
+    for pid, pl in ((yaml.safe_load(ypath.read_text(encoding="utf-8")) or {}).get("patches") or {}).items():
+        for e in pl.get("shown_in") or []:
+            old_entries[str(e.get("image"))] = (pid, e)
+painted_dir = game / "art_src" / "painted" / "patches"
+IMPORT = '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=true\n'
+written = set()
+
+
+def put_painted(name: str) -> None:
+    """The artist's layer into assets/patches byte for byte; a layer that already shows it (same pixels, another
+    encoding) is left as it is — the file in git does not change."""
+    src, out = painted_dir / f"{name}.png", dst / f"{name}.png"
+    if out.exists():
+        if out.read_bytes() == src.read_bytes():
+            return
+        try:
+            with Image.open(out) as o, Image.open(src) as p_:
+                if o.size == p_.size and np.array_equal(np.asarray(o.convert("RGBA")), np.asarray(p_.convert("RGBA"))):
+                    return
+        except OSError:
+            pass                                  # not a picture (a broken file): replaced
+    shutil.copyfile(src, out)
+
+
 CAM_TOL = 0.2     # degrees: the game's mapping (cam) against the rays of the camera that rendered the layer
 cam_bad, cam_err = [], 0.0
 layers = {}
@@ -150,18 +180,23 @@ for L in json.loads((root / "patches.json").read_text())["patches"]:
         sh = {"closeup": L["target"], "rect": [round(float(x0) / w, 4), round(float(y0) / h, 4), round(float(x1 - x0) / w, 4), round(float(y1 - y0) / h, 4)]}
     rgba = np.dstack([B.astype(np.uint8), a])[y0:y1, x0:x1]
     name = L["image"].replace("@", "_at_")
-    painted = game / "art_src" / "painted" / "patches" / f"{name}.png"
-    if painted.exists():
-        # the artist's layer wins (art_src/painted/patches): copied as is, the blockout render only for the kit
-        pim = Image.open(painted)
-        if pim.size != (int(x1 - x0), int(y1 - y0)):
-            print(f"  WARNING {name}: painted layer {pim.size} ≠ blockout {(int(x1 - x0), int(y1 - y0))} — re-check its frame")
-        pim.convert("RGBA").save(dst / f"{name}.png", optimize=True)
-    else:
-        Image.fromarray(rgba, "RGBA").save(dst / f"{name}.png", optimize=True)
-    (dst / f"{name}.png.import").write_text('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=true\n')
+    painted = painted_dir / f"{name}.png"
     sh["image"] = name
     sh["px"] = [int(x1 - x0), int(y1 - y0)]
+    if painted.exists():
+        # the artist's layer wins (art_src/painted/patches): copied as is, with the frame it was painted in (its old
+        # entry); the blockout render only for the kit
+        put_painted(name)
+        psize = list(Image.open(painted).size)
+        if name in old_entries and old_entries[name][0] == L["patch"]:
+            if old_entries[name][1] != sh:
+                print(f"  {name}: painted — kept its frame in {ypath.name} (the blockout render of it moved: re-check the layer)")
+            sh = old_entries[name][1]
+        if psize != sh["px"]:
+            print(f"  WARNING {name}: painted layer {tuple(psize)} ≠ frame {tuple(sh['px'])} — re-check its frame")
+    else:
+        Image.fromarray(rgba, "RGBA").save(dst / f"{name}.png", optimize=True)
+    written.add(name)
     layers.setdefault(L["patch"], {"shown_in": []})["shown_in"].append(sh)
     n += 1
     if kit:
@@ -182,6 +217,25 @@ for L in json.loads((root / "patches.json").read_text())["patches"]:
             if cu.exists():
                 im = Image.open(cu).convert("RGB").resize((w, h))
                 im.crop(box).save(kd / "painted.png")
+# a painted layer the blockout no longer renders (nothing changes from that view now) keeps its picture and entry
+for name, (pid, e) in sorted(old_entries.items()):
+    if name not in written and (painted_dir / f"{name}.png").exists():
+        print(f"  {name}: painted — not in the blockout render any more, kept as it was (re-check the patch)")
+        put_painted(name)
+        layers.setdefault(pid, {"shown_in": []})["shown_in"].append(e)
+        written.add(name)
+        n += 1
+# what is not a layer any more goes (with its .import); every layer keeps its .import (Godot's uid), a new one gets one
+for f in sorted(dst.glob("*.png")):
+    if f.stem not in written:
+        f.unlink()
+for f in sorted(dst.glob("*.png.import")):
+    if f.name[:-len(".png.import")] not in written:
+        f.unlink()
+for name in written:
+    imp = dst / f"{name}.png.import"
+    if not imp.exists():
+        imp.write_text(IMPORT)
 head = ("# GENERATED by game/tools/render_patches.sh (blockout patch_begin, art_src/render_patches.gd) — do not edit.\n"
         "# Patch layers of painted viewpoints (slice-03 5.5): a later state of a painted room drawn over it — on a panorama\n"
         "# a sprite (centre yaw/pitch, width_deg × height_deg; cam — the camera it was rendered with, the game maps it back\n"
