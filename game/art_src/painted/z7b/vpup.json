@@ -1,0 +1,6 @@
+{"bg":"w/armvp_pre.png","out":"w/vp_up.png","shadow":0.25,"shx":5,"shy":5,"shblur":5,
+ "segs":[
+  {"src":"w/cu_for_vp_hand.png","p0":[478,478],"p1":[428,556],"w":82,"q0":[132,214],"q1":[112,150],"wscale":0.62,"feather":0.8},
+  {"src":"w/cu_for_vp.png","p0":[585,410],"p1":[478,476],"w":84,"q0":[214,440],"q1":[128,205],"wscale":0.62,"feather":0.8},
+  {"src":"w/cu_for_vp.png","p0":[650,292],"p1":[606,380],"w":80,"q0":[284,548],"q1":[214,440],"wscale":0.68,"feather":0.8}
+ ]}

@@ -1,0 +1,5 @@
+{"bg":"w/cuarm_pre.png","out":"w/cu_up.png","shadow":0.25,
+ "segs":[
+  {"src":"w/cu_work_automaton_orig.jpg","p0":[585,410],"p1":[478,476],"w":84,"q0":[640,150],"q1":[606,-40],"wscale":0.92},
+  {"src":"w/cu_work_automaton_orig.jpg","p0":[650,292],"p1":[606,380],"w":80,"q0":[688,268],"q1":[640,150],"wscale":1.0}
+ ]}
