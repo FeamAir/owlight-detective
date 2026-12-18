@@ -371,6 +371,7 @@
 | FB-PIER02-E | Л, стрелка показывает разницу | «Не хватает. Стрелка показывает сколько.» | "Not enough. The needle shows how much." | или «Лишнее…» (`-E2`) |
 | FB-PIER02-E2 | Л, перевес | «Лишнее. Стрелка показывает сколько.» | "Too much. The needle shows how much." | |
 | FB-PIER02-LIGHT | Н, легче | «Шест упал на стопор. Противовес легче.» | "The pole drops onto the stop. The counterweight is lighter." | + пауза |
+| FB-PIER03-GUESS | Н, С, 5 пустых касаний за 10 с (решение 70) | «Так я ничего не найду. Сначала посмотрю, потом трону.» | "I won't find anything this way. Look first, then touch." | + пауза 3 с |
 | FB-PIER02-HEAVY | Н, тяжелее | «Шест не идёт. Противовес тяжелее.» | "The pole won't move. The counterweight is heavier." | + пауза |
 | FB-PIER02-N | С, любая ошибка | «Шест не идёт.» | "The pole won't move." | + пауза |
 | FB-ARCH01-N | не тот предмет | «Не достать. Нужно что-то длинное — с крюком.» | "I can't reach. I need something long — with a hook." | + 3 с |

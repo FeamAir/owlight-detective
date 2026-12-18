@@ -849,6 +849,14 @@ lines:
     text_en: The pole drops onto the stop. The counterweight is lighter.
     audio_ru: null
     audio_en: null
+  - line_id: FB-PIER03-GUESS
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Так я ничего не найду. Сначала посмотрю, потом трону.
+    text_en: I won't find anything this way. Look first, then touch.
+    audio_ru: null
+    audio_en: null
   - line_id: FB-PIER02-HEAVY
     speaker_id: CLARA
     style: thought
