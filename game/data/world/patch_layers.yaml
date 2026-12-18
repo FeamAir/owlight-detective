@@ -440,3 +440,33 @@ patches:
       vp: VP-PIER-1
       width_deg: 19.5
       yaw: 207.3
+  shed_weights_hard:
+    shown_in:
+    - cam:
+        pitch: -16.4
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.249328
+        ty: 0.105104
+        yaw: 342.7
+      height_deg: 12.0
+      image: shed_weights_hard_at_VP-SHED-1
+      pitch: -16.4
+      px: [480, 206]
+      vp: VP-SHED-1
+      width_deg: 28.0
+      yaw: 342.7
+  shed_weights_normal:
+    shown_in:
+    - cam:
+        pitch: -16.4
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.249328
+        ty: 0.105104
+        yaw: 342.7
+      height_deg: 12.0
+      image: shed_weights_normal_at_VP-SHED-1
+      pitch: -16.4
+      px: [480, 206]
+      vp: VP-SHED-1
+      width_deg: 28.0
+      yaw: 342.7

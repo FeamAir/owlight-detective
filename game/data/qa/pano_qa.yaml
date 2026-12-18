@@ -1026,4 +1026,6 @@ zones:
     ref_dir: builds/zone7-blockout/ref
     ref_commit: 367537f
     decor_frames: []
-    accepted: []
+    accepted:   # QA zone7-paint-r1 С-4: вёсел ровно 4 пары (values PZ-PIER-04 oars [1..4]) — в каркасе 3 крюка
+      - {what: extra, where: VP-SHED-1, yaw: 80.0, pitch: -2.0, why: "сарай: четвёртая пара вёсел на своём крюке справа от третьей (С-4, решение директора), лопасти за крышкой сундука"}
+      - {what: extra, where: VP-SHED-1, yaw: 82.0, pitch: -2.0, why: "сарай: четвёртая пара вёсел, второе весло пары (С-4)"}

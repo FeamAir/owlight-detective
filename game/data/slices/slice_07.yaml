@@ -78,6 +78,8 @@ slice:
     - { id: ida_room, at: VP-IDA-1, during: ev.EV-ZONE7-ENTER }
     - { id: frag_on_ida_desk, at: VP-IDA-1, after: ev.EV-FRAG-IDA }
     - { id: martha_gal_bell, at: VP-GAL-1, after: ev.EV-FRAG-IDA }
+    - { id: shed_weights_normal, at: VP-SHED-1, during: difficulty.normal }   # QA r1 С-4: грузов на полке 5 (Н)
+    - { id: shed_weights_hard, at: VP-SHED-1, during: difficulty.hard }       # 6 (С); база панорамы — 3 (Л)
   debug:
     # «Тест: начать с зоны»: зона 7 — после признания Иды: решены все обязательные зон 1–6, бонусы не решены
     start_points:
