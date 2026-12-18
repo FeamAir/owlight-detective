@@ -6,7 +6,9 @@ extends RefCounted
 ##   SNAP-ARCH-PATENT  — the patent on the light: its grid, the two pinholes, Tarn's owl mark, the scraped patch, and the
 ##                       fragment's tracing laid on it where it fits (PZ-ARCH-03 target) — what ARCH-03 proved.
 ##   SNAP-ARCH-INVOICE — the two invoices side by side: the burnt copy (sum_true) and the folder's (sum_altered); the
-##                       sums and the signatures differ (PZ-ARCH-04).
+##                       sums and the signatures differ (PZ-ARCH-04). The folder's copy carries Felix's stamp
+##                       «Рег. № {felix_reg_no}» (decision 71 п. 6, PZ-SEC-02.all.felix_reg_no); the burnt copy's corner
+##                       there (bottom right) is burned off — the stamp is not a field of the comparison, the answer stays [sum, signature].
 ##   SNAP-BLUEPRINT    — (zone 6, kept in zone 7 when the fragment goes to Ida) the two tracings of WORK-05 laid one on
 ##                       the other where they fit (PZ-WORK-05 sheets.target): the owl, the pendulum and the wheel whole —
 ##                       the painted light table (cu_work_lighttable) is empty.
@@ -28,7 +30,7 @@ static func draw(ci: CanvasItem, data: GameData, id: String, level: String, r: R
 		"SNAP-ARCH-PATENT":
 			_patent(ci, data.values("PZ-ARCH-03", level), r)
 		"SNAP-ARCH-INVOICE":
-			_invoices(ci, data.values("PZ-ARCH-04", level), r)
+			_invoices(ci, data.values("PZ-ARCH-04", level), r, Zone7.felix_reg_no(data))
 		"SNAP-BLUEPRINT":
 			_tracings(ci, data.values("PZ-WORK-05", level), r)
 
@@ -98,7 +100,7 @@ static func _sign(ci: CanvasItem, c: Vector2, rad: float, s: String, ink: Color,
 	SignDraw.draw(ci, parts[0], c, rad * 0.72, ink, bg)
 
 
-static func _invoices(ci: CanvasItem, v: Dictionary, r: Rect2) -> void:
+static func _invoices(ci: CanvasItem, v: Dictionary, r: Rect2, reg_no: String) -> void:
 	var p := {"invoice_no": str(v.get("invoice_no", "")), "sum_true": Zone7.num(v.get("sum_true", 0)),
 		"sum_altered": Zone7.num(v.get("sum_altered", 0))}
 	var font := ThemeDB.fallback_font
@@ -124,6 +126,41 @@ static func _invoices(ci: CanvasItem, v: Dictionary, r: Rect2) -> void:
 		for q in sig:
 			pl.append(Vector2(sx, sy) + q * (w / 360.0))
 		ci.draw_polyline(pl, UiKit.INK, 2.0)
+		if i == 0:
+			burnt_corner(ci, pr)
+		else:
+			invoice_stamp(ci, pr, reg_no, fs)
+
+
+const STAMP_INK := Color(0.36, 0.2, 0.55, 0.9)    # violet office ink, apart from the black of the text
+const STAMP_W := 0.36                             # of the paper's width, in its bottom-right corner
+
+
+## Felix's registration stamp on the folder's invoice (decision 71 п. 6; also the ARCH-04 screen): a double frame in the
+## bottom-right corner — clear of every line of the text (the fields of the comparison) and of the signature. No own
+## transform: the snapshot view draws under its rotation transform.
+static func invoice_stamp(ci: CanvasItem, pr: Rect2, reg_no: String, fs: int) -> void:
+	if reg_no == "":
+		return
+	var font := ThemeDB.fallback_font
+	var txt := Game.t("doc.arch.invoice_stamp", {"felix_reg_no": reg_no})
+	var w := maxf(pr.size.x * STAMP_W, font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 24)
+	var h := fs * 2.0
+	var box := Rect2(Vector2(pr.end.x - w - 14, pr.end.y - h - 14), Vector2(w, h))
+	ci.draw_rect(box, STAMP_INK, false, 2.5)
+	ci.draw_rect(box.grow(-4), STAMP_INK, false, 1.2)
+	ci.draw_string(font, Vector2(box.position.x, box.get_center().y + fs * 0.35), txt, HORIZONTAL_ALIGNMENT_CENTER, w, fs,
+		STAMP_INK)
+
+
+## The burnt copy's bottom-right corner, burned off where the folder's copy has the stamp (no text there).
+static func burnt_corner(ci: CanvasItem, pr: Rect2) -> void:
+	var w := pr.size.x * (STAMP_W + 0.08)
+	var h := pr.size.y * 0.22
+	var e := pr.end
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(e.x - w, e.y), Vector2(e.x - w * 0.75, e.y - h * 0.35),
+		Vector2(e.x - w * 0.45, e.y - h * 0.4), Vector2(e.x - w * 0.2, e.y - h * 0.8), Vector2(e.x, e.y - h), e]),
+		Color(0.12, 0.09, 0.07))
 
 
 ## WORK-05's tracings where they fit (as Zone6PuzzleScreen._draw_tracings with the sheet B at the target).

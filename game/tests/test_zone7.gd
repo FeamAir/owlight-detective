@@ -342,3 +342,22 @@ func test_snapshots_show_their_thing() -> void:
 			var y := Zone7.num(v["photo_year" if k.ends_with("old") else "photo_year_late"])
 			check(t.contains(y) and not t.contains("{"), "%s %s: «%s» names %s" % [prof, k, t, y])
 		data.text_level = was)
+
+	# decision 71 п. 6: Felix's registration number — the stamp on the folder's invoice (ARCH-04 screen, SNAP-ARCH-INVOICE)
+	# and the {felix_reg_no} of the texts that SEC-02's letters and PASS-04 use read one values key, on every level
+	var regs := []
+	_profiles(func(prof: String) -> void:
+		var raw_no := str(data.raw["values"][prof]["PZ-SEC-02"]["all"]["felix_reg_no"])
+		regs.append(raw_no)
+		var was := data.text_level
+		for lvl in ["easy", "normal", "hard"]:
+			data.text_level = lvl
+			var tp := str(data.zone_text_params().get("felix_reg_no", ""))
+			check(Zone7.felix_reg_no(data) == raw_no and tp == raw_no, "%s %s: stamp %s, texts %s, values %s" % [
+				prof, lvl, Zone7.felix_reg_no(data), tp, raw_no])
+			for lang in ["ru", "en"]:
+				check(data.ui("doc.arch.invoice_stamp", lang).contains(raw_no), "%s %s: the stamp text names %s" % [prof, lang, raw_no])
+			check(not Array(data.values("PZ-ARCH-04", lvl)["fields"]).has("stamp")
+				and Array(data.values("PZ-ARCH-04", lvl)["differ"]) == ["sum", "signature"], "%s %s: ARCH-04 answer unchanged" % [prof, lvl])
+		data.text_level = was)
+	check(regs.size() == 2 and regs[0] != regs[1], "felix_reg_no: test %s ≠ release" % str(regs))

@@ -112,7 +112,16 @@ static func text_params(data: GameData, level: String) -> Dictionary:
 	var inv := str(data.values("PZ-ARCH-04", level).get("invoice_no", ""))
 	if inv != "":
 		p["invoice_year"] = inv.split("/")[0]
+	var reg := felix_reg_no(data)
+	if reg != "":
+		p["felix_reg_no"] = reg
 	return p
+
+
+## Felix's registration number (decision 71 п. 6): one key, PZ-SEC-02.all.felix_reg_no — the stamp on the altered
+## invoice of ARCH-04 (zone 7), the safe letters of SEC-02 and PASS-04 (act V) all read it here; same on every level.
+static func felix_reg_no(data: GameData) -> String:
+	return str(data.values("PZ-SEC-02", "easy").get("felix_reg_no", ""))
 
 
 static func num(x: Variant) -> String:

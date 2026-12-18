@@ -277,6 +277,52 @@ class Snapshots(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
+class FelixRegNo(unittest.TestCase):
+    """Decision 71 п. 6: the stamp on the ARCH-04 folder invoice — one key PZ-SEC-02.all.felix_reg_no (= SEC-02, PASS-04)."""
+
+    def _vals(self, prof):
+        return yaml.safe_load((DATA / "values" / f"{prof}.yaml").read_text(encoding="utf-8"))
+
+    def _errs(self, vals):
+        rep = _Rep()
+        z7.check_arch04({}, rep, "test", vals)
+        return rep.errors
+
+    def test_clean_and_different_profiles(self):
+        t, r = self._vals("test"), self._vals("release")
+        self.assertEqual(self._errs(t), [])
+        self.assertEqual(self._errs(r), [])
+        a, b = t["PZ-SEC-02"]["all"]["felix_reg_no"], r["PZ-SEC-02"]["all"]["felix_reg_no"]
+        self.assertTrue(a and b and a != b)
+        st = yaml.safe_load((DATA / "ui" / "strings_zone7.yaml").read_text(encoding="utf-8"))
+        st = st.get("strings", st)
+        for lang in ("ru", "en"):
+            self.assertIn("{felix_reg_no}", st["doc.arch.invoice_stamp"][lang])
+
+    def test_bad_numbers_caught(self):
+        v = self._vals("test")
+        del v["PZ-SEC-02"]
+        self.assertEqual(len(self._errs(v)), 1)                                     # missing
+        v = self._vals("test")
+        v["PZ-SEC-02"]["all"]["felix_reg_no"] = "Р-17/27"                            # a Cyrillic letter in EN
+        self.assertEqual(len(self._errs(v)), 1)
+        v = self._vals("test")
+        v["PZ-SEC-02"]["hard"] = {"felix_reg_no": "99/99"}                           # another number on hard
+        self.assertEqual(len(self._errs(v)), 1)
+        v = self._vals("test")
+        v["PZ-SEC-02"]["normal"] = {"tarn_dots": [9, int(v["PZ-SEC-02"]["all"]["felix_reg_no"].split("/")[0])]}
+        self.assertEqual(len(self._errs(v)), 1)                                     # the first part a calendar mark
+        v = self._vals("test")
+        v["PZ-ARCH-04"]["all"]["differ"] = ["sum", "signature", "stamp"]             # the stamp made a field
+        v["PZ-ARCH-04"]["all"]["fields"] = v["PZ-ARCH-04"]["all"]["fields"] + ["stamp"]
+        self.assertGreaterEqual(len(self._errs(v)), 3)                               # per level
+
+    def test_answer_unchanged(self):
+        for prof in ("test", "release"):
+            v = self._vals(prof)["PZ-ARCH-04"]["all"]
+            self.assertEqual(v["differ"], ["sum", "signature"])
+
+
 class Profiles(unittest.TestCase):
     def test_data_build_checks_pass(self):
         d = {"values": {"test": _profile("test"), "release": yaml.safe_load(

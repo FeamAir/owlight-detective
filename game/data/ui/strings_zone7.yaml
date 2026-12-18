@@ -27,6 +27,7 @@ strings:
   doc.arch.invoice.title: { ru: "Счёт из печки", en: "The invoice from the stove" }
   doc.arch.invoice:       { ru: "Фабрике «Совиные часы»\nСчёт № {invoice_no}\nЛатунь листовая — {sum_true} крон\nПринял: [подпись]", en: "To the Owl Clock Works\nInvoice No. {invoice_no}\nSheet brass — {sum_true} crowns\nReceived: [signature]" }
   doc.arch.invoice_folder: { ru: "Фабрике «Совиные часы»\nСчёт № {invoice_no}\nЛатунь листовая — {sum_altered} крон\nПринял: [подпись]", en: "To the Owl Clock Works\nInvoice No. {invoice_no}\nSheet brass — {sum_altered} crowns\nReceived: [signature]" }
+  doc.arch.invoice_stamp: { ru: "Рег. № {felix_reg_no}", en: "Reg. No. {felix_reg_no}" }
   doc.arch.photo.back:    { ru: "Башня. Вид от фонтана. {photo_year}", en: "The tower, from the fountain. {photo_year}" }
   doc.arch.photo.back_late: { ru: "Башня. Вид от фонтана. {photo_year_late}", en: "The tower, from the fountain. {photo_year_late}" }
   card.cl_coat_shed:      { ru: "Пальто провисело ночь в сарае, сухим", en: "The coat spent the night in the boathouse, dry" }

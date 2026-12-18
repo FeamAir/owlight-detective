@@ -845,6 +845,11 @@ func _draw_stove() -> void:
 		UiKit.INK, 2.0)                                                                       # the two signatures differ
 	board.draw_polyline(PackedVector2Array([Vector2(w + 80, 290), Vector2(w + 140, 310), Vector2(w + 170, 280)]),
 		UiKit.INK, 2.0)
+	# decision 71 п. 6: Felix's stamp on the folder's copy (PZ-SEC-02.all.felix_reg_no, = the safe letters, PASS-04); the
+	# burnt copy's corner is burned off there. Not a field of the comparison — the answer stays values `differ`.
+	Zone7Snaps.burnt_corner(board, Rect2(Vector2(10, 20), Vector2(w, board.size.y - 40)))
+	Zone7Snaps.invoice_stamp(board, Rect2(Vector2(w + 30, 20), Vector2(w, board.size.y - 40)),
+		Zone7.felix_reg_no(Game.data), TXT - 8)
 
 
 # ============================================================ ARCH-05 «Дверь башни» (6.9 v0.3)

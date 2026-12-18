@@ -450,6 +450,24 @@ def check_arch04(d, rep, prof, vals) -> None:
             rep.err(f"{w}: no turning on this level — the scraps lie straight")
         if not set(v.get("differ") or []) <= set(v.get("fields") or []):
             rep.err(f"{w}: differ ⊄ fields")
+        if "stamp" in (v.get("fields") or []) or "stamp" in (v.get("differ") or []):
+            rep.err(f"{w}: the stamp {{felix_reg_no}} is not a field of the comparison (decision 71 п. 6)")
+    # decision 71 п. 6: Felix's registration number — one key PZ-SEC-02.all.felix_reg_no (the stamp on the folder's
+    # invoice here, the safe letters of SEC-02 and PASS-04 later), the same on every level
+    reg = {lvl: str(values(vals, "PZ-SEC-02", lvl).get("felix_reg_no", "")) for lvl in LEVELS}
+    w = f"values/{prof}.yaml PZ-SEC-02.all.felix_reg_no"
+    if not reg["easy"]:
+        rep.err(f"{w}: missing — the stamp on the ARCH-04 invoice needs it (decision 71 п. 6)")
+    elif len(set(reg.values())) != 1:
+        rep.err(f"{w}: one number on every level (the stamp and the letters are the same paper trail)")
+    elif not re.fullmatch(r"[0-9]{2}/[0-9]{2}", reg["easy"]):
+        rep.err(f"{w}: '{reg['easy']}' — digits only, NN/NN (decision 72; the words are in the string)")
+    else:
+        first = int(re.split(r"[/\-]", reg["easy"])[0])
+        for lvl in LEVELS:                     # slice-08-spec 11.2 п. 4: the first part is not a mark of SEC-02's calendar
+            sv = values(vals, "PZ-SEC-02", lvl)
+            if any(first in (sv.get(k) or []) for k in ("felix_dots", "tarn_dots", "felix_circles")):
+                rep.err(f"{w}: the first part {first} is a mark of the SEC-02 calendar ({lvl})")
 
 
 def check_pier04(d, rep, prof, vals) -> None:
@@ -714,6 +732,19 @@ def check_texts(d, rep) -> None:
             t = str((st.get(k) or {}).get(lang) or "")
             if "{invoice_year}" not in t or any(y in t for y in ("1927", "1928")):
                 rep.err(f"string {k}.{lang}: the year is {{invoice_year}} from values (invoice_no)")
+
+    # decision 71 п. 6: the stamp text takes the number from values
+    for lang in ("ru", "en"):
+        if "{felix_reg_no}" not in str((st.get("doc.arch.invoice_stamp") or {}).get(lang) or ""):
+            rep.err(f"string doc.arch.invoice_stamp.{lang}: the number is {{felix_reg_no}} from values")
+    regs = [str(((d["values"].get(p) or {}).get("PZ-SEC-02") or {}).get("all", {}).get("felix_reg_no", ""))
+            for p in ("test", "release") if p in d["values"]]
+    if len(regs) == 2 and regs[0] and regs[0] == regs[1]:
+        rep.err("values PZ-SEC-02.all.felix_reg_no: test and release must differ")
+    for p in ("test", "release"):
+        fp = GAME / "data" / "values" / f"{p}.yaml"
+        if fp.exists() and len(re.findall(r"(?m)^PZ-SEC-02:", fp.read_text(encoding="utf-8"))) > 1:
+            rep.err(f"values/{p}.yaml: PZ-SEC-02 twice — the second block hides felix_reg_no (one block)")
 
     # ARCH-05 (11.2 п. 11): the years of the photographs only from values
     for k, par in (("doc.arch.photo.back", "photo_year"), ("doc.arch.photo.back_late", "photo_year_late")):
