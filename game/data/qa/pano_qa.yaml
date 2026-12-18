@@ -968,3 +968,30 @@ zones:
       - {what: extra, where: VP-MAZE-C-DAY, yaw: 274.0, pitch: -10.0, why: "лабиринт днём: газонная полоса и бордюр у подножия изгороди"}
       - {what: extra, where: VP-MAZE-C-DAY, yaw: 293.7, pitch: -10.0, why: "лабиринт днём: газонная полоса и бордюр у подножия изгороди"}
       - {what: extra, where: VP-MAZE-C-DAY, yaw: 339.5, pitch: -10.0, why: "лабиринт днём: газонная полоса и бордюр у подножия изгороди"}
+  zone6:
+    # Зона 6 (slice-06-spec): комната Иды. Роспись — отражённая расписанная комната доктора (та же планировка в
+    # зеркале, art_src/blockout_zone6.gd A2–A3): окно, кровать и тумбочка перенесены на места Иды, вещи Иды дописаны
+    # (docs/art/zone6-paint-log.md). Предметы — obj_id каркаса.
+    viewpoints: [VP-IDA-1]
+    touch: true
+    flat: true
+    objects:
+      - {id: ida_window, obj_id: ida_window}
+      - {id: catalog, obj_id: catalog}
+      - {id: summary_table, obj_id: summary_table}
+      - {id: catalog_cover, obj_id: catalog_cover}
+      - {id: ida_notebook, obj_id: ida_notebook}
+      - {id: ida_photo, obj_id: ida_photo}
+      - {id: gear_tray, obj_id: gear_tray}
+      - {id: inventory_cards, obj_id: inventory_cards}
+      - {id: sewing_box, obj_id: sewing_box}
+    # Каркас до росписи: панорама зоны 6 из коммита 05af595.
+    ref_dir: builds/zone6-blockout/ref
+    ref_commit: 05af595
+    decor_frames: []
+    accepted:   # просмотрены глазами (второй художник, 17.12)
+      - {what: extra, where: VP-IDA-1, yaw: 64.0, pitch: 64.0, why: "подвесной светильник: розетка и цепь на потолке (стеклянный шар росписи крупнее абажура каркаса)"}
+      - {what: extra, where: VP-IDA-1, yaw: 56.0, pitch: 46.0, why: "подвесной светильник: край стеклянного шара"}
+      - {what: extra, where: VP-IDA-1, yaw: 320.0, pitch: -17.0, why: "подушка кровати над изголовьем каркаса"}
+      - {what: extra, where: VP-IDA-1, yaw: 50.0, pitch: -8.0, why: "восточная стена: филёнки и тяги деревянной панели"}
+      - {what: extra, where: VP-IDA-1, yaw: 50.0, pitch: -15.0, why: "восточная стена: филёнки и тяги деревянной панели"}

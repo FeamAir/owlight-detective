@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LOG = Path(__file__).resolve().parents[4] / "docs" / "art" / "zone6-paint-log.md"
-CEILING = 8.0  # zone 6 painting (second artist): budget 8 USD (director, 17.12)
+CEILING = 1.585 + 8.0  # zone 6 (second artist): 8 USD (17.12) of which 1.585 spent before the balance ran out, then a new 8 USD (17.12, after the top-up)
 model, what, cost, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), Path(sys.argv[4])
 if (out / "00.png").exists():
     print("cached", out); sys.exit(0)
@@ -21,9 +21,13 @@ ctx = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
 H = {"Authorization": "Key dummy", "Content-Type": "application/json"}
 
 
+BILL = []
+
+
 def req(url, data=None):
     r = urllib.request.Request(url, data=data, headers=H, method="POST" if data else "GET")
     with urllib.request.urlopen(r, context=ctx, timeout=180) as f:
+        BILL.extend(f"{k}={v}" for k, v in f.headers.items() if any(w in k.lower() for w in ("bill", "cost", "unit", "credit")))
         return json.loads(f.read().decode())
 
 
@@ -42,6 +46,8 @@ try:
     result = f"ok → {out.name}/ ({n} файл.)" if n else "пустой ответ"
 except Exception as e:  # noqa: BLE001
     result = f"ошибка: {str(e)[:80]}"
+if BILL:
+    result += " [" + "; ".join(sorted(set(BILL)))[:120] + "]"
 with open(LOG, "r+", encoding="utf-8") as f:
     fcntl.flock(f, fcntl.LOCK_EX)
     lines = f.read().rstrip("\n").split("\n")

@@ -21,14 +21,8 @@ assets/cu/*.jpg*
 # line, each one built by art_src/blockout_zone5.gd (tools/test_render_guard.py checks it). Remove the line when the
 # artist paints the file (снять, когда художник распишет). The zone 5 close-ups and frames are painted (2026-12-17,
 # docs/art/zone5-cu-log.md), the zone 5 panoramas too (docs/art/zone5-pano-log.md): nothing is left here.
-# zone 6 blockout outputs, NOT painted yet (slice-06 14.3 A4, A6) — art_src/blockout_zone6.gd; same rule as zone 5
-!assets/pano/pan_ida_1_day.jpg*
-!assets/cu/cu_ida_desk.jpg*
-!assets/cu/cu_ida_bedside.jpg*
-!assets/cu/cu_ida_chest.jpg*
-!assets/cu/cu_ida_sewing.jpg*
-!assets/cu/cu_ida_window.jpg*
-!assets/cu/cu_ida_table.jpg*
+# zone 6 blockout outputs, NOT painted yet (slice-06 14.3 A4, A6) — art_src/blockout_zone6.gd; same rule as zone 5.
+# pan_ida_1_day and the six cu_ida_* are painted (2026-12-18, docs/art/zone6-paint-log.md): nothing is left here.
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand
