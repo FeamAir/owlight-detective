@@ -1,6 +1,6 @@
 # Зона 8 «Вечер дня 2: „Полночь“, кабинет секретаря, музыкальный салон» — тексты RU/EN
 
-Статус: **v0.1 (18.12.2026), сценарист, черновик.** Написано по `docs/levels/slice-08-spec.md` **v0.1** и решению директора 71 (`docs/00-brief.md`). Механика, ID узлов и значения берутся из spec. Если ID здесь и в spec разойдутся, ID берётся из spec, а текст отсюда. Новые ID и предложения правок spec — раздел 13.
+Статус: **v0.1.1 (18.12.2026) — по вопросам программиста:** `goal.g32.hard` без названия комнаты; время записи счётчика — `{meter_time}` (`card.cl_phone_night`, `pz.sec03.row4`, `nb.clue.cl_phone_night.seen`); `nb.margin.letters` → `nb.margin.safe_letters` (ключ занят зоной 6). **v0.1 (18.12.2026), сценарист, черновик.** Написано по `docs/levels/slice-08-spec.md` **v0.1** и решению директора 71 (`docs/00-brief.md`). Механика, ID узлов и значения берутся из spec. Если ID здесь и в spec разойдутся, ID берётся из spec, а текст отсюда. Новые ID и предложения правок spec — раздел 13.
 Опоры:
 - библия **v7.0**: 4 — Феликс, Вероника, Тарн (портрет, год рождения Вероники), Ида; 6.2 — 21:00 счётчик, 22:35–22:40 телеграмма «ТФ»; 6.4 — улики 5, 6, 9; 7.2 — П17, П26, П27, П28; 7.4 — локации 8, 20, 22; 7.5 — LL-3, LL-4; 9.2, 9.3; 13.12;
 - `docs/story/dialogue-style.md`;
@@ -384,7 +384,7 @@
 | Ключ | Где / когда | RU | EN | Заметка |
 |---|---|---|---|---|
 | card.cl_telegram_copy | `CL-TELEGRAM-COPY` | Копия телеграммы нотариусу, 14 окт.: «ТФ», {telegram_time}, аб. {line_no} | Copy of the telegram to the notary, 14 Oct.: 'PH', {telegram_time}, sub. {line_no} | |
-| card.cl_phone_night | `CL-PHONE-NIGHT` (улика 5) | После 21:00 14-го служебной линией звонили один раз | After 21:00 on the 14th, the works line was used once | 21:00 — как `code.meter` зоны 2 (13 п. 9) |
+| card.cl_phone_night | `CL-PHONE-NIGHT` (улика 5) | После {meter_time} 14-го служебной линией звонили один раз | After {meter_time} on the 14th, the works line was used once | `{meter_time}` — время записи счётчика в книге Марты (13 п. 9) |
 | card.cl_telegram_phone | `CL-TELEGRAM-PHONE` (улика 6) | Телеграмму продиктовали по телефону отсюда, в {telegram_time} | The telegram was dictated by telephone from here, at {telegram_time} | |
 | card.cl_grimm_letters | `CL-GRIMM-LETTERS` (улика 9) | Письма «Гримма» с 1927 года: деньги за копии чертежей, рег. № {felix_reg_no} | Letters from Grimm since 1927: money for copies of drawings, Reg. No. {felix_reg_no} | единственное место «Гримма» вне писем |
 | card.cl_tarn_1901 | `CL-TARN-1901` | Валик 1901 года: Тарн и «О.» — первые часы с совой | The 1901 cylinder: Tarn and 'O.' — the first owl clock | |
@@ -395,7 +395,7 @@
 | fact.felix.upstairs | «Люди → Феликс», `KIT-Z8-011` | После ужина ушёл к себе наверх, в восточное крыло: «бумаги к утру» | After supper went up to his room in the east wing: 'papers for the morning' | |
 | fact.martha.night | «Люди → Марта», `KIT-Z8-002` | На ночь запирает парадную, ключ у неё; лампы гасит в одиннадцать | Locks the front door at night and keeps the key; puts the lamps out at eleven | |
 | nb.margin.telegram | после `SEC-03` | «Сдал на телеграфе сам». А окно было закрыто. | 'Handed it in myself.' Yet the counter was shut. | карандаш |
-| nb.margin.letters | после `SEC-02` | Номер вместо имени. Где я его ещё увижу? | A number instead of a name. Where else will I see it? | вопрос (`PASS-04`, акт V) |
+| nb.margin.safe_letters | после `SEC-02` | Номер вместо имени. Где я его ещё увижу? | A number instead of a name. Where else will I see it? | вопрос (`PASS-04`, акт V); v0.1.1: был `nb.margin.letters` — ключ занят зоной 6 (письма Берты) |
 | snap.midnight_poses | `SNAP-MIDNIGHT-POSES` | Позы «Полночи» | Midnight's poses | |
 | snap.mus_1893 | `SNAP-MUS-1893` | Валик года рождения В. | The cylinder from V.'s birth year | без числа |
 | nb.casepage.zone8 | страница дела, после `EV-ZONE8-END` | 16 октября, вечер. «Полночь» отдала пластину к двери секретаря. Телеграмму нотариусу продиктовали по телефону из его кабинета. Ключ от детской — из пианолы, но в детской темно. | 16 October, evening. Midnight gave up the plate for the secretary's door. The telegram to the notary was dictated by telephone from his office. The nursery key came from the pianola, but the nursery is dark. | |
@@ -406,7 +406,7 @@
 | Ключ | RU | EN |
 |---|---|---|
 | nb.clue.cl_phone_night.where | Кабинет секретаря, телефон; кухня, книга Марты | The secretary's office, the telephone; the kitchen, Martha's book |
-| nb.clue.cl_phone_night.seen | В 21:00 счётчик стоял на одном числе, сейчас — на следующем. | At 21:00 the meter stood at one number; now it shows the next. |
+| nb.clue.cl_phone_night.seen | В {meter_time} счётчик стоял на одном числе, сейчас — на следующем. | At {meter_time} the meter stood at one number; now it shows the next. |
 | nb.clue.cl_phone_night.thought | Ночью кто-то звонил со служебной линии. Один раз. | Someone used the works line that night. Once. |
 | nb.clue.cl_telegram_phone.where | Кабинет секретаря и справочник в библиотеке | The secretary's office and the directory in the library |
 | nb.clue.cl_telegram_phone.seen | «ТФ» — по телефону. Номер на копии — номер этого аппарата. Окно телеграфа закрыто раньше. | 'PH' — by telephone. The number on the copy is this telephone's. The counter had shut earlier. |
@@ -446,7 +446,7 @@
 | goal.g31.hard | С | Куда подходит пластина? | Where does the plate fit? |
 | goal.g32 | `G-32` | Кабинет секретаря | The secretary's office |
 | goal.g32.where | Л, Н | Кабинет секретаря — за смежной дверью | The secretary's office — through the connecting door |
-| goal.g32.hard | С | Что было в ночь на пятнадцатое в кабинете секретаря? | What happened in the secretary's office on the night of the fourteenth? |
+| goal.g32.hard | С | Как на самом деле ушла телеграмма нотариусу? | How was the telegram to the notary really sent? |
 | goal.g32.safe | подпункт, Л и Н, если Ф-IV-1 открыта | Сейф секретаря | The secretary's safe |
 | goal.g33 | `G-33` | Песенка для В. | The song for V. |
 | goal.g33.where | Л, Н | Пианола и шкатулки — в салоне | The pianola and the music boxes — in the music room |
@@ -455,7 +455,7 @@
 | goal.g34.where | Л, Н | Детская — в галерее, ключ у меня | The nursery — off the gallery; I have the key |
 | goal.g34.hard | С | Что за дверью детской? | What is behind the nursery door? |
 
-`goal.g32.hard`: RU «в ночь на пятнадцатое» = EN "on the night of the fourteenth" — одна и та же ночь 14–15, обороты разные по языку.
+`goal.g32.hard` (v0.1.1): без названия комнаты — цель называет вопрос, а не место. О телеграмме игрок знает с зоны 1 (слова Феликса).
 
 ---
 
@@ -596,7 +596,7 @@
 | pz.sec03.row1 | фраза 1 | Отметка «ТФ» значит: … | The mark 'PH' means: … | |
 | pz.sec03.row2 | фраза 2 | Принята в … | Received at … | фишки — время из values |
 | pz.sec03.row3 | фраза 3 | С аппарата: … | From the telephone: … | |
-| pz.sec03.row4 | фраза 4, Н и С | После 21:00 14-го со служебной линии звонили: … | After 21:00 on the 14th, the works line was used: … | |
+| pz.sec03.row4 | фраза 4, Н и С | После {meter_time} 14-го со служебной линии звонили: … | After {meter_time} on the 14th, the works line was used: … | |
 | pz.sec03.row5 | фраза 5, С | Окно телеграфа в городе закрыто с … | The town telegraph counter is shut from … | фишки — время из values |
 | pz.sec03.rowv | вывод | Значит: … | So: … | |
 | chip.sec03.phone | фишка фразы 1 | принято по телефону | taken by telephone | верная |
@@ -686,7 +686,7 @@
 6. **Имена подстановок без цифр:** `PARAM_RE` в sync видит только `[a-z_]`. Поэтому `grimm_sum_a/b/c`, `decoy_day`, `decoy_time`, `answer_rps`, `song_order` (а не `sum_1`, `box_1`).
 7. **Кабинет секретаря тёмный до входа.** Spec 4.2 даёт горящую лампу, а 4.4 — тёмную щель под дверью из коридора. Свести так: лампу зажигает Клара (`DLG-SEC-002`), панорама SEC-1 — уже после этого. Бра у картотеки — тоже от выключателя.
 8. **`{song_order}` — шаблон в голосе Тарна.** При озвучке строку `DLG-TARN-1893-003` записывают отдельно для test и release и для трёх уровней (Л, Н, С). Иначе её надо собирать из озвученных кусков `box.*`. Решить звукорежиссёру. Пока — субтитры.
-9. **`CL-PHONE-NIGHT` и фраза 4 `SEC-03`: «21:00».** Это время из книги Марты. В зоне 2 оно стоит в тексте (`code.meter`, `chron.2100`), в values только показание счётчика. Если ЛД вынесет время в values (`DOC-MARTHA-LEDGER.time`), строки станут `{ledger_time}`.
+9. **`CL-PHONE-NIGHT`, его поле `.seen` и фраза 4 `SEC-03`: время записи счётчика — `{meter_time}`** (v0.1.1, по вопросу программиста). Нужен ключ values, например `DOC-MARTHA-LEDGER.meter_time` (тест 21:00). В зоне 2 это время пока стоит в тексте (`code.meter`, `chron.2100`); если ключ появится, их стоит перевести на него же.
 10. **П27 и библия.** Библия 7.2 говорит «изнутри можно выйти», spec — выхода нет (`DLG-SEC-060`: «заперто на ключ»). Тексты — по spec; библию поправлю в v7.1 (замок под ключ с обеих сторон).
 11. **7.1, Феликс:** «ушёл к себе **наверх, в восточное крыло**» (0.1 п. 1). Его комната — вне вида с GAL-1, двери в кадре нет. Добавить в 7.1 и в библию 5.
 12. **9, новые ID:**
