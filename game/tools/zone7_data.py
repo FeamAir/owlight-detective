@@ -630,6 +630,14 @@ def check_snaps(d, rep) -> None:
         for a in names:
             if not a or str(a).startswith("cu_arch_") or not _picture(str(a)):
                 rep.err(f"notebook {sid}: picture {a} missing or not the photograph (tools/make_tower_photos.py, С-6)")
+    # revisit 18.12: on hard the drive drawing is torn at the bottom (DLG-WORK-125) — on the snapshot too
+    hard = ((snaps.get("SNAP-WORK-DRIVE") or {}).get("asset_by_level") or {}).get("hard")
+    if "SNAP-WORK-DRIVE" in snaps and (hard != "work_drive_torn" or not _picture(str(hard))):
+        rep.err("notebook SNAP-WORK-DRIVE: hard shows the torn drawing work_drive_torn (tools/make_drive_snap.py)")
+    for k, par in (("snap.arch_tower_old", "photo_year"), ("snap.arch_tower_late", "photo_year_late")):
+        for lang in ("ru", "en"):
+            if "{%s}" % par not in str(((d.get("strings") or {}).get(k) or {}).get(lang) or ""):
+                rep.err(f"string {k}.{lang}: the title names the year {{{par}}} from values (revisit 18.12)")
     t, r = (d["values"].get("test") or {}), (d["values"].get("release") or {})
     if "PZ-ARCH-05" in r:
         for lvl in LEVELS:

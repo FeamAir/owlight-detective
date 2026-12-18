@@ -250,7 +250,10 @@ class Snapshots(unittest.TestCase):
         nb = yaml.safe_load((DATA / "world" / "notebook.yaml").read_text(encoding="utf-8"))
         test = yaml.safe_load((DATA / "values" / "test.yaml").read_text(encoding="utf-8"))
         rel = yaml.safe_load((DATA / "values" / "release.yaml").read_text(encoding="utf-8"))
-        return {"snapshots": {s["id"]: s for s in nb["snapshots"]}, "values": {"test": test, "release": rel}}
+        st = yaml.safe_load((DATA / "ui" / "strings_zone7.yaml").read_text(encoding="utf-8"))
+        st = st.get("strings", st)
+        return {"snapshots": {s["id"]: s for s in nb["snapshots"]}, "values": {"test": test, "release": rel},
+                "strings": st}
 
     def test_clean(self):
         rep = _Rep()
@@ -262,9 +265,16 @@ class Snapshots(unittest.TestCase):
         d["snapshots"]["SNAP-ARCH-PATENT"]["asset"] = "cu_arch_skylight"            # the window, not the patent
         d["snapshots"]["SNAP-ARCH-TOWER-LATE"]["asset"] = "cu_arch_photos"         # the box with blank cards
         del d["snapshots"]["SNAP-ARCH-TOWER-OLD"]["asset_by_level"]["hard"]
+        del d["snapshots"]["SNAP-WORK-DRIVE"]["asset_by_level"]                    # hard: the whole drawing
         rep = _Rep()
         z7.check_snaps(d, rep)
-        self.assertEqual(len(rep.errors), 3, rep.errors)
+        self.assertEqual(len(rep.errors), 4, rep.errors)
+
+    def test_torn_drawing_current(self):
+        import subprocess
+        r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "make_drive_snap.py"), "--check"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
 class Profiles(unittest.TestCase):

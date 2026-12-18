@@ -44,8 +44,8 @@ strings:
   nb.margin.shed:         { ru: "Пальто ночевало под крышей. Кто его сюда принёс — и как отпер?", en: "The coat spent the night under a roof. Who brought it here — and how did they get in?" }
   nb.casepage.zone7:      { ru: "16 октября, перед ужином. Привратник отдал ключ, сарай открыт: пальто ночевало там. Патент 1901 года — одно имя, вторая метка соскоблена. Лист у Иды до утра.", en: "16 October, before supper. The Doorman gave up the key, the boathouse is open: the coat spent the night there. The 1901 patent — one name, the second mark scraped away. Ida has the sheet until morning." }
   snap.arch_patent:       { ru: "Патент и фрагмент на просвет", en: "The patent and the fragment against the light" }
-  snap.arch_tower_old:    { ru: "Старый снимок башни", en: "Old photograph of the tower" }
-  snap.arch_tower_late:   { ru: "Снимок башни поновее", en: "A later photograph of the tower" }
+  snap.arch_tower_old:    { ru: "Башня. Вид от фонтана. {photo_year}", en: "Tower. View from the fountain. {photo_year}" }
+  snap.arch_tower_late:   { ru: "Башня. Вид от фонтана. {photo_year_late}", en: "Tower. View from the fountain. {photo_year_late}" }
   snap.arch_invoice:      { ru: "Два счёта {invoice_year} года", en: "Two invoices from {invoice_year}" }
   nb.clue.cl_coat_shed.where: { ru: "Лодочный сарай, крюк у двери", en: "The boathouse, the hook by the door" }
   nb.clue.cl_coat_shed.seen: { ru: "Сухой крюк, светлые ворсинки, круг от шляпы в пыли.", en: "A dry hook, pale wool fibres, a hat's circle in the dust." }

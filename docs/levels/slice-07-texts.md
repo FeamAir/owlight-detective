@@ -275,8 +275,8 @@
 | nb.margin.shed | `PIER-03` | Пальто ночевало под крышей. Кто его сюда принёс — и как отпер? | The coat spent the night under a roof. Who brought it here — and how did they get in? | вопрос, без ответа (акт V) |
 | nb.casepage.zone7 | страница дела, после `EV-ZONE7-END` | 16 октября, перед ужином. Привратник отдал ключ, сарай открыт: пальто ночевало там. Патент 1901 года — одно имя, вторая метка соскоблена. Лист у Иды до утра. | 16 October, before supper. The Doorman gave up the key, the boathouse is open: the coat spent the night there. The 1901 patent — one name, the second mark scraped away. Ida has the sheet until morning. | |
 | snap.arch_patent | `SNAP-ARCH-PATENT` | Патент и фрагмент на просвет | The patent and the fragment against the light | |
-| snap.arch_tower_old | `SNAP-ARCH-TOWER-OLD` | Старый снимок башни | Old photograph of the tower | |
-| snap.arch_tower_late | `SNAP-ARCH-TOWER-LATE`, только С | Снимок башни поновее | A later photograph of the tower | v0.2.1 |
+| snap.arch_tower_old | `SNAP-ARCH-TOWER-OLD` | Башня. Вид от фонтана. {photo_year} | Tower. View from the fountain. {photo_year} | v0.2.2: год из values, как на обороте (revisit 18.12) |
+| snap.arch_tower_late | `SNAP-ARCH-TOWER-LATE`, только С | Башня. Вид от фонтана. {photo_year_late} | Tower. View from the fountain. {photo_year_late} | v0.2.1; v0.2.2: год из values |
 | snap.arch_invoice | `SNAP-ARCH-INVOICE` | Два счёта {invoice_year} года | Two invoices from {invoice_year} | QA r1: год — из values |
 
 ### 7.2. Поля карточек (`.where` / `.seen` / `.thought`)

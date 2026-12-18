@@ -329,3 +329,16 @@ func test_snapshots_show_their_thing() -> void:
 		var a := str(Dictionary(data.snapshot("SNAP-ARCH-TOWER-OLD").get("asset_by_level", {})).get(lvl, ""))
 		check(a == "arch_tower_old_" + lvl and data.texture("snap", a) != null, "%s: the old print of the level (%s)" % [lvl, a])
 	check(data.texture("snap", str(data.snapshot("SNAP-ARCH-TOWER-LATE").get("asset", ""))) != null, "the late print")
+	# revisit 18.12: hard — the drive drawing torn at the bottom; the tower titles name the year from values
+	var wd: Dictionary = data.snapshot("SNAP-WORK-DRIVE").get("asset_by_level", {})
+	check(str(wd.get("hard", "")) == "work_drive_torn" and data.texture("snap", "work_drive_torn") != null and not wd.has("easy"),
+		"SNAP-WORK-DRIVE: torn only on hard (%s)" % wd)
+	_profiles(func(prof: String) -> void:
+		var was := data.text_level
+		data.text_level = "hard"
+		var v := data.values("PZ-ARCH-05", "hard")
+		for k in ["snap.arch_tower_old", "snap.arch_tower_late"]:
+			var t := data.ui(k, "ru")
+			var y := Zone7.num(v["photo_year" if k.ends_with("old") else "photo_year_late"])
+			check(t.contains(y) and not t.contains("{"), "%s %s: «%s» names %s" % [prof, k, t, y])
+		data.text_level = was)
