@@ -68,6 +68,15 @@ clues:                                   # карточки «Улики», те
   - { id: CL-COAUTHOR,        text: card.cl_coauthor,        source: PZ-ARCH-03 }
   - { id: CL-ALTERED-INVOICE, text: card.cl_altered_invoice, source: PZ-ARCH-04 }        # Ф-IV-1
   - { id: CL-TOWER-DOOR,      text: card.cl_tower_door,      source: PZ-ARCH-05 }        # бонус (spec v0.3: бывш. ставень)
+  # --- зона 8 (slice-08-spec v0.2, 8.2; тексты 7.1): числа — из values ({telegram_time}, {line_no}, {felix_reg_no},
+  #   {song_order} — GameData._lang_fill, Zone8.song_order)
+  - { id: CL-TELEGRAM-COPY,  text: card.cl_telegram_copy,  source: PZ-SEC-01 }
+  - { id: CL-PHONE-NIGHT,    text: card.cl_phone_night,    source: PZ-SEC-03 }        # улика 5 (LL-4)
+  - { id: CL-TELEGRAM-PHONE, text: card.cl_telegram_phone, source: PZ-SEC-03 }        # улика 6
+  - { id: CL-GRIMM-LETTERS,  text: card.cl_grimm_letters,  source: PZ-SEC-02 }        # улика 9 (Ф-IV-1)
+  - { id: CL-TARN-1901,      text: card.cl_tarn_1901,      source: PZ-MUS-01 }
+  - { id: CL-SONG-ORDER,     text: card.cl_song_order,     source: PZ-MUS-02 }
+  - { id: CL-BOX-CLOCK,      text: card.cl_box_clock,      source: HS-MUS-BOXES }     # LL-3 (приёмник MECH-05)
 
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
@@ -150,6 +159,22 @@ documents:
       builder: maker_plate }             # табличка «Полночи» и механизма часов холла (Ф-IV-2): одна на двух вещах
   - { id: DOC-IDA-GEARCARDS,   text: doc.ida.gearcards.title, title: doc.ida.gearcards.title, from: HS-IDA-DESK,
       builder: ida_gearcards }           # С: опись Иды — числа низа чертежа привода (WORK-04); каркас — пиктограммы
+  # --- зона 8 (slice-08-spec v0.2, 8.2; тексты 6). Класс C (календарь, копирка, расписание, памятка) — на каркасе
+  #   текстом из values (builder: Zone8.doc_text), картинка по языку — роспись ([LOC-IMG]).
+  - { id: DOC-SEC-CALENDAR, text: doc.sec.calendar.title, title: doc.sec.calendar.title, from: HS-SEC-DESK,
+      builder: sec_calendar }            # сетка октября 1931 с понедельника; отметки по уровню (SEC-02)
+  - { id: DOC-SEC-DIARY,    text: doc.sec.diary.memo,     title: doc.sec.diary.title,    from: HS-SEC-DESK }
+  - { id: DOC-SEC-SCHEDULE, text: doc.sec.schedule.title, title: doc.sec.schedule.title, from: HS-SEC-SCHEDULE,
+      builder: sec_schedule }            # строки — в порядке PZ-SEC-02.<lvl>.schedule
+  - { id: DOC-SEC-CARBON,   text: doc.sec.carbon.a,       title: doc.sec.carbon.title,   from: PZ-SEC-01,
+      builder: sec_carbon }              # прочитанные тексты копирки по уровню (A + пометка; B; C на С)
+  - { id: DOC-SEC-GRIMM-1,  text: doc.sec.grimm.1,        title: doc.sec.grimm.title,    from: PZ-SEC-02 }
+  - { id: DOC-SEC-GRIMM-2,  text: doc.sec.grimm.2,        title: doc.sec.grimm.title,    from: PZ-SEC-02 }
+  - { id: DOC-SEC-GRIMM-3,  text: doc.sec.grimm.3,        title: doc.sec.grimm.title,    from: PZ-SEC-02 }
+  - { id: DOC-LIB-HANDBOOK, text: doc.lib.handbook.title, title: doc.lib.handbook.title, from: HS-LIB-LECTERN,
+      builder: lib_handbook }            # отметки по уровню (Л 3, Н 6, С 8) + часы приёма из values
+  - { id: DOC-MUS-PLATE,    text: doc.mus.plate,          title: doc.mus.plate.title,    from: HS-MUS-BOXES,
+      builder: mus_boxes }               # табличка + донца шкатулок (фразы — значки нот, класс A)
 
 snapshots:
   - { id: SNAP-OWL-BASE,     asset: item_owl_base, auto: all, title: snap.owl_base }
@@ -198,6 +223,10 @@ snapshots:
       asset_by_level: { easy: arch_tower_old_easy, normal: arch_tower_old_normal, hard: arch_tower_old_hard } }
   - { id: SNAP-ARCH-TOWER-LATE, asset: arch_tower_late, auto: hard, title: snap.arch_tower_late, params_from: values.PZ-ARCH-05 }   # С: второй снимок (v0.3)
   - { id: SNAP-ARCH-INVOICE,   asset: snap_arch_invoice, auto: all, title: snap.arch_invoice,  params_from: values.PZ-ARCH-04 }
+  # --- зона 8 (slice-08-spec v0.2, 8.2): рисует движок из values (scripts/ui/zone8_snaps.gd) — позы «Полночи» (кольцо и
+  #   две стрелки на позу), порядок шкатулок с валика 1893 года
+  - { id: SNAP-MIDNIGHT-POSES, asset: snap_midnight_poses, auto: all, title: snap.midnight_poses, params_from: values.PZ-STUDY-05 }
+  - { id: SNAP-MUS-1893,       asset: snap_mus_1893,       auto: all, title: snap.mus_1893,       params_from: values.PZ-MUS-03 }
 
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
   - { id: CODE-PILLARS-ORDER,   from: values.PZ-GATE-01.pillars, kind: signs, title: code.pillars }
@@ -247,9 +276,11 @@ questions:
   - { id: Q-AUTOMATON,  text: q.automaton,  levels: [easy, normal, hard], closes_on: has_clue.CL-GEAR-TRAY }   # зона 6
   - { id: Q-IDA-BROOCH, text: q.ida_brooch, levels: [easy, normal, hard], pencil: true, closes_on: solved.PZ-CASE-03 }
   # --- зона 6 (slice-06-spec v0.3, 8.2): после признания — в зону 7 (выдаёт EV-IDA-CONF)
-  - { id: Q-PUNCH-CARD, text: q.punch_card, levels: [easy, normal, hard] }
+  - { id: Q-PUNCH-CARD, text: q.punch_card, levels: [easy, normal, hard], closes_on: solved.PZ-STUDY-05 }   # зона 8
   # --- зона 7 (slice-07-spec v0.2, 8.2): бонус ARCH-05
   - { id: Q-TOWER-DOOR,    text: q.tower_door,    levels: [easy, normal, hard] }
+  # --- зона 8 (slice-08-spec v0.2, 8.2): открывает SEC-03 (on_solved_flow.question); вопрос без имени
+  - { id: Q-SEC-CALL,      text: q.sec_call,      levels: [easy, normal, hard] }
 
 goals:
   - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0,
@@ -375,6 +406,21 @@ goals:
   - { id: G-28, text: goal.g28, opens_on: solved.PZ-ARCH-03, closes_on: ev.EV-FRAG-IDA, main: true, toast_priority: 1,
       final: true, text_when: [ { when: solved.PZ-ARCH-03, levels: [easy, normal], text: goal.g28.where } ],
       text_hard: goal.g28.hard }
+  # --- зона 8 (slice-08-spec v0.2, 8.2; тексты 9). Две ветки со входа: «Полночь» (главная) и салон (побочная).
+  - { id: G-29, text: goal.g29, opens_on: ev.EV-ZONE8-ENTER, closes_on: solved.PZ-STUDY-05, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-ZONE8-ENTER, levels: [easy, normal], text: goal.g29.where } ], text_hard: goal.g29.hard }
+  - { id: G-30, text: goal.g30, opens_on: ev.EV-ZONE8-ENTER, closes_on: solved.PZ-MUS-01, toast_priority: 2,
+      text_when: [ { when: ev.EV-ZONE8-ENTER, levels: [easy, normal], text: goal.g30.where } ], text_hard: goal.g30.hard }
+  - { id: G-31, text: goal.g31, opens_on: solved.PZ-STUDY-05, closes_on: gate.GT-P26, main: true, toast_priority: 1,
+      text_when: [ { when: solved.PZ-STUDY-05, levels: [easy, normal], text: goal.g31.where } ], text_hard: goal.g31.hard }
+  - { id: G-32, text: goal.g32, opens_on: gate.GT-P26, closes_on: solved.PZ-SEC-03, main: true, toast_priority: 1,
+      text_when: [ { when: gate.GT-P26, levels: [easy, normal], text: goal.g32.where } ] }
+      # text_hard goal.g32.hard называет «кабинет» (правило 9 п. 18 — на С без мест): вопрос сценаристке, пока без него
+  - { id: G-33, text: goal.g33, opens_on: solved.PZ-MUS-02, closes_on: solved.PZ-MUS-03, toast_priority: 2,
+      text_when: [ { when: solved.PZ-MUS-02, levels: [easy, normal], text: goal.g33.where } ], text_hard: goal.g33.hard }
+  - { id: G-34, text: goal.g34, opens_on: solved.PZ-MUS-03, closes_on: ev.EV-ZONE8-END, main: true, toast_priority: 1,
+      final: true, text_when: [ { when: solved.PZ-MUS-03, levels: [easy, normal], text: goal.g34.where } ],
+      text_hard: goal.g34.hard }
 
 people:                                  # engine: карточки «Дело» → люди
   # engine: зона 2 — fact_keys: факты-строки (strings fact.*) «Люди», когда прозвучала реплика (spec 7.2, T6)
@@ -387,7 +433,8 @@ people:                                  # engine: карточки «Дело»
                                                         DLG-GATEM-050, DLG-PORCH-020, DLG-PORCH-031],
       fact_keys: [ { key: fact.martha.bell, when: line.DLG-KIT-002 },
                    { key: fact.martha.workshop, when: line.DLG-KIT-302 },
-                   { key: fact.martha.tray, when: line.DLG-IDAM6-004 } ] }                        # зона 6                     # зона 5
+                   { key: fact.martha.tray, when: line.DLG-IDAM6-004 },
+                   { key: fact.martha.night, when: line.DLG-KIT-Z8-002 } ] }                        # зона 8                        # зона 6                     # зона 5
   - { id: VERONICA, name_key: speaker.VERONICA, facts: [DLG-INTRO-019, DLG-INTRO-021],
       fact_keys: [ { key: fact.veronica.police, when: line.DLG-VER-010 },
                    { key: fact.veronica.cons, when: solved.PZ-CASE-02, pencil: true },          # зона 4
@@ -398,6 +445,7 @@ people:                                  # engine: карточки «Дело»
       fact_keys: [ { key: fact.felix.left, when: line.DLG-KIT-044 },
                    { key: fact.felix.name, when: { any: [line.DLG-CORR-020, line.DLG-FELIX-023, line.DLG-INTRO-023] } },
                    { key: fact.felix.fr, when: solved.PZ-LIB-01, pencil: true },
+                   { key: fact.felix.upstairs, when: line.DLG-KIT-Z8-011 },                    # зона 8
                    { key: fact.felix.plans, when: line.DLG-FELIX-101, pencil: true },
                    { key: fact.felix.study, when: line.DLG-FELS-011 },                            # зона 7
                    { key: fact.felix.archive, when: line.DLG-FELS-031, pencil: true } ] }

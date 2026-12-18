@@ -1,0 +1,187 @@
+# Строки интерфейса и документы зоны 8. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-08-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  doc.sec.carbon.title:   { ru: "Копирка из корзины", en: "The carbon from the basket" }
+  doc.sec.carbon.a:       { ru: "14 окт.\nНОТАРИУСУ ГОРОДСКОЙ КОНТОРЫ\nПРИЕЗД СЕМНАДЦАТОГО ПОДТВЕРЖДАЕТСЯ ТЧК ЖДЁМ ТЧК\nРОМ СЕКРЕТАРЬ", en: "14 Oct.\nTO THE NOTARY, TOWN OFFICE\nARRIVAL SEVENTEENTH CONFIRMED STOP EXPECTED STOP\nROM SECRETARY" }
+  doc.sec.carbon.a_note:  { ru: "ТФ {telegram_time} аб. {line_no}", en: "PH {telegram_time} sub. {line_no}" }
+  doc.sec.carbon.b:       { ru: "{decoy_day} окт.\nУГОЛЬНЫЙ СКЛАД СТАНЦИИ\nПРОШУ ПОСТАВКУ УГЛЯ ДО ХОЛОДОВ ТЧК\nРОМ СЕКРЕТАРЬ", en: "{decoy_day} Oct.\nCOAL YARD, STATION\nPLEASE DELIVER COAL BEFORE THE COLD STOP\nROM SECRETARY" }
+  doc.sec.carbon.b_note:  { ru: "ЛЧ {decoy_time}", en: "CT {decoy_time}" }
+  doc.sec.carbon.c:       { ru: "Счёт за бумагу и чернила — оплатить из кассы конторы.\nФ. Р.", en: "Bill for paper and ink — to be paid from the office cash.\nF. R." }
+  doc.lib.handbook.title: { ru: "Справочник телеграфа", en: "The telegraph directory" }
+  doc.lib.handbook.marks: { ru: "Служебные отметки", en: "Service marks" }
+  doc.lib.handbook.mark.phone: { ru: "ТФ — принято по телефону", en: "PH — taken by telephone" }
+  doc.lib.handbook.mark.counter: { ru: "ЛЧ — подано лично в окне", en: "CT — handed in at the counter" }
+  doc.lib.handbook.mark.urgent: { ru: "СР — срочная", en: "UR — urgent" }
+  doc.lib.handbook.mark.advice: { ru: "УВ — с уведомлением о вручении", en: "AD — with advice of delivery" }
+  doc.lib.handbook.mark.reply: { ru: "ОП — ответ оплачен", en: "RP — reply paid" }
+  doc.lib.handbook.mark.night: { ru: "НЧ — по ночному тарифу", en: "NT — at the night rate" }
+  doc.lib.handbook.mark.transit: { ru: "ТГ — транзитная", en: "PT — passing in transit" }
+  doc.lib.handbook.mark.letter: { ru: "ЛП — по письму", en: "LT — sent on by letter" }
+  doc.lib.handbook.hours: { ru: "Приём телеграмм", en: "Accepting telegrams" }
+  doc.lib.handbook.hours.window: { ru: "В окне городского телеграфа — с {window_open} до {window_close}.", en: "At the town telegraph counter — from {window_open} to {window_close}." }
+  doc.lib.handbook.hours.phone: { ru: "По телефону — круглосуточно, только с абонентских номеров.", en: "By telephone — day and night, from subscriber numbers only." }
+  doc.lib.handbook.hours.sub: { ru: "Номер абонента записывается рядом с отметкой.", en: "The subscriber's number is written beside the mark." }
+  doc.sec.calendar.title: { ru: "Октябрь 1931", en: "October 1931" }
+  wd.mon:                 { ru: "Пн", en: "Mon" }
+  wd.tue:                 { ru: "Вт", en: "Tue" }
+  wd.wed:                 { ru: "Ср", en: "Wed" }
+  wd.thu:                 { ru: "Чт", en: "Thu" }
+  wd.fri:                 { ru: "Пт", en: "Fri" }
+  wd.sat:                 { ru: "Сб", en: "Sat" }
+  wd.sun:                 { ru: "Вс", en: "Sun" }
+  doc.sec.schedule.title: { ru: "Неделя. Ф. Р.", en: "The week. F. R." }
+  doc.sec.schedule.mon:   { ru: "Пн — почта фабрики", en: "Mon — works post" }
+  doc.sec.schedule.tue:   { ru: "Вт — счета поставщиков", en: "Tue — suppliers' invoices" }
+  doc.sec.schedule.wed:   { ru: "Ср — ведомости жалованья", en: "Wed — wage sheets" }
+  doc.sec.schedule.thu:   { ru: "Чт — переписка хозяина", en: "Thu — the master's letters" }
+  doc.sec.schedule.fri:   { ru: "Пт — касса конторы", en: "Fri — office cash" }
+  doc.sec.schedule.sat:   { ru: "Сб — сверка книг", en: "Sat — checking the ledgers" }
+  doc.sec.diary.title:    { ru: "Ежедневник. Ф. Р.", en: "Appointment book. F. R." }
+  doc.sec.diary.memo:     { ru: "Сейф — мои точки, по порядку расписания.", en: "Safe — my dots, in the order of the schedule." }
+  plate.sec.phone:        { ru: "Служебная линия фабрики\nАбонент № {line_no}", en: "Works line\nSubscriber No. {line_no}" }
+  doc.sec.grimm.title:    { ru: "Письма из сейфа", en: "Letters from the safe" }
+  doc.sec.grimm.1:        { ru: "Торговый дом «Гримм и сыновья»\nМарт 1927 года.\nДо востребования. Рег. № {felix_reg_no}\nКопии получены, листы в порядке. Переведено {grimm_sum_a} крон.\nНомер на пакетах ставьте и впредь.\nГ. и с.", en: "Grimm & Sons, Trading House\nMarch 1927.\nPoste restante. Reg. No. {felix_reg_no}\nCopies received, sheets in order. {grimm_sum_a} crowns transferred.\nPlease keep putting the number on every packet.\nG. & S." }
+  doc.sec.grimm.2:        { ru: "Торговый дом «Гримм и сыновья»\nСентябрь 1929 года.\nДо востребования. Рег. № {felix_reg_no}\nЛисты механизма с совой получены. Переведено {grimm_sum_b} крон.\nПрисылайте и дальше — тем же путём.\nГ. и с.", en: "Grimm & Sons, Trading House\nSeptember 1929.\nPoste restante. Reg. No. {felix_reg_no}\nSheets of the owl mechanism received. {grimm_sum_b} crowns transferred.\nKeep sending by the same route.\nG. & S." }
+  doc.sec.grimm.3:        { ru: "Торговый дом «Гримм и сыновья»\nАвгуст 1931 года.\nДо востребования. Рег. № {felix_reg_no}\nКопии последних листов получены. Переведено {grimm_sum_c} крон.\nОб остальном — как условились.\nГ. и с.", en: "Grimm & Sons, Trading House\nAugust 1931.\nPoste restante. Reg. No. {felix_reg_no}\nCopies of the latest sheets received. {grimm_sum_c} crowns transferred.\nAs for the rest — as agreed.\nG. & S." }
+  doc.mus.plate.title:    { ru: "Табличка у шкатулок", en: "The plate by the music boxes" }
+  doc.mus.plate:          { ru: "Шкатулки для В.\nКак их играть, я записал в год, когда она родилась.\nА. Т.", en: "Music boxes for V.\nHow to play them, I recorded in the year she was born.\nA. T." }
+  mus.box_mark:           { ru: "{box_mark_rpm}", en: "{box_mark_rpm}" }
+  mus.box_mark.unit:      { ru: "{box_mark_rpm} об/мин", en: "{box_mark_rpm} rpm" }
+  mus.scale.rps:          { ru: "об/с", en: "rps" }
+  mus.scale.rpm:          { ru: "об/мин", en: "rpm" }
+  song.join:              { ru: ", потом", en: ", then" }
+  box.name.bird:          { ru: "птица", en: "the bird" }
+  box.name.mill:          { ru: "мельница", en: "the windmill" }
+  box.name.boat:          { ru: "кораблик", en: "the little boat" }
+  box.name.carousel:      { ru: "карусель", en: "the carousel" }
+  box.name.owl:           { ru: "сова", en: "the owl" }
+  box.trait.mill:         { ru: "что мелет муку", en: "the one that grinds flour" }
+  box.trait.owl:          { ru: "что видит в темноте", en: "the one that sees in the dark" }
+  box.trait.bird:         { ru: "что летит", en: "the one in flight" }
+  box.trait.carousel:     { ru: "где лошадки скачут по кругу", en: "the one with horses going round" }
+  box.trait.boat:         { ru: "что плывёт по воде", en: "the one that floats on water" }
+  box.name.drummer:       { ru: "барабанщик", en: "the drummer" }
+  box.name.house:         { ru: "домик с часами", en: "the little house with a clock" }
+  card.cl_telegram_copy:  { ru: "Копия телеграммы нотариусу, 14 окт.: «ТФ», {telegram_time}, аб. {line_no}", en: "Copy of the telegram to the notary, 14 Oct.: 'PH', {telegram_time}, sub. {line_no}" }
+  card.cl_phone_night:    { ru: "После 21:00 14-го служебной линией звонили один раз", en: "After 21:00 on the 14th, the works line was used once" }
+  card.cl_telegram_phone: { ru: "Телеграмму продиктовали по телефону отсюда, в {telegram_time}", en: "The telegram was dictated by telephone from here, at {telegram_time}" }
+  card.cl_grimm_letters:  { ru: "Письма «Гримма» с 1927 года: деньги за копии чертежей, рег. № {felix_reg_no}", en: "Letters from Grimm since 1927: money for copies of drawings, Reg. No. {felix_reg_no}" }
+  card.cl_tarn_1901:      { ru: "Валик 1901 года: Тарн и «О.» — первые часы с совой", en: "The 1901 cylinder: Tarn and 'O.' — the first owl clock" }
+  card.cl_song_order:     { ru: "Песенка для В.: {song_order}", en: "The song for V.: {song_order}" }
+  card.cl_box_clock:      { ru: "В салоне шкатулка-домик играет мелодию часов холла", en: "In the music room, the little house box plays the hall clock's tune" }
+  q.sec_call:             { ru: "Кто звонил отсюда в {telegram_time}?", en: "Who telephoned from here at {telegram_time}?" }
+  q.punch_card.closed:    { ru: "«Полночь» прочитала карту и отдала пластину", en: "Midnight read the card and gave up a plate" }
+  fact.felix.upstairs:    { ru: "После ужина ушёл к себе наверх, в восточное крыло: «бумаги к утру»", en: "After supper went up to his room in the east wing: 'papers for the morning'" }
+  fact.martha.night:      { ru: "На ночь запирает парадную, ключ у неё; лампы гасит в одиннадцать", en: "Locks the front door at night and keeps the key; puts the lamps out at eleven" }
+  nb.margin.telegram:     { ru: "«Сдал на телеграфе сам». А окно было закрыто.", en: "'Handed it in myself.' Yet the counter was shut." }
+  snap.midnight_poses:    { ru: "Позы «Полночи»", en: "Midnight's poses" }
+  snap.mus_1893:          { ru: "Валик года рождения В.", en: "The cylinder from V.'s birth year" }
+  nb.casepage.zone8:      { ru: "16 октября, вечер. «Полночь» отдала пластину к двери секретаря. Телеграмму нотариусу продиктовали по телефону из его кабинета. Ключ от детской — из пианолы, но в детской темно.", en: "16 October, evening. Midnight gave up the plate for the secretary's door. The telegram to the notary was dictated by telephone from his office. The nursery key came from the pianola, but the nursery is dark." }
+  nb.casepage.zone8.safe: { ru: "В сейфе — письма до востребования с номером вместо имени.", en: "In the safe — poste restante letters with a number instead of a name." }
+  nb.clue.cl_phone_night.where: { ru: "Кабинет секретаря, телефон; кухня, книга Марты", en: "The secretary's office, the telephone; the kitchen, Martha's book" }
+  nb.clue.cl_phone_night.seen: { ru: "В 21:00 счётчик стоял на одном числе, сейчас — на следующем.", en: "At 21:00 the meter stood at one number; now it shows the next." }
+  nb.clue.cl_phone_night.thought: { ru: "Ночью кто-то звонил со служебной линии. Один раз.", en: "Someone used the works line that night. Once." }
+  nb.clue.cl_telegram_phone.where: { ru: "Кабинет секретаря и справочник в библиотеке", en: "The secretary's office and the directory in the library" }
+  nb.clue.cl_telegram_phone.seen: { ru: "«ТФ» — по телефону. Номер на копии — номер этого аппарата. Окно телеграфа закрыто раньше.", en: "'PH' — by telephone. The number on the copy is this telephone's. The counter had shut earlier." }
+  nb.clue.cl_telegram_phone.thought: { ru: "В город телеграмму не возили. Её продиктовали отсюда.", en: "Nobody took the telegram to town. It was dictated from here." }
+  nb.clue.cl_grimm_letters.where: { ru: "Кабинет секретаря, сейф", en: "The secretary's office, the safe" }
+  nb.clue.cl_grimm_letters.seen: { ru: "Три письма до востребования, с 1927 года. Имени нет, на каждом один номер.", en: "Three poste restante letters, since 1927. No name; the same number on each." }
+  nb.clue.cl_grimm_letters.thought: { ru: "Кто-то годами продаёт копии чертежей. Чей номер?", en: "Someone has been selling copies of drawings for years. Whose number?" }
+  goal.g29:               { ru: "«Полночь» и перфокарта", en: "Midnight and the punch card" }
+  goal.g29.where:         { ru: "«Полночь» — в кабинете Тарна; кабинет пуст", en: "Midnight — in Tarn's study; the study is empty" }
+  goal.g29.hard:          { ru: "Что прочтёт «Полночь»?", en: "What will Midnight read?" }
+  goal.g30:               { ru: "Фонограф в салоне", en: "The phonograph in the music room" }
+  goal.g30.where:         { ru: "Музыкальный салон — за гостиной; рукоять у меня", en: "The music room — through the drawing room; I have the crank" }
+  goal.g30.hard:          { ru: "Что на валике?", en: "What is on the cylinder?" }
+  goal.g31:               { ru: "Смежная дверь", en: "The connecting door" }
+  goal.g31.where:         { ru: "Смежная дверь — в кабинете Тарна, пластина у меня", en: "The connecting door — in Tarn's study; I have the plate" }
+  goal.g31.hard:          { ru: "Куда подходит пластина?", en: "Where does the plate fit?" }
+  goal.g32:               { ru: "Кабинет секретаря", en: "The secretary's office" }
+  goal.g32.where:         { ru: "Кабинет секретаря — за смежной дверью", en: "The secretary's office — through the connecting door" }
+  goal.g32.hard:          { ru: "Что было в ночь на пятнадцатое в кабинете секретаря?", en: "What happened in the secretary's office on the night of the fourteenth?" }
+  goal.g32.safe:          { ru: "Сейф секретаря", en: "The secretary's safe" }
+  goal.g33:               { ru: "Песенка для В.", en: "The song for V." }
+  goal.g33.where:         { ru: "Пианола и шкатулки — в салоне", en: "The pianola and the music boxes — in the music room" }
+  goal.g33.hard:          { ru: "Как доиграть песенку?", en: "How can the song be played to the end?" }
+  goal.g34:               { ru: "Детская", en: "The nursery" }
+  goal.g34.where:         { ru: "Детская — в галерее, ключ у меня", en: "The nursery — off the gallery; I have the key" }
+  goal.g34.hard:          { ru: "Что за дверью детской?", en: "What is behind the nursery door?" }
+  item.key_plate:         { ru: "Ключ-пластина", en: "Key plate" }
+  item.key_plate.desc:    { ru: "Плоская латунная пластина из квадратных вставок. Отдала «Полночь».", en: "A flat brass plate made of square inserts. Midnight gave it up." }
+  item.nursery_key:       { ru: "Ключ от детской", en: "Nursery key" }
+  item.nursery_key.desc:  { ru: "Старый ключ с биркой «Детская», рукой Тарна. Из ящичка пианолы.", en: "An old key with a tag reading 'Nursery' in Tarn's hand. From the pianola's little drawer." }
+  room.secretary:         { ru: "Кабинет секретаря", en: "Secretary's office" }
+  room.salon:             { ru: "Музыкальный салон", en: "Music room" }
+  vp.VP-SEC-1:            { ru: "Кабинет секретаря", en: "Secretary's office" }
+  vp.VP-MUS-1:            { ru: "Музыкальный салон", en: "Music room" }
+  exit.to_secretary:      { ru: "В кабинет секретаря", en: "Into the secretary's office" }
+  exit.to_study_from_sec: { ru: "В кабинет Тарна", en: "Into Tarn's study" }
+  exit.to_salon:          { ru: "В салон", en: "Into the music room" }
+  end.zone.LOC-SEC:       { ru: "кабинет секретаря", en: "the secretary's office" }
+  end.zone.LOC-SALON:     { ru: "музыкальный салон", en: "the music room" }
+  slice.08.title:         { ru: "Вечер: «Полночь», кабинет секретаря, салон", en: "Evening: Midnight, the secretary's office, the music room" }
+  pz.title.PZ-STUDY-05:   { ru: "«Полночь» читает карту", en: "Midnight reads the card" }
+  pz.title.PZ-SEC-01:     { ru: "Копирка", en: "The carbon" }
+  pz.title.PZ-SEC-02:     { ru: "Сейф секретаря", en: "The secretary's safe" }
+  pz.title.PZ-SEC-03:     { ru: "Телеграмма нотариусу", en: "The telegram to the notary" }
+  pz.title.PZ-MUS-01:     { ru: "Фонограф без рукояти", en: "The phonograph without a crank" }
+  pz.title.PZ-MUS-02:     { ru: "Валик года рождения", en: "The birth-year cylinder" }
+  pz.title.PZ-MUS-03:     { ru: "Пианола и шкатулки", en: "The pianola and the music boxes" }
+  cu.open.PZ-STUDY-05:    { ru: "Вставить карту", en: "Insert the card" }
+  cu.open.PZ-SEC-01:      { ru: "Под лампу", en: "Under the lamp" }
+  cu.open.PZ-SEC-02:      { ru: "Крутить кольца", en: "Turn the dials" }
+  cu.open.PZ-SEC-03:      { ru: "Свести бумаги", en: "Put the papers together" }
+  cu.open.PZ-MUS-01:      { ru: "Поставить рукоять", en: "Fit the crank" }
+  cu.open.PZ-MUS-02:      { ru: "Набрать год", en: "Set the year" }
+  cu.open.PZ-MUS-03:      { ru: "Сесть за пианолу", en: "Sit at the pianola" }
+  pz.study05.repeat:      { ru: "Повторить", en: "Repeat" }
+  pz.study05.check:       { ru: "Проверить", en: "Check" }
+  pz.study05.take:        { ru: "Взять", en: "Take" }
+  pz.sec01.lamp_around:   { ru: "Лампа по кругу", en: "Lamp around" }
+  pz.sec01.lamp_height:   { ru: "Высота лампы", en: "Lamp height" }
+  pz.sec01.high:          { ru: "Высоко", en: "High" }
+  pz.sec01.mid:           { ru: "Средне", en: "Middle" }
+  pz.sec01.low:           { ru: "Низко", en: "Low" }
+  pz.sec02.open:          { ru: "Открыть", en: "Open" }
+  pz.sec03.row1:          { ru: "Отметка «ТФ» значит: …", en: "The mark 'PH' means: …" }
+  pz.sec03.row2:          { ru: "Принята в …", en: "Received at …" }
+  pz.sec03.row3:          { ru: "С аппарата: …", en: "From the telephone: …" }
+  pz.sec03.row4:          { ru: "После 21:00 14-го со служебной линии звонили: …", en: "After 21:00 on the 14th, the works line was used: …" }
+  pz.sec03.row5:          { ru: "Окно телеграфа в городе закрыто с …", en: "The town telegraph counter is shut from …" }
+  pz.sec03.rowv:          { ru: "Значит: …", en: "So: …" }
+  chip.sec03.phone:       { ru: "принято по телефону", en: "taken by telephone" }
+  chip.sec03.counter:     { ru: "подано лично в окне", en: "handed in at the counter" }
+  chip.sec03.urgent:      { ru: "срочная", en: "urgent" }
+  chip.sec03.advice:      { ru: "с уведомлением о вручении", en: "with advice of delivery" }
+  chip.sec03.reply:       { ru: "ответ оплачен", en: "reply paid" }
+  chip.sec03.night:       { ru: "по ночному тарифу", en: "at the night rate" }
+  chip.sec03.transit:     { ru: "транзитная", en: "passing in transit" }
+  chip.sec03.letter:      { ru: "по письму", en: "sent on by letter" }
+  chip.sec03.works_line:  { ru: "служебная линия, кабинет секретаря", en: "the works line, the secretary's office" }
+  chip.sec03.hall_phone:  { ru: "общий телефон в холле", en: "the shared telephone in the hall" }
+  chip.sec03.town_phone:  { ru: "телефон в городе", en: "a telephone in town" }
+  chip.sec03.never:       { ru: "ни разу", en: "not once" }
+  chip.sec03.once:        { ru: "один раз", en: "once" }
+  chip.sec03.twice:       { ru: "два раза", en: "twice" }
+  chip.sec03.v_counter:   { ru: "сдали в городе лично", en: "handed in in person in town" }
+  chip.sec03.v_town:      { ru: "продиктовали из города по телефону", en: "dictated by telephone from town" }
+  chip.sec03.v_here:      { ru: "продиктовали отсюда, с этого аппарата", en: "dictated from here, on this telephone" }
+  pz.mus01.wind:          { ru: "Завести", en: "Wind" }
+  pz.mus02.load:          { ru: "Подать", en: "Load" }
+  pz.mus03.play:          { ru: "Играть", en: "Play" }
+  pz.mus03.reset:         { ru: "Сбросить", en: "Reset" }
+  pz.mus03.take:          { ru: "Взять", en: "Take" }
+  pz.boxes.turn:          { ru: "Перевернуть", en: "Turn over" }
+  pz.boxes.wind:          { ru: "Завести", en: "Wind" }
+  topic.cord8.salon:      { ru: "Салон", en: "The music room" }
+  topic.martha.night:     { ru: "Ночь", en: "The night" }
+  topic.martha.felix:     { ru: "Господин Ром", en: "Mr Rom" }
+  UI-END8-01:             { ru: "Конец зоны 8", en: "End of zone 8" }
+  UI-END8-02:             { ru: "Тот же вечер — следующая зона", en: "The same evening — next zone" }
+  UI-END8-03:             { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END8-04:             { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
+  UI-END8-05:             { ru: "Остались необязательные загадки. Закончить вечер здесь?", en: "Some optional puzzles are left. End the evening here?" }
+  UI-END8-06:             { ru: "Закончить", en: "End it here" }
+  UI-END8-07:             { ru: "Остаться", en: "Stay" }

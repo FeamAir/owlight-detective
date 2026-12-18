@@ -1,0 +1,171 @@
+# Зона 8 «Вечер дня 2: „Полночь“, кабинет секретаря, музыкальный салон» — docs/levels/slice-08-spec.md v0.2, 2, 11.1;
+#   бриф 71, 72. Тексты — slice-08-texts.md v0.1 (lines_zone8.yaml / strings_zone8.yaml — sync_lines_from_spec.py --zone 8).
+# Игра непрерывная (решение 55): после ужина зоны 7 экрана «Конец зоны 7» нет — вход здесь (scripts/core/zone8_logic.gd
+#   Zone8.enter): кадр ужина дня 2 (scene_supper зоны 4), под затемнением — столовая, часы холла бьют восемь, G-29, G-30,
+#   автосохранение. engine: события зоны (events) data_build складывает с world/events.yaml (tools/zone8_data.py).
+slice:
+  id: SLICE-08
+  title_key: slice.08.title
+  continues_from: SLICE-07
+  enter:
+    events: [EV-ZONE8-ENTER]
+    scene: { frame: scene_supper, lines: [DLG-SUPPER3-001, DLG-SUPPER3-002, DLG-SUPPER3-003, DLG-SUPPER3-004,
+                                          DLG-SUPPER3-005, DLG-SUPPER3-006, DLG-SUPPER3-007, DLG-SUPPER3-008] }
+    to: VP-DIN-1
+    lines: [DLG-Z8-001, DLG-Z8-002]   # «Восемь… „Полночь“ ждёт» → G-29; «рукоять у меня» → G-30
+    goal: [G-29, G-30]
+    autosave: true
+    from: SLICE-07
+    sound: clock_strike_8             # часы холла бьют восемь (тот же бой, что в зоне 4)
+    light: evening                    # тон движка (4.5) для панорам без своей вечерней росписи — B9, движок пока не тонирует
+    clock: 20
+  locations: [LOC-SEC, LOC-SALON]
+  viewpoints_new: [VP-SEC-1, VP-MUS-1]
+  # П26 — смежная дверь (HS-STUDY-ADJDOOR; в spec — HS-STUDY-SECDOOR): пластина остаётся в скважине; П17 — салон из
+  #   гостиной открыт всю зону (HS-LIV-SALON больше не граница); П28 — детская: ключ остаётся в замке, перехода нет
+  gates:
+    - { id: GT-P26, by: IT-KEY-PLATE, at: HS-STUDY-ADJDOOR, opens: [VP-STUDY-1, VP-SEC-1], consumes: true }
+    - { id: GT-P17, by: EV-ZONE8-ENTER, at: HS-LIV-SALON, opens: [VP-LIV-1, VP-MUS-1] }
+    - { id: GT-P28, by: IT-NURSERY-KEY, at: HS-GAL-NURSDOOR, opens: [], consumes: true }
+  # Ночь (1.3): улица и мансарда закрыты причинами в мире. Парадная — выход VP-HALL-1 → VP-ALLEY-1 (в spec —
+  #   HS-ALLEY-FRONTDOOR-IN), терраса — HS-STUDY-TERRACE(-1), люк — выход VP-GAL-1 → VP-ARCH-1 (после П30 зоны 7
+  #   касания HS-GAL-HATCH нет). Комнаты Иды и доктора — двери закрыты (голос / без ответа).
+  night_closed:
+    - { exit: [VP-HALL-1, VP-ALLEY-1], line: DLG-HALL-Z8-DOOR }
+    - { hotspot: HS-STUDY-TERRACE, line: DLG-STUDY-Z8-TERRACE }
+    - { hotspot: HS-STUDY-TERRACE-1, line: DLG-STUDY-Z8-TERRACE }
+    - { exit: [VP-GAL-1, VP-ARCH-1], line: DLG-GAL-Z8-HATCH }
+    - { exit: [VP-GAL-1, VP-IDA-1], line: DLG-IDADOOR-Z8 }
+    - { hotspot: HS-GAL-DOCDOOR, line: DLG-DOCDOOR-003 }   # «Доктор вернулся — он внизу, в гостиной» (зона 4)
+  forks:
+    # Ф-IV-1 (решение 71.5): закрывается здесь — архив ночью закрыт, поэтому без ARCH-04 сейф обязателен
+    - { id: F-IV-1, any_of: [PZ-ARCH-04, PZ-SEC-02], closes_in: SLICE-08 }
+  bonus_if: { PZ-SEC-02: solved.PZ-ARCH-04 }
+  # Люди (7.1): доктор у камина (CORD8, необязательно), Марта на кухне (KIT + темы night / felix), Юлиан в бильярдной;
+  #   Ида — голос за дверью (выход GAL-1 → IDA-1 закрыт, DLG-IDADOOR-Z8); Вероника и Феликс не появляются.
+  #   Расстановка — people/npcs.yaml (placements cord_liv8, kitchen8). После MUS-02 первый вход в гостиную — доктор
+  #   слышал голос из салона (DLG-CORD8-020, Zone8.on_enter).
+  npc:
+    - { id: DOCTOR, at: VP-LIV-1, dialog: CORD8 }
+    - { id: MARTHA, at: VP-KIT-1, dialog: KIT }
+    - { id: JULIAN, at: VP-BIL-1 }
+  doctor_heard: { vp: VP-LIV-1, after: solved.PZ-MUS-02, line: DLG-CORD8-020 }
+  # Первый вход в зоне 8 (тексты 2): кабинет Тарна пуст — бумаги нотариуса Феликс унёс (Zone8.on_enter)
+  first_enter: { VP-STUDY-1: DLG-STUDY-Z8-001 }
+  # Мысли Клары сразу после решения, следом за on_solved_line (тексты 5: SEC-03 — 050, затем 051, 052)
+  solved_lines: { PZ-SEC-03: [DLG-SEC-051, DLG-SEC-052] }
+  # Голос Тарна на валиках (6.5, 6.6, 7.2): сцена без выбора сразу после решения (Zone8.solved_scene). MUS-01 — валик
+  #   1901 (на Л год прочитан с ярлыка раньше, DLG-MUS-015 у гнезда рукояти; на Н, С — Клара связывает год после).
+  voices:
+    PZ-MUS-01: { lines: [DLG-TARN-1901-001, DLG-TARN-1901-002, DLG-TARN-1901-003, DLG-TARN-1901-004],
+                 after_by_level: { normal: [DLG-MUS-016], hard: [DLG-MUS-016] } }
+    PZ-MUS-02: { lines: [DLG-TARN-1893-001, DLG-TARN-1893-002, DLG-TARN-1893-003, DLG-TARN-1893-004,
+                         DLG-TARN-1893-005, DLG-TARN-1893-006] }
+  items_new: [IT-KEY-PLATE, IT-NURSERY-KEY]
+  assets_new: [cu_midnight_reading, cu_sec_desk, cu_sec_carbon, cu_sec_schedule, cu_sec_phone, cu_sec_safe,
+               cu_mus_phono, cu_mus_pianola, cu_mus_boxes, item_key_plate, item_nursery_key]
+  # Конец (7.3): ключ в дверь детской (П28) и решены SEC-03 и Ф-IV-1 → в детской темно, часы бьют десять →
+  #   «Конец зоны 8». Иначе — дверь отперта, мысль по первому незакрытому (на С — одна общая).
+  end:
+    event: EV-ZONE8-END
+    requires: { all_of: [GT-P28, PZ-SEC-03], any_of: [[PZ-ARCH-04], [PZ-SEC-02]] }
+    trigger: { tap: HS-GAL-NURSDOOR }
+    lines: [DLG-END8-001, DLG-END8-002, DLG-END8-003]
+    sound: clock_strike_10
+    not_yet:                          # по первому незакрытому; на С — hard
+      - { missing: PZ-STUDY-05, line: DLG-NURSDOOR-Z8-A }
+      - { missing: PZ-SEC-03, line: DLG-NURSDOOR-Z8-B }
+      - { missing: F-IV-1, line: DLG-NURSDOOR-Z8-C }
+    not_yet_hard: DLG-NURSDOOR-Z8-H
+    confirm_if_unsolved: [PZ-SEC-02]  # только если он бонус (ARCH-04 решена)
+    screen: { title: UI-END8-01, sub: UI-END8-02, stats: [UI-END8-03, UI-END8-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    puzzles_counted: [PZ-STUDY-05, PZ-SEC-01, PZ-SEC-02, PZ-SEC-03, PZ-MUS-01, PZ-MUS-02, PZ-MUS-03]
+    stats_total: 7
+    clues_counted: [CL-TELEGRAM-COPY, CL-PHONE-NIGHT, CL-TELEGRAM-PHONE, CL-GRIMM-LETTERS, CL-TARN-1901, CL-SONG-ORDER,
+                    CL-BOX-CLOCK]
+    next_slice: SLICE-09
+  clock: [ { hour: 20, when: ev.EV-ZONE8-ENTER }, { hour: 21, when: gate.GT-P26 }, { hour: 22, when: ev.EV-ZONE8-END } ]
+  fronts: { max: 3, count_by: room, scope: zone }
+  # Слои (5.3): рисует программист 2 (patch_layers.yaml); условия показа — здесь, до рендера движок их не ждёт.
+  #   eve_<vp> — вечерние заплатки штор и ореолов (4.5) на 10 готовых панорамах.
+  layers:
+    - { id: eve_din_1,   at: VP-DIN-1,   during: ev.EV-ZONE8-ENTER }
+    - { id: eve_hall_1,  at: VP-HALL-1,  during: ev.EV-ZONE8-ENTER }
+    - { id: eve_corr_1,  at: VP-CORR-1,  during: ev.EV-ZONE8-ENTER }
+    - { id: eve_study_1, at: VP-STUDY-1, during: ev.EV-ZONE8-ENTER }
+    - { id: eve_study_2, at: VP-STUDY-2, during: ev.EV-ZONE8-ENTER }
+    - { id: eve_liv_1,   at: VP-LIV-1,   during: ev.EV-ZONE8-ENTER }
+    - { id: eve_lib_1,   at: VP-LIB-1,   during: ev.EV-ZONE8-ENTER }
+    - { id: eve_gal_1,   at: VP-GAL-1,   during: ev.EV-ZONE8-ENTER }
+    - { id: eve_kit_1,   at: VP-KIT-1,   during: ev.EV-ZONE8-ENTER }
+    - { id: eve_jul_1,   at: VP-JUL-1,   during: ev.EV-ZONE8-ENTER }
+    - { id: clock_20, at: VP-HALL-1, during: ev.EV-ZONE8-ENTER, until: gate.GT-P26 }
+    - { id: clock_21, at: VP-HALL-1, after: gate.GT-P26, until: ev.EV-ZONE8-END }
+    - { id: clock_22, at: VP-HALL-1, after: ev.EV-ZONE8-END }
+    - { id: terrace_shutters, at: [VP-STUDY-1, VP-STUDY-2], during: ev.EV-ZONE8-ENTER }
+    - { id: doctor_liv, at: VP-LIV-1, during: ev.EV-ZONE8-ENTER }
+    - { id: midnight_ring_up, at: [VP-STUDY-1, VP-STUDY-2], after: solved.PZ-STUDY-05 }
+    - { id: secdoor_open, at: [VP-STUDY-1, VP-STUDY-2], after: gate.GT-P26 }
+    - { id: salon_door_open, at: VP-LIV-1, after: vp.VP-MUS-1 }
+    - { id: secret_plate_in_door, at: VP-SEC-1, after: gate.GT-P26 }
+    - { id: carbon_on_desk, at: VP-SEC-1, after: solved.PZ-SEC-01 }
+    - { id: safe_open, at: VP-SEC-1, after: solved.PZ-SEC-02 }
+    - { id: phono_crank, at: VP-MUS-1, after: solved.PZ-MUS-01 }
+    - { id: cyl_1893_on, at: VP-MUS-1, after: solved.PZ-MUS-02 }
+    - { id: pianola_drawer_open, at: VP-MUS-1, after: solved.PZ-MUS-03 }
+    - { id: nursdoor_unlocked, at: VP-GAL-1, after: gate.GT-P28 }
+  debug:
+    # «Тест: начать с зоны»: зона 8 — ужин зоны 7 позади («Конец зоны 7» прежней сборки); решены все обязательные
+    #   зон 1–7, бонусы не решены. Ф-IV-1 два варианта (11.1): z8_enter — ARCH-04 не решена, z8_enter_arch — решена.
+    start_points:
+      - &z8 { id: z8_enter, vp: VP-GAL-1, label_key: debug.sp.z8_enter,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-LIV-01, PZ-DIN-01, PZ-LIV-02,
+                   PZ-KIT-01, PZ-CASE-01, PZ-HALL-01, PZ-LIB-04, PZ-LIB-01, PZ-LIB-02, PZ-GAL-01, PZ-LIB-03, PZ-BIL-01,
+                   PZ-STUDY-04, EV-P22, PZ-JUL-01, EV-JCONF, EV-SUPPER-BELL, EV-P23, PZ-CONS-01, PZ-CONS-02,
+                   PZ-DOC-01, PZ-GAL-02, PZ-MAZE-01, PZ-CASE-02, EV-NIGHT1,
+                   PZ-WORK-01, PZ-WORK-02, PZ-WORK-03, PZ-WORK-06, PZ-MAZE-02, PZ-MAZE-03, PZ-CHAP-01, PZ-CHAP-02,
+                   PZ-CHAP-03, EV-IDA-MAZE, EV-ZONE5-END,
+                   EV-P25, PZ-IDA-01, PZ-IDA-02, PZ-WORK-05, PZ-IDA-03, PZ-CASE-03, EV-IDA-CONF, EV-ZONE6-END,
+                   PZ-WORK-04, PZ-PIER-02, PZ-PIER-03, PZ-ARCH-01, PZ-ARCH-02, PZ-ARCH-03, EV-FRAG-IDA, EV-ZONE7-END],
+          events: [EV-ZONE2-ENTER, EV-MARTA-KITCHEN, EV-STUDY-OPEN, EV-P21-READY, EV-P21, EV-ZONE2-END, EV-ZONE3-ENTER,
+                   EV-EVENING-1, EV-P22, EV-JCONF, EV-SUPPER-BELL, EV-ZONE3-END, EV-ZONE4-ENTER, EV-SUPPER,
+                   EV-AFTER-SUPPER, EV-P23, EV-NIGHT1, EV-ZONE4-END, EV-ZONE5-ENTER, EV-MORNING2, EV-IDA-MAZE, EV-LUNCH,
+                   EV-ZONE5-END, EV-ZONE6-ENTER, EV-P25, EV-IDA-CONF, EV-ZONE6-END, EV-ZONE7-ENTER, EV-FRAG-IDA,
+                   EV-SUPPER2, EV-ZONE7-END],
+          flags: [seen.z5_gnomon_set, seen.z5_statues_done, line.DLG-IDAM-004, line.DLG-IDAM-006,
+                  seen.z6_martha_left, seen.z6_work05_stage2, seen.z6_card_found, closed.CL-CARD-SLOT,
+                  line.DLG-AFTN-005, seen.hs.HS-WORK-AUTOMATON, seen.hs.HS-WORK-DRIVE, seen.hs.HS-IDA-DESK,
+                  seen.z7_plate_hall, seen.hs.HS-GAL-TARN, zone7.hall_said,
+                  vp.VP-GATE-2, vp.VP-ALLEY-1, vp.VP-PIER-1, vp.VP-STUDY-1, vp.VP-LIV-1, vp.VP-DIN-1, vp.VP-LIB-1, vp.VP-GAL-1,
+                  vp.VP-JUL-1, vp.VP-BIL-1, vp.VP-DOC-1, vp.VP-CONS-1, vp.VP-GARD-1, vp.VP-MAZE-C, vp.VP-WORK-0, vp.VP-WORK-1,
+                  vp.VP-CHAP-1, vp.VP-IDA-1, vp.VP-SHED-1, vp.VP-ARCH-1],
+          give: [IT-SEDIMENT-JAR, IT-IOU, IT-MONEY, IT-FEATHER-2, IT-FEATHER-3, IT-PUNCH-CARD, IT-PHONO-CRANK,
+                 IT-HOOK-POLE, CL-SIGNS-1, CL-SIGNS-2, CL-PLANS-FR,
+                 CL-SAFE-EMPTY, CL-JULIAN-0030, CL-STUDY-SLAM, CL-SEDIMENT, CL-BELL, CL-BED, CL-GAL-DATES, CL-SAFE-CODE,
+                 CL-SHELF-NO, CL-WORKSHOP-SIGNS, CL-HALL-DIAL, CL-DOC-SLEEP, CL-BAG-HALL, CL-DROPS-SHORT,
+                 CL-MAZE-LEGEND, GT-P16, GT-P18, GT-P20, GT-P21, GT-P22, GT-P08, GT-P11, GT-P23, GT-MAZE, GT-P25,
+                 GT-P06, GT-P30, DOC-JUL-DEBTS, DOC-PATH-002, DOC-CLIP-004, DOC-PATH-003, Q-GNOMON, Q-STATUES,
+                 Q-CHAPEL, Q-SHED, CL-GEARS-TAKEN, CL-CARD-SLOT, Q-CABINET, Q-AUTOMATON, Q-PUNCH-CARD, DOC-WORK-NOTE,
+                 DOC-CHAP-BOARD, SNAP-WORK-DRIVE, SNAP-BLUEPRINT, CL-GEAR-TRAY, CL-CABINET-DRAWER, CL-GRANDMA,
+                 CL-SAME-DESIGN, CL-IDA-TRACING-OLD, CL-CASE03, DOC-IDA-CARDS, SNAP-GAL-TARN, DOC-MARTHA-LEDGER,
+                 CL-COAT-SHED, CL-WATERGATE, CL-PATENT-NO, CL-COAUTHOR, DOC-MAKER-PLATE, DOC-SHED-INVENTORY,
+                 SNAP-ARCH-PATENT] }
+      - &z8a { <<: *z8, id: z8_enter_arch, label_key: debug.sp.z8_enter_arch,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-LIV-01, PZ-DIN-01, PZ-LIV-02,
+                   PZ-KIT-01, PZ-CASE-01, PZ-HALL-01, PZ-LIB-04, PZ-LIB-01, PZ-LIB-02, PZ-GAL-01, PZ-LIB-03, PZ-BIL-01,
+                   PZ-STUDY-04, EV-P22, PZ-JUL-01, EV-JCONF, EV-SUPPER-BELL, EV-P23, PZ-CONS-01, PZ-CONS-02,
+                   PZ-DOC-01, PZ-GAL-02, PZ-MAZE-01, PZ-CASE-02, EV-NIGHT1,
+                   PZ-WORK-01, PZ-WORK-02, PZ-WORK-03, PZ-WORK-06, PZ-MAZE-02, PZ-MAZE-03, PZ-CHAP-01, PZ-CHAP-02,
+                   PZ-CHAP-03, EV-IDA-MAZE, EV-ZONE5-END,
+                   EV-P25, PZ-IDA-01, PZ-IDA-02, PZ-WORK-05, PZ-IDA-03, PZ-CASE-03, EV-IDA-CONF, EV-ZONE6-END,
+                   PZ-WORK-04, PZ-PIER-02, PZ-PIER-03, PZ-ARCH-01, PZ-ARCH-02, PZ-ARCH-03, PZ-ARCH-04, EV-FRAG-IDA,
+                   EV-ZONE7-END] }
+    test_starts:
+      - { <<: *z8, label_key: debug.test.z8_enter }
+      - { <<: *z8a, label_key: debug.test.z8_enter_arch }
+
+events:
+  - { id: EV-ZONE8-ENTER, kind: sequence }     # вход в зону 8 (Zone8.enter): ужин дня 2, столовая, часы бьют восемь, G-29, G-30
+  - { id: EV-ZONE8-END,   kind: zone_end }     # дверь детской (П28) после SEC-03 и Ф-IV-1: темно, часы бьют десять

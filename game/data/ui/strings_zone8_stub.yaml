@@ -1,0 +1,7 @@
+# Заглушки строк зоны 8 (программист 1): ключи движка, которых нет в slice-08-texts.md. Ключ из strings_zone8.yaml
+#   (GENERATED) заглушку перекрывает.
+strings:
+  debug.sp.z8_enter:        { ru: "Зона 8: после ужина (архив не решён)", en: "Zone 8: after supper (archive not solved)" }
+  debug.sp.z8_enter_arch:   { ru: "Зона 8: после ужина (счета в архиве решены)", en: "Zone 8: after supper (archive invoices solved)" }
+  debug.test.z8_enter:      { ru: "Тест: зона 8", en: "Test: zone 8" }
+  debug.test.z8_enter_arch: { ru: "Тест: зона 8 (с архивом)", en: "Test: zone 8 (with the archive)" }

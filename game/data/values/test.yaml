@@ -784,6 +784,7 @@ PZ-LIB-01:   # [ТЕСТ]; раздел «Усадьба» 3.5, книги 01–
       - {date: '9.09', id: E_FR, label: 3.5.09, returned: false, title_key: loan.title.plans, who: FR}
 PZ-GAL-01:   # [ТЕСТ]; таблица 6.4 (v0.3: AN4 1760, AN8 1826); пары рам P1–P2, P3–P4, P5–P6, P7–P8
   all:
+    signs_reward: [feather, pendulum, star]   # CL-SIGNS-2 (знаки 5–7, пластинка во втором дне ящика); был PZ-MUS-02.signs_reward — опечатка таблицы 10.1 зоны 3
     age_bands: { young_max: 30, older_min: 40 }
     ancestors:
       AN1: { sex: m, born: 1725, died: 1792, portrait: P3, silhouette: wig_bow, object: quill }
@@ -809,8 +810,6 @@ PZ-GAL-01:   # [ТЕСТ]; таблица 6.4 (v0.3: AN4 1760, AN8 1826); пар
     in_place: []
     lid: first
     decoy_plaques: [{born: 1868, died: 1920, id: ELIZA, sex: f}, {born: 1867, died: 1912, id: MATTHIAS, sex: m}]
-PZ-MUS-02:   # дата холста портрета Тарна в галерее (слой); источник MUS-02 (акт IV), снимок SNAP-GAL-TARN
-  all: { veronica_year: 1893, signs_reward: [feather, pendulum, star] }
 PZ-LIB-03:   # [ТЕСТ]; тома слева направо, ответ — позиции от старшего к младшему (D* — обманки)
   easy: { volumes: [AN5, AN1, AN7, AN3], answer: [2, 4, 1, 3], check_at: each }
   normal: { volumes: [AN5, AN2, AN7, AN1, AN6, AN3], answer: [4, 2, 6, 1, 5, 3], check_at: end }
@@ -1703,10 +1702,6 @@ PZ-ARCH-04:   # «Счета в печке» (6.8): клочки (магнит, 
   easy:   { pieces: 6, rotate: false, foreign: 0, start_rot: [0, 0, 0, 0, 0, 0] }
   normal: { pieces: 8, rotate: true, foreign: 1, start_rot: [90, 0, 180, 0, 270, 0, 90, 0, 180] }
   hard:   { pieces: 10, rotate: true, foreign: 2, start_rot: [180, 90, 0, 270, 0, 90, 180, 0, 270, 90, 0, 180] }
-PZ-SEC-02:   # зона 8 (slice-08-spec 6.3, 10.1); решение 71 п. 6: рег. номер Феликса заведён в зоне 7 — штамп на
-             # переправленном счёте ARCH-04 (папка) и письма сейфа SEC-02 берут один ключ; приёмник — PASS-04 (акт V).
-             # Остальные ключи SEC-02 — в этот же блок (второй PZ-SEC-02 в файле затрёт этот: проверка zone7_data).
-  all: { felix_reg_no: '43/27' }
 PZ-ARCH-05:   # «Дверь башни» (6.9 v0.3, бонус): снимок(ки) из архива ↔ башня от фонтана (VP-ALLEY-1, cu_alley_tower)
   all:
     photo_year: 1911
@@ -1724,3 +1719,145 @@ PZ-ARCH-05:   # «Дверь башни» (6.9 v0.3, бонус): снимок(�
             mode: answer_one, counter: false, answer: door, photo_year_late: 1929 }
 EV-ZONE7-ENTER:   # сюжетный час: часы холла стоят на четырёх всю зону (в release то же)
   all: { clock: '16:00' }
+# ================================================================== ЗОНА 8 (slice-08-spec v0.1, 10.1) — [ТЕСТ]
+# Решение 71. Проверки — tools/zone8_data.py (11.2); правила экранов — scripts/core/zone8_puzzles.gd.
+PZ-STUDY-05:   # «Полночь» читает перфокарту: левое крыло — число (легенда холла; 11 — повтор, 12 — конец) → знак;
+  #   правое — куда зубцами (12 ↑, 3 →, 6 ↓, 9 ←). Последняя поза — [12] (конец, правое сложено)
+  easy:   { sockets: 3, poses: [[3, up], [6, left], [1, down], [12]], ring: digits, check: per_socket,
+            answer: [[gear, up], [pendulum, left], [owl, down]], tray: [gear, pendulum, owl, key] }
+  normal: { sockets: 4, poses: [[2, right], [5, up], [11, down], [1, left], [12]], ring: marks_3_6_9_12, check: whole,
+            answer: [[key, right], [feather, up], [feather, down], [owl, left]],
+            tray: [owl, key, gear, moon, feather, pendulum, star, feather, owl] }
+  # С: spec 6.1 даёт (3, ↑) (5, ↓) в конце — «сова, шестерня, перо» = отрезок MAZE-03.easy (11.2 п. 2); две последние
+  #   позы переставлены (отчёт, вопрос ЛД)
+  hard:   { sockets: 5, poses: [[6, down], [1, left], [11, right], [5, down], [3, up], [12]], ring: blank_thick, check: whole,
+            answer: [[pendulum, down], [owl, left], [owl, right], [feather, down], [gear, up]],
+            tray: [owl, key, gear, moon, feather, pendulum, star, owl, pendulum, star] }
+PZ-SEC-01:   # копирка: свет лампы низко и сбоку к штрихам; read_at — с каких сторон читается штрих данного направления
+  all:
+    telegram_time: "22:40"
+    decoy_day: 8                   # texts 13 п. 3: не день из felix_dots (было 2)
+    decoy_time: "14:10"
+    read_at: { horizontal: [E, W], vertical: [N, S], diagonal: [NW, SE] }
+    read_h: [low]
+  easy:   { lamp: { az: [N, E, S, W], h: [high, low] }, texts: [A, B_faint], note_orient: with_text }
+  normal: { lamp: { az: [N, NE, E, SE, S, SW, W, NW], h: [high, mid, low] }, texts: [A, B], note_orient: with_text }
+  hard:   { lamp: { az: [N, NE, E, SE, S, SW, W, NW], h: [high, mid, low] }, texts: [A, B, C], note_orient: across }
+PZ-SEC-02:   # зона 8 (slice-08-spec 6.3, 10.1); решение 71 п. 6: рег. номер Феликса заведён в зоне 7 — штамп на
+             # переправленном счёте ARCH-04 (папка) и письма сейфа SEC-02 берут один ключ; приёмник — PASS-04 (акт V).
+             # Остальные ключи SEC-02 — в этот же блок (второй PZ-SEC-02 в файле затрёт этот: проверка zone7_data).
+  all:
+    felix_reg_no: '43/27'   # решение 72: штамп ARCH-04 (зона 7), письма SEC-02, PASS-04 — один ключ
+    month: { year: 1931, month: 10, first_weekday: thu, days: 31 }
+    rings_start: 31
+    grimm_sum_a: 600   # texts 13 п. 5: a = недостача ARCH-04 (1840 − 1240)
+    grimm_sum_b: 450
+    grimm_sum_c: 800
+    letters_years: [1927, 1929, 1931]
+  easy:   { rings: 3, felix_dots: [2, 5, 21], tarn_dots: [], felix_circles: [], schedule: [fri, mon, wed],
+            answer: [2, 5, 21], check: per_ring }   # texts 13 п. 3: 14 → 21 (14 — дата телеграммы)
+  normal: { rings: 4, felix_dots: [7, 12, 20, 23], tarn_dots: [9, 17], felix_circles: [],
+            schedule: [wed, mon, fri, thu, tue], answer: [7, 12, 23, 20], check: whole }
+  hard:   { rings: 5, felix_dots: [1, 6, 10, 16, 26], tarn_dots: [13, 17], felix_circles: [19, 22],
+            schedule: [thu, sat, tue, mon, wed, fri], answer: [1, 10, 6, 26, 16], check: whole }
+PZ-SEC-03:   # «Телеграмма в 22:40» — доска зоны 4 (Zone4PuzzleScreen board), ключи pz.sec03; фраза = абзац p1…p5, вывод
+  #   verdict. Фишки времени — «тип@время» (на листе — только время); числа — из values (SEC-01, книга Марты)
+  all:
+    key_prefix: pz.sec03
+    chip_keys: chip.sec03          # тексты: chip.sec03.<фишка>; фразы — pz.sec03.row1…5, rowv (sentence_keys)
+    sentence_keys: { mark: pz.sec03.row1, time: pz.sec03.row2, line: pz.sec03.row3, count: pz.sec03.row4,
+                     close: pz.sec03.row5, verdict: pz.sec03.rowv }
+    line_no: "2-17"
+    meter_now: "0413"              # = DOC-MARTHA-LEDGER.meter + 1
+    window: { open: "08:00", close: "21:00" }
+    multi_use: []
+    chips:
+      mark:
+        phone: always
+        counter: always
+        urgent: always
+        advice: { from: always, levels: [normal, hard] }
+        reply: { from: always, levels: [normal, hard] }
+        night: { from: always, levels: [normal, hard] }
+        transit: { from: always, levels: [hard] }
+        letter: { from: always, levels: [hard] }
+      time:
+        "t@22:40": always
+        "t@14:10": always
+        "t@21:00": { from: always, levels: [normal, hard] }
+        "t@19:50": { from: always, levels: [normal, hard] }
+        "t@23:25": { from: always, levels: [hard] }
+        "t@23:10": { from: always, levels: [hard] }
+      line:
+        works_line: always
+        hall_phone: always
+        town_phone: { from: always, levels: [normal, hard] }
+      count:
+        never: { from: always, levels: [normal, hard] }
+        once: { from: always, levels: [normal, hard] }
+        twice: { from: always, levels: [normal, hard] }
+      close:
+        "w@21:00": { from: always, levels: [hard] }
+        "w@08:00": { from: always, levels: [hard] }
+        "w@23:00": { from: always, levels: [hard] }
+        "w@19:00": { from: always, levels: [hard] }
+      verdict:
+        v_counter: always
+        v_town: always
+        v_here: always
+    blanks:
+      p1: { mark: { type: mark, answer: [phone] } }
+      p2: { time: { type: time, answer: ["t@22:40"] } }
+      p3: { line: { type: line, answer: [works_line] } }
+      p4: { count: { type: count, answer: [once] } }
+      p5: { close: { type: close, answer: ["w@21:00"] } }
+      verdict: { type: verdict, answer: [v_here] }
+  easy:   { report: { paragraphs: [p1, p2], p1_sentences: [mark], p2_sentences: [time] }, check: per_blank }
+  normal: { report: { paragraphs: [p1, p2, p3, p4], p1_sentences: [mark], p2_sentences: [time], p3_sentences: [line],
+                      p4_sentences: [count] }, check: per_paragraph }
+  hard:   { report: { paragraphs: [p1, p2, p3, p4, p5], p1_sentences: [mark], p2_sentences: [time], p3_sentences: [line],
+                      p4_sentences: [count], p5_sentences: [close] }, check: per_paragraph }
+PZ-MUS-01:   # скорость валика: метка на коробке; на С шкала в об/с (метка / 60). Исключение measure_gate (решение 71.4)
+  all: { box_mark_rpm: 120, first_cylinder: { year: 1901, label: [1, 9, 10, 1] }, item: IT-PHONO-CRANK }
+  easy:   { unit: rpm, scale: [80, 120, 160], answer: 120 }
+  normal: { unit: rpm, scale: [60, 80, 100, 120, 140, 160, 180], answer: 120 }
+  hard:   { unit: rps, scale: [1, 1.5, 2, 2.5, 3], answer: 2 }
+PZ-MUS-02:   # дата холста портрета Тарна в галерее (слой зоны 3) = год рождения Вероники = ярлык валика (MUS-02, акт IV)
+  all:
+    veronica_year: 1893
+    drum_years: [1893, 1898, 1901, 1905, 1912, 1920, 1924, 1931]
+    rings_start: [12, 12, 12, 12]
+    answer: [1, 8, 9, 3]
+  easy:   { rings: digits, check: per_ring }
+  normal: { rings: marks_3_6_9_12, check: whole }
+  hard:   { rings: blank_thick, check: whole }
+PZ-MUS-03:   # пианола: фразы со донцев шкатулок (R красный круг, Y жёлтый квадрат, G зелёный треугольник, B синий ромб,
+  #   W белый шестиугольник); домик играет мелодию часов холла (LL-3, PZ-HALL-01) — не ответ; порядок — голос 1893
+  easy:
+    boxes: { bird: [B, R, Y], mill: [Y, G, W], boat: [G, G, B], carousel: [W, Y, R], house: LL-3 }
+    order: [bird, mill, boat, carousel]
+    roll_present: [1, 3]
+    answer: [[Y, G, W], [W, Y, R]]
+    named_by: name
+    check: per_gap
+  normal:
+    boxes: { bird: [B, R, Y], mill: [Y, G, W], boat: [G, G, B], owl: [R, W, G], carousel: [W, Y, R], house: LL-3 }
+    order: [bird, mill, boat, owl, carousel]
+    roll_present: [1, 3]
+    answer: [[Y, G, W], [R, W, G], [W, Y, R]]
+    named_by: name
+    check: whole
+  hard:
+    boxes: { bird: [B, R, Y, W], mill: [Y, G, W, B], boat: [G, G, B, R], owl: [R, W, G, Y], carousel: [W, Y, R, G],
+             drummer: [B, B, G, W], house: LL-3 }
+    order: [mill, owl, bird, carousel, boat]
+    roll_present: [2, 5]
+    answer: [[Y, G, W, B], [B, R, Y, W], [W, Y, R, G]]
+    named_by: trait
+    check: whole
+EV-ZONE8-ENTER:   # часы холла: восемь после ужина; десять — конец зоны (в release то же)
+  all: { clock: '20:00' }
+GT-P26:
+  all: { clock_after: '21:00' }
+EV-ZONE8-END:
+  all: { clock: '22:00' }

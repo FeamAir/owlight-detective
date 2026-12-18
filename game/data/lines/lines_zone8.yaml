@@ -1,0 +1,1444 @@
+# Реплики зоны 8 «Вечер дня 2: „Полночь“, кабинет секретаря, музыкальный салон». GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-08-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-SUPPER3-001
+    speaker_id: DOCTOR
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Итак, завтра нотариус. Семнадцатое — как Аврелий и назначил.
+    text_en: So, the notary tomorrow. The seventeenth — just as Aurelius arranged.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER3-002
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Нотариус едет к отцу. Отца нет. Пусть сам решает, о чём с нами говорить.
+    text_en: The notary is coming to see Father. Father isn't here. He can decide for himself what to say to us.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER3-003
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Завтра всё и узнаем. Кому дом, кому долги.
+    text_en: Tomorrow we'll know everything. Who gets the house, who gets the debts.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER3-004
+    speaker_id: VERONICA
+    emotion: angry
+    style: speech
+    status: approved
+    text_ru: Юлиан.
+    text_en: Julian.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER3-005
+    speaker_id: VERONICA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Простите. Доброй ночи, госпожа Вест.
+    text_en: Excuse me. Good night, Miss West.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER3-006
+    speaker_id: FELIX
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Позвольте и мне откланяться. Бумаги к утру — я заберу их к себе наверх, там тише.
+    text_en: Allow me to take my leave as well. Papers for the morning — I'll take them up to my room, it's quieter there.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER3-007
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: А я посижу у огня. В мои годы, знаете ли, камин — лучшее общество.
+    text_en: And I shall sit by the fire. At my age, you know, a fireplace is the best company.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER3-008
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Завтра семнадцатое. Тарн ждал этого дня — а его место за столом пустое.
+    text_en: Tomorrow is the seventeenth. Tarn was waiting for this day — and his place at the table is empty.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z8-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Восемь. Кабинет Тарна теперь пуст. "Полночь" ждёт свою карту.
+    text_en: Eight o'clock. Tarn's study is empty now. Midnight is waiting for her card.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z8-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: А рукоять от фонографа так и лежит у меня в сумке.
+    text_en: And the phonograph crank is still in my bag.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Кабинет пуст. Бумаг для нотариуса на столе уже нет.
+    text_en: The study is empty. The papers for the notary are gone from the desk.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: '"Полночь". В спине — узкая щель, как раз под карту.'
+    text_en: Midnight. A narrow slot in her back, just right for the card.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-003
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Застрекотало. Из-за спины поднимается латунное кольцо — как циферблат.
+    text_en: A whirring. A brass ring rises up behind her — like a clock face.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-004
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Крылья раскрылись. Концы крыльев — две стрелки по кольцу.
+    text_en: The wings spread. The wing tips are two hands on the ring.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-005
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'В основании откинулась крышка. На ней гравировка: сова подняла правое крыло — и вставка зубцами вверх.'
+    text_en: 'A lid has dropped open in the base. Engraved on it: the owl with her right wing raised — and an insert with its teeth pointing up.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-006
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Рамка с гнёздами и лоток квадратных вставок. На каждой — знак, зубцы с одной стороны.
+    text_en: A frame with sockets, and a tray of square inserts. Each has a sign, with teeth along one side.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-007
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Зарисую позы в блокнот. Сова повторит, если попрошу.
+    text_en: I'll sketch the poses in my notebook. She'll repeat them if I ask.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Пластина тёплая от механизма. Плоская — как скважина смежной двери.
+    text_en: The plate is warm from the mechanism. Flat — like the keyhole of the connecting door.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-020
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Вошла до упора. Щелчок — и дверь к секретарю подалась.
+    text_en: It slides all the way in. A click — and the door to the secretary's office gives.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z8-TERRACE
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Снаружи закрыты ставни. На ночь дом заперт — до утра только комнаты.
+    text_en: The shutters are closed outside. The house is locked up for the night — only the rooms until morning.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALL-Z8-DOOR
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Парадная заперта на ночь. Ключ у Марты.
+    text_en: The front door is locked for the night. Martha has the key.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORR-Z8-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Под дверью темно. Ни шороха — господин Ром ушёл наверх.
+    text_en: Dark under the door. Not a rustle — Mr Rom has gone upstairs.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Кабинет секретаря. Ни пылинки. Пахнет карболкой и чернилами.
+    text_en: The secretary's office. Not a speck of dust. A smell of carbolic and ink.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Лампа холодная — сегодня здесь не сидели. Зажгу.
+    text_en: The lamp is cold — nobody has sat here today. I'll light it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Счётные книги по годам. На корешках — одни годы.
+    text_en: Account books, year by year. Nothing on the spines but the years.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-004
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Нарукавники на спинке стула, платок сложен уголком. Порядок — до последней скрепки.
+    text_en: Sleeve guards on the back of the chair, a handkerchief folded into a corner. Order down to the last paper clip.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-060
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Заперто на ключ. Ключ — у господина Рома.
+    text_en: Locked. Mr Rom has the key.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-010
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Настольный календарь, октябрь. На некоторых днях — отметки чернилами.
+    text_en: A desk calendar, October. Some of the days have ink marks.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-010B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Чернила двух цветов. Фиолетовые — как на его расписании.
+    text_en: Ink of two colours. The violet is the same as on his schedule.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-011
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Ежедневник господина Рома. На обороте обложки — памятка.
+    text_en: Mr Rom's appointment book. A memo inside the cover.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-012
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Его неделя, фиолетовыми чернилами. И начинается она не с понедельника.
+    text_en: His week, in violet ink. And it doesn't begin on a Monday.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-020
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: В корзине — лист копирки. Мятый, но целый.
+    text_en: A sheet of carbon paper in the basket. Crumpled, but whole.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-021
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Вдавленный след читают боковым светом.
+    text_en: Indented writing is read by light from the side.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-022
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Телеграмма нотариусу. Четырнадцатое октября.
+    text_en: A telegram to the notary. The fourteenth of October.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-023
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Тоже телеграмма — старая, про уголь.
+    text_en: Another telegram — an old one, about coal.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-024
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'На поле — отметка о приёме: "ТФ", время и номер. Что значит "ТФ"?'
+    text_en: 'In the margin, a receipt mark: ''PH'', a time and a number. What does ''PH'' mean?'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-024-H
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Подпись есть. А где отметка о приёме?
+    text_en: There's a signature. But where is the receipt mark?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-025
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Записка о счёте за бумагу. К телеграмме не относится?
+    text_en: A note about a bill for paper. Nothing to do with the telegram?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-030
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    params:
+    - line_no
+    - meter_now
+    template_ru: Служебный телефон фабрики. Абонент {line_no}, счётчик — {meter_now}.
+    template_en: The works telephone. Subscriber {line_no}, the meter reads {meter_now}.
+    text_ru: Служебный телефон фабрики. Абонент {line_no}, счётчик — {meter_now}.
+    text_en: The works telephone. Subscriber {line_no}, the meter reads {meter_now}.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-031
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Номер и счётчик. С чем бы их сверить?
+    text_en: A number and a meter. What can I check them against?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-050
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: '"ТФ" — по телефону. Номер на копии — этого аппарата. Телеграмму продиктовали отсюда.'
+    text_en: '''PH'' — by telephone. The number on the copy is this telephone''s. The telegram was dictated from here.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-051
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    params:
+    - telegram_time
+    template_ru: В {telegram_time}. Окно телеграфа в городе к тому часу уже закрыто.
+    template_en: At {telegram_time}. By then the telegraph counter in town was already shut.
+    text_ru: В {telegram_time}. Окно телеграфа в городе к тому часу уже закрыто.
+    text_en: At {telegram_time}. By then the telegraph counter in town was already shut.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-052
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'А господин Ром говорил: "сдал на телеграфе сам". Не сходится.'
+    text_en: 'And Mr Rom said: ''I handed it in at the telegraph office myself.'' It doesn''t add up.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сейф секретаря. На кольцах — дни месяца, на пластине ни имени.
+    text_en: The secretary's safe. Days of the month on the dials, no name on the plate.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-040-B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Счета в архиве переправлены. Интересно, что секретарь держит под замком.
+    text_en: The accounts in the archive were altered. I wonder what the secretary keeps under lock.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-041
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Ригель пошёл. Внутри — папка писем.
+    text_en: The bolt slides. Inside — a folder of letters.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SEC-045
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Письма до востребования, все от одной фирмы. Имени получателя нет — только номер. Чей это номер?
+    text_en: Poste restante letters, all from one firm. No recipient's name — only a number. Whose number is it?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIB-Z8-HANDBOOK
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Справочник телеграфа. Теперь он совсем не скучный.
+    text_en: The telegraph directory. Not dull at all now.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-LIV-Z8-SALON
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Салон. Рукоять у меня — пора послушать.
+    text_en: The music room. I have the crank — time to listen.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ни окна — только звук. Стены обиты тканью.
+    text_en: Not a single window — only sound. The walls are hung with fabric.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Пыль только на пианоле. На неё давно не садились.
+    text_en: Dust only on the pianola. Nobody has sat at it for a long time.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Шкатулки в витрине. Молчат.
+    text_en: Music boxes in the display cabinet. Silent.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-004
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Фонограф с рупором — на шкафу. В шкафу за стеклом — барабан с валиками.
+    text_en: A phonograph with a horn, on a cabinet. Behind the glass, a drum of cylinders.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-010
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Рукояти нет. Та, что у меня, — отсюда.
+    text_en: No crank. The one I have is from here.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-011
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Коробка от валика. На ней — метка скорости.
+    text_en: The cylinder's box. It has a speed mark.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-012
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Сбоку — регулятор скорости, с делениями.
+    text_en: On the side — a speed regulator, with graduations.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-015
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На торце валика — четыре циферблата. 1901.
+    text_en: Four little dials on the end of the cylinder. 1901.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-016
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тысяча девятьсот первый — как на ярлыке. Валики подписаны годом записи?
+    text_en: Nineteen hundred and one — as on the label. Are the cylinders marked with the year they were made?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1901-001
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Пишу на воск, для памяти. Тысяча девятьсот первый. Мастерская, ночь.
+    text_en: Recording on wax, to remember. Nineteen hundred and one. The workshop, night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1901-002
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Сегодня сова впервые подняла крылья сама. Мы с О. смеялись, как мальчишки.
+    text_en: Today the owl raised her wings by herself for the first time. O. and I laughed like boys.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1901-003
+    speaker_id: TARN
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: 'Он говорит: часы с совой переживут нас обоих. Тогда пусть хоть они помнят, чьи руки их делали.'
+    text_en: He says the owl clock will outlive us both. Then let it at least remember whose hands made it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1901-004
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Довольно. Воск дорогой, а О. ждёт с чаем.
+    text_en: Enough. Wax is dear, and O. is waiting with the tea.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-017
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Мы с О." — так тепло. А потом тридцать лет молчания.'
+    text_en: '''O. and I'' — so warmly. And then thirty years of silence.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-020
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Четыре кольца — как четыре циферблата на ярлыке. Барабан подаёт валик по году?
+    text_en: Four rings — like the four dials on the label. Does the drum bring a cylinder by its year?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-020B
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Кольца крутятся, а рычаг не идёт. Сначала — чтобы фонограф заиграл.
+    text_en: The rings turn, but the lever won't move. First — get the phonograph playing.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-021
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Записал в год, когда она родилась". Какой это год?'
+    text_en: '''I recorded it in the year she was born.'' Which year was that?'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-022
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: В год её рождения… Где-то я уже видела эту дату.
+    text_en: The year she was born… I've seen that date somewhere.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1893-001
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Говорит Аврелий Тарн. В этом году у меня родилась дочь. Кричит громче всех моих часов.
+    text_en: Aurelius Tarn speaking. This year a daughter was born to me. She's louder than all my clocks.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1893-002
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Я сделал ей шкатулки. Каждая знает одну фразу, а вместе они — песенка.
+    text_en: I've made her music boxes. Each one knows one phrase, and together they make a song.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1893-003
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    params:
+    - song_order
+    template_ru: 'Играть их по очереди: {song_order}.'
+    template_en: 'Play them in turn: {song_order}.'
+    text_ru: 'Играть их по очереди: {song_order}.'
+    text_en: 'Play them in turn: {song_order}.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1893-004
+    speaker_id: TARN
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Песенку я записал и на пианолу. Кто доиграет её до конца — тому ящичек отдаст подарок.
+    text_en: I've put the song on the pianola too. Whoever plays it through to the end — the little drawer will give them a present.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1893-005
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Ей сейчас не до шкатулок — спит. Ничего, валик подождёт, пока она подрастёт.
+    text_en: She's not interested in music boxes just now — she's asleep. Never mind, the cylinder will wait till she grows up.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN-1893-006
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Спи, В. Остальное расскажут шкатулки.
+    text_en: Sleep, V. The music boxes will tell you the rest.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-023
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Молодой голос. Песенку он не сыграл — только сказал, в каком порядке.
+    text_en: A young voice. He didn't play the song — he only said in what order.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-030
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Домик с часами играет мелодию часов холла. Те же ноты, что у меня в блокноте.
+    text_en: The little house with the clock plays the hall clock's tune. The same notes I have in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-030B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Домик Тарн в песенке не назвал. Часы холла — другая песня.
+    text_en: Tarn didn't name the little house in the song. The hall clock is a different tune.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-031
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Немая, пока не заведёшь. Ключик завода — на донце.
+    text_en: Silent until you wind it. The winding key is on the base.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-032
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На донце — цветные молоточки. Фраза, которую она играет.
+    text_en: Coloured hammers on the base. The phrase it plays.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: В ролике вырезаны куски. Песенку не доиграть.
+    text_en: Pieces have been cut out of the roll. The song can't be played through.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-041
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Под клавиатурой — ящичек. Скважины нет.
+    text_en: A little drawer under the keyboard. No keyhole.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MUS-042
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: 'Ящичек выдвинулся. На бархате — ключ, на бирке рукой Тарна: "Детская".'
+    text_en: 'The little drawer slides out. On the velvet, a key, and on its tag in Tarn''s hand: ''Nursery''.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD8-001
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: А, госпожа Вест. Сижу у огня, как обещал. Наверху мне сегодня не сидится.
+    text_en: Ah, Miss West. Sitting by the fire, as promised. I can't settle upstairs tonight.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD8-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Доктор, кто бывал в музыкальном салоне?
+    text_en: Doctor, who used the music room?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD8-011
+    speaker_id: DOCTOR
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Аврелий, по вечерам. Слушал свои валики — сидит, бывало, молчит, а рупор говорит за него.
+    text_en: Aurelius, in the evenings. Listened to his cylinders — he'd sit there silent and let the horn do the talking.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD8-012
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: А шкатулки он делал для маленькой Вероники. Она, знаете ли, заводила их сама — едва ходить научилась.
+    text_en: And the music boxes he made for little Veronica. She wound them herself, you know — almost before she could walk.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD8-020
+    speaker_id: DOCTOR
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Это ведь голос Аврелия был, из салона? Молодой… Давно я его не слышал таким молодым.
+    text_en: That was Aurelius's voice, from the music room? So young… I haven't heard him so young in a long while.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD8-090
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Доброй ночи, голубушка. Я ещё посижу.
+    text_en: Good night, my dear. I'll sit a while longer.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-Z8-001
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Марта, дом на ночь уже заперт?
+    text_en: Martha, is the house locked up for the night?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-Z8-002
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Парадную я заперла, как каждый вечер, — ключ при мне. И ставни у хозяина закрыла.
+    text_en: I've locked the front door, same as every evening — the key's on me. And I've shut the master's shutters.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-Z8-003
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: В одиннадцать погашу лампы внизу. Вы уж до того управьтесь, госпожа Вест.
+    text_en: At eleven I put the lamps out downstairs. Do finish up before then, Miss West.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-Z8-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: А господин Ром?
+    text_en: And Mr Rom?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-Z8-011
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Сразу после ужина к себе наверх ушёл, в восточное крыло. Бумаги, говорит, к утру.
+    text_en: Went straight up to his room after supper, in the east wing. Papers for the morning, he says.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDADOOR-Z8
+    speaker_id: IDA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Я ещё посижу с дедом, госпожа Вест. Спокойной ночи.
+    text_en: I'll sit with my grandfather a little longer, Miss West. Good night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GAL-Z8-HATCH
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Наверху темно, электричества там нет. Со свечой в бумажный архив — нет уж. До утра.
+    text_en: It's dark up there, and there's no electric light. A candle in a paper archive — certainly not. It can wait till morning.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURSDOOR-Z8-A
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Отперто, но там темно. А внизу ещё ждёт "Полночь" с перфокартой.
+    text_en: Unlocked, but it's dark in there. And downstairs, Midnight is still waiting with the punch card.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURSDOOR-Z8-B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Отперто, но там темно. А кабинет секретаря я ещё не разобрала.
+    text_en: Unlocked, but it's dark in there. And I haven't finished with the secretary's office.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURSDOOR-Z8-C
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Отперто, но там темно. А сейф секретаря всё ещё заперт.
+    text_en: Unlocked, but it's dark in there. And the secretary's safe is still locked.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURSDOOR-Z8-H
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Темно. А внизу у меня ещё не всё.
+    text_en: Dark. And there's still something left for me downstairs.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-END8-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ключ повернулся. За дверью — темнота и запах пыли.
+    text_en: The key turns. Beyond the door — darkness and the smell of dust.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-END8-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Выключателя нет. Без лампы туда не пойду.
+    text_en: No light switch. I won't go in without a lamp.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-END8-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Десять. Длинный день. Детская подождёт, пока я найду лампу.
+    text_en: Ten o'clock. A long day. The nursery can wait until I find a lamp.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-STUDY-05
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Левое крыло — что: число и знак. Правое — куда смотрят зубцы. "Повтор" — тот же знак ещё раз.'
+    text_en: 'The left wing says what: a number, a sign. The right says which way the teeth point. ''Repeat'' — the same sign again.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-SEC-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Вдавленный след виден, когда свет идёт низко и сбоку к штрихам.
+    text_en: Indented writing shows when the light comes low and from the side of the strokes.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-SEC-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Его точки — его чернилами. Порядок — его неделя, а не календарная.
+    text_en: His dots — in his ink. The order — his week, not the calendar's.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-SEC-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: '"ТФ" — по телефону. Номер на копии — этого аппарата. Счётчик сдвинулся один раз. Окно в городе было закрыто.'
+    text_en: '''PH'' — by telephone. The number on the copy is this telephone''s. The meter moved once. The counter in town was shut.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MUS-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Скорость — как на коробке валика.
+    text_en: The speed — as marked on the cylinder's box.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MUS-01-H
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    params:
+    - answer_rps
+    - box_mark_rpm
+    template_ru: '{box_mark_rpm} оборотов в минуту — это {answer_rps} в секунду.'
+    template_en: '{box_mark_rpm} turns a minute is {answer_rps} a second.'
+    text_ru: '{box_mark_rpm} оборотов в минуту — это {answer_rps} в секунду.'
+    text_en: '{box_mark_rpm} turns a minute is {answer_rps} a second.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MUS-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Валики подписаны годом. Шкатулки записаны в год рождения В., а год — на портрете Тарна.
+    text_en: The cylinders are labelled by year. The music boxes were recorded in V.'s birth year, and the year is on Tarn's portrait.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MUS-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Песенка — шкатулки в порядке Тарна. Вырезанное — с их донец. Часы холла — другая песня.
+    text_en: The song is the boxes in Tarn's order. The missing pieces come from their bases. The hall clock is another tune.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-STUDY05-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Эта вставка не щёлкнула.
+    text_en: That insert didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-STUDY05-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Крылья сложились. Защёлка не идёт.
+    text_en: The wings fold. The catch won't close.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-SEC02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это кольцо не щёлкнуло.
+    text_en: That dial didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-SEC02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ригель не идёт.
+    text_en: The bolt won't move.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-SEC03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Документ говорит другое.
+    text_en: The papers say otherwise.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-SEC03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Что-то не сходится с бумагами.
+    text_en: Something doesn't match the papers.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MUS01-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Голос не тот. Стрелка показывает, в какую сторону.
+    text_en: The voice is wrong. The needle shows which way.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MUS01-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Голос плывёт и обрывается.
+    text_en: The voice wavers and breaks off.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MUS02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это кольцо не на месте.
+    text_en: That ring is in the wrong place.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MUS02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Барабан сделал круг — захват пустой.
+    text_en: The drum goes round once — the holder comes back empty.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MUS03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не та фраза — ролик её стёр.
+    text_en: Wrong phrase — the roll has wiped it.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MUS03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ролик сбился в конце.
+    text_en: The roll stumbles at the end.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-P26-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Скважина плоская. Тут нужна пластина.
+    text_en: The keyhole is flat. It needs a plate.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-P28-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не подходит. Нужен свой ключ.
+    text_en: It doesn't fit. It needs its own key.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-STUDY05-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Сова дочитала, рамка щёлкнула. Почти как в книгах — только там сыщикам не помогают совы.
+    text_en: The owl finished reading, the frame clicked. Almost like in books — only there, owls don't help detectives.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-STUDY05-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Пластина к двери секретаря — у Тарна в сове. Для кого он её берёг?
+    text_en: A plate for the secretary's door — kept inside Tarn's owl. Who was he keeping it for?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-STUDY05-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Левое — что, правое — куда. А я путала, где у совы лево.
+    text_en: Left says what, right says where. And I kept muddling which side is the owl's left.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-SEC01-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Свет сбоку — и бумага заговорила.
+    text_en: Light from the side — and the paper spoke.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-SEC01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Бланк сожгли, а копирку бросили в корзину. Торопились — или не подумали?
+    text_en: The form was burned, but the carbon went in the basket. In a hurry — or didn't think?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-SEC02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Щёлкнуло с первого раза. Педантов читать легко — они не отступают от правил.
+    text_en: It clicked first time. Sticklers are easy to read — they never break their own rules.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-SEC02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Письма под замком, а имени на них нет. Для кого этот номер?
+    text_en: Letters under lock and key, and no name on them. Who is that number for?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-SEC02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я верила календарю, а надо было — чернилам.
+    text_en: I trusted the calendar when I should have trusted the ink.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-SEC03-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Отметка, номер, счётчик, часы окна. Сошлось — как столбцы у отца.
+    text_en: The mark, the number, the meter, the counter hours. It balances — like Father's columns.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-SEC03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    params:
+    - telegram_time
+    template_ru: Телеграмму продиктовали отсюда в {telegram_time}. Кто сидел в этой комнате?
+    template_en: The telegram was dictated from here at {telegram_time}. Who was sitting in this room?
+    text_ru: Телеграмму продиктовали отсюда в {telegram_time}. Кто сидел в этой комнате?
+    text_en: The telegram was dictated from here at {telegram_time}. Who was sitting in this room?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-SEC03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я слишком верила словам. Бумаги, Клара. Бумаги.
+    text_en: I trusted words too much. Papers, Clara. Papers.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MUS01-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Голос Тарна — живой, без хрипа. Скорость с первой попытки. Ну, почти с первой.
+    text_en: Tarn's voice — alive, not a crackle. The right speed first time. Well, nearly first.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MUS01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Мы с О." Он говорил о нём тепло. Почему же потом молчал тридцать лет?'
+    text_en: '''O. and I.'' He spoke of him warmly. So why thirty years of silence afterwards?'
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MUS01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: То писк, то бас. А метка на коробке была с самого начала.
+    text_en: Now a squeak, now a growl. And the mark on the box was there all along.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MUS02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Барабан повернулся и подал нужный валик.
+    text_en: The drum turned and brought the right cylinder.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MUS02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тарн молодой и смешливый. Помнит ли его таким Вероника?
+    text_en: Tarn, young and full of laughter. Does Veronica remember him like that?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MUS02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Год я знала. Спотыкалась на кольцах.
+    text_en: I knew the year. It was the rings I stumbled over.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MUS03-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Песенка доиграна, ящичек выехал. Я, оказывается, играю на пианоле. Одним пальцем.
+    text_en: The song is played through, the drawer slides out. It turns out I play the pianola. With one finger.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MUS03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Подарок для В. — ключ от детской. Когда Тарн его сюда положил?
+    text_en: A present for V. — the nursery key. When did Tarn put it here?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MUS03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Шкатулки пели верно. Сбивалась я.
+    text_en: The music boxes sang true. I was the one who stumbled.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-STUDY05-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кабинет Тарна пуст. "Полночь" и перфокарта.
+    text_en: Tarn's study is empty. Midnight and the punch card.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-STUDY05-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Крышка в основании совы — на ней гравировка.
+    text_en: The lid in the owl's base — there's an engraving on it.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-STUDY05-M-SIGNS
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Таблица знаков — в блокноте.
+    text_en: The table of signs is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-P26-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пластина — к смежной двери в кабинете Тарна.
+    text_en: The plate — for the connecting door in Tarn's study.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-SEC01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Корзина у стола секретаря.
+    text_en: The basket by the secretary's desk.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-SEC01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Копирка — на стол, под лампу.
+    text_en: The carbon — onto the desk, under the lamp.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-SEC03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Отметка на копии. Справочник телеграфа — в библиотеке.
+    text_en: The mark on the copy. The telegraph directory is in the library.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-SEC03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Счётчик на аппарате и книга Марты.
+    text_en: The meter on the telephone, and Martha's book.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-SEC03-M-LEDGER
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Страница из книги Марты — в блокноте.
+    text_en: The page from Martha's book is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-SEC02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сейф секретаря.
+    text_en: The secretary's safe.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-SEC02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Календарь, ежедневник и расписание на стене.
+    text_en: The calendar, the appointment book and the schedule on the wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MUS01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Салон. Фонограф без рукояти.
+    text_en: The music room. The phonograph without its crank.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MUS01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Коробка от валика на шкафу.
+    text_en: The cylinder's box on the cabinet.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MUS02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шкаф с валиками под фонографом.
+    text_en: The cylinder cabinet under the phonograph.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MUS02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Табличка у шкатулок.
+    text_en: The plate by the music boxes.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MUS02-M-PORTRAIT
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Портрет Тарна в галерее.
+    text_en: Tarn's portrait in the gallery.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MUS03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пианола в салоне.
+    text_en: The pianola in the music room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MUS03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Донца шкатулок в витрине.
+    text_en: The bases of the music boxes in the cabinet.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G34-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ключ — к детской в галерее.
+    text_en: The key — for the nursery off the gallery.
+    audio_ru: null
+    audio_en: null

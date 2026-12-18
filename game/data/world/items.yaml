@@ -59,12 +59,18 @@ items:
   - { id: IT-BLUEPRINT-FRAG, name_key: item.blueprint_frag, desc_key: item.blueprint_frag.desc,
       inspect: { asset: item_blueprint_frag, sides: 2 } }   # WORK-05 этап 3 → IDA-03, CASE-03; в зоне 6 не тратится (11.2 п. 12)
   - { id: IT-PUNCH-CARD, name_key: item.punch_card, desc_key: item.punch_card.desc,
-      inspect: { asset: item_punch_card, sides: 2 } }       # EV-IDA-CONF → акт IV, STUDY-05
+      inspect: { asset: item_punch_card, sides: 2 }, consumed_by: [PZ-STUDY-05] }   # EV-IDA-CONF → STUDY-05 (зона 8): остаётся в «Полночи»
   - { id: IT-PHONO-CRANK, name_key: item.phono_crank, desc_key: item.phono_crank.desc,
-      inspect: { asset: item_phono_crank, sides: 2 } }      # EV-IDA-CONF → акт IV, MUS-01
+      inspect: { asset: item_phono_crank, sides: 2 }, consumed_by: [PZ-MUS-01] }    # EV-IDA-CONF → MUS-01 (зона 8): остаётся в фонографе
   # --- зона 7 (slice-07-spec v0.2, 8.1). Иконки — из 3D-моделей каркаса зоны 7 (программист 2, render_icons.sh);
   #   до рендера — предупреждение data_build (tools/zone7_data.py item_awaiting_render, slice_07.yaml items_new).
   - { id: IT-ANCHOR-KEY, name_key: item.anchor_key, desc_key: item.anchor_key.desc,
       inspect: { asset: item_anchor_key, sides: 2 }, consumed_by: [GT-P06] }   # WORK-04 → П06: остаётся в замке (shed_open)
   - { id: IT-HOOK-POLE, name_key: item.hook_pole, desc_key: item.hook_pole.desc,
       inspect: { asset: item_hook_pole, sides: 2 } }                          # PIER-02 → ARCH-01, акт VI MECH-02
+  # --- зона 8 (slice-08-spec v0.1, 8.1). Иконки — каркас зоны 8 (программист 2); до рендера — предупреждение
+  #   data_build (tools/zone8_data.py item_awaiting_render, slice_08.yaml items_new).
+  - { id: IT-KEY-PLATE, name_key: item.key_plate, desc_key: item.key_plate.desc,
+      inspect: { asset: item_key_plate, sides: 2 }, consumed_by: [GT-P26] }        # STUDY-05 → П26: остаётся в смежной двери
+  - { id: IT-NURSERY-KEY, name_key: item.nursery_key, desc_key: item.nursery_key.desc,
+      inspect: { asset: item_nursery_key, sides: 2 }, consumed_by: [GT-P28] }      # MUS-03 → П28: остаётся в двери детской

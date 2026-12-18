@@ -24,7 +24,7 @@ slice:
     - { id: GT-P06, by: IT-ANCHOR-KEY, at: HS-PIER-SHED, opens: [VP-PIER-1, VP-SHED-1] }   # ключ остаётся в замке
     - { id: GT-P30, by: PZ-ARCH-01, opens: [VP-GAL-1, VP-ARCH-1] }                        # люк, лестница опущена
   forks:
-    - { id: F-IV-1, any_of: [PZ-ARCH-04, PZ-SEC-02], closes_in: SLICE-09 }
+    - { id: F-IV-1, any_of: [PZ-ARCH-04, PZ-SEC-02], closes_in: SLICE-08 }   # решение 71.5: архив ночью закрыт
     # Ф-IV-2: табличка «Полночи» (HS-STUDY-MIDNIGHT) или механизм часов холла (HS-HALL-CLOCK) → CL-PATENT-NO
     - { id: F-IV-2, any_of: [seen.z7_plate_study, seen.z7_plate_hall], gives: CL-PATENT-NO }
   boundary_doors: [HS-GAL-NURSDOOR, HS-CONS-OUTDOOR, HS-LIV-SALON, HS-KIT-CELLAR]

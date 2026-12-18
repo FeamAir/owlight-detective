@@ -18,7 +18,6 @@ strings:
   room.bil:              { ru: "Бильярдная", en: "Billiard room" }
   room.pantry:           { ru: "Кладовая", en: "Pantry" }
   room.sec:              { ru: "Кабинет секретаря", en: "Secretary's office" }
-  room.salon:            { ru: "Музыкальный салон", en: "Music room" }
   room.orangery:         { ru: "Оранжерея", en: "Orangery" }
   debug.sp.zone2_hall:   { ru: "Зона 2: холл (с ключом)", en: "Zone 2: hall (with the key)" }
   debug.sp.zone2_study:  { ru: "Зона 2: кабинет открыт", en: "Zone 2: study open" }

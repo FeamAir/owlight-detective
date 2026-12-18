@@ -1,11 +1,12 @@
 extends SceneTree
-## Zone 7 smoke run (slice-07-spec v0.2, decision 55): the real screens of day two before supper, to «Конец зоны 7»,
-## on every level. From a save made at the end of zone 6 (slice_07.yaml debug test_starts z7_enter): «Продолжить» →
+## Zone 7 smoke run (slice-07-spec v0.2, decision 55): the real screens of day two before supper, to the supper of day
+## 2 (the entry of zone 8; «Конец зоны 7» only in a build without zone 8), on every level.
+## From a save made at the end of zone 6 (slice_07.yaml debug test_starts z7_enter): «Продолжить» →
 ## the library: Ida takes the tray (DLG-Z7-001…003) → the hall at four (DLG-Z7-004) → a maker's plate (Ф-IV-2) → the
 ## workshop: the drive drawing and the doorman (WORK-04, the anchor key) → the jetty: the boathouse (П06) → the hoist
 ## (PIER-02, the hooked pole), the corner of the coat (PIER-03) → the gallery: the hatch (ARCH-01, П30) → the archive:
 ## the chest (ARCH-02), the skylight (ARCH-03) → Ida's room: the fragment stays with her (EV-FRAG-IDA) → the gallery:
-## Martha's bell (SUPPER2) → «Конец зоны 7».
+## Martha's bell (SUPPER2) → the supper of day 2 → zone 8.
 ## The branches by level:
 ##   normal — the plate in the hall clock; every bonus and the fork (PIER-04, ARCH-04, ARCH-05 at the fountain): supper without a card;
 ##   easy   — the plate on Midnight (Felix in the study); no bonus: the confirm card, «Остаться», Martha rings again;
@@ -627,13 +628,18 @@ func _zone7(lvl: String) -> void:
 		if card != null:
 			_press(card, _g.t("UI-END7-06"))      # «Ужинать»
 	await create_timer(1.6).timeout
-	var end: Node = main._screen
-	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen7", "«Конец зоны 7»")
-	await _shot("end7")
+	await _skip_scenes(ex)
+	await create_timer(1.0).timeout
+	# decision 55: no «Конец зоны 7» screen — the supper of day 2 over its frame, then the dining room of zone 8
+	_expect(main._screen == ex and Zone8.in_zone(_g.state) and _g.state.vp == "VP-DIN-1",
+		"the supper of day 2 → zone 8, the dining room (%s)" % _g.state.vp)
+	_expect(_heard("DLG-Z8-001") and not _g.state.has(Zone8.ENTRY_UNSEEN), "«Восемь…» (DLG-Z8-001)")
+	await _shot("zone8_entry")
 	var stats := Zone7.end_stats(_g.state)
 	var want: int = {"normal": 9, "easy": 6, "hard": 8}[lvl]
 	_expect(stats["puzzles"] == want and stats["puzzles_total"] == 9, "puzzles %s (want %d)" % [str(stats), want])
-	_expect(_g.load_game() and _g.state.has("ev." + Zone7.END) and _g.state.slice_ended, "the save after the end")
+	_expect(_g.load_game() and _g.state.has("ev." + Zone7.END) and not _g.state.slice_ended and Zone8.in_zone(_g.state),
+		"the save after the end of zone 7 is in zone 8")
 
 
 func _confirm_card(ex: Node) -> Node:

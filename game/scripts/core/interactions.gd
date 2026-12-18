@@ -31,6 +31,8 @@ static func apply_effects(st: GameState, eff: Dictionary, res: Dictionary) -> vo
 	if not li.is_empty() and st.cond_ok(li.get("when")):
 		base = li.get("line")
 	_add_line(res, by_level.get(st.difficulty, base))
+	for ln in eff.get("lines_by_level", {}).get(st.difficulty, []):   # zone 8: a level's own extra lines (DLG-SEC-010B)
+		_add_line(res, ln)
 	for ln in eff.get("lines", []):
 		_add_line(res, ln)
 	var once: Variant = eff.get("line_once")
@@ -295,6 +297,11 @@ static func _boundary(st: GameState, hs_id: String, res: Dictionary) -> void:
 ## Tap on a transition mark.
 static func use_exit(st: GameState, ex: Dictionary) -> Dictionary:
 	var res := _result()
+	if exit_closed(st, ex):
+		# zone 8 (slice-08-spec 1.3, night_closed): a passage shut for the night for a reason in the world — its line
+		res["kind"] = "locked"
+		_add_line(res, ex["closed"].get("line"))
+		return res
 	var gate: Variant = ex.get("gate")
 	if gate != null and not st.gate_open(gate) and ex.get("on_locked", {}).has("door"):
 		# zone 2 (viewpoints.yaml exit on_locked.door): the study door with the key (П18) — DLG-CORR-003, the key is used up,
@@ -495,9 +502,16 @@ static func exits_of(st: GameState, vp_id: String) -> Array:
 		if not st.cond_ok(ex.get("only_if")):
 			continue                       # zone 5: a mark that leads elsewhere now (GARD-1 → the workshop yard)
 		var e: Dictionary = ex.duplicate()
-		e["locked"] = ex.get("gate") != null and not st.gate_open(ex["gate"])
+		e["locked"] = (ex.get("gate") != null and not st.gate_open(ex["gate"])) or exit_closed(st, ex)
 		out.append(e)
 	return out
+
+
+## Zone 8 (slice-08-spec 1.3): an exit `closed: {when, line}` is shut while `when` holds (the front door, the hatch,
+## Ida's door for the night) — the mark stays, a tap says why; the map route does not lead through it.
+static func exit_closed(st: GameState, ex: Dictionary) -> bool:
+	var c: Variant = ex.get("closed")
+	return typeof(c) == TYPE_DICTIONARY and st != null and st.cond_ok(c.get("when"))
 
 
 ## A thing of the world is taken (the pick-up card «Взять»): into the bag, gone from the world (taken.<IT> hides its

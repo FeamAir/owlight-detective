@@ -71,6 +71,8 @@ npcs:
       #   в комнате Иды до первого выхода Клары (Zone6.on_exit, DLG-IDAM6-010) → на кухне до конца зоны
       # зона 7 (slice-07-spec 7.1, 2.2 п. 10): после сцены с фрагментом и PIER-03 — в галерее с колокольчиком
       #   (разговор без выбора SUPPER2 открывает Zone7 на входе в галерею); до того — на кухне (kitchen6)
+      # зона 8 (slice-08-spec 7.1): после ужина — на кухне до конца зоны (темы night, felix — необязательны)
+      - { id: kitchen8, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-ZONE8-ENTER }
       - { id: gal7, anchor: NPC-GAL-MARTHA-BELL, dialog: SUPPER2, when: [ev.EV-FRAG-IDA, solved.PZ-PIER-03] }
       - { id: hall6, anchor: NPC-HALL-MARTHA-KEYS, dialog: AFTN, when: [ev.EV-ZONE6-ENTER, {not_flag: line.DLG-AFTN-005}] }
       - { id: gal6, anchor: NPC-GAL-MARTHA, dialog: P25, when: [ev.EV-ZONE6-ENTER, {not_flag: gate.GT-P25}] }
@@ -156,6 +158,8 @@ npcs:
     figure: fig_doctor
     placements:
       # зона 5 (slice-05-spec 7.1): утром снова в кресле гостиной, прежние темы; приветствие дня 2 — DLG-CORD-003
+      # зона 8 (slice-08-spec 7.1): после ужина дня 2 — снова у камина (CORD8, необязательно)
+      - { id: cord_liv8, anchor: NPC-LIV-CORD, dialog: CORD8, when: ev.EV-ZONE8-ENTER }
       - { id: cord_liv5, anchor: NPC-LIV-CORD, dialog: LIVCORD, when: ev.EV-ZONE5-ENTER }
       - { id: cord_liv, anchor: NPC-LIV-CORD, dialog: LIVCORD,
           when: { all: [ ev.EV-AFTER-SUPPER, { not: { all: [ solved.PZ-CASE-02, solved.PZ-MAZE-01 ] } } ] } }
@@ -283,6 +287,10 @@ dialogs:
       - { id: MARTHA.chapel, label: topic.martha.chapel, when: [ev.EV-ZONE5-ENTER, seen.hs.HS-MAZE-CHAPEL],
           lines: [DLG-KIT-310, DLG-KIT-311, DLG-KIT-312] }
       - { id: MARTHA.lunch, label: topic.martha.lunch, when: ev.EV-ZONE5-ENTER, lines: [DLG-KIT-320] }
+      # --- зона 8 (slice-08-spec 7.1; тексты 5.2): вечер дня 2, необязательны
+      - { id: MARTHA.night, label: topic.martha.night, when: ev.EV-ZONE8-ENTER,
+          lines: [DLG-KIT-Z8-001, DLG-KIT-Z8-002, DLG-KIT-Z8-003] }
+      - { id: MARTHA.felix, label: topic.martha.felix, when: ev.EV-ZONE8-ENTER, lines: [DLG-KIT-Z8-010, DLG-KIT-Z8-011] }
     carried_from: [GATE, PORCH]
     farewell: { label: topic.martha.bye, lines: [ { line: DLG-KIT-090 } ] }
 
@@ -403,6 +411,14 @@ dialogs:
       - { id: CORD.weight, label: topic.cord.weight, when: ev.EV-P23, lines: [DLG-CORD-030, DLG-CORD-032] }
       - { id: CORD.night, label: topic.cord.night, when: solved.PZ-CONS-02, lines: [DLG-CORD-040, DLG-CORD-041, DLG-CORD-042] }
     farewell: { label: topic.cord.bye, lines: [ { line: DLG-CORD-090 } ] }
+
+  # --- зона 8 (slice-08-spec 7.1; тексты 5.1): доктор у камина после ужина дня 2. Ни одна загадка не требует темы.
+  - id: CORD8
+    participants: [DOCTOR, CLARA]
+    intro: [DLG-CORD8-001]
+    topics:
+      - { id: CORD8.salon, label: topic.cord8.salon, lines: [DLG-CORD8-010, DLG-CORD8-011, DLG-CORD8-012] }
+    farewell: { label: topic.cord.bye, lines: [ { line: DLG-CORD8-090 } ] }
 
   - id: END4                           # Марта в холле: «Пора спать» → кадры «Ночь 1» → конец зоны 4
     participants: [MARTHA, CLARA]

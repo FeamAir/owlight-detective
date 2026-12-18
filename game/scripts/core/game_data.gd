@@ -143,7 +143,7 @@ func ui(key: String, lang: String, params: Dictionary = {}) -> String:
 			if lang != "ru":
 				text = "[%s] " % lang.to_upper()
 		text += str(v)
-	return fill(fill(text, params), zone_text_params())
+	return _lang_fill(fill(fill(text, params), zone_text_params()), lang)
 
 
 ## Line text in the language. Missing EN → RU with "[EN]" mark; missing RU → [TEXT NEEDED: id].
@@ -163,7 +163,16 @@ func line_text(id: String, lang: String, params: Dictionary = {}) -> String:
 		mark = "[%s] " % lang.to_upper()
 	if text == null:
 		return "[TEXT NEEDED: %s]" % id
-	return mark + fill(fill(str(text), params), zone_text_params())
+	return mark + _lang_fill(fill(fill(str(text), params), zone_text_params()), lang)
+
+
+## Zone 8: a param whose words are in the language of the text — Tarn's order of the boxes ({song_order},
+## DLG-TARN-1893-003, the card CL-SONG-ORDER), by name or by what they are (slice-08-texts 12.1).
+func _lang_fill(text: String, lang: String) -> String:
+	if text.contains("{song_order}") and text_level != "" and raw.has("slice8"):
+		text = text.replace("{song_order}", Zone8.song_order(self, text_level,
+			func(k: String, pp: Dictionary) -> String: return ui(k, lang, pp)))
+	return text
 
 
 static func fill(text: String, params: Dictionary) -> String:
@@ -190,6 +199,8 @@ func zone_text_params() -> Dictionary:
 			_text_params[key].merge(Zone4.text_params(self, text_level))
 		if raw.has("slice7"):                 # zone 7: the years of the tower photographs (slice-07-spec 10.1, ARCH-05)
 			_text_params[key].merge(Zone7.text_params(self, text_level))
+		if raw.has("slice8"):                 # zone 8: the carbon, the telephone, the letters (slice-08-spec 10.1)
+			_text_params[key].merge(Zone8.text_params(self, text_level))
 	return _text_params[key]
 
 

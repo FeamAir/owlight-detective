@@ -13,6 +13,7 @@ signal zone4_finished              # zone 4: Martha in the hall, «Пора сп
 signal zone5_finished              # zone 5: Martha in the hall at noon, lunch → «Конец зоны 5» (main.gd)
 signal zone6_finished              # zone 6: Ida's confession in the library → «Конец зоны 6» (main.gd)
 signal zone7_finished              # zone 7: Martha's bell in the gallery → «Конец зоны 7» (main.gd)
+signal zone8_finished              # zone 8: the nursery door with the key → «Конец зоны 8» (main.gd)
 
 const FADE := 0.35
 const GOAL_PLATE_S := 4.0
@@ -430,6 +431,7 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	var view := Interactions.entry_view(Game.state, from_vp, vp_id, first)
 	var enter_lines := Interactions.enter_viewpoint(Game.state, vp_id)
 	enter_lines.append_array(Zone7.on_enter(Game.state, vp_id))   # zone 7: «Четыре» — the first time in the hall
+	enter_lines.append_array(Zone8.on_enter(Game.state, vp_id))   # zone 8: «Кабинет пуст»; the doctor heard the salon
 	lines = Zone6.on_exit(Game.state, from_vp, vp_id) + lines    # zone 6: Martha stays to finish Ida's room (DLG-IDAM6-010)
 	NpcLogic.refresh(Game.state)          # people move only while the screen is faded (spec 14.3)
 	_anim_figs.clear()
@@ -495,6 +497,11 @@ func _on_tapped(p: Dictionary) -> void:
 		res = Interactions.use_exit(Game.state, ex)
 	elif p["type"] == "hotspot":
 		_tutorial_event("hotspot")
+		if str(p["id"]) == "HS-GAL-NURSDOOR" and Zone8.in_zone(Game.state):
+			var nd := Zone8.nursery_door(Game.state)    # zone 8 (spec 7.3): П28 with the key, then the end
+			if nd["handled"]:
+				_nursery(nd)
+				return
 		res = Interactions.tap_hotspot(Game.state, p["id"])
 	else:
 		return
@@ -747,7 +754,7 @@ func open_puzzle(pz: String) -> void:
 		"clockwork":
 			scr = ClockworkScreen.new().setup(pz)
 		"board":
-			if int(node.get("zone", 0)) in [4, 6]:
+			if int(node.get("zone", 0)) in [4, 6, 8]:     # zone 8: SEC-03 «Телеграмма в 22:40» (slice-08-spec 6.4)
 				scr = Zone4PuzzleScreen.new().setup(pz)     # CASE-02 / CASE-03: Clara's report (slice-04-spec 6.8)
 			else:
 				scr = BoardScreen.new().setup(pz)
@@ -780,6 +787,9 @@ func open_puzzle(pz: String) -> void:
 		# zone 7 (slice-07-spec 6): the screens of zones 5–6 with the modes of zone 7
 		"drive", "hoist", "shed_search", "depth_chart", "hatch", "patent_chest", "skylight", "stove", "tower_door":
 			scr = Zone7PuzzleScreen.new().setup(pz)
+		# zone 8 (slice-08-spec 6): the screen of zone 5 with the modes of zone 8
+		"midnight_card", "carbon", "safe_rings", "phonograph", "cylinder_year", "pianola":
+			scr = Zone8PuzzleScreen.new().setup(pz)
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -804,6 +814,7 @@ func _on_solved(pz: String) -> void:
 		solved_line = by_level[Game.state.difficulty]      # zone 7 ARCH-05: the hard ending names the late photo
 	if solved_line != null:
 		lines.append(solved_line)
+	lines.append_array(Zone8.solved_lines(Game.state, pz))   # zone 8: SEC-03 — «В 22:40…», «…не сходится»
 	var thought := SolveFlow.thought_line(node, Game.state)
 	if thought != "":
 		lines.append(thought)
@@ -818,6 +829,13 @@ func _on_solved(pz: String) -> void:
 	var asl: Dictionary = node.get("after_solved_line", {})
 	if not asl.is_empty() and Game.state.difficulty in Array(asl.get("levels", [])) and Game.state.has(str(asl.get("when", ""))):
 		lines.append(str(asl["line"]))     # CASE-01, normal: the bell card was tried in S4 (FB-CASE01-N2)
+	var voice := Zone8.solved_scene(Game.state, pz)
+	if not voice.is_empty():
+		# zone 8 (spec 6.5, 6.6): Tarn's voice on the cylinder — a scene without choices, then Clara's line
+		_set_targets(Game.state.vp)
+		Game.autosave()
+		Game.state_changed.emit()
+		await _play_scene(voice, true)
 	var to: Variant = fl.get("goto")
 	if to != null and str(to) != Game.state.vp and not Game.data.viewpoint(str(to)).is_empty():
 		# the door opened — Clara walks straight in (5.7.1); the first-entry line plays there
@@ -1872,10 +1890,13 @@ func _end_zone7() -> void:
 	_open(ov)
 
 
-## «Конец зоны 7».
+## «Конец зоны 7» — or, with zone 8 in the data (decision 55), straight into the supper of day 2.
 func finish_zone7() -> void:
 	_busy = true
 	Zone7.finish_zone(Game.state)
+	if Zone8.available(Game.data):
+		await enter_zone8()
+		return
 	var tw := create_tween()
 	tw.tween_interval(0.6)
 	tw.tween_property(_fade, "color:a", 1.0, 0.6)
@@ -1883,3 +1904,100 @@ func finish_zone7() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone7_finished.emit()
+
+
+# ------------------------------------------------------------ zone 8: the entry and the nursery door (slice-08-spec 2.1, 7.3)
+
+## After Martha's bell of zone 7 (or a save from the «Конец зоны 7» screen): the supper of day 2 over its frame
+## (DLG-SUPPER3-*), then the dining room, the hall clock strikes eight (DLG-Z8-001/002), G-29 / G-30; autosave.
+func enter_zone8() -> void:
+	_busy = true
+	var en := Zone8.enter(Game.state)
+	Game.autosave()
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	if not Array(en["scene"]).is_empty():
+		interrupt_line()
+		_sub_queue.clear()
+		scene = ScenePlayer.new().setup_frames([{"frame": en["frame"], "lines": en["scene"]}], true)
+		_open(scene)
+		create_tween().tween_property(_fade, "color:a", 0.0, 0.6)
+		await scene.finished
+		_fade.color.a = 1.0
+		scene = null
+	_busy = false
+	if str(en.get("sound", "")) != "":
+		Audio.play(str(en["sound"]))
+	Zone8.entry_seen(Game.state)
+	_check_goals()
+	await _move_to(str(en["to"]), en["lines"])
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## The nursery door in zone 8: the key turns (П28, it stays in the lock); the end when SEC-03 and Ф-IV-1 are closed,
+## else Clara's thought on what is left.
+func _nursery(nd: Dictionary) -> void:
+	for g in nd["given"]:
+		_toast_given(g)
+	_set_targets(Game.state.vp)
+	Game.autosave()
+	Game.state_changed.emit()
+	if nd["end"]:
+		_end_zone8()
+		return
+	say(nd["lines"], "HS-GAL-NURSDOOR")
+
+
+## A bonus left (the safe when ARCH-04 was solved in zone 7) → the confirm card (UI-END8-05…07); «Остаться» — the
+## door stays unlocked, the next tap asks again.
+func _end_zone8() -> void:
+	var u := Zone8.end_unsolved(Game.state)
+	if u["all_done"]:
+		finish_zone8()
+		return
+	var ov := Overlay.new()
+	ov.add_child(UiKit.dim_layer(0.6))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.paper_box())
+	card.anchor_left = 0.2; card.anchor_right = 0.8; card.anchor_top = 0.2
+	ov.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(UiKit.label(Game.t("UI-END8-05"), UiKit.FONT_SUB, UiKit.INK))
+	if not u["rooms"].is_empty():
+		var zones: Array = u["rooms"].map(func(z: String) -> String: return Game.t("end.zone." + z))
+		v.add_child(UiKit.label(Game.t("UI-END4-06") + " " + ", ".join(zones), UiKit.FONT_UI, UiKit.WALNUT))
+	var row := HBoxContainer.new()
+	var stay := UiKit.button(Game.t("UI-END8-07"), 260)
+	stay.pressed.connect(func() -> void:
+		Game.autosave()
+		ov.close())
+	row.add_child(stay)
+	var go := UiKit.button(Game.t("UI-END8-06"), 300, true)
+	go.pressed.connect(func() -> void:
+		ov.close()
+		finish_zone8())
+	row.add_child(go)
+	v.add_child(row)
+	_open(ov)
+
+
+## In the nursery it is dark, the clock strikes ten (DLG-END8-001…003) → «Конец зоны 8».
+func finish_zone8() -> void:
+	_busy = true
+	var cfg := Zone8.end_cfg(Game.data)
+	if str(cfg.get("sound", "")) != "":
+		Audio.play(str(cfg["sound"]))
+	var lines: Array = cfg.get("lines", [])
+	if not lines.is_empty():
+		await _play_scene(lines, true)
+	Zone8.finish_zone(Game.state)
+	var tw := create_tween()
+	tw.tween_interval(0.6)
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone8_finished.emit()

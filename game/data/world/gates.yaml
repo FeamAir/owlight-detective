@@ -11,9 +11,9 @@ gates:
   - { id: GT-P21, kind: event,  by: EV-P21,       opens: [VP-HALL-1, VP-GAL-1] }   # лестница — разрешение Вероники (зона 3: вход наверх)
   - { id: GT-P11, kind: event,  by: PZ-CONS-01,   opens: [VP-LIV-1, VP-CONS-1] }   # оранжерея: разбухшая дверь (зона 4, CONS-01)
   - { id: GT-P16, kind: event,  by: EV-EVENING-1, opens: [VP-DIN-1, VP-BIL-1] }   # бильярдная: граница зоны 2, открыта с вечера (зона 3)
-  - { id: GT-P17, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # музыкальный салон — граница зоны
+  - { id: GT-P17, kind: event,  by: EV-ZONE8-ENTER, opens: [VP-LIV-1, VP-MUS-1] }   # зона 8: салон из гостиной открыт (до неё — граница)
   - { id: GT-P24, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # погреб
-  - { id: GT-P26, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # кабинет ↔ кабинет секретаря
+  - { id: GT-P26, kind: item,   by: IT-KEY-PLATE, opens: [VP-STUDY-1, VP-SEC-1], consumes: true }   # зона 8: пластина (STUDY-05) остаётся в скважине
   - { id: GT-P27, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # кабинет секретаря из коридора
   - { id: GT-PANTRY, kind: event, by: EV-ACT2, opens: [], outside_slice: true }   # людская/кладовая
   # зона 3 (slice-03-spec 11.1): комната Юлиана — ключ, брошенный в сцене П22 (тратится на двери)
@@ -26,5 +26,5 @@ gates:
   - { id: GT-P09, kind: event,  by: PZ-CHAP-01,     opens: [VP-MAZE-C, VP-CHAP-1] }
   # zone 6 (slice-06-spec 3.2, 11.1): Martha opens Ida's room with her key (EV-P25); the door stays open to the end
   - { id: GT-P25, kind: event,  by: EV-P25,         opens: [VP-GAL-1, VP-IDA-1] }
-  - { id: GT-P28, kind: item,   by: IT-NURSERY-KEY, opens: [], outside_slice: true }   # детская — акт IV
+  - { id: GT-P28, kind: item,   by: IT-NURSERY-KEY, opens: [], consumes: true }   # зона 8: ключ остаётся в замке; внутри — зона 9
   - { id: GT-P30, kind: event,  by: PZ-ARCH-01,     opens: [VP-GAL-1, VP-ARCH-1] }   # зона 7: люк в мансарду — шест (ARCH-01)

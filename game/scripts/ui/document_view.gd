@@ -88,6 +88,8 @@ static func doc_text(id: String) -> String:
 		out = Zone6.facts_text(Game.data, lvl, id, _tr)
 	elif str(d.get("builder", "")) in ["shed_inventory", "maker_plate", "ida_gearcards"]:   # zone 7: from values
 		out = Zone7.doc_text(Game.data, lvl, id, _tr)
+	elif str(d.get("builder", "")) in ["sec_calendar", "sec_schedule", "sec_carbon", "lib_handbook", "mus_boxes"]:
+		out = Zone8.doc_text(Game.data, lvl, id, _tr)   # zone 8: from values (slice-08-spec 6.2–6.7)
 	elif str(d.get("builder", "")) == "maze_legend": # zone 4: Tarn's key to the garden signs — its text layer (QA К1)
 		out = "\n".join(MazeLegendView.text_lines(Game.data, lvl, _tr))
 	elif d.has("text_by_level_keys"):                 # zone 3: a key per level (the lid note of the gallery box)
@@ -147,6 +149,10 @@ func _ready() -> void:
 	# (slice-04-texts doc.garden.book, QA К1)
 	if doc_id != "" and (str(Game.data.document(doc_id).get("builder", "")) == "maze_legend" or doc_id == "DOC-GARDEN-BOOK"):
 		v.add_child(MazeLegendView.new().setup(Game.state.difficulty if Game.state else "hard", UiKit.INK, false))
+	# zone 8: the calendar's inks and the boxes' hammers are a picture (the text stays below for the calendar)
+	var z8b := str(Game.data.document(doc_id).get("builder", "")) if doc_id != "" else ""
+	if Zone8DocPicture.handles(z8b):
+		v.add_child(Zone8DocPicture.new().setup(z8b, Game.state.difficulty if Game.state else "hard"))
 	if picture != "" and Game.data.texture("cu", picture) != null:
 		var pic := TextureRect.new()
 		pic.name = "Picture"
@@ -156,7 +162,10 @@ func _ready() -> void:
 		pic.custom_minimum_size = Vector2(0, 240)
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.add_child(pic)
-	var body := UiKit.label(doc_text(doc_id) if doc_id != "" else extra_text, UiKit.FONT_SUB + 2, UiKit.INK)
+	var body_text := doc_text(doc_id) if doc_id != "" else extra_text
+	if z8b == "sec_calendar":
+		body_text = ""                                 # the drawn page is the calendar; its text is for tests
+	var body := UiKit.label(body_text, UiKit.FONT_SUB + 2, UiKit.INK)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(body)
 	# the line strip sits in the bottom row (explore_screen, QA zone 6 r2 Н-4), now below the paper: a little air

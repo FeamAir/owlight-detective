@@ -35,8 +35,8 @@ static func path(data: GameData, from: String, to: String, st: GameState = null)
 static func neighbours(data: GameData, vp: String, st: GameState = null) -> Array:
 	var out: Array = []
 	for ex in data.viewpoint(vp).get("exits", []):
-		if st != null and not st.cond_ok(ex.get("only_if")):
-			continue
+		if st != null and (not st.cond_ok(ex.get("only_if")) or Interactions.exit_closed(st, ex)):
+			continue                       # zone 8: shut for the night (exit closed)
 		out.append(str(ex.get("to", "")))
 	var ho: Dictionary = data.slice().get("handoff", {})
 	for hid in data.viewpoint(vp).get("hotspots", []):
@@ -44,15 +44,19 @@ static func neighbours(data: GameData, vp: String, st: GameState = null) -> Arra
 		if str(ho.get("trigger", {}).get("tap", "")) == hid and ho.get("after", {}).has("to"):
 			out.append(str(ho["after"]["to"]))
 		for stt in act.get("states", []):
-			if stt.get("kind") == "move" and stt.has("to") and (st == null or st.cond_ok(stt.get("when"))):
+			if st != null and not st.cond_ok(stt.get("when")):
+				continue
+			if stt.get("kind") == "move" and stt.has("to"):
 				out.append(str(stt["to"]))
+			if st != null:
+				break                      # the first state that holds is what a tap does (zone 8: the terrace at night)
 	return out
 
 
 ## The exit of `from` that leads to `to` ({} if none).
 static func exit_between(data: GameData, from: String, to: String, st: GameState = null) -> Dictionary:
 	for ex in data.viewpoint(from).get("exits", []):
-		if str(ex.get("to", "")) == to and (st == null or st.cond_ok(ex.get("only_if"))):
+		if str(ex.get("to", "")) == to and (st == null or (st.cond_ok(ex.get("only_if")) and not Interactions.exit_closed(st, ex))):
 			return ex
 	return {}
 

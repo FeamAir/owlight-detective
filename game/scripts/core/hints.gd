@@ -18,6 +18,8 @@ static func wait_seconds(st: GameState, precise: bool) -> float:
 ## Front of the slice graph (каркас 3.5 п.1–3), in priority order:
 ## the puzzle the player touched last and left → mandatory puzzles in data order → others → slice end.
 static func front(st: GameState) -> Array:
+	if Zone8.in_zone(st):
+		return _front_zone8(st)
 	if Zone7.in_zone(st):
 		return _front_zone7(st)
 	if Zone6.in_zone(st):
@@ -266,6 +268,48 @@ static func _front_zone7(st: GameState) -> Array:
 	return out
 
 
+## Zone 8 (slice-08-spec 8.3): the mandatory puzzles that can be played now, then the ones still waiting; the safe
+## only while it closes Ф-IV-1 (a bonus is not led to); the nursery door at the end.
+static func _front_zone8(st: GameState) -> Array:
+	var ready: Array = []
+	var later: Array = []
+	for id in ["PZ-STUDY-05", "PZ-SEC-01", "PZ-SEC-02", "PZ-SEC-03", "PZ-MUS-01", "PZ-MUS-02", "PZ-MUS-03"]:
+		if st.is_solved(id):
+			continue
+		if id == "PZ-SEC-02" and (Zone8.is_bonus(st, id) or not Zone8._missing(st, "F-IV-1")):
+			continue
+		if st.requirements_met(st.data.node(id)):
+			ready.append(id)
+		else:
+			later.append(id)
+	var out: Array = ready + later
+	if out.is_empty() and not st.has("ev." + Zone8.END):
+		out.append(Zone8.END)
+	var lp := st.last_puzzle
+	if lp != "" and out.has(lp) and not st.is_solved(lp) and st.requirements_met(st.data.node(lp)):
+		out.erase(lp)
+		out.push_front(lp)
+	return out
+
+
+## Zone 8: the «-M» line of a step that cannot be played yet ("" — its own lines): the hall dial / the signs for
+## Midnight, Martha's book for the telephone, the portrait for the cylinder (spec 8.3).
+static func missing_line_z8(st: GameState, id: String) -> String:
+	var nav: Dictionary = st.data.node(id).get("nav", {})
+	match id:
+		"PZ-STUDY-05":
+			for c in ["CL-HALL-DIAL", "CL-SIGNS-1", "CL-SIGNS-2"]:
+				if not st.clues.has(c):
+					return str(nav.get("missing", ""))
+		"PZ-SEC-03":
+			if not st.documents.has("DOC-MARTHA-LEDGER"):
+				return str(nav.get("missing", ""))
+		"PZ-MUS-02":
+			if not st.snapshots.has("SNAP-GAL-TARN"):
+				return str(nav.get("missing", ""))
+	return ""
+
+
 ## Zone 7: the «-M» line of a step that cannot be played yet ("" — its own lines): the pole for the hatch, a plate for
 ## the chest, the boathouse before the supper (spec 8.3).
 static func missing_line_z7(st: GameState, id: String) -> String:
@@ -378,7 +422,11 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 		else:
 			stage = "precise"
 	var tn := st.data.node(target)
-	if Zone7.in_zone(st):
+	if Zone8.in_zone(st):
+		var m8 := missing_line_z8(st, target)
+		if m8 != "":
+			return {"target": target, "stage": "missing", "line": m8}
+	elif Zone7.in_zone(st):
 		var m7 := missing_line_z7(st, target)
 		if m7 != "":
 			return {"target": target, "stage": "missing", "line": m7}

@@ -119,7 +119,8 @@ viewpoints:
     entry_from: {VP-LIV-1: {yaw: 60}, VP-DIN-1: {yaw: 240}, VP-CORR-1: {yaw: 300}, VP-ALLEY-1: {yaw: 0}}
     interior: true
     exits:
-      - { to: VP-ALLEY-1, yaw: 180, pitch: -24, icon: outdoor, label_key: exit.outside }
+      - { to: VP-ALLEY-1, yaw: 180, pitch: -24, icon: outdoor, label_key: exit.outside,
+          closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-HALL-Z8-DOOR } }   # zone 8 (slice-08-spec 1.3): Martha locked it for the night
       - { to: VP-LIV-1, yaw: 321.2, pitch: -24.2, icon: door, label_key: exit.to_living }
       - { to: VP-DIN-1, yaw: 273.8, pitch: -24.2, icon: door, label_key: exit.to_dining }
       - { to: VP-CORR-1, yaw: 100.1, pitch: -24.2, icon: door, label_key: exit.to_corr, bend: true }
@@ -144,6 +145,11 @@ viewpoints:
     exits:
       - { to: VP-CORR-1, yaw: 245, pitch: -24.2, icon: door, label_key: exit.to_corr }
       - { to: VP-STUDY-2, yaw: 34, pitch: -24, icon: door, label_key: exit.to_alcove }
+      # zone 8 (slice-08-spec 4.3, 6.1): the adjoining door (HS-STUDY-ADJDOOR until zone 8) — the key plate goes into
+      #   its flat keyhole (GT-P26, the plate stays: consumed_by, layer secdoor_open); without it — the zone-2 lines
+      - { to: VP-SEC-1, yaw: 295.5, pitch: -24, icon: door, label_key: exit.to_secretary, gate: GT-P26,
+          only_if: { flag: ev.EV-ZONE8-ENTER }, first_use_line: DLG-STUDY-Z8-020,
+          on_locked: { line: DLG-STUDY-011, lines: [DLG-STUDY-011B, DLG-STUDY-011C] } }
     # spec v2.1-B.1, запасной вариант (VP-STUDY-2 в арке алькова, 15.1/−49.45): стол, «Полночь», шкаф и смежная
     # дверь — отсюда; альков и сейф — с VP-STUDY-2. Терраса — с обеих точек (решение директора 11.12, заменяет 06.12):
     # отсюда HS-STUDY-TERRACE-1; с аллеи вход по-прежнему в арку алькова (VP-STUDY-2).
@@ -164,6 +170,9 @@ viewpoints:
     first_entry_line: DLG-LIV-001
     exits:
       - { to: VP-HALL-1, yaw: 286.1, pitch: -24.2, icon: door, label_key: exit.to_hall }
+      # zone 8 (slice-08-spec 4.3): the double door of the music room is no longer a boundary (GT-P17)
+      - { to: VP-MUS-1, yaw: 121.5, pitch: -24, icon: door, label_key: exit.to_salon, gate: GT-P17, only_if: { flag: ev.EV-ZONE8-ENTER },
+          first_use_line: DLG-LIV-Z8-SALON }
     # spec v2.1-B.1/B.5: одна точка на гостиную; альбом, рамка, салон, оранжерея — с VP-LIV-2 (убрана) сюда
     hotspots: [HS-LIV-FIREPLACE, HS-LIV-BOX, HS-LIV-MIRROR, HS-LIV-POKER, HS-LIV-BELLCORD,
                HS-LIV-ALBUM, HS-LIV-FRAME, HS-LIV-SALON, HS-LIV-ORANGERY, HS-POKER-AGAIN]
@@ -215,10 +224,12 @@ viewpoints:
       #   HS-GAL-IDADOOR (her voice, Martha's P25). The mark is raised into the doorway (as the doctor's door): on the
       #   floor it would sit in the label of the stairs mark (12° apart) and lose the touch rule
       - { to: VP-IDA-1, yaw: 139.2, pitch: -24.2, icon: door, label_key: exit.to_ida, gate: GT-P25, bend: true, mark: { dyaw: 0, dpitch: 11 },
-          only_if: { flag: gate.GT-P25 } }
+          only_if: { flag: gate.GT-P25 },
+          closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-IDADOOR-Z8 } }
       # zone 7 (slice-07-spec 4.3, 6.5): after ARCH-01 the hatch ladder is down (layer hatch_open) — up to the archive
       - { to: VP-ARCH-1, yaw: 85, pitch: -24.2, icon: stairs, label_key: exit.to_archive, gate: GT-P30, bend: true,
-          only_if: { flag: gate.GT-P30 } }
+          only_if: { flag: gate.GT-P30 },
+          closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-GAL-Z8-HATCH } }
     hotspots: [HS-GAL-WALL, HS-GAL-BOX, HS-GAL-TARN, HS-GAL-HATCH, HS-GAL-CUCKOO, HS-GAL-DOCDOOR, HS-GAL-IDADOOR,
                HS-GAL-NURSDOOR]
   - id: VP-JUL-1
@@ -386,3 +397,24 @@ viewpoints:
     exits:
       - { to: VP-GAL-1, yaw: 318.8, pitch: -24.2, icon: stairs, label_key: exit.to_gallery_down, bend: true }
     hotspots: [HS-ARCH-SKYLIGHT, HS-ARCH-PHOTOS, HS-ARCH-STOVE, HS-ARCH-CHEST]
+  # ---------------------------------------------------------------- зона 8 (slice-08-spec v0.2, 4.1–4.3, 5.1–5.2)
+  # Каркас и панорамы — программист 2 (отдельный файл каркаса зоны 8, после его текущей задачи); yaw/pitch ниже —
+  #   цели spec 5.x, render_panos.sh перепишет их по pano_anchors.yaml после рендера. Пока рендера нет — заглушки.
+  - id: VP-SEC-1
+    location: LOC-SEC
+    panorama: pan_sec_1_eve
+    entry_yaw: 0                         # heading 41° (стол); yaw = азимут − heading
+    interior: true
+    first_entry_lines: [DLG-SEC-001, DLG-SEC-002, DLG-SEC-003, DLG-SEC-004]   # 002 — Клара зажигает лампу (4.2 v0.2)
+    exits:
+      - { to: VP-STUDY-1, yaw: 124, pitch: -24, icon: door, label_key: exit.to_study_from_sec }
+    hotspots: [HS-SEC-DESK, HS-SEC-BASKET, HS-SEC-SCHEDULE, HS-SEC-SAFE, HS-SEC-CORRDOOR, HS-SEC-PHONE]
+  - id: VP-MUS-1
+    location: LOC-SALON
+    panorama: pan_mus_1_eve
+    entry_yaw: 0
+    interior: true
+    first_entry_lines: [DLG-MUS-001, DLG-MUS-002, DLG-MUS-003, DLG-MUS-004]
+    exits:
+      - { to: VP-LIV-1, yaw: 180, pitch: -24, icon: door, label_key: exit.to_living }
+    hotspots: [HS-MUS-PHONO, HS-MUS-PIANOLA, HS-MUS-BOXES]

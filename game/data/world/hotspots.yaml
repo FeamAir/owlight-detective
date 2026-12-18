@@ -299,6 +299,10 @@ hotspots:
         line: DLG-CORR-010
         lines: [DLG-CORR-010B, DLG-CORR-010C]
       states:
+      # zone 8 (slice-08-spec 7.1, texts 2): Felix has gone upstairs — dark under the door, not a rustle
+      - when: ev.EV-ZONE8-ENTER
+        kind: line
+        line: DLG-CORR-Z8-001
       # zone 7 (slice-07-spec 7.1): Felix sits in Tarn's study — nobody answers behind his own door
       - when: ev.EV-ZONE7-ENTER
         kind: locked
@@ -322,6 +326,14 @@ hotspots:
       kind: puzzle
       puzzle: PZ-STUDY-02
       states:
+      # zone 8 (slice-08-spec 6.1): the study is empty — the card goes into the slot in her back (PZ-STUDY-05); after
+      #   it the ring stays up and the lid open (midnight_ring_up): Clara looks at the engraving again
+      - when: [ev.EV-ZONE8-ENTER, solved.PZ-STUDY-05]
+        kind: line
+        line: DLG-STUDY-Z8-005
+      - when: ev.EV-ZONE8-ENTER
+        kind: puzzle
+        puzzle: PZ-STUDY-05
       # zone 7 (slice-07-spec 6.6, 7.1; texts 1.1): Felix at Tarn's desk — the maker's plate may be read (CL-PATENT-NO),
       #   the punched card stays in the bag: «Не при нём» (DLG-STUDY-Z7) when Clara has it
       - when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}, has.IT-PUNCH-CARD]
@@ -458,6 +470,10 @@ hotspots:
       line: DLG-STUDY-016
       to: VP-ALLEY-1
       states:
+      # zone 8 (slice-08-spec 1.3): the shutters are closed outside for the night (night_closed)
+      - when: {flag: ev.EV-ZONE8-ENTER}
+        kind: line
+        line: DLG-STUDY-Z8-TERRACE
       - when: {flag: gate.GT-P19}
         kind: move
         to: VP-ALLEY-1
@@ -473,6 +489,7 @@ hotspots:
     vp: VP-STUDY-1                         # v2.1-B.5 (север)
     pos: { yaw: 295.5, pitch: -4, size_deg: 9.7 }
     badge: keyhole                         # spec 1.3: «скважина»
+    only_if: {not_flag: ev.EV-ZONE8-ENTER}  # zone 8: the door is the exit STUDY-1 → SEC-1 (GT-P26, viewpoints.yaml)
     action: {kind: locked, gate: GT-P26, line: DLG-STUDY-011, lines: [DLG-STUDY-011B, DLG-STUDY-011C]}
   - id: HS-STUDY-BOOKCASE
     vp: VP-STUDY-1                         # v2.1-B.5 (запад)
@@ -578,6 +595,7 @@ hotspots:
     vp: VP-LIV-1                         # v2.1-B.5
     pos: { yaw: 121.5, pitch: -4.4, size_deg: 21 }
     badge: hand                         # spec 1.3: «ладонь»
+    only_if: {not_flag: ev.EV-ZONE8-ENTER}  # zone 8: the double door is the exit LIV-1 → MUS-1 (GT-P17, viewpoints.yaml)
     action: {kind: locked, gate: GT-P17, line: DLG-LIV-030, lines: [DLG-LIV-030B, DLG-LIV-030C], boundary: true}
   - id: HS-LIV-ORANGERY
     vp: VP-LIV-1                         # v2.1-B.5
@@ -787,7 +805,15 @@ hotspots:
     vp: VP-LIB-1
     pos: { yaw: 220.4, pitch: -8.7, size_deg: 15 }
     min_touch_dp: 56
-    action: { kind: document, doc: DOC-LIB-RULES }
+    action:
+      kind: document
+      doc: DOC-LIB-RULES
+      states:
+      # zone 8 (slice-08-spec 2.2 A5, 6.4): after the carbon Clara knows what to look for — the telegraph directory
+      - when: [ev.EV-ZONE8-ENTER, solved.PZ-SEC-01]
+        kind: document
+        doc: DOC-LIB-HANDBOOK
+        line_once: DLG-LIB-Z8-HANDBOOK
     on_first: { line: DLG-LIB-003 }
   # --- галерея (5.2): стена портретов (GAL-01), ящик с табличками, портрет Тарна; двери второго этажа — граница
   - id: HS-GAL-WALL
@@ -852,6 +878,10 @@ hotspots:
       line: DLG-DOCDOOR-001
       lines: [DLG-DOCDOOR-001B, DLG-DOCDOOR-001C]
       states:                         # after Martha's «Кто наверху?» — the doctor's room, he is away till supper
+      # zone 8 (slice-08-spec 7.1): the doctor sits by the fire downstairs; his room is shut for the night
+      - when: {flag: ev.EV-ZONE8-ENTER}
+        kind: line
+        line: DLG-DOCDOOR-003
       - when: {flag: gate.GT-P23}     # zone 4: П23 — the doctor opened his room
         kind: move
         to: VP-DOC-1
@@ -862,7 +892,7 @@ hotspots:
         kind: line
         line: DLG-DOCDOOR-002
     badge_until: gate.GT-P23
-    mark_when: { when: gate.GT-P23, dyaw: 0, dpitch: -9, icon: door, label_key: exit.to_doctor }   # QA v14 Н-4: on the floor before the door, the door ajar in view
+    mark_when: { when: [gate.GT-P23, {not_flag: ev.EV-ZONE8-ENTER}], dyaw: 0, dpitch: -9, icon: door, label_key: exit.to_doctor }   # QA v14 Н-4: on the floor before the door, the door ajar in view
   - id: HS-GAL-IDADOOR
     vp: VP-GAL-1
     pos: { yaw: 138.7, pitch: -3.9, size_deg: 9.4 }
@@ -889,6 +919,8 @@ hotspots:
     vp: VP-GAL-1
     pos: { yaw: 220, pitch: -3.9, size_deg: 9.6 }
     badge: keyhole
+    # zone 8 (slice-08-spec 7.3): with the nursery key the tap goes to Zone8.nursery_door (explore_screen) — П28, the
+    #   key stays in the lock (nursdoor_unlocked), then the end of the zone or Clara's thought on what is left below
     action: { kind: locked, gate: GT-P28, line: DLG-NURSDOOR-001, lines: [DLG-NURSDOOR-001B, DLG-NURSDOOR-001C],
               question: Q-NURSERY }
   # --- комната Юлиана (5.3)
@@ -1544,4 +1576,101 @@ hotspots:
         line: DLG-ARCH-022
         lines: [DLG-ARCH-023]
     on_first: { line: DLG-ARCH-004 }
-
+  # ---------------------------------------------------------------- зона 8 (slice-08-spec v0.2, 5.1, 5.2)
+  # Каркас VP-SEC-1 / VP-MUS-1 — программист 2; pos — цели spec 5.x (yaw = азимут − heading: SEC-1 41°, MUS-1 0°),
+  #   render_panos.sh перепишет их по pano_anchors.yaml. До рендера — предупреждения data_build (tools/zone8_data.py).
+  - id: HS-SEC-DESK                      # стол под окном: настольный календарь (октябрь 1931), ежедневник Феликса, лампа
+    vp: VP-SEC-1
+    pos: { yaw: 0, pitch: -16, size_deg: 27 }
+    action: { kind: document, doc: DOC-SEC-CALENDAR }
+    on_first: { line: DLG-SEC-010, lines_by_level: { normal: [DLG-SEC-010B], hard: [DLG-SEC-010B] }, lines: [DLG-SEC-011],
+                give: [DOC-SEC-DIARY] }   # памятка о сейфе — на обороте обложки ежедневника
+  - id: HS-SEC-BASKET                    # корзина для бумаг: сверху мятый лист копирки (SEC-01)
+    vp: VP-SEC-1
+    pos: { yaw: 34, pitch: -31, size_deg: 14 }
+    min_touch_dp: 56
+    action:
+      kind: puzzle
+      puzzle: PZ-SEC-01
+      states:
+      - when: {flag: solved.PZ-SEC-01}   # копирка лежит под лампой (carbon_on_desk) — прочитанный текст
+        kind: document
+        doc: DOC-SEC-CARBON
+    on_first: { line: DLG-SEC-020 }
+  - id: HS-SEC-SCHEDULE                  # расписание недели Феликса в рамке, его фиолетовые чернила
+    vp: VP-SEC-1
+    pos: { yaw: 94, pitch: 0, size_deg: 14 }
+    action: { kind: document, doc: DOC-SEC-SCHEDULE }
+    on_first: { line: DLG-SEC-012 }
+  - id: HS-SEC-SAFE                      # стальной сейф на тумбе: кольца с днями 1–31 (SEC-02, Ф-IV-1)
+    vp: VP-SEC-1
+    pos: { yaw: 166, pitch: -12, size_deg: 14 }
+    action:
+      kind: puzzle
+      puzzle: PZ-SEC-02
+      states:
+      - when: {flag: solved.PZ-SEC-02}   # письма прочитаны, папка на полке сейфа (safe_open)
+        kind: line
+        line: DLG-SEC-045
+    on_first: { line: DLG-SEC-040, line_if: { when: solved.PZ-ARCH-04, line: DLG-SEC-040-B } }
+  - id: HS-SEC-CORRDOOR                  # дверь в коридор (П27): заперта, ключ у Феликса
+    vp: VP-SEC-1
+    pos: { yaw: 204, pitch: -4, size_deg: 14 }
+    badge: keyhole
+    action: { kind: line, line: DLG-SEC-060 }
+  - id: HS-SEC-PHONE                     # настенный телефон служебной линии: табличка с номером, окошко счётчика
+    vp: VP-SEC-1
+    pos: { yaw: 306, pitch: -1, size_deg: 14 }
+    action:
+      kind: line
+      line: DLG-SEC-031                  # источников ещё нет (копия, справочник, книга Марты)
+      states:
+      - when: {flag: solved.PZ-SEC-03}
+        kind: line
+        line: DLG-SEC-030
+      - when: {flag: ready.PZ-SEC-03}    # все четыре источника найдены (3.2) — экран-лист SEC-03
+        kind: puzzle
+        puzzle: PZ-SEC-03
+    on_first: { line: DLG-SEC-030 }      # осмотр: номер на табличке, счётчик (seen.hs.HS-SEC-PHONE — источник SEC-03)
+  - id: HS-MUS-PHONO                     # фонограф на шкафу-барабане: рукоять (MUS-01), затем селектор года (MUS-02)
+    vp: VP-MUS-1
+    pos: { yaw: 0, pitch: -7, size_deg: 17 }
+    action:
+      kind: puzzle
+      puzzle: PZ-MUS-01
+      states:
+      - when: {flag: solved.PZ-MUS-02}   # на валу — валик 1893 года (cyl_1893_on)
+        kind: line
+        line: DLG-MUS-023
+      - when: {flag: solved.PZ-MUS-01}   # этап 2 того же объекта: селектор барабана валиков
+        kind: puzzle
+        puzzle: PZ-MUS-02
+    on_first: { line: DLG-MUS-010 }      # «Рукояти нет — та, что у меня, отсюда» (v0.2: один раз, сразу к рукояти)
+  - id: HS-MUS-PIANOLA                   # пианола: ролик с вырезанными фразами, клавиши-молоточки, ящичек (MUS-03)
+    vp: VP-MUS-1
+    pos: { yaw: 83, pitch: -19, size_deg: 34 }
+    action:
+      kind: line
+      line: DLG-MUS-040                  # до порядка Тарна: ролик рваный
+      lines: [DLG-MUS-041]
+      states:
+      - when: {flag: solved.PZ-MUS-03}
+        kind: line
+        line: DLG-MUS-042
+      - when: {flag: solved.PZ-MUS-02}
+        kind: puzzle
+        puzzle: PZ-MUS-03
+  - id: HS-MUS-BOXES                     # витрина: шкатулки с фигурками, латунная табличка Тарна (DOC-MUS-PLATE)
+    vp: VP-MUS-1
+    pos: { yaw: 275, pitch: -9, size_deg: 22 }
+    # каркас: шкатулки перевёрнуты и заведены за один осмотр — донца (фразы) идут в документ витрины рядом с
+    #   табличкой (Zone8.doc_text mus_boxes); домик играет мелодию часов холла → CL-BOX-CLOCK (LL-3)
+    action:
+      kind: document
+      doc: DOC-MUS-PLATE
+      states:
+      - when: [solved.PZ-MUS-02, {not_flag: difficulty.hard}]   # Л, Н: домик Тарн в песенке не назвал
+        kind: document
+        doc: DOC-MUS-PLATE
+        line_once: DLG-MUS-030B
+    on_first: { line: DLG-MUS-031, lines: [DLG-MUS-032, DLG-MUS-030, DLG-MUS-021], give: [CL-BOX-CLOCK] }

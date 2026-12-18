@@ -1900,7 +1900,7 @@ nodes:
     hotspot: HS-ARCH-STOVE
     rating: 3
     mandatory: false
-    fork: F-IV-1                          # улика 9: ARCH-04 здесь или SEC-02 в зоне 8 (закрывается в зоне 9)
+    fork: F-IV-1                          # улика 9: ARCH-04 здесь или SEC-02 в зоне 8 (решение 71.5: закрывается в зоне 8)
     loc_class: C
     requires: { all_of: [GT-P30] }
     unlocks: [CL-ALTERED-INVOICE, SNAP-ARCH-INVOICE]
@@ -1961,5 +1961,230 @@ nodes:
     requires: { all_of: [EV-FRAG-IDA, PZ-PIER-03] }
     trigger: { enter: VP-GAL-1 }
     missing_lines: { PZ-PIER-03: HINT-NAV-END7-M-SHED }
+  # ================================================================== ЗОНА 8 «Вечер дня 2: „Полночь“, секретарь, салон»
+  # docs/levels/slice-08-spec.md v0.2, 3 и 11.2. engine: zone: 8 — граф зоны 8 проверяет tools/zone8_data.py (обе ветки
+  #   Ф-IV-1: сейф SEC-02 / ARCH-04 зоны 7). Экраны — Zone8PuzzleScreen (scripts/puzzles/zone8_puzzle_screen.gd), режим =
+  #   screen; SEC-03 — доска зоны 4 (Zone4PuzzleScreen board, ключи из values). П26 — смежная дверь пластиной (выход
+  #   STUDY-1 → SEC-1, viewpoints.yaml), П17 — салон из гостиной открыт всю зону, П28 — дверь детской ключом
+  #   (Zone8.nursery_door). Конец — касание двери детской: П28 + SEC-03 + Ф-IV-1 (slice_08.yaml end).
+  - id: EV-ZONE8-ENTER
+    zone: 8
+    kind: event
+    location: LOC-DIN
+    requires: { all_of: [EV-ZONE7-END] }
+    trigger: { after: EV-ZONE7-END }
+    unlocks: [GT-P17]                     # салон из гостиной больше не граница (4.3)
+  - id: PZ-STUDY-05
+    zone: 8
+    kind: puzzle
+    type: T02
+    screen: midnight_card
+    location: LOC-STUDY
+    hotspot: HS-STUDY-MIDNIGHT
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [EV-ZONE8-ENTER], items: [IT-PUNCH-CARD], clues: [CL-HALL-DIAL, CL-SIGNS-1, CL-SIGNS-2] }
+    sources: [CL-HALL-DIAL, CL-SIGNS-1, CL-SIGNS-2]
+    unlocks: [IT-KEY-PLATE, SNAP-MIDNIGHT-POSES]
+    on_solved_line: DLG-STUDY-Z8-010
+    logic_line: LOGIC-STUDY-05
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_insert, easy: FB-STUDY05-E, normal: FB-STUDY05-N, hard: FB-STUDY05-N } ]
+    nav:
+      area: [HINT-NAV-STUDY05-A1]
+      precise: [HINT-NAV-STUDY05-P1]
+      missing: HINT-NAV-STUDY05-M-SIGNS
+    on_solved_flow:
+      reactions:
+        - { line: REACT-STUDY05-1, tag: clean }
+        - { line: REACT-STUDY05-2, tag: story }
+        - { line: REACT-STUDY05-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-SEC-01
+    zone: 8
+    kind: puzzle
+    type: T13
+    screen: carbon
+    location: LOC-SEC
+    hotspot: HS-SEC-BASKET
+    rating: 3                             # было 4 (3.1): исследование света без ответа, как CHAP-02
+    mandatory: true
+    loc_class: C
+    requires: { all_of: [GT-P26] }
+    unlocks: [CL-TELEGRAM-COPY, DOC-SEC-CARBON]
+    on_solved_line: DLG-SEC-024
+    logic_line: LOGIC-SEC-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: []                    # ошибок нет (6.2)
+    nav:
+      area: [HINT-NAV-SEC01-A1]
+      precise: [HINT-NAV-SEC01-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-SEC01-1, tag: clean }
+        - { line: REACT-SEC01-2, tag: story }
+        - { line: REACT-SEC01-1, tag: after_errors }   # ошибок нет (6.2, тексты 10.3: -3 не пишется)
+      show_logic: true
+      goal_toast: true
+  - id: PZ-SEC-02
+    zone: 8
+    kind: puzzle
+    type: T01
+    screen: safe_rings
+    location: LOC-SEC
+    hotspot: HS-SEC-SAFE
+    rating: 4
+    mandatory: false                      # Ф-IV-1: обязателен для конца зоны, если ARCH-04 не решена (slice_08 end any_of)
+    fork: F-IV-1
+    loc_class: C
+    requires: { all_of: [GT-P26], flags: [has_doc.DOC-SEC-CALENDAR, has_doc.DOC-SEC-DIARY, has_doc.DOC-SEC-SCHEDULE] }
+    sources: [DOC-SEC-CALENDAR, DOC-SEC-DIARY, DOC-SEC-SCHEDULE]
+    unlocks: [CL-GRIMM-LETTERS, DOC-SEC-GRIMM-1, DOC-SEC-GRIMM-2, DOC-SEC-GRIMM-3]
+    on_solved_line: DLG-SEC-041
+    logic_line: LOGIC-SEC-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_ring, easy: FB-SEC02-E, normal: FB-SEC02-N, hard: FB-SEC02-N } ]
+    nav:
+      area: [HINT-NAV-SEC02-A1]
+      precise: [HINT-NAV-SEC02-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-SEC02-1, tag: clean }
+        - { line: REACT-SEC02-2, tag: story }
+        - { line: REACT-SEC02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-SEC-03
+    zone: 8
+    kind: puzzle
+    type: T15
+    screen: board
+    location: LOC-SEC
+    hotspot: HS-SEC-PHONE
+    rating: 3
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [PZ-SEC-01],
+                flags: [has_doc.DOC-LIB-HANDBOOK, has_doc.DOC-MARTHA-LEDGER, seen.hs.HS-SEC-PHONE] }
+    sources: [CL-TELEGRAM-COPY, DOC-LIB-HANDBOOK, DOC-MARTHA-LEDGER]
+    unlocks: [CL-PHONE-NIGHT, CL-TELEGRAM-PHONE]
+    on_solved_line: DLG-SEC-050
+    logic_line: LOGIC-SEC-03
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules:
+      - { when: p1, easy: FB-SEC03-E, normal: FB-SEC03-N, hard: FB-SEC03-N }
+      - { when: p2, easy: FB-SEC03-E, normal: FB-SEC03-N, hard: FB-SEC03-N }
+      - { when: p3, easy: FB-SEC03-E, normal: FB-SEC03-N, hard: FB-SEC03-N }
+      - { when: p4, easy: FB-SEC03-E, normal: FB-SEC03-N, hard: FB-SEC03-N }
+      - { when: p5, easy: FB-SEC03-E, normal: FB-SEC03-N, hard: FB-SEC03-N }
+      - { when: verdict, easy: FB-SEC03-E, normal: FB-SEC03-N, hard: FB-SEC03-N }
+    nav:
+      area: [HINT-NAV-SEC03-A1]
+      precise: [HINT-NAV-SEC03-P1]
+      missing: HINT-NAV-SEC03-M-LEDGER
+    on_solved_flow:
+      question: Q-SEC-CALL
+      reactions:
+        - { line: REACT-SEC03-1, tag: clean }
+        - { line: REACT-SEC03-2, tag: story }
+        - { line: REACT-SEC03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MUS-01
+    zone: 8
+    kind: puzzle
+    type: T06
+    screen: phonograph
+    location: LOC-SALON
+    hotspot: HS-MUS-PHONO
+    rating: 2
+    mandatory: true
+    loc_class: A
+    item_gate: true                       # рукоять в гнездо (11.2 п. 12)
+    measure_gate: true                    # решение 71.4: скорость 3 / 7 / 5 положений — как PIER-02 (63.3)
+    requires: { all_of: [GT-P17], items: [IT-PHONO-CRANK] }
+    unlocks: [CL-TARN-1901]
+    on_solved_line: DLG-MUS-017
+    logic_line: LOGIC-MUS-01
+    logic_line_by_level: { hard: LOGIC-MUS-01-H }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules:
+      - { when: slower, easy: FB-MUS01-E, normal: FB-MUS01-N, hard: FB-MUS01-N }
+      - { when: faster, easy: FB-MUS01-E, normal: FB-MUS01-N, hard: FB-MUS01-N }
+    nav:
+      area: [HINT-NAV-MUS01-A1]
+      precise: [HINT-NAV-MUS01-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MUS01-1, tag: clean }
+        - { line: REACT-MUS01-2, tag: story }
+        - { line: REACT-MUS01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MUS-02
+    zone: 8
+    kind: puzzle
+    type: T02
+    screen: cylinder_year
+    location: LOC-SALON
+    hotspot: HS-MUS-PHONO
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [PZ-MUS-01], flags: [has_doc.DOC-MUS-PLATE] }
+    sources: [DOC-MUS-PLATE, SNAP-GAL-TARN]
+    unlocks: [CL-SONG-ORDER, SNAP-MUS-1893]
+    on_solved_line: DLG-MUS-023
+    logic_line: LOGIC-MUS-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_ring, easy: FB-MUS02-E, normal: FB-MUS02-N, hard: FB-MUS02-N } ]
+    nav:
+      area: [HINT-NAV-MUS02-A1]
+      precise: [HINT-NAV-MUS02-P1]
+      missing: HINT-NAV-MUS02-M-PORTRAIT
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MUS02-1, tag: clean }
+        - { line: REACT-MUS02-2, tag: story }
+        - { line: REACT-MUS02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MUS-03
+    zone: 8
+    kind: puzzle
+    type: T12
+    screen: pianola
+    location: LOC-SALON
+    hotspot: HS-MUS-PIANOLA
+    rating: 3
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [PZ-MUS-02], clues: [CL-SONG-ORDER], flags: [seen.hs.HS-MUS-BOXES] }
+    sources: [CL-SONG-ORDER, DOC-MUS-PLATE]
+    unlocks: [IT-NURSERY-KEY]
+    on_solved_line: DLG-MUS-042
+    logic_line: LOGIC-MUS-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_phrase, easy: FB-MUS03-E, normal: FB-MUS03-N, hard: FB-MUS03-N } ]
+    nav:
+      area: [HINT-NAV-MUS03-A1]
+      precise: [HINT-NAV-MUS03-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MUS03-1, tag: clean }
+        - { line: REACT-MUS03-2, tag: story }
+        - { line: REACT-MUS03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # конец (slice_08.yaml end, 7.3): касание двери детской с ключом — П28; конец, когда закрыты SEC-03 и Ф-IV-1
+  - id: EV-ZONE8-END
+    zone: 8
+    kind: event
+    location: LOC-GAL
+    requires: { all_of: [GT-P28, PZ-SEC-03], any_of: [[PZ-ARCH-04], [PZ-SEC-02]] }
+    trigger: { tap: HS-GAL-NURSDOOR }
+    nav: { area: [HINT-NAV-G34-A1] }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

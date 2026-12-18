@@ -919,9 +919,23 @@ func _kp() -> String:
 
 
 func _chip_text(cid: String, typ: String) -> String:
+	if cid.contains("@"):
+		return cid.get_slice("@", 1)        # zone 8 (SEC-03): «t@22:40», «w@21:00» — the sheet shows the time only
 	if typ == "time" or cid.contains(":"):
 		return cid
+	if str(_v.get("chip_keys", "")) != "":
+		return Game.t(str(_v["chip_keys"]) + "." + cid)      # zone 8: chip.sec03.<chip>
 	return Game.t(_kp() + ".chip." + cid)
+
+
+## The sentence of a blank with the chip (or the gap) in it. Zone 8 (SEC-03): values sentence_keys give the phrase
+## by the blank's id — its «…» is the gap.
+func _sentence(bid: String, gap: String) -> String:
+	var sk: Dictionary = _v.get("sentence_keys", {})
+	if sk.has(bid):
+		var s := Game.t(str(sk[bid]))
+		return s.substr(0, s.length() - 1) + gap if s.ends_with("…") else s + " " + gap
+	return Game.t(_kp() + ".s." + bid, {"gap": gap})
 
 
 func _side_board() -> void:
@@ -932,7 +946,7 @@ func _side_board() -> void:
 		var bid := str(row[1])
 		var typ := str(row[2].get("type", ""))
 		var chip := str(input["placed"].get(bid, ""))
-		var label := Game.t(_kp() + ".s." + bid, {"gap": _chip_text(chip, typ) if chip != "" else "____"})
+		var label := _sentence(bid, _chip_text(chip, typ) if chip != "" else "____")
 		var b := _btn(label, bid == _selected, func() -> void: _selected = "" if _selected == bid else bid, 0)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD
 		side.add_child(b)
@@ -973,9 +987,9 @@ func report_text() -> String:
 	for row in Zone4Puzzles.case02_blanks(_v, own):
 		if str(row[0]) != para:
 			para = str(row[0])
-			if para != "verdict":
+			if para != "verdict" and Game.data.raw.get("strings", {}).has("%s.%s.title" % [_kp(), para]):
 				out.append(Game.t("%s.%s.title" % [_kp(), para]))
 		var bid := str(row[1])
 		var chip := str(input["placed"].get(bid, ""))
-		out.append("  " + Game.t(_kp() + ".s." + bid, {"gap": _chip_text(chip, str(row[2].get("type", ""))) if chip != "" else "____"}))
+		out.append("  " + _sentence(bid, _chip_text(chip, str(row[2].get("type", ""))) if chip != "" else "____"))
 	return "\n".join(out)

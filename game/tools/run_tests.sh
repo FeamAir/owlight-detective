@@ -44,6 +44,8 @@ echo "== tools: zone 6 solvers — spec examples and unique answers (tools/test_
 python3 "$GAME_DIR/tools/test_zone6_solvers.py" 2>&1 | tail -3
 echo "== tools: zone 7 solvers — spec examples and unique answers (tools/test_zone7_solvers.py)"
 python3 "$GAME_DIR/tools/test_zone7_solvers.py" 2>&1 | tail -3
+echo "== tools: zone 8 solvers — spec examples and unique answers (tools/test_zone8_solvers.py)"
+python3 "$GAME_DIR/tools/test_zone8_solvers.py" 2>&1 | tail -3
 
 echo "== import"
 "$GODOT" --headless --path "$GAME_DIR" --import >"$LOG_DIR/import.log" 2>&1 || { cat "$LOG_DIR/import.log"; exit 1; }
@@ -69,7 +71,8 @@ run smoke3 res://tests/smoke_zone3.gd     # zone 3: the evening to the supper (z
 run smoke4 res://tests/smoke_zone4.gd     # zone 4: after supper to Night 1 → the morning of zone 5 on every level (slice-04-spec v0.4)
 run smoke5 res://tests/smoke_zone5.gd     # zone 5: the morning to the lunch → the afternoon of zone 6 on every level (slice-05-spec v0.6)
 run smoke6 res://tests/smoke_zone6.gd     # zone 6: the afternoon to Ida's confession → zone 7 on every level, both branches of Ф-III-1
-run smoke7 res://tests/smoke_zone7.gd     # zone 7: before supper to «Конец зоны 7» on every level, both plates of Ф-IV-2
+run smoke7 res://tests/smoke_zone7.gd     # zone 7: before supper to the supper of day 2 (zone 8) on every level, both plates of Ф-IV-2
+run smoke8 res://tests/smoke_zone8.gd     # zone 8: the evening of day 2 to «Конец зоны 8» on every level, both branches of Ф-IV-1
 
 if [ "$fail" -ne 0 ]; then
   echo "TESTS FAILED"
