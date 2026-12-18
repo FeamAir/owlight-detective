@@ -1,0 +1,20 @@
+# Ролик #3 (новый) «Tea for the Thief» (scripts/week1/five-clues-candidates.md, кандидат 1, все правки редактора логики;
+# сокращения по team/reviews/five-clues-logic.md: таймер 3 с, «Who?» — на старт таймера, ряд короче). Сборка — v03b_build.py.
+# Клара — единственный голос; слова гостей — её пересказ с буквой впереди. Что звучит = что на экране (субтитры берутся отсюда).
+# Ответ в ролике не показывается нигде.
+id: v03b-tea
+voice: {voice_id: QkaQEN3vKEXz4Esvof6f, model_id: eleven_v3, language_code: en, stability: 0.5, similarity_boost: 0.75, seed: 1930}
+max_pause: 0.22
+vo:
+  - {tag: "[softly]", text: "Someone waited here for hours. Five clues. One thief."}
+  - {text: "One: handle and spoon — both on the left."}
+  - {text: "Two: lemon. No milk."}
+  - {text: "Three: a red petal with a jagged edge."}
+  - {text: "Four: white hairs. Our cat is black."}
+  - {text: "Five: a greasy mark where a head rested."}
+  - {text: "Four guests. Each fits most clues. One fits all five."}
+  - {text: "A: I never left the card table.", take: 1}   # дубль 1: после «A» пауза, как у B/C/D (в дубле 0 «A» слипалась с «I»)
+  - {text: "B: Dreadful. Simply dreadful."}
+  - {text: "C: Don't look at me. I hate that cabinet."}
+  - {text: "D: Pip and I never left the fire!"}
+  - {tag: "[dryly]", text: "All five point to one. Who?"}

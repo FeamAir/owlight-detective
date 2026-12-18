@@ -24,9 +24,9 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-USAGE = HERE / "fal-usage.csv"
-CAP_USD = 10.0
 import os  # noqa: E402
+USAGE = HERE / "fal-usage.csv"
+CAP_USD = float(os.environ.get("FAL_CAP_USD", 25.0))  # общий потолок fal.ai владельца: $10 пилот + $15 (решение 14.12)
 # потолок текущего ролика: FAL_TEST_START (потрачено до него) + FAL_TEST_BUDGET; папка — FAL_MEDIA
 TEST_START = float(os.environ.get("FAL_TEST_START", 0.708))  # по умолчанию — как в пилоте 3
 TEST_CAP = TEST_START + float(os.environ.get("FAL_TEST_BUDGET", 5.0))
