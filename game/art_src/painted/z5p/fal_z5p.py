@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LOG = Path(__file__).resolve().parents[4] / "docs" / "art" / "zone5-pano-log.md"
-CEILING = 14.0  # zone 5 panoramas (first artist): budget 14 USD (director, 17.12)
+CEILING = 11.4  # zone 5 panoramas (first artist): 14 USD budget (17.12) → spent 8.39, then +3 USD for QA r2 (director, 18.12)
 model, what, cost, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), Path(sys.argv[4])
 if (out / "00.png").exists():
     print("cached", out); sys.exit(0)
@@ -21,9 +21,15 @@ ctx = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
 H = {"Authorization": "Key dummy", "Content-Type": "application/json"}
 
 
+UNITS = []  # X-Fal-Billable-Units seen on the responses
+
+
 def req(url, data=None):
     r = urllib.request.Request(url, data=data, headers=H, method="POST" if data else "GET")
     with urllib.request.urlopen(r, context=ctx, timeout=180) as f:
+        u = f.headers.get("X-Fal-Billable-Units")
+        if u is not None:
+            UNITS.append(u)
         return json.loads(f.read().decode())
 
 
@@ -40,6 +46,7 @@ try:
             (out / f"{i:02d}.png").write_bytes(f.read())
         n += 1
     result = f"ok → {out.name}/ ({n} файл.)" if n else "пустой ответ"
+    result += f" [X-Fal-Billable-Units={UNITS[-1] if UNITS else 'нет заголовка'}]"
 except Exception as e:  # noqa: BLE001
     result = f"ошибка: {str(e)[:80]}"
 with open(LOG, "r+", encoding="utf-8") as f:
