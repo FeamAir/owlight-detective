@@ -275,10 +275,6 @@ cu_ida_table:
     catalog: {x: 0.0, y: 0.0, w: 0.2406, h: 0.6444}
     catalog_cover: {x: 0.6919, y: 0.0, w: 0.3081, h: 0.5514}
     summary_table: {x: 0.2462, y: 0.1167, w: 0.4919, h: 0.8361}
-cu_ida_window:
-  size: [1600, 720]
-  zones:
-    ida_photo: {x: 0.8113, y: 0.9653, w: 0.0406, h: 0.0347, small: true}
 cu_jul_case:
   size: [1600, 720]
   zones:

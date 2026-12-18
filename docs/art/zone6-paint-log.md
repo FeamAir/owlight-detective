@@ -74,6 +74,8 @@
 | 64 | 12-18 03:33 | `fal-ai/flux-general/inpainting` | cu_ida_bedside: крупный план по каркасу (контуры) | 1 | 0.086 | 4.615 | ok → cu_ida_bedside_71/ (1 файл.) [X-Fal-Billable-Units=2] |
 | 65 | 12-18 03:38 | `fal-ai/flux-general/inpainting` | cu_ida_desk: крупный план по каркасу (контуры) | 1 | 0.086 | 4.701 | ok → cu_ida_desk_82/ (1 файл.) [X-Fal-Billable-Units=2] |
 | 66 | 12-18 03:38 | `fal-ai/flux-general/inpainting` | cu_ida_desk: крупный план по каркасу (контуры) | 1 | 0.086 | 4.787 | ok → cu_ida_desk_81/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 67 | 12-18 04:22 | `fal-ai/flux-general/inpainting` | cu_ida_desk: крупный план по каркасу (контуры) | 1 | 0.086 | 4.873 | ok → cu_ida_desk_91/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 68 | 12-18 04:23 | `fal-ai/flux-general/inpainting` | cu_ida_desk: крупный план по каркасу (контуры) | 1 | 0.086 | 4.959 | ok → cu_ida_desk_92/ (1 файл.) [X-Fal-Billable-Units=2] |
 
 Итого потрачено $1.585 из $8. После строки 27 общий баланс fal кончился (ответ прокси: «Exhausted balance»), работа
 по комнате Иды остановлена.
@@ -167,3 +169,10 @@ $4.787. Остальное — без fal.
   на крышке шкатулки убраны, красная катушка приглушена (`sewfix.py`); фото на тумбочке — с крупного плана
   (`photofix.py`). `pano_qa --zone 6` — ГОДНО.
 - Листы: `docs/art/zone6/r2_taps_before_after.jpg`, `r2_cu_before_after.jpg`, `r2_pano_before_after.jpg`.
+
+## Обшивка на `cu_ida_desk` (18.12, по просьбе директора)
+- Ниже поручня светлая полосатая обшивка перерисована тёмными ореховыми панелями, как на панораме: flux по маске
+  от руки (`deskwain2.py`; стол, ящик каталога, лампа, папка и стул вне маски). Первая проба (стр. 67) нарисовала
+  лишний стул и табличку на стене — отброшена; взята вторая (стр. 68). Траты $0.172, 4 единицы; итог журнала $4.959.
+- Из `cu_zones.yaml` убрана неиспользуемая рамка `ida_photo` у `cu_ida_window`.
+- Лист: `docs/art/zone6/r3_desk_wainscot_before_after.jpg`. `cu_tap_check --zone 6`: касания на местах.
