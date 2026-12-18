@@ -23,3 +23,5 @@ strings:
   pz.arch04.field.item:   { ru: "Товар", en: "Goods" }
   pz.arch04.field.sum:    { ru: "Сумма", en: "Sum" }
   pz.arch04.field.signature: { ru: "Подпись", en: "Signature" }
+  # заголовок листа карты мансарды (f3, floorplan_f3.json; программист 2)
+  map.floor3:             { ru: "Мансарда", en: "Attic" }
