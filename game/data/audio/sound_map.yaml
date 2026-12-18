@@ -87,6 +87,9 @@ events:
   #   (последний удар с хвостом добавлен через 1,5 с). Счёт дублирован текстом (DLG-MORN-010, DLG-LUNCH-001).
   clock_strike_9:   { files: [sfx/clock_strike_9], bus: SFX, volume_db: -1, cooldown_s: 20.0 }
   clock_strike_12:  { files: [sfx/clock_strike_12], bus: SFX, volume_db: -1, cooldown_s: 25.0 }
+  # зона 8 (slice-08-spec 7.3): «Конец зоны 8» — часы холла бьют десять; тот же удар и шаг 1,5 с, что у clock_strike_8
+  #   (10 ударов, 18,5 с). Счёт дублирован текстом (DLG-END8-001…003).
+  clock_strike_10:  { files: [sfx/clock_strike_10], bus: SFX, volume_db: -1, cooldown_s: 20.0 }
 
 # Звук исхода головоломки (решение директора 28.11): неверный ответ в замках — механика, музыкальный акцент неудачи
 # (puzzle_wrong) — только GATE-02 и ALLEY-01. Нет головоломки здесь — общие puzzle_wrong / puzzle_solved.
