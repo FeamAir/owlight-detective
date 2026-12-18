@@ -563,7 +563,7 @@ func _zone7(lvl: String) -> void:
 	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen7", "«Конец зоны 7»")
 	await _shot("end7")
 	var stats := Zone7.end_stats(_g.state)
-	var want: int = {"normal": 9, "easy": 6, "hard": 7}[lvl]
+	var want: int = {"normal": 9, "easy": 6, "hard": 8}[lvl]
 	_expect(stats["puzzles"] == want and stats["puzzles_total"] == 9, "puzzles %s (want %d)" % [str(stats), want])
 	_expect(_g.load_game() and _g.state.has("ev." + Zone7.END) and _g.state.slice_ended, "the save after the end")
 

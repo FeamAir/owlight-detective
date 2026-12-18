@@ -32,6 +32,8 @@ OUT = GAME / "assets" / "photos"
 W, H = 1600, 720
 VIEW = {"yaw": 64.0, "pitch": 9.0, "vfov": 52.0}      # relative to the panorama's yaw 0 (VP-ALLEY-1 heading 0)
 MOUNT = 34                                           # px of the white mount round the print
+IMPORT_LOSSY = ('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\n'
+                'compress/mode=1\ncompress/lossy_quality=0.82\nmipmaps/generate=false\n')
 # difference centres, fractions of the 1600×720 frame (= values PZ-ARCH-05.all.spots)
 SPOTS = {"door": (0.389, 0.703), "terrace": (0.650, 0.630), "ivy": (0.275, 0.722), "bed": (0.790, 0.800),
          "shutters": (0.639, 0.246), "bench": (0.442, 0.790)}
@@ -235,6 +237,9 @@ def main(argv: list) -> int:
     for p, data in files.items():
         p.write_bytes(data)
         print("wrote", p.relative_to(GAME))
+        imp = p.with_name(p.name + ".import")
+        if not imp.exists() or "compress/mode=1" not in imp.read_text(encoding="utf-8"):
+            imp.write_text(IMPORT_LOSSY, encoding="utf-8")     # as the close-ups (render_closeups.sh): lossy, no mipmaps
     return 0
 
 

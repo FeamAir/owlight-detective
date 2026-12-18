@@ -185,7 +185,7 @@ func test_arch05_tower_door() -> void:
 			check(Zone7Puzzles.arch05_check(v, Vector2(0.97, 0.03))["rule"] == "same", "%s hard: nothing there — same" % prof)
 			check(int(v["photo_year"]) < int(v["photo_year_late"]) and int(v["photo_year_late"]) <= 1930, "%s: the years" % prof)
 			var t := data.line_text("FB-ARCH05-OLD", "ru", {"photo_year_late": Zone7.num(v["photo_year_late"])})
-			check(t.contains(str(v["photo_year_late"])) and not t.contains("{"), "%s: FB-ARCH05-OLD names the year «%s»" % [prof, t]))
+			check(t.contains(Zone7.num(v["photo_year_late"])) and not t.contains("{"), "%s: FB-ARCH05-OLD names the year «%s»" % [prof, t]))
 
 
 ## v0.3: the comparison is at the fountain (HS-ALLEY-TOWER), after the photographs; hidden once solved; hard — two photos.
