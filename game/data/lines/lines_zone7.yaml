@@ -195,8 +195,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Низ чертежа оторван. Последних чисел нет.
-    text_en: The bottom of the drawing is torn off. The last numbers are missing.
+    text_ru: Низ чертежа оторван. Последних чисел нет. Шестерни приносила Ида — может, она их переписала.
+    text_en: The bottom of the drawing is torn off. The last numbers are missing. Ida brought the gears — perhaps she wrote them down.
     audio_ru: null
     audio_en: null
   - line_id: DLG-WORK-130

@@ -107,7 +107,7 @@
 | DLG-WORK-123 | чертёж привода, Н и С · thoughtful | «На чертеже не колёса, а числа между осями.» | "The drawing doesn't show wheels — only numbers between the axles." | |
 | DLG-WORK-123-E | то же, Л · calm | «На чертеже у каждой оси — число зубцов.» | "On the drawing, each axle has its number of teeth." | |
 | DLG-WORK-124 | поля чертежа · calm | «На полях — рукой Тарна. Правило.» | "In the margin, in Tarn's hand. A rule." | → `DOC-WORK-DRIVE-NOTE` |
-| DLG-WORK-125 | С, нижний край чертежа · thoughtful | «Низ чертежа оторван. Последних чисел нет.» | "The bottom of the drawing is torn off. The last numbers are missing." | опора `HINT-NAV-WORK04-M-CARDS` |
+| DLG-WORK-125 | С, нижний край чертежа · thoughtful | «Низ чертежа оторван. Последних чисел нет. Шестерни приносила Ида — может, она их переписала.» | "The bottom of the drawing is torn off. The last numbers are missing. Ida brought the gears — perhaps she wrote them down." | опора `HINT-NAV-WORK04-M-CARDS` |
 | DLG-WORK-130 | после `WORK-04`, рука поднялась · surprised | «Рука поднялась к двери — и в ладони ключ с якорем. Хозяин отдал его привратнику на хранение.» | "The arm rises towards the door — and in the palm lies the anchor key. The master left it with his doorman for safekeeping." | → `IT-ANCHOR-KEY`, `G-25` |
 | DLG-PIER-Z7-001 | замок сарая, с ключом · calm | «Ключ с якорем — к навесному замку. Подошёл.» | "The anchor key to the padlock. It fits." | `GT-P06` |
 
