@@ -269,6 +269,12 @@ patches:
       image: ida_gearcards_at_cu_ida_desk
       px: [170, 120]
       rect: [0.6188, 0.375, 0.1062, 0.1667]
+  work_drive_torn:
+    shown_in:
+    - closeup: cu_work_drive
+      image: work_drive_torn_at_cu_work_drive
+      px: [752, 136]
+      rect: [0.27, 0.5389, 0.47, 0.1889]
   ida_table_filled:
     shown_in:
     - cam:

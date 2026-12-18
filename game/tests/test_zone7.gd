@@ -278,6 +278,9 @@ func test_gearcards_hard_only() -> void:
 		var kids := Interactions.children_of(st, "HS-IDA-DESK").map(func(c: Dictionary) -> String: return str(c["id"]))
 		check(kids.has("gearcards") == (lvl == "hard"), "%s: Ida's gear cards on her desk only on hard" % lvl)
 		check(PatchLayers.shown(st, "ida_gearcards") == (lvl == "hard"), "%s: the cards are seen (layer) only on hard" % lvl)
+		var torn := PatchLayers.for_closeup(st, "cu_work_drive").map(func(e: Dictionary) -> String: return str(e["id"]))
+		check(torn.has("work_drive_torn") == (lvl == "hard") and (lvl != "hard" or ResourceLoader.exists(
+			"res://assets/patches/work_drive_torn_at_cu_work_drive.png")), "%s: the drive drawing torn (close-up layer) only on hard" % lvl)
 	# QA z7 r1 Б-1: the tap point lies on the cards of the layer, not on the lamp
 	var gc: Dictionary = {}
 	for c in data.hotspot("HS-IDA-DESK")["action"]["children"]:
@@ -361,3 +364,20 @@ func test_snapshots_show_their_thing() -> void:
 				and Array(data.values("PZ-ARCH-04", lvl)["differ"]) == ["sum", "signature"], "%s %s: ARCH-04 answer unchanged" % [prof, lvl])
 		data.text_level = was)
 	check(regs.size() == 2 and regs[0] != regs[1], "felix_reg_no: test %s ≠ release" % str(regs))
+	# QA: the snapshot «Два счёта» cut the release sum («960 кро») — every line of both invoices fits, test/release, RU/EN
+	var lang_was := str(Game.settings.get("lang", "ru"))
+	var data_was: GameData = Game.data
+	Game.data = data
+	_profiles(func(prof: String) -> void:
+		var v := data.values("PZ-ARCH-04", "hard")
+		var p := {"invoice_no": str(v["invoice_no"]), "sum_true": Zone7.num(v["sum_true"]), "sum_altered": Zone7.num(v["sum_altered"])}
+		for lang in ["ru", "en"]:
+			Game.settings["lang"] = lang
+			var fs := Zone7Snaps.invoice_font_size(p, 205.0, 26)
+			var widest := 0.0
+			for k in ["doc.arch.invoice", "doc.arch.invoice_folder"]:
+				for ln in Game.t(k, p).split("\n"):
+					widest = maxf(widest, ThemeDB.fallback_font.get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+			check(fs >= 12 and widest <= 205.0, "%s %s: the invoice lines fit (%d px, size %d)" % [prof, lang, widest, fs]))
+	Game.settings["lang"] = lang_was
+	Game.data = data_was
