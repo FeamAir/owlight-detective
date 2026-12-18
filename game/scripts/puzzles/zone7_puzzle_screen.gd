@@ -72,14 +72,9 @@ func _stage_ui() -> void:
 
 
 func _review() -> void:
-	if mode == "hatch":
-		_done = true
-		_refresh()
-		return
-	set_answer(Zone7Puzzles.solution(Game.data, pz, level()))
-	_done = true
-	if _action:
-		_action.visible = false
+	begin_review()
+	if mode != "hatch":
+		set_answer(Zone7Puzzles.solution(Game.data, pz, level()))
 	_refresh()
 
 

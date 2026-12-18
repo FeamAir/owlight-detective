@@ -90,16 +90,16 @@ func _build() -> void:
 ## QA zone 5 r1 Б-1, М-3, Н-4: a solved screen opened again (the altar after CHAP-02, the sundial after MAZE-03) shows
 ## its solved state to read — the marks «star → slab», the open dial with the code; nothing to press.
 func _review() -> void:
+	begin_review()
 	set_answer(Zone5Puzzles.solution(Game.data, pz, level()))
 	if mode == "sundial":
 		input["open"] = true
-	_done = true
-	if _action:
-		_action.visible = false
 	_refresh()
 
 
 func _save_progress() -> void:
+	if reviewing:
+		return                                     # the solved answer shown to read is not progress
 	Game.state.puzzle_progress[pz] = input.duplicate(true)
 
 

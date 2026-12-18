@@ -1413,10 +1413,10 @@ hotspots:
         kind: closeup
         open_puzzle: PZ-IDA-01
       children:
-      - id: cards                       # карточки каталога (DOC-IDA-CARDS: записи стола)
-        x: 0.38
-        y: 0.52
-        size: 0.14
+      - id: cards                       # карточки каталога (DOC-IDA-CARDS: записи стола); круг на весь ящик (QA r2 Н-2)
+        x: 0.385
+        y: 0.56
+        size: 0.22
         document: DOC-IDA-CARDS
       - id: gearcards                   # зона 7, С (slice-07-spec 6.1): опись шестерён Иды — низ чертежа привода (WORK-04)
         x: 0.5

@@ -212,6 +212,34 @@ func _own() -> Callable:
 	return Zone4.owned_fn(_g.state)
 
 
+## QA zone 6 r2 Н-1: a solved puzzle opened again (`opener` opens it) is only read — the solved answer on the board,
+## no second «верная попытка», no reward or solve card, and Back closes it without «решено» (Clara does not repeat
+## her conclusion).
+func _reopen_solved(ex: Node, pz: String, opener: Callable) -> void:
+	var att := int(_g.state.stats_for(pz)["attempts"])
+	var lines: int = _g.state.flags.keys().filter(func(k: String) -> bool: return k.begins_with("line.")).size()
+	await opener.call()
+	await _frames(4)
+	var scr: Node = _screen(ex, pz)
+	_expect(scr != null, "%s: opens again" % pz)
+	if scr == null:
+		return
+	var emitted := [0]
+	scr.solved.connect(func(_p: String) -> void: emitted[0] += 1)
+	_expect(scr.reviewing and scr._done and not scr._continue.is_valid() and scr.reward_view == null
+			and not scr.card_visible(), "%s: opened again only to read (no solve card, nothing to take)" % pz)
+	await _shot(pz + "_reopened")
+	_expect(scr.on_back(), "%s: Back is handled" % pz)
+	await _frames(4)
+	_expect(_screen(ex, pz) == null, "%s: Back closes the solved screen" % pz)
+	_expect(emitted[0] == 0, "%s: Back does not report «решено» again" % pz)
+	_expect(int(_g.state.stats_for(pz)["attempts"]) == att, "%s: no second correct attempt (%d → %d)"
+			% [pz, att, int(_g.state.stats_for(pz)["attempts"])])
+	var lines2: int = _g.state.flags.keys().filter(func(k: String) -> bool: return k.begins_with("line.")).size()
+	_expect(lines2 == lines, "%s: no line said again (%d new)" % [pz, lines2 - lines])
+	await _close_all(ex)
+
+
 func _wait_unlock(scr: Node) -> void:
 	for i in 300:                               # the mechanism pauses after a wrong check (3 → 6 → 10 s)
 		if not scr.locked():
@@ -536,12 +564,17 @@ func _zone6(lvl: String) -> void:
 		_expect(Zone6.facts_visible(_g.state).size() == Array(_g.data.values("PZ-IDA-01", lvl)["facts"]).size(), "every entry read")
 	await _solve(ex, "PZ-IDA-01")
 	_expect(_g.state.clues.has("CL-CABINET-DRAWER") and _g.state.active_goals().has("G-21"), "CL-CABINET-DRAWER, G-21")
+	await _reopen_solved(ex, "PZ-IDA-01", func() -> void: ex.open_puzzle("PZ-IDA-01"))
 	# the letters (normal)
 	if lvl == "normal":
 		await _child(ex, "HS-IDA-DESK", "pocket")
 		_expect(_g.state.has(Zone6.POCKET) and _g.state.active_goals().has("S-19"), "the pocket: S-19")
 		await _solve(ex, "PZ-IDA-02", false)
 		_expect(_g.state.clues.has("CL-GRANDMA") and _g.state.documents.has("DOC-IDA-LETTER-1"), "CL-GRANDMA, the letters")
+		await _reopen_solved(ex, "PZ-IDA-02", func() -> void:        # the pocket tapped again (QA r2 Н-1)
+			var cu_desk: Node = await _closeup(ex, "HS-IDA-DESK")
+			if cu_desk:
+				ex._on_child(cu_desk, "HS-IDA-DESK", "pocket"))
 	# out of the room: Martha stays to finish
 	await _move(ex, "VP-GAL-1")
 	_expect(_g.state.has(Zone6.MARTHA_LEFT) and _g.state.has("line.DLG-IDAM6-010"), "Martha: «Я потом закончу»")

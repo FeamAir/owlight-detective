@@ -74,10 +74,8 @@ func _stage_ui() -> void:
 
 
 func _review() -> void:
+	begin_review()                                 # before set_answer: the letters' last magnet calls check()
 	set_answer(Zone6Puzzles.solution(Game.data, pz, level(), Zone4.owned_fn(Game.state)))
-	_done = true
-	if _action:
-		_action.visible = false
 	_refresh()
 
 

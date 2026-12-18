@@ -33,6 +33,7 @@ var _react: Label
 var _why: Label
 var _opened: Label
 var _solved_mode := false
+var reviewing := false             # a solved puzzle opened again, to read (begin_review): nothing counts or reports
 var _continue: Callable               # after solving: what «Дальше ›» does (Android Back does the same)
 var reaction: Dictionary = {}      # {line, tag} chosen on solving ({} when the puzzle has no reactions)
 var _conf_label: Label             # v2.0-C.2: «Уверенность ●●●○○» (normal / hard deduction screens)
@@ -78,9 +79,19 @@ func _save_progress() -> void:
 	pass
 
 
-## Android Back on a solved puzzle continues like «Дальше ›» (the solve must not be lost).
+## A solved puzzle opened again shows its solved state to read (QA zone 6 r2 Н-1): call before putting the answer in
+## (set_answer), so a check it triggers stops at once — no finish() before the card exists, no second «верная
+## попытка», no reward, no «решено» on Back and no Clara's conclusion again.
+func begin_review() -> void:
+	reviewing = true
+	_done = true
+	if _action:
+		_action.visible = false
+
+
+## Android Back on a solved puzzle continues like «Дальше ›» (the solve must not be lost); a review just closes.
 func on_back() -> bool:
-	if _done and _continue.is_valid():
+	if _done and not reviewing and _continue.is_valid():
 		_continue.call()
 		return true
 	return super.on_back()
@@ -505,6 +516,8 @@ var reward_view: RewardView         # the reward on the velvet, while it waits t
 
 
 func _finish_card(title_key: String) -> void:
+	if reviewing:
+		return
 	if node().get("kind") == "action":
 		_finish_action()
 		return
