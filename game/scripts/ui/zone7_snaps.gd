@@ -105,7 +105,7 @@ static func _invoices(ci: CanvasItem, v: Dictionary, r: Rect2, reg_no: String) -
 		"sum_altered": Zone7.num(v.get("sum_altered", 0))}
 	var font := ThemeDB.fallback_font
 	var w := (r.size.x - 30) * 0.5
-	var fs := int(clampf(w / 15.0, 16, 26))
+	var fs := invoice_font_size(p, w - 32, int(clampf(w / 15.0, 16, 26)))
 	for i in 2:
 		var pr := Rect2(r.position + Vector2(10 + i * (w + 10), 10), Vector2(w, r.size.y - 20))
 		ci.draw_rect(pr, BURNT if i == 0 else PAPER)
@@ -130,6 +130,21 @@ static func _invoices(ci: CanvasItem, v: Dictionary, r: Rect2, reg_no: String) -
 			burnt_corner(ci, pr)
 		else:
 			invoice_stamp(ci, pr, reg_no, fs)
+
+
+## The largest size ≤ fs at which every line of both invoices fits the width (QA: release «960 кро» was cut).
+static func invoice_font_size(p: Dictionary, width: float, fs: int) -> int:
+	var font := ThemeDB.fallback_font
+	while fs > 10:
+		var fits := true
+		for k in ["doc.arch.invoice", "doc.arch.invoice_folder"]:
+			for ln in Game.t(k, p).split("\n"):
+				if font.get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > width:
+					fits = false
+		if fits:
+			break
+		fs -= 1
+	return fs
 
 
 const STAMP_INK := Color(0.36, 0.2, 0.55, 0.9)    # violet office ink, apart from the black of the text

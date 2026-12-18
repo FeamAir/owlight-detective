@@ -45,6 +45,8 @@ patches:
   hatch_open:    { when: gate.GT-P30, note: "VP-GAL-1: лестница люка опущена, в проёме тёмные стропила мансарды" }
   # зона 7, С (QA зоны 7 r1 Б-1): опись шестерён Иды — стопка карточек на столе (слой скриптом: tools/make_ida_gearcards.py)
   ida_gearcards: { when: { all: [ev.EV-ZONE7-ENTER, difficulty.hard] }, note: "cu_ida_desk: карточки описи шестерён на углу стола (только С)" }
+  # С (revisit 18.12, DLG-WORK-125 «низ чертежа оторван»): чертёж привода с оторванным низом — как снимок SNAP-WORK-DRIVE (tools/make_drive_snap.py)
+  work_drive_torn: { when: difficulty.hard, note: "cu_work_drive: низ листа под нижним колесом оторван, за ним стена (только С)" }
   # зона 7 (QA zone7-paint-r1 С-4): грузы на полке тали по уровню — на базе панорамы 3 (Л), слои добавляют 4–5 (Н) / 4–6 (С)
   #   (values PZ-PIER-02 weights: Л 3, Н 5, С 6); рисованные слои — art_src/painted/z7/weights_layers7b.py
   shed_weights_normal: { when: difficulty.normal, note: "VP-SHED-1: на полке тали ещё 2 груза — всего 5 (Н)" }

@@ -275,6 +275,13 @@ class Snapshots(unittest.TestCase):
         r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "make_drive_snap.py"), "--check"],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        # the close-up on hard: the same torn part as a patch layer (rect = make_drive_snap RECT), only on hard
+        lay = yaml.safe_load((DATA / "world" / "patch_layers.yaml").read_text(encoding="utf-8"))["patches"]["work_drive_torn"]
+        e = next(e for e in lay["shown_in"] if e.get("closeup") == "cu_work_drive")
+        self.assertEqual(e["px"], [752, 136])
+        self.assertEqual([round(v * k) for v, k in zip(e["rect"], (1600, 720, 1600, 720))], [432, 388, 752, 136])
+        when = yaml.safe_load((DATA / "world" / "patches.yaml").read_text(encoding="utf-8"))["patches"]["work_drive_torn"]["when"]
+        self.assertEqual(when, "difficulty.hard")
 
 
 class FelixRegNo(unittest.TestCase):
