@@ -36,7 +36,7 @@ func _build() -> void:
 	add_child(UiKit.dim_layer(0.9))
 	var bg := TextureRect.new()
 	UiKit.full_rect(bg)
-	bg.texture = Game.data.texture("cu", str(BG.get(mode, "")))
+	bg.texture = Game.data.texture("cu", _bg_name())
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.modulate = Color(0.3, 0.3, 0.3)
@@ -85,6 +85,11 @@ func _build() -> void:
 	_refresh()
 	if Game.state.is_solved(pz) and not mode in ["crank", "vice"]:
 		_review()
+
+
+## The painted close-up behind the board (dimmed): BG by mode; the zone 6 / 7 screens add theirs.
+func _bg_name() -> String:
+	return str(BG.get(mode, ""))
 
 
 ## QA zone 5 r1 Б-1, М-3, Н-4: a solved screen opened again (the altar after CHAP-02, the sundial after MAZE-03) shows

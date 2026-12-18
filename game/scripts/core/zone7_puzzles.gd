@@ -136,14 +136,44 @@ static func pier03_targets(v: Dictionary) -> Array:
 
 
 ## The spot under a tap (fractions of the search picture): a target of the level, else "" (decoys and empty places).
+## A target's zone is the ellipse rx / ry around its drawn thing (docs/art/zone7/pier03_targets.yaml), else `radius`.
 static func pier03_spot_at(v: Dictionary, p: Vector2) -> String:
-	var spots: Dictionary = v.get("spots", {})
+	var best := ""
+	var best_d := INF
+	for t in pier03_targets(v):
+		var d := _ellipse_d(v, str(t), p)
+		if d <= 1.0 and d < best_d:
+			best = str(t)
+			best_d = d
+	return best
+
+
+## How far `p` is from a target in its own ellipse (1 — on the edge).
+static func _ellipse_d(v: Dictionary, t: String, p: Vector2) -> float:
+	var sp: Dictionary = v.get("spots", {}).get(t, {})
+	var at: Array = sp.get("at", [-1, -1])
 	var r := float(v.get("radius", 0.05))
+	var rx := maxf(float(sp.get("rx", r)), 0.001)
+	var ry := maxf(float(sp.get("ry", r)), 0.001)
+	return Vector2((p.x - float(at[0])) / rx, (p.y - float(at[1])) / ry).length()
+
+
+## The target under a tap: `f` in fractions of the picture, its size on the screen in px (QA zone 7 paint r1 Б-1:
+## 0.05 of the picture was ~23 px high on a phone).
+## A tap hits a target inside its ellipse rx / ry or within `min_r_px` of its centre; the nearest (in its own
+## measure) wins.
+static func pier03_spot_near(v: Dictionary, f: Vector2, px_per_frac: Vector2, min_r_px: float) -> String:
+	var spots: Dictionary = v.get("spots", {})
+	var best := ""
+	var best_d := INF
 	for t in pier03_targets(v):
 		var at: Array = spots.get(str(t), {}).get("at", [-1, -1])
-		if p.distance_to(Vector2(float(at[0]), float(at[1]))) <= r:
-			return str(t)
-	return ""
+		var d := minf(_ellipse_d(v, str(t), f),
+			((f - Vector2(float(at[0]), float(at[1]))) * px_per_frac).length() / maxf(min_r_px, 1.0))
+		if d <= 1.0 and d < best_d:
+			best = str(t)
+			best_d = d
+	return best
 
 
 static func pier03_done(v: Dictionary, found: Array) -> bool:

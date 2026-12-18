@@ -76,6 +76,14 @@ func test_pier03_search() -> void:
 			var at: Array = v["spots"][s]["at"]
 			check(Zone7Puzzles.pier03_spot_at(v, Vector2(float(at[0]), float(at[1]))) == str(s), "%s: %s found by its place" % [lvl, s])
 		check(not t.has("oil") and t.has("water_gate"), "%s: no oil (v0.2); the water gate (LL-5)" % lvl)
+		# QA paint r1 Б-1: the tap radius on the screen never below 48 dp; a decoy finds nothing
+		var px := Vector2(1000, 450)
+		var at0: Array = v["spots"][t[0]]["at"]
+		var p0 := Vector2(float(at0[0]), float(at0[1]))
+		check(Zone7Puzzles.pier03_spot_near(v, p0 + Vector2(44, 0) / px, px, 48.0) == str(t[0]), "%s: 44 px off — found" % lvl)
+		check(Zone7Puzzles.pier03_spot_near(v, p0 + Vector2(0, 80) / px, px, 48.0) != str(t[0]), "%s: 80 px off — not it" % lvl)
+		for d in v.get("decoys", []):
+			check(Zone7Puzzles.pier03_spot_near(v, Vector2(float(d[0]), float(d[1])), px, 48.0) == "", "%s: a decoy finds nothing" % lvl)
 
 
 func test_pier04_route_and_inventory() -> void:

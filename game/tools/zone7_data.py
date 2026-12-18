@@ -463,6 +463,10 @@ def check_pier04(d, rep, prof, vals) -> None:
             rep.err(f"{w}: {len(v.get('route') or [])} steps, the spec has {want[lvl]} (6.4)")
 
 
+SEARCH_PX = (1600, 720)          # cu_shed_search
+SEARCH_MIN_PX = 96
+
+
 def check_search(d, rep, prof, vals) -> None:
     for pz, key, want in (("PZ-PIER-03", "targets", {"easy": 4, "normal": 6, "hard": 8}),):
         for lvl in LEVELS:
@@ -477,9 +481,34 @@ def check_search(d, rep, prof, vals) -> None:
                     rep.err(f"{w}: {t} has no place")
             r = float(v.get("radius", 0.05))
             pts = [tuple(spots[t]["at"]) for t in tg if t in spots] + [tuple(p) for p in v.get("decoys") or []]
+            # QA zone 7 paint r1 Б-1: places are fractions of the painted picture cu_shed_search (1600×720); two of
+            # them (targets, decoys) at least 96 px apart there — the game's tap radius is ≥ 48 dp on the screen
             for a, b in itertools.combinations(pts, 2):
-                if ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 < 2 * r:
-                    rep.err(f"{w}: two places {a} {b} closer than two tap radii")
+                d_px = (((a[0] - b[0]) * SEARCH_PX[0]) ** 2 + ((a[1] - b[1]) * SEARCH_PX[1]) ** 2) ** 0.5
+                if d_px < SEARCH_MIN_PX:
+                    rep.err(f"{w}: two places {a} {b} are {d_px:.0f} px apart on the picture, < {SEARCH_MIN_PX}")
+            for t in tg:
+                at = (spots.get(t) or {}).get("at") or [-1, -1]
+                if not (0 <= float(at[0]) <= 1 and 0 <= float(at[1]) <= 1):
+                    rep.err(f"{w}: {t} at {at} is off the picture")
+                sp = spots.get(t) or {}
+                for dec in v.get("decoys") or []:                  # a decoy never inside a target's zone
+                    e = (((float(dec[0]) - float(at[0])) / float(sp.get("rx", r))) ** 2
+                         + ((float(dec[1]) - float(at[1])) / float(sp.get("ry", r))) ** 2) ** 0.5
+                    if e <= 1.0:
+                        rep.err(f"{w}: the decoy {dec} lies in the zone of {t}")
+            # the places the artist drew (docs/art/zone7/pier03_targets.yaml) — the values follow the picture
+            art = (GAME.parent / "docs/art/zone7/pier03_targets.yaml")
+            if art.exists():
+                drawn = yaml.safe_load(art.read_text(encoding="utf-8")) or {}
+                for t, e in (drawn.get("targets") or {}).items():
+                    sp = spots.get(t) or {}
+                    if [float(x) for x in sp.get("at") or []] != [float(x) for x in e["at"]] or \
+                            float(sp.get("rx", -1)) != float(e["rx"]) or float(sp.get("ry", -1)) != float(e["ry"]):
+                        rep.err(f"{w}: {t} {sp} ≠ the drawn place {e} (docs/art/zone7/pier03_targets.yaml)")
+                want_dec = sorted(tuple(float(x) for x in d_["at"]) for d_ in drawn.get("decoys") or [])
+                if sorted(tuple(float(x) for x in p) for p in v.get("decoys") or []) != want_dec:
+                    rep.err(f"{w}: decoys {v.get('decoys')} ≠ the drawn ones {want_dec}")
         hard = values(vals, pz, "hard")
         if "net_pressed" not in (hard.get("targets") or []):
             rep.err(f"values/{prof}.yaml {pz}: hard — the eighth target is the pressed net (6.3 v0.2)")

@@ -145,6 +145,7 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 		"document":
 			res["kind"] = "document"
 			res["doc"] = str(a.get("doc", act.get("doc", "")))     # zone 7: a state's own document (the maker's plate)
+			res["picture"] = str(a.get("asset", act.get("asset", "")))   # zone 7: the plate's close-up above its text
 			_give(st, res, res["doc"])
 			if a != act:
 				apply_effects(st, a, res)              # zone 7: the plate gives CL-PATENT-NO and Clara's line

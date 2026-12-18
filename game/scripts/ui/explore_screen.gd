@@ -555,7 +555,7 @@ func _handle(res: Dictionary) -> void:
 			_check_goals()
 			_move_to(str(res["to"]), res["lines"])
 		"document":
-			_open(DocumentView.new().setup(res["doc"]))
+			_open(DocumentView.new().setup(res["doc"]).with_picture(str(res.get("picture", ""))))
 			say(res["lines"], src)
 		"line", "locked":
 			if res.get("knock", false):

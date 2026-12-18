@@ -15,6 +15,14 @@ const IRON := Color(0.3, 0.3, 0.32)
 const ACT7 := {"drive": "pz.work04.wind", "hoist": "pz.pier02.release", "depth_chart": "pz.pier04.mark",
 	"patent_chest": "pz.arch02.open", "skylight": "pz.arch03.check", "stove": "pz.arch04.compare"}
 const TAP_MODES := ["shed_search", "depth_chart", "tower_door"]
+## QA zone 7 paint r1 С-5: the painted close-ups behind the screens (dimmed); the parts of a puzzle (the wheels of the
+## lock, the fragment, the scraps) stay drawn by code over them. The search shows its picture itself, undimmed, and
+## nothing behind it (Б-1: a dim copy beside it doubled the scene).
+## Not here, on purpose: cu_shed_hoist (its notches are the hard set — 6, 9, 11, 12, 13 and the plain one; easy and
+## normal have 3 and 5 weights) and cu_shed_map (the release piles; the test values differ) — a dimmed painting that
+## shows other numbers than the puzzle would contradict it; those two keep the drawn screen.
+const BG7 := {"shed_search": "", "hatch": "cu_gal_hatch", "patent_chest": "cu_arch_chest",
+	"skylight": "cu_arch_skylight", "stove": "cu_arch_stove", "drive": "cu_work_automaton"}
 
 
 func _build() -> void:
@@ -24,6 +32,12 @@ func _build() -> void:
 		board.gui_input.connect(_on_board_tap)
 	if mode == "tower_door":
 		_tower_layout()
+	elif mode == "shed_search":
+		_search_layout()
+
+
+func _bg_name() -> String:
+	return str(BG7.get(mode, super._bg_name()))
 
 
 func _fresh() -> Dictionary:
@@ -241,7 +255,10 @@ func _on_board_tap(ev: InputEvent) -> void:
 func tap_board(pos: Vector2) -> void:
 	match mode:
 		"shed_search":
-			var s := Zone7Puzzles.pier03_spot_at(_v, _frac(_search_rect(), pos))
+			# QA zone 7 paint r1 Б-1: the painted corner; a target is found by a tap on its thing (radius never below
+			# 48 dp); anything else finds nothing (spec 6.3: no penalty)
+			var sr := _search_rect()
+			var s := Zone7Puzzles.pier03_spot_near(_v, _frac(sr, pos), sr.size, UiKit.TAP * 0.5)
 			if s != "" and not input["found"].has(s):
 				input["found"].append(s)
 				_say(str(_v.get("spots", {}).get(s, {}).get("line", "")))
@@ -451,34 +468,114 @@ func _draw_hoist() -> void:
 
 # ============================================================ PIER-03 «Где ночевало пальто» (6.3)
 
+## The painted corner by the door (cu_shed_search, spec 6.3) as large as the board allows, its own aspect.
 func _search_rect() -> Rect2:
-	return Rect2(Vector2(10, 10), board.size - Vector2(20, 20))
+	var tex := Game.data.texture("cu", "cu_shed_search")
+	var asp := 1600.0 / 720.0
+	if tex != null and tex.get_height() > 0:
+		asp = float(tex.get_width()) / tex.get_height()
+	var w := board.size.x - 20.0
+	var h := minf(w / asp, board.size.y - 20.0)
+	w = h * asp
+	return Rect2(Vector2(10.0 + maxf(0.0, (board.size.x - 20.0 - w) * 0.5), 10.0), Vector2(w, h))
+
+
+## A wider board for the picture; the side column has the silhouettes of what to find (and the counter on Л / Н).
+func _search_layout() -> void:
+	board.anchor_right = 0.78
+	var scroll := side.get_parent().get_parent() as Control
+	if scroll:
+		scroll.anchor_left = 0.8
 
 
 func _side_shed_search() -> void:
 	if bool(_v.get("counter", false)):
 		side.add_child(_row_label(Game.t("pz.shed.found", {"n": input["found"].size(),
 			"m": Zone7Puzzles.pier03_targets(_v).size()}), TXT - 2, UiKit.LAMP))
+	side.add_child(SearchSilhouettes.new().setup(Zone7Puzzles.pier03_targets(_v), input["found"]))
 
 
 func _draw_shed_search() -> void:
 	var r := _search_rect()
-	board.draw_rect(r, Color(0.24, 0.2, 0.15))
-	board.draw_rect(Rect2(r.position + Vector2(r.size.x * 0.72, r.size.y * 0.3), Vector2(r.size.x * 0.22, r.size.y * 0.5)),
-		Color(0.35, 0.3, 0.25))                                                              # the water gate
+	var tex := Game.data.texture("cu", "cu_shed_search")
+	if tex != null:
+		board.draw_texture_rect(tex, r, false)
+	else:
+		board.draw_rect(r, Color(0.24, 0.2, 0.15))
+	board.draw_rect(r, Color(0.3, 0.26, 0.2), false, 2.0)
 	var spots: Dictionary = _v.get("spots", {})
-	var pts: Array = []
-	for k in spots:
-		pts.append(spots[k].get("at", [0, 0]))
-	pts.append_array(_v.get("decoys", []))
-	for at in pts:                                                                           # every thing looks alike
-		var c := r.position + Vector2(float(at[0]) * r.size.x, float(at[1]) * r.size.y)
-		board.draw_circle(c, 14, Color(0.5, 0.44, 0.36))
-		board.draw_line(c + Vector2(0, -14), c + Vector2(0, -26), IRON, 3.0)
-	for f in input["found"]:
+	for f in input["found"]:                                                                 # only what was found
 		var at2: Array = spots.get(str(f), {}).get("at", [0, 0])
-		board.draw_arc(r.position + Vector2(float(at2[0]) * r.size.x, float(at2[1]) * r.size.y), 26, 0, TAU, 32,
-			UiKit.LAMP, 3.0)
+		var c := r.position + Vector2(float(at2[0]) * r.size.x, float(at2[1]) * r.size.y)
+		board.draw_arc(c, maxf(26.0, UiKit.TAP * 0.4), 0, TAU, 40, UiKit.LAMP, 4.0)
+
+
+## The list of what to find (spec 6.3 «список-силуэты», class A — no words): one drawn sign per target, dim until
+## found. The signs are simple shapes of the things (a hook, a tuft of wool, the ring of a hat, the bolt of the gate,
+## a drop, a footprint, the net, a bit of string).
+class SearchSilhouettes extends Control:
+	const CELL := 76.0
+	const PER_ROW := 3
+	var targets: Array = []
+	var found: Array = []
+
+	func setup(t: Array, f: Array) -> SearchSilhouettes:
+		targets = t
+		found = f
+		var rows := int(ceil(t.size() / float(PER_ROW)))
+		custom_minimum_size = Vector2(PER_ROW * CELL, rows * CELL)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		return self
+
+	func _draw() -> void:
+		for i in targets.size():
+			var k := str(targets[i])
+			var c := Vector2((i % PER_ROW + 0.5) * CELL, (i / PER_ROW + 0.5) * CELL)
+			var on := found.has(k)
+			draw_rect(Rect2(c - Vector2(CELL, CELL) * 0.45, Vector2(CELL, CELL) * 0.9), Color(0.1, 0.09, 0.08, 0.8))
+			draw_rect(Rect2(c - Vector2(CELL, CELL) * 0.45, Vector2(CELL, CELL) * 0.9),
+				UiKit.LAMP if on else Color(0.45, 0.4, 0.33), false, 2.0)
+			_sign(k, c, UiKit.LAMP if on else Color(0.62, 0.58, 0.5))
+
+	func _sign(k: String, c: Vector2, col: Color) -> void:
+		match k:
+			"hook_dry":                                   # a hook
+				draw_line(c + Vector2(0, -22), c + Vector2(0, 6), col, 4.0)
+				draw_arc(c + Vector2(-8, 6), 8, 0, PI, 16, col, 4.0)
+			"fibres":                                     # a tuft of wool on a nail
+				draw_line(c + Vector2(-16, -10), c + Vector2(16, -10), col, 3.0)
+				for j in 5:
+					draw_line(c + Vector2(-10 + j * 5, -8), c + Vector2(-14 + j * 7, 14), col, 2.0)
+			"hat_circle":                                 # the dry ring of a hat in the dust
+				draw_arc(c, 18, 0, TAU, 32, col, 4.0)
+				draw_arc(c, 9, 0, TAU, 24, col, 2.0)
+			"water_gate":                                 # the bolt and the web from it to the frame
+				draw_rect(Rect2(c + Vector2(-18, -6), Vector2(36, 12)), col, false, 3.0)
+				draw_line(c + Vector2(6, -6), c + Vector2(22, -22), col, 1.5)
+				draw_line(c + Vector2(10, -6), c + Vector2(22, -14), col, 1.5)
+				draw_line(c + Vector2(14, -20), c + Vector2(20, -10), col, 1.5)
+			"no_drips":                                   # a drop, struck through: no drips
+				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -20), c + Vector2(10, 4), c + Vector2(0, 12),
+					c + Vector2(-10, 4)]), col)
+				draw_line(c + Vector2(-18, 16), c + Vector2(18, -18), Color(0.1, 0.09, 0.08), 4.0)
+				draw_line(c + Vector2(-18, 16), c + Vector2(18, -18), col, 2.0)
+			"threshold":                                  # a footprint on the sill
+				draw_line(c + Vector2(-24, 18), c + Vector2(24, 18), col, 3.0)
+				draw_circle(c + Vector2(0, 0), 9, col)
+				for j in 3:
+					draw_circle(c + Vector2(-7 + j * 7, -14), 3, col)
+			"net_pressed":                                # the net with a dent
+				for j in 4:
+					draw_line(c + Vector2(-20 + j * 13, -20), c + Vector2(-20 + j * 13, 20), col, 1.5)
+					draw_line(c + Vector2(-20, -20 + j * 13), c + Vector2(20, -20 + j * 13), col, 1.5)
+				draw_arc(c + Vector2(4, 4), 10, PI * 0.2, PI * 1.2, 16, col, 4.0)
+			"string":                                     # a bit of string, tied on the hook
+				var pts := PackedVector2Array()
+				for j in 9:
+					pts.append(c + Vector2(-20 + j * 5, sin(j * 1.3) * 8))
+				draw_polyline(pts, col, 3.0)
+			_:
+				draw_circle(c, 10, col)
 
 
 # ============================================================ PIER-04 «Карта глубин» (6.4)

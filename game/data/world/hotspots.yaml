@@ -184,6 +184,7 @@ hotspots:
       - when: [ev.EV-ZONE7-ENTER, {not_flag: seen.z7_plate_hall}]
         kind: document
         doc: DOC-MAKER-PLATE
+        asset: cu_hall_mech_plate                  # the plate painted, above its text (QA zone 7 paint r1 С-5)
         line: DLG-HALL-Z7-MECH-B
         line_if: {when: seen.z7_plate_study, line: DLG-HALL-Z7-MECH}
         set: [seen.z7_plate_hall]
@@ -326,6 +327,7 @@ hotspots:
       - when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}, has.IT-PUNCH-CARD]
         kind: document
         doc: DOC-MAKER-PLATE
+        asset: cu_study_plate                  # the plate painted, above its text (QA zone 7 paint r1 С-5)
         line: DLG-STUDY-Z7-PLATE
         line_by_level: {easy: DLG-STUDY-Z7-PLATE-E}
         lines: [DLG-STUDY-Z7]
@@ -334,6 +336,7 @@ hotspots:
       - when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}]
         kind: document
         doc: DOC-MAKER-PLATE
+        asset: cu_study_plate                  # the plate painted, above its text (QA zone 7 paint r1 С-5)
         line: DLG-STUDY-Z7-PLATE
         line_by_level: {easy: DLG-STUDY-Z7-PLATE-E}
         set: [seen.z7_plate_study]

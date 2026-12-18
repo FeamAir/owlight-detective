@@ -291,6 +291,14 @@ func _search(scr: Node, targets: Array) -> void:
 		await _tap_board(scr, scr.spot_pos(str(t)))
 	if scr.pz == "PZ-PIER-03":
 		_expect(_heard("DLG-SHED-033"), "PIER-03: the water gate seen (DLG-SHED-033)")
+		# QA paint r1 Б-1: the painted corner, whole on the board; the silhouettes of every target in the side column
+		var r: Rect2 = scr._search_rect()
+		_expect(Rect2(Vector2.ZERO, scr.board.size).encloses(r) and absf(r.size.x / r.size.y - 1600.0 / 720.0) < 0.02
+			and r.size.y >= 360.0, "PIER-03: the painted corner on the board (%s in %s)" % [r, scr.board.size])
+		# (by its shape, not its class: the screen's script can't be named here — it needs the Game autoload to compile)
+		var sil: Array = scr.side.get_children().filter(func(c: Node) -> bool: return c.has_method("_sign") and "targets" in c)
+		_expect(sil.size() == 1 and Array(sil[0].targets).size() == targets.size(),
+			"PIER-03: the list of silhouettes (%d)" % targets.size())
 
 
 ## ARCH-04: the scraps (turned upright, the foreign ones put aside) — the magnet takes them into the invoice.

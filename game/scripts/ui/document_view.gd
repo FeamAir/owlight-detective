@@ -14,6 +14,14 @@ func setup(id: String, extra: String = "") -> DocumentView:
 	return self
 
 
+var picture := ""                  # a close-up shown above the text (zone 7: the maker's plate, QA paint r1 С-5)
+
+
+func with_picture(asset: String) -> DocumentView:
+	picture = asset
+	return self
+
+
 ## The parameters of the clock texts (QA pass 3 B1/B2): the passport and the back of Midnight's note, from values
 ## PZ-HALL-01.passport — {bob_mark_from_bottom}, {anchor_span_teeth}, {going_hole}, {strike_hole}, {spring_len},
 ## {stop_free_dir}.
@@ -139,6 +147,15 @@ func _ready() -> void:
 	# (slice-04-texts doc.garden.book, QA К1)
 	if doc_id != "" and (str(Game.data.document(doc_id).get("builder", "")) == "maze_legend" or doc_id == "DOC-GARDEN-BOOK"):
 		v.add_child(MazeLegendView.new().setup(Game.state.difficulty if Game.state else "hard", UiKit.INK, false))
+	if picture != "" and Game.data.texture("cu", picture) != null:
+		var pic := TextureRect.new()
+		pic.name = "Picture"
+		pic.texture = Game.data.texture("cu", picture)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size = Vector2(0, 240)
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(pic)
 	var body := UiKit.label(doc_text(doc_id) if doc_id != "" else extra_text, UiKit.FONT_SUB + 2, UiKit.INK)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(body)

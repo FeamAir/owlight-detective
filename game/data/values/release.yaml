@@ -1286,16 +1286,16 @@ PZ-PIER-02:
 PZ-PIER-03:
   all:
     spots:
-      hook_dry:    { at: [0.30, 0.34], line: DLG-SHED-030 }
-      fibres:      { at: [0.40, 0.27], line: DLG-SHED-031 }
-      hat_circle:  { at: [0.30, 0.50], line: DLG-SHED-032 }
-      water_gate:  { at: [0.82, 0.55], line: DLG-SHED-033 }
-      no_drips:    { at: [0.30, 0.84], line: DLG-SHED-035 }
-      threshold:   { at: [0.58, 0.88], line: DLG-SHED-036 }
-      net_pressed: { at: [0.16, 0.34], line: DLG-SHED-034 }
-      string:      { at: [0.30, 0.20], line: DLG-SHED-037 }
-    decoys: [ [0.50, 0.34], [0.64, 0.34], [0.10, 0.70], [0.70, 0.20] ]
-    radius: 0.05
+      hook_dry:    { at: [0.30, 0.34], rx: 0.05, ry: 0.08, line: DLG-SHED-030 }
+      fibres:      { at: [0.40, 0.27], rx: 0.04, ry: 0.07, line: DLG-SHED-031 }
+      hat_circle:  { at: [0.30, 0.50], rx: 0.06, ry: 0.05, line: DLG-SHED-032 }
+      water_gate:  { at: [0.82, 0.55], rx: 0.06, ry: 0.08, line: DLG-SHED-033 }
+      no_drips:    { at: [0.30, 0.84], rx: 0.06, ry: 0.06, line: DLG-SHED-035 }
+      threshold:   { at: [0.58, 0.88], rx: 0.09, ry: 0.06, line: DLG-SHED-036 }
+      net_pressed: { at: [0.16, 0.34], rx: 0.05, ry: 0.09, line: DLG-SHED-034 }
+      string:      { at: [0.30, 0.20], rx: 0.03, ry: 0.07, line: DLG-SHED-037 }
+    decoys: [ [0.50, 0.34], [0.64, 0.34], [0.10, 0.74], [0.70, 0.20] ]
+    radius: 0.05                      # запасной круг; цели — эллипсы rx/ry по docs/art/zone7/pier03_targets.yaml (QA роспись r1 Б-1)
   easy:   { targets: [hook_dry, fibres, hat_circle, water_gate], counter: true }
   normal: { targets: [hook_dry, fibres, hat_circle, water_gate, no_drips, threshold], counter: true }
   hard:   { targets: [hook_dry, fibres, hat_circle, water_gate, no_drips, threshold, net_pressed, string], counter: false }
