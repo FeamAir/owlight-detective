@@ -240,7 +240,7 @@ class Geo:
 
 
 def scene_of_vp(vp: str) -> str:
-    return "slice01" if vp.split("-")[1] in ("GATE", "ALLEY", "PATH", "PIER") else "house"
+    return "slice01" if vp.split("-")[1] in ("GATE", "ALLEY", "PATH", "PIER", "SHED") else "house"
 
 
 def _stale(scene: str) -> bool:

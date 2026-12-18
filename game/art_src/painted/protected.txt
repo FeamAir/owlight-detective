@@ -23,9 +23,8 @@ assets/cu/*.jpg*
 # docs/art/zone5-cu-log.md), the zone 5 panoramas too (docs/art/zone5-pano-log.md): nothing is left here.
 # zone 6 blockout outputs, NOT painted yet (slice-06 14.3 A4, A6) — art_src/blockout_zone6.gd; same rule as zone 5.
 # pan_ida_1_day and the six cu_ida_* are painted (2026-12-18, docs/art/zone6-paint-log.md): nothing is left here.
-# zone 7 blockout outputs, NOT painted yet (slice-07 v0.2) — art_src/blockout_zone7.gd; same rule as zone 5
-!assets/pano/pan_shed_1_day.jpg*
-!assets/pano/pan_arch_1_day.jpg*
+# zone 7 blockout outputs, NOT painted yet (slice-07 v0.2) — art_src/blockout_zone7.gd; same rule as zone 5.
+# pan_shed_1_day and pan_arch_1_day are painted (2026-12-18, docs/art/zone7-paint-log.md); the close-ups stay here.
 !assets/cu/cu_shed_hoist.jpg*
 !assets/cu/cu_shed_map.jpg*
 !assets/cu/cu_shed_chest.jpg*

@@ -995,3 +995,35 @@ zones:
       - {what: extra, where: VP-IDA-1, yaw: 320.0, pitch: -17.0, why: "подушка кровати над изголовьем каркаса"}
       - {what: extra, where: VP-IDA-1, yaw: 50.0, pitch: -8.0, why: "восточная стена: филёнки и тяги деревянной панели"}
       - {what: extra, where: VP-IDA-1, yaw: 50.0, pitch: -15.0, why: "восточная стена: филёнки и тяги деревянной панели"}
+  zone7:
+    # Зона 7 (slice-07-spec v0.3, бриф 69): лодочный сарай изнутри и чердачный архив. Роспись — по каркасу
+    # (art_src/blockout_zone7.gd A1–A2): материалы Kontext по видам каркаса, чердак — по «богатому каркасу»
+    # (доски, штукатурка, кирпич в мировых координатах), предметы дописаны каждый в своём контуре
+    # (docs/art/zone7-paint-log.md). Предметы — obj_id каркаса.
+    viewpoints: [VP-SHED-1, VP-ARCH-1]
+    touch: true
+    flat: true
+    objects:
+      - {id: shed_hoist, obj_id: shed_hoist}
+      - {id: shed_weights, obj_id: shed_weights}
+      - {id: shed_map, obj_id: shed_map}
+      - {id: shed_oars, obj_id: shed_oars}
+      - {id: shed_chest, obj_id: shed_chest}
+      - {id: shed_inventory, obj_id: shed_inventory}
+      - {id: shed_search_hook, obj_id: shed_search_hook}
+      - {id: shed_search_shelf, obj_id: shed_search_shelf}
+      - {id: shed_search_net, obj_id: shed_search_net}
+      - {id: shed_threshold, obj_id: shed_threshold}
+      - {id: shed_watergate, obj_id: shed_watergate}
+      - {id: arch_skylight, obj_id: arch_skylight}
+      - {id: arch_board, obj_id: arch_board}
+      - {id: arch_stove, obj_id: arch_stove}
+      - {id: arch_invoice_folder, obj_id: arch_invoice_folder}
+      - {id: arch_chest, obj_id: arch_chest}
+      - {id: arch_photos, obj_id: arch_photos}
+      - {id: arch_hatch, obj_id: arch_hatch}
+    # Каркас до росписи: панорамы зоны 7 из коммита 367537f (бриф 69).
+    ref_dir: builds/zone7-blockout/ref
+    ref_commit: 367537f
+    decor_frames: []
+    accepted: []

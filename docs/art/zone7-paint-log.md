@@ -42,3 +42,98 @@
 - **automaton_arm_up** — поднятая рука собрана из пикселей самой росписи (`armc.py`: рукав и кисть с cu_work_automaton повёрнуты по каркасу), старая рука закрыта стеной (сдвинутая копия кладки). Ладонь пустая (spec 255: «ключа нет»; каркас рисует ключ). Модель рисовала вторую куклу/«призрак» руки — эти попытки (строки 9, 15–17) отброшены.
 - **cu_work_automaton (основа)**: на расписанном плане предплечье и кисть свисали ниже рамки слоя `automaton_arm_up` (rect 0.30–0.46 × 0–0.60), слой не мог их убрать. Рука перекомпонована из тех же пикселей: локоть выше, предплечье вперёд, кисть внутри рамки (как на каркасе). Строка 18 (стена моделью) не пошла — вышла «каменная рука».
 - Кит render_patches для cu_ida_desk и VP-IDA-1 был старым (до росписи Иды) — основы взяты из текущих картинок (`pview.py`).
+
+## Первый художник: панорамы VP-SHED-1 и VP-ARCH-1 (лимит $5)
+
+Две новые панорамы зоны 7: лодочный сарай изнутри `pan_shed_1_day` (VP-SHED-1) и чердачный архив `pan_arch_1_day`
+(VP-ARCH-1), по каркасу slice-07 v0.3 (бриф 69, origin 367537f). Слоёв-заплаток на этих двух точках нет
+(slice_07.yaml layers: все на других точках). Лимит — $5. Все запросы fal — через прокси
+(`game/art_src/painted/z7/fal_z7.py`), в подсказках нет названий и имён; в столбце «Итог» — заголовок
+X-Fal-Billable-Units ответа.
+
+## Траты
+
+| # | Время (UTC) | Модель | Что | Шт. | $ | Итого $ | Итог |
+|---|---|---|---|---|---|---|---|
+| 1 | 12-18 10:54 | `fal-ai/flux-general/inpainting` | SHED-1 одним кадром по каркасу 2048 сид 7101 сила 0.9 | 1 | 0.157 | 0.157 | ok → shed_a/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 2 | 12-18 10:54 | `fal-ai/flux-general/inpainting` | ARCH-1 одним кадром по каркасу 2048 сид 7201 сила 0.9 | 1 | 0.157 | 0.314 | ok → arch_a/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 3 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 90_0_90 | 1 | 0.040 | 0.354 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 4 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 45_0_90 | 1 | 0.040 | 0.394 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 5 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 0_0_90 | 1 | 0.040 | 0.434 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 6 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 135_0_90 | 1 | 0.040 | 0.474 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 7 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 180_0_90 | 1 | 0.040 | 0.514 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 8 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 225_0_90 | 1 | 0.040 | 0.554 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 9 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 270_0_90 | 1 | 0.040 | 0.594 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 10 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 315_0_90 | 1 | 0.040 | 0.634 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 11 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 0_55_90 | 1 | 0.040 | 0.674 | ok → K_0_55_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 12 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 90_55_90 | 1 | 0.040 | 0.714 | ok → K_90_55_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 13 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 180_55_90 | 1 | 0.040 | 0.754 | ok → K_180_55_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 14 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 270_55_90 | 1 | 0.040 | 0.794 | ok → K_270_55_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 15 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 45_m55_90 | 1 | 0.040 | 0.834 | ok → K_45_m55_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 16 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 135_m55_90 | 1 | 0.040 | 0.874 | ok → K_135_m55_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 17 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 315_m55_90 | 1 | 0.040 | 0.914 | ok → K_315_m55_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 18 | 12-18 10:56 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext материалы вид 225_m55_90 | 1 | 0.040 | 0.954 | ok → K_225_m55_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 19 | 12-18 10:59 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext потолок и пол вид 0_89_120 | 1 | 0.040 | 0.994 | ok → K_0_89_120/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 20 | 12-18 10:59 | `fal-ai/flux-pro/kontext` | SHED-1 Kontext потолок и пол вид 0_m89_120 | 1 | 0.040 | 1.034 | ok → K_0_m89_120/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 21 | 12-18 11:01 | `fal-ai/flux-general/inpainting` | SHED-1 по богатому каркасу (Kontext) 2048 сид 7102 сила 0.5 | 1 | 0.157 | 1.191 | ok → shed_b/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 22 | 12-18 11:01 | `fal-ai/flux-general/inpainting` | SHED-1 по богатому каркасу (Kontext) 2048 сид 7103 сила 0.62 | 1 | 0.157 | 1.348 | ok → shed_c/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 23 | 12-18 11:02 | `fal-ai/flux-pro/kontext` | предмет s_net2 (Kontext по каркасу) | 1 | 0.040 | 1.388 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 24 | 12-18 11:02 | `fal-ai/flux-pro/kontext` | предмет s_map (Kontext по каркасу) | 1 | 0.040 | 1.428 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 25 | 12-18 11:02 | `fal-ai/flux-pro/kontext` | предмет s_net (Kontext по каркасу) | 1 | 0.040 | 1.468 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 26 | 12-18 11:02 | `fal-ai/flux-pro/kontext` | предмет s_chest (Kontext по каркасу) | 1 | 0.040 | 1.508 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 27 | 12-18 11:02 | `fal-ai/flux-pro/kontext` | предмет s_map2 (Kontext по каркасу) | 1 | 0.040 | 1.548 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 28 | 12-18 11:02 | `fal-ai/flux-pro/kontext` | предмет s_net3 (Kontext по каркасу) | 1 | 0.040 | 1.588 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 29 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 180_0_90 | 1 | 0.040 | 1.628 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 30 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 135_0_90 | 1 | 0.040 | 1.668 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 31 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 0_0_90 | 1 | 0.040 | 1.708 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 32 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 225_0_90 | 1 | 0.040 | 1.748 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 33 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 90_0_90 | 1 | 0.040 | 1.788 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 34 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 45_0_90 | 1 | 0.040 | 1.828 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 35 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 270_0_90 | 1 | 0.040 | 1.868 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 36 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 315_0_90 | 1 | 0.040 | 1.908 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 37 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 0_m89_120 | 1 | 0.040 | 1.948 | ok → K_0_m89_120/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 38 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы вид 0_89_120 | 1 | 0.040 | 1.988 | ok → K_0_89_120/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 39 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы (пустой пол, без окон) вид 315_0_90 | 1 | 0.040 | 2.028 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 40 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы (пустой пол, без окон) вид 45_0_90 | 1 | 0.040 | 2.068 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 41 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы (пустой пол, без окон) вид 225_0_90 | 1 | 0.040 | 2.108 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 42 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы (пустой пол, без окон) вид 90_0_90 | 1 | 0.040 | 2.148 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 43 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы (пустой пол, без окон) вид 0_0_90 | 1 | 0.040 | 2.188 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 44 | 12-18 11:06 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext материалы (пустой пол, без окон) вид 135_0_90 | 1 | 0.040 | 2.228 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 45 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу вид 90_0_90 | 1 | 0.040 | 2.268 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 46 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу вид 180_0_90 | 1 | 0.040 | 2.308 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 47 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу вид 135_0_90 | 1 | 0.040 | 2.348 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 48 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу вид 45_0_90 | 1 | 0.040 | 2.388 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 49 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу вид 225_0_90 | 1 | 0.040 | 2.428 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 50 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу вид 0_0_90 | 1 | 0.040 | 2.468 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 51 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу вид 270_0_90 | 1 | 0.040 | 2.508 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 52 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу вид 315_0_90 | 1 | 0.040 | 2.548 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 53 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу (повтор) вид 180_0_90 | 1 | 0.040 | 2.588 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 54 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу (повтор) вид 135_0_90 | 1 | 0.040 | 2.628 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 55 | 12-18 11:10 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу (повтор) вид 270_0_90 | 1 | 0.040 | 2.668 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 56 | 12-18 11:11 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу (юго-восток) вид 157.5_0_90 | 1 | 0.040 | 2.708 | ok → K_157.5_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 57 | 12-18 11:13 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 90_0_90 | 1 | 0.040 | 2.748 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 58 | 12-18 11:13 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 0_0_90 | 1 | 0.040 | 2.788 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 59 | 12-18 11:13 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 135_0_90 | 1 | 0.040 | 2.828 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 60 | 12-18 11:13 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 225_0_90 | 1 | 0.040 | 2.868 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 61 | 12-18 11:14 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 45_0_90 | 1 | 0.040 | 2.908 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 62 | 12-18 11:14 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 180_0_90 | 1 | 0.040 | 2.948 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 63 | 12-18 11:14 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 270_0_90 | 1 | 0.040 | 2.988 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 64 | 12-18 11:14 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 315_0_90 | 1 | 0.040 | 3.028 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 65 | 12-18 11:14 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 0_89_120 | 1 | 0.040 | 3.068 | ok → K_0_89_120/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 66 | 12-18 11:14 | `fal-ai/flux-pro/kontext` | ARCH-1 Kontext по богатому каркасу v2 вид 0_m89_120 | 1 | 0.040 | 3.108 | ok → K_0_m89_120/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 67 | 12-18 11:18 | `fal-ai/flux-pro/kontext` | предмет a_stove (Kontext по каркасу) | 1 | 0.040 | 3.148 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 68 | 12-18 11:18 | `fal-ai/flux-pro/kontext` | предмет a_photos (Kontext по каркасу) | 1 | 0.040 | 3.188 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 69 | 12-18 11:18 | `fal-ai/flux-pro/kontext` | предмет a_hatch (Kontext по каркасу) | 1 | 0.040 | 3.228 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 70 | 12-18 11:18 | `fal-ai/flux-pro/kontext` | предмет a_chest (Kontext по каркасу) | 1 | 0.040 | 3.268 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 71 | 12-18 11:18 | `fal-ai/flux-pro/kontext` | предмет a_board (Kontext по каркасу) | 1 | 0.040 | 3.308 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 72 | 12-18 11:18 | `fal-ai/flux-pro/kontext` | предмет a_sh2 (Kontext по каркасу) | 1 | 0.040 | 3.348 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 73 | 12-18 11:18 | `fal-ai/flux-pro/kontext` | предмет a_sh1 (Kontext по каркасу) | 1 | 0.040 | 3.388 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 74 | 12-18 11:18 | `fal-ai/flux-pro/kontext` | предмет a_sh3 (Kontext по каркасу) | 1 | 0.040 | 3.428 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+
+## Итог (12-18)
+- Вызовов fal: 74, всего **$3.43** из $5.
+- Сарай (VP-SHED-1): rich-каркас → Kontext по 8 видам + зенит/надир → правки предметов (сундук, сети, карта, гири) → сеть и вода у слипа процедурно (`shedfix7.py`).
+- Чердак (VP-ARCH-1): `richarch7.py` (пол — прямые доски из `plank7.py`, стены — известь, трубы — кирпич) → Kontext по 7 видам (`kview7.py comp`) → `floorblend7.py` (ближний пол и кровля выше 22° — из rich-каркаса) → `kneeblend7.py` (стены во всю высоту; кирпич, перешедший на дальние полки, снят) → `chain_arch.sh`-правки предметов → `archfix7.py` (папка, луч) → `kneeblend7.py` SHELVES_ONLY=1.
+- pano_qa --zone 7: ГОДНО (предметы на месте, лишнего нет, шов 0/360 чистый).
+- Слоёв-заплат на этих двух точках в slice_07.yaml нет — рисовать нечего.
+- Листы до/после: `docs/art/zone7/shed_before_after.jpg`, `docs/art/zone7/arch_before_after.jpg`.
