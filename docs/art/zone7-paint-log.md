@@ -68,6 +68,12 @@
 | 59 | 12-18 12:53 | `fal-ai/flux-general/inpainting` | cu_shed_hoist: карта без текста (inpaint) | 1 | 0.086 | 4.660 | ok → hoist_f2/ (1 файл.) [X-Fal-Billable-Units=2] |
 | 60 | 12-18 12:53 | `fal-ai/flux-general/inpainting` | cu_shed_hoist: сеть вместо светлой доски (inpaint) | 1 | 0.086 | 4.746 | ok → hoist_f3/ (1 файл.) [X-Fal-Billable-Units=2] |
 | 61 | 12-18 12:53 | `fal-ai/flux-general/inpainting` | cu_shed_search: сеть на раме вместо светлой доски (inpaint) | 1 | 0.086 | 4.832 | ok → search_f/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 62 | 12-18 13:46 | `fal-ai/flux-pro/kontext` | cu_shed_search: крупный план (Kontext по каркасу) | 1 | 0.040 | 4.872 | ok → cu_shed_search_r3a/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 63 | 12-18 13:48 | `fal-ai/flux-general/inpainting` | cu_shed_search: крупный план по каркасу (контуры) | 1 | 0.086 | 4.958 | ok → cu_shed_search_21r3b/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 64 | 12-18 13:49 | `fal-ai/flux-pro/kontext` | cu_shed_search: крупный план (Kontext по каркасу) | 1 | 0.040 | 4.998 | ok → cu_shed_search_r3k5/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 65 | 12-18 13:49 | `fal-ai/flux-pro/kontext` | cu_shed_search: крупный план (Kontext по каркасу) | 1 | 0.040 | 5.038 | ok → cu_shed_search_r3k29/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 66 | 12-18 13:49 | `fal-ai/flux-general/inpainting` | cu_shed_search: крупный план по каркасу (контуры) | 1 | 0.086 | 5.124 | ok → cu_shed_search_7r3p/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 67 | 12-18 13:52 | `fal-ai/flux-general/inpainting` | cu_shed_search: лужи и потёки под сырыми крюками, следы на пороге, ворсинки (inpaint) | 1 | 0.086 | 5.210 | ok → s_inp1/ (1 файл.) [X-Fal-Billable-Units=2] |
 
 Итог второго художника, проход 1 (18.12): **$2.064 по журналу** (24 запроса; цена в журнале — верхняя оценка $0.086 за запрос; по `X-Fal-Billable-Units` — 31 единица: 2 на кадр 1600×720, 1 на малые кадры).
 
