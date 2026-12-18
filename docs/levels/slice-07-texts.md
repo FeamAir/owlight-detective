@@ -1,6 +1,6 @@
 # Зона 7 «День 2, ближе к вечеру: привратник, лодочный сарай, архив» — тексты RU/EN
 
-Статус: **v0.2 (17.12.2026), сценарист, черновик.** v0.2 — по spec v0.2: Феликс о ключе от сарая — «в ящике у входа их нет, видно, хозяин унёс в мастерскую» (`DLG-FELS-021`); «Гримма» на счёте нет, номер и суммы счёта — из values. v0.1 написано по `docs/levels/slice-07-spec.md` **v0.1** и решению директора 63 (`docs/00-brief.md`). Механика, ID узлов и значения берутся из spec. Если ID здесь и в spec разойдутся, ID берётся из spec, а текст отсюда. Новые ID — раздел 13.
+Статус: **v0.2.1 (18.12.2026) — правка ЛД по spec v0.3 [РЕШЕНИЕ ЛД]: только строки бонуса `ARCH-05`** (ставень обсерватории → дверь башни, сравнение от фонтана; новые `DLG-ARCH-050-H`, `DLG-ARCH-052-H`, `LOGIC-ARCH-05-H`, `FB-ARCH05-OLD/-SAME`, `doc.arch.photo.back_late`, `snap.arch_tower_late`, `pz.arch05.*`, `cu.open.PZ-ARCH-05.hard`; `card.cl_tower_shutter` → `card.cl_tower_door`, `q.tower_shutter` → `q.tower_door`). Сценаристке — вычитать голос. **v0.2 (17.12.2026), сценарист, черновик.** v0.2 — по spec v0.2: Феликс о ключе от сарая — «в ящике у входа их нет, видно, хозяин унёс в мастерскую» (`DLG-FELS-021`); «Гримма» на счёте нет, номер и суммы счёта — из values. v0.1 написано по `docs/levels/slice-07-spec.md` **v0.1** и решению директора 63 (`docs/00-brief.md`). Механика, ID узлов и значения берутся из spec. Если ID здесь и в spec разойдутся, ID берётся из spec, а текст отсюда. Новые ID — раздел 13.
 Опоры:
 - библия **v7.0**: 4 — Феликс, Ида; 6.2; 7.2 — П06, П30; таблица актов и «Кража фрагмента»; 7.4 — локации 14, 17, 23; 13.12;
 - `docs/story/dialogue-style.md`;
@@ -45,7 +45,7 @@
 | 2 | **Масло на петле сарая (С)** | **Раскрывает — заменить.** Причин две. 1) «Свежее масло» лексически ведёт к «смазке» — главной улике акта V, а её до акта V не называем. 2) Запасной ключ с якорем лежал в автомате с 7 октября. «Замком недавно пользовались» значит, что есть второй ключ, а он есть только у Феликса (библия 6.2, проверка «ключи Феликса»). Внимательный игрок на С выйдет на него на акт раньше. **Замена цели:** «сеть на стене у крюка примята — пальто прижимало её всю ночь». Реплика `DLG-SHED-034` — новая (раздел 3.3). То, что сарай ночью открывали, игрок и так знает из `CL-COAT-SHED`: пальто здесь висело. Вывод «чьим ключом» — акт V |
 | 3 | **Феликс в кабинете Тарна** | **Годится по его линии.** Он секретарь: бумаги для нотариуса к семнадцатому — его прямая работа, и семья это знает. Под этим — его настоящая цель: найти новое завещание раньше нотариуса (библия 4: завещание запускает аудит). Вслух этого нет. Тон — услужливо-спокойный, платок, пальцы. Подозрительно ровно настолько, насколько надо: одна фраза об архиве («ничего интересного») — честная зацепка к `ARCH-04`, без вывода Клары. Никаких ходов, смазки, ночи |
 | 4 | Строка-переход конца зоны 6 к «Полночи» | Конец зоны 6 (`DLG-IDAC-025`, `DLG-END6-001`) не меняю. Переход — первые строки зоны 7: Ида говорит, что господин Ром с обеда в кабинете хозяина (`DLG-Z7-002`), Клара: «"Полночь" подождёт — при нём я её будить не стану» (`DLG-Z7-003`). Так причина в мире названа до того, как игрок дойдёт до кабинета |
-| 5 | **Окно архива на север** | **Да.** Библия 7.4, локация 23: слуховое окно на северном скате, ровный свет; башни из него не видно. Ставень обсерватории — из окна коридора на старом фото (бонус `ARCH-05`). Исправлено в v7.0 |
+| 5 | **Окно архива на север** | **Да.** Библия 7.4, локация 23: слуховое окно на северном скате, ровный свет; башни из него не видно. Ставень обсерватории — из окна коридора на старом фото (бонус `ARCH-05`). Исправлено в v7.0. **v0.2.1 (ЛД):** ставня на росписи нет — `ARCH-05` теперь сравнивает старый снимок с дверью башни от фонтана (spec v0.3, 6.9) |
 | 6 | Новые тексты | Опись сундука — 7.2; записка на чертеже — 7.1; таблички патента — 7.3; маршрут на карте глубин — 7.2; патентный лист и счёт — 7.4–7.5 |
 | 7 | Время | **Да.** Зона 7 — «день 2, ближе к вечеру, ещё светло», часы холла — четыре. «Вечер» акта IV — с ужина (зона 8). В строках: «до ужина», «ещё светло» |
 | бриф 63 | Счёт актов в библии | Сверено с `puzzle-list.md` (2.х): в акте III было 19, минус `WORK-04`, `PIER-02/03/04` → **15**; в акте IV было 19, плюс те же 4 → **23**. Итог 104 не меняется. Исправлено в таблице актов (v7.0) |
@@ -173,9 +173,11 @@
 | DLG-ARCH-040 | печка · thoughtful | «В печке обгорелые клочки. А рядом папка "Счета" — целая.» | "Charred scraps in the stove. And next to it, a folder marked 'Accounts' — intact." | |
 | DLG-ARCH-041 | экран `ARCH-04`, клочки собраны · thoughtful | «Тот же счёт, что в папке. Почти тот же.» | "The same invoice as in the folder. Almost the same." | |
 | DLG-ARCH-042 | после `ARCH-04` · thoughtful | «Сгорела настоящая копия. В папке сумма другая — и подпись чужой рукой.» | "The real copy was burned. The one in the folder has a different sum — and a signature in another hand." | → `CL-ALTERED-INVOICE`; без «кто» и «когда» |
-| DLG-ARCH-050 | коробка с фото, снимок башни · calm | «Старый снимок башни. На обороте — год.» | "An old photograph of the tower. A year on the back." | → `SNAP-ARCH-TOWER-OLD` |
-| DLG-ARCH-051 | окно коридора, режим сравнения · thoughtful | «Сравню со снимком — отсюда башню видно.» | "I'll compare it with the photograph — the tower is visible from here." | бонус `ARCH-05`, VP-CORR-1 |
-| DLG-ARCH-052 | после `ARCH-05` · surprised | «На снимке ставень обсерватории закрыт. А сейчас — приоткрыт. Марта говорит, туда никто не ходит.» | "In the photograph, the observatory shutter is closed. Now it stands ajar. Martha says no one goes up there." | → `CL-TOWER-SHUTTER`, `Q-TOWER-SHUTTER` |
+| DLG-ARCH-050 | коробка с фото, снимок башни, Л и Н · calm | «Старый снимок башни. На обороте — год и откуда снимали: от фонтана.» | "An old photograph of the tower. On the back — the year, and where it was taken: by the fountain." | → `SNAP-ARCH-TOWER-OLD`; v0.2.1: «Фонтан» — подпись VP-ALLEY-1 на карте |
+| DLG-ARCH-050-H | то же, С · calm | «Два снимка башни, оба от фонтана. Годы на обороте разные.» | "Two photographs of the tower, both from the fountain. Different years on the back." | v0.2.1; → `SNAP-ARCH-TOWER-OLD`, `SNAP-ARCH-TOWER-LATE` |
+| DLG-ARCH-051 | VP-ALLEY-1, башня (`HS-ALLEY-TOWER`), режим сравнения · thoughtful | «Снимали отсюда. Сравню.» | "It was taken from here. Let me compare." | v0.2.1; бонус `ARCH-05` |
+| DLG-ARCH-052 | после `ARCH-05`, Л и Н · surprised | «На снимке у двери башни ручка и скважина. Теперь — ни того, ни другого. Открыть её можно только изнутри.» | "In the photograph the tower door has a handle and a keyhole. Now it has neither. It can only be opened from inside." | v0.2.1; → `CL-TOWER-DOOR`, `Q-TOWER-DOOR` |
+| DLG-ARCH-052-H | после `ARCH-05`, С · surprised | «На снимке {photo_year_late} у двери ещё ручка и скважина. Сняли их позже. Открыть дверь можно только изнутри.» | "In the {photo_year_late} photograph the door still has its handle and keyhole. They were taken off later. The door can only be opened from inside." | v0.2.1; → `CL-TOWER-DOOR`, `Q-TOWER-DOOR` |
 
 ---
 
@@ -246,7 +248,8 @@
 | doc.arch.invoice.title | `SNAP-ARCH-INVOICE` | Счёт из печки | The invoice from the stove | |
 | doc.arch.invoice | обгорелый (собранный) | Фабрике «Совиные часы»\nСчёт № {invoice_no}\nЛатунь листовая — {sum_true} крон\nПринял: [подпись] | To the Owl Clock Works\nInvoice No. {invoice_no}\nSheet brass — {sum_true} crowns\nReceived: [signature] | v0.2: values `invoice_no` (test 1927/114, год в номере), `sum_true` (test 1 240); подпись — рисунок |
 | doc.arch.invoice_folder | экземпляр из папки | Фабрике «Совиные часы»\nСчёт № {invoice_no}\nЛатунь листовая — {sum_altered} крон\nПринял: [подпись] | To the Owl Clock Works\nInvoice No. {invoice_no}\nSheet brass — {sum_altered} crowns\nReceived: [signature] | v0.2: `sum_altered` (test 1 840); другая подпись (рисунок); фамилий на счёте нет |
-| doc.arch.photo.back | оборот старого снимка башни | Башня. {photo_year} | The tower. {photo_year} | `PZ-ARCH-05.all.photo_year` |
+| doc.arch.photo.back | оборот старого снимка башни | Башня. Вид от фонтана. {photo_year} | The tower, from the fountain. {photo_year} | `PZ-ARCH-05.all.photo_year`; v0.2.1: «от фонтана» |
+| doc.arch.photo.back_late | оборот позднего снимка, только С | Башня. Вид от фонтана. {photo_year_late} | The tower, from the fountain. {photo_year_late} | v0.2.1; `PZ-ARCH-05.all.photo_year_late` |
 
 ---
 
@@ -262,9 +265,9 @@
 | card.cl_patent_no | `CL-PATENT-NO` | Номер патента «Совиных часов» — на табличке каждого изделия | The Owl Clock patent number — on every piece's maker's plate | |
 | card.cl_coauthor | `CL-COAUTHOR` | Лист чертили двое; вторую метку с патента соскоблили | Two people drew the sheet; the second mark was scraped off the patent | без «соавтор» |
 | card.cl_altered_invoice | `CL-ALTERED-INVOICE` | Счёт 1927 года: настоящую копию сожгли, в папке сумма переправлена | The 1927 invoice: the real copy was burned, the one in the folder has an altered sum | |
-| card.cl_tower_shutter | `CL-TOWER-SHUTTER` | Ставень обсерватории приоткрыт — в башне кто-то бывает | The observatory shutter stands ajar — someone goes up the tower | бонус |
+| card.cl_tower_door | `CL-TOWER-DOOR` (бывш. `CL-TOWER-SHUTTER`) | С двери башни сняли ручку и скважину — её запирают изнутри | The handle and keyhole were taken off the tower door — it is locked from inside | бонус; v0.2.1 |
 | q.shed | `Q-SHED` | Ключ от сарая — у хозяина в мастерской? | The boathouse key — with the master in the workshop? | |
-| q.tower_shutter | `Q-TOWER-SHUTTER` | Кто открывал ставень обсерватории? | Who opened the observatory shutter? | бонус |
+| q.tower_door | `Q-TOWER-DOOR` (бывш. `Q-TOWER-SHUTTER`) | Кто запирает башню изнутри? | Who locks the tower from inside? | бонус; v0.2.1; `Q-TOWER` зоны 1 остаётся |
 | fact.felix.study | «Люди → Феликс», `FELS-011` | С обеда в кабинете Тарна: бумаги для нотариуса | In Tarn's study since lunch: papers for the notary | |
 | fact.felix.archive | «Люди → Феликс», `FELS-031` | Об архиве: «ничего интересного» | On the archive: 'nothing of interest' | карандаш |
 | fact.ida.fragment | «Люди → Ида», после `EV-FRAG-IDA` | Лист 1901 года — у неё до утра | Has the 1901 sheet until morning | |
@@ -273,6 +276,7 @@
 | nb.casepage.zone7 | страница дела, после `EV-ZONE7-END` | 16 октября, перед ужином. Привратник отдал ключ, сарай открыт: пальто ночевало там. Патент 1901 года — одно имя, вторая метка соскоблена. Лист у Иды до утра. | 16 October, before supper. The Doorman gave up the key, the boathouse is open: the coat spent the night there. The 1901 patent — one name, the second mark scraped away. Ida has the sheet until morning. | |
 | snap.arch_patent | `SNAP-ARCH-PATENT` | Патент и фрагмент на просвет | The patent and the fragment against the light | |
 | snap.arch_tower_old | `SNAP-ARCH-TOWER-OLD` | Старый снимок башни | Old photograph of the tower | |
+| snap.arch_tower_late | `SNAP-ARCH-TOWER-LATE`, только С | Снимок башни поновее | A later photograph of the tower | v0.2.1 |
 | snap.arch_invoice | `SNAP-ARCH-INVOICE` | Два счёта 1927 года | Two invoices from 1927 | |
 
 ### 7.2. Поля карточек (`.where` / `.seen` / `.thought`)
@@ -353,7 +357,8 @@
 | LOGIC-ARCH-02 | `ARCH-02` | «Патент на "Совиные часы" один — и номер его на каждом изделии.» | "There is one Owl Clock patent — and its number is on every piece." | |
 | LOGIC-ARCH-03 | `ARCH-03` | «По наколам листы легли один в один: чертили двое, а вторую метку стёрли.» | "By the pinholes the sheets lie exactly: two drew it, and the second mark was erased." | |
 | LOGIC-ARCH-04 | `ARCH-04` | «Сгорела настоящая копия. В папке — та, где сумму переправили.» | "The real copy burned. The folder holds the one with the altered sum." | |
-| LOGIC-ARCH-05 | `ARCH-05` | «На старом снимке ставень закрыт. Сейчас — нет.» | "In the old photograph the shutter is closed. Now it isn't." | |
+| LOGIC-ARCH-05 | `ARCH-05`, Л и Н | «На старом снимке у двери ручка и скважина. Сейчас их нет — снаружи дверь не открыть.» | "In the old photograph the door has a handle and a keyhole. Now they're gone — the door can't be opened from outside." | v0.2.1 |
+| LOGIC-ARCH-05-H | `ARCH-05`, С | «Всё, что уже есть на снимке {photo_year_late}, изменилось раньше. Позже изменилась только дверь.» | "Everything already in the {photo_year_late} photograph changed earlier. After that, only the door changed." | v0.2.1 |
 
 ### 10.2. Реакции на ошибку (`FB-*`)
 
@@ -373,6 +378,8 @@
 | FB-ARCH02-N | Н, С | «Сундук не открылся.» | "The chest stays shut." | + пауза |
 | FB-ARCH03-N | Н, С | «Отверстия не на наколах. Не сходится.» | "The holes aren't on the pinholes. It doesn't line up." | + пауза |
 | FB-ARCH04-N | «сравнить», неверная отметка | «Здесь одинаково.» | "This part is the same." | − уверенность |
+| FB-ARCH05-OLD | `ARCH-05`, С: «Ответить» на отличии, которое есть и на позднем снимке | «На снимке {photo_year_late} уже так. Это старше.» | "It's already like this in the {photo_year_late} photograph. That's older." | + пауза; v0.2.1 |
+| FB-ARCH05-SAME | `ARCH-05`, С: «Ответить» там, где отличий нет | «Здесь всё как на снимках.» | "Here everything matches the photographs." | + пауза; v0.2.1 |
 
 ### 10.3. Реакции после решения (`REACT-*`)
 
@@ -401,9 +408,11 @@
 | REACT-ARCH04-1 | clean · thoughtful | «Две копии, одна сгорела. Сравнила.» | "Two copies, one burned. Compared." |
 | REACT-ARCH04-2 | story · thoughtful | «Счета правили годами. Кто держал их в руках?» | "The accounts were altered for years. Who had them in hand?" |
 | REACT-ARCH04-3 | after_errors · calm | «Цифры похожи, как близнецы. Отец бы заметил сразу. Я — со второго раза.» | "The figures look alike as twins. Father would have seen it at once. I saw it the second time." |
-| REACT-ARCH05-1 | clean · surprised | «Ставень приоткрыт. На снимке — закрыт.» | "The shutter is ajar. In the photograph — closed." |
-| REACT-ARCH05-2 | story · thoughtful | «"Туда никто не ходит". Тогда кто открыл?» | "'No one goes up there.' Then who opened it?" |
-| REACT-ARCH05-3 | after_errors · calm | «Я считала каждую ворону на крыше. Ставень — главное.» | "I counted every crow on the roof. The shutter is what matters." |
+| REACT-ARCH05-1 | clean · surprised | «Ни ручки, ни скважины. А на снимке — были.» | "No handle, no keyhole. Yet in the photograph — there were." |
+| REACT-ARCH05-2 | story · thoughtful | «"Хозяин туда никого не пускает". А кто тогда запирает изнутри?» | "'The master lets no one up there.' Then who locks it from inside?" |
+| REACT-ARCH05-3 | after_errors · calm | «Плющ, клумба, окна — всё менялось. А важна одна дверь.» | "Ivy, flower bed, windows — everything changed. Only the door matters." |
+
+v0.2.1: `REACT-ARCH05-2` цитирует Марту из зоны 1 (`DLG-INTRO-018`). `-3` возможна только на С (ошибки есть только там).
 
 `REACT-ARCH04-3` — третье упоминание отца в зоне (с `REACT-PIER02-1` — в другой локации). Самолюбования в ней нет. Если директор сочтёт, что отца много, — заменить на «Цифры похожи, как близнецы. Сравнивать — медленно».
 
@@ -457,7 +466,7 @@
 | pz.title.PZ-ARCH-02 | экран | Сундук с патентами | The chest of patents | |
 | pz.title.PZ-ARCH-03 | экран | Патент на просвет | The patent against the light | |
 | pz.title.PZ-ARCH-04 | экран | Счета в печке | Invoices in the stove | |
-| pz.title.PZ-ARCH-05 | экран | Ставень обсерватории | The observatory shutter | |
+| pz.title.PZ-ARCH-05 | экран | Дверь башни | The tower door | v0.2.1 |
 | cu.open.PZ-WORK-04 | кнопка | Собрать привод | Assemble the drive | |
 | cu.open.PZ-PIER-02 | то же | Заняться талью | Work the hoist | |
 | cu.open.PZ-PIER-03 | то же | Осмотреть угол | Search the corner | |
@@ -466,6 +475,10 @@
 | cu.open.PZ-ARCH-03 | то же | Положить на просвет | Lay it against the light | |
 | cu.open.PZ-ARCH-04 | то же | Собрать клочки | Piece the scraps together | |
 | cu.open.PZ-ARCH-05 | то же | Сравнить со снимком | Compare with the photograph | |
+| cu.open.PZ-ARCH-05.hard | то же, С | Сравнить со снимками | Compare with the photographs | v0.2.1 |
+| pz.arch05.task | `ARCH-05`, Л и Н, над картинками | Найдите, что изменилось | Find what has changed | v0.2.1; рядом счётчик {n}/{m} |
+| pz.arch05.task.hard | `ARCH-05`, С | Что у башни изменилось позже всего? | What changed at the tower most recently? | v0.2.1 |
+| pz.arch05.answer | `ARCH-05`, С, кнопка | Ответить | Answer | v0.2.1 |
 | pz.work04.wind | кнопка | Завести | Wind | |
 | pz.pier02.release | кнопка | Отпустить | Release | |
 | pz.arch02.open | кнопка | Открыть | Open | |
@@ -497,14 +510,14 @@
 | `ARCH-02` | две таблички (Ф-IV-2), «Патент №» подписан, заводской — иначе | ✓ |
 | `ARCH-03` | наколы видны; отверстия во фрагменте видны | ✓ |
 | `ARCH-04` | клочки и папка рядом | ✓ |
-| `ARCH-05` | старое фото в коробке; вид из окна коридора | ✓ |
+| `ARCH-05` | v0.2.1: снимок(ки) в коробке, «от фонтана» на обороте; дверь башни на ALLEY-1 без ручки и скважины (зона 1) | ✓ на С: годы двух снимков — values |
 
 Сюжет:
 - никто не называет Феликса виновным, ходы, смазку, 23:30; «масло» не звучит;
 - фраза Феликса об архиве — честная зацепка, без вывода Клары;
 - сцена с фрагментом — без предчувствия;
 - «соавтор» не звучит; «чертили двое» — да;
-- окно архива — на север, башня видна из коридора (библия v7.0, лок. 23).
+- окно архива — на север (библия v7.0, лок. 23); v0.2.1: снимок башни сравнивается у фонтана, «ходы» не звучат — только «запирают изнутри».
 
 ---
 
