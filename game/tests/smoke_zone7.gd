@@ -425,10 +425,17 @@ func _zone7(lvl: String) -> void:
 		var cu: Node = _find(ex, "CloseupScreen")
 		_expect(cu != null and Interactions.children_of(_g.state, "HS-IDA-DESK").any(func(c): return c["id"] == "gearcards"),
 				"Ida's desk: the gear cards on the close-up")
+		# QA z7 r1 Б-1: the cards are seen (the layer ida_gearcards) and a finger on them opens them — no direct call
+		_expect(PatchLayers.shown(_g.state, "ida_gearcards"), "hard: the gear cards layer on Ida's desk")
 		if cu:
-			ex._on_child(cu, "HS-IDA-DESK", "gearcards")
+			var gc: Dictionary = Interactions.children_of(_g.state, "HS-IDA-DESK").filter(func(c): return c["id"] == "gearcards")[0]
+			var touch := InputEventScreenTouch.new()
+			touch.pressed = true
+			touch.position = cu.child_circle(gc)[0]
+			cu._layer.gui_input.emit(touch)
 			await _frames(4)
-		_expect(_g.state.documents.has("DOC-IDA-GEARCARDS"), "Ida's gear cards read")
+			await _shot("ida_gearcards")
+		_expect(_g.state.documents.has("DOC-IDA-GEARCARDS"), "Ida's gear cards read by a tap on them")
 		await _close_all(ex)
 		await _walk(ex, ["VP-GAL-1", "VP-HALL-1"])
 	# the workshop: the drawing, the doorman

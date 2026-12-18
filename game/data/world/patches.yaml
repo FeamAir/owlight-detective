@@ -43,4 +43,6 @@ patches:
   automaton_arm_up: { when: solved.PZ-WORK-04, note: "VP-WORK-1: рука привратника поднята к двери, ладонь пуста (ключ в сумке)" }
   shed_open:     { when: gate.GT-P06, note: "VP-PIER-1: дверь сарая приоткрыта, ключ с якорем в навесном замке на петле" }
   hatch_open:    { when: gate.GT-P30, note: "VP-GAL-1: лестница люка опущена, в проёме тёмные стропила мансарды" }
+  # зона 7, С (QA зоны 7 r1 Б-1): опись шестерён Иды — стопка карточек на столе (слой скриптом: tools/make_ida_gearcards.py)
+  ida_gearcards: { when: { all: [ev.EV-ZONE7-ENTER, difficulty.hard] }, note: "cu_ida_desk: карточки описи шестерён на углу стола (только С)" }
   frag_on_ida_desk: { when: ev.EV-FRAG-IDA, note: "VP-IDA-1: фрагмент (две кальки на латунном зажиме) на столе под лампой — кадр «Ночи 2»" }

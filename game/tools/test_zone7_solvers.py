@@ -215,9 +215,32 @@ class Arch05(unittest.TestCase):
         bad = copy.deepcopy(lv)
         bad["hard"]["spots"] = dict(bad["hard"]["spots"], bench={"at": [0.40, 0.72]})
         self.assertTrue(any("closer than two radii" in f for f in z7.arch05_faults(bad)))
+        bad = copy.deepcopy(lv)                                        # QA z7 r1: the bench at the foot of the door
+        bad["hard"]["spots"] = dict(bad["hard"]["spots"], bench={"at": [0.442, 0.790]})
+        self.assertTrue(any("px apart" in f for f in z7.arch05_faults(bad)))
         bad = copy.deepcopy(lv)
         bad["normal"]["differences"] = ["terrace", "ivy", "bed", "shutters", "bench"]
         self.assertTrue(any("door" in f for f in z7.arch05_faults(bad)))
+
+
+class IdaGearcards(unittest.TestCase):
+    """QA z7 r1 Б-1: the hard gear cards are seen on Ida's desk (a layer by script) and the tap is on them."""
+
+    def test_layer_current_and_tap_on_it(self):
+        import subprocess
+        tool = Path(__file__).resolve().parent / "make_ida_gearcards.py"
+        r = subprocess.run([sys.executable, str(tool), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        hs = yaml.safe_load((DATA / "world" / "hotspots.yaml").read_text(encoding="utf-8"))["hotspots"]
+        desk = next(h for h in hs if h["id"] == "HS-IDA-DESK")
+        gc = next(c for c in desk["action"]["children"] if c["id"] == "gearcards")
+        lay = yaml.safe_load((DATA / "world" / "patch_layers.yaml").read_text(encoding="utf-8"))["patches"]["ida_gearcards"]
+        x, y, w, h = next(e["rect"] for e in lay["shown_in"] if e.get("closeup") == "cu_ida_desk")
+        self.assertTrue(x <= gc["x"] <= x + w and y <= gc["y"] <= y + h, (gc, (x, y, w, h)))
+        src = tool.read_text(encoding="utf-8")
+        self.assertIn(f"TAP = ({gc['x']:.3f}, {gc['y']:.3f}", src)
+        when = yaml.safe_load((DATA / "world" / "patches.yaml").read_text(encoding="utf-8"))["patches"]["ida_gearcards"]["when"]
+        self.assertIn("difficulty.hard", str(when))
 
 
 class Profiles(unittest.TestCase):

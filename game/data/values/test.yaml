@@ -1710,7 +1710,7 @@ PZ-ARCH-05:   # «Дверь башни» (6.9 v0.3, бонус): снимок(�
       ivy:      { at: [0.275, 0.722] }   # d3: плющ по низу ствола слева от двери
       bed:      { at: [0.790, 0.800] }   # d4: клумба с оградкой под окном флигеля
       shutters: { at: [0.639, 0.246] }   # d5: ставни у верхнего окна флигеля
-      bench:    { at: [0.442, 0.790] }   # d6: каменная скамья у башни справа от двери
+      bench:    { at: [0.511, 0.790] }   # d6: каменная скамья у стены справа от двери башни, под нижним окном флигеля
     radius: 0.05
   easy:   { photos: [old], differences: [door, terrace, ivy], mode: find_all, counter: true }
   normal: { photos: [old], differences: [door, terrace, ivy, bed, shutters], mode: find_all, counter: true }

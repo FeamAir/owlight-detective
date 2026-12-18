@@ -166,6 +166,15 @@ func test_arch05_tower_door() -> void:
 			check(need.size() == ({"easy": 3, "normal": 5, "hard": 1}[lvl]), "%s %s: %s" % [prof, lvl, need])
 			for d in v["differences"]:
 				check(Zone7Puzzles.arch05_spot_at(v, Zone7Puzzles.spot_frac(v, str(d))) == str(d), "%s %s: %s under its mark" % [prof, lvl, d])
+			# QA z7 r1: on the screen (a picture ~770 × 346 px) a finger 40 px off a difference still hits it, the
+			# nearest one wins, and an empty corner hits nothing
+			var px := Vector2(770, 346)
+			for d in v["differences"]:
+				var c := Zone7Puzzles.spot_frac(v, str(d))
+				for off in [Vector2(40, 0), Vector2(0, 40), Vector2(-28, 28)]:
+					check(Zone7Puzzles.arch05_spot_near(v, c + off / px, px, UiKit.TAP * 0.5) == str(d),
+						"%s %s: %s hit 40 px off" % [prof, lvl, d])
+			check(Zone7Puzzles.arch05_spot_near(v, Vector2(0.97, 0.05), px, UiKit.TAP * 0.5) == "", "%s %s: empty corner" % [prof, lvl])
 			if not Zone7Puzzles.arch05_answer_one(v):
 				check(Zone7Puzzles.arch05_done(v, need) and not Zone7Puzzles.arch05_done(v, need.slice(1)), "%s %s: done when all found" % [prof, lvl])
 				check(Zone7Puzzles.mistake(data, "PZ-ARCH-05", lvl) == null, "%s %s: a search has no wrong answer" % [prof, lvl])
@@ -241,6 +250,18 @@ func test_gearcards_hard_only() -> void:
 		st.set_flag("ev." + Zone7.ENTER)
 		var kids := Interactions.children_of(st, "HS-IDA-DESK").map(func(c: Dictionary) -> String: return str(c["id"]))
 		check(kids.has("gearcards") == (lvl == "hard"), "%s: Ida's gear cards on her desk only on hard" % lvl)
+		check(PatchLayers.shown(st, "ida_gearcards") == (lvl == "hard"), "%s: the cards are seen (layer) only on hard" % lvl)
+	# QA z7 r1 Б-1: the tap point lies on the cards of the layer, not on the lamp
+	var gc: Dictionary = {}
+	for c in data.hotspot("HS-IDA-DESK")["action"]["children"]:
+		if c["id"] == "gearcards":
+			gc = c
+	var rect: Array = []
+	for e in data.raw["patch_layers"]["ida_gearcards"]["shown_in"]:
+		if e.get("closeup") == "cu_ida_desk":
+			rect = e["rect"]
+	check(rect.size() == 4 and Rect2(rect[0], rect[1], rect[2], rect[3]).has_point(Vector2(gc["x"], gc["y"])),
+		"the gearcards point on the cards layer (%s in %s)" % [gc, rect])
 	var txt := Zone7.doc_text(data, "hard", "DOC-IDA-GEARCARDS", _tr)
 	for s in data.values("PZ-WORK-04", "hard")["drawing"]["ida_cards"]:
 		check(txt.contains(str(int(s))), "the cards carry %s" % s)

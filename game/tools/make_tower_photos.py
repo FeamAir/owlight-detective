@@ -36,7 +36,7 @@ IMPORT_LOSSY = ('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[p
                 'compress/mode=1\ncompress/lossy_quality=0.82\nmipmaps/generate=false\n')
 # difference centres, fractions of the 1600×720 frame (= values PZ-ARCH-05.all.spots)
 SPOTS = {"door": (0.389, 0.703), "terrace": (0.650, 0.630), "ivy": (0.275, 0.722), "bed": (0.790, 0.800),
-         "shutters": (0.639, 0.246), "bench": (0.442, 0.790)}
+         "shutters": (0.639, 0.246), "bench": (0.511, 0.790)}
 ORDER = ["door", "terrace", "ivy", "bed", "shutters", "bench"]      # d1…d6
 
 
@@ -142,10 +142,11 @@ def d_shutters(im: Image.Image) -> None:
 
 
 def d_bench(im: Image.Image) -> None:
-    """d6: a stone bench against the tower right of the door (now: empty gravel)."""
+    """d6: a stone bench by the wall right of the tower door, under the wing's lower window (now: empty gravel);
+    QA z7 r1: moved from the foot of the tower — a finger on it must not land on the door (≥ 2 × 48 dp apart)."""
     dr = ImageDraw.Draw(im)
-    dr.rectangle([668, 548, 746, 560], fill=(150, 138, 116), outline=(95, 85, 70))       # the seat slab
-    for x in (676, 728):
+    dr.rectangle([778, 548, 856, 560], fill=(150, 138, 116), outline=(95, 85, 70))       # the seat slab
+    for x in (786, 838):
         dr.rectangle([x, 560, x + 12, 586], fill=(140, 126, 104), outline=(100, 90, 74))
 
 

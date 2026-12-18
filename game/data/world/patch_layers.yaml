@@ -263,6 +263,12 @@ patches:
       image: hatch_open_at_cu_gal_hatch
       px: [555, 510]
       rect: [0.3269, 0.2917, 0.3469, 0.7083]
+  ida_gearcards:
+    shown_in:
+    - closeup: cu_ida_desk
+      image: ida_gearcards_at_cu_ida_desk
+      px: [170, 120]
+      rect: [0.6188, 0.375, 0.1062, 0.1667]
   ida_table_filled:
     shown_in:
     - cam:

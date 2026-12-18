@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import itertools
+import math
 import re
 import sys
 from pathlib import Path
@@ -487,6 +488,8 @@ def check_search(d, rep, prof, vals) -> None:
 # ====================================================================== ARCH-05: the tower door (6.9 v0.3)
 
 ARCH05_DIFFS = {"easy": 3, "normal": 5, "hard": 6}
+ARCH05_PICTURE = (770, 346)     # px of each picture on the 1600×720 screen (zone7_puzzle_screen.gd _photo_rects)
+ARCH05_MIN_PX = 72              # 1.5 × the 48 px hit radius
 ARCH05_GONE = ("obs_shutter_ajar", "CL-TOWER-SHUTTER", "Q-TOWER-SHUTTER")     # v0.2 → v0.3 (11.2 п. 11)
 
 
@@ -548,6 +551,13 @@ def arch05_faults(v_by_level: dict) -> list[str]:
     for (ka, a), (kb, b) in itertools.combinations(pts, 2):
         if ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 < 2 * r:
             out.append(f"spots {ka} {a} and {kb} {b} closer than two radii")
+    # QA z7 r1: on the screen (each picture ≈ ARCH05_PICTURE px) a tap reaches ≥ 48 dp (UiKit.TAP / 2 = 48 px) and the
+    # nearest difference wins — two of them closer than ARCH05_MIN_PX would share a fingertip
+    pw, ph = ARCH05_PICTURE
+    for (ka, a), (kb, b) in itertools.combinations(pts, 2):
+        if math.hypot((a[0] - b[0]) * pw, (a[1] - b[1]) * ph) < ARCH05_MIN_PX:
+            out.append(f"spots {ka} and {kb}: {math.hypot((a[0] - b[0]) * pw, (a[1] - b[1]) * ph):.0f} px apart on the "
+                       f"screen picture {pw}×{ph}, need ≥ {ARCH05_MIN_PX}")
     for k, (x, y) in pts:
         if not (r <= x <= 1 - r and r <= y <= 1 - r):
             out.append(f"spot {k} ({x}, {y}) too close to the edge of cu_alley_tower")

@@ -308,6 +308,22 @@ static func arch05_spot_at(v: Dictionary, p: Vector2) -> String:
 	return ""
 
 
+## The screen (QA z7 r1): the difference nearest to a tap, in screen px — px_per_frac = the picture's size on screen
+## (× the zoom); the hit radius is radius·width but never below min_r_px (48 dp); "" — none within reach.
+static func arch05_spot_near(v: Dictionary, f: Vector2, px_per_frac: Vector2, min_r_px: float) -> String:
+	var spots: Dictionary = v.get("spots", {})
+	var r := maxf(float(v.get("radius", 0.05)) * px_per_frac.x, min_r_px)
+	var best := ""
+	var best_d := INF
+	for s in v.get("differences", []):
+		var at: Array = spots.get(str(s), {}).get("at", [-1, -1])
+		var d := ((f - Vector2(float(at[0]), float(at[1]))) * px_per_frac).length()
+		if d <= r and d < best_d:
+			best = str(s)
+			best_d = d
+	return best
+
+
 static func arch05_done(v: Dictionary, found: Array) -> bool:
 	for s in arch05_needed(v):
 		if not found.has(str(s)):
@@ -318,7 +334,11 @@ static func arch05_done(v: Dictionary, found: Array) -> bool:
 ## Hard: the mark at p is answered. On the answer → ok; on a difference the late photo no longer has → «old»
 ## (params.photo_year_late); where the photos and the tower are the same → «same».
 static func arch05_check(v: Dictionary, p: Vector2) -> Dictionary:
-	var s := arch05_spot_at(v, p)
+	return arch05_check_spot(v, arch05_spot_at(v, p))
+
+
+## Hard: the difference the mark landed on ("" — none) answered.
+static func arch05_check_spot(v: Dictionary, s: String) -> Dictionary:
 	if s == "":
 		return _bad("same")
 	if s == str(v.get("answer", "")):

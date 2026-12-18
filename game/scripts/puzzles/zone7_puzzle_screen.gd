@@ -119,7 +119,8 @@ func check() -> void:
 				return
 			if Array(input["mark"]).size() != 2:
 				return                                     # «Ответить» without a mark: nothing to answer
-			res = Zone7Puzzles.arch05_check(_v, Vector2(float(input["mark"][0]), float(input["mark"][1])))
+			# the difference the mark was put on, resolved on the screen at the tap (≥ 48 dp — tap_board)
+			res = Zone7Puzzles.arch05_check_spot(_v, str(input.get("mark_spot", "")))
 		"depth_chart":
 			if Zone7Puzzles.pier04_check(_v, input["path"])["ok"]:
 				finish("pz.solved_generic")
@@ -170,6 +171,7 @@ func _wrong(res: Dictionary) -> void:
 		"tower_door":
 			lock_pause()                               # hard: «Ответить» on a wrong mark — 3 → 6 → 10 s (6.9)
 			input["mark"] = []
+			input["mark_spot"] = ""
 		"stove":
 			if res["rule"] == "same_field":
 				input["marked"].erase(str(res["params"].get("field", "")))
@@ -189,6 +191,7 @@ func set_answer(ans: Variant) -> void:
 		"tower_door":
 			if ans is Vector2:
 				input["mark"] = [(ans as Vector2).x, (ans as Vector2).y]
+				input["mark_spot"] = Zone7Puzzles.arch05_spot_at(_v, ans)
 			else:
 				input["found"] = Array(ans).duplicate()
 		"depth_chart":
@@ -250,12 +253,14 @@ func tap_board(pos: Vector2) -> void:
 			if not (rs[1] as Rect2).has_point(pos):
 				return                                     # the marks go on the right picture («сейчас»)
 			var f := _zoom_frac(rs[1], pos)
+			# QA z7 r1: the hit radius in screen px — never below 48 dp, whatever the picture's size and zoom
+			var s2 := Zone7Puzzles.arch05_spot_near(_v, f, (rs[1] as Rect2).size * _zoom, UiKit.TAP * 0.5)
 			if Zone7Puzzles.arch05_answer_one(_v):
 				input["mark"] = [f.x, f.y]                 # one mark; «Ответить» checks it
+				input["mark_spot"] = s2
 				_save_progress()
 				_refresh()
 				return
-			var s2 := Zone7Puzzles.arch05_spot_at(_v, f)
 			if s2 != "" and not input["found"].has(s2):
 				input["found"].append(s2)
 				_save_progress()
@@ -731,19 +736,33 @@ var _pinch0 := 0.0
 
 
 ## A wider board for the two halves (the side column has only the counter / the tabs and the zoom).
+## QA z7 r1: the two pictures across the whole width (≈ 770 × 340 each, ~45 % of the screen); the task, the counter,
+## the tabs and the zoom in a strip below them, between «Назад» and «Ответить».
 func _tower_layout() -> void:
-	board.anchor_right = 0.76
+	board.anchor_right = 1.0
+	board.anchor_bottom = 0.0
+	board.offset_left = 16
+	board.offset_right = -16
+	board.offset_top = 78
+	board.offset_bottom = 78 + 376
 	var scroll := side.get_parent().get_parent() as Control
 	if scroll:
-		scroll.anchor_left = 0.78
+		scroll.anchor_left = 0.18
+		scroll.anchor_right = 0.76
+		scroll.anchor_top = 0.0
+		scroll.anchor_bottom = 1.0
+		scroll.offset_left = 0
+		scroll.offset_right = 0
+		scroll.offset_top = 78 + 382
+		scroll.offset_bottom = -6
 
 
 func _photo_rects() -> Array:
 	var w := (board.size.x - 30.0) * 0.5
-	var h := minf(w / ARCH05_ASPECT, board.size.y - 50.0)
+	var h := minf(w / ARCH05_ASPECT, board.size.y - 34.0)
 	w = h * ARCH05_ASPECT
-	var y := 40.0 + maxf(0.0, (board.size.y - 50.0 - h) * 0.5)
-	return [Rect2(Vector2(10, y), Vector2(w, h)), Rect2(Vector2(20 + w, y), Vector2(w, h))]
+	var x := 10.0 + maxf(0.0, (board.size.x - 30.0 - 2.0 * w) * 0.5)
+	return [Rect2(Vector2(x, 30), Vector2(w, h)), Rect2(Vector2(x + w + 10, 30), Vector2(w, h))]
 
 
 func _tab() -> String:
@@ -758,14 +777,14 @@ func _side_tower_door() -> void:
 	if bool(_v.get("counter", false)):
 		side.add_child(_row_label(Game.t("pz.shed.found", {"n": input["found"].size(),
 			"m": Zone7Puzzles.arch05_needed(_v).size()}), TXT - 2, UiKit.LAMP))
+	var row: Array = []
 	if hard:                                   # the tabs: the years of the two photographs
-		var tabs: Array = []
 		for t in ["old", "late"]:
 			var year := Zone7.num(_v.get("photo_year" if t == "old" else "photo_year_late", ""))
-			tabs.append(_view_btn(year, _tab() == t, func() -> void: set_tab(t), 150))
-		side.add_child(_row(tabs))
-	side.add_child(_row([_view_btn("−", false, func() -> void: zoom_by(1.0 / 1.5), 100),
-		_view_btn("+", false, func() -> void: zoom_by(1.5), 100)]))
+			row.append(_view_btn(year, _tab() == t, func() -> void: set_tab(t), 150))
+	row.append(_view_btn("−", false, func() -> void: zoom_by(1.0 / 1.5), 100))
+	row.append(_view_btn("+", false, func() -> void: zoom_by(1.5), 100))
+	side.add_child(_row(row))
 
 
 ## A button that only changes the view (the tab, the zoom): works on a solved screen too.

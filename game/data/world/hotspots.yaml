@@ -1418,10 +1418,10 @@ hotspots:
         y: 0.56
         size: 0.22
         document: DOC-IDA-CARDS
-      - id: gearcards                   # зона 7, С (slice-07-spec 6.1): опись шестерён Иды — низ чертежа привода (WORK-04)
-        x: 0.5
-        y: 0.3
-        size: 0.14
+      - id: gearcards                   # зона 7, С (slice-07-spec 6.1): опись шестерён Иды — низ чертежа привода (WORK-04);
+        x: 0.657                        #   на карточках слоя ida_gearcards (tools/make_ida_gearcards.py TAP; QA z7 r1 Б-1)
+        y: 0.451
+        size: 0.07
         only_if: [ev.EV-ZONE7-ENTER, difficulty.hard]
         document: DOC-IDA-GEARCARDS
         on_first: { give: [DOC-IDA-GEARCARDS] }   # a child's document is only shown — into the notebook by `give`
