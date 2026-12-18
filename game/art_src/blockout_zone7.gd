@@ -776,6 +776,7 @@ func _photo_box() -> void:
 	b.cyl(c + Vector3(0, 0.218, 0), 0.22, 0.004, Color("#1E1A16"), false, 18)
 	var lid: MeshInstance3D = b.cyl(c + Vector3(-0.3, 0.12, 0.1), 0.25, 0.05, Color("#7A6A54"), false, 18)
 	lid.transform.basis = Basis(Vector3.FORWARD, deg_to_rad(70.0))
+	_omni(c + Vector3(-0.3, 1.0, 0.3), Color("#E4DED2"), 0.7, 2.2)   # fill on the box (its close-up was one flat brown)
 	for k in 3:
 		b.box(c + Vector3(-0.06 + k * 0.05, 0.24 + k * 0.01, -0.02 + k * 0.03), Vector3(0.12, 0.004, 0.09), Color("#C8BCA0").darkened(0.1 * k), 15.0 * k - 10.0, false)
 	b._obj = ""
@@ -1161,7 +1162,7 @@ func _closeups() -> void:
 	_cu("cu_arch_skylight", Vector3(SKY_X, C2 + 1.4, -77.5), Vector3(SKY_X, C2 + 2.12, -81.6), 46.0, ar, "VP-ARCH-1")   # the glass (y ≈ 11.27) above, the board below
 	_cu("cu_arch_chest", Vector3(CHEST.x + 0.75, C2 + 1.35, CHEST.y + 0.55), Vector3(CHEST.x, C2 + 0.4, CHEST.y), 46.0, ar, "VP-ARCH-1")
 	_cu("cu_arch_stove", Vector3(STOVE.x + 1.25, C2 + 1.2, STOVE.y + 0.55), Vector3(STOVE.x + 0.3, C2 + 0.45, STOVE.y + 0.1), 50.0, ar, "VP-ARCH-1")
-	_cu("cu_arch_photos", Vector3(PHOTOS.x - 0.55, C2 + 1.1, PHOTOS.y - 0.6), Vector3(PHOTOS.x, C2 + 0.2, PHOTOS.y), 44.0, ar, "VP-ARCH-1")
+	_cu("cu_arch_photos", Vector3(PHOTOS.x - 0.45, C2 + 1.0, PHOTOS.y - 0.5), Vector3(PHOTOS.x - 0.05, C2 + 0.18, PHOTOS.y), 34.0, ar, "VP-ARCH-1")
 	# WORK-04: the open chest of the automaton, close (the drum and the axles; values: the gears are the screen's)
 	var c := Vector3(17.9, FLW, -74.0)
 	var fwd: Vector3 = Basis(Vector3.UP, deg_to_rad(-160.0)) * Vector3(0, 0, -1)
