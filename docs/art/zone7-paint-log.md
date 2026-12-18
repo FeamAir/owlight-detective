@@ -31,6 +31,43 @@
 | 22 | 12-18 10:48 | `fal-ai/flux-general/inpainting` | frag_on_ida_desk_at_VP-IDA-1: слой (inpaint по каркасу) | 1 | 0.086 | 1.892 | ok → frag_on_ida_desk_at_VP-IDA-1_b/ (1 файл.) [X-Fal-Billable-Units=1] |
 | 23 | 12-18 10:49 | `fal-ai/flux-general/inpainting` | frag_on_ida_desk_at_VP-IDA-1: слой (inpaint по каркасу) | 1 | 0.086 | 1.978 | ok → frag_on_ida_desk_at_VP-IDA-1_c/ (1 файл.) [X-Fal-Billable-Units=1] |
 | 24 | 12-18 10:49 | `fal-ai/flux-general/inpainting` | frag_on_ida_desk_at_cu_ida_desk: слой (inpaint по каркасу) | 1 | 0.086 | 2.064 | ok → frag_on_ida_desk_at_cu_ida_desk_c/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 25 | 12-18 12:47 | `fal-ai/flux-general/inpainting` | cu_arch_photos: крупный план по каркасу (контуры) | 1 | 0.086 | 2.150 | ok → cu_arch_photos_1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 26 | 12-18 12:47 | `fal-ai/flux-general/inpainting` | cu_arch_chest: крупный план по каркасу (контуры) | 1 | 0.086 | 2.236 | ok → cu_arch_chest_1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 27 | 12-18 12:47 | `fal-ai/flux-general/inpainting` | cu_arch_stove: крупный план по каркасу (контуры) | 1 | 0.086 | 2.322 | ok → cu_arch_stove_1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 28 | 12-18 12:47 | `fal-ai/flux-general/inpainting` | cu_arch_skylight: крупный план по каркасу (контуры) | 1 | 0.086 | 2.408 | ok → cu_arch_skylight_1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 29 | 12-18 12:47 | `fal-ai/flux-general/inpainting` | cu_shed_hoist: крупный план по каркасу (контуры) | 1 | 0.086 | 2.494 | ok → cu_shed_hoist_1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 30 | 12-18 12:48 | `fal-ai/flux-general/inpainting` | cu_shed_map: крупный план по каркасу (контуры) | 1 | 0.086 | 2.580 | ok → cu_shed_map_1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 31 | 12-18 12:48 | `fal-ai/flux-general/inpainting` | cu_shed_search: крупный план по каркасу (контуры) | 1 | 0.086 | 2.666 | ok → cu_shed_search_1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 32 | 12-18 12:48 | `fal-ai/flux-general/inpainting` | cu_shed_chest: крупный план по каркасу (контуры) | 1 | 0.086 | 2.752 | ok → cu_shed_chest_1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 33 | 12-18 12:48 | `fal-ai/flux-pro/kontext` | cu_arch_stove: крупный план (Kontext по каркасу) | 1 | 0.040 | 2.792 | ok → cu_arch_stove_k/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 34 | 12-18 12:48 | `fal-ai/flux-pro/kontext` | cu_shed_chest: крупный план (Kontext по каркасу) | 1 | 0.040 | 2.832 | ok → cu_shed_chest_k/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 35 | 12-18 12:48 | `fal-ai/flux-pro/kontext` | cu_arch_photos: крупный план (Kontext по каркасу) | 1 | 0.040 | 2.872 | ok → cu_arch_photos_k/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 36 | 12-18 12:48 | `fal-ai/flux-pro/kontext` | cu_shed_hoist: крупный план (Kontext по каркасу) | 1 | 0.040 | 2.912 | ok → cu_shed_hoist_k/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 37 | 12-18 12:48 | `fal-ai/flux-pro/kontext` | cu_arch_chest: крупный план (Kontext по каркасу) | 1 | 0.040 | 2.952 | ok → cu_arch_chest_k/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 38 | 12-18 12:48 | `fal-ai/flux-pro/kontext` | cu_shed_map: крупный план (Kontext по каркасу) | 1 | 0.040 | 2.992 | ok → cu_shed_map_k/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 39 | 12-18 12:48 | `fal-ai/flux-pro/kontext` | cu_arch_skylight: крупный план (Kontext по каркасу) | 1 | 0.040 | 3.032 | ok → cu_arch_skylight_k/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 40 | 12-18 12:48 | `fal-ai/flux-pro/kontext` | cu_shed_search: крупный план (Kontext по каркасу) | 1 | 0.040 | 3.072 | ok → cu_shed_search_k/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 41 | 12-18 12:49 | `fal-ai/flux-general/inpainting` | cu_shed_search: крупный план по каркасу (контуры) | 1 | 0.086 | 3.158 | ok → cu_shed_search_2p/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 42 | 12-18 12:49 | `fal-ai/flux-general/inpainting` | cu_arch_chest: крупный план по каркасу (контуры) | 1 | 0.086 | 3.244 | ok → cu_arch_chest_3q/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 43 | 12-18 12:49 | `fal-ai/flux-general/inpainting` | cu_arch_skylight: крупный план по каркасу (контуры) | 1 | 0.086 | 3.330 | ok → cu_arch_skylight_3q/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 44 | 12-18 12:49 | `fal-ai/flux-general/inpainting` | cu_arch_stove: крупный план по каркасу (контуры) | 1 | 0.086 | 3.416 | ok → cu_arch_stove_3q/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 45 | 12-18 12:49 | `fal-ai/flux-general/inpainting` | cu_arch_photos: крупный план по каркасу (контуры) | 1 | 0.086 | 3.502 | ok → cu_arch_photos_3q/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 46 | 12-18 12:49 | `fal-ai/flux-general/inpainting` | cu_shed_map: крупный план по каркасу (контуры) | 1 | 0.086 | 3.588 | ok → cu_shed_map_2p/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 47 | 12-18 12:49 | `fal-ai/flux-general/inpainting` | cu_shed_chest: крупный план по каркасу (контуры) | 1 | 0.086 | 3.674 | ok → cu_shed_chest_2p/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 48 | 12-18 12:49 | `fal-ai/flux-general/inpainting` | cu_shed_hoist: крупный план по каркасу (контуры) | 1 | 0.086 | 3.760 | ok → cu_shed_hoist_2p/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 49 | 12-18 12:50 | `fal-ai/flux-general/inpainting` | cu_arch_photos: крупный план по каркасу (контуры) | 1 | 0.086 | 3.846 | ok → cu_arch_photos_4r/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 50 | 12-18 12:50 | `fal-ai/flux-general/inpainting` | cu_arch_stove: крупный план по каркасу (контуры) | 1 | 0.086 | 3.932 | ok → cu_arch_stove_4r/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 51 | 12-18 12:50 | `fal-ai/flux-general/inpainting` | cu_arch_chest: крупный план по каркасу (контуры) | 1 | 0.086 | 4.018 | ok → cu_arch_chest_4r/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 52 | 12-18 12:50 | `fal-ai/flux-general/inpainting` | cu_arch_skylight: крупный план по каркасу (контуры) | 1 | 0.086 | 4.104 | ok → cu_arch_skylight_4r/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 53 | 12-18 12:51 | `fal-ai/flux-general/inpainting` | cu_arch_skylight: крупный план по каркасу (контуры) | 1 | 0.086 | 4.190 | ok → cu_arch_skylight_5p/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 54 | 12-18 12:51 | `fal-ai/flux-general/inpainting` | cu_arch_photos: снять надпись на коробке (inpaint) | 1 | 0.086 | 4.276 | ok → ph_fix/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 55 | 12-18 12:51 | `fal-ai/flux-general/inpainting` | cu_arch_chest: ленты без «надписей» (inpaint) | 1 | 0.086 | 4.362 | ok → ch_fix/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 56 | 12-18 12:51 | `fal-ai/flux-general/inpainting` | cu_arch_skylight: полоса и обои → доски кровли и известь (inpaint) | 1 | 0.086 | 4.448 | ok → sky_fix/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 57 | 12-18 12:52 | `fal-ai/flux-pro/kontext` | cu_arch_skylight: крупный план (Kontext по каркасу) | 1 | 0.040 | 4.488 | ok → cu_arch_skylight_e/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 58 | 12-18 12:53 | `fal-ai/flux-general/inpainting` | cu_shed_hoist: снять лишние крюки/клещи (inpaint) | 1 | 0.086 | 4.574 | ok → hoist_f1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 59 | 12-18 12:53 | `fal-ai/flux-general/inpainting` | cu_shed_hoist: карта без текста (inpaint) | 1 | 0.086 | 4.660 | ok → hoist_f2/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 60 | 12-18 12:53 | `fal-ai/flux-general/inpainting` | cu_shed_hoist: сеть вместо светлой доски (inpaint) | 1 | 0.086 | 4.746 | ok → hoist_f3/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 61 | 12-18 12:53 | `fal-ai/flux-general/inpainting` | cu_shed_search: сеть на раме вместо светлой доски (inpaint) | 1 | 0.086 | 4.832 | ok → search_f/ (1 файл.) [X-Fal-Billable-Units=2] |
 
 Итог второго художника, проход 1 (18.12): **$2.064 по журналу** (24 запроса; цена в журнале — верхняя оценка $0.086 за запрос; по `X-Fal-Billable-Units` — 31 единица: 2 на кадр 1600×720, 1 на малые кадры).
 
@@ -42,6 +79,23 @@
 - **automaton_arm_up** — поднятая рука собрана из пикселей самой росписи (`armc.py`: рукав и кисть с cu_work_automaton повёрнуты по каркасу), старая рука закрыта стеной (сдвинутая копия кладки). Ладонь пустая (spec 255: «ключа нет»; каркас рисует ключ). Модель рисовала вторую куклу/«призрак» руки — эти попытки (строки 9, 15–17) отброшены.
 - **cu_work_automaton (основа)**: на расписанном плане предплечье и кисть свисали ниже рамки слоя `automaton_arm_up` (rect 0.30–0.46 × 0–0.60), слой не мог их убрать. Рука перекомпонована из тех же пикселей: локоть выше, предплечье вперёд, кисть внутри рамки (как на каркасе). Строка 18 (стена моделью) не пошла — вышла «каменная рука».
 - Кит render_patches для cu_ida_desk и VP-IDA-1 был старым (до росписи Иды) — основы взяты из текущих картинок (`pview.py`).
+
+Итог второго художника, проход 2 (18.12): **$2.768 по журналу** (строки 25–61, 37 запросов; лимит прохода $3.9). Всего в разделе: **$4.832**.
+
+### Что сделано (проход 2, сарай и чердак после панорам dd7972d)
+Способ: сарай — Kontext по каркасу («рендер → фото, всё на местах») и проход flux-inpainting с контурами каркаса (сила 0.5–0.55); чердак — каркас + высокие частоты пола/кровли с панорамы VP-ARCH-1 в масках («богатый старт»), затем flux (0.8, контуры 0.65 до 0.75). Надписи моделей сняты точечными inpaint/cv2.
+- **cu_shed_hoist** — балка с треугольными подвесами, 6 гирь на полке (шестая возвращена склейкой после inpaint), карта с синим озером без текста, сеть вместо светлой доски каркаса, вёсла справа. Лишние крюки/клещи модели убраны.
+- **cu_shed_map** — та же карта крупно, озеро-пятно без надписей; вёсла, балка.
+- **cu_shed_chest** — ящик с бухтой верёвки, чистый листок на крышке, чугунная гиря, люк в полу справа.
+- **cu_shed_search** — приоткрытая дверь на причал, решётка люка слева внизу; светлая доска стала тёмной рамой с сеткой.
+- **cu_arch_skylight** — окно в крыше со световым столбом, скамья, дверца слева, стропила, известковая стена (полоса каркаса снята Kontext-правкой).
+- **cu_arch_photos** — круглая коробка, три пустые карточки (содержимое фото — отдельными слоями), крышка; буквы на боку коробки сняты cv2.
+- **cu_arch_stove** — чугунная печь с открытой дверцей, кирпичный стояк, ящик со стопкой бумаг.
+- **cu_arch_chest** — сундук с железными полосами и заклёпками, табличка на крышке; «надписи» на полосах заменены гладким железом.
+Все 8 сняты с `protected.txt`. Детей в hotspots.yaml у них нет; `cu_tap_check --zone 7` — замечаний нет (только cu_ida_desk, как раньше). Зоны cu_zones не двигались — геометрия по каркасу. Лист: `docs/art/zone7/r2_shed_arch_cu_before_after.jpg`.
+Отброшено: cupaint s1 (плоско), Kontext k на чердаке (менял камеру), 3q (плоско), 5p (сдвиг геометрии), sky_fix (полоса дерева, плитка, лампа), ph_fix (маска мимо).
+Слабее: на skylight справа пара лишних стропил; кирпич у печи насыщенно-красный; на сундуке пропала верхняя полоса; сетка на cu_shed_search читается как рама из досок; карта — упрощённое пятно.
+Попутно: на cu_study_plate зона `tile_sketch` — только отладочная рамка (настоящее нажатие — ребёнок HS-STUDY-DESK на cu_study_desk); не трогал.
 
 ## Первый художник: панорамы VP-SHED-1 и VP-ARCH-1 (лимит $5)
 
