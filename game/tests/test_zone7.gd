@@ -84,6 +84,19 @@ func test_pier03_search() -> void:
 		check(Zone7Puzzles.pier03_spot_near(v, p0 + Vector2(0, 80) / px, px, 48.0) != str(t[0]), "%s: 80 px off — not it" % lvl)
 		for d in v.get("decoys", []):
 			check(Zone7Puzzles.pier03_spot_near(v, Vector2(float(d[0]), float(d[1])), px, 48.0) == "", "%s: a decoy finds nothing" % lvl)
+		# decision 70: N / H — `taps` empty taps within `window` s → a pause; slower taps never; easy never
+		var g: Dictionary = v.get("guess", {})
+		check(g.is_empty() == (lvl == "easy"), "%s: the pause against guessing only on N / H" % lvl)
+		var times: Array = []
+		var paused := 0.0
+		for i in 5:
+			paused = Zone7Puzzles.pier03_guess(v, times, 100.0 + i * 1.5)
+		check(paused == (0.0 if lvl == "easy" else float(g.get("pause", -1))), "%s: 5 empty taps in 6 s → %s" % [lvl, paused])
+		check(times.is_empty(), "%s: the run starts again after the pause" % lvl)
+		var slow := 0.0
+		for i in 8:
+			slow = maxf(slow, Zone7Puzzles.pier03_guess(v, times, 200.0 + i * 3.0))
+		check(slow == 0.0, "%s: one empty tap every 3 s — never a pause (%s)" % [lvl, slow])
 
 
 func test_pier04_route_and_inventory() -> void:

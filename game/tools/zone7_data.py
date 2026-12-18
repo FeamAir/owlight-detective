@@ -509,6 +509,14 @@ def check_search(d, rep, prof, vals) -> None:
                 want_dec = sorted(tuple(float(x) for x in d_["at"]) for d_ in drawn.get("decoys") or [])
                 if sorted(tuple(float(x) for x in p) for p in v.get("decoys") or []) != want_dec:
                     rep.err(f"{w}: decoys {v.get('decoys')} ≠ the drawn ones {want_dec}")
+        for lvl in LEVELS:                                        # decision 70: the pause against guessing — N / H
+            g = values(vals, pz, lvl).get("guess")
+            w = f"values/{prof}.yaml {pz} ({lvl})"
+            if lvl == "easy":
+                if g:
+                    rep.err(f"{w}: easy has no pause against guessing (decision 70)")
+            elif not g or not all(float(g.get(k, 0)) > 0 for k in ("taps", "window", "pause")):
+                rep.err(f"{w}: guess {{taps, window, pause}} — the pause against guessing (decision 70)")
         hard = values(vals, pz, "hard")
         if "net_pressed" not in (hard.get("targets") or []):
             rep.err(f"values/{prof}.yaml {pz}: hard — the eighth target is the pressed net (6.3 v0.2)")

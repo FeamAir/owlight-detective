@@ -336,8 +336,9 @@ func _on_confidence_reset() -> void:
 
 
 ## A mechanism was set wrong (v2.0-C.2): a pause-event in the world — the screen takes no input for 3 → 6 → 10 s.
-func lock_pause() -> float:
-	var sec := AntiBrute.lock_delay(Game.state, pz)
+func lock_pause(sec_given: float = -1.0) -> float:
+	# sec_given: a pause of its own length (zone 7 PIER-03, decision 70: guessing taps), not the mistake's delay
+	var sec := sec_given if sec_given > 0.0 else AntiBrute.lock_delay(Game.state, pz)
 	if sec <= 0.0:
 		return 0.0
 	if _lock == null:

@@ -1650,8 +1650,10 @@ PZ-PIER-03:   # «Где ночевало пальто» (6.3, T08): цели п
     decoys: [ [0.50, 0.34], [0.64, 0.34], [0.10, 0.74], [0.70, 0.20] ]    # сырые крюки, бухта каната, фонарь
     radius: 0.05                      # запасной круг; цели — эллипсы rx/ry по docs/art/zone7/pier03_targets.yaml (QA роспись r1 Б-1)
   easy:   { targets: [hook_dry, fibres, hat_circle, water_gate], counter: true }
-  normal: { targets: [hook_dry, fibres, hat_circle, water_gate, no_drips, threshold], counter: true }
-  hard:   { targets: [hook_dry, fibres, hat_circle, water_gate, no_drips, threshold, net_pressed, string], counter: false }
+  normal: { targets: [hook_dry, fibres, hat_circle, water_gate, no_drips, threshold], counter: true,
+            guess: { taps: 5, window: 10, pause: 3 } }   # решение 70: 5 пустых касаний за 10 с → пауза 3 с
+  hard:   { targets: [hook_dry, fibres, hat_circle, water_gate, no_drips, threshold, net_pressed, string], counter: false,
+            guess: { taps: 5, window: 10, pause: 3 } }
 PZ-PIER-04:   # «Карта глубин» (6.4, бонус): точки маршрута по подписи Тарна — по порядку; конец — у конца мостков
   all:
     grid: [8, 6]                      # клетки карты: x вправо, y вниз (берег — нижний ряд)

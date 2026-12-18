@@ -176,6 +176,25 @@ static func pier03_spot_near(v: Dictionary, f: Vector2, px_per_frac: Vector2, mi
 	return best
 
 
+## Decision 70 (spec 6.3): against tapping the picture all over — `taps` empty taps (nothing there, nothing already
+## found) within `window` seconds give a pause of `pause` s (no «Неверно», no mistake counted) and Clara's
+## FB-PIER03-GUESS; easy has none. `times` — the moments of the empty taps so far (s), the last one now.
+## Returns the pause (0 — none) and keeps in `times` only what still counts.
+static func pier03_guess(v: Dictionary, times: Array, now: float) -> float:
+	var g: Dictionary = v.get("guess", {})
+	if g.is_empty():
+		times.clear()
+		return 0.0
+	var window := float(g.get("window", 10))
+	times.append(now)
+	while not times.is_empty() and now - float(times[0]) > window:
+		times.pop_front()
+	if times.size() >= int(g.get("taps", 5)):
+		times.clear()
+		return float(g.get("pause", 3))
+	return 0.0
+
+
 static func pier03_done(v: Dictionary, found: Array) -> bool:
 	for t in pier03_targets(v):
 		if not found.has(str(t)):

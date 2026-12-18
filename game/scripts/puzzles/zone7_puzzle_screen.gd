@@ -257,8 +257,17 @@ func tap_board(pos: Vector2) -> void:
 		"shed_search":
 			# QA zone 7 paint r1 Б-1: the painted corner; a target is found by a tap on its thing (radius never below
 			# 48 dp); anything else finds nothing (spec 6.3: no penalty)
+			if locked():
+				return
 			var sr := _search_rect()
 			var s := Zone7Puzzles.pier03_spot_near(_v, _frac(sr, pos), sr.size, UiKit.TAP * 0.5)
+			if s == "":
+				# decision 70: N / H — a run of empty taps is a pause (no mistake counted) and Clara's thought
+				var pause := Zone7Puzzles.pier03_guess(_v, _guess_taps, Time.get_ticks_msec() / 1000.0)
+				if pause > 0.0:
+					lock_pause(pause)
+					_say("FB-PIER03-GUESS")
+				return
 			if s != "" and not input["found"].has(s):
 				input["found"].append(s)
 				_say(str(_v.get("spots", {}).get(s, {}).get("line", "")))
@@ -289,6 +298,9 @@ func tap_board(pos: Vector2) -> void:
 				input["path"].append([c.x, c.y])
 				_save_progress()
 				_refresh()
+
+
+var _guess_taps: Array = []                    # PIER-03: the moments of the empty taps (decision 70)
 
 
 func _frac(r: Rect2, p: Vector2) -> Vector2:
@@ -495,9 +507,14 @@ func _side_shed_search() -> void:
 	side.add_child(SearchSilhouettes.new().setup(Zone7Puzzles.pier03_targets(_v), input["found"]))
 
 
+var _search_tex: Texture2D                     # held: a texture only drawn (not in a node) is freed before it shows
+
+
 func _draw_shed_search() -> void:
 	var r := _search_rect()
-	var tex := Game.data.texture("cu", "cu_shed_search")
+	if _search_tex == null:
+		_search_tex = Game.data.texture("cu", "cu_shed_search")
+	var tex := _search_tex
 	if tex != null:
 		board.draw_texture_rect(tex, r, false)
 	else:

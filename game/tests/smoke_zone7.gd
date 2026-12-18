@@ -281,6 +281,28 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 ## The search screens by taps on the board: a decoy finds nothing, every target by its place.
 func _search(scr: Node, targets: Array) -> void:
 	var dec: Array = scr._v.get("decoys", [])
+	var g: Dictionary = scr._v.get("guess", {})
+	if scr.pz == "PZ-PIER-03" and DisplayServer.get_name() != "headless":   # the picture shows (a drawn texture freed → white)
+		await _frames(2)
+		await RenderingServer.frame_post_draw
+		var img := root.get_texture().get_image()
+		var rr: Rect2 = scr._search_rect()
+		var sum := 0.0
+		for i in 5:
+			for j in 5:
+				var f := Vector2(0.3 + i * 0.1, 0.3 + j * 0.1)
+				sum += img.get_pixelv(Vector2i(scr.board.get_global_transform() * (rr.position + f * rr.size))).v
+		_expect(sum / 25.0 < 0.85, "PIER-03: the painting shows, not a blank sheet (%.2f)" % (sum / 25.0))
+	if scr.pz == "PZ-PIER-03" and not g.is_empty():         # decision 70: taps all over → a pause, no mistake
+		var errs := int(_g.state.stats_for(scr.pz)["errors"])
+		var r0: Rect2 = scr._search_rect()
+		for i in int(g["taps"]):
+			scr.tap_board(r0.position + Vector2(0.97, 0.06) * r0.size)
+		await _frames(3)
+		_expect(scr.locked() and _heard("FB-PIER03-GUESS") and int(_g.state.stats_for(scr.pz)["errors"]) == errs,
+			"PIER-03: guessing taps → a pause and «%s», no mistake" % "FB-PIER03-GUESS")
+		await _shot("PZ-PIER-03_guess_pause")
+		await _wait_unlock(scr)
 	if not dec.is_empty():
 		var r: Rect2 = scr._search_rect()
 		await _tap_board(scr, r.position + Vector2(float(dec[0][0]) * r.size.x, float(dec[0][1]) * r.size.y))
