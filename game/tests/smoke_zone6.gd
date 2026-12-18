@@ -607,10 +607,20 @@ func _zone6(lvl: String) -> void:
 	_expect(_g.state.has("ev.EV-IDA-CONF") and _g.state.inventory.has("IT-PUNCH-CARD") and _g.state.inventory.has("IT-PHONO-CRANK"), "the punched card, the crank")
 	_expect(_g.state.has("line.DLG-IDAC-021"), "DLG-IDAC-021 — the photo was looked at")
 	_expect(_g.state.has("line.DLG-END6-001") and _g.state.questions.has("Q-PUNCH-CARD"), "Clara's thought; Q-PUNCH-CARD")
-	var end: Node = main._screen
-	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen6", "«Конец зоны 6»")
-	await _shot("end6")
 	var stats := Zone6.end_stats(_g.state)
 	var want: int = {"normal": 5, "easy": 4, "hard": 4}[lvl]
 	_expect(stats["puzzles"] == want and stats["puzzles_total"] == 5, "puzzles %s (want %d)" % [str(stats), want])
+	if Zone7.available(_g.data):
+		# decision 55: the continuous game — no «Конец зоны 6» screen; Ida takes the tray, zone 7 begins in the library
+		var nxt: Node = main._screen
+		_expect(nxt == ex and _g.state.has("ev." + Zone7.ENTER) and _g.state.vp == "VP-LIB-1",
+			"zone 7 goes on from the library (%s, %s)" % [nxt.get_script().get_global_name() if nxt else "-", _g.state.vp])
+		_expect(_g.state.has("line.DLG-Z7-001") and _g.state.active_goals().has("G-24"), "Ida takes the tray; G-24")
+		_expect(NpcLogic.where(_g.state, "IDA") == "room7", "Ida went to her room (%s)" % NpcLogic.where(_g.state, "IDA"))
+		await _shot("zone7_entry")
+		_expect(_g.load_game() and _g.state.has("ev.EV-ZONE6-END") and not _g.state.slice_ended, "the save goes on into zone 7")
+		return
+	var end: Node = main._screen
+	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen6", "«Конец зоны 6»")
+	await _shot("end6")
 	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE6-END") and _g.state.slice_ended, "the save after the end")

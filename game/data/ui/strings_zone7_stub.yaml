@@ -1,0 +1,25 @@
+# Заглушки строк зоны 7 (программист 1), пока сценарист не дал свои ключи (slice-07-texts.md). Ключ из
+#   strings_zone7.yaml (GENERATED) заглушку перекрывает. Вопросы — в отчёте директору.
+strings:
+  debug.sp.z7_enter:      { ru: "Зона 7: после признания Иды", en: "Zone 7: after Ida's confession" }
+  debug.test.z7_enter:    { ru: "Тест: зона 7", en: "Test: zone 7" }
+  # С, WORK-04: опись шестерён Иды на её столе — низ чертежа привода (числа из values, подписи — пиктограммы осей)
+  doc.ida.gearcards.title: { ru: "Опись шестерён", en: "The gear inventory" }
+  # подпись маршрута на карте глубин (тексты 6.2 map.route.title — ключ занят навигацией карты «Как дойти: {place}»)
+  chart.route.title:      { ru: "Как подходить к мосткам:", en: "How to come in to the jetty:" }
+  # экраны зоны 7 (каркас): подписи кнопок, которых нет в текстах
+  pz.arch04.scraps:       { ru: "Клочки", en: "Scraps" }
+  pz.arch04.found:        { ru: "Расхождений: {n}", en: "Differences: {n}" }
+  pz.shed.found:          { ru: "Найдено: {n} из {m}", en: "Found: {n} of {m}" }
+  pz.drive.axle:          { ru: "Ось {n}", en: "Axle {n}" }
+  pz.hoist.hook:          { ru: "На крюке", en: "On the hook" }
+  pz.hoist.shelf:         { ru: "На полке", en: "On the shelf" }
+  pz.arch03.rotate:       { ru: "Повернуть", en: "Rotate" }
+  pz.arch03.flip:         { ru: "Перевернуть", en: "Flip" }
+  pz.arch01.use:          { ru: "Применить", en: "Use" }
+  pz.pier04.clear:        { ru: "Снять метки", en: "Clear the marks" }
+  pz.arch04.field.maker:  { ru: "Шапка: кому", en: "Heading: to whom" }
+  pz.arch04.field.number: { ru: "Номер счёта", en: "Invoice number" }
+  pz.arch04.field.item:   { ru: "Товар", en: "Goods" }
+  pz.arch04.field.sum:    { ru: "Сумма", en: "Sum" }
+  pz.arch04.field.signature: { ru: "Подпись", en: "Signature" }

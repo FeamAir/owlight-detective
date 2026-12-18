@@ -1718,5 +1718,243 @@ nodes:
     location: LOC-LIB
     requires: { all_of: [EV-IDA-CONF] }
     trigger: { after: EV-IDA-CONF }
+  # ================================================================== ЗОНА 7 «До ужина: привратник, сарай, архив»
+  # docs/levels/slice-07-spec.md v0.2, 3 и 11.2. engine: zone: 7 — граф зоны 7 проверяет tools/zone7_data.py (ветки Ф-IV-2:
+  #   табличка «Полночи» в кабинете / табличка в часах холла). Экраны — Zone7PuzzleScreen
+  #   (scripts/puzzles/zone7_puzzle_screen.gd), режим = screen. П06 — дверь сарая ключом с якорем (HS-PIER-SHED, выход
+  #   PIER-1 → SHED-1, on_locked.door); номер патента (CL-PATENT-NO) — табличка, без загадки (slice_07.yaml plates).
+  - id: PZ-WORK-04
+    zone: 7
+    kind: puzzle
+    type: T04
+    screen: drive
+    location: LOC-WORK
+    hotspot: HS-WORK-AUTOMATON
+    rating: 4
+    mandatory: true
+    loc_class: A
+    requires: { flags: [ev.EV-ZONE7-ENTER] }
+    sources: [SNAP-WORK-DRIVE, DOC-WORK-DRIVE-NOTE, DOC-IDA-GEARCARDS]
+    unlocks: [IT-ANCHOR-KEY]
+    on_solved_line: DLG-WORK-130
+    logic_line: LOGIC-WORK-04
+    logic_line_by_level: { easy: LOGIC-WORK-04-E }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_axle, easy: FB-WORK04-E, normal: FB-WORK04-N, hard: FB-WORK04-N } ]
+    nav: { area: [HINT-NAV-WORK04-A1], precise: [HINT-NAV-WORK04-P1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-WORK04-1, tag: clean }
+        - { line: REACT-WORK04-2, tag: story }
+        - { line: REACT-WORK04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-PIER-02
+    zone: 7
+    kind: puzzle
+    type: T18
+    screen: hoist
+    location: LOC-SHED
+    hotspot: HS-SHED-HOIST
+    rating: 3
+    mandatory: true
+    loc_class: A
+    measure_gate: true                    # решение 63 п. 3: исключение из «≥ 300» (видимые грузы, пауза)
+    requires: { all_of: [GT-P06] }
+    sources: [DOC-SHED-INVENTORY]
+    unlocks: [IT-HOOK-POLE]
+    on_solved_line: DLG-SHED-024
+    logic_line: LOGIC-PIER-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: lighter, easy: FB-PIER02-E, normal: FB-PIER02-LIGHT, hard: FB-PIER02-N },
+                      { when: heavier, easy: FB-PIER02-E2, normal: FB-PIER02-HEAVY, hard: FB-PIER02-N } ]
+    nav: { area: [HINT-NAV-PIER02-A1], precise: [HINT-NAV-PIER02-P1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-PIER02-1, tag: clean }
+        - { line: REACT-PIER02-2, tag: story }
+        - { line: REACT-PIER02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-PIER-03
+    zone: 7
+    kind: puzzle
+    type: T08
+    screen: shed_search
+    location: LOC-SHED
+    hotspot: HS-SHED-SEARCH
+    rating: 2
+    mandatory: true                       # середина LL-5 (spec 3.1)
+    loc_class: A
+    requires: { all_of: [GT-P06] }
+    unlocks: [CL-COAT-SHED, CL-WATERGATE]
+    on_solved_line: DLG-SHED-038
+    logic_line: LOGIC-PIER-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: []
+    nav: { area: [HINT-NAV-PIER03-A1], precise: [HINT-NAV-PIER03-P1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-PIER03-1, tag: clean }
+        - { line: REACT-PIER03-2, tag: story }
+        - { line: REACT-PIER03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-PIER-04
+    zone: 7
+    kind: puzzle
+    type: T14
+    screen: depth_chart
+    location: LOC-SHED
+    hotspot: HS-SHED-MAP
+    rating: 2
+    mandatory: false                      # бонус
+    loc_class: B
+    requires: { all_of: [GT-P06] }
+    sources: [DOC-SHED-INVENTORY]
+    unlocks: [CL-SHALLOW]
+    on_solved_line: DLG-SHED-042
+    logic_line: LOGIC-PIER-04
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: []
+    on_solved_flow:
+      reactions:
+        - { line: REACT-PIER04-1, tag: clean }
+        - { line: REACT-PIER04-2, tag: story }
+        - { line: REACT-PIER04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-ARCH-01
+    zone: 7
+    kind: puzzle
+    type: T06
+    screen: hatch
+    location: LOC-GAL
+    hotspot: HS-GAL-HATCH
+    rating: 1
+    mandatory: true
+    loc_class: A
+    item_gate: true                       # 11.2 п. 10: только ARCH-01
+    requires: { all_of: [PZ-PIER-02], items: [IT-HOOK-POLE] }
+    unlocks: [GT-P30]
+    on_solved_line: DLG-GAL-Z7-HATCH
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_item, easy: FB-ARCH01-N, normal: FB-ARCH01-N, hard: FB-ARCH01-N } ]
+    nav: { area: [HINT-NAV-ARCH01-A1], missing: HINT-NAV-ARCH01-M-POLE }
+  - id: PZ-ARCH-02
+    zone: 7
+    kind: puzzle
+    type: T01
+    screen: patent_chest
+    location: LOC-ARCH
+    hotspot: HS-ARCH-CHEST
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-P30], clues: [CL-PATENT-NO] }
+    sources: [CL-PATENT-NO, DOC-MAKER-PLATE]
+    unlocks: []
+    on_solved_line: DLG-ARCH-022
+    logic_line: LOGIC-ARCH-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_wheel, easy: FB-ARCH02-E, normal: FB-ARCH02-N, hard: FB-ARCH02-N } ]
+    nav: { area: [HINT-NAV-ARCH02-A1], precise: [HINT-NAV-ARCH02-P1], missing: HINT-NAV-ARCH02-M-PLATE }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-ARCH02-1, tag: clean }
+        - { line: REACT-ARCH02-2, tag: story }
+        - { line: REACT-ARCH02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-ARCH-03
+    zone: 7
+    kind: puzzle
+    type: T03
+    screen: skylight
+    location: LOC-ARCH
+    hotspot: HS-ARCH-SKYLIGHT
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [PZ-ARCH-02], items: [IT-BLUEPRINT-FRAG] }
+    sources: [SNAP-BLUEPRINT]
+    unlocks: [CL-COAUTHOR, SNAP-ARCH-PATENT]
+    on_solved_line: DLG-ARCH-031
+    logic_line: LOGIC-ARCH-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_place, easy: FB-ARCH03-N, normal: FB-ARCH03-N, hard: FB-ARCH03-N } ]
+    nav: { area: [HINT-NAV-ARCH03-A1], precise: [HINT-NAV-ARCH03-P1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-ARCH03-1, tag: clean }
+        - { line: REACT-ARCH03-2, tag: story }
+        - { line: REACT-ARCH03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-ARCH-04
+    zone: 7
+    kind: puzzle
+    type: T07
+    screen: stove
+    location: LOC-ARCH
+    hotspot: HS-ARCH-STOVE
+    rating: 3
+    mandatory: false
+    fork: F-IV-1                          # улика 9: ARCH-04 здесь или SEC-02 в зоне 8 (закрывается в зоне 9)
+    loc_class: C
+    requires: { all_of: [GT-P30] }
+    unlocks: [CL-ALTERED-INVOICE, SNAP-ARCH-INVOICE]
+    on_solved_line: DLG-ARCH-042
+    logic_line: LOGIC-ARCH-04
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    feedback_rules: [ { when: same_field, easy: FB-ARCH04-N, normal: FB-ARCH04-N, hard: FB-ARCH04-N } ]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-ARCH04-1, tag: clean }
+        - { line: REACT-ARCH04-2, tag: story }
+        - { line: REACT-ARCH04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-ARCH-05
+    zone: 7
+    kind: puzzle
+    type: T09
+    screen: shutter
+    location: LOC-CORR
+    hotspot: HS-CORR-WINDOW
+    rating: 2
+    mandatory: false                      # бонус: старое фото из архива ↔ вид из окна коридора
+    loc_class: A
+    requires: { all_of: [GT-P30], flags: [seen.hs.HS-ARCH-PHOTOS] }
+    sources: [SNAP-ARCH-TOWER-OLD]
+    unlocks: [CL-TOWER-SHUTTER, Q-TOWER-SHUTTER]
+    on_solved_line: DLG-ARCH-052
+    logic_line: LOGIC-ARCH-05
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: []
+    on_solved_flow:
+      reactions:
+        - { line: REACT-ARCH05-1, tag: clean }
+        - { line: REACT-ARCH05-2, tag: story }
+        - { line: REACT-ARCH05-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # сцена с фрагментом (slice_07.yaml fragment_scene): вход в комнату Иды после ARCH-03 — без выбора (Zone7)
+  - id: EV-FRAG-IDA
+    zone: 7
+    kind: event
+    location: LOC-IDA
+    requires: { all_of: [PZ-ARCH-03] }
+    trigger: { enter: VP-IDA-1 }
+    unlocks: []
+    nav: { area: [HINT-NAV-G28-A1] }
+  # ужин (slice_07.yaml end): выход на галерею после сцены и PIER-03 — Марта с колокольчиком → «Конец зоны 7»
+  - id: EV-ZONE7-END
+    zone: 7
+    kind: event
+    location: LOC-GAL
+    requires: { all_of: [EV-FRAG-IDA, PZ-PIER-03] }
+    trigger: { enter: VP-GAL-1 }
+    missing_lines: { PZ-PIER-03: HINT-NAV-END7-M-SHED }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

@@ -78,6 +78,8 @@ static func doc_text(id: String) -> String:
 		out = Zone4.schedule_text(Game.data, lvl, _tr)
 	elif str(d.get("builder", "")) == "ida_facts":   # zone 6: the entries of the catalogue where they lie (spec 6.1)
 		out = Zone6.facts_text(Game.data, lvl, id, _tr)
+	elif str(d.get("builder", "")) in ["shed_inventory", "maker_plate", "ida_gearcards"]:   # zone 7: from values
+		out = Zone7.doc_text(Game.data, lvl, id, _tr)
 	elif str(d.get("builder", "")) == "maze_legend": # zone 4: Tarn's key to the garden signs — its text layer (QA К1)
 		out = "\n".join(MazeLegendView.text_lines(Game.data, lvl, _tr))
 	elif d.has("text_by_level_keys"):                 # zone 3: a key per level (the lid note of the gallery box)

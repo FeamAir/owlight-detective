@@ -24,6 +24,7 @@ const TEST_FILES := [
 	"res://tests/test_zone4.gd",
 	"res://tests/test_zone5.gd",
 	"res://tests/test_zone6.gd",
+	"res://tests/test_zone7.gd",
 ]
 
 

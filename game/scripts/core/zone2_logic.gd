@@ -251,6 +251,9 @@ static func update(st: GameState, from: String = "") -> Dictionary:
 	var z6 := Zone6.update(st)          # zone 6: П25 → Ida's room; what Clara adds after the letters and the window
 	out["given"].append_array(z6["given"])
 	out["lines"].append_array(z6["lines"])
+	var z7 := Zone7.update(st)          # zone 7: the patent number from either plate (Ф-IV-2)
+	out["given"].append_array(z7["given"])
+	out["lines"].append_array(z7["lines"])
 	return out
 
 

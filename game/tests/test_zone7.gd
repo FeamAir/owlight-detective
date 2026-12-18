@@ -1,0 +1,228 @@
+extends TestCase
+## Zone 7 (slice-07-spec v0.2): the checks of every zone-7 puzzle on every level and both value profiles (the answer
+## passes, the typical mistake gives its rule), the documents from values, the plates (Ф-IV-2), the fragment scene and
+## the end of the zone.
+
+const LEVELS := ["easy", "normal", "hard"]
+
+
+func _profiles(body: Callable) -> void:
+	var was := data.values_profile
+	for prof in ["test", "release"]:
+		data.values_profile = prof
+		body.call(prof)
+	data.values_profile = was
+
+
+func _tr(k: String, p: Dictionary) -> String:
+	var t := data.ui(k, "ru")
+	for key in p:
+		t = t.replace("{%s}" % key, str(p[key]))
+	return t
+
+
+func test_work04_chain_and_feedback() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-WORK-04", lvl)
+			var ans: Array = Zone7Puzzles.solution(data, "PZ-WORK-04", lvl)
+			check(not ans.has(-1), "%s %s: every wheel of the chain is in the tray" % [prof, lvl])
+			check(Zone7Puzzles.work04_check(v, ans)["ok"], "%s %s: the drive turns" % [prof, lvl])
+			var r := Zone7Puzzles.work04_check(v, Zone7Puzzles.mistake(data, "PZ-WORK-04", lvl))
+			check(not r["ok"] and r["rule"] == "wrong_axle" and int(r["params"]["n"]) == 1, "%s %s: swapped — axle A (%s)" % [prof, lvl, r])
+			var empty: Array = []
+			for i in int(v["axles"]):
+				empty.append(-1)
+			check(not Zone7Puzzles.work04_check(v, empty)["ok"], "%s %s: empty axles do not turn" % [prof, lvl])
+			check(Zone7Puzzles.work04_chain(v) == Zone7Puzzles._ints(v["answer"]), "%s %s: the chain is the answer of values" % [prof, lvl]))
+
+
+func test_pier02_weights() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-PIER-02", lvl)
+			var ans: Array = Zone7Puzzles.solution(data, "PZ-PIER-02", lvl)
+			check(Zone7Puzzles.pier02_check(v, ans)["ok"], "%s %s: the pole comes down" % [prof, lvl])
+			var r := Zone7Puzzles.pier02_check(v, Zone7Puzzles.mistake(data, "PZ-PIER-02", lvl))
+			check(r["rule"] == "lighter" and int(r["params"]["diff"]) > 0, "%s %s: one weight less — lighter (%s)" % [prof, lvl, r])
+			var all: Array = []
+			for i in Zone7Puzzles._ints(v["weights"]).size():
+				all.append(i)
+			check(Zone7Puzzles.pier02_check(v, all)["rule"] == "heavier", "%s %s: all of them — heavier" % [prof, lvl])
+			# exactly one set of weights is the pole (2^n sets)
+			var ws := Zone7Puzzles._ints(v["weights"])
+			var n := 0
+			for mask in range(1 << ws.size()):
+				var sum := 0
+				for i in ws.size():
+					if mask & (1 << i):
+						sum += int(ws[i])
+				if sum == int(v["pole"]):
+					n += 1
+			check(n == 1, "%s %s: one set weighs as the pole (%d)" % [prof, lvl, n])
+			check((v.get("unmarked") != null) == (lvl == "hard"), "%s %s: the unmarked weight only on hard" % [prof, lvl]))
+
+
+func test_pier03_search() -> void:
+	for lvl in LEVELS:
+		var v := data.values("PZ-PIER-03", lvl)
+		var t := Zone7Puzzles.pier03_targets(v)
+		check(t.size() == {"easy": 4, "normal": 6, "hard": 8}[lvl], "%s: targets by the spec" % lvl)
+		check(not Zone7Puzzles.pier03_done(v, t.slice(1)), "%s: one missing — not done" % lvl)
+		check(Zone7Puzzles.pier03_done(v, t), "%s: all found" % lvl)
+		for d in v.get("decoys", []):
+			check(Zone7Puzzles.pier03_spot_at(v, Vector2(float(d[0]), float(d[1]))) == "", "%s: a decoy is not a target" % lvl)
+		for s in t:
+			var at: Array = v["spots"][s]["at"]
+			check(Zone7Puzzles.pier03_spot_at(v, Vector2(float(at[0]), float(at[1]))) == str(s), "%s: %s found by its place" % [lvl, s])
+		check(not t.has("oil") and t.has("water_gate"), "%s: no oil (v0.2); the water gate (LL-5)" % lvl)
+
+
+func test_pier04_route_and_inventory() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-PIER-04", lvl)
+			var wp := Zone7Puzzles.pier04_waypoints(v)
+			check(Zone7Puzzles.pier04_check(v, wp)["ok"], "%s %s: the route" % [prof, lvl])
+			var bad: Array = wp.duplicate()
+			bad.reverse()
+			check(not Zone7Puzzles.pier04_check(v, bad)["ok"], "%s %s: reversed — no" % [prof, lvl])
+			var tail := Zone7Puzzles.pier04_tail(v)
+			check(tail.is_empty() == (lvl != "hard"), "%s %s: the tail of the route only on hard" % [prof, lvl])
+			var txt := Zone7.doc_text(data, lvl, "DOC-SHED-INVENTORY", _tr)
+			check(txt.contains("Канат") and not txt.contains("{"), "%s %s: the inventory text filled" % [prof, lvl])
+			var pv := data.values("PZ-PIER-02", lvl)
+			if lvl == "hard":
+				check(txt.contains(str(int(pv["unmarked"]))), "%s hard: the unmarked weight in the inventory" % prof)
+			var route := Zone7.route_text(data, Zone7Puzzles.pier04_steps_on_chart(v), _tr)
+			check(route != "" and not route.contains("{"), "%s %s: the caption of the chart (%s)" % [prof, lvl, route]))
+
+
+func test_arch02_plates_and_wheels() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-ARCH-02", lvl)
+			check(Zone7Puzzles.arch02_check(v, Zone7Puzzles.solution(data, "PZ-ARCH-02", lvl))["ok"], "%s %s: the chest opens" % [prof, lvl])
+			var r := Zone7Puzzles.arch02_check(v, Zone7Puzzles.mistake(data, "PZ-ARCH-02", lvl))
+			check(r["rule"] == "wrong_wheel", "%s %s: one wheel off" % [prof, lvl])
+			check((int(r["params"].get("n", 0)) == 1) == (lvl == "easy"), "%s %s: easy names the wheel (%s)" % [prof, lvl, r])
+			check(not Zone7Puzzles.arch02_check(v, v["wheels_start"])["ok"], "%s %s: the start is not the code" % [prof, lvl])
+			var plate := Zone7.doc_text(data, lvl, "DOC-MAKER-PLATE", _tr)
+			check(plate.contains(Zone7.digits(v["patent_no"])), "%s %s: the patent on the plate" % [prof, lvl])
+			if lvl != "easy":
+				check(plate.contains(Zone7.digits(v["serial_no"])), "%s %s: the serial on the plate" % [prof, lvl])
+			check((v.get("serial_no") != null) == (lvl != "easy"), "%s %s: no serial on easy" % [prof, lvl]))
+
+
+func test_arch03_one_place() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-ARCH-03", lvl)
+			var ans: Dictionary = Zone7Puzzles.solution(data, "PZ-ARCH-03", lvl)
+			check(Zone7Puzzles.arch03_check(v, ans)["ok"], "%s %s: on the pinholes" % [prof, lvl])
+			check(Zone7Puzzles.arch03_check(v, Zone7Puzzles.mistake(data, "PZ-ARCH-03", lvl))["rule"] == "wrong_place", "%s %s: 180° — no" % [prof, lvl])
+			check(not Zone7Puzzles.arch03_fits(v, Zone6Puzzles._pos(v["start"])), "%s %s: the start is not the answer" % [prof, lvl])
+			var n := 0
+			var g: Array = v.get("grid", [7, 7])
+			for rot in Zone7Puzzles.ROTS:
+				for fl in [false, true]:
+					for x in int(g[0]):
+						for y in int(g[1]):
+							if Zone7Puzzles.arch03_fits(v, {"rot": rot, "flip": fl, "cell": [x, y]}):
+								n += 1
+			check(n == 1, "%s %s: one place of 392 (%d)" % [prof, lvl, n]))
+
+
+func test_arch04_scraps_and_compare() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-ARCH-04", lvl)
+			var sc := Zone7Puzzles.arch04_scraps(v)
+			check(sc.size() == int(v["pieces"]) + int(v["foreign"]), "%s %s: scraps + foreign" % [prof, lvl])
+			var rot := {}
+			for s in sc:
+				rot[str(s["id"])] = int(s["rot"])
+			var aside: Array = []
+			if int(v["foreign"]) > 0 or bool(v.get("rotate", false)):
+				check(not Zone7Puzzles.arch04_assembled(v, rot, aside), "%s %s: not assembled at the start" % [prof, lvl])
+			for s in sc:
+				rot[str(s["id"])] = 0
+				if bool(s["foreign"]):
+					aside.append(str(s["id"]))
+			check(Zone7Puzzles.arch04_assembled(v, rot, aside), "%s %s: assembled" % [prof, lvl])
+			check(Zone7Puzzles.arch04_check(v, Zone7Puzzles.solution(data, "PZ-ARCH-04", lvl))["ok"], "%s %s: sum and signature" % [prof, lvl])
+			check(Zone7Puzzles.arch04_check(v, Zone7Puzzles.mistake(data, "PZ-ARCH-04", lvl))["rule"] == "same_field", "%s %s: a same field" % [prof, lvl])
+			check(int(v["sum_true"]) != int(v["sum_altered"]), "%s %s: the sums differ" % [prof, lvl])
+			for k in ["doc.arch.invoice", "doc.arch.invoice_folder"]:
+				check(not data.ui(k, "ru").contains("Гримм") and not data.ui(k, "en").contains("Grimm"), "%s: no Grimm (v0.2)" % k))
+
+
+func test_arch05_differences() -> void:
+	for lvl in LEVELS:
+		var v := data.values("PZ-ARCH-05", lvl)
+		var need := Zone7Puzzles.arch05_needed(v)
+		check(need.has("shutter"), "%s: the shutter is needed" % lvl)
+		check(need.size() == ({"easy": 3, "normal": 5, "hard": 1}[lvl]), "%s: %s" % [lvl, need])
+		check(Zone7Puzzles.arch05_done(v, need) and not Zone7Puzzles.arch05_done(v, []), "%s: done when all needed" % lvl)
+
+
+func test_plates_give_patent_and_felix_topic() -> void:
+	for branch in ["HS-STUDY-MIDNIGHT", "HS-HALL-CLOCK"]:
+		var st := new_state("normal")
+		st.set_flag("ev." + Zone7.ENTER)
+		st.solve("PZ-STUDY-02")
+		st.solve("PZ-HALL-01")
+		var res := Interactions.tap_hotspot(st, branch)
+		check(res["kind"] == "document" and res["doc"] == "DOC-MAKER-PLATE", "%s: the plate (%s)" % [branch, res])
+		check(st.clues.has("CL-PATENT-NO"), "%s: CL-PATENT-NO" % branch)
+	var st2 := new_state("easy")
+	st2.set_flag("ev." + Zone7.ENTER)
+	st2.give("IT-PUNCH-CARD")
+	var r2 := Interactions.tap_hotspot(st2, "HS-STUDY-MIDNIGHT")
+	check(r2["lines"].has("DLG-STUDY-Z7-PLATE-E") and r2["lines"].has("DLG-STUDY-Z7"), "easy plate line + «Не при нём» (%s)" % [r2["lines"]])
+	var r3 := Interactions.tap_hotspot(st2, "HS-HALL-CLOCK")
+	check(r3["lines"].has("DLG-HALL-Z7-MECH"), "the hall plate after Midnight: «the same plate» (%s)" % [r3["lines"]])
+	# FELIXSTUDY.archive only after the hatch was seen (11.2 п. 9)
+	var dl: Dictionary = data.raw["npcs"]["dialogs"]["FELIXSTUDY"]
+	for t in dl["topics"]:
+		if str(t["id"]) == "FELIXSTUDY.archive":
+			check(not st2.cond_ok(t.get("when")), "no «Мансарда» before the hatch")
+			st2.set_flag("seen.hs.HS-GAL-HATCH")
+			check(st2.cond_ok(t.get("when")), "«Мансарда» after the hatch")
+
+
+func test_gearcards_hard_only() -> void:
+	for lvl in LEVELS:
+		var st := new_state(lvl)
+		st.set_flag("ev." + Zone7.ENTER)
+		var kids := Interactions.children_of(st, "HS-IDA-DESK").map(func(c: Dictionary) -> String: return str(c["id"]))
+		check(kids.has("gearcards") == (lvl == "hard"), "%s: Ida's gear cards on her desk only on hard" % lvl)
+	var txt := Zone7.doc_text(data, "hard", "DOC-IDA-GEARCARDS", _tr)
+	for s in data.values("PZ-WORK-04", "hard")["drawing"]["ida_cards"]:
+		check(txt.contains(str(int(s))), "the cards carry %s" % s)
+
+
+func test_entry_fragment_and_end() -> void:
+	var st := new_state("normal")
+	st.set_flag("ev.EV-ZONE6-END")
+	check(Zone7.pending_entry(st), "after zone 6 — zone 7 pending")
+	var en := Zone7.enter(st)
+	check(Zone7.in_zone(st) and en["to"] == "VP-LIB-1" and Array(en["lines"]).has("DLG-Z7-001"), "the entry scene (%s)" % [en])
+	check(Zone7.on_enter(st, "VP-HALL-1") == ["DLG-Z7-004"] and Zone7.on_enter(st, "VP-HALL-1").is_empty(), "«Четыре» once in the hall")
+	st.give("IT-BLUEPRINT-FRAG")
+	st.give("SNAP-BLUEPRINT")
+	check(not Zone7.frag_ready(st, "VP-IDA-1"), "no scene before ARCH-03")
+	st.solve("PZ-ARCH-03")
+	check(Zone7.frag_ready(st, "VP-IDA-1") and not Zone7.frag_ready(st, "VP-GAL-1"), "Ida's room after ARCH-03")
+	Zone7.frag_done(st)
+	check(not st.inventory.has("IT-BLUEPRINT-FRAG") and st.snapshots.has("SNAP-BLUEPRINT"), "the sheet stays with Ida, the copy with Clara")
+	check(not Zone7.end_ready(st, "VP-GAL-1"), "no supper before PIER-03")
+	st.solve("PZ-PIER-03")
+	check(Zone7.end_ready(st, "VP-GAL-1") and not Zone7.end_ready(st, "VP-HALL-1"), "the gallery after the scene and PIER-03")
+	var u := Zone7.end_unsolved(st)
+	check(not u["all_done"] and u["rooms"].has("LOC-SHED"), "bonuses left are named by rooms (%s)" % [u])
+	st.set_flag("ev." + Zone7.SUPPER)
+	Zone7.cancel_end(st)
+	check(Zone7.end_ready(st, "VP-GAL-1"), "«Остаться» — Martha rings again")
+	Zone7.finish_zone(st)
+	check(st.has("ev." + Zone7.END) and Zone7.end_stats(st)["puzzles_total"] == 9, "the end and its stats")

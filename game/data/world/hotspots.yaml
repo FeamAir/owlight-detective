@@ -142,6 +142,7 @@ hotspots:
   - id: HS-PIER-SHED
     vp: VP-PIER-1
     pos: { yaw: 204.3, pitch: -10.8, size_deg: 13.6 }
+    only_if: {not_flag: ev.EV-ZONE7-ENTER}     # zone 7: the door is the exit PIER-1 → SHED-1 (GT-P06, viewpoints.yaml)
     action: { kind: locked, gate: GT-P06, line: DLG-PIER-002, lines: [DLG-PIER-002B, DLG-PIER-002C], question: Q-SHED }
   - id: HS-PIER-ROD                       # v1.4: удочка у перил (из экрана головоломки ушла в панораму)
     vp: VP-PIER-1
@@ -173,6 +174,15 @@ hotspots:
       kind: closeup
       asset: cu_hall_clock
       states:
+      # zone 7 (slice-07-spec 6.6, Ф-IV-2; texts 1.1): the first touch before the plate was read here — the movement's
+      #   maker's plate (DOC-MAKER-PLATE, CL-PATENT-NO); «the same plate as Midnight» if that one was seen (-B if not)
+      - when: [ev.EV-ZONE7-ENTER, {not_flag: seen.z7_plate_hall}]
+        kind: document
+        doc: DOC-MAKER-PLATE
+        line: DLG-HALL-Z7-MECH-B
+        line_if: {when: seen.z7_plate_study, line: DLG-HALL-Z7-MECH}
+        set: [seen.z7_plate_hall]
+        give: [CL-PATENT-NO]
       - when: {flag: solved.PZ-HALL-01}
         line: DLG-HALL-010D
         melody: true
@@ -282,10 +292,25 @@ hotspots:
         gate: GT-P27
         line: DLG-CORR-010
         lines: [DLG-CORR-010B, DLG-CORR-010C]
+      states:
+      # zone 7 (slice-07-spec 7.1): Felix sits in Tarn's study — nobody answers behind his own door
+      - when: ev.EV-ZONE7-ENTER
+        kind: locked
+        knock: true
+        gate: GT-P27
+        line: DLG-CORR-010
+        lines: [DLG-CORR-010B, DLG-CORR-010C]
   - id: HS-CORR-WINDOW
     vp: VP-CORR-1
     pos: { yaw: 75.7, pitch: 6.1, size_deg: 35.6 }
-    action: {kind: line, line: DLG-CORR-002}
+    action:
+      kind: line
+      line: DLG-CORR-002
+      states:
+      # zone 7 (slice-07-spec 6.9): with the old photograph of the tower (HS-ARCH-PHOTOS) — compare it with the view
+      - when: [gate.GT-P30, seen.hs.HS-ARCH-PHOTOS]
+        kind: puzzle
+        puzzle: PZ-ARCH-05
     on_first: {question: Q-TOWER}
   - id: HS-STUDY-MIDNIGHT
     vp: VP-STUDY-1
@@ -296,6 +321,23 @@ hotspots:
       kind: puzzle
       puzzle: PZ-STUDY-02
       states:
+      # zone 7 (slice-07-spec 6.6, 7.1; texts 1.1): Felix at Tarn's desk — the maker's plate may be read (CL-PATENT-NO),
+      #   the punched card stays in the bag: «Не при нём» (DLG-STUDY-Z7) when Clara has it
+      - when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}, has.IT-PUNCH-CARD]
+        kind: document
+        doc: DOC-MAKER-PLATE
+        line: DLG-STUDY-Z7-PLATE
+        line_by_level: {easy: DLG-STUDY-Z7-PLATE-E}
+        lines: [DLG-STUDY-Z7]
+        set: [seen.z7_plate_study]
+        give: [CL-PATENT-NO]
+      - when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}]
+        kind: document
+        doc: DOC-MAKER-PLATE
+        line: DLG-STUDY-Z7-PLATE
+        line_by_level: {easy: DLG-STUDY-Z7-PLATE-E}
+        set: [seen.z7_plate_study]
+        give: [CL-PATENT-NO]
       - when: {flag: solved.PZ-STUDY-02}
         kind: line
         line: DLG-STUDY-004
@@ -763,7 +805,17 @@ hotspots:
   - id: HS-GAL-HATCH
     vp: VP-GAL-1
     pos: { yaw: 85, pitch: 21.8, size_deg: 10.3 }
-    action: { kind: locked, gate: GT-P30, line: DLG-HATCH-001, question: Q-HATCH }
+    only_if: {not_flag: gate.GT-P30}     # zone 7: after ARCH-01 the ladder is down — the exit GAL-1 → ARCH-1
+    action:
+      kind: locked
+      gate: GT-P30
+      line: DLG-HATCH-001
+      question: Q-HATCH
+      states:
+      # zone 7 (slice-07-spec 6.5): with the hooked pole — ARCH-01 (item_gate); without it — the zone-3 lines
+      - when: [ev.EV-ZONE7-ENTER, has.IT-HOOK-POLE]
+        kind: puzzle
+        puzzle: PZ-ARCH-01
   - id: HS-GAL-CUCKOO
     vp: VP-GAL-1
     pos: { yaw: 194.3, pitch: 1.8, size_deg: 10.6 }
@@ -1197,11 +1249,38 @@ hotspots:
         y: 0.812
         size: 0.1
         line: DLG-WORK-080
+      states:
+      # zone 7 (slice-07-spec 6.1; texts 2): the numbers between the axles, the rule in the margin (DOC-WORK-DRIVE-NOTE);
+      #   on hard the bottom of the drawing is torn off (DLG-WORK-125 — the rest is on Ida's gear cards)
+      - when: [ev.EV-ZONE7-ENTER, difficulty.hard]
+        kind: closeup
+        line: DLG-WORK-123
+        lines: [DLG-WORK-124, DLG-WORK-125]
+        give: [DOC-WORK-DRIVE-NOTE]
+      - when: ev.EV-ZONE7-ENTER
+        kind: closeup
+        line: DLG-WORK-123
+        line_by_level: {easy: DLG-WORK-123-E}
+        lines: [DLG-WORK-124]
+        give: [DOC-WORK-DRIVE-NOTE]
     on_first: { line: DLG-WORK-080, set: [seen.drawing_pen], autosnap: { all: SNAP-WORK-DRIVE } }
   - id: HS-WORK-AUTOMATON
     vp: VP-WORK-1
     pos: { yaw: 323.8, pitch: -8.0, size_deg: 19.8 }
-    action: { kind: closeup, asset: cu_work_automaton }
+    action:
+      kind: closeup
+      asset: cu_work_automaton
+      states:
+      # zone 7 (slice-07-spec 6.1; texts 2): the tray is back on the shelf — WORK-04 «Привратник»
+      - when: [ev.EV-ZONE7-ENTER, {not_flag: solved.PZ-WORK-04}, {not_flag: seen.z7_automaton}]
+        kind: closeup
+        line: DLG-WORK-121
+        lines: [DLG-WORK-122]
+        set: [seen.z7_automaton]
+        open_puzzle: PZ-WORK-04
+      - when: [ev.EV-ZONE7-ENTER, {not_flag: solved.PZ-WORK-04}]
+        kind: closeup
+        open_puzzle: PZ-WORK-04
     on_first: { line: DLG-WORK-070, lines: [DLG-WORK-071, DLG-WORK-072], give: [CL-GEARS-TAKEN], question: Q-AUTOMATON }
   # --- часовня (5.4)
   - id: HS-CHAP-ALTAR
@@ -1339,6 +1418,13 @@ hotspots:
         y: 0.52
         size: 0.14
         document: DOC-IDA-CARDS
+      - id: gearcards                   # зона 7, С (slice-07-spec 6.1): опись шестерён Иды — низ чертежа привода (WORK-04)
+        x: 0.5
+        y: 0.3
+        size: 0.14
+        only_if: [ev.EV-ZONE7-ENTER, difficulty.hard]
+        document: DOC-IDA-GEARCARDS
+        on_first: { give: [DOC-IDA-GEARCARDS] }   # a child's document is only shown — into the notebook by `give`
       - id: pocket                      # кармашек обложки — обрывки писем (IDA-02, ветка Ф-III-1)
         x: 0.609
         y: 0.433
@@ -1372,3 +1458,86 @@ hotspots:
       line: DLG-IDAR-021
       line_by_level: { easy: DLG-IDAR-021-E }
     on_first: { line: DLG-IDAR-021, line_by_level: { easy: DLG-IDAR-021-E } }
+
+  # ---------------------------------------------------------------- зона 7 (slice-07-spec v0.2, 5.1–5.2; тексты 3–4)
+  # Углы — цели spec 5.x (азимут минус heading точки: SHED-1 60°, ARCH-1 32°); render_panos.sh перепишет pos по
+  #   pano_anchors.yaml после рендера каркаса программиста 2 (blockout_zone7.gd).
+  # --- лодочный сарай (5.1)
+  - id: HS-SHED-HOIST                    # таль: шест на стропах, пустой крюк противовеса, полка с грузами, вес на балке
+    vp: VP-SHED-1
+    pos: { yaw: 0, pitch: 0, size_deg: 40 }
+    action:
+      kind: puzzle
+      puzzle: PZ-PIER-02
+      states:
+      - when: {flag: solved.PZ-PIER-02}
+        kind: line
+        line: DLG-SHED-024
+  - id: HS-SHED-MAP                      # карта глубин под стеклом и доска с вёслами (бонус PIER-04)
+    vp: VP-SHED-1
+    pos: { yaw: 26, pitch: -5, size_deg: 18 }
+    action:
+      kind: puzzle
+      puzzle: PZ-PIER-04
+      states:
+      - when: {flag: solved.PZ-PIER-04}
+        kind: line
+        line: DLG-SHED-042
+    on_first: { line: DLG-SHED-040, lines: [DLG-SHED-041] }
+  - id: HS-SHED-CHEST                    # сундук с такелажем, сверху опись Тарна (на С — груз без насечек, хвост маршрута)
+    vp: VP-SHED-1
+    pos: { yaw: 82, pitch: -35, size_deg: 16 }
+    action: { kind: document, doc: DOC-SHED-INVENTORY }
+    on_first: { line: DLG-SHED-005 }
+  - id: HS-SHED-SEARCH                   # угол у двери и калитки к воде: поиск PIER-03 (калитка — цель внутри экрана)
+    vp: VP-SHED-1
+    pos: { yaw: 255, pitch: -5, size_deg: 30 }
+    action:
+      kind: puzzle
+      puzzle: PZ-PIER-03
+      states:
+      - when: {flag: solved.PZ-PIER-03}
+        kind: line
+        line: DLG-SHED-038
+    on_first: { line: DLG-SHED-004 }
+  # --- архив в мансарде (5.2)
+  - id: HS-ARCH-SKYLIGHT                 # слуховое окно в северном скате и наклонная доска под ним (ARCH-03)
+    vp: VP-ARCH-1
+    pos: { yaw: 0, pitch: 5, size_deg: 20 }
+    action:
+      kind: line
+      line: DLG-ARCH-002
+      lines: [DLG-ARCH-003]
+      states:
+      - when: {flag: solved.PZ-ARCH-02}
+        kind: puzzle
+        puzzle: PZ-ARCH-03
+  - id: HS-ARCH-PHOTOS                   # шляпная коробка со старыми фото: снимок башни (бонус ARCH-05)
+    vp: VP-ARCH-1
+    pos: { yaw: 95, pitch: -18, size_deg: 14 }
+    action: { kind: closeup, asset: cu_arch_photos, line: DLG-ARCH-050 }
+    on_first: { line: DLG-ARCH-050, give: [SNAP-ARCH-TOWER-OLD] }
+  - id: HS-ARCH-STOVE                    # чугунная печка с обгорелыми клочками, рядом папка «Счета» (ARCH-04, Ф-IV-1)
+    vp: VP-ARCH-1
+    pos: { yaw: 238, pitch: -10, size_deg: 14 }
+    action:
+      kind: puzzle
+      puzzle: PZ-ARCH-04
+      states:
+      - when: {flag: solved.PZ-ARCH-04}
+        kind: line
+        line: DLG-ARCH-042
+    on_first: { line: DLG-ARCH-040 }
+  - id: HS-ARCH-CHEST                    # окованный сундук, 5 колёс, пластина фабрики (ARCH-02)
+    vp: VP-ARCH-1
+    pos: { yaw: 265, pitch: -14, size_deg: 16 }
+    action:
+      kind: puzzle
+      puzzle: PZ-ARCH-02
+      states:
+      - when: {flag: solved.PZ-ARCH-02}
+        kind: line
+        line: DLG-ARCH-022
+        lines: [DLG-ARCH-023]
+    on_first: { line: DLG-ARCH-004 }
+

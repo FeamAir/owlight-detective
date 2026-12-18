@@ -54,6 +54,13 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
       note: "martha_ida (5,6; −79,6), азимут ~252°, 4,4 м — у умывальника; между выходом (246) и креслом (HS-IDA-SEWING 100)" }
   - { id: NPC-LIB-IDA,     vp: VP-LIB-1,  target: { yaw: 140.5, pitch: -9.0, size_deg: 21.6 },
       note: "ida_lib (14,0; −82,4), 4,4 м, сидит за столом у окна; между HS-LIB-CASES-N (до 127,5) и HS-LIB-CASES-E (от 161)" }
+  # --- зона 7 (slice-07-spec 5.3, 7.1): цели до каркаса программиста 2 (blockout_zone7.gd); yaw — азимут минус heading
+  - { id: NPC-STUDY-FELIX, vp: VP-STUDY-1, target: { yaw: 15, pitch: -8, size_deg: 18 },
+      note: "felix_study — за столом Тарна, бумаги стопками, ≥ 2,5 м; не перекрывает HS-STUDY-MIDNIGHT (347) и стол" }
+  - { id: NPC-IDA-IDA,     vp: VP-IDA-1,  target: { yaw: 330, pitch: -8, size_deg: 18 },
+      note: "ida_room — Ида за своим столом (13,0; −82,2), 3,4 м; не перекрывает HS-IDA-DESK (23)" }
+  - { id: NPC-GAL-MARTHA-BELL, vp: VP-GAL-1, target: { yaw: 156.5, pitch: -7.9, size_deg: 19.1 },
+      note: "martha_gal_bell — у лестницы с колокольчиком, только конец зоны 7 (как martha_gal)" }
 
 npcs:
   - id: MARTHA
@@ -62,6 +69,9 @@ npcs:
     placements:
       # зона 6 (slice-06-spec 7.1): холл (разговор без выбора AFTN, открывает Zone6 на входе) → у двери Иды до П25 →
       #   в комнате Иды до первого выхода Клары (Zone6.on_exit, DLG-IDAM6-010) → на кухне до конца зоны
+      # зона 7 (slice-07-spec 7.1, 2.2 п. 10): после сцены с фрагментом и PIER-03 — в галерее с колокольчиком
+      #   (разговор без выбора SUPPER2 открывает Zone7 на входе в галерею); до того — на кухне (kitchen6)
+      - { id: gal7, anchor: NPC-GAL-MARTHA-BELL, dialog: SUPPER2, when: [ev.EV-FRAG-IDA, solved.PZ-PIER-03] }
       - { id: hall6, anchor: NPC-HALL-MARTHA-KEYS, dialog: AFTN, when: [ev.EV-ZONE6-ENTER, {not_flag: line.DLG-AFTN-005}] }
       - { id: gal6, anchor: NPC-GAL-MARTHA, dialog: P25, when: [ev.EV-ZONE6-ENTER, {not_flag: gate.GT-P25}] }
       - { id: ida6, anchor: NPC-IDA-MARTHA, dialog: IDAMARTHA, when: [gate.GT-P25, {not_flag: seen.z6_martha_left}] }
@@ -107,6 +117,8 @@ npcs:
     speaker: FELIX
     figure: fig_felix
     placements:
+      # зона 7 (slice-07-spec 7.1): за столом Тарна — бумаги для нотариуса (FELIXSTUDY, все темы необязательны)
+      - { id: study7, anchor: NPC-STUDY-FELIX, dialog: FELIXSTUDY, when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}] }
       - { id: fountain, anchor: NPC-FOUNT, dialog: FOUNT, group: FOUNT,
           when: { all: [ ev.EV-MARTA-DRIVE, { not: ev.EV-FOUNT-LEAVE }, { not: ev.EV-ZONE2-ENTER } ] } }
       # зона 2 (spec 6.1): в доме фигуры нет — он за своей дверью (door_dialog); один раз выходит в коридор (FELIX_OUT)
@@ -131,6 +143,8 @@ npcs:
     figure: fig_ida
     placements:
       # зона 6 (slice-06-spec 7.1): в библиотеке за столом у окна — до конца зоны (сцена признания — там же)
+      # зона 7 (slice-07-spec 7.1): у себя за столом; до ARCH-03 — «мне нужно побыть одной» (IDA7); сцена EV-FRAG-IDA
+      - { id: room7, anchor: NPC-IDA-IDA, dialog: IDA7, when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}] }
       - { id: lib6, anchor: NPC-LIB-IDA, dialog: IDALIB, when: [ev.EV-ZONE6-ENTER, {not_flag: ev.EV-ZONE6-END}] }
     patches:                           # спрайт без касания (people_sprites ida_maze, tap: false) — как машина Марты
       - { vp: VP-MAZE-C, id: ida_maze_scene, sprite: ida_maze, when: [seen.z5_ida_here, {not_flag: ev.EV-IDA-MAZE}] }
@@ -429,6 +443,28 @@ dialogs:
           lines: [DLG-IDAL-030, DLG-IDAL-031, DLG-IDAL-032] }
     farewell: { label: topic.veronica.bye, lines: [] }
 
+  # --- зона 7 (slice-07-spec 7.1, 7.2; тексты 1.1, 5, 8). Ни одна загадка не требует темы (3.2).
+  - id: FELIXSTUDY                     # Феликс за столом Тарна: бумаги для нотариуса
+    participants: [FELIX, CLARA]
+    intro: [DLG-FELS-001]
+    topics:
+      - { id: FELIXSTUDY.papers, label: topic.felix.papers, lines: [DLG-FELS-010, DLG-FELS-011] }
+      - { id: FELIXSTUDY.shed, label: topic.felix.shed, lines: [DLG-FELS-020, DLG-FELS-021] }
+      # «Мансарда» — только после осмотра люка в галерее (spec 7.1, 11.2 п. 9; DLG-HATCH-001 зоны 3 или ARCH-01)
+      - { id: FELIXSTUDY.archive, label: topic.felix.archive, when: seen.hs.HS-GAL-HATCH,
+          lines: [DLG-FELS-030, DLG-FELS-031] }
+    farewell: { label: topic.veronica.bye, lines: [] }
+
+  - id: IDA7                           # Ида у себя до ARCH-03: «Простите. Мне нужно побыть одной»
+    participants: [IDA, CLARA]
+    intro: [DLG-IDADOOR-Z7]
+    farewell: { label: ui.next, lines: [] }
+
+  - id: SUPPER2                        # галерея: Марта с колокольчиком → «Конец зоны 7» (без выбора, открывает Zone7)
+    participants: [MARTHA, CLARA]
+    intro: [DLG-SUPPER2-001, DLG-SUPPER2-002, DLG-SUPPER2-003]
+    farewell: { label: ui.next, lines: [], on_end: { event: EV-SUPPER2 } }
+
 voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)
   - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C],
       # v2.0 (spec 5.11 v2): on hard, after the first touch, the theory through the door (dialog BILJDOOR)
@@ -445,3 +481,4 @@ events:   # engine: v1.4 — события разговоров (флаги ev.
   - { id: EV-NIGHT1, by: END4.farewell }                # зона 4
   - { id: EV-LUNCH, by: END5.farewell }                 # зона 5
   - { id: EV-P25, by: P25.farewell }                    # зона 6
+  - { id: EV-SUPPER2, by: SUPPER2.farewell }            # зона 7: «Ужинать» → карточка бонусов / «Конец зоны 7»

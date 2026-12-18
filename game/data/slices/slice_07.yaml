@@ -1,0 +1,120 @@
+# Зона 7 «День 2, ближе к вечеру: привратник, лодочный сарай, архив» — docs/levels/slice-07-spec.md v0.2, 2, 11.1;
+#   тексты slice-07-texts.md v0.2; бриф 63.
+# Игра непрерывная: после признания Иды (зона 6) экрана «Конец зоны 6» нет — сцена входа здесь
+#   (scripts/core/zone7_logic.gd Zone7.enter): библиотека, Ида уносит лоток (DLG-Z7-001…003), под затемнением её
+#   спрайт снимается; часы холла на четырёх (DLG-Z7-004 один раз в холле), G-24, автосохранение.
+# engine: события зоны (events) data_build складывает с world/events.yaml (tools/zone7_data.py extend_load).
+slice:
+  id: SLICE-07
+  title_key: slice.07.title
+  continues_from: SLICE-06
+  enter:
+    events: [EV-ZONE7-ENTER]
+    to: VP-LIB-1                   # сцена входа — там же, где признание; дальше игрок идёт сам
+    lines: [DLG-Z7-001, DLG-Z7-002, DLG-Z7-003]
+    goal: [G-24]
+    autosave: true
+    from: SLICE-06
+    light: day
+    clock: 16
+  hall_line: { vp: VP-HALL-1, line: DLG-Z7-004 }      # «Четыре. До ужина ещё светло.» — первый вход в холл в зоне 7
+  locations: [LOC-SHED, LOC-ARCH]
+  viewpoints_new: [VP-SHED-1, VP-ARCH-1]
+  gates:
+    - { id: GT-P06, by: IT-ANCHOR-KEY, at: HS-PIER-SHED, opens: [VP-PIER-1, VP-SHED-1] }   # ключ остаётся в замке
+    - { id: GT-P30, by: PZ-ARCH-01, opens: [VP-GAL-1, VP-ARCH-1] }                        # люк, лестница опущена
+  forks:
+    - { id: F-IV-1, any_of: [PZ-ARCH-04, PZ-SEC-02], closes_in: SLICE-09 }
+    # Ф-IV-2: табличка «Полночи» (HS-STUDY-MIDNIGHT) или механизм часов холла (HS-HALL-CLOCK) → CL-PATENT-NO
+    - { id: F-IV-2, any_of: [seen.z7_plate_study, seen.z7_plate_hall], gives: CL-PATENT-NO }
+  boundary_doors: [HS-GAL-NURSDOOR, HS-CONS-OUTDOOR, HS-LIV-SALON, HS-KIT-CELLAR]
+  # Новое для каркаса программиста 2 (blockout_zone7.gd): до рендера — предупреждения data_build, не ошибки.
+  items_new: [IT-ANCHOR-KEY, IT-HOOK-POLE]
+  assets_new: [cu_shed_hoist, cu_shed_map, cu_shed_chest, cu_shed_search, cu_arch_skylight, cu_arch_photos,
+               cu_arch_stove, cu_arch_chest, cu_study_plate, cu_hall_mech_plate, item_anchor_key, item_hook_pole]
+  anchors_new: [NPC-STUDY-FELIX, NPC-IDA-IDA, NPC-GAL-MARTHA-BELL]
+  sprites_new: [felix_study, ida_room, martha_gal_bell]
+  # Сцена с фрагментом (7.2): вход в комнату Иды после ARCH-03 — без выбора, в рамке разговора. Spec 11.1 ставит
+  #   триггер на касание двери Иды, но дверь открыта с П25 (зона 6: касания HS-GAL-IDADOOR нет, есть переход) —
+  #   поэтому вход на VP-IDA-1 (вопрос директору в отчёте).
+  fragment_scene:
+    event: EV-FRAG-IDA
+    requires: [solved.PZ-ARCH-03]
+    enter: VP-IDA-1
+    npc: IDA
+    lines: [DLG-FRAGI-001, DLG-FRAGI-002, DLG-FRAGI-003, DLG-FRAGI-004, DLG-FRAGI-005, DLG-FRAGI-006, DLG-FRAGI-007,
+            DLG-FRAGI-008, DLG-FRAGI-009, DLG-FRAGI-010]
+    takes: [IT-BLUEPRINT-FRAG]
+    keeps: [SNAP-BLUEPRINT]
+    layer: frag_on_ida_desk
+  # Конец (2.2 п. 10): после сцены и PIER-03 — вход в галерею: Марта с колокольчиком (DLG-SUPPER2-001…003, без
+  #   выбора); бонусы не решены → карточка UI-END7-05…07; затем «Конец зоны 7».
+  end:
+    event: EV-ZONE7-END
+    requires: { all_of: [EV-FRAG-IDA, PZ-PIER-03] }
+    trigger: { enter: VP-GAL-1 }
+    npc: MARTHA
+    sprite: martha_gal_bell
+    lines: [DLG-SUPPER2-001, DLG-SUPPER2-002, DLG-SUPPER2-003]
+    confirm_if_unsolved: [PZ-PIER-04, PZ-ARCH-04, PZ-ARCH-05]
+    screen: { title: UI-END7-01, sub: UI-END7-02, stats: [UI-END7-03, UI-END7-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    puzzles_counted: [PZ-WORK-04, PZ-PIER-02, PZ-PIER-03, PZ-PIER-04, PZ-ARCH-01, PZ-ARCH-02, PZ-ARCH-03, PZ-ARCH-04,
+                      PZ-ARCH-05]
+    stats_total: 9
+    clues_counted: [CL-COAT-SHED, CL-WATERGATE, CL-SHALLOW, CL-PATENT-NO, CL-COAUTHOR, CL-ALTERED-INVOICE,
+                    CL-TOWER-SHUTTER]
+    next_slice: SLICE-08
+  # Часы холла (2.1): вся зона — четыре.
+  clock: [ { hour: 16, when: ev.EV-ZONE7-ENTER } ]
+  fronts: { max: 3, count_by: room, scope: zone }
+  # Слои (5.3, 14.4): рисует программист 2 (patch_layers.yaml); условия показа — здесь, до рендера движок их не ждёт.
+  layers:
+    - { id: automaton_tray, at: VP-WORK-1, during: ev.EV-ZONE7-ENTER, until: solved.PZ-WORK-04 }
+    - { id: automaton_arm_up, at: VP-WORK-1, after: solved.PZ-WORK-04 }
+    - { id: shed_open, at: VP-PIER-1, after: gate.GT-P06 }
+    - { id: hatch_open, at: VP-GAL-1, after: gate.GT-P30 }
+    - { id: clock_16, at: VP-HALL-1, during: ev.EV-ZONE7-ENTER }
+    - { id: felix_study, at: VP-STUDY-1, during: ev.EV-ZONE7-ENTER }
+    - { id: ida_room, at: VP-IDA-1, during: ev.EV-ZONE7-ENTER }
+    - { id: frag_on_ida_desk, at: VP-IDA-1, after: ev.EV-FRAG-IDA }
+    - { id: obs_shutter_ajar, at: VP-CORR-1, during: ev.EV-ZONE7-ENTER }
+    - { id: martha_gal_bell, at: VP-GAL-1, after: ev.EV-FRAG-IDA }
+  debug:
+    # «Тест: начать с зоны»: зона 7 — после признания Иды: решены все обязательные зон 1–6, бонусы не решены
+    start_points:
+      - &z7 { id: z7_enter, vp: VP-LIB-1, label_key: debug.sp.z7_enter,
+          solved: [PZ-GATE-01, PZ-GATE-03, PZ-PIER-01, PZ-ALLEY-01, PZ-GATE-02, PZ-STUDY-01, PZ-STUDY-02, PZ-STUDY-03,
+                   PZ-LIV-01, PZ-DIN-01, PZ-LIV-02,
+                   PZ-KIT-01, PZ-CASE-01, PZ-HALL-01, PZ-LIB-04, PZ-LIB-01, PZ-LIB-02, PZ-GAL-01, PZ-LIB-03, PZ-BIL-01,
+                   PZ-STUDY-04, EV-P22, PZ-JUL-01, EV-JCONF, EV-SUPPER-BELL, EV-P23, PZ-CONS-01, PZ-CONS-02,
+                   PZ-DOC-01, PZ-GAL-02, PZ-MAZE-01, PZ-CASE-02, EV-NIGHT1,
+                   PZ-WORK-01, PZ-WORK-02, PZ-WORK-03, PZ-WORK-06, PZ-MAZE-02, PZ-MAZE-03, PZ-CHAP-01, PZ-CHAP-02,
+                   PZ-CHAP-03, EV-IDA-MAZE, EV-ZONE5-END,
+                   EV-P25, PZ-IDA-01, PZ-IDA-02, PZ-WORK-05, PZ-IDA-03, PZ-CASE-03, EV-IDA-CONF, EV-ZONE6-END],
+          events: [EV-ZONE2-ENTER, EV-MARTA-KITCHEN, EV-STUDY-OPEN, EV-P21-READY, EV-P21, EV-ZONE2-END, EV-ZONE3-ENTER,
+                   EV-EVENING-1, EV-P22, EV-JCONF, EV-SUPPER-BELL, EV-ZONE3-END, EV-ZONE4-ENTER, EV-SUPPER,
+                   EV-AFTER-SUPPER, EV-P23, EV-NIGHT1, EV-ZONE4-END, EV-ZONE5-ENTER, EV-MORNING2, EV-IDA-MAZE, EV-LUNCH,
+                   EV-ZONE5-END, EV-ZONE6-ENTER, EV-P25, EV-IDA-CONF, EV-ZONE6-END],
+          flags: [seen.z5_gnomon_set, seen.z5_statues_done, line.DLG-IDAM-004, line.DLG-IDAM-006,
+                  seen.z6_martha_left, seen.z6_work05_stage2, seen.z6_card_found, closed.CL-CARD-SLOT,
+                  line.DLG-AFTN-005, seen.hs.HS-WORK-AUTOMATON, seen.hs.HS-WORK-DRIVE, seen.hs.HS-IDA-DESK,
+                  vp.VP-GATE-2, vp.VP-ALLEY-1, vp.VP-PIER-1, vp.VP-STUDY-1, vp.VP-LIV-1, vp.VP-DIN-1, vp.VP-LIB-1, vp.VP-GAL-1,
+                  vp.VP-JUL-1, vp.VP-BIL-1, vp.VP-DOC-1, vp.VP-CONS-1, vp.VP-GARD-1, vp.VP-MAZE-C, vp.VP-WORK-0, vp.VP-WORK-1,
+                  vp.VP-CHAP-1, vp.VP-IDA-1],
+          give: [IT-SEDIMENT-JAR, IT-IOU, IT-MONEY, IT-FEATHER-2, IT-FEATHER-3, IT-BLUEPRINT-FRAG, IT-PUNCH-CARD,
+                 IT-PHONO-CRANK, CL-SIGNS-1, CL-SIGNS-2, CL-PLANS-FR,
+                 CL-SAFE-EMPTY, CL-JULIAN-0030, CL-STUDY-SLAM, CL-SEDIMENT, CL-BELL, CL-BED, CL-GAL-DATES, CL-SAFE-CODE,
+                 CL-SHELF-NO, CL-WORKSHOP-SIGNS, CL-HALL-DIAL, CL-DOC-SLEEP, CL-BAG-HALL, CL-DROPS-SHORT,
+                 CL-MAZE-LEGEND, GT-P16, GT-P18, GT-P20, GT-P21, GT-P22, GT-P08, GT-P11, GT-P23, GT-MAZE, GT-P25,
+                 DOC-JUL-DEBTS, DOC-PATH-002, DOC-CLIP-004, DOC-PATH-003, Q-GNOMON, Q-STATUES, Q-CHAPEL, Q-SHED,
+                 CL-GEARS-TAKEN, CL-CARD-SLOT, Q-CABINET, Q-AUTOMATON, Q-PUNCH-CARD, DOC-WORK-NOTE, DOC-CHAP-BOARD,
+                 SNAP-WORK-DRIVE, SNAP-BLUEPRINT, CL-GEAR-TRAY, CL-CABINET-DRAWER, CL-GRANDMA, CL-SAME-DESIGN,
+                 CL-IDA-TRACING-OLD, CL-CASE03, DOC-IDA-CARDS] }
+    test_starts:
+      - { <<: *z7, label_key: debug.test.z7_enter }
+
+events:
+  - { id: EV-ZONE7-ENTER, kind: sequence }     # вход в зону 7 (Zone7.enter): библиотека, Ида уносит лоток, G-24, автосохранение
+  - { id: EV-FRAG-IDA,    kind: scene }        # комната Иды после ARCH-03 (DLG-FRAGI-001…010): фрагмент у неё до утра
+  - { id: EV-ZONE7-END,   kind: zone_end }     # галерея: Марта зовёт к ужину → «Конец зоны 7»
+  - { id: EV-SUPPER2,     kind: npc }          # Марта: «Ужинать» (npcs.yaml SUPPER2.farewell) → карточка бонусов / конец

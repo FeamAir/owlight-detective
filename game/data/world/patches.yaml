@@ -34,3 +34,14 @@ patches:
   ida_table_filled: { when: solved.PZ-IDA-01, note: "VP-IDA-1: тетрадь сводной таблицы на столе Иды заполнена" }
   lighttable_sheets: { when: { all: [solved.PZ-WORK-05, { not: has.IT-BLUEPRINT-FRAG }, { not: ev.EV-ZONE6-END }] },
                    note: "VP-WORK-1: две кальки с латунным зажимом на световом столе, пока фрагмент не в сумке (в зоне 7 его отдают Иде — слой не возвращается)" }
+  # --- зона 7 (slice-07-spec v0.2, 5.3, 14.4): слои — каркас зоны 7 (blockout_zone7.gd, tools/render_patches.sh).
+  #   Люди (felix_study, ida_room, martha_gal_bell) — фигуры people_sprites / npcs.yaml, не заплатки.
+  clock_16:      { when: { all: [ev.EV-ZONE7-ENTER, { not: ev.EV-ZONE7-END }] }, clock: { values: EV-ZONE7-ENTER.clock, shows: "16:00" },
+                   note: "VP-HALL-1: часы холла стоят на четырёх всю зону 7 (spec 2.1)" }
+  automaton_tray: { when: { all: [ev.EV-ZONE7-ENTER, { not: solved.PZ-WORK-04 }] },
+                   note: "VP-WORK-1: лоток шестерён на полке у автомата, на месте чистого квадрата в пыли" }
+  automaton_arm_up: { when: solved.PZ-WORK-04, note: "VP-WORK-1: рука привратника поднята к двери, ладонь пуста (ключ в сумке)" }
+  shed_open:     { when: gate.GT-P06, note: "VP-PIER-1: дверь сарая приоткрыта, ключ с якорем в навесном замке на петле" }
+  hatch_open:    { when: gate.GT-P30, note: "VP-GAL-1: лестница люка опущена, в проёме тёмные стропила мансарды" }
+  frag_on_ida_desk: { when: ev.EV-FRAG-IDA, note: "VP-IDA-1: фрагмент (две кальки на латунном зажиме) на столе под лампой — кадр «Ночи 2»" }
+  obs_shutter_ajar: { when: ev.EV-ZONE7-ENTER, note: "VP-CORR-1: ставень обсерватории приоткрыт (крупный план окна; spec 13.2 п. 5 — решает директор)" }

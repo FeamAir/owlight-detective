@@ -62,3 +62,9 @@ items:
       inspect: { asset: item_punch_card, sides: 2 } }       # EV-IDA-CONF → акт IV, STUDY-05
   - { id: IT-PHONO-CRANK, name_key: item.phono_crank, desc_key: item.phono_crank.desc,
       inspect: { asset: item_phono_crank, sides: 2 } }      # EV-IDA-CONF → акт IV, MUS-01
+  # --- зона 7 (slice-07-spec v0.2, 8.1). Иконки — из 3D-моделей каркаса зоны 7 (программист 2, render_icons.sh);
+  #   до рендера — предупреждение data_build (tools/zone7_data.py item_awaiting_render, slice_07.yaml items_new).
+  - { id: IT-ANCHOR-KEY, name_key: item.anchor_key, desc_key: item.anchor_key.desc,
+      inspect: { asset: item_anchor_key, sides: 2 }, consumed_by: [GT-P06] }   # WORK-04 → П06: остаётся в замке (shed_open)
+  - { id: IT-HOOK-POLE, name_key: item.hook_pole, desc_key: item.hook_pole.desc,
+      inspect: { asset: item_hook_pole, sides: 2 } }                          # PIER-02 → ARCH-01, акт VI MECH-02

@@ -12,6 +12,7 @@ signal zone3_finished              # zone 3: Martha in the hall, «Ужин на
 signal zone4_finished              # zone 4: Martha in the hall, «Пора спать» → Night 1 → «Конец зоны 4» (main.gd)
 signal zone5_finished              # zone 5: Martha in the hall at noon, lunch → «Конец зоны 5» (main.gd)
 signal zone6_finished              # zone 6: Ida's confession in the library → «Конец зоны 6» (main.gd)
+signal zone7_finished              # zone 7: Martha's bell in the gallery → «Конец зоны 7» (main.gd)
 
 const FADE := 0.35
 const GOAL_PLATE_S := 4.0
@@ -428,6 +429,7 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	var from_vp := Game.state.vp
 	var view := Interactions.entry_view(Game.state, from_vp, vp_id, first)
 	var enter_lines := Interactions.enter_viewpoint(Game.state, vp_id)
+	enter_lines.append_array(Zone7.on_enter(Game.state, vp_id))   # zone 7: «Четыре» — the first time in the hall
 	lines = Zone6.on_exit(Game.state, from_vp, vp_id) + lines    # zone 6: Martha stays to finish Ida's room (DLG-IDAM6-010)
 	NpcLogic.refresh(Game.state)          # people move only while the screen is faded (spec 14.3)
 	_anim_figs.clear()
@@ -459,6 +461,15 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	if Zone6.conf_ready(Game.state, vp_id):
 		say(lines + enter_lines)
 		await _conf_scene()
+		return
+	if Zone7.frag_ready(Game.state, vp_id):
+		say(lines + enter_lines)
+		await _frag_scene()
+		return
+	if Zone7.end_ready(Game.state, vp_id):
+		say(lines + enter_lines)
+		Game.state_changed.emit()
+		open_dialog("SUPPER2", "MARTHA")      # zone 7: Martha's bell — the talk without choices opens by itself
 		return
 	say(lines + enter_lines)
 	Game.state_changed.emit()
@@ -644,6 +655,8 @@ func _on_dialog_ended(did: String, farewell: bool, on_end: Dictionary, given: Ar
 		_end_zone4()
 	elif farewell and str(on_end.get("event", "")) == Zone5.LUNCH and Zone5.available(Game.data):
 		_end_zone5()
+	elif farewell and str(on_end.get("event", "")) == Zone7.SUPPER and Zone7.available(Game.data):
+		_end_zone7()
 	if did == str(Zone6.slice6(Game.data).get("enter", {}).get("dialog", "AFTN")):
 		Zone6.hall_seen(Game.state)        # zone 6: the hall talk was had — a later save does not replay it
 		Game.autosave()
@@ -764,6 +777,9 @@ func open_puzzle(pz: String) -> void:
 		"catalogue", "letters", "cabinet", "tracing":
 			scr = Zone6PuzzleScreen.new().setup(pz)
 			(scr as Zone6PuzzleScreen).arg = arg
+		# zone 7 (slice-07-spec 6): the screens of zones 5–6 with the modes of zone 7
+		"drive", "hoist", "shed_search", "depth_chart", "hatch", "patent_chest", "skylight", "stove", "shutter":
+			scr = Zone7PuzzleScreen.new().setup(pz)
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -1753,6 +1769,9 @@ func finish_zone6() -> void:
 	if not lines.is_empty():
 		await _play_scene(lines, true)
 	Zone6.finish_zone(Game.state)
+	if Zone7.available(Game.data):
+		await enter_zone7()          # decision 55: the continuous game — no «Конец зоны 6» screen, Ida takes the tray
+		return
 	var tw := create_tween()
 	tw.tween_interval(0.6)
 	tw.tween_property(_fade, "color:a", 1.0, 0.6)
@@ -1760,3 +1779,103 @@ func finish_zone6() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone6_finished.emit()
+
+
+# ------------------------------------------------------------ zone 7: the entry, the fragment, the supper (slice-07-spec 2)
+
+## Right after the confession (or a save from the «Конец зоны 6» screen): in the library Ida takes the tray to the
+## workshop and names Felix in the study (DLG-Z7-001…003, a scene without choices); under the fade her figure is gone;
+## G-24; autosave.
+func enter_zone7() -> void:
+	_busy = true
+	var en := Zone7.enter(Game.state)
+	Game.autosave()
+	if Game.state.vp != str(en["to"]):
+		var tw := create_tween()
+		tw.tween_property(_fade, "color:a", 1.0, 0.6)
+		await tw.finished
+		_busy = false
+		await _move_to(str(en["to"]), [])
+		_busy = true
+	if not Array(en["lines"]).is_empty():
+		await _play_scene(Array(en["lines"]), true)
+	var tw2 := create_tween()
+	tw2.tween_property(_fade, "color:a", 1.0, 0.4)       # Ida leaves under the fade (spec 2.1 п. 1)
+	await tw2.finished
+	NpcLogic.refresh(Game.state)
+	_load_vp(Game.state.vp)
+	var tw3 := create_tween()
+	tw3.tween_property(_fade, "color:a", 0.0, 0.4)
+	await tw3.finished
+	_busy = false
+	Zone7.entry_seen(Game.state)
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## Into Ida's room after ARCH-03: Clara shows the patent; Ida asks to keep the sheet overnight (DLG-FRAGI-001…010);
+## the fragment leaves the bag, its copy stays in «Снимки»; the layer frag_on_ida_desk.
+func _frag_scene() -> void:
+	_busy = true
+	for p in NpcLogic.props(Game.state, Game.state.vp):
+		if str(p["npc"]) == "IDA":
+			pano.look_at_angles(float(p["sprite"]["yaw"]), 0.0)
+	await _play_scene(Zone7.frag_lines(Game.state), true)
+	_busy = false
+	for g in Zone7.frag_done(Game.state):
+		_toast_given(g)
+	_load_vp(Game.state.vp)
+	_set_targets(Game.state.vp)
+	Game.autosave()
+	Game.state_changed.emit()
+	_check_goals()
+
+
+## Martha's «Дальше» in the gallery (EV-SUPPER2): a bonus left → the confirm card (UI-END7-05…07, on easy / normal by
+## rooms); «Остаться» takes the call back (she rings again on the next way into the gallery).
+func _end_zone7() -> void:
+	var u := Zone7.end_unsolved(Game.state)
+	if u["all_done"]:
+		finish_zone7()
+		return
+	var ov := Overlay.new()
+	ov.add_child(UiKit.dim_layer(0.6))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.paper_box())
+	card.anchor_left = 0.2; card.anchor_right = 0.8; card.anchor_top = 0.2
+	ov.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(UiKit.label(Game.t("UI-END7-05"), UiKit.FONT_SUB, UiKit.INK))
+	if not u["rooms"].is_empty():
+		var zones: Array = u["rooms"].map(func(z: String) -> String: return Game.t("end.zone." + z))
+		v.add_child(UiKit.label(Game.t("UI-END4-06") + " " + ", ".join(zones), UiKit.FONT_UI, UiKit.WALNUT))
+	var row := HBoxContainer.new()
+	var stay := UiKit.button(Game.t("UI-END7-07"), 260)
+	stay.pressed.connect(func() -> void:
+		Zone7.cancel_end(Game.state)
+		Game.autosave()
+		ov.close())
+	row.add_child(stay)
+	var go := UiKit.button(Game.t("UI-END7-06"), 300, true)
+	go.pressed.connect(func() -> void:
+		ov.close()
+		finish_zone7())
+	row.add_child(go)
+	v.add_child(row)
+	_open(ov)
+
+
+## «Конец зоны 7».
+func finish_zone7() -> void:
+	_busy = true
+	Zone7.finish_zone(Game.state)
+	var tw := create_tween()
+	tw.tween_interval(0.6)
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone7_finished.emit()

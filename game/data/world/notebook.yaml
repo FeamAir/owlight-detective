@@ -60,6 +60,14 @@ clues:                                   # карточки «Улики», те
   - { id: CL-SAME-DESIGN,     text: card.cl_same_design,     source: PZ-IDA-03 }
   - { id: CL-IDA-TRACING-OLD, text: card.cl_ida_tracing_old, source: PZ-IDA-03 }
   - { id: CL-CASE03,          text: card.cl_case03,          source: PZ-CASE-03 }
+  # --- зона 7 (slice-07-spec v0.2, 8.2; тексты 7.1)
+  - { id: CL-COAT-SHED,       text: card.cl_coat_shed,       source: PZ-PIER-03 }
+  - { id: CL-WATERGATE,       text: card.cl_watergate,       source: PZ-PIER-03 }        # LL-5, приёмник GATE-04
+  - { id: CL-SHALLOW,         text: card.cl_shallow,         source: PZ-PIER-04 }        # бонус
+  - { id: CL-PATENT-NO,       text: card.cl_patent_no,       source: HS-STUDY-MIDNIGHT } # или HS-HALL-CLOCK (Ф-IV-2)
+  - { id: CL-COAUTHOR,        text: card.cl_coauthor,        source: PZ-ARCH-03 }
+  - { id: CL-ALTERED-INVOICE, text: card.cl_altered_invoice, source: PZ-ARCH-04 }        # Ф-IV-1
+  - { id: CL-TOWER-SHUTTER,   text: card.cl_tower_shutter,   source: PZ-ARCH-05 }        # бонус
 
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
@@ -134,6 +142,14 @@ documents:
   - { id: DOC-IDA-LETTER-1, text: doc.ida.letter1,  title: doc.ida.letter1.title, from: PZ-IDA-02 }
   - { id: DOC-IDA-LETTER-2, text: doc.ida.letter2,  title: doc.ida.letter2.title, from: PZ-IDA-02 }
   - { id: DOC-PATH-003,     text: doc.path003,      title: doc.path003.title, font: tarn, from: PZ-WORK-05 }
+  # --- зона 7 (slice-07-spec v0.2, 8.2; тексты 6). Числа — из values (builder: Zone7.doc_text)
+  - { id: DOC-WORK-DRIVE-NOTE, text: doc.work.drive_note, title: doc.work.drive_note.title, font: tarn, from: HS-WORK-DRIVE }
+  - { id: DOC-SHED-INVENTORY,  text: doc.shed.inventory,  title: doc.shed.inventory.title,  font: tarn, from: HS-SHED-CHEST,
+      builder: shed_inventory }          # С: + вес груза без насечек и хвост маршрута PIER-04
+  - { id: DOC-MAKER-PLATE,     text: plate.maker,         title: plate.maker,               from: HS-STUDY-MIDNIGHT,
+      builder: maker_plate }             # табличка «Полночи» и механизма часов холла (Ф-IV-2): одна на двух вещах
+  - { id: DOC-IDA-GEARCARDS,   text: doc.ida.gearcards.title, title: doc.ida.gearcards.title, from: HS-IDA-DESK,
+      builder: ida_gearcards }           # С: опись Иды — числа низа чертежа привода (WORK-04); каркас — пиктограммы
 
 snapshots:
   - { id: SNAP-OWL-BASE,     asset: item_owl_base, auto: all, title: snap.owl_base }
@@ -173,6 +189,10 @@ snapshots:
   - { id: SNAP-IDA-LETTERS, asset: cu_ida_desk,       auto: all, title: snap.ida_letters }
   - { id: SNAP-BLUEPRINT,   asset: cu_work_lighttable,  auto: all, title: snap.blueprint,   params_from: values.PZ-WORK-05 }
   - { id: SNAP-IDA-TRACING, asset: cu_ida_window,     auto: all, title: snap.ida_tracing, params_from: values.PZ-IDA-03 }
+  # --- зона 7 (slice-07-spec v0.2, 8.2): картинки — крупные планы каркаса зоны 7 (до рендера — предупреждение)
+  - { id: SNAP-ARCH-PATENT,    asset: cu_arch_skylight, auto: all, title: snap.arch_patent,    params_from: values.PZ-ARCH-03 }
+  - { id: SNAP-ARCH-TOWER-OLD, asset: cu_arch_photos,   auto: all, title: snap.arch_tower_old, params_from: values.PZ-ARCH-05 }
+  - { id: SNAP-ARCH-INVOICE,   asset: cu_arch_stove,    auto: all, title: snap.arch_invoice,   params_from: values.PZ-ARCH-04 }
 
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
   - { id: CODE-PILLARS-ORDER,   from: values.PZ-GATE-01.pillars, kind: signs, title: code.pillars }
@@ -187,7 +207,7 @@ questions:
   - { id: Q-GATE-2310, text: q.gate_2310, levels: [easy, normal], easy_mark: may_be_useful }
   - { id: Q-TOWER,     text: q.tower,     levels: [easy, normal, hard], kind: locked }
   - { id: Q-BARREL,    text: q.barrel,    levels: [easy, normal] }
-  - { id: Q-SHED,      text: q.shed,      levels: [easy, normal, hard], kind: locked }
+  - { id: Q-SHED,      text: q.shed,      levels: [easy, normal, hard], kind: locked, closes_on: gate.GT-P06 }   # зона 7: П06
   - { id: Q-PRINTS,    text: q.prints,    levels: [easy, normal],    # v1.3: выдаётся после ALLEY-01 (progression on_solved_flow.question)
       notes: [ { text: q.prints.note, when: { all: [ { heard: MARTHA.prints }, { heard: VERONICA.prints }, { heard: FELIX.prints } ] } } ] }
   # --- зона 2 (slice-02-spec 7.2). engine: notes — строки-пометки под вопросом (карандашом), when — условие.
@@ -223,6 +243,8 @@ questions:
   - { id: Q-IDA-BROOCH, text: q.ida_brooch, levels: [easy, normal, hard], pencil: true, closes_on: solved.PZ-CASE-03 }
   # --- зона 6 (slice-06-spec v0.3, 8.2): после признания — в зону 7 (выдаёт EV-IDA-CONF)
   - { id: Q-PUNCH-CARD, text: q.punch_card, levels: [easy, normal, hard] }
+  # --- зона 7 (slice-07-spec v0.2, 8.2): бонус ARCH-05
+  - { id: Q-TOWER-SHUTTER, text: q.tower_shutter, levels: [easy, normal, hard] }
 
 goals:
   - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0,
@@ -334,6 +356,20 @@ goals:
   - { id: G-23, text: goal.g23, opens_on: solved.PZ-CASE-03, closes_on: ev.EV-IDA-CONF, main: true, toast_priority: 1,
       final: true, text_when: [ { when: solved.PZ-CASE-03, levels: [easy, normal], text: goal.g23.where } ],
       text_hard: goal.g23.hard }
+  # --- зона 7 (slice-07-spec v0.2, 8.2; тексты 9)
+  - { id: G-24, text: goal.g24, opens_on: ev.EV-ZONE7-ENTER, closes_on: solved.PZ-WORK-04, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-ZONE7-ENTER, levels: [easy, normal], text: goal.g24.where } ], text_hard: goal.g24.hard }
+  - { id: G-25, text: goal.g25, opens_on: solved.PZ-WORK-04, closes_on: solved.PZ-PIER-02, main: true, toast_priority: 1,
+      text_when: [ { when: solved.PZ-WORK-04, levels: [easy, normal], text: goal.g25.where } ], text_hard: goal.g25.hard }
+  - { id: S-20, text: goal.s20, opens_on: gate.GT-P06, closes_on: solved.PZ-PIER-03, toast_priority: 2,
+      text_when: [ { when: gate.GT-P06, levels: [easy, normal], text: goal.s20.where } ], text_hard: goal.s20.hard }
+  - { id: G-26, text: goal.g26, opens_on: solved.PZ-PIER-02, closes_on: gate.GT-P30, main: true, toast_priority: 1,
+      text_when: [ { when: solved.PZ-PIER-02, levels: [easy, normal], text: goal.g26.where } ], text_hard: goal.g26.hard }
+  - { id: G-27, text: goal.g27, opens_on: gate.GT-P30, closes_on: solved.PZ-ARCH-03, main: true, toast_priority: 1,
+      text_when: [ { when: gate.GT-P30, levels: [easy, normal], text: goal.g27.where } ], text_hard: goal.g27.hard }
+  - { id: G-28, text: goal.g28, opens_on: solved.PZ-ARCH-03, closes_on: ev.EV-FRAG-IDA, main: true, toast_priority: 1,
+      final: true, text_when: [ { when: solved.PZ-ARCH-03, levels: [easy, normal], text: goal.g28.where } ],
+      text_hard: goal.g28.hard }
 
 people:                                  # engine: карточки «Дело» → люди
   # engine: зона 2 — fact_keys: факты-строки (strings fact.*) «Люди», когда прозвучала реплика (spec 7.2, T6)
@@ -357,7 +393,9 @@ people:                                  # engine: карточки «Дело»
       fact_keys: [ { key: fact.felix.left, when: line.DLG-KIT-044 },
                    { key: fact.felix.name, when: { any: [line.DLG-CORR-020, line.DLG-FELIX-023, line.DLG-INTRO-023] } },
                    { key: fact.felix.fr, when: solved.PZ-LIB-01, pencil: true },
-                   { key: fact.felix.plans, when: line.DLG-FELIX-101, pencil: true } ] }
+                   { key: fact.felix.plans, when: line.DLG-FELIX-101, pencil: true },
+                   { key: fact.felix.study, when: line.DLG-FELS-011 },                            # зона 7
+                   { key: fact.felix.archive, when: line.DLG-FELS-031, pencil: true } ] }
   # --- зона 3 (slice-03-spec 8.2 «Люди»): Ида — голос за дверью, без портрета; доктор — со слов Марты
   - { id: JULIAN,   name_key: speaker.JULIAN, facts: [],
       fact_keys: [ { key: fact.julian.evening, when: line.DLG-JULT-021, pencil: true },
@@ -369,7 +407,8 @@ people:                                  # engine: карточки «Дело»
                    { key: fact.ida.met, when: ev.EV-IDA-MAZE }, { key: fact.ida.flowers, when: line.DLG-IDAM-004 },
                    { key: fact.ida.brooch, when: line.DLG-IDAM-006, pencil: true },
                    { key: fact.ida.library, when: line.DLG-AFTN-002 },                            # зона 6
-                   { key: fact.ida.weld, when: ev.EV-IDA-CONF } ],
+                   { key: fact.ida.weld, when: ev.EV-IDA-CONF },
+                   { key: fact.ida.fragment, when: ev.EV-FRAG-IDA } ],                            # зона 7
       name_when: [ { when: ev.EV-IDA-CONF, key: people.ida.full } ] }
   - { id: DOCTOR,   name_key: speaker.DOCTOR, facts: [], fact_keys: [ { key: fact.doctor.away, when: line.DLG-KIT-201 },
       # --- зона 4 (texts 9.1): имя — с ужина или с таблички саквояжа; сон — его слова (П23)

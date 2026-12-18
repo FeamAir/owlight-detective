@@ -1,7 +1,7 @@
 gates:
   - { id: GT-P03, kind: puzzle, by: PZ-GATE-01, opens: [VP-GATE-2] }
   - { id: GT-P18, kind: item,   by: IT-STUDY-KEY, opens: [VP-STUDY-1] }   # зона 2: ключ в сумке → дверь кабинета открывается (заглушка А)
-  - { id: GT-P06, kind: item,   by: IT-ANCHOR-KEY, opens: [VP-SHED-1], outside_slice: true }
+  - { id: GT-P06, kind: item,   by: IT-ANCHOR-KEY, opens: [VP-PIER-1, VP-SHED-1], consumes: true }   # зона 7: ключ с якорем остаётся в замке (shed_open)
   - { id: GT-P13, kind: event,  by: EV-EPILOGUE,  opens: [],           outside_slice: true }
   - { id: GT-P19, kind: event,  by: HS-STUDY-TERRACE, opens: [VP-ALLEY-1, VP-STUDY-2] }  # изнутри, с обеих точек кабинета (HS-STUDY-TERRACE / -1, решение директора 11.12): одно касание открывает и выводит на аллею; с аллеи — в VP-STUDY-2
   - { id: GT-P04, kind: open,   slice_boundary: true }
@@ -27,4 +27,4 @@ gates:
   # zone 6 (slice-06-spec 3.2, 11.1): Martha opens Ida's room with her key (EV-P25); the door stays open to the end
   - { id: GT-P25, kind: event,  by: EV-P25,         opens: [VP-GAL-1, VP-IDA-1] }
   - { id: GT-P28, kind: item,   by: IT-NURSERY-KEY, opens: [], outside_slice: true }   # детская — акт IV
-  - { id: GT-P30, kind: event,  by: EV-ACT4,        opens: [], outside_slice: true }   # люк в мансарду — акт IV
+  - { id: GT-P30, kind: event,  by: PZ-ARCH-01,     opens: [VP-GAL-1, VP-ARCH-1] }   # зона 7: люк в мансарду — шест (ARCH-01)

@@ -144,8 +144,10 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 				apply_effects(st, a, res)              # e.g. the study key: line + give GT-P18
 		"document":
 			res["kind"] = "document"
-			res["doc"] = str(act.get("doc", ""))
+			res["doc"] = str(a.get("doc", act.get("doc", "")))     # zone 7: a state's own document (the maker's plate)
 			_give(st, res, res["doc"])
+			if a != act:
+				apply_effects(st, a, res)              # zone 7: the plate gives CL-PATENT-NO and Clara's line
 		"locked":
 			res["kind"] = "locked"
 			# zone 2 doors (spec 1.3): a, then b, c, b, c…; lines_when replaces a (the cellar after KIT-01)

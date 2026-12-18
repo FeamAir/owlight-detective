@@ -1,0 +1,1209 @@
+# Реплики зоны 7 «День 2, ближе к вечеру: привратник, лодочный сарай, архив». GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-07-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-Z7-001
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Лоток я отнесу в мастерскую. Привратник ждал его две недели.
+    text_en: I'll take the tray to the workshop. The Doorman has waited two weeks for it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z7-002
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: И ещё. Господин Ром с обеда сидит в кабинете хозяина. Говорит — бумаги для нотариуса.
+    text_en: And one more thing. Mr Rom has been sitting in the master's study since lunch. Papers for the notary, he says.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z7-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Полночь" подождёт — при нём я её будить не стану. Сначала привратник.'
+    text_en: Midnight can wait — I won't wake her in front of him. The Doorman first.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z7-004
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Четыре. До ужина ещё светло.
+    text_en: Four o'clock. Still light until supper.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELS-001
+    speaker_id: FELIX
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест. Простите, не встаю — бумаги для нотариуса. Семья просила.
+    text_en: Miss West. Forgive me for not getting up — papers for the notary. The family asked.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELS-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Что за бумаги?
+    text_en: What papers?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELS-011
+    speaker_id: FELIX
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Счета, договоры. Нотариус будет семнадцатого — всё должно лежать в порядке.
+    text_en: Accounts, contracts. The notary comes on the seventeenth — everything must be in order.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELS-020
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Ключ от лодочного сарая — где он?
+    text_en: The key to the boathouse — where is it?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELS-021
+    speaker_id: FELIX
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Запасные висели в ящике у входа. Раз их там нет — видно, хозяин унёс в мастерскую.
+    text_en: The spares hung in the box by the entrance. If they're not there — the master must have taken them to the workshop.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELS-030
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: А что наверху, под крышей?
+    text_en: And what's upstairs, under the roof?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELS-031
+    speaker_id: FELIX
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Архив. Счета фабрики за тридцать лет. Ничего интересного, уверяю вас.
+    text_en: The archive. Thirty years of factory accounts. Nothing of interest, I assure you.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z7
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Не при нём. Вернусь, когда кабинет опустеет.
+    text_en: Not in front of him. I'll come back when the study is empty.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z7-PLATE
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Табличка фабрики. Два номера — заводской и патент.
+    text_en: A maker's plate. Two numbers — the serial and the patent.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z7-PLATE-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Табличка фабрики. Номер патента.
+    text_en: A maker's plate. The patent number.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALL-Z7-MECH
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На механизме — та же табличка, что у "Полночи".
+    text_en: The movement carries the same plate as Midnight.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALL-Z7-MECH-B
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На механизме — табличка фабрики. Два номера.
+    text_en: The movement has a maker's plate. Two numbers.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-121
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Лоток на месте — там, где был чистый квадрат в пыли.
+    text_en: The tray is back — where the clean square was in the dust.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-122
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Барабан с пружиной и пустые оси — до самого рычага руки.
+    text_en: A spring drum and empty axles — all the way to the arm lever.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-123
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На чертеже не колёса, а числа между осями.
+    text_en: The drawing doesn't show wheels — only numbers between the axles.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-123-E
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На чертеже у каждой оси — число зубцов.
+    text_en: On the drawing, each axle has its number of teeth.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-124
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На полях — рукой Тарна. Правило.
+    text_en: In the margin, in Tarn's hand. A rule.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-125
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Низ чертежа оторван. Последних чисел нет.
+    text_en: The bottom of the drawing is torn off. The last numbers are missing.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-WORK-130
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Рука поднялась к двери — и в ладони ключ с якорем. Хозяин отдал его привратнику на хранение.
+    text_en: The arm rises towards the door — and in the palm lies the anchor key. The master left it with his doorman for safekeeping.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PIER-Z7-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Ключ с якорем — к навесному замку. Подошёл.
+    text_en: The anchor key to the padlock. It fits.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тесно и сыро. Пахнет смолой и водой.
+    text_en: Cramped and damp. It smells of tar and water.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: И всё на своих местах. Порядок Тарна — даже здесь.
+    text_en: And everything in its place. Tarn's order — even here.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Под балкой висит шест с крюком. Высоко — рукой не достать.
+    text_en: A hooked pole hangs under the beam. Too high to reach by hand.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-004
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Низкая калитка к воде. Ржавая.
+    text_en: A low water gate. Rusty.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-005
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Сундук с такелажем. Сверху — опись, рука Тарна.
+    text_en: A chest of rigging. On top, an inventory in Tarn's hand.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-020
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Шест на тали. На другом конце троса — пустой крюк для противовеса.
+    text_en: The pole is on a hoist. At the other end of the rope — an empty hook for a counterweight.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-021
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Чугунные грузы, на каждом насечки.
+    text_en: Cast-iron weights, each with notches.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-022
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На балке вырезано, сколько весит шест.
+    text_en: 'Cut into the beam: how much the pole weighs.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-023
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: А на этом насечек нет. Сколько он весит?
+    text_en: But this one has no notches. How much does it weigh?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-024
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Шест опустился плавно. Длинный, железный крюк — до любого потолка дотянется.
+    text_en: The pole comes down smoothly. Long, with an iron hook — it would reach any ceiling.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-030
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Всё в сарае сырое. А этот крюк — сухой и чистый.
+    text_en: Everything in this shed is damp. But this hook is dry and clean.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-031
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Светлые шерстяные ворсинки на гвозде. Как у пальто на мостках.
+    text_en: Pale wool fibres on a nail. Like the coat on the jetty.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-032
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На полке под крюком — круг без пыли. Здесь лежала шляпа.
+    text_en: On the shelf under the hook — a circle free of dust. A hat lay here.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-033
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Засов прикипел ржавчиной, паутина от засова к раме цела. Эту калитку давно не открывали.
+    text_en: The bolt is rusted fast, and the web from bolt to frame is unbroken. No one has opened this gate in a long time.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-035
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Под крюком на полу ни одного натёка. Пальто пришло сухим.
+    text_en: Not a single drip mark on the floor under the hook. The coat came in dry.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-036
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Следы на пороге без воды. Заходили до дождя.
+    text_en: Footprints on the threshold, no water in them. Someone came in before the rain.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-034
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сеть на стене у крюка примята. Пальто прижимало её всю ночь.
+    text_en: The net on the wall by the hook is pressed flat. The coat leaned against it all night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-037
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Обрывок бечёвки на крюке. Пальто висело на плечиках.
+    text_en: A scrap of string on the hook. The coat hung on a hanger.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-038
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Пальто провело ночь здесь, под крышей, сухим. А к воде отсюда никто не выходил.
+    text_en: The coat spent the night here, under a roof, dry. And no one went out to the water from here.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-040
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Карта глубин. Сваи с номерами, островок, мостки. Внизу — путь, рукой Тарна.
+    text_en: A depth chart. Numbered piles, the islet, the jetty. At the bottom, a route in Tarn's hand.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-041
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Пары вёсел на крюках с номерами. Номер крюка — номер лодки.
+    text_en: Pairs of oars on numbered hooks. The hook's number is the boat's number.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SHED-042
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'У мостков мелко. И все вёсла на месте: лодки никто не брал.'
+    text_en: 'It''s shallow by the jetty. And every pair of oars is in place: no one took a boat.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GAL-Z7-HATCH
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Кольцо люка — как раз под крюк.
+    text_en: The hatch ring — just right for the hook.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Мансарда. Пыль, стропила — и счета фабрики, перевязанные бечёвкой. Тридцать лет, год к году.
+    text_en: The attic. Dust, rafters — and the factory's accounts, tied with string. Thirty years, year by year.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Окно в крыше смотрит на север. Свет ровный, без солнца — для чертежей.
+    text_en: The skylight faces north. Even light, no sun — for drawings.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Доска под окном — как световой стол в мастерской.
+    text_en: The board under the window — like the light table in the workshop.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-004
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Окованный сундук. Пять колёс с цифрами — и пластина фабрики с совой в круге.
+    text_en: An iron-bound chest. Five numbered wheels — and a factory plate with an owl in a circle.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-020
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Пять цифр. Что у фабрики записано пятью цифрами?
+    text_en: Five digits. What does a factory write in five digits?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-021
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Номер патента — тот, что на каждом изделии.
+    text_en: The patent number — the one on every piece they make.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-022
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Патентные бумаги 1901 года. Сверху — лист "Совиных часов".
+    text_en: Patent papers from 1901. On top — the sheet for the Owl Clock.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-023
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Изобретатель: Аврелий Тарн". Одно имя.'
+    text_en: '''Inventor: Aurelius Tarn.'' One name.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-030
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На листе — тонкие наколы. А во фрагменте — два пробитых отверстия.
+    text_en: Fine pinholes on the sheet. And two punched holes in the fragment.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-031
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Лёг один в один. Сова Тарна — на своей сове.
+    text_en: It lies exactly. Tarn's owl — over its own owl.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-032
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: А там, где стоял маятник, — светлое шершавое пятно. Метку соскоблили.
+    text_en: And where the pendulum stood — a pale, rough patch. The mark was scraped off.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: В печке обгорелые клочки. А рядом папка "Счета" — целая.
+    text_en: Charred scraps in the stove. And next to it, a folder marked 'Accounts' — intact.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-041
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тот же счёт, что в папке. Почти тот же.
+    text_en: The same invoice as in the folder. Almost the same.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-042
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сгорела настоящая копия. В папке сумма другая — и подпись чужой рукой.
+    text_en: The real copy was burned. The one in the folder has a different sum — and a signature in another hand.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-050
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Старый снимок башни. На обороте — год.
+    text_en: An old photograph of the tower. A year on the back.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-051
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сравню со снимком — отсюда башню видно.
+    text_en: I'll compare it with the photograph — the tower is visible from here.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-ARCH-052
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: На снимке ставень обсерватории закрыт. А сейчас — приоткрыт. Марта говорит, туда никто не ходит.
+    text_en: In the photograph, the observatory shutter is closed. Now it stands ajar. Martha says no one goes up there.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDADOOR-Z7
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Простите. Мне нужно побыть одной.
+    text_en: I'm sorry. I need to be alone for a while.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-001
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Патент "Совиных часов". Сова Тарна — на месте.
+    text_en: The Owl Clock patent. Tarn's owl is in its place.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-002
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: А там, где стоял маятник, бумагу соскоблили.
+    text_en: And where the pendulum stood, the paper was scraped.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-003
+    speaker_id: IDA
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: …Значит, бабушка ничего не придумала.
+    text_en: …So Grandmother didn't make it up.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-004
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: 'Ей тридцать лет говорили: обида, горе, показалось.'
+    text_en: 'For thirty years they told her: it''s bitterness, it''s grief, you imagined it.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-005
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест… можно, лист побудет у меня до утра?
+    text_en: Miss West… may I keep the sheet until morning?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-006
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Зачем?
+    text_en: Why?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-007
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Побыть с дедом. Хоть одну ночь.
+    text_en: To be with my grandfather. Just for one night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-008
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Хорошо. До утра. Копия у меня есть.
+    text_en: All right. Until morning. I have a copy.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-009
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Спасибо. Я положу его под лампу и не трону.
+    text_en: Thank you. I'll put it under the lamp and won't touch it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FRAGI-010
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Две метки — и её калька рядом. Пусть побудут вместе.
+    text_en: Two marks — and her tracing beside them. Let them keep each other company.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER2-001
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Ужин, госпожа Вест! Второй раз звать не стану.
+    text_en: Supper, Miss West! I won't call twice.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER2-002
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: И барышню Иду позовите — опять над бумагами просидит.
+    text_en: And call Miss Ida too — she'll sit over those papers again otherwise.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-SUPPER2-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Привратник, сарай, архив. А "Полночь" всё ждёт. После ужина кабинет опустеет.
+    text_en: The Doorman, the boathouse, the archive. And Midnight is still waiting. After supper the study will be empty.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-WORK-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Между осями — сумма зубцов. От барабана по цепочке каждое колесо одно.
+    text_en: Between axles — the sum of the teeth. From the drum along the chain, each wheel is the only one.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-WORK-04-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У каждой оси своё число зубцов — и колесо под него одно.
+    text_en: Each axle has its number of teeth — and only one wheel fits it.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-PIER-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Противовес должен весить столько же, сколько шест.
+    text_en: The counterweight must weigh as much as the pole.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-PIER-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пальто провело ночь под крышей, сухим. К воде никто не выходил.
+    text_en: The coat spent the night under a roof, dry. No one went out to the water.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-PIER-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: По подписи Тарна — к концу мостков. Там мелко, и вёсла все на месте.
+    text_en: Following Tarn's route — to the end of the jetty. It's shallow there, and every oar is in place.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-ARCH-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Патент на "Совиные часы" один — и номер его на каждом изделии.
+    text_en: There is one Owl Clock patent — and its number is on every piece.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-ARCH-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'По наколам листы легли один в один: чертили двое, а вторую метку стёрли.'
+    text_en: 'By the pinholes the sheets lie exactly: two drew it, and the second mark was erased.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-ARCH-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сгорела настоящая копия. В папке — та, где сумму переправили.
+    text_en: The real copy burned. The folder holds the one with the altered sum.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-ARCH-05
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На старом снимке ставень закрыт. Сейчас — нет.
+    text_en: In the old photograph the shutter is closed. Now it isn't.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK04-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Здесь колесо не цепляет.
+    text_en: This wheel doesn't mesh.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-WORK04-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не крутится.
+    text_en: It won't turn.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PIER02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не хватает. Стрелка показывает сколько.
+    text_en: Not enough. The needle shows how much.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PIER02-E2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Лишнее. Стрелка показывает сколько.
+    text_en: Too much. The needle shows how much.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PIER02-LIGHT
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шест упал на стопор. Противовес легче.
+    text_en: The pole drops onto the stop. The counterweight is lighter.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PIER02-HEAVY
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шест не идёт. Противовес тяжелее.
+    text_en: The pole won't move. The counterweight is heavier.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PIER02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шест не идёт.
+    text_en: The pole won't move.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-ARCH01-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не достать. Нужно что-то длинное — с крюком.
+    text_en: I can't reach. I need something long — with a hook.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-ARCH02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это колесо не щёлкнуло.
+    text_en: That wheel didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-ARCH02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сундук не открылся.
+    text_en: The chest stays shut.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-ARCH03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Отверстия не на наколах. Не сходится.
+    text_en: The holes aren't on the pinholes. It doesn't line up.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-ARCH04-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Здесь одинаково.
+    text_en: This part is the same.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK04-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Привратник поднял руку — как перед гостьей. Приятно. Хотя ключ он подал бы любому, кто умеет считать.
+    text_en: The Doorman raised his hand — as if for a lady guest. How pleasant. Though he'd hand the key to anyone who can add.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ключ от сарая отдан автомату. Тарн не хотел, чтобы туда ходили без него?
+    text_en: The boathouse key, entrusted to an automaton. Didn't Tarn want anyone going there without him?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-WORK04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Колёса не спорят — спорила я. Цепочку надо читать с начала.
+    text_en: The wheels didn't argue — I did. A chain is read from the start.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PIER02-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: 'Шест сошёл плавно, как по нотам. Отец бы сказал: баланс сведён. Он, правда, сводил его быстрее.'
+    text_en: 'The pole came down smoothly, right on cue. Father would say: the balance is struck. Though he struck it faster.'
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PIER02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Длинный шест с крюком. Куда Тарн им дотягивался?
+    text_en: A long pole with a hook. What did Tarn reach with it?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PIER02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Грузы туда, грузы обратно. Шест терпеливее меня.
+    text_en: Weights on, weights off. The pole is more patient than I am.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PIER03-1
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Крюк, ворсинки, круг от шляпы. Пальто ночевало здесь.
+    text_en: The hook, the fibres, the hat's circle. The coat spent the night here.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PIER03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сухим оно было не от чуда. Кто-то его сюда принёс — и вынес утром?
+    text_en: It stayed dry by no miracle. Someone brought it here — and carried it out in the morning?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PIER03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я обшарила полсарая. Хорошо, что сыщики не платят за пыль.
+    text_en: I searched half the shed. Lucky detectives don't pay for dust.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PIER04-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Мелко у мостков. Вёсла на месте.
+    text_en: Shallow by the jetty. The oars are in place.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PIER04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ни одной лодки не брали. Значит, по воде отсюда никто не уходил.
+    text_en: Not one boat was taken. So no one left here by water.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PIER04-3
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Я трижды сбилась у сваи. Моряка из меня не выйдет.
+    text_en: I lost my way at the pile three times. I'll never make a sailor.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Пять цифр — и крышка поднялась.
+    text_en: Five digits — and the lid lifts.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Номер на каждой вещи в доме. Патент, которым он гордился, — или прятал?
+    text_en: That number on everything in the house. A patent he was proud of — or one he hid behind?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Заводской номер — не патент. Запомню.
+    text_en: A serial number isn't a patent. I'll remember.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH03-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Наколы на наколах — с первого раза. Почти с первого.
+    text_en: Pinholes on pinholes — at the first go. Nearly the first.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Метку соскоблили. Тарн сам — или по его просьбе?
+    text_en: The mark was scraped off. By Tarn himself — or at his request?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я крутила лист, а надо было смотреть на наколы. Сначала смотреть, Клара.
+    text_en: I kept turning the sheet when I should have looked at the pinholes. Look first, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH04-1
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Две копии, одна сгорела. Сравнила.
+    text_en: Two copies, one burned. Compared.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Счета правили годами. Кто держал их в руках?
+    text_en: The accounts were altered for years. Who had them in hand?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Цифры похожи, как близнецы. Отец бы заметил сразу. Я — со второго раза.
+    text_en: The figures look alike as twins. Father would have seen it at once. I saw it the second time.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH05-1
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Ставень приоткрыт. На снимке — закрыт.
+    text_en: The shutter is ajar. In the photograph — closed.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH05-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Туда никто не ходит". Тогда кто открыл?'
+    text_en: '''No one goes up there.'' Then who opened it?'
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-ARCH05-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я считала каждую ворону на крыше. Ставень — главное.
+    text_en: I counted every crow on the roof. The shutter is what matters.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK04-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Привратник в мастерской. Лоток вернулся.
+    text_en: The Doorman in the workshop. The tray is back.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-WORK04-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Чертёж привода на стене. На полях — правило.
+    text_en: The drive drawing on the wall. There's a rule in the margin.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PIER02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шест висит в сарае.
+    text_en: The pole hangs in the boathouse.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PIER02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На балке вырезано, сколько он весит.
+    text_en: The beam says how much it weighs.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PIER03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В сарае ночевало пальто?
+    text_en: Did the coat spend the night in the boathouse?
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PIER03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Угол у двери и калитка к воде.
+    text_en: The corner by the door, and the water gate.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-ARCH01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Люк в потолке галереи.
+    text_en: The hatch in the gallery ceiling.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-ARCH01-M-POLE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Нужен длинный шест с крюком.
+    text_en: I need a long pole with a hook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-ARCH02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сундук в архиве.
+    text_en: The chest in the archive.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-ARCH02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Номер патента — на изделиях фабрики.
+    text_en: The patent number is on the factory's pieces.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-ARCH02-M-PLATE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Табличка на "Полночи" или в часах холла.
+    text_en: The plate on Midnight, or in the hall clock.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-ARCH03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Окно в скате крыши.
+    text_en: The window in the roof slope.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-ARCH03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Фрагмент и патент — на просвет.
+    text_en: The fragment and the patent — against the light.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G28-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ида у себя.
+    text_en: Ida is in her room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-END7-M-SHED
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В сарае я ещё не всё осмотрела.
+    text_en: I haven't finished looking round the boathouse.
+    audio_ru: null
+    audio_en: null

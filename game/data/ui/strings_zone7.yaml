@@ -1,0 +1,123 @@
+# Строки интерфейса и документы зоны 7. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-07-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  doc.work.drive_note.title: { ru: "Записка на полях чертежа", en: "The note in the drawing's margin" }
+  doc.work.drive_note:    { ru: "Между осями пишу сумму зубцов пары.\nКолёса одного шага сцепляются, только если сумма та самая.\nА. Т.", en: "Between axles I write the sum of the pair's teeth.\nWheels of one pitch mesh only if the sum is right.\nA. T." }
+  doc.shed.inventory.title: { ru: "Опись сарая", en: "The boathouse inventory" }
+  doc.shed.inventory:     { ru: "Канат пеньковый — 3 бухты.\nСети — 2, на стене.\nВёсла — по паре на лодку, на крюках с номерами.\nФонарь — 1.\nШест с крюком — на тали, грузы на полке.\nА. Т.", en: "Hemp rope — 3 coils.\nNets — 2, on the wall.\nOars — a pair per boat, on numbered hooks.\nLantern — 1.\nHooked pole — on the hoist, weights on the shelf.\nA. T." }
+  doc.shed.inventory.unmarked: { ru: "Груз без насечек — {unmarked}.", en: "The unmarked weight — {unmarked}." }
+  doc.shed.inventory.route: { ru: "Для лодки: {route_tail}", en: "For the boat: {route_tail}" }
+  doc.shed.map.title:     { ru: "Карта глубин", en: "The depth chart" }
+  map.route.from_sign:    { ru: "от сваи со знаком «{sign}»", en: "from the pile marked '{sign}'" }
+  map.route.to_islet:     { ru: "— к островку", en: "— to the islet" }
+  map.route.to_pile:      { ru: "— к свае № {n}", en: "— to pile No. {n}" }
+  map.route.turn_shore:   { ru: "— там к берегу", en: "— there, turn for the shore" }
+  map.route.along_shore:  { ru: "— вдоль берега до мостков", en: "— along the shore to the jetty" }
+  map.route.end:          { ru: "Глубину читать у конца мостков.", en: "Read the depth at the end of the jetty." }
+  map.depth_unit:         { ru: "м", en: "m" }
+  plate.maker:            { ru: "Фабрика «Совиные часы»", en: "The Owl Clock Works" }
+  plate.master:           { ru: "А. Тарн", en: "A. Tarn" }
+  plate.patent:           { ru: "Патент № {patent_no}", en: "Patent No. {patent_no}" }
+  plate.serial:           { ru: "Заводской № {serial_no}", en: "Serial No. {serial_no}" }
+  plate.chest:            { ru: "Фабрика «Совиные часы»\n[сова в круге]", en: "The Owl Clock Works\n[an owl in a circle]" }
+  doc.arch.patent.title:  { ru: "Патент 1901 года", en: "The 1901 patent" }
+  doc.arch.patent:        { ru: "Патент № {patent_no}\nЧасы с совой. Анкерный спуск особого устройства.\nИзобретатель: Аврелий Тарн.\n1901", en: "Patent No. {patent_no}\nA clock with an owl. An anchor escapement of special design.\nInventor: Aurelius Tarn.\n1901" }
+  doc.arch.invoice.title: { ru: "Счёт из печки", en: "The invoice from the stove" }
+  doc.arch.invoice:       { ru: "Фабрике «Совиные часы»\nСчёт № {invoice_no}\nЛатунь листовая — {sum_true} крон\nПринял: [подпись]", en: "To the Owl Clock Works\nInvoice No. {invoice_no}\nSheet brass — {sum_true} crowns\nReceived: [signature]" }
+  doc.arch.invoice_folder: { ru: "Фабрике «Совиные часы»\nСчёт № {invoice_no}\nЛатунь листовая — {sum_altered} крон\nПринял: [подпись]", en: "To the Owl Clock Works\nInvoice No. {invoice_no}\nSheet brass — {sum_altered} crowns\nReceived: [signature]" }
+  doc.arch.photo.back:    { ru: "Башня. {photo_year}", en: "The tower. {photo_year}" }
+  card.cl_coat_shed:      { ru: "Пальто провисело ночь в сарае, сухим", en: "The coat spent the night in the boathouse, dry" }
+  card.cl_watergate:      { ru: "Калитку к воде давно не открывали: ржавчина, паутина цела", en: "The water gate hasn't been opened in years: rust, the web unbroken" }
+  card.cl_shallow:        { ru: "У мостков мелко; все лодки на месте", en: "It's shallow by the jetty; every boat is in place" }
+  card.cl_patent_no:      { ru: "Номер патента «Совиных часов» — на табличке каждого изделия", en: "The Owl Clock patent number — on every piece's maker's plate" }
+  card.cl_coauthor:       { ru: "Лист чертили двое; вторую метку с патента соскоблили", en: "Two people drew the sheet; the second mark was scraped off the patent" }
+  card.cl_altered_invoice: { ru: "Счёт 1927 года: настоящую копию сожгли, в папке сумма переправлена", en: "The 1927 invoice: the real copy was burned, the one in the folder has an altered sum" }
+  card.cl_tower_shutter:  { ru: "Ставень обсерватории приоткрыт — в башне кто-то бывает", en: "The observatory shutter stands ajar — someone goes up the tower" }
+  q.tower_shutter:        { ru: "Кто открывал ставень обсерватории?", en: "Who opened the observatory shutter?" }
+  fact.felix.study:       { ru: "С обеда в кабинете Тарна: бумаги для нотариуса", en: "In Tarn's study since lunch: papers for the notary" }
+  fact.felix.archive:     { ru: "Об архиве: «ничего интересного»", en: "On the archive: 'nothing of interest'" }
+  fact.ida.fragment:      { ru: "Лист 1901 года — у неё до утра", en: "Has the 1901 sheet until morning" }
+  nb.margin.patent:       { ru: "«Изобретатель: Аврелий Тарн». А чертили двое.", en: "'Inventor: Aurelius Tarn.' Yet two people drew it." }
+  nb.margin.shed:         { ru: "Пальто ночевало под крышей. Кто его сюда принёс — и как отпер?", en: "The coat spent the night under a roof. Who brought it here — and how did they get in?" }
+  nb.casepage.zone7:      { ru: "16 октября, перед ужином. Привратник отдал ключ, сарай открыт: пальто ночевало там. Патент 1901 года — одно имя, вторая метка соскоблена. Лист у Иды до утра.", en: "16 October, before supper. The Doorman gave up the key, the boathouse is open: the coat spent the night there. The 1901 patent — one name, the second mark scraped away. Ida has the sheet until morning." }
+  snap.arch_patent:       { ru: "Патент и фрагмент на просвет", en: "The patent and the fragment against the light" }
+  snap.arch_tower_old:    { ru: "Старый снимок башни", en: "Old photograph of the tower" }
+  snap.arch_invoice:      { ru: "Два счёта 1927 года", en: "Two invoices from 1927" }
+  nb.clue.cl_coat_shed.where: { ru: "Лодочный сарай, крюк у двери", en: "The boathouse, the hook by the door" }
+  nb.clue.cl_coat_shed.seen: { ru: "Сухой крюк, светлые ворсинки, круг от шляпы в пыли.", en: "A dry hook, pale wool fibres, a hat's circle in the dust." }
+  nb.clue.cl_coat_shed.thought: { ru: "Ночью пальто было здесь. На мостки его вынесли потом.", en: "At night the coat was here. It was carried out to the jetty later." }
+  nb.clue.cl_watergate.where: { ru: "Лодочный сарай, калитка к воде", en: "The boathouse, the water gate" }
+  nb.clue.cl_watergate.seen: { ru: "Засов прикипел, паутина от засова к раме цела.", en: "The bolt is rusted fast; the web from bolt to frame is whole." }
+  nb.clue.cl_watergate.thought: { ru: "К воде отсюда никто не выходил.", en: "No one went out to the water from here." }
+  nb.clue.cl_coauthor.where: { ru: "Архив, слуховое окно", en: "The archive, the skylight" }
+  nb.clue.cl_coauthor.seen: { ru: "Фрагмент лёг на патент по наколам. Сова Тарна на месте, на месте маятника — соскоблено.", en: "The fragment fits the patent by its pinholes. Tarn's owl is in place; where the pendulum was — scraped away." }
+  nb.clue.cl_coauthor.thought: { ru: "Чертили двое, а в патенте одно имя.", en: "Two people drew it, yet the patent bears one name." }
+  nb.clue.cl_altered_invoice.where: { ru: "Архив, печка и папка «Счета»", en: "The archive, the stove and the 'Accounts' folder" }
+  nb.clue.cl_altered_invoice.seen: { ru: "Один счёт в двух копиях. Сумма и подпись разные.", en: "One invoice in two copies. Different sums and signatures." }
+  nb.clue.cl_altered_invoice.thought: { ru: "Кто-то правил счета и жёг подлинники. Давно?", en: "Someone altered the accounts and burned the originals. For how long?" }
+  goal.g24:               { ru: "Привратник", en: "The Doorman" }
+  goal.g24.where:         { ru: "Привратник — в мастерской; лоток вернулся", en: "The Doorman — in the workshop; the tray is back" }
+  goal.g24.hard:          { ru: "Что держит привратник?", en: "What is the Doorman holding?" }
+  goal.g25:               { ru: "Лодочный сарай", en: "The boathouse" }
+  goal.g25.where:         { ru: "Лодочный сарай — в конце мостков, у озера", en: "The boathouse — at the end of the jetty, by the lake" }
+  goal.g25.hard:          { ru: "Что Тарн держал в сарае?", en: "What did Tarn keep in the boathouse?" }
+  goal.s20:               { ru: "Сарай: где было пальто", en: "The boathouse: where the coat was" }
+  goal.s20.where:         { ru: "Где было пальто — угол у двери сарая", en: "Where the coat was — the corner by the boathouse door" }
+  goal.s20.hard:          { ru: "Где пальто провело ночь?", en: "Where did the coat spend the night?" }
+  goal.g26:               { ru: "Люк в галерее", en: "The hatch in the gallery" }
+  goal.g26.where:         { ru: "Люк в потолке галереи — нужен шест", en: "The hatch in the gallery ceiling — I need the pole" }
+  goal.g26.hard:          { ru: "Что под крышей?", en: "What is under the roof?" }
+  goal.g27:               { ru: "Архив", en: "The archive" }
+  goal.g27.where:         { ru: "Архив — в мансарде, сундук с патентами", en: "The archive — in the attic, the chest of patents" }
+  goal.g27.hard:          { ru: "Что в патенте 1901 года?", en: "What does the 1901 patent say?" }
+  goal.g28:               { ru: "Ида", en: "Ida" }
+  goal.g28.where:         { ru: "Ида — у себя в комнате", en: "Ida — in her room" }
+  goal.g28.hard:          { ru: "Показать Иде патент", en: "Show Ida the patent" }
+  item.anchor_key:        { ru: "Ключ с якорем", en: "Anchor key" }
+  item.anchor_key.desc:   { ru: "Железный ключ, на кольце — маленький якорь. Из руки привратника.", en: "An iron key with a small anchor on its ring. From the Doorman's hand." }
+  item.hook_pole:         { ru: "Шест с крюком", en: "Hooked pole" }
+  item.hook_pole.desc:    { ru: "Длинный шест с железным крюком. С тали в лодочном сарае.", en: "A long pole with an iron hook. From the hoist in the boathouse." }
+  room.shed:              { ru: "Лодочный сарай", en: "Boathouse" }
+  room.archive:           { ru: "Архив", en: "Archive" }
+  vp.VP-SHED-1:           { ru: "Лодочный сарай", en: "Boathouse" }
+  vp.VP-ARCH-1:           { ru: "Архив в мансарде", en: "The attic archive" }
+  exit.to_shed:           { ru: "В сарай", en: "Into the boathouse" }
+  exit.to_pier:           { ru: "На мостки", en: "Out onto the jetty" }
+  exit.to_archive:        { ru: "Наверх, в архив", en: "Up to the archive" }
+  exit.to_gallery_down:   { ru: "Вниз, в галерею", en: "Down to the gallery" }
+  end.zone.LOC-SHED:      { ru: "лодочный сарай", en: "the boathouse" }
+  end.zone.LOC-ARCH:      { ru: "архив", en: "the archive" }
+  slice.07.title:         { ru: "До ужина: привратник, сарай, архив", en: "Before supper: the Doorman, the boathouse, the archive" }
+  pz.title.PZ-WORK-04:    { ru: "Привратник", en: "The Doorman" }
+  pz.title.PZ-PIER-02:    { ru: "Подъёмник", en: "The hoist" }
+  pz.title.PZ-PIER-03:    { ru: "Где ночевало пальто", en: "Where the coat spent the night" }
+  pz.title.PZ-PIER-04:    { ru: "Карта глубин", en: "The depth chart" }
+  pz.title.PZ-ARCH-02:    { ru: "Сундук с патентами", en: "The chest of patents" }
+  pz.title.PZ-ARCH-03:    { ru: "Патент на просвет", en: "The patent against the light" }
+  pz.title.PZ-ARCH-04:    { ru: "Счета в печке", en: "Invoices in the stove" }
+  pz.title.PZ-ARCH-05:    { ru: "Ставень обсерватории", en: "The observatory shutter" }
+  cu.open.PZ-WORK-04:     { ru: "Собрать привод", en: "Assemble the drive" }
+  cu.open.PZ-PIER-02:     { ru: "Заняться талью", en: "Work the hoist" }
+  cu.open.PZ-PIER-03:     { ru: "Осмотреть угол", en: "Search the corner" }
+  cu.open.PZ-PIER-04:     { ru: "Изучить карту", en: "Study the chart" }
+  cu.open.PZ-ARCH-02:     { ru: "Крутить колёса", en: "Turn the wheels" }
+  cu.open.PZ-ARCH-03:     { ru: "Положить на просвет", en: "Lay it against the light" }
+  cu.open.PZ-ARCH-04:     { ru: "Собрать клочки", en: "Piece the scraps together" }
+  cu.open.PZ-ARCH-05:     { ru: "Сравнить со снимком", en: "Compare with the photograph" }
+  pz.work04.wind:         { ru: "Завести", en: "Wind" }
+  pz.pier02.release:      { ru: "Отпустить", en: "Release" }
+  pz.arch02.open:         { ru: "Открыть", en: "Open" }
+  pz.arch03.check:        { ru: "Сверить", en: "Compare" }
+  pz.arch04.compare:      { ru: "Сравнить", en: "Compare" }
+  pz.pier04.mark:         { ru: "Поставить метку", en: "Place a marker" }
+  topic.felix.papers:     { ru: "Бумаги", en: "The papers" }
+  topic.felix.archive:    { ru: "Мансарда", en: "The attic" }
+  UI-END7-01:             { ru: "Конец зоны 7", en: "End of zone 7" }
+  UI-END7-02:             { ru: "День второй, вечер — следующая зона", en: "Day two, evening — next zone" }
+  UI-END7-03:             { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END7-04:             { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
+  UI-END7-05:             { ru: "Остались необязательные загадки. Идти ужинать?", en: "Some optional puzzles are left. Go to supper?" }
+  UI-END7-06:             { ru: "Ужинать", en: "Go to supper" }
+  UI-END7-07:             { ru: "Остаться", en: "Stay" }

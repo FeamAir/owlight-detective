@@ -18,7 +18,7 @@ Zone 3: docs/levels/slice-03-texts.md the same way → game/data/lines/lines_zon
         (IDs and keys that zones 1–2 already own are skipped and reported if the text differs).
 Zone 4: docs/levels/slice-04-texts.md («## 1. Ужин» … «## 13. Строки интерфейса») → lines_zone4.yaml,
         strings_zone4.yaml (zones 1–3 own their IDs and keys). First run: `--zone 4`; after that «all» includes it.
-Zone 5 / 6: slice-05-texts.md, slice-06-texts.md the same way (zone 6: «## 1. Вход» … «## 11. Строки интерфейса»).
+Zone 5 / 6 / 7: slice-05/06/07-texts.md the same way (zones 6, 7: «## 1. Вход» … «## 11. Строки интерфейса»).
 
 Usage:
     python3 game/tools/sync_lines_from_spec.py            # rewrite the YAML
@@ -443,6 +443,12 @@ STRINGS6 = ROOT / "game" / "data" / "ui" / "strings_zone6.yaml"
 HEADER6 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I»", "зоны 6 «День 2 после обеда: комната Иды, шкаф чертежей, признание»") \
     .replace("slice-02-texts.md", "slice-06-texts.md")
 HEADER_S6 = HEADER_S2.replace("зоны 2", "зоны 6").replace("slice-02-texts.md", "slice-06-texts.md")
+TEXTS7 = ROOT / "docs" / "levels" / "slice-07-texts.md"
+LINES7 = ROOT / "game" / "data" / "lines" / "lines_zone7.yaml"
+STRINGS7 = ROOT / "game" / "data" / "ui" / "strings_zone7.yaml"
+HEADER7 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I»", "зоны 7 «День 2, ближе к вечеру: привратник, лодочный сарай, архив»") \
+    .replace("slice-02-texts.md", "slice-07-texts.md")
+HEADER_S7 = HEADER_S2.replace("зоны 2", "зоны 7").replace("slice-02-texts.md", "slice-07-texts.md")
 
 # Zone n ≥ 3: texts file, the body with the line tables (from the first section to «## 13. Строки интерфейса»),
 # output files, headers. The earlier zones' files own their IDs and keys (a repeat is skipped and reported).
@@ -457,6 +463,9 @@ LATER_ZONES = {
     # zone 6: the line tables are sections 1–10, «## 11. Строки интерфейса» ends them (texts v0.1, 0 «Программисту»)
     "6": {"texts": TEXTS6, "first": "## 1. Вход", "end": "## 11. Строки интерфейса", "lines": LINES6,
           "strings": STRINGS6, "header": HEADER6, "header_s": HEADER_S6, "title": "slice-06-texts"},
+    # zone 7: the same — sections 1–10, «## 11. Строки интерфейса» ends them (texts v0.2, 0 «Программисту (sync)»)
+    "7": {"texts": TEXTS7, "first": "## 1. Вход", "end": "## 11. Строки интерфейса", "lines": LINES7,
+          "strings": STRINGS7, "header": HEADER7, "header_s": HEADER_S7, "title": "slice-07-texts"},
 }
 
 
@@ -593,12 +602,12 @@ def canon_line_ids() -> set[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--zone", choices=("1", "2", "3", "4", "5", "6", "all"), default="all")
+    ap.add_argument("--zone", choices=("1", "2", "3", "4", "5", "6", "7", "all"), default="all")
     args = ap.parse_args()
     # «all» = zones 1–3, and zone 4 only once lines_zone4.yaml exists: the first zone-4 run is an explicit
     # `--zone 4`, after the level designer's spec v0.3 (coordinator, 11.12)
     zones = ({"1", "2", "3"} | ({"4"} if LINES4.exists() else set()) | ({"5"} if LINES5.exists() else set())
-              | ({"6"} if LINES6.exists() else set())) \
+              | ({"6"} if LINES6.exists() else set()) | ({"7"} if LINES7.exists() else set())) \
         if args.zone == "all" else {args.zone}
     early = zones - set(LATER_ZONES)
     rc = sync_lines(early, args.dry_run) if early else 0
