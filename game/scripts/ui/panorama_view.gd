@@ -138,8 +138,46 @@ func mark_bounds(p: Vector2, e: Dictionary) -> Rect2:
 
 
 ## Where a transition mark is drawn (and tapped): its point in the panorama, moved the shortest way off the corner
-## buttons (avoid_rects) when it would touch one — never under a button (owner/director review r3). {visible, pos}.
+## buttons (avoid_rects) when it would touch one — never under a button (owner/director review r3) — and off the
+## marks before it in `exits` (QA zone 7 paint r2: in the gallery «В комнату Иды» and «в холл», 12° apart, were both
+## lifted over the bottom buttons to one height and their labels ran into each other). {visible, pos}.
 func mark_pos(e: Dictionary) -> Dictionary:
+	var s := _mark_pos_alone(e)
+	if not s["visible"]:
+		return s
+	var p: Vector2 = s["pos"]
+	var placed: Array = []
+	for f in exits:
+		if is_same(f, e):
+			break
+		var sf := mark_pos(f)
+		if sf["visible"]:
+			placed.append(mark_bounds(sf["pos"], f).grow(6.0))
+	if placed.is_empty() or not _rects_hit(mark_bounds(p, e), placed):
+		return s
+	var screen := Rect2(Vector2.ZERO, size)
+	var grown: Array = []
+	for r in avoid_rects:
+		grown.append((r as Rect2).grow(10.0))
+	var best := Vector2.ZERO
+	var best_len := INF
+	for rr: Rect2 in placed:
+		var b := mark_bounds(p, e)
+		if not rr.intersects(b):
+			continue
+		for m: Vector2 in [Vector2(rr.position.x - b.end.x, 0), Vector2(rr.end.x - b.position.x, 0),
+				Vector2(0, rr.position.y - b.end.y), Vector2(0, rr.end.y - b.position.y)]:
+			var nb := Rect2(b.position + m, b.size)
+			if m.length() >= best_len or not screen.encloses(nb) or _rects_hit(nb, grown) or _rects_hit(nb, placed):
+				continue
+			best = m
+			best_len = m.length()
+	if best_len < INF:
+		p += best
+	return {"visible": true, "pos": p}
+
+
+func _mark_pos_alone(e: Dictionary) -> Dictionary:
 	var s := screen_pos(e["yaw"], e["pitch"])
 	if not s["visible"]:
 		return s

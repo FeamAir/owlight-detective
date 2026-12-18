@@ -515,8 +515,9 @@ def check_search(d, rep, prof, vals) -> None:
             if lvl == "easy":
                 if g:
                     rep.err(f"{w}: easy has no pause against guessing (decision 70)")
-            elif not g or not all(float(g.get(k, 0)) > 0 for k in ("taps", "window", "pause")):
-                rep.err(f"{w}: guess {{taps, window, pause}} — the pause against guessing (decision 70)")
+            elif not g or int(g.get("taps", 0)) < 2 or not g.get("pauses") or \
+                    any(float(a) <= 0 or float(b) < float(a) for a, b in zip(g["pauses"], list(g["pauses"])[1:] + [g["pauses"][-1]])):
+                rep.err(f"{w}: guess {{taps, pauses: growing}} — the pause against guessing (decision 70a)")
         hard = values(vals, pz, "hard")
         if "net_pressed" not in (hard.get("targets") or []):
             rep.err(f"values/{prof}.yaml {pz}: hard — the eighth target is the pressed net (6.3 v0.2)")

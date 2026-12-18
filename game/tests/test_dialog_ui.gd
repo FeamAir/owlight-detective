@@ -94,6 +94,26 @@ func test_marks_step_aside_from_corner_buttons() -> void:
 	p.free()
 
 
+## QA zone 7 paint r2 (3): two marks close together, both lifted over the bottom buttons to one height — the gallery's
+## «В комнату Иды» and «Вниз, в холл» — never cover each other's label; the first stays where it was.
+func test_marks_step_aside_from_each_other() -> void:
+	var p := _pano()
+	p.avoid_rects = [Rect2(24, 584, 220, 112), Rect2(1084, 584, 220, 112), Rect2(1320, 584, 256, 112)]
+	for d in [6.0, 12.0, 18.0]:
+		p.exits = [{"index": 0, "to": "VP-A", "yaw": 20.0, "pitch": -26.0, "label": "В комнату Иды"},
+			{"index": 1, "to": "VP-B", "yaw": 20.0 + d, "pitch": -26.0, "label": "Вниз, в холл"}]
+		var m0 := p.mark_pos(p.exits[0])
+		var m1 := p.mark_pos(p.exits[1])
+		var b0 := p.mark_bounds(m0["pos"], p.exits[0])
+		var b1 := p.mark_bounds(m1["pos"], p.exits[1])
+		check(not b0.intersects(b1), "marks %s° apart: the labels apart (%s / %s)" % [d, b0, b1])
+		eq(p.marks_under_buttons(), [], "marks %s° apart: clear of the buttons" % d)
+		var alone := {"index": 0, "to": "VP-A", "yaw": 20.0, "pitch": -26.0, "label": "В комнату Иды"}
+		p.exits = [alone]
+		check((p.mark_pos(alone)["pos"] as Vector2).is_equal_approx(m0["pos"]), "%s°: the first mark is not moved" % d)
+	p.free()
+
+
 # round 7: the difficulty emblems are drawn; the moon's crescent is a simple polygon (else «triangulation failed»)
 func test_difficulty_moon_crescent_triangulates() -> void:
 	for u in [0.5, 1.0, 2.0, 3.3]:

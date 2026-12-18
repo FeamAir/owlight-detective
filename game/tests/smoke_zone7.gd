@@ -293,7 +293,7 @@ func _search(scr: Node, targets: Array) -> void:
 				var f := Vector2(0.3 + i * 0.1, 0.3 + j * 0.1)
 				sum += img.get_pixelv(Vector2i(scr.board.get_global_transform() * (rr.position + f * rr.size))).v
 		_expect(sum / 25.0 < 0.85, "PIER-03: the painting shows, not a blank sheet (%.2f)" % (sum / 25.0))
-	if scr.pz == "PZ-PIER-03" and not g.is_empty():         # decision 70: taps all over → a pause, no mistake
+	if scr.pz == "PZ-PIER-03" and not g.is_empty():         # decision 70a: 5 empty taps in a row → a pause, no mistake
 		var errs := int(_g.state.stats_for(scr.pz)["errors"])
 		var r0: Rect2 = scr._search_rect()
 		for i in int(g["taps"]):
@@ -301,6 +301,9 @@ func _search(scr: Node, targets: Array) -> void:
 		await _frames(3)
 		_expect(scr.locked() and _heard("FB-PIER03-GUESS") and int(_g.state.stats_for(scr.pz)["errors"]) == errs,
 			"PIER-03: guessing taps → a pause and «%s», no mistake" % "FB-PIER03-GUESS")
+		_expect(scr.card_visible() and str(scr._card_body.text) == _g.line("FB-PIER03-GUESS"),
+			"PIER-03: Clara's thought on the bottom card, not in the narrow column (QA r2)")
+		_expect(int(scr.input["guess"]["step"]) == 1, "PIER-03: the next pause grows (step %s)" % scr.input["guess"]["step"])
 		await _shot("PZ-PIER-03_guess_pause")
 		await _wait_unlock(scr)
 	if not dec.is_empty():
@@ -528,6 +531,21 @@ func _zone7(lvl: String) -> void:
 	await _frames(3)
 	_expect(not ex.pano.hotspots.any(func(h: Dictionary) -> bool: return str(h["id"]) == "HS-GAL-HATCH"),
 		"the open hatch is no longer a touch point, it is the exit mark")
+	# QA zone 7 paint r2 (3): turned to Ida's door and the stairs (139° / 151°), their labels never cover each other
+	await _close_all(ex)
+	ex.pano.look_at_angles(145.0, -6.0)
+	await _frames(3)
+	var bs: Array = []
+	for e in ex.pano.exits:
+		var mp: Dictionary = ex.pano.mark_pos(e)
+		if mp["visible"]:
+			bs.append(ex.pano.mark_bounds(mp["pos"], e))
+	var hit := false
+	for i in bs.size():
+		for j in range(i + 1, bs.size()):
+			hit = hit or (bs[i] as Rect2).intersects(bs[j])
+	_expect(bs.size() >= 2 and not hit, "the gallery: the exit marks and labels apart (%d on screen)" % bs.size())
+	await _shot("gallery_exits")
 	await _tap_exit(ex, "VP-ARCH-1")
 	_expect(_g.state.vp == "VP-ARCH-1" and _heard("DLG-ARCH-001"), "the archive (%s)" % _g.state.vp)
 	await _shot("archive")

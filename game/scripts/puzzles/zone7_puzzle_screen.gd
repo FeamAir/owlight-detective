@@ -50,7 +50,7 @@ func _fresh() -> Dictionary:
 		"hoist":
 			return {"hung": [], "needle": 0, "pole": "rest"}
 		"shed_search":
-			return {"found": []}
+			return {"found": [], "guess": {"run": 0, "step": 0}}
 		"tower_door":
 			return {"found": [], "mark": [], "tab": "old"}
 		"depth_chart":
@@ -262,13 +262,17 @@ func tap_board(pos: Vector2) -> void:
 			var sr := _search_rect()
 			var s := Zone7Puzzles.pier03_spot_near(_v, _frac(sr, pos), sr.size, UiKit.TAP * 0.5)
 			if s == "":
-				# decision 70: N / H — a run of empty taps is a pause (no mistake counted) and Clara's thought
-				var pause := Zone7Puzzles.pier03_guess(_v, _guess_taps, Time.get_ticks_msec() / 1000.0)
+				# decision 70a: N / H — empty taps in a row → a growing pause (no mistake counted) and Clara's thought
+				# on the card in the bottom row (QA r2: the narrow side column needed scrolling)
+				var pause := Zone7Puzzles.pier03_guess(_v, _guess_st())
+				_save_progress()
 				if pause > 0.0:
 					lock_pause(pause)
-					_say("FB-PIER03-GUESS")
+					show_feedback({"line": "FB-PIER03-GUESS"})
+					Audio.play_line("FB-PIER03-GUESS")
 				return
 			if s != "" and not input["found"].has(s):
+				Zone7Puzzles.pier03_guess(_v, _guess_st(), true)
 				input["found"].append(s)
 				_say(str(_v.get("spots", {}).get(s, {}).get("line", "")))
 				_save_progress()
@@ -300,7 +304,17 @@ func tap_board(pos: Vector2) -> void:
 				_refresh()
 
 
-var _guess_taps: Array = []                    # PIER-03: the moments of the empty taps (decision 70)
+## PIER-03: the run of empty taps and the step of the pause (decision 70a), in the progress (a reopened screen keeps it).
+func _guess_st() -> Dictionary:
+	if typeof(input.get("guess")) != TYPE_DICTIONARY:
+		input["guess"] = {"run": 0, "step": 0}
+	return input["guess"]
+
+
+func _on_lock_end() -> void:
+	super._on_lock_end()
+	if mode == "shed_search":
+		hide_card()
 
 
 func _frac(r: Rect2, p: Vector2) -> Vector2:
@@ -685,11 +699,10 @@ func _side_hatch() -> void:
 		_side_items()
 
 
+## QA zone 7 paint r2 (2): the hatch and its ring are on the painted cu_gal_hatch behind the board — the drawn ceiling
+## and ring stood elsewhere and showed the hatch twice; the board draws nothing here, the screen is the items to try.
 func _draw_hatch() -> void:
-	board.draw_rect(Rect2(Vector2(40, 40), Vector2(board.size.x - 80, 40)), WOOD)             # the ceiling, 3.5 m
-	board.draw_arc(Vector2(board.size.x * 0.5, 96), 16, 0, TAU, 24, IRON, 5.0)                # the ring of the hatch
-	if _done:
-		board.draw_rect(Rect2(Vector2(board.size.x * 0.5 - 30, 80), Vector2(60, board.size.y - 120)), WOOD)
+	pass
 
 
 # ============================================================ ARCH-02 «Сундук с патентами» (6.6)

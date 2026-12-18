@@ -84,19 +84,25 @@ func test_pier03_search() -> void:
 		check(Zone7Puzzles.pier03_spot_near(v, p0 + Vector2(0, 80) / px, px, 48.0) != str(t[0]), "%s: 80 px off — not it" % lvl)
 		for d in v.get("decoys", []):
 			check(Zone7Puzzles.pier03_spot_near(v, Vector2(float(d[0]), float(d[1])), px, 48.0) == "", "%s: a decoy finds nothing" % lvl)
-		# decision 70: N / H — `taps` empty taps within `window` s → a pause; slower taps never; easy never
+		# decision 70a: N / H — `taps` empty taps in a row (any pace) → a pause growing 3 → 6 → 10 → 10; a new find
+		# resets the run and the growth; easy never
 		var g: Dictionary = v.get("guess", {})
 		check(g.is_empty() == (lvl == "easy"), "%s: the pause against guessing only on N / H" % lvl)
-		var times: Array = []
-		var paused := 0.0
+		var st := {}
+		var got: Array = []
+		for i in 21:
+			var pz_ := Zone7Puzzles.pier03_guess(v, st)
+			if pz_ > 0.0:
+				got.append(pz_)
+		check(got == ([] if lvl == "easy" else [3.0, 6.0, 10.0, 10.0]), "%s: 21 empty taps → pauses %s" % [lvl, got])
+		for i in 4:
+			Zone7Puzzles.pier03_guess(v, st)
+		Zone7Puzzles.pier03_guess(v, st, true)                      # a find in between: the run and the growth reset
+		var after: Array = []
 		for i in 5:
-			paused = Zone7Puzzles.pier03_guess(v, times, 100.0 + i * 1.5)
-		check(paused == (0.0 if lvl == "easy" else float(g.get("pause", -1))), "%s: 5 empty taps in 6 s → %s" % [lvl, paused])
-		check(times.is_empty(), "%s: the run starts again after the pause" % lvl)
-		var slow := 0.0
-		for i in 8:
-			slow = maxf(slow, Zone7Puzzles.pier03_guess(v, times, 200.0 + i * 3.0))
-		check(slow == 0.0, "%s: one empty tap every 3 s — never a pause (%s)" % [lvl, slow])
+			after.append(Zone7Puzzles.pier03_guess(v, st))
+		check(after == ([0.0, 0.0, 0.0, 0.0, 0.0] if lvl == "easy" else [0.0, 0.0, 0.0, 0.0, 3.0]),
+			"%s: after a find — 5 in a row again, from 3 s (%s)" % [lvl, after])
 
 
 func test_pier04_route_and_inventory() -> void:
