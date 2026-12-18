@@ -291,3 +291,14 @@ func test_entry_fragment_and_end() -> void:
 	check(Zone7.end_ready(st, "VP-GAL-1"), "«Остаться» — Martha rings again")
 	Zone7.finish_zone(st)
 	check(st.has("ev." + Zone7.END) and Zone7.end_stats(st)["puzzles_total"] == 9, "the end and its stats")
+
+
+## QA zone 7 paint r1 С-6: the snapshots show what they are about — the value ones are drawn, the photographs are the
+## prints of the level (not the box with blank cards, not the window, not the empty light table).
+func test_snapshots_show_their_thing() -> void:
+	for id in ["SNAP-ARCH-PATENT", "SNAP-ARCH-INVOICE", "SNAP-BLUEPRINT"]:
+		check(Zone7Snaps.handles(id) and str(data.snapshot(id).get("asset", "")).begins_with("snap_"), "%s drawn from values" % id)
+	for lvl in LEVELS:
+		var a := str(Dictionary(data.snapshot("SNAP-ARCH-TOWER-OLD").get("asset_by_level", {})).get(lvl, ""))
+		check(a == "arch_tower_old_" + lvl and data.texture("snap", a) != null, "%s: the old print of the level (%s)" % [lvl, a])
+	check(data.texture("snap", str(data.snapshot("SNAP-ARCH-TOWER-LATE").get("asset", ""))) != null, "the late print")

@@ -187,13 +187,16 @@ snapshots:
   # --- зона 6 (slice-06-spec v0.3, 8.2): картинки — крупные планы каркаса зоны 6 (до рендера — предупреждение)
   - { id: SNAP-IDA-TABLE,   asset: cu_ida_table,      auto: all, title: snap.ida_table,   params_from: values.PZ-IDA-01 }
   - { id: SNAP-IDA-LETTERS, asset: cu_ida_desk,       auto: all, title: snap.ida_letters }
-  - { id: SNAP-BLUEPRINT,   asset: cu_work_lighttable,  auto: all, title: snap.blueprint,   params_from: values.PZ-WORK-05 }
+  - { id: SNAP-BLUEPRINT,   asset: snap_blueprint,      auto: all, title: snap.blueprint,   params_from: values.PZ-WORK-05 }   # zone7_snaps.gd: кальки на месте (QA z7 paint r1 С-6: расписанный стол пуст)
   - { id: SNAP-IDA-TRACING, asset: cu_ida_window,     auto: all, title: snap.ida_tracing, params_from: values.PZ-IDA-03 }
-  # --- зона 7 (slice-07-spec v0.2, 8.2): картинки — крупные планы каркаса зоны 7 (до рендера — предупреждение)
-  - { id: SNAP-ARCH-PATENT,    asset: cu_arch_skylight, auto: all, title: snap.arch_patent,    params_from: values.PZ-ARCH-03 }
-  - { id: SNAP-ARCH-TOWER-OLD, asset: cu_arch_photos,   auto: all, title: snap.arch_tower_old, params_from: values.PZ-ARCH-05 }
-  - { id: SNAP-ARCH-TOWER-LATE, asset: cu_arch_photos,  auto: hard, title: snap.arch_tower_late, params_from: values.PZ-ARCH-05 }   # С: второй снимок (v0.3)
-  - { id: SNAP-ARCH-INVOICE,   asset: cu_arch_stove,    auto: all, title: snap.arch_invoice,   params_from: values.PZ-ARCH-04 }
+  # --- зона 7 (slice-07-spec v0.3, 8.2; QA paint r1 С-6): снимок показывает то, о чём он. Патент на просвет и два счёта
+  #   рисует движок из values (scripts/ui/zone7_snaps.gd: числа и места — по профилю); снимки башни — картинки
+  #   assets/snap/arch_tower_* (tools/make_tower_photos.py; старый — с отличиями своего уровня: asset_by_level)
+  - { id: SNAP-ARCH-PATENT,    asset: snap_arch_patent, auto: all, title: snap.arch_patent,    params_from: values.PZ-ARCH-03 }
+  - { id: SNAP-ARCH-TOWER-OLD, asset: arch_tower_old_normal, auto: all, title: snap.arch_tower_old, params_from: values.PZ-ARCH-05,
+      asset_by_level: { easy: arch_tower_old_easy, normal: arch_tower_old_normal, hard: arch_tower_old_hard } }
+  - { id: SNAP-ARCH-TOWER-LATE, asset: arch_tower_late, auto: hard, title: snap.arch_tower_late, params_from: values.PZ-ARCH-05 }   # С: второй снимок (v0.3)
+  - { id: SNAP-ARCH-INVOICE,   asset: snap_arch_invoice, auto: all, title: snap.arch_invoice,  params_from: values.PZ-ARCH-04 }
 
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
   - { id: CODE-PILLARS-ORDER,   from: values.PZ-GATE-01.pillars, kind: signs, title: code.pillars }

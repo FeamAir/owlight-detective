@@ -243,6 +243,30 @@ class IdaGearcards(unittest.TestCase):
         self.assertIn("difficulty.hard", str(when))
 
 
+class Snapshots(unittest.TestCase):
+    """QA z7 paint r1 С-6: the zone-7 snapshots show what they are about."""
+
+    def _d(self):
+        nb = yaml.safe_load((DATA / "world" / "notebook.yaml").read_text(encoding="utf-8"))
+        test = yaml.safe_load((DATA / "values" / "test.yaml").read_text(encoding="utf-8"))
+        rel = yaml.safe_load((DATA / "values" / "release.yaml").read_text(encoding="utf-8"))
+        return {"snapshots": {s["id"]: s for s in nb["snapshots"]}, "values": {"test": test, "release": rel}}
+
+    def test_clean(self):
+        rep = _Rep()
+        z7.check_snaps(self._d(), rep)
+        self.assertEqual(rep.errors, [])
+
+    def test_wrong_pictures_caught(self):
+        d = self._d()
+        d["snapshots"]["SNAP-ARCH-PATENT"]["asset"] = "cu_arch_skylight"            # the window, not the patent
+        d["snapshots"]["SNAP-ARCH-TOWER-LATE"]["asset"] = "cu_arch_photos"         # the box with blank cards
+        del d["snapshots"]["SNAP-ARCH-TOWER-OLD"]["asset_by_level"]["hard"]
+        rep = _Rep()
+        z7.check_snaps(d, rep)
+        self.assertEqual(len(rep.errors), 3, rep.errors)
+
+
 class Profiles(unittest.TestCase):
     def test_data_build_checks_pass(self):
         d = {"values": {"test": _profile("test"), "release": yaml.safe_load(

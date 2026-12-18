@@ -68,7 +68,13 @@ func _draw_pic() -> void:
 		_owl.redraw()
 		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
-	var asset := str(Game.data.snapshot(snap_id).get("asset", ""))
+	if Zone7Snaps.handles(snap_id):
+		# zone 7 (QA paint r1 С-6): the patent on the light and the two invoices are drawn from the values
+		Zone7Snaps.draw(_pic, Game.data, snap_id, Game.state.difficulty, r)
+		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
+	var sd := Game.data.snapshot(snap_id)
+	var asset := str(Dictionary(sd.get("asset_by_level", {})).get(Game.state.difficulty, sd.get("asset", "")))   # the level's picture
 	var tex: Texture2D = null
 	for kind in ["snap", "cu", "items"]:          # zone 1 snapshots are close-ups / item pictures
 		if tex == null and not asset.begins_with("snap_"):

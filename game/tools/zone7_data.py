@@ -567,6 +567,39 @@ def arch05_faults(v_by_level: dict) -> list[str]:
     return out
 
 
+ZONE7_SNAPS_DRAWN = {"SNAP-ARCH-PATENT": "snap_arch_patent", "SNAP-ARCH-INVOICE": "snap_arch_invoice",
+                     "SNAP-BLUEPRINT": "snap_blueprint"}   # zone7_snaps.gd
+ZONE7_SNAPS_PICTURES = ("SNAP-ARCH-TOWER-OLD", "SNAP-ARCH-TOWER-LATE")
+
+
+def _picture(asset: str) -> bool:
+    return any((GAME / "assets" / kind / f"{asset}.{e}").exists() for kind in ("snap", "cu", "items")
+               for e in ("png", "webp", "jpg"))
+
+
+def check_snaps(d, rep) -> None:
+    """QA zone 7 paint r1 С-6: every zone-7 snapshot shows what it is about — a value snapshot is drawn by
+    scripts/ui/zone7_snaps.gd (its asset names that), a photograph is a picture of its own for every level."""
+    snaps = d.get("snapshots") or {}
+    for sid, asset in ZONE7_SNAPS_DRAWN.items():
+        if sid in snaps and snaps[sid].get("asset") != asset:
+            rep.err(f"notebook {sid}: asset {snaps[sid].get('asset')} — drawn from values, asset must be {asset} (С-6)")
+    for sid in ZONE7_SNAPS_PICTURES:
+        s = snaps.get(sid) or {}
+        names = [s.get("asset")] + list((s.get("asset_by_level") or {}).values())
+        if sid == "SNAP-ARCH-TOWER-OLD" and set((s.get("asset_by_level") or {})) != set(LEVELS):
+            rep.err(f"notebook {sid}: asset_by_level for {list(LEVELS)} — the old print has the level's differences")
+        for a in names:
+            if not a or str(a).startswith("cu_arch_") or not _picture(str(a)):
+                rep.err(f"notebook {sid}: picture {a} missing or not the photograph (tools/make_tower_photos.py, С-6)")
+    t, r = (d["values"].get("test") or {}), (d["values"].get("release") or {})
+    if "PZ-ARCH-05" in r:
+        for lvl in LEVELS:
+            if (values(t, "PZ-ARCH-05", lvl).get("differences") != values({**t, **r}, "PZ-ARCH-05", lvl).get("differences")):
+                rep.err(f"values PZ-ARCH-05 ({lvl}): differences differ between test and release — the snapshot "
+                        f"assets/snap/arch_tower_old_{lvl}.jpg is one picture for both")
+
+
 def check_arch05(d, rep, prof, vals) -> None:
     w = f"values/{prof}.yaml PZ-ARCH-05"
     for f in arch05_faults({lvl: values(vals, "PZ-ARCH-05", lvl) for lvl in LEVELS}):
@@ -768,6 +801,7 @@ def check(d: dict, rep, check_line=None) -> dict:
         check_arch03(d, rep, prof, vals)
         check_arch04(d, rep, prof, vals)
     check_texts(d, rep)
+    check_snaps(d, rep)
     check_flow(d, rep)
     check_graph(d, rep)
     return {}
