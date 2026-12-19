@@ -1801,7 +1801,7 @@ hotspots:
   # --- погреб (5.1)
   - id: HS-CEL-GAUGES                    # три манометра с перепускными кранами, табличка Тарна (CEL-04)
     vp: VP-CEL-1
-    pos: { yaw: 146, pitch: -4, size_deg: 16 }
+    pos: { yaw: 144, pitch: -3.2, size_deg: 16.7 }
     action:
       kind: closeup
       asset: cu_cel_gauges
@@ -1810,13 +1810,13 @@ hotspots:
       - {when: null, open_puzzle: PZ-CEL-04}
   - id: HS-CEL-DOOR                      # тяжёлая дверь котельной, шток без маховика (Zone10.boiler_door: CEL-05, П31)
     vp: VP-CEL-1
-    pos: { yaw: 180, pitch: -14, size_deg: 22 }
+    pos: { yaw: 180, pitch: -13.2, size_deg: 21.4 }
     badge: keyhole
     only_if: {not_flag: gate.GT-P31}     # после П31 — метка перехода CEL-1 → BOIL-1
     action: { kind: locked, gate: GT-P31, line: DLG-CEL-030 }
   - id: HS-CEL-RACKS                     # три одинаковых стеллажа R1–R3 (крупный план cu_cel_racks; R2 — дверь П33)
     vp: VP-CEL-1
-    pos: { yaw: 0, pitch: -9, size_deg: 44 }
+    pos: { yaw: 0, pitch: -6.8, size_deg: 43.7 }
     action:
       kind: closeup
       asset: cu_cel_racks
@@ -1833,7 +1833,7 @@ hotspots:
       - {when: null, line: DLG-CEL-040}  # «Сквозит. Откуда?»
   - id: HS-CEL-FLOOR                     # пол от лестницы до стеллажей, нижние ступени, перила (CEL-02)
     vp: VP-CEL-1
-    pos: { yaw: 63, pitch: -26, size_deg: 20 }
+    pos: { yaw: 63.4, pitch: -24.1, size_deg: 18.3 }
     action:
       kind: closeup
       asset: cu_cel_floor
@@ -1845,12 +1845,12 @@ hotspots:
   #   от R2 (вопрос ЛД / программисту 2)
   - id: HS-CEL-WIRE
     vp: VP-CEL-1
-    pos: { yaw: 48, pitch: 8, size_deg: 10 }   # spec v0.4 5.1: ввод в стену (−12,0; −62,5), h 2,4; азимут ~318° (+90 — как у соседей)
+    pos: { yaw: 49.4, pitch: 5.9, size_deg: 9.9 }   # spec v0.4 5.1: ввод в стену (−12,0; −62,5), h 2,4; азимут ~318° (+90 — как у соседей)
     action: { kind: line, line: DLG-CEL-020 }
   # --- котельная (5.2)
   - id: HS-BOIL-PANEL                    # щит передач под стеклянной дверцей, сбоку кожух (BOIL-01; F6)
     vp: VP-BOIL-1
-    pos: { yaw: 297, pitch: -3, size_deg: 20 }
+    pos: { yaw: 297.5, pitch: -2, size_deg: 20.4 }
     action:
       kind: closeup
       asset: cu_boil_panel
@@ -1861,7 +1861,7 @@ hotspots:
       - {when: null, line: DLG-BOIL-010} # «Машина стоит — пара нет»
   - id: HS-BOIL-FIREBOX                  # котёл, дверца топки; внутри обгоревшие листы (BOIL-04, Ф-V-2)
     vp: VP-BOIL-1
-    pos: { yaw: 0, pitch: -12, size_deg: 18 }
+    pos: { yaw: 0, pitch: -13.5, size_deg: 17.8 }
     action:
       kind: closeup
       asset: cu_boil_firebox
@@ -1871,7 +1871,7 @@ hotspots:
     on_first: { line: DLG-BOIL-002, give: [CL-BOILER-WARM] }
   - id: HS-BOIL-SCHEME                   # схема котельной на стене, тубус с кальками (BOIL-03)
     vp: VP-BOIL-1
-    pos: { yaw: 90, pitch: -1, size_deg: 20 }
+    pos: { yaw: 90, pitch: -0.7, size_deg: 20.1 }
     action:
       kind: closeup
       asset: cu_boil_scheme
@@ -1881,7 +1881,7 @@ hotspots:
       - {when: null, open_puzzle: PZ-BOIL-03}
   - id: HS-BOIL-PIPES                    # распределитель паропроводов, отводы 1–6 (BOIL-02)
     vp: VP-BOIL-1
-    pos: { yaw: 237, pitch: 2, size_deg: 22 }
+    pos: { yaw: 237.3, pitch: 3.1, size_deg: 22.2 }
     action:
       kind: closeup
       asset: cu_boil_pipes

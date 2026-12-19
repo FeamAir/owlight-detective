@@ -194,7 +194,7 @@ viewpoints:
     exits:
       - { to: VP-DIN-1, yaw: 125, pitch: -24, icon: door, label_key: exit.to_dining }
       # zone 10 (slice-10-spec 4.3): after П24 the cellar door is a plain exit (until then — HS-KIT-CELLAR, the key)
-      - { to: VP-CEL-1, yaw: 58.9, pitch: -24, icon: stairs, label_key: exit.to_cellar, gate: GT-P24, bend: true,
+      - { to: VP-CEL-1, yaw: 60.9, pitch: -24.2, icon: stairs, label_key: exit.to_cellar, gate: GT-P24, bend: true,
           only_if: { flag: gate.GT-P24 } }
     hotspots: [HS-KIT-BELLBOARD, HS-KIT-LEDGER, HS-KIT-NOTICES, HS-KIT-TEAPOT, HS-KIT-SPICES, HS-KIT-PANTRY, HS-KIT-CELLAR]
   # ---------------------------------------------------------------- зона 3 (slice-03-spec v0.3, 4.2–4.3, 5.1–5.4)
@@ -462,8 +462,8 @@ viewpoints:
     entry_from: {VP-KIT-1: {yaw: 0}, VP-BOIL-1: {yaw: 180}}
     interior: true
     exits:
-      - { to: VP-KIT-1, yaw: 112, pitch: -6, icon: stairs, label_key: exit.to_kitchen_up }
-      - { to: VP-BOIL-1, yaw: 180, pitch: -24.2, icon: door, label_key: exit.to_boiler, gate: GT-P31, bend: true,
+      - { to: VP-KIT-1, yaw: 112.8, pitch: -24.2, icon: stairs, label_key: exit.to_kitchen_up }
+      - { to: VP-BOIL-1, yaw: 180, pitch: -24, icon: door, label_key: exit.to_boiler, gate: GT-P31, bend: true,
           only_if: { flag: gate.GT-P31 } }   # до П31 на этом месте — HS-CEL-DOOR (DLG-CEL-030/031)
     hotspots: [HS-CEL-GAUGES, HS-CEL-DOOR, HS-CEL-RACKS, HS-CEL-FLOOR, HS-CEL-WIRE]
   - id: VP-BOIL-1

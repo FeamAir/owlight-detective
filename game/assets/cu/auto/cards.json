@@ -41,6 +41,20 @@
   "upscale": 4.2,
   "vp": "VP-BOUD-1"
  },
+ "HS-CEL-WIRE": {
+  "pano": "pan_cel_1",
+  "pano_sha1": "41e21989f0baf473b7b44e1f7cdf9cad493192e7",
+  "spec": {
+   "h": 960,
+   "pitch": 5.9,
+   "tan_h": 0.11804,
+   "tan_w": 0.11804,
+   "w": 960,
+   "yaw": 49.4
+  },
+  "upscale": 6.3,
+  "vp": "VP-CEL-1"
+ },
  "HS-CHAP-BELL": {
   "pano": "pan_chap_n1_day",
   "pano_sha1": "55b7b534eda8497d70ccb7cfe638cddb1fc5b111",
