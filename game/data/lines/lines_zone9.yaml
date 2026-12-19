@@ -1060,8 +1060,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Рисунок над сундуком.
-    text_en: The drawing above the chest.
+    text_ru: Детский рисунок на стене.
+    text_en: The child's drawing on the wall.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-NURS01-M-FRIEZE

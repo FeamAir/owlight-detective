@@ -619,3 +619,19 @@ func test_evening_tone_of_zone8() -> void:
 		eq(PanoLight.of(st, pan), "evening", "zone 8: %s toned" % pan)
 	for pan in ["pan_sec_1_eve", "pan_mus_1_eve", "pan_gard_n1_dusk", "pan_maze_c_dusk", "pan_nurs_1_lantern", "pan_boud_1_eve"]:
 		eq(PanoLight.of(st, pan), "", "zone 8: %s painted for its hour — not toned" % pan)
+
+
+## Zone 9 (slice-09-spec 2.1 п. 3): in the evening Ida's door is shut (the strip of light under it); it stands open
+## only while Ida is on the threshold with the lantern — the same leaf as after П25 (idadoor_open).
+func test_ida_door_in_zone9() -> void:
+	var st := GameState.new(data)
+	st.set_flag("gate.GT-P25")
+	check(PatchLayers.shown(st, "idadoor_open"), "after П25: open")
+	st.set_flag("ev.EV-ZONE9-ENTER")
+	check(not PatchLayers.shown(st, "idadoor_open"), "zone 9: shut")
+	check(PatchLayers.shown(st, "ida_light_strip"), "zone 9: the strip of light under it")
+	st.set_flag("seen.z9_ida_at_door")
+	check(PatchLayers.shown(st, "idadoor_open"), "the lantern scene: open")
+	st.flags.erase("seen.z9_ida_at_door")
+	st.set_flag("ev.EV-LANTERN")
+	check(not PatchLayers.shown(st, "idadoor_open") and not PatchLayers.shown(st, "ida_light_strip"), "after the scene: shut, no strip")

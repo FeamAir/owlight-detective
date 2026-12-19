@@ -111,7 +111,6 @@ slice:
     - { id: secretaire_open, at: VP-BOUD-1, after: solved.PZ-BOUD-01 }
     - { id: ballerina_open, at: VP-BOUD-1, after: solved.PZ-BOUD-02 }
     - { id: clock_23, at: VP-HALL-1, after: ev.EV-NIGHT2-CALL }
-    - { id: martha_hall_lamp, at: VP-HALL-1, after: ev.EV-NIGHT2-CALL }
   debug:
     # «Тест: начать с зоны»: зона 9 — у двери детской после «Конца зоны 8» прежней сборки; решены все обязательные
     #   зон 1–8, бонусы не решены. Ф-IV-1 два варианта (11.1): z9_enter — через сейф SEC-02, z9_enter_arch — через

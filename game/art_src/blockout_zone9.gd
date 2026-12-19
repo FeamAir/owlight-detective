@@ -1185,7 +1185,8 @@ func _vanity() -> void:
 
 
 ## Life (5.2): the graphite velvet armchair, the side table with factory folders (numbers only), plain pens, the vase
-## with autumn asters (round heads, no counted petals — 5.5), a low bookcase of ledgers without lettering.
+## with rowan branches — berry clusters and leaves, no flowers (v0.2, 5.5: in the boudoir petals are counted only on the
+## secretaire's inlay), a low bookcase of ledgers without lettering.
 func _boudoir_life() -> void:
 	_obj("boud_life")
 	var ac := Vector3(10.5, F2, -70.4)
@@ -1199,10 +1200,22 @@ func _boudoir_life() -> void:
 		b.capsule(st + Vector3(0.1, 0.645, -0.1 + k * 0.05), st + Vector3(0.24, 0.645, -0.12 + k * 0.05), 0.006, _mat(Color("#1A1A1A")))
 	var vs := Vector3(11.4, F2 + 0.62, -71.05)
 	b.cyl(vs + Vector3(0.0, 0.0, 0.25), 0.05, 0.2, Color("#B8C0C8"), false, 12)
-	for k in 7:
-		var a := TAU * k / 7.0
-		b.capsule(vs + Vector3(0, 0.15, 0.25), vs + Vector3(cos(a) * 0.1, 0.34, 0.25 + sin(a) * 0.1), 0.004, _mat(Color("#4E6A34")))
-		b.ellipsoid(vs + Vector3(cos(a) * 0.1, 0.35, 0.25 + sin(a) * 0.1), Vector3(0.03, 0.02, 0.03), [Color("#7A4A9A"), Color("#B48AC8"), Color("#E8E2EE")][k % 3])
+	var twig := _mat(Color("#5A4232"))
+	var leaf := Color("#5E7A3A")
+	var berry := Color("#C8401E")
+	for k in 4:                                                             # four branches, splayed
+		var a := TAU * k / 4.0 + 0.4
+		var tip := vs + Vector3(cos(a) * 0.16, 0.42 + 0.04 * (k % 2), 0.25 + sin(a) * 0.16)
+		var root := vs + Vector3(0, 0.15, 0.25)
+		b.capsule(root, tip, 0.005, twig)
+		for j in 3:                                                         # leaves (pinnate, as flat sprigs) along it
+			var q := root.lerp(tip, 0.45 + j * 0.2)
+			var lf: MeshInstance3D = b.ellipsoid(q + Vector3(sin(a) * 0.03, -0.01, -cos(a) * 0.03), Vector3(0.035, 0.006, 0.014), leaf)
+			lf.rotation_degrees = Vector3(0, -rad_to_deg(a), 20.0)
+		var bc0 := tip + Vector3(0, -0.035, 0)                               # the berry cluster hanging at the tip
+		for m in 7:
+			var o := Vector3(cos(m * 2.4) * 0.018, -0.008 * (m % 3), sin(m * 2.4) * 0.018)
+			b.ellipsoid(bc0 + o, Vector3(0.009, 0.009, 0.009), berry)
 	var bc := Vector3(B_X0 + 0.2, F2, -70.9)                                # the low bookcase by the west wall
 	b.box(bc + Vector3(0, 0.45, 0), Vector3(0.36, 0.9, 1.4), OAK)
 	for k in 14:

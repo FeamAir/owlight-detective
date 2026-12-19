@@ -34,7 +34,10 @@ patches:
   #   Ящик шкафа cabinet_drawer_open — слой по values (якорь work_drawer_rRcC), не заплатка: item_layers / Zone6.
   clock_13:      { when: { all: [ev.EV-ZONE6-ENTER, { not: ev.EV-ZONE6-END }] }, clock: { values: EV-ZONE6-ENTER.clock, shows: "13:00" },
                    note: "VP-HALL-1: часы холла стоят на часе дня всю зону 6 (spec 15 п. 8); clock_22 при этом снят" }
-  idadoor_open:  { when: gate.GT-P25, note: "VP-GAL-1: дверь Иды открыта после П25 (та же створка, что изнутри, решение 42)" }
+  # зона 9 (slice-09-spec 2.1 п. 3): вечером дверь Иды закрыта (под ней полоска света ida_light_strip); открыта только
+  #   на сцене с фонарём (seen.z9_ida_at_door — Zone9.IDA_AT_DOOR, ставит lantern_start, снимает lantern_done)
+  idadoor_open:  { when: { all: [gate.GT-P25, { any: [{ not: ev.EV-ZONE9-ENTER }, seen.z9_ida_at_door] }] },
+                   note: "VP-GAL-1: дверь Иды открыта после П25 (та же створка, что изнутри, решение 42); в зоне 9 — только на сцене с фонарём" }
   ida_table_filled: { when: solved.PZ-IDA-01, note: "VP-IDA-1: тетрадь сводной таблицы на столе Иды заполнена" }
   lighttable_sheets: { when: { all: [solved.PZ-WORK-05, { not: has.IT-BLUEPRINT-FRAG }, { not: ev.EV-ZONE6-END }] },
                    note: "VP-WORK-1: две кальки с латунным зажимом на световом столе, пока фрагмент не в сумке (в зоне 7 его отдают Иде — слой не возвращается)" }
