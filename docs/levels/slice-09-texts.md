@@ -216,6 +216,8 @@
 | doll.label.cons | то же | Оранжерея | Orangery | |
 | doll.label.corr | то же | Коридор | Corridor | |
 | doll.label.cellar | то же | Погреб | Cellar | |
+| doll.label.pass | то же | Буфетная | Servery | |
+| doll.label.pantry | то же | Кладовая | Pantry | |
 | pz.nurs02.plan.title | лист «План» | План первого этажа | Ground-floor plan | карта Клары |
 | pz.nurs02.plan.cellar | врезка | Погреб | Cellar | |
 
