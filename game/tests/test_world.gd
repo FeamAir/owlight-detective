@@ -574,7 +574,7 @@ func test_map_labels_do_not_overlap() -> void:
 		var bounds := Rect2(Vector2.ZERO, view).grow(-4.0)
 		for lang in ["ru", "en"]:
 			for cur in vps:
-				var taken: Array = [MapView.compass_rect(r)]
+				var taken: Array = [MapView.compass_rect(r, view)]
 				var markers := {}
 				var items: Array = []
 				for id in vps:
@@ -590,7 +590,7 @@ func test_map_labels_do_not_overlap() -> void:
 				for i in out.size():
 					var a: Rect2 = out[i]["rect"]
 					check(bounds.encloses(a), "%s: label %s inside the map" % [where, out[i]["id"]])
-					check(not a.intersects(MapView.compass_rect(r)), "%s: label %s clear of the compass" % [where, out[i]["id"]])
+					check(not a.intersects(MapView.compass_rect(r, view)), "%s: label %s clear of the compass" % [where, out[i]["id"]])
 					for id in markers:
 						if id != out[i]["id"]:
 							check(not a.intersects(markers[id]), "%s: label %s clear of marker %s" % [where, out[i]["id"], id])

@@ -1023,7 +1023,8 @@ func _run() -> void:
 		var body: Label = lock._card_body
 		_expect(body.text.ends_with("пяти и шести."), "lock: logic line complete: " + body.text)
 		_expect(lock.solved_texts()["opened"] == g.t("pz.card.opened", {"list": g.t("opened.gatehouse")}), "lock: «Открылось: сторожка»")
-		_expect(lock.reaction["tag"] == "clean", "first reaction of the slice: clean")
+		# one mistake above (5736): never the «с первого раза» clean line (QA zone9-blockout r1 М-3) — the story one
+		_expect(lock.reaction["tag"] == "story", "first reaction of the slice after a mistake: story, not clean")
 		await _next(lock)
 	_expect(st.is_solved("PZ-GATE-01") and st.gate_open("GT-P03"), "GATE-01 solved by the screen")
 

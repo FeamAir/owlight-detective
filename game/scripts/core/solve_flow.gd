@@ -29,10 +29,15 @@ static func thought_line(node: Dictionary, st: GameState) -> String:
 
 
 ## Tag of the reaction (13.2 п. 2): ≥ 2 errors in this puzzle → after_errors (unless the previous one was
-## after_errors too → story); else clean / story, not the previous tag (the first reaction is clean).
+## after_errors too → story); 1 error → story (never clean); else clean / story, not the previous tag (the first
+## reaction is clean).
 static func pick_tag(errors: int, last_tag: String) -> String:
 	if errors >= ERRORS_FOR_IRONY:
 		return TAG_STORY if last_tag == TAG_ERRORS else TAG_ERRORS
+	if errors > 0:
+		# QA zone9-blockout r1 М-3: a «clean» line says «с первого раза» — never after a mistake; one mistake is not
+		#   irony yet, so the story tone (after a story one — the mild irony, a tone never repeats)
+		return TAG_ERRORS if last_tag == TAG_STORY else TAG_STORY
 	return TAG_STORY if last_tag == TAG_CLEAN else TAG_CLEAN
 
 

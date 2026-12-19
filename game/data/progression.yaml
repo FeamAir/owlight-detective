@@ -2372,7 +2372,7 @@ nodes:
     on_solved_line: DLG-BOUD-050
     logic_line: LOGIC-BOUD-03
     feedback_mode: { easy: line, normal: line, hard: line }
-    feedback_rules: [ { when: wrong_rows, easy: FB-BOUD03-E, normal: FB-BOUD03-N, hard: FB-BOUD03-H } ]
+    feedback_rules: [ { when: wrong_rows, easy: FB-BOUD03-E, normal: FB-BOUD03-H, hard: FB-BOUD03-H } ]   # QA z9 r1 В-1: no count
     nav:
       area: [HINT-NAV-BOUD03-A1]
       precise: [HINT-NAV-BOUD03-P1]

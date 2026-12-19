@@ -167,7 +167,10 @@ func _ready() -> void:
 	var body_text := doc_text(doc_id) if doc_id != "" else extra_text
 	if z8b == "sec_calendar":
 		body_text = ""                                 # the drawn page is the calendar; its text is for tests
-	var body := UiKit.label(body_text, UiKit.FONT_SUB + 2, UiKit.INK)
+	# zone 9: the eight rows of the nursery rose fit the page whole at a step smaller size (QA z9 r1 М-6: the new
+	# eighth sign, the Wave, was cut by the bottom edge)
+	var fs := UiKit.FONT_UI if z8b == "nurs_frieze" else UiKit.FONT_SUB + 2
+	var body := UiKit.label(body_text, fs, UiKit.INK)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(body)
 	# the line strip sits in the bottom row (explore_screen, QA zone 6 r2 Н-4), now below the paper: a little air

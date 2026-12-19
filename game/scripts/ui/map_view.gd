@@ -284,7 +284,7 @@ func _draw_ink() -> void:
 	var font := ThemeDB.fallback_font
 	var taken: Array = []          # label rects + marker boxes already used (labels must not cover each other)
 	# the compass in the corner (QA zone 5 r2 О-4: «Часовня · Вы здесь» went under it)
-	taken.append(compass_rect(r))
+	taken.append(compass_rect(r, size))
 	_draw_closed_chapel(r)
 	for vp_id in kn:
 		var mp := marker_pos(vp_id)
@@ -330,7 +330,7 @@ func _draw_ink() -> void:
 		var np := sp + Vector2(-MARKER_R - 14.0, -MARKER_R - 14.0)
 		c.draw_circle(np, 17.0, UiKit.MAPLE)
 		c.draw_string(font, np + Vector2(-7, 9), str(i), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, UiKit.IVORY)
-	_draw_compass(Vector2(r.end.x - 70.0, r.position.y + 70.0), hd)
+	_draw_compass(compass_pos(r, size), hd)
 	if show_card:
 		_draw_card(r)
 
@@ -403,9 +403,17 @@ func _draw_card(r: Rect2) -> void:
 		c.draw_multiline_string(font, box.position + Vector2(16, 76), str(lines[1]), HORIZONTAL_ALIGNMENT_LEFT, w - 32.0, fs, -1, UiKit.INK)
 
 
-## Where the compass sits (top right of the image), as a box labels keep out of.
-static func compass_rect(r: Rect2) -> Rect2:
-	return Rect2(Vector2(r.end.x - 70.0, r.position.y + 70.0) - Vector2(62, 82), Vector2(124, 144))
+## Where the compass sits: on the paper right of the image when there is room (QA zone 9 r1 М-7: on the grounds
+## sheet it touched the house mark), else in the image's top right corner. `view` — the size of the control.
+static func compass_pos(r: Rect2, view: Vector2 = Vector2.ZERO) -> Vector2:
+	if view.x - r.end.x >= 132.0:
+		return Vector2(r.end.x + 66.0, r.position.y + 70.0)
+	return Vector2(r.end.x - 70.0, r.position.y + 70.0)
+
+
+## The compass as a box labels keep out of.
+static func compass_rect(r: Rect2, view: Vector2 = Vector2.ZERO) -> Rect2:
+	return Rect2(compass_pos(r, view) - Vector2(62, 82), Vector2(124, 144))
 
 
 ## Labels may use the whole control (the paper around the image), a little inside its edge.

@@ -21,7 +21,8 @@ func _started(level: String) -> GameState:
 func test_reaction_tone_rules() -> void:
 	eq(SolveFlow.pick_tag(0, ""), "clean", "first reaction of the slice: clean")
 	eq(SolveFlow.pick_tag(0, "clean"), "story", "clean → story")
-	eq(SolveFlow.pick_tag(1, "story"), "clean", "story → clean (1 error is not enough for irony)")
+	eq(SolveFlow.pick_tag(1, "clean"), "story", "1 error: never «clean» — its lines say «с первого раза» (QA zone9 r1 М-3)")
+	eq(SolveFlow.pick_tag(1, "story"), "after_errors", "1 error after story: not clean, and a tone never repeats")
 	eq(SolveFlow.pick_tag(2, "clean"), "after_errors", "≥ 2 errors → after_errors")
 	eq(SolveFlow.pick_tag(5, "after_errors"), "story", "never after_errors twice in a row")
 	eq(SolveFlow.pick_tag(0, "after_errors"), "clean", "after irony, no errors → clean")

@@ -70,7 +70,7 @@ func _draw_pic() -> void:
 		return
 	if Zone9Snaps.handles(snap_id):
 		# zone 9: the plan with the passages of the doll's house, the rack of its cellar — drawn from the values
-		Zone9Snaps.draw(_pic, Game.data, snap_id, Game.state.difficulty, r)
+		Zone9Snaps.draw(_pic, Game.data, snap_id, Game.state.difficulty, r, Game.t("compass.N").substr(0, 1).to_upper())
 		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
 	if Zone8Snaps.handles(snap_id):

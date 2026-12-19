@@ -44,7 +44,15 @@ func slice() -> Dictionary: return raw.get("slice", {})
 func viewpoint(id: String) -> Dictionary: return _entry("viewpoints", id)
 func hotspot(id: String) -> Dictionary: return _entry("hotspots", id)
 func item(id: String) -> Dictionary: return _entry("items", id)
-func clue(id: String) -> Dictionary: return _entry("clues", id)
+## A clue card; zone 9 (CL-DOLLHOUSE-MAP, QA zone9-blockout r1 В-2): text_by_level_keys gives the text of the level in play.
+func clue(id: String) -> Dictionary:
+	var c := _entry("clues", id)
+	if c.has("text_by_level_keys") and text_level != "":
+		c = c.duplicate()
+		c["text"] = str(c["text_by_level_keys"].get(text_level, c.get("text", id)))
+	return c
+
+
 func document(id: String) -> Dictionary: return _entry("documents", id)
 func snapshot(id: String) -> Dictionary: return _entry("snapshots", id)
 func code(id: String) -> Dictionary: return _entry("codes", id)

@@ -26,6 +26,10 @@ const CELLAR_RECT := [[0.1286, 0.82], [0.3143, 0.82], [0.3143, 0.97], [0.1286, 0
 
 var _rooms: Array = []               # dollhouse: [{id, poly}] of floorplan_f1.json + the cellar inset
 var _plan_r := Rect2()               # dollhouse: where the plan is drawn on the board
+var _plan_off := 0.0                 # dollhouse: the plan scrolled up by this much (QA z9 r1 В-3: it is taller than the board)
+var _plan_drag := false
+var _plan_moved := false
+var _plan_down := Vector2.ZERO
 var _rail_sel := -1                  # train: the box rail in hand
 
 
@@ -81,6 +85,7 @@ func _on_open() -> void:
 		"dollhouse":
 			_load_rooms()
 			board.mouse_filter = Control.MOUSE_FILTER_STOP
+			board.clip_contents = true
 			board.gui_input.connect(_on_plan_input)
 			_say_once("DLG-NURS-020")
 		"train":
@@ -180,6 +185,11 @@ func _wrong(res: Dictionary) -> void:
 			fb_params = {"row": Game.t("pz.boud03.row_" + str(p.get("row_id", "")).to_lower()),
 				"n": int(p.get("n", 0)), "m": int(p.get("m", 0))}
 			wrong(str(res["rule"]), int(p.get("n", 0)), int(p.get("m", 0)))
+			# QA zone9-blockout r1 В-1: like the other screens — a pause 3 → 6 → 10 s; N, H: the grid back to empty
+			#   (no «верных строк: N из M» either — the count let the grid be found by trying)
+			if not easy:
+				input = _fresh()
+			lock_pause()
 	_save_progress()
 	_refresh()
 
@@ -275,7 +285,7 @@ func _draw_cubes() -> void:
 		var cars := Zone9.drawing_signs(Game.data, level())
 		var cw := minf(70.0, (board.size.x * 0.55) / maxf(cars.size() + 1, 1) - 8)
 		board.draw_rect(Rect2(Vector2(10, y2), Vector2((cars.size() + 1) * (cw + 8) + 20, cw + 50)), PAPER)
-		board.draw_rect(Rect2(Vector2(20, y2 + 14), Vector2(cw, cw * 0.8)), Color(0.2, 0.2, 0.22))     # the engine
+		_engine(Rect2(Vector2(20, y2 + 8), Vector2(cw, cw * 0.95)))       # the engine: its own shape, not a carriage (QA r1 М-5)
 		for i in cars.size():
 			var col := Color(str(Game.data.sign_def(str(cars[i])).get("color", "#888888")))
 			var cr := Rect2(Vector2(20 + (i + 1) * (cw + 8), y2 + 14 + cw * 0.2), Vector2(cw, cw * 0.6))
@@ -296,6 +306,19 @@ func _draw_cubes() -> void:
 			SignDraw.draw(board, str(sid), p, 14, UiKit.INK, Color(str(sd.get("color", "#888888"))))
 	elif level() == "normal":
 		_dashed(Rect2(rc - Vector2(100, 90), Vector2(200, 180)))
+
+
+## The crayon engine: a boiler with a chimney, a cab and big wheels — no carriage looks like it.
+func _engine(r: Rect2) -> void:
+	var ink := Color(0.15, 0.15, 0.18)
+	var wy := r.end.y - r.size.y * 0.18
+	board.draw_rect(Rect2(Vector2(r.position.x, r.position.y + r.size.y * 0.42), Vector2(r.size.x * 0.62, r.size.y * 0.36)), ink)
+	board.draw_rect(Rect2(Vector2(r.position.x + r.size.x * 0.58, r.position.y + r.size.y * 0.12), Vector2(r.size.x * 0.42, r.size.y * 0.66)), ink)
+	board.draw_rect(Rect2(Vector2(r.position.x + r.size.x * 0.66, r.position.y + r.size.y * 0.2), Vector2(r.size.x * 0.24, r.size.y * 0.2)), PAPER)
+	board.draw_rect(Rect2(Vector2(r.position.x + r.size.x * 0.1, r.position.y + r.size.y * 0.12), Vector2(r.size.x * 0.14, r.size.y * 0.32)), ink)
+	board.draw_circle(Vector2(r.position.x + r.size.x * 0.17, r.position.y + r.size.y * 0.06), r.size.x * 0.12, Color(0.6, 0.6, 0.62))
+	for k in 2:
+		board.draw_circle(Vector2(r.position.x + r.size.x * (0.22 + k * 0.5), wy), r.size.y * 0.17, Color(0.7, 0.15, 0.1))
 
 
 # ============================================================ NURS-02 «Кукольный домик» (6.2)
@@ -364,10 +387,44 @@ func toggle_mark(room: String, wall: String) -> void:
 
 
 func _on_plan_input(ev: InputEvent) -> void:
-	var tap: bool = ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT
-	if not tap or _plan_r.size.x <= 0:
+	# the plan is taller than the board on a phone (QA z9 r1 В-3): drag it up and down; a tap (no drag) marks a wall
+	if ev is InputEventMouseButton and ev.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN] and ev.pressed:
+		_scroll_plan(60.0 if ev.button_index == MOUSE_BUTTON_WHEEL_UP else -60.0)
 		return
-	var p: Vector2 = (ev.position - _plan_r.position) / _plan_r.size
+	if ev is InputEventMouseMotion and _plan_drag:
+		if _plan_moved or ev.position.distance_to(_plan_down) > PLAN_SLOP:
+			_plan_moved = true                         # a drag now: no mark on release
+			_scroll_plan(ev.relative.y)
+		return
+	if not (ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT):
+		return
+	if ev.pressed:
+		_plan_drag = true
+		_plan_moved = false
+		_plan_down = ev.position
+		return
+	_plan_drag = false
+	if _plan_moved or _plan_r.size.x <= 0:
+		return
+	mark_at(ev.position)
+
+
+const PLAN_SLOP := 14.0
+
+
+## The plan's scroll range: 0 … how much of it hangs below the board.
+func _plan_max_off() -> float:
+	return maxf(0.0, _plan_r.size.y + 20.0 - board.size.y)
+
+
+func _scroll_plan(dy: float) -> void:
+	_plan_off = clampf(_plan_off - dy, 0.0, _plan_max_off())
+	board.queue_redraw()
+
+
+## A tap at `pos` on the board: the nearest wall of the room under it gets (or loses) a mark.
+func mark_at(pos: Vector2) -> void:
+	var p: Vector2 = (pos - _plan_r.position) / _plan_r.size
 	for r in _rooms:
 		var bb := _bbox(r["poly"])
 		if bb.has_point(p):
@@ -395,10 +452,15 @@ func _side_dollhouse() -> void:
 
 
 func _draw_dollhouse() -> void:
-	var h := minf(board.size.y - 20, 460.0)
-	var w := h * 840.0 / 1176.0
-	var doll := Rect2(Vector2(10, 10), Vector2(w, h))
-	_plan_r = Rect2(Vector2(doll.end.x + 40, 10), Vector2(w, h))
+	# QA z9 r1 В-3: the plan gets most of the board's width and may be taller than the board (dragged up and down);
+	# the doll's house beside it stays whole
+	var ratio := 840.0 / 1176.0
+	var dw := minf(board.size.x * 0.24, (board.size.y - 20.0) * ratio)
+	var doll := Rect2(Vector2(10, 10), Vector2(dw, dw / ratio))
+	var pw := board.size.x - doll.end.x - 40.0
+	_plan_r = Rect2(Vector2(doll.end.x + 30, 10), Vector2(pw, pw / ratio))
+	_plan_off = clampf(_plan_off, 0.0, _plan_max_off())
+	_plan_r.position.y -= _plan_off
 	var s := int(input["stage"])
 	# the doll's house, seen from its back: the plan turned by 180° (north near Clara, west on her right)
 	board.draw_rect(doll.grow(6), WOOD9)
@@ -426,10 +488,50 @@ func _draw_dollhouse() -> void:
 		board.draw_polyline(pts, PLAN_INK, 2.0)
 		var bb := _bbox(r["poly"])
 		var nm := Game.t("pz.nurs02.plan.cellar") if str(r["id"]) == "cellar" else Game.t("room." + str(r["id"]))
-		board.draw_string(_font, _plan_r.position + bb.position * _plan_r.size + Vector2(4, 18), nm,
-			HORIZONTAL_ALIGNMENT_LEFT, bb.size.x * _plan_r.size.x - 6, TXT - 14, PLAN_INK)
+		_plan_label(Rect2(_plan_r.position + bb.position * _plan_r.size, bb.size * _plan_r.size), nm)
 	for m in input["marks"]:
 		_wall_mark(_plan_r, str(m[0]), str(m[1]), Color(0.75, 0.15, 0.1), false)
+	if _plan_max_off() > 0.0:                              # the scroll bar: there is more of the plan below / above
+		var track := Rect2(Vector2(board.size.x - 14, 10), Vector2(8, board.size.y - 20))
+		board.draw_rect(track, Color(PLAN_INK, 0.25))
+		var k := track.size.y / (_plan_r.size.y + 20.0)
+		board.draw_rect(Rect2(track.position + Vector2(0, _plan_off * k), Vector2(8, board.size.y * k)), PLAN_INK)
+
+
+## A room's name on the plan, whole (QA z9 r1 В-3: «Погре», «К», «Billia»): the largest size that fits across the
+## room; a narrow tall room gets it along its long side; else it is split into lines.
+func _plan_label(rr: Rect2, nm: String) -> void:
+	var across := _fit_fs(nm, rr.size.x - 10)
+	var along := _fit_fs(nm, rr.size.y - 10) if rr.size.y > rr.size.x else 0
+	if along > across and along >= 16:
+		board.draw_set_transform(rr.position + Vector2(rr.size.x * 0.5 - along * 0.4, 6), PI / 2.0)   # down the middle
+		board.draw_string(_font, Vector2.ZERO, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, along, PLAN_INK)
+		board.draw_set_transform(Vector2.ZERO)
+		return
+	if across >= 16 or not (" " in nm):
+		var fs := maxi(across, 13)
+		board.draw_string(_font, rr.position + Vector2(5, fs + 4), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, PLAN_INK)
+		return
+	# by words, at the largest size where the longest word fits (never «Музыкаль-ный сало-н»)
+	var fs2 := 18
+	while fs2 > 12:
+		var ok := true
+		for w in nm.split(" "):
+			if _font.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x > rr.size.x - 6:
+				ok = false
+		if ok:
+			break
+		fs2 -= 1
+	board.draw_multiline_string(_font, rr.position + Vector2(3, fs2 + 4), nm, HORIZONTAL_ALIGNMENT_LEFT, rr.size.x - 4,
+		fs2, -1, PLAN_INK, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND)
+
+
+## The largest label size (24 … 13) at which `s` is no wider than `w`; 0 — none.
+func _fit_fs(s: String, w: float) -> int:
+	for fs in range(TXT - 8, 12, -1):
+		if _font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= w:
+			return fs
+	return 0
 
 
 func _room(id: String) -> Dictionary:
@@ -620,29 +722,66 @@ func _rail_icon(kind: String) -> Control:
 	var c := Control.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
-	c.draw.connect(func() -> void: _rail(c, c.size * 0.5, 30, kind, UiKit.INK))
+	c.draw.connect(func() -> void: _rail(c, c.size * 0.5, 32, kind, Color(1.0, 0.86, 0.5)))   # bright brass on the button
 	return c
 
 
-## A rail by its shape: short / long straight, small / big curve, crossing, buffer stop, the hump.
+## A rail by its shape: short / long straight, small / big curve, crossing, buffer stop, the hump — drawn as a piece
+## of track (two rails on sleepers), thick enough to tell on a phone (QA zone9-blockout r1 В-5).
 func _rail(ci: CanvasItem, c: Vector2, r: float, kind: String, col: Color) -> void:
+	var paths: Array = []
 	match kind:
 		"s1":
-			ci.draw_line(c - Vector2(r * 0.5, 0), c + Vector2(r * 0.5, 0), col, 5.0)
+			paths = [[c - Vector2(r * 0.45, 0), c + Vector2(r * 0.45, 0)]]
 		"s2":
-			ci.draw_line(c - Vector2(r, 0), c + Vector2(r, 0), col, 5.0)
-		"c1":
-			ci.draw_arc(c + Vector2(-r * 0.5, r * 0.5), r * 0.5, -PI / 2, 0, 12, col, 5.0)
-		"c2":
-			ci.draw_arc(c + Vector2(-r, r), r, -PI / 2, 0, 16, col, 5.0)
+			paths = [[c - Vector2(r, 0), c + Vector2(r, 0)]]
+		"c1", "c2":
+			var rad := r * (0.55 if kind == "c1" else 1.05)
+			var o := c + Vector2(-rad * 0.5, rad * 0.5)
+			var pts: Array = []
+			for k in 9:
+				var a := -PI / 2 + PI / 2 * k / 8.0
+				pts.append(o + Vector2(cos(a), sin(a)) * rad)
+			paths = [pts]
 		"x":
-			ci.draw_line(c - Vector2(r * 0.7, r * 0.7), c + Vector2(r * 0.7, r * 0.7), col, 5.0)
-			ci.draw_line(c + Vector2(-r * 0.7, r * 0.7), c + Vector2(r * 0.7, -r * 0.7), col, 5.0)
+			paths = [[c - Vector2(r * 0.7, r * 0.7), c + Vector2(r * 0.7, r * 0.7)],
+				[c + Vector2(-r * 0.7, r * 0.7), c + Vector2(r * 0.7, -r * 0.7)]]
 		"b":
-			ci.draw_line(c - Vector2(r * 0.6, 0), c + Vector2(r * 0.4, 0), col, 5.0)
-			ci.draw_line(c + Vector2(r * 0.4, -r * 0.4), c + Vector2(r * 0.4, r * 0.4), col, 7.0)
+			paths = [[c - Vector2(r * 0.6, 0), c + Vector2(r * 0.35, 0)]]
 		"r":
-			ci.draw_polyline(PackedVector2Array([c + Vector2(-r, r * 0.3), c + Vector2(0, -r * 0.4), c + Vector2(r, r * 0.3)]), col, 5.0)
+			paths = [[c + Vector2(-r, r * 0.35), c + Vector2(-r * 0.3, -r * 0.35), c + Vector2(r * 0.3, -r * 0.35), c + Vector2(r, r * 0.35)]]
+	var w := maxf(r * 0.22, 5.0)
+	for pts in paths:
+		_track(ci, PackedVector2Array(pts), w, col)
+	if kind == "b":                                   # the buffer stop: a block across the end
+		ci.draw_rect(Rect2(c + Vector2(r * 0.35, -w * 1.6), Vector2(w * 1.2, w * 3.2)), col)
+
+
+func _track(ci: CanvasItem, pts: PackedVector2Array, w: float, col: Color) -> void:
+	var tie := col.darkened(0.45)
+	var total := 0.0
+	for k in pts.size() - 1:
+		total += pts[k].distance_to(pts[k + 1])
+	var step := maxf(w * 1.3, 6.0)
+	var acc := 0.0
+	for k in pts.size() - 1:                          # sleepers across the way
+		var a: Vector2 = pts[k]
+		var b: Vector2 = pts[k + 1]
+		var d := (b - a).normalized()
+		var n := d.orthogonal()
+		var seg := a.distance_to(b)
+		var t := fmod(step - fmod(acc, step), step)
+		while t <= seg:
+			var q := a + d * t
+			ci.draw_line(q - n * w * 1.1, q + n * w * 1.1, tie, maxf(w * 0.45, 2.0))
+			t += step
+		acc += seg
+	for side in [-1.0, 1.0]:                           # the two rails
+		var off := PackedVector2Array()
+		for k in pts.size():
+			var d2: Vector2 = (pts[mini(k + 1, pts.size() - 1)] - pts[maxi(k - 1, 0)]).normalized()
+			off.append(pts[k] + d2.orthogonal() * w * 0.6 * side)
+		ci.draw_polyline(off, col, maxf(w * 0.4, 2.0))
 
 
 ## The main line from the depot to the tunnel, left to right; at a switch the other way is a stub below.
@@ -698,9 +837,9 @@ func _draw_train() -> void:
 		elif id.begins_with("G"):
 			var gi := int(id.substr(1)) - 1
 			board.draw_rect(Rect2(p - Vector2(step * 0.4, 22), Vector2(step * 0.8, 44)), Color(0.45, 0.5, 0.36))
-			_rail(board, p, minf(step * 0.4, 30.0), gaps[gi], Color(1, 1, 1, 0.25))    # the marking on the base
+			_rail(board, p, minf(step * 0.4, 34.0), gaps[gi], Color(0.15, 0.2, 0.12, 0.45))    # the marking on the base
 			if kinds[gi] != "":
-				_rail(board, p, minf(step * 0.4, 30.0), kinds[gi], UiKit.INK)
+				_rail(board, p, minf(step * 0.4, 34.0), kinds[gi], UiKit.INK)
 			_txt(p + Vector2(-8, 44), "%d" % (gi + 1), TXT - 8, UiKit.LAMP)
 		var stub: Dictionary = e["stub"]
 		if not stub.is_empty():
@@ -803,6 +942,7 @@ func _sec_check() -> void:
 			finish("pz.solved_generic")
 			return
 		right_action()
+		hide_card()                                          # QA r1 М-1: the last stage's «не так» card goes
 		Zone9.boud01_stage_done(Game.state, s)               # T21: saved after each stage
 		_save_progress()
 		Game.autosave()
@@ -911,16 +1051,17 @@ func _draw_secretaire() -> void:
 	var unmarked := int(_v.get("unmarked", -1))
 	for k in Array(input["pens"]).size():
 		board.draw_line(px + Vector2(0, -k * 8), px + Vector2(80, -k * 8), UiKit.INK, 5.0)
-	# the pens on the table, the grams on their caps (hard: one with no mark; its case's label in the drawer)
+	# the pens on the table, the grams on their caps (hard: one with no mark; its case's label in the drawer) — below
+	# the drawers' numbers (QA z9 r1 М-4: «8»/«9» went over «6»); once the tray stands they are put away (stage 3)
 	var pens := _pens()
-	for i in pens.size():
-		var p0 := Vector2(cx + 200, y2 - 60 + i * 30)
+	for i in (pens.size() if s == 2 else 0):
+		var p0 := Vector2(cx + 200, y2 - 10 + i * 30)
 		var on := Array(input["pens"]).has(pens[i])
 		board.draw_line(p0, p0 + Vector2(110, 0), Color(0.1, 0.1, 0.12, 0.35 if on else 1.0), 6.0)
 		_txt(p0 + Vector2(120, 8), "?" if pens[i] == unmarked else "%d" % pens[i], TXT - 8, PAPER)
-	if _v.has("case_label"):
-		board.draw_rect(Rect2(Vector2(cx + 200, y2 - 110), Vector2(90, 34)), PAPER)
-		_txt(Vector2(cx + 210, y2 - 84), "%d" % int(_v["case_label"]), TXT - 6, UiKit.INK)
+	if _v.has("case_label") and s == 2:
+		board.draw_rect(Rect2(Vector2(cx + 380, y2 - 10), Vector2(90, 34)), PAPER)
+		_txt(Vector2(cx + 390, y2 + 16), "%d" % int(_v["case_label"]), TXT - 6, UiKit.INK)
 	# easy: after a miss the needle shows the difference (6.4 «разница числом»)
 	if int(input.get("diff", -1)) > 0 and str(_v.get("scale", "")) == "diff_number":
 		_txt(Vector2(cx - 20, y2 + 40), "Δ %d" % int(input["diff"]), TXT, UiKit.LAMP)
@@ -939,7 +1080,7 @@ func _draw_secretaire() -> void:
 	if level() == "easy":
 		_lines(card.position + Vector2(10, 58), Game.t("doc.boud.card.back"), TXT - 12, Zone8Snaps.VIOLET, card.end.x)
 	board.draw_circle(card.end + Vector2(30, -20), 14, Color(0.95, 0.92, 0.8))           # the dried orange blossom
-	var nr := Rect2(Vector2(card.end.x + 60, y3 - 30), Vector2(board.size.x - card.end.x - 80, 120))
+	var nr := Rect2(Vector2(card.end.x + 60, y3 - 30), Vector2(board.size.x - card.end.x - 80, 170))   # the note whole, its «С.» too
 	if src_shown("DOC-CONS-NOTE-A"):
 		board.draw_rect(nr, PAPER)
 		_lines(nr.position + Vector2(8, 26), Game.t("doc.cons.note_a"), TXT - 12, UiKit.INK, nr.end.x)
@@ -998,16 +1139,18 @@ func _draw_ballerina() -> void:
 	var rad := board.size.y * 0.36
 	board.draw_circle(c, rad + 50, Color(0.55, 0.2, 0.25))
 	board.draw_rect(Rect2(c + Vector2(-10, -rad - 46), Vector2(20, 30)), BRASS)        # the little key, at the top
+	var fig := minf(rad * TAU / maxf(lid.size(), 1) * 0.55, 104.0)
 	for i in lid.size():
 		var a := -PI / 2 + TAU * (i + 0.5) / lid.size()
 		var p := c + Vector2(cos(a), sin(a)) * rad
 		var pose: Array = lid[i]["pose"]
-		_dancer(p, 52, str(pose[0]), str(pose[1]), PAPER)
+		board.draw_circle(p, fig * 0.62, Color(0.3, 0.08, 0.12))                 # a medallion for each drawing
+		_dancer(p, fig, str(pose[0]), str(pose[1]), Color(0.95, 0.9, 0.86))
 		if bool(lid[i]["crossed"]):
-			board.draw_line(p - Vector2(26, 30), p + Vector2(26, 30), Color(0.15, 0.15, 0.6), 4.0)
-			board.draw_line(p + Vector2(-26, 30), p + Vector2(26, -30), Color(0.15, 0.15, 0.6), 4.0)
+			board.draw_line(p - Vector2(fig * 0.5, fig * 0.55), p + Vector2(fig * 0.5, fig * 0.55), Color(0.15, 0.15, 0.6), 6.0)
+			board.draw_line(p + Vector2(-fig * 0.5, fig * 0.55), p + Vector2(fig * 0.5, -fig * 0.55), Color(0.15, 0.15, 0.6), 6.0)
 		if bool(_v.get("numbered", false)):
-			_txt(p + Vector2(22, -22), "%d" % (i + 1), TXT - 8, UiKit.LAMP)
+			_txt(p + Vector2(fig * 0.45, -fig * 0.4), "%d" % (i + 1), TXT - 4, UiKit.LAMP)
 	# the dancer on her pin: the pose being set now
 	var poses: Array = input["poses"]
 	var sel := clampi(int(input.get("sel", 0)), 0, poses.size() - 1)
@@ -1018,29 +1161,54 @@ func _draw_ballerina() -> void:
 	_txt(bc + Vector2(-10, -110), "%d" % (sel + 1), TXT, UiKit.LAMP)
 
 
-## A stick dancer: the head shows where she faces (two eyes — to Clara; none — her back; a nose to one side),
-## the arms down / out / up.
+## A dancer seen by a phone (QA zone9-blockout r1 В-4): where she faces reads from big shapes — the whole body leans to
+## the side she turns to, her dark hair covers the head from behind (all of it — her back; half — a side; a cap —
+## facing Clara, with the face light); the arms are thick, with round hands, down / out / up.
 func _dancer(c: Vector2, h: float, face: String, arms: String, col: Color) -> void:
-	var head := c - Vector2(0, h * 0.42)
-	var hr := h * 0.12
+	var lean := {"left": -0.22, "right": 0.22}.get(face, 0.0) as float
+	var up := Vector2(sin(lean), -cos(lean))                 # the body's axis, leaning to her side
+	var side := up.orthogonal() * -1.0                       # to the right of the axis
+	var hip := c + Vector2(0, h * 0.12)
+	var neck := hip + up * h * 0.38
+	var hr := h * 0.15
+	var head := neck + up * hr * 1.1
+	var ink := Color(0.12, 0.08, 0.06)
+	var lw := maxf(h * 0.065, 3.0)
+	# the tutu and the legs
+	board.draw_colored_polygon(PackedVector2Array([hip - side * h * 0.32 + up * h * 0.02, hip + side * h * 0.32 + up * h * 0.02,
+		hip + up * h * 0.16]), col)
+	board.draw_line(hip, hip - up * h * 0.38 - side * h * 0.08, col, lw)
+	board.draw_line(hip, hip - up * h * 0.38 + side * h * 0.08, col, lw)
+	board.draw_line(hip, neck, col, lw * 1.4)
+	# the head: light face, dark hair by the facing
 	board.draw_circle(head, hr, col)
-	board.draw_line(head + Vector2(0, hr), c + Vector2(0, h * 0.15), col, 3.0)
-	board.draw_line(c + Vector2(0, h * 0.15), c + Vector2(-h * 0.12, h * 0.48), col, 3.0)
-	board.draw_line(c + Vector2(0, h * 0.15), c + Vector2(h * 0.12, h * 0.48), col, 3.0)
 	match face:
 		"front":
-			board.draw_circle(head + Vector2(-hr * 0.4, -hr * 0.1), hr * 0.18, UiKit.INK)
-			board.draw_circle(head + Vector2(hr * 0.4, -hr * 0.1), hr * 0.18, UiKit.INK)
+			board.draw_arc(head, hr * 0.85, PI * 1.1, PI * 1.9, 12, ink, hr * 0.45)   # the hair cap on top
+			board.draw_circle(head + Vector2(-hr * 0.38, hr * 0.1), hr * 0.18, ink)
+			board.draw_circle(head + Vector2(hr * 0.38, hr * 0.1), hr * 0.18, ink)
 		"back":
-			board.draw_circle(head - Vector2(0, hr * 0.6), hr * 0.45, UiKit.INK)     # the bun of her hair
-		"left":
-			board.draw_line(head, head + Vector2(-hr * 1.5, 0), UiKit.INK, 3.0)
-		"right":
-			board.draw_line(head, head + Vector2(hr * 1.5, 0), UiKit.INK, 3.0)
-	var sh := head + Vector2(0, hr * 2.2)
-	var d := {"down": Vector2(0.35, 1.0), "side": Vector2(1.0, 0.0), "up": Vector2(0.35, -1.0)}.get(arms, Vector2(0.35, 1)) as Vector2
-	board.draw_line(sh, sh + Vector2(d.x, d.y) * h * 0.3, col, 3.0)
-	board.draw_line(sh, sh + Vector2(-d.x, d.y) * h * 0.3, col, 3.0)
+			board.draw_circle(head, hr, ink)                                         # all hair
+			board.draw_circle(head + up * hr * 0.95, hr * 0.5, ink)                  # the bun
+		"left", "right":
+			var back_dir := 1.0 if face == "left" else -1.0                          # the hair is on the back of her head
+			var pts := PackedVector2Array()
+			for k in 13:
+				var a := -PI / 2 + PI * k / 12.0
+				pts.append(head + Vector2(cos(a) * back_dir, sin(a)) * hr)
+			board.draw_colored_polygon(pts, ink)
+			board.draw_circle(head + Vector2(back_dir * hr * 0.9, -hr * 0.6), hr * 0.45, ink)   # the bun behind
+			board.draw_colored_polygon(PackedVector2Array([head + Vector2(-back_dir * hr * 0.9, -hr * 0.2),
+				head + Vector2(-back_dir * hr * 1.55, hr * 0.15), head + Vector2(-back_dir * hr * 0.9, hr * 0.35)]), col)
+	# the arms from the shoulders
+	var sh := neck - up * h * 0.03
+	var dirs := {"down": [Vector2(-0.45, 0.9), Vector2(0.45, 0.9)], "side": [Vector2(-1, -0.05), Vector2(1, -0.05)],
+		"up": [Vector2(-0.4, -1), Vector2(0.4, -1)]}.get(arms, [Vector2(-0.45, 0.9), Vector2(0.45, 0.9)]) as Array
+	for dv in dirs:
+		var d: Vector2 = (dv as Vector2).normalized()
+		var hand := sh + d * h * 0.36
+		board.draw_line(sh, hand, col, lw)
+		board.draw_circle(hand, lw * 0.9, col)
 
 
 # ============================================================ BOUD-03 «Две утечки» (6.6)
