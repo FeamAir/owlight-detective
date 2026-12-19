@@ -1,0 +1,102 @@
+{
+ "generated_by": "game/tools/render_panos.sh from game/art_src/house_blockout.tscn (blockout_house.gd ROOMS/DOORS/WINDOWS)",
+ "page": "basement",
+ "image": "map_basement",
+ "size_px": [
+  444,
+  312
+ ],
+ "frame_m": {
+  "x0": -13.5,
+  "z0": -64.5,
+  "px_per_m": 24
+ },
+ "level_y": -2.15,
+ "rooms": [
+  {
+   "id": "cellar",
+   "name_key": "room.cellar",
+   "state": "zone",
+   "poly": [
+    [
+     0.0811,
+     0.1154
+    ],
+    [
+     0.4324,
+     0.1154
+    ],
+    [
+     0.4324,
+     0.8846
+    ],
+    [
+     0.0811,
+     0.8846
+    ]
+   ]
+  },
+  {
+   "id": "boiler",
+   "name_key": "room.boiler",
+   "state": "zone",
+   "poly": [
+    [
+     0.4324,
+     0.1923
+    ],
+    [
+     0.9189,
+     0.1923
+    ],
+    [
+     0.9189,
+     0.8077
+    ],
+    [
+     0.4324,
+     0.8077
+    ]
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "ax": "x",
+   "at": -5.5,
+   "c": -58.0,
+   "w": 1.0,
+   "kind": "key",
+   "a": "cellar",
+   "b": "boiler",
+   "u": 0.4324,
+   "v": 0.5
+  }
+ ],
+ "windows": [],
+ "stairs": [
+  {
+   "room": "cellar",
+   "x0": -10.9,
+   "x1": -6.5,
+   "z0": -63.0,
+   "z1": -62.0,
+   "up": "up",
+   "kind": "stairs"
+  }
+ ],
+ "overlays": [],
+ "landmarks": [],
+ "viewpoints": {
+  "VP-CEL-1": {
+   "u": 0.2973,
+   "v": 0.5,
+   "heading": 270.0
+  },
+  "VP-BOIL-1": {
+   "u": 0.6757,
+   "v": 0.5,
+   "heading": 90.0
+  }
+ }
+}

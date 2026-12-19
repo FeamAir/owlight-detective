@@ -200,7 +200,7 @@ class UnpaintedExclusions(unittest.TestCase):
         rl = rg.rules()
         z5 = "".join((GAME / "art_src" / f).read_text(encoding="utf-8") for f in ("blockout_zone5.gd", "blockout_zone6.gd",
                                                                                       "blockout_zone7.gd", "blockout_zone8.gd",
-                                                                                      "blockout_zone9.gd"))
+                                                                                      "blockout_zone9.gd", "blockout_zone10.gd"))
         painted = {p.stem for p in (GAME / "art_src" / "painted").glob("*.jpg")}
         painted |= {p.stem for p in (GAME / "art_src" / "painted" / "cu").glob("*.jpg")}
         n = 0

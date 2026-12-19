@@ -94,7 +94,7 @@ func image_rect() -> Rect2:
 ## The title of the sheet shown (QA zone 4 r1 С7): the floors of the house, the garden, else the grounds.
 func page_title() -> String:
 	var pg: Dictionary = _page if not _page.is_empty() else Game.data.map_page_of(Game.state.vp)
-	var key: String = {"f1": "map.floor1", "f2": "map.floor2", "f3": "map.floor3", "garden": "map.garden"}.get(str(pg.get("page", "")), "map.title")
+	var key: String = {"f1": "map.floor1", "f2": "map.floor2", "f3": "map.floor3", "garden": "map.garden", "basement": "map.sheet.basement"}.get(str(pg.get("page", "")), "map.title")
 	return Game.t(str(key))
 
 
@@ -151,7 +151,7 @@ static func group_of(data: GameData, page: Dictionary, vp_id: String) -> String:
 	var pg := str(data.map_page_of(vp_id).get("page", "grounds"))
 	if pg == own:
 		return ""
-	return "house" if pg in ["f1", "f2", "f3"] else pg
+	return "house" if pg in ["f1", "f2", "f3", "basement"] else pg
 
 
 ## The point standing for `vp_id` on this sheet: itself, or the house's point (the hall — GROUP_POINTS) for a room

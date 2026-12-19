@@ -364,7 +364,7 @@ def main() -> int:
         if vp not in bake["viewpoints"]:
             doc["viewpoints"][vp] = e
     floor = write_floorplan(bake, bake["floorplan"]) if bake.get("floorplan") else {}
-    for fk in ("floorplan_f2", "floorplan_f3"):      # zone 3: the second floor (map page f2); zone 7: the attic (f3)
+    for fk in ("floorplan_f2", "floorplan_f3", "floorplan_basement"):   # zone 3: floor 2 (f2); zone 7: the attic (f3); zone 10: the basement
         if bake.get(fk):
             floor.update(write_floorplan(bake, bake[fk]))
     for vp, e in bake["viewpoints"].items():
@@ -417,7 +417,8 @@ FLOOR_PX_PER_M = 24
 FLOOR_MARGIN_M = 1.5
 FLOOR_TINT = {"hall": (140, 135, 124), "liv": (94, 100, 80), "din": (110, 60, 58), "pass": (170, 160, 140),
               "kit": (190, 180, 160), "corr": (122, 114, 102), "study": (74, 82, 52),
-              "gal": (120, 96, 80), "jul": (106, 100, 86), "archive": (118, 104, 84)}
+              "gal": (120, 96, 80), "jul": (106, 100, 86), "archive": (118, 104, 84),
+              "cellar": (128, 118, 100), "boiler": (96, 84, 72)}
 INK_RGB = (52, 56, 66)
 OPEN_TINT = (112, 92, 70)            # a closed room once opened (map overlays): warm, like the gallery
 
@@ -590,13 +591,14 @@ def write_floorplan(bake: dict, fp: dict) -> dict:
         if not oimp.exists():
             oimp.write_text(IMPORT_LOSSY.replace("compress/mode=1", "compress/mode=0"), encoding="utf-8")
         overlays.append({"image": ov["image"], "when": ov["when"], "room": ov["room"]})
-    dst = MAP_OUT / f"map_floor{page[1:]}.png"
+    image = f"map_floor{page[1:]}" if page[:1] == "f" and page[1:].isdigit() else f"map_{page}"   # zone 10: map_basement
+    dst = MAP_OUT / f"{image}.png"
     img.save(dst, optimize=True)
     imp = dst.with_name(dst.name + ".import")
     if not imp.exists():
         imp.write_text(IMPORT_LOSSY.replace("compress/mode=1", "compress/mode=0"), encoding="utf-8")
     out = {"generated_by": "game/tools/render_panos.sh from game/art_src/house_blockout.tscn (blockout_house.gd ROOMS/DOORS/WINDOWS)",
-           "page": page, "image": f"map_floor{page[1:]}", "size_px": [W, H],
+           "page": page, "image": image, "size_px": [W, H],
            "frame_m": {"x0": x0, "z0": z0, "px_per_m": FLOOR_PX_PER_M}, "level_y": fp.get("level_y"),
            "rooms": rooms, "doors": doors_out,
            "windows": [{**w_, **dict(zip(("u", "v"), [round(v / s, 4) for v, s in zip(px(*((w_["at"], w_["c"]) if w_["ax"] == "x" else (w_["c"], w_["at"]))), (W, H))]))} for w_ in fp["windows"]],

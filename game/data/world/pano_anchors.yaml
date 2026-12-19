@@ -176,6 +176,37 @@ viewpoints:
       page: f1
       u: 0.12
       v: 0.5531
+  VP-BOIL-1:
+    heading: 90.0
+    interior: true
+    map:
+      u: 0.6806
+      v: 0.3019
+    anchors:
+      HS-BOIL-FIREBOX:
+        yaw: 0.0
+        pitch: -13.5
+        size_deg: 17.8
+      HS-BOIL-PANEL:
+        yaw: 297.5
+        pitch: -2.0
+        size_deg: 20.4
+      HS-BOIL-PIPES:
+        yaw: 237.3
+        pitch: 3.1
+        size_deg: 22.2
+      HS-BOIL-SCHEME:
+        yaw: 90.0
+        pitch: -0.7
+        size_deg: 20.1
+      exit:VP-BOIL-1>VP-CEL-1:
+        yaw: 180.0
+        pitch: -24.2
+        size_deg: 18.0
+    floor:
+      page: basement
+      u: 0.6757
+      v: 0.5
   VP-BOUD-1:
     heading: 74.0
     interior: true
@@ -327,6 +358,109 @@ viewpoints:
       page: f2
       u: 0.8429
       v: 0.6538
+  VP-CEL-1:
+    heading: 270.0
+    interior: true
+    map:
+      u: 0.5833
+      v: 0.3019
+    anchors:
+      HS-CEL-DOOR:
+        yaw: 180.0
+        pitch: -13.2
+        size_deg: 21.4
+      HS-CEL-FLOOR:
+        yaw: 63.4
+        pitch: -24.1
+        size_deg: 18.3
+      HS-CEL-GAUGES:
+        yaw: 144.0
+        pitch: -3.2
+        size_deg: 16.7
+      HS-CEL-RACKS:
+        yaw: 0.0
+        pitch: -6.8
+        size_deg: 43.7
+      HS-CEL-WIRE:
+        yaw: 23.1
+        pitch: 3.3
+        size_deg: 12.0
+      cel_counter:
+        yaw: 131.2
+        pitch: 1.4
+        size_deg: 1.4
+      cel_gauge_A:
+        yaw: 153.4
+        pitch: -3.7
+        size_deg: 3.4
+      cel_gauge_B:
+        yaw: 142.7
+        pitch: -3.3
+        size_deg: 3.0
+      cel_gauge_C:
+        yaw: 133.7
+        pitch: -2.8
+        size_deg: 2.6
+      cel_handle_1:
+        yaw: 341.2
+        pitch: -6.9
+        size_deg: 1.8
+      cel_handle_2:
+        yaw: 350.3
+        pitch: -7.2
+        size_deg: 1.9
+      cel_handle_3:
+        yaw: 0.0
+        pitch: -7.3
+        size_deg: 1.9
+      cel_handle_4:
+        yaw: 9.7
+        pitch: -7.2
+        size_deg: 1.9
+      cel_handle_5:
+        yaw: 18.8
+        pitch: -6.9
+        size_deg: 1.8
+      cel_plate:
+        yaw: 145.5
+        pitch: 5.5
+        size_deg: 4.8
+      cel_tap_1:
+        yaw: 152.9
+        pitch: -7.4
+        size_deg: 1.8
+      cel_tap_2:
+        yaw: 149.0
+        pitch: -10.8
+        size_deg: 1.7
+      cel_tap_3:
+        yaw: 145.4
+        pitch: -6.9
+        size_deg: 1.7
+      cel_tap_4:
+        yaw: 142.1
+        pitch: -9.9
+        size_deg: 1.6
+      cel_tap_5:
+        yaw: 139.1
+        pitch: -6.3
+        size_deg: 1.5
+      cel_tap_6:
+        yaw: 136.3
+        pitch: -9.1
+        size_deg: 1.5
+      exit:VP-CEL-1>VP-BOIL-1:
+        yaw: 180.0
+        pitch: -24.0
+        size_deg: 24.7
+      exit:VP-CEL-1>VP-KIT-1:
+        yaw: 112.8
+        pitch: -24.2
+        size_deg: 18.0
+    floor:
+      page: basement
+      u: 0.2973
+      v: 0.5
   VP-CHAP-1:
     heading: 0.0
     interior: true
@@ -966,6 +1100,10 @@ viewpoints:
         yaw: 300.9
         pitch: -5.8
         size_deg: 13.9
+      exit:VP-KIT-1>VP-CEL-1:
+        yaw: 60.9
+        pitch: -24.2
+        size_deg: 18.0
       exit:VP-KIT-1>VP-DIN-1:
         yaw: 125.0
         pitch: -24.0

@@ -62,6 +62,85 @@ patches:
       image: ballerina_open_at_cu_boud_ballerina
       px: [552, 128]
       rect: [0.3275, 0.8222, 0.345, 0.1778]
+  boilerdoor_open:
+    shown_in:
+    - cam:
+        pitch: -10.81
+        rect: [0.0, 0.035625, 1.0, 1.0]
+        tx: 0.364051
+        ty: 0.604862
+        yaw: 181.32
+      height_deg: 60.49
+      image: boilerdoor_open_at_VP-CEL-1
+      pitch: -12.04
+      px: [963, 1543]
+      vp: VP-CEL-1
+      width_deg: 40.0
+      yaw: 181.32
+  bookcase_open:
+    shown_in:
+    - cam:
+        pitch: -28.05
+        rect: [0.206349, 0.47125, 0.706349, 0.509375]
+        tx: 3.88808
+        ty: 49.37244
+        yaw: 228.71
+      height_deg: 110.83
+      image: bookcase_open_at_VP-STUDY-1
+      pitch: 15.22
+      px: [63, 61]
+      vp: VP-STUDY-1
+      width_deg: 108.01
+      yaw: 214.42
+    - cam:
+        pitch: -16.99
+        rect: [0.101171, 0.171875, 0.853035, 0.559375]
+        tx: 0.711842
+        ty: 1.212936
+        yaw: 202.36
+      height_deg: 46.7
+      image: bookcase_open_at_VP-STUDY-2
+      pitch: 1.06
+      px: [706, 620]
+      vp: VP-STUDY-2
+      width_deg: 53.9
+      yaw: 200.58
+    - closeup: cu_study_bookcase_open
+      image: bookcase_open_at_cu_study_bookcase_open
+      px: [1493, 720]
+      rect: [0.0, 0.0, 0.9331, 1.0]
+  bookcase_seam:
+    shown_in:
+    - cam:
+        pitch: -5.27
+        rect: [0.040121, 0.0525, 0.796366, 0.96625]
+        tx: 0.604298
+        ty: 0.731928
+        yaw: 228.77
+      height_deg: 67.29
+      image: bookcase_seam_at_VP-STUDY-1
+      pitch: -6.03
+      px: [999, 1462]
+      vp: VP-STUDY-1
+      width_deg: 48.77
+      yaw: 223.1
+    - cam:
+        pitch: -3.02
+        rect: [0.027967, 0.045, 0.88131, 0.966875]
+        tx: 0.308691
+        ty: 0.336907
+        yaw: 202.39
+      height_deg: 34.49
+      image: bookcase_seam_at_VP-STUDY-2
+      pitch: -3.25
+      px: [1251, 1475]
+      vp: VP-STUDY-2
+      width_deg: 29.49
+      yaw: 200.78
+    - closeup: cu_study_bookcase
+      image: bookcase_seam_at_cu_study_bookcase
+      px: [1600, 545]
+      rect: [0.0, 0.0, 1.0, 0.7569]
   carbon_on_desk:
     shown_in:
     - cam:
@@ -81,6 +160,21 @@ patches:
       image: carbon_on_desk_at_cu_sec_desk
       px: [312, 141]
       rect: [0.5687, 0.4792, 0.195, 0.1958]
+  cellar_door_open:
+    shown_in:
+    - cam:
+        pitch: -8.69
+        rect: [0.237345, 0.063125, 0.885264, 0.979375]
+        tx: 0.259329
+        ty: 0.466733
+        yaw: 53.66
+      height_deg: 46.27
+      image: cellar_door_open_at_VP-KIT-1
+      pitch: -9.82
+      px: [576, 1466]
+      vp: VP-KIT-1
+      width_deg: 19.05
+      yaw: 55.51
   chest_open:
     shown_in:
     - cam:
@@ -100,6 +194,25 @@ patches:
       image: chest_open_at_cu_nurs_chest
       px: [1543, 668]
       rect: [0.0356, 0.0, 0.9644, 0.9278]
+  clock_09:
+    shown_in:
+    - cam:
+        pitch: 4.34
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.026713
+        ty: 0.023785
+        yaw: 359.79
+      height_deg: 2.73
+      image: clock_09_at_VP-HALL-1
+      pitch: 4.34
+      px: [146, 130]
+      vp: VP-HALL-1
+      width_deg: 3.06
+      yaw: 359.79
+    - closeup: cu_hall_clock
+      image: clock_09_at_cu_hall_clock
+      px: [110, 100]
+      rect: [0.4612, 0.1431, 0.0688, 0.1389]
   clock_13:
     shown_in:
     - cam:
@@ -252,6 +365,25 @@ patches:
       image: clock_23_at_cu_hall_clock
       px: [110, 100]
       rect: [0.4612, 0.1431, 0.0688, 0.1389]
+  cover_open:
+    shown_in:
+    - cam:
+        pitch: -0.08
+        rect: [0.0, 0.008386, 1.0, 1.0]
+        tx: 0.077602
+        ty: 0.087097
+        yaw: 309.3
+      height_deg: 9.87
+      image: cover_open_at_VP-BOIL-1
+      pitch: -0.12
+      px: [425, 473]
+      vp: VP-BOIL-1
+      width_deg: 8.87
+      yaw: 309.3
+    - closeup: cu_boil_panel
+      image: cover_open_at_cu_boil_panel
+      px: [572, 556]
+      rect: [0.6425, 0.0514, 0.3575, 0.7722]
   cyl_1893_on:
     shown_in:
     - cam:
@@ -432,6 +564,25 @@ patches:
       vp: VP-GAL-1
       width_deg: 9.57
       yaw: 138.54
+  kit_laundry:
+    shown_in:
+    - cam:
+        pitch: -13.78
+        rect: [0.042115, 0.161157, 0.87724, 1.0]
+        tx: 0.204093
+        ty: 0.13277
+        yaw: 342.69
+      height_deg: 12.7
+      image: kit_laundry_at_VP-KIT-1
+      pitch: -15.0
+      px: [932, 609]
+      vp: VP-KIT-1
+      width_deg: 19.34
+      yaw: 341.71
+    - closeup: cu_kit_laundry
+      image: kit_laundry_at_cu_kit_laundry
+      px: [559, 419]
+      rect: [0.2744, 0.15, 0.3494, 0.5819]
   libdoor_ajar:
     shown_in:
     - cam:
@@ -581,6 +732,25 @@ patches:
       vp: VP-NURS-1
       width_deg: 31.18
       yaw: 72.05
+  panel_running:
+    shown_in:
+    - cam:
+        pitch: -0.33
+        rect: [0.0, 0.035985, 0.754848, 1.0]
+        tx: 0.263708
+        ty: 0.096425
+        yaw: 296.41
+      height_deg: 10.6
+      image: panel_running_at_VP-BOIL-1
+      pitch: -0.53
+      px: [1090, 509]
+      vp: VP-BOIL-1
+      width_deg: 22.43
+      yaw: 292.71
+    - closeup: cu_boil_panel
+      image: panel_running_at_cu_boil_panel
+      px: [775, 313]
+      rect: [0.1306, 0.1333, 0.4844, 0.4347]
   pantry_open:
     shown_in:
     - cam:
@@ -634,6 +804,25 @@ patches:
       image: pianola_drawer_open_at_cu_mus_pianola
       px: [626, 212]
       rect: [0.2881, 0.7056, 0.3912, 0.2944]
+  pipes_set:
+    shown_in:
+    - cam:
+        pitch: 6.29
+        rect: [0.105658, 0.150866, 0.969325, 0.876656]
+        tx: 0.269842
+        ty: 0.180447
+        yaw: 236.12
+      height_deg: 14.92
+      image: pipes_set_at_VP-BOIL-1
+      pitch: 6.0
+      px: [1267, 712]
+      vp: VP-BOIL-1
+      width_deg: 26.23
+      yaw: 237.29
+    - closeup: cu_boil_pipes
+      image: pipes_set_at_cu_boil_pipes
+      px: [1268, 548]
+      rect: [0.075, 0.0, 0.7925, 0.7611]
   poker_orangery:
     shown_in:
     - cam:
@@ -649,6 +838,25 @@ patches:
       vp: VP-LIV-1
       width_deg: 12.85
       yaw: 191.55
+  rack_open:
+    shown_in:
+    - cam:
+        pitch: -5.65
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.592273
+        ty: 0.444691
+        yaw: 0.0
+      height_deg: 47.95
+      image: rack_open_at_VP-CEL-1
+      pitch: -5.65
+      px: [2131, 1600]
+      vp: VP-CEL-1
+      width_deg: 61.27
+      yaw: 0.0
+    - closeup: cu_cel_racks
+      image: rack_open_at_cu_cel_racks
+      px: [1311, 720]
+      rect: [0.0875, 0.0, 0.8194, 1.0]
   safe_open:
     shown_in:
     - cam:

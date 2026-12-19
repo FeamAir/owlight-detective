@@ -100,7 +100,7 @@ func _run() -> void:
 	var bake := {"face_px": face_px, "viewpoints": {}, "anchors": {}, "scene": scene_path}
 	if scene.has_meta("floorplan"):
 		bake["floorplan"] = scene.get_meta("floorplan")
-	for fk in ["floorplan_f2", "floorplan_f3"]:                 # zone 3: the second floor; zone 7: the attic
+	for fk in ["floorplan_f2", "floorplan_f3", "floorplan_basement"]:   # zone 3: floor 2; zone 7: the attic; zone 10: the basement
 		if scene.has_meta(fk):
 			bake[fk] = scene.get_meta(fk)
 	var depth_mat := _depth_material()

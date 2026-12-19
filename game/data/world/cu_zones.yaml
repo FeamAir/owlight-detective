@@ -695,3 +695,19 @@ photo_workshop_orig:
     window_reflection: {x: 0.0494, y: 0.2642, w: 0.1919, h: 0.2392}
     worker: {x: 0.2137, y: 0.3542, w: 0.17, h: 0.5508}
     worker_shadow_left: {x: 0.1831, y: 0.87, w: 0.2188, h: 0.0775, small: true}
+cu_kit_laundry:
+  size: [1600, 720]
+  zones:
+    drawer: {x: 0.8156, y: 0.2556, w: 0.1844, h: 0.1208, small: true}
+    kit_laundry: {x: 0.3181, y: 0.2236, w: 0.2169, h: 0.4333}
+    kit_laundry_list: {x: 0.5056, y: 0.4333, w: 0.0744, h: 0.1389}
+    marta_book: {x: 0.6088, y: 0.3306, w: 0.2306, h: 0.2972}
+    marta_purse: {x: 0.8781, y: 0.2833, w: 0.0638, h: 0.0639, small: true}
+    pantry_door: {x: 0.0, y: 0.0347, w: 0.0938, h: 0.4944}
+    receipts: {x: 0.9563, y: 0.6097, w: 0.0437, h: 0.125, small: true}
+cu_study_bookcase:
+  size: [1600, 720]
+  zones: {}
+cu_study_bookcase_open:
+  size: [1600, 720]
+  zones: {}
