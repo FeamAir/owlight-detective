@@ -210,6 +210,10 @@ cu_gal_idadoor:
   size: [1600, 720]
   zones:
     door_ida: {x: 0.3944, y: 0.0, w: 0.2169, h: 1.0}
+cu_gal_idadoor_lantern:
+  size: [1600, 720]
+  zones:
+    stairhead: {x: 0.7056, y: 0.7681, w: 0.2944, h: 0.2319}
 cu_gal_nursdoor:
   size: [1600, 720]
   zones:

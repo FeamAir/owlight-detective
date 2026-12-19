@@ -176,6 +176,157 @@ viewpoints:
       page: f1
       u: 0.12
       v: 0.5531
+  VP-BOUD-1:
+    heading: 74.0
+    interior: true
+    map:
+      u: 0.875
+      v: 0.2028
+    anchors:
+      HS-BOUD-BOX:
+        yaw: 53.0
+        pitch: -10.0
+        size_deg: 13.8
+      HS-BOUD-SECRETAIRE:
+        yaw: 358.4
+        pitch: -6.9
+        size_deg: 25.5
+      HS-BOUD-VERDOOR:
+        yaw: 75.0
+        pitch: -7.3
+        size_deg: 14.6
+      NPC-BOUD-VER:
+        yaw: 73.7
+        pitch: -10.6
+        size_deg: 25.2
+      boud_card:
+        yaw: 0.2
+        pitch: -14.2
+        size_deg: 1.5
+      boud_counterweight:
+        yaw: 354.7
+        pitch: -11.3
+        size_deg: 1.3
+      boud_decoy_flower:
+        yaw: 7.7
+        pitch: -1.5
+        size_deg: 1.7
+      boud_drawer_1:
+        yaw: 352.3
+        pitch: -4.0
+        size_deg: 1.6
+      boud_drawer_2:
+        yaw: 354.4
+        pitch: -4.1
+        size_deg: 1.6
+      boud_drawer_3:
+        yaw: 356.6
+        pitch: -4.2
+        size_deg: 1.7
+      boud_drawer_4:
+        yaw: 358.8
+        pitch: -4.2
+        size_deg: 1.7
+      boud_drawer_5:
+        yaw: 1.1
+        pitch: -4.3
+        size_deg: 1.7
+      boud_drawer_6:
+        yaw: 3.5
+        pitch: -4.3
+        size_deg: 1.7
+      boud_drawer_7:
+        yaw: 5.8
+        pitch: -4.3
+        size_deg: 1.7
+      boud_flower_1:
+        yaw: 352.3
+        pitch: -1.5
+        size_deg: 1.6
+      boud_flower_2:
+        yaw: 354.4
+        pitch: -1.5
+        size_deg: 1.6
+      boud_flower_3:
+        yaw: 356.6
+        pitch: -1.5
+        size_deg: 1.7
+      boud_flower_4:
+        yaw: 358.8
+        pitch: -1.5
+        size_deg: 1.7
+      boud_flower_5:
+        yaw: 1.1
+        pitch: -1.5
+        size_deg: 1.7
+      boud_flower_6:
+        yaw: 3.5
+        pitch: -1.6
+        size_deg: 1.7
+      boud_flower_7:
+        yaw: 5.8
+        pitch: -1.6
+        size_deg: 1.7
+      boud_lock_day:
+        yaw: 357.7
+        pitch: -11.5
+        size_deg: 1.3
+      boud_lock_month:
+        yaw: 359.9
+        pitch: -11.6
+        size_deg: 1.3
+      boud_pen_1:
+        yaw: 350.2
+        pitch: -13.9
+        size_deg: 1.4
+      boud_pen_2:
+        yaw: 352.7
+        pitch: -14.2
+        size_deg: 1.4
+      boud_pen_3:
+        yaw: 355.2
+        pitch: -14.4
+        size_deg: 1.5
+      boud_pen_4:
+        yaw: 357.9
+        pitch: -14.7
+        size_deg: 1.5
+      boud_pen_5:
+        yaw: 0.7
+        pitch: -14.9
+        size_deg: 1.5
+      boud_pen_6:
+        yaw: 3.5
+        pitch: -15.1
+        size_deg: 1.5
+      boud_pose_1:
+        yaw: 52.5
+        pitch: -7.7
+        size_deg: 0.5
+      boud_pose_2:
+        yaw: 53.1
+        pitch: -8.2
+        size_deg: 0.5
+      boud_pose_3:
+        yaw: 52.9
+        pitch: -9.1
+        size_deg: 0.5
+      boud_pose_4:
+        yaw: 52.1
+        pitch: -9.2
+        size_deg: 0.5
+      boud_pose_5:
+        yaw: 51.9
+        pitch: -8.3
+        size_deg: 0.5
+      exit:VP-BOUD-1>VP-NURS-1:
+        yaw: 270.1
+        pitch: -24.2
+        size_deg: 18.0
+    floor:
+      page: f2
+      u: 0.8429
+      v: 0.6538
   VP-CHAP-1:
     heading: 0.0
     interior: true
@@ -389,8 +540,8 @@ viewpoints:
         size_deg: 18.0
     floor:
       page: f2
-      u: 0.203
-      v: 0.3
+      u: 0.1914
+      v: 0.1731
   VP-GAL-1:
     heading: 270.0
     interior: true
@@ -434,6 +585,10 @@ viewpoints:
         yaw: 0.0
         pitch: 5.4
         size_deg: 54.2
+      NPC-GAL-IDA-LANTERN:
+        yaw: 137.8
+        pitch: -6.1
+        size_deg: 14.7
       NPC-GAL-JULIAN:
         yaw: 264.0
         pitch: -7.0
@@ -466,10 +621,14 @@ viewpoints:
         yaw: 306.9
         pitch: -24.2
         size_deg: 18.0
+      exit:VP-GAL-1>VP-NURS-1:
+        yaw: 219.5
+        pitch: -24.2
+        size_deg: 18.0
     floor:
       page: f2
-      u: 0.4818
-      v: 0.46
+      u: 0.4543
+      v: 0.2654
   VP-GARD-1:
     heading: 0.0
     interior: false
@@ -731,8 +890,8 @@ viewpoints:
         size_deg: 6.6
     floor:
       page: f2
-      u: 0.797
-      v: 0.3
+      u: 0.7514
+      v: 0.1731
   VP-JUL-1:
     heading: 270.0
     interior: true
@@ -762,8 +921,8 @@ viewpoints:
         size_deg: 18.0
     floor:
       page: f2
-      u: 0.203
-      v: 0.7
+      u: 0.1914
+      v: 0.4038
   VP-KIT-1:
     heading: 235.0
     interior: true
@@ -905,6 +1064,10 @@ viewpoints:
         yaw: 55.3
         pitch: -12.5
         size_deg: 27.7
+      NPC-LIV-VERONICA:
+        yaw: 249.4
+        pitch: -13.2
+        size_deg: 30.9
       exit:VP-LIV-1>VP-CONS-1:
         yaw: 195.9
         pitch: -24.0
@@ -1024,6 +1187,205 @@ viewpoints:
       page: f1
       u: 0.1214
       v: 0.0918
+  VP-NURS-1:
+    heading: 62.0
+    interior: true
+    map:
+      u: 0.8299
+      v: 0.1415
+    anchors:
+      HS-NURS-CHEST:
+        yaw: 359.4
+        pitch: -13.5
+        size_deg: 17.9
+      HS-NURS-DOLLHOUSE:
+        yaw: 39.9
+        pitch: -8.2
+        size_deg: 22.4
+      HS-NURS-DRAWING:
+        yaw: 318.2
+        pitch: -4.7
+        size_deg: 14.0
+      HS-NURS-FRIEZE:
+        yaw: 269.7
+        pitch: 0.9
+        size_deg: 16.1
+      HS-NURS-P29:
+        yaw: 77.1
+        pitch: -8.3
+        size_deg: 16.4
+      HS-NURS-TOWER:
+        yaw: 247.5
+        pitch: -6.8
+        size_deg: 13.9
+      HS-NURS-TRAIN:
+        yaw: 126.3
+        pitch: -31.7
+        size_deg: 17.1
+      doll_cellar_scheme:
+        yaw: 44.8
+        pitch: -9.8
+        size_deg: 1.0
+      doll_label_bil:
+        yaw: 47.0
+        pitch: -9.6
+        size_deg: 0.8
+      doll_label_cellar:
+        yaw: 44.0
+        pitch: -10.6
+        size_deg: 0.8
+      doll_label_corr:
+        yaw: 37.0
+        pitch: -11.0
+        size_deg: 0.9
+      doll_label_din:
+        yaw: 48.7
+        pitch: -10.4
+        size_deg: 0.9
+      doll_label_hall:
+        yaw: 40.4
+        pitch: -11.1
+        size_deg: 0.9
+      doll_label_kit:
+        yaw: 43.9
+        pitch: -9.5
+        size_deg: 0.8
+      doll_label_lib:
+        yaw: 38.0
+        pitch: -11.7
+        size_deg: 1.0
+      doll_label_liv:
+        yaw: 48.7
+        pitch: -11.5
+        size_deg: 1.0
+      doll_label_orangery:
+        yaw: 47.7
+        pitch: -12.2
+        size_deg: 1.0
+      doll_label_pantry:
+        yaw: 45.9
+        pitch: -9.1
+        size_deg: 0.8
+      doll_label_pass:
+        yaw: 44.1
+        pitch: -9.9
+        size_deg: 0.8
+      doll_label_salon:
+        yaw: 51.0
+        pitch: -12.0
+        size_deg: 1.0
+      doll_windrose_n:
+        yaw: 36.6
+        pitch: -15.0
+        size_deg: 0.7
+      exit:VP-NURS-1>VP-BOUD-1:
+        yaw: 81.1
+        pitch: -24.2
+        size_deg: 18.0
+      exit:VP-NURS-1>VP-GAL-1:
+        yaw: 201.5
+        pitch: -24.2
+        size_deg: 18.0
+      nurs_cube_1:
+        yaw: 354.5
+        pitch: -11.7
+        size_deg: 1.3
+      nurs_cube_2:
+        yaw: 355.6
+        pitch: -11.4
+        size_deg: 1.3
+      nurs_cube_3:
+        yaw: 356.6
+        pitch: -11.1
+        size_deg: 1.3
+      nurs_cube_4:
+        yaw: 357.6
+        pitch: -10.8
+        size_deg: 1.2
+      nurs_cube_5:
+        yaw: 358.6
+        pitch: -10.5
+        size_deg: 1.2
+      nurs_cube_6:
+        yaw: 359.4
+        pitch: -10.2
+        size_deg: 1.2
+      nurs_drawing_car_1:
+        yaw: 316.2
+        pitch: -5.3
+        size_deg: 0.9
+      nurs_drawing_car_2:
+        yaw: 317.2
+        pitch: -5.3
+        size_deg: 0.9
+      nurs_drawing_car_3:
+        yaw: 318.3
+        pitch: -5.2
+        size_deg: 0.9
+      nurs_drawing_car_4:
+        yaw: 319.3
+        pitch: -5.2
+        size_deg: 0.9
+      nurs_drawing_car_5:
+        yaw: 320.3
+        pitch: -5.2
+        size_deg: 0.9
+      nurs_drawing_car_6:
+        yaw: 321.3
+        pitch: -5.1
+        size_deg: 0.9
+      nurs_rose_feather:
+        yaw: 269.7
+        pitch: -4.4
+        size_deg: 1.7
+      nurs_rose_gear:
+        yaw: 274.6
+        pitch: 0.9
+        size_deg: 1.8
+      nurs_rose_key:
+        yaw: 273.1
+        pitch: 4.7
+        size_deg: 1.8
+      nurs_rose_moon:
+        yaw: 273.1
+        pitch: -2.9
+        size_deg: 1.8
+      nurs_rose_owl:
+        yaw: 269.7
+        pitch: 6.1
+        size_deg: 1.7
+      nurs_rose_pendulum:
+        yaw: 266.6
+        pitch: -2.7
+        size_deg: 1.7
+      nurs_rose_star:
+        yaw: 265.3
+        pitch: 0.8
+        size_deg: 1.7
+      nurs_rose_wave:
+        yaw: 266.6
+        pitch: 4.4
+        size_deg: 1.7
+      nurs_tower_1:
+        yaw: 247.1
+        pitch: -5.2
+        size_deg: 1.0
+      nurs_tower_2:
+        yaw: 247.1
+        pitch: -6.3
+        size_deg: 1.0
+      nurs_tower_3:
+        yaw: 247.1
+        pitch: -7.4
+        size_deg: 1.0
+      nurs_tower_4:
+        yaw: 247.1
+        pitch: -8.5
+        size_deg: 1.0
+    floor:
+      page: f2
+      u: 0.75
+      v: 0.4038
   VP-PATH-1:
     heading: 238.0
     interior: false

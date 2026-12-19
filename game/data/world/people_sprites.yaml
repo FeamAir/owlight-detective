@@ -129,6 +129,48 @@ sprites:
   px:
   - 205
   - 464
+- id: ida_door_lantern
+  figure: fig_ida
+  anchor: NPC-GAL-IDA-LANTERN
+  vp: VP-GAL-1
+  image: ida_door_lantern@VP-GAL-1
+  tap: false
+  yaw: 137.8
+  pitch: -6.8
+  width_deg: 6.52
+  height_deg: 13.66
+  dist: 6.6
+  px:
+  - 156
+  - 328
+- id: veronica_liv
+  figure: fig_veronica_eve
+  anchor: NPC-LIV-VERONICA
+  vp: VP-LIV-1
+  image: veronica_liv@VP-LIV-1
+  tap: true
+  yaw: 249.47
+  pitch: -17.58
+  width_deg: 18.77
+  height_deg: 26.82
+  dist: 3.2
+  px:
+  - 376
+  - 542
+- id: ver_boud
+  figure: fig_veronica_eve
+  anchor: NPC-BOUD-VER
+  vp: VP-BOUD-1
+  image: ver_boud@VP-BOUD-1
+  tap: false
+  yaw: 73.7
+  pitch: -11.01
+  width_deg: 10.92
+  height_deg: 25.03
+  dist: 3.8
+  px:
+  - 248
+  - 579
 - id: veronica_stairs
   figure: fig_veronica
   anchor: NPC-HALL-VER

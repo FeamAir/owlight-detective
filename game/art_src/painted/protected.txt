@@ -39,6 +39,24 @@ assets/cu/*.jpg*
 !assets/cu/cu_mus_boxes.jpg*
 !assets/cu/cu_mus_box_bottom.jpg*
 !assets/cu/cu_midnight_reading.jpg*
+# zone 9 blockout outputs, NOT painted yet (slice-09 v0.2) — art_src/blockout_zone9.gd; same rule as zone 5.
+!assets/pano/pan_nurs_1_lantern.jpg*
+!assets/pano/pan_boud_1_eve.jpg*
+!assets/cu/cu_nurs_chest.jpg*
+!assets/cu/cu_nurs_frieze.jpg*
+!assets/cu/cu_nurs_drawing.jpg*
+!assets/cu/cu_nurs_dollhouse.jpg*
+!assets/cu/cu_nurs_dollhouse_open.jpg*
+!assets/cu/cu_nurs_dollhouse_floor.jpg*
+!assets/cu/cu_nurs_dollhouse_cellar.jpg*
+!assets/cu/cu_nurs_train.jpg*
+!assets/cu/cu_boud_secretaire.jpg*
+!assets/cu/cu_boud_secretaire_board.jpg*
+!assets/cu/cu_boud_secretaire_lock.jpg*
+!assets/cu/cu_boud_ballerina.jpg*
+!assets/cu/cu_gal_idadoor_lantern.jpg*
+!assets/cu/night2_gallery.jpg*
+!assets/cu/night2_ida_desk.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand
@@ -58,6 +76,10 @@ keyed data/world/people_sprites.yaml assets/people/{}.png sprites.image
 # zone 7 figures, blockout sprites (art_src/blockout_zone7.gd); same rule
 !assets/people/felix_study@VP-STUDY-1.png*
 !assets/people/felix_study@VP-STUDY-2.png*
+# zone 9 figures, blockout sprites (art_src/blockout_zone9.gd); same rule
+!assets/people/ida_door_lantern@VP-GAL-1.png*
+!assets/people/veronica_liv@VP-LIV-1.png*
+!assets/people/ver_boud@VP-BOUD-1.png*
 !assets/people/ida_room@VP-IDA-1.png*
 !assets/people/martha_gal_bell@VP-GAL-1.png*
 

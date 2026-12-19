@@ -385,6 +385,7 @@ strings:
   map.you_are_here:      { ru: "Вы здесь", en: "You are here" }
   map.hint:              { ru: "Карта — чтобы не заблудиться: где вы, куда смотрите и где уже были. Ходите по меткам на месте.", en: "The map helps you find your way: where you are, where you look and where you have been. Walk by the marks on the spot." }
   map.not_visited:       { ru: "Ещё не были", en: "Not visited yet" }
+  map.house:             { ru: "Дом", en: "The house" }
   # v1.4 — маршрут на карте (spec 14.7, 4.6), утв. сценаристом 29.11; {place} — подписи переходов через map.route.sep
   map.route.title:       { ru: "Как дойти: {place}", en: "How to get there: {place}" }
   map.route.sep:         { ru: " → ", en: " → " }

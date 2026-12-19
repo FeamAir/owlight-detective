@@ -17,6 +17,7 @@ const TAP_SLOP := 24.0
 const LABEL_SIZES := [26, 23, 20, 18]    # place labels: the full size, then smaller on a crowded plan (В-5)
 const LABEL_PAD := 10.0
 const LABEL_GAP := 6.0
+const GROUP_POINTS := {"house": ["VP-HALL-1"], "garden": ["VP-GARD-1"]}
 
 var selected := ""               # place whose card / route is shown
 var show_card := true            # the card drawn on the map (the map panel shows it in its side column instead)
@@ -107,26 +108,74 @@ func marker_pos(vp_id: String) -> Vector2:
 	return r.position + Vector2(float(m.get("u", 0.5)), float(m.get("v", 0.5))) * r.size
 
 
+## A place seen (a grouped place — the house, the garden on the grounds sheet: one of its points seen).
 func visited(vp_id: String) -> bool:
-	return Game.state.has("vp." + vp_id)
+	if Game.state.has("vp." + vp_id):
+		return true
+	if group_of(Game.data, _page, vp_id) == "":
+		return false
+	for m in _page.get("viewpoints", {}):
+		if m != vp_id and place_of(Game.data, _page, str(m)) == vp_id and Game.state.has("vp." + str(m)):
+			return true
+	return false
 
 
-## Visited viewpoints and the ones a visible transition mark leads to.
+## Visited places and the ones a visible transition mark leads to (on the grounds sheet the house and the garden are
+## one place each: place_of).
 func known() -> Array:
 	var out: Array = []
 	for vp_id in _page.get("viewpoints", {}):
-		if visited(vp_id):
-			if not (vp_id in out):
-				out.append(vp_id)
+		if Game.state.has("vp." + str(vp_id)):
+			var pl := place_of(Game.data, _page, str(vp_id))
+			if not (pl in out):
+				out.append(pl)
 			for ex in Game.data.viewpoint(vp_id).get("exits", []):
 				if not Game.state.cond_ok(ex.get("only_if")):
 					continue
 				# map_hidden: a place behind a shut gate is not on the map at all (the maze centre, spec 4.5)
 				if bool(ex.get("map_hidden", false)) and ex.get("gate") != null and not Game.state.gate_open(str(ex["gate"])):
 					continue
-				if not (ex["to"] in out) and not _pvp(ex["to"]).is_empty():
-					out.append(ex["to"])
+				if _pvp(ex["to"]).is_empty():
+					continue
+				var to := place_of(Game.data, _page, str(ex["to"]))
+				if not (to in out):
+					out.append(to)
 	return out
+
+
+## QA zone 8 r2 В-r2-1: the grounds sheet carries the points of the house floors and of the garden too — every room
+## labelled there piled the labels on each other. A point of another sheet is drawn as its group: "house" (f1, f2,
+## f3) or the sheet's own name (garden); "" — the point belongs to this sheet.
+static func group_of(data: GameData, page: Dictionary, vp_id: String) -> String:
+	var own := str(page.get("page", "grounds"))
+	var pg := str(data.map_page_of(vp_id).get("page", "grounds"))
+	if pg == own:
+		return ""
+	return "house" if pg in ["f1", "f2", "f3"] else pg
+
+
+## The point standing for `vp_id` on this sheet: itself, or its group's point (the hall for the house, the garden
+## point for the garden — the first of GROUP_POINTS on the sheet).
+static func place_of(data: GameData, page: Dictionary, vp_id: String) -> String:
+	var g := group_of(data, page, vp_id)
+	if g == "":
+		return vp_id
+	var vps: Dictionary = page.get("viewpoints", {})
+	for cand: String in GROUP_POINTS.get(g, []):
+		if vps.has(cand):
+			return cand
+	for m in vps:
+		if group_of(data, page, str(m)) == g:
+			return str(m)
+	return vp_id
+
+
+## The text key of a place on this sheet: a group's name or the point's own.
+static func place_key(data: GameData, page: Dictionary, vp_id: String) -> String:
+	var g := group_of(data, page, vp_id)
+	if g == "":
+		return "vp." + vp_id
+	return "map.house" if g == "house" else "map." + g
 
 
 # ------------------------------------------------------------ taps: place card and route
@@ -170,7 +219,7 @@ func route() -> Array:
 func card_lines() -> Array:
 	if selected == "":
 		return []
-	var name := Game.t("vp." + selected)
+	var name := Game.t(place_key(Game.data, _page, selected))
 	if selected == Game.state.vp:
 		return [name, Game.t("map.you_are_here")]
 	var out: Array = [Game.t("map.route.title", {"place": name})]
@@ -193,13 +242,18 @@ func _draw_ink() -> void:
 	var kn := known()
 	# paths between places (pencil dashes)
 	var drawn := {}
-	for vp_id in kn:
-		if not visited(vp_id):
+	for src in _page.get("viewpoints", {}):
+		if not Game.state.has("vp." + str(src)):
 			continue
-		for ex in Game.data.viewpoint(vp_id).get("exits", []):
+		var vp_id := place_of(Game.data, _page, str(src))
+		for ex in Game.data.viewpoint(src).get("exits", []):
 			if not Game.state.cond_ok(ex.get("only_if")):
 				continue
-			var to: String = ex["to"]
+			if _pvp(ex["to"]).is_empty():
+				continue
+			var to: String = place_of(Game.data, _page, str(ex["to"]))
+			if to == vp_id:
+				continue
 			var key := "%s|%s" % [mini(vp_id.hash(), to.hash()), maxi(vp_id.hash(), to.hash())]
 			if to in kn and not drawn.has(key):
 				drawn[key] = true
@@ -254,7 +308,7 @@ func _draw_ink() -> void:
 	# paper beside it, and shrink a step when the plan is crowded — never over each other, a marker or the compass
 	var items: Array = []
 	for vp_id in kn:
-		var text := Game.t("vp." + vp_id)
+		var text := Game.t(place_key(Game.data, _page, vp_id))
 		if vp_id == cur:
 			text += " · " + Game.t("map.you_are_here")
 		items.append({"id": vp_id, "p": marker_pos(vp_id), "text": text, "rank": 0 if vp_id == cur else (1 if visited(vp_id) else 2)})

@@ -559,10 +559,12 @@ func test_map_labels_do_not_overlap() -> void:
 	for k in md.get("pages", {}):
 		pages.append(md["pages"][k])
 	for pg: Dictionary in pages:
-		var vps := {}                     # the places of this sheet (the grounds sheet also lists the house ones)
+		# every point of the sheet as the map draws it (QA zone 8 r2 В-r2-1: the grounds sheet lists the house and the
+		# garden points too — there they are one place each, MapView.place_of)
+		var vps := {}
 		for id in pg.get("viewpoints", {}):
-			if str(data.map_page_of(id).get("page", "")) == str(pg.get("page", "")):
-				vps[id] = pg["viewpoints"][id]
+			var pl := MapView.place_of(data, pg, str(id))
+			vps[pl] = pg["viewpoints"][pl]
 		if vps.is_empty():
 			continue
 		var ts := Vector2(float(pg["size_px"][0]), float(pg["size_px"][1]))
@@ -578,7 +580,7 @@ func test_map_labels_do_not_overlap() -> void:
 					var p := r.position + Vector2(float(vps[id]["u"]), float(vps[id]["v"])) * r.size
 					markers[id] = Rect2(p - Vector2(MapView.MARKER_R, MapView.MARKER_R), Vector2(MapView.MARKER_R, MapView.MARKER_R) * 2.0)
 					taken.append(markers[id])
-					var text := data.ui("vp." + str(id), lang)
+					var text := data.ui(MapView.place_key(data, pg, str(id)), lang)
 					if id == cur:
 						text += " · " + data.ui("map.you_are_here", lang)
 					items.append({"id": id, "p": p, "text": text, "rank": 0 if id == cur else 1})
@@ -593,6 +595,14 @@ func test_map_labels_do_not_overlap() -> void:
 							check(not a.intersects(markers[id]), "%s: label %s clear of marker %s" % [where, out[i]["id"], id])
 					for j in range(i + 1, out.size()):
 						check(not a.intersects(out[j]["rect"]), "%s: labels %s and %s apart" % [where, out[i]["id"], out[j]["id"]])
+	var gr := {}
+	for id in md.get("viewpoints", {}):
+		gr[MapView.place_of(data, md, str(id))] = true
+	check(gr.has("VP-HALL-1") and gr.has("VP-GARD-1") and not gr.has("VP-LIV-1") and not gr.has("VP-MUS-1") and not gr.has("VP-GAL-1")
+		and not gr.has("VP-MAZE-C") and gr.has("VP-ALLEY-1"), "grounds sheet: the house and the garden are one place each (В-r2-1)")
+	eq(MapView.place_key(data, md, "VP-HALL-1"), "map.house", "grounds sheet: the house's label")
+	eq(MapView.place_key(data, md, "VP-GARD-1"), "map.garden", "grounds sheet: the garden's label")
+	eq(MapView.place_of(data, data.map_page_of("VP-LIV-1"), "VP-LIV-1"), "VP-LIV-1", "floor sheet: rooms stay rooms")
 
 
 ## Zone 8 (slice-08-spec 4.5): the evening tone of the engine — on for the painted day panoramas once zone 8 is
@@ -607,5 +617,5 @@ func test_evening_tone_of_zone8() -> void:
 	eq(PanoLight.zone_light(st), "evening", "zone 8: evening")
 	for pan in ["pan_din_n1_day", "pan_hall_n1_day", "pan_study_n1_day", "pan_liv_n1_day", "pan_gal_n1_day"]:
 		eq(PanoLight.of(st, pan), "evening", "zone 8: %s toned" % pan)
-	for pan in ["pan_sec_1_eve", "pan_mus_1_eve", "pan_gard_n1_dusk", "pan_maze_c_dusk"]:
+	for pan in ["pan_sec_1_eve", "pan_mus_1_eve", "pan_gard_n1_dusk", "pan_maze_c_dusk", "pan_nurs_1_lantern", "pan_boud_1_eve"]:
 		eq(PanoLight.of(st, pan), "", "zone 8: %s painted for its hour — not toned" % pan)

@@ -4,7 +4,7 @@ class_name PanoLight
 ## In the evening a painted day panorama is toned by the engine (PanoramaView.set_light, pano_evening.gdshader);
 ## a panorama painted for its own hour (`_eve`, `_dusk`, `_night` in its name: pan_sec_1_eve, pan_gard_n1_dusk) is not.
 
-const OWN_HOUR := ["_eve", "_dusk", "_night"]
+const OWN_HOUR := ["_eve", "_dusk", "_night", "_lantern"]
 
 
 ## The zone's light: "evening", "day" or "" (the slice says nothing).
