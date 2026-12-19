@@ -263,6 +263,7 @@ func _sources(scr: Node, pz: String) -> void:
 		var id: String = scr.src_owned(k)
 		_expect(scr.src_attach(id) and scr.src_shown(str(k)), "%s %s: %s attached and shown" % [pz, _lvl, id])
 	_expect(not scr.src_attach_offered(), "%s %s: «Приложить» gone when everything found is beside it" % [pz, _lvl])
+	_expect(not scr.card_visible(), "%s %s: no «Не то» card after the right sources (decision 76, QA r2 М-r2-4)" % [pz, _lvl])
 	await _frames(2)
 	await _shot(pz + "_attached")
 

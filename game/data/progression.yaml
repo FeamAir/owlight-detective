@@ -1253,12 +1253,13 @@ nodes:
     unlocks: [CL-CASE02]
     logic_line: LOGIC-CASE-02
     feedback_mode: { easy: line, normal: confidence, hard: confidence }
-    feedback_rules: [ { when: p1, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
-                      { when: p2, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
-                      { when: p3, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
-                      { when: p4, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
-                      { when: p5, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 },
-                      { when: verdict, easy: FB-CASE02-E1, normal: FB-CASE02-N1, hard: FB-CASE02-N1 } ]
+    # решение 76 (QA zone8 r2 М-r2-5): на Н, С лист проверяется целиком — «Отчёт не сходится» (FB-CASE01-R), не «Абзац…»
+    feedback_rules: [ { when: p1, easy: FB-CASE02-E1, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p2, easy: FB-CASE02-E1, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p3, easy: FB-CASE02-E1, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p4, easy: FB-CASE02-E1, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p5, easy: FB-CASE02-E1, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: verdict, easy: FB-CASE02-E1, normal: FB-CASE01-R, hard: FB-CASE01-R } ]
     nav: { area: [HINT-NAV-CASE02-A1], precise: [HINT-NAV-CASE02-P1],
            missing: HINT-NAV-CASE02-M-P23, missing_doc: HINT-NAV-CASE02-M-DOC, missing_cons: HINT-NAV-CASE02-M-CONS }
     on_solved_flow:
@@ -1691,10 +1692,10 @@ nodes:
     on_solved_line: DLG-CASE03-001
     logic_line: LOGIC-CASE-03
     feedback_mode: { easy: line, normal: confidence, hard: confidence }
-    feedback_rules: [ { when: p1, easy: FB-CASE03-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
-                      { when: p2, easy: FB-CASE03-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
-                      { when: p3, easy: FB-CASE03-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
-                      { when: p4, easy: FB-CASE03-E, normal: FB-CASE03-N, hard: FB-CASE03-N } ]
+    feedback_rules: [ { when: p1, easy: FB-CASE03-E, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p2, easy: FB-CASE03-E, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p3, easy: FB-CASE03-E, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p4, easy: FB-CASE03-E, normal: FB-CASE01-R, hard: FB-CASE01-R } ]
     nav: { area: [HINT-NAV-CASE03-A1], missing: HINT-NAV-CASE03-M-BROOCH }
     on_solved_flow:
       reactions:
@@ -2397,11 +2398,11 @@ nodes:
     on_solved_line: DLG-CASE04-001
     logic_line: LOGIC-CASE-04
     feedback_mode: { easy: line, normal: confidence, hard: confidence }
-    # Н, С — «уверенность» (тексты 10.2: поведение вещи); реплика абзаца — общая доски CASE-03 (своей в текстах нет)
-    feedback_rules: [ { when: p1, easy: FB-CASE04-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
-                      { when: p2, easy: FB-CASE04-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
-                      { when: p3, easy: FB-CASE04-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
-                      { when: p4, easy: FB-CASE04-E, normal: FB-CASE03-N, hard: FB-CASE03-N } ]
+    # Н, С — «уверенность»; лист проверяется целиком — реплика про весь отчёт FB-CASE01-R (решение 76, QA z8 r2 М-r2-5)
+    feedback_rules: [ { when: p1, easy: FB-CASE04-E, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p2, easy: FB-CASE04-E, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p3, easy: FB-CASE04-E, normal: FB-CASE01-R, hard: FB-CASE01-R },
+                      { when: p4, easy: FB-CASE04-E, normal: FB-CASE01-R, hard: FB-CASE01-R } ]
     nav: { area: [HINT-NAV-CASE04-A1] }
     on_solved_flow:
       reactions:

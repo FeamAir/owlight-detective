@@ -254,6 +254,7 @@ func attach_candidates() -> Array:
 func attach(id: String) -> Dictionary:
 	if id in sources and owns(id):
 		Game.state.set_flag("attached.%s.%s" % [pz, id])
+		hide_wrong_source_card()
 		_refresh_tray()
 		_on_source_attached(id)
 		redraw()

@@ -621,6 +621,7 @@ func src_candidates() -> Array:
 func src_attach(id: String) -> bool:
 	if not _group(id).is_empty() and Zone2PuzzleScreen.owns(id):
 		Game.state.set_flag("attached.%s.%s" % [pz, id])
+		hide_wrong_source_card()
 		_refresh()
 		return true
 	show_card("", Game.t("pz.tray.wrong"), UiKit.LAMP)

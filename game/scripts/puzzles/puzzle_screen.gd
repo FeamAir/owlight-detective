@@ -198,6 +198,12 @@ func show_card(title: String, body: String, body_color: Color = UiKit.IVORY) -> 
 	_fit_card()
 
 
+## The «Не то» card of a wrong source pick goes once a right one is put beside (QA zone8 r2 М-r2-4, decision 76).
+func hide_wrong_source_card() -> void:
+	if _card.visible and _card_body.text == Game.t("pz.tray.wrong"):
+		hide_card()
+
+
 func hide_card() -> void:
 	_card.visible = false
 
