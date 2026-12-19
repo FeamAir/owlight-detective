@@ -456,7 +456,9 @@ func _sec_doors() -> void:
 				if absf(q.x - 15.9) < 0.06 and absf(q.z - (-57.0 + TI * 0.5 + 0.06)) < 0.04 and q.y > F + 0.9 and q.y < F + 1.3:
 					_add_list_meta(n, "hide_for", ["VP-SEC-1", "state:secdoor_open"])
 	_obj("sec_studydoor")
-	var leaf: Node3D = b._leaf("z", SEC_DOOR_STUDY.y, SEC_DOOR_STUDY.x, 0.9, 2.2, "open", -1, -1, BO.WALNUT.darkened(0.05))
+	# П26 opens into Tarn's study, hinged on the west jamb (director, 19.12): from here the leaf stands ajar away
+	# from us — the same leaf as secdoor_open on STUDY-1/2
+	var leaf: Node3D = b._leaf("z", SEC_DOOR_STUDY.y, SEC_DOOR_STUDY.x, 0.9, 2.2, "ajar", 1, -1, BO.WALNUT.darkened(0.05))
 	b._casing("z", SEC_DOOR_STUDY.y, SEC_DOOR_STUDY.x, 0.9, 2.2, TI * 0.5, OAK.darkened(0.2))
 	_obj("sec_corrdoor")
 	var dx := SEC_DOOR_CORR.x + TI * 0.5 + 0.03

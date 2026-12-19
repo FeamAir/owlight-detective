@@ -643,18 +643,18 @@ patches:
       width_deg: 0.61
       yaw: 255.53
     - cam:
-        pitch: -5.17
+        pitch: -4.22
         rect: [0.0, 0.0, 1.0, 1.0]
-        tx: 0.005862
-        ty: 0.014473
-        yaw: 128.5
-      height_deg: 1.66
+        tx: 0.006596
+        ty: 0.011727
+        yaw: 122.83
+      height_deg: 1.34
       image: secret_plate_in_door_at_VP-SEC-1
-      pitch: -5.17
-      px: [32, 79]
+      pitch: -4.22
+      px: [36, 64]
       vp: VP-SEC-1
-      width_deg: 0.67
-      yaw: 128.5
+      width_deg: 0.76
+      yaw: 122.83
   shed_open:
     shown_in:
     - cam:

@@ -61,6 +61,7 @@ func _run() -> void:
 		await _shot(base + "_eve")
 	for v in PLATE_VIEWS:
 		g.new_game_at("normal", {"vp": str(v[0]), "solved": ["PZ-GATE-01"]})
+		g.state.set_flag("ev.EV-ZONE8-ENTER")      # as in the game: the zone-2 keyhole badge of the door is gone
 		g.state.set_flag("gate.GT-P26")
 		main._explore(false)
 		await _frames(6)
