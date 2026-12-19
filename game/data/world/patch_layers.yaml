@@ -43,6 +43,25 @@ patches:
       image: automaton_tray_at_cu_work_automaton
       px: [189, 80]
       rect: [0.0, 0.4014, 0.1181, 0.1111]
+  carbon_on_desk:
+    shown_in:
+    - cam:
+        pitch: -15.48
+        rect: [0.178439, 0.449367, 0.795539, 0.905063]
+        tx: 0.098208
+        ty: 0.028842
+        yaw: 4.74
+      height_deg: 1.51
+      image: carbon_on_desk_at_VP-SEC-1
+      pitch: -16.07
+      px: [332, 72]
+      vp: VP-SEC-1
+      width_deg: 6.94
+      yaw: 4.59
+    - closeup: cu_sec_desk
+      image: carbon_on_desk_at_cu_sec_desk
+      px: [312, 141]
+      rect: [0.5687, 0.4792, 0.195, 0.1958]
   clock_13:
     shown_in:
     - cam:
@@ -176,6 +195,25 @@ patches:
       image: clock_22_at_cu_hall_clock
       px: [110, 100]
       rect: [0.4612, 0.1431, 0.0688, 0.1389]
+  cyl_1893_on:
+    shown_in:
+    - cam:
+        pitch: -12.33
+        rect: [0.055556, 0.128558, 0.95614, 0.26079]
+        tx: 0.063016
+        ty: 0.200655
+        yaw: 357.59
+      height_deg: 2.99
+      image: cyl_1893_on_at_VP-MUS-1
+      pitch: -5.34
+      px: [308, 144]
+      vp: VP-MUS-1
+      width_deg: 6.45
+      yaw: 357.63
+    - closeup: cu_mus_phono
+      image: cyl_1893_on_at_cu_mus_phono
+      px: [144, 75]
+      rect: [0.4363, 0.0944, 0.09, 0.1042]
   din_after_supper:
     shown_in:
     - cam:
@@ -269,12 +307,6 @@ patches:
       image: ida_gearcards_at_cu_ida_desk
       px: [170, 120]
       rect: [0.6188, 0.375, 0.1062, 0.1667]
-  work_drive_torn:
-    shown_in:
-    - closeup: cu_work_drive
-      image: work_drive_torn_at_cu_work_drive
-      px: [752, 136]
-      rect: [0.27, 0.5389, 0.47, 0.1889]
   ida_table_filled:
     shown_in:
     - cam:
@@ -343,6 +375,57 @@ patches:
       image: lighttable_sheets_at_cu_work_lighttable
       px: [966, 522]
       rect: [0.2, 0.1194, 0.6038, 0.725]
+  midnight_ring_up:
+    shown_in:
+    - cam:
+        pitch: -11.62
+        rect: [0.121442, 0.040111, 0.960152, 0.975104]
+        tx: 0.096399
+        ty: 0.132252
+        yaw: 347.36
+      height_deg: 14.1
+      image: midnight_ring_up_at_VP-STUDY-1
+      pitch: -11.73
+      px: [442, 676]
+      vp: VP-STUDY-1
+      width_deg: 9.24
+      yaw: 347.82
+    - cam:
+        pitch: -13.8
+        rect: [0.082051, 0.09071, 0.982051, 0.928962]
+        tx: 0.071581
+        ty: 0.167939
+        yaw: 254.17
+      height_deg: 16.03
+      image: midnight_ring_up_at_VP-STUDY-2
+      pitch: -13.99
+      px: [351, 767]
+      vp: VP-STUDY-2
+      width_deg: 7.37
+      yaw: 254.44
+    - closeup: cu_midnight_reading
+      image: midnight_ring_up_at_cu_midnight_reading
+      px: [461, 672]
+      rect: [0.3725, 0.0667, 0.2881, 0.9333]
+  nursdoor_unlocked:
+    shown_in:
+    - cam:
+        pitch: -4.0
+        rect: [0.105183, 0.044299, 0.932927, 0.954248]
+        tx: 0.121849
+        ty: 0.255772
+        yaw: 220.59
+      height_deg: 26.2
+      image: nursdoor_unlocked_at_VP-GAL-1
+      pitch: -3.98
+      px: [543, 1253]
+      vp: VP-GAL-1
+      width_deg: 11.52
+      yaw: 220.86
+    - closeup: cu_gal_nursdoor
+      image: nursdoor_unlocked_at_cu_gal_nursdoor
+      px: [506, 720]
+      rect: [0.3419, 0.0, 0.3162, 1.0]
   orangery_lit:
     shown_in:
     - cam:
@@ -388,6 +471,44 @@ patches:
       vp: VP-KIT-1
       width_deg: 10.63
       yaw: 358.75
+  phono_crank:
+    shown_in:
+    - cam:
+        pitch: -12.5
+        rect: [0.08046, 0.098592, 0.685824, 0.352113]
+        tx: 0.047692
+        ty: 0.038921
+        yaw: 6.97
+      height_deg: 1.13
+      image: phono_crank_at_VP-MUS-1
+      pitch: -11.27
+      px: [158, 54]
+      vp: VP-MUS-1
+      width_deg: 3.31
+      yaw: 6.32
+    - closeup: cu_mus_phono
+      image: phono_crank_at_cu_mus_phono
+      px: [83, 32]
+      rect: [0.5663, 0.3125, 0.0519, 0.0444]
+  pianola_drawer_open:
+    shown_in:
+    - cam:
+        pitch: -29.26
+        rect: [0.021061, 0.117414, 0.926706, 0.977573]
+        tx: 0.217231
+        ty: 0.13872
+        yaw: 79.76
+      height_deg: 13.61
+      image: pianola_drawer_open_at_VP-MUS-1
+      pitch: -30.01
+      px: [1075, 652]
+      vp: VP-MUS-1
+      width_deg: 22.26
+      yaw: 79.01
+    - closeup: cu_mus_pianola
+      image: pianola_drawer_open_at_cu_mus_pianola
+      px: [626, 212]
+      rect: [0.2881, 0.7056, 0.3912, 0.2944]
   poker_orangery:
     shown_in:
     - cam:
@@ -431,6 +552,83 @@ patches:
       vp: VP-STUDY-2
       width_deg: 8.6
       yaw: 222.55
+  salon_door_open:
+    shown_in:
+    - cam:
+        pitch: -4.45
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.195768
+        ty: 0.438082
+        yaw: 119.83
+      height_deg: 47.31
+      image: salon_door_open_at_VP-LIV-1
+      pitch: -4.45
+      px: [715, 1600]
+      vp: VP-LIV-1
+      width_deg: 22.15
+      yaw: 119.83
+  sec_safe_open:
+    shown_in:
+    - cam:
+        pitch: -8.12
+        rect: [0.10049, 0.102273, 0.977941, 0.943182]
+        tx: 0.149071
+        ty: 0.096458
+        yaw: 163.04
+      height_deg: 9.27
+      image: sec_safe_open_at_VP-SEC-1
+      pitch: -8.37
+      px: [716, 444]
+      vp: VP-SEC-1
+      width_deg: 14.9
+      yaw: 163.72
+    - closeup: cu_sec_safe
+      image: sec_safe_open_at_cu_sec_safe
+      px: [1114, 720]
+      rect: [0.0544, 0.0, 0.6963, 1.0]
+  secdoor_open:
+    shown_in:
+    - cam:
+        pitch: -3.99
+        rect: [0.0, 0.0, 0.95993, 0.985628]
+        tx: 0.106488
+        ty: 0.245257
+        yaw: 295.86
+      height_deg: 27.18
+      image: secdoor_open_at_VP-STUDY-1
+      pitch: -3.79
+      px: [551, 1303]
+      vp: VP-STUDY-1
+      width_deg: 11.67
+      yaw: 295.61
+    - cam:
+        pitch: -3.5
+        rect: [0.0, 0.0, 1.0, 0.991095]
+        tx: 0.088169
+        ty: 0.207141
+        yaw: 253.98
+      height_deg: 23.2
+      image: secdoor_open_at_VP-STUDY-2
+      pitch: -3.39
+      px: [478, 1113]
+      vp: VP-STUDY-2
+      width_deg: 10.08
+      yaw: 253.98
+  secret_plate_in_door:
+    shown_in:
+    - cam:
+        pitch: -4.63
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.005778
+        ty: 0.009019
+        yaw: 121.06
+      height_deg: 1.03
+      image: secret_plate_in_door_at_VP-SEC-1
+      pitch: -4.63
+      px: [41, 64]
+      vp: VP-SEC-1
+      width_deg: 0.66
+      yaw: 121.06
   shed_open:
     shown_in:
     - cam:
@@ -476,3 +674,37 @@ patches:
       vp: VP-SHED-1
       width_deg: 28.0
       yaw: 342.7
+  terrace_shutters:
+    shown_in:
+    - cam:
+        pitch: -5.81
+        rect: [0.0, 0.062805, 0.35, 1.0]
+        tx: 0.163816
+        ty: 0.266759
+        yaw: 138.64
+      height_deg: 27.91
+      image: terrace_shutters_at_VP-STUDY-1
+      pitch: -6.73
+      px: [308, 1343]
+      vp: VP-STUDY-1
+      width_deg: 6.49
+      yaw: 132.52
+    - cam:
+        pitch: -4.76
+        rect: [0.263905, 0.006422, 0.576331, 1.0]
+        tx: 0.155787
+        ty: 0.200956
+        yaw: 141.7
+      height_deg: 22.58
+      image: terrace_shutters_at_VP-STUDY-2
+      pitch: -4.83
+      px: [264, 1083]
+      vp: VP-STUDY-2
+      width_deg: 5.57
+      yaw: 140.27
+  work_drive_torn:
+    shown_in:
+    - closeup: cu_work_drive
+      image: work_drive_torn_at_cu_work_drive
+      px: [752, 136]
+      rect: [0.27, 0.5389, 0.47, 0.1889]

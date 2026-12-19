@@ -136,7 +136,7 @@ def load_all(rep: Report) -> dict:
         "people": by_id(nb.get("people"), "id", "people", rep),
         # v2.0 «дневник дела» (designer 6): the night chronicle, the case questions, when «Что доказывает» appears
         "diary": {"chronicle": nb.get("chronicle") or {}, "case_questions": nb.get("case_questions") or [],
-                  "clue_proves_after": nb.get("clue_proves_after") or {}},
+                  "clue_proves_after": nb.get("clue_proves_after") or {}, "margin_notes": nb.get("margin_notes") or []},
         "gates": by_id(load_yaml("world/gates.yaml")["gates"], "id", "gates", rep),
         "events": by_id(load_yaml("world/events.yaml")["events"], "id", "events", rep),
         "signs": by_id(load_yaml("world/signs.yaml")["signs"], "id", "signs", rep),
@@ -192,6 +192,31 @@ def check_string(d: dict, rep: Report, key, where: str) -> None:
         return
     if key not in d["strings"]:
         rep.err(f"{where}: unknown UI string key '{key}'")
+
+
+def check_margin_notes(d: dict, rep: Report) -> None:
+    """«Поля Клары» (notebook.yaml margin_notes): every note has a known text and a condition; every nb.margin.* key of
+    the strings is wired exactly once (a written thought nobody can see is a lost line)."""
+    seen: dict[str, int] = {}
+    for i, n in enumerate((d.get("diary") or {}).get("margin_notes") or []):
+        w = f"notebook margin_notes[{i}]"
+        key = str((n or {}).get("text", ""))
+        if not key.startswith("nb.margin."):
+            rep.err(f"{w}: text {key!r} is not an nb.margin.* key")
+        check_string(d, rep, key, w)
+        for lang in ("ru", "en"):
+            if key in d["strings"] and not str((d["strings"][key] or {}).get(lang, "")).strip():
+                rep.err(f"{w}: {key} has no {lang} text")
+        if "when" not in (n or {}):
+            rep.err(f"{w}: {key} has no when — the note would be there from the start")
+        check_condition(d, rep, (n or {}).get("when"), w)
+        seen[key] = seen.get(key, 0) + 1
+    for key, c in seen.items():
+        if c > 1:
+            rep.err(f"notebook margin_notes: {key} is wired {c} times")
+    for key in d["strings"]:
+        if str(key).startswith("nb.margin.") and key not in seen:
+            rep.err(f"notebook margin_notes: {key} (ui strings) is not wired — add it with its when")
 
 
 def known_entity(d: dict, ident: str) -> bool:
@@ -2258,6 +2283,7 @@ def main() -> int:
     check_closeups_and_people(d, rep)
     check_item_icons_and_layers(d, rep)
     check_patch_layers(d, rep)
+    check_margin_notes(d, rep)
     d["item_cards"] = check_item_cards(d, rep)
     check_npcs(d, rep)
     check_solve_flow(d, rep)

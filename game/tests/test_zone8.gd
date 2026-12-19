@@ -229,6 +229,41 @@ func test_entry_nursery_and_end_both_forks() -> void:
 		check(not Zone8.nursery_door(st)["handled"], "after the end the door is the door again")
 
 
+## «Поля Клары» (texts 9: nb.margin.safe_letters after SEC-02, nb.margin.telegram after SEC-03) and the patch layers of
+## the zone-8 blockout (spec 5.3; patches.yaml): each shows from its step, the hall clock 20 → 21 → 22.
+func test_margin_notes_and_layers() -> void:
+	var st := new_state("normal")
+	st.set_flag("ev.EV-ZONE7-END")
+	Zone8.enter(st)
+	var z8 := func() -> Array:
+		return NotebookPanel.margin_notes(st).filter(func(k: String) -> bool: return k in ["nb.margin.safe_letters", "nb.margin.telegram"])
+	eq(z8.call(), [], "no zone-8 margin notes on entry")
+	var on := func(ids: Array) -> Array:
+		return ids.filter(func(i: String) -> bool: return PatchLayers.shown(st, i))
+	var z8_layers := ["sec_safe_open", "carbon_on_desk", "secret_plate_in_door", "secdoor_open", "terrace_shutters",
+		"midnight_ring_up", "salon_door_open", "phono_crank", "cyl_1893_on", "pianola_drawer_open", "nursdoor_unlocked"]
+	var clocks := ["clock_13", "clock_16", "clock_18", "clock_19", "clock_20", "clock_21", "clock_22"]
+	eq(on.call(z8_layers), ["terrace_shutters"], "entry: only the shutters")
+	eq(on.call(clocks), ["clock_20"], "entry: eight on the hall clock")
+	st.solve("PZ-STUDY-05")
+	st.give("GT-P26")
+	eq(on.call(clocks), ["clock_21"], "П26: nine")
+	st.set_flag("vp.VP-MUS-1")
+	for pz in ["PZ-SEC-01", "PZ-MUS-01", "PZ-MUS-02", "PZ-MUS-03"]:
+		st.solve(pz)
+	st.give("GT-P28")
+	eq(on.call(z8_layers).size(), z8_layers.size() - 1, "all but the safe (%s)" % [on.call(z8_layers)])
+	st.solve("PZ-SEC-03")
+	eq(z8.call(), ["nb.margin.telegram"], "the telegram after SEC-03")
+	st.solve("PZ-SEC-02")
+	eq(z8.call(), ["nb.margin.safe_letters", "nb.margin.telegram"], "the number instead of a name after SEC-02")
+	check(PatchLayers.shown(st, "sec_safe_open") and not PatchLayers.shown(st, "safe_open"), "the secretary's safe, not the study's")
+	Zone8.finish_zone(st)
+	eq(on.call(clocks), ["clock_22"], "the end: ten")
+	var all := NotebookPanel.margin_notes(st)
+	check(all.size() == all.filter(func(k: String) -> bool: return str(k).begins_with("nb.margin.")).size(), "only nb.margin.* keys")
+
+
 func test_hard_one_thought_at_the_door() -> void:
 	var st := new_state("hard")
 	st.set_flag("ev.EV-ZONE7-END")

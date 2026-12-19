@@ -345,9 +345,24 @@ func _case() -> void:
 	_case_questions()
 	if Game.state.has("chapter.case01"):
 		_chapter()
+	# «Поля Клары» (notebook.yaml margin_notes): pencilled thoughts, in the order of the list
+	var notes := margin_notes(Game.state)
+	if not notes.is_empty():
+		_text(Game.t("pz.kit02.margin"), UiKit.WALNUT, UiKit.FONT_SUB)
+		for k in notes:
+			_text("— " + Game.t(str(k)), UiKit.INK.lightened(0.25), UiKit.FONT_UI - 6)
 	var mb := UiKit.button(Game.t("nb.tab.map"), 300)
 	mb.pressed.connect(func() -> void: _select("map"))
 	_content.add_child(mb)
+
+
+## «Поля Клары»: the nb.margin.* keys whose condition holds now, in the order of notebook.yaml (tests read it too).
+static func margin_notes(st: GameState) -> Array:
+	var out: Array = []
+	for n in st.data.raw.get("diary", {}).get("margin_notes", []):
+		if st.cond_ok(n.get("when")):
+			out.append(str(n.get("text", "")))
+	return out
 
 
 func _docs() -> void:

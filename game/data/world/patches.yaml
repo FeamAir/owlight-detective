@@ -11,12 +11,15 @@ patches:
   safe_open:     { when: solved.PZ-STUDY-04, note: "сейф открыт, пустая денежная шкатулка (обе точки кабинета)" }
   # --- зона 4 (slice-04-spec 5.5, 7.1): слои — каркас зоны 4 (blockout_zone4.gd, tools/render_patches.sh).
   #   gardengate_ajar: VP-ALLEY-1 снимается из сцены дома (та же улица; маркер PatchViewpoints в blockout_zone4.gd).
-  clock_20:      { when: { all: [ev.EV-AFTER-SUPPER, { not: gate.GT-P11 }, { not: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } }] },
+  clock_20:      { when: { any: [{ all: [ev.EV-AFTER-SUPPER, { not: gate.GT-P11 }, { not: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } }] },
+                                 { all: [ev.EV-ZONE8-ENTER, { not: gate.GT-P26 }, { not: ev.EV-ZONE8-END }] }] },
                    clock: { values: EV-AFTER-SUPPER.clock, shows: "20:00" }, note: "после ужина часы бьют восемь" }
-  clock_21:      { when: { all: [gate.GT-P11, { not: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } }] },
+  clock_21:      { when: { any: [{ all: [gate.GT-P11, { not: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01] } }] },
+                                 { all: [gate.GT-P26, { not: ev.EV-ZONE8-END }] }] },
                    clock: { values: GT-P11.clock, shows: "21:00" }, note: "оранжерея открыта" }
-  clock_22:      { when: { all: [solved.PZ-CASE-02, solved.PZ-MAZE-01, { not: ev.EV-ZONE6-ENTER }] }, clock: { values: EV-NIGHT1.clock, shows: "22:00" },
-                   note: "доска и лабиринт решены — Марта в холле" }
+  clock_22:      { when: { any: [{ all: [solved.PZ-CASE-02, solved.PZ-MAZE-01, { not: ev.EV-ZONE6-ENTER }] }, ev.EV-ZONE8-END] },
+                   clock: { values: EV-NIGHT1.clock, shows: "22:00" },
+                   note: "доска и лабиринт решены — Марта в холле; зона 8 — конец зоны (дверь детской, часы бьют десять)" }
   pantry_open:   { when: ev.EV-SUPPER, note: "VP-KIT-1: дверь кладовой открыта, маслёнка на полке у двери (пока не взята)" }
   orangery_open: { when: gate.GT-P11, note: "VP-LIV-1: дверь оранжереи открыта, в проёме — вид с VP-CONS-1; маслёнка и кочерга у двери" }
   orangery_lit:  { when: gate.GT-P11, note: "VP-GARD-1: лампа в оранжерее горит после GT-P11" }
@@ -52,3 +55,18 @@ patches:
   shed_weights_normal: { when: difficulty.normal, note: "VP-SHED-1: на полке тали ещё 2 груза — всего 5 (Н)" }
   shed_weights_hard:   { when: difficulty.hard, note: "VP-SHED-1: на полке тали ещё 3 груза — всего 6, крайний без насечек (С)" }
   frag_on_ida_desk: { when: ev.EV-FRAG-IDA, note: "VP-IDA-1: фрагмент (две кальки на латунном зажиме) на столе под лампой — кадр «Ночи 2»" }
+  # --- зона 8 (slice-08-spec v0.3, 5.3, 14.3 A4): слои — каркас зоны 8 (blockout_zone8.gd, tools/render_patches.sh).
+  #   Часы холла — clock_20/21/22 зоны 4 (условия выше дополнены зоной 8). Доктор в гостиной (doctor_liv) — фигура
+  #   npcs.yaml, не заплатка. Вечерние eve_<vp> (4.5) в каркасе пока нет. Цифры календаря, номера, счётчика, валика,
+  #   донцев шкатулок, ролика — слои по values (5.4), не заплатки.
+  sec_safe_open: { when: solved.PZ-SEC-02, note: "VP-SEC-1, cu_sec_safe: сейф Феликса открыт, письма вынуты, папка на полке (в spec — safe_open; это id сейфа кабинета зоны 2)" }
+  carbon_on_desk: { when: solved.PZ-SEC-01, note: "VP-SEC-1, cu_sec_desk: копирка из корзины лежит на столе под лампой" }
+  secret_plate_in_door: { when: gate.GT-P26, note: "VP-SEC-1, VP-STUDY-1/2: ключ-пластина остаётся в скважине смежной двери (spec 168, 416)" }
+  secdoor_open:  { when: gate.GT-P26, note: "VP-STUDY-1/2: смежная дверь в кабинет секретаря открыта до конца игры" }
+  terrace_shutters: { when: ev.EV-ZONE8-ENTER, note: "VP-STUDY-1/2: ставни террасной двери закрыты снаружи (вечер)" }
+  midnight_ring_up: { when: solved.PZ-STUDY-05, note: "VP-STUDY-1/2, cu_midnight_reading: кольцо-циферблат поднято за спиной совы, отсек открыт, перфокарта в щели" }
+  salon_door_open: { when: vp.VP-MUS-1, note: "VP-LIV-1: двойная дверь салона (П17) открыта после первого входа в салон" }
+  phono_crank:   { when: solved.PZ-MUS-01, note: "VP-MUS-1, cu_mus_phono: рукоять Иды в фонографе" }
+  cyl_1893_on:   { when: solved.PZ-MUS-02, note: "VP-MUS-1, cu_mus_phono: валик 1893 года на фонографе" }
+  pianola_drawer_open: { when: solved.PZ-MUS-03, note: "VP-MUS-1, cu_mus_pianola: ящик пианолы выдвинут" }
+  nursdoor_unlocked: { when: gate.GT-P28, note: "VP-GAL-1, cu_gal_nursdoor: ключ от детской в двери, щель темна" }

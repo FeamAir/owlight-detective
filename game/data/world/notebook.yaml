@@ -503,6 +503,39 @@ case_questions:
   - { id: q.tea,      when: { any: [line.DLG-STUDY-005, line.DLG-KIT-106] } }
   - { id: q.bell_who, when: line.DLG-KIT-004 }
   - { id: q.envelopes, when: solved.PZ-KIT-02 }      # owner notes v3 12 (writer: placeholder string)
+# engine: «Поля Клары» — заметки на полях (тексты зон: nb.margin.*): карандашная мысль на странице «Дело», когда when
+#   выполнено; порядок — порядок списка. Ни одна загадка, подсказка или цель на них не опирается. data_build: каждый
+#   ключ nb.margin.* из ui/strings*.yaml подключён здесь ровно один раз.
+margin_notes:
+  # зона 2 (slice-02-texts 9: дневник, вырезки, записка «Полночи», газета — только если записка уже прочитана, KIT-01, HALL-01)
+  - { text: nb.margin.diary,     when: has_doc.DOC-DIARY-1014 }
+  - { text: nb.margin.clips,     when: has_doc.DOC-CLIP-001 }
+  - { text: nb.margin.note,      when: has_doc.DOC-PATH-000 }
+  - { text: nb.margin.newspaper, when: [line.DLG-LIV-002, has_doc.DOC-PATH-000] }
+  - { text: nb.margin.wire,      when: solved.PZ-KIT-01 }
+  - { text: nb.margin.feather,   when: solved.PZ-HALL-01 }
+  # зона 3 (slice-03-texts)
+  - { text: nb.margin.feather2,  when: has_doc.DOC-PATH-002 }
+  - { text: nb.margin.plaques,   when: solved.PZ-GAL-01 }
+  - { text: nb.margin.iou,       when: solved.PZ-STUDY-04 }
+  # зона 4 (slice-04-texts 9.3; revisit: «движок не умеет» — теперь умеет)
+  - { text: nb.margin.doctor,    when: gate.GT-P23 }
+  - { text: nb.margin.notes,     when: solved.PZ-CONS-02 }
+  - { text: nb.margin.cuckoo,    when: solved.PZ-GAL-02 }
+  - { text: nb.margin.garden,    when: solved.PZ-CONS-03 }
+  # зона 5 (slice-05-texts 7.1)
+  - { text: nb.margin.workshop,  when: solved.PZ-WORK-01 }
+  - { text: nb.margin.feather4,  when: has_doc.DOC-PATH-004 }
+  - { text: nb.margin.seal,      when: solved.PZ-CHAP-03 }
+  # зона 6 (slice-06-texts)
+  - { text: nb.margin.feather3,  when: has_doc.DOC-PATH-003 }
+  - { text: nb.margin.letters,   when: solved.PZ-IDA-02 }
+  # зона 7 (slice-07-texts)
+  - { text: nb.margin.patent,    when: solved.PZ-ARCH-03 }
+  - { text: nb.margin.shed,      when: solved.PZ-PIER-03 }
+  # зона 8 (slice-08-texts): телеграмма — после SEC-03, номер вместо имени — после SEC-02 (вопрос к PASS-04, акт V)
+  - { text: nb.margin.safe_letters, when: solved.PZ-SEC-02 }
+  - { text: nb.margin.telegram,  when: solved.PZ-SEC-03 }
 # engine: «Что доказывает» of a clue card appears only after the player's own deduction (the puzzle / the board).
 clue_proves_after:
   CL-COAT-DRY: chapter.case01

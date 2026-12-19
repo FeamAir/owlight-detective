@@ -107,9 +107,9 @@ slice:
     - { id: midnight_ring_up, at: [VP-STUDY-1, VP-STUDY-2], after: solved.PZ-STUDY-05 }
     - { id: secdoor_open, at: [VP-STUDY-1, VP-STUDY-2], after: gate.GT-P26 }
     - { id: salon_door_open, at: VP-LIV-1, after: vp.VP-MUS-1 }
-    - { id: secret_plate_in_door, at: VP-SEC-1, after: gate.GT-P26 }
+    - { id: secret_plate_in_door, at: [VP-SEC-1, VP-STUDY-1, VP-STUDY-2], after: gate.GT-P26 }
     - { id: carbon_on_desk, at: VP-SEC-1, after: solved.PZ-SEC-01 }
-    - { id: safe_open, at: VP-SEC-1, after: solved.PZ-SEC-02 }
+    - { id: sec_safe_open, at: VP-SEC-1, after: solved.PZ-SEC-02 }   # spec safe_open — id сейфа зоны 2 (каркас)
     - { id: phono_crank, at: VP-MUS-1, after: solved.PZ-MUS-01 }
     - { id: cyl_1893_on, at: VP-MUS-1, after: solved.PZ-MUS-02 }
     - { id: pianola_drawer_open, at: VP-MUS-1, after: solved.PZ-MUS-03 }
