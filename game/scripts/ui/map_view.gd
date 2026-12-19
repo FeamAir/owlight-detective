@@ -14,6 +14,9 @@ signal place_selected(vp_id: String)
 const MARKER_R := 20.0
 const TOUCH_R := 56.0
 const TAP_SLOP := 24.0
+const LABEL_SIZES := [26, 23, 20, 18]    # place labels: the full size, then smaller on a crowded plan (В-5)
+const LABEL_PAD := 10.0
+const LABEL_GAP := 6.0
 
 var selected := ""               # place whose card / route is shown
 var show_card := true            # the card drawn on the map (the map panel shows it in its side column instead)
@@ -222,7 +225,7 @@ func _draw_ink() -> void:
 	var font := ThemeDB.fallback_font
 	var taken: Array = []          # label rects + marker boxes already used (labels must not cover each other)
 	# the compass in the corner (QA zone 5 r2 О-4: «Часовня · Вы здесь» went under it)
-	taken.append(Rect2(Vector2(r.end.x - 70.0, r.position.y + 70.0) - Vector2(62, 82), Vector2(124, 144)))
+	taken.append(compass_rect(r))
 	_draw_closed_chapel(r)
 	for vp_id in kn:
 		var mp := marker_pos(vp_id)
@@ -247,15 +250,21 @@ func _draw_ink() -> void:
 				var a0 := TAU * i / 12.0
 				c.draw_arc(p, MARKER_R, a0, a0 + TAU / 24.0, 4, UiKit.INK, 3.0)
 			c.draw_string(font, p + Vector2(-8, 10), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UiKit.INK)
+	# the labels (QA zone 8 r1 В-5): «you are here» first, then visited, then «?»; they may leave the image onto the
+	# paper beside it, and shrink a step when the plan is crowded — never over each other, a marker or the compass
+	var items: Array = []
+	for vp_id in kn:
 		var text := Game.t("vp." + vp_id)
-		if is_cur:
+		if vp_id == cur:
 			text += " · " + Game.t("map.you_are_here")
-		var fs := 26
-		var sz := Vector2(font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 20.0, fs + 12.0)
-		var rect := _label_rect(p, sz, r, taken)
-		taken.append(rect)
-		c.draw_rect(rect, Color(UiKit.LAKE_DUSK, 0.88 if visited(vp_id) else 0.6))
-		c.draw_string(font, rect.position + Vector2(10, fs + 2), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UiKit.IVORY if visited(vp_id) else UiKit.FOG.lightened(0.2))
+		items.append({"id": vp_id, "p": marker_pos(vp_id), "text": text, "rank": 0 if vp_id == cur else (1 if visited(vp_id) else 2)})
+	for lb: Dictionary in layout_labels(items, label_bounds(), taken, font):
+		var rect: Rect2 = lb["rect"]
+		var fs: int = lb["fs"]
+		var seen := visited(str(lb["id"]))
+		c.draw_rect(rect, Color(UiKit.LAKE_DUSK, 0.88 if seen else 0.6))
+		c.draw_string(font, rect.position + Vector2(LABEL_PAD, fs + 2), str(lb["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
+			UiKit.IVORY if seen else UiKit.FOG.lightened(0.2))
 	# step numbers on the route (over the labels)
 	for i in range(1, rt.size()):
 		var sp := marker_pos(str(rt[i]))
@@ -335,36 +344,94 @@ func _draw_card(r: Rect2) -> void:
 		c.draw_multiline_string(font, box.position + Vector2(16, 76), str(lines[1]), HORIZONTAL_ALIGNMENT_LEFT, w - 32.0, fs, -1, UiKit.INK)
 
 
-## First free place for a label: right, left, above, below the marker (inside the image if possible).
-func _label_rect(p: Vector2, sz: Vector2, bounds: Rect2, taken: Array) -> Rect2:
-	var cands := [
-		Rect2(p + Vector2(MARKER_R + 8.0, -sz.y * 0.5), sz),
-		Rect2(p + Vector2(-MARKER_R - 8.0 - sz.x, -sz.y * 0.5), sz),
-		Rect2(p + Vector2(-sz.x * 0.5, -MARKER_R - 6.0 - sz.y), sz),
-		Rect2(p + Vector2(-sz.x * 0.5, MARKER_R + 6.0), sz),
-		# r5 (QA №28): marks close together — further up / down, at the sides
-		Rect2(p + Vector2(-MARKER_R - 8.0 - sz.x, -MARKER_R - 10.0 - sz.y), sz),
-		Rect2(p + Vector2(-MARKER_R - 8.0 - sz.x, MARKER_R + 10.0), sz),
-		Rect2(p + Vector2(MARKER_R + 8.0, -MARKER_R - 10.0 - sz.y), sz),
-		Rect2(p + Vector2(MARKER_R + 8.0, MARKER_R + 10.0), sz),
-		Rect2(p + Vector2(-sz.x * 0.5, -MARKER_R - 20.0 - sz.y * 2.0), sz),
+## Where the compass sits (top right of the image), as a box labels keep out of.
+static func compass_rect(r: Rect2) -> Rect2:
+	return Rect2(Vector2(r.end.x - 70.0, r.position.y + 70.0) - Vector2(62, 82), Vector2(124, 144))
+
+
+## Labels may use the whole control (the paper around the image), a little inside its edge.
+func label_bounds() -> Rect2:
+	return Rect2(Vector2.ZERO, size).grow(-4.0)
+
+
+## Lays out the place labels (QA zone 8 r1 В-5: on the crowded first floor «Музыкальный салон» went under the
+## compass and «Библиотека» over «Гостиная»). items: [{id, p (marker), text, rank}] — lower rank placed first.
+## Each label takes the first free spot round its marker at the full size, else at a smaller size; a spot is free
+## when it is inside `bounds` and keeps LABEL_GAP from every label, marker and box in `taken` (appended to).
+## Returns [{id, text, rect, fs}]; a label that finds no free spot at all takes the least covered one.
+static func layout_labels(items: Array, bounds: Rect2, taken: Array, font: Font) -> Array:
+	var order := items.duplicate()
+	order.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return int(a["rank"]) < int(b["rank"]) if int(a["rank"]) != int(b["rank"]) else str(a["id"]) < str(b["id"]))
+	var out: Array = []
+	for it: Dictionary in order:
+		var p: Vector2 = it["p"]
+		var best := Rect2()
+		var best_fs := LABEL_SIZES[-1]
+		var best_cost := INF
+		for fs: int in LABEL_SIZES:
+			var sz := Vector2(font.get_string_size(str(it["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + LABEL_PAD * 2.0, fs + 12.0)
+			for cand: Rect2 in _label_spots(p, sz, bounds):
+				var cost := _label_cost(cand, p, bounds, taken)
+				if cost < best_cost:
+					best_cost = cost
+					best = cand
+					best_fs = fs
+				if cost == 0.0:
+					break
+			if best_cost == 0.0:
+				break
+		taken.append(best)
+		out.append({"id": it["id"], "text": it["text"], "rect": best, "fs": best_fs})
+	return out
+
+
+## Spots round a marker, nearest first: right, left, above, below, the corners, then further out; each also pulled
+## inside the bounds when it sticks out.
+static func _label_spots(p: Vector2, sz: Vector2, bounds: Rect2) -> Array:
+	var m := MARKER_R
+	var raw := [
+		Rect2(p + Vector2(m + 8.0, -sz.y * 0.5), sz),
+		Rect2(p + Vector2(-m - 8.0 - sz.x, -sz.y * 0.5), sz),
+		Rect2(p + Vector2(-sz.x * 0.5, -m - 6.0 - sz.y), sz),
+		Rect2(p + Vector2(-sz.x * 0.5, m + 6.0), sz),
+		Rect2(p + Vector2(-m - 8.0 - sz.x, -m - 10.0 - sz.y), sz),
+		Rect2(p + Vector2(-m - 8.0 - sz.x, m + 10.0), sz),
+		Rect2(p + Vector2(m + 8.0, -m - 10.0 - sz.y), sz),
+		Rect2(p + Vector2(m + 8.0, m + 10.0), sz),
+		Rect2(p + Vector2(m + 8.0, -sz.y * 1.5 - 4.0), sz),
+		Rect2(p + Vector2(m + 8.0, sz.y * 0.5 + 4.0), sz),
+		Rect2(p + Vector2(-m - 8.0 - sz.x, -sz.y * 1.5 - 4.0), sz),
+		Rect2(p + Vector2(-m - 8.0 - sz.x, sz.y * 0.5 + 4.0), sz),
+		Rect2(p + Vector2(-sz.x * 0.5, -m - 20.0 - sz.y * 2.0), sz),
+		Rect2(p + Vector2(-sz.x * 0.5, m + 20.0 + sz.y), sz),
 	]
-	var best: Rect2 = cands[0]
-	var best_cost := INF
-	for cand: Rect2 in cands:
-		var cost := 0.0 if bounds.encloses(cand) else 1e6
-		for t: Rect2 in taken:
-			if t.has_point(p):
-				continue                              # its own marker
-			var g := cand.grow(10.0)                  # a clear gap between labels, not just «not overlapping»
-			if g.intersects(t):
-				cost += g.intersection(t).get_area() + 1000.0
-		if cost == 0.0:
-			return cand
-		if cost < best_cost:
-			best_cost = cost
-			best = cand
-	return best
+	for k in [-2.5, 1.5]:                        # two rows further up / down at the sides, then a step further out
+		raw.append(Rect2(p + Vector2(m + 8.0, sz.y * k - 4.0 * signf(k)), sz))
+		raw.append(Rect2(p + Vector2(-m - 8.0 - sz.x, sz.y * k - 4.0 * signf(k)), sz))
+	for dx in [m * 2.0 + 16.0, -m * 2.0 - 16.0 - sz.x]:
+		for k in [-0.5, -1.5, 0.5]:
+			raw.append(Rect2(p + Vector2(dx, sz.y * k), sz))
+	var out: Array = []
+	for c: Rect2 in raw:
+		out.append(c)
+		var cl := Rect2(c.position.clamp(bounds.position, bounds.end - c.size), c.size)
+		if cl != c:
+			out.append(cl)
+	return out
+
+
+static func _label_cost(cand: Rect2, p: Vector2, bounds: Rect2, taken: Array) -> float:
+	var cost := 0.0 if bounds.encloses(cand) else 1e6
+	var g := cand.grow(LABEL_GAP)                 # a clear gap between labels, not just «not overlapping»
+	for t: Rect2 in taken:
+		if t.has_point(p):
+			if t.intersects(cand):                # its own marker: beside it, not over it
+				cost += t.intersection(cand).get_area() + 1000.0
+			continue
+		if g.intersects(t):
+			cost += g.intersection(t).get_area() + 1000.0
+	return cost
 
 
 ## Visited viewpoint under a point (tests), "" if none.

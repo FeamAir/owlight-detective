@@ -546,3 +546,50 @@ func test_terrace_door_from_both_study_points() -> void:
 	var tw := data.hotspot("HS-STUDY-TERRACE-1")
 	check(str(tw.get("anchor", "")) == "HS-STUDY-TERRACE", "the twin names the scene's anchor")
 	eq([float(tw["pos"]["yaw"]), float(tw["pos"]["pitch"])], [132.6, -6.2], "the twin sits on the VP-STUDY-1 door anchor")
+
+
+## QA zone 8 r1 В-5: on the phone (map panel ≈ 940 × 600 at 1600 × 720) every place label of every sheet is
+## readable — inside the map control, clear of the other labels, the other markers and the compass — with every
+## place visited and each in turn «you are here», in RU and EN.
+func test_map_labels_do_not_overlap() -> void:
+	var view := Vector2(940, 600)
+	var font := ThemeDB.fallback_font
+	var md := data.map_data()
+	var pages: Array = [md]
+	for k in md.get("pages", {}):
+		pages.append(md["pages"][k])
+	for pg: Dictionary in pages:
+		var vps := {}                     # the places of this sheet (the grounds sheet also lists the house ones)
+		for id in pg.get("viewpoints", {}):
+			if str(data.map_page_of(id).get("page", "")) == str(pg.get("page", "")):
+				vps[id] = pg["viewpoints"][id]
+		if vps.is_empty():
+			continue
+		var ts := Vector2(float(pg["size_px"][0]), float(pg["size_px"][1]))
+		var k := minf(view.x / ts.x, view.y / ts.y)
+		var r := Rect2((view - ts * k) * 0.5, ts * k)
+		var bounds := Rect2(Vector2.ZERO, view).grow(-4.0)
+		for lang in ["ru", "en"]:
+			for cur in vps:
+				var taken: Array = [MapView.compass_rect(r)]
+				var markers := {}
+				var items: Array = []
+				for id in vps:
+					var p := r.position + Vector2(float(vps[id]["u"]), float(vps[id]["v"])) * r.size
+					markers[id] = Rect2(p - Vector2(MapView.MARKER_R, MapView.MARKER_R), Vector2(MapView.MARKER_R, MapView.MARKER_R) * 2.0)
+					taken.append(markers[id])
+					var text := data.ui("vp." + str(id), lang)
+					if id == cur:
+						text += " · " + data.ui("map.you_are_here", lang)
+					items.append({"id": id, "p": p, "text": text, "rank": 0 if id == cur else 1})
+				var out := MapView.layout_labels(items, bounds, taken, font)
+				var where := "%s, %s, here %s" % [str(pg.get("page", "grounds")), lang, cur]
+				for i in out.size():
+					var a: Rect2 = out[i]["rect"]
+					check(bounds.encloses(a), "%s: label %s inside the map" % [where, out[i]["id"]])
+					check(not a.intersects(MapView.compass_rect(r)), "%s: label %s clear of the compass" % [where, out[i]["id"]])
+					for id in markers:
+						if id != out[i]["id"]:
+							check(not a.intersects(markers[id]), "%s: label %s clear of marker %s" % [where, out[i]["id"], id])
+					for j in range(i + 1, out.size()):
+						check(not a.intersects(out[j]["rect"]), "%s: labels %s and %s apart" % [where, out[i]["id"], out[j]["id"]])
