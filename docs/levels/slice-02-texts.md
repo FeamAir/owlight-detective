@@ -672,7 +672,6 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | q.bell_who | после `KIT-004` | Кто звонил Марте в 20:50? | Who rang for Martha at 20:50? | акт V |
 | q.prints.note | `Q-PRINTS`, когда спрошены Марта, Вероника, Феликс | Никто не признаётся. | Nobody owns up. | |
 | fact.felix.left | «Люди → Феликс», `KIT-044` | В 19:45 надел пальто: в город, телеграмма нотариусу, назад последним автобусом (Марта) | At 19:45 put on his coat: to town, telegram to the notary, back on the last bus (Martha) | |
-| fact.felix.back | «Люди → Феликс», `BILJ-031` (акт V) | Около 23:30 заглянул к Юлиану мокрый: «только что с автобуса» (Юлиан) | About 23:30 looked in on Julian, soaked: 'just off the bus' (Julian) | |
 | fact.martha.bell | «Люди → Марта», `KIT-001/002` | В 20:50 ушла на звонок из гостиной — там никого | At 20:50 went to answer a bell from the drawing room — nobody there | |
 | fact.tea_at_21 | «Люди → Марта», `KIT-002` | В 21:00 Марта отнесла чай в кабинет | At 21:00 Martha took the tea to the study | ID — values `versions_def.JULIAN.true_trap` (было `fact.martha.tea`) |
 | fact.tarn.dinner | «Люди → Тарн», `KIT-040` | За ужином: «исправлю старую несправедливость», нотариус 17-го | At dinner: 'I'll put an old wrong right', notary on the 17th | |
