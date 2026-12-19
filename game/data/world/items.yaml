@@ -79,3 +79,10 @@ items:
       inspect: { asset: item_lantern, sides: 2 } }                                  # Ида (EV-LANTERN) → детская; акт V
   - { id: IT-FEATHER-5, name_key: item.feather5, desc_key: item.feather5.desc, inspect: { asset: item_feather5, sides: 2 },
       removable: false }                              # F5, слот «Совиный путь» (NURS-01)
+  # --- зона 10 (slice-10-spec v0.3, 2.1, 6.6, 6.8). Иконки — из 3D-моделей каркаса зоны 10 (программист 2)
+  - { id: IT-CELLAR-KEY, name_key: item.cellar_key, desc_key: item.cellar_key.desc,
+      inspect: { asset: item_cellar_key, sides: 2 } }                              # Марта (утренняя сцена) → П24, не тратится
+  - { id: IT-FLOUR, name_key: item.flour, desc_key: item.flour.desc, inspect: { asset: item_flour, sides: 1 },
+      consumed_by: [PZ-CEL-01] }                      # горсть из мешка в кладовой; новая — касанием кладовой (3.3)
+  - { id: IT-FEATHER-6, name_key: item.feather6, desc_key: item.feather6.desc, inspect: { asset: item_feather6, sides: 2 },
+      removable: false }                              # F6, слот «Совиный путь» (BOIL-01)

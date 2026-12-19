@@ -2427,5 +2427,301 @@ nodes:
     requires: { all_of: [EV-NIGHT2-CALL] }
     trigger: { npc: MARTHA, dialog: END9 }
     nav: { area: [HINT-NAV-G41-A1] }
+  # ================================================================== ЗОНА 10 «Утро дня 3: погреб, котельная, вход в ходы»
+  # docs/levels/slice-10-spec.md v0.3, 3 и 11.2. engine: zone: 10 — граф зоны 10 проверяет tools/zone10_data.py (обе
+  #   ветки Ф-V-1: «погреб» CEL-01 → CEL-03 и «кабинет» BIL-03 → STUDY-06). Экраны — Zone10PuzzleScreen
+  #   (scripts/puzzles/zone10_puzzle_screen.gd), режим = screen. CEL-05 — авто у двери (Zone10.boiler_door), GT-P24 —
+  #   ключ Марты у двери погреба (hotspots.yaml HS-KIT-CELLAR, kind door). Конец — Марта на кухне (END10) после обеда.
+  - id: EV-ZONE10-ENTER
+    zone: 10
+    kind: event
+    location: LOC-KIT
+    requires: { all_of: [EV-ZONE9-END] }
+    trigger: { after: EV-ZONE9-END }
+    unlocks: [CL-FRAG-STOLEN, CL-BREAD, DOC-KITCHEN-LAUNDRY, CL-LAUNDRY, IT-CELLAR-KEY, Q-GREASE]
+    nav: { area: [HINT-NAV-Z10-A1] }
+  - id: PZ-CEL-02
+    zone: 10
+    kind: puzzle
+    type: T08
+    screen: night_search
+    location: LOC-CELLAR
+    hotspot: HS-CEL-FLOOR
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-P24] }
+    unlocks: [CL-CRUMBS]
+    on_solved_line: DLG-CEL-015
+    logic_line: LOGIC-CEL-02
+    feedback_mode: { easy: line_only, normal: line, hard: line }
+    feedback_rules: [ { when: guess, easy: null, normal: FB-CEL02-GUESS, hard: FB-CEL02-GUESS } ]
+    nav:
+      area: [HINT-NAV-CEL02-A1]
+      precise: [HINT-NAV-CEL02-P1]
+  - id: PZ-CEL-04
+    zone: 10
+    kind: puzzle
+    type: T18
+    screen: gauges
+    location: LOC-CELLAR
+    hotspot: HS-CEL-GAUGES
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-P24] }
+    unlocks: []                           # затвор свободен (CL-GAUGES-OK spec 8.1 — служебная, без карточки) → CEL-05
+    logic_line: LOGIC-CEL-04
+    feedback_mode: { easy: line_only, normal: line, hard: line }
+    feedback_rules: [ { when: reset, easy: null, normal: FB-CEL04-RESET, hard: FB-CEL04-RESET } ]
+    nav:
+      area: [HINT-NAV-CEL04-A1]
+      precise: [HINT-NAV-CEL04-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CEL04-1, tag: clean }
+        - { line: REACT-CEL04-2, tag: story }
+        - { line: REACT-CEL04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # ключ-вентиль: касание двери после CEL-04 — авто (Zone10.boiler_door), как ключи П26 / П28
+  - id: PZ-CEL-05
+    zone: 10
+    kind: puzzle
+    type: T06
+    screen: valve_key
+    location: LOC-CELLAR
+    hotspot: HS-CEL-DOOR
+    rating: 1
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [PZ-CEL-04], items: [IT-VALVE-KEY] }
+    unlocks: [GT-P31]
+    on_solved_line: DLG-CEL-032
+    nav:
+      area: [HINT-NAV-CEL05-A1]
+      missing: HINT-NAV-CEL05-M-VALVE
+  - id: PZ-BOIL-03
+    zone: 10
+    kind: puzzle
+    type: T03
+    screen: tracings
+    location: LOC-BOILER
+    hotspot: HS-BOIL-SCHEME
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-P31] }
+    unlocks: [CL-STEAM-ROUTE, SNAP-BOIL-ROUTE]
+    on_solved_line: DLG-BOIL-021
+    logic_line: LOGIC-BOIL-03
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
+    nav:
+      area: [HINT-NAV-BOIL03-A1]
+      precise: [HINT-NAV-BOIL03-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BOIL03-1, tag: clean }
+        - { line: REACT-BOIL03-2, tag: story }
+        - { line: REACT-BOIL03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-BOIL-02
+    zone: 10
+    kind: puzzle
+    type: T17
+    screen: steam_pipes
+    location: LOC-BOILER
+    hotspot: HS-BOIL-PIPES
+    rating: 5
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [PZ-BOIL-03], clues: [CL-STEAM-ROUTE] }
+    sources: [CL-STEAM-ROUTE, SNAP-BOIL-ROUTE]
+    unlocks: [CL-STEAM-SET]
+    on_solved_line: DLG-BOIL-022
+    logic_line: LOGIC-BOIL-02
+    feedback_mode: { easy: line_only, normal: line, hard: line }
+    feedback_rules: [ { when: leak, easy: null, normal: FB-BOIL02-N, hard: FB-BOIL02-N } ]
+    nav:
+      area: [HINT-NAV-BOIL02-A1]
+      precise: [HINT-NAV-BOIL02-P1]
+      missing: HINT-NAV-BOIL02-M-ROUTE
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BOIL02-1, tag: clean }
+        - { line: REACT-BOIL02-2, tag: story }
+        - { line: REACT-BOIL02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-BOIL-01
+    zone: 10
+    kind: puzzle
+    type: T04
+    screen: gear_panel
+    location: LOC-BOILER
+    hotspot: HS-BOIL-PANEL
+    rating: 5
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [PZ-BOIL-02] }
+    unlocks: [IT-FEATHER-6, CL-PATH-F6]
+    on_solved_line: DLG-BOIL-011
+    logic_line: LOGIC-BOIL-01
+    logic_line_more: { normal: LOGIC-BOIL01-DIR, hard: LOGIC-BOIL01-DIR }   # следом за LOGIC-BOIL-01 (6.6, v0.2)
+    feedback_mode: { easy: line, normal: line, hard: line }
+    # проверка — tools/zone10_data.py boil01_eval / Zone10Puzzles.boil01_eval: обе цепочки → jam; вторая → wrong_dir;
+    #   остальное (лишнее колесо, перемычка не сходится, рычаг на «дом») → wrong (Л — wrong_easy)
+    feedback_rules:
+      - { when: jam, easy: FB-BOIL01-JAM, normal: FB-BOIL01-JAM, hard: FB-BOIL01-JAM }
+      - { when: wrong_dir, easy: FB-BOIL01-DIR, normal: FB-BOIL01-DIR, hard: FB-BOIL01-DIR }
+      - { when: wrong_easy, easy: FB-BOIL01-E, normal: FB-BOIL01-N, hard: FB-BOIL01-N }
+      - { when: wrong, easy: FB-BOIL01-E, normal: FB-BOIL01-N, hard: FB-BOIL01-N }
+    nav:
+      area: [HINT-NAV-BOIL01-A1]
+      precise: [HINT-NAV-BOIL01-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BOIL01-1, tag: clean }
+        - { line: REACT-BOIL01-2, tag: story }
+        - { line: REACT-BOIL01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # Ф-V-2 (закрывается в зоне 11: BOIL-04 или PASS-02) — в зоне 10 необязательно
+  - id: PZ-BOIL-04
+    zone: 10
+    kind: puzzle
+    type: T07
+    screen: burnt_plans
+    location: LOC-BOILER
+    hotspot: HS-BOIL-FIREBOX
+    rating: 4
+    mandatory: false
+    fork: F-V-2
+    loc_class: C
+    requires: { all_of: [GT-P31] }
+    unlocks: [CL-FELIX-PLAN, SNAP-PLANS-BURNT]
+    on_solved_line: DLG-BOIL-030
+    logic_line: LOGIC-BOIL-04
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
+    nav: { area: [HINT-NAV-BOIL04-A1] }
+  # Ф-V-1 «Вход в ходы», ветка «погреб»: мука → сквозняк → рукояти (П33)
+  - id: PZ-CEL-01
+    zone: 10
+    kind: puzzle
+    type: T06
+    screen: flour
+    location: LOC-CELLAR
+    hotspot: HS-CEL-RACKS
+    rating: 2
+    mandatory: false
+    fork: F-V-1
+    loc_class: A
+    requires: { all_of: [GT-P24], items: [IT-FLOUR] }
+    unlocks: [CL-DRAFT]
+    on_solved_line: DLG-CEL-041
+    logic_line: LOGIC-CEL-01
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
+    nav:
+      area: [HINT-NAV-CEL01-A1]
+      precise: [HINT-NAV-CEL01-P1]
+      missing: HINT-NAV-CEL01-M-FLOUR
+  - id: PZ-CEL-03
+    zone: 10
+    kind: puzzle
+    type: T11
+    screen: rack_handles
+    location: LOC-CELLAR
+    hotspot: HS-CEL-RACKS
+    rating: 4
+    mandatory: false
+    fork: F-V-1
+    loc_class: A
+    requires: { all_of: [PZ-CEL-01, PZ-NURS-02], clues: [CL-DRAFT] }   # SNAP-DOLL-CELLAR — из NURS-02 (зона 9)
+    sources: [SNAP-DOLL-CELLAR]
+    unlocks: [GT-P33, Q-PASSAGE]
+    on_solved_line: DLG-CEL-050
+    logic_line: LOGIC-CEL-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: DLG-CEL-051, normal: FB-CEL03-N, hard: FB-CEL03-N } ]
+    nav:
+      area: [HINT-NAV-CEL03-A1]
+      missing: HINT-NAV-CEL03-M-DOLL
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CEL03-1, tag: clean }
+        - { line: REACT-CEL03-2, tag: story }
+        - { line: REACT-CEL03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # Ф-V-1, ветка «кабинет»: разговор с Юлианом (тема JUL10.night → экран слотов) → шкаф-дверь (П32)
+  - id: PZ-BIL-03
+    zone: 10
+    kind: puzzle
+    type: T20
+    screen: julian_slots
+    location: LOC-BIL
+    rating: 3
+    mandatory: false
+    fork: F-V-1
+    loc_class: B
+    requires: { all_of: [EV-ZONE10-ENTER], clues: [CL-PHONE-NIGHT, CL-GATE-2310] }
+    sources: [CL-PHONE-NIGHT, CL-GATE-2310]
+    unlocks: [CL-JULIAN-SHELF, CL-FELIX-2330]
+    on_solved_line: DLG-JUL10-020
+    logic_line: LOGIC-BIL-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-BIL03-E, normal: FB-BIL03-N, hard: FB-BIL03-N } ]
+    nav:
+      area: [HINT-NAV-BIL03-A1]
+      precise: [HINT-NAV-BIL03-P1]
+  - id: PZ-STUDY-06
+    zone: 10
+    kind: puzzle
+    type: T04
+    screen: bookcase_hooks
+    location: LOC-STUDY
+    hotspot: HS-STUDY-BOOKCASE
+    rating: 3
+    mandatory: false
+    fork: F-V-1
+    loc_class: A
+    requires: { all_of: [PZ-BIL-03], clues: [CL-JULIAN-SHELF] }
+    sources: [DOC-KITCHEN-LAUNDRY, CL-LAUNDRY]
+    unlocks: [GT-P32, Q-PASSAGE]
+    on_solved_line: DLG-STUDY-060
+    logic_line: LOGIC-STUDY-06
+    logic_line_by_level: { easy: LOGIC-STUDY-06-E }
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-STUDY06-E, normal: FB-STUDY06-N, hard: FB-STUDY06-N } ]
+    nav:
+      area: [HINT-NAV-STUDY06-A1]
+      precise: [HINT-NAV-STUDY06-P1]
+      missing: HINT-NAV-STUDY06-M-LAUNDRY
+    on_solved_flow:
+      reactions:
+        - { line: REACT-STUDY06-1, tag: clean }
+        - { line: REACT-STUDY06-2, tag: story }
+        - { line: REACT-STUDY06-3, tag: after_errors, levels: [normal, hard] }
+        - { line: REACT-STUDY06-3E, tag: after_errors, levels: [easy] }
+      show_logic: true
+      goal_toast: true
+  # обед (slice_10.yaml lunch): F6, крошки и вход в ходы — часы бьют час, колокольчик Марты сверху (Zone10.after_solved)
+  - id: EV-Z10-LUNCH
+    zone: 10
+    kind: event
+    location: LOC-KIT
+    requires: { all_of: [PZ-BOIL-01, PZ-CEL-02], any_of: [[GT-P33], [GT-P32]] }
+    trigger: { after: [PZ-BOIL-01, PZ-CEL-02] }
+    unlocks: []
+    nav: { area: [HINT-NAV-G45-A1] }
+  # конец (slice_10.yaml end): Марта на кухне (END10, «Садитесь») → мысль Клары → «Конец зоны 10»
+  - id: EV-ZONE10-END
+    zone: 10
+    kind: event
+    location: LOC-KIT
+    requires: { all_of: [EV-Z10-LUNCH] }
+    trigger: { npc: MARTHA, dialog: END10 }
+    nav: { area: [HINT-NAV-G46-A1] }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

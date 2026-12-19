@@ -68,6 +68,11 @@ func _draw_pic() -> void:
 		_owl.redraw()
 		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
+	if Zone10Snaps.handles(snap_id):
+		# zone 10: the boiler-room scheme with the tracings, the burnt plans — drawn from the values
+		Zone10Snaps.draw(_pic, Game.data, snap_id, Game.state.difficulty, r)
+		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	if Zone9Snaps.handles(snap_id):
 		# zone 9: the plan with the passages of the doll's house, the rack of its cellar — drawn from the values
 		Zone9Snaps.draw(_pic, Game.data, snap_id, Game.state.difficulty, r, Game.t("compass.N").substr(0, 1).to_upper())

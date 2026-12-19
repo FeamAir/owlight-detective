@@ -120,7 +120,7 @@ viewpoints:
     interior: true
     exits:
       - { to: VP-ALLEY-1, yaw: 180, pitch: -24, icon: outdoor, label_key: exit.outside,
-          closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-HALL-Z8-DOOR } }   # zone 8 (slice-08-spec 1.3): Martha locked it for the night
+          closed: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, line: DLG-HALL-Z8-DOOR } }   # zone 8 (slice-08-spec 1.3): Martha locked it for the night; zone 10 — day again (slice-10-spec 4.4)
       - { to: VP-LIV-1, yaw: 321.2, pitch: -24.2, icon: door, label_key: exit.to_living }
       - { to: VP-DIN-1, yaw: 273.8, pitch: -24.2, icon: door, label_key: exit.to_dining }
       - { to: VP-CORR-1, yaw: 100.1, pitch: -24.2, icon: door, label_key: exit.to_corr, bend: true }
@@ -193,6 +193,9 @@ viewpoints:
     interior: true
     exits:
       - { to: VP-DIN-1, yaw: 125, pitch: -24, icon: door, label_key: exit.to_dining }
+      # zone 10 (slice-10-spec 4.3): after П24 the cellar door is a plain exit (until then — HS-KIT-CELLAR, the key)
+      - { to: VP-CEL-1, yaw: 58.9, pitch: -24, icon: stairs, label_key: exit.to_cellar, gate: GT-P24, bend: true,
+          only_if: { flag: gate.GT-P24 } }
     hotspots: [HS-KIT-BELLBOARD, HS-KIT-LEDGER, HS-KIT-NOTICES, HS-KIT-TEAPOT, HS-KIT-SPICES, HS-KIT-PANTRY, HS-KIT-CELLAR]
   # ---------------------------------------------------------------- зона 3 (slice-03-spec v0.3, 4.2–4.3, 5.1–5.4)
   # Каркас без росписи (шаг 2 решения 55). Вечер дня 1: дневная роспись, лампы горят (библия 7.3).
@@ -226,12 +229,13 @@ viewpoints:
       - { to: VP-IDA-1, yaw: 139.2, pitch: -24.2, icon: door, label_key: exit.to_ida, gate: GT-P25, bend: true, mark: { dyaw: 0, dpitch: 11 },
           only_if: { flag: gate.GT-P25 },
           closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-IDADOOR-Z8,
-                    line_when: [ { when: ev.EV-LANTERN, line: DLG-IDADOOR-Z9 } ] } }
+                    line_when: [ { when: ev.EV-ZONE10-ENTER, line: DLG-IDADOOR-Z10 },   # zone 10: Ida locks it now
+                                 { when: ev.EV-LANTERN, line: DLG-IDADOOR-Z9 } ] } }
       # zone 9 (slice-09-spec 4.3): before EV-LANTERN the tap on this mark is the knock (Zone9.lantern, explore_screen)
       # zone 7 (slice-07-spec 4.3, 6.5): after ARCH-01 the hatch ladder is down (layer hatch_open) — up to the archive
       - { to: VP-ARCH-1, yaw: 85, pitch: -24.2, icon: stairs, label_key: exit.to_archive, gate: GT-P30, bend: true,
           only_if: { flag: gate.GT-P30 },
-          closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-GAL-Z8-HATCH } }
+          closed: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, line: DLG-GAL-Z8-HATCH } }   # zone 10: day (4.3)
       # zone 9 (slice-09-spec 4.3): after the first entry with the lantern the nursery door stays open — a plain exit
       - { to: VP-NURS-1, yaw: 219.5, pitch: -24.2, icon: door, label_key: exit.to_nursery, bend: true,
           only_if: { flag: vp.VP-NURS-1 } }
@@ -447,3 +451,27 @@ viewpoints:
     exits:
       - { to: VP-NURS-1, yaw: 270.1, pitch: -24.2, icon: door, label_key: exit.to_nursery_from_boud, bend: true }
     hotspots: [HS-BOUD-SECRETAIRE, HS-BOUD-BOX, HS-BOUD-VERDOOR]
+  # ---------------------------------------------------------------- зона 10 (slice-10-spec v0.3, 4.1–4.3, 5.1–5.2)
+  # Каркас — программист 2 (погреб под кухней, котельная к востоку; лист «Подвал»). Одно состояние, лампы (4.4).
+  #   yaw = азимут spec − heading (CEL-1 смотрит на запад 270°, BOIL-1 — на восток 90°); render_panos.sh перепишет
+  #   углы из каркаса. Дверь котельной — HS-CEL-DOOR (ключ-вентиль, CEL-05), после П31 — метка перехода.
+  - id: VP-CEL-1
+    location: LOC-CELLAR
+    panorama: pan_cel_1
+    entry_yaw: 0
+    entry_from: {VP-KIT-1: {yaw: 0}, VP-BOIL-1: {yaw: 180}}
+    interior: true
+    exits:
+      - { to: VP-KIT-1, yaw: 112, pitch: -6, icon: stairs, label_key: exit.to_kitchen_up }
+      - { to: VP-BOIL-1, yaw: 180, pitch: -24.2, icon: door, label_key: exit.to_boiler, gate: GT-P31, bend: true,
+          only_if: { flag: gate.GT-P31 } }   # до П31 на этом месте — HS-CEL-DOOR (DLG-CEL-030/031)
+    hotspots: [HS-CEL-GAUGES, HS-CEL-DOOR, HS-CEL-RACKS, HS-CEL-FLOOR, HS-CEL-WIRE]
+  - id: VP-BOIL-1
+    location: LOC-BOILER
+    panorama: pan_boil_1
+    entry_yaw: 0
+    entry_from: {VP-CEL-1: {yaw: 0}}
+    interior: true
+    exits:
+      - { to: VP-CEL-1, yaw: 180, pitch: -24.2, icon: door, label_key: exit.to_cellar, bend: true }
+    hotspots: [HS-BOIL-PANEL, HS-BOIL-FIREBOX, HS-BOIL-SCHEME, HS-BOIL-PIPES]

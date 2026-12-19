@@ -77,6 +77,10 @@ npcs:
       # зона 8 (slice-08-spec 7.1): после ужина — на кухне до конца зоны (темы night, felix — необязательны)
       # зона 9 (slice-09-spec 7.1): до 23:00 — на кухне (прежние темы); EV-NIGHT2-CALL — в холле с лампой (END9:
       #   «Гашу лампы внизу…» → «Ночь 2» → «Конец зоны 9»)
+      # зона 10 (slice-10-spec 7.1, 7.3): утро дня 3 — на кухне (сцена с бельём — Zone10.morning, без выбора; потом
+      #   прежние темы + MARTHA10.*); после колокольчика (EV-Z10-LUNCH) — там же, «Садитесь» (END10 → конец зоны)
+      - { id: kitchen_end10, anchor: NPC-KIT-MARTHA, dialog: END10, when: ev.EV-Z10-LUNCH }
+      - { id: kitchen10, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-ZONE10-ENTER }
       - { id: hall9, anchor: NPC-HALL-MARTHA, dialog: END9, when: ev.EV-NIGHT2-CALL }
       - { id: kitchen8, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-ZONE8-ENTER }
       - { id: gal7, anchor: NPC-GAL-MARTHA-BELL, dialog: SUPPER2, when: [ev.EV-FRAG-IDA, solved.PZ-PIER-03] }
@@ -146,6 +150,9 @@ npcs:
     speaker: JULIAN
     figure: fig_julian
     placements:
+      # зона 10 (slice-10-spec 6.10, 7.1): в бильярдной; тема JUL10.night открывает «Разговор с Юлианом» (BIL-03)
+      - { id: julian_bil10b, anchor: NPC-BIL-JULIAN, dialog: JUL10B, when: [ev.EV-ZONE10-ENTER, solved.PZ-BIL-03] }
+      - { id: julian_bil10, anchor: NPC-BIL-JULIAN, dialog: JUL10, when: ev.EV-ZONE10-ENTER }
       - { id: julian_bil, anchor: NPC-BIL-JULIAN, dialog: BILJUL, when: ev.EV-P22 }
       - { id: julian_gal, anchor: NPC-GAL-JULIAN, dialog: GALJUL, when: ev.EV-EVENING-1 }
     priority: 0
@@ -157,6 +164,8 @@ npcs:
     placements:
       # зона 6 (slice-06-spec 7.1): в библиотеке за столом у окна — до конца зоны (сцена признания — там же)
       # зона 7 (slice-07-spec 7.1): у себя за столом; до ARCH-03 — «мне нужно побыть одной» (IDA7); сцена EV-FRAG-IDA
+      # зона 10 (slice-10-spec 7.1): утро дня 3 — в библиотеке у окна (лист деда пропал; IDA10, необязательно)
+      - { id: lib10, anchor: NPC-LIB-IDA, dialog: IDA10, when: [ev.EV-ZONE10-ENTER, {not_flag: ev.EV-ZONE10-END}] }
       - { id: room7, anchor: NPC-IDA-IDA, dialog: IDA7, when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}] }
       - { id: lib6, anchor: NPC-LIB-IDA, dialog: IDALIB, when: [ev.EV-ZONE6-ENTER, {not_flag: ev.EV-ZONE6-END}] }
     patches:                           # спрайт без касания (people_sprites ida_maze, tap: false) — как машина Марты
@@ -174,6 +183,8 @@ npcs:
       # зона 8 (slice-08-spec 7.1): после ужина дня 2 — снова у камина (CORD8, необязательно)
       # зона 9 (slice-09-spec 7.1): у камина до 23:00 (с Вероникой до признания — CORD9, после — CORD9B); в 23:00 ушёл
       #   наверх
+      # зона 10 (slice-10-spec 7.1): утро дня 3 — снова в гостиной (CORD10, необязательно)
+      - { id: cord_liv10, anchor: NPC-LIV-CORD, dialog: CORD10, when: [ev.EV-ZONE10-ENTER, {not_flag: ev.EV-ZONE10-END}] }
       - { id: cord_gone9, gone: true, when: ev.EV-NIGHT2-CALL }   # нет в мире (NpcLogic.refresh: gone)
       - { id: cord_liv9b, anchor: NPC-LIV-CORD, dialog: CORD9B, when: ev.EV-VER-CONF }
       - { id: cord_liv9, anchor: NPC-LIV-CORD, dialog: CORD9, when: ev.EV-ZONE9-ENTER }
@@ -309,6 +320,11 @@ dialogs:
       - { id: MARTHA.night, label: topic.martha.night, when: ev.EV-ZONE8-ENTER,
           lines: [DLG-KIT-Z8-001, DLG-KIT-Z8-002, DLG-KIT-Z8-003] }
       - { id: MARTHA.felix, label: topic.martha.felix, when: ev.EV-ZONE8-ENTER, lines: [DLG-KIT-Z8-010, DLG-KIT-Z8-011] }
+      # --- зона 10 (slice-10-spec 7.1; тексты 2): утро дня 3, необязательны; вступление — DLG-MARTHA-Z10-010 ({lunch_time})
+      - { id: MARTHA10.bread, label: topic.martha10.bread, when: ev.EV-ZONE10-ENTER, lines: [DLG-MARTHA-Z10-011] }
+      - { id: MARTHA10.cellar, label: topic.martha10.cellar, when: [ev.EV-ZONE10-ENTER, gate.GT-P24],
+          lines: [DLG-MARTHA-Z10-012] }
+    greet_once: { when: ev.EV-ZONE10-ENTER, lines: [DLG-MARTHA-Z10-010] }
     carried_from: [GATE, PORCH]
     farewell: { label: topic.martha.bye, lines: [ { line: DLG-KIT-090 } ] }
 
@@ -458,6 +474,37 @@ dialogs:
     intro: [DLG-MARTHA-Z9-001]
     farewell: { label: ui.next, lines: [], on_end: { event: EV-NIGHT2 } }
 
+  # --- зона 10 (slice-10-spec 6.10, 7.1, 7.3; тексты 2, 5). Темы необязательны, кроме JUL10.night в ветке «кабинет»:
+  #   её реплики ведут на экран слотов BIL-03 (opens_puzzle — NpcDialog закрывается, explore открывает загадку).
+  - id: END10                          # Марта на кухне после колокольчика: «Садитесь» → мысль Клары → «Конец зоны 10»
+    participants: [MARTHA, CLARA]
+    intro: [DLG-MARTHA-Z10-020]
+    farewell: { label: ui.next, lines: [], on_end: { event: EV-Z10-SIT } }
+  - id: JUL10                          # Юлиан до BIL-03: «Опять вы» — молчит, пока не видит, что Клара знает про ночь
+    participants: [JULIAN, CLARA]
+    intro: [DLG-JUL10-001]
+    topics:
+      - { id: JUL10.night, label: topic.jul10.night, mark: important, when: { not: solved.PZ-BIL-03 },
+          lines: [DLG-JUL10-010, DLG-JUL10-011], opens_puzzle: PZ-BIL-03 }
+    farewell: { label: topic.julian.bye, lines: [] }
+  - id: JUL10B                         # Юлиан после BIL-03: устало, без бравады
+    participants: [JULIAN, CLARA]
+    intro: [DLG-JUL10-030]
+    farewell: { label: topic.julian.bye, lines: [] }
+  - id: IDA10                          # Ида в библиотеке: лист деда пропал, Марта думает на неё (без обвинений)
+    participants: [IDA, CLARA]
+    intro: [DLG-IDA10-001]
+    topics:
+      - { id: IDA10.sheet, label: topic.ida10.sheet, lines: [DLG-IDA10-010, DLG-IDA10-011, DLG-IDA10-012, DLG-IDA10-013] }
+    farewell: { label: topic.veronica.bye, lines: [] }
+  - id: CORD10                         # доктор в гостиной: неловко за ночь в оранжерее; о погребе и ходах не знает
+    participants: [DOCTOR, CLARA]
+    intro: [DLG-CORD10-001]
+    topics:
+      - { id: CORD10.night, label: topic.cord10.night, lines: [DLG-CORD10-010] }
+      - { id: CORD10.cellar, label: topic.cord10.cellar, when: gate.GT-P24, lines: [DLG-CORD10-020] }
+    farewell: { label: topic.cord.bye, lines: [ { line: DLG-CORD8-090 } ] }
+
   - id: END4                           # Марта в холле: «Пора спать» → кадры «Ночь 1» → конец зоны 4
     participants: [MARTHA, CLARA]
     intro: [DLG-HALL-200, DLG-HALL-201]
@@ -537,3 +584,4 @@ events:   # engine: v1.4 — события разговоров (флаги ev.
   - { id: EV-P25, by: P25.farewell }                    # зона 6
   - { id: EV-SUPPER2, by: SUPPER2.farewell }            # зона 7: «Ужинать» → карточка бонусов / «Конец зоны 7»
   - { id: EV-NIGHT2, by: END9.farewell }                # зона 9: «Гашу лампы» → карточка бонуса / «Ночь 2» / конец
+  - { id: EV-Z10-SIT, by: END10.farewell }              # зона 10: «Садитесь» → мысль Клары → карточка необязательного / конец

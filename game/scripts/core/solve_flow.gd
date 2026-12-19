@@ -42,8 +42,10 @@ static func pick_tag(errors: int, last_tag: String) -> String:
 
 
 ## {line, tag} of the reaction for the puzzle; {} when the node has no reactions.
-static func pick_reaction(node: Dictionary, errors: int, last_tag: String) -> Dictionary:
-	var reactions: Array = flow(node).get("reactions", [])
+## zone 10 (REACT-STUDY06-3E): a reaction with `levels` sounds only on those levels ("" — any level).
+static func pick_reaction(node: Dictionary, errors: int, last_tag: String, level: String = "") -> Dictionary:
+	var reactions: Array = flow(node).get("reactions", []).filter(func(r: Dictionary) -> bool:
+		return level == "" or not r.has("levels") or level in Array(r["levels"]))
 	if reactions.is_empty():
 		return {}
 	var tag := pick_tag(errors, last_tag)

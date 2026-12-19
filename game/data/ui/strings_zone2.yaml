@@ -134,7 +134,6 @@ strings:
   q.bell_who:             { ru: "Кто звонил Марте в 20:50?", en: "Who rang for Martha at 20:50?" }
   q.prints.note:          { ru: "Никто не признаётся.", en: "Nobody owns up." }
   fact.felix.left:        { ru: "В 19:45 надел пальто: в город, телеграмма нотариусу, назад последним автобусом (Марта)", en: "At 19:45 put on his coat: to town, telegram to the notary, back on the last bus (Martha)" }
-  fact.felix.back:        { ru: "Около 23:30 заглянул к Юлиану мокрый: «только что с автобуса» (Юлиан)", en: "About 23:30 looked in on Julian, soaked: 'just off the bus' (Julian)" }
   fact.martha.bell:       { ru: "В 20:50 ушла на звонок из гостиной — там никого", en: "At 20:50 went to answer a bell from the drawing room — nobody there" }
   fact.tea_at_21:         { ru: "В 21:00 Марта отнесла чай в кабинет", en: "At 21:00 Martha took the tea to the study" }
   fact.tarn.dinner:       { ru: "За ужином: «исправлю старую несправедливость», нотариус 17-го", en: "At dinner: 'I'll put an old wrong right', notary on the 17th" }

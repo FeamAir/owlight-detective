@@ -12,7 +12,7 @@ gates:
   - { id: GT-P11, kind: event,  by: PZ-CONS-01,   opens: [VP-LIV-1, VP-CONS-1] }   # оранжерея: разбухшая дверь (зона 4, CONS-01)
   - { id: GT-P16, kind: event,  by: EV-EVENING-1, opens: [VP-DIN-1, VP-BIL-1] }   # бильярдная: граница зоны 2, открыта с вечера (зона 3)
   - { id: GT-P17, kind: event,  by: EV-ZONE8-ENTER, opens: [VP-LIV-1, VP-MUS-1] }   # зона 8: салон из гостиной открыт (до неё — граница)
-  - { id: GT-P24, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # погреб
+  - { id: GT-P24, kind: item,   by: IT-CELLAR-KEY, opens: [VP-KIT-1, VP-CEL-1] }   # погреб: ключ Марты (зона 10, авто у двери, не тратится)
   - { id: GT-P26, kind: item,   by: IT-KEY-PLATE, opens: [VP-STUDY-1, VP-SEC-1], consumes: true }   # зона 8: пластина (STUDY-05) остаётся в скважине
   - { id: GT-P27, kind: event,  by: EV-ACT2,      opens: [],  outside_slice: true }   # кабинет секретаря из коридора
   - { id: GT-PANTRY, kind: event, by: EV-ACT2, opens: [], outside_slice: true }   # людская/кладовая
@@ -31,3 +31,8 @@ gates:
   # зона 9 (slice-09-spec 3.2, 4.3): детская — фонарь Иды (авто у двери, не тратится); П29 — паровозик в тоннеле (NURS-03)
   - { id: GT-NURS, kind: item,   by: IT-LANTERN,     opens: [VP-GAL-1, VP-NURS-1] }
   - { id: GT-P29,  kind: event,  by: PZ-NURS-03,     opens: [VP-NURS-1, VP-BOUD-1] }
+# зона 10 (slice-10-spec 3.2, 4.3): котельная — ключ-вентиль на шток (CEL-05, авто у двери); входы в ходы П33 (стеллаж
+#   погреба, CEL-03) и П32 (шкаф кабинета, STUDY-06) открыты, но идти — в зоне 11 (до неё порог, slice_10.yaml threshold)
+  - { id: GT-P31,  kind: event,  by: PZ-CEL-05,      opens: [VP-CEL-1, VP-BOIL-1] }
+  - { id: GT-P33,  kind: event,  by: PZ-CEL-03,      opens: [] }
+  - { id: GT-P32,  kind: event,  by: PZ-STUDY-06,    opens: [] }

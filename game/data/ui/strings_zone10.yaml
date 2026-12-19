@@ -1,0 +1,122 @@
+# Строки интерфейса и документы зоны 10. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-10-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  doc.kitchen.laundry.title: { ru: "Список для прачки", en: "The laundry list" }
+  doc.kitchen.laundry:    { ru: "Для прачки. 17 окт.\nСкатерти, салфетки\nПростыни гостевые\nФартуки\nРубашка Ф.Р. — манжета: чёрная смазка. Чем выводить?", en: "For the laundress. 17 Oct.\nTablecloths, napkins\nGuest sheets\nAprons\nShirt, F.R. — cuff: black grease. How to get it out?" }
+  pz.cel04.plate:         { ru: "Дверь — при равном давлении у двери.\nЗапасной — пуст.", en: "The door — when the pressure at the door is equal.\nThe spare — empty." }
+  pz.cel04.limit:         { ru: "Предохранитель: не больше {limit} перепусков", en: "Safety valve: no more than {limit} transfers" }
+  pz.boil02.plate:        { ru: "Пар — только туда, куда велено.\nОткрытый конец — свищ.", en: "Steam goes only where it's sent.\nAn open end is a leak." }
+  pz.boil01.plate:        { ru: "Колёса сходятся, когда зубьев у пары — как на перемычке.", en: "Two wheels mesh when their teeth add up to the number on the bridge." }
+  pz.bil03.title:         { ru: "Разговор с Юлианом", en: "Talking to Julian" }
+  pz.bil03.s1:            { ru: "Ночью звонили со служебной линии. Доказательство: {gap}.", en: "Someone used the works line that night. The proof: {gap}." }
+  pz.bil03.s2:            { ru: "После отметки в {gate_evening} ворота открывали один раз. Доказательство: {gap}.", en: "After the mark at {gate_evening}, the gate was opened once. The proof: {gap}." }
+  pz.bil03.say:           { ru: "Сказать", en: "Say it" }
+  card.cl_laundry:        { ru: "Рубашка Ф.Р.: на манжете — чёрная смазка", en: "Shirt, F.R.: black grease on the cuff" }
+  card.cl_bread:          { ru: "Третью ночь из кладовой пропадает хлеб", en: "Bread has gone from the pantry three nights running" }
+  card.cl_frag_stolen:    { ru: "Ночью у Иды со стола пропал лист деда", en: "In the night Ida's grandfather's sheet vanished from her desk" }
+  card.cl_crumbs:         { ru: "По ночам в погреб ходят: со свечой и хлебом, от лестницы к стеллажам", en: "Someone goes down to the cellar at night: with a candle and bread, from the stairs to the racks" }
+  card.cl_boiler_warm:    { ru: "Котёл тёплый, хотя им «двадцать лет не пользуются»", en: "The boiler is warm, though it 'hasn't been used for twenty years'" }
+  card.cl_steam_route:    { ru: "Отвод {route_valve} — к задвижке ходов, отвод {route_tower} — к башне; остальные — в дом", en: "Outlet {route_valve} — to the passage valve, outlet {route_tower} — to the tower; the rest — to the house" }
+  card.cl_steam_set:      { ru: "Пар пущен к задвижке ходов и к башне", en: "Steam is let through to the passage valve and the tower" }
+  card.cl_path_f6:        { ru: "Шестое перо — Луна. За кожухом щита в котельной", en: "The sixth feather — the Moon. Behind the panel cover in the boiler room" }
+  card.cl_felix_plan:     { ru: "Сожжённые «Строительные планы» — со стрелками у развилок ходов", en: "The burnt 'Building plans' — with arrows at the passage forks" }
+  card.cl_draft:          { ru: "Из-под среднего стеллажа тянет: мука уходит в щель", en: "There's a draught from under the middle rack: the flour is drawn into a gap" }
+  card.cl_julian_shelf:   { ru: "Юлиан: в половине первого у книжного шкафа кабинета — щель и запах смазки", en: "Julian: at half past midnight, a gap at the study bookcase and a smell of grease" }
+  card.cl_felix_2330:     { ru: "Юлиан: в {felix_back_time} Феликс вошёл мокрый — «только что с автобуса»", en: "Julian: at {felix_back_time} Felix came in soaked — 'just off the bus'" }
+  q.grease:               { ru: "Откуда чёрная смазка на манжете?", en: "Where did the black grease on the cuff come from?" }
+  q.passage:              { ru: "Куда ведёт ход?", en: "Where does the passage lead?" }
+  q.wire.closed:          { ru: "Провод звонка уходит в погреб — и в стену", en: "The bell wire goes down to the cellar — and into the wall" }
+  fact.martha.notary:     { ru: "Нотариус без хозяина не приехал; Вероника и господин Ром уехали к нему, вернутся к ужину", en: "The notary wouldn't come without the master; Veronica and Mr Rom went to him and will be back for supper" }
+  fact.ida.stolen:        { ru: "Уснула за столом — проснулась, листа нет", en: "Fell asleep at her desk — woke to find the sheet gone" }
+  snap.boil_route:        { ru: "Схема котельной с кальками", en: "The boiler-room diagram with tracings" }
+  snap.plans_burnt:       { ru: "Обгоревшие «Строительные планы»", en: "The burnt 'Building plans'" }
+  nb.margin.feather6:     { ru: "Перо шестое — под землёй. Тарн ведёт меня всё ниже.", en: "Feather six — underground. Tarn is leading me further down." }
+  nb.margin.cellar:       { ru: "Хлеб, свеча, чёрная смазка. Кто-то живёт ночью — внизу.", en: "Bread, a candle, black grease. Someone lives by night — down below." }
+  nb.casepage.zone10:     { ru: "17 октября, утро. У Иды ночью пропал лист деда. Вероника и господин Ром — у нотариуса в городе. В погребе следы ночных походов, котёл тёплый; пар пущен к ходам и к башне, шестое перо — Луна. Вход в ходы открыт.", en: "17 October, morning. Ida's grandfather's sheet vanished in the night. Veronica and Mr Rom are at the notary's in town. In the cellar, signs of night visits; the boiler is warm; steam is through to the passages and the tower, the sixth feather is the Moon. The way into the passages is open." }
+  fact.felix.back:        { ru: "Около {felix_back_time} заглянул к Юлиану мокрый: «только что с автобуса» (Юлиан)", en: "About {felix_back_time} looked in on Julian, soaked: 'just off the bus' (Julian)" }
+  nb.clue.cl_laundry.where: { ru: "Кухня, список Марты для прачки", en: "The kitchen, Martha's laundry list" }
+  nb.clue.cl_laundry.seen: { ru: "Рубашка с инициалами «Ф.Р.»; на манжете — чёрная смазка.", en: "A shirt marked 'F.R.'; black grease on the cuff." }
+  nb.clue.cl_laundry.thought: { ru: "Чёрная, блестящая. Такой в доме не мажут ни двери, ни часы.", en: "Black and shiny. Not what the doors or clocks in the house are oiled with." }
+  nb.clue.cl_julian_shelf.where: { ru: "Бильярдная, слова Юлиана", en: "The billiard room, Julian's words" }
+  nb.clue.cl_julian_shelf.seen: { ru: "В половине первого — щель у книжного шкафа, запах смазки. Кабинет пуст.", en: "At half past midnight — a gap at the bookcase, a smell of grease. The study empty." }
+  nb.clue.cl_julian_shelf.thought: { ru: "Шкаф отходит. Куда — и кто через него ходит?", en: "The bookcase moves. Where to — and who goes through it?" }
+  nb.clue.cl_crumbs.where: { ru: "Погреб, пол у лестницы и перила", en: "The cellar, the floor by the stairs and the banister" }
+  nb.clue.cl_crumbs.seen: { ru: "Свежие крошки, воск цепочкой, тропа в пыли до стеллажей.", en: "Fresh crumbs, a trail of wax, a path in the dust to the racks." }
+  nb.clue.cl_crumbs.thought: { ru: "Хлеб из кладовой уходит сюда. Дальше — куда?", en: "The bread from the pantry comes down here. And then where?" }
+  goal.g42:               { ru: "Погреб", en: "The cellar" }
+  goal.g42.where:         { ru: "Дверь погреба — на кухне, ключ у меня", en: "The cellar door is in the kitchen; I have the key" }
+  goal.g42.hard:          { ru: "Куда уходит хлеб?", en: "Where is the bread going?" }
+  goal.g43:               { ru: "Тяжёлая дверь", en: "The heavy door" }
+  goal.g43.where:         { ru: "Дверь с манометрами — в погребе", en: "The door with the gauges — in the cellar" }
+  goal.g43.hard:          { ru: "Что за дверью в погребе?", en: "What's behind the door in the cellar?" }
+  goal.g44:               { ru: "Котельная", en: "The boiler room" }
+  goal.g44.where:         { ru: "Котельная — за погребом", en: "The boiler room — beyond the cellar" }
+  goal.g44.hard:          { ru: "Зачем здесь топили?", en: "Why has a fire been lit here?" }
+  goal.g45:               { ru: "Куда ходят по ночам", en: "Where someone goes at night" }
+  goal.g45.where:         { ru: "Стеллажи в погребе или Юлиан в бильярдной", en: "The racks in the cellar, or Julian in the billiard room" }
+  goal.g45.hard:          { ru: "Откуда ночью уходили из дома?", en: "How did someone leave the house at night?" }
+  goal.g46:               { ru: "Обед", en: "Lunch" }
+  goal.g46.where:         { ru: "Марта зовёт на кухню", en: "Martha is calling me to the kitchen" }
+  goal.g46.hard:          { ru: "Марта звонит в колокольчик", en: "Martha is ringing the bell" }
+  item.cellar_key:        { ru: "Ключ от погреба", en: "Cellar key" }
+  item.cellar_key.desc:   { ru: "Большой железный ключ. Марта отдала: «колени уж не те».", en: "A big iron key. Martha handed it over: 'my knees aren't up to it.'" }
+  item.flour:             { ru: "Горсть муки", en: "A handful of flour" }
+  item.flour.desc:        { ru: "Мука из мешка в кладовой. Тратится; мешок остаётся.", en: "Flour from the sack in the pantry. It gets used up; the sack stays." }
+  item.feather6:          { ru: "Латунное перо: шестое", en: "Brass feather: the sixth" }
+  item.feather6.desc:     { ru: "Шестое латунное перо Совиного пути. На нём луна. Было за кожухом щита передач в котельной.", en: "The sixth brass feather of the Owl Path. A moon is cut into it. It was behind the gear-panel cover in the boiler room." }
+  room.cellar:            { ru: "Погреб", en: "Cellar" }
+  room.boiler:            { ru: "Котельная", en: "Boiler room" }
+  map.sheet.basement:     { ru: "Подвал", en: "Basement" }
+  vp.VP-CEL-1:            { ru: "Погреб", en: "Cellar" }
+  vp.VP-BOIL-1:           { ru: "Котельная", en: "Boiler room" }
+  exit.to_cellar:         { ru: "В погреб", en: "To the cellar" }
+  exit.to_kitchen_up:     { ru: "Наверх, на кухню", en: "Up to the kitchen" }
+  exit.to_boiler:         { ru: "В котельную", en: "To the boiler room" }
+  end.zone.LOC-CELLAR:    { ru: "погреб", en: "the cellar" }
+  end.zone.LOC-BOILER:    { ru: "котельная", en: "the boiler room" }
+  slice.10.title:         { ru: "Утро: погреб и котельная", en: "Morning: the cellar and the boiler room" }
+  pz.title.PZ-CEL-01:     { ru: "Мука на полу", en: "Flour on the floor" }
+  pz.title.PZ-CEL-02:     { ru: "Ночные визиты", en: "Night visits" }
+  pz.title.PZ-CEL-03:     { ru: "Рукояти стеллажа", en: "The rack handles" }
+  pz.title.PZ-CEL-04:     { ru: "Манометры у двери", en: "The gauges by the door" }
+  pz.title.PZ-CEL-05:     { ru: "Ключ-вентиль", en: "The valve key" }
+  pz.title.PZ-BOIL-01:    { ru: "Щит передач", en: "The gear panel" }
+  pz.title.PZ-BOIL-02:    { ru: "Паропроводы", en: "The steam pipes" }
+  pz.title.PZ-BOIL-03:    { ru: "Кальки Тарна", en: "Tarn's tracings" }
+  pz.title.PZ-BOIL-04:    { ru: "Обгоревшие планы", en: "The burnt plans" }
+  pz.title.PZ-BIL-03:     { ru: "Разговор с Юлианом", en: "Talking to Julian" }
+  pz.title.PZ-STUDY-06:   { ru: "Шкаф-дверь", en: "The bookcase door" }
+  cu.open.PZ-CEL-02:      { ru: "Осмотреть пол", en: "Search the floor" }
+  cu.open.PZ-CEL-04:      { ru: "Заняться манометрами", en: "See to the gauges" }
+  cu.open.PZ-BOIL-01:     { ru: "Открыть щит", en: "Open the panel" }
+  cu.open.PZ-BOIL-02:     { ru: "Заняться трубами", en: "See to the pipes" }
+  cu.open.PZ-BOIL-03:     { ru: "Достать кальки", en: "Take out the tracings" }
+  cu.open.PZ-BOIL-04:     { ru: "Достать листы из топки", en: "Take the sheets from the firebox" }
+  cu.open.PZ-CEL-03:      { ru: "Взяться за рукояти", en: "Try the handles" }
+  cu.open.PZ-STUDY-06:    { ru: "Заглянуть за книги", en: "Look behind the books" }
+  pz.cel04.reset:         { ru: "Сбросить", en: "Reset" }
+  pz.cel04.counter:       { ru: "Перепуски", en: "Transfers" }
+  pz.boil02.steam:        { ru: "Пустить пар", en: "Let the steam in" }
+  pz.boil01.run:          { ru: "Запустить", en: "Start" }
+  pz.boil01.wipe:         { ru: "Протереть", en: "Wipe it" }
+  pz.cel01.pour:          { ru: "Сыпнуть муки", en: "Sprinkle flour" }
+  pz.cel03.turn:          { ru: "Повернуть", en: "Turn" }
+  pz.cel03.turn_left:     { ru: "Влево", en: "Left" }
+  pz.cel03.turn_right:    { ru: "Вправо", en: "Right" }
+  pz.cel03.pull:          { ru: "Потянуть", en: "Pull" }
+  pz.study06.press:       { ru: "Нажать на заднюю стенку", en: "Press the back panel" }
+  topic.jul10.night:      { ru: "О той ночи", en: "About that night" }
+  topic.ida10.sheet:      { ru: "Пропавший лист", en: "The missing sheet" }
+  topic.cord10.night:     { ru: "Об оранжерее", en: "About the orangery" }
+  topic.cord10.cellar:    { ru: "О погребе", en: "About the cellar" }
+  topic.martha10.bread:   { ru: "Хлеб", en: "The bread" }
+  topic.martha10.cellar:  { ru: "Погреб", en: "The cellar" }
+  UI-END10-01:            { ru: "Конец зоны 10", en: "End of zone 10" }
+  UI-END10-02:            { ru: "После обеда — следующая зона", en: "After lunch — next zone" }
+  UI-END10-03:            { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END10-04:            { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
+  UI-END10-05:            { ru: "Внизу осталось кое-что необязательное. Идти обедать?", en: "Something optional is still left downstairs. Go to lunch?" }
+  UI-END10-06:            { ru: "Обедать", en: "Go to lunch" }
+  UI-END10-07:            { ru: "Остаться", en: "Stay" }

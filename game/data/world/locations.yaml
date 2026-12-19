@@ -37,3 +37,7 @@ locations:
   #   (programmer 2's render, blockout zone 9)
   - { id: LOC-NURSERY, name_key: room.nursery, map: { page: f2, node: nurs },    lighting: [evening] }
   - { id: LOC-BOUDOIR, name_key: room.boudoir, map: { page: f2, node: boudoir }, lighting: [evening] }
+# zone 10 (slice-10-spec 4.1, 4.3): the cellar under the kitchen and the boiler room east of it — the «Подвал» sheet
+#   (page basement, map.sheet.basement; floorplan_basement.json — programmer 2's render, blockout zone 10)
+  - { id: LOC-CELLAR, name_key: room.cellar, map: { page: basement, node: cellar }, lighting: [lamp] }
+  - { id: LOC-BOILER, name_key: room.boiler, map: { page: basement, node: boiler }, lighting: [lamp] }

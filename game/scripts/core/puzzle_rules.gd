@@ -93,4 +93,9 @@ static func logic_text(pz: String, level: String, lang: String, data: GameData, 
 	var ln := logic_line_id(pz, level, data, ctx)
 	if ln == "":
 		return ""
-	return data.line_text(ln, lang, logic_params(pz, level, lang, data))
+	var text := data.line_text(ln, lang, logic_params(pz, level, lang, data))
+	# zone 10 (slice-10-spec 6.6): a second logic line right after the first on some levels (LOGIC-BOIL01-DIR)
+	var more := str(data.node(pz).get("logic_line_more", {}).get(level, ""))
+	if more != "":
+		text += " " + data.line_text(more, lang, logic_params(pz, level, lang, data))
+	return text

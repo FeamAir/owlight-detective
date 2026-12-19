@@ -1,0 +1,1268 @@
+# Реплики зоны 10 «Утро дня 3: погреб, котельная, вход в ходы». GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-10-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-Z10-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Утро. Пахнет мылом и крахмалом. Марта уже за работой.
+    text_en: Morning. A smell of soap and starch. Martha's already at work.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-001
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: 'Встали, госпожа Вест? А у нас вот те на: у барышни Иды ночью лист пропал. Со стола, пока спала.'
+    text_en: Up already, Miss West? Well I never — Miss Ida's sheet went missing in the night. Off her desk, while she slept.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-002
+    speaker_id: MARTHA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Сама не своя с утра. Боится, что на неё подумают. Господь с вами, кто ж на неё подумает…
+    text_en: She's been all of a flutter since morning. Afraid people will think it was her. Lord, who'd think that of her…
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-003
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: 'Вероника с господином Ромом с утра в город, к нотариусу: без хозяина он к нам ехать не стал. К ужину вернутся.'
+    text_en: Miss Veronica and Mr Rom went into town first thing, to the notary — he wouldn't come out without the master. They'll be back for supper.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-004
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: 'И вот ещё напасть: третью ночь из кладовой хлеб пропадает. Не мыши ж — мыши караваи не носят.'
+    text_en: 'And another thing: third night running, bread''s gone from the pantry. Not mice — mice don''t carry off loaves.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-005
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: А тут бельё для прачки. Манжета вся в чёрном — ума не приложу, чем это отстирывать.
+    text_en: And here's the washing for the laundress. A cuff all black — I can't think what'll shift that.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-Z10-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Ф.Р." — и чёрная смазка на манжете. Где её так можно испачкать?'
+    text_en: '''F.R.'' — and black grease on the cuff. Where would you get that on yourself?'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-Z10-002
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Хлеб уходит вниз? Дайте мне ключ от погреба, Марта.
+    text_en: Is the bread going downstairs? Give me the cellar key, Martha.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-006
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Берите, берите. Мне туда спускаться — колени уж не те.
+    text_en: Take it, take it. My knees aren't up to those stairs any more.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-Z10-010
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: 'Полка для хлеба пустая. А муки — целый мешок. Возьму горсть: пригодится.'
+    text_en: The bread shelf is empty. But there's a whole sack of flour. I'll take a handful — it may come in useful.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-KIT-Z10-010-B
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Ещё горсть муки.
+    text_en: Another handful of flour.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-010
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    params:
+    - lunch_time
+    template_ru: Обед ровно в {lunch_time}, госпожа Вест. А до того я вся тут, при корыте.
+    template_en: Lunch is at {lunch_time} sharp, Miss West. Till then I'm right here at the tub.
+    text_ru: Обед ровно в {lunch_time}, госпожа Вест. А до того я вся тут, при корыте.
+    text_en: Lunch is at {lunch_time} sharp, Miss West. Till then I'm right here at the tub.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-011
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Третью ночь, говорю. Полкаравая — как не бывало. И дверь кладовой не взломана.
+    text_en: Third night, I tell you. Half a loaf — gone, just like that. And the pantry door not forced.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-012
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Погреб-то? Хозяин туда вино спускал. А я — только за соленьями, и то днём.
+    text_en: The cellar? The master kept his wine down there. I only go for the pickles, and that by day.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Холодно. Кирпичный свод, бочки — на каждой мелом год.
+    text_en: Cold. A brick vault, barrels — a year chalked on each.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Огарок на нижней ступени, в лужице воска. Сюда ходят — и недавно.
+    text_en: A candle stub on the bottom step, in a puddle of wax. Someone comes down here — and recently.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Огонёк в фонаре дрогнул. Сквозняк — под землёй?
+    text_en: The lantern flame flickered. A draught — underground?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-020
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Провод звонка. Сверху, из кухни, — вниз и в стену.
+    text_en: The bell wire. From the kitchen above — down, and into the wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-030
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Не поддаётся. А стрелки у манометров разные.
+    text_en: It won't give. And the gauge needles don't match.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-031
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Шток не идёт. Затвор ещё держит.
+    text_en: The spindle won't turn. The bolt's still holding.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-032
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Дверь ушла внутрь. Тёплым пахнет — здесь недавно топили.
+    text_en: The door swings inward. A warm smell — someone's had a fire going here not long ago.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Крошки. Свежие.
+    text_en: Crumbs. Fresh ones.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-011
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Капли воска — цепочкой. Несли свечу.
+    text_en: Drops of wax — in a trail. Someone carried a candle.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-012
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Пыль стёрта полосой. Ходят одной дорогой.
+    text_en: A strip worn through the dust. Always the same way.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-013
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: На перилах — чёрное. Блестит. Как в списке Марты.
+    text_en: Something black on the banister. Shiny. Like on Martha's list.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-014
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Обгорелая спичка. Свечу задувало — сквозняком?
+    text_en: A burnt match. The candle kept blowing out — in a draught?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-015
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сюда ходят по ночам — со свечой и с хлебом. От лестницы к стеллажам.
+    text_en: Someone comes down here at night — with a candle and bread. From the stairs to the racks.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Три одинаковых стеллажа. Сквозит. Откуда?
+    text_en: Three identical racks. There's a draught. From where?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-041
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Мука ушла под средний стеллаж — полосой. Оттуда тянет.
+    text_en: The flour streamed under the middle rack. That's where the draught comes from.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-042
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Бутылки на этом стеллаже — с рукоятями. Как на схеме в кукольном погребе.
+    text_en: The bottles on this rack have handles. Like on the diagram in the doll's-house cellar.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-051
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На снимке лесенка с другой стороны.
+    text_en: On the sketch the little ladder is on the other side.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CEL-050
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Стеллаж ушёл внутрь. Ход. Лесенка вниз — и темнота.
+    text_en: The rack swings inward. A passage. A ladder going down — and darkness.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Чугун, медь, копоть. И тепло.
+    text_en: Cast iron, copper, soot. And it's warm.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-002
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Котёл тёплый. А им, говорили, двадцать лет не пользуются.
+    text_en: The boiler's warm. Yet they said it hasn't been used for twenty years.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Валы уходят в стену, на восток. К башне?
+    text_en: Shafts run into the wall, eastward. Towards the tower?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-020
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: У отводов только номера. Какой куда ведёт?
+    text_en: The outlets only have numbers. Which one goes where?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-021
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Кальки легли. Один отвод — к ходам, другой — к башне. Остальные — в дом.
+    text_en: The tracings fit. One outlet to the passages, another to the tower. The rest into the house.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-022
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Трубы загудели. Пар пошёл — к задвижке и к башне.
+    text_en: The pipes start to hum. Steam's through — to the valve and the tower.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-010
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Машина стоит. Пара нет.
+    text_en: The engine's still. No steam.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-012
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Колёс в лотке больше, чем пустых гнёзд.
+    text_en: There are more wheels in the tray than empty sockets.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-011
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Вал башни пошёл. Кожух сбоку отщёлкнулся — за ним латунное перо. Шестое.
+    text_en: The tower shaft turns. The side cover clicks open — a brass feather behind it. The sixth.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-015
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Знак затёрт чёрной смазкой. Здесь бывают часто.
+    text_en: The sign is smeared with black grease. Someone's here often.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-030
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Штамп библиотеки. И карандашные стрелки — у развилок.
+    text_en: The library stamp. And pencil arrows — at the forks.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOIL-031
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Строительные планы". А говорили — отдали хозяину в руки.'
+    text_en: '''Building plans.'' Yet we were told they went straight into the master''s hands.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-001
+    speaker_id: JULIAN
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Опять вы. Я всё сказал — даже то, чего не стоило.
+    text_en: You again. I've told you everything — even what I shouldn't have.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Про ту ночь, Юлиан. Вы сказали не всё.
+    text_en: About that night, Julian. You haven't told me everything.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-011
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Сказал, что хотел. Ваш ход, госпожа Вест.
+    text_en: I said what I meant to. Your move, Miss West.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-020
+    speaker_id: JULIAN
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Звонили изнутри, а снаружи никто не входил… Значит, дело не в моих долгах.
+    text_en: The call came from inside, and nobody came in from outside… So it's not about my debts.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-021
+    speaker_id: JULIAN
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Ладно. В половине первого, у сейфа. Книжный шкаф стоял не вплотную — щель.
+    text_en: All right. Half past midnight, at the safe. The bookcase wasn't flush — there was a gap.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-022
+    speaker_id: JULIAN
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: И пахло смазкой. Резко, как от машин. Я решил — дядины игрушки.
+    text_en: And there was a smell of grease. Sharp, like machinery. I thought — uncle's toys.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-023
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    params:
+    - felix_back_time
+    template_ru: 'А раньше, в {felix_back_time}, ко мне заглянул Феликс. Мокрый: "Только что с автобуса".'
+    template_en: And earlier, at {felix_back_time}, Felix looked in. Soaked. 'Just off the bus.'
+    text_ru: 'А раньше, в {felix_back_time}, ко мне заглянул Феликс. Мокрый: "Только что с автобуса".'
+    text_en: And earlier, at {felix_back_time}, Felix looked in. Soaked. 'Just off the bus.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-024
+    speaker_id: JULIAN
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Я молчал, потому что сам был у сейфа. Теперь — всё. Правда всё.
+    text_en: I kept quiet because I was at the safe myself. That's all now. Really all.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-025
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Щель у шкафа в кабинете — в половине первого. Кабинет пуст, а шкаф не на месте.
+    text_en: A gap at the study bookcase — at half past midnight. The study empty, and the bookcase out of place.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL10-030
+    speaker_id: JULIAN
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Колода ждёт. А я, кажется, наконец выспался.
+    text_en: The deck's waiting. And I think I've finally had a night's sleep.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z10-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Книжный шкаф. Книги, пыль — ничего особенного.
+    text_en: The bookcase. Books, dust — nothing out of the ordinary.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z10-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Шов по раме. Значит, шкаф отходит. За книгами нижней полки — крючки.
+    text_en: A seam along the frame. So the bookcase moves. Behind the books on the bottom shelf — hooks.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-Z10-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Три крючка. У каждого — носик-зацеп, смотрит вбок. Тронешь — перевернётся.
+    text_en: Three hooks. Each has a little nose that points sideways. Touch it and it flips.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-060
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Вот куда уходили по ночам.
+    text_en: So this is the way someone went at night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA10-001
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест… Вы уже знаете?
+    text_en: Miss West… You've heard?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA10-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Расскажите, как пропал лист.
+    text_en: Tell me how the sheet went missing.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA10-011
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Я уснула прямо за столом. Проснулась — листа нет. Только лампа догорела.
+    text_en: I fell asleep at my desk. When I woke, the sheet was gone. Only the lamp had burnt out.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA10-012
+    speaker_id: IDA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Марта со мной не разговаривает. Она думает, я сама его спрятала.
+    text_en: Martha won't speak to me. She thinks I hid it myself.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA10-013
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Я бы не стала. Это всё, что от деда осталось.
+    text_en: I wouldn't. It's all I had left of my grandfather.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDADOOR-Z10
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Заперто. Теперь Ида запирает дверь, даже когда уходит.
+    text_en: Locked. Ida locks her door now, even when she goes out.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD10-001
+    speaker_id: DOCTOR
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: А, госпожа Вест. Доброе утро… если его, знаете ли, можно так назвать.
+    text_en: Ah, Miss West. Good morning… if one can call it that, you know.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD10-010
+    speaker_id: DOCTOR
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Об оранжерее? Помилуйте, мне и так неловко. Вероника всё сказала — и правильно.
+    text_en: About the orangery? Please, I'm embarrassed enough. Veronica told you everything — and rightly.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD10-020
+    speaker_id: DOCTOR
+    emotion: surprised
+    style: speech
+    status: approved
+    text_ru: В погребе? Так-так… Помилуйте, я туда и дороги не знаю. Вина мне Марта носит.
+    text_en: In the cellar? Well, well… I don't even know the way down there. Martha brings me my wine.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z10-OPEN-A
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сначала котельная. Я там ещё не всё поняла.
+    text_en: The boiler room first. There's still something there I haven't worked out.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z10-OPEN-B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сначала — пол погреба. Внизу я ещё не всё осмотрела.
+    text_en: First, the cellar floor. I haven't looked at everything down here yet.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z10-OPEN-H
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Не сейчас.
+    text_en: Not now.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z10-THRESH
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Лесенка вниз — и темнота. Пойду после обеда, с полным фонарём.
+    text_en: A ladder down — and darkness. I'll go after lunch, with the lantern filled.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z10-LUNCH-001
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест! Обед!
+    text_en: Miss West! Lunch!
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z10-020
+    speaker_id: MARTHA
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Садитесь, пока не остыло. Вероника с господином Ромом к ужину будут.
+    text_en: Sit down before it gets cold. Miss Veronica and Mr Rom will be back for supper.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z10-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Ходы подождут до после обеда. Куда они ведут — увижу сама.
+    text_en: The passages can wait until after lunch. Where they lead, I'll see for myself.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CEL-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Крошки, воск, тропа — от лестницы к стеллажам. Ходят одной дорогой.
+    text_en: Crumbs, wax, a path — from the stairs to the racks. Always the same way.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CEL-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Переливать до краёв или до дна — иначе не отмерить. Половина — через запасной.
+    text_en: Pour till full or till empty — there's no other way to measure. Halve it through the spare.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-BOIL-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Крестики к крестикам — и линии продолжают отводы.
+    text_en: Cross to cross — and the lines carry on from the outlets.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-BOIL-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пар — только в два отвода. В дом — ни трубы, и ни одного открытого конца.
+    text_en: Steam to two outlets only. None to the house, and no open ends.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-BOIL-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Зубья пары — как на перемычке: колёса считаются от вала машины по одному. Лишние ни к чему не подходят.'
+    text_en: 'A pair''s teeth match the bridge: count the wheels one by one from the engine shaft. The spare ones fit nothing.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-BOIL01-DIR
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Каждое колесо поворачивает ход назад — стрелка башни выбирает цепочку.
+    text_en: Each wheel turns the motion back — the tower's arrow picks the chain.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-BOIL-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Штамп и ярлык — с пустого места на полке библиотеки.
+    text_en: The stamp and the label — from the empty space on the library shelf.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CEL-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Мука уходит туда, где тянет.
+    text_en: The flour goes where the draught pulls it.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CEL-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Домик видно с изнанки. Лесенка — с другой стороны, и крутить — в другую сторону.
+    text_en: The doll's house is seen from behind. The ladder is on the other side, and the turns go the other way.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-BIL-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Звонили изнутри, ворота открывали раз. Юлиан понял: я ищу не его.'
+    text_en: 'The call came from inside, the gate opened once. Julian understood: I''m not after him.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-STUDY-06
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Свежая чёрная смазка — там, где крючок стоит каждую ночь. И с той стороны, куда трётся его зацеп.
+    text_en: Fresh black grease — where each hook rests every night. And on the side its nose rubs against.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-STUDY-06-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Свежая чёрная смазка — там, где крючок стоит каждую ночь. Бурое масло — старое.
+    text_en: Fresh black grease — where each hook rests every night. The brown oil is old.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CEL02-GUESS
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Так я ничего не найду. Смотреть, а не тыкать.
+    text_en: I won't find anything like this. Look, don't poke.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CEL04-RESET
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шипение — и стрелки вернулись. Предохранитель.
+    text_en: A hiss — and the needles are back. The safety valve.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CEL03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Рукояти отщёлкнулись назад.
+    text_en: The handles click back.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOIL02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Свищ. Или не туда.
+    text_en: A leak. Or the wrong way.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOIL01-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это колесо не сходится с перемычкой.
+    text_en: That wheel doesn't fit the bridge.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOIL01-DIR
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Крутится — но не туда.
+    text_en: It turns — but the wrong way.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOIL01-JAM
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Заклинило.
+    text_en: Jammed.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOIL01-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Вал башни стоит.
+    text_en: The tower shaft won't move.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BIL03-E
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: И что это доказывает?
+    text_en: And what does that prove?
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BIL03-N
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Не убедили. Ваш ход.
+    text_en: Not convinced. Your move.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-STUDY06-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не щёлкнуло.
+    text_en: No click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-STUDY06-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Стенка не поддаётся.
+    text_en: The back panel won't give.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL04-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Отмерила с первого раза. Отец гордился бы — и тут же нашёл бы, к чему придраться.
+    text_en: Measured it first time. Father would've been proud — and found something to pick at straight away.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тарн запер котельную задачкой. От кого — от чужих или от своих?
+    text_en: Tarn locked the boiler room with a puzzle. Against whom — strangers or his own?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я лила наугад. А надо было до краёв.
+    text_en: I was pouring at random. It should have been to the brim.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL03-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Кальки легли сразу. Тарн чертил точно.
+    text_en: The tracings fit at once. Tarn drew precisely.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Пар — к ходам и к башне. Дом ходит паром?
+    text_en: Steam — to the passages and the tower. Does this house run on steam?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Чужая калька меня сбила. Водопровод — не ходы.
+    text_en: The stray tracing threw me. Water pipes aren't passages.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Ни одного свища. Трубы гудят ровно.
+    text_en: Not one leak. The pipes hum evenly.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Котёл тёплый, а дом холодный. Кому здесь нужен пар по ночам?
+    text_en: The boiler's warm, but the house is cold. Who needs steam down here at night?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Сначала — куда, потом — как. Я опять начала с конца.
+    text_en: First where, then how. I started from the wrong end again.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL01-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Ни одного лишнего зуба. Великий механик — на одно утро.
+    text_en: Not a tooth too many. A great mechanic — for one morning.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Вал ушёл к башне. Что Тарн там завёл?
+    text_en: The shaft turns towards the tower. What has Tarn set going there?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я хваталась за колёса, которые просто лежали рядом. Сначала — стрелка, потом — счёт.
+    text_en: I kept grabbing wheels that were just lying there. The arrow first, then the counting.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL03-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Стеллаж ушёл с первого раза. Домик не соврал.
+    text_en: The rack gave way first time. The doll's house didn't lie.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тарн нарисовал дверь для ребёнка. А пользуется ею взрослый.
+    text_en: Tarn drew the door for a child. But a grown-up uses it.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Изнанка, Клара. Я смотрела на домик так, будто стою перед ним.
+    text_en: From behind, Clara. I looked at the doll's house as if I stood in front of it.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-STUDY06-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Три крючка — три щелчка.
+    text_en: Three hooks — three clicks.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-STUDY06-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Шкаф, мимо которого я ходила с первого дня.
+    text_en: A bookcase I've walked past since the first day.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-STUDY06-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Мазок говорил не только где, но и с какой стороны. Я смотрела вполглаза.
+    text_en: The smear said not just where, but which side. I was only half looking.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-STUDY06-3E
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Бурое — старое. Я опять поверила первому пятну.
+    text_en: Brown is old. I trusted the first stain again.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-Z10-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Марта на кухне.
+    text_en: Martha in the kitchen.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G42-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Дверь погреба на кухне.
+    text_en: The cellar door in the kitchen.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пол у лестницы в погребе.
+    text_en: The floor by the cellar stairs.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Перила и нижние ступени.
+    text_en: The banister and the bottom steps.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL04-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Манометры у тяжёлой двери.
+    text_en: The gauges by the heavy door.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL04-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Табличка Тарна у кранов.
+    text_en: Tarn's plate by the cocks.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL05-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шток двери котельной.
+    text_en: The boiler-room door spindle.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL05-M-VALVE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ключ-вентиль — в сумке.
+    text_en: The valve key is in my bag.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOIL03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Схема на стене котельной.
+    text_en: The diagram on the boiler-room wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOIL03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тубус под схемой.
+    text_en: The tube under the diagram.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOIL02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Паропроводы у стены.
+    text_en: The steam pipes by the wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOIL02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Отводы по краям решётки.
+    text_en: The outlets round the edge of the grid.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOIL02-M-ROUTE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Маршрут пара — в "Снимках".
+    text_en: The steam route is in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOIL01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Щит передач.
+    text_en: The gear panel.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOIL01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Табличка Тарна на щите.
+    text_en: Tarn's plate on the panel.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOIL04-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Топка котла.
+    text_en: The boiler firebox.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G45-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Стеллажи в погребе — или Юлиан в бильярдной.
+    text_en: The racks in the cellar — or Julian in the billiard room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Стеллажи в погребе.
+    text_en: The racks in the cellar.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Пол перед стеллажами.
+    text_en: The floor in front of the racks.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL01-M-FLOUR
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Мука — в кладовой на кухне.
+    text_en: Flour — in the kitchen pantry.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Рукояти на стеллаже, откуда тянет.
+    text_en: The handles on the rack with the draught.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CEL03-M-DOLL
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Снимок погреба домика — в "Снимках".
+    text_en: The doll's-house cellar sketch is in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BIL03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Юлиан в бильярдной.
+    text_en: Julian in the billiard room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BIL03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Карточки о той ночи — в блокноте.
+    text_en: The cards about that night are in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-STUDY06-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Книжный шкаф кабинета.
+    text_en: The study bookcase.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-STUDY06-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Крючки за книгами нижней полки.
+    text_en: The hooks behind the books on the bottom shelf.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-STUDY06-M-LAUNDRY
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Список для прачки — в блокноте.
+    text_en: The laundry list is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G46-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Марта на кухне.
+    text_en: Martha in the kitchen.
+    audio_ru: null
+    audio_en: null

@@ -624,7 +624,8 @@ DOC-MARTHA-LEDGER:
   all: { meter: "0412", meter_time: "21:00", barrel_time: "20:00" }   # LL-4 [ТЕСТ]
 SNAP-BUS-SCHEDULE:
   # Расписание автобуса в холле (источник GATE-04, акт V; значения — сценарист, slice-02-texts 5.6). Условие:
-  #   последний к воротам ≥ 23:20 и > gate_night (23:10), ≤ времени, когда Юлиан видел Феликса (23:30, BILJ-031);
+  #   последний к воротам ≥ 23:20 и > gate_night (23:10), ≤ felix_seen = {felix_back_time} (DLG-JUL10-023,
+  #   slice-10-spec 10.4; BILJ-031 — LEGACY);
   #   вечерний в город — через 5–10 мин после 19:45 (Феликс надел пальто при Марте).
   all: { to_town: ["07:20", "13:10", "19:50"], to_gate: ["12:05", "18:45", "23:25"], felix_seen: "23:30" }
 SNAP-HALL-PAINTING:
@@ -2012,3 +2013,109 @@ EV-ZONE9-ENTER:   # часы холла: десять (вход), одиннад
   all: { clock: '22:00' }
 EV-NIGHT2-CALL:
   all: { clock: '23:00' }
+# ====================================================================== зона 10 (slice-10-spec v0.3, 10.1)
+# Решатели и проверки — tools/zone10_data.py (data_build, spec 11.2); отчёт: python3 game/tools/zone10_data.py --report.
+#   PZ-CEL-03 (рукояти стеллажа) — ключ зоны 9 выше (один на снимок домика и на погреб, 11.2 п. 8).
+PZ-CEL-02:   # «Ночные визиты» (6.1, T08) — движок поиска PIER-03 (Zone7Puzzles.pier03_*): места — доли крупного плана
+  #   cu_cel_floor (пол от подножия лестницы до стеллажей), одни в test и release; near — у какого стеллажа (не R2)
+  all:
+    spots:
+      crumbs: { at: [0.74, 0.70], rx: 0.05, ry: 0.05, line: DLG-CEL-010 }   # нижняя ступень, у перил
+      wax:    { at: [0.60, 0.80], rx: 0.07, ry: 0.05, line: DLG-CEL-011 }   # ступени и пол, цепочкой
+      path:   { at: [0.36, 0.84], rx: 0.12, ry: 0.06, line: DLG-CEL-012 }   # полоса стёртой пыли к западной стене
+      smear:  { at: [0.84, 0.36], rx: 0.04, ry: 0.08, line: DLG-CEL-013 }   # перила, на уровне руки
+      match:  { at: [0.10, 0.72], rx: 0.04, ry: 0.04, line: DLG-CEL-014, near: R3 }   # у основания R3 (не R2)
+    decoys: [ [0.22, 0.60], [0.48, 0.66], [0.92, 0.82] ]    # бочка, пятно сырости, ступень
+    radius: 0.05
+    door_rack: R2
+  easy:   { targets: [crumbs, wax, path], counter: true }
+  normal: { targets: [crumbs, wax, path, smear], counter: true, guess: { taps: 5, pauses: [3, 6, 10] } }   # 70a
+  hard:   { targets: [crumbs, wax, path, smear, match], counter: false, guess: { taps: 5, pauses: [3, 6, 10] } }
+PZ-CEL-04:   # «Манометры у двери» (6.2, T18): баллоны A, B (у двери), C (запасной); cock a → b переливает до дна /
+  #   до краёв; цель A = B, C = 0. limit — предохранитель (Н — кратчайшее + 2, С — кратчайшее), shortest — решатель
+  easy:   { caps: [4, 3, 1], start: [4, 0, 0], goal: [2, 2, 0], shortest: 3, hint_cocks: true }
+  normal: { caps: [8, 5, 3], start: [8, 0, 0], goal: [4, 4, 0], shortest: 7, limit: 9 }
+  hard:   { caps: [10, 7, 3], start: [10, 0, 0], goal: [5, 5, 0], shortest: 9, limit: 9 }
+PZ-CEL-01:   # «Мука на полу» (6.8, T06): дверь — R2 (геометрия мира = домик зоны 9); lean — наклон огонька фонаря к R2
+  #   в градусах (Л заметно, Н клонится, С едва); handfuls — на сколько стеллажей хватает горсти
+  all: { racks: [R1, R2, R3], door_rack: R2 }
+  easy:   { lean: 18, handfuls: 3 }
+  normal: { lean: 9, handfuls: 1 }
+  hard:   { lean: 3, handfuls: 1 }
+PZ-BOIL-03:   # «Кальки Тарна» (6.4, T03): отводы 1–6; кальки к схеме — первый крестик (двойной) на первый, второй
+  #   на второй; crosses — клетки схемы (x вправо, y вниз), d — вектор чужой кальки; на С форма у каждой своя
+  all:
+    crosses:
+      passages: { at: [[2, 1], [5, 2]], shape: circle }
+      tower:    { at: [[9, 1], [9, 5]], shape: square }
+      house:    { at: [[2, 5], [7, 5]], shape: triangle }
+      foreign:  { d: [2, 3], shape: circle }            # старая калька водопровода (С)
+  easy:   { outlets: { valve: 4, tower: 2, house: [1] }, tracings: [passages, tower] }
+  normal: { outlets: { valve: 5, tower: 2, house: [1, 4] }, tracings: [house, passages, tower], start_rot: [90, 180, 270] }
+  hard:   { outlets: { valve: 3, tower: 6, house: [1, 2, 5] }, tracings: [house, passages, tower, foreign],
+            start_rot: [270, 90, 180, 0] }
+PZ-BOIL-02:   # «Паропроводы» (6.5, T17): GENERATED — python3 game/tools/zone10_data.py --gen-pipes (seed в комментарии;
+  #   решатель: ровно одна паровая сеть). rows — сверху вниз, клетка «вид+поворот» (I прямая, L колено, T тройник;
+  #   поворот ×90° по часовой; * — закреплена); inlet — ряд входа пара слева; ports — отвод: [x, y, сторона];
+  #   answer — повороты секций с паром. Утверждение ЛД по картинке (spec 14.3 B5, revisit)
+  easy:   # seed 10401 (try 1)
+    inlet: 3
+    ports: { '1': [1, 3, S], '2': [3, 0, N], '4': [1, 0, N] }
+    rows:
+      - "L3 L1 L1* L0"
+      - "I1 T1* I0* L1"
+      - "T2 I2 L3* L0"
+      - "L2 T0* I1* L3"
+    answer: { '0,0': 1, '1,0': 3, '2,0': 1, '3,0': 3, '0,1': 0, '2,1': 0, '0,2': 0, '1,2': 1, '2,2': 3, '0,3': 3 }
+  normal:   # seed 10501 (try 0)
+    inlet: 4
+    ports: { '1': [4, 0, N], '2': [4, 3, E], '4': [2, 0, N], '5': [1, 4, S] }
+    rows:
+      - "T0 T1 T3 T2 T3"
+      - "I2* I0 L2 I2 L0"
+      - "L3 L2 L3* T2 I1"
+      - "L3 T0 L2* I3* L2"
+      - "L3* L3 L1 I2* T0"
+    answer: { '2,1': 1, '3,1': 1, '4,1': 2, '1,2': 1, '2,2': 3, '4,2': 0, '0,3': 1, '1,3': 3, '2,3': 2, '4,3': 0, '0,4': 3, '1,4': 1, '2,4': 3 }
+  hard:   # seed 10601 (try 2)
+    inlet: 2
+    ports: { '1': [1, 5, S], '2': [3, 0, N], '3': [5, 1, E], '5': [3, 5, S], '6': [1, 0, N] }
+    rows:
+      - "L3 L2 I2 I2 L0 I1*"
+      - "T3 I2 L1 T2 I1 L1*"
+      - "L1 T3* L0 I3 I1 I0*"
+      - "L3 I2 I2 I1* T1 L0"
+      - "I3 L2 T0 L2 L2* T3"
+      - "T0 T1 T2* L0 I0 T2"
+    answer: { '1,0': 0, '2,0': 1, '3,0': 1, '4,0': 2, '4,1': 0, '5,1': 1, '0,2': 2, '4,2': 0, '5,2': 0, '0,3': 0, '1,3': 1, '2,3': 1, '3,3': 1, '4,3': 3, '5,3': 3 }
+PZ-BOIL-01:   # «Щит передач» (6.6, T04): колёса сходятся, когда зубьев у пары — как на перемычке; up — U1, U2
+  #   (три зацепления), low — L1 (два); направление O — по чётности; lever — «дом / башня» (Н, С)
+  easy:   { engine: { teeth: 24, dir: cw }, tower: { teeth: 36, dir: cw }, bridges: { low: [42, 54] },
+            tray: [12, 18, 30], answer: { L1: 18 } }
+  normal: { engine: { teeth: 24, dir: cw }, tower: { teeth: 18, dir: ccw }, bridges: { up: [54, 42, 30], low: [60, 54] },
+            tray: [12, 16, 20, 30, 36, 42], answer: { U1: 30, U2: 12, lever: tower } }
+  hard:   { engine: { teeth: 30, dir: cw }, tower: { teeth: 24, dir: ccw }, bridges: { up: [48, 54, 60], low: [72, 66] },
+            tray: [12, 18, 20, 30, 36, 42, 48], answer: { U1: 18, U2: 36, lever: tower } }
+PZ-BOIL-04:   # «Обгоревшие планы» (6.7, T07, Ф-V-2): движок клочков ARCH-04 (Zone7Puzzles.arch04_*); штамп —
+  #   PZ-LIB-01 section + answer.number (не дублировать); route — карандашные стрелки (предварительно, канон — зона 11)
+  all: { route: [R, L, R] }
+  easy:   { pieces: 6, rotate: false, foreign: 0, start_rot: [0, 0, 0, 0, 0, 0] }
+  normal: { pieces: 8, rotate: true, foreign: 1, start_rot: [0, 90, 180, 0, 270, 90, 0, 180, 90] }
+  hard:   { pieces: 10, rotate: true, foreign: 2, start_rot: [90, 0, 270, 180, 0, 90, 270, 0, 180, 90, 0, 270] }
+PZ-BIL-03:   # «Разговор с Юлианом» (6.10, T20): слот → карточка; pool — что предлагается (Л — верные сами в лотке,
+  #   Н / С — карточки блокнота)
+  all: { slots: { s1: CL-PHONE-NIGHT, s2: CL-GATE-2310 } }
+  easy:   { pool: slots, check: per_slot }
+  normal: { pool: notebook, check: whole }
+  hard:   { pool: notebook, check: whole }
+PZ-STUDY-06:   # «Шкаф-дверь» (6.11, T04): гнёзда сверху вниз; side — куда смотрит носик (L / R, Н и С); links —
+  #   ведущий → ведомый; decoys — бурые следы-обманки
+  easy:   { slots: 3, start: [2, 1, 3], target: [1, 3, 2], links: [], decoys: [] }
+  normal: { slots: 4, start: [1, 2, 2], target: [4, 1, 3], start_side: [R, R, L], target_side: [L, R, R],
+            links: [[B, C]], decoys: [{ A: 2 }] }
+  hard:   { slots: 4, start: [2, 2, 4], target: [4, 1, 1], start_side: [L, L, R], target_side: [R, L, L],
+            links: [[A, B], [B, C]], decoys: [{ A: 1 }, { B: 3 }, { C: 2 }] }
+EV-ZONE10-ENTER:   # сюжетные часы (в release те же): часы холла — девять всю зону, обед — час
+  all: { clock: '09:00' }
+EV-Z10-LUNCH:   # {lunch_time} = этот ключ (slice_10.yaml text_params), новый не заводится
+  all: { clock: '13:00' }

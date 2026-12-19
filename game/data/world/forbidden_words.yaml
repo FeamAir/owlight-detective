@@ -41,4 +41,6 @@ forbidden:
   # slice-06-texts.md 14.3: доска CASE-03 — это и есть вывод; признание и всё, что открывается с EV-IDA-CONF
   allow: ['pz.case03.*', card.cl_case03, 'nb.clue.cl_case03.*', LOGIC-CASE-03, 'REACT-CASE03-*', 'DLG-IDAC-*',
           'DLG-END6-*', 'UI-END6-*', fact.ida.weld, people.ida.full, fact.night.ida_workshop, nb.casepage.zone6,
-          item.punch_card.desc, item.phono_crank.desc]
+          item.punch_card.desc, item.phono_crank.desc,
+          # зона 10 (slice-10-texts): после признания Иды (зона 6) — лист деда пропал у Иды
+          card.cl_frag_stolen, nb.casepage.zone10]

@@ -145,6 +145,11 @@ func new_game_at(level: String, sp: Dictionary) -> void:
 			state.set_flag("ev." + str(ev))
 	for it in sp.get("items", []):
 		state.give(it)
+	# zone 10 (slice_10.yaml z10_enter_study): a start already inside the next zone — its events and solves on top
+	for ev in sp.get("then_events", []):
+		state.set_flag("ev." + str(ev))
+	for pz in sp.get("then_solved", []):
+		state.solve(pz)
 	Zone2.update(state)
 	NpcLogic.refresh(state)
 	state.intro_done = true

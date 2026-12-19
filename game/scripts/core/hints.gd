@@ -18,6 +18,8 @@ static func wait_seconds(st: GameState, precise: bool) -> float:
 ## Front of the slice graph (каркас 3.5 п.1–3), in priority order:
 ## the puzzle the player touched last and left → mandatory puzzles in data order → others → slice end.
 static func front(st: GameState) -> Array:
+	if Zone10.in_zone(st):
+		return _front_zone10(st)
 	if Zone9.in_zone(st):
 		return _front_zone9(st)
 	if Zone8.in_zone(st):
@@ -311,6 +313,38 @@ static func _front_zone9(st: GameState) -> Array:
 	out.append_array(later)
 	if st.has("ev." + Zone9.CALL) and not st.has("ev." + Zone9.END):
 		out.append(Zone9.END)
+	var lp := st.last_puzzle
+	if lp != "" and out.has(lp) and not st.is_solved(lp) and st.requirements_met(st.data.node(lp)):
+		out.erase(lp)
+		out.push_front(lp)
+	return out
+
+
+## Zone 10 (slice-10-spec 8.3): the morning scene, then the cellar and the boiler room in their order, the passage
+## (both branches of Ф-V-1 until one is open; then only the open one's); the firebox is a bonus — not led to.
+## After the bell — Martha in the kitchen (EV-ZONE10-END); before it the lunch event leads to what is still open.
+static func _front_zone10(st: GameState) -> Array:
+	var out: Array = []
+	if st.has(Zone10.ENTRY_UNSEEN):
+		out.append(Zone10.ENTER)
+	var ids: Array = ["PZ-CEL-02", "PZ-CEL-04", "PZ-CEL-05", "PZ-BOIL-03", "PZ-BOIL-02", "PZ-BOIL-01"]
+	var west := st.gate_open("GT-P33")
+	var east := st.gate_open("GT-P32")
+	if not east:
+		ids.append_array(["PZ-CEL-01", "PZ-CEL-03"])
+	if not west:
+		ids.append_array(["PZ-BIL-03", "PZ-STUDY-06"])
+	var later: Array = []
+	for id in ids:
+		if st.is_solved(id):
+			continue
+		if st.requirements_met(st.data.node(id)):
+			out.append(id)
+		else:
+			later.append(id)
+	out.append_array(later)
+	if st.has("ev." + Zone10.LUNCH) and not st.has("ev." + Zone10.END):
+		out.push_front(Zone10.END)
 	var lp := st.last_puzzle
 	if lp != "" and out.has(lp) and not st.is_solved(lp) and st.requirements_met(st.data.node(lp)):
 		out.erase(lp)

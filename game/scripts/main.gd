@@ -33,7 +33,9 @@ func show_main_menu() -> void:
 	m.debug_start.connect(func(lvl: String, sp: Dictionary) -> void:
 		Game.new_game_at(lvl, sp)
 		Game.autosave()
-		_explore(true))
+		var e := _explore(true)
+		if Zone10.pending_entry(Game.state):
+			e.enter_zone10())      # zone 10 start points: right after «Конец зоны 9» — the morning in the kitchen
 	_set_screen(m)
 
 
@@ -57,7 +59,14 @@ func _continue() -> void:
 	if not Game.load_game():
 		show_main_menu()
 		return
-	if Game.state.slice_ended and Game.state.has("ev." + Zone9.END):
+	if Game.state.slice_ended and Game.state.has("ev." + Zone10.END):
+		_show_end10()
+	elif Zone10.pending_entry(Game.state):
+		# decision 55: a save from the «Конец зоны 9» screen («Дальше»): the morning of day three
+		Game.state.slice_ended = false
+		var e10 := _explore(false)
+		e10.enter_zone10()
+	elif Game.state.slice_ended and Game.state.has("ev." + Zone9.END):
 		_show_end9()
 	elif Zone9.pending_entry(Game.state):
 		# decision 55: a save from the «Конец зоны 8» screen (or right at the nursery door): zone 9 goes on
@@ -125,6 +134,7 @@ func _explore(fresh: bool) -> ExploreScreen:
 	e.zone7_finished.connect(_show_end7)
 	e.zone8_finished.connect(_show_end8)
 	e.zone9_finished.connect(_show_end9)
+	e.zone10_finished.connect(_show_end10)
 	_set_screen(e)
 	e.start(fresh)
 	return e
@@ -242,6 +252,25 @@ func _show_end8() -> void:
 func _show_end9() -> void:
 	Audio.set_screen("end")
 	var s := EndScreen9.new()
+	s.back_to_house.connect(func() -> void:
+		Game.state.slice_ended = false
+		Game.autosave()
+		_explore(false))
+	s.next_zone.connect(func() -> void:
+		# decision 55 / slice-10-spec 2.1: «Дальше» — the morning of day three in the kitchen
+		Game.state.slice_ended = false
+		Game.autosave()
+		var e := _explore(false)
+		e.enter_zone10())
+	s.new_game.connect(_choose_difficulty)
+	s.main_menu.connect(show_main_menu)
+	_set_screen(s)
+
+
+## «Конец зоны 10» (slice-10-spec 7.3); «Вернуться в дом» — back to the house after lunch, the zone stays done.
+func _show_end10() -> void:
+	Audio.set_screen("end")
+	var s := EndScreen10.new()
 	s.back_to_house.connect(func() -> void:
 		Game.state.slice_ended = false
 		Game.autosave()

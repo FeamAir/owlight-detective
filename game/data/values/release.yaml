@@ -348,7 +348,7 @@ CL-BARREL:
   all: { emptied: "20:00" }          # сюжет («в восемь», KIT-030) — не меняется
 DOC-MARTHA-LEDGER:   # подобрать окончательно позже (эхо акта IV — счётчик +1)
   all: { meter: "0388", meter_time: "21:00", barrel_time: "20:00" }
-SNAP-BUS-SCHEDULE:   # подобрать окончательно позже; BILJ-031 («около половины двенадцатого») — параметризовать
+SNAP-BUS-SCHEDULE:   # подобрать окончательно позже; felix_seen = {felix_back_time} (DLG-JUL10-023, slice-10-spec 10.4)
   all: { to_town: ["06:50", "13:15", "19:55"], to_gate: ["09:05", "14:40", "23:45"], felix_seen: "23:50" }
 # ======================================================================== зона 3 (slice-03-spec v0.3, 10.1, 10.2)
 # Релиз ≠ тест (10.2). Исключения (не значения загадок, совпадают с test): EV-EVENING-1.clock, EV-SUPPER-BELL.clock,
@@ -1563,3 +1563,81 @@ EV-ZONE9-ENTER:
   all: { clock: '22:00' }
 EV-NIGHT2-CALL:
   all: { clock: '23:00' }
+# ====================================================================== зона 10 (slice-10-spec v0.3, 10.2)
+#   PZ-CEL-02, PZ-CEL-01 — геометрия крупных планов, как test (ключи test); часы — как test.
+PZ-CEL-04:
+  easy:   { caps: [6, 4, 1], start: [6, 0, 0], goal: [3, 3, 0], shortest: 3, hint_cocks: true }
+  normal: { caps: [10, 7, 3], start: [10, 0, 0], goal: [5, 5, 0], shortest: 9, limit: 11 }
+  hard:   { caps: [8, 5, 3], start: [8, 0, 0], goal: [4, 4, 0], shortest: 7, limit: 7 }
+PZ-BOIL-03:
+  all:
+    crosses:
+      passages: { at: [[2, 1], [5, 2]], shape: circle }
+      tower:    { at: [[9, 1], [9, 5]], shape: square }
+      house:    { at: [[2, 5], [7, 5]], shape: triangle }
+      foreign:  { d: [2, 3], shape: circle }
+  easy:   { outlets: { valve: 2, tower: 5, house: [3] }, tracings: [passages, tower] }
+  normal: { outlets: { valve: 1, tower: 4, house: [2, 6] }, tracings: [house, passages, tower], start_rot: [180, 270, 90] }
+  hard:   { outlets: { valve: 4, tower: 1, house: [2, 3, 6] }, tracings: [house, passages, tower, foreign],
+            start_rot: [90, 270, 180, 0] }
+PZ-BOIL-02:   # «Паропроводы» (6.5, T17): GENERATED — python3 game/tools/zone10_data.py --gen-pipes (seed в комментарии;
+  #   решатель: ровно одна паровая сеть). rows — сверху вниз, клетка «вид+поворот» (I прямая, L колено, T тройник;
+  #   поворот ×90° по часовой; * — закреплена); inlet — ряд входа пара слева; ports — отвод: [x, y, сторона];
+  #   answer — повороты секций с паром. Утверждение ЛД по картинке (spec 14.3 B5, revisit)
+  easy:   # seed 20401 (try 0)
+    inlet: 3
+    ports: { '2': [3, 0, N], '3': [1, 3, S], '5': [2, 3, S] }
+    rows:
+      - "T3 L0 T1* L0"
+      - "I0* I1 I1 T3"
+      - "L1* L2 I1 T3*"
+      - "L1 I0 I0* L3*"
+    answer: { '1,0': 1, '2,0': 1, '3,0': 3, '1,1': 0, '2,1': 0, '0,2': 1, '1,2': 3, '2,2': 0, '0,3': 3, '2,3': 0 }
+  normal:   # seed 20501 (try 0)
+    inlet: 4
+    ports: { '1': [2, 0, N], '2': [4, 0, E], '4': [3, 0, N], '6': [0, 0, N] }
+    rows:
+      - "L3 T1 I1 I0* I1"
+      - "T2 I1 I1 I1 T3"
+      - "I1 T3* I1 I1 T3"
+      - "T1* T0 I1 I1 L3*"
+      - "I1* I2 T3* L0 I3"
+    answer: { '2,0': 0, '3,0': 0, '2,1': 0, '3,1': 0, '2,2': 0, '3,2': 0, '2,3': 0, '3,3': 0, '0,4': 1, '1,4': 1, '2,4': 3, '3,4': 3 }
+  hard:   # seed 20601 (try 0)
+    inlet: 4
+    ports: { '1': [2, 0, N], '2': [1, 0, N], '3': [5, 1, E], '4': [0, 0, N], '6': [5, 5, S] }
+    rows:
+      - "I0* L2 L3* L3 I0* I1"
+      - "I0* L2 L3 L2* I3 T2"
+      - "T1 I2 L1 T2 T3* T3"
+      - "I1 T2 I2 T3 L2 T2"
+      - "L2 I0* L2 I0 L2 T0"
+      - "L0 T3 T1 T2 T1 L0"
+    answer: { '0,0': 0, '1,0': 1, '2,0': 3, '0,1': 0, '1,1': 0, '2,1': 2, '0,2': 0, '1,2': 1, '2,2': 3, '0,3': 0, '0,4': 3 }
+PZ-BOIL-01:
+  easy:   { engine: { teeth: 18, dir: cw }, tower: { teeth: 30, dir: cw }, bridges: { low: [42, 54] },
+            tray: [12, 24, 36], answer: { L1: 24 } }
+  normal: { engine: { teeth: 36, dir: cw }, tower: { teeth: 24, dir: cw }, bridges: { up: [54, 48, 54], low: [48, 36] },
+            tray: [12, 16, 18, 20, 30, 42], answer: { L1: 12, lever: tower } }
+  hard:   { engine: { teeth: 24, dir: cw }, tower: { teeth: 30, dir: ccw }, bridges: { up: [60, 48, 42], low: [66, 72] },
+            tray: [12, 18, 20, 24, 36, 42, 48], answer: { U1: 36, U2: 12, lever: tower } }
+PZ-BOIL-04:
+  all: { route: [L, L, R] }
+  easy:   { pieces: 6, rotate: false, foreign: 0, start_rot: [0, 0, 0, 0, 0, 0] }
+  normal: { pieces: 8, rotate: true, foreign: 1, start_rot: [90, 0, 270, 180, 0, 90, 270, 0, 180] }
+  hard:   { pieces: 10, rotate: true, foreign: 2, start_rot: [0, 270, 90, 180, 90, 0, 180, 270, 0, 90, 180, 270] }
+PZ-BIL-03:
+  all: { slots: { s1: CL-PHONE-NIGHT, s2: CL-GATE-2310 } }
+  easy:   { pool: slots, check: per_slot }
+  normal: { pool: notebook, check: whole }
+  hard:   { pool: notebook, check: whole }
+PZ-STUDY-06:
+  easy:   { slots: 3, start: [1, 3, 2], target: [3, 2, 1], links: [], decoys: [] }
+  normal: { slots: 4, start: [3, 4, 1], target: [1, 2, 4], start_side: [L, L, R], target_side: [R, L, L],
+            links: [[B, C]], decoys: [{ A: 4 }] }
+  hard:   { slots: 4, start: [1, 4, 2], target: [3, 2, 4], start_side: [R, R, L], target_side: [L, R, R],
+            links: [[A, B], [B, C]], decoys: [{ A: 2 }, { B: 4 }, { C: 1 }] }
+EV-ZONE10-ENTER:   # сюжетные часы (как в test): часы холла — девять всю зону, обед — час
+  all: { clock: '09:00' }
+EV-Z10-LUNCH:   # {lunch_time} (slice_10.yaml text_params)
+  all: { clock: '13:00' }

@@ -260,6 +260,12 @@ func choose(tid: String) -> void:
 	_play(Array(t.get("lines", [])), func() -> void:
 		given.append_array(NpcLogic.finish_topic(Game.state, dialog_id, tid))
 		Game.state_changed.emit()
+		# zone 10 (BIL-03): the topic leads onto a puzzle screen — the talk closes, explore opens the puzzle
+		var opz := str(t.get("opens_puzzle", ""))
+		if opz != "" and not Game.state.is_solved(opz):
+			_on_end = {"puzzle": opz}
+			close()
+			return
 		_show_menu())
 
 

@@ -211,6 +211,8 @@ func zone_text_params() -> Dictionary:
 			_text_params[key].merge(Zone8.text_params(self, text_level))
 		if raw.has("slice9"):                 # zone 9: Veronica's contract sum (slice-09-spec 10.1)
 			_text_params[key].merge(Zone9.text_params(self, text_level))
+		if raw.has("slice10"):                # zone 10: lunch, Felix back, the gate mark, the steam outlets (slice-10-spec 9, 10.4)
+			_text_params[key].merge(Zone10.text_params(self, text_level))
 	return _text_params[key]
 
 

@@ -72,6 +72,7 @@ events:
   bell_ring_far:    { files: [sfx/bell_ring_far], bus: SFX, volume_db: -2, cooldown_s: 2.0 }   # шнур в гостиной → звонок на кухне (house_staging)
   # зона 3 (slice-03-spec 2.2 п. 12): колокольчик к ужину — пока тот же дальний звонок (заготовка; свой звук — звукорежиссёр)
   supper_bell:      { files: [sfx/bell_ring_far], bus: SFX, volume_db: 0, cooldown_s: 2.0 }
+  martha_bell:      { files: [sfx/bell_ring_far], bus: SFX, volume_db: 0, cooldown_s: 2.0 }      # зона 10: обед, колокольчик Марты сверху (заготовка)
   # Бой часов холла, мелодия LL-3 (clockwork_screen при решении; тап по часам после — interactions). Ноты — из values
   # (PZ-HALL-01.all.melody), цвет → высота — gen_audio_zone2.py NOTE_COLORS; по каким нотам собран — sfx/clock_melody.notes.json.
   # Ноты на экране и в «Кодах и числах» — картинкой (цвет + форма молоточка): слух для решения не нужен.
@@ -258,6 +259,17 @@ viewpoints:
     ambience:
       - { file: amb/amb_secretary_room_loop, volume_db: -4 }
       - { file: amb/amb_house_clocks_far_loop, volume_db: -16 }
+  # зона 10 (slice-10-spec 4.1): заготовки из звуков дома; свои петли погреба и котельной — звукорежиссёр
+  VP-CEL-1:                  # погреб: сырость, капель, кухня наверху
+    surface: tile
+    ambience:
+      - { file: amb/amb_drip_barrel_loop, volume_db: -8 }
+      - { file: amb/amb_kitchen_stove_loop, volume_db: -20 }
+  VP-BOIL-1:                 # котельная: тёплый котёл, тяга в топке, капель в погребе за дверью
+    surface: tile
+    ambience:
+      - { file: amb/amb_living_chimney_loop, volume_db: -6 }
+      - { file: amb/amb_drip_barrel_loop, volume_db: -20 }
   VP-CONS-1:                 # оранжерея: влажно, капель, ветер за стеклом
     surface: tile
     ambience:

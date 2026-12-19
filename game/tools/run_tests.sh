@@ -48,6 +48,8 @@ echo "== tools: zone 8 solvers — spec examples and unique answers (tools/test_
 python3 "$GAME_DIR/tools/test_zone8_solvers.py" 2>&1 | tail -3
 echo "== tools: zone 9 solvers — spec examples and unique answers (tools/test_zone9_solvers.py)"
 python3 "$GAME_DIR/tools/test_zone9_solvers.py" 2>&1 | tail -3
+echo "== tools: zone 10 solvers — spec examples, unique answers, the pipe generator (tools/test_zone10_solvers.py)"
+python3 "$GAME_DIR/tools/test_zone10_solvers.py" 2>&1 | tail -3
 
 echo "== import"
 "$GODOT" --headless --path "$GAME_DIR" --import >"$LOG_DIR/import.log" 2>&1 || { cat "$LOG_DIR/import.log"; exit 1; }
@@ -76,6 +78,7 @@ run smoke6 res://tests/smoke_zone6.gd     # zone 6: the afternoon to Ida's confe
 run smoke7 res://tests/smoke_zone7.gd     # zone 7: before supper to the supper of day 2 (zone 8) on every level, both plates of Ф-IV-2
 run smoke8 res://tests/smoke_zone8.gd     # zone 8: the evening of day 2 into zone 9 on every level, both branches of Ф-IV-1
 run smoke9 res://tests/smoke_zone9.gd     # zone 9: the nursery, the boudoir, «Ночь 2» to «Конец зоны 9» on every level
+run smoke10 res://tests/smoke_zone10.gd   # zone 10: the cellar, the boiler room, the passage to «Конец зоны 10» on every level, both branches of Ф-V-1
 
 if [ "$fail" -ne 0 ]; then
   echo "TESTS FAILED"

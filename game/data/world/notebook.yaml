@@ -86,6 +86,20 @@ clues:                                   # карточки «Улики», те
   - { id: CL-VER-SALE,       text: card.cl_ver_sale,       source: EV-VER-CONF }
   - { id: CL-TWO-LEAKS,      text: card.cl_two_leaks,      source: PZ-BOUD-03 }
   - { id: CL-CASE04,         text: card.cl_case04,         source: PZ-CASE-04 }
+  # --- зона 10 (slice-10-spec v0.3, 8.1; тексты 7). {route_valve} / {route_tower} / {felix_back_time} — values
+  #   (Zone10.text_params). CL-GAUGES-OK (8.1, «служебная») не заводится: CEL-05 ждёт solved.PZ-CEL-04.
+  - { id: CL-FRAG-STOLEN,  text: card.cl_frag_stolen,  source: EV-ZONE10-ENTER }
+  - { id: CL-BREAD,        text: card.cl_bread,        source: EV-ZONE10-ENTER }
+  - { id: CL-LAUNDRY,      text: card.cl_laundry,      source: EV-ZONE10-ENTER, evidence_no: 8 }
+  - { id: CL-CRUMBS,       text: card.cl_crumbs,       source: PZ-CEL-02 }
+  - { id: CL-BOILER-WARM,  text: card.cl_boiler_warm,  source: HS-BOIL-FIREBOX }
+  - { id: CL-STEAM-ROUTE,  text: card.cl_steam_route,  source: PZ-BOIL-03 }
+  - { id: CL-STEAM-SET,    text: card.cl_steam_set,    source: PZ-BOIL-02 }
+  - { id: CL-PATH-F6,      text: card.cl_path_f6,      source: PZ-BOIL-01 }
+  - { id: CL-FELIX-PLAN,   text: card.cl_felix_plan,   source: PZ-BOIL-04 }
+  - { id: CL-DRAFT,        text: card.cl_draft,        source: PZ-CEL-01 }
+  - { id: CL-JULIAN-SHELF, text: card.cl_julian_shelf, source: PZ-BIL-03, evidence_no: 10 }
+  - { id: CL-FELIX-2330,   text: card.cl_felix_2330,   source: PZ-BIL-03 }
 
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
@@ -194,6 +208,8 @@ documents:
       builder: boud_contract }           # + doc.boud.contract.talks / .supplier по уровню
   - { id: DOC-BOUD-GRIMM-LIST, text: doc.boud.list.head,      title: doc.boud.list.title,     from: PZ-BOUD-01,
       builder: boud_list }               # строки A–D по уровню, правило года, суммы — values
+  # --- зона 10 (slice-10-spec v0.3, 8.2): список для прачки (префикс doc.kit.* — аптечка зоны 4)
+  - { id: DOC-KITCHEN-LAUNDRY, text: doc.kitchen.laundry,    title: doc.kitchen.laundry.title, from: EV-ZONE10-ENTER }
   - { id: DOC-BOUD-DOCTOR,     text: doc.boud.doctor,         title: doc.boud.doctor.title,   from: PZ-BOUD-02 }
 
 snapshots:
@@ -250,6 +266,10 @@ snapshots:
   # --- зона 9 (slice-09-spec v0.2, 8.2): рисует движок из values (scripts/ui/zone9_snaps.gd) — план с ходами, схема погреба
   - { id: SNAP-DOLL-PLAN,   asset: snap_doll_plan,   auto: all, title: snap.doll_plan,   params_from: values.PZ-NURS-02 }
   - { id: SNAP-DOLL-CELLAR, asset: snap_doll_cellar, auto: all, title: snap.doll_cellar, params_from: values.PZ-CEL-03 }
+  # --- зона 10 (slice-10-spec v0.3, 8.2): рисует движок из values (scripts/ui/zone10_snaps.gd) — схема котельной с
+  #   кальками и номерами отводов (PZ-BOIL-03), собранный лист планов: штамп библиотеки и стрелки route (PZ-BOIL-04)
+  - { id: SNAP-BOIL-ROUTE,  asset: snap_boil_route,  auto: all, title: snap.boil_route,  params_from: values.PZ-BOIL-03 }
+  - { id: SNAP-PLANS-BURNT, asset: snap_plans_burnt, auto: all, title: snap.plans_burnt, params_from: values.PZ-BOIL-04 }
 
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
   - { id: CODE-PILLARS-ORDER,   from: values.PZ-GATE-01.pillars, kind: signs, title: code.pillars }
@@ -270,7 +290,8 @@ questions:
   # --- зона 2 (slice-02-spec 7.2). engine: notes — строки-пометки под вопросом (карандашом), when — условие.
   - { id: Q-CUP,       text: q.cup,       levels: [easy, normal, hard], kind: locked, closes_on: has_clue.CL-STUDY-CUP }
   - { id: Q-BOX,       text: q.box,       levels: [easy, normal], closes_on: solved.PZ-LIV-02 }
-  - { id: Q-WIRE,      text: q.wire,      levels: [easy, normal, hard], kind: locked }
+  - { id: Q-WIRE,      text: q.wire,      levels: [easy, normal, hard], kind: locked,
+      closes_on: seen.hs.HS-CEL-WIRE, notes: [ { text: q.wire.closed, when: seen.hs.HS-CEL-WIRE } ] }   # зона 10: провод в погребе
 # engine: v1.3 text_when — другой текст цели, когда выполнено условие (первое подходящее сверху; levels — на каких
 #   уровнях). На С цели без «где» (только «что»). Плашка «Новая цель» и «Дело» показывают текущий текст (spec 2.3, 13.2).
 # engine: v1.3 toast_priority — какая из одновременно открытых целей идёт в плашку первой (меньше = раньше); 13.2 п. 4.
@@ -306,6 +327,9 @@ questions:
   - { id: Q-SEC-CALL,      text: q.sec_call,      levels: [easy, normal, hard] }
   # --- зона 9 (slice-09-spec v0.2, 8.2): после BOUD-03 (on_solved_flow.question); закрывается в акте V (PASS-04)
   - { id: Q-REG-NO,        text: q.reg_no,        levels: [easy, normal, hard] }
+  # --- зона 10 (slice-10-spec v0.3, 8.1): смазка — утренняя сцена; ход — после П33 / П32 (CEL-03 / STUDY-06)
+  - { id: Q-GREASE,        text: q.grease,        levels: [easy, normal, hard] }
+  - { id: Q-PASSAGE,       text: q.passage,       levels: [easy, normal, hard] }
 
 goals:
   - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0,
@@ -463,6 +487,19 @@ goals:
   - { id: G-41, text: goal.g41, opens_on: ev.EV-NIGHT2-CALL, closes_on: ev.EV-ZONE9-END, main: true, toast_priority: 1,
       final: true, text_when: [ { when: ev.EV-NIGHT2-CALL, levels: [easy, normal], text: goal.g41.where } ],
       text_hard: goal.g41.hard }
+  # --- зона 10 (slice-10-spec v0.3, 2.2, 11.1; тексты 9). G-45 закрывает вход в ходы (любая ветка Ф-V-1); G-46 —
+  #   колокольчик Марты (EV-Z10-LUNCH) → касание Марты на кухне
+  - { id: G-42, text: goal.g42, opens_on: ev.EV-ZONE10-ENTER, closes_on: gate.GT-P24, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-ZONE10-ENTER, levels: [easy, normal], text: goal.g42.where } ], text_hard: goal.g42.hard }
+  - { id: G-43, text: goal.g43, opens_on: gate.GT-P24, closes_on: gate.GT-P31, main: true, toast_priority: 1,
+      text_when: [ { when: gate.GT-P24, levels: [easy, normal], text: goal.g43.where } ], text_hard: goal.g43.hard }
+  - { id: G-44, text: goal.g44, opens_on: gate.GT-P31, closes_on: solved.PZ-BOIL-01, main: true, toast_priority: 1,
+      text_when: [ { when: gate.GT-P31, levels: [easy, normal], text: goal.g44.where } ], text_hard: goal.g44.hard }
+  - { id: G-45, text: goal.g45, opens_on: gate.GT-P24, closes_on: gate.GT-P33, closes_on_any: [gate.GT-P32], toast_priority: 2,
+      text_when: [ { when: gate.GT-P24, levels: [easy, normal], text: goal.g45.where } ], text_hard: goal.g45.hard }
+  - { id: G-46, text: goal.g46, opens_on: ev.EV-Z10-LUNCH, closes_on: ev.EV-ZONE10-END, main: true, toast_priority: 1,
+      final: true, text_when: [ { when: ev.EV-Z10-LUNCH, levels: [easy, normal], text: goal.g46.where } ],
+      text_hard: goal.g46.hard }
 
 people:                                  # engine: карточки «Дело» → люди
   # engine: зона 2 — fact_keys: факты-строки (strings fact.*) «Люди», когда прозвучала реплика (spec 7.2, T6)
@@ -476,7 +513,8 @@ people:                                  # engine: карточки «Дело»
       fact_keys: [ { key: fact.martha.bell, when: line.DLG-KIT-002 },
                    { key: fact.martha.workshop, when: line.DLG-KIT-302 },
                    { key: fact.martha.tray, when: line.DLG-IDAM6-004 },
-                   { key: fact.martha.night, when: line.DLG-KIT-Z8-002 } ] }                        # зона 8                        # зона 6                     # зона 5
+                   { key: fact.martha.night, when: line.DLG-KIT-Z8-002 },
+                   { key: fact.martha.notary, when: line.DLG-MARTHA-Z10-003 } ] }                   # зона 10                        # зона 8                        # зона 6                     # зона 5
   - { id: VERONICA, name_key: speaker.VERONICA, facts: [DLG-INTRO-019, DLG-INTRO-021],
       fact_keys: [ { key: fact.veronica.police, when: line.DLG-VER-010 },
                    { key: fact.veronica.cons, when: solved.PZ-CASE-02, pencil: true },          # зона 4
@@ -493,7 +531,8 @@ people:                                  # engine: карточки «Дело»
                    { key: fact.felix.upstairs, when: line.DLG-KIT-Z8-011 },                    # зона 8
                    { key: fact.felix.plans, when: line.DLG-FELIX-101, pencil: true },
                    { key: fact.felix.study, when: line.DLG-FELS-011 },                            # зона 7
-                   { key: fact.felix.archive, when: line.DLG-FELS-031, pencil: true } ] }
+                   { key: fact.felix.archive, when: line.DLG-FELS-031, pencil: true },
+                   { key: fact.felix.back, when: line.DLG-JUL10-023 } ] }                       # зона 10 ({felix_back_time})
   # --- зона 3 (slice-03-spec 8.2 «Люди»): Ида — голос за дверью, без портрета; доктор — со слов Марты
   - { id: JULIAN,   name_key: speaker.JULIAN, facts: [],
       fact_keys: [ { key: fact.julian.evening, when: line.DLG-JULT-021, pencil: true },
@@ -507,7 +546,8 @@ people:                                  # engine: карточки «Дело»
                    { key: fact.ida.library, when: line.DLG-AFTN-002 },                            # зона 6
                    { key: fact.ida.weld, when: ev.EV-IDA-CONF },
                    { key: fact.ida.fragment, when: ev.EV-FRAG-IDA },                            # зона 7
-                   { key: fact.ida.lantern, when: line.DLG-IDA9-003 } ],                            # зона 9
+                   { key: fact.ida.lantern, when: line.DLG-IDA9-003 },                              # зона 9
+                   { key: fact.ida.stolen, when: line.DLG-IDA10-011 } ],                            # зона 10
       name_when: [ { when: ev.EV-IDA-CONF, key: people.ida.full } ] }
   - { id: DOCTOR,   name_key: speaker.DOCTOR, facts: [], fact_keys: [ { key: fact.doctor.away, when: line.DLG-KIT-201 },
       # --- зона 4 (texts 9.1): имя — с ужина или с таблички саквояжа; сон — его слова (П23)
@@ -584,6 +624,9 @@ margin_notes:
   - { text: nb.margin.telegram,  when: solved.PZ-SEC-03 }
   # зона 9 (slice-09-texts): номер поставщика — после «Двух утечек»
   - { text: nb.margin.reg_number, when: solved.PZ-BOUD-03 }
+  # зона 10 (slice-10-texts 7): шестое перо — после BOIL-01 (CL-PATH-F6), погреб — после «Ночных визитов»
+  - { text: nb.margin.feather6,  when: has_clue.CL-PATH-F6 }
+  - { text: nb.margin.cellar,    when: has_clue.CL-CRUMBS }
 # engine: «Что доказывает» of a clue card appears only after the player's own deduction (the puzzle / the board).
 clue_proves_after:
   CL-COAT-DRY: chapter.case01

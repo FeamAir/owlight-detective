@@ -32,7 +32,7 @@ patches:
   poker_orangery: { when: { all: [ev.EV-ZONE5-ENTER, { not: seen.z5_poker_again }] }, note: "VP-LIV-1: кочерга на полу у порога оранжереи (зона 5)" }
   # --- зона 6 (slice-06-spec v0.3, 5.5, 7.1, 14.3 A5): слои — каркас зоны 6 (blockout_zone6.gd, tools/render_patches.sh).
   #   Ящик шкафа cabinet_drawer_open — слой по values (якорь work_drawer_rRcC), не заплатка: item_layers / Zone6.
-  clock_13:      { when: { all: [ev.EV-ZONE6-ENTER, { not: ev.EV-ZONE6-END }] }, clock: { values: EV-ZONE6-ENTER.clock, shows: "13:00" },
+  clock_13:      { when: { any: [{ all: [ev.EV-ZONE6-ENTER, { not: ev.EV-ZONE6-END }] }, ev.EV-Z10-LUNCH] }, clock: { values: EV-ZONE6-ENTER.clock, shows: "13:00" },
                    note: "VP-HALL-1: часы холла стоят на часе дня всю зону 6 (spec 15 п. 8); clock_22 при этом снят" }
   # зона 9 (slice-09-spec 2.1 п. 3): вечером дверь Иды закрыта (под ней полоска света ida_light_strip); открыта только
   #   на сцене с фонарём (seen.z9_ida_at_door — Zone9.IDA_AT_DOOR, ставит lantern_start, снимает lantern_done)
@@ -67,7 +67,7 @@ patches:
   carbon_on_desk: { when: solved.PZ-SEC-01, note: "VP-SEC-1, cu_sec_desk: копирка из корзины лежит на столе под лампой" }
   secret_plate_in_door: { when: gate.GT-P26, note: "VP-SEC-1, VP-STUDY-1/2: ключ-пластина остаётся в скважине смежной двери (spec 168, 416)" }
   secdoor_open:  { when: gate.GT-P26, note: "VP-STUDY-1/2: смежная дверь в кабинет секретаря открыта до конца игры" }
-  terrace_shutters: { when: ev.EV-ZONE8-ENTER, note: "VP-STUDY-1/2: ставни террасной двери закрыты снаружи (вечер)" }
+  terrace_shutters: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-STUDY-1/2: ставни террасной двери закрыты снаружи (вечер)" }
   midnight_ring_up: { when: solved.PZ-STUDY-05, note: "VP-STUDY-1/2, cu_midnight_reading: кольцо-циферблат поднято за спиной совы, отсек открыт, перфокарта в щели" }
   salon_door_open: { when: vp.VP-MUS-1, note: "VP-LIV-1: двойная дверь салона (П17) открыта после первого входа в салон" }
   phono_crank:   { when: solved.PZ-MUS-01, note: "VP-MUS-1, cu_mus_phono: рукоять Иды в фонографе" }
@@ -85,5 +85,19 @@ patches:
   p29_open:      { when: gate.GT-P29, note: "VP-NURS-1: смежная дверь в будуар (П29) приоткрыта, в щели свет ламп" }
   secretaire_open: { when: solved.PZ-BOUD-01, note: "VP-BOUD-1, cu_boud_secretaire: доска откинута, ящики выдвинуты, тайник открыт" }
   ballerina_open: { when: solved.PZ-BOUD-02, note: "VP-BOUD-1, cu_boud_ballerina: шкатулка открыта, дно поднято" }
-  clock_23:      { when: ev.EV-NIGHT2-CALL, clock: { values: EV-NIGHT2-CALL.clock, shows: "23:00" },
+  clock_23:      { when: { all: [ev.EV-NIGHT2-CALL, { not: ev.EV-ZONE10-ENTER }] }, clock: { values: EV-NIGHT2-CALL.clock, shows: "23:00" },
                    note: "VP-HALL-1: часы холла бьют одиннадцать (только стрелки), Марта гасит лампы" }
+  # --- зона 10 (slice-10-spec v0.3, 4.4, 5.3, 14.4): слои — каркас программиста 2 (tools/render_patches.sh). День: вечерние
+  #   слои зон 8–9 сняты (terrace_shutters, clock_23 — выше). Марта у стола, Юлиан, Ида, доктор — фигуры npcs.yaml.
+  #   Часы холла бьют час после колокольчика — слой clock_13 зоны 6 (его условие выше дополнено EV-Z10-LUNCH).
+  clock_09:      { when: { all: [ev.EV-ZONE10-ENTER, { not: ev.EV-Z10-LUNCH }] }, clock: { values: EV-ZONE10-ENTER.clock, shows: "09:00" },
+                   note: "VP-HALL-1: часы холла — девять утра, вся зона 10 до обеда (только стрелки)" }
+  kit_laundry:   { when: { all: [ev.EV-ZONE10-ENTER, { not: ev.EV-ZONE10-END }] }, note: "VP-KIT-1: корзина с бельём, список для прачки на столе (зона 10)" }
+  cellar_door_open: { when: gate.GT-P24, note: "VP-KIT-1: дверь погреба приоткрыта, темнота лестницы (П24)" }
+  boilerdoor_open: { when: gate.GT-P31, note: "VP-CEL-1: тяжёлая дверь котельной ушла внутрь, ключ-вентиль на штоке (П31)" }
+  rack_open:     { when: solved.PZ-CEL-03, note: "VP-CEL-1: стеллаж R2 повёрнут внутрь, за ним лесенка вниз (П33)" }
+  pipes_set:     { when: solved.PZ-BOIL-02, note: "VP-BOIL-1, cu_boil_pipes: секции паропроводов — как их выставила Клара" }
+  panel_running: { when: solved.PZ-BOIL-01, note: "VP-BOIL-1, cu_boil_panel: машина крутится, валы идут" }
+  cover_open:    { when: solved.PZ-BOIL-01, note: "VP-BOIL-1, cu_boil_panel: кожух сбоку отщёлкнут, пера нет" }
+  bookcase_seam: { when: { all: [has_clue.CL-JULIAN-SHELF, { not: solved.PZ-STUDY-06 }] }, note: "VP-STUDY-1/2: шов и тёмный мазок смазки на раме шкафа" }
+  bookcase_open: { when: solved.PZ-STUDY-06, note: "VP-STUDY-1/2: задняя стенка шкафа отошла с защёлки (П32)" }

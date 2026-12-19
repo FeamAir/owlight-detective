@@ -537,7 +537,7 @@ func _finish_card(title_key: String) -> void:
 	var ln: String = str(node().get("logic_line", ""))
 	if ln != "":
 		Game.state.note_line(ln)
-	reaction = SolveFlow.pick_reaction(node(), errors, Game.state.last_reaction_tag)
+	reaction = SolveFlow.pick_reaction(node(), errors, Game.state.last_reaction_tag, level())
 	var ctx := logic_ctx.duplicate()
 	if not ctx.has("owned"):
 		ctx["owned"] = Game.state.clues

@@ -1,0 +1,7 @@
+# Заглушки строк зоны 10 (программист 1): ключи движка, которых нет в slice-10-texts.md. Ключ из strings_zone10.yaml
+#   (GENERATED) заглушку перекрывает.
+strings:
+  debug.sp.z10_enter:         { ru: "Зона 10: утро дня 3 (ветка сейфа)", en: "Zone 10: morning of day 3 (safe branch)" }
+  debug.sp.z10_enter_study:   { ru: "Зона 10: утро дня 3 (разговор с Юлианом решён)", en: "Zone 10: morning of day 3 (Julian's talk solved)" }
+  debug.test.z10_enter:       { ru: "Тест: зона 10", en: "Test: zone 10" }
+  debug.test.z10_enter_study: { ru: "Тест: зона 10 (ветка «кабинет»)", en: "Test: zone 10 (study branch)" }
