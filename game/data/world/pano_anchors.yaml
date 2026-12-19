@@ -1274,10 +1274,6 @@ viewpoints:
         yaw: 51.0
         pitch: -12.0
         size_deg: 1.0
-      doll_windrose_n:
-        yaw: 36.6
-        pitch: -15.0
-        size_deg: 0.7
       exit:VP-NURS-1>VP-BOUD-1:
         yaw: 81.1
         pitch: -24.2

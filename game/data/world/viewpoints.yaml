@@ -233,7 +233,7 @@ viewpoints:
           only_if: { flag: gate.GT-P30 },
           closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-GAL-Z8-HATCH } }
       # zone 9 (slice-09-spec 4.3): after the first entry with the lantern the nursery door stays open — a plain exit
-      - { to: VP-NURS-1, yaw: 220, pitch: -24.2, icon: door, label_key: exit.to_nursery, bend: true,
+      - { to: VP-NURS-1, yaw: 219.5, pitch: -24.2, icon: door, label_key: exit.to_nursery, bend: true,
           only_if: { flag: vp.VP-NURS-1 } }
     hotspots: [HS-GAL-WALL, HS-GAL-BOX, HS-GAL-TARN, HS-GAL-HATCH, HS-GAL-CUCKOO, HS-GAL-DOCDOOR, HS-GAL-IDADOOR,
                HS-GAL-NURSDOOR]
@@ -433,8 +433,8 @@ viewpoints:
     entry_from: {VP-GAL-1: {yaw: 0}, VP-BOUD-1: {yaw: 0}}
     interior: true
     exits:
-      - { to: VP-GAL-1, yaw: 201, pitch: -24.2, icon: door, label_key: exit.to_gallery, bend: true }
-      - { to: VP-BOUD-1, yaw: 81, pitch: -24.2, icon: door, label_key: exit.to_boudoir, gate: GT-P29, bend: true,
+      - { to: VP-GAL-1, yaw: 201.5, pitch: -24.2, icon: door, label_key: exit.to_gallery, bend: true }
+      - { to: VP-BOUD-1, yaw: 81.1, pitch: -24.2, icon: door, label_key: exit.to_boudoir, gate: GT-P29, bend: true,
           only_if: { flag: gate.GT-P29 } }   # до П29 на этом месте — HS-NURS-P29 (DLG-NURS-030)
     hotspots: [HS-NURS-DRAWING, HS-NURS-CHEST, HS-NURS-DOLLHOUSE, HS-NURS-P29, HS-NURS-TRAIN, HS-NURS-TOWER,
                HS-NURS-FRIEZE]
@@ -445,5 +445,5 @@ viewpoints:
     entry_from: {VP-NURS-1: {yaw: 0}}
     interior: true
     exits:
-      - { to: VP-NURS-1, yaw: 270, pitch: -24.2, icon: door, label_key: exit.to_nursery_from_boud, bend: true }
+      - { to: VP-NURS-1, yaw: 270.1, pitch: -24.2, icon: door, label_key: exit.to_nursery_from_boud, bend: true }
     hotspots: [HS-BOUD-SECRETAIRE, HS-BOUD-BOX, HS-BOUD-VERDOOR]

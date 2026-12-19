@@ -305,26 +305,6 @@ patches:
       vp: VP-GAL-1
       width_deg: 9.91
       yaw: 49.33
-  dollhouse_decoys:
-    shown_in:
-    - closeup: cu_nurs_dollhouse_open
-      image: dollhouse_decoys_at_cu_nurs_dollhouse_open
-      px: [321, 419]
-      rect: [0.53, 0.2722, 0.2006, 0.5819]
-    - closeup: cu_nurs_dollhouse_floor
-      image: dollhouse_decoys_at_cu_nurs_dollhouse_floor
-      px: [321, 419]
-      rect: [0.53, 0.2722, 0.2006, 0.5819]
-  dollhouse_labels:
-    shown_in:
-    - closeup: cu_nurs_dollhouse_open
-      image: dollhouse_labels_at_cu_nurs_dollhouse_open
-      px: [564, 503]
-      rect: [0.3769, 0.2972, 0.3525, 0.6986]
-    - closeup: cu_nurs_dollhouse_floor
-      image: dollhouse_labels_at_cu_nurs_dollhouse_floor
-      px: [564, 503]
-      rect: [0.3769, 0.2972, 0.3525, 0.6986]
   dollhouse_open:
     shown_in:
     - cam:
@@ -403,6 +383,21 @@ patches:
       image: ida_gearcards_at_cu_ida_desk
       px: [170, 120]
       rect: [0.6188, 0.375, 0.1062, 0.1667]
+  ida_light_strip:
+    shown_in:
+    - cam:
+        pitch: -13.26
+        rect: [0.022181, 0.015152, 0.992606, 1.0]
+        tx: 0.098816
+        ty: 0.02411
+        yaw: 137.16
+      height_deg: 2.72
+      image: ida_light_strip_at_VP-GAL-1
+      pitch: -13.28
+      px: [525, 130]
+      vp: VP-GAL-1
+      width_deg: 10.96
+      yaw: 137.25
   ida_table_filled:
     shown_in:
     - cam:
@@ -571,6 +566,21 @@ patches:
       vp: VP-LIV-1
       width_deg: 33.35
       yaw: 193.93
+  p29_open:
+    shown_in:
+    - cam:
+        pitch: -8.58
+        rect: [0.0, 0.0, 0.835774, 0.995625]
+        tx: 0.33483
+        ty: 0.560385
+        yaw: 75.23
+      height_deg: 58.24
+      image: p29_open_at_VP-NURS-1
+      pitch: -8.43
+      px: [799, 1593]
+      vp: VP-NURS-1
+      width_deg: 31.18
+      yaw: 72.05
   pantry_open:
     shown_in:
     - cam:

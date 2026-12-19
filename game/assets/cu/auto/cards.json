@@ -27,6 +27,20 @@
   "upscale": 3.3,
   "vp": "VP-ARCH-1"
  },
+ "HS-BOUD-VERDOOR": {
+  "pano": "pan_boud_1_eve",
+  "pano_sha1": "55a91765bd768eb8b285b5f988f4c1df79beef41",
+  "spec": {
+   "h": 960,
+   "pitch": -7.3,
+   "tan_h": 0.17503,
+   "tan_w": 0.17503,
+   "w": 960,
+   "yaw": 75.0
+  },
+  "upscale": 4.2,
+  "vp": "VP-BOUD-1"
+ },
  "HS-CHAP-BELL": {
   "pano": "pan_chap_n1_day",
   "pano_sha1": "55b7b534eda8497d70ccb7cfe638cddb1fc5b111",
@@ -223,6 +237,34 @@
   "upscale": 1.7,
   "vp": "VP-MUS-1"
  },
+ "HS-NURS-P29": {
+  "pano": "pan_nurs_1_lantern",
+  "pano_sha1": "d3d8fa251b3005db86a48e5ff020af85463dc6b0",
+  "spec": {
+   "h": 960,
+   "pitch": -8.3,
+   "tan_h": 0.19713,
+   "tan_w": 0.19713,
+   "w": 960,
+   "yaw": 77.1
+  },
+  "upscale": 3.8,
+  "vp": "VP-NURS-1"
+ },
+ "HS-NURS-TOWER": {
+  "pano": "pan_nurs_1_lantern",
+  "pano_sha1": "d3d8fa251b3005db86a48e5ff020af85463dc6b0",
+  "spec": {
+   "h": 960,
+   "pitch": -6.8,
+   "tan_h": 0.16648,
+   "tan_w": 0.16648,
+   "w": 960,
+   "yaw": 247.5
+  },
+  "upscale": 4.5,
+  "vp": "VP-NURS-1"
+ },
  "HS-PIER-LIFEBUOY": {
   "pano": "pan_pier_n1_day",
   "pano_sha1": "d44572ed9910c8d22c604489543433f7acd73577",
@@ -253,7 +295,7 @@
  },
  "HS-SEC-CORRDOOR": {
   "pano": "pan_sec_1_eve",
-  "pano_sha1": "d9ea9d3ac04a8862b35157e00df5e26dce5cc340",
+  "pano_sha1": "76a09ec47bb28965c50a9146dd0f8834edf62c3e",
   "spec": {
    "h": 960,
    "pitch": -8.1,
@@ -267,7 +309,7 @@
  },
  "HS-SEC-PHONE": {
   "pano": "pan_sec_1_eve",
-  "pano_sha1": "d9ea9d3ac04a8862b35157e00df5e26dce5cc340",
+  "pano_sha1": "76a09ec47bb28965c50a9146dd0f8834edf62c3e",
   "spec": {
    "h": 960,
    "pitch": -0.5,

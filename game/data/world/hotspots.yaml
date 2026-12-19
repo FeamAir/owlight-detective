@@ -1681,12 +1681,12 @@ hotspots:
   #   render_panos.sh перепишет их по pano_anchors.yaml. До рендера — предупреждения data_build (tools/zone9_data.py).
   - id: HS-NURS-DRAWING                  # детский рисунок мелками: паровозик с цветными вагончиками, подпись «В.»
     vp: VP-NURS-1
-    pos: { yaw: 318, pitch: -5, size_deg: 14 }
+    pos: { yaw: 318.2, pitch: -4.7, size_deg: 14 }
     action: { kind: document, doc: DOC-NURS-DRAWING }
     on_first: { line: DLG-NURS-010 }
   - id: HS-NURS-CHEST                    # сундук: на крышке — латунная ось с кубиками, под осью — защёлка (NURS-01)
     vp: VP-NURS-1
-    pos: { yaw: 0, pitch: -22, size_deg: 18 }
+    pos: { yaw: 359.4, pitch: -13.5, size_deg: 17.9 }
     action:
       kind: puzzle
       puzzle: PZ-NURS-01
@@ -1697,7 +1697,7 @@ hotspots:
     on_first: { line: DLG-NURS-012 }
   - id: HS-NURS-DOLLHOUSE                # кукольный домик-копия усадьбы, фасадом к стене (NURS-02)
     vp: VP-NURS-1
-    pos: { yaw: 38, pitch: -12, size_deg: 22 }
+    pos: { yaw: 39.9, pitch: -8.2, size_deg: 22.4 }
     action:
       kind: puzzle
       puzzle: PZ-NURS-02
@@ -1708,13 +1708,13 @@ hotspots:
     on_first: { line: DLG-NURS-020 }     # seen.hs.HS-NURS-DOLLHOUSE — слой dollhouse_open (стенки сняты)
   - id: HS-NURS-P29                      # дверь в будуар: ручки нет, засов в раме, у порога арка тоннеля (до П29)
     vp: VP-NURS-1
-    pos: { yaw: 81, pitch: -8, size_deg: 14 }
+    pos: { yaw: 77.1, pitch: -8.3, size_deg: 16.4 }
     badge: keyhole
     only_if: {not_flag: gate.GT-P29}     # после NURS-03 — метка перехода → VP-BOUD-1
     action: { kind: line, line: DLG-NURS-030 }   # seen.hs.HS-NURS-P29 открывает G-37
   - id: HS-NURS-TRAIN                    # железная дорога: депо, рельсы к тоннелю, коробка запасных рельсов (NURS-03)
     vp: VP-NURS-1
-    pos: { yaw: 126, pitch: -38, size_deg: 20 }
+    pos: { yaw: 126.3, pitch: -31.7, size_deg: 17.1 }
     action:
       kind: puzzle
       puzzle: PZ-NURS-03
@@ -1725,16 +1725,16 @@ hotspots:
     on_first: { line: DLG-NURS-032 }
   - id: HS-NURS-TOWER                    # башенка из 4 кубиков на подоконнике-полке (LL-1, эхо — без экрана)
     vp: VP-NURS-1
-    pos: { yaw: 247, pitch: -18, size_deg: 14 }
+    pos: { yaw: 247.5, pitch: -6.8, size_deg: 13.9 }
     action: { kind: line, line: DLG-NURS-040 }
   - id: HS-NURS-FRIEZE                   # роза знаков Тарна на стене: 8 знаков по сторонам, числа и цветные кружки
     vp: VP-NURS-1
-    pos: { yaw: 270, pitch: 0, size_deg: 16 }
+    pos: { yaw: 269.7, pitch: 0.9, size_deg: 16.1 }
     action: { kind: document, doc: DOC-NURS-FRIEZE }
     on_first: { line: DLG-NURS-004, lines: [DLG-NURS-005], give: [CL-SIGNS-3] }   # страница «Знаки» — с Волной
   - id: HS-BOUD-SECRETAIRE               # секретер: инкрустация над ящиками, лоток-коромысло, замок-календарь (BOUD-01)
     vp: VP-BOUD-1
-    pos: { yaw: 0, pitch: -8, size_deg: 24 }
+    pos: { yaw: 358.4, pitch: -6.9, size_deg: 25.5 }
     action:
       kind: puzzle
       puzzle: PZ-BOUD-01
@@ -1745,7 +1745,7 @@ hotspots:
     on_first: { line: DLG-BOUD-003 }     # бумага с водяным знаком (эхо зоны 4)
   - id: HS-BOUD-BOX                      # шкатулка с балериной на туалетном столике (BOUD-02, бонус)
     vp: VP-BOUD-1
-    pos: { yaw: 58, pitch: -20, size_deg: 14 }
+    pos: { yaw: 53, pitch: -10, size_deg: 13.8 }
     action:
       kind: puzzle
       puzzle: PZ-BOUD-02
@@ -1756,6 +1756,6 @@ hotspots:
     on_first: { line: DLG-BOUD-020 }
   - id: HS-BOUD-VERDOOR                  # дверь Вероники в её комнаты: заперта изнутри крыла
     vp: VP-BOUD-1
-    pos: { yaw: 76, pitch: -6, size_deg: 14 }
+    pos: { yaw: 75, pitch: -7.3, size_deg: 14.6 }
     badge: keyhole
     action: { kind: line, line: DLG-BOUD-030 }
