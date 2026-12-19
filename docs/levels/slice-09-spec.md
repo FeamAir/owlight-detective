@@ -328,7 +328,7 @@ v0.1 принят решением 74. Шаг 1 решения 55. Каркас 
 | все готовые | `eve_<vp>` зоны 8 + тон `light: evening` | вся зона |
 | VP-GAL-1 | `nursdoor_unlocked` (зона 8); `ida_light_strip` (полоска света под дверью Иды) до `EV-LANTERN`; `ida_door_lantern` (Ида на пороге с фонарём) — только сцена; `nursdoor_open` (дверь детской распахнута, внутри тёплый отсвет фонаря) после первого входа | вход / сцена / после |
 | VP-LIV-1 | `doctor_liv` (зона 8) + **`veronica_liv`** до `EV-VER-CONF`; после — только доктор. Вероника (v0.2, каркас) сидит **не у камина**, а в (−5,6; −82,25): от VP-LIV-1 (−8,4; −81,2) это азимут ~69°, 3,0 м (≥ 2,5). У камина она закрывала шнур звонка `HS-LIV-BELLCORD`. Сидит в стороне от доктора, ближе к проёму в холл | до / после |
-| VP-HALL-1 | `clock_22` → `clock_23` + `martha_hall_lamp` (Марта с лампой, спрайт зоны 4 `martha_hall`) при `EV-NIGHT2-CALL` | конец |
+| VP-HALL-1 | `clock_22` → `clock_23`; Марта — спрайт зоны 4 `martha_hall` (решение 77: отдельного слоя лампы нет) при `EV-NIGHT2-CALL` | конец |
 | VP-NURS-1 | `chest_open` (крышка поднята, перо взято) после `NURS-01`; `dollhouse_open` (стенки сняты, лежат рядом) после первого касания домика; `train_in_tunnel` (паровозик в тоннеле) + `p29_open` после `NURS-03` | после |
 | VP-BOUD-1 | `secretaire_open` после `BOUD-01`; `ver_boud` (Вероника у своей двери) — только сцена; `ballerina_open` после `BOUD-02` | после / сцена |
 
@@ -744,7 +744,7 @@ v0.1 принят решением 74. Шаг 1 решения 55. Каркас 
 | вход | у себя, свет под дверью | гостиная, в стороне от камина и доктора (`veronica_liv`, 5.3) | гостиная | кухня | бильярдная | у себя в крыле, не появляется | 22 |
 | `EV-LANTERN` | на пороге с фонарём (`ida_door_lantern`) | — | — | — | — | — | 22 |
 | `EV-VER-CONF` | у себя | **будуар** (входит из крыла) → уходит к себе | гостиная один | кухня | бильярдная | — | 22 |
-| `EV-NIGHT2-CALL` | у себя | у себя | ушёл наверх | **холл с лампой** (`martha_hall_lamp`) | у себя | — | 23 |
+| `EV-NIGHT2-CALL` | у себя | у себя | ушёл наверх | **холл** (`martha_hall`) | у себя | — | 23 |
 
 - **Ида** (`DLG-IDA9-*`): даёт фонарь; потом на касание двери — `DLG-IDADOOR-Z9` (ст: «Я ещё посижу. Спокойной ночи»). **Никаких предчувствий** (библия 7.3): ни «заприте дверь», ни «мне страшно».
 - **Вероника** до признания — в гостиной; тема `VER9.evening` (ст, необязательно): холодно, «поздно для разговоров». После `EV-VER-CONF` в разговор не вступает до утра.
@@ -981,7 +981,7 @@ slice:
     - { id: EV-VER-CONF, after: solved.PZ-BOUD-01, at: VP-BOUD-1, sprite: ver_boud,
         lines: [DLG-VERCONF-001, …, DLG-VERCONF-012], gives: [CL-VER-SALE], autosave: true }
     - { id: EV-NIGHT2-CALL, requires: { all_of: [PZ-CASE-04, PZ-NURS-01, PZ-NURS-02] }, clock: 23,
-        layers: [clock_23, martha_hall_lamp] }
+        layers: [clock_23] }
   gates:
     - { id: GT-NURS, by: IT-LANTERN, at: HS-GAL-NURSDOOR, opens: [VP-GAL-1, VP-NURS-1], consumes: false, auto: true }
     - { id: GT-P29, by: PZ-NURS-03, at: HS-NURS-P29, opens: [VP-NURS-1, VP-BOUD-1] }
