@@ -50,7 +50,12 @@ var shimmer := false
 var _mat: ShaderMaterial
 var _mode := PanoMath.view_mode(null)   # per-viewpoint projection (set_projection; viewpoints.yaml projection)
 var _rect: ColorRect
-var _overlay: Control
+var _overlay: Control              # interface marks (exits, badges, «…»)
+var _world: Control                # people, things, patches, clocks drawn over the panorama
+var _tone: ColorRect               # the evening tone over the panorama and _world (PanoLight)
+var _tone_bb: BackBufferCopy
+var _tone_mat: ShaderMaterial
+var light := ""                    # "" — as painted; "evening" — the engine's evening tone (set_light)
 var _relief: ReliefLayer          # signs carved in the painted stone (SignDraw.relief)
 var _veil: ColorRect              # talk background: blurs and dims the panorama with everything standing in it
 var _veil_mat: ShaderMaterial
@@ -94,6 +99,23 @@ func _ready() -> void:
 	add_child(fx)
 	_relief = ReliefLayer.add_to(self)
 	_relief.draw.connect(_draw_relief)
+	_world = Control.new()
+	UiKit.full_rect(_world)
+	_world.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_world.draw.connect(_draw_world)
+	add_child(_world)
+	# the evening tone (slice enter.light: evening) over the panorama and everything standing in it, under the marks
+	_tone_bb = BackBufferCopy.new()
+	_tone_bb.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	add_child(_tone_bb)
+	_tone = ColorRect.new()
+	UiKit.full_rect(_tone)
+	_tone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tone_mat = ShaderMaterial.new()
+	_tone_mat.shader = load("res://scripts/ui/pano_evening.gdshader")
+	_tone.material = _tone_mat
+	add_child(_tone)
+	set_light("")
 	_overlay = Control.new()
 	UiKit.full_rect(_overlay)
 	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -277,6 +299,16 @@ func set_texture(tex: Texture2D) -> void:
 	_mat.set_shader_parameter("pano", tex)
 
 
+## The light of the picture (PanoLight.of): "evening" — the engine darkens and warms the painted day (slice-08-spec 4.5,
+## exposure −0.6, warmer, deeper low corners) while the lamps, fire and their halos keep their brightness; "" — off.
+func set_light(kind: String) -> void:
+	light = kind
+	var on := kind == "evening"
+	_tone.visible = on
+	_tone_bb.visible = on
+	_tone_mat.set_shader_parameter("amount", 1.0 if on else 0.0)
+
+
 ## The panorama shown (an item card of a thing the engine draws looks at it close — ItemCard).
 func get_texture() -> Texture2D:
 	return _mat.get_shader_parameter("pano") as Texture2D
@@ -375,6 +407,7 @@ func _process(delta: float) -> void:
 		_mat.set_shader_parameter("pannini_s", float(_mode["s"]))
 		_mat.set_shader_parameter("pitch_shift", bool(_mode["shift"]))
 		_mat.set_shader_parameter("aspect", sz.x / sz.y)
+	_world.queue_redraw()
 	_overlay.queue_redraw()
 	_relief.queue_redraw()
 	if _veil.visible:
@@ -552,7 +585,8 @@ func _draw_relief() -> void:
 				str(dc.get("style", "standard")))
 
 
-func _draw_overlay() -> void:
+## The world over the panorama (under the evening tone): the signs' clocks and drawers, people, things, patches.
+func _draw_world() -> void:
 	var ppd := PanoMath.px_per_degree(size, projection().x)
 	for dc in decals:
 		if dc.get("kind", "sign") == "drawer":
@@ -563,9 +597,17 @@ func _draw_overlay() -> void:
 			continue
 		if screen_pos(dc["yaw"], dc["pitch"])["visible"]:
 			_draw_wallclock(dc)
-	var marks := marks_allowed()
 	for f in figures:
-		_draw_figure(f, marks)
+		_draw_figure(f)
+
+
+## The interface marks over the world (over the evening tone): «…» bubbles, shimmer, door badges, transition marks.
+func _draw_overlay() -> void:
+	var ppd := PanoMath.px_per_degree(size, projection().x)
+	var marks := marks_allowed()
+	if marks:
+		for f in figures:
+			_draw_bubble(f)
 	if not marks:
 		if show_debug:
 			_draw_debug(ppd)
@@ -680,7 +722,8 @@ func sprite_mesh(cy: float, cp: float, w: float, h: float, grow_up: float = 1.0,
 	return {"points": pts, "uvs": uvs, "indices": idx, "top": pts[ti] if ok[ti] else null}
 
 
-func _draw_figure(f: Dictionary, marks: bool = true) -> void:
+func _draw_figure(f: Dictionary) -> void:
+	f["_top"] = null
 	var tex: Texture2D = f.get("tex")
 	if tex == null and not f.get("placeholder", false):
 		return
@@ -702,7 +745,7 @@ func _draw_figure(f: Dictionary, marks: bool = true) -> void:
 		cols.resize(pts.size())
 		cols.fill(col)
 		# a triangle list — no triangulation (draw_polygon failed on near-degenerate quads)
-		RenderingServer.canvas_item_add_triangle_array(_overlay.get_canvas_item(), idx, pts, cols, m["uvs"],
+		RenderingServer.canvas_item_add_triangle_array(_world.get_canvas_item(), idx, pts, cols, m["uvs"],
 			PackedInt32Array(), PackedFloat32Array(), tex.get_rid())
 		top_v = m["top"]
 	else:
@@ -718,31 +761,41 @@ func _draw_figure(f: Dictionary, marks: bool = true) -> void:
 		var bottom := (q[2] + q[3]) * 0.5
 		var w := (q[1] - q[0]).length()
 		var hh := (bottom - top).length()
-		_overlay.draw_colored_polygon(PackedVector2Array([top + Vector2(-w * 0.32, hh * 0.22), top + Vector2(w * 0.32, hh * 0.22),
+		_world.draw_colored_polygon(PackedVector2Array([top + Vector2(-w * 0.32, hh * 0.22), top + Vector2(w * 0.32, hh * 0.22),
 			bottom + Vector2(w * 0.5, 0), bottom + Vector2(-w * 0.5, 0)]), sil)
-		_overlay.draw_circle(top + Vector2(0, hh * 0.11), w * 0.2, sil)
-	if f.get("talk", false) and marks and top_v != null:
-		var top: Vector2 = top_v
-		var bob := sin(_time * 2.2 + float(f.get("phase", 0.0))) * 4.0
-		var c := top + Vector2(0, -42.0 + bob)
-		var bw := 72.0
-		var bh := 52.0
-		var pts := PackedVector2Array()
-		for i in 33:
-			var t := TAU * i / 32.0
-			pts.append(c + Vector2(cos(t) * bw * 0.5, sin(t) * bh * 0.5))
-		var tail := PackedVector2Array([c + Vector2(-8, bh * 0.42), c + Vector2(6, bh * 0.45), top + Vector2(-2, -10 + bob)])
-		_overlay.draw_colored_polygon(tail, Color(UiKit.IVORY, a))
-		_overlay.draw_colored_polygon(pts, Color(UiKit.IVORY, a))
-		_overlay.draw_polyline(pts, Color(UiKit.INK, a), 3.0)
-		_overlay.draw_polyline(tail, Color(UiKit.INK, a), 3.0)
-		if f.get("important", false):
-			# zone 2: «!» — a topic with a consequence (П21, spec 6)
-			_overlay.draw_rect(Rect2(c + Vector2(-4, -16), Vector2(8, 20)), Color(UiKit.MAPLE, a))
-			_overlay.draw_circle(c + Vector2(0, 14), 5.0, Color(UiKit.MAPLE, a))
-		else:
-			for k in 3:
-				_overlay.draw_circle(c + Vector2((k - 1) * 17.0, 1.0), 5.0, Color(UiKit.INK, a))
+		_world.draw_circle(top + Vector2(0, hh * 0.11), w * 0.2, sil)
+	f["_top"] = top_v                      # the «…» bubble (marks layer) hangs over it
+
+
+## The «…» bubble over a person who has something to say (a mark: drawn on the marks layer, over the evening tone).
+func _draw_bubble(f: Dictionary) -> void:
+	var top_v: Variant = f.get("_top")
+	if not f.get("talk", false) or top_v == null:
+		return
+	var a := clampf(float(f.get("alpha", 1.0)), 0.0, 1.0)
+	if a <= 0.01:
+		return
+	var top: Vector2 = top_v
+	var bob := sin(_time * 2.2 + float(f.get("phase", 0.0))) * 4.0
+	var c := top + Vector2(0, -42.0 + bob)
+	var bw := 72.0
+	var bh := 52.0
+	var pts := PackedVector2Array()
+	for i in 33:
+		var t := TAU * i / 32.0
+		pts.append(c + Vector2(cos(t) * bw * 0.5, sin(t) * bh * 0.5))
+	var tail := PackedVector2Array([c + Vector2(-8, bh * 0.42), c + Vector2(6, bh * 0.45), top + Vector2(-2, -10 + bob)])
+	_overlay.draw_colored_polygon(tail, Color(UiKit.IVORY, a))
+	_overlay.draw_colored_polygon(pts, Color(UiKit.IVORY, a))
+	_overlay.draw_polyline(pts, Color(UiKit.INK, a), 3.0)
+	_overlay.draw_polyline(tail, Color(UiKit.INK, a), 3.0)
+	if f.get("important", false):
+		# zone 2: «!» — a topic with a consequence (П21, spec 6)
+		_overlay.draw_rect(Rect2(c + Vector2(-4, -16), Vector2(8, 20)), Color(UiKit.MAPLE, a))
+		_overlay.draw_circle(c + Vector2(0, 14), 5.0, Color(UiKit.MAPLE, a))
+	else:
+		for k in 3:
+			_overlay.draw_circle(c + Vector2((k - 1) * 17.0, 1.0), 5.0, Color(UiKit.INK, a))
 
 
 ## Art of the wall clock when the overlay gives none (viewpoints.yaml → overlay wallclock → art). Degrees are the
@@ -793,7 +846,7 @@ func _fill_uv(fr: Dictionary, uvs: Array, col: Color) -> void:
 	var cols := PackedColorArray()
 	cols.resize(pts.size())
 	cols.fill(col)
-	RenderingServer.canvas_item_add_triangle_array(_overlay.get_canvas_item(), idx, pts, cols)
+	RenderingServer.canvas_item_add_triangle_array(_world.get_canvas_item(), idx, pts, cols)
 
 
 ## Zone 6 (cabinet_drawer_open): a drawer of the plan cabinet pulled out — the dark opening over its closed front,
@@ -803,20 +856,20 @@ func _draw_drawer(c: Vector2, w: float) -> void:
 	var h := w * 0.72
 	var wood := Color("#8A6A45")
 	var inner := Color("#B79A72")
-	_overlay.draw_rect(Rect2(c - Vector2(w, h) * 0.5, Vector2(w, h)), Color("#1E140C", 0.95))
+	_world.draw_rect(Rect2(c - Vector2(w, h) * 0.5, Vector2(w, h)), Color("#1E140C", 0.95))
 	var top := c.y + h * 0.5 - h * 0.15
 	var out := h * 0.55
 	var spread := w * 0.06
 	var pts := PackedVector2Array([Vector2(c.x - w * 0.46, top), Vector2(c.x + w * 0.46, top),
 		Vector2(c.x + w * 0.46 + spread, top + out), Vector2(c.x - w * 0.46 - spread, top + out)])
-	_overlay.draw_colored_polygon(pts, inner)
-	_overlay.draw_polyline(PackedVector2Array([pts[0], pts[3]]), wood.darkened(0.3), maxf(1.0, w * 0.03))
-	_overlay.draw_polyline(PackedVector2Array([pts[1], pts[2]]), wood.darkened(0.3), maxf(1.0, w * 0.03))
+	_world.draw_colored_polygon(pts, inner)
+	_world.draw_polyline(PackedVector2Array([pts[0], pts[3]]), wood.darkened(0.3), maxf(1.0, w * 0.03))
+	_world.draw_polyline(PackedVector2Array([pts[1], pts[2]]), wood.darkened(0.3), maxf(1.0, w * 0.03))
 	var fw := w * 0.92 + spread * 2.0
 	var fr := Rect2(Vector2(c.x - fw * 0.5, top + out), Vector2(fw, h * 0.55))
-	_overlay.draw_rect(fr, wood)
-	_overlay.draw_rect(fr, wood.darkened(0.45), false, maxf(1.0, w * 0.025))
-	_overlay.draw_rect(Rect2(fr.get_center() - Vector2(w * 0.14, h * 0.05), Vector2(w * 0.28, h * 0.1)), Color("#C9A24A"))
+	_world.draw_rect(fr, wood)
+	_world.draw_rect(fr, wood.darkened(0.45), false, maxf(1.0, w * 0.025))
+	_world.draw_rect(Rect2(fr.get_center() - Vector2(w * 0.14, h * 0.05), Vector2(w * 0.28, h * 0.1)), Color("#C9A24A"))
 
 
 ## Ходики (hard only; spec 1670 — a false time for GATE-03): the painted body (gate_wallclock_body) and pendulum
@@ -869,7 +922,7 @@ func _draw_wallclock(dc: Dictionary) -> void:
 			var cols := PackedColorArray()
 			cols.resize(pts.size())
 			cols.fill(Color.WHITE)
-			RenderingServer.canvas_item_add_triangle_array(_overlay.get_canvas_item(), idx, pts, cols, uvs,
+			RenderingServer.canvas_item_add_triangle_array(_world.get_canvas_item(), idx, pts, cols, uvs,
 				PackedInt32Array(), PackedFloat32Array(), ptex.get_rid())
 	else:
 		var rod := 0.06
@@ -893,7 +946,7 @@ func _draw_wallclock(dc: Dictionary) -> void:
 			var bcols := PackedColorArray()
 			bcols.resize(bpts.size())
 			bcols.fill(Color.WHITE)
-			RenderingServer.canvas_item_add_triangle_array(_overlay.get_canvas_item(), idx2, bpts, bcols, m["uvs"],
+			RenderingServer.canvas_item_add_triangle_array(_world.get_canvas_item(), idx2, bpts, bcols, m["uvs"],
 				PackedInt32Array(), PackedFloat32Array(), btex.get_rid())
 	else:
 		_fill_uv(fr, [Vector2(0, 0), Vector2(1, 0), Vector2(1, minf(fv + float(face["r"]) * w / h * 1.3, 1.0)),

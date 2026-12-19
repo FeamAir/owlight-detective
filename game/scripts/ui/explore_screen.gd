@@ -242,7 +242,9 @@ func start(play_enter_lines: bool) -> void:
 
 func _load_vp(vp_id: String) -> void:
 	var vp := Game.data.viewpoint(vp_id)
-	pano.set_texture(Game.data.texture("pano", Zone5.panorama(Game.state, vp_id)))   # zone 5: the day twins
+	var pan_name := Zone5.panorama(Game.state, vp_id)
+	pano.set_texture(Game.data.texture("pano", pan_name))   # zone 5: the day twins
+	pano.set_light(PanoLight.of(Game.state, pan_name))      # zone 8: the evening tone of the painted day (PanoLight)
 	pano.set_projection(vp.get("projection", {}))   # decision 52: per viewpoint; switched while the screen is black
 	pano.reset_marks()
 	apply_fx(vp_id)
@@ -388,7 +390,12 @@ func _set_figures(vp_id: String) -> void:
 			"breathe": false, "phase": 0.0, "dialog": ""})
 	# zone 3 (slice-03 5.5): later states of the painted rooms — the clock hands, the library door ajar, the safe open —
 	# under everything else (patch_layers.yaml, patches.yaml)
-	for P in PatchLayers.for_vp(st, vp_id):
+	# the larger changes first, the small things on them last (the key plate on the ajar door of П26, zone 8);
+	# push_front below puts the last one under — so the list goes smallest first
+	var pls := PatchLayers.for_vp(st, vp_id)
+	pls.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return float(a["width_deg"]) * float(a["height_deg"]) < float(b["width_deg"]) * float(b["height_deg"]))
+	for P in pls:
 		var ppath := "res://assets/patches/%s.png" % str(P.get("image", ""))
 		if not _tex_cache.has(ppath):
 			_tex_cache[ppath] = load(ppath) as Texture2D if ResourceLoader.exists(ppath) else null

@@ -405,8 +405,8 @@ patches:
       yaw: 254.44
     - closeup: cu_midnight_reading
       image: midnight_ring_up_at_cu_midnight_reading
-      px: [461, 672]
-      rect: [0.3725, 0.0667, 0.2881, 0.9333]
+      px: [462, 672]
+      rect: [0.3725, 0.0667, 0.2888, 0.9333]
   nursdoor_unlocked:
     shown_in:
     - cam:
@@ -589,46 +589,72 @@ patches:
   secdoor_open:
     shown_in:
     - cam:
-        pitch: -3.99
-        rect: [0.0, 0.0, 0.95993, 0.985628]
-        tx: 0.106488
-        ty: 0.245257
-        yaw: 295.86
-      height_deg: 27.18
+        pitch: -4.0
+        rect: [0.0, 0.0, 0.973913, 0.97432]
+        tx: 0.106655
+        ty: 0.245585
+        yaw: 295.69
+      height_deg: 26.91
       image: secdoor_open_at_VP-STUDY-1
-      pitch: -3.79
-      px: [551, 1303]
+      pitch: -3.64
+      px: [560, 1290]
       vp: VP-STUDY-1
-      width_deg: 11.67
-      yaw: 295.61
+      width_deg: 11.86
+      yaw: 295.53
     - cam:
         pitch: -3.5
-        rect: [0.0, 0.0, 1.0, 0.991095]
-        tx: 0.088169
-        ty: 0.207141
-        yaw: 253.98
-      height_deg: 23.2
+        rect: [0.0, 0.0, 1.0, 0.974176]
+        tx: 0.08798
+        ty: 0.207132
+        yaw: 253.81
+      height_deg: 22.82
       image: secdoor_open_at_VP-STUDY-2
-      pitch: -3.39
-      px: [478, 1113]
+      pitch: -3.19
+      px: [477, 1094]
       vp: VP-STUDY-2
-      width_deg: 10.08
-      yaw: 253.98
+      width_deg: 10.06
+      yaw: 253.81
   secret_plate_in_door:
     shown_in:
     - cam:
-        pitch: -4.63
+        pitch: -4.36
         rect: [0.0, 0.0, 1.0, 1.0]
-        tx: 0.005778
-        ty: 0.009019
-        yaw: 121.06
-      height_deg: 1.03
+        tx: 0.007282
+        ty: 0.012197
+        yaw: 298.08
+      height_deg: 1.4
+      image: secret_plate_in_door_at_VP-STUDY-1
+      pitch: -4.36
+      px: [40, 67]
+      vp: VP-STUDY-1
+      width_deg: 0.83
+      yaw: 298.08
+    - cam:
+        pitch: -3.86
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.005316
+        ty: 0.010631
+        yaw: 255.53
+      height_deg: 1.22
+      image: secret_plate_in_door_at_VP-STUDY-2
+      pitch: -3.86
+      px: [32, 64]
+      vp: VP-STUDY-2
+      width_deg: 0.61
+      yaw: 255.53
+    - cam:
+        pitch: -5.17
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.005862
+        ty: 0.014473
+        yaw: 128.5
+      height_deg: 1.66
       image: secret_plate_in_door_at_VP-SEC-1
-      pitch: -4.63
-      px: [41, 64]
+      pitch: -5.17
+      px: [32, 79]
       vp: VP-SEC-1
-      width_deg: 0.66
-      yaw: 121.06
+      width_deg: 0.67
+      yaw: 128.5
   shed_open:
     shown_in:
     - cam:

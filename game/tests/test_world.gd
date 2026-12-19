@@ -593,3 +593,19 @@ func test_map_labels_do_not_overlap() -> void:
 							check(not a.intersects(markers[id]), "%s: label %s clear of marker %s" % [where, out[i]["id"], id])
 					for j in range(i + 1, out.size()):
 						check(not a.intersects(out[j]["rect"]), "%s: labels %s and %s apart" % [where, out[i]["id"], out[j]["id"]])
+
+
+## Zone 8 (slice-08-spec 4.5): the evening tone of the engine — on for the painted day panoramas once zone 8 is
+## entered, never on a panorama painted for its own hour, off in the day zones before it.
+func test_evening_tone_of_zone8() -> void:
+	var st := GameState.new(data)
+	eq(PanoLight.of(st, "pan_din_n1_day"), "", "new game: as painted")
+	st.set_flag("ev.EV-ZONE7-ENTER")
+	eq(PanoLight.zone_light(st), "day", "zone 7: day")
+	eq(PanoLight.of(st, "pan_din_n1_day"), "", "zone 7: no tone")
+	st.set_flag("ev.EV-ZONE8-ENTER")
+	eq(PanoLight.zone_light(st), "evening", "zone 8: evening")
+	for pan in ["pan_din_n1_day", "pan_hall_n1_day", "pan_study_n1_day", "pan_liv_n1_day", "pan_gal_n1_day"]:
+		eq(PanoLight.of(st, pan), "evening", "zone 8: %s toned" % pan)
+	for pan in ["pan_sec_1_eve", "pan_mus_1_eve", "pan_gard_n1_dusk", "pan_maze_c_dusk"]:
+		eq(PanoLight.of(st, pan), "", "zone 8: %s painted for its hour — not toned" % pan)

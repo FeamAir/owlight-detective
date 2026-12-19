@@ -456,7 +456,7 @@ func _sec_doors() -> void:
 				if absf(q.x - 15.9) < 0.06 and absf(q.z - (-57.0 + TI * 0.5 + 0.06)) < 0.04 and q.y > F + 0.9 and q.y < F + 1.3:
 					_add_list_meta(n, "hide_for", ["VP-SEC-1", "state:secdoor_open"])
 	_obj("sec_studydoor")
-	b._leaf("z", SEC_DOOR_STUDY.y, SEC_DOOR_STUDY.x, 0.9, 2.2, "open", -1, -1, BO.WALNUT.darkened(0.05))
+	var leaf: Node3D = b._leaf("z", SEC_DOOR_STUDY.y, SEC_DOOR_STUDY.x, 0.9, 2.2, "open", -1, -1, BO.WALNUT.darkened(0.05))
 	b._casing("z", SEC_DOOR_STUDY.y, SEC_DOOR_STUDY.x, 0.9, 2.2, TI * 0.5, OAK.darkened(0.2))
 	_obj("sec_corrdoor")
 	var dx := SEC_DOOR_CORR.x + TI * 0.5 + 0.03
@@ -465,10 +465,23 @@ func _sec_doors() -> void:
 	b._casing("x", SEC_DOOR_CORR.x, SEC_DOOR_CORR.y, 0.95, 2.2, TI * 0.5, OAK.darkened(0.2))
 	_obj("")
 	b.anchor("HS-SEC-CORRDOOR", Vector3(dx + 0.03, F + 1.1, SEC_DOOR_CORR.y), ["VP-SEC-1"], 0.5)
-	if _want_patch("secret_plate_in_door"):     # the brass plate in the keyhole of П26 (after SEC-02; spec 5.3)
-		b.patch_begin("secret_plate_in_door", ["VP-SEC-1", "VP-STUDY-1", "VP-STUDY-2"], [])
-		b.box(Vector3(15.9, F + 1.05, -57.0 - TI * 0.5 - 0.04), Vector3(0.05, 0.08, 0.02), BO.BRASS.lightened(0.15), 0.0, false, 0.3)
+	if _want_patch("secret_plate_in_door"):     # the brass plate in the keyhole of П26 (after GT-P26; spec 5.3)
+		b.patch_begin("secret_plate_in_door", ["VP-SEC-1"], [])
+		_plate_on_leaf(leaf, -1, -1.0, ["VP-STUDY-1", "VP-STUDY-2"])    # its office face (the study face: _old_points)
 		b.patch_end()
+
+
+## The key plate (item_key_plate) in the keyhole of a leaf of П26: 0.75 m from the hinge (x 15.9 when shut), 1.05 m
+## up, on the face `face` (+1 the study side, −1 the office side); hidden for the views of the other side.
+func _plate_on_leaf(leaf: Node3D, hinge: int, face: float, hide_for: Array) -> void:
+	var nrm: Vector3 = leaf.get_meta("normal")
+	var dir := -float(hinge) * Vector3.UP.cross(nrm)
+	var bas := Basis(dir, Vector3.UP, dir.cross(Vector3.UP))
+	var c := leaf.position + dir * 0.75 + Vector3(0, 1.05, 0) + nrm * face * 0.04
+	var plate: MeshInstance3D = b.obox(c, Vector3(0.05, 0.08, 0.02), bas, _brass(0.3))
+	var bow: MeshInstance3D = b.obox(c + Vector3(0, 0.055, 0) + nrm * face * 0.01, Vector3(0.035, 0.03, 0.02), bas, _brass(0.3))
+	for n in [plate, bow]:
+		n.set_meta("hide_for", hide_for)
 
 
 ## Life (spec 5.1, no touch): the newspaper on the spare chair, the handkerchief folded, the coat stand by П27,
@@ -767,8 +780,14 @@ func _old_points() -> void:
 		var prev: Node3D = b._geo
 		b._geo = study
 		b.patch_begin("secdoor_open", ["VP-STUDY-1", "VP-STUDY-2"], [], ["sec"])
-		b._leaf("z", SEC_DOOR_STUDY.y, SEC_DOOR_STUDY.x, 0.9, 2.2, "ajar", 1, 1, BO.WALNUT.darkened(0.05))
+		# hinged on the west jamb (x 15.15) like the closed door of zone 2 — its keyhole (x 15.9) at the free edge
+		var ajar: Node3D = b._leaf("z", SEC_DOOR_STUDY.y, SEC_DOOR_STUDY.x, 0.9, 2.2, "ajar", 1, -1, BO.WALNUT.darkened(0.05))
 		b.patch_end()
+		# the key plate stays in the keyhole of П26 after GT-P26 (spec 5.3, 5.4): on the study face of the ajar leaf
+		if _want_patch("secret_plate_in_door"):
+			b.patch_begin("secret_plate_in_door", ["VP-STUDY-1", "VP-STUDY-2"], [])
+			_plate_on_leaf(ajar, -1, 1.0, ["VP-SEC-1"])
+			b.patch_end()
 		b._geo = prev
 	if study and _want_patch("terrace_shutters"):
 		var prev2: Node3D = b._geo
