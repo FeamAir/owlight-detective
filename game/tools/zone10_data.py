@@ -404,8 +404,69 @@ def boil02_solutions(v: dict, outlets: dict, cap: int = 50) -> list[dict]:
     return sols
 
 
-def boil02_faults(v: dict, lvl: str, outlets: dict) -> list[str]:
+BOIL02_MIN_TURNS = 4                                       # LD, spec 14.3 B5 (release Н 20501 rejected)
+
+
+def boil02_look(v: dict, outlets: dict) -> dict:
+    """What the level designer looks at in a layout (spec 6.5 criteria, 14.3 B5): the answer's steam path —
+    `turns` (path cells where the steam changes direction), `near_house` (a path cell at the house outlet's cell or
+    next to it, not counting the valve's / tower's own end cell — else condition 2 decides nothing), `vt_apart`
+    (the valve and tower outlets not on neighbouring cells, e.g. not 1 and 4 side by side on top)."""
+    grid = parse_grid(v)
+    n = len(grid)
+    inlet = int(v.get("inlet", 0))
+    ans = {tuple(int(t) for t in k.split(",")): int(r) for k, r in (v.get("answer") or {}).items()}
+    steam = set(boil02_flow(v, outlets, ans)["steam"])
+
+    def mask(x, y):
+        c = grid[y][x]
+        return rot_mask(BASE[c["kind"]], ans.get((x, y), c["rot"]))
+
+    turns = 0
+    for (x, y) in steam:
+        m = mask(x, y)
+        used = []
+        for d, (dx, dy) in DIRS.items():
+            nx, ny = x + dx, y + dy
+            if m & d and ((nx, ny) in steam or (x, y, d) == (0, inlet, W) or not (0 <= nx < n and 0 <= ny < n)):
+                used.append(d)
+        if any((a | b) in (N | E, E | S, S | W, W | N) for a in used for b in used):
+            turns += 1
+    cell = {int(k): (int(p[0]), int(p[1])) for k, p in (v.get("ports") or {}).items()}
+    ends = {cell.get(int(outlets.get("valve", 0))), cell.get(int(outlets.get("tower", 0)))}
+    near = False
+    for h in outlets.get("house") or []:
+        hc = cell.get(int(h))
+        if hc is None:
+            continue
+        near = near or any(abs(hc[0] - x) + abs(hc[1] - y) <= 1 and (x, y) not in ends for (x, y) in steam)
+    pv, pt = cell.get(int(outlets.get("valve", 0)), (0, 0)), cell.get(int(outlets.get("tower", 0)), (0, 0))
+    return {"turns": turns, "near_house": near, "vt_apart": abs(pv[0] - pt[0]) + abs(pv[1] - pt[1]) >= 2}
+
+
+def boil02_look_faults(v: dict, outlets: dict) -> list[str]:
+    lk = boil02_look(v, outlets)
     out = []
+    if lk["turns"] < BOIL02_MIN_TURNS:
+        out.append(f"the steam path turns {lk['turns']} times (must be ≥ {BOIL02_MIN_TURNS}, 14.3 B5)")
+    if not lk["near_house"]:
+        out.append("the steam path passes by no house outlet — condition 2 decides nothing (6.5 criterion 2)")
+    if not lk["vt_apart"]:
+        out.append("the valve and tower outlets stand side by side (14.3 B5)")
+    return out
+
+
+def boil02_pick(seed: int, lvl: str, outlets: dict, span: int = 2000) -> dict:
+    """The first seed from `seed` on whose layout has one steam network and passes boil02_look_faults."""
+    for s in range(seed, seed + span):
+        g = boil02_generate(s, lvl, outlets)
+        if not boil02_look_faults(g, outlets) and len(boil02_solutions(g, outlets, cap=2)) == 1:
+            return g
+    raise ValueError(f"no layout in seeds {seed}…{seed + span - 1}")
+
+
+def boil02_faults(v: dict, lvl: str, outlets: dict) -> list[str]:
+    out = list(boil02_look_faults(v, outlets)) if v.get("answer") else []
     grid = parse_grid(v)
     n = BOIL02_SIZE[lvl]
     if len(grid) != n or any(len(r) != n for r in grid):
@@ -1314,7 +1375,7 @@ def check(d: dict, rep, check_line=None) -> dict:
 # ====================================================================== report / generator
 
 SEEDS = {("test", "easy"): 10401, ("test", "normal"): 10501, ("test", "hard"): 10601,
-         ("release", "easy"): 20401, ("release", "normal"): 20501, ("release", "hard"): 20601}
+         ("release", "easy"): 20401, ("release", "normal"): 20503, ("release", "hard"): 20601}
 
 
 def _vals(data_dir: Path, prof: str) -> dict:

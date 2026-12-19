@@ -114,8 +114,23 @@ class Boil02(unittest.TestCase):
     def test_generator_other_seeds_unique(self):
         for lvl in LEVELS:
             for seed in (1, 2, 3):
-                g = z10.boil02_generate(seed, lvl, _outlets("test", lvl))
-                self.assertEqual(z10.boil02_faults(g, lvl, _outlets("test", lvl)), [], f"{lvl} seed {seed}")
+                o = _outlets("test", lvl)
+                g = z10.boil02_generate(seed, lvl, o)
+                self.assertEqual(len(z10.boil02_solutions(g, o, cap=3)), 1, f"{lvl} seed {seed}")
+                g = z10.boil02_pick(seed, lvl, o)
+                self.assertEqual(z10.boil02_faults(g, lvl, o), [], f"{lvl} picked from seed {seed}: {g['seed']}")
+
+    def test_designer_criteria(self):
+        # 14.3 B5: ≥ 4 turns, by a house outlet, the valve and tower not side by side — the rejected release Н 20501
+        o = _outlets("release", "normal")
+        old = z10.boil02_generate(20501, "normal", o)
+        faults = z10.boil02_look_faults(old, o)
+        self.assertEqual(len(faults), 3, faults)
+        self.assertEqual(z10.SEEDS[("release", "normal")], 20503)
+        for prof in PROFILES:
+            for lvl in LEVELS:
+                lk = z10.boil02_look(_v(prof, "PZ-BOIL-02", lvl), _outlets(prof, lvl))
+                self.assertTrue(lk["turns"] >= 4 and lk["near_house"] and lk["vt_apart"], f"{prof} {lvl}: {lk}")
 
     def test_straight_section_symmetry(self):
         # 6.5 п. 6 (v0.4): a straight section at 0 = 2 and 1 = 3 — one position for the solver, both run the steam

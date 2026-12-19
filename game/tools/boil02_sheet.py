@@ -5,6 +5,7 @@ right the answer with the steam. Outlets: green — the valve («☰») and the 
 inlet from the boiler — the red bar on the left; rivets — a fixed section.
 
     python3 game/tools/boil02_sheet.py --out /abs/boil02_layouts.png
+    python3 game/tools/boil02_sheet.py --out /abs/one.png --only release,normal
 """
 from __future__ import annotations
 
@@ -86,11 +87,13 @@ def panel(v: dict, outlets: dict, rots: dict | None, title: str) -> Image.Image:
     return im
 
 
-def sheet(out: Path) -> None:
+def sheet(out: Path, only: tuple | None = None) -> None:
     rows = []
     for prof in ("test", "release"):
         vals = z10._vals(DATA, prof)
         for lvl in z10.LEVELS:
+            if only and (prof, lvl) != only:
+                continue
             v = z10.values(vals, "PZ-BOIL-02", lvl)
             o = z10.values(vals, "PZ-BOIL-03", lvl).get("outlets") or {}
             ans = {tuple(int(t) for t in k.split(",")): int(r) for k, r in (v.get("answer") or {}).items()}
@@ -98,7 +101,9 @@ def sheet(out: Path) -> None:
             seed = z10.SEEDS.get((prof, lvl), "")
             house = ", ".join(str(x) for x in o.get("house") or [])
             a = panel(v, o, None, f"{prof} · {lvl} · seed {seed}\nстарт (без пара)")
-            b = panel(v, o, ans, f"ответ: пар → {o.get('valve')} и {o.get('tower')}\nдом {house}; паровых сетей: {sols}")
+            lk = z10.boil02_look(v, o)
+            b = panel(v, o, ans, f"ответ: пар → {o.get('valve')} и {o.get('tower')}; дом {house}\n"
+                      f"сетей: {sols}; поворотов: {lk['turns']}; у дома: {'да' if lk['near_house'] else 'нет'}")
             rows.append((a, b))
     w = max(a.width + b.width for a, b in rows) + 40
     h = sum(max(a.height, b.height) + 4 for a, b in rows) + 64
@@ -119,7 +124,9 @@ def sheet(out: Path) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    sheet(Path(ap.parse_args().out))
+    ap.add_argument("--only", default="", help="one layout, e.g. release,normal")
+    a = ap.parse_args()
+    sheet(Path(a.out), tuple(a.only.split(",")) if a.only else None)
     return 0
 
 
