@@ -1973,8 +1973,8 @@ func _end_zone8() -> void:
 	var v := VBoxContainer.new()
 	card.add_child(v)
 	v.add_child(UiKit.label(Game.t("UI-END8-05"), UiKit.FONT_SUB, UiKit.INK))
-	if not u["rooms"].is_empty():
-		var zones: Array = u["rooms"].map(func(z: String) -> String: return Game.t("end.zone." + z))
+	if not u["names"].is_empty():
+		var zones: Array = u["names"].map(func(k: String) -> String: return Game.t(k))
 		v.add_child(UiKit.label(Game.t("UI-END4-06") + " " + ", ".join(zones), UiKit.FONT_UI, UiKit.WALNUT))
 	var row := HBoxContainer.new()
 	var stay := UiKit.button(Game.t("UI-END8-07"), 260)

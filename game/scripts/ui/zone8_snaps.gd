@@ -152,7 +152,10 @@ static func calendar(ci: CanvasItem, data: GameData, level: String, r: Rect2) ->
 				continue
 			ci.draw_string(f, cell.position + Vector2(8, ch * 0.62), str(d), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, BLACK)
 			var m := Zone8.calendar_mark(v, d)
-			var mc := cell.position + Vector2(cw - 18, 16)
+			# the mark right after its own number, at its height — not by the cell's edge next to the neighbour's
+			#   number (QA zone8-blockout-r1 М-2)
+			var nw := f.get_string_size(str(d), HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x
+			var mc := cell.position + Vector2(minf(8 + nw + 14, cw - 12), ch * 0.62 - 9)
 			match m:
 				"dot_violet":
 					ci.draw_circle(mc, 7, VIOLET)

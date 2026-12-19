@@ -318,6 +318,7 @@ static func nursery_door(st: GameState) -> Dictionary:
 static func end_unsolved(st: GameState) -> Dictionary:
 	var pz: Array = []
 	var rooms: Array = []
+	var names: Array = []                 # the string keys the confirm card lists
 	for p in end_cfg(st.data).get("confirm_if_unsolved", []):
 		if st.is_solved(p):
 			continue
@@ -327,7 +328,18 @@ static func end_unsolved(st: GameState) -> Dictionary:
 		var loc := str(st.data.node(p).get("location", ""))
 		if st.difficulty != "hard" and loc != "" and not rooms.has(loc):
 			rooms.append(loc)
-	return {"puzzles": pz, "rooms": rooms, "all_done": pz.is_empty()}
+			# QA zone8-blockout-r1 В-6: a room already walked is not «не осмотрено» — the card names the thing left
+			#   (the safe), by its puzzle title
+			names.append("pz.title." + p if _visited(st, loc) else "end.zone." + loc)
+	return {"puzzles": pz, "rooms": rooms, "names": names, "all_done": pz.is_empty()}
+
+
+## A viewpoint of the location has been stood at.
+static func _visited(st: GameState, loc: String) -> bool:
+	for vid in st.data.raw.get("viewpoints", {}):
+		if str(st.data.raw["viewpoints"][vid].get("location", "")) == loc and st.has("vp." + str(vid)):
+			return true
+	return false
 
 
 ## Statistics of the end screen (UI-END8-03/04).

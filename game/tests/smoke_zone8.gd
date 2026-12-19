@@ -236,28 +236,35 @@ func _tap_board(scr: Node, pos: Vector2) -> void:
 ## A screen already open (or opened here): its layout, one typical mistake, then the answer; the reward and the card.
 ## Decision 73 (rule 29 / C.4): the calendar and the memo beside the safe — easy at once; normal after «Приложить из
 ## блокнота» (only the matching ones offered); hard after a pick among everything found (a wrong one — «Не то»).
-func _safe_sources(scr: Node) -> void:
-	var srcs: Array = scr.SEC02_SOURCES
+## Rule 29 (decision 73; QA r1 В-3): the sources beside SEC-02, STUDY-05 and MUS-02 — easy at once; normal: only
+## after «Приложить», the picker offers the matching ones; hard: everything found, a wrong pick — «Не то».
+func _sources(scr: Node, pz: String) -> void:
+	var srcs: Array = scr.src_keys().filter(func(k: String) -> bool: return scr.src_owned(k) != "")
 	if _lvl == "easy":
-		_expect(srcs.all(func(id: String) -> bool: return scr.sec02_shown(id)) and not scr.sec02_attach_offered(),
-			"SEC-02 easy: the calendar and the memo beside the rings at once")
+		_expect(srcs.all(func(id: String) -> bool: return scr.src_shown(id)) and not scr.src_attach_offered(),
+			"%s easy: the sources beside it at once" % pz)
 		return
-	_expect(not srcs.any(func(id: String) -> bool: return scr.sec02_shown(id)) and scr.sec02_attach_offered(),
-		"SEC-02 %s: nothing beside the rings before «Приложить»" % _lvl)
-	await _shot("PZ-SEC-02_before_attach")
-	var cands: Array = scr.sec02_candidates()
+	_expect(not srcs.any(func(id: String) -> bool: return scr.src_shown(id)) and scr.src_attach_offered(),
+		"%s %s: nothing beside it before «Приложить»" % [pz, _lvl])
+	await _shot(pz + "_before_attach")
+	var all_ids: Array = []
+	for g in scr.SOURCES8[pz]:
+		all_ids.append_array(g)
+	var cands: Array = scr.src_candidates()
 	if _lvl == "normal":
-		_expect(cands.all(func(id: String) -> bool: return id in srcs), "SEC-02 normal: only the matching sources offered")
+		_expect(cands.all(func(id: String) -> bool: return id in all_ids), "%s normal: only the matching sources offered" % pz)
 	else:
-		var wrong: Array = cands.filter(func(id: String) -> bool: return not (id in srcs))
-		_expect(not wrong.is_empty(), "SEC-02 hard: the picker holds everything found")
+		var wrong: Array = cands.filter(func(id: String) -> bool: return not (id in all_ids))
+		_expect(not wrong.is_empty(), "%s hard: the picker holds everything found" % pz)
 		if not wrong.is_empty():
-			_expect(not scr.sec02_attach(str(wrong[0])) and scr.card_visible(), "SEC-02 hard: a wrong pick — «Не то»")
+			_expect(not scr.src_attach(str(wrong[0])) and scr.card_visible(), "%s hard: a wrong pick — «Не то»" % pz)
 			await _frames(2)
-	for id in srcs:
-		_expect(scr.sec02_attach(str(id)) and scr.sec02_shown(str(id)), "SEC-02 %s: %s attached and shown" % [_lvl, id])
-	_expect(not scr.sec02_attach_offered(), "SEC-02 %s: «Приложить» gone when both are beside the rings" % _lvl)
+	for k in srcs:
+		var id: String = scr.src_owned(k)
+		_expect(scr.src_attach(id) and scr.src_shown(str(k)), "%s %s: %s attached and shown" % [pz, _lvl, id])
+	_expect(not scr.src_attach_offered(), "%s %s: «Приложить» gone when everything found is beside it" % [pz, _lvl])
 	await _frames(2)
+	await _shot(pz + "_attached")
 
 
 func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
@@ -279,8 +286,8 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 			await create_timer(0.05).timeout
 		_expect(_g.state.snapshots.has("SNAP-MIDNIGHT-POSES") and _heard("DLG-STUDY-Z8-005"),
 			"STUDY-05: the poses read to the end, the sketch in the notebook, the lid's engraving")
-	if pz == "PZ-SEC-02":
-		await _safe_sources(scr)
+	if pz in ["PZ-SEC-02", "PZ-STUDY-05", "PZ-MUS-02"]:
+		await _sources(scr, pz)
 	var m: Variant = Zone8Puzzles.mistake(_g.data, pz, _lvl)
 	if mistake and m != null:
 		var errs := int(_g.state.stats_for(pz)["errors"])
@@ -289,6 +296,9 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 		await _frames(3)
 		_expect(int(_g.state.stats_for(pz)["errors"]) > errs and scr.card_visible(), "%s: the mistake is noticed" % pz)
 		await _shot(pz + "_mistake")
+		if pz == "PZ-SEC-03" and _lvl != "easy":
+			# QA r1 В-1: the sheet is checked whole — after a mistake no line stays to tell which was right, a pause
+			_expect(Dictionary(scr.input["placed"]).is_empty() and scr.locked(), "SEC-03: the whole sheet back, a pause")
 		await _wait_unlock(scr)
 	scr.set_answer(Zone8Puzzles.solution(_g.data, pz, _lvl))
 	if not scr._done:

@@ -15,10 +15,13 @@ const ARROW := {"up": "↑", "right": "→", "down": "↓", "left": "←"}
 const AZ_ARROW := {"N": "↑", "NE": "↗", "E": "→", "SE": "↘", "S": "↓", "SW": "↙", "W": "←", "NW": "↖"}
 const AZ_ANGLE := {"N": -90.0, "NE": -45.0, "E": 0.0, "SE": 45.0, "S": 90.0, "SW": 135.0, "W": 180.0, "NW": -135.0}
 const POSE_SECONDS := 2.0
+## The hall clock's legend (CL-HALL-DIAL): the windows by 10 / 11 / 12 — class A, no words.
+const LEGEND := "10 → 0    11 → =    12 → ■"
 const CARBON := Color(0.12, 0.12, 0.16)
 const WOOD8 := Color(0.36, 0.25, 0.16)
 
 var _pose_timer: Timer
+var _ring_sel := 0                      # safe_rings: the ring the turns act on
 var _pose_i := -1                       # midnight_card: the pose shown now (-1 — the wings folded)
 
 
@@ -57,9 +60,14 @@ func _on_open() -> void:
 			_pose_timer.wait_time = POSE_SECONDS
 			_pose_timer.timeout.connect(_next_pose)
 			add_child(_pose_timer)
-			var rep := add_action_button(Game.t("pz.study05.repeat"), 300)
-			rep.offset_left -= 360; rep.offset_right -= 360      # left of «Проверить»
-			rep.pressed.connect(replay)
+			# «Повторить» at the top right of the board (QA r1 М-1: the line card at the bottom covered it)
+			var rep := UiKit.button(Game.t("pz.study05.repeat"), 240, false)
+			rep.anchor_left = 1.0; rep.anchor_right = 1.0
+			rep.offset_left = -250; rep.offset_right = -10; rep.offset_top = 6; rep.offset_bottom = 6 + UiKit.TAP
+			rep.pressed.connect(func() -> void:
+				if not locked():
+					replay())
+			board.add_child(rep)
 			_say_once("DLG-STUDY-Z8-002")
 			_say_more_once("DLG-STUDY-Z8-003")                  # the card goes in, the ring rises
 			if not Game.state.is_solved(pz):
@@ -307,20 +315,27 @@ func turn_insert(i: int) -> void:
 
 
 func _side_midnight_card() -> void:
+	_attach_button()
 	var tray := _tray()
+	# the sockets two to a row: five rows did not fit above the bottom bar on hard (QA r1 М-1)
+	var sg := GridContainer.new()
+	sg.columns = 2
+	sg.add_theme_constant_override("h_separation", 10)
+	sg.add_theme_constant_override("v_separation", 6)
 	for i in input["sockets"].size():
 		var idx: int = i
 		var s: Variant = input["sockets"][i]
-		var items: Array = [_row_label("%d." % (i + 1))]
+		var items: Array = [_row_label("%d." % (i + 1), TXT - 4)]
 		if s == null:
 			items.append(_row_label("—", TXT, UiKit.FOG))
 		else:
-			items.append(_sign_icon(str(tray[int(s[0])]), Vector2(64, 64)))
-			items.append(_btn(str(ARROW[str(s[1])]), false, func() -> void: turn_insert(idx), 96))
+			items.append(_sign_icon(str(tray[int(s[0])]), Vector2(52, 52)))
+			items.append(_btn(str(ARROW[str(s[1])]), false, func() -> void: turn_insert(idx), 60))
 			items.append(_btn("×", false, func() -> void:
 				input["sockets"][idx] = null
-				_save_progress(), 84))
-		side.add_child(_row(items))
+				_save_progress(), 52))
+		sg.add_child(_row(items))
+	side.add_child(sg)
 	var free: Array = []
 	var used := _used()
 	for i in tray.size():
@@ -337,8 +352,8 @@ func _side_midnight_card() -> void:
 
 
 func _draw_midnight_card() -> void:
-	var c := Vector2(minf(board.size.x * 0.3, 260.0), 230)
-	var rad := 180.0
+	var rad := clampf(board.size.y * 0.32, 110.0, 160.0)
+	var c := Vector2(rad + 20, rad + 20)
 	var p: Array = []
 	var poses: Array = _v.get("poses", [])
 	if _pose_i >= 0 and _pose_i < poses.size():
@@ -352,11 +367,13 @@ func _draw_midnight_card() -> void:
 	var e := Vector2(c.x + rad + 90, 90)
 	Zone8Snaps.ring(board, e, 44, "blank_thick", 0, 12, UiKit.INK, Color(0.55, 0.45, 0.25))
 	_insert(e + Vector2(110, 0), 34, "owl", "up")
+	_study05_sources(Rect2(Vector2(c.x + rad + 30, 160), Vector2(board.size.x - c.x - rad - 40, c.y + rad - 150)))
 	# the key plate's frame with its sockets
 	var tray := _tray()
 	var n: int = input["sockets"].size()
 	var w := minf(110.0, (board.size.x - 40) / n)
-	var y := c.y + rad + 40
+	var y := c.y + rad + 30
+	w = minf(w, board.size.y - y - 20)
 	board.draw_rect(Rect2(Vector2(20, y - 10), Vector2(w * n + 20, w + 20)), BRASS_DARK)
 	for i in n:
 		var cc := Vector2(30 + w * i + w * 0.5, y + w * 0.5)
@@ -364,6 +381,33 @@ func _draw_midnight_card() -> void:
 		var s: Variant = input["sockets"][i]
 		if s != null:
 			_insert(cc, w * 0.38, str(tray[int(s[0])]), str(s[1]))
+
+
+## Rule 29 (QA r1 В-3): the hall's legend (CL-HALL-DIAL) and the «Знаки» page (CL-SIGNS-1 / -2) beside the owl —
+## easy at once, normal / hard once attached; normal: a dashed «?» where a source is missing.
+func _study05_sources(r: Rect2) -> void:
+	var y := r.position.y
+	if src_shown("CL-HALL-DIAL"):
+		_txt(Vector2(r.position.x, y + 24), LEGEND, TXT - 4, UiKit.IVORY)
+	elif level() == "normal":
+		_dashed(Rect2(r.position, Vector2(r.size.x, 40)))
+	y += 60
+	if src_shown("CL-SIGNS-1"):
+		var signs: Array = []
+		for sid in Game.data.ids("signs"):
+			var nb := int(Game.data.sign_def(str(sid)).get("number", 0))
+			# the «Знаки» page: 1–4 (tiles, CL-SIGNS-1), 5–7 (the plate, CL-SIGNS-2); 8 is not known before the nursery
+			if (nb >= 1 and nb <= 4 and Zone2PuzzleScreen.owns("CL-SIGNS-1")) \
+					or (nb >= 5 and nb <= 7 and Zone2PuzzleScreen.owns("CL-SIGNS-2")):
+				signs.append([nb, str(sid)])
+		signs.sort_custom(func(a: Array, b: Array) -> bool: return int(a[0]) < int(b[0]))
+		var cw := minf(60.0, r.size.x / 7.0)         # one row of seven: clear of the key plate below
+		for i in signs.size():
+			var cc := Vector2(r.position.x + cw * i + cw * 0.5, y + 26)
+			SignDraw.draw(board, str(signs[i][1]), cc, cw * 0.36, UiKit.INK, BRASS)
+			_txt(cc + Vector2(-6, cw * 0.36 + 20), str(signs[i][0]), TXT - 6, UiKit.LAMP)
+	elif level() == "normal":
+		_dashed(Rect2(Vector2(r.position.x, y), Vector2(r.size.x, maxf(r.end.y - y, 60.0))))
 
 
 ## An insert: the sign on a square tile, the comb of teeth on one side.
@@ -443,7 +487,7 @@ func _draw_carbon() -> void:
 	var note_txt: String = tr.call("doc.sec.carbon.a_note")
 	if str(_v.get("note_orient", "")) == "across":
 		board.draw_set_transform(sheet.position + Vector2(sheet.size.x - 30, sheet.size.y - 20), -PI / 2.0, Vector2.ONE)
-		board.draw_string(_font, Vector2.ZERO, note_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, TXT - 6, _ink(now.has("note")))
+		_str(Vector2.ZERO, note_txt, TXT - 6, now.has("note"))
 		board.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	else:
 		_lines_col(Vector2(sheet.position.x + 20, y + 4), note_txt, now.has("note"), sheet.size.x - 40)
@@ -452,18 +496,21 @@ func _draw_carbon() -> void:
 		board.draw_set_transform(sheet.position + Vector2(sheet.size.x * 0.55, 30), PI / 2.0, Vector2.ONE)
 		var b_lines: Array = (str(tr.call("doc.sec.carbon.b")) + "\n" + str(tr.call("doc.sec.carbon.b_note"))).split("\n")
 		for i in b_lines.size():
-			board.draw_string(_font, Vector2(0, -i * 30), str(b_lines[i]), HORIZONTAL_ALIGNMENT_LEFT, -1, TXT - 8,
-				_ink(now.has("B")) if texts.has("B") else Color(1, 1, 1, 0.05))
+			_str(Vector2(0, -i * 30), str(b_lines[i]), TXT - 8, texts.has("B") and now.has("B"))
 		board.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	if texts.has("C"):
 		board.draw_set_transform(sheet.position + Vector2(30, sheet.size.y - 30), -PI / 4.0, Vector2.ONE)
-		board.draw_string(_font, Vector2.ZERO, str(tr.call("doc.sec.carbon.c")).split("\n")[0], HORIZONTAL_ALIGNMENT_LEFT,
-			-1, TXT - 10, _ink(now.has("C")))
+		_str(Vector2.ZERO, str(tr.call("doc.sec.carbon.c")).split("\n")[0], TXT - 10, now.has("C"))
 		board.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# the lamp: round the sheet; the lower, the closer to the edge
 	var ang := deg_to_rad(float(AZ_ANGLE.get(str(input["az"]), 0.0)))
 	var dist := {"high": 0.25, "mid": 0.45, "low": 0.62}.get(str(input["h"]), 0.4) as float
 	var lc := sheet.get_center() + Vector2(cos(ang), sin(ang)) * sheet.size * dist
+	if str(input["h"]) == "high":
+		# spec 6.2 (QA r1 В-2): from above everything drowns in the glare of the carbon — a sheen over the whole sheet
+		board.draw_rect(sheet, Color(1, 0.97, 0.88, 0.32))
+		for k in 4:
+			board.draw_circle(sheet.get_center(), sheet.size.y * (0.45 - k * 0.1), Color(1, 0.98, 0.9, 0.12))
 	board.draw_circle(lc, 26, UiKit.LAMP)
 	board.draw_arc(lc, 30, 0, TAU, 24, BRASS_DARK, 3.0)
 
@@ -475,41 +522,90 @@ func _ink(clear: bool) -> Color:
 func _lines_col(pos: Vector2, text: String, clear: bool, w: float) -> float:
 	var y := pos.y
 	for ln in text.split("\n"):
-		board.draw_string(_font, Vector2(pos.x, y), ln, HORIZONTAL_ALIGNMENT_LEFT, w, TXT - 8, _ink(clear))
+		_str(Vector2(pos.x, y), ln, TXT - 8, clear, w)
 		y += 32.0
 	return y
 
 
+## A line of the carbon: clear — the letters; not under this lamp — only the pressed strokes, one dash a word, so
+## nothing can be read before the lamp finds the angle (QA zone8-blockout-r1 В-2).
+func _str(pos: Vector2, ln: String, size: int, clear: bool, w: float = -1.0) -> void:
+	if clear:
+		board.draw_string(_font, pos, ln, HORIZONTAL_ALIGNMENT_LEFT, w, size, _ink(true))
+		return
+	var x := pos.x
+	var gap := _font.get_string_size(" ", HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	for word in ln.split(" ", false):
+		var ww := _font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		if w > 0.0 and x + ww > pos.x + w:
+			break
+		board.draw_line(Vector2(x, pos.y - size * 0.3), Vector2(x + ww, pos.y - size * 0.3), Color(1, 1, 1, 0.07), 2.0)
+		x += ww + gap
+
+
 # ============================================================ SEC-02 «Сейф Феликса» (6.3)
 
-## Decision 73 (rule 29 / C.4): the calendar and the memo beside the rings — easy: at once (found); normal: after
-## «Приложить из блокнота» (the picker offers the matching ones first); hard: after a pick among everything found (a
-## wrong pick — «Не то»). The attachment is a state flag attached.PZ-SEC-02.<DOC> (kept in the save).
+## Rule 29 / C.4 (decision 73; QA zone8-blockout-r1 В-3): the sources beside a puzzle — easy: at once (found);
+## normal: after «Приложить из блокнота» (the picker offers the matching ones); hard: after a pick among everything
+## found (a wrong pick — «Не то»). A source is a group of notebook entries, any of which serves (the «Знаки» page —
+## either half). The attachment is a state flag attached.<PZ>.<ID> (kept in the save).
+##   SEC-02 — the calendar and the memo; STUDY-05 — the hall's legend and the «Знаки» page; MUS-02 — the showcase plate
+##   and the snapshot of Tarn's portrait (the year).
+const SOURCES8 := {
+	"PZ-SEC-02": [["DOC-SEC-CALENDAR"], ["DOC-SEC-DIARY"]],
+	"PZ-STUDY-05": [["CL-HALL-DIAL"], ["CL-SIGNS-1", "CL-SIGNS-2"]],
+	"PZ-MUS-02": [["DOC-MUS-PLATE"], ["SNAP-GAL-TARN"]],
+}
 const SEC02_SOURCES := ["DOC-SEC-CALENDAR", "DOC-SEC-DIARY"]
 
 
-func sec02_shown(id: String) -> bool:
-	if not Zone2PuzzleScreen.owns(id):
-		return false
-	return level() == "easy" or Game.state.has("attached.%s.%s" % [pz, id])
+## The sources of this puzzle: the first id of each group.
+func src_keys() -> Array:
+	return Array(SOURCES8.get(pz, [])).map(func(g: Array) -> String: return str(g[0]))
 
 
-func sec02_attach_offered() -> bool:
-	if level() == "easy":
-		return false
-	for id in SEC02_SOURCES:
-		if not sec02_shown(id):
-			return not sec02_candidates().is_empty()
+func _group(id: String) -> Array:
+	for g in SOURCES8.get(pz, []):
+		if Array(g).has(id):
+			return g
+	return []
+
+
+## The source (any id of its group) lies beside the puzzle now.
+func src_shown(id: String) -> bool:
+	for m in _group(id):
+		if Zone2PuzzleScreen.owns(str(m)) and (level() == "easy" or Game.state.has("attached.%s.%s" % [pz, m])):
+			return true
 	return false
 
 
-## Normal: the found sources of the safe not yet attached; hard: everything found, mixed (rule 29).
-func sec02_candidates() -> Array:
+func src_attach_offered() -> bool:
+	# only what has been found can be put beside it (MUS-02 without the portrait's snapshot: «?» stays)
+	if level() == "easy" or src_candidates().is_empty():
+		return false
+	for k in src_keys():
+		if not src_shown(str(k)) and src_owned(str(k)) != "":
+			return true
+	return false
+
+
+## The found id of the source's group ("" — nothing of it found yet).
+func src_owned(key: String) -> String:
+	for m in _group(key):
+		if Zone2PuzzleScreen.owns(str(m)):
+			return str(m)
+	return ""
+
+
+## Normal: the found sources not yet beside; hard: everything found, mixed (rule 29).
+func src_candidates() -> Array:
 	var out: Array = []
 	if level() == "normal":
-		for id in SEC02_SOURCES:
-			if Zone2PuzzleScreen.owns(id) and not sec02_shown(id):
-				out.append(id)
+		for k in src_keys():
+			if not src_shown(k):
+				for m in _group(k):
+					if Zone2PuzzleScreen.owns(str(m)):
+						out.append(str(m))
 		return out
 	for id in Game.state.documents:
 		out.append(id)
@@ -521,9 +617,9 @@ func sec02_candidates() -> Array:
 	return out
 
 
-## The player puts `id` beside the safe: true when it is one of its sources (hard: a wrong one — «Не то»).
-func sec02_attach(id: String) -> bool:
-	if id in SEC02_SOURCES and Zone2PuzzleScreen.owns(id):
+## The player puts `id` beside the puzzle: true when it is one of its sources (hard: a wrong one — «Не то»).
+func src_attach(id: String) -> bool:
+	if not _group(id).is_empty() and Zone2PuzzleScreen.owns(id):
 		Game.state.set_flag("attached.%s.%s" % [pz, id])
 		_refresh()
 		return true
@@ -531,7 +627,30 @@ func sec02_attach(id: String) -> bool:
 	return false
 
 
-func _sec02_picker() -> void:
+# SEC-02 names (smoke_zone8, decision 73)
+func sec02_shown(id: String) -> bool:
+	return src_shown(id)
+
+
+func sec02_attach_offered() -> bool:
+	return src_attach_offered()
+
+
+func sec02_candidates() -> Array:
+	return src_candidates()
+
+
+func sec02_attach(id: String) -> bool:
+	return src_attach(id)
+
+
+## «Приложить из блокнота» at the top of the right column when something can be put beside.
+func _attach_button() -> void:
+	if src_attach_offered():
+		side.add_child(_btn(Game.t("pz.attach"), false, _src_picker))
+
+
+func _src_picker() -> void:
 	var panel := PanelContainer.new()
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(UiKit.LAKE_DUSK, 0.97)
@@ -554,12 +673,12 @@ func _sec02_picker() -> void:
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_theme_constant_override("separation", 8)
 	sc.add_child(list)
-	for id in sec02_candidates():
+	for id in src_candidates():
 		var bt := UiKit.button(Zone2PuzzleScreen.source_name(str(id)), 600, false)
 		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bt.custom_minimum_size.y = UiKit.TAP
 		bt.pressed.connect(func() -> void:
-			sec02_attach(str(id))
+			src_attach(str(id))
 			panel.queue_free())
 		list.add_child(bt)
 	var close := UiKit.button(Game.t("btn.back"), 300, false)
@@ -569,16 +688,21 @@ func _sec02_picker() -> void:
 
 
 func _side_safe_rings() -> void:
-	if sec02_attach_offered():
-		side.add_child(_btn(Game.t("pz.attach"), false, _sec02_picker))
+	_attach_button()
+	# the rings as one row of tabs (the day on each), one set of turns for the chosen ring: five rows of turns went
+	#   under the bottom bar on normal / hard (QA r1 М-1)
 	var r: Array = input["rings"]
+	_ring_sel = clampi(_ring_sel, 0, r.size() - 1)
+	var tabs: Array = []
 	for i in r.size():
 		var idx: int = i
-		side.add_child(_row([_row_label("%d." % (i + 1)), _row_label(str(int(r[i])), TXT, UiKit.LAMP),
-			_btn("▲", false, func() -> void: _ring_step(idx, 1), 72),
-			_btn("▼", false, func() -> void: _ring_step(idx, -1), 72),
-			_btn("+10", false, func() -> void: _ring_step(idx, 10), 84),
-			_btn("−10", false, func() -> void: _ring_step(idx, -10), 84)]))
+		tabs.append(_btn("%d: %d" % [i + 1, int(r[i])], i == _ring_sel, func() -> void: _ring_sel = idx, 0))
+	side.add_child(_row(tabs))
+	side.add_child(_row([_row_label("%d." % (_ring_sel + 1)),
+		_btn("▲", false, func() -> void: _ring_step(_ring_sel, 1), 72),
+		_btn("▼", false, func() -> void: _ring_step(_ring_sel, -1), 72),
+		_btn("+10", false, func() -> void: _ring_step(_ring_sel, 10), 84),
+		_btn("−10", false, func() -> void: _ring_step(_ring_sel, -10), 84)]))
 
 
 func _ring_step(i: int, d: int) -> void:
@@ -670,27 +794,35 @@ func _draw_phonograph() -> void:
 	# the label on the end of the cylinder: four little dials of Tarn's cipher (1901)
 	var fc: Dictionary = _v.get("first_cylinder", {})
 	var lab: Array = fc.get("label", [])
+	# the dials ~2× larger (QA r1 М-3: 27 px on 1600 × 720 — the hands hard to tell on a phone)
+	var lr := clampf((board.size.x - 500.0) / maxf(lab.size(), 1) * 0.42, 26.0, 48.0)
 	for i in lab.size():
-		Zone8Snaps.ring(board, Vector2(500 + i * 64, 240), 26, "digits" if level() == "easy" else "blank_thick",
+		Zone8Snaps.ring(board, Vector2(500 + lr + i * (lr * 2 + 12), 200 + lr), lr, "digits" if level() == "easy" else "blank_thick",
 			int(lab[i]), 0, UiKit.INK, Color(0.85, 0.8, 0.7))
 	# easy: after a wrong speed the needle shows which way
 	if level() == "easy" and int(input.get("needle", 0)) != 0:
-		_txt(Vector2(480, 340), "◀" if int(input["needle"]) < 0 else "▶", TXT + 10, UiKit.MAPLE)
+		_txt(Vector2(480, 230 + lr * 2), "◀" if int(input["needle"]) < 0 else "▶", TXT + 10, UiKit.MAPLE)
 
 
 # ============================================================ MUS-02 «Валик года рождения» (6.6)
 
 func _side_cylinder_year() -> void:
+	_attach_button()
 	var r: Array = input["rings"]
+	var g := GridContainer.new()                # two rings to a row: Clara's thought stays above the bottom bar (М-1)
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 24)
+	g.add_theme_constant_override("v_separation", 6)
 	for i in r.size():
 		var idx: int = i
-		side.add_child(_row([_row_label("%d." % (i + 1)),
+		g.add_child(_row([_row_label("%d." % (i + 1)),
 			_btn("▲", false, func() -> void:
 				input["rings"][idx] = posmod(int(input["rings"][idx]), 12) + 1
 				_save_progress(), 96),
 			_btn("▼", false, func() -> void:
 				input["rings"][idx] = posmod(int(input["rings"][idx]) - 2, 12) + 1
 				_save_progress(), 96)]))
+	side.add_child(g)
 
 
 func _draw_cylinder_year() -> void:
@@ -700,10 +832,25 @@ func _draw_cylinder_year() -> void:
 	var rad := minf(90.0, (board.size.x - 60) / 8.0)
 	for i in r.size():
 		Zone8Snaps.ring(board, Vector2(40 + rad + i * (rad * 2 + 16), 40 + rad), rad, style, int(r[i]), 0, UiKit.INK, BRASS)
-	var y := 40 + rad * 2 + 40
-	y = _lines(Vector2(20, y), Game.t("doc.mus.plate"), TXT - 6, UiKit.IVORY)
-	if level() == "easy":                       # the legend windows by 10 / 11 / 12 (the hall clock's legend)
-		_lines(Vector2(20, y + 10), "10 → 0    11 → =    12 → ■", TXT - 8, UiKit.FOG)
+	var y := 40 + rad * 2 + 30
+	# rule 29 (QA r1 В-3): the showcase plate and the snapshot of Tarn's portrait (the year on the canvas) — easy at
+	#   once, normal / hard once attached; a dashed «?» where a source is missing (easy without the snapshot too)
+	var pw := board.size.x * 0.6
+	if src_shown("DOC-MUS-PLATE"):
+		var y2 := _lines(Vector2(20, y), Game.t("doc.mus.plate"), TXT - 6, UiKit.IVORY, pw)
+		if level() == "easy":                   # the legend windows by 10 / 11 / 12 (the hall clock's legend)
+			_lines(Vector2(20, y2 + 6), LEGEND, TXT - 8, UiKit.FOG, pw)
+	elif level() == "normal":
+		_dashed(Rect2(Vector2(20, y), Vector2(pw - 40, 100)))
+	var sr := Rect2(Vector2(pw + 10, y - 26), Vector2(board.size.x - pw - 20, 130))
+	if src_shown("SNAP-GAL-TARN"):
+		board.draw_rect(sr, Color(0.85, 0.8, 0.68))
+		board.draw_rect(sr, BRASS_DARK, false, 3.0)
+		_lines(sr.position + Vector2(10, 26), Game.t("snap.gal_tarn"), TXT - 12, UiKit.INK, sr.end.x - 4)
+		var yv: Variant = _v.get("veronica_year", "")
+		_txt(sr.position + Vector2(10, sr.size.y - 14), str(int(yv)) if (yv is float or yv is int) else str(yv), TXT + 8, UiKit.INK)
+	elif level() != "hard":
+		_dashed(sr)
 
 
 # ============================================================ MUS-03 «Пианола и шкатулки» (6.7)

@@ -274,10 +274,11 @@ func _wrong(res: Dictionary) -> void:
 				for b in wrong_blanks:
 					input["placed"].erase(b)
 			else:
-				var para := str(res["rule"])
-				for row in Zone4Puzzles.case02_blanks(_v, Zone4.owned_fn(Game.state)):
-					if str(row[0]) == para:
-						input["placed"].erase(row[1])
+				# normal / hard: the sheet is checked whole (QA zone8-blockout-r1 В-1, «никакого перебора»): nothing
+				#   tells which line was wrong — the whole sheet goes back to the tray, a pause 3 → 6 → 10 s
+				if AntiBrute.wrong_resets_input(Game.data, level()):
+					input["placed"].clear()
+				lock_pause()
 	_save_progress()
 	_refresh()
 

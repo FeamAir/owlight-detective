@@ -264,6 +264,18 @@ func test_margin_notes_and_layers() -> void:
 	check(all.size() == all.filter(func(k: String) -> bool: return str(k).begins_with("nb.margin.")).size(), "only nb.margin.* keys")
 
 
+## QA r1 В-6: the confirm card at the nursery door names the safe once the office was walked, not «the office».
+func test_end_card_names_the_safe() -> void:
+	var st := new_state("easy")
+	st.set_flag("ev.EV-ZONE7-END")
+	st.solve("PZ-ARCH-04")
+	Zone8.enter(st)
+	eq(Array(Zone8.end_unsolved(st)["names"]), ["end.zone.LOC-SEC"], "the office not walked — the room")
+	st.set_flag("vp.VP-SEC-1")
+	eq(Array(Zone8.end_unsolved(st)["names"]), ["pz.title.PZ-SEC-02"], "the office walked — the safe")
+	check(data.ui("pz.title.PZ-SEC-02", "ru") != "" and data.ui("pz.title.PZ-SEC-02", "en") != "", "the safe's name in RU and EN")
+
+
 func test_hard_one_thought_at_the_door() -> void:
 	var st := new_state("hard")
 	st.set_flag("ev.EV-ZONE7-END")
