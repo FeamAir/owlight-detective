@@ -58,7 +58,7 @@ const BZ0 := -62.0
 const BZ1 := -54.0
 const BOILER := Vector2(2.8, -58.0)
 const PANEL := Vector3(1.0, 1.4, -61.9)
-const PIPES := Vector3(-3.5, 1.8, -61.9)
+const PIPES := Vector3(-3.5, 1.35, -61.9)           # low enough to stay under the ground line (y 0 = F0 + 2.15) outside the house
 const SCHEME := Vector3(-1.0, 1.5, -54.1)
 # --- the study bookcase (blockout_house.gd _study: on the tower face x 10, z −55.25…−52.25)
 const BC := Vector3(10.21, F, -53.75)
@@ -633,8 +633,10 @@ func _boiler() -> void:
 		var z := -57.4 + k * 0.3
 		b.capsule(Vector3(BOILER.x, VAULT - 0.25, z), Vector3(BX1 + 0.2, VAULT - 0.25, z), 0.05, _mat(COPPER.darkened(0.2)))
 		b.capsule(Vector3(BOILER.x, F0 + 2.1, z), Vector3(BOILER.x, VAULT - 0.25, z), 0.05, _mat(COPPER.darkened(0.2)))
-	b.capsule(Vector3(BOILER.x - 0.4, VAULT - 0.4, -58.6), Vector3(-3.5, VAULT - 0.4, -58.6), 0.05, _mat(COPPER.darkened(0.2)))
-	b.capsule(Vector3(-3.5, VAULT - 0.4, -58.6), Vector3(-3.5, VAULT - 0.4, -61.6), 0.05, _mat(COPPER.darkened(0.2)))
+	# the feed to the distributor, just under the ground line (above it the terrain hides everything)
+	b.capsule(Vector3(BOILER.x - 0.4, F0 + 2.05, -58.6), Vector3(-3.5, F0 + 2.05, -58.6), 0.05, _mat(COPPER.darkened(0.2)))
+	b.capsule(Vector3(-3.5, F0 + 2.05, -58.6), Vector3(-3.5, F0 + 2.05, -61.75), 0.05, _mat(COPPER.darkened(0.2)))
+	b.capsule(Vector3(-3.5, F0 + 2.05, -61.75), Vector3(-3.5, F0 + PIPES.y + 0.65, -61.75), 0.05, _mat(COPPER.darkened(0.2)))
 	_obj("")
 	b.anchor("HS-BOIL-FIREBOX", fd + Vector3(-0.05, 0, 0), ["VP-BOIL-1"], _r_at(BOIL_VP, fd, 18.0))
 	b.anchor("boil_firebox_door", fd + Vector3(-0.05, 0, 0), [], 0.2)
@@ -711,12 +713,12 @@ func _panel() -> void:
 func _distributor() -> void:
 	var dc := Vector3(PIPES.x, F0 + PIPES.y, BZ0 + 0.05)
 	_obj("boil_distributor")
-	b.box(dc, Vector3(1.5, 1.3, 0.05), Color("#2E2A26"))
+	b.box(dc, Vector3(1.5, 1.3, 0.05), Color("#161412"))
 	for i in 5:
 		for j in 5:
 			var p := dc + Vector3(-0.56 + i * 0.28, -0.48 + j * 0.24, 0.04)
-			b.box(p, Vector3(0.22, 0.2, 0.03), CAST.lightened(0.5), 0.0, false)          # the sections: light iron on the dark board
-			b.disc(p + Vector3(0, 0, 0.02), 0.045, 0.012, 180.0, COPPER.darkened(0.1))
+			b.box(p, Vector3(0.22, 0.2, 0.03), Color("#DCD6C8"), 0.0, false)          # the sections: light iron on the dark board
+			b.disc(p + Vector3(0, 0, 0.02), 0.03, 0.012, 180.0, COPPER.darkened(0.1))
 	b.capsule(dc + Vector3(-0.95, -0.1, 0.06), dc + Vector3(-0.72, -0.1, 0.06), 0.035, _mat(COPPER.darkened(0.2)))   # inlet
 	var outs := [Vector3(-0.4, 0.72, 0), Vector3(0.0, 0.72, 0), Vector3(0.4, 0.72, 0), Vector3(0.84, 0.25, 0), Vector3(0.84, -0.2, 0), Vector3(0.2, -0.72, 0)]
 	for k in 6:
@@ -1000,7 +1002,7 @@ func _closeups() -> void:
 	var bo := ["boil"]
 	var bl := {"color": BULB, "energy": 0.5, "angle": 30.0, "ambient": 0.45}
 	var ps := Vector3(PIPES.x, F0 + PIPES.y, BZ0 + 0.08)
-	_cu("cu_boil_pipes", ps + Vector3(0, -0.1, 1.75), ps, 46.0, bo, "VP-BOIL-1", bl.merged({"pos": ps + Vector3(0.4, 0.6, 1.4), "target": ps, "energy": 0.9}))
+	_cu("cu_boil_pipes", ps + Vector3(0, -0.1, 1.75), ps, 42.0, bo, "VP-BOIL-1", bl.merged({"pos": ps + Vector3(0.4, 0.6, 1.4), "target": ps, "energy": 1.6}))
 	var pn := Vector3(PANEL.x + 0.15, F0 + PANEL.y - 0.1, BZ0 + 0.1)
 	_cu("cu_boil_panel", pn + Vector3(0, 0.0, 1.95), pn, 46.0, bo, "VP-BOIL-1", bl.merged({"pos": pn + Vector3(-0.4, 0.6, 1.4), "target": pn}))
 	var scc := Vector3(SCHEME.x + 0.15, F0 + SCHEME.y - 0.05, BZ1 - 0.06)

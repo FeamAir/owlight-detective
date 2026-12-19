@@ -807,22 +807,22 @@ patches:
   pipes_set:
     shown_in:
     - cam:
-        pitch: 6.29
-        rect: [0.105658, 0.150866, 0.969325, 0.876656]
-        tx: 0.269842
-        ty: 0.180447
+        pitch: 0.74
+        rect: [0.103896, 0.106195, 0.970608, 0.952434]
+        tx: 0.26867
+        ty: 0.166013
         yaw: 236.12
-      height_deg: 14.92
+      height_deg: 15.99
       image: pipes_set_at_VP-BOIL-1
-      pitch: 6.0
-      px: [1267, 712]
+      pitch: 0.18
+      px: [1268, 765]
       vp: VP-BOIL-1
-      width_deg: 26.23
-      yaw: 237.29
+      width_deg: 26.21
+      yaw: 237.27
     - closeup: cu_boil_pipes
       image: pipes_set_at_cu_boil_pipes
-      px: [1268, 548]
-      rect: [0.075, 0.0, 0.7925, 0.7611]
+      px: [1399, 561]
+      rect: [0.0312, 0.0, 0.8744, 0.7792]
   poker_orangery:
     shown_in:
     - cam:

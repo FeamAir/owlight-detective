@@ -193,7 +193,7 @@ viewpoints:
         size_deg: 20.4
       HS-BOIL-PIPES:
         yaw: 237.3
-        pitch: 3.1
+        pitch: -2.5
         size_deg: 22.2
       HS-BOIL-SCHEME:
         yaw: 90.0
