@@ -469,10 +469,10 @@
 | REACT-BOUD03-2 | story · thoughtful | «Номер вместо имени, с 1927 года. Чей?» | "A number instead of a name, since 1927. Whose?" |
 | REACT-BOUD03-3 | after_errors · calm | «Тридцатый год меня сбил. Переговоры — ещё не сделка.» | "The year 1930 threw me. Talks aren't a deal." |
 | REACT-CASE04-1 | clean · calm | «Звонок, ворота, копии — всё легло на свои места.» | "The call, the gate, the copies — everything fell into place." |
-| REACT-CASE04-2 | story · thoughtful | «Он здесь, в доме. Ужинает с нами?» | "He's here, in the house. Does he sit at supper with us?" |
+| REACT-CASE04-2 | story · thoughtful | «Кто-то здесь, в доме. Кто сидит с нами за ужином?» | "Someone here, in the house. Who sits at supper with us?" |
 | REACT-CASE04-3 | after_errors · calm | «Я снова поверила удобной версии. Бумаги, Клара.» | "I believed the convenient version again. Papers, Clara." |
 
-`REACT-BOUD03-3` возможна только на С (1930 — только там). `REACT-CASE04-2` — местоимение «он» без имени; если директор сочтёт, что это сужает круг, заменить на «Кто-то здесь, в доме. Кто сидит с нами за ужином?».
+`REACT-BOUD03-3` возможна только на С (1930 — только там). `REACT-CASE04-2` — без местоимения, чтобы не сужать круг (решение 75).
 
 ### 10.6. Подсказки «Мысли» (только навигация)
 
@@ -535,9 +535,19 @@
 | cu.open.PZ-BOUD-02 | то же | Открыть шкатулку | Open the box | |
 | pz.nurs01.open | кнопка | Открыть | Open | |
 | pz.nurs02.lift | кнопка | Поднять пол | Lift the floor | |
+| pz.nurs02.walls | кнопка | Снять стенки | Lift off the walls | EN вместо "Take the back off": стенок несколько, а «задняя сторона» подсказывает способ |
 | pz.nurs02.mark | кнопка | Нанести | Mark it | |
 | pz.nurs03.wind | кнопка | Завести | Wind | |
+| pz.boud01.release | кнопка | Отпустить лоток | Release the tray | этап 2; EN короче "Let the tray go" |
 | pz.boud01.lock | кнопка | Открыть | Open | этап 3 |
+| colour.feather | цвет знака, страница «Знаки» | зелёный | green | по образцу `colour.owl…moon` (зона 2) |
+| colour.pendulum | то же | красный | red | |
+| colour.star | то же | фиолетовый | violet | |
+| colour.wave | то же | голубой | light blue | не путать с `colour.moon` «синий» / "blue" |
+| compass.S | сторона света | юг | south | по образцу `compass.N…SE` (зона 2) |
+| compass.SW | то же | юго-запад | south-west | |
+| compass.W | то же | запад | west | |
+| compass.NW | то же | северо-запад | north-west | |
 | pz.boud02.dance | кнопка | Танцевать | Dance | |
 | pz.boud02.face.front | положение | К Кларе | Facing me | |
 | pz.boud02.face.right | положение | Вправо | Right | |
