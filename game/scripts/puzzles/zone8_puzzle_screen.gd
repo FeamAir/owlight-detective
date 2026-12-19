@@ -559,13 +559,18 @@ const SOURCES8 := {
 const SEC02_SOURCES := ["DOC-SEC-CALENDAR", "DOC-SEC-DIARY"]
 
 
+## The source groups by puzzle (zone 9 overrides it with its own table).
+func sources_table() -> Dictionary:
+	return SOURCES8
+
+
 ## The sources of this puzzle: the first id of each group.
 func src_keys() -> Array:
-	return Array(SOURCES8.get(pz, [])).map(func(g: Array) -> String: return str(g[0]))
+	return Array(sources_table().get(pz, [])).map(func(g: Array) -> String: return str(g[0]))
 
 
 func _group(id: String) -> Array:
-	for g in SOURCES8.get(pz, []):
+	for g in sources_table().get(pz, []):
 		if Array(g).has(id):
 			return g
 	return []

@@ -68,6 +68,11 @@ func _draw_pic() -> void:
 		_owl.redraw()
 		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
+	if Zone9Snaps.handles(snap_id):
+		# zone 9: the plan with the passages of the doll's house, the rack of its cellar — drawn from the values
+		Zone9Snaps.draw(_pic, Game.data, snap_id, Game.state.difficulty, r)
+		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	if Zone8Snaps.handles(snap_id):
 		# zone 8: Midnight's poses and Tarn's order of the boxes — drawn from the values
 		Zone8Snaps.draw(_pic, Game.data, snap_id, Game.state.difficulty, r)

@@ -57,7 +57,14 @@ func _continue() -> void:
 	if not Game.load_game():
 		show_main_menu()
 		return
-	if Game.state.slice_ended and Game.state.has("ev." + Zone8.END):
+	if Game.state.slice_ended and Game.state.has("ev." + Zone9.END):
+		_show_end9()
+	elif Zone9.pending_entry(Game.state):
+		# decision 55: a save from the «Конец зоны 8» screen (or right at the nursery door): zone 9 goes on
+		Game.state.slice_ended = false
+		var e9 := _explore(false)
+		e9.enter_zone9()
+	elif Game.state.slice_ended and Game.state.has("ev." + Zone8.END):
 		_show_end8()
 	elif Zone8.pending_entry(Game.state):
 		# decision 55: a save from the «Конец зоны 7» screen (or during the supper of day 2): zone 8 goes on
@@ -117,6 +124,7 @@ func _explore(fresh: bool) -> ExploreScreen:
 	e.zone6_finished.connect(_show_end6)
 	e.zone7_finished.connect(_show_end7)
 	e.zone8_finished.connect(_show_end8)
+	e.zone9_finished.connect(_show_end9)
 	_set_screen(e)
 	e.start(fresh)
 	return e
@@ -221,6 +229,19 @@ func _show_end7() -> void:
 func _show_end8() -> void:
 	Audio.set_screen("end")
 	var s := EndScreen8.new()
+	s.back_to_house.connect(func() -> void:
+		Game.state.slice_ended = false
+		Game.autosave()
+		_explore(false))
+	s.new_game.connect(_choose_difficulty)
+	s.main_menu.connect(show_main_menu)
+	_set_screen(s)
+
+
+## «Конец зоны 9» (slice-09-spec 7.2); «Вернуться в дом» — back to the house after «Ночь 2», the zone stays done.
+func _show_end9() -> void:
+	Audio.set_screen("end")
+	var s := EndScreen9.new()
 	s.back_to_house.connect(func() -> void:
 		Game.state.slice_ended = false
 		Game.autosave()

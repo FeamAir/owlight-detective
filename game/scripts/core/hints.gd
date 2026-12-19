@@ -18,6 +18,8 @@ static func wait_seconds(st: GameState, precise: bool) -> float:
 ## Front of the slice graph (каркас 3.5 п.1–3), in priority order:
 ## the puzzle the player touched last and left → mandatory puzzles in data order → others → slice end.
 static func front(st: GameState) -> Array:
+	if Zone9.in_zone(st):
+		return _front_zone9(st)
 	if Zone8.in_zone(st):
 		return _front_zone8(st)
 	if Zone7.in_zone(st):
@@ -292,6 +294,43 @@ static func _front_zone8(st: GameState) -> Array:
 	return out
 
 
+## Zone 9 (slice-09-spec 8.3): Ida's lantern, then the mandatory puzzles that can be played now, then the ones still
+## waiting (the ballerina's box is a bonus — not led to); Martha in the hall at the end.
+static func _front_zone9(st: GameState) -> Array:
+	var out: Array = []
+	if not st.has("ev." + Zone9.LANTERN):
+		out.append(Zone9.LANTERN)
+	var later: Array = []
+	for id in ["PZ-NURS-01", "PZ-NURS-02", "PZ-NURS-03", "PZ-BOUD-01", "PZ-BOUD-03", "PZ-CASE-04"]:
+		if st.is_solved(id):
+			continue
+		if st.requirements_met(st.data.node(id)):
+			out.append(id)
+		else:
+			later.append(id)
+	out.append_array(later)
+	if st.has("ev." + Zone9.CALL) and not st.has("ev." + Zone9.END):
+		out.append(Zone9.END)
+	var lp := st.last_puzzle
+	if lp != "" and out.has(lp) and not st.is_solved(lp) and st.requirements_met(st.data.node(lp)):
+		out.erase(lp)
+		out.push_front(lp)
+	return out
+
+
+## Zone 9: the «-M» line ("" — its own lines): the sign rose for the blocks, the doctor's note for the date lock.
+static func missing_line_z9(st: GameState, id: String) -> String:
+	var nav: Dictionary = st.data.node(id).get("nav", {})
+	match id:
+		"PZ-NURS-01":
+			if not st.clues.has("CL-SIGNS-3"):
+				return str(nav.get("missing", ""))
+		"PZ-BOUD-01":
+			if not st.documents.has("DOC-CONS-NOTE-A") and Zone9.boud01_stage(st) == 3:
+				return str(nav.get("missing", ""))
+	return ""
+
+
 ## Zone 8: the «-M» line of a step that cannot be played yet ("" — its own lines): the hall dial / the signs for
 ## Midnight, Martha's book for the telephone, the portrait for the cylinder (spec 8.3).
 static func missing_line_z8(st: GameState, id: String) -> String:
@@ -422,7 +461,16 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 		else:
 			stage = "precise"
 	var tn := st.data.node(target)
-	if Zone8.in_zone(st):
+	if Zone9.in_zone(st):
+		var m9 := missing_line_z9(st, target)
+		if m9 != "":
+			return {"target": target, "stage": "missing", "line": m9}
+		if target == "PZ-BOUD-01" and stage == "precise":
+			# the secretaire's precise thought follows its stage (the drawers, the tray, the date lock)
+			var pl: Array = tn.get("nav", {}).get("precise", [])
+			if not pl.is_empty():
+				return {"target": target, "stage": stage, "line": str(pl[mini(Zone9.boud01_stage(st), pl.size()) - 1])}
+	elif Zone8.in_zone(st):
 		var m8 := missing_line_z8(st, target)
 		if m8 != "":
 			return {"target": target, "stage": "missing", "line": m8}

@@ -5,7 +5,8 @@ extends SceneTree
 ## the punched card (STUDY-05, the key plate) → П26 → the secretary's room: the calendar, the diary, the schedule, the
 ## telephone, the carbon (SEC-01) → the library: the telegraph directory → the telephone (SEC-03) → the salon (П17):
 ## the boxes, the phonograph (MUS-01, Tarn's voice of 1901), the cylinder of 1893 (MUS-02), the pianola (MUS-03, the
-## nursery key) → the living room: the doctor heard the voice → the gallery: the nursery door (П28) → «Конец зоны 8».
+## nursery key) → the living room: the doctor heard the voice → the gallery: the nursery door (П28) → zone 9 (the
+## gallery, ten o'clock; decision 55 — no «Конец зоны 8» screen).
 ## The branches by level (Ф-IV-1, 11.1):
 ##   normal — ARCH-04 not solved in zone 7: the safe (SEC-02) closes the fork; the salon first, then the nursery door
 ##            with the key says what is left (DLG-NURSDOOR-Z8-A); Martha's night topics in the kitchen;
@@ -448,13 +449,16 @@ func _zone8(lvl: String) -> void:
 	await create_timer(1.0).timeout
 	await _skip_scenes(ex)
 	await create_timer(1.6).timeout
-	var end: Node = main._screen
-	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen8", "«Конец зоны 8»")
-	await _shot("end8")
+	await _skip_scenes(ex)
+	# decision 55: no «Конец зоны 8» screen with zone 9 in the data — the gallery, ten o'clock (slice-09-spec 2.1)
+	_expect(main._screen == ex and _g.state.has("ev." + Zone8.END) and Zone9.in_zone(_g.state) and not _g.state.slice_ended,
+		"zone 8 goes straight on into zone 9")
+	_expect(_g.state.vp == "VP-GAL-1" and _heard("DLG-Z9-001"), "the gallery, «Десять…» (DLG-Z9-001) (%s)" % _g.state.vp)
+	await _shot("enter9")
 	var stats := Zone8.end_stats(_g.state)
 	var want: int = {"normal": 7, "easy": 6, "hard": 7}[lvl]
 	_expect(stats["puzzles"] == want and stats["puzzles_total"] == 7, "puzzles %s (want %d)" % [str(stats), want])
-	_expect(_g.load_game() and _g.state.has("ev." + Zone8.END) and _g.state.slice_ended, "the save after the end")
+	_expect(_g.load_game() and _g.state.has("ev." + Zone8.END) and Zone9.in_zone(_g.state), "the save in zone 9")
 	_expect(Zone8.clock_hour(_g.state) == 22, "ten on the hall clock")
 
 

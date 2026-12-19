@@ -990,6 +990,9 @@ func report_text() -> String:
 			para = str(row[0])
 			if para != "verdict" and Game.data.raw.get("strings", {}).has("%s.%s.title" % [_kp(), para]):
 				out.append(Game.t("%s.%s.title" % [_kp(), para]))
+			# zone 9 (CASE-04 easy): a ready sentence without a blank in the paragraph (report.fixed — the gate line)
+			for k in Dictionary(_v.get("report", {}).get("fixed", {})).get(para, []):
+				out.append("  " + Game.t(str(k)))
 		var bid := str(row[1])
 		var chip := str(input["placed"].get(bid, ""))
 		out.append("  " + _sentence(bid, _chip_text(chip, str(row[2].get("type", ""))) if chip != "" else "____"))

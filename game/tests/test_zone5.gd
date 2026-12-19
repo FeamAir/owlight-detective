@@ -385,7 +385,8 @@ func test_no_goal_of_the_earlier_zones_is_left_open() -> void:
 	var z5 := ["G-16", "S-17", "S-18", "G-17", "G-18", "G-19"]
 	var later := ["G-20", "G-21", "S-19", "G-22", "G-23",       # zone 6 — not opened yet, not «of an earlier zone»
 		"G-24", "G-25", "S-20", "G-26", "G-27", "G-28",            # zone 7 (slice-07-spec 8.2)
-		"G-29", "G-30", "G-31", "G-32", "G-33", "G-34"]            # zone 8 (slice-08-spec 8.2)
+		"G-29", "G-30", "G-31", "G-32", "G-33", "G-34",            # zone 8 (slice-08-spec 8.2)
+		"G-35", "G-36", "G-37", "G-38", "G-39", "G-40", "G-41"]  # zone 9 (slice-09-spec 8.2)
 	for lvl in GameData.LEVELS:
 		var st := _z5(lvl)
 		Zone5.enter(st)

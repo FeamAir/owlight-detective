@@ -14,6 +14,7 @@ signal zone5_finished              # zone 5: Martha in the hall at noon, lunch �
 signal zone6_finished              # zone 6: Ida's confession in the library → «Конец зоны 6» (main.gd)
 signal zone7_finished              # zone 7: Martha's bell in the gallery → «Конец зоны 7» (main.gd)
 signal zone8_finished              # zone 8: the nursery door with the key → «Конец зоны 8» (main.gd)
+signal zone9_finished              # zone 9: Martha's «Дальше» in the hall, «Ночь 2» → «Конец зоны 9» (main.gd)
 
 const FADE := 0.35
 const GOAL_PLATE_S := 4.0
@@ -439,6 +440,7 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	var enter_lines := Interactions.enter_viewpoint(Game.state, vp_id)
 	enter_lines.append_array(Zone7.on_enter(Game.state, vp_id))   # zone 7: «Четыре» — the first time in the hall
 	enter_lines.append_array(Zone8.on_enter(Game.state, vp_id))   # zone 8: «Кабинет пуст»; the doctor heard the salon
+	enter_lines.append_array(Zone9.on_enter(Game.state, vp_id))   # zone 9: the nursery / the boudoir the first time
 	lines = Zone6.on_exit(Game.state, from_vp, vp_id) + lines    # zone 6: Martha stays to finish Ida's room (DLG-IDAM6-010)
 	NpcLogic.refresh(Game.state)          # people move only while the screen is faded (spec 14.3)
 	_anim_figs.clear()
@@ -501,9 +503,17 @@ func _on_tapped(p: Dictionary) -> void:
 		if forced != "" and not (ex.get("gate") != null and not Game.state.gate_open(ex["gate"])):
 			open_dialog(forced, "MARTHA")
 			return
+		if Zone9.lantern_ready(Game.state, Game.state.vp, str(ex.get("to", ""))):
+			_lantern_scene()                         # zone 9 (spec 2.1 п. 3): Ida opens with the lantern
+			return
 		res = Interactions.use_exit(Game.state, ex)
 	elif p["type"] == "hotspot":
 		_tutorial_event("hotspot")
+		if str(p["id"]) == "HS-GAL-NURSDOOR" and Zone9.in_zone(Game.state):
+			var n9 := Zone9.nursery_door(Game.state)    # zone 9: dark without the lantern; with it — in
+			if n9["handled"]:
+				_nursery9(n9)
+				return
 		if str(p["id"]) == "HS-GAL-NURSDOOR" and Zone8.in_zone(Game.state):
 			var nd := Zone8.nursery_door(Game.state)    # zone 8 (spec 7.3): П28 with the key, then the end
 			if nd["handled"]:
@@ -671,6 +681,8 @@ func _on_dialog_ended(did: String, farewell: bool, on_end: Dictionary, given: Ar
 		_end_zone5()
 	elif farewell and str(on_end.get("event", "")) == Zone7.SUPPER and Zone7.available(Game.data):
 		_end_zone7()
+	elif farewell and str(on_end.get("event", "")) == Zone9.NIGHT and Zone9.available(Game.data):
+		_end_zone9()
 	if did == str(Zone6.slice6(Game.data).get("enter", {}).get("dialog", "AFTN")):
 		Zone6.hall_seen(Game.state)        # zone 6: the hall talk was had — a later save does not replay it
 		Game.autosave()
@@ -761,7 +773,7 @@ func open_puzzle(pz: String) -> void:
 		"clockwork":
 			scr = ClockworkScreen.new().setup(pz)
 		"board":
-			if int(node.get("zone", 0)) in [4, 6, 8]:     # zone 8: SEC-03 «Телеграмма в 22:40» (slice-08-spec 6.4)
+			if int(node.get("zone", 0)) in [4, 6, 8, 9]:     # zone 8: SEC-03 (slice-08-spec 6.4); zone 9: CASE-04
 				scr = Zone4PuzzleScreen.new().setup(pz)     # CASE-02 / CASE-03: Clara's report (slice-04-spec 6.8)
 			else:
 				scr = BoardScreen.new().setup(pz)
@@ -797,6 +809,9 @@ func open_puzzle(pz: String) -> void:
 		# zone 8 (slice-08-spec 6): the screen of zone 5 with the modes of zone 8
 		"midnight_card", "carbon", "safe_rings", "phonograph", "cylinder_year", "pianola":
 			scr = Zone8PuzzleScreen.new().setup(pz)
+		# zone 9 (slice-09-spec 6): the screen of zone 8 with the modes of zone 9
+		"cubes", "dollhouse", "train", "secretaire", "ballerina", "leaks_grid":
+			scr = Zone9PuzzleScreen.new().setup(pz)
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -822,6 +837,7 @@ func _on_solved(pz: String) -> void:
 	if solved_line != null:
 		lines.append(solved_line)
 	lines.append_array(Zone8.solved_lines(Game.state, pz))   # zone 8: SEC-03 — «В 22:40…», «…не сходится»
+	lines.append_array(Zone9.solved_lines(Game.state, pz))   # zone 9: the doctor's letter — «Положу, как лежало»
 	var thought := SolveFlow.thought_line(node, Game.state)
 	if thought != "":
 		lines.append(thought)
@@ -836,6 +852,16 @@ func _on_solved(pz: String) -> void:
 	var asl: Dictionary = node.get("after_solved_line", {})
 	if not asl.is_empty() and Game.state.difficulty in Array(asl.get("levels", [])) and Game.state.has(str(asl.get("when", ""))):
 		lines.append(str(asl["line"]))     # CASE-01, normal: the bell card was tried in S4 (FB-CASE01-N2)
+	var a9 := Zone9.after_solved(Game.state, pz)              # zone 9 (spec 7.3): eleven — Martha in the hall
+	for g in a9.get("given", []):
+		_toast_given(g)
+	if str(a9.get("sound", "")) != "":
+		Audio.play(str(a9["sound"]))
+	if str(a9.get("line", "")) != "":
+		lines.append(str(a9["line"]))
+	if Zone9.conf_ready(Game.state, pz):
+		await _conf9_scene(lines)       # zone 9 (6.4): Veronica comes in right after the secretaire
+		return
 	var voice := Zone8.solved_scene(Game.state, pz)
 	if not voice.is_empty():
 		# zone 8 (spec 6.5, 6.6): Tarn's voice on the cylinder — a scene without choices, then Clara's line
@@ -2001,6 +2027,9 @@ func finish_zone8() -> void:
 	if not lines.is_empty():
 		await _play_scene(lines, true)
 	Zone8.finish_zone(Game.state)
+	if Zone9.available(Game.data):
+		await enter_zone9()          # decision 55: no «Конец зоны 8» screen — the gallery, ten o'clock
+		return
 	var tw := create_tween()
 	tw.tween_interval(0.6)
 	tw.tween_property(_fade, "color:a", 1.0, 0.6)
@@ -2008,3 +2037,164 @@ func finish_zone8() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone8_finished.emit()
+
+
+# ------------------------------------------------------------ zone 9: the lantern, the nursery, the confession, «Ночь 2»
+
+## After the nursery door of zone 8 (or a save from the «Конец зоны 8» screen): the gallery, ten o'clock, a strip of
+## light under Ida's door (DLG-Z9-001), G-35; autosave (slice-09-spec 2.1).
+func enter_zone9() -> void:
+	_busy = true
+	var en := Zone9.enter(Game.state)
+	for g in en["given"]:
+		_toast_given(g)
+	Game.autosave()
+	Zone9.entry_seen(Game.state)
+	_busy = false
+	if Game.state.vp != str(en["to"]):
+		await _move_to(str(en["to"]), en["lines"])
+	else:
+		_load_vp(Game.state.vp)
+		_set_targets(Game.state.vp)
+		var tw := create_tween()
+		tw.tween_property(_fade, "color:a", 0.0, 0.6)
+		await tw.finished
+		say(en["lines"])
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## Ida's door before the lantern: she comes out on the threshold (DLG-IDA9-001…004), gives the lantern and goes back.
+func _lantern_scene() -> void:
+	_busy = true
+	var lines := Zone9.lantern_start(Game.state)
+	_load_vp(Game.state.vp)
+	await _play_scene(lines, true)
+	_busy = false
+	for g in Zone9.lantern_done(Game.state):
+		_toast_given(g)
+	_load_vp(Game.state.vp)
+	_set_targets(Game.state.vp)
+	Game.autosave()
+	Game.state_changed.emit()
+	_check_goals()
+
+
+## The nursery door in zone 9: «Без света туда не пойду» — or the lantern on its hook and Clara walks in.
+func _nursery9(nd: Dictionary) -> void:
+	for g in nd["given"]:
+		_toast_given(g)
+	if str(nd["to"]) != "":
+		_set_targets(Game.state.vp)
+		Game.autosave()
+		_move_to(str(nd["to"]), nd["lines"])
+		return
+	say(nd["lines"], "HS-GAL-NURSDOOR")
+
+
+## Right after the secretaire: Clara's line on the hidden drawer, then Veronica at her door (DLG-VERCONF-001…012,
+## no choices); CL-VER-SALE; Clara's bridge to the grid (DLG-BOUD-040); autosave.
+func _conf9_scene(before: Array) -> void:
+	_set_targets(Game.state.vp)
+	Game.autosave()
+	Game.state_changed.emit()
+	_busy = true
+	var lines := before + Zone9.conf_start(Game.state)
+	_load_vp(Game.state.vp)
+	await _play_scene(lines, true)
+	_busy = false
+	var cd := Zone9.conf_done(Game.state)
+	for g in cd["given"]:
+		_toast_given(g)
+	_load_vp(Game.state.vp)
+	_set_targets(Game.state.vp)
+	say(cd["lines"])
+	Game.autosave()
+	Game.state_changed.emit()
+	_check_goals()
+
+
+## Martha's «Дальше» in the hall (EV-NIGHT2): the ballerina's box left → the confirm card (UI-END9-05…07);
+## «Остаться» takes her «Дальше» back (she asks again in the hall).
+func _end_zone9() -> void:
+	var u := Zone9.end_unsolved(Game.state)
+	if u["all_done"]:
+		finish_zone9()
+		return
+	var ov := Overlay.new()
+	ov.add_child(UiKit.dim_layer(0.6))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.paper_box())
+	card.anchor_left = 0.2; card.anchor_right = 0.8; card.anchor_top = 0.2
+	ov.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(UiKit.label(Game.t("UI-END9-05"), UiKit.FONT_SUB, UiKit.INK))
+	if not u["names"].is_empty():
+		var zones: Array = u["names"].map(func(k: String) -> String: return Game.t(k))
+		v.add_child(UiKit.label(Game.t("UI-END4-06") + " " + ", ".join(zones), UiKit.FONT_UI, UiKit.WALNUT))
+	var row := HBoxContainer.new()
+	var stay := UiKit.button(Game.t("UI-END9-07"), 260)
+	stay.pressed.connect(func() -> void:
+		Zone9.cancel_end(Game.state)
+		_load_vp(Game.state.vp)
+		Game.autosave()
+		ov.close())
+	row.add_child(stay)
+	var go := UiKit.button(Game.t("UI-END9-06"), 300, true)
+	go.pressed.connect(func() -> void:
+		ov.close()
+		finish_zone9())
+	row.add_child(go)
+	v.add_child(row)
+	_open(ov)
+
+
+## «Ночь 2» (spec 7.2): Clara falls asleep (a black frame and her line), the gallery, Ida's desk without the sheet —
+## still frames; the fragment is gone from the bag (its copy stays) → «Конец зоны 9».
+func finish_zone9() -> void:
+	_busy = true
+	var nf := Zone9.night_frames(Game.data)
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	if not Array(nf["spoken"]).is_empty():
+		interrupt_line()
+		_sub_queue.clear()
+		scene = ScenePlayer.new().setup_frames(nf["spoken"], true)
+		_open(scene)
+		await scene.finished
+		scene = null
+	for f in nf["still"]:
+		await _still_frame(str(f.get("frame", "")), float(f.get("hold_s", 2.5)))
+	Zone9.finish_zone(Game.state)
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone9_finished.emit()
+
+
+## A frame without words held for `hold` seconds (a tap goes on at once).
+func _still_frame(frame: String, hold: float) -> void:
+	var ov := Overlay.new()
+	var plate := ColorRect.new()
+	plate.color = Color.BLACK
+	UiKit.full_rect(plate)
+	ov.add_child(plate)
+	var pic := TextureRect.new()
+	UiKit.full_rect(pic)
+	pic.texture = Game.data.texture("cu", frame)
+	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pic.set_meta("frame", frame)
+	ov.add_child(pic)
+	_open(ov)
+	still_frame = frame
+	Game.set_meta("stills_log", Array(Game.get_meta("stills_log", [])) + [frame])   # smoke_zone9: the screen is gone by the end
+	await get_tree().create_timer(hold).timeout
+	still_frame = ""
+	ov.close()
+
+
+var still_frame := ""                  # the still frame of «Ночь 2» on screen now

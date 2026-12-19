@@ -419,6 +419,8 @@ func _questions() -> void:
 func _signs() -> void:
 	for s in Game.data.ids("signs"):
 		var d := Game.data.sign_def(s)
+		if int(d["number"]) == 8 and not Game.state.clues.has("CL-SIGNS-3"):
+			continue                       # zone 9: the Wave is known only from the nursery's sign rose
 		_text("%s — %d" % [Game.t("sign." + s), int(d["number"])])
 
 
@@ -451,12 +453,12 @@ func _board_button() -> void:
 ## Zone 4: the board CASE-02 «Юлиан и доктор» (slice-04-spec 6.8) opens from «Дело» once it can be played (G-14);
 ## zone 6: the board CASE-03 «Кто такая Ида» (slice-06-spec 6.5, G-22) — the same way.
 func _board2_button() -> void:
-	for pz in ["PZ-CASE-02", "PZ-CASE-03"]:
+	for pz in ["PZ-CASE-02", "PZ-CASE-03", "PZ-BOUD-03", "PZ-CASE-04"]:     # zone 9: the grid «Две утечки», the board
 		var id := str(pz)
 		var node := Game.data.node(id)
 		if node.is_empty() or Game.state.is_solved(id) or not Game.state.requirements_met(node):
 			continue
-		var b := UiKit.button(Game.t("pz.case02.title" if id == "PZ-CASE-02" else "pz.case03.title"), 0.0, true)
+		var b := UiKit.button(Game.t("pz.%s.title" % id.substr(3).replace("-", "").to_lower()), 0.0, true)
 		b.custom_minimum_size.y = UiKit.BIG_TAP
 		b.pressed.connect(func() -> void:
 			open_puzzle.emit(id)

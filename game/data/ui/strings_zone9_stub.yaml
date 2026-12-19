@@ -5,3 +5,15 @@ strings:
   debug.sp.z9_enter_arch:   { ru: "Зона 9: у двери детской (счета в архиве решены)", en: "Zone 9: at the nursery door (archive invoices solved)" }
   debug.test.z9_enter:      { ru: "Тест: зона 9", en: "Test: zone 9" }
   debug.test.z9_enter_arch: { ru: "Тест: зона 9 (с архивом)", en: "Test: zone 9 (with the archive)" }
+  # роза знаков в детской (DOC-NURS-FRIEZE, Zone9.doc_text): цвета и стороны знаков 5–8 — у зоны 2 были только 1–4
+  colour.feather:           { ru: "зелёный", en: "green" }
+  colour.pendulum:          { ru: "красный", en: "red" }
+  colour.star:              { ru: "фиолетовый", en: "violet" }
+  colour.wave:              { ru: "голубой", en: "light blue" }
+  compass.S:                { ru: "юг", en: "south" }
+  compass.SW:               { ru: "юго-запад", en: "south-west" }
+  compass.W:                { ru: "запад", en: "west" }
+  compass.NW:               { ru: "северо-запад", en: "north-west" }
+  # экраны каркаса (Zone9PuzzleScreen): кнопки, которых нет в текстах v0.1
+  pz.nurs02.walls:          { ru: "Снять стенки", en: "Take the back off" }
+  pz.boud01.scale:          { ru: "Отпустить лоток", en: "Let the tray go" }

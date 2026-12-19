@@ -919,6 +919,8 @@ hotspots:
     vp: VP-GAL-1
     pos: { yaw: 220, pitch: -3.9, size_deg: 9.6 }
     badge: keyhole
+    # zone 9: once Clara has been in the nursery the open door is an exit (GAL-1 → NURS-1), the mark goes
+    only_if: {not_flag: vp.VP-NURS-1}
     # zone 8 (slice-08-spec 7.3): with the nursery key the tap goes to Zone8.nursery_door (explore_screen) — П28, the
     #   key stays in the lock (nursdoor_unlocked), then the end of the zone or Clara's thought on what is left below
     action: { kind: locked, gate: GT-P28, line: DLG-NURSDOOR-001, lines: [DLG-NURSDOOR-001B, DLG-NURSDOOR-001C],
