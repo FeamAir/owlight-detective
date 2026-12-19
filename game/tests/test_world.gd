@@ -560,11 +560,12 @@ func test_map_labels_do_not_overlap() -> void:
 		pages.append(md["pages"][k])
 	for pg: Dictionary in pages:
 		# every point of the sheet as the map draws it (QA zone 8 r2 В-r2-1: the grounds sheet lists the house and the
-		# garden points too — there they are one place each, MapView.place_of)
+		# garden points too — the house is one place there, the garden is on its own sheet: MapView.place_of)
 		var vps := {}
 		for id in pg.get("viewpoints", {}):
 			var pl := MapView.place_of(data, pg, str(id))
-			vps[pl] = pg["viewpoints"][pl]
+			if pl != "":
+				vps[pl] = pg["viewpoints"][pl]
 		if vps.is_empty():
 			continue
 		var ts := Vector2(float(pg["size_px"][0]), float(pg["size_px"][1]))
@@ -598,10 +599,9 @@ func test_map_labels_do_not_overlap() -> void:
 	var gr := {}
 	for id in md.get("viewpoints", {}):
 		gr[MapView.place_of(data, md, str(id))] = true
-	check(gr.has("VP-HALL-1") and gr.has("VP-GARD-1") and not gr.has("VP-LIV-1") and not gr.has("VP-MUS-1") and not gr.has("VP-GAL-1")
-		and not gr.has("VP-MAZE-C") and gr.has("VP-ALLEY-1"), "grounds sheet: the house and the garden are one place each (В-r2-1)")
+	check(gr.has("VP-HALL-1") and not gr.has("VP-GARD-1") and not gr.has("VP-LIV-1") and not gr.has("VP-MUS-1") and not gr.has("VP-GAL-1")
+		and not gr.has("VP-MAZE-C") and gr.has("VP-ALLEY-1"), "grounds sheet: the house is one place, the garden is on its own sheet (В-r2-1)")
 	eq(MapView.place_key(data, md, "VP-HALL-1"), "map.house", "grounds sheet: the house's label")
-	eq(MapView.place_key(data, md, "VP-GARD-1"), "map.garden", "grounds sheet: the garden's label")
 	eq(MapView.place_of(data, data.map_page_of("VP-LIV-1"), "VP-LIV-1"), "VP-LIV-1", "floor sheet: rooms stay rooms")
 
 

@@ -17,7 +17,7 @@ const TAP_SLOP := 24.0
 const LABEL_SIZES := [26, 23, 20, 18]    # place labels: the full size, then smaller on a crowded plan (В-5)
 const LABEL_PAD := 10.0
 const LABEL_GAP := 6.0
-const GROUP_POINTS := {"house": ["VP-HALL-1"], "garden": ["VP-GARD-1"]}
+const GROUP_POINTS := {"house": ["VP-HALL-1"]}
 
 var selected := ""               # place whose card / route is shown
 var show_card := true            # the card drawn on the map (the map panel shows it in its side column instead)
@@ -127,7 +127,7 @@ func known() -> Array:
 	for vp_id in _page.get("viewpoints", {}):
 		if Game.state.has("vp." + str(vp_id)):
 			var pl := place_of(Game.data, _page, str(vp_id))
-			if not (pl in out):
+			if pl != "" and not (pl in out):
 				out.append(pl)
 			for ex in Game.data.viewpoint(vp_id).get("exits", []):
 				if not Game.state.cond_ok(ex.get("only_if")):
@@ -138,7 +138,7 @@ func known() -> Array:
 				if _pvp(ex["to"]).is_empty():
 					continue
 				var to := place_of(Game.data, _page, str(ex["to"]))
-				if not (to in out):
+				if to != "" and not (to in out):
 					out.append(to)
 	return out
 
@@ -154,12 +154,15 @@ static func group_of(data: GameData, page: Dictionary, vp_id: String) -> String:
 	return "house" if pg in ["f1", "f2", "f3"] else pg
 
 
-## The point standing for `vp_id` on this sheet: itself, or its group's point (the hall for the house, the garden
-## point for the garden — the first of GROUP_POINTS on the sheet).
+## The point standing for `vp_id` on this sheet: itself, or the house's point (the hall — GROUP_POINTS) for a room
+## of the house floors; "" — not drawn here: the garden lies beyond the top edge of the grounds sheet, under the
+## compass (В-r2-1), and has its own sheet.
 static func place_of(data: GameData, page: Dictionary, vp_id: String) -> String:
 	var g := group_of(data, page, vp_id)
 	if g == "":
 		return vp_id
+	if not GROUP_POINTS.has(g):
+		return ""
 	var vps: Dictionary = page.get("viewpoints", {})
 	for cand: String in GROUP_POINTS.get(g, []):
 		if vps.has(cand):
@@ -246,13 +249,15 @@ func _draw_ink() -> void:
 		if not Game.state.has("vp." + str(src)):
 			continue
 		var vp_id := place_of(Game.data, _page, str(src))
+		if vp_id == "":
+			continue
 		for ex in Game.data.viewpoint(src).get("exits", []):
 			if not Game.state.cond_ok(ex.get("only_if")):
 				continue
 			if _pvp(ex["to"]).is_empty():
 				continue
 			var to: String = place_of(Game.data, _page, str(ex["to"]))
-			if to == vp_id:
+			if to == "" or to == vp_id:
 				continue
 			var key := "%s|%s" % [mini(vp_id.hash(), to.hash()), maxi(vp_id.hash(), to.hash())]
 			if to in kn and not drawn.has(key):

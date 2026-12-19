@@ -1,6 +1,6 @@
 extends SceneTree
 ## The map sheets of the house, the garden and the grounds with every place visited (QA zone 8 r1 В-5, r2 В-r2-1:
-## labels readable, apart; on the grounds sheet the house and the garden are one place each).
+## labels readable, apart; on the grounds sheet the house is one place, the garden has its own sheet).
 ## Screenshots only, the layout is checked by test_world.test_map_labels_do_not_overlap:
 ##   xvfb-run -a flock /tmp/owlight-godot.lock godot --path game --rendering-driver opengl3 --resolution 1600x720 \
 ##       -s res://tests/shots_map_labels.gd -- --shots=/abs/dir [--lang=en]
