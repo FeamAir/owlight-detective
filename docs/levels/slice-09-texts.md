@@ -86,7 +86,7 @@
 | DLG-NURS-003 | окна · calm | «Ставни закрыты изнутри. Свет сюда давно не пускали.» | "The shutters are closed from inside. No daylight has been let in here for a long time." | |
 | DLG-NURS-004 | взгляд на розу знаков · thoughtful | «На стене — круг со знаками. Тарн рисовал его сам?» | "A circle of signs on the wall. Did Tarn paint it himself?" | ведёт к `HS-NURS-FRIEZE` |
 | DLG-NURS-005 | роза знаков, `DOC-NURS-FRIEZE` · surprised | «Роза знаков — все восемь. Восьмой я вижу впервые: Волна, голубая, на северо-западе.» | "A sign rose — all eight. The eighth I've never seen before: the Wave, light blue, in the north-west." | → `CL-SIGNS-3`; страница «Знаки» заполняется |
-| DLG-NURS-040 | башенка на подоконнике (LL-1) · thoughtful | «Башенка из кубиков. Эти знаки — на донце моей совы. Тарн делал игрушки для разных детей?» | "A little tower of blocks. These signs are on the base of my owl. Did Tarn make toys for different children?" | без вывода о замке |
+| DLG-NURS-040 | башенка на полке (LL-1) · thoughtful | «Башенка из кубиков. Эти знаки — на донце моей совы. Тарн делал игрушки для разных детей?» | "A little tower of blocks. These signs are on the base of my owl. Did Tarn make toys for different children?" | без вывода о замке |
 
 ### 2.2. Рисунок и сундук (`NURS-01`)
 
@@ -482,7 +482,7 @@
 |---|---|---|---|---|
 | HINT-NAV-Z9-A1 | `G-35` | «У Иды под дверью свет.» | "There's light under Ida's door." | |
 | HINT-NAV-NURS01-A1 | `NURS-01` | «Сундук с кубиками в детской.» | "The chest with the blocks in the nursery." | |
-| HINT-NAV-NURS01-P1 | точно | «Рисунок над сундуком.» | "The drawing above the chest." | |
+| HINT-NAV-NURS01-P1 | точно | «Детский рисунок на стене.» | "The child's drawing on the wall." | |
 | HINT-NAV-NURS01-M-FRIEZE | роза не осмотрена | «Роза знаков — на стене детской.» | "The sign rose — on the nursery wall." | |
 | HINT-NAV-NURS02-A1 | `NURS-02` | «Кукольный домик на столе у восточной стены.» | "The doll's house on the table by the east wall." | |
 | HINT-NAV-NURS02-P1 | точно | «Парадная дверь домика.» | "The doll's house front door." | вместо «откуда открывается» |
