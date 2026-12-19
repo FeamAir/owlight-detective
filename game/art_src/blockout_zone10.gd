@@ -715,7 +715,7 @@ func _distributor() -> void:
 	for i in 5:
 		for j in 5:
 			var p := dc + Vector3(-0.56 + i * 0.28, -0.48 + j * 0.24, 0.04)
-			b.box(p, Vector3(0.22, 0.2, 0.03), CAST.lightened(0.12), 0.0, false)
+			b.box(p, Vector3(0.22, 0.2, 0.03), CAST.lightened(0.5), 0.0, false)          # the sections: light iron on the dark board
 			b.disc(p + Vector3(0, 0, 0.02), 0.045, 0.012, 180.0, COPPER.darkened(0.1))
 	b.capsule(dc + Vector3(-0.95, -0.1, 0.06), dc + Vector3(-0.72, -0.1, 0.06), 0.035, _mat(COPPER.darkened(0.2)))   # inlet
 	var outs := [Vector3(-0.4, 0.72, 0), Vector3(0.0, 0.72, 0), Vector3(0.4, 0.72, 0), Vector3(0.84, 0.25, 0), Vector3(0.84, -0.2, 0), Vector3(0.2, -0.72, 0)]
@@ -1000,7 +1000,7 @@ func _closeups() -> void:
 	var bo := ["boil"]
 	var bl := {"color": BULB, "energy": 0.5, "angle": 30.0, "ambient": 0.45}
 	var ps := Vector3(PIPES.x, F0 + PIPES.y, BZ0 + 0.08)
-	_cu("cu_boil_pipes", ps + Vector3(0, -0.1, 1.75), ps, 46.0, bo, "VP-BOIL-1", bl.merged({"pos": ps + Vector3(0.4, 0.6, 1.4), "target": ps}))
+	_cu("cu_boil_pipes", ps + Vector3(0, -0.1, 1.75), ps, 46.0, bo, "VP-BOIL-1", bl.merged({"pos": ps + Vector3(0.4, 0.6, 1.4), "target": ps, "energy": 0.9}))
 	var pn := Vector3(PANEL.x + 0.15, F0 + PANEL.y - 0.1, BZ0 + 0.1)
 	_cu("cu_boil_panel", pn + Vector3(0, 0.0, 1.95), pn, 46.0, bo, "VP-BOIL-1", bl.merged({"pos": pn + Vector3(-0.4, 0.6, 1.4), "target": pn}))
 	var scc := Vector3(SCHEME.x + 0.15, F0 + SCHEME.y - 0.05, BZ1 - 0.06)
