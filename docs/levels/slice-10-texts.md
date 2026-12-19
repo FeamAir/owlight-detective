@@ -359,6 +359,18 @@
 | REACT-CEL03-3 | after_errors · calm | «Изнанка, Клара. Я смотрела на домик так, будто стою перед ним.» | "From behind, Clara. I looked at the doll's house as if I stood in front of it." |
 | REACT-STUDY06-1 | clean · calm | «Три крючка — три щелчка.» | "Three hooks — three clicks." |
 | REACT-STUDY06-2 | story · thoughtful | «Шкаф, мимо которого я ходила с первого дня.» | "A bookcase I've walked past since the first day." |
+| REACT-CEL02-1 | clean · calm | «Крошки, воск, тропа — пол рассказал всё сам.» | "Crumbs, wax, a path — the floor told me everything itself." |
+| REACT-CEL02-2 | story · thoughtful | «Хлеб из кладовой, свеча, одна и та же дорога. Сколько ночей подряд?» | "Bread from the pantry, a candle, the same path. How many nights running?" |
+| REACT-CEL02-3 | after_errors · calm | «Я тыкала в пол наугад. Смотреть надо было, Клара.» | "I was prodding the floor at random. I should have looked, Clara." |
+| REACT-BOIL04-1 | clean · calm | «Листы сошлись, как будто их и не жгли.» | "The sheets came together as if they'd never been burnt." |
+| REACT-BOIL04-2 | story · thoughtful | «Книгу из библиотеки сожгли этой ночью. Кому так нужно, чтобы её не нашли?» | "A library book burnt last night. Who needs so badly for it not to be found?" |
+| REACT-BOIL04-3 | after_errors · calm | «Газета меня сбила. Штамп, Клара, — ищи штамп.» | "The newspaper threw me. The stamp, Clara — look for the stamp." |
+| REACT-CEL01-1 | clean · calm | «Одна горсть — и сквозняк сам показал дорогу.» | "One handful — and the draught showed the way itself." |
+| REACT-CEL01-2 | story · thoughtful | «За стеллажом тянет, как из трубы. Что там, за кирпичом?» | "There's a draught behind the rack like a chimney. What's behind the brick?" |
+| REACT-CEL01-3 | after_errors · calm | «Горсть за горстью — по всем стеллажам. Огонёк фонаря подсказал бы раньше.» | "Handful after handful — at every rack. The lantern flame would have told me sooner." |
+| REACT-BIL03-1 | clean · smile | «Две карточки — и Юлиан перестал играть. Партия за мной. Пока.» | "Two cards — and Julian stopped playing. My game. For now." |
+| REACT-BIL03-2 | story · thoughtful | «Он молчал не о дяде, а о сейфе. А видел больше, чем сказал.» | "He wasn't keeping quiet about his uncle, but about the safe. And he saw more than he said." |
+| REACT-BIL03-3 | after_errors · calm | «Юлиана не уговоришь — только докажешь. Сначала бумаги.» | "You can't talk Julian round — only prove it to him. Papers first." |
 | REACT-STUDY06-3 | after_errors · calm | «Мазок говорил не только где, но и с какой стороны. Я смотрела вполглаза.» | "The smear said not just where, but which side. I was only half looking." |
 
 `REACT-STUDY06-3` на Л (там нет стороны) не звучит — вместо неё `-3E`:
@@ -375,6 +387,8 @@
 |---|---|---|---|---|
 | HINT-NAV-Z10-A1 | вход | «Марта на кухне.» | "Martha in the kitchen." | |
 | HINT-NAV-G42-A1 | `G-42` | «Дверь погреба на кухне.» | "The cellar door in the kitchen." | |
+| HINT-NAV-G43-A1 | `G-43` | «Тяжёлая дверь в погребе, у манометров.» | "The heavy door in the cellar, by the gauges." | |
+| HINT-NAV-G44-A1 | `G-44` | «Котельная — за дверью погреба.» | "The boiler room — through the cellar door." | |
 | HINT-NAV-CEL02-A1 | `CEL-02` | «Пол у лестницы в погребе.» | "The floor by the cellar stairs." | |
 | HINT-NAV-CEL02-P1 | точно | «Перила и нижние ступени.» | "The banister and the bottom steps." | |
 | HINT-NAV-CEL04-A1 | `CEL-04` | «Манометры у тяжёлой двери.» | "The gauges by the heavy door." | |
