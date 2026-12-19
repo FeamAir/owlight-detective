@@ -1861,3 +1861,153 @@ GT-P26:
   all: { clock_after: '21:00' }
 EV-ZONE8-END:
   all: { clock: '22:00' }
+# ====================================================================== зона 9 (slice-09-spec v0.2, 10.1)
+# Поздний вечер дня 2: детская, будуар, «Ночь 2». felix_reg_no, grimm_sum_*, letters_years — из зоны 8
+#   (PZ-SEC-02.all), здесь не дублируются. Проверки — tools/zone9_data.py (spec 11.2).
+PZ-NURS-01:   # «Кубики» (6.1): грани по кругу, первая — сверху на старте; муфты — пары соседних кубиков (1 = левый);
+  #   цвета вагончиков рисунка — цвета знаков ответа (signs.yaml), их вычисляет движок
+  easy:   { cubes: [[owl, key, moon, star], [feather, wave, gear, key], [moon, pendulum, owl, feather]],
+            links: [], answer: [key, wave, pendulum], check: per_cube }
+  normal: { cubes: [[gear, star, key, feather], [owl, pendulum, wave, star], [key, owl, feather, pendulum],
+                    [moon, pendulum, key, star], [moon, feather, star, key]],
+            links: [[2, 3]], answer: [star, wave, owl, pendulum, key], check: whole }
+  hard:   { cubes: [[pendulum, gear, star, key], [key, owl, wave, feather], [moon, feather, star, owl],
+                    [moon, key, pendulum, star], [star, key, wave, feather], [star, moon, owl, pendulum]],
+            links: [[1, 2], [4, 5]], answer: [gear, wave, feather, star, key, owl], check: whole }
+PZ-NURS-02:   # «Кукольный домик» (6.2): выходы ходов — геометрия мира (П34, глазок, П33), одни в test и release;
+  #   домик стоит спиной (фасадом к стене): запад домика — справа от Клары. План — 14 комнат (13 листа «1-й этаж» +
+  #   врезка «Погреб»), у каждой 4 стены; таблички на Л — во всех, кроме приклеенного крыла (study, sec)
+  all:
+    exits: { bil: S, liv: E, cellar: W }
+    rooms: [hall, liv, din, pass, kit, corr, study, sec, lib, bil, pantry, salon, orangery, cellar]
+    glued: [study, sec]
+    label_keys: { orangery: doll.label.cons }
+  easy:   { answer: [[bil, S]], room_labels: true, rose: true, decoy_cupboards: [], check: per_mark }
+  normal: { answer: [[bil, S], [liv, E]], room_labels: false, rose: true, decoy_cupboards: [[din, W], [kit, E]],
+            check: whole }
+  hard:   { answer: [[bil, S], [liv, E], [cellar, W]], room_labels: false, rose: false,
+            decoy_cupboards: [[din, W], [kit, E], [hall, N], [lib, W]], check: whole }
+PZ-CEL-03:   # схема рукоятей на стеллаже погреба домика (SNAP-DOLL-CELLAR); предварительно — канон в spec зоны 10
+  easy:   { scheme: [3, 1, 2] }
+  normal: { scheme: [2, 4, 1, 3] }
+  hard:   { scheme: [4, 1, 5, 2, 3] }
+PZ-NURS-03:   # «Заводной поезд» (6.3): пропуск принимает один вид рельса (по концам и длине); layout — пути от депо:
+  #   узел → следующий; стрелка — {left, right}; end — тупик с упором, loop — назад в депо, derail — сход;
+  #   switches — ответ (положения стрелок на пути; рычаг A двигает S1 и S2 вместе — levers)
+  easy:   { gaps: [s1, c1], box: [c1, s1], switches: {}, levers: {},
+            layout: { depot: G1, G1: G2, G2: tunnel }, check: where_stopped }
+  normal: { gaps: [s1, c2, s2, x], box: [s1, c2, s2, x, c1, b], switches: { S1: right }, levers: {},
+            layout: { depot: G1, G1: S1, S1: { left: end, right: G2 }, G2: G3, G3: G4, G4: tunnel }, check: whole }
+  hard:   { gaps: [s1, c2, x, s1, c1], box: [s1, s1, c2, x, c1, s2, b, r], switches: { A: right, S3: left },
+            levers: { A: [S1, S2] },
+            layout: { depot: G1, G1: S1, S1: { left: loop, right: G2 }, G2: S3, S3: { right: end, left: G3 },
+                      G3: G4, G4: S2, S2: { right: G5, left: derail }, G5: tunnel }, check: whole }
+PZ-BOUD-01:   # «Секретер» (6.4, T21): этап 1 — ящики по лепесткам (1…N); этап 2 — ручки = противовес (measure_gate,
+  #   решение 74.2); этап 3 — дата записки доктора CONS-02 (сюжет, одна в test и release)
+  all:
+    date_lock: { answer: [14, 10], start: [1, 1] }
+    measure_gate: true
+  easy:   { petals: [2, 4, 1, 3], drawer_answer: [3, 1, 4, 2], pens: [8, 19, 30], counterweight: 38,
+            pens_answer: [8, 30], scale: diff_number, lock_check: per_wheel }
+  normal: { petals: [5, 2, 4, 6, 1, 3], drawer_answer: [5, 2, 6, 3, 1, 4], pens: [8, 13, 19, 24, 30],
+            counterweight: 57, pens_answer: [8, 19, 30], scale: lighter_heavier, lock_check: whole }
+  hard:   { petals: [4, 1, 6, 3, 7, 5, 2], side_decoy: 8, drawer_answer: [2, 7, 4, 1, 6, 3, 5],
+            pens: [8, 13, 19, 24, 30, 35], unmarked: 35, case_label: 35, counterweight: 72, pens_answer: [13, 24, 35],
+            scale: stuck_only, lock_check: whole }
+PZ-BOUD-02:   # «Шкатулка с балериной» (6.5, бонус): позы (лицом, руки) по кругу от ключика; на С — перечёркнутая после
+  #   after-й позы (её пропустить)
+  easy:   { poses: [[front, up], [right, side], [back, down]], numbered: true, check: per_pose }
+  normal: { poses: [[left, side], [front, up], [front, down], [right, up]], numbered: false, check: whole }
+  hard:   { poses: [[back, up], [left, down], [front, side], [right, side], [front, up]], numbered: false,
+            crossed: { after: 2, pose: [left, up] }, check: whole }
+PZ-BOUD-03:   # «Две утечки» (6.6, T10): суммы A–C — PZ-SEC-02.all.grimm_sum_*, D — veronica_sum; годы в документах —
+  #   сюжет (тексты), здесь только варианты столбца сетки
+  all:
+    rows: { A: { item: escapement, sum: grimm_sum_a }, B: { item: strike, sum: grimm_sum_b },
+            C: { item: winding, sum: grimm_sum_c }, D: { item: foreign_rights, sum: veronica_sum } }
+    veronica_sum: 3000
+    first_year: 1927
+    step_years: 2
+    contract_year: 1931
+  easy:   { rows_used: [A, B, D], years: [1927, 1929, 1931], facts: easy,
+            answer: { A: [1927, reg], B: [1929, reg], D: [1931, vt] } }
+  normal: { rows_used: [A, B, C, D], years: [1927, 1929, 1931], facts: normal,
+            answer: { A: [1927, reg], B: [1929, reg], C: [1931, reg], D: [1931, vt] } }
+  hard:   { rows_used: [A, B, C, D], years: [1927, 1929, 1930, 1931], facts: hard, decoy_year: 1930,
+            answer: { A: [1927, reg], B: [1929, reg], C: [1931, reg], D: [1931, vt] } }
+PZ-CASE-04:   # доска «Утечки с 1927 года» (6.7) — движок доски CASE-02 (Zone4PuzzleScreen board), ключи pz.case04.
+  #   Типы: evidence (улики — карточки блокнота), conclusion (выводы). leak — любая имеющаяся карточка Ф-IV-1.
+  #   На Л абзаца 2 нет: в итоге — готовая строка pz.case04.s.gate_easy (report.fixed)
+  all:
+    key_prefix: pz.case04
+    multi_use: []
+    chips:
+      evidence:
+        cl_phone_night: CL-PHONE-NIGHT
+        cl_sediment: { from: CL-SEDIMENT, levels: [normal, hard] }
+        cl_bell: { from: CL-BELL, levels: [normal, hard] }
+        cl_telegram_phone: CL-TELEGRAM-PHONE
+        cl_telegram_copy: { from: CL-TELEGRAM-COPY, levels: [hard] }
+        cl_gate_2310: { from: CL-GATE-2310, levels: [normal, hard] }
+        cl_coat_shed: { from: CL-COAT-SHED, levels: [hard] }
+        cl_watergate: { from: CL-WATERGATE, levels: [hard] }
+        cl_shallow: { from: CL-SHALLOW, levels: [hard] }
+        cl_grimm_letters: CL-GRIMM-LETTERS
+        cl_altered_invoice: CL-ALTERED-INVOICE
+        cl_ver_sale: CL-VER-SALE
+        cl_two_leaks: CL-TWO-LEAKS
+        cl_coauthor: { from: CL-COAUTHOR, levels: [normal, hard] }
+      conclusion:
+        from_inside: always
+        from_town: always
+        nobody_came: { from: always, levels: [normal, hard] }
+        stranger_gate: { from: always, levels: [normal, hard] }
+        since_1927: always
+        since_1931: always
+        insider_long: always
+        veronica_all: always
+        outsider_night: always
+        julian_debts: { from: always, levels: [hard] }
+    blanks:
+      p1:
+        meter: { type: evidence, answer: [cl_phone_night] }
+        telegram: { type: evidence, answer: [cl_telegram_phone] }
+        call_from: { type: conclusion, answer: [from_inside] }
+      p2:
+        gate: { type: evidence, answer: [cl_gate_2310] }
+        wicket: { type: evidence, answer: [cl_watergate] }
+        came: { type: conclusion, answer: [nobody_came] }
+      p3:
+        leak: { type: evidence, answer: [cl_grimm_letters, cl_altered_invoice], any_of: true }
+        two: { type: evidence, answer: [cl_two_leaks] }
+        since: { type: conclusion, answer: [since_1927] }
+      p4:
+        verdict: { type: conclusion, answer: [insider_long] }
+  easy:
+    report:
+      paragraphs: [p1, p3, p4]
+      p1_sentences: [meter, telegram, call_from]
+      p3_sentences: [leak, two, since]
+      p4_sentences: [verdict]
+      fixed: { p4: [pz.case04.s.gate_easy] }
+    check: per_blank
+  normal:
+    report:
+      paragraphs: [p1, p2, p3, p4]
+      p1_sentences: [meter, telegram, call_from]
+      p2_sentences: [gate, came]
+      p3_sentences: [leak, two, since]
+      p4_sentences: [verdict]
+    check: per_paragraph
+  hard:
+    report:
+      paragraphs: [p1, p2, p3, p4]
+      p1_sentences: [meter, telegram, call_from]
+      p2_sentences: [gate, wicket, came]
+      p3_sentences: [leak, two, since]
+      p4_sentences: [verdict]
+    check: per_paragraph
+EV-ZONE9-ENTER:   # часы холла: десять (вход), одиннадцать — EV-NIGHT2-CALL (в release то же)
+  all: { clock: '22:00' }
+EV-NIGHT2-CALL:
+  all: { clock: '23:00' }

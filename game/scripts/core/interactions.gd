@@ -300,7 +300,13 @@ static func use_exit(st: GameState, ex: Dictionary) -> Dictionary:
 	if exit_closed(st, ex):
 		# zone 8 (slice-08-spec 1.3, night_closed): a passage shut for the night for a reason in the world — its line
 		res["kind"] = "locked"
-		_add_line(res, ex["closed"].get("line"))
+		# zone 9: the same closed door says another line later (line_when — the first matching wins)
+		var cl_line: Variant = ex["closed"].get("line")
+		for alt in ex["closed"].get("line_when", []):
+			if st.cond_ok(alt.get("when")):
+				cl_line = alt.get("line")
+				break
+		_add_line(res, cl_line)
 		return res
 	var gate: Variant = ex.get("gate")
 	if gate != null and not st.gate_open(gate) and ex.get("on_locked", {}).has("door"):

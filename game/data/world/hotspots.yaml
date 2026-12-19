@@ -1674,3 +1674,86 @@ hotspots:
         doc: DOC-MUS-PLATE
         line_once: DLG-MUS-030B
     on_first: { line: DLG-MUS-031, lines: [DLG-MUS-032, DLG-MUS-030, DLG-MUS-021], give: [CL-BOX-CLOCK] }
+  # ---------------------------------------------------------------- зона 9 (slice-09-spec v0.2, 5.1, 5.2)
+  # Каркас VP-NURS-1 / VP-BOUD-1 — программист 2; pos — цели spec 5.x (yaw = азимут − heading: NURS-1 62°, BOUD-1 74°),
+  #   render_panos.sh перепишет их по pano_anchors.yaml. До рендера — предупреждения data_build (tools/zone9_data.py).
+  - id: HS-NURS-DRAWING                  # детский рисунок мелками: паровозик с цветными вагончиками, подпись «В.»
+    vp: VP-NURS-1
+    pos: { yaw: 318, pitch: -5, size_deg: 14 }
+    action: { kind: document, doc: DOC-NURS-DRAWING }
+    on_first: { line: DLG-NURS-010 }
+  - id: HS-NURS-CHEST                    # сундук: на крышке — латунная ось с кубиками, под осью — защёлка (NURS-01)
+    vp: VP-NURS-1
+    pos: { yaw: 0, pitch: -22, size_deg: 18 }
+    action:
+      kind: puzzle
+      puzzle: PZ-NURS-01
+      states:
+      - when: {flag: solved.PZ-NURS-01}  # крышка поднята, перо взято (chest_open)
+        kind: line
+        line: DLG-NURS-015
+    on_first: { line: DLG-NURS-012 }
+  - id: HS-NURS-DOLLHOUSE                # кукольный домик-копия усадьбы, фасадом к стене (NURS-02)
+    vp: VP-NURS-1
+    pos: { yaw: 38, pitch: -12, size_deg: 22 }
+    action:
+      kind: puzzle
+      puzzle: PZ-NURS-02
+      states:
+      - when: {flag: solved.PZ-NURS-02}  # ходы нанесены — план в «Снимках»
+        kind: line
+        line: DLG-NURS-025
+    on_first: { line: DLG-NURS-020 }     # seen.hs.HS-NURS-DOLLHOUSE — слой dollhouse_open (стенки сняты)
+  - id: HS-NURS-P29                      # дверь в будуар: ручки нет, засов в раме, у порога арка тоннеля (до П29)
+    vp: VP-NURS-1
+    pos: { yaw: 81, pitch: -8, size_deg: 14 }
+    badge: keyhole
+    only_if: {not_flag: gate.GT-P29}     # после NURS-03 — метка перехода → VP-BOUD-1
+    action: { kind: line, line: DLG-NURS-030 }   # seen.hs.HS-NURS-P29 открывает G-37
+  - id: HS-NURS-TRAIN                    # железная дорога: депо, рельсы к тоннелю, коробка запасных рельсов (NURS-03)
+    vp: VP-NURS-1
+    pos: { yaw: 126, pitch: -38, size_deg: 20 }
+    action:
+      kind: puzzle
+      puzzle: PZ-NURS-03
+      states:
+      - when: {flag: solved.PZ-NURS-03}  # паровозик в тоннеле (train_in_tunnel)
+        kind: line
+        line: DLG-NURS-031
+    on_first: { line: DLG-NURS-032 }
+  - id: HS-NURS-TOWER                    # башенка из 4 кубиков на подоконнике-полке (LL-1, эхо — без экрана)
+    vp: VP-NURS-1
+    pos: { yaw: 247, pitch: -18, size_deg: 14 }
+    action: { kind: line, line: DLG-NURS-040 }
+  - id: HS-NURS-FRIEZE                   # роза знаков Тарна на стене: 8 знаков по сторонам, числа и цветные кружки
+    vp: VP-NURS-1
+    pos: { yaw: 270, pitch: 0, size_deg: 16 }
+    action: { kind: document, doc: DOC-NURS-FRIEZE }
+    on_first: { line: DLG-NURS-004, lines: [DLG-NURS-005], give: [CL-SIGNS-3] }   # страница «Знаки» — с Волной
+  - id: HS-BOUD-SECRETAIRE               # секретер: инкрустация над ящиками, лоток-коромысло, замок-календарь (BOUD-01)
+    vp: VP-BOUD-1
+    pos: { yaw: 0, pitch: -8, size_deg: 24 }
+    action:
+      kind: puzzle
+      puzzle: PZ-BOUD-01
+      states:
+      - when: {flag: solved.PZ-BOUD-01}  # потайное отделение открыто (secretaire_open) — договор
+        kind: document
+        doc: DOC-BOUD-GRIMM-V
+    on_first: { line: DLG-BOUD-003 }     # бумага с водяным знаком (эхо зоны 4)
+  - id: HS-BOUD-BOX                      # шкатулка с балериной на туалетном столике (BOUD-02, бонус)
+    vp: VP-BOUD-1
+    pos: { yaw: 58, pitch: -20, size_deg: 14 }
+    action:
+      kind: puzzle
+      puzzle: PZ-BOUD-02
+      states:
+      - when: {flag: solved.PZ-BOUD-02}  # письмо положено, как лежало (ballerina_open)
+        kind: line
+        line: DLG-BOUD-022
+    on_first: { line: DLG-BOUD-020 }
+  - id: HS-BOUD-VERDOOR                  # дверь Вероники в её комнаты: заперта изнутри крыла
+    vp: VP-BOUD-1
+    pos: { yaw: 76, pitch: -6, size_deg: 14 }
+    badge: keyhole
+    action: { kind: line, line: DLG-BOUD-030 }

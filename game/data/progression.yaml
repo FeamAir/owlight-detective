@@ -2186,5 +2186,245 @@ nodes:
     requires: { all_of: [GT-P28, PZ-SEC-03], any_of: [[PZ-ARCH-04], [PZ-SEC-02]] }
     trigger: { tap: HS-GAL-NURSDOOR }
     nav: { area: [HINT-NAV-G34-A1] }
+  # ================================================================== ЗОНА 9 «Поздний вечер дня 2: детская, будуар, „Ночь 2“»
+  # docs/levels/slice-09-spec.md v0.2, 3 и 11.2. engine: zone: 9 — граф зоны 9 проверяет tools/zone9_data.py (обе ветки
+  #   Ф-IV-1 для BOUD-03 и CASE-04). Экраны — Zone9PuzzleScreen (scripts/puzzles/zone9_puzzle_screen.gd), режим = screen;
+  #   CASE-04 — доска зоны 4 (Zone4PuzzleScreen board, ключи pz.case04 из values). Вход в детскую — фонарь у двери
+  #   (GT-NURS, Zone9.nursery_door), П29 — паровозик (NURS-03). Конец — Марта в холле (END9) после EV-NIGHT2-CALL.
+  - id: EV-ZONE9-ENTER
+    zone: 9
+    kind: event
+    location: LOC-GAL
+    requires: { all_of: [EV-ZONE8-END] }
+    trigger: { after: EV-ZONE8-END }
+    unlocks: []
+  # фонарь (slice_09.yaml lantern): стук в дверь Иды — метка GAL-1 → IDA-1 (дверь — переход с П25), Ида выходит на порог
+  - id: EV-LANTERN
+    zone: 9
+    kind: event
+    location: LOC-GAL
+    requires: { all_of: [EV-ZONE9-ENTER] }
+    trigger: { exit: [VP-GAL-1, VP-IDA-1] }
+    unlocks: [IT-LANTERN]
+    nav: { area: [HINT-NAV-Z9-A1] }
+  - id: PZ-NURS-01
+    zone: 9
+    kind: puzzle
+    type: T05
+    screen: cubes
+    location: LOC-NURSERY
+    hotspot: HS-NURS-CHEST
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-NURS], clues: [CL-SIGNS-3], flags: [has_doc.DOC-NURS-DRAWING] }
+    sources: [CL-SIGNS-3, DOC-NURS-DRAWING, CL-SIGNS-1, CL-SIGNS-2]
+    unlocks: [IT-FEATHER-5, CL-PATH-F5]
+    on_solved_line: DLG-NURS-015
+    logic_line: LOGIC-NURS-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_cube, easy: FB-NURS01-E, normal: FB-NURS01-N, hard: FB-NURS01-N } ]
+    nav:
+      area: [HINT-NAV-NURS01-A1]
+      precise: [HINT-NAV-NURS01-P1]
+      missing: HINT-NAV-NURS01-M-FRIEZE
+    on_solved_flow:
+      reactions:
+        - { line: REACT-NURS01-1, tag: clean }
+        - { line: REACT-NURS01-2, tag: story }
+        - { line: REACT-NURS01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-NURS-02
+    zone: 9
+    kind: puzzle
+    type: T14
+    screen: dollhouse
+    location: LOC-NURSERY
+    hotspot: HS-NURS-DOLLHOUSE
+    rating: 4
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-NURS] }      # карта дома — в блокноте с зоны 2
+    unlocks: [CL-DOLLHOUSE-MAP, SNAP-DOLL-PLAN, SNAP-DOLL-CELLAR]
+    on_solved_line: DLG-NURS-025
+    logic_line: LOGIC-NURS-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_mark, easy: DLG-NURS-021, normal: FB-NURS02-N, hard: FB-NURS02-N } ]
+    nav:
+      area: [HINT-NAV-NURS02-A1]
+      precise: [HINT-NAV-NURS02-P1]
+      missing: HINT-NAV-NURS02-M-MAP
+    on_solved_flow:
+      reactions:
+        - { line: REACT-NURS02-1, tag: clean }
+        - { line: REACT-NURS02-2, tag: story }
+        - { line: REACT-NURS02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-NURS-03
+    zone: 9
+    kind: puzzle
+    type: T04
+    screen: train
+    location: LOC-NURSERY
+    hotspot: HS-NURS-TRAIN
+    rating: 2
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [GT-NURS] }
+    unlocks: [GT-P29]
+    on_solved_line: DLG-NURS-031
+    logic_line: LOGIC-NURS-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: stopped, easy: FB-NURS03-E, normal: FB-NURS03-N, hard: FB-NURS03-N } ]
+    nav:
+      area: [HINT-NAV-NURS03-A1]
+      precise: [HINT-NAV-NURS03-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-NURS03-1, tag: clean }
+        - { line: REACT-NURS03-2, tag: story }
+        - { line: REACT-NURS03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-BOUD-01
+    zone: 9
+    kind: puzzle
+    type: T21
+    screen: secretaire
+    location: LOC-BOUDOIR
+    hotspot: HS-BOUD-SECRETAIRE
+    rating: 4
+    mandatory: true
+    loc_class: A
+    measure_gate: true                    # решение 74 п. 2: этап 2 (весы с ручками, 8 / 32 / 64) — как PIER-02 (63.3)
+    requires: { all_of: [GT-P29], flags: [has_doc.DOC-CONS-NOTE-A] }
+    sources: [DOC-CONS-NOTE-A]
+    unlocks: [DOC-BOUD-GRIMM-V, DOC-BOUD-GRIMM-LIST]
+    on_solved_line: DLG-BOUD-015
+    logic_line: LOGIC-BOUD-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules:
+      - { when: drawers, easy: FB-BOUD01-1, normal: FB-BOUD01-1, hard: FB-BOUD01-1 }
+      - { when: scale_diff, easy: FB-BOUD01-2E, normal: FB-BOUD01-2N, hard: FB-BOUD01-2N }
+      - { when: lighter, easy: FB-BOUD01-2E, normal: FB-BOUD01-2L, hard: FB-BOUD01-2N }
+      - { when: heavier, easy: FB-BOUD01-2E, normal: FB-BOUD01-2H, hard: FB-BOUD01-2N }
+      - { when: lock, easy: FB-BOUD01-3E, normal: FB-BOUD01-3N, hard: FB-BOUD01-3N }
+    nav:
+      area: [HINT-NAV-BOUD01-A1]
+      precise: [HINT-NAV-BOUD01-P1, HINT-NAV-BOUD01-P2, HINT-NAV-BOUD01-P3]
+      missing: HINT-NAV-BOUD01-M-NOTE
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BOUD01-1, tag: clean }
+        - { line: REACT-BOUD01-2, tag: story }
+        - { line: REACT-BOUD01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # признание (slice_09.yaml confession): сразу после BOUD-01 — Вероника в будуаре, без выбора (Zone9.confession)
+  - id: EV-VER-CONF
+    zone: 9
+    kind: event
+    location: LOC-BOUDOIR
+    requires: { all_of: [PZ-BOUD-01] }
+    trigger: { after: PZ-BOUD-01 }
+    unlocks: [CL-VER-SALE]
+  - id: PZ-BOUD-02
+    zone: 9
+    kind: puzzle
+    type: T11
+    screen: ballerina
+    location: LOC-BOUDOIR
+    hotspot: HS-BOUD-BOX
+    rating: 3
+    mandatory: false                      # бонус (6.5): строка эпилога
+    loc_class: A
+    requires: { all_of: [GT-P29] }
+    unlocks: [DOC-BOUD-DOCTOR]
+    on_solved_line: DLG-BOUD-021
+    logic_line: LOGIC-BOUD-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_pose, easy: FB-BOUD02-E, normal: FB-BOUD02-N, hard: FB-BOUD02-N } ]
+    nav:
+      area: [HINT-NAV-BOUD02-A1]
+      precise: [HINT-NAV-BOUD02-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BOUD02-1, tag: clean }
+        - { line: REACT-BOUD02-2, tag: story }
+        - { line: REACT-BOUD02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-BOUD-03
+    zone: 9
+    kind: puzzle
+    type: T10
+    screen: leaks_grid
+    location: NOTEBOOK
+    rating: 4
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [EV-VER-CONF], any_of: [[PZ-SEC-02], [PZ-ARCH-04]] }
+    sources: [DOC-BOUD-GRIMM-V, DOC-BOUD-GRIMM-LIST, CL-GRIMM-LETTERS, CL-ALTERED-INVOICE]
+    unlocks: [CL-TWO-LEAKS, Q-REG-NO]
+    on_solved_line: DLG-BOUD-050
+    logic_line: LOGIC-BOUD-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong_rows, easy: FB-BOUD03-E, normal: FB-BOUD03-N, hard: FB-BOUD03-H } ]
+    nav:
+      area: [HINT-NAV-BOUD03-A1]
+      precise: [HINT-NAV-BOUD03-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BOUD03-1, tag: clean }
+        - { line: REACT-BOUD03-2, tag: story }
+        - { line: REACT-BOUD03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-CASE-04
+    zone: 9
+    kind: puzzle
+    type: T20
+    screen: board                         # доска зоны 4 (Zone4PuzzleScreen board), ключи pz.case04 (values key_prefix)
+    location: NOTEBOOK
+    rating: 4
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [PZ-BOUD-03, PZ-ARCH-03], any_of: [[PZ-SEC-02], [PZ-ARCH-04]],
+                clues: [CL-PHONE-NIGHT, CL-TELEGRAM-PHONE, CL-GATE-2310, CL-WATERGATE] }
+    unlocks: [CL-CASE04]
+    on_solved_line: DLG-CASE04-001
+    logic_line: LOGIC-CASE-04
+    feedback_mode: { easy: line, normal: confidence, hard: confidence }
+    # Н, С — «уверенность» (тексты 10.2: поведение вещи); реплика абзаца — общая доски CASE-03 (своей в текстах нет)
+    feedback_rules: [ { when: p1, easy: FB-CASE04-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
+                      { when: p2, easy: FB-CASE04-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
+                      { when: p3, easy: FB-CASE04-E, normal: FB-CASE03-N, hard: FB-CASE03-N },
+                      { when: p4, easy: FB-CASE04-E, normal: FB-CASE03-N, hard: FB-CASE03-N } ]
+    nav: { area: [HINT-NAV-CASE04-A1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CASE04-1, tag: clean }
+        - { line: REACT-CASE04-2, tag: story }
+        - { line: REACT-CASE04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # 23:00 (slice_09.yaml night2_call): доска, кубики, домик решены — часы бьют одиннадцать, Марта в холле (Zone9)
+  - id: EV-NIGHT2-CALL
+    zone: 9
+    kind: event
+    location: LOC-HALL
+    requires: { all_of: [PZ-CASE-04, PZ-NURS-01, PZ-NURS-02] }
+    trigger: { after: [PZ-CASE-04, PZ-NURS-01, PZ-NURS-02] }
+    unlocks: []
+  # конец (slice_09.yaml end): Марта в холле (END9) → «Ночь 2» → «Конец зоны 9»
+  - id: EV-ZONE9-END
+    zone: 9
+    kind: event
+    location: LOC-HALL
+    requires: { all_of: [EV-NIGHT2-CALL] }
+    trigger: { npc: MARTHA, dialog: END9 }
+    nav: { area: [HINT-NAV-G41-A1] }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

@@ -77,6 +77,15 @@ clues:                                   # карточки «Улики», те
   - { id: CL-TARN-1901,      text: card.cl_tarn_1901,      source: PZ-MUS-01 }
   - { id: CL-SONG-ORDER,     text: card.cl_song_order,     source: PZ-MUS-02 }
   - { id: CL-BOX-CLOCK,      text: card.cl_box_clock,      source: HS-MUS-BOXES }     # LL-3 (приёмник MECH-05)
+  # --- зона 9 (slice-09-spec v0.2, 8.2; тексты 7). CL-DOLLHOUSE-MAP — текст по уровню (card.cl_dollhouse_map.<lvl>,
+  #   на С — без суффикса); {felix_reg_no} — values (Zone7.text_params)
+  - { id: CL-SIGNS-3,        text: card.cl_signs_3,        source: HS-NURS-FRIEZE }     # знак 8 — Волна (страница «Знаки»)
+  - { id: CL-PATH-F5,        text: card.cl_path_f5,        source: PZ-NURS-01 }
+  - { id: CL-DOLLHOUSE-MAP,  text: card.cl_dollhouse_map,  source: PZ-NURS-02,
+      text_by_level_keys: { easy: card.cl_dollhouse_map.easy, normal: card.cl_dollhouse_map.normal, hard: card.cl_dollhouse_map } }
+  - { id: CL-VER-SALE,       text: card.cl_ver_sale,       source: EV-VER-CONF }
+  - { id: CL-TWO-LEAKS,      text: card.cl_two_leaks,      source: PZ-BOUD-03 }
+  - { id: CL-CASE04,         text: card.cl_case04,         source: PZ-CASE-04 }
 
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
@@ -175,6 +184,17 @@ documents:
       builder: lib_handbook }            # отметки по уровню (Л 3, Н 6, С 8) + часы приёма из values
   - { id: DOC-MUS-PLATE,    text: doc.mus.plate,          title: doc.mus.plate.title,    from: HS-MUS-BOXES,
       builder: mus_boxes }               # табличка + донца шкатулок (фразы — значки нот, класс A)
+  # --- зона 9 (slice-09-spec v0.2, 8.2; тексты 6). Роза и рисунок — класс A (рисует движок из values, Zone9.doc_text);
+  #   договор и перечень — по уровню (doc.boud.contract*, doc.boud.list*; Гримм — только здесь, тексты 14)
+  - { id: DOC-NURS-FRIEZE,     text: doc.nurs.frieze.title,   title: doc.nurs.frieze.title,   from: HS-NURS-FRIEZE,
+      builder: nurs_frieze }             # роза знаков: 8 знаков по сторонам, число и цвет (signs.yaml)
+  - { id: DOC-NURS-DRAWING,    text: doc.nurs.drawing.title,  title: doc.nurs.drawing.title,  from: HS-NURS-DRAWING,
+      builder: nurs_drawing }            # вагончики по цвету — порядок из values PZ-NURS-01 (подпись «В.»)
+  - { id: DOC-BOUD-GRIMM-V,    text: doc.boud.contract,       title: doc.boud.contract.title, from: PZ-BOUD-01,
+      builder: boud_contract }           # + doc.boud.contract.talks / .supplier по уровню
+  - { id: DOC-BOUD-GRIMM-LIST, text: doc.boud.list.head,      title: doc.boud.list.title,     from: PZ-BOUD-01,
+      builder: boud_list }               # строки A–D по уровню, правило года, суммы — values
+  - { id: DOC-BOUD-DOCTOR,     text: doc.boud.doctor,         title: doc.boud.doctor.title,   from: PZ-BOUD-02 }
 
 snapshots:
   - { id: SNAP-OWL-BASE,     asset: item_owl_base, auto: all, title: snap.owl_base }
@@ -227,6 +247,9 @@ snapshots:
   #   две стрелки на позу), порядок шкатулок с валика 1893 года
   - { id: SNAP-MIDNIGHT-POSES, asset: snap_midnight_poses, auto: all, title: snap.midnight_poses, params_from: values.PZ-STUDY-05 }
   - { id: SNAP-MUS-1893,       asset: snap_mus_1893,       auto: all, title: snap.mus_1893,       params_from: values.PZ-MUS-03 }
+  # --- зона 9 (slice-09-spec v0.2, 8.2): рисует движок из values (scripts/ui/zone9_snaps.gd) — план с ходами, схема погреба
+  - { id: SNAP-DOLL-PLAN,   asset: snap_doll_plan,   auto: all, title: snap.doll_plan,   params_from: values.PZ-NURS-02 }
+  - { id: SNAP-DOLL-CELLAR, asset: snap_doll_cellar, auto: all, title: snap.doll_cellar, params_from: values.PZ-CEL-03 }
 
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
   - { id: CODE-PILLARS-ORDER,   from: values.PZ-GATE-01.pillars, kind: signs, title: code.pillars }
@@ -281,6 +304,8 @@ questions:
   - { id: Q-TOWER-DOOR,    text: q.tower_door,    levels: [easy, normal, hard] }
   # --- зона 8 (slice-08-spec v0.2, 8.2): открывает SEC-03 (on_solved_flow.question); вопрос без имени
   - { id: Q-SEC-CALL,      text: q.sec_call,      levels: [easy, normal, hard] }
+  # --- зона 9 (slice-09-spec v0.2, 8.2): после BOUD-03 (on_solved_flow.question); закрывается в акте V (PASS-04)
+  - { id: Q-REG-NO,        text: q.reg_no,        levels: [easy, normal, hard] }
 
 goals:
   - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0,
@@ -421,6 +446,23 @@ goals:
   - { id: G-34, text: goal.g34, opens_on: solved.PZ-MUS-03, closes_on: ev.EV-ZONE8-END, main: true, toast_priority: 1,
       final: true, text_when: [ { when: solved.PZ-MUS-03, levels: [easy, normal], text: goal.g34.where } ],
       text_hard: goal.g34.hard }
+  # --- зона 9 (slice-09-spec v0.2, 8.2; тексты 9)
+  - { id: G-35, text: goal.g35, opens_on: ev.EV-ZONE9-ENTER, closes_on: ev.EV-LANTERN, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-ZONE9-ENTER, levels: [easy, normal], text: goal.g35.where } ], text_hard: goal.g35.hard }
+  - { id: G-36, text: goal.g36, opens_on: ev.EV-LANTERN, closes_on: vp.VP-NURS-1, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-LANTERN, levels: [easy, normal], text: goal.g36.where } ], text_hard: goal.g36.hard }
+  - { id: G-37, text: goal.g37, opens_on: seen.hs.HS-NURS-P29, closes_on: gate.GT-P29, main: true, toast_priority: 1,
+      text_when: [ { when: seen.hs.HS-NURS-P29, levels: [easy, normal], text: goal.g37.where } ], text_hard: goal.g37.hard }
+  - { id: G-38, text: goal.g38, opens_on: gate.GT-P29, closes_on: solved.PZ-BOUD-01, main: true, toast_priority: 1,
+      text_when: [ { when: gate.GT-P29, levels: [easy, normal], text: goal.g38.where } ], text_hard: goal.g38.hard }
+  - { id: G-39, text: goal.g39, opens_on: ev.EV-VER-CONF, closes_on: solved.PZ-BOUD-03, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-VER-CONF, levels: [easy, normal], text: goal.g39.where } ], text_hard: goal.g39.hard }
+  - { id: G-40, text: goal.g40, opens_on: solved.PZ-BOUD-03, closes_on: solved.PZ-CASE-04, main: true, toast_priority: 1,
+      text_when: [ { when: solved.PZ-BOUD-03, levels: [easy, normal], text: goal.g40.where } ], text_hard: goal.g40.hard }
+  # G-41: «Марта гасит лампы» — правда только с 23:00 (EV-NIGHT2-CALL = доска + кубики + домик); до того — DLG-Z9-OPEN-*
+  - { id: G-41, text: goal.g41, opens_on: ev.EV-NIGHT2-CALL, closes_on: ev.EV-ZONE9-END, main: true, toast_priority: 1,
+      final: true, text_when: [ { when: ev.EV-NIGHT2-CALL, levels: [easy, normal], text: goal.g41.where } ],
+      text_hard: goal.g41.hard }
 
 people:                                  # engine: карточки «Дело» → люди
   # engine: зона 2 — fact_keys: факты-строки (strings fact.*) «Люди», когда прозвучала реплика (spec 7.2, T6)
@@ -439,7 +481,10 @@ people:                                  # engine: карточки «Дело»
       fact_keys: [ { key: fact.veronica.police, when: line.DLG-VER-010 },
                    { key: fact.veronica.cons, when: solved.PZ-CASE-02, pencil: true },          # зона 4
                    { key: fact.veronica.cuckoo, when: [has_doc.DOC-CUCKOO-NOTE, solved.PZ-CASE-02] },
-                   { key: fact.veronica.guards, when: has_doc.DOC-MAZE-BONUS } ] }               # зона 5
+                   { key: fact.veronica.guards, when: has_doc.DOC-MAZE-BONUS },               # зона 5
+                   { key: fact.veronica.room, when: line.DLG-VERCONF-003 },                        # зона 9
+                   { key: fact.veronica.sale, when: line.DLG-VERCONF-004 },
+                   { key: fact.veronica.first, when: line.DLG-VERCONF-008 } ] }
   - { id: FELIX,    name_key: speaker.FELIX,    facts: [DLG-INTRO-023, DLG-INTRO-024, DLG-INTRO-025, DLG-INTRO-027,
                                                         DLG-FOUNT-030],
       fact_keys: [ { key: fact.felix.left, when: line.DLG-KIT-044 },
@@ -461,7 +506,8 @@ people:                                  # engine: карточки «Дело»
                    { key: fact.ida.brooch, when: line.DLG-IDAM-006, pencil: true },
                    { key: fact.ida.library, when: line.DLG-AFTN-002 },                            # зона 6
                    { key: fact.ida.weld, when: ev.EV-IDA-CONF },
-                   { key: fact.ida.fragment, when: ev.EV-FRAG-IDA } ],                            # зона 7
+                   { key: fact.ida.fragment, when: ev.EV-FRAG-IDA },                            # зона 7
+                   { key: fact.ida.lantern, when: line.DLG-IDA9-003 } ],                            # зона 9
       name_when: [ { when: ev.EV-IDA-CONF, key: people.ida.full } ] }
   - { id: DOCTOR,   name_key: speaker.DOCTOR, facts: [], fact_keys: [ { key: fact.doctor.away, when: line.DLG-KIT-201 },
       # --- зона 4 (texts 9.1): имя — с ужина или с таблички саквояжа; сон — его слова (П23)
@@ -536,6 +582,8 @@ margin_notes:
   # зона 8 (slice-08-texts): телеграмма — после SEC-03, номер вместо имени — после SEC-02 (вопрос к PASS-04, акт V)
   - { text: nb.margin.safe_letters, when: solved.PZ-SEC-02 }
   - { text: nb.margin.telegram,  when: solved.PZ-SEC-03 }
+  # зона 9 (slice-09-texts): номер поставщика — после «Двух утечек»
+  - { text: nb.margin.reg_number, when: solved.PZ-BOUD-03 }
 # engine: «Что доказывает» of a clue card appears only after the player's own deduction (the puzzle / the board).
 clue_proves_after:
   CL-COAT-DRY: chapter.case01

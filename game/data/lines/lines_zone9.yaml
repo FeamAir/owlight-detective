@@ -1,0 +1,1202 @@
+# Реплики зоны 9 «Поздний вечер дня 2: детская, будуар, „Ночь 2“». GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-09-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-Z9-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Десять. В детской темно — ни зги. А у Иды под дверью полоска света.
+    text_en: Ten o'clock. It's pitch dark in the nursery. But there's a strip of light under Ida's door.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURSDOOR-Z9-DARK
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Без света туда не пойду.
+    text_en: I'm not going in there without a light.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA9-001
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест? Что-нибудь случилось?
+    text_en: Miss West? Has something happened?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA9-002
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Детская открыта, а там темно. Нет ли у вас лампы?
+    text_en: The nursery is open, but it's dark in there. Do you have a lamp?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA9-003
+    speaker_id: IDA
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Возьмите мой фонарь. Я всё равно сижу с листом деда под лампой.
+    text_en: Take my lantern. I'm sitting with my grandfather's sheet under the lamp anyway.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA9-004
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Только фитиль сильно не выкручивайте — коптит.
+    text_en: Just don't turn the wick up too high — it smokes.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDADOOR-Z9
+    speaker_id: IDA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Я ещё посижу. Спокойной ночи, госпожа Вест.
+    text_en: I'll sit a while longer. Good night, Miss West.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURSDOOR-Z9-LANTERN
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Фонарь — на крюк под потолком. Вот теперь видно.
+    text_en: The lantern goes on the hook under the ceiling. Now I can see.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Детскую закрыли много лет назад. Чехлы на кроватке, пыль, засохший букетик.
+    text_en: The nursery was shut up years ago. Dust sheets on the cot, dust, a dried posy.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Игрушки лежат, где их бросили. Лошадка, куклы — и автоматы Тарна.
+    text_en: The toys lie where they were dropped. A rocking horse, dolls — and Tarn's automata.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Ставни закрыты изнутри. Свет сюда давно не пускали.
+    text_en: The shutters are closed from inside. No daylight has been let in here for a long time.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-004
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На стене — круг со знаками. Тарн рисовал его сам?
+    text_en: A circle of signs on the wall. Did Tarn paint it himself?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-005
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: 'Роза знаков — все восемь. Восьмой я вижу впервые: Волна, голубая, на северо-западе.'
+    text_en: 'A sign rose — all eight. The eighth I''ve never seen before: the Wave, light blue, in the north-west.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Башенка из кубиков. Эти знаки — на донце моей совы. Тарн делал игрушки для разных детей?
+    text_en: A little tower of blocks. These signs are on the base of my owl. Did Tarn make toys for different children?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-010
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: 'Рисунок мелками: паровозик и вагончики, каждый своим цветом. Подпись — "В.".'
+    text_en: 'A crayon drawing: a little engine and carriages, each its own colour. Signed ''V.'''
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-012
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Сундук с игрушками. На крышке — ось с кубиками, под ней защёлка.
+    text_en: A toy chest. A spindle of blocks on the lid, a catch underneath.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-011
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На кубике знак, которого нет в моей таблице. Какого он цвета?
+    text_en: There's a sign on this block that isn't in my table. What colour is it?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-013
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Между этими двумя — латунная муфта. Повернёшь левый — едет и правый.
+    text_en: A brass coupling between these two. Turn the left one and the right one goes too.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-015
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Защёлка отошла. В сундуке поверх игрушек — латунное перо. Пятое.
+    text_en: The catch gives. On top of the toys in the chest — a brass feather. The fifth.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-020
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'Кукольный домик — копия усадьбы. Стоит ко мне спиной: парадная дверь — у стены.'
+    text_en: 'The doll''s house is a copy of the manor. It stands with its back to me: the front door is against the wall.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-022
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: В толстых стенах — пустоты. А в них крошечные лесенки.
+    text_en: Hollows in the thick walls. And tiny ladders inside them.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-023
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Дверка — а за ней сплошная стенка. Просто шкафчик.
+    text_en: A little door — and a solid back behind it. Just a cupboard.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-024
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Восточное крыло не снимается — приклеено.
+    text_en: The east wing won't come off — it's glued down.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-026
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Под полом — погреб. У стены стеллаж с бутылками, на нём схема. Зарисую.
+    text_en: A cellar under the floor. A rack of bottles against the wall, with a diagram on it. I'll sketch it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-021
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Домик ко мне спиной. Где у него запад?
+    text_en: The house has its back to me. Which side is its west?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-025
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: В стенах домика — ходы, с дверками в комнаты. А домик — копия этого дома.
+    text_en: Passages in the walls of the doll's house, with little doors into the rooms. And the doll's house is a copy of this house.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-030
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Дверь в южной стене. Ручки нет, засов где-то в раме. У порога — игрушечный тоннель.
+    text_en: A door in the south wall. No handle, the bolt is somewhere in the frame. A toy tunnel at the threshold.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-032
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Железная дорога от депо до тоннеля. В рельсах пропуски, запасные — в коробке.
+    text_en: A railway from the engine shed to the tunnel. Gaps in the track, spare rails in a box.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NURS-031
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Паровозик ушёл в тоннель — и за дверью щёлкнуло.
+    text_en: The little engine runs into the tunnel — and something clicks behind the door.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Темно. Нащупала выключатель — свет.
+    text_en: Dark. I find the switch — light.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Кремовые обои, бархатное кресло, папки фабрики на столике. Комната делового человека.
+    text_en: Cream wallpaper, a velvet armchair, factory folders on the side table. A businesswoman's room.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-003
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Кремовая бумага, водяной знак — сова над шестернёй. Как записка "В." в оранжерее.
+    text_en: Cream paper, a watermark — an owl above a gear. Like the note signed 'V.' in the orangery.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-030
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Заперто. Дальше — её комнаты.
+    text_en: Locked. Her own rooms are beyond.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-010
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: 'Над ящиками — инкрустация: лоза, и над каждым ящиком свой цветок.'
+    text_en: 'An inlay above the drawers: a vine, with a flower above each drawer.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-011
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Лоток на оси, слева противовес. На колпачках ручек выбиты граммы.
+    text_en: A tray on a pivot, a counterweight on the left. The pen caps are stamped with grams.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-011-H
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: А на этой клейма нет. Сколько она весит?
+    text_en: But this one has no stamp. How much does it weigh?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-014
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: 'Под лотком — замок с двумя колёсиками: день и месяц.'
+    text_en: 'Under the tray — a lock with two little wheels: day and month.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-012
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Визитка доктора и цветок из оранжереи. Его записку в оранжерее — от какого она числа?
+    text_en: The doctor's card and a flower from the orangery. His note in the orangery — what date was it?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-012-N
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Цветок из оранжереи. И его визитка.
+    text_en: A flower from the orangery. And his card.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-013-H
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Визитка и засушенный цветок.
+    text_en: A visiting card and a dried flower.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-015
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Потайное отделение. Договор — и ещё какой-то перечень.
+    text_en: A hidden compartment. A contract — and some sort of list.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-020
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Шкатулка с балериной. На крышке изнутри — позы, по кругу от ключика.
+    text_en: A box with a ballerina. Inside the lid — poses, in a ring from the key.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-021
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Под дном — письмо. Почерк доктора.
+    text_en: A letter under the false bottom. The doctor's hand.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-022
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Это уже не моё дело. Положу, как лежало.
+    text_en: This is no business of mine. I'll put it back as it was.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-001
+    speaker_id: VERONICA
+    emotion: angry
+    style: speech
+    status: approved
+    text_ru: Что вы делаете в моей комнате, госпожа Вест?
+    text_en: What are you doing in my room, Miss West?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-002
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Читаю ваш договор. Июнь этого года.
+    text_en: Reading your contract. June of this year.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-003
+    speaker_id: VERONICA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Это была мамина комната. И секретер мамин — отец делал его для неё.
+    text_en: This was my mother's room. And the secretaire was hers — Father made it for her.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-004
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Да. Я продала им права на "Совиные часы" за границей. Фабрика в долгах — банк ждать не стал бы.
+    text_en: Yes. I sold them the rights to the Owl Clock abroad. The works are in debt — the bank wouldn't have waited.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-005
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Отец знал?
+    text_en: Did your father know?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-006
+    speaker_id: VERONICA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Нет. Я хотела сказать ему после семнадцатого. Когда всё будет подписано.
+    text_en: No. I meant to tell him after the seventeenth. Once everything was signed.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-007
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: А что было в двадцать седьмом году?
+    text_en: And what happened in 1927?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-008
+    speaker_id: VERONICA
+    emotion: surprised
+    style: speech
+    status: approved
+    text_ru: В двадцать седьмом? Ничего. Я впервые написала им год назад.
+    text_en: In 1927? Nothing. I first wrote to them a year ago.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-009
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: А перечень? В нём копии, которых вы не продавали.
+    text_en: And the list? It has copies you never sold.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-010
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: 'Его прислали с договором, чтобы я не торговалась: мол, у нас и так почти всё есть. Я решила — блефуют.'
+    text_en: 'They sent it with the contract so I wouldn''t haggle: as if to say, we have nearly everything already. I thought they were bluffing.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-011
+    speaker_id: VERONICA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: В ту ночь я была в оранжерее, с Сайласом. Это вы, кажется, уже знаете.
+    text_en: That night I was in the orangery, with Silas. I believe you know that already.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VERCONF-012
+    speaker_id: VERONICA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Доброй ночи, госпожа Вест. Остальное — завтра, при нотариусе.
+    text_en: Good night, Miss West. The rest — tomorrow, in front of the notary.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Её сделка — этого года. А перечень начинается раньше. С какого года?
+    text_en: Her deal is from this year. But the list starts earlier. From which year?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-BOUD-050
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Вероника — не первая. Кто-то продавал копии с 1927 года — под номером.
+    text_en: Veronica wasn't the first. Someone has been selling copies since 1927 — under a number.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VER9-001
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Поздно для разговоров, госпожа Вест.
+    text_en: It's late for conversation, Miss West.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VER9-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Одну минуту — о фабрике.
+    text_en: Just a minute — about the works.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-VER9-011
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: 'Фабрика — утром. Отец всегда говорил: дела при лампе не решают.'
+    text_en: 'The works can wait till morning. Father always said: business isn''t settled by lamplight.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD9-001
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: А, голубушка. Мы тут с Вероникой сидим у огня — не обращайте на нас внимания.
+    text_en: Ah, my dear. Veronica and I are sitting by the fire — pay us no attention.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD9-002
+    speaker_id: DOCTOR
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Вероника ушла к себе. Я ещё посижу.
+    text_en: Veronica has gone up. I'll sit a while yet.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD9-010
+    speaker_id: DOCTOR
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Она вам сказала? Хорошо. Ей давно пора было кому-нибудь сказать.
+    text_en: She told you? Good. It was high time she told someone.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z9-002
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Одиннадцать. Внизу кто-то ходит с лампой.
+    text_en: Eleven. Someone downstairs is walking about with a lamp.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA-Z9-001
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Гашу лампы внизу, госпожа Вест, как всегда в одиннадцать. Ступайте-ка спать — завтра нотариус.
+    text_en: I'm putting the lamps out downstairs, Miss West, same as always at eleven. Off to bed with you — the notary's coming tomorrow.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z9-OPEN-A
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Внизу ещё горит свет. А сундук в детской я так и не открыла.
+    text_en: The lights are still on downstairs. And I never got the toy chest open.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z9-OPEN-B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Внизу ещё горит свет. А кукольный домик я так и не разобрала.
+    text_en: The lights are still on downstairs. And I haven't worked out the doll's house.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z9-OPEN-H
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: В детской я ещё не всё поняла.
+    text_en: There's still something in the nursery I haven't understood.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE04-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Кто-то в доме. Давно. И никуда он не уезжал.
+    text_en: Someone in the house. For a long time. And never went anywhere.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-NIGHT2-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Две утечки — один номер. Утром нотариус. Спать, Клара.
+    text_en: Two leaks — one number. The notary in the morning. Bed, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-NURS-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Вагончики по цвету, знаки по розе. Сверху у кубика — знак цвета своего вагончика.
+    text_en: The carriages by colour, the signs by the rose. On top of each block — the sign of its carriage's colour.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-NURS-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Домик стоит ко мне спиной — запад справа. Дверки с лесенкой — ходы, без лесенки — шкафчики.
+    text_en: The house has its back to me — west is on the right. Little doors with ladders are passages; without, cupboards.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-NURS-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У каждого пропуска своя форма. Стрелки — к тоннелю.
+    text_en: Each gap has its own shape. The points — towards the tunnel.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-BOUD-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: От бутона к цветку. Лоток встанет ровно, когда граммов столько же. Дата — его записки.
+    text_en: From bud to bloom. The tray balances when the grams are equal. The date — his note's.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-BOUD-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Позы по кругу от ключика. Перечёркнутую — пропустить.
+    text_en: The poses in a ring from the key. Skip the crossed-out one.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-BOUD-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Патент — Вероники, 1931 год. Копии — одного поставщика с номером: первая в 1927-м, дальше через два года.'
+    text_en: 'The patent is Veronica''s, 1931. The copies came from one supplier with a number: the first in 1927, then every two years.'
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CASE-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Звонили отсюда. До звонка снаружи никто не входил. Копии продавали с 1927 года, Вероника — только в 1931-м.
+    text_en: The call was made from here. Nobody came in from outside before it. Copies were sold from 1927, Veronica only in 1931.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-NURS01-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Этот кубик не щёлкнул.
+    text_en: That block didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-NURS01-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Защёлка не идёт.
+    text_en: The catch won't give.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-NURS02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На плане не сходится.
+    text_en: It doesn't fit the plan.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-NURS03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Паровозик встал — путь обрывается.
+    text_en: The engine stops — the track runs out.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-NURS03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Паровозик встал на полпути.
+    text_en: The engine stops halfway.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD01-1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ящики задвинулись разом.
+    text_en: The drawers all slide shut at once.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD01-2E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Лоток не встал. Стрелка показывает разницу.
+    text_en: The tray won't balance. The needle shows the difference.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD01-2L
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ручки легче противовеса.
+    text_en: The pens are lighter than the counterweight.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD01-2H
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ручки тяжелее противовеса.
+    text_en: The pens are heavier than the counterweight.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD01-2N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Лоток не встал.
+    text_en: The tray won't balance.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD01-3E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это колёсико не щёлкнуло.
+    text_en: That wheel didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD01-3N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Замок не поддаётся.
+    text_en: The lock won't give.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не та поза — музыка споткнулась.
+    text_en: Wrong pose — the music stumbles.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Музыка оборвалась.
+    text_en: The music breaks off.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    params:
+    - row
+    template_ru: 'Не сходится: {row}.'
+    template_en: 'It doesn''t match: {row}.'
+    text_ru: 'Не сходится: {row}.'
+    text_en: 'It doesn''t match: {row}.'
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    params:
+    - m
+    - n
+    template_ru: 'Верных строк: {n} из {m}.'
+    template_en: 'Correct rows: {n} of {m}.'
+    text_ru: 'Верных строк: {n} из {m}.'
+    text_en: 'Correct rows: {n} of {m}.'
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-BOUD03-H
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Неверно.
+    text_en: Wrong.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE04-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Эта карточка о другом.
+    text_en: That card is about something else.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-NURS01-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Паровозик доехал, сундук открылся. Детская игра — а пятое перо настоящее.
+    text_en: The little train got there, the chest opened. A child's game — but the fifth feather is real.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-NURS01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сундук для дочери — и перо для меня. Когда Тарн его сюда положил?
+    text_en: A chest for his daughter — and a feather for me. When did Tarn put it here?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-NURS01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Синий и голубой. Я спорила с мелками — и проиграла.
+    text_en: Dark blue and light blue. I argued with the crayons — and lost.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-NURS02-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Ходы нашла с первого раза. Великий сыщик — пусть и по кукольному домику.
+    text_en: Found the passages first time. A great detective — if only of a doll's house.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-NURS02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ходы в стенах. Кто, кроме Тарна, о них знает?
+    text_en: Passages in the walls. Who else but Tarn knows about them?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-NURS02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Лево и право. Домик развернулся ко мне спиной — а я не сразу.
+    text_en: Left and right. The house turned its back on me — and I was slow to turn with it.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-NURS03-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Рельс к рельсу — и засов отошёл.
+    text_en: Rail to rail — and the bolt slid back.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-NURS03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Паровозик открывал дверь из детской в соседнюю комнату. Чья она была?
+    text_en: The little engine opened the door from the nursery into the room next door. Whose room was it?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-NURS03-3
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Паровозик терпеливее меня. Ни разу не обиделся.
+    text_en: The little engine is more patient than I am. Never once took offence.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOUD01-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: 'Три замка подряд — и ни один не устоял. Отец сказал бы: аккуратно. Он бы и не хвалил громче.'
+    text_en: 'Three locks in a row — and none held out. Father would have said: neat. He never praised any louder.'
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOUD01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ключ к тайнику — дата встречи с доктором. Что ещё она здесь хранит?
+    text_en: The key to the hiding place is the date she met the doctor. What else does she keep in here?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOUD01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Цветы, граммы, дата. Я торопилась на каждом шаге.
+    text_en: Flowers, grams, a date. I rushed every step.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOUD02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Балерина дотанцевала. Музыка — до конца.
+    text_en: The ballerina danced it through. The music — to the end.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOUD02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Письмо доктора спрятано под музыкой. От кого она его прячет — от отца?
+    text_en: The doctor's letter hidden under the music. Who is she hiding it from — her father?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOUD02-3
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Танцевать я так и не научилась. Даже чужими руками.
+    text_en: I never did learn to dance. Not even with someone else's arms.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOUD03-1
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Две утечки разошлись по годам. Сверила — как столбцы.
+    text_en: The two leaks separate by year. Checked — like columns of figures.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOUD03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Номер вместо имени, с 1927 года. Чей?
+    text_en: A number instead of a name, since 1927. Whose?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOUD03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Тридцатый год меня сбил. Переговоры — ещё не сделка.
+    text_en: The year 1930 threw me. Talks aren't a deal.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE04-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Звонок, ворота, копии — всё легло на свои места.
+    text_en: The call, the gate, the copies — everything fell into place.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Он здесь, в доме. Ужинает с нами?
+    text_en: He's here, in the house. Does he sit at supper with us?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я снова поверила удобной версии. Бумаги, Клара.
+    text_en: I believed the convenient version again. Papers, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-Z9-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: У Иды под дверью свет.
+    text_en: There's light under Ida's door.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-NURS01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сундук с кубиками в детской.
+    text_en: The chest with the blocks in the nursery.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-NURS01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Рисунок над сундуком.
+    text_en: The drawing above the chest.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-NURS01-M-FRIEZE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Роза знаков — на стене детской.
+    text_en: The sign rose — on the nursery wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-NURS02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кукольный домик на столе у восточной стены.
+    text_en: The doll's house on the table by the east wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-NURS02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Парадная дверь домика.
+    text_en: The doll's house front door.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-NURS02-M-MAP
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Карта дома — в блокноте.
+    text_en: The house map is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-NURS03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Дверь в южной стене детской — у порога тоннель.
+    text_en: The door in the nursery's south wall — a tunnel at the threshold.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-NURS03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Железная дорога и коробка с рельсами.
+    text_en: The railway and the box of rails.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOUD01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Секретер в будуаре.
+    text_en: The secretaire in the boudoir.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOUD01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Инкрустация над ящиками.
+    text_en: The inlay above the drawers.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOUD01-P2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ручки на столике секретера.
+    text_en: The pens on the secretaire's writing surface.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOUD01-P3
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Что лежит в лотке.
+    text_en: What lies in the tray.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOUD01-M-NOTE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Записка из оранжереи — в блокноте.
+    text_en: The note from the orangery is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOUD02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шкатулка на туалетном столике.
+    text_en: The box on the dressing table.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOUD02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Рисунки на крышке.
+    text_en: The pictures inside the lid.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOUD03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Перечень из секретера — в блокноте.
+    text_en: The list from the secretaire is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BOUD03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Письма или счёт с номером.
+    text_en: The letters or the invoice with the number.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE04-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Доска дела — в блокноте.
+    text_en: The case board is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G41-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Внизу, в холле, Марта с лампой.
+    text_en: Downstairs in the hall — Martha with a lamp.
+    audio_ru: null
+    audio_en: null

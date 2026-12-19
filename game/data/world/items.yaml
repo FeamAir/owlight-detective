@@ -74,3 +74,8 @@ items:
       inspect: { asset: item_key_plate, sides: 2 }, consumed_by: [GT-P26] }        # STUDY-05 → П26: остаётся в смежной двери
   - { id: IT-NURSERY-KEY, name_key: item.nursery_key, desc_key: item.nursery_key.desc,
       inspect: { asset: item_nursery_key, sides: 2 }, consumed_by: [GT-P28] }      # MUS-03 → П28: остаётся в двери детской
+  # --- зона 9 (slice-09-spec v0.2, 8.1). Иконки — каркас зоны 9 (программист 2); до рендера — предупреждение data_build
+  - { id: IT-LANTERN, name_key: item.lantern, desc_key: item.lantern.desc,
+      inspect: { asset: item_lantern, sides: 2 } }                                  # Ида (EV-LANTERN) → детская; акт V
+  - { id: IT-FEATHER-5, name_key: item.feather5, desc_key: item.feather5.desc, inspect: { asset: item_feather5, sides: 2 },
+      removable: false }                              # F5, слот «Совиный путь» (NURS-01)

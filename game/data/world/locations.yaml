@@ -33,3 +33,7 @@ locations:
   #   blockout plan turn normal; programmer 2's render, blockout_zone8)
   - { id: LOC-SEC,   name_key: room.secretary, map: { page: f1, node: sec },   lighting: [evening] }
   - { id: LOC-SALON, name_key: room.salon, map: { page: f1, node: salon }, lighting: [evening] }
+  # zone 9 (slice-09-spec 4.1): the nursery and the boudoir (the north end of the east wing's upper floor) — page f2
+  #   (programmer 2's render, blockout zone 9)
+  - { id: LOC-NURSERY, name_key: room.nursery, map: { page: f2, node: nurs },    lighting: [evening] }
+  - { id: LOC-BOUDOIR, name_key: room.boudoir, map: { page: f2, node: boudoir }, lighting: [evening] }

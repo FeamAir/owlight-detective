@@ -225,11 +225,16 @@ viewpoints:
       #   floor it would sit in the label of the stairs mark (12° apart) and lose the touch rule
       - { to: VP-IDA-1, yaw: 139.2, pitch: -24.2, icon: door, label_key: exit.to_ida, gate: GT-P25, bend: true, mark: { dyaw: 0, dpitch: 11 },
           only_if: { flag: gate.GT-P25 },
-          closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-IDADOOR-Z8 } }
+          closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-IDADOOR-Z8,
+                    line_when: [ { when: ev.EV-LANTERN, line: DLG-IDADOOR-Z9 } ] } }
+      # zone 9 (slice-09-spec 4.3): before EV-LANTERN the tap on this mark is the knock (Zone9.lantern, explore_screen)
       # zone 7 (slice-07-spec 4.3, 6.5): after ARCH-01 the hatch ladder is down (layer hatch_open) — up to the archive
       - { to: VP-ARCH-1, yaw: 85, pitch: -24.2, icon: stairs, label_key: exit.to_archive, gate: GT-P30, bend: true,
           only_if: { flag: gate.GT-P30 },
           closed: { when: { flag: ev.EV-ZONE8-ENTER }, line: DLG-GAL-Z8-HATCH } }
+      # zone 9 (slice-09-spec 4.3): after the first entry with the lantern the nursery door stays open — a plain exit
+      - { to: VP-NURS-1, yaw: 220, pitch: -24.2, icon: door, label_key: exit.to_nursery, bend: true,
+          only_if: { flag: vp.VP-NURS-1 } }
     hotspots: [HS-GAL-WALL, HS-GAL-BOX, HS-GAL-TARN, HS-GAL-HATCH, HS-GAL-CUCKOO, HS-GAL-DOCDOOR, HS-GAL-IDADOOR,
                HS-GAL-NURSDOOR]
   - id: VP-JUL-1
@@ -418,3 +423,27 @@ viewpoints:
     exits:
       - { to: VP-LIV-1, yaw: 181, pitch: -24, icon: door, label_key: exit.to_living, bend: true }
     hotspots: [HS-MUS-PHONO, HS-MUS-PIANOLA, HS-MUS-BOXES]
+  # ---------------------------------------------------------------- зона 9 (slice-09-spec v0.2, 4.1–4.3, 5.1–5.2)
+  # Каркас и панорамы — программист 2 (blockout зоны 9); yaw/pitch ниже — цели spec 5.x (yaw = азимут − heading:
+  #   NURS-1 62°, BOUD-1 74°), render_panos.sh перепишет их по pano_anchors.yaml. Пока рендера нет — заглушки.
+  - id: VP-NURS-1
+    location: LOC-NURSERY
+    panorama: pan_nurs_1_lantern             # одна панорама — при фонаре (4.4)
+    entry_yaw: 0
+    entry_from: {VP-GAL-1: {yaw: 0}, VP-BOUD-1: {yaw: 0}}
+    interior: true
+    exits:
+      - { to: VP-GAL-1, yaw: 201, pitch: -24.2, icon: door, label_key: exit.to_gallery, bend: true }
+      - { to: VP-BOUD-1, yaw: 81, pitch: -24.2, icon: door, label_key: exit.to_boudoir, gate: GT-P29, bend: true,
+          only_if: { flag: gate.GT-P29 } }   # до П29 на этом месте — HS-NURS-P29 (DLG-NURS-030)
+    hotspots: [HS-NURS-DRAWING, HS-NURS-CHEST, HS-NURS-DOLLHOUSE, HS-NURS-P29, HS-NURS-TRAIN, HS-NURS-TOWER,
+               HS-NURS-FRIEZE]
+  - id: VP-BOUD-1
+    location: LOC-BOUDOIR
+    panorama: pan_boud_1_eve                 # одна панорама — со светом ламп (4.4)
+    entry_yaw: 0
+    entry_from: {VP-NURS-1: {yaw: 0}}
+    interior: true
+    exits:
+      - { to: VP-NURS-1, yaw: 270, pitch: -24.2, icon: door, label_key: exit.to_nursery_from_boud, bend: true }
+    hotspots: [HS-BOUD-SECRETAIRE, HS-BOUD-BOX, HS-BOUD-VERDOOR]

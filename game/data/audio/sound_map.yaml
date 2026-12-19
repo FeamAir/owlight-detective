@@ -90,6 +90,9 @@ events:
   # зона 8 (slice-08-spec 7.3): «Конец зоны 8» — часы холла бьют десять; тот же удар и шаг 1,5 с, что у clock_strike_8
   #   (10 ударов, 18,5 с). Счёт дублирован текстом (DLG-END8-001…003).
   clock_strike_10:  { files: [sfx/clock_strike_10], bus: SFX, volume_db: -1, cooldown_s: 20.0 }
+  # зона 9 (slice-09-spec 7.3): 23:00 — часы холла бьют одиннадцать (EV-NIGHT2-CALL); clock_strike_12 без первого
+  #   удара (ffmpeg -ss 1.5). Счёт дублирован текстом (DLG-Z9-002 «Одиннадцать…»).
+  clock_strike_11:  { files: [sfx/clock_strike_11], bus: SFX, volume_db: -1, cooldown_s: 20.0 }
 
 # Звук исхода головоломки (решение директора 28.11): неверный ответ в замках — механика, музыкальный акцент неудачи
 # (puzzle_wrong) — только GATE-02 и ALLEY-01. Нет головоломки здесь — общие puzzle_wrong / puzzle_solved.

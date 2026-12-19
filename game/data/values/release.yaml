@@ -1502,3 +1502,63 @@ GT-P26:
   all: { clock_after: '21:00' }
 EV-ZONE8-END:
   all: { clock: '22:00' }
+# ====================================================================== зона 9 (slice-09-spec v0.2, 10.2)
+# felix_reg_no, grimm_sum_* — из зоны 8 (PZ-SEC-02.all релиза). Выходы домика, дата замка, годы — сюжет и геометрия
+#   (одни в test и release, решение 74 п. 3–4). Доска CASE-04 — та же, что в test (без чисел).
+PZ-NURS-01:
+  easy:   { cubes: [[feather, star, key, moon], [star, wave, key, pendulum], [key, pendulum, gear, feather]],
+            links: [], answer: [star, wave, gear], check: per_cube }
+  normal: { cubes: [[star, key, pendulum, moon], [key, owl, feather, star], [gear, star, wave, pendulum],
+                    [owl, moon, key, feather], [pendulum, gear, star, feather]],
+            links: [[3, 4]], answer: [pendulum, owl, wave, key, feather], check: whole }
+  hard:   { cubes: [[key, moon, pendulum, star], [star, feather, gear, key], [owl, wave, pendulum, key],
+                    [feather, star, owl, pendulum], [key, owl, star, feather], [pendulum, key, feather, star]],
+            links: [[2, 3], [5, 6]], answer: [moon, feather, wave, star, owl, key], check: whole }
+PZ-CEL-03:   # предварительно — канон в spec зоны 10
+  easy:   { scheme: [2, 3, 1] }
+  normal: { scheme: [3, 1, 4, 2] }
+  hard:   { scheme: [2, 5, 1, 4, 3] }
+PZ-NURS-03:
+  easy:   { gaps: [c1, s1], box: [s1, c1], switches: {}, levers: {},
+            layout: { depot: G1, G1: G2, G2: tunnel }, check: where_stopped }
+  normal: { gaps: [c2, s1, x, s2], box: [c2, s1, x, s2, c1, b], switches: { S1: left }, levers: {},
+            layout: { depot: G1, G1: S1, S1: { right: end, left: G2 }, G2: G3, G3: G4, G4: tunnel }, check: whole }
+  hard:   { gaps: [c1, x, s1, c2, s1], box: [c1, x, s1, s1, c2, s2, b, r], switches: { A: left, S3: right },
+            levers: { A: [S1, S2] },
+            layout: { depot: G1, G1: S1, S1: { right: loop, left: G2 }, G2: S3, S3: { left: end, right: G3 },
+                      G3: G4, G4: S2, S2: { left: G5, right: derail }, G5: tunnel }, check: whole }
+PZ-BOUD-01:
+  all:
+    date_lock: { answer: [14, 10], start: [1, 1] }   # сюжет: дата записки доктора (решение 74 п. 3)
+    measure_gate: true
+  easy:   { petals: [4, 1, 3, 2], drawer_answer: [2, 4, 3, 1], pens: [9, 20, 31], counterweight: 40,
+            pens_answer: [9, 31], scale: diff_number, lock_check: per_wheel }
+  normal: { petals: [3, 5, 1, 6, 4, 2], drawer_answer: [3, 6, 1, 5, 2, 4], pens: [9, 14, 20, 26, 31],
+            counterweight: 55, pens_answer: [9, 20, 26], scale: lighter_heavier, lock_check: whole }
+  hard:   { petals: [6, 4, 2, 7, 5, 1, 3], side_decoy: 8, drawer_answer: [6, 3, 7, 2, 5, 1, 4],
+            pens: [9, 14, 20, 26, 31, 37], unmarked: 37, case_label: 37, counterweight: 72, pens_answer: [9, 26, 37],
+            scale: stuck_only, lock_check: whole }
+PZ-BOUD-02:
+  easy:   { poses: [[right, side], [front, up], [left, down]], numbered: true, check: per_pose }
+  normal: { poses: [[back, side], [right, up], [front, down], [left, up]], numbered: false, check: whole }
+  hard:   { poses: [[front, down], [right, up], [back, side], [left, side], [front, up]], numbered: false,
+            crossed: { after: 3, pose: [right, down] }, check: whole }
+PZ-BOUD-03:
+  all:
+    rows: { A: { item: escapement, sum: grimm_sum_a }, B: { item: strike, sum: grimm_sum_b },
+            C: { item: winding, sum: grimm_sum_c }, D: { item: foreign_rights, sum: veronica_sum } }
+    veronica_sum: 3500
+    first_year: 1927
+    step_years: 2
+    contract_year: 1931
+  # уровни — те же, что в test: годы — сюжет (тексты), release меняет только суммы (замена записи целиком — нужны все ключи)
+  easy:   { rows_used: [A, B, D], years: [1927, 1929, 1931], facts: easy,
+            answer: { A: [1927, reg], B: [1929, reg], D: [1931, vt] } }
+  normal: { rows_used: [A, B, C, D], years: [1927, 1929, 1931], facts: normal,
+            answer: { A: [1927, reg], B: [1929, reg], C: [1931, reg], D: [1931, vt] } }
+  hard:   { rows_used: [A, B, C, D], years: [1927, 1929, 1930, 1931], facts: hard, decoy_year: 1930,
+            answer: { A: [1927, reg], B: [1929, reg], C: [1931, reg], D: [1931, vt] } }
+EV-ZONE9-ENTER:
+  all: { clock: '22:00' }
+EV-NIGHT2-CALL:
+  all: { clock: '23:00' }

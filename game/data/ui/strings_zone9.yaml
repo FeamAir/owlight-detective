@@ -1,0 +1,187 @@
+# Строки интерфейса и документы зоны 9. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-09-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  doc.nurs.frieze.title:  { ru: "Роза знаков в детской", en: "The sign rose in the nursery" }
+  doc.nurs.drawing.title: { ru: "Рисунок мелками", en: "The crayon drawing" }
+  doc.nurs.drawing.sign:  { ru: "В.", en: "V." }
+  doll.label.hall:        { ru: "Холл", en: "Hall" }
+  doll.label.liv:         { ru: "Гостиная", en: "Drawing room" }
+  doll.label.din:         { ru: "Столовая", en: "Dining room" }
+  doll.label.kit:         { ru: "Кухня", en: "Kitchen" }
+  doll.label.bil:         { ru: "Бильярдная", en: "Billiard room" }
+  doll.label.lib:         { ru: "Библиотека", en: "Library" }
+  doll.label.salon:       { ru: "Салон", en: "Music room" }
+  doll.label.cons:        { ru: "Оранжерея", en: "Orangery" }
+  doll.label.corr:        { ru: "Коридор", en: "Corridor" }
+  doll.label.cellar:      { ru: "Погреб", en: "Cellar" }
+  doll.label.pass:        { ru: "Буфетная", en: "Servery" }
+  doll.label.pantry:      { ru: "Кладовая", en: "Pantry" }
+  pz.nurs02.plan.title:   { ru: "План первого этажа", en: "Ground-floor plan" }
+  pz.nurs02.plan.cellar:  { ru: "Погреб", en: "Cellar" }
+  doc.boud.card:          { ru: "Д-р С. Корд", en: "Dr S. Cord" }
+  doc.boud.card.back:     { ru: "Помните оранжерею.\nС.", en: "Remember the orangery.\nS." }
+  doc.boud.doctor.title:  { ru: "Письмо под дном шкатулки", en: "The letter under the box's false bottom" }
+  doc.boud.doctor:        { ru: "Вероника,\nкогда всё это кончится — выходите за меня.\nЯ ждал долго. Подожду и ещё.\nС.", en: "Veronica,\nwhen all this is over — marry me.\nI have waited a long time. I can wait a little longer.\nS." }
+  doc.boud.contract.title: { ru: "Договор из секретера", en: "The contract from the secretaire" }
+  doc.boud.contract:      { ru: "Торговый дом «Гримм и сыновья»\nДоговор\nФирма покупает у г-жи В. Тарн, по доверенности фабрики «Совиные часы», права на патент «Совиные часы» за границей.\nСумма — {veronica_sum} крон.\nИюнь 1931 года.\nВ. Тарн · Г. и с.", en: "Grimm & Sons, Trading House\nContract\nThe firm purchases from Miss V. Tarn, acting for the Owl Clock Works, the rights to the Owl Clock patent abroad.\nSum — {veronica_sum} crowns.\nJune 1931.\nV. Tarn · G. & S." }
+  doc.boud.contract.talks: { ru: "Переговоры с вами ведутся с 1930 года.", en: "Our negotiations with you have been under way since 1930." }
+  doc.boud.contract.supplier: { ru: "Прежние копии получены нами от одного лица, к вам отношения не имеющего.", en: "Earlier copies reached us from one person, who has no connection with you." }
+  doc.boud.list.title:    { ru: "Перечень из секретера", en: "The list from the secretaire" }
+  doc.boud.list.head:     { ru: "Торговый дом «Гримм и сыновья»\nГ-же В. Тарн, для сверки.\nЧертежи мастерской Тарна, уже приобретённые нашей фирмой:", en: "Grimm & Sons, Trading House\nTo Miss V. Tarn, for reference.\nDrawings from the Tarn workshop already acquired by our firm:" }
+  doc.boud.list.row_a:    { ru: "— анкерный спуск, копия — {grimm_sum_a} крон", en: "— anchor escapement, copy — {grimm_sum_a} crowns" }
+  doc.boud.list.row_b:    { ru: "— бой, копия — {grimm_sum_b} крон", en: "— striking train, copy — {grimm_sum_b} crowns" }
+  doc.boud.list.row_c:    { ru: "— заводной механизм, копия — {grimm_sum_c} крон", en: "— winding mechanism, copy — {grimm_sum_c} crowns" }
+  doc.boud.list.row_d:    { ru: "— патент «Совиные часы», права за границей — {veronica_sum} крон", en: "— Owl Clock patent, rights abroad — {veronica_sum} crowns" }
+  doc.boud.list.rule_easy: { ru: "Копии получены от одного поставщика, в порядке перечня: первая — в 1927 году, дальше по одной в два года.", en: "The copies came from one supplier, in the order listed: the first in 1927, then one every two years." }
+  doc.boud.list.rule_normal: { ru: "Копии получены от одного поставщика, в порядке перечня, по одной в два года.", en: "The copies came from one supplier, in the order listed, one every two years." }
+  doc.boud.list.extra_normal: { ru: "Оплата копий — переводом, до востребования.", en: "Copies were paid for by transfer, poste restante." }
+  doc.boud.list.rule_hard: { ru: "Каждая следующая копия пришла через два года после предыдущей.", en: "Each copy arrived two years after the one before it." }
+  doc.boud.list.close:    { ru: "Как видите, многое нам уже известно. Цену патента просим считать окончательной.\nГ. и с.", en: "As you see, much is already known to us. Please regard the price for the patent as final.\nG. & S." }
+  card.cl_signs_3:        { ru: "Восьмой знак — Волна: голубой, северо-запад", en: "The eighth sign — the Wave: light blue, north-west" }
+  card.cl_path_f5:        { ru: "Пятое перо — Волна. Из сундука в детской", en: "The fifth feather — the Wave. From the toy chest in the nursery" }
+  card.cl_dollhouse_map.easy: { ru: "В стенах дома — ходы. Выход: бильярдная, южная стена", en: "Passages in the walls. An exit: the billiard room, south wall" }
+  card.cl_dollhouse_map.normal: { ru: "В стенах дома — ходы. Выходы: бильярдная, у камина гостиной", en: "Passages in the walls. Exits: the billiard room, by the drawing-room fireplace" }
+  card.cl_dollhouse_map:  { ru: "В стенах дома — ходы. Выходы: бильярдная, у камина гостиной, погреб", en: "Passages in the walls. Exits: the billiard room, by the drawing-room fireplace, the cellar" }
+  card.cl_ver_sale:       { ru: "Вероника продала права на «Совиные часы» за границей — в 1931 году", en: "Veronica sold the Owl Clock rights abroad — in 1931" }
+  card.cl_two_leaks:      { ru: "Копии уходили с 1927 года от поставщика № {felix_reg_no}; Вероника продала только в 1931-м", en: "Copies went out from 1927 by supplier No. {felix_reg_no}; Veronica sold only in 1931" }
+  card.cl_case04:         { ru: "Кто-то, кто не уезжал из усадьбы, давно продаёт чертежи", en: "Someone who never left the estate has long been selling the drawings" }
+  q.reg_no:               { ru: "Чей номер {felix_reg_no}?", en: "Whose number is {felix_reg_no}?" }
+  fact.veronica.sale:     { ru: "Продала права на «Совиные часы» за границей; отец не знал", en: "Sold the Owl Clock rights abroad; her father didn't know" }
+  fact.veronica.first:    { ru: "О 1927 годе: «впервые написала им год назад»", en: "On 1927: 'I first wrote to them a year ago'" }
+  fact.veronica.room:     { ru: "Будуар — бывшая комната её матери", en: "The boudoir was her mother's room" }
+  fact.ida.lantern:       { ru: "Отдала мне свой фонарь; сидит с листом деда", en: "Gave me her lantern; sitting up with her grandfather's sheet" }
+  nb.margin.reg_number:   { ru: "Тот же номер, что в сейфе. Или на счёте. Кто ставит его на всех бумагах?", en: "The same number as in the safe. Or on the invoice. Who puts it on every paper?" }
+  snap.doll_plan:         { ru: "План с ходами из кукольного домика", en: "The plan with the doll's-house passages" }
+  snap.doll_cellar:       { ru: "Погреб кукольного домика: стеллаж", en: "The doll's-house cellar: the rack" }
+  nb.casepage.zone9:      { ru: "16 октября, поздний вечер. В детской — восьмой знак и пятое перо; в стенах кукольного домика — ходы. Вероника продала права за границей в этом году, но копии уходили с 1927-го — от кого-то с номером. Марта погасила лампы в одиннадцать.", en: "16 October, late evening. In the nursery — the eighth sign and the fifth feather; passages in the walls of the doll's house. Veronica sold the rights abroad this year, but copies had been going out since 1927 — from someone with a number. Martha put the lamps out at eleven." }
+  nb.clue.cl_dollhouse_map.where: { ru: "Детская, кукольный домик", en: "The nursery, the doll's house" }
+  nb.clue.cl_dollhouse_map.seen: { ru: "Пустоты в стенах с лесенками, дверки в комнаты. Домик стоит спиной.", en: "Hollows in the walls with ladders, little doors into the rooms. The house stands with its back to me." }
+  nb.clue.cl_dollhouse_map.thought: { ru: "Домик — копия этого дома. Значит, и здесь в стенах ходы?", en: "The doll's house copies this house. So are there passages in these walls too?" }
+  nb.clue.cl_ver_sale.where: { ru: "Будуар, секретер; слова Вероники", en: "The boudoir, the secretaire; Veronica's own words" }
+  nb.clue.cl_ver_sale.seen: { ru: "Договор июня 1931 года. Вероника подтвердила: отец не знал.", en: "A contract from June 1931. Veronica confirmed it: her father didn't know." }
+  nb.clue.cl_ver_sale.thought: { ru: "Это её сделка. Но не все копии из перечня.", en: "This is her deal. But not every copy on the list." }
+  nb.clue.cl_two_leaks.where: { ru: "Перечень из секретера и бумаги с номером", en: "The list from the secretaire, and the papers with the number" }
+  nb.clue.cl_two_leaks.seen: { ru: "Копии шли через два года, с 1927-го, от одного поставщика. Патент — 1931 год, Вероника.", en: "Copies came every two years from 1927, from one supplier. The patent — 1931, Veronica." }
+  nb.clue.cl_two_leaks.thought: { ru: "Утечек две. Первая — задолго до Вероники.", en: "There are two leaks. The first began long before Veronica." }
+  goal.g35:               { ru: "Свет для детской", en: "A light for the nursery" }
+  goal.g35.where:         { ru: "У Иды в галерее горит свет", en: "There's a light at Ida's door in the gallery" }
+  goal.g35.hard:          { ru: "Чем осветить детскую?", en: "How can I light the nursery?" }
+  goal.g36:               { ru: "Детская", en: "The nursery" }
+  goal.g36.where:         { ru: "Детская — в галерее, фонарь у меня", en: "The nursery — off the gallery; I have the lantern" }
+  goal.g36.hard:          { ru: "Что Тарн оставил в детской?", en: "What did Tarn leave in the nursery?" }
+  goal.g37:               { ru: "Смежная дверь детской", en: "The nursery's connecting door" }
+  goal.g37.where:         { ru: "Дверь в южной стене детской, у порога тоннель", en: "The door in the nursery's south wall, a tunnel at the threshold" }
+  goal.g37.hard:          { ru: "Как открыть дверь без ручки?", en: "How can a door without a handle be opened?" }
+  goal.g38:               { ru: "Будуар", en: "The boudoir" }
+  goal.g38.where:         { ru: "Будуар — за смежной дверью детской", en: "The boudoir — through the nursery's connecting door" }
+  goal.g38.hard:          { ru: "Что прячут за этой дверью?", en: "What is kept behind that door?" }
+  goal.g39:               { ru: "Две утечки", en: "Two leaks" }
+  goal.g39.where:         { ru: "Перечень из секретера — в блокноте", en: "The list from the secretaire is in my notebook" }
+  goal.g39.hard:          { ru: "С какого года уходили копии?", en: "Since what year have the copies been going out?" }
+  goal.g40:               { ru: "Доска", en: "The board" }
+  goal.g40.where:         { ru: "Доска дела — в блокноте", en: "The case board is in my notebook" }
+  goal.g40.hard:          { ru: "Что всё это значит вместе?", en: "What does it all add up to?" }
+  goal.g41:               { ru: "Спать", en: "Bed" }
+  goal.g41.where:         { ru: "Марта гасит лампы в холле", en: "Martha is putting the lamps out in the hall" }
+  goal.g41.hard:          { ru: "Внизу кто-то с лампой", en: "Someone downstairs with a lamp" }
+  pz.boud03.title:        { ru: "Две утечки", en: "Two leaks" }
+  pz.boud03.col_year:     { ru: "Год", en: "Year" }
+  pz.boud03.col_supplier: { ru: "Поставщик", en: "Supplier" }
+  pz.boud03.sup_reg:      { ru: "№ {felix_reg_no}", en: "No. {felix_reg_no}" }
+  pz.boud03.sup_vt:       { ru: "В. Т.", en: "V. T." }
+  pz.boud03.row_a:        { ru: "Анкерный спуск, копия", en: "Anchor escapement, copy" }
+  pz.boud03.row_b:        { ru: "Бой, копия", en: "Striking train, copy" }
+  pz.boud03.row_c:        { ru: "Заводной механизм, копия", en: "Winding mechanism, copy" }
+  pz.boud03.row_d:        { ru: "Патент «Совиные часы», за границей", en: "Owl Clock patent, abroad" }
+  pz.boud03.check:        { ru: "Сверить", en: "Check" }
+  pz.case04.title:        { ru: "Утечки с 1927 года", en: "Leaks since 1927" }
+  pz.case04.report.title: { ru: "Отчёт для «Атласа». Кто продаёт чертежи", en: "Report for Atlas. Who is selling the drawings" }
+  pz.case04.p1.title:     { ru: "Ночной звонок", en: "The night call" }
+  pz.case04.p2.title:     { ru: "Ворота", en: "The gate" }
+  pz.case04.p3.title:     { ru: "Утечки", en: "The leaks" }
+  pz.case04.p4.title:     { ru: "Вывод", en: "Conclusion" }
+  pz.case04.s.meter:      { ru: "Ночью служебной линией звонили: это видно по {gap}.", en: "The works line was used that night: it shows in {gap}." }
+  pz.case04.s.telegram:   { ru: "Телеграмму продиктовали с аппарата в этом доме: {gap}.", en: "The telegram was dictated from a telephone in this house: {gap}." }
+  pz.case04.s.call_from:  { ru: "Значит, звонили {gap}.", en: "So the call was made {gap}." }
+  pz.case04.s.gate:       { ru: "Ворота той ночью открывали один раз, и уже после звонка: {gap}.", en: "The gate was opened once that night, and only after the call: {gap}." }
+  pz.case04.s.wicket:     { ru: "Калиткой к воде не ходили: {gap}.", en: "Nobody used the water gate: {gap}." }
+  pz.case04.s.came:       { ru: "Выходит, {gap}.", en: "So {gap}." }
+  pz.case04.s.leak:       { ru: "Чертежи продавали за спиной Тарна: {gap}.", en: "The drawings were being sold behind Tarn's back: {gap}." }
+  pz.case04.s.two:        { ru: "Сделка Вероники — не первая: {gap}.", en: "Veronica's deal was not the first: {gap}." }
+  pz.case04.s.since:      { ru: "Копии уходили {gap}.", en: "Copies had been going out {gap}." }
+  pz.case04.s.gate_easy:  { ru: "До звонка ворота не открывали, а калиткой к воде не ходили давно.", en: "Before the call the gate hadn't been opened, and the water gate hadn't been used in years." }
+  pz.case04.s.verdict:    { ru: "Итог: {gap}.", en: "Conclusion: {gap}." }
+  pz.case04.s.verdict_after: { ru: "Звонил не чужой. И продавал не чужой.", en: "It wasn't a stranger who made the call. Nor a stranger who sold the drawings." }
+  pz.case04.chip.cl_phone_night: { ru: "счётчику служебного телефона", en: "the works telephone meter" }
+  pz.case04.chip.cl_sediment: { ru: "осадку в чашке Тарна", en: "the residue in Tarn's cup" }
+  pz.case04.chip.cl_bell: { ru: "звонку из пустой гостиной", en: "the bell from the empty drawing room" }
+  pz.case04.chip.cl_telegram_phone: { ru: "справочник, копия и номер на аппарате", en: "the directory, the copy and the number on the telephone" }
+  pz.case04.chip.cl_telegram_copy: { ru: "копирка из корзины", en: "the carbon from the basket" }
+  pz.case04.chip.from_inside: { ru: "изнутри усадьбы", en: "from inside the estate" }
+  pz.case04.chip.from_town: { ru: "из города", en: "from town" }
+  pz.case04.chip.cl_gate_2310: { ru: "лента самописца ворот", en: "the gate recorder's tape" }
+  pz.case04.chip.cl_coat_shed: { ru: "пальто, ночевавшее в сарае", en: "the coat that spent the night in the boathouse" }
+  pz.case04.chip.cl_watergate: { ru: "ржавый засов и целая паутина", en: "the rusted bolt and the unbroken web" }
+  pz.case04.chip.cl_shallow: { ru: "мелко у мостков", en: "shallow water by the jetty" }
+  pz.case04.chip.nobody_came: { ru: "до звонка снаружи никто не входил", en: "nobody came in from outside before the call" }
+  pz.case04.chip.stranger_gate: { ru: "звонил кто-то, пришедший снаружи", en: "someone who came in from outside made the call" }
+  pz.case04.chip.cl_grimm_letters: { ru: "письма до востребования с номером", en: "the poste restante letters with the number" }
+  pz.case04.chip.cl_altered_invoice: { ru: "переправленный счёт из архива", en: "the altered invoice from the archive" }
+  pz.case04.chip.cl_ver_sale: { ru: "сделка Вероники", en: "Veronica's deal" }
+  pz.case04.chip.cl_two_leaks: { ru: "сверка перечня: утечек две", en: "checking the list: there are two leaks" }
+  pz.case04.chip.cl_coauthor: { ru: "лист 1901 года чертили двое", en: "two people drew the 1901 sheet" }
+  pz.case04.chip.since_1927: { ru: "с 1927 года", en: "since 1927" }
+  pz.case04.chip.since_1931: { ru: "с 1931 года", en: "since 1931" }
+  pz.case04.chip.insider_long: { ru: "кто-то, кто не уезжал из усадьбы, давно продаёт чертежи", en: "someone who never left the estate has long been selling the drawings" }
+  pz.case04.chip.veronica_all: { ru: "всё продавала Вероника", en: "Veronica sold everything" }
+  pz.case04.chip.outsider_night: { ru: "ночью приходил чужой", en: "a stranger came in the night" }
+  pz.case04.chip.julian_debts: { ru: "Юлиан — из-за долгов", en: "Julian — because of his debts" }
+  item.lantern:           { ru: "Фонарь «летучая мышь»", en: "Storm lantern" }
+  item.lantern.desc:      { ru: "Жестяной фонарь со стеклом. Ида дала свой, чтобы посветить в детской.", en: "A tin lantern with a glass chimney. Ida lent me hers to light the nursery." }
+  item.feather5:          { ru: "Латунное перо: пятое", en: "Brass feather: the fifth" }
+  item.feather5.desc:     { ru: "Пятое латунное перо Совиного пути. На нём волна. Лежало в сундуке с игрушками в детской.", en: "The fifth brass feather of the Owl Path. A wave is cut into it. It lay in the toy chest in the nursery." }
+  room.nursery:           { ru: "Детская", en: "Nursery" }
+  room.boudoir:           { ru: "Будуар", en: "Boudoir" }
+  vp.VP-NURS-1:           { ru: "Детская", en: "Nursery" }
+  vp.VP-BOUD-1:           { ru: "Будуар", en: "Boudoir" }
+  exit.to_nursery:        { ru: "В детскую", en: "Into the nursery" }
+  exit.to_boudoir:        { ru: "В будуар", en: "Into the boudoir" }
+  exit.to_nursery_from_boud: { ru: "В детскую", en: "Back to the nursery" }
+  end.zone.LOC-NURSERY:   { ru: "детская", en: "the nursery" }
+  end.zone.LOC-BOUDOIR:   { ru: "будуар", en: "the boudoir" }
+  slice.09.title:         { ru: "Поздний вечер: детская и будуар", en: "Late evening: the nursery and the boudoir" }
+  pz.title.PZ-NURS-01:    { ru: "Кубики", en: "The blocks" }
+  pz.title.PZ-NURS-02:    { ru: "Кукольный домик", en: "The doll's house" }
+  pz.title.PZ-NURS-03:    { ru: "Заводной поезд", en: "The clockwork train" }
+  pz.title.PZ-BOUD-01:    { ru: "Секретер", en: "The secretaire" }
+  pz.title.PZ-BOUD-02:    { ru: "Шкатулка с балериной", en: "The ballerina box" }
+  pz.title.PZ-BOUD-03:    { ru: "Две утечки", en: "Two leaks" }
+  pz.title.PZ-CASE-04:    { ru: "Утечки с 1927 года", en: "Leaks since 1927" }
+  cu.open.PZ-NURS-01:     { ru: "Крутить кубики", en: "Turn the blocks" }
+  cu.open.PZ-NURS-02:     { ru: "Открыть домик", en: "Open the doll's house" }
+  cu.open.PZ-NURS-03:     { ru: "Заняться дорогой", en: "See to the railway" }
+  cu.open.PZ-BOUD-01:     { ru: "Открыть секретер", en: "Open the secretaire" }
+  cu.open.PZ-BOUD-02:     { ru: "Открыть шкатулку", en: "Open the box" }
+  pz.nurs01.open:         { ru: "Открыть", en: "Open" }
+  pz.nurs02.lift:         { ru: "Поднять пол", en: "Lift the floor" }
+  pz.nurs02.mark:         { ru: "Нанести", en: "Mark it" }
+  pz.nurs03.wind:         { ru: "Завести", en: "Wind" }
+  pz.boud01.lock:         { ru: "Открыть", en: "Open" }
+  pz.boud02.dance:        { ru: "Танцевать", en: "Dance" }
+  pz.boud02.face.front:   { ru: "К Кларе", en: "Facing me" }
+  pz.boud02.face.right:   { ru: "Вправо", en: "Right" }
+  pz.boud02.face.back:    { ru: "Спиной", en: "Back turned" }
+  pz.boud02.face.left:    { ru: "Влево", en: "Left" }
+  pz.boud02.arms.down:    { ru: "Руки вниз", en: "Arms down" }
+  pz.boud02.arms.side:    { ru: "Руки в стороны", en: "Arms out" }
+  pz.boud02.arms.up:      { ru: "Руки вверх", en: "Arms up" }
+  topic.ver9.evening:     { ru: "О фабрике", en: "About the works" }
+  UI-END9-01:             { ru: "Конец зоны 9", en: "End of zone 9" }
+  UI-END9-02:             { ru: "День третий, утро — следующая зона", en: "Day three, morning — next zone" }
+  UI-END9-03:             { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END9-04:             { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
+  UI-END9-05:             { ru: "Остались необязательные загадки. Ложиться спать?", en: "Some optional puzzles are left. Go to bed?" }
+  UI-END9-06:             { ru: "Спать", en: "Go to bed" }
+  UI-END9-07:             { ru: "Остаться", en: "Stay" }

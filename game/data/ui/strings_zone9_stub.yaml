@@ -1,0 +1,7 @@
+# Заглушки строк зоны 9 (программист 1): ключи движка, которых нет в slice-09-texts.md. Ключ из strings_zone9.yaml
+#   (GENERATED) заглушку перекрывает.
+strings:
+  debug.sp.z9_enter:        { ru: "Зона 9: у двери детской (сейф решён)", en: "Zone 9: at the nursery door (safe solved)" }
+  debug.sp.z9_enter_arch:   { ru: "Зона 9: у двери детской (счета в архиве решены)", en: "Zone 9: at the nursery door (archive invoices solved)" }
+  debug.test.z9_enter:      { ru: "Тест: зона 9", en: "Test: zone 9" }
+  debug.test.z9_enter_arch: { ru: "Тест: зона 9 (с архивом)", en: "Test: zone 9 (with the archive)" }

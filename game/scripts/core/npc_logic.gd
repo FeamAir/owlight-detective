@@ -49,6 +49,8 @@ static func refresh(st: GameState) -> Array:
 		var n := npc(st.data, nid)
 		for pl in n.get("placements", []):
 			if st.cond_ok(pl.get("when")):
+				if bool(pl.get("gone", false)):
+					break                  # zone 9: gone for the night (the doctor at 23:00) — earlier placements stay off
 				out[nid] = str(pl.get("id", ""))
 				var ev: Variant = pl.get("on_first_present", {}).get("event")
 				if ev != null and not st.has("ev." + str(ev)):

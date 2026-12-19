@@ -55,6 +55,9 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
   - { id: NPC-LIB-IDA,     vp: VP-LIB-1,  target: { yaw: 140.5, pitch: -9.0, size_deg: 21.6 },
       note: "ida_lib (14,0; −82,4), 4,4 м, сидит за столом у окна; между HS-LIB-CASES-N (до 127,5) и HS-LIB-CASES-E (от 161)" }
   # --- зона 7 (slice-07-spec 5.3, 7.1): цели до каркаса программиста 2 (blockout_zone7.gd); yaw — азимут минус heading
+  # --- зона 9 (slice-09-spec 5.3, 7.1): цели до каркаса программиста 2 (спрайт veronica_liv); yaw — азимут минус heading
+  - { id: NPC-LIV-VERONICA, vp: VP-LIV-1, target: { yaw: 78, pitch: -12, size_deg: 22 },
+      note: "veronica_liv: второе кресло у камина, рядом с доктором (NPC-LIV-CORD); до EV-VER-CONF" }
   - { id: NPC-STUDY-FELIX, vp: VP-STUDY-1, target: { yaw: 15, pitch: -8, size_deg: 18 },
       note: "felix_study — за столом Тарна, бумаги стопками, ≥ 2,5 м; не перекрывает HS-STUDY-MIDNIGHT (347) и стол" }
   - { id: NPC-IDA-IDA,     vp: VP-IDA-1,  target: { yaw: 330, pitch: -8, size_deg: 18 },
@@ -72,6 +75,9 @@ npcs:
       # зона 7 (slice-07-spec 7.1, 2.2 п. 10): после сцены с фрагментом и PIER-03 — в галерее с колокольчиком
       #   (разговор без выбора SUPPER2 открывает Zone7 на входе в галерею); до того — на кухне (kitchen6)
       # зона 8 (slice-08-spec 7.1): после ужина — на кухне до конца зоны (темы night, felix — необязательны)
+      # зона 9 (slice-09-spec 7.1): до 23:00 — на кухне (прежние темы); EV-NIGHT2-CALL — в холле с лампой (END9:
+      #   «Гашу лампы внизу…» → «Ночь 2» → «Конец зоны 9»)
+      - { id: hall9, anchor: NPC-HALL-MARTHA, dialog: END9, when: ev.EV-NIGHT2-CALL }
       - { id: kitchen8, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-ZONE8-ENTER }
       - { id: gal7, anchor: NPC-GAL-MARTHA-BELL, dialog: SUPPER2, when: [ev.EV-FRAG-IDA, solved.PZ-PIER-03] }
       - { id: hall6, anchor: NPC-HALL-MARTHA-KEYS, dialog: AFTN, when: [ev.EV-ZONE6-ENTER, {not_flag: line.DLG-AFTN-005}] }
@@ -107,12 +113,17 @@ npcs:
     speaker: VERONICA
     figure: fig_veronica
     placements:
+      # зона 9 (slice-09-spec 7.1): до признания — в гостиной у камина с доктором (VER9, необязательно); после —
+      #   у себя до утра (сцена в будуаре — патч ver_boud)
+      - { id: liv9, anchor: NPC-LIV-VERONICA, dialog: VER9, when: [ev.EV-ZONE9-ENTER, {not_flag: ev.EV-VER-CONF}] }
       # зона 2 (spec 6.1): в холле у лестницы с первого кадра; после П21 — у телефона (лестница свободна)
       - { id: hall_stairs, anchor: NPC-HALL-VER, dialog: HALL,
           when: { all: [ ev.EV-ZONE2-ENTER, { not: ev.EV-P21 } ] } }
       - { id: hall_phone, anchor: NPC-HALL-PHONE, dialog: HALL, when: ev.EV-P21 }
       - { id: fountain, anchor: NPC-FOUNT, dialog: FOUNT, group: FOUNT,
           when: { all: [ ev.EV-MARTA-DRIVE, { not: ev.EV-FOUNT-LEAVE }, { not: ev.EV-ZONE2-ENTER } ] } }
+    patches:                           # зона 9: Вероника у своей двери в будуаре — только сцена признания (без касания)
+      - { vp: VP-BOUD-1, id: ver_boud_scene, sprite: ver_boud, when: [seen.z9_ver_here, {not_flag: ev.EV-VER-CONF}] }
     priority: 0
 
   - id: FELIX
@@ -150,6 +161,8 @@ npcs:
       - { id: lib6, anchor: NPC-LIB-IDA, dialog: IDALIB, when: [ev.EV-ZONE6-ENTER, {not_flag: ev.EV-ZONE6-END}] }
     patches:                           # спрайт без касания (people_sprites ida_maze, tap: false) — как машина Марты
       - { vp: VP-MAZE-C, id: ida_maze_scene, sprite: ida_maze, when: [seen.z5_ida_here, {not_flag: ev.EV-IDA-MAZE}] }
+      # зона 9 (slice-09-spec 2.1 п. 3): Ида на пороге с фонарём — только сцена EV-LANTERN (Клара в комнату не входит)
+      - { vp: VP-GAL-1, id: ida_door_scene, sprite: ida_door_lantern, when: [seen.z9_ida_at_door, {not_flag: ev.EV-LANTERN}] }
     priority: 0
 
   # --- зона 4 (slice-04-spec 7.1): доктор после ужина — в гостиной; после CASE-02 + MAZE-01 уходит к себе
@@ -159,6 +172,11 @@ npcs:
     placements:
       # зона 5 (slice-05-spec 7.1): утром снова в кресле гостиной, прежние темы; приветствие дня 2 — DLG-CORD-003
       # зона 8 (slice-08-spec 7.1): после ужина дня 2 — снова у камина (CORD8, необязательно)
+      # зона 9 (slice-09-spec 7.1): у камина до 23:00 (с Вероникой до признания — CORD9, после — CORD9B); в 23:00 ушёл
+      #   наверх
+      - { id: cord_gone9, gone: true, when: ev.EV-NIGHT2-CALL }   # нет в мире (NpcLogic.refresh: gone)
+      - { id: cord_liv9b, anchor: NPC-LIV-CORD, dialog: CORD9B, when: ev.EV-VER-CONF }
+      - { id: cord_liv9, anchor: NPC-LIV-CORD, dialog: CORD9, when: ev.EV-ZONE9-ENTER }
       - { id: cord_liv8, anchor: NPC-LIV-CORD, dialog: CORD8, when: ev.EV-ZONE8-ENTER }
       - { id: cord_liv5, anchor: NPC-LIV-CORD, dialog: LIVCORD, when: ev.EV-ZONE5-ENTER }
       - { id: cord_liv, anchor: NPC-LIV-CORD, dialog: LIVCORD,
@@ -420,6 +438,26 @@ dialogs:
       - { id: CORD8.salon, label: topic.cord8.salon, lines: [DLG-CORD8-010, DLG-CORD8-011, DLG-CORD8-012] }
     farewell: { label: topic.cord.bye, lines: [ { line: DLG-CORD8-090 } ] }
 
+  # --- зона 9 (slice-09-spec 7.1; тексты 5.1): вечер дня 2 после десяти, необязательны. Ни одна загадка не требует темы.
+  - id: VER9                           # Вероника у камина до признания: «Поздно для разговоров»
+    participants: [VERONICA, CLARA]
+    intro: [DLG-VER9-001]
+    topics:
+      - { id: VER9.evening, label: topic.ver9.evening, lines: [DLG-VER9-010, DLG-VER9-011] }
+    farewell: { label: topic.veronica.bye, lines: [] }
+  - id: CORD9                          # доктор у камина до признания
+    participants: [DOCTOR, CLARA]
+    intro: [DLG-CORD9-001]
+    farewell: { label: topic.cord.bye, lines: [ { line: DLG-CORD8-090 } ] }
+  - id: CORD9B                         # доктор один после признания: «Она вам сказала? Хорошо»
+    participants: [DOCTOR, CLARA]
+    intro: [DLG-CORD9-002, DLG-CORD9-010]
+    farewell: { label: topic.cord.bye, lines: [ { line: DLG-CORD8-090 } ] }
+  - id: END9                           # Марта в холле с лампой (23:00) → кадры «Ночь 2» → «Конец зоны 9»
+    participants: [MARTHA, CLARA]
+    intro: [DLG-MARTHA-Z9-001]
+    farewell: { label: ui.next, lines: [], on_end: { event: EV-NIGHT2 } }
+
   - id: END4                           # Марта в холле: «Пора спать» → кадры «Ночь 1» → конец зоны 4
     participants: [MARTHA, CLARA]
     intro: [DLG-HALL-200, DLG-HALL-201]
@@ -498,3 +536,4 @@ events:   # engine: v1.4 — события разговоров (флаги ev.
   - { id: EV-LUNCH, by: END5.farewell }                 # зона 5
   - { id: EV-P25, by: P25.farewell }                    # зона 6
   - { id: EV-SUPPER2, by: SUPPER2.farewell }            # зона 7: «Ужинать» → карточка бонусов / «Конец зоны 7»
+  - { id: EV-NIGHT2, by: END9.farewell }                # зона 9: «Гашу лампы» → карточка бонуса / «Ночь 2» / конец

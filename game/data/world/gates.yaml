@@ -28,3 +28,6 @@ gates:
   - { id: GT-P25, kind: event,  by: EV-P25,         opens: [VP-GAL-1, VP-IDA-1] }
   - { id: GT-P28, kind: item,   by: IT-NURSERY-KEY, opens: [], consumes: true }   # зона 8: ключ остаётся в замке; внутри — зона 9
   - { id: GT-P30, kind: event,  by: PZ-ARCH-01,     opens: [VP-GAL-1, VP-ARCH-1] }   # зона 7: люк в мансарду — шест (ARCH-01)
+  # зона 9 (slice-09-spec 3.2, 4.3): детская — фонарь Иды (авто у двери, не тратится); П29 — паровозик в тоннеле (NURS-03)
+  - { id: GT-NURS, kind: item,   by: IT-LANTERN,     opens: [VP-GAL-1, VP-NURS-1] }
+  - { id: GT-P29,  kind: event,  by: PZ-NURS-03,     opens: [VP-NURS-1, VP-BOUD-1] }
