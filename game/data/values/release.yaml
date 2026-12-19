@@ -1340,7 +1340,7 @@ PZ-ARCH-03:
   hard:   { start: { rot: 0, flip: true, cell: [1, 2] }, check: button, decoy_pins: [[6, 0], [0, 6]] }
 PZ-ARCH-04:
   all:
-    invoice_no: '1928/062'
+    invoice_no: '1927/062'
     sum_true: 960
     sum_altered: 1560
     fields: [maker, number, item, sum, signature]

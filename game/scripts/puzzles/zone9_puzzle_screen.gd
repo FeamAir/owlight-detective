@@ -107,7 +107,7 @@ func _stage_ui() -> void:
 		"secretaire":
 			var s := sec_stage()
 			_action.visible = s >= 2
-			_action.text = Game.t("pz.boud01.scale" if s == 2 else "pz.boud01.lock")
+			_action.text = Game.t("pz.boud01.release" if s == 2 else "pz.boud01.lock")
 
 
 func _review() -> void:

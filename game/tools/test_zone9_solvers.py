@@ -199,18 +199,20 @@ class Boud03(unittest.TestCase):
             self.assertEqual(z9.boud03_solutions(v, lvl, "safe", sec02, arch04), [ans], lvl)
 
     def test_release_archive_branch_follows_the_invoice_year(self):
-        """The archive branch reads the first year from the invoice number: with release 1928/062 it cannot reach the
-        list's 1927 — data_build warns (a question to the level designer), here we pin the behaviour."""
-        vals = _profile("release")
-        sec02, arch04 = z9.values(vals, "PZ-SEC-02", "easy"), z9.values(vals, "PZ-ARCH-04", "easy")
-        v = z9.values(vals, "PZ-BOUD-03", "normal")
-        sols = z9.boud03_solutions(v, "normal", "archive", sec02, arch04)
-        if z9._invoice_year(arch04) == int(v["first_year"]):
-            self.assertEqual(len(sols), 1)
-        else:
-            self.assertEqual(sols, [])
-        fixed = dict(arch04, invoice_no="1927/062")
-        self.assertEqual(len(z9.boud03_solutions(v, "normal", "archive", sec02, fixed)), 1)
+        """Spec 10.2 / 11.2 п. 6a (v0.2): the invoice of ARCH-04 is from 1927 in both sets — the archive branch reads
+        the first year from it and has exactly one grid on every level; a wrong year is an error of data_build."""
+        for prof in ("test", "release"):
+            vals = _profile(prof)
+            sec02, arch04 = z9.values(vals, "PZ-SEC-02", "easy"), z9.values(vals, "PZ-ARCH-04", "easy")
+            self.assertEqual(z9._invoice_year(arch04), 1927, prof)
+            self.assertEqual(z9.year_faults(vals), [], prof)
+            for lvl in ("easy", "normal", "hard"):
+                v = z9.values(vals, "PZ-BOUD-03", lvl)
+                sols = z9.boud03_solutions(v, lvl, "archive", sec02, arch04)
+                self.assertEqual(len(sols), 1, f"{prof} {lvl}: {sols}")
+        bad = copy.deepcopy(_profile("release"))
+        bad["PZ-ARCH-04"]["all"]["invoice_no"] = "1928/062"
+        self.assertTrue(any("invoice_no" in f for f in z9.year_faults(bad)))
 
     def test_bad_values_caught(self):
         vals = _profile("test")

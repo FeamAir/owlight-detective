@@ -539,6 +539,28 @@ BOARD_OWNED = {"CL-PHONE-NIGHT", "CL-TELEGRAM-PHONE", "CL-TELEGRAM-COPY", "CL-GA
                "CL-COAT-SHED", "CL-SEDIMENT", "CL-BELL", "CL-VER-SALE", "CL-TWO-LEAKS", "CL-COAUTHOR"}
 
 
+FIRST_LEAK_YEAR = 1927        # the story's first leak (slice-09-spec 10.2, 11.2 п. 6a; the board «Утечки с 1927 года»)
+
+
+def year_faults(vals) -> list[str]:
+    """11.2 п. 6a: the ARCH-04 invoice year (digits before «/»), PZ-BOUD-03.first_year and the first year of the SEC-02
+    letters are one year, 1927 — on every level, in test and in release."""
+    out = []
+    inv = _invoice_year(values(vals, "PZ-ARCH-04", "easy"))
+    letters = values(vals, "PZ-SEC-02", "easy").get("letters_years") or []
+    first_letter = int(letters[0]) if letters else None
+    if inv != FIRST_LEAK_YEAR:
+        out.append(f"PZ-ARCH-04.all.invoice_no {values(vals, 'PZ-ARCH-04', 'easy').get('invoice_no')!r}: the year {inv}, "
+                   f"must be {FIRST_LEAK_YEAR}")
+    if first_letter != FIRST_LEAK_YEAR:
+        out.append(f"PZ-SEC-02.all.letters_years[0] = {first_letter}, must be {FIRST_LEAK_YEAR}")
+    for lvl in LEVELS:
+        fy = values(vals, "PZ-BOUD-03", lvl).get("first_year")
+        if fy is None or int(fy) != FIRST_LEAK_YEAR:
+            out.append(f"PZ-BOUD-03.{lvl}.first_year = {fy}, must be {FIRST_LEAK_YEAR}")
+    return out
+
+
 def check_values(d, rep) -> list[str]:
     """Returns the soft notes (warnings) — the rest goes to rep.err."""
     signs = signs_table()
@@ -549,6 +571,8 @@ def check_values(d, rep) -> list[str]:
             rep.err(f"{w}: {f} (spec 11.2 п. 8a — the board's «nobody came before the call» would be false)")
         sec02 = values(vals, "PZ-SEC-02", "easy")
         arch04 = values(vals, "PZ-ARCH-04", "easy")
+        for f in year_faults(vals):
+            rep.err(f"{w}: {f} (spec 11.2 п. 6a)")
         for lvl in LEVELS:
             for f in nurs01_faults(values(vals, "PZ-NURS-01", lvl), signs):
                 rep.err(f"{w} PZ-NURS-01.{lvl}: {f} (spec 11.2 п. 2)")
@@ -562,12 +586,6 @@ def check_values(d, rep) -> list[str]:
                 rep.err(f"{w} PZ-BOUD-02.{lvl}: {f} (spec 11.2 п. 7)")
             b3 = values(vals, "PZ-BOUD-03", lvl)
             for f in boud03_faults(b3, lvl, sec02, arch04):
-                if f.startswith("archive branch") and _invoice_year(arch04) != int(b3.get("first_year", 0)):
-                    # the ARCH-04 invoice year ≠ 1927 (release 1928/062): a content conflict for the level designer,
-                    #   not a value this zone may change (question in the report)
-                    notes.append(f"{w} PZ-BOUD-03.{lvl}: {f} — ARCH-04 invoice_no {arch04.get('invoice_no')} "
-                                 f"gives the year {_invoice_year(arch04)}, the list starts in {b3.get('first_year')}")
-                    continue
                 rep.err(f"{w} PZ-BOUD-03.{lvl}: {f} (spec 11.2 п. 6)")
             c4 = values(vals, "PZ-CASE-04", lvl)
             for branch, own in BRANCH_OWNED.items():
@@ -819,6 +837,8 @@ def report(data_dir: Path) -> int:
         vals.update(yaml.safe_load((data_dir / "values" / f"{prof}.yaml").read_text(encoding="utf-8")) or {})
         sec02 = values(vals, "PZ-SEC-02", "easy")
         arch04 = values(vals, "PZ-ARCH-04", "easy")
+        for f in year_faults(vals):
+            rep.err(f"{w}: {f} (spec 11.2 п. 6a)")
         print(f"== {prof}  gate: {gate_faults(vals) or 'ok'}")
         for lvl in LEVELS:
             n1 = values(vals, "PZ-NURS-01", lvl)

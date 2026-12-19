@@ -264,5 +264,21 @@ func test_layers_and_wave_page() -> void:
 	st.solve("PZ-NURS-03")
 	st.give("GT-P29")
 	check(PatchLayers.shown(st, "train_in_tunnel") and PatchLayers.shown(st, "p29_open"), "the train in the tunnel, П29")
-	for k in ["pz.nurs02.walls", "pz.boud01.scale", "colour.wave", "compass.NW"]:
+	for k in ["pz.nurs02.walls", "pz.boud01.release", "colour.wave", "compass.NW"]:
 		check(not data.ui(k, "ru").begins_with("[") and not data.ui(k, "en").begins_with("["), "the string %s in RU and EN" % k)
+
+
+## Spec 10.2 / 11.2 п. 6a (v0.2): the invoice of ARCH-04 is from 1927 in both sets — the zone-7 snapshot and card
+## read the year from the number (the picture has no year drawn).
+func test_invoice_year_is_1927_in_both_sets() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var p := Zone7.text_params(data, lvl)
+			eq(str(p.get("invoice_year", "")), "1927", "%s %s: the invoice year" % [prof, lvl])
+			eq(int(data.values("PZ-BOUD-03", lvl)["first_year"]), 1927, "%s %s: the list's first year" % [prof, lvl])
+			eq(int(data.values("PZ-SEC-02", lvl)["letters_years"][0]), 1927, "%s %s: the first letter" % [prof, lvl])
+			for k in ["snap.arch_invoice", "card.cl_altered_invoice"]:
+				for lang in ["ru", "en"]:
+					var t := data.ui(k, lang).replace("{invoice_year}", str(p["invoice_year"]))
+					check(t.contains("1927") and not t.contains("1928"), "%s %s %s %s: «%s»" % [prof, lvl, k, lang, t])
+			eq(str(data.values("PZ-ARCH-04", lvl)["invoice_no"]).left(5), "1927/", "%s %s: the number on the snapshot" % [prof, lvl]))

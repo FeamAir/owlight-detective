@@ -1027,8 +1027,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Он здесь, в доме. Ужинает с нами?
-    text_en: He's here, in the house. Does he sit at supper with us?
+    text_ru: Кто-то здесь, в доме. Кто сидит с нами за ужином?
+    text_en: Someone here, in the house. Who sits at supper with us?
     audio_ru: null
     audio_en: null
   - line_id: REACT-CASE04-3

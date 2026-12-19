@@ -166,9 +166,19 @@ strings:
   cu.open.PZ-BOUD-02:     { ru: "Открыть шкатулку", en: "Open the box" }
   pz.nurs01.open:         { ru: "Открыть", en: "Open" }
   pz.nurs02.lift:         { ru: "Поднять пол", en: "Lift the floor" }
+  pz.nurs02.walls:        { ru: "Снять стенки", en: "Lift off the walls" }
   pz.nurs02.mark:         { ru: "Нанести", en: "Mark it" }
   pz.nurs03.wind:         { ru: "Завести", en: "Wind" }
+  pz.boud01.release:      { ru: "Отпустить лоток", en: "Release the tray" }
   pz.boud01.lock:         { ru: "Открыть", en: "Open" }
+  colour.feather:         { ru: "зелёный", en: "green" }
+  colour.pendulum:        { ru: "красный", en: "red" }
+  colour.star:            { ru: "фиолетовый", en: "violet" }
+  colour.wave:            { ru: "голубой", en: "light blue" }
+  compass.S:              { ru: "юг", en: "south" }
+  compass.SW:             { ru: "юго-запад", en: "south-west" }
+  compass.W:              { ru: "запад", en: "west" }
+  compass.NW:             { ru: "северо-запад", en: "north-west" }
   pz.boud02.dance:        { ru: "Танцевать", en: "Dance" }
   pz.boud02.face.front:   { ru: "К Кларе", en: "Facing me" }
   pz.boud02.face.right:   { ru: "Вправо", en: "Right" }
