@@ -831,7 +831,7 @@ func _old_points() -> void:
 func _closeups() -> void:
 	var dk := Vector3(SEC_DESK.x, F + 0.78, SEC_DESK.y)
 	b.hcu("cu_sec_desk", dk + Vector3(-1.0, 0.75, 0.15), dk + Vector3(0.05, 0.05, -0.1), 48.0, ["sec"], "VP-SEC-1")
-	b.hcu("cu_sec_carbon", dk + Vector3(-0.45, 0.55, 0.2), dk + Vector3(0.0, 0.0, 0.2), 34.0, ["sec"], "state:carbon_on_desk")
+	b.hcu("cu_sec_carbon", dk + Vector3(-0.45, 0.55, 0.2), dk + Vector3(0.0, 0.0, 0.2), 34.0, ["sec"], "VP-SEC-1")   # base without the sheet: the layer carbon_on_desk / the screen draws it
 	var sp := Vector3(SEC_IN_E - 0.05, F + SEC_SCHED.y, SEC_SCHED.z)
 	b.hcu("cu_sec_schedule", sp + Vector3(-1.0, 0.05, 0.05), sp, 36.0, ["sec"], "VP-SEC-1")
 	var ph := Vector3(SEC_PHONE.x, F + SEC_PHONE.y, SEC_Z0 + TI * 0.5 + 0.1)
@@ -847,7 +847,7 @@ func _closeups() -> void:
 	var bb := Vector3(MUS_X0 + WALL_T + 0.24, F + 0.96, MUS_BOXES.y - 0.42)
 	b.hcu("cu_mus_box_bottom", bb + Vector3(0.45, 0.35, 0.0), bb + Vector3(0, 0.05, 0), 30.0, ["mus"], "VP-MUS-1")
 	var ow := Vector3(15.2, F, -51.5) + Vector3(0.06, 0.79, -0.05)
-	b.hcu("cu_midnight_reading", ow + Vector3(-0.7, 0.4, 0.35), ow + Vector3(0.05, 0.28, 0), 40.0, ["study"], "state:midnight_ring_up")
+	b.hcu("cu_midnight_reading", ow + Vector3(-0.7, 0.4, 0.35), ow + Vector3(0.05, 0.28, 0), 40.0, ["study"], "VP-STUDY-1")   # base: the ring down; midnight_ring_up is the layer
 	if _want_patch("carbon_on_desk"):
 		b._geo = b._room("sec")
 		b.patch_begin("carbon_on_desk", ["VP-SEC-1"], ["cu_sec_desk"])
