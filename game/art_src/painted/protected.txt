@@ -26,6 +26,19 @@ assets/cu/*.jpg*
 # zone 7 blockout outputs, NOT painted yet (slice-07 v0.2) — art_src/blockout_zone7.gd; same rule as zone 5.
 # pan_shed_1_day and pan_arch_1_day are painted (2026-12-18, docs/art/zone7-paint-log.md); the close-ups stay here.
 !assets/cu/cu_work_drive_bay.jpg*
+# zone 8 blockout outputs, NOT painted yet (slice-08 v0.2) — art_src/blockout_zone8.gd; same rule as zone 5.
+!assets/pano/pan_sec_1_eve.jpg*
+!assets/pano/pan_mus_1_eve.jpg*
+!assets/cu/cu_sec_desk.jpg*
+!assets/cu/cu_sec_carbon.jpg*
+!assets/cu/cu_sec_schedule.jpg*
+!assets/cu/cu_sec_phone.jpg*
+!assets/cu/cu_sec_safe.jpg*
+!assets/cu/cu_mus_phono.jpg*
+!assets/cu/cu_mus_pianola.jpg*
+!assets/cu/cu_mus_boxes.jpg*
+!assets/cu/cu_mus_box_bottom.jpg*
+!assets/cu/cu_midnight_reading.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand

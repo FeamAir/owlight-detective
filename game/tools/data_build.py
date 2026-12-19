@@ -2042,7 +2042,9 @@ AUDIO_EVENTS = ("ui_tap", "ui_back", "notebook_open", "notebook_close", "bag_ope
                 # zone 4: the hall clock strikes eight (slice enter.sound) / three (Night 1 frame sound, ScenePlayer)
                 "clock_strike_8", "clock_strike_3",
                 # zone 5: nine in the morning (slice_05 enter.sound) / noon (Martha's lunch, Zone5 end)
-                "clock_strike_9", "clock_strike_12")
+                "clock_strike_9", "clock_strike_12",
+                # zone 8: ten in the evening in the nursery (slice_08 end.sound, explore_screen.finish_zone8)
+                "clock_strike_10")
 
 
 def audio_file_exists(rel: str) -> bool:

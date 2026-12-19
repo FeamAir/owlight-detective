@@ -231,16 +231,17 @@ viewpoints:
       - { file: amb/amb_study_room_loop, volume_db: -6 }
       - { file: amb/amb_wind_light_loop, volume_db: -14 }
       - { file: amb/amb_hall_clock_big_loop, volume_db: -22 }
-  # зона 8 (slice-08-spec 4.1): заготовки из звуков дома; свои петли — звукорежиссёр
-  VP-SEC-1:                  # кабинет секретаря: тесно, тихо, часы холла за стеной
+  # зона 8 (slice-08-spec 4.1): свои петли комнат (fcc95de) + звуки дома
+  VP-SEC-1:                  # кабинет секретаря: тесно, тихо, кабинет Тарна за открытой дверью, часы холла за стеной
     surface: wood
     ambience:
-      - { file: amb/amb_study_room_loop, volume_db: -2 }
+      - { file: amb/amb_secretary_room_loop, volume_db: -2 }
+      - { file: amb/amb_study_room_loop, volume_db: -8 }
       - { file: amb/amb_hall_clock_big_loop, volume_db: -18 }
   VP-MUS-1:                  # музыкальный салон: закрытая комната, тяга камина гостиной за стеной
     surface: wood
     ambience:
-      - { file: amb/amb_study_room_loop, volume_db: -4 }
+      - { file: amb/amb_salon_room_loop, volume_db: -2 }
       - { file: amb/amb_living_chimney_loop, volume_db: -14 }
       - { file: amb/amb_house_clocks_far_loop, volume_db: -14 }
   VP-CONS-1:                 # оранжерея: влажно, капель, ветер за стеклом

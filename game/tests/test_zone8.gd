@@ -235,3 +235,16 @@ func test_hard_one_thought_at_the_door() -> void:
 	Zone8.enter(st)
 	st.give("IT-NURSERY-KEY")
 	eq(Array(Zone8.nursery_door(st)["lines"]), ["DLG-NURSDOOR-Z8-H"], "hard: one thought for all")
+
+
+## The end of the zone strikes ten (slice_08.yaml end.sound, fcc95de); the two new rooms have their own loops.
+func test_sounds_of_zone8() -> void:
+	var au: Dictionary = data.raw["audio"]
+	var snd := str(Zone8.end_cfg(data).get("sound", ""))
+	check(snd == "clock_strike_10" and au.get("events", {}).has(snd), "the end sound %s in sound_map" % snd)
+	for f in au.get("events", {}).get(snd, {}).get("files", []):
+		check(ResourceLoader.exists("res://assets/audio/%s.ogg" % f), "the file %s" % f)
+	var want := {"VP-SEC-1": "amb/amb_secretary_room_loop", "VP-MUS-1": "amb/amb_salon_room_loop"}
+	for vp in want:
+		var files: Array = au.get("viewpoints", {}).get(vp, {}).get("ambience", []).map(func(e: Dictionary) -> String: return str(e["file"]))
+		check(files.size() == 3 and files[0] == want[vp], "%s: its own loop first (%s)" % [vp, files])

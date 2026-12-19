@@ -209,6 +209,20 @@
   "upscale": 4.3,
   "vp": "VP-MAZE-C"
  },
+ "HS-MUS-PIANOLA": {
+  "pano": "pan_mus_1_eve",
+  "pano_sha1": "55bfe1743eb7fd94757e795cc7dc043da70378cc",
+  "spec": {
+   "h": 960,
+   "pitch": -20.7,
+   "tan_h": 0.46971,
+   "tan_w": 0.46971,
+   "w": 960,
+   "yaw": 80.7
+  },
+  "upscale": 1.7,
+  "vp": "VP-MUS-1"
+ },
  "HS-PIER-LIFEBUOY": {
   "pano": "pan_pier_n1_day",
   "pano_sha1": "d44572ed9910c8d22c604489543433f7acd73577",
@@ -236,6 +250,34 @@
   },
   "upscale": 3.9,
   "vp": "VP-PIER-1"
+ },
+ "HS-SEC-CORRDOOR": {
+  "pano": "pan_sec_1_eve",
+  "pano_sha1": "d9ea9d3ac04a8862b35157e00df5e26dce5cc340",
+  "spec": {
+   "h": 960,
+   "pitch": -8.1,
+   "tan_h": 0.21321,
+   "tan_w": 0.21321,
+   "w": 960,
+   "yaw": 202.8
+  },
+  "upscale": 3.5,
+  "vp": "VP-SEC-1"
+ },
+ "HS-SEC-PHONE": {
+  "pano": "pan_sec_1_eve",
+  "pano_sha1": "d9ea9d3ac04a8862b35157e00df5e26dce5cc340",
+  "spec": {
+   "h": 960,
+   "pitch": -0.5,
+   "tan_h": 0.17014,
+   "tan_w": 0.17014,
+   "w": 960,
+   "yaw": 305.2
+  },
+  "upscale": 4.4,
+  "vp": "VP-SEC-1"
  },
  "HS-STUDY-BOOKCASE": {
   "pano": "pan_study_n1_day",

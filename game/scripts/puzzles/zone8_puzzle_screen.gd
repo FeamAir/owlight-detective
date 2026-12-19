@@ -482,7 +482,95 @@ func _lines_col(pos: Vector2, text: String, clear: bool, w: float) -> float:
 
 # ============================================================ SEC-02 «Сейф Феликса» (6.3)
 
+## Decision 73 (rule 29 / C.4): the calendar and the memo beside the rings — easy: at once (found); normal: after
+## «Приложить из блокнота» (the picker offers the matching ones first); hard: after a pick among everything found (a
+## wrong pick — «Не то»). The attachment is a state flag attached.PZ-SEC-02.<DOC> (kept in the save).
+const SEC02_SOURCES := ["DOC-SEC-CALENDAR", "DOC-SEC-DIARY"]
+
+
+func sec02_shown(id: String) -> bool:
+	if not Zone2PuzzleScreen.owns(id):
+		return false
+	return level() == "easy" or Game.state.has("attached.%s.%s" % [pz, id])
+
+
+func sec02_attach_offered() -> bool:
+	if level() == "easy":
+		return false
+	for id in SEC02_SOURCES:
+		if not sec02_shown(id):
+			return not sec02_candidates().is_empty()
+	return false
+
+
+## Normal: the found sources of the safe not yet attached; hard: everything found, mixed (rule 29).
+func sec02_candidates() -> Array:
+	var out: Array = []
+	if level() == "normal":
+		for id in SEC02_SOURCES:
+			if Zone2PuzzleScreen.owns(id) and not sec02_shown(id):
+				out.append(id)
+		return out
+	for id in Game.state.documents:
+		out.append(id)
+	for id in Game.state.snapshots:
+		out.append(id)
+	for id in Game.state.clues:
+		out.append(id)
+	out.sort()
+	return out
+
+
+## The player puts `id` beside the safe: true when it is one of its sources (hard: a wrong one — «Не то»).
+func sec02_attach(id: String) -> bool:
+	if id in SEC02_SOURCES and Zone2PuzzleScreen.owns(id):
+		Game.state.set_flag("attached.%s.%s" % [pz, id])
+		_refresh()
+		return true
+	show_card("", Game.t("pz.tray.wrong"), UiKit.LAMP)
+	return false
+
+
+func _sec02_picker() -> void:
+	var panel := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(UiKit.LAKE_DUSK, 0.97)
+	sb.border_color = UiKit.BRASS
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(12)
+	sb.content_margin_left = 18; sb.content_margin_right = 18; sb.content_margin_top = 14; sb.content_margin_bottom = 14
+	panel.add_theme_stylebox_override("panel", sb)
+	panel.anchor_left = 0.2; panel.anchor_right = 0.8; panel.anchor_top = 0.0; panel.anchor_bottom = 1.0
+	panel.offset_top = 12; panel.offset_bottom = -24 - UiKit.BIG_TAP - 12
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	v.add_child(UiKit.label(Game.t("pz.attach"), UiKit.FONT_UI, UiKit.LAMP))
+	var sc := TouchScroll.new()
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 8)
+	sc.add_child(list)
+	for id in sec02_candidates():
+		var bt := UiKit.button(Zone2PuzzleScreen.source_name(str(id)), 600, false)
+		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bt.custom_minimum_size.y = UiKit.TAP
+		bt.pressed.connect(func() -> void:
+			sec02_attach(str(id))
+			panel.queue_free())
+		list.add_child(bt)
+	var close := UiKit.button(Game.t("btn.back"), 300, false)
+	close.pressed.connect(panel.queue_free)
+	v.add_child(close)
+	add_child(panel)
+
+
 func _side_safe_rings() -> void:
+	if sec02_attach_offered():
+		side.add_child(_btn(Game.t("pz.attach"), false, _sec02_picker))
 	var r: Array = input["rings"]
 	for i in r.size():
 		var idx: int = i
@@ -500,12 +588,32 @@ func _ring_step(i: int, d: int) -> void:
 
 func _draw_safe_rings() -> void:
 	var w := board.size.x - 20
-	var h := Zone8Snaps.calendar(board, Game.data, level(), Rect2(Vector2(10, 10), Vector2(w * 0.62, 0)))
+	var h := 0.0
+	if sec02_shown("DOC-SEC-CALENDAR"):
+		h = Zone8Snaps.calendar(board, Game.data, level(), Rect2(Vector2(10, 10), Vector2(w * 0.62, 0)))
+	elif level() == "normal":                            # the empty dashed cell: something is missing (rule 29)
+		_dashed(Rect2(Vector2(10, 10), Vector2(w * 0.62, board.size.y * 0.5)))
+		h = board.size.y * 0.5
 	var x2 := 10 + w * 0.65
 	var y := _lines(Vector2(x2, 40), Game.t("doc.sec.schedule.title"), TXT - 6, UiKit.LAMP, board.size.x)
 	for wd in _v.get("schedule", []):
 		y = _lines(Vector2(x2, y), Game.t("doc.sec.schedule." + str(wd)), TXT - 10, UiKit.IVORY, board.size.x)
-	_lines(Vector2(10, h + 40), Game.t("doc.sec.diary.memo"), TXT - 6, Zone8Snaps.VIOLET.lightened(0.4))
+	if sec02_shown("DOC-SEC-DIARY"):
+		_lines(Vector2(10, h + 40), Game.t("doc.sec.diary.memo"), TXT - 6, Zone8Snaps.VIOLET.lightened(0.4))
+	elif level() == "normal":
+		_dashed(Rect2(Vector2(10, h + 24), Vector2(w * 0.62, 90)))
+
+
+func _dashed(r: Rect2) -> void:
+	var dash := 14.0
+	for sd in [[r.position, Vector2(r.end.x, r.position.y)], [Vector2(r.end.x, r.position.y), r.end],
+			[r.end, Vector2(r.position.x, r.end.y)], [Vector2(r.position.x, r.end.y), r.position]]:
+		var a: Vector2 = sd[0]
+		var e: Vector2 = sd[1]
+		var n := int(a.distance_to(e) / dash)
+		for k in range(0, n, 2):
+			board.draw_line(a.lerp(e, float(k) / n), a.lerp(e, float(k + 1) / n), UiKit.BRASS, 2.0)
+	board.draw_string(ThemeDB.fallback_font, r.get_center() - Vector2(8, -10), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, UiKit.BRASS)
 
 
 # ============================================================ MUS-01 «Фонограф без ручки» (6.5)

@@ -65,7 +65,7 @@ strings:
   box.name.drummer:       { ru: "барабанщик", en: "the drummer" }
   box.name.house:         { ru: "домик с часами", en: "the little house with a clock" }
   card.cl_telegram_copy:  { ru: "Копия телеграммы нотариусу, 14 окт.: «ТФ», {telegram_time}, аб. {line_no}", en: "Copy of the telegram to the notary, 14 Oct.: 'PH', {telegram_time}, sub. {line_no}" }
-  card.cl_phone_night:    { ru: "После 21:00 14-го служебной линией звонили один раз", en: "After 21:00 on the 14th, the works line was used once" }
+  card.cl_phone_night:    { ru: "После {meter_time} 14-го служебной линией звонили один раз", en: "After {meter_time} on the 14th, the works line was used once" }
   card.cl_telegram_phone: { ru: "Телеграмму продиктовали по телефону отсюда, в {telegram_time}", en: "The telegram was dictated by telephone from here, at {telegram_time}" }
   card.cl_grimm_letters:  { ru: "Письма «Гримма» с 1927 года: деньги за копии чертежей, рег. № {felix_reg_no}", en: "Letters from Grimm since 1927: money for copies of drawings, Reg. No. {felix_reg_no}" }
   card.cl_tarn_1901:      { ru: "Валик 1901 года: Тарн и «О.» — первые часы с совой", en: "The 1901 cylinder: Tarn and 'O.' — the first owl clock" }
@@ -76,12 +76,13 @@ strings:
   fact.felix.upstairs:    { ru: "После ужина ушёл к себе наверх, в восточное крыло: «бумаги к утру»", en: "After supper went up to his room in the east wing: 'papers for the morning'" }
   fact.martha.night:      { ru: "На ночь запирает парадную, ключ у неё; лампы гасит в одиннадцать", en: "Locks the front door at night and keeps the key; puts the lamps out at eleven" }
   nb.margin.telegram:     { ru: "«Сдал на телеграфе сам». А окно было закрыто.", en: "'Handed it in myself.' Yet the counter was shut." }
+  nb.margin.safe_letters: { ru: "Номер вместо имени. Где я его ещё увижу?", en: "A number instead of a name. Where else will I see it?" }
   snap.midnight_poses:    { ru: "Позы «Полночи»", en: "Midnight's poses" }
   snap.mus_1893:          { ru: "Валик года рождения В.", en: "The cylinder from V.'s birth year" }
   nb.casepage.zone8:      { ru: "16 октября, вечер. «Полночь» отдала пластину к двери секретаря. Телеграмму нотариусу продиктовали по телефону из его кабинета. Ключ от детской — из пианолы, но в детской темно.", en: "16 October, evening. Midnight gave up the plate for the secretary's door. The telegram to the notary was dictated by telephone from his office. The nursery key came from the pianola, but the nursery is dark." }
   nb.casepage.zone8.safe: { ru: "В сейфе — письма до востребования с номером вместо имени.", en: "In the safe — poste restante letters with a number instead of a name." }
   nb.clue.cl_phone_night.where: { ru: "Кабинет секретаря, телефон; кухня, книга Марты", en: "The secretary's office, the telephone; the kitchen, Martha's book" }
-  nb.clue.cl_phone_night.seen: { ru: "В 21:00 счётчик стоял на одном числе, сейчас — на следующем.", en: "At 21:00 the meter stood at one number; now it shows the next." }
+  nb.clue.cl_phone_night.seen: { ru: "В {meter_time} счётчик стоял на одном числе, сейчас — на следующем.", en: "At {meter_time} the meter stood at one number; now it shows the next." }
   nb.clue.cl_phone_night.thought: { ru: "Ночью кто-то звонил со служебной линии. Один раз.", en: "Someone used the works line that night. Once." }
   nb.clue.cl_telegram_phone.where: { ru: "Кабинет секретаря и справочник в библиотеке", en: "The secretary's office and the directory in the library" }
   nb.clue.cl_telegram_phone.seen: { ru: "«ТФ» — по телефону. Номер на копии — номер этого аппарата. Окно телеграфа закрыто раньше.", en: "'PH' — by telephone. The number on the copy is this telephone's. The counter had shut earlier." }
@@ -100,7 +101,7 @@ strings:
   goal.g31.hard:          { ru: "Куда подходит пластина?", en: "Where does the plate fit?" }
   goal.g32:               { ru: "Кабинет секретаря", en: "The secretary's office" }
   goal.g32.where:         { ru: "Кабинет секретаря — за смежной дверью", en: "The secretary's office — through the connecting door" }
-  goal.g32.hard:          { ru: "Что было в ночь на пятнадцатое в кабинете секретаря?", en: "What happened in the secretary's office on the night of the fourteenth?" }
+  goal.g32.hard:          { ru: "Как на самом деле ушла телеграмма нотариусу?", en: "How was the telegram to the notary really sent?" }
   goal.g32.safe:          { ru: "Сейф секретаря", en: "The secretary's safe" }
   goal.g33:               { ru: "Песенка для В.", en: "The song for V." }
   goal.g33.where:         { ru: "Пианола и шкатулки — в салоне", en: "The pianola and the music boxes — in the music room" }
@@ -148,7 +149,7 @@ strings:
   pz.sec03.row1:          { ru: "Отметка «ТФ» значит: …", en: "The mark 'PH' means: …" }
   pz.sec03.row2:          { ru: "Принята в …", en: "Received at …" }
   pz.sec03.row3:          { ru: "С аппарата: …", en: "From the telephone: …" }
-  pz.sec03.row4:          { ru: "После 21:00 14-го со служебной линии звонили: …", en: "After 21:00 on the 14th, the works line was used: …" }
+  pz.sec03.row4:          { ru: "После {meter_time} 14-го со служебной линии звонили: …", en: "After {meter_time} on the 14th, the works line was used: …" }
   pz.sec03.row5:          { ru: "Окно телеграфа в городе закрыто с …", en: "The town telegraph counter is shut from …" }
   pz.sec03.rowv:          { ru: "Значит: …", en: "So: …" }
   chip.sec03.phone:       { ru: "принято по телефону", en: "taken by telephone" }

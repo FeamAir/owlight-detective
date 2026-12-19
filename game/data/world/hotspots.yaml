@@ -1581,13 +1581,13 @@ hotspots:
   #   render_panos.sh перепишет их по pano_anchors.yaml. До рендера — предупреждения data_build (tools/zone8_data.py).
   - id: HS-SEC-DESK                      # стол под окном: настольный календарь (октябрь 1931), ежедневник Феликса, лампа
     vp: VP-SEC-1
-    pos: { yaw: 0, pitch: -16, size_deg: 27 }
+    pos: { yaw: 358.6, pitch: -12.3, size_deg: 25.7 }
     action: { kind: document, doc: DOC-SEC-CALENDAR }
     on_first: { line: DLG-SEC-010, lines_by_level: { normal: [DLG-SEC-010B], hard: [DLG-SEC-010B] }, lines: [DLG-SEC-011],
                 give: [DOC-SEC-DIARY] }   # памятка о сейфе — на обороте обложки ежедневника
   - id: HS-SEC-BASKET                    # корзина для бумаг: сверху мятый лист копирки (SEC-01)
     vp: VP-SEC-1
-    pos: { yaw: 34, pitch: -31, size_deg: 14 }
+    pos: { yaw: 33.7, pitch: -27.6, size_deg: 12.4 }
     min_touch_dp: 56
     action:
       kind: puzzle
@@ -1599,12 +1599,12 @@ hotspots:
     on_first: { line: DLG-SEC-020 }
   - id: HS-SEC-SCHEDULE                  # расписание недели Феликса в рамке, его фиолетовые чернила
     vp: VP-SEC-1
-    pos: { yaw: 94, pitch: 0, size_deg: 14 }
+    pos: { yaw: 98.2, pitch: 0.7, size_deg: 14.1 }
     action: { kind: document, doc: DOC-SEC-SCHEDULE }
     on_first: { line: DLG-SEC-012 }
   - id: HS-SEC-SAFE                      # стальной сейф на тумбе: кольца с днями 1–31 (SEC-02, Ф-IV-1)
     vp: VP-SEC-1
-    pos: { yaw: 166, pitch: -12, size_deg: 14 }
+    pos: { yaw: 162.8, pitch: -8.4, size_deg: 13.9 }
     action:
       kind: puzzle
       puzzle: PZ-SEC-02
@@ -1615,12 +1615,12 @@ hotspots:
     on_first: { line: DLG-SEC-040, line_if: { when: solved.PZ-ARCH-04, line: DLG-SEC-040-B } }
   - id: HS-SEC-CORRDOOR                  # дверь в коридор (П27): заперта, ключ у Феликса
     vp: VP-SEC-1
-    pos: { yaw: 204, pitch: -4, size_deg: 14 }
+    pos: { yaw: 202.8, pitch: -8.1, size_deg: 17.7 }
     badge: keyhole
     action: { kind: line, line: DLG-SEC-060 }
   - id: HS-SEC-PHONE                     # настенный телефон служебной линии: табличка с номером, окошко счётчика
     vp: VP-SEC-1
-    pos: { yaw: 306, pitch: -1, size_deg: 14 }
+    pos: { yaw: 305.2, pitch: -0.5, size_deg: 14.2 }
     action:
       kind: line
       line: DLG-SEC-031                  # источников ещё нет (копия, справочник, книга Марты)
@@ -1634,7 +1634,7 @@ hotspots:
     on_first: { line: DLG-SEC-030 }      # осмотр: номер на табличке, счётчик (seen.hs.HS-SEC-PHONE — источник SEC-03)
   - id: HS-MUS-PHONO                     # фонограф на шкафу-барабане: рукоять (MUS-01), затем селектор года (MUS-02)
     vp: VP-MUS-1
-    pos: { yaw: 0, pitch: -7, size_deg: 17 }
+    pos: { yaw: 0, pitch: -12.4, size_deg: 18 }
     action:
       kind: puzzle
       puzzle: PZ-MUS-01
@@ -1648,7 +1648,7 @@ hotspots:
     on_first: { line: DLG-MUS-010 }      # «Рукояти нет — та, что у меня, отсюда» (v0.2: один раз, сразу к рукояти)
   - id: HS-MUS-PIANOLA                   # пианола: ролик с вырезанными фразами, клавиши-молоточки, ящичек (MUS-03)
     vp: VP-MUS-1
-    pos: { yaw: 83, pitch: -19, size_deg: 34 }
+    pos: { yaw: 80.7, pitch: -20.7, size_deg: 37 }
     action:
       kind: line
       line: DLG-MUS-040                  # до порядка Тарна: ролик рваный
@@ -1662,7 +1662,7 @@ hotspots:
         puzzle: PZ-MUS-03
   - id: HS-MUS-BOXES                     # витрина: шкатулки с фигурками, латунная табличка Тарна (DOC-MUS-PLATE)
     vp: VP-MUS-1
-    pos: { yaw: 275, pitch: -9, size_deg: 22 }
+    pos: { yaw: 275.5, pitch: -9.5, size_deg: 23.7 }
     # каркас: шкатулки перевёрнуты и заведены за один осмотр — донца (фразы) идут в документ витрины рядом с
     #   табличкой (Zone8.doc_text mus_boxes); домик играет мелодию часов холла → CL-BOX-CLOCK (LL-3)
     action:

@@ -234,6 +234,32 @@ func _tap_board(scr: Node, pos: Vector2) -> void:
 
 
 ## A screen already open (or opened here): its layout, one typical mistake, then the answer; the reward and the card.
+## Decision 73 (rule 29 / C.4): the calendar and the memo beside the safe — easy at once; normal after «Приложить из
+## блокнота» (only the matching ones offered); hard after a pick among everything found (a wrong one — «Не то»).
+func _safe_sources(scr: Node) -> void:
+	var srcs: Array = scr.SEC02_SOURCES
+	if _lvl == "easy":
+		_expect(srcs.all(func(id: String) -> bool: return scr.sec02_shown(id)) and not scr.sec02_attach_offered(),
+			"SEC-02 easy: the calendar and the memo beside the rings at once")
+		return
+	_expect(not srcs.any(func(id: String) -> bool: return scr.sec02_shown(id)) and scr.sec02_attach_offered(),
+		"SEC-02 %s: nothing beside the rings before «Приложить»" % _lvl)
+	await _shot("PZ-SEC-02_before_attach")
+	var cands: Array = scr.sec02_candidates()
+	if _lvl == "normal":
+		_expect(cands.all(func(id: String) -> bool: return id in srcs), "SEC-02 normal: only the matching sources offered")
+	else:
+		var wrong: Array = cands.filter(func(id: String) -> bool: return not (id in srcs))
+		_expect(not wrong.is_empty(), "SEC-02 hard: the picker holds everything found")
+		if not wrong.is_empty():
+			_expect(not scr.sec02_attach(str(wrong[0])) and scr.card_visible(), "SEC-02 hard: a wrong pick — «Не то»")
+			await _frames(2)
+	for id in srcs:
+		_expect(scr.sec02_attach(str(id)) and scr.sec02_shown(str(id)), "SEC-02 %s: %s attached and shown" % [_lvl, id])
+	_expect(not scr.sec02_attach_offered(), "SEC-02 %s: «Приложить» gone when both are beside the rings" % _lvl)
+	await _frames(2)
+
+
 func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	var scr: Node = _screen(ex, pz)
 	if scr == null:
@@ -253,6 +279,8 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 			await create_timer(0.05).timeout
 		_expect(_g.state.snapshots.has("SNAP-MIDNIGHT-POSES") and _heard("DLG-STUDY-Z8-005"),
 			"STUDY-05: the poses read to the end, the sketch in the notebook, the lid's engraving")
+	if pz == "PZ-SEC-02":
+		await _safe_sources(scr)
 	var m: Variant = Zone8Puzzles.mistake(_g.data, pz, _lvl)
 	if mistake and m != null:
 		var errs := int(_g.state.stats_for(pz)["errors"])

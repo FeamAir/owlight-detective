@@ -913,6 +913,10 @@ viewpoints:
         yaw: 286.1
         pitch: -24.2
         size_deg: 18.0
+      exit:VP-LIV-1>VP-MUS-1:
+        yaw: 125.7
+        pitch: -24.2
+        size_deg: 18.0
       HS-POKER-AGAIN:
         yaw: 191.9
         pitch: -32.7
@@ -977,6 +981,49 @@ viewpoints:
         yaw: 280.3
         pitch: 0.5
         size_deg: 14.3
+  VP-MUS-1:
+    heading: 0.0
+    interior: true
+    map:
+      u: 0.5243
+      v: 0.0283
+    anchors:
+      HS-MUS-BOXES:
+        yaw: 275.5
+        pitch: -9.5
+        size_deg: 23.7
+      HS-MUS-PHONO:
+        yaw: 0.0
+        pitch: -12.4
+        size_deg: 18.0
+      HS-MUS-PIANOLA:
+        yaw: 80.7
+        pitch: -20.7
+        size_deg: 37.0
+      exit:VP-MUS-1>VP-LIV-1:
+        yaw: 181.0
+        pitch: -24.0
+        size_deg: 20.7
+      mus_box_mark:
+        yaw: 352.0
+        pitch: -9.1
+        size_deg: 2.8
+      mus_cyl_label:
+        yaw: 2.6
+        pitch: -7.6
+        size_deg: 2.3
+      mus_roll_window:
+        yaw: 80.7
+        pitch: -14.8
+        size_deg: 17.7
+      mus_speed_scale:
+        yaw: 5.2
+        pitch: -10.2
+        size_deg: 2.3
+    floor:
+      page: f1
+      u: 0.1214
+      v: 0.0918
   VP-PATH-1:
     heading: 238.0
     interior: false
@@ -1031,6 +1078,61 @@ viewpoints:
         yaw: 3.8
         pitch: -17.2
         size_deg: 9.6
+  VP-SEC-1:
+    heading: 41.0
+    interior: true
+    map:
+      u: 0.8889
+      v: 0.2547
+    anchors:
+      HS-SEC-BASKET:
+        yaw: 33.7
+        pitch: -27.6
+        size_deg: 12.4
+      HS-SEC-CORRDOOR:
+        yaw: 202.8
+        pitch: -8.1
+        size_deg: 17.7
+      HS-SEC-DESK:
+        yaw: 358.6
+        pitch: -12.3
+        size_deg: 25.7
+      HS-SEC-PHONE:
+        yaw: 305.2
+        pitch: -0.5
+        size_deg: 14.2
+      HS-SEC-SAFE:
+        yaw: 162.8
+        pitch: -8.4
+        size_deg: 13.9
+      HS-SEC-SCHEDULE:
+        yaw: 98.2
+        pitch: 0.7
+        size_deg: 14.1
+      exit:VP-SEC-1>VP-STUDY-1:
+        yaw: 124.1
+        pitch: -24.2
+        size_deg: 18.0
+      sec_cal_grid:
+        yaw: 356.1
+        pitch: -11.2
+        size_deg: 4.4
+      sec_phone_meter:
+        yaw: 305.3
+        pitch: -2.4
+        size_deg: 1.0
+      sec_phone_plate:
+        yaw: 305.3
+        pitch: -1.6
+        size_deg: 1.4
+      sec_safe_rings:
+        yaw: 162.8
+        pitch: -7.7
+        size_deg: 4.8
+    floor:
+      page: f1
+      u: 0.8714
+      v: 0.5816
   VP-SHED-1:
     heading: 60.0
     interior: true
@@ -1143,6 +1245,10 @@ viewpoints:
         size_deg: 31.4
       exit:VP-STUDY-1>VP-CORR-1:
         yaw: 245.0
+        pitch: -24.2
+        size_deg: 18.0
+      exit:VP-STUDY-1>VP-SEC-1:
+        yaw: 295.0
         pitch: -24.2
         size_deg: 18.0
       exit:VP-STUDY-1>VP-STUDY-2:

@@ -147,7 +147,7 @@ viewpoints:
       - { to: VP-STUDY-2, yaw: 34, pitch: -24, icon: door, label_key: exit.to_alcove }
       # zone 8 (slice-08-spec 4.3, 6.1): the adjoining door (HS-STUDY-ADJDOOR until zone 8) — the key plate goes into
       #   its flat keyhole (GT-P26, the plate stays: consumed_by, layer secdoor_open); without it — the zone-2 lines
-      - { to: VP-SEC-1, yaw: 295.5, pitch: -24, icon: door, label_key: exit.to_secretary, gate: GT-P26,
+      - { to: VP-SEC-1, yaw: 295, pitch: -24.2, icon: door, label_key: exit.to_secretary, gate: GT-P26,
           only_if: { flag: ev.EV-ZONE8-ENTER }, first_use_line: DLG-STUDY-Z8-020,
           on_locked: { line: DLG-STUDY-011, lines: [DLG-STUDY-011B, DLG-STUDY-011C] } }
     # spec v2.1-B.1, запасной вариант (VP-STUDY-2 в арке алькова, 15.1/−49.45): стол, «Полночь», шкаф и смежная
@@ -171,7 +171,7 @@ viewpoints:
     exits:
       - { to: VP-HALL-1, yaw: 286.1, pitch: -24.2, icon: door, label_key: exit.to_hall }
       # zone 8 (slice-08-spec 4.3): the double door of the music room is no longer a boundary (GT-P17)
-      - { to: VP-MUS-1, yaw: 121.5, pitch: -24, icon: door, label_key: exit.to_salon, gate: GT-P17, only_if: { flag: ev.EV-ZONE8-ENTER },
+      - { to: VP-MUS-1, yaw: 125.7, pitch: -24.2, icon: door, label_key: exit.to_salon, gate: GT-P17, only_if: { flag: ev.EV-ZONE8-ENTER },
           first_use_line: DLG-LIV-Z8-SALON }
     # spec v2.1-B.1/B.5: одна точка на гостиную; альбом, рамка, салон, оранжерея — с VP-LIV-2 (убрана) сюда
     hotspots: [HS-LIV-FIREPLACE, HS-LIV-BOX, HS-LIV-MIRROR, HS-LIV-POKER, HS-LIV-BELLCORD,
@@ -407,7 +407,7 @@ viewpoints:
     interior: true
     first_entry_lines: [DLG-SEC-001, DLG-SEC-002, DLG-SEC-003, DLG-SEC-004]   # 002 — Клара зажигает лампу (4.2 v0.2)
     exits:
-      - { to: VP-STUDY-1, yaw: 124, pitch: -24, icon: door, label_key: exit.to_study_from_sec }
+      - { to: VP-STUDY-1, yaw: 124.1, pitch: -24.2, icon: door, label_key: exit.to_study_from_sec }
     hotspots: [HS-SEC-DESK, HS-SEC-BASKET, HS-SEC-SCHEDULE, HS-SEC-SAFE, HS-SEC-CORRDOOR, HS-SEC-PHONE]
   - id: VP-MUS-1
     location: LOC-SALON
@@ -416,5 +416,5 @@ viewpoints:
     interior: true
     first_entry_lines: [DLG-MUS-001, DLG-MUS-002, DLG-MUS-003, DLG-MUS-004]
     exits:
-      - { to: VP-LIV-1, yaw: 180, pitch: -24, icon: door, label_key: exit.to_living }
+      - { to: VP-LIV-1, yaw: 181, pitch: -24, icon: door, label_key: exit.to_living, bend: true }
     hotspots: [HS-MUS-PHONO, HS-MUS-PIANOLA, HS-MUS-BOXES]
