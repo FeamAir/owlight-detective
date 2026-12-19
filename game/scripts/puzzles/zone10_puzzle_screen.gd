@@ -694,10 +694,18 @@ func _side_tracings() -> void:
 	for t in Zone10Puzzles.boil03_tracings(_v, level()):
 		var k := str(t)
 		var mark := "✓ " if _snapped(k) else ""
-		var items: Array = [_btn(mark + _tracing_icon(k), _sel == k, func() -> void: select_tracing(k), 200)]
+		var items: Array = [_btn(mark + _tracing_icon(k) + "  ××—×", _sel == k, func() -> void: select_tracing(k), 200)]
 		if level() != "easy":
 			items.append(_btn("↻ %d°" % int(input["rot"].get(k, 0)), false, func() -> void: turn_tracing(k), 150))
 		side.add_child(_row(items))
+
+
+## A cross of BOIL-03: single «×», or double «××» (the first of each pair — on the tracing and on the scheme alike).
+func _cross_mark(c: Vector2, s: float, double: bool, col: Color) -> void:
+	var offs: Array = [Vector2(-s * 0.35, 0), Vector2(s * 0.35, 0)] if double else [Vector2.ZERO]
+	for o: Vector2 in offs:
+		board.draw_line(c + o - Vector2(s, s) * 0.7, c + o + Vector2(s, s) * 0.7, col, 2.0)
+		board.draw_line(c + o - Vector2(s, -s) * 0.7, c + o + Vector2(s, -s) * 0.7, col, 2.0)
 
 
 ## The tracings are signed by little pictures (class A): the house, the ladder (the passages), the tower, the pipe.
@@ -724,14 +732,11 @@ func _draw_tracings() -> void:
 		var o: Dictionary = _v.get("outlets", {})
 		for h in Zone10Puzzles._ints(o.get("house", [])):
 			board.draw_line(Vector2(srect.position.x + 30, srect.get_center().y), Zone10Snaps.outlet_pos(srect, h), PLAN_INK, 2.0)
-	# the crosses: the first of a pair double, the second single; hard — the shape of the pair
+	# the crosses: the first of a pair double, the second single (every level, v0.4 6.4); hard — the shape of the pair
 	for c in Zone10Puzzles.boil03_scheme(_v, level()):
 		var p2 := _scheme_pos(c["at"])
 		var s := cs * 0.22
-		board.draw_line(p2 - Vector2(s, s), p2 + Vector2(s, s), UiKit.INK, 2.0)
-		board.draw_line(p2 - Vector2(s, -s), p2 + Vector2(s, -s), UiKit.INK, 2.0)
-		if bool(c["first"]):
-			board.draw_arc(p2, s * 1.4, 0, TAU, 20, UiKit.INK, 1.5)
+		_cross_mark(p2, s, bool(c["first"]), UiKit.INK)
 		if level() == "hard":
 			_txt(p2 + Vector2(s, -s), str(SHAPES.get(str(c["shape"]), "")), TXT - 12, UiKit.INK)
 	# the tracings laid: their two crosses and the line to their outlet once snapped
@@ -745,8 +750,8 @@ func _draw_tracings() -> void:
 		var b := a + Zone10Puzzles._rot_vec(Zone10Puzzles.boil03_vec(_v, k), int(input["rot"].get(k, 0)))
 		var col := Color(0.2, 0.35, 0.7, 0.8) if _snapped(k) else Color(0.5, 0.5, 0.6, 0.6)
 		board.draw_line(_scheme_pos(a), _scheme_pos(b), col, 3.0)
-		board.draw_circle(_scheme_pos(a), cs * 0.18, col)
-		board.draw_circle(_scheme_pos(b), cs * 0.12, col)
+		_cross_mark(_scheme_pos(a), cs * 0.3, true, col)            # the tracing's own crosses: double, then single
+		_cross_mark(_scheme_pos(b), cs * 0.3, false, col)
 		_txt(_scheme_pos(a) + Vector2(-8, -cs * 0.3), _tracing_icon(k), TXT - 8, col)
 		if _snapped(k):
 			var outs: Array = []
@@ -1053,6 +1058,15 @@ func bil03_pool() -> Array:
 		return out
 	var all: Array = Game.state.clues.duplicate()
 	all.sort()
+	if level() == "hard":
+		# v0.4 6.10: on hard «из всего найденного вперемешку» — mixed, but the same order every time it opens
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(",".join(all))
+		for i in range(all.size() - 1, 0, -1):
+			var j := rng.randi_range(0, i)
+			var t: Variant = all[i]
+			all[i] = all[j]
+			all[j] = t
 	return all
 
 

@@ -1845,7 +1845,7 @@ hotspots:
   #   от R2 (вопрос ЛД / программисту 2)
   - id: HS-CEL-WIRE
     vp: VP-CEL-1
-    pos: { yaw: 20, pitch: 12, size_deg: 8 }
+    pos: { yaw: 48, pitch: 8, size_deg: 10 }   # spec v0.4 5.1: ввод в стену (−12,0; −62,5), h 2,4; азимут ~318° (+90 — как у соседей)
     action: { kind: line, line: DLG-CEL-020 }
   # --- котельная (5.2)
   - id: HS-BOIL-PANEL                    # щит передач под стеклянной дверцей, сбоку кожух (BOIL-01; F6)

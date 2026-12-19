@@ -87,7 +87,7 @@ clues:                                   # карточки «Улики», те
   - { id: CL-TWO-LEAKS,      text: card.cl_two_leaks,      source: PZ-BOUD-03 }
   - { id: CL-CASE04,         text: card.cl_case04,         source: PZ-CASE-04 }
   # --- зона 10 (slice-10-spec v0.3, 8.1; тексты 7). {route_valve} / {route_tower} / {felix_back_time} — values
-  #   (Zone10.text_params). CL-GAUGES-OK (8.1, «служебная») не заводится: CEL-05 ждёт solved.PZ-CEL-04.
+  #   (Zone10.text_params). CL-GAUGES-OK убрана из spec (v0.4): CEL-05 ждёт solved.PZ-CEL-04.
   - { id: CL-FRAG-STOLEN,  text: card.cl_frag_stolen,  source: EV-ZONE10-ENTER }
   - { id: CL-BREAD,        text: card.cl_bread,        source: EV-ZONE10-ENTER }
   - { id: CL-LAUNDRY,      text: card.cl_laundry,      source: EV-ZONE10-ENTER, evidence_no: 8 }

@@ -601,8 +601,38 @@ def boil03_placements(v: dict, lvl: str, tracing: str) -> list[tuple]:
     return out
 
 
+def boil03_fits(v: dict, lvl: str, tracing: str) -> list[tuple]:
+    """11.2 п. 6 (v0.4): where `tracing` would lie at any of the four turns — the double first cross on a double
+    (first) cross of the scheme, the single on a single; on hard the shapes too. The double cross is drawn on the
+    tracing and on the scheme on every level, so the turns are checked on easy too (only the engine forbids them)."""
+    cr = v.get("crosses") or {}
+    me = cr.get(tracing) or {}
+    d = tuple(int(x) for x in me.get("d") or (
+        (int(me["at"][1][0]) - int(me["at"][0][0]), int(me["at"][1][1]) - int(me["at"][0][1])) if me.get("at") else (0, 0)))
+    out = []
+    pairs = [(n, c) for n, c in cr.items() if c.get("at") and (n in BOIL03_TRACINGS[lvl] or n == "house")]
+    for n1, c1 in pairs:
+        p = tuple(int(x) for x in c1["at"][0])
+        for n2, c2 in pairs:
+            q = tuple(int(x) for x in c2["at"][1])
+            for r in (0, 90, 180, 270):
+                if (q[0] - p[0], q[1] - p[1]) != _rot_vec(d, r):
+                    continue
+                if lvl == "hard" and not (str(c1.get("shape")) == str(c2.get("shape")) == str(me.get("shape"))):
+                    continue
+                out.append((p, r, n1, n2))
+    return out
+
+
 def boil03_faults(v: dict, lvl: str) -> list[str]:
     out = []
+    for t in BOIL03_TRACINGS[lvl]:
+        fits = boil03_fits(v, lvl, t)
+        if t == "foreign":
+            if fits:
+                out.append(f"11.2 п. 6: the foreign tracing lies on {fits} at some turn")
+        elif [(f[1], f[2], f[3]) for f in fits] != [(0, t, t)]:
+            out.append(f"11.2 п. 6: tracing {t} lies {fits} (must be its own pair at 0° only, double on double)")
     o = v.get("outlets") or {}
     valve, tower = int(o.get("valve", 0)), int(o.get("tower", 0))
     house = [int(x) for x in o.get("house") or []]

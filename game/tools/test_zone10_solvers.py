@@ -117,6 +117,19 @@ class Boil02(unittest.TestCase):
                 g = z10.boil02_generate(seed, lvl, _outlets("test", lvl))
                 self.assertEqual(z10.boil02_faults(g, lvl, _outlets("test", lvl)), [], f"{lvl} seed {seed}")
 
+    def test_straight_section_symmetry(self):
+        # 6.5 п. 6 (v0.4): a straight section at 0 = 2 and 1 = 3 — one position for the solver, both run the steam
+        for prof in PROFILES:
+            for lvl in LEVELS:
+                v = _v(prof, "PZ-BOIL-02", lvl)
+                o = _outlets(prof, lvl)
+                grid = z10.parse_grid(v)
+                self.assertEqual(len(z10.masks_of("I")), 2)
+                ans = {tuple(int(t) for t in k.split(",")): int(r) for k, r in v["answer"].items()}
+                flipped = {k: (r + 2) % 4 if grid[k[1]][k[0]]["kind"] == "I" else r for k, r in ans.items()}
+                self.assertTrue(any(grid[k[1]][k[0]]["kind"] == "I" for k in ans) or lvl == "easy", f"{prof} {lvl}")
+                self.assertTrue(z10.boil02_flow(v, o, flipped)["ok"], f"{prof} {lvl}: the straight ones turned by 180°")
+
     def test_bad_values_caught(self):
         v = _v("test", "PZ-BOIL-02", "normal")
         rows = [r.replace("*", "") for r in v["rows"]]       # nothing fixed: more than one network or too few fixed
@@ -143,6 +156,27 @@ class Boil03(unittest.TestCase):
         v = _v("test", "PZ-BOIL-03", "hard")
         v["crosses"]["foreign"]["d"] = [3, 1]                 # fits the passages' pair
         self.assertTrue(z10.boil03_faults(v, "hard"))
+
+
+class Boil03Turns(unittest.TestCase):
+    """11.2 п. 6 (v0.4): the double first cross — every own tracing lies only on its own pair at 0°, on every level."""
+
+    def test_only_upright(self):
+        for prof in PROFILES:
+            for lvl in LEVELS:
+                v = _v(prof, "PZ-BOIL-03", lvl)
+                for t in z10.BOIL03_TRACINGS[lvl]:
+                    fits = z10.boil03_fits(v, lvl, t)
+                    want = [] if t == "foreign" else [(0, t, t)]
+                    self.assertEqual([(f[1], f[2], f[3]) for f in fits], want, f"{prof} {lvl} {t}")
+
+    def test_bad_pairs_caught(self):
+        v = _v("test", "PZ-BOIL-03", "normal")
+        v["crosses"]["tower"]["at"] = [[2, 6], [7, 6]]          # the house's vector: the tower lies on the house pair too
+        self.assertTrue(z10.boil03_faults(v, "normal"))
+        v = _v("test", "PZ-BOIL-03", "easy")
+        v["crosses"]["tower"]["at"] = [[5, 2], [2, 1]]          # the passages' pair turned 180°: lies on it upside down
+        self.assertTrue(z10.boil03_faults(v, "easy"))
 
 
 class Study06(unittest.TestCase):

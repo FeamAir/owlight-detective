@@ -14,8 +14,8 @@ extends SceneTree
 ##   headless:     godot --headless --path game -s res://tests/smoke_zone10.gd
 ##   screenshots:  xvfb-run -a godot --path game --rendering-driver opengl3 --resolution 1600x720 -s res://tests/smoke_zone10.gd -- --shots=/abs/dir
 
-## Puzzles whose solve has no reaction line in the texts yet (writer: slice-10-texts) — the card's reaction not asked.
-const NO_REACTION := ["PZ-CEL-02", "PZ-BOIL-04", "PZ-CEL-01", "PZ-BIL-03"]
+## Puzzles whose solve card has no reaction (texts v0.2 gave CEL-02, BOIL-04, CEL-01, BIL-03 theirs) — none now.
+const NO_REACTION: Array = []
 
 var shots_dir := ""
 var main: Control

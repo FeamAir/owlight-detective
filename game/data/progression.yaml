@@ -2459,6 +2459,13 @@ nodes:
     nav:
       area: [HINT-NAV-CEL02-A1]
       precise: [HINT-NAV-CEL02-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CEL02-1, tag: clean }
+        - { line: REACT-CEL02-2, tag: story }
+        - { line: REACT-CEL02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
   - id: PZ-CEL-04
     zone: 10
     kind: puzzle
@@ -2470,7 +2477,7 @@ nodes:
     mandatory: true
     loc_class: A
     requires: { all_of: [GT-P24] }
-    unlocks: []                           # затвор свободен (CL-GAUGES-OK spec 8.1 — служебная, без карточки) → CEL-05
+    unlocks: []                           # затвор свободен → CEL-05 ждёт solved.PZ-CEL-04 (spec v0.4: CL-GAUGES-OK убрана)
     logic_line: LOGIC-CEL-04
     feedback_mode: { easy: line_only, normal: line, hard: line }
     feedback_rules: [ { when: reset, easy: null, normal: FB-CEL04-RESET, hard: FB-CEL04-RESET } ]
@@ -2499,7 +2506,7 @@ nodes:
     unlocks: [GT-P31]
     on_solved_line: DLG-CEL-032
     nav:
-      area: [HINT-NAV-CEL05-A1]
+      area: [HINT-NAV-G43-A1, HINT-NAV-CEL05-A1]      # G-43 «Тяжёлая дверь» (тексты v0.2)
       missing: HINT-NAV-CEL05-M-VALVE
   - id: PZ-BOIL-03
     zone: 10
@@ -2517,7 +2524,7 @@ nodes:
     logic_line: LOGIC-BOIL-03
     feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
     nav:
-      area: [HINT-NAV-BOIL03-A1]
+      area: [HINT-NAV-G44-A1, HINT-NAV-BOIL03-A1]     # G-44 «Котельная» (тексты v0.2)
       precise: [HINT-NAV-BOIL03-P1]
     on_solved_flow:
       reactions:
@@ -2605,6 +2612,13 @@ nodes:
     logic_line: LOGIC-BOIL-04
     feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
     nav: { area: [HINT-NAV-BOIL04-A1] }
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BOIL04-1, tag: clean }
+        - { line: REACT-BOIL04-2, tag: story }
+        - { line: REACT-BOIL04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
   # Ф-V-1 «Вход в ходы», ветка «погреб»: мука → сквозняк → рукояти (П33)
   - id: PZ-CEL-01
     zone: 10
@@ -2626,6 +2640,13 @@ nodes:
       area: [HINT-NAV-CEL01-A1]
       precise: [HINT-NAV-CEL01-P1]
       missing: HINT-NAV-CEL01-M-FLOUR
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CEL01-1, tag: clean }
+        - { line: REACT-CEL01-2, tag: story }
+        - { line: REACT-CEL01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
   - id: PZ-CEL-03
     zone: 10
     kind: puzzle
@@ -2675,6 +2696,13 @@ nodes:
     nav:
       area: [HINT-NAV-BIL03-A1]
       precise: [HINT-NAV-BIL03-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-BIL03-1, tag: clean }
+        - { line: REACT-BIL03-2, tag: story }
+        - { line: REACT-BIL03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
   - id: PZ-STUDY-06
     zone: 10
     kind: puzzle

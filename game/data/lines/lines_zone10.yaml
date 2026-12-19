@@ -1024,6 +1024,114 @@ lines:
     text_en: A bookcase I've walked past since the first day.
     audio_ru: null
     audio_en: null
+  - line_id: REACT-CEL02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Крошки, воск, тропа — пол рассказал всё сам.
+    text_en: Crumbs, wax, a path — the floor told me everything itself.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Хлеб из кладовой, свеча, одна и та же дорога. Сколько ночей подряд?
+    text_en: Bread from the pantry, a candle, the same path. How many nights running?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я тыкала в пол наугад. Смотреть надо было, Клара.
+    text_en: I was prodding the floor at random. I should have looked, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL04-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Листы сошлись, как будто их и не жгли.
+    text_en: The sheets came together as if they'd never been burnt.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Книгу из библиотеки сожгли этой ночью. Кому так нужно, чтобы её не нашли?
+    text_en: A library book burnt last night. Who needs so badly for it not to be found?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BOIL04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Газета меня сбила. Штамп, Клара, — ищи штамп.
+    text_en: The newspaper threw me. The stamp, Clara — look for the stamp.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL01-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Одна горсть — и сквозняк сам показал дорогу.
+    text_en: One handful — and the draught showed the way itself.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: За стеллажом тянет, как из трубы. Что там, за кирпичом?
+    text_en: There's a draught behind the rack like a chimney. What's behind the brick?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CEL01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Горсть за горстью — по всем стеллажам. Огонёк фонаря подсказал бы раньше.
+    text_en: Handful after handful — at every rack. The lantern flame would have told me sooner.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BIL03-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Две карточки — и Юлиан перестал играть. Партия за мной. Пока.
+    text_en: Two cards — and Julian stopped playing. My game. For now.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BIL03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Он молчал не о дяде, а о сейфе. А видел больше, чем сказал.
+    text_en: He wasn't keeping quiet about his uncle, but about the safe. And he saw more than he said.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-BIL03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Юлиана не уговоришь — только докажешь. Сначала бумаги.
+    text_en: You can't talk Julian round — only prove it to him. Papers first.
+    audio_ru: null
+    audio_en: null
   - line_id: REACT-STUDY06-3
     speaker_id: CLARA
     emotion: calm
@@ -1056,6 +1164,22 @@ lines:
     status: approved
     text_ru: Дверь погреба на кухне.
     text_en: The cellar door in the kitchen.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G43-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тяжёлая дверь в погребе, у манометров.
+    text_en: The heavy door in the cellar, by the gauges.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G44-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Котельная — за дверью погреба.
+    text_en: The boiler room — through the cellar door.
     audio_ru: null
     audio_en: null
   - line_id: HINT-NAV-CEL02-A1

@@ -75,6 +75,21 @@ func test_boil02_flow_and_start() -> void:
 			check(not Array(f["steam"]).is_empty(), "%s %s: the steam runs (%s)" % [prof, lvl, f]))
 
 
+func test_boil02_straight_sections_symmetric() -> void:
+	# v0.4 6.5 п. 6: a straight section at 0 = 2 and 1 = 3 — «Пустить пар» takes either
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-BOIL-02", lvl)
+			var o := Zone10Puzzles.outlets(data, lvl)
+			var ans := Zone10Puzzles.boil02_solution(v)
+			var g: Array = Zone10Puzzles.boil02_grid(v)
+			for k in ans.keys():
+				var xy: PackedStringArray = str(k).split(",")
+				if str(g[int(xy[1])][int(xy[0])]["kind"]) == "I":
+					ans[k] = (int(ans[k]) + 2) % 4
+			check(Zone10Puzzles.boil02_check(v, o, ans)["ok"], "%s %s: the straight ones turned by 180° still run" % [prof, lvl]))
+
+
 func test_boil03_tracings_snap_once() -> void:
 	_profiles(func(prof: String) -> void:
 		for lvl in LEVELS:
