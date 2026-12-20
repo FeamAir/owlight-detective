@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pocketsphinx import Decoder  # pip install pocketsphinx (модель en-us внутри пакета)
 which = sys.argv[1]
-m = importlib.import_module({"v02": "v02_build", "p3": "p3_build", "v03": "v03_build", "v03b": "v03b_build"}[which])
+m = importlib.import_module({"v02": "v02_build", "p3": "p3_build", "v03": "v03_build", "v03b": "v03b_build", "v03c1": "v03c1_build", "v03c2": "v03c2_build"}[which])
 vos = m.vo_tracks()
 seg, total = m.plan(vos)
 SR = m.SR
@@ -20,7 +20,7 @@ raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp4), "-vn", "-ac", "1"
                      capture_output=True, check=True).stdout
 def norm(s):
     s = s.replace("’", "'").replace("“", "").replace("”", "")
-    s = re.sub(r"\b30\b", "thirty", s); s = re.sub(r"\b4\b", "four", s)
+    s = re.sub(r"\b30\b", "thirty", s); s = re.sub(r"\b4\b", "four", s); s = re.sub(r"\b5\b", "five", s)
     return re.findall(r"[a-z']+", s.lower())
 def window(a, b):
     return raw[int(a * 16000) * 2:int(b * 16000) * 2]

@@ -62,3 +62,7 @@ date,clip,line,chars_sent,credits_header,model,seed,file,text
 2026-12-18,v03b-tea,12,35,15,eleven_v3,1930,vo12_8f27d30b.mp3,[dryly] All five point to one. Who?
 2026-12-18,v03b-tea,8,31,14,eleven_v3,1931,vo08_af0413c2.mp3,A: I never left the card table.
 2026-12-18,v03b-tea,8,31,14,eleven_v3,1932,vo08_acd54fa3.mp3,A: I never left the card table.
+2026-12-20,v03c1-saw-thief,1,64,28,eleven_v3,1930,vo01_61339b1b.mp3,[softly] I came in three minutes later. You saw more than I did.
+2026-12-20,v03c1-saw-thief,2,10,4,eleven_v3,1930,vo02_573e5cbf.mp3,Which one?
+2026-12-20,v03c2-pause-5,1,34,15,eleven_v3,1930,vo01_c55a96e4.mp3,Pause. The thief left five traces.
+2026-12-20,v03c2-pause-5,2,10,4,eleven_v3,1930,vo02_573e5cbf.mp3,Which one?
