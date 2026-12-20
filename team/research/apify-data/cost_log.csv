@@ -7,3 +7,7 @@ step,date_utc,actor,input,items,price_per_item_usd,cost_usd,cumulative_usd,note
 6,2026-12-13 01:58,clockworks/tiktok-profile-scraper,5 profiles x100,446,0.003,1.338,2.289,main profile run
 7,2026-12-13 02:00,clockworks/tiktok-profile-scraper,2 profiles x80,160,0.003,0.480,2.769,replacement for off-topic account
 8,2026-12-13 02:01,clockworks/tiktok-hashtag-scraper,#mystery x100,100,0.003,0.300,3.069,#whoslying was weak
+9,2026-12-20 06:14,clockworks/tiktok-hashtag-scraper,#findthedifference test (subtitles if present),5,0.003,0.015,0.015,NEW CYCLE from 18.12; test OK; subtitles add-on not charged (TikTok-provided only)
+10,2026-12-20 06:15,clockworks/tiktok-hashtag-scraper,8 hashtags x60 (findthedifference spotthedifference canyoufindit hiddenobject whodunit mysterytok detectivegame spotit),481,0.003,1.443,1.458,main run; 173 TikTok subtitles downloaded at no extra charge
+11,2026-12-20 06:17,clockworks/tiktok-comments-scraper,comments test 1 video x5 (text+likes only kept),5,0.00125,0.006,1.464,test OK
+12,2026-12-20 06:19,clockworks/tiktok-comments-scraper,16 top puzzle videos x60 top-level comments (only text+likes kept; no usernames),937,0.00125,1.171,2.635,main comments run

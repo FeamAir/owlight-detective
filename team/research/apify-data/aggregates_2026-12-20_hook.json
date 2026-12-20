@@ -1,0 +1,458 @@
+{
+ "source": "clockworks/tiktok-hashtag-scraper, 2026-12-20, 8 hashtags x60 (481 rows, 450 unique)",
+ "puzzle_definition": "caption asks viewer to find/spot/solve; excludes game ads, film/book recs, songs; views>=1000",
+ "per_hashtag": {
+  "findthedifference": {
+   "n": 60,
+   "median_views": 132400,
+   "median_comments_per_1k": 0.76,
+   "median_saves_per_1k": 0.77,
+   "median_shares_per_1k": 0.28,
+   "median_views_per_follower": 24.43
+  },
+  "canyoufindit": {
+   "n": 58,
+   "median_views": 354800,
+   "median_comments_per_1k": 1.27,
+   "median_saves_per_1k": 1.87,
+   "median_shares_per_1k": 0.7,
+   "median_views_per_follower": 13.63
+  },
+  "mysterytok": {
+   "n": 60,
+   "median_views": 140900,
+   "median_comments_per_1k": 0.45,
+   "median_saves_per_1k": 4.41,
+   "median_shares_per_1k": 1.26,
+   "median_views_per_follower": 4.32
+  },
+  "spotthedifference": {
+   "n": 38,
+   "median_views": 86100,
+   "median_comments_per_1k": 0.65,
+   "median_saves_per_1k": 0.92,
+   "median_shares_per_1k": 0.41,
+   "median_views_per_follower": 31.83
+  },
+  "detectivegame": {
+   "n": 60,
+   "median_views": 7988,
+   "median_comments_per_1k": 1.01,
+   "median_saves_per_1k": 14.37,
+   "median_shares_per_1k": 2.62,
+   "median_views_per_follower": 19.96
+  },
+  "hiddenobject": {
+   "n": 57,
+   "median_views": 2271,
+   "median_comments_per_1k": 0.8,
+   "median_saves_per_1k": 1.26,
+   "median_shares_per_1k": 0.71,
+   "median_views_per_follower": 11.99
+  },
+  "spotit": {
+   "n": 56,
+   "median_views": 49600,
+   "median_comments_per_1k": 0.37,
+   "median_saves_per_1k": 3.76,
+   "median_shares_per_1k": 1.71,
+   "median_views_per_follower": 3.33
+  },
+  "whodunit": {
+   "n": 61,
+   "median_views": 25500,
+   "median_comments_per_1k": 1.0,
+   "median_saves_per_1k": 11.98,
+   "median_shares_per_1k": 4.02,
+   "median_views_per_follower": 1.98
+  }
+ },
+ "puzzle_features": {
+  "number_of_targets": {
+   "with": {
+    "n": 40,
+    "median_views": 166350,
+    "median_comments_per_1k": 0.63,
+    "median_saves_per_1k": 0.87,
+    "median_shares_per_1k": 0.41,
+    "median_views_per_follower": 31.7
+   },
+   "without": {
+    "n": 167,
+    "median_views": 130300,
+    "median_comments_per_1k": 0.85,
+    "median_saves_per_1k": 1.81,
+    "median_shares_per_1k": 0.8,
+    "median_views_per_follower": 13.49
+   }
+  },
+  "percent_ego": {
+   "with": {
+    "n": 14,
+    "median_views": 72050,
+    "median_comments_per_1k": 1.05,
+    "median_saves_per_1k": 1.42,
+    "median_shares_per_1k": 0.73,
+    "median_views_per_follower": 37.92
+   },
+   "without": {
+    "n": 193,
+    "median_views": 143100,
+    "median_comments_per_1k": 0.82,
+    "median_saves_per_1k": 1.51,
+    "median_shares_per_1k": 0.75,
+    "median_views_per_follower": 13.74
+   }
+  },
+  "timer_in_caption": {
+   "with": {
+    "n": 18,
+    "median_views": 45350,
+    "median_comments_per_1k": 1.64,
+    "median_saves_per_1k": 1.62,
+    "median_shares_per_1k": 0.62,
+    "median_views_per_follower": 60.65
+   },
+   "without": {
+    "n": 189,
+    "median_views": 164300,
+    "median_comments_per_1k": 0.79,
+    "median_saves_per_1k": 1.51,
+    "median_shares_per_1k": 0.75,
+    "median_views_per_follower": 15.5
+   }
+  },
+  "comment_cta": {
+   "with": {
+    "n": 31,
+    "median_views": 48300,
+    "median_comments_per_1k": 1.6,
+    "median_saves_per_1k": 1.33,
+    "median_shares_per_1k": 0.41,
+    "median_views_per_follower": 38.42
+   },
+   "without": {
+    "n": 176,
+    "median_views": 194400,
+    "median_comments_per_1k": 0.77,
+    "median_saves_per_1k": 1.53,
+    "median_shares_per_1k": 0.78,
+    "median_views_per_follower": 11.64
+   }
+  },
+  "no_spoiler_cta": {
+   "with": {
+    "n": 7,
+    "median_views": 35600,
+    "median_comments_per_1k": 1.6,
+    "median_saves_per_1k": 2.88,
+    "median_shares_per_1k": 0.41,
+    "median_views_per_follower": 56.22
+   },
+   "without": {
+    "n": 200,
+    "median_views": 146650,
+    "median_comments_per_1k": 0.8,
+    "median_saves_per_1k": 1.5,
+    "median_shares_per_1k": 0.75,
+    "median_views_per_follower": 15.55
+   }
+  },
+  "impossible_claim": {
+   "with": {
+    "n": 17,
+    "median_views": 372800,
+    "median_comments_per_1k": 0.89,
+    "median_saves_per_1k": 1.63,
+    "median_shares_per_1k": 0.34,
+    "median_views_per_follower": 3.88
+   },
+   "without": {
+    "n": 190,
+    "median_views": 128050,
+    "median_comments_per_1k": 0.81,
+    "median_saves_per_1k": 1.44,
+    "median_shares_per_1k": 0.78,
+    "median_views_per_follower": 18.53
+   }
+  },
+  "letter_or_position_answer": {
+   "with": {
+    "n": 6,
+    "median_views": 90400,
+    "median_comments_per_1k": 4.07,
+    "median_saves_per_1k": 1.22,
+    "median_shares_per_1k": 0.3,
+    "median_views_per_follower": 37.24
+   },
+   "without": {
+    "n": 201,
+    "median_views": 150200,
+    "median_comments_per_1k": 0.82,
+    "median_saves_per_1k": 1.51,
+    "median_shares_per_1k": 0.76,
+    "median_views_per_follower": 15.6
+   }
+  },
+  "story_setup": {
+   "with": {
+    "n": 20,
+    "median_views": 42700,
+    "median_comments_per_1k": 1.29,
+    "median_saves_per_1k": 6.98,
+    "median_shares_per_1k": 2.99,
+    "median_views_per_follower": 1.43
+   },
+   "without": {
+    "n": 187,
+    "median_views": 150300,
+    "median_comments_per_1k": 0.82,
+    "median_saves_per_1k": 1.31,
+    "median_shares_per_1k": 0.66,
+    "median_views_per_follower": 17.62
+   }
+  }
+ },
+ "puzzle_by_duration": {
+  "0-8s": {
+   "n": 41,
+   "median_views": 281200,
+   "median_comments_per_1k": 0.85,
+   "median_saves_per_1k": 1.04,
+   "median_shares_per_1k": 0.34,
+   "median_views_per_follower": 23.92
+  },
+  "9-15s": {
+   "n": 54,
+   "median_views": 166350,
+   "median_comments_per_1k": 0.79,
+   "median_saves_per_1k": 1.18,
+   "median_shares_per_1k": 0.48,
+   "median_views_per_follower": 66.37
+  },
+  "16-30s": {
+   "n": 46,
+   "median_views": 79400,
+   "median_comments_per_1k": 0.81,
+   "median_saves_per_1k": 1.56,
+   "median_shares_per_1k": 0.76,
+   "median_views_per_follower": 5.53
+  },
+  "31-60s": {
+   "n": 23,
+   "median_views": 80200,
+   "median_comments_per_1k": 0.96,
+   "median_saves_per_1k": 3.32,
+   "median_shares_per_1k": 1.76,
+   "median_views_per_follower": 35.34
+  },
+  "61-2000s": {
+   "n": 43,
+   "median_views": 94900,
+   "median_comments_per_1k": 0.64,
+   "median_saves_per_1k": 2.56,
+   "median_shares_per_1k": 0.98,
+   "median_views_per_follower": 2.24
+  }
+ },
+ "puzzle_speech_detected": {
+  "yes": {
+   "n": 77,
+   "median_views": 94400,
+   "median_comments_per_1k": 0.79,
+   "median_saves_per_1k": 2.56,
+   "median_shares_per_1k": 1.05,
+   "median_views_per_follower": 3.88
+  },
+  "no": {
+   "n": 130,
+   "median_views": 190750,
+   "median_comments_per_1k": 0.84,
+   "median_saves_per_1k": 1.17,
+   "median_shares_per_1k": 0.56,
+   "median_views_per_follower": 51.16
+  },
+  "note": "speech = TikTok auto-subtitles exist; proxy for voiceover"
+ },
+ "puzzle_ai_label": {
+  "yes": {
+   "n": 23,
+   "median_views": 38700,
+   "median_comments_per_1k": 0.68,
+   "median_saves_per_1k": 0.94,
+   "median_shares_per_1k": 0.42,
+   "median_views_per_follower": 35.43
+  },
+  "no": {
+   "n": 184,
+   "median_views": 169900,
+   "median_comments_per_1k": 0.83,
+   "median_saves_per_1k": 1.53,
+   "median_shares_per_1k": 0.78,
+   "median_views_per_follower": 14.62
+  }
+ },
+ "comments_16_videos": {
+  "V01": {
+   "n": 60,
+   "found/yes": 0,
+   "time brag (sec)": 0,
+   "cant find / where / help": 0,
+   "answer guess (letter/name/number)": 19,
+   "argue/disagree/explain": 2,
+   "complaint/fake": 1,
+   "emoji-only/short": 1
+  },
+  "V02": {
+   "n": 60,
+   "found/yes": 0,
+   "time brag (sec)": 0,
+   "cant find / where / help": 0,
+   "answer guess (letter/name/number)": 39,
+   "argue/disagree/explain": 0,
+   "complaint/fake": 0,
+   "emoji-only/short": 0
+  },
+  "V03": {
+   "n": 60,
+   "found/yes": 0,
+   "time brag (sec)": 0,
+   "cant find / where / help": 0,
+   "answer guess (letter/name/number)": 53,
+   "argue/disagree/explain": 2,
+   "complaint/fake": 0,
+   "emoji-only/short": 0
+  },
+  "V04": {
+   "n": 60,
+   "found/yes": 0,
+   "time brag (sec)": 0,
+   "cant find / where / help": 4,
+   "answer guess (letter/name/number)": 42,
+   "argue/disagree/explain": 22,
+   "complaint/fake": 1,
+   "emoji-only/short": 0
+  },
+  "V05": {
+   "n": 60,
+   "found/yes": 1,
+   "time brag (sec)": 0,
+   "cant find / where / help": 1,
+   "answer guess (letter/name/number)": 46,
+   "argue/disagree/explain": 0,
+   "complaint/fake": 0,
+   "emoji-only/short": 0
+  },
+  "V06": {
+   "n": 60,
+   "found/yes": 2,
+   "time brag (sec)": 0,
+   "cant find / where / help": 2,
+   "answer guess (letter/name/number)": 6,
+   "argue/disagree/explain": 5,
+   "complaint/fake": 0,
+   "emoji-only/short": 0
+  },
+  "V07": {
+   "n": 60,
+   "found/yes": 1,
+   "time brag (sec)": 0,
+   "cant find / where / help": 0,
+   "answer guess (letter/name/number)": 19,
+   "argue/disagree/explain": 7,
+   "complaint/fake": 5,
+   "emoji-only/short": 0
+  },
+  "V08": {
+   "n": 60,
+   "found/yes": 3,
+   "time brag (sec)": 3,
+   "cant find / where / help": 0,
+   "answer guess (letter/name/number)": 11,
+   "argue/disagree/explain": 3,
+   "complaint/fake": 0,
+   "emoji-only/short": 0
+  },
+  "V09": {
+   "n": 60,
+   "found/yes": 1,
+   "time brag (sec)": 3,
+   "cant find / where / help": 0,
+   "answer guess (letter/name/number)": 9,
+   "argue/disagree/explain": 1,
+   "complaint/fake": 0,
+   "emoji-only/short": 1
+  },
+  "V10": {
+   "n": 60,
+   "found/yes": 0,
+   "time brag (sec)": 2,
+   "cant find / where / help": 4,
+   "answer guess (letter/name/number)": 14,
+   "argue/disagree/explain": 4,
+   "complaint/fake": 0,
+   "emoji-only/short": 0
+  },
+  "V11": {
+   "n": 60,
+   "found/yes": 4,
+   "time brag (sec)": 0,
+   "cant find / where / help": 0,
+   "answer guess (letter/name/number)": 23,
+   "argue/disagree/explain": 10,
+   "complaint/fake": 1,
+   "emoji-only/short": 1
+  },
+  "V12": {
+   "n": 60,
+   "found/yes": 2,
+   "time brag (sec)": 0,
+   "cant find / where / help": 4,
+   "answer guess (letter/name/number)": 26,
+   "argue/disagree/explain": 3,
+   "complaint/fake": 7,
+   "emoji-only/short": 0
+  },
+  "V13": {
+   "n": 60,
+   "found/yes": 0,
+   "time brag (sec)": 1,
+   "cant find / where / help": 4,
+   "answer guess (letter/name/number)": 26,
+   "argue/disagree/explain": 10,
+   "complaint/fake": 0,
+   "emoji-only/short": 0
+  },
+  "V14": {
+   "n": 60,
+   "found/yes": 4,
+   "time brag (sec)": 1,
+   "cant find / where / help": 0,
+   "answer guess (letter/name/number)": 35,
+   "argue/disagree/explain": 3,
+   "complaint/fake": 2,
+   "emoji-only/short": 1
+  },
+  "V15": {
+   "n": 60,
+   "found/yes": 13,
+   "time brag (sec)": 4,
+   "cant find / where / help": 1,
+   "answer guess (letter/name/number)": 14,
+   "argue/disagree/explain": 3,
+   "complaint/fake": 0,
+   "emoji-only/short": 6
+  },
+  "V16": {
+   "n": 37,
+   "found/yes": 0,
+   "time brag (sec)": 0,
+   "cant find / where / help": 0,
+   "answer guess (letter/name/number)": 6,
+   "argue/disagree/explain": 1,
+   "complaint/fake": 1,
+   "emoji-only/short": 1
+  }
+ },
+ "comments_note": "regex-coded counts per 60 top comments (crude); labels match comments_top16_2026-12-20_anon.csv"
+}
