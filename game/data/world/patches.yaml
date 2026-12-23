@@ -93,6 +93,7 @@ patches:
   clock_09:      { when: { all: [ev.EV-ZONE10-ENTER, { not: ev.EV-Z10-LUNCH }] }, clock: { values: EV-ZONE10-ENTER.clock, shows: "09:00" },
                    note: "VP-HALL-1: часы холла — девять утра, вся зона 10 до обеда (только стрелки)" }
   kit_laundry:   { when: { all: [ev.EV-ZONE10-ENTER, { not: ev.EV-ZONE10-END }] }, note: "VP-KIT-1: корзина с бельём, список для прачки на столе (зона 10)" }
+  pantry_morning: { when: ev.EV-ZONE10-ENTER, note: "cu_kit_pantry: полка для хлеба пуста — ночью унесли хлеб (CL-BREAD, зона 10); мешок муки на месте" }
   cellar_door_open: { when: gate.GT-P24, note: "VP-KIT-1: дверь погреба приоткрыта, темнота лестницы (П24)" }
   boilerdoor_open: { when: gate.GT-P31, note: "VP-CEL-1: тяжёлая дверь котельной ушла внутрь, ключ-вентиль на штоке (П31)" }
   rack_open:     { when: solved.PZ-CEL-03, note: "VP-CEL-1: стеллаж R2 повёрнут внутрь, за ним лесенка вниз (П33)" }

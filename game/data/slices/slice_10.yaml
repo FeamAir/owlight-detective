@@ -106,7 +106,8 @@ slice:
   layers:
     - { id: clock_09, at: VP-HALL-1, during: zone }
     - { id: kit_laundry, at: VP-KIT-1, during: zone }
-    - { id: pantry_open, at: VP-KIT-1, after: ev.EV-ZONE10-ENTER }
+    - { id: pantry_open, at: VP-KIT-1, after: ev.EV-SUPPER }          # слой зоны 4: дверь кладовой открыта и утром
+    - { id: pantry_morning, at: cu_kit_pantry, after: ev.EV-ZONE10-ENTER }   # пустая полка для хлеба
     - { id: cellar_door_open, at: VP-KIT-1, after: gate.GT-P24 }
     - { id: boilerdoor_open, at: VP-CEL-1, after: gate.GT-P31 }
     - { id: rack_open, at: VP-CEL-1, after: solved.PZ-CEL-03 }

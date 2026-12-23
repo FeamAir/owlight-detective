@@ -339,6 +339,14 @@ func _zone10(lvl: String) -> void:
 	var ex := _ex()
 	_expect(ex != null and ex.get_script().get_global_name() == "ExploreScreen", "«Дальше» goes on into zone 10")
 	await create_timer(1.2).timeout
+	# the morning scene over the kitchen: the pantry door of zone 4 is open behind it (revisit: zone 10 blockout 6)
+	_expect(ex.scene != null and _g.state.vp == "VP-KIT-1", "the morning scene plays in the kitchen")
+	var figs: Array = Array(ex.pano.figures).map(func(f: Dictionary) -> String: return str(f["id"]))
+	_expect(PatchLayers.shown(_g.state, "pantry_open") and figs.has("PATCH:pantry_open"),
+		"the morning scene: the pantry door open on the kitchen panorama (%s)" % [figs])
+	_expect(PatchLayers.for_closeup(_g.state, "cu_kit_pantry").any(func(P: Dictionary) -> bool: return P["id"] == "pantry_morning"),
+		"the pantry close-up: the bread shelf empty (pantry_morning)")
+	await _shot("morning_scene")
 	await _skip_scenes(ex)
 	_expect(_g.state.vp == "VP-KIT-1" and Zone10.in_zone(_g.state), "the kitchen, zone 10 (%s)" % _g.state.vp)
 	_expect(_heard("DLG-Z10-001") and _heard("DLG-MARTHA-Z10-006") and not _g.state.has(Zone10.ENTRY_UNSEEN), "the morning scene")

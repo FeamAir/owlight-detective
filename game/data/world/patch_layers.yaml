@@ -751,6 +751,12 @@ patches:
       image: panel_running_at_cu_boil_panel
       px: [775, 313]
       rect: [0.1306, 0.1333, 0.4844, 0.4347]
+  pantry_morning:
+    shown_in:
+    - closeup: cu_kit_pantry
+      image: pantry_morning_at_cu_kit_pantry
+      px: [188, 101]
+      rect: [0.4219, 0.675, 0.1175, 0.1403]
   pantry_open:
     shown_in:
     - cam:
