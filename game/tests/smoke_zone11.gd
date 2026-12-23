@@ -491,14 +491,12 @@ func _zone11(lvl: String) -> void:
 	await _close_all(ex)
 	await _tap_hs(ex, "HS-PASS-MAZE")
 	await _frames(4)
-	var m6: Node = _screen(ex, "PZ-PASS-05")
-	_expect(m6 != null, "the maze opens after the call")
-	if m6 != null:
-		_expect(Array(m6.input["turns"]).is_empty() or _g.state.has(Zone11.AT_VALVE), "the path kept or fresh")
+	_expect(Zone11.maze_block(_g.state) == "" and Zone11.valve_open(_g.state), "the maze and the valve open after the call")
 	await _solve(ex, "PZ-PASS-05")
 	_expect(_g.state.gate_open("GT-P36"), "П36")
 	await create_timer(1.0).timeout
-	await _skip_scenes(ex)
+	if is_instance_valid(ex):
+		await _skip_scenes(ex)
 	_expect(_heard("DLG-Z11-END"), "the tower landing: DLG-Z11-END")
 	var card: Node = null
 	if lvl != "easy":
@@ -524,7 +522,7 @@ func _zone11(lvl: String) -> void:
 	_expect(end != null and end.get_script() != null and end.get_script().get_global_name() == "EndScreen11", "«Конец зоны 11»")
 	await _shot("end11")
 	var stats := Zone11.end_stats(_g.state)
-	var want: Dictionary = {"normal": [6, 7], "easy": [8, 8], "hard": [7, 8]}[lvl]
+	var want: Array = {"normal": [6, 7], "easy": [8, 8], "hard": [7, 8]}[lvl]
 	_expect(stats["puzzles"] == want[0] and stats["puzzles_total"] == want[1], "puzzles %s (want %s)" % [str(stats), str(want)])
 	_expect(_g.load_game() and _g.state.has("ev." + Zone11.END) and _g.state.slice_ended, "the save after the end")
 
@@ -617,7 +615,8 @@ func _finish(ex: Node, scr: Node, pz: String) -> void:
 	await _shot(pz + "_solved")
 	scr._continue.call()
 	await create_timer(0.6).timeout
-	await _skip_scenes(ex)
+	if is_instance_valid(ex):                     # PASS-05 on easy: the zone may end right away
+		await _skip_scenes(ex)
 	_expect(_g.state.is_solved(pz), "%s: solved in the state" % pz)
 
 

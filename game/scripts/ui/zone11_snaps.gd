@@ -19,6 +19,10 @@ const BRICK := Color(0.5, 0.3, 0.22)
 const LAMP := Color(1.0, 0.85, 0.45)
 
 
+static func guest_name(g: String) -> String:
+	return Game.t("pz.din02.name." + g.to_lower())
+
+
 static func handles(id: String) -> bool:
 	return id in IDS
 
@@ -62,7 +66,7 @@ static func seating(ci: CanvasItem, v: Dictionary, r: Rect2, names: Dictionary =
 		ci.draw_rect(card, CARD)
 		ci.draw_rect(card, INK, false, 1.5)
 		var g := str(seats.get(k, ""))
-		var txt := Zone11Puzzles.guest_name(g) if g != "" else "…"
+		var txt := guest_name(g) if g != "" else "…"
 		ci.draw_string(font, card.position + Vector2(6, 25), txt, HORIZONTAL_ALIGNMENT_CENTER, card.size.x - 12, 18, INK)
 	# the doors: the hall (east), the pantry (south, x −7.5) and the billiard room (south, x −12.4 — further west)
 	var doors := [["pz.din02.door.billiard", Vector2(0.18, 1.0)], ["pz.din02.door.pantry", Vector2(0.55, 1.0)],

@@ -245,12 +245,7 @@ static func pass02_check(v: Dictionary, turns: Array) -> Dictionary:
 	return {"ok": wrong.is_empty(), "rule": "wrong", "params": {"wrong": wrong}}
 
 
-## {route_words}: the words of the route by the language (B11) — «направо, направо, прямо…».
-static func route_words(route: Array) -> String:
-	var words: Array = []
-	for t in route:
-		words.append(Game.t("pz.pass02.route." + {"L": "left", "S": "straight", "R": "right"}.get(str(t), "straight")))
-	return (Game.t("pz.pass02.route.join").strip_edges() + " ").join(words)
+## {route_words} — Zone11.route_words (the words by the language of the text, without the autoload).
 
 
 # ============================================================ PASS-05 «Путь к башне» (6.9): the plan
@@ -413,8 +408,7 @@ static func din02_check(v: Dictionary, seats: Dictionary, left: Array, who: Stri
 	return {"ok": true, "rule": "", "params": {}}
 
 
-static func guest_name(g: String) -> String:
-	return Game.t("pz.din02.name." + g.to_lower())
+## The names of the guests — Zone11Snaps.guest_name (UI; this class stays free of the autoload for the tests).
 
 
 # ------------------------------------------------------------ solutions for the screens (tests, review)

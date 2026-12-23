@@ -222,6 +222,7 @@ func test_call_and_maze_blocks() -> void:
 func test_end_and_stats() -> void:
 	var st := _enter("easy")
 	st.solve("PZ-BIL-03")                       # the study branch: BIL-03 was zone 10's
+	st.give("GT-P32")
 	Zone11.enter(st)
 	check(not Zone11.end_ready(st), "not before П36")
 	for pz in ["PZ-PASS-04", "PZ-PASS-03", "PZ-PASS-02", "PZ-GATE-04", "PZ-DIN-02", "PZ-PASS-05"]:
@@ -254,6 +255,7 @@ func test_hints_front_of_zone11() -> void:
 	check(fr.has("PZ-BIL-03"), "BIL-03 when zone 10 did not have it")
 	st.give("CL-PHONE-NIGHT")
 	st.give("CL-GATE-2310")
+	st.solve("EV-ZONE10-ENTER")
 	st.last_puzzle = "PZ-BIL-03"
 	var sel := Hints.select(st)
 	eq(str(sel["line"]), "HINT-NAV-BIL03-A1-Z11", "BIL-03 in zone 11 — its own line (decision 81)")

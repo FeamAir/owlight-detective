@@ -2466,11 +2466,9 @@ func open_p34() -> void:
 	Game.autosave()
 	Game.state_changed.emit()
 	if Array(r["scene"]).is_empty():
-		say(r["lines"], "HS-PASS-P34")
+		_move_to(str(r["to"]), r["lines"])     # the short way into the house: Clara goes up the steps
 		return
-	_busy = true
 	await _move_to(str(r["to"]), [])
-	_busy = false
 	await _play_scene(Array(r["lines"]) + Array(r["scene"]), true)
 	_set_targets(Game.state.vp)
 	Game.autosave()

@@ -874,7 +874,7 @@ func _side_supper_grid() -> void:
 		g.add_theme_constant_override("v_separation", 6)
 		for s in Zone11Puzzles.SEATS:
 			var k: String = s
-			var nm := Zone11Puzzles.guest_name(str(input["seats"][k])) if input["seats"].has(k) else "…"
+			var nm := Zone11Snaps.guest_name(str(input["seats"][k])) if input["seats"].has(k) else "…"
 			g.add_child(_btn(k + " " + nm, _sel == k, func() -> void: select_seat(k), 136))
 		side.add_child(g)
 		if _sel != "":
@@ -882,13 +882,13 @@ func _side_supper_grid() -> void:
 			g2.columns = 2
 			for gu in Zone11Puzzles.GUESTS:
 				var gg: String = gu
-				g2.add_child(_btn(Zone11Puzzles.guest_name(gg), false, func() -> void: put_guest(gg), 200))
+				g2.add_child(_btn(Zone11Snaps.guest_name(gg), false, func() -> void: put_guest(gg), 200))
 			side.add_child(g2)
 	side.add_child(_row_label("2. " + Game.t("pz.din02.step2"), TXT - 6, UiKit.LAMP))
 	for gu in Zone11Puzzles.GUESTS:
 		var gg: String = gu
 		var st: Variant = input["left"].get(gg)
-		side.add_child(_row([_row_label(Zone11Puzzles.guest_name(gg), TXT - 8, UiKit.IVORY),
+		side.add_child(_row([_row_label(Zone11Snaps.guest_name(gg), TXT - 8, UiKit.IVORY),
 			_btn(Game.t("pz.din02.at_table"), st != null and not bool(st), func() -> void: set_left(gg, false), 150),
 			_btn(Game.t("pz.din02.left"), st != null and bool(st), func() -> void: set_left(gg, true), 150)]))
 	side.add_child(_row_label("3. " + Game.t("pz.din02.step3"), TXT - 6, UiKit.LAMP))
@@ -896,7 +896,7 @@ func _side_supper_grid() -> void:
 	g3.columns = 2
 	for gu in Zone11Puzzles.GUESTS:
 		var gg: String = gu
-		g3.add_child(_btn(Zone11Puzzles.guest_name(gg), str(input["who"]) == gg, func() -> void: choose_who(gg), 200))
+		g3.add_child(_btn(Zone11Snaps.guest_name(gg), str(input["who"]) == gg, func() -> void: choose_who(gg), 200))
 	side.add_child(g3)
 
 
