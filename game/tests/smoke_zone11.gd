@@ -582,7 +582,10 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 			_expect(scr.beam_shown().is_empty(), "PASS-03 %s: no beam after the mistake (decision 80 п. 3)" % _lvl)
 		if _lvl != "easy" and pz in ["PZ-PASS-04", "PZ-PASS-02", "PZ-GATE-04", "PZ-DIN-02", "PZ-PASS-05"]:
 			_expect(str(scr.input) == str(scr._fresh()), "%s %s: the sheet cleared after the mistake (%s)" % [pz, _lvl, str(scr.input)])
-		_expect(scr.locked(), "%s: the pause after a mistake" % pz)
+		if z10 and _lvl == "easy":
+			_expect(not scr.locked(), "%s easy: no pause after a mistake (zone-10 screen, decision 83)" % pz)
+		else:
+			_expect(scr.locked(), "%s: the pause after a mistake" % pz)
 		await _wait_unlock(scr)
 	var sol: Variant = Zone10Puzzles.solution(_g.data, pz, _lvl) if z10 else Zone11Puzzles.solution(_g.data, pz, _lvl)
 	scr.set_answer(sol)
