@@ -115,12 +115,12 @@ strings:
   card.cl_bell:           { ru: "Звонок из пустой гостиной в 20:50", en: "Bell from the empty drawing room at 20:50" }
   card.cl_bell_wire:      { ru: "От провода «Гостиной» — лишний провод вниз", en: "A spare wire runs down off the drawing-room line" }
   card.cl_owlpath_1:      { ru: "Совиный путь начинается с часов", en: "The Owl Path begins with the clock" }
-  card.cl_notary_note:    { ru: "Тарн ждал нотариуса 17-го", en: "Tarn expected the notary on the 17th" }
+  card.cl_notary_note:    { ru: "Тарн ждал нотариуса {notary_day}-го", en: "Tarn expected the notary on {notary_day} October" }
   card.cl_signs_1:        { ru: "Знаки изразцов: число, цвет, сторона", en: "Tile signs: number, colour, direction" }
   card.cl_envelopes:      { ru: "С сентября каждую неделю — деньги ценным письмом. Вместо имени — метка", en: "Since September, money every week by insured post. A mark, not a name" }
   card.cl_weld_cut:       { ru: "С копии снимка убрали второго мастера", en: "The copy of the photo lost its second craftsman" }
   card.cl_hall_dial:      { ru: "На циферблате открылись окошки: 0, повтор, конец", en: "Windows opened on the dial: 0, repeat, end" }
-  card.cl_barrel:         { ru: "Кадку вылили в 20:00, к утру полна", en: "Barrel emptied at 20:00, full by morning" }
+  card.cl_barrel:         { ru: "Кадку вылили в {barrel_time}, к утру полна", en: "Barrel emptied at {barrel_time}, full by morning" }
   card.cl_hall_clock:     { ru: "Часы холла стоят с 7 октября", en: "The hall clock stopped on 7 October" }
   card.cl_family_cups:    { ru: "У каждого в семье своя чашка", en: "Each of the family has their own cup" }
   card.cl_diary_last:     { ru: "21:30, дневник: ждал нотариуса и гостью. Строка оборвалась", en: "21:30, the diary: expecting the notary and a guest. The line breaks off" }
@@ -140,7 +140,7 @@ strings:
   fact.tarn.coat:         { ru: "Пальто держит в нише кабинета", en: "Keeps his coat in the study alcove" }
   fact.tarn.seating:      { ru: "Карточки рассадки ставит и убирает сам", en: "Sets out and clears the place cards himself" }
   fact.veronica.police:   { ru: "В 8:00 звонила в полицию: ждать двое суток", en: "Rang the police at 8:00: wait two days" }
-  code.meter:             { ru: "Счётчик служ. телефона, 14 окт., 21:00", en: "Works telephone meter, 14 Oct., 21:00" }
+  code.meter:             { ru: "Счётчик служ. телефона, 14 окт., {meter_time}", en: "Works telephone meter, 14 Oct., {meter_time}" }
   code.melody:            { ru: "Бой часов холла", en: "The hall clock's chime" }
   nb.card.where:          { ru: "Где найдено", en: "Where found" }
   nb.card.seen:           { ru: "Что видно", en: "What I saw" }
@@ -201,7 +201,7 @@ strings:
   nb.clue.cl_notary_note.thought: { ru: "Он спрятал это письмо под совой. От кого?", en: "He hid this letter under the owl. From whom?" }
   nb.clue.cl_notary_note.proves: { ru: "Тарн ждал нотариуса и не собирался исчезать.", en: "Tarn was expecting the notary and had no plan to vanish." }
   nb.clue.cl_barrel.where: { ru: "Кадка у фонтана и книга Марты, кухня", en: "The barrel by the fountain and Martha's book, the kitchen" }
-  nb.clue.cl_barrel.seen: { ru: "Книга: «14 окт. 20:00 — кадку у фонтана вылила». Утром кадка полна через край.", en: "The book: '14 Oct. 20:00 — emptied the barrel by the fountain.' In the morning the barrel is brimming over." }
+  nb.clue.cl_barrel.seen: { ru: "Книга: «14 окт. {barrel_time} — кадку у фонтана вылила». Утром кадка полна через край.", en: "The book: '14 Oct. {barrel_time} — emptied the barrel by the fountain.' In the morning the barrel is brimming over." }
   nb.clue.cl_barrel.thought: { ru: "Пустая в восемь вечера, полная утром. Что было между?", en: "Empty at eight in the evening, full by morning. What happened in between?" }
   nb.clue.cl_barrel.proves: { ru: "Ночью шёл сильный дождь.", en: "It rained hard in the night." }
   nb.clue.cl_owlpath_1.where: { ru: "Кабинет Тарна, клюв «Полночи»", en: "Tarn's study, Midnight's beak" }

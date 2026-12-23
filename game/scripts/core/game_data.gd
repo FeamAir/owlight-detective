@@ -198,11 +198,15 @@ var _text_params: Dictionary = {}
 
 
 func zone_text_params() -> Dictionary:
-	if text_level == "" or not raw.has("slice3"):
+	if text_level == "":
 		return {}
 	var key := values_profile + ":" + text_level
 	if not _text_params.has(key):
-		_text_params[key] = Zone3.text_params(self, text_level)
+		# M-11 (QA zone 10 r1): the numbers of the notebook cards (notebook.yaml card_params: name → values path)
+		_text_params[key] = card_text_params(text_level)
+		if not raw.has("slice3"):
+			return _text_params[key]
+		_text_params[key].merge(Zone3.text_params(self, text_level))
 		if raw.has("slice4"):                 # zone 4: the journal, the vial, the bag times (slice-04-spec 10.1)
 			_text_params[key].merge(Zone4.text_params(self, text_level))
 		if raw.has("slice7"):                 # zone 7: the years of the tower photographs (slice-07-spec 10.1, ARCH-05)
@@ -214,6 +218,39 @@ func zone_text_params() -> Dictionary:
 		if raw.has("slice10"):                # zone 10: lunch, Felix back, the gate mark, the steam outlets (slice-10-spec 9, 10.4)
 			_text_params[key].merge(Zone10.text_params(self, text_level))
 	return _text_params[key]
+
+
+## Numbers of the notebook cards from values (notebook.yaml card_params: {name: "values.<ID>.<key>[.<key>…]"}) for a
+## level: a list is joined with ", ", a whole float is written without ".0". data_build checks that a card text has
+## no literal of these numbers (use {name}) and that no card shadows them with params of its own.
+func card_text_params(level: String) -> Dictionary:
+	var p := {}
+	var defs: Dictionary = raw.get("card_params", {})
+	for k in defs:
+		var v: Variant = values_at(str(defs[k]).trim_prefix("values."), level)
+		if v == null:
+			continue
+		if typeof(v) == TYPE_ARRAY:
+			p[str(k)] = ", ".join(PackedStringArray(Array(v).map(func(x: Variant) -> String: return Zone6.num(x))))
+		else:
+			p[str(k)] = Zone6.num(v)
+	return p
+
+
+## Resolves "SNAP-GATE-TAPE.marks_14" or a deeper "PZ-MUS-01.first_cylinder.year" for a level (list items by index).
+func values_at(path: String, level: String) -> Variant:
+	var parts := path.split(".", false)
+	if parts.size() < 2:
+		return null
+	var cur: Variant = values(parts[0], level)
+	for i in range(1, parts.size()):
+		if typeof(cur) == TYPE_DICTIONARY:
+			cur = (cur as Dictionary).get(parts[i])
+		elif typeof(cur) == TYPE_ARRAY and parts[i].is_valid_int() and int(parts[i]) < (cur as Array).size():
+			cur = cur[int(parts[i])]
+		else:
+			return null
+	return cur
 
 
 # ------------------------------------------------------------ assets

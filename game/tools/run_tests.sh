@@ -33,6 +33,8 @@ echo "== tools: pano_bake — anchors locked by artists stay put (tools/test_pan
 python3 "$GAME_DIR/tools/test_pano_bake_locks.py" 2>&1 | tail -3
 echo "== tools: data_build — PZ-KIT-02 documents from values (tools/test_data_build_kit02.py)"
 python3 "$GAME_DIR/tools/test_data_build_kit02.py" 2>&1 | tail -3
+echo "== tools: data_build — numbers of the notebook cards from values (tools/test_data_build_cards.py)"
+python3 "$GAME_DIR/tools/test_data_build_cards.py" 2>&1 | tail -3
 
 echo "== tools: zone 3 solvers — spec examples and unique answers (tools/test_zone3_solvers.py)"
 python3 "$GAME_DIR/tools/test_zone3_solvers.py" 2>&1 | tail -3

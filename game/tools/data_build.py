@@ -141,6 +141,7 @@ def load_all(rep: Report) -> dict:
         "goals": by_id(nb.get("goals"), "id", "goals", rep),
         "people": by_id(nb.get("people"), "id", "people", rep),
         # v2.0 «дневник дела» (designer 6): the night chronicle, the case questions, when «Что доказывает» appears
+        "card_params": nb.get("card_params") or {},   # M-11: numbers of the cards from values (check_card_numbers)
         "diary": {"chronicle": nb.get("chronicle") or {}, "case_questions": nb.get("case_questions") or [],
                   "clue_proves_after": nb.get("clue_proves_after") or {}, "margin_notes": nb.get("margin_notes") or []},
         "gates": by_id(load_yaml("world/gates.yaml")["gates"], "id", "gates", rep),
@@ -198,6 +199,118 @@ def check_string(d: dict, rep: Report, key, where: str) -> None:
         return
     if key not in d["strings"]:
         rep.err(f"{where}: unknown UI string key '{key}'")
+
+
+_CARD_NUM_RE = re.compile(r"\d{1,2}:\d{2}|\d+")
+_CARD_TIME_RE = re.compile(r"^\d{1,2}:\d{2}$")
+
+
+def _values_entry(vals: dict, ident: str, lvl: str) -> dict:
+    """As GameData.values: `all` + top-level keys + the level's dict."""
+    e = vals.get(ident) or {}
+    out = dict(e.get("all") or {}) if isinstance(e.get("all"), dict) else {}
+    for k, v in e.items():
+        if k not in ("easy", "normal", "hard", "all"):
+            out[k] = v
+    if isinstance(e.get(lvl), dict):
+        out.update(e[lvl])
+    return out
+
+
+def _values_at(vals: dict, path: str, lvl: str):
+    parts = path.split(".")
+    cur = _values_entry(vals, parts[0], lvl)
+    for p in parts[1:]:
+        if isinstance(cur, dict):
+            cur = cur.get(p)
+        elif isinstance(cur, list) and p.isdigit() and int(p) < len(cur):
+            cur = cur[int(p)]
+        else:
+            return None
+    return cur
+
+
+def _values_leaves(x, path: list, out: list) -> None:
+    if isinstance(x, dict):
+        for k, v in x.items():
+            _values_leaves(v, path + [str(k)], out)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            _values_leaves(v, path + [str(i)], out)
+    else:
+        out.append((".".join(path), x))
+
+
+def _num_str(x) -> str:
+    return str(int(x)) if isinstance(x, float) and x == int(x) else str(x)
+
+
+def card_text_keys(d: dict) -> dict:
+    """UI string key → where, for the texts of the notebook cards (clues, snapshots, codes, the nb.clue.* fields)."""
+    out: dict[str, str] = {}
+    for coll in ("clues", "snapshots", "codes"):
+        for cid, c in (d.get(coll) or {}).items():
+            for f, v in (c or {}).items():
+                if isinstance(v, str) and v in d["strings"] and f not in ("id", "source", "line"):
+                    out.setdefault(v, f"{coll} {cid}.{f}")
+            for tw in (c or {}).get("text_when") or []:      # zone 3: the text changes with the state
+                k = str((tw or {}).get("text", "")) if isinstance(tw, dict) else ""
+                if k in d["strings"]:
+                    out.setdefault(k, f"{coll} {cid}.text_when")
+    for k in d["strings"]:
+        if str(k).startswith("nb.clue."):
+            out.setdefault(k, "card field")
+    return out
+
+
+def check_card_numbers(d: dict, rep: Report) -> None:
+    """M-11 (QA zone 10 r1; CLAUDE.md «texts with numbers take them from values»). The numbers of the notebook cards
+    come from the values profile: notebook.yaml card_params {name: values.<ID>.<key>…} → {name} in the text.
+    1) every card_params path resolves in test and release on every level;
+    2) a card text has no literal of a card_params number (any profile, any level) — write {name};
+    3) a card has no params: of its own named as a card_params entry (it would shadow the values);
+    4) a time HH:MM of a named values key (not an answer list) is not written into a card text literally."""
+    defs = d.get("card_params") or {}
+    profiles = {"test": d["values"]["test"] or {}, "release": {**(d["values"]["test"] or {}), **(d["values"]["release"] or {})}}
+    literals: dict[str, set] = {}
+    for name, path in defs.items():
+        if not str(path).startswith("values."):
+            rep.err(f"notebook card_params.{name}: {path!r} is not values.<ID>.<key>")
+            continue
+        for prof, vals in profiles.items():
+            for lvl in LEVELS:
+                v = _values_at(vals, str(path)[len("values."):], lvl)
+                if v is None:
+                    rep.err(f"notebook card_params.{name}: {path} not found ({prof}, {lvl})")
+                    continue
+                for x in (v if isinstance(v, list) else [v]):
+                    if len(_num_str(x)) >= 2:
+                        literals.setdefault(_num_str(x), set()).add(name)
+    times: dict[str, set] = {}
+    for prof, vals in profiles.items():
+        for ident, e in vals.items():
+            leaves: list = []
+            _values_leaves(e, [str(ident)], leaves)
+            for p, x in leaves:
+                last = p.rsplit(".", 1)[-1]
+                if isinstance(x, str) and _CARD_TIME_RE.match(x) and not last.isdigit() and ".answer" not in p:
+                    times.setdefault(x, set()).add(p)
+    for key, where in sorted(card_text_keys(d).items()):
+        s = d["strings"].get(key) or {}
+        for lang in ("ru", "en"):
+            text = re.sub(r"\{[^}]*\}", " ", str(s.get(lang, "")))
+            for tok in set(_CARD_NUM_RE.findall(text)):
+                if tok in literals:
+                    rep.err(f"{where}: {key} ({lang}) writes {tok} — a values number, use "
+                            + " / ".join("{%s}" % n for n in sorted(literals[tok])) + " (notebook card_params)")
+                elif tok in times:
+                    rep.err(f"{where}: {key} ({lang}) writes {tok} — a values time ({', '.join(sorted(times[tok])[:3])}); "
+                            "add it to notebook card_params and use {name}")
+    for coll in ("clues", "snapshots", "codes"):
+        for cid, c in (d.get(coll) or {}).items():
+            for k in ((c or {}).get("params") or {}):
+                if k in defs:
+                    rep.err(f"{coll} {cid}: params.{k} shadows card_params.{k} (values) — remove it")
 
 
 def check_margin_notes(d: dict, rep: Report) -> None:
@@ -2330,6 +2443,7 @@ def main() -> int:
     check_item_icons_and_layers(d, rep)
     check_patch_layers(d, rep)
     check_margin_notes(d, rep)
+    check_card_numbers(d, rep)
     d["item_cards"] = check_item_cards(d, rep)
     check_npcs(d, rep)
     check_solve_flow(d, rep)

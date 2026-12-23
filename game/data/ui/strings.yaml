@@ -283,7 +283,7 @@ strings:
   q.shed:                { ru: "Лодочный сарай на замке", en: "The boathouse is padlocked" }
   q.prints:              { ru: "Кто ходил к мосткам после дождя?", en: "Who went down to the pier after the rain?" }   # v1.3, утв. сценаристом 28.11
   # --- улики (тексты карточек — черновик, сценарист) ---
-  card.cl_gate_2310:     { ru: "Ночью ворота открывали в 23:10", en: "The gate opened at 23:10 that night" }   # v1.5: EN = библия 6.8
+  card.cl_gate_2310:     { ru: "Ночью ворота открывали в {gate_night}", en: "The gate opened at {gate_night} that night" }   # v1.5: EN = библия 6.8
   card.cl_coat_dry:      { ru: "Пальто сверху сухое, снизу подмокло от досок", en: "The coat is dry on top, damp underneath from the boards" }   # v1.3: = К2 CASE-01 (test-set), итог PIER-01; v1.5: EN = RU
   card.cl_hat:           { ru: "Шляпа лежит на пальто, тоже сухая", en: "The hat lies on the coat, dry too" }
   card.cl_prints:        { ru: "Свежие следы к мосткам и обратно", en: "Fresh tracks to the pier and back" }
@@ -304,7 +304,7 @@ strings:
   doc.pier_notes.hard:   { ru: "1. Пальто сложено у последней сваи.\n2. Шляпа лежит на пальто — сухая целиком.\n3. Верх пальто сухой, ворс торчит.\n4. Пола отвёрнута — изнанка сырая.\n5. В выемке доски — лужица.\n6. Листья по всему настилу мокрые.\n7. Ведро под жёлобом будки — полное до края.", en: "1. Coat folded by the last post.\n2. Hat on the coat — completely dry.\n3. Top of the coat dry, nap standing up.\n4. Hem turned back — the underside is damp.\n5. A puddle in a dip in the boards.\n6. Wet leaves all over the decking.\n7. Bucket under the net hut's gutter — full to the brim." }
   # --- снимки и коды ---
   snap.owl_base:         { ru: "Донце совы", en: "Base of the owl" }
-  snap.gate_tape:        { ru: "Лента самописца ворот: 14 окт. — 17:30, 23:10; 15 окт. — 08:55", en: "Gate recorder tape: 14 Oct — 17:30, 23:10; 15 Oct — 08:55" }
+  snap.gate_tape:        { ru: "Лента самописца ворот: 14 окт. — {gate_marks_14}; 15 окт. — {gate_marks_15}", en: "Gate recorder tape: 14 Oct — {gate_marks_14}; 15 Oct — {gate_marks_15}" }
   snap.weather_tape:     { ru: "Лента самописца погоды", en: "Weather recorder tape" }   # v1.5 словарь
   snap.pillars:          { ru: "Столбы ворот", en: "Gate pillars" }
   snap.fountain:         { ru: "Чаши фонтана", en: "Fountain bowls" }

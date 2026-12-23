@@ -653,12 +653,12 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | card.cl_bell | `CL-BELL`, `KIT-01` | Звонок из пустой гостиной в 20:50 | Bell from the empty drawing room at 20:50 | |
 | card.cl_bell_wire | `CL-BELL-WIRE`, `KIT-01` | От провода «Гостиной» — лишний провод вниз | A spare wire runs down off the drawing-room line | словарь |
 | card.cl_owlpath_1 | `CL-OWLPATH-1`, `STUDY-02` | Совиный путь начинается с часов | The Owl Path begins with the clock | |
-| card.cl_notary_note | `CL-NOTARY-NOTE`, `STUDY-03` | Тарн ждал нотариуса 17-го | Tarn expected the notary on the 17th | |
+| card.cl_notary_note | `CL-NOTARY-NOTE`, `STUDY-03` | Тарн ждал нотариуса {notary_day}-го | Tarn expected the notary on {notary_day} October | |
 | card.cl_signs_1 | `CL-SIGNS-1`, `LIV-01` или эскиз | Знаки изразцов: число, цвет, сторона | Tile signs: number, colour, direction | |
 | card.cl_envelopes | `CL-ENVELOPES`, `KIT-02` | С сентября каждую неделю — деньги ценным письмом. Вместо имени — метка | Since September, money every week by insured post. A mark, not a name | v2.1: без суммы (в release другая — values `PZ-KIT-02.all.envelope`); сумма видна на квитанции |
 | card.cl_weld_cut | `CL-WELD-CUT`, `LIV-03` | С копии снимка убрали второго мастера | The copy of the photo lost its second craftsman | |
 | card.cl_hall_dial | `CL-HALL-DIAL`, `HALL-01` | На циферблате открылись окошки: 0, повтор, конец | Windows opened on the dial: 0, repeat, end | словарь |
-| card.cl_barrel | `CL-BARREL`, `DLG-BARREL-001` | Кадку вылили в 20:00, к утру полна | Barrel emptied at 20:00, full by morning | |
+| card.cl_barrel | `CL-BARREL`, `DLG-BARREL-001` | Кадку вылили в {barrel_time}, к утру полна | Barrel emptied at {barrel_time}, full by morning | |
 | card.cl_hall_clock | пул С (не к делу) | Часы холла стоят с 7 октября | The hall clock stopped on 7 October | |
 | card.cl_family_cups | пул С (не к делу) | У каждого в семье своя чашка | Each of the family has their own cup | |
 | card.cl_diary_last | `CL-DIARY-LAST`, дневник | 21:30, дневник: ждал нотариуса и гостью. Строка оборвалась | 21:30, the diary: expecting the notary and a guest. The line breaks off | v2.1 Д3 (spec v2.1-E): опровергает и версию Вероники «давно собирался уехать»; версия Юлиана (С) — с `CL-BED` |
@@ -678,7 +678,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | fact.tarn.coat | «Люди → Тарн», `KIT-051` | Пальто держит в нише кабинета | Keeps his coat in the study alcove | словарь |
 | fact.tarn.seating | «Люди → Тарн», `KIT-071` | Карточки рассадки ставит и убирает сам | Sets out and clears the place cards himself | |
 | fact.veronica.police | «Люди → Вероника», `VER-010` | В 8:00 звонила в полицию: ждать двое суток | Rang the police at 8:00: wait two days | |
-| code.meter | «Коды и числа», страница книги | Счётчик служ. телефона, 14 окт., 21:00 | Works telephone meter, 14 Oct., 21:00 | |
+| code.meter | «Коды и числа», страница книги | Счётчик служ. телефона, 14 окт., {meter_time} | Works telephone meter, 14 Oct., {meter_time} | |
 | code.melody | «Коды и числа», `HALL-01` | Бой часов холла | The hall clock's chime | |
 
 ### 6.1. Карточка улики — поля и подписи (дневник дела)
@@ -751,7 +751,7 @@ v1.0 → v2.0: дерево загадок (бриф 28), реплики «на 
 | nb.clue.cl_notary_note.thought | | Он спрятал это письмо под совой. От кого? | He hid this letter under the owl. From whom? | |
 | nb.clue.cl_notary_note.proves | | Тарн ждал нотариуса и не собирался исчезать. | Tarn was expecting the notary and had no plan to vanish. | |
 | nb.clue.cl_barrel.where | `CL-BARREL` | Кадка у фонтана и книга Марты, кухня | The barrel by the fountain and Martha's book, the kitchen | две миниатюры |
-| nb.clue.cl_barrel.seen | | Книга: «14 окт. 20:00 — кадку у фонтана вылила». Утром кадка полна через край. | The book: '14 Oct. 20:00 — emptied the barrel by the fountain.' In the morning the barrel is brimming over. | |
+| nb.clue.cl_barrel.seen | | Книга: «14 окт. {barrel_time} — кадку у фонтана вылила». Утром кадка полна через край. | The book: '14 Oct. {barrel_time} — emptied the barrel by the fountain.' In the morning the barrel is brimming over. | |
 | nb.clue.cl_barrel.thought | | Пустая в восемь вечера, полная утром. Что было между? | Empty at eight in the evening, full by morning. What happened in between? | |
 | nb.clue.cl_barrel.proves | | Ночью шёл сильный дождь. | It rained hard in the night. | абзац 1, ветка кадки |
 | nb.clue.cl_owlpath_1.where | `CL-OWLPATH-1` | Кабинет Тарна, клюв «Полночи» | Tarn's study, Midnight's beak | |

@@ -16,9 +16,10 @@
 # ПЕРЕД ВКЛЮЧЕНИЕМ ПРОФИЛЯ release — тексты, где тестовые значения сейчас зашиты (параметризовать или
 #   завести релизные строки; без этого лента/реплики покажут тестовые числа):
 #   lines: DLG-GATE-005, DLG-GATE-013 (23:10, 23:15), LOGIC-GATE-03 канон Н (06:55, 2:45, 9:40);
-#   strings: q.gate_2310, card.cl_gate_2310, snap.gate_tape, doc.ticket.easy/normal/hard, frag.j10_rain, frag.j12_rain
-#     (время ложных дождей в строке журнала);
-#   world/notebook.yaml: params CL-RAIN (rain_start/rain_end) и SNAP-GATE-TAPE (marks_14/15) — дублируют values.
+#   strings: q.gate_2310, doc.ticket.easy/normal/hard, frag.j10_rain, frag.j12_rain
+#     (время ложных дождей в строке журнала).
+#   Карточки блокнота (card.cl_gate_2310, card.cl_rain, snap.gate_tape и др.) уже берут числа из values —
+#   notebook.yaml card_params (M-11); data_build не пропустит число из values, вписанное в карточку буквально.
 #   Раскладка сцены PIER-01, следы ALLEY-01 (стороны цепочек), обход чаш фонтана — это и графика (3D-макет).
 
 PZ-GATE-01:   # подобрать окончательно позже
