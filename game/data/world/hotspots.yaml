@@ -1893,7 +1893,7 @@ hotspots:
   # ---------------------------------------------------------------- зона 11 (slice-11-spec v0.2, 5.1–5.2): ходы
   - id: HS-PASS-P34                      # ступени к П34, щеколда изнутри (EV-P34 → GT-P34, 7.2)
     vp: VP-PASS-1
-    pos: { yaw: 346, pitch: -4, size_deg: 12 }
+    pos: { yaw: 326, pitch: -8, size_deg: 10 }
     action:
       kind: closeup
       asset: cu_bil_p34

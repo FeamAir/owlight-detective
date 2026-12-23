@@ -270,6 +270,14 @@ viewpoints:
     ambience:
       - { file: amb/amb_living_chimney_loop, volume_db: -6 }
       - { file: amb/amb_drip_barrel_loop, volume_db: -20 }
+  VP-PASS-1:                 # зона 11: ход под кладовой — сухо, тишина, далёкая капель погреба
+    surface: tile
+    ambience:
+      - { file: amb/amb_drip_barrel_loop, volume_db: -24 }
+  VP-PASS-2:                 # зона 11: ход под кабинетом — тише, тяга из лабиринта
+    surface: tile
+    ambience:
+      - { file: amb/amb_living_chimney_loop, volume_db: -26 }
   VP-CONS-1:                 # оранжерея: влажно, капель, ветер за стеклом
     surface: tile
     ambience:
