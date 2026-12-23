@@ -80,35 +80,35 @@ patches:
   bookcase_open:
     shown_in:
     - cam:
-        pitch: -28.05
-        rect: [0.206349, 0.47125, 0.706349, 0.509375]
-        tx: 3.88808
-        ty: 49.37244
-        yaw: 228.71
-      height_deg: 110.83
+        pitch: -8.57
+        rect: [0.135, 0.268125, 0.936, 0.691875]
+        tx: 0.959805
+        ty: 1.535689
+        yaw: 228.89
+      height_deg: 65.85
       image: bookcase_open_at_VP-STUDY-1
-      pitch: 15.22
-      px: [63, 61]
+      pitch: -5.04
+      px: [801, 678]
       vp: VP-STUDY-1
-      width_deg: 108.01
-      yaw: 214.42
+      width_deg: 74.84
+      yaw: 232.8
     - cam:
-        pitch: -16.99
-        rect: [0.101171, 0.171875, 0.853035, 0.559375]
-        tx: 0.711842
-        ty: 1.212936
-        yaw: 202.36
-      height_deg: 46.7
+        pitch: -4.93
+        rect: [0.143777, 0.2025, 0.944206, 0.7425]
+        tx: 0.492109
+        ty: 0.563215
+        yaw: 202.46
+      height_deg: 33.78
       image: bookcase_open_at_VP-STUDY-2
-      pitch: 1.06
-      px: [706, 620]
+      pitch: -3.15
+      px: [1119, 864]
       vp: VP-STUDY-2
-      width_deg: 53.9
-      yaw: 200.58
+      width_deg: 42.92
+      yaw: 204.94
     - closeup: cu_study_bookcase_open
       image: bookcase_open_at_cu_study_bookcase_open
-      px: [1493, 720]
-      rect: [0.0, 0.0, 0.9331, 1.0]
+      px: [999, 720]
+      rect: [0.0, 0.0, 0.6244, 1.0]
   bookcase_seam:
     shown_in:
     - cam:
@@ -163,18 +163,18 @@ patches:
   cellar_door_open:
     shown_in:
     - cam:
-        pitch: -8.2
-        rect: [0.101869, 0.09, 0.799065, 0.9275]
-        tx: 0.300281
-        ty: 0.449019
+        pitch: -8.17
+        rect: [0.101124, 0.09125, 0.799625, 0.9275]
+        tx: 0.300363
+        ty: 0.449982
         yaw: 55.07
-      height_deg: 41.2
+      height_deg: 41.22
       image: cellar_door_open_at_VP-KIT-1
       pitch: -8.65
-      px: [746, 1340]
+      px: [746, 1338]
       vp: VP-KIT-1
-      width_deg: 23.63
-      yaw: 53.35
+      width_deg: 23.68
+      yaw: 53.34
   chest_open:
     shown_in:
     - cam:

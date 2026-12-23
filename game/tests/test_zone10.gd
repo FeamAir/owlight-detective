@@ -256,3 +256,11 @@ func test_text_params_from_values() -> void:
 		for lang in ["ru", "en"]:
 			var t := data.ui(k, lang) if data.ui(k, lang) != "" else data.line_text(k, lang)
 			check(t != "", "%s %s: the text exists" % [k, lang])
+
+
+## QA r1 В-3: the solve card of STUDY-06 / CEL-03 names the passage, never a raw key «[opened.gt-p32]».
+func test_opened_names_of_the_passages() -> void:
+	for gt in ["GT-P32", "GT-P33"]:
+		for lang in ["ru", "en"]:
+			var n := SolveFlow.opened_name(gt, data, lang)
+			check(n != "" and not n.contains("[") and not n.contains("opened."), "%s %s: «%s»" % [gt, lang, n])

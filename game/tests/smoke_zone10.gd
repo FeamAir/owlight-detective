@@ -47,6 +47,16 @@ func _shot(name: String) -> void:
 	root.get_texture().get_image().save_png("%s/z10_%02d_%s_%s.png" % [shots_dir, _shot_n, _lvl, name])
 
 
+## Screenshots only: the panorama turned to yaw / pitch (name "" — just turn back).
+func _view(ex: Node, yaw: float, pitch: float, name: String) -> void:
+	if shots_dir == "":
+		return
+	ex.pano.yaw = yaw
+	ex.pano.pitch = pitch
+	if name != "":
+		await _shot(name)
+
+
 func _expect(cond: bool, msg: String) -> void:
 	if not cond:
 		_fail.append(msg)
@@ -220,6 +230,18 @@ func _layout(scr: Node, pz: String) -> void:
 		_expect(r.size.y >= 64, "%s: button «%s» tall enough (%s)" % [pz, (bt as Button).text, r.size])
 	if scr._action != null and scr._action.visible:
 		_expect(vr.grow(1).encloses(scr._action.get_global_rect()), "%s: the check button inside the screen" % pz)
+	if pz == "PZ-BOIL-01" and _lvl != "easy":
+		# QA r1 В-1: the lever «⌂ / ♜» in view without scrolling (the scroll of the right column shows it)
+		var sc: Node = scr.side
+		while sc != null and not sc is ScrollContainer:
+			sc = sc.get_parent()
+		var seen: Rect2 = (sc as Control).get_global_rect() if sc != null else vr
+		var lev := 0
+		for bt: Node in (scr.side as Node).find_children("*", "Button", true, false):
+			if (bt as Button).text in ["⌂", "♜"]:
+				lev += 1
+				_expect(seen.grow(1).encloses((bt as Control).get_global_rect()), "BOIL-01: the lever «%s» seen without scrolling" % (bt as Button).text)
+		_expect(lev == 2, "BOIL-01: the lever «⌂ / ♜» on the panel")
 	for lb: Node in (scr.side as Node).find_children("*", "Label", true, false):
 		_expect(not (lb as Label).text.contains("{") and not (lb as Label).text.contains("[pz."), "%s: label filled «%s»" % [pz, (lb as Label).text.left(60)])
 
@@ -381,6 +403,14 @@ func _zone10(lvl: String) -> void:
 		"the valve key on the stem: the boiler room (%s)" % _g.state.vp)
 	_expect(_heard("DLG-CEL-032") and _heard("DLG-BOIL-001"), "the stem turns; the boiler room the first time")
 	await _shot("boiler")
+	await _view(ex, 0.0, 40.0, "boiler_up_000")                   # QA r1 М-2: the shafts from the west wall
+	await _view(ex, 270.0, 40.0, "boiler_up_270")
+	await _view(ex, 0.0, 0.0, "")
+	if lvl == "normal" and shots_dir != "":
+		ex.open_map()                                               # QA r1 М-3: «Подвал», the label clear of the steps
+		await _frames(6)
+		await _shot("map_basement")
+		await _close_all(ex)
 	await _close_all(ex)
 	await _tap_hs(ex, "HS-BOIL-PIPES")
 	_expect(_heard("DLG-BOIL-020") and _screen(ex, "PZ-BOIL-02") == null, "the pipes wait for the scheme")
@@ -456,6 +486,8 @@ func _study(ex: Node) -> void:
 	await _close_all(ex)
 	await _solve(ex, "PZ-STUDY-06")
 	_expect(_g.state.gate_open("GT-P32"), "П32: the bookcase opens")
+	await _close_all(ex)
+	await _view(ex, 227.0, 0.0, "study1_bookcase_open")        # QA r1 В-5: the layer sharp from VP-STUDY-1
 
 
 ## Ф-V-1, the cellar: the flour from the pantry (CEL-01), then the rack handles (CEL-03).
@@ -510,6 +542,9 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	if scr == null:
 		return
 	await _layout(scr, pz)
+	if pz == "PZ-CEL-02":
+		# QA r1 М-6: the boiler door's «Не поддаётся…» does not hang over the floor search
+		_expect(not (ex._sub_panel.visible and str(ex._sub_id) == "DLG-CEL-030"), "CEL-02: no stale thought of the boiler door")
 	await _shot(pz + "_open")
 	if pz in ["PZ-CEL-03", "PZ-BOIL-02", "PZ-STUDY-06"]:
 		await _sources(scr, pz)
@@ -531,6 +566,8 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 		scr.check()
 		await _frames(3)
 		_expect(int(_g.state.stats_for(pz)["errors"]) > errs and scr.card_visible(), "%s: the mistake is noticed" % pz)
+		if _lvl == "easy":
+			_expect(not scr.locked(), "%s easy: no pause after a mistake (decision 83)" % pz)
 		await _shot(pz + "_mistake")
 		await _wait_unlock(scr)
 	var sol: Variant = Zone10Puzzles.solution(_g.data, pz, _lvl)
@@ -562,6 +599,8 @@ func _finish(ex: Node, scr: Node, pz: String) -> void:
 		await create_timer(0.3).timeout
 	await _frames(4)
 	var tx: Dictionary = scr.solved_texts()
+	_expect(not str(tx["opened"]).contains("[") and not str(tx["opened"]).contains("opened."),
+		"%s: «Открылось» without a raw key «%s» (QA r1 В-3)" % [pz, tx["opened"]])
 	if not pz in NO_REACTION:
 		_expect(tx["reaction"] != "" and not tx["reaction"].contains("{"), "%s: Clara's reaction «%s»" % [pz, tx["reaction"]])
 		_expect(tx["logic"] != "" and not tx["logic"].contains("{"), "%s: «Почему»: %s" % [pz, tx["logic"]])

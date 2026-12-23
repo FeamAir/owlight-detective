@@ -289,6 +289,7 @@ func _draw_ink() -> void:
 	for vp_id in kn:
 		var mp := marker_pos(vp_id)
 		taken.append(Rect2(mp - Vector2(MARKER_R, MARKER_R), Vector2(MARKER_R, MARKER_R) * 2.0))
+	taken.append_array(_stairs_rects(r))
 	for vp_id in kn:
 		var p := marker_pos(vp_id)
 		var is_cur: bool = vp_id == cur
@@ -333,6 +334,23 @@ func _draw_ink() -> void:
 	_draw_compass(compass_pos(r, size), hd)
 	if show_card:
 		_draw_card(r)
+
+
+## Zone 10 (QA r1 М-3): on the «Подвал» sheet the steps by the boiler-room door are kept clear of the labels
+## («Погреб · Вы здесь» lay over them). Only this sheet: the labels of the frozen sheets do not move.
+func _stairs_rects(r: Rect2) -> Array:
+	var out: Array = []
+	var fr: Dictionary = _page.get("frame_m", {})
+	var sp: Array = _page.get("size_px", [])
+	if str(_page.get("page", "")) != "basement" or fr.is_empty() or sp.size() != 2:
+		return out
+	var ppm := float(fr.get("px_per_m", 24))
+	var wh := Vector2(float(sp[0]), float(sp[1]))
+	for st: Dictionary in _page.get("stairs", []):
+		var a := Vector2(float(st["x0"]) - float(fr["x0"]), float(st["z0"]) - float(fr["z0"])) * ppm / wh
+		var b := Vector2(float(st["x1"]) - float(fr["x0"]), float(st["z1"]) - float(fr["z0"])) * ppm / wh
+		out.append(Rect2(r.position + a * r.size, (b - a) * r.size).abs().grow(4.0))
+	return out
 
 
 ## Zone 5 (slice-05-spec 4.3; QA r2 О-4): before GT-P09 the chapel on the «Сад» sheet is crossed out in pencil —

@@ -30,7 +30,7 @@ const COPPER := Color(0.72, 0.42, 0.22)
 const STEAM := Color(0.92, 0.9, 0.85)
 const FLOUR := Color(0.95, 0.93, 0.86)
 const BLACK_GREASE := Color(0.05, 0.05, 0.07)
-const BROWN_OIL := Color(0.42, 0.26, 0.12)
+const BROWN_OIL := Color(0.66, 0.42, 0.18)
 const SHAPES := {"circle": "○", "square": "□", "triangle": "△"}
 
 var _sel := ""                        # tracings: the tracing in hand; gear_panel: the wheel in hand; julian_slots: the slot
@@ -79,6 +79,7 @@ func _fresh() -> Dictionary:
 
 
 func _on_open() -> void:
+	_cut_object_line()
 	match mode:
 		"gear_panel":
 			if level() != "easy":
@@ -94,6 +95,16 @@ func _on_open() -> void:
 		var act := add_action_button(Game.t(key), 320)
 		act.pressed.connect(check)
 	_stage_ui()
+
+
+## QA r1 М-6: a thought of another object (the boiler door's «Не поддаётся…») still on the subtitle strip when the
+## screen opens is cut — the screen starts clean. Story lines (src "") are never cut (explore_screen.say).
+func _cut_object_line() -> void:
+	var n: Node = get_parent()
+	while n != null and not n.has_method("interrupt_line"):
+		n = n.get_parent()
+	if n != null and str(n.get("_sub_src")) != "":
+		n.call("interrupt_line")
 
 
 func _stage_ui() -> void:
@@ -182,30 +193,27 @@ func check() -> void:
 	_wrong(res)
 
 
+## Decision 83 (as rule 70): on easy no puzzle of zone 10 pauses after a mistake; on normal / hard 3 → 6 → 10 s.
 func _wrong(res: Dictionary) -> void:
 	fb_params = res.get("params", {})
 	var easy := level() == "easy"
 	match mode:
 		"steam_pipes":
 			wrong("leak")                                  # N, H: a short hiss; the sections stay as they lie
-			lock_pause()
 		"gear_panel":
 			wrong(str(res["rule"]))
-			if not easy:
-				lock_pause()
 		"rack_handles":
 			wrong("wrong")                                 # every handle clicks back
 			input = _fresh()
-			lock_pause()
 		"julian_slots":
 			wrong("wrong")
 			if easy:
 				for s in res.get("params", {}).get("wrong", []):
-					input["put"].erase(str(s))             # the slot lit, the card back to the tray
-			lock_pause()
+					input["put"].erase(str(s))             # the slot lit, the card back to the tray (Julian shrugs)
 		"bookcase_hooks":
 			wrong("wrong")
-			lock_pause()
+	if not easy:
+		lock_pause()
 	_save_progress()
 	_refresh()
 
@@ -442,7 +450,8 @@ func reset_gauges() -> void:
 func _side_gauges() -> void:
 	var lim := Zone10Puzzles.cel04_limit(_v)
 	if lim > 0:
-		side.add_child(_row_label(Game.t("pz.cel04.counter", {"n": int(input["n"]), "limit": lim}), TXT - 2, UiKit.LAMP))
+		# spec 6.2 / decision 83: the transfer counter in view — «Перепуски  n / limit» (the numbers are the engine's)
+		side.add_child(_row_label("%s  %d / %d" % [Game.t("pz.cel04.counter"), int(input["n"]), lim], TXT - 2, UiKit.LAMP))
 	var g := GridContainer.new()
 	g.columns = 2
 	g.add_theme_constant_override("h_separation", 8)
@@ -482,8 +491,16 @@ func _draw_gauges() -> void:
 		board.draw_line(c, c + Vector2(cos(a2), sin(a2)) * rad * 0.8, Color(0.7, 0.1, 0.1), 5.0)
 		board.draw_circle(c, 6, UiKit.INK)
 		_txt(c + Vector2(-10, rad + 36), Zone10Puzzles.NAMES[i], TXT, UiKit.LAMP)
-	# the door between A and B (the bolt)
-	_txt(Vector2(30 + w * 0.5, y + w * 1.4 + 70), "A ⟷ B  ▮", TXT - 4, UiKit.FOG)
+	# the counter on the safety valve (N, H; spec 6.2): a division per transfer, filled as the cocks are opened
+	# (QA r1 М-10: the unclear «A ⟷ B ▮» by «Назад» is gone)
+	if lim > 0:
+		var cy := y + w * 1.2 + 70
+		var pw := minf(28.0, (board.size.x - 80) / float(lim) - 6)
+		for k in lim:
+			var pr := Rect2(Vector2(30 + k * (pw + 6), cy), Vector2(pw, 22))
+			if k < int(input["n"]):
+				board.draw_rect(pr, UiKit.LAMP)
+			board.draw_rect(pr, BRASS_DARK if k < lim - 1 else Color(0.7, 0.1, 0.1), false, 3.0)
 
 
 # ============================================================ CEL-01 «Мука на полу» (6.8)
@@ -606,8 +623,10 @@ func _draw_rack_handles() -> void:
 	# the rack from the cellar: the barrels at the left edge (south), the stairs at the right (north)
 	board.draw_rect(Rect2(Vector2(10, top), Vector2(60, 220)), Color(0.4, 0.3, 0.2))
 	board.draw_circle(Vector2(40, top + 180), 26, Color(0.5, 0.36, 0.22))
+	# the stairs to the north, right of the last handle (QA r1 М-8: they stood over the fifth handle on hard)
+	var sx := 90 + w * n + 24
 	for k in 5:
-		board.draw_line(Vector2(board.size.x * 0.6 - 60 + k * 10, top + 220 - k * 40), Vector2(board.size.x * 0.6 - 20 + k * 10, top + 220 - k * 40),
+		board.draw_line(Vector2(sx + k * 10, top + 220 - k * 40), Vector2(sx + 40 + k * 10, top + 220 - k * 40),
 			Color(0.55, 0.5, 0.45), 4.0)
 	var seq: Array = input["seq"]
 	var turns: Array = input["turns"]
@@ -626,9 +645,31 @@ func _draw_rack_handles() -> void:
 	# the snapshot of the doll's cellar beside it (rule 29)
 	var sr := Rect2(Vector2(10, top + 280), Vector2(board.size.x * 0.6, board.size.y - top - 300))
 	if src_shown("SNAP-DOLL-CELLAR") and sr.size.y > 80:
-		Zone9Snaps.draw(board, Game.data, "SNAP-DOLL-CELLAR", level(), sr, Game.t("compass.N").substr(0, 1).to_upper())
+		_doll_cellar_snap(sr)
 	elif level() == "normal" and sr.size.y > 80:
 		_dashed(sr)
+
+
+## The snapshot of the doll's cellar beside the handles (rule 29). Small here, so the rose (easy, normal) gets its own
+## strip at the right of the frame instead of the corner over the last bottle's turn arrow (QA r1 В-4); in «Снимки»
+## (full size) Zone9Snaps draws it as before. The same picture: the frame, the ladder, the bottles, the arrows, the rose.
+func _doll_cellar_snap(sr: Rect2) -> void:
+	var v: Dictionary = Game.data.values("PZ-CEL-03", level())
+	var rose := level() != "hard"
+	if not rose:
+		Zone9Snaps.draw(board, Game.data, "SNAP-DOLL-CELLAR", level(), sr)
+		return
+	var strip := 124.0
+	board.draw_rect(sr, Color(0.3, 0.22, 0.15))
+	Zone9Snaps._cellar(board, v, Rect2(sr.position, sr.size - Vector2(strip, 0)), false, "")
+	var paper := Zone9Snaps.PAPER
+	var red := Color(0.7, 0.1, 0.1)
+	var rc := Vector2(sr.end.x - 46, sr.position.y + sr.size.y * 0.5)
+	board.draw_circle(rc, 26, Color(paper, 0.9))
+	board.draw_line(rc + Vector2(16, 0), rc - Vector2(16, 0), red, 4.0)
+	board.draw_colored_polygon(PackedVector2Array([rc - Vector2(22, 0), rc + Vector2(-10, -8), rc + Vector2(-10, 8)]), red)
+	var north := Game.t("compass.N").substr(0, 1).to_upper()
+	board.draw_string(_font, rc + Vector2(-26 - 22, 8), north, HORIZONTAL_ALIGNMENT_LEFT, -1, 26, paper)
 
 
 # ============================================================ BOIL-03 «Кальки Тарна» (6.4)
@@ -690,14 +731,66 @@ func _snapped(t: String) -> bool:
 	return at != null and Zone10Puzzles.boil03_snaps(_v, level(), t, Vector2i(int(at[0]), int(at[1])), int(input["rot"].get(t, 0)))
 
 
+## QA r1 В-2: no angle on the button (the answer was «turn until 0°») — the tracing itself, drawn as it lies now
+## (its double and single cross, the line between, on the scheme's grid), and a plain «↻».
 func _side_tracings() -> void:
+	var ext := 1
+	for t in Zone10Puzzles.boil03_tracings(_v, level()):
+		var d := Zone10Puzzles.boil03_vec(_v, str(t))
+		ext = maxi(ext, maxi(absi(d.x), absi(d.y)))
 	for t in Zone10Puzzles.boil03_tracings(_v, level()):
 		var k := str(t)
-		var mark := "✓ " if _snapped(k) else ""
-		var items: Array = [_btn(mark + _tracing_icon(k) + "  ××—×", _sel == k, func() -> void: select_tracing(k), 200)]
+		var b := _btn("", _sel == k, func() -> void: select_tracing(k), 260)
+		b.custom_minimum_size = Vector2(260, 100)
+		var pic := Control.new()
+		pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pic.draw.connect(func() -> void: _tracing_pic(pic, k, ext))
+		b.add_child(pic)
+		var items: Array = [b]
 		if level() != "easy":
-			items.append(_btn("↻ %d°" % int(input["rot"].get(k, 0)), false, func() -> void: turn_tracing(k), 150))
+			var rb := _btn("↻", false, func() -> void: turn_tracing(k), 96)
+			rb.custom_minimum_size.y = 100
+			items.append(rb)
 		side.add_child(_row(items))
+
+
+## The picture of a tracing on its button: the icon, the tracing paper, the grid, the double cross, the line, the single
+## cross — turned as it is now (hard: the shape of its crosses); a tick when it has snapped.
+func _tracing_pic(ci: Control, k: String, ext: int) -> void:
+	var col := UiKit.LAMP if _snapped(k) else UiKit.IVORY
+	ci.draw_string(_font, Vector2(14, ci.size.y * 0.5 + 12), _tracing_icon(k), HORIZONTAL_ALIGNMENT_LEFT, -1, TXT - 4, col)
+	var area := Rect2(Vector2(56, 8), Vector2(ci.size.x - 66, ci.size.y - 16))
+	ci.draw_rect(area, Color(PAPER, 0.85))
+	if _snapped(k):
+		ci.draw_string(_font, Vector2(area.end.x - 26, area.position.y + 24), "✓", HORIZONTAL_ALIGNMENT_LEFT, -1, TXT - 6,
+			Color(0.15, 0.45, 0.2))
+	var cs := minf((area.size.x - 16) / float(ext), (area.size.y - 16) / float(ext))
+	var d := Zone10Puzzles._rot_vec(Zone10Puzzles.boil03_vec(_v, k), int(input["rot"].get(k, 0)))
+	var mid := area.get_center()
+	var p0 := mid - Vector2(d) * cs * 0.5
+	var p1 := mid + Vector2(d) * cs * 0.5
+	var grid := Color(0.75, 0.7, 0.6)
+	var gx := fposmod(p0.x - area.position.x, cs)
+	while gx < area.size.x:
+		ci.draw_line(Vector2(area.position.x + gx, area.position.y), Vector2(area.position.x + gx, area.end.y), grid, 1.0)
+		gx += cs
+	var gy := fposmod(p0.y - area.position.y, cs)
+	while gy < area.size.y:
+		ci.draw_line(Vector2(area.position.x, area.position.y + gy), Vector2(area.end.x, area.position.y + gy), grid, 1.0)
+		gy += cs
+	var ink := Color(0.2, 0.3, 0.6)
+	ci.draw_line(p0, p1, ink, 2.0)
+	var s := minf(cs * 0.3, 9.0)
+	for i in 2:
+		var c := p0 if i == 0 else p1
+		var offs: Array = [Vector2(-s * 0.35, 0), Vector2(s * 0.35, 0)] if i == 0 else [Vector2.ZERO]
+		for o: Vector2 in offs:
+			ci.draw_line(c + o - Vector2(s, s) * 0.7, c + o + Vector2(s, s) * 0.7, ink, 2.0)
+			ci.draw_line(c + o - Vector2(s, -s) * 0.7, c + o + Vector2(s, -s) * 0.7, ink, 2.0)
+		if level() == "hard":
+			var shp := str(Zone10Puzzles._cross(_v, k).get("shape", ""))
+			ci.draw_string(_font, c + Vector2(s, -s), str(SHAPES.get(shp, "")), HORIZONTAL_ALIGNMENT_LEFT, -1, TXT - 14, ink)
 
 
 ## A cross of BOIL-03: single «×», or double «××» (the first of each pair — on the tracing and on the scheme alike).
@@ -721,17 +814,26 @@ func _draw_tracings() -> void:
 		board.draw_line(org + Vector2(x * cs, 0), org + Vector2(x * cs, SCHEME_ROWS * cs), Color(0.8, 0.76, 0.66), 1.0)
 	for y in SCHEME_ROWS + 1:
 		board.draw_line(org + Vector2(0, y * cs), org + Vector2(SCHEME_COLS * cs, y * cs), Color(0.8, 0.76, 0.66), 1.0)
-	# the boiler and the outlets 1–6 round the edge (their stubs)
+	# the outlets 1–6 round the edge: the number and a stub of line into the sheet (6.4; QA r1 В-2)
 	var srect := Rect2(org, Vector2(SCHEME_COLS, SCHEME_ROWS) * cs)
 	var font := ThemeDB.fallback_font
 	for num in range(1, 7):
 		var p := Zone10Snaps.outlet_pos(srect, num)
-		board.draw_string(font, p + Vector2(-6, 6), str(num), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UiKit.INK)
-	# easy: the house lines are on the scheme itself
+		var inward := 1.0 if num <= 3 else -1.0
+		board.draw_string(font, p + Vector2(8, 6), str(num), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UiKit.INK)
+		board.draw_line(p - Vector2(0, 14) * inward, p + Vector2(0, cs * 0.75) * inward, PLAN_INK, 3.0)
+	# easy: the house tracing is already on the scheme (6.4: «линии дома нарисованы на самой схеме») — drawn as a laid
+	# tracing: its pair of crosses joined, the line on to the house outlets, the house sign (QA r1 М-9)
 	if level() == "easy":
 		var o: Dictionary = _v.get("outlets", {})
-		for h in Zone10Puzzles._ints(o.get("house", [])):
-			board.draw_line(Vector2(srect.position.x + 30, srect.get_center().y), Zone10Snaps.outlet_pos(srect, h), PLAN_INK, 2.0)
+		var hc: Dictionary = Zone10Puzzles._cross(_v, "house")
+		if hc.has("at"):
+			var ha := _scheme_pos(Vector2i(int(hc["at"][0][0]), int(hc["at"][0][1])))
+			var hb := _scheme_pos(Vector2i(int(hc["at"][1][0]), int(hc["at"][1][1])))
+			board.draw_line(ha, hb, PLAN_INK, 2.0)
+			for h in Zone10Puzzles._ints(o.get("house", [])):
+				board.draw_line(hb, Zone10Snaps.outlet_pos(srect, h), PLAN_INK, 2.0)
+			_txt(ha + Vector2(-8, -cs * 0.3), _tracing_icon("house"), TXT - 8, PLAN_INK)
 	# the crosses: the first of a pair double, the second single (every level, v0.4 6.4); hard — the shape of the pair
 	for c in Zone10Puzzles.boil03_scheme(_v, level()):
 		var p2 := _scheme_pos(c["at"])
@@ -887,6 +989,10 @@ func set_lever(to: String) -> void:
 
 
 func _side_gear_panel() -> void:
+	# QA r1 В-1: the lever «⌂ / ♜» in view without scrolling on 1600×720 — the lever first, the sockets in one row
+	if not Zone10Puzzles.boil01_easy(_v):
+		side.add_child(_row([_btn("⌂", str(input["lever"]) == "house", func() -> void: set_lever("house"), 120),
+			_btn("♜", str(input["lever"]) == "tower", func() -> void: set_lever("tower"), 120)]))
 	var used: Array = input["fill"].values().map(func(x: Variant) -> int: return int(x))
 	var tray := Zone10Puzzles._ints(_v.get("tray", []))
 	var g := GridContainer.new()
@@ -899,14 +1005,14 @@ func _side_gear_panel() -> void:
 			left.erase(t)
 			continue                                          # this wheel sits in a socket
 		var tt: int = t
-		g.add_child(_btn(str(tt), _sel == str(tt), func() -> void: pick_wheel(tt), 100))
+		g.add_child(_btn("%d" % tt, _sel == str(tt), func() -> void: pick_wheel(tt), 100))
 	side.add_child(g)
+	var slots: Array = []
 	for s in Zone10Puzzles.boil01_slots(_v):
 		var k := str(s)
-		side.add_child(_btn("%s: %s" % [k, str(input["fill"].get(k, "—"))], input["fill"].has(k), func() -> void: put_wheel(k), 260))
-	if not Zone10Puzzles.boil01_easy(_v):
-		side.add_child(_row([_btn("⌂", str(input["lever"]) == "house", func() -> void: set_lever("house"), 120),
-			_btn("♜", str(input["lever"]) == "tower", func() -> void: set_lever("tower"), 120)]))
+		var at := "%d" % int(input["fill"][k]) if input["fill"].has(k) else "—"
+		slots.append(_btn("%s: %s" % [k, at], input["fill"].has(k), func() -> void: put_wheel(k), 150))
+	side.add_child(_row(slots))
 
 
 func _draw_gear_panel() -> void:
@@ -914,34 +1020,37 @@ func _draw_gear_panel() -> void:
 	var o: Dictionary = _v.get("tower", {})
 	var br: Dictionary = _v.get("bridges", {})
 	board.draw_rect(Rect2(Vector2(10, 10), board.size - Vector2(20, 20)), Color(0.55, 0.45, 0.25))
-	var y := _lines(Vector2(20, 44), Game.t("pz.boil01.plate"), TXT - 8, UiKit.INK)
-	var ec := Vector2(80, board.size.y * 0.55)
-	var oc := Vector2(board.size.x - 80, board.size.y * 0.55)
-	_wheel(ec, 40, str(e.get("teeth", "")))
-	_arrow(ec, 54, str(e.get("dir", "cw")))
-	_wheel(oc, 40, str(o.get("teeth", "")))
-	_arrow(oc, 54, str(o.get("dir", "cw")))
-	_txt(ec + Vector2(-10, 76), "E", TXT - 4, UiKit.INK)
-	_txt(oc + Vector2(-10, 76), "♜", TXT - 4, UiKit.INK)
+	_lines(Vector2(20, 44), Game.t("pz.boil01.plate"), TXT - 8, UiKit.INK)
+	var ec := Vector2(90, board.size.y * 0.55)
+	var oc := Vector2(board.size.x - 90, board.size.y * 0.55)
 	var up := Zone10Puzzles._ints(br.get("up", []))
 	var low := Zone10Puzzles._ints(br.get("low", []))
 	var fill: Dictionary = input["fill"]
+	var u1 := Vector2(ec.x + (oc.x - ec.x) / 3.0, ec.y - 110)
+	var u2 := Vector2(ec.x + (oc.x - ec.x) * 2.0 / 3.0, ec.y - 110)
+	var l1 := Vector2((ec.x + oc.x) * 0.5, ec.y + 100)
+	# QA r1 В-1: the bridges first, the wheels over them — the teeth of E and O are never crossed by a bridge line
 	if not up.is_empty():
-		var u1 := Vector2(ec.x + (oc.x - ec.x) / 3.0, ec.y - 110)
-		var u2 := Vector2(ec.x + (oc.x - ec.x) * 2.0 / 3.0, ec.y - 110)
-		_bridge(ec, u1, str(up[0]))
-		_bridge(u1, u2, str(up[1]))
-		_bridge(u2, oc, str(up[2]))
-		_wheel(u1, 32, str(fill.get("U1", "")), fill.has("U1"))
-		_wheel(u2, 32, str(fill.get("U2", "")), fill.has("U2"))
-		_txt(u1 + Vector2(-14, -44), "U1", TXT - 10, UiKit.INK)
-		_txt(u2 + Vector2(-14, -44), "U2", TXT - 10, UiKit.INK)
+		_bridge(ec, u1, up[0], 40.0, 32.0)
+		_bridge(u1, u2, up[1], 32.0, 32.0)
+		_bridge(u2, oc, up[2], 32.0, 40.0)
 	if not low.is_empty():
-		var l1 := Vector2((ec.x + oc.x) * 0.5, ec.y + 100)
-		_bridge(ec, l1, str(low[0]))
-		_bridge(l1, oc, str(low[1]))
-		_wheel(l1, 32, str(fill.get("L1", "")), fill.has("L1"))
-		_txt(l1 + Vector2(-14, 58), "L1", TXT - 10, UiKit.INK)
+		_bridge(ec, l1, low[0], 40.0, 32.0)
+		_bridge(l1, oc, low[1], 32.0, 40.0)
+	_wheel(ec, 40, _teeth(e.get("teeth", 0)))
+	_wheel(oc, 40, _teeth(o.get("teeth", 0)))
+	_arrow(ec, 56, str(e.get("dir", "cw")))
+	_arrow(oc, 56, str(o.get("dir", "cw")))
+	_txt(ec + Vector2(-10, 80), "E", TXT - 4, UiKit.INK)
+	_txt(oc + Vector2(-10, 80), "♜", TXT - 4, UiKit.INK)
+	if not up.is_empty():
+		_wheel(u1, 32, _teeth(fill.get("U1", 0)), fill.has("U1"))
+		_wheel(u2, 32, _teeth(fill.get("U2", 0)), fill.has("U2"))
+		_txt(u1 + Vector2(-14, -46), "U1", TXT - 10, UiKit.INK)
+		_txt(u2 + Vector2(-14, -46), "U2", TXT - 10, UiKit.INK)
+	if not low.is_empty():
+		_wheel(l1, 32, _teeth(fill.get("L1", 0)), fill.has("L1"))
+		_txt(l1 + Vector2(-14, 60), "L1", TXT - 10, UiKit.INK)
 	if int(input.get("stage", 1)) == 2 or _done:
 		# the side cover open: the feather (hard — under black grease until wiped)
 		var fc := Vector2(board.size.x - 60, 60)
@@ -951,24 +1060,48 @@ func _draw_gear_panel() -> void:
 			board.draw_circle(fc, 14, BLACK_GREASE)
 
 
+## The teeth of a wheel as the panel shows them: a whole number («24», never «24.0» of the JSON); none — empty.
+static func _teeth(t: Variant) -> String:
+	return "%d" % int(t) if t != null and int(t) > 0 else ""
+
+
 func _wheel(c: Vector2, r: float, label: String, on: bool = true) -> void:
 	board.draw_circle(c, r, BRASS if on else Color(0.3, 0.26, 0.18))
 	for k in 12:
 		var a := k * TAU / 12.0
 		board.draw_line(c + Vector2(cos(a), sin(a)) * r, c + Vector2(cos(a), sin(a)) * (r + 6), BRASS_DARK, 4.0)
-	_txt(c - Vector2(12, -8), label, TXT - 8, UiKit.INK)
+	if label != "":
+		var fs := TXT - 6
+		var sz := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+		_txt(c + Vector2(-sz.x * 0.5, _font.get_ascent(fs) * 0.5 - 2), label, fs, UiKit.INK)
 
 
+## The way a wheel turns: an arc over it with an arrowhead at its leading end (QA r1 В-1: a dot was not an arrow).
 func _arrow(c: Vector2, r: float, dir: String) -> void:
 	var cw := dir == "cw"
-	board.draw_arc(c, r, -PI * 0.8, -PI * 0.2, 16, Color(0.6, 0.1, 0.1), 3.0)
-	var end := c + Vector2(cos(-PI * 0.2 if cw else -PI * 0.8), sin(-PI * 0.2 if cw else -PI * 0.8)) * r
-	board.draw_circle(end, 6, Color(0.6, 0.1, 0.1))
+	var col := Color(0.6, 0.1, 0.1)
+	var a0 := -PI * 0.8
+	var a1 := -PI * 0.2
+	board.draw_arc(c, r, a0, a1, 20, col, 4.0)
+	var tip_a := a1 if cw else a0
+	var tip := c + Vector2(cos(tip_a), sin(tip_a)) * r
+	var along := Vector2(-sin(tip_a), cos(tip_a)) * (1.0 if cw else -1.0)    # the way of travel at the tip
+	var nrm := along.orthogonal()
+	board.draw_colored_polygon(PackedVector2Array([tip + along * 16, tip - along * 4 + nrm * 10,
+		tip - along * 4 - nrm * 10]), col)
 
 
-func _bridge(a: Vector2, b: Vector2, label: String) -> void:
-	board.draw_line(a, b, BRASS_DARK, 8.0)
-	_txt((a + b) * 0.5 + Vector2(-16, -10), label, TXT - 8, UiKit.IVORY)
+## A bridge between two wheels: the bar from rim to rim and its number on a plate in the middle, clear of both wheels.
+func _bridge(a: Vector2, b: Vector2, n: int, ra: float, rb: float) -> void:
+	var d := (b - a).normalized()
+	board.draw_line(a + d * ra, b - d * rb, BRASS_DARK, 8.0)
+	var label := "%d" % n
+	var fs := TXT - 8
+	var sz := _font.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+	var m := (a + d * ra + b - d * rb) * 0.5
+	var plate := Rect2(m - Vector2(sz.x * 0.5 + 8, _font.get_height(fs) * 0.5 + 2), Vector2(sz.x + 16, _font.get_height(fs) + 4))
+	board.draw_rect(plate, BRASS_DARK)
+	_txt(Vector2(m.x - sz.x * 0.5, plate.position.y + _font.get_ascent(fs) + 2), label, fs, UiKit.IVORY)
 
 
 # ============================================================ BOIL-04 «Обгоревшие планы» (6.7)
@@ -1073,13 +1206,22 @@ func bil03_pool() -> Array:
 func _side_julian_slots() -> void:
 	for s in Zone10Puzzles.bil03_slots(_v):
 		var k := str(s)
-		side.add_child(_btn(k.to_upper() + ": " + (Zone2PuzzleScreen.source_name(str(input["put"][k])) if input["put"].has(k) else "…"),
-			_sel == k, func() -> void: select_slot(k), 420))
+		side.add_child(_wrap_btn(k.to_upper() + ": " + (Zone2PuzzleScreen.source_name(str(input["put"][k])) if input["put"].has(k) else "…"),
+			_sel == k, func() -> void: select_slot(k)))
 	if _sel == "":
 		return
 	for c in bil03_pool():
 		var id := str(c)
-		side.add_child(_btn(Zone2PuzzleScreen.source_name(id), false, func() -> void: put_card(id), 420))
+		side.add_child(_wrap_btn(Zone2PuzzleScreen.source_name(id), false, func() -> void: put_card(id)))
+
+
+## A button as wide as the column whose long text wraps (QA r1 М-4: «S1: Ночью ворота открыв…» ran off the screen).
+func _wrap_btn(text: String, on: bool, cb: Callable) -> Button:
+	var b := _btn(text, on, cb, 0.0)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.custom_minimum_size.x = 0
+	return b
 
 
 func _draw_julian_slots() -> void:
@@ -1141,19 +1283,19 @@ func _draw_bookcase_hooks() -> void:
 		_txt(Vector2(x - 10, top - 12), Zone10Puzzles.HOOKS[i], TXT - 6, UiKit.LAMP)
 		for s in slots:
 			var sc := Vector2(x, top + h * (s + 0.5))
-			board.draw_line(sc - Vector2(20, 0), sc + Vector2(20, 0), Color(0.5, 0.4, 0.3), 2.0)
-			# the fresh black grease at the hook's nightly socket (N, H — a crescent on one side)
-			if s + 1 == int(tg[i]):
-				if Zone10Puzzles.study06_sided(_v):
-					var sgn := -1.0 if str(ts[i]) == "L" else 1.0
-					board.draw_arc(sc + Vector2(sgn * 22, 0), 12, PI * 0.5 if sgn < 0 else -PI * 0.5,
-						PI * 1.5 if sgn < 0 else PI * 0.5, 12, BLACK_GREASE, 6.0)
-				else:
-					board.draw_circle(sc + Vector2(24, 0), 9, BLACK_GREASE)
-			for dct in _v.get("decoys", []):              # the old brown oil (matte, no side)
+			# the old brown oil (matte, no side): a dull smudge across the socket, both sides alike (QA r1 В-6: an 8 px dot
+			# of the board's own tone was not seen)
+			for dct in _v.get("decoys", []):
 				var dd: Dictionary = dct
 				if int(dd.get(Zone10Puzzles.HOOKS[i], -1)) == s + 1:
-					board.draw_circle(sc + Vector2(-26, 6), 8, BROWN_OIL)
+					_oil_smudge(sc)
+			board.draw_line(sc - Vector2(20, 0), sc + Vector2(20, 0), Color(0.5, 0.4, 0.3), 2.0)
+			# the fresh black grease at the hook's nightly socket (N, H — a crescent on one side), glossy
+			if s + 1 == int(tg[i]):
+				if Zone10Puzzles.study06_sided(_v):
+					_grease_crescent(sc, -1.0 if str(ts[i]) == "L" else 1.0)
+				else:
+					_grease_blot(sc + Vector2(24, 0))
 		var hc := Vector2(x, top + h * (int(input["pos"][i]) - 0.5))
 		board.draw_rect(Rect2(hc - Vector2(14, 14), Vector2(28, 28)), BRASS)
 		if Zone10Puzzles.study06_sided(_v):
@@ -1161,6 +1303,36 @@ func _draw_bookcase_hooks() -> void:
 			board.draw_line(hc, hc + Vector2(sg * 24, -6), BRASS, 5.0)
 		if level() == "easy" and right.has(i):
 			_txt(hc + Vector2(20, -16), "✓", TXT, UiKit.LAMP)
+
+
+## Brown oil: a wide matte smear over the socket — lighter than the board, soft edge, no shine, no side.
+func _oil_smudge(sc: Vector2) -> void:
+	var pts := PackedVector2Array()
+	for k in 20:
+		var a := k * TAU / 20.0
+		pts.append(sc + Vector2(cos(a) * (30.0 + 3.0 * sin(a * 3.0)), sin(a) * (11.0 + 2.0 * cos(a * 2.0))))
+	board.draw_colored_polygon(pts, BROWN_OIL.darkened(0.25))
+	var inner := PackedVector2Array()
+	for p in pts:
+		inner.append(sc + (p - sc) * 0.8)
+	board.draw_colored_polygon(inner, BROWN_OIL)
+
+
+## Black graphite grease, on one side of the socket: a thick crescent with a bright streak of shine along it.
+func _grease_crescent(sc: Vector2, sgn: float) -> void:
+	var c := sc + Vector2(sgn * 22, 0)
+	var a0 := PI * 0.5 if sgn < 0 else -PI * 0.5
+	var a1 := PI * 1.5 if sgn < 0 else PI * 0.5
+	board.draw_arc(c, 12, a0, a1, 16, BLACK_GREASE, 8.0)
+	board.draw_arc(c, 13, a0 + 0.5, a0 + 1.5, 8, Color(0.92, 0.94, 1.0, 0.95), 2.0)    # the shine
+	board.draw_circle(c + Vector2(sgn * 13, -3), 2.0, Color(1, 1, 1))
+
+
+## Black grease (easy, no side): a blot with a highlight.
+func _grease_blot(c: Vector2) -> void:
+	board.draw_circle(c, 10, BLACK_GREASE)
+	board.draw_arc(c + Vector2(-2, -2), 6, PI * 1.05, PI * 1.6, 6, Color(0.92, 0.94, 1.0, 0.95), 2.0)
+	board.draw_circle(c + Vector2(-4, -4), 1.8, Color(1, 1, 1))
 
 
 # ============================================================ CEL-05 (6.3) — automatic at the door

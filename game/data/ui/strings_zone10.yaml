@@ -107,6 +107,8 @@ strings:
   pz.cel03.turn_right:    { ru: "Вправо", en: "Right" }
   pz.cel03.pull:          { ru: "Потянуть", en: "Pull" }
   pz.study06.press:       { ru: "Потянуть шкаф", en: "Pull the bookcase" }
+  opened.gt-p32:          { ru: "ход за книжным шкафом", en: "the passage behind the bookcase" }
+  opened.gt-p33:          { ru: "ход за стеллажом в погребе", en: "the passage behind the cellar rack" }
   topic.jul10.night:      { ru: "О той ночи", en: "About that night" }
   topic.ida10.sheet:      { ru: "Пропавший лист", en: "The missing sheet" }
   topic.cord10.night:     { ru: "Об оранжерее", en: "About the orangery" }
@@ -117,6 +119,6 @@ strings:
   UI-END10-02:            { ru: "После обеда — следующая зона", en: "After lunch — next zone" }
   UI-END10-03:            { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
   UI-END10-04:            { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
-  UI-END10-05:            { ru: "Внизу осталось кое-что необязательное. Идти обедать?", en: "Something optional is still left downstairs. Go to lunch?" }
+  UI-END10-05:            { ru: "Осталось кое-что необязательное. Идти обедать?", en: "Something optional is still left. Go to lunch?" }
   UI-END10-06:            { ru: "Обедать", en: "Go to lunch" }
   UI-END10-07:            { ru: "Остаться", en: "Stay" }

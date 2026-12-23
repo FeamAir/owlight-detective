@@ -469,6 +469,8 @@
 | pz.cel03.turn_right | действие, Н и С | Вправо | Right | |
 | pz.cel03.pull | рычаг | Потянуть | Pull | |
 | pz.study06.press | рычаг | Потянуть шкаф | Pull the bookcase | |
+| opened.gt-p32 | карточка решения, «Открылось:» | ход за книжным шкафом | the passage behind the bookcase | QA r1 В-3: ход откроется в зоне 11, места у гейта нет |
+| opened.gt-p33 | то же | ход за стеллажом в погребе | the passage behind the cellar rack | то же |
 | topic.jul10.night | тема Юлиана | О той ночи | About that night | |
 | topic.ida10.sheet | тема Иды | Пропавший лист | The missing sheet | |
 | topic.cord10.night | тема доктора | Об оранжерее | About the orangery | |
@@ -479,7 +481,7 @@
 | UI-END10-02 | подзаголовок | После обеда — следующая зона | After lunch — next zone | |
 | UI-END10-03 | статистика | Головоломок: {n} из {m} | Puzzles: {n} of {m} | `{m}` — `stats_total` |
 | UI-END10-04 | статистика | Улик и находок: {n} | Clues and finds: {n} | |
-| UI-END10-05 | необязательное осталось | Внизу осталось кое-что необязательное. Идти обедать? | Something optional is still left downstairs. Go to lunch? | |
+| UI-END10-05 | необязательное осталось | Осталось кое-что необязательное. Идти обедать? | Something optional is still left. Go to lunch? | без места: в ветке «погреб» может остаться Юлиан наверху (QA r1 М-7) |
 | UI-END10-06 | кнопка | Обедать | Go to lunch | |
 | UI-END10-07 | кнопка | Остаться | Stay | |
 

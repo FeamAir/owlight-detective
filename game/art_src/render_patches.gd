@@ -138,6 +138,11 @@ func _run() -> void:
 		if acc.is_empty():
 			continue
 		var box: AABB = acc[0]
+		# a patch may name the part of the world its panorama layers frame (meta frame_box): when the meshes it hides
+		# reach round the viewpoint, their bounds would make a near-180° camera and a layer of a few pixels (zone 10
+		# QA r1 В-5: bookcase_open at VP-STUDY-1 — 63×61 px). The diff still decides the crop inside the frame.
+		if p.has_meta("frame_box"):
+			box = p.get_meta("frame_box")
 		var targets: Array = []
 		for vp_id in p.get_meta("vps", []):
 			if vps.has(vp_id):

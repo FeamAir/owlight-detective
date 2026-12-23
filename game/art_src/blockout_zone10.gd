@@ -645,12 +645,17 @@ func _boiler() -> void:
 	b.box(fd + Vector3(-0.06, 0.12, 0.18), Vector3(0.04, 0.04, 0.1), BO.BRASS.darkened(0.3), 0.0, false)       # the latch
 	b.box(fd + Vector3(-0.03, -0.5, 0), Vector3(0.06, 0.08, 0.6), CAST.lightened(0.08), 0.0, false)            # ash door
 	_obj("boil_shafts")
-	for k in 2:                                                                    # shafts east into the wall
+	# the shafts east into the wall: from a bearing plate on the west wall, hung from the ceiling along the way
+	# (QA r1 М-2: they began in the air right over the viewpoint)
+	for k in 2:
 		var y := BCEIL - 0.3 - k * 0.22
 		var z := -59.6 + k * 0.4
-		b.capsule(Vector3(-1.0, y, z), Vector3(BX1 + 0.2, y, z), 0.04, b._mat2(BO.IRON.lightened(0.2), 0.35, 0.7))
-		for x in [-0.6, 1.4]:
-			b.box(Vector3(x, y + 0.12, z), Vector3(0.08, 0.2, 0.08), CAST, 0.0, false)               # hangers
+		b.capsule(Vector3(BX0 + 0.05, y, z), Vector3(BX1 + 0.2, y, z), 0.04, b._mat2(BO.IRON.lightened(0.2), 0.35, 0.7))
+		b.box(Vector3(BX0 + 0.03, y, z), Vector3(0.06, 0.16, 0.16), CAST, 0.0, false)              # the bearing plate
+		for x in [-4.0, -1.6, 0.4, 2.0]:
+			var hh := BCEIL - y                                                              # up to the ceiling
+			b.box(Vector3(x, y + hh * 0.5, z), Vector3(0.06, hh, 0.06), CAST, 0.0, false)           # hangers
+			b.box(Vector3(x, y, z), Vector3(0.12, 0.1, 0.12), CAST, 0.0, false)                     # their bearings
 	for k in 2:                                                                    # steam pipes from the boiler top
 		var z := -57.4 + k * 0.3
 		b.capsule(Vector3(BOILER.x, BCEIL - 0.25, z), Vector3(BX1 + 0.2, BCEIL - 0.25, z), 0.05, _mat(COPPER.darkened(0.2)))
@@ -892,17 +897,28 @@ func _kitchen() -> void:
 		var z := -63.0 + TI * 0.5
 		# the dark landing behind the leaf (spec v0.5 4.1): 0.9 × 2.0, 0.3 deep (floor, back, sides), the top of the
 		# handrail at its east edge going down out of sight; no steps seen from the kitchen
-		var lc := Color("#14110E")
+		var lc := Color("#221C16")                       # QA r1 М-1: a shade lighter, so the landing reads at all
 		var zb := z - 0.3
 		b.box(Vector3(-10.9, F + 0.01, z - 0.15), Vector3(0.9, 0.02, 0.3), lc, 0.0, false)
 		b.box(Vector3(-10.9, F + 1.0, zb), Vector3(0.9, 2.0, 0.02), lc, 0.0, false)
 		for sx in [-0.45, 0.45]:
 			b.box(Vector3(-10.9 + sx, F + 1.0, z - 0.15), Vector3(0.02, 2.0, 0.3), lc, 0.0, false)
-		b.capsule(Vector3(-10.9 + 0.36, F + 0.9, z - 0.08), Vector3(-10.9 + 0.42, F + 0.05, zb + 0.04), 0.022, _mat(OAK.lightened(0.1)))
+		b.capsule(Vector3(-10.9 + 0.36, F + 0.9, z - 0.08), Vector3(-10.9 + 0.42, F + 0.05, zb + 0.04), 0.03, _mat(OAK.lightened(0.3)))
 		b.box(Vector3(-10.9, F + 0.02, z + 0.06), Vector3(0.88, 0.04, 0.1), OAK.lightened(0.05), 0.0, false)    # the sill
 		# hinged on the west jamb (the closed door's keyhole is on the east, zone 2): opened to the west wall, it leaves
 		# the doorway — the dark landing and the rail — in view of VP-KIT-1 (south-east of it)
-		_leaf(Vector3(-10.9 - 0.45, F, z + 0.04), Vector3(1, 0, 0), Vector3(0, 0, 1), 100.0, 0.88, 1.98, Color("#3E3A33"))
+		# QA r1 М-1: a panelled leaf down to the floor (not a flat grey sheet over it): four raised
+		# panels, the knob and the kick plate on its face to the kitchen
+		var lf := _leaf(Vector3(-10.9 - 0.45, F + 0.005, z + 0.04), Vector3(1, 0, 0), Vector3(0, 0, 1), 100.0, 0.88, 2.0, Color("#4A443B"))
+		var ld: Vector3 = lf.get_meta("dir")
+		var ln: Vector3 = lf.get_meta("normal")
+		var lb := Basis(ld, Vector3.UP, ln)
+		var face := 0.03 * (1.0 if ln.dot(Vector3(1, 0, 0.3)) > 0.0 else -1.0)            # the side seen from the kitchen
+		for pr in [[0.25, 0.47, 0.6], [0.63, 0.47, 0.6], [0.25, 1.42, 0.8], [0.63, 1.42, 0.8]]:
+			b.obox(ld * float(pr[0]) + Vector3(0, float(pr[1]), 0) + ln * face, Vector3(0.28, float(pr[2]), 0.012), lb,
+				_mat(Color("#37322B")), lf)
+		b.obox(ld * 0.44 + Vector3(0, 0.06, 0) + ln * face, Vector3(0.84, 0.12, 0.01), lb, _mat(Color("#5A5246")), lf)   # kick plate
+		b.obox(ld * 0.8 + Vector3(0, 0.98, 0) + ln * face * 1.6, Vector3(0.05, 0.05, 0.04), lb, _mat(BO.BRASS), lf)      # knob
 		b.patch_end()
 	b._room("pantry")
 	_obj("pantry_bread_shelf")
@@ -966,9 +982,15 @@ func _study() -> void:
 	# the case as it stands (and the tower face's wall behind it): hidden in bookcase_open
 	for n in _in_box(st, Vector3(10.03, F - 0.1, BC.z - BC_W * 0.5 - 0.1), Vector3(10.7, F + BC_H + 0.3, BC.z + BC_W * 0.5 + 0.1)):
 		_add_list_meta(n, "hide_for", ["state:bookcase_open"])
+	# the tower face behind it: the plaster wall is cut into its pieces round the doorway for good (the same look in
+	# the closed state), and only the doorway's piece is hidden in bookcase_open — the layer is the doorway and the case,
+	# not the whole wall (QA r1 В-5)
 	var tower_face := _in_box(st, Vector3(9.98, F - 0.5, -56.1), Vector3(10.029, C + 0.5, -51.4))
 	for n in tower_face:
-		_add_list_meta(n, "hide_for", ["state:bookcase_open"])
+		if n is MeshInstance3D and (n as MeshInstance3D).mesh is BoxMesh:
+			_split_tower_face(n as MeshInstance3D)
+		else:
+			_add_list_meta(n, "hide_for", ["state:bookcase_open"])
 	# the tower (zone 1's solid 4.5 × 24 box) is rebuilt for good round the shaft behind the case (x 8.6…10,
 	# z −55…−52.5, up to F + 2.3): the same outside, a hollow inside that only the open case shows; hiding the whole
 	# box in the patch would make the patch 24 m tall
@@ -983,7 +1005,10 @@ func _study() -> void:
 	b.box(Vector3(9.3, (F + 2.3 + 24.0) * 0.5, -53.75), Vector3(1.4, 24.0 - F - 2.3, 2.5), sh)
 	if _want_patch("bookcase_open"):
 		b._room("study")
-		b.patch_begin("bookcase_open", ["VP-STUDY-1", "VP-STUDY-2"], ["cu_study_bookcase_open"])
+		var pn: Node3D = b.patch_begin("bookcase_open", ["VP-STUDY-1", "VP-STUDY-2"], ["cu_study_bookcase_open"])
+		# the panorama layers frame the case swung out and the doorway (VP-STUDY-1 is 2.7 m from the hinge; the shaft's
+		# depth, never seen from the room, stays out of the frame)
+		pn.set_meta("frame_box", AABB(Vector3(8.9, F - 0.6, DOOR_Z0 - 0.35), Vector3(3.0, 3.2, DOOR_Z1 - DOOR_Z0 + 0.7)))
 		_bookcase_open()
 		b.patch_end()
 	b._geo = b._geo_root
@@ -995,16 +1020,12 @@ func _bookcase_open() -> void:
 	var bas := Basis(Vector3.UP, deg_to_rad(-th))
 	var c: Vector3 = hinge + bas * (BC - hinge)
 	b._bookcase(c, BC_W, BC_H, 90.0 + th, 12)
-	# the tower face round the doorway (the tower itself is hollowed in _study)
-	var wall := BO.PLASTER.darkened(0.1)
-	b.box(Vector3(10.006, (F + C) * 0.5, -55.55), Vector3(0.012, C - F, 0.9), wall, 0.0, false)
-	b.box(Vector3(10.006, (F + C) * 0.5, -51.95), Vector3(0.012, C - F, 0.9), wall, 0.0, false)
-	b.box(Vector3(10.006, (F + 2.3 + C) * 0.5, -53.75), Vector3(0.012, C - F - 2.3, 2.7), wall, 0.0, false)
+	# the tower face round the doorway stays (_study cut it into pieces; only the doorway's piece is hidden)
 	# the shaft: dark stone, the iron rungs down its west wall, the grease on the top rung
 	b.box(Vector3(8.62, F - 1.0, -53.75), Vector3(0.04, 6.0, 2.5), Color("#3A332B"), 0.0, false)
 	for zz in [-55.0, -52.5]:
 		b.box(Vector3(9.3, F - 1.6, zz), Vector3(1.4, 3.4, 0.04), Color("#3A332B"), 0.0, false)
-	b._omni(Vector3(9.6, F + 0.4, -53.75), LANTERN_WARM, 0.5, 4.0, false)                # Clara's lantern at the threshold
+	b._omni(Vector3(9.6, F + 0.4, -53.75), LANTERN_WARM, 0.5, 2.0, false)                # Clara's lantern at the threshold
 	b.box(Vector3(9.3, F - 3.2, -53.75), Vector3(1.4, 0.1, 2.5), Color("#0A0908"), 0.0, false)
 	b.box(Vector3(9.3, F - 0.03, -53.75), Vector3(1.4, 0.04, 2.5), Color("#0E0C0A"), 0.0, false)          # the hole
 	b.box(Vector3(9.8, F + 0.01, -53.75), Vector3(0.4, 0.02, 2.4), STUDY_SILL, 0.0, false)
@@ -1014,6 +1035,49 @@ func _bookcase_open() -> void:
 	b.capsule(Vector3(8.76, F - 0.25, -53.92), Vector3(8.76, F - 0.25, -53.62), 0.02, b._mat2(GREASE, 0.15, 0.9))
 
 const STUDY_SILL := Color("#3A2E24")
+const DOOR_Z0 := -55.1                  # the doorway in the tower face behind the study bookcase (z, and its height)
+const DOOR_Z1 := -52.4
+const DOOR_H := 2.3
+
+
+## The tower face's plaster wall cut round the doorway: north and south of it, the lintel above, the doorway's piece
+## (hidden in bookcase_open). Same material and metas as the wall, so the closed state renders as before.
+func _split_tower_face(m: MeshInstance3D) -> void:
+	var gb: AABB = m.global_transform * m.get_aabb() if m.is_inside_tree() else m.transform * m.get_aabb()
+	var mat: Material = m.material_override if m.material_override else m.mesh.surface_get_material(0)
+	var parent: Node = m.get_parent()
+	var lo := gb.position
+	var hi := gb.end
+	var pieces: Array = [
+		[Vector3(lo.x, lo.y, lo.z), Vector3(hi.x, hi.y, DOOR_Z0), false],
+		[Vector3(lo.x, lo.y, DOOR_Z1), Vector3(hi.x, hi.y, hi.z), false],
+		[Vector3(lo.x, F + DOOR_H, DOOR_Z0), Vector3(hi.x, hi.y, DOOR_Z1), false],
+		[Vector3(lo.x, lo.y, DOOR_Z0), Vector3(hi.x, F + DOOR_H, DOOR_Z1), true]]
+	for pc in pieces:
+		var a: Vector3 = pc[0]
+		var z: Vector3 = pc[1]
+		if z.z - a.z <= 0.001 or z.y - a.y <= 0.001:
+			continue
+		var mi := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = z - a
+		mi.mesh = bm
+		mi.material_override = mat
+		mi.cast_shadow = m.cast_shadow
+		mi.layers = m.layers
+		for k in m.get_meta_list():
+			var mv: Variant = m.get_meta(k)
+			mi.set_meta(k, mv.duplicate() if mv is Array or mv is Dictionary else mv)
+		parent.add_child(mi)
+		var c := (a + z) * 0.5
+		if mi.is_inside_tree():
+			mi.global_position = c
+		else:
+			mi.position = c
+		if bool(pc[2]):
+			_add_list_meta(mi, "hide_for", ["state:bookcase_open"])
+	parent.remove_child(m)
+	m.free()
 
 
 ## VP-HALL-1: the clock at nine (the whole zone; values EV-ZONE10-ENTER.clock — programmer 1).
