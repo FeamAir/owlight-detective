@@ -900,7 +900,9 @@ func _kitchen() -> void:
 			b.box(Vector3(-10.9 + sx, F + 1.0, z - 0.15), Vector3(0.02, 2.0, 0.3), lc, 0.0, false)
 		b.capsule(Vector3(-10.9 + 0.36, F + 0.9, z - 0.08), Vector3(-10.9 + 0.42, F + 0.05, zb + 0.04), 0.022, _mat(OAK.lightened(0.1)))
 		b.box(Vector3(-10.9, F + 0.02, z + 0.06), Vector3(0.88, 0.04, 0.1), OAK.lightened(0.05), 0.0, false)    # the sill
-		_leaf(Vector3(-10.9 + 0.45, F, z + 0.04), Vector3(-1, 0, 0), Vector3(0, 0, 1), 100.0, 0.88, 1.98, Color("#3E3A33"))
+		# hinged on the west jamb (the closed door's keyhole is on the east, zone 2): opened to the west wall, it leaves
+		# the doorway — the dark landing and the rail — in view of VP-KIT-1 (south-east of it)
+		_leaf(Vector3(-10.9 - 0.45, F, z + 0.04), Vector3(1, 0, 0), Vector3(0, 0, 1), 100.0, 0.88, 1.98, Color("#3E3A33"))
 		b.patch_end()
 	b._room("pantry")
 	_obj("pantry_bread_shelf")

@@ -163,18 +163,18 @@ patches:
   cellar_door_open:
     shown_in:
     - cam:
-        pitch: -8.55
-        rect: [0.217025, 0.070625, 0.749298, 0.978125]
-        tx: 0.316046
-        ty: 0.473034
-        yaw: 55.97
-      height_deg: 46.44
+        pitch: -8.2
+        rect: [0.101869, 0.09, 0.799065, 0.9275]
+        tx: 0.300281
+        ty: 0.449019
+        yaw: 55.07
+      height_deg: 41.2
       image: cellar_door_open_at_VP-KIT-1
-      pitch: -9.87
-      px: [569, 1452]
+      pitch: -8.65
+      px: [746, 1340]
       vp: VP-KIT-1
-      width_deg: 19.09
-      yaw: 55.35
+      width_deg: 23.63
+      yaw: 53.35
   chest_open:
     shown_in:
     - cam:
