@@ -100,6 +100,14 @@ clues:                                   # карточки «Улики», те
   - { id: CL-DRAFT,        text: card.cl_draft,        source: PZ-CEL-01 }
   - { id: CL-JULIAN-SHELF, text: card.cl_julian_shelf, source: PZ-BIL-03, evidence_no: 10 }
   - { id: CL-FELIX-2330,   text: card.cl_felix_2330,   source: PZ-BIL-03 }
+  # --- зона 11 (slice-11-spec v0.2, 8.1; тексты 7.1). {route_words} — слова маршрута по языку (Zone11.text_params)
+  - { id: CL-FRAG-FOUND,   text: card.cl_frag_found,   source: PZ-PASS-04 }
+  - { id: CL-BREAD-CACHE,  text: card.cl_bread_cache,  source: PZ-PASS-04 }
+  - { id: CL-WIRE-TUG,     text: card.cl_wire_tug,     source: PZ-PASS-01 }        # бонус (усиливает улику 2)
+  - { id: CL-HIDDEN-FORK,  text: card.cl_hidden_fork,  source: PZ-PASS-03 }
+  - { id: CL-FORK-ROUTE,   text: card.cl_fork_route,   source: PZ-PASS-02 }        # Ф-V-2 (или CL-FELIX-PLAN)
+  - { id: CL-FELIX-STAYED, text: card.cl_felix_stayed, source: PZ-GATE-04 }        # LL-5
+  - { id: CL-DIN-1945,     text: card.cl_din_1945,     source: PZ-DIN-02 }         # LL-6
 
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
@@ -224,7 +232,8 @@ snapshots:
   - { id: SNAP-BUS-SCHEDULE,    asset: snap_bus_schedule,    auto: all, title: snap.bus, params_from: values.SNAP-BUS-SCHEDULE }
   - { id: SNAP-STUDY-CUP,       asset: snap_study_cup,       auto: all, title: snap.cup, params_from: values.PZ-DIN-01.tarn_cup }
   - { id: SNAP-LIV-BOXPHOTO,    asset: snap_box_photo,       auto: all, title: snap.box_photo }
-  - { id: SNAP-DIN-SEATING,     asset: snap_placecards,      auto: all, title: snap.placecards }
+  # имена на карточках рисует код из values (решение 80 п. 1; scripts/ui/zone11_snaps.gd): test ≠ release
+  - { id: SNAP-DIN-SEATING,     asset: snap_placecards,      auto: all, title: snap.placecards, params_from: values.PZ-DIN-02 }
   - { id: SNAP-HALL-DIAL,       asset: snap_hall_dial,       auto: all, title: card.cl_hall_dial, params_from: values.PZ-HALL-01.dial_windows }
   - { id: SNAP-TILES-SKETCH,    asset: snap_tiles_sketch,    auto: all, title: snap.tiles_sketch }
   - { id: SNAP-MIDNIGHT-SKETCH, asset: snap_midnight_sketch, auto: all, title: snap.midnight_sketch }   # v2.0: desk drawer, by touch
@@ -270,6 +279,9 @@ snapshots:
   #   кальками и номерами отводов (PZ-BOIL-03), собранный лист планов: штамп библиотеки и стрелки route (PZ-BOIL-04)
   - { id: SNAP-BOIL-ROUTE,  asset: snap_boil_route,  auto: all, title: snap.boil_route,  params_from: values.PZ-BOIL-03 }
   - { id: SNAP-PLANS-BURNT, asset: snap_plans_burnt, auto: all, title: snap.plans_burnt, params_from: values.PZ-BOIL-04 }
+  # зона 11 (8.2): рисует код из values (scripts/ui/zone11_snaps.gd)
+  - { id: SNAP-PASS-PLAN,      asset: snap_pass_plan,      auto: all, title: snap.pass_plan,      params_from: values.PZ-PASS-05 }
+  - { id: SNAP-PASS-PERISCOPE, asset: snap_pass_periscope, auto: all, title: snap.pass_periscope, params_from: values.PZ-PASS-03 }
 
 codes:                                   # авто только на Л (каркас 3.3), см. 5.1
   - { id: CODE-PILLARS-ORDER,   from: values.PZ-GATE-01.pillars, kind: signs, title: code.pillars }
@@ -627,6 +639,9 @@ margin_notes:
   # зона 10 (slice-10-texts 7): шестое перо — после BOIL-01 (CL-PATH-F6), погреб — после «Ночных визитов»
   - { text: nb.margin.feather6,  when: has_clue.CL-PATH-F6 }
   - { text: nb.margin.cellar,    when: has_clue.CL-CRUMBS }
+  # зона 11 (slice-11-texts 7.1): после тайника и после «Ужина четырнадцатого»
+  - { text: nb.margin.cache,     when: solved.PZ-PASS-04 }
+  - { text: nb.margin.supper,    when: solved.PZ-DIN-02 }
 # engine: «Что доказывает» of a clue card appears only after the player's own deduction (the puzzle / the board).
 clue_proves_after:
   CL-COAT-DRY: chapter.case01

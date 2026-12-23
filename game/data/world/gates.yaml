@@ -36,3 +36,7 @@ gates:
   - { id: GT-P31,  kind: event,  by: PZ-CEL-05,      opens: [VP-CEL-1, VP-BOIL-1] }
   - { id: GT-P33,  kind: event,  by: PZ-CEL-03,      opens: [] }
   - { id: GT-P32,  kind: event,  by: PZ-STUDY-06,    opens: [] }
+# зона 11 (slice-11-spec 3.2, 4.3, 7.2): П34 — щеколда изнутри хода в бильярдную (EV-P34, HS-PASS-P34); П36 — за
+#   задвижкой к нижней площадке башни (PASS-05 после звонка Хальд; дальше — зона 12)
+  - { id: GT-P34,  kind: event,  by: EV-P34,         opens: [VP-PASS-1, VP-BIL-1] }
+  - { id: GT-P36,  kind: event,  by: PZ-PASS-05,     opens: [] }

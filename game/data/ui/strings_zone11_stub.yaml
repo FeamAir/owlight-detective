@@ -1,0 +1,4 @@
+# Заглушки строк зоны 11 (программист 1): ключи движка, которых нет в slice-11-texts.md. Ключ из strings_zone11.yaml
+#   (GENERATED) заглушку перекрывает.
+strings:
+  speaker.HALD:               { ru: "Инспектор Хальд", en: "Inspector Hald" }

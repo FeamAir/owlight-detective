@@ -41,3 +41,6 @@ locations:
 #   (page basement, map.sheet.basement; floorplan_basement.json — programmer 2's render, blockout zone 10)
   - { id: LOC-CELLAR, name_key: room.cellar, map: { page: basement, node: cellar }, lighting: [lamp] }
   - { id: LOC-BOILER, name_key: room.boiler, map: { page: basement, node: boiler }, lighting: [lamp] }
+# zone 11 (slice-11-spec 4.1, 4.3): the passages — two nodes under the pantry and the study, the main passage under the
+#   yard; the «Подвал» sheet (map.sheet.basement.passages) — programmer 2's blockout
+  - { id: LOC-PASSAGES, name_key: room.passages, map: { page: basement, node: passages }, lighting: [lantern] }

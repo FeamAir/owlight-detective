@@ -2751,5 +2751,234 @@ nodes:
     requires: { all_of: [EV-Z10-LUNCH] }
     trigger: { npc: MARTHA, dialog: END10 }
     nav: { area: [HINT-NAV-G46-A1] }
+  # ================================================================== ЗОНА 11 «День 3, после обеда: ходы, лента ворот, рассадка,
+  # звонок Хальд» — docs/levels/slice-11-spec.md v0.2, 3 и 11.2 (решения 80–82). engine: zone: 11 — граф проверяет
+  #   tools/zone11_data.py; экраны — Zone11PuzzleScreen (scripts/puzzles/zone11_puzzle_screen.gd), режим = screen.
+  #   BIL-03 — узел зоны 10 (если в зоне 10 вход был через погреб, решается здесь). Ф-V-2: PASS-05 принимает
+  #   CL-FORK-ROUTE (PASS-02) или CL-FELIX-PLAN (BOIL-04).
+  - id: EV-ZONE11-ENTER
+    zone: 11
+    kind: event
+    location: LOC-KIT
+    requires: { all_of: [EV-ZONE10-END] }
+    trigger: { after: EV-ZONE10-END }
+    unlocks: [IT-LANTERN]
+    nav: { area: [HINT-NAV-Z11-A1] }
+  - id: PZ-PASS-04
+    zone: 11
+    kind: puzzle
+    type: T01
+    screen: code_lock
+    location: LOC-PASSAGES
+    hotspot: HS-PASS-CACHE
+    rating: 4
+    mandatory: true
+    loc_class: A
+    requires: { any_of: [[GT-P33], [GT-P32]], all_of: [EV-ZONE11-ENTER] }
+    sources: [CL-GRIMM-LETTERS]
+    unlocks: [CL-FRAG-FOUND, CL-BREAD-CACHE]
+    on_solved_line: DLG-PASS-042
+    logic_line: LOGIC-PASS-04
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-PASS04-E, normal: FB-PASS04-N, hard: FB-PASS04-N } ]
+    nav:
+      area: [HINT-NAV-PASS04-A1]
+      precise: [HINT-NAV-PASS04-P1]
+      missing: HINT-NAV-PASS04-M-REG
+    on_solved_flow:
+      reactions:
+        - { line: REACT-PASS04-1, tag: clean }
+        - { line: REACT-PASS04-2, tag: story }
+        - { line: REACT-PASS04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-PASS-01
+    zone: 11
+    kind: puzzle
+    type: T16
+    screen: bell_wire
+    location: LOC-PASSAGES
+    hotspot: HS-PASS-WIRE
+    rating: 2
+    mandatory: false
+    loc_class: A
+    requires: { any_of: [[GT-P33], [GT-P32]], all_of: [EV-ZONE11-ENTER] }
+    unlocks: [CL-WIRE-TUG]
+    on_solved_line: DLG-PASS-022
+    logic_line: LOGIC-PASS-01
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
+    bonus: true
+    nav:
+      area: [HINT-NAV-PASS01-A1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-PASS01-1, tag: clean }
+        - { line: REACT-PASS01-2, tag: story }
+        - { line: REACT-PASS01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-PASS-03
+    zone: 11
+    kind: puzzle
+    type: T13
+    screen: periscope
+    location: LOC-PASSAGES
+    hotspot: HS-PASS-MIRRORS
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { any_of: [[GT-P33], [GT-P32]], all_of: [EV-ZONE11-ENTER] }
+    unlocks: [CL-HIDDEN-FORK, SNAP-PASS-PERISCOPE]
+    on_solved_line: DLG-PASS-030
+    logic_line: LOGIC-PASS-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-PASS03-E, normal: FB-PASS03-N, hard: FB-PASS03-N } ]
+    nav:
+      area: [HINT-NAV-PASS03-A1]
+      precise: [HINT-NAV-PASS03-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-PASS03-1, tag: clean }
+        - { line: REACT-PASS03-2, tag: story }
+        - { line: REACT-PASS03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-PASS-02
+    zone: 11
+    kind: puzzle
+    type: T02
+    screen: fork_marks
+    location: LOC-PASSAGES
+    hotspot: HS-PASS-MARKS
+    rating: 4
+    mandatory: false
+    loc_class: A
+    requires: { any_of: [[GT-P33], [GT-P32]], all_of: [EV-ZONE11-ENTER], clues: [CL-HALL-DIAL] }
+    sources: [CL-HALL-DIAL]
+    unlocks: [CL-FORK-ROUTE]
+    on_solved_line: DLG-PASS-013
+    logic_line: LOGIC-PASS-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-PASS02-E, normal: FB-PASS02-N, hard: FB-PASS02-N } ]
+    fork: F-V-2
+    nav:
+      area: [HINT-NAV-PASS02-A1]
+      precise: [HINT-NAV-PASS02-P1]
+      missing: HINT-NAV-PASS02-M-DIAL
+    on_solved_flow:
+      reactions:
+        - { line: REACT-PASS02-1, tag: clean }
+        - { line: REACT-PASS02-2, tag: story }
+        - { line: REACT-PASS02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-GATE-04
+    zone: 11
+    kind: puzzle
+    type: T15
+    screen: gate_tape
+    location: LOC-GATE
+    hotspot: HS-GATE-RECORDER
+    rating: 4
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [EV-ZONE11-ENTER], clues: [CL-FELIX-2330, CL-WATERGATE] }
+    sources: [SNAP-GATE-TAPE, SNAP-BUS-SCHEDULE]
+    unlocks: [CL-FELIX-STAYED]
+    on_solved_line: DLG-GATE11-010
+    logic_line: LOGIC-GATE-04
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-GATE04-E, normal: FB-GATE04-N, hard: FB-GATE04-N } ]
+    nav:
+      area: [HINT-NAV-GATE04-A1]
+      precise: [HINT-NAV-GATE04-P1]
+      missing: HINT-NAV-GATE04-M-TAPE
+    on_solved_flow:
+      reactions:
+        - { line: REACT-GATE04-1, tag: clean }
+        - { line: REACT-GATE04-2, tag: story }
+        - { line: REACT-GATE04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-DIN-02
+    zone: 11
+    kind: puzzle
+    type: T10
+    screen: supper_grid
+    location: LOC-DIN
+    hotspot: HS-DIN-PLACECARDS
+    rating: 5
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [EV-ZONE11-ENTER], clues: [CL-FELIX-STAYED, CL-DOLLHOUSE-MAP] }
+    sources: [SNAP-DIN-SEATING]
+    unlocks: [CL-DIN-1945]
+    on_solved_line: DLG-DIN11-010
+    logic_line: LOGIC-DIN-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-DIN02-E, normal: FB-DIN02-N, hard: FB-DIN02-N } ]
+    nav:
+      area: [HINT-NAV-DIN02-A1]
+      precise: [HINT-NAV-DIN02-P1]
+      missing: HINT-NAV-DIN02-M-SEATING
+    on_solved_flow:
+      reactions:
+        - { line: REACT-DIN02-1, tag: clean }
+        - { line: REACT-DIN02-2, tag: story }
+        - { line: REACT-DIN02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # П34 (7.2): щеколда изнутри хода — короткий путь в дом (HS-PASS-P34)
+  - id: EV-P34
+    zone: 11
+    kind: event
+    location: LOC-PASSAGES
+    requires: { all_of: [EV-ZONE11-ENTER] }
+    trigger: { hotspot: HS-PASS-P34 }
+    unlocks: [GT-P34]
+    nav: { area: [HINT-NAV-Z11-A1] }
+  # звонок Хальд (slice_11.yaml events): телефон в холле после SEC-03, GATE-04 и DIN-02 (библия 13.3)
+  - id: EV-HALD-CALL
+    zone: 11
+    kind: event
+    location: LOC-HALL
+    requires: { all_of: [PZ-SEC-03, PZ-GATE-04, PZ-DIN-02] }
+    trigger: { hotspot: HS-HALL-PHONE }
+    unlocks: []
+    nav: { area: [HINT-NAV-HALD-A1] }
+  - id: PZ-PASS-05
+    zone: 11
+    kind: puzzle
+    type: T14
+    screen: maze_path
+    location: LOC-PASSAGES
+    hotspot: HS-PASS-MAZE
+    rating: 3
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [EV-ZONE11-ENTER, PZ-BOIL-02, EV-HALD-CALL], clues: [CL-HIDDEN-FORK, CL-CRUMBS, CL-DOLLHOUSE-MAP], any_of: [[CL-FORK-ROUTE], [CL-FELIX-PLAN]] }
+    unlocks: [GT-P36]
+    on_solved_line: DLG-PASS-061
+    logic_line: LOGIC-PASS-05
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-PASS05-E, normal: FB-PASS05-N, hard: FB-PASS05-N } ]
+    nav:
+      area: [HINT-NAV-PASS05-A1]
+      precise: [HINT-NAV-PASS05-P1]
+    on_solved_flow:
+      reactions:
+        - { line: REACT-PASS05-1, tag: clean }
+        - { line: REACT-PASS05-2, tag: story }
+        - { line: REACT-PASS05-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # конец (slice_11.yaml end): П36 → нижняя площадка башни → «Конец зоны 11»
+  - id: EV-ZONE11-END
+    zone: 11
+    kind: event
+    location: LOC-PASSAGES
+    requires: { all_of: [GT-P36] }
+    trigger: { after: PZ-PASS-05 }
+    nav: { area: [HINT-NAV-PASS05-A1] }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

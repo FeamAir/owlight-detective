@@ -48,7 +48,8 @@ PARAM_RE = re.compile(r"\{([a-z_]+)\}")
 FIELD_ORDER = ("line_id", "speaker_id", "emotion", "style", "status", "params",
                "template_ru", "template_en", "text_ru", "text_en", "audio_ru", "audio_en", "note")
 SPEAKERS = {"МАРТА": "MARTHA", "ВЕРОНИКА": "VERONICA", "ФЕЛИКС": "FELIX", "ЮЛИАН": "JULIAN", "КЛАРА": "CLARA",
-            "ТАРН": "TARN", "ГОЛОС ЗА ДВЕРЬЮ": "IDA", "ДОКТОР": "DOCTOR", "ИДА": "IDA"}
+            "ТАРН": "TARN", "ГОЛОС ЗА ДВЕРЬЮ": "IDA", "ДОКТОР": "DOCTOR", "ИДА": "IDA",
+            "ХАЛЬД": "HALD"}                              # zone 11 (decision 81): inspector Hald on the phone
 EMOTIONS = ("calm", "thoughtful", "surprised", "neutral", "guarded", "upset", "smile", "angry", "sad")
 HEADER = """\
 # Все реплики, мысли, подсказки, показ логики и реакции на ошибку (решение №11).
@@ -467,6 +468,13 @@ STRINGS10 = ROOT / "game" / "data" / "ui" / "strings_zone10.yaml"
 HEADER10 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I»", "зоны 10 «Утро дня 3: погреб, котельная, вход в ходы»") \
     .replace("slice-02-texts.md", "slice-10-texts.md")
 HEADER_S10 = HEADER_S2.replace("зоны 2", "зоны 10").replace("slice-02-texts.md", "slice-10-texts.md")
+TEXTS11 = ROOT / "docs" / "levels" / "slice-11-texts.md"
+LINES11 = ROOT / "game" / "data" / "lines" / "lines_zone11.yaml"
+STRINGS11 = ROOT / "game" / "data" / "ui" / "strings_zone11.yaml"
+HEADER11 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I»",
+                           "зоны 11 «День 3, после обеда: ходы, лента ворот, рассадка, звонок Хальд»") \
+    .replace("slice-02-texts.md", "slice-11-texts.md")
+HEADER_S11 = HEADER_S2.replace("зоны 2", "зоны 11").replace("slice-02-texts.md", "slice-11-texts.md")
 
 # Zone n ≥ 3: texts file, the body with the line tables (from the first section to «## 13. Строки интерфейса»),
 # output files, headers. The earlier zones' files own their IDs and keys (a repeat is skipped and reported).
@@ -493,6 +501,9 @@ LATER_ZONES = {
     # zone 10: the same (texts v0.1, spec 14.3 C: «## 1. Вход» … «## 11. Строки интерфейса»)
     "10": {"texts": TEXTS10, "first": "## 1. Вход", "end": "## 11. Строки интерфейса", "lines": LINES10,
            "strings": STRINGS10, "header": HEADER10, "header_s": HEADER_S10, "title": "slice-10-texts"},
+    # zone 11: the same (texts v0.1, spec v0.2 14.3 D: «## 1. Вход» … «## 11. Строки интерфейса»)
+    "11": {"texts": TEXTS11, "first": "## 1. Вход", "end": "## 11. Строки интерфейса", "lines": LINES11,
+           "strings": STRINGS11, "header": HEADER11, "header_s": HEADER_S11, "title": "slice-11-texts"},
 }
 
 
@@ -634,14 +645,14 @@ def canon_line_ids() -> set[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--zone", choices=("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "all"), default="all")
+    ap.add_argument("--zone", choices=("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "all"), default="all")
     args = ap.parse_args()
     # «all» = zones 1–3, and zone 4 only once lines_zone4.yaml exists: the first zone-4 run is an explicit
     # `--zone 4`, after the level designer's spec v0.3 (coordinator, 11.12)
     zones = ({"1", "2", "3"} | ({"4"} if LINES4.exists() else set()) | ({"5"} if LINES5.exists() else set())
               | ({"6"} if LINES6.exists() else set()) | ({"7"} if LINES7.exists() else set())
               | ({"8"} if LINES8.exists() else set()) | ({"9"} if LINES9.exists() else set())
-              | ({"10"} if LINES10.exists() else set())) \
+              | ({"10"} if LINES10.exists() else set()) | ({"11"} if LINES11.exists() else set())) \
         if args.zone == "all" else {args.zone}
     early = zones - set(LATER_ZONES)
     rc = sync_lines(early, args.dry_run) if early else 0

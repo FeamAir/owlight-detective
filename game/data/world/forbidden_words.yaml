@@ -43,4 +43,6 @@ forbidden:
           'DLG-END6-*', 'UI-END6-*', fact.ida.weld, people.ida.full, fact.night.ida_workshop, nb.casepage.zone6,
           item.punch_card.desc, item.phono_crank.desc,
           # зона 10 (slice-10-texts): после признания Иды (зона 6) — лист деда пропал у Иды
-          card.cl_frag_stolen, nb.casepage.zone10]
+          card.cl_frag_stolen, nb.casepage.zone10,
+          # зона 11 (slice-11-texts): после признания Иды — лист деда найден в тайнике
+          nb.casepage.zone11, card.cl_frag_found, 'nb.clue.cl_frag_found.*', DLG-PASS-042]

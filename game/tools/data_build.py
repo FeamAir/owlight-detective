@@ -1259,6 +1259,8 @@ def check_closeups_and_people(d: dict, rep: Report) -> None:
                     rep.warn(msg + " — zone 9, waiting for the blockout render (programmer 2)")
                 elif zone10_data.hotspot_awaiting_render(d, hs):
                     rep.warn(msg + " — zone 10, waiting for the blockout render (programmer 2)")
+                elif zone11_data.awaiting_render(d, hs.get("vp", "")):
+                    rep.warn(msg + " — zone 11, waiting for the blockout render (programmer 2)")
                 else:
                     rep.err(msg)
     pa = (d.get("pano_anchors") or {}).get("viewpoints") or {}

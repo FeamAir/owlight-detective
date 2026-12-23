@@ -475,3 +475,32 @@ viewpoints:
     exits:
       - { to: VP-CEL-1, yaw: 180, pitch: -10.7, icon: door, label_key: exit.to_cellar, bend: true }
     hotspots: [HS-BOIL-PANEL, HS-BOIL-FIREBOX, HS-BOIL-SCHEME, HS-BOIL-PIPES]
+  # зона 11 (slice-11-spec 4.1–4.3): два узла ходов, только фонарь (каркас и рендер — программист 2)
+  - id: VP-PASS-1
+    location: LOC-PASSAGES
+    panorama: pan_pass_1
+    heading: 180
+    entry_yaw: 180
+    entry_from: {VP-CEL-1: {yaw: 270}, VP-PASS-2: {yaw: 315}, VP-BIL-1: {yaw: 166}}
+    interior: true
+    light: lantern
+    exits:
+      - { to: VP-CEL-1, yaw: 90, pitch: -22, icon: stairs, label_key: exit.to_cellar_up, gate: GT-P33,
+          only_if: { flag: gate.GT-P33 } }
+      - { to: VP-PASS-2, yaw: 140, pitch: -10, icon: walk, label_key: exit.passage_east }
+      - { to: VP-BIL-1, yaw: 346, pitch: 16, icon: stairs, label_key: exit.to_billiard, gate: GT-P34,
+          only_if: { flag: gate.GT-P34 } }
+    hotspots: [HS-PASS-P34, HS-PASS-CACHE, HS-PASS-WIRE]
+  - id: VP-PASS-2
+    location: LOC-PASSAGES
+    panorama: pan_pass_2
+    heading: 90
+    entry_yaw: 90
+    entry_from: {VP-STUDY-2: {yaw: 186}, VP-PASS-1: {yaw: 34}}
+    interior: true
+    light: lantern
+    exits:
+      - { to: VP-STUDY-2, yaw: 6, pitch: -6, icon: stairs, label_key: exit.to_study_up, gate: GT-P32,
+          only_if: { flag: gate.GT-P32 } }
+      - { to: VP-PASS-1, yaw: 214, pitch: -10, icon: walk, label_key: exit.passage_west }
+    hotspots: [HS-PASS-MIRRORS, HS-PASS-MARKS, HS-PASS-MAZE]

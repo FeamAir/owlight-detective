@@ -1890,3 +1890,65 @@ hotspots:
       - when: {flag: solved.PZ-BOIL-03}
         open_puzzle: PZ-BOIL-02
       - {when: null, line: DLG-BOIL-020} # «Какой отвод куда?»
+  # ---------------------------------------------------------------- зона 11 (slice-11-spec v0.2, 5.1–5.2): ходы
+  - id: HS-PASS-P34                      # ступени к П34, щеколда изнутри (EV-P34 → GT-P34, 7.2)
+    vp: VP-PASS-1
+    pos: { yaw: 346, pitch: -4, size_deg: 12 }
+    action:
+      kind: closeup
+      asset: cu_bil_p34
+      states:
+      - when: {flag: gate.GT-P34}
+        kind: line
+        line: DLG-PASS-051
+      - {when: null, line: DLG-PASS-050}
+  - id: HS-PASS-CACHE                    # ниша на навесном замке, табличка «_ _ / _ _» (PASS-04)
+    vp: VP-PASS-1
+    pos: { yaw: 182, pitch: -14, size_deg: 14 }
+    action:
+      kind: closeup
+      asset: cu_pass_cache
+      states:
+      - when: {flag: solved.PZ-PASS-04}
+        kind: line
+        line: DLG-PASS-040
+      - {when: null, line_once: DLG-PASS-041, open_puzzle: PZ-PASS-04}
+  - id: HS-PASS-WIRE                     # лаз с проводом звонка, глазок в гостиную (PASS-01, бонус)
+    vp: VP-PASS-1
+    pos: { yaw: 295, pitch: 10, size_deg: 12 }
+    action:
+      kind: closeup
+      asset: cu_pass_wire
+      states:
+      - when: {flag: solved.PZ-PASS-01}
+      - {when: null, open_puzzle: PZ-PASS-01}
+  - id: HS-PASS-MIRRORS                  # ряд ниш с зеркалами, решётка в конце (PASS-03)
+    vp: VP-PASS-2
+    pos: { yaw: 90, pitch: -5, size_deg: 30 }
+    action:
+      kind: closeup
+      asset: cu_pass_periscope
+      states:
+      - when: {flag: solved.PZ-PASS-03}
+      - {when: null, line_once: DLG-PASS-031, open_puzzle: PZ-PASS-03}
+  - id: HS-PASS-MARKS                    # первая развилка у входа в лабиринт, метка на стене (PASS-02)
+    vp: VP-PASS-2
+    pos: { yaw: 162, pitch: -9, size_deg: 14 }
+    action:
+      kind: closeup
+      asset: cu_pass_marks
+      states:
+      - when: {flag: solved.PZ-PASS-02}
+      - when: {flag: has_clue.CL-HALL-DIAL}
+        line_once: DLG-PASS-010
+        open_puzzle: PZ-PASS-02
+      - {when: null, line: DLG-PASS-010}
+  - id: HS-PASS-MAZE                     # вход в лабиринт (PASS-05); до условий — Zone11.maze_block (entry_blocks)
+    vp: VP-PASS-2
+    pos: { yaw: 185, pitch: -30, size_deg: 14 }
+    action:
+      kind: closeup
+      asset: cu_pass_plan
+      states:
+      - when: {flag: solved.PZ-PASS-05}
+      - {when: null, open_puzzle: PZ-PASS-05}
