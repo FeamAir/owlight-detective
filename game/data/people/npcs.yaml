@@ -79,6 +79,8 @@ npcs:
       #   «Гашу лампы внизу…» → «Ночь 2» → «Конец зоны 9»)
       # зона 10 (slice-10-spec 7.1, 7.3): утро дня 3 — на кухне (сцена с бельём — Zone10.morning, без выбора; потом
       #   прежние темы + MARTHA10.*); после колокольчика (EV-Z10-LUNCH) — там же, «Садитесь» (END10 → конец зоны)
+      # зона 11 (slice-11-spec 7.1): после обеда — на кухне всю зону (MARTHA11; тема ужина — после DLG-DIN11-002)
+      - { id: kitchen11, anchor: NPC-KIT-MARTHA, dialog: MARTHA11, when: ev.EV-ZONE11-ENTER }
       - { id: kitchen_end10, anchor: NPC-KIT-MARTHA, dialog: END10, when: ev.EV-Z10-LUNCH }
       - { id: kitchen10, anchor: NPC-KIT-MARTHA, dialog: KIT, when: ev.EV-ZONE10-ENTER }
       - { id: hall9, anchor: NPC-HALL-MARTHA, dialog: END9, when: ev.EV-NIGHT2-CALL }
@@ -151,6 +153,11 @@ npcs:
     figure: fig_julian
     placements:
       # зона 10 (slice-10-spec 6.10, 7.1): в бильярдной; тема JUL10.night открывает «Разговор с Юлианом» (BIL-03)
+      # зона 11 (slice-11-spec 7.1, 7.2; тексты 5.5): в бильярдной. BIL-03 не было — JUL11N (вступление DLG-JUL11-003,
+      #   если П34 уже открыта — greet_once, иначе DLG-JUL10-001; тема «О той ночи» открывает BIL-03); была — JUL11
+      #   (DLG-JUL11-010, если П34 ещё закрыта); сцена П34 при Юлиане засчитывает знакомство (Zone11.open_p34)
+      - { id: julian_bil11, anchor: NPC-BIL-JULIAN, dialog: JUL11, when: [ev.EV-ZONE11-ENTER, solved.PZ-BIL-03] }
+      - { id: julian_bil11n, anchor: NPC-BIL-JULIAN, dialog: JUL11N, when: ev.EV-ZONE11-ENTER }
       - { id: julian_bil10b, anchor: NPC-BIL-JULIAN, dialog: JUL10B, when: [ev.EV-ZONE10-ENTER, solved.PZ-BIL-03] }
       - { id: julian_bil10, anchor: NPC-BIL-JULIAN, dialog: JUL10, when: ev.EV-ZONE10-ENTER }
       - { id: julian_bil, anchor: NPC-BIL-JULIAN, dialog: BILJUL, when: ev.EV-P22 }
@@ -165,6 +172,8 @@ npcs:
       # зона 6 (slice-06-spec 7.1): в библиотеке за столом у окна — до конца зоны (сцена признания — там же)
       # зона 7 (slice-07-spec 7.1): у себя за столом; до ARCH-03 — «мне нужно побыть одной» (IDA7); сцена EV-FRAG-IDA
       # зона 10 (slice-10-spec 7.1): утро дня 3 — в библиотеке у окна (лист деда пропал; IDA10, необязательно)
+      # зона 11 (slice-11-spec 7.1): после обеда — в библиотеке (IDA11); фонарь Клары она вернула на кухне (Zone11.enter)
+      - { id: lib11, anchor: NPC-LIB-IDA, dialog: IDA11, when: ev.EV-ZONE11-ENTER }
       - { id: lib10, anchor: NPC-LIB-IDA, dialog: IDA10, when: [ev.EV-ZONE10-ENTER, {not_flag: ev.EV-ZONE10-END}] }
       - { id: room7, anchor: NPC-IDA-IDA, dialog: IDA7, when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}] }
       - { id: lib6, anchor: NPC-LIB-IDA, dialog: IDALIB, when: [ev.EV-ZONE6-ENTER, {not_flag: ev.EV-ZONE6-END}] }
@@ -184,6 +193,8 @@ npcs:
       # зона 9 (slice-09-spec 7.1): у камина до 23:00 (с Вероникой до признания — CORD9, после — CORD9B); в 23:00 ушёл
       #   наверх
       # зона 10 (slice-10-spec 7.1): утро дня 3 — снова в гостиной (CORD10, необязательно)
+      # зона 11 (slice-11-spec 7.1): после обеда — в гостиной (CORD11)
+      - { id: cord_liv11, anchor: NPC-LIV-CORD, dialog: CORD11, when: ev.EV-ZONE11-ENTER }
       - { id: cord_liv10, anchor: NPC-LIV-CORD, dialog: CORD10, when: [ev.EV-ZONE10-ENTER, {not_flag: ev.EV-ZONE10-END}] }
       - { id: cord_gone9, gone: true, when: ev.EV-NIGHT2-CALL }   # нет в мире (NpcLogic.refresh: gone)
       - { id: cord_liv9b, anchor: NPC-LIV-CORD, dialog: CORD9B, when: ev.EV-VER-CONF }
@@ -504,6 +515,46 @@ dialogs:
       - { id: CORD10.night, label: topic.cord10.night, lines: [DLG-CORD10-010] }
       - { id: CORD10.cellar, label: topic.cord10.cellar, when: gate.GT-P24, lines: [DLG-CORD10-020] }
     farewell: { label: topic.cord.bye, lines: [ { line: DLG-CORD8-090 } ] }
+
+  # --- зона 11 (slice-11-spec 7.1; тексты 5). Темы «Ужин четырнадцатого» открываются после DLG-DIN11-002 (первое
+  #   открытие DIN-02 с карточкой CL-FELIX-STAYED), один вопрос на человека; их факты — показания для шага 2 DIN-02.
+  - id: MARTHA11                       # Марта на кухне после обеда
+    participants: [MARTHA, CLARA]
+    intro: [DLG-MARTHA11-001]
+    topics:
+      - { id: MARTHA11.supper, label: topic.martha11.supper, when: line.DLG-DIN11-002,
+          lines: [DLG-MARTHA11-010, DLG-MARTHA11-011, DLG-MARTHA11-012, DLG-MARTHA11-013, DLG-MARTHA11-014] }
+    farewell: { label: topic.martha.bye, lines: [] }
+  - id: JUL11                          # Юлиан после BIL-03: без обвинений; тема ужина — из JUL11N (carry)
+    participants: [JULIAN, CLARA]
+    intro: [DLG-JUL11-010]
+    greet_once: { when: gate.GT-P34, lines: [] }
+    carried_from: [JUL11N]
+    farewell: { label: topic.julian.bye, lines: [] }
+  - id: JUL11N                         # Юлиан до BIL-03: вступление как в зоне 10; П34 открыта — «…ваш ход» (тексты 5.5)
+    participants: [JULIAN, CLARA]
+    intro: [DLG-JUL10-001]
+    greet_once: { when: gate.GT-P34, lines: [DLG-JUL11-003] }
+    topics:
+      - { id: JUL11.night, label: topic.jul11.night, mark: important, when: { not: solved.PZ-BIL-03 },
+          lines: [DLG-JUL10-010, DLG-JUL10-011], opens_puzzle: PZ-BIL-03 }
+      - { id: JUL11.supper, label: topic.jul11.supper, when: line.DLG-DIN11-002, carry: true,
+          lines: [DLG-JUL11-020, DLG-JUL11-021, DLG-JUL11-022, DLG-JUL11-023] }
+    farewell: { label: topic.julian.bye, lines: [] }
+  - id: CORD11                         # доктор в гостиной
+    participants: [DOCTOR, CLARA]
+    intro: [DLG-CORD11-001]
+    topics:
+      - { id: CORD11.supper, label: topic.cord11.supper, when: line.DLG-DIN11-002,
+          lines: [DLG-CORD11-010, DLG-CORD11-011, DLG-CORD11-012] }
+    farewell: { label: topic.cord.bye, lines: [] }
+  - id: IDA11                          # Ида в библиотеке
+    participants: [IDA, CLARA]
+    intro: [DLG-IDA11-010]
+    topics:
+      - { id: IDA11.supper, label: topic.ida11.supper, when: line.DLG-DIN11-002,
+          lines: [DLG-IDA11-020, DLG-IDA11-021, DLG-IDA11-022, DLG-IDA11-023] }
+    farewell: { label: topic.veronica.bye, lines: [] }
 
   - id: END4                           # Марта в холле: «Пора спать» → кадры «Ночь 1» → конец зоны 4
     participants: [MARTHA, CLARA]

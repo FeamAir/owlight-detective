@@ -180,6 +180,8 @@ func _lang_fill(text: String, lang: String) -> String:
 	if text.contains("{song_order}") and text_level != "" and raw.has("slice8"):
 		text = text.replace("{song_order}", Zone8.song_order(self, text_level,
 			func(k: String, pp: Dictionary) -> String: return ui(k, lang, pp)))
+	if text.contains("{route_words}") and text_level != "" and raw.has("slice11"):
+		text = text.replace("{route_words}", Zone11.route_words(self, text_level, lang))   # zone 11: CL-FORK-ROUTE
 	return text
 
 
@@ -213,6 +215,8 @@ func zone_text_params() -> Dictionary:
 			_text_params[key].merge(Zone9.text_params(self, text_level))
 		if raw.has("slice10"):                # zone 10: lunch, Felix back, the gate mark, the steam outlets (slice-10-spec 9, 10.4)
 			_text_params[key].merge(Zone10.text_params(self, text_level))
+		if raw.has("slice11"):                # zone 11: the telegram, Felix «back» (slice-11-spec 6.8, 8.1)
+			_text_params[key].merge(Zone11.text_params(self, text_level))
 	return _text_params[key]
 
 

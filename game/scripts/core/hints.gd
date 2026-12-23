@@ -18,6 +18,8 @@ static func wait_seconds(st: GameState, precise: bool) -> float:
 ## Front of the slice graph (каркас 3.5 п.1–3), in priority order:
 ## the puzzle the player touched last and left → mandatory puzzles in data order → others → slice end.
 static func front(st: GameState) -> Array:
+	if Zone11.in_zone(st):
+		return _front_zone11(st)
 	if Zone10.in_zone(st):
 		return _front_zone10(st)
 	if Zone9.in_zone(st):
@@ -352,6 +354,50 @@ static func _front_zone10(st: GameState) -> Array:
 	return out
 
 
+## Zone 11 (slice-11-spec 8.3): the entry (until a node of the passages is reached), the west and the east node, the
+## house (BIL-03 if zone 10 did not have it, GATE-04, DIN-02), the call, the maze, the landing. PASS-01 is a bonus —
+## not led to; PASS-02 only while BOIL-04 did not give the route (Ф-V-2).
+static func _front_zone11(st: GameState) -> Array:
+	var out: Array = []
+	if st.has(Zone11.ENTRY_UNSEEN) or not (st.has("vp.VP-PASS-1") or st.has("vp.VP-PASS-2")):
+		out.append(Zone11.ENTER)
+	var ids: Array = ["PZ-PASS-04", "PZ-PASS-03"]
+	if not st.is_solved("PZ-BOIL-04"):
+		ids.append("PZ-PASS-02")
+	ids.append_array(["PZ-BIL-03", "PZ-GATE-04", "PZ-DIN-02", Zone11.CALL, Zone11.PASS05])
+	var later: Array = []
+	for id in ids:
+		if st.is_solved(id) or st.has("ev." + str(id)):
+			continue
+		if st.requirements_met(st.data.node(id)):
+			out.append(id)
+		else:
+			later.append(id)
+	out.append_array(later)
+	if Zone11.end_ready(st):
+		out.push_front(Zone11.END)
+	var lp := st.last_puzzle
+	if lp != "" and out.has(lp) and not st.is_solved(lp) and st.requirements_met(st.data.node(lp)):
+		out.erase(lp)
+		out.push_front(lp)
+	return out
+
+
+## Zone 11: the «-M» line ("" — its own lines): on normal, a puzzle left with its source not put beside — where the
+## source is (the letters' number, the clock's windows, the tape, the place cards; 8.3). Easy shows them at once.
+static func missing_line_z11(st: GameState, id: String) -> String:
+	if st.difficulty != "normal" or st.last_puzzle != id or st.is_solved(id):
+		return ""
+	var src := {"PZ-PASS-04": ["CL-GRIMM-LETTERS"], "PZ-PASS-02": ["CL-HALL-DIAL", "SNAP-HALL-DIAL"],
+		"PZ-GATE-04": ["SNAP-GATE-TAPE"], "PZ-DIN-02": ["SNAP-DIN-SEATING"]}
+	if not src.has(id):
+		return ""
+	for s in src[id]:
+		if st.has("attached.%s.%s" % [id, s]) or st.has("viewed." + str(s)):
+			return ""
+	return str(st.data.node(id).get("nav", {}).get("missing", ""))
+
+
 ## Zone 9: the «-M» line ("" — its own lines): the sign rose for the blocks, the doctor's note for the date lock.
 static func missing_line_z9(st: GameState, id: String) -> String:
 	var nav: Dictionary = st.data.node(id).get("nav", {})
@@ -495,7 +541,13 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 		else:
 			stage = "precise"
 	var tn := st.data.node(target)
-	if Zone9.in_zone(st):
+	if Zone11.in_zone(st):
+		var m11 := missing_line_z11(st, target)
+		if m11 != "":
+			return {"target": target, "stage": "missing", "line": m11}
+		if target == "PZ-BIL-03" and stage == "area":
+			return {"target": target, "stage": stage, "line": "HINT-NAV-BIL03-A1-Z11"}   # decision 81: its own ID
+	elif Zone9.in_zone(st):
 		var m9 := missing_line_z9(st, target)
 		if m9 != "":
 			return {"target": target, "stage": "missing", "line": m9}

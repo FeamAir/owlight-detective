@@ -34,7 +34,9 @@ func show_main_menu() -> void:
 		Game.new_game_at(lvl, sp)
 		Game.autosave()
 		var e := _explore(true)
-		if Zone10.pending_entry(Game.state):
+		if Zone11.pending_entry(Game.state):
+			e.enter_zone11()       # zone 11 start points: right after «Конец зоны 10» — Ida with the lantern
+		elif Zone10.pending_entry(Game.state):
 			e.enter_zone10())      # zone 10 start points: right after «Конец зоны 9» — the morning in the kitchen
 	_set_screen(m)
 
@@ -59,7 +61,14 @@ func _continue() -> void:
 	if not Game.load_game():
 		show_main_menu()
 		return
-	if Game.state.slice_ended and Game.state.has("ev." + Zone10.END):
+	if Game.state.slice_ended and Game.state.has("ev." + Zone11.END):
+		_show_end11()
+	elif Zone11.pending_entry(Game.state):
+		# a save after «Дальше» on «Конец зоны 10» (or in the middle of Ida's scene): the afternoon goes on
+		Game.state.slice_ended = false
+		var e11 := _explore(false)
+		e11.enter_zone11()
+	elif Game.state.slice_ended and Game.state.has("ev." + Zone10.END):
 		_show_end10()
 	elif Zone10.pending_entry(Game.state):
 		# decision 55: a save from the «Конец зоны 9» screen («Дальше»): the morning of day three
@@ -135,6 +144,7 @@ func _explore(fresh: bool) -> ExploreScreen:
 	e.zone8_finished.connect(_show_end8)
 	e.zone9_finished.connect(_show_end9)
 	e.zone10_finished.connect(_show_end10)
+	e.zone11_finished.connect(_show_end11)
 	_set_screen(e)
 	e.start(fresh)
 	return e
@@ -271,6 +281,25 @@ func _show_end9() -> void:
 func _show_end10() -> void:
 	Audio.set_screen("end")
 	var s := EndScreen10.new()
+	s.back_to_house.connect(func() -> void:
+		Game.state.slice_ended = false
+		Game.autosave()
+		_explore(false))
+	s.next_zone.connect(func() -> void:
+		# slice-11-spec 2.1: «Дальше» — the afternoon of day three, the kitchen, Ida with the lantern
+		Game.state.slice_ended = false
+		Game.autosave()
+		var e := _explore(false)
+		e.enter_zone11())
+	s.new_game.connect(_choose_difficulty)
+	s.main_menu.connect(show_main_menu)
+	_set_screen(s)
+
+
+## «Конец зоны 11» (slice-11-spec 7.3); «Вернуться в дом» — back to the house, the zone stays done.
+func _show_end11() -> void:
+	Audio.set_screen("end")
+	var s := EndScreen11.new()
 	s.back_to_house.connect(func() -> void:
 		Game.state.slice_ended = false
 		Game.autosave()

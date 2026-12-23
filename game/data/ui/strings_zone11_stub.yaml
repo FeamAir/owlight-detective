@@ -2,3 +2,7 @@
 #   (GENERATED) заглушку перекрывает.
 strings:
   speaker.HALD:               { ru: "Инспектор Хальд", en: "Inspector Hald" }
+  debug.sp.z11_enter:         { ru: "Зона 11: после обеда (ветка «погреб»)", en: "Zone 11: after lunch (cellar branch)" }
+  debug.sp.z11_enter_study:   { ru: "Зона 11: после обеда (ветка «кабинет»)", en: "Zone 11: after lunch (study branch)" }
+  debug.test.z11_enter:       { ru: "Тест: зона 11", en: "Test: zone 11" }
+  debug.test.z11_enter_study: { ru: "Тест: зона 11 (ветка «кабинет»)", en: "Test: zone 11 (study branch)" }

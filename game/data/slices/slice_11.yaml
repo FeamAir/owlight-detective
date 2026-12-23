@@ -75,6 +75,27 @@ slice:
   layers:
     - { id: clock_15, at: VP-HALL-1, during: zone }
     - { id: bil_p34_open, at: VP-BIL-1, after: gate.GT-P34 }
+  debug:
+    # «Тест: начать с зоны»: зона 11 — сохранение на экране «Конец зоны 10». base — точка старта зоны 10 (slice_10.yaml),
+    #   add — что добавлено к её спискам (zone11_data.extend_load). z11_enter — ветка «погреб» Ф-V-1 (CEL-01, CEL-03:
+    #   П33; BIL-03 — уже в зоне 11), z11_enter_study — ветка «кабинет» (BIL-03, STUDY-06: П32). Бонусы не решены.
+    start_points:
+      - { id: z11_enter, base: z10_enter, label_key: debug.sp.z11_enter, vp: VP-KIT-1, slice_ended: true,
+          add: { solved: [EV-ZONE10-ENTER, PZ-CEL-02, PZ-CEL-04, PZ-CEL-05, PZ-BOIL-03, PZ-BOIL-02, PZ-BOIL-01,
+                          PZ-CEL-01, PZ-CEL-03, EV-Z10-LUNCH, EV-ZONE10-END],
+                 events: [EV-ZONE10-ENTER, EV-Z10-LUNCH, EV-Z10-SIT, EV-ZONE10-END],
+                 flags: [vp.VP-CEL-1, vp.VP-BOIL-1, zone10.first.VP-CEL-1, zone10.first.VP-BOIL-1, seen.hs.HS-CEL-RACKS],
+                 give: [CL-BOILER-WARM, IT-CELLAR-KEY] } }
+      - { id: z11_enter_study, base: z10_enter, label_key: debug.sp.z11_enter_study, vp: VP-KIT-1, slice_ended: true,
+          add: { solved: [EV-ZONE10-ENTER, PZ-CEL-02, PZ-CEL-04, PZ-CEL-05, PZ-BOIL-03, PZ-BOIL-02, PZ-BOIL-01,
+                          PZ-BIL-03, PZ-STUDY-06, EV-Z10-LUNCH, EV-ZONE10-END],
+                 events: [EV-ZONE10-ENTER, EV-Z10-LUNCH, EV-Z10-SIT, EV-ZONE10-END],
+                 flags: [vp.VP-CEL-1, vp.VP-BOIL-1, zone10.first.VP-CEL-1, zone10.first.VP-BOIL-1,
+                         seen.hs.HS-STUDY-BOOKCASE, line.DLG-JUL10-023],
+                 give: [CL-BOILER-WARM, IT-CELLAR-KEY] } }
+    test_starts:
+      - { id: z11_enter, base: z11_enter, label_key: debug.test.z11_enter }
+      - { id: z11_enter_study, base: z11_enter_study, label_key: debug.test.z11_enter_study }
 
 events:
   - { id: EV-ZONE11-ENTER, kind: sequence }    # вход в зону 11 (Zone11.enter): кухня, Ида с фонарём, G-47

@@ -9,6 +9,7 @@ The same rules in GDScript: scripts/core/zone11_puzzles.gd (Zone11Puzzles) — t
 """
 from __future__ import annotations
 
+import copy
 import argparse
 import itertools
 import random
@@ -768,12 +769,35 @@ def extend_load(d: dict, rep, data_dir: Path) -> None:
         else:
             have.update(ev)
     dbg = d["slice"].setdefault("debug", {})
+    own = {}                                  # this file's start points by id (test_starts take them as base)
     for key in ("start_points", "test_starts"):
         lst = dbg.setdefault(key, dbg.get(key) or [])
         known = {sp.get("id") for sp in lst}
         for sp in (d["slice11"].get("debug") or {}).get(key, []) or []:
-            if sp.get("id") not in known:
+            sp = _start_from_base(sp, own, dbg, rep)
+            own.setdefault(sp.get("id"), sp)
+            if key == "test_starts" or sp.get("id") not in known:
                 lst.append(sp)
+        if key == "test_starts":
+            d["slice11"].setdefault("debug", {})["test_starts"] = [s for s in lst if s.get("id") in own]
+
+
+def _start_from_base(sp: dict, own: dict, dbg: dict, rep) -> dict:
+    """A start point `base: <id>` (this file's or an earlier zone's start point) with `add: {list: [...]}` appended to
+    the base's lists; the other keys override. Without base — as written."""
+    if "base" not in sp:
+        return sp
+    base = own.get(sp["base"]) or next((b for b in dbg.get("start_points") or [] if b.get("id") == sp["base"]), None)
+    if base is None:
+        rep.err(f"slice_11.yaml debug start {sp.get('id')}: base {sp['base']} unknown")
+        return sp
+    out = copy.deepcopy(base)
+    for k, v in (sp.get("add") or {}).items():
+        out[k] = list(out.get(k) or []) + [x for x in v if x not in (out.get(k) or [])]
+    for k, v in sp.items():
+        if k not in ("base", "add"):
+            out[k] = v
+    return out
 
 
 def zone11_vp(d: dict, vid: str) -> bool:

@@ -15,6 +15,7 @@ signal zone6_finished              # zone 6: Ida's confession in the library →
 signal zone7_finished              # zone 7: Martha's bell in the gallery → «Конец зоны 7» (main.gd)
 signal zone8_finished              # zone 8: the nursery door with the key → «Конец зоны 8» (main.gd)
 signal zone9_finished              # zone 9: Martha's «Дальше» in the hall, «Ночь 2» → «Конец зоны 9» (main.gd)
+signal zone11_finished             # zone 11: PASS-05 → the tower landing → «Конец зоны 11» (main.gd)
 signal zone10_finished             # zone 10: Martha's «Садитесь» in the kitchen after lunch → «Конец зоны 10» (main.gd)
 
 const FADE := 0.35
@@ -443,6 +444,7 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	enter_lines.append_array(Zone8.on_enter(Game.state, vp_id))   # zone 8: «Кабинет пуст»; the doctor heard the salon
 	enter_lines.append_array(Zone9.on_enter(Game.state, vp_id))   # zone 9: the nursery / the boudoir the first time
 	enter_lines.append_array(Zone10.on_enter(Game.state, vp_id))  # zone 10: the cellar / the boiler room the first time
+	enter_lines.append_array(Zone11.on_enter(Game.state, vp_id))  # zone 11: the two nodes of the passages the first time
 	lines = Zone6.on_exit(Game.state, from_vp, vp_id) + lines    # zone 6: Martha stays to finish Ida's room (DLG-IDAM6-010)
 	NpcLogic.refresh(Game.state)          # people move only while the screen is faded (spec 14.3)
 	_anim_figs.clear()
@@ -511,6 +513,8 @@ func _on_tapped(p: Dictionary) -> void:
 		res = Interactions.use_exit(Game.state, ex)
 	elif p["type"] == "hotspot":
 		_tutorial_event("hotspot")
+		if _tap_zone11(str(p["id"])):
+			return                                   # zone 11: П34, the maze entry, before the cards, the call
 		if str(p["id"]) == "HS-CEL-DOOR" and Zone10.in_zone(Game.state):
 			_boiler_door()                           # zone 10 (6.3): the valve key goes on the stem by itself
 			return
@@ -791,7 +795,10 @@ func open_puzzle(pz: String) -> void:
 			else:
 				scr = BoardScreen.new().setup(pz)
 		"code_lock":
-			scr = CodeLockScreen.new().setup(pz)
+			if int(node.get("zone", 0)) == 11:
+				scr = Zone11PuzzleScreen.new().setup(pz)    # zone 11 PASS-04: the padlock of the cache (spec 6.1)
+			else:
+				scr = CodeLockScreen.new().setup(pz)
 		"clock_lock":
 			scr = ClockLockScreen.new().setup(pz)
 		"deduce":
@@ -829,6 +836,9 @@ func open_puzzle(pz: String) -> void:
 		"night_search", "gauges", "valve_key", "tracings", "steam_pipes", "gear_panel", "burnt_plans", "flour",\
 				"rack_handles", "julian_slots", "bookcase_hooks":
 			scr = Zone10PuzzleScreen.new().setup(pz)
+		# zone 11 (slice-11-spec 6): the screen of zone 10 with the modes of zone 11
+		"bell_wire", "periscope", "fork_marks", "maze_path", "gate_tape", "supper_grid":
+			scr = Zone11PuzzleScreen.new().setup(pz)
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -888,6 +898,13 @@ func _on_solved(pz: String) -> void:
 		Game.autosave()
 		Game.state_changed.emit()
 		await _play_scene(voice, true)
+	if Zone11.end_ready(Game.state) and pz == Zone11.PASS05:
+		say(lines)
+		_set_targets(Game.state.vp)
+		Game.autosave()
+		Game.state_changed.emit()
+		_end_zone11()                   # zone 11 (7.3): П36 — the tower landing → «Конец зоны 11»
+		return
 	var to: Variant = fl.get("goto")
 	if to != null and str(to) != Game.state.vp and not Game.data.viewpoint(str(to)).is_empty():
 		# the door opened — Clara walks straight in (5.7.1); the first-entry line plays there
@@ -2336,3 +2353,206 @@ func finish_zone10() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone10_finished.emit()
+
+
+# ------------------------------------------------------------ zone 11: the passages, П34, the call, the end
+
+## After «Конец зоны 10» («Дальше») or a save from it: the kitchen, Ida gives the lantern back (filled up), Clara's
+## «Теперь — вниз», G-47; autosave (slice-11-spec 2.1).
+func enter_zone11() -> void:
+	_busy = true
+	var en := Zone11.enter(Game.state)
+	for g in en["given"]:
+		_toast_given(g)
+	Game.autosave()
+	_busy = false
+	if Game.state.vp != str(en["to"]):
+		await _move_to(str(en["to"]), [])
+	else:
+		_load_vp(Game.state.vp)
+		_set_targets(Game.state.vp)
+		var tw := create_tween()
+		tw.tween_property(_fade, "color:a", 0.0, 0.6)
+		await tw.finished
+	if not Array(en["lines"]).is_empty():
+		await _play_scene(en["lines"], true)
+	Zone11.entry_seen(Game.state)
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## A tap that zone 11 handles itself: true — handled.
+func _tap_zone11(hs: String) -> bool:
+	if not Zone11.in_zone(Game.state) or Game.state.has("ev." + Zone11.END):
+		return false
+	var handled := _tap_zone11_inner(hs)
+	if handled:
+		_autosnaps11(hs)
+	return handled
+
+
+## The snapshots a handled tap would have taken (the tape, the place cards, the timetable by the phone): the notebook
+## keeps the source even when zone 11 speaks instead of the old close-up.
+func _autosnaps11(hs: String) -> void:
+	var h := Game.data.hotspot(hs)
+	for rule in [h.get("action", {}).get("autosnap"), h.get("on_first", {}).get("autosnap")]:
+		var snap: Variant = GameState.level_rule(rule, Game.state.difficulty)
+		if typeof(snap) == TYPE_STRING and Game.state.give(str(snap)) != "":
+			_toast_given(snap)
+
+
+func _tap_zone11_inner(hs: String) -> bool:
+	if hs == str(Zone11.p34_cfg(Game.data).get("hotspot", "HS-PASS-P34")) and not Zone11.p34_open(Game.state):
+		_p34_closeup(hs)
+		return true
+	if hs == "HS-PASS-MAZE":
+		if Zone11.end_ready(Game.state):
+			_end_zone11()                       # «Остаться» on the card: the way to the landing again → the end
+			return true
+		var ln := Zone11.maze_block(Game.state)
+		if ln != "":
+			Game.state.set_flag("seen.hs." + hs)
+			say([ln], hs)                       # 6.9: without the periscope / without a route — Clara's line
+			return true
+		return false
+	if hs == str(Zone11.call_cfg(Game.data).get("at", "HS-HALL-PHONE")):
+		var ph := Zone11.phone(Game.state)
+		if ph.has("call"):
+			_hald_call(ph)
+			return true
+		if str(ph.get("line", "")) != "":
+			say([str(ph["line"])], hs)
+			return true
+		return false
+	var b := Zone11.before(Game.state, hs)
+	if b.is_empty():
+		return false
+	Game.state.set_flag("seen.hs." + hs)
+	if str(b.get("puzzle", "")) == "":
+		say([str(b["line"])], hs)            # 3.2: before the card — Clara's thought, no screen
+		return true
+	var ln2 := str(b.get("line", ""))
+	if ln2 != "":
+		Game.state.note_line(ln2)             # DLG-DIN11-002 opens the supper topics (7.1)
+		say([ln2], hs)
+	NpcLogic.refresh(Game.state)
+	open_puzzle(str(b["puzzle"]))
+	return true
+
+
+## П34 from inside (7.2): the steps (DLG-PASS-050), «Отодвинуть щеколду» → the door, Julian's scene once.
+func _p34_closeup(hs: String) -> void:
+	Game.state.set_flag("seen.hs." + hs)
+	var cu := CloseupScreen.new().setup("cu_bil_p34", "", hs)
+	var b := UiKit.button("› " + Game.t("pz.p34.latch"), 420, true)
+	b.anchor_left = 1.0; b.anchor_right = 1.0; b.anchor_top = 1.0; b.anchor_bottom = 1.0
+	b.offset_left = -460; b.offset_right = -24; b.offset_top = -24 - UiKit.BIG_TAP; b.offset_bottom = -24
+	b.pressed.connect(func() -> void:
+		cu.close()
+		open_p34())
+	cu.add_child(b)
+	_open(cu)
+	say(["DLG-PASS-050"], hs)
+
+
+func open_p34() -> void:
+	var r := Zone11.open_p34(Game.state)
+	for g in r["given"]:
+		_toast_given(g)
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+	if Array(r["scene"]).is_empty():
+		say(r["lines"], "HS-PASS-P34")
+		return
+	_busy = true
+	await _move_to(str(r["to"]), [])
+	_busy = false
+	await _play_scene(Array(r["lines"]) + Array(r["scene"]), true)
+	_set_targets(Game.state.vp)
+	Game.autosave()
+
+
+## The call to Hald (6.8): the lines in order, a pause into black after «Ждите у аппарата», the rest; EV-HALD-CALL,
+## G-49, the fact; autosave.
+func _hald_call(ph: Dictionary) -> void:
+	_busy = true
+	var lines: Array = ph["call"]
+	var cut := lines.find(str(ph.get("fade_after", "")))
+	var first: Array = lines.slice(0, cut + 1) if cut >= 0 else lines
+	var rest: Array = lines.slice(cut + 1) if cut >= 0 else []
+	await _play_scene(first, true)
+	if not rest.is_empty():
+		var tw := create_tween()
+		tw.tween_property(_fade, "color:a", 1.0, 0.5)
+		await tw.finished
+		Game.set_meta("fades_log", Array(Game.get_meta("fades_log", [])) + [str(ph.get("fade_after", ""))])
+		await get_tree().create_timer(1.2).timeout
+		var tw2 := create_tween()
+		tw2.tween_property(_fade, "color:a", 0.0, 0.5)
+		await tw2.finished
+		await _play_scene(rest, true)
+	var given := Zone11.call_done(Game.state)
+	for g in given:
+		_toast_given(g)
+	_busy = false
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## The end (7.3): the tower landing (cu_tower_landing), DLG-Z11-END; PASS-01 not found — the card UI-END11-05…07
+## («Остаться» keeps Clara on the landing: the zone ends on the next way there) → «Конец зоны 11».
+func _end_zone11() -> void:
+	var pic := str(Zone11.end_cfg(Game.data).get("closeup", "cu_tower_landing"))
+	var cu := CloseupScreen.new().setup(pic, "", "")
+	_open(cu)
+	var then := Zone11.end_lines(Game.data)
+	if not then.is_empty():
+		await _play_scene(then, true)
+	if is_instance_valid(cu):
+		cu.close()
+	var u := Zone11.end_unsolved(Game.state)
+	if u["all_done"]:
+		finish_zone11()
+		return
+	var ov := Overlay.new()
+	ov.add_child(UiKit.dim_layer(0.6))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.paper_box())
+	card.anchor_left = 0.2; card.anchor_right = 0.8; card.anchor_top = 0.2
+	ov.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(UiKit.label(Game.t("UI-END11-05"), UiKit.FONT_SUB, UiKit.INK))
+	if not u["names"].is_empty():
+		var names: Array = u["names"].map(func(k: String) -> String: return Game.t(k))
+		v.add_child(UiKit.label(Game.t("UI-END4-06") + " " + ", ".join(names), UiKit.FONT_UI, UiKit.WALNUT))
+	var row := HBoxContainer.new()
+	var stay := UiKit.button(Game.t("UI-END11-07"), 260)
+	stay.pressed.connect(func() -> void:
+		Game.autosave()
+		ov.close())
+	row.add_child(stay)
+	var go := UiKit.button(Game.t("UI-END11-06"), 300, true)
+	go.pressed.connect(func() -> void:
+		ov.close()
+		finish_zone11())
+	row.add_child(go)
+	v.add_child(row)
+	_open(ov)
+
+
+func finish_zone11() -> void:
+	_busy = true
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	Zone11.finish_zone(Game.state)
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone11_finished.emit()

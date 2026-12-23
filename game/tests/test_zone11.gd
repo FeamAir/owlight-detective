@@ -120,3 +120,157 @@ func test_seating_snapshot_from_values() -> void:
 	var who := Zone11Puzzles.din02_who(data.values("PZ-DIN-02", "normal"), seats["test"],
 		Zone11Puzzles._strs(data.values("PZ-DIN-02", "normal").get("left_1945", [])))
 	eq(who, ["FELIX"], "only Felix could pass unseen")
+
+
+# ------------------------------------------------------------ the logic of the zone (Zone11, slice-11-spec 2, 6.8, 7)
+
+func _enter(level: String) -> GameState:
+	var st := new_state(level)
+	st.set_flag("ev." + Zone10.END)
+	return st
+
+
+func test_entry_lantern_goals() -> void:
+	var st := _enter("normal")
+	st.slice_ended = true
+	check(not Zone11.pending_entry(st), "on the «Конец зоны 10» screen — its «Дальше» decides")
+	st.slice_ended = false
+	check(Zone11.pending_entry(st), "a save after it — zone 11 waits")
+	var en := Zone11.enter(st)
+	eq(str(en["to"]), "VP-KIT-1", "the kitchen")
+	eq(Array(en["lines"]), ["DLG-IDA11-001", "DLG-IDA11-002", "DLG-Z11-001"], "Ida gives the lantern back, Clara's thought")
+	check(st.inventory.has("IT-LANTERN"), "the lantern")
+	check(st.active_goals().has("G-47"), "G-47 (%s)" % [st.active_goals()])
+	check(Zone11.pending_entry(st), "the scene not seen yet — again after a load")
+	Zone11.entry_seen(st)
+	check(not Zone11.pending_entry(st), "seen — not again")
+	eq(Zone11.clock_hour(st), 15, "three on the hall clock")
+	eq(Zone11.on_enter(st, "VP-PASS-2"), ["DLG-PASS-003", "DLG-PASS-004", "DLG-PASS-005"], "the east node the first time")
+	check(Zone11.on_enter(st, "VP-PASS-2").is_empty(), "once")
+	st.set_flag("vp.VP-PASS-2")
+	var g := st.active_goals()
+	check(not g.has("G-47") and g.has("G-48"), "G-47 done, G-48 (%s)" % [g])
+
+
+func test_p34_with_julian_once() -> void:
+	var st := _enter("normal")
+	Zone11.enter(st)
+	check(not Zone11.p34_open(st), "П34 shut")
+	var r := Zone11.open_p34(st)
+	check(Zone11.p34_open(st) and st.has("ev." + Zone11.P34), "the latch: GT-P34")
+	eq(Array(r["lines"]), ["DLG-PASS-051"], "the door opens")
+	eq(str(r["to"]), "VP-BIL-1", "up into the billiard room")
+	eq(Array(r["scene"]), ["DLG-JUL11-001", "DLG-JUL11-002", "DLG-JUL11-003"], "Julian: «Вы… откуда?»")
+	check(st.has("met.JUL11N"), "the scene was the meeting (texts 5.5)")
+	var r2 := Zone11.open_p34(st)
+	check(Array(r2["scene"]).is_empty() and Array(r2["lines"]).is_empty(), "once")
+	eq(NpcLogic.present(st, "VP-BIL-1").map(func(p: Dictionary) -> String: return str(p["dialog"])), ["JUL11N"],
+		"Julian before BIL-03 — the night topic")
+	st.solve("PZ-BIL-03")
+	NpcLogic.refresh(st)
+	eq(NpcLogic.present(st, "VP-BIL-1").map(func(p: Dictionary) -> String: return str(p["dialog"])), ["JUL11"], "after BIL-03")
+
+
+func test_cards_before_and_supper_topics() -> void:
+	var st := _enter("normal")
+	Zone11.enter(st)
+	eq(Zone11.before(st, "HS-GATE-RECORDER"), {"line": "DLG-GATE11-001", "puzzle": ""}, "the tape before CL-FELIX-2330")
+	eq(Zone11.before(st, "HS-DIN-PLACECARDS"), {"line": "DLG-DIN11-001", "puzzle": ""}, "the cards before CL-FELIX-STAYED")
+	st.give("CL-FELIX-2330")
+	st.give("CL-WATERGATE")
+	eq(Zone11.before(st, "HS-GATE-RECORDER"), {"line": "DLG-GATE11-002", "puzzle": "PZ-GATE-04"}, "the tape: the screen")
+	st.solve("PZ-GATE-04")
+	check(st.clues.has("CL-FELIX-STAYED"), "Felix never left")
+	check(Zone11.before(st, "HS-GATE-RECORDER").is_empty(), "solved — the old close-up")
+	st.give("CL-DOLLHOUSE-MAP")
+	eq(Zone11.before(st, "HS-DIN-PLACECARDS")["puzzle"], "PZ-DIN-02", "the place cards: the screen")
+	check(NpcLogic.topics(st, "MARTHA11").is_empty(), "no supper topic before DLG-DIN11-002")
+	st.note_line("DLG-DIN11-002")
+	for dl in ["MARTHA11", "JUL11N", "CORD11", "IDA11"]:
+		var ids: Array = NpcLogic.topics(st, dl).map(func(t: Dictionary) -> String: return str(t["id"]))
+		check(ids.any(func(i: String) -> bool: return i.ends_with(".supper")), "%s: «Ужин четырнадцатого» (%s)" % [dl, ids])
+	NpcLogic.finish_topic(st, "MARTHA11", "MARTHA11.supper")
+	check(Zone11.fact_known(st, "fact.martha.supper_study") and Zone11.fact_known(st, "fact.martha.supper_tray"),
+		"Martha's testimony in «Люди»")
+
+
+func test_call_and_maze_blocks() -> void:
+	var st := _enter("normal")
+	Zone11.enter(st)
+	eq(Zone11.phone(st), {"line": "DLG-HALL11-001"}, "nothing to call about yet")
+	eq(Zone11.maze_block(st), "DLG-Z11-OPEN-A", "the maze without the periscope")
+	st.give("CL-HIDDEN-FORK")
+	eq(Zone11.maze_block(st), "DLG-Z11-OPEN-B", "the maze without a route")
+	st.give("CL-FELIX-PLAN")
+	eq(Zone11.maze_block(st), "", "the burnt plans give the route (Ф-V-2)")
+	var h := _enter("hard")
+	Zone11.enter(h)
+	eq(Zone11.maze_block(h), "DLG-Z11-OPEN-H", "hard: one thought")
+	check(not Zone11.valve_open(st), "the valve before the call")
+	for pz in ["PZ-SEC-03", "PZ-GATE-04", "PZ-DIN-02"]:
+		st.solve(pz)
+	var ph := Zone11.phone(st)
+	eq(Array(ph["call"]).size(), 11, "the call: eleven lines")
+	eq(str(ph["fade_after"]), "DLG-HALD5-000D", "the pause after «Ждите у аппарата»")
+	Zone11.call_done(st)
+	check(st.has("ev." + Zone11.CALL) and Zone11.valve_open(st), "EV-HALD-CALL; the valve passes")
+	check(st.active_goals().has("G-49") and not st.active_goals().has("G-48"), "G-49 (%s)" % [st.active_goals()])
+	check(Zone11.fact_known(st, "fact.hald.call"), "the call in «Люди»")
+	check(Zone11.phone(st).is_empty(), "after the call — no line (6.8)")
+
+
+func test_end_and_stats() -> void:
+	var st := _enter("easy")
+	st.solve("PZ-BIL-03")                       # the study branch: BIL-03 was zone 10's
+	Zone11.enter(st)
+	check(not Zone11.end_ready(st), "not before П36")
+	for pz in ["PZ-PASS-04", "PZ-PASS-03", "PZ-PASS-02", "PZ-GATE-04", "PZ-DIN-02", "PZ-PASS-05"]:
+		st.solve(pz)
+	check(st.gate_open("GT-P36") and Zone11.end_ready(st), "PASS-05 → П36")
+	eq(Zone11.end_lines(data), ["DLG-Z11-END"], "the tower landing")
+	var u := Zone11.end_unsolved(st)
+	check(not u["all_done"] and Array(u["puzzles"]) == ["PZ-PASS-01"] and Array(u["names"]) == ["pz.title.PZ-PASS-01"],
+		"the bonus wire left (%s)" % [u])
+	Zone11.finish_zone(st)
+	check(st.has("ev." + Zone11.END) and not st.active_goals().has("G-49"), "the end of zone 11")
+	var s := Zone11.end_stats(st)
+	check(int(s["puzzles"]) == 6 and int(s["puzzles_total"]) == 7, "stats without BIL-03 of zone 10 (%s)" % [s])
+	var h := _enter("hard")
+	Zone11.enter(h)
+	for pz in ["PZ-PASS-04", "PZ-PASS-03"]:
+		h.solve(pz)
+	check(Zone11.end_unsolved(h)["names"].is_empty(), "hard: no names")
+
+
+func test_hints_front_of_zone11() -> void:
+	var st := _enter("normal")
+	Zone11.enter(st)
+	Zone11.entry_seen(st)
+	eq(Hints.front(st)[0], Zone11.ENTER, "the way in first")
+	st.set_flag("vp.VP-PASS-1")
+	st.give("GT-P33")
+	var fr := Hints.front(st)
+	check(fr.has("PZ-PASS-04") and not fr.has("PZ-PASS-01") and not fr.has(Zone11.ENTER), "the cache; the wire is a bonus (%s)" % [fr])
+	check(fr.has("PZ-BIL-03"), "BIL-03 when zone 10 did not have it")
+	st.give("CL-PHONE-NIGHT")
+	st.give("CL-GATE-2310")
+	st.last_puzzle = "PZ-BIL-03"
+	var sel := Hints.select(st)
+	eq(str(sel["line"]), "HINT-NAV-BIL03-A1-Z11", "BIL-03 in zone 11 — its own line (decision 81)")
+	st.solve("PZ-BOIL-04")
+	check(not Hints.front(st).has("PZ-PASS-02"), "the burnt plans gave the route — the marks not led to")
+	st.last_puzzle = "PZ-PASS-04"
+	eq(Hints.missing_line_z11(st, "PZ-PASS-04"), "HINT-NAV-PASS04-M-REG", "normal: the number from the letters — in the notebook")
+	st.set_flag("attached.PZ-PASS-04.CL-GRIMM-LETTERS")
+	eq(Hints.missing_line_z11(st, "PZ-PASS-04"), "", "attached — no «-M»")
+
+
+func test_text_params_and_route_words() -> void:
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var p := Zone11.text_params(data, lvl)
+			eq(str(p.get("telegram_time", "")), Zone11.num(data.values("PZ-SEC-01", lvl).get("telegram_time", "")), "%s %s: {telegram_time}" % [prof, lvl])
+			var ru := Zone11.route_words(data, lvl, "ru")
+			var en := Zone11.route_words(data, lvl, "en")
+			eq(ru.split(",").size(), Array(data.values("PZ-PASS-02", lvl)["answer"]).size(), "%s %s: a word per fork «%s»" % [prof, lvl, ru])
+			check(ru != en, "%s %s: the words by the language" % [prof, lvl]))

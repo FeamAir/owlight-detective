@@ -512,6 +512,17 @@ goals:
   - { id: G-46, text: goal.g46, opens_on: ev.EV-Z10-LUNCH, closes_on: ev.EV-ZONE10-END, main: true, toast_priority: 1,
       final: true, text_when: [ { when: ev.EV-Z10-LUNCH, levels: [easy, normal], text: goal.g46.where } ],
       text_hard: goal.g46.hard }
+  # --- зона 11 (slice-11-spec v0.3, 2.2; тексты 9). G-47 — до первого узла ходов (любой вход Ф-V-1); G-48 — ходы и
+  #   дом до звонка Хальд; G-49 — после звонка к башне (PASS-05 → П36 → конец зоны)
+  - { id: G-47, text: goal.g47, opens_on: ev.EV-ZONE11-ENTER, closes_on: vp.VP-PASS-1,
+      closes_on_any: [vp.VP-PASS-2], main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-ZONE11-ENTER, levels: [easy, normal], text: goal.g47.where } ], text_hard: goal.g47.hard }
+  - { id: G-48, text: goal.g48, opens_on: vp.VP-PASS-1, opens_on_any: [vp.VP-PASS-2],
+      closes_on: ev.EV-HALD-CALL, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-ZONE11-ENTER, levels: [easy, normal], text: goal.g48.where } ], text_hard: goal.g48.hard }
+  - { id: G-49, text: goal.g49, opens_on: ev.EV-HALD-CALL, closes_on: ev.EV-ZONE11-END, main: true, toast_priority: 1,
+      final: true, text_when: [ { when: ev.EV-HALD-CALL, levels: [easy, normal], text: goal.g49.where } ],
+      text_hard: goal.g49.hard }
 
 people:                                  # engine: карточки «Дело» → люди
   # engine: зона 2 — fact_keys: факты-строки (strings fact.*) «Люди», когда прозвучала реплика (spec 7.2, T6)
@@ -526,7 +537,9 @@ people:                                  # engine: карточки «Дело»
                    { key: fact.martha.workshop, when: line.DLG-KIT-302 },
                    { key: fact.martha.tray, when: line.DLG-IDAM6-004 },
                    { key: fact.martha.night, when: line.DLG-KIT-Z8-002 },
-                   { key: fact.martha.notary, when: line.DLG-MARTHA-Z10-003 } ] }                   # зона 10                        # зона 8                        # зона 6                     # зона 5
+                   { key: fact.martha.notary, when: line.DLG-MARTHA-Z10-003 },
+                   { key: fact.martha.supper_study, when: heard.MARTHA11.supper },             # зона 11
+                   { key: fact.martha.supper_tray, when: heard.MARTHA11.supper } ] }                   # зона 10                        # зона 8                        # зона 6                     # зона 5
   - { id: VERONICA, name_key: speaker.VERONICA, facts: [DLG-INTRO-019, DLG-INTRO-021],
       fact_keys: [ { key: fact.veronica.police, when: line.DLG-VER-010 },
                    { key: fact.veronica.cons, when: solved.PZ-CASE-02, pencil: true },          # зона 4
@@ -550,7 +563,8 @@ people:                                  # engine: карточки «Дело»
       fact_keys: [ { key: fact.julian.evening, when: line.DLG-JULT-021, pencil: true },
                    { key: fact.julian.iou, when: solved.PZ-STUDY-04 },
                    { key: fact.julian.0030, when: ev.EV-JCONF }, { key: fact.julian.slam, when: ev.EV-JCONF },
-                   { key: fact.julian.doctor, when: line.DLG-JULB-011, pencil: true } ] }          # зона 4
+                   { key: fact.julian.doctor, when: line.DLG-JULB-011, pencil: true },
+                   { key: fact.julian.supper, when: heard.JUL11.supper } ] }                       # зона 11          # зона 4
   - { id: IDA,      name_key: speaker.IDA, facts: [], fact_keys: [ { key: fact.ida.door, when: line.DLG-IDADOOR-001 },
                    { key: fact.morning.ida, when: line.DLG-MORN-013 },                            # зона 5
                    { key: fact.ida.met, when: ev.EV-IDA-MAZE }, { key: fact.ida.flowers, when: line.DLG-IDAM-004 },
@@ -559,7 +573,8 @@ people:                                  # engine: карточки «Дело»
                    { key: fact.ida.weld, when: ev.EV-IDA-CONF },
                    { key: fact.ida.fragment, when: ev.EV-FRAG-IDA },                            # зона 7
                    { key: fact.ida.lantern, when: line.DLG-IDA9-003 },                              # зона 9
-                   { key: fact.ida.stolen, when: line.DLG-IDA10-011 } ],                            # зона 10
+                   { key: fact.ida.stolen, when: line.DLG-IDA10-011 },                            # зона 10
+                   { key: fact.ida.supper, when: heard.IDA11.supper } ],                          # зона 11
       name_when: [ { when: ev.EV-IDA-CONF, key: people.ida.full } ] }
   - { id: DOCTOR,   name_key: speaker.DOCTOR, facts: [], fact_keys: [ { key: fact.doctor.away, when: line.DLG-KIT-201 },
       # --- зона 4 (texts 9.1): имя — с ужина или с таблички саквояжа; сон — его слова (П23)
@@ -568,7 +583,10 @@ people:                                  # engine: карточки «Дело»
       { key: fact.doctor.drops, when: line.DLG-P23-002 }, { key: fact.doctor.sleep, when: line.DLG-P23-004, pencil: true },
       { key: fact.doctor.bag, when: line.DLG-P23-005 }, { key: fact.doctor.blossom, when: has_doc.DOC-CORD-BLOSSOM },
       { key: fact.doctor.letter, when: [has_doc.DOC-VER-LETTER, { not_flag: solved.PZ-CASE-02 }] },
-      { key: fact.doctor.letter2, when: [has_doc.DOC-VER-LETTER, solved.PZ-CASE-02] } ] }
+      { key: fact.doctor.letter2, when: [has_doc.DOC-VER-LETTER, solved.PZ-CASE-02] },
+      { key: fact.cord.supper, when: heard.CORD11.supper } ] }                                     # зона 11
+  # --- зона 11 (slice-11-spec 6.8): инспектор Хальд — после звонка (без пометки «Подозреваю»)
+  - { id: HALD,     name_key: people.hald, facts: [], fact_keys: [ { key: fact.hald.call, when: ev.EV-HALD-CALL } ] }
 # v2.0 «дневник дела» (designer 6, texts 6.1–6.5). engine: chronicle — «Хроника ночи» 19:00 → 10:00: an event stands on
 #   the scale only once it is found (when); time may be a values param ({gate_night}, {rain_start}). The tester checks
 #   that it never solves GATE-04 early (no bus, no gate mark around 19:50).
