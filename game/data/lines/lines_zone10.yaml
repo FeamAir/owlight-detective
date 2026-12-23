@@ -867,8 +867,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Стенка не поддаётся.
-    text_en: The back panel won't give.
+    text_ru: Не поддаётся.
+    text_en: It won't give.
     audio_ru: null
     audio_en: null
   - line_id: REACT-CEL04-1

@@ -52,13 +52,17 @@ const P31_H := 2.0
 const GAUGES := Vector3(-5.85, 1.4, -59.6)
 # --- the boiler room (spec 4.1, 5.2)
 const BOIL_VP := Vector2(-1.0, -58.0)
+const BF0 := F0 - 0.9                    # the boiler room floor (spec v0.5 4.1): 0.9 below the cellar, 5 steps down
+const BCEIL := -0.25                     # its flat ceiling, 0.25 under the courtyard's ground: 2.8 m high
+const LAND := Vector4(-5.35, -4.35, -58.5, -57.5)   # the landing behind П31 on F0 (x0, x1, z0, z1)
+const STEP_X1 := -3.15                   # 5 steps east down to BF0 (rise 0.18, tread 0.24)
 const BX0 := -5.5 + 0.15
 const BX1 := 3.5
 const BZ0 := -62.0
 const BZ1 := -54.0
 const BOILER := Vector2(2.8, -58.0)
 const PANEL := Vector3(1.0, 1.4, -61.9)
-const PIPES := Vector3(-3.5, 1.35, -61.9)           # low enough to stay under the ground line (y 0 = F0 + 2.15) outside the house
+const PIPES := Vector3(-3.5, 1.8, -61.9)
 const SCHEME := Vector3(-1.0, 1.5, -54.1)
 # --- the study bookcase (blockout_house.gd _study: on the tower face x 10, z −55.25…−52.25)
 const BC := Vector3(10.21, F, -53.75)
@@ -306,8 +310,18 @@ func _cellar_shell() -> void:
 			b.obox(Vector3(c.x, c.y + 0.06, (CZ0 + CZ1) * 0.5), Vector3(ln + 0.02, 0.12, CZ1 - CZ0 + 0.8),
 				Basis(Vector3.BACK, ang), _mat(col))
 	# the vault's lunette over the flight: a dark slot where the stair goes up through it
+	# (spec v0.5 4.1): the opening x −10.9…−7.8, z −63…−62 cut down through the facets (its dark soffit), framed in
+	# oak 0.08 m; the warm daylight from the kitchen's open door falls in at the flight's head (always on: the cellar is
+	# reached only after П24)
 	_obj("cel_stairwell")
-	b.box(Vector3((STAIR_X0 + -7.8) * 0.5, VAULT - 0.02, -62.5), Vector3(-7.8 - STAIR_X0, 0.06, 1.0), Color("#0E0C0A"), 0.0, false)
+	var sx0 := STAIR_X0
+	var sx1 := -7.8
+	var sy := SPRING + 0.19
+	b.box(Vector3((sx0 + sx1) * 0.5, (sy + VAULT + 0.1) * 0.5, -62.5), Vector3(sx1 - sx0, VAULT + 0.1 - sy, 1.0), Color("#0E0C0A"), 0.0, false)
+	b.box(Vector3((sx0 + sx1) * 0.5, sy - 0.04, -62.0 + 0.04), Vector3(sx1 - sx0 + 0.16, 0.08, 0.08), OAK, 0.0, false)
+	for xx in [sx0 - 0.04, sx1 + 0.04]:
+		b.box(Vector3(xx, sy - 0.04, -62.5), Vector3(0.08, 0.08, 1.0), OAK, 0.0, false)
+	b._omni(Vector3(-10.6, F - 0.2, -62.6), Color("#E8DCC0"), 0.15, 3.0, false)
 	_obj("")
 
 
@@ -507,20 +521,25 @@ func _night_signs() -> void:
 	for k in 7:                                                                # crumbs
 		b.box(foot + Vector3(-0.1 + k * 0.035, 0.007, 0.25 + (k % 3) * 0.03), Vector3(0.016, 0.012, 0.014), Color("#B89060"), float(k) * 37.0, false)
 	for k in 6:                                                                # wax drops, a chain to the west
-		b.cyl(Vector3(-6.9 - k * 0.55, F0 + 0.002, -61.6 + k * 0.12), 0.018, 0.004, WAX, false, 8)
-	# the path in the dust: the floor dusty (a paler, uneven film), the path the plain floor
+		b.cyl(Vector3(-6.9 - k * 0.55, F0 + 0.011, -61.25 + k * 0.03), 0.018, 0.004, WAX, false, 8)
+	# the dust (spec v0.5 5.1): a pale film over the whole floor but the trodden path — 0.45 m from the stair foot
+	# (−6.6; −61.1) west along z −61.1 to x −11.0, then the strip x −11.5…−11.0 along all three racks, the same tone
+	# everywhere (CEL_FLOOR over the flags): by R1, R2 and R3 the floor is the same
 	var dust := Color("#7A7466")
-	b.box(Vector3(-8.9, F0 + 0.002, -61.55), Vector3(4.6, 0.002, 0.45), dust, 0.0, false)
-	b.box(Vector3(-8.9, F0 + 0.002, -60.4), Vector3(4.6, 0.002, 1.0), dust, 0.0, false)
-	b.box(Vector3(-10.85, F0 + 0.002, -58.0), Vector3(0.9, 0.002, 4.5), dust, 0.0, false)
-	b.box(Vector3(-8.0, F0 + 0.002, -55.8), Vector3(4.6, 0.002, 4.6), dust, 0.0, false)
-	b.box(Vector3(-11.45, F0 + 0.0015, -58.0), Vector3(0.1, 0.002, 9.6), CEL_FLOOR.darkened(0.04), 0.0, false)  # trodden by the racks
+	var dy := F0 + 0.008
+	var pz0 := -61.1 - 0.225
+	var pz1 := -61.1 + 0.225
+	for r: Array in [[-11.0, CX1, CZ0, pz0], [-11.0, CX1, pz1, CZ1], [-6.6, CX1, pz0, pz1]]:
+		b.box(Vector3((float(r[0]) + float(r[1])) * 0.5, dy, (float(r[2]) + float(r[3])) * 0.5),
+			Vector3(float(r[1]) - float(r[0]), 0.002, float(r[3]) - float(r[2])), dust, 0.0, false)
+	b.box(Vector3((-11.0 - 6.6) * 0.5, dy, -61.1), Vector3(11.0 - 6.6, 0.002, 0.45), CEL_FLOOR, 0.0, false)        # the path
+	b.box(Vector3(-11.25, dy, -58.0), Vector3(0.5, 0.002, 9.8), CEL_FLOOR, 0.0, false)                             # the strip
 	_obj("cel_match")
-	b.box(Vector3(CX0 + RACK_D + 0.18, F0 + 0.006, -54.2), Vector3(0.05, 0.006, 0.006), Color("#2A1E14"), 30.0, false)
+	b.box(Vector3(CX0 + RACK_D + 0.18, F0 + 0.012, -54.2), Vector3(0.05, 0.006, 0.006), Color("#2A1E14"), 30.0, false)
 	_obj("")
 	b.anchor("cel_floor_crumbs", foot + Vector3(-0.05, 0.02, 0.28), [], 0.05)
-	b.anchor("cel_floor_wax", Vector3(-7.7, F0 + 0.01, -61.5), [], 0.05)
-	b.anchor("cel_floor_path", Vector3(-9.0, F0 + 0.01, -61.5), [], 0.1)
+	b.anchor("cel_floor_wax", Vector3(-7.45, F0 + 0.013, -61.22), [], 0.05)
+	b.anchor("cel_floor_path", Vector3(-9.0, F0 + 0.01, -61.1), [], 0.1)
 	b.anchor("cel_floor_smear", Vector3(-7.4, F0 + 1.15, -61.96), [], 0.05)
 	b.anchor("cel_floor_match", Vector3(CX0 + RACK_D + 0.18, F0 + 0.01, -54.2), [], 0.05)
 	# the smear on the handrail at hand height (graphite black, a gleam)
@@ -531,8 +550,7 @@ func _night_signs() -> void:
 	b.anchor("HS-CEL-RACKS", Vector3(-11.75, F0 + 1.1, -58.0), ["VP-CEL-1"], _r_at(CEL_VP, Vector3(-11.75, 0, -58.0), 44.0))
 	# the bell wire (Q-WIRE, zone 2's "extra wire down"; DLG-CEL-020; spec v0.4 5.1): through the vault by the stair
 	# head (−10.9; −62.8), west under the vault along the north wall ~1 m on white knobs, into the west wall in the
-	# corner over R1. The touch point is the level designer's (−12.0; −62.5) at 2.4 m; this vault springs at 2.1 m,
-	# so the hole itself sits at ~2.15 m right under it (the same direction from VP-CEL-1 within ~2°)
+	# corner over R1; the touch point is the hole itself (spec v0.5 5.1)
 	_obj("cel_wire")
 	var wm := _mat(Color("#2A2622"))
 	var w0 := Vector3(-10.9, SPRING + 0.21, -62.8)
@@ -570,42 +588,46 @@ func _night_signs() -> void:
 func _boiler_room() -> void:
 	b._room("boil")
 	_obj("boil_shell")
-	b.box(Vector3((BX0 + BX1) * 0.5, F0 - 0.1, (BZ0 + BZ1) * 0.5), Vector3(BX1 - BX0 + 0.8, 0.2, BZ1 - BZ0 + 0.8), CEL_FLOOR.darkened(0.15))
-	b.box(Vector3((BX0 + BX1) * 0.5, VAULT + 0.15, (BZ0 + BZ1) * 0.5), Vector3(BX1 - BX0 + 0.8, 0.3, BZ1 - BZ0 + 0.8), SOOT)
-	b.box(Vector3(BX1 + 0.2, (F0 + VAULT) * 0.5, (BZ0 + BZ1) * 0.5), Vector3(0.4, VAULT - F0, BZ1 - BZ0 + 0.8), BRICK.darkened(0.3))
-	b.box(Vector3((BX0 + BX1) * 0.5, (F0 + VAULT) * 0.5, BZ0 - 0.2), Vector3(BX1 - BX0 + 0.8, VAULT - F0, 0.4), BRICK.darkened(0.25))
-	b.box(Vector3((BX0 + BX1) * 0.5, (F0 + VAULT) * 0.5, BZ1 + 0.2), Vector3(BX1 - BX0 + 0.8, VAULT - F0, 0.4), BRICK.darkened(0.25))
+	b.box(Vector3((BX0 + BX1) * 0.5, BF0 - 0.1, (BZ0 + BZ1) * 0.5), Vector3(BX1 - BX0 + 0.8, 0.2, BZ1 - BZ0 + 0.8), CEL_FLOOR.darkened(0.15))
+	b.box(Vector3((BX0 + BX1) * 0.5, BCEIL + 0.15, (BZ0 + BZ1) * 0.5), Vector3(BX1 - BX0 + 0.8, 0.3, BZ1 - BZ0 + 0.8), SOOT)
+	b.box(Vector3(BX1 + 0.2, (BF0 + BCEIL) * 0.5, (BZ0 + BZ1) * 0.5), Vector3(0.4, BCEIL - BF0, BZ1 - BZ0 + 0.8), BRICK.darkened(0.3))
+	b.box(Vector3((BX0 + BX1) * 0.5, (BF0 + BCEIL) * 0.5, BZ0 - 0.2), Vector3(BX1 - BX0 + 0.8, BCEIL - BF0, 0.4), BRICK.darkened(0.25))
+	b.box(Vector3((BX0 + BX1) * 0.5, (BF0 + BCEIL) * 0.5, BZ1 + 0.2), Vector3(BX1 - BX0 + 0.8, BCEIL - BF0, 0.4), BRICK.darkened(0.25))
 	# the west wall is the cellar's east wall (x −5.5); seen from here its face is at BX0 — soot-dark plaster
-	b.box(Vector3(BX0 + 0.004, (F0 + VAULT) * 0.5, -60.0), Vector3(0.008, VAULT - F0, 3.6), SOOT.lightened(0.15), 0.0, false)
-	b.box(Vector3(BX0 + 0.004, (F0 + VAULT) * 0.5, -55.9), Vector3(0.008, VAULT - F0, 3.6), SOOT.lightened(0.15), 0.0, false)
-	b.box(Vector3(BX0 + 0.004, (F0 + P31_H + VAULT) * 0.5, -58.0), Vector3(0.008, VAULT - F0 - P31_H, 1.0), SOOT.lightened(0.15), 0.0, false)
+	b.box(Vector3(BX0 + 0.004, (BF0 + BCEIL) * 0.5, -60.0), Vector3(0.008, BCEIL - BF0, 3.6), SOOT.lightened(0.15), 0.0, false)
+	b.box(Vector3(BX0 + 0.004, (BF0 + BCEIL) * 0.5, -55.9), Vector3(0.008, BCEIL - BF0, 3.6), SOOT.lightened(0.15), 0.0, false)
+	b.box(Vector3(BX0 + 0.004, (F0 + P31_H + BCEIL) * 0.5, -58.0), Vector3(0.008, BCEIL - F0 - P31_H, 1.0), SOOT.lightened(0.15), 0.0, false)
+	b.box(Vector3(BX0 + 0.004, (BF0 + F0) * 0.5, -58.0), Vector3(0.008, F0 - BF0, 1.0), SOOT.lightened(0.15), 0.0, false)   # under the sill
+	# the cellar's floor and walls end at x −5.5: the boiler room's west wall below F0 (the drop behind the door)
+	b.box(Vector3(-5.5, (BF0 + F0) * 0.5, (BZ0 + BZ1) * 0.5), Vector3(0.3, F0 - BF0, BZ1 - BZ0 + 0.8), SOOT, 0.0, false)
 	for k in 4:                                                                # the iron beams under the ceiling
-		b.box(Vector3(-4.0 + k * 2.2, VAULT - 0.08, (BZ0 + BZ1) * 0.5), Vector3(0.14, 0.16, BZ1 - BZ0), CAST, 0.0, false)
+		b.box(Vector3(-4.0 + k * 2.2, BCEIL - 0.08, (BZ0 + BZ1) * 0.5), Vector3(0.14, 0.16, BZ1 - BZ0), CAST, 0.0, false)
 	_obj("")
 	_boiler()
 	_panel()
 	_distributor()
 	_scheme()
 	_p31_boiler()
+	_landing()
 	# the lamp over the panel (warm, shadowed) and the firebox's glow; a dim fill
-	var lp := Vector3(0.6, VAULT - 0.5, -60.6)
-	b.capsule(lp + Vector3(0, 0.1, 0), Vector3(lp.x, VAULT, lp.z), 0.006, _mat(BO.IRON))
+	var lp := Vector3(0.6, BCEIL - 0.5, -60.6)
+	b.capsule(lp + Vector3(0, 0.1, 0), Vector3(lp.x, BCEIL, lp.z), 0.006, _mat(BO.IRON))
 	b.cyl(lp + Vector3(0, 0.02, 0), 0.16, 0.1, Color("#3A4A3A"), false, 14, 0.05)
 	var g: MeshInstance3D = b.ellipsoid(lp, Vector3(0.05, 0.06, 0.05), BULB)
 	g.material_override = b._mat2(BULB, 0.1, 0.5, 2.6)
 	g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var l: OmniLight3D = b._omni(lp + Vector3(0, -0.1, 0), BULB, 0.85, 7.0, true)
 	l.omni_attenuation = 1.3
-	b._omni(Vector3(-3.0, VAULT - 0.4, -57.0), BULB, 0.7, 6.0, false)
-	b._omni(Vector3(BOILER.x - 1.0, F0 + 0.6, BOILER.y), FIRE, 0.9, 4.5, false)
-	b._omni(Vector3(-1.0, F0 + 1.5, -58.0), Color("#C8B090"), 0.25, 9.0, false)
+	b._omni(Vector3(-3.0, BCEIL - 0.4, -57.0), BULB, 0.7, 6.0, false)
+	b._omni(Vector3(BOILER.x - 1.0, BF0 + 0.6, BOILER.y), FIRE, 0.9, 4.5, false)
+	b._omni(Vector3(-1.0, BF0 + 1.5, -58.0), Color("#C8B090"), 0.25, 9.0, false)
 
 
 ## The boiler with its firebox on the east wall: a riveted iron drum on a brick bed, the firebox door at 0.8 (ajar
 ## a finger, a red glow — the boiler is warm; BOIL-04 — the charred sheets inside are the screen's), the flue up,
 ## shafts and pipes along the ceiling into the east wall («to the tower», decor).
 func _boiler() -> void:
-	var bc := Vector3(BOILER.x, F0, BOILER.y)
+	var bc := Vector3(BOILER.x, BF0, BOILER.y)
 	_obj("boil_bed")
 	b.box(bc + Vector3(0, 0.25, 0), Vector3(1.2, 0.5, 2.2), BRICK.darkened(0.2))
 	_obj("boil_boiler")
@@ -614,7 +636,7 @@ func _boiler() -> void:
 	b.ellipsoid(bc + Vector3(0, 2.0, 0), Vector3(0.62, 0.22, 0.62), CAST)
 	for yy in [0.7, 1.2, 1.7]:
 		b.cyl(bc + Vector3(0, yy, 0), 0.63, 0.03, CAST.lightened(0.15), false, 20)
-	b.cyl(bc + Vector3(0, 2.15, 0), 0.14, VAULT - F0 - 2.15, CAST.lightened(0.05), false, 12)      # the flue
+	b.cyl(bc + Vector3(0, 2.15, 0), 0.14, BCEIL - BF0 - 2.15, CAST.lightened(0.05), false, 12)      # the flue
 	_obj("boil_firebox")
 	var fd := bc + Vector3(-0.62, 0.8, 0)
 	b.box(fd + Vector3(-0.02, 0, 0), Vector3(0.05, 0.42, 0.52), CAST.lightened(0.12), 0.0, false)
@@ -624,19 +646,20 @@ func _boiler() -> void:
 	b.box(fd + Vector3(-0.03, -0.5, 0), Vector3(0.06, 0.08, 0.6), CAST.lightened(0.08), 0.0, false)            # ash door
 	_obj("boil_shafts")
 	for k in 2:                                                                    # shafts east into the wall
-		var y := VAULT - 0.3 - k * 0.22
+		var y := BCEIL - 0.3 - k * 0.22
 		var z := -59.6 + k * 0.4
 		b.capsule(Vector3(-1.0, y, z), Vector3(BX1 + 0.2, y, z), 0.04, b._mat2(BO.IRON.lightened(0.2), 0.35, 0.7))
 		for x in [-0.6, 1.4]:
 			b.box(Vector3(x, y + 0.12, z), Vector3(0.08, 0.2, 0.08), CAST, 0.0, false)               # hangers
 	for k in 2:                                                                    # steam pipes from the boiler top
 		var z := -57.4 + k * 0.3
-		b.capsule(Vector3(BOILER.x, VAULT - 0.25, z), Vector3(BX1 + 0.2, VAULT - 0.25, z), 0.05, _mat(COPPER.darkened(0.2)))
-		b.capsule(Vector3(BOILER.x, F0 + 2.1, z), Vector3(BOILER.x, VAULT - 0.25, z), 0.05, _mat(COPPER.darkened(0.2)))
-	# the feed to the distributor, just under the ground line (above it the terrain hides everything)
-	b.capsule(Vector3(BOILER.x - 0.4, F0 + 2.05, -58.6), Vector3(-3.5, F0 + 2.05, -58.6), 0.05, _mat(COPPER.darkened(0.2)))
-	b.capsule(Vector3(-3.5, F0 + 2.05, -58.6), Vector3(-3.5, F0 + 2.05, -61.75), 0.05, _mat(COPPER.darkened(0.2)))
-	b.capsule(Vector3(-3.5, F0 + 2.05, -61.75), Vector3(-3.5, F0 + PIPES.y + 0.65, -61.75), 0.05, _mat(COPPER.darkened(0.2)))
+		b.capsule(Vector3(BOILER.x, BCEIL - 0.25, z), Vector3(BX1 + 0.2, BCEIL - 0.25, z), 0.05, _mat(COPPER.darkened(0.2)))
+		b.capsule(Vector3(BOILER.x, BF0 + 2.1, z), Vector3(BOILER.x, BCEIL - 0.25, z), 0.05, _mat(COPPER.darkened(0.2)))
+	# the feed to the distributor under the ceiling, down the north wall to the board's top
+	var fy := BCEIL - 0.15
+	b.capsule(Vector3(BOILER.x - 0.4, fy, -58.6), Vector3(-3.5, fy, -58.6), 0.05, _mat(COPPER.darkened(0.2)))
+	b.capsule(Vector3(-3.5, fy, -58.6), Vector3(-3.5, fy, -61.75), 0.05, _mat(COPPER.darkened(0.2)))
+	b.capsule(Vector3(-3.5, fy, -61.75), Vector3(-3.5, BF0 + PIPES.y + 0.65, -61.75), 0.05, _mat(COPPER.darkened(0.2)))
 	_obj("")
 	b.anchor("HS-BOIL-FIREBOX", fd + Vector3(-0.05, 0, 0), ["VP-BOIL-1"], _r_at(BOIL_VP, fd, 18.0))
 	b.anchor("boil_firebox_door", fd + Vector3(-0.05, 0, 0), [], 0.2)
@@ -647,7 +670,7 @@ func _boiler() -> void:
 ## tray of wheels below, the lever «house / tower» (N, H); the cover on its east side (F6 behind it). Wheels, teeth,
 ## bridges' numbers and arrows are the screen's (anchors boil_panel_*). panel_running / cover_open — layers.
 func _panel() -> void:
-	var pc := Vector3(PANEL.x, F0 + PANEL.y, BZ0 + 0.06)
+	var pc := Vector3(PANEL.x, BF0 + PANEL.y, BZ0 + 0.06)
 	_obj("boil_panel")
 	b.box(pc, Vector3(1.6, 1.2, 0.06), Color("#5A4A30"))
 	var face: MeshInstance3D = b.box(pc + Vector3(0, 0, 0.035), Vector3(1.5, 1.1, 0.01), BO.BRASS, 0.0, false)
@@ -711,7 +734,7 @@ func _panel() -> void:
 ## from the boiler on its left, the six outlets along the edges with brass number plates (1–6, the plates — the
 ## numbers are the screen's: anchors boil_outlet_1…6), Tarn's plate «only where it is told». pipes_set — layer.
 func _distributor() -> void:
-	var dc := Vector3(PIPES.x, F0 + PIPES.y, BZ0 + 0.05)
+	var dc := Vector3(PIPES.x, BF0 + PIPES.y, BZ0 + 0.05)
 	_obj("boil_distributor")
 	b.box(dc, Vector3(1.5, 1.3, 0.05), Color("#161412"))
 	for i in 5:
@@ -746,7 +769,7 @@ func _distributor() -> void:
 ## outlets with the ends of their lines and the register crosses (the screen draws them: anchors boil_scheme_*),
 ## and the tube of tracings in a bracket beside it.
 func _scheme() -> void:
-	var sc := Vector3(SCHEME.x, F0 + SCHEME.y, BZ1 - 0.04)
+	var sc := Vector3(SCHEME.x, BF0 + SCHEME.y, BZ1 - 0.04)
 	_obj("boil_scheme")
 	b.box(sc, Vector3(1.3, 0.95, 0.03), Color("#4A3A28"), 0.0, false)
 	var sh: MeshInstance3D = b.box(sc + Vector3(0, 0, -0.02), Vector3(1.2, 0.85, 0.008), PAPER.darkened(0.08), 0.0, false)
@@ -769,6 +792,31 @@ func _scheme() -> void:
 	b.cyl(tb + Vector3(0, 0.35, 0), 0.052, 0.05, BO.BRASS, false, 12)
 	_obj("")
 	b.anchor("HS-BOIL-SCHEME", sc + Vector3(0, 0, -0.03), ["VP-BOIL-1"], _r_at(BOIL_VP, sc, 20.0))
+
+## Behind П31 (spec v0.5 4.1): the landing on the cellar's level F0, five steps down east to BF0, a rail on the south.
+func _landing() -> void:
+	_obj("boil_steps")
+	var lx := (LAND.x + LAND.y) * 0.5
+	var lz := (LAND.z + LAND.w) * 0.5
+	var wz := LAND.w - LAND.z
+	b.box(Vector3(lx, (BF0 + F0) * 0.5, lz), Vector3(LAND.y - LAND.x, F0 - BF0, wz), CEL_FLOOR.darkened(0.1))
+	var tread := (STEP_X1 - LAND.y) / 5.0
+	for k in 5:
+		var top := F0 - 0.18 * (k + 1)
+		var x0 := LAND.y + k * tread
+		if top - BF0 > 0.01:
+			b.box(Vector3(x0 + tread * 0.5, (BF0 + top) * 0.5, lz), Vector3(tread, top - BF0, wz), CEL_FLOOR.darkened(0.05 + 0.02 * k))
+		b.box(Vector3(x0 + 0.02, top + 0.004, lz), Vector3(0.04, 0.008, wz - 0.02), OAK, 0.0, false)                # the nosing
+	var iron := _mat(BO.IRON.lightened(0.15))
+	var rz := LAND.w - 0.04
+	var r0 := Vector3(LAND.x + 0.1, F0 + 0.95, rz)
+	var r1 := Vector3(LAND.y, F0 + 0.95, rz)
+	var r2 := Vector3(STEP_X1, BF0 + 0.95, rz)
+	b.capsule(r0, r1, 0.022, iron)
+	b.capsule(r1, r2, 0.022, iron)
+	for pp: Vector3 in [r0, r1, r1.lerp(r2, 0.5), r2]:
+		b.capsule(Vector3(pp.x, pp.y - 0.95, rz), pp, 0.016, iron)
+	_obj("")
 
 
 ## П31 from the boiler room: the open doorway when the door is open; closed, the plain back of the leaf (the stem's
@@ -793,7 +841,7 @@ func _viewpoints() -> void:
 	m.set_meta("rooms", ["cel"])
 	m.set_meta("exposure", 0.9)
 	m.set_meta("panorama", "pan_cel_1")
-	b.vp("VP-BOIL-1", BOIL_VP.x, BOIL_VP.y, 90.0, true, F0)
+	b.vp("VP-BOIL-1", BOIL_VP.x, BOIL_VP.y, 90.0, true, BF0)
 	m = b._vps.get_child(b._vps.get_child_count() - 1)
 	m.set_meta("rooms", ["boil", "cel"])
 	m.set_meta("exposure", 1.0)
@@ -808,12 +856,14 @@ func _viewpoints() -> void:
 ## up to the kitchen; the passages are not on it before zone 11. Room ids are the map nodes (programmer 1:
 ## locations LOC-CELLAR / LOC-BOILER, page basement).
 func _plan10() -> void:
-	var plan := {"floor": "basement", "level_y": F0, "rooms": [
+	# level_y between the two floors: both eyes (F0 + 1.6 and BF0 + 1.6) are on this page (pano_bake: level + 1…2.5)
+	var plan := {"floor": "basement", "level_y": F0 - 0.45, "rooms": [
 			{"id": "cellar", "name_key": "room.cellar", "state": "zone", "poly": [[CX0, CZ0], [-5.5, CZ0], [-5.5, CZ1], [CX0, CZ1]]},
 			{"id": "boiler", "name_key": "room.boiler", "state": "zone", "poly": [[-5.5, BZ0], [BX1, BZ0], [BX1, BZ1], [-5.5, BZ1]]}],
 		"doors": [{"ax": "x", "at": -5.5, "c": P31.y, "w": P31_W, "kind": "key", "a": "cellar", "b": "boiler"}],
 		"windows": [], "landmarks": [],
-		"stairs": [{"room": "cellar", "x0": STAIR_X0, "x1": STAIR_X1, "z0": STAIR_Z.x, "z1": STAIR_Z.y, "up": "up", "kind": "stairs"}]}
+		"stairs": [{"room": "cellar", "x0": STAIR_X0, "x1": STAIR_X1, "z0": STAIR_Z.x, "z1": STAIR_Z.y, "up": "up", "kind": "stairs"},
+			{"room": "boiler", "x0": LAND.y, "x1": STEP_X1, "z0": LAND.z, "z1": LAND.w, "up": "west", "kind": "stairs"}]}
 	b.set_meta("floorplan_basement", plan)
 
 
@@ -840,7 +890,15 @@ func _kitchen() -> void:
 	if _want_patch("cellar_door_open"):
 		b.patch_begin("cellar_door_open", ["VP-KIT-1"], [])
 		var z := -63.0 + TI * 0.5
-		b.box(Vector3(-10.9, F + 1.0, z + 0.012), Vector3(0.9, 2.0, 0.012), Color("#0A0908"), 0.0, false)       # the dark landing
+		# the dark landing behind the leaf (spec v0.5 4.1): 0.9 × 2.0, 0.3 deep (floor, back, sides), the top of the
+		# handrail at its east edge going down out of sight; no steps seen from the kitchen
+		var lc := Color("#14110E")
+		var zb := z - 0.3
+		b.box(Vector3(-10.9, F + 0.01, z - 0.15), Vector3(0.9, 0.02, 0.3), lc, 0.0, false)
+		b.box(Vector3(-10.9, F + 1.0, zb), Vector3(0.9, 2.0, 0.02), lc, 0.0, false)
+		for sx in [-0.45, 0.45]:
+			b.box(Vector3(-10.9 + sx, F + 1.0, z - 0.15), Vector3(0.02, 2.0, 0.3), lc, 0.0, false)
+		b.capsule(Vector3(-10.9 + 0.36, F + 0.9, z - 0.08), Vector3(-10.9 + 0.42, F + 0.05, zb + 0.04), 0.022, _mat(OAK.lightened(0.1)))
 		b.box(Vector3(-10.9, F + 0.02, z + 0.06), Vector3(0.88, 0.04, 0.1), OAK.lightened(0.05), 0.0, false)    # the sill
 		_leaf(Vector3(-10.9 + 0.45, F, z + 0.04), Vector3(-1, 0, 0), Vector3(0, 0, 1), 100.0, 0.88, 1.98, Color("#3E3A33"))
 		b.patch_end()
@@ -1001,13 +1059,13 @@ func _closeups() -> void:
 	# the boiler room
 	var bo := ["boil"]
 	var bl := {"color": BULB, "energy": 0.5, "angle": 30.0, "ambient": 0.45}
-	var ps := Vector3(PIPES.x, F0 + PIPES.y, BZ0 + 0.08)
+	var ps := Vector3(PIPES.x, BF0 + PIPES.y, BZ0 + 0.08)
 	_cu("cu_boil_pipes", ps + Vector3(0, -0.1, 1.75), ps, 42.0, bo, "VP-BOIL-1", bl.merged({"pos": ps + Vector3(0.4, 0.6, 1.4), "target": ps, "energy": 1.6}))
-	var pn := Vector3(PANEL.x + 0.15, F0 + PANEL.y - 0.1, BZ0 + 0.1)
+	var pn := Vector3(PANEL.x + 0.15, BF0 + PANEL.y - 0.1, BZ0 + 0.1)
 	_cu("cu_boil_panel", pn + Vector3(0, 0.0, 1.95), pn, 46.0, bo, "VP-BOIL-1", bl.merged({"pos": pn + Vector3(-0.4, 0.6, 1.4), "target": pn}))
-	var scc := Vector3(SCHEME.x + 0.15, F0 + SCHEME.y - 0.05, BZ1 - 0.06)
+	var scc := Vector3(SCHEME.x + 0.15, BF0 + SCHEME.y - 0.05, BZ1 - 0.06)
 	_cu("cu_boil_scheme", scc + Vector3(0, 0.0, -1.85), scc, 46.0, bo, "VP-BOIL-1", bl.merged({"pos": scc + Vector3(0.4, 0.6, -1.4), "target": scc}))
-	var fb := Vector3(BOILER.x - 0.66, F0 + 0.8, BOILER.y)
+	var fb := Vector3(BOILER.x - 0.66, BF0 + 0.8, BOILER.y)
 	_cu("cu_boil_firebox", fb + Vector3(-1.1, 0.25, 0.25), fb, 44.0, bo, "VP-BOIL-1", {"color": FIRE, "energy": 0.4, "angle": 30.0, "ambient": 0.4,
 		"pos": fb + Vector3(-0.8, 0.5, 0.2), "target": fb})
 	# the kitchen and the study

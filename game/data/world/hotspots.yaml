@@ -1881,7 +1881,7 @@ hotspots:
       - {when: null, open_puzzle: PZ-BOIL-03}
   - id: HS-BOIL-PIPES                    # распределитель паропроводов, отводы 1–6 (BOIL-02)
     vp: VP-BOIL-1
-    pos: { yaw: 237.3, pitch: -2.5, size_deg: 22.2 }
+    pos: { yaw: 237.3, pitch: 3.1, size_deg: 22.2 }
     action:
       kind: closeup
       asset: cu_boil_pipes

@@ -106,7 +106,7 @@ strings:
   pz.cel03.turn_left:     { ru: "Влево", en: "Left" }
   pz.cel03.turn_right:    { ru: "Вправо", en: "Right" }
   pz.cel03.pull:          { ru: "Потянуть", en: "Pull" }
-  pz.study06.press:       { ru: "Нажать на заднюю стенку", en: "Press the back panel" }
+  pz.study06.press:       { ru: "Потянуть шкаф", en: "Pull the bookcase" }
   topic.jul10.night:      { ru: "О той ночи", en: "About that night" }
   topic.ida10.sheet:      { ru: "Пропавший лист", en: "The missing sheet" }
   topic.cord10.night:     { ru: "Об оранжерее", en: "About the orangery" }

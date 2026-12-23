@@ -473,5 +473,5 @@ viewpoints:
     entry_from: {VP-CEL-1: {yaw: 0}}
     interior: true
     exits:
-      - { to: VP-CEL-1, yaw: 180, pitch: -24.2, icon: door, label_key: exit.to_cellar, bend: true }
+      - { to: VP-CEL-1, yaw: 180, pitch: -10.7, icon: door, label_key: exit.to_cellar, bend: true }
     hotspots: [HS-BOIL-PANEL, HS-BOIL-FIREBOX, HS-BOIL-SCHEME, HS-BOIL-PIPES]
