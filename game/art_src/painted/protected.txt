@@ -73,6 +73,30 @@ assets/cu/*.jpg*
 !assets/cu/cu_kit_laundry.jpg*
 !assets/cu/cu_study_bookcase.jpg*
 !assets/cu/cu_study_bookcase_open.jpg*
+# zone 11 blockout outputs, NOT painted yet (slice-11 v0.2) — art_src/blockout_zone11.gd; same rule as zone 5.
+!assets/pano/pan_pass_1.jpg*
+!assets/pano/pan_pass_2.jpg*
+!assets/cu/cu_pass_cache.jpg*
+!assets/cu/cu_pass_cache_open.jpg*
+!assets/cu/cu_pass_wire.jpg*
+!assets/cu/cu_pass_peephole.jpg*
+!assets/cu/cu_pass_fork.jpg*
+!assets/cu/cu_pass_fork_n.jpg*
+!assets/cu/cu_pass_fork_e.jpg*
+!assets/cu/cu_pass_fork_s.jpg*
+!assets/cu/cu_pass_fork_w.jpg*
+!assets/cu/cu_pass_fork_ring.jpg*
+!assets/cu/cu_pass_fork_arcs.jpg*
+!assets/cu/cu_pass_fork_first_n.jpg*
+!assets/cu/cu_pass_fork_first_e.jpg*
+!assets/cu/cu_pass_fork_first_w.jpg*
+!assets/cu/cu_pass_valve.jpg*
+!assets/cu/cu_pass_valve_dash.jpg*
+!assets/cu/cu_tower_landing.jpg*
+!assets/cu/cu_bil_p34.jpg*
+!assets/cu/cu_pass_periscope.jpg*
+!assets/cu/cu_pass_marks.jpg*
+!assets/cu/cu_pass_plan.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand

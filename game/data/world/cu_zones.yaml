@@ -26,6 +26,12 @@ cu_bil_board:
   zones:
     board: {x: 0.1931, y: 0.1778, w: 0.355, h: 0.7167}
     rules: {x: 0.7987, y: 0.4292, w: 0.0988, h: 0.2833}
+cu_bil_p34:
+  size: [1600, 720]
+  zones:
+    pass1_flight: {x: 0.0, y: 0.0, w: 1.0, h: 1.0}
+    pass1_latch_pull: {x: 0.1606, y: 0.3181, w: 0.0688, h: 0.0694, small: true}
+    pass1_p34: {x: 0.0694, y: 0.0, w: 0.5988, h: 1.0}
 cu_bil_rack:
   size: [1600, 720]
   zones:

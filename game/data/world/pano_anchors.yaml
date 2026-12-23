@@ -172,6 +172,10 @@ viewpoints:
         yaw: 359.2
         pitch: -4.2
         size_deg: 9.1
+      exit:VP-BIL-1>VP-PASS-1:
+        yaw: 222.5
+        pitch: -15.6
+        size_deg: 32.7
     floor:
       page: f1
       u: 0.12
@@ -205,8 +209,8 @@ viewpoints:
         size_deg: 19.4
     floor:
       page: basement
-      u: 0.6757
-      v: 0.5
+      u: 0.5536
+      v: 0.4483
   VP-BOUD-1:
     heading: 74.0
     interior: true
@@ -457,10 +461,14 @@ viewpoints:
         yaw: 112.8
         pitch: -24.2
         size_deg: 18.0
+      exit:VP-CEL-1>VP-PASS-1:
+        yaw: 0.0
+        pitch: 6.6
+        size_deg: 17.4
     floor:
       page: basement
-      u: 0.2973
-      v: 0.5
+      u: 0.3036
+      v: 0.4483
   VP-CHAP-1:
     heading: 0.0
     interior: true
@@ -1520,6 +1528,72 @@ viewpoints:
       page: f2
       u: 0.75
       v: 0.4038
+  VP-PASS-1:
+    heading: 180.0
+    interior: true
+    map:
+      u: 0.4986
+      v: 0.3019
+    anchors:
+      HS-PASS-CACHE:
+        yaw: 352.4
+        pitch: -15.8
+        size_deg: 13.5
+      HS-PASS-P34:
+        yaw: 149.6
+        pitch: -11.5
+        size_deg: 11.8
+      HS-PASS-WIRE:
+        yaw: 122.3
+        pitch: 17.3
+        size_deg: 11.5
+      exit:VP-PASS-1>VP-BIL-1:
+        yaw: 188.1
+        pitch: 8.5
+        size_deg: 20.2
+      exit:VP-PASS-1>VP-CEL-1:
+        yaw: 270.0
+        pitch: 10.3
+        size_deg: 56.4
+      exit:VP-PASS-1>VP-PASS-2:
+        yaw: 322.8
+        pitch: -9.9
+        size_deg: 21.3
+    floor:
+      page: basement
+      u: 0.0857
+      v: 0.4483
+  VP-PASS-2:
+    heading: 90.0
+    interior: true
+    map:
+      u: 0.8111
+      v: 0.3415
+    anchors:
+      HS-PASS-MARKS:
+        yaw: 74.0
+        pitch: -8.4
+        size_deg: 13.9
+      HS-PASS-MAZE:
+        yaw: 94.7
+        pitch: -29.7
+        size_deg: 12.2
+      HS-PASS-MIRRORS:
+        yaw: 1.8
+        pitch: -7.3
+        size_deg: 43.7
+      exit:VP-PASS-2>VP-PASS-1:
+        yaw: 121.6
+        pitch: -19.8
+        size_deg: 40.6
+      exit:VP-PASS-2>VP-STUDY-1:
+        yaw: 275.4
+        pitch: -4.1
+        size_deg: 31.7
+    floor:
+      page: basement
+      u: 0.8893
+      v: 0.7379
   VP-PATH-1:
     heading: 238.0
     interior: false
@@ -1743,6 +1817,10 @@ viewpoints:
         yaw: 245.0
         pitch: -24.2
         size_deg: 18.0
+      exit:VP-STUDY-1>VP-PASS-2:
+        yaw: 198.7
+        pitch: 12.4
+        size_deg: 22.4
       exit:VP-STUDY-1>VP-SEC-1:
         yaw: 295.0
         pitch: -24.2

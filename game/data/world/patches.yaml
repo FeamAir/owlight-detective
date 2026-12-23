@@ -32,7 +32,7 @@ patches:
   poker_orangery: { when: { all: [ev.EV-ZONE5-ENTER, { not: seen.z5_poker_again }] }, note: "VP-LIV-1: кочерга на полу у порога оранжереи (зона 5)" }
   # --- зона 6 (slice-06-spec v0.3, 5.5, 7.1, 14.3 A5): слои — каркас зоны 6 (blockout_zone6.gd, tools/render_patches.sh).
   #   Ящик шкафа cabinet_drawer_open — слой по values (якорь work_drawer_rRcC), не заплатка: item_layers / Zone6.
-  clock_13:      { when: { any: [{ all: [ev.EV-ZONE6-ENTER, { not: ev.EV-ZONE6-END }] }, ev.EV-Z10-LUNCH] }, clock: { values: EV-ZONE6-ENTER.clock, shows: "13:00" },
+  clock_13:      { when: { any: [{ all: [ev.EV-ZONE6-ENTER, { not: ev.EV-ZONE6-END }] }, { all: [ev.EV-Z10-LUNCH, { not: ev.EV-ZONE11-ENTER }] }] }, clock: { values: EV-ZONE6-ENTER.clock, shows: "13:00" },
                    note: "VP-HALL-1: часы холла стоят на часе дня всю зону 6 (spec 15 п. 8); clock_22 при этом снят" }
   # зона 9 (slice-09-spec 2.1 п. 3): вечером дверь Иды закрыта (под ней полоска света ida_light_strip); открыта только
   #   на сцене с фонарём (seen.z9_ida_at_door — Zone9.IDA_AT_DOOR, ставит lantern_start, снимает lantern_done)
@@ -102,3 +102,6 @@ patches:
   cover_open:    { when: solved.PZ-BOIL-01, note: "VP-BOIL-1, cu_boil_panel: кожух сбоку отщёлкнут, пера нет" }
   bookcase_seam: { when: { all: [has_clue.CL-JULIAN-SHELF, { not: solved.PZ-STUDY-06 }] }, note: "VP-STUDY-1/2: шов и тёмный мазок смазки на раме шкафа" }
   bookcase_open: { when: solved.PZ-STUDY-06, note: "VP-STUDY-1/2: задняя стенка шкафа отошла с защёлки (П32)" }
+  # --- зона 11 (slice-11-spec v0.2, 4.4, 5.3, 14.4): слои — каркас программиста 2 (blockout_zone11.gd)
+  clock_15:      { when: ev.EV-ZONE11-ENTER, note: "VP-HALL-1, cu_hall_clock: часы холла — три часа, вся зона 11 (только стрелки)" }
+  bil_p34_open:  { when: gate.GT-P34, note: "VP-BIL-1: вторая с запада панель обшивки южной стены отошла внутрь, за ней тёмный проём и верх марша (П34)" }

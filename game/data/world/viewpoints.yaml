@@ -144,7 +144,7 @@ viewpoints:
     first_entry_line: DLG-STUDY-001
     exits:
       # зона 11 (slice-11-spec 4.3): за шкафом-дверью (П32) — лестница вниз к восточному узлу
-      - { to: VP-PASS-2, yaw: 227.2, pitch: 6, icon: stairs, label_key: exit.to_passage, gate: GT-P32,
+      - { to: VP-PASS-2, yaw: 198.7, pitch: 12.4, icon: stairs, label_key: exit.to_passage, gate: GT-P32,
           only_if: { all: [{ flag: gate.GT-P32 }, { flag: ev.EV-ZONE11-ENTER }] } }
       - { to: VP-CORR-1, yaw: 245, pitch: -24.2, icon: door, label_key: exit.to_corr }
       - { to: VP-STUDY-2, yaw: 34, pitch: -24, icon: door, label_key: exit.to_alcove }
@@ -262,7 +262,7 @@ viewpoints:
     exits:
       - { to: VP-DIN-1, yaw: 359.2, pitch: -4.2, icon: door, label_key: exit.to_dining, mark: { dyaw: 7, dpitch: 4 }, bend: true }   # right of Julian (NW corner)
       # зона 11 (7.2): панель обшивки у южной стены (П34) — после щеколды изнутри хода; якорь — каркас программиста 2
-      - { to: VP-PASS-1, yaw: 180, pitch: -4, icon: door, label_key: exit.to_passage, gate: GT-P34,
+      - { to: VP-PASS-1, yaw: 222.5, pitch: -15.6, icon: door, label_key: exit.to_passage, gate: GT-P34,
           only_if: { flag: gate.GT-P34 } }
     hotspots: [HS-BIL-TABLE, HS-BIL-BOARD, HS-BIL-RACK]
   # ---------------------------------------------------------------- зона 4 (slice-04-spec v0.3, 4.2–4.3, 5.1–5.4)
@@ -472,7 +472,7 @@ viewpoints:
       - { to: VP-BOIL-1, yaw: 180, pitch: -24, icon: door, label_key: exit.to_boiler, gate: GT-P31, bend: true,
           only_if: { flag: gate.GT-P31 } }   # до П31 на этом месте — HS-CEL-DOOR (DLG-CEL-030/031)
       # зона 11 (slice-11-spec 4.3): за стеллажом R2 (П33) — лесенка вниз к западному узлу; до зоны 11 — порог (Zone10.threshold)
-      - { to: VP-PASS-1, yaw: 0, pitch: 14, icon: stairs, label_key: exit.to_passage, gate: GT-P33,
+      - { to: VP-PASS-1, yaw: 0, pitch: 6.6, icon: stairs, label_key: exit.to_passage, gate: GT-P33,
           only_if: { all: [{ flag: gate.GT-P33 }, { flag: ev.EV-ZONE11-ENTER }] } }
     hotspots: [HS-CEL-GAUGES, HS-CEL-DOOR, HS-CEL-RACKS, HS-CEL-FLOOR, HS-CEL-WIRE]
   - id: VP-BOIL-1
@@ -494,10 +494,10 @@ viewpoints:
     interior: true
     light: lantern
     exits:
-      - { to: VP-CEL-1, yaw: 90, pitch: -22, icon: stairs, label_key: exit.to_cellar_up, gate: GT-P33,
+      - { to: VP-CEL-1, yaw: 270, pitch: 10.3, icon: stairs, label_key: exit.to_cellar_up, gate: GT-P33,
           only_if: { flag: gate.GT-P33 } }
-      - { to: VP-PASS-2, yaw: 140, pitch: -10, icon: walk, label_key: exit.passage_east }
-      - { to: VP-BIL-1, yaw: 356, pitch: 5, icon: stairs, label_key: exit.to_billiard, gate: GT-P34,
+      - { to: VP-PASS-2, yaw: 322.8, pitch: -9.9, icon: walk, label_key: exit.passage_east, bend: true }   # the passage turns south, then east
+      - { to: VP-BIL-1, yaw: 188.1, pitch: 8.5, icon: stairs, label_key: exit.to_billiard, gate: GT-P34,
           only_if: { flag: gate.GT-P34 } }
     hotspots: [HS-PASS-P34, HS-PASS-CACHE, HS-PASS-WIRE]
   - id: VP-PASS-2
@@ -509,7 +509,7 @@ viewpoints:
     interior: true
     light: lantern
     exits:
-      - { to: VP-STUDY-1, yaw: 6, pitch: -6, icon: stairs, label_key: exit.to_study_up, gate: GT-P32,
+      - { to: VP-STUDY-1, yaw: 275.4, pitch: -4.1, icon: stairs, label_key: exit.to_study_up, gate: GT-P32, bend: true,
           only_if: { flag: gate.GT-P32 } }
-      - { to: VP-PASS-1, yaw: 214, pitch: -10, icon: walk, label_key: exit.passage_west }
+      - { to: VP-PASS-1, yaw: 121.6, pitch: -19.8, icon: walk, label_key: exit.passage_west, bend: true }
     hotspots: [HS-PASS-MIRRORS, HS-PASS-MARKS, HS-PASS-MAZE]
