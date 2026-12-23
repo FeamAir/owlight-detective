@@ -239,6 +239,40 @@ class Cel03(unittest.TestCase):
         self.assertTrue(z10.cel03_faults(v, "normal"))
 
 
+class Boil04Route(unittest.TestCase):
+    """6.7 v0.6 (decision 80): the route per level — 3 / 6 / 7 forks of L / S / R, not more than two arrows a scrap."""
+
+    def test_spec_values(self):
+        want = {"test": {"easy": "RRL", "normal": "RRSLLS", "hard": "RRSLLSL"},
+                "release": {"easy": "LLR", "normal": "LLSRRS", "hard": "LLSRRSR"}}
+        for prof in PROFILES:
+            self.assertNotIn("route", _vals(prof)["PZ-BOIL-04"].get("all") or {}, prof)
+            for lvl in LEVELS:
+                v = _v(prof, "PZ-BOIL-04", lvl)
+                self.assertEqual("".join(v["route"]), want[prof][lvl], f"{prof} {lvl}")
+                arrows = z10.boil04_arrows(v, lvl)
+                self.assertEqual(len(arrows), len(v["route"]))
+                self.assertLessEqual(max(arrows.count(k) for k in set(arrows)), 2, f"{prof} {lvl}: {arrows}")
+
+    def test_bad_values_caught(self):
+        lib = _v("test", "PZ-LIB-01", "normal")
+        raw = copy.deepcopy(_vals("test")["PZ-BOIL-04"])
+        v = _v("test", "PZ-BOIL-04", "normal")
+        v["route"] = ["R", "R", "L"]
+        self.assertTrue(z10.boil04_faults(v, "normal", lib))                         # 3 forks on normal
+        v = _v("test", "PZ-BOIL-04", "normal")
+        v["route"] = ["R", "R", "X", "L", "L", "S"]
+        self.assertTrue(z10.boil04_faults(v, "normal", lib))                         # not L / S / R
+        raw["all"] = {"route": ["R", "L", "R"]}
+        self.assertTrue(z10.boil04_faults(_v("test", "PZ-BOIL-04", "normal"), "normal", lib, raw))
+        self.assertTrue(z10.boil04_faults(_v("test", "PZ-BOIL-04", "normal"), "normal", lib, None,
+                                          {"answer": ["L", "L", "S", "R", "R", "S"]}))  # ≠ PASS-02 of zone 11
+        v = _v("test", "PZ-BOIL-04", "easy")
+        v["pieces"] = 2                                                               # one column: three on a scrap
+        v["route"] = ["L", "S", "L"]
+        self.assertTrue(any("more than two" in f for f in z10.boil04_faults(v, "easy", lib)))
+
+
 class Rest(unittest.TestCase):
     """11.2: CEL-02 targets, BIL-03 slots, BOIL-04 scraps, Felix's time, the codes of the earlier zones."""
 
@@ -256,7 +290,8 @@ class Rest(unittest.TestCase):
             for lvl in LEVELS:
                 self.assertEqual(z10.cel02_faults(_v(prof, "PZ-CEL-02", lvl), lvl), [], f"{prof} {lvl}")
                 self.assertEqual(z10.bil03_faults(_v(prof, "PZ-BIL-03", lvl), strings), [], f"{prof} {lvl}")
-                self.assertEqual(z10.boil04_faults(_v(prof, "PZ-BOIL-04", lvl), lvl, _v(prof, "PZ-LIB-01", lvl)), [],
+                self.assertEqual(z10.boil04_faults(_v(prof, "PZ-BOIL-04", lvl), lvl, _v(prof, "PZ-LIB-01", lvl),
+                                                   _vals(prof)["PZ-BOIL-04"]), [],
                                  f"{prof} {lvl}")
 
     def test_bad_values_caught(self):

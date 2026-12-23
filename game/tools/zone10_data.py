@@ -44,6 +44,8 @@ BOIL02_HOUSE = {"easy": 1, "normal": 2, "hard": 3}
 BOIL03_TRACINGS = {"easy": ["passages", "tower"], "normal": ["house", "passages", "tower"],
                    "hard": ["house", "passages", "tower", "foreign"]}
 BOIL04_PIECES = {"easy": (6, 0), "normal": (8, 1), "hard": (10, 2)}
+BOIL04_ROUTE = {"easy": 3, "normal": 6, "hard": 7}             # forks of the passages (v0.6, decision 80)
+ROUTE_STEPS = ("L", "S", "R")                                  # left, straight on, right
 STUDY06_SLOTS = {"easy": 3, "normal": 4, "hard": 4}
 CEL03_N = {"easy": 3, "normal": 4, "hard": 5}
 HOOKS = ("A", "B", "C")
@@ -891,8 +893,37 @@ def bil03_faults(v: dict, strings: dict) -> list[str]:
     return out
 
 
-def boil04_faults(v: dict, lvl: str, lib01: dict) -> list[str]:
+def boil04_arrows(v: dict, lvl: str) -> list[int]:
+    """The scrap each pencil arrow of the route lies on (6.7 v0.6, 14.3 E5): the sheet is the own scraps in two rows,
+    the forks spread evenly along the trunk on the seam of the rows; L and S on the top scrap of the column, R on
+    the bottom one. The same as Zone10Snaps.plans_arrows."""
+    n = int(v.get("pieces", 6))
+    cols = max(n // 2, 1)
+    steps = [str(x) for x in v.get("route") or []]
     out = []
+    for i, st in enumerate(steps):
+        c = min(i * cols // max(len(steps), 1), cols - 1)
+        out.append(c if st in ("L", "S") else cols + c)
+    return out
+
+
+def boil04_faults(v: dict, lvl: str, lib01: dict, raw: dict | None = None, pass02: dict | None = None) -> list[str]:
+    out = []
+    if raw is not None:
+        if "route" in (raw.get("all") or {}):
+            out.append("all.route: the route is per level (v0.6, decision 80)")
+        if "route" not in (raw.get(lvl) or {}):
+            out.append(f"{lvl}.route missing (v0.6)")
+    route = [str(x) for x in v.get("route") or []]
+    if len(route) != BOIL04_ROUTE[lvl]:
+        out.append(f"route {route}: {len(route)} forks (must be {BOIL04_ROUTE[lvl]}, 6.7 v0.6)")
+    if any(x not in ROUTE_STEPS for x in route):
+        out.append(f"route {route}: only L / S / R")
+    arrows = boil04_arrows(v, lvl)
+    if arrows and max(arrows.count(k) for k in set(arrows)) > 2:
+        out.append(f"route arrows on the scraps {arrows}: more than two on one scrap (14.3 E5)")
+    if pass02 is not None and pass02.get("answer") is not None and [str(x) for x in pass02["answer"]] != route:
+        out.append(f"route {route} ≠ PZ-PASS-02.{lvl}.answer {pass02['answer']} (14.3 E6)")
     p, f = BOIL04_PIECES[lvl]
     if int(v.get("pieces", 0)) != p or int(v.get("foreign", 0)) != f:
         out.append(f"pieces / foreign {v.get('pieces')} / {v.get('foreign')} (must be {p} / {f})")
@@ -900,8 +931,6 @@ def boil04_faults(v: dict, lvl: str, lib01: dict) -> list[str]:
         out.append(f"start_rot: {len(v.get('start_rot') or [])} (must be {p + f})")
     if not lib01.get("section") or not (lib01.get("answer") or {}).get("number"):
         out.append("the stamp: PZ-LIB-01.section + answer.number missing in this set")
-    if not v.get("route"):
-        out.append("route missing (preliminary, spec 10.1)")
     if "stamp" in v:
         out.append("stamp is taken from PZ-LIB-01 — not duplicated here")
     return out
@@ -1106,7 +1135,8 @@ def check_values(d, rep) -> None:
                 rep.err(f"{w} PZ-STUDY-06.{lvl}: {f} (spec 11.2 п. 7)")
             for f in cel03_faults(values(vals, "PZ-CEL-03", lvl), lvl):
                 rep.err(f"{w} PZ-CEL-03.{lvl}: {f} (spec 11.2 п. 8)")
-            for f in boil04_faults(values(vals, "PZ-BOIL-04", lvl), lvl, lib01):
+            p02 = values(vals, "PZ-PASS-02", lvl) if "PZ-PASS-02" in vals else None
+            for f in boil04_faults(values(vals, "PZ-BOIL-04", lvl), lvl, lib01, vals.get("PZ-BOIL-04") or {}, p02):
                 rep.err(f"{w} PZ-BOIL-04.{lvl}: {f} (spec 11.2 п. 10)")
 
 

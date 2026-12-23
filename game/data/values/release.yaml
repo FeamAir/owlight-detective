@@ -1621,11 +1621,11 @@ PZ-BOIL-01:
             tray: [12, 16, 18, 20, 30, 42], answer: { L1: 12, lever: tower } }
   hard:   { engine: { teeth: 24, dir: cw }, tower: { teeth: 30, dir: ccw }, bridges: { up: [60, 48, 42], low: [66, 72] },
             tray: [12, 18, 20, 24, 36, 42, 48], answer: { U1: 36, U2: 12, lever: tower } }
-PZ-BOIL-04:
-  all: { route: [L, L, R] }
-  easy:   { pieces: 6, rotate: false, foreign: 0, start_rot: [0, 0, 0, 0, 0, 0] }
-  normal: { pieces: 8, rotate: true, foreign: 1, start_rot: [90, 0, 270, 180, 0, 90, 270, 0, 180] }
-  hard:   { pieces: 10, rotate: true, foreign: 2, start_rot: [0, 270, 90, 180, 90, 0, 180, 270, 0, 90, 180, 270] }
+PZ-BOIL-04:   # route: канон — slice-10-spec.md 6.7 v0.6 = PZ-PASS-02.<lvl>.answer (slice-11-spec.md 10.1/10.2)
+  easy:   { pieces: 6, rotate: false, foreign: 0, start_rot: [0, 0, 0, 0, 0, 0], route: [L, L, R] }
+  normal: { pieces: 8, rotate: true, foreign: 1, start_rot: [90, 0, 270, 180, 0, 90, 270, 0, 180], route: [L, L, S, R, R, S] }
+  hard:   { pieces: 10, rotate: true, foreign: 2, start_rot: [0, 270, 90, 180, 90, 0, 180, 270, 0, 90, 180, 270],
+            route: [L, L, S, R, R, S, R] }
 PZ-BIL-03:
   all: { slots: { s1: CL-PHONE-NIGHT, s2: CL-GATE-2310 } }
   easy:   { pool: slots, check: per_slot }

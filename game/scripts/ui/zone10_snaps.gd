@@ -4,7 +4,7 @@ extends RefCounted
 ## tracings laid on it: the boiler, the outlets 1–6 round the edge, the lines to the passages' valve (the ladder) and to
 ## the tower (PZ-BOIL-03 outlets; class A — numbers and signs, no words); SNAP-PLANS-BURNT — the burnt «Building plans»
 ## put together: the library stamp (= the empty place of PZ-LIB-01, section.number) and the pencil arrows at the
-## forks of the passages (PZ-BOIL-04 route — preliminary, the canon is zone 11).
+## forks of the passages (PZ-BOIL-04.<level>.route, v0.6: 3 / 6 / 7 forks = PZ-PASS-02 of zone 11).
 
 const IDS := ["SNAP-BOIL-ROUTE", "SNAP-PLANS-BURNT"]
 const PAPER := Color(0.88, 0.84, 0.74)
@@ -89,18 +89,48 @@ static func plans(ci: CanvasItem, data: GameData, level: String, r: Rect2) -> vo
 	var sc := Vector2(r.end.x - 110, r.end.y - 60)
 	ci.draw_arc(sc, 48, 0, TAU, 32, Color(0.45, 0.2, 0.5), 3.0)
 	ci.draw_string(font, sc + Vector2(-34, 8), stamp(data, level), HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color(0.45, 0.2, 0.5))
-	# the passages: a trunk with forks, the pencil arrow at each fork (R / L)
-	var x0 := r.position.x + 40.0
-	var y0 := r.get_center().y
+	# the passages (6.7 v0.6): the own scraps in two rows (their seams), the trunk on the seam of the rows, a fork per
+	# step of the level's route, the pencil arrow at each — L up the branch, R down it, S straight on along the trunk.
+	# Not more than two arrows on a scrap (plans_arrows). A straight chain of forks until the PASS-05 graph (zone 11).
 	var steps: Array = Zone8Puzzles._strs(v.get("route", []))
-	var dx := (r.size.x - 220.0) / maxf(steps.size() + 1, 1)
-	ci.draw_line(Vector2(x0, y0), Vector2(x0 + dx * (steps.size() + 1), y0), INK, 3.0)
+	var cols := maxi(int(v.get("pieces", 6)) / 2, 1)
+	var sheet := Rect2(r.position + Vector2(20, 40), Vector2(r.size.x - 40, r.size.y - 130))
+	var cw := sheet.size.x / cols
+	var seam := Color(0.6, 0.55, 0.45)
+	for c in range(1, cols):
+		ci.draw_line(Vector2(sheet.position.x + c * cw, sheet.position.y), Vector2(sheet.position.x + c * cw, sheet.end.y), seam, 1.0)
+	var y0 := sheet.get_center().y
+	ci.draw_line(Vector2(sheet.position.x, y0), Vector2(sheet.end.x, y0), seam, 1.0)                       # the row seam
+	var fy := y0 - 14.0
+	ci.draw_line(Vector2(sheet.position.x + 10, fy), Vector2(sheet.end.x - 10, fy), INK, 3.0)              # the trunk
+	var per_col := {}
 	for i in steps.size():
-		var fx := x0 + dx * (i + 1)
-		ci.draw_line(Vector2(fx, y0), Vector2(fx + dx * 0.5, y0 - 50), INK, 2.0)
-		ci.draw_line(Vector2(fx, y0), Vector2(fx + dx * 0.5, y0 + 50), INK, 2.0)
-		var up := str(steps[i]) == "L"
-		var tip := Vector2(fx + dx * 0.4, y0 + (-40.0 if up else 40.0))
-		ci.draw_line(Vector2(fx + 6, y0 + (-6.0 if up else 6.0)), tip, PENCIL, 3.0)
-		ci.draw_line(tip, tip + Vector2(-10, 0), PENCIL, 3.0)
-		ci.draw_line(tip, tip + Vector2(0, 10.0 if up else -10.0), PENCIL, 3.0)
+		var c := mini(i * cols / maxi(steps.size(), 1), cols - 1)
+		var k := int(per_col.get(c, 0))
+		per_col[c] = k + 1
+		var fx := sheet.position.x + cw * (c + (0.3 if k == 0 else 0.65))
+		var st := str(steps[i])
+		ci.draw_line(Vector2(fx, fy), Vector2(fx + 34, fy - 44), INK, 2.0)
+		ci.draw_line(Vector2(fx, fy), Vector2(fx + 34, fy + 44), INK, 2.0)
+		var d := Vector2(1, 0)
+		if st == "L":
+			d = Vector2(1, -1.3).normalized()
+		elif st == "R":
+			d = Vector2(1, 1.3).normalized()
+		var a0 := Vector2(fx + 4, fy - (10.0 if st == "S" else 0.0))
+		var tip := a0 + d * 34.0
+		ci.draw_line(a0, tip, PENCIL, 3.0)
+		ci.draw_line(tip, tip + d.rotated(2.5) * 10.0, PENCIL, 3.0)
+		ci.draw_line(tip, tip + d.rotated(-2.5) * 10.0, PENCIL, 3.0)
+
+
+## The scrap each arrow of the route lies on (tools/zone10_data.py boil04_arrows): scraps 0…cols−1 — the top row,
+## cols…2·cols−1 — the bottom; L and S on the top scrap of the fork's column, R on the bottom one.
+static func plans_arrows(v: Dictionary) -> Array:
+	var cols := maxi(int(v.get("pieces", 6)) / 2, 1)
+	var steps: Array = Zone8Puzzles._strs(v.get("route", []))
+	var out: Array = []
+	for i in steps.size():
+		var c := mini(i * cols / maxi(steps.size(), 1), cols - 1)
+		out.append(c if str(steps[i]) in ["L", "S"] else cols + c)
+	return out

@@ -131,6 +131,20 @@ func test_study06_links_and_sides() -> void:
 			check(Zone10Puzzles.study06_check(w, pos, side)["ok"], "%s %s: the path ends on the grease (%s %s)" % [prof, lvl, pos, side]))
 
 
+func test_boil04_route_arrows() -> void:
+	# 6.7 v0.6: one arrow per fork of the level's route (3 / 6 / 7), L / S / R, not more than two on a scrap
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var v := data.values("PZ-BOIL-04", lvl)
+			var route: Array = v.get("route", [])
+			eq(route.size(), {"easy": 3, "normal": 6, "hard": 7}[lvl], "%s %s: forks" % [prof, lvl])
+			check(route.all(func(x: Variant) -> bool: return str(x) in ["L", "S", "R"]), "%s %s: L / S / R" % [prof, lvl])
+			var arrows := Zone10Snaps.plans_arrows(v)
+			eq(arrows.size(), route.size(), "%s %s: an arrow per fork" % [prof, lvl])
+			for a in arrows:
+				check(arrows.count(a) <= 2, "%s %s: not more than two arrows on scrap %d (%s)" % [prof, lvl, int(a), arrows]))
+
+
 func test_cel03_easy_by_step() -> void:
 	var v := data.values("PZ-CEL-03", "easy")
 	var ans: Array = Zone10Puzzles.cel03_solution(v)["seq"]
