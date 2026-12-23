@@ -377,16 +377,16 @@
 | REACT-PASS02-2 | story · thoughtful | «Метки строителя ведут к башне. Кто ещё знал, как их читать?» | "The builder's marks lead to the tower. Who else knew how to read them?" |
 | REACT-PASS02-3 | after_errors · calm | «Повтор — это повторить поворот, а не стрелку. Запомню.» | "Repeat means repeat the turn, not the arrow. I'll remember that." |
 | REACT-GATE04-1 | clean · calm | «Лента не врёт. Она просто молчит — там, где должна была говорить.» | "The tape doesn't lie. It just stays silent — where it ought to speak." |
-| REACT-GATE04-2 | story · thoughtful | «Он сам рассказал мне про автобус у фонтана. В первый же час.» | "He told me about the bus himself, by the fountain. In the very first hour." |
+| REACT-GATE04-2 | story · thoughtful | «Про автобус мне рассказали у фонтана. В первый же час.» | "I was told about the bus by the fountain. In the very first hour." |
 | REACT-GATE04-3 | after_errors · calm | «Я верила отметке, а надо было верить расписанию.» | "I trusted the mark when I should have trusted the timetable." |
 | REACT-DIN02-1 | clean · smile | «Шесть стульев, три двери, одна дорога. Чисто. Отец сказал бы — даже слишком.» | "Six chairs, three doors, one way through. Neat. Father would have said — too neat." |
-| REACT-DIN02-2 | story · thoughtful | «Он прошёл у них за спиной, пока доктор рассказывал о Вене.» | "He walked right behind them while the doctor was talking about Vienna." |
+| REACT-DIN02-2 | story · thoughtful | «Прошли у них за спиной, пока доктор рассказывал о Вене.» | "Someone walked right behind them while the doctor was talking about Vienna." |
 | REACT-DIN02-3 | after_errors · calm | «Близко к двери — не значит видеть дверь. Спиной не видно.» | "Close to the door isn't the same as seeing it. You can't see with your back." |
 | REACT-PASS05-1 | clean · calm | «Ни одного тупика. Ходы ведут к башне.» | "Not one dead end. The passages lead to the tower." |
 | REACT-PASS05-2 | story · thoughtful | «Здесь ходили каждую ночь, с хлебом и свечой. До самой башни.» | "Someone came this way every night, with bread and a candle. All the way to the tower." |
 | REACT-PASS05-3 | after_errors · calm | «Я сворачивала по памяти, а не по маршруту. Хватит, Клара.» | "I turned from memory, not from the route. Enough, Clara." |
 
-`REACT-GATE04-2` и `REACT-DIN02-2` — «он» о Феликсе после `CL-FELIX-STAYED` / `CL-DIN-1945`: это повтор доказанного («не уезжал», «прошёл»), не обвинение в похищении. Если директор строже — `REACT-GATE04-2`: «Про автобус мне рассказали у фонтана. В первый же час.»; `REACT-DIN02-2`: «Прошли у них за спиной, пока доктор рассказывал о Вене.»
+`REACT-GATE04-2` и `REACT-DIN02-2` — без местоимения (решение 81).
 
 ### 10.4. Подсказки «Мысли» (только навигация)
 
@@ -516,4 +516,4 @@
 | 4 | `будьте\s+осторожн\w*` · `случит\w*` | `be\s+careful` · `something\s+will` | предчувствие | нет |
 | 5 | `Элиз\w*` | `Eliza` | имя матери Вероники | нет |
 
-Ручная проверка: «Феликс» — в слотах и выводах `GATE-04`, `DLG-GATE11-*`, `DLG-DIN11-*`, `CL-FELIX-STAYED`, `CL-DIN-1945`, `pz.din02.name.felix`, странице дела; везде «не уезжал» / «мог пройти», не «виноват». «он» о Феликсе — `HALD5-004` (библия), `REACT-GATE04-2`, `REACT-DIN02-2` (альтернативы — 10.3), `nb.clue.cl_felix_stayed.thought`.
+Ручная проверка: «Феликс» — в слотах и выводах `GATE-04`, `DLG-GATE11-*`, `DLG-DIN11-*`, `CL-FELIX-STAYED`, `CL-DIN-1945`, `pz.din02.name.felix`, странице дела; везде «не уезжал» / «мог пройти», не «виноват». «он» о Феликсе — `HALD5-004` (библия), `nb.clue.cl_felix_stayed.thought`.
