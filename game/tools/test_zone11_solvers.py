@@ -73,6 +73,8 @@ class Pass03(unittest.TestCase):
         v = _v("test", "PZ-PASS-03", "hard")
         v["decoy_windows"] = {"M2": "N", "M4": "S"}                 # spec v0.2: M2: N is the in-window
         self.assertTrue(z11.periscope_faults(v, "hard"))
+        v["decoy_windows"] = {"M2": "S", "M4": "S"}                 # spec v0.3: M2: S looks into the span (1; −2)
+        self.assertTrue(z11.periscope_faults(v, "hard"))
         v = _v("test", "PZ-PASS-03", "hard")
         v.pop("seg")                                                # unit spans: M5 → T lands on M2
         self.assertTrue(z11.periscope_faults(v, "hard"))
@@ -122,10 +124,24 @@ class Pass05(unittest.TestCase):
                 self.assertEqual(z11.maze_walk(v, route, other)["end"], "dead")
 
     def test_generator_repeats(self):
-        a = z11.maze_generate(11201, ["R", "R", "S", "L", "L", "S"], "R")
-        b = z11.maze_generate(11201, ["R", "R", "S", "L", "L", "S"], "R")
+        v = _v("test", "PZ-PASS-05", "normal")
+        a = z11.maze_generate(v["seed"], ["R", "R", "S", "L", "L", "S"], "R", "normal")
+        b = z11.maze_generate(v["seed"], ["R", "R", "S", "L", "L", "S"], "R", "normal")
         self.assertEqual(a, b)
-        self.assertEqual(a["rows"], _v("test", "PZ-PASS-05", "normal")["rows"])
+        self.assertEqual(a["rows"], v["rows"])
+        self.assertLessEqual(a["size"], z11.MAZE_MAX["normal"])
+
+    def test_plan_criteria(self):
+        # 6.10: every approved plan passes pp. 1, 4–6; a seed that gives other rows is caught
+        for prof in ("test", "release"):
+            for lvl in ("easy", "normal", "hard"):
+                v = _v(prof, "PZ-PASS-05", lvl)
+                route = _v(prof, "PZ-PASS-02", lvl)["answer"]
+                hidden = _v(prof, "PZ-PASS-03", lvl)["hidden_turn"]
+                self.assertEqual(z11.plan_faults(v, route, hidden), [], (prof, lvl))
+        v = _v("test", "PZ-PASS-05", "easy")
+        v["seed"] = v["seed"] + 1
+        self.assertTrue(any("seed" in f for f in z11.maze_faults(v, "easy", ["R", "R", "L"], "R")))
 
     def test_bad_caught(self):
         v = _v("test", "PZ-PASS-05", "normal")

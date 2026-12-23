@@ -217,22 +217,40 @@ def periscope_faults(v: dict, lvl: str) -> list[str]:
     if lvl != "hard" and dec:
         out.append("decoy windows only on hard")
     occupied = set(cells)
+    span = set(lay["corridor"])
     for m, side in dec.items():
         if m not in lay["pos"] or not m.startswith("M"):
             out.append(f"decoy_windows {m}: no such mirror niche")
             continue
         i = int(m[1:])
-        used = {beam[i - 1], COMPASS[(COMPASS.index(beam[i - 1]) + 2) % 4], beam[i]}
         if side in {COMPASS[(COMPASS.index(beam[i - 1]) + 2) % 4], beam[i]}:
             out.append(f"decoy_windows {m}: {side} is its in / out window (6.3)")
             continue
         p = lay["pos"][m]
-        for step in range(1, 12):
-            q = (p[0] + VEC[side][0] * step, p[1] + VEC[side][1] * step)
-            if q in occupied:
-                out.append(f"decoy_windows {m}: {side} looks at niche {q} — must face a blind wall (6.3)")
-                break
-        del used
+        q = (p[0] + VEC[side][0], p[1] + VEC[side][1])
+        if q in occupied:
+            out.append(f"decoy_windows {m}: {side} looks at the niche {q} next to it (6.3, 11.2 п. 3)")
+        elif q in span:
+            out.append(f"decoy_windows {m}: {side} looks into the span {q} the light runs along — reads as a way (6.3)")
+        else:
+            for step in range(2, 12):
+                q = (p[0] + VEC[side][0] * step, p[1] + VEC[side][1] * step)
+                if q in occupied:
+                    out.append(f"decoy_windows {m}: {side} looks at niche {q} — must face a blind wall (6.3)")
+                    break
+    # 11.2 п. 3: no window but the in and the out faces a neighbouring niche
+    for n, sides in lay["win"].items():
+        k = lay["names"].index(n)
+        own = set()
+        if k > 0:
+            own.add(COMPASS[(COMPASS.index(beam[k - 1]) + 2) % 4])
+        if k < len(beam):
+            own.add(beam[k])
+        for side in set(sides) - own:
+            p = lay["pos"][n]
+            q = (p[0] + VEC[side][0], p[1] + VEC[side][1])
+            if q in occupied and side not in [str(x) for x in dec.values()]:
+                out.append(f"{n}: the window {side} faces the niche {q} next to it (11.2 п. 3)")
     sols = periscope_solutions(v)
     if sols != [want]:
         out.append(f"{len(sols)} mirror settings reach T (must be 1: {want}) (11.2 п. 3)")
@@ -313,6 +331,16 @@ def pass02_faults(v: dict, lvl: str) -> list[str]:
         out.append("normal / hard: the dash «конец» at the valve (10.1)")
     if lvl != "easy" and pass02_trap_a(marks) == ans:
         out.append("trap (а) gives the same route (11.2 п. 4)")
+    trap = pass02_trap_a(marks)
+    if lvl != "easy" and not any(i < len(courses) and courses[i] in ("S", "W") and i < len(trap) and i < len(ans)
+                                 and trap[i] != ans[i] for i in range(len(marks))):
+        out.append("no fork approached from the south or the west where trap (а) turns otherwise (6.10 п. 2)")
+    for i, m in enumerate(marks):
+        k = parse_mark(m)["kind"]
+        if k == "arcs" and (i == 0 or i - 1 >= len(ans) or ans[i - 1] not in ("L", "R")):
+            out.append(f"F{i + 1} arcs: the turn before is not left / right (6.10 п. 3)")
+        if k == "ring" and i > 0 and parse_mark(marks[i - 1])["kind"] == "ring":
+            out.append(f"F{i + 1} ring right after a ring (6.10 п. 3)")
     if lvl != "easy" and 3 ** FORKS[lvl] < MIN_SPACE:
         out.append("space < 300")
     return out
@@ -391,6 +419,76 @@ def maze_forks(v: dict, route: list[str]) -> list[tuple]:
     return maze_walk(v, route)["forks"]
 
 
+def _adj(p, q) -> bool:
+    return abs(p[0] - q[0]) + abs(p[1] - q[1]) == 1
+
+
+def plan_faults(v: dict, route: list[str], hidden: str) -> list[str]:
+    """The shape of the plan (6.10): п. 1 — three ways at each fork of the route, no loops; п. 4 — a dead end
+    shorter than the way to V, an empty cell between a dead end and V, H, П36; п. 5 — passages never touch without
+    a fork (a tree on the grid); п. 6 — at H one way to П36, the other a stub of 1–2 cells."""
+    out = []
+    mz = maze_parse(list(v.get("rows") or []))
+    cells, mk = mz["cells"], mz["marks"]
+    if any(len(mk.get(ch, [])) != 1 for ch in "EVHP"):
+        return ["plan: one each of E, V, H, P"]
+    edges = sum(1 for p in cells for q in cells if p < q and _adj(p, q))
+    seen, todo = set(), [mk["E"][0]]
+    while todo:
+        p = todo.pop()
+        if p in seen:
+            continue
+        seen.add(p)
+        todo += [q for q in ((p[0] + a, p[1] + b) for a, b in VEC.values()) if q in cells]
+    if seen != cells:
+        out.append(f"{len(cells - seen)} cells cut off from the entry (6.10 п. 5)")
+    if edges != len(cells) - 1:
+        out.append(f"passages touch without a fork or close a loop ({edges} links for {len(cells)} cells, 6.10 пп. 1, 5)")
+        return out
+    w = maze_walk(v, route, hidden)
+    if w["end"] != "P":
+        return out + [f"the route with {hidden} at H ends {w['end']} (6.9)"]
+    way = set(w["path"])
+    to_valve = w["path"].index(mk["V"][0])
+    for f in w["forks"]:
+        n = sum(1 for q in cells if _adj(f, q))
+        if n != 4:
+            out.append(f"fork {f}: {n - 1} ways on (must be 3: left / straight / right, 6.10 п. 1)")
+    h = mk["H"][0]
+    # the dead ends: the branches off the route (their cells, the cell of the route they leave from)
+    rest = cells - way
+    branches = []
+    seen = set()
+    for c in sorted(rest):
+        if c in seen:
+            continue
+        comp, todo = set(), [c]
+        while todo:
+            p = todo.pop()
+            if p in comp:
+                continue
+            comp.add(p)
+            todo += [q for q in rest if _adj(p, q)]
+        seen |= comp
+        root = [q for q in way if any(_adj(q, x) for x in comp)]
+        branches.append((comp, root[0] if root else None))
+    for comp, root in branches:
+        if len(comp) >= to_valve:
+            out.append(f"a dead end of {len(comp)} cells at {root} — not shorter than the way to V (6.10 п. 4)")
+        if root == h:
+            if not 1 <= len(comp) <= 2:
+                out.append(f"the other way at H: {len(comp)} cells (a stub of 1–2, 6.10 п. 6)")
+            continue
+        for key in "VHP":
+            t = mk[key][0]
+            if any(max(abs(x[0] - t[0]), abs(x[1] - t[1])) <= 1 for x in comp):
+                out.append(f"a dead end at {root} comes next to {key} {t} — no empty cell between (6.10 п. 4)")
+    hs = [b for b in branches if b[1] == h]
+    if len(hs) != 1:
+        out.append(f"H: {len(hs)} stubs besides the way to П36 (must be 1, 6.10 п. 6)")
+    return out
+
+
 def maze_faults(v: dict, lvl: str, route: list[str], hidden: str) -> list[str]:
     out = []
     rows = list(v.get("rows") or [])
@@ -424,79 +522,143 @@ def maze_faults(v: dict, lvl: str, route: list[str], hidden: str) -> list[str]:
     want = {"easy": ["F1", "F2"], "normal": ["F1"], "hard": []}[lvl]
     if crumbs != want:
         out.append(f"crumbs_at {crumbs} (must be {want}, 10.1)")
+    out += plan_faults(v, route, hidden)
+    # 6.10: the approved seed is the canon — the plan is what the generator gives for it
+    if v.get("seed") is None:
+        out.append("seed missing — the approved seed of the plan (PZ-PASS-05.<lvl>.seed, 6.10)")
+    else:
+        try:
+            g = maze_generate(int(v["seed"]), route, hidden, lvl,
+                              from_size=max(len(rows), max(len(r) for r in rows)))["rows"]
+        except RuntimeError:
+            g = None
+        if g != rows:
+            out.append(f"rows ≠ the plan of seed {v['seed']} (6.10) — tools/zone11_data.py --gen-maze")
     space = 3 ** n * 2
     if lvl != "easy" and space < MIN_SPACE:
         out.append("space < 300")
     return out
 
 
-def maze_generate(seed: int, route: list[str], hidden: str, tries: int = 40000) -> dict:
-    """A plan for the route: corridors of 2–5 cells, a fork per turn (the wrong ways — dead stubs of 1–2 cells),
-    then the valve, the hidden fork (two ways), П36. No passage touches another (a tree on the grid)."""
-    rng = random.Random(seed)
-    for attempt in range(tries):
-        got = _maze_try(rng, route, hidden)
-        if got is not None:
-            rows = _maze_rows(got)
-            v = {"rows": rows}
-            if maze_walk(v, route, hidden)["end"] == "P":
-                return {"seed": seed, "attempt": attempt, "rows": rows}
+# 6.10 п. 7: the plan reads whole on a 6" phone screen — the grid no bigger than this (LD's sheet)
+MAZE_MAX = {"easy": 7, "normal": 9, "hard": 10}
+
+
+def maze_generate(seed: int, route: list[str], hidden: str, lvl: str | None = None, tries: int = 400,
+                  from_size: int = 0) -> dict:
+    """A plan for the route (6.9, 6.10): corridors of 2–3 cells, a fork per turn with three ways (the two wrong —
+    dead stubs of 1–2 cells), then the valve, the hidden fork H (the way to П36 and a stub), П36. A tree on the grid:
+    no passage touches another without a fork (6.10 п. 5); the grid fits MAZE_MAX of the level (6.10 п. 7). A
+    backtracking search with a seeded order — the same seed gives the same plan."""
+    lim = MAZE_MAX.get(lvl or {3: "easy", 6: "normal"}.get(len(route), "hard"), 10)
+    for size in (lim, lim + 1):            # one cell over only when the level's grid has no plan for the seed
+        if size < from_size:
+            continue                       # the check of values: the rng is seeded per size, the result is the same
+        rng = random.Random(seed)
+        for attempt in range(tries):
+            got = _maze_search(rng, route, hidden, size, corr=(2, 3, 4, 5))
+            if got is not None:
+                rows = _maze_rows(got)
+                if not plan_faults({"rows": rows}, route, hidden):
+                    return {"seed": seed, "attempt": attempt, "rows": rows, "size": size}
     raise RuntimeError(f"no maze for seed {seed}")
 
 
-def _maze_try(rng, route, hidden):
+def _maze_search(rng, route, hidden, lim, budget: int = 20000, corr=(2, 3)):
+    CORR = list(corr)
     cells = {(0, 0): "E"}
-    p, h = (0, 0), "N"
+    steps = [0]
+
+    def fits(q):
+        xs = [c[0] for c in cells] + [q[0]]
+        ys = [c[1] for c in cells] + [q[1]]
+        return max(xs) - min(xs) < lim and max(ys) - min(ys) < lim
 
     def free(q, frm):
-        if q in cells:
+        if q in cells or not fits(q):
             return False
-        for vv in VEC.values():
-            r = (q[0] + vv[0], q[1] + vv[1])
-            if r != frm and r in cells:
-                return False
-        return True
+        return all((q[0] + vv[0], q[1] + vv[1]) == frm or (q[0] + vv[0], q[1] + vv[1]) not in cells
+                   for vv in VEC.values())
 
-    def run(p, d, n, mark="#"):
+    def run(p, d, n):
+        """n cells from p in d; [] when blocked (cells undone by the caller)."""
         out = []
-        for i in range(n):
+        for _ in range(n):
             q = (p[0] + VEC[d][0], p[1] + VEC[d][1])
             if not free(q, p):
+                for c in out:
+                    del cells[c]
                 return None
-            cells[q] = mark
+            cells[q] = "#"
             out.append(q)
             p = q
-        return p
+        return out
 
-    for t in route:
-        p = run(p, h, rng.randint(2, 5))
-        if p is None:
-            return None
-        cells[p] = "F"
-        good = turn(h, t)
-        for w in "LSR":
-            d = turn(h, w)
-            if d == good:
+    def undo(cs):
+        for c in cs:
+            cells.pop(c, None)
+
+    def go(i, p, h):
+        steps[0] += 1
+        if steps[0] > budget:
+            return False
+        if i == len(route):
+            return tail(p, h)
+        for n in rng.sample(CORR, len(CORR)):
+            a = run(p, h, n)
+            if a is None:
                 continue
-            if run(p, d, rng.randint(1, 2)) is None:
-                return None
-        h = good
-    p = run(p, h, rng.randint(2, 3))
-    if p is None:
-        return None
-    cells[p] = "V"
-    p = run(p, h, 2)
-    if p is None:
-        return None
-    cells[p] = "H"
-    for w in "LR":
-        d = turn(h, w)
-        e = run(p, d, 3 if w == hidden else rng.randint(1, 2))
-        if e is None:
-            return None
-        if w == hidden:
-            cells[e] = "P"
-    return cells
+            f = a[-1]
+            cells[f] = "F"
+            good = turn(h, route[i])
+            stubs, ok = [], True
+            for w in "LSR":
+                d = turn(h, w)
+                if d == good:
+                    continue
+                s = None
+                for sl in rng.sample([1, 2], 2):
+                    s = run(f, d, sl)
+                    if s is not None:
+                        break
+                if s is None:
+                    ok = False
+                    break
+                stubs += s
+            if ok and go(i + 1, f, good):
+                return True
+            undo(stubs)
+            undo(a)
+        return False
+
+    def tail(p, h):
+        for n in rng.sample([2, 3], 2):
+            a = run(p, h, n)
+            if a is None:
+                continue
+            cells[a[-1]] = "V"
+            for vh in rng.sample([1, 2], 2):
+                b = run(a[-1], h, vh)
+                if b is not None:
+                    break
+            if b is not None:
+                cells[b[-1]] = "H"
+                other = "L" if hidden == "R" else "R"
+                for pl in rng.sample([2, 3], 2):
+                    c = run(b[-1], turn(h, hidden), pl)
+                    if c is None:
+                        continue
+                    cells[c[-1]] = "P"
+                    for sl in rng.sample([1, 2], 2):
+                        e = run(b[-1], turn(h, other), sl)
+                        if e is not None:
+                            return True
+                    undo(c)
+                undo(b)
+            undo(a)
+        return False
+
+    return dict(cells) if go(0, (0, 0), "N") else None
 
 
 def _maze_rows(cells: dict) -> list[str]:
@@ -805,8 +967,9 @@ def gen_maze(data_dir: Path) -> int:
         for lvl in LEVELS:
             route = [str(x) for x in values(vals, "PZ-PASS-02", lvl).get("answer") or []]
             hidden = str(values(vals, "PZ-PASS-03", lvl).get("hidden_turn", "R"))
-            g = maze_generate(SEEDS[(prof, lvl)], route, hidden)
-            print(f"  {lvl}:   # seed {g['seed']} (try {g['attempt']})")
+            g = maze_generate(SEEDS[(prof, lvl)], route, hidden, lvl)
+            print(f"  {lvl}:   # try {g['attempt']}, {len(g['rows'][0])} × {len(g['rows'])}")
+            print(f"    seed: {g['seed']}")
             print("    rows:")
             for r in g["rows"]:
                 print(f"      - \"{r}\"")
