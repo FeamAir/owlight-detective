@@ -781,7 +781,7 @@ func _tracing_pic(ci: Control, k: String, ext: int) -> void:
 		gy += cs
 	var ink := Color(0.2, 0.3, 0.6)
 	ci.draw_line(p0, p1, ink, 2.0)
-	var s := minf(cs * 0.3, 9.0)
+	var s := clampf(cs * 0.5, 6.0, 9.0)
 	for i in 2:
 		var c := p0 if i == 0 else p1
 		var offs: Array = [Vector2(-s * 0.35, 0), Vector2(s * 0.35, 0)] if i == 0 else [Vector2.ZERO]
@@ -791,6 +791,11 @@ func _tracing_pic(ci: Control, k: String, ext: int) -> void:
 		if level() == "hard":
 			var shp := str(Zone10Puzzles._cross(_v, k).get("shape", ""))
 			ci.draw_string(_font, c + Vector2(s, -s), str(SHAPES.get(shp, "")), HORIZONTAL_ALIGNMENT_LEFT, -1, TXT - 14, ink)
+
+
+## The inner end of an outlet's stub of line: a laid tracing's line goes on from there.
+func _stub_end(srect: Rect2, num: int) -> Vector2:
+	return Zone10Snaps.outlet_pos(srect, num) + Vector2(0, _scheme_cell() * 0.75) * (1.0 if num <= 3 else -1.0)
 
 
 ## A cross of BOIL-03: single «×», or double «××» (the first of each pair — on the tracing and on the scheme alike).
@@ -821,7 +826,7 @@ func _draw_tracings() -> void:
 		var p := Zone10Snaps.outlet_pos(srect, num)
 		var inward := 1.0 if num <= 3 else -1.0
 		board.draw_string(font, p + Vector2(8, 6), str(num), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, UiKit.INK)
-		board.draw_line(p - Vector2(0, 14) * inward, p + Vector2(0, cs * 0.75) * inward, PLAN_INK, 3.0)
+		board.draw_line(p - Vector2(0, 14) * inward, _stub_end(srect, num), PLAN_INK, 3.0)
 	# easy: the house tracing is already on the scheme (6.4: «линии дома нарисованы на самой схеме») — drawn as a laid
 	# tracing: its pair of crosses joined, the line on to the house outlets, the house sign (QA r1 М-9)
 	if level() == "easy":
@@ -832,7 +837,7 @@ func _draw_tracings() -> void:
 			var hb := _scheme_pos(Vector2i(int(hc["at"][1][0]), int(hc["at"][1][1])))
 			board.draw_line(ha, hb, PLAN_INK, 2.0)
 			for h in Zone10Puzzles._ints(o.get("house", [])):
-				board.draw_line(hb, Zone10Snaps.outlet_pos(srect, h), PLAN_INK, 2.0)
+				board.draw_line(hb, _stub_end(srect, h), PLAN_INK, 2.0)
 			_txt(ha + Vector2(-8, -cs * 0.3), _tracing_icon("house"), TXT - 8, PLAN_INK)
 	# the crosses: the first of a pair double, the second single (every level, v0.4 6.4); hard — the shape of the pair
 	for c in Zone10Puzzles.boil03_scheme(_v, level()):
@@ -864,7 +869,7 @@ func _draw_tracings() -> void:
 			elif k == "house":
 				outs = Zone10Puzzles._ints(o2.get("house", []))
 			for num in outs:
-				board.draw_line(_scheme_pos(b), Zone10Snaps.outlet_pos(srect, int(num)), col, 3.0)
+				board.draw_line(_scheme_pos(b), _stub_end(srect, int(num)), col, 3.0)
 
 
 # ============================================================ BOIL-02 «Паропроводы» (6.5)
