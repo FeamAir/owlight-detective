@@ -194,6 +194,17 @@ class Evening(unittest.TestCase):
                       z8.evening_faults(end8, ids))                                                  # gone in zone 9
         self.assertTrue(z8.evening_faults({"eve_gal_1": {"when": "ev.EV-ZONE8-ENTER"}}, ids))        # on in zone 10
 
+    def test_corridor_window_evening_line(self):
+        """slice-08-texts 2: DLG-CORR-002-EVE at HS-CORR-WINDOW on the eve_* layers' condition (the curtain drawn)."""
+        patches = (yaml.safe_load((DATA / "world" / "patches.yaml").read_text(encoding="utf-8")) or {}).get("patches") or {}
+        hs = {h["id"]: h for h in yaml.safe_load((DATA / "world" / "hotspots.yaml").read_text(encoding="utf-8"))["hotspots"]}
+        self.assertEqual(z8.evening_line_faults(hs, patches), [])
+        bad = copy.deepcopy(hs)
+        bad["HS-CORR-WINDOW"]["action"]["states"][0]["when"] = "ev.EV-ZONE8-ENTER"                  # still on in zone 10
+        self.assertTrue(z8.evening_line_faults(bad, patches))
+        bad["HS-CORR-WINDOW"]["action"].pop("states")
+        self.assertTrue(z8.evening_line_faults(bad, patches))
+
 
 class _Rep:
     def __init__(self):
