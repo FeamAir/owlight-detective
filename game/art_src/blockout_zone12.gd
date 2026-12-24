@@ -95,6 +95,7 @@ func _want_patch(id: String) -> bool:
 # ================================================================== entry point
 
 func build_house() -> void:
+	_hollow_tower()
 	_landing()
 	_stair()
 	_chamber()
@@ -107,6 +108,53 @@ func build_house() -> void:
 	b._geo = b._geo_root
 	b.set_meta("z12_module", self)
 	b.ready.connect(_icon_models12, CONNECT_ONE_SHOT)
+
+
+# ================================================================== the tower's body above ground
+
+## Zone 1's tower is a solid 4.5 × 24 box; zone 10 rebuilt it as four solid blocks round the study shaft (x 8.6…10,
+## z −55…−52.5, up to F + 2.3). Its inside is zone 12's now: the blocks go, the same outside comes back as walls 0.5
+## (the inside x 6.0…9.5, z −55.5…−52.0 of 4.1), and the shaft keeps its own walls and ceiling as zone 10 had them
+## (the study's bookcase_open layer shows the same faces). The cap at 24 and the roof stay zone 1's.
+func _hollow_tower() -> void:
+	var shell: Node3D = b._room("shell")
+	var gone: Array = []
+	for c in _all_nodes(shell, []):
+		if not (c is MeshInstance3D or c is StaticBody3D):
+			continue
+		var q: Vector3 = (c as Node3D).position
+		if q.x > 5.4 and q.x < 10.1 and q.z > -56.1 and q.z < -51.4 and q.y > 11.5 and q.y < 14.0:
+			gone.append(c)
+	for c in gone:
+		(c as Node).get_parent().remove_child(c)
+		(c as Node).free()
+	var sh: Color = BO.STONE.darkened(0.05)
+	var top := 24.0
+	var sy := F + 2.3                                     # the shaft's ceiling (zone 10)
+	_slab(TX0 - WT, TX0, 0.0, top, TZ0 - WT, TZ1 + WT, sh)                     # west
+	_slab(TX0, TX1 + WT, 0.0, top, TZ0 - WT, TZ0, sh)                          # north
+	_slab(TX0, 7.2, 0.0, top, TZ1, TZ1 + WT, sh)                               # south, the outer door's opening in it
+	_slab(8.3, TX1 + WT, 0.0, top, TZ1, TZ1 + WT, sh)
+	_slab(7.2, 8.3, 2.55, top, TZ1, TZ1 + WT, sh)
+	_slab(TX1, TX1 + WT, sy, top, -55.0, -52.5, sh)                            # east, over the shaft's doorway
+	_slab(TX1, TX1 + WT, 0.0, top, TZ0, -55.0, sh)
+	_slab(TX1, TX1 + WT, 0.0, top, -52.5, TZ1, sh)
+	# the shaft behind the study's bookcase: its west wall (x 8.6), the ends (z −55, −52.5) and the ceiling
+	_slab(8.5, 8.6, 0.0, sy + 0.2, -55.0, -52.5, sh)
+	_slab(8.5, TX1, 0.0, sy + 0.2, TZ0, -55.0, sh)
+	_slab(8.5, TX1, 0.0, sy + 0.2, -52.5, TZ1, sh)
+	_slab(8.5, TX1 + WT, sy, sy + 0.2, -55.0, -52.5, sh)
+	# the ground inside up to the vestibule's floor, round the stair
+	_slab(STAIR.x + STAIR_R, 8.5, 0.0, F - 0.25, TZ0, TZ1, DARK, false)
+	_slab(TX0, STAIR.x + STAIR_R, 0.0, F - 0.25, TZ0, STAIR.y - STAIR_R, DARK, false)
+	b._geo = b._geo_root
+
+
+func _all_nodes(n: Node, acc: Array) -> Array:
+	for c in n.get_children():
+		acc.append(c)
+		_all_nodes(c, acc)
+	return acc
 
 
 # ================================================================== helpers
@@ -259,7 +307,7 @@ func _landing() -> void:
 	_courses(Vector3(TX1, 0, LAND_Z0), Vector3(0, 0, 1), Vector3(-1, 0, 0), TZ1 - LAND_Z0, FL, FL + LAND_H)
 	_partition(true)
 	_door_closed()
-	_lantern(VP_LAND, FL, 0.0, 5.0)
+	_lantern(VP_LAND, FL, 0.0, 3.0)
 	_obj("")
 	if _want_patch("quiet_door_open"):
 		b.patch_begin("quiet_door_open", ["VP-TOW-LANDING"], ["cu_quiet_door"])
@@ -398,7 +446,7 @@ func _chamber() -> void:
 	tarn.set_meta("tap", true)
 	_tarn_seated(tarn)
 	b.anchor("NPC-QUIET-TARN", Vector3(9.0, FL + 0.75, -54.6), ["VP-QUIET-1"], 0.6)
-	_lantern(VP_QUIET, FL, 270.0, 3.5)
+	_lantern(VP_QUIET, FL, 270.0, 2.2)
 	b._geo = b._geo_root
 
 
@@ -473,7 +521,7 @@ func _mech_room() -> void:
 		_stair_grate(P39_Y, false)
 		b.patch_end()
 	_obj("")
-	_lantern(VP_MECH, FM, 0.0, 7.0)
+	_lantern(VP_MECH, FM, 0.0, 4.5)
 	# the cold moonlight from above through the belfry's louvres (4.4)
 	var mo: SpotLight3D = b._spot(Vector3(7.75, MECH_TOP + 1.8, -53.75), Vector3(7.75, FM, -53.75), MOON, 1.4, 50.0, true, 9.0)
 	mo.light_energy = 1.2
@@ -643,15 +691,22 @@ func _belfry() -> void:
 func _vestibule() -> void:
 	b._room("z12tambour")
 	_obj("z12_tambour")
-	_slab(TX0, TX1, F - 0.25, F, TZ0, TZ1, FLOOR_C)
-	_tower_walls(F, F + 3.2)
+	# the floor at F round the stair (it goes through), the shaft's wall on the east (x 8.5): the vestibule is x 6…8.5
+	_slab(STAIR.x + STAIR_R, 8.5, F - 0.25, F, TZ0, TZ1, FLOOR_C)
+	_slab(TX0, STAIR.x + STAIR_R, F - 0.25, F, TZ0, STAIR.y - STAIR_R, FLOOR_C)
+	_slab(8.4, 8.5, F, F + 3.2, TZ0, TZ1, STONE)
 	_slab(TX0 - WT, TX1 + WT, F + 3.2, F + 3.4, TZ0 - WT, TZ1 + WT, STONE_D)
 	_slab(STAIR.x - STAIR_R, STAIR.x + STAIR_R, F + 3.2, F + 3.4, STAIR.y - STAIR_R, STAIR.y + STAIR_R, DARK, false)
-	# the outer door from inside (east wall), shut, a strip of daylight would come under it at dawn (zone 13)
-	b.box(Vector3(TX1 - 0.04, F + 1.05, -54.6), Vector3(0.07, 2.1, 1.0), OAK)
+	# the outer door from inside: zone 1's door on the south face (x 7.75, z −51.47, 1.1 × 2.4 from the ground), here
+	# its inner leaf in the opening of the south wall, shut and barred (zone 13: the way out at dawn)
+	var dz := TZ1 + 0.06
+	_slab(7.2, 8.3, 0.0, F, TZ1, TZ1 + WT, STONE_D)
+	b.box(Vector3(7.75, F + 0.85, dz), Vector3(1.1, 1.7, 0.07), OAK)
 	for k in 3:
-		b.box(Vector3(TX1 - 0.08, F + 0.35 + k * 0.75, -54.6), Vector3(0.012, 0.06, 0.96), IRON, 0.0, false)
-	b.box(Vector3(TX1 - 0.09, F + 1.05, -54.2), Vector3(0.05, 0.05, 0.2), IRON, 0.0, false)          # the bolt
+		b.box(Vector3(7.75, F + 0.25 + k * 0.6, dz - 0.04), Vector3(1.06, 0.06, 0.012), IRON, 0.0, false)
+	b.box(Vector3(7.75, F + 0.9, dz - 0.08), Vector3(1.3, 0.07, 0.05), IRON)                          # the bar
+	b.box(Vector3(7.2 - 0.06, F + 0.9, dz - 0.06), Vector3(0.06, 0.12, 0.08), IRON, 0.0, false)
+	b.box(Vector3(8.3 + 0.06, F + 0.9, dz - 0.06), Vector3(0.06, 0.12, 0.08), IRON, 0.0, false)
 	_obj("z12_grate_g2")
 	var g: Node3D = b.patch_hide_begin(["grate_g2_down"])
 	g.name = "before_grate_g2_down"
@@ -672,12 +727,12 @@ func _vestibule() -> void:
 func _viewpoints() -> void:
 	b.vp("VP-TOW-LANDING", VP_LAND.x, VP_LAND.y, 0.0, true, FL)
 	var m: Node3D = b._vps.get_child(b._vps.get_child_count() - 1)
-	m.set_meta("rooms", ["z12land", "z12stair"])
+	m.set_meta("rooms", ["z12land", "z12stair", "z12quiet"])
 	m.set_meta("exposure", 0.3)
 	m.set_meta("panorama", "pan_tow_landing")
 	b.vp("VP-QUIET-1", VP_QUIET.x, VP_QUIET.y, 270.0, true, FL)
 	m = b._vps.get_child(b._vps.get_child_count() - 1)
-	m.set_meta("rooms", ["z12quiet"])
+	m.set_meta("rooms", ["z12quiet", "z12land", "z12stair"])
 	m.set_meta("exposure", 0.3)
 	m.set_meta("panorama", "pan_quiet_1")
 	b.vp("VP-MECH-1", VP_MECH.x, VP_MECH.y, 0.0, true, FM)
@@ -690,17 +745,17 @@ func _viewpoints() -> void:
 	b.anchor("HS-TOW-DOOR", p, ["VP-TOW-LANDING"], _r_at(VP_LAND, p, 16.0))
 	p = Vector3(DOOR.x, FL + 0.9, PART.y + 0.02)
 	b.anchor("HS-TOW-HATCH", p, ["VP-TOW-LANDING"], _r_at(VP_LAND, p, 9.0))
-	_exit("VP-TOW-LANDING", "VP-QUIET-1", Vector3(DOOR.x + 0.2, FL + 0.4, PART.y + 0.3))
+	_exit("VP-TOW-LANDING", "VP-QUIET-1", Vector3(DOOR.x, FL + 1.8, PART.y + 0.05))     # over the door (after П37)
 	_exit("VP-TOW-LANDING", "VP-MECH-1", Vector3(STAIR.x, FL + 1.4, STAIR.y))
 	# the mark at the corridor's mouth (z −51.7): further along it zone 11's maze-step walls (x 7.35…7.85, from z −51.5,
 	# down to FL + 0.6) stand in the corridor of spec 4.1 — a question for the LD / programmer 2 (report)
-	_exit("VP-TOW-LANDING", "VP-PASS-2", Vector3(7.75, FL + 1.1, -51.7))
+	_exit("VP-TOW-LANDING", "VP-PASS-2", Vector3(7.75, FL + 1.45, -51.6))
 	# the chamber (5.2)
 	p = Vector3(TX0 + 0.02, FL + 1.35, -54.6)
 	b.anchor("HS-QUIET-WALL", p, ["VP-QUIET-1"], _r_at(VP_QUIET, p, 30.0))
 	p = Vector3(7.45, FL + 0.08, -53.85)
 	b.anchor("HS-QUIET-BOWL", p, ["VP-QUIET-1"], 0.22)
-	_exit("VP-QUIET-1", "VP-TOW-LANDING", Vector3(DOOR.x, FL + 1.1, PART.y + 0.2))
+	_exit("VP-QUIET-1", "VP-TOW-LANDING", Vector3(DOOR.x, FL + 1.45, PART.y + 0.2))
 	# the mechanism room (5.3)
 	p = Vector3(7.75, FM + 1.3, TZ0 + 0.1)
 	b.anchor("HS-MECH-PANEL", p, ["VP-MECH-1"], _r_at(VP_MECH, p, 28.0))
@@ -714,7 +769,7 @@ func _viewpoints() -> void:
 	b.anchor("HS-MECH-HIGHLEVER", p, ["VP-MECH-1"], _r_at(VP_MECH, p, 12.0))
 	p = Vector3(STAIR.x, P39_Y, STAIR.y)
 	b.anchor("HS-MECH-GRATE", p, ["VP-MECH-1"], 0.45)
-	_exit("VP-MECH-1", "VP-TOW-LANDING", Vector3(STAIR.x + 0.2, FM + 0.3, STAIR.y))
+	_exit("VP-MECH-1", "VP-TOW-LANDING", Vector3(STAIR.x + 0.3, FM + 1.3, STAIR.y + 0.3))   # the stair going down
 	# zone 11's east node: the way along the passages to the landing (after «Конец зоны 11»), over the maze steps
 	_exit("VP-PASS-2", "VP-TOW-LANDING", Vector3(8.2, FP + 1.45, -51.45))
 
@@ -729,14 +784,14 @@ func _cu(id: String, pos: Vector3, look: Vector3, fov: float, rooms: Array, key:
 
 
 func _closeups() -> void:
-	var lantern := {"color": LANTERN, "energy": 1.1, "angle": 40.0, "ambient": 0.3}
-	var land := ["z12land", "z12stair"]
+	var lantern := {"color": LANTERN, "energy": 0.55, "angle": 40.0, "ambient": 0.2}
+	var land := ["z12land", "z12stair", "z12quiet"]
 	var pc := Vector3(DOOR.x, FL + 1.2, PART.y)
 	_cu("cu_quiet_door", pc + Vector3(0.05, 0.1, 1.3), pc + Vector3(0, -0.05, 0), 46.0, land, "VP-TOW-LANDING",
 		lantern.merged({"pos": pc + Vector3(0.5, 0.4, 1.0), "target": pc}))
 	_cu("cu_quiet_door_open", pc + Vector3(0.05, 0.1, 1.3), pc + Vector3(0, -0.05, 0), 46.0, land, "state:quiet_door_open",
 		lantern.merged({"pos": pc + Vector3(0.5, 0.4, 1.0), "target": pc}))
-	var qt := ["z12quiet"]
+	var qt := ["z12quiet", "z12land"]
 	var wc := Vector3(TX0, FL + 1.35, -54.6)
 	_cu("cu_quiet_wall", wc + Vector3(1.4, 0.0, 0.0), wc, 52.0, qt, "VP-QUIET-1",
 		lantern.merged({"pos": wc + Vector3(1.1, 0.4, 0.5), "target": wc, "energy": 0.9}))
@@ -745,8 +800,8 @@ func _closeups() -> void:
 		lantern.merged({"pos": bw + Vector3(-0.3, 0.8, -0.6), "target": bw, "energy": 0.8}))
 	var mech := ["z12mech", "z12stair"]
 	var fr := Vector3(TX1 - 0.12, FM + 1.1, -53.85)
-	_cu("cu_mech_frame", fr + Vector3(-1.6, 0.2, 0.0), fr, 56.0, mech, "VP-MECH-1",
-		lantern.merged({"pos": fr + Vector3(-1.2, 0.6, 0.6), "target": fr}))
+	_cu("cu_mech_frame", Vector3(8.0, FM + 1.45, -52.75), fr, 60.0, mech, "VP-MECH-1",
+		lantern.merged({"pos": Vector3(8.3, FM + 1.9, -52.6), "target": fr}))
 	var hl := HIGH_LEVER + Vector3(0, 0.2, 0)
 	_cu("cu_mech_highlever", Vector3(VP_MECH.x - 0.6, FM + 1.6, -54.0), hl, 44.0, mech, "VP-MECH-1",
 		lantern.merged({"pos": Vector3(7.4, FM + 1.8, -54.2), "target": hl}))
@@ -757,19 +812,20 @@ func _closeups() -> void:
 	_cu("cu_mech_setdial_back", gd + Vector3(0.0, -1.0, -2.4), gd, 56.0, mech, "VP-MECH-1",
 		lantern.merged({"pos": gd + Vector3(0.6, -1.5, -1.8), "target": gd, "energy": 0.9}))
 	var pn := Vector3(7.75, FM + 1.3, TZ0 + 0.1)
-	_cu("cu_mech_panel", pn + Vector3(0.0, 0.1, 2.1), pn, 50.0, mech, "VP-MECH-1",
-		lantern.merged({"pos": pn + Vector3(0.6, 0.5, 1.6), "target": pn}))
+	_cu("cu_mech_panel", Vector3(8.05, FM + 2.1, -53.9), pn + Vector3(0, -0.1, 0), 72.0, mech, "VP-MECH-1",
+		lantern.merged({"pos": Vector3(8.4, FM + 2.3, -54.3), "target": pn}))
 	var ky := Vector3(TX0 + 0.2, FM + 1.0, -54.0)
-	_cu("cu_mech_keys", ky + Vector3(1.7, 0.3, 0.0), ky + Vector3(0, 0.1, 0), 52.0, mech, "VP-MECH-1",
-		lantern.merged({"pos": ky + Vector3(1.3, 0.7, 0.4), "target": ky}))
+	_cu("cu_mech_keys", Vector3(7.0, FM + 1.4, -55.1), ky + Vector3(0, 0.1, 0), 56.0, mech, "VP-MECH-1",
+		lantern.merged({"pos": Vector3(7.05, FM + 1.9, -55.0), "target": ky}))
 	var gp := Vector3(STAIR.x, P39_Y, STAIR.y)
 	_cu("cu_tow_grate_p39", Vector3(STAIR.x + 1.2, FM + 1.5, STAIR.y - 0.6), gp, 54.0, mech, "VP-MECH-1",
 		lantern.merged({"pos": Vector3(STAIR.x + 1.0, FM + 1.3, STAIR.y - 0.3), "target": gp}))
 	# zone 13's vestibule (slice-13-spec 14.3 A2): the stair's foot at F, G2 above, the outer door; its layer
 	# grate_g2_down (zone 13 sets tower.g2_down)
 	var tb := Vector3(STAIR.x, F + 1.6, STAIR.y)
-	_cu("cu_tower_tambour", Vector3(9.0, F + 1.5, -54.9), tb + Vector3(0, 0.6, 0), 66.0, ["z12tambour", "z12stair"], "",
-		lantern.merged({"pos": Vector3(8.6, F + 2.0, -54.4), "target": tb, "energy": 0.8}))
+	# from the vestibule's north-east corner (the shaft's wall behind): the stair with G2 on the left, the door ahead
+	_cu("cu_tower_tambour", Vector3(8.2, F + 1.5, -55.25), Vector3(7.3, F + 1.5, -52.3), 72.0, ["z12tambour", "z12stair"], "",
+		lantern.merged({"pos": Vector3(8.1, F + 2.0, -54.8), "target": tb, "energy": 0.8}))
 
 
 # ================================================================== the sheet «Подвал»: the tower (A3)
