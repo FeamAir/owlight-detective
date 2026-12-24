@@ -2146,9 +2146,10 @@ PZ-PASS-03:   # «Перископ» (6.3, T13): beam — куда идёт св
             light: dark, decoy_windows: { M3: W, M4: S } }
 PZ-PASS-02:   # «Метки на развилках» (6.4, T02): marks — «курс>стрелка» (сторона света), arcs — повтор поворота,
   #   ring — прямо; end: dash — черта «конец» у задвижки. answer = маршрут; = PZ-BOIL-04.<lvl>.route (канон 6.4)
-  easy:   { marks: ["N>E", "E>S", "S>E"], answer: [R, R, L], check: per_fork, course_on_plan: true }
-  normal: { marks: ["N>E", arcs, ring, "S>E", arcs, ring], end: dash, answer: [R, R, S, L, L, S], check: whole }
-  hard:   { marks: ["N>E", arcs, ring, "S>E", arcs, ring, "N>W"], end: dash, answer: [R, R, S, L, L, S, L],
+  all:    { entry_heading: S }   # v0.4 (4.1, 6.4): в лабиринт идут на юг; метки повёрнуты на 180°, ответы прежние
+  easy:   { marks: ["S>W", "W>N", "N>W"], answer: [R, R, L], check: per_fork, course_on_plan: true }
+  normal: { marks: ["S>W", arcs, ring, "N>W", arcs, ring], end: dash, answer: [R, R, S, L, L, S], check: whole }
+  hard:   { marks: ["S>W", arcs, ring, "N>W", arcs, ring, "S>E"], end: dash, answer: [R, R, S, L, L, S, L],
             check: whole }
 PZ-GATE-04:   # «Лента самописца, ещё раз» (6.6, T15): слоты — SNAP-BUS-SCHEDULE.to_town[-1], .to_gate[-1],
   #   CL-WATERGATE; вывод A; фишки — 9 времён расписания и ленты. Новых чисел нет
@@ -2172,41 +2173,41 @@ PZ-PASS-05:   # «Путь к башне» (6.9, T14): план лабиринт
     seed: 11101
     crumbs_at: [F1, F2]
     rows:
-      - ".#.#..."
-      - "#F#F#.."
-      - ".#.#..."
-      - ".E.#..#"
-      - "..#F#VH"
-      - "...#..#"
-      - "......P"
+      - "P......"
+      - "#..#..."
+      - "HV#F#.."
+      - "#..#.E."
+      - "...#.#."
+      - "..#F#F#"
+      - "...#.#."
   normal:   # 6.10: seed 11201 (try 20, 9 × 9; лист builds/zone11-blockout/pass_maze_layouts.png)
     seed: 11201
     crumbs_at: [F1]
     rows:
-      - ".#.#.#H#P"
-      - "#F#F#.V.."
-      - ".#.#..#.."
-      - ".E.#.#F#."
-      - "..#F#.#.."
-      - "...#..#.."
-      - "...#..#.."
-      - "..#F##F##"
-      - "...#..#.."
+      - "..#..#..."
+      - "##F##F#.."
+      - "..#..#..."
+      - "..#..#..."
+      - "..#.#F#.."
+      - ".#F#.#.E."
+      - "..#..#.#."
+      - "..V.#F#F#"
+      - "P#H#.#.#."
   hard:   # 6.10: seed 11301 (try 0, 11 × 11; лист builds/zone11-blockout/pass_maze_layouts.png)
     seed: 11301
     crumbs_at: []
     rows:
-      - "......P..#."
-      - "......#..#."
-      - ".#..#.HV#F#"
+      - ".#....#...."
+      - "#F####F##.."
+      - ".#....#...."
+      - ".#....#..E."
+      - "#F##.#F#.#."
+      - ".#....#..#."
+      - ".#...#F##F#"
       - ".#..#.#..#."
-      - "#F##F#...#."
-      - ".#..#....#."
-      - ".#.#F#.##F#"
-      - ".E..#....#."
-      - "....#....#."
-      - "..##F####F#"
-      - "....#....#."
+      - "#F#VH.#..#."
+      - ".#..#......"
+      - ".#..P......"
 EV-ZONE11-ENTER:   # сюжетные часы (в release те же; spec v0.3 1, 5.3): вход после обеда ≈ 13:30 (slice_11 enter.clock);
   #   часы холла — одно время на всю зону, три часа [РЕШЕНИЕ ЛД] (слой clock_15, world/patches.yaml clock:)
   all: { clock: '13:30', hall_clock: '15:00' }

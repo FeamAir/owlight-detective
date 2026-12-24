@@ -85,10 +85,27 @@ class Pass03(unittest.TestCase):
 
 class Pass02(unittest.TestCase):
     def test_spec_example(self):
-        # 6.4: test N — F1 N, E → R; arcs → R; ring → S; F4 S, E → L (trap (а) gives R); arcs → L; ring → S
-        m = ["N>E", "arcs", "ring", "S>E", "arcs", "ring"]
+        # 6.4 v0.4: test N — F1 S, W → R (trap (а) gives L); arcs → R; ring → S; F4 N, W → L; arcs → L; ring → S
+        m = ["S>W", "arcs", "ring", "N>W", "arcs", "ring"]
         self.assertEqual(z11.pass02_route(m)[0], ["R", "R", "S", "L", "L", "S"])
-        self.assertEqual(z11.pass02_trap_a(m)[3], "R")
+        self.assertEqual(z11.pass02_route(m)[1][0], "S", "the course into the maze is south")
+        self.assertEqual(z11.pass02_trap_a(m)[0], "L")
+        # the plans of v0.3 (course N) turned 180°: the same turns
+        self.assertEqual(z11.pass02_route(["N>E", "arcs", "ring", "S>E", "arcs", "ring"], "N")[0],
+                         z11.pass02_route(m)[0])
+
+    def test_v04_entry_south_and_trap_at_f1(self):
+        for prof in PROFILES:
+            for lvl in LEVELS:
+                v = _v(prof, "PZ-PASS-02", lvl)
+                self.assertEqual(v.get("entry_heading"), "S", f"{prof} {lvl}")
+                trap = z11.pass02_trap_a(v["marks"])
+                self.assertNotEqual(trap[0], v["answer"][0], f"{prof} {lvl}: trap (а) at F1")
+                if lvl == "hard":
+                    self.assertNotEqual(trap[6], v["answer"][6], f"{prof} {lvl}: trap (а) at F7")
+        bad = _v("test", "PZ-PASS-02", "normal")
+        bad["entry_heading"] = "N"
+        self.assertTrue(any("entry_heading" in f for f in z11.pass02_faults(bad, "normal")))
 
     def test_values(self):
         for prof in PROFILES:
@@ -104,7 +121,7 @@ class Pass02(unittest.TestCase):
         v["answer"] = ["R", "R", "S", "R", "R", "S"]                # the trap (а) route
         self.assertTrue(z11.pass02_faults(v, "normal"))
         v = _v("test", "PZ-PASS-02", "easy")
-        v["marks"] = ["N>E", "arcs", "S>E"]                         # easy: arrows only
+        v["marks"] = ["S>W", "arcs", "N>W"]                         # easy: arrows only
         self.assertTrue(z11.pass02_faults(v, "easy"))
 
 

@@ -86,7 +86,7 @@ func test_maze_walk() -> void:
 	# 6.9: the route reaches the valve; the other turn at the hidden fork — a dead end; a wrong turn — a dead end
 	_profiles(func(prof: String) -> void:
 		for lvl in LEVELS:
-			var p5 := data.values("PZ-PASS-05", lvl)
+			var p5 := Zone11Puzzles.maze_plan(data, lvl)
 			var route := Zone11Puzzles.pass02_answer(data.values("PZ-PASS-02", lvl))
 			var hid := Zone11Puzzles.hidden_turn(data, lvl)
 			eq(str(Zone11Puzzles.maze_walk(p5, route)["end"]), "V", "%s %s: to the valve" % [prof, lvl])
@@ -316,3 +316,25 @@ func test_fork_pictures_for_every_mark() -> void:
 				check(data.texture_path("cu", pic) != "", "%s %s F%d %s: %s exists" % [prof, lvl, i + 1, marks[i], pic])
 			if str(data.values("PZ-PASS-02", lvl).get("end", "")) == "dash":
 				check(data.texture_path("cu", "cu_pass_valve_dash") != "", "%s %s: the valve with the dash" % [prof, lvl]))
+
+
+## spec v0.4 A6 п. 1 (5.1): from the moved VP-PASS-1 (x −14.1) the tap points stay apart — neighbours ≥ 14°, no
+## more than 3 in any 90° window (the exits and the zones together); the same for VP-PASS-2.
+func test_passage_tap_points_spread() -> void:
+	for vid in ["VP-PASS-1", "VP-PASS-2"]:
+		var vp := data.viewpoint(vid)
+		var ys: Array = []
+		for hid in vp.get("hotspots", []):
+			ys.append(float(data.hotspot(hid)["pos"]["yaw"]))
+		for ex in vp.get("exits", []):
+			ys.append(float(ex["yaw"]))
+		for i in ys.size():
+			for j in range(i + 1, ys.size()):
+				var d := absf(PanoMath.wrap_yaw(float(ys[i]) - float(ys[j]) + 180.0) - 180.0)
+				check(d >= 14.0, "%s: %s° and %s° are %.1f° apart (≥ 14)" % [vid, ys[i], ys[j], d])
+		for y0 in range(0, 360, 2):
+			var n := 0
+			for y in ys:
+				if PanoMath.wrap_yaw(float(y) - y0) < 90.0:
+					n += 1
+			check(n <= 3, "%s: %d points in the window %d…%d°" % [vid, n, y0, y0 + 90])

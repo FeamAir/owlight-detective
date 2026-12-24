@@ -414,7 +414,7 @@ func _draw_periscope() -> void:
 
 ## The forks reached by the turns written so far (the true route's numbering F1…Fn).
 func reached() -> Array:
-	var p5 := Game.data.values("PZ-PASS-05", level())
+	var p5 := Zone11Puzzles.maze_plan(Game.data, level())
 	var w := Zone11Puzzles.maze_walk(p5, input["turns"])
 	return w["forks"] if str(w["end"]) == "more" else []
 
@@ -471,12 +471,12 @@ func _side_fork_marks() -> void:
 
 
 func _draw_fork_marks() -> void:
-	var p5 := Game.data.values("PZ-PASS-05", level())
+	var p5 := Zone11Puzzles.maze_plan(Game.data, level())
 	var pr := Rect2(Vector2(10, 10), Vector2(board.size.x * 0.56, board.size.y - 20))
 	var path: Array = Zone11Puzzles.maze_walk(p5, input["turns"])["path"]
 	Zone11Snaps.plan(board, p5, pr, false, path)
 	var forks := Zone11Puzzles.maze_forks(Game.data, level())
-	var courses: Array = Zone11Puzzles.pass02_route(_v.get("marks", []))["courses"]
+	var courses: Array = Zone11Puzzles.pass02_route(_v.get("marks", []), Zone11Puzzles.entry_heading(Game.data, level()))["courses"]
 	var c := Zone11Snaps.plan_cell(p5, pr)
 	for i in forks.size():
 		var q := Zone11Snaps.plan_pos(p5, pr, forks[i])
@@ -579,7 +579,7 @@ func put_path_turn(t: String) -> void:
 		var ans: Array = Zone11Puzzles.solution(Game.data, pz, level())["turns"]
 		var i := Array(input["turns"]).size() - 1
 		if str(ans[i]) != t:
-			_walk = Zone11Puzzles.maze_walk(Game.data.values("PZ-PASS-05", level()), input["turns"])
+			_walk = Zone11Puzzles.maze_walk(Zone11Puzzles.maze_plan(Game.data, level()), input["turns"])
 			input["turns"].pop_back()
 			fb_params = {}
 			wrong("wrong")
@@ -616,7 +616,7 @@ func _maze_go() -> void:
 	var res := Zone11Puzzles.pass05_check(Game.data, level(), turns, hidden)
 	var to_valve := bool(res["at_valve"])
 	if to_valve and not Zone11.valve_open(Game.state):
-		_walk = Zone11Puzzles.maze_walk(Game.data.values("PZ-PASS-05", level()), turns)
+		_walk = Zone11Puzzles.maze_walk(Zone11Puzzles.maze_plan(Game.data, level()), turns)
 		Game.state.set_flag(Zone11.AT_VALVE)
 		_say(Zone11.valve_blocked_line(Game.data))
 		_save_progress()
@@ -670,7 +670,7 @@ func _side_maze_path() -> void:
 
 
 func _draw_maze_path() -> void:
-	var p5 := Game.data.values("PZ-PASS-05", level())
+	var p5 := Zone11Puzzles.maze_plan(Game.data, level())
 	var pr := Rect2(Vector2(10, 10), board.size - Vector2(20, 20))
 	var path: Array = _walk.get("path", [])
 	Zone11Snaps.plan(board, p5, pr, Game.state.clues.has("CL-HIDDEN-FORK"), path)

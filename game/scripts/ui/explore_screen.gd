@@ -2362,8 +2362,6 @@ func finish_zone10() -> void:
 func enter_zone11() -> void:
 	_busy = true
 	var en := Zone11.enter(Game.state)
-	for g in en["given"]:
-		_toast_given(g)
 	Game.autosave()
 	_busy = false
 	if Game.state.vp != str(en["to"]):
@@ -2374,8 +2372,14 @@ func enter_zone11() -> void:
 		var tw := create_tween()
 		tw.tween_property(_fade, "color:a", 0.0, 0.6)
 		await tw.finished
-	if not Array(en["lines"]).is_empty():
-		await _play_scene(en["lines"], true)
+	# spec v0.4 2.1: no frame of Ida — her voice over the kitchen, then the usual «added to the bag» for the lantern
+	var lines: Array = en["lines"]
+	if not lines.is_empty():
+		await _play_scene(lines.slice(0, 1), true)
+	for g in en["given"]:
+		_toast_given(g)
+	if lines.size() > 1:
+		await _play_scene(lines.slice(1), true)
 	Zone11.entry_seen(Game.state)
 	_set_targets(Game.state.vp)
 	_check_goals()

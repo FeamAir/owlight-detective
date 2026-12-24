@@ -12,6 +12,9 @@ extends RefCounted
 
 const COMPASS := ["N", "E", "S", "W"]
 const VEC := {"N": Vector2i(0, 1), "E": Vector2i(1, 0), "S": Vector2i(0, -1), "W": Vector2i(-1, 0)}
+## v0.4 (4.1, 6.4): into the maze through the south wall of the east node — the course at the entry is S
+## (PZ-PASS-02.all.entry_heading; maze_plan hands it to the walker).
+const ENTRY := "S"
 const TURN := {"L": -1, "S": 0, "R": 1}
 const ANG := {0: Vector2i(0, 1), 45: Vector2i(1, 1), 90: Vector2i(1, 0), 135: Vector2i(1, -1),
 	180: Vector2i(0, -1), 225: Vector2i(-1, -1), 270: Vector2i(-1, 0), 315: Vector2i(-1, 1)}
@@ -208,7 +211,7 @@ static func parse_mark(m: Variant) -> Dictionary:
 
 
 ## {route, courses}: the rule 6.4 — the course on arriving at each fork, the turn by its mark.
-static func pass02_route(marks: Array, start: String = "N") -> Dictionary:
+static func pass02_route(marks: Array, start: String = ENTRY) -> Dictionary:
 	var h := start
 	var last := ""
 	var route: Array = []
@@ -284,13 +287,13 @@ static func maze_parse(v: Dictionary) -> Dictionary:
 	return {"cells": cells, "marks": marks, "w": w, "h": rows.size()}
 
 
-## Clara walks from E (course N): `turns` at the forks, then `hidden` at H ("" — stop there).
+## Clara walks from E (course entry_heading, ENTRY without it): `turns` at the forks, then `hidden` at H ("" — stop there).
 ## {end: "P" | "V" | "H" | "dead" | "more", at, forks [cell…], path [cell…]}.
 static func maze_walk(v: Dictionary, turns: Array, hidden: String = "") -> Dictionary:
 	var mz := maze_parse(v)
 	var cells: Dictionary = mz["cells"]
 	var p: Vector2i = Array(mz["marks"].get("E", [Vector2i.ZERO]))[0]
-	var h := "N"
+	var h := str(v.get("entry_heading", ENTRY))
 	var path: Array = [p]
 	var forks: Array = []
 	var ti := 0
@@ -332,8 +335,20 @@ static func maze_walk(v: Dictionary, turns: Array, hidden: String = "") -> Dicti
 
 
 ## The forks along the true route (F1…Fn) — the plan's numbering.
+## PZ-PASS-05.<level> with the course at the entry (PZ-PASS-02 entry_heading) — what the walker needs.
+static func maze_plan(data: GameData, level: String) -> Dictionary:
+	var v := data.values("PZ-PASS-05", level).duplicate()
+	v["entry_heading"] = entry_heading(data, level)
+	return v
+
+
+static func entry_heading(data: GameData, level: String) -> String:
+	var h := str(data.values("PZ-PASS-02", level).get("entry_heading", ENTRY))
+	return h if VEC.has(h) else ENTRY
+
+
 static func maze_forks(data: GameData, level: String) -> Array:
-	var v := data.values("PZ-PASS-05", level)
+	var v := maze_plan(data, level)
 	return maze_walk(v, pass02_answer(data.values("PZ-PASS-02", level)))["forks"]
 
 
@@ -343,7 +358,7 @@ static func hidden_turn(data: GameData, level: String) -> String:
 
 ## «Идти»: the turns at the forks + the turn at the hidden fork. {ok, rule, walk, at_valve}.
 static func pass05_check(data: GameData, level: String, turns: Array, hidden: String) -> Dictionary:
-	var v := data.values("PZ-PASS-05", level)
+	var v := maze_plan(data, level)
 	var w := maze_walk(v, turns, hidden)
 	var to_valve := maze_walk(v, turns)
 	return {"ok": str(w["end"]) == "P", "rule": "wrong", "params": {}, "walk": w,
