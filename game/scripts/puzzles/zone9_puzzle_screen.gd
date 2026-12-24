@@ -37,8 +37,13 @@ func sources_table() -> Dictionary:
 	return SOURCES9
 
 
+## The painted close-up behind the board, dimmed (as zones 5–7): artist 2 painted the nursery and boudoir close-ups.
+const BG9 := {"cubes": "cu_nurs_chest", "dollhouse": "cu_nurs_dollhouse_open", "train": "cu_nurs_train",
+	"secretaire": "cu_boud_secretaire", "ballerina": "cu_boud_ballerina"}
+
+
 func _bg_name() -> String:
-	return ""                        # cu_nurs_* / cu_boud_* come with the painting
+	return str(BG9.get(mode, ""))
 
 
 # ------------------------------------------------------------ open / fresh / review

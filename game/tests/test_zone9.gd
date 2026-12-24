@@ -282,3 +282,43 @@ func test_invoice_year_is_1927_in_both_sets() -> void:
 					var t := data.ui(k, lang).replace("{invoice_year}", str(p["invoice_year"]))
 					check(t.contains("1927") and not t.contains("1928"), "%s %s %s %s: «%s»" % [prof, lvl, k, lang, t])
 			eq(str(data.values("PZ-ARCH-04", lvl)["invoice_no"]).left(5), "1927/", "%s %s: the number on the snapshot" % [prof, lvl]))
+
+
+## slice-09-spec 10 «Роспись одна для обеих сборок»: the zone-9 close-ups carry the values as layers (ValueLayers9) —
+## every place on the picture, enough places for the biggest level, and the layer's inputs differ test / release.
+func test_value_layers_places_and_profiles() -> void:
+	for a in ValueLayers9.ASSETS:
+		check(ValueLayers.has_layer(a), "value layer of " + a)
+	var places := {"CARS": ValueLayers9.CARS, "CUBES": ValueLayers9.CUBES, "FLOWERS": ValueLayers9.FLOWERS,
+		"PENS": ValueLayers9.PENS, "POSES": ValueLayers9.POSES}
+	for k in places:
+		for p in places[k]:
+			var q: Vector3 = p
+			check(q.x > 0.0 and q.x < 1.0 and q.y > 0.0 and q.y < 1.0 and q.z > 0.0, "%s place %s on the picture" % [k, q])
+	for q in [ValueLayers9.WEIGHT]:
+		check(q.x > 0.0 and q.x < 1.0 and q.y > 0.0 and q.y < 1.0, "place %s on the picture" % q)
+	var keep := data.values_profile
+	var seen := {}
+	for prof in ["test", "release"]:
+		data.values_profile = prof
+		for lvl in ["easy", "normal", "hard"]:
+			var cars := Zone9.drawing_signs(data, lvl)
+			var cubes: Array = data.values("PZ-NURS-01", lvl).get("cubes", [])
+			var b1 := data.values("PZ-BOUD-01", lvl)
+			var lid := Zone9Puzzles.boud02_lid(data.values("PZ-BOUD-02", lvl))
+			check(cars.size() <= ValueLayers9.CARS.size() and cubes.size() <= ValueLayers9.CUBES.size(), "%s %s: car / cube places" % [prof, lvl])
+			check(Array(b1.get("petals", [])).size() <= ValueLayers9.FLOWERS.size(), "%s %s: flower places" % [prof, lvl])
+			check(Array(b1.get("pens", [])).size() <= ValueLayers9.PENS.size(), "%s %s: pen places" % [prof, lvl])
+			seen["%s/%s" % [prof, lvl]] = [cars, cubes, b1.get("petals"), b1.get("pens"), lid]
+	data.values_profile = keep
+	for lvl in ["easy", "normal", "hard"]:
+		var t: Array = seen["test/" + lvl]
+		var r: Array = seen["release/" + lvl]
+		for i in t.size():
+			check(str(t[i]) != str(r[i]), "%s: layer input %d is the same in test and release — one painting would not differ" % [lvl, i])
+	# the sprites artist 2 painted (docs/art/zone9-paint-log.md «Спрайты значений») are there under the names the layer asks
+	for sid in data.ids("signs"):
+		check(ResourceLoader.exists(ValueLayers9.sprite_path("drawing_wagon_" + str(sid))), "wagon sprite of " + str(sid))
+	for n in range(1, 9):
+		check(ResourceLoader.exists(ValueLayers9.sprite_path("inlay_flower_%d" % n)), "flower sprite of %d petals" % n)
+	check(ResourceLoader.exists(ValueLayers9.sprite_path("cube_face")), "blank cube face sprite")

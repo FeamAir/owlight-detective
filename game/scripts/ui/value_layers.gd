@@ -79,7 +79,7 @@ const STAR_COL := Color(0.93, 0.92, 0.8, 0.75)
 
 
 static func has_layer(asset: String) -> bool:
-	return asset in ASSETS
+	return asset in ASSETS or ValueLayers9.has_layer(asset)     # zone 9: value_layers_zone9.gd
 
 
 static func _game() -> Node:
@@ -94,6 +94,9 @@ static func draw(ci: CanvasItem, asset: String, pic: Rect2, font: Font = null) -
 	if g == null or g.data == null or g.state == null:
 		return
 	var f: Font = font if font != null else ThemeDB.fallback_font
+	if ValueLayers9.has_layer(asset):          # zone 9 (slice-09-spec 10): its own file, sprites of artist 2
+		ValueLayers9.draw(ci, asset, pic, f, g.data, g.state)
+		return
 	match asset:
 		"cu_jul_stand":
 			draw_score_marks(ci, pic, g.data.values("PZ-JUL-01", g.state.difficulty), g.data.values("PZ-JUL-02", g.state.difficulty))
