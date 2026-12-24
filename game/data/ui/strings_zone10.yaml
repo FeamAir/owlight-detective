@@ -21,6 +21,7 @@ strings:
   card.cl_steam_route:    { ru: "Отвод {route_valve} — к задвижке ходов, отвод {route_tower} — к башне; остальные — в дом", en: "Outlet {route_valve} — to the passage valve, outlet {route_tower} — to the tower; the rest — to the house" }
   card.cl_steam_set:      { ru: "Пар пущен к задвижке ходов и к башне", en: "Steam is let through to the passage valve and the tower" }
   card.cl_path_f6:        { ru: "Шестое перо — Луна. За кожухом щита в котельной", en: "The sixth feather — the Moon. Behind the panel cover in the boiler room" }
+  card.cl_path_f6.hard:   { ru: "Шестое перо — знак затёрт смазкой. За кожухом щита в котельной", en: "The sixth feather — its sign smeared with grease. Behind the panel cover in the boiler room" }
   card.cl_felix_plan:     { ru: "Сожжённые «Строительные планы» — со стрелками у развилок ходов", en: "The burnt 'Building plans' — with arrows at the passage forks" }
   card.cl_draft:          { ru: "Из-под среднего стеллажа тянет: мука уходит в щель", en: "There's a draught from under the middle rack: the flour is drawn into a gap" }
   card.cl_julian_shelf:   { ru: "Юлиан: в половине первого у книжного шкафа кабинета — щель и запах смазки", en: "Julian: at half past midnight, a gap at the study bookcase and a smell of grease" }
@@ -35,6 +36,7 @@ strings:
   nb.margin.feather6:     { ru: "Перо шестое — под землёй. Тарн ведёт меня всё ниже.", en: "Feather six — underground. Tarn is leading me further down." }
   nb.margin.cellar:       { ru: "Хлеб, свеча, чёрная смазка. Кто-то живёт ночью — внизу.", en: "Bread, a candle, black grease. Someone lives by night — down below." }
   nb.casepage.zone10:     { ru: "17 октября, утро. У Иды ночью пропал лист деда. Вероника и господин Ром — у нотариуса в городе. В погребе следы ночных походов, котёл тёплый; пар пущен к ходам и к башне, шестое перо — Луна. Вход в ходы открыт.", en: "17 October, morning. Ida's grandfather's sheet vanished in the night. Veronica and Mr Rom are at the notary's in town. In the cellar, signs of night visits; the boiler is warm; steam is through to the passages and the tower, the sixth feather is the Moon. The way into the passages is open." }
+  nb.casepage.zone10.hard: { ru: "17 октября, утро. У Иды ночью пропал лист деда. Вероника и господин Ром — у нотариуса в городе. В погребе следы ночных походов, котёл тёплый; пар пущен к ходам и к башне, шестое перо — в смазке, знака не разобрать. Вход в ходы открыт.", en: "17 October, morning. Ida's grandfather's sheet vanished in the night. Veronica and Mr Rom are at the notary's in town. In the cellar, signs of night visits; the boiler is warm; steam is through to the passages and the tower, the sixth feather is smeared, its sign unreadable. The way into the passages is open." }
   fact.felix.back:        { ru: "Около {felix_back_time} заглянул к Юлиану мокрый: «только что с автобуса» (Юлиан)", en: "About {felix_back_time} looked in on Julian, soaked: 'just off the bus' (Julian)" }
   nb.clue.cl_laundry.where: { ru: "Кухня, список Марты для прачки", en: "The kitchen, Martha's laundry list" }
   nb.clue.cl_laundry.seen: { ru: "Рубашка с инициалами «Ф.Р.»; на манжете — чёрная смазка.", en: "A shirt marked 'F.R.'; black grease on the cuff." }
@@ -66,6 +68,7 @@ strings:
   item.flour.desc:        { ru: "Мука из мешка в кладовой. Тратится; мешок остаётся.", en: "Flour from the sack in the pantry. It gets used up; the sack stays." }
   item.feather6:          { ru: "Латунное перо: шестое", en: "Brass feather: the sixth" }
   item.feather6.desc:     { ru: "Шестое латунное перо Совиного пути. На нём луна. Было за кожухом щита передач в котельной.", en: "The sixth brass feather of the Owl Path. A moon is cut into it. It was behind the gear-panel cover in the boiler room." }
+  item.feather6.desc2.hard: { ru: "Шестое латунное перо Совиного пути. Знак на нём затёрт чёрной смазкой. Было за кожухом щита передач в котельной.", en: "The sixth brass feather of the Owl Path. The sign on it is smeared with black grease. It was behind the gear-panel cover in the boiler room." }
   room.cellar:            { ru: "Погреб", en: "Cellar" }
   room.boiler:            { ru: "Котельная", en: "Boiler room" }
   map.sheet.basement:     { ru: "Подвал", en: "Basement" }

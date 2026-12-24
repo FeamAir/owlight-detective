@@ -1146,7 +1146,7 @@ ZONE10_RULES = {"ru": [r"Хальд\w*", r"инспектор\w*", r"полиц�
                        r"don'?t\s+go", r"\bguilty\b", r"\bcriminal\b", r"\bEliz\w*"]}
 # «Феликс» only where it is a fact (texts 0, 14): Martha's and Julian's lines, the 23:30 card, the person's fact
 FELIX_OK = ("DLG-MARTHA-Z10", "DLG-JUL10", "card.cl_felix_2330", "fact.felix.back")
-DIGITS_OK = ("doc.kitchen.laundry", "nb.casepage.zone10", "UI-END10-", "slice.10.title")
+DIGITS_OK = ("doc.kitchen.laundry", "nb.casepage.zone10", "nb.casepage.zone10.hard", "UI-END10-", "slice.10.title")
 
 
 def _zone10_fields() -> list[tuple[str, str, str]]:

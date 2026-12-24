@@ -390,6 +390,24 @@ func _zone10(lvl: String) -> void:
 	await _tap_hs(ex, "HS-CEL-DOOR")
 	_expect(_g.state.vp == "VP-CEL-1" and _heard("DLG-CEL-030"), "«Не поддаётся»")
 	await _close_all(ex)
+	# QA r2 Н-1: with the valve key the door says two lines (030, then «Шток не идёт…» 031); the floor search opened
+	#   at once must cut both — the second one waited in the queue and came out over the puzzle
+	await _quiet(ex)
+	var had_key: bool = _g.state.inventory.has("IT-VALVE-KEY")
+	if not had_key:
+		_g.state.inventory.append("IT-VALVE-KEY")
+	ex._on_tapped({"type": "hotspot", "id": "HS-CEL-DOOR"})
+	await _frames(4)
+	var waiting: Array = ex.queued_lines() + [str(ex._sub_id)]
+	_expect(waiting.has("DLG-CEL-031"), "Н-1: the door with the key — «Шток не идёт» is on its way (%s)" % [waiting])
+	if not had_key:
+		_g.state.inventory.erase("IT-VALVE-KEY")
+	ex.open_puzzle("PZ-CEL-02")
+	await _frames(4)
+	await create_timer(0.5).timeout
+	for id in ["DLG-CEL-030", "DLG-CEL-031"]:
+		_expect(not (ex._sub_panel.visible and str(ex._sub_id) == id) and not ex.queued_lines().has(id),
+			"Н-1: CEL-02 opens clean — no %s on screen or waiting (%s)" % [id, ex.queued_lines()])
 	await _solve(ex, "PZ-CEL-02")
 	_expect(_g.state.clues.has("CL-CRUMBS"), "the crumbs (CL-CRUMBS)")
 	await _close_all(ex)
@@ -542,12 +560,16 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	if scr == null:
 		return
 	await _layout(scr, pz)
+	if pz == "PZ-BOIL-01":
+		await _column_fits(scr, pz)
 	if pz == "PZ-CEL-02":
 		# QA r1 М-6: the boiler door's «Не поддаётся…» does not hang over the floor search
 		_expect(not (ex._sub_panel.visible and str(ex._sub_id) == "DLG-CEL-030"), "CEL-02: no stale thought of the boiler door")
 	await _shot(pz + "_open")
 	if pz in ["PZ-CEL-03", "PZ-BOIL-02", "PZ-STUDY-06"]:
 		await _sources(scr, pz)
+	if pz == "PZ-CEL-03":
+		await _column_fits(scr, pz)
 	if pz == "PZ-CEL-02":
 		var t0 := str(Zone7Puzzles.pier03_targets(scr._v)[0])
 		scr.tap_board(scr.spot_pos(t0))
@@ -628,3 +650,16 @@ func _press(card: Node, text: String) -> void:
 			(b as Button).pressed.emit()
 			return
 	_expect(false, "the button «%s» on the card" % text)
+
+
+## QA r2 (мелочи): the lever's note on the gear panel, the fifth row of handles on hard (the snapshot attached) — in
+## view on 1600 × 720, no scrolling.
+func _column_fits(scr: Node, pz: String) -> void:
+	await _frames(3)
+	var sc: Node = scr.side.get_parent()
+	while sc != null and not (sc is ScrollContainer):
+		sc = sc.get_parent()
+	if sc != null:
+		var need: float = scr.side.get_combined_minimum_size().y
+		_expect(need <= (sc as Control).size.y + 1.0, "%s: the column fits without scrolling (%.0f of %.0f px)"
+			% [pz, need, (sc as Control).size.y])

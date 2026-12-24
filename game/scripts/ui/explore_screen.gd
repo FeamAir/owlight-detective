@@ -396,9 +396,7 @@ func _set_figures(vp_id: String) -> void:
 	# under everything else (patch_layers.yaml, patches.yaml)
 	# the larger changes first, the small things on them last (the key plate on the ajar door of П26, zone 8);
 	# push_front below puts the last one under — so the list goes smallest first
-	var pls := PatchLayers.for_vp(st, vp_id)
-	pls.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
-		return float(a["width_deg"]) * float(a["height_deg"]) < float(b["width_deg"]) * float(b["height_deg"]))
+	var pls := PatchLayers.top_first(st, PatchLayers.for_vp(st, vp_id))
 	for P in pls:
 		var ppath := "res://assets/patches/%s.png" % str(P.get("image", ""))
 		if not _tex_cache.has(ppath):
@@ -1173,6 +1171,14 @@ func interrupt_line() -> void:
 	Audio.stop_voice()
 
 
+## A puzzle screen opens (QA zone 10 r2 Н-1): the object line on screen goes, and so do the object lines waiting
+## after it (the door's DLG-CEL-030 → 031 would come out over the puzzle); story lines stay in the queue.
+func cut_object_lines() -> void:
+	_sub_queue = _sub_queue.filter(func(q: Dictionary) -> bool: return str(q["src"]) == "")
+	if _sub_src != "":
+		interrupt_line()
+
+
 ## Waiting line IDs (tests).
 func queued_lines() -> Array:
 	return _sub_queue.map(func(q: Dictionary) -> String: return q["id"])
@@ -1408,7 +1414,7 @@ func _set_tut(text: String) -> void:
 ## A thing of the world (jar, mirror, poker): the card «Взять» / «Оставить» (designer 2.2); taken — into the bag,
 ## «Добавлено в сумку», gone from the panorama and the close-up (its layer is not drawn any more).
 func pickup(it: String, over: Control = null) -> void:
-	var rv := RewardView.new().setup([it], [], Game.t(str(Game.data.item(it).get("desc_key", ""))), true)
+	var rv := RewardView.new().setup([it], [], Game.t(Game.data.item_desc_key(it)), true)
 	rv.done.connect(func() -> void:
 		Interactions.take_item(Game.state, it)
 		Game.autosave()

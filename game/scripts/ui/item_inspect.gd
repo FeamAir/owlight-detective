@@ -19,7 +19,7 @@ func _ready() -> void:
 	var it := Game.data.item(item_id)
 	var pic := TextureRect.new()
 	_pic = pic
-	pic.texture = Game.data.texture("items", it.get("inspect", {}).get("asset", ""))
+	pic.texture = Game.data.item_texture(item_id)
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.anchor_left = 0.08; pic.anchor_right = 0.42; pic.anchor_top = 0.12; pic.anchor_bottom = 0.8
@@ -35,7 +35,7 @@ func _ready() -> void:
 	add_child(v)
 	v.add_child(UiKit.label(Game.t(it.get("name_key", item_id)), UiKit.FONT_UI + 8, UiKit.LAMP))
 	# zone 2: the sample's description follows the branch (cup / teapot); F1 names the count of feathers
-	var desc_key := Zone2.sediment_desc(Game.state) if it.has("desc_by") else str(it.get("desc_key", ""))
+	var desc_key := Zone2.sediment_desc(Game.state) if it.has("desc_by") else Game.data.item_desc_key(item_id)
 	var params: Dictionary = it.get("desc_params", {})
 	if item_id == "IT-OWLPATH":
 		# the pouch: the count of feathers, and their places — a gap where one is not found yet (F1, F2, —, F4)

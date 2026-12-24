@@ -95,7 +95,8 @@ clues:                                   # карточки «Улики», те
   - { id: CL-BOILER-WARM,  text: card.cl_boiler_warm,  source: HS-BOIL-FIREBOX }
   - { id: CL-STEAM-ROUTE,  text: card.cl_steam_route,  source: PZ-BOIL-03 }
   - { id: CL-STEAM-SET,    text: card.cl_steam_set,    source: PZ-BOIL-02 }
-  - { id: CL-PATH-F6,      text: card.cl_path_f6,      source: PZ-BOIL-01 }
+  - { id: CL-PATH-F6,      text: card.cl_path_f6,      source: PZ-BOIL-01,     # С: знак затёрт (spec 13 19.4, решение 88)
+      text_by_level_keys: { easy: card.cl_path_f6, normal: card.cl_path_f6, hard: card.cl_path_f6.hard } }
   - { id: CL-FELIX-PLAN,   text: card.cl_felix_plan,   source: PZ-BOIL-04 }
   - { id: CL-DRAFT,        text: card.cl_draft,        source: PZ-CEL-01 }
   - { id: CL-JULIAN-SHELF, text: card.cl_julian_shelf, source: PZ-BIL-03, evidence_no: 10 }

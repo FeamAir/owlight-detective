@@ -86,7 +86,7 @@ func _ready() -> void:
 		var v := VBoxContainer.new()
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		var b := TextureButton.new()
-		b.texture_normal = Game.data.texture("items", str(Game.data.item(it).get("inspect", {}).get("asset", "")))
+		b.texture_normal = Game.data.item_texture(str(it))
 		b.ignore_texture_size = true
 		b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 		b.custom_minimum_size = Vector2(220, 220) if items.size() < 3 else Vector2(170, 170)

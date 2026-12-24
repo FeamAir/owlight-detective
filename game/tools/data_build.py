@@ -686,6 +686,28 @@ def check_references(d: dict, rep: Report) -> None:
     for iid, it in d["items"].items():
         check_string(d, rep, it.get("name_key"), f"item {iid}")
         check_string(d, rep, it.get("desc_key"), f"item {iid}")
+        for lvl, key in (it.get("desc_key_by_level") or {}).items():
+            if lvl not in LEVELS:
+                rep.err(f"item {iid}: desc_key_by_level {lvl!r} is not a level")
+            check_string(d, rep, key, f"item {iid} ({lvl})")
+    # decision 88 (spec 13 19.4): on hard F6's sign is smeared — nothing about F6 names the moon (it gives SE in
+    #   OBS-05): the description, the card CL-PATH-F6, the case page of zone 10; the icon has a hard variant
+    f6 = d["items"].get("IT-FEATHER-6") or {}
+    c6 = d["clues"].get("CL-PATH-F6") or {}
+    hard6 = {"item IT-FEATHER-6 description": (f6.get("desc_key_by_level") or {}).get("hard") or f6.get("desc_key"),
+             "card CL-PATH-F6": (c6.get("text_by_level_keys") or {}).get("hard") or c6.get("text"),
+             "case page of zone 10": "nb.casepage.zone10.hard" if "nb.casepage.zone10.hard" in d["strings"]
+             else "nb.casepage.zone10"}
+    for what, k6 in hard6.items():
+        for lang in ("ru", "en"):
+            t6 = str((d["strings"].get(k6) or {}).get(lang, ""))
+            if re.search(r"лун|moon", t6, re.I):
+                rep.err(f"{what} on hard: {k6} ({lang}) names the moon — it gives F6's side SE away (decision 88)")
+    ic6 = ((f6.get("inspect") or {}).get("asset_by_level") or {}).get("hard")
+    if f6 and not ic6:
+        rep.err("item IT-FEATHER-6: no hard icon (inspect.asset_by_level.hard) — the moon is cut in it (decision 88)")
+    elif f6 and not (GAME_DIR / "assets" / "items" / f"{ic6}.png").exists():
+        rep.warn(f"item IT-FEATHER-6: {ic6}.png not drawn yet (artist 2) — the game darkens item_feather6 meanwhile")
     for coll, key in (("clues", "text"), ("questions", "text"), ("goals", "text"),
                       ("documents", "title"), ("snapshots", "title"), ("codes", "title"), ("people", "name_key")):
         for ident, ent in d[coll].items():
@@ -1362,6 +1384,9 @@ def check_patch_layers(d: dict, rep: Report) -> None:
                 rep.warn(f"{w}: no layer yet — zone 11, waiting for the blockout render (programmer 2)")
             else:
                 rep.err(f"{w}: no layer rendered (tools/render_patches.sh; blockout patch_begin)")
+        for o in p.get("over") or []:          # QA zone 10 r2 Н-3: drawn over these (a near thing on a far one)
+            if o not in patches or o == pid:
+                rep.err(f"{w}: over {o!r} — not another patch of world/patches.yaml")
         ck = p.get("clock")
         if ck:
             ident, _, key = str(ck.get("values", "")).partition(".")

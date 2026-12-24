@@ -44,6 +44,55 @@ func slice() -> Dictionary: return raw.get("slice", {})
 func viewpoint(id: String) -> Dictionary: return _entry("viewpoints", id)
 func hotspot(id: String) -> Dictionary: return _entry("hotspots", id)
 func item(id: String) -> Dictionary: return _entry("items", id)
+## The description key of an item on the level in play: desc_key_by_level (F6 on hard — no moon named, QA zone 10 r2),
+## else desc_key.
+func item_desc_key(id: String) -> String:
+	var it := item(id)
+	var by: Dictionary = it.get("desc_key_by_level", {})
+	if text_level != "" and by.has(text_level):
+		return str(by[text_level])
+	return str(it.get("desc_key", ""))
+## The icon of an item on the level in play (spec 13 19.4, decision 88): inspect.asset_by_level (F6 on hard —
+## feather6_hard, the sign smeared); while that picture is not drawn yet, the regular icon darkened (no moon to read).
+var _dark_icons := {}
+
+
+func item_texture(id: String) -> Texture2D:
+	var ins: Dictionary = item(id).get("inspect", {})
+	var base := str(ins.get("asset", ""))
+	var by: Dictionary = ins.get("asset_by_level", {})
+	if text_level == "" or not by.has(text_level):
+		return texture("items", base)
+	var alt := str(by[text_level])
+	if texture_path("items", alt) != "":
+		return texture("items", alt)
+	if not _dark_icons.has(alt):
+		var t := texture("items", base)
+		var tex: Texture2D = null
+		if t != null:
+			var img := t.get_image()
+			if img.is_compressed():
+				img.decompress()
+			img.convert(Image.FORMAT_RGBA8)
+			for y in img.get_height():
+				for x in img.get_width():
+					var c := img.get_pixel(x, y)
+					img.set_pixel(x, y, Color(c.r * 0.18, c.g * 0.17, c.b * 0.16, c.a))
+			tex = ImageTexture.create_from_image(img)
+		_dark_icons[alt] = tex
+	return _dark_icons[alt]
+
+
+## Whether the icon of the item on this level is its own (not the level variant's stand-in).
+func item_icon_name(id: String) -> String:
+	var ins: Dictionary = item(id).get("inspect", {})
+	var by: Dictionary = ins.get("asset_by_level", {})
+	if text_level != "" and by.has(text_level):
+		var alt := str(by[text_level])
+		return alt if texture_path("items", alt) != "" else alt + ":dark"
+	return str(ins.get("asset", ""))
+
+
 ## A clue card; zone 9 (CL-DOLLHOUSE-MAP, QA zone9-blockout r1 В-2): text_by_level_keys gives the text of the level in play.
 func clue(id: String) -> Dictionary:
 	var c := _entry("clues", id)

@@ -264,3 +264,36 @@ func test_opened_names_of_the_passages() -> void:
 		for lang in ["ru", "en"]:
 			var n := SolveFlow.opened_name(gt, data, lang)
 			check(n != "" and not n.contains("[") and not n.contains("opened."), "%s %s: «%s»" % [gt, lang, n])
+
+
+## QA zone 10 r2 (slice-13-texts 8.3): F6's description names the moon on easy / normal; on hard the sign is smeared
+## (item.feather6.desc2.hard) — the moon would give the SE side of OBS-05 away.
+## Decision 88 (spec 13 19.4): the card and the icon too — on hard nothing about F6 shows the moon.
+func test_feather6_desc_hides_the_moon_on_hard() -> void:
+	for lvl in LEVELS:
+		data.text_level = lvl
+		for key in [data.item_desc_key("IT-FEATHER-6"), str(data.clue("CL-PATH-F6").get("text", ""))]:
+			for lang in ["ru", "en"]:
+				var t := data.ui(key, lang).to_lower()
+				var moon := t.contains("лун") or t.contains("moon")
+				check(moon == (lvl != "hard"), "%s %s: F6 %s — %s" % [lvl, lang, key, t])
+		var icon := data.item_icon_name("IT-FEATHER-6")
+		if lvl == "hard":
+			check(icon.begins_with("item_feather6_hard"), "hard: F6's icon is the smeared one (%s)" % icon)
+			var tex := data.item_texture("IT-FEATHER-6")
+			check(tex != null and tex != data.texture("items", "item_feather6"), "hard: not the moon icon")
+		else:
+			eq(icon, "item_feather6", "%s: the moon icon" % lvl)
+	data.text_level = ""
+
+
+## QA zone 10 r2 Н-3: from VP-STUDY-1 the bookcase's leaf (≈ 3.9 m) is nearer than the safe (5.8 m) — its layer goes
+## over safe_open though it is the larger one (patches.yaml over:); elsewhere the smaller stays on top.
+func test_bookcase_layer_over_the_safe() -> void:
+	var st := new_state("normal")
+	st.solve("PZ-STUDY-04")
+	st.solve("PZ-STUDY-06")
+	var ids: Array = PatchLayers.top_first(st, PatchLayers.for_vp(st, "VP-STUDY-1")).map(
+		func(p: Dictionary) -> String: return str(p["id"]))
+	check(ids.has("bookcase_open") and ids.has("safe_open"), "both layers shown (%s)" % [ids])
+	check(ids.find("bookcase_open") < ids.find("safe_open"), "the leaf over the safe (top first: %s)" % [ids])
