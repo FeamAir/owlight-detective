@@ -41,9 +41,11 @@ const LAD_FOOT := Vector3(-13.9, F0 - 2.1, -58.0)
 const HOLE := Vector4(-13.5, -12.4, -58.4, -57.6)    # the hole in the vault for it (x0, x1, z0, z1)
 const SX := -13.63                       # the flight to П34: the billiard room's 2nd south panel (x −14.03…−13.23)
 const SW := 0.8
-const S_Z0 := -60.6                      # its foot
+const S_Z0 := -60.1                      # its foot (in the node: the trap's run is ~2.3 m, ~66°)
 const S_Z1 := -63.0                      # its head: the panel (П34)
-const S_N := 15
+const S_N := 18                          # v0.4: a ship's ladder, 18 rises of ~0.29 (the 18th is the landing)
+const LAND_Z := S_Z1 + 0.6               # the landing 0.6 deep before the panel
+const SHAFT_Z := -60.0                   # the shaft over the trap opens in the node's vault from here north
 const NICHE := Vector3(-13.7, FP + 0.4, WZ1)          # the cache niche: centre x, its sill, the south wall
 const NICHE_W := 0.8
 const NICHE_H := 0.6
@@ -302,8 +304,13 @@ func _vault_w() -> void:
 	_slab(WX0 - 0.75, WX0 + 0.5, WCR + 0.8, WCR + 0.9, SLOT.z - SLOT_W * 0.5 - 0.06, SLOT.z + SLOT_W * 0.5 + 0.06, DARK, false)
 	_chamfer_z(WX1, -0.45, sp, WCR, WZ0, HOLE.z, vc)
 	_chamfer_z(WX1, -0.45, sp, WCR, HOLE.w, WZ1, vc)
-	_chamfer_x(WZ0, 0.45, sp, WCR, WX0, WX1, vc)
-	_slab(WX0 + 0.4, WX1 - 0.4, WCR, WCR + 0.12, WZ0 + 0.4, HOLE.z, vc.darkened(0.05))
+	var tx0 := SX - SW * 0.5
+	var tx1 := SX + SW * 0.5
+	_chamfer_x(WZ0, 0.45, sp, WCR, WX0, tx0, vc)                                     # the trap's shaft goes up through it
+	_chamfer_x(WZ0, 0.45, sp, WCR, tx1, WX1, vc)
+	_slab(WX0 + 0.4, tx0, WCR, WCR + 0.12, WZ0 + 0.4, HOLE.z, vc.darkened(0.05))
+	_slab(tx1, WX1 - 0.4, WCR, WCR + 0.12, WZ0 + 0.4, HOLE.z, vc.darkened(0.05))
+	_slab(tx0, tx1, WCR, WCR + 0.12, SHAFT_Z, HOLE.z, vc.darkened(0.05))
 	_slab(WX0 + 0.4, WX1 - 0.4, WCR, WCR + 0.12, HOLE.w, WZ1, vc.darkened(0.05))
 	_slab(WX0 + 0.4, HOLE.x, WCR, WCR + 0.12, HOLE.z, HOLE.w, vc.darkened(0.05))
 	# the shaft over the hole: black sides up to F0 + 1.25 (zone 10's hollow), the sill and the doorway to the cellar
@@ -341,38 +348,49 @@ func _ladder_w() -> void:
 	_obj("")
 
 
-## The flight to П34 (4.1): 15 steep steps north from the node's north wall up to the billiard room's floor, in a
-## brick tunnel 0.8 wide (the panel's width), its soffit following the flight; at the head the panel's plank back,
-## the latch lever (black smear), the daylight of the billiard room round its edges. The steps are in VP-PASS-1's
-## view; the head is ~5 m up the flight (cu_bil_p34).
+## The way to П34 (4.1, v0.4): a ship's ladder (~66°) north from the node up to the billiard room's floor — two oak
+## strings, 17 open plank treads (rises of ~0.29, the 18th is the landing), an iron handrail on each side; at the head
+## a landing 0.6 deep before the panel's plank back, the latch lever (black smear), the room's daylight round its
+## edges. The trap stands in a brick shaft 0.8 wide (the panel's width) that opens in the node's vault, so its foot
+## and lower treads are in VP-PASS-1's view and the head ~5 m up (cu_bil_p34).
 func _flight_p34() -> void:
 	_obj("pass1_flight")
 	var rise := (F - FP) / S_N
-	var tread := (S_Z0 - (S_Z1 + 0.05)) / S_N
+	var g := (S_Z0 - LAND_Z) / (S_N - 1)
 	var x0 := SX - SW * 0.5
 	var x1 := SX + SW * 0.5
-	for k in S_N:
-		var zf := S_Z0 - k * tread                                   # the nosing of step k
-		var top := FP + (k + 1) * rise
-		_slab(x0, x1, FP, top, zf - tread - 0.002, zf, BRICK2 if k % 2 == 0 else BRICK2.darkened(0.06))
-		b.box(Vector3(SX, top + 0.015, zf - tread * 0.5), Vector3(SW - 0.02, 0.03, tread + 0.01), OAK, 0.0, false)   # tread
-	_slab(x1, x1 + 0.2, F, F + 2.0, S_Z1 - 0.05, S_Z1 + 0.15, BRICK2)                                         # head landing
-	_slab(x0, x1, FP, F, S_Z1 - 0.05, S_Z1 + 0.15, BRICK2)
-	for xs in [[x0 - WT, x0], [x1, x1 + WT]]:                                                                       # sides
-		_slab(float(xs[0]), float(xs[1]), FP, F + 2.2, S_Z1 - 0.1, WZ0, BRICK)
-	# the soffit: from the node's crown over the foot to 2.05 above the head
-	var a := Vector3(SX, WCR + 0.05, WZ0)
-	var e := Vector3(SX, F + 2.3, S_Z1)
-	var d := (e - a).normalized()
-	var y := d.cross(Vector3(1, 0, 0))
-	b.obox((a + e) * 0.5, Vector3(1.0, 0.12, a.distance_to(e) + 0.2), Basis(Vector3(1, 0, 0), y, d), _mat(BRICK.darkened(0.15)))
-	_slab(x0 - 0.1, x1 + 0.1, F + 2.0, F + 2.5, S_Z1 - 0.15, S_Z1 + 0.05, BRICK.darkened(0.15))
-	# a rope rail on the west side, iron eyes
-	var rp0 := Vector3(x0 + 0.06, FP + 1.0, S_Z0 + 0.2)
-	var rp1 := Vector3(x0 + 0.06, F + 0.9, S_Z1 + 0.2)
-	b.capsule(rp0, rp1, 0.014, _mat(Color("#8A7A5A")))
-	for t in [0.0, 0.5, 1.0]:
-		b.ellipsoid(rp0.lerp(rp1, t), Vector3(0.02, 0.02, 0.02), IRON)
+	var wood := _mat(OAK.lightened(0.12))
+	var foot := Vector3(0, FP, S_Z0 + 0.05)
+	var head := Vector3(0, F, LAND_Z)
+	for sx in [x0 + 0.05, x1 - 0.05]:                                               # the strings
+		var a := Vector3(sx, foot.y + 0.05, foot.z)
+		var e := Vector3(sx, head.y + 0.05, head.z)
+		var d := (e - a).normalized()
+		b.obox((a + e) * 0.5, Vector3(0.06, 0.2, a.distance_to(e)), Basis(Vector3(1, 0, 0), d.cross(Vector3(1, 0, 0)), d), wood)
+	for k in range(1, S_N):                                                         # the treads, open between
+		var zc := S_Z0 - (k - 0.5) * g
+		b.box(Vector3(SX, FP + k * rise - 0.02, zc), Vector3(SW - 0.16, 0.04, 0.17), PLANK.darkened(0.06 * (k % 2)), 0.0, false)
+	_slab(x0 - WT, x1 + WT, FP - 0.2, FP, S_Z1 - 0.1, WZ0 - WT, FLOOR_C)                 # the floor under the trap
+	# the landing: a brick mass under it, an oak deck
+	_slab(x0, x1, FP, F - 0.04, S_Z1 - 0.05, LAND_Z, BRICK2)
+	b.box(Vector3(SX, F - 0.02, (S_Z1 + LAND_Z) * 0.5), Vector3(SW, 0.04, LAND_Z - S_Z1), OAK, 0.0, false)
+	_slab(x1, x1 + 0.2, F, F + 2.0, S_Z1 - 0.05, S_Z1 + 0.15, BRICK2)                                         # the jamb
+	# the shaft: its sides from the node's vault spring up, the far wall over the node, a flat soffit at F + 2.4
+	for xs in [[x0 - WT, x0], [x1, x1 + WT]]:
+		_slab(float(xs[0]), float(xs[1]), FP, F + 2.4, S_Z1 - 0.1, WZ0, BRICK)
+		_slab(float(xs[0]), float(xs[1]), WCR, F + 2.4, WZ0, SHAFT_Z, BRICK)
+	_slab(x0 - WT, x1 + WT, WCR, F + 2.4, SHAFT_Z, SHAFT_Z + 0.2, BRICK.darkened(0.1))
+	_slab(x0 - 0.1, x1 + 0.1, F + 2.4, F + 2.55, S_Z1 - 0.15, SHAFT_Z + 0.2, BRICK.darkened(0.15))
+	_slab(x0 - 0.1, x1 + 0.1, F + 2.0, F + 2.4, S_Z1 - 0.15, S_Z1 + 0.05, BRICK.darkened(0.15))               # the lintel
+	# the handrails, iron, both sides: posts at the foot and at the landing
+	var im := _mat(IRON.lightened(0.12))
+	for sx in [x0 + 0.05, x1 - 0.05]:
+		var hp0 := Vector3(sx, FP + 0.95, S_Z0 + 0.05)
+		var hp1 := Vector3(sx, F + 0.95, LAND_Z)
+		b.capsule(hp0, hp1, 0.016, im)
+		b.capsule(Vector3(sx, FP + 0.05, S_Z0 + 0.05), hp0, 0.014, im)
+		b.capsule(Vector3(sx, F + 0.05, LAND_Z - 0.3), Vector3(sx, F + 0.95, LAND_Z - 0.3), 0.014, im)
+		b.capsule(hp1, Vector3(sx, F + 0.95, LAND_Z - 0.3), 0.016, im)
 	_p34_back()
 	_latch_pull()
 
@@ -602,16 +620,16 @@ func _east_node() -> void:
 	_obj("pass2_vault")
 	var sp := FP + 1.9
 	var vc := BRICK.darkened(0.12)
-	_chamfer_z(EX0, 0.45, sp, ECR, EZ0 + 0.8, EZ1, vc)
+	var hx0 := ELAD_X - 0.45                                                   # the hatch over the lower ladder (v0.4)
+	var hx1 := ELAD_X + 0.45
+	var hz1 := EZ0 + 0.8
+	_chamfer_z(EX0, 0.45, sp, ECR, EZ0, EZ1, vc)
 	_chamfer_z(EX1, -0.45, sp, ECR, EZ0, EZ1, vc)
 	_chamfer_x(EZ1, -0.45, sp, ECR, EX0, EX1, vc)
-	_slab(EX0 + 0.4, EX1 - 0.4, ECR, ECR + 0.12, EZ0 + 0.8, EZ1 - 0.4, vc.darkened(0.05))
-	_slab(ELAD_X + 0.5, EX1 - 0.4, ECR, ECR + 0.12, EZ0, EZ0 + 0.8, vc.darkened(0.05))
-	_obj("pass2_shaft")
-	var top := ECR + 2.2
-	_slab(EX0, ELAD_X - 0.5, sp, top, EZ0, EZ0 + 0.8, SOOT, false)
-	_slab(ELAD_X - 0.5, ELAD_X + 0.5, sp, top, EZ0 + 0.8, EZ0 + 0.9, SOOT, false)
-	_slab(ELAD_X - 0.5, ELAD_X + 0.5, top, top + 0.1, EZ0, EZ0 + 0.9, DARK, false)
+	_slab(EX0 + 0.4, EX1 - 0.4, ECR, ECR + 0.12, hz1, EZ1 - 0.4, vc.darkened(0.05))
+	_slab(EX0 + 0.4, hx0, ECR, ECR + 0.12, EZ0, hz1, vc.darkened(0.05))
+	_slab(hx1, EX1 - 0.4, ECR, ECR + 0.12, EZ0, hz1, vc.darkened(0.05))
+	_hatch(hx0, hx1, hz1)
 	_ladder_e()
 	_periscope()
 	_maze_steps()
@@ -620,20 +638,48 @@ func _east_node() -> void:
 	_obj("")
 
 
-## The iron ladder up the north wall into the shaft (П32): 20 rungs (as the spec's 20 steps) up to the study.
+## The hatch in the node's vault (v0.4, 4.1): an oak frame round a 0.9 × 0.8 opening, the leaf swung up against the
+## north side, dark above — the hidden landing at ~F − 2.5 (ECR + 0.3) is not seen from the node; from it zone 10's
+## rungs go on up the shaft's west wall to the study (frozen, not here).
+func _hatch(x0: float, x1: float, z1: float) -> void:
+	_obj("pass2_hatch")
+	var z0 := EZ0
+	var fr := OAK.darkened(0.1)
+	b.box(Vector3((x0 + x1) * 0.5, ECR - 0.03, z1 - 0.04), Vector3(x1 - x0 + 0.1, 0.1, 0.08), fr, 0.0, false)
+	for xx in [x0 + 0.04, x1 - 0.04]:
+		b.box(Vector3(xx, ECR - 0.03, (z0 + z1) * 0.5), Vector3(0.08, 0.1, z1 - z0), fr, 0.0, false)
+	# the leaf, up on its hinges at the south edge, leaning north into the dark; two iron straps
+	var root := Node3D.new()
+	root.position = Vector3((x0 + x1) * 0.5, ECR + 0.1, z1 - 0.05)
+	root.rotation.x = deg_to_rad(80)
+	b._geo.add_child(root)
+	b.obox(Vector3(0, 0, -0.38), Vector3(x1 - x0 - 0.1, 0.04, 0.76), Basis.IDENTITY, _mat(PLANK.darkened(0.2)), root)
+	for sx in [-0.25, 0.25]:
+		b.obox(Vector3(sx, -0.025, -0.3), Vector3(0.05, 0.01, 0.6), Basis.IDENTITY, _mat(IRON), root)
+	# the landing's dark box over it
+	var top := ECR + 1.3
+	_slab(x0 - 0.1, x0, ECR - 0.05, top, z0, z1, SOOT, false)
+	_slab(x1, x1 + 0.1, ECR - 0.05, top, z0, z1, SOOT, false)
+	_slab(x0, x1, ECR - 0.05, top, z1, z1 + 0.1, SOOT, false)
+	_slab(x0 - 0.1, x1 + 0.1, ECR - 0.05, top, z0 - 0.12, z0 - 0.02, SOOT, false)        # in the north wall's thickness
+	_slab(x0 - 0.1, x1 + 0.1, top, top + 0.1, z0, z1 + 0.1, DARK, false)
+	_obj("")
+
+
+## The lower flight (v0.4, 4.1): an iron ladder on the node's north wall, 9 rungs of 0.3 from the floor up through the
+## hatch to the hidden landing (F − 2.5); its rails go on 0.9 over the landing to hold on.
 func _ladder_e() -> void:
 	_obj("pass2_ladder")
 	var im := _mat(IRON.lightened(0.15))
 	var z := EZ0 + 0.12
+	var land := ECR + 0.3
 	for sx in [-0.24, 0.24]:
-		b.capsule(Vector3(ELAD_X + sx, FP, z), Vector3(ELAD_X + sx, ECR + 2.1, z), 0.016, im)
-		for yy in [FP + 0.6, ECR - 0.2, ECR + 1.5]:
+		b.capsule(Vector3(ELAD_X + sx, FP, z), Vector3(ELAD_X + sx, land + 0.9, z), 0.016, im)
+		for yy in [FP + 0.6, ECR - 0.2]:
 			b.capsule(Vector3(ELAD_X + sx, yy, z), Vector3(ELAD_X + sx, yy, EZ0), 0.01, im)
-	var rise := (F - FP) / 20.0
-	for k in 20:
+	var rise := (land - FP) / 9.0
+	for k in 9:
 		var y := FP + (k + 1) * rise
-		if y > ECR + 2.1:
-			break
 		b.capsule(Vector3(ELAD_X - 0.24, y, z), Vector3(ELAD_X + 0.24, y, z), 0.012, im)
 	b.capsule(Vector3(ELAD_X - 0.12, FP + 1.32, z + 0.01), Vector3(ELAD_X + 0.08, FP + 1.32, z + 0.01), 0.015, b._mat2(GREASE, 0.15, 0.9))
 	_obj("")
@@ -698,7 +744,7 @@ func _maze_steps() -> void:
 
 ## The first fork's mark on a wall (6.4): a smoothed stone tablet with the sign of the north (a four-pointed star of the
 ## compass rose, its north ray blackened, no letter, no ring) and the arrow beside it. `glyph`: "" — the arrow left
-## undefined (a worn, chiselled patch: the panorama does not fix its direction, the values do — test E, release W);
+## undefined (a worn, chiselled patch: the panorama does not fix its direction, the values do — test W, release E, v0.4);
 ## n / e / s / w — the arrow (up the tablet = north). `n` — the wall's normal (towards the viewer).
 func _first_mark(p: Vector3, r: Vector3, glyph: String) -> void:
 	_obj("pass_mark")
@@ -707,11 +753,12 @@ func _first_mark(p: Vector3, r: Vector3, glyph: String) -> void:
 	var o := p + n * 0.02
 	_north_sign(o + r * -0.12, r, n)
 	if glyph == "":
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 1107
-		for k in 7:
-			var c := Vector2(0.06 + rng.randf_range(-0.05, 0.05), rng.randf_range(-0.07, 0.07))
-			var d := Vector2(rng.randf_range(-1, 1), rng.randf_range(-1, 1)).normalized() * rng.randf_range(0.02, 0.04)
+		# 5.2 (v0.4): strokes that add up to no direction — all of one length, apart (no point where two meet), at
+		# angles spread evenly, scattered on a 3 × 3 grid
+		var angs := [20.0, 140.0, 80.0, 160.0, 50.0, 110.0, 0.0, 130.0, 70.0]
+		for k in 9:
+			var c := Vector2(0.03 + (k % 3) * 0.045, -0.06 + int(k / 3.0) * 0.06)
+			var d := Vector2(cos(deg_to_rad(float(angs[k]))), sin(deg_to_rad(float(angs[k])))) * 0.014
 			_groove(o, r, Vector3.UP, n, c - d, c + d, 0.006, STONE.darkened(0.35))
 	else:
 		_arrow(o + r * 0.07, r, n, glyph)
@@ -876,9 +923,14 @@ func _valve_set() -> void:
 
 const TOWER := Vector3(7.05, -9.5, -53.75)     # the tower's lower landing (П36 behind it), deep under the tower
 
-## The lower landing of the tower (cu_tower_landing, 6.9 end): a round stone floor, the newel stair going up on the
-## left into the dark, a passage straight on and far along it the door of the quiet chamber (a line of light under
-## it); the lantern set down on the landing.
+## The lower landing of the tower (cu_tower_landing, 6.9 end; v0.4, 14.4 — the door must read): a round stone floor,
+## the newel stair winding up on the left, dark; straight on a short passage east and at its end, 4.9 m from the
+## camera and on its axis, the door of the quiet chamber — oak, three iron bands, a ring handle and a lock plate, their
+## highlights the brightest after the lantern's pool. Clara's lantern, set down on the floor ahead, throws its warm
+## pool along the passage to the door's foot. **No light under the door or in its gaps** (14.4: it would say someone
+## is inside). A dim daylight from the tower's windows high above, weaker than the door.
+const TOWER_DOOR := 4.0                        # the door's face, east of the newel (x)
+
 func _tower_landing() -> void:
 	b._room("z11tower")
 	_obj("tower_landing")
@@ -886,39 +938,60 @@ func _tower_landing() -> void:
 	b.cyl(o + Vector3(0, -0.2, 0), 2.0, 0.2, STONE.darkened(0.25), true, 24)
 	for k in 24:                                                                   # the round wall
 		var a := k * TAU / 24.0
-		if a < deg_to_rad(12) or a > deg_to_rad(348):
-			continue                                                               # the passage east
+		if a < deg_to_rad(20) or a > deg_to_rad(340):
+			continue                                                               # the passage east (its mouth clear)
 		var p := o + Vector3(cos(a), 0, sin(a)) * 2.1
-		b.obox(p + Vector3(0, 1.6, 0), Vector3(0.3, 3.2, 0.6), Basis(Vector3.UP, -a), _mat(STONE.darkened(0.35)))
+		b.obox(p + Vector3(0, 1.6, 0), Vector3(0.3, 3.2, 0.6), Basis(Vector3.UP, -a), _mat(STONE.darkened(0.45)))
 	b.cyl(o + Vector3(0, 3.2, 0), 2.3, 0.15, DARK, false, 24)
-	b.cyl(o + Vector3(0, 0, 0), 0.18, 3.2, STONE.darkened(0.15), true, 12)          # the newel
-	for k in 11:                                                                   # the winders going up (north side)
-		var a := deg_to_rad(205 + k * 13.0)
+	b.cyl(o + Vector3(0, 0, 0), 0.18, 3.2, STONE.darkened(0.4), true, 12)           # the newel
+	for k in 11:                     # the winders: from the passage's mouth up round the north side, on the frame's left
+		var a := deg_to_rad(338 - k * 13.0)
 		var y := o.y + (k + 1) * 0.2
 		var c := o + Vector3(cos(a), 0, sin(a)) * 1.0
 		c.y = y - 0.05
-		b.obox(c, Vector3(1.7, 0.1, 0.38), Basis(Vector3.UP, -a), _mat(STONE.darkened(0.05 + 0.03 * (k % 2))))
-	# the passage east and the far door
-	_slab(o.x + 2.0, o.x + 9.0, o.y - 0.2, o.y, o.z - 0.5, o.z + 0.5, FLOOR_C)
-	_slab(o.x + 2.0, o.x + 9.0, o.y, o.y + PH, o.z - 0.5 - WT, o.z - 0.5, STONE.darkened(0.35))
-	_slab(o.x + 2.0, o.x + 9.0, o.y, o.y + PH, o.z + 0.5, o.z + 0.5 + WT, STONE.darkened(0.35))
-	_slab(o.x + 2.0, o.x + 9.0, o.y + PH, o.y + PH + 0.15, o.z - 0.5, o.z + 0.5, DARK)
-	var dz := o.x + 8.9
-	b.box(Vector3(dz, o.y + 1.0, o.z), Vector3(0.06, 1.95, 0.85), Color("#3A2A1E"))
+		b.obox(c, Vector3(1.7, 0.1, 0.38), Basis(Vector3.UP, -a), _mat(STONE.darkened(0.3 + 0.04 * (k % 2))))
+	# the passage east, the door at its end
+	var dx := o.x + TOWER_DOOR
+	_slab(o.x + 1.9, dx + 0.3, o.y - 0.2, o.y, o.z - 0.5, o.z + 0.5, STONE.darkened(0.2))
+	_slab(o.x + 1.9, dx + 0.3, o.y, o.y + 3.3, o.z - 0.5 - WT, o.z - 0.5, STONE.darkened(0.45))
+	_slab(o.x + 1.9, dx + 0.3, o.y, o.y + 3.3, o.z + 0.5, o.z + 0.5 + WT, STONE.darkened(0.45))
+	_slab(o.x + 1.9, dx + 0.3, o.y + PH + 0.2, o.y + PH + 0.35, o.z - 0.5 - WT, o.z + 0.5 + WT, DARK)
+	_slab(o.x + 1.75, o.x + 1.95, o.y + PH + 0.2, o.y + 3.35, o.z - 1.0, o.z + 1.0, STONE.darkened(0.45))   # over the mouth
+	_slab(dx, dx + 0.3, o.y, o.y + PH + 0.2, o.z - 0.5, o.z + 0.5, STONE.darkened(0.45))     # the wall the door is in
+	var face := dx - 0.08
+	b.box(Vector3(dx - 0.04, o.y + 1.0, o.z), Vector3(0.08, 2.0, 0.9), Color("#5A3E28"))         # the leaf, no gap round it
+	for k in 4:                                                                    # its planks
+		b.box(Vector3(face - 0.002, o.y + 1.0, o.z - 0.33 + k * 0.22), Vector3(0.004, 1.96, 0.012), Color("#2E2016"), 0.0, false)
+	b.box(Vector3(dx - 0.02, o.y + 2.06, o.z), Vector3(0.14, 0.12, 1.1), STONE.darkened(0.2), 0.0, false)   # the lintel
+	b.box(Vector3(face + 0.05, o.y + 0.01, o.z), Vector3(0.2, 0.02, 0.95), STONE.darkened(0.3), 0.0, false)   # the sill, unlit
+	var iron: StandardMaterial3D = b._mat2(Color("#7A7470"), 0.18, 1.0, 0.25)                        # bands, ring, plate: catch the lantern
 	for k in 3:
-		b.box(Vector3(dz - 0.035, o.y + 0.4 + k * 0.6, o.z), Vector3(0.02, 0.06, 0.85), IRON)
-	var lt: MeshInstance3D = b.box(Vector3(dz - 0.04, o.y + 0.01, o.z), Vector3(0.02, 0.012, 0.8), DAY, 0.0, false, 1.4)
-	lt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		b.obox(Vector3(face - 0.012, o.y + 0.35 + k * 0.65, o.z), Vector3(0.02, 0.07, 0.86), Basis.IDENTITY, iron)
+		for j in 5:
+			b.obox(Vector3(face - 0.024, o.y + 0.35 + k * 0.65, o.z - 0.36 + j * 0.18), Vector3(0.012, 0.025, 0.025), Basis.IDENTITY, iron)
+	var rc := Vector3(face - 0.04, o.y + 1.0, o.z + 0.28)                         # the ring handle on its boss
+	b.obox(rc + Vector3(0.02, 0.06, 0), Vector3(0.02, 0.06, 0.06), Basis.IDENTITY, iron)
+	for k in 14:
+		var a0 := k * TAU / 14.0
+		var a1 := (k + 1) * TAU / 14.0
+		b.capsule(rc + Vector3(0, sin(a0), cos(a0)) * 0.065, rc + Vector3(0, sin(a1), cos(a1)) * 0.065, 0.009, iron)
+	var kp := Vector3(face - 0.014, o.y + 1.18, o.z + 0.28)                       # the lock plate and its keyhole
+	b.obox(kp, Vector3(0.012, 0.16, 0.09), Basis.IDENTITY, iron)
+	b.obox(kp + Vector3(-0.007, -0.01, 0), Vector3(0.004, 0.05, 0.014), Basis.IDENTITY, _mat(DARK))
 	# П36 behind (the valve's side): a dark doorway at the west
 	_slab(o.x - 2.3, o.x - 2.0, o.y, o.y + PH, o.z - 0.5, o.z + 0.5, DARK, false)
-	# the lantern set down by the newel
-	var lp := o + Vector3(-0.6, 0.0, 0.7)
+	# Clara's lantern set down ahead, its pool on the floor runs to the door
+	var lp := o + Vector3(2.3, 0.0, 0.28)
 	b.cyl(lp, 0.07, 0.03, IRON, false, 10)
 	var gl: MeshInstance3D = b.cyl(lp + Vector3(0, 0.03, 0), 0.055, 0.14, Color("#FFD9A0"), false, 10)
 	gl.material_override = b._mat2(Color("#FFD9A0"), 0.1, 0.5, 2.2)
 	b.cyl(lp + Vector3(0, 0.17, 0), 0.07, 0.04, IRON, false, 10)
-	var l: OmniLight3D = b._omni(lp + Vector3(0, 0.12, 0), LANTERN, 1.6, 6.0, true)
-	l.omni_attenuation = 1.2
+	b.capsule(lp + Vector3(-0.05, 0.21, 0), lp + Vector3(0.05, 0.21, 0), 0.006, _mat(IRON))
+	var l: OmniLight3D = b._omni(lp + Vector3(0, 0.12, 0), LANTERN, 1.5, 3.2, true)
+	l.omni_attenuation = 1.3
+	# the daylight from the tower's windows, high and dim, on the stair's upper turns only
+	var dl: OmniLight3D = b._omni(o + Vector3(0.6, 2.9, -1.2), Color("#B8C4D0"), 0.9, 3.5, false)
+	dl.omni_attenuation = 1.5
 	_obj("")
 
 
@@ -942,7 +1015,7 @@ func _viewpoints() -> void:
 	b.anchor("HS-PASS-CACHE", p, ["VP-PASS-1"], _r_at(VP1, p, 14.0))
 	p = Vector3(WX0 - 0.05, FP + 1.9, SLOT.z)
 	b.anchor("HS-PASS-WIRE", p, ["VP-PASS-1"], _r_at(VP1, p, 12.0))
-	_exit("VP-PASS-1", "VP-BIL-1", Vector3(SX, FP + 2.05, -61.3))         # up the flight (the latch is lower: HS-PASS-P34)
+	_exit("VP-PASS-1", "VP-BIL-1", Vector3(SX, FP + 1.9, -60.9))          # on the trap's lower treads (the latch: HS-PASS-P34)
 	_exit("VP-PASS-1", "VP-CEL-1", Vector3(-13.0, FP + 1.75, -58.0))
 	_exit("VP-PASS-1", "VP-PASS-2", Vector3(-12.2, FP + 1.0, -55.5))
 	# VP-PASS-2 (5.2)
@@ -1094,8 +1167,9 @@ func _closeups() -> void:
 	_cu("cu_pass_valve", vcam, vlook, 56.0, ["z11valve"], "", vl)
 	_cu("cu_pass_valve_dash", vcam, vlook, 56.0, ["z11valve"], "state:mark_dash", vl)
 	var to := TOWER
-	_cu("cu_tower_landing", to + Vector3(-1.2, 1.6, 0.9), to + Vector3(5.0, 1.0, -0.3), 62.0, ["z11tower"], "",
-		{"color": LANTERN, "energy": 0.6, "angle": 60.0, "ambient": 0.25, "pos": to + Vector3(-0.9, 1.4, 0.9), "target": to + Vector3(1.5, 0.8, -0.5)})
+	# 14.4 v0.4: the door on the axis, 4.9 m off, over a third of the frame's height; the stair dark on the left
+	_cu("cu_tower_landing", to + Vector3(-0.9, 1.45, 0.65), to + Vector3(TOWER_DOOR, 1.0, 0.0), 56.0, ["z11tower"], "",
+		{"color": LANTERN, "energy": 0.3, "angle": 8.0, "ambient": 0.16, "pos": to + Vector3(-0.8, 1.4, 0.65), "target": to + Vector3(TOWER_DOOR, 1.05, 0.0)})
 	# П34 from the flight's head (cu_bil_p34): the plank back, the latch's lever with the smear
 	var pb := Vector3(SX, F + 1.0, S_Z1)
 	_cu("cu_bil_p34", pb + Vector3(0.0, -0.35, 0.55), pb + Vector3(0.12, 0.05, 0.0), 72.0, p1, "VP-PASS-1",

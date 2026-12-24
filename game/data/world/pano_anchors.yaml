@@ -1548,9 +1548,9 @@ viewpoints:
         pitch: 17.3
         size_deg: 11.5
       exit:VP-PASS-1>VP-BIL-1:
-        yaw: 188.1
-        pitch: 8.5
-        size_deg: 20.2
+        yaw: 189.2
+        pitch: 6.8
+        size_deg: 22.9
       exit:VP-PASS-1>VP-CEL-1:
         yaw: 270.0
         pitch: 10.3
