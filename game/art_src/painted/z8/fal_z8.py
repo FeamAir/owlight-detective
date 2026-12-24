@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Zone 8 (first artist): new evening panoramas VP-SEC-1, VP-MUS-1 and the eve_* layers. One fal request through the
 queue proxy (dummy key; the proxy puts the real one in), logged as a row of the section «Художник 1» of
-docs/art/zone8-paint-log.md (the second artist has his own section). stdin: JSON payload.
+docs/art/zone8-paint-log.md (the second artist has their own section). stdin: JSON payload.
 argv: MODEL WHAT COST_USD OUTDIR. Images → OUTDIR/00.png … (an existing 00.png: no request).
 Refuses when the section total would pass the ceiling ($10, coordinator 24.12)."""
 import fcntl, json, re, ssl, sys, time, urllib.request

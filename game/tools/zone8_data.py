@@ -743,6 +743,39 @@ def check_graph(d, rep) -> None:
         rep.err("slice_08 end: SEC-02 is in all_of — with ARCH-04 solved it is a bonus (spec 11.2 п. 1)")
 
 
+# The evening of the house (spec 8 4.5, 5.3; spec 9 2.1, 4.4; spec 10 4.4, 11.2 п. 13): the eve_* curtains and halos
+#   are on from the entry of zone 8, through the whole of zone 9 (the same evening, then night — no walking after 23:00)
+#   and off from the morning of zone 10.  States: the flags set at each point of the story.
+EVE_BEFORE = {"ev.EV-ZONE7-ENTER", "gate.GT-P25"}
+EVE_ZONE8 = EVE_BEFORE | {"ev.EV-ZONE8-ENTER", "gate.GT-P26", "gate.GT-P28"}
+EVE_ZONE9 = EVE_ZONE8 | {"ev.EV-ZONE8-END", "ev.EV-ZONE9-ENTER", "ev.EV-LANTERN", "ev.EV-VER-CONF", "ev.EV-NIGHT2-CALL",
+                         "ev.EV-NIGHT2", "ev.EV-ZONE9-END"}
+EVE_ZONE10 = EVE_ZONE9 | {"ev.EV-ZONE10-ENTER"}
+
+
+def evening_faults(patches: dict, layer_ids) -> list[str]:
+    """Each eve_* layer of slice_08 has its world/patches.yaml condition, on in zones 8–9 and off before and after."""
+    from zone10_data import _cond
+    out = []
+    for lid in sorted(str(x) for x in layer_ids if str(x).startswith("eve_")):
+        p = patches.get(lid)
+        if p is None:
+            out.append(f"patches {lid}: no entry in world/patches.yaml — the evening layer is never shown (4.5)")
+            continue
+        w = p.get("when")
+        for name, flags, want in (("before zone 8", EVE_BEFORE, False), ("in zone 8", EVE_ZONE8, True),
+                                  ("in zone 9", EVE_ZONE9, True), ("in zone 10", EVE_ZONE10, False)):
+            if _cond(w, flags) != want:
+                out.append(f"patches {lid}: {'off' if want else 'on'} {name} (spec 8 4.5, spec 9 4.4, spec 10 4.4)")
+    return out
+
+
+def check_evening(d, rep) -> None:
+    ids = [l.get("id") for l in (d.get("slice8") or {}).get("layers") or []]
+    for f in evening_faults(d.get("patches") or {}, ids):
+        rep.err(f)
+
+
 def check(d: dict, rep, check_line=None) -> dict:
     test_vals = d["values"].get("test") or {}
     if not any(k in test_vals for k in ZONE8_PUZZLES):
@@ -753,6 +786,7 @@ def check(d: dict, rep, check_line=None) -> dict:
     check_texts(d, rep)
     check_flow(d, rep)
     check_graph(d, rep)
+    check_evening(d, rep)
     s8 = d.get("slice8") or {}
     if check_line:
         for ln in (s8.get("enter") or {}).get("lines") or []:
