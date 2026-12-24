@@ -187,7 +187,7 @@ func _grate(c: Vector3, w: float, flat: bool, mat: Material) -> void:
 ## A grate over the stair well (G1, G2, П39): `down` — lying across the well at y; raised — standing up against the
 ## west wall of the well, its lower edge at y (the slot it comes out of).
 func _stair_grate(y: float, down: bool) -> void:
-	var mat := b._mat2(IRON.lightened(0.15), 0.5, 0.6)
+	var mat: StandardMaterial3D = b._mat2(IRON.lightened(0.15), 0.5, 0.6)
 	var w := STAIR_R * 2.0 + 0.1
 	if down:
 		_grate(Vector3(STAIR.x, y, STAIR.y), w, true, mat)
@@ -286,7 +286,7 @@ func _partition(landing_side: bool) -> void:
 ## П37 shut (seen from the landing, +z side): oak planks, three iron straps, the ring, the plate with the owl and the
 ## four discs at 1.3, the food hatch 0.25 × 0.2 at 0.9 bolted from outside; no light under it (5.5).
 func _door_closed() -> void:
-	var hide := b.patch_hide_begin(["quiet_door_open"])
+	var hide: Node3D = b.patch_hide_begin(["quiet_door_open"])
 	hide.name = "before_quiet_door_open"
 	_obj("z12_door")
 	var z := PART.y - 0.04
@@ -339,7 +339,7 @@ func _stair() -> void:
 		k += 1
 	_obj("z12_grate_g1")
 	# G1 over the first turn (FL + 2.4): raised now, comes down in zone 13 (lock mode, slice-13-spec 7.3)
-	var g1 := b.patch_hide_begin(["grate_g1_down"])
+	var g1: Node3D = b.patch_hide_begin(["grate_g1_down"])
 	g1.name = "before_grate_g1_down"
 	_stair_grate(G1_Y, false)
 	b.patch_end()
@@ -464,7 +464,7 @@ func _mech_room() -> void:
 	_obj("z12_mech_ceiling")
 	_grate_ceiling()
 	_obj("z12_grate_p39")
-	var p := b.patch_hide_begin(["grate_p39_open"])
+	var p: Node3D = b.patch_hide_begin(["grate_p39_open"])
 	p.name = "before_grate_p39_open"
 	_stair_grate(P39_Y, true)
 	b.patch_end()
@@ -495,7 +495,7 @@ func _cage() -> void:
 		b.box(c + Vector3(0, yy, hz), Vector3(1.2, 0.04, 0.04), IRON, 0.0, false)
 		b.box(c + Vector3(-hx, yy, 0), Vector3(0.04, 0.04, 0.9), IRON, 0.0, false)
 		b.box(c + Vector3(hx, yy, 0), Vector3(0.04, 0.04, 0.9), IRON, 0.0, false)
-	var bm := b._mat2(BRASS, 0.35, 0.8, 0.05)
+	var bm: StandardMaterial3D = b._mat2(BRASS, 0.35, 0.8, 0.05)
 	for k in 4:                                           # wheels inside
 		var wm: MeshInstance3D = b.disc(c + Vector3(-0.35 + k * 0.23, 0.5 + 0.12 * (k % 2), 0), 0.12 + 0.04 * (k % 2), 0.025, 0.0, BRASS)
 		wm.material_override = bm
@@ -534,7 +534,7 @@ func _frame() -> void:
 	var x := TX1 - 0.05
 	b.box(Vector3(x - 0.04, FM + 1.0, -53.85), Vector3(0.08, 1.8, 2.7), OAK.darkened(0.2))
 	b.cyl(Vector3(9.1, FM, -55.1), 0.06, 1.6, IRON, true, 10)
-	var bm := b._mat2(BRASS, 0.35, 0.8, 0.05)
+	var bm: StandardMaterial3D = b._mat2(BRASS, 0.35, 0.8, 0.05)
 	for k in 4:
 		var z := -54.9 + k * 0.6
 		if k == 2:
@@ -570,7 +570,7 @@ func _panel() -> void:
 			w.rotation_degrees = Vector3(90, 0, 0)
 	for k in 3:                                           # the links (thin rods behind the glass)
 		b.obox(Vector3(7.2 + k * 0.55, FM + 1.0, z + 0.065), Vector3(0.6, 0.012, 0.01), Basis(Vector3.BACK, 0.25 * (k - 1)), _mat(IRON))
-	var gl := b.box(Vector3(7.75, FM + 1.3, z + 0.1), Vector3(2.6, 1.2, 0.01), GLASS, 0.0, false)
+	var gl: MeshInstance3D = b.box(Vector3(7.75, FM + 1.3, z + 0.1), Vector3(2.6, 1.2, 0.01), GLASS, 0.0, false)
 	gl.material_override = b._mat2(GLASS, 0.1, 0.9, 0.0, 0.18)
 
 
@@ -601,7 +601,7 @@ func _keys() -> void:
 
 ## The grated ceiling (MECH_TOP) the bells hang above; the well of the stair left open.
 func _grate_ceiling() -> void:
-	var mat := b._mat2(IRON, 0.6, 0.5)
+	var mat: StandardMaterial3D = b._mat2(IRON, 0.6, 0.5)
 	var x := TX0
 	while x <= TX1:
 		b.obox(Vector3(x, MECH_TOP, (TZ0 + TZ1) * 0.5), Vector3(0.04, 0.05, TZ1 - TZ0), Basis.IDENTITY, mat)
@@ -653,7 +653,7 @@ func _vestibule() -> void:
 		b.box(Vector3(TX1 - 0.08, F + 0.35 + k * 0.75, -54.6), Vector3(0.012, 0.06, 0.96), IRON, 0.0, false)
 	b.box(Vector3(TX1 - 0.09, F + 1.05, -54.2), Vector3(0.05, 0.05, 0.2), IRON, 0.0, false)          # the bolt
 	_obj("z12_grate_g2")
-	var g := b.patch_hide_begin(["grate_g2_down"])
+	var g: Node3D = b.patch_hide_begin(["grate_g2_down"])
 	g.name = "before_grate_g2_down"
 	_stair_grate(G2_Y, false)
 	b.patch_end()

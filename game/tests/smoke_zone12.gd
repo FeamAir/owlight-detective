@@ -237,6 +237,8 @@ func _tap_board(scr: Node, pos: Vector2) -> void:
 ## after «Приложить», the picker offers the matching ones; hard: everything found, a wrong pick — «Не то».
 func _sources(scr: Node, pz: String) -> void:
 	var srcs: Array = scr.src_keys().filter(func(k: String) -> bool: return scr.src_owned(k) != "")
+	if srcs.is_empty():
+		return                                      # the source not found in this run (the cutting of zone 2 unread)
 	if _lvl == "easy":
 		_expect(srcs.all(func(id: String) -> bool: return scr.src_shown(id)) and not scr.src_attach_offered(),
 			"%s easy: the sources beside it at once" % pz)
