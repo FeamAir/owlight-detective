@@ -23,9 +23,33 @@ m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
 m[:, JAMB:] = 0
 n_, lb_, st_, _ = cv2.connectedComponentsWithStats(m)
 m = np.isin(lb_, [i for i in range(1, n_) if st_[i, 4] > 200]).astype(np.uint8)
-L = A.mean(2)
-s = np.clip(L / np.median(L[m > 0]), 0.45, 1.35)
-s = cv2.GaussianBlur(s, (0, 0), 1.2)
+# an uneven outline: the blockout's ellipsoids pushed in and out by low-frequency noise
+wob = cv2.GaussianBlur(rng.standard_normal((H, W)).astype(np.float32), (0, 0), 3.5)
+wob /= wob.std() + 1e-6
+dist = cv2.distanceTransform(m, cv2.DIST_L2, 3) - cv2.distanceTransform(1 - m, cv2.DIST_L2, 3)
+m = (dist + 1.3 * wob > 0).astype(np.uint8)
+m[:, JAMB:] = 0
+# a dome per loaf: height from the ellipse of the loaf, light from the upper left and the front
+yy0, xx0 = np.mgrid[0:H, 0:W].astype(np.float32)
+s = np.ones((H, W), np.float32)
+n_, lb_, st_, cen_ = cv2.connectedComponentsWithStats(m)
+for i in range(1, n_):
+    x0, y0, w0, h0 = st_[i, :4]
+    cx, cy = x0 + w0 / 2.0, y0 + h0 * 0.58            # the foot is flatter: the crown sits high
+    ax, ay = w0 / 2.0 + 1, h0 * 0.62 + 1
+    u, v = (xx0 - cx) / ax, (yy0 - cy) / ay
+    r2 = np.clip(u * u + v * v, 0, 1)
+    z = np.sqrt(1 - r2)
+    nx, ny, nz = u, v * 1.3, z + 0.35
+    nn = np.sqrt(nx * nx + ny * ny + nz * nz)
+    lx, ly, lz = -0.45, -0.75, 0.5
+    dif = np.clip((nx * lx + ny * ly + nz * lz) / nn / np.sqrt(lx * lx + ly * ly + lz * lz), 0, 1)
+    sh_i = 0.38 + 0.95 * dif ** 1.2                    # shaded foot, lit crown
+    sh_i *= 1 - 0.45 * np.clip((v - 0.35) / 0.65, 0, 1)    # the underside turns away into the shelf's shadow
+    rim = np.exp(-((np.sqrt(r2) - 0.86) ** 2) / 0.006) * np.clip(-v - 0.1, 0, 1)   # light caught on the upper edge
+    sh_i += 0.55 * rim
+    s = np.where(lb_ == i, sh_i, s)
+s = cv2.GaussianBlur(s, (0, 0), 0.7)
 # crust: golden brown, darker and redder at the base, flour dust on top, fine crackle
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 def noise(sig, k=1.0):
@@ -54,19 +78,24 @@ crust *= (1 + 0.05 * n1)[..., None]
 loaf = crust * s[..., None] * 0.52                                            # the pantry's dim light
 # soft edge, contact shadow on the shelf
 me = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 0.8)[..., None]
-sh = cv2.GaussianBlur(np.roll(m, 3, 0).astype(np.float32), (0, 0), 4)
+foot = cv2.erode(np.roll(m, 2, 0), np.ones((1, 5), np.uint8)).astype(np.float32)
+sh = 0.75 * cv2.GaussianBlur(foot, (0, 0), 1.6) + 0.35 * cv2.GaussianBlur(np.roll(m, 4, 0).astype(np.float32), (0, 0), 5)
 sh[:, JAMB:] = 0
-base_sh = P * (1 - 0.5 * np.clip(sh, 0, 1))[..., None]
+base_sh = P * (1 - np.clip(sh, 0, 0.8))[..., None]
 with_bread = base_sh * (1 - me) + loaf * me
 # the morning: the bread gone, crumbs on the shelf where it lay
 crumbs = P.copy()
 for i in range(1, lab_n):
     ys_, xs_ = np.nonzero(lab == i)
-    fy = ys_.max() - 3
-    for _ in range(9):
-        x = int(rng.uniform(xs_.min() + 4, xs_.max() - 4)); y = int(fy + rng.uniform(-3, 2))
-        if 0 <= y < H and x < JAMB:
-            crumbs[y, x] = crumbs[y, x] * 0.4 + np.float32([58, 40, 24]) * 0.6
+    fy = ys_.max() - 2
+    for _ in range(7):
+        x = int(rng.uniform(xs_.min() + 4, xs_.max() - 4)); y = int(fy + rng.uniform(-3, 1))
+        if not (0 <= y < H - 1 and x < JAMB - 1):
+            continue
+        col = np.float32([62, 40, 22]) if rng.random() < 0.6 else np.float32([64, 54, 40])   # crust / crumb
+        a = rng.uniform(0.2, 0.35)                      # dim: barely above the shelf
+        for dy, dx in [(0, 0)] + [(int(rng.integers(0, 2)), int(rng.integers(-1, 2)))][: int(rng.integers(0, 2))]:
+            crumbs[y + dy, x + dx] = crumbs[y + dy, x + dx] * (1 - a) + col * a
 cu2 = cu.copy(); cu2[FY:FY + H, FX:FX + W] = with_bread
 Image.fromarray(np.clip(cu2, 0, 255).astype(np.uint8)).save(out_cu, quality=92)
 # the layer covers its alpha; outside the bread it is the painted close-up as it stands
