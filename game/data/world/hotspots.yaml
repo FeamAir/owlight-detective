@@ -316,6 +316,12 @@ hotspots:
     action:
       kind: line
       line: DLG-CORR-002
+      states:
+      # zone 8 evening (slice-08-texts 2): the curtain is drawn — the same condition as the eve_* layers
+      #   (world/patches.yaml; data_build checks they match)
+      - when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }
+        kind: line
+        line: DLG-CORR-002-EVE
     on_first: {question: Q-TOWER}
   - id: HS-STUDY-MIDNIGHT
     vp: VP-STUDY-1

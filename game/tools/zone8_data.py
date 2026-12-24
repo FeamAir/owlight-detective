@@ -770,9 +770,35 @@ def evening_faults(patches: dict, layer_ids) -> list[str]:
     return out
 
 
+# evening lines that go with the drawn curtains: hotspot → the line of its evening state (slice-08-texts 2)
+EVE_LINES = {"HS-CORR-WINDOW": "DLG-CORR-002-EVE"}
+
+
+def evening_line_faults(hotspots: dict, patches: dict) -> list[str]:
+    """Each evening line is shown on exactly the eve_* layers' condition: on in zones 8–9, off before and after."""
+    from zone10_data import _cond
+    out = []
+    eve = [p.get("when") for k, p in patches.items() if str(k).startswith("eve_")]
+    for hid, line in EVE_LINES.items():
+        sts = [s for s in ((hotspots.get(hid) or {}).get("action") or {}).get("states") or [] if s.get("line") == line]
+        if len(sts) != 1:
+            out.append(f"hotspots {hid}: {len(sts)} states with {line} (must be 1, slice-08-texts 2)")
+            continue
+        w = sts[0].get("when")
+        if eve and w != eve[0]:
+            out.append(f"hotspots {hid} {line}: when {w} ≠ the eve_* layers' {eve[0]} (world/patches.yaml)")
+        for name, flags, want in (("before zone 8", EVE_BEFORE, False), ("in zone 8", EVE_ZONE8, True),
+                                  ("in zone 9", EVE_ZONE9, True), ("in zone 10", EVE_ZONE10, False)):
+            if _cond(w, flags) != want:
+                out.append(f"hotspots {hid} {line}: {'off' if want else 'on'} {name} (the curtain, 4.5)")
+    return out
+
+
 def check_evening(d, rep) -> None:
     ids = [l.get("id") for l in (d.get("slice8") or {}).get("layers") or []]
     for f in evening_faults(d.get("patches") or {}, ids):
+        rep.err(f)
+    for f in evening_line_faults(d.get("hotspots") or {}, d.get("patches") or {}):
         rep.err(f)
 
 
