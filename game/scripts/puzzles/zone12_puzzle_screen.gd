@@ -32,7 +32,7 @@ const STONE12 := Color(0.5, 0.47, 0.42)
 const BELL_COL := {"red": Color(0.66, 0.2, 0.16), "yellow": Color(0.85, 0.69, 0.25), "green": Color(0.29, 0.48, 0.23),
 	"blue": Color(0.23, 0.35, 0.6), "white": Color(0.91, 0.89, 0.85)}
 
-var _sel := 0                       # quiet_wall: the socket being written
+var _sock := 0                       # quiet_wall: the socket being written
 
 
 func sources_table() -> Dictionary:
@@ -291,7 +291,7 @@ func _draw_quiet_door() -> void:
 # ============================================================ QUIET-02 «Записки на стене» (6.3)
 
 func select_socket(i: int) -> void:
-	_sel = i
+	_sock = i
 	_refresh()
 
 
@@ -318,9 +318,9 @@ func _side_quiet_wall() -> void:
 		var ii: int = i
 		var cur: Array = s[i]
 		var txt := "%d. %s %s" % [i + 1, _sign_name(str(cur[0])), ACT_SIGN.get(str(cur[1]), "…")]
-		side.add_child(_btn(txt, i == _sel, func() -> void: select_socket(ii), 420))
-	var cs: Array = s[_sel] if _sel < s.size() else ["owl", ""]
-	var si: int = _sel
+		side.add_child(_btn(txt, i == _sock, func() -> void: select_socket(ii), 420))
+	var cs: Array = s[_sock] if _sock < s.size() else ["owl", ""]
+	var si: int = _sock
 	side.add_child(_row([_btn("◀", false, func() -> void: set_socket(si, _cycle(str(cs[0]), -1), str(cs[1])), 90),
 		_row_label(_sign_name(str(cs[0]))),
 		_btn("▶", false, func() -> void: set_socket(si, _cycle(str(cs[0]), 1), str(cs[1])), 90)]))

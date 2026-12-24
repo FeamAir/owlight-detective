@@ -67,7 +67,7 @@ static func quiet02_decode(lines: Array) -> Dictionary:
 			return {"ok": true, "actions": acts, "confirmed": conf, "ignored": ign}
 		if ln["x"]:
 			var nxt: Dictionary = L[i + 1] if i + 1 < L.size() else {}
-			var confirmed := not nxt.is_empty() and int(nxt["l"]) == 11 and int(nxt["r"]) == 11 and not nxt["x"]
+			var confirmed: bool = not nxt.is_empty() and int(nxt["l"]) == 11 and int(nxt["r"]) == 11 and not nxt["x"]
 			var sg := last if int(ln["l"]) == 11 else sign_of(int(ln["l"]))
 			if confirmed:
 				if sg == "" or not RIGHT.has(int(ln["r"])):
@@ -100,7 +100,7 @@ static func quiet02_check(data: GameData, level: String, sockets: Array) -> Dict
 	var ans := quiet02_answer(data, level)
 	var right: Array = []
 	for i in ans.size():
-		var ok := i < sockets.size() and typeof(sockets[i]) == TYPE_ARRAY and sockets[i].size() == 2 \
+		var ok: bool = i < sockets.size() and typeof(sockets[i]) == TYPE_ARRAY and sockets[i].size() == 2 \
 			and str(sockets[i][0]) == str(ans[i][0]) and str(sockets[i][1]) == str(ans[i][1])
 		right.append(ok)
 	return {"ok": sockets.size() == ans.size() and not right.has(false), "right": right}

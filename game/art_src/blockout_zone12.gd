@@ -692,7 +692,9 @@ func _viewpoints() -> void:
 	b.anchor("HS-TOW-HATCH", p, ["VP-TOW-LANDING"], _r_at(VP_LAND, p, 9.0))
 	_exit("VP-TOW-LANDING", "VP-QUIET-1", Vector3(DOOR.x + 0.2, FL + 0.4, PART.y + 0.3))
 	_exit("VP-TOW-LANDING", "VP-MECH-1", Vector3(STAIR.x, FL + 1.4, STAIR.y))
-	_exit("VP-TOW-LANDING", "VP-PASS-2", Vector3(7.75, FL + 1.0, -49.5))
+	# the mark at the corridor's mouth (z −51.7): further along it zone 11's maze-step walls (x 7.35…7.85, from z −51.5,
+	# down to FL + 0.6) stand in the corridor of spec 4.1 — a question for the LD / programmer 2 (report)
+	_exit("VP-TOW-LANDING", "VP-PASS-2", Vector3(7.75, FL + 1.1, -51.7))
 	# the chamber (5.2)
 	p = Vector3(TX0 + 0.02, FL + 1.35, -54.6)
 	b.anchor("HS-QUIET-WALL", p, ["VP-QUIET-1"], _r_at(VP_QUIET, p, 30.0))

@@ -422,7 +422,7 @@ func _zone12(lvl: String) -> void:
 	await _shot("p39_open")
 	await _close_all(ex)
 	await _tap_hs(ex, "HS-MECH-GRATE")
-	var card := await _p39_card(ex)
+	var card: Node = await _p39_card(ex)
 	_expect(card != null, "the window «Всё ли собрано?»")
 	if card != null and lvl == "hard":
 		_press(card, _g.t("UI-P39-CHECK-06"))         # «Ещё не сейчас»
