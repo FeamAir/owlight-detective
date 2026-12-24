@@ -65,6 +65,9 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
   - { id: NPC-GAL-MARTHA-BELL, vp: VP-GAL-1, target: { yaw: 156.5, pitch: -7.9, size_deg: 19.1 },
       note: "martha_gal_bell — у лестницы с колокольчиком, только конец зоны 7 (как martha_gal)" }
 
+  # --- зона 12 (slice-12-spec 5.2, 7.1): Тарн в Тихой камере на лавке у восточной стены (9,0; −54,6), 1,35 м, сидит
+  - { id: NPC-QUIET-TARN, vp: VP-QUIET-1, target: { yaw: 180, pitch: -18, size_deg: 22 },
+      note: "fig_tarn_weak, сидя, азимут ~90° (heading 270); после сцены EV-TARN-FOUND до конца зоны" }
 npcs:
   - id: MARTHA
     speaker: MARTHA
@@ -203,6 +206,14 @@ npcs:
       - { id: cord_liv5, anchor: NPC-LIV-CORD, dialog: LIVCORD, when: ev.EV-ZONE5-ENTER }
       - { id: cord_liv, anchor: NPC-LIV-CORD, dialog: LIVCORD,
           when: { all: [ ev.EV-AFTER-SUPPER, { not: { all: [ solved.PZ-CASE-02, solved.PZ-MAZE-01 ] } } ] } }
+    priority: 0
+
+  # --- зона 12 (slice-12-spec 7.1): Тарн в Тихой камере — после сцены, дверь открыта; темы TARN12.*
+  - id: TARN
+    speaker: TARN
+    figure: fig_tarn
+    placements:
+      - { id: quiet12, anchor: NPC-QUIET-TARN, dialog: TARN12, when: ev.EV-TARN-FOUND }
     priority: 0
 
 dialogs:
@@ -617,6 +628,27 @@ dialogs:
     intro: [DLG-SUPPER2-001, DLG-SUPPER2-002, DLG-SUPPER2-003]
     farewell: { label: ui.next, lines: [], on_end: { event: EV-SUPPER2 } }
 
+  # --- зона 12 (slice-12-spec 7.1; тексты 4): темы Тарна после сцены. TARN12.hint — три взаимоисключающих варианта
+  #   по состоянию (сверху вниз: после боя, «замок» прочитан и не взведён, иначе), только Л и Н; на С после боя —
+  #   разовая реплика DLG-TARN12-022 при первом касании (greet_once)
+  - id: TARN12
+    participants: [TARN, CLARA]
+    intro: []
+    greet_once: { when: [ev.EV-BELLS, difficulty.hard], lines: [DLG-TARN12-022] }
+    topics:
+      - { id: TARN12.felix, label: topic.tarn12.felix,
+          lines: [DLG-TARN12-001, DLG-TARN12-002, DLG-TARN12-003, DLG-TARN12-004, DLG-TARN12-005, DLG-TARN12-006] }
+      - { id: TARN12.path, label: topic.tarn12.path, lines: [DLG-TARN12-010, DLG-TARN12-011, DLG-TARN12-012] }
+      - { id: TARN12.hint.bells, label: topic.tarn12.hint, when: [ev.EV-BELLS, {not_flag: difficulty.hard}],
+          lines: [DLG-TARN12-022] }
+      - { id: TARN12.hint.lock, label: topic.tarn12.hint,
+          when: [has_clue.CL-LOCK-MODE, {not_flag: has_clue.CL-LOCK-SET}, {not_flag: ev.EV-BELLS}, {not_flag: difficulty.hard}],
+          lines: [DLG-TARN12-021] }
+      - { id: TARN12.hint, label: topic.tarn12.hint,
+          when: [{any: [{not_flag: has_clue.CL-LOCK-MODE}, has_clue.CL-LOCK-SET]}, {not_flag: ev.EV-BELLS}, {not_flag: difficulty.hard}],
+          lines: [DLG-TARN12-020] }
+    farewell: { label: topic.veronica.bye, lines: [] }
+
 voice_only:                            # зона 2: Юлиан — только голос за приоткрытой дверью бильярдной (spec 6.2)
   - { npc: JULIAN, hotspot: HS-DIN-BILLIARDDOOR, lines_cycle: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C],
       # v2.0 (spec 5.11 v2): on hard, after the first touch, the theory through the door (dialog BILJDOOR)
@@ -636,3 +668,4 @@ events:   # engine: v1.4 — события разговоров (флаги ev.
   - { id: EV-SUPPER2, by: SUPPER2.farewell }            # зона 7: «Ужинать» → карточка бонусов / «Конец зоны 7»
   - { id: EV-NIGHT2, by: END9.farewell }                # зона 9: «Гашу лампы» → карточка бонуса / «Ночь 2» / конец
   - { id: EV-Z10-SIT, by: END10.farewell }              # зона 10: «Садитесь» → мысль Клары → карточка необязательного / конец
+

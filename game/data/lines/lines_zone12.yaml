@@ -1,0 +1,1107 @@
+# Реплики зоны 12 «Башня: Тихая камера и механизм». GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-12-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-Z12-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Дверь. А внизу — окошко, как для миски.
+    text_en: A door. And low down — a hatch, the size of a bowl.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z12-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Засов на окошке — снаружи. Отсюда кто-то подавал еду.
+    text_en: The hatch bolts from the outside. Someone has been passing food in from here.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z12-003
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На плите — сова. Вокруг — диски со знаками.
+    text_en: An owl on the plate. Around it — discs with signs.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z12-004
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Винтовая лестница — наверх, в темноту.
+    text_en: A spiral stair — going up, into the dark.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TOW-010
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Та же сова. Тот же клюв — только смотрит на меня.
+    text_en: The same owl. The same beak — only it's looking at me.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-001
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Я знал, что ты её сбережёшь. Ты и тогда смотрела внимательнее всех.
+    text_en: I knew you'd keep her safe. Even then you looked more carefully than anyone.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-020
+    speaker_id: CLARA
+    emotion: surprised
+    style: speech
+    status: approved
+    text_ru: Господин Тарн… Я ищу вас с самого приезда.
+    text_en: Mr Tarn… I've been looking for you since the day I arrived.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-021
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Вот, пейте. В кувшине у двери ещё осталась вода.
+    text_en: Here, drink. There's still some water in the jug by the door.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-022
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Спасибо. До двери я сегодня уже не дохожу.
+    text_en: Thank you. I can't manage as far as the door today.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-010
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Перья. Сколько ты собрала?
+    text_en: The feathers. How many have you gathered?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-011
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Шесть. И печатку из часовни.
+    text_en: Six. And the seal from the chapel.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-012
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Тогда возьми и мою.
+    text_en: Then take mine as well.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-013
+    speaker_id: TARN
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Наверху наши метки должны встать рядом. Я тридцать лет не решался.
+    text_en: Up above, our marks must stand side by side. For thirty years I didn't dare.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-014
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Башня отзовётся только на свой час. Час, когда я нашёл тебя на ярмарке.
+    text_en: The tower will answer only to its own hour. The hour I found you at the fair.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-015
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Я не помню, который был час.
+    text_en: I don't remember what time it was.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-016
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Зато я сохранил газету. Она в моей папке.
+    text_en: But I kept the newspaper. It's in my folder.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-015-H
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Вспомнишь. Ты умеешь смотреть.
+    text_en: You'll remember. You know how to look.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-018
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Механизм наверху умеет запирать лестницу. Переведи его в "замок" — прежде чем подниматься.
+    text_en: The mechanism up there can lock the stairs. Put it into 'lock' — before you go up.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-017
+    speaker_id: TARN
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: А как запереть лестницу — на стене. Я писал так, чтобы он не понял.
+    text_en: And how to lock the stairs — that's on the wall. I wrote it so that he wouldn't understand.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-023
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Идёмте отсюда. Я выведу вас ходами в дом.
+    text_en: Let's get you out of here. I'll take you back to the house through the passages.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-024
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Мне не дойти — ни ходами, ни по лестнице. Я подожду здесь. Только дверь не закрывай.
+    text_en: I'd never make it — not through the passages, not up the stairs. I'll wait here. Just don't close the door.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-025
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Не закрою. И вернусь за вами.
+    text_en: I won't. And I'll come back for you.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-026
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Знаю. Ступай, Клара.
+    text_en: I know. Go on, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-030
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Хлеб тот же, что в тайнике. Та же краюха.
+    text_en: The same bread as in the cache. The same loaf.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-031
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Огарок. Воск — как у лесенки в ходах.
+    text_en: A candle stub. The same wax as by the ladder in the passages.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-041
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Циферблаты углём, у каждого две стрелки. Строка за строкой.
+    text_en: Clock faces in charcoal, two hands on each. Line after line.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тарн зачёркивал строки. А какие-то потом повторял — и ставил галочку.
+    text_en: Tarn crossed lines out. And some he repeated afterwards — and put a tick.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-QUIET-042
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Записано. Что и чем — по порядку Тарна.
+    text_en: Written down. What to move, and how — in Tarn's order.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-001
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Комната механизма. Клеть, щит на стене — а над решёткой колокола.
+    text_en: The mechanism room. The cage, a panel on the wall — and above the grating, the bells.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Всё стоит. Пустить можно — но зачем? Может, ответ за дверью внизу.
+    text_en: Everything's still. I could start it — but why? Perhaps the answer is behind the door below.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-060
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Решётка над лестницей. Заперта.
+    text_en: A grille over the stairs. Locked.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Вал снизу — из котельной. Муфты, храповики. И одно гнездо пустое.
+    text_en: The shaft from below — from the boiler room. Couplings, ratchets. And one empty socket.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-012
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На валу стрелки не видно — всё в смазке.
+    text_en: No arrow to be seen on the shaft — it's all under grease.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-011
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Пошло. Стрелки на циферблате дрогнули.
+    text_en: It's moving. The hands on the clock face gave a twitch.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-020
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Рычаг под колесом колоколов. Рукой не дотянуться.
+    text_en: A lever under the bell wheel. Out of reach.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-021
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Шест из лодочного сарая пригодился и здесь.
+    text_en: The pole from the boathouse comes in handy here too.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-040
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Стрелки не сдвинуть. Механизм стоит.
+    text_en: The hands won't budge. The mechanism isn't running.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-041
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Стрелки ходят. Но на какой час их ставить?
+    text_en: The hands move. But what hour should they be set to?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-042
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Установочный циферблат. Его стрелки ходят вместе с большими.
+    text_en: The setting dial. Its hands move with the big ones.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-043
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Гнездо пустое — установочного циферблата нет. Остаётся большой, с изнанки.
+    text_en: The socket's empty — the setting dial is missing. That leaves the big one, from behind.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-044
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Часы на часе ярмарки. Бой взведён.
+    text_en: The clock stands at the hour of the fair. The strike is wound.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-034
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Щит не отвечает, пока механизм стоит.
+    text_en: The panel's dead while the mechanism stands still.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-033
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Рычаги не идут. Режим держит что-то ещё — повыше.
+    text_en: The levers won't go. Something else holds the mode — higher up.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-030
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Рычаги, колёса, тяги. В каком порядке их трогать?
+    text_en: Levers, wheels, linkages. In what order do I touch them?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-031
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Рычаги и колёса со знаками. За стеклом — тяги.
+    text_en: Levers and wheels with signs. Behind the glass — linkages.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-032
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Взведено. Нижний пролёт закроется за тем, кто пойдёт вниз.
+    text_en: It's set. The lower flight will close behind whoever goes down.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-050
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Сначала — замок на лестницу. Тарн просил.
+    text_en: The lock on the stairs first. Tarn asked me to.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-052
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Рукояти не поддаются. Бой не взведён.
+    text_en: The handles won't move. The strike isn't wound.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-051
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Рукояти в ряд. От каждой — проволока вверх, к колоколу.
+    text_en: A row of handles. From each one, a wire runs up to a bell.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MECH-051-H
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Рукояти в ряд. Проволоки уходят в короб — не видно, какая куда.
+    text_en: A row of handles. The wires vanish into a casing — no telling which goes where.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-001
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Кто вас запер?
+    text_en: Who locked you in?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-002
+    speaker_id: TARN
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Тот, кто кормил. Каждую ночь — хлеб в окошко, и ни слова.
+    text_en: The one who fed me. Every night — bread through the hatch, and not a word.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: А огарок?
+    text_en: And the candle stub?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-004
+    speaker_id: TARN
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Огарок подал он же. Видно, пожалел.
+    text_en: He passed that in too. Took pity, I suppose.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-005
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Кто он?
+    text_en: Who is he?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-006
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Ты и сама знаешь. Докажи — а не повтори за мной.
+    text_en: You know already. Prove it — don't just repeat it after me.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Зачем перья, господин Тарн? Можно было просто написать.
+    text_en: Why the feathers, Mr Tarn? You could simply have written.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-011
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Написанное крадут. А путь надо пройти самой.
+    text_en: What's written gets stolen. A path has to be walked yourself.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-012
+    speaker_id: TARN
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Перья — по всему дому, где я жил. Наверху они станут крыльями.
+    text_en: Feathers all through the house where I lived. Up above, they'll become wings.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-020
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Механизм — наверху, по винтовой лестнице. Записки — здесь, на стене.
+    text_en: The mechanism's up the spiral stairs. The notes are here, on the wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-021
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Сначала замок. Потом пусть башня отзовётся.
+    text_en: The lock first. Then let the tower answer.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-TARN12-022
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Слышал. Иди наверх, Клара. Я подожду.
+    text_en: I heard. Go on up, Clara. I'll wait.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z12-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Колокола слышно на весь дом. Теперь все знают, что башня открыта.
+    text_en: The bells carry through the whole house. Now everyone knows the tower is open.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z12-011
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Решётка над лестницей поднялась. Путь наверх открыт.
+    text_en: The grille over the stairs has lifted. The way up is open.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z12-OPEN-A
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Ещё минуту. Потом — наверх.
+    text_en: One more minute. Then — up.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z12-OPEN-H
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Не сейчас.
+    text_en: Not now.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-QUIET-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Донце смотрит вниз. Дверь — на меня. Лево и право меняются местами.
+    text_en: The base faces down. The door faces me. Left and right swap places.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-QUIET-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тарн зачёркивал, когда сомневался. И повторял, когда был уверен.
+    text_en: Tarn crossed out when he was unsure. And repeated when he was certain.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MECH-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Каждая лишняя шестерня поворачивает вал наоборот. Храповик говорит, нужен ли поворот.
+    text_en: Every extra gear turns the shaft the other way. The ratchet says whether a turn is needed.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MECH-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Рычаг поставили высоко, чтобы не тронули случайно. Шест — не случайность.
+    text_en: The lever was set high so nobody would knock it by chance. A pole is no chance.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MECH-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Башенный циферблат не знает, утро сейчас или вечер.
+    text_en: A tower clock face can't tell morning from evening.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MECH-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тарн написал, что сделать. Тяги решают, в каком порядке.
+    text_en: Tarn wrote what to do. The linkages decide in what order.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-MECH-05
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Мелодия та же, что в холле. Колокола просто громче.
+    text_en: The same tune as in the hall. The bells are just louder.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-QUIET01-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Этот диск не щёлкнул.
+    text_en: That disc didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-QUIET01-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кольцо не поворачивается.
+    text_en: The ring won't turn.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-QUIET02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Эта строка читается иначе.
+    text_en: That line reads differently.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-QUIET02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Записка так не читается.
+    text_en: The notes don't read that way.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MECH01-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не сцепилось. Эта ступень не такая.
+    text_en: It didn't catch. This stage isn't right.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MECH01-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Вал дёрнулся и встал.
+    text_en: The shaft jerked and stopped.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MECH04-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Стрелки стоят не там.
+    text_en: The hands aren't in the right place.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MECH04-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Бой не взводится.
+    text_en: The strike won't wind.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MECH03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тяга потянула лишний рычаг. Назад он не идёт — только "Сброс".
+    text_en: The linkage pulled the wrong lever. It won't go back — only 'Reset'.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MECH03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Щит не взводится. Всё — в начало.
+    text_en: The panel won't set. Everything back to the start.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MECH05-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не та нота.
+    text_en: Wrong note.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-MECH05-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Колокола сбились.
+    text_en: The bells fall out of tune.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-QUIET01-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Я эту сову знаю с детства. И снизу тоже.
+    text_en: I've known this owl since I was a child. From underneath, too.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-QUIET01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Замок — под мою сову. Он задумал это ещё тогда, на ярмарке?
+    text_en: A lock made for my owl. Did he plan this even then, at the fair?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-QUIET01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Донце смотрит в пол, а дверь — на меня. Лево и право меняются, Клара.
+    text_en: The base faces the floor, the door faces me. Left and right swap, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-QUIET02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Зачёркнутое — не всегда отменённое. Тарн просто сомневался вслух.
+    text_en: Crossed out isn't always cancelled. Tarn was just doubting out loud.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-QUIET02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Из окошка эту стену видно наискось. Видно — и всё равно не прочесть.
+    text_en: From the hatch you see this wall at a slant. You can see it — and still not read it.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-QUIET02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я выбросила нужное вместе с лишним. Галочка стояла не для красоты.
+    text_en: I threw out what mattered along with the rest. That tick wasn't there for decoration.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH01-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Ни одной лишней шестерни. Механик из меня вышел бы неплохой. Ну, сносный.
+    text_en: Not one gear too many. I'd have made a decent mechanic. Well, a passable one.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Пар из котельной дошёл до самой башни. Весь дом — один механизм.
+    text_en: The steam from the boiler room has reached the tower itself. The whole house is one machine.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Колесо подбирают не по расстоянию, а по полусумме. Это же выбито на станине.
+    text_en: You choose the wheel by the half-sum, not the distance. It's cut right into the frame.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Крюк за кольцо — и рычаг пошёл.
+    text_en: Hook through the ring — and the lever gives.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Высоко поставлен. Чтобы режим не сбили случайным плечом.
+    text_en: Set up high. So no stray shoulder could knock the mode.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH04-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Час ярмарки. Башня помнит его лучше меня.
+    text_en: The hour of the fair. The tower remembers it better than I do.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тот самый вечер. Я сидела у павильона, а он спросил, на что я смотрю.
+    text_en: That very evening. I was sitting by the pavilion, and he asked me what I was looking at.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Вечерний час на круглом циферблате — тот же, что утренний. Запомню.
+    text_en: On a round clock face, an evening hour looks just like a morning one. I'll remember.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH03-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Сначала стопор, потом рычаг. И ни одного "Сброса".
+    text_en: The stop first, then the lever. And not a single 'Reset'.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тарн писал по памяти, в темноте. Про тяги он просто забыл.
+    text_en: Tarn wrote from memory, in the dark. He simply forgot the linkages.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: В записке — что сделать. Порядок — за мной.
+    text_en: The notes say what to do. The order is up to me.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH05-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Мелодия холла, только громче. Её не спутаешь.
+    text_en: The hall's tune, only louder. You can't mistake it.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH05-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Башня отозвалась. Как он и обещал.
+    text_en: The tower answered. Just as he promised.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-MECH05-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я шла по месту рукояти, а надо было — по колоколу.
+    text_en: I went by where the handle stood, when I should have gone by the bell.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-Z12-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Дверь на нижней площадке.
+    text_en: The door on the lower landing.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-QUIET01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Плита с дисками на двери.
+    text_en: The plate with discs on the door.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-QUIET01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сова на плите.
+    text_en: The owl on the plate.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-QUIET01-M-OWL
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Моя сова — в кармане.
+    text_en: My owl is in my pocket.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-G51-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Механизм — наверху, по винтовой лестнице.
+    text_en: The mechanism is up the spiral stairs.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-QUIET02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Записки на стене камеры.
+    text_en: The notes on the chamber wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-QUIET02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Значки под первой строкой.
+    text_en: The marks under the first line.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-QUIET02-M-DIAL
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Окошки часов холла — в "Снимках".
+    text_en: The hall clock windows are in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Станина у восточной стены.
+    text_en: The frame by the east wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH01-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Храповики над муфтами.
+    text_en: The ratchets above the couplings.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH01-M-BOIL
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Щит передач котельной — в "Снимках".
+    text_en: The boiler-room gear panel is in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Рычаг под колоколами.
+    text_en: The lever under the bells.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH02-M-POLE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Шест — в сумке.
+    text_en: The pole is in my bag.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH04-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Установочный циферблат на клети.
+    text_en: The setting dial on the cage.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH04-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Час — у Тарна, время — в газете.
+    text_en: The hour is Tarn's, the time is in the newspaper.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH04-M-CLIP
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Вырезка — в "Документах".
+    text_en: The cutting is in 'Documents'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Щит на северной стене.
+    text_en: The panel on the north wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тяги за стеклом.
+    text_en: The linkages behind the glass.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH03-M-LOCK
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Записки Тарна — в блокноте.
+    text_en: Tarn's notes are in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH05-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Рукояти колоколов у западной стены.
+    text_en: The bell handles by the west wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH05-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Колокола — над головой.
+    text_en: The bells are overhead.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-MECH05-M-MELODY
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Бой часов холла — в блокноте.
+    text_en: The hall clock's chime is in my notebook.
+    audio_ru: null
+    audio_en: null

@@ -84,6 +84,25 @@ class TextNumbersTest(unittest.TestCase):
         errs = self._errors(d)
         self.assertTrue(any("string frag.j12_rain (en) writes 14:00" in e for e in errs), errs)
 
+    def test_clip_found_at_is_a_substitution(self):
+        """Decision 85: doc.clip001 takes {found_at}; release has its own 16:50 (MECH-04 of zone 12: 4:50)."""
+        for lang in ("ru", "en"):
+            self.assertIn("{found_at}", self.d["strings"]["doc.clip001"][lang])
+            self.assertNotIn("17:20", self.d["strings"]["doc.clip001"][lang])
+        got = {p: db.text_params_py(self.d, p, "normal", "ru").get("found_at") for p in ("test", "release")}
+        self.assertEqual(got, {"test": "17:20", "release": "16:50"})
+
+    def test_substitution_without_a_release_entry_is_caught(self):
+        """Release falls back to test per ID: a substitution's ID missing in release.yaml is an error (decision 85)."""
+        d = copy.deepcopy(self.d)
+        d["values"]["release"] = {k: v for k, v in d["values"]["release"].items() if k != "DOC-CLIP-001"}
+        rep = db.Report()
+        db.check_text_params(d, rep)
+        self.assertTrue(any("found_at" in e and "release.yaml" in e for e in rep.errors), rep.errors)
+        rep = db.Report()
+        db.check_text_params(self.d, rep)
+        self.assertEqual(rep.errors, [])
+
     def test_same_time_in_both_profiles_is_not_an_error(self):
         d = copy.deepcopy(self.d)
         d["strings"]["frag.j12_rain"]["en"] = "Rain at 20:50."     # 20:50 — the bell, one in test and release

@@ -189,6 +189,8 @@ func _lang_fill(text: String, lang: String) -> String:
 					text = text.replace("{%s}" % k, str(v))
 	if text.contains("{route_words}") and text_level != "" and raw.has("slice11"):
 		text = text.replace("{route_words}", Zone11.route_words(self, text_level, lang))   # zone 11: CL-FORK-ROUTE
+	if text.contains("{lock_steps}") and text_level != "" and raw.has("slice12"):
+		text = text.replace("{lock_steps}", Zone12Puzzles.lock_steps(self, text_level, lang))   # zone 12: CL-LOCK-MODE
 	return text
 
 
@@ -228,6 +230,8 @@ func zone_text_params() -> Dictionary:
 			_text_params[key].merge(Zone10.text_params(self, text_level))
 		if raw.has("slice11"):                # zone 11: the telegram, Felix «back» (slice-11-spec 6.8, 8.1)
 			_text_params[key].merge(Zone11.text_params(self, text_level))
+		if raw.has("slice12"):                # zone 12: the cutting's time {found_at} (slice-12-spec 10.1, decision 85)
+			_text_params[key].merge(Zone12.text_params(self, text_level))
 	return _text_params[key]
 
 

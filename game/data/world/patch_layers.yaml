@@ -739,6 +739,46 @@ patches:
       vp: VP-ALLEY-1
       width_deg: 7.07
       yaw: 112.43
+  grate_g1_down:
+    shown_in:
+    - cam:
+        pitch: 53.01
+        rect: [0.175763, 0.10625, 0.922217, 0.908125]
+        tx: 1.379329
+        ty: 0.9484
+        yaw: 295.56
+      height_deg: 74.0
+      image: grate_g1_down_at_VP-TOW-LANDING
+      pitch: 51.57
+      px: [1737, 1283]
+      vp: VP-TOW-LANDING
+      width_deg: 91.16
+      yaw: 308.0
+  grate_g2_down:
+    shown_in:
+    - closeup: cu_tower_tambour
+      image: grate_g2_down_at_cu_tower_tambour
+      px: [656, 253]
+      rect: [0.405, 0.0, 0.41, 0.3514]
+  grate_p39_open:
+    shown_in:
+    - cam:
+        pitch: 59.73
+        rect: [0.169499, 0.154375, 0.910107, 1.0]
+        tx: 1.264467
+        ty: 0.904806
+        yaw: 264.81
+      height_deg: 73.89
+      image: grate_p39_open_at_VP-MECH-1
+      pitch: 51.42
+      px: [1656, 1353]
+      vp: VP-MECH-1
+      width_deg: 85.38
+      yaw: 273.96
+    - closeup: cu_tow_grate_p39
+      image: grate_p39_open_at_cu_tow_grate_p39
+      px: [1208, 720]
+      rect: [0.14, 0.0, 0.755, 1.0]
   hatch_open:
     shown_in:
     - cam:
@@ -1093,6 +1133,25 @@ patches:
       vp: VP-LIV-1
       width_deg: 12.85
       yaw: 191.55
+  quiet_door_open:
+    shown_in:
+    - cam:
+        pitch: -31.96
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 2.137896
+        ty: 3.742488
+        yaw: 346.59
+      height_deg: 150.08
+      image: quiet_door_open_at_VP-TOW-LANDING
+      pitch: -31.96
+      px: [914, 1600]
+      vp: VP-TOW-LANDING
+      width_deg: 129.86
+      yaw: 346.59
+    - closeup: cu_quiet_door
+      image: quiet_door_open_at_cu_quiet_door
+      px: [1247, 720]
+      rect: [0.0, 0.0, 0.7794, 1.0]
   rack_open:
     shown_in:
     - cam:

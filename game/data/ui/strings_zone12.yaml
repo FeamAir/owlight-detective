@@ -1,0 +1,108 @@
+# Строки интерфейса и документы зоны 12. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-12-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  pz.quiet01.turn:        { ru: "Повернуть кольцо", en: "Turn the ring" }
+  pz.quiet02.act.up:      { ru: "поднять", en: "raise" }
+  pz.quiet02.act.down:    { ru: "опустить", en: "lower" }
+  pz.quiet02.act.right:   { ru: "повернуть вправо", en: "turn right" }
+  pz.quiet02.act.left:    { ru: "повернуть влево", en: "turn left" }
+  pz.quiet02.join:        { ru: ";", en: ";" }
+  pz.quiet02.write:       { ru: "Записать", en: "Write down" }
+  pz.mech01.direct:       { ru: "прямо", en: "direct" }
+  pz.mech01.gear:         { ru: "через шестерню", en: "via a gear" }
+  pz.mech01.rule:         { ru: "d = (z₁ + z₂) : 2", en: "d = (z₁ + z₂) / 2" }
+  pz.mech01.start:        { ru: "Пустить", en: "Start" }
+  pz.mech02.mode.clock:   { ru: "часы", en: "clock" }
+  pz.mech02.mode.lock:    { ru: "замок / бой", en: "lock / strike" }
+  pz.mech04.forward:      { ru: "Вперёд", en: "Forward" }
+  pz.mech04.back:         { ru: "Назад", en: "Back" }
+  pz.mech04.strike:       { ru: "Пустить бой", en: "Release the strike" }
+  pz.mech03.arm:          { ru: "Взвести", en: "Set" }
+  pz.mech03.reset:        { ru: "Сброс", en: "Reset" }
+  pz.mech05.ring:         { ru: "Звонить", en: "Ring" }
+  sfx.z12.bells:          { ru: "[Бьют колокола башни]", en: "[The tower bells ring out]" }
+  item.signet:            { ru: "Перстень Тарна", en: "Tarn's signet ring" }
+  item.signet.desc:       { ru: "На печатке — «Сова в круге». Тарн отдал мне перстень в Тихой камере.", en: "The seal is an Owl in a Circle. Tarn gave it to me in the Silent Chamber." }
+  card.cl_bell_hour:      { ru: "Башня отзовётся на час, когда Тарн нашёл меня на ярмарке", en: "The tower will answer to the hour when Tarn found me at the fair" }
+  card.cl_tarn_ask:       { ru: "Тарн просит: прежде чем подниматься — механизм в «замок». Как — на стене камеры", en: "Tarn asks: before going up — put the mechanism into 'lock'. How — on the chamber wall" }
+  card.cl_lock_mode:      { ru: "Режим «замок» по запискам Тарна: {lock_steps}", en: "'Lock' mode, from Tarn's notes: {lock_steps}" }
+  card.cl_mech_run:       { ru: "Механизм башни пошёл: пар из котельной дошёл до часов", en: "The tower mechanism is running: the boiler-room steam has reached the clock" }
+  card.cl_mode_lever:     { ru: "Высокий рычаг — в положении «замок / бой»", en: "The high lever is set to 'lock / strike'" }
+  card.cl_bells_armed:    { ru: "Башенные часы на часе ярмарки, бой взведён", en: "The tower clock stands at the hour of the fair; the strike is wound" }
+  card.cl_lock_set:       { ru: "Нижний пролёт закроется за тем, кто пойдёт вниз", en: "The lower flight will close behind whoever goes down" }
+  fact.tarn.found:        { ru: "Найден в Тихой камере под башней. Ослаб; ни ходами, ни по лестнице ему не дойти", en: "Found in the Silent Chamber under the tower. Weak; he can't manage the passages or the stairs" }
+  fact.tarn.fed:          { ru: "Запер и кормил его один человек — хлеб через окошко. Имени Тарн не назвал", en: "One person locked him in and fed him — bread through the hatch. Tarn wouldn't give a name" }
+  fact.tarn.signet:       { ru: "Отдал мне свой перстень: «наверху наши метки должны встать рядом»", en: "Gave me his signet ring: 'up above, our marks must stand side by side'" }
+  q.tarn.closed:          { ru: "Тарн — в Тихой камере под башней", en: "Tarn is in the Silent Chamber under the tower" }
+  q.owl.closed:           { ru: "Знаки на донце совы открывают Тихую камеру", en: "The signs on the owl's base open the Silent Chamber" }
+  nb.margin.quiet:        { ru: "Ключ к нему я все эти годы носила в кармане.", en: "All these years I carried the key to him in my pocket." }
+  nb.margin.bells:        { ru: "Колокола — на весь дом. Час ярмарки пробил.", en: "The bells — through the whole house. The hour of the fair has struck." }
+  nb.casepage.zone12:     { ru: "17 октября, вечер. Тихая камера под башней открылась знаками с моей совы. Тарн там — ослаб, но говорит. Он отдал мне перстень. Механизм башни пущен, нижний пролёт — в режиме «замок», часы — на часе ярмарки. Колокола пробили на весь дом, решётка наверх поднята. Тарн ждёт внизу, дверь открыта.", en: "17 October, evening. The Silent Chamber under the tower opened to the signs on my owl. Tarn is there — weak, but talking. He gave me his ring. The tower mechanism is running, the lower flight is in 'lock' mode, the clock stands at the hour of the fair. The bells rang through the whole house, and the grille to the top is up. Tarn is waiting below, the door open." }
+  nb.clue.cl_bell_hour.where: { ru: "Тихая камера, слова Тарна", en: "The Silent Chamber, Tarn's words" }
+  nb.clue.cl_bell_hour.seen: { ru: "«Башня отзовётся только на свой час. Час, когда я нашёл тебя на ярмарке.»", en: "'The tower will answer only to its own hour. The hour I found you at the fair.'" }
+  nb.clue.cl_bell_hour.thought: { ru: "Я того часа не помню. Кто-то его записал?", en: "I don't remember that hour. Did someone write it down?" }
+  nb.clue.cl_lock_mode.where: { ru: "Тихая камера, западная стена", en: "The Silent Chamber, the west wall" }
+  nb.clue.cl_lock_mode.seen: { ru: "Циферблаты углём; часть строк зачёркнута, одна — подтверждена.", en: "Charcoal clock faces; some lines crossed out, one confirmed." }
+  nb.clue.cl_lock_mode.thought: { ru: "Это порядок Тарна. Совпадёт ли он с порядком щита?", en: "That's Tarn's order. Will the panel agree with it?" }
+  nb.clue.cl_lock_set.where: { ru: "Комната механизма, щит на северной стене", en: "The mechanism room, the panel on the north wall" }
+  nb.clue.cl_lock_set.seen: { ru: "Щит взведён: рычаги и колёса стоят по запискам.", en: "The panel is set: levers and wheels stand as the notes say." }
+  nb.clue.cl_lock_set.thought: { ru: "Тарн просил — сделано. Сверху вниз дорога одна.", en: "Tarn asked — it's done. There's only one way down from the top." }
+  goal.g50:               { ru: "Дверь под башней", en: "The door under the tower" }
+  goal.g50.where:         { ru: "Дверь на нижней площадке башни", en: "The door on the tower's lower landing" }
+  goal.g50.hard:          { ru: "Что за дверью под башней?", en: "What's behind the door under the tower?" }
+  goal.g51:               { ru: "Механизм башни", en: "The tower mechanism" }
+  goal.g51.where:         { ru: "Комната механизма — по винтовой лестнице; записки — на стене камеры", en: "The mechanism room is up the spiral stairs; the notes are on the chamber wall" }
+  goal.g51.hard:          { ru: "Как перевести механизм в «замок»?", en: "How do I put the mechanism into 'lock'?" }
+  goal.g52:               { ru: "Наверх", en: "Up to the top" }
+  goal.g52.where:         { ru: "Рукояти колоколов в комнате механизма", en: "The bell handles in the mechanism room" }
+  goal.g52.hard:          { ru: "Как открыть путь наверх?", en: "How do I open the way up?" }
+  room.tower_landing:     { ru: "Нижняя площадка башни", en: "The tower's lower landing" }
+  room.quiet:             { ru: "Тихая камера", en: "The Silent Chamber" }
+  room.mech:              { ru: "Комната механизма", en: "The mechanism room" }
+  map.sheet.tower:        { ru: "Башня", en: "The tower" }
+  map.sheet.tower.grate:  { ru: "Решётка", en: "Grille" }
+  vp.cu_tower_landing:    { ru: "Башня: нижняя площадка", en: "Tower: lower landing" }
+  vp.VP-QUIET-1:          { ru: "Тихая камера", en: "The Silent Chamber" }
+  vp.VP-MECH-1:           { ru: "Комната механизма", en: "The mechanism room" }
+  exit.to_quiet:          { ru: "В камеру", en: "Into the chamber" }
+  exit.to_landing:        { ru: "На площадку", en: "To the landing" }
+  exit.tower_up:          { ru: "Вверх по винтовой лестнице", en: "Up the spiral stairs" }
+  exit.tower_down:        { ru: "Вниз по винтовой лестнице", en: "Down the spiral stairs" }
+  exit.to_passages:       { ru: "Назад, к ходам", en: "Back to the passages" }
+  exit.tower_top:         { ru: "Наверх, за решётку", en: "Up, past the grille" }
+  end.zone.LOC-QUIET:     { ru: "Тихая камера", en: "the Silent Chamber" }
+  end.zone.LOC-MECH:      { ru: "комната механизма", en: "the mechanism room" }
+  slice.12.title:         { ru: "Вечер: Тихая камера", en: "Evening: the Silent Chamber" }
+  pz.title.PZ-QUIET-01:   { ru: "Дверь Тихой камеры", en: "The Silent Chamber door" }
+  pz.title.PZ-QUIET-02:   { ru: "Записки на стене", en: "The notes on the wall" }
+  pz.title.PZ-MECH-01:    { ru: "Передача от котельной", en: "The drive from the boiler room" }
+  pz.title.PZ-MECH-02:    { ru: "Высокий рычаг", en: "The high lever" }
+  pz.title.PZ-MECH-04:    { ru: "Башенные часы", en: "The tower clock" }
+  pz.title.PZ-MECH-03:    { ru: "Режим «замок»", en: "'Lock' mode" }
+  pz.title.PZ-MECH-05:    { ru: "Колокола", en: "The bells" }
+  cu.open.PZ-QUIET-01:    { ru: "Набрать знаки", en: "Set the signs" }
+  cu.open.PZ-QUIET-02:    { ru: "Читать записки", en: "Read the notes" }
+  cu.open.PZ-MECH-01:     { ru: "Осмотреть станину", en: "Examine the frame" }
+  cu.open.PZ-MECH-02:     { ru: "Достать рычаг", en: "Reach the lever" }
+  cu.open.PZ-MECH-04:     { ru: "Поставить часы", en: "Set the clock" }
+  cu.open.PZ-MECH-03:     { ru: "Заняться щитом", en: "See to the panel" }
+  cu.open.PZ-MECH-05:     { ru: "Взяться за рукояти", en: "Take hold of the handles" }
+  topic.tarn12.felix:     { ru: "Кто вас запер?", en: "Who locked you in?" }
+  topic.tarn12.path:      { ru: "Перья", en: "The feathers" }
+  topic.tarn12.hint:      { ru: "Что дальше?", en: "What next?" }
+  people.tarn.found:      { ru: "Найден", en: "Found" }
+  UI-P39-CHECK-01:        { ru: "Всё ли собрано?", en: "Have you gathered everything?" }
+  UI-P39-CHECK-02:        { ru: "Дальше — наверх. Обратно в дом дороги не будет.", en: "From here — up. There'll be no way back to the house." }
+  UI-P39-CHECK-03:        { ru: "Ещё не найдено:", en: "Not yet found:" }
+  UI-P39-CHECK-04:        { ru: "Всё необязательное найдено.", en: "Every optional find is in the notebook." }
+  UI-P39-CHECK-05:        { ru: "Подняться", en: "Go up" }
+  UI-P39-CHECK-06:        { ru: "Ещё не сейчас", en: "Not just yet" }
+  UI-END12-01:            { ru: "Конец зоны 12", en: "End of zone 12" }
+  UI-END12-02:            { ru: "Наверху — следующая зона", en: "Up above — the next zone" }
+  UI-END12-03:            { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END12-04:            { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
+  UI-END12-05:            { ru: "В башне осталось кое-что необязательное. Идти дальше?", en: "Something optional is still left in the tower. Go on?" }
+  UI-END12-06:            { ru: "Дальше", en: "Go on" }
+  UI-END12-07:            { ru: "Остаться", en: "Stay" }

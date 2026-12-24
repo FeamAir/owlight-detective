@@ -2980,5 +2980,236 @@ nodes:
     requires: { all_of: [GT-P36] }
     trigger: { after: PZ-PASS-05 }
     nav: { area: [HINT-NAV-PASS05-A1] }
+  # ================================================================== ЗОНА 12 «Башня: Тихая камера и механизм» —
+  # docs/levels/slice-12-spec.md v0.2, 3 и 11.2 (решение 85). engine: zone: 12 — граф проверяет tools/zone12_data.py;
+  #   экраны — Zone12PuzzleScreen (scripts/puzzles/zone12_puzzle_screen.gd), режим = screen. Площадка — панорама
+  #   VP-TOW-LANDING (запасной вариант 14.3 C1); блокировки касаний до карточек — slice_12 blocked_lines.
+  - id: EV-ZONE12-ENTER
+    zone: 12
+    kind: event
+    location: LOC-TOWLAND
+    requires: { all_of: [EV-ZONE11-END] }
+    trigger: { after: EV-ZONE11-END }
+    unlocks: []
+    nav: { area: [HINT-NAV-Z12-A1] }
+  - id: PZ-QUIET-01
+    zone: 12
+    kind: puzzle
+    type: T01
+    screen: quiet_door
+    location: LOC-TOWLAND
+    hotspot: HS-TOW-DOOR
+    rating: 3
+    mandatory: true
+    loc_class: A
+    sources: [SNAP-OWL-BASE]
+    requires: { all_of: [EV-ZONE12-ENTER] }
+    unlocks: [GT-P37]
+    on_solved_line: DLG-TOW-010
+    logic_line: LOGIC-QUIET-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-QUIET01-E, normal: FB-QUIET01-N, hard: FB-QUIET01-N } ]
+    nav:
+      area: [HINT-NAV-QUIET01-A1]
+      precise: [HINT-NAV-QUIET01-P1]
+      missing: HINT-NAV-QUIET01-M-OWL
+    on_solved_flow:
+      reactions:
+        - { line: REACT-QUIET01-1, tag: clean }
+        - { line: REACT-QUIET01-2, tag: story }
+        - { line: REACT-QUIET01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+      goto: VP-QUIET-1                   # дверь открылась — Клара входит; там сцена Тарна (EV-TARN-FOUND)
+  # сцена Тарна (slice_12 events EV-TARN-FOUND): за дверью П37, при первом входе в VP-QUIET-1
+  - id: EV-TARN-FOUND
+    zone: 12
+    kind: event
+    location: LOC-QUIET
+    requires: { all_of: [GT-P37] }
+    trigger: { vp: VP-QUIET-1 }
+    unlocks: [IT-SIGNET, CL-BELL-HOUR, CL-TARN-ASK]
+    nav: { area: [HINT-NAV-QUIET01-A1] }
+  - id: PZ-QUIET-02
+    zone: 12
+    kind: puzzle
+    type: T02
+    screen: quiet_wall
+    location: LOC-QUIET
+    hotspot: HS-QUIET-WALL
+    rating: 5
+    mandatory: true
+    loc_class: A
+    sources: [CL-HALL-DIAL]
+    requires: { all_of: [EV-TARN-FOUND], clues: [CL-HALL-DIAL] }
+    unlocks: [CL-LOCK-MODE]
+    on_solved_line: DLG-QUIET-042
+    logic_line: LOGIC-QUIET-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-QUIET02-E, normal: FB-QUIET02-N, hard: FB-QUIET02-N } ]
+    nav:
+      area: [HINT-NAV-QUIET02-A1]
+      precise: [HINT-NAV-QUIET02-P1]
+      missing: HINT-NAV-QUIET02-M-DIAL
+    on_solved_flow:
+      reactions:
+        - { line: REACT-QUIET02-1, tag: clean }
+        - { line: REACT-QUIET02-2, tag: story }
+        - { line: REACT-QUIET02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MECH-01
+    zone: 12
+    kind: puzzle
+    type: T04
+    screen: mech_frame
+    location: LOC-MECH
+    hotspot: HS-MECH-FRAME
+    rating: 4
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [EV-ZONE12-ENTER] }
+    unlocks: [CL-MECH-RUN]
+    on_solved_line: DLG-MECH-011
+    logic_line: LOGIC-MECH-01
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-MECH01-E, normal: FB-MECH01-N, hard: FB-MECH01-N } ]
+    nav:
+      area: [HINT-NAV-MECH01-A1]
+      precise: [HINT-NAV-MECH01-P1]
+      missing: HINT-NAV-MECH01-M-BOIL
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MECH01-1, tag: clean }
+        - { line: REACT-MECH01-2, tag: story }
+        - { line: REACT-MECH01-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MECH-02
+    zone: 12
+    kind: puzzle
+    type: T06
+    screen: mech_lever
+    location: LOC-MECH
+    hotspot: HS-MECH-HIGHLEVER
+    rating: 1
+    mandatory: true
+    loc_class: A
+    item_gate: true
+    requires: { all_of: [EV-ZONE12-ENTER], items: [IT-HOOK-POLE] }
+    unlocks: [CL-MODE-LEVER]
+    on_solved_line: DLG-MECH-021
+    logic_line: LOGIC-MECH-02
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
+    nav:
+      area: [HINT-NAV-MECH02-A1]
+      missing: HINT-NAV-MECH02-M-POLE
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MECH02-1, tag: clean }
+        - { line: REACT-MECH02-2, tag: story }
+        - { line: REACT-MECH02-1, tag: after_errors }     # ошибок у MECH-02 нет (texts 10.3): не звучит
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MECH-04
+    zone: 12
+    kind: puzzle
+    type: T19
+    screen: mech_clock
+    location: LOC-MECH
+    hotspot: HS-MECH-SETDIAL
+    rating: 3
+    mandatory: true
+    loc_class: B
+    sources: [DOC-CLIP-001]
+    requires: { all_of: [EV-ZONE12-ENTER], clues: [CL-MECH-RUN, CL-BELL-HOUR] }
+    unlocks: [CL-BELLS-ARMED]
+    on_solved_line: DLG-MECH-044
+    logic_line: LOGIC-MECH-04
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-MECH04-E, normal: FB-MECH04-N, hard: FB-MECH04-N } ]
+    nav:
+      area: [HINT-NAV-MECH04-A1]
+      precise: [HINT-NAV-MECH04-P1]
+      missing: HINT-NAV-MECH04-M-CLIP
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MECH04-1, tag: clean }
+        - { line: REACT-MECH04-2, tag: story }
+        - { line: REACT-MECH04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MECH-03
+    zone: 12
+    kind: puzzle
+    type: T11
+    screen: mech_panel
+    location: LOC-MECH
+    hotspot: HS-MECH-PANEL
+    rating: 5
+    mandatory: true
+    loc_class: A
+    sources: [CL-LOCK-MODE]
+    requires: { all_of: [EV-ZONE12-ENTER], clues: [CL-MECH-RUN, CL-MODE-LEVER, CL-LOCK-MODE] }
+    unlocks: [CL-LOCK-SET]
+    on_solved_line: DLG-MECH-032
+    logic_line: LOGIC-MECH-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-MECH03-E, normal: FB-MECH03-N, hard: FB-MECH03-N } ]
+    nav:
+      area: [HINT-NAV-MECH03-A1]
+      precise: [HINT-NAV-MECH03-P1]
+      missing: HINT-NAV-MECH03-M-LOCK
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MECH03-1, tag: clean }
+        - { line: REACT-MECH03-2, tag: story }
+        - { line: REACT-MECH03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-MECH-05
+    zone: 12
+    kind: puzzle
+    type: T12
+    screen: mech_bells
+    location: LOC-MECH
+    hotspot: HS-MECH-KEYS
+    rating: 4
+    mandatory: true
+    loc_class: A
+    requires: { all_of: [EV-ZONE12-ENTER], clues: [CL-BELLS-ARMED, CL-LOCK-SET] }
+    unlocks: []
+    on_solved_line: DLG-Z12-010
+    logic_line: LOGIC-MECH-05
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-MECH05-E, normal: FB-MECH05-N, hard: FB-MECH05-N } ]
+    nav:
+      area: [HINT-NAV-MECH05-A1]
+      precise: [HINT-NAV-MECH05-P1]
+      missing: HINT-NAV-MECH05-M-MELODY
+    on_solved_flow:
+      reactions:
+        - { line: REACT-MECH05-1, tag: clean }
+        - { line: REACT-MECH05-2, tag: story }
+        - { line: REACT-MECH05-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # бой колоколов (slice_12 events EV-BELLS): после MECH-05 — решётка П39 поднимается (GT-P39)
+  - id: EV-BELLS
+    zone: 12
+    kind: event
+    location: LOC-MECH
+    requires: { all_of: [PZ-MECH-05] }
+    trigger: { after: PZ-MECH-05 }
+    unlocks: [GT-P39]
+    nav: { area: [HINT-NAV-MECH05-A1] }
+  # конец (slice_12.yaml end): касание П39 → «Всё ли собрано?» → «Подняться» → «Конец зоны 12»
+  - id: EV-ZONE12-END
+    zone: 12
+    kind: event
+    location: LOC-MECH
+    requires: { all_of: [GT-P39] }
+    trigger: { hotspot: HS-MECH-GRATE }
+    nav: { area: [HINT-NAV-MECH05-A1] }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

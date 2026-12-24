@@ -117,3 +117,9 @@ patches:
   # --- зона 11 (slice-11-spec v0.2, 4.4, 5.3, 14.4): слои — каркас программиста 2 (blockout_zone11.gd)
   clock_15:      { when: ev.EV-ZONE11-ENTER, clock: { values: EV-ZONE11-ENTER.hall_clock, shows: "15:00" }, note: "VP-HALL-1, cu_hall_clock: часы холла — три часа, вся зона 11 (только стрелки)" }
   bil_p34_open:  { when: gate.GT-P34, note: "VP-BIL-1: вторая с запада панель обшивки южной стены отошла внутрь, за ней тёмный проём и верх марша (П34)" }
+  # --- зона 12 (slice-12-spec 4.1, 7.3; решение 87 п. 4): каркас blockout_zone12.gd. G1 и G2 опускает режим «замок» в
+  #   зоне 13 (slice-13-spec 7.3) — флаг ev.EV-TOWER-LOCK (событие объявлено в slice_12.yaml) ставит зона 13; в зоне 12 они подняты
+  quiet_door_open: { when: gate.GT-P37, note: "VP-TOW-LANDING, cu_quiet_door: дверь Тихой камеры П37 открыта наружу, в проёме огарок" }
+  grate_p39_open:  { when: gate.GT-P39, note: "VP-MECH-1, cu_tow_grate_p39: решётка П39 над лестницей поднята (после боя колоколов)" }
+  grate_g1_down:   { when: ev.EV-TOWER-LOCK, note: "VP-TOW-LANDING: решётка G1 нижнего пролёта опущена (зона 13, режим «замок»)" }
+  grate_g2_down:   { when: ev.EV-TOWER-LOCK,   note: "cu_tower_tambour: вторая решётка G2 над тамбуром у наружной двери опущена (зона 13; решение 87 п. 4)" }

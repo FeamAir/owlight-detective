@@ -349,6 +349,8 @@ DOC-MARTHA-LEDGER:   # подобрать окончательно позже (�
   all: { meter: "0388", meter_time: "21:00", barrel_time: "20:00" }
 SNAP-BUS-SCHEDULE:   # подобрать окончательно позже; felix_seen = {felix_back_time} (DLG-JUL10-023, slice-10-spec 10.4)
   all: { to_town: ["06:50", "13:15", "19:55"], to_gate: ["09:05", "14:40", "23:45"], felix_seen: "23:50" }
+DOC-CLIP-001:   # {found_at} (doc.clip001); приёмник MECH-04 зоны 12 — ответ 4:50 (решение 85)
+  all: { found_at: "16:50" }
 # ======================================================================== зона 3 (slice-03-spec v0.3, 10.1, 10.2)
 # Релиз ≠ тест (10.2). Исключения (не значения загадок, совпадают с test): EV-EVENING-1.clock, EV-SUPPER-BELL.clock,
 #   PZ-JUL-01.all.debts, PZ-GAL-01.signs_reward, PZ-LIB-04 шкаф 11 (одна заплатка lib_cab11_open).
@@ -1706,3 +1708,65 @@ PZ-DIN-02:
     left_1945: [TARN, VERONICA, JULIAN, FELIX]
     in_study: [TARN, VERONICA, JULIAN]
     answer: FELIX
+
+# ======================================================================== зона 12 (slice-12-spec v0.2, 10.2)
+EV-ZONE12-ENTER:   # сюжетный час (как в test)
+  all: { clock: '17:40' }
+PZ-QUIET-01:   # ответ — из IT-OWL.all.owl_base_signs релиза [moon, gear, wave, owl] → [moon, owl, wave, gear]
+  all: { discs: 4 }
+  easy:   { source_view: top, check: per_disc }
+  normal: { source_view: bottom, check: whole }
+  hard:   { source_view: inventory, check: whole }
+PZ-QUIET-02:
+  easy:   { dial: numerals, check: per_socket, erased: [],
+            lines: [[4, 12], [7, 6], [2, 9], [12]],
+            answer: [[moon, up], [star, down], [key, left]] }
+  normal: { dial: marks_3_6_9_12, check: whole, erased: [3],
+            lines: [[3, 6], [6, 9], [11, 9], [5, 12, x], [1, 6, x], [11, 11], [12]],
+            answer: [[gear, down], [pendulum, left], [pendulum, left], [owl, down]] }
+  hard:   { dial: marks, check: whole, erased: [1, 4],
+            lines: [[8, 9], [4, 3, x], [11, 9], [7, 6], [2, 12, x], [5, 6, x], [11, 11], [3, 12], [12]],
+            answer: [[wave, left], [wave, left], [star, down], [feather, down], [gear, up]] }
+PZ-MECH-01:   # drive — PZ-BOIL-01.<lvl>.tower.dir релиза (cw, cw, ccw)
+  easy:   { drive_arrow: true, pawls: [cw, ccw, ccw, cw], main: cw, answer: [D, I, D, I],
+            gap: { z1: 24, d: 30 }, tray: [30, 36, 42], check: per_step }
+  normal: { drive_arrow: true, pawls: [ccw, ccw, cw, ccw, ccw, cw], main: cw, answer: [I, D, I, I, D, I],
+            gap: { z1: 18, d: 27 }, tray: [18, 24, 30, 36, 42, 48], check: whole }
+  hard:   { drive_arrow: false, pawls: [ccw, cw, ccw, ccw, cw, cw, ccw], hidden: 7, main: ccw, answer: [D, I, I, D, I, D, I],
+            gap: { z1: 36, d: 45 }, tray: [24, 30, 36, 42, 48, 54, 60], check: whole }
+PZ-MECH-02:
+  all: { item: IT-HOOK-POLE, item_gate: true }
+PZ-MECH-04:   # ответ — DOC-CLIP-001.all.found_at релиза '16:50' → 4:50 (решение 85)
+  easy:   { dial: setting_numerals, start: '12:00', check: per_hands }
+  normal: { dial: setting_marks, start: '12:00', check: whole }
+  hard:   { dial: back_mirrored, start: '12:00', check: whole }
+PZ-MECH-03:
+  easy:
+    show: arrows
+    check: live
+    levers: [[moon, up], [star, down], [owl, up]]
+    wheels: [[key, left]]
+    links: [{ by: [moon, up], moves: [owl, up] }]
+    stops: [{ sign: owl, when: { sign: key, clicks: 1 } }]
+  normal:
+    show: links
+    check: whole
+    levers: [[gear, down], [owl, down], [star, down], [wave, up], [feather, up]]
+    wheels: [[pendulum, left], [moon, right]]
+    links: [{ by: [gear, down], moves: [star, down] }, { by: [owl, down], moves: [wave, up] }]
+    stops: [{ sign: star, when: { sign: pendulum, clicks: 1 } }, { sign: wave, when: { sign: gear, moved: true } }]
+  hard:
+    show: casing
+    check: whole
+    cased: [1, 2]
+    levers: [[star, down], [feather, down], [gear, up], [owl, up], [key, down], [moon, up]]
+    wheels: [[wave, left], [pendulum, right]]
+    links: [{ by: [star, down], moves: [key, down] }, { by: [gear, up], moves: [owl, up] },
+            { by: [feather, down], moves: [moon, up] }]
+    stops: [{ sign: key, when: { sign: gear, moved: true } }, { sign: owl, when: { sign: feather, moved: true } },
+            { sign: moon, when: { sign: wave, clicks: 2 } }]
+PZ-MECH-05:   # мелодия релиза [B, R, Y, Y, G]
+  easy:   { keys: [green, yellow, blue, white, red], handles: shape, answer: [3, 5, 2, 2, 1], check: per_note }
+  normal: { keys: [red, white, yellow, green, blue], handles: none, answer: [5, 1, 3, 3, 4], check: whole }
+  hard:   { keys: [white, green, blue, red, yellow], unmarked: [2, 4], handles: shape_shuffled, answer: [3, 4, 5, 5, 2],
+            check: whole }

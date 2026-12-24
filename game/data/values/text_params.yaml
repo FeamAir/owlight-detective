@@ -1,7 +1,8 @@
 # Числа текстов из профиля values (M-11, QA зоны 10 r1; CLAUDE.md: «тексты с числами берут их из values»).
 # Имя → откуда: values.<ID>.<ключ>[.<ключ>…] — запись по уровню игры, как GameData.values (all + уровень).
 #   {level} в пути — уровень игры; элемент списка — по номеру или по id (segments.r12 — сегмент с id: r12).
-#   Полная форма: { from: <путь>, else: [<запасные пути>], fmt: time | duration }
+#   Полная форма: { from: <путь>, else: [<запасные пути>], fmt: time | duration, same_in_release: true }
+#   same_in_release — сюжетная константа: записи в release.yaml нет намеренно (иначе data_build требует её, решение 85)
 #     time — последнее ЧЧ:ММ значения («12 Oct 14:00» → 14:00); duration — минуты словами билета
 #     (ticket.fmt.duration*: «2 ч 45 мин», по языку). Список — через «, ».
 # В тексте (карточка, реплика, строка интерфейса, документ) — {имя}; подставляет GameData (zone_text_params,
@@ -31,6 +32,7 @@ text_params:
   ticket_no:       values.PZ-GATE-03.decoys.ticket_no    # С
   # --- зона 2: книга Марты, нотариус
   barrel_time:     values.CL-BARREL.emptied              # CL-BARREL, doc.ledger.*
-  notary_day:      values.PZ-STUDY-03.notary_day         # CL-NOTARY-NOTE
+  notary_day:      { from: values.PZ-STUDY-03.notary_day, same_in_release: true }   # CL-NOTARY-NOTE; сюжет («семнадцатого», spec 2)
   meter_time:      values.DOC-MARTHA-LEDGER.meter_time   # CODE-METER, fact.tea_at_21, doc.ledger.* (= Zone8 {meter_time})
   ledger_meter:    values.DOC-MARTHA-LEDGER.meter        # doc.ledger.*: показание счётчика
+  found_at:        values.DOC-CLIP-001.found_at          # doc.clip001: время на ярмарке (решение 85; MECH-04 зоны 12)

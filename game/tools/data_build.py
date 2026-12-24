@@ -31,6 +31,7 @@ import zone8_data  # noqa: E402  zone 8 (slice-08-spec 11.2): solvers, checks
 import zone9_data  # noqa: E402  zone 9 (slice-09-spec 11.2): solvers, checks
 import zone10_data  # noqa: E402  zone 10 (slice-10-spec 11.2): solvers, checks
 import zone11_data  # noqa: E402  zone 11 (slice-11-spec 11.2): solvers, the maze generator, checks
+import zone12_data  # noqa: E402  zone 12 (slice-12-spec 11.2): solvers, the panel simulator, checks
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
@@ -57,7 +58,9 @@ SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare",
            # zone 10 (slice-10-spec 6, 11.2): tools/zone10_data.py ZONE10_SCREENS (CEL-05 — automatic, at the door)
            *zone10_data.ZONE10_SCREENS,
            # zone 11 (slice-11-spec 6, 11.2): tools/zone11_data.py ZONE11_SCREENS
-           *zone11_data.ZONE11_SCREENS)
+           *zone11_data.ZONE11_SCREENS,
+           # zone 12 (slice-12-spec 6, 11.2): tools/zone12_data.py ZONE12_SCREENS
+           *zone12_data.ZONE12_SCREENS)
 SPEC_FILE = GAME_DIR.parent / "docs" / "levels" / "slice-01-spec.md"
 
 
@@ -330,6 +333,15 @@ def check_text_params(d: dict, rep: Report) -> dict:
             continue
         if isinstance(spec, dict) and spec.get("fmt") not in (None, "time", "duration"):
             rep.err(f"values/text_params.yaml {name}: fmt {spec.get('fmt')!r} (time / duration)")
+        # decision 85: release falls back to test per ID, so an ID with no release entry gives the release player the
+        #   test number and check_text_numbers sees no difference (doc.clip001 «17:20»). An ID of a substitution must
+        #   have its own release entry, or say `same_in_release: true` (a story constant, the same in both).
+        if not (isinstance(spec, dict) and spec.get("same_in_release")):
+            for path in [src] + (list(spec.get("else") or []) if isinstance(spec, dict) else []):
+                ident = str(path).split(".")[1] if str(path).count(".") >= 2 else ""
+                if ident and ident in (d["values"]["test"] or {}) and ident not in (d["values"]["release"] or {}):
+                    rep.err(f"values/text_params.yaml {name}: {ident} has no entry in values/release.yaml — the "
+                            f"release would show the test number; add it (or same_in_release: true for a story constant)")
         for prof, vals in _profiles(d).items():
             got = [text_param_value(d, spec, vals, lvl) for lvl in LEVELS]
             if all(g is None for g in got):
@@ -822,7 +834,8 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
                                                               or zone8_data.exit_awaiting_render(d, vid, ex["to"])
                                                               or zone9_data.exit_awaiting_render(d, vid, ex["to"])
                                                               or zone10_data.exit_awaiting_render(d, vid, ex["to"])
-                                                              or zone11_data.exit_awaiting_render(d, vid, ex["to"])):
+                                                              or zone11_data.exit_awaiting_render(d, vid, ex["to"])
+                                                              or zone12_data.exit_awaiting_render(d, vid, ex["to"])):
                 rep.warn(f"viewpoint {vid} exit → {ex['to']}: no anchor yet — zone 7–10, waiting for the blockout render")
                 check_string(d, rep, ex.get("label_key"), f"viewpoint {vid} exit → {ex['to']}")
                 continue
@@ -2547,6 +2560,7 @@ def main() -> int:
     zone9_data.extend_load(d, rep, DATA_DIR)     # zone 9: slice_09 (11.1)
     zone10_data.extend_load(d, rep, DATA_DIR)    # zone 10: slice_10 (11.1)
     zone11_data.extend_load(d, rep, DATA_DIR)    # zone 11: slice_11 (11.1)
+    zone12_data.extend_load(d, rep, DATA_DIR)    # zone 12: slice_12 (11.1)
     check_references(d, rep)
     d["map"] = check_pano_anchors(d, rep)
     check_gate01_values(d, rep)
@@ -2578,6 +2592,7 @@ def main() -> int:
     zone9_data.check(d, rep, check_line)                               # zone 9: spec 11.2 (v0.2)
     zone10_data.check(d, rep, check_line)                              # zone 10: spec 11.2 (v0.3)
     zone11_data.check(d, rep, check_line)                              # zone 11: spec 11.2 (v0.2)
+    zone12_data.check(d, rep, check_line)                              # zone 12: spec 11.2 (v0.2)
     check_audio(d, rep)
     d["ambient_fx"] = build_ambient_fx(d, rep)
 
