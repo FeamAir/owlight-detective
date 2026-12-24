@@ -1084,3 +1084,15 @@ zones:
       - {what: extra, where: VP-MUS-1, yaw: 284.0, pitch: -13.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
       - {what: extra, where: VP-MUS-1, yaw: 284.0, pitch: -19.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
       - {what: extra, where: VP-MUS-1, yaw: 62.5, pitch: -13.0, why: "салон: резной кронштейн консоли пианолы слева от клавиш"}
+  zone9:
+    # Зона 9 (slice-09-spec v0.2, 4.1–4.4, 5.1–5.2): детская при фонаре и будуар при лампах, сразу ночные (свои панорамы).
+    # Роспись по каркасу art_src/blockout_zone9.gd, как в зоне 8 (docs/art/zone9-paint-log.md, художник 1).
+    viewpoints: [VP-NURS-1, VP-BOUD-1]
+    touch: true
+    flat: true
+    objects: []
+    # Каркас до росписи: панорамы зоны 9 из коммита 5b39437.
+    ref_dir: builds/zone9-blockout/ref
+    ref_commit: 5b39437
+    decor_frames: []
+    accepted: []
