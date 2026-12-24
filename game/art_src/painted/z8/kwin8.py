@@ -166,17 +166,24 @@ def main():
     Image.fromarray(rgba, "RGBA").save(od / f"{name}.png", optimize=True)
     rect_f = [round(float(cx0) / S, 6), round(float(cy0) / S, 6), round(float(cx1) / S, 6), round(float(cy1) / S, 6)]
     # the sprite's own centre and size (patch_layers.yaml: yaw, pitch, width_deg, height_deg of the cut-out)
-    uc, vc = (rect_f[0] + rect_f[2]) / 2, (rect_f[1] + rect_f[3]) / 2
+    # the sprite's centre and size as the game measures them (test_pano_math: the directions of the cut-out's
+    #   centre and of the middles of its opposite edges, through PanoMath.cam_frame)
     f = np.array([math.sin(math.radians(yaw)) * math.cos(math.radians(pitch)), math.sin(math.radians(pitch)),
                   -math.cos(math.radians(yaw)) * math.cos(math.radians(pitch))])
     r = np.cross(f, [0, 1.0, 0]); r /= np.linalg.norm(r); up = np.cross(r, f)
-    dc = f + (2 * uc - 1) * t * r + (1 - 2 * vc) * t * up
-    sy = float(math.degrees(math.atan2(dc[0], -dc[2]))) % 360
-    sp = float(math.degrees(math.atan2(dc[1], math.hypot(dc[0], dc[2]))))
+
+    def sd(u, v):
+        d = f + (2 * (rect_f[0] + u * (rect_f[2] - rect_f[0])) - 1) * t * r \
+            + (1 - 2 * (rect_f[1] + v * (rect_f[3] - rect_f[1]))) * t * up
+        return d / np.linalg.norm(d)
+
+    ang = lambda a_, b_: math.degrees(math.acos(max(-1.0, min(1.0, float(a_ @ b_)))))
+    dc = sd(0.5, 0.5)
     ent = {"cam": {"pitch": round(pitch, 2), "rect": rect_f, "tx": round(t, 6), "ty": round(t, 6), "yaw": round(yaw, 2)},
-           "height_deg": round(math.degrees(2 * math.atan((rect_f[3] - rect_f[1]) * t)), 2), "image": name,
-           "pitch": round(sp, 2), "px": [int(cx1 - cx0), int(cy1 - cy0)], "vp": vp,
-           "width_deg": round(math.degrees(2 * math.atan((rect_f[2] - rect_f[0]) * t)), 2), "yaw": round(sy, 2)}
+           "height_deg": round(ang(sd(0.5, 0), sd(0.5, 1)), 2), "image": name,
+           "pitch": round(float(math.degrees(math.asin(dc[1]))), 2), "px": [int(cx1 - cx0), int(cy1 - cy0)], "vp": vp,
+           "width_deg": round(ang(sd(0, 0.5), sd(1, 0.5)), 2),
+           "yaw": round(float(math.degrees(math.atan2(dc[0], -dc[2]))) % 360, 2)}
     (od / f"{name}.yaml").write_text(yaml.safe_dump(ent, sort_keys=True))
     prev = V * (1 - a[..., None]) + K * a[..., None]
     Image.fromarray(np.clip(np.concatenate([V, prev], 1), 0, 255).astype(np.uint8)).save(od / f"{name}_prev.jpg", quality=88)
