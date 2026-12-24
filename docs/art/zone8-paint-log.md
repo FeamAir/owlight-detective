@@ -7,7 +7,76 @@
 
 ## Художник 1: панорамы pan_sec_1_eve, pan_mus_1_eve и вечерние слои eve_* (лимит $10)
 
-(раздел художника 1)
+Блоки 1 и 4 плана. Логгер запросов — `game/art_src/painted/z8/fal_z8.py`: пишет строки только в этот раздел.
+
+### Траты
+
+| # | Время (UTC) | Модель | Что | Шт. | $ | Итого $ | Итог |
+|---|---|---|---|---|---|---|---|
+| 1 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 180_0_90 | 1 | 0.040 | 0.040 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 2 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 225_0_90 | 1 | 0.040 | 0.080 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 3 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 135_0_90 | 1 | 0.040 | 0.120 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 4 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 90_0_90 | 1 | 0.040 | 0.160 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 5 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 0_0_90 | 1 | 0.040 | 0.200 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 6 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 45_0_90 | 1 | 0.040 | 0.240 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 7 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 315_0_90 | 1 | 0.040 | 0.280 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 8 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 270_0_90 | 1 | 0.040 | 0.320 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 9 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 0_m50_90 | 1 | 0.040 | 0.360 | ok → K_0_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 10 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 90_m50_90 | 1 | 0.040 | 0.400 | ok → K_90_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 11 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 180_m50_90 | 1 | 0.040 | 0.440 | ok → K_180_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 12 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 270_m50_90 | 1 | 0.040 | 0.480 | ok → K_270_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 13 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 0_89_110 | 1 | 0.040 | 0.520 | ok → K_0_89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 14 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 0_m89_110 | 1 | 0.040 | 0.560 | ok → K_0_m89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 15 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы (проба) вид 270_0_90 | 1 | 0.040 | 0.600 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 16 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы (проба) вид 135_0_90 | 1 | 0.040 | 0.640 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 17 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 135_0_90 | 1 | 0.040 | 0.680 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 18 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 225_0_90 | 1 | 0.040 | 0.720 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 19 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 45_0_90 | 1 | 0.040 | 0.760 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 20 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 90_0_90 | 1 | 0.040 | 0.800 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 21 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 180_0_90 | 1 | 0.040 | 0.840 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 22 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 0_0_90 | 1 | 0.040 | 0.880 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 23 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 270_0_90 | 1 | 0.040 | 0.920 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 24 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 315_0_90 | 1 | 0.040 | 0.960 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 25 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 90_m50_90 | 1 | 0.040 | 1.000 | ok → K_90_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 26 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 180_m50_90 | 1 | 0.040 | 1.040 | ok → K_180_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 27 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 270_m50_90 | 1 | 0.040 | 1.080 | ok → K_270_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 28 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 0_m50_90 | 1 | 0.040 | 1.120 | ok → K_0_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 29 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 0_89_110 | 1 | 0.040 | 1.160 | ok → K_0_89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 30 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 0_m89_110 | 1 | 0.040 | 1.200 | ok → K_0_m89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 31 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 45_0_90 | 1 | 0.040 | 1.240 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 32 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 0_0_90 | 1 | 0.040 | 1.280 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 33 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 135_0_90 | 1 | 0.040 | 1.320 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 34 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 90_0_90 | 1 | 0.040 | 1.360 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 35 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 225_0_90 | 1 | 0.040 | 1.400 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 36 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 180_0_90 | 1 | 0.040 | 1.440 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 37 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 270_0_90 | 1 | 0.040 | 1.480 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 38 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 180_m50_90 | 1 | 0.040 | 1.520 | ok → K_180_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 39 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 270_m50_90 | 1 | 0.040 | 1.560 | ok → K_270_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 40 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 0_m50_90 | 1 | 0.040 | 1.600 | ok → K_0_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 41 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 90_m50_90 | 1 | 0.040 | 1.640 | ok → K_90_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 42 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 315_0_90 | 1 | 0.040 | 1.680 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 43 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 0_m89_110 | 1 | 0.040 | 1.720 | ok → K_0_m89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 44 | 12-24 02:41 | `fal-ai/flux-pro/kontext` | eve_corr_1 проба: шторы задёрнуты (Kontext) | 1 | 0.040 | 1.760 | ok → evt/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 45 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_curtain (Kontext по каркасу) | 1 | 0.040 | 1.800 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 46 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_led (Kontext по каркасу) | 1 | 0.040 | 1.840 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 47 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_basket (Kontext по каркасу) | 1 | 0.040 | 1.880 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 48 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_desk (Kontext по каркасу) | 1 | 0.040 | 1.920 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 49 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_cab (Kontext по каркасу) | 1 | 0.040 | 1.960 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 50 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_phone (Kontext по каркасу) | 1 | 0.040 | 2.000 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 51 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_sched (Kontext по каркасу) | 1 | 0.040 | 2.040 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 52 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_safe (Kontext по каркасу) | 1 | 0.040 | 2.080 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 53 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_corr (Kontext по каркасу) | 1 | 0.040 | 2.120 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 54 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_study (Kontext по каркасу) | 1 | 0.040 | 2.160 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 55 | 12-24 03:13 | `fal-ai/flux-pro/kontext` | предмет s_chair (Kontext по каркасу) | 1 | 0.040 | 2.200 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 56 | 12-24 03:13 | `fal-ai/flux-pro/kontext` | предмет s_coat (Kontext по каркасу) | 1 | 0.040 | 2.240 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 57 | 12-24 03:22 | `fal-ai/flux-pro/kontext` | предмет m_case (Kontext по каркасу) | 1 | 0.040 | 2.280 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 58 | 12-24 03:22 | `fal-ai/flux-pro/kontext` | предмет m_pianola (Kontext по каркасу) | 1 | 0.040 | 2.320 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 59 | 12-24 03:22 | `fal-ai/flux-pro/kontext` | предмет m_phono (Kontext по каркасу) | 1 | 0.040 | 2.360 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 60 | 12-24 03:22 | `fal-ai/flux-pro/kontext` | предмет m_door (Kontext по каркасу) | 1 | 0.040 | 2.400 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 61 | 12-24 03:23 | `fal-ai/flux-pro/kontext` | предмет m_sconce (Kontext по каркасу) | 1 | 0.040 | 2.440 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 62 | 12-24 03:23 | `fal-ai/flux-pro/kontext` | предмет m_lamp1 (Kontext по каркасу) | 1 | 0.040 | 2.480 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 63 | 12-24 03:23 | `fal-ai/flux-pro/kontext` | предмет m_stand (Kontext по каркасу) | 1 | 0.040 | 2.520 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 64 | 12-24 03:23 | `fal-ai/flux-pro/kontext` | предмет m_lamp2 (Kontext по каркасу) | 1 | 0.040 | 2.560 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
 
 ## Художник 2: крупные планы, иконки, слои состояний (лимит $8)
 
