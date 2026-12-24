@@ -86,7 +86,7 @@ func test_maze_walk() -> void:
 	# 6.9: the route reaches the valve; the other turn at the hidden fork — a dead end; a wrong turn — a dead end
 	_profiles(func(prof: String) -> void:
 		for lvl in LEVELS:
-			var p5 := data.values("PZ-PASS-05", lvl)
+			var p5 := Zone11Puzzles.maze_plan(data, lvl)
 			var route := Zone11Puzzles.pass02_answer(data.values("PZ-PASS-02", lvl))
 			var hid := Zone11Puzzles.hidden_turn(data, lvl)
 			eq(str(Zone11Puzzles.maze_walk(p5, route)["end"]), "V", "%s %s: to the valve" % [prof, lvl])
@@ -276,3 +276,65 @@ func test_text_params_and_route_words() -> void:
 			var en := Zone11.route_words(data, lvl, "en")
 			eq(ru.split(",").size(), Array(data.values("PZ-PASS-02", lvl)["answer"]).size(), "%s %s: a word per fork «%s»" % [prof, lvl, ru])
 			check(ru != en, "%s %s: the words by the language" % [prof, lvl]))
+
+
+## Owner's coordinator (after the blockout): the first look into a node of the passages comes from the geometry —
+## Clara faces the way she walked in, the opposite of the mark that leads back (within 5°).
+func test_passage_entry_views_follow_geometry() -> void:
+	for vid in ["VP-PASS-1", "VP-PASS-2"]:
+		var vp := data.viewpoint(vid)
+		var ef: Dictionary = vp.get("entry_from", {})
+		for ex in vp.get("exits", []):
+			var frm := str(ex["to"])
+			check(ef.has(frm), "%s: a first look from %s" % [vid, frm])
+			if ef.has(frm):
+				var want := PanoMath.wrap_yaw(float(ex["yaw"]) + 180.0)
+				var d := absf(PanoMath.wrap_yaw(float(ef[frm]["yaw"]) - want + 180.0) - 180.0)
+				check(d <= 5.0, "%s from %s: faces the way in (%s, want ≈ %s)" % [vid, frm, ef[frm]["yaw"], want])
+
+
+func test_hall_clock_from_values() -> void:
+	_profiles(func(prof: String) -> void:
+		var st := new_state("normal")
+		st.set_flag("ev." + Zone11.ENTER)
+		var hc := str(data.values(Zone11.ENTER, "normal").get("hall_clock", ""))
+		eq(hc, "15:00", "%s: the hall clock of zone 11 in values" % prof)
+		eq(Zone11.clock_hour(st), 15, "%s: three o'clock" % prof)
+		eq(str(data.values(Zone11.ENTER, "normal").get("clock", "")), "13:30", "%s: the entry after lunch" % prof))
+
+
+## The fork close-ups of the blockout (14.4) for every mark of the values, both profiles: the picture exists.
+func test_fork_pictures_for_every_mark() -> void:
+	eq(Zone11Puzzles.fork_picture("N>E", true), "cu_pass_fork_first_e", "the first fork: the arrow and the north sign")
+	eq(Zone11Puzzles.fork_picture("S>W", false), "cu_pass_fork_w", "an arrow by its side")
+	eq(Zone11Puzzles.fork_picture("ring", false), "cu_pass_fork_ring", "the ring")
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var marks: Array = data.values("PZ-PASS-02", lvl).get("marks", [])
+			for i in marks.size():
+				var pic := Zone11Puzzles.fork_picture(marks[i], i == 0)
+				check(data.texture_path("cu", pic) != "", "%s %s F%d %s: %s exists" % [prof, lvl, i + 1, marks[i], pic])
+			if str(data.values("PZ-PASS-02", lvl).get("end", "")) == "dash":
+				check(data.texture_path("cu", "cu_pass_valve_dash") != "", "%s %s: the valve with the dash" % [prof, lvl]))
+
+
+## spec v0.4 A6 п. 1 (5.1): from the moved VP-PASS-1 (x −14.1) the tap points stay apart — neighbours ≥ 14°, no
+## more than 3 in any 90° window (the exits and the zones together); the same for VP-PASS-2.
+func test_passage_tap_points_spread() -> void:
+	for vid in ["VP-PASS-1", "VP-PASS-2"]:
+		var vp := data.viewpoint(vid)
+		var ys: Array = []
+		for hid in vp.get("hotspots", []):
+			ys.append(float(data.hotspot(hid)["pos"]["yaw"]))
+		for ex in vp.get("exits", []):
+			ys.append(float(ex["yaw"]))
+		for i in ys.size():
+			for j in range(i + 1, ys.size()):
+				var d := absf(PanoMath.wrap_yaw(float(ys[i]) - float(ys[j]) + 180.0) - 180.0)
+				check(d >= 14.0, "%s: %s° and %s° are %.1f° apart (≥ 14)" % [vid, ys[i], ys[j], d])
+		for y0 in range(0, 360, 2):
+			var n := 0
+			for y in ys:
+				if PanoMath.wrap_yaw(float(y) - y0) < 90.0:
+					n += 1
+			check(n <= 3, "%s: %d points in the window %d…%d°" % [vid, n, y0, y0 + 90])

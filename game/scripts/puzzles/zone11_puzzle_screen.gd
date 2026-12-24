@@ -414,7 +414,7 @@ func _draw_periscope() -> void:
 
 ## The forks reached by the turns written so far (the true route's numbering F1…Fn).
 func reached() -> Array:
-	var p5 := Game.data.values("PZ-PASS-05", level())
+	var p5 := Zone11Puzzles.maze_plan(Game.data, level())
 	var w := Zone11Puzzles.maze_walk(p5, input["turns"])
 	return w["forks"] if str(w["end"]) == "more" else []
 
@@ -471,12 +471,12 @@ func _side_fork_marks() -> void:
 
 
 func _draw_fork_marks() -> void:
-	var p5 := Game.data.values("PZ-PASS-05", level())
+	var p5 := Zone11Puzzles.maze_plan(Game.data, level())
 	var pr := Rect2(Vector2(10, 10), Vector2(board.size.x * 0.56, board.size.y - 20))
 	var path: Array = Zone11Puzzles.maze_walk(p5, input["turns"])["path"]
 	Zone11Snaps.plan(board, p5, pr, false, path)
 	var forks := Zone11Puzzles.maze_forks(Game.data, level())
-	var courses: Array = Zone11Puzzles.pass02_route(_v.get("marks", []))["courses"]
+	var courses: Array = Zone11Puzzles.pass02_route(_v.get("marks", []), Zone11Puzzles.entry_heading(Game.data, level()))["courses"]
 	var c := Zone11Snaps.plan_cell(p5, pr)
 	for i in forks.size():
 		var q := Zone11Snaps.plan_pos(p5, pr, forks[i])
@@ -488,13 +488,48 @@ func _draw_fork_marks() -> void:
 	board.draw_rect(fr, Color(0.25, 0.18, 0.14))
 	var k := current_fork()
 	var marks: Array = _v.get("marks", [])
-	if Array(input["turns"]).size() >= forks.size() and str(_v.get("end", "")) == "dash":
+	var pic := frame_picture()
+	if pic != "" and _picture(fr, pic):
+		if k >= 0:
+			_txt(fr.position + Vector2(10, 30), "F%d" % (k + 1), TXT - 6, UiKit.LAMP)
+	elif Array(input["turns"]).size() >= forks.size() and str(_v.get("end", "")) == "dash":
 		board.draw_line(fr.get_center() - Vector2(40, 0), fr.get_center() + Vector2(40, 0), UiKit.IVORY, 8.0)   # «конец»
 	elif k >= 0 and k < marks.size():
 		_mark_frame(fr, Zone11Puzzles.parse_mark(marks[k]), k == 0)
 		_txt(fr.position + Vector2(10, 30), "F%d" % (k + 1), TXT - 6, UiKit.LAMP)
 	else:
 		_txt(fr.get_center() - Vector2(20, 0), "…", TXT + 10, UiKit.FOG)
+
+
+## The close-up of the fork now in the frame (blockout 14.4: one fork, the mark as a variant): an arrow by its side of
+## the world — cu_pass_fork_<n|e|s|w>, the first fork with the sign of the north — cu_pass_fork_first_<n|e|w>, the
+## symbols — cu_pass_fork_ring / _arcs; all turns written on normal / hard — the valve with the dash «конец»
+## (cu_pass_valve_dash). "" — nothing to show (the turns lead away from the marks).
+func frame_picture() -> String:
+	var forks := Zone11Puzzles.maze_forks(Game.data, level())
+	var marks: Array = _v.get("marks", [])
+	if Array(input["turns"]).size() >= forks.size():
+		return "cu_pass_valve_dash" if str(_v.get("end", "")) == "dash" else ""
+	var k := current_fork()
+	if k < 0 or k >= marks.size():
+		return ""
+	return Zone11Puzzles.fork_picture(marks[k], k == 0)
+
+
+var _pics := {}                       # asset → Texture2D (null — no picture: the code draws the mark)
+
+
+## The close-up `asset` fitted into r (aspect kept, centred); false — no picture yet.
+func _picture(r: Rect2, asset: String) -> bool:
+	if not _pics.has(asset):
+		_pics[asset] = Game.data.texture("cu", asset)
+	var tex: Texture2D = _pics[asset]
+	if tex == null:
+		return false
+	var sz := Vector2(tex.get_size())
+	var k := minf(r.size.x / sz.x, r.size.y / sz.y)
+	board.draw_texture_rect(tex, Rect2(r.get_center() - sz * k * 0.5, sz * k), false)
+	return true
 
 
 ## A mark of the builder cut in the wall: an arrow by the side of the world (seen on the plan's north-up frame), the
@@ -526,6 +561,10 @@ func _compass_arrow(c: Vector2, d: String, ln: float, col: Color) -> void:
 
 # ============================================================ PASS-05 «Путь к башне» (6.9)
 
+func valve_picture() -> String:
+	return "cu_pass_valve_dash" if str(Game.data.values("PZ-PASS-02", level()).get("end", "")) == "dash" else "cu_pass_valve"
+
+
 func put_path_turn(t: String) -> void:
 	if _done or locked():
 		return
@@ -540,7 +579,7 @@ func put_path_turn(t: String) -> void:
 		var ans: Array = Zone11Puzzles.solution(Game.data, pz, level())["turns"]
 		var i := Array(input["turns"]).size() - 1
 		if str(ans[i]) != t:
-			_walk = Zone11Puzzles.maze_walk(Game.data.values("PZ-PASS-05", level()), input["turns"])
+			_walk = Zone11Puzzles.maze_walk(Zone11Puzzles.maze_plan(Game.data, level()), input["turns"])
 			input["turns"].pop_back()
 			fb_params = {}
 			wrong("wrong")
@@ -577,7 +616,7 @@ func _maze_go() -> void:
 	var res := Zone11Puzzles.pass05_check(Game.data, level(), turns, hidden)
 	var to_valve := bool(res["at_valve"])
 	if to_valve and not Zone11.valve_open(Game.state):
-		_walk = Zone11Puzzles.maze_walk(Game.data.values("PZ-PASS-05", level()), turns)
+		_walk = Zone11Puzzles.maze_walk(Zone11Puzzles.maze_plan(Game.data, level()), turns)
 		Game.state.set_flag(Zone11.AT_VALVE)
 		_say(Zone11.valve_blocked_line(Game.data))
 		_save_progress()
@@ -631,7 +670,7 @@ func _side_maze_path() -> void:
 
 
 func _draw_maze_path() -> void:
-	var p5 := Game.data.values("PZ-PASS-05", level())
+	var p5 := Zone11Puzzles.maze_plan(Game.data, level())
 	var pr := Rect2(Vector2(10, 10), board.size - Vector2(20, 20))
 	var path: Array = _walk.get("path", [])
 	Zone11Snaps.plan(board, p5, pr, Game.state.clues.has("CL-HIDDEN-FORK"), path)
@@ -659,6 +698,10 @@ func _draw_maze_path() -> void:
 		_compass_arrow(Zone11Snaps.plan_pos(p5, pr, h) + Vector2(c * 0.6, c * 0.6), hd, c * 0.25, UiKit.LAMP)
 	if not _walk.is_empty() and not path.is_empty():
 		board.draw_circle(Zone11Snaps.plan_pos(p5, pr, path[-1]), maxf(c * 0.25, 6.0), Color(1.0, 0.8, 0.4))   # the lantern
+	if Game.state.has(Zone11.AT_VALVE):
+		# at the valve: its close-up in the corner — on normal / hard with the dash «конец» of the marks (10.1)
+		var vr := Rect2(Vector2(board.size.x * 0.66, board.size.y * 0.62), Vector2(board.size.x * 0.32, board.size.y * 0.34))
+		_picture(vr, valve_picture())
 
 
 # ============================================================ GATE-04 «Лента ворот, ещё раз» (6.6)

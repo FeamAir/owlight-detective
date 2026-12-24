@@ -74,8 +74,14 @@ static func entry_seen(st: GameState) -> void:
 	st.flags.erase(ENTRY_UNSEEN)
 
 
-## The hour on the hall clock: three the whole zone (clock_15).
+## The hour on the hall clock: one time the whole zone (clock_15) — values EV-ZONE11-ENTER.hall_clock (15:00); the
+## entry itself is after lunch (clock 13:30, spec 1). Without the key — the slice's clock hour.
 static func clock_hour(st: GameState) -> int:
+	if not in_zone(st):
+		return 0
+	var hc := str(st.data.values(ENTER, st.difficulty).get("hall_clock", ""))
+	if hc.contains(":"):
+		return int(hc.get_slice(":", 0))
 	var h := 0
 	for c in slice11(st.data).get("clock", []):
 		if st.cond_ok(c.get("when")):

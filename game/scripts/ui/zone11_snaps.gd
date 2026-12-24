@@ -32,7 +32,7 @@ static func draw(ci: CanvasItem, data: GameData, id: String, level: String, r: R
 		"SNAP-DIN-SEATING":
 			seating(ci, data.values("PZ-DIN-02", level), r)
 		"SNAP-PASS-PLAN":
-			plan(ci, data.values("PZ-PASS-05", level), r, hidden_shown, [])
+			plan(ci, Zone11Puzzles.maze_plan(data, level), r, hidden_shown, [])
 		"SNAP-PASS-PERISCOPE":
 			periscope(ci, data.values("PZ-PASS-03", level), r, [], {})
 

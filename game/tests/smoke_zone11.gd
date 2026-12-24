@@ -567,6 +567,8 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	var m: Variant = Zone10Puzzles.mistake(_g.data, pz, _lvl) if z10 else Zone11Puzzles.mistake(_g.data, pz, _lvl)
 	if pz == "PZ-PASS-03" and _lvl == "easy":
 		m = null                                    # easy: the light is seen at once — there is no «Зажечь фонарь»
+	if pz == "PZ-PASS-02":
+		_expect(str(scr.frame_picture()).begins_with("cu_pass_fork_first_"), "PASS-02: the first fork's close-up (%s)" % scr.frame_picture())
 	if pz == "PZ-PASS-01":
 		var s0 := str(Zone11Puzzles.pass01_spots(scr._v)[0])
 		scr.tap_board(scr.wire_spot_pos(s0))
