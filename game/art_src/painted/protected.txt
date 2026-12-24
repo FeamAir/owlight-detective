@@ -28,8 +28,7 @@ assets/cu/*.jpg*
 !assets/cu/cu_work_drive_bay.jpg*
 # zone 8 blockout outputs, NOT painted yet (slice-08 v0.2) — art_src/blockout_zone8.gd; same rule as zone 5.
 # The ten zone 8 close-ups are painted (2026-12-24, docs/art/zone8-paint-log.md, artist 2).
-!assets/pano/pan_sec_1_eve.jpg*
-!assets/pano/pan_mus_1_eve.jpg*
+# pan_sec_1_eve and pan_mus_1_eve are painted (2026-12-24, docs/art/zone8-paint-log.md, artist 1).
 # zone 9 blockout outputs, NOT painted yet (slice-09 v0.2) — art_src/blockout_zone9.gd; same rule as zone 5.
 !assets/pano/pan_nurs_1_lantern.jpg*
 !assets/pano/pan_boud_1_eve.jpg*

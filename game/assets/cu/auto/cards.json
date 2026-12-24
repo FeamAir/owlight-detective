@@ -239,7 +239,7 @@
  },
  "HS-MUS-PIANOLA": {
   "pano": "pan_mus_1_eve",
-  "pano_sha1": "55bfe1743eb7fd94757e795cc7dc043da70378cc",
+  "pano_sha1": "c2a23ccd916fd85127241b406ff2f50db622ae9a",
   "spec": {
    "h": 960,
    "pitch": -20.7,
@@ -309,7 +309,7 @@
  },
  "HS-SEC-CORRDOOR": {
   "pano": "pan_sec_1_eve",
-  "pano_sha1": "76a09ec47bb28965c50a9146dd0f8834edf62c3e",
+  "pano_sha1": "0a3cb87aff04881ed5ce109a8fbcf5a5e39f7060",
   "spec": {
    "h": 960,
    "pitch": -8.1,
@@ -323,7 +323,7 @@
  },
  "HS-SEC-PHONE": {
   "pano": "pan_sec_1_eve",
-  "pano_sha1": "76a09ec47bb28965c50a9146dd0f8834edf62c3e",
+  "pano_sha1": "0a3cb87aff04881ed5ce109a8fbcf5a5e39f7060",
   "spec": {
    "h": 960,
    "pitch": -0.5,

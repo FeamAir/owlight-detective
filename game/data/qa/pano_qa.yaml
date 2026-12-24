@@ -1029,3 +1029,58 @@ zones:
     accepted:   # QA zone7-paint-r1 С-4: вёсел ровно 4 пары (values PZ-PIER-04 oars [1..4]) — в каркасе 3 крюка
       - {what: extra, where: VP-SHED-1, yaw: 80.0, pitch: -2.0, why: "сарай: четвёртая пара вёсел на своём крюке справа от третьей (С-4, решение директора), лопасти за крышкой сундука"}
       - {what: extra, where: VP-SHED-1, yaw: 82.0, pitch: -2.0, why: "сарай: четвёртая пара вёсел, второе весло пары (С-4)"}
+  zone8:
+    # Зона 8 (slice-08-spec v0.3, 5.1–5.5): кабинет секретаря и музыкальный салон, сразу вечерние. Роспись по каркасу
+    # (art_src/blockout_zone8.gd A1–A2): материалы Kontext по видам каркаса, свет каркаса выровнен, пол и потолок салона —
+    # в мировых координатах, предметы дописаны каждый в своём контуре (docs/art/zone8-paint-log.md, художник 1).
+    viewpoints: [VP-SEC-1, VP-MUS-1]
+    touch: true
+    flat: true
+    objects:
+      - {id: sec_basket, obj_id: sec_basket}
+      - {id: sec_cabinet, obj_id: sec_cabinet}
+      - {id: sec_calendar, obj_id: sec_calendar}
+      - {id: sec_carbon, obj_id: sec_carbon}
+      - {id: sec_corrdoor, obj_id: sec_corrdoor}
+      - {id: sec_curtain, obj_id: sec_curtain}
+      - {id: sec_desk, obj_id: sec_desk}
+      - {id: sec_diary, obj_id: sec_diary}
+      - {id: sec_lamp, obj_id: sec_lamp}
+      - {id: sec_ledgers, obj_id: sec_ledgers}
+      - {id: sec_phone, obj_id: sec_phone}
+      - {id: sec_safe, obj_id: sec_safe}
+      - {id: sec_schedule, obj_id: sec_schedule}
+      - {id: sec_stand, obj_id: sec_stand}
+      - {id: sec_studydoor, obj_id: sec_studydoor}
+      - {id: mus_cabinet, obj_id: mus_cabinet}
+      - {id: mus_case, obj_id: mus_case}
+      - {id: mus_cylbox, obj_id: mus_cylbox}
+      - {id: mus_door, obj_id: mus_door}
+      - {id: mus_drawer, obj_id: mus_drawer}
+      - {id: mus_drum, obj_id: mus_drum}
+      - {id: mus_horn, obj_id: mus_horn}
+      - {id: mus_lever, obj_id: mus_lever}
+      - {id: mus_phono, obj_id: mus_phono}
+      - {id: mus_pianola, obj_id: mus_pianola}
+      - {id: mus_roll, obj_id: mus_roll}
+      - {id: mus_selector, obj_id: mus_selector}
+      - {id: mus_speed, obj_id: mus_speed}
+    # Каркас до росписи: панорамы зоны 8 из коммита 6668d60.
+    ref_dir: builds/zone8-blockout/ref
+    ref_commit: 6668d60
+    decor_frames: []
+    accepted:   # витрина салона: шкатулки и фигурки видны сквозь стекло (в каркасе стекло — ровная поверхность)
+      - {what: mus_drawer, where: VP-MUS-1, why: "салон: ящичек пианолы нарисован ровно в контуре каркаса (стык, губа, ручка); сдвиг 3° тянет к краю клавиш прямо над ним"}
+      - {what: extra, where: VP-MUS-1, yaw: 267.0, pitch: -7.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 267.0, pitch: -13.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 267.0, pitch: -19.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 273.0, pitch: -7.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 273.0, pitch: -13.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 273.0, pitch: -19.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 279.0, pitch: -7.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 279.0, pitch: -13.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 279.0, pitch: -19.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 284.0, pitch: -7.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 284.0, pitch: -13.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 284.0, pitch: -19.0, why: "салон: шкатулки, фигурки и полка за стеклом витрины (как в каркасе)"}
+      - {what: extra, where: VP-MUS-1, yaw: 62.5, pitch: -13.0, why: "салон: резной кронштейн консоли пианолы слева от клавиш"}

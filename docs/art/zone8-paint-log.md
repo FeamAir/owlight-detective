@@ -7,7 +7,76 @@
 
 ## Художник 1: панорамы pan_sec_1_eve, pan_mus_1_eve и вечерние слои eve_* (лимит $10)
 
-(раздел художника 1)
+Блоки 1 и 4 плана. Логгер запросов — `game/art_src/painted/z8/fal_z8.py`: пишет строки только в этот раздел.
+
+### Траты
+
+| # | Время (UTC) | Модель | Что | Шт. | $ | Итого $ | Итог |
+|---|---|---|---|---|---|---|---|
+| 1 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 180_0_90 | 1 | 0.040 | 0.040 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 2 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 225_0_90 | 1 | 0.040 | 0.080 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 3 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 135_0_90 | 1 | 0.040 | 0.120 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 4 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 90_0_90 | 1 | 0.040 | 0.160 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 5 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 0_0_90 | 1 | 0.040 | 0.200 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 6 | 12-24 02:08 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 45_0_90 | 1 | 0.040 | 0.240 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 7 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 315_0_90 | 1 | 0.040 | 0.280 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 8 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 270_0_90 | 1 | 0.040 | 0.320 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 9 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 0_m50_90 | 1 | 0.040 | 0.360 | ok → K_0_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 10 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 90_m50_90 | 1 | 0.040 | 0.400 | ok → K_90_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 11 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 180_m50_90 | 1 | 0.040 | 0.440 | ok → K_180_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 12 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 270_m50_90 | 1 | 0.040 | 0.480 | ok → K_270_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 13 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 0_89_110 | 1 | 0.040 | 0.520 | ok → K_0_89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 14 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext материалы вид 0_m89_110 | 1 | 0.040 | 0.560 | ok → K_0_m89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 15 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы (проба) вид 270_0_90 | 1 | 0.040 | 0.600 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 16 | 12-24 02:09 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы (проба) вид 135_0_90 | 1 | 0.040 | 0.640 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 17 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 135_0_90 | 1 | 0.040 | 0.680 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 18 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 225_0_90 | 1 | 0.040 | 0.720 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 19 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 45_0_90 | 1 | 0.040 | 0.760 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 20 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 90_0_90 | 1 | 0.040 | 0.800 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 21 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 180_0_90 | 1 | 0.040 | 0.840 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 22 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 0_0_90 | 1 | 0.040 | 0.880 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 23 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 270_0_90 | 1 | 0.040 | 0.920 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 24 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 315_0_90 | 1 | 0.040 | 0.960 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 25 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 90_m50_90 | 1 | 0.040 | 1.000 | ok → K_90_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 26 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 180_m50_90 | 1 | 0.040 | 1.040 | ok → K_180_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 27 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 270_m50_90 | 1 | 0.040 | 1.080 | ok → K_270_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 28 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 0_m50_90 | 1 | 0.040 | 1.120 | ok → K_0_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 29 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 0_89_110 | 1 | 0.040 | 1.160 | ok → K_0_89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 30 | 12-24 02:10 | `fal-ai/flux-pro/kontext` | SEC-1 Kontext только материалы вид 0_m89_110 | 1 | 0.040 | 1.200 | ok → K_0_m89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 31 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 45_0_90 | 1 | 0.040 | 1.240 | ok → K_45_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 32 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 0_0_90 | 1 | 0.040 | 1.280 | ok → K_0_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 33 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 135_0_90 | 1 | 0.040 | 1.320 | ok → K_135_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 34 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 90_0_90 | 1 | 0.040 | 1.360 | ok → K_90_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 35 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 225_0_90 | 1 | 0.040 | 1.400 | ok → K_225_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 36 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 180_0_90 | 1 | 0.040 | 1.440 | ok → K_180_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 37 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 270_0_90 | 1 | 0.040 | 1.480 | ok → K_270_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 38 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 180_m50_90 | 1 | 0.040 | 1.520 | ok → K_180_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 39 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 270_m50_90 | 1 | 0.040 | 1.560 | ok → K_270_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 40 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 0_m50_90 | 1 | 0.040 | 1.600 | ok → K_0_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 41 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 90_m50_90 | 1 | 0.040 | 1.640 | ok → K_90_m50_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 42 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 315_0_90 | 1 | 0.040 | 1.680 | ok → K_315_0_90/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 43 | 12-24 02:13 | `fal-ai/flux-pro/kontext` | MUS-1 Kontext только материалы вид 0_m89_110 | 1 | 0.040 | 1.720 | ok → K_0_m89_110/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 44 | 12-24 02:41 | `fal-ai/flux-pro/kontext` | eve_corr_1 проба: шторы задёрнуты (Kontext) | 1 | 0.040 | 1.760 | ok → evt/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 45 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_curtain (Kontext по каркасу) | 1 | 0.040 | 1.800 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 46 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_led (Kontext по каркасу) | 1 | 0.040 | 1.840 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 47 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_basket (Kontext по каркасу) | 1 | 0.040 | 1.880 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 48 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_desk (Kontext по каркасу) | 1 | 0.040 | 1.920 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 49 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_cab (Kontext по каркасу) | 1 | 0.040 | 1.960 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 50 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_phone (Kontext по каркасу) | 1 | 0.040 | 2.000 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 51 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_sched (Kontext по каркасу) | 1 | 0.040 | 2.040 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 52 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_safe (Kontext по каркасу) | 1 | 0.040 | 2.080 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 53 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_corr (Kontext по каркасу) | 1 | 0.040 | 2.120 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 54 | 12-24 03:11 | `fal-ai/flux-pro/kontext` | предмет s_study (Kontext по каркасу) | 1 | 0.040 | 2.160 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 55 | 12-24 03:13 | `fal-ai/flux-pro/kontext` | предмет s_chair (Kontext по каркасу) | 1 | 0.040 | 2.200 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 56 | 12-24 03:13 | `fal-ai/flux-pro/kontext` | предмет s_coat (Kontext по каркасу) | 1 | 0.040 | 2.240 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 57 | 12-24 03:22 | `fal-ai/flux-pro/kontext` | предмет m_case (Kontext по каркасу) | 1 | 0.040 | 2.280 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 58 | 12-24 03:22 | `fal-ai/flux-pro/kontext` | предмет m_pianola (Kontext по каркасу) | 1 | 0.040 | 2.320 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 59 | 12-24 03:22 | `fal-ai/flux-pro/kontext` | предмет m_phono (Kontext по каркасу) | 1 | 0.040 | 2.360 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 60 | 12-24 03:22 | `fal-ai/flux-pro/kontext` | предмет m_door (Kontext по каркасу) | 1 | 0.040 | 2.400 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 61 | 12-24 03:23 | `fal-ai/flux-pro/kontext` | предмет m_sconce (Kontext по каркасу) | 1 | 0.040 | 2.440 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 62 | 12-24 03:23 | `fal-ai/flux-pro/kontext` | предмет m_lamp1 (Kontext по каркасу) | 1 | 0.040 | 2.480 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 63 | 12-24 03:23 | `fal-ai/flux-pro/kontext` | предмет m_stand (Kontext по каркасу) | 1 | 0.040 | 2.520 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 64 | 12-24 03:23 | `fal-ai/flux-pro/kontext` | предмет m_lamp2 (Kontext по каркасу) | 1 | 0.040 | 2.560 | ok → K/ (1 файл.) [X-Fal-Billable-Units=1] |
 
 ## Художник 2: крупные планы, иконки, слои состояний (лимит $8)
 
@@ -48,6 +117,13 @@
 | 30 | 12-24 02:32 | `fal-ai/flux-pro/kontext` | иконка item_nursery_key: рендер → фото (Kontext) | 1 | 0.040 | 1.572 | ok → icon_item_nursery_key_3/ (1 файл.) [X-Fal-Billable-Units=1] |
 | 31 | 12-24 02:32 | `fal-ai/birefnet/v2` | иконка item_key_plate: вырезка фона (BiRefNet) | 1 | 0.002 | 1.574 | ok → matte/ (1 файл.) |
 | 32 | 12-24 02:32 | `fal-ai/birefnet/v2` | иконка item_nursery_key: вырезка фона (BiRefNet) | 1 | 0.002 | 1.576 | ok → matte/ (1 файл.) |
+| 33 | 12-24 02:35 | `fal-ai/flux-general/inpainting` | salon_door_open VP-LIV-1: inpaint проёма | 1 | 0.086 | 1.662 | ok → salon_p1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 34 | 12-24 02:43 | `fal-ai/flux-general/inpainting` | слой/деталь ring_cu (inpaint кусочка 768) | 1 | 0.050 | 1.712 | ok → fig_ring_cu/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 35 | 12-24 02:43 | `fal-ai/flux-general/inpainting` | слой/деталь base_cu (inpaint кусочка 768) | 1 | 0.050 | 1.762 | ok → fig_base_cu/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 36 | 12-24 02:52 | `fal-ai/flux-general/inpainting` | слой/деталь cyl1901 (inpaint кусочка 768) | 1 | 0.050 | 1.812 | ok → fig_cyl1901/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 37 | 12-24 02:54 | `fal-ai/flux-pro/kontext` | safeopen: крупный план (Kontext по каркасу) | 1 | 0.040 | 1.852 | ok → safeopen_k1/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 38 | 12-24 02:56 | `fal-ai/flux-general/inpainting` | слой/деталь safe_open (inpaint кусочка 768) | 1 | 0.050 | 1.902 | ok → fig_safe_open/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 39 | 12-24 03:45 | `fal-ai/flux-pro/kontext/multi` | owlbot: крупный план (Kontext multi, каркас + образец) | 1 | 0.040 | 1.942 | ok → owlbot_k1/ (1 файл.) [X-Fal-Billable-Units=1] |
 
 ### Крупные планы (блок 2) — 24.12
 
@@ -80,3 +156,70 @@
 `icon_finish.py` (тень, без обводки), `render_icons.sh --stamp`. Скрипт — `z8b/icon8.py`.
 - **item_key_plate** — плоская латунная пластина с язычком и квадратными зубцами (та же, что войдёт в скважину смежной двери).
 - **item_nursery_key** — старый кованый железный ключ: кольцо, тонкий стержень, плоская бородка с вырезом.
+
+### Слои состояний (блок 5) — 24.12
+
+Слои лежат в `game/art_src/painted/patches/` (копия байт в байт — `game/assets/patches/`), поэтому render_patches их
+не перерисовывает. Где рамка каркаса не покрывала нужное место, я правил только запись этого слоя в
+`game/data/world/patch_layers.yaml` (cam, yaw/pitch, размеры, px). Это `terrace_shutters` ×2 и `midnight_ring_up`
+(VP-STUDY-1 и крупный план).
+
+| Слой | Где | Как сделан |
+|---|---|---|
+| salon_door_open | VP-LIV-1 | flux inpaint проёма: створка приоткрыта, за ней салон в тёмно-красном, лампа с бахромой; кресло и пол не тронуты |
+| secdoor_open | VP-STUDY-1, VP-STUDY-2 | вручную: щель тёплого света у замка, засветка косяка, клин света на полу; створка, скважина и пластина на месте (secret_plate_in_door совпадает); сова на STUDY-2 не задета |
+| terrace_shutters | VP-STUDY-1, VP-STUDY-2 | вручную: за стёклами закрытые деревянные жалюзи-ставни, тусклые, с отблеском на стекле; рама, переплёт и ручки остались; рамка расширена на всю дверь |
+| midnight_ring_up | VP-STUDY-1, VP-STUDY-2, cu_midnight_reading | вручную: латунное кольцо с 12 рисками поднято за спиной совы, отсек в основании открыт, из щели торчит перфокарта; крупнее и контрастнее, чем в каркасе (QA М-6). Две пробы fal для крупного плана (строки 34–35) отброшены: модель дорисовала вторую сову и миниатюру |
+| nursdoor_unlocked | VP-GAL-1, cu_gal_nursdoor | вручную: дверь приоткрыта у замка (тёмная щель в неосвещённую детскую, тень на полу), в скважине железный ключ с кольцом, как на иконке item_nursery_key |
+
+Скрипты: `game/art_src/painted/z8b/` (secdoor.py, shutters.py, ring.py, ringpano.py, nurs.py, figm8.py, pv2.py, pview.py,
+cmp.py, mklayer.py). Пути в них заданы относительно рабочей папки художника.
+
+### Слои на новых местах (блок 6), крупные планы — 24.12
+
+| Слой | Крупный план | Как сделан |
+|---|---|---|
+| carbon_on_desk | cu_sec_desk | вручную: смятая копирка (сине-чёрная, со складками и блеском от лампы) лежит на стопке бумаги у лампы, угол свисает; пресс-папье на месте |
+| sec_safe_open | cu_sec_safe | Kontext (строка 37): дверца открыта на нас, внутри пусто, на полке одна папка; картинку перспективой подогнал под фасад сейфа основы, верх правой стенки взят из основы. Проба inpaint (строка 38) отброшена: модель вставила второй сейф |
+| phono_crank | cu_mus_phono | вручную: латунная рукоять с деревянной ручкой в гнезде на правом боку ящика фонографа; рамка подогнана |
+| cyl_1893_on | cu_mus_phono | вручную: на валу чёрный валик вместо коричневого, барабан за стеклом повёрнут на шаг (торцы коробок стоят по-другому); рамка подогнана (вал и окошко) |
+| pianola_drawer_open | cu_mus_pianola | вручную: ящичек выдвинут на нас, внутри пустой тёмно-красный бархат с вмятиной |
+
+Основа `cu_mus_phono`: на валу не было валика (spec 313: «на валу — валик с ярлыком на торце»). Я дорисовал коричневый
+валик под рычагом мембраны, ярлык на торце пустой. Проба inpaint (строка 36) отброшена: модель стёрла рычаг.
+Панорамные части блока 6 (VP-SEC-1, VP-MUS-1) — после панорам художника 1.
+
+### Рамки слоёв, исправленные вручную в patch_layers.yaml
+
+render_patches.sh оставляет записи расписанных слоёв как есть, поэтому эти правки сохранятся.
+
+| Слой | Где | Было → стало |
+|---|---|---|
+| terrace_shutters | VP-STUDY-1 | cam yaw 138.64 / pitch −5.81, tx 0.1638, ty 0.2668, rect [0, 0.0628, 0.35, 1], px 308×1343 → cam yaw 134.3 / pitch −5.2, tx 0.1334, ty 0.2089, rect [0, 0, 1, 1], px 480×752 (вся дверь) |
+| terrace_shutters | VP-STUDY-2 | cam yaw 141.7 / pitch −4.76, tx 0.1558, ty 0.2010, rect [0.2639, 0.0064, 0.5763, 1], px 264×1083 → cam yaw 142.75 / pitch −4.5, tx 0.0998, ty 0.1763, rect [0, 0, 1, 1], px 400×707 |
+| midnight_ring_up | VP-STUDY-1 | cam yaw 347.36 / pitch −11.62, tx 0.0964, ty 0.1323, px 442×676 → cam yaw 347.6 / pitch −9.0, tx 0.105, ty 0.16, rect [0, 0, 1, 1], px 442×674 (кольцо над головой) |
+| midnight_ring_up | cu_midnight_reading | rect [0.3725, 0.0667, 0.2888, 0.9333], px 462×672 → rect [0.4, 0.1389, 0.3875, 0.8611], px 620×620 |
+| cyl_1893_on | cu_mus_phono | rect [0.4363, 0.0944, 0.09, 0.1042], px 144×75 → rect [0.4313, 0.2361, 0.1688, 0.4583], px 270×330 (вал и окошко барабана) |
+| phono_crank | cu_mus_phono | rect [0.5663, 0.3125, 0.0519, 0.0444], px 83×32 → rect [0.5687, 0.2889, 0.0375, 0.0778], px 60×56 |
+
+### Сова на донце шкатулки — 24.12
+
+На `cu_mus_box_bottom` сова теперь та же фигура, что в витрине `cu_mus_boxes`: чешуйчатая грудь, круглые глаза
+с ободками, короткие ушки, круглый пенёк-подставка. Сделано Kontext multi (строка 39, основа + сова из витрины),
+сову вырезал и вставил на место старой в масштабе основы, крышку под старыми лапами восстановил по рядам
+(`z8b/owlswap.py`).
+
+### Слои блока 6 на панорамах (по pan_sec_1_eve и pan_mus_1_eve художника 1) — 24.12
+
+Все шесть сделаны вручную, fal не тратился. Скрипты лежат в `z8b/` (safe_pano.py, drawer_pano.py), остальные — короткие вызовы carbon.py и crank.py.
+
+| Слой | Точка | Что |
+|---|---|---|
+| carbon_on_desk | VP-SEC-1 | копирка лежит на стопке бумаги справа от пресс-папье. **Рамка расширена**: cam yaw 4.74 / pitch −15.48, tx 0.0786, ty 0.032, rect [0, 0, 1, 1], px 400×163 (было tx 0.0982, ty 0.0288, rect [0.178, 0.449, 0.796, 0.905], px 332×72 — верх стопки в рамку не попадал) |
+| sec_safe_open | VP-SEC-1 | дверца распахнута влево на петлях, видна её внутренняя сторона с засовом; внутри темно, на полке серая папка (как на cu_sec_safe) |
+| secret_plate_in_door | VP-SEC-1 | латунная пластина с вырезом торчит из скважины под ручкой |
+| phono_crank | VP-MUS-1 | латунная рукоять с деревянной ручкой на правом боку ящика фонографа |
+| cyl_1893_on | VP-MUS-1 | на валу чёрный восковой валик вместо коричневого, с бликом сверху |
+| pianola_drawer_open | VP-MUS-1 | ящичек выдвинут, внутри пустой тёмно-красный бархат |
+
+Карточки HS-MUS-PIANOLA, HS-SEC-CORRDOOR и HS-SEC-PHONE заново нарезаны `cut_cards.py --stale`, их панорамы перерисованы.
