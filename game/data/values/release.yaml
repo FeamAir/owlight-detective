@@ -1641,6 +1641,8 @@ EV-ZONE10-ENTER:   # сюжетные часы (как в test): часы хол
   all: { clock: '09:00' }
 EV-Z10-LUNCH:   # {lunch_time} (slice_10.yaml text_params)
   all: { clock: '13:00' }
+EV-ZONE11-ENTER:   # сюжетные часы (как в test): вход ≈ 13:30, часы холла — три всю зону (clock_15)
+  all: { clock: '13:30', hall_clock: '15:00' }
 
 # ======================================================================== зона 11 (slice-11-spec v0.2, 10.2)
 PZ-PASS-04:   # ответ — цифры PZ-SEC-02.all.felix_reg_no релиза ('58/34' → [5, 8, 3, 4])

@@ -276,3 +276,43 @@ func test_text_params_and_route_words() -> void:
 			var en := Zone11.route_words(data, lvl, "en")
 			eq(ru.split(",").size(), Array(data.values("PZ-PASS-02", lvl)["answer"]).size(), "%s %s: a word per fork «%s»" % [prof, lvl, ru])
 			check(ru != en, "%s %s: the words by the language" % [prof, lvl]))
+
+
+## Owner's coordinator (after the blockout): the first look into a node of the passages comes from the geometry —
+## Clara faces the way she walked in, the opposite of the mark that leads back (within 5°).
+func test_passage_entry_views_follow_geometry() -> void:
+	for vid in ["VP-PASS-1", "VP-PASS-2"]:
+		var vp := data.viewpoint(vid)
+		var ef: Dictionary = vp.get("entry_from", {})
+		for ex in vp.get("exits", []):
+			var frm := str(ex["to"])
+			check(ef.has(frm), "%s: a first look from %s" % [vid, frm])
+			if ef.has(frm):
+				var want := PanoMath.wrap_yaw(float(ex["yaw"]) + 180.0)
+				var d := absf(PanoMath.wrap_yaw(float(ef[frm]["yaw"]) - want + 180.0) - 180.0)
+				check(d <= 5.0, "%s from %s: faces the way in (%s, want ≈ %s)" % [vid, frm, ef[frm]["yaw"], want])
+
+
+func test_hall_clock_from_values() -> void:
+	_profiles(func(prof: String) -> void:
+		var st := new_state("normal")
+		st.set_flag("ev." + Zone11.ENTER)
+		var hc := str(data.values(Zone11.ENTER, "normal").get("hall_clock", ""))
+		eq(hc, "15:00", "%s: the hall clock of zone 11 in values" % prof)
+		eq(Zone11.clock_hour(st), 15, "%s: three o'clock" % prof)
+		eq(str(data.values(Zone11.ENTER, "normal").get("clock", "")), "13:30", "%s: the entry after lunch" % prof))
+
+
+## The fork close-ups of the blockout (14.4) for every mark of the values, both profiles: the picture exists.
+func test_fork_pictures_for_every_mark() -> void:
+	eq(Zone11Puzzles.fork_picture("N>E", true), "cu_pass_fork_first_e", "the first fork: the arrow and the north sign")
+	eq(Zone11Puzzles.fork_picture("S>W", false), "cu_pass_fork_w", "an arrow by its side")
+	eq(Zone11Puzzles.fork_picture("ring", false), "cu_pass_fork_ring", "the ring")
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var marks: Array = data.values("PZ-PASS-02", lvl).get("marks", [])
+			for i in marks.size():
+				var pic := Zone11Puzzles.fork_picture(marks[i], i == 0)
+				check(data.texture_path("cu", pic) != "", "%s %s F%d %s: %s exists" % [prof, lvl, i + 1, marks[i], pic])
+			if str(data.values("PZ-PASS-02", lvl).get("end", "")) == "dash":
+				check(data.texture_path("cu", "cu_pass_valve_dash") != "", "%s %s: the valve with the dash" % [prof, lvl]))

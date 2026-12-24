@@ -490,7 +490,10 @@ viewpoints:
     panorama: pan_pass_1
     heading: 180
     entry_yaw: 180
-    entry_from: {VP-CEL-1: {yaw: 270}, VP-PASS-2: {yaw: 315}, VP-BIL-1: {yaw: 166}}
+    # entry_from (blockout_zone11.gd): Clara faces the way she walked in — the opposite of the mark back (the ladder
+    #   from the cellar lands east of the eye → west; the main passage comes in at the south-east corner → north-west;
+    #   the flight from П34 comes down from the north → south)
+    entry_from: {VP-CEL-1: {yaw: 90}, VP-PASS-2: {yaw: 143}, VP-BIL-1: {yaw: 8}}
     interior: true
     light: lantern
     exits:
@@ -505,7 +508,8 @@ viewpoints:
     panorama: pan_pass_2
     heading: 90
     entry_yaw: 90
-    entry_from: {VP-STUDY-1: {yaw: 186}, VP-PASS-1: {yaw: 34}}
+    # entry_from: as VP-PASS-1 — the iron ladder on the north wall → south; the main passage from the west → north-east
+    entry_from: {VP-STUDY-1: {yaw: 95}, VP-PASS-1: {yaw: 302}}
     interior: true
     light: lantern
     exits:

@@ -232,6 +232,18 @@ static func pass02_route(marks: Array, start: String = "N") -> Dictionary:
 	return {"route": route, "courses": courses}
 
 
+## The close-up of a fork by its mark (blockout 14.4): cu_pass_fork_<n|e|s|w> (an arrow by its side of the world),
+## the first fork — cu_pass_fork_first_<n|e|w> (with the sign of the north), cu_pass_fork_ring / _arcs.
+static func fork_picture(mark: Variant, first: bool) -> String:
+	var pm := parse_mark(mark)
+	match str(pm["kind"]):
+		"arrow":
+			return "cu_pass_fork_%s%s" % ["first_" if first else "", str(pm["arrow"]).to_lower()]
+		"ring", "arcs":
+			return "cu_pass_fork_" + str(pm["kind"])
+	return ""
+
+
 static func pass02_answer(v: Dictionary) -> Array:
 	return _strs(v.get("answer", []))
 

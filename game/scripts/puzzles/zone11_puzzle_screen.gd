@@ -488,13 +488,48 @@ func _draw_fork_marks() -> void:
 	board.draw_rect(fr, Color(0.25, 0.18, 0.14))
 	var k := current_fork()
 	var marks: Array = _v.get("marks", [])
-	if Array(input["turns"]).size() >= forks.size() and str(_v.get("end", "")) == "dash":
+	var pic := frame_picture()
+	if pic != "" and _picture(fr, pic):
+		if k >= 0:
+			_txt(fr.position + Vector2(10, 30), "F%d" % (k + 1), TXT - 6, UiKit.LAMP)
+	elif Array(input["turns"]).size() >= forks.size() and str(_v.get("end", "")) == "dash":
 		board.draw_line(fr.get_center() - Vector2(40, 0), fr.get_center() + Vector2(40, 0), UiKit.IVORY, 8.0)   # «конец»
 	elif k >= 0 and k < marks.size():
 		_mark_frame(fr, Zone11Puzzles.parse_mark(marks[k]), k == 0)
 		_txt(fr.position + Vector2(10, 30), "F%d" % (k + 1), TXT - 6, UiKit.LAMP)
 	else:
 		_txt(fr.get_center() - Vector2(20, 0), "…", TXT + 10, UiKit.FOG)
+
+
+## The close-up of the fork now in the frame (blockout 14.4: one fork, the mark as a variant): an arrow by its side of
+## the world — cu_pass_fork_<n|e|s|w>, the first fork with the sign of the north — cu_pass_fork_first_<n|e|w>, the
+## symbols — cu_pass_fork_ring / _arcs; all turns written on normal / hard — the valve with the dash «конец»
+## (cu_pass_valve_dash). "" — nothing to show (the turns lead away from the marks).
+func frame_picture() -> String:
+	var forks := Zone11Puzzles.maze_forks(Game.data, level())
+	var marks: Array = _v.get("marks", [])
+	if Array(input["turns"]).size() >= forks.size():
+		return "cu_pass_valve_dash" if str(_v.get("end", "")) == "dash" else ""
+	var k := current_fork()
+	if k < 0 or k >= marks.size():
+		return ""
+	return Zone11Puzzles.fork_picture(marks[k], k == 0)
+
+
+var _pics := {}                       # asset → Texture2D (null — no picture: the code draws the mark)
+
+
+## The close-up `asset` fitted into r (aspect kept, centred); false — no picture yet.
+func _picture(r: Rect2, asset: String) -> bool:
+	if not _pics.has(asset):
+		_pics[asset] = Game.data.texture("cu", asset)
+	var tex: Texture2D = _pics[asset]
+	if tex == null:
+		return false
+	var sz := Vector2(tex.get_size())
+	var k := minf(r.size.x / sz.x, r.size.y / sz.y)
+	board.draw_texture_rect(tex, Rect2(r.get_center() - sz * k * 0.5, sz * k), false)
+	return true
 
 
 ## A mark of the builder cut in the wall: an arrow by the side of the world (seen on the plan's north-up frame), the
@@ -525,6 +560,10 @@ func _compass_arrow(c: Vector2, d: String, ln: float, col: Color) -> void:
 
 
 # ============================================================ PASS-05 «Путь к башне» (6.9)
+
+func valve_picture() -> String:
+	return "cu_pass_valve_dash" if str(Game.data.values("PZ-PASS-02", level()).get("end", "")) == "dash" else "cu_pass_valve"
+
 
 func put_path_turn(t: String) -> void:
 	if _done or locked():
@@ -659,6 +698,10 @@ func _draw_maze_path() -> void:
 		_compass_arrow(Zone11Snaps.plan_pos(p5, pr, h) + Vector2(c * 0.6, c * 0.6), hd, c * 0.25, UiKit.LAMP)
 	if not _walk.is_empty() and not path.is_empty():
 		board.draw_circle(Zone11Snaps.plan_pos(p5, pr, path[-1]), maxf(c * 0.25, 6.0), Color(1.0, 0.8, 0.4))   # the lantern
+	if Game.state.has(Zone11.AT_VALVE):
+		# at the valve: its close-up in the corner — on normal / hard with the dash «конец» of the marks (10.1)
+		var vr := Rect2(Vector2(board.size.x * 0.66, board.size.y * 0.62), Vector2(board.size.x * 0.32, board.size.y * 0.34))
+		_picture(vr, valve_picture())
 
 
 # ============================================================ GATE-04 «Лента ворот, ещё раз» (6.6)
