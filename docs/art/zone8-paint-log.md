@@ -48,6 +48,9 @@
 | 30 | 12-24 02:32 | `fal-ai/flux-pro/kontext` | иконка item_nursery_key: рендер → фото (Kontext) | 1 | 0.040 | 1.572 | ok → icon_item_nursery_key_3/ (1 файл.) [X-Fal-Billable-Units=1] |
 | 31 | 12-24 02:32 | `fal-ai/birefnet/v2` | иконка item_key_plate: вырезка фона (BiRefNet) | 1 | 0.002 | 1.574 | ok → matte/ (1 файл.) |
 | 32 | 12-24 02:32 | `fal-ai/birefnet/v2` | иконка item_nursery_key: вырезка фона (BiRefNet) | 1 | 0.002 | 1.576 | ok → matte/ (1 файл.) |
+| 33 | 12-24 02:35 | `fal-ai/flux-general/inpainting` | salon_door_open VP-LIV-1: inpaint проёма | 1 | 0.086 | 1.662 | ok → salon_p1/ (1 файл.) [X-Fal-Billable-Units=2] |
+| 34 | 12-24 02:43 | `fal-ai/flux-general/inpainting` | слой/деталь ring_cu (inpaint кусочка 768) | 1 | 0.050 | 1.712 | ok → fig_ring_cu/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 35 | 12-24 02:43 | `fal-ai/flux-general/inpainting` | слой/деталь base_cu (inpaint кусочка 768) | 1 | 0.050 | 1.762 | ok → fig_base_cu/ (1 файл.) [X-Fal-Billable-Units=1] |
 
 ### Крупные планы (блок 2) — 24.12
 
@@ -80,3 +83,21 @@
 `icon_finish.py` (тень, без обводки), `render_icons.sh --stamp`. Скрипт — `z8b/icon8.py`.
 - **item_key_plate** — плоская латунная пластина с язычком и квадратными зубцами (та же, что войдёт в скважину смежной двери).
 - **item_nursery_key** — старый кованый железный ключ: кольцо, тонкий стержень, плоская бородка с вырезом.
+
+### Слои состояний (блок 5) — 24.12
+
+Слои лежат в `game/art_src/painted/patches/` (копия байт в байт — `game/assets/patches/`), поэтому render_patches их
+не перерисовывает. Где рамка каркаса не покрывала нужное место, я правил только запись этого слоя в
+`game/data/world/patch_layers.yaml` (cam, yaw/pitch, размеры, px). Это `terrace_shutters` ×2 и `midnight_ring_up`
+(VP-STUDY-1 и крупный план).
+
+| Слой | Где | Как сделан |
+|---|---|---|
+| salon_door_open | VP-LIV-1 | flux inpaint проёма: створка приоткрыта, за ней салон в тёмно-красном, лампа с бахромой; кресло и пол не тронуты |
+| secdoor_open | VP-STUDY-1, VP-STUDY-2 | вручную: щель тёплого света у замка, засветка косяка, клин света на полу; створка, скважина и пластина на месте (secret_plate_in_door совпадает); сова на STUDY-2 не задета |
+| terrace_shutters | VP-STUDY-1, VP-STUDY-2 | вручную: за стёклами закрытые деревянные жалюзи-ставни, тусклые, с отблеском на стекле; рама, переплёт и ручки остались; рамка расширена на всю дверь |
+| midnight_ring_up | VP-STUDY-1, VP-STUDY-2, cu_midnight_reading | вручную: латунное кольцо с 12 рисками поднято за спиной совы, отсек в основании открыт, из щели торчит перфокарта; крупнее и контрастнее, чем в каркасе (QA М-6). Две пробы fal для крупного плана (строки 34–35) отброшены: модель дорисовала вторую сову и миниатюру |
+| nursdoor_unlocked | VP-GAL-1, cu_gal_nursdoor | вручную: дверь приоткрыта у замка (тёмная щель в неосвещённую детскую, тень на полу), в скважине железный ключ с кольцом, как на иконке item_nursery_key |
+
+Скрипты: `game/art_src/painted/z8b/` (secdoor.py, shutters.py, ring.py, ringpano.py, nurs.py, figm8.py, pv2.py, pview.py,
+cmp.py, mklayer.py). Пути в них заданы относительно рабочей папки художника.

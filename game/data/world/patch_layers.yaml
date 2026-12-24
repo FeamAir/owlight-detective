@@ -654,18 +654,18 @@ patches:
   midnight_ring_up:
     shown_in:
     - cam:
-        pitch: -11.62
-        rect: [0.121442, 0.040111, 0.960152, 0.975104]
-        tx: 0.096399
-        ty: 0.132252
-        yaw: 347.36
-      height_deg: 14.1
+        pitch: -9.0
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.105
+        ty: 0.16
+        yaw: 347.6
+      height_deg: 18.18
       image: midnight_ring_up_at_VP-STUDY-1
-      pitch: -11.73
-      px: [442, 676]
+      pitch: -9.0
+      px: [442, 674]
       vp: VP-STUDY-1
-      width_deg: 9.24
-      yaw: 347.82
+      width_deg: 11.99
+      yaw: 347.6
     - cam:
         pitch: -13.8
         rect: [0.082051, 0.09071, 0.982051, 0.928962]
@@ -681,8 +681,8 @@ patches:
       yaw: 254.44
     - closeup: cu_midnight_reading
       image: midnight_ring_up_at_cu_midnight_reading
-      px: [462, 672]
-      rect: [0.3725, 0.0667, 0.2888, 0.9333]
+      px: [620, 620]
+      rect: [0.4, 0.1389, 0.3875, 0.8611]
   nursdoor_open:
     shown_in:
     - cam:
@@ -1095,31 +1095,31 @@ patches:
   terrace_shutters:
     shown_in:
     - cam:
-        pitch: -5.81
-        rect: [0.0, 0.062805, 0.35, 1.0]
-        tx: 0.163816
-        ty: 0.266759
-        yaw: 138.64
-      height_deg: 27.91
+        pitch: -5.2
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.1334
+        ty: 0.2089
+        yaw: 134.3
+      height_deg: 23.6
       image: terrace_shutters_at_VP-STUDY-1
-      pitch: -6.73
-      px: [308, 1343]
+      pitch: -5.2
+      px: [480, 752]
       vp: VP-STUDY-1
-      width_deg: 6.49
-      yaw: 132.52
+      width_deg: 15.2
+      yaw: 134.3
     - cam:
-        pitch: -4.76
-        rect: [0.263905, 0.006422, 0.576331, 1.0]
-        tx: 0.155787
-        ty: 0.200956
-        yaw: 141.7
-      height_deg: 22.58
+        pitch: -4.5
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.0998
+        ty: 0.1763
+        yaw: 142.75
+      height_deg: 20.0
       image: terrace_shutters_at_VP-STUDY-2
-      pitch: -4.83
-      px: [264, 1083]
+      pitch: -4.5
+      px: [400, 707]
       vp: VP-STUDY-2
-      width_deg: 5.57
-      yaw: 140.27
+      width_deg: 11.4
+      yaw: 142.75
   train_in_tunnel:
     shown_in:
     - cam:
