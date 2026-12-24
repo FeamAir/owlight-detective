@@ -435,8 +435,8 @@ patches:
       yaw: 357.63
     - closeup: cu_mus_phono
       image: cyl_1893_on_at_cu_mus_phono
-      px: [144, 75]
-      rect: [0.4363, 0.0944, 0.09, 0.1042]
+      px: [270, 330]
+      rect: [0.4313, 0.2361, 0.1688, 0.4583]
   din_after_supper:
     shown_in:
     - cam:
@@ -823,8 +823,8 @@ patches:
       yaw: 6.32
     - closeup: cu_mus_phono
       image: phono_crank_at_cu_mus_phono
-      px: [83, 32]
-      rect: [0.5663, 0.3125, 0.0519, 0.0444]
+      px: [60, 56]
+      rect: [0.5687, 0.2889, 0.0375, 0.0778]
   pianola_drawer_open:
     shown_in:
     - cam:
