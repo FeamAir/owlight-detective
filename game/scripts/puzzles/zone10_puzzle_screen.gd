@@ -622,7 +622,7 @@ func _side_rack_handles() -> void:
 	refresh_reset()
 
 
-const RACK_COLUMN_H := 380.0          # the column in view on 1600 × 720 (436 px) less the empty note under it (51)
+const RACK_COLUMN_H := 366.0          # the column in view on 1600 × 720 (436 px) less the empty note under it (51)
 
 
 func _rack_h(b: Button, h: float) -> Button:
