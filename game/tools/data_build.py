@@ -30,6 +30,7 @@ import zone7_data  # noqa: E402  zone 7 (slice-07-spec 11.2): solvers, checks
 import zone8_data  # noqa: E402  zone 8 (slice-08-spec 11.2): solvers, checks
 import zone9_data  # noqa: E402  zone 9 (slice-09-spec 11.2): solvers, checks
 import zone10_data  # noqa: E402  zone 10 (slice-10-spec 11.2): solvers, checks
+import zone11_data  # noqa: E402  zone 11 (slice-11-spec 11.2): solvers, the maze generator, checks
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
@@ -54,7 +55,9 @@ SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare",
            # zone 9 (slice-09-spec 6, 11.2): tools/zone9_data.py ZONE9_SCREENS (CASE-04 — the board of zone 4)
            *zone9_data.ZONE9_SCREENS,
            # zone 10 (slice-10-spec 6, 11.2): tools/zone10_data.py ZONE10_SCREENS (CEL-05 — automatic, at the door)
-           *zone10_data.ZONE10_SCREENS)
+           *zone10_data.ZONE10_SCREENS,
+           # zone 11 (slice-11-spec 6, 11.2): tools/zone11_data.py ZONE11_SCREENS
+           *zone11_data.ZONE11_SCREENS)
 SPEC_FILE = GAME_DIR.parent / "docs" / "levels" / "slice-01-spec.md"
 
 
@@ -718,7 +721,8 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
             if anc.get(f"exit:{vid}>{ex['to']}") is None and (zone7_data.exit_awaiting_render(d, vid, ex["to"])
                                                               or zone8_data.exit_awaiting_render(d, vid, ex["to"])
                                                               or zone9_data.exit_awaiting_render(d, vid, ex["to"])
-                                                              or zone10_data.exit_awaiting_render(d, vid, ex["to"])):
+                                                              or zone10_data.exit_awaiting_render(d, vid, ex["to"])
+                                                              or zone11_data.exit_awaiting_render(d, vid, ex["to"])):
                 rep.warn(f"viewpoint {vid} exit → {ex['to']}: no anchor yet — zone 7–10, waiting for the blockout render")
                 check_string(d, rep, ex.get("label_key"), f"viewpoint {vid} exit → {ex['to']}")
                 continue
@@ -767,6 +771,9 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
                     continue
                 if zone10_data.awaiting_render(d, vid):    # zone 10: the cellar, the boiler room
                     rep.warn(f"viewpoint {vid}: not on the floor plan {page} yet — zone 10, waiting for the blockout render")
+                    continue
+                if zone11_data.awaiting_render(d, vid):    # zone 11: the two nodes of the passages
+                    rep.warn(f"viewpoint {vid}: not on the floor plan {page} yet — zone 11, waiting for the blockout render")
                     continue
                 rep.err(f"viewpoint {vid}: on map page {page} but not on the floor plan (re-render the house)")
         for r in fp.get("rooms", []):
@@ -1236,6 +1243,8 @@ def check_patch_layers(d: dict, rep: Report) -> None:
                 rep.warn(f"{w}: no layer yet — zone 9, waiting for the blockout render (programmer 2)")
             elif zone10_data.patch_awaiting_render(d, pid):
                 rep.warn(f"{w}: no layer yet — zone 10, waiting for the blockout render (programmer 2)")
+            elif zone11_data.patch_awaiting_render(d, pid):
+                rep.warn(f"{w}: no layer yet — zone 11, waiting for the blockout render (programmer 2)")
             else:
                 rep.err(f"{w}: no layer rendered (tools/render_patches.sh; blockout patch_begin)")
         ck = p.get("clock")
@@ -1363,6 +1372,8 @@ def check_closeups_and_people(d: dict, rep: Report) -> None:
                     rep.warn(msg + " — zone 9, waiting for the blockout render (programmer 2)")
                 elif zone10_data.hotspot_awaiting_render(d, hs):
                     rep.warn(msg + " — zone 10, waiting for the blockout render (programmer 2)")
+                elif zone11_data.awaiting_render(d, hs.get("vp", "")):
+                    rep.warn(msg + " — zone 11, waiting for the blockout render (programmer 2)")
                 else:
                     rep.err(msg)
     pa = (d.get("pano_anchors") or {}).get("viewpoints") or {}
@@ -2433,6 +2444,7 @@ def main() -> int:
     zone8_data.extend_load(d, rep, DATA_DIR)     # zone 8: slice_08 (11.1)
     zone9_data.extend_load(d, rep, DATA_DIR)     # zone 9: slice_09 (11.1)
     zone10_data.extend_load(d, rep, DATA_DIR)    # zone 10: slice_10 (11.1)
+    zone11_data.extend_load(d, rep, DATA_DIR)    # zone 11: slice_11 (11.1)
     check_references(d, rep)
     d["map"] = check_pano_anchors(d, rep)
     check_gate01_values(d, rep)
@@ -2462,6 +2474,7 @@ def main() -> int:
     zone8_data.check(d, rep, check_line)                               # zone 8: spec 11.2 (v0.2)
     zone9_data.check(d, rep, check_line)                               # zone 9: spec 11.2 (v0.2)
     zone10_data.check(d, rep, check_line)                              # zone 10: spec 11.2 (v0.3)
+    zone11_data.check(d, rep, check_line)                              # zone 11: spec 11.2 (v0.2)
     check_audio(d, rep)
     d["ambient_fx"] = build_ambient_fx(d, rep)
 

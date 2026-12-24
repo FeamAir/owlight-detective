@@ -418,7 +418,7 @@ FLOOR_MARGIN_M = 1.5
 FLOOR_TINT = {"hall": (140, 135, 124), "liv": (94, 100, 80), "din": (110, 60, 58), "pass": (170, 160, 140),
               "kit": (190, 180, 160), "corr": (122, 114, 102), "study": (74, 82, 52),
               "gal": (120, 96, 80), "jul": (106, 100, 86), "archive": (118, 104, 84),
-              "cellar": (128, 118, 100), "boiler": (96, 84, 72)}
+              "cellar": (128, 118, 100), "boiler": (96, 84, 72), "passages": (84, 70, 58)}
 INK_RGB = (52, 56, 66)
 OPEN_TINT = (112, 92, 70)            # a closed room once opened (map overlays): warm, like the gallery
 
@@ -549,7 +549,8 @@ def write_floorplan(bake: dict, fp: dict) -> dict:
             dr.ellipse([cx + 1, cy - 6, cx + 5, cy - 2], outline=INK_RGB, width=1)
     vps = {}
     for vp, e in bake["viewpoints"].items():
-        if not e.get("interior") or not (level + 1.0 < e["eye"][1] < level + 2.5):
+        # zone 11: a page may hold several levels (the basement: the cellar, the boiler room, the passages below)
+        if not e.get("interior") or not any(lv + 1.0 < e["eye"][1] < lv + 2.5 for lv in (fp.get("level_ys") or [level])):
             continue
         if not (x0 <= e["eye"][0] <= x1 and z0 <= e["eye"][2] <= z1):   # zone 5: the chapel is not in the house
             continue

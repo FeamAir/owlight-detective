@@ -62,6 +62,21 @@ patches:
       image: ballerina_open_at_cu_boud_ballerina
       px: [552, 128]
       rect: [0.3275, 0.8222, 0.345, 0.1778]
+  bil_p34_open:
+    shown_in:
+    - cam:
+        pitch: -5.62
+        rect: [0.271805, 0.205, 0.904665, 0.7425]
+        tx: 0.765935
+        ty: 2.485794
+        yaw: 227.01
+      height_deg: 105.54
+      image: bil_p34_open_at_VP-BIL-1
+      pitch: 1.8
+      px: [312, 860]
+      vp: VP-BIL-1
+      width_deg: 50.7
+      yaw: 234.65
   boilerdoor_open:
     shown_in:
     - cam:
@@ -232,6 +247,25 @@ patches:
       image: clock_13_at_cu_hall_clock
       px: [110, 100]
       rect: [0.4612, 0.1431, 0.0688, 0.1389]
+  clock_15:
+    shown_in:
+    - cam:
+        pitch: 4.34
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.027261
+        ty: 0.023785
+        yaw: 359.82
+      height_deg: 2.73
+      image: clock_15_at_VP-HALL-1
+      pitch: 4.34
+      px: [149, 130]
+      vp: VP-HALL-1
+      width_deg: 3.12
+      yaw: 359.82
+    - closeup: cu_hall_clock
+      image: clock_15_at_cu_hall_clock
+      px: [114, 100]
+      rect: [0.4606, 0.1431, 0.0712, 0.1389]
   clock_16:
     shown_in:
     - cam:

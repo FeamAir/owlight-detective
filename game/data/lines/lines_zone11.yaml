@@ -1,0 +1,1140 @@
+# Реплики зоны 11 «День 3, после обеда: ходы, лента ворот, рассадка, звонок Хальд». GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-11-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-IDA11-001
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест, ваш фонарь. Я взяла его за обедом и долила керосину — доверху.
+    text_en: Miss West, your lantern. I took it at lunch and filled it with paraffin — right to the top.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA11-002
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Марта сказала, вы опять вниз. Там ведь темно.
+    text_en: Martha said you're going down again. It's dark down there.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z11-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Теперь — вниз. Посмотрим, куда ведёт ход.
+    text_en: Down now. Let's see where the passage leads.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Темно, хоть глаз выколи. Фонарь берёт шага на три.
+    text_en: Pitch dark. The lantern reaches about three paces.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сухо. И пахнет смазкой — той, чёрной.
+    text_en: Dry. And a smell of grease — the black kind.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-003
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Воск у лесенки. Крошки. Здесь ходят — и часто.
+    text_en: Wax by the ladder. Crumbs. Someone comes this way — and often.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-004
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Под кабинетом — ещё одна комната. Одна стена вся в окошках.
+    text_en: Under the study — another room. One wall is full of little windows.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-005
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Главный ход — под двором. Ровный, как по линейке.
+    text_en: The main passage runs under the courtyard. Straight as a ruler.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-050
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ступени вверх. На щеколде — чёрный мазок.
+    text_en: Steps going up. A black smear on the latch.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-051
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Обшивка отошла — бильярдная. Вот и короткий путь в дом.
+    text_en: The panelling swings away — the billiard room. So that's the short way into the house.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL11-001
+    speaker_id: JULIAN
+    emotion: surprised
+    style: speech
+    status: approved
+    text_ru: Вы… откуда?
+    text_en: You… where did you come from?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL11-002
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Из стены. Вы тут ни при чём — пока.
+    text_en: Out of the wall. Nothing to do with you — for now.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL11-003
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Из стены. В моей бильярдной. Что ж, ваш ход, госпожа Вест.
+    text_en: Out of the wall. In my billiard room. Well, your move, Miss West.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-041
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Ниша на навесном замке. На табличке — две цифры, черта, две цифры.
+    text_en: A niche with a padlock. On the plate — two digits, a slash, two digits.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-042
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Лист деда Иды — в чёрной смазке. Хлеб. Бутыль воды.
+    text_en: Ida's grandfather's sheet — smeared with black grease. Bread. A bottle of water.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Хлеб и вода — запас на несколько дней. Для кого? Для того, кто не может выйти?
+    text_en: Bread and water — enough for several days. For whom? For someone who can't get out?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-020
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Провод звонка — и свежая скрутка вниз. Конец отогнут рывком.
+    text_en: The bell wire — and a fresh twist leading down. The end's bent back, as if yanked.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-021
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Глазок. Гостиная как на ладони — и кресло доктора.
+    text_en: A spyhole. The drawing room laid out like a picture — and the doctor's chair.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-022
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Звонок из гостиной в ту ночь дёрнули отсюда. Марту позвали в пустую комнату.
+    text_en: The drawing-room bell that night was pulled from down here. Martha was called to an empty room.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-031
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: В нишах — зеркала, у каждого блестит одна сторона. В конце ряда — решётка, за ней темно.
+    text_en: Mirrors in the niches, each shiny on one side only. At the end of the row — a grille, and darkness behind it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-030
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: 'Свет прошёл за решётку. Там развилка: задвижка — и метка ветки к башне.'
+    text_en: 'The light gets past the grille. There''s a fork: a valve — and a mark for the branch to the tower.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На стене у развилки — метка. Стрелка, а рядом значок севера.
+    text_en: A mark on the wall by the fork. An arrow, with a north sign beside it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-011
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Стрелки высечены по сторонам света. Не "направо", а "на восток".
+    text_en: The arrows are cut by the compass. Not 'right', but 'east'.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-012
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Кружок. Две дуги. Где я уже видела такие значки?
+    text_en: A ring. Two arcs. Where have I seen signs like these before?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-013
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Маршрут записан. Развилка за развилкой.
+    text_en: The route is written down. Fork by fork.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-060
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: План ходов. Развилки, тупики — и задвижка в самом низу.
+    text_en: A plan of the passages. Forks, dead ends — and a valve right at the bottom.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-P36-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Дальше — к башне. Сначала пусть кто-то узнает, где я.
+    text_en: Further on — the tower. First, someone should know where I am.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-PASS-061
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Задвижка поднята паром. За ней — ещё одна развилка.
+    text_en: The valve has been lifted by steam. Beyond it — another fork.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z11-END
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Нижняя площадка башни. Сюда ходили каждую ночь. А там, вдали, — дверь.
+    text_en: The tower's lower landing. Someone came here every night. And there, further on — a door.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATE11-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сначала узнать, кто видел, как Феликс вернулся.
+    text_en: First I need to know who saw Felix come back.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATE11-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Лента ворот — ещё раз. Теперь я знаю, что на ней искать.
+    text_en: The gate tape — once more. Now I know what to look for on it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-GATE11-010
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Ни ворота, ни калитка его не выпускали. Феликс не уезжал.
+    text_en: Neither the gate nor the water gate let him out. Felix never left.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DIN11-001
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Феликс же уехал. Или нет?
+    text_en: Felix left, didn't he? Or not?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DIN11-002
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Карточки с ужина четырнадцатого. Без четверти восемь — кто где был?
+    text_en: The place cards from the dinner on the fourteenth. At a quarter to eight — who was where?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-DIN11-010
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Без четверти восемь к двери бильярдной незаметно мог пройти только один человек — Феликс.
+    text_en: At a quarter to eight, only one person could have reached the billiard-room door unseen — Felix.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA11-001
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Посуду домою — и к белью. А вы, гляжу, всё по подвалам, госпожа Вест.
+    text_en: I'll finish the dishes, then it's the washing. And you, I see, are still poking about the cellars, Miss West.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA11-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Марта, вечер четырнадцатого. Кто когда встал из-за стола?
+    text_en: Martha, the evening of the fourteenth. Who left the table, and when?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA11-011
+    speaker_id: MARTHA
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Без двадцати восемь хозяин встал и ушёл к себе в кабинет. Вероника вспылила — и за ним.
+    text_en: At twenty to eight the master got up and went off to his study. Miss Veronica flared up — and went after him.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA11-012
+    speaker_id: MARTHA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Господин Юлиан — следом, опять за своим. Шумели они там втроём… не моё это дело.
+    text_en: Mr Julian went after them, after the same old thing. The three of them were raising their voices in there… not my business.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA11-013
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: А без четверти восемь господин Ром в холле пальто надел, при мне.
+    text_en: And at a quarter to eight Mr Rom put his coat on in the hall, right in front of me.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-MARTHA11-014
+    speaker_id: MARTHA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Я через минуту поднос подхватила — и через буфетную на кухню. А доктор с барышней Идой так и сидели за десертом.
+    text_en: A minute later I picked up the tray and went through the pantry to the kitchen. The doctor and Miss Ida stayed sitting over their pudding.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL11-010
+    speaker_id: JULIAN
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест. Опять ко мне с картами на руках?
+    text_en: Miss West. Back again with a hand to play?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL11-020
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Юлиан, ужин четырнадцатого. Куда вы ушли из-за стола?
+    text_en: Julian, the dinner on the fourteenth. Where did you go when you left the table?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL11-021
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: За дядей. Просить, в который раз. Вероника была уже там — разговор шёл громкий.
+    text_en: After my uncle. To ask, for the hundredth time. Veronica was already there — it was a loud conversation.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL11-022
+    speaker_id: JULIAN
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: Втроём и сидели в кабинете. Я ушёл ни с чем — ставка не сыграла.
+    text_en: The three of us, in the study. I left with nothing — the bet didn't come off.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-JUL11-023
+    speaker_id: JULIAN
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Что было в бильярдной? Понятия не имею. Меня там не было.
+    text_en: What was going on in the billiard room? No idea. I wasn't there.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD11-001
+    speaker_id: DOCTOR
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: А, госпожа Вест. Вы что-то бледны, знаете ли. Подвалы — не лучшее место после обеда.
+    text_en: Ah, Miss West. You look rather pale, you know. Cellars are no place to be after lunch.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD11-010
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Доктор, ужин четырнадцатого. Вы оставались за столом?
+    text_en: Doctor, the dinner on the fourteenth. Did you stay at the table?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD11-011
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Мы с барышней Идой остались за десертом. Я, знаете ли, рассказывал ей о Вене.
+    text_en: Miss Ida and I stayed for the pudding. I was telling her about Vienna, you know.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CORD11-012
+    speaker_id: DOCTOR
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Сидели спиной к буфетной и к бильярдной. Кто там ходил, помилуйте, — не видел.
+    text_en: We sat with our backs to the pantry and the billiard room. Who came and went there — I really couldn't say.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA11-010
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест. Фонарь не коптит?
+    text_en: Miss West. Is the lantern smoking?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA11-020
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Ида, ужин четырнадцатого. Вы ведь были за столом?
+    text_en: Ida, the dinner on the fourteenth. You were at the table, weren't you?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA11-021
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Была. На юбилей господин Тарн просил всех к столу. Даже меня.
+    text_en: I was. For his birthday Mr Tarn asked everyone to the table. Even me.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA11-022
+    speaker_id: IDA
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Доктор рассказывал о Вене. Я смотрела на него — и на свечи.
+    text_en: The doctor was talking about Vienna. I was looking at him — and at the candles.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-IDA11-023
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Кто выходил у меня за спиной, не видела. Только Марту слышала — с подносом.
+    text_en: I didn't see who went out behind me. I only heard Martha — with the tray.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALL11-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Звонить пока не с чем.
+    text_en: Nothing to call about yet.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-000
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Инспектор Хальд? Это Вест, из усадьбы Тарна. Проверьте телеграмму нотариусу от четырнадцатого — как её приняли.
+    text_en: Inspector Hald? This is West, at the Tarn house. Check the telegram to the notary on the fourteenth — how it was taken.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-000B
+    speaker_id: HALD
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Опять ваш старик? Ладно. Что ещё?
+    text_en: Your old man again? All right. What else?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-000C
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Кондуктор последнего автобуса из города. Вёз ли он в ту ночь секретаря Тарна.
+    text_en: The conductor on the last bus from town. Whether he had Tarn's secretary aboard that night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-000D
+    speaker_id: HALD
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Ждите у аппарата.
+    text_en: Hold the line.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-001
+    speaker_id: HALD
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Вест. Телеграф ответил.
+    text_en: West. The telegraph office has answered.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-002
+    speaker_id: HALD
+    emotion: neutral
+    style: speech
+    status: approved
+    params:
+    - telegram_time
+    template_ru: '"ТФ" — принято по телефону. В {telegram_time}, через коммутатор, с номера фабрики в усадьбе.'
+    template_en: '''PH'' — taken by telephone. At {telegram_time}, through the exchange, from the works number at the house.'
+    text_ru: '"ТФ" — принято по телефону. В {telegram_time}, через коммутатор, с номера фабрики в усадьбе.'
+    text_en: '''PH'' — taken by telephone. At {telegram_time}, through the exchange, from the works number at the house.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-003
+    speaker_id: HALD
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: И кондуктор последнего автобуса вашего секретаря не помнит.
+    text_en: And the conductor on the last bus doesn't remember your secretary.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-004
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Он не уезжал. И, кажется, знает, где Тарн.
+    text_en: He never left. And I think he knows where Tarn is.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-005
+    speaker_id: HALD
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Выезжаю на рассвете. До тех пор ничего не делайте, Вест.
+    text_en: I'll set out at dawn. Until then, do nothing, West.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-006
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Третьи сутки, как его нет. Рассвета я ждать не буду.
+    text_en: Nearly three days he's been gone. I'm not waiting for dawn.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALD5-007
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Зато теперь кто-то знает, где меня искать.
+    text_en: But now someone knows where to look for me.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z11-OPEN-A
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сначала — окошки в стене. Что за той решёткой?
+    text_en: First — the little windows in the wall. What's behind that grille?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z11-OPEN-B
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Без маршрута в лабиринт не пойду. Метки на развилках — или чужие стрелки на планах.
+    text_en: I'm not going into the maze without a route. The marks at the forks — or someone's arrows on a plan.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z11-OPEN-H
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Не сейчас.
+    text_en: Not now.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-PASS-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тот же номер, что в письмах и на счёте. Даже на замке.
+    text_en: The same number as in the letters and on the invoice. Even on the lock.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-PASS-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Марту позвали в гостиную, а дёрнули снизу. Пока её не было — чайник.
+    text_en: Martha was called to the drawing room, but the bell was pulled from below. While she was gone — the teapot.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-PASS-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Серебро смотрит туда, где сходятся вход и выход.
+    text_en: The silver faces where the way in and the way out meet.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-PASS-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Стрелка знает, где север. Право и лево знаю только я.
+    text_en: The arrow knows where north is. Only I know left from right.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-GATE-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Прибор отмечает каждое открытие. Уехал бы — было бы ещё две отметки.
+    text_en: The recorder marks every opening. Had he gone, there'd be two more marks.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-DIN-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кто видел дверь — ушли. Кто остался — сидел спиной. А "уехавший" был в холле.
+    text_en: Those who could see the door had left. Those who stayed had their backs to it. And the one who 'left' was in the hall.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-PASS-05
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Маршрут до задвижки, а за ней — ветка из-за решётки.
+    text_en: The route as far as the valve, and after it — the branch from behind the grille.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PASS04-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это колёсико не щёлкнуло.
+    text_en: That wheel didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PASS04-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Замок не поддаётся.
+    text_en: The padlock won't give.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PASS03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Свет ушёл в стену.
+    text_en: The light runs into the wall.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PASS03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: За решёткой темно.
+    text_en: It's still dark behind the grille.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PASS02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Этот поворот уводит в сторону.
+    text_en: That turn leads off the way.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PASS02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Маршрут не сходится с метками.
+    text_en: The route doesn't match the marks.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-GATE04-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это сюда не подходит.
+    text_en: That doesn't fit here.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-GATE04-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Лента и расписание спорят со мной.
+    text_en: The tape and the timetable won't agree with me.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-DIN02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не сходится с тем, что рассказали.
+    text_en: That doesn't match what they told me.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-DIN02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ужин так не сходится.
+    text_en: The dinner doesn't add up that way.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PASS05-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тупик. На этой развилке — другой поворот.
+    text_en: A dead end. This fork needs a different turn.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-PASS05-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Тупик. Назад, ко входу.
+    text_en: A dead end. Back to the entrance.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS04-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Номер я помнила наизусть. Замок — тоже.
+    text_en: I knew the number by heart. So, it seems, did the lock.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Лист Иды пролежал здесь всего одну ночь. А хлеб носят третью.
+    text_en: Ida's sheet has been here only one night. The bread has been coming for three.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Две цифры, черта, две цифры. Ответ был в блокноте с самого начала.
+    text_en: Two digits, a slash, two digits. The answer was in my notebook all along.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS01-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Скрутка и глазок — и звонок из пустой комнаты объяснился.
+    text_en: The twist and the spyhole — and the bell from the empty room makes sense.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Отсюда видно кресло доктора. Кто ещё сидел у этого глазка?
+    text_en: You can see the doctor's chair from here. Who else has sat at this spyhole?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS01-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я долго светила не туда. Провод сам вёл к лазу.
+    text_en: I shone the lantern in the wrong place for ages. The wire led to the crawlway all by itself.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS03-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Свет с первого раза — за решётку. Тарн бы одобрил. Наверное.
+    text_en: The light past the grille first time. Tarn would have approved. Probably.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тарн спрятал развилку так, что её видно только светом. От кого?
+    text_en: Tarn hid the fork so that only light could find it. From whom?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я крутила зеркала тыльной стороной. Серебро, Клара, — серебро.
+    text_en: I kept turning the mirrors back to front. The silver, Clara — the silver.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Развилка за развилкой — и ни разу не спутала лево с востоком.
+    text_en: Fork after fork — and not once did I mix up left and east.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Метки строителя ведут к башне. Кто ещё знал, как их читать?
+    text_en: The builder's marks lead to the tower. Who else knew how to read them?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Повтор — это повторить поворот, а не стрелку. Запомню.
+    text_en: Repeat means repeat the turn, not the arrow. I'll remember that.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-GATE04-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Лента не врёт. Она просто молчит — там, где должна была говорить.
+    text_en: The tape doesn't lie. It just stays silent — where it ought to speak.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-GATE04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Про автобус мне рассказали у фонтана. В первый же час.
+    text_en: I was told about the bus by the fountain. In the very first hour.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-GATE04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я верила отметке, а надо было верить расписанию.
+    text_en: I trusted the mark when I should have trusted the timetable.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-DIN02-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Шесть стульев, три двери, одна дорога. Чисто. Отец сказал бы — даже слишком.
+    text_en: Six chairs, three doors, one way through. Neat. Father would have said — too neat.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-DIN02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Прошли у них за спиной, пока доктор рассказывал о Вене.
+    text_en: Someone walked right behind them while the doctor was talking about Vienna.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-DIN02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Близко к двери — не значит видеть дверь. Спиной не видно.
+    text_en: Close to the door isn't the same as seeing it. You can't see with your back.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS05-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Ни одного тупика. Ходы ведут к башне.
+    text_en: Not one dead end. The passages lead to the tower.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS05-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Здесь ходили каждую ночь, с хлебом и свечой. До самой башни.
+    text_en: Someone came this way every night, with bread and a candle. All the way to the tower.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-PASS05-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Я сворачивала по памяти, а не по маршруту. Хватит, Клара.
+    text_en: I turned from memory, not from the route. Enough, Clara.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-Z11-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Вход в ходы — внизу: погреб или кабинет.'
+    text_en: 'The way into the passages is below: the cellar or the study.'
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS04-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ниша на замке в западном узле.
+    text_en: The padlocked niche in the west junction.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS04-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Табличка на замке.
+    text_en: The plate on the padlock.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS04-M-REG
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Номер из писем — в блокноте.
+    text_en: The number from the letters is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Провод у лаза в западном узле.
+    text_en: The wire by the crawlway in the west junction.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Окошки в стене восточного узла.
+    text_en: The little windows in the wall of the east junction.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Табличка у ниши фонаря.
+    text_en: The plate by the lantern niche.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Метка у первой развилки.
+    text_en: The mark by the first fork.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Окошки часов в холле.
+    text_en: The clock windows in the hall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS02-M-DIAL
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Окошки часов — в "Снимках".
+    text_en: The clock windows are in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-BIL03-A1-Z11
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Юлиан в бильярдной.
+    text_en: Julian in the billiard room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GATE04-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Самописец в сторожке.
+    text_en: The recorder in the lodge.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GATE04-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Расписание автобуса.
+    text_en: The bus timetable.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-GATE04-M-TAPE
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Лента ворот — в "Снимках".
+    text_en: The gate tape is in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DIN02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Карточки рассадки в столовой.
+    text_en: The place cards in the dining room.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DIN02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Об ужине можно спросить в доме.
+    text_en: I can ask about the dinner in the house.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-DIN02-M-SEATING
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Снимок рассадки — в блокноте.
+    text_en: The seating snapshot is in my notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-HALD-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Телефон в холле.
+    text_en: The telephone in the hall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS05-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Вход в лабиринт в восточном узле.
+    text_en: The way into the maze in the east junction.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-PASS05-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Маршрут — в блокноте.
+    text_en: The route is in my notebook.
+    audio_ru: null
+    audio_en: null

@@ -68,6 +68,11 @@ func _draw_pic() -> void:
 		_owl.redraw()
 		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		return
+	if Zone11Snaps.handles(snap_id):
+		# zone 11: the place cards of the 14th (decision 80 п. 1 — the names from the values), the maze plan, the periscope
+		Zone11Snaps.draw(_pic, Game.data, snap_id, Game.state.difficulty, r, Game.state.clues.has("CL-HIDDEN-FORK"))
+		_pic.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		return
 	if Zone10Snaps.handles(snap_id):
 		# zone 10: the boiler-room scheme with the tracings, the burnt plans — drawn from the values
 		Zone10Snaps.draw(_pic, Game.data, snap_id, Game.state.difficulty, r)

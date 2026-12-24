@@ -1,0 +1,120 @@
+# Строки интерфейса и документы зоны 11. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-11-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  pz.pass03.plate:        { ru: "Свет — по окошкам.", en: "Light goes by the windows." }
+  pz.pass02.route.left:   { ru: "налево", en: "left" }
+  pz.pass02.route.straight: { ru: "прямо", en: "straight on" }
+  pz.pass02.route.right:  { ru: "направо", en: "right" }
+  pz.pass02.route.join:   { ru: ",", en: "," }
+  pz.gate04.title:        { ru: "Лента ворот, ещё раз", en: "The gate tape, once more" }
+  pz.gate04.s1:           { ru: "Если Феликс уехал вечерним автобусом, ворота открылись бы около {gap}.", en: "If Felix left on the evening bus, the gate would have opened at about {gap}." }
+  pz.gate04.s2:           { ru: "А вернувшись последним — не раньше {gap}.", en: "And coming back on the last one — no earlier than {gap}." }
+  pz.gate04.s3:           { ru: "Калиткой к воде в ту ночь не ходили: {gap}.", en: "Nobody used the water gate that night: {gap}." }
+  pz.gate04.concl.title:  { ru: "Значит:", en: "So:" }
+  pz.gate04.concl.A:      { ru: "Ворота его не выпускали и не впускали. Феликс не уезжал.", en: "The gate neither let him out nor let him in. Felix never left." }
+  pz.gate04.concl.B:      { ru: "Отметка в {gate_night} — это его возвращение.", en: "The mark at {gate_night} is his return." }
+  pz.gate04.concl.C:      { ru: "Уехал и вернулся через калитку к воде.", en: "He left and came back by the water gate." }
+  pz.gate04.concl.D:      { ru: "Уехал раньше, с машиной в {gate_evening}.", en: "He left earlier, with the car at {gate_evening}." }
+  pz.gate04.check:        { ru: "Сверить", en: "Check" }
+  pz.din02.title:         { ru: "Ужин четырнадцатого", en: "The dinner on the fourteenth" }
+  pz.din02.step1:         { ru: "Кто где сидел", en: "Who sat where" }
+  pz.din02.step2:         { ru: "Без четверти восемь: за столом или вышел", en: "At a quarter to eight: at the table, or gone" }
+  pz.din02.step3:         { ru: "Кто мог незаметно дойти до двери бильярдной?", en: "Who could have reached the billiard-room door unseen?" }
+  pz.din02.at_table:      { ru: "за столом", en: "at the table" }
+  pz.din02.left:          { ru: "вышел", en: "gone" }
+  pz.din02.door.hall:     { ru: "в холл", en: "to the hall" }
+  pz.din02.door.pantry:   { ru: "в буфетную", en: "to the pantry" }
+  pz.din02.door.billiard: { ru: "в бильярдную", en: "to the billiard room" }
+  pz.din02.name.tarn:     { ru: "Тарн", en: "Tarn" }
+  pz.din02.name.veronica: { ru: "Вероника", en: "Veronica" }
+  pz.din02.name.julian:   { ru: "Юлиан", en: "Julian" }
+  pz.din02.name.cord:     { ru: "Доктор Корд", en: "Dr Cord" }
+  pz.din02.name.ida:      { ru: "Ида", en: "Ida" }
+  pz.din02.name.felix:    { ru: "Феликс", en: "Felix" }
+  pz.din02.check:         { ru: "Сверить", en: "Check" }
+  card.cl_frag_found:     { ru: "Украденный лист деда Иды — в тайнике в ходе, в чёрной смазке", en: "Ida's stolen grandfather's sheet — in a cache in the passage, smeared with black grease" }
+  card.cl_bread_cache:    { ru: "В тайнике хлеб и вода — запас на несколько дней", en: "Bread and water in the cache — enough for several days" }
+  card.cl_wire_tug:       { ru: "Звонок «Гостиная» в ту ночь дёрнули из хода", en: "The 'Drawing room' bell that night was pulled from the passage" }
+  card.cl_hidden_fork:    { ru: "За решёткой — развилка у задвижки; к башне — ветка с меткой", en: "Beyond the grille — a fork by the valve; a marked branch leads to the tower" }
+  card.cl_fork_route:     { ru: "Маршрут по меткам: {route_words}", en: "The route by the marks: {route_words}" }
+  card.cl_felix_stayed:   { ru: "Феликс не уезжал: ни ворота, ни калитка его не выпускали", en: "Felix never left: neither the gate nor the water gate let him out" }
+  card.cl_din_1945:       { ru: "Без четверти восемь к двери хода в бильярдной незаметно мог пройти только Феликс", en: "At a quarter to eight, only Felix could have reached the passage door in the billiard room unseen" }
+  fact.martha.supper_study: { ru: "Без двадцати восемь хозяин ушёл в кабинет, Вероника и Юлиан — за ним", en: "At twenty to eight the master went to his study, Veronica and Julian after him" }
+  fact.martha.supper_tray: { ru: "Через минуту после Феликса в холле ушла с подносом на кухню; доктор и Ида остались за столом", en: "A minute after seeing Felix in the hall she took the tray to the kitchen; the doctor and Ida stayed at the table" }
+  fact.julian.supper:     { ru: "За ужином ушёл в кабинет за дядей; там были трое — дядя, Вероника и он", en: "Left dinner for his uncle's study; three were there — his uncle, Veronica and himself" }
+  fact.cord.supper:       { ru: "Остался за десертом с Идой, спиной к буфетной и бильярдной", en: "Stayed for pudding with Ida, his back to the pantry and the billiard room" }
+  fact.ida.supper:        { ru: "Сидела с доктором, спиной к дверям; слышала только Марту с подносом", en: "Sat with the doctor, her back to the doors; heard only Martha with the tray" }
+  fact.hald.call:         { ru: "«ТФ» в {telegram_time}; кондуктор секретаря не помнит; выезжает на рассвете", en: "'PH' at {telegram_time}; the conductor doesn't remember the secretary; setting out at dawn" }
+  q.passage.closed:       { ru: "Ход ведёт к нижней площадке башни", en: "The passage leads to the tower's lower landing" }
+  q.grease.closed:        { ru: "Та же чёрная смазка — на листе из тайника и на щеколдах ходов", en: "The same black grease — on the sheet in the cache and on the passage latches" }
+  snap.pass_plan:         { ru: "План ходов", en: "The passage plan" }
+  snap.pass_periscope:    { ru: "Ниши с зеркалами", en: "The mirror niches" }
+  nb.margin.cache:        { ru: "Тот же номер — на замке. Хлеб и вода. Для кого?", en: "The same number — on the padlock. Bread and water. For whom?" }
+  nb.margin.supper:       { ru: "Кто видел дверь — ушли. Кто остался — сидел спиной.", en: "Those who could see the door had left. Those who stayed sat with their backs to it." }
+  nb.casepage.zone11:     { ru: "17 октября, после обеда. Ходы ведут из погреба, кабинета и бильярдной к башне. В тайнике — лист деда Иды, хлеб и вода. Лента ворот: Феликс не уезжал. Без четверти восемь к двери хода мог пройти только он. Я позвонила Хальд — она выезжает на рассвете. Я у нижней площадки башни.", en: "17 October, after lunch. The passages run from the cellar, the study and the billiard room to the tower. In the cache — Ida's grandfather's sheet, bread and water. The gate tape: Felix never left. At a quarter to eight only he could have reached the passage door. I called Hald — she sets out at dawn. I'm at the tower's lower landing." }
+  nb.clue.cl_felix_stayed.where: { ru: "Сторожка: лента ворот и расписание автобуса", en: "The lodge: the gate tape and the bus timetable" }
+  nb.clue.cl_felix_stayed.seen: { ru: "Около вечернего автобуса и после последнего отметок нет. Калиткой не ходили.", en: "No marks near the evening bus or after the last one. The water gate wasn't used." }
+  nb.clue.cl_felix_stayed.thought: { ru: "«Еду в город» — а ворота молчат. Где он был весь вечер?", en: "'Off to town' — and the gate says nothing. Where was he all evening?" }
+  nb.clue.cl_din_1945.where: { ru: "Столовая: рассадка и рассказы об ужине", en: "The dining room: the seating and accounts of the dinner" }
+  nb.clue.cl_din_1945.seen: { ru: "Северный ряд ушёл в кабинет. Южный сидел спиной к дверям. Феликс — в холле, один.", en: "The north side went to the study. The south side sat with their backs to the doors. Felix — in the hall, alone." }
+  nb.clue.cl_din_1945.thought: { ru: "Дверь хода — в бильярдной. Дорога туда была свободна только одному.", en: "The passage door is in the billiard room. Only one person had a clear way there." }
+  nb.clue.cl_frag_found.where: { ru: "Ход под кладовой, ниша на замке", en: "The passage under the pantry, the padlocked niche" }
+  nb.clue.cl_frag_found.seen: { ru: "Лист деда Иды в чёрной смазке; рядом хлеб и вода.", en: "Ida's grandfather's sheet, smeared with black grease; bread and water beside it." }
+  nb.clue.cl_frag_found.thought: { ru: "Замок открылся номером из писем. Чей это тайник — ясно по номеру.", en: "The lock opened to the number from the letters. Whose cache it is — the number says." }
+  goal.g47:               { ru: "Ходы", en: "The passages" }
+  goal.g47.where:         { ru: "Вход в ходы — в погребе или в кабинете", en: "The way in — in the cellar or in the study" }
+  goal.g47.hard:          { ru: "Куда ведёт ход?", en: "Where does the passage lead?" }
+  goal.g48:               { ru: "Кто здесь ходит", en: "Who comes this way" }
+  goal.g48.where:         { ru: "Ходы, сторожка, столовая", en: "The passages, the lodge, the dining room" }
+  goal.g48.hard:          { ru: "Кто ходит здесь по ночам?", en: "Who walks here at night?" }
+  goal.g49:               { ru: "К башне", en: "To the tower" }
+  goal.g49.where:         { ru: "Вход в лабиринт — в восточном узле ходов", en: "The way into the maze — at the east junction of the passages" }
+  goal.g49.hard:          { ru: "Куда ведут развилки?", en: "Where do the forks lead?" }
+  room.passages:          { ru: "Ходы", en: "Passages" }
+  map.sheet.basement.passages: { ru: "Ходы", en: "Passages" }
+  map.sheet.basement.unexplored: { ru: "Не исследовано", en: "Unexplored" }
+  vp.VP-PASS-1:           { ru: "Ход: западный узел", en: "Passage: west junction" }
+  vp.VP-PASS-2:           { ru: "Ход: восточный узел", en: "Passage: east junction" }
+  exit.to_passage:        { ru: "В ход", en: "Into the passage" }
+  exit.to_cellar_up:      { ru: "Наверх, в погреб", en: "Up to the cellar" }
+  exit.to_study_up:       { ru: "Наверх, в кабинет", en: "Up to the study" }
+  exit.passage_east:      { ru: "По главному ходу — на восток", en: "Along the main passage — east" }
+  exit.passage_west:      { ru: "По главному ходу — на запад", en: "Along the main passage — west" }
+  end.zone.LOC-PASSAGES:  { ru: "ходы", en: "the passages" }
+  slice.11.title:         { ru: "После обеда: ходы", en: "After lunch: the passages" }
+  pz.title.PZ-PASS-04:    { ru: "Тайник", en: "The cache" }
+  pz.title.PZ-PASS-01:    { ru: "Провод звонка", en: "The bell wire" }
+  pz.title.PZ-PASS-03:    { ru: "Перископ", en: "The periscope" }
+  pz.title.PZ-PASS-02:    { ru: "Метки на развилках", en: "Marks at the forks" }
+  pz.title.PZ-GATE-04:    { ru: "Лента ворот, ещё раз", en: "The gate tape, once more" }
+  pz.title.PZ-DIN-02:     { ru: "Ужин четырнадцатого", en: "The dinner on the fourteenth" }
+  pz.title.PZ-PASS-05:    { ru: "Путь к башне", en: "The way to the tower" }
+  cu.open.PZ-PASS-04:     { ru: "Заняться замком", en: "See to the padlock" }
+  cu.open.PZ-PASS-01:     { ru: "Посветить на провод", en: "Shine a light on the wire" }
+  cu.open.PZ-PASS-03:     { ru: "Заглянуть в ниши", en: "Look into the niches" }
+  cu.open.PZ-PASS-02:     { ru: "Читать метки", en: "Read the marks" }
+  cu.open.PZ-GATE-04:     { ru: "Сверить ленту", en: "Check the tape" }
+  cu.open.PZ-DIN-02:      { ru: "Разобрать рассадку", en: "Work out the seating" }
+  cu.open.PZ-PASS-05:     { ru: "Открыть план ходов", en: "Open the passage plan" }
+  pz.pass04.open:         { ru: "Открыть", en: "Open" }
+  pz.pass03.light:        { ru: "Зажечь фонарь", en: "Light the lantern" }
+  pz.pass02.record:       { ru: "Записать маршрут", en: "Write down the route" }
+  pz.pass05.go:           { ru: "Идти", en: "Go" }
+  pz.pass05.next:         { ru: "Дальше", en: "On" }
+  pz.p34.latch:           { ru: "Отодвинуть щеколду", en: "Slide the latch" }
+  topic.martha11.supper:  { ru: "Ужин четырнадцатого", en: "The dinner on the fourteenth" }
+  topic.jul11.supper:     { ru: "Ужин четырнадцатого", en: "The dinner on the fourteenth" }
+  topic.cord11.supper:    { ru: "Ужин четырнадцатого", en: "The dinner on the fourteenth" }
+  topic.ida11.supper:     { ru: "Ужин четырнадцатого", en: "The dinner on the fourteenth" }
+  topic.jul11.night:      { ru: "О той ночи", en: "About that night" }
+  people.hald:            { ru: "Инспектор Хальд", en: "Inspector Hald" }
+  call.frame.hald:        { ru: "Хальд, полиция", en: "Hald, police" }
+  UI-END11-01:            { ru: "Конец зоны 11", en: "End of zone 11" }
+  UI-END11-02:            { ru: "Башня — следующая зона", en: "The tower — next zone" }
+  UI-END11-03:            { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END11-04:            { ru: "Улик и находок: {n}", en: "Clues and finds: {n}" }
+  UI-END11-05:            { ru: "В ходах осталось кое-что необязательное. Идти дальше?", en: "Something optional is still left in the passages. Go on?" }
+  UI-END11-06:            { ru: "Дальше", en: "Go on" }
+  UI-END11-07:            { ru: "Остаться", en: "Stay" }

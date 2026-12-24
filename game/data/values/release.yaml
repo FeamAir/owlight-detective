@@ -1642,3 +1642,66 @@ EV-ZONE10-ENTER:   # сюжетные часы (как в test): часы хол
   all: { clock: '09:00' }
 EV-Z10-LUNCH:   # {lunch_time} (slice_10.yaml text_params)
   all: { clock: '13:00' }
+
+# ======================================================================== зона 11 (slice-11-spec v0.2, 10.2)
+PZ-PASS-04:   # ответ — цифры PZ-SEC-02.all.felix_reg_no релиза ('58/34' → [5, 8, 3, 4])
+  easy:   { wheels: 4, check: per_wheel, tray: true }
+  normal: { wheels: 4, check: whole, tray: attach }
+  hard:   { wheels: 4, check: whole, tray: false }
+PZ-PASS-03:   # spec v0.3 (6.3, 10.2): seg [1,1,1,1,2,1]; лишние окошки M1: S и M3: N — утверждены ЛД
+  all: { hidden_turn: L }
+  easy:   { beam: [N, W, N, E], answer: [225, 45, 135], positions: 4, light: live }
+  normal: { beam: [W, N, E, N, W], answer: [45, 135, 315, 225], positions: 8, light: dark }
+  hard:   { beam: [S, E, N, E, S, W], seg: [1, 1, 1, 1, 2, 1], answer: [45, 315, 135, 225, 315], positions: 8,
+            light: dark, decoy_windows: { M1: S, M3: N } }
+PZ-PASS-02:
+  easy:   { marks: ["N>W", "W>S", "S>W"], answer: [L, L, R], check: per_fork, course_on_plan: true }
+  normal: { marks: ["N>W", arcs, ring, "S>W", arcs, ring], end: dash, answer: [L, L, S, R, R, S], check: whole }
+  hard:   { marks: ["N>W", arcs, ring, "S>W", arcs, ring, "N>E"], end: dash, answer: [L, L, S, R, R, S, R],
+            check: whole }
+PZ-PASS-05:   # свой граф и seed (10.2)
+  easy:   # 6.10: seed 21101 (try 10, 7 × 7; лист builds/zone11-blockout/pass_maze_layouts.png)
+    seed: 21101
+    crumbs_at: [F1, F2]
+    rows:
+      - "...#.#."
+      - "..#F#F#"
+      - "#..#.#."
+      - "#..#.E."
+      - "HV#F#.."
+      - "#..#..."
+      - "P......"
+  normal:   # 6.10: seed 21201 (try 6, 9 × 9; лист builds/zone11-blockout/pass_maze_layouts.png)
+    seed: 21201
+    crumbs_at: [F1]
+    rows:
+      - "P#H#...#."
+      - "..V..#.#."
+      - "..#.#F#F#"
+      - "##F#.#.#."
+      - "..#..#.E."
+      - "..#.#F#.."
+      - "..#..#..."
+      - "##F##F##."
+      - "..#..#..."
+  hard:   # 6.10: seed 21301 (try 0, 11 × 11; лист builds/zone11-blockout/pass_maze_layouts.png)
+    seed: 21301
+    crumbs_at: []
+    rows:
+      - "....P......"
+      - ".#..#......"
+      - "#F#VH....#."
+      - ".#..#.#..#."
+      - "#F##.#F##F#"
+      - ".#....#..#."
+      - ".#...#F#.E."
+      - ".#....#...."
+      - "#F####F#..."
+      - ".#....#...."
+      - ".#....#...."
+PZ-DIN-02:
+  all:
+    seats: { N: [JULIAN, TARN, VERONICA], S: [CORD, FELIX, IDA] }
+    left_1945: [TARN, VERONICA, JULIAN, FELIX]
+    in_study: [TARN, VERONICA, JULIAN]
+    answer: FELIX

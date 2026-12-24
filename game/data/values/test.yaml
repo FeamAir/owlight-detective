@@ -2120,3 +2120,92 @@ EV-ZONE10-ENTER:   # сюжетные часы (в release те же): часы 
   all: { clock: '09:00' }
 EV-Z10-LUNCH:   # {lunch_time} = этот ключ (slice_10.yaml text_params), новый не заводится
   all: { clock: '13:00' }
+
+# =====================================================================================================================
+# ЗОНА 11 «День 3, после обеда: ходы, лента ворот, рассадка, звонок Хальд» — docs/levels/slice-11-spec.md v0.2,
+#   6, 10.1; решения 80–82. Решатели и проверки — tools/zone11_data.py (data_build 11.2); те же правила в
+#   scripts/core/zone11_puzzles.gd. План лабиринта PASS-05 — генератор (`zone11_data.py --gen-maze`, seed), на
+#   утверждение ЛД по картинкам (как BOIL-02).
+PZ-PASS-04:   # «Тайник» (6.1, T01): 4 колёсика; ответ — цифры PZ-SEC-02.all.felix_reg_no (не дублировать)
+  easy:   { wheels: 4, check: per_wheel, tray: true }
+  normal: { wheels: 4, check: whole, tray: attach }
+  hard:   { wheels: 4, check: whole, tray: false }
+PZ-PASS-01:   # «Провод звонка» (6.2, T16): исследование — две точки на cu_pass_wire, без выбора ответа
+  all: { spots: { twist: { at: [0.42, 0.55], line: DLG-PASS-020 }, peephole: { at: [0.78, 0.3], line: DLG-PASS-021 } } }
+  easy:   { highlight: true }
+  normal: { highlight: false }
+  hard:   { highlight: false, torch: true }
+PZ-PASS-03:   # «Перископ» (6.3, T13): beam — куда идёт свет от ниши фонаря L по нишам M1…Mk к T (x — восток,
+  #   y — север); answer — нормаль серебра зеркала, ° по компасу (= нормированная выход − вход, 10.3); seg — длины
+  #   пролётов в клетках плана (по умолчанию 1); decoy_windows — лишнее окошко в глухую стену (С)
+  all: { hidden_turn: R }
+  easy:   { beam: [E, N, E, S], answer: [315, 135, 225], positions: 4, light: live }
+  normal: { beam: [N, E, S, E, N], answer: [135, 225, 45, 315], positions: 8, light: dark }
+  # spec v0.3 (6.3, 10.1): seg [1,1,1,1,2,1]; лишние окошки M3: W и M4: S (M2: S смотрел в клетку пролёта M4 → M5)
+  hard:   { beam: [E, S, W, S, E, N], seg: [1, 1, 1, 1, 2, 1], answer: [225, 315, 135, 45, 315], positions: 8,
+            light: dark, decoy_windows: { M3: W, M4: S } }
+PZ-PASS-02:   # «Метки на развилках» (6.4, T02): marks — «курс>стрелка» (сторона света), arcs — повтор поворота,
+  #   ring — прямо; end: dash — черта «конец» у задвижки. answer = маршрут; = PZ-BOIL-04.<lvl>.route (канон 6.4)
+  easy:   { marks: ["N>E", "E>S", "S>E"], answer: [R, R, L], check: per_fork, course_on_plan: true }
+  normal: { marks: ["N>E", arcs, ring, "S>E", arcs, ring], end: dash, answer: [R, R, S, L, L, S], check: whole }
+  hard:   { marks: ["N>E", arcs, ring, "S>E", arcs, ring, "N>W"], end: dash, answer: [R, R, S, L, L, S, L],
+            check: whole }
+PZ-GATE-04:   # «Лента самописца, ещё раз» (6.6, T15): слоты — SNAP-BUS-SCHEDULE.to_town[-1], .to_gate[-1],
+  #   CL-WATERGATE; вывод A; фишки — 9 времён расписания и ленты. Новых чисел нет
+  easy:   { pool: slots, check: per_slot }
+  normal: { pool: chips, check: whole }
+  hard:   { pool: chips, check: whole, shuffle: true }
+PZ-DIN-02:   # «Ужин четырнадцатого» (6.7, T10): места N1…N3 — северный ряд с запада (лицом к дверям бильярдной и
+  #   буфетной), S1…S3 — южный (спиной к ним). left_1945 / in_study / answer — сюжет (одинаковы в release)
+  all:
+    seats: { N: [TARN, VERONICA, JULIAN], S: [IDA, CORD, FELIX] }
+    left_1945: [TARN, VERONICA, JULIAN, FELIX]
+    in_study: [TARN, VERONICA, JULIAN]
+    answer: FELIX
+  easy:   { seats_filled: true, sources_tray: all, check: per_step }
+  normal: { seats_filled: false, sources_tray: attach, check: whole }
+  hard:   { seats_filled: false, sources_tray: none, check: whole }
+PZ-PASS-05:   # «Путь к башне» (6.9, T14): план лабиринта — rows (верх = север): # ход, E вход из VP-PASS-2 (курс N),
+  #   F развилка, V задвижка, H скрытая развилка за решёткой, P — П36. Генератор: tools/zone11_data.py --gen-maze
+  #   (seed); ответ = PZ-PASS-02.<lvl>.answer + PZ-PASS-03.all.hidden_turn; crumbs_at — крошки CL-CRUMBS
+  easy:   # 6.10: seed 11101 (try 1, 7 × 7; лист builds/zone11-blockout/pass_maze_layouts.png)
+    seed: 11101
+    crumbs_at: [F1, F2]
+    rows:
+      - ".#.#..."
+      - "#F#F#.."
+      - ".#.#..."
+      - ".E.#..#"
+      - "..#F#VH"
+      - "...#..#"
+      - "......P"
+  normal:   # 6.10: seed 11201 (try 20, 9 × 9; лист builds/zone11-blockout/pass_maze_layouts.png)
+    seed: 11201
+    crumbs_at: [F1]
+    rows:
+      - ".#.#.#H#P"
+      - "#F#F#.V.."
+      - ".#.#..#.."
+      - ".E.#.#F#."
+      - "..#F#.#.."
+      - "...#..#.."
+      - "...#..#.."
+      - "..#F##F##"
+      - "...#..#.."
+  hard:   # 6.10: seed 11301 (try 0, 11 × 11; лист builds/zone11-blockout/pass_maze_layouts.png)
+    seed: 11301
+    crumbs_at: []
+    rows:
+      - "......P..#."
+      - "......#..#."
+      - ".#..#.HV#F#"
+      - ".#..#.#..#."
+      - "#F##F#...#."
+      - ".#..#....#."
+      - ".#.#F#.##F#"
+      - ".E..#....#."
+      - "....#....#."
+      - "..##F####F#"
+      - "....#....#."
+EV-ZONE11-ENTER:   # сюжетные часы (в release те же): часы холла — три всю зону (clock_15)
+  all: { clock: '13:30' }

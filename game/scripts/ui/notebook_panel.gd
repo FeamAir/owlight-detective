@@ -514,6 +514,8 @@ func _people() -> void:
 		for fk in p.get("fact_keys", []):
 			if Game.state.cond_ok(fk.get("when")):
 				facts.append(Game.t(str(fk["key"])))
+		if pid == "HALD" and facts.is_empty():
+			continue                                # zone 11: the inspector — only after the call (6.8)
 		var head := HBoxContainer.new()            # everyone met is listed — the mark is the player's own
 		head.add_theme_constant_override("separation", 24)
 		var name_key := str(p["name_key"])
@@ -526,7 +528,7 @@ func _people() -> void:
 		nl.custom_minimum_size.x = 240
 		nl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		head.add_child(nl)
-		if pid != "TARN":
+		if not pid in ["TARN", "HALD"]:             # zone 11: the inspector is not a suspect
 			var on := Game.state.has("suspect." + pid)
 			var sb := UiKit.button(("◉ " if on else "○ ") + Game.t("nb.suspect"), 0.0)
 			sb.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)

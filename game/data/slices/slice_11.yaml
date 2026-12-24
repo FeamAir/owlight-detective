@@ -1,0 +1,104 @@
+# Зона 11 «День 3, после обеда: ходы, лента ворот, рассадка, звонок Хальд» — docs/levels/slice-11-spec.md v0.2, 2, 11.1;
+#   бриф 80–82. Тексты — slice-11-texts.md v0.1 (lines_zone11.yaml / strings_zone11.yaml — sync_lines_from_spec.py
+#   --zone 11). После «Конца зоны 10» кнопка «Дальше» ведёт сюда (scripts/core/zone11_logic.gd Zone11.enter): кухня,
+#   Ида возвращает фонарь, G-47. Логика — Zone11 / Zone11Puzzles; экраны — Zone11PuzzleScreen. Проверки spec 11.2 —
+#   tools/zone11_data.py. Каркас двух узлов ходов (VP-PASS-1, VP-PASS-2), крупные планы, слои — программист 2.
+slice:
+  id: SLICE-11
+  title_key: slice.11.title
+  continues_from: SLICE-10
+  enter:
+    events: [EV-ZONE11-ENTER]
+    to: VP-KIT-1
+    goal: [G-47]
+    autosave: true
+    from: SLICE-10
+    light: day
+    clock: '13:30'
+    lines: [DLG-IDA11-001, DLG-IDA11-002, DLG-Z11-001]
+    gives: [IT-LANTERN]
+  locations: [LOC-PASSAGES]
+  viewpoints_new: [VP-PASS-1, VP-PASS-2]
+  map_sheets_ext: [basement]
+  assets_new: [cu_pass_cache, cu_pass_wire, cu_pass_peephole, cu_pass_periscope, cu_pass_marks, cu_pass_fork,
+               cu_pass_plan, cu_pass_valve, cu_tower_landing, cu_gate04, cu_din02, cu_bil_p34]
+  # Первый вход в узлы (тексты 2.1); главный ход — G-48 «Кто здесь ходит» (DLG-PASS-005)
+  first_enter: { VP-PASS-1: [DLG-PASS-001, DLG-PASS-002], VP-PASS-2: [DLG-PASS-003, DLG-PASS-004, DLG-PASS-005] }
+  # Звонок Хальд (6.8): 11 реплик по порядку, затемнение-пауза после DLG-HALD5-000D; до условия — DLG-HALL11-001
+  hald_call:
+    event: EV-HALD-CALL
+    at: HS-HALL-PHONE
+    requires: { all_of: [PZ-SEC-03, PZ-GATE-04, PZ-DIN-02] }
+    lines: [DLG-HALD5-000, DLG-HALD5-000B, DLG-HALD5-000C, DLG-HALD5-000D, DLG-HALD5-001, DLG-HALD5-002,
+            DLG-HALD5-003, DLG-HALD5-004, DLG-HALD5-005, DLG-HALD5-006, DLG-HALD5-007]
+    fade_after: DLG-HALD5-000D
+    frame: call.frame.hald
+    before: DLG-HALL11-001
+    goal: G-49
+    autosave: true
+  # П34 (7.2): щеколда изнутри хода; при Юлиане — один раз сцена «Вы… откуда?»
+  p34: { hotspot: HS-PASS-P34, event: EV-P34, gate: GT-P34, open: DLG-PASS-051,
+         julian: [DLG-JUL11-001, DLG-JUL11-002, DLG-JUL11-003] }
+  # Вход в лабиринт до условий (6.9, B10): не хватает обоих — OPEN-A; на С — OPEN-H
+  entry_blocks:
+    - { at: HS-PASS-MAZE, missing: has_clue.CL-HIDDEN-FORK, line: DLG-Z11-OPEN-A, hard: DLG-Z11-OPEN-H }
+    - { at: HS-PASS-MAZE, missing_all: [has_clue.CL-FORK-ROUTE, has_clue.CL-FELIX-PLAN], line: DLG-Z11-OPEN-B,
+        hard: DLG-Z11-OPEN-H }
+  # Задвижка до звонка (6.9): путь сохраняется, DLG-P36-001; после — кнопка «Дальше»
+  valve: { needs: ev.EV-HALD-CALL, blocked: DLG-P36-001 }
+  # До карточек (3.2): лента без CL-FELIX-2330, столовая без CL-FELIX-STAYED; с карточкой — вход на экран
+  before:
+    PZ-GATE-04: { missing: has_clue.CL-FELIX-2330, line: DLG-GATE11-001, enter: DLG-GATE11-002 }
+    PZ-DIN-02: { missing: has_clue.CL-FELIX-STAYED, line: DLG-DIN11-001, enter: DLG-DIN11-002 }
+  topics_open:
+    - { after: DLG-DIN11-002, topics: [MARTHA11.supper, JUL11.supper, CORD11.supper, IDA11.supper] }
+  forks:
+    - { id: F-V-2, any_of: [PZ-BOIL-04, PZ-PASS-02], closes_in: SLICE-11 }
+  required_if:
+    - { puzzle: PZ-BIL-03, unless: solved.PZ-BIL-03 }
+  text_params:
+    felix_back_time: SNAP-BUS-SCHEDULE.all.felix_seen
+    telegram_time: PZ-SEC-01.all.telegram_time
+  end:
+    event: EV-ZONE11-END
+    requires: { all_of: [GT-P36] }
+    closeup: cu_tower_landing
+    then: [DLG-Z11-END]
+    screen: { title: UI-END11-01, sub: UI-END11-02, stats: [UI-END11-03, UI-END11-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    puzzles_counted: [PZ-PASS-01, PZ-PASS-02, PZ-PASS-03, PZ-PASS-04, PZ-PASS-05, PZ-GATE-04, PZ-DIN-02, PZ-BIL-03]
+    optional_card: [PZ-PASS-01]
+    clues_counted: [CL-FRAG-FOUND, CL-BREAD-CACHE, CL-WIRE-TUG, CL-HIDDEN-FORK, CL-FORK-ROUTE, CL-FELIX-STAYED,
+                    CL-DIN-1945, CL-FELIX-2330]
+    next_slice: SLICE-12
+  clock: [ { hour: 15, when: ev.EV-ZONE11-ENTER } ]
+  fronts: { max: 3, count_by: room, scope: zone }
+  layers:
+    - { id: clock_15, at: VP-HALL-1, during: zone }
+    - { id: bil_p34_open, at: VP-BIL-1, after: gate.GT-P34 }
+  debug:
+    # «Тест: начать с зоны»: зона 11 — сохранение на экране «Конец зоны 10». base — точка старта зоны 10 (slice_10.yaml),
+    #   add — что добавлено к её спискам (zone11_data.extend_load). z11_enter — ветка «погреб» Ф-V-1 (CEL-01, CEL-03:
+    #   П33; BIL-03 — уже в зоне 11), z11_enter_study — ветка «кабинет» (BIL-03, STUDY-06: П32). Бонусы не решены.
+    start_points:
+      - { id: z11_enter, base: z10_enter, label_key: debug.sp.z11_enter, vp: VP-KIT-1, slice_ended: true,
+          add: { solved: [EV-ZONE10-ENTER, PZ-CEL-02, PZ-CEL-04, PZ-CEL-05, PZ-BOIL-03, PZ-BOIL-02, PZ-BOIL-01,
+                          PZ-CEL-01, PZ-CEL-03, EV-Z10-LUNCH, EV-ZONE10-END],
+                 events: [EV-ZONE10-ENTER, EV-Z10-LUNCH, EV-Z10-SIT, EV-ZONE10-END],
+                 flags: [vp.VP-CEL-1, vp.VP-BOIL-1, zone10.first.VP-CEL-1, zone10.first.VP-BOIL-1, seen.hs.HS-CEL-RACKS],
+                 give: [CL-BOILER-WARM, IT-CELLAR-KEY] } }
+      - { id: z11_enter_study, base: z10_enter, label_key: debug.sp.z11_enter_study, vp: VP-KIT-1, slice_ended: true,
+          add: { solved: [EV-ZONE10-ENTER, PZ-CEL-02, PZ-CEL-04, PZ-CEL-05, PZ-BOIL-03, PZ-BOIL-02, PZ-BOIL-01,
+                          PZ-BIL-03, PZ-STUDY-06, EV-Z10-LUNCH, EV-ZONE10-END],
+                 events: [EV-ZONE10-ENTER, EV-Z10-LUNCH, EV-Z10-SIT, EV-ZONE10-END],
+                 flags: [vp.VP-CEL-1, vp.VP-BOIL-1, zone10.first.VP-CEL-1, zone10.first.VP-BOIL-1,
+                         seen.hs.HS-STUDY-BOOKCASE, line.DLG-JUL10-023],
+                 give: [CL-BOILER-WARM, IT-CELLAR-KEY] } }
+    test_starts:
+      - { id: z11_enter, base: z11_enter, label_key: debug.test.z11_enter }
+      - { id: z11_enter_study, base: z11_enter_study, label_key: debug.test.z11_enter_study }
+
+events:
+  - { id: EV-ZONE11-ENTER, kind: sequence }    # вход в зону 11 (Zone11.enter): кухня, Ида с фонарём, G-47
+  - { id: EV-P34,          kind: sequence }    # щеколда П34 изнутри хода (Zone11.p34)
+  - { id: EV-HALD-CALL,    kind: sequence }    # звонок Хальд (Zone11.phone)
+  - { id: EV-ZONE11-END,   kind: zone_end }    # «Конец зоны 11»
