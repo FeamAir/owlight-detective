@@ -44,6 +44,10 @@
 | 26 | 12-24 02:23 | `fal-ai/flux-general/inpainting` | фигурка/деталь carousel (inpaint кусочка 768) | 1 | 0.050 | 1.392 | ok → fig_carousel/ (1 файл.) [X-Fal-Billable-Units=1] |
 | 27 | 12-24 02:23 | `fal-ai/flux-general/inpainting` | фигурка/деталь bird (inpaint кусочка 768) | 1 | 0.050 | 1.442 | ok → fig_bird/ (1 файл.) [X-Fal-Billable-Units=1] |
 | 28 | 12-24 02:27 | `fal-ai/flux-general/inpainting` | фигурка/деталь carbon_cal (inpaint кусочка 768) | 1 | 0.050 | 1.492 | ok → fig_carbon_cal/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 29 | 12-24 02:32 | `fal-ai/flux-pro/kontext` | иконка item_key_plate: рендер → фото (Kontext) | 1 | 0.040 | 1.532 | ok → icon_item_key_plate_3/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 30 | 12-24 02:32 | `fal-ai/flux-pro/kontext` | иконка item_nursery_key: рендер → фото (Kontext) | 1 | 0.040 | 1.572 | ok → icon_item_nursery_key_3/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 31 | 12-24 02:32 | `fal-ai/birefnet/v2` | иконка item_key_plate: вырезка фона (BiRefNet) | 1 | 0.002 | 1.574 | ok → matte/ (1 файл.) |
+| 32 | 12-24 02:32 | `fal-ai/birefnet/v2` | иконка item_nursery_key: вырезка фона (BiRefNet) | 1 | 0.002 | 1.576 | ok → matte/ (1 файл.) |
 
 ### Крупные планы (блок 2) — 24.12
 
@@ -69,3 +73,10 @@
 
 Отброшено: flux 0.8 по столу (сдвинул предметы), inpaint ежедневника (придумал доску с символами), Kontext multi для фонографа,
 витрины и шкатулки (сменил кадр), inpaint календаря на копирке (вставил бирюзовую ткань — снято руками).
+
+### Иконки (блок 3) — 24.12
+
+Способ зоны 1: рендер иконки на сером → Kontext «рендер → студийное фото» → BiRefNet (вырезка) → `art_src/painted/items/`,
+`icon_finish.py` (тень, без обводки), `render_icons.sh --stamp`. Скрипт — `z8b/icon8.py`.
+- **item_key_plate** — плоская латунная пластина с язычком и квадратными зубцами (та же, что войдёт в скважину смежной двери).
+- **item_nursery_key** — старый кованый железный ключ: кольцо, тонкий стержень, плоская бородка с вырезом.
