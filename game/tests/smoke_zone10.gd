@@ -661,5 +661,9 @@ func _column_fits(scr: Node, pz: String) -> void:
 		sc = sc.get_parent()
 	if sc != null:
 		var need: float = scr.side.get_combined_minimum_size().y
-		_expect(need <= (sc as Control).size.y + 1.0, "%s: the column fits without scrolling (%.0f of %.0f px)"
-			% [pz, need, (sc as Control).size.y])
+		var parts: Array = []
+		for c in scr.side.get_children():
+			if c is Control and (c as Control).visible:
+				parts.append("%s %.0f" % [c.get_class(), (c as Control).get_combined_minimum_size().y])
+		_expect(need <= (sc as Control).size.y + 1.0, "%s: the column fits without scrolling (%.0f of %.0f px: %s)"
+			% [pz, need, (sc as Control).size.y, ", ".join(parts)])

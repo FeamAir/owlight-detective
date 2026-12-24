@@ -605,8 +605,8 @@ func _side_rack_handles() -> void:
 	# usual place top right (designer 5), the rows close together and lower only as much as the column needs
 	var rows := n + (1 if attach else 0)
 	var h := clampf(floor((RACK_COLUMN_H - (rows - 1) * 6.0) / maxf(rows, 1)), 64.0, 88.0)
-	# at the lowest rows (hard: five handles and «Приложить») the gaps close up too
-	side.add_theme_constant_override("separation", 6 if rows * h + (rows - 1) * 6.0 <= RACK_COLUMN_H else 2)
+	# a row is never lower than its text (73 px), so with five rows and more (hard) the gaps close up instead
+	side.add_theme_constant_override("separation", 6 if rows < 5 else 2)
 	if attach:
 		side.add_child(_rack_h(_btn(Game.t("pz.attach"), false, _src_picker), h))
 	for i in n:
