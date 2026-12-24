@@ -160,17 +160,17 @@ patches:
     shown_in:
     - cam:
         pitch: -15.48
-        rect: [0.178439, 0.449367, 0.795539, 0.905063]
-        tx: 0.098208
-        ty: 0.028842
+        rect: [0.0, 0.0, 1.0, 1.0]
+        tx: 0.0786
+        ty: 0.032
         yaw: 4.74
-      height_deg: 1.51
+      height_deg: 3.67
       image: carbon_on_desk_at_VP-SEC-1
-      pitch: -16.07
-      px: [332, 72]
+      pitch: -15.48
+      px: [400, 163]
       vp: VP-SEC-1
-      width_deg: 6.94
-      yaw: 4.59
+      width_deg: 8.99
+      yaw: 4.74
     - closeup: cu_sec_desk
       image: carbon_on_desk_at_cu_sec_desk
       px: [312, 141]
