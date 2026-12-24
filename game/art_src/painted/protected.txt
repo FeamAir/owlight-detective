@@ -36,11 +36,6 @@ assets/cu/*.jpg*
 !assets/cu/cu_nurs_dollhouse_open.jpg*
 !assets/cu/cu_nurs_dollhouse_floor.jpg*
 !assets/cu/cu_nurs_dollhouse_cellar.jpg*
-!assets/cu/cu_nurs_train.jpg*
-!assets/cu/cu_boud_secretaire.jpg*
-!assets/cu/cu_boud_secretaire_board.jpg*
-!assets/cu/cu_boud_secretaire_lock.jpg*
-!assets/cu/cu_boud_ballerina.jpg*
 !assets/cu/cu_gal_idadoor_lantern.jpg*
 !assets/cu/night2_gallery.jpg*
 !assets/cu/night2_ida_desk.jpg*
