@@ -54,6 +54,8 @@ echo "== tools: zone 10 solvers — spec examples, unique answers, the pipe gene
 python3 "$GAME_DIR/tools/test_zone10_solvers.py" 2>&1 | tail -3
 echo "== tools: zone 11 solvers — spec examples, unique answers, the maze generator (tools/test_zone11_solvers.py)"
 python3 "$GAME_DIR/tools/test_zone11_solvers.py" 2>&1 | tail -3
+echo "== tools: zone 12 solvers — spec examples, unique answers, the panel simulator (tools/test_zone12_solvers.py)"
+python3 "$GAME_DIR/tools/test_zone12_solvers.py" 2>&1 | tail -3
 
 echo "== import"
 "$GODOT" --headless --path "$GAME_DIR" --import >"$LOG_DIR/import.log" 2>&1 || { cat "$LOG_DIR/import.log"; exit 1; }

@@ -2211,3 +2211,79 @@ PZ-PASS-05:   # «Путь к башне» (6.9, T14): план лабиринт
 EV-ZONE11-ENTER:   # сюжетные часы (в release те же; spec v0.3 1, 5.3): вход после обеда ≈ 13:30 (slice_11 enter.clock);
   #   часы холла — одно время на всю зону, три часа [РЕШЕНИЕ ЛД] (слой clock_15, world/patches.yaml clock:)
   all: { clock: '13:30', hall_clock: '15:00' }
+
+# ======================================================================== зона 12 (slice-12-spec v0.2, 10.1)
+# Башня: Тихая камера и механизм. Проверки — tools/zone12_data.py (data_build, spec 11.2); отчёт:
+#   python3 game/tools/zone12_data.py --report. Ответы, которые берутся из других ключей, здесь не дублируются:
+#   QUIET-01 — из IT-OWL.all.owl_base_signs ([s1, s4, s3, s2]), MECH-01.drive — из PZ-BOIL-01.<lvl>.tower.dir,
+#   MECH-04 — из DOC-CLIP-001.all.found_at (по модулю 12), MECH-03.target — PZ-QUIET-02.<lvl>.answer,
+#   MECH-05 — мелодия PZ-HALL-01.all.melody.
+EV-ZONE12-ENTER:   # сюжетный час (в release тот же; spec 0): ≈ 17:40, за окнами башни темно
+  all: { clock: '17:40' }
+PZ-QUIET-01:   # «Дверь Тихой камеры» (6.1, T01): 4 диска по кругу от клюва, по 8 знаков; source_view — вид донца
+  all: { discs: 4 }
+  easy:   { source_view: top, check: per_disc }
+  normal: { source_view: bottom, check: whole }
+  hard:   { source_view: inventory, check: whole }
+PZ-QUIET-02:   # «Записки на стене» (6.3, T02): строка — [левая, правая(, x — перечёркнута)], [12] — конец;
+  #   левая — число знака (signs.yaml), 11 — знак последней засчитанной; правая — 12 ↑, 6 ↓, 3 →, 9 ←;
+  #   [11, 11] сразу за перечёркнутой — подтверждение; erased — номера строк (с 0) со стёртыми местами (только
+  #   неподтверждённые перечёркнутые); dial — циферблаты на стене
+  easy:   { dial: numerals, check: per_socket, erased: [],
+            lines: [[5, 6], [2, 12], [7, 3], [12]],
+            answer: [[feather, down], [key, up], [star, right]] }
+  normal: { dial: marks_3_6_9_12, check: whole, erased: [3],
+            lines: [[8, 12], [4, 3], [11, 3], [2, 6, x], [7, 12, x], [11, 11], [12]],
+            answer: [[wave, up], [moon, right], [moon, right], [star, up]] }
+  hard:   { dial: marks, check: whole, erased: [1, 4],
+            lines: [[6, 3], [3, 9, x], [11, 3], [1, 12], [5, 6, x], [8, 12, x], [11, 11], [2, 6], [12]],
+            answer: [[pendulum, right], [pendulum, right], [owl, up], [wave, up], [key, down]] }
+PZ-MECH-01:   # «Передача от котельной» (6.4, T04): pawls — направление после каждой ступени (храповик); hidden —
+  #   номер (с 1) храповика под кожухом (только последний), main — стрелка главного вала M; answer — муфты
+  #   (D прямо, I через шестерню); gap — колесо z₁ у пустого гнезда и риски d: нужно z = 2d − z₁
+  easy:   { drive_arrow: true, pawls: [ccw, ccw, cw, ccw], main: ccw, answer: [I, D, I, I],
+            gap: { z1: 18, d: 24 }, tray: [24, 30, 36], check: per_step }
+  normal: { drive_arrow: true, pawls: [cw, cw, ccw, cw, ccw, ccw], main: ccw, answer: [I, D, I, I, I, D],
+            gap: { z1: 24, d: 33 }, tray: [18, 24, 30, 36, 42, 48], check: whole }
+  hard:   { drive_arrow: false, pawls: [cw, cw, ccw, ccw, ccw, cw, ccw], hidden: 7, main: ccw, answer: [I, D, I, D, D, I, I],
+            gap: { z1: 30, d: 39 }, tray: [18, 24, 30, 36, 42, 48, 54], check: whole }
+PZ-MECH-02:   # «Высокий рычаг» (6.5, T06): предмет без выбора (исключение из ≥ 300, как CEL-01; решение 78 п. 6)
+  all: { item: IT-HOOK-POLE, item_gate: true }
+PZ-MECH-04:   # «Башенные часы» (6.6, T19): ответ — found_at вырезки по модулю 12 (движок); минутная ведёт часовую 1 : 12
+  easy:   { dial: setting_numerals, start: '12:00', check: per_hands }
+  normal: { dial: setting_marks, start: '12:00', check: whole }
+  hard:   { dial: back_mirrored, start: '12:00', check: whole }
+PZ-MECH-03:   # «Режим „замок“» (6.7, T11): levers — [знак, ход] (каждый рычаг ходит в одну сторону), wheels — [знак,
+  #   сторона] (щелчки 0–3); links — [знак, ход] → [знак, куда] (тяга сдвигает, если тот не держит стопор);
+  #   stops — держит: { sign, when: { sign, moved: true } | { sign, clicks: n } }; holds_never — тяга не держится
+  #   ничем; show — как видны тяги: arrows (Л) / links (Н) / casing (С: часть под кожухом, табличка значками)
+  easy:
+    show: arrows
+    check: live
+    levers: [[feather, down], [key, up], [owl, up]]
+    wheels: [[star, right]]
+    links: [{ by: [feather, down], moves: [owl, up] }]
+    stops: [{ sign: owl, when: { sign: star, clicks: 1 } }]
+  normal:
+    show: links
+    check: whole
+    levers: [[wave, up], [key, up], [star, up], [owl, up], [feather, up]]
+    wheels: [[moon, right], [gear, left]]
+    links: [{ by: [wave, up], moves: [key, up] }, { by: [star, up], moves: [owl, up] }]
+    stops: [{ sign: key, when: { sign: moon, clicks: 1 } }, { sign: owl, when: { sign: wave, moved: true } }]
+  hard:
+    show: casing
+    check: whole
+    cased: [1, 2]          # тяги под кожухом (номера в links с 0) — на табличке значками
+    levers: [[owl, up], [wave, up], [key, down], [feather, up], [star, up], [gear, up]]
+    wheels: [[pendulum, right], [moon, left]]
+    links: [{ by: [owl, up], moves: [feather, up] }, { by: [key, down], moves: [wave, down] },
+            { by: [star, up], moves: [gear, up] }]
+    stops: [{ sign: feather, when: { sign: key, moved: true } }, { sign: gear, when: { sign: pendulum, clicks: 2 } }]
+PZ-MECH-05:   # «Колокола» (6.8, T12): keys — цвет колокола, к которому ведёт рукоять (слева направо); unmarked — номера
+  #   рукоятей (с 1), чьи колокола без метки (С); handles — метки рукоятей: shape (Л), none + провода (Н),
+  #   shape_shuffled (С: проволоки в коробе); answer — номера рукоятей для мелодии PZ-HALL-01.all.melody
+  easy:   { keys: [blue, red, white, green, yellow], handles: shape, answer: [2, 1, 1, 5, 4], check: per_note }
+  normal: { keys: [white, green, red, yellow, blue], handles: none, answer: [3, 5, 5, 4, 2], check: whole }
+  hard:   { keys: [yellow, blue, red, white, green], unmarked: [2, 5], handles: shape_shuffled, answer: [3, 2, 2, 1, 5],
+            check: whole }
