@@ -192,6 +192,15 @@ lines:
     text_en: The front door is locked for the night. Martha has the key.
     audio_ru: null
     audio_en: null
+  - line_id: DLG-CORR-002-EVE
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Штора задёрнута. В щели — только темнота, башни не видно.
+    text_en: The curtain's drawn. Through the gap there's only darkness — no sign of the tower.
+    audio_ru: null
+    audio_en: null
   - line_id: DLG-CORR-Z8-001
     speaker_id: CLARA
     emotion: calm

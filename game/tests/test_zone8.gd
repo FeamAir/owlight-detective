@@ -295,3 +295,18 @@ func test_sounds_of_zone8() -> void:
 	for vp in want:
 		var files: Array = au.get("viewpoints", {}).get(vp, {}).get("ambience", []).map(func(e: Dictionary) -> String: return str(e["file"]))
 		check(files.size() == 3 and files[0] == want[vp], "%s: its own loop first (%s)" % [vp, files])
+
+
+## slice-08-texts 2: the corridor window in the evening (zones 8–9, the curtain drawn — the eve_* layers) gives
+## DLG-CORR-002-EVE; before zone 8 and from zone 10 on — the day line DLG-CORR-002.
+func test_corridor_window_evening_line() -> void:
+	var st := new_state("normal")
+	st.vp = "VP-CORR-1"
+	var lines := func() -> Array: return Array(Interactions.tap_hotspot(st, "HS-CORR-WINDOW")["lines"])
+	check(lines.call().has("DLG-CORR-002"), "the day: the tower through the window")
+	st.set_flag("ev.EV-ZONE8-ENTER")
+	var eve: Array = lines.call()
+	check(eve.has("DLG-CORR-002-EVE") and not eve.has("DLG-CORR-002"), "the evening: the curtain drawn (%s)" % [eve])
+	check(PatchLayers.shown(st, "eve_corr_1"), "the line goes with the curtain layer eve_corr_1")
+	st.set_flag("ev.EV-ZONE10-ENTER")
+	check(lines.call().has("DLG-CORR-002"), "zone 10: the day again")

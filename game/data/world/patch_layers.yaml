@@ -490,6 +490,221 @@ patches:
       image: dollhouse_open_at_cu_nurs_dollhouse
       px: [1492, 607]
       rect: [0.0112, 0.1569, 0.9325, 0.8431]
+  eve_corr_1:
+    shown_in:
+    - cam:
+        pitch: 3.0
+        rect: [0.271484, 0.083984, 0.728516, 0.853516]
+        tx: 1.191754
+        ty: 1.191754
+        yaw: 77.0
+      height_deg: 84.88
+      image: eve_corr_1_at_VP-CORR-1
+      pitch: 7.26
+      px: [468, 788]
+      vp: VP-CORR-1
+      width_deg: 57.02
+      yaw: 77.0
+  eve_din_1:
+    shown_in:
+    - cam:
+        pitch: 1.0
+        rect: [0.296875, 0.289062, 0.68457, 0.671875]
+        tx: 0.267949
+        ty: 0.267949
+        yaw: 359.0
+      height_deg: 11.71
+      image: eve_din_1_at_VP-DIN-1
+      pitch: 1.6
+      px: [397, 392]
+      vp: VP-DIN-1
+      width_deg: 11.86
+      yaw: 358.72
+  eve_gal_1:
+    shown_in:
+    - cam:
+        pitch: 8.0
+        rect: [0.133789, 0.375977, 0.866211, 0.591797]
+        tx: 0.726543
+        ty: 0.726543
+        yaw: 265.0
+      height_deg: 17.81
+      image: eve_gal_1_at_VP-GAL-1
+      pitch: 9.34
+      px: [750, 221]
+      vp: VP-GAL-1
+      width_deg: 56.03
+      yaw: 265.0
+  eve_hall_1:
+    shown_in:
+    - cam:
+        pitch: 2.0
+        rect: [0.427734, 0.15625, 0.641602, 0.779297]
+        tx: 0.32492
+        ty: 0.32492
+        yaw: 235.0
+      height_deg: 22.87
+      image: eve_hall_1a_at_VP-HALL-1
+      pitch: 3.2
+      px: [219, 638]
+      vp: VP-HALL-1
+      width_deg: 7.94
+      yaw: 236.29
+    - cam:
+        pitch: 2.0
+        rect: [0.358398, 0.169922, 0.574219, 0.791016]
+        tx: 0.32492
+        ty: 0.32492
+        yaw: 125.0
+      height_deg: 22.81
+      image: eve_hall_1b_at_VP-HALL-1
+      pitch: 2.73
+      px: [221, 636]
+      vp: VP-HALL-1
+      width_deg: 8.02
+      yaw: 123.74
+    - cam:
+        pitch: 0.0
+        rect: [0.362305, 0.288086, 0.696289, 0.65918]
+        tx: 0.176327
+        ty: 0.176327
+        yaw: 271.0
+      height_deg: 7.49
+      image: eve_hall_1c_at_VP-HALL-1
+      pitch: 0.53
+      px: [342, 380]
+      vp: VP-HALL-1
+      width_deg: 6.74
+      yaw: 271.59
+  eve_jul_1:
+    shown_in:
+    - cam:
+        pitch: 8.0
+        rect: [0.553711, 0.226562, 0.681641, 0.84668]
+        tx: 0.36397
+        ty: 0.36397
+        yaw: 205.0
+      height_deg: 25.33
+      image: eve_jul_1_at_VP-JUL-1
+      pitch: 6.45
+      px: [131, 635]
+      vp: VP-JUL-1
+      width_deg: 5.29
+      yaw: 209.93
+  eve_kit_1:
+    shown_in:
+    - cam:
+        pitch: 0.0
+        rect: [0.193359, 0.34375, 0.799805, 0.628906]
+        tx: 0.383864
+        ty: 0.383864
+        yaw: 315.0
+      height_deg: 12.49
+      image: eve_kit_1_at_VP-KIT-1
+      pitch: 0.6
+      px: [621, 292]
+      vp: VP-KIT-1
+      width_deg: 26.21
+      yaw: 314.85
+  eve_lib_1:
+    shown_in:
+    - cam:
+        pitch: 2.0
+        rect: [0.360352, 0.21875, 0.616211, 0.75293]
+        tx: 0.286745
+        ty: 0.286745
+        yaw: 58.0
+      height_deg: 17.42
+      image: eve_lib_1a_at_VP-LIB-1
+      pitch: 2.47
+      px: [262, 547]
+      vp: VP-LIB-1
+      width_deg: 8.39
+      yaw: 57.61
+    - cam:
+        pitch: 2.0
+        rect: [0.410156, 0.231445, 0.641602, 0.75293]
+        tx: 0.267949
+        ty: 0.267949
+        yaw: 129.0
+      height_deg: 15.91
+      image: eve_lib_1b_at_VP-LIB-1
+      pitch: 2.24
+      px: [237, 534]
+      vp: VP-LIB-1
+      width_deg: 7.1
+      yaw: 129.8
+  eve_liv_1:
+    shown_in:
+    - cam:
+        pitch: 1.0
+        rect: [0.125, 0.310547, 0.904297, 0.829102]
+        tx: 0.466308
+        ty: 0.466308
+        yaw: 88.0
+      height_deg: 27.08
+      image: eve_liv_1_at_VP-LIV-1
+      pitch: -2.73
+      px: [798, 531]
+      vp: VP-LIV-1
+      width_deg: 39.86
+      yaw: 88.78
+    - cam:
+        pitch: -22.0
+        rect: [0.326172, 0.345703, 0.807617, 0.645508]
+        tx: 0.404026
+        ty: 0.404026
+        yaw: 82.0
+      height_deg: 13.79
+      image: eve_liv_1b_at_VP-LIV-1
+      pitch: -21.76
+      px: [493, 307]
+      vp: VP-LIV-1
+      width_deg: 21.95
+      yaw: 85.33
+  eve_study_1:
+    shown_in:
+    - cam:
+        pitch: 4.0
+        rect: [0.310547, 0.248047, 0.634766, 0.806641]
+        tx: 0.466308
+        ty: 0.466308
+        yaw: 354.0
+      height_deg: 29.17
+      image: eve_study_1_at_VP-STUDY-1
+      pitch: 2.54
+      px: [332, 572]
+      vp: VP-STUDY-1
+      width_deg: 17.18
+      yaw: 352.54
+    - cam:
+        pitch: 1.0
+        rect: [0.367188, 0.282227, 0.582031, 0.731445]
+        tx: 0.212557
+        ty: 0.212557
+        yaw: 247.0
+      height_deg: 10.91
+      image: eve_study_1b_at_VP-STUDY-1
+      pitch: 0.83
+      px: [220, 460]
+      vp: VP-STUDY-1
+      width_deg: 5.23
+      yaw: 246.38
+  eve_study_2:
+    shown_in:
+    - cam:
+        pitch: -2.0
+        rect: [0.295898, 0.0, 0.807617, 1.0]
+        tx: 0.531709
+        ty: 0.531709
+        yaw: 287.0
+      height_deg: 55.93
+      image: eve_study_2_at_VP-STUDY-2
+      pitch: -2.0
+      px: [524, 1024]
+      vp: VP-STUDY-2
+      width_deg: 30.36
+      yaw: 290.15
   frag_on_ida_desk:
     shown_in:
     - cam:
