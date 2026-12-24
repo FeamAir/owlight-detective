@@ -445,10 +445,11 @@ func hands_clicked() -> Dictionary:
 
 func _side_mech_clock() -> void:
 	_attach_button()
-	side.add_child(_row([_btn("◀◀", false, func() -> void: move_hands(-60), 100),
-		_btn(Game.t("pz.mech04.back"), false, func() -> void: move_hands(-5), 200),
-		_btn(Game.t("pz.mech04.forward"), false, func() -> void: move_hands(5), 200),
-		_btn("▶▶", false, func() -> void: move_hands(60), 100)]))
+	# two rows (the side column is narrow): an hour back / forward, five minutes back / forward
+	side.add_child(_row([_btn("◀◀", false, func() -> void: move_hands(-60), 200),
+		_btn("▶▶", false, func() -> void: move_hands(60), 200)]))
+	side.add_child(_row([_btn(Game.t("pz.mech04.back"), false, func() -> void: move_hands(-5), 200),
+		_btn(Game.t("pz.mech04.forward"), false, func() -> void: move_hands(5), 200)]))
 	var hc := hands_clicked()
 	if bool(hc["hour_ok"]) or bool(hc["minute_ok"]):
 		side.add_child(_row_label("✓"))
