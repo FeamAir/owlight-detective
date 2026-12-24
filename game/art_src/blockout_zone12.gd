@@ -437,17 +437,26 @@ func _chamber() -> void:
 	cl.omni_attenuation = 1.6
 	_obj("")
 	# Tarn on the bench (fig_tarn, seated, 1.35 m from the eye, at 90°)
-	var tarn: Node3D = b.person("fig_tarn", Vector3(9.0, FL, -54.6), 270.0)
-	tarn.name = "tarn_quiet"
-	tarn.set_meta("sprite", "tarn_quiet")
-	tarn.set_meta("figure", "fig_tarn")
-	tarn.set_meta("anchor", "NPC-QUIET-TARN")
-	tarn.set_meta("vps", ["VP-QUIET-1"])
-	tarn.set_meta("tap", true)
+	var tarn: Node3D = _figure("tarn_quiet", "fig_tarn", Vector3(9.0, FL, -54.6), 270.0, "NPC-QUIET-TARN", ["VP-QUIET-1"],
+			true, 0.75, 0.6)
 	_tarn_seated(tarn)
-	b.anchor("NPC-QUIET-TARN", Vector3(9.0, FL + 0.75, -54.6), ["VP-QUIET-1"], 0.6)
 	_lantern(VP_QUIET, FL, 270.0, 2.2)
 	b._geo = b._geo_root
+
+
+## A blockout figure with its sprite (as blockout_zone9.gd _figure; the render guard knows the sprites by this call):
+## the anchor sits `ah` above the floor (seated Tarn: 0.75), radius `ar`.
+func _figure(sprite: String, fig_id: String, pos: Vector3, heading: float, anchor: String, vps: Array, tap: bool = true,
+		ah: float = 0.85, ar: float = 0.85) -> Node3D:
+	var fig: Node3D = b.person(fig_id, pos, heading)
+	fig.name = sprite
+	fig.set_meta("sprite", sprite)
+	fig.set_meta("figure", fig_id)
+	fig.set_meta("anchor", anchor)
+	fig.set_meta("vps", vps)
+	fig.set_meta("tap", tap)
+	b.anchor(anchor, pos + Vector3(0, ah, 0), vps, ar)
+	return fig
 
 
 ## The charcoal notes on the west wall (x 6.05, z −55.3…−53.9, 0.8…1.9): rows of small clock faces with two hands,
