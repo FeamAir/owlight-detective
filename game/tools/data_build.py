@@ -144,7 +144,8 @@ def load_all(rep: Report) -> dict:
         "goals": by_id(nb.get("goals"), "id", "goals", rep),
         "people": by_id(nb.get("people"), "id", "people", rep),
         # v2.0 «дневник дела» (designer 6): the night chronicle, the case questions, when «Что доказывает» appears
-        "card_params": nb.get("card_params") or {},   # M-11: numbers of the cards from values (check_card_numbers)
+        # M-11: numbers of the texts from values (values/text_params.yaml; check_card_numbers, check_text_numbers)
+        "text_params": (load_yaml("values/text_params.yaml") or {}).get("text_params") or {},
         "diary": {"chronicle": nb.get("chronicle") or {}, "case_questions": nb.get("case_questions") or [],
                   "clue_proves_after": nb.get("clue_proves_after") or {}, "margin_notes": nb.get("margin_notes") or []},
         "gates": by_id(load_yaml("world/gates.yaml")["gates"], "id", "gates", rep),
@@ -206,6 +207,7 @@ def check_string(d: dict, rep: Report, key, where: str) -> None:
 
 _CARD_NUM_RE = re.compile(r"\d{1,2}:\d{2}|\d+")
 _CARD_TIME_RE = re.compile(r"^\d{1,2}:\d{2}$")
+_TIME_IN_RE = re.compile(r"(?<![\d:])\d{1,2}:\d{2}(?![\d:])")
 
 
 def _values_entry(vals: dict, ident: str, lvl: str) -> dict:
@@ -221,14 +223,19 @@ def _values_entry(vals: dict, ident: str, lvl: str) -> dict:
 
 
 def _values_at(vals: dict, path: str, lvl: str):
-    parts = path.split(".")
+    """As GameData.values_at: «ID.key.key…» for a level; {level} — the level; a list item by index or by its id."""
+    parts = path.replace("{level}", lvl).split(".")
     cur = _values_entry(vals, parts[0], lvl)
     for p in parts[1:]:
         if isinstance(cur, dict):
             cur = cur.get(p)
         elif isinstance(cur, list) and p.isdigit() and int(p) < len(cur):
             cur = cur[int(p)]
+        elif isinstance(cur, list):
+            cur = next((x for x in cur if isinstance(x, dict) and str(x.get("id")) == p), None)
         else:
+            return None
+        if cur is None:
             return None
     return cur
 
@@ -246,6 +253,52 @@ def _values_leaves(x, path: list, out: list) -> None:
 
 def _num_str(x) -> str:
     return str(int(x)) if isinstance(x, float) and x == int(x) else str(x)
+
+
+def _profiles(d: dict) -> dict:
+    """values profile → entries as the game sees them (release falls back to test per ID)."""
+    return {"test": d["values"]["test"] or {}, "release": {**(d["values"]["test"] or {}), **(d["values"]["release"] or {})}}
+
+
+def fmt_duration(d: dict, minutes: int, lang: str) -> str:
+    """As TicketView.fmt_duration: «2 ч 45 мин», «2 ч», «6 мин» (ticket.fmt.duration*)."""
+    h, m = divmod(int(minutes), 60)
+    key = "ticket.fmt.duration_h" if m == 0 else "ticket.fmt.duration_m" if h == 0 else "ticket.fmt.duration"
+    return _fill(str((d["strings"].get(key) or {}).get(lang, "")), {"h": h, "m": m})
+
+
+def text_param_value(d: dict, spec, vals: dict, lvl: str, lang: str = "ru"):
+    """One values/text_params.yaml entry for a profile, level and language (None — not on this level).
+    spec: "values.<ID>.<key>…" or {from: …, else: [other paths], fmt: time | duration}."""
+    if not isinstance(spec, dict):
+        spec = {"from": spec}
+    v = None
+    for path in [spec.get("from")] + list(spec.get("else") or []):
+        v = _values_at(vals, str(path)[len("values."):], lvl) if str(path).startswith("values.") else None
+        if v is not None:
+            break
+    if v is None:
+        return None
+    fmt = spec.get("fmt")
+    if fmt == "time":
+        m = _TIME_IN_RE.findall(str(v))
+        return m[-1] if m else None
+    if fmt == "duration":
+        return fmt_duration(d, int(v), lang)
+    if isinstance(v, list):
+        return ", ".join(_num_str(x) for x in v)
+    return _num_str(v)
+
+
+def text_params_py(d: dict, prof: str, lvl: str, lang: str) -> dict:
+    """{name: text} of values/text_params.yaml for a profile, level, language (as GameData)."""
+    vals = _profiles(d)[prof]
+    out = {}
+    for name, spec in (d.get("text_params") or {}).items():
+        v = text_param_value(d, spec, vals, lvl, lang)
+        if v is not None:
+            out[name] = v
+    return out
 
 
 def card_text_keys(d: dict) -> dict:
@@ -266,31 +319,42 @@ def card_text_keys(d: dict) -> dict:
     return out
 
 
+def check_text_params(d: dict, rep: Report) -> dict:
+    """values/text_params.yaml: every entry resolves on at least one level of test and of release. → literal → names
+    (the numbers the entries give, ≥ 2 characters, any profile / level)."""
+    literals: dict[str, set] = {}
+    for name, spec in (d.get("text_params") or {}).items():
+        src = spec.get("from") if isinstance(spec, dict) else spec
+        if not str(src).startswith("values."):
+            rep.err(f"values/text_params.yaml {name}: {src!r} is not values.<ID>.<key>")
+            continue
+        if isinstance(spec, dict) and spec.get("fmt") not in (None, "time", "duration"):
+            rep.err(f"values/text_params.yaml {name}: fmt {spec.get('fmt')!r} (time / duration)")
+        for prof, vals in _profiles(d).items():
+            got = [text_param_value(d, spec, vals, lvl) for lvl in LEVELS]
+            if all(g is None for g in got):
+                rep.err(f"values/text_params.yaml {name}: {src} not found on any level ({prof})")
+            for g in got:
+                if g is None or (isinstance(spec, dict) and spec.get("decoy")):   # decoy: small numbers of a prop
+                    continue
+                parts = g.split(", ") if not (isinstance(spec, dict) and spec.get("fmt") == "duration") else []
+                for x in parts:
+                    if len(x) >= 2:
+                        literals.setdefault(x, set()).add(name)
+    return literals
+
+
 def check_card_numbers(d: dict, rep: Report) -> None:
     """M-11 (QA zone 10 r1; CLAUDE.md «texts with numbers take them from values»). The numbers of the notebook cards
-    come from the values profile: notebook.yaml card_params {name: values.<ID>.<key>…} → {name} in the text.
-    1) every card_params path resolves in test and release on every level;
-    2) a card text has no literal of a card_params number (any profile, any level) — write {name};
-    3) a card has no params: of its own named as a card_params entry (it would shadow the values);
+    come from the values profile: values/text_params.yaml {name: values.<ID>.<key>…} → {name} in the text.
+    1) every text_params entry resolves in test and release;
+    2) a card text has no literal of a text_params number (any profile, any level) — write {name};
+    3) a card has no params: of its own named as a text_params entry (it would shadow the values);
     4) a time HH:MM of a named values key (not an answer list) is not written into a card text literally."""
-    defs = d.get("card_params") or {}
-    profiles = {"test": d["values"]["test"] or {}, "release": {**(d["values"]["test"] or {}), **(d["values"]["release"] or {})}}
-    literals: dict[str, set] = {}
-    for name, path in defs.items():
-        if not str(path).startswith("values."):
-            rep.err(f"notebook card_params.{name}: {path!r} is not values.<ID>.<key>")
-            continue
-        for prof, vals in profiles.items():
-            for lvl in LEVELS:
-                v = _values_at(vals, str(path)[len("values."):], lvl)
-                if v is None:
-                    rep.err(f"notebook card_params.{name}: {path} not found ({prof}, {lvl})")
-                    continue
-                for x in (v if isinstance(v, list) else [v]):
-                    if len(_num_str(x)) >= 2:
-                        literals.setdefault(_num_str(x), set()).add(name)
+    defs = d.get("text_params") or {}
+    literals = check_text_params(d, rep)
     times: dict[str, set] = {}
-    for prof, vals in profiles.items():
+    for prof, vals in _profiles(d).items():
         for ident, e in vals.items():
             leaves: list = []
             _values_leaves(e, [str(ident)], leaves)
@@ -305,15 +369,51 @@ def check_card_numbers(d: dict, rep: Report) -> None:
             for tok in set(_CARD_NUM_RE.findall(text)):
                 if tok in literals:
                     rep.err(f"{where}: {key} ({lang}) writes {tok} — a values number, use "
-                            + " / ".join("{%s}" % n for n in sorted(literals[tok])) + " (notebook card_params)")
+                            + " / ".join("{%s}" % n for n in sorted(literals[tok])) + " (values/text_params.yaml)")
                 elif tok in times:
                     rep.err(f"{where}: {key} ({lang}) writes {tok} — a values time ({', '.join(sorted(times[tok])[:3])}); "
-                            "add it to notebook card_params and use {name}")
+                            "add it to values/text_params.yaml and use {name}")
     for coll in ("clues", "snapshots", "codes"):
         for cid, c in (d.get(coll) or {}).items():
             for k in ((c or {}).get("params") or {}):
                 if k in defs:
-                    rep.err(f"{coll} {cid}: params.{k} shadows card_params.{k} (values) — remove it")
+                    rep.err(f"{coll} {cid}: params.{k} shadows text_params.{k} (values) — remove it")
+
+
+def check_text_numbers(d: dict, rep: Report) -> None:
+    """M-11, lines and UI strings (release.yaml header): a time HH:MM written into a line or a UI string that is a
+    values time which is not the same in test and release (the same values path) — the release player would read the
+    test time. Write {name} (values/text_params.yaml, or the zone's text params). Explicit template params of a line
+    ({departure}…) are not literals; a line with templates is checked in its templates and its text."""
+    t, r = _profiles(d)["test"], _profiles(d)["release"]
+
+    def leaves(vals):
+        out = {}
+        for ident, e in vals.items():
+            lst: list = []
+            _values_leaves(e, [str(ident)], lst)
+            out.update(lst)
+        return out
+    lt, lr = leaves(t), leaves(r)
+    var: dict[str, set] = {}
+    for p in set(lt) | set(lr):
+        a, b = str(lt.get(p, "")), str(lr.get(p, ""))
+        if a != b:
+            for tok in _TIME_IN_RE.findall(a) + _TIME_IN_RE.findall(b):
+                var.setdefault(tok, set()).add(p)
+
+    def scan(where: str, text) -> None:
+        plain = re.sub(r"\{[^}]*\}", " ", str(text or ""))
+        for tok in sorted(set(_TIME_IN_RE.findall(plain))):
+            if tok in var:
+                rep.err(f"{where} writes {tok} — a values time that differs in test / release "
+                        f"({', '.join(sorted(var[tok])[:2])}); use a {{name}} (values/text_params.yaml)")
+    for key, s in d["strings"].items():
+        for lang in ("ru", "en"):
+            scan(f"string {key} ({lang})", (s or {}).get(lang))
+    for lid, ln in d["lines"].items():
+        for f in ("text_ru", "text_en", "template_ru", "template_en"):
+            scan(f"line {lid}.{f}", ln.get(f))
 
 
 def check_margin_notes(d: dict, rep: Report) -> None:
@@ -875,9 +975,11 @@ def _sub_sums(line: str, nums: list) -> str:
     return _SUM_RE.sub(rep, line)
 
 
-def kit02_docs(strings: dict, lang: str, v: dict, lvl: str) -> dict:
-    """key → (assembled text, raw text with params filled, problems) for the KIT-02 documents of one level."""
-    prm = kit02_params(v)
+def kit02_docs(strings: dict, lang: str, v: dict, lvl: str, extra: dict | None = None) -> dict:
+    """key → (assembled text, raw text with params filled, problems) for the KIT-02 documents of one level.
+    extra — the values text params of the level (values/text_params.yaml: {barrel_time}, {ledger_meter}…)."""
+    prm = dict(extra or {})
+    prm.update(kit02_params(v))
     out = {}
 
     def raw(key):
@@ -965,7 +1067,7 @@ def check_kit02_documents(d: dict, rep: Report) -> None:
         for lvl in LEVELS:
             v = _merged(per, lvl)
             for lang in ("ru", "en"):
-                for key, (built, raw_t, probs) in kit02_docs(strings, lang, v, lvl).items():
+                for key, (built, raw_t, probs) in kit02_docs(strings, lang, v, lvl, text_params_py(d, prof, lvl, lang)).items():
                     w = f"PZ-KIT-02 {prof}/{lvl} {key} ({lang})"
                     for pr in probs:
                         rep.err(f"{w}: {pr} — the document is put together from values (scripts/core/ledger_text.gd)")
@@ -2456,6 +2558,7 @@ def main() -> int:
     check_patch_layers(d, rep)
     check_margin_notes(d, rep)
     check_card_numbers(d, rep)
+    check_text_numbers(d, rep)
     d["item_cards"] = check_item_cards(d, rep)
     check_npcs(d, rep)
     check_solve_flow(d, rep)

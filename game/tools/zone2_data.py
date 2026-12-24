@@ -583,7 +583,7 @@ def check_study03(d: dict, rep) -> None:
     card = d["strings"].get("card.cl_notary_note") or {}
     main = d["strings"].get((v.get("strings") or {}).get("notary", "")) or {}
     for lang in ("ru", "en"):
-        if str(day) not in str(card.get(lang, "")) and "{notary_day}" not in str(card.get(lang, "")):   # M-11: card_params
+        if str(day) not in str(card.get(lang, "")) and "{notary_day}" not in str(card.get(lang, "")):   # M-11: values/text_params.yaml
             rep.err(f"PZ-STUDY-03: card.cl_notary_note ({lang}) does not name day {day}")
         word = DAY_WORDS.get(day, ("", ""))[0 if lang == "ru" else 1]
         if word and word not in str(main.get(lang, "")).lower():

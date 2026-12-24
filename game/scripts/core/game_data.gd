@@ -180,6 +180,13 @@ func _lang_fill(text: String, lang: String) -> String:
 	if text.contains("{song_order}") and text_level != "" and raw.has("slice8"):
 		text = text.replace("{song_order}", Zone8.song_order(self, text_level,
 			func(k: String, pp: Dictionary) -> String: return ui(k, lang, pp)))
+	if text.contains("{") and text_level != "":      # M-11: durations of the ticket in the language (text_params fmt duration)
+		var defs: Dictionary = raw.get("text_params", {})
+		for k in defs:
+			if typeof(defs[k]) == TYPE_DICTIONARY and str(defs[k].get("fmt", "")) == "duration" and text.contains("{%s}" % k):
+				var v: Variant = text_param_value(defs[k], text_level, lang)
+				if v != null:
+					text = text.replace("{%s}" % k, str(v))
 	if text.contains("{route_words}") and text_level != "" and raw.has("slice11"):
 		text = text.replace("{route_words}", Zone11.route_words(self, text_level, lang))   # zone 11: CL-FORK-ROUTE
 	return text
@@ -204,7 +211,7 @@ func zone_text_params() -> Dictionary:
 		return {}
 	var key := values_profile + ":" + text_level
 	if not _text_params.has(key):
-		# M-11 (QA zone 10 r1): the numbers of the notebook cards (notebook.yaml card_params: name → values path)
+		# M-11 (QA zone 10 r1): the numbers of the notebook cards and texts (values/text_params.yaml: name → values path)
 		_text_params[key] = card_text_params(text_level)
 		if not raw.has("slice3"):
 			return _text_params[key]
@@ -224,24 +231,61 @@ func zone_text_params() -> Dictionary:
 	return _text_params[key]
 
 
-## Numbers of the notebook cards from values (notebook.yaml card_params: {name: "values.<ID>.<key>[.<key>…]"}) for a
-## level: a list is joined with ", ", a whole float is written without ".0". data_build checks that a card text has
-## no literal of these numbers (use {name}) and that no card shadows them with params of its own.
+## Numbers of the texts from values (values/text_params.yaml → raw text_params: {name: "values.<ID>.<key>…" or
+## {from, else, fmt}}) for a level: a list is joined with ", ", a whole float is written without ".0"; fmt time — the
+## last HH:MM of the value. fmt duration depends on the language — _lang_fill. data_build checks that the texts write
+## {name}, not the numbers (check_card_numbers, check_text_numbers).
 func card_text_params(level: String) -> Dictionary:
 	var p := {}
-	var defs: Dictionary = raw.get("card_params", {})
+	var defs: Dictionary = raw.get("text_params", {})
 	for k in defs:
-		var v: Variant = values_at(str(defs[k]).trim_prefix("values."), level)
-		if v == null:
+		var spec: Variant = defs[k]
+		if typeof(spec) == TYPE_DICTIONARY and str(spec.get("fmt", "")) == "duration":
 			continue
-		if typeof(v) == TYPE_ARRAY:
-			p[str(k)] = ", ".join(PackedStringArray(Array(v).map(func(x: Variant) -> String: return Zone6.num(x))))
-		else:
-			p[str(k)] = Zone6.num(v)
+		var v: Variant = text_param_value(spec, level, "")
+		if v != null:
+			p[str(k)] = v
 	return p
 
 
-## Resolves "SNAP-GATE-TAPE.marks_14" or a deeper "PZ-MUS-01.first_cylinder.year" for a level (list items by index).
+## One text_params entry for a level and language (null — not on this level).
+func text_param_value(spec: Variant, level: String, lang: String) -> Variant:
+	var d: Dictionary = spec if typeof(spec) == TYPE_DICTIONARY else {"from": spec}
+	var v: Variant = null
+	for path in [d.get("from", "")] + Array(d.get("else", [])):
+		v = values_at(str(path).trim_prefix("values.").replace("{level}", level), level)
+		if v != null:
+			break
+	if v == null:
+		return null
+	match str(d.get("fmt", "")):
+		"time":
+			var re := RegEx.new()
+			re.compile("\\d{1,2}:\\d{2}")
+			var ms := re.search_all(str(v))
+			return ms[ms.size() - 1].get_string() if not ms.is_empty() else null
+		"duration":
+			return fmt_duration(int(v), lang)
+	if typeof(v) == TYPE_ARRAY:
+		return ", ".join(PackedStringArray(Array(v).map(func(x: Variant) -> String: return Zone6.num(x))))
+	return Zone6.num(v)
+
+
+## «2 ч 45 мин» from minutes (ticket.fmt.duration {h} {m}); whole hours — ticket.fmt.duration_h, under an hour —
+## ticket.fmt.duration_m (as TicketView.fmt_duration).
+func fmt_duration(minutes: int, lang: String) -> String:
+	var h := minutes / 60
+	var m := minutes % 60
+	var key := "ticket.fmt.duration"
+	if m == 0:
+		key = "ticket.fmt.duration_h"
+	elif h == 0:
+		key = "ticket.fmt.duration_m"
+	return fill(str(raw.get("strings", {}).get(key, {}).get(lang if lang != "" else "ru", "")), {"h": h, "m": m})
+
+
+## Resolves "SNAP-GATE-TAPE.marks_14" or a deeper "PZ-MUS-01.first_cylinder.year" for a level (a list item by index
+## or by its id: "PZ-GATE-02.tape.segments.r12.from").
 func values_at(path: String, level: String) -> Variant:
 	var parts := path.split(".", false)
 	if parts.size() < 2:
@@ -252,7 +296,16 @@ func values_at(path: String, level: String) -> Variant:
 			cur = (cur as Dictionary).get(parts[i])
 		elif typeof(cur) == TYPE_ARRAY and parts[i].is_valid_int() and int(parts[i]) < (cur as Array).size():
 			cur = cur[int(parts[i])]
+		elif typeof(cur) == TYPE_ARRAY:
+			var found: Variant = null
+			for x in cur:
+				if typeof(x) == TYPE_DICTIONARY and str(x.get("id", "")) == parts[i]:
+					found = x
+					break
+			cur = found
 		else:
+			return null
+		if cur == null:
 			return null
 	return cur
 

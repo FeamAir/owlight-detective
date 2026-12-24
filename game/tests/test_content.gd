@@ -49,12 +49,15 @@ func test_hotspots_in_range() -> void:
 		check(float(pos["size_deg"]) > 0, "%s size" % id)
 
 
-## M-11 (QA zone 10 r1): the numbers of the notebook cards come from the values profile (notebook.yaml card_params) —
+## M-11 (QA zone 10 r1): the numbers of the notebook cards come from the values profile (values/text_params.yaml) —
 ## the release profile shows its own gate night, rain and tape marks; the clue ids stay as they were (saves).
 func test_card_numbers_follow_the_values_profile() -> void:
 	var keep_prof := data.values_profile
 	var keep_lvl := data.text_level
 	check(data.clue("CL-GATE-2310").size() > 0 and data.clue("CL-RAIN").size() > 0, "clue ids kept")
+	eq(data.fmt_duration(165, "ru"), "2 ч 45 мин", "ticket duration")
+	eq(data.fmt_duration(120, "en"), "2 h", "whole hours")
+	eq(data.fmt_duration(6, "ru"), "6 мин", "under an hour")
 	for prof in ["test", "release"]:
 		for lvl in ["easy", "normal", "hard"]:
 			data.values_profile = prof
@@ -75,6 +78,20 @@ func test_card_numbers_follow_the_values_profile() -> void:
 				var meter := data.ui("code.meter", lang)
 				check(str(data.values("DOC-MARTHA-LEDGER", lvl)["meter_time"]) in meter, "%s %s: %s" % [w, lang, meter])
 				check(str(data.values("CL-BARREL", lvl)["emptied"]) in data.ui("card.cl_barrel", lang), "%s %s: barrel" % [w, lang])
+				# lines and UI strings (release.yaml header): the gate question and thoughts, the log, the ticket
+				check(str(g["gate_night"]) in data.ui("q.gate_2310", lang), "%s %s: q.gate_2310" % [w, lang])
+				var l5 := data.line_text("DLG-GATE-005", lang)
+				var l13 := data.line_text("DLG-GATE-013", lang)
+				check(str(g["gate_night"]) in l5 and not "{" in l5, "%s %s: DLG-GATE-005 %s" % [w, lang, l5])
+				check(str(g["gate_night"]) in l13 and str(g["rain_start"]) in l13, "%s %s: DLG-GATE-013 %s" % [w, lang, l13])
+				for k in ["doc.weather_log." + lvl, "doc.ticket." + lvl, "frag.j12_rain", "doc.ledger." + lvl, "fact.tea_at_21"]:
+					var txt := data.ui(k, lang)
+					check(not "{" in txt.replace("{mark_sum}", "").replace("{envelope}", "").replace("{post_fee}", ""), "%s %s: %s filled: %s" % [w, lang, k, txt])
+				var r12: Dictionary = data.values_at("PZ-GATE-02.tape.segments.r12", lvl)
+				check(str(r12["from"]).right(5) in data.ui("frag.j12_rain", lang), "%s %s: false rain from the tape" % [w, lang])
+				var gate3 := data.values("PZ-GATE-03", lvl)
+				check(str(gate3["departure"]) in data.ui("doc.ticket." + lvl, lang), "%s %s: ticket departure" % [w, lang])
+				check(str(data.values("DOC-MARTHA-LEDGER", lvl)["meter"]) in data.ui("doc.ledger." + lvl, lang), "%s %s: meter" % [w, lang])
 	data.values_profile = keep_prof
 	data.text_level = keep_lvl
 

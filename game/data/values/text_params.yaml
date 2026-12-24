@@ -1,0 +1,36 @@
+# Числа текстов из профиля values (M-11, QA зоны 10 r1; CLAUDE.md: «тексты с числами берут их из values»).
+# Имя → откуда: values.<ID>.<ключ>[.<ключ>…] — запись по уровню игры, как GameData.values (all + уровень).
+#   {level} в пути — уровень игры; элемент списка — по номеру или по id (segments.r12 — сегмент с id: r12).
+#   Полная форма: { from: <путь>, else: [<запасные пути>], fmt: time | duration }
+#     time — последнее ЧЧ:ММ значения («12 Oct 14:00» → 14:00); duration — минуты словами билета
+#     (ticket.fmt.duration*: «2 ч 45 мин», по языку). Список — через «, ».
+# В тексте (карточка, реплика, строка интерфейса, документ) — {имя}; подставляет GameData (zone_text_params,
+#   _lang_fill), data_build — то же (text_params_py). Числа зон (Zone3…Zone11.text_params) работают так же.
+# data_build (check_card_numbers, check_text_numbers): число отсюда, вписанное в карточку буквально, — ошибка;
+#   время ЧЧ:ММ в реплике или строке, которое в values разное в test и release, — ошибка.
+text_params:
+  # --- зона 1: ворота, дождь, лента, журнал погоды, билет
+  gate_night:      values.PZ-GATE-02.gate_night          # CL-GATE-2310, Q-GATE-2310, DLG-GATE-005/013
+  rain_start:      values.PZ-GATE-02.rain_start          # CL-RAIN, DLG-GATE-013
+  rain_end:        values.PZ-GATE-02.rain_end
+  gate_marks_14:   values.SNAP-GATE-TAPE.marks_14        # SNAP-GATE-TAPE
+  gate_marks_15:   values.SNAP-GATE-TAPE.marks_15
+  j10_rain_from:   { from: values.PZ-GATE-02.tape.segments.r10.from, fmt: time }   # frag.j10_rain, doc.weather_log.hard (С)
+  j10_rain_to:     { from: values.PZ-GATE-02.tape.segments.r10.to, fmt: time }
+  j12_rain_from:   { from: values.PZ-GATE-02.tape.segments.r12.from, fmt: time }   # frag.j12_rain, doc.weather_log.*
+  j12_rain_to:     { from: values.PZ-GATE-02.tape.segments.r12.to, fmt: time }
+  ticket_departure: values.PZ-GATE-03.departure          # doc.ticket.*
+  ticket_duration: { from: values.PZ-GATE-03.duration_min, fmt: duration }        # Л, Н
+  ticket_leg_1:    { from: values.PZ-GATE-03.legs_min.0, fmt: duration }          # С: Город — Узловая
+  ticket_leg_2:    { from: values.PZ-GATE-03.legs_min.1, fmt: duration }          # С: стоянка
+  ticket_leg_3:    { from: values.PZ-GATE-03.legs_min.2, fmt: duration }          # С: Узловая — Совиный Холм
+  # обманки билета: на Л полей нет на рисунке, текст билета называет их, как Н
+  ticket_train_no: { from: "values.PZ-GATE-03.ticket.{level}.fields.train_no.raw", else: [values.PZ-GATE-03.ticket.normal.fields.train_no.raw], decoy: true }
+  ticket_carriage: { from: "values.PZ-GATE-03.ticket.{level}.fields.carriage.raw", else: [values.PZ-GATE-03.ticket.normal.fields.carriage.raw], decoy: true }
+  ticket_seat:     { from: "values.PZ-GATE-03.ticket.{level}.fields.seat.raw", else: [values.PZ-GATE-03.ticket.normal.fields.seat.raw], decoy: true }
+  ticket_no:       values.PZ-GATE-03.decoys.ticket_no    # С
+  # --- зона 2: книга Марты, нотариус
+  barrel_time:     values.CL-BARREL.emptied              # CL-BARREL, doc.ledger.*
+  notary_day:      values.PZ-STUDY-03.notary_day         # CL-NOTARY-NOTE
+  meter_time:      values.DOC-MARTHA-LEDGER.meter_time   # CODE-METER, fact.tea_at_21, doc.ledger.* (= Zone8 {meter_time})
+  ledger_meter:    values.DOC-MARTHA-LEDGER.meter        # doc.ledger.*: показание счётчика
