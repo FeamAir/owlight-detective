@@ -32,6 +32,7 @@ const TX1 := 9.5
 const TZ0 := -55.5
 const TZ1 := -52.0
 const WT := 0.5                          # the tower's walls
+const SKIN := 0.12                       # the rooms' own wall faces inside them (_tower_walls)
 const LAND_Z0 := -53.6                   # the landing x 6.0…9.5, z −53.6…−52.0
 const LAND_H := 2.6
 const DOOR := Vector3(7.75, FL, -53.65)  # П37 (its sill centre)
@@ -204,10 +205,11 @@ func _courses(origin: Vector3, along: Vector3, n: Vector3, length: float, y0: fl
 
 ## The four walls of the tower's inside between y0 and y1 (outside the field x 6.0…9.5, z −55.5…−52.0).
 func _tower_walls(y0: float, y1: float, col: Color = STONE) -> void:
-	_slab(TX0 - WT, TX0, y0, y1, TZ0 - WT, TZ1 + WT, col)
-	_slab(TX1, TX1 + WT, y0, y1, TZ0 - WT, TZ1 + WT, col)
-	_slab(TX0, TX1, y0, y1, TZ0 - WT, TZ0, col)
-	_slab(TX0, TX1, y0, y1, TZ1, TZ1 + WT, col)
+	# inner skins (SKIN thick): the walls' outer faces are _hollow_tower's (no two faces in one plane)
+	_slab(TX0 - SKIN, TX0, y0, y1, TZ0 - SKIN, TZ1 + SKIN, col)
+	_slab(TX1, TX1 + SKIN, y0, y1, TZ0 - SKIN, TZ1 + SKIN, col)
+	_slab(TX0, TX1, y0, y1, TZ0 - SKIN, TZ0, col)
+	_slab(TX0, TX1, y0, y1, TZ1, TZ1 + SKIN, col)
 
 
 ## A grate of iron bars: a flat square frame (w × w) with bars both ways, centred at c, lying flat (horizontal) or
@@ -312,7 +314,6 @@ func _landing() -> void:
 	if _want_patch("quiet_door_open"):
 		b.patch_begin("quiet_door_open", ["VP-TOW-LANDING"], ["cu_quiet_door"])
 		_door_leaf_open()
-		_slab(DOOR.x - DOOR_W * 0.5, DOOR.x + DOOR_W * 0.5, FL, FL + DOOR_H, PART.x - 0.6, PART.x - 0.55, Color("#3A2E22"), false)   # the chamber beyond, candle-lit
 		b._omni(Vector3(DOOR.x + 0.3, FL + 0.5, PART.x - 0.9), Color("#FFC888"), 0.8, 2.5, false)
 		b.patch_end()
 	b._geo = b._geo_root
@@ -414,8 +415,7 @@ func _chamber() -> void:
 	_courses(Vector3(TX1, 0, TZ0), Vector3(0, 0, 1), Vector3(-1, 0, 0), PART.x - TZ0, FL, FL + QUIET_H)
 	_courses(Vector3(TX0, 0, TZ0), Vector3(1, 0, 0), Vector3(0, 0, 1), TX1 - TX0, FL, FL + QUIET_H)
 	_partition(false)
-	# the doorway open: the leaf swung out, the landing dark beyond
-	_slab(DOOR.x - DOOR_W * 0.5, DOOR.x + DOOR_W * 0.5, FL, FL + DOOR_H, PART.y + 0.6, PART.y + 0.65, DARK, false)
+	# the doorway open: the leaf swung out onto the landing (the landing's room is seen through it)
 	_obj("z12_quiet_bench")
 	_slab(TX1 - 0.45, TX1, FL, FL + 0.42, -55.3, -53.9, PLANK)                           # the bench by the east wall
 	_slab(TX1 - 0.5, TX1 - 0.05, FL + 0.42, FL + 0.48, -55.2, -54.0, Color("#6A6050"))   # a folded blanket
@@ -695,6 +695,11 @@ func _vestibule() -> void:
 	_slab(STAIR.x + STAIR_R, 8.5, F - 0.25, F, TZ0, TZ1, FLOOR_C)
 	_slab(TX0, STAIR.x + STAIR_R, F - 0.25, F, TZ0, STAIR.y - STAIR_R, FLOOR_C)
 	_slab(8.4, 8.5, F, F + 3.2, TZ0, TZ1, STONE)
+	_slab(TX0 - SKIN, TX0, F, F + 3.2, TZ0 - SKIN, TZ1 + SKIN, STONE)                 # west, north, south skins
+	_slab(TX0, 8.4, F, F + 3.2, TZ0 - SKIN, TZ0, STONE)
+	_slab(TX0, 7.2, F, F + 3.2, TZ1, TZ1 + SKIN, STONE)
+	_slab(8.3, 8.4, F, F + 3.2, TZ1, TZ1 + SKIN, STONE)
+	_slab(7.2, 8.3, 2.55, F + 3.2, TZ1, TZ1 + SKIN, STONE)
 	_slab(TX0 - WT, TX1 + WT, F + 3.2, F + 3.4, TZ0 - WT, TZ1 + WT, STONE_D)
 	_slab(STAIR.x - STAIR_R, STAIR.x + STAIR_R, F + 3.2, F + 3.4, STAIR.y - STAIR_R, STAIR.y + STAIR_R, DARK, false)
 	# the outer door from inside: zone 1's door on the south face (x 7.75, z −51.47, 1.1 × 2.4 from the ground), here
@@ -770,8 +775,8 @@ func _viewpoints() -> void:
 	p = Vector3(STAIR.x, P39_Y, STAIR.y)
 	b.anchor("HS-MECH-GRATE", p, ["VP-MECH-1"], 0.45)
 	_exit("VP-MECH-1", "VP-TOW-LANDING", Vector3(STAIR.x + 0.3, FM + 1.3, STAIR.y + 0.3))   # the stair going down
-	# zone 11's east node: the way along the passages to the landing (after «Конец зоны 11»), over the maze steps
-	_exit("VP-PASS-2", "VP-TOW-LANDING", Vector3(8.2, FP + 1.45, -51.45))
+	# zone 11's east node: the way back to the landing is the maze steps themselves (HS-PASS-MAZE turns into a move
+	# after the zone 12 entry, hotspots.yaml mark_when) — no mark of its own there
 
 
 # ================================================================== close-ups
@@ -837,8 +842,7 @@ func _plan12() -> void:
 	if plan.is_empty():
 		return
 	var ys: Array = plan.get("level_ys", [float(plan.get("level_y", F0 - 0.45))])
-	ys.append(FL - 0.45)
-	ys.append(FM - 0.45)
+	ys.append(FL - 0.45)                 # the landing and the chamber; the mechanism room is on the grounds sheet
 	plan["level_ys"] = ys
 	(plan["rooms"] as Array).append({"id": "tower", "name_key": "map.sheet.tower", "state": "zone", "poly": [
 		[TX0, TZ0], [TX1, TZ0], [TX1, TZ1], [COR_X.y, TZ1], [COR_X.y, COR_Z0], [COR_X.x, COR_Z0], [COR_X.x, TZ1], [TX0, TZ1]]})

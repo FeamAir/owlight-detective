@@ -37,9 +37,9 @@ func test_answers_pass_mistakes_fail() -> void:
 	_profiles(func(prof: String) -> void:
 		for lvl in LEVELS:
 			for pz in PUZZLES:
-				var ok := _check(pz, lvl, Zone12PuzzleScreen.solution(data, pz, lvl))
+				var ok := _check(pz, lvl, Zone12Puzzles.solution(data, pz, lvl))
 				check(bool(ok.get("ok", false)), "%s %s %s: the answer passes (%s)" % [prof, lvl, pz, ok])
-				var bad := _check(pz, lvl, Zone12PuzzleScreen.mistake(data, pz, lvl))
+				var bad := _check(pz, lvl, Zone12Puzzles.mistake(data, pz, lvl))
 				check(not bool(bad.get("ok", true)), "%s %s %s: the mistake fails" % [prof, lvl, pz]))
 
 
@@ -85,7 +85,7 @@ func test_frame_couplings_and_wheel() -> void:
 			var v := data.values("PZ-MECH-01", lvl)
 			eq(Zone12Puzzles.mech01_answer(data, lvl), v.get("answer", []), "%s %s: couplings by the pawls" % [prof, lvl])
 			var z := Zone12Puzzles.mech01_wheel(data, lvl)
-			check(Array(v.get("tray", [])).count(z) == 1, "%s %s: the wheel %d once in the tray" % [prof, lvl, z])
+			check(_ints(v.get("tray", [])).count(z) == 1, "%s %s: the wheel %d once in the tray" % [prof, lvl, z])
 			var r := Zone12Puzzles.mech01_check(data, lvl, v.get("answer", []), int(v["gap"]["d"]))
 			check(not r["ok"] and not r["wheel_ok"], "%s %s: the trap z = d fails" % [prof, lvl]))
 
@@ -95,10 +95,18 @@ func test_clock_of_the_cutting() -> void:
 		for lvl in LEVELS:
 			var a := Zone12Puzzles.mech04_answer(data, lvl)
 			check(int(a[0]) >= 1 and int(a[0]) <= 12, "%s %s: a 12-hour face (%s)" % [prof, lvl, a])
-			var m := int(Zone12PuzzleScreen.solution(data, "PZ-MECH-04", lvl))
+			var m := int(Zone12Puzzles.solution(data, "PZ-MECH-04", lvl))
 			eq(Zone12Puzzles.mech04_face(data, lvl, m), a, "%s %s: the hands reach it" % [prof, lvl])
 			check(not Zone12Puzzles.mech04_check(data, lvl, m + 12 * 60 + 60)["ok"], "%s %s: an hour off fails" % [prof, lvl])
 			check(Zone12Puzzles.mech04_check(data, lvl, m + 12 * 60)["ok"], "%s %s: a full turn is the same" % [prof, lvl]))
+
+
+## YAML numbers come through JSON as floats: compare them as ints.
+func _ints(a: Variant) -> Array:
+	var out: Array = []
+	for x in Array(a):
+		out.append(int(x))
+	return out
 
 
 func _perms(a: Array) -> Array:
@@ -150,7 +158,7 @@ func test_panel_ratchet_and_wheels() -> void:
 func test_bells_by_melody() -> void:
 	_profiles(func(prof: String) -> void:
 		for lvl in LEVELS:
-			eq(Zone12Puzzles.mech05_answer(data, lvl), data.values("PZ-MECH-05", lvl).get("answer", []),
+			eq(Zone12Puzzles.mech05_answer(data, lvl), _ints(data.values("PZ-MECH-05", lvl).get("answer", [])),
 				"%s %s: the handles of the melody" % [prof, lvl])
 			for i in range(1, 6):
 				var sh := Zone12Puzzles.handle_shape(data, lvl, i)

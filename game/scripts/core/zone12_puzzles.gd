@@ -331,3 +331,54 @@ static func mech05_check(data: GameData, level: String, pulls: Array) -> Diction
 	for i in ans.size():
 		right.append(i < pulls.size() and int(pulls[i]) == int(ans[i]))
 	return {"ok": pulls.size() == ans.size() and not right.has(false), "right": right}
+
+
+# ------------------------------------------------------------ the whole answers (screens, tests, smoke)
+
+## The whole answer in the form of set_answer (tests, smoke, the review of a solved screen).
+static func solution(data: GameData, id: String, lvl: String) -> Variant:
+	match id:
+		"PZ-QUIET-01":
+			return quiet01_answer(data, lvl)
+		"PZ-QUIET-02":
+			return quiet02_answer(data, lvl)
+		"PZ-MECH-01":
+			return {"couplings": mech01_answer(data, lvl), "wheel": mech01_wheel(data, lvl)}
+		"PZ-MECH-02":
+			return "IT-HOOK-POLE"
+		"PZ-MECH-04":
+			var a := mech04_answer(data, lvl)
+			var f := mech04_face(data, lvl, 0)
+			return (int(a[0]) % 12 * 60 + int(a[1])) - (int(f[0]) % 12 * 60 + int(f[1]))
+		"PZ-MECH-03":
+			return panel_target(data, lvl)
+		"PZ-MECH-05":
+			return mech05_answer(data, lvl)
+	return null
+
+
+## A wrong whole answer of the same form (tests: the pause and the clearing).
+static func mistake(data: GameData, id: String, lvl: String) -> Variant:
+	var s: Variant = solution(data, id, lvl)
+	match id:
+		"PZ-QUIET-01":
+			return [s[1], s[0], s[2], s[3]]
+		"PZ-QUIET-02":
+			var m: Array = Array(s).duplicate(true)
+			m[0] = [m[0][0], "left" if str(m[0][1]) != "left" else "right"]
+			return m
+		"PZ-MECH-01":
+			var c: Array = Array(s["couplings"]).duplicate()
+			c[0] = "I" if str(c[0]) == "D" else "D"
+			return {"couplings": c, "wheel": s["wheel"]}
+		"PZ-MECH-02":
+			return "IT-OWL"
+		"PZ-MECH-04":
+			return int(s) + 60
+		"PZ-MECH-03":
+			return panel_start(panel(data, lvl))
+		"PZ-MECH-05":
+			var p: Array = Array(s).duplicate()
+			p[0] = posmod(int(p[0]), 5) + 1
+			return p
+	return null

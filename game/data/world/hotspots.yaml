@@ -1956,15 +1956,21 @@ hotspots:
       kind: closeup
       asset: cu_pass_plan
       states:
+      # зона 12 (slice-12-spec 4.3): путь PASS-05 проложен — ступени ведут по ходам к нижней площадке башни (~1 мин);
+      #   переход здесь, не отдельной меткой: у VP-PASS-2 точки касания не ближе 14° (test_zone11)
+      - when: {flag: ev.EV-ZONE12-ENTER}
+        kind: move
+        to: VP-TOW-LANDING
       - when: {flag: solved.PZ-PASS-05}
       - {when: null, open_puzzle: PZ-PASS-05}
+    mark_when: {when: ev.EV-ZONE12-ENTER, dyaw: 0, dpitch: 14, icon: walk, label_key: exit.to_landing}
   # ---------------------------------------------------------------- зона 12 (slice-12-spec v0.2, 5.1–5.3): башня
   #   yaw — азимут минус heading точки; точные углы — из каркаса (blockout_zone12.gd, render_panos.sh).
   #   Площадка — дешёвая панорама VP-TOW-LANDING (запасной вариант 4.1 / 14.3 C1: движок не умеет выходы из кадра);
   #   HS-TOW-STAIR и HS-TOW-BACK — обычные выходы точки
   - id: HS-TOW-DOOR                      # плита с четырьмя дисками на двери П37 (QUIET-01)
     vp: VP-TOW-LANDING
-    pos: { yaw: 0, pitch: -6, size_deg: 18 }
+    pos: { yaw: 351.1, pitch: -10.9, size_deg: 15.7 }
     action:
       kind: closeup
       asset: cu_quiet_door
@@ -1974,13 +1980,13 @@ hotspots:
       - {when: null, line_once: DLG-Z12-003, open_puzzle: PZ-QUIET-01}
   - id: HS-TOW-HATCH                     # окошко для еды в двери, засов снаружи
     vp: VP-TOW-LANDING
-    pos: { yaw: 14, pitch: -22, size_deg: 10 }
+    pos: { yaw: 351.1, pitch: -26.6, size_deg: 8 }
     action:
       kind: line
       line: DLG-Z12-002
   - id: HS-QUIET-WALL                    # записки углём на западной стене (QUIET-02)
     vp: VP-QUIET-1
-    pos: { yaw: 0, pitch: -2, size_deg: 30 }
+    pos: { yaw: 13, pitch: -6.4, size_deg: 29.8 }
     action:
       kind: closeup
       asset: cu_quiet_wall
@@ -1990,7 +1996,7 @@ hotspots:
       - {when: null, line_once: DLG-QUIET-041, open_puzzle: PZ-QUIET-02}     # DLG-QUIET-040 (Л, Н) — экран, следом
   - id: HS-QUIET-BOWL                    # миска, кружка, кувшин, огарок под окошком двери — декор (5.2)
     vp: VP-QUIET-1
-    pos: { yaw: 240, pitch: -50, size_deg: 16 }
+    pos: { yaw: 310.6, pitch: -72.6, size_deg: 16.3 }
     action:
       kind: closeup
       asset: cu_quiet_bowl
@@ -1999,7 +2005,7 @@ hotspots:
       - { id: candle, x: 0.7,  y: 0.55, size: 0.14, line: DLG-QUIET-031 }
   - id: HS-MECH-PANEL                    # щит режима «замок» на северной стене (MECH-03); блокировки — Zone12.blocked
     vp: VP-MECH-1
-    pos: { yaw: 0, pitch: -5, size_deg: 28 }
+    pos: { yaw: 356.6, pitch: -5.7, size_deg: 27.9 }
     action:
       kind: closeup
       asset: cu_mech_panel
@@ -2009,7 +2015,7 @@ hotspots:
       - {when: null, line_once: DLG-MECH-031, open_puzzle: PZ-MECH-03}
   - id: HS-MECH-FRAME                    # станина передачи у восточной стены (MECH-01)
     vp: VP-MECH-1
-    pos: { yaw: 70, pitch: -10, size_deg: 24 }
+    pos: { yaw: 56, pitch: -11.1, size_deg: 23.6 }
     action:
       kind: closeup
       asset: cu_mech_frame
@@ -2019,7 +2025,7 @@ hotspots:
       - {when: null, line_once: DLG-MECH-010, open_puzzle: PZ-MECH-01}       # DLG-MECH-012 (С) — экран, следом
   - id: HS-MECH-SETDIAL                  # установочный циферблат на клети (MECH-04); на С — изнанка большого
     vp: VP-MECH-1
-    pos: { yaw: 171, pitch: -28, size_deg: 14 }
+    pos: { yaw: 351.2, pitch: -19.6, size_deg: 21.7 }
     action:
       kind: closeup
       asset: cu_mech_setdial
@@ -2032,7 +2038,7 @@ hotspots:
       - {when: null, line_once: DLG-MECH-042, open_puzzle: PZ-MECH-04}
   - id: HS-MECH-KEYS                     # рукояти колоколов у западной стены (MECH-05)
     vp: VP-MECH-1
-    pos: { yaw: 280, pitch: -17, size_deg: 20 }
+    pos: { yaw: 303.7, pitch: -18.1, size_deg: 19 }
     action:
       kind: closeup
       asset: cu_mech_keys
@@ -2044,7 +2050,7 @@ hotspots:
       - {when: null, line_once: DLG-MECH-051, open_puzzle: PZ-MECH-05}
   - id: HS-MECH-HIGHLEVER                # высокий рычаг под колесом колоколов (MECH-02, шест)
     vp: VP-MECH-1
-    pos: { yaw: 330, pitch: 24, size_deg: 12 }
+    pos: { yaw: 331.5, pitch: 27.3, size_deg: 10.7 }
     action:
       kind: closeup
       asset: cu_mech_highlever
@@ -2056,7 +2062,7 @@ hotspots:
       - {when: null, line: DLG-MECH-020}
   - id: HS-MECH-GRATE                    # решётка П39 над лестницей; до боя — DLG-MECH-060, после — окно «Всё ли собрано?»
     vp: VP-MECH-1
-    pos: { yaw: 225, pitch: 42, size_deg: 16 }
+    pos: { yaw: 264.8, pitch: 43.6, size_deg: 32.9 }
     action:
       kind: closeup
       asset: cu_tow_grate_p39

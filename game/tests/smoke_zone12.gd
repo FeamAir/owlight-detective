@@ -470,7 +470,7 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	await _shot(pz + "_open")
 	if pz in SOURCED:
 		await _sources(scr, pz)
-	var m: Variant = Zone12PuzzleScreen.mistake(_g.data, pz, _lvl)
+	var m: Variant = Zone12Puzzles.mistake(_g.data, pz, _lvl)
 	if mistake and m != null:
 		var errs := int(_g.state.stats_for(pz)["errors"])
 		scr.set_answer(m)
@@ -482,7 +482,7 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 			_expect(str(scr.input) == str(scr._fresh()), "%s %s: the sheet cleared after the mistake (%s)" % [pz, _lvl, str(scr.input)])
 		_expect(scr.locked() == (_lvl != "easy"), "%s %s: the pause after a mistake only on normal / hard" % [pz, _lvl])
 		await _wait_unlock(scr)
-	var sol: Variant = Zone12PuzzleScreen.solution(_g.data, pz, _lvl)
+	var sol: Variant = Zone12Puzzles.solution(_g.data, pz, _lvl)
 	scr.set_answer(sol)
 	if not scr._done:
 		scr.check()

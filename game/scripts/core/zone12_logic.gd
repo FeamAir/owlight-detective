@@ -199,7 +199,7 @@ static func optional_missing(st: GameState) -> Array:
 	var out: Array = []
 	for id in st.data.node_order:
 		var n := st.data.node(str(id))
-		if str(n.get("kind", "")) != "puzzle" or bool(n.get("mandatory", true)) or int(n.get("zone", 0)) > 12:
+		if str(n.get("kind", "")) != "puzzle" or n.get("mandatory", false) or int(n.get("zone", 0)) > 12:
 			continue
 		if st.is_solved(str(id)) or not st.requirements_met(n):
 			continue
