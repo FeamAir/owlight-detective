@@ -8,7 +8,7 @@ from pathlib import Path
 
 LOG = Path(__file__).resolve().parents[4] / "docs" / "art" / "zone9-paint-log.md"
 MARK = "<!-- second artist fal rows -->"
-CEILING = 5.0  # zone 9, second artist (24.12)
+CEILING = 7.0  # zone 9, second artist (24.12; raised by the coordinator from 5)
 
 
 def my_rows(lines):

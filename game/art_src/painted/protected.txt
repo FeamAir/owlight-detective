@@ -32,9 +32,6 @@ assets/cu/*.jpg*
 # zone 9 blockout outputs, NOT painted yet (slice-09 v0.2) — art_src/blockout_zone9.gd; same rule as zone 5.
 !assets/pano/pan_nurs_1_lantern.jpg*
 !assets/pano/pan_boud_1_eve.jpg*
-!assets/cu/cu_nurs_chest.jpg*
-!assets/cu/cu_nurs_frieze.jpg*
-!assets/cu/cu_nurs_drawing.jpg*
 !assets/cu/cu_nurs_dollhouse.jpg*
 !assets/cu/cu_nurs_dollhouse_open.jpg*
 !assets/cu/cu_nurs_dollhouse_floor.jpg*
