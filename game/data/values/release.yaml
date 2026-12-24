@@ -349,6 +349,8 @@ DOC-MARTHA-LEDGER:   # подобрать окончательно позже (�
   all: { meter: "0388", meter_time: "21:00", barrel_time: "20:00" }
 SNAP-BUS-SCHEDULE:   # подобрать окончательно позже; felix_seen = {felix_back_time} (DLG-JUL10-023, slice-10-spec 10.4)
   all: { to_town: ["06:50", "13:15", "19:55"], to_gate: ["09:05", "14:40", "23:45"], felix_seen: "23:50" }
+DOC-CLIP-001:   # {found_at} (doc.clip001); приёмник MECH-04 зоны 12 — ответ 4:50 (решение 85)
+  all: { found_at: "16:50" }
 # ======================================================================== зона 3 (slice-03-spec v0.3, 10.1, 10.2)
 # Релиз ≠ тест (10.2). Исключения (не значения загадок, совпадают с test): EV-EVENING-1.clock, EV-SUPPER-BELL.clock,
 #   PZ-JUL-01.all.debts, PZ-GAL-01.signs_reward, PZ-LIB-04 шкаф 11 (одна заплатка lib_cab11_open).

@@ -333,6 +333,15 @@ def check_text_params(d: dict, rep: Report) -> dict:
             continue
         if isinstance(spec, dict) and spec.get("fmt") not in (None, "time", "duration"):
             rep.err(f"values/text_params.yaml {name}: fmt {spec.get('fmt')!r} (time / duration)")
+        # decision 85: release falls back to test per ID, so an ID with no release entry gives the release player the
+        #   test number and check_text_numbers sees no difference (doc.clip001 «17:20»). An ID of a substitution must
+        #   have its own release entry, or say `same_in_release: true` (a story constant, the same in both).
+        if not (isinstance(spec, dict) and spec.get("same_in_release")):
+            for path in [src] + (list(spec.get("else") or []) if isinstance(spec, dict) else []):
+                ident = str(path).split(".")[1] if str(path).count(".") >= 2 else ""
+                if ident and ident in (d["values"]["test"] or {}) and ident not in (d["values"]["release"] or {}):
+                    rep.err(f"values/text_params.yaml {name}: {ident} has no entry in values/release.yaml — the "
+                            f"release would show the test number; add it (or same_in_release: true for a story constant)")
         for prof, vals in _profiles(d).items():
             got = [text_param_value(d, spec, vals, lvl) for lvl in LEVELS]
             if all(g is None for g in got):
