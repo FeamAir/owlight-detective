@@ -37,19 +37,6 @@ assets/cu/*.jpg*
 # zone 10 blockout outputs, NOT painted yet (slice-10 v0.3) — art_src/blockout_zone10.gd; same rule as zone 5.
 !assets/pano/pan_cel_1.jpg*
 !assets/pano/pan_boil_1.jpg*
-!assets/cu/cu_cel_floor.jpg*
-!assets/cu/cu_cel_gauges.jpg*
-!assets/cu/cu_cel_racks.jpg*
-!assets/cu/cu_cel_rack.jpg*
-!assets/cu/cu_pass_threshold_w.jpg*
-!assets/cu/cu_pass_threshold_e.jpg*
-!assets/cu/cu_boil_pipes.jpg*
-!assets/cu/cu_boil_panel.jpg*
-!assets/cu/cu_boil_scheme.jpg*
-!assets/cu/cu_boil_firebox.jpg*
-!assets/cu/cu_kit_laundry.jpg*
-!assets/cu/cu_study_bookcase.jpg*
-!assets/cu/cu_study_bookcase_open.jpg*
 # zone 11 blockout outputs, NOT painted yet (slice-11 v0.2) — art_src/blockout_zone11.gd; same rule as zone 5.
 !assets/pano/pan_pass_1.jpg*
 !assets/pano/pan_pass_2.jpg*

@@ -48,6 +48,14 @@
 | 36 | 12-24 09:39 | `fal-ai/birefnet/v2` | иконка item_feather2: вырезка фона (BiRefNet) | 1 | 0.002 | 1.402 | ok → matte/ (1 файл.) |
 | 37 | 12-24 09:39 | `fal-ai/flux-pro/kontext` | иконка item_owlpath: рендер → фото (Kontext) | 1 | 0.040 | 1.442 | ok → icon_item_owlpath_5/ (1 файл.) [X-Fal-Billable-Units=1] |
 | 38 | 12-24 09:40 | `fal-ai/birefnet/v2` | иконка item_owlpath: вырезка фона (BiRefNet) | 1 | 0.002 | 1.444 | ok → matte/ (1 файл.) |
+| 39 | 12-24 09:42 | `fal-ai/flux-pro/kontext` | cu_cel_floor: крупный план (Kontext по каркасу) | 1 | 0.040 | 1.484 | ok → cu_cel_floor_m2/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 40 | 12-24 09:42 | `fal-ai/flux-pro/kontext` | cu_boil_pipes: крупный план (Kontext по каркасу) | 1 | 0.040 | 1.524 | ok → cu_boil_pipes_m2/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 41 | 12-24 09:43 | `fal-ai/flux-pro/kontext` | cu_boil_firebox: крупный план (Kontext по каркасу) | 1 | 0.040 | 1.564 | ok → cu_boil_firebox_m2/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 42 | 12-24 09:43 | `fal-ai/flux-pro/kontext` | cu_study_bookcase_open: крупный план (Kontext по каркасу) | 1 | 0.040 | 1.604 | ok → cu_study_bookcase_open_m2/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 43 | 12-24 09:49 | `fal-ai/flux-pro/kontext` | иконка item_cellar_key: рендер → фото (Kontext) | 1 | 0.040 | 1.644 | ok → icon_item_cellar_key_10401/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 44 | 12-24 09:49 | `fal-ai/birefnet/v2` | иконка item_cellar_key: вырезка фона (BiRefNet) | 1 | 0.002 | 1.646 | ok → matte/ (1 файл.) |
+| 45 | 12-24 09:49 | `fal-ai/flux-pro/kontext` | иконка item_flour: рендер → фото (Kontext) | 1 | 0.040 | 1.686 | ok → icon_item_flour_10402/ (1 файл.) [X-Fal-Billable-Units=1] |
+| 46 | 12-24 09:49 | `fal-ai/birefnet/v2` | иконка item_flour: вырезка фона (BiRefNet) | 1 | 0.002 | 1.688 | ok → matte/ (1 файл.) |
 
 ## Работа
 
@@ -74,3 +82,24 @@
 **`item_feather6_hard.png`** (новый файл, рядом с `item_feather6.png`) — то же перо F6, луна замазана графитово-чёрной блестящей смазкой (slice-10 5.4). Подключает программист 3, при отсутствии — обычное F6.
 
 Не сделано по B9: обороты с циферблатной меткой (`back_mark`, слои test и release) и осмотр F1. Для них сначала нужен ответ из 18.3: что движок показывает по «Перевернуть».
+
+### Крупные планы зоны 10 (14 штук)
+
+Метод: Kontext по каркасу (кадр дополнен до 21:9, `cuk10.py`) → подгонка к каркасу `fitparts.py` (гомография + куски) → где ответ сдвинул вещи, правка руками или процедурная роспись по контурам каркаса.
+
+| Крупный план | Как сделан |
+|---|---|
+| cu_cel_racks | ответ Kontext; лампа перенесена на место каркаса (`racks.py`); R1/R2/R3 одинаковые |
+| cu_cel_rack, cu_boil_scheme, cu_pass_threshold_w/e, cu_kit_laundry, cu_kit_pantry, cu_study_bookcase | ответ Kontext, подогнан к каркасу |
+| cu_cel_floor | вторая попытка, подогнана; дорожка в пыли и полоса — как в каркасе |
+| cu_cel_gauges | ответ Kontext; циферблаты очищены (`blankdial.py`): цифры и стрелки рисует движок |
+| cu_boil_panel | ответ Kontext; доска приведена к матовой латуни, ободья колёс сглажены (`panel.py`); зубцы и числа рисует экран |
+| cu_boil_pipes | сетка 5 × 5 точно по каркасу: пластины и гнёзда из ответа, рама железная, кирпич процедурный (`pipes.py`, `brick.py`); Kontext дважды терял ряд гнёзд |
+| cu_boil_firebox | процедурно по контурам каркаса (`firebox.py`): кирпич, цоколь, чугунный барабан с заклёпками, дверца топки, полоса огня; Kontext дважды двигал камеру |
+| cu_study_bookcase_open | процедурно по контурам каркаса (`bookopen.py`): дубовая обшивка, ковёр, ёлочка паркета, проход с известью и досками, задняя стенка шкафа; Kontext дважды менял вид |
+
+Листы до/после: `builds/zone10-paint/cu_before_after_1.jpg`, `_2.jpg` (локально).
+
+### Иконки item_cellar_key, item_flour
+
+`icon10.py`: Kontext по рендеру → BiRefNet → `icon_finish` без обводки. Ключ — кованое железо; мука — горсть на мятой бумаге.
