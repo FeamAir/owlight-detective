@@ -497,7 +497,7 @@ viewpoints:
       - { to: VP-CEL-1, yaw: 270, pitch: 10.3, icon: stairs, label_key: exit.to_cellar_up, gate: GT-P33,
           only_if: { flag: gate.GT-P33 } }
       - { to: VP-PASS-2, yaw: 322.8, pitch: -9.9, icon: walk, label_key: exit.passage_east, bend: true }   # the passage turns south, then east
-      - { to: VP-BIL-1, yaw: 188.1, pitch: 8.5, icon: stairs, label_key: exit.to_billiard, gate: GT-P34,
+      - { to: VP-BIL-1, yaw: 189.2, pitch: 6.8, icon: stairs, label_key: exit.to_billiard, gate: GT-P34,
           only_if: { flag: gate.GT-P34 } }
     hotspots: [HS-PASS-P34, HS-PASS-CACHE, HS-PASS-WIRE]
   - id: VP-PASS-2
