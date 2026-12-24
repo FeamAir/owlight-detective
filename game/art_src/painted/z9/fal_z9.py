@@ -3,13 +3,13 @@
 queue proxy (dummy key; the proxy puts the real one in), logged as a row of the section «Художник 1» of
 docs/art/zone9-paint-log.md (the second artist has their own section). stdin: JSON payload.
 argv: MODEL WHAT COST_USD OUTDIR. Images → OUTDIR/00.png … (an existing 00.png: no request).
-Refuses when the section total would pass the ceiling ($9, coordinator 24.12)."""
+Refuses when the section total would pass the ceiling ($9 panoramas, then +$4 layers, coordinator 24.12)."""
 import fcntl, json, re, ssl, sys, time, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
 LOG = Path(__file__).resolve().parents[4] / "docs" / "art" / "zone9-paint-log.md"
-CEILING = 9.0
+CEILING = 7.122   # $3.122 spent on the panoramas + $4 for the six panorama layers (coordinator 24.12)
 HEAD = "## Художник 1"
 
 
