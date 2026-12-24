@@ -35,8 +35,6 @@ assets/cu/*.jpg*
 !assets/cu/night2_gallery.jpg*
 !assets/cu/night2_ida_desk.jpg*
 # zone 10 blockout outputs, NOT painted yet (slice-10 v0.3) — art_src/blockout_zone10.gd; same rule as zone 5.
-!assets/pano/pan_cel_1.jpg*
-!assets/pano/pan_boil_1.jpg*
 # zone 11 blockout outputs, NOT painted yet (slice-11 v0.2) — art_src/blockout_zone11.gd; same rule as zone 5.
 !assets/pano/pan_pass_1.jpg*
 !assets/pano/pan_pass_2.jpg*
