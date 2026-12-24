@@ -1,0 +1,102 @@
+# Зона 12 «Башня: Тихая камера и механизм» — docs/levels/slice-12-spec.md v0.2, 2, 3, 7, 11.1; решение 85.
+#   Тексты — slice-12-texts.md v0.1 (lines_zone12.yaml / strings_zone12.yaml — sync_lines_from_spec.py --zone 12).
+#   После «Конца зоны 11» кнопка «Дальше» ведёт сюда (scripts/core/zone12_logic.gd Zone12.enter): нижняя площадка
+#   башни — панорама VP-TOW-LANDING (spec 4.1, запасной вариант 14.3 C1), G-50. Логика — Zone12 / Zone12Puzzles;
+#   экраны — Zone12PuzzleScreen. Проверки spec 11.2 — tools/zone12_data.py. Каркас — art_src/blockout_zone12.gd.
+slice:
+  id: SLICE-12
+  title_key: slice.12.title
+  continues_from: SLICE-11
+  enter:
+    events: [EV-ZONE12-ENTER]
+    to: VP-TOW-LANDING
+    goal: [G-50]
+    autosave: true
+    from: SLICE-11
+    light: lantern
+    clock: '17:40'
+    lines: [DLG-Z12-001]
+  locations: [LOC-TOWLAND, LOC-QUIET, LOC-MECH]
+  # площадка — дешёвая панорама pan_tow_landing (spec 4.1, запасной вариант 14.3 C1: выходов из кадра в движке нет)
+  viewpoints_new: [VP-TOW-LANDING, VP-QUIET-1, VP-MECH-1]
+  assets_new: [pan_tow_landing, pan_quiet_1, pan_mech_1, cu_quiet_door, cu_quiet_door_open, cu_quiet_wall, cu_quiet_bowl, cu_mech_frame, cu_mech_highlever,
+               cu_mech_setdial, cu_mech_setdial_back, cu_mech_panel, cu_mech_keys, cu_tow_grate_p39, item_signet]
+  # первый вход в комнату механизма (texts 3.1): 001; если сцены Тарна ещё не было — и 002
+  first_enter:
+    VP-MECH-1: [DLG-MECH-001]
+  first_enter_if:
+    VP-MECH-1: [ { unless: ev.EV-TARN-FOUND, line: DLG-MECH-002 } ]
+  events:
+    - id: EV-TARN-FOUND
+      after: gate.GT-P37
+      at: VP-QUIET-1
+      lines: [DLG-QUIET-001, DLG-QUIET-020, DLG-QUIET-021, DLG-QUIET-022, DLG-QUIET-010, DLG-QUIET-011,
+              DLG-QUIET-012, DLG-QUIET-013, DLG-QUIET-014, DLG-QUIET-015, DLG-QUIET-016, DLG-QUIET-015-H,
+              DLG-QUIET-018, DLG-QUIET-017, DLG-QUIET-023, DLG-QUIET-024, DLG-QUIET-025, DLG-QUIET-026]
+      skip_on_hard: [DLG-QUIET-016]
+      only_on_hard: [DLG-QUIET-015-H]
+      gives_on: { DLG-QUIET-012: [IT-SIGNET], DLG-QUIET-014: [CL-BELL-HOUR], DLG-QUIET-017: [CL-TARN-ASK],
+                  DLG-QUIET-026: [G-51] }
+      autosave: true
+    - id: EV-BELLS
+      after: puzzle.PZ-MECH-05
+      sfx: sfx.z12.bells
+      lines: [DLG-Z12-011]
+      opens: GT-P39
+      autosave: true
+  # реплики до карточек (3.2): проверка сверху вниз, первая подходящая; missing — условие, которого нет
+  blocked_lines:
+    PZ-MECH-04: [ { missing: has_clue.CL-MECH-RUN, line: DLG-MECH-040 }, { missing: has_clue.CL-BELL-HOUR, line: DLG-MECH-041 } ]
+    PZ-MECH-03: [ { missing: has_clue.CL-MECH-RUN, line: DLG-MECH-034 }, { missing: has_clue.CL-MODE-LEVER, line: DLG-MECH-033 },
+                  { missing: has_clue.CL-LOCK-MODE, line: DLG-MECH-030 } ]
+    PZ-MECH-05: [ { missing: has_clue.CL-LOCK-SET, line: DLG-MECH-050 }, { missing: has_clue.CL-BELLS-ARMED, line: DLG-MECH-052 } ]
+  # окно П39 (7.3): касание решётки после боя
+  p39:
+    hotspot: HS-MECH-GRATE
+    gate: GT-P39
+    before: DLG-MECH-060
+    confirm: { title: UI-P39-CHECK-01, text: UI-P39-CHECK-02, list: UI-P39-CHECK-03, empty: UI-P39-CHECK-04,
+               go: UI-P39-CHECK-05, stay: UI-P39-CHECK-06 }
+    stay_line: DLG-Z12-OPEN-A
+  text_params:
+    found_at: DOC-CLIP-001.all.found_at
+  end:
+    event: EV-ZONE12-END
+    requires: { all_of: [GT-P39] }
+    screen: { title: UI-END12-01, sub: UI-END12-02, stats: [UI-END12-03, UI-END12-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    casepage: nb.casepage.zone12
+    puzzles_counted: [PZ-QUIET-01, PZ-QUIET-02, PZ-MECH-01, PZ-MECH-02, PZ-MECH-04, PZ-MECH-03, PZ-MECH-05]
+    clues_counted: [CL-BELL-HOUR, CL-TARN-ASK, CL-LOCK-MODE, CL-MECH-RUN, CL-MODE-LEVER, CL-BELLS-ARMED, CL-LOCK-SET]
+    next_slice: SLICE-13
+  fronts: { max: 3, count_by: room, scope: zone }
+  # слои (каркас blockout_zone12.gd, world/patches.yaml): решётка П39 поднята; G1 и G2 (над тамбуром, решение 87
+  #   п. 4, slice-13-spec 7.3) — опущены (зона 13, режим «замок»); в зоне 12 G1/G2 подняты, касаний нет
+  layers:
+    - { id: grate_p39_open, at: VP-MECH-1, after: gate.GT-P39 }
+    - { id: grate_g1_down, at: VP-TOW-LANDING, after: ev.EV-TOWER-LOCK }
+    - { id: grate_g2_down, at: cu_tower_tambour, after: ev.EV-TOWER-LOCK }
+  debug:
+    # «Тест: начать с зоны»: зона 12 — после «Конца зоны 11» (z11_enter + всё зоны 11). z12_after_tarn — сцена
+    #   Тарна пройдена (карточки сцены, перстень).
+    start_points:
+      - { id: z12_enter, base: z11_enter, label_key: debug.sp.z12_enter, vp: VP-TOW-LANDING, slice_ended: true,
+          add: { solved: [EV-ZONE11-ENTER, PZ-PASS-04, PZ-PASS-03, PZ-PASS-02, PZ-BIL-03, PZ-GATE-04, PZ-DIN-02, EV-P34,
+                          EV-HALD-CALL, PZ-PASS-05, EV-ZONE11-END],
+                 events: [EV-ZONE11-ENTER, EV-P34, EV-HALD-CALL, EV-ZONE11-END],
+                 flags: [vp.VP-PASS-1, vp.VP-PASS-2, zone11.first.VP-PASS-1, zone11.first.VP-PASS-2],
+                 give: [IT-LANTERN, CL-FRAG-FOUND, CL-BREAD-CACHE, CL-HIDDEN-FORK, CL-FORK-ROUTE, CL-FELIX-STAYED,
+                        CL-DIN-1945, GT-P34, GT-P36] } }
+    test_starts:
+      - { id: z12_enter, base: z12_enter, label_key: debug.test.z12_enter }
+      - { id: z12_after_tarn, base: z12_enter, label_key: debug.test.z12_after_tarn, vp: VP-QUIET-1, slice_ended: false,
+          add: { solved: [EV-ZONE12-ENTER, PZ-QUIET-01, EV-TARN-FOUND], events: [EV-ZONE12-ENTER, EV-TARN-FOUND],
+                 flags: [vp.VP-QUIET-1, line.DLG-QUIET-026],
+                 give: [GT-P37, IT-SIGNET, CL-BELL-HOUR, CL-TARN-ASK] } }
+
+events:
+  - { id: EV-ZONE12-ENTER, kind: sequence }    # вход в зону 12 (Zone12.enter): площадка, G-50
+  - { id: EV-TARN-FOUND,   kind: sequence }    # сцена Тарна (Zone12.tarn_scene)
+  - { id: EV-BELLS,        kind: sequence }    # бой колоколов, П39 (Zone12.bells)
+  - { id: EV-ZONE12-END,   kind: zone_end }    # «Конец зоны 12»
+  # решение 87 п. 4, slice-13-spec 7.3: режим «замок» опускает G1 и G2 (слои grate_g1_down, grate_g2_down) — ставит зона 13
+  - { id: EV-TOWER-LOCK,   kind: sequence }

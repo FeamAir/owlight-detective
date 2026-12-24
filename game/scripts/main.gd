@@ -34,7 +34,9 @@ func show_main_menu() -> void:
 		Game.new_game_at(lvl, sp)
 		Game.autosave()
 		var e := _explore(true)
-		if Zone11.pending_entry(Game.state):
+		if Zone12.pending_entry(Game.state):
+			e.enter_zone12()       # zone 12 start points: right after «Конец зоны 11» — the tower's lower landing
+		elif Zone11.pending_entry(Game.state):
 			e.enter_zone11()       # zone 11 start points: right after «Конец зоны 10» — Ida with the lantern
 		elif Zone10.pending_entry(Game.state):
 			e.enter_zone10())      # zone 10 start points: right after «Конец зоны 9» — the morning in the kitchen
@@ -61,7 +63,14 @@ func _continue() -> void:
 	if not Game.load_game():
 		show_main_menu()
 		return
-	if Game.state.slice_ended and Game.state.has("ev." + Zone11.END):
+	if Game.state.slice_ended and Game.state.has("ev." + Zone12.END):
+		_show_end12()
+	elif Zone12.pending_entry(Game.state):
+		# a save after «Дальше» on «Конец зоны 11»: the tower's lower landing
+		Game.state.slice_ended = false
+		var e12 := _explore(false)
+		e12.enter_zone12()
+	elif Game.state.slice_ended and Game.state.has("ev." + Zone11.END):
 		_show_end11()
 	elif Zone11.pending_entry(Game.state):
 		# a save after «Дальше» on «Конец зоны 10» (or in the middle of Ida's scene): the afternoon goes on
@@ -145,6 +154,7 @@ func _explore(fresh: bool) -> ExploreScreen:
 	e.zone9_finished.connect(_show_end9)
 	e.zone10_finished.connect(_show_end10)
 	e.zone11_finished.connect(_show_end11)
+	e.zone12_finished.connect(_show_end12)
 	_set_screen(e)
 	e.start(fresh)
 	return e
@@ -304,6 +314,21 @@ func _show_end11() -> void:
 		Game.state.slice_ended = false
 		Game.autosave()
 		_explore(false))
+	s.next_zone.connect(func() -> void:
+		# slice-12-spec 2.1: «Дальше» — the tower's lower landing behind П36
+		Game.state.slice_ended = false
+		Game.autosave()
+		var e := _explore(false)
+		e.enter_zone12())
+	s.new_game.connect(_choose_difficulty)
+	s.main_menu.connect(show_main_menu)
+	_set_screen(s)
+
+
+## «Конец зоны 12» (slice-12-spec 7.3): past П39 there is no way back into the house — a new game or the main menu.
+func _show_end12() -> void:
+	Audio.set_screen("end")
+	var s := EndScreen12.new()
 	s.new_game.connect(_choose_difficulty)
 	s.main_menu.connect(show_main_menu)
 	_set_screen(s)

@@ -1958,3 +1958,108 @@ hotspots:
       states:
       - when: {flag: solved.PZ-PASS-05}
       - {when: null, open_puzzle: PZ-PASS-05}
+  # ---------------------------------------------------------------- зона 12 (slice-12-spec v0.2, 5.1–5.3): башня
+  #   yaw — азимут минус heading точки; точные углы — из каркаса (blockout_zone12.gd, render_panos.sh).
+  #   Площадка — дешёвая панорама VP-TOW-LANDING (запасной вариант 4.1 / 14.3 C1: движок не умеет выходы из кадра);
+  #   HS-TOW-STAIR и HS-TOW-BACK — обычные выходы точки
+  - id: HS-TOW-DOOR                      # плита с четырьмя дисками на двери П37 (QUIET-01)
+    vp: VP-TOW-LANDING
+    pos: { yaw: 0, pitch: -6, size_deg: 18 }
+    action:
+      kind: closeup
+      asset: cu_quiet_door
+      states:
+      - when: {flag: solved.PZ-QUIET-01}
+        asset: cu_quiet_door_open
+      - {when: null, line_once: DLG-Z12-003, open_puzzle: PZ-QUIET-01}
+  - id: HS-TOW-HATCH                     # окошко для еды в двери, засов снаружи
+    vp: VP-TOW-LANDING
+    pos: { yaw: 14, pitch: -22, size_deg: 10 }
+    action:
+      kind: line
+      line: DLG-Z12-002
+  - id: HS-QUIET-WALL                    # записки углём на западной стене (QUIET-02)
+    vp: VP-QUIET-1
+    pos: { yaw: 0, pitch: -2, size_deg: 30 }
+    action:
+      kind: closeup
+      asset: cu_quiet_wall
+      states:
+      - when: {flag: solved.PZ-QUIET-02}
+        line: DLG-QUIET-042
+      - {when: null, line_once: DLG-QUIET-041, open_puzzle: PZ-QUIET-02}     # DLG-QUIET-040 (Л, Н) — экран, следом
+  - id: HS-QUIET-BOWL                    # миска, кружка, кувшин, огарок под окошком двери — декор (5.2)
+    vp: VP-QUIET-1
+    pos: { yaw: 240, pitch: -50, size_deg: 16 }
+    action:
+      kind: closeup
+      asset: cu_quiet_bowl
+      children:
+      - { id: bowl,   x: 0.35, y: 0.6, size: 0.18, line: DLG-QUIET-030 }
+      - { id: candle, x: 0.7,  y: 0.55, size: 0.14, line: DLG-QUIET-031 }
+  - id: HS-MECH-PANEL                    # щит режима «замок» на северной стене (MECH-03); блокировки — Zone12.blocked
+    vp: VP-MECH-1
+    pos: { yaw: 0, pitch: -5, size_deg: 28 }
+    action:
+      kind: closeup
+      asset: cu_mech_panel
+      states:
+      - when: {flag: solved.PZ-MECH-03}
+        line: DLG-MECH-032
+      - {when: null, line_once: DLG-MECH-031, open_puzzle: PZ-MECH-03}
+  - id: HS-MECH-FRAME                    # станина передачи у восточной стены (MECH-01)
+    vp: VP-MECH-1
+    pos: { yaw: 70, pitch: -10, size_deg: 24 }
+    action:
+      kind: closeup
+      asset: cu_mech_frame
+      states:
+      - when: {flag: solved.PZ-MECH-01}
+        line: DLG-MECH-011
+      - {when: null, line_once: DLG-MECH-010, open_puzzle: PZ-MECH-01}       # DLG-MECH-012 (С) — экран, следом
+  - id: HS-MECH-SETDIAL                  # установочный циферблат на клети (MECH-04); на С — изнанка большого
+    vp: VP-MECH-1
+    pos: { yaw: 171, pitch: -28, size_deg: 14 }
+    action:
+      kind: closeup
+      asset: cu_mech_setdial
+      states:
+      - when: {flag: solved.PZ-MECH-04}
+        line: DLG-MECH-044
+      - when: {flag: difficulty.hard}
+        line_once: DLG-MECH-043
+        open_puzzle: PZ-MECH-04
+      - {when: null, line_once: DLG-MECH-042, open_puzzle: PZ-MECH-04}
+  - id: HS-MECH-KEYS                     # рукояти колоколов у западной стены (MECH-05)
+    vp: VP-MECH-1
+    pos: { yaw: 280, pitch: -17, size_deg: 20 }
+    action:
+      kind: closeup
+      asset: cu_mech_keys
+      states:
+      - when: {flag: solved.PZ-MECH-05}
+      - when: {flag: difficulty.hard}
+        line_once: DLG-MECH-051-H
+        open_puzzle: PZ-MECH-05
+      - {when: null, line_once: DLG-MECH-051, open_puzzle: PZ-MECH-05}
+  - id: HS-MECH-HIGHLEVER                # высокий рычаг под колесом колоколов (MECH-02, шест)
+    vp: VP-MECH-1
+    pos: { yaw: 330, pitch: 24, size_deg: 12 }
+    action:
+      kind: closeup
+      asset: cu_mech_highlever
+      states:
+      - when: {flag: solved.PZ-MECH-02}
+        line: DLG-MECH-021
+      - when: {flag: has.IT-HOOK-POLE}
+        open_puzzle: PZ-MECH-02
+      - {when: null, line: DLG-MECH-020}
+  - id: HS-MECH-GRATE                    # решётка П39 над лестницей; до боя — DLG-MECH-060, после — окно «Всё ли собрано?»
+    vp: VP-MECH-1
+    pos: { yaw: 225, pitch: 42, size_deg: 16 }
+    action:
+      kind: closeup
+      asset: cu_tow_grate_p39
+      states:
+      - when: {flag: gate.GT-P39}
+      - {when: null, line: DLG-MECH-060}

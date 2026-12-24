@@ -1,0 +1,6 @@
+# Заглушки строк зоны 12 (программист 5): ключи движка, которых нет в slice-12-texts.md. Ключ из strings_zone12.yaml
+#   (GENERATED) заглушку перекрывает.
+strings:
+  debug.sp.z12_enter:         { ru: "Зона 12: нижняя площадка башни", en: "Zone 12: the tower's lower landing" }
+  debug.test.z12_enter:       { ru: "Тест: зона 12", en: "Test: zone 12" }
+  debug.test.z12_after_tarn:  { ru: "Тест: зона 12 (после сцены Тарна)", en: "Test: zone 12 (after Tarn's scene)" }

@@ -516,4 +516,44 @@ viewpoints:
       - { to: VP-STUDY-1, yaw: 275.4, pitch: -4.1, icon: stairs, label_key: exit.to_study_up, gate: GT-P32, bend: true,
           only_if: { flag: gate.GT-P32 } }
       - { to: VP-PASS-1, yaw: 121.6, pitch: -19.8, icon: walk, label_key: exit.passage_west, bend: true }
+      # зона 12 (slice-12-spec 4.3): путь PASS-05 проложен — по ходам к нижней площадке башни (~1 мин)
+      - { to: VP-TOW-LANDING, yaw: 85, pitch: -32, icon: walk, label_key: exit.to_landing,
+          only_if: { flag: ev.EV-ZONE12-ENTER } }
     hotspots: [HS-PASS-MIRRORS, HS-PASS-MARKS, HS-PASS-MAZE]
+  # ---------------------------------------------------------------- зона 12 (slice-12-spec v0.2, 4.1–4.3): башня
+  #   Площадка — дешёвая панорама VP-TOW-LANDING (spec 4.1, запасной вариант 14.3 C1). П38 открыта всегда;
+  #   П39 — касание решётки HS-MECH-GRATE (окно «Всё ли собрано?»).
+  - id: VP-TOW-LANDING
+    location: LOC-TOWLAND
+    panorama: pan_tow_landing
+    heading: 0
+    entry_yaw: 0
+    entry_from: {VP-QUIET-1: {yaw: 180}, VP-MECH-1: {yaw: 0}}
+    interior: true
+    light: lantern
+    exits:
+      - { to: VP-QUIET-1, yaw: 0, pitch: -10, icon: door, label_key: exit.to_quiet, gate: GT-P37,
+          only_if: { flag: gate.GT-P37 } }
+      - { to: VP-MECH-1, yaw: 320, pitch: 0, icon: stairs, label_key: exit.tower_up, first_use_line: DLG-Z12-004 }
+      - { to: VP-PASS-2, yaw: 180, pitch: -10, icon: walk, label_key: exit.to_passages }
+    hotspots: [HS-TOW-DOOR, HS-TOW-HATCH]
+  - id: VP-QUIET-1
+    location: LOC-QUIET
+    panorama: pan_quiet_1
+    heading: 270
+    entry_yaw: 0
+    interior: true
+    light: lantern
+    exits:
+      - { to: VP-TOW-LANDING, yaw: 180, pitch: -5, icon: door, label_key: exit.to_landing }
+    hotspots: [HS-QUIET-WALL, HS-QUIET-BOWL]
+  - id: VP-MECH-1
+    location: LOC-MECH
+    panorama: pan_mech_1
+    heading: 0
+    entry_yaw: 0
+    interior: true
+    light: lantern
+    exits:
+      - { to: VP-TOW-LANDING, yaw: 225, pitch: -20, icon: stairs, label_key: exit.tower_down }
+    hotspots: [HS-MECH-PANEL, HS-MECH-FRAME, HS-MECH-SETDIAL, HS-MECH-KEYS, HS-MECH-HIGHLEVER, HS-MECH-GRATE]

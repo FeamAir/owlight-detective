@@ -1,9 +1,10 @@
 class_name EndScreen11
 extends Control
 ## «Конец зоны 11» (slice-11-spec 7.3, texts UI-END11-*): puzzles N of M, clues of the zone (UI-END11-03/04),
-## «Вернуться в дом» / «Новая игра» / «Главное меню» (UI-END-04…06); owner build — export of the play protocol.
+## «Дальше» (zone 12) / «Новая игра» / «Главное меню» (UI-END-04…06); owner build — export of the play protocol.
 
 signal back_to_house
+signal next_zone            # zone 12 (slice-12-spec 2.1): «Дальше» — the tower's lower landing
 signal new_game
 signal main_menu
 
@@ -24,9 +25,14 @@ func _ready() -> void:
 	v.add_child(UiKit.label(Game.t("UI-END11-04", {"n": stats["clues"]}), UiKit.FONT_UI, UiKit.IVORY))
 	v.add_child(UiKit.label(Game.t("end2.stats.time", {"time": Game.format_time(Game.state.play_time)}), UiKit.FONT_UI, UiKit.FOG))
 	var row := HBoxContainer.new()
-	var b1 := UiKit.button(Game.t("end2.back_house"), 0, true)
-	b1.pressed.connect(func() -> void: back_to_house.emit())
-	row.add_child(b1)
+	if Zone12.available(Game.data):
+		var bn := UiKit.button(Game.t("ui.next"), 0, true)
+		bn.pressed.connect(func() -> void: next_zone.emit())
+		row.add_child(bn)
+	else:
+		var b1 := UiKit.button(Game.t("end2.back_house"), 0, true)
+		b1.pressed.connect(func() -> void: back_to_house.emit())
+		row.add_child(b1)
 	var b2 := UiKit.button(Game.t("UI-END-05"))
 	b2.pressed.connect(func() -> void: new_game.emit())
 	row.add_child(b2)

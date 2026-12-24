@@ -16,6 +16,7 @@ signal zone7_finished              # zone 7: Martha's bell in the gallery → «
 signal zone8_finished              # zone 8: the nursery door with the key → «Конец зоны 8» (main.gd)
 signal zone9_finished              # zone 9: Martha's «Дальше» in the hall, «Ночь 2» → «Конец зоны 9» (main.gd)
 signal zone11_finished             # zone 11: PASS-05 → the tower landing → «Конец зоны 11» (main.gd)
+signal zone12_finished             # zone 12: the bells → П39 → «Всё ли собрано?» → «Конец зоны 12» (main.gd)
 signal zone10_finished             # zone 10: Martha's «Садитесь» in the kitchen after lunch → «Конец зоны 10» (main.gd)
 
 const FADE := 0.35
@@ -445,6 +446,7 @@ func _move_to(vp_id: String, lines: Array) -> void:
 	enter_lines.append_array(Zone9.on_enter(Game.state, vp_id))   # zone 9: the nursery / the boudoir the first time
 	enter_lines.append_array(Zone10.on_enter(Game.state, vp_id))  # zone 10: the cellar / the boiler room the first time
 	enter_lines.append_array(Zone11.on_enter(Game.state, vp_id))  # zone 11: the two nodes of the passages the first time
+	enter_lines.append_array(Zone12.on_enter(Game.state, vp_id))  # zone 12: the mechanism room the first time
 	lines = Zone6.on_exit(Game.state, from_vp, vp_id) + lines    # zone 6: Martha stays to finish Ida's room (DLG-IDAM6-010)
 	NpcLogic.refresh(Game.state)          # people move only while the screen is faded (spec 14.3)
 	_anim_figs.clear()
@@ -481,6 +483,10 @@ func _move_to(vp_id: String, lines: Array) -> void:
 		say(lines + enter_lines)
 		await _frag_scene()
 		return
+	if Zone12.tarn_ready(Game.state, vp_id):
+		say(lines + enter_lines)
+		await _tarn_scene()                   # zone 12 (6.2): Tarn on the bench behind П37
+		return
 	if Zone7.end_ready(Game.state, vp_id):
 		say(lines + enter_lines)
 		Game.state_changed.emit()
@@ -513,6 +519,8 @@ func _on_tapped(p: Dictionary) -> void:
 		res = Interactions.use_exit(Game.state, ex)
 	elif p["type"] == "hotspot":
 		_tutorial_event("hotspot")
+		if _tap_zone12(str(p["id"])):
+			return                                   # zone 12: before the cards, the grate П39
 		if _tap_zone11(str(p["id"])):
 			return                                   # zone 11: П34, the maze entry, before the cards, the call
 		if str(p["id"]) == "HS-CEL-DOOR" and Zone10.in_zone(Game.state):
@@ -839,6 +847,9 @@ func open_puzzle(pz: String) -> void:
 		# zone 11 (slice-11-spec 6): the screen of zone 10 with the modes of zone 11
 		"bell_wire", "periscope", "fork_marks", "maze_path", "gate_tape", "supper_grid":
 			scr = Zone11PuzzleScreen.new().setup(pz)
+		# zone 12 (slice-12-spec 6): the screen of zone 11 with the modes of zone 12
+		"quiet_door", "quiet_wall", "mech_frame", "mech_lever", "mech_clock", "mech_panel", "mech_bells":
+			scr = Zone12PuzzleScreen.new().setup(pz)
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -898,6 +909,13 @@ func _on_solved(pz: String) -> void:
 		Game.autosave()
 		Game.state_changed.emit()
 		await _play_scene(voice, true)
+	if Zone12.bells_ready(Game.state, pz):
+		say(lines)
+		_set_targets(Game.state.vp)
+		Game.autosave()
+		Game.state_changed.emit()
+		await _bells12()                 # zone 12 (7.3): the bells strike, П39 goes up
+		return
 	if Zone11.end_ready(Game.state) and pz == Zone11.PASS05:
 		say(lines)
 		_set_targets(Game.state.vp)
@@ -2558,3 +2576,137 @@ func finish_zone11() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone11_finished.emit()
+
+
+# ------------------------------------------------------------ zone 12: the tower — Tarn, the mechanism, П39
+
+## After «Конец зоны 11» («Дальше») or a save from it: the tower's lower landing, DLG-Z12-001, G-50; autosave
+## (slice-12-spec 2.1).
+func enter_zone12() -> void:
+	_busy = true
+	var en := Zone12.enter(Game.state)
+	Game.autosave()
+	_busy = false
+	if Game.state.vp != str(en["to"]):
+		await _move_to(str(en["to"]), [])
+	else:
+		_load_vp(Game.state.vp)
+		_set_targets(Game.state.vp)
+		var tw := create_tween()
+		tw.tween_property(_fade, "color:a", 0.0, 0.6)
+		await tw.finished
+	var lines: Array = en["lines"]
+	if not lines.is_empty():
+		await _play_scene(lines, true)
+	for g in en["given"]:
+		_toast_given(g)
+	Zone12.entry_seen(Game.state)
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## The scene with Tarn (6.2, texts 2.2): a talk without choices; the signet at 012, CL-BELL-HOUR at 014, CL-TARN-ASK
+## at 017; at the end EV-TARN-FOUND (G-51), autosave.
+func _tarn_scene() -> void:
+	_busy = true
+	for part in Zone12.tarn_parts(Game.state):
+		await _play_scene(Array(part["lines"]), true)
+		for g in Zone12.tarn_give(Game.state, Array(part["gives"])):
+			_toast_given(g)
+	for g in Zone12.tarn_done(Game.state):
+		_toast_given(g)
+	_busy = false
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## A tap that zone 12 handles itself: true — handled.
+func _tap_zone12(hs: String) -> bool:
+	if not Zone12.in_zone(Game.state) or Game.state.has("ev." + Zone12.END):
+		return false
+	var p39 := Zone12.p39(Game.state, hs)
+	if not p39.is_empty():
+		Game.state.set_flag("seen.hs." + hs)
+		if p39.has("confirm"):
+			_p39_window(p39)
+		else:
+			say([str(p39["line"])], hs)          # before the bells: the grate is shut (DLG-MECH-060)
+		return true
+	var ln := Zone12.blocked_line(Game.state, hs)
+	if ln == "":
+		return false
+	Game.state.set_flag("seen.hs." + hs)
+	say([ln], hs)                                 # 3.2: before the card — Clara's thought, no screen
+	return true
+
+
+## The bells (7.3): sfx.z12.bells, DLG-Z12-010 (the solved line) was said; the grate goes up, DLG-Z12-011, GT-P39.
+func _bells12() -> void:
+	var b := Zone12.bells(Game.state)
+	if str(b["sfx"]) != "":
+		Audio.play(str(b["sfx"]))
+	for g in b["given"]:
+		_toast_given(g)
+	if not Array(b["lines"]).is_empty():
+		await _play_scene(Array(b["lines"]), true)
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## «Всё ли собрано?» (UI-P39-CHECK, bible 5.7): the not yet found optional things; «Подняться» → «Конец зоны 12»,
+## «Ещё не сейчас» → DLG-Z12-OPEN-A, Clara free, П39 stays open.
+func _p39_window(p39: Dictionary) -> void:
+	var cf: Dictionary = p39.get("confirm", {})
+	var ov := Overlay.new()
+	ov.add_child(UiKit.dim_layer(0.6))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UiKit.paper_box())
+	card.anchor_left = 0.2; card.anchor_right = 0.8; card.anchor_top = 0.15
+	ov.add_child(card)
+	var v := VBoxContainer.new()
+	card.add_child(v)
+	v.add_child(UiKit.label(Game.t(str(cf.get("title", "UI-P39-CHECK-01"))), UiKit.FONT_SUB, UiKit.INK))
+	v.add_child(UiKit.label(Game.t(str(cf.get("text", "UI-P39-CHECK-02"))), UiKit.FONT_UI, UiKit.INK))
+	var missing: Array = p39.get("missing", [])
+	if missing.is_empty():
+		v.add_child(UiKit.label(Game.t(str(cf.get("empty", "UI-P39-CHECK-04"))), UiKit.FONT_UI, UiKit.WALNUT))
+	else:
+		v.add_child(UiKit.label(Game.t(str(cf.get("list", "UI-P39-CHECK-03"))), UiKit.FONT_UI, UiKit.WALNUT))
+		if Game.state.difficulty != "hard":
+			var names: Array = missing.map(func(k: String) -> String: return Game.t(k))
+			v.add_child(UiKit.label(", ".join(names), UiKit.FONT_UI, UiKit.WALNUT))
+		else:
+			v.add_child(UiKit.label(str(missing.size()), UiKit.FONT_UI, UiKit.WALNUT))
+	var row := HBoxContainer.new()
+	var stay := UiKit.button(Game.t(str(cf.get("stay", "UI-P39-CHECK-06"))), 300)
+	stay.pressed.connect(func() -> void:
+		ov.close()
+		Game.autosave()
+		var sl := str(p39.get("stay", ""))
+		if sl != "":
+			say([sl]))
+	row.add_child(stay)
+	var go := UiKit.button(Game.t(str(cf.get("go", "UI-P39-CHECK-05"))), 300, true)
+	go.pressed.connect(func() -> void:
+		ov.close()
+		finish_zone12())
+	row.add_child(go)
+	v.add_child(row)
+	_open(ov)
+
+
+func finish_zone12() -> void:
+	_busy = true
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.6)
+	await tw.finished
+	Zone12.finish_zone(Game.state)
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone12_finished.emit()

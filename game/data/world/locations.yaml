@@ -44,3 +44,8 @@ locations:
 # zone 11 (slice-11-spec 4.1, 4.3): the passages — two nodes under the pantry and the study, the main passage under the
 #   yard; the «Подвал» sheet (map.sheet.basement.passages) — programmer 2's blockout
   - { id: LOC-PASSAGES, name_key: room.passages, map: { page: basement, node: passages }, lighting: [lantern] }
+# zone 12 (slice-12-spec 4.1, 4.3): the Silent Chamber and the mechanism room inside the tower; the «Башня» sheet (a
+#   side cut) is not built yet — all three stand on the «Подвал» sheet at the tower (a question for the level designer)
+  - { id: LOC-TOWLAND, name_key: room.tower_landing, map: { page: basement, node: passages }, lighting: [lantern] }
+  - { id: LOC-QUIET, name_key: room.quiet, map: { page: basement, node: passages }, lighting: [lantern] }
+  - { id: LOC-MECH,  name_key: room.mech,  map: { page: basement, node: passages }, lighting: [lantern] }

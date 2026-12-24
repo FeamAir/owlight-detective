@@ -86,6 +86,7 @@ run smoke8 res://tests/smoke_zone8.gd     # zone 8: the evening of day 2 into zo
 run smoke9 res://tests/smoke_zone9.gd     # zone 9: the nursery, the boudoir, «Ночь 2» to «Конец зоны 9» on every level
 run smoke10 res://tests/smoke_zone10.gd   # zone 10: the cellar, the boiler room, the passage to «Конец зоны 10» on every level, both branches of Ф-V-1
 run smoke11 res://tests/smoke_zone11.gd   # zone 11: the passages, the tape, the supper grid, the call to Hald, the maze to «Конец зоны 11» on every level
+run smoke12 res://tests/smoke_zone12.gd   # zone 12: the tower — the door, Tarn, the notes, the mechanism, the bells, П39 to «Конец зоны 12» on every level
 
 if [ "$fail" -ne 0 ]; then
   echo "TESTS FAILED"

@@ -40,3 +40,7 @@ gates:
 #   задвижкой к нижней площадке башни (PASS-05 после звонка Хальд; дальше — зона 12)
   - { id: GT-P34,  kind: event,  by: EV-P34,         opens: [VP-PASS-1, VP-BIL-1] }
   - { id: GT-P36,  kind: event,  by: PZ-PASS-05,     opens: [] }
+# зона 12 (slice-12-spec 3, 4.3, 7.3): П37 — дверь Тихой камеры (QUIET-01); П38 — винтовая лестница, открыта всегда
+#   (переход без gate); П39 — решётка над комнатой механизма (бой колоколов EV-BELLS, точка невозврата)
+  - { id: GT-P37,  kind: event,  by: PZ-QUIET-01,    opens: [VP-QUIET-1] }
+  - { id: GT-P39,  kind: event,  by: EV-BELLS,       opens: [] }
