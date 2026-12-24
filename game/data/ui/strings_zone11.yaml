@@ -74,7 +74,6 @@ strings:
   goal.g49.hard:          { ru: "Куда ведут развилки?", en: "Where do the forks lead?" }
   room.passages:          { ru: "Ходы", en: "Passages" }
   map.sheet.basement.passages: { ru: "Ходы", en: "Passages" }
-  map.sheet.basement.unexplored: { ru: "Не исследовано", en: "Unexplored" }
   vp.VP-PASS-1:           { ru: "Ход: западный узел", en: "Passage: west junction" }
   vp.VP-PASS-2:           { ru: "Ход: восточный узел", en: "Passage: east junction" }
   exit.to_passage:        { ru: "В ход", en: "Into the passage" }

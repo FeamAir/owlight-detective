@@ -13,12 +13,11 @@
 #   ни один ложный дождь не кончается в rain_end; GATE-01: уровни 1–9 разные, уровень ≠ номер своего знака,
 #   код ≠ номера знаков по столбам и ≠ обход чаш; коды code/target_time на уровне не повторяются; на билете
 #   нет target_time и частых ошибок сложения (10:10, 10:20, 10:25, 09:15, 11:15).
-# ПЕРЕД ВКЛЮЧЕНИЕМ ПРОФИЛЯ release — тексты, где тестовые значения сейчас зашиты (параметризовать или
-#   завести релизные строки; без этого лента/реплики покажут тестовые числа):
-#   lines: DLG-GATE-005, DLG-GATE-013 (23:10, 23:15), LOGIC-GATE-03 канон Н (06:55, 2:45, 9:40);
-#   strings: q.gate_2310, card.cl_gate_2310, snap.gate_tape, doc.ticket.easy/normal/hard, frag.j10_rain, frag.j12_rain
-#     (время ложных дождей в строке журнала);
-#   world/notebook.yaml: params CL-RAIN (rain_start/rain_end) и SNAP-GATE-TAPE (marks_14/15) — дублируют values.
+# Тексты с числами (реплики, строки, карточки, документы) берут их из values — values/text_params.yaml (M-11):
+#   зашитых тестовых чисел в текстах нет. data_build: время, разное в test и release, вписанное в реплику или
+#   строку буквально, — ошибка; число из text_params в карточке — ошибка. LOGIC-GATE-03 — шаблон, слова из
+#   logic_words уровня. Сюжетные времена (20:50 звонок, 21:30 дневник, 00:30 Юлиан) одинаковы в test и release.
+# ПЕРЕД ВКЛЮЧЕНИЕМ ПРОФИЛЯ release — не тексты, а графика (3D-макет):
 #   Раскладка сцены PIER-01, следы ALLEY-01 (стороны цепочек), обход чаш фонтана — это и графика (3D-макет).
 
 PZ-GATE-01:   # подобрать окончательно позже
@@ -1641,6 +1640,8 @@ EV-ZONE10-ENTER:   # сюжетные часы (как в test): часы хол
   all: { clock: '09:00' }
 EV-Z10-LUNCH:   # {lunch_time} (slice_10.yaml text_params)
   all: { clock: '13:00' }
+EV-ZONE11-ENTER:   # сюжетные часы (как в test): вход ≈ 13:30, часы холла — три всю зону (clock_15)
+  all: { clock: '13:30', hall_clock: '15:00' }
 
 # ======================================================================== зона 11 (slice-11-spec v0.2, 10.2)
 PZ-PASS-04:   # ответ — цифры PZ-SEC-02.all.felix_reg_no релиза ('58/34' → [5, 8, 3, 4])
@@ -1654,50 +1655,51 @@ PZ-PASS-03:   # spec v0.3 (6.3, 10.2): seg [1,1,1,1,2,1]; лишние окош�
   hard:   { beam: [S, E, N, E, S, W], seg: [1, 1, 1, 1, 2, 1], answer: [45, 315, 135, 225, 315], positions: 8,
             light: dark, decoy_windows: { M1: S, M3: N } }
 PZ-PASS-02:
-  easy:   { marks: ["N>W", "W>S", "S>W"], answer: [L, L, R], check: per_fork, course_on_plan: true }
-  normal: { marks: ["N>W", arcs, ring, "S>W", arcs, ring], end: dash, answer: [L, L, S, R, R, S], check: whole }
-  hard:   { marks: ["N>W", arcs, ring, "S>W", arcs, ring, "N>E"], end: dash, answer: [L, L, S, R, R, S, R],
+  all:    { entry_heading: S }   # v0.4 (4.1, 6.4): в лабиринт идут на юг; метки повёрнуты на 180°, ответы прежние
+  easy:   { marks: ["S>E", "E>N", "N>E"], answer: [L, L, R], check: per_fork, course_on_plan: true }
+  normal: { marks: ["S>E", arcs, ring, "N>E", arcs, ring], end: dash, answer: [L, L, S, R, R, S], check: whole }
+  hard:   { marks: ["S>E", arcs, ring, "N>E", arcs, ring, "S>W"], end: dash, answer: [L, L, S, R, R, S, R],
             check: whole }
 PZ-PASS-05:   # свой граф и seed (10.2)
   easy:   # 6.10: seed 21101 (try 10, 7 × 7; лист builds/zone11-blockout/pass_maze_layouts.png)
     seed: 21101
     crumbs_at: [F1, F2]
     rows:
-      - "...#.#."
-      - "..#F#F#"
-      - "#..#.#."
-      - "#..#.E."
-      - "HV#F#.."
-      - "#..#..."
-      - "P......"
+      - "......P"
+      - "...#..#"
+      - "..#F#VH"
+      - ".E.#..#"
+      - ".#.#..#"
+      - "#F#F#.."
+      - ".#.#..."
   normal:   # 6.10: seed 21201 (try 6, 9 × 9; лист builds/zone11-blockout/pass_maze_layouts.png)
     seed: 21201
     crumbs_at: [F1]
     rows:
-      - "P#H#...#."
-      - "..V..#.#."
-      - "..#.#F#F#"
-      - "##F#.#.#."
-      - "..#..#.E."
-      - "..#.#F#.."
-      - "..#..#..."
-      - "##F##F##."
-      - "..#..#..."
+      - "...#..#.."
+      - ".##F##F##"
+      - "...#..#.."
+      - "..#F#.#.."
+      - ".E.#..#.."
+      - ".#.#.#F##"
+      - "#F#F#.#.."
+      - ".#.#..V.."
+      - ".#...#H#P"
   hard:   # 6.10: seed 21301 (try 0, 11 × 11; лист builds/zone11-blockout/pass_maze_layouts.png)
     seed: 21301
     crumbs_at: []
     rows:
-      - "....P......"
-      - ".#..#......"
-      - "#F#VH....#."
+      - "....#....#."
+      - "....#....#."
+      - "...#F####F#"
+      - "....#....#."
+      - ".E.#F#...#."
+      - ".#..#....#."
+      - "#F##F#.##F#"
       - ".#..#.#..#."
-      - "#F##.#F##F#"
-      - ".#....#..#."
-      - ".#...#F#.E."
-      - ".#....#...."
-      - "#F####F#..."
-      - ".#....#...."
-      - ".#....#...."
+      - ".#....HV#F#"
+      - "......#..#."
+      - "......P...."
 PZ-DIN-02:
   all:
     seats: { N: [JULIAN, TARN, VERONICA], S: [CORD, FELIX, IDA] }

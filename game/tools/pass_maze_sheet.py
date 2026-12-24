@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PASS-05 «Путь к башне» (slice-11-spec v0.3, 6.10): one sheet of the six maze plans (values/test.yaml and
+"""PASS-05 «Путь к башне» (slice-11-spec v0.4, 6.10; вход курсом S): one sheet of the six maze plans (values/test.yaml and
 release.yaml × three levels) for the level designer's approval (pp. 7–9 by eye). Each plan: the forks F1…Fn with the
 course of arrival (a small arrow) and the mark of PASS-02; the true path (gold); on normal / hard the path of trap
 (а) «стрелка — абсолютное направление, дуги / кольцо — как есть» (red, dashed); V the valve, H the hidden fork with
@@ -71,7 +71,7 @@ def _longest_dead_end(cells: set, kinds: dict) -> int:
 
 def _plan(prof: str, lvl: str) -> Image.Image:
     vals = z10._vals(DATA, prof)
-    v = z11.values(vals, "PZ-PASS-05", lvl)
+    v = z11.maze_plan(vals, lvl)
     p2 = z11.values(vals, "PZ-PASS-02", lvl)
     hidden = str(z11.values(vals, "PZ-PASS-03", lvl).get("hidden_turn", "R"))
     rows = list(v.get("rows") or [])
@@ -160,7 +160,7 @@ def main() -> int:
     cw = max(t.width for t in tiles.values())
     ch = max(t.height for t in tiles.values())
     sheet = Image.new("RGB", (cw * 3, ch * 2 + 60), BG)
-    ImageDraw.Draw(sheet).text((20, 16), "PASS-05 «Путь к башне» — планы лабиринта (slice-11-spec v0.3, 6.10)",
+    ImageDraw.Draw(sheet).text((20, 16), "PASS-05 «Путь к башне» — планы лабиринта (slice-11-spec v0.4, 6.10; вход курсом S)",
                                font=_font(24, True), fill=INK)
     for r, p in enumerate(("test", "release")):
         for c, l in enumerate(LEVELS):

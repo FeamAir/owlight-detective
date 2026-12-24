@@ -28,6 +28,9 @@ ZONE11_PUZZLES = ("PZ-PASS-01", "PZ-PASS-02", "PZ-PASS-03", "PZ-PASS-04", "PZ-PA
 ZONE11_SCREENS = ("code_lock", "bell_wire", "periscope", "fork_marks", "maze_path", "gate_tape", "supper_grid")
 MIN_SPACE = 300
 FORKS = {"easy": 3, "normal": 6, "hard": 7}
+# v0.4 (4.1, 6.4): into the maze through the south wall of the east node — the course at the entry is S
+#   (PZ-PASS-02.all.entry_heading; the plan of PASS-05 carries it as `entry_heading` too, see maze_plan)
+ENTRY = "S"
 MIRRORS = {"easy": 3, "normal": 4, "hard": 5}
 
 values = z10.values
@@ -272,7 +275,7 @@ def parse_mark(m) -> dict:
     return {"kind": s.strip()}
 
 
-def pass02_route(marks: list, start: str = "N") -> tuple[list[str], list[str]]:
+def pass02_route(marks: list, start: str = ENTRY) -> tuple[list[str], list[str]]:
     """The rule 6.4: the turns by the marks and the course on arriving at each fork."""
     h, last, route, courses = start, None, [], []
     for m in marks:
@@ -311,7 +314,10 @@ def pass02_faults(v: dict, lvl: str) -> list[str]:
     marks = list(v.get("marks") or [])
     if len(marks) != FORKS[lvl]:
         out.append(f"marks: {len(marks)} forks (must be {FORKS[lvl]}, 6.4)")
-    route, courses = pass02_route(marks)
+    eh = str(v.get("entry_heading", ""))
+    if eh != ENTRY:
+        out.append(f"entry_heading {eh!r}: the course into the maze is {ENTRY} (4.1, 6.4 v0.4)")
+    route, courses = pass02_route(marks, eh or ENTRY)
     ans = [str(x) for x in v.get("answer") or []]
     if route != ans:
         out.append(f"answer {ans} ≠ the turns by the marks {route} (6.4)")
@@ -335,7 +341,11 @@ def pass02_faults(v: dict, lvl: str) -> list[str]:
     trap = pass02_trap_a(marks)
     if lvl != "easy" and not any(i < len(courses) and courses[i] in ("S", "W") and i < len(trap) and i < len(ans)
                                  and trap[i] != ans[i] for i in range(len(marks))):
-        out.append("no fork approached from the south or the west where trap (а) turns otherwise (6.10 п. 2)")
+        out.append("no fork approached going south or west where trap (а) turns otherwise (6.10 п. 2)")
+    # v0.4 (10.3): trap (а) bites at F1 on every level, on hard at F7 as well
+    for i in [0] + ([6] if lvl == "hard" else []):
+        if i < len(trap) and i < len(ans) and trap[i] == ans[i]:
+            out.append(f"F{i + 1}: trap (а) gives the right turn {ans[i]} — it must turn otherwise (10.3, v0.4)")
     for i, m in enumerate(marks):
         k = parse_mark(m)["kind"]
         if k == "arcs" and (i == 0 or i - 1 >= len(ans) or ans[i - 1] not in ("L", "R")):
@@ -378,7 +388,7 @@ def maze_walk(v: dict, turns: list[str], hidden: str | None = None) -> dict:
         for p in ps:
             kind[p] = ch
     p = mk.get("E", [(0, 0)])[0]
-    h = "N"
+    h = str(v.get("entry_heading") or ENTRY)
     path, forks, ti = [p], [], 0
     for _ in range(400):
         q = (p[0] + VEC[h][0], p[1] + VEC[h][1])
@@ -416,6 +426,13 @@ def maze_walk(v: dict, turns: list[str], hidden: str | None = None) -> dict:
     return {"end": "dead", "at": p, "forks": forks, "path": path}
 
 
+def maze_plan(vals: dict, lvl: str) -> dict:
+    """PZ-PASS-05.<lvl> with the course at the entry (PZ-PASS-02 entry_heading) — what the walker needs."""
+    v = dict(values(vals, "PZ-PASS-05", lvl))
+    v["entry_heading"] = str(values(vals, "PZ-PASS-02", lvl).get("entry_heading") or ENTRY)
+    return v
+
+
 def maze_forks(v: dict, route: list[str]) -> list[tuple]:
     return maze_walk(v, route)["forks"]
 
@@ -449,6 +466,13 @@ def plan_faults(v: dict, route: list[str], hidden: str) -> list[str]:
     w = maze_walk(v, route, hidden)
     if w["end"] != "P":
         return out + [f"the route with {hidden} at H ends {w['end']} (6.9)"]
+    # 6.10 п. 2 (v0.4): from the entry to F1 the passage runs straight on the entry course
+    if w["forks"]:
+        e0, f1 = mk["E"][0], w["forks"][0]
+        dv = VEC[str(v.get("entry_heading") or ENTRY)]
+        k = abs(f1[0] - e0[0]) + abs(f1[1] - e0[1])
+        if (e0[0] + dv[0] * k, e0[1] + dv[1] * k) != f1:
+            out.append(f"the way from the entry to F1 {f1} is not straight on the course (6.10 п. 2)")
     way = set(w["path"])
     to_valve = w["path"].index(mk["V"][0])
     for f in w["forks"]:
@@ -530,7 +554,8 @@ def maze_faults(v: dict, lvl: str, route: list[str], hidden: str) -> list[str]:
     else:
         try:
             g = maze_generate(int(v["seed"]), route, hidden, lvl,
-                              from_size=max(len(rows), max(len(r) for r in rows)))["rows"]
+                              from_size=max(len(rows), max(len(r) for r in rows)),
+                              heading=str(v.get("entry_heading") or ENTRY))["rows"]
         except RuntimeError:
             g = None
         if g != rows:
@@ -546,7 +571,7 @@ MAZE_MAX = {"easy": 7, "normal": 9, "hard": 10}
 
 
 def maze_generate(seed: int, route: list[str], hidden: str, lvl: str | None = None, tries: int = 400,
-                  from_size: int = 0) -> dict:
+                  from_size: int = 0, heading: str = ENTRY) -> dict:
     """A plan for the route (6.9, 6.10): corridors of 2–3 cells, a fork per turn with three ways (the two wrong —
     dead stubs of 1–2 cells), then the valve, the hidden fork H (the way to П36 and a stub), П36. A tree on the grid:
     no passage touches another without a fork (6.10 п. 5); the grid fits MAZE_MAX of the level (6.10 п. 7). A
@@ -557,15 +582,17 @@ def maze_generate(seed: int, route: list[str], hidden: str, lvl: str | None = No
             continue                       # the check of values: the rng is seeded per size, the result is the same
         rng = random.Random(seed)
         for attempt in range(tries):
-            got = _maze_search(rng, route, hidden, size, corr=(2, 3, 4, 5))
+            got = _maze_search(rng, route, hidden, size, corr=(2, 3, 4, 5), heading=heading)
             if got is not None:
                 rows = _maze_rows(got)
-                if not plan_faults({"rows": rows}, route, hidden):
+                if not plan_faults({"rows": rows, "entry_heading": heading}, route, hidden):
                     return {"seed": seed, "attempt": attempt, "rows": rows, "size": size}
     raise RuntimeError(f"no maze for seed {seed}")
 
 
-def _maze_search(rng, route, hidden, lim, budget: int = 20000, corr=(2, 3)):
+def _maze_search(rng, route, hidden, lim, budget: int = 20000, corr=(2, 3), heading: str = ENTRY):
+    """The search is the same under a turn of the grid (the rng draws no directions), so a seed gives the plan of
+    the course N turned to `heading` (v0.4: the plans of v0.3 turned 180°)."""
     CORR = list(corr)
     cells = {(0, 0): "E"}
     steps = [0]
@@ -659,7 +686,7 @@ def _maze_search(rng, route, hidden, lim, budget: int = 20000, corr=(2, 3)):
             undo(a)
         return False
 
-    return dict(cells) if go(0, (0, 0), "N") else None
+    return dict(cells) if go(0, (0, 0), heading) else None
 
 
 def _maze_rows(cells: dict) -> list[str]:
@@ -897,7 +924,7 @@ def check_values(d, rep) -> None:
             hidden = str(values(vals, "PZ-PASS-03", lvl).get("hidden_turn", ""))
             if hidden not in ("L", "R"):
                 rep.err(f"{w} PZ-PASS-03.{lvl}: hidden_turn {hidden!r} (L / R, 10.1)")
-            for f in maze_faults(values(vals, "PZ-PASS-05", lvl), lvl, route, hidden):
+            for f in maze_faults(maze_plan(vals, lvl), lvl, route, hidden):
                 rep.err(f"{w} PZ-PASS-05.{lvl}: {f} (spec 11.2 п. 4)")
             b4 = [str(x) for x in values(vals, "PZ-BOIL-04", lvl).get("route") or []]
             if b4 != route:
@@ -991,7 +1018,8 @@ def gen_maze(data_dir: Path) -> int:
         for lvl in LEVELS:
             route = [str(x) for x in values(vals, "PZ-PASS-02", lvl).get("answer") or []]
             hidden = str(values(vals, "PZ-PASS-03", lvl).get("hidden_turn", "R"))
-            g = maze_generate(SEEDS[(prof, lvl)], route, hidden, lvl)
+            g = maze_generate(SEEDS[(prof, lvl)], route, hidden, lvl,
+                              heading=str(values(vals, "PZ-PASS-02", lvl).get("entry_heading") or ENTRY))
             print(f"  {lvl}:   # try {g['attempt']}, {len(g['rows'][0])} × {len(g['rows'])}")
             print(f"    seed: {g['seed']}")
             print("    rows:")
@@ -1008,7 +1036,7 @@ def report(data_dir: Path) -> int:
             p3 = values(vals, "PZ-PASS-03", lvl)
             p2 = values(vals, "PZ-PASS-02", lvl)
             route = [str(x) for x in p2.get("answer") or []]
-            p5 = values(vals, "PZ-PASS-05", lvl)
+            p5 = maze_plan(vals, lvl)
             hidden = str(p3.get("hidden_turn", ""))
             reach = [t for t in itertools.product("LSR", repeat=FORKS[lvl]) if maze_walk(p5, list(t))["end"] == "V"]
             print(f"  {lvl}: PASS-04 {pass04_answer(vals, lvl)}; PASS-03 {periscope_solutions(p3)} "

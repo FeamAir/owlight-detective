@@ -27,34 +27,11 @@ assets/cu/*.jpg*
 # pan_shed_1_day and pan_arch_1_day are painted (2026-12-18, docs/art/zone7-paint-log.md); the close-ups stay here.
 !assets/cu/cu_work_drive_bay.jpg*
 # zone 8 blockout outputs, NOT painted yet (slice-08 v0.2) — art_src/blockout_zone8.gd; same rule as zone 5.
-!assets/pano/pan_sec_1_eve.jpg*
-!assets/pano/pan_mus_1_eve.jpg*
-!assets/cu/cu_sec_desk.jpg*
-!assets/cu/cu_sec_carbon.jpg*
-!assets/cu/cu_sec_schedule.jpg*
-!assets/cu/cu_sec_phone.jpg*
-!assets/cu/cu_sec_safe.jpg*
-!assets/cu/cu_mus_phono.jpg*
-!assets/cu/cu_mus_pianola.jpg*
-!assets/cu/cu_mus_boxes.jpg*
-!assets/cu/cu_mus_box_bottom.jpg*
-!assets/cu/cu_midnight_reading.jpg*
+# The ten zone 8 close-ups are painted (2026-12-24, docs/art/zone8-paint-log.md, artist 2).
+# pan_sec_1_eve and pan_mus_1_eve are painted (2026-12-24, docs/art/zone8-paint-log.md, artist 1).
 # zone 9 blockout outputs, NOT painted yet (slice-09 v0.2) — art_src/blockout_zone9.gd; same rule as zone 5.
 !assets/pano/pan_nurs_1_lantern.jpg*
 !assets/pano/pan_boud_1_eve.jpg*
-!assets/cu/cu_nurs_chest.jpg*
-!assets/cu/cu_nurs_frieze.jpg*
-!assets/cu/cu_nurs_drawing.jpg*
-!assets/cu/cu_nurs_dollhouse.jpg*
-!assets/cu/cu_nurs_dollhouse_open.jpg*
-!assets/cu/cu_nurs_dollhouse_floor.jpg*
-!assets/cu/cu_nurs_dollhouse_cellar.jpg*
-!assets/cu/cu_nurs_train.jpg*
-!assets/cu/cu_boud_secretaire.jpg*
-!assets/cu/cu_boud_secretaire_board.jpg*
-!assets/cu/cu_boud_secretaire_lock.jpg*
-!assets/cu/cu_boud_ballerina.jpg*
-!assets/cu/cu_gal_idadoor_lantern.jpg*
 !assets/cu/night2_gallery.jpg*
 !assets/cu/night2_ida_desk.jpg*
 # zone 10 blockout outputs, NOT painted yet (slice-10 v0.3) — art_src/blockout_zone10.gd; same rule as zone 5.

@@ -339,8 +339,8 @@ lines:
     speaker_id: CLARA
     style: thought
     status: approved
-    text_ru: Ворота открывали в 23:10. Ушёл? Запишу эту версию. Карандашом.
-    text_en: The gate opened at 23:10. Did he leave? I'll note that theory down. In pencil.
+    text_ru: Ворота открывали в {gate_night}. Ушёл? Запишу эту версию. Карандашом.
+    text_en: The gate opened at {gate_night}. Did he leave? I'll note that theory down. In pencil.
     audio_ru: null
     audio_en: null
   - line_id: DLG-GATE-006
@@ -1854,8 +1854,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Ворота открыли в 23:10, дождь пошёл в 23:15. Если Тарн ушёл тогда — почему его пальто сухое?
-    text_en: The gate opened at 23:10; the rain began at 23:15. If Tarn left then — why is his coat dry?
+    text_ru: Ворота открыли в {gate_night}, дождь пошёл в {rain_start}. Если Тарн ушёл тогда — почему его пальто сухое?
+    text_en: The gate opened at {gate_night}; the rain began at {rain_start}. If Tarn left then — why is his coat dry?
     audio_ru: null
     audio_en: null
   - line_id: DLG-ALLEY-013
