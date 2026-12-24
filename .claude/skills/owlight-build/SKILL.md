@@ -29,5 +29,6 @@ description: Build, test and screenshot the Owlight Godot game correctly — dat
 
 ## Правила
 - **Один прогон Godot за раз.** Скрипты ждут `/tmp/owlight-godot.lock`; ручные запуски — через `flock /tmp/owlight-godot.lock …`. Параллельные прогоны портят `user://save_slot1.json` и дают ложные падения.
+- **Блокировка выдаётся не по очереди.** При нескольких агентах один прогон ждёт её 15–80 мин, полный `run_tests.sh` — до 2 ч. Объединяй уровни в один запуск (`--levels=easy,hard`), полный `run_tests.sh` — один раз перед пушем, между ним — точечные прогоны.
 - Если прогон упал — прочитать лог, найти причину; не отключать тесты и проверки.
 - Не коммитить `builds/`, APK, keystore.
