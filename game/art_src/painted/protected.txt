@@ -32,11 +32,6 @@ assets/cu/*.jpg*
 # zone 9 blockout outputs, NOT painted yet (slice-09 v0.2) — art_src/blockout_zone9.gd; same rule as zone 5.
 !assets/pano/pan_nurs_1_lantern.jpg*
 !assets/pano/pan_boud_1_eve.jpg*
-!assets/cu/cu_nurs_dollhouse.jpg*
-!assets/cu/cu_nurs_dollhouse_open.jpg*
-!assets/cu/cu_nurs_dollhouse_floor.jpg*
-!assets/cu/cu_nurs_dollhouse_cellar.jpg*
-!assets/cu/cu_gal_idadoor_lantern.jpg*
 !assets/cu/night2_gallery.jpg*
 !assets/cu/night2_ida_desk.jpg*
 # zone 10 blockout outputs, NOT painted yet (slice-10 v0.3) — art_src/blockout_zone10.gd; same rule as zone 5.
