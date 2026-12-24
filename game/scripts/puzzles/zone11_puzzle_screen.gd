@@ -470,9 +470,15 @@ func _side_fork_marks() -> void:
 		_btn("⌫", false, undo_turn, 100)]))
 
 
+## The plan on the left, the frame of the fork reached on the right — side by side, never over each other (QA r1 К-1).
+func fork_rects() -> Array:
+	return [Rect2(Vector2(10, 10), Vector2(board.size.x * 0.56, board.size.y - 20)),
+		Rect2(Vector2(board.size.x * 0.6, 20), Vector2(board.size.x * 0.38, board.size.y * 0.6))]
+
+
 func _draw_fork_marks() -> void:
 	var p5 := Zone11Puzzles.maze_plan(Game.data, level())
-	var pr := Rect2(Vector2(10, 10), Vector2(board.size.x * 0.56, board.size.y - 20))
+	var pr: Rect2 = fork_rects()[0]
 	var path: Array = Zone11Puzzles.maze_walk(p5, input["turns"])["path"]
 	Zone11Snaps.plan(board, p5, pr, false, path)
 	var forks := Zone11Puzzles.maze_forks(Game.data, level())
@@ -484,7 +490,7 @@ func _draw_fork_marks() -> void:
 		if bool(_v.get("course_on_plan", false)) and i < courses.size():
 			_compass_arrow(q + Vector2(-c * 0.5, -c * 0.5), str(courses[i]), c * 0.3, UiKit.LAMP)   # easy: the course
 	# the frame of the fork reached: the mark on the wall
-	var fr := Rect2(Vector2(board.size.x * 0.6, 20), Vector2(board.size.x * 0.38, board.size.y * 0.6))
+	var fr: Rect2 = fork_rects()[1]
 	board.draw_rect(fr, Color(0.25, 0.18, 0.14))
 	var k := current_fork()
 	var marks: Array = _v.get("marks", [])
@@ -669,9 +675,20 @@ func _side_maze_path() -> void:
 		_lines_label(Zone2PuzzleScreen.source_name("CL-FELIX-PLAN"))
 
 
+## QA r1 К-1: the valve's close-up never lies over the plan — with it the plan keeps to the left and the picture takes
+## a column of its own on the right (the plan is square, so on 20:9 it keeps its size).
+func maze_rects() -> Array:
+	if not Game.state.has(Zone11.AT_VALVE):
+		return [Rect2(Vector2(10, 10), board.size - Vector2(20, 20)), Rect2()]
+	var iw := board.size.x * 0.3
+	var ir := Rect2(Vector2(board.size.x - iw - 10, 10), Vector2(iw, minf(board.size.y * 0.6, iw * 0.75)))
+	return [Rect2(Vector2(10, 10), Vector2(board.size.x - iw - 30, board.size.y - 20)), ir]
+
+
 func _draw_maze_path() -> void:
 	var p5 := Zone11Puzzles.maze_plan(Game.data, level())
-	var pr := Rect2(Vector2(10, 10), board.size - Vector2(20, 20))
+	var rects := maze_rects()
+	var pr: Rect2 = rects[0]
 	var path: Array = _walk.get("path", [])
 	Zone11Snaps.plan(board, p5, pr, Game.state.clues.has("CL-HIDDEN-FORK"), path)
 	var forks := Zone11Puzzles.maze_forks(Game.data, level())
@@ -700,8 +717,7 @@ func _draw_maze_path() -> void:
 		board.draw_circle(Zone11Snaps.plan_pos(p5, pr, path[-1]), maxf(c * 0.25, 6.0), Color(1.0, 0.8, 0.4))   # the lantern
 	if Game.state.has(Zone11.AT_VALVE):
 		# at the valve: its close-up in the corner — on normal / hard with the dash «конец» of the marks (10.1)
-		var vr := Rect2(Vector2(board.size.x * 0.66, board.size.y * 0.62), Vector2(board.size.x * 0.32, board.size.y * 0.34))
-		_picture(vr, valve_picture())
+		_picture(rects[1], valve_picture())
 
 
 # ============================================================ GATE-04 «Лента ворот, ещё раз» (6.6)
@@ -777,34 +793,78 @@ func _side_gate_tape() -> void:
 	_attach_button()
 	for s in GATE_SLOTS:
 		var k: String = s
-		side.add_child(_btn(("%s: " % k.to_upper()) + _gate_word(k, str(input["put"].get(k, ""))), _sel == k,
-			func() -> void: select_slot(k), 420))
+		side.add_child(_small(_wrap_btn(("%s: " % k.to_upper()) + _gate_word(k, str(input["put"].get(k, ""))), _sel == k,
+			func() -> void: select_slot(k))))
 	if _sel == "":
 		return
 	for c in gate_pool(_sel):
 		var id := str(c)
-		side.add_child(_btn(_gate_word(_sel, id), false, func() -> void: put_chip(id), 420))
+		side.add_child(_small(_wrap_btn(_gate_word(_sel, id), false, func() -> void: put_chip(id))))
+
+
+## QA r1 К-2: a long card name wraps inside the button (Zone10 _wrap_btn) in smaller type instead of pushing it past
+## the screen's edge.
+func _small(b: Button) -> Button:
+	b.add_theme_font_size_override("font_size", TXT - 8)
+	return b
+
+
+## QA r1 К-2: the sources in a column on the left (the tape over the timetable, both whole), the sentences and the
+## four conclusions on the right in a size that fits the board — nothing under «Назад» or the line strip.
+func gate_rects() -> Array:
+	var w := (board.size.x - 30) * 0.44
+	var h := board.size.y - 20
+	return [Rect2(Vector2(10, 10), Vector2(w, h * 0.38)), Rect2(Vector2(10, 18 + h * 0.38), Vector2(w, h * 0.62 - 8)),
+		Rect2(Vector2(20 + w, 10), Vector2(board.size.x - 30 - w, h))]
+
+
+## The text of the right column: [text, indent, colour, size step] — sentences, «Значит:», A…D.
+func _gate_text() -> Array:
+	var out: Array = []
+	for s in ["s1", "s2", "s3"]:
+		var gap := _gate_word(s, str(input["put"].get(s, "")))
+		out.append([Game.t("pz.gate04." + s, {"gap": gap}), 0.0, UiKit.IVORY if _sel != s else UiKit.LAMP, 0])
+	out.append([Game.t("pz.gate04.concl.title"), 0.0, UiKit.LAMP, 0])
+	for c in ["A", "B", "C", "D"]:
+		var on: bool = str(input["put"].get("concl", "")) == c
+		out.append([c + ". " + Game.t("pz.gate04.concl." + c), 12.0,
+			UiKit.LAMP if on else (UiKit.IVORY if _sel != "concl" else UiKit.FOG), -4])
+	return out
+
+
+## The size of the right column's text that fits its rect (from TXT − 6 down).
+func gate_text_size() -> int:
+	var tr: Rect2 = gate_rects()[2]
+	var size := TXT - 6
+	while size > 14 and _gate_text_h(tr, size) > tr.size.y:
+		size -= 1
+	return size
+
+
+func _gate_text_h(tr: Rect2, size: int) -> float:
+	var h := 0.0
+	for it in _gate_text():
+		var sz := size + int(it[3])
+		h += maxf(_font.get_multiline_string_size(str(it[0]), HORIZONTAL_ALIGNMENT_LEFT, tr.size.x - float(it[1]) - 8.0, sz).y,
+			_font.get_height(sz) + 4.0) + 8.0                                   # as _lines (+ 2) and the gap (+ 6)
+	return h
 
 
 func _draw_gate_tape() -> void:
-	board.draw_rect(Rect2(Vector2(10, 10), board.size - Vector2(20, 20)), Color(0.18, 0.2, 0.17))
-	var w := (board.size.x - 40) * 0.5
-	var sr := Rect2(Vector2(14, 14), Vector2(w, board.size.y * 0.36))
-	var br := Rect2(Vector2(24 + w, 14), Vector2(w, board.size.y * 0.36))
-	for pair in [["SNAP-GATE-TAPE", sr], ["SNAP-BUS-SCHEDULE", br]]:
+	board.draw_rect(Rect2(Vector2(4, 4), board.size - Vector2(8, 8)), Color(0.18, 0.2, 0.17))
+	var rects := gate_rects()
+	for pair in [["SNAP-GATE-TAPE", rects[0]], ["SNAP-BUS-SCHEDULE", rects[1]]]:
 		if src_shown(str(pair[0])):
 			Zone2Draw.snapshot_draw(board, Game.data, str(pair[0]), level(), Game.lang(), pair[1])
 		elif level() == "normal":
 			_dashed(pair[1])
-	var y := board.size.y * 0.42 + 20
-	for s in ["s1", "s2", "s3"]:
-		var gap := _gate_word(s, str(input["put"].get(s, "")))
-		y = _lines(Vector2(24, y), Game.t("pz.gate04." + s, {"gap": gap}), TXT - 6, UiKit.IVORY if _sel != s else UiKit.LAMP) + 8
-	y = _lines(Vector2(24, y), Game.t("pz.gate04.concl.title"), TXT - 6, UiKit.LAMP)
-	for c in ["A", "B", "C", "D"]:
-		var on: bool = str(input["put"].get("concl", "")) == c
-		y = _lines(Vector2(36, y), c + ". " + Game.t("pz.gate04.concl." + c), TXT - 10,
-			UiKit.LAMP if on else (UiKit.IVORY if _sel != "concl" else UiKit.FOG)) + 2
+	var tr: Rect2 = rects[2]
+	var size := gate_text_size()
+	var y := tr.position.y + _font.get_ascent(size)
+	for it in _gate_text():
+		var sz := size + int(it[3])
+		var x := tr.position.x + float(it[1])
+		y = _lines(Vector2(x, y), str(it[0]), sz, it[2], tr.end.x) + 6
 
 
 # ============================================================ DIN-02 «Ужин четырнадцатого» (6.7)
@@ -943,13 +1003,16 @@ func _side_supper_grid() -> void:
 	side.add_child(g3)
 
 
+## The snapshot of the place cards under the plan, wide enough for whole names (QA r1 С-2).
+func din_snap_rect() -> Rect2:
+	var y := board.size.y * 0.58 + 26
+	return Rect2(Vector2(10, y), Vector2(board.size.x * 0.45, board.size.y - y - 10))
+
+
 func _draw_supper_grid() -> void:
 	var r := Rect2(Vector2(10, 10), Vector2(board.size.x - 20, board.size.y * 0.58))
 	Zone11Snaps.seating(board, _v, r, input["seats"] if not input["seats"].is_empty() else {"_": ""})
-	# the doors: to the hall (east), to the pantry and to the billiard room (south wall, the billiard one west)
-	_txt(Vector2(r.end.x - 120, r.get_center().y), "▮ " + Game.t("pz.din02.door.hall"), TXT - 12, UiKit.INK)
-	_txt(Vector2(r.position.x + r.size.x * 0.12, r.end.y - 8), "▮ " + Game.t("pz.din02.door.billiard"), TXT - 12, UiKit.INK)
-	_txt(Vector2(r.position.x + r.size.x * 0.5, r.end.y - 8), "▮ " + Game.t("pz.din02.door.pantry"), TXT - 12, UiKit.INK)
+	# the doors are labelled by Zone11Snaps.seating itself (QA r1 С-2: here they were printed a second time)
 	for k in input["left"]:
 		if bool(input["left"][k]):
 			for s in input["seats"]:
@@ -957,7 +1020,7 @@ func _draw_supper_grid() -> void:
 					_txt(Zone11Snaps.seat_pos(r, str(s)) + Vector2(-8, 30), "↗", TXT - 6, Color(0.6, 0.1, 0.1))
 	# beside: the snapshot of the place cards (rule 29) and the testimonies
 	var y := r.end.y + 16
-	var sr := Rect2(Vector2(10, y), Vector2(board.size.x * 0.34, board.size.y - y - 10))
+	var sr := din_snap_rect()
 	if src_shown("SNAP-DIN-SEATING"):
 		Zone11Snaps.seating(board, _v, sr)
 	elif level() == "normal":
@@ -965,4 +1028,4 @@ func _draw_supper_grid() -> void:
 	var ty := y + 20
 	for key in TESTIMONY:
 		if testimony_shown(key):
-			ty = _lines(Vector2(board.size.x * 0.37, ty), "· " + Game.t(key), TXT - 12, UiKit.IVORY) + 2
+			ty = _lines(Vector2(board.size.x * 0.48, ty), "· " + Game.t(key), TXT - 12, UiKit.IVORY) + 2

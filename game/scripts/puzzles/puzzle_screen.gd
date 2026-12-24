@@ -342,7 +342,10 @@ func _on_confidence_reset() -> void:
 
 
 ## A mechanism was set wrong (v2.0-C.2): a pause-event in the world — the screen takes no input for 3 → 6 → 10 s.
+## Decision 89 (decision 83 made general): on easy no puzzle of any zone pauses after a mistake; normal / hard 3 → 6 → 10 s.
 func lock_pause(sec_given: float = -1.0) -> float:
+	if not pause_on_level(level()):
+		return 0.0
 	# sec_given: a pause of its own length (zone 7 PIER-03, decision 70: guessing taps), not the mistake's delay
 	var sec := sec_given if sec_given > 0.0 else AntiBrute.lock_delay(Game.state, pz)
 	if sec <= 0.0:
@@ -380,6 +383,11 @@ func _lock_over(serial: int) -> void:
 ## Subclasses: the pause is over (the mechanism settled back).
 func _on_lock_end() -> void:
 	pass
+
+
+## Decision 89: is there a pause after a mistake on this level at all (easy — never, in every zone).
+static func pause_on_level(lvl: String) -> bool:
+	return lvl != "easy"
 
 
 func locked() -> bool:

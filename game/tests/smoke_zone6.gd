@@ -418,7 +418,8 @@ func _cabinet(ex: Node) -> void:
 	scr.set_answer({"drawer": ans["drawer"], "rings": bad["rings"]})
 	scr.check()
 	await _frames(3)
-	_expect(int(_g.state.stats_for("PZ-WORK-05")["errors"]) > errs and scr.card_visible() and scr.locked(), "the rings reversed: noticed, the pause")
+	_expect(int(_g.state.stats_for("PZ-WORK-05")["errors"]) > errs and scr.card_visible() and scr.locked() == (_lvl != "easy"),
+		"the rings reversed: noticed, the pause (none on easy, decision 89)")
 	var want_fb := "FB-WORK05-E" if _lvl == "easy" else "FB-WORK05-N"
 	_expect(_g.state.has("line." + want_fb), "the feedback %s" % want_fb)
 	await _shot("cabinet_mistake")
