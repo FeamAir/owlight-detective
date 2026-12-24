@@ -61,13 +61,25 @@ patches:
   frag_on_ida_desk: { when: { all: [ev.EV-FRAG-IDA, { not: ev.EV-NIGHT2 }] }, note: "VP-IDA-1: фрагмент (две кальки на латунном зажиме) на столе под лампой — кадр «Ночи 2»" }
   # --- зона 8 (slice-08-spec v0.3, 5.3, 14.3 A4): слои — каркас зоны 8 (blockout_zone8.gd, tools/render_patches.sh).
   #   Часы холла — clock_20/21/22 зоны 4 (условия выше дополнены зоной 8). Доктор в гостиной (doctor_liv) — фигура
-  #   npcs.yaml, не заплатка. Вечерние eve_<vp> (4.5) в каркасе пока нет. Цифры календаря, номера, счётчика, валика,
+  #   npcs.yaml, не заплатка. Вечерние eve_<vp> (4.5) — расписанные слои художника 1 (ниже). Цифры календаря, номера, счётчика, валика,
   #   донцев шкатулок, ролика — слои по values (5.4), не заплатки.
   sec_safe_open: { when: solved.PZ-SEC-02, note: "VP-SEC-1, cu_sec_safe: сейф Феликса открыт, письма вынуты, папка на полке (в spec — safe_open; это id сейфа кабинета зоны 2)" }
   carbon_on_desk: { when: solved.PZ-SEC-01, note: "VP-SEC-1, cu_sec_desk: копирка из корзины лежит на столе под лампой" }
   secret_plate_in_door: { when: gate.GT-P26, note: "VP-SEC-1, VP-STUDY-1/2: ключ-пластина остаётся в скважине смежной двери (spec 168, 416)" }
   secdoor_open:  { when: gate.GT-P26, note: "VP-STUDY-1/2: смежная дверь в кабинет секретаря открыта до конца игры" }
   terrace_shutters: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-STUDY-1/2: ставни террасной двери закрыты снаружи (вечер)" }
+  # Вечер дома (spec 8 4.5, spec 9 2.1 и 4.4, spec 10 4.4): шторы задёрнуты с входа в зону 8 до утра зоны 10 — вся зона 9
+  #   тоже вечер (проверка — tools/zone8_data.py evening_faults, test_zone8_solvers.py Evening; утро — zone10_data check_day).
+  eve_din_1: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-DIN-1: штора на окне за столом (вечер)" }
+  eve_hall_1: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-HALL-1: шторы на двух окнах холла и на окне столовой в проёме (вечер)" }
+  eve_corr_1: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-CORR-1: окно с башней задёрнуто красной шторой (вечер)" }
+  eve_study_1: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-STUDY-1: шторы на окне за столом и на окне коридора в двери (вечер)" }
+  eve_study_2: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-STUDY-2: шторы на окне кабинета (вечер)" }
+  eve_liv_1: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-LIV-1: шторы на двух окнах; солнечного пятна на полу нет (вечер)" }
+  eve_lib_1: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-LIB-1: зелёные шторы на двух окнах (вечер)" }
+  eve_gal_1: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-GAL-1: шторы на трёх окнах галереи (вечер)" }
+  eve_kit_1: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-KIT-1: шторы-рулоны на двух окнах опущены (вечер)" }
+  eve_jul_1: { when: { all: [ev.EV-ZONE8-ENTER, { not: ev.EV-ZONE10-ENTER }] }, note: "VP-JUL-1: штора на окне (вечер)" }
   midnight_ring_up: { when: solved.PZ-STUDY-05, note: "VP-STUDY-1/2, cu_midnight_reading: кольцо-циферблат поднято за спиной совы, отсек открыт, перфокарта в щели" }
   salon_door_open: { when: vp.VP-MUS-1, note: "VP-LIV-1: двойная дверь салона (П17) открыта после первого входа в салон" }
   phono_crank:   { when: solved.PZ-MUS-01, note: "VP-MUS-1, cu_mus_phono: рукоять Иды в фонографе" }

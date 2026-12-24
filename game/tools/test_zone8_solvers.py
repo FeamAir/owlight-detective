@@ -175,6 +175,26 @@ class Mus(unittest.TestCase):
         self.assertTrue(z8.mus02_faults(v))
 
 
+class Evening(unittest.TestCase):
+    """4.5 / spec 9 4.4 / spec 10 4.4: the eve_* layers are on in zones 8 and 9, off before zone 8 and in zone 10."""
+
+    def test_eve_layers_on_in_zones_8_and_9(self):
+        patches = (yaml.safe_load((DATA / "world" / "patches.yaml").read_text(encoding="utf-8")) or {}).get("patches") or {}
+        s8 = yaml.safe_load((DATA / "slices" / "slice_08.yaml").read_text(encoding="utf-8")) or {}
+        s8 = s8.get("slice", s8)
+        ids = [l.get("id") for l in s8.get("layers") or []]
+        self.assertEqual(len([i for i in ids if str(i).startswith("eve_")]), 10)
+        self.assertEqual(z8.evening_faults(patches, ids), [])
+
+    def test_wrong_conditions_caught(self):
+        ids = ["eve_gal_1"]
+        self.assertTrue(z8.evening_faults({}, ids))                                                  # no entry
+        end8 = {"eve_gal_1": {"when": {"all": ["ev.EV-ZONE8-ENTER", {"not": "ev.EV-ZONE8-END"}]}}}
+        self.assertIn("patches eve_gal_1: off in zone 9 (spec 8 4.5, spec 9 4.4, spec 10 4.4)",
+                      z8.evening_faults(end8, ids))                                                  # gone in zone 9
+        self.assertTrue(z8.evening_faults({"eve_gal_1": {"when": "ev.EV-ZONE8-ENTER"}}, ids))        # on in zone 10
+
+
 class _Rep:
     def __init__(self):
         self.errors: list[str] = []

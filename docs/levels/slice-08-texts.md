@@ -110,6 +110,7 @@
 | DLG-STUDY-Z8-020 | П26, пластина в скважину · surprised | «Вошла до упора. Щелчок — и дверь к секретарю подалась.» | "It slides all the way in. A click — and the door to the secretary's office gives." | `GT-P26`; пластина остаётся в замке |
 | DLG-STUDY-Z8-TERRACE | стеклянная дверь террасы · calm | «Снаружи закрыты ставни. На ночь дом заперт — до утра только комнаты.» | "The shutters are closed outside. The house is locked up for the night — only the rooms until morning." | `night_closed` |
 | DLG-HALL-Z8-DOOR | парадная изнутри · calm | «Парадная заперта на ночь. Ключ у Марты.» | "The front door is locked for the night. Martha has the key." | `night_closed` |
+| DLG-CORR-002-EVE | окно на башню, вечер · calm | «Штора задёрнута. В щели — только темнота, башни не видно.» | "The curtain's drawn. Through the gap there's only darkness — no sign of the tower." | показывать вместо DLG-CORR-002 при EV-ZONE8-ENTER и не EV-ZONE10-ENTER |
 | DLG-CORR-Z8-001 | дверь кабинета секретаря из коридора · calm | «Под дверью темно. Ни шороха — господин Ром ушёл наверх.» | "Dark under the door. Not a rustle — Mr Rom has gone upstairs." | слой `felix_light` выкл.; П27 |
 
 ---
