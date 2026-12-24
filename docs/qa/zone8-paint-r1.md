@@ -43,6 +43,7 @@
 ## Автотесты
 
 - `game/tools/run_tests.sh` на `040b2ff`: **ALL TESTS PASSED** — 330 unit, smoke зоны 1 — 0 checks failed, SMOKE ZONE 2–11 OK; прогон занял ≈ 33 мин.
+- Новые предупреждения data_build (зоны 9–10, не 8): карточки касания `HS-BOUD-VERDOOR`, `HS-NURS-P29`, `HS-NURS-TOWER`, `HS-CEL-WIRE` нарезаны по старым панорамам. После росписи их нужно перерезать (`cut_cards.py --stale`). Проверю в r2 зоны 9.
 - Мой прогон `qa_z8p.gd`: `SMOKE ZONE 8: OK (0 problems)` на Л, Н и С. Ошибок скриптов в журнале нет, только шум окружения: звук, V-Sync.
 - `seam_check.py`: `pan_sec_1_eve`, `pan_mus_1_eve`, а также `pan_nurs_1_lantern` и `pan_boud_1_eve` (зона 9) — стык 0/360 годен.
 
