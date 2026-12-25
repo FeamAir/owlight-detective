@@ -460,6 +460,7 @@ func undo_turn() -> void:
 
 func _side_fork_marks() -> void:
 	_attach_button()
+	_tall_buttons()
 	var words: Array = []
 	for t in input["turns"]:
 		words.append(TURN_SIGN.get(str(t), "?"))
@@ -797,15 +798,32 @@ func _gate_word(slot: String, v: String) -> String:
 
 func _side_gate_tape() -> void:
 	_attach_button()
+	_tall_buttons()
+	# the four slots two by two: «Приложить» and the slots fit the column without scrolling on every level (QA r2)
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 6)
+	g.add_theme_constant_override("v_separation", 6)
+	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for s in GATE_SLOTS:
 		var k: String = s
-		side.add_child(_small(_wrap_btn(Game.t("pz.gate04.slot." + k) + ": " + _gate_word(k, str(input["put"].get(k, ""))), _sel == k,
-			func() -> void: select_slot(k))))
+		var b := _small(_wrap_btn(Game.t("pz.gate04.slot." + k) + ": " + _gate_word(k, str(input["put"].get(k, ""))), _sel == k,
+			func() -> void: select_slot(k)))
+		b.custom_minimum_size.y = UiKit.TAP
+		g.add_child(b)
+	side.add_child(g)
 	if _sel == "":
 		return
 	for c in gate_pool(_sel):
 		var id := str(c)
 		side.add_child(_small(_wrap_btn(_gate_word(_sel, id), false, func() -> void: put_chip(id))))
+
+
+## QA r2: the buttons already in the column (here «Приложить») at least 96 px high (48 dp).
+func _tall_buttons() -> void:
+	for c in side.get_children():
+		if c is Button:
+			c.custom_minimum_size.y = maxf(c.custom_minimum_size.y, UiKit.TAP)
 
 
 ## QA r1 К-2: a long card name wraps inside the button (Zone10 _wrap_btn) in smaller type instead of pushing it past
