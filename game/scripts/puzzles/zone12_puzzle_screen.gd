@@ -34,6 +34,8 @@ const STONE12 := Color(0.5, 0.47, 0.42)
 const BELL_COL := {"red": Color(0.66, 0.2, 0.16), "yellow": Color(0.85, 0.69, 0.25), "green": Color(0.29, 0.48, 0.23),
 	"blue": Color(0.23, 0.35, 0.6), "white": Color(0.91, 0.89, 0.85)}
 
+var plate_font := 0                  # MECH-05 hard: the «лестница» mark's font size as drawn (smoke12: ≥ 24 px)
+var plate_rect := Rect2()            # MECH-05 hard: the wiring plate as drawn (smoke12: inside the board)
 var _sock := 0                       # quiet_wall: the socket being written
 var _touched := {}                   # easy: the discs / couplings the player has set (QA Н-1: no ✓ before a touch)
 
@@ -758,12 +760,16 @@ func _draw_mech_bells() -> void:
 			var q := _bell_at(c, r, Zone12Puzzles.bell_of(Game.data, level(), i + 1))
 			board.draw_line(Vector2(40.0 + w * (i + 0.5), hy), q, IRON.lightened(0.25), 2.0)
 	else:
-		var box := Rect2(Vector2(30, hy - 130), Vector2(board.size.x - 60, 120))
+		# the director after QA r2: the plate large on the casing's right end (its mark ≥ 24 px), the whole free right part
+		#   of the board (on hard no tune is beside); the casing runs from the handles' side to it
+		var pr := minf((board.size.y - 34.0 - (board.size.y - hy) - 24.0) / 2.9, board.size.x * 0.4 / 3.2)
+		var pc := Vector2(board.size.x - 24.0 - pr * 1.6, hy - 10.0 - pr * 1.45)
+		var box := Rect2(Vector2(30, hy - 130), Vector2(pc.x - pr * 1.6 - 30.0, 120))
 		for p in 5:                                    # the wires from the bells down into the casing (not followable)
 			var q := _bell_at(c, r, p)
 			board.draw_line(q, Vector2(q.x, box.position.y), IRON.lightened(0.25), 2.0)
 		board.draw_rect(box, Color(0.12, 0.1, 0.08))
-		_wiring_plate(Vector2(board.size.x * 0.8, box.position.y + box.size.y * 0.5), box.size.y * 0.34)
+		_wiring_plate(pc, pr)
 	for i in 5:
 		var x := 40.0 + w * (i + 0.5)
 		board.draw_rect(Rect2(Vector2(x - 14, hy), Vector2(28, 60)), Color(0.45, 0.35, 0.25))
@@ -797,31 +803,35 @@ func _bell_at(c: Vector2, r: float, p: int) -> Vector2:
 ## The brass wiring plate on the casing (hard): five points on a circle, the «лестница» mark (the stair glyph) at the
 ## top over point 0, the points clockwise; from point (k + shift) mod 5 a line down to the tick of handle k + 1.
 func _wiring_plate(c: Vector2, r: float) -> void:
-	board.draw_rect(Rect2(c - Vector2(r * 1.6, r * 1.45), Vector2(r * 3.2, r * 2.9)), BRASS.darkened(0.2))
+	plate_rect = Rect2(c - Vector2(r * 1.6, r * 1.45), Vector2(r * 3.2, r * 2.9))
+	board.draw_rect(plate_rect, BRASS.darkened(0.2))
+	board.draw_rect(plate_rect, IRON, false, 3.0)
 	# the point over the stair (ring position 0) is marked with the word, punched in the brass ([LOC-IMG]: RU «лестница»,
 	#   EN «stairs» — the same word as in DLG-MECH-051-H)
 	# QA r2 Н-r2-3: a small label beside the point with a short leader to it — a mark of that point, not a heading
-	#   (up-left of the point, inside the plate: the font shrinks until the word fits between the plate's edge and the point)
+	#   (up-left of the point, inside the plate; the director: never under 24 px — the plate is sized for it)
 	var word := Game.t("pz.mech05.plate.stair")
 	var pt := c + Vector2(0, -r * 0.7)
-	var room := r * 1.6 - 14.0
-	var fs := TXT - 16
-	while fs > 9 and _font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+	var room := r * 1.6 - 18.0
+	var fs := TXT - 6
+	while fs > 24 and _font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
 		fs -= 1
+	plate_font = fs
 	var ww := _font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	var at := pt + Vector2(-10, -r * 0.42)
-	board.draw_line(pt + Vector2(-4, -4), at + Vector2(0, 3), UiKit.INK, 1.5)
+	var at := pt + Vector2(-14, -r * 0.4)
+	board.draw_line(pt + Vector2(-6, -6), at + Vector2(0, 4), UiKit.INK, 2.5)
 	_txt(at + Vector2(-ww, 0), word, fs, UiKit.INK)
+	var nfs := TXT - 8
 	var ticks: Array[Vector2] = []
 	for k in 5:
 		ticks.append(c + Vector2(-r * 1.3 + k * r * 0.65, r * 1.3))
-		_txt(ticks[k] + Vector2(-5, -2), str(k + 1), TXT - 14, UiKit.INK)
+		_txt(ticks[k] + Vector2(-7, -2), str(k + 1), nfs, UiKit.INK)
 	for p in 5:
-		board.draw_circle(c + Vector2.from_angle(deg_to_rad(-90.0 + p * 72.0)) * r * 0.7, 5, UiKit.INK)
+		board.draw_circle(c + Vector2.from_angle(deg_to_rad(-90.0 + p * 72.0)) * r * 0.7, 8, UiKit.INK)
 	for k in 5:
 		var p := Zone12Puzzles.bell_of(Game.data, level(), k + 1)
 		var q := c + Vector2.from_angle(deg_to_rad(-90.0 + p * 72.0)) * r * 0.7
-		board.draw_line(q, ticks[k] - Vector2(0, 16), UiKit.INK, 1.5)
+		board.draw_line(q, ticks[k] - Vector2(0, nfs), UiKit.INK, 2.5)
 
 
 ## The stair mark: three steps (the bell over the stair in the ring; the «лестница» mark on the plate).

@@ -501,6 +501,12 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	await _shot(pz + "_open")
 	if pz in SOURCED:
 		await _sources(scr, pz)
+	if pz == "PZ-MECH-05" and _lvl == "hard":
+		scr.board.queue_redraw()                      # the director after QA r2: the plate's mark readable on a phone
+		await _frames(3)
+		var br := Rect2(Vector2.ZERO, scr.board.size)
+		_expect(scr.plate_font >= 24 and br.encloses(scr.plate_rect),
+			"PZ-MECH-05 hard: the «лестница» mark %d px (≥ 24), the plate %s inside the board %s" % [scr.plate_font, scr.plate_rect, br])
 	if pz == "PZ-MECH-04" and scr.src_shown("DOC-CLIP-001"):
 		var ct: String = scr.clip_text()                # QA r2 С-3: the cutting itself beside the clock, its time filled
 		_expect(not ct.contains("{") and ct.length() > 60, "PZ-MECH-04 %s: the cutting's text beside it «%s»" % [_lvl, ct.left(50)])
