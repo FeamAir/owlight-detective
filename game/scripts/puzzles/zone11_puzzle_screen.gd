@@ -464,10 +464,16 @@ func _side_fork_marks() -> void:
 	for t in input["turns"]:
 		words.append(TURN_SIGN.get(str(t), "?"))
 	side.add_child(_row_label("%s  %s" % [Game.t("pz.title.PZ-PASS-02"), " ".join(words)], TXT - 4, UiKit.LAMP))
-	side.add_child(_row([_btn(TURN_SIGN["L"], false, func() -> void: put_turn("L"), 110),
+	var row := _row([_btn(TURN_SIGN["L"], false, func() -> void: put_turn("L"), 110),
 		_btn(TURN_SIGN["S"], false, func() -> void: put_turn("S"), 110),
 		_btn(TURN_SIGN["R"], false, func() -> void: put_turn("R"), 110),
-		_btn("⌫", false, undo_turn, 100)]))
+		_btn("⌫", false, undo_turn, 100)])
+	for b in row.get_children():
+		if b is Button:
+			b.custom_minimum_size.y = UiKit.TAP
+	side.add_child(row)
+	# QA r2 Н-5: Clara's two thoughts at the forks fit under the buttons without scrolling (normal: with «Приложить»)
+	info_label.add_theme_font_size_override("font_size", TXT - 8)
 
 
 ## The plan on the left, the frame of the fork reached on the right — side by side, never over each other (QA r1 К-1).
@@ -793,7 +799,7 @@ func _side_gate_tape() -> void:
 	_attach_button()
 	for s in GATE_SLOTS:
 		var k: String = s
-		side.add_child(_small(_wrap_btn(("%s: " % k.to_upper()) + _gate_word(k, str(input["put"].get(k, ""))), _sel == k,
+		side.add_child(_small(_wrap_btn(Game.t("pz.gate04.slot." + k) + ": " + _gate_word(k, str(input["put"].get(k, ""))), _sel == k,
 			func() -> void: select_slot(k))))
 	if _sel == "":
 		return

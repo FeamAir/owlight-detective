@@ -13,6 +13,10 @@ strings:
   pz.gate04.s2:           { ru: "А вернувшись последним — не раньше {gap}.", en: "And coming back on the last one — no earlier than {gap}." }
   pz.gate04.s3:           { ru: "Калиткой к воде в ту ночь не ходили: {gap}.", en: "Nobody used the water gate that night: {gap}." }
   pz.gate04.concl.title:  { ru: "Значит:", en: "So:" }
+  pz.gate04.slot.s1:      { ru: "Уехал вечерним", en: "Left on the evening bus" }
+  pz.gate04.slot.s2:      { ru: "Вернулся последним", en: "Back on the last bus" }
+  pz.gate04.slot.s3:      { ru: "Калитка", en: "The water gate" }
+  pz.gate04.slot.concl:   { ru: "Вывод", en: "Conclusion" }
   pz.gate04.concl.A:      { ru: "Ворота его не выпускали и не впускали. Феликс не уезжал.", en: "The gate neither let him out nor let him in. Felix never left." }
   pz.gate04.concl.B:      { ru: "Отметка в {gate_night} — это его возвращение.", en: "The mark at {gate_night} is his return." }
   pz.gate04.concl.C:      { ru: "Уехал и вернулся через калитку к воде.", en: "He left and came back by the water gate." }

@@ -228,6 +228,10 @@
 | pz.gate04.s2 | слот 2 | А вернувшись последним — не раньше {gap}. | And coming back on the last one — no earlier than {gap}. | фишка времени |
 | pz.gate04.s3 | слот 3 | Калиткой к воде в ту ночь не ходили: {gap}. | Nobody used the water gate that night: {gap}. | карточка |
 | pz.gate04.concl.title | вывод | Значит: | So: | |
+| pz.gate04.slot.s1 | кнопка ячейки 1 (QA r2 Н-4) | Уехал вечерним | Left on the evening bus | перед «: {выбранное}» |
+| pz.gate04.slot.s2 | кнопка ячейки 2 | Вернулся последним | Back on the last bus | |
+| pz.gate04.slot.s3 | кнопка ячейки 3 | Калитка | The water gate | |
+| pz.gate04.slot.concl | кнопка вывода | Вывод | Conclusion | |
 | pz.gate04.concl.A | вывод A, верный | Ворота его не выпускали и не впускали. Феликс не уезжал. | The gate neither let him out nor let him in. Felix never left. | |
 | pz.gate04.concl.B | вывод B | Отметка в {gate_night} — это его возвращение. | The mark at {gate_night} is his return. | раньше последнего автобуса |
 | pz.gate04.concl.C | вывод C | Уехал и вернулся через калитку к воде. | He left and came back by the water gate. | слот 3 |

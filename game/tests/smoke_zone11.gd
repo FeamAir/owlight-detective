@@ -247,6 +247,11 @@ func _tap_board(scr: Node, pos: Vector2) -> void:
 ## Rule 29 (decision 73; QA r1 В-3): the sources beside SEC-02, STUDY-05 and MUS-02 — easy at once; normal: only
 ## after «Приложить», the picker offers the matching ones; hard: everything found, a wrong pick — «Не то».
 func _sources(scr: Node, pz: String) -> void:
+	if pz == "PZ-PASS-02":
+		await _frames(2)
+		var col: Control = scr.side.get_parent().get_parent()
+		_expect(scr.side.get_combined_minimum_size().y <= col.size.y + 1.0,
+			"PASS-02 %s: the right column fits without scrolling (%d > %d, QA r2 Н-5)" % [_lvl, scr.side.get_combined_minimum_size().y, col.size.y])
 	var srcs: Array = scr.src_keys().filter(func(k: String) -> bool: return scr.src_owned(k) != "")
 	if _lvl == "easy":
 		_expect(srcs.all(func(id: String) -> bool: return scr.src_shown(id)) and not scr.src_attach_offered(),
