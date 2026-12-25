@@ -405,7 +405,7 @@
 | room.tower_landing | подпись, карта | Нижняя площадка башни | The tower's lower landing | |
 | room.quiet | подпись, карта | Тихая камера | The Silent Chamber | |
 | room.mech | подпись, карта | Комната механизма | The mechanism room | |
-| vp.cu_tower_landing | кадр-узел | Башня: нижняя площадка | Tower: lower landing | |
+| vp.VP-TOW-LANDING | точка, панорама площадки | Башня: нижняя площадка | Tower: lower landing | вместо `vp.cu_tower_landing` (кадра больше нет) |
 | vp.VP-QUIET-1 | точка | Тихая камера | The Silent Chamber | |
 | vp.VP-MECH-1 | точка | Комната механизма | The mechanism room | |
 | exit.to_quiet | переход | В камеру | Into the chamber | |
