@@ -12,6 +12,7 @@ extends SceneTree
 ## Puzzles whose solve card has no reaction — none.
 const NO_REACTION: Array = []
 ## Rule 29 / C.4: the screens with sources beside them (easy at once, normal «Приложить», hard a pick of everything).
+const WIDE := ["PZ-QUIET-01", "PZ-MECH-01", "PZ-MECH-03"]   # the long side lists (QA Н-7)
 const SOURCED := ["PZ-QUIET-01", "PZ-QUIET-02", "PZ-MECH-04", "PZ-MECH-03", "PZ-MECH-05"]
 ## QA zone12-blockout-r1 С-3, С-5: these sources are in hand at the zone's start — the smoke must go through them
 const MUST_SOURCE := ["PZ-MECH-04", "PZ-MECH-05"]
@@ -221,6 +222,24 @@ func _layout(scr: Node, pz: String) -> void:
 		_expect(vr.grow(1).encloses(scr._action.get_global_rect()), "%s: the check button inside the screen" % pz)
 	for lb: Node in (scr.side as Node).find_children("*", "Label", true, false):
 		_expect(not (lb as Label).text.contains("{") and not (lb as Label).text.contains("[pz."), "%s: label filled «%s»" % [pz, (lb as Label).text.left(60)])
+
+
+## QA Н-7 + the director (48 dp): on the long-list screens every side button ≥ 96 × 96 px and the column in view
+## without scrolling (hard: QUIET-01 «Приложить» + 4 discs, MECH-01 7 couplings + 7 wheels, MECH-03 6 controls).
+func _column_fits(scr: Node, pz: String) -> void:
+	await _frames(3)
+	var n: Node = scr.side.get_parent()
+	while n != null and not (n is ScrollContainer):
+		n = n.get_parent()
+	if n == null:
+		return
+	var sc := n as Control
+	_expect(scr.side.get_combined_minimum_size().y <= sc.size.y + 1.0, "%s %s: the column fits without scrolling (%.0f of %.0f px)"
+		% [pz, _lvl, scr.side.get_combined_minimum_size().y, sc.size.y])
+	for b: Node in (scr.side as Node).find_children("*", "Button", true, false):
+		var r := (b as Control).get_global_rect()
+		_expect(r.size.x >= 96.0 and r.size.y >= 96.0, "%s %s: «%s» %.0f × %.0f px (≥ 96)" % [pz, _lvl, (b as Button).text, r.size.x, r.size.y])
+		_expect(sc.get_global_rect().grow(1).encloses(r), "%s %s: «%s» in view" % [pz, _lvl, (b as Button).text])
 
 
 func _tap_board(scr: Node, pos: Vector2) -> void:
@@ -477,6 +496,8 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	if scr == null:
 		return
 	await _layout(scr, pz)
+	if pz in WIDE:
+		await _column_fits(scr, pz)
 	await _shot(pz + "_open")
 	if pz in SOURCED:
 		await _sources(scr, pz)

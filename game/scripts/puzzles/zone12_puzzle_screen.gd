@@ -42,11 +42,38 @@ func sources_table() -> Dictionary:
 	return SOURCES12
 
 
-## A side-list button a little lower than the 88 of the screens (QA Н-7: the lists of normal / hard fit in view).
+## QA Н-7 + the director's 48 dp: on the screens with long side lists (QUIET-01, MECH-01, MECH-03) the board is
+## narrower and the column wider (zone 10's _rack_layout, from under the title), every button at least 96 × 96 px.
 func _sbtn(text: String, on: bool, cb: Callable, w: float = 0.0) -> Button:
-	var b := _btn(text, on, cb, w)
-	b.custom_minimum_size.y = 66
+	var b := _btn(text, on, cb, maxf(w, UiKit.TAP))
+	b.custom_minimum_size.y = UiKit.TAP
 	return b
+
+
+## A grid cell of a fixed width: the text a little smaller and never wider than the cell (four in the column's row).
+func _cell_btn(b: Button) -> Button:
+	b.add_theme_font_size_override("font_size", TXT - 6)
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	return b
+
+
+func _wide_column() -> void:
+	_rack_layout(96.0)
+	side.add_theme_constant_override("separation", 6)
+	if src_attach_offered():
+		side.add_child(_sbtn(Game.t("pz.attach"), false, _src_picker, 300))
+
+
+## Buttons in rows of `per` (a grid: the cells line up).
+func _grid(items: Array, per: int) -> void:
+	var g := GridContainer.new()
+	g.columns = per
+	g.add_theme_constant_override("h_separation", 6)
+	g.add_theme_constant_override("v_separation", 6)
+	for it in items:
+		g.add_child(it)
+	side.add_child(g)
 
 
 func _bg_name() -> String:
@@ -227,13 +254,17 @@ func disc_clicked(i: int) -> bool:
 
 
 func _side_quiet_door() -> void:
-	_attach_button()
+	_wide_column()
 	var names := ["▲", "▶", "▼", "◀"]                  # P1 beak, P2 right, P3 tail, P4 left
+	var cells: Array = []
 	for i in 4:
 		var ii: int = i
-		side.add_child(_row([_row_label("%s %s%s" % [names[i], _sign_name(str(input["discs"][i])), "  ✓" if disc_clicked(i) else ""]),
-			_sbtn("◀", false, func() -> void: turn_disc(ii, -1), 90),
-			_sbtn("▶", false, func() -> void: turn_disc(ii, 1), 90)]))
+		var cell := _row([_row_label("%s %s%s" % [names[i], _sign_name(str(input["discs"][i])), " ✓" if disc_clicked(i) else ""], TXT - 4),
+			_sbtn("◀", false, func() -> void: turn_disc(ii, -1)),
+			_sbtn("▶", false, func() -> void: turn_disc(ii, 1))])
+		cell.custom_minimum_size.x = 370
+		cells.append(cell)
+	_grid(cells, 2)
 
 
 func _draw_quiet_door() -> void:
@@ -378,28 +409,21 @@ func coupling_clicked(i: int) -> bool:
 
 
 func _side_mech_frame() -> void:
-	# QA Н-7: two couplings a row, the tray four wheels a row, the buttons a little lower — all in view on hard
+	# QA Н-7: three couplings a row, the tray in one row — all in view on hard (7 + 7)
+	_wide_column()
 	var c: Array = input["couplings"]
 	var row: Array = []
 	for i in c.size():
 		var ii: int = i
 		var word := Game.t("pz.mech01.direct" if str(c[i]) == "D" else "pz.mech01.gear")
 		row.append(_sbtn("%d. %s%s" % [i + 1, word, " ✓" if coupling_clicked(i) else ""], false,
-			func() -> void: toggle_coupling(ii), 207))
-		if row.size() == 2:
-			side.add_child(_row(row))
-			row = []
-	if not row.is_empty():
-		side.add_child(_row(row))
+			func() -> void: toggle_coupling(ii), 246))
+	_grid(row, 3)
 	var tray: Array = []
 	for z in _v.get("tray", []):
 		var zz := int(z)
-		tray.append(_sbtn(str(zz), int(input["wheel"]) == zz, func() -> void: pick_wheel(zz), 100))
-		if tray.size() == 4:
-			side.add_child(_row(tray))
-			tray = []
-	if not tray.is_empty():
-		side.add_child(_row(tray))
+		tray.append(_sbtn(str(zz), int(input["wheel"]) == zz, func() -> void: pick_wheel(zz)))
+	_grid(tray, maxi(tray.size(), 1))
 
 
 func _draw_mech_frame() -> void:
@@ -544,7 +568,7 @@ func reset_panel() -> void:
 
 
 func _side_mech_panel() -> void:
-	_attach_button()
+	_wide_column()
 	var p := panel_p()
 	var st: Dictionary = input["state"]
 	var row: Array = []
@@ -555,13 +579,9 @@ func _side_mech_panel() -> void:
 			lab = "%s %s" % [_sign_name(ss), ACT_SIGN.get(str(p["levers"][ss]), "") if int(st[ss]) == 1 else "·"]
 		else:
 			lab = "%s %d" % [_sign_name(ss), int(st[ss])]
-		row.append(_sbtn(lab, false, func() -> void: move_control(ss), 138))
-		if row.size() == 3:
-			side.add_child(_row(row))
-			row = []
-	if not row.is_empty():
-		side.add_child(_row(row))
-	side.add_child(_sbtn(Game.t("pz.mech03.reset"), false, reset_panel, 300))
+		row.append(_cell_btn(_sbtn(lab, false, func() -> void: move_control(ss), 186)))
+	row.append(_cell_btn(_sbtn(Game.t("pz.mech03.reset"), false, reset_panel, 186)))   # in the grid: two rows on hard
+	_grid(row, 4)
 
 
 func _draw_mech_panel() -> void:
