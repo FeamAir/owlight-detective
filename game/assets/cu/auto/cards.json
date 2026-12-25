@@ -29,7 +29,7 @@
  },
  "HS-BOUD-VERDOOR": {
   "pano": "pan_boud_1_eve",
-  "pano_sha1": "98323305284b5b38fb4f3c14a0626db6884092e9",
+  "pano_sha1": "9a2afd6cf6593cd9551b922a8819139ba61d1b0b",
   "spec": {
    "h": 960,
    "pitch": -7.3,
@@ -253,7 +253,7 @@
  },
  "HS-NURS-P29": {
   "pano": "pan_nurs_1_lantern",
-  "pano_sha1": "d3d8fa251b3005db86a48e5ff020af85463dc6b0",
+  "pano_sha1": "268f643a9fdc33b246434ce49320adfe22ccddc4",
   "spec": {
    "h": 960,
    "pitch": -8.3,
@@ -267,7 +267,7 @@
  },
  "HS-NURS-TOWER": {
   "pano": "pan_nurs_1_lantern",
-  "pano_sha1": "d3d8fa251b3005db86a48e5ff020af85463dc6b0",
+  "pano_sha1": "268f643a9fdc33b246434ce49320adfe22ccddc4",
   "spec": {
    "h": 960,
    "pitch": -6.8,

@@ -53,7 +53,7 @@ func _ready() -> void:
 	_voice.finished.connect(_on_voice_finished)
 	add_child(_voice)
 	var game := _game()
-	if game:
+	if game and game.get("data") != null:   # Game without its data (it failed to load): silent, no errors of our own
 		map = SoundMap.new(game.data.raw.get("audio", {}))
 		game.game_event.connect(on_game_event)
 		game.hint_ready.connect(func() -> void: play("thought_ready"))

@@ -12,6 +12,8 @@ extends PuzzleScreen
 const BG := {"door_oil": "cu_liv_orangery", "torn_notes": "cu_cons_palm", "dose_journal": "cu_doc_desk",
 	"balance_lock": "cu_doc_kit", "cuckoo": "cu_gal_cuckoo", "valves": "cu_cons_pipes", "maze_plan": "cu_gard_plan",
 	"scales": "cu_doc_scales", "board": ""}
+## The board of another zone over its own painted close-up (QA zone 8 paint r1 С-6: SEC-03 by the office telephone).
+const BG_PZ := {"PZ-SEC-03": "cu_sec_phone"}
 const TITLE := {"door_oil": "goal.s14", "torn_notes": "pz.cons02.assemble", "dose_journal": "doc.cord.journal.title",
 	"balance_lock": "doc.kit.table.title", "cuckoo": "pz.gal02.hang", "valves": "cons.pipes.title",
 	"maze_plan": "doc.maze.plan.title", "scales": "pz.gal02.take", "board": "pz.case02.report.title"}
@@ -41,8 +43,9 @@ func _build() -> void:
 	add_child(UiKit.dim_layer(0.9))
 	var bg := TextureRect.new()
 	UiKit.full_rect(bg)
-	if str(BG.get(mode, "")) != "":
-		bg.texture = Game.data.texture("cu", str(BG[mode]))
+	var bgn := str(BG_PZ.get(pz, BG.get(mode, "")))
+	if bgn != "":
+		bg.texture = Game.data.texture("cu", bgn)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.modulate = Color(0.3, 0.3, 0.3)

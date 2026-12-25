@@ -192,20 +192,23 @@ documents:
       builder: ida_gearcards }           # С: опись Иды — числа низа чертежа привода (WORK-04); каркас — пиктограммы
   # --- зона 8 (slice-08-spec v0.2, 8.2; тексты 6). Класс C (календарь, копирка, расписание, памятка) — на каркасе
   #   текстом из values (builder: Zone8.doc_text), картинка по языку — роспись ([LOC-IMG]).
+  #   backdrop — расписанный крупный план за листом, приглушённый, со слоями (QA zone8-paint-r1 С-6).
   - { id: DOC-SEC-CALENDAR, text: doc.sec.calendar.title, title: doc.sec.calendar.title, from: HS-SEC-DESK,
-      builder: sec_calendar }            # сетка октября 1931 с понедельника; отметки по уровню (SEC-02)
-  - { id: DOC-SEC-DIARY,    text: doc.sec.diary.memo,     title: doc.sec.diary.title,    from: HS-SEC-DESK }
+      builder: sec_calendar, backdrop: cu_sec_desk }            # сетка октября 1931 с понедельника; отметки по уровню (SEC-02)
+  - { id: DOC-SEC-DIARY,    text: doc.sec.diary.memo,     title: doc.sec.diary.title,    from: HS-SEC-DESK,
+      backdrop: cu_sec_desk }
   - { id: DOC-SEC-SCHEDULE, text: doc.sec.schedule.title, title: doc.sec.schedule.title, from: HS-SEC-SCHEDULE,
-      builder: sec_schedule }            # строки — в порядке PZ-SEC-02.<lvl>.schedule
+      builder: sec_schedule, backdrop: cu_sec_schedule }            # строки — в порядке PZ-SEC-02.<lvl>.schedule
   - { id: DOC-SEC-CARBON,   text: doc.sec.carbon.a,       title: doc.sec.carbon.title,   from: PZ-SEC-01,
-      builder: sec_carbon }              # прочитанные тексты копирки по уровню (A + пометка; B; C на С)
+      builder: sec_carbon, backdrop: cu_sec_carbon }              # прочитанные тексты копирки по уровню (A + пометка; B; C на С)
   - { id: DOC-SEC-GRIMM-1,  text: doc.sec.grimm.1,        title: doc.sec.grimm.title,    from: PZ-SEC-02 }
   - { id: DOC-SEC-GRIMM-2,  text: doc.sec.grimm.2,        title: doc.sec.grimm.title,    from: PZ-SEC-02 }
   - { id: DOC-SEC-GRIMM-3,  text: doc.sec.grimm.3,        title: doc.sec.grimm.title,    from: PZ-SEC-02 }
   - { id: DOC-LIB-HANDBOOK, text: doc.lib.handbook.title, title: doc.lib.handbook.title, from: HS-LIB-LECTERN,
       builder: lib_handbook }            # отметки по уровню (Л 3, Н 6, С 8) + часы приёма из values
   - { id: DOC-MUS-PLATE,    text: doc.mus.plate,          title: doc.mus.plate.title,    from: HS-MUS-BOXES,
-      builder: mus_boxes }               # табличка + донца шкатулок (фразы — значки нот, класс A)
+      builder: mus_boxes, backdrop: cu_mus_boxes,
+      picture_by_level: { normal: cu_mus_box_bottom, hard: cu_mus_box_bottom } }   # шкатулка совы — где сова есть               # табличка + донца шкатулок (фразы — значки нот, класс A)
   # --- зона 9 (slice-09-spec v0.2, 8.2; тексты 6). Роза и рисунок — класс A (рисует движок из values, Zone9.doc_text);
   #   договор и перечень — по уровню (doc.boud.contract*, doc.boud.list*; Гримм — только здесь, тексты 14)
   - { id: DOC-NURS-FRIEZE,     text: doc.nurs.frieze.title,   title: doc.nurs.frieze.title,   from: HS-NURS-FRIEZE,

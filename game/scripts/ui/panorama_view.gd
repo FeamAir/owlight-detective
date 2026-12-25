@@ -593,6 +593,11 @@ func _draw_world() -> void:
 			var sd := screen_pos(dc["yaw"], dc["pitch"])
 			if sd["visible"]:
 				_draw_drawer(sd["pos"], float(dc["size_deg"]) * ppd * scale_at(dc["yaw"], dc["pitch"]))
+		if dc.get("kind", "sign") == "value8":     # zone 8: rings, hammers, boxes by values (ValueLayers8)
+			var sv := screen_pos(dc["yaw"], dc["pitch"])
+			if sv["visible"]:
+				ValueLayers8.draw_decal(_world, dc, sv["pos"], float(dc["size_deg"]) * ppd * scale_at(dc["yaw"], dc["pitch"]), get_texture())
+			continue
 		if dc.get("kind", "sign") != "wallclock":
 			continue
 		if screen_pos(dc["yaw"], dc["pitch"])["visible"]:

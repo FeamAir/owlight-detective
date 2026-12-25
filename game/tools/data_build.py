@@ -683,6 +683,14 @@ def check_references(d: dict, rep: Report) -> None:
             for lvl in LEVELS:
                 check_string(d, rep, f"{doc['text_by_level']}.{lvl}", f"document {ident}")
         check_line(d, rep, doc.get("line"), f"document {ident}")
+        # QA zone 8 paint r1 С-6: the painted close-up behind the paper / above the text must be there
+        pics = [doc.get("backdrop")] + list((doc.get("picture_by_level") or {}).values())
+        for lvl in (doc.get("picture_by_level") or {}):
+            if lvl not in LEVELS:
+                rep.err(f"document {ident}: picture_by_level {lvl!r} is not a level")
+        for pic in pics:
+            if pic is not None and not (GAME_DIR / "assets" / "cu" / f"{pic}.jpg").exists():
+                rep.err(f"document {ident}: close-up {pic} not in assets/cu")
     for gid, g in d["goals"].items():
         check_condition_flag(d, rep, g["opens_on"], f"goal {gid}")
         check_condition_flag(d, rep, g["closes_on"], f"goal {gid}")

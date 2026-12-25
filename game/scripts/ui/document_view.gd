@@ -115,8 +115,24 @@ static func doc_text(id: String) -> String:
 	return out.replace("[знак]", "⧈").replace("[mark]", "⧈")
 
 
+## The painted close-up behind a document's paper, dimmed, with its layers (notebook.yaml `backdrop`; QA zone 8 paint
+## r1 С-6: the calendar over the desk, the schedule over its frame, the plate over the glass case of the level).
+static func backdrop_of(id: String) -> String:
+	return str(Game.data.document(id).get("backdrop", "")) if id != "" else ""
+
+
+## The close-up above the text by level (notebook.yaml `picture_by_level`; zone 8: the owl's box, where there is one).
+static func picture_of(id: String, lvl: String) -> String:
+	return str(Game.data.document(id).get("picture_by_level", {}).get(lvl, "")) if id != "" else ""
+
+
 func _ready() -> void:
 	add_child(UiKit.dim_layer(0.75))
+	var bd := backdrop_of(doc_id)
+	if bd != "" and Game.data.texture("cu", bd) != null:
+		add_child(CloseupLayers.backdrop(bd, 0.35))
+	if picture == "":
+		picture = picture_of(doc_id, Game.state.difficulty if Game.state else "hard")
 	if doc_id == "DOC-TICKET":
 		# v1.4: the ticket is drawn by code (TicketView), fields by level from the values
 		var tv := TicketView.new().setup(Game.state.difficulty)

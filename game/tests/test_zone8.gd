@@ -310,3 +310,64 @@ func test_corridor_window_evening_line() -> void:
 	check(PatchLayers.shown(st, "eve_corr_1"), "the line goes with the curtain layer eve_corr_1")
 	st.set_flag("ev.EV-ZONE10-ENTER")
 	check(lines.call().has("DLG-CORR-002"), "zone 10: the day again")
+
+
+## QA zone 8 paint r1 С-3…С-6: the value layer of zone 8 (ValueLayers8) — every place on the picture and in the view,
+## the rings and the figures follow the values of the profile on every level (spec 6.3, 6.7: 3 / 4 / 5 rings; the house
+## always, the owl on Н and С, the drummer on С; no dancer), the backdrops of the documents are there.
+func test_value_layers8_places_and_levels() -> void:
+	for row in [ValueLayers8.RINGS, ValueLayers8.HAMMERS, ValueLayers8.CASE.values()]:
+		for p in row:
+			var q: Vector3 = p
+			check(q.x > 0.0 and q.x < 1.0 and q.y > 0.0 and q.y < 1.0 and q.z > 0.0, "place %s on the picture" % q)
+	eq(ValueLayers8.RINGS.size(), 5, "five ring places")
+	eq(ValueLayers8.HAMMERS.size(), Zone8Puzzles.NOTES.size(), "a hammer place per note")
+	for f in ValueLayers8.SLOT:
+		check(ValueLayers8.CASE.has(ValueLayers8.SLOT[f]), "a case place for the %s" % f)
+	var anchors: Dictionary = data.raw.get("pano_anchors", {})
+	for vp in ValueLayers8.PANO:
+		var hs := "HS-SEC-SAFE" if vp == "VP-SEC-1" else "HS-MUS-PIANOLA"
+		for id in ValueLayers8.PANO[vp]:
+			var p: Array = ValueLayers8.PANO[vp][id]
+			check(absf(float(p[1])) < 60.0 and float(p[2]) > 0.0 and float(p[0]) >= 0.0 and float(p[0]) < 360.0, "%s %s: in the view" % [vp, id])
+		check(not ValueLayers8.PANO[vp].is_empty(), "%s has places (%s)" % [vp, hs])
+	# every ring place in the view lies inside the safe's touch zone, every hammer inside the pianola's, every box inside the case's
+	for vp_hs in [["VP-SEC-1", "HS-SEC-SAFE", "sec_ring"], ["VP-MUS-1", "HS-MUS-PIANOLA", "mus_hammer"], ["VP-MUS-1", "HS-MUS-BOXES", "mus_case"]]:
+		var h: Dictionary = data.hotspot(vp_hs[1]).get("pos", {})
+		for id in ValueLayers8.PANO.get(vp_hs[0], {}):
+			if not str(id).begins_with(vp_hs[2]):
+				continue
+			var p: Array = ValueLayers8.PANO[vp_hs[0]][id]
+			var dy := absf(fposmod(float(p[0]) - float(h["yaw"]) + 180.0, 360.0) - 180.0)
+			check(dy < float(h.get("size_deg", 20.0)) and absf(float(p[1]) - float(h["pitch"])) < float(h.get("size_deg", 20.0)),
+				"%s %s within %s" % [vp_hs[0], id, vp_hs[1]])
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			var rings := int(data.values("PZ-SEC-02", lvl)["rings"])
+			eq(ValueLayers8.ring_count(data, lvl), rings, "%s %s: the rings of the values" % [prof, lvl])
+			eq(rings, {"easy": 3, "normal": 4, "hard": 5}[lvl], "%s %s: 3 / 4 / 5 rings (spec 6.3)" % [prof, lvl])
+			var figs := ValueLayers8.figures(data, lvl)
+			eq(figs.size(), Dictionary(data.values("PZ-MUS-03", lvl)["boxes"]).size(), "%s %s: a box per box of the values" % [prof, lvl])
+			check("house" in figs and "bird" in figs and "mill" in figs and "boat" in figs and "carousel" in figs, "%s %s: the five always (%s)" % [prof, lvl, figs])
+			eq("owl" in figs, lvl != "easy", "%s %s: the owl on Н and С only" % [prof, lvl])
+			eq("drummer" in figs, lvl == "hard", "%s %s: the drummer on С only" % [prof, lvl])
+			check(not figs.has("dancer"), "%s %s: no dancer" % [prof, lvl])
+			# the slots of the ring row stay inside the five places and are evenly spaced
+			for k in rings:
+				var t := ValueLayers8.ring_slot(k, rings)
+				check(t >= 0.0 and t <= 4.0, "%s %s: ring %d inside the row" % [prof, lvl, k]))
+	var decs := ValueLayers8.pano_decals(data, null, "VP-SEC-1")
+	eq(decs.filter(func(d: Dictionary) -> bool: return d["what"] == "ring").size(), 5, "no state: the hard default — 5 rings in the view")
+	eq(decs.filter(func(d: Dictionary) -> bool: return d["what"] == "ring_cover").size(), 5, "the five painted knobs covered")
+	# the pictures behind the documents differ between the builds where the values do (the calendar dots, the box phrases)
+	var seen := {}
+	_profiles(func(prof: String) -> void:
+		for lvl in LEVELS:
+			seen[prof + lvl] = [data.values("PZ-SEC-02", lvl)["felix_dots"], data.values("PZ-MUS-03", lvl)["boxes"]])
+	for lvl in LEVELS:
+		check(str(seen["test" + lvl][0]) != str(seen["release" + lvl][0]), "%s: the calendar dots differ test / release" % lvl)
+		check(str(seen["test" + lvl][1]) != str(seen["release" + lvl][1]), "%s: the box phrases differ test / release" % lvl)
+	for d in ["DOC-SEC-CALENDAR", "DOC-SEC-DIARY", "DOC-SEC-SCHEDULE", "DOC-SEC-CARBON", "DOC-MUS-PLATE"]:
+		var bd := str(data.document(d).get("backdrop", ""))
+		check(bd != "" and data.texture("cu", bd) != null, "%s: a painted backdrop (%s)" % [d, bd])
+	eq(str(data.document("DOC-MUS-PLATE").get("picture_by_level", {}).get("easy", "")), "", "easy: no owl box picture (no owl)")

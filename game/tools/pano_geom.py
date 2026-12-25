@@ -261,6 +261,9 @@ def render(scene: str, face: int = 768, force: bool = False) -> Path:
     godot = os.environ.get("GODOT", "godot")
     cmd = [godot, "--path", str(GAME), "--rendering-driver", "opengl3", "-s", "res://art_src/render_qa_pass.gd", "--",
            f"--out={tmp}", f"--scene={SCENES[scene]['tscn']}", f"--face={face}", f"--far={SCENES[scene]['far']}"]
+    # the import first, under the same lock: a fresh checkout (a worktree) has no class cache yet, and without it every
+    # script with a class_name fails to parse — game.gd, then the audio autoload print SCRIPT ERRORs and the pass fails
+    cmd = ["bash", "-c", '"$0" --headless --path "$1" --import >/dev/null 2>&1; shift; exec "$@"', godot, str(GAME)] + cmd
     if not os.environ.get("DISPLAY"):
         cmd = ["xvfb-run", "-a"] + cmd
     if not os.environ.get("OWLIGHT_LOCK_HELD"):

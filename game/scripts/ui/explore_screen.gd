@@ -337,6 +337,7 @@ func _set_targets(vp_id: String) -> void:
 			decals.append({"kind": "sign", "sign": sign_id, "yaw": float(ov["yaw"]), "pitch": float(ov["pitch"]),
 				"size_deg": float(ov["size_deg"]) * float(ov.get("scale", 1.0)),
 				"style": str(style) if style != null else "standard"})
+	decals.append_array(ValueLayers8.pano_decals(Game.data, Game.state, vp_id))   # zone 8: by values (QA paint r1)
 	pano.decals = decals
 	pano.shimmer = Game.data.difficulty_profile(Game.state.difficulty).get("highlight") == "shimmer"
 	pano.show_debug = Game.debug_overlay_on()

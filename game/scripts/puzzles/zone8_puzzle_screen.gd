@@ -25,8 +25,33 @@ var _ring_sel := 0                      # safe_rings: the ring the turns act on
 var _pose_i := -1                       # midnight_card: the pose shown now (-1 — the wings folded)
 
 
+## The painted close-up behind the board, dimmed (as zones 5–7, 9; QA zone 8 paint r1 С-6), with its layers: the
+## patches of the state (the safe open, the crank, the cylinder, the drawer, the ring up) and the values of the level
+## (ValueLayers8: the rings of the safe, the hammers of the pianola) — CloseupLayers over it.
+const BG8 := {"midnight_card": "cu_midnight_reading", "carbon": "cu_sec_carbon", "safe_rings": "cu_sec_safe",
+	"phonograph": "cu_mus_phono", "cylinder_year": "cu_mus_phono", "pianola": "cu_mus_pianola"}
+
+var _layers: CloseupLayers
+
+
 func _bg_name() -> String:
-	return ""                            # the close-ups come with the painting (cu_midnight_reading, cu_sec_*, cu_mus_*)
+	return str(BG8.get(mode, ""))
+
+
+func _build() -> void:
+	super._build()
+	var tex := Game.data.texture("cu", _bg_name()) if _bg_name() != "" else null
+	for ch in get_children():
+		if tex != null and ch is TextureRect and (ch as TextureRect).texture == tex:
+			_layers = CloseupLayers.new().setup(_bg_name(), ch)
+			add_child(_layers)
+			move_child(_layers, ch.get_index() + 1)
+			break
+
+
+## The backdrop's layers (tests): null on a screen without a painted close-up.
+func backdrop_layers() -> CloseupLayers:
+	return _layers
 
 
 func _fresh() -> Dictionary:
@@ -109,6 +134,8 @@ func _refresh() -> void:
 		side.add_child(info_label)
 	board.queue_redraw()
 	_stage_ui()
+	if _layers:
+		_layers.refresh()                # a step changed the state (the crank put in, the cylinder on, the safe open)
 
 
 # ------------------------------------------------------------ check (all modes)
