@@ -8,7 +8,7 @@ from pathlib import Path
 
 LOG = Path(__file__).resolve().parents[4] / "docs" / "art" / "zone11-paint-log.md"
 MARK = "<!-- second artist fal rows -->"
-CEILING = 6.0  # zone 11, second artist (coordinator, 25.12)
+CEILING = 3.472  # zone 11, second artist: $0.472 of pass 1 + up to $3 for pass 2 (coordinator, 25.12)
 
 
 def my_rows(lines):

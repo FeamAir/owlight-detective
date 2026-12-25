@@ -27,6 +27,11 @@ def finish(out, B, L, xyz, M):
 
 
 def paint(name, X, Y, Z, N, B, hard):
+    """Through room_pass's packing (the footprint map, the class's pixels only)."""
+    return R.packed(_paint, name, X, Y, Z, N, B, hard)
+
+
+def _paint(name, X, Y, Z, N, B, hard):
     """The tower's lower landing is grey stone (blockout STONE): ashlar walls, worn stone floor; the rest as the
     passages."""
     if OBJ == "tower_landing" and name in ("wall", "ceil"):
@@ -35,10 +40,13 @@ def paint(name, X, Y, Z, N, B, hard):
         if name == "ceil":
             u, v = X, Z
         a, _ = T.bricks(u, v, (84, 90, 96), (62, 66, 70), w=0.55, h=0.28, m=0.014, seed=81, var=0.22)
+        st = R.M11.samp("stone", 300 + u * 900, 200 + v * 900, R._FP[0] * 900) / R.M11.tex("stone")[1]   # pass 2: the stone photograph's grain
+        a = a * st.mean(-1, keepdims=True) ** 1.3
         return a * (1 + 0.12 * T.fbm(u, v, 0.15, 4, 82))[..., None] * (1 - 0.3 * np.clip((Y - R.FP - 1.8) / 1.2, 0, 1))[..., None]
     if OBJ == "tower_landing" and name == "floor":
-        return T.flags(X, Z, (74, 80, 86), (46, 50, 54)) * 0.95
-    return R.paint(name, X, Y, Z, N, B, hard)
+        st = R.M11.samp("stone", X * 1200, Z * 1200, R._FP[0] * 1200) / R.M11.tex("stone")[1]
+        return T.flags(X, Z, (74, 80, 86), (46, 50, 54)) * 0.95 * st.mean(-1, keepdims=True) ** 0.8
+    return R._paint(name, X, Y, Z, N, B, hard)
 LREF = [1.0]
 
 

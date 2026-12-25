@@ -11,8 +11,14 @@ MEDS = {}
 LREF = [1.0]
 
 
+CAP = {"peristone": 0.8}                                  # the blockout's stone sill is lit far over the wall
+
+
 def shade(name, X, Y, Z, N, r):
-    return r * MEDS.get(name, LREF[0]) / LREF[0]
+    m = MEDS.get(name, LREF[0])
+    if name in CAP:
+        m = min(m, CAP[name] * LREF[0])
+    return r * m / LREF[0]
 
 
 def classify(g):

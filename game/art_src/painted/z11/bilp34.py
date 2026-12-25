@@ -4,7 +4,8 @@ second-from-west south panel of the billiard room's panelling has swung open on 
 blockout states and the painted room:
 - the opening: found row by row between the frame's posts (the kit's alpha misses it — the hollow behind is as dark
   as the closed panel in the blockout); filled with the dark of the passage behind, a faint warm edge of light on
-  the top treads of the flight at its foot (the room's light falling in);
+  the oak landing behind the panel (slice-11 4.1 v0.4: 0.6 m before the trap's head) at the room's floor, its boards
+  lit at the threshold and lost in the dark within (the room's light falling in);
 - the frame: the panel's cut edges — the painted panelling's oak, darker end grain, lit as the blockout;
 - the leaf: its back faces the room now — rough oak planks with a batten (as cu_bil_p34), its iron latch from the
   blockout; light and shade from the blockout leaf; set into its quad by a homography (boards run along it)."""
@@ -12,6 +13,7 @@ import sys, os
 import numpy as np, cv2
 from PIL import Image
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "z10")); import wtex as T
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tex11 as M11
 kit, out = sys.argv[1:3]
 d = f"{kit}/bil_p34_open_at_VP-BIL-1"
 rd = lambda f: np.asarray(Image.open(f"{d}/{f}").convert("RGB"), np.float32)
@@ -54,14 +56,15 @@ oak = np.median(P[ring], 0)
 ratio = np.median(P[ring].mean(1) / np.maximum(A[ring].mean(1), 1))      # painted / blockout light on the panelling
 
 o = P.copy()
-# opening: the passage's dark, warmer and a little lighter low down (the top treads in the room's light)
+# opening: the passage's dark; at its foot the landing's oak deck (floor level), lit at the threshold, boards running
+# in (their joints converge a little), lost in the dark ~0.6 m in, where the trap goes down
 t = (np.arange(H)[:, None] - oy0) / max(oy1 - oy0, 1)
-dark = np.array([16, 12, 9], np.float32)[None, None, :] * np.ones((H, W, 1), np.float32)
-tread = np.zeros((H, W), np.float32)
-for kk in range(4):                                     # the last treads' nosings, catching the light
-    yy = oy1 - 18 - kk * 26
-    tread += np.exp(-((np.arange(H)[:, None] - yy) / 2.2) ** 2) * (0.9 - 0.2 * kk) * np.ones((1, W))
-dark = dark + (np.clip(t - 0.55, 0, 1) * 30)[..., None] * np.array([1.0, 0.72, 0.48]) + tread[..., None] * np.array([34, 24, 15])
+dark = np.array([12, 9, 7], np.float32)[None, None, :] * np.ones((H, W, 1), np.float32)
+deck = np.clip((t - 0.86) / 0.14, 0, 1)                 # 0 at the deck's far edge, 1 at the threshold
+xs_ = np.arange(W)[None, :] * np.ones((H, 1)); cx = xs.mean()
+jt = np.abs(np.sin(((xs_ - cx) / (1 + 0.6 * (1 - deck)) / 9.0) * np.pi))
+board = (0.75 + 0.25 * np.clip(jt * 3, 0, 1)) * (t > 0.86)
+dark = dark + (deck ** 1.6 * board)[..., None] * np.array([40, 30, 20], np.float32)
 dark *= (1 + 0.08 * T.fbm(np.arange(W)[None, :] * np.ones((H, 1)) * 0.01, np.arange(H)[:, None] * np.ones((1, W)) * 0.01, 0.2, 3, 5))[..., None]
 o[opening] = dark[opening]
 
@@ -83,7 +86,7 @@ Hm = cv2.getPerspectiveTransform(src, np.float32([[0, 0], [1, 0], [1, 1], [0, 1]
 gx, gy = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
 uv = cv2.perspectiveTransform(np.stack([gx, gy], -1).reshape(-1, 1, 2), Hm).reshape(H, W, 2)
 u, v = uv[..., 0] * 0.42, uv[..., 1] * 2.0                # the panel ~0.42 m wide, ~2 m tall
-pl = T.planks(v, u, (40, 56, 76), 0.105, 31, 0.45)[..., ::-1]   # BGR → RGB; boards run up the leaf
+pl = M11.oak(v.astype(np.float32), u.astype(np.float32), np.full(u.shape, 0.002, np.float32), (40, 56, 76), 0.105, 31)[..., ::-1]   # photographed oak, BGR → RGB; boards run up the leaf
 bat = (np.abs(v - 1.2) < 0.06) | (np.abs(v - 0.35) < 0.06)
 pl = np.where(bat[..., None], pl * 0.7, pl)
 ll = np.clip(lumB / max(np.median(lumB[leaf]), 1), 0.3, 1.6)
