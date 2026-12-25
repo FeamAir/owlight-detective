@@ -7,6 +7,12 @@ var item_id := ""
 var _base := false
 var _pic: TextureRect
 var _owl: OwlBaseView
+var _name_l: Label
+var _desc_l: Label
+var _front_name := ""
+var _front_desc := ""
+var _dial: Control                     # zone 13: the feather's back — the dial and its hand drawn by the engine
+var back_on := false
 
 
 func setup(id: String) -> ItemInspect:
@@ -33,7 +39,8 @@ func _ready() -> void:
 	var v := VBoxContainer.new()
 	v.anchor_left = 0.46; v.anchor_right = 0.94; v.anchor_top = 0.12; v.anchor_bottom = 0.85
 	add_child(v)
-	v.add_child(UiKit.label(Game.t(it.get("name_key", item_id)), UiKit.FONT_UI + 8, UiKit.LAMP))
+	_name_l = UiKit.label(Game.t(it.get("name_key", item_id)), UiKit.FONT_UI + 8, UiKit.LAMP)
+	v.add_child(_name_l)
 	# zone 2: the sample's description follows the branch (cup / teapot); F1 names the count of feathers
 	var desc_key := Zone2.sediment_desc(Game.state) if it.has("desc_by") else Game.data.item_desc_key(item_id)
 	var params: Dictionary = it.get("desc_params", {})
@@ -44,10 +51,14 @@ func _ready() -> void:
 		var row: Array = []
 		for i in op["slots"].size():
 			row.append(str(i + 1) if str(op["slots"][i]) != "" else "—")
-		v.add_child(UiKit.label(Game.t(desc_key, params), UiKit.FONT_UI))
+		_desc_l = UiKit.label(Game.t(desc_key, params), UiKit.FONT_UI)
+		v.add_child(_desc_l)
 		v.add_child(UiKit.label("  ·  ".join(row), UiKit.FONT_UI + 4, UiKit.LAMP))
 	else:
-		v.add_child(UiKit.label(Game.t(desc_key, params)))
+		_desc_l = UiKit.label(Game.t(desc_key, params))
+		v.add_child(_desc_l)
+	_front_name = _name_l.text
+	_front_desc = _desc_l.text
 	if item_id == "IT-TICKET":
 		# v1.4: the ticket drawn by code, the fields of the level (TicketView) instead of a text and a picture
 		pic.visible = false
@@ -60,6 +71,19 @@ func _ready() -> void:
 		var res := {"lines": [], "given": [], "tutorial": ""}
 		Interactions.apply_effects(Game.state, eff, res)
 		Game.state_changed.emit()
+	if not back().is_empty():
+		# zone 13 (decision 90, slice-13-spec 6.5): «Перевернуть» — the back of a feather, the hand by back_mark
+		var fb := UiKit.button(Game.t("doc.flip"), 360)
+		fb.name = "Flip"
+		fb.pressed.connect(flip)
+		v.add_child(fb)
+		_dial = Control.new()
+		_dial.anchor_left = 0.08; _dial.anchor_right = 0.42; _dial.anchor_top = 0.12; _dial.anchor_bottom = 0.8
+		_dial.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_dial.visible = false
+		_dial.draw.connect(func() -> void:
+			Zone13PuzzleScreen.draw_back_dial(_dial, _dial.size * 0.5, minf(_dial.size.x, _dial.size.y) * 0.2, back_mark()))
+		add_child(_dial)
 	if not it.get("details", []).is_empty():
 		var b := UiKit.button(Game.t("bag.owl_base"), 360)
 		b.pressed.connect(_show_base)
@@ -79,3 +103,35 @@ func _show_base() -> void:
 	_owl.visible = true
 	_owl.redraw()
 
+
+
+## The item's back (items.yaml inspect.back: asset, mark — the feather whose values hold back_mark; F1 its own name).
+func back() -> Dictionary:
+	return Game.data.item(item_id).get("inspect", {}).get("back", {})
+
+
+func back_mark() -> int:
+	return int(Game.data.values(str(back().get("mark", "")), Game.state.difficulty).get("back_mark", 0))
+
+
+func flip() -> void:
+	var b := back()
+	if b.is_empty():
+		return
+	back_on = not back_on
+	if back_on:
+		var tx: Texture2D = Game.data.texture("items", str(b.get("asset", "")))
+		_pic.texture = tx if tx != null else Game.data.item_texture(item_id)
+		_name_l.text = Game.t(str(b["name_key"])) if b.has("name_key") else _front_name
+		var d := Game.t("item.feather.back")
+		if b.has("desc_key"):
+			d = Game.t(str(b["desc_key"])) + "\n" + d
+		_desc_l.text = d
+	else:
+		_pic.texture = Game.data.item_texture(item_id)
+		_name_l.text = _front_name
+		_desc_l.text = _front_desc
+	_pic.visible = true
+	_owl.visible = false
+	_dial.visible = back_on
+	_dial.queue_redraw()

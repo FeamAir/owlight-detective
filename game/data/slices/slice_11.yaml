@@ -85,14 +85,15 @@ slice:
                           PZ-CEL-01, PZ-CEL-03, EV-Z10-LUNCH, EV-ZONE10-END],
                  events: [EV-ZONE10-ENTER, EV-Z10-LUNCH, EV-Z10-SIT, EV-ZONE10-END],
                  flags: [vp.VP-CEL-1, vp.VP-BOIL-1, zone10.first.VP-CEL-1, zone10.first.VP-BOIL-1, seen.hs.HS-CEL-RACKS],
-                 give: [CL-BOILER-WARM, IT-CELLAR-KEY] } }
+                 # QA zone12-blockout-r1 С-5: the gates of zone 10 (the cellar door, П31, П33) — G-42 / G-43 / G-45 closed
+                 give: [CL-BOILER-WARM, IT-CELLAR-KEY, GT-P24, GT-P31, GT-P33] } }
       - { id: z11_enter_study, base: z10_enter, label_key: debug.sp.z11_enter_study, vp: VP-KIT-1, slice_ended: true,
           add: { solved: [EV-ZONE10-ENTER, PZ-CEL-02, PZ-CEL-04, PZ-CEL-05, PZ-BOIL-03, PZ-BOIL-02, PZ-BOIL-01,
                           PZ-BIL-03, PZ-STUDY-06, EV-Z10-LUNCH, EV-ZONE10-END],
                  events: [EV-ZONE10-ENTER, EV-Z10-LUNCH, EV-Z10-SIT, EV-ZONE10-END],
                  flags: [vp.VP-CEL-1, vp.VP-BOIL-1, zone10.first.VP-CEL-1, zone10.first.VP-BOIL-1,
                          seen.hs.HS-STUDY-BOOKCASE, line.DLG-JUL10-023],
-                 give: [CL-BOILER-WARM, IT-CELLAR-KEY] } }
+                 give: [CL-BOILER-WARM, IT-CELLAR-KEY, GT-P24, GT-P31, GT-P32] } }
     test_starts:
       - { id: z11_enter, base: z11_enter, label_key: debug.test.z11_enter }
       - { id: z11_enter_study, base: z11_enter_study, label_key: debug.test.z11_enter_study }

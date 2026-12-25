@@ -1,0 +1,116 @@
+# Строки интерфейса и документы зоны 13. GENERATED: python3 game/tools/sync_lines_from_spec.py — не править руками.
+# КАНОН — docs/levels/slice-13-texts.md (таблицы «Ключ | Где | RU | EN»; перевод строки — \n).
+# data_build.py читает ui/strings.yaml + ui/strings_*.yaml; ключ заглушки (*_stub.yaml), уже определённый здесь,
+# заглушкой не перекрывается (предупреждение).
+strings:
+  doc.will.title:         { ru: "Завещание Тарна", en: "Tarn's will" }
+  doc.will:               { ru: "Я, Аврелий Тарн, в здравом уме оставляю половину моего имущества и долю в фабрике наследникам Оскара Вельда — его вдове Берте и внучке Иде. Прочее — по прежнему завещанию. Прошу проверить счета фабрики за все годы: пусть цифры говорят сами. Вскрыть при всех. А. Т.", en: "I, Aurelius Tarn, being of sound mind, leave half of my estate and a share in the works to the heirs of Oscar Veld — his widow Bertha and his granddaughter Ida. All else as in my former will. I ask that the works' accounts be checked for every year: let the figures speak for themselves. To be opened before everyone. A. T." }
+  doc.confession.title:   { ru: "Признание", en: "A confession" }
+  doc.confession:         { ru: "«Совиные часы» мы сделали вдвоём — Оскар Вельд и я, в тысяча девятьсот первом. Ход — его, сова — моя. Когда он уехал лечиться на юг, я взял патент на одно имя. Обещал не оставить его семью — и оставил. Тридцать лет я молчал. Пусть теперь на часах стоят обе метки: сова в круге и маятник в квадрате. А. Т.", en: "We made the Owl Clock together — Oscar Veld and I, in nineteen hundred and one. The movement was his, the owl was mine. When he went south for his health, I took out the patent in one name. I promised not to abandon his family — and I abandoned them. For thirty years I kept silent. Let both marks stand on the clock now: the owl in a circle and the pendulum in a square. A. T." }
+  doc.blueprints.title:   { ru: "Чертежи «Совиных часов»", en: "The Owl Clock drawings" }
+  doc.blueprints:         { ru: "Общие листы мастерской. В углу каждого — две метки: сова в круге и маятник в квадрате.", en: "The workshop's shared sheets. In the corner of each — two marks: the owl in a circle and the pendulum in a square." }
+  pz.case05.who:          { ru: "Кто запер Тарна в башне?", en: "Who locked Tarn in the tower?" }
+  pz.case05.name.felix:   { ru: "Феликс Ром", en: "Felix Rom" }
+  pz.case05.name.julian:  { ru: "Юлиан Тарн", en: "Julian Tarn" }
+  pz.case05.name.ida:     { ru: "Ида Вельд", en: "Ida Veld" }
+  pz.case05.name.veronica: { ru: "Вероника Тарн", en: "Veronica Tarn" }
+  pz.case05.name.cord:    { ru: "Доктор Корд", en: "Dr Cord" }
+  pz.case05.why:          { ru: "Почему я так думаю", en: "Why I think so" }
+  pz.case05.lead:         { ru: "Тарна запер в Тихой камере Феликс Ром.", en: "Felix Rom locked Tarn in the Silent Chamber." }
+  pz.case05.s1:           { ru: "Он не уезжал из усадьбы в ту ночь: {gap}", en: "He never left the estate that night: {gap}" }
+  pz.case05.s2:           { ru: "Он знал ходы: «Строительные планы» брал он сам: {gap}", en: "He knew the passages: he took the 'Building Plans' himself: {gap}" }
+  pz.case05.s3:           { ru: "Копии уходили под номером {felix_reg_no} ещё до сделки Вероники: утечек было две: {gap}", en: "Copies went out under No. {felix_reg_no} before Veronica's deal: there were two leaks: {gap}" }
+  pz.case05.s4:           { ru: "Без четверти восемь к двери хода незаметно мог пройти только он: {gap}", en: "At a quarter to eight, only he could have reached the passage door unseen: {gap}" }
+  pz.case05.s5:           { ru: "В {telegram_time} телеграмму продиктовали по телефону из его кабинета: {gap}", en: "At {telegram_time} the telegram was dictated by telephone from his office: {gap}" }
+  pz.case05.s6:           { ru: "Чёрная смазка ходов и механизмов — на его одежде: {gap}", en: "The black grease of the passages and the machinery — on his clothes: {gap}" }
+  pz.case05.s7:           { ru: "Тарна увели из кабинета через книжный шкаф: {gap}", en: "Tarn was taken out of the study through the bookcase: {gap}" }
+  pz.case05.s8:           { ru: "Звонок подготовили заранее: от провода «Гостиной» вниз шёл лишний провод: {gap}", en: "The bell was rigged in advance: a spare wire ran down from the drawing-room line: {gap}" }
+  pz.case05.check:        { ru: "Предъявить", en: "Present it" }
+  pz.case05.again:        { ru: "Кто же тогда?", en: "Who, then?" }
+  card.cl_scope_ready:    { ru: "Окуляр на месте — в нём линза из моих очков", en: "The eyepiece is in place — with a lens from my glasses" }
+  card.cl_scope_aimed:    { ru: "Телескоп смотрит туда же, куда сова на картине", en: "The telescope looks the same way as the owl in the painting" }
+  card.cl_stars_map:      { ru: "Звёзды картины легли на карту; светлые лишние точки видны только в телескоп", en: "The painting's stars lie on the map; the pale extra dots show only through the telescope" }
+  card.cl_globe_pins:     { ru: "Семь звёзд на глобусе выставлены, венец свободен", en: "Seven stars set on the globe; the crown is free" }
+  card.cl_accused:        { ru: "Феликс Ром: обвинён, заперт решётками в тамбуре башни до приезда Хальд", en: "Felix Rom: accused, locked behind the grilles in the tower vestibule until Hald arrives" }
+  q.tower.closed:         { ru: "Башню держали запертой изнутри — из ходов, а не через дверь", en: "The tower was kept locked from inside — through the passages, not the door" }
+  q.tower_door.closed:    { ru: "Изнутри башню запирал Феликс: он ходил к ней ходами", en: "Felix locked the tower from inside: he reached it through the passages" }
+  nb.margin.globe:        { ru: "Глаза — мастера. Крылья — путь. Я прошла его весь.", en: "The eyes are the craftsmen. The wings are the path. I walked all of it." }
+  nb.margin.night:        { ru: "Ночь в башне. Самая спокойная за эти дни.", en: "A night in the tower. The calmest in days." }
+  nb.casepage.zone13:     { ru: "17 октября, ночь. Обсерватория: телескоп, карта, глобус — по картине из холла. В глобусе — завещание, признание Тарна и чертежи с двумя метками. Феликс поднялся за бумагами. Я рассказала, что было в ту ночь, — он побежал вниз, и решётки его заперли. Тарн ждёт в камере. Хальд — на рассвете.", en: "17 October, night. The observatory: telescope, map and globe — by the painting in the hall. In the globe — the will, Tarn's confession and the drawings with both marks. Felix came up for the papers. I told him what happened that night — he ran down, and the grilles locked him in. Tarn is waiting in the chamber. Hald — at dawn." }
+  nb.casepage.final:      { ru: "Дело закрыто. Тарна усыпили, увели ходами и заперли в Тихой камере. Это сделал его секретарь Феликс Ром: он продавал копии чертежей и боялся проверки счетов. Тарн при всех признал Оскара Вельда соавтором. Ида получила долю и лист деда, Вероника — фабрику и честную проверку, Юлиан вернул деньги. Хальд увезла Феликса в город. А я уезжаю — с очками Тарна в кармане.", en: "Case closed. Tarn was drugged, led through the passages and locked in the Silent Chamber. It was done by his secretary, Felix Rom: he was selling copies of the drawings and feared an audit of the accounts. Tarn acknowledged Oscar Veld as co-creator in front of everyone. Ida received her share and her grandfather's sheet, Veronica the works and an honest audit, and Julian returned the money. Hald took Felix to town. And I'm leaving — with Tarn's glasses in my pocket." }
+  nb.casepage.final.nogift: { ru: "Дело закрыто. Тарна усыпили, увели ходами и заперли в Тихой камере. Это сделал его секретарь Феликс Ром: он продавал копии чертежей и боялся проверки счетов. Тарн при всех признал Оскара Вельда соавтором. Ида получила долю и лист деда, Вероника — фабрику и честную проверку, Юлиан вернул деньги. Хальд увезла Феликса в город. А я уезжаю — со шкатулкой Тарна, ещё закрытой.", en: "Case closed. Tarn was drugged, led through the passages and locked in the Silent Chamber. It was done by his secretary, Felix Rom: he was selling copies of the drawings and feared an audit of the accounts. Tarn acknowledged Oscar Veld as co-creator in front of everyone. Ida received her share and her grandfather's sheet, Veronica the works and an honest audit, and Julian returned the money. Hald took Felix to town. And I'm leaving — with Tarn's box, still unopened." }
+  nb.clue.cl_accused.where: { ru: "Обсерватория, отчёт Клары", en: "The observatory, Clara's report" }
+  nb.clue.cl_accused.seen: { ru: "Не спорил. Сказал: «Я его кормил» — и побежал вниз.", en: "He didn't argue. He said 'I fed him' — and ran down." }
+  nb.clue.cl_accused.thought: { ru: "Решётки держат. До рассвета — недолго.", en: "The grilles are holding. It isn't long till dawn." }
+  item.feather1:          { ru: "Латунное перо: первое", en: "Brass feather: the first" }
+  item.feather1.desc:     { ru: "Первое латунное перо Совиного пути. На нём ключ. Выпало из корпуса часов в холле.", en: "The first brass feather of the Owl Path. A key is cut into it. It fell from the case of the hall clock." }
+  item.feather2.desc2:    { ru: "Второе латунное перо Совиного пути. На нём перо. Лежало в нише за томами предков, с запиской Тарна.", en: "The second brass feather of the Owl Path. A quill is cut into it. It lay in the niche behind the forebears' volumes, with a note from Tarn." }
+  item.feather3.desc2:    { ru: "Третье латунное перо Совиного пути. На нём шестерня. Лежало в шкафу чертежей, под листом тысяча девятьсот первого года.", en: "The third brass feather of the Owl Path. A gear is cut into it. It lay in the plan cabinet, under the sheet from nineteen hundred and one." }
+  item.feather4.desc2:    { ru: "Четвёртое латунное перо Совиного пути. На нём звезда. Лежало в нише под алтарём часовни, рядом с печаткой.", en: "The fourth brass feather of the Owl Path. A star is cut into it. It lay in the niche under the chapel altar, beside a seal." }
+  item.feather5.desc2:    { ru: "Пятое латунное перо Совиного пути. На нём волна. Лежало в сундуке с игрушками в детской.", en: "The fifth brass feather of the Owl Path. A wave is cut into it. It lay in the toy chest in the nursery." }
+  item.feather6.desc2:    { ru: "Шестое латунное перо Совиного пути. На нём луна. Было за кожухом щита передач в котельной.", en: "The sixth brass feather of the Owl Path. A moon is cut into it. It was behind the gear-panel cover in the boiler room." }
+  item.feather.back:      { ru: "На обороте — циферблат с одной стрелкой.", en: "On the back — a clock face with a single hand." }
+  item.tarn_loupe:        { ru: "Очки-лупы Тарна", en: "Tarn's jeweller's spectacles" }
+  item.tarn_loupe.desc:   { ru: "Часовые очки с откидными линзами. Подарок Тарна.", en: "Watchmaker's spectacles with flip-down lenses. A gift from Tarn." }
+  doc.gift.note:          { ru: "Одну линзу ты оставила телескопу. Возьми мои. Ты умеешь смотреть. А. Т.", en: "You left one lens to the telescope. Take mine. You know how to look. A. T." }
+  pz.study07.title:       { ru: "Подарок Тарна", en: "Tarn's gift" }
+  pz.study07.lid1:        { ru: "С чего начался путь", en: "Where the path began" }
+  pz.study07.lid2:        { ru: "Чем запел дом", en: "What the house sang" }
+  pz.study07.lid3:        { ru: "Когда ты приехала", en: "When you arrived" }
+  pz.study07.later:       { ru: "Открою в поезде", en: "I'll open it on the train" }
+  vid.final.headline:     { ru: "Изобретатель Тарн признал соавтора", en: "Inventor Tarn Acknowledges Co-Creator" }
+  vid.final.telegram:     { ru: "Гримм", en: "Grimm" }
+  vid.final.envelope:     { ru: "Кларе Вест", en: "To Clara West" }
+  vid.final.title:        { ru: "Совиный путь не закончен", en: "The Owl Path is not finished" }
+  goal.g53:               { ru: "Обсерватория", en: "The observatory" }
+  goal.g53.where:         { ru: "Телескоп в центре обсерватории", en: "The telescope in the middle of the observatory" }
+  goal.g53.hard:          { ru: "Что Тарн спрятал наверху?", en: "What did Tarn hide up here?" }
+  goal.g54:               { ru: "Что в глобусе", en: "What's in the globe" }
+  goal.g54.where:         { ru: "Венец небесного глобуса", en: "The crown of the celestial globe" }
+  goal.g54.hard:          { ru: "Как открыть глобус?", en: "How do I open the globe?" }
+  goal.g55:               { ru: "Кто это сделал", en: "Who did it" }
+  goal.g55.where:         { ru: "Блокнот: страница «Обвинение»", en: "The notebook: the 'Accusation' page" }
+  goal.g55.hard:          { ru: "Кто запер Тарна?", en: "Who locked Tarn in?" }
+  room.obs:               { ru: "Обсерватория", en: "The observatory" }
+  map.sheet.tower.obs:    { ru: "Обсерватория", en: "Observatory" }
+  vp.VP-OBS-1:            { ru: "Обсерватория", en: "The observatory" }
+  vp.cu_tower_tambour:    { ru: "Башня: тамбур у наружной двери", en: "Tower: the vestibule by the outer door" }
+  exit.obs_down:          { ru: "Вниз, к механизму", en: "Down to the mechanism" }
+  end.zone.LOC-OBS:       { ru: "обсерватория", en: "the observatory" }
+  slice.13.title:         { ru: "Ночь: обсерватория", en: "Night: the observatory" }
+  slice.epilogue.title:   { ru: "Утро", en: "Morning" }
+  pz.title.PZ-OBS-01:     { ru: "Окуляр", en: "The eyepiece" }
+  pz.title.PZ-OBS-02:     { ru: "Азимут и фаза", en: "Bearing and phase" }
+  pz.title.PZ-OBS-03:     { ru: "Проекция на карту", en: "Projection onto the map" }
+  pz.title.PZ-OBS-04:     { ru: "Семь звёзд", en: "Seven stars" }
+  pz.title.PZ-OBS-05:     { ru: "Крылья Совиного пути", en: "The wings of the Owl Path" }
+  pz.title.PZ-CASE-05:    { ru: "Обвинение", en: "The accusation" }
+  pz.title.PZ-STUDY-07:   { ru: "Подарок Тарна", en: "Tarn's gift" }
+  cu.open.PZ-OBS-01:      { ru: "Осмотреть окуляр", en: "Examine the eyepiece" }
+  cu.open.PZ-OBS-02:      { ru: "Навести телескоп", en: "Aim the telescope" }
+  cu.open.PZ-OBS-03:      { ru: "Склониться над столом", en: "Lean over the table" }
+  cu.open.PZ-OBS-04:      { ru: "Осмотреть глобус", en: "Examine the globe" }
+  cu.open.PZ-OBS-05:      { ru: "Заняться венцом", en: "See to the crown" }
+  cu.open.PZ-CASE-05:     { ru: "Открыть обвинение", en: "Open the accusation" }
+  pz.obs02.ring.azimuth:  { ru: "стороны", en: "directions" }
+  pz.obs02.ring.altitude: { ru: "высота", en: "altitude" }
+  pz.obs02.ring.phase:    { ru: "луна", en: "moon" }
+  pz.obs02.aim:           { ru: "Навести", en: "Aim" }
+  pz.obs03.mirror:        { ru: "Второе зеркало", en: "Second mirror" }
+  pz.obs03.shutter:       { ru: "Открыть шторку", en: "Open the shutter" }
+  pz.obs03.rule:          { ru: "Цвет — по стороне", en: "Colour by direction" }
+  pz.obs04.fix:           { ru: "Закрепить", en: "Fix in place" }
+  pz.obs05.engraving:     { ru: "Каждый знак — на свою сторону", en: "Each sign to its own side" }
+  pz.obs05.insert_all:    { ru: "Вставить все", en: "Set them all" }
+  pz.obs05.open:          { ru: "Открыть", en: "Open" }
+  UI-END13-01:            { ru: "Дело закрыто", en: "Case closed" }
+  UI-END13-02:            { ru: "Совиный Холм", en: "Owl Hill" }
+  UI-END13-03:            { ru: "Головоломок: {n} из {m}", en: "Puzzles: {n} of {m}" }
+  UI-END13-04:            { ru: "Необязательных находок: {n} из {m}", en: "Optional finds: {n} of {m}" }
+  UI-END13-05:            { ru: "Ошибок в обвинении: {n}", en: "Mistakes in the accusation: {n}" }
+  UI-END13-06:            { ru: "Обвинение — без единой ошибки", en: "The accusation — without a single mistake" }
+  UI-END13-07:            { ru: "Титры", en: "Credits" }
+  UI-END13-08:            { ru: "В главное меню", en: "Main menu" }
+  credits.title:          { ru: "Над игрой работали", en: "Made by" }
+  credits.skip:           { ru: "Пропустить", en: "Skip" }
+  save.case_closed:       { ru: "Дело закрыто", en: "Case closed" }

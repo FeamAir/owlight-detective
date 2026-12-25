@@ -219,31 +219,37 @@ static func _held(p: Dictionary, st: Dictionary, sign: String) -> bool:
 static func panel_move(p: Dictionary, st0: Dictionary, sign: String) -> Dictionary:
 	var st := st0.duplicate()
 	var pushed: Array = []
+	var first: Array = []
 	if p["levers"].has(sign):
 		if int(st[sign]) >= 1:
 			return {"state": st, "pushed": pushed}
 		st[sign] = 1
-		var queue: Array = [[sign, str(p["levers"][sign])]]
-		var seen: Array = []
-		while not queue.is_empty():
-			var sd: Array = queue.pop_front()
-			for ln in p["links"]:
-				if ln["by"] != sd or seen.has(sd):
-					continue
-				var t := str(ln["moves"][0])
-				var td := str(ln["moves"][1])
-				if not p["levers"].has(t) or _held(p, st, t):
-					continue
-				var pos := 1 if td == str(p["levers"][t]) else 0
-				if int(st[t]) != pos:
-					st[t] = pos
-					pushed.append([t, pos])
-					if pos == 1:
-						queue.append([t, td])
-			seen.append(sd)
+		first = [sign, str(p["levers"][sign])]
 	elif p["wheels"].has(sign):
-		if int(st[sign]) < WHEEL_MAX:
-			st[sign] = int(st[sign]) + 1
+		if int(st[sign]) >= WHEEL_MAX:
+			return {"state": st, "pushed": pushed}
+		st[sign] = int(st[sign]) + 1
+		first = [sign, str(p["wheels"][sign])]             # v0.4: a wheel's link pushes at each click
+	else:
+		return {"state": st, "pushed": pushed}
+	var queue: Array = [first]
+	var seen: Array = []
+	while not queue.is_empty():
+		var sd: Array = queue.pop_front()
+		for ln in p["links"]:
+			if ln["by"] != sd or seen.has(sd):
+				continue
+			var t := str(ln["moves"][0])
+			var td := str(ln["moves"][1])
+			if not p["levers"].has(t) or _held(p, st, t):
+				continue
+			var pos := 1 if td == str(p["levers"][t]) else 0
+			if int(st[t]) != pos:
+				st[t] = pos
+				pushed.append([t, pos])
+				if pos == 1:
+					queue.append([t, td])
+		seen.append(sd)
 	return {"state": st, "pushed": pushed}
 
 
@@ -293,36 +299,38 @@ static func mech05_answer(data: GameData, level: String) -> Array:
 	return out
 
 
-## The bells over the handles in the screen's picture (zone12_data.bells_over): turned by two places.
-static func bells_over(keys: Array) -> Array:
+## The handle's shift (6.8, v0.3): handle k (0-based) rings the bell (k + shift) mod 5 of the ring.
+static func shift(data: GameData, level: String) -> int:
+	return int(data.values("PZ-MECH-05", level).get("shift", 0))
+
+
+## The bells round the belfry from the bell over the stair (position 0), clockwise seen from below:
+## bells[(k + shift) mod 5] = keys[k] (zone12_data.bells_ring).
+static func bells_ring(data: GameData, level: String) -> Array:
+	var keys := _strs(data.values("PZ-MECH-05", level).get("keys", []))
 	var out: Array = []
-	for i in keys.size():
-		out.append(keys[(i + 2) % keys.size()])
+	out.resize(keys.size())
+	for k in keys.size():
+		out[(k + shift(data, level)) % keys.size()] = keys[k]
 	return out
 
 
-## The shape on handle i (1-based): the shape of the hammer its wire rings (easy, hard); normal — none (the wires show).
+## The bell (0-based ring position) that handle i (1-based) rings.
+static func bell_of(data: GameData, level: String, i: int) -> int:
+	return (i - 1 + shift(data, level)) % 5
+
+
+## The shape on handle i (1-based): easy — the shape of the hammer its wire rings; normal, hard — none.
 static func handle_shape(data: GameData, level: String, i: int) -> String:
 	var v := data.values("PZ-MECH-05", level)
-	if str(v.get("handles", "shape")) == "none":
+	if str(v.get("handle_marks", "none")) != "shape":
 		return ""
 	return str(COLOR_SHAPE.get(_strs(v.get("keys", []))[i - 1], ""))
 
 
-## The bells hanging over the handles in the picture: easy — each over its own handle; normal / hard — turned by two
-## (the wires cross; on hard they go into the casing), so the bell over a handle is not the one it rings.
-static func bells_above(data: GameData, level: String) -> Array:
-	var v := data.values("PZ-MECH-05", level)
-	var keys := _strs(v.get("keys", []))
-	return keys if str(v.get("handles", "shape")) == "shape" else bells_over(keys)
-
-
-## Hard: the bells (1-based in keys) whose hammers carry neither colour nor shape.
-static func unmarked(data: GameData, level: String) -> Array:
-	var out: Array = []
-	for x in data.values("PZ-MECH-05", level).get("unmarked", []):
-		out.append(int(x))
-	return out
+## The wires: easy, normal — seen from each handle up to its bell; hard — into the casing (the wiring plate on it).
+static func wires_visible(data: GameData, level: String) -> bool:
+	return str(data.values("PZ-MECH-05", level).get("wires", "visible")) == "visible"
 
 
 static func mech05_check(data: GameData, level: String, pulls: Array) -> Dictionary:

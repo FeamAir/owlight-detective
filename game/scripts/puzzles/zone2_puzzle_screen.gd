@@ -172,7 +172,9 @@ func set_sources(ids: Array) -> void:
 
 
 static func owns(id: String) -> bool:
-	return Game.state.snapshots.has(id) or Game.state.clues.has(id) or Game.state.documents.has(id)
+	# zone 12 MECH-05: a code of «Коды и числа» (the hall's tune, CODE-HALL-MELODY) is a source too
+	return Game.state.snapshots.has(id) or Game.state.clues.has(id) or Game.state.documents.has(id) \
+		or Game.state.codes.has(id)
 
 
 func attached(id: String) -> bool:
@@ -321,6 +323,8 @@ static func source_name(id: String) -> String:
 		return Game.t(str(Game.data.snapshot(id).get("title", id)))
 	if id.begins_with("DOC-"):
 		return Game.t(str(Game.data.document(id).get("title", id)))
+	if id.begins_with("CODE-"):
+		return Game.t(str(Game.data.code(id).get("title", id)))
 	return Game.t(str(Game.data.clue(id).get("text", id)))
 
 

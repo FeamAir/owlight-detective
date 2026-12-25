@@ -453,12 +453,14 @@ func _board_button() -> void:
 ## Zone 4: the board CASE-02 «Юлиан и доктор» (slice-04-spec 6.8) opens from «Дело» once it can be played (G-14);
 ## zone 6: the board CASE-03 «Кто такая Ида» (slice-06-spec 6.5, G-22) — the same way.
 func _board2_button() -> void:
-	for pz in ["PZ-CASE-02", "PZ-CASE-03", "PZ-BOUD-03", "PZ-CASE-04"]:     # zone 9: the grid «Две утечки», the board
+	# zone 9: the grid «Две утечки», the board; zone 13: the page «Обвинение» (CASE-05, after Felix's scene)
+	for pz in ["PZ-CASE-02", "PZ-CASE-03", "PZ-BOUD-03", "PZ-CASE-04", "PZ-CASE-05"]:
 		var id := str(pz)
 		var node := Game.data.node(id)
 		if node.is_empty() or Game.state.is_solved(id) or not Game.state.requirements_met(node):
 			continue
-		var b := UiKit.button(Game.t("pz.%s.title" % id.substr(3).replace("-", "").to_lower()), 0.0, true)
+		var tk := "pz.title." + id if id == "PZ-CASE-05" else "pz.%s.title" % id.substr(3).replace("-", "").to_lower()
+		var b := UiKit.button(Game.t(tk), 0.0, true)
 		b.custom_minimum_size.y = UiKit.BIG_TAP
 		b.pressed.connect(func() -> void:
 			open_puzzle.emit(id)

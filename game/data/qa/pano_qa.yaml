@@ -1127,3 +1127,26 @@ zones:
     ref_commit: 10908a6
     decor_frames: []
     accepted: []
+  zone11:
+    # Зона 11 (slice-11-spec, решение 91): тайные ходы под домом. Роспись без fal, в мировых координатах по геометрии
+    # каркаса (art_src/blockout_zone11.gd; art_src/painted/z10/pano_paint.py + z11/room_pass.py): свет фонаря каркаса,
+    # материалы в 3D-точке; предметы загадок — в рисунке каркаса с тоном (docs/art/zone11-paint-log.md, художник 2).
+    viewpoints: [VP-PASS-1, VP-PASS-2]
+    touch: true
+    flat: true
+    objects:
+      - {id: pass1_ladder, obj_id: pass1_ladder}
+      - {id: pass1_flight, obj_id: pass1_flight}
+      - {id: pass1_latch_pull, obj_id: pass1_latch_pull}
+      - {id: pass1_niche, obj_id: pass1_niche}
+      - {id: pass1_crawl, obj_id: pass1_crawl}
+      - {id: pass1_wire, obj_id: pass1_wire}
+      - {id: pass2_ladder, obj_id: pass2_ladder}
+      - {id: pass2_periscope, obj_id: pass2_periscope}
+      - {id: pass2_maze_steps, obj_id: pass2_maze_steps}
+      - {id: pass_mark, obj_id: pass_mark}
+    # Каркас до росписи: панорамы зоны 11 из коммита fa8dd83.
+    ref_dir: builds/zone11-blockout/ref
+    ref_commit: fa8dd83
+    decor_frames: []
+    accepted: []

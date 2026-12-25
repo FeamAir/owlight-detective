@@ -125,8 +125,8 @@ func _perms(a: Array) -> Array:
 
 
 func test_panel_orders_match_solver() -> void:
-	# zone12_data --report: the orders that give the target — test 3 / 3 / 20, release hard 1; the list as-is fails
-	var want_n := {"test": {"easy": 3, "normal": 3, "hard": 20}, "release": {"hard": 1}}
+	# zone12_data: the orders that give the target — test 3 / 3 / 4, release 3 / 3 / 4 (v0.4); the list as-is fails
+	var want_n := {"test": {"easy": 3, "normal": 3, "hard": 4}, "release": {"easy": 3, "normal": 3, "hard": 4}}
 	_profiles(func(prof: String) -> void:
 		for lvl in LEVELS:
 			var p := Zone12Puzzles.panel(data, lvl)
@@ -140,6 +140,25 @@ func test_panel_orders_match_solver() -> void:
 			check(n >= 1, "%s %s: some order locks" % [prof, lvl])
 			if want_n.get(prof, {}).has(lvl):
 				eq(n, int(want_n[prof][lvl]), "%s %s: orders as the solver" % [prof, lvl]))
+
+
+## v0.4 (6.7): on hard the wheel's link (under the casing) pushes its lever at each click unless the stop holds it.
+func test_panel_wheel_link_hard() -> void:
+	_profiles(func(prof: String) -> void:
+		var p := Zone12Puzzles.panel(data, "hard")
+		var wl: Array = []
+		for ln in p["links"]:
+			if p["wheels"].has(str(ln["by"][0])):
+				wl.append(ln)
+		eq(wl.size(), 1, prof + " hard: one link from a wheel")
+		if wl.is_empty():
+			return
+		var w := str(wl[0]["by"][0])
+		var t := str(wl[0]["moves"][0])
+		var r := Zone12Puzzles.panel_move(p, Zone12Puzzles.panel_start(p), w)
+		eq(int(r["state"][t]), 1, "%s hard: a click of %s pushes %s" % [prof, w, t])
+		eq(Array(data.values("PZ-MECH-03", "hard").get("cased", [])).map(func(x: Variant) -> int: return int(x)),
+			[p["links"].find(wl[0])], prof + " hard: the casing hides the wheel's link"))
 
 
 func test_panel_ratchet_and_wheels() -> void:
@@ -162,12 +181,18 @@ func test_bells_by_melody() -> void:
 				"%s %s: the handles of the melody" % [prof, lvl])
 			for i in range(1, 6):
 				var sh := Zone12Puzzles.handle_shape(data, lvl, i)
-				check((sh == "") == (lvl == "normal"), "%s %s: handle %d shape %s" % [prof, lvl, i, sh])
-		var keys := Zone12Puzzles._strs(data.values("PZ-MECH-05", "hard").get("keys", []))
-		var above := Zone12Puzzles.bells_above(data, "hard")
-		for i in keys.size():
-			check(str(keys[i]) != str(above[i]), "%s hard: no handle under its own bell" % prof)
-		eq(Zone12Puzzles.unmarked(data, "hard").size(), 2, prof + " hard: two bells unmarked"))
+				check((sh == "") == (lvl != "easy"), "%s %s: handle %d shape %s (v0.3: shapes on easy only)" % [prof, lvl, i, sh])
+			# v0.3: handle k rings the bell (k + shift) of the ring; the bell over a handle's place (normal, hard) is not
+			#   the one it rings; the wires are seen on easy and normal, boxed on hard
+			var keys := Zone12Puzzles._strs(data.values("PZ-MECH-05", lvl).get("keys", []))
+			var ring := Zone12Puzzles.bells_ring(data, lvl)
+			eq(ring, Zone12Puzzles._strs(data.values("PZ-MECH-05", lvl).get("bells", [])), "%s %s: the ring = values bells" % [prof, lvl])
+			for i in keys.size():
+				eq(str(ring[Zone12Puzzles.bell_of(data, lvl, i + 1)]), str(keys[i]), "%s %s: handle %d → its bell" % [prof, lvl, i + 1])
+				if lvl != "easy":
+					check(str(ring[i]) != str(keys[i]), "%s %s: handle %d not under its bell" % [prof, lvl, i + 1])
+			check(Zone12Puzzles.wires_visible(data, lvl) == (lvl != "hard"), "%s %s: the wires" % [prof, lvl])
+		eq(Zone12Puzzles.shift(data, "normal"), 2 if prof == "test" else 3, prof + ": the shift (10.1 / 10.2)"))
 
 
 func _enter(level: String) -> GameState:
@@ -249,6 +274,8 @@ func test_bells_p39_and_end() -> void:
 	check(st.gate_open("GT-P39") and str(b["sfx"]) == "sfx.z12.bells", "GT-P39, the sound (%s)" % [b])
 	var w := Zone12.p39(st, "HS-MECH-GRATE")
 	check(w.has("confirm") and str(w["stay"]) == "DLG-Z12-OPEN-A", "the window «Всё ли собрано?» (%s)" % [w])
+	for k in w.get("missing", []):                    # QA С-4: every name is a string, not a raw key
+		check(data.raw.get("strings", {}).has(str(k)), "the window names %s by a string" % k)
 	Zone12.finish_zone(st)
 	check(st.has("ev." + Zone12.END) and not st.active_goals().has("G-52"), "the end of zone 12")
 	var s := Zone12.end_stats(st)

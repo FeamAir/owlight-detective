@@ -206,7 +206,14 @@ static func optional_missing(st: GameState) -> Array:
 		var lv: Variant = n.get("levels")
 		if typeof(lv) == TYPE_ARRAY and not Array(lv).has(st.difficulty):
 			continue
-		out.append("pz.title." + str(id))
+		# QA zone12-blockout-r1 С-4: a bonus puzzle with no title string yet (zone 3: PZ-BIL-02, PZ-JUL-02) is named by
+		#   its room (data_build warns; the writer adds pz.title.*)
+		var key := "pz.title." + str(id)
+		if not st.data.raw.get("strings", {}).has(key):
+			var loc: Dictionary = st.data.raw.get("locations", {}).get(str(n.get("location", "")), {})
+			if not loc.is_empty():
+				key = str(loc.get("name_key", key))
+		out.append(key)
 	return out
 
 

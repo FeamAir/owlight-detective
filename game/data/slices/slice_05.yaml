@@ -104,9 +104,9 @@ slice:
                    EV-AFTER-SUPPER, EV-P23, EV-NIGHT1, EV-ZONE4-END],
           give: [IT-SEDIMENT-JAR, IT-IOU, IT-MONEY, IT-FEATHER-2, IT-CLOCK-KEY, CL-SIGNS-1, CL-SIGNS-2, CL-PLANS-FR,
                  CL-SAFE-EMPTY, CL-JULIAN-0030, CL-STUDY-SLAM, CL-SEDIMENT, CL-BELL, CL-BED, CL-GAL-DATES, CL-SAFE-CODE,
-                 CL-SHELF-NO, CL-WORKSHOP-SIGNS, CL-HALL-DIAL, CL-DOC-SLEEP, CL-BAG-HALL, CL-DROPS-SHORT,
+                 CL-SHELF-NO, CL-WORKSHOP-SIGNS, CL-HALL-DIAL, CODE-HALL-MELODY, CL-DOC-SLEEP, CL-BAG-HALL, CL-DROPS-SHORT,
                  CL-MAZE-LEGEND, GT-P16, GT-P18, GT-P20, GT-P21, GT-P22, GT-P08, GT-P11, GT-P23, GT-MAZE,
-                 DOC-JUL-DEBTS, DOC-PATH-002, DOC-CLIP-004, Q-GNOMON, Q-STATUES, Q-CHAPEL],
+                 DOC-JUL-DEBTS, DOC-PATH-002, DOC-CLIP-001, DOC-CLIP-002, DOC-CLIP-003, DOC-CLIP-004, Q-GNOMON, Q-STATUES, Q-CHAPEL],
           # the places of zones 1–4 were entered on the way (QA zone 5 paint r1 М-9: «Солнце уже село» of the first
           #   entry into the maze centre played by day only because the debug start had never been there)
           flags: [vp.VP-GATE-2, vp.VP-ALLEY-1, vp.VP-PIER-1, vp.VP-STUDY-1, vp.VP-LIV-1, vp.VP-DIN-1, vp.VP-LIB-1, vp.VP-GAL-1,

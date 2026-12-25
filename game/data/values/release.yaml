@@ -1762,15 +1762,115 @@ PZ-MECH-03:
   hard:
     show: casing
     check: whole
-    cased: [1, 2]
+    cased: [2]             # v0.4: под кожухом ровно тяга от колеса (wave), на кожухе табличка значками
     levers: [[star, down], [feather, down], [gear, up], [owl, up], [key, down], [moon, up]]
     wheels: [[wave, left], [pendulum, right]]
-    links: [{ by: [star, down], moves: [key, down] }, { by: [gear, up], moves: [owl, up] },
-            { by: [feather, down], moves: [moon, up] }]
-    stops: [{ sign: key, when: { sign: gear, moved: true } }, { sign: owl, when: { sign: feather, moved: true } },
-            { sign: moon, when: { sign: wave, clicks: 2 } }]
-PZ-MECH-05:   # мелодия релиза [B, R, Y, Y, G]
-  easy:   { keys: [green, yellow, blue, white, red], handles: shape, answer: [3, 5, 2, 2, 1], check: per_note }
-  normal: { keys: [red, white, yellow, green, blue], handles: none, answer: [5, 1, 3, 3, 4], check: whole }
-  hard:   { keys: [white, green, blue, red, yellow], unmarked: [2, 4], handles: shape_shuffled, answer: [3, 4, 5, 5, 2],
-            check: whole }
+    links: [{ by: [star, down], moves: [key, down] }, { by: [feather, down], moves: [moon, up] },
+            { by: [wave, left], moves: [owl, up] }]
+    stops: [{ sign: key, when: { sign: gear, moved: true } }, { sign: moon, when: { sign: gear, moved: true } },
+            { sign: owl, when: { sign: feather, moved: true } }]
+PZ-MECH-05:   # мелодия релиза [B, R, Y, Y, G]; сдвиг Н и С — 3 (в test — 2), v0.3
+  easy:   { keys: [green, yellow, blue, white, red], shift: 0, bells: [green, yellow, blue, white, red],
+            handle_marks: shape, wires: visible, answer: [3, 5, 2, 2, 1], check: per_note }
+  normal: { keys: [red, white, yellow, green, blue], shift: 3, bells: [yellow, green, blue, red, white],
+            handle_marks: none, wires: visible, answer: [5, 1, 3, 3, 4], check: whole }
+  hard:   { keys: [white, green, blue, red, yellow], shift: 3, bells: [blue, red, yellow, white, green],
+            handle_marks: none, wires: boxed, wiring_plate: true, answer: [3, 4, 5, 5, 2], check: whole }
+
+# ======================================================================== зона 13 (slice-13-spec v0.3, 10.2) — финал
+# Как в test; свои — повороты карты OBS-03, семена штифтов OBS-04, обороты перьев (код OBS-05 8 8 4 0 6 1).
+#   OBS-02 — одно в test и release (арт холла, решение 87 п. 3): записи здесь те же, data_build сверяет ответ.
+EV-ZONE13-ENTER:
+  all: { clock: '19:00', dawn: '06:30' }
+IT-FEATHER-1: { all: { back_mark: 8 } }
+IT-FEATHER-2: { all: { back_mark: 10 } }
+IT-FEATHER-3: { all: { back_mark: 11 } }
+IT-FEATHER-4: { all: { back_mark: 6 } }
+IT-FEATHER-5: { all: { back_mark: 1 } }
+IT-FEATHER-6: { all: { back_mark: 4 } }
+PZ-OBS-01:
+  all: { item: IT-GLASSES, item_gate: true }
+PZ-OBS-02:
+  all:
+    answer: { azimuth: gear, altitude: 2, phase: full }
+    altitude_rule: horizon_to_center
+    altitude_marks: 6
+    phases: [new, waxing_crescent, first_quarter, waxing_gibbous, full, waning_gibbous, last_quarter, waning_crescent]
+    source: SNAP-HALL-PAINTING
+  easy:   { rings: [azimuth], sides_shown: true, source_view: near, check: per_step,
+            start: { azimuth: owl } }
+  normal: { rings: [azimuth, altitude, phase], sides_shown: false, source_view: attach, check: whole,
+            start: { azimuth: owl, altitude: 0, phase: new } }
+  hard:   { rings: [azimuth, altitude, phase], sides_shown: false, source_view: snapshots, check: whole,
+            start: { azimuth: owl, altitude: 0, phase: new } }
+PZ-OBS-03:   # ring_bounds — свои: звёзды релиза лежат иначе (внутр. s1, s2; сред. s5, s7; внешн. s3, s4, s6) [вопрос ЛД]
+  all: { center: eye, ring_bounds: [0.227, 0.288], ring_margin: 0.02, source: SNAP-HALL-PAINTING }
+  easy:   { start_rot: [6, 1, 0], second_mirror: preset_on, shutter: open, check: per_ring, source_view: near }
+  normal: { start_rot: [6, 1, 4], second_mirror: lever, shutter: closed, check: whole, source_view: attach }
+  hard:   { start_rot: [2, 7, 3], second_mirror: lever, shutter: closed, check: whole, source_view: snapshots,
+            filter: grey }
+PZ-OBS-04:
+  easy:
+    pins: 10
+    seed: 2301
+    mirrored: false
+    check: per_pin
+    source_view: near
+    layout:   # tools/zone13_data.py --gen obs04 --write (seed 2301)
+      - { id: p01, at: [0.242, 0.236], is: 'extra' }
+      - { id: p02, at: [0.388, 0.42], is: 's7' }
+      - { id: p03, at: [0.42, 0.148], is: 's6' }
+      - { id: p04, at: [0.196, 0.436], is: 's3' }
+      - { id: p05, at: [0.82, 0.26], is: 's4' }
+      - { id: p06, at: [0.505, 0.797], is: 'extra' }
+      - { id: p07, at: [0.804, 0.619], is: 'extra' }
+      - { id: p08, at: [0.708, 0.18], is: 's5' }
+      - { id: p09, at: [0.468, 0.26], is: 's1' }
+      - { id: p10, at: [0.74, 0.388], is: 's2' }
+  normal:
+    pins: 14
+    seed: 2302
+    mirrored: true
+    check: whole
+    source_view: attach
+    layout:   # tools/zone13_data.py --gen obs04 --write (seed 2302)
+      - { id: p01, at: [0.505, 0.143], is: 'noise' }
+      - { id: p02, at: [0.311, 0.804], is: 'noise' }
+      - { id: p03, at: [0.809, 0.692], is: 'extra' }
+      - { id: p04, at: [0.26, 0.388], is: 's2' }
+      - { id: p05, at: [0.192, 0.557], is: 'noise' }
+      - { id: p06, at: [0.908, 0.384], is: 'noise' }
+      - { id: p07, at: [0.532, 0.26], is: 's1' }
+      - { id: p08, at: [0.18, 0.26], is: 's4' }
+      - { id: p09, at: [0.292, 0.18], is: 's5' }
+      - { id: p10, at: [0.804, 0.436], is: 's3' }
+      - { id: p11, at: [0.612, 0.42], is: 's7' }
+      - { id: p12, at: [0.58, 0.148], is: 's6' }
+      - { id: p13, at: [0.277, 0.487], is: 'extra' }
+      - { id: p14, at: [0.344, 0.65], is: 'extra' }
+  hard:
+    pins: 18
+    seed: 2303
+    mirrored: true
+    overlap: 2
+    check: whole
+    source_view: snapshots
+    layout:   # tools/zone13_data.py --gen obs04 --write (seed 2303)
+      - { id: p01, at: [0.068, 0.404], is: 'copy:s3', sign: star }
+      - { id: p02, at: [0.411, 0.567], is: 'extra', sign: feather }
+      - { id: p03, at: [0.26, 0.388], is: 's2', sign: gear }
+      - { id: p04, at: [0.292, 0.116], is: 'copy:s6', sign: gear }
+      - { id: p05, at: [0.656, 0.718], is: 'extra', sign: moon }
+      - { id: p06, at: [0.612, 0.42], is: 's7', sign: wave }
+      - { id: p07, at: [0.34, 0.228], is: 'copy:s1', sign: gear }
+      - { id: p08, at: [0.589, 0.521], is: 'noise', sign: wave }
+      - { id: p09, at: [0.24, 0.556], is: 'extra', sign: moon }
+      - { id: p10, at: [0.091, 0.617], is: 'extra', sign: moon }
+      - { id: p11, at: [0.292, 0.18], is: 's5', sign: star }
+      - { id: p12, at: [0.18, 0.26], is: 's4', sign: owl }
+      - { id: p13, at: [0.804, 0.436], is: 's3', sign: key }
+      - { id: p14, at: [0.58, 0.148], is: 's6', sign: moon }
+      - { id: p15, at: [0.612, 0.356], is: 'copy:s2', sign: star }
+      - { id: p16, at: [0.532, 0.26], is: 's1', sign: pendulum }
+      - { id: p17, at: [0.692, 0.228], is: 'copy:s4', sign: wave }
+      - { id: p18, at: [0.45, 0.349], is: 'noise', sign: gear }

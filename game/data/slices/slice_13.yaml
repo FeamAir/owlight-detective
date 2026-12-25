@@ -1,0 +1,133 @@
+# Зона 13 «Обсерватория и обвинение» — финал и эпилог: docs/levels/slice-13-spec.md v0.3 (2, 3, 7, 11.1, 15);
+#   решения 87, 88, 89. Тексты — slice-13-texts.md v0.1 (lines_zone13.yaml / strings_zone13.yaml —
+#   sync_lines_from_spec.py --zone 13).
+#   После «Конца зоны 12» кнопка «Дальше» ведёт сюда (scripts/core/zone13_logic.gd Zone13.enter): обсерватория
+#   VP-OBS-1 (заглушка до каркаса верха башни — он ждёт зону 12 программиста 5), G-53. Логика — Zone13 /
+#   Zone13Puzzles; экраны — Zone13PuzzleScreen; эпилог, итоговый экран, титры — EpiloguePlayer, EndScreen13,
+#   CreditsScreen. Проверки spec 11.2 — tools/zone13_data.py.
+slice:
+  id: SLICE-13
+  title_key: slice.13.title
+  continues_from: SLICE-12
+  enter:
+    events: [EV-ZONE13-ENTER]
+    to: VP-OBS-1
+    goal: [G-53]
+    autosave: true
+    from: SLICE-12
+    light: lantern_moon
+    clock: '19:00'
+    lines: [DLG-Z13-001]
+  locations: [LOC-OBS]
+  viewpoints_new: [VP-OBS-1]
+  # каркас и роспись (14.4): панорама обсерватории, крупные планы загадок и тамбура (экраны загадок рисует код)
+  assets_new: [pan_obs_1, cu_obs_eyepiece, cu_obs_scope, cu_obs_table, cu_obs_globe_pins, cu_obs_crown, cu_obs_desk,
+               cu_obs_hatch, cu_tower_tambour, cu_tower_tambour_dawn, item_tarn_loupe]
+  # реплики до прошлой загадки (3.2): проверка сверху вниз, первая подходящая; missing — условие, которого нет
+  blocked_lines:
+    PZ-OBS-02: [ { missing: solved.PZ-OBS-01, line: DLG-OBS-020 } ]
+    PZ-OBS-03: [ { missing: solved.PZ-OBS-02, line: DLG-OBS-030 } ]
+    PZ-OBS-04: [ { missing: solved.PZ-OBS-03, line: DLG-OBS-040 } ]
+  # первое касание стола на С: следом — штанга стёкол (texts 2.3)
+  then_on_hard:
+    DLG-OBS-031: DLG-OBS-033
+  # OBS-05 на С: касание пера с затёртым знаком (texts 2.5)
+  smeared_line: DLG-OBS-054
+  events:
+    - id: EV-FELIX-ARRIVES
+      after: puzzle.PZ-OBS-05
+      lines: [DLG-OBS-053, DLG-FELIX13-000, DLG-FELIX13-001, DLG-FELIX13-002, DLG-FELIX13-003, DLG-FELIX13-004,
+              DLG-FELIX13-005, DLG-FELIX13-006]
+      opens: PZ-CASE-05
+      autosave: true
+    - id: EV-FELIX-RUNS
+      after: puzzle.PZ-CASE-05
+      requires: [CL-LOCK-SET]
+      lines: [DLG-CASE05-WIN-002, DLG-CASE05-WIN-003, DLG-CASE05-WIN-004, DLG-CASE05-WIN-005]
+      video: vid_felix_grate
+      after_video: [DLG-Z13-RUN-001]
+      sets: [ev.EV-TOWER-LOCK]
+      gives: [CL-ACCUSED]
+      to: cu_tower_tambour
+    - id: EV-NIGHT-WAIT
+      after: ev.EV-FELIX-RUNS
+      lines: [DLG-Z13-NIGHT-001, DLG-Z13-NIGHT-002, DLG-Z13-NIGHT-003, DLG-Z13-NIGHT-004, DLG-Z13-NIGHT-005]
+      clock: '06:30'
+      autosave: true
+  # неверный обвиняемый (6.6): опровержение (values PZ-CASE-05.refute), затем FB-CASE05-WHO и снова «Кто»
+  wrong_who_line: FB-CASE05-WHO
+  text_params:
+    felix_reg_no: PZ-SEC-02.all.felix_reg_no
+    telegram_time: PZ-SEC-01.all.telegram_time
+  end:
+    event: EV-ZONE13-END
+    requires: { all_of: [ev.EV-NIGHT-WAIT] }
+    casepage: nb.casepage.zone13
+    next: EPILOGUE
+  fronts: { max: 1, scope: zone }
+  # эпилог (15): без свободного обхода (решение 87 п. 5) — сцены по порядку, потом итоговый экран → титры → меню
+  epilogue:
+    title_key: slice.epilogue.title
+    scenes:
+      - { id: E1, bg: cu_tower_tambour_dawn, lines: [DLG-EPI-001, DLG-EPI-002, DLG-EPI-003, DLG-EPI-004, DLG-EPI-005, DLG-EPI-006] }
+      - { id: E2, bg: pan_hall_n1_day, lines: [DLG-EPI-010, DLG-EPI-011, DLG-EPI-012, DLG-EPI-013, DLG-EPI-014, DLG-EPI-015,
+                                               DLG-EPI-020, DLG-EPI-021, DLG-EPI-022, DLG-EPI-030, DLG-EPI-031, DLG-EPI-040,
+                                               DLG-EPI-041, DLG-EPI-042, DLG-EPI-050, DLG-EPI-051, DLG-EPI-060, DLG-EPI-061,
+                                               DLG-EPI-062] }
+      - { id: E3, bg: pan_hall_n1_day, optional: true }
+      - { id: E5, bg: pan_hall_n1_day, lines: [DLG-EPI-070], gift: PZ-STUDY-07,
+          gift_lines: [DLG-EPI-GIFT, DLG-EPI-GIFT-2], skip_lines: [DLG-EPI-GIFT-SKIP], then: [DLG-EPI-071] }
+      - { id: E6, bg: pan_gate_n1_day, lines: [DLG-EPI-072, DLG-EPI-073] }
+    # финальный ролик (библия 10): заглушка — титры ролика по ключам vid.final.* на тёмном экране
+    film: [vid.final.headline, vid.final.telegram, vid.final.envelope, vid.final.title]
+    casepage: nb.casepage.final
+    casepage_nogift: nb.casepage.final.nogift
+  # строки за необязательные находки (E3, spec 19.2 — флаги сверены ЛД); порядок — как в texts 9.3
+  epilogue_optional:
+    - { line: DLG-EPI-OPT-PHOTO,  then: [DLG-EPI-OPT-PHOTO-2], when: has_clue.CL-WELD-CUT }
+    - { line: DLG-EPI-OPT-ENV,    then: [DLG-EPI-OPT-ENV-2],   when: has_clue.CL-ENVELOPES }
+    - { line: DLG-EPI-OPT-DECK,                                when: has_clue.CL-MARKED-DECK }
+    - { line: DLG-EPI-OPT-LETTER,                              when: has_doc.DOC-VER-LETTER }
+    - { line: DLG-EPI-OPT-RING,                                when: has_doc.DOC-BOUD-DOCTOR }   # 19.3 п. 1: строка — BALLERINA, текст у сценаристки
+    - { line: DLG-EPI-OPT-WIRE,                                when: has_clue.CL-WIRE-TUG }
+  # итоговый экран (15.2, texts 11): головоломки и необязательные находки всей игры; ошибки обвинения — на всех
+  #   уровнях (решение 88), без оценки; после — титры, затем главное меню с отметкой «Дело закрыто» (87 п. 5)
+  final_screen:
+    title: UI-END13-01
+    sub: UI-END13-02
+    puzzles: UI-END13-03
+    optional: UI-END13-04
+    mistakes: UI-END13-05
+    no_mistakes: UI-END13-06
+    credits: UI-END13-07
+    menu: UI-END13-08
+  credits: { title: credits.title, skip: credits.skip }
+  debug:
+    # «Тест: начать с зоны»: зона 13 — после «Конца зоны 12» (z12_enter + всё зоны 12). z13_case — глобус открыт,
+    #   сцена Феликса пройдена, документы у игрока (11.1).
+    start_points:
+      - { id: z13_enter, base: z12_enter, label_key: debug.sp.z13_enter, vp: VP-OBS-1, slice_ended: true,
+          add: { solved: [EV-ZONE12-ENTER, PZ-QUIET-01, EV-TARN-FOUND, PZ-QUIET-02, PZ-MECH-01, PZ-MECH-02, PZ-MECH-04,
+                          PZ-MECH-03, PZ-MECH-05, EV-BELLS, EV-ZONE12-END],
+                 events: [EV-ZONE12-ENTER, EV-TARN-FOUND, EV-BELLS, EV-ZONE12-END],
+                 flags: [vp.VP-TOW-LANDING, vp.VP-QUIET-1, vp.VP-MECH-1, zone12.first.VP-MECH-1, line.DLG-QUIET-026],
+                 give: [GT-P37, GT-P38, GT-P39, IT-SIGNET, CL-BELL-HOUR, CL-TARN-ASK, CL-LOCK-MODE, CL-MECH-RUN,
+                        CL-MODE-LEVER, CL-BELLS-ARMED, CL-LOCK-SET,
+                        # с касаний прошлых зон (не с загадок): картина холла (LL-2), последняя запись дневника
+                        SNAP-HALL-PAINTING, CL-DIARY-LAST] } }
+    test_starts:
+      - { id: z13_enter, base: z13_enter, label_key: debug.test.z13_enter }
+      - { id: z13_case, base: z13_enter, label_key: debug.test.z13_case, slice_ended: false,
+          add: { solved: [EV-ZONE13-ENTER, PZ-OBS-01, PZ-OBS-02, PZ-OBS-03, PZ-OBS-04, PZ-OBS-05, EV-FELIX-ARRIVES],
+                 events: [EV-ZONE13-ENTER, EV-FELIX-ARRIVES],
+                 flags: [vp.VP-OBS-1],
+                 give: [CL-SCOPE-READY, CL-SCOPE-AIMED, CL-STARS-MAP, CL-GLOBE-PINS, DOC-WILL, DOC-CONFESSION,
+                        DOC-BLUEPRINTS] } }
+
+events:
+  - { id: EV-ZONE13-ENTER,  kind: sequence }    # вход в зону 13 (Zone13.enter): обсерватория, G-53
+  - { id: EV-FELIX-ARRIVES, kind: sequence }    # Феликс у люка (Zone13.felix_scene) → обвинение
+  - { id: EV-FELIX-RUNS,    kind: sequence }    # бегство и решётки G1, G2 (Zone13.felix_runs)
+  - { id: EV-NIGHT-WAIT,    kind: sequence }    # ночь у механизма → рассвет
+  - { id: EV-ZONE13-END,    kind: zone_end }    # конец зоны → эпилог (EpiloguePlayer)
+  - { id: EV-GAME-END,      kind: zone_end }    # конец игры: итоговый экран → титры → меню «Дело закрыто»

@@ -61,8 +61,6 @@ strings:
   room.tower_landing:     { ru: "Нижняя площадка башни", en: "The tower's lower landing" }
   room.quiet:             { ru: "Тихая камера", en: "The Silent Chamber" }
   room.mech:              { ru: "Комната механизма", en: "The mechanism room" }
-  map.sheet.tower:        { ru: "Башня", en: "The tower" }
-  map.sheet.tower.grate:  { ru: "Решётка", en: "Grille" }
   vp.cu_tower_landing:    { ru: "Башня: нижняя площадка", en: "Tower: lower landing" }
   vp.VP-QUIET-1:          { ru: "Тихая камера", en: "The Silent Chamber" }
   vp.VP-MECH-1:           { ru: "Комната механизма", en: "The mechanism room" }

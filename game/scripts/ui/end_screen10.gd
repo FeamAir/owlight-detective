@@ -9,6 +9,14 @@ signal new_game
 signal main_menu
 
 
+## The case page of zone 10 for the level (slice_10 end casepage / casepage_hard).
+static func casepage_key(st: GameState) -> String:
+	var cfg := Zone10.end_cfg(st.data)
+	if st.difficulty == "hard" and str(cfg.get("casepage_hard", "")) != "":
+		return str(cfg["casepage_hard"])
+	return str(cfg.get("casepage", ""))
+
+
 func _ready() -> void:
 	UiKit.full_rect(self)
 	var bg := ColorRect.new()
@@ -23,6 +31,12 @@ func _ready() -> void:
 	var stats := Zone10.end_stats(Game.state)
 	v.add_child(UiKit.label(Game.t("UI-END10-03", {"n": stats["puzzles"], "m": stats["puzzles_total"]}), UiKit.FONT_UI, UiKit.IVORY))
 	v.add_child(UiKit.label(Game.t("UI-END10-04", {"n": stats["clues"]}), UiKit.FONT_UI, UiKit.IVORY))
+	var cp := casepage_key(Game.state)
+	if cp != "":
+		var cl := UiKit.label(Game.t(cp), UiKit.FONT_UI - 6, UiKit.FOG)       # the case page of zone 10 (texts)
+		cl.name = "CasePage"
+		cl.autowrap_mode = TextServer.AUTOWRAP_WORD
+		v.add_child(cl)
 	v.add_child(UiKit.label(Game.t("end2.stats.time", {"time": Game.format_time(Game.state.play_time)}), UiKit.FONT_UI, UiKit.FOG))
 	var row := HBoxContainer.new()
 	if Zone11.available(Game.data):

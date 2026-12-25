@@ -210,7 +210,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.5536
-      v: 0.3714
+      v: 0.3805
   VP-BOUD-1:
     heading: 74.0
     interior: true
@@ -468,7 +468,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.3036
-      v: 0.3714
+      v: 0.3805
   VP-CHAP-1:
     heading: 0.0
     interior: true
@@ -1302,17 +1302,17 @@ viewpoints:
         pitch: -11.1
         size_deg: 23.6
       HS-MECH-GRATE:
-        yaw: 264.8
-        pitch: 43.6
-        size_deg: 32.9
+        yaw: 266.3
+        pitch: 34.1
+        size_deg: 27.0
       HS-MECH-HIGHLEVER:
         yaw: 331.5
         pitch: 27.3
         size_deg: 10.7
       HS-MECH-KEYS:
-        yaw: 303.7
-        pitch: -18.1
-        size_deg: 19.0
+        yaw: 308.2
+        pitch: -17.2
+        size_deg: 19.1
       HS-MECH-PANEL:
         yaw: 356.6
         pitch: -5.7
@@ -1322,9 +1322,9 @@ viewpoints:
         pitch: -19.6
         size_deg: 21.7
       exit:VP-MECH-1>VP-TOW-LANDING:
-        yaw: 243.4
-        pitch: -15.6
-        size_deg: 65.7
+        yaw: 267.5
+        pitch: -9.9
+        size_deg: 54.4
   VP-MUS-1:
     heading: 0.0
     interior: true
@@ -1597,7 +1597,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.0857
-      v: 0.3714
+      v: 0.3805
   VP-PASS-2:
     heading: 90.0
     interior: true
@@ -1628,7 +1628,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.8893
-      v: 0.6114
+      v: 0.6263
   VP-PATH-1:
     heading: 238.0
     interior: false
@@ -1709,7 +1709,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.8661
-      v: 0.5886
+      v: 0.6029
   VP-SEC-1:
     heading: 41.0
     interior: true
@@ -1955,9 +1955,9 @@ viewpoints:
         pitch: -26.6
         size_deg: 8.0
       exit:VP-TOW-LANDING>VP-MECH-1:
-        yaw: 295.6
-        pitch: -6.7
-        size_deg: 50.1
+        yaw: 289.0
+        pitch: -5.1
+        size_deg: 38.9
       exit:VP-TOW-LANDING>VP-PASS-2:
         yaw: 197.1
         pitch: -8.4
@@ -1969,7 +1969,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.8732
-      v: 0.7
+      v: 0.7171
   VP-WORK-0:
     heading: 0.0
     interior: false

@@ -34,29 +34,7 @@ assets/cu/*.jpg*
 # (2026-12-24, docs/art/zone9-paint-log.md, artist 1).
 # zone 10 blockout outputs, NOT painted yet (slice-10 v0.3) — art_src/blockout_zone10.gd; same rule as zone 5.
 # zone 11 blockout outputs, NOT painted yet (slice-11 v0.2) — art_src/blockout_zone11.gd; same rule as zone 5.
-!assets/pano/pan_pass_1.jpg*
-!assets/pano/pan_pass_2.jpg*
-!assets/cu/cu_pass_cache.jpg*
-!assets/cu/cu_pass_cache_open.jpg*
-!assets/cu/cu_pass_wire.jpg*
-!assets/cu/cu_pass_peephole.jpg*
-!assets/cu/cu_pass_fork.jpg*
-!assets/cu/cu_pass_fork_n.jpg*
-!assets/cu/cu_pass_fork_e.jpg*
-!assets/cu/cu_pass_fork_s.jpg*
-!assets/cu/cu_pass_fork_w.jpg*
-!assets/cu/cu_pass_fork_ring.jpg*
-!assets/cu/cu_pass_fork_arcs.jpg*
-!assets/cu/cu_pass_fork_first_n.jpg*
-!assets/cu/cu_pass_fork_first_e.jpg*
-!assets/cu/cu_pass_fork_first_w.jpg*
-!assets/cu/cu_pass_valve.jpg*
-!assets/cu/cu_pass_valve_dash.jpg*
-!assets/cu/cu_tower_landing.jpg*
-!assets/cu/cu_bil_p34.jpg*
-!assets/cu/cu_pass_periscope.jpg*
-!assets/cu/cu_pass_marks.jpg*
-!assets/cu/cu_pass_plan.jpg*
+# pan_pass_1, pan_pass_2 and the 21 zone 11 close-ups are painted (2026-12-25, docs/art/zone11-paint-log.md, artist 2).
 # zone 12 blockout outputs, NOT painted yet (slice-12 v0.2) — art_src/blockout_zone12.gd; same rule as zone 5.
 !assets/pano/pan_tow_landing.jpg*
 !assets/pano/pan_quiet_1.jpg*

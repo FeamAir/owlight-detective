@@ -33,8 +33,13 @@ func show_main_menu() -> void:
 	m.debug_start.connect(func(lvl: String, sp: Dictionary) -> void:
 		Game.new_game_at(lvl, sp)
 		Game.autosave()
+		if Game.state.slice_ended and Game.state.has("ev." + Zone12.END) and not Zone13.in_zone(Game.state):
+			_show_end12()          # zone 13 start points: on the «Конец зоны 12» screen — its «Дальше» goes up
+			return
 		var e := _explore(true)
-		if Zone12.pending_entry(Game.state):
+		if Zone13.in_zone(Game.state):
+			e.resume_zone13()      # zone 13 test start z13_case: the accusation opens
+		elif Zone12.pending_entry(Game.state):
 			e.enter_zone12()       # zone 12 start points: right after «Конец зоны 11» — the tower's lower landing
 		elif Zone11.pending_entry(Game.state):
 			e.enter_zone11()       # zone 11 start points: right after «Конец зоны 10» — Ida with the lantern
@@ -67,7 +72,19 @@ func _continue() -> void:
 	if not Game.load_game():
 		show_main_menu()
 		return
-	if Game.state.slice_ended and Game.state.has("ev." + Zone12.END):
+	if Zone13.game_ended(Game.state):
+		_show_end13()              # the case is closed: the final screen (no free walk, decision 87 п. 5)
+	elif Zone13.in_epilogue(Game.state):
+		_epilogue()                # a save in the epilogue: it starts again from E1
+	elif Zone13.pending_entry(Game.state):
+		# a save after «Дальше» on «Конец зоны 12»: up into the observatory
+		Game.state.slice_ended = false
+		var e13 := _explore(false)
+		e13.enter_zone13()
+	elif Zone13.in_zone(Game.state):
+		var e13b := _explore(false)
+		e13b.resume_zone13()       # Felix's scene, the accusation or the night where the save left them
+	elif Game.state.slice_ended and Game.state.has("ev." + Zone12.END):
 		_show_end12()
 	elif Zone12.pending_entry(Game.state):
 		# a save after «Дальше» on «Конец зоны 11»: the tower's lower landing
@@ -159,6 +176,7 @@ func _explore(fresh: bool) -> ExploreScreen:
 	e.zone10_finished.connect(_show_end10)
 	e.zone11_finished.connect(_show_end11)
 	e.zone12_finished.connect(_show_end12)
+	e.zone13_finished.connect(_epilogue)
 	_set_screen(e)
 	e.start(fresh)
 	return e
@@ -333,9 +351,43 @@ func _show_end11() -> void:
 func _show_end12() -> void:
 	Audio.set_screen("end")
 	var s := EndScreen12.new()
+	s.next_zone.connect(func() -> void:
+		# slice-13-spec 2.1: «Дальше» — up through П39 into the observatory
+		Game.state.slice_ended = false
+		Game.autosave()
+		var e := _explore(false)
+		e.enter_zone13())
 	s.new_game.connect(_choose_difficulty)
 	s.main_menu.connect(show_main_menu)
 	_set_screen(s)
+
+
+## The epilogue (slice-13-spec 15.1) → the final screen. Watching only; the case is closed for the profile at its end.
+func _epilogue() -> void:
+	Game.current_puzzle = ""
+	Audio.stop_voice()
+	var ep := EpiloguePlayer.new()
+	ep.finished.connect(func() -> void:
+		Zone13.game_end(Game.state, Game.settings)
+		Game.save_settings()
+		Game.autosave()
+		_show_end13())
+	_set_screen(ep)
+
+
+## The final screen (15.2): «Титры» → the credits → the main menu with «Дело закрыто»; a new game from the menu.
+func _show_end13() -> void:
+	Audio.set_screen("end")
+	var s := EndScreen13.new()
+	s.credits.connect(_credits)
+	s.main_menu.connect(show_main_menu)
+	_set_screen(s)
+
+
+func _credits() -> void:
+	var c := CreditsScreen.new()
+	c.done.connect(show_main_menu)
+	_set_screen(c)
 
 
 func _notification(what: int) -> void:

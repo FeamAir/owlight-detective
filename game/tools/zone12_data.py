@@ -37,7 +37,7 @@ Q02_LINES = {"easy": 3, "normal": 6, "hard": 8}           # lines before the end
 Q02_CROSSED = {"easy": 0, "normal": 2, "hard": 3}
 M01_STAGES = {"easy": 4, "normal": 6, "hard": 7}
 M01_TRAY = {"easy": 3, "normal": 6, "hard": 7}
-M03_SIZE = {"easy": (3, 1, 1), "normal": (5, 2, 2), "hard": (6, 2, 3)}             # levers, wheels, links
+M03_SIZE = {"easy": (3, 1, (1,)), "normal": (5, 2, (2,)), "hard": (6, 2, (3, 4))}   # levers, wheels, links (v0.4: С 3 + a decoy in test)
 KEYS = 5
 
 values = z10.values
@@ -299,34 +299,39 @@ def _held(p: dict, st: dict, sign: str) -> bool:
 
 def panel_move(p: dict, st: dict, sign: str) -> tuple[dict, list]:
     """The player moves a lever (one way, once — a ratchet) or clicks a wheel (one way, up to 3). The linkage of a
-    lever moved pushes its target into the link's direction unless a stop holds it (a lever pushed back to the start
-    may be moved again by hand). → (new state, [(sign, pos) pushed])."""
+    lever moved — or of a wheel, at each click (v0.4) — pushes its target into the link's direction unless a stop
+    holds it (a lever pushed back to the start may be moved again by hand). → (new state, [(sign, pos) pushed])."""
     st = dict(st)
     pushed = []
     if sign in p["levers"]:
         if st[sign] >= 1:
             return st, pushed
         st[sign] = 1
-        queue = [(sign, p["levers"][sign])]
-        seen = set()
-        while queue:
-            s, d = queue.pop(0)
-            for ln in p["links"]:
-                if ln["by"] != (s, d) or (s, d) in seen:
-                    continue
-                t, td = ln["moves"]
-                if t not in p["levers"] or _held(p, st, t):
-                    continue
-                pos = 1 if td == p["levers"][t] else 0
-                if st[t] != pos:
-                    st[t] = pos
-                    pushed.append((t, pos))
-                    if pos == 1:
-                        queue.append((t, td))
-            seen.add((s, d))
+        first = (sign, p["levers"][sign])
     elif sign in p["wheels"]:
-        if st[sign] < 3:
-            st[sign] += 1
+        if st[sign] >= 3:
+            return st, pushed
+        st[sign] += 1
+        first = (sign, p["wheels"][sign])
+    else:
+        return st, pushed
+    queue = [first]
+    seen = set()
+    while queue:
+        s, d = queue.pop(0)
+        for ln in p["links"]:
+            if ln["by"] != (s, d) or (s, d) in seen:
+                continue
+            t, td = ln["moves"]
+            if t not in p["levers"] or _held(p, st, t):
+                continue
+            pos = 1 if td == p["levers"][t] else 0
+            if st[t] != pos:
+                st[t] = pos
+                pushed.append((t, pos))
+                if pos == 1:
+                    queue.append((t, td))
+        seen.add((s, d))
     return st, pushed
 
 
@@ -355,21 +360,36 @@ def mech03_orders(p: dict, steps: list) -> list[tuple]:
     return [o for o in sorted(set(itertools.permutations(seq))) if panel_run(p, list(o))[0] == want]
 
 
+def _lcs(a: list, b: list) -> int:
+    t = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            t[i + 1][j + 1] = t[i][j] + 1 if x == y else max(t[i][j + 1], t[i + 1][j])
+    return t[-1][-1]
+
+
 def mech03_constraints(p: dict, steps: list) -> int:
-    """The ordering fixes («поправки», 10.3): the links fired by a listed lever whose target must not end where the
-    link puts it — each needs its stop set before (or, with no stop, the order of the two levers)."""
+    """The ordering fixes («поправки», 11.2 п. 6, v0.4): the fewest steps to move — the list's length minus the
+    longest common subsequence of the list and a right order, the best of the right orders."""
+    seq = [s for s, _ in steps]
+    orders = mech03_orders(p, steps)
+    if not orders:
+        return 0
+    return len(seq) - max(_lcs(seq, list(o)) for o in orders)
+
+
+def mech03_single_moves(p: dict, steps: list) -> list[list]:
+    """The orders one step's move away from the list (a step taken out and put elsewhere, n·(n−1)) that set the panel."""
+    seq = [s for s, _ in steps]
     want = panel_target(p, steps)
-    listed = {s for s, _ in steps}
-    n = 0
-    for ln in p["links"]:
-        s, d = ln["by"]
-        if s not in listed:
-            continue
-        t, td = ln["moves"]
-        pos = 1 if td == p["levers"].get(t) else 0
-        if want.get(t) != pos:
-            n += 1
-    return n
+    out = []
+    for i in range(len(seq)):
+        rest = seq[:i] + seq[i + 1:]
+        for j in range(len(seq)):
+            o = rest[:j] + [seq[i]] + rest[j:]
+            if o != seq and panel_run(p, o)[0] == want:
+                out.append(o)
+    return out
 
 
 def mech03_faults(vals: dict, lvl: str) -> list[str]:
@@ -380,7 +400,7 @@ def mech03_faults(vals: dict, lvl: str) -> list[str]:
     if "target" in v:
         out.append("target is PZ-QUIET-02.<lvl>.answer — not duplicated (10.1)")
     nl, nw, nk = M03_SIZE[lvl]
-    if (len(p["levers"]), len(p["wheels"]), len(p["links"])) != (nl, nw, nk):
+    if (len(p["levers"]), len(p["wheels"])) != (nl, nw) or len(p["links"]) not in nk:
         out.append(f"{len(p['levers'])} levers / {len(p['wheels'])} wheels / {len(p['links'])} links, the spec has "
                    f"{nl} / {nw} / {nk} (6.7)")
     for s, d in p["levers"].items():
@@ -397,8 +417,9 @@ def mech03_faults(vals: dict, lvl: str) -> list[str]:
         if a in WHEEL_DIRS and p["wheels"].get(s) != a:
             out.append(f"step [{s}, {a}]: no wheel {s} turning {a} (10.3)")
     for ln in p["links"]:
-        if ln["by"][0] not in p["levers"] or p["levers"][ln["by"][0]] != ln["by"][1]:
-            out.append(f"link {ln['by']}: not a lever's own move")
+        own = {**p["levers"], **p["wheels"]}
+        if own.get(ln["by"][0]) != ln["by"][1]:
+            out.append(f"link {ln['by']}: not a lever's or a wheel's own move")
         if ln["moves"][0] not in p["levers"]:
             out.append(f"link → {ln['moves']}: not a lever")
     if out:
@@ -410,15 +431,24 @@ def mech03_faults(vals: dict, lvl: str) -> list[str]:
     orders = mech03_orders(p, steps)
     if not orders:
         out.append("no order of the list sets the panel (11.2 п. 6)")
-    if lvl == "hard" and mech03_constraints(p, steps) < 2:
-        out.append(f"{mech03_constraints(p, steps)} ordering fix(es) on hard (≥ 2, 11.2 п. 6)")
+    fixes = mech03_constraints(p, steps)
+    if lvl == "hard" and fixes < 2:
+        out.append(f"{fixes} ordering fix(es) on hard (≥ 2, 11.2 п. 6, v0.4)")
+    if lvl != "hard" and orders and fixes != 1:
+        out.append(f"{fixes} ordering fixes on {lvl} (1, 11.2 п. 6, v0.4)")
+    if lvl == "hard" and mech03_single_moves(p, steps):
+        out.append(f"one step's move sets the panel: {mech03_single_moves(p, steps)[0]} (11.2 п. 6, v0.4)")
     space = 2 ** len(p["levers"]) * 4 ** len(p["wheels"])
     if lvl != "easy" and space < MIN_SPACE:
         out.append(f"space {space} < 300")
+    cased = [int(i) for i in v.get("cased") or []]
     if lvl == "hard":
-        for i in v.get("cased") or []:
-            if not 0 <= int(i) < len(p["links"]):
-                out.append(f"cased link {i} unknown")
+        # v0.4 (6.7): the casing hides exactly the wheel's link; its plate tells it in signs
+        wl = [k for k, ln in enumerate(p["links"]) if ln["by"][0] in p["wheels"]]
+        if len(wl) != 1 or cased != wl:
+            out.append(f"cased {cased}: exactly the one link from a wheel {wl} (6.7, v0.4)")
+    elif cased:
+        out.append("a casing only on hard")
     return out
 
 
@@ -433,14 +463,22 @@ def mech05_answer(vals: dict, lvl: str) -> list[int]:
     return [keys.index(c) + 1 if c in keys else 0 for c in melody_colors(vals, lvl)]
 
 
-def bells_over(keys: list) -> list:
-    """The bells hanging over the handles (the screen's picture): the handles' bells turned by two places — on hard
-    (and on normal, the wires crossing) no handle stands under its own bell."""
+def bells_ring(keys: list, shift: int) -> list:
+    """The bells round the belfry, from the bell over the stair (position 0) clockwise seen from below (6.8, v0.3):
+    handle k rings bell (k + shift) mod 5 — bells[(k + shift) mod 5] = keys[k]."""
     n = len(keys)
-    return [keys[(i + 2) % n] for i in range(n)]
+    out = [""] * n
+    for k in range(n):
+        out[(k + shift) % n] = keys[k]
+    return out
 
 
-def mech05_faults(vals: dict, lvl: str) -> list[str]:
+# 6.8 / 10.1 (v0.3): the handles' marks and the wires by level
+M05_LOOK = {"easy": ("shape", "visible"), "normal": ("none", "visible"), "hard": ("none", "boxed")}
+
+
+def mech05_faults(vals: dict, lvl: str, other: dict | None = None) -> list[str]:
+    """11.2 п. 7 (v0.3). `other` — the other profile's values (release vs test): the shift differs on Н and С."""
     out = []
     v = values(vals, "PZ-MECH-05", lvl)
     keys = [str(k) for k in v.get("keys") or []]
@@ -454,29 +492,40 @@ def mech05_faults(vals: dict, lvl: str) -> list[str]:
     ans = [int(a) for a in v.get("answer") or []]
     if ans != mech05_answer(vals, lvl):
         out.append(f"answer {ans} ≠ handles for the melody {mech05_answer(vals, lvl)} (11.2 п. 7)")
-    want = {"easy": "shape", "normal": "none", "hard": "shape_shuffled"}[lvl]
-    if str(v.get("handles", "")) != want:
-        out.append(f"handles {v.get('handles')!r} ≠ {want!r} (6.8)")
-    un = [int(u) for u in v.get("unmarked") or []]
-    if lvl == "hard":
-        if len(un) != 2:
-            out.append(f"{len(un)} unmarked bells (two, 11.2 п. 7)")
-        for u in un:
-            if not 1 <= u <= KEYS or keys[u - 1] not in mel:
-                out.append(f"unmarked bell at handle {u}: not in the melody (11.2 п. 7)")
-        # 14.3 C4: the handle's shape names its bell's hammer; the melody's notes carry colour + shape — every note
-        #   has exactly one handle of its shape, so the unmarked bells need nothing more
-        shapes = [COLOR_SHAPE[k] for k in keys]
-        for n in values(vals, "PZ-HALL-01", lvl).get("melody") or []:
-            if shapes.count(str(n[1])) != 1:
-                out.append(f"melody note {n}: {shapes.count(str(n[1]))} handle(s) of its shape")
-        if any(a == b for a, b in zip(keys, bells_over(keys))):
-            out.append("a handle stands under its own bell")
-        pos_trap = [bells_over(keys).index(c) + 1 for c in mel]
+    for old in ("handles", "unmarked"):
+        if old in v:
+            out.append(f"{old}: gone in v0.3 (handle_marks / wires; no unmarked bells, C4 closed)")
+    shift = v.get("shift")
+    if not isinstance(shift, int) or not 0 <= shift < KEYS:
+        out.append(f"shift {shift!r}: 0…4 (10.1)")
+        return out
+    if lvl == "easy" and shift != 0:
+        out.append(f"shift {shift}: easy has each handle under its own bell (0)")
+    if lvl != "easy" and shift == 0:
+        out.append("shift 0: on normal and hard the handle is not under its bell")
+    bells = [str(c) for c in v.get("bells") or []]
+    if bells != bells_ring(keys, shift):
+        out.append(f"bells {bells} ≠ keys turned by the shift {bells_ring(keys, shift)} (bells[(k + shift) mod 5] = keys[k])")
+    marks, wires = M05_LOOK[lvl]
+    if str(v.get("handle_marks", "")) != marks or str(v.get("wires", "")) != wires:
+        out.append(f"handle_marks / wires {v.get('handle_marks')!r} / {v.get('wires')!r} ≠ {marks!r} / {wires!r} (6.8)")
+    if bool(v.get("wiring_plate", False)) != (lvl == "hard"):
+        out.append("the wiring plate on the casing — on hard only, and there always (6.8)")
+    if lvl != "easy":
+        # the trap: the bell hanging over a handle's place is not the one its wire rings
+        pos_trap = [bells.index(c) + 1 if c in bells else 0 for c in mel]
         if pos_trap == ans:
-            out.append("going by the bell above gives the answer (the trap must differ)")
-    elif un:
-        out.append("unmarked bells only on hard")
+            out.append("going by the bell over the handle gives the answer (the trap must differ)")
+        if other is not None:
+            os_ = values(other, "PZ-MECH-05", lvl).get("shift")
+            if os_ == shift:
+                out.append(f"shift {shift} is the same in test and release (10.1 / 10.2: test 2, release 3)")
+    if lvl == "hard":
+        # the plate is one reading: a single «лестница» mark, five points, a line from each to one handle — the mark
+        #   is the only thing that fixes the turn; with five different bells only one turn matches the ring
+        turns = [t for t in range(KEYS) if bells_ring(keys, (shift + t) % KEYS) == bells]
+        if turns != [0]:
+            out.append(f"the wiring plate reads {len(turns)} ways")
     for n in values(vals, "PZ-HALL-01", lvl).get("melody") or []:
         if COLOR_SHAPE.get(str(n[0])) != str(n[1]):
             out.append(f"melody note {n}: colour and shape disagree (9.3)")
@@ -626,7 +675,7 @@ def check_values(d, rep) -> None:
                 rep.err(f"{w} PZ-MECH-04.{lvl}: {f} (spec 11.2 п. 5)")
             for f in mech03_faults(vals, lvl):
                 rep.err(f"{w} PZ-MECH-03.{lvl}: {f} (spec 11.2 п. 6)")
-            for f in mech05_faults(vals, lvl):
+            for f in mech05_faults(vals, lvl, other if prof == "release" else None):
                 rep.err(f"{w} PZ-MECH-05.{lvl}: {f} (spec 11.2 п. 7)")
         for f in codes_faults(vals):
             rep.err(f"{w}: {f} (spec 11.2 п. 9, decision 73)")
@@ -746,6 +795,13 @@ def check(d: dict, rep, check_line=None) -> dict:
     check_values(d, rep)
     check_texts(d, rep)
     check_graph(d, rep)
+    # QA zone12-blockout-r1 С-4: the window «Всё ли собрано?» names the bonus puzzles of zones 1–12 by pz.title.*
+    nl = d.get("nodes_list") or list((d.get("nodes") or {}).values())
+    strings = d.get("strings") or {}
+    for n in nl:
+        if n.get("kind") == "puzzle" and n.get("mandatory") is False and int(n.get("zone", 1) or 1) <= 12 \
+                and f"pz.title.{n['id']}" not in strings:
+            rep.warn(f"pz.title.{n['id']}: no title — the window «Всё ли собрано?» names it by its room (the writer)")
     if check_line:
         s12 = d.get("slice12") or {}
         for ev in s12.get("events") or []:

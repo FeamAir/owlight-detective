@@ -293,6 +293,12 @@ viewpoints:
     ambience:
       - { file: amb/amb_hall_clock_big_loop, volume_db: -6 }
       - { file: amb/amb_wind_light_loop, volume_db: -18 }
+  # зона 13 (slice-13-spec 4.1): обсерватория под куполом — ветер в щелях, ход часов этажом ниже; заготовки
+  VP-OBS-1:
+    surface: wood
+    ambience:
+      - { file: amb/amb_wind_light_loop, volume_db: -14 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -20 }
   VP-CONS-1:                 # оранжерея: влажно, капель, ветер за стеклом
     surface: tile
     ambience:

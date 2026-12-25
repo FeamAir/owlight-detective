@@ -56,6 +56,8 @@ echo "== tools: zone 11 solvers — spec examples, unique answers, the maze gene
 python3 "$GAME_DIR/tools/test_zone11_solvers.py" 2>&1 | tail -3
 echo "== tools: zone 12 solvers — spec examples, unique answers, the panel simulator (tools/test_zone12_solvers.py)"
 python3 "$GAME_DIR/tools/test_zone12_solvers.py" 2>&1 | tail -3
+echo "== tools: zone 13 solvers — spec examples, one answer, the pin generator, the accusation (tools/test_zone13_solvers.py)"
+python3 "$GAME_DIR/tools/test_zone13_solvers.py" 2>&1 | tail -3
 
 echo "== import"
 "$GODOT" --headless --path "$GAME_DIR" --import >"$LOG_DIR/import.log" 2>&1 || { cat "$LOG_DIR/import.log"; exit 1; }
@@ -87,6 +89,7 @@ run smoke9 res://tests/smoke_zone9.gd     # zone 9: the nursery, the boudoir, «
 run smoke10 res://tests/smoke_zone10.gd   # zone 10: the cellar, the boiler room, the passage to «Конец зоны 10» on every level, both branches of Ф-V-1
 run smoke11 res://tests/smoke_zone11.gd   # zone 11: the passages, the tape, the supper grid, the call to Hald, the maze to «Конец зоны 11» on every level
 run smoke12 res://tests/smoke_zone12.gd   # zone 12: the tower — the door, Tarn, the notes, the mechanism, the bells, П39 to «Конец зоны 12» on every level
+run smoke13 res://tests/smoke_zone13.gd   # zone 13: the observatory, the accusation, the epilogue to «Дело закрыто» in the main menu on every level
 
 if [ "$fail" -ne 0 ]; then
   echo "TESTS FAILED"

@@ -246,7 +246,20 @@ func _tap_board(scr: Node, pos: Vector2) -> void:
 ## блокнота» (only the matching ones offered); hard after a pick among everything found (a wrong one — «Не то»).
 ## Rule 29 (decision 73; QA r1 В-3): the sources beside SEC-02, STUDY-05 and MUS-02 — easy at once; normal: only
 ## after «Приложить», the picker offers the matching ones; hard: everything found, a wrong pick — «Не то».
+## QA r2: GATE-04's column — «Приложить» (while offered) and the four slots — fits without scrolling, buttons ≥ 96 px.
+func _gate_fits(scr: Node, when: String) -> void:
+	scr.select_slot("")
+	await _frames(3)
+	var col: Control = scr.side.get_parent().get_parent()
+	var h: float = scr.side.get_combined_minimum_size().y
+	_expect(h <= col.size.y + 1.0, "GATE-04 %s, %s: the column fits without scrolling (%d > %d)" % [_lvl, when, h, col.size.y])
+	for b in scr.side.find_children("*", "Button", true, false):
+		_expect(b.size.y >= 95.5, "GATE-04 %s, %s: «%s» at least 96 px high (%d)" % [_lvl, when, b.text, b.size.y])
+
+
 func _sources(scr: Node, pz: String) -> void:
+	if pz == "PZ-GATE-04":
+		await _gate_fits(scr, "before «Приложить»")
 	if pz == "PZ-PASS-02":
 		await _frames(2)
 		var col: Control = scr.side.get_parent().get_parent()
@@ -595,6 +608,7 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 			_expect(fs >= 11 and font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= cs.x - 8,
 				"DIN-02: «%s» whole on its card of the snapshot (%d px, QA r1 С-2)" % [nm, fs])
 	if pz == "PZ-GATE-04":
+		await _gate_fits(scr, "after attaching")
 		var gr: Array = scr.gate_rects()
 		var gsz: int = scr.gate_text_size()
 		_expect(scr._gate_text_h(gr[2], gsz) <= Rect2(gr[2]).size.y and gsz >= 16,

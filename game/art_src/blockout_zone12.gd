@@ -39,10 +39,14 @@ const DOOR := Vector3(7.75, FL, -53.65)  # П37 (its sill centre)
 const DOOR_W := 0.8
 const DOOR_H := 1.9
 const PART := Vector2(-53.75, -53.55)    # the partition between the landing and the chamber (z)
-const COR_X := Vector2(7.25, 8.25)       # the passage from П36 (z −48.5…−52.0)
-const COR_Z0 := -48.5
-const STAIR := Vector2(6.8, -52.8)       # П38: the newel, radius 0.8
-const STAIR_R := 0.8
+const COR_X := Vector2(7.25, 8.25)       # the passage from П36 (v0.3: from the foot of zone 11's steps to z −52.0)
+const COR_Z0 := -48.9                    # the foot of zone 11's maze steps (blockout_zone11 _maze_steps: −51.5 + 10 × 0.26)
+const COR_STEP := 0.3                    # v0.3: FL + 0.6 → FL in two steps of 0.3 inside the corridor, at its foot end
+const STAIR := Vector2(6.35, -52.8)      # П38: the newel, radius 0.6 (v0.3: x 5.75…6.95, cut into the west wall)
+const STAIR_R := 0.6
+const STAIR_WALL := 5.75                 # the west wall by the stair is 0.25 (x 5.5…5.75), the outside unchanged
+const KEYS_Z := Vector2(-54.9, -53.5)    # MECH-05's handles on the west wall (v0.3)
+const STAIR_TOP := FM + 3.2              # the stair's recess in the west wall goes up to over П39
 const G1_Y := FL + 2.4
 const G2_Y := F + 2.6                    # decision 87 п. 4 (slice-13-spec 7.3): over the vestibule
 const P39_Y := FM + 2.6
@@ -132,7 +136,8 @@ func _hollow_tower() -> void:
 	var sh: Color = BO.STONE.darkened(0.05)
 	var top := 24.0
 	var sy := F + 2.3                                     # the shaft's ceiling (zone 10)
-	_slab(TX0 - WT, TX0, 0.0, top, TZ0 - WT, TZ1 + WT, sh)                     # west
+	_wslab(TX0 - WT, TX0, 0.0, STAIR_TOP, TZ0 - WT, TZ1 + WT, sh)              # west, the stair's recess in it
+	_slab(TX0 - WT, TX0, STAIR_TOP, top, TZ0 - WT, TZ1 + WT, sh)
 	_slab(TX0, TX1 + WT, 0.0, top, TZ0 - WT, TZ0, sh)                          # north
 	_slab(TX0, 7.2, 0.0, top, TZ1, TZ1 + WT, sh)                               # south, the outer door's opening in it
 	_slab(8.3, TX1 + WT, 0.0, top, TZ1, TZ1 + WT, sh)
@@ -174,6 +179,26 @@ func _slab(x0: float, x1: float, y0: float, y1: float, z0: float, z1: float, col
 	return b.box(Vector3((x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5), Vector3(x1 - x0, y1 - y0, z1 - z0), col, 0.0, solid)
 
 
+## A slab of the west wall with the stair's recess (v0.3, 4.1): where the stair's z range crosses it, the wall keeps
+## only x … STAIR_WALL (0.25 of stone outside) — the newel stair is cut into the wall's thickness.
+func _wslab(x0: float, x1: float, y0: float, y1: float, z0: float, z1: float, col: Color = STONE, solid: bool = true) -> void:
+	var s0 := STAIR.y - STAIR_R - 0.02
+	var s1 := STAIR.y + STAIR_R + 0.02
+	if z1 <= s0 or z0 >= s1 or x1 <= STAIR_WALL:
+		_slab(x0, x1, y0, y1, z0, z1, col, solid)
+		return
+	if z0 < s0:
+		_slab(x0, x1, y0, y1, z0, s0, col, solid)
+	if z1 > s1:
+		_slab(x0, x1, y0, y1, s1, z1, col, solid)
+	# the recess: its back (a full wall keeps its outer 0.25; a room's skin becomes the recess's own back face, the
+	#   outer wall being in Room_shell, hidden in the rooms' views — QA: the lake seen through the mechanism room's wall)
+	_slab(minf(x0, STAIR_WALL - SKIN), STAIR_WALL, y0, y1, maxf(z0, s0), minf(z1, s1), col, solid)
+	if x1 - x0 < WT:                                     # a skin: the recess's two sides up to the skin's face
+		_slab(STAIR_WALL, x1, y0, y1, maxf(z0, s0), maxf(z0, s0) + 0.04, col, solid)
+		_slab(STAIR_WALL, x1, y0, y1, minf(z1, s1) - 0.04, minf(z1, s1), col, solid)
+
+
 func _r_at(eye: Vector2, p: Vector3, size_deg: float) -> float:
 	return Vector2(p.x - eye.x, p.z - eye.y).length() * tan(deg_to_rad(size_deg * 0.5))
 
@@ -188,6 +213,7 @@ func _lantern(eye: Vector2, y: float, toward: float, energy: float = 6.0) -> voi
 	var p := Vector3(eye.x + sin(a) * 0.25, y + 1.15, eye.y - cos(a) * 0.25)
 	var l: OmniLight3D = b._omni(p, LANTERN, energy, 6.0, true)
 	l.omni_attenuation = 2.0
+	l.omni_shadow_mode = OmniLight3D.SHADOW_CUBE        # QA Н-5: no paraboloid seams (black triangles in the corners)
 	var f: OmniLight3D = b._omni(p + Vector3(0, 0.4, 0), LANTERN, 0.35, 9.0, false)
 	f.omni_attenuation = 1.0
 
@@ -206,7 +232,7 @@ func _courses(origin: Vector3, along: Vector3, n: Vector3, length: float, y0: fl
 ## The four walls of the tower's inside between y0 and y1 (outside the field x 6.0…9.5, z −55.5…−52.0).
 func _tower_walls(y0: float, y1: float, col: Color = STONE) -> void:
 	# inner skins (SKIN thick): the walls' outer faces are _hollow_tower's (no two faces in one plane)
-	_slab(TX0 - SKIN, TX0, y0, y1, TZ0 - SKIN, TZ1 + SKIN, col)
+	_wslab(TX0 - SKIN, TX0, y0, y1, TZ0 - SKIN, TZ1 + SKIN, col)
 	_slab(TX1, TX1 + SKIN, y0, y1, TZ0 - SKIN, TZ1 + SKIN, col)
 	_slab(TX0, TX1, y0, y1, TZ0 - SKIN, TZ0, col)
 	_slab(TX0, TX1, y0, y1, TZ1, TZ1 + SKIN, col)
@@ -293,19 +319,25 @@ func _landing() -> void:
 	b._room("z12land")
 	_obj("z12_land_floor")
 	_slab(TX0, TX1, FL - 0.25, FL, LAND_Z0 - 0.2, TZ1, FLOOR_C)
-	_slab(COR_X.x - 0.2, COR_X.y + 0.2, FL - 0.25, FL, TZ1, COR_Z0, FLOOR_C)
+	_slab(COR_X.x, COR_X.y, FL - 0.25, FL, TZ1, COR_Z0 - 2.0 * COR_STEP, FLOOR_C)
+	for k in 2:                                          # the two steps up to the steps' foot (FL + 0.3, FL + 0.6)
+		var z0 := COR_Z0 - (2 - k) * COR_STEP
+		_slab(COR_X.x, COR_X.y, FL - 0.25, FL + (k + 1) * COR_STEP, z0, z0 + COR_STEP, FLOOR_C)
 	_obj("z12_land_walls")
-	_slab(TX0 - WT, TX0, FL, FL + LAND_H, LAND_Z0 - 0.2, TZ1 + WT)                           # west
+	_wslab(TX0 - WT, TX0, FL, FL + LAND_H, LAND_Z0 - 0.2, TZ1 + WT)                          # west, the stair's recess
+	_slab(STAIR_WALL, TX0, FL - 0.25, FL, STAIR.y - STAIR_R, STAIR.y + STAIR_R, FLOOR_C)       # the recess's floor
 	_slab(TX1, TX1 + WT, FL, FL + LAND_H, LAND_Z0 - 0.2, TZ1 + WT)                           # east
 	_slab(TX0, COR_X.x, FL, FL + LAND_H, TZ1, TZ1 + WT)                                      # south, the passage in it
 	_slab(COR_X.y, TX1, FL, FL + LAND_H, TZ1, TZ1 + WT)
 	_slab(COR_X.x, COR_X.y, FL + 2.0, FL + LAND_H, TZ1, TZ1 + WT)
-	_slab(COR_X.x - 0.3, COR_X.x, FL, FL + 2.0, TZ1 + WT, COR_Z0, STONE_D)                   # the passage's walls
-	_slab(COR_X.y, COR_X.y + 0.3, FL, FL + 2.0, TZ1 + WT, COR_Z0, STONE_D)
-	_slab(COR_X.x - 0.3, COR_X.y + 0.3, FL + 2.0, FL + 2.2, TZ1, COR_Z0, DARK)
-	_slab(COR_X.x, COR_X.y, FL, FL + 2.0, COR_Z0, COR_Z0 + 0.1, DARK, false)                 # П36 far behind: dark
+	# the passage has no walls of its own past the tower's wall: from z −51.5 on it is in Room_pass2's volume (zone 11's
+	#   steps and their dark shell are its sides and roof — v0.3, 4.1: «стен коридора в объёме Room_pass2 не строить»);
+	#   dark backdrops just outside that shell (x 7.1…9.3, z −51.5…−48.2) keep the hidden outside world out of the view
+	_slab(6.9, 7.05, FL - 0.5, FP + 2.8, TZ1 + WT, -48.1, DARK, false)
+	_slab(9.35, 9.5, FL - 0.5, FP + 2.8, TZ1 + WT, -48.1, DARK, false)
+	_slab(6.9, 9.5, FL - 0.5, FP + 2.8, -48.1, -47.95, DARK, false)
 	_slab(TX0 - WT, TX1 + WT, FL + LAND_H, FL + LAND_H + 0.2, LAND_Z0 - 0.2, TZ1 + WT, STONE_D)   # the vault (flat in blockout)
-	_courses(Vector3(TX0, 0, LAND_Z0), Vector3(0, 0, 1), Vector3(1, 0, 0), TZ1 - LAND_Z0, FL, FL + LAND_H)
+	_courses(Vector3(TX0, 0, LAND_Z0), Vector3(0, 0, 1), Vector3(1, 0, 0), STAIR.y - STAIR_R - LAND_Z0, FL, FL + LAND_H)   # up to the stair
 	_courses(Vector3(TX1, 0, LAND_Z0), Vector3(0, 0, 1), Vector3(-1, 0, 0), TZ1 - LAND_Z0, FL, FL + LAND_H)
 	_partition(true)
 	_door_closed()
@@ -484,8 +516,8 @@ func _notes() -> void:
 ## waistcoat, a white beard, the hands on the knees; no brass on him — the signet he gives to Clara.
 func _tarn_seated(fig: Node3D) -> void:
 	var suit := _mat(Color("#4A4642"))
-	var skin := _mat(Color("#D8BCA4"))
-	var white := _mat(Color("#D8D4CC"))
+	var skin := _mat(Color("#B89C84"))
+	var white := _mat(Color("#9C9890"))                  # QA Н-6: grey-white, not a blown-out patch in the lantern
 	for sx in [-0.09, 0.09]:
 		b._part_capsule(fig, Vector3(sx, 0.47, 0.05), Vector3(sx, 0.47, -0.3), 0.075, suit)          # thighs
 		b._part_capsule(fig, Vector3(sx, 0.44, -0.32), Vector3(sx, 0.06, -0.36), 0.05, suit)         # shins
@@ -510,7 +542,7 @@ func _mech_room() -> void:
 	_slab(STAIR.x - STAIR_R, STAIR.x + STAIR_R, FM - 0.25, FM, STAIR.y - STAIR_R, STAIR.y + STAIR_R, DARK, false)   # the well
 	_obj("z12_mech_walls")
 	_tower_walls(FM, MECH_TOP + 0.3)
-	_courses(Vector3(TX0, 0, TZ0), Vector3(0, 0, 1), Vector3(1, 0, 0), TZ1 - TZ0, FM, MECH_TOP)
+	_courses(Vector3(TX0, 0, TZ0), Vector3(0, 0, 1), Vector3(1, 0, 0), STAIR.y - STAIR_R - TZ0, FM, MECH_TOP)
 	_courses(Vector3(TX1, 0, TZ0), Vector3(0, 0, 1), Vector3(-1, 0, 0), TZ1 - TZ0, FM, MECH_TOP)
 	_cage()
 	_great_dial()
@@ -571,17 +603,40 @@ func _cage() -> void:
 
 ## The great dial from inside (south wall z −52.05, centre y 19.5): matt glass, the numerals mirrored, the hands.
 func _great_dial() -> void:
+	# QA С-7: the back of the great dial reads as one — pale frosted glass lit from outside (the evening), the twelve
+	#   marks and the hands dark on it, mirrored (seen from inside, anticlockwise); an iron ring and the hands' arbor
 	_obj("z12_great_dial")
 	var c := Vector3(7.75, DIAL_Y, TZ1 - 0.04)
-	var g: MeshInstance3D = b.disc(c, 1.2, 0.03, 0.0, GLASS)
+	var g: MeshInstance3D = b.disc(c, 1.2, 0.02, 0.0, GLASS)
 	g.rotation_degrees = Vector3(90, 0, 0)
-	g.material_override = b._mat2(GLASS.darkened(0.45), 0.8, 0.2)
-	b.torus_at(c + Vector3(0, 0, -0.02), 0.04, 1.2, _mat(IRON)).rotation_degrees = Vector3(90, 0, 0)
+	g.material_override = b._mat2(Color("#D8D2C0"), 0.9, 0.0, 0.35)
+	# the iron ring (TorusMesh radii are its inner / outer edges — 0.04…1.2 was the «brown sack» of QA С-7)
+	b.torus_at(c + Vector3(0, 0, -0.02), 1.17, 1.25, _mat(IRON)).rotation_degrees = Vector3(90, 0, 0)
+	var ink := _mat(CHAR)
 	for k in 12:
 		var a := -k * TAU / 12.0                                                          # mirrored: anticlockwise
-		b.box(c + Vector3(sin(a) * 1.02, cos(a) * 1.02, -0.025), Vector3(0.05, 0.16, 0.01), CHAR, 0.0, false)
-	b.obox(c + Vector3(0, 0.3, -0.04), Vector3(0.05, 0.6, 0.02), Basis.IDENTITY, _mat(IRON))
-	b.obox(c + Vector3(0, 0.42, -0.05), Vector3(0.035, 0.85, 0.02), Basis.IDENTITY, _mat(IRON))
+		var long := 0.3 if k % 3 == 0 else 0.18
+		b.obox(c + Vector3(sin(a) * (1.08 - long * 0.5), cos(a) * (1.08 - long * 0.5), -0.03),
+			Vector3(0.07 if k % 3 == 0 else 0.045, long, 0.01), Basis(Vector3(0, 0, 1), -a), ink)
+	# the numerals painted on the outside face, seen through the glass from inside — mirrored (spec 6.6: «цифры видны
+	#   зеркально сквозь стекло»): a two-sided label facing out, read from its back
+	for k in range(1, 13):
+		var na := k * TAU / 12.0                                                          # clockwise from outside
+		var l := Label3D.new()
+		l.text = str(k)
+		l.font_size = 64
+		l.pixel_size = 0.2 / 64.0
+		l.modulate = Color("#2A1E14")
+		l.outline_size = 0
+		l.shaded = false
+		l.double_sided = true
+		l.position = c + Vector3(sin(na) * 0.78, cos(na) * 0.78, -0.035)
+		l.set_meta("obj_id", "z12_great_dial")
+		b._geo.add_child(l)
+	# the hands at 12:00 (the clock stopped; values PZ-MECH-04 start)
+	b.obox(c + Vector3(0, 0.25, -0.045), Vector3(0.07, 0.5, 0.015), Basis.IDENTITY, ink)
+	b.obox(c + Vector3(0, 0.4, -0.05), Vector3(0.045, 0.8, 0.015), Basis.IDENTITY, ink)
+	b.cyl(c + Vector3(0, 0, -0.12), 0.05, 0.1, IRON, false, 10).rotation_degrees = Vector3(90, 0, 0)
 
 
 ## The drive frame on the east wall (x 9.45, z −55.2…−52.5) and the vertical shaft from the boiler coming out of the
@@ -643,14 +698,16 @@ func _high_lever() -> void:
 	b.box(p + Vector3(-0.1, 0.25, -0.05), Vector3(0.18, 0.04, 0.01), Color("#D8CCB0"), 0.0, false)    # the mode plate
 
 
-## The bell handles on the west wall (x 6.05, z −54.8…−53.2, FM + 0.9): five pull handles, a wire from each up to
-## the bells; the handles' tags (shape on Н/С) are drawn by the MECH-05 screen, here plain.
+## The bell handles on the west wall (x 6.05, z −54.9…−53.5 — v0.3: clear of the stair, FM + 0.9): five pull
+## handles, a wire from each up to the bells; the handles' shapes (easy), the casing and its wiring plate (hard) are
+## the MECH-05 screen's (the levels differ, the panorama is one), here plain.
 func _keys() -> void:
 	_obj("z12_keys")
 	var x := TX0 + 0.05
-	b.box(Vector3(x + 0.02, FM + 0.9, -54.0), Vector3(0.05, 0.35, 1.7), OAK.darkened(0.2))
+	b.box(Vector3(x + 0.02, FM + 0.9, (KEYS_Z.x + KEYS_Z.y) * 0.5), Vector3(0.05, 0.35, KEYS_Z.y - KEYS_Z.x), OAK.darkened(0.2))
+	var step := (KEYS_Z.y - KEYS_Z.x) / 5.0
 	for k in 5:
-		var z := -54.65 + k * 0.32
+		var z := KEYS_Z.x + step * (k + 0.5)
 		b.box(Vector3(x + 0.14, FM + 0.9, z), Vector3(0.22, 0.05, 0.05), IRON, 0.0, false)
 		b.ellipsoid(Vector3(x + 0.27, FM + 0.9, z), Vector3(0.04, 0.05, 0.05), OAK.lightened(0.2))
 		b.box(Vector3(x + 0.03, (FM + 1.1 + MECH_TOP) * 0.5, z), Vector3(0.008, MECH_TOP - FM - 1.1, 0.008), IRON, 0.0, false)
@@ -669,19 +726,20 @@ func _grate_ceiling() -> void:
 		z += 0.25
 
 
-## The belfry over the grated ceiling (21.8…24.0): five bells in a ring, their hammers with a colour (the shape is on
-## the MECH-05 screen); the louvres let in the moonlight.
+## The belfry over the grated ceiling (21.8…24.0): five bells in a ring, position 0 over the stair, the positions
+## clockwise seen from below (6.8, v0.3). Which colour hangs where is values' PZ-MECH-05.<lvl>.bells — different by
+## level and by test / release — so the hammers' tags here are plain; the MECH-05 screen draws the colours and shapes.
 func _belfry() -> void:
 	b._room("z12mech")
 	_obj("z12_bells")
-	var cols := ["red", "yellow", "green", "blue", "white"]
 	var c := Vector3(7.75, 22.6, -53.75)
+	var a0 := atan2(STAIR.y - c.z, STAIR.x - c.x)          # towards the stair
 	for k in 5:
-		var a := k * TAU / 5.0 + 0.3
+		var a := a0 - k * TAU / 5.0                          # clockwise from below = anticlockwise seen from above
 		var p := c + Vector3(cos(a), 0, sin(a)) * 1.1
 		var bell: MeshInstance3D = b.cyl(p, 0.32, 0.5, BRASS.darkened(0.15), false, 16, 0.14)
 		bell.material_override = b._mat2(BRASS.darkened(0.15), 0.35, 0.8, 0.03)
-		b.box(p + Vector3(0, -0.12, 0), Vector3(0.06, 0.1, 0.06), SIGN_COL[cols[k]], 0.0, false)   # the hammer's tag
+		b.box(p + Vector3(0, -0.12, 0), Vector3(0.06, 0.1, 0.06), IRON.lightened(0.3), 0.0, false)   # the hammer's tag
 	_tower_walls(MECH_TOP + 0.3, 24.0, STONE_D)
 	for k in 4:                                           # the louvres (dark slots, the moon's light comes through)
 		var y := 22.4 + k * 0.35
@@ -694,9 +752,8 @@ func _belfry() -> void:
 
 ## The blind vestibule by the tower's outer door at F (4.1: the stair goes through it, the player does not see it in
 ## zone 12). G2 over it at F + 2.6 (slice-13-spec 7.3, «на высоте F + 2,6»): raised in zone 12, lowered together with
-## G1 in zone 13's lock mode (layer grate_g2_down, flag tower.g2_down — zone 13 sets it). The outer door is on the
-## east side (the study's tower face at x 10, blockout_house.gd) — a question for the level designer (spec 13: «у
-## наружной двери башни», no coordinates).
+## G1 in zone 13's lock mode (layer grate_g2_down, flag ev.EV-TOWER-LOCK — zone 13 sets it in EV-FELIX-RUNS; it
+## lowers G1 too). The vestibule x 6.0…8.5, z −53.6…−52.0 by zone 1's outer door (7.75; −51.5) — spec v0.3 п. 9.
 func _vestibule() -> void:
 	b._room("z12tambour")
 	_obj("z12_tambour")
@@ -704,7 +761,7 @@ func _vestibule() -> void:
 	_slab(STAIR.x + STAIR_R, 8.5, F - 0.25, F, TZ0, TZ1, FLOOR_C)
 	_slab(TX0, STAIR.x + STAIR_R, F - 0.25, F, TZ0, STAIR.y - STAIR_R, FLOOR_C)
 	_slab(8.4, 8.5, F, F + 3.2, TZ0, TZ1, STONE)
-	_slab(TX0 - SKIN, TX0, F, F + 3.2, TZ0 - SKIN, TZ1 + SKIN, STONE)                 # west, north, south skins
+	_wslab(TX0 - SKIN, TX0, F, F + 3.2, TZ0 - SKIN, TZ1 + SKIN, STONE)                # west, north, south skins
 	_slab(TX0, 8.4, F, F + 3.2, TZ0 - SKIN, TZ0, STONE)
 	_slab(TX0, 7.2, F, F + 3.2, TZ1, TZ1 + SKIN, STONE)
 	_slab(8.3, 8.4, F, F + 3.2, TZ1, TZ1 + SKIN, STONE)
@@ -741,7 +798,7 @@ func _vestibule() -> void:
 func _viewpoints() -> void:
 	b.vp("VP-TOW-LANDING", VP_LAND.x, VP_LAND.y, 0.0, true, FL)
 	var m: Node3D = b._vps.get_child(b._vps.get_child_count() - 1)
-	m.set_meta("rooms", ["z12land", "z12stair", "z12quiet"])
+	m.set_meta("rooms", ["z12land", "z12stair", "z12quiet", "pass2"])   # pass2: the corridor's far end (zone 11's steps)
 	m.set_meta("exposure", 0.3)
 	m.set_meta("panorama", "pan_tow_landing")
 	b.vp("VP-QUIET-1", VP_QUIET.x, VP_QUIET.y, 270.0, true, FL)
@@ -777,13 +834,13 @@ func _viewpoints() -> void:
 	b.anchor("HS-MECH-FRAME", p, ["VP-MECH-1"], _r_at(VP_MECH, p, 24.0))
 	p = SETDIAL + Vector3(0, 0, 0.03)
 	b.anchor("HS-MECH-SETDIAL", p, ["VP-MECH-1"], 0.2)
-	p = Vector3(TX0 + 0.25, FM + 0.9, -54.0)
+	p = Vector3(TX0 + 0.25, FM + 0.9, (KEYS_Z.x + KEYS_Z.y) * 0.5)
 	b.anchor("HS-MECH-KEYS", p, ["VP-MECH-1"], _r_at(VP_MECH, p, 20.0))
 	p = HIGH_LEVER + Vector3(0.15, 0.1, 0)
 	b.anchor("HS-MECH-HIGHLEVER", p, ["VP-MECH-1"], _r_at(VP_MECH, p, 12.0))
 	p = Vector3(STAIR.x, P39_Y, STAIR.y)
 	b.anchor("HS-MECH-GRATE", p, ["VP-MECH-1"], 0.45)
-	_exit("VP-MECH-1", "VP-TOW-LANDING", Vector3(STAIR.x + 0.3, FM + 1.3, STAIR.y + 0.3))   # the stair going down
+	_exit("VP-MECH-1", "VP-TOW-LANDING", Vector3(STAIR.x + 0.4, FM + 1.35, STAIR.y - 0.05))  # over the near treads (the label on screen)
 	# zone 11's east node: the way back to the landing is the maze steps themselves (HS-PASS-MAZE turns into a move
 	# after the zone 12 entry, hotspots.yaml mark_when) — no mark of its own there
 
@@ -823,17 +880,18 @@ func _closeups() -> void:
 	_cu("cu_mech_setdial", sd + Vector3(0.0, 0.25, 0.75), sd, 40.0, mech, "VP-MECH-1",
 		lantern.merged({"pos": sd + Vector3(0.4, 0.5, 0.7), "target": sd}))
 	var gd := Vector3(7.75, DIAL_Y, TZ1)
-	_cu("cu_mech_setdial_back", gd + Vector3(0.0, -1.0, -2.4), gd, 56.0, mech, "VP-MECH-1",
+	_cu("cu_mech_setdial_back", gd + Vector3(0.7, -0.9, -2.3), gd + Vector3(0.2, 0, 0), 60.0, mech, "VP-MECH-1",
 		lantern.merged({"pos": gd + Vector3(0.6, -1.5, -1.8), "target": gd, "energy": 0.9}))
 	var pn := Vector3(7.75, FM + 1.3, TZ0 + 0.1)
 	_cu("cu_mech_panel", Vector3(8.05, FM + 2.1, -53.9), pn + Vector3(0, -0.1, 0), 72.0, mech, "VP-MECH-1",
 		lantern.merged({"pos": Vector3(8.4, FM + 2.3, -54.3), "target": pn}))
 	var ky := Vector3(TX0 + 0.2, FM + 1.0, -54.0)
-	_cu("cu_mech_keys", Vector3(7.0, FM + 1.4, -55.1), ky + Vector3(0, 0.1, 0), 56.0, mech, "VP-MECH-1",
+	_cu("cu_mech_keys", Vector3(7.1, FM + 1.75, -54.25), ky + Vector3(0, 0.05, -0.2), 70.0, mech, "VP-MECH-1",
 		lantern.merged({"pos": Vector3(7.05, FM + 1.9, -55.0), "target": ky}))
 	var gp := Vector3(STAIR.x, P39_Y, STAIR.y)
-	_cu("cu_tow_grate_p39", Vector3(STAIR.x + 1.2, FM + 1.5, STAIR.y - 0.6), gp, 54.0, mech, "VP-MECH-1",
-		lantern.merged({"pos": Vector3(STAIR.x + 1.0, FM + 1.3, STAIR.y - 0.3), "target": gp}))
+	# from above the grate's level, the room's side (QA: from below the winders hid it)
+	_cu("cu_tow_grate_p39", Vector3(STAIR.x + 1.3, FM + 3.4, STAIR.y - 0.35), gp, 56.0, mech, "VP-MECH-1",
+		lantern.merged({"pos": Vector3(STAIR.x + 1.0, FM + 3.6, STAIR.y - 0.2), "target": gp}))
 	# zone 13's vestibule (slice-13-spec 14.3 A2): the stair's foot at F, G2 above, the outer door; its layer
 	# grate_g2_down (zone 13 sets tower.g2_down)
 	var tb := Vector3(STAIR.x, F + 1.6, STAIR.y)
@@ -853,7 +911,7 @@ func _plan12() -> void:
 	var ys: Array = plan.get("level_ys", [float(plan.get("level_y", F0 - 0.45))])
 	ys.append(FL - 0.45)                 # the landing and the chamber; the mechanism room is on the grounds sheet
 	plan["level_ys"] = ys
-	(plan["rooms"] as Array).append({"id": "tower", "name_key": "map.sheet.tower", "state": "zone", "poly": [
+	(plan["rooms"] as Array).append({"id": "tower", "name_key": "room.tower_landing", "state": "zone", "poly": [
 		[TX0, TZ0], [TX1, TZ0], [TX1, TZ1], [COR_X.y, TZ1], [COR_X.y, COR_Z0], [COR_X.x, COR_Z0], [COR_X.x, TZ1], [TX0, TZ1]]})
 	(plan["stairs"] as Array).append({"room": "tower", "x0": STAIR.x - STAIR_R, "x1": STAIR.x + STAIR_R,
 		"z0": STAIR.y - STAIR_R, "z1": STAIR.y + STAIR_R, "up": "up", "kind": "stairs"})

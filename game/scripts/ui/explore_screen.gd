@@ -17,6 +17,7 @@ signal zone8_finished              # zone 8: the nursery door with the key → �
 signal zone9_finished              # zone 9: Martha's «Дальше» in the hall, «Ночь 2» → «Конец зоны 9» (main.gd)
 signal zone11_finished             # zone 11: PASS-05 → the tower landing → «Конец зоны 11» (main.gd)
 signal zone12_finished             # zone 12: the bells → П39 → «Всё ли собрано?» → «Конец зоны 12» (main.gd)
+signal zone13_finished             # zone 13: the accusation → Felix runs → the night → the epilogue (main.gd)
 signal zone10_finished             # zone 10: Martha's «Садитесь» in the kitchen after lunch → «Конец зоны 10» (main.gd)
 
 const FADE := 0.35
@@ -518,6 +519,8 @@ func _on_tapped(p: Dictionary) -> void:
 		res = Interactions.use_exit(Game.state, ex)
 	elif p["type"] == "hotspot":
 		_tutorial_event("hotspot")
+		if _tap_zone13(str(p["id"])):
+			return                                   # zone 13: the observatory before the cards
 		if _tap_zone12(str(p["id"])):
 			return                                   # zone 12: before the cards, the grate П39
 		if _tap_zone11(str(p["id"])):
@@ -849,6 +852,9 @@ func open_puzzle(pz: String) -> void:
 		# zone 12 (slice-12-spec 6): the screen of zone 11 with the modes of zone 12
 		"quiet_door", "quiet_wall", "mech_frame", "mech_lever", "mech_clock", "mech_panel", "mech_bells":
 			scr = Zone12PuzzleScreen.new().setup(pz)
+		# zone 13 (slice-13-spec 6): the screen of zone 12 with the modes of the finale
+		"obs_eyepiece", "obs_scope", "obs_table", "obs_pins", "obs_crown", "accusation", "gift_box":
+			scr = Zone13PuzzleScreen.new().setup(pz)
 		_:
 			push_error("unknown puzzle screen for %s" % pz)
 			return
@@ -908,6 +914,16 @@ func _on_solved(pz: String) -> void:
 		Game.autosave()
 		Game.state_changed.emit()
 		await _play_scene(voice, true)
+	if Zone13.felix_ready(Game.state, pz) or Zone13.runs_ready(Game.state, pz):
+		say(lines)
+		_set_targets(Game.state.vp)
+		Game.autosave()
+		Game.state_changed.emit()
+		if Zone13.felix_ready(Game.state, pz):
+			await _felix13()             # zone 13 (7.2): Felix at the hatch → the accusation
+		else:
+			await _runs13()              # zone 13 (7.3, 7.4): Felix runs, the grilles, the night → the epilogue
+		return
 	if Zone12.bells_ready(Game.state, pz):
 		say(lines)
 		_set_targets(Game.state.vp)
@@ -2717,3 +2733,124 @@ func finish_zone12() -> void:
 	Game.state.slice_ended = true
 	Game.autosave()
 	zone12_finished.emit()
+
+
+# ------------------------------------------------------------ zone 13: the observatory, the accusation (the finale)
+
+## After «Конец зоны 12» («Дальше») or a save from it: up through П39 into the observatory, DLG-Z13-001, G-53;
+## autosave (slice-13-spec 2.1). A save after the globe and before the accusation opens the accusation again.
+func enter_zone13() -> void:
+	_busy = true
+	var en := Zone13.enter(Game.state)
+	Game.autosave()
+	_busy = false
+	if Game.state.vp != str(en["to"]):
+		await _move_to(str(en["to"]), [])
+	else:
+		_load_vp(Game.state.vp)
+		_set_targets(Game.state.vp)
+		var tw := create_tween()
+		tw.tween_property(_fade, "color:a", 0.0, 0.6)
+		await tw.finished
+	var lines: Array = en["lines"]
+	if not lines.is_empty():
+		await _play_scene(lines, true)
+	for g in en["given"]:
+		_toast_given(g)
+	Zone13.entry_seen(Game.state)
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+
+
+## A save in zone 13 opened: Felix's scene not played yet after the globe — play it; the accusation waits — open it;
+## the run done but not the night — the night.
+func resume_zone13() -> void:
+	if not Zone13.in_zone(Game.state) or Game.state.has("ev." + Zone13.END):
+		return
+	if Zone13.felix_ready(Game.state, Zone13.OBS05):
+		await _felix13()
+	elif Zone13.runs_ready(Game.state, Zone13.CASE05) or Zone13.night_ready(Game.state):
+		await _runs13()
+	elif Zone13.case_open(Game.state):
+		open_puzzle(Zone13.CASE05)     # the autosave before the accusation (spec 12): the page opens again
+
+
+## A tap that zone 13 handles itself: true — handled.
+func _tap_zone13(hs: String) -> bool:
+	if not Zone13.in_zone(Game.state) or Game.state.has("ev." + Zone13.END):
+		return false
+	var ln := Zone13.blocked_line(Game.state, hs)
+	if ln == "":
+		return false
+	Game.state.set_flag("seen.hs." + hs)
+	say([ln], hs)                                 # 3.2: before the previous puzzle — Clara's thought, no screen
+	return true
+
+
+## Felix at the hatch (7.2): the lines, EV-FELIX-ARRIVES (G-55), autosave before the accusation (12), then the
+## accusation opens (it lives in the notebook too).
+func _felix13() -> void:
+	_busy = true
+	await _play_scene(Zone13.felix_lines(Game.data), true)
+	for g in Zone13.felix_done(Game.state):
+		_toast_given(g)
+	_busy = false
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.autosave()
+	Game.state_changed.emit()
+	open_puzzle(Zone13.CASE05)
+
+
+## Felix runs (7.3): the lines, the film placeholder (vid_felix_grate) over the tower vestibule, Clara's line; the
+## grilles hold (EV-TOWER-LOCK, CL-ACCUSED); the night (7.4) — the lines, a fade to dawn; autosave; the epilogue.
+func _runs13() -> void:
+	_busy = true
+	if Zone13.runs_ready(Game.state, Zone13.CASE05):
+		var r := Zone13.felix_runs(Game.state)
+		await _play_scene(Array(r["lines"]), true)
+		var cu: CloseupScreen = null
+		if str(r["closeup"]) != "":
+			cu = CloseupScreen.new().setup(str(r["closeup"]), "", "")
+			_open(cu)
+		Game.set_meta("videos_log", Array(Game.get_meta("videos_log", [])) + [str(r["video"])])
+		await _play_scene(Array(r["after"]), true)
+		if is_instance_valid(cu):
+			cu.close()
+		for g in r["given"]:
+			_toast_given(g)
+		Game.autosave()
+	if Zone13.night_ready(Game.state):
+		await _play_scene(Zone13.night_lines(Game.data), true)
+		var tw := create_tween()
+		tw.tween_property(_fade, "color:a", 1.0, 0.6)
+		await tw.finished
+		Game.set_meta("fades_log", Array(Game.get_meta("fades_log", [])) + ["EV-NIGHT-WAIT"])
+		await get_tree().create_timer(1.0).timeout
+		for g in Zone13.night_done(Game.state):
+			_toast_given(g)
+		Game.autosave()
+	_busy = false
+	if Zone13.end_ready(Game.state):
+		finish_zone13()
+		return
+	var tw2 := create_tween()
+	tw2.tween_property(_fade, "color:a", 0.0, 0.6)
+	_set_targets(Game.state.vp)
+	_check_goals()
+	Game.state_changed.emit()
+
+
+## EV-ZONE13-END: the epilogue (main.gd) — no free walk after it (decision 87 п. 5).
+func finish_zone13() -> void:
+	_busy = true
+	if _fade.color.a < 1.0:
+		var tw := create_tween()
+		tw.tween_property(_fade, "color:a", 1.0, 0.6)
+		await tw.finished
+	Zone13.finish_zone(Game.state)
+	Game.state.slice_ended = true
+	Game.autosave()
+	zone13_finished.emit()

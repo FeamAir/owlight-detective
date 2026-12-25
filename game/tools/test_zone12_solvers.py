@@ -126,6 +126,18 @@ class Mech01(unittest.TestCase):
         vals["PZ-MECH-01"]["normal"]["tray"] = [18, 24, 42, 36, 42, 48]
         self.assertTrue(z12.mech01_faults(vals, "normal"))
 
+    def test_tray_rule_v03(self):
+        # 11.2 п. 4 (v0.3): exactly one wheel 2d − z₁ and d ≠ z₁; the traps d and z₁ may lie in the tray (6.4)
+        vals = _vals("test")
+        v = vals["PZ-MECH-01"]["normal"]                     # z₁ 24, d 33 → 42
+        v["tray"] = [24, 33, 42, 18, 30, 36]                 # both traps in the tray: allowed
+        self.assertEqual(z12.mech01_faults(vals, "normal"), [])
+        v["tray"] = [24, 33, 18, 30, 36, 48]                 # no 2d − z₁
+        self.assertTrue(z12.mech01_faults(vals, "normal"))
+        vals = _vals("test")
+        vals["PZ-MECH-01"]["normal"]["gap"] = {"z1": 30, "d": 30}   # d = z₁: the trap is the answer
+        self.assertTrue(any("d = z₁" in f for f in z12.mech01_faults(vals, "normal")))
+
 
 class Mech04(unittest.TestCase):
     def test_twelve_hours(self):
@@ -152,10 +164,25 @@ class Mech03(unittest.TestCase):
         # test hard: key ↓ first, then owl ↑, wave ↑, pendulum ×2
         p, steps = self._p("test", "hard")
         self.assertEqual(z12.panel_run(p, ["key", "owl", "wave", "pendulum", "pendulum"])[0], z12.panel_target(p, steps))
-        # release hard: the chain of three — wave ×2, feather, gear, star
+        self.assertEqual(z12.mech03_constraints(p, steps), 2)                     # v0.4 10.3: LCS p, p, owl
+        self.assertEqual(z12.mech03_single_moves(p, steps), [])
+        # the wheel's link under the casing pushes gear at each click until wave ↑ holds it (v0.4)
+        st, pushed = z12.panel_move(p, z12.panel_start(p), "pendulum")
+        self.assertEqual(pushed, [("gear", 1)])
+        # release hard (v0.4): gear ↑, feather ↓, wave ×2, star ↓ — two fixes, no single move
         p, steps = self._p("release", "hard")
-        self.assertEqual(z12.mech03_orders(p, steps), [("wave", "wave", "feather", "gear", "star")])
-        self.assertEqual(z12.mech03_constraints(p, steps), 3)
+        self.assertEqual(z12.panel_run(p, ["gear", "feather", "wave", "wave", "star"])[0], z12.panel_target(p, steps))
+        self.assertIn(("gear", "feather", "wave", "wave", "star"), z12.mech03_orders(p, steps))
+        self.assertEqual(z12.mech03_constraints(p, steps), 2)
+        self.assertEqual(z12.mech03_single_moves(p, steps), [])
+
+    def test_fixes_by_level(self):
+        # 11.2 п. 6 (v0.4): easy and normal — one fix, hard — two at least
+        for prof in PROFILES:
+            for lvl in LEVELS:
+                p, steps = self._p(prof, lvl)
+                n = z12.mech03_constraints(p, steps)
+                self.assertTrue(n >= 2 if lvl == "hard" else n == 1, f"{prof} {lvl}: {n}")
 
     def test_values(self):
         for prof in PROFILES:
@@ -201,10 +228,37 @@ class Mech05(unittest.TestCase):
                 self.assertEqual(z12.mech05_faults(vals, lvl), [], f"{prof} {lvl}")
                 self.assertEqual(z12.mech05_answer(vals, lvl), _v(prof, "PZ-MECH-05", lvl)["answer"])
 
+    def test_shift_and_bells(self):
+        # 11.2 п. 7 (v0.3): bells[(k + shift) mod 5] = keys[k]; easy 0, normal / hard ≠ 0 and test ≠ release
+        for prof, want in (("test", 2), ("release", 3)):
+            for lvl in LEVELS:
+                v = _v(prof, "PZ-MECH-05", lvl)
+                self.assertEqual(v["shift"], 0 if lvl == "easy" else want, f"{prof} {lvl}")
+                for k, c in enumerate(v["keys"]):
+                    self.assertEqual(v["bells"][(k + v["shift"]) % 5], c)
+        # spec 10.1 / 10.2 tables
+        self.assertEqual(_v("test", "PZ-MECH-05", "hard")["bells"], ["white", "green", "yellow", "blue", "red"])
+        self.assertEqual(_v("release", "PZ-MECH-05", "normal")["bells"], ["yellow", "green", "blue", "red", "white"])
+        t, r = _vals("test"), _vals("release")
+        for lvl in LEVELS:
+            self.assertEqual(z12.mech05_faults(r, lvl, t), [], lvl)
+
     def test_bad_values(self):
         vals = _vals("test")
-        vals["PZ-MECH-05"]["hard"]["unmarked"] = [2, 4]        # white is not in the melody
+        vals["PZ-MECH-05"]["hard"]["unmarked"] = [2, 4]        # v0.3: no nameless bells
         self.assertTrue(z12.mech05_faults(vals, "hard"))
+        vals = _vals("test")
+        vals["PZ-MECH-05"]["normal"]["bells"] = list(vals["PZ-MECH-05"]["normal"]["keys"])   # under its own bell
+        self.assertTrue(z12.mech05_faults(vals, "normal"))
+        vals = _vals("test")
+        vals["PZ-MECH-05"]["hard"]["wires"] = "visible"
+        self.assertTrue(z12.mech05_faults(vals, "hard"))
+        vals = _vals("test")
+        vals["PZ-MECH-05"]["easy"]["shift"] = 1
+        self.assertTrue(z12.mech05_faults(vals, "easy"))
+        t, r = _vals("test"), _vals("release")
+        r["PZ-MECH-05"]["normal"]["shift"] = 2              # the same shift as test
+        self.assertTrue(any("same in test and release" in f for f in z12.mech05_faults(r, "normal", t)))
 
 
 class Codes(unittest.TestCase):

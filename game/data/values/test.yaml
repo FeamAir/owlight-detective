@@ -2274,16 +2274,171 @@ PZ-MECH-03:   # «Режим „замок“» (6.7, T11): levers — [знак
   hard:
     show: casing
     check: whole
-    cased: [1, 2]          # тяги под кожухом (номера в links с 0) — на табличке значками
+    cased: [2]             # v0.4: под кожухом ровно тяга от колеса (номер в links с 0) — на кожухе табличка значками
     levers: [[owl, up], [wave, up], [key, down], [feather, up], [star, up], [gear, up]]
     wheels: [[pendulum, right], [moon, left]]
+    # v0.4: тяга колеса — каждый щелчок; star ↑ → gear ↑ — обманка (star не в списке)
     links: [{ by: [owl, up], moves: [feather, up] }, { by: [key, down], moves: [wave, down] },
-            { by: [star, up], moves: [gear, up] }]
-    stops: [{ sign: feather, when: { sign: key, moved: true } }, { sign: gear, when: { sign: pendulum, clicks: 2 } }]
-PZ-MECH-05:   # «Колокола» (6.8, T12): keys — цвет колокола, к которому ведёт рукоять (слева направо); unmarked — номера
-  #   рукоятей (с 1), чьи колокола без метки (С); handles — метки рукоятей: shape (Л), none + провода (Н),
-  #   shape_shuffled (С: проволоки в коробе); answer — номера рукоятей для мелодии PZ-HALL-01.all.melody
-  easy:   { keys: [blue, red, white, green, yellow], handles: shape, answer: [2, 1, 1, 5, 4], check: per_note }
-  normal: { keys: [white, green, red, yellow, blue], handles: none, answer: [3, 5, 5, 4, 2], check: whole }
-  hard:   { keys: [yellow, blue, red, white, green], unmarked: [2, 5], handles: shape_shuffled, answer: [3, 2, 2, 1, 5],
-            check: whole }
+            { by: [pendulum, right], moves: [gear, up] }, { by: [star, up], moves: [gear, up] }]
+    stops: [{ sign: feather, when: { sign: key, moved: true } }, { sign: gear, when: { sign: wave, moved: true } }]
+PZ-MECH-05:   # «Колокола» (6.8, T12; v0.3): keys — цвет колокола, к которому ведёт рукоять (слева направо);
+  #   shift / bells — колокола по кругу от колокола над лестницей (0), по часовой снизу: bells[(k + shift) mod 5] = keys[k];
+  #   handle_marks — метки рукоятей (Л — формы), wires — проволоки видны (Л, Н) / в коробе (С, на коробе схема
+  #   проводки с отметкой «лестница» — wiring_plate); answer — номера рукоятей для мелодии PZ-HALL-01.all.melody
+  easy:   { keys: [blue, red, white, green, yellow], shift: 0, bells: [blue, red, white, green, yellow],
+            handle_marks: shape, wires: visible, answer: [2, 1, 1, 5, 4], check: per_note }
+  normal: { keys: [white, green, red, yellow, blue], shift: 2, bells: [yellow, blue, white, green, red],
+            handle_marks: none, wires: visible, answer: [3, 5, 5, 4, 2], check: whole }
+  hard:   { keys: [yellow, blue, red, white, green], shift: 2, bells: [white, green, yellow, blue, red],
+            handle_marks: none, wires: boxed, wiring_plate: true, answer: [3, 2, 2, 1, 5], check: whole }
+
+# ======================================================================== зона 13 (slice-13-spec v0.3, 10.1) — финал
+# Обсерватория и обвинение. Проверки — tools/zone13_data.py (data_build, spec 11.2); отчёт:
+#   python3 game/tools/zone13_data.py --report. Ответы, которые берутся из других ключей, здесь не дублируются:
+#   OBS-02.azimuth — сторона, куда обращена стена картины холла (18.1; data_build сверяет с каркасом), фаза — луна
+#   SNAP-HALL-PAINTING; OBS-03 — звёзды star_pos вокруг глаза совы (eye); OBS-04 — star_pos, отражённые по вертикали;
+#   OBS-05 — back_mark перьев по ходу солнца от Совы (шифр 9.2); STUDY-07 — знак F1, мелодия PZ-HALL-01.all.melody.
+EV-ZONE13-ENTER:   # сюжетные часы (в release те же; spec 0): вход ≈ 19:00, ночь; рассвет после ночи ≈ 06:30
+  all: { clock: '19:00', dawn: '06:30' }
+IT-FEATHER-1: { all: { back_mark: 3 } }     # обороты перьев (14.3 C3): одна стрелка на циферблате, без цифр
+IT-FEATHER-2: { all: { back_mark: 5 } }
+IT-FEATHER-3: { all: { back_mark: 7 } }
+IT-FEATHER-4: { all: { back_mark: 10 } }
+IT-FEATHER-5: { all: { back_mark: 2 } }
+IT-FEATHER-6: { all: { back_mark: 11 } }
+PZ-OBS-01:   # «Окуляр» (6.1, T06): предмет без выбора (исключение из ≥ 300, как MECH-02, CEL-01; решение 78 п. 6)
+  all: { item: IT-GLASSES, item_gate: true }
+PZ-OBS-02:   # «Азимут и фаза» (6.2, T05; LL-2 ч. 1): одно в test и release (решение 87 п. 3, revisit) — арт холла
+  #   кольцо азимута — знаки по сторонам N…NW (signs.yaml side); altitude — лунные диски от горизонта до центра луны (18.2);
+  #   start — с чего стоят кольца (не ответ)
+  all:
+    answer: { azimuth: gear, altitude: 2, phase: full }
+    altitude_rule: horizon_to_center
+    altitude_marks: 6
+    phases: [new, waxing_crescent, first_quarter, waxing_gibbous, full, waning_gibbous, last_quarter, waning_crescent]
+    source: SNAP-HALL-PAINTING
+  easy:   { rings: [azimuth], sides_shown: true, source_view: near, check: per_step,
+            start: { azimuth: owl } }
+  normal: { rings: [azimuth, altitude, phase], sides_shown: false, source_view: attach, check: whole,
+            start: { azimuth: owl, altitude: 0, phase: new } }
+  hard:   { rings: [azimuth, altitude, phase], sides_shown: false, source_view: snapshots, check: whole,
+            start: { azimuth: owl, altitude: 0, phase: new } }
+PZ-OBS-03:   # «Проекция на карту» (6.3, T13): start_rot — шаги по часовой от верного места (внутр., сред., внешн.);
+  #   ring_margin — звезда не ближе к границе кольца [вопрос ЛД: в 10.3 «0,03», а s7 — 0,021 от 0,20, s3 — 0,028]
+  all: { center: eye, ring_bounds: [0.20, 0.30], ring_margin: 0.02, source: SNAP-HALL-PAINTING }
+  easy:   { start_rot: [3, 6, 0], second_mirror: preset_on, shutter: open, check: per_ring, source_view: near }
+  normal: { start_rot: [3, 6, 1], second_mirror: lever, shutter: closed, check: whole, source_view: attach }
+  hard:   { start_rot: [5, 2, 7], second_mirror: lever, shutter: closed, check: whole, source_view: snapshots,
+            filter: grey }
+PZ-OBS-04:   # «Семь звёзд» (6.4, T16): layout — штифты (доли лица глобуса), генерирует
+  #   python3 game/tools/zone13_data.py --gen obs04 (семена 10.1); is — чем штифт стоит: звезда s1…s7, extra — светлая
+  #   точка стола OBS-03, noise — случайный, copy:sN — прямая копия (С); sign — знак на головке (С).
+  #   overlap — сколько штифтов прямой копии совпадает с верными [вопрос ЛД: в 6.4 «3» — при нынешних star_pos
+  #   сдвигом копии совпадают не больше двух; случайных на С 4 вместо 3, всего 18]
+  easy:
+    pins: 10
+    seed: 1301
+    mirrored: false
+    check: per_pin
+    source_view: near
+    layout:   # tools/zone13_data.py --gen obs04 --write (seed 1301)
+      - { id: p01, at: [0.7, 0.276], is: 's2' }
+      - { id: p02, at: [0.468, 0.18], is: 's6' }
+      - { id: p03, at: [0.489, 0.475], is: 'extra' }
+      - { id: p04, at: [0.804, 0.196], is: 's5' }
+      - { id: p05, at: [0.42, 0.404], is: 's7' }
+      - { id: p06, at: [0.42, 0.276], is: 's3' }
+      - { id: p07, at: [0.796, 0.498], is: 'extra' }
+      - { id: p08, at: [0.196, 0.404], is: 's4' }
+      - { id: p09, at: [0.342, 0.168], is: 'extra' }
+      - { id: p10, at: [0.676, 0.156], is: 's1' }
+  normal:
+    pins: 14
+    seed: 1302
+    mirrored: true
+    check: whole
+    source_view: attach
+    layout:   # tools/zone13_data.py --gen obs04 --write (seed 1302)
+      - { id: p01, at: [0.64, 0.156], is: 'noise' }
+      - { id: p02, at: [0.804, 0.404], is: 's4' }
+      - { id: p03, at: [0.151, 0.521], is: 'noise' }
+      - { id: p04, at: [0.756, 0.692], is: 'noise' }
+      - { id: p05, at: [0.196, 0.196], is: 's5' }
+      - { id: p06, at: [0.706, 0.435], is: 'noise' }
+      - { id: p07, at: [0.507, 0.472], is: 'extra' }
+      - { id: p08, at: [0.532, 0.18], is: 's6' }
+      - { id: p09, at: [0.3, 0.276], is: 's2' }
+      - { id: p10, at: [0.798, 0.17], is: 'extra' }
+      - { id: p11, at: [0.324, 0.156], is: 's1' }
+      - { id: p12, at: [0.847, 0.266], is: 'extra' }
+      - { id: p13, at: [0.58, 0.276], is: 's3' }
+      - { id: p14, at: [0.58, 0.404], is: 's7' }
+  hard:
+    pins: 18
+    seed: 1303
+    mirrored: true
+    overlap: 2
+    check: whole
+    source_view: snapshots
+    layout:   # tools/zone13_data.py --gen obs04 --write (seed 1303)
+      - { id: p01, at: [0.076, 0.404], is: 'copy:s4', sign: feather }
+      - { id: p02, at: [0.804, 0.404], is: 's4', sign: wave }
+      - { id: p03, at: [0.86, 0.155], is: 'extra', sign: key }
+      - { id: p04, at: [0.3, 0.276], is: 's2', sign: owl }
+      - { id: p05, at: [0.734, 0.802], is: 'noise', sign: star }
+      - { id: p06, at: [0.58, 0.276], is: 's3', sign: pendulum }
+      - { id: p07, at: [0.556, 0.156], is: 'copy:s1', sign: star }
+      - { id: p08, at: [0.838, 0.268], is: 'noise', sign: pendulum }
+      - { id: p09, at: [0.196, 0.196], is: 's5', sign: key }
+      - { id: p10, at: [0.382, 0.829], is: 'extra', sign: wave }
+      - { id: p11, at: [0.684, 0.196], is: 'copy:s5', sign: wave }
+      - { id: p12, at: [0.58, 0.404], is: 's7', sign: feather }
+      - { id: p13, at: [0.859, 0.88], is: 'extra', sign: moon }
+      - { id: p14, at: [0.3, 0.404], is: 'copy:s7', sign: owl }
+      - { id: p15, at: [0.532, 0.18], is: 's6', sign: gear }
+      - { id: p16, at: [0.348, 0.18], is: 'copy:s6', sign: wave }
+      - { id: p17, at: [0.586, 0.728], is: 'extra', sign: wave }
+      - { id: p18, at: [0.324, 0.156], is: 's1', sign: moon }
+PZ-OBS-05:   # «Крылья Совиного пути» (6.5, T22): parts — знак каждой части (библия 6.7; F1 — слот IT-OWLPATH);
+  #   код — back_mark перьев по ходу солнца от Совы (движок, шифр 9.2): test 3 7 7 5 0 2
+  all:
+    parts: { IT-FEATHER-1: key, IT-FEATHER-2: feather, IT-FEATHER-3: gear, IT-FEATHER-4: star, IT-FEATHER-5: wave,
+             IT-FEATHER-6: moon, IT-SIGNET: owl, IT-WELD-SEAL: pendulum }
+    drums: 6
+  easy:   { auto_place: true, numbered: true, smeared: [], check: per_step }
+  normal: { auto_place: false, numbered: false, smeared: [], check: whole }
+  hard:   { auto_place: false, numbered: false, smeared: [IT-FEATHER-6], check: whole }
+PZ-CASE-05:   # «Обвинение» (6.6, T20): шаг «Кто» → шаг «Почему» — отчёт с пропусками, одна карточка на пропуск
+  #   (решение 87 п. 1); claim — тег карточки в notebook.yaml (одна карточка на тег среди всех CL-*, 11.2 п. 6);
+  #   decoys — ложные того же типа (первая — в лоток Л); пул фишек — CL-* без итогов досок (v0.3).
+  #   count_mistakes — счётчик accusation_mistakes (неверные обвиняемые + неверные листы / фишки), на итоговом экране
+  #   на всех уровнях (решение 88)
+  all:
+    accused: felix
+    suspects: [felix, julian, ida, veronica, cord]
+    refute:
+      julian:   { lines: [DLG-CASE05-REF-JUL-1, DLG-CASE05-REF-JUL-2], cards: [CL-DIARY-LAST, CL-JULIAN-SHELF] }
+      ida:      { lines: [DLG-CASE05-REF-IDA-1, DLG-CASE05-REF-IDA-2], cards: [CL-PLANS-FR] }
+      veronica: { lines: [DLG-CASE05-REF-VER-1, DLG-CASE05-REF-VER-2], cards: [CL-TWO-LEAKS] }
+      cord:     { lines: [DLG-CASE05-REF-CORD-1, DLG-CASE05-REF-CORD-2], cards: [CL-BAG-HALL] }
+    slot_defs:
+      1: { claim: stayed, type: opportunity, card: CL-FELIX-STAYED, decoys: [CL-GATE-2310, CL-FELIX-2330],
+           text: pz.case05.s1, fb_easy: FB-CASE05-E-1 }
+      2: { claim: knew_plans, type: method, card: CL-PLANS-FR, decoys: [CL-DOLLHOUSE-MAP, CL-FELIX-PLAN],
+           text: pz.case05.s2, fb_easy: FB-CASE05-E-2 }
+      3: { claim: two_leaks, type: motive, card: CL-TWO-LEAKS, decoys: [CL-VER-SALE, CL-GRIMM-LETTERS, CL-ALTERED-INVOICE],
+           text: pz.case05.s3, fb_easy: FB-CASE05-E-3 }
+      4: { claim: din_1945, type: opportunity, card: CL-DIN-1945, decoys: [CL-STUDY-SLAM], text: pz.case05.s4 }
+      5: { claim: telegram_from_office, type: method, card: CL-TELEGRAM-PHONE, decoys: [CL-PHONE-NIGHT, CL-TELEGRAM-COPY],
+           text: pz.case05.s5 }
+      6: { claim: black_grease, type: method, card: CL-LAUNDRY, decoys: [CL-CRUMBS, CL-FRAG-FOUND], text: pz.case05.s6 }
+      7: { claim: through_bookcase, type: method, card: CL-JULIAN-SHELF, decoys: [CL-BED, CL-STUDY-SLAM, CL-DRAFT],
+           text: pz.case05.s7 }
+      8: { claim: bell_rigged, type: method, card: CL-BELL-WIRE, decoys: [CL-BELL, CL-WIRE-TUG], text: pz.case05.s8 }
+    count_mistakes: true
+  easy:   { slots: [1, 2, 3], chips: tray, check: per_slot,
+            tray: [CL-FELIX-STAYED, CL-PLANS-FR, CL-TWO-LEAKS, CL-GATE-2310, CL-DOLLHOUSE-MAP, CL-VER-SALE] }
+  normal: { slots: [1, 2, 3, 4, 5, 6], chips: notebook, check: whole }
+  hard:   { slots: [1, 2, 3, 4, 5, 6, 7, 8], chips: notebook_shuffled, check: whole }
+PZ-STUDY-07:   # «Подарок Тарна» (15.3, бонус эпилога, холл): знак F1, мелодия часов холла, день приезда шифром 9.2
+  all: { dial: [1, 5, 12], check: per_stage }
