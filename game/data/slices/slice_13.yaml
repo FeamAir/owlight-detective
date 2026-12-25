@@ -24,6 +24,19 @@ slice:
   assets_new: [pan_obs_1, cu_obs_eyepiece, cu_obs_scope, cu_obs_table, cu_obs_globe_pins, cu_obs_crown, cu_obs_desk,
                cu_obs_hatch, cu_tower_tambour, cu_tower_tambour_dawn, item_tarn_loupe]
   # реплики до прошлой загадки (3.2): проверка сверху вниз, первая подходящая; missing — условие, которого нет
+  # слои VP-OBS-1 (spec v0.5 4.5) — world/patches.yaml; каркас blockout_zone13.gd
+  layers:
+    - { id: obs_scope_lens, at: VP-OBS-1, after: solved.PZ-OBS-01 }
+    - { id: obs_scope_aimed, at: VP-OBS-1, after: solved.PZ-OBS-02 }
+    - { id: obs_table_light, at: VP-OBS-1, after: solved.PZ-OBS-03 }
+    - { id: obs_table_filters, at: VP-OBS-1, after: difficulty.hard }
+    - { id: obs_globe_face_l, at: VP-OBS-1, after: difficulty.easy }
+    - { id: obs_globe_face_n, at: VP-OBS-1, after: difficulty.normal }
+    - { id: obs_globe_face_c, at: VP-OBS-1, after: difficulty.hard }
+    - { id: obs_globe_pins, at: VP-OBS-1, after: solved.PZ-OBS-04 }
+    - { id: obs_globe_open, at: VP-OBS-1, after: solved.PZ-OBS-05 }
+    - { id: obs_desk_docs, at: VP-OBS-1, after: solved.PZ-OBS-05 }
+    - { id: obs_felix, at: VP-OBS-1, after: ev.EV-FELIX-ARRIVES }
   blocked_lines:
     PZ-OBS-02: [ { missing: solved.PZ-OBS-01, line: DLG-OBS-020 } ]
     PZ-OBS-03: [ { missing: solved.PZ-OBS-02, line: DLG-OBS-030 } ]

@@ -272,9 +272,14 @@ def obs03_faults(vals: dict, lvl: str) -> list[str]:
         fits = [k for k in range(8) if ring_fits(vals, lvl, i, k, True)]
         if fits != [0]:
             out.append(f"ring {i} {rings[i]}: with the second mirror it fits at {fits} — exactly one turn (11.2 п. 3)")
-    # the answer is one: without the second mirror the three rings never fit together (a ring alone may — warning)
+    # the answer is one: without the second mirror the three rings never fit together (a ring of one or two stars
+    # alone may — v0.4); v0.5 п. 1: the middle ring ({s4…s7} on release) never fits without it
     if all(any(ring_fits(vals, lvl, i, k, False) for k in range(8)) for i in range(3)):
         out.append("every ring fits without the second mirror — the mirror is guessable (11.2 п. 3)")
+    if lvl != "easy":
+        off = [k for k in range(8) if ring_fits(vals, lvl, 1, k, False)]
+        if off:
+            out.append(f"the middle ring {rings[1]} fits without the second mirror at {off} — the bounds do not do (v0.5 п. 1)")
     mirror = str(v.get("second_mirror", ""))
     if mirror != ("preset_on" if lvl == "easy" else "lever"):
         out.append(f"second_mirror {mirror!r} (6.3: easy preset_on, normal / hard lever)")

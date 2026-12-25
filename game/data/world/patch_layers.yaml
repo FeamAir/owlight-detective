@@ -976,6 +976,175 @@ patches:
       image: nursdoor_unlocked_at_cu_gal_nursdoor
       px: [506, 720]
       rect: [0.3419, 0.0, 0.3162, 1.0]
+  obs_desk_docs:
+    shown_in:
+    - cam:
+        pitch: -15.94
+        rect: [0.039571, 0.117647, 0.925804, 0.928571]
+        tx: 0.220882
+        ty: 0.043339
+        yaw: 15.36
+      height_deg: 4.03
+      image: obs_desk_docs_at_VP-OBS-1
+      pitch: -16.05
+      px: [1075, 193]
+      vp: VP-OBS-1
+      width_deg: 22.15
+      yaw: 14.9
+    - closeup: cu_obs_desk
+      image: obs_desk_docs_at_cu_obs_desk
+      px: [789, 399]
+      rect: [0.2575, 0.3069, 0.4931, 0.5542]
+  obs_felix:
+    shown_in:
+    - cam:
+        pitch: -22.55
+        rect: [0.194146, 0.030625, 0.787317, 0.881875]
+        tx: 0.548167
+        ty: 0.855676
+        yaw: 282.34
+      height_deg: 71.94
+      image: obs_felix_at_VP-OBS-1
+      pitch: -18.27
+      px: [608, 1362]
+      vp: VP-OBS-1
+      width_deg: 35.93
+      yaw: 281.73
+  obs_globe_face_c:
+    shown_in:
+    - cam:
+        pitch: -12.38
+        rect: [0.007143, 0.116923, 0.989286, 0.876923]
+        tx: 0.05106
+        ty: 0.059266
+        yaw: 309.47
+      height_deg: 5.16
+      image: obs_globe_face_c_at_VP-OBS-1
+      pitch: -12.36
+      px: [275, 247]
+      vp: VP-OBS-1
+      width_deg: 5.74
+      yaw: 309.46
+  obs_globe_face_l:
+    shown_in:
+    - cam:
+        pitch: -12.49
+        rect: [0.063492, 0.094862, 0.957672, 0.905138]
+        tx: 0.034521
+        ty: 0.046211
+        yaw: 309.54
+      height_deg: 4.29
+      image: obs_globe_face_l_at_VP-OBS-1
+      pitch: -12.49
+      px: [169, 205]
+      vp: VP-OBS-1
+      width_deg: 3.54
+      yaw: 309.58
+  obs_globe_face_n:
+    shown_in:
+    - cam:
+        pitch: -12.5
+        rect: [0.011173, 0.098425, 0.955307, 0.901575]
+        tx: 0.032675
+        ty: 0.046366
+        yaw: 309.42
+      height_deg: 4.27
+      image: obs_globe_face_n_at_VP-OBS-1
+      pitch: -12.5
+      px: [169, 204]
+      vp: VP-OBS-1
+      width_deg: 3.53
+      yaw: 309.36
+  obs_globe_open:
+    shown_in:
+    - cam:
+        pitch: -3.83
+        rect: [0.106911, 0.156875, 0.803898, 0.868125]
+        tx: 0.439742
+        ty: 0.415586
+        yaw: 315.14
+      height_deg: 32.91
+      image: obs_globe_open_at_VP-OBS-1
+      pitch: -4.42
+      px: [1180, 1138]
+      vp: VP-OBS-1
+      width_deg: 34.03
+      yaw: 312.89
+  obs_globe_pins:
+    shown_in:
+    - cam:
+        pitch: -1.35
+        rect: [0.05679, 0.0, 0.959671, 0.927667]
+        tx: 0.221975
+        ty: 0.101031
+        yaw: 310.13
+      height_deg: 10.71
+      image: obs_globe_pins_at_VP-OBS-1
+      pitch: -0.93
+      px: [1097, 513]
+      vp: VP-OBS-1
+      width_deg: 22.66
+      yaw: 310.34
+  obs_scope_aimed:
+    shown_in:
+    - cam:
+        pitch: 19.64
+        rect: [0.163085, 0.21625, 0.72756, 0.834375]
+        tx: 1.730008
+        ty: 1.749692
+        yaw: 4.85
+      height_deg: 93.28
+      image: obs_scope_aimed_at_VP-OBS-1
+      pitch: 14.32
+      px: [893, 989]
+      vp: VP-OBS-1
+      width_deg: 87.37
+      yaw: 353.83
+  obs_scope_lens:
+    shown_in:
+    - cam:
+        pitch: -14.7
+        rect: [0.0, 0.0, 0.907692, 0.95539]
+        tx: 0.047384
+        ty: 0.049024
+        yaw: 338.44
+      height_deg: 5.36
+      image: obs_scope_lens_at_VP-OBS-1
+      pitch: -14.57
+      px: [236, 257]
+      vp: VP-OBS-1
+      width_deg: 4.93
+      yaw: 338.18
+  obs_table_filters:
+    shown_in:
+    - cam:
+        pitch: -13.01
+        rect: [0.16983, 0.0, 1.0, 1.0]
+        tx: 0.65008
+        ty: 0.346363
+        yaw: 55.44
+      height_deg: 37.99
+      image: obs_table_filters_at_VP-OBS-1
+      pitch: -12.93
+      px: [2493, 1600]
+      vp: VP-OBS-1
+      width_deg: 56.26
+      yaw: 61.9
+  obs_table_light:
+    shown_in:
+    - cam:
+        pitch: -24.33
+        rect: [0.219853, 0.245, 0.780147, 0.821875]
+        tx: 0.934661
+        ty: 0.996307
+        yaw: 56.31
+      height_deg: 59.61
+      image: obs_table_light_at_VP-OBS-1
+      pitch: -28.14
+      px: [841, 923]
+      vp: VP-OBS-1
+      width_deg: 55.18
+      yaw: 56.31
   orangery_lit:
     shown_in:
     - cam:

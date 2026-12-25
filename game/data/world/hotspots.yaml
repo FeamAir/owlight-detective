@@ -2078,16 +2078,17 @@ hotspots:
   #   блокировки до прошлой загадки — slice_13 blocked_lines (Zone13.blocked_line)
   - id: HS-OBS-EYEPIECE                  # гнездо окуляра (OBS-01: очки Клары); после OBS-01 гаснет (5.1)
     vp: VP-OBS-1
-    pos: { yaw: 326.7, pitch: -17.1, size_deg: 9.6 }
+    pos: { yaw: 338.7, pitch: -14.5, size_deg: 9.7 }
     only_if: {not_flag: solved.PZ-OBS-01}
     action:
       kind: closeup
       asset: cu_obs_eyepiece
       states:
       - {when: null, line_once: DLG-OBS-010, open_puzzle: PZ-OBS-01}
-  - id: HS-OBS-SCOPE                     # кольца телескопа (OBS-02)
+  - id: HS-OBS-SCOPE                     # кольца телескопа (OBS-02): загораются после OBS-01, когда гаснет окуляр (v0.5 5.1)
     vp: VP-OBS-1
-    pos: { yaw: 352.6, pitch: -19, size_deg: 20.8 }
+    pos: { yaw: 343.1, pitch: -9.4, size_deg: 21.7 }
+    only_if: solved.PZ-OBS-01
     action:
       kind: closeup
       asset: cu_obs_scope
@@ -2100,7 +2101,7 @@ hotspots:
       - {when: null, line_once: DLG-OBS-021, open_puzzle: PZ-OBS-02}
   - id: HS-OBS-TABLE                     # стол-экран камеры-обскуры (OBS-03); на С — штанга стёкол (DLG-OBS-033 следом)
     vp: VP-OBS-1
-    pos: { yaw: 38, pitch: -26.6, size_deg: 23.3 }
+    pos: { yaw: 56.3, pitch: -34.7, size_deg: 21.5 }
     action:
       kind: closeup
       asset: cu_obs_table
@@ -2113,7 +2114,7 @@ hotspots:
       - {when: null, line_once: DLG-OBS-031, open_puzzle: PZ-OBS-03}
   - id: HS-OBS-GLOBE                     # небесный глобус: штифты (OBS-04), затем венец (OBS-05)
     vp: VP-OBS-1
-    pos: { yaw: 308.3, pitch: -7.1, size_deg: 21.8 }
+    pos: { yaw: 309.5, pitch: -7.8, size_deg: 17.8 }
     action:
       kind: closeup
       asset: cu_obs_globe_pins
@@ -2130,9 +2131,9 @@ hotspots:
         line_once: DLG-OBS-041-H
         open_puzzle: PZ-OBS-04
       - {when: null, line_once: DLG-OBS-041, open_puzzle: PZ-OBS-04}
-  - id: HS-OBS-DESK                      # стол Тарна за телескопом: после OBS-05 — документы глобуса (7.1)
+  - id: HS-OBS-DESK                      # стол Тарна правее телескопа (8,8; −55,3): после OBS-05 — документы глобуса (7.1)
     vp: VP-OBS-1
-    pos: { yaw: 9.6, pitch: -16, size_deg: 13.5 }
+    pos: { yaw: 14.5, pitch: -16, size_deg: 21.2 }
     only_if: solved.PZ-OBS-05
     action:
       kind: closeup
@@ -2141,7 +2142,7 @@ hotspots:
       - {when: null, line: DLG-OBS-053}
   - id: HS-OBS-HATCH                     # люк П39: вниз — только после бегства Феликса, в сцене (4.3)
     vp: VP-OBS-1
-    pos: { yaw: 278.7, pitch: -49.3, size_deg: 23.5 }
+    pos: { yaw: 276.5, pitch: -41.3, size_deg: 20.3 }
     action:
       kind: closeup
       asset: cu_obs_hatch

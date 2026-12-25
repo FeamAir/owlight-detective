@@ -123,3 +123,17 @@ patches:
   grate_p39_open:  { when: gate.GT-P39, note: "VP-MECH-1, cu_tow_grate_p39: решётка П39 над лестницей поднята (после боя колоколов)" }
   grate_g1_down:   { when: ev.EV-TOWER-LOCK, note: "VP-TOW-LANDING: решётка G1 нижнего пролёта опущена (зона 13, режим «замок»)" }
   grate_g2_down:   { when: ev.EV-TOWER-LOCK,   note: "cu_tower_tambour: вторая решётка G2 над тамбуром у наружной двери опущена (зона 13; решение 87 п. 4)" }
+  # --- зона 13 (slice-13-spec v0.5, 4.5): слои VP-OBS-1 — каркас blockout_zone13.gd. 8 слоёв, 13 картинок на панораме;
+  #   цепочка: старт → OBS-01 → OBS-02 → OBS-03 → OBS-04 → OBS-05 → Феликс. Все, кроме globe_face, общие для Л, Н и С.
+  obs_scope_lens:    { when: { all: [solved.PZ-OBS-01, { not: solved.PZ-OBS-02 }] }, note: "VP-OBS-1: scope lens — блик линзы в гнезде окуляра (труба ещё смотрит вверх)" }
+  obs_scope_aimed:   { when: solved.PZ-OBS-02, note: "VP-OBS-1: scope aimed — труба повёрнута на восток и поднята, с линзой (высота по ответу OBS-02 — роспись)" }
+  obs_table_light:   { when: solved.PZ-OBS-03, note: "VP-OBS-1: table_light — заслонка открыта, светлый круг на столе-экране, размытые точки без рисунка (точный рисунок — экран OBS-03)" }
+  obs_table_filters: { when: difficulty.hard, note: "VP-OBS-1: table_filters (только С, 6.3) — штанга с 8 цветными стёклами над столом-экраном" }
+  obs_globe_face_l:  { when: difficulty.easy, note: "VP-OBS-1: globe_face L — сова как на картине (6.4)" }
+  obs_globe_face_n:  { when: difficulty.normal, note: "VP-OBS-1: globe_face N — сова в другую сторону (6.4)" }
+  obs_globe_face_c:  { when: difficulty.hard, note: "VP-OBS-1: globe_face C — стёртое место без совы (6.4)" }
+  obs_globe_pins:    { when: solved.PZ-OBS-04, note: "VP-OBS-1: globe_pins — несколько выдвинутых латунных штифтов, без рисунка (раскладка от seed — только экран)" }
+  obs_globe_open:    { when: solved.PZ-OBS-05, over: [obs_globe_pins],
+                       note: "VP-OBS-1: globe_open — венец повёрнут, верхняя полусфера раскрыта на север, внутри пусто (поверх штифтов)" }
+  obs_desk_docs:     { when: solved.PZ-OBS-05, note: "VP-OBS-1, cu_obs_desk: desk_docs — документы глобуса на столе Тарна под лампой" }
+  obs_felix:         { when: { all: [ev.EV-FELIX-ARRIVES, { not: ev.EV-FELIX-RUNS }] }, note: "VP-OBS-1: felix — Феликс у люка, ~280° (сцена 7.2)" }

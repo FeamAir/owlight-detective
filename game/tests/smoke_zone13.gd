@@ -39,6 +39,32 @@ func _frames(n: int = 3) -> void:
 		await process_frame
 
 
+## Screenshots only: the panorama turned to yaw / pitch, then the shot.
+func _view(ex: Node, yaw: float, pitch: float, name: String) -> void:
+	if shots_dir == "":
+		return
+	ex.pano.yaw = yaw
+	ex.pano.pitch = pitch
+	await _shot(name)
+
+
+## spec v0.5 4.5: the observatory's layers on VP-OBS-1 now — the ones of the chain and of the level.
+func _obs_layers(want: Array, why: String) -> void:
+	var lv := {"easy": "obs_globe_face_l", "normal": "obs_globe_face_n", "hard": "obs_globe_face_c"}
+	var all := ["obs_scope_lens", "obs_scope_aimed", "obs_table_light", "obs_table_filters", "obs_globe_face_l", "obs_globe_face_n",
+		"obs_globe_face_c", "obs_globe_pins", "obs_globe_open", "obs_desk_docs", "obs_felix"]
+	var exp_on: Array = want.duplicate()
+	exp_on.append(lv[_lvl])
+	if _lvl == "hard":
+		exp_on.append("obs_table_filters")
+	var on: Array = all.filter(func(id: String) -> bool: return PatchLayers.shown(_g.state, id))
+	exp_on.sort()
+	on.sort()
+	_expect(on == exp_on, "layers %s: %s (want %s)" % [why, str(on), str(exp_on)])
+	var drawn: Array = PatchLayers.for_vp(_g.state, "VP-OBS-1").map(func(e: Dictionary) -> String: return str(e["id"]))
+	_expect(exp_on.all(func(id: String) -> bool: return drawn.has(id)), "layers %s drawn on VP-OBS-1 (%s)" % [why, str(drawn)])
+
+
 func _shot(name: String) -> void:
 	if shots_dir == "":
 		return
@@ -356,9 +382,13 @@ func _zone13(lvl: String) -> void:
 	_expect(_g.state.vp == "VP-OBS-1" and Zone13.in_zone(_g.state), "the observatory (%s)" % _g.state.vp)
 	_expect(_heard("DLG-Z13-001") and _g.state.active_goals().has("G-53"), "«Купол, телескоп…»; G-53 (%s)" % str(_g.state.active_goals()))
 	await _shot("observatory")
+	await _obs_layers([], "at the start")
 	# the cards before the screens (3.2): Clara's line, no screen
-	await _tap_hs(ex, "HS-OBS-SCOPE")
-	_expect(_heard("DLG-OBS-020") and _screen(ex, "PZ-OBS-02") == null, "the rings before the eyepiece")
+	# v0.5 5.1: the rings light up only after OBS-01 (the eyepiece is 4° from them and goes out then)
+	var ids0: Array = Interactions.pano_targets(_g.state, "VP-OBS-1")["hotspots"].map(func(h: Dictionary) -> String: return str(h["id"]))
+	_expect(not ids0.has("HS-OBS-SCOPE") and ids0.has("HS-OBS-EYEPIECE"), "before OBS-01: the eyepiece, not the rings (%s)" % str(ids0))
+	await _tap_hs(ex, "HS-OBS-TABLE")
+	_expect(_heard("DLG-OBS-030") and _screen(ex, "PZ-OBS-03") == null, "the table before the rings")
 	await _tap_hs(ex, "HS-OBS-GLOBE")
 	_expect(_heard("DLG-OBS-040") and _screen(ex, "PZ-OBS-04") == null, "the pins before the table")
 	# OBS-01: the glasses; a wrong thing first — no mistake
@@ -373,11 +403,15 @@ func _zone13(lvl: String) -> void:
 		await _wait_unlock(eye)
 	await _solve(ex, "PZ-OBS-01", false)
 	_expect(_g.state.clues.has("CL-SCOPE-READY"), "CL-SCOPE-READY")
+	await _obs_layers(["obs_scope_lens"], "after OBS-01")
+	var ids1: Array = Interactions.pano_targets(_g.state, "VP-OBS-1")["hotspots"].map(func(h: Dictionary) -> String: return str(h["id"]))
+	_expect(ids1.has("HS-OBS-SCOPE") and not ids1.has("HS-OBS-EYEPIECE"), "after OBS-01: the rings, the eyepiece gone (%s)" % str(ids1))
 	await _close_all(ex)
 	await _tap_hs(ex, "HS-OBS-SCOPE")
 	await _frames(4)
 	await _solve(ex, "PZ-OBS-02")
 	_expect(_g.state.clues.has("CL-SCOPE-AIMED"), "CL-SCOPE-AIMED")
+	await _obs_layers(["obs_scope_aimed"], "after OBS-02")
 	await _close_all(ex)
 	await _tap_hs(ex, "HS-OBS-TABLE")
 	await _frames(4)
@@ -415,6 +449,9 @@ func _zone13(lvl: String) -> void:
 	await _solve(ex, "PZ-OBS-05")
 	for d in ["DOC-WILL", "DOC-CONFESSION", "DOC-BLUEPRINTS"]:
 		_expect(_g.state.documents.has(d), "the globe opens: %s" % d)
+	await _obs_layers(["obs_scope_aimed", "obs_table_light", "obs_globe_pins", "obs_globe_open", "obs_desk_docs"], "after OBS-05")
+	await _view(ex, 330.0, -8.0, "obs_layers_west")
+	await _view(ex, 35.0, -14.0, "obs_layers_east")
 	# Felix at the hatch → the accusation opens by itself
 	var acc: Node = null
 	for i in 100:
@@ -424,6 +461,7 @@ func _zone13(lvl: String) -> void:
 		if acc != null:
 			break
 	_expect(_g.state.has("ev." + Zone13.FELIX) and _heard("DLG-FELIX13-006"), "Felix's scene")
+	await _obs_layers(["obs_scope_aimed", "obs_table_light", "obs_globe_pins", "obs_globe_open", "obs_desk_docs", "obs_felix"], "Felix at the hatch")
 	_expect(_g.state.active_goals().has("G-55"), "G-55 (%s)" % str(_g.state.active_goals()))
 	_expect(acc != null, "the accusation opens after the scene")
 	if acc == null:

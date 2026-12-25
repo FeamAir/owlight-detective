@@ -603,6 +603,17 @@ func test_map_labels_do_not_overlap() -> void:
 		and not gr.has("VP-MAZE-C") and gr.has("VP-ALLEY-1"), "grounds sheet: the house is one place, the garden is on its own sheet (В-r2-1)")
 	eq(MapView.place_key(data, md, "VP-HALL-1"), "map.house", "grounds sheet: the house's label")
 	eq(MapView.place_of(data, data.map_page_of("VP-LIV-1"), "VP-LIV-1"), "VP-LIV-1", "floor sheet: rooms stay rooms")
+	# slice-13-spec v0.5 4.3: the tower's top is one icon; its label is the last tower point — the observatory after zone 13 starts
+	var tp := data.map_page_of("VP-OBS-1")
+	eq(data.map_page_of("VP-MECH-1").get("page", "grounds"), tp.get("page", "grounds"), "the mechanism room and the observatory on one sheet")
+	var st := GameState.new(data)
+	eq([MapView.place_of(data, tp, "VP-MECH-1", st), MapView.place_of(data, tp, "VP-OBS-1", st)], ["VP-MECH-1", "VP-MECH-1"], "tower: one icon (zone 12)")
+	eq(MapView.place_key(data, tp, "VP-OBS-1", st), "room.mech", "tower label before zone 13: the mechanism room")
+	st.set_flag("ev.EV-ZONE13-ENTER")
+	eq([MapView.place_of(data, tp, "VP-MECH-1", st), MapView.place_of(data, tp, "VP-OBS-1", st)], ["VP-OBS-1", "VP-OBS-1"], "tower: one icon (zone 13)")
+	eq(MapView.place_key(data, tp, "VP-MECH-1", st), "room.obs", "tower label after EV-ZONE13-ENTER: the observatory")
+	for lang in ["ru", "en"]:
+		check(data.ui("room.mech", lang) != "room.mech" and data.ui("room.obs", lang) != "room.obs", "tower labels in the texts (%s)" % lang)
 
 
 ## Zone 8 (slice-08-spec 4.5): the evening tone of the engine — on for the painted day panoramas once zone 8 is

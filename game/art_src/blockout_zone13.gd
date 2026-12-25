@@ -1,5 +1,5 @@
 extends RefCounted
-## Zone 13 blockout (slice-13-spec v0.4, 4.1–4.4, 5.1; 14.3 A1) — the observatory under the tower's hip roof:
+## Zone 13 blockout (slice-13-spec v0.5, 4.1–4.5, 5.1; 14.3 A1) — the observatory under the tower's hip roof:
 ##   VP-OBS-1 by the south slope, next to the hatch of П39 (the top of zone 12's newel stair, the lid thrown back);
 ##   the telescope in the middle (the pier 1.1, the tube 1.6, the azimuth circle with the rings of OBS-02, the empty
 ##   eyepiece socket of OBS-01, the filter wheel), the round screen table of the camera obscura on the east (OBS-03) with
@@ -8,9 +8,10 @@ extends RefCounted
 ##   the slopes of the hip seen from inside (boards), 8 glazed slits by the ridge, 4 round oculi — the moonlight.
 ## Not in the decor (5.3): no star drawings but the table's map and the globe (the engine draws both), no «sunwise»
 ##   arrow, no clock marks, no names on the desk's papers.
-## The spec's azimuths in 5.1 are approximate: the anchors are where the things stand (4.1); a few are moved a little so
-##   that the touch zones keep apart (5: ≥ 14°) — the desk a little east, the globe a little south, the eyepiece on the tube's west
-##   side (report to the LD). The tower's outside is not changed (13.2 п. 1): everything is inside zone 1's roof.
+## v0.5: every thing stands at the spec's point (4.1, 5.1) — the azimuths from VP-OBS-1 follow from them (telescope
+##   339°/343°, desk 14°, screen table 56°, globe 310°, hatch 277°). The layers of 4.5 are patches (8 layers, 13 pictures
+##   on the panorama; desk_docs also on cu_obs_desk, seen only after OBS-05). The tower's outside is not changed
+##   (13.2 п. 1): everything is inside zone 1's roof.
 ## Hooked from blockout_house.gd _build (one line), like zones 11 and 12. Coordinates — blockout_house.gd (−z north).
 
 const BO := preload("res://art_src/blockout.gd")
@@ -20,20 +21,22 @@ const C := Vector2(7.75, -53.75)         # the tower's centre
 const ROOF_H := 3.9                      # the inside of zone 1's hip (base 5.0, height 4.0, top 0.18 / 0.7071)
 const ROOF_HALF := 2.4
 const ROOF_TOP := 0.18 / 0.7071
-const HATCH := Vector2(6.8, -52.8)       # П39 (4.1): the stair of zone 12 comes up here
+const HATCH := Vector2(6.35, -52.8)      # П39 (4.1 v0.5): over zone 12's newel stair (blockout_zone12.gd STAIR)
 const HATCH_W := 1.0
 const PIER := Vector3(7.75, FY, -53.75)  # the telescope's pier 1.1
 const PIER_H := 1.1
 const PIVOT := Vector3(7.75, FY + 1.42, -53.75)
-const TUBE_EL := 30.0                    # the tube looks north, 30° up
+const TUBE_EL := 90.0                    # the base: straight up, no lens (4.5); aimed — east, AIM_EL up
+const AIM_EL := 35.0
 const TUBE_L := 1.6
-const EYEPIECE := Vector3(7.6, FY + 1.22, -53.36)
-const TABLE := Vector3(9.0, FY, -53.75)  # the screen table, Ø 1.1, 0.8 high
+const EYEPIECE := Vector3(7.75, FY + 1.3, -53.5)   # 5.1: the socket on the tube's south side
+const TABLE := Vector3(9.0, FY, -53.2)   # the screen table, Ø 1.1, 0.8 high (v0.5)
 const TABLE_R := 0.55
 const TABLE_H := 0.8
-const GLOBE := Vector3(6.2, FY, -54.1)   # the globe on its stand 0.9, Ø 0.7 (4.1: (6.4; −54.6) — a little to the south)
+const GLOBE := Vector3(6.4, FY, -54.0)   # the globe on its stand 0.9, Ø 0.7 (v0.5)
 const GLOBE_R := 0.35
-const DESK := Vector3(8.55, FY, -55.25)  # Tarn's desk 1.2 × 0.6 (4.1: (7.75; −55.4) — east, out from behind the tube)
+const DESK := Vector3(8.8, FY, -55.3)    # Tarn's desk 1.2 × 0.6 (v0.5: right of the telescope, HS-OBS-DESK)
+const FELIX := Vector3(6.5, FY, -52.95)  # 5.1: Felix at the hatch (the scene's own frame), ~280°
 const VP_OBS := Vector2(8.1, -52.6)      # 4.1
 
 const BOARD := Color("#5A4632")
@@ -66,6 +69,7 @@ func build_house() -> void:
 	_table()
 	_globe()
 	_desk()
+	_felix()
 	_lights()
 	_obj("")
 	b._geo = b._geo_root
@@ -146,10 +150,11 @@ func _floor() -> void:
 	for s in [-1.0, 1.0]:
 		b.obox(Vector3(HATCH.x + s * HATCH_W * 0.5, FY + 0.02, HATCH.y), Vector3(0.05, 0.04, HATCH_W + 0.05), Basis.IDENTITY, iron)
 		b.obox(Vector3(HATCH.x, FY + 0.02, HATCH.y + s * HATCH_W * 0.5), Vector3(HATCH_W + 0.05, 0.04, 0.05), Basis.IDENTITY, iron)
-	var lid := Basis(Vector3.BACK, deg_to_rad(-75.0))
-	var hinge := Vector3(h0.x, FY + 0.03, HATCH.y)
-	b.obox(hinge + lid * Vector3(-0.0, 0.5, 0) + Vector3(-0.02, 0, 0), Vector3(0.05, HATCH_W, HATCH_W), lid, _mat(OAK))
-	b.obox(hinge + lid * Vector3(0.03, 0.5, 0) + Vector3(-0.02, 0, 0), Vector3(0.012, HATCH_W * 0.9, 0.06), lid, iron)
+	# v0.5: the hatch is by the west slope — the lid is hinged on the south edge, leaning back a little
+	var lid := Basis(Vector3.RIGHT, deg_to_rad(15.0))
+	var hinge := Vector3(HATCH.x, FY + 0.03, h1.y + 0.02)
+	b.obox(hinge + lid * Vector3(0, 0.5, 0), Vector3(HATCH_W, HATCH_W, 0.05), lid, _mat(OAK))
+	b.obox(hinge + lid * Vector3(0, 0.5, -0.03), Vector3(0.06, HATCH_W * 0.9, 0.012), lid, iron)
 
 
 # ================================================================== the hip from inside (4.1: «стены — скаты вальмы изнутри»)
@@ -224,39 +229,70 @@ func _telescope() -> void:
 	for k in 7:
 		var a := deg_to_rad(-10.0 + k * 12.0)
 		b.obox(PIVOT + Vector3(0.16, sin(a) * 0.32 - 0.05, -cos(a) * 0.32), Vector3(0.015, 0.06, 0.06), Basis(Vector3.RIGHT, a), brass)
-	# the tube: north, 30° up; its south end by the eye, the eyepiece socket on its west side (empty — OBS-01)
-	var d := Vector3(0, sin(deg_to_rad(TUBE_EL)), -cos(deg_to_rad(TUBE_EL)))
-	var tb := Basis(Vector3.RIGHT, deg_to_rad(TUBE_EL - 90.0))   # the cylinder's y along d
+	# the tube (4.5): the base — straight up, the eyepiece socket empty; obs_scope_lens — the lens glints in the socket
+	# (after OBS-01); obs_scope_aimed — turned east and raised (after OBS-02), with its lens
+	b.patch_hide_begin(["obs_scope_aimed"])
+	_tube(Vector3.UP, false)
+	b.patch_end()
+	b.patch_begin("obs_scope_lens", ["VP-OBS-1"], [])
+	_obj("z13_lens")
+	var lg: MeshInstance3D = b.ellipsoid(EYEPIECE + Vector3(0, 0.0, 0.014), Vector3(0.027, 0.027, 0.027), GLASS.lightened(0.5), false)
+	lg.material_override = b._mat2(GLASS.lightened(0.4), 0.05, 1.0, 0.6)
+	b.patch_end()
+	b.patch_begin("obs_scope_aimed", ["VP-OBS-1"], [])
+	var el := deg_to_rad(AIM_EL)
+	_tube(Vector3(cos(el), sin(el), 0), true)
+	b.patch_end()
+
+
+## The tube along d from the pivot (0.3 behind it, 1.3 ahead), the eyepiece socket by its back end on the side away
+## from the pier's top (the base: on the south, 5.1), the filter wheel by the eyepiece; lens — the glint in the socket.
+func _tube(d: Vector3, lens: bool) -> void:
+	_obj("z13_tube")
+	var brass: StandardMaterial3D = b._mat2(BRASS, 0.35, 0.8, 0.04)
+	var iron: StandardMaterial3D = b._mat2(IRON, 0.55, 0.6)
+	var tb := Basis(Quaternion(Vector3.UP, d.normalized())) if not d.is_equal_approx(Vector3.UP) else Basis.IDENTITY
 	var tube := CylinderMesh.new()
 	tube.top_radius = 0.1
 	tube.bottom_radius = 0.085
 	tube.height = TUBE_L
 	tube.radial_segments = 20
 	tube.rings = 1
-	var mid := PIVOT + d * (TUBE_L * 0.5 - 0.5)
+	var mid := PIVOT + d * (TUBE_L * 0.5 - 0.3)
 	b._mesh(tube, Transform3D(tb, mid), BRASS.darkened(0.25)).material_override = b._mat2(BRASS.darkened(0.25), 0.4, 0.7)
-	var lens := PIVOT + d * (TUBE_L - 0.5)
-	var lm: MeshInstance3D = b.disc(lens + d * 0.01, 0.1, 0.01, 0.0, GLASS)
-	lm.transform.basis = tb * Basis(Vector3.RIGHT, deg_to_rad(90))
-	var back := PIVOT - d * 0.5
+	var front := PIVOT + d * (TUBE_L - 0.3)
+	var cap: MeshInstance3D = b.disc(front + d * 0.01, 0.1, 0.01, 0.0, GLASS if lens else DARK)
+	cap.transform.basis = tb * Basis(Vector3.RIGHT, deg_to_rad(90))
+	var back := PIVOT - d * 0.3
 	b.ellipsoid(back, Vector3(0.09, 0.09, 0.09), BRASS.darkened(0.3))
+	# the socket: from the tube's side out to the eyepiece (the base: EYEPIECE; aimed: the same offset turned with the tube)
+	var side := Vector3(0, 0, 1) if d.is_equal_approx(Vector3.UP) else Vector3(0, 1, 0).slide(d).normalized()
+	var at: Vector3 = PIVOT + d * (EYEPIECE.y - PIVOT.y) + side * 0.25 if d.is_equal_approx(Vector3.UP) else back + d * 0.1 + side * 0.17
 	_obj("z13_eyepiece")
 	var sock := CylinderMesh.new()
 	sock.top_radius = 0.035
 	sock.bottom_radius = 0.045
-	sock.height = 0.16
+	sock.height = 0.17
 	sock.radial_segments = 14
 	sock.rings = 1
-	var sb := Basis(Vector3.BACK, deg_to_rad(-60.0))
-	b._mesh(sock, Transform3D(sb, EYEPIECE + Vector3(0.05, 0.03, 0)), BRASS).material_override = brass
-	b.ellipsoid(EYEPIECE + Vector3(-0.02, 0.07, 0), Vector3(0.03, 0.012, 0.03), DARK)   # the empty seat of the lens
+	var sb := Basis(Quaternion(Vector3.UP, side))
+	b._mesh(sock, Transform3D(sb, at - side * 0.085), BRASS).material_override = brass
+	b.ellipsoid(at, Vector3(0.03, 0.03, 0.03), DARK)                                   # the seat of the lens
+	if lens:
+		var lg: MeshInstance3D = b.ellipsoid(at + side * 0.012, Vector3(0.026, 0.026, 0.026), GLASS.lightened(0.5))
+		lg.material_override = b._mat2(GLASS.lightened(0.4), 0.05, 1.0, 0.6)
 	_obj("z13_filters")
-	var wheel: MeshInstance3D = b.disc(back + Vector3(0.14, -0.02, 0.02), 0.075, 0.015, 90.0, IRON)
+	var across := side.cross(d).normalized()
+	var wc := at - side * 0.1 + across * 0.09
+	var wheel: MeshInstance3D = b.disc(wc, 0.075, 0.015, 0.0, IRON)
+	wheel.transform.basis = Basis(Quaternion(Vector3.UP, across))
 	wheel.material_override = iron
 	for k in 6:
 		var a := k * TAU / 6.0
 		var fc := [MOON, Color("#A8342A"), Color("#D8B040"), Color("#4A7A3A"), Color("#3A5A9A"), Color("#8A8A8A")][k] as Color
-		b.disc(back + Vector3(0.15, -0.02 + sin(a) * 0.045, 0.02 + cos(a) * 0.045), 0.016, 0.004, 90.0, fc, 0.2)
+		var q := wc + across * 0.01 + (side * cos(a) + d * sin(a)) * 0.045
+		var g: MeshInstance3D = b.disc(q, 0.016, 0.004, 0.0, fc, 0.2)
+		g.transform.basis = Basis(Quaternion(Vector3.UP, across))
 
 
 # ================================================================== the screen table of the camera obscura (OBS-03)
@@ -272,13 +308,41 @@ func _table() -> void:
 	# the diagonal mirror over it on a rod from the telescope's pier, the shutter under it
 	_obj("z13_mirror")
 	var iron: StandardMaterial3D = b._mat2(IRON, 0.55, 0.6)
-	var a := Vector3(PIER.x + 0.1, PIER.y + PIER_H + 0.55, PIER.z)
+	var a := Vector3(PIER.x + 0.12, PIER.y + PIER_H + 0.55, PIER.z)
 	var e := TABLE + Vector3(0, TABLE_H + 0.75, 0)
 	var rod := e - a
 	b.obox((a + e) * 0.5, Vector3(rod.length(), 0.025, 0.025), Basis(Vector3.BACK, atan2(rod.y, rod.x)), iron)
 	var mb := Basis(Vector3.BACK, deg_to_rad(45.0))
 	b.obox(e + Vector3(0, -0.08, 0), Vector3(0.32, 0.015, 0.32), mb, b._mat2(GLASS.lightened(0.2), 0.08, 1.0, 0.05))
+	b.patch_hide_begin(["obs_table_light"])
 	b.obox(e + Vector3(0, -0.24, 0), Vector3(0.26, 0.01, 0.26), Basis.IDENTITY, _mat(DARK))   # the shutter (closed)
+	b.patch_end()
+	# 4.5 table_light (after OBS-03): the shutter open, a pale circle on the screen with blurred dots and no figure —
+	# the true pricks and the extra dots are the screen's (test and release differ; 5.3)
+	b.patch_begin("obs_table_light", ["VP-OBS-1"], [])
+	_obj("z13_table_light")
+	var disc: MeshInstance3D = b.cyl(TABLE + Vector3(0, TABLE_H + 0.007, 0), TABLE_R - 0.07, 0.004, MOON.lightened(0.45), false, 32)
+	disc.material_override = b._mat2(MOON.lightened(0.45), 0.9, 0.0, 0.55)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1313
+	for k in 14:
+		var ra := sqrt(rng.randf()) * (TABLE_R - 0.12)
+		var aa := rng.randf() * TAU
+		var dot: MeshInstance3D = b.cyl(TABLE + Vector3(sin(aa) * ra, TABLE_H + 0.01, cos(aa) * ra), rng.randf_range(0.012, 0.022), 0.002, Color("#FFFFFF"), false, 10)
+		dot.material_override = b._mat2(Color("#FFFFFF"), 0.6, 0.0, 1.4)
+	b.patch_end()
+	# 4.5 table_filters (hard only, 6.3): a rod with 8 coloured glasses over the table
+	b.patch_begin("obs_table_filters", ["VP-OBS-1"], [])
+	_obj("z13_table_filters")
+	var ry := TABLE_H + 0.45
+	b.obox(TABLE + Vector3(0, ry, -0.02), Vector3(0.04, 0.03, 0.95), Basis.IDENTITY, iron)
+	b.obox(TABLE + Vector3(0, (ry + TABLE_H + 0.75) * 0.5 - 0.1, -0.45), Vector3(0.025, 0.32, 0.025), Basis.IDENTITY, iron)
+	var cols := [Color("#C83A2E"), Color("#E0882A"), Color("#E8D040"), Color("#4A9A3A"), Color("#3AA0B0"), Color("#3A5AC0"), Color("#7A4AB0"), Color("#D8D8D0")]
+	for k in 8:
+		var gz := -0.42 + k * 0.115
+		var g: MeshInstance3D = b.disc(TABLE + Vector3(0, ry - 0.07, gz), 0.045, 0.006, 236.0, cols[k], 0.25)
+		g.material_override = b._mat2(cols[k], 0.1, 0.2, 0.35)
+	b.patch_end()
 
 
 # ================================================================== the celestial globe and its crown (OBS-04, OBS-05)
@@ -291,19 +355,117 @@ func _globe() -> void:
 		b.obox(GLOBE + Vector3(sin(a) * 0.16, 0.45, cos(a) * 0.16), Vector3(0.04, 0.85, 0.04), Basis(Vector3(cos(a), 0, -sin(a)), 0.18), _mat(OAK))
 	b.cyl(GLOBE + Vector3(0, 0.86, 0), 0.4, 0.04, OAK.darkened(0.1), false, 32)        # the horizon ring
 	var gc := GLOBE + Vector3(0, 0.9 + GLOBE_R, 0)
-	b.ellipsoid(gc, Vector3(GLOBE_R, GLOBE_R, GLOBE_R), Color("#2A3448"))           # the dark sphere (the engine draws the pins)
+	var sky := Color("#2A3448")
+	_half_sphere(gc, false, Basis.IDENTITY, sky)                                     # the lower half (stays when open)
 	# the brass meridian (north–south, vertical), its engraving is the screen's
 	var brass: StandardMaterial3D = b._mat2(BRASS, 0.35, 0.8, 0.04)
 	var tor: MeshInstance3D = b.torus_at(gc, GLOBE_R + 0.02, GLOBE_R + 0.05, brass)
 	tor.rotation_degrees = Vector3(0, 0, 90)
+	b.patch_hide_begin(["obs_globe_open"])
+	_globe_top(gc, Basis.IDENTITY, sky, 0.0)
+	b.patch_end()
+	# 4.5 globe_face (by level, 6.4): on the lower half, facing VP-OBS-1 — L the owl as in the painting, N the owl
+	# turned the other way, C a rubbed place with no owl
+	var n := Vector3(VP_OBS.x - gc.x, 0, VP_OBS.y - gc.z).normalized().rotated(Vector3.UP, 0.0)
+	n = (n * cos(deg_to_rad(18.0)) + Vector3.DOWN * sin(deg_to_rad(18.0))).normalized()
+	var fp := gc + n * (GLOBE_R + 0.004)
+	var right := Vector3.UP.cross(n).normalized() * -1.0
+	for f in [["obs_globe_face_l", 1.0], ["obs_globe_face_n", -1.0]]:
+		b.patch_begin(str(f[0]), ["VP-OBS-1"], [])
+		_obj("z13_" + str(f[0]))
+		_owl(fp, n, right * float(f[1]))
+		b.patch_end()
+	b.patch_begin("obs_globe_face_c", ["VP-OBS-1"], [])
+	_obj("z13_obs_globe_face_c")
+	var wb := Basis(Quaternion(Vector3.UP, n))
+	b.obox(fp, Vector3(0.11, 0.004, 0.09), wb, b._mat2(sky.lightened(0.35), 0.95, 0.0))
+	b.obox(fp + n * 0.001 + right * 0.02, Vector3(0.05, 0.004, 0.04), wb, b._mat2(sky.lightened(0.5), 0.95, 0.0))
+	b.patch_end()
+	# 4.5 globe_pins (after OBS-04): a few brass pins out on the upper half, no figure (the seed's layout is the screen's)
+	b.patch_begin("obs_globe_pins", ["VP-OBS-1"], [])
+	_obj("z13_globe_pins")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1304
+	var pin: StandardMaterial3D = b._mat2(BRASS.lightened(0.25), 0.25, 0.9, 0.12)
+	for k in 9:
+		var az := deg_to_rad(rng.randf_range(-70.0, 70.0)) + atan2(VP_OBS.x - gc.x, VP_OBS.y - gc.z)
+		var alt := deg_to_rad(rng.randf_range(12.0, 70.0))
+		var pn := Vector3(sin(az) * cos(alt), sin(alt), cos(az) * cos(alt))
+		b.obox(gc + pn * (GLOBE_R + 0.02), Vector3(0.012, 0.045, 0.012), Basis(Quaternion(Vector3.UP, pn)), pin)
+		var head: MeshInstance3D = b.ellipsoid(gc + pn * (GLOBE_R + 0.043), Vector3(0.012, 0.012, 0.012), BRASS.lightened(0.3))
+		head.material_override = pin
+	b.patch_end()
+	# 4.5 globe_open (after OBS-05): the crown turned, the upper half swung open on the north, empty inside — the papers
+	# are on the desk already (desk_docs)
+	b.patch_begin("obs_globe_open", ["VP-OBS-1"], [])
+	_obj("z13_globe_open")
+	_half_sphere(gc + Vector3(0, -0.002, 0), true, Basis(Vector3.RIGHT, PI), DARK.lightened(0.05))   # the empty inside of the bowl
+	var hinge := gc + Vector3(0, 0, -GLOBE_R)
+	var lid := Basis(Vector3.RIGHT, deg_to_rad(-115.0))
+	_globe_top(hinge + lid * Vector3(0, 0, GLOBE_R), lid, sky, 22.5)
+	b.patch_end()
+
+
+## A half of the globe's sphere: the upper one by basis (inside — the open bowl seen from above, cull off).
+func _half_sphere(c: Vector3, inside: bool, bs: Basis, col: Color) -> MeshInstance3D:
+	var m := SphereMesh.new()
+	m.radius = GLOBE_R
+	m.height = GLOBE_R
+	m.is_hemisphere = true
+	m.radial_segments = 24
+	m.rings = 8
+	var mi: MeshInstance3D = b._mesh(m, Transform3D(bs * Basis(Vector3.RIGHT, PI) if not inside else bs, c), col)
+	if inside:
+		var mt: StandardMaterial3D = b._mat2(col, 0.95, 0.0).duplicate()
+		mt.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mi.material_override = mt
+	return mi
+
+
+## The upper half of the globe with the crown on top — the wind rose of 8 sockets (empty: the engine draws the parts).
+func _globe_top(c: Vector3, bs: Basis, sky: Color, turn: float) -> void:
+	var m := SphereMesh.new()
+	m.radius = GLOBE_R
+	m.height = GLOBE_R
+	m.is_hemisphere = true
+	m.radial_segments = 24
+	m.rings = 8
+	var mt: StandardMaterial3D = b._mat2(sky, 0.8, 0.0).duplicate()
+	mt.cull_mode = BaseMaterial3D.CULL_DISABLED
+	b._mesh(m, Transform3D(bs, c), sky).material_override = mt
 	_obj("z13_crown")
-	# the crown on top: the wind rose of 8 sockets (empty silhouettes — the engine draws the parts)
-	var top := gc + Vector3(0, GLOBE_R + 0.06, 0)
-	var rose: MeshInstance3D = b.cyl(top, 0.17, 0.025, BRASS, false, 24)
+	var brass: StandardMaterial3D = b._mat2(BRASS, 0.35, 0.8, 0.04)
+	var top := c + bs * Vector3(0, GLOBE_R + 0.01, 0)
+	var rose: MeshInstance3D = b._mesh(_disc_mesh(0.17, 0.025), Transform3D(bs, top), BRASS)
 	rose.material_override = brass
 	for k in 8:
-		var a := k * TAU / 8.0
-		b.box(top + Vector3(sin(a) * 0.13, 0.03, -cos(a) * 0.13), Vector3(0.035, 0.012, 0.05), DARK, -rad_to_deg(a), false)
+		var a := k * TAU / 8.0 + deg_to_rad(turn)
+		b.obox(top + bs * Vector3(sin(a) * 0.13, 0.015, -cos(a) * 0.13), Vector3(0.035, 0.012, 0.05), bs * Basis(Vector3.UP, -a), _mat(DARK))
+
+
+func _disc_mesh(r: float, h: float) -> CylinderMesh:
+	var m := CylinderMesh.new()
+	m.top_radius = r
+	m.bottom_radius = r
+	m.height = h
+	m.radial_segments = 24
+	m.rings = 1
+	return m
+
+
+## An owl in profile on the globe's face: the body, the head, the eye, the beak to `fwd` (L / N — mirror images).
+func _owl(p: Vector3, n: Vector3, fwd: Vector3) -> void:
+	var up := n.cross(fwd).normalized()
+	if up.dot(Vector3.UP) < 0.0:
+		up = -up
+	var bs := Basis(fwd.normalized(), up, n)
+	var ink := Color("#D8C890")
+	var mt: StandardMaterial3D = b._mat2(ink, 0.7, 0.2, 0.1)
+	b.obox(p - up * 0.012, Vector3(0.05, 0.07, 0.004), bs, mt)                           # the body
+	b.obox(p + up * 0.035 + fwd * 0.006, Vector3(0.04, 0.035, 0.004), bs, mt)              # the head
+	b.obox(p - up * 0.05 - fwd * 0.03, Vector3(0.03, 0.012, 0.004), bs * Basis(Vector3.BACK, 0.6), mt)   # the tail, back
+	b.obox(p + up * 0.04 + fwd * 0.018 + n * 0.002, Vector3(0.01, 0.01, 0.003), bs, _mat(DARK))          # the eye, forward
+	b.obox(p + up * 0.03 + fwd * 0.03, Vector3(0.014, 0.008, 0.004), bs, _mat(Color("#8A6A30")))        # the beak
 
 
 # ================================================================== Tarn's desk (the documents after OBS-05)
@@ -330,6 +492,28 @@ func _desk() -> void:
 	# the chair
 	_slab(DESK.x - 0.2, DESK.x + 0.2, DESK.y + 0.42, DESK.y + 0.46, DESK.z + 0.35, DESK.z + 0.75, OAK.darkened(0.1))
 	_slab(DESK.x - 0.2, DESK.x + 0.2, DESK.y + 0.46, DESK.y + 0.95, DESK.z + 0.73, DESK.z + 0.77, OAK.darkened(0.1))
+	# 4.5 desk_docs (after OBS-05): the globe's documents laid out under the lamp — the will with its seal, the
+	# confession, the drawings (blank: no names, no marks — the document screens read them, 5.3)
+	b.patch_begin("obs_desk_docs", ["VP-OBS-1"], ["cu_obs_desk"])
+	_obj("z13_desk_docs")
+	var ivory := Color("#F0E8D4")
+	b.box(DESK + Vector3(-0.28, 0.772, 0.06), Vector3(0.21, 0.004, 0.3), ivory, -6.0, false, 0.05)
+	b.box(DESK + Vector3(-0.28, 0.775, 0.16), Vector3(0.04, 0.006, 0.04), Color("#9A2A24"), 0.0, false)    # the seal
+	b.box(DESK + Vector3(-0.02, 0.774, 0.08), Vector3(0.21, 0.004, 0.3), ivory.darkened(0.04), 5.0, false, 0.05)
+	for k in 4:
+		b.box(DESK + Vector3(-0.02, 0.777, -0.02 + k * 0.05), Vector3(0.15, 0.002, 0.006), Color("#5A5040"), 5.0, false)
+	b.box(DESK + Vector3(0.24, 0.776, 0.1), Vector3(0.36, 0.004, 0.26), Color("#C8D4DC"), 10.0, false, 0.04)  # the drawings
+	b.patch_end()
+
+
+## 4.5 felix (EV-FELIX-ARRIVES → EV-FELIX-RUNS): Felix by the hatch, ~280° from VP-OBS-1 (5.1; the scene's frame
+## is the film's — this is the panorama's figure while he stands there).
+func _felix() -> void:
+	b.patch_begin("obs_felix", ["VP-OBS-1"], [])
+	var fig: Node3D = b.person("fig_felix", FELIX, rad_to_deg(atan2(VP_OBS.x - FELIX.x, -(VP_OBS.y - FELIX.z))))
+	fig.name = "felix_obs"
+	fig.reparent(b._geo, false)                      # into the patch: a layer, not a people sprite
+	b.patch_end()
 
 
 # ================================================================== light (4.4: night — the moon and Clara's lantern)
@@ -357,16 +541,18 @@ func _viewpoint() -> void:
 	m.set_meta("exposure", 0.32)
 	m.set_meta("panorama", "pan_obs_1")
 	var vs := ["VP-OBS-1"]
-	b.anchor("HS-OBS-EYEPIECE", EYEPIECE + Vector3(0, 0.05, 0), vs, _r_at(VP_OBS, EYEPIECE, 10.0))
-	var p := Vector3(PIER.x + 0.2, PIER.y + PIER_H + 0.05, PIER.z)
+	# 5.1 (v0.5): the anchors at the spec's points — azimuth / pitch from the eye (8.1; −52.6), y 26.1
+	var p := Vector3(EYEPIECE.x, EYEPIECE.y, EYEPIECE.z)                         # 339°, −12°, 10°
+	b.anchor("HS-OBS-EYEPIECE", p, vs, _r_at(VP_OBS, p, 10.0))
+	p = Vector3(PIER.x, FY + 1.35, PIER.z)                                       # 343°, −7°, 22°
 	b.anchor("HS-OBS-SCOPE", p, vs, _r_at(VP_OBS, p, 22.0))
-	p = TABLE + Vector3(0, TABLE_H + 0.02, 0)
+	p = TABLE + Vector3(0, TABLE_H, 0)                                           # 56°, −33°, 26°
 	b.anchor("HS-OBS-TABLE", p, vs, _r_at(VP_OBS, p, 26.0))
-	p = GLOBE + Vector3(0, 0.9 + GLOBE_R, 0)
-	b.anchor("HS-OBS-GLOBE", p, vs, _r_at(VP_OBS, p, 22.0))
-	p = DESK + Vector3(0, 0.78, 0)
-	b.anchor("HS-OBS-DESK", p, vs, _r_at(VP_OBS, p, 14.0))
-	p = Vector3(HATCH.x, FY + 0.02, HATCH.y)
+	p = GLOBE + Vector3(0, 0.9 + GLOBE_R, 0)                                     # 310°, −7°, 18°
+	b.anchor("HS-OBS-GLOBE", p, vs, _r_at(VP_OBS, p, 18.0))
+	p = DESK + Vector3(0, 0.75, 0)                                               # 14°, −15°, 22°
+	b.anchor("HS-OBS-DESK", p, vs, _r_at(VP_OBS, p, 22.0))
+	p = Vector3(HATCH.x, FY, HATCH.y)                                            # 277°, −40°
 	b.anchor("HS-OBS-HATCH", p, vs, 0.42)
 	# the way down after EV-FELIX-RUNS (4.3): the mark over the hatch
 	b.anchor("exit:VP-OBS-1>VP-MECH-1", Vector3(HATCH.x, FY + 1.1, HATCH.y), vs, 0.6)

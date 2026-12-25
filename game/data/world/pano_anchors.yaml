@@ -1571,33 +1571,33 @@ viewpoints:
       v: 0.3528
     anchors:
       HS-OBS-DESK:
-        yaw: 9.6
+        yaw: 14.5
         pitch: -16.0
-        size_deg: 13.5
+        size_deg: 21.2
       HS-OBS-EYEPIECE:
-        yaw: 326.7
-        pitch: -17.1
-        size_deg: 9.6
+        yaw: 338.7
+        pitch: -14.5
+        size_deg: 9.7
       HS-OBS-GLOBE:
-        yaw: 308.3
-        pitch: -7.1
-        size_deg: 21.8
+        yaw: 309.5
+        pitch: -7.8
+        size_deg: 17.8
       HS-OBS-HATCH:
-        yaw: 278.7
-        pitch: -49.3
-        size_deg: 23.5
+        yaw: 276.5
+        pitch: -41.3
+        size_deg: 20.3
       HS-OBS-SCOPE:
-        yaw: 352.6
-        pitch: -19.0
-        size_deg: 20.8
+        yaw: 343.1
+        pitch: -9.4
+        size_deg: 21.7
       HS-OBS-TABLE:
-        yaw: 38.0
-        pitch: -26.6
-        size_deg: 23.3
+        yaw: 56.3
+        pitch: -34.7
+        size_deg: 21.5
       exit:VP-OBS-1>VP-MECH-1:
-        yaw: 278.7
-        pitch: -18.9
-        size_deg: 46.7
+        yaw: 276.5
+        pitch: -14.3
+        size_deg: 36.5
   VP-PASS-1:
     heading: 180.0
     interior: true

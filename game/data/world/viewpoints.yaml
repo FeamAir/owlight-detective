@@ -568,5 +568,5 @@ viewpoints:
     interior: true
     light: lantern
     exits:
-      - { to: VP-MECH-1, yaw: 278.7, pitch: -18.9, icon: stairs, label_key: exit.obs_down, bend: true, only_if: { flag: ev.EV-FELIX-RUNS } }
+      - { to: VP-MECH-1, yaw: 276.5, pitch: -14.3, icon: stairs, label_key: exit.obs_down, bend: true, only_if: { flag: ev.EV-FELIX-RUNS } }
     hotspots: [HS-OBS-EYEPIECE, HS-OBS-SCOPE, HS-OBS-TABLE, HS-OBS-GLOBE, HS-OBS-DESK, HS-OBS-HATCH]

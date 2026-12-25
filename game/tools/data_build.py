@@ -2265,6 +2265,35 @@ def _cond_eval(cond, asg: dict) -> bool:
     return True
 
 
+def _swap_flags(conds: list) -> set:
+    """slice-13 v0.5 5.1: flags that light one zone and put out another on the same viewpoint (one zone's only_if
+    reads the flag set, another's reads it unset — the eyepiece goes out when the telescope's rings light up): such
+    zones never stand together, so the touch rule checks each state of the flag alone, like the exits' flags."""
+    pos, neg = set(), set()
+
+    def walk(c, negated: bool) -> None:
+        if c is None or c == "":
+            return
+        if isinstance(c, str):
+            (neg if negated else pos).add(c)
+        elif isinstance(c, list):
+            for x in c:
+                walk(x, negated)
+        elif isinstance(c, dict):
+            if "flag" in c:
+                (neg if negated else pos).add(str(c["flag"]))
+            if "not_flag" in c:
+                (pos if negated else neg).add(str(c["not_flag"]))
+            for k in ("all", "any"):
+                for x in c.get(k, []) or []:
+                    walk(x, negated)
+            if "not" in c:
+                walk(c["not"], not negated)
+    for c in conds:
+        walk(c, False)
+    return {f for f in pos & neg if not f.startswith("difficulty.")}
+
+
 def check_touch_zones(d: dict, rep: Report) -> None:
     """Designer 2026-11-30 п. 4.1 (урок фонтана): on every viewpoint and level every hotspot, zone mark and transition
     mark has its own ≥ 48 dp spot where it wins the touch rule (PanoramaView.pick: marks first, then priority, then
@@ -2275,7 +2304,8 @@ def check_touch_zones(d: dict, rep: Report) -> None:
         # zone 5: marks that exist only in some state of the world (exit only_if — GARD-1 leads to the alley, then to the
         #   workshop yard; the chapel door after GT-P09) never stand together: each state of their flags is checked
         #   alone. A zone whose only_if uses only those flags follows the same state; other zones stay as before.
-        evars = sorted({f for e in vp.get("exits", []) or [] for f in _cond_flags(e.get("only_if"))})
+        evars = sorted({f for e in vp.get("exits", []) or [] for f in _cond_flags(e.get("only_if"))}
+                       | _swap_flags([(d["hotspots"].get(h) or {}).get("only_if") for h in vp.get("hotspots", []) or []]))
         scenarios, seen_sets = [], set()
         for bits in range(1 << len(evars)):
             asg = {f: bool(bits >> i & 1) for i, f in enumerate(evars)}
