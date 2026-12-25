@@ -38,6 +38,17 @@ func _check(pz: String, lvl: String, ans: Variant) -> Dictionary:
 	return {}
 
 
+## QA r1 Н-2: the grate of П39 after «Конец зоны 12» but before the entry starts the zone (not a bare move).
+func test_grate_before_entry_is_the_entry() -> void:
+	var st := GameState.new(data)
+	check(not Zone13.entry_by_move(st, "VP-OBS-1"), "before the end of zone 12: no entry by the grate")
+	st.set_flag("ev." + str(Zone12.end_cfg(data).get("event", Zone12.END)))
+	check(Zone13.entry_by_move(st, "VP-OBS-1"), "after «Конец зоны 12», not entered: the grate is the entry")
+	check(not Zone13.entry_by_move(st, "VP-MECH-1"), "only the way up")
+	Zone13.enter(st)
+	check(not Zone13.entry_by_move(st, "VP-OBS-1"), "once entered: a plain move")
+
+
 func test_answers_pass_mistakes_fail() -> void:
 	_profiles(func(prof: String) -> void:
 		for lvl in LEVELS:

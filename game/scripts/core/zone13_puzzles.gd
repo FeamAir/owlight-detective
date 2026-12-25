@@ -160,21 +160,24 @@ static func pins(data: GameData, level: String) -> Array:
 	return data.values("PZ-OBS-04", level).get("layout", [])
 
 
-## A point of the painting (0…1) on the globe: a margin of 0.1, the x turned over when mirrored.
-static func globe_at(p: Array, mirrored: bool) -> Vector2:
+## A point of the painting (0…1) on the globe: scale k (values globe_scale, 0.8; QA r1 С-2: hard 0.6), centred; the x
+## turned over when mirrored.
+static func globe_at(p: Array, mirrored: bool, k: float = 0.8) -> Vector2:
 	var x := float(p[0])
-	return Vector2(snappedf(0.1 + 0.8 * ((1.0 - x) if mirrored else x), 0.001), snappedf(0.1 + 0.8 * float(p[1]), 0.001))
+	var m := (1.0 - k) * 0.5
+	return Vector2(snappedf(m + k * ((1.0 - x) if mirrored else x), 0.001), snappedf(m + k * float(p[1]), 0.001))
 
 
 ## The ids of the pins on the seven stars (sorted).
 static func obs04_answer(data: GameData, level: String) -> Array:
 	var mir := bool(data.values("PZ-OBS-04", level).get("mirrored", false))
+	var k := float(data.values("PZ-OBS-04", level).get("globe_scale", 0.8))
 	var sp: Dictionary = painting(data, level).get("star_pos", {})
 	var out: Array = []
 	for p in pins(data, level):
 		var at := Vector2(float(p["at"][0]), float(p["at"][1]))
 		for s in sp:
-			if at.distance_to(globe_at(sp[s], mir)) <= TOL:
+			if at.distance_to(globe_at(sp[s], mir, k)) <= TOL:
 				out.append(str(p["id"]))
 				break
 	out.sort()

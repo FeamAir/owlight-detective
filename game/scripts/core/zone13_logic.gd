@@ -69,6 +69,13 @@ static func pending_entry(st: GameState) -> bool:
 	return st.has("ev." + str(Zone12.end_cfg(st.data).get("event", Zone12.END))) and not in_zone(st) and not st.slice_ended
 
 
+## QA zone 13 r1 Н-2: a step up into the observatory (the grate of П39 after «Конец зоны 12») before the zone was
+## entered is the entry itself — EV-ZONE13-ENTER, G-53, Clara's line — never a bare move round it.
+static func entry_by_move(st: GameState, to: String) -> bool:
+	return available(st.data) and to == str(slice13(st.data).get("enter", {}).get("to", OBS_VP)) and not in_zone(st) \
+		and st.has("ev." + str(Zone12.end_cfg(st.data).get("event", Zone12.END)))
+
+
 static func entry_seen(st: GameState) -> void:
 	st.flags.erase(ENTRY_UNSEEN)
 

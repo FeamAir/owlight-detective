@@ -51,6 +51,7 @@ CLAIM_TYPES = ("opportunity", "method", "motive")
 # the cards that can never be chips (6.6 v0.3, texts 13 п. 2): the summaries of the boards
 POOL_EXCLUDE = ("CL-CASE01", "CL-CASE02", "CL-CASE03", "CL-CASE04")
 TOL = 0.02                       # OBS-04: a pin «is» a star when it stands within this of it (globe units)
+O04_GAP = 0.064                  # QA zone 13 r1 С-2: two pins at least this apart (≈ 28 px on the screen's globe)
 ANG_TOL = 4.0                    # OBS-03: degrees — a pinhole and a star of the projection meet
 O03_MARGIN = 0.025               # OBS-03: a star not nearer than this to a ring's edge (spec v0.4 п. 1)
 O03_MID_TOL = 0.0015             # OBS-03: a ring's edge midway between the neighbouring stars, rounded to 0.001
@@ -303,16 +304,24 @@ def obs03_faults(vals: dict, lvl: str) -> list[str]:
 
 # ================================================================ PZ-OBS-04 «Семь звёзд» (6.4)
 
-def globe_at(p: tuple[float, float], mirrored: bool) -> tuple[float, float]:
-    """A point of the painting (0…1) on the globe's face: a margin of 0.1, the x turned over when mirrored."""
+def globe_at(p: tuple[float, float], mirrored: bool, k: float = 0.8) -> tuple[float, float]:
+    """A point of the painting (0…1) on the globe's face: scale k (values globe_scale, 0.8), centred; the x turned
+    over when mirrored."""
     x, y = float(p[0]), float(p[1])
-    return (round(0.1 + 0.8 * ((1.0 - x) if mirrored else x), 3), round(0.1 + 0.8 * y, 3))
+    m = (1.0 - k) * 0.5
+    return (round(m + k * ((1.0 - x) if mirrored else x), 3), round(m + k * y, 3))
+
+
+def globe_scale(vals: dict, lvl: str) -> float:
+    """QA zone 13 r1 С-2: the figure's scale on the globe (values PZ-OBS-04 globe_scale; hard 0.6 — the straight copy
+    then sits clear of the seven)."""
+    return float(values(vals, "PZ-OBS-04", lvl).get("globe_scale", 0.8))
 
 
 def obs04_target(vals: dict, lvl: str) -> dict[str, tuple[float, float]]:
     sp = values(vals, "SNAP-HALL-PAINTING", lvl).get("star_pos") or {}
     mir = bool(values(vals, "PZ-OBS-04", lvl).get("mirrored"))
-    return {str(s): globe_at(p, mir) for s, p in sp.items()}
+    return {str(s): globe_at(p, mir, globe_scale(vals, lvl)) for s, p in sp.items()}
 
 
 def _near(a, b, tol=TOL) -> bool:
@@ -354,10 +363,11 @@ def obs04_generate(vals: dict, lvl: str, seed: int, overlap: int = 2) -> dict:
     glint = values(vals, "PZ-CHAP-02", lvl).get("glint") or {}
     signs = [str(s) for s in values(vals, "PZ-CHAP-02", lvl).get("slabs") or []]
     mir = lvl != "easy"
-    tgt = {s: globe_at(p, mir) for s, p in sp.items()}
+    k = globe_scale(vals, lvl)
+    tgt = {s: globe_at(p, mir, k) for s, p in sp.items()}
     pins: list[dict] = [{"is": s, "at": list(tgt[s])} for s in sorted(tgt)]
     if lvl == "hard":
-        straight = {s: globe_at(p, False) for s, p in sp.items()}
+        straight = {s: globe_at(p, False, k) for s, p in sp.items()}
         best = None
         for a, b in itertools.product(sorted(straight), sorted(tgt)):
             dx, dy = tgt[b][0] - straight[a][0], tgt[b][1] - straight[a][1]
@@ -365,10 +375,12 @@ def obs04_generate(vals: dict, lvl: str, seed: int, overlap: int = 2) -> dict:
             if not all(0.04 <= x <= 0.96 and 0.04 <= y <= 0.96 for x, y in moved.values()):
                 continue
             shared = {s: t for s, q in moved.items() for t, w in tgt.items() if _near(q, w)}
-            if len(shared) == overlap and (best is None or (dx, dy) < best[0]):
+            # QA r1 С-2: the copy's own pins keep O04_GAP from the seven (their heads and signs must not overlap)
+            apart = all(not _near(q, w, O04_GAP) for s, q in moved.items() if s not in shared for w in tgt.values())
+            if len(shared) == overlap and apart and (best is None or (dx, dy) < best[0]):
                 best = ((dx, dy), moved, shared)
         if best is None:
-            raise ValueError(f"no shift of the straight copy shares {overlap} pins")
+            raise ValueError(f"no shift of the straight copy shares {overlap} pins and keeps {O04_GAP} from the rest")
         _, moved, shared = best
         for s in sorted(moved):
             if s not in shared:
@@ -377,7 +389,7 @@ def obs04_generate(vals: dict, lvl: str, seed: int, overlap: int = 2) -> dict:
     n_rand = O04_PINS[lvl] - len(pins) - n_extra
 
     def free(pt) -> bool:
-        return 0.06 <= pt[0] <= 0.94 and 0.06 <= pt[1] <= 0.94 and all(not _near(pt, q["at"], 0.07) for q in pins)
+        return math.hypot(pt[0] - 0.5, pt[1] - 0.5) <= 0.44 and all(not _near(pt, q["at"], 0.07) for q in pins)   # on the disc
 
     for kind, n in (("extra", n_extra), ("noise", n_rand)):
         k = 0
@@ -432,7 +444,7 @@ def obs04_faults(vals: dict, lvl: str) -> list[str]:
         out.append(f"{len(extras)} extra dots (the table's, OBS-03) (6.4)")
     if lvl == "hard":
         glint = values(vals, "PZ-CHAP-02", lvl).get("glint") or {}
-        straight = {s: globe_at(p, False) for s, p in (values(vals, "SNAP-HALL-PAINTING", lvl).get("star_pos") or {}).items()}
+        straight = {s: globe_at(p, False, globe_scale(vals, lvl)) for s, p in (values(vals, "SNAP-HALL-PAINTING", lvl).get("star_pos") or {}).items()}
         copies = pattern_sets(pins, straight)
         if len(copies) != 1:
             out.append(f"{len(copies)} straight copies on hard — exactly one (6.4)")
@@ -456,6 +468,13 @@ def obs04_faults(vals: dict, lvl: str) -> list[str]:
                 out.append(f"pin {p['id']} ({p['is']}): sign {p.get('sign')!r} ≠ the window's {glint.get(p['is'])!r}")
             if not p.get("sign"):
                 out.append(f"pin {p['id']}: no sign on hard (6.4)")
+    for p in pins:
+        if math.hypot(float(p["at"][0]) - 0.5, float(p["at"][1]) - 0.5) > 0.46:
+            out.append(f"pin {p['id']} off the globe's disc")
+    for i, a in enumerate(pins):
+        for b in pins[i + 1:]:
+            if _near(a["at"], b["at"], O04_GAP - 1e-9) and not (str(a.get("is")) in STARS and str(b.get("is")) in STARS):
+                out.append(f"pins {a['id']} and {b['id']} closer than {O04_GAP} — their heads overlap (QA r1 С-2)")
     space = math.comb(O04_PINS[lvl], 7)
     if lvl != "easy" and space < MIN_SPACE:
         out.append(f"space {space} < {MIN_SPACE}")

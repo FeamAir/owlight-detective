@@ -150,14 +150,25 @@ class Obs04(unittest.TestCase):
             for pid in z13.obs04_answer(v, lvl):
                 s = pins[pid]["is"]
                 x = (1 - sp[s][0]) if mir else sp[s][0]
-                self.assertAlmostEqual(pins[pid]["at"][0], round(0.1 + 0.8 * x, 3), places=3)
+                k = z13.globe_scale(v, lvl)
+                self.assertAlmostEqual(pins[pid]["at"][0], round((1 - k) / 2 + k * x, 3), places=3)
+
+    def test_pins_apart(self):
+        # QA zone 13 r1 С-2: no two pins closer than O04_GAP (≈ 28 px) — the heads and their signs stay apart
+        import itertools, math
+        for prof in PROFILES:
+            v = _vals(prof)
+            for lvl in ("easy", "normal", "hard"):
+                pins = z13.values(v, "PZ-OBS-04", lvl)["layout"]
+                gap = min(math.dist(a["at"], b["at"]) for a, b in itertools.combinations(pins, 2))
+                self.assertGreaterEqual(gap, z13.O04_GAP, (prof, lvl))
 
     def test_hard_copy_and_signs(self):
         # v0.4 п. 2: 18 = 7 true + 5 of the copy's own + 4 table dots + 2 random; overlap 2; the copy's own signs ≠ glints
         for prof in PROFILES:
             v = _vals(prof)
             pins = z13.values(v, "PZ-OBS-04", "hard")["layout"]
-            straight = {s: z13.globe_at(p, False) for s, p in z13.values(v, "SNAP-HALL-PAINTING", "hard")["star_pos"].items()}
+            straight = {s: z13.globe_at(p, False, z13.globe_scale(v, "hard")) for s, p in z13.values(v, "SNAP-HALL-PAINTING", "hard")["star_pos"].items()}
             copy_ids = z13.pattern_sets(pins, straight)
             self.assertEqual(len(copy_ids), 1)
             true_ids = set(z13.obs04_answer(v, "hard"))

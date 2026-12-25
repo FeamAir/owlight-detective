@@ -567,6 +567,9 @@ func _handle(res: Dictionary) -> void:
 		Audio.play(str(res["sound"]))
 	match res["kind"]:
 		"move":
+			if Zone13.entry_by_move(Game.state, str(res["to"])):
+				enter_zone13()                                # QA zone 13 r1 Н-2: the grate starts the zone
+				return
 			_move_to(res["to"], res["lines"])
 		"closeup":
 			var cu := CloseupScreen.new().setup(res["asset"], res["puzzle"], src)

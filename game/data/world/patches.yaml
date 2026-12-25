@@ -136,4 +136,4 @@ patches:
   obs_globe_open:    { when: solved.PZ-OBS-05, over: [obs_globe_pins],
                        note: "VP-OBS-1: globe_open — венец повёрнут, верхняя полусфера раскрыта на север, внутри пусто (поверх штифтов)" }
   obs_desk_docs:     { when: solved.PZ-OBS-05, note: "VP-OBS-1, cu_obs_desk: desk_docs — документы глобуса на столе Тарна под лампой" }
-  obs_felix:         { when: { all: [ev.EV-FELIX-ARRIVES, { not: ev.EV-FELIX-RUNS }] }, note: "VP-OBS-1: felix — Феликс у люка, ~280° (сцена 7.2)" }
+  obs_felix:         { when: { all: [ev.EV-FELIX-ARRIVES, { not: ev.EV-FELIX-RUNS }] }, note: "VP-OBS-1: felix — Феликс на лестнице в люке, по плечи над полом, у южного края, ~265° (сцена 7.2; QA r1 Н-1)" }

@@ -36,7 +36,8 @@ const TABLE_H := 0.8
 const GLOBE := Vector3(6.4, FY, -54.0)   # the globe on its stand 0.9, Ø 0.7 (v0.5)
 const GLOBE_R := 0.35
 const DESK := Vector3(8.8, FY, -55.3)    # Tarn's desk 1.2 × 0.6 (v0.5: right of the telescope, HS-OBS-DESK)
-const FELIX := Vector3(6.5, FY, -52.95)  # 5.1: Felix at the hatch (the scene's own frame), ~280°
+const FELIX := Vector3(6.25, FY - 0.8, -52.45)   # 5.1 + QA r1 Н-1: Felix on the stair in the hatch, lower, at its
+                                                 # south edge — off the hatch's touch zone (~265°)
 const VP_OBS := Vector2(8.1, -52.6)      # 4.1
 
 const BOARD := Color("#5A4632")
@@ -506,7 +507,7 @@ func _desk() -> void:
 	b.patch_end()
 
 
-## 4.5 felix (EV-FELIX-ARRIVES → EV-FELIX-RUNS): Felix by the hatch, ~280° from VP-OBS-1 (5.1; the scene's frame
+## 4.5 felix (EV-FELIX-ARRIVES → EV-FELIX-RUNS): Felix on the stair in the hatch (head and shoulders up), ~265° from VP-OBS-1 (5.1; the scene's frame
 ## is the film's — this is the panorama's figure while he stands there).
 func _felix() -> void:
 	b.patch_begin("obs_felix", ["VP-OBS-1"], [])

@@ -101,6 +101,14 @@ func _on_open() -> void:
 	_stage_ui()
 
 
+## QA zone 13 r1 С-1 (48 dp): every button of the column at least 96 × 96 px — the numbers, the arrows, the cells.
+func _refresh() -> void:
+	super._refresh()
+	for b: Node in side.find_children("*", "Button", true, false):
+		var bt := b as Button
+		bt.custom_minimum_size = Vector2(maxf(bt.custom_minimum_size.x, UiKit.TAP), maxf(bt.custom_minimum_size.y, UiKit.TAP))
+
+
 func _stage_ui() -> void:
 	if _action == null or _done:
 		return
@@ -379,13 +387,15 @@ func _draw_obs_scope() -> void:
 		board.draw_circle(Vector2(ax + 60, y), step * 0.5, Color(0.9, 0.88, 0.75))
 		board.draw_circle(Vector2(ax + 60, y), 3.0, UiKit.INK)
 		if rings02().has("phase"):
-			_txt(Vector2(ax - 30, 60), Game.t("moon.phase." + str(input.get("phase", ""))), TXT - 8, UiKit.LAMP)
+			# QA r1 Н-4: under the horizon, clear of the painting beside
+			_txt(Vector2(ax - 40, base + 44), Game.t("moon.phase." + str(input.get("phase", ""))), TXT - 8, UiKit.LAMP)
 	_painting(Rect2(Vector2(board.size.x * 0.72, 30), Vector2(board.size.x * 0.26, board.size.y * 0.4)), false)
 
 
 ## The hall painting beside a screen (rule 29): the dark sky, the full moon at the upper left, the horizon, the owl
 ## looking out at the viewer, the seven stars (star_pos); `signs` — the chapel window's glints by each star (hard OBS-04).
-func _painting(r: Rect2, signs: bool) -> void:
+func _painting(r0: Rect2, signs: bool) -> void:
+	var r := _square(r0)                 # QA zone 13 r1 С-3: star_pos are read square — the globe's and the table's figure
 	if not src_shown("SNAP-HALL-PAINTING"):
 		if level() == "normal":
 			_dashed(r)
@@ -408,6 +418,13 @@ func _painting(r: Rect2, signs: bool) -> void:
 		board.draw_circle(at, 4.0, Color(1, 0.97, 0.85))
 		if glint.has(s):
 			_mark(at + Vector2(14, 12), 9, str(glint[s]), UiKit.INK, UiKit.IVORY)
+
+
+## The square of a rect's shorter side, centred across and at its top: the painting's fractions keep the proportions
+## of the globe (OBS-04) and of the table's map (OBS-03).
+func _square(r: Rect2) -> Rect2:
+	var side := minf(r.size.x, r.size.y)
+	return Rect2(r.position + Vector2((r.size.x - side) * 0.5, 0.0), Vector2(side, side))
 
 
 # ============================================================ OBS-03 «Проекция на карту» (6.3)
@@ -501,11 +518,19 @@ func _draw_obs_table() -> void:
 			if light:
 				var sa := deg_to_rad(float(pol[s][1]) if bool(input["mirror"]) else 360.0 - float(pol[s][1]))
 				board.draw_circle(c + Vector2(sin(sa), -cos(sa)) * mid, 9.0, Color(1, 0.95, 0.7, 0.45))   # the star's light
+		# the eye mark (spec 10.3, test only): a second hole of the inner ring, an eye, that turns with it — set by the
+		#   painting like a star (values eye_mark: where the owl is from her eye); its own ring has one star only
+		var em: Dictionary = _v.get("eye_mark", {})
+		if not em.is_empty() and int(em.get("ring", 0)) == i:
+			var ea := deg_to_rad(float(em.get("deg", 180.0)) + 45.0 * rot)
+			var ep := c + Vector2(sin(ea), -cos(ea)) * r1 * float(em.get("r", 0.55))
+			board.draw_arc(ep, 9.0, PI * 1.15, PI * 1.85, 10, UiKit.INK, 3.0)
+			board.draw_arc(ep, 9.0, PI * 0.15, PI * 0.85, 10, UiKit.INK, 3.0)
+			board.draw_circle(ep, 4.0, UiKit.INK)
 		if ring_clicked(i):
 			board.draw_arc(c, r1 - 4, 0, TAU, 60, UiKit.LAMP, 3.0)
-		# the notch of the ring: where it stands now
-		var na := deg_to_rad(45.0 * rot)
-		board.draw_line(c + Vector2(sin(na), -cos(na)) * (r1 - 10), c + Vector2(sin(na), -cos(na)) * r1, UiKit.LAMP, 4.0)
+		# QA zone 13 r1 К-1: no notch on the rings — a mark of the ring's own turn told the answer (all notches up);
+		#   the turn is read from the pinholes against the painting only
 	SignDraw.draw(board, "owl", c, R * 0.12, BRASS, Color(0, 0, 0, 0))                                   # the owl's eye
 	# the mirrors above the table: one on the rod, the second by its lever (14.3 C2)
 	var mx := board.size.x * 0.72
@@ -572,13 +597,13 @@ func _draw_obs_pins() -> void:
 		if p.has("sign"):
 			_mark(at + Vector2(0, -24), 10, str(p["sign"]), UiKit.INK, UiKit.IVORY)
 	# the pale extra dots of the table (after OBS-03): the stars only the telescope sees
-	var tr := Rect2(Vector2(g.end.x + 20, 20), Vector2(board.size.x - g.end.x - 40, (board.size.y - 60) * 0.45))
+	var tr := _square(Rect2(Vector2(g.end.x + 20, 20), Vector2(board.size.x - g.end.x - 40, (board.size.y - 60) * 0.5)))
 	if Game.state.clues.has("CL-STARS-MAP"):
 		board.draw_rect(tr, TABLE_COL)
 		for p in Zone13Puzzles.pins(Game.data, level()):
 			if str(p.get("is", "")) == "extra":
 				board.draw_circle(tr.position + Vector2(float(p["at"][0]), float(p["at"][1])) * tr.size, 5.0, Color(1, 0.96, 0.8, 0.8))
-	_painting(Rect2(Vector2(tr.position.x, tr.end.y + 20), Vector2(tr.size.x, (board.size.y - 60) * 0.5)), level() == "hard")
+	_painting(Rect2(Vector2(g.end.x + 20, tr.end.y + 20), Vector2(board.size.x - g.end.x - 40, board.size.y - tr.end.y - 40)), level() == "hard")
 
 
 # ============================================================ OBS-05 «Крылья Совиного пути» (6.5)
@@ -678,7 +703,8 @@ func _side_obs_crown() -> void:
 	for i in 6:
 		var ii: int = i
 		dt.append(_btn(str(int(input["drums"][i])) + ("✓" if drum_clicked(i) else ""), i == _pick, func() -> void: _pick = ii, 0))
-	side.add_child(_row(dt))
+	side.add_child(_row(dt.slice(0, 3)))                  # two rows of three: 6 × 96 px do not fit the column
+	side.add_child(_row(dt.slice(3, 6)))
 	var si := _pick
 	side.add_child(_row([_row_label("%d." % (si + 1)),
 		_btn("▲", false, func() -> void: turn_drum(si, 1), 90),
@@ -692,7 +718,19 @@ func _draw_obs_crown() -> void:
 	board.draw_circle(c, R, BRASS_DARK)
 	board.draw_arc(c, R, 0, TAU, 64, BRASS, 5.0)
 	# the engraving on the meridian: «каждый знак — на свою сторону», the sun's arc from the east through the south
-	board.draw_arc(c, R * 1.08, -PI * 0.0, PI * 1.0, 32, UiKit.LAMP, 3.0)
+	#   and its arrow (QA zone 13 r1 К-2, spec 6.5): the sun at the east, the arrowhead at the west — sunwise, clockwise
+	var ar := R * 1.08
+	board.draw_arc(c, ar, 0.0, PI * 0.96, 32, UiKit.LAMP, 3.0)
+	var tip := c + Vector2(cos(PI), sin(PI)) * ar
+	var back := c + Vector2(cos(PI * 0.9), sin(PI * 0.9)) * ar
+	var dirv := (tip - back).normalized()
+	var nrm := Vector2(-dirv.y, dirv.x)
+	board.draw_colored_polygon(PackedVector2Array([tip + dirv * 6.0, tip - dirv * 22.0 + nrm * 12.0, tip - dirv * 22.0 - nrm * 12.0]), UiKit.LAMP)
+	var sun := c + Vector2(ar, 0)
+	board.draw_circle(sun, 11.0, UiKit.LAMP)
+	for k in 8:
+		var sa := k * TAU / 8.0
+		board.draw_line(sun + Vector2(cos(sa), sin(sa)) * 15.0, sun + Vector2(cos(sa), sin(sa)) * 22.0, UiKit.LAMP, 3.0)
 	_txt(Vector2(20, 40), Game.t("pz.obs05.engraving"), TXT - 8, UiKit.LAMP)
 	var pl: Dictionary = input["placed"]
 	var order := Zone13Puzzles.obs05_order(Game.data, level())

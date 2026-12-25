@@ -2325,8 +2325,10 @@ PZ-OBS-02:   # «Азимут и фаза» (6.2, T05; LL-2 ч. 1): одно в 
             start: { azimuth: owl, altitude: 0, phase: new } }
 PZ-OBS-03:   # «Проекция на карту» (6.3, T13): start_rot — шаги по часовой от верного места (внутр., сред., внешн.);
   #   ring_bounds — посередине между соседними звёздами (v0.4 п. 1: s2|s7, s1|s5); ring_margin — звезда не ближе к
-  #   границе кольца (v0.4: 0,025; запас 0,027 и 0,033)
-  all: { center: eye, ring_bounds: [0.193, 0.297], ring_margin: 0.025, source: SNAP-HALL-PAINTING }
+  #   границе кольца (v0.4: 0,025; запас 0,027 и 0,033). eye_mark (10.3, только test): во внутреннем кольце, кроме s2,
+  #   проколот глаз — там, где на картине сова от своего глаза (внизу, 180°); поворачивается с кольцом (QA r1 Н-3)
+  all: { center: eye, ring_bounds: [0.193, 0.297], ring_margin: 0.025, source: SNAP-HALL-PAINTING,
+         eye_mark: { ring: 0, deg: 180, r: 0.55 } }
   easy:   { start_rot: [3, 6, 0], second_mirror: preset_on, shutter: open, check: per_ring, source_view: near }
   normal: { start_rot: [3, 6, 1], second_mirror: lever, shutter: closed, check: whole, source_view: attach }
   hard:   { start_rot: [5, 2, 7], second_mirror: lever, shutter: closed, check: whole, source_view: snapshots,
@@ -2334,6 +2336,7 @@ PZ-OBS-03:   # «Проекция на карту» (6.3, T13): start_rot — ш
 PZ-OBS-04:   # «Семь звёзд» (6.4, T16): layout — штифты (доли лица глобуса), генерирует
   #   python3 game/tools/zone13_data.py --gen obs04 (семена 10.1); is — чем штифт стоит: звезда s1…s7, extra — светлая
   #   точка стола OBS-03, noise — случайный, copy:sN — прямая копия (С); sign — знак на головке (С).
+  #   globe_scale — масштаб рисунка на глобусе (0,8; С 0,6: копия не ближе 0,064 к верным, QA r1 С-2); все штифты на диске
   #   overlap — сколько штифтов прямой копии совпадает с верными [вопрос ЛД: в 6.4 «3» — при нынешних star_pos
   #   сдвигом копии совпадают не больше двух; случайных на С 4 вместо 3, всего 18]
   easy:
@@ -2360,21 +2363,22 @@ PZ-OBS-04:   # «Семь звёзд» (6.4, T16): layout — штифты (до
     check: whole
     source_view: attach
     layout:   # tools/zone13_data.py --gen obs04 --write (seed 1302)
-      - { id: p01, at: [0.64, 0.156], is: 'noise' }
-      - { id: p02, at: [0.804, 0.404], is: 's4' }
+      - { id: p01, at: [0.58, 0.404], is: 's7' }
+      - { id: p02, at: [0.706, 0.435], is: 'noise' }
       - { id: p03, at: [0.151, 0.521], is: 'noise' }
-      - { id: p04, at: [0.756, 0.692], is: 'noise' }
-      - { id: p05, at: [0.196, 0.196], is: 's5' }
-      - { id: p06, at: [0.706, 0.435], is: 'noise' }
-      - { id: p07, at: [0.507, 0.472], is: 'extra' }
-      - { id: p08, at: [0.532, 0.18], is: 's6' }
-      - { id: p09, at: [0.3, 0.276], is: 's2' }
-      - { id: p10, at: [0.798, 0.17], is: 'extra' }
-      - { id: p11, at: [0.324, 0.156], is: 's1' }
-      - { id: p12, at: [0.847, 0.266], is: 'extra' }
-      - { id: p13, at: [0.58, 0.276], is: 's3' }
-      - { id: p14, at: [0.58, 0.404], is: 's7' }
+      - { id: p04, at: [0.414, 0.887], is: 'noise' }
+      - { id: p05, at: [0.58, 0.276], is: 's3' }
+      - { id: p06, at: [0.196, 0.196], is: 's5' }
+      - { id: p07, at: [0.756, 0.692], is: 'noise' }
+      - { id: p08, at: [0.847, 0.266], is: 'extra' }
+      - { id: p09, at: [0.64, 0.156], is: 'extra' }
+      - { id: p10, at: [0.804, 0.404], is: 's4' }
+      - { id: p11, at: [0.532, 0.18], is: 's6' }
+      - { id: p12, at: [0.3, 0.276], is: 's2' }
+      - { id: p13, at: [0.507, 0.472], is: 'extra' }
+      - { id: p14, at: [0.324, 0.156], is: 's1' }
   hard:
+    globe_scale: 0.6
     pins: 18
     seed: 1303
     mirrored: true
@@ -2382,24 +2386,24 @@ PZ-OBS-04:   # «Семь звёзд» (6.4, T16): layout — штифты (до
     check: whole
     source_view: snapshots
     layout:   # tools/zone13_data.py --gen obs04 --write (seed 1303)
-      - { id: p01, at: [0.076, 0.404], is: 'copy:s4', sign: feather }
-      - { id: p02, at: [0.804, 0.404], is: 's4', sign: wave }
-      - { id: p03, at: [0.86, 0.155], is: 'extra', sign: key }
-      - { id: p04, at: [0.3, 0.276], is: 's2', sign: owl }
-      - { id: p05, at: [0.734, 0.802], is: 'noise', sign: star }
-      - { id: p06, at: [0.58, 0.276], is: 's3', sign: pendulum }
-      - { id: p07, at: [0.556, 0.156], is: 'copy:s1', sign: star }
-      - { id: p08, at: [0.838, 0.268], is: 'noise', sign: pendulum }
-      - { id: p09, at: [0.196, 0.196], is: 's5', sign: key }
-      - { id: p10, at: [0.382, 0.829], is: 'extra', sign: wave }
-      - { id: p11, at: [0.684, 0.196], is: 'copy:s5', sign: wave }
-      - { id: p12, at: [0.58, 0.404], is: 's7', sign: feather }
-      - { id: p13, at: [0.859, 0.88], is: 'extra', sign: moon }
-      - { id: p14, at: [0.3, 0.404], is: 'copy:s7', sign: owl }
-      - { id: p15, at: [0.532, 0.18], is: 's6', sign: gear }
-      - { id: p16, at: [0.348, 0.18], is: 'copy:s6', sign: wave }
-      - { id: p17, at: [0.586, 0.728], is: 'extra', sign: wave }
-      - { id: p18, at: [0.324, 0.156], is: 's1', sign: moon }
+      - { id: p01, at: [0.368, 0.242], is: 's1', sign: moon }
+      - { id: p02, at: [0.728, 0.428], is: 's4', sign: wave }
+      - { id: p03, at: [0.56, 0.428], is: 's7', sign: feather }
+      - { id: p04, at: [0.56, 0.332], is: 's3', sign: pendulum }
+      - { id: p05, at: [0.382, 0.829], is: 'extra', sign: wave }
+      - { id: p06, at: [0.848, 0.272], is: 'copy:s5', sign: star }
+      - { id: p07, at: [0.752, 0.242], is: 'copy:s1', sign: star }
+      - { id: p08, at: [0.734, 0.802], is: 'extra', sign: moon }
+      - { id: p09, at: [0.419, 0.119], is: 'extra', sign: pendulum }
+      - { id: p10, at: [0.35, 0.332], is: 's2', sign: owl }
+      - { id: p11, at: [0.586, 0.728], is: 'extra', sign: star }
+      - { id: p12, at: [0.77, 0.332], is: 'copy:s2', sign: pendulum }
+      - { id: p13, at: [0.112, 0.614], is: 'noise', sign: key }
+      - { id: p14, at: [0.524, 0.26], is: 's6', sign: gear }
+      - { id: p15, at: [0.272, 0.272], is: 's5', sign: key }
+      - { id: p16, at: [0.654, 0.411], is: 'noise', sign: star }
+      - { id: p17, at: [0.596, 0.26], is: 'copy:s6', sign: moon }
+      - { id: p18, at: [0.392, 0.428], is: 'copy:s4', sign: moon }
 PZ-OBS-05:   # «Крылья Совиного пути» (6.5, T22): parts — знак каждой части (библия 6.7; F1 — слот IT-OWLPATH);
   #   код — back_mark перьев по ходу солнца от Совы (движок, шифр 9.2): test 3 7 7 5 0 2
   all:

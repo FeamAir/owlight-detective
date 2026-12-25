@@ -242,10 +242,13 @@ func _layout(scr: Node, pz: String) -> void:
 		bc = scr.board
 	var b: Rect2 = bc.get_global_rect()
 	_expect(vr.grow(1).encloses(b) and b.size.x > 400 and b.size.y > 300, "%s: the board inside the screen (%s)" % [pz, b])
-	for bt: Node in (scr.side as Node).find_children("*", "Button", true, false):
+	for bt: Node in (scr as Node).find_children("*", "Button", true, false):
+		if not (bt as Control).is_visible_in_tree():
+			continue
 		var r: Rect2 = (bt as Control).get_global_rect()
 		_expect(r.position.x >= vr.position.x - 1 and r.end.x <= vr.end.x + 1, "%s: button «%s» inside the screen width (%s)" % [pz, (bt as Button).text, r])
-		_expect(r.size.y >= 64, "%s: button «%s» tall enough (%s)" % [pz, (bt as Button).text, r.size])
+		# QA zone 13 r1 С-1 (48 dp, as smoke10): every button at least 96 × 96 px — the numbers and the arrows too
+		_expect(r.size.x >= 96.0 and r.size.y >= 96.0, "%s %s: button «%s» %.0f × %.0f px (≥ 96)" % [pz, _lvl, (bt as Button).text, r.size.x, r.size.y])
 	if scr._action != null and scr._action.visible:
 		_expect(vr.grow(1).encloses(scr._action.get_global_rect()), "%s: the check button inside the screen" % pz)
 	for lb: Node in (scr.side as Node).find_children("*", "Label", true, false):
@@ -676,6 +679,8 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	var sol: Variant = Zone13Puzzles.solution(_g.data, pz, _lvl)
 	scr.set_answer(sol)
 	if not scr._done:
+		await _layout(scr, pz + " (answer set)")          # the second stage (the drums) and the attached sources
+		await _shot(pz + "_answer")
 		scr.check()
 	await _frames(3)
 	_expect(scr._done, "%s: solved on its screen (%s)" % [pz, str(scr.input)])

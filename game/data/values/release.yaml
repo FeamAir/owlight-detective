@@ -1811,7 +1811,7 @@ PZ-OBS-03:   # ring_bounds — свои: звёзды релиза лежат и
   normal: { start_rot: [6, 1, 4], second_mirror: lever, shutter: closed, check: whole, source_view: attach }
   hard:   { start_rot: [2, 7, 3], second_mirror: lever, shutter: closed, check: whole, source_view: snapshots,
             filter: grey }
-PZ-OBS-04:
+PZ-OBS-04:   # globe_scale — масштаб рисунка на глобусе (0,8; С 0,6: копия не ближе 0,064 к верным, QA r1 С-2); все штифты на диске
   easy:
     pins: 10
     seed: 2301
@@ -1851,6 +1851,7 @@ PZ-OBS-04:
       - { id: p13, at: [0.277, 0.487], is: 'extra' }
       - { id: p14, at: [0.344, 0.65], is: 'extra' }
   hard:
+    globe_scale: 0.6
     pins: 18
     seed: 2303
     mirrored: true
@@ -1858,21 +1859,21 @@ PZ-OBS-04:
     check: whole
     source_view: snapshots
     layout:   # tools/zone13_data.py --gen obs04 --write (seed 2303)
-      - { id: p01, at: [0.068, 0.404], is: 'copy:s3', sign: star }
-      - { id: p02, at: [0.411, 0.567], is: 'extra', sign: feather }
-      - { id: p03, at: [0.26, 0.388], is: 's2', sign: gear }
-      - { id: p04, at: [0.292, 0.116], is: 'copy:s6', sign: gear }
-      - { id: p05, at: [0.656, 0.718], is: 'extra', sign: moon }
-      - { id: p06, at: [0.612, 0.42], is: 's7', sign: wave }
-      - { id: p07, at: [0.34, 0.228], is: 'copy:s1', sign: gear }
+      - { id: p01, at: [0.44, 0.26], is: 'copy:s5', sign: wave }
+      - { id: p02, at: [0.167, 0.307], is: 'extra', sign: feather }
+      - { id: p03, at: [0.32, 0.416], is: 's2', sign: gear }
+      - { id: p04, at: [0.2, 0.44], is: 'copy:s7', sign: moon }
+      - { id: p05, at: [0.411, 0.567], is: 'extra', sign: moon }
+      - { id: p06, at: [0.584, 0.44], is: 's7', sign: wave }
+      - { id: p07, at: [0.464, 0.416], is: 'copy:s2', sign: owl }
       - { id: p08, at: [0.589, 0.521], is: 'noise', sign: wave }
-      - { id: p09, at: [0.24, 0.556], is: 'extra', sign: moon }
-      - { id: p10, at: [0.091, 0.617], is: 'extra', sign: moon }
-      - { id: p11, at: [0.292, 0.18], is: 's5', sign: star }
-      - { id: p12, at: [0.18, 0.26], is: 's4', sign: owl }
-      - { id: p13, at: [0.804, 0.436], is: 's3', sign: key }
-      - { id: p14, at: [0.58, 0.148], is: 's6', sign: moon }
-      - { id: p15, at: [0.612, 0.356], is: 'copy:s2', sign: star }
-      - { id: p16, at: [0.532, 0.26], is: 's1', sign: pendulum }
-      - { id: p17, at: [0.692, 0.228], is: 'copy:s4', sign: wave }
-      - { id: p18, at: [0.45, 0.349], is: 'noise', sign: gear }
+      - { id: p09, at: [0.656, 0.718], is: 'extra', sign: moon }
+      - { id: p10, at: [0.24, 0.556], is: 'extra', sign: moon }
+      - { id: p11, at: [0.344, 0.26], is: 's5', sign: star }
+      - { id: p12, at: [0.26, 0.32], is: 's4', sign: owl }
+      - { id: p13, at: [0.728, 0.452], is: 's3', sign: key }
+      - { id: p14, at: [0.56, 0.236], is: 's6', sign: moon }
+      - { id: p15, at: [0.056, 0.452], is: 'copy:s3', sign: owl }
+      - { id: p16, at: [0.524, 0.32], is: 's1', sign: pendulum }
+      - { id: p17, at: [0.224, 0.236], is: 'copy:s6', sign: wave }
+      - { id: p18, at: [0.091, 0.617], is: 'noise', sign: gear }

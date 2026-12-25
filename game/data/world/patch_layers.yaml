@@ -998,18 +998,18 @@ patches:
   obs_felix:
     shown_in:
     - cam:
-        pitch: -22.55
-        rect: [0.194146, 0.030625, 0.787317, 0.881875]
-        tx: 0.548167
-        ty: 0.855676
-        yaw: 282.34
-      height_deg: 71.94
+        pitch: -38.57
+        rect: [0.219462, 0.048125, 0.820911, 0.759375]
+        tx: 0.35349
+        ty: 0.58549
+        yaw: 265.36
+      height_deg: 44.78
       image: obs_felix_at_VP-OBS-1
-      pitch: -18.27
-      px: [608, 1362]
+      pitch: -32.14
+      px: [581, 1138]
       vp: VP-OBS-1
-      width_deg: 35.93
-      yaw: 281.73
+      width_deg: 23.85
+      yaw: 266.32
   obs_globe_face_c:
     shown_in:
     - cam:
