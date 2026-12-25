@@ -39,9 +39,12 @@ const DOOR := Vector3(7.75, FL, -53.65)  # П37 (its sill centre)
 const DOOR_W := 0.8
 const DOOR_H := 1.9
 const PART := Vector2(-53.75, -53.55)    # the partition between the landing and the chamber (z)
-const COR_X := Vector2(7.25, 8.25)       # the passage from П36 (v0.3: from the foot of zone 11's steps to z −52.0)
-const COR_Z0 := -48.9                    # the foot of zone 11's maze steps (blockout_zone11 _maze_steps: −51.5 + 10 × 0.26)
-const COR_STEP := 0.3                    # v0.3: FL + 0.6 → FL in two steps of 0.3 inside the corridor, at its foot end
+const COR_X := Vector2(6.45, 7.45)       # v0.5: the passage from П36 beside zone 11's steps, on their west side
+const COR_Z0 := -48.6                    # v0.5: its south end — platform A (z −48.6…−47.6, FL + 1.0) at the steps' foot
+const COR_PLAT := Vector3(8.55, -47.6, 1.0)   # platform A: its east x, south z, top over FL
+const COR_RISE := 0.2                    # v0.5: four steps down northwards, 0.2 × 0.26 (as zone 11's), the fifth onto FL
+const COR_TREAD := 0.26
+const COR_H := 2.75                      # the passage's ceiling over FL (under PASS-2's floor FL + 2.8); platform A FL + 3.0
 const STAIR := Vector2(6.35, -52.8)      # П38: the newel, radius 0.6 (v0.3: x 5.75…6.95, cut into the west wall)
 const STAIR_R := 0.6
 const STAIR_WALL := 5.75                 # the west wall by the stair is 0.25 (x 5.5…5.75), the outside unchanged
@@ -319,23 +322,14 @@ func _landing() -> void:
 	b._room("z12land")
 	_obj("z12_land_floor")
 	_slab(TX0, TX1, FL - 0.25, FL, LAND_Z0 - 0.2, TZ1, FLOOR_C)
-	_slab(COR_X.x, COR_X.y, FL - 0.25, FL, TZ1, COR_Z0 - 2.0 * COR_STEP, FLOOR_C)
-	for k in 2:                                          # the two steps up to the steps' foot (FL + 0.3, FL + 0.6)
-		var z0 := COR_Z0 - (2 - k) * COR_STEP
-		_slab(COR_X.x, COR_X.y, FL - 0.25, FL + (k + 1) * COR_STEP, z0, z0 + COR_STEP, FLOOR_C)
+	_passage()
 	_obj("z12_land_walls")
 	_wslab(TX0 - WT, TX0, FL, FL + LAND_H, LAND_Z0 - 0.2, TZ1 + WT)                          # west, the stair's recess
 	_slab(STAIR_WALL, TX0, FL - 0.25, FL, STAIR.y - STAIR_R, STAIR.y + STAIR_R, FLOOR_C)       # the recess's floor
 	_slab(TX1, TX1 + WT, FL, FL + LAND_H, LAND_Z0 - 0.2, TZ1 + WT)                           # east
-	_slab(TX0, COR_X.x, FL, FL + LAND_H, TZ1, TZ1 + WT)                                      # south, the passage in it
+	_slab(TX0, COR_X.x, FL, FL + LAND_H, TZ1, TZ1 + WT)                                      # south, the mouth in it
 	_slab(COR_X.y, TX1, FL, FL + LAND_H, TZ1, TZ1 + WT)
-	_slab(COR_X.x, COR_X.y, FL + 2.0, FL + LAND_H, TZ1, TZ1 + WT)
-	# the passage has no walls of its own past the tower's wall: from z −51.5 on it is in Room_pass2's volume (zone 11's
-	#   steps and their dark shell are its sides and roof — v0.3, 4.1: «стен коридора в объёме Room_pass2 не строить»);
-	#   dark backdrops just outside that shell (x 7.1…9.3, z −51.5…−48.2) keep the hidden outside world out of the view
-	_slab(6.9, 7.05, FL - 0.5, FP + 2.8, TZ1 + WT, -48.1, DARK, false)
-	_slab(9.35, 9.5, FL - 0.5, FP + 2.8, TZ1 + WT, -48.1, DARK, false)
-	_slab(6.9, 9.5, FL - 0.5, FP + 2.8, -48.1, -47.95, DARK, false)
+	_slab(COR_X.x, COR_X.y, FL + 2.0, FL + LAND_H, TZ1, TZ1 + WT)                           # v0.5: the mouth 2.0 high
 	_slab(TX0 - WT, TX1 + WT, FL + LAND_H, FL + LAND_H + 0.2, LAND_Z0 - 0.2, TZ1 + WT, STONE_D)   # the vault (flat in blockout)
 	_courses(Vector3(TX0, 0, LAND_Z0), Vector3(0, 0, 1), Vector3(1, 0, 0), STAIR.y - STAIR_R - LAND_Z0, FL, FL + LAND_H)   # up to the stair
 	_courses(Vector3(TX1, 0, LAND_Z0), Vector3(0, 0, 1), Vector3(-1, 0, 0), TZ1 - LAND_Z0, FL, FL + LAND_H)
@@ -597,8 +591,18 @@ func _cage() -> void:
 		b.box(sd + Vector3(sin(a) * 0.15, cos(a) * 0.15, 0.025), Vector3(0.012, 0.025, 0.004), BO.INK, 0.0, false)
 	b.obox(sd + Vector3(0, 0.05, 0.03), Vector3(0.012, 0.1, 0.004), Basis.IDENTITY, _mat(BO.INK))
 	b.obox(sd + Vector3(0, 0.035, 0.032), Vector3(0.016, 0.07, 0.004), Basis.IDENTITY, _mat(BO.INK))
-	b.box(sd + Vector3(0, 1.2, 0.0), Vector3(0.03, 1.9, 0.03), IRON)                         # the rod up to the hands
-	b.box(Vector3(sd.x, DIAL_Y, -52.3), Vector3(0.03, 0.03, 1.2), IRON, 0.0, false)           # and across to the dial
+	# the drive to the hands (v0.5 п. 7: on the dial's axis, never beside it — a rod off the centre read as a third
+	#   hand): a short round shaft out of the dial's centre into a bevel box, from the box a rod down below the dial's
+	#   rim and low across to the setting dial. Thick, lighter iron, the box — so nothing of it reads as a flat hand.
+	var rod := IRON.lightened(0.25)
+	var box := Vector3(7.75, DIAL_Y, TZ1 - 0.6)
+	var low := FM + 1.35
+	var sh: MeshInstance3D = b.cyl(Vector3.ZERO, 0.035, 0.44, rod, false, 10)
+	sh.transform = Transform3D(Basis(Vector3(1, 0, 0), PI * 0.5), Vector3(box.x, box.y, (box.z + TZ1 - 0.16) * 0.5))
+	b.box(box, Vector3(0.2, 0.2, 0.2), IRON.darkened(0.25), 0.0, false)
+	b.box(Vector3(box.x, (low + box.y - 0.1) * 0.5, box.z), Vector3(0.05, box.y - 0.1 - low, 0.05), rod, 0.0, false)
+	b.box(Vector3(box.x, low, (box.z + sd.z) * 0.5), Vector3(0.05, 0.05, box.z - sd.z + 0.05), rod, 0.0, false)
+	b.box(Vector3(sd.x, (sd.y + low) * 0.5 + 0.05, sd.z), Vector3(0.04, low - sd.y + 0.1, 0.04), rod, 0.0, false)
 
 
 ## The great dial from inside (south wall z −52.05, centre y 19.5): matt glass, the numerals mirrored, the hands.
@@ -636,6 +640,7 @@ func _great_dial() -> void:
 	# the hands at 12:00 (the clock stopped; values PZ-MECH-04 start)
 	b.obox(c + Vector3(0, 0.25, -0.045), Vector3(0.07, 0.5, 0.015), Basis.IDENTITY, ink)
 	b.obox(c + Vector3(0, 0.4, -0.05), Vector3(0.045, 0.8, 0.015), Basis.IDENTITY, ink)
+	b.obox(c + Vector3(0, 0.5, -0.045), Vector3(0.13, 0.13, 0.015), Basis(Vector3(0, 0, 1), PI * 0.25), ink)   # the spade
 	b.cyl(c + Vector3(0, 0, -0.12), 0.05, 0.1, IRON, false, 10).rotation_degrees = Vector3(90, 0, 0)
 
 
@@ -798,7 +803,7 @@ func _vestibule() -> void:
 func _viewpoints() -> void:
 	b.vp("VP-TOW-LANDING", VP_LAND.x, VP_LAND.y, 0.0, true, FL)
 	var m: Node3D = b._vps.get_child(b._vps.get_child_count() - 1)
-	m.set_meta("rooms", ["z12land", "z12stair", "z12quiet", "pass2"])   # pass2: the corridor's far end (zone 11's steps)
+	m.set_meta("rooms", ["z12land", "z12stair", "z12quiet"])   # v0.5 п. 6: Room_pass2 (the dark shell) not in this bake
 	m.set_meta("exposure", 0.3)
 	m.set_meta("panorama", "pan_tow_landing")
 	b.vp("VP-QUIET-1", VP_QUIET.x, VP_QUIET.y, 270.0, true, FL)
@@ -820,7 +825,9 @@ func _viewpoints() -> void:
 	_exit("VP-TOW-LANDING", "VP-MECH-1", Vector3(STAIR.x, FL + 1.4, STAIR.y))
 	# the mark at the corridor's mouth (z −51.7): further along it zone 11's maze-step walls (x 7.35…7.85, from z −51.5,
 	# down to FL + 0.6) stand in the corridor of spec 4.1 — a question for the LD / programmer 2 (report)
-	_exit("VP-TOW-LANDING", "VP-PASS-2", Vector3(7.75, FL + 1.45, -51.6))
+	# HS-TOW-BACK: v0.5 п. 5 gives (6.95; FL + 1.45; −51.6), but from the landing's eye (7.95; −52.25) that point is behind
+	#   the mouth's east jamb (x 7.45) — the mark in the mouth's opening instead, as near to it as is seen
+	_exit("VP-TOW-LANDING", "VP-PASS-2", Vector3(7.15, FL + 1.45, -51.9))
 	# the chamber (5.2)
 	p = Vector3(TX0 + 0.02, FL + 1.35, -54.6)
 	b.anchor("HS-QUIET-WALL", p, ["VP-QUIET-1"], _r_at(VP_QUIET, p, 30.0))
@@ -902,6 +909,31 @@ func _closeups() -> void:
 
 # ================================================================== the sheet «Подвал»: the tower (A3)
 
+## v0.5 (журнал п. 1–5): the passage from П36 runs beside zone 11's maze steps on their west side (x 6.45…7.45) and
+## meets them end-on through platform A at their foot (x 6.45…8.55, z −48.6…−47.6, FL + 1.0, ceiling FL + 3.0):
+## from the platform four steps down northwards (0.2 × 0.26), the fifth onto FL at z −49.64, then the floor FL to the
+## tower's wall. Its own walls (west x 6.15…6.45, east x 7.45…7.55 — it also hides the steps' side wall below FL + 0.6)
+## and ceiling FL + 2.75. Zone 11's steps and their walls are not touched; Room_pass2 is not in the landing's view.
+func _passage() -> void:
+	var x0 := COR_X.x
+	var x1 := COR_X.y
+	var top := FL + COR_PLAT.z
+	_slab(x0, x1, FL - 0.25, FL, TZ1, COR_Z0 - 4.0 * COR_TREAD, FLOOR_C)                      # the floor FL to z −49.64
+	for k in 4:                                          # tops FL + 0.2 … + 0.8, northwards down
+		var z1 := COR_Z0 - (3 - k) * COR_TREAD
+		_slab(x0, x1, FL - 0.25, FL + (k + 1) * COR_RISE, z1 - COR_TREAD, z1, FLOOR_C.lightened(0.04 * (k % 2)))
+	_slab(x0, COR_PLAT.x, FL - 0.25, top, COR_Z0, COR_PLAT.y, FLOOR_C)                          # platform A
+	_slab(7.85, COR_PLAT.x, FL - 0.25, top, -48.9, COR_Z0, FLOOR_C)                            # П36: the strip at the foot
+	var wall := STONE.darkened(0.12)
+	_slab(x0 - 0.3, x0, FL - 0.25, FL + 3.0, TZ1 + WT, COR_PLAT.y + 0.3, wall)                   # west
+	_slab(x1, x1 + 0.1, FL - 0.25, FL + COR_H, TZ1 + WT, COR_Z0, wall)                          # east (thin, to the ceiling)
+	_slab(x0 - 0.3, COR_PLAT.x + 0.3, FL - 0.25, FL + 3.0, COR_PLAT.y, COR_PLAT.y + 0.3, wall)   # platform A: south
+	_slab(COR_PLAT.x, COR_PLAT.x + 0.3, FL - 0.25, FL + 3.0, COR_Z0, COR_PLAT.y + 0.3, wall)     # and east
+	_slab(x0 - 0.3, x1 + 0.1, FL + COR_H, FL + COR_H + 0.15, TZ1 + WT, COR_Z0, STONE_D)          # the ceilings
+	_slab(x0 - 0.3, COR_PLAT.x + 0.3, FL + 3.0, FL + 3.15, COR_Z0, COR_PLAT.y + 0.3, STONE_D)
+	_slab(x0 - 0.3, x1 + 0.1, FL + COR_H, FL + 3.0, COR_Z0 - 0.02, COR_Z0 + 0.02, wall, false)   # the ceilings' step face
+
+
 ## The three points stand on the basement sheet in the tower's square (the sheet «Башня», a side cut, is not built —
 ## a question for the level designer): the room «tower» and the levels FL and FM for pano_bake.
 func _plan12() -> void:
@@ -912,7 +944,8 @@ func _plan12() -> void:
 	ys.append(FL - 0.45)                 # the landing and the chamber; the mechanism room is on the grounds sheet
 	plan["level_ys"] = ys
 	(plan["rooms"] as Array).append({"id": "tower", "name_key": "room.tower_landing", "state": "zone", "poly": [
-		[TX0, TZ0], [TX1, TZ0], [TX1, TZ1], [COR_X.y, TZ1], [COR_X.y, COR_Z0], [COR_X.x, COR_Z0], [COR_X.x, TZ1], [TX0, TZ1]]})
+		[TX0, TZ0], [TX1, TZ0], [TX1, TZ1], [COR_X.y, TZ1], [COR_X.y, COR_Z0], [COR_PLAT.x, COR_Z0], [COR_PLAT.x, COR_PLAT.y],
+		[COR_X.x, COR_PLAT.y], [COR_X.x, TZ1], [TX0, TZ1]]})
 	(plan["stairs"] as Array).append({"room": "tower", "x0": STAIR.x - STAIR_R, "x1": STAIR.x + STAIR_R,
 		"z0": STAIR.y - STAIR_R, "z1": STAIR.y + STAIR_R, "up": "up", "kind": "stairs"})
 	b.set_meta("floorplan_basement", plan)

@@ -791,7 +791,12 @@ func _bell_at(c: Vector2, r: float, p: int) -> Vector2:
 ## top over point 0, the points clockwise; from point (k + shift) mod 5 a line down to the tick of handle k + 1.
 func _wiring_plate(c: Vector2, r: float) -> void:
 	board.draw_rect(Rect2(c - Vector2(r * 1.6, r * 1.45), Vector2(r * 3.2, r * 2.9)), BRASS.darkened(0.2))
-	_stair_glyph(c + Vector2(0, -r - 4), 0.4)
+	# the point over the stair (ring position 0) is marked with the word, punched in the brass ([LOC-IMG]: RU «лестница»,
+	#   EN «stairs» — the same word as in DLG-MECH-051-H)
+	var word := Game.t("pz.mech05.plate.stair")
+	var fs := TXT - 12
+	var ww := _font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	_txt(c + Vector2(-ww * 0.5, -r * 0.7 - 12), word, fs, UiKit.INK)
 	var ticks: Array[Vector2] = []
 	for k in 5:
 		ticks.append(c + Vector2(-r * 1.3 + k * r * 0.65, r * 1.3))

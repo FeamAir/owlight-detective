@@ -1096,3 +1096,12 @@ lines:
     text_en: The hall clock's chime is in my notebook.
     audio_ru: null
     audio_en: null
+  - line_id: DLG-Z12-OPEN-H
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Не сейчас.
+    text_en: Not now.
+    audio_ru: null
+    audio_en: null
