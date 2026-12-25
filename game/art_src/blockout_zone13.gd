@@ -71,6 +71,7 @@ func build_house() -> void:
 	b._geo = b._geo_root
 	_viewpoint()
 	_closeups()
+	b.set_meta("z13_module", self)                     # keeps this RefCounted alive until the scene's ready
 	b.ready.connect(_icon_models13, CONNECT_ONE_SHOT)
 
 
@@ -170,6 +171,20 @@ func _roof_inside() -> void:
 	# the flat top under the ridge (the cylinder's cap is seen edge-on from inside: a board ceiling, no sky through it)
 	var tw := _half(FY + ROOF_H) * 2.0 + 0.1
 	_slab(C.x - tw * 0.5, C.x + tw * 0.5, FY + ROOF_H - 0.08, FY + ROOF_H, C.y - tw * 0.5, C.y + tw * 0.5, BOARD_D, false)
+	# a dark backstop between this skin and zone 1's roof (a second hip a little larger, still inside the outer one: the
+	# tower's outside does not change) — no sky shows through the boards anywhere
+	var back := CylinderMesh.new()
+	back.bottom_radius = 0.7071
+	back.top_radius = 0.18
+	back.height = 1.0
+	back.radial_segments = 4
+	back.rings = 1
+	var bxf := Transform3D(Basis.from_scale(Vector3(4.92, ROOF_H + 0.05, 4.92)) * Basis(Vector3.UP, deg_to_rad(45)),
+			Vector3(C.x, FY + (ROOF_H + 0.05) * 0.5, C.y))
+	var bmi: MeshInstance3D = b._mesh(back, bxf, BOARD_D)
+	var bmat: StandardMaterial3D = b._mat2(BOARD_D.darkened(0.4), 1.0, 0.0)
+	bmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	bmi.material_override = bmat
 	# rafters on each slope (read as boards in the lantern's light)
 	for side in 4:
 		for k in 5:
@@ -322,15 +337,15 @@ func _desk() -> void:
 func _lights() -> void:
 	var a := deg_to_rad(0.0)
 	var p := Vector3(VP_OBS.x + sin(a) * 0.25, FY + 1.15, VP_OBS.y - cos(a) * 0.25)
-	var l: OmniLight3D = b._omni(p, LANTERN, 4.0, 6.0, true)
+	var l: OmniLight3D = b._omni(p, LANTERN, 3.0, 6.0, true)
 	l.omni_attenuation = 2.0
 	var f: OmniLight3D = b._omni(p + Vector3(0, 0.4, 0), LANTERN, 0.3, 8.0, false)
 	f.omni_attenuation = 1.0
 	# the moon through the oculi and the slits: cold, from above, onto the telescope and the globe
-	var mo: SpotLight3D = b._spot(Vector3(C.x + 0.6, FY + 3.2, C.y + 0.8), Vector3(C.x - 0.5, FY, C.y - 0.4), MOON, 1.0, 55.0, true, 7.0)
+	var mo: SpotLight3D = b._spot(Vector3(C.x + 0.6, FY + 2.6, C.y + 0.8), Vector3(C.x - 0.5, FY, C.y - 0.4), MOON, 1.0, 50.0, true, 7.0)
 	mo.light_energy = 0.9
-	var m2: OmniLight3D = b._omni(Vector3(C.x, FY + 2.9, C.y), MOON, 0.35, 5.0, false)
-	m2.omni_attenuation = 1.2
+	var m2: OmniLight3D = b._omni(Vector3(C.x, FY + 1.7, C.y), MOON, 0.18, 3.5, false)   # low: the ridge stays dark
+	m2.omni_attenuation = 1.6
 
 
 # ================================================================== the viewpoint, the anchors, the way down (5.1, 4.3)
