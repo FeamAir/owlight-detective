@@ -171,6 +171,20 @@ sprites:
   px:
   - 248
   - 579
+- id: tarn_quiet
+  figure: fig_tarn
+  anchor: NPC-QUIET-TARN
+  vp: VP-QUIET-1
+  image: tarn_quiet@VP-QUIET-1
+  tap: true
+  yaw: 162.02
+  pitch: -37.11
+  width_deg: 19.92
+  height_deg: 50.94
+  dist: 1.5
+  px:
+  - 244
+  - 627
 - id: veronica_stairs
   figure: fig_veronica
   anchor: NPC-HALL-VER

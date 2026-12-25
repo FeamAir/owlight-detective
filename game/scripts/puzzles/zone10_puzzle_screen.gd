@@ -101,10 +101,10 @@ func _on_open() -> void:
 ## screen opens is cut — the screen starts clean. Story lines (src "") are never cut (explore_screen.say).
 func _cut_object_line() -> void:
 	var n: Node = get_parent()
-	while n != null and not n.has_method("interrupt_line"):
+	while n != null and not n.has_method("cut_object_lines"):
 		n = n.get_parent()
-	if n != null and str(n.get("_sub_src")) != "":
-		n.call("interrupt_line")
+	if n != null:
+		n.call("cut_object_lines")
 
 
 func _stage_ui() -> void:
@@ -599,21 +599,63 @@ func turn_handle(p: int, dir: String = "") -> void:
 
 
 func _side_rack_handles() -> void:
-	_attach_button()
 	var n := Zone10Puzzles.cel03_n(_v)
+	var attach := src_attach_offered()
+	# QA r2 (мелочь): every row in view on 1600 × 720 without scrolling (hard: five handles) — «Сбросить» moved to the
+	# usual place top right (designer 5), the rows close together and lower only as much as the column needs
+	var rows := n + (1 if attach else 0)
+	var h := clampf(floor((RACK_COLUMN_H - (rows - 1) * 6.0) / maxf(rows, 1)), 64.0, 88.0)
+	# a row is never lower than its text (73 px), so with five rows and more (hard) the gaps close up instead
+	side.add_theme_constant_override("separation", 6 if rows < 5 else 2)
+	if attach:
+		side.add_child(_rack_h(_btn(Game.t("pz.attach"), false, _src_picker), h))
 	for i in n:
 		var p := i + 1
 		if level() == "easy":
-			side.add_child(_btn(Game.t("pz.cel03.turn") + " · %d" % p, Array(input["seq"]).has(p),
-				func() -> void: turn_handle(p), 340))
+			side.add_child(_rack_h(_btn(Game.t("pz.cel03.turn") + " · %d" % p, Array(input["seq"]).has(p),
+				func() -> void: turn_handle(p), 340), h))
 		else:
 			side.add_child(_row([_row_label("%d" % p),
-				_btn(Game.t("pz.cel03.turn_left"), false, func() -> void: turn_handle(p, "ccw"), 180),
-				_btn(Game.t("pz.cel03.turn_right"), false, func() -> void: turn_handle(p, "cw"), 180)]))
-	if level() != "easy":
-		side.add_child(_btn(Game.t("pz.reset"), false, func() -> void:
-			input = _fresh()
-			_save_progress(), 240))
+				_rack_h(_btn(Game.t("pz.cel03.turn_left"), false, func() -> void: turn_handle(p, "ccw"), 180), h),
+				_rack_h(_btn(Game.t("pz.cel03.turn_right"), false, func() -> void: turn_handle(p, "cw"), 180), h)]))
+	if level() != "easy" and _reset_btn == null:
+		add_reset_button()
+	refresh_reset()
+
+
+const RACK_COLUMN_H := 380.0          # the column in view on 1600 × 720 (436 px) less the empty note under it (51)
+
+
+func _rack_h(b: Button, h: float) -> Button:
+	b.custom_minimum_size.y = h
+	return b
+
+
+## «Сбросить» top right (rack_handles): the turns made so far go, «Вернуть» brings them back.
+func _reset_snapshot() -> Variant:
+	return input.duplicate(true) if mode == "rack_handles" else super()
+
+
+func _reset_restore(snap: Variant) -> void:
+	if mode != "rack_handles":
+		super(snap)
+		return
+	input = (snap as Dictionary).duplicate(true)
+	_refresh()
+
+
+func _reset_stage() -> void:
+	if mode != "rack_handles":
+		super()
+		return
+	input = _fresh()
+	_refresh()
+
+
+func _stage_dirty() -> bool:
+	if mode != "rack_handles":
+		return super()
+	return not Array(input.get("seq", [])).is_empty()
 
 
 func _draw_rack_handles() -> void:
@@ -1000,8 +1042,9 @@ func _side_gear_panel() -> void:
 			_btn("♜", str(input["lever"]) == "tower", func() -> void: set_lever("tower"), 120)]))
 	var used: Array = input["fill"].values().map(func(x: Variant) -> int: return int(x))
 	var tray := Zone10Puzzles._ints(_v.get("tray", []))
+	# QA r2 (мелочь): the wheels in one row (≤ 7 × 70 px), so the note under the lever (DLG-BOIL-012) fits the column
 	var g := GridContainer.new()
-	g.columns = 4
+	g.columns = maxi(tray.size(), 1)
 	g.add_theme_constant_override("h_separation", 6)
 	g.add_theme_constant_override("v_separation", 6)
 	var left := used.duplicate()
@@ -1010,7 +1053,7 @@ func _side_gear_panel() -> void:
 			left.erase(t)
 			continue                                          # this wheel sits in a socket
 		var tt: int = t
-		g.add_child(_btn("%d" % tt, _sel == str(tt), func() -> void: pick_wheel(tt), 100))
+		g.add_child(_btn("%d" % tt, _sel == str(tt), func() -> void: pick_wheel(tt), 70))
 	side.add_child(g)
 	var slots: Array = []
 	for s in Zone10Puzzles.boil01_slots(_v):

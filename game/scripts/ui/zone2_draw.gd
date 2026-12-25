@@ -225,6 +225,10 @@ static func snapshot_text(data: GameData, id: String, level: String, lang: Strin
 			return "★".repeat(int(p.get("stars", 0))) + "   ☾"
 		"SNAP-HALL-DIAL":
 			return "10 ○   11 ◠◡   12 —"
+		"SNAP-GATE-TAPE":
+			var g := data.values("SNAP-GATE-TAPE", level)
+			return "%s: %s\n%s: %s" % [data.ui("cu.tape_day", lang).replace("{d}", "14"), "  ".join(Array(g.get("marks_14", []))),
+				data.ui("cu.tape_day", lang).replace("{d}", "15"), "  ".join(Array(g.get("marks_15", [])))]
 	return ""
 
 
@@ -238,12 +242,82 @@ static func snapshot_draw(ci: CanvasItem, data: GameData, id: String, level: Str
 		"SNAP-TILES-SKETCH":
 			ci.draw_rect(r, UiKit.IVORY)
 			sign_table(ci, data, lang, r.grow(-16))
+		"SNAP-GATE-TAPE":
+			gate_tape(ci, data, level, lang, r)
 		_:
 			ci.draw_rect(r, Color(0.84, 0.78, 0.66))
 			ci.draw_rect(r, UiKit.WALNUT, false, 3.0)
-			var font := ThemeDB.fallback_font
-			var txt := snapshot_text(data, id, level, lang)
-			var y := r.position.y + 40
-			for ln in txt.split("\n"):
-				ci.draw_string(font, Vector2(r.position.x + 20, y), ln, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 40, 26, UiKit.INK)
-				y += 36
+			fit_text(ci, snapshot_text(data, id, level, lang), r.grow(-14), 26, UiKit.INK)
+
+
+## Lines of text in r: at `max_size` one line each as before (36 px apart) when all fit; otherwise wrapped to r's
+## width and the size lowered until the whole text fits (QA zone 11 r1 К-2: the timetable cut to «07:2»). Returns the
+## size used.
+static func fit_text(ci: CanvasItem, txt: String, r: Rect2, max_size: int, col: Color) -> int:
+	var font := ThemeDB.fallback_font
+	var lines := txt.split("\n")
+	var one_line := lines.size() * 36 + 4 <= r.size.y
+	for ln in lines:
+		one_line = one_line and font.get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, max_size).x <= r.size.x - 12
+	if one_line:
+		var y := r.position.y + 26
+		for ln in lines:
+			ci.draw_string(font, Vector2(r.position.x + 6, y), ln, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 12, max_size, col)
+			y += 36
+		return max_size
+	var size := max_size
+	while size > 12 and text_height(txt, r.size.x - 12, size) > r.size.y:
+		size -= 1
+	var y := r.position.y + font.get_ascent(size)
+	for ln in lines:
+		ci.draw_multiline_string(font, Vector2(r.position.x + 6, y), ln, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 12, size, -1, col)
+		y += font.get_multiline_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 12, size).y + 2
+	return size
+
+
+static func text_height(txt: String, w: float, size: int) -> float:
+	var font := ThemeDB.fallback_font
+	var h := 0.0
+	for ln in txt.split("\n"):
+		h += font.get_multiline_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, w, size).y + 2
+	return h
+
+
+## The gate recorder's tape (SNAP-GATE-TAPE, zone 11 GATE-04 К-2; as the close-up of the recorder): paper, the two days
+## 14 and 15 October side by side, light rules every 3 hours, a violet pen stroke per opening with its time beside it.
+static func gate_tape(ci: CanvasItem, data: GameData, level: String, lang: String, r: Rect2) -> void:
+	var p := data.values("SNAP-GATE-TAPE", level)
+	var font := ThemeDB.fallback_font
+	var ink := Color(0.16, 0.13, 0.11)
+	var rule := Color(0.72, 0.36, 0.3, 0.55)
+	var pen := Color(0.3, 0.2, 0.55)
+	ci.draw_rect(r, Color(0.93, 0.9, 0.82))
+	ci.draw_rect(r, UiKit.WALNUT, false, 3.0)
+	var fs := int(clampf(r.size.y * 0.13, 14.0, 24.0))
+	var y_top := r.position.y + fs + 14.0
+	var y_bot := r.end.y - fs - 12.0
+	ci.draw_line(Vector2(r.position.x, y_top), Vector2(r.end.x, y_top), rule, 1.0)
+	ci.draw_line(Vector2(r.position.x, y_bot), Vector2(r.end.x, y_bot), rule, 1.0)
+	var days := [["14", p.get("marks_14", [])], ["15", p.get("marks_15", [])]]
+	var half := r.size.x * 0.5
+	for di in 2:
+		var x0 := r.position.x + half * di
+		if di > 0:
+			ci.draw_line(Vector2(x0, r.position.y + 3), Vector2(x0, r.end.y - 3), Color(ink, 0.7), 2.0)
+		ci.draw_string(font, Vector2(x0 + 8, r.position.y + fs + 6), data.ui("cu.tape_day", lang).replace("{d}", str(days[di][0])),
+			HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
+		for h in range(3, 24, 3):
+			var xh := x0 + half * h / 24.0
+			ci.draw_line(Vector2(xh, y_top), Vector2(xh, y_bot), rule, 1.0)
+		var marks: Array = days[di][1]
+		for i in marks.size():
+			var t := str(marks[i])
+			var hm := t.split(":")
+			var mins := int(hm[0]) * 60 + (int(hm[1]) if hm.size() > 1 else 0)
+			var xm := x0 + half * mins / 1440.0
+			ci.draw_line(Vector2(xm, y_top + 4), Vector2(xm, y_bot - 4), pen, 4.0)
+			var tw := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var tx := xm + 6.0 if xm + 6.0 + tw <= x0 + half - 4.0 else xm - 6.0 - tw     # beside the stroke, inside its day
+			var ty := y_bot - 8 - (i % 2) * (fs + 4)
+			ci.draw_rect(Rect2(Vector2(tx - 2, ty - fs * 0.8), Vector2(tw + 4, fs)), Color(0.93, 0.9, 0.82))   # no stroke through it
+			ci.draw_string(font, Vector2(tx, ty), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, pen)

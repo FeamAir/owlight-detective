@@ -210,7 +210,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.5536
-      v: 0.4483
+      v: 0.3714
   VP-BOUD-1:
     heading: 74.0
     interior: true
@@ -468,7 +468,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.3036
-      v: 0.4483
+      v: 0.3714
   VP-CHAP-1:
     heading: 0.0
     interior: true
@@ -1290,6 +1290,41 @@ viewpoints:
         yaw: 280.3
         pitch: 0.5
         size_deg: 14.3
+  VP-MECH-1:
+    heading: 0.0
+    interior: true
+    map:
+      u: 0.8042
+      v: 0.35
+    anchors:
+      HS-MECH-FRAME:
+        yaw: 56.0
+        pitch: -11.1
+        size_deg: 23.6
+      HS-MECH-GRATE:
+        yaw: 264.8
+        pitch: 43.6
+        size_deg: 32.9
+      HS-MECH-HIGHLEVER:
+        yaw: 331.5
+        pitch: 27.3
+        size_deg: 10.7
+      HS-MECH-KEYS:
+        yaw: 303.7
+        pitch: -18.1
+        size_deg: 19.0
+      HS-MECH-PANEL:
+        yaw: 356.6
+        pitch: -5.7
+        size_deg: 27.9
+      HS-MECH-SETDIAL:
+        yaw: 351.2
+        pitch: -19.6
+        size_deg: 21.7
+      exit:VP-MECH-1>VP-TOW-LANDING:
+        yaw: 243.4
+        pitch: -15.6
+        size_deg: 65.7
   VP-MUS-1:
     heading: 0.0
     interior: true
@@ -1562,7 +1597,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.0857
-      v: 0.4483
+      v: 0.3714
   VP-PASS-2:
     heading: 90.0
     interior: true
@@ -1593,7 +1628,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.8893
-      v: 0.7379
+      v: 0.6114
   VP-PATH-1:
     heading: 238.0
     interior: false
@@ -1648,6 +1683,33 @@ viewpoints:
         yaw: 3.8
         pitch: -17.2
         size_deg: 9.6
+  VP-QUIET-1:
+    heading: 270.0
+    interior: true
+    map:
+      u: 0.8021
+      v: 0.3377
+    anchors:
+      HS-QUIET-BOWL:
+        yaw: 310.6
+        pitch: -72.6
+        size_deg: 16.3
+      HS-QUIET-WALL:
+        yaw: 13.0
+        pitch: -6.4
+        size_deg: 29.8
+      NPC-QUIET-TARN:
+        yaw: 162.3
+        pitch: -31.4
+        size_deg: 42.6
+      exit:VP-QUIET-1>VP-TOW-LANDING:
+        yaw: 270.0
+        pitch: -6.7
+        size_deg: 70.1
+    floor:
+      page: basement
+      u: 0.8661
+      v: 0.5886
   VP-SEC-1:
     heading: 41.0
     interior: true
@@ -1877,6 +1939,37 @@ viewpoints:
       page: f1
       u: 0.9029
       v: 0.8582
+  VP-TOW-LANDING:
+    heading: 0.0
+    interior: true
+    map:
+      u: 0.8049
+      v: 0.3561
+    anchors:
+      HS-TOW-DOOR:
+        yaw: 351.1
+        pitch: -10.9
+        size_deg: 15.7
+      HS-TOW-HATCH:
+        yaw: 351.1
+        pitch: -26.6
+        size_deg: 8.0
+      exit:VP-TOW-LANDING>VP-MECH-1:
+        yaw: 295.6
+        pitch: -6.7
+        size_deg: 50.1
+      exit:VP-TOW-LANDING>VP-PASS-2:
+        yaw: 197.1
+        pitch: -8.4
+        size_deg: 82.2
+      exit:VP-TOW-LANDING>VP-QUIET-1:
+        yaw: 350.9
+        pitch: 11.2
+        size_deg: 49.9
+    floor:
+      page: basement
+      u: 0.8732
+      v: 0.7
   VP-WORK-0:
     heading: 0.0
     interior: false

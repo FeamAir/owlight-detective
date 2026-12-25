@@ -363,6 +363,20 @@
   "upscale": 9.4,
   "vp": "VP-STUDY-2"
  },
+ "HS-TOW-HATCH": {
+  "pano": "pan_tow_landing",
+  "pano_sha1": "040a3675ccd9ace922a3b8fa3904bdffaaf9a334",
+  "spec": {
+   "h": 960,
+   "pitch": -26.6,
+   "tan_h": 0.09523,
+   "tan_w": 0.09523,
+   "w": 960,
+   "yaw": 351.1
+  },
+  "upscale": 7.8,
+  "vp": "VP-TOW-LANDING"
+ },
  "HS-WORK-CABINET": {
   "pano": "pan_work_n1_day",
   "pano_sha1": "7e1e56bf4efe1e0eeaa1fa8f2c838b32b7f0f7aa",

@@ -221,6 +221,7 @@
 | card.cl_steam_route | `CL-STEAM-ROUTE` | Отвод {route_valve} — к задвижке ходов, отвод {route_tower} — к башне; остальные — в дом | Outlet {route_valve} — to the passage valve, outlet {route_tower} — to the tower; the rest — to the house | |
 | card.cl_steam_set | `CL-STEAM-SET` | Пар пущен к задвижке ходов и к башне | Steam is let through to the passage valve and the tower | |
 | card.cl_path_f6 | `CL-PATH-F6` | Шестое перо — Луна. За кожухом щита в котельной | The sixth feather — the Moon. Behind the panel cover in the boiler room | |
+| card.cl_path_f6.hard | `CL-PATH-F6`, только С (spec 13 19.4, решение 88) | Шестое перо — знак затёрт смазкой. За кожухом щита в котельной | The sixth feather — its sign smeared with grease. Behind the panel cover in the boiler room | на С знак не назван (OBS-05) |
 | card.cl_felix_plan | `CL-FELIX-PLAN` | Сожжённые «Строительные планы» — со стрелками у развилок ходов | The burnt 'Building plans' — with arrows at the passage forks | ID из spec; текст без имени |
 | card.cl_draft | `CL-DRAFT` | Из-под среднего стеллажа тянет: мука уходит в щель | There's a draught from under the middle rack: the flour is drawn into a gap | |
 | card.cl_julian_shelf | `CL-JULIAN-SHELF` (улика 10) | Юлиан: в половине первого у книжного шкафа кабинета — щель и запах смазки | Julian: at half past midnight, a gap at the study bookcase and a smell of grease | |
@@ -235,6 +236,7 @@
 | nb.margin.feather6 | `CL-PATH-F6` | Перо шестое — под землёй. Тарн ведёт меня всё ниже. | Feather six — underground. Tarn is leading me further down. | ряд `nb.margin.feather*` |
 | nb.margin.cellar | после `CL-CRUMBS` | Хлеб, свеча, чёрная смазка. Кто-то живёт ночью — внизу. | Bread, a candle, black grease. Someone lives by night — down below. | карандаш, без имени |
 | nb.casepage.zone10 | страница дела, после `EV-ZONE10-END` | 17 октября, утро. У Иды ночью пропал лист деда. Вероника и господин Ром — у нотариуса в городе. В погребе следы ночных походов, котёл тёплый; пар пущен к ходам и к башне, шестое перо — Луна. Вход в ходы открыт. | 17 October, morning. Ida's grandfather's sheet vanished in the night. Veronica and Mr Rom are at the notary's in town. In the cellar, signs of night visits; the boiler is warm; steam is through to the passages and the tower, the sixth feather is the Moon. The way into the passages is open. | без вывода о виновном |
+| nb.casepage.zone10.hard | страница дела, только С (spec 13 19.4, решение 88) | 17 октября, утро. У Иды ночью пропал лист деда. Вероника и господин Ром — у нотариуса в городе. В погребе следы ночных походов, котёл тёплый; пар пущен к ходам и к башне, шестое перо — в смазке, знака не разобрать. Вход в ходы открыт. | 17 October, morning. Ida's grandfather's sheet vanished in the night. Veronica and Mr Rom are at the notary's in town. In the cellar, signs of night visits; the boiler is warm; steam is through to the passages and the tower, the sixth feather is smeared, its sign unreadable. The way into the passages is open. | без вывода о виновном; знак F6 не назван |
 
 `fact.felix.back` открывается после `DLG-JUL10-023`. Ключ заведён в зоне 2 (`slice-02-texts.md`, там время цифрами); по spec v0.3 текст теперь здесь, с подстановкой. Строку в зоне 2 при следующей правке убрать, чтобы ключ не жил в двух файлах:
 
@@ -428,6 +430,7 @@
 | item.flour.desc | осмотр | Мука из мешка в кладовой. Тратится; мешок остаётся. | Flour from the sack in the pantry. It gets used up; the sack stays. | |
 | item.feather6 | слот «Совиный путь» | Латунное перо: шестое | Brass feather: the sixth | |
 | item.feather6.desc | осмотр | Шестое латунное перо Совиного пути. На нём луна. Было за кожухом щита передач в котельной. | The sixth brass feather of the Owl Path. A moon is cut into it. It was behind the gear-panel cover in the boiler room. | |
+| item.feather6.desc2.hard | осмотр, только С (текст — slice-13-texts 8.3, решение 86) | Шестое латунное перо Совиного пути. Знак на нём затёрт чёрной смазкой. Было за кожухом щита передач в котельной. | The sixth brass feather of the Owl Path. The sign on it is smeared with black grease. It was behind the gear-panel cover in the boiler room. | на С луна не названа: иначе сторона SE выдана (OBS-05) |
 | room.cellar | подпись, карта | Погреб | Cellar | |
 | room.boiler | подпись, карта | Котельная | Boiler room | |
 | map.sheet.basement | лист карты | Подвал | Basement | |

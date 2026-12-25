@@ -428,3 +428,19 @@ func test_logic_lines_fit_the_card() -> void:
 					var sz := UiKit.fit_font_size(text, width, max_h)
 					check(sz >= 26, "%s %s %s at %s: font %d" % [pz, lvl, lang, vs, sz])
 					check(UiKit.text_height(text, width, sz) <= max_h, "%s %s %s fits at %s" % [pz, lvl, lang, vs])
+
+
+# ------------------------------------------------------------ decision 89: no pause after a mistake on easy
+
+func test_no_pause_on_easy_in_any_zone() -> void:
+	check(not PuzzleScreen.pause_on_level("easy"), "easy: no pause after a mistake (decision 89)")
+	check(PuzzleScreen.pause_on_level("normal") and PuzzleScreen.pause_on_level("hard"), "normal / hard: the pause stays")
+	# the pause has one gate: no screen may lock itself past PuzzleScreen.lock_pause() or redefine it
+	var own_lock := RegEx.create_from_string("(^|[^A-Za-z0-9_])_lock(\\.visible)?\\s*=[^=]")
+	var dir := DirAccess.open("res://scripts/puzzles")
+	for f in dir.get_files():
+		if not f.ends_with(".gd") or f == "puzzle_screen.gd":
+			continue
+		var src := FileAccess.get_file_as_string("res://scripts/puzzles/" + f)
+		check(not src.contains("func lock_pause") and not src.contains("func locked(") and own_lock.search(src) == null,
+			"%s: the pause only through PuzzleScreen.lock_pause (decision 89)" % f)

@@ -24,6 +24,9 @@ var _g: Node
 var _fail: Array = []
 var _shot_n := 0
 var _lvl := ""
+var levels: Array = ["normal", "easy", "hard"]   # --levels=easy,hard: one run for several levels (the lock is busy)
+var _prof := ""
+var profiles: Array = []                          # --values=test,release: the values profiles (default: the build's)
 var _said := {}                 # lines queued or shown (a queue is cut by the next tap — the state notes only the shown)
 
 
@@ -31,6 +34,10 @@ func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			shots_dir = a.substr(8)
+		elif a.begins_with("--levels="):
+			levels = Array(a.substr(9).split(",", false))
+		elif a.begins_with("--values="):
+			profiles = Array(a.substr(9).split(",", false))
 	_run.call_deferred()
 
 
@@ -45,13 +52,13 @@ func _shot(name: String) -> void:
 	await _frames(4)
 	await RenderingServer.frame_post_draw
 	_shot_n += 1
-	root.get_texture().get_image().save_png("%s/z11_%02d_%s_%s.png" % [shots_dir, _shot_n, _lvl, name])
+	root.get_texture().get_image().save_png("%s/z11_%02d_%s%s_%s.png" % [shots_dir, _shot_n, _prof + "_" if profiles.size() > 1 else "", _lvl, name])
 
 
 func _expect(cond: bool, msg: String) -> void:
 	if not cond:
 		_fail.append(msg)
-		printerr("SMOKE FAIL: [%s] %s" % [_lvl, msg])
+		printerr("SMOKE FAIL: [%s%s] %s" % [_prof + " " if profiles.size() > 1 else "", _lvl, msg])
 
 
 func _find(node: Node, cls: String) -> Node:
@@ -307,11 +314,14 @@ func _run() -> void:
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	await _frames(5)
-	for lvl in ["normal", "easy", "hard"]:
-		_lvl = lvl
-		_said = {}
-		_g.delete_save()
-		await _zone11(lvl)
+	for prof in (profiles if not profiles.is_empty() else [_g.data.values_profile]):
+		_g.data.values_profile = str(prof)
+		for lvl in levels:
+			_lvl = str(lvl)
+			_prof = str(prof)
+			_said = {}
+			_g.delete_save()
+			await _zone11(str(lvl))
 	_g.delete_save()
 	print("SMOKE ZONE 11: %s (%d problems)" % ["OK" if _fail.is_empty() else "FAILED", _fail.size()])
 	quit(0 if _fail.is_empty() else 1)
@@ -436,6 +446,9 @@ func _zone11(lvl: String) -> void:
 		await _frames(3)
 		_expect(_g.state.has(Zone11.AT_VALVE) and not m5._done and not m5.card_visible(), "the valve before the call — no mistake")
 		_expect(_heard("DLG-P36-001"), "the valve: DLG-P36-001")
+		var mr: Array = m5.maze_rects()
+		_expect(Rect2(mr[1]).has_area() and not Rect2(mr[0]).intersects(mr[1]) and Rect2(Vector2.ZERO, m5.board.size).encloses(mr[1]),
+			"PASS-05 %s: the valve's picture beside the plan, not over it (QA r1 К-1)" % lvl)
 		await _shot("valve")
 		m5.close()
 		await _frames(3)
@@ -567,7 +580,29 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	var m: Variant = Zone10Puzzles.mistake(_g.data, pz, _lvl) if z10 else Zone11Puzzles.mistake(_g.data, pz, _lvl)
 	if pz == "PZ-PASS-03" and _lvl == "easy":
 		m = null                                    # easy: the light is seen at once — there is no «Зажечь фонарь»
+	if pz == "PZ-DIN-02":
+		var snaps: GDScript = load("res://scripts/ui/zone11_snaps.gd")   # at run time: it needs the Game autoload
+		var cs: Vector2 = snaps.card_size(scr.din_snap_rect())
+		var font := ThemeDB.fallback_font
+		for g in Zone11Puzzles.GUESTS:
+			var nm: String = snaps.guest_name(str(g))
+			var fs: int = snaps.name_size(nm, cs)
+			_expect(fs >= 11 and font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= cs.x - 8,
+				"DIN-02: «%s» whole on its card of the snapshot (%d px, QA r1 С-2)" % [nm, fs])
+	if pz == "PZ-GATE-04":
+		var gr: Array = scr.gate_rects()
+		var gsz: int = scr.gate_text_size()
+		_expect(scr._gate_text_h(gr[2], gsz) <= Rect2(gr[2]).size.y and gsz >= 16,
+			"GATE-04 %s: the sentences and A–D fit the board (size %d, QA r1 К-2)" % [_lvl, gsz])
+		_expect(not Rect2(gr[0]).intersects(gr[2]) and not Rect2(gr[1]).intersects(gr[2]), "GATE-04: the sources beside the text")
+		_expect(Zone2Draw.snapshot_text(_g.data, "SNAP-GATE-TAPE", _lvl, "ru").contains(str(_g.data.values("SNAP-GATE-TAPE", _lvl)["marks_14"][1])),
+			"GATE-04: the tape is drawn with its marks (QA r1 К-2)")
+		var bus: Dictionary = _g.data.values("SNAP-BUS-SCHEDULE", _lvl)
+		var bh := Zone2Draw.text_height(Zone2Draw.snapshot_text(_g.data, "SNAP-BUS-SCHEDULE", _lvl, "ru"), Rect2(gr[1]).size.x - 40, 14)
+		_expect(bh <= Rect2(gr[1]).size.y - 28 and not Array(bus.get("to_gate", [])).is_empty(), "GATE-04: the whole timetable fits its frame")
 	if pz == "PZ-PASS-02":
+		var fr2: Array = scr.fork_rects()
+		_expect(not Rect2(fr2[0]).intersects(fr2[1]), "PASS-02: the fork's frame beside the plan (QA r1 К-1)")
 		_expect(str(scr.frame_picture()).begins_with("cu_pass_fork_first_"), "PASS-02: the first fork's close-up (%s)" % scr.frame_picture())
 	if pz == "PZ-PASS-01":
 		var s0 := str(Zone11Puzzles.pass01_spots(scr._v)[0])
@@ -584,8 +619,8 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 			_expect(scr.beam_shown().is_empty(), "PASS-03 %s: no beam after the mistake (decision 80 п. 3)" % _lvl)
 		if _lvl != "easy" and pz in ["PZ-PASS-04", "PZ-PASS-02", "PZ-GATE-04", "PZ-DIN-02", "PZ-PASS-05"]:
 			_expect(str(scr.input) == str(scr._fresh()), "%s %s: the sheet cleared after the mistake (%s)" % [pz, _lvl, str(scr.input)])
-		if z10 and _lvl == "easy":
-			_expect(not scr.locked(), "%s easy: no pause after a mistake (zone-10 screen, decision 83)" % pz)
+		if _lvl == "easy":
+			_expect(not scr.locked(), "%s easy: no pause after a mistake (decision 89)" % pz)
 		else:
 			_expect(scr.locked(), "%s: the pause after a mistake" % pz)
 		await _wait_unlock(scr)

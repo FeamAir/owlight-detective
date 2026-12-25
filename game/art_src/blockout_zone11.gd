@@ -952,12 +952,13 @@ func _tower_landing() -> void:
 		b.obox(c, Vector3(1.7, 0.1, 0.38), Basis(Vector3.UP, -a), _mat(STONE.darkened(0.3 + 0.04 * (k % 2))))
 	# the passage east, the door at its end
 	var dx := o.x + TOWER_DOOR
-	_slab(o.x + 1.9, dx + 0.3, o.y - 0.2, o.y, o.z - 0.5, o.z + 0.5, STONE.darkened(0.2))
-	_slab(o.x + 1.9, dx + 0.3, o.y, o.y + 3.3, o.z - 0.5 - WT, o.z - 0.5, STONE.darkened(0.45))
-	_slab(o.x + 1.9, dx + 0.3, o.y, o.y + 3.3, o.z + 0.5, o.z + 0.5 + WT, STONE.darkened(0.45))
-	_slab(o.x + 1.9, dx + 0.3, o.y + PH + 0.2, o.y + PH + 0.35, o.z - 0.5 - WT, o.z + 0.5 + WT, DARK)
+	var hw := 0.6                                  # QA r1 Н-2: wide enough that the near wall leaves the door whole
+	_slab(o.x + 1.9, dx + 0.3, o.y - 0.2, o.y, o.z - hw, o.z + hw, STONE.darkened(0.2))
+	_slab(o.x + 1.9, dx + 0.3, o.y, o.y + 3.3, o.z - hw - WT, o.z - hw, STONE.darkened(0.45))
+	_slab(o.x + 1.9, dx + 0.3, o.y, o.y + 3.3, o.z + hw, o.z + hw + WT, STONE.darkened(0.45))
+	_slab(o.x + 1.9, dx + 0.3, o.y + PH + 0.2, o.y + PH + 0.35, o.z - hw - WT, o.z + hw + WT, DARK)
 	_slab(o.x + 1.75, o.x + 1.95, o.y + PH + 0.2, o.y + 3.35, o.z - 1.0, o.z + 1.0, STONE.darkened(0.45))   # over the mouth
-	_slab(dx, dx + 0.3, o.y, o.y + PH + 0.2, o.z - 0.5, o.z + 0.5, STONE.darkened(0.45))     # the wall the door is in
+	_slab(dx, dx + 0.3, o.y, o.y + PH + 0.2, o.z - hw, o.z + hw, STONE.darkened(0.45))       # the wall the door is in
 	var face := dx - 0.08
 	b.box(Vector3(dx - 0.04, o.y + 1.0, o.z), Vector3(0.08, 2.0, 0.9), Color("#5A3E28"))         # the leaf, no gap round it
 	for k in 4:                                                                    # its planks

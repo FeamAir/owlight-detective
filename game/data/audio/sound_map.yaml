@@ -278,6 +278,21 @@ viewpoints:
     surface: tile
     ambience:
       - { file: amb/amb_living_chimney_loop, volume_db: -26 }
+  # зона 12 (slice-12-spec 4.1): заготовки из звуков дома; свои петли башни — звукорежиссёр
+  VP-TOW-LANDING:            # нижняя площадка башни: камень, тяга из ходов, далёкий ход часов наверху
+    surface: tile
+    ambience:
+      - { file: amb/amb_living_chimney_loop, volume_db: -24 }
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -28 }
+  VP-QUIET-1:                # Тихая камера: тишина, редкая капель
+    surface: tile
+    ambience:
+      - { file: amb/amb_drip_barrel_loop, volume_db: -28 }
+  VP-MECH-1:                 # комната механизма: ход часового механизма рядом, ветер в жалюзи колокольни
+    surface: wood
+    ambience:
+      - { file: amb/amb_hall_clock_big_loop, volume_db: -6 }
+      - { file: amb/amb_wind_light_loop, volume_db: -18 }
   VP-CONS-1:                 # оранжерея: влажно, капель, ветер за стеклом
     surface: tile
     ambience:

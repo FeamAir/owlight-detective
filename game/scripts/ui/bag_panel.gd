@@ -43,7 +43,7 @@ func _fill() -> void:
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(128, 128)
 		b.focus_mode = Control.FOCUS_NONE
-		b.icon = Game.data.texture("items", Game.data.item(id).get("inspect", {}).get("asset", ""))
+		b.icon = Game.data.item_texture(str(id))
 		b.expand_icon = true
 		b.toggle_mode = true
 		b.button_pressed = id == _selected

@@ -57,6 +57,22 @@ assets/cu/*.jpg*
 !assets/cu/cu_pass_periscope.jpg*
 !assets/cu/cu_pass_marks.jpg*
 !assets/cu/cu_pass_plan.jpg*
+# zone 12 blockout outputs, NOT painted yet (slice-12 v0.2) — art_src/blockout_zone12.gd; same rule as zone 5.
+!assets/pano/pan_tow_landing.jpg*
+!assets/pano/pan_quiet_1.jpg*
+!assets/pano/pan_mech_1.jpg*
+!assets/cu/cu_quiet_door.jpg*
+!assets/cu/cu_quiet_door_open.jpg*
+!assets/cu/cu_quiet_wall.jpg*
+!assets/cu/cu_quiet_bowl.jpg*
+!assets/cu/cu_mech_frame.jpg*
+!assets/cu/cu_mech_highlever.jpg*
+!assets/cu/cu_mech_setdial.jpg*
+!assets/cu/cu_mech_setdial_back.jpg*
+!assets/cu/cu_mech_panel.jpg*
+!assets/cu/cu_mech_keys.jpg*
+!assets/cu/cu_tow_grate_p39.jpg*
+!assets/cu/cu_tower_tambour.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand
@@ -83,6 +99,8 @@ keyed data/world/people_sprites.yaml assets/people/{}.png sprites.image
 !assets/people/ida_room@VP-IDA-1.png*
 !assets/people/martha_gal_bell@VP-GAL-1.png*
 
+# zone 12 figure, blockout sprite (art_src/blockout_zone12.gd); same rule
+!assets/people/tarn_quiet@VP-QUIET-1.png*
 # «Живая картинка»: effect masks fitted to the painted panoramas, and their numbers
 frozen assets/pano_fx/*
 data/world/pano_fx.yaml

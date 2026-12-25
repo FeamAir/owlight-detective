@@ -75,6 +75,9 @@ items:
   - { id: IT-NURSERY-KEY, name_key: item.nursery_key, desc_key: item.nursery_key.desc,
       inspect: { asset: item_nursery_key, sides: 2 }, consumed_by: [GT-P28] }      # MUS-03 → П28: остаётся в двери детской
   # --- зона 9 (slice-09-spec v0.2, 8.1). Иконки — каркас зоны 9 (программист 2); до рендера — предупреждение data_build
+  # --- зона 12 (slice-12-spec 6.2, 8.1): перстень Тарна «Сова в круге» — для OBS-05 (зона 13); иконка — каркас зоны 12
+  - { id: IT-SIGNET, name_key: item.signet, desc_key: item.signet.desc, inspect: { asset: item_signet, sides: 2 },
+      removable: false }
   - { id: IT-LANTERN, name_key: item.lantern, desc_key: item.lantern.desc,
       inspect: { asset: item_lantern, sides: 2 } }                                  # Ида (EV-LANTERN) → детская; акт V
   - { id: IT-FEATHER-5, name_key: item.feather5, desc_key: item.feather5.desc, inspect: { asset: item_feather5, sides: 2 },
@@ -84,5 +87,6 @@ items:
       inspect: { asset: item_cellar_key, sides: 2 } }                              # Марта (утренняя сцена) → П24, не тратится
   - { id: IT-FLOUR, name_key: item.flour, desc_key: item.flour.desc, inspect: { asset: item_flour, sides: 1 },
       consumed_by: [PZ-CEL-01] }                      # горсть из мешка в кладовой; новая — касанием кладовой (3.3)
-  - { id: IT-FEATHER-6, name_key: item.feather6, desc_key: item.feather6.desc, inspect: { asset: item_feather6, sides: 2 },
+  - { id: IT-FEATHER-6, name_key: item.feather6, desc_key: item.feather6.desc, desc_key_by_level: { hard: item.feather6.desc2.hard },
+      inspect: { asset: item_feather6, sides: 2, asset_by_level: { hard: item_feather6_hard } },   # С: знак затёрт (решение 88)
       removable: false }                              # F6, слот «Совиный путь» (BOIL-01)

@@ -95,7 +95,8 @@ clues:                                   # карточки «Улики», те
   - { id: CL-BOILER-WARM,  text: card.cl_boiler_warm,  source: HS-BOIL-FIREBOX }
   - { id: CL-STEAM-ROUTE,  text: card.cl_steam_route,  source: PZ-BOIL-03 }
   - { id: CL-STEAM-SET,    text: card.cl_steam_set,    source: PZ-BOIL-02 }
-  - { id: CL-PATH-F6,      text: card.cl_path_f6,      source: PZ-BOIL-01 }
+  - { id: CL-PATH-F6,      text: card.cl_path_f6,      source: PZ-BOIL-01,     # С: знак затёрт (spec 13 19.4, решение 88)
+      text_by_level_keys: { easy: card.cl_path_f6, normal: card.cl_path_f6, hard: card.cl_path_f6.hard } }
   - { id: CL-FELIX-PLAN,   text: card.cl_felix_plan,   source: PZ-BOIL-04 }
   - { id: CL-DRAFT,        text: card.cl_draft,        source: PZ-CEL-01 }
   - { id: CL-JULIAN-SHELF, text: card.cl_julian_shelf, source: PZ-BIL-03, evidence_no: 10 }
@@ -108,6 +109,14 @@ clues:                                   # карточки «Улики», те
   - { id: CL-FORK-ROUTE,   text: card.cl_fork_route,   source: PZ-PASS-02 }        # Ф-V-2 (или CL-FELIX-PLAN)
   - { id: CL-FELIX-STAYED, text: card.cl_felix_stayed, source: PZ-GATE-04 }        # LL-5
   - { id: CL-DIN-1945,     text: card.cl_din_1945,     source: PZ-DIN-02 }         # LL-6
+  # --- зона 12 (slice-12-spec v0.2, 8.1; тексты 7.1). {lock_steps} — список «замка» по языку (Zone12.lock_steps)
+  - { id: CL-BELL-HOUR,    text: card.cl_bell_hour,    source: EV-TARN-FOUND }     # DLG-QUIET-014
+  - { id: CL-TARN-ASK,     text: card.cl_tarn_ask,     source: EV-TARN-FOUND }     # DLG-QUIET-017
+  - { id: CL-LOCK-MODE,    text: card.cl_lock_mode,    source: PZ-QUIET-02 }
+  - { id: CL-MECH-RUN,     text: card.cl_mech_run,     source: PZ-MECH-01 }
+  - { id: CL-MODE-LEVER,   text: card.cl_mode_lever,   source: PZ-MECH-02 }
+  - { id: CL-BELLS-ARMED,  text: card.cl_bells_armed,  source: PZ-MECH-04 }
+  - { id: CL-LOCK-SET,     text: card.cl_lock_set,     source: PZ-MECH-03 }        # зона 13: ловушка (G1, G2)
 
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
@@ -294,7 +303,8 @@ codes:                                   # авто только на Л (кар
   - { id: CODE-HALL-MELODY,     from: values.PZ-HALL-01.melody, kind: melody, title: code.melody }
   - { id: CODE-METER,           from: values.DOC-MARTHA-LEDGER.meter, kind: text, title: code.meter }
 questions:
-  - { id: Q-OWL,       text: q.owl,       levels: [easy, normal], easy_mark: may_be_useful }
+  - { id: Q-OWL,       text: q.owl,       levels: [easy, normal], easy_mark: may_be_useful,
+      closes_on: gate.GT-P37, notes: [ { text: q.owl.closed, when: gate.GT-P37 } ] }    # зона 12 (6.2): QUIET-01
   - { id: Q-STUDY,     text: q.study,     levels: [easy, normal, hard], kind: locked, closes_on: has.IT-STUDY-KEY }
   - { id: Q-GATE-2310, text: q.gate_2310, levels: [easy, normal], easy_mark: may_be_useful }
   - { id: Q-TOWER,     text: q.tower,     levels: [easy, normal, hard], kind: locked }
@@ -526,13 +536,25 @@ goals:
   - { id: G-49, text: goal.g49, opens_on: ev.EV-HALD-CALL, closes_on: ev.EV-ZONE11-END, main: true, toast_priority: 1,
       final: true, text_when: [ { when: ev.EV-HALD-CALL, levels: [easy, normal], text: goal.g49.where } ],
       text_hard: goal.g49.hard }
+  # --- зона 12 (slice-12-spec v0.2, 11.1; тексты 9): G-50 — до двери камеры, G-51 — после сцены Тарна до «замка»,
+  #   G-52 — после «замка» до решётки П39
+  - { id: G-50, text: goal.g50, opens_on: ev.EV-ZONE12-ENTER, closes_on: gate.GT-P37, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-ZONE12-ENTER, levels: [easy, normal], text: goal.g50.where } ], text_hard: goal.g50.hard }
+  - { id: G-51, text: goal.g51, opens_on: ev.EV-TARN-FOUND, closes_on: solved.PZ-MECH-03, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-TARN-FOUND, levels: [easy, normal], text: goal.g51.where } ], text_hard: goal.g51.hard }
+  - { id: G-52, text: goal.g52, opens_on: solved.PZ-MECH-03, closes_on: gate.GT-P39, main: true, toast_priority: 1,
+      final: true, text_when: [ { when: solved.PZ-MECH-03, levels: [easy, normal], text: goal.g52.where } ],
+      text_hard: goal.g52.hard }
 
 people:                                  # engine: карточки «Дело» → люди
   # engine: зона 2 — fact_keys: факты-строки (strings fact.*) «Люди», когда прозвучала реплика (spec 7.2, T6)
   - { id: TARN,     name_key: speaker.TARN,     facts: [DLG-INTRO-001, DLG-GATEM-060],
       fact_keys: [ { key: fact.tarn.dinner, when: line.DLG-KIT-040 }, { key: fact.tarn.coat, when: line.DLG-KIT-051 },
                    { key: fact.tarn.seating, when: line.DLG-KIT-071 },
-                   { key: fact.tarn.garden, when: has_doc.DOC-GARDEN-BOOK } ] }                  # зона 4
+                   { key: fact.tarn.garden, when: has_doc.DOC-GARDEN-BOOK },                    # зона 4
+                   { key: fact.tarn.found, when: ev.EV-TARN-FOUND },                            # зона 12 (8.1)
+                   { key: fact.tarn.fed, when: line.DLG-TARN12-002 },
+                   { key: fact.tarn.signet, when: line.DLG-QUIET-012 } ] }
   - { id: MARTHA,   name_key: speaker.MARTHA,   facts: [DLG-GATEM-010, DLG-GATEM-021, DLG-INTRO-007, DLG-INTRO-009,
                                                         DLG-INTRO-011, DLG-INTRO-015, DLG-INTRO-016, DLG-GATEM-040,
                                                         DLG-GATEM-050, DLG-PORCH-020, DLG-PORCH-031],
@@ -663,6 +685,9 @@ margin_notes:
   # зона 11 (slice-11-texts 7.1): после тайника и после «Ужина четырнадцатого»
   - { text: nb.margin.cache,     when: solved.PZ-PASS-04 }
   - { text: nb.margin.supper,    when: solved.PZ-DIN-02 }
+  # зона 12 (slice-12-texts 7.1): после сцены Тарна и после боя колоколов
+  - { text: nb.margin.quiet,     when: ev.EV-TARN-FOUND }
+  - { text: nb.margin.bells,     when: ev.EV-BELLS }
 # engine: «Что доказывает» of a clue card appears only after the player's own deduction (the puzzle / the board).
 clue_proves_after:
   CL-COAT-DRY: chapter.case01

@@ -44,7 +44,13 @@ static func seat_pos(r: Rect2, seat: String) -> Vector2:
 	var table := table_rect(r)
 	var i := int(seat.substr(1)) - 1
 	var x := table.position.x + table.size.x * (0.2 + 0.3 * i)
-	return Vector2(x, table.position.y - 34.0 if seat.begins_with("N") else table.end.y + 34.0)
+	var off := card_size(r).y * 0.5 + 6.0
+	return Vector2(x, table.position.y - off if seat.begins_with("N") else table.end.y + off)
+
+
+## A place card's size in r: as before on a big plan, smaller on the small snapshot (QA r1 С-2: cards overlapped).
+static func card_size(r: Rect2) -> Vector2:
+	return Vector2(minf(124.0, table_rect(r).size.x * 0.28), minf(36.0, r.size.y * 0.15))
 
 
 static func table_rect(r: Rect2) -> Rect2:
@@ -60,14 +66,16 @@ static func seating(ci: CanvasItem, v: Dictionary, r: Rect2, names: Dictionary =
 	ci.draw_rect(table, CLOTH)
 	ci.draw_rect(table, WOOD, false, 3.0)
 	var seats: Dictionary = names if not names.is_empty() else Zone11Puzzles.din02_seats(v)
+	var cs := card_size(r)
 	for k in Zone11Puzzles.SEATS:
 		var c := seat_pos(r, k)
-		var card := Rect2(c - Vector2(62, 18), Vector2(124, 36))
+		var card := Rect2(c - cs * 0.5, cs)
 		ci.draw_rect(card, CARD)
 		ci.draw_rect(card, INK, false, 1.5)
 		var g := str(seats.get(k, ""))
 		var txt := guest_name(g) if g != "" else "…"
-		ci.draw_string(font, card.position + Vector2(6, 25), txt, HORIZONTAL_ALIGNMENT_CENTER, card.size.x - 12, 18, INK)
+		var fs := name_size(txt, cs)
+		ci.draw_string(font, Vector2(card.position.x + 4, c.y + fs * 0.36), txt, HORIZONTAL_ALIGNMENT_CENTER, card.size.x - 8, fs, INK)
 	# the doors: the hall (east), the pantry (south, x −7.5) and the billiard room (south, x −12.4 — further west)
 	var doors := [["pz.din02.door.billiard", Vector2(0.18, 1.0)], ["pz.din02.door.pantry", Vector2(0.55, 1.0)],
 		["pz.din02.door.hall", Vector2(1.0, 0.5)]]
@@ -76,10 +84,20 @@ static func seating(ci: CanvasItem, v: Dictionary, r: Rect2, names: Dictionary =
 		var p := r.position + Vector2(r.size.x * at.x, r.size.y * at.y)
 		if at.y >= 1.0:
 			ci.draw_rect(Rect2(p - Vector2(40, 8), Vector2(80, 8)), WOOD)
-			ci.draw_string(font, p + Vector2(-60, -14), Game.t(str(d[0])), HORIZONTAL_ALIGNMENT_CENTER, 120, 14, INK)
+			ci.draw_string(font, p + Vector2(-60, -12), Game.t(str(d[0])), HORIZONTAL_ALIGNMENT_CENTER, 120, 14, INK)
 		else:
 			ci.draw_rect(Rect2(p - Vector2(8, 40), Vector2(8, 80)), WOOD)
-			ci.draw_string(font, p + Vector2(-130, 5), Game.t(str(d[0])), HORIZONTAL_ALIGNMENT_RIGHT, 116, 14, INK)
+			# above the door, against the wall — clear of the table's end on the small snapshot (QA r1 С-2)
+			ci.draw_string(font, p + Vector2(-130, -46), Game.t(str(d[0])), HORIZONTAL_ALIGNMENT_RIGHT, 122, 14, INK)
+
+
+## The size of a name that fits its card whole (from 18 down to 10).
+static func name_size(txt: String, cs: Vector2) -> int:
+	var font := ThemeDB.fallback_font
+	var fs := mini(18, int(cs.y * 0.62))
+	while fs > 10 and font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > cs.x - 8:
+		fs -= 1
+	return fs
 
 
 # ------------------------------------------------------------ the plan of the maze (6.4, 6.9)
@@ -123,7 +141,7 @@ static func plan(ci: CanvasItem, v: Dictionary, r: Rect2, hidden_shown: bool, pa
 		ci.draw_line(plan_pos(v, r, path[i - 1]), plan_pos(v, r, path[i]), LAMP, maxf(c * 0.18, 3.0))
 	if not labels:
 		return
-	var tags := {"E": "↑", "V": "⊗", "H": "?", "P": "▲"}
+	var tags := {"E": "↓", "V": "⊗", "H": "?", "P": "▲"}      # QA r1 Н-1: from the entry one goes south (6.4)
 	for ch in tags:
 		for p in mz["marks"].get(ch, []):
 			if past.has(p):

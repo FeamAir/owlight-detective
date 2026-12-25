@@ -266,7 +266,7 @@ func _bag() -> void:
 		var v := VBoxContainer.new()
 		v.custom_minimum_size = Vector2(170, 150)
 		var tr := TextureRect.new()
-		tr.texture = Game.data.texture("items", str(d.get("inspect", {}).get("asset", "")))
+		tr.texture = Game.data.item_texture(str(it))
 		tr.custom_minimum_size = Vector2(96, 96)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
