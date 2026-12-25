@@ -228,6 +228,7 @@ func build() -> void:
 	preload("res://art_src/blockout_zone10.gd").new(self).build_house()   # zone 10 (slice-10 v0.3): own file
 	preload("res://art_src/blockout_zone11.gd").new(self).build_house()   # zone 11 (slice-11 v0.2): own file
 	preload("res://art_src/blockout_zone12.gd").new(self).build_house()   # zone 12 (slice-12 v0.2): own file
+	preload("res://art_src/blockout_zone13.gd").new(self).build_house()   # zone 13 (slice-13 v0.4): own file
 	_house_people()
 	_workshop_photo()
 	_icon_models()

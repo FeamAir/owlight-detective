@@ -51,6 +51,14 @@ assets/cu/*.jpg*
 !assets/cu/cu_mech_keys.jpg*
 !assets/cu/cu_tow_grate_p39.jpg*
 !assets/cu/cu_tower_tambour.jpg*
+# zone 13 blockout outputs, NOT painted yet (slice-13 v0.4) — art_src/blockout_zone13.gd; same rule as zone 5.
+!assets/pano/pan_obs_1.jpg*
+!assets/cu/cu_obs_eyepiece.jpg*
+!assets/cu/cu_obs_scope.jpg*
+!assets/cu/cu_obs_table.jpg*
+!assets/cu/cu_obs_globe_pins.jpg*
+!assets/cu/cu_obs_desk.jpg*
+!assets/cu/cu_obs_hatch.jpg*
 keyed data/world/cu_zones.yaml assets/cu/{}.jpg
 
 # item layers (painted / re-lit over the paintings, gate_wallclock_* hand-made) and where they stand

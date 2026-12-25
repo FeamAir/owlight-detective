@@ -30,7 +30,7 @@ cu_bil_p34:
   size: [1600, 720]
   zones:
     pass1_flight: {x: 0.0, y: 0.0, w: 1.0, h: 1.0}
-    pass1_latch_pull: {x: 0.1606, y: 0.3181, w: 0.0688, h: 0.0694, small: true}
+    pass1_latch_pull: {x: 0.0, y: 0.3181, w: 0.2294, h: 0.2389}
     pass1_p34: {x: 0.0694, y: 0.0, w: 0.5988, h: 1.0}
 cu_bil_rack:
   size: [1600, 720]
@@ -283,33 +283,6 @@ cu_hall_phone:
     clock_case: {x: 0.0, y: 0.0, w: 0.1575, h: 1.0}
     clock_dial: {x: 0.0, y: 0.0, w: 0.0344, h: 0.2514, small: true}
     phone: {x: 0.6319, y: 0.4319, w: 0.1212, h: 0.3431}
-cu_ida_bedside:
-  size: [1600, 720]
-  zones:
-    ida_notebook: {x: 0.4375, y: 0.5181, w: 0.1313, h: 0.1528}
-    ida_photo: {x: 0.5063, y: 0.3514, w: 0.0856, h: 0.1653}
-cu_ida_chest:
-  size: [1600, 720]
-  zones:
-    gear_tray: {x: 0.3806, y: 0.4194, w: 0.1913, h: 0.2194}
-    inventory_cards: {x: 0.6288, y: 0.4847, w: 0.1025, h: 0.0819, small: true}
-    tray_tag: {x: 0.5188, y: 0.6111, w: 0.0306, h: 0.0556, small: true}
-cu_ida_desk:
-  size: [1600, 720]
-  zones:
-    catalog: {x: 0.2844, y: 0.4028, w: 0.2063, h: 0.3681}
-    catalog_cover: {x: 0.5656, y: 0.3549, w: 0.0864, h: 0.1583}
-    summary_table: {x: 0.4744, y: 0.4333, w: 0.1512, h: 0.2125}
-cu_ida_sewing:
-  size: [1600, 720]
-  zones:
-    sewing_box: {x: 0.41, y: 0.1875, w: 0.18, h: 0.475}
-cu_ida_table:
-  size: [1600, 720]
-  zones:
-    catalog: {x: 0.0, y: 0.0, w: 0.2406, h: 0.6444}
-    catalog_cover: {x: 0.6919, y: 0.0, w: 0.3081, h: 0.5514}
-    summary_table: {x: 0.2462, y: 0.1167, w: 0.4919, h: 0.8361}
 cu_jul_case:
   size: [1600, 720]
   zones:
@@ -332,6 +305,16 @@ cu_kit_bellboard:
     bell_board: {x: 0.2381, y: 0.1, w: 0.5238, h: 0.6681}
     bell_flag_dropped: {x: 0.5262, y: 0.3514, w: 0.0688, h: 0.1167, small: true}
     pantry_door: {x: 0.3287, y: 0.8819, w: 0.3425, h: 0.1181, small: true}
+cu_kit_laundry:
+  size: [1600, 720]
+  zones:
+    drawer: {x: 0.8156, y: 0.2556, w: 0.1844, h: 0.1208, small: true}
+    kit_laundry: {x: 0.3181, y: 0.2236, w: 0.2169, h: 0.4333}
+    kit_laundry_list: {x: 0.5056, y: 0.4333, w: 0.0744, h: 0.1389}
+    marta_book: {x: 0.6088, y: 0.3306, w: 0.2306, h: 0.2972}
+    marta_purse: {x: 0.8781, y: 0.2833, w: 0.0638, h: 0.0639, small: true}
+    pantry_door: {x: 0.0, y: 0.0347, w: 0.0938, h: 0.4944}
+    receipts: {x: 0.9563, y: 0.6097, w: 0.0437, h: 0.125, small: true}
 cu_kit_ledger:
   size: [1600, 720]
   zones:
@@ -544,6 +527,12 @@ cu_study_blotter:
     tile_sketch: {x: 0.5169, y: 0.1556, w: 0.2013, h: 0.1292, small: true}
     IT-HAND-MIRROR: {x: 0.0, y: 0.2931, w: 0.0275, h: 0.4069, layer: IT-HAND-MIRROR_at_desk_at_cu_study_blotter, small: true}
     hand_mirror: {x: 0.0, y: 0.2931, w: 0.0275, h: 0.4069, layer: IT-HAND-MIRROR_at_desk_at_cu_study_blotter, small: true}
+cu_study_bookcase:
+  size: [1600, 720]
+  zones: {}
+cu_study_bookcase_open:
+  size: [1600, 720]
+  zones: {}
 cu_study_cup:
   size: [1600, 720]
   zones:
@@ -615,11 +604,6 @@ cu_work_bench:
     work_gnomon: {x: 0.52, y: 0.2667, w: 0.0712, h: 0.0431, small: true}
     work_vice: {x: 0.0362, y: 0.0583, w: 0.1025, h: 0.1444}
     work_vice_key: {x: 0.0669, y: 0.0, w: 0.0281, h: 0.0625, small: true}
-cu_work_cabinet:
-  size: [1600, 720]
-  zones:
-    work_automaton: {x: 0.0, y: 0.1611, w: 0.1406, h: 0.8389}
-    work_cabinet: {x: 0.2169, y: 0.0, w: 0.5663, h: 1.0}
 cu_work_cipher:
   size: [1600, 720]
   zones:
@@ -638,10 +622,6 @@ cu_work_drive:
   zones:
     work_drive: {x: 0.2844, y: 0.0264, w: 0.4313, h: 0.6597}
     work_pen: {x: 0.3881, y: 0.7861, w: 0.2238, h: 0.0528, small: true}
-cu_work_lighttable:
-  size: [1600, 720]
-  zones:
-    work_lighttable: {x: 0.0881, y: 0.1403, w: 0.8237, h: 0.8597}
 cu_work_vice:
   size: [1600, 720]
   zones:
@@ -701,19 +681,39 @@ photo_workshop_orig:
     window_reflection: {x: 0.0494, y: 0.2642, w: 0.1919, h: 0.2392}
     worker: {x: 0.2137, y: 0.3542, w: 0.17, h: 0.5508}
     worker_shadow_left: {x: 0.1831, y: 0.87, w: 0.2188, h: 0.0775, small: true}
-cu_kit_laundry:
+cu_ida_bedside:
   size: [1600, 720]
   zones:
-    drawer: {x: 0.8156, y: 0.2556, w: 0.1844, h: 0.1208, small: true}
-    kit_laundry: {x: 0.3181, y: 0.2236, w: 0.2169, h: 0.4333}
-    kit_laundry_list: {x: 0.5056, y: 0.4333, w: 0.0744, h: 0.1389}
-    marta_book: {x: 0.6088, y: 0.3306, w: 0.2306, h: 0.2972}
-    marta_purse: {x: 0.8781, y: 0.2833, w: 0.0638, h: 0.0639, small: true}
-    pantry_door: {x: 0.0, y: 0.0347, w: 0.0938, h: 0.4944}
-    receipts: {x: 0.9563, y: 0.6097, w: 0.0437, h: 0.125, small: true}
-cu_study_bookcase:
+    ida_notebook: {x: 0.4375, y: 0.5181, w: 0.1313, h: 0.1528}
+    ida_photo: {x: 0.5063, y: 0.3514, w: 0.0856, h: 0.1653}
+cu_ida_chest:
   size: [1600, 720]
-  zones: {}
-cu_study_bookcase_open:
+  zones:
+    gear_tray: {x: 0.3806, y: 0.4194, w: 0.1913, h: 0.2194}
+    inventory_cards: {x: 0.6288, y: 0.4847, w: 0.1025, h: 0.0819, small: true}
+    tray_tag: {x: 0.5188, y: 0.6111, w: 0.0306, h: 0.0556, small: true}
+cu_ida_desk:
   size: [1600, 720]
-  zones: {}
+  zones:
+    catalog: {x: 0.2844, y: 0.4028, w: 0.2063, h: 0.3681}
+    catalog_cover: {x: 0.5656, y: 0.3549, w: 0.0864, h: 0.1583}
+    summary_table: {x: 0.4744, y: 0.4333, w: 0.1512, h: 0.2125}
+cu_ida_sewing:
+  size: [1600, 720]
+  zones:
+    sewing_box: {x: 0.41, y: 0.1875, w: 0.18, h: 0.475}
+cu_ida_table:
+  size: [1600, 720]
+  zones:
+    catalog: {x: 0.0, y: 0.0, w: 0.2406, h: 0.6444}
+    catalog_cover: {x: 0.6919, y: 0.0, w: 0.3081, h: 0.5514}
+    summary_table: {x: 0.2462, y: 0.1167, w: 0.4919, h: 0.8361}
+cu_work_cabinet:
+  size: [1600, 720]
+  zones:
+    work_automaton: {x: 0.0, y: 0.1611, w: 0.1406, h: 0.8389}
+    work_cabinet: {x: 0.2169, y: 0.0, w: 0.5663, h: 1.0}
+cu_work_lighttable:
+  size: [1600, 720]
+  zones:
+    work_lighttable: {x: 0.0881, y: 0.1403, w: 0.8237, h: 0.8597}

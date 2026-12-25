@@ -883,7 +883,8 @@ def check_pano_anchors(d: dict, rep: Report) -> dict:
                                                               or zone9_data.exit_awaiting_render(d, vid, ex["to"])
                                                               or zone10_data.exit_awaiting_render(d, vid, ex["to"])
                                                               or zone11_data.exit_awaiting_render(d, vid, ex["to"])
-                                                              or zone12_data.exit_awaiting_render(d, vid, ex["to"])):
+                                                              or zone12_data.exit_awaiting_render(d, vid, ex["to"])
+                                                              or zone13_data.exit_awaiting_render(d, vid, ex["to"])):
                 rep.warn(f"viewpoint {vid} exit → {ex['to']}: no anchor yet — zone 7–10, waiting for the blockout render")
                 check_string(d, rep, ex.get("label_key"), f"viewpoint {vid} exit → {ex['to']}")
                 continue

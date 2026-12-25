@@ -290,7 +290,7 @@ viewpoints:
     interior: true
     first_entry_line: DLG-IDAR-001
     exits:
-      - { to: VP-GAL-1, yaw: 246, pitch: -24, icon: door, label_key: exit.to_gallery, bend: true }
+      - { to: VP-GAL-1, yaw: 245.7, pitch: -24.2, icon: door, label_key: exit.to_gallery, bend: true }
     hotspots: [HS-IDA-WINDOW, HS-IDA-BEDSIDE, HS-IDA-DESK, HS-IDA-CHEST, HS-IDA-SEWING]
   - id: VP-CONS-1
     location: LOC-CONS
@@ -331,15 +331,15 @@ viewpoints:
     exits:
       - { to: VP-GARD-1, yaw: 180, pitch: -24.5, icon: outdoor, label_key: exit.back_to_gate }
       # zone 5 (spec 4.3): the chapel door after CHAP-01 (GT-P09); before it the door is the close-up of the lock
-      - { to: VP-CHAP-1, yaw: 0, pitch: -8.0, icon: door, label_key: exit.to_chapel, gate: GT-P09,
+      - { to: VP-CHAP-1, yaw: 0, pitch: -8, icon: door, label_key: exit.to_chapel, gate: GT-P09,
           only_if: { flag: gate.GT-P09 } }
     hotspots: [HS-MAZE-DIAL, HS-MAZE-STATUES, HS-MAZE-CHAPEL]
     # zone 5 (spec 6.5): the medallions of the pedestals — signs of the values (index 0–3 = N, E, S, W), by day only
     overlays:
       - { id: maze_medal_n, kind: sign, yaw: 16.9, pitch: -7.1, size_deg: 2.1, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 0 } }
-      - { id: maze_medal_e, kind: sign, yaw: 79.0, pitch: -8.7, size_deg: 2.6, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 1 } }
-      - { id: maze_medal_s, kind: sign, yaw: 204.3, pitch: -9.9, size_deg: 3.0, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 2 } }
-      - { id: maze_medal_w, kind: sign, yaw: 281.0, pitch: -8.7, size_deg: 2.6, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 3 } }
+      - { id: maze_medal_e, kind: sign, yaw: 79, pitch: -8.7, size_deg: 2.6, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 1 } }
+      - { id: maze_medal_s, kind: sign, yaw: 204.3, pitch: -9.9, size_deg: 3, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 2 } }
+      - { id: maze_medal_w, kind: sign, yaw: 281, pitch: -8.7, size_deg: 2.6, only_if: ev.EV-ZONE5-ENTER, sign: { from: PZ-MAZE-02.pedestals, index: 3 } }
   # ---------------------------------------------------------------- зона 5 (slice-05-spec v0.5, 4.2–4.3, 5.1–5.4)
   # Утро дня 2: мастерская (двор + внутри) и часовня — новые точки; сад и центр лабиринта — дневные двойники.
   - id: VP-WORK-0
@@ -384,10 +384,10 @@ viewpoints:
     overlays:
       - { id: chap_slab_1, kind: sign, yaw: 326.9, pitch: -15.7, size_deg: 7.2, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 0 } }
       - { id: chap_slab_2, kind: sign, yaw: 331.7, pitch: -18.3, size_deg: 8.4, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 1 } }
-      - { id: chap_slab_3, kind: sign, yaw: 340.2, pitch: -21.0, size_deg: 9.5, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 2 } }
+      - { id: chap_slab_3, kind: sign, yaw: 340.2, pitch: -21, size_deg: 9.5, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 2 } }
       - { id: chap_slab_4, kind: sign, yaw: 352.8, pitch: -22.9, size_deg: 10.4, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 3 } }
       - { id: chap_slab_5, kind: sign, yaw: 7.2, pitch: -22.9, size_deg: 10.4, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 4 } }
-      - { id: chap_slab_6, kind: sign, yaw: 19.8, pitch: -21.0, size_deg: 9.5, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 5 } }
+      - { id: chap_slab_6, kind: sign, yaw: 19.8, pitch: -21, size_deg: 9.5, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 5 } }
       - { id: chap_slab_7, kind: sign, yaw: 28.3, pitch: -18.3, size_deg: 8.4, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 6 } }
       - { id: chap_slab_8, kind: sign, yaw: 33.1, pitch: -15.7, size_deg: 7.2, scale: 0.3, sign: { from: PZ-CHAP-02.slabs, index: 7 } }
   # ---------------------------------------------------------------- зона 7 (slice-07-spec v0.2, 4.1–4.3, 5.1–5.2)
@@ -557,8 +557,9 @@ viewpoints:
       - { to: VP-TOW-LANDING, yaw: 267.5, pitch: -9.9, icon: stairs, label_key: exit.tower_down, bend: true }
     hotspots: [HS-MECH-PANEL, HS-MECH-FRAME, HS-MECH-SETDIAL, HS-MECH-KEYS, HS-MECH-HIGHLEVER, HS-MECH-GRATE]
   # zone 13 (slice-13-spec 4.1–4.3, 5.1): the observatory — one point, VP-OBS-1 by the south slope, the hatch of П39 in
-  #   the south-west. Placeholder until the blockout of the tower top (it waits for programmer 5's zone 12, coordinator
-  #   25.12): the hotspots stand at the spec's azimuths (5.1); no exits — down only after EV-FELIX-RUNS, in the scene.
+  #   the south-west (blockout art_src/blockout_zone13.gd). The way in: HS-MECH-GRATE after «Подняться» (slice-12-spec
+  #   v0.2 п. 6). The way down (4.3) shows only after EV-FELIX-RUNS — the scene goes on by itself then; before it the
+  #   hatch answers DLG-OBS-001.
   - id: VP-OBS-1
     location: LOC-OBS
     panorama: pan_obs_1
@@ -566,5 +567,6 @@ viewpoints:
     entry_yaw: 0
     interior: true
     light: lantern
-    exits: []
+    exits:
+      - { to: VP-MECH-1, yaw: 278.7, pitch: -18.9, icon: stairs, label_key: exit.obs_down, bend: true, only_if: { flag: ev.EV-FELIX-RUNS } }
     hotspots: [HS-OBS-EYEPIECE, HS-OBS-SCOPE, HS-OBS-TABLE, HS-OBS-GLOBE, HS-OBS-DESK, HS-OBS-HATCH]

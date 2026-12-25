@@ -1273,12 +1273,12 @@ hotspots:
     on_first: { line: DLG-WORK-040, line_if: { when: solved.PZ-MAZE-02, line: DLG-WORK-041 } }
   - id: HS-WORK-CARDS
     vp: VP-WORK-1
-    pos: { yaw: 108.7, pitch: -1.1, size_deg: 14.0 }
+    pos: { yaw: 108.7, pitch: -1.1, size_deg: 14 }
     action: { kind: line, line: DLG-WORK-045 }
     on_first: { give: [CL-CARD-SLOT] }
   - id: HS-WORK-CIPHER
     vp: VP-WORK-1
-    pos: { yaw: 141.6, pitch: -11.1, size_deg: 22.0 }
+    pos: { yaw: 141.6, pitch: -11.1, size_deg: 22 }
     action:
       kind: closeup
       asset: cu_work_cipher
@@ -1316,7 +1316,7 @@ hotspots:
         puzzle_arg: S3
   - id: HS-WORK-DRIVE
     vp: VP-WORK-1
-    pos: { yaw: 278.4, pitch: -1.0, size_deg: 16.0 }
+    pos: { yaw: 278.4, pitch: -1, size_deg: 16 }
     action:
       kind: closeup
       asset: cu_work_drive
@@ -1344,7 +1344,7 @@ hotspots:
     on_first: { line: DLG-WORK-080, set: [seen.drawing_pen], autosnap: { all: SNAP-WORK-DRIVE } }
   - id: HS-WORK-AUTOMATON
     vp: VP-WORK-1
-    pos: { yaw: 323.8, pitch: -8.0, size_deg: 19.8 }
+    pos: { yaw: 323.8, pitch: -8, size_deg: 19.8 }
     action:
       kind: closeup
       asset: cu_work_automaton
@@ -1363,7 +1363,7 @@ hotspots:
   # --- часовня (5.4)
   - id: HS-CHAP-ALTAR
     vp: VP-CHAP-1
-    pos: { yaw: 0.0, pitch: -6.7, size_deg: 16.7 }
+    pos: { yaw: 0, pitch: -6.7, size_deg: 16.7 }
     action:
       kind: closeup
       asset: cu_chap_altar_glass
@@ -1385,12 +1385,12 @@ hotspots:
     on_first: { line: DLG-CHAP-011 }
   - id: HS-CHAP-GLASS
     vp: VP-CHAP-1
-    pos: { yaw: 0.0, pitch: 13.4, size_deg: 13.7 }
+    pos: { yaw: 0, pitch: 13.4, size_deg: 13.7 }
     action: { kind: closeup, asset: cu_chap_glass }
     on_first: { line: DLG-CHAP-010, autosnap: { all: SNAP-CHAP-GLASS } }
   - id: HS-CHAP-SLABS
     vp: VP-CHAP-1
-    pos: { yaw: 0.0, pitch: -20.7, size_deg: 37.8 }
+    pos: { yaw: 0, pitch: -20.7, size_deg: 37.8 }
     action:
       kind: closeup
       asset: cu_chap_slabs
@@ -1413,7 +1413,7 @@ hotspots:
         document: DOC-CHAP-ALTAR
   - id: HS-CHAP-BOARD
     vp: VP-CHAP-1
-    pos: { yaw: 299.3, pitch: 0.7, size_deg: 16.0 }
+    pos: { yaw: 299.3, pitch: 0.7, size_deg: 16 }
     action:
       kind: closeup
       asset: cu_chap_board
@@ -1442,7 +1442,7 @@ hotspots:
   #   render_panos.sh перепишет их по 3D-сцене. Дочерние зоны крупных планов — fallback x / y до cu_zones.yaml.
   - id: HS-IDA-WINDOW
     vp: VP-IDA-1
-    pos: { yaw: 282, pitch: 3.7, size_deg: 23 }
+    pos: { yaw: 281.8, pitch: 3.7, size_deg: 22.5 }
     action:
       kind: closeup
       asset: cu_ida_window
@@ -1460,7 +1460,7 @@ hotspots:
     on_first: { line: DLG-IDAR-030 }
   - id: HS-IDA-BEDSIDE
     vp: VP-IDA-1
-    pos: { yaw: 304, pitch: -19.1, size_deg: 13.2 }
+    pos: { yaw: 303.9, pitch: -19.1, size_deg: 13.2 }
     action:
       kind: closeup
       asset: cu_ida_bedside
@@ -1479,7 +1479,7 @@ hotspots:
         line: DLG-IDAR-040
   - id: HS-IDA-DESK
     vp: VP-IDA-1
-    pos: { yaw: 23, pitch: -9.3, size_deg: 16 }
+    pos: { yaw: 23.4, pitch: -9.3, size_deg: 15.6 }
     action:
       kind: closeup
       asset: cu_ida_desk
@@ -1515,7 +1515,7 @@ hotspots:
     on_first: { line: DLG-IDAR-010, give: [DOC-IDA-CARDS] }
   - id: HS-IDA-CHEST
     vp: VP-IDA-1
-    pos: { yaw: 63.9, pitch: -6.8, size_deg: 14 }
+    pos: { yaw: 63.9, pitch: -6.8, size_deg: 13.9 }
     action:
       kind: closeup
       asset: cu_ida_chest
@@ -1529,7 +1529,7 @@ hotspots:
     on_first: { line: DLG-IDAR-050, lines: [DLG-IDAR-051], give: [CL-GEAR-TRAY, DOC-IDA-TAG] }
   - id: HS-IDA-SEWING
     vp: VP-IDA-1
-    pos: { yaw: 98.8, pitch: -19, size_deg: 14 }
+    pos: { yaw: 98.8, pitch: -19.3, size_deg: 13.5 }
     action:
       kind: closeup
       asset: cu_ida_sewing
@@ -2067,13 +2067,18 @@ hotspots:
       kind: closeup
       asset: cu_tow_grate_p39
       states:
+      # zone 13 (programmer 3, by the director's word 25.12; slice-12-spec v0.2 п. 6): after «Подняться» the stair
+      #   leads up to the observatory, never back (the route for the map; Zone12.p39 keeps its window before it)
+      - when: {flag: ev.EV-ZONE12-END}
+        kind: move
+        to: VP-OBS-1
       - when: {flag: gate.GT-P39}
       - {when: null, line: DLG-MECH-060}
   # --- зона 13 (slice-13-spec 5.1): обсерватория VP-OBS-1. Позиции — азимуты spec (заглушка до каркаса верха башни);
   #   блокировки до прошлой загадки — slice_13 blocked_lines (Zone13.blocked_line)
   - id: HS-OBS-EYEPIECE                  # гнездо окуляра (OBS-01: очки Клары); после OBS-01 гаснет (5.1)
     vp: VP-OBS-1
-    pos: { yaw: 350, pitch: -8, size_deg: 10 }
+    pos: { yaw: 326.7, pitch: -17.1, size_deg: 9.6 }
     only_if: {not_flag: solved.PZ-OBS-01}
     action:
       kind: closeup
@@ -2082,7 +2087,7 @@ hotspots:
       - {when: null, line_once: DLG-OBS-010, open_puzzle: PZ-OBS-01}
   - id: HS-OBS-SCOPE                     # кольца телескопа (OBS-02)
     vp: VP-OBS-1
-    pos: { yaw: 6, pitch: 0, size_deg: 22 }
+    pos: { yaw: 352.6, pitch: -19, size_deg: 20.8 }
     action:
       kind: closeup
       asset: cu_obs_scope
@@ -2095,7 +2100,7 @@ hotspots:
       - {when: null, line_once: DLG-OBS-021, open_puzzle: PZ-OBS-02}
   - id: HS-OBS-TABLE                     # стол-экран камеры-обскуры (OBS-03); на С — штанга стёкол (DLG-OBS-033 следом)
     vp: VP-OBS-1
-    pos: { yaw: 75, pitch: -22, size_deg: 26 }
+    pos: { yaw: 38, pitch: -26.6, size_deg: 23.3 }
     action:
       kind: closeup
       asset: cu_obs_table
@@ -2108,7 +2113,7 @@ hotspots:
       - {when: null, line_once: DLG-OBS-031, open_puzzle: PZ-OBS-03}
   - id: HS-OBS-GLOBE                     # небесный глобус: штифты (OBS-04), затем венец (OBS-05)
     vp: VP-OBS-1
-    pos: { yaw: 290, pitch: -10, size_deg: 22 }
+    pos: { yaw: 308.3, pitch: -7.1, size_deg: 21.8 }
     action:
       kind: closeup
       asset: cu_obs_globe_pins
@@ -2127,7 +2132,7 @@ hotspots:
       - {when: null, line_once: DLG-OBS-041, open_puzzle: PZ-OBS-04}
   - id: HS-OBS-DESK                      # стол Тарна за телескопом: после OBS-05 — документы глобуса (7.1)
     vp: VP-OBS-1
-    pos: { yaw: 10, pitch: -18, size_deg: 14 }
+    pos: { yaw: 9.6, pitch: -16, size_deg: 13.5 }
     only_if: solved.PZ-OBS-05
     action:
       kind: closeup
@@ -2136,7 +2141,7 @@ hotspots:
       - {when: null, line: DLG-OBS-053}
   - id: HS-OBS-HATCH                     # люк П39: вниз — только после бегства Феликса, в сцене (4.3)
     vp: VP-OBS-1
-    pos: { yaw: 230, pitch: -45, size_deg: 18 }
+    pos: { yaw: 278.7, pitch: -49.3, size_deg: 23.5 }
     action:
       kind: closeup
       asset: cu_obs_hatch
