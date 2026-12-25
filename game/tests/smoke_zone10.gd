@@ -562,14 +562,18 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	await _layout(scr, pz)
 	if pz == "PZ-BOIL-01":
 		await _column_fits(scr, pz)
+		await _buttons_big(scr, pz, "open")
 	if pz == "PZ-CEL-02":
 		# QA r1 М-6: the boiler door's «Не поддаётся…» does not hang over the floor search
 		_expect(not (ex._sub_panel.visible and str(ex._sub_id) == "DLG-CEL-030"), "CEL-02: no stale thought of the boiler door")
 	await _shot(pz + "_open")
+	if pz == "PZ-CEL-03":
+		await _buttons_big(scr, pz, "before the snapshot")
 	if pz in ["PZ-CEL-03", "PZ-BOIL-02", "PZ-STUDY-06"]:
 		await _sources(scr, pz)
 	if pz == "PZ-CEL-03":
 		await _column_fits(scr, pz)
+		await _buttons_big(scr, pz, "the snapshot attached")
 	if pz == "PZ-CEL-02":
 		var t0 := str(Zone7Puzzles.pier03_targets(scr._v)[0])
 		scr.tap_board(scr.spot_pos(t0))
@@ -667,3 +671,24 @@ func _column_fits(scr: Node, pz: String) -> void:
 				parts.append("%s %.0f" % [c.get_class(), (c as Control).get_combined_minimum_size().y])
 		_expect(need <= (sc as Control).size.y + 1.0, "%s: the column fits without scrolling (%.0f of %.0f px: %s)"
 			% [pz, need, (sc as Control).size.y, ", ".join(parts)])
+
+
+## The director (48 dp): every button of the handles' screen at least 96 × 96 px on 1600 × 720; «Приложить» (when
+## offered) and the first row of handles in view without scrolling.
+func _buttons_big(scr: Node, pz: String, when: String) -> void:
+	await _frames(3)
+	var sc: Control = null
+	var n: Node = scr.side.get_parent()
+	while n != null and not (n is ScrollContainer):
+		n = n.get_parent()
+	sc = n as Control
+	for b: Node in scr.find_children("*", "Button", true, false):
+		var bt := b as Button
+		if not bt.is_visible_in_tree():
+			continue
+		_expect(bt.size.x >= 96.0 and bt.size.y >= 96.0, "%s (%s): «%s» %.0f × %.0f px (≥ 96)"
+			% [pz, when, bt.text, bt.size.x, bt.size.y])
+		if sc != null and sc.is_ancestor_of(bt) and (bt.text == _g.t("pz.attach") or bt.text == _g.t("pz.cel03.turn_left")
+				and bt.get_parent().get_index() == 0):
+			var r := bt.get_global_rect()
+			_expect(sc.get_global_rect().encloses(r), "%s (%s): «%s» in view without scrolling" % [pz, when, bt.text])

@@ -601,29 +601,45 @@ func turn_handle(p: int, dir: String = "") -> void:
 func _side_rack_handles() -> void:
 	var n := Zone10Puzzles.cel03_n(_v)
 	var attach := src_attach_offered()
-	# QA r2 (мелочь): every row in view on 1600 × 720 without scrolling (hard: five handles) — «Сбросить» moved to the
-	# usual place top right (designer 5), the rows close together and lower only as much as the column needs
-	var rows := n + (1 if attach else 0)
-	var h := clampf(floor((RACK_COLUMN_H - (rows - 1) * 6.0) / maxf(rows, 1)), 64.0, 88.0)
-	# a row is never lower than its text (73 px), so with five rows and more (hard) the gaps close up instead
-	side.add_theme_constant_override("separation", 6 if rows < 5 else 2)
+	# QA r2 (мелочь) + the director: every button ≥ 96 px (48 dp). The column is wider here and the handles stand in two
+	# columns, so on hard (five handles) all rows are in view once the snapshot is attached; before that «Приложить» is
+	# on top and the rows may scroll a little. «Сбросить» is top right (designer 5).
+	_rack_layout()
+	side.add_theme_constant_override("separation", 8)
 	if attach:
-		side.add_child(_rack_h(_btn(Game.t("pz.attach"), false, _src_picker), h))
+		side.add_child(_rack_h(_btn(Game.t("pz.attach"), false, _src_picker), UiKit.TAP))
+	var g := GridContainer.new()
+	g.columns = 2 if n > 1 else 1
+	g.add_theme_constant_override("h_separation", 18)
+	g.add_theme_constant_override("v_separation", 8)
 	for i in n:
 		var p := i + 1
 		if level() == "easy":
-			side.add_child(_rack_h(_btn(Game.t("pz.cel03.turn") + " · %d" % p, Array(input["seq"]).has(p),
-				func() -> void: turn_handle(p), 340), h))
+			g.add_child(_rack_h(_btn(Game.t("pz.cel03.turn") + " · %d" % p, Array(input["seq"]).has(p),
+				func() -> void: turn_handle(p), 300), UiKit.TAP))
 		else:
-			side.add_child(_row([_row_label("%d" % p),
-				_rack_h(_btn(Game.t("pz.cel03.turn_left"), false, func() -> void: turn_handle(p, "ccw"), 180), h),
-				_rack_h(_btn(Game.t("pz.cel03.turn_right"), false, func() -> void: turn_handle(p, "cw"), 180), h)]))
+			var cell := _row([_row_label("%d" % p, TXT - 6),
+				_rack_h(_btn(Game.t("pz.cel03.turn_left"), false, func() -> void: turn_handle(p, "ccw"), 140), UiKit.TAP),
+				_rack_h(_btn(Game.t("pz.cel03.turn_right"), false, func() -> void: turn_handle(p, "cw"), 140), UiKit.TAP)])
+			cell.add_theme_constant_override("separation", 4)
+			g.add_child(cell)
+	side.add_child(g)
 	if level() != "easy" and _reset_btn == null:
-		add_reset_button()
+		add_reset_button(8.0, UiKit.TAP)
 	refresh_reset()
 
 
-const RACK_COLUMN_H := 380.0          # the column in view on 1600 × 720 (436 px) less the empty note under it (51)
+## The rack's and the gear panel's screens: the board narrower, the column wider (once); top — where it starts.
+func _rack_layout(top: float = 8.0 + UiKit.TAP + 8.0) -> void:     # default: under «Сбросить»
+	var sc: Node = side.get_parent()
+	while sc != null and not (sc is ScrollContainer):
+		sc = sc.get_parent()
+	if sc == null or bool(get_meta("rack_layout", false)):
+		return
+	set_meta("rack_layout", true)
+	board.anchor_right = 0.49
+	(sc as Control).anchor_left = 0.5
+	(sc as Control).offset_top = top
 
 
 func _rack_h(b: Button, h: float) -> Button:
@@ -1037,12 +1053,14 @@ func set_lever(to: String) -> void:
 
 func _side_gear_panel() -> void:
 	# QA r1 В-1: the lever «⌂ / ♜» in view without scrolling on 1600×720 — the lever first, the sockets in one row
+	# QA r2 + the director: the column wider (the wheels in one row, the note under the lever whole), buttons ≥ 96 px
+	_rack_layout(140.0)
 	if not Zone10Puzzles.boil01_easy(_v):
-		side.add_child(_row([_btn("⌂", str(input["lever"]) == "house", func() -> void: set_lever("house"), 120),
-			_btn("♜", str(input["lever"]) == "tower", func() -> void: set_lever("tower"), 120)]))
+		side.add_child(_row([_rack_h(_btn("⌂", str(input["lever"]) == "house", func() -> void: set_lever("house"), 120), UiKit.TAP),
+			_rack_h(_btn("♜", str(input["lever"]) == "tower", func() -> void: set_lever("tower"), 120), UiKit.TAP)]))
 	var used: Array = input["fill"].values().map(func(x: Variant) -> int: return int(x))
 	var tray := Zone10Puzzles._ints(_v.get("tray", []))
-	# QA r2 (мелочь): the wheels in one row (≤ 7 × 70 px), so the note under the lever (DLG-BOIL-012) fits the column
+	# QA r2 (мелочь): the wheels in one row (≤ 7 × 96 px in the wider column), so the note under the lever fits
 	var g := GridContainer.new()
 	g.columns = maxi(tray.size(), 1)
 	g.add_theme_constant_override("h_separation", 6)
@@ -1053,13 +1071,13 @@ func _side_gear_panel() -> void:
 			left.erase(t)
 			continue                                          # this wheel sits in a socket
 		var tt: int = t
-		g.add_child(_btn("%d" % tt, _sel == str(tt), func() -> void: pick_wheel(tt), 70))
+		g.add_child(_rack_h(_btn("%d" % tt, _sel == str(tt), func() -> void: pick_wheel(tt), UiKit.TAP), UiKit.TAP))
 	side.add_child(g)
 	var slots: Array = []
 	for s in Zone10Puzzles.boil01_slots(_v):
 		var k := str(s)
 		var at := "%d" % int(input["fill"][k]) if input["fill"].has(k) else "—"
-		slots.append(_btn("%s: %s" % [k, at], input["fill"].has(k), func() -> void: put_wheel(k), 150))
+		slots.append(_rack_h(_btn("%s: %s" % [k, at], input["fill"].has(k), func() -> void: put_wheel(k), 150), UiKit.TAP))
 	side.add_child(_row(slots))
 
 
