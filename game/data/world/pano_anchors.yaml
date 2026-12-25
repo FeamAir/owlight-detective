@@ -1999,8 +1999,8 @@ viewpoints:
         size_deg: 53.2
       exit:VP-TOW-LANDING>VP-QUIET-1:
         yaw: 9.5
-        pitch: 15.3
-        size_deg: 64.8
+        pitch: 9.3
+        size_deg: 66.0
     floor:
       page: basement
       u: 0.8607

@@ -2561,6 +2561,9 @@ func _end_zone11() -> void:
 	var vp := str(cfg.get("vp", ""))
 	var cu: CloseupScreen = null
 	if vp != "" and not Game.data.viewpoint(vp).is_empty():
+		for c in _overlays.get_children():                # the maze's close-up (PASS-05 opened from it) stays below
+			if c is CloseupScreen and not c.is_queued_for_deletion():
+				c.close()
 		if Game.state.vp != vp:
 			for i in 600:                                 # PASS-05's lines may still be on screen
 				if not _busy:

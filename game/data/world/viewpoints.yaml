@@ -530,7 +530,7 @@ viewpoints:
     interior: true
     light: lantern
     exits:
-      - { to: VP-QUIET-1, yaw: 9.5, pitch: 15.3, icon: door, label_key: exit.to_quiet, gate: GT-P37,
+      - { to: VP-QUIET-1, yaw: 9.5, pitch: 9.3, icon: door, label_key: exit.to_quiet, gate: GT-P37,
           only_if: { flag: gate.GT-P37 } }
       - { to: VP-MECH-1, yaw: 279.1, pitch: -6.8, icon: stairs, label_key: exit.tower_up, first_use_line: DLG-Z12-004, first_use_stay: true,
           bend: true }   # QA Н-2: the line on the landing, the next tap goes up

@@ -821,7 +821,7 @@ func _viewpoints() -> void:
 	b.anchor("HS-TOW-DOOR", p, ["VP-TOW-LANDING"], _r_at(VP_LAND, p, 16.0))
 	p = Vector3(DOOR.x, FL + 0.9, PART.y + 0.02)
 	b.anchor("HS-TOW-HATCH", p, ["VP-TOW-LANDING"], _r_at(VP_LAND, p, 9.0))
-	_exit("VP-TOW-LANDING", "VP-QUIET-1", Vector3(DOOR.x, FL + 1.8, PART.y + 0.05))     # over the door (after П37)
+	_exit("VP-TOW-LANDING", "VP-QUIET-1", Vector3(DOOR.x, FL + 1.7, PART.y + 0.05))     # on the door's head (after П37; under the eye-near limit of 15°)
 	_exit("VP-TOW-LANDING", "VP-MECH-1", Vector3(STAIR.x, FL + 1.4, STAIR.y))
 	# HS-TOW-BACK at v0.5 п. 5's point in the corridor's mouth — seen from the eye moved off the wall (QA r2 С-1)
 	_exit("VP-TOW-LANDING", "VP-PASS-2", Vector3(6.95, FL + 1.45, -51.6))

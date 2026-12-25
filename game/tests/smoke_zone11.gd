@@ -530,7 +530,7 @@ func _zone11(lvl: String) -> void:
 		await _skip_scenes(ex)
 	_expect(_heard("DLG-Z11-END"), "the tower landing: DLG-Z11-END")
 	# decision 92: one landing — the end walks into zone 12's panorama, no close-up of its own
-	_expect(_g.state.vp == "VP-TOW-LANDING" and _find(ex, "CloseupScreen") == null,
+	_expect(_g.state.vp == "VP-TOW-LANDING" and (not is_instance_valid(ex) or _find(ex, "CloseupScreen") == null),
 		"the end on zone 12's landing VP-TOW-LANDING (at %s)" % _g.state.vp)
 	var card: Node = null
 	if lvl != "easy":
