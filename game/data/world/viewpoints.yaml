@@ -532,7 +532,8 @@ viewpoints:
     exits:
       - { to: VP-QUIET-1, yaw: 350.9, pitch: 11.2, icon: door, label_key: exit.to_quiet, gate: GT-P37,
           only_if: { flag: gate.GT-P37 } }
-      - { to: VP-MECH-1, yaw: 295.6, pitch: -6.7, icon: stairs, label_key: exit.tower_up, first_use_line: DLG-Z12-004, bend: true }
+      - { to: VP-MECH-1, yaw: 289, pitch: -5.1, icon: stairs, label_key: exit.tower_up, first_use_line: DLG-Z12-004, first_use_stay: true,
+          bend: true }   # QA Н-2: the line on the landing, the next tap goes up
       - { to: VP-PASS-2, yaw: 197.1, pitch: -8.4, icon: walk, label_key: exit.to_passages, bend: true }
     hotspots: [HS-TOW-DOOR, HS-TOW-HATCH]
   - id: VP-QUIET-1
@@ -553,7 +554,7 @@ viewpoints:
     interior: true
     light: lantern
     exits:
-      - { to: VP-TOW-LANDING, yaw: 243.4, pitch: -15.6, icon: stairs, label_key: exit.tower_down, bend: true }
+      - { to: VP-TOW-LANDING, yaw: 267.5, pitch: -9.9, icon: stairs, label_key: exit.tower_down, bend: true }
     hotspots: [HS-MECH-PANEL, HS-MECH-FRAME, HS-MECH-SETDIAL, HS-MECH-KEYS, HS-MECH-HIGHLEVER, HS-MECH-GRATE]
   # zone 13 (slice-13-spec 4.1–4.3, 5.1): the observatory — one point, VP-OBS-1 by the south slope, the hatch of П39 in
   #   the south-west. Placeholder until the blockout of the tower top (it waits for programmer 5's zone 12, coordinator

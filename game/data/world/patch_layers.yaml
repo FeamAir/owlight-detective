@@ -742,43 +742,43 @@ patches:
   grate_g1_down:
     shown_in:
     - cam:
-        pitch: 53.01
-        rect: [0.175763, 0.10625, 0.922217, 0.908125]
-        tx: 1.379329
-        ty: 0.9484
-        yaw: 295.56
-      height_deg: 74.0
+        pitch: 41.74
+        rect: [0.140633, 0.313125, 0.958132, 0.835]
+        tx: 0.847811
+        ty: 0.728125
+        yaw: 286.95
+      height_deg: 41.1
       image: grate_g1_down_at_VP-TOW-LANDING
-      pitch: 51.57
-      px: [1737, 1283]
+      pitch: 35.44
+      px: [1523, 835]
       vp: VP-TOW-LANDING
-      width_deg: 91.16
-      yaw: 308.0
+      width_deg: 68.89
+      yaw: 292.79
   grate_g2_down:
     shown_in:
     - closeup: cu_tower_tambour
       image: grate_g2_down_at_cu_tower_tambour
-      px: [656, 253]
-      rect: [0.405, 0.0, 0.41, 0.3514]
+      px: [422, 259]
+      rect: [0.48, 0.0, 0.2637, 0.3597]
   grate_p39_open:
     shown_in:
     - cam:
-        pitch: 59.73
-        rect: [0.169499, 0.154375, 0.910107, 1.0]
-        tx: 1.264467
-        ty: 0.904806
-        yaw: 264.81
-      height_deg: 73.89
+        pitch: 47.36
+        rect: [0.0, 0.069375, 0.941489, 1.0]
+        tx: 0.789328
+        ty: 0.610698
+        yaw: 264.02
+      height_deg: 59.1
       image: grate_p39_open_at_VP-MECH-1
-      pitch: 51.42
-      px: [1656, 1353]
+      pitch: 44.87
+      px: [1947, 1489]
       vp: VP-MECH-1
-      width_deg: 85.38
-      yaw: 273.96
+      width_deg: 73.11
+      yaw: 260.29
     - closeup: cu_tow_grate_p39
       image: grate_p39_open_at_cu_tow_grate_p39
-      px: [1208, 720]
-      rect: [0.14, 0.0, 0.755, 1.0]
+      px: [1486, 720]
+      rect: [0.0, 0.0, 0.9287, 1.0]
   hatch_open:
     shown_in:
     - cam:

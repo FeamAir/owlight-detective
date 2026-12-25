@@ -2038,7 +2038,7 @@ hotspots:
       - {when: null, line_once: DLG-MECH-042, open_puzzle: PZ-MECH-04}
   - id: HS-MECH-KEYS                     # рукояти колоколов у западной стены (MECH-05)
     vp: VP-MECH-1
-    pos: { yaw: 303.7, pitch: -18.1, size_deg: 19 }
+    pos: { yaw: 308.2, pitch: -17.2, size_deg: 19.1 }
     action:
       kind: closeup
       asset: cu_mech_keys
@@ -2062,7 +2062,7 @@ hotspots:
       - {when: null, line: DLG-MECH-020}
   - id: HS-MECH-GRATE                    # решётка П39 над лестницей; до боя — DLG-MECH-060, после — окно «Всё ли собрано?»
     vp: VP-MECH-1
-    pos: { yaw: 264.8, pitch: 43.6, size_deg: 32.9 }
+    pos: { yaw: 266.3, pitch: 34.1, size_deg: 27 }
     action:
       kind: closeup
       asset: cu_tow_grate_p39

@@ -618,9 +618,24 @@ func _great_dial() -> void:
 		var long := 0.3 if k % 3 == 0 else 0.18
 		b.obox(c + Vector3(sin(a) * (1.08 - long * 0.5), cos(a) * (1.08 - long * 0.5), -0.03),
 			Vector3(0.07 if k % 3 == 0 else 0.045, long, 0.01), Basis(Vector3(0, 0, 1), -a), ink)
-	var hh := deg_to_rad(-60.0)                                                           # the hands' shadows (any hour)
-	b.obox(c + Vector3(sin(hh) * 0.3, cos(hh) * 0.3, -0.04), Vector3(0.07, 0.6, 0.015), Basis(Vector3(0, 0, 1), -hh), ink)
-	b.obox(c + Vector3(0, 0.42, -0.045), Vector3(0.045, 0.85, 0.015), Basis.IDENTITY, ink)
+	# the numerals painted on the outside face, seen through the glass from inside — mirrored (spec 6.6: «цифры видны
+	#   зеркально сквозь стекло»): a two-sided label facing out, read from its back
+	for k in range(1, 13):
+		var na := k * TAU / 12.0                                                          # clockwise from outside
+		var l := Label3D.new()
+		l.text = str(k)
+		l.font_size = 64
+		l.pixel_size = 0.2 / 64.0
+		l.modulate = Color("#2A1E14")
+		l.outline_size = 0
+		l.shaded = false
+		l.double_sided = true
+		l.position = c + Vector3(sin(na) * 0.78, cos(na) * 0.78, -0.035)
+		l.set_meta("obj_id", "z12_great_dial")
+		b._geo.add_child(l)
+	# the hands at 12:00 (the clock stopped; values PZ-MECH-04 start)
+	b.obox(c + Vector3(0, 0.25, -0.045), Vector3(0.07, 0.5, 0.015), Basis.IDENTITY, ink)
+	b.obox(c + Vector3(0, 0.4, -0.05), Vector3(0.045, 0.8, 0.015), Basis.IDENTITY, ink)
 	b.cyl(c + Vector3(0, 0, -0.12), 0.05, 0.1, IRON, false, 10).rotation_degrees = Vector3(90, 0, 0)
 
 
@@ -825,7 +840,7 @@ func _viewpoints() -> void:
 	b.anchor("HS-MECH-HIGHLEVER", p, ["VP-MECH-1"], _r_at(VP_MECH, p, 12.0))
 	p = Vector3(STAIR.x, P39_Y, STAIR.y)
 	b.anchor("HS-MECH-GRATE", p, ["VP-MECH-1"], 0.45)
-	_exit("VP-MECH-1", "VP-TOW-LANDING", Vector3(STAIR.x + 0.4, FM + 0.9, STAIR.y - 0.05))  # on the stair's near treads
+	_exit("VP-MECH-1", "VP-TOW-LANDING", Vector3(STAIR.x + 0.4, FM + 1.35, STAIR.y - 0.05))  # over the near treads (the label on screen)
 	# zone 11's east node: the way back to the landing is the maze steps themselves (HS-PASS-MAZE turns into a move
 	# after the zone 12 entry, hotspots.yaml mark_when) — no mark of its own there
 
