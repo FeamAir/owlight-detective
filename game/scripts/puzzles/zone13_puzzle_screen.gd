@@ -592,10 +592,13 @@ func _draw_obs_pins() -> void:
 	for p in Zone13Puzzles.pins(Game.data, level()):
 		var at := _pin_pos(p)
 		var on := up.has(str(p["id"]))
+		if p.has("sign"):
+			# hard (QA r1 С-2): the sign is the pin's head itself — nothing drawn over a neighbour (pins ≥ 0.064 apart)
+			_mark(at, 12, str(p["sign"]), UiKit.INK, UiKit.LAMP if on else UiKit.IVORY)
+			board.draw_arc(at, 15.0, 0, TAU, 24, UiKit.LAMP if on else BRASS, 4.0 if on else 2.0)
+			continue
 		board.draw_circle(at, 14.0 if on else 10.0, UiKit.LAMP if on else BRASS_DARK)
 		board.draw_arc(at, 14.0 if on else 10.0, 0, TAU, 20, BRASS, 2.0)
-		if p.has("sign"):
-			_mark(at + Vector2(0, -24), 10, str(p["sign"]), UiKit.INK, UiKit.IVORY)
 	# the pale extra dots of the table (after OBS-03): the stars only the telescope sees
 	var tr := _square(Rect2(Vector2(g.end.x + 20, 20), Vector2(board.size.x - g.end.x - 40, (board.size.y - 60) * 0.5)))
 	if Game.state.clues.has("CL-STARS-MAP"):
