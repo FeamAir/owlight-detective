@@ -501,6 +501,9 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	await _shot(pz + "_open")
 	if pz in SOURCED:
 		await _sources(scr, pz)
+	if pz == "PZ-MECH-04" and scr.src_shown("DOC-CLIP-001"):
+		var ct: String = scr.clip_text()                # QA r2 С-3: the cutting itself beside the clock, its time filled
+		_expect(not ct.contains("{") and ct.length() > 60, "PZ-MECH-04 %s: the cutting's text beside it «%s»" % [_lvl, ct.left(50)])
 	var m: Variant = Zone12Puzzles.mistake(_g.data, pz, _lvl)
 	if mistake and m != null:
 		var errs := int(_g.state.stats_for(pz)["errors"])

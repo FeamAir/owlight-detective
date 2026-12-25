@@ -506,6 +506,8 @@ func _on_tapped(p: Dictionary) -> void:
 		_tutorial_event("hotspot")
 		talk_to(str(p["id"]).substr(4))
 		return
+	if _landing_end11(p):
+		return                                       # zone 11's end on zone 12's landing (decision 92)
 	if p["type"] == "exit":
 		var ex: Dictionary = _exits[p["index"]]
 		# the only forced meeting (Martha at the gate): walking to the drive, she calls out — the talk opens
@@ -2551,17 +2553,43 @@ func _hald_call(ph: Dictionary) -> void:
 	Game.state_changed.emit()
 
 
-## The end (7.3): the tower landing (cu_tower_landing), DLG-Z11-END; PASS-01 not found — the card UI-END11-05…07
+## The end (7.3): Clara walks up from the maze into the tower's lower landing — zone 12's own panorama VP-TOW-LANDING
+## (decision 92: one landing; slice_11 end.vp), DLG-Z11-END; PASS-01 not found — the card UI-END11-05…07
 ## («Остаться» keeps Clara on the landing: the zone ends on the next way there) → «Конец зоны 11».
 func _end_zone11() -> void:
-	var pic := str(Zone11.end_cfg(Game.data).get("closeup", "cu_tower_landing"))
-	var cu := CloseupScreen.new().setup(pic, "", "")
-	_open(cu)
+	var cfg := Zone11.end_cfg(Game.data)
+	var vp := str(cfg.get("vp", ""))
+	var cu: CloseupScreen = null
+	if vp != "" and not Game.data.viewpoint(vp).is_empty():
+		if Game.state.vp != vp:
+			for i in 600:                                 # PASS-05's lines may still be on screen
+				if not _busy:
+					break
+				await get_tree().process_frame
+			await _move_to(vp, [])
+	elif cfg.has("closeup"):
+		cu = CloseupScreen.new().setup(str(cfg["closeup"]), "", "")
+		_open(cu)
 	var then := Zone11.end_lines(Game.data)
 	if not then.is_empty():
 		await _play_scene(then, true)
-	if is_instance_valid(cu):
+	if cu != null and is_instance_valid(cu):
 		cu.close()
+	_end_card11()
+
+
+## «Остаться» on the landing (decision 92): any touch there but the way back down is the way on — the card again.
+func _landing_end11(p: Dictionary) -> bool:
+	var vp := str(Zone11.end_cfg(Game.data).get("vp", ""))
+	if vp == "" or Game.state.vp != vp or not Zone11.end_ready(Game.state):
+		return false
+	if p["type"] == "exit" and str(_exits[p["index"]].get("to", "")) == "VP-PASS-2":
+		return false
+	_end_card11()
+	return true
+
+
+func _end_card11() -> void:
 	var u := Zone11.end_unsolved(Game.state)
 	if u["all_done"]:
 		finish_zone11()

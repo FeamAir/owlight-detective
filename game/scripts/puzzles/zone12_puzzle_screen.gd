@@ -537,12 +537,19 @@ func _draw_mech_clock() -> void:
 	board.draw_line(c, c + Vector2(sx * sin(ha), -cos(ha)) * r * 0.5, UiKit.LAMP if bool(hc["hour_ok"]) else UiKit.INK, 8.0)
 	board.draw_line(c, c + Vector2(sx * sin(ma), -cos(ma)) * r * 0.78, UiKit.LAMP if bool(hc["minute_ok"]) else UiKit.INK, 4.0)
 	board.draw_circle(c, 8, IRON)
-	var src := Rect2(Vector2(board.size.x * 0.66, 30), Vector2(board.size.x * 0.3, board.size.y * 0.5))
+	var src := Rect2(Vector2(board.size.x * 0.66, 30), Vector2(board.size.x * 0.32, board.size.y * 0.8))
 	if src_shown("DOC-CLIP-001"):
+		# QA r2 С-3: beside the clock the cutting itself, its time in it (rule 29 «источник рядом»), under the folder's name
 		board.draw_rect(src, UiKit.IVORY)
-		_lines(src.position + Vector2(10, 34), Zone2PuzzleScreen.source_name("DOC-CLIP-001"), TXT - 10, UiKit.INK, src.end.x)
+		var y := _lines(src.position + Vector2(10, 30), Zone2PuzzleScreen.source_name("DOC-CLIP-001"), TXT - 14, UiKit.WALNUT, src.end.x)
+		_lines(Vector2(src.position.x + 10, y + 6), clip_text(), TXT - 12, UiKit.INK, src.end.x)
 	elif level() == "normal":
 		_dashed(src)
+
+
+## The cutting's text as the notebook reads it (doc.clip001, its {found_at} from values).
+func clip_text() -> String:
+	return Game.t(str(Game.data.document("DOC-CLIP-001").get("text", "doc.clip001")))
 
 
 # ============================================================ MECH-03 «Режим „замок“» (6.7)
@@ -793,10 +800,13 @@ func _wiring_plate(c: Vector2, r: float) -> void:
 	board.draw_rect(Rect2(c - Vector2(r * 1.6, r * 1.45), Vector2(r * 3.2, r * 2.9)), BRASS.darkened(0.2))
 	# the point over the stair (ring position 0) is marked with the word, punched in the brass ([LOC-IMG]: RU «лестница»,
 	#   EN «stairs» — the same word as in DLG-MECH-051-H)
+	# QA r2 Н-r2-3: a small label beside the point with a short leader to it — a mark of that point, not a heading
 	var word := Game.t("pz.mech05.plate.stair")
-	var fs := TXT - 12
-	var ww := _font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	_txt(c + Vector2(-ww * 0.5, -r * 0.7 - 12), word, fs, UiKit.INK)
+	var fs := TXT - 16
+	var pt := c + Vector2(0, -r * 0.7)
+	var at := pt + Vector2(r * 0.42, -r * 0.3)
+	board.draw_line(pt + Vector2(5, -3), at + Vector2(-2, 2), UiKit.INK, 1.5)
+	_txt(at + Vector2(2, 4), word, fs, UiKit.INK)
 	var ticks: Array[Vector2] = []
 	for k in 5:
 		ticks.append(c + Vector2(-r * 1.3 + k * r * 0.65, r * 1.3))

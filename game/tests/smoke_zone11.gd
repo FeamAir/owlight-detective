@@ -529,6 +529,9 @@ func _zone11(lvl: String) -> void:
 	if is_instance_valid(ex):
 		await _skip_scenes(ex)
 	_expect(_heard("DLG-Z11-END"), "the tower landing: DLG-Z11-END")
+	# decision 92: one landing — the end walks into zone 12's panorama, no close-up of its own
+	_expect(_g.state.vp == "VP-TOW-LANDING" and _find(ex, "CloseupScreen") == null,
+		"the end on zone 12's landing VP-TOW-LANDING (at %s)" % _g.state.vp)
 	var card: Node = null
 	if lvl != "easy":
 		card = await _confirm_card(ex)
@@ -538,7 +541,11 @@ func _zone11(lvl: String) -> void:
 		await _frames(4)
 		_expect(main._screen == ex and not _g.state.has("ev." + Zone11.END), "«Остаться»: the zone goes on")
 		await _close_all(ex)
-		await _tap_hs(ex, "HS-PASS-MAZE")
+		_expect(_g.state.vp == "VP-TOW-LANDING", "«Остаться»: Clara on the landing (at %s)" % _g.state.vp)
+		await _tap_exit(ex, "VP-PASS-2")                # back down to the passages…
+		_expect(_g.state.vp == "VP-PASS-2", "the way back from the landing (at %s)" % _g.state.vp)
+		await _close_all(ex)
+		await _tap_hs(ex, "HS-PASS-MAZE")              # …and up again: the card
 		await create_timer(0.6).timeout
 		await _skip_scenes(ex)
 		card = await _confirm_card(ex)

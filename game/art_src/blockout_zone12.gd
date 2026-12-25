@@ -59,7 +59,7 @@ const CAGE := Vector3(7.75, FM, -54.4)   # the clockwork's cage 1.2 × 0.9 × 1.
 const SETDIAL := Vector3(7.75, FM + 1.2, -53.9)
 const DIAL_Y := 19.5                     # the great dial's centre (the south wall from inside)
 const HIGH_LEVER := Vector3(6.5, FM + 2.8, -55.2)
-const VP_LAND := Vector2(7.95, -52.25)   # on the landing, the door ahead (1.3 m), the stair on the left
+const VP_LAND := Vector2(7.6, -52.6)     # QA r2 С-1: 0.6 off the south wall, the mouth seen behind-left; door ahead 0.95 m, stair left
 const VP_QUIET := Vector2(7.75, -54.2)
 const VP_MECH := Vector2(7.9, -52.9)
 
@@ -823,11 +823,8 @@ func _viewpoints() -> void:
 	b.anchor("HS-TOW-HATCH", p, ["VP-TOW-LANDING"], _r_at(VP_LAND, p, 9.0))
 	_exit("VP-TOW-LANDING", "VP-QUIET-1", Vector3(DOOR.x, FL + 1.8, PART.y + 0.05))     # over the door (after П37)
 	_exit("VP-TOW-LANDING", "VP-MECH-1", Vector3(STAIR.x, FL + 1.4, STAIR.y))
-	# the mark at the corridor's mouth (z −51.7): further along it zone 11's maze-step walls (x 7.35…7.85, from z −51.5,
-	# down to FL + 0.6) stand in the corridor of spec 4.1 — a question for the LD / programmer 2 (report)
-	# HS-TOW-BACK: v0.5 п. 5 gives (6.95; FL + 1.45; −51.6), but from the landing's eye (7.95; −52.25) that point is behind
-	#   the mouth's east jamb (x 7.45) — the mark in the mouth's opening instead, as near to it as is seen
-	_exit("VP-TOW-LANDING", "VP-PASS-2", Vector3(7.15, FL + 1.45, -51.9))
+	# HS-TOW-BACK at v0.5 п. 5's point in the corridor's mouth — seen from the eye moved off the wall (QA r2 С-1)
+	_exit("VP-TOW-LANDING", "VP-PASS-2", Vector3(6.95, FL + 1.45, -51.6))
 	# the chamber (5.2)
 	p = Vector3(TX0 + 0.02, FL + 1.35, -54.6)
 	b.anchor("HS-QUIET-WALL", p, ["VP-QUIET-1"], _r_at(VP_QUIET, p, 30.0))

@@ -18,4 +18,3 @@ for a in cu_pass_periscope:2 cu_pass_marks:2 cu_pass_wire:1 cu_pass_plan:2; do
   LITOFF=1 EXPO=1.25 SPEC=room_pabs "$C/cu_paint11.sh" ${a%:*} ${a#*:}
 done
 for a in cu_pass_valve cu_pass_valve_dash; do LITOFF=1 EXPO=0.8 SPEC=room_cu OBJ=valve FLOOR=-12.0 "$C/cu_paint11.sh" $a 2; done
-LITOFF=1 EXPO=1.35 SPEC=room_cu OBJ=tower_landing FLOOR=-9.5 "$C/cu_paint11.sh" cu_tower_landing 2

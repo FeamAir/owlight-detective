@@ -10,7 +10,7 @@ extends RefCounted
 ##   the main passage between them (z −52.5, under the yard); both nodes lit only by Clara's lantern (4.4);
 ##   close-ups (14.4): cu_pass_cache (+ _open), cu_pass_wire, cu_pass_peephole, cu_pass_fork (one fork, the mark as
 ##      variants: cu_pass_fork_<n|e|s|w|ring|arcs> and the first fork's arrow with the sign of the north
-##      cu_pass_fork_first_<n|e|w>), cu_pass_valve (+ _dash: the «end» mark), cu_tower_landing, cu_bil_p34, and the
+##      cu_pass_fork_first_<n|e|w>), cu_pass_valve (+ _dash: the «end» mark), cu_bil_p34, and the
 ##      backdrops of the code-drawn screens cu_pass_periscope, cu_pass_marks, cu_pass_plan;
 ##   layers on the painted rooms (5.3): bil_p34_open (VP-BIL-1, the panel by the south wall swung out), clock_15
 ##      (VP-HALL-1, the clock at three); the sheet «Подвал» gets the passages (A3).
@@ -116,7 +116,6 @@ func build_house() -> void:
 	_east_node()
 	_fork_set()
 	_valve_set()
-	_tower_landing()
 	_viewpoints()
 	_old_points()
 	_closeups()
@@ -921,79 +920,8 @@ func _valve_set() -> void:
 	_obj("")
 
 
-const TOWER := Vector3(7.05, -9.5, -53.75)     # the tower's lower landing (П36 behind it), deep under the tower
-
-## The lower landing of the tower (cu_tower_landing, 6.9 end; v0.4, 14.4 — the door must read): a round stone floor,
-## the newel stair winding up on the left, dark; straight on a short passage east and at its end, 4.9 m from the
-## camera and on its axis, the door of the quiet chamber — oak, three iron bands, a ring handle and a lock plate, their
-## highlights the brightest after the lantern's pool. Clara's lantern, set down on the floor ahead, throws its warm
-## pool along the passage to the door's foot. **No light under the door or in its gaps** (14.4: it would say someone
-## is inside). A dim daylight from the tower's windows high above, weaker than the door.
-const TOWER_DOOR := 4.0                        # the door's face, east of the newel (x)
-
-func _tower_landing() -> void:
-	b._room("z11tower")
-	_obj("tower_landing")
-	var o := TOWER
-	b.cyl(o + Vector3(0, -0.2, 0), 2.0, 0.2, STONE.darkened(0.25), true, 24)
-	for k in 24:                                                                   # the round wall
-		var a := k * TAU / 24.0
-		if a < deg_to_rad(20) or a > deg_to_rad(340):
-			continue                                                               # the passage east (its mouth clear)
-		var p := o + Vector3(cos(a), 0, sin(a)) * 2.1
-		b.obox(p + Vector3(0, 1.6, 0), Vector3(0.3, 3.2, 0.6), Basis(Vector3.UP, -a), _mat(STONE.darkened(0.45)))
-	b.cyl(o + Vector3(0, 3.2, 0), 2.3, 0.15, DARK, false, 24)
-	b.cyl(o + Vector3(0, 0, 0), 0.18, 3.2, STONE.darkened(0.4), true, 12)           # the newel
-	for k in 11:                     # the winders: from the passage's mouth up round the north side, on the frame's left
-		var a := deg_to_rad(338 - k * 13.0)
-		var y := o.y + (k + 1) * 0.2
-		var c := o + Vector3(cos(a), 0, sin(a)) * 1.0
-		c.y = y - 0.05
-		b.obox(c, Vector3(1.7, 0.1, 0.38), Basis(Vector3.UP, -a), _mat(STONE.darkened(0.3 + 0.04 * (k % 2))))
-	# the passage east, the door at its end
-	var dx := o.x + TOWER_DOOR
-	var hw := 0.6                                  # QA r1 Н-2: wide enough that the near wall leaves the door whole
-	_slab(o.x + 1.9, dx + 0.3, o.y - 0.2, o.y, o.z - hw, o.z + hw, STONE.darkened(0.2))
-	_slab(o.x + 1.9, dx + 0.3, o.y, o.y + 3.3, o.z - hw - WT, o.z - hw, STONE.darkened(0.45))
-	_slab(o.x + 1.9, dx + 0.3, o.y, o.y + 3.3, o.z + hw, o.z + hw + WT, STONE.darkened(0.45))
-	_slab(o.x + 1.9, dx + 0.3, o.y + PH + 0.2, o.y + PH + 0.35, o.z - hw - WT, o.z + hw + WT, DARK)
-	_slab(o.x + 1.75, o.x + 1.95, o.y + PH + 0.2, o.y + 3.35, o.z - 1.0, o.z + 1.0, STONE.darkened(0.45))   # over the mouth
-	_slab(dx, dx + 0.3, o.y, o.y + PH + 0.2, o.z - hw, o.z + hw, STONE.darkened(0.45))       # the wall the door is in
-	var face := dx - 0.08
-	b.box(Vector3(dx - 0.04, o.y + 1.0, o.z), Vector3(0.08, 2.0, 0.9), Color("#5A3E28"))         # the leaf, no gap round it
-	for k in 4:                                                                    # its planks
-		b.box(Vector3(face - 0.002, o.y + 1.0, o.z - 0.33 + k * 0.22), Vector3(0.004, 1.96, 0.012), Color("#2E2016"), 0.0, false)
-	b.box(Vector3(dx - 0.02, o.y + 2.06, o.z), Vector3(0.14, 0.12, 1.1), STONE.darkened(0.2), 0.0, false)   # the lintel
-	b.box(Vector3(face + 0.05, o.y + 0.01, o.z), Vector3(0.2, 0.02, 0.95), STONE.darkened(0.3), 0.0, false)   # the sill, unlit
-	var iron: StandardMaterial3D = b._mat2(Color("#7A7470"), 0.18, 1.0, 0.25)                        # bands, ring, plate: catch the lantern
-	for k in 3:
-		b.obox(Vector3(face - 0.012, o.y + 0.35 + k * 0.65, o.z), Vector3(0.02, 0.07, 0.86), Basis.IDENTITY, iron)
-		for j in 5:
-			b.obox(Vector3(face - 0.024, o.y + 0.35 + k * 0.65, o.z - 0.36 + j * 0.18), Vector3(0.012, 0.025, 0.025), Basis.IDENTITY, iron)
-	var rc := Vector3(face - 0.04, o.y + 1.0, o.z + 0.28)                         # the ring handle on its boss
-	b.obox(rc + Vector3(0.02, 0.06, 0), Vector3(0.02, 0.06, 0.06), Basis.IDENTITY, iron)
-	for k in 14:
-		var a0 := k * TAU / 14.0
-		var a1 := (k + 1) * TAU / 14.0
-		b.capsule(rc + Vector3(0, sin(a0), cos(a0)) * 0.065, rc + Vector3(0, sin(a1), cos(a1)) * 0.065, 0.009, iron)
-	var kp := Vector3(face - 0.014, o.y + 1.18, o.z + 0.28)                       # the lock plate and its keyhole
-	b.obox(kp, Vector3(0.012, 0.16, 0.09), Basis.IDENTITY, iron)
-	b.obox(kp + Vector3(-0.007, -0.01, 0), Vector3(0.004, 0.05, 0.014), Basis.IDENTITY, _mat(DARK))
-	# П36 behind (the valve's side): a dark doorway at the west
-	_slab(o.x - 2.3, o.x - 2.0, o.y, o.y + PH, o.z - 0.5, o.z + 0.5, DARK, false)
-	# Clara's lantern set down ahead, its pool on the floor runs to the door
-	var lp := o + Vector3(2.3, 0.0, 0.28)
-	b.cyl(lp, 0.07, 0.03, IRON, false, 10)
-	var gl: MeshInstance3D = b.cyl(lp + Vector3(0, 0.03, 0), 0.055, 0.14, Color("#FFD9A0"), false, 10)
-	gl.material_override = b._mat2(Color("#FFD9A0"), 0.1, 0.5, 2.2)
-	b.cyl(lp + Vector3(0, 0.17, 0), 0.07, 0.04, IRON, false, 10)
-	b.capsule(lp + Vector3(-0.05, 0.21, 0), lp + Vector3(0.05, 0.21, 0), 0.006, _mat(IRON))
-	var l: OmniLight3D = b._omni(lp + Vector3(0, 0.12, 0), LANTERN, 1.5, 3.2, true)
-	l.omni_attenuation = 1.3
-	# the daylight from the tower's windows, high and dim, on the stair's upper turns only
-	var dl: OmniLight3D = b._omni(o + Vector3(0.6, 2.9, -1.2), Color("#B8C4D0"), 0.9, 3.5, false)
-	dl.omni_attenuation = 1.5
-	_obj("")
+## (The tower's lower landing of zone 11 — cu_tower_landing — is gone: decision 92, the end of zone 11 walks into
+## zone 12's panorama VP-TOW-LANDING, one landing; blockout_zone12.gd builds it.)
 
 
 # ================================================================== viewpoints and anchors (5.1, 5.2)
@@ -1167,10 +1095,6 @@ func _closeups() -> void:
 	var vl := lantern.merged({"pos": vo + Vector3(0.2, 1.3, 2.2), "target": vo + Vector3(0, 1.0, 0), "energy": 1.4, "angle": 45.0})
 	_cu("cu_pass_valve", vcam, vlook, 56.0, ["z11valve"], "", vl)
 	_cu("cu_pass_valve_dash", vcam, vlook, 56.0, ["z11valve"], "state:mark_dash", vl)
-	var to := TOWER
-	# 14.4 v0.4: the door on the axis, 4.9 m off, over a third of the frame's height; the stair dark on the left
-	_cu("cu_tower_landing", to + Vector3(-0.9, 1.45, 0.65), to + Vector3(TOWER_DOOR, 1.0, 0.0), 56.0, ["z11tower"], "",
-		{"color": LANTERN, "energy": 0.3, "angle": 8.0, "ambient": 0.16, "pos": to + Vector3(-0.8, 1.4, 0.65), "target": to + Vector3(TOWER_DOOR, 1.05, 0.0)})
 	# П34 from the flight's head (cu_bil_p34): the plank back, the latch's lever with the smear
 	var pb := Vector3(SX, F + 1.0, S_Z1)
 	_cu("cu_bil_p34", pb + Vector3(0.0, -0.35, 0.55), pb + Vector3(0.12, 0.05, 0.0), 72.0, p1, "VP-PASS-1",

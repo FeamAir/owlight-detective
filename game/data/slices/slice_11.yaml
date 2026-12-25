@@ -21,7 +21,7 @@ slice:
   viewpoints_new: [VP-PASS-1, VP-PASS-2]
   map_sheets_ext: [basement]
   assets_new: [cu_pass_cache, cu_pass_wire, cu_pass_peephole, cu_pass_periscope, cu_pass_marks, cu_pass_fork,
-               cu_pass_plan, cu_pass_valve, cu_tower_landing, cu_gate04, cu_din02, cu_bil_p34]
+               cu_pass_plan, cu_pass_valve, cu_gate04, cu_din02, cu_bil_p34]
   # Первый вход в узлы (тексты 2.1); главный ход — G-48 «Кто здесь ходит» (DLG-PASS-005)
   first_enter: { VP-PASS-1: [DLG-PASS-001, DLG-PASS-002], VP-PASS-2: [DLG-PASS-003, DLG-PASS-004, DLG-PASS-005] }
   # Звонок Хальд (6.8): 11 реплик по порядку, затемнение-пауза после DLG-HALD5-000D; до условия — DLG-HALL11-001
@@ -62,7 +62,7 @@ slice:
   end:
     event: EV-ZONE11-END
     requires: { all_of: [GT-P36] }
-    closeup: cu_tower_landing
+    vp: VP-TOW-LANDING        # решение 92: площадка одна — конец зоны 11 в панораме зоны 12 (кадр cu_tower_landing убран)
     then: [DLG-Z11-END]
     screen: { title: UI-END11-01, sub: UI-END11-02, stats: [UI-END11-03, UI-END11-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
     puzzles_counted: [PZ-PASS-01, PZ-PASS-02, PZ-PASS-03, PZ-PASS-04, PZ-PASS-05, PZ-GATE-04, PZ-DIN-02, PZ-BIL-03]
