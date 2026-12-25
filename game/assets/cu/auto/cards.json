@@ -351,16 +351,16 @@
  },
  "HS-TOW-HATCH": {
   "pano": "pan_tow_landing",
-  "pano_sha1": "bba09a878732c2688852796a349c0c81c418f50e",
+  "pano_sha1": "f1b9ff707ce8d47d42e2da930bca69e6865769e7",
   "spec": {
    "h": 960,
-   "pitch": -26.6,
-   "tan_h": 0.09523,
-   "tan_w": 0.09523,
+   "pitch": -34.6,
+   "tan_h": 0.08805,
+   "tan_w": 0.08805,
    "w": 960,
-   "yaw": 351.1
+   "yaw": 9.2
   },
-  "upscale": 7.8,
+  "upscale": 8.4,
   "vp": "VP-TOW-LANDING"
  },
  "HS-WORK-CABINET": {

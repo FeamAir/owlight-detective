@@ -1970,7 +1970,7 @@ hotspots:
   #   HS-TOW-STAIR и HS-TOW-BACK — обычные выходы точки
   - id: HS-TOW-DOOR                      # плита с четырьмя дисками на двери П37 (QUIET-01)
     vp: VP-TOW-LANDING
-    pos: { yaw: 351.1, pitch: -10.9, size_deg: 15.7 }
+    pos: { yaw: 9.2, pitch: -14.9, size_deg: 15.5 }
     action:
       kind: closeup
       asset: cu_quiet_door
@@ -1980,7 +1980,7 @@ hotspots:
       - {when: null, line_once: DLG-Z12-003, open_puzzle: PZ-QUIET-01}
   - id: HS-TOW-HATCH                     # окошко для еды в двери, засов снаружи
     vp: VP-TOW-LANDING
-    pos: { yaw: 351.1, pitch: -26.6, size_deg: 8 }
+    pos: { yaw: 9.2, pitch: -34.6, size_deg: 7.4 }
     action:
       kind: line
       line: DLG-Z12-002

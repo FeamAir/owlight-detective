@@ -801,12 +801,17 @@ func _wiring_plate(c: Vector2, r: float) -> void:
 	# the point over the stair (ring position 0) is marked with the word, punched in the brass ([LOC-IMG]: RU «лестница»,
 	#   EN «stairs» — the same word as in DLG-MECH-051-H)
 	# QA r2 Н-r2-3: a small label beside the point with a short leader to it — a mark of that point, not a heading
+	#   (up-left of the point, inside the plate: the font shrinks until the word fits between the plate's edge and the point)
 	var word := Game.t("pz.mech05.plate.stair")
-	var fs := TXT - 16
 	var pt := c + Vector2(0, -r * 0.7)
-	var at := pt + Vector2(r * 0.42, -r * 0.3)
-	board.draw_line(pt + Vector2(5, -3), at + Vector2(-2, 2), UiKit.INK, 1.5)
-	_txt(at + Vector2(2, 4), word, fs, UiKit.INK)
+	var room := r * 1.6 - 14.0
+	var fs := TXT - 16
+	while fs > 9 and _font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > room:
+		fs -= 1
+	var ww := _font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var at := pt + Vector2(-10, -r * 0.42)
+	board.draw_line(pt + Vector2(-4, -4), at + Vector2(0, 3), UiKit.INK, 1.5)
+	_txt(at + Vector2(-ww, 0), word, fs, UiKit.INK)
 	var ticks: Array[Vector2] = []
 	for k in 5:
 		ticks.append(c + Vector2(-r * 1.3 + k * r * 0.65, r * 1.3))

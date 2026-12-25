@@ -742,18 +742,18 @@ patches:
   grate_g1_down:
     shown_in:
     - cam:
-        pitch: 41.74
-        rect: [0.140633, 0.313125, 0.958132, 0.835]
-        tx: 0.847811
-        ty: 0.728125
-        yaw: 286.95
-      height_deg: 41.1
+        pitch: 49.88
+        rect: [0.059829, 0.244375, 0.959829, 0.910625]
+        tx: 1.05729
+        ty: 0.722933
+        yaw: 276.28
+      height_deg: 50.97
       image: grate_g1_down_at_VP-TOW-LANDING
-      pitch: 35.44
-      px: [1523, 835]
+      pitch: 43.47
+      px: [2106, 1066]
       vp: VP-TOW-LANDING
-      width_deg: 68.89
-      yaw: 292.79
+      width_deg: 86.79
+      yaw: 277.91
   grate_g2_down:
     shown_in:
     - closeup: cu_tower_tambour
@@ -1305,18 +1305,18 @@ patches:
   quiet_door_open:
     shown_in:
     - cam:
-        pitch: -31.96
+        pitch: -45.04
         rect: [0.0, 0.0, 1.0, 1.0]
-        tx: 2.137896
-        ty: 3.742488
-        yaw: 346.59
-      height_deg: 150.08
+        tx: 13.412344
+        ty: 11.494242
+        yaw: 12.24
+      height_deg: 170.06
       image: quiet_door_open_at_VP-TOW-LANDING
-      pitch: -31.96
-      px: [914, 1600]
+      pitch: -45.04
+      px: [1867, 1600]
       vp: VP-TOW-LANDING
-      width_deg: 129.86
-      yaw: 346.59
+      width_deg: 171.47
+      yaw: 12.24
     - closeup: cu_quiet_door
       image: quiet_door_open_at_cu_quiet_door
       px: [1247, 720]
