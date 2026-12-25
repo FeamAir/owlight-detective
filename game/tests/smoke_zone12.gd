@@ -12,7 +12,9 @@ extends SceneTree
 ## Puzzles whose solve card has no reaction — none.
 const NO_REACTION: Array = []
 ## Rule 29 / C.4: the screens with sources beside them (easy at once, normal «Приложить», hard a pick of everything).
-const SOURCED := ["PZ-QUIET-01", "PZ-QUIET-02", "PZ-MECH-04", "PZ-MECH-03"]
+const SOURCED := ["PZ-QUIET-01", "PZ-QUIET-02", "PZ-MECH-04", "PZ-MECH-03", "PZ-MECH-05"]
+## QA zone12-blockout-r1 С-3, С-5: these sources are in hand at the zone's start — the smoke must go through them
+const MUST_SOURCE := ["PZ-MECH-04", "PZ-MECH-05"]
 
 var shots_dir := ""
 var main: Control
@@ -237,8 +239,13 @@ func _tap_board(scr: Node, pos: Vector2) -> void:
 ## after «Приложить», the picker offers the matching ones; hard: everything found, a wrong pick — «Не то».
 func _sources(scr: Node, pz: String) -> void:
 	var srcs: Array = scr.src_keys().filter(func(k: String) -> bool: return scr.src_owned(k) != "")
+	_expect(not srcs.is_empty() or not (pz in MUST_SOURCE), "%s %s: its source is in hand (%s)" % [pz, _lvl, scr.src_keys()])
 	if srcs.is_empty():
-		return                                      # the source not found in this run (the cutting of zone 2 unread)
+		return                                      # the source not found in this run
+	if pz == "PZ-MECH-05" and _lvl == "hard":
+		_expect(not scr.src_attach_offered() and not srcs.any(func(id: String) -> bool: return scr.src_shown(id)),
+			"PZ-MECH-05 hard: the tune from the notebook only (6.8)")
+		return
 	if _lvl == "easy":
 		_expect(srcs.all(func(id: String) -> bool: return scr.src_shown(id)) and not scr.src_attach_offered(),
 			"%s easy: the sources beside it at once" % pz)
@@ -378,6 +385,9 @@ func _zone12(lvl: String) -> void:
 		_expect(_heard("DLG-TARN12-021"), "the hint after the notes")
 	# up into the mechanism room
 	await _tap_exit(ex, "VP-TOW-LANDING")
+	await _tap_exit(ex, "VP-MECH-1")
+	# QA Н-2: the first tap on the stair is Clara's look up it, on the landing; the next one goes up
+	_expect(_g.state.vp == "VP-TOW-LANDING" and _heard("DLG-Z12-004"), "the stair: the line on the landing (%s)" % _g.state.vp)
 	await _tap_exit(ex, "VP-MECH-1")
 	_expect(_g.state.vp == "VP-MECH-1" and _heard("DLG-MECH-001"), "the mechanism room (%s)" % _g.state.vp)
 	await _shot("mech")

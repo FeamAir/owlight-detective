@@ -339,9 +339,15 @@ static func use_exit(st: GameState, ex: Dictionary) -> Dictionary:
 			if ol.has("line") or ol.has("lines"):
 				_add_line(res, cycle_line(st, "exit:%s>%s" % [st.vp, ex["to"]], ol))
 		return res
+	var once: Variant = ex.get("first_use_line")
+	if once != null and not st.has("line." + str(once)) and ex.get("first_use_stay", false):
+		# zone 12 (QA zone12-blockout-r1 Н-2): the line is a look at the way from here — the first tap says it and
+		#   stays, the next one goes
+		res["kind"] = "line"
+		_add_line(res, once)
+		return res
 	res["kind"] = "move"
 	res["to"] = ex["to"]
-	var once: Variant = ex.get("first_use_line")
 	if once != null and not st.has("line." + str(once)):
 		_add_line(res, once)
 	return res

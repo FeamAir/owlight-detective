@@ -2274,19 +2274,23 @@ PZ-MECH-03:   # «Режим „замок“» (6.7, T11): levers — [знак
   hard:
     show: casing
     check: whole
-    cased: [1, 2]          # тяги под кожухом (номера в links с 0) — на табличке значками
+    cased: [2]             # v0.4: под кожухом ровно тяга от колеса (номер в links с 0) — на кожухе табличка значками
     levers: [[owl, up], [wave, up], [key, down], [feather, up], [star, up], [gear, up]]
     wheels: [[pendulum, right], [moon, left]]
+    # v0.4: тяга колеса — каждый щелчок; star ↑ → gear ↑ — обманка (star не в списке)
     links: [{ by: [owl, up], moves: [feather, up] }, { by: [key, down], moves: [wave, down] },
-            { by: [star, up], moves: [gear, up] }]
-    stops: [{ sign: feather, when: { sign: key, moved: true } }, { sign: gear, when: { sign: pendulum, clicks: 2 } }]
-PZ-MECH-05:   # «Колокола» (6.8, T12): keys — цвет колокола, к которому ведёт рукоять (слева направо); unmarked — номера
-  #   рукоятей (с 1), чьи колокола без метки (С); handles — метки рукоятей: shape (Л), none + провода (Н),
-  #   shape_shuffled (С: проволоки в коробе); answer — номера рукоятей для мелодии PZ-HALL-01.all.melody
-  easy:   { keys: [blue, red, white, green, yellow], handles: shape, answer: [2, 1, 1, 5, 4], check: per_note }
-  normal: { keys: [white, green, red, yellow, blue], handles: none, answer: [3, 5, 5, 4, 2], check: whole }
-  hard:   { keys: [yellow, blue, red, white, green], unmarked: [2, 5], handles: shape_shuffled, answer: [3, 2, 2, 1, 5],
-            check: whole }
+            { by: [pendulum, right], moves: [gear, up] }, { by: [star, up], moves: [gear, up] }]
+    stops: [{ sign: feather, when: { sign: key, moved: true } }, { sign: gear, when: { sign: wave, moved: true } }]
+PZ-MECH-05:   # «Колокола» (6.8, T12; v0.3): keys — цвет колокола, к которому ведёт рукоять (слева направо);
+  #   shift / bells — колокола по кругу от колокола над лестницей (0), по часовой снизу: bells[(k + shift) mod 5] = keys[k];
+  #   handle_marks — метки рукоятей (Л — формы), wires — проволоки видны (Л, Н) / в коробе (С, на коробе схема
+  #   проводки с отметкой «лестница» — wiring_plate); answer — номера рукоятей для мелодии PZ-HALL-01.all.melody
+  easy:   { keys: [blue, red, white, green, yellow], shift: 0, bells: [blue, red, white, green, yellow],
+            handle_marks: shape, wires: visible, answer: [2, 1, 1, 5, 4], check: per_note }
+  normal: { keys: [white, green, red, yellow, blue], shift: 2, bells: [yellow, blue, white, green, red],
+            handle_marks: none, wires: visible, answer: [3, 5, 5, 4, 2], check: whole }
+  hard:   { keys: [yellow, blue, red, white, green], shift: 2, bells: [white, green, yellow, blue, red],
+            handle_marks: none, wires: boxed, wiring_plate: true, answer: [3, 2, 2, 1, 5], check: whole }
 
 # ======================================================================== зона 13 (slice-13-spec v0.3, 10.1) — финал
 # Обсерватория и обвинение. Проверки — tools/zone13_data.py (data_build, spec 11.2); отчёт:

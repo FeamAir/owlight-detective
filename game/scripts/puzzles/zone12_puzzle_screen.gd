@@ -12,7 +12,8 @@ extends Zone11PuzzleScreen
 ##   mech_clock (MECH-04)  — the setting dial, «Вперёд» / «Назад» (the hour hand follows), «Пустить бой»; hard — the
 ##                           great dial from inside, the numerals mirrored;
 ##   mech_panel (MECH-03)  — levers (a ratchet), wheels (clicks 0–3), the links push at once, «Взвести» / «Сброс»;
-##   mech_bells (MECH-05)  — five handles, the bells above them; «Звонить» (easy — note by note).
+##   mech_bells (MECH-05)  — five handles, the ring of bells overhead (the stair's bell first); easy, normal — the
+##                           wires; hard — the casing with the wiring plate; «Звонить» (easy — note by note).
 ## Rules 29 / C.4 (sources), 70a / 76 (the pause 3 → 6 → 10 s; normal and hard check the whole and clear it after a
 ## mistake) as in zones 8–11. Rules and answers: Zone12Puzzles. Tests drive it with set_answer(solution) + check().
 
@@ -23,6 +24,7 @@ const SOURCES12 := {
 	"PZ-QUIET-02": [["CL-HALL-DIAL", "SNAP-HALL-DIAL"]],
 	"PZ-MECH-03": [["CL-LOCK-MODE"]],
 	"PZ-MECH-04": [["DOC-CLIP-001"]],
+	"PZ-MECH-05": [["CODE-HALL-MELODY"]],     # QA С-3 (6.8): easy — beside, normal — «Приложить», hard — the notebook only
 }
 const ACTIONS := ["up", "down", "right", "left"]
 const ACT_SIGN := {"up": "↑", "down": "↓", "right": "→", "left": "←"}
@@ -33,14 +35,29 @@ const BELL_COL := {"red": Color(0.66, 0.2, 0.16), "yellow": Color(0.85, 0.69, 0.
 	"blue": Color(0.23, 0.35, 0.6), "white": Color(0.91, 0.89, 0.85)}
 
 var _sock := 0                       # quiet_wall: the socket being written
+var _touched := {}                   # easy: the discs / couplings the player has set (QA Н-1: no ✓ before a touch)
 
 
 func sources_table() -> Dictionary:
 	return SOURCES12
 
 
+## A side-list button a little lower than the 88 of the screens (QA Н-7: the lists of normal / hard fit in view).
+func _sbtn(text: String, on: bool, cb: Callable, w: float = 0.0) -> Button:
+	var b := _btn(text, on, cb, w)
+	b.custom_minimum_size.y = 66
+	return b
+
+
 func _bg_name() -> String:
 	return ""                         # cu_quiet_* / cu_mech_* — the blockout of zone 12; the screens are drawn by code
+
+
+## MECH-05 on hard: the tune only from the notebook (6.8) — nothing to put beside.
+func src_attach_offered() -> bool:
+	if pz == "PZ-MECH-05" and level() == "hard":
+		return false
+	return super.src_attach_offered()
 
 
 # ------------------------------------------------------------ open / fresh / review
@@ -196,6 +213,7 @@ func turn_disc(i: int, step: int) -> void:
 	if _done or locked():
 		return
 	input["discs"][i] = _cycle(str(input["discs"][i]), step)
+	_touched["d%d" % i] = true
 	_save_progress()
 	_refresh()
 	if str(_v.get("check", "whole")) == "per_disc":
@@ -204,7 +222,7 @@ func turn_disc(i: int, step: int) -> void:
 
 
 func disc_clicked(i: int) -> bool:
-	return str(_v.get("check", "whole")) == "per_disc" \
+	return str(_v.get("check", "whole")) == "per_disc" and _touched.has("d%d" % i) \
 		and Zone12Puzzles.quiet01_check(Game.data, level(), input["discs"])["right"][i]
 
 
@@ -214,8 +232,8 @@ func _side_quiet_door() -> void:
 	for i in 4:
 		var ii: int = i
 		side.add_child(_row([_row_label("%s %s%s" % [names[i], _sign_name(str(input["discs"][i])), "  ✓" if disc_clicked(i) else ""]),
-			_btn("◀", false, func() -> void: turn_disc(ii, -1), 90),
-			_btn("▶", false, func() -> void: turn_disc(ii, 1), 90)]))
+			_sbtn("◀", false, func() -> void: turn_disc(ii, -1), 90),
+			_sbtn("▶", false, func() -> void: turn_disc(ii, 1), 90)]))
 
 
 func _draw_quiet_door() -> void:
@@ -297,15 +315,21 @@ func _draw_quiet_wall() -> void:
 	var lines: Array = _v.get("lines", [])
 	var erased: Array = _v.get("erased", [])
 	var marks := str(_v.get("dial", "marks"))
-	var rr := minf(34.0, (board.size.y - 60.0) / maxf(1.0, lines.size()) * 0.42)
+	# QA С-6: the lines fill the free space left of the source (two columns when there are more than five), the dials
+	#   as large as the room allows — on hard both hands are read by the ticks only
+	var ncol := 2 if lines.size() > 5 else 1
+	var rows := ceili(lines.size() / float(ncol))
+	var colw := (board.size.x * 0.58 - 40.0) / ncol
+	var rr := minf(minf(64.0, (board.size.y - 60.0) / maxf(1.0, rows) * 0.42), colw / 6.2)
 	for i in lines.size():
 		var ln := Zone12Puzzles.parse_line(lines[i])
-		var y := 40.0 + rr + i * (rr * 2.3)
+		var x0 := 40.0 + (i / rows) * colw
+		var y := 40.0 + rr + (i % rows) * (rr * 2.3)
 		var faded := erased.has(i)
 		var ink := Color(CHARCOAL, 0.35 if faded else 1.0)
 		var hands := [int(ln["l"])] if int(ln["r"]) == -1 else [int(ln["l"]), int(ln["r"])]
 		for k in hands.size():
-			var c := Vector2(70 + k * (rr * 2.6), y)
+			var c := Vector2(x0 + rr + 10 + k * (rr * 2.6), y)
 			board.draw_arc(c, rr, 0, TAU, 28, ink, 2.0)
 			for h in 12:
 				var show := marks == "numerals" or (marks == "marks_3_6_9_12" and h % 3 == 0) or marks == "marks"
@@ -316,8 +340,8 @@ func _draw_quiet_wall() -> void:
 			board.draw_line(c, c + Vector2(sin(a), -cos(a)) * rr * 0.75, ink, 3.0)
 			if marks == "numerals":
 				_txt(c + Vector2(rr + 4, 6), str(int(hands[k])), TXT - 12, ink)
-		if ln["x"]:
-			board.draw_line(Vector2(40, y), Vector2(70 + rr * 4.0, y - 4), CHARCOAL, 4.0)
+		if ln["x"]:                                      # the strike: across, a little slanted, the hands still seen
+			board.draw_line(Vector2(x0, y + rr * 0.55), Vector2(x0 + rr * 5.4, y - rr * 0.55), Color(CHARCOAL, 0.7), 3.0)
 	# the rule of Tarn under the first line, in signs: a crossed dial, then [11, 11] — «считать»
 	if src_shown("CL-HALL-DIAL"):
 		var lg := Rect2(Vector2(board.size.x * 0.6, 30), Vector2(board.size.x * 0.36, board.size.y * 0.55))
@@ -335,6 +359,7 @@ func toggle_coupling(i: int) -> void:
 	if _done or locked():
 		return
 	input["couplings"][i] = "I" if str(input["couplings"][i]) == "D" else "D"
+	_touched["c%d" % i] = true
 	_save_progress()
 	_refresh()
 
@@ -348,22 +373,33 @@ func pick_wheel(z: int) -> void:
 
 
 func coupling_clicked(i: int) -> bool:
-	return str(_v.get("check", "whole")) == "per_step" \
+	return str(_v.get("check", "whole")) == "per_step" and _touched.has("c%d" % i) \
 		and Zone12Puzzles.mech01_check(Game.data, level(), input["couplings"], int(input["wheel"]))["right"][i]
 
 
 func _side_mech_frame() -> void:
+	# QA Н-7: two couplings a row, the tray four wheels a row, the buttons a little lower — all in view on hard
 	var c: Array = input["couplings"]
+	var row: Array = []
 	for i in c.size():
 		var ii: int = i
 		var word := Game.t("pz.mech01.direct" if str(c[i]) == "D" else "pz.mech01.gear")
-		side.add_child(_btn("%d. %s%s" % [i + 1, word, "  ✓" if coupling_clicked(i) else ""], false,
-			func() -> void: toggle_coupling(ii), 420))
+		row.append(_sbtn("%d. %s%s" % [i + 1, word, " ✓" if coupling_clicked(i) else ""], false,
+			func() -> void: toggle_coupling(ii), 207))
+		if row.size() == 2:
+			side.add_child(_row(row))
+			row = []
+	if not row.is_empty():
+		side.add_child(_row(row))
 	var tray: Array = []
 	for z in _v.get("tray", []):
 		var zz := int(z)
-		tray.append(_btn(str(zz), int(input["wheel"]) == zz, func() -> void: pick_wheel(zz), 80))
-	side.add_child(_row(tray))
+		tray.append(_sbtn(str(zz), int(input["wheel"]) == zz, func() -> void: pick_wheel(zz), 100))
+		if tray.size() == 4:
+			side.add_child(_row(tray))
+			tray = []
+	if not tray.is_empty():
+		side.add_child(_row(tray))
 
 
 func _draw_mech_frame() -> void:
@@ -418,12 +454,13 @@ func _side_mech_lever() -> void:
 
 func _draw_mech_lever() -> void:
 	board.draw_rect(Rect2(Vector2(10, 10), board.size - Vector2(20, 20)), Color(0.22, 0.2, 0.2))
-	var c := Vector2(board.size.x * 0.5, board.size.y * 0.3)
+	# QA Н-3: the wheel low enough for the two captions above it to sit inside the field
+	var c := Vector2(board.size.x * 0.5, maxf(board.size.y * 0.3, 170.0))
 	board.draw_arc(c, 90, 0, TAU, 32, IRON, 14.0)
 	board.draw_line(c, c + Vector2(60, 150), IRON, 12.0)
 	board.draw_arc(c + Vector2(66, 160), 10, 0, TAU, 12, UiKit.IVORY, 3.0)
-	_txt(c + Vector2(-140, -110), Game.t("pz.mech02.mode.clock"), TXT - 6, UiKit.LAMP)
-	_txt(c + Vector2(80, -110), Game.t("pz.mech02.mode.lock"), TXT - 6, UiKit.IVORY)
+	_txt(c + Vector2(-220, -100), Game.t("pz.mech02.mode.clock"), TXT - 6, UiKit.LAMP)
+	_txt(c + Vector2(80, -100), Game.t("pz.mech02.mode.lock"), TXT - 6, UiKit.IVORY)
 	board.draw_line(Vector2(c.x - 200, board.size.y - 30), Vector2(c.x + 200, board.size.y - 30), UiKit.IVORY, 2.0)  # the floor; out of reach
 
 
@@ -450,9 +487,7 @@ func _side_mech_clock() -> void:
 		_btn("▶▶", false, func() -> void: move_hands(60), 200)]))
 	side.add_child(_row([_btn(Game.t("pz.mech04.back"), false, func() -> void: move_hands(-5), 200),
 		_btn(Game.t("pz.mech04.forward"), false, func() -> void: move_hands(5), 200)]))
-	var hc := hands_clicked()
-	if bool(hc["hour_ok"]) or bool(hc["minute_ok"]):
-		side.add_child(_row_label("✓"))
+	# QA Н-8: no lone «✓» here — on easy a hand in place is lit on the dial itself
 
 
 func _draw_mech_clock() -> void:
@@ -520,56 +555,117 @@ func _side_mech_panel() -> void:
 			lab = "%s %s" % [_sign_name(ss), ACT_SIGN.get(str(p["levers"][ss]), "") if int(st[ss]) == 1 else "·"]
 		else:
 			lab = "%s %d" % [_sign_name(ss), int(st[ss])]
-		row.append(_btn(lab, false, func() -> void: move_control(ss), 200))
-		if row.size() == 2:
+		row.append(_sbtn(lab, false, func() -> void: move_control(ss), 138))
+		if row.size() == 3:
 			side.add_child(_row(row))
 			row = []
 	if not row.is_empty():
 		side.add_child(_row(row))
-	side.add_child(_btn(Game.t("pz.mech03.reset"), false, reset_panel, 300))
+	side.add_child(_sbtn(Game.t("pz.mech03.reset"), false, reset_panel, 300))
 
 
 func _draw_mech_panel() -> void:
+	# 6.7 (v0.4, QA К-1, С-1, С-2): every lever shows its travel (the ratchet's arrow), a lever going down starts at the
+	#   top; every rod has its own lane and colour from the lever (or wheel) that drives it (a square clamp) to the lever
+	#   it pushes (a pin); every stop has its own dashed brass lane from its condition (a wheel's tag of clicks, a lever's
+	#   arrow) to the pawl at the lever it holds. Easy: the arrows «что сдвинет» at the pins. Hard: the casing hides the
+	#   wheel's rod; its plate says it in signs: wheel · click → lever and its way.
 	board.draw_rect(Rect2(Vector2(10, 10), board.size - Vector2(20, 20)), Color(0.27, 0.2, 0.14))
 	var p := panel_p()
 	var st: Dictionary = input["state"]
 	var order := Zone12Puzzles.panel_order(p)
+	var easy := str(_v.get("show", "arrows")) == "arrows"
 	var pos := {}
 	var w := (board.size.x - 80.0) / maxf(1.0, order.size())
+	var y0 := 60.0
 	for i in order.size():
 		var s := str(order[i])
-		var c := Vector2(60 + w * (i + 0.5), board.size.y * 0.35)
+		var c := Vector2(40 + w * (i + 0.5), y0)
 		pos[s] = c
-		_mark(c, 28, s)
+		_mark(c, 24, s)
 		if p["levers"].has(s):
 			var up := str(p["levers"][s]) == "up"
-			var moved := int(st[s]) == 1
-			var dy := (-1.0 if up else 1.0) * (60.0 if moved else 0.0)
-			board.draw_line(c + Vector2(0, 50), c + Vector2(0, 110 + dy), IRON, 8.0)
-			board.draw_circle(c + Vector2(0, 110 + dy), 12, BRASS)
-			if str(_v.get("show", "arrows")) == "arrows":
-				_txt(c + Vector2(-10, 190), str(ACT_SIGN[p["levers"][s]]), TXT - 6, UiKit.IVORY)
+			var top := c + Vector2(0, 44)
+			var bot := c + Vector2(0, 134)
+			board.draw_line(top, bot, Color(0.12, 0.09, 0.07), 16.0)                    # the slot
+			_travel_arrow(c + Vector2(24, 89), up)                                      # the ratchet's way
+			var at_start := int(st[s]) == 0
+			var knob := (bot if up else top) if at_start else (top if up else bot)
+			board.draw_circle(knob, 13, BRASS)
 		else:
-			board.draw_arc(c + Vector2(0, 110), 36, 0, TAU, 24, IRON, 6.0)
-			_txt(c + Vector2(-8, 120), str(int(st[s])), TXT - 6, UiKit.LAMP)
-			if str(_v.get("show", "arrows")) == "arrows":
-				_txt(c + Vector2(-10, 190), str(ACT_SIGN[p["wheels"][s]]), TXT - 6, UiKit.IVORY)
-	# the links behind the glass (hard: the cased ones are hidden), the stops as small brass pins
-	var cased: Array = _v.get("cased", []) if str(_v.get("show", "")) == "casing" else []
+			var wc := c + Vector2(0, 89)
+			board.draw_arc(wc, 34, 0, TAU, 24, IRON, 6.0)
+			_txt(wc + Vector2(-8, 10), str(int(st[s])), TXT - 6, UiKit.LAMP)
+			var cw := str(p["wheels"][s]) == "right"                                    # the click's way round
+			var a1 := -PI * 0.75
+			var a2 := -PI * 0.25
+			board.draw_arc(wc, 44, a1, a2, 12, UiKit.IVORY, 2.0)
+			var tip := wc + Vector2.from_angle(a2 if cw else a1) * 44
+			board.draw_circle(tip, 5, UiKit.IVORY)
+	var cased: Array = []
+	if str(_v.get("show", "")) == "casing":
+		for x in _v.get("cased", []):
+			cased.append(int(x))                                                          # QA С-1: JSON gives 1.0
+	var rod_cols := [Color(0.5, 0.68, 0.85), Color(0.86, 0.5, 0.3), Color(0.55, 0.8, 0.42), Color(0.8, 0.62, 0.9)]
+	var lanes: Array = []                   # [kind, data, colour]
 	for k in p["links"].size():
-		var ln: Dictionary = p["links"][k]
-		var a: Vector2 = pos.get(str(ln["by"][0]), Vector2.ZERO)
-		var b2: Vector2 = pos.get(str(ln["moves"][0]), Vector2.ZERO)
-		if cased.has(k):
-			board.draw_rect(Rect2(Vector2(minf(a.x, b2.x), a.y + 140), Vector2(absf(b2.x - a.x), 24)), Color(0.15, 0.11, 0.08))
-			continue
-		board.draw_line(a + Vector2(0, 150), b2 + Vector2(0, 150), IRON.lightened(0.3), 3.0)
-		board.draw_circle(b2 + Vector2(0, 150), 6, IRON.lightened(0.3))
+		if not cased.has(k):
+			lanes.append(["rod", p["links"][k], rod_cols[k % rod_cols.size()]])
 	for s in p["stops"]:
-		var t: Vector2 = pos.get(str(s["sign"]), Vector2.ZERO)
-		var by: Vector2 = pos.get(str(s["when"].get("sign", "")), Vector2.ZERO)
-		board.draw_line(by + Vector2(0, 175), t + Vector2(0, 175), BRASS_DARK, 2.0)
-		board.draw_circle(t + Vector2(0, 175), 5, BRASS)
+		lanes.append(["stop", s, BRASS])
+	var ly := y0 + 180.0
+	var n := lanes.size()
+	for li in n:
+		var y := ly + li * 26.0
+		var ox := (li - (n - 1) * 0.5) * 8.0           # each lane's drops a little apart: no two routes on one line
+		var kind := str(lanes[li][0])
+		var col: Color = lanes[li][2]
+		if kind == "rod":
+			var ln: Dictionary = lanes[li][1]
+			var a: Vector2 = pos.get(str(ln["by"][0]), Vector2.ZERO) + Vector2(ox, 150)
+			var b2: Vector2 = pos.get(str(ln["moves"][0]), Vector2.ZERO) + Vector2(ox, 150)
+			board.draw_polyline(PackedVector2Array([a, Vector2(a.x, y), Vector2(b2.x, y), b2]), col, 3.0)
+			board.draw_rect(Rect2(a - Vector2(6, 6), Vector2(12, 12)), col)                   # the clamp on the driver
+			board.draw_circle(b2, 6, col)                                                      # the pin on the pushed
+			if easy:
+				_txt(Vector2(b2.x + 8, y - 4), str(ACT_SIGN[str(ln["moves"][1])]), TXT - 10, col)
+		else:
+			var sp: Dictionary = lanes[li][1]
+			var t: Vector2 = pos.get(str(sp["sign"]), Vector2.ZERO) + Vector2(ox, 150)
+			var cs := str(sp["when"].get("sign", ""))
+			var by: Vector2 = pos.get(cs, Vector2.ZERO) + Vector2(ox, 150)
+			for seg in [[by, Vector2(by.x, y)], [Vector2(by.x, y), Vector2(t.x, y)], [Vector2(t.x, y), t]]:
+				board.draw_dashed_line(seg[0], seg[1], col, 2.5, 8.0)
+			# the pawl at the held lever
+			board.draw_colored_polygon(PackedVector2Array([t + Vector2(-8, 8), t + Vector2(8, 8), t + Vector2(0, -6)]), col)
+			# the condition: a wheel's tag of clicks (dots) or a lever's way
+			if sp["when"].has("clicks"):
+				for d in int(sp["when"]["clicks"]):
+					board.draw_circle(by + Vector2(-6 + d * 10, 10), 4, col)
+			else:
+				_travel_arrow(by + Vector2(0, 12), str(p["levers"].get(cs, "up")) == "up", col)
+	if not cased.is_empty():
+		var box := Rect2(Vector2(30, ly + n * 26.0 + 4), Vector2(board.size.x - 60, 64))
+		board.draw_rect(box, Color(0.14, 0.1, 0.07))
+		var plate := Rect2(box.get_center() - Vector2(170, 24), Vector2(340, 48))
+		board.draw_rect(plate, BRASS.darkened(0.15))
+		for k in cased:
+			if k < 0 or k >= p["links"].size():
+				continue
+			var ln: Dictionary = p["links"][k]
+			var q := plate.position + Vector2(40, 24)
+			_mark(q, 18, str(ln["by"][0]))
+			board.draw_circle(q + Vector2(40, 0), 5, UiKit.INK)                                # · one click
+			_txt(q + Vector2(70, 10), "→", TXT - 6, UiKit.INK)
+			_mark(q + Vector2(150, 0), 18, str(ln["moves"][0]))
+			_travel_arrow(q + Vector2(195, 0), str(ln["moves"][1]) == "up", UiKit.INK)
+
+
+## A lever's way (the ratchet): a chevron up or down.
+func _travel_arrow(c: Vector2, up: bool, col: Color = UiKit.IVORY) -> void:
+	var s := -1.0 if up else 1.0
+	board.draw_line(c + Vector2(0, -14 * s), c + Vector2(0, 14 * s), col, 3.0)
+	board.draw_colored_polygon(PackedVector2Array([c + Vector2(-8, 6 * s), c + Vector2(8, 6 * s), c + Vector2(0, 16 * s)]), col)
 
 
 # ============================================================ MECH-05 «Колокола» (6.8)
@@ -600,6 +696,7 @@ func clear_pulls() -> void:
 
 
 func _side_mech_bells() -> void:
+	_attach_button()
 	var row: Array = []
 	for i in 5:
 		var ii: int = i + 1
@@ -611,27 +708,86 @@ func _side_mech_bells() -> void:
 
 
 func _draw_mech_bells() -> void:
+	# 6.8 (v0.3): the view up — the five bells in their ring, the bell over the stair (the stair glyph) is position 0,
+	#   the positions go clockwise; the handles in a row below. Easy, normal — a wire from each handle to the bell it
+	#   rings; hard — the wires go into a casing, on it the brass wiring plate (its «лестница» mark at the top: the
+	#   player turns it in the mind to the stair's bell overhead and reads which handle rings which bell).
 	board.draw_rect(Rect2(Vector2(10, 10), board.size - Vector2(20, 20)), Color(0.2, 0.19, 0.2))
-	var above := Zone12Puzzles.bells_above(Game.data, level())
-	var keys := Zone12Puzzles._strs(_v.get("keys", []))
-	var un := Zone12Puzzles.unmarked(Game.data, level())
-	var hard := str(_v.get("handles", "")) == "shape_shuffled"
-	var w := (board.size.x - 80.0) / 5.0
+	var ring := Zone12Puzzles.bells_ring(Game.data, level())
+	var hy := board.size.y - 90.0
+	var c := Vector2(board.size.x * 0.32, board.size.y * 0.3)
+	var r := minf(board.size.x, board.size.y) * 0.2
+	board.draw_arc(c, r, 0, TAU, 48, IRON.lightened(0.1), 3.0)
+	_stair_glyph(c + Vector2.from_angle(deg_to_rad(135.0)) * (r + 52.0), 1.0)
+	for p in ring.size():
+		var q := _bell_at(c, r, p)
+		var col := str(ring[p])
+		board.draw_circle(q, 30, BRASS)
+		board.draw_circle(q, 13, BELL_COL.get(col, UiKit.IVORY))
+		_txt(q + Vector2(-9, 9), str(SHAPE_SIGN.get(Zone12Puzzles.COLOR_SHAPE.get(col, ""), "")), TXT - 10, UiKit.INK)
+	var w := (board.size.x * 0.62 - 40.0) / 5.0
+	if Zone12Puzzles.wires_visible(Game.data, level()):
+		for i in 5:
+			var q := _bell_at(c, r, Zone12Puzzles.bell_of(Game.data, level(), i + 1))
+			board.draw_line(Vector2(40.0 + w * (i + 0.5), hy), q, IRON.lightened(0.25), 2.0)
+	else:
+		var box := Rect2(Vector2(30, hy - 130), Vector2(board.size.x - 60, 120))
+		for p in 5:                                    # the wires from the bells down into the casing (not followable)
+			var q := _bell_at(c, r, p)
+			board.draw_line(q, Vector2(q.x, box.position.y), IRON.lightened(0.25), 2.0)
+		board.draw_rect(box, Color(0.12, 0.1, 0.08))
+		_wiring_plate(Vector2(board.size.x * 0.8, box.position.y + box.size.y * 0.5), box.size.y * 0.34)
 	for i in 5:
-		var x := 40 + w * (i + 0.5)
-		var col := str(above[i]) if i < above.size() else ""
-		var bell_idx := keys.find(col) + 1
-		var marked := not un.has(bell_idx)
-		board.draw_circle(Vector2(x, 90), 40, BRASS)
-		if marked:
-			board.draw_circle(Vector2(x, 130), 14, BELL_COL.get(col, UiKit.IVORY))
-			_txt(Vector2(x - 10, 180), str(SHAPE_SIGN.get(Zone12Puzzles.COLOR_SHAPE.get(col, ""), "")), TXT - 8, UiKit.IVORY)
-		# the wires: normal — from each handle up to its own bell (they cross); hard — into the casing
-		var hx := x
-		var target_i := above.find(keys[i]) if i < keys.size() else i
-		var tx := 40 + w * (target_i + 0.5)
-		if hard:
-			board.draw_rect(Rect2(Vector2(40, 210), Vector2(board.size.x - 80, 60)), Color(0.12, 0.1, 0.08))
-		else:
-			board.draw_line(Vector2(hx, board.size.y - 90), Vector2(tx, 140), IRON.lightened(0.25), 2.0)
-		board.draw_rect(Rect2(Vector2(hx - 14, board.size.y - 90), Vector2(28, 60)), Color(0.45, 0.35, 0.25))
+		var x := 40.0 + w * (i + 0.5)
+		board.draw_rect(Rect2(Vector2(x - 14, hy), Vector2(28, 60)), Color(0.45, 0.35, 0.25))
+		_txt(Vector2(x - 6, hy + 84), str(i + 1), TXT - 10, UiKit.IVORY)
+	# the hall's tune beside (easy at once, normal once put beside; hard — the notebook only)
+	var src := Rect2(Vector2(board.size.x * 0.6, 24), Vector2(board.size.x * 0.37, 110))
+	if src_shown("CODE-HALL-MELODY"):
+		_melody_strip(src)
+	elif level() == "normal":
+		_dashed(src)
+
+
+## The tune of the hall clock (PZ-HALL-01 melody): its notes as the hammers' colours and shapes, in order.
+func _melody_strip(r: Rect2) -> void:
+	board.draw_rect(r, UiKit.IVORY)
+	_lines(r.position + Vector2(10, 28), Zone2PuzzleScreen.source_name("CODE-HALL-MELODY"), TXT - 12, UiKit.INK, r.end.x)
+	var notes: Array = Game.data.values("PZ-HALL-01", level()).get("melody", [])
+	for k in notes.size():
+		var n: Variant = notes[k]
+		var col := str(n[0]) if typeof(n) == TYPE_ARRAY else str(n)
+		var q := r.position + Vector2(36 + k * 56, r.size.y - 34)
+		board.draw_circle(q, 18, BELL_COL.get(col, UiKit.INK))
+		_txt(q + Vector2(-9, 9), str(SHAPE_SIGN.get(Zone12Puzzles.COLOR_SHAPE.get(col, ""), "")), TXT - 12, UiKit.INK)
+
+
+## Ring position p (0 — the bell over the stair) on the screen: clockwise from the lower left.
+func _bell_at(c: Vector2, r: float, p: int) -> Vector2:
+	return c + Vector2.from_angle(deg_to_rad(135.0 + p * 72.0)) * r
+
+
+## The brass wiring plate on the casing (hard): five points on a circle, the «лестница» mark (the stair glyph) at the
+## top over point 0, the points clockwise; from point (k + shift) mod 5 a line down to the tick of handle k + 1.
+func _wiring_plate(c: Vector2, r: float) -> void:
+	board.draw_rect(Rect2(c - Vector2(r * 1.6, r * 1.45), Vector2(r * 3.2, r * 2.9)), BRASS.darkened(0.2))
+	_stair_glyph(c + Vector2(0, -r - 4), 0.4)
+	var ticks: Array[Vector2] = []
+	for k in 5:
+		ticks.append(c + Vector2(-r * 1.3 + k * r * 0.65, r * 1.3))
+		_txt(ticks[k] + Vector2(-5, -2), str(k + 1), TXT - 14, UiKit.INK)
+	for p in 5:
+		board.draw_circle(c + Vector2.from_angle(deg_to_rad(-90.0 + p * 72.0)) * r * 0.7, 5, UiKit.INK)
+	for k in 5:
+		var p := Zone12Puzzles.bell_of(Game.data, level(), k + 1)
+		var q := c + Vector2.from_angle(deg_to_rad(-90.0 + p * 72.0)) * r * 0.7
+		board.draw_line(q, ticks[k] - Vector2(0, 16), UiKit.INK, 1.5)
+
+
+## The stair mark: three steps (the bell over the stair in the ring; the «лестница» mark on the plate).
+func _stair_glyph(o: Vector2, s: float) -> void:
+	var pts := PackedVector2Array()
+	for k in 4:
+		pts.append(o + Vector2(-24 + k * 16, 18 - k * 12) * s)
+		pts.append(o + Vector2(-8 + k * 16, 18 - k * 12) * s)
+	board.draw_polyline(pts, UiKit.IVORY, 3.0 * s + 1.0)
