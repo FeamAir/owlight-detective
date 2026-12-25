@@ -29,7 +29,7 @@
  },
  "HS-BOUD-VERDOOR": {
   "pano": "pan_boud_1_eve",
-  "pano_sha1": "9a2afd6cf6593cd9551b922a8819139ba61d1b0b",
+  "pano_sha1": "0da5dd1f1d0098766be276c4ccacc61d3765d06e",
   "spec": {
    "h": 960,
    "pitch": -7.3,
@@ -239,7 +239,7 @@
  },
  "HS-MUS-PIANOLA": {
   "pano": "pan_mus_1_eve",
-  "pano_sha1": "c2a23ccd916fd85127241b406ff2f50db622ae9a",
+  "pano_sha1": "e85541e7dde2cda35851f140d1a96b8b7f6a4017",
   "spec": {
    "h": 960,
    "pitch": -20.7,
@@ -253,7 +253,7 @@
  },
  "HS-NURS-P29": {
   "pano": "pan_nurs_1_lantern",
-  "pano_sha1": "268f643a9fdc33b246434ce49320adfe22ccddc4",
+  "pano_sha1": "0aef2e554b95a16c9bdd5b1bb3c5c3e4b1bf3600",
   "spec": {
    "h": 960,
    "pitch": -8.3,
@@ -267,7 +267,7 @@
  },
  "HS-NURS-TOWER": {
   "pano": "pan_nurs_1_lantern",
-  "pano_sha1": "268f643a9fdc33b246434ce49320adfe22ccddc4",
+  "pano_sha1": "0aef2e554b95a16c9bdd5b1bb3c5c3e4b1bf3600",
   "spec": {
    "h": 960,
    "pitch": -6.8,
@@ -309,7 +309,7 @@
  },
  "HS-SEC-CORRDOOR": {
   "pano": "pan_sec_1_eve",
-  "pano_sha1": "0a3cb87aff04881ed5ce109a8fbcf5a5e39f7060",
+  "pano_sha1": "fad3ae40b8a835e01762595df347f7fb78e41d42",
   "spec": {
    "h": 960,
    "pitch": -8.1,
@@ -323,7 +323,7 @@
  },
  "HS-SEC-PHONE": {
   "pano": "pan_sec_1_eve",
-  "pano_sha1": "0a3cb87aff04881ed5ce109a8fbcf5a5e39f7060",
+  "pano_sha1": "fad3ae40b8a835e01762595df347f7fb78e41d42",
   "spec": {
    "h": 960,
    "pitch": -0.5,
