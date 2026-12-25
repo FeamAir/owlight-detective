@@ -1708,6 +1708,10 @@ PZ-DIN-02:
     left_1945: [TARN, VERONICA, JULIAN, FELIX]
     in_study: [TARN, VERONICA, JULIAN]
     answer: FELIX
+  # режимы экрана по уровням (6.7) — как в test: не значения загадки, а то, что дано игроку
+  easy:   { seats_filled: true, sources_tray: all, check: per_step }
+  normal: { seats_filled: false, sources_tray: attach, check: whole }
+  hard:   { seats_filled: false, sources_tray: none, check: whole }
 
 # ======================================================================== зона 12 (slice-12-spec v0.2, 10.2)
 EV-ZONE12-ENTER:   # сюжетный час (как в test)

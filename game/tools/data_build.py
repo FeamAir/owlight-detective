@@ -356,6 +356,21 @@ def check_text_params(d: dict, rep: Report) -> dict:
     return literals
 
 
+def check_release_levels(d: dict, rep: Report) -> None:
+    """An entry in both values files has the same level rows (easy / normal / hard) in each: release replaces the test
+    entry whole (no fallback per level), so a level missing in release silently gives that level `all` only — PZ-DIN-02
+    lost its screen modes in release that way (QA zone 11 r1)."""
+    t, r = d["values"]["test"] or {}, d["values"]["release"] or {}
+    for ident in sorted(set(t) & set(r)):
+        if not (isinstance(t[ident], dict) and isinstance(r[ident], dict)):
+            continue
+        lt = {k for k in ("easy", "normal", "hard") if k in t[ident]}
+        lr = {k for k in ("easy", "normal", "hard") if k in r[ident]}
+        if lt != lr:
+            rep.err(f"values: {ident} has level rows {sorted(lt) or '—'} in test.yaml but {sorted(lr) or '—'} in "
+                    f"release.yaml — release replaces the whole entry, so the levels must be the same")
+
+
 def check_card_numbers(d: dict, rep: Report) -> None:
     """M-11 (QA zone 10 r1; CLAUDE.md «texts with numbers take them from values»). The numbers of the notebook cards
     come from the values profile: values/text_params.yaml {name: values.<ID>.<key>…} → {name} in the text.
@@ -2604,6 +2619,7 @@ def main() -> int:
     check_item_icons_and_layers(d, rep)
     check_patch_layers(d, rep)
     check_margin_notes(d, rep)
+    check_release_levels(d, rep)
     check_card_numbers(d, rep)
     check_text_numbers(d, rep)
     d["item_cards"] = check_item_cards(d, rep)
