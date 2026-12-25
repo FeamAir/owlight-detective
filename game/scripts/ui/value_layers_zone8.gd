@@ -24,11 +24,11 @@ const RINGS := [Vector3(0.4169, 0.4292, 0.0396), Vector3(0.4606, 0.4292, 0.0396)
 ## squares; the blockout's projection is 0.288…0.725, y 0.544…0.564, r 0.029).
 const HAMMERS := [Vector3(0.2438, 0.5625, 0.031), Vector3(0.3519, 0.5660, 0.031), Vector3(0.4731, 0.5695, 0.031),
 	Vector3(0.5925, 0.5730, 0.031), Vector3(0.7125, 0.5800, 0.031)]
-## cu_mus_boxes: the slots of the glass case (the box's centre; the figure stands on it) — the blockout's projection
-## (value_points_zone8.gd: four on the upper shelf, three on the lower).
-const CASE := {"top_1": Vector3(0.2627, 0.3561, 0.1161), "top_2": Vector3(0.4217, 0.3560, 0.1148),
-	"top_3": Vector3(0.5770, 0.3558, 0.1135), "top_4": Vector3(0.7288, 0.3557, 0.1122),
-	"low_1": Vector3(0.3079, 0.6940, 0.1119), "low_2": Vector3(0.5000, 0.6891, 0.1103), "low_3": Vector3(0.6868, 0.6843, 0.1088)}
+## cu_mus_boxes: the slots of the glass case (the box's centre; the figure stands on it) — measured by artist 1 on the
+## repainted empty case (art_src/value_points_zone8.gd CU_CASE: four on the upper shelf, three on the bottom).
+const CASE := {"top_1": Vector3(0.2750, 0.3600, 0.1150), "top_2": Vector3(0.4250, 0.3600, 0.1150),
+	"top_3": Vector3(0.5750, 0.3600, 0.1150), "top_4": Vector3(0.7250, 0.3600, 0.1150),
+	"low_1": Vector3(0.3100, 0.7170, 0.1110), "low_2": Vector3(0.5000, 0.7170, 0.1110), "low_3": Vector3(0.6900, 0.7170, 0.1110)}
 ## The slot of each figure: the upper shelf the house, the mill, the boat, the drummer; the lower one the carousel,
 ## the bird, the owl — the same thing in the same place on every level, an empty place where the level has none.
 const SLOT := {"house": "top_1", "mill": "top_2", "boat": "top_3", "drummer": "top_4",

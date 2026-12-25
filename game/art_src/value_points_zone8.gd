@@ -8,6 +8,16 @@
 
 const Z8 := preload("res://art_src/blockout_zone8.gd")
 
+## cu_mus_boxes (artist 1, 25.12): the slots of the empty glass case measured on the repainted close-up, fractions of
+## the 1600×720 picture (x, y, radius of the height) — the box's centre, as ValueLayers8.music_box takes it (its
+## bottom at y + 0.55 r). The upper row stands on the upper shelf (its top at y ≈ 0.424, the shelf's front edge
+## 0.43…0.465), four across between the case's back posts; the lower row on the bottom of the case (its foot at
+## y ≈ 0.778, the bottom seen 0.73…0.83), three across right of Tarn's plate (x ≤ 0.25). The game reads them from
+## ValueLayers8.CASE (art_src is not exported) — keep the two the same.
+const CU_CASE := {"top_1": Vector3(0.2750, 0.3600, 0.1150), "top_2": Vector3(0.4250, 0.3600, 0.1150),
+	"top_3": Vector3(0.5750, 0.3600, 0.1150), "top_4": Vector3(0.7250, 0.3600, 0.1150),
+	"low_1": Vector3(0.3100, 0.7170, 0.1110), "low_2": Vector3(0.5000, 0.7170, 0.1110), "low_3": Vector3(0.6900, 0.7170, 0.1110)}
+
 
 static func points() -> Array:
 	var out: Array = []

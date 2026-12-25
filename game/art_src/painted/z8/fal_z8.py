@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LOG = Path(__file__).resolve().parents[4] / "docs" / "art" / "zone8-paint-log.md"
-CEILING = 6.56   # $3.56 for the panoramas and eve_* + $3 for the QA r1 fixes (coordinator 24.12)
+CEILING = 4.732   # $3.732 spent by 24.12 + $1 for the empty glass case on cu_mus_boxes (coordinator 25.12)
 HEAD = "## Художник 1"
 
 
