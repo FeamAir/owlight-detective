@@ -405,8 +405,6 @@
 | room.tower_landing | подпись, карта | Нижняя площадка башни | The tower's lower landing | |
 | room.quiet | подпись, карта | Тихая камера | The Silent Chamber | |
 | room.mech | подпись, карта | Комната механизма | The mechanism room | |
-| map.sheet.tower | лист карты | Башня | The tower | разрез сбоку |
-| map.sheet.tower.grate | подпись на листе | Решётка | Grille | П39 |
 | vp.cu_tower_landing | кадр-узел | Башня: нижняя площадка | Tower: lower landing | |
 | vp.VP-QUIET-1 | точка | Тихая камера | The Silent Chamber | |
 | vp.VP-MECH-1 | точка | Комната механизма | The mechanism room | |

@@ -304,7 +304,7 @@
 | DLG-EPI-OPT-ENV-2 | следом · ТАРН (calm) | «Берте. Вдове Оскара. Теперь можно писать и имя.» | "To Bertha. Oscar's widow. Now the name can be written too." | «до востребования» не трогаем (библия 10) |
 | DLG-EPI-OPT-DECK | если решена `BIL-02` (краплёная колода) · ЮЛИАН (smile) | «А краплёную колоду — в камин. Так и не пригодилась.» | "And the marked deck — into the fire. Never did come in handy." | |
 | DLG-EPI-OPT-LETTER | если найдено письмо Вероники (`DOC-02`, `DOC-VER-LETTER`) · ДОКТОР (smile) | «Ваше письмо, Вероника, я хранил под пузырьком. Самое надёжное место, помилуйте.» | "I kept your letter under the vial, Veronica. The safest place there is, good heavens." | |
-| DLG-EPI-OPT-RING | если решена `BOUD-02` (`fact.epilogue.engagement`) · ВЕРОНИКА (smile) | «Кольцо я теперь буду носить на руке, а не в шкатулке.» | "I'll wear the ring on my hand now, not in a box." | ЛД сверить, что найдено в `BOUD-02` |
+| DLG-EPI-OPT-BALLERINA | если решена `BOUD-02` (`fact.epilogue.engagement`) · ВЕРОНИКА (smile) | «Письмо Сайласа я больше не прячу в балерину. Пусть лежит на столе.» | "I don't hide Silas's letter in the ballerina any more. Let it lie on the desk." | вместо `-OPT-RING` (spec 19.3 п. 1); после `EPI-022` — о тайнике, не о новости |
 | DLG-EPI-OPT-WIRE | если решена `PASS-01` (`CL-WIRE-TUG`) · МАРТА (guarded) | «Звонок из гостиной, значит, снизу дёргали. А я-то, уж грешным делом, на привидение думала.» | "So the drawing-room bell was pulled from below. And there was I, half thinking it was a ghost." | |
 
 ### 9.4. Подарок Тарна (`STUDY-07`) и отъезд (E5, E6)
@@ -440,7 +440,6 @@
 | Ключ | Где | RU | EN | Заметка |
 |---|---|---|---|---|
 | room.obs | подпись, карта | Обсерватория | The observatory | |
-| map.sheet.tower.obs | лист «Башня» | Обсерватория | Observatory | |
 | vp.VP-OBS-1 | точка | Обсерватория | The observatory | |
 | vp.cu_tower_tambour | кадр | Башня: тамбур у наружной двери | Tower: the vestibule by the outer door | |
 | exit.obs_down | переход, после бегства | Вниз, к механизму | Down to the mechanism | |
@@ -479,7 +478,35 @@
 | UI-END13-06 | статистика, если ошибок нет | Обвинение — без единой ошибки | The accusation — without a single mistake | вместо 05 |
 | UI-END13-07 | кнопка | Титры | Credits | |
 | UI-END13-08 | кнопка | В главное меню | Main menu | после титров — тоже сюда |
+| compass.short.N | азимутальное кольцо, Л | С | N | сокращение стороны; полные слова — `compass.*` (зоны 2, 9) |
+| compass.short.NE | то же | СВ | NE | |
+| compass.short.E | то же | В | E | |
+| compass.short.SE | то же | ЮВ | SE | |
+| compass.short.S | то же | Ю | S | |
+| compass.short.SW | то же | ЮЗ | SW | |
+| compass.short.W | то же | З | W | |
+| compass.short.NW | то же | СЗ | NW | |
+| moon.phase.new | подпись фильтра луны | новолуние | new moon | на Н и С фильтры — картинка; подпись — если движок её показывает |
+| moon.phase.waxing_crescent | то же | растущий серп | waxing crescent | |
+| moon.phase.first_quarter | то же | первая четверть | first quarter | |
+| moon.phase.waxing_gibbous | то же | растущая луна | waxing gibbous | |
+| moon.phase.full | то же | полнолуние | full moon | |
+| moon.phase.waning_gibbous | то же | убывающая луна | waning gibbous | |
+| moon.phase.last_quarter | то же | последняя четверть | last quarter | |
+| moon.phase.waning_crescent | то же | убывающий серп | waning crescent | |
+| credits.presents | титры, первая строка | Owlight представляет | Owlight presents | название компании не переводится |
 | credits.title | титры | Над игрой работали | Made by | |
+| credits.game | титры, название | Совиный Холм | Owl Hill | = `menu.title` |
+| credits.role.direction | роль | Режиссура и продюсирование | Direction and production | имён пока нет — только роли |
+| credits.role.story | роль | Сюжет и тексты | Story and writing | |
+| credits.role.level | роль | Дизайн уровней и головоломок | Level and puzzle design | |
+| credits.role.code | роль | Программирование | Programming | |
+| credits.role.art | роль | Графика | Art | |
+| credits.role.sound | роль | Звук и музыка | Sound and music | |
+| credits.role.qa | роль | Тестирование | Testing | |
+| credits.team | под каждой ролью | Команда Owlight | The Owlight team | |
+| credits.assets | титры, в конце | Временные графика, звуки и музыка взяты из свободных источников. | Placeholder art, sounds and music come from free sources. | список лицензий — отдельным файлом, если источники требуют указать авторов |
+| credits.thanks | последняя строка | Спасибо, что дошли до конца Совиного пути. | Thank you for walking the Owl Path to the end. | |
 | credits.skip | кнопка | Пропустить | Skip | |
 | save.case_closed | метка сохранения в меню | Дело закрыто | Case closed | 87 п. 5; продолжать нельзя, есть `menu.new_game` |
 
@@ -514,7 +541,7 @@
 3. **`FB-CASE05-E-1…8`** — на Л три пропуска, нужны только `E-1…3`. Добавлены `FB-CASE05-WHO` и `pz.case05.again`.
 4. **Свободная прогулка (spec 15.1 E5, 14.2 п. 5) снята решением 87 п. 5.** Шкатулку `STUDY-07` Тарн отдаёт в холле (`DLG-EPI-070`), экран там же, с кнопкой «Открою в поезде». Предмет `IT-TARN-LOUPE` — на вторую часть. `nb.casepage.final` — в двух вариантах.
 5. **Итоговый экран** — `UI-END13-01…08`. Ошибки обвинения — на всех уровнях (87 п. 2), а не только на С: `PZ-CASE-05.<lvl>.penalty` заменить счётчиком `accusation_mistakes`.
-6. **Флаги строк за необязательное (9.3)** — сверить ID: `LIV-03`, `CL-ENVELOPES`, `BIL-02`, `DOC-02`, `BOUD-02` (что именно там — кольцо?), `PASS-01`.
+6. **Флаги строк за необязательное (9.3)** — сверить ID: `LIV-03`, `CL-ENVELOPES`, `BIL-02`, `DOC-02`, `BOUD-02` (решено, spec 19.3 п. 1: письмо в балерине — `DLG-EPI-OPT-BALLERINA`), `PASS-01`.
 7. **Новые ID:** `DLG-OBS-021-L`, `033`, `041-H`, `041-L`, `054`; `DLG-FELIX13-000`; `DLG-CASE05-WIN-005`, `DLG-Z13-RUN-001`; `DLG-EPI-001…073`, `-OPT-*`, `-GIFT*`; `LOGIC-OBS-01`; `slice.epilogue.title`; `save.case_closed`; `vid.final.*`; `item.tarn_loupe`, `doc.gift.note`; `item.feather1`, `item.feather*.desc2`, `item.feather.back`.
 8. **Ролик решёток** — в `DLG-Z13-RUN-001` две решётки (G1 и G2, 87 п. 4).
 9. **Зона 2:** в `card.cl_bell` время «20:50» цифрами. Это сюжет, но по правилу «время только через подстановки» его стоит перевести на ключ values (как `{meter_time}` в зоне 8). Финал не блокирует.
