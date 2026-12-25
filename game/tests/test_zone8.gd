@@ -371,3 +371,25 @@ func test_value_layers8_places_and_levels() -> void:
 		var bd := str(data.document(d).get("backdrop", ""))
 		check(bd != "" and data.texture("cu", bd) != null, "%s: a painted backdrop (%s)" % [d, bd])
 	eq(str(data.document("DOC-MUS-PLATE").get("picture_by_level", {}).get("easy", "")), "", "easy: no owl box picture (no owl)")
+
+
+## QA zone 8–9 paint r2: the test start z8_enter is the moment right before the entry of zone 8 (zone 7's day light) —
+## main.gd plays the entry for it as the game does after Martha's bell; after the entry the zone is evening. The
+## secretary's office and the salon are painted for the evening (pan_*_eve): no engine tone over them, the day rooms
+## of the house get it.
+func test_z8_enter_start_turns_evening_with_the_entry() -> void:
+	var sp: Dictionary = data.raw["slice8"]["debug"]["test_starts"][0]
+	var st := new_state("normal")
+	for ev in sp.get("events", []):
+		st.set_flag("ev." + str(ev))
+	check(Zone8.pending_entry(st), "z8_enter: the entry of zone 8 still to play")
+	eq(PanoLight.zone_light(st), "day", "before the entry: zone 7's day")
+	Zone8.enter(st)
+	Zone8.entry_seen(st)                   # the screen marks it when the supper scene is over
+	eq(PanoLight.zone_light(st), "evening", "after the entry: evening")
+	check(not Zone8.pending_entry(st), "the entry played once")
+	for vp in ["VP-SEC-1", "VP-MUS-1"]:
+		var pan := str(data.viewpoint(vp)["panorama"])
+		check(pan.ends_with("_eve"), "%s painted for the evening (%s)" % [vp, pan])
+		eq(PanoLight.of(st, pan), "", "%s: its own evening painting, no tone on top" % vp)
+	eq(PanoLight.of(st, str(data.viewpoint("VP-STUDY-1")["panorama"])), "evening", "Tarn's study (day painting): toned")

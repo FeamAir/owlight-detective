@@ -39,7 +39,11 @@ func show_main_menu() -> void:
 		elif Zone11.pending_entry(Game.state):
 			e.enter_zone11()       # zone 11 start points: right after «Конец зоны 10» — Ida with the lantern
 		elif Zone10.pending_entry(Game.state):
-			e.enter_zone10())      # zone 10 start points: right after «Конец зоны 9» — the morning in the kitchen
+			e.enter_zone10()       # zone 10 start points: right after «Конец зоны 9» — the morning in the kitchen
+		elif Zone9.pending_entry(Game.state):
+			e.enter_zone9()        # zone 9 start points: right after «Конец зоны 8» — the nursery door
+		elif Zone8.pending_entry(Game.state):
+			e.enter_zone8())       # zone 8 start points (z8_enter): the supper of day 2 → the evening (QA z8–9 paint r2)
 	_set_screen(m)
 
 

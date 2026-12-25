@@ -730,12 +730,36 @@ func _side_safe_rings() -> void:
 	for i in r.size():
 		var idx: int = i
 		tabs.append(_btn("%d: %d" % [i + 1, int(r[i])], i == _ring_sel, func() -> void: _ring_sel = idx, 0))
+	var turns: Array = [_btn("▲", false, func() -> void: _ring_step(_ring_sel, 1), 96),
+		_btn("▼", false, func() -> void: _ring_step(_ring_sel, -1), 96),
+		_btn("+10", false, func() -> void: _ring_step(_ring_sel, 10), 96),
+		_btn("−10", false, func() -> void: _ring_step(_ring_sel, -10), 96)]
+	for b: Button in tabs + turns:             # QA zone 8–9 paint r2: every button of the safe at least 96 × 96 px
+		b.custom_minimum_size = Vector2(maxf(b.custom_minimum_size.x, UiKit.TAP), maxf(b.custom_minimum_size.y, UiKit.TAP))
 	side.add_child(_row(tabs))
-	side.add_child(_row([_row_label("%d." % (_ring_sel + 1)),
-		_btn("▲", false, func() -> void: _ring_step(_ring_sel, 1), 72),
-		_btn("▼", false, func() -> void: _ring_step(_ring_sel, -1), 72),
-		_btn("+10", false, func() -> void: _ring_step(_ring_sel, 10), 84),
-		_btn("−10", false, func() -> void: _ring_step(_ring_sel, -10), 84)]))
+	side.add_child(_row([_row_label("%d." % (_ring_sel + 1))] + turns))
+	# the schedule on a dark card of its own, in this free column under the turns (QA zone 8–9 paint r2 Н-r2-2)
+	var card := PanelContainer.new()
+	card.name = "ScheduleCard"
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.04, 0.03, 0.85)
+	sb.border_color = UiKit.BRASS.darkened(0.3)
+	sb.set_border_width_all(2)
+	sb.content_margin_left = 12; sb.content_margin_right = 12; sb.content_margin_top = 4; sb.content_margin_bottom = 4
+	card.add_theme_stylebox_override("panel", sb)
+	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 0)
+	card.add_child(col)
+	# six rows on hard fit above the bottom row at 1600 × 720 without the column scrolling
+	var rows: Array = [UiKit.label(Game.t("doc.sec.schedule.title"), TXT - 8, UiKit.LAMP)]
+	for wd in _v.get("schedule", []):
+		rows.append(UiKit.label(Game.t("doc.sec.schedule." + str(wd)), TXT - 10, UiKit.IVORY))
+	for l: Label in rows:
+		l.add_theme_constant_override("line_spacing", -4)
+		col.add_child(l)
+	side.add_child(card)
+	_schedule_card = card
 
 
 func _ring_step(i: int, d: int) -> void:
@@ -751,14 +775,60 @@ func _draw_safe_rings() -> void:
 	elif level() == "normal":                            # the empty dashed cell: something is missing (rule 29)
 		_dashed(Rect2(Vector2(10, 10), Vector2(w * 0.62, board.size.y * 0.5)))
 		h = board.size.y * 0.5
-	var x2 := 10 + w * 0.65
-	var y := _lines(Vector2(x2, 40), Game.t("doc.sec.schedule.title"), TXT - 6, UiKit.LAMP, board.size.x)
-	for wd in _v.get("schedule", []):
-		y = _lines(Vector2(x2, y), Game.t("doc.sec.schedule." + str(wd)), TXT - 10, UiKit.IVORY, board.size.x)
+	# QA zone 8–9 paint r2 Н-r2-2: the schedule is in the side column (_side_safe_rings) — on the board its five or six
+	#   rows ran straight over the rings of the painted safe behind it
 	if sec02_shown("DOC-SEC-DIARY"):
-		_lines(Vector2(10, h + 40), Game.t("doc.sec.diary.memo"), TXT - 6, Zone8Snaps.VIOLET.lightened(0.4))
+		var memo: Array = [[Game.t("doc.sec.diary.memo"), TXT - 6, Zone8Snaps.VIOLET.lightened(0.4)]]
+		_backing(Vector2(10, h + 40), memo, 0.0)
+		_lines(Vector2(10, h + 40), str(memo[0][0]), int(memo[0][1]), memo[0][2])
 	elif level() == "normal":
 		_dashed(Rect2(Vector2(10, h + 24), Vector2(w * 0.62, 90)))
+
+
+## The dark card under a block of text lines on the board (rows: [text, size, colour], laid as _lines lays them from
+## pos; width as _lines). Returns the card's rect (tests).
+func _backing(pos: Vector2, rows: Array, width: float) -> Rect2:
+	var w := maxf((width if width > 0.0 else board.size.x) - pos.x - 8.0, 100.0)
+	var y := pos.y
+	var wide := 0.0
+	for row in rows:
+		for ln in str(row[0]).split("\n"):
+			var sz := _font.get_multiline_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, w, int(row[1]))
+			wide = maxf(wide, minf(sz.x, w))
+			y += maxf(sz.y, _font.get_height(int(row[1])) + 4.0) + 2.0
+	var top := pos.y - _font.get_ascent(int(rows[0][1])) - 10.0
+	var r := Rect2(Vector2(pos.x - 12.0, top), Vector2(wide + 24.0, y - top - _font.get_ascent(int(rows[-1][1])) + 6.0))
+	board.draw_rect(r, Color(0.05, 0.04, 0.03, 0.82))
+	board.draw_rect(r, UiKit.BRASS.darkened(0.3), false, 1.5)
+	return r
+
+
+var _schedule_card: Control             # safe_rings: the schedule's card in the side column
+
+
+## The schedule's card in the board's coordinates (tests: clear of the rings); empty when not shown.
+func schedule_rect() -> Rect2:
+	if _schedule_card == null or not is_instance_valid(_schedule_card) or not _schedule_card.is_inside_tree():
+		return Rect2()
+	return Rect2(_schedule_card.global_position - board.global_position, _schedule_card.size)
+
+
+## The painted safe's rings behind the board, in the board's coordinates (their covers, ValueLayers8.RINGS);
+## an empty rect when the screen has no backdrop.
+func safe_rings_rect() -> Rect2:
+	if _layers == null or not is_instance_valid(_layers):
+		return Rect2()
+	var pic := _layers.pic_rect()
+	if pic.size.x <= 0.0:
+		return Rect2()
+	var off := _layers.global_position - board.global_position
+	var out := Rect2()
+	for q: Vector3 in ValueLayers8.RINGS:
+		var c := off + pic.position + Vector2(q.x, q.y) * pic.size
+		var r := q.z * pic.size.y * 1.3
+		var one := Rect2(c - Vector2(r, r), Vector2(r, r) * 2.0)
+		out = one if out.size.x == 0.0 else out.merge(one)
+	return out
 
 
 func _dashed(r: Rect2) -> void:

@@ -290,6 +290,19 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 			"STUDY-05: the poses read to the end, the sketch in the notebook, the lid's engraving")
 	if pz in ["PZ-SEC-02", "PZ-STUDY-05", "PZ-MUS-02"]:
 		await _sources(scr, pz)
+	if pz == "PZ-SEC-02":
+		# QA zone 8–9 paint r2 Н-r2-2: the schedule's card never lies over the painted rings; the buttons ≥ 96 px
+		scr.board.queue_redraw()
+		await _frames(3)
+		var rr: Rect2 = scr.safe_rings_rect()
+		_expect(rr.size.x > 0.0, "SEC-02 %s: the rings of the backdrop are on the screen" % _lvl)
+		var sr: Rect2 = scr.schedule_rect()
+		_expect(sr.size.x > 0.0 and not sr.intersects(rr), "SEC-02 %s: the schedule (%s) clear of the rings (%s)" % [_lvl, sr, rr])
+		_expect(sr.end.y + scr.board.global_position.y <= scr.size.y - UiKit.BIG_TAP - 24.0,
+			"SEC-02 %s: the schedule above the bottom row (%s)" % [_lvl, sr])
+		for b in _all_buttons(scr.side):
+			_expect(b.size.x >= 96.0 and b.size.y >= 96.0, "SEC-02 %s: button «%s» %s ≥ 96 px" % [_lvl, b.text, b.size])
+		await _shot(pz + "_schedule")
 	var m: Variant = Zone8Puzzles.mistake(_g.data, pz, _lvl)
 	if mistake and m != null:
 		var errs := int(_g.state.stats_for(pz)["errors"])
@@ -575,3 +588,12 @@ func _press(card: Node, text: String) -> void:
 			(b as Button).pressed.emit()
 			return
 	_expect(false, "the button «%s» on the card" % text)
+
+
+func _all_buttons(n: Node) -> Array:
+	var out: Array = []
+	for c in n.get_children():
+		if c is Button and (c as Button).visible:
+			out.append(c)
+		out.append_array(_all_buttons(c))
+	return out
