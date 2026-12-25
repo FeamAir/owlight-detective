@@ -281,6 +281,8 @@ func zone_text_params() -> Dictionary:
 			_text_params[key].merge(Zone11.text_params(self, text_level))
 		if raw.has("slice12"):                # zone 12: the cutting's time {found_at} (slice-12-spec 10.1, decision 85)
 			_text_params[key].merge(Zone12.text_params(self, text_level))
+		if raw.has("slice13"):                # zone 13: {felix_reg_no}, {telegram_time} in the accusation (slice-13-spec 6.6)
+			_text_params[key].merge(Zone13.text_params(self, text_level))
 	return _text_params[key]
 
 

@@ -5,7 +5,7 @@ extends Control
 ## (UI-END-05/06; «Дальше» when zone 13 is there); owner build — export of the play protocol.
 
 signal back_to_house
-signal next_zone            # zone 13: «Дальше» (not built yet)
+signal next_zone            # zone 13: «Дальше» — the observatory (main.gd)
 signal new_game
 signal main_menu
 
@@ -29,6 +29,10 @@ func _ready() -> void:
 		v.add_child(UiKit.label(Game.t(cp), UiKit.FONT_UI - 6, UiKit.FOG))
 	v.add_child(UiKit.label(Game.t("end2.stats.time", {"time": Game.format_time(Game.state.play_time)}), UiKit.FONT_UI, UiKit.FOG))
 	var row := HBoxContainer.new()
+	if Zone13.available(Game.data):
+		var bn := UiKit.button(Game.t("ui.next"), 0, true)     # zone 13: up through П39 into the observatory
+		bn.pressed.connect(func() -> void: next_zone.emit())
+		row.add_child(bn)
 	var b2 := UiKit.button(Game.t("UI-END-05"))
 	b2.pressed.connect(func() -> void: new_game.emit())
 	row.add_child(b2)

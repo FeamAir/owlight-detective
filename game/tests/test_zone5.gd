@@ -389,7 +389,8 @@ func test_no_goal_of_the_earlier_zones_is_left_open() -> void:
 		"G-35", "G-36", "G-37", "G-38", "G-39", "G-40", "G-41",    # zone 9 (slice-09-spec 8.2)
 		"G-42", "G-43", "G-44", "G-45", "G-46",                    # zone 10 (slice-10-spec 8.2)
 		"G-47", "G-48", "G-49",                                    # zone 11 (slice-11-spec 2.2)
-		"G-50", "G-51", "G-52"]                                    # zone 12 (slice-12-spec 11.1)
+		"G-50", "G-51", "G-52",                                    # zone 12 (slice-12-spec 11.1)
+		"G-53", "G-54", "G-55"]                                    # zone 13 (slice-13-spec 8.1)
 	for lvl in GameData.LEVELS:
 		var st := _z5(lvl)
 		Zone5.enter(st)

@@ -2102,6 +2102,9 @@ hotspots:
       states:
       - when: {flag: solved.PZ-OBS-03}
         line: DLG-OBS-032
+      - when: {flag: difficulty.hard, not_flag: line.DLG-OBS-033}     # С: штанга стёкол следом (slice_13 then_on_hard)
+        lines: [DLG-OBS-031, DLG-OBS-033]
+        open_puzzle: PZ-OBS-03
       - {when: null, line_once: DLG-OBS-031, open_puzzle: PZ-OBS-03}
   - id: HS-OBS-GLOBE                     # небесный глобус: штифты (OBS-04), затем венец (OBS-05)
     vp: VP-OBS-1

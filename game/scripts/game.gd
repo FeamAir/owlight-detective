@@ -25,6 +25,7 @@ var settings := {
 	"vol_voice": 1.0,
 	"voice_on": true,              # «Озвучка»: play the voice of lines when there is a file
 	"ambient_fx": true,            # «Анимация окружения»: leaves, fog, water, birds, lamps
+	"case_closed": false,          # zone 13 (slice-13-spec 15.2): the game was finished once — «Дело закрыто» in the menu
 }
 var settings_path := SETTINGS_PATH   # tests use their own file
 var debug_build := OS.is_debug_build()

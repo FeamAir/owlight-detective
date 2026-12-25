@@ -18,6 +18,8 @@ static func wait_seconds(st: GameState, precise: bool) -> float:
 ## Front of the slice graph (каркас 3.5 п.1–3), in priority order:
 ## the puzzle the player touched last and left → mandatory puzzles in data order → others → slice end.
 static func front(st: GameState) -> Array:
+	if Zone13.in_zone(st):
+		return _front_zone13(st)
 	if Zone12.in_zone(st):
 		return _front_zone12(st)
 	if Zone11.in_zone(st):
@@ -356,6 +358,43 @@ static func _front_zone10(st: GameState) -> Array:
 	return out
 
 
+## Zone 13 (slice-13-spec 8.2): the entry (the telescope) until the eyepiece is looked at, then the chain OBS-01 → … →
+## OBS-05, the accusation (after Felix's scene). One front (3.3).
+static func _front_zone13(st: GameState) -> Array:
+	var out: Array = []
+	if not st.is_solved("PZ-OBS-01") and not st.has("seen.hs.HS-OBS-EYEPIECE") and not st.has("line.DLG-OBS-010"):
+		out.append(Zone13.ENTER)
+	var later: Array = []
+	for id in ["PZ-OBS-01", "PZ-OBS-02", "PZ-OBS-03", "PZ-OBS-04", Zone13.OBS05, Zone13.CASE05]:
+		if st.is_solved(id):
+			continue
+		if st.requirements_met(st.data.node(id)):
+			out.append(id)
+		else:
+			later.append(id)
+	out.append_array(later)
+	var lp := st.last_puzzle
+	if lp != "" and out.has(lp) and not st.is_solved(lp) and st.requirements_met(st.data.node(lp)):
+		out.erase(lp)
+		out.push_front(lp)
+	return out
+
+
+## Normal: the puzzle left with its source not beside it — where the source is (-M-*); OBS-01 — the glasses in the
+## bag; CASE-05 — the cards in the notebook.
+static func missing_line_z13(st: GameState, id: String) -> String:
+	if st.difficulty != "normal" or st.last_puzzle != id or st.is_solved(id):
+		return ""
+	var src := {"PZ-OBS-02": ["SNAP-HALL-PAINTING"], "PZ-OBS-03": ["SNAP-HALL-PAINTING"],
+		"PZ-OBS-04": ["SNAP-HALL-PAINTING"], "PZ-OBS-05": ["CL-HALL-DIAL", "SNAP-HALL-DIAL"]}
+	if not src.has(id):
+		return ""
+	for s in src[id]:
+		if st.has("attached.%s.%s" % [id, s]) or st.has("viewed." + str(s)):
+			return ""
+	return str(st.data.node(id).get("nav", {}).get("missing", ""))
+
+
 ## Zone 12 (slice-12-spec 8.3): the door (QUIET-01), then the scene, the wall, the mechanism room in the order of the
 ## cards (MECH-01, MECH-02, MECH-04, MECH-03, MECH-05), the grate П39 (the end).
 static func _front_zone12(st: GameState) -> Array:
@@ -582,7 +621,11 @@ static func select(st: GameState, current_puzzle: String = "") -> Dictionary:
 		else:
 			stage = "precise"
 	var tn := st.data.node(target)
-	if Zone12.in_zone(st):
+	if Zone13.in_zone(st):
+		var m13 := missing_line_z13(st, target)
+		if m13 != "":
+			return {"target": target, "stage": "missing", "line": m13}
+	elif Zone12.in_zone(st):
 		var m12 := missing_line_z12(st, target)
 		if m12 != "":
 			return {"target": target, "stage": "missing", "line": m12}

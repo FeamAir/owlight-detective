@@ -93,6 +93,9 @@ slice:
     confirm_if_unsolved: [PZ-BOIL-04]
     confirm_other_branch: true        # вторая ветка Ф-V-1 — «осталось внизу» (optional_card F-V-1.other)
     screen: { title: UI-END10-01, sub: UI-END10-02, stats: [UI-END10-03, UI-END10-04], buttons: [UI-END-04, UI-END-05, UI-END-06] }
+    # страница дела зоны 10 (texts) на экране «Конец зоны 10»; на С — своя (casepage_hard)
+    casepage: nb.casepage.zone10
+    casepage_hard: nb.casepage.zone10.hard
     puzzles_counted: [PZ-CEL-01, PZ-CEL-02, PZ-CEL-03, PZ-CEL-04, PZ-CEL-05, PZ-BOIL-01, PZ-BOIL-02,
                       PZ-BOIL-03, PZ-BOIL-04, PZ-BIL-03, PZ-STUDY-06]
     stats_total: 11

@@ -112,7 +112,9 @@ slice:
                  events: [EV-ZONE12-ENTER, EV-TARN-FOUND, EV-BELLS, EV-ZONE12-END],
                  flags: [vp.VP-TOW-LANDING, vp.VP-QUIET-1, vp.VP-MECH-1, zone12.first.VP-MECH-1, line.DLG-QUIET-026],
                  give: [GT-P37, GT-P38, GT-P39, IT-SIGNET, CL-BELL-HOUR, CL-TARN-ASK, CL-LOCK-MODE, CL-MECH-RUN,
-                        CL-MODE-LEVER, CL-BELLS-ARMED, CL-LOCK-SET] } }
+                        CL-MODE-LEVER, CL-BELLS-ARMED, CL-LOCK-SET,
+                        # с касаний прошлых зон (не с загадок): картина холла (LL-2), последняя запись дневника
+                        SNAP-HALL-PAINTING, CL-DIARY-LAST] } }
     test_starts:
       - { id: z13_enter, base: z13_enter, label_key: debug.test.z13_enter }
       - { id: z13_case, base: z13_enter, label_key: debug.test.z13_case, slice_ended: false,

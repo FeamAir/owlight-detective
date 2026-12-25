@@ -32,6 +32,15 @@ func _ready() -> void:
 	sub.size = Vector2(700, 50)
 	add_child(sub)
 	_sub = sub
+	if bool(Game.settings.get("case_closed", false)):
+		# zone 13 (spec 15.2, decision 87 п. 5): the mark of a finished game; a new game keeps it (a profile flag)
+		var cc := UiKit.label(Game.t("save.case_closed"), UiKit.FONT_SUB, UiKit.LAMP)
+		cc.name = "CaseClosed"
+		cc.position = Vector2(84, 260)
+		cc.size = Vector2(700, 60)
+		cc.add_theme_color_override("font_outline_color", UiKit.INK)
+		cc.add_theme_constant_override("outline_size", 8)
+		add_child(cc)
 	_col = VBoxContainer.new()
 	_col.anchor_left = 1.0; _col.anchor_right = 1.0; _col.anchor_top = 0.5; _col.anchor_bottom = 0.5
 	_col.offset_left = -560; _col.offset_right = -60; _col.offset_top = -260; _col.offset_bottom = 260
