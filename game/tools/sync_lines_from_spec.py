@@ -482,6 +482,13 @@ HEADER12 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I
                            "зоны 12 «Башня: Тихая камера и механизм»") \
     .replace("slice-02-texts.md", "slice-12-texts.md")
 HEADER_S12 = HEADER_S2.replace("зоны 2", "зоны 12").replace("slice-02-texts.md", "slice-12-texts.md")
+TEXTS13 = ROOT / "docs" / "levels" / "slice-13-texts.md"
+LINES13 = ROOT / "game" / "data" / "lines" / "lines_zone13.yaml"
+STRINGS13 = ROOT / "game" / "data" / "ui" / "strings_zone13.yaml"
+HEADER13 = HEADER2.replace("зоны 2 «Дом, первый этаж, акт I»",
+                           "зоны 13 «Обсерватория и обвинение» (финал) и эпилога") \
+    .replace("slice-02-texts.md", "slice-13-texts.md")
+HEADER_S13 = HEADER_S2.replace("зоны 2", "зоны 13").replace("slice-02-texts.md", "slice-13-texts.md")
 
 # Zone n ≥ 3: texts file, the body with the line tables (from the first section to «## 13. Строки интерфейса»),
 # output files, headers. The earlier zones' files own their IDs and keys (a repeat is skipped and reported).
@@ -514,6 +521,9 @@ LATER_ZONES = {
     # zone 12: the same (texts v0.1, 0 and 13 п. 13: «## 1. Вход» … «## 11. Строки интерфейса»)
     "12": {"texts": TEXTS12, "first": "## 1. Вход", "end": "## 11. Строки интерфейса", "lines": LINES12,
            "strings": STRINGS12, "header": HEADER12, "header_s": HEADER_S12, "title": "slice-12-texts"},
+    # zone 13 (the finale and the epilogue): the same (texts v0.1, 0 «Программисту (sync)», 13 п. 10)
+    "13": {"texts": TEXTS13, "first": "## 1. Вход", "end": "## 11. Строки интерфейса", "lines": LINES13,
+           "strings": STRINGS13, "header": HEADER13, "header_s": HEADER_S13, "title": "slice-13-texts"},
 }
 
 
@@ -655,7 +665,7 @@ def canon_line_ids() -> set[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--zone", choices=("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "all"), default="all")
+    ap.add_argument("--zone", choices=("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "all"), default="all")
     args = ap.parse_args()
     # «all» = zones 1–3, and zone 4 only once lines_zone4.yaml exists: the first zone-4 run is an explicit
     # `--zone 4`, after the level designer's spec v0.3 (coordinator, 11.12)
@@ -663,7 +673,7 @@ def main() -> int:
               | ({"6"} if LINES6.exists() else set()) | ({"7"} if LINES7.exists() else set())
               | ({"8"} if LINES8.exists() else set()) | ({"9"} if LINES9.exists() else set())
               | ({"10"} if LINES10.exists() else set()) | ({"11"} if LINES11.exists() else set())
-              | ({"12"} if LINES12.exists() else set())) \
+              | ({"12"} if LINES12.exists() else set()) | ({"13"} if LINES13.exists() else set())) \
         if args.zone == "all" else {args.zone}
     early = zones - set(LATER_ZONES)
     rc = sync_lines(early, args.dry_run) if early else 0

@@ -51,3 +51,6 @@ locations:
   # the mechanism room is 24 m above the landing: on the sheet «Подвал» its point would sit on the landing's (labels
   #   overlap — test_world); there is no «Башня» sheet yet — it is on the grounds sheet, at the tower
   - { id: LOC-MECH,  name_key: room.mech,  map: { page: grounds, node: tower }, lighting: [lantern] }
+# zone 13 (slice-13-spec 4.1, 4.3): the observatory under the tower's hip roof. The «Башня» sheet is not built yet —
+#   like the mechanism room, it stands on the grounds sheet at the tower (A3 — with the blockout of the tower top)
+  - { id: LOC-OBS,   name_key: room.obs,   map: { page: grounds, node: tower }, lighting: [lantern] }

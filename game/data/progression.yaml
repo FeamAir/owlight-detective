@@ -3211,5 +3211,233 @@ nodes:
     requires: { all_of: [GT-P39] }
     trigger: { hotspot: HS-MECH-GRATE }
     nav: { area: [HINT-NAV-MECH05-A1] }
+  # ================================================================== ЗОНА 13 «Обсерватория и обвинение» — финал;
+  #   docs/levels/slice-13-spec.md v0.3, 3 и 11.2 (решения 87, 88). engine: zone: 13 — проверки tools/zone13_data.py;
+  #   экраны — Zone13PuzzleScreen (scripts/puzzles/zone13_puzzle_screen.gd), режим = screen. Обсерватория — точка
+  #   VP-OBS-1 (заглушка до каркаса верха башни); блокировки касаний до прошлой загадки — slice_13 blocked_lines.
+  - id: EV-ZONE13-ENTER
+    zone: 13
+    kind: event
+    location: LOC-OBS
+    requires: { all_of: [EV-ZONE12-END] }
+    trigger: { after: EV-ZONE12-END }
+    unlocks: []
+    nav: { area: [HINT-NAV-Z13-A1] }
+  - id: PZ-OBS-01
+    zone: 13
+    kind: puzzle
+    type: T06
+    screen: obs_eyepiece
+    location: LOC-OBS
+    hotspot: HS-OBS-EYEPIECE
+    rating: 2
+    mandatory: true
+    loc_class: A
+    item_gate: true
+    requires: { all_of: [EV-ZONE13-ENTER], items: [IT-GLASSES] }
+    unlocks: [CL-SCOPE-READY]
+    on_solved_line: DLG-OBS-011
+    logic_line: LOGIC-OBS-01
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
+    nav:
+      area: [HINT-NAV-OBS01-A1]
+      missing: HINT-NAV-OBS01-M-GLASSES
+    on_solved_flow:
+      reactions:
+        - { line: REACT-OBS01-1, tag: clean }
+        - { line: REACT-OBS01-2, tag: story }
+        - { line: REACT-OBS01-1, tag: after_errors }     # ошибок у OBS-01 нет (texts 10А.3): не звучит
+      show_logic: true
+      goal_toast: true
+  - id: PZ-OBS-02
+    zone: 13
+    kind: puzzle
+    type: T05
+    screen: obs_scope
+    location: LOC-OBS
+    hotspot: HS-OBS-SCOPE
+    rating: 4
+    mandatory: true
+    loc_class: A
+    sources: [SNAP-HALL-PAINTING]
+    requires: { all_of: [PZ-OBS-01], clues: [CL-SCOPE-READY] }
+    unlocks: [CL-SCOPE-AIMED]
+    on_solved_line: DLG-OBS-022
+    logic_line: LOGIC-OBS-02
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-OBS02-E, normal: FB-OBS02-N, hard: FB-OBS02-N } ]
+    long_link: { id: LL-2, role: receiver }
+    nav:
+      area: [HINT-NAV-OBS02-A1]
+      precise: [HINT-NAV-OBS02-P1]
+      missing: HINT-NAV-OBS02-M-PAINT
+    on_solved_flow:
+      reactions:
+        - { line: REACT-OBS02-1, tag: clean }
+        - { line: REACT-OBS02-2, tag: story }
+        - { line: REACT-OBS02-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-OBS-03
+    zone: 13
+    kind: puzzle
+    type: T13
+    screen: obs_table
+    location: LOC-OBS
+    hotspot: HS-OBS-TABLE
+    rating: 5
+    mandatory: true
+    loc_class: A
+    sources: [SNAP-HALL-PAINTING]
+    requires: { all_of: [PZ-OBS-02], clues: [CL-SCOPE-AIMED] }
+    unlocks: [CL-STARS-MAP]
+    on_solved_line: DLG-OBS-032
+    logic_line: LOGIC-OBS-03
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-OBS03-E, normal: FB-OBS03-N, hard: FB-OBS03-N } ]
+    nav:
+      area: [HINT-NAV-OBS03-A1]
+      precise: [HINT-NAV-OBS03-P1]
+      missing: HINT-NAV-OBS03-M-PAINT
+    on_solved_flow:
+      reactions:
+        - { line: REACT-OBS03-1, tag: clean }
+        - { line: REACT-OBS03-2, tag: story }
+        - { line: REACT-OBS03-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-OBS-04
+    zone: 13
+    kind: puzzle
+    type: T16
+    screen: obs_pins
+    location: LOC-OBS
+    hotspot: HS-OBS-GLOBE
+    rating: 4
+    mandatory: true
+    loc_class: A
+    sources: [SNAP-HALL-PAINTING]                       # С: и витраж SNAP-CHAP-GLASS (Zone13PuzzleScreen.SOURCES13)
+    requires: { all_of: [PZ-OBS-03], clues: [CL-STARS-MAP] }
+    unlocks: [CL-GLOBE-PINS]
+    on_solved_line: DLG-OBS-042
+    logic_line: LOGIC-OBS-04
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-OBS04-E, normal: FB-OBS04-N, hard: FB-OBS04-N } ]
+    long_link: { id: LL-2, role: receiver }
+    nav:
+      area: [HINT-NAV-OBS04-A1]
+      precise: [HINT-NAV-OBS04-P1]
+      missing: HINT-NAV-OBS04-M-PAINT
+    on_solved_flow:
+      reactions:
+        - { line: REACT-OBS04-1, tag: clean }
+        - { line: REACT-OBS04-2, tag: story }
+        - { line: REACT-OBS04-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  - id: PZ-OBS-05
+    zone: 13
+    kind: puzzle
+    type: T22
+    screen: obs_crown
+    location: LOC-OBS
+    hotspot: HS-OBS-GLOBE
+    rating: 5
+    mandatory: true
+    loc_class: A
+    sources: [CL-HALL-DIAL]
+    requires: { all_of: [PZ-OBS-04], clues: [CL-GLOBE-PINS, CL-HALL-DIAL],
+                items: [IT-OWLPATH, IT-FEATHER-2, IT-FEATHER-3, IT-FEATHER-4, IT-FEATHER-5, IT-FEATHER-6, IT-SIGNET, IT-WELD-SEAL] }
+    unlocks: [DOC-WILL, DOC-CONFESSION, DOC-BLUEPRINTS]
+    on_solved_line: DLG-OBS-052
+    logic_line: LOGIC-OBS-05
+    feedback_mode: { easy: line, normal: line, hard: line }
+    feedback_rules: [ { when: wrong, easy: FB-OBS05-E, normal: FB-OBS05-N, hard: FB-OBS05-N } ]
+    nav:
+      area: [HINT-NAV-OBS05-A1]
+      precise: [HINT-NAV-OBS05-P1]
+      missing: HINT-NAV-OBS05-M-FEATHERS
+    on_solved_flow:
+      reactions:
+        - { line: REACT-OBS05-1, tag: clean }
+        - { line: REACT-OBS05-2, tag: story }
+        - { line: REACT-OBS05-3, tag: after_errors }
+      show_logic: true
+      goal_toast: true
+  # Феликс у люка (slice_13 events EV-FELIX-ARRIVES): сразу после глобуса — сцена, затем обвинение
+  - id: EV-FELIX-ARRIVES
+    zone: 13
+    kind: event
+    location: LOC-OBS
+    requires: { all_of: [PZ-OBS-05] }
+    trigger: { after: PZ-OBS-05 }
+    unlocks: []
+    nav: { area: [HINT-NAV-CASE05-A1] }
+  - id: PZ-CASE-05
+    zone: 13
+    kind: puzzle
+    type: T20
+    screen: accusation                    # шаг «Кто» (5 портретов, опровержения) → шаг «Почему» (отчёт с пропусками)
+    location: NOTEBOOK
+    rating: 4
+    mandatory: true
+    loc_class: B
+    requires: { all_of: [EV-FELIX-ARRIVES] }
+    unlocks: [CL-ACCUSED]
+    on_solved_line: DLG-CASE05-WIN-001
+    logic_line: LOGIC-CASE-05
+    feedback_mode: { easy: line, normal: line, hard: line }
+    # Л — реплика пропуска FB-CASE05-E-n (values slot_defs.fb_easy); Н, С — лист целиком, без места ошибки
+    feedback_rules: [ { when: wrong, easy: FB-CASE05-E-1, normal: FB-CASE05-N, hard: FB-CASE05-N } ]
+    nav:
+      area: [HINT-NAV-CASE05-A1]
+      missing: HINT-NAV-CASE05-M-NOTEBOOK
+    on_solved_flow:
+      reactions:
+        - { line: REACT-CASE05-1, tag: clean }
+        - { line: REACT-CASE05-2, tag: story }
+        - { line: REACT-CASE05-3, tag: after_errors }
+      show_logic: true
+      goal_toast: false
+  # бегство и решётки (slice_13 events EV-FELIX-RUNS): механизм «замок» опускает G1 и G2 (CL-LOCK-SET)
+  - id: EV-FELIX-RUNS
+    zone: 13
+    kind: event
+    location: LOC-OBS
+    requires: { all_of: [PZ-CASE-05], clues: [CL-LOCK-SET] }
+    trigger: { after: PZ-CASE-05 }
+    unlocks: []
+    nav: { area: [HINT-NAV-CASE05-A1] }
+  - id: EV-NIGHT-WAIT
+    zone: 13
+    kind: event
+    location: LOC-MECH
+    requires: { all_of: [EV-FELIX-RUNS] }
+    trigger: { after: EV-FELIX-RUNS }
+    unlocks: []
+    nav: { area: [HINT-NAV-CASE05-A1] }
+  # конец (slice_13.yaml end): после ночи — эпилог (рассвет), итоговый экран, титры, главное меню
+  - id: EV-ZONE13-END
+    zone: 13
+    kind: event
+    location: LOC-MECH
+    requires: { all_of: [EV-NIGHT-WAIT] }
+    trigger: { after: EV-NIGHT-WAIT }
+    nav: { area: [HINT-NAV-CASE05-A1] }
+  # эпилог (spec 15.3, v0.3): шкатулка Тарна в холле — бонус, «Открою в поезде» — пропуск
+  - id: PZ-STUDY-07
+    zone: 13
+    kind: puzzle
+    type: T21
+    screen: gift_box
+    location: LOC-HALL
+    rating: 2
+    mandatory: false
+    loc_class: A
+    requires: { all_of: [EV-ZONE13-END] }
+    unlocks: [IT-TARN-LOUPE, DOC-GIFT-NOTE]
+    on_solved_line: DLG-EPI-GIFT
+    feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
+    nav: { area: [HINT-NAV-CASE05-A1] }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
           topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)

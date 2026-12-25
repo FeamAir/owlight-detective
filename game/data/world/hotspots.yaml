@@ -2069,3 +2069,73 @@ hotspots:
       states:
       - when: {flag: gate.GT-P39}
       - {when: null, line: DLG-MECH-060}
+  # --- зона 13 (slice-13-spec 5.1): обсерватория VP-OBS-1. Позиции — азимуты spec (заглушка до каркаса верха башни);
+  #   блокировки до прошлой загадки — slice_13 blocked_lines (Zone13.blocked_line)
+  - id: HS-OBS-EYEPIECE                  # гнездо окуляра (OBS-01: очки Клары); после OBS-01 гаснет (5.1)
+    vp: VP-OBS-1
+    pos: { yaw: 350, pitch: -8, size_deg: 10 }
+    only_if: {not_flag: solved.PZ-OBS-01}
+    action:
+      kind: closeup
+      asset: cu_obs_eyepiece
+      states:
+      - {when: null, line_once: DLG-OBS-010, open_puzzle: PZ-OBS-01}
+  - id: HS-OBS-SCOPE                     # кольца телескопа (OBS-02)
+    vp: VP-OBS-1
+    pos: { yaw: 6, pitch: 0, size_deg: 22 }
+    action:
+      kind: closeup
+      asset: cu_obs_scope
+      states:
+      - when: {flag: solved.PZ-OBS-02}
+        line: DLG-OBS-022
+      - when: {flag: difficulty.easy}
+        line_once: DLG-OBS-021-L
+        open_puzzle: PZ-OBS-02
+      - {when: null, line_once: DLG-OBS-021, open_puzzle: PZ-OBS-02}
+  - id: HS-OBS-TABLE                     # стол-экран камеры-обскуры (OBS-03); на С — штанга стёкол (DLG-OBS-033 следом)
+    vp: VP-OBS-1
+    pos: { yaw: 75, pitch: -22, size_deg: 26 }
+    action:
+      kind: closeup
+      asset: cu_obs_table
+      states:
+      - when: {flag: solved.PZ-OBS-03}
+        line: DLG-OBS-032
+      - {when: null, line_once: DLG-OBS-031, open_puzzle: PZ-OBS-03}
+  - id: HS-OBS-GLOBE                     # небесный глобус: штифты (OBS-04), затем венец (OBS-05)
+    vp: VP-OBS-1
+    pos: { yaw: 290, pitch: -10, size_deg: 22 }
+    action:
+      kind: closeup
+      asset: cu_obs_globe_pins
+      states:
+      - when: {flag: solved.PZ-OBS-05}
+        line: DLG-OBS-053
+      - when: {flag: solved.PZ-OBS-04}
+        line_once: DLG-OBS-051
+        open_puzzle: PZ-OBS-05
+      - when: {flag: difficulty.easy}
+        line_once: DLG-OBS-041-L
+        open_puzzle: PZ-OBS-04
+      - when: {flag: difficulty.hard}
+        line_once: DLG-OBS-041-H
+        open_puzzle: PZ-OBS-04
+      - {when: null, line_once: DLG-OBS-041, open_puzzle: PZ-OBS-04}
+  - id: HS-OBS-DESK                      # стол Тарна за телескопом: после OBS-05 — документы глобуса (7.1)
+    vp: VP-OBS-1
+    pos: { yaw: 10, pitch: -18, size_deg: 14 }
+    only_if: solved.PZ-OBS-05
+    action:
+      kind: closeup
+      asset: cu_obs_desk
+      states:
+      - {when: null, line: DLG-OBS-053}
+  - id: HS-OBS-HATCH                     # люк П39: вниз — только после бегства Феликса, в сцене (4.3)
+    vp: VP-OBS-1
+    pos: { yaw: 230, pitch: -45, size_deg: 18 }
+    action:
+      kind: closeup
+      asset: cu_obs_hatch
+      states:
+      - {when: null, line: DLG-OBS-001}

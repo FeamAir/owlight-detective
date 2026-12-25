@@ -45,4 +45,6 @@ forbidden:
           # зона 10 (slice-10-texts): после признания Иды (зона 6) — лист деда пропал у Иды
           card.cl_frag_stolen, nb.casepage.zone10, nb.casepage.zone10.hard,
           # зона 11 (slice-11-texts): после признания Иды — лист деда найден в тайнике
-          nb.casepage.zone11, card.cl_frag_found, 'nb.clue.cl_frag_found.*', DLG-PASS-042]
+          nb.casepage.zone11, card.cl_frag_found, 'nb.clue.cl_frag_found.*', DLG-PASS-042,
+          # зона 13 (slice-13-texts 3, 6, 8.1, 9): финал и эпилог — после признания Иды; завещание называет наследников
+          doc.will, 'pz.case05.name.*', 'DLG-EPI-*', 'nb.casepage.final*']

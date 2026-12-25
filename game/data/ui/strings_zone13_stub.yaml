@@ -1,0 +1,6 @@
+# Служебные строки зоны 13 (не тексты сценария): отладочные старты, кнопки экранов загадок, которых нет в
+#   slice-13-texts.md (программист; RU и EN одинаковой логики). Тексты сценария — strings_zone13.yaml (sync).
+strings:
+  debug.sp.z13_enter:         { ru: "Зона 13: обсерватория", en: "Zone 13: the observatory" }
+  debug.test.z13_enter:       { ru: "Тест: зона 13", en: "Test: zone 13" }
+  debug.test.z13_case:        { ru: "Тест: зона 13 (обвинение)", en: "Test: zone 13 (the accusation)" }

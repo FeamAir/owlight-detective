@@ -32,6 +32,7 @@ import zone9_data  # noqa: E402  zone 9 (slice-09-spec 11.2): solvers, checks
 import zone10_data  # noqa: E402  zone 10 (slice-10-spec 11.2): solvers, checks
 import zone11_data  # noqa: E402  zone 11 (slice-11-spec 11.2): solvers, the maze generator, checks
 import zone12_data  # noqa: E402  zone 12 (slice-12-spec 11.2): solvers, the panel simulator, checks
+import zone13_data  # noqa: E402  zone 13 (slice-13-spec 11.2): the finale — solvers, the pin generator, checks
 
 GAME_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = GAME_DIR / "data"
@@ -60,7 +61,9 @@ SCREENS = ("code_lock", "clock_lock", "deduce", "tracks", "compare",
            # zone 11 (slice-11-spec 6, 11.2): tools/zone11_data.py ZONE11_SCREENS
            *zone11_data.ZONE11_SCREENS,
            # zone 12 (slice-12-spec 6, 11.2): tools/zone12_data.py ZONE12_SCREENS
-           *zone12_data.ZONE12_SCREENS)
+           *zone12_data.ZONE12_SCREENS,
+           # zone 13 (slice-13-spec 6, 11.2): tools/zone13_data.py ZONE13_SCREENS
+           *zone13_data.ZONE13_SCREENS)
 SPEC_FILE = GAME_DIR.parent / "docs" / "levels" / "slice-01-spec.md"
 
 
@@ -1361,6 +1364,9 @@ def check_item_icons_and_layers(d: dict, rep: Report) -> None:
         if (not asset or not p.exists()) and zone10_data.item_awaiting_render(d, iid):
             rep.warn(f"item {iid}: no icon yet (assets/items/{asset}.png) — zone 10, waiting for the blockout render")
             continue
+        if (not asset or not p.exists()) and zone13_data.item_awaiting_render(d, iid):
+            rep.warn(f"item {iid}: no icon yet (assets/items/{asset}.png) — zone 13, waiting for the blockout render")
+            continue
         if not asset or not p.exists():
             rep.err(f"item {iid}: no icon of its own (assets/items/{asset}.png — tools/render_icons.sh); the placeholder is not allowed")
             continue
@@ -1537,6 +1543,8 @@ def check_closeups_and_people(d: dict, rep: Report) -> None:
                     rep.warn(msg + " — zone 10, waiting for the blockout render (programmer 2)")
                 elif zone11_data.awaiting_render(d, hs.get("vp", "")):
                     rep.warn(msg + " — zone 11, waiting for the blockout render (programmer 2)")
+                elif zone13_data.awaiting_render(d, hs.get("vp", "")):
+                    rep.warn(msg + " — zone 13, waiting for the blockout of the tower top (after zone 12)")
                 else:
                     rep.err(msg)
     pa = (d.get("pano_anchors") or {}).get("viewpoints") or {}
@@ -2609,6 +2617,7 @@ def main() -> int:
     zone10_data.extend_load(d, rep, DATA_DIR)    # zone 10: slice_10 (11.1)
     zone11_data.extend_load(d, rep, DATA_DIR)    # zone 11: slice_11 (11.1)
     zone12_data.extend_load(d, rep, DATA_DIR)    # zone 12: slice_12 (11.1)
+    zone13_data.extend_load(d, rep, DATA_DIR)    # zone 13: slice_13 (11.1)
     check_references(d, rep)
     d["map"] = check_pano_anchors(d, rep)
     check_gate01_values(d, rep)
@@ -2642,6 +2651,7 @@ def main() -> int:
     zone10_data.check(d, rep, check_line)                              # zone 10: spec 11.2 (v0.3)
     zone11_data.check(d, rep, check_line)                              # zone 11: spec 11.2 (v0.2)
     zone12_data.check(d, rep, check_line)                              # zone 12: spec 11.2 (v0.2)
+    zone13_data.check(d, rep, check_line)                              # zone 13: spec 11.2 (v0.3)
     check_audio(d, rep)
     d["ambient_fx"] = build_ambient_fx(d, rep)
 

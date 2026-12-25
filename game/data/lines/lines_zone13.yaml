@@ -1,0 +1,1238 @@
+# Реплики зоны 13 «Обсерватория и обвинение» (финал) и эпилога. GENERATED: python3 game/tools/sync_lines_from_spec.py
+# КАНОН ТЕКСТОВ — docs/levels/slice-13-texts.md (таблицы «ID | Контекст | RU | EN»). text_ru / text_en / template_*
+# перезаписываются оттуда; служебные поля (speaker_id, emotion, style, params, audio) здесь можно править — они
+# сохраняются. Новые ID получают говорящего и эмоцию из столбца «Контекст». Формат записи — как lines_ru_en.yaml.
+lines:
+  - line_id: DLG-Z13-001
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Купол, телескоп, глобус. Здесь Тарн смотрел на небо.
+    text_en: A dome, a telescope, a globe. This is where Tarn watched the sky.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Вниз — не сейчас. Сначала то, ради чего я поднялась.
+    text_en: Not down — not yet. First, what I came up here for.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-010
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Окуляр выкручен. Оправа пустая — по размеру как стекло очков.
+    text_en: The eyepiece has been taken out. The mount is empty — just the size of a spectacle lens.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-011
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Почти лупа, говорила я. Вот и пригодилась.
+    text_en: Almost a magnifier, I used to say. And now it's come in useful.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-020
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Без окуляра смотреть не во что.
+    text_en: Without an eyepiece there's nothing to look through.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-021
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'Три кольца: знаки по кругу, риски высоты, луны в стёклах.'
+    text_en: 'Three rings: signs round the edge, altitude marks, moons in the glasses.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-021-L
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Кольцо со знаками и сторонами света. Остальные уже стоят.
+    text_en: A ring with signs and compass points. The others are already set.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-022
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Телескоп смотрит туда же, куда сова на картине.
+    text_en: The telescope looks the same way as the owl in the painting.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-030
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Стол тёмный. Телескоп смотрит в пустое небо.
+    text_en: The table's dark. The telescope is looking at empty sky.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-031
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Звёздная карта в три кольца. На штанге одно зеркало — а у рычага нарисованы два.
+    text_en: A star map in three rings. One mirror on the arm — yet two are drawn by the lever.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-033
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: 'Штанга с цветными стёклами. На ней выбито: "Цвет — по стороне".'
+    text_en: 'An arm of coloured glasses. Cut into it: ''Colour by direction''.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-032
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: 'Звёзды картины легли на проколы. А эти светлые точки — лишние: их нет на картине.'
+    text_en: 'The painting''s stars fall on the pinholes. But these pale dots are extra: they''re not in the painting.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-040
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Звёзд на глобусе больше, чем на картине. Какие из них — не знаю.
+    text_en: There are more stars on the globe than in the painting. Which ones — I don't know.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-041
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: На глобусе та же сова, что на картине. Только смотрит в другую сторону.
+    text_en: The same owl as in the painting is on the globe. Only it faces the other way.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-041-H
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Сову на глобусе стёрли. На головках штифтов — знаки.
+    text_en: The owl on the globe has been rubbed away. There are signs on the pin heads.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-041-L
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: На глобусе сова — как на картине. И штифты-звёзды.
+    text_en: An owl on the globe — just like the painting. And star pins.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-042
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Семь звёзд. Венец глобуса щёлкнул.
+    text_en: Seven stars. The globe's crown clicked.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-050
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Венец не поворачивается. Его держат штифты.
+    text_en: The crown won't turn. The pins are holding it.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-051
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Гнёзда по кругу. На меридиане — надпись и дуга солнца со стрелкой.
+    text_en: Sockets in a ring. On the meridian — an inscription and the sun's arc with an arrow.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-054
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Знак на этом пере затёрт чёрной смазкой. Оборот — чистый.
+    text_en: The sign on this feather is smeared with black grease. The back is clean.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-052
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Две метки рядом. Как он и обещал.
+    text_en: Two marks side by side. Just as he promised.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-OBS-053
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Завещание. Признание. И чертежи — с двумя метками.
+    text_en: The will. A confession. And the drawings — with both marks.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELIX13-000
+    speaker_id: CLARA
+    emotion: guarded
+    style: thought
+    status: approved
+    text_ru: Шаги. Кто-то поднимается по винтовой.
+    text_en: Footsteps. Someone is coming up the spiral stairs.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELIX13-001
+    speaker_id: FELIX
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Госпожа Вест. Колокола было слышно даже в моём кабинете.
+    text_en: Miss West. The bells could be heard even in my office.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELIX13-002
+    speaker_id: FELIX
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Бумаги хозяина — моя забота. Отдайте их мне, я передам нотариусу.
+    text_en: The master's papers are my concern. Give them to me and I'll pass them to the notary.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELIX13-003
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Нет. Бумаги останутся у меня.
+    text_en: No. The papers stay with me.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELIX13-004
+    speaker_id: FELIX
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Вы гостья в этом доме. А я служу ему много лет.
+    text_en: You are a guest in this house. I have served it for many years.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELIX13-005
+    speaker_id: FELIX
+    emotion: angry
+    style: speech
+    status: approved
+    text_ru: Отдайте. Это не ваше дело и не ваш дом.
+    text_en: Hand them over. This isn't your business, and it isn't your house.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-FELIX13-006
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Это моё дело с тех пор, как Тарн прислал мне билет. Давайте я расскажу, что было в ту ночь.
+    text_en: It's been my business since Tarn sent me a ticket. Let me tell you what happened that night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-WIN-001
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Вы не уезжали, Феликс. Вы знали ходы. Вы продавали чертежи. И каждую ночь носили хлеб в башню.
+    text_en: You never left, Felix. You knew the passages. You sold the drawings. And every night you carried bread to the tower.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-WIN-002
+    speaker_id: FELIX
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Годами я переписывал его чертежи набело. За жалованье секретаря.
+    text_en: For years I made fair copies of his drawings. On a secretary's wages.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-WIN-003
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: И поэтому — в башню?
+    text_en: And that's why — the tower?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-WIN-004
+    speaker_id: FELIX
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Я его кормил.
+    text_en: I fed him.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-WIN-005
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Вниз! К наружной двери.
+    text_en: Down! To the outer door.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z13-RUN-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Решётки упали — и над тамбуром, и под ним. Механизм сработал, как просил Тарн.
+    text_en: The grilles came down — above the vestibule and below it. The mechanism worked, just as Tarn asked.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-REF-JUL-1
+    speaker_id: JULIAN
+    emotion: upset
+    style: speech
+    status: approved
+    text_ru: В половине первого кабинет был пуст. Кресло, холодный чай — и никого.
+    text_en: At half past midnight the study was empty. The chair, the cold tea — and no one.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-REF-JUL-2
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Когда Юлиан вошёл, Тарна уже не было. Деньги взял он — а Тарна нет.
+    text_en: When Julian came in, Tarn was already gone. He took the money — not Tarn.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-REF-IDA-1
+    speaker_id: IDA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Я искала чертежи деда. Шкаф не открылся. Я ушла до дождя.
+    text_en: I was looking for my grandfather's drawings. The cabinet wouldn't open. I left before the rain.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-REF-IDA-2
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: 'О ходах она не знала: "Строительные планы" брал "Ф.Р.".'
+    text_en: 'She knew nothing of the passages: ''F.R.'' took the ''Building Plans''.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-REF-VER-1
+    speaker_id: VERONICA
+    emotion: angry
+    style: speech
+    status: approved
+    text_ru: Да, я продала права. В тридцать первом. Чтобы фабрика жила.
+    text_en: Yes, I sold the rights. In thirty-one. So the works could survive.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-REF-VER-2
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Копии уходили с двадцать седьмого — до её сделки. А в ту ночь она была в оранжерее с доктором.
+    text_en: Copies had been going out since twenty-seven — before her deal. And that night she was in the conservatory with the doctor.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-REF-CORD-1
+    speaker_id: DOCTOR
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Саквояж, помилуйте, весь вечер стоял в холле. Любой мог, знаете ли.
+    text_en: My bag, good heavens, stood in the hall all evening. Anyone could have, you know.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-CASE05-REF-CORD-2
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Капли его — но саквояж стоял у всех на виду. А ночью он был с Вероникой.
+    text_en: The drops are his — but the bag stood in plain sight. And that night he was with Veronica.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z13-NIGHT-001
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Внизу шаги. Туда — и обратно. Туда — и обратно.
+    text_en: Footsteps below. There — and back. There — and back.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z13-NIGHT-002
+    speaker_id: TARN
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: Клара? Я слышал колокола. А потом — решётку.
+    text_en: Clara? I heard the bells. And then — the grille.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z13-NIGHT-003
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Он заперт. Хальд будет на рассвете.
+    text_en: He's locked in. Hald will be here at dawn.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z13-NIGHT-004
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Тогда подождём. Тридцать лет ждал — одну ночь как-нибудь подожду.
+    text_en: Then we'll wait. I waited thirty years — I can manage one night.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-Z13-NIGHT-005
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Тихо. Только часы башни идут над головой.
+    text_en: Quiet. Only the tower clock ticking overhead.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-001
+    speaker_id: HALD
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Вест. Вы, конечно, не дождались рассвета.
+    text_en: West. Naturally, you didn't wait for dawn.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-002
+    speaker_id: CLARA
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Зато он дождался. За решёткой.
+    text_en: But he did. Behind the grille.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-003
+    speaker_id: HALD
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Вижу. Феликс Ром, вы задержаны.
+    text_en: So I see. Felix Rom, you're under arrest.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-004
+    speaker_id: HALD
+    emotion: thoughtful
+    style: speech
+    status: approved
+    text_ru: А где старик?
+    text_en: And where's the old man?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-005
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Внизу, в камере под башней. Дверь открыта — он вас ждёт.
+    text_en: Below, in the chamber under the tower. The door's open — he's waiting for you.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-006
+    speaker_id: HALD
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Ушёл погулять, значит. Выведем.
+    text_en: Went for a walk, did he. We'll bring him out.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-010
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Я скажу при всех. "Совиные часы" мы сделали вдвоём — я и Оскар Вельд.
+    text_en: I'll say it in front of everyone. We made the Owl Clock together — Oscar Veld and I.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-011
+    speaker_id: TARN
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Патент я взял на одно имя. Тридцать лет молчал. Больше не буду.
+    text_en: I took out the patent in one name. Thirty years I kept quiet. No longer.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-012
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Ида. Половина — тебе и Берте. И его имя — рядом с моим.
+    text_en: Ida. Half is for you and Bertha. And his name — beside mine.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-013
+    speaker_id: IDA
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Я хотела только, чтобы рядом с его совой снова стоял дедов маятник.
+    text_en: All I wanted was for my grandfather's pendulum to stand beside his owl again.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-014
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Это ваше, Ида. Лист деда — из тайника в ходах.
+    text_en: This is yours, Ida. Your grandfather's sheet — from the cache in the passages.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-015
+    speaker_id: IDA
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Спасибо. Я думала, больше его не увижу.
+    text_en: Thank you. I thought I'd never see it again.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-020
+    speaker_id: VERONICA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Отец, права за границей продала я. Ты уже знаешь.
+    text_en: Father, I'm the one who sold the rights abroad. You know that already.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-021
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Знаю. Спасай фабрику — но честно. Проверку начнём с моих книг.
+    text_en: I know. Save the works — but honestly. We'll start the audit with my own books.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-022
+    speaker_id: VERONICA
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: 'Честно. И ещё, отец: мы с Сайласом помолвлены. Я обещала сказать сама.'
+    text_en: 'Honestly. And one more thing, Father: Silas and I are engaged. I promised to tell you myself.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-030
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Так-так. Аврелий, а вам — постель и бульон. Это, знаете ли, назначение.
+    text_en: Well, well. Aurelius, for you — bed and broth. Doctor's orders, you know.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-031
+    speaker_id: DOCTOR
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: А капли теперь — под замок. И остаток по шкале — каждый вечер.
+    text_en: And the drops go under lock and key from now on. With the level checked every evening.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-040
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Дядя, тут пачка в банковской ленте. Ваша. Всё до кроны.
+    text_en: Uncle, here's a bundle in a bank band. Yours. Every last crown.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-041
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Долг есть долг?
+    text_en: A debt's a debt?
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-042
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Именно. Я не жулик, дядя. Теперь даже не вор.
+    text_en: Exactly. I'm no cheat, Uncle. Not even a thief any more.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-050
+    speaker_id: MARTHA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Я, хозяин, молчала, как обещала. Теперь уж можно и не молчать.
+    text_en: I kept quiet, sir, as I promised. Now I suppose I needn't.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-051
+    speaker_id: MARTHA
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Обед в полдень. И уж в этот раз — все к столу.
+    text_en: Lunch at noon. And this time — everyone at the table.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-060
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Нотариус без хозяина ехать не хотел. Теперь хозяин дома — пусть едет.
+    text_en: The notary wouldn't come without the master. Now the master is home — let him come.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-061
+    speaker_id: HALD
+    emotion: neutral
+    style: speech
+    status: approved
+    text_ru: Показания — завтра, в городе. Вест, вас это тоже касается.
+    text_en: Statements tomorrow, in town. West, that includes you.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-062
+    speaker_id: CLARA
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Приеду. Со своим блокнотом.
+    text_en: I'll be there. With my own notebook.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-OPT-PHOTO
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Господин Тарн, в альбоме есть снимок, где вы у верстака вдвоём. Оригинал, не копия.
+    text_en: Mr Tarn, there's a photograph in the album of the two of you at the bench. The original, not the copy.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-OPT-PHOTO-2
+    speaker_id: TARN
+    emotion: sad
+    style: speech
+    status: approved
+    text_ru: Тогда пусть его и напечатают. Без ретуши.
+    text_en: Then let them print that one. Without retouching.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-OPT-ENV
+    speaker_id: MARTHA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: А письма с маятником, хозяин, — я так и носила каждую неделю, как велели.
+    text_en: And the letters with the pendulum, sir — I took them every week, just as you said.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-OPT-ENV-2
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Берте. Вдове Оскара. Теперь можно писать и имя.
+    text_en: To Bertha. Oscar's widow. Now the name can be written too.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-OPT-DECK
+    speaker_id: JULIAN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: А краплёную колоду — в камин. Так и не пригодилась.
+    text_en: And the marked deck — into the fire. Never did come in handy.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-OPT-LETTER
+    speaker_id: DOCTOR
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Ваше письмо, Вероника, я хранил под пузырьком. Самое надёжное место, помилуйте.
+    text_en: I kept your letter under the vial, Veronica. The safest place there is, good heavens.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-OPT-RING
+    speaker_id: VERONICA
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Кольцо я теперь буду носить на руке, а не в шкатулке.
+    text_en: I'll wear the ring on my hand now, not in a box.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-OPT-WIRE
+    speaker_id: MARTHA
+    emotion: guarded
+    style: speech
+    status: approved
+    text_ru: Звонок из гостиной, значит, снизу дёргали. А я-то, уж грешным делом, на привидение думала.
+    text_en: So the drawing-room bell was pulled from below. And there was I, half thinking it was a ghost.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-070
+    speaker_id: TARN
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: 'Клара. Это тебе — шкатулка с моего стола. Откроешь сама: ты знаешь как.'
+    text_en: 'Clara. This is for you — the box from my desk. Open it yourself: you know how.'
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-GIFT
+    speaker_id: CLARA
+    emotion: surprised
+    style: thought
+    status: approved
+    text_ru: Его очки-лупы. И записка.
+    text_en: His jeweller's spectacles. And a note.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-GIFT-2
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Спасибо. Теперь у меня снова две линзы.
+    text_en: Thank you. Now I have two lenses again.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-GIFT-SKIP
+    speaker_id: CLARA
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Открою в поезде. Будет чем заняться в дороге.
+    text_en: I'll open it on the train. Something to do on the way.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-071
+    speaker_id: TARN
+    emotion: calm
+    style: speech
+    status: approved
+    text_ru: Ты умеешь смотреть. Я это знал ещё на ярмарке.
+    text_en: You know how to look. I knew it at the fair.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-072
+    speaker_id: MARTHA
+    emotion: smile
+    style: speech
+    status: approved
+    text_ru: Садитесь, госпожа Вест. На станцию — как тогда, только в обратную сторону.
+    text_en: In you get, Miss West. To the station — like before, only the other way.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-EPI-073
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Тот же туман над озером. А мостки — пустые.
+    text_en: The same mist over the lake. And the jetty — empty.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-OBS-01
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Отец заказывал эти очки у часовщика. Линза — как у лупы.
+    text_en: Father had these glasses made by a watchmaker. The lens is as strong as a magnifier.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-OBS-02
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сова смотрит на меня. Значит — туда, куда смотрит стена.
+    text_en: The owl looks at me. So — the way the wall faces.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-OBS-03
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Одно зеркало переворачивает небо. Второе — возвращает.
+    text_en: One mirror turns the sky over. The second turns it back.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-OBS-04
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Глобус — небо снаружи. Сова на нём смотрит в другую сторону — и звёзды тоже.
+    text_en: The globe is the sky from outside. Its owl faces the other way — and so do the stars.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-OBS-05
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Глаза — мастера. Крылья — путь, который я прошла.
+    text_en: The eyes are the craftsmen. The wings are the path I walked.
+    audio_ru: null
+    audio_en: null
+  - line_id: LOGIC-CASE-05
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не уезжал. Знал ходы. Продавал чертежи. И каждую ночь носил хлеб.
+    text_en: He never left. He knew the passages. He sold the drawings. And every night he carried bread.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-OBS02-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не туда смотрит.
+    text_en: It's not looking the right way.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-OBS02-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: В окуляре — пустое небо.
+    text_en: Nothing but empty sky in the eyepiece.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-OBS03-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Проколы этого кольца не легли.
+    text_en: This ring's pinholes don't line up.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-OBS03-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Свет пятнами. Звёзды не легли.
+    text_en: Light in blotches. The stars don't line up.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-OBS04-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Этой звезды на картине нет.
+    text_en: That star isn't in the painting.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-OBS04-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Венец не отпускает.
+    text_en: The crown won't release.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-OBS05-E
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Этот барабан не щёлкнул.
+    text_en: That drum didn't click.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-OBS05-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Глобус молчит.
+    text_en: The globe stays shut.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE05-E-1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это о воротах. А мне нужно — что он вообще не уезжал.
+    text_en: That's about the gate. What I need is that he never left at all.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE05-E-2
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Ходы есть, планы сожгли — да. Но кто их брал?
+    text_en: There are passages, the plans were burned — yes. But who took them out?
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE05-E-3
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Это одна утечка. А их было две.
+    text_en: That's one leak. There were two.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE05-N
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Феликс усмехается. Где-то я ошиблась.
+    text_en: Felix smirks. I've got something wrong.
+    audio_ru: null
+    audio_en: null
+  - line_id: FB-CASE05-WHO
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Не тот человек. Ещё раз.
+    text_en: Wrong person. Again.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS01-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Одна линза — телескопу. Читать буду одним глазом.
+    text_en: One lens for the telescope. I'll read with one eye.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS01-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Он ведь знал, что очки у меня с собой. Из газет?
+    text_en: He knew I'd have my glasses with me. From the newspapers?
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS02-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Взгляд совы — вот и вся стрелка компаса.
+    text_en: The owl's gaze — that's the whole compass needle.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS02-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Картина висела в холле все эти годы. Каждый проходил мимо.
+    text_en: The painting hung in the hall all these years. Everyone walked past it.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS02-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Смотрит не стена — смотрит сова. А сова смотрит на меня.
+    text_en: It isn't the wall that looks — it's the owl. And the owl looks at me.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS03-1
+    speaker_id: CLARA
+    emotion: smile
+    style: thought
+    status: approved
+    text_ru: Три кольца и два зеркала — с первого раза. Отец бы проверил дважды. И был бы прав.
+    text_en: Three rings and two mirrors — first time. Father would have checked twice. And he'd be right.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS03-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Тарн проколол небо так, как видел его снизу. Как на картине.
+    text_en: Tarn pricked out the sky as he saw it from below. As in the painting.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS03-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Мерить надо от глаза совы, а не от края. Центр — там, куда она смотрит.
+    text_en: You measure from the owl's eye, not the edge. The centre is where she looks.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS04-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Семь звёзд — и ни одной лишней.
+    text_en: Seven stars — and not one too many.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS04-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Картина, витраж, глобус. Тарн повторял одно небо по всему дому.
+    text_en: The painting, the window, the globe. Tarn repeated one sky all through the house.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS04-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Снаружи небо зеркальное. Сова на глобусе говорила это с самого начала.
+    text_en: From outside, the sky is mirrored. The owl on the globe said so from the start.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS05-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Каждое перо — на своё место. Путь сложился в крылья.
+    text_en: Every feather in its place. The path folded into wings.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS05-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: Перстень и печатка — глаза одной совы. Тридцать лет порознь.
+    text_en: The ring and the seal — the eyes of one owl. Thirty years apart.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-OBS05-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: По ходу солнца — и от совы. Не по номерам перьев.
+    text_en: Sunwise — and from the owl. Not in the order of the feathers.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE05-1
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Каждое слово — с уликой. Ни одного лишнего.
+    text_en: Every word with its evidence. Not one too many.
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE05-2
+    speaker_id: CLARA
+    emotion: thoughtful
+    style: thought
+    status: approved
+    text_ru: '"Еду в город" — первое, что я услышала у фонтана. А он и не уезжал.'
+    text_en: '''Off to town'' — the first thing I heard by the fountain. And he never went.'
+    audio_ru: null
+    audio_en: null
+  - line_id: REACT-CASE05-3
+    speaker_id: CLARA
+    emotion: calm
+    style: thought
+    status: approved
+    text_ru: Верная карточка — ещё не та. Каждая говорит своё.
+    text_en: A true card isn't always the right one. Each says its own thing.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-Z13-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Телескоп.
+    text_en: The telescope.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS01-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Гнездо окуляра.
+    text_en: The eyepiece socket.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS01-M-GLASSES
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Очки — в сумке.
+    text_en: My glasses are in my bag.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS02-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Кольца телескопа.
+    text_en: The telescope rings.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS02-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Картина в холле.
+    text_en: The painting in the hall.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS02-M-PAINT
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Картина — в "Снимках".
+    text_en: The painting is in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS03-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Стол-экран.
+    text_en: The viewing table.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS03-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Зеркала над столом.
+    text_en: The mirrors above the table.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS03-M-PAINT
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Картина — в "Снимках".
+    text_en: The painting is in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS04-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Штифты глобуса.
+    text_en: The globe's pins.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS04-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Сова на глобусе.
+    text_en: The owl on the globe.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS04-M-PAINT
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Картина — в "Снимках".
+    text_en: The painting is in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS05-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Венец глобуса.
+    text_en: The globe's crown.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS05-P1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Надпись на меридиане.
+    text_en: The inscription on the meridian.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-OBS05-M-FEATHERS
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Перья — в слоте "Совиный путь".
+    text_en: The feathers are in the 'Owl Path' slot.
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE05-A1
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: 'Блокнот: обвинение.'
+    text_en: 'The notebook: the accusation.'
+    audio_ru: null
+    audio_en: null
+  - line_id: HINT-NAV-CASE05-M-NOTEBOOK
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Улики — в блокноте, по зонам.
+    text_en: The evidence is in my notebook, zone by zone.
+    audio_ru: null
+    audio_en: null

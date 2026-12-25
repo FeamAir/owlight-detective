@@ -555,3 +555,15 @@ viewpoints:
     exits:
       - { to: VP-TOW-LANDING, yaw: 243.4, pitch: -15.6, icon: stairs, label_key: exit.tower_down, bend: true }
     hotspots: [HS-MECH-PANEL, HS-MECH-FRAME, HS-MECH-SETDIAL, HS-MECH-KEYS, HS-MECH-HIGHLEVER, HS-MECH-GRATE]
+  # zone 13 (slice-13-spec 4.1–4.3, 5.1): the observatory — one point, VP-OBS-1 by the south slope, the hatch of П39 in
+  #   the south-west. Placeholder until the blockout of the tower top (it waits for programmer 5's zone 12, coordinator
+  #   25.12): the hotspots stand at the spec's azimuths (5.1); no exits — down only after EV-FELIX-RUNS, in the scene.
+  - id: VP-OBS-1
+    location: LOC-OBS
+    panorama: pan_obs_1
+    heading: 0
+    entry_yaw: 0
+    interior: true
+    light: lantern
+    exits: []
+    hotspots: [HS-OBS-EYEPIECE, HS-OBS-SCOPE, HS-OBS-TABLE, HS-OBS-GLOBE, HS-OBS-DESK, HS-OBS-HATCH]

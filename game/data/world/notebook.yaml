@@ -11,7 +11,7 @@ clues:                                   # карточки «Улики», те
   - { id: CL-STUDY-CUP,   text: card.cl_study_cup,   source: HS-STUDY-DESK,   thumb: snap_study_cup }
   - { id: CL-SEDIMENT,    text: card.cl_sediment,    source: PZ-STUDY-01,     case_card: K5, thumb: snap_study_cup }
   - { id: CL-BELL,        text: card.cl_bell,        source: PZ-KIT-01,       case_card: K8 }
-  - { id: CL-BELL-WIRE,   text: card.cl_bell_wire,   source: PZ-KIT-01 }
+  - { id: CL-BELL-WIRE,   text: card.cl_bell_wire,   source: PZ-KIT-01, claim: bell_rigged }
   - { id: CL-NOTARY-NOTE, text: card.cl_notary_note, source: PZ-STUDY-03,     case_card: K6 }
   - { id: CL-BARREL,      text: card.cl_barrel,      source: HS-ALLEY-BARREL, case_card: K1b,
       give_when: { all: [seen.alley_barrel, has_doc.DOC-MARTHA-LEDGER] }, line: DLG-BARREL-001 }
@@ -31,7 +31,7 @@ clues:                                   # карточки «Улики», те
   - { id: CL-SHELF-NO,       text: card.cl_shelf_no,       source: PZ-LIB-04 }
   - { id: CL-WORKSHOP-SIGNS, text: card.cl_workshop_signs, source: PZ-LIB-02,
       text_when: [ { when: has_doc.DOC-PATH-002, text: card.cl_workshop_signs.door } ] }
-  - { id: CL-PLANS-FR,       text: card.cl_plans_fr,       source: PZ-LIB-01, evidence_no: 4 }
+  - { id: CL-PLANS-FR,       text: card.cl_plans_fr,       source: PZ-LIB-01, evidence_no: 4, claim: knew_plans }
   - { id: CL-GAL-DATES,      text: card.cl_gal_dates,      source: PZ-GAL-01 }
   - { id: CL-SIGNS-2,        text: card.cl_signs_2,        source: PZ-GAL-01 }
   - { id: CL-SAFE-CODE,      text: card.cl_safe_code,      source: PZ-BIL-01 }
@@ -72,7 +72,7 @@ clues:                                   # карточки «Улики», те
   #   {song_order} — GameData._lang_fill, Zone8.song_order)
   - { id: CL-TELEGRAM-COPY,  text: card.cl_telegram_copy,  source: PZ-SEC-01 }
   - { id: CL-PHONE-NIGHT,    text: card.cl_phone_night,    source: PZ-SEC-03 }        # улика 5 (LL-4)
-  - { id: CL-TELEGRAM-PHONE, text: card.cl_telegram_phone, source: PZ-SEC-03 }        # улика 6
+  - { id: CL-TELEGRAM-PHONE, text: card.cl_telegram_phone, source: PZ-SEC-03, claim: telegram_from_office }        # улика 6
   - { id: CL-GRIMM-LETTERS,  text: card.cl_grimm_letters,  source: PZ-SEC-02 }        # улика 9 (Ф-IV-1)
   - { id: CL-TARN-1901,      text: card.cl_tarn_1901,      source: PZ-MUS-01 }
   - { id: CL-SONG-ORDER,     text: card.cl_song_order,     source: PZ-MUS-02 }
@@ -84,13 +84,13 @@ clues:                                   # карточки «Улики», те
   - { id: CL-DOLLHOUSE-MAP,  text: card.cl_dollhouse_map,  source: PZ-NURS-02,
       text_by_level_keys: { easy: card.cl_dollhouse_map.easy, normal: card.cl_dollhouse_map.normal, hard: card.cl_dollhouse_map } }
   - { id: CL-VER-SALE,       text: card.cl_ver_sale,       source: EV-VER-CONF }
-  - { id: CL-TWO-LEAKS,      text: card.cl_two_leaks,      source: PZ-BOUD-03 }
+  - { id: CL-TWO-LEAKS,      text: card.cl_two_leaks,      source: PZ-BOUD-03, claim: two_leaks }
   - { id: CL-CASE04,         text: card.cl_case04,         source: PZ-CASE-04 }
   # --- зона 10 (slice-10-spec v0.3, 8.1; тексты 7). {route_valve} / {route_tower} / {felix_back_time} — values
   #   (Zone10.text_params). CL-GAUGES-OK убрана из spec (v0.4): CEL-05 ждёт solved.PZ-CEL-04.
   - { id: CL-FRAG-STOLEN,  text: card.cl_frag_stolen,  source: EV-ZONE10-ENTER }
   - { id: CL-BREAD,        text: card.cl_bread,        source: EV-ZONE10-ENTER }
-  - { id: CL-LAUNDRY,      text: card.cl_laundry,      source: EV-ZONE10-ENTER, evidence_no: 8 }
+  - { id: CL-LAUNDRY,      text: card.cl_laundry,      source: EV-ZONE10-ENTER, evidence_no: 8, claim: black_grease }
   - { id: CL-CRUMBS,       text: card.cl_crumbs,       source: PZ-CEL-02 }
   - { id: CL-BOILER-WARM,  text: card.cl_boiler_warm,  source: HS-BOIL-FIREBOX }
   - { id: CL-STEAM-ROUTE,  text: card.cl_steam_route,  source: PZ-BOIL-03 }
@@ -99,7 +99,7 @@ clues:                                   # карточки «Улики», те
       text_by_level_keys: { easy: card.cl_path_f6, normal: card.cl_path_f6, hard: card.cl_path_f6.hard } }
   - { id: CL-FELIX-PLAN,   text: card.cl_felix_plan,   source: PZ-BOIL-04 }
   - { id: CL-DRAFT,        text: card.cl_draft,        source: PZ-CEL-01 }
-  - { id: CL-JULIAN-SHELF, text: card.cl_julian_shelf, source: PZ-BIL-03, evidence_no: 10 }
+  - { id: CL-JULIAN-SHELF, text: card.cl_julian_shelf, source: PZ-BIL-03, evidence_no: 10, claim: through_bookcase }
   - { id: CL-FELIX-2330,   text: card.cl_felix_2330,   source: PZ-BIL-03 }
   # --- зона 11 (slice-11-spec v0.2, 8.1; тексты 7.1). {route_words} — слова маршрута по языку (Zone11.text_params)
   - { id: CL-FRAG-FOUND,   text: card.cl_frag_found,   source: PZ-PASS-04 }
@@ -107,8 +107,8 @@ clues:                                   # карточки «Улики», те
   - { id: CL-WIRE-TUG,     text: card.cl_wire_tug,     source: PZ-PASS-01 }        # бонус (усиливает улику 2)
   - { id: CL-HIDDEN-FORK,  text: card.cl_hidden_fork,  source: PZ-PASS-03 }
   - { id: CL-FORK-ROUTE,   text: card.cl_fork_route,   source: PZ-PASS-02 }        # Ф-V-2 (или CL-FELIX-PLAN)
-  - { id: CL-FELIX-STAYED, text: card.cl_felix_stayed, source: PZ-GATE-04 }        # LL-5
-  - { id: CL-DIN-1945,     text: card.cl_din_1945,     source: PZ-DIN-02 }         # LL-6
+  - { id: CL-FELIX-STAYED, text: card.cl_felix_stayed, source: PZ-GATE-04, claim: stayed }        # LL-5
+  - { id: CL-DIN-1945,     text: card.cl_din_1945,     source: PZ-DIN-02, claim: din_1945 }         # LL-6
   # --- зона 12 (slice-12-spec v0.2, 8.1; тексты 7.1). {lock_steps} — список «замка» по языку (Zone12.lock_steps)
   - { id: CL-BELL-HOUR,    text: card.cl_bell_hour,    source: EV-TARN-FOUND }     # DLG-QUIET-014
   - { id: CL-TARN-ASK,     text: card.cl_tarn_ask,     source: EV-TARN-FOUND }     # DLG-QUIET-017
@@ -117,6 +117,13 @@ clues:                                   # карточки «Улики», те
   - { id: CL-MODE-LEVER,   text: card.cl_mode_lever,   source: PZ-MECH-02 }
   - { id: CL-BELLS-ARMED,  text: card.cl_bells_armed,  source: PZ-MECH-04 }
   - { id: CL-LOCK-SET,     text: card.cl_lock_set,     source: PZ-MECH-03 }        # зона 13: ловушка (G1, G2)
+  # --- зона 13 (slice-13-spec v0.3, 8.1; тексты 8.1). claim — тег утверждения обвинения CASE-05 (6.6): у каждого
+  #   тега ровно одна карточка среди всех CL-* игры (tools/zone13_data.py, 11.2 п. 6)
+  - { id: CL-SCOPE-READY,  text: card.cl_scope_ready,  source: PZ-OBS-01 }
+  - { id: CL-SCOPE-AIMED,  text: card.cl_scope_aimed,  source: PZ-OBS-02 }
+  - { id: CL-STARS-MAP,    text: card.cl_stars_map,    source: PZ-OBS-03 }
+  - { id: CL-GLOBE-PINS,   text: card.cl_globe_pins,   source: PZ-OBS-04 }
+  - { id: CL-ACCUSED,      text: card.cl_accused,      source: PZ-CASE-05 }       # после обвинения (EV-FELIX-RUNS)
 
 documents:
   - { id: DOC-LETTER,      line: DLG-INTRO-001, font: tarn,  from: EV-INTRO, title: doc.letter.title }
@@ -231,6 +238,11 @@ documents:
   # --- зона 10 (slice-10-spec v0.3, 8.2): список для прачки (префикс doc.kit.* — аптечка зоны 4)
   - { id: DOC-KITCHEN-LAUNDRY, text: doc.kitchen.laundry,    title: doc.kitchen.laundry.title, from: EV-ZONE10-ENTER }
   - { id: DOC-BOUD-DOCTOR,     text: doc.boud.doctor,         title: doc.boud.doctor.title,   from: PZ-BOUD-02 }
+  # --- зона 13 (slice-13-spec 7.1, 15.1; тексты 3, 9.4): документы глобуса после OBS-05; записка из шкатулки (STUDY-07)
+  - { id: DOC-WILL,        text: doc.will,        title: doc.will.title,        font: tarn, from: PZ-OBS-05 }
+  - { id: DOC-CONFESSION,  text: doc.confession,  title: doc.confession.title,  font: tarn, from: PZ-OBS-05 }
+  - { id: DOC-BLUEPRINTS,  text: doc.blueprints,  title: doc.blueprints.title,  from: PZ-OBS-05 }
+  - { id: DOC-GIFT-NOTE,   text: doc.gift.note,   title: pz.study07.title,      font: tarn, from: PZ-STUDY-07 }
 
 snapshots:
   - { id: SNAP-OWL-BASE,     asset: item_owl_base, auto: all, title: snap.owl_base }
@@ -307,7 +319,8 @@ questions:
       closes_on: gate.GT-P37, notes: [ { text: q.owl.closed, when: gate.GT-P37 } ] }    # зона 12 (6.2): QUIET-01
   - { id: Q-STUDY,     text: q.study,     levels: [easy, normal, hard], kind: locked, closes_on: has.IT-STUDY-KEY }
   - { id: Q-GATE-2310, text: q.gate_2310, levels: [easy, normal], easy_mark: may_be_useful }
-  - { id: Q-TOWER,     text: q.tower,     levels: [easy, normal, hard], kind: locked }
+  - { id: Q-TOWER,     text: q.tower,     levels: [easy, normal, hard], kind: locked,
+      closes_on: ev.EV-FELIX-RUNS, notes: [ { text: q.tower.closed, when: ev.EV-FELIX-RUNS } ] }    # зона 13 (8.1)
   - { id: Q-BARREL,    text: q.barrel,    levels: [easy, normal] }
   - { id: Q-SHED,      text: q.shed,      levels: [easy, normal, hard], kind: locked, closes_on: gate.GT-P06 }   # зона 7: П06
   - { id: Q-PRINTS,    text: q.prints,    levels: [easy, normal],    # v1.3: выдаётся после ALLEY-01 (progression on_solved_flow.question)
@@ -347,7 +360,8 @@ questions:
   # --- зона 6 (slice-06-spec v0.3, 8.2): после признания — в зону 7 (выдаёт EV-IDA-CONF)
   - { id: Q-PUNCH-CARD, text: q.punch_card, levels: [easy, normal, hard], closes_on: solved.PZ-STUDY-05 }   # зона 8
   # --- зона 7 (slice-07-spec v0.2, 8.2): бонус ARCH-05
-  - { id: Q-TOWER-DOOR,    text: q.tower_door,    levels: [easy, normal, hard] }
+  - { id: Q-TOWER-DOOR,    text: q.tower_door,    levels: [easy, normal, hard],
+      closes_on: ev.EV-FELIX-RUNS, notes: [ { text: q.tower_door.closed, when: ev.EV-FELIX-RUNS } ] }   # зона 13 (8.1)
   # --- зона 8 (slice-08-spec v0.2, 8.2): открывает SEC-03 (on_solved_flow.question); вопрос без имени
   - { id: Q-SEC-CALL,      text: q.sec_call,      levels: [easy, normal, hard] }
   # --- зона 9 (slice-09-spec v0.2, 8.2): после BOUD-03 (on_solved_flow.question); закрывается в акте V (PASS-04)
@@ -545,6 +559,14 @@ goals:
   - { id: G-52, text: goal.g52, opens_on: solved.PZ-MECH-03, closes_on: gate.GT-P39, main: true, toast_priority: 1,
       final: true, text_when: [ { when: solved.PZ-MECH-03, levels: [easy, normal], text: goal.g52.where } ],
       text_hard: goal.g52.hard }
+  # --- зона 13 (slice-13-spec v0.3, 11.1; тексты 10): G-53 — обсерватория до глобуса, G-54 — венец, G-55 — обвинение
+  - { id: G-53, text: goal.g53, opens_on: ev.EV-ZONE13-ENTER, closes_on: solved.PZ-OBS-04, main: true, toast_priority: 1,
+      text_when: [ { when: ev.EV-ZONE13-ENTER, levels: [easy, normal], text: goal.g53.where } ], text_hard: goal.g53.hard }
+  - { id: G-54, text: goal.g54, opens_on: solved.PZ-OBS-04, closes_on: solved.PZ-OBS-05, main: true, toast_priority: 1,
+      text_when: [ { when: solved.PZ-OBS-04, levels: [easy, normal], text: goal.g54.where } ], text_hard: goal.g54.hard }
+  - { id: G-55, text: goal.g55, opens_on: ev.EV-FELIX-ARRIVES, closes_on: solved.PZ-CASE-05, main: true, toast_priority: 1,
+      final: true, text_when: [ { when: ev.EV-FELIX-ARRIVES, levels: [easy, normal], text: goal.g55.where } ],
+      text_hard: goal.g55.hard }
 
 people:                                  # engine: карточки «Дело» → люди
   # engine: зона 2 — fact_keys: факты-строки (strings fact.*) «Люди», когда прозвучала реплика (spec 7.2, T6)
@@ -688,6 +710,9 @@ margin_notes:
   # зона 12 (slice-12-texts 7.1): после сцены Тарна и после боя колоколов
   - { text: nb.margin.quiet,     when: ev.EV-TARN-FOUND }
   - { text: nb.margin.bells,     when: ev.EV-BELLS }
+  # зона 13 (slice-13-texts 8.1): после глобуса и после ночи у механизма
+  - { text: nb.margin.globe,     when: solved.PZ-OBS-05 }
+  - { text: nb.margin.night,     when: ev.EV-NIGHT-WAIT }
 # engine: «Что доказывает» of a clue card appears only after the player's own deduction (the puzzle / the board).
 clue_proves_after:
   CL-COAT-DRY: chapter.case01
