@@ -534,7 +534,7 @@ viewpoints:
           only_if: { flag: gate.GT-P37 } }
       - { to: VP-MECH-1, yaw: 289, pitch: -5.1, icon: stairs, label_key: exit.tower_up, first_use_line: DLG-Z12-004, first_use_stay: true,
           bend: true }   # QA Н-2: the line on the landing, the next tap goes up
-      - { to: VP-PASS-2, yaw: 197.1, pitch: -8.4, icon: walk, label_key: exit.to_passages, bend: true }
+      - { to: VP-PASS-2, yaw: 246.4, pitch: -6.5, icon: walk, label_key: exit.to_passages, bend: true }
     hotspots: [HS-TOW-DOOR, HS-TOW-HATCH]
   - id: VP-QUIET-1
     location: LOC-QUIET

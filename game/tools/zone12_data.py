@@ -686,7 +686,7 @@ ZONE12_RULES = {"ru": [r"Феликс\w*", r"виновен\w*", r"винова�
                 "en": [r"Felix\w*", r"\bguilty\b", r"kidnap\w*", r"\bculprit\b", r"be\s+careful", r"he'll\s+come",
                        r"nowhere\s+to\s+hide", r"Grimm\w*", r"\bEliza\b"]}
 # texts 14: ключи, не идущие в игру как реплики/строки зоны (spec 17.2 п. 1, 3) — их тексты не проверяются
-NOT_IN_GAME = ("DLG-Z12-OPEN-H", "q.tarn.closed")
+NOT_IN_GAME = ("q.tarn.closed",)
 
 
 def _zone12_fields() -> list[tuple[str, str, str]]:

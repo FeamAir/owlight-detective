@@ -210,7 +210,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.5536
-      v: 0.3805
+      v: 0.3537
   VP-BOUD-1:
     heading: 74.0
     interior: true
@@ -468,7 +468,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.3036
-      v: 0.3805
+      v: 0.3537
   VP-CHAP-1:
     heading: 0.0
     interior: true
@@ -1632,7 +1632,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.0857
-      v: 0.3805
+      v: 0.3537
   VP-PASS-2:
     heading: 90.0
     interior: true
@@ -1663,7 +1663,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.8893
-      v: 0.6263
+      v: 0.5823
   VP-PATH-1:
     heading: 238.0
     interior: false
@@ -1744,7 +1744,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.8661
-      v: 0.6029
+      v: 0.5605
   VP-SEC-1:
     heading: 41.0
     interior: true
@@ -1994,9 +1994,9 @@ viewpoints:
         pitch: -5.1
         size_deg: 38.9
       exit:VP-TOW-LANDING>VP-PASS-2:
-        yaw: 197.1
-        pitch: -8.4
-        size_deg: 82.2
+        yaw: 246.4
+        pitch: -6.5
+        size_deg: 68.6
       exit:VP-TOW-LANDING>VP-QUIET-1:
         yaw: 350.9
         pitch: 11.2
@@ -2004,7 +2004,7 @@ viewpoints:
     floor:
       page: basement
       u: 0.8732
-      v: 0.7171
+      v: 0.6667
   VP-WORK-0:
     heading: 0.0
     interior: false

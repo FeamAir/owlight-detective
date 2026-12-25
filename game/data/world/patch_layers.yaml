@@ -777,8 +777,8 @@ patches:
       yaw: 260.29
     - closeup: cu_tow_grate_p39
       image: grate_p39_open_at_cu_tow_grate_p39
-      px: [1486, 720]
-      rect: [0.0, 0.0, 0.9287, 1.0]
+      px: [1370, 720]
+      rect: [0.0, 0.0, 0.8562, 1.0]
   hatch_open:
     shown_in:
     - cam:
