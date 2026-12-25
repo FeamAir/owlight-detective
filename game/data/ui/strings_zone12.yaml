@@ -22,6 +22,7 @@ strings:
   pz.mech03.arm:          { ru: "Взвести", en: "Set" }
   pz.mech03.reset:        { ru: "Сброс", en: "Reset" }
   pz.mech05.ring:         { ru: "Звонить", en: "Ring" }
+  pz.mech05.plate.stair:  { ru: "лестница", en: "stairs" }
   sfx.z12.bells:          { ru: "[Бьют колокола башни]", en: "[The tower bells ring out]" }
   item.signet:            { ru: "Перстень Тарна", en: "Tarn's signet ring" }
   item.signet.desc:       { ru: "На печатке — «Сова в круге». Тарн отдал мне перстень в Тихой камере.", en: "The seal is an Owl in a Circle. Tarn gave it to me in the Silent Chamber." }

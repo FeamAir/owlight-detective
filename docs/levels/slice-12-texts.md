@@ -236,6 +236,7 @@
 | pz.mech03.arm | рычаг | Взвести | Set | |
 | pz.mech03.reset | рычаг | Сброс | Reset | |
 | pz.mech05.ring | кнопка, Н и С | Звонить | Ring | |
+| pz.mech05.plate.stair | схема проводки на коробе, только С | лестница | stairs | надпись на схеме, [LOC-IMG] |
 | sfx.z12.bells | субтитр звука | [Бьют колокола башни] | [The tower bells ring out] | |
 
 ---
