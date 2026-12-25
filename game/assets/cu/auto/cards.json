@@ -237,20 +237,6 @@
   "upscale": 4.3,
   "vp": "VP-MAZE-C"
  },
- "HS-MUS-PIANOLA": {
-  "pano": "pan_mus_1_eve",
-  "pano_sha1": "e85541e7dde2cda35851f140d1a96b8b7f6a4017",
-  "spec": {
-   "h": 960,
-   "pitch": -20.7,
-   "tan_h": 0.46971,
-   "tan_w": 0.46971,
-   "w": 960,
-   "yaw": 80.7
-  },
-  "upscale": 1.7,
-  "vp": "VP-MUS-1"
- },
  "HS-NURS-P29": {
   "pano": "pan_nurs_1_lantern",
   "pano_sha1": "0aef2e554b95a16c9bdd5b1bb3c5c3e4b1bf3600",

@@ -20,3 +20,4 @@ skip:
 cards:
   HS-GATE-WALLCLOCK: { live: true }   # ходики (только сложный): корпус, маятник и стрелки рисует движок, время — из values
   HS-POKER-AGAIN: { live: true }      # зона 5: кочерга у двери оранжереи — слой poker_orangery, его нет в росписи
+  HS-MUS-PIANOLA: { live: true }      # зона 8: молоточки (цвет и форма) рисует движок поверх чистых мест росписи (QA paint r1 С-4)
