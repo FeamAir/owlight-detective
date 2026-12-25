@@ -45,7 +45,8 @@ func _view(ex: Node, yaw: float, pitch: float, name: String) -> void:
 		return
 	ex.pano.yaw = yaw
 	ex.pano.pitch = pitch
-	await _shot(name)
+	if name != "":
+		await _shot(name)
 
 
 ## spec v0.5 4.5: the observatory's layers on VP-OBS-1 now — the ones of the chain and of the level.
@@ -427,6 +428,11 @@ func _zone13(lvl: String) -> void:
 	for it in ["IT-OWLPATH", "IT-FEATHER-2", "IT-FEATHER-3", "IT-FEATHER-4", "IT-FEATHER-5", "IT-FEATHER-6", "IT-SIGNET", "IT-WELD-SEAL"]:
 		_expect(_g.state.inventory.has(it), "the bag holds %s for the crown" % it)
 	await _close_all(ex)
+	# shots of the layers after OBS-04 (after OBS-05 the accusation opens over the panorama at once)
+	await _obs_layers(["obs_scope_aimed", "obs_table_light", "obs_globe_pins"], "after OBS-04")
+	await _view(ex, 330.0, -8.0, "obs_layers_west")
+	await _view(ex, 35.0, -14.0, "obs_layers_east")
+	await _view(ex, 0.0, 0.0, "")
 	var ii: Node = load("res://scripts/ui/item_inspect.gd").new().setup("IT-OWLPATH")
 	ex._open(ii)
 	await _frames(3)
@@ -449,9 +455,11 @@ func _zone13(lvl: String) -> void:
 	await _solve(ex, "PZ-OBS-05")
 	for d in ["DOC-WILL", "DOC-CONFESSION", "DOC-BLUEPRINTS"]:
 		_expect(_g.state.documents.has(d), "the globe opens: %s" % d)
-	await _obs_layers(["obs_scope_aimed", "obs_table_light", "obs_globe_pins", "obs_globe_open", "obs_desk_docs"], "after OBS-05")
-	await _view(ex, 330.0, -8.0, "obs_layers_west")
-	await _view(ex, 35.0, -14.0, "obs_layers_east")
+	# Felix comes up with the globe's papers (EV-FELIX-ARRIVES may already be set): his layer follows the event
+	var after05 := ["obs_scope_aimed", "obs_table_light", "obs_globe_pins", "obs_globe_open", "obs_desk_docs"]
+	if _g.state.has("ev." + Zone13.FELIX):
+		after05.append("obs_felix")
+	await _obs_layers(after05, "after OBS-05")
 	# Felix at the hatch → the accusation opens by itself
 	var acc: Node = null
 	for i in 100:
