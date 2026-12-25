@@ -19,7 +19,7 @@ if os.environ.get("LANT"):                                 # close-ups: the lant
     LANT = tuple(float(v) for v in os.environ["LANT"].split(","))
 REACH = float(os.environ.get("REACH", "3.5"))
 P = "pass" + NODE
-SMOOTH = {"mark": 25, "wall": 9, "vault": 9, "floor": 5, "ceil": 9}
+SMOOTH = {"mark": 25, "soot": 12, "sill": 6, "wall": 9, "vault": 9, "floor": 5, "ceil": 9}
 GAMMA = {"wall": 1.35, "vault": 1.35, "floor": 1.4, "ceil": 1.4}
 
 
@@ -56,7 +56,7 @@ def classify(g):
         c["oak"] = o("pass1_ladder") | o("pass1_flight")
         c["panel"] = o("pass1_p34")
         c["sill"] = o("pass1_crawl") & (ny > 0.8)
-        c["soot"] = o("pass1_crawl") & (ny <= 0.8) & (g["_blk"].mean(2) > 25)   # the crawl's sooty brick sides
+        c["soot"] = o("pass1_crawl") & (ny <= 0.8)   # the crawl's sooty brick sides (its dark back stays dark: its light)
         # the niche's meshes in blockout order (_niche, _niche_door): sill, back, jambs, lintel; the closed door's
         # three planks and two battens, its iron and brass; the open door's planks and battens 24 meshes on
         ni = g["mesh"] * o("pass1_niche"); ids = np.unique(ni[ni > 0])
