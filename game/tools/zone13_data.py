@@ -52,6 +52,8 @@ CLAIM_TYPES = ("opportunity", "method", "motive")
 POOL_EXCLUDE = ("CL-CASE01", "CL-CASE02", "CL-CASE03", "CL-CASE04")
 TOL = 0.02                       # OBS-04: a pin «is» a star when it stands within this of it (globe units)
 ANG_TOL = 4.0                    # OBS-03: degrees — a pinhole and a star of the projection meet
+O03_MARGIN = 0.025               # OBS-03: a star not nearer than this to a ring's edge (spec v0.4 п. 1)
+O03_MID_TOL = 0.0015             # OBS-03: a ring's edge midway between the neighbouring stars, rounded to 0.001
 
 values = z10.values
 
@@ -239,10 +241,20 @@ def obs03_faults(vals: dict, lvl: str) -> list[str]:
     if len(b) != 2 or not 0 < b[0] < b[1]:
         out.append(f"ring_bounds {b}: inner < middle < outer (10.1)")
         return out
-    margin = float(v.get("ring_margin", 0.03))
+    margin = float(v.get("ring_margin", O03_MARGIN))
+    if margin < O03_MARGIN - 1e-9:
+        out.append(f"ring_margin {margin} < {O03_MARGIN} (v0.4 п. 1)")
     for s, (r, _) in star_polar(vals, lvl).items():
         if min(abs(r - b[0]), abs(r - b[1])) < margin - 1e-9:
             out.append(f"{s} at {r:.3f} — closer than {margin} to a ring's edge (11.2 п. 3)")
+    # v0.4 п. 1: a ring's edge stands midway between the two neighbouring stars (by the distance from the eye)
+    ds = sorted(r for r, _ in star_polar(vals, lvl).values())
+    for e in b:
+        lo = max((d for d in ds if d < e), default=None)
+        hi = min((d for d in ds if d > e), default=None)
+        if lo is None or hi is None or abs(e - (lo + hi) / 2.0) > O03_MID_TOL:
+            mid = None if lo is None or hi is None else round((lo + hi) / 2.0, 4)
+            out.append(f"ring edge {e}: midway between its neighbouring stars ({mid}) (v0.4 п. 1)")
     rings = obs03_rings(vals, lvl)
     if any(not r for r in rings):
         out.append(f"every ring has a star: {rings} (10.3)")
@@ -290,15 +302,6 @@ def globe_at(p: tuple[float, float], mirrored: bool) -> tuple[float, float]:
     """A point of the painting (0…1) on the globe's face: a margin of 0.1, the x turned over when mirrored."""
     x, y = float(p[0]), float(p[1])
     return (round(0.1 + 0.8 * ((1.0 - x) if mirrored else x), 3), round(0.1 + 0.8 * y, 3))
-
-
-def obs03_warnings(vals: dict, lvl: str) -> list[str]:
-    """11.2 п. 3 read strictly: a single ring that fits without the second mirror (the answer stays one — the other
-    rings do not fit then); a question to the level designer."""
-    rings = obs03_rings(vals, lvl)
-    return [f"ring {i} {rings[i]} alone fits without the second mirror (at {[k for k in range(8) if ring_fits(vals, lvl, i, k, False)]}"
-            f" steps) — the whole answer is still one; LD: an extra pinhole on this ring? (11.2 п. 3)"
-            for i in range(3) if any(ring_fits(vals, lvl, i, k, False) for k in range(8))]
 
 
 def obs04_target(vals: dict, lvl: str) -> dict[str, tuple[float, float]]:
@@ -435,10 +438,14 @@ def obs04_faults(vals: dict, lvl: str) -> list[str]:
             if shared != int(v.get("overlap", 2) or 2):
                 out.append(f"the copy shares {shared} pins with the seven, overlap {v.get('overlap')} (6.4)")
             # read as «the seven», the copy's star t is the pin at the copy's place of t
-            wrong = sum(1 for t, pid in copy_stars(pins, straight).items()
-                        if str(by_id[pid].get("sign")) != str(glint.get(t)))
-            if wrong < 4:
-                out.append(f"the straight copy's signs differ from the window on {wrong} pins — at least 4 (11.2 п. 4)")
+            # v0.4 п. 2: the copy's own pins (not among the seven), read as «the seven», each with a sign other than
+            # the window's glint of that star — the signs tell the copy from the true seven
+            own = {t: pid for t, pid in copy_stars(pins, straight).items() if pid not in true_ids}
+            if len(own) != 7 - int(v.get("overlap", 2) or 2):
+                out.append(f"the copy has {len(own)} pins of its own — 7 − overlap (v0.4 п. 2)")
+            for t, pid in sorted(own.items()):
+                if str(by_id[pid].get("sign")) == str(glint.get(t)):
+                    out.append(f"pin {pid} (the copy's {t}): sign {by_id[pid].get('sign')!r} = the window's glint (v0.4 п. 2)")
         for p in pins:
             if str(p.get("is")) in STARS and str(p.get("sign")) != str(glint.get(p["is"])):
                 out.append(f"pin {p['id']} ({p['is']}): sign {p.get('sign')!r} ≠ the window's {glint.get(p['is'])!r}")
@@ -833,9 +840,6 @@ def check_values(d, rep) -> None:
                 rep.err(f"{w} PZ-OBS-02.{lvl}: {f} (spec 11.2 п. 2)")
             for f in obs03_faults(vals, lvl):
                 rep.err(f"{w} PZ-OBS-03.{lvl}: {f} (spec 11.2 п. 3)")
-            if lvl != "easy":                                   # easy: the second mirror is on by itself
-                for f in obs03_warnings(vals, lvl):
-                    rep.warn(f"{w} PZ-OBS-03.{lvl}: {f}")
             for f in obs04_faults(vals, lvl):
                 rep.err(f"{w} PZ-OBS-04.{lvl}: {f} (spec 11.2 п. 4)")
             for f in obs05_faults(vals, lvl, signs, other):

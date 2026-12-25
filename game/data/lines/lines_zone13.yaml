@@ -714,13 +714,13 @@ lines:
     text_en: I kept your letter under the vial, Veronica. The safest place there is, good heavens.
     audio_ru: null
     audio_en: null
-  - line_id: DLG-EPI-OPT-RING
+  - line_id: DLG-EPI-OPT-BALLERINA
     speaker_id: VERONICA
     emotion: smile
     style: speech
     status: approved
-    text_ru: Кольцо я теперь буду носить на руке, а не в шкатулке.
-    text_en: I'll wear the ring on my hand now, not in a box.
+    text_ru: Письмо Сайласа я больше не прячу в балерину. Пусть лежит на столе.
+    text_en: I don't hide Silas's letter in the ballerina any more. Let it lie on the desk.
     audio_ru: null
     audio_en: null
   - line_id: DLG-EPI-OPT-WIRE

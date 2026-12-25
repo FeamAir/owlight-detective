@@ -76,7 +76,7 @@ func _fresh() -> Dictionary:
 			return {"placed": {}, "drums": [0, 0, 0, 0, 0, 0], "stage": 1}
 		"accusation":
 			var sl := Zone13Puzzles.case05_slots(Game.data, level())
-			return {"who": "", "fill": {}, "sel": int(sl[0]["n"]) if not sl.is_empty() else 1}
+			return {"who": "", "fill": {}, "sel": int(sl[0]["n"]) if not sl.is_empty() else 1, "missed": []}
 		"gift_box":
 			return {"sign": "", "melody": [], "dial": [], "hand": 12, "stage": 0}
 	return {}
@@ -180,6 +180,9 @@ func check() -> void:
 
 func _wrong13(res: Dictionary) -> void:
 	var easy := level() == "easy"
+	if mode == "accusation" and easy:
+		_wrong_gap_easy(res)
+		return
 	wrong("wrong")
 	match mode:
 		"obs_scope":
@@ -202,18 +205,7 @@ func _wrong13(res: Dictionary) -> void:
 			else:
 				input["drums"] = [0, 0, 0, 0, 0, 0]
 		"accusation":
-			if easy:
-				var bad := -1
-				for n in res.get("right", {}):
-					if not res["right"][n] and _filled(int(n)) and bad < 0:
-						bad = int(n)
-				if bad >= 0:
-					var fb := Zone13Puzzles.case05_fb_easy(Game.data, level(), bad)
-					if fb != "":
-						show_feedback({"line": fb})               # what is missing in that gap (FB-CASE05-E-n)
-					input["fill"].erase(str(bad))
-			else:
-				input["fill"] = {}                               # decision 76: the sheet is cleared
+			input["fill"] = {}                                   # N / H, decision 76: the sheet is cleared
 		"gift_box":
 			var st := int(Zone13Puzzles.study07_check(Game.data, level(), str(input["sign"]), input["melody"], input["dial"])["stage"])
 			input["stage"] = st
@@ -346,7 +338,7 @@ func _ring_value(ring: String) -> String:
 		"altitude":
 			return str(int(input.get("altitude", 0)))
 		"phase":
-			return Game.t("moon." + str(input.get("phase", "")))
+			return Game.t("moon.phase." + str(input.get("phase", "")))
 	return ""
 
 
@@ -387,7 +379,7 @@ func _draw_obs_scope() -> void:
 		board.draw_circle(Vector2(ax + 60, y), step * 0.5, Color(0.9, 0.88, 0.75))
 		board.draw_circle(Vector2(ax + 60, y), 3.0, UiKit.INK)
 		if rings02().has("phase"):
-			_txt(Vector2(ax - 30, 60), Game.t("moon." + str(input.get("phase", ""))), TXT - 8, UiKit.LAMP)
+			_txt(Vector2(ax - 30, 60), Game.t("moon.phase." + str(input.get("phase", ""))), TXT - 8, UiKit.LAMP)
 	_painting(Rect2(Vector2(board.size.x * 0.72, 30), Vector2(board.size.x * 0.26, board.size.y * 0.4)), false)
 
 
@@ -464,7 +456,7 @@ func _side_obs_table() -> void:
 	side.add_child(_row(tabs))
 	var si := _pick
 	if level() != "easy" or si < Zone13Puzzles.obs03_turning("easy"):
-		side.add_child(_row([_row_label(Game.t("pz.obs03.ring", {"n": si + 1})),
+		side.add_child(_row([_row_label(str(si + 1)),
 			_btn("⟲", false, func() -> void: turn_ring(si, -1), 90),
 			_btn("⟳", false, func() -> void: turn_ring(si, 1), 90)]))
 	if str(_v.get("second_mirror", "")) == "lever":
@@ -473,7 +465,7 @@ func _side_obs_table() -> void:
 	else:
 		side.add_child(_row_label(Game.t("pz.obs03.mirror") + ": ●", TXT - 4, UiKit.FOG))
 	if str(_v.get("filter", "")) != "":
-		side.add_child(_row_label("%s — %s" % [Game.t("pz.obs03.filter"), Game.t("pz.obs03.rule")], TXT - 6, UiKit.FOG))
+		side.add_child(_row_label(Game.t("pz.obs03.rule"), TXT - 6, UiKit.FOG))
 		var g := GridContainer.new()
 		g.columns = 4
 		for sg in Zone13Puzzles.SIGNS:
@@ -681,7 +673,6 @@ func _side_obs_crown() -> void:
 				g.add_child(_sign_btn(face, on, func() -> void: put_part(sd, part)))
 		side.add_child(g)
 		return
-	side.add_child(_row_label(Game.t("pz.obs05.code"), TXT - 4, UiKit.FOG))
 	_pick = clampi(_pick, 0, 5)
 	var dt: Array = []
 	for i in 6:
@@ -732,7 +723,6 @@ func _draw_obs_crown() -> void:
 		var f := str(pl[_peek])
 		var br := Rect2(Vector2(board.size.x * 0.68, board.size.y * 0.42), Vector2(board.size.x * 0.3, board.size.y * 0.5))
 		board.draw_rect(br, Color(0.3, 0.24, 0.14))
-		_txt(br.position + Vector2(10, 30), Game.t("pz.obs05.back"), TXT - 8, UiKit.LAMP)
 		draw_back_dial(board, br.get_center() + Vector2(0, 16), minf(br.size.x, br.size.y) * 0.34,
 			Zone13Puzzles.back_mark(Game.data, level(), f))
 
@@ -792,6 +782,27 @@ func select_gap(n: int) -> void:
 
 
 ## The chips: clue cards only (v0.3) — easy the tray, normal the notebook, hard the notebook mixed.
+## Easy, a wrong chip (spec v0.4 п. 3): the gap's hint, the chip goes back; a mistake is counted once per gap —
+## the first wrong chip in a gap, never the later ones (input.missed keeps the gaps already counted).
+func _wrong_gap_easy(res: Dictionary) -> void:
+	var bad := -1
+	for n in res.get("right", {}):
+		if not res["right"][n] and _filled(int(n)) and bad < 0:
+			bad = int(n)
+	if bad < 0:
+		return
+	var missed: Array = input.get("missed", [])
+	if not missed.has(bad):
+		missed.append(bad)
+		input["missed"] = missed
+		Game.state.record_attempt(pz, false)
+	var fb := Zone13Puzzles.case05_fb_easy(Game.data, level(), bad)
+	show_feedback({"line": fb} if fb != "" else PuzzleRules.feedback("wrong", level(), node()))   # FB-CASE05-E-n
+	input["fill"].erase(str(bad))
+	_save_progress()
+	_refresh()
+
+
 func chips() -> Array:
 	return Zone13Puzzles.case05_pool(Game.state)
 
@@ -951,7 +962,7 @@ func _side_gift_box() -> void:
 			side.add_child(_row_label(Game.t("pz.study07.lid3"), TXT - 2, UiKit.LAMP))
 			side.add_child(_row([_btn("◀", false, func() -> void: move_hand(-1), 90),
 				_row_label(str(int(input["hand"]))), _btn("▶", false, func() -> void: move_hand(1), 90)]))
-			side.add_child(_btn(Game.t("pz.study07.mark"), false, mark_hand, 300))
+			side.add_child(_btn(Game.t("pz.obs04.fix"), false, mark_hand, 300))
 			side.add_child(_row_label(" ".join(Array(input["dial"]).map(func(x: Variant) -> String: return str(int(x)))), TXT, UiKit.IVORY))
 
 

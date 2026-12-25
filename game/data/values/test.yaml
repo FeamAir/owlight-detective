@@ -2324,8 +2324,9 @@ PZ-OBS-02:   # «Азимут и фаза» (6.2, T05; LL-2 ч. 1): одно в 
   hard:   { rings: [azimuth, altitude, phase], sides_shown: false, source_view: snapshots, check: whole,
             start: { azimuth: owl, altitude: 0, phase: new } }
 PZ-OBS-03:   # «Проекция на карту» (6.3, T13): start_rot — шаги по часовой от верного места (внутр., сред., внешн.);
-  #   ring_margin — звезда не ближе к границе кольца [вопрос ЛД: в 10.3 «0,03», а s7 — 0,021 от 0,20, s3 — 0,028]
-  all: { center: eye, ring_bounds: [0.20, 0.30], ring_margin: 0.02, source: SNAP-HALL-PAINTING }
+  #   ring_bounds — посередине между соседними звёздами (v0.4 п. 1: s2|s7, s1|s5); ring_margin — звезда не ближе к
+  #   границе кольца (v0.4: 0,025; запас 0,027 и 0,033)
+  all: { center: eye, ring_bounds: [0.193, 0.297], ring_margin: 0.025, source: SNAP-HALL-PAINTING }
   easy:   { start_rot: [3, 6, 0], second_mirror: preset_on, shutter: open, check: per_ring, source_view: near }
   normal: { start_rot: [3, 6, 1], second_mirror: lever, shutter: closed, check: whole, source_view: attach }
   hard:   { start_rot: [5, 2, 7], second_mirror: lever, shutter: closed, check: whole, source_view: snapshots,

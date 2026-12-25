@@ -526,6 +526,13 @@ func _accuse(ex: Node, scr: Node) -> void:
 		_expect(Dictionary(scr.input["fill"]).is_empty(), "%s: the sheet cleared after the mistake" % _lvl)
 	else:
 		_expect(_heard("FB-CASE05-E-1"), "easy: the gap's own reaction")
+		# spec v0.4 п. 3: one mistake per gap at most — the same gap missed again is not counted
+		var mf := Dictionary(Dictionary(m).get("fill", {}))
+		var again := str(mf.get(1, mf.get("1", "")))
+		if again != "":
+			scr.place_chip(1, again)
+			await _frames(3)
+			_expect(int(_g.state.stats_for("PZ-CASE-05")["errors"]) == 2, "easy: a second wrong chip in the same gap — no new mistake")
 	_expect(scr.locked() == (_lvl != "easy"), "the pause after a wrong sheet only on normal / hard")
 	await _wait_unlock(scr)
 	scr.set_answer(Zone13Puzzles.solution(_g.data, "PZ-CASE-05", _lvl))

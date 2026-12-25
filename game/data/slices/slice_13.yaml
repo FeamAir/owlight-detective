@@ -88,7 +88,7 @@ slice:
     - { line: DLG-EPI-OPT-ENV,    then: [DLG-EPI-OPT-ENV-2],   when: has_clue.CL-ENVELOPES }
     - { line: DLG-EPI-OPT-DECK,                                when: has_clue.CL-MARKED-DECK }
     - { line: DLG-EPI-OPT-LETTER,                              when: has_doc.DOC-VER-LETTER }
-    - { line: DLG-EPI-OPT-RING,                                when: has_doc.DOC-BOUD-DOCTOR }   # 19.3 п. 1: строка — BALLERINA, текст у сценаристки
+    - { line: DLG-EPI-OPT-BALLERINA,                           when: has_doc.DOC-BOUD-DOCTOR }   # 19.3 п. 1
     - { line: DLG-EPI-OPT-WIRE,                                when: has_clue.CL-WIRE-TUG }
   # итоговый экран (15.2, texts 11): головоломки и необязательные находки всей игры; ошибки обвинения — на всех
   #   уровнях (решение 88), без оценки; после — титры, затем главное меню с отметкой «Дело закрыто» (87 п. 5)

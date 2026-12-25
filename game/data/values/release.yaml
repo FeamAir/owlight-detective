@@ -1803,8 +1803,10 @@ PZ-OBS-02:
             start: { azimuth: owl, altitude: 0, phase: new } }
   hard:   { rings: [azimuth, altitude, phase], sides_shown: false, source_view: snapshots, check: whole,
             start: { azimuth: owl, altitude: 0, phase: new } }
-PZ-OBS-03:   # ring_bounds — свои: звёзды релиза лежат иначе (внутр. s1, s2; сред. s5, s7; внешн. s3, s4, s6) [вопрос ЛД]
-  all: { center: eye, ring_bounds: [0.227, 0.288], ring_margin: 0.02, source: SNAP-HALL-PAINTING }
+PZ-OBS-03:   # ring_bounds — свои: звёзды релиза лежат иначе; посередине между соседними (v0.4 п. 1): s2|s5 и s6|s3 —
+  #   внутр. s1, s2; сред. s4, s5, s6, s7; внешн. s3 (запас 0,031 и 0,088). [вопрос ЛД: [0,227; 0,288] из v0.4 даёт
+  #   запас 0,022 у s7 и s4 — между ними 0,045, запас 0,025 там невозможен]
+  all: { center: eye, ring_bounds: [0.227, 0.414], ring_margin: 0.025, source: SNAP-HALL-PAINTING }
   easy:   { start_rot: [6, 1, 0], second_mirror: preset_on, shutter: open, check: per_ring, source_view: near }
   normal: { start_rot: [6, 1, 4], second_mirror: lever, shutter: closed, check: whole, source_view: attach }
   hard:   { start_rot: [2, 7, 3], second_mirror: lever, shutter: closed, check: whole, source_view: snapshots,

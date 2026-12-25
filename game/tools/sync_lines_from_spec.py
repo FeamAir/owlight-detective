@@ -567,7 +567,7 @@ def _earlier(z: str) -> tuple[list[Path], list[Path]]:
     return lines, strings
 
 
-def sync_zone(z: str, dry: bool) -> int:
+def sync_zone(z: str, dry: bool, prune: bool = False) -> int:
     cfg = LATER_ZONES[z]
     if not cfg["texts"].exists():
         return 0
@@ -599,15 +599,19 @@ def sync_zone(z: str, dry: bool) -> int:
             changed.append(line_id)
         out.append(e)
     gone = [e for e in old_l if e["line_id"] not in zl]
-    out.extend(gone)
+    if not prune:
+        out.extend(gone)
     print(f"zone {z} ({cfg['title']} → {lines_path.name}): {len(zl)} lines; changed {len(changed)}, "
           f"added {len(added)}")
     if repeated:
         print(f"  ID of zones {earlier} with another text (zone {earlier} text kept; writer to align):",
               ", ".join(repeated))
-    if gone:
-        print("  no longer in the texts (kept, check):", ", ".join(e["line_id"] for e in gone))
-    if not dry and (changed or added or not lines_path.exists()):
+    if gone and prune:
+        print("  no longer in the texts — removed (--prune, the writer renamed or dropped them):",
+              ", ".join(e["line_id"] for e in gone))
+    elif gone:
+        print("  no longer in the texts (kept, check; --prune removes them):", ", ".join(e["line_id"] for e in gone))
+    if not dry and (changed or added or (prune and gone) or not lines_path.exists()):
         _write_lines(lines_path, cfg["header"], out)
         print(f"wrote {lines_path.relative_to(ROOT)}")
     # UI strings
@@ -665,6 +669,8 @@ def canon_line_ids() -> set[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--prune", action="store_true",
+                    help="zones 3+: drop lines that are no longer in the zone's texts (a renamed ID), instead of keeping them")
     ap.add_argument("--zone", choices=("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "all"), default="all")
     args = ap.parse_args()
     # «all» = zones 1–3, and zone 4 only once lines_zone4.yaml exists: the first zone-4 run is an explicit
@@ -681,7 +687,7 @@ def main() -> int:
         rc = rc or sync_strings(args.dry_run)
     for z in sorted(LATER_ZONES, key=_zkey):
         if z in zones:
-            rc = rc or sync_zone(z, args.dry_run)
+            rc = rc or sync_zone(z, args.dry_run, args.prune)
     return rc
 
 

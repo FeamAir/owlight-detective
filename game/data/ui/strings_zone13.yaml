@@ -72,7 +72,6 @@ strings:
   goal.g55.where:         { ru: "Блокнот: страница «Обвинение»", en: "The notebook: the 'Accusation' page" }
   goal.g55.hard:          { ru: "Кто запер Тарна?", en: "Who locked Tarn in?" }
   room.obs:               { ru: "Обсерватория", en: "The observatory" }
-  map.sheet.tower.obs:    { ru: "Обсерватория", en: "Observatory" }
   vp.VP-OBS-1:            { ru: "Обсерватория", en: "The observatory" }
   vp.cu_tower_tambour:    { ru: "Башня: тамбур у наружной двери", en: "Tower: the vestibule by the outer door" }
   exit.obs_down:          { ru: "Вниз, к механизму", en: "Down to the mechanism" }
@@ -111,6 +110,34 @@ strings:
   UI-END13-06:            { ru: "Обвинение — без единой ошибки", en: "The accusation — without a single mistake" }
   UI-END13-07:            { ru: "Титры", en: "Credits" }
   UI-END13-08:            { ru: "В главное меню", en: "Main menu" }
+  compass.short.N:        { ru: "С", en: "N" }
+  compass.short.NE:       { ru: "СВ", en: "NE" }
+  compass.short.E:        { ru: "В", en: "E" }
+  compass.short.SE:       { ru: "ЮВ", en: "SE" }
+  compass.short.S:        { ru: "Ю", en: "S" }
+  compass.short.SW:       { ru: "ЮЗ", en: "SW" }
+  compass.short.W:        { ru: "З", en: "W" }
+  compass.short.NW:       { ru: "СЗ", en: "NW" }
+  moon.phase.new:         { ru: "новолуние", en: "new moon" }
+  moon.phase.waxing_crescent: { ru: "растущий серп", en: "waxing crescent" }
+  moon.phase.first_quarter: { ru: "первая четверть", en: "first quarter" }
+  moon.phase.waxing_gibbous: { ru: "растущая луна", en: "waxing gibbous" }
+  moon.phase.full:        { ru: "полнолуние", en: "full moon" }
+  moon.phase.waning_gibbous: { ru: "убывающая луна", en: "waning gibbous" }
+  moon.phase.last_quarter: { ru: "последняя четверть", en: "last quarter" }
+  moon.phase.waning_crescent: { ru: "убывающий серп", en: "waning crescent" }
+  credits.presents:       { ru: "Owlight представляет", en: "Owlight presents" }
   credits.title:          { ru: "Над игрой работали", en: "Made by" }
+  credits.game:           { ru: "Совиный Холм", en: "Owl Hill" }
+  credits.role.direction: { ru: "Режиссура и продюсирование", en: "Direction and production" }
+  credits.role.story:     { ru: "Сюжет и тексты", en: "Story and writing" }
+  credits.role.level:     { ru: "Дизайн уровней и головоломок", en: "Level and puzzle design" }
+  credits.role.code:      { ru: "Программирование", en: "Programming" }
+  credits.role.art:       { ru: "Графика", en: "Art" }
+  credits.role.sound:     { ru: "Звук и музыка", en: "Sound and music" }
+  credits.role.qa:        { ru: "Тестирование", en: "Testing" }
+  credits.team:           { ru: "Команда Owlight", en: "The Owlight team" }
+  credits.assets:         { ru: "Временные графика, звуки и музыка взяты из свободных источников.", en: "Placeholder art, sounds and music come from free sources." }
+  credits.thanks:         { ru: "Спасибо, что дошли до конца Совиного пути.", en: "Thank you for walking the Owl Path to the end." }
   credits.skip:           { ru: "Пропустить", en: "Skip" }
   save.case_closed:       { ru: "Дело закрыто", en: "Case closed" }

@@ -1,31 +1,6 @@
-# Служебные строки зоны 13 (не тексты сценария): отладочные старты, кнопки экранов загадок, которых нет в
-#   slice-13-texts.md (программист; RU и EN одинаковой логики). Тексты сценария — strings_zone13.yaml (sync).
+# Служебные строки зоны 13 — только отладочные старты (как strings_zone10…12_stub.yaml): это не тексты игры, их нет
+#   в slice-13-texts.md. Все строки экранов, титров, сторон и фаз луны — из текстов (strings_zone13.yaml, sync).
 strings:
   debug.sp.z13_enter:         { ru: "Зона 13: обсерватория", en: "Zone 13: the observatory" }
   debug.test.z13_enter:       { ru: "Тест: зона 13", en: "Test: zone 13" }
   debug.test.z13_case:        { ru: "Тест: зона 13 (обвинение)", en: "Test: zone 13 (the accusation)" }
-  # венец глобуса OBS-05: гнёзда розы — короткие стороны (полные — compass.*)
-  compass.short.N:            { ru: "С", en: "N" }
-  compass.short.NE:           { ru: "СВ", en: "NE" }
-  compass.short.E:            { ru: "В", en: "E" }
-  compass.short.SE:           { ru: "ЮВ", en: "SE" }
-  compass.short.S:            { ru: "Ю", en: "S" }
-  compass.short.SW:           { ru: "ЮЗ", en: "SW" }
-  compass.short.W:            { ru: "З", en: "W" }
-  compass.short.NW:           { ru: "СЗ", en: "NW" }
-  pz.obs05.code:              { ru: "Барабаны меридиана", en: "The meridian drums" }
-  pz.obs05.back:              { ru: "Оборот пера", en: "The feather's back" }
-  pz.obs03.ring:              { ru: "Кольцо {n}", en: "Ring {n}" }
-  pz.obs03.filter:            { ru: "Стекло", en: "Glass" }
-  pz.study07.mark:            { ru: "Отметить", en: "Mark it" }
-  # итог и титры (15.2, 15.4): заглушка до текста сценаристки
-  credits.body:               { ru: "Owlight\n«Совиный Холм»\n\nАрт, звук и голоса — временные бесплатные материалы.\n\nСпасибо, что играли.", en: "Owlight\nOwl Hill\n\nArt, sound and voices are temporary free assets.\n\nThank you for playing." }
-  # фильтры фазы OBS-02 (values PZ-OBS-02.all.phases)
-  moon.new:                   { ru: "новолуние", en: "new moon" }
-  moon.waxing_crescent:       { ru: "молодой месяц", en: "waxing crescent" }
-  moon.first_quarter:         { ru: "первая четверть", en: "first quarter" }
-  moon.waxing_gibbous:        { ru: "растущая луна", en: "waxing gibbous" }
-  moon.full:                  { ru: "полнолуние", en: "full moon" }
-  moon.waning_gibbous:        { ru: "убывающая луна", en: "waning gibbous" }
-  moon.last_quarter:          { ru: "последняя четверть", en: "last quarter" }
-  moon.waning_crescent:       { ru: "старый месяц", en: "waning crescent" }

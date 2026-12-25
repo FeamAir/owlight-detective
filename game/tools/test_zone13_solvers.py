@@ -89,8 +89,30 @@ class Obs03(unittest.TestCase):
         v["PZ-OBS-03"]["normal"]["start_rot"] = [0, 6, 1]            # a ring already in place
         self.assertTrue(any("starts in its place" in f for f in z13.obs03_faults(v, "normal")))
         v = _vals("test")
-        v["PZ-OBS-03"]["all"]["ring_margin"] = 0.03                  # 10.3 says 0.03: s7 is 0.021 from 0.20
+        v["PZ-OBS-03"]["all"]["ring_margin"] = 0.03                  # 0.03 is out of reach on test: s2…s7 is 0.055
         self.assertTrue(any("s7" in f for f in z13.obs03_faults(v, "normal")))
+        v = _vals("test")
+        v["PZ-OBS-03"]["all"]["ring_margin"] = 0.02                  # v0.4 п. 1: not below 0.025
+        self.assertTrue(any("ring_margin" in f for f in z13.obs03_faults(v, "normal")))
+        v = _vals("test")
+        v["PZ-OBS-03"]["all"]["ring_bounds"] = [0.20, 0.30]          # not midway between the neighbours
+        self.assertTrue(any("midway" in f for f in z13.obs03_faults(v, "normal")))
+        v = _vals("release")
+        v["PZ-OBS-03"]["all"]["ring_bounds"] = [0.227, 0.288]        # midway, but s7 / s4 only 0.022 from the edge
+        self.assertTrue(any("s7" in f for f in z13.obs03_faults(v, "normal")))
+
+    def test_margin_on_both_sets(self):
+        for prof in PROFILES:
+            v = _vals(prof)
+            self.assertGreaterEqual(float(v["PZ-OBS-03"]["all"]["ring_margin"]), 0.025)
+            for lvl in LEVELS:
+                self.assertEqual(z13.obs03_faults(v, lvl), [], (prof, lvl))
+
+    def test_no_mirror_breaks_a_ring(self):
+        for prof in PROFILES:
+            for lvl in ("normal", "hard"):
+                v = _vals(prof)
+                self.assertFalse(all(any(z13.ring_fits(v, lvl, i, k, False) for k in range(8)) for i in range(3)), (prof, lvl))
 
 
 class Obs04(unittest.TestCase):
@@ -112,16 +134,28 @@ class Obs04(unittest.TestCase):
                 self.assertAlmostEqual(pins[pid]["at"][0], round(0.1 + 0.8 * x, 3), places=3)
 
     def test_hard_copy_and_signs(self):
+        # v0.4 п. 2: 18 = 7 true + 5 of the copy's own + 4 table dots + 2 random; overlap 2; the copy's own signs ≠ glints
+        for prof in PROFILES:
+            v = _vals(prof)
+            pins = z13.values(v, "PZ-OBS-04", "hard")["layout"]
+            straight = {s: z13.globe_at(p, False) for s, p in z13.values(v, "SNAP-HALL-PAINTING", "hard")["star_pos"].items()}
+            copy_ids = z13.pattern_sets(pins, straight)
+            self.assertEqual(len(copy_ids), 1)
+            true_ids = set(z13.obs04_answer(v, "hard"))
+            self.assertEqual(len(copy_ids[0] & true_ids), 2)
+            kinds = [str(p["is"]) for p in pins]
+            self.assertEqual((len(pins), kinds.count("extra"), kinds.count("noise"),
+                              sum(1 for k in kinds if k.startswith("copy:"))), (18, 4, 2, 5), prof)
+            glint = z13.values(v, "PZ-CHAP-02", "hard")["glint"]
+            by = {p["id"]: p for p in pins}
+            own = {t: pid for t, pid in z13.copy_stars(pins, straight).items() if pid not in true_ids}
+            self.assertEqual(len(own), 5)
+            self.assertTrue(all(by[pid]["sign"] != glint[t] for t, pid in own.items()), prof)
         v = _vals("test")
         pins = z13.values(v, "PZ-OBS-04", "hard")["layout"]
-        straight = {s: z13.globe_at(p, False) for s, p in z13.values(v, "SNAP-HALL-PAINTING", "hard")["star_pos"].items()}
-        copy_ids = z13.pattern_sets(pins, straight)
-        self.assertEqual(len(copy_ids), 1)
-        self.assertEqual(len(copy_ids[0] & set(z13.obs04_answer(v, "hard"))), 2)
-        glint = z13.values(v, "PZ-CHAP-02", "hard")["glint"]
-        by = {p["id"]: p for p in pins}
-        wrong = sum(1 for t, pid in z13.copy_stars(pins, straight).items() if by[pid]["sign"] != glint[t])
-        self.assertGreaterEqual(wrong, 4)
+        cp = next(p for p in pins if str(p["is"]).startswith("copy:"))
+        cp["sign"] = z13.values(v, "PZ-CHAP-02", "hard")["glint"][cp["is"][5:]]
+        self.assertTrue(any("glint" in f or "seed" in f for f in z13.obs04_faults(v, "hard")))
 
     def test_tampered_layout_caught(self):
         v = _vals("test")
