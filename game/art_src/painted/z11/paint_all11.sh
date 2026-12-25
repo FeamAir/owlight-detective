@@ -12,8 +12,9 @@ for a in cu_pass_fork cu_pass_fork_n cu_pass_fork_e cu_pass_fork_s cu_pass_fork_
          cu_pass_fork_first_n cu_pass_fork_first_e cu_pass_fork_first_w; do
   LITOFF=1 EXPO=1.25 SPEC=room_cu OBJ=fork FLOOR=-12.0 "$C/cu_paint11.sh" $a 2
 done
-for a in cu_pass_cache cu_pass_cache_open; do "$C/cu_paint11.sh" $a 1; done
-for a in cu_bil_p34:1 cu_pass_periscope:2 cu_pass_marks:2 cu_pass_wire:1 cu_pass_plan:2; do
+EXPO=2.1 "$C/cu_paint11.sh" cu_pass_cache 1; "$C/cu_paint11.sh" cu_pass_cache_open 1   # the closed cache brighter: test_world wants a luminance sd > 0.06
+LITOFF=1 EXPO=1.9 SPEC=room_pabs "$C/cu_paint11.sh" cu_bil_p34 1   # brighter: test_world luminance sd > 0.06
+for a in cu_pass_periscope:2 cu_pass_marks:2 cu_pass_wire:1 cu_pass_plan:2; do
   LITOFF=1 EXPO=1.25 SPEC=room_pabs "$C/cu_paint11.sh" ${a%:*} ${a#*:}
 done
 for a in cu_pass_valve cu_pass_valve_dash; do LITOFF=1 EXPO=0.8 SPEC=room_cu OBJ=valve FLOOR=-12.0 "$C/cu_paint11.sh" $a 2; done

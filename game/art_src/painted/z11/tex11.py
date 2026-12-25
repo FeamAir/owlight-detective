@@ -149,7 +149,7 @@ def brickwall(u, v, h, wid, fp, seed=7, wash=None, damp=None, soot=None):
     edge = np.minimum(np.minimum(du, W_ - du), np.minimum(dv, H_ - dv)) - M_ / 2 - jit
     inb = np.clip(edge / np.maximum(fp, 0.0012), 0, 1)[..., None]
     bevel = (0.72 + 0.28 * ss(0.0, 0.012, edge))[..., None]
-    mo = recolour(samp("mortar", u * 1400.0, v * 1400.0, fp * 1400.0), (104, 116, 124), 0.8, "mortar")
+    mo = recolour(samp("mortar", u * 1400.0, v * 1400.0, fp * 1400.0), (90, 100, 106), 0.8, "mortar")
     ero = ss(0.1, 0.5, fbm(u, v, 0.4, 4, seed + 22))[..., None]
     mo = mo * (0.62 - 0.22 * ero)                          # recessed, deeper where it has eroded
     a = mo * (1 - inb) + brick * bevel * inb
@@ -157,22 +157,22 @@ def brickwall(u, v, h, wid, fp, seed=7, wash=None, damp=None, soot=None):
     A = (0.03 + 0.24 * p1 ** 1.5) if wash is None else wash
     nW = fbm(nu, nv, 0.7, 6, seed + 30) + 0.35 * fbm(nu, nv, 0.09, 3, seed + 31) + 0.12 * fbm(nu, nv, 0.012, 2, seed + 35)   # ragged, not blobs
     thr = 0.42 - 0.9 * A
-    wm = ss(thr - 0.012, thr + 0.012, nW)
+    wm = ss(thr - 0.03, thr + 0.03, nW)
     wm = np.maximum(wm, (1 - inb[..., 0]) * ss(thr - 0.25, thr - 0.05, nW))
-    flake = ss(0.47, 0.50, fbm(nu, nv, 0.05, 3, seed + 32))
-    wm = wm * (1 - 0.85 * flake) * (0.35 + 0.4 * ss(-0.3, 0.3, fbm(nu, nv, 0.25, 3, seed + 34)))   # thin: brick shows through
-    pl = recolour(samp("plaster", u * 900.0, v * 900.0, fp * 900.0), (138, 146, 150), 0.7, "plaster")
+    flake = ss(0.45, 0.53, fbm(nu, nv, 0.05, 3, seed + 32))
+    wm = wm * (1 - 0.6 * flake) * (0.25 + 0.3 * ss(-0.3, 0.3, fbm(nu, nv, 0.25, 3, seed + 34)))   # thin: brick shows through
+    pl = recolour(samp("plaster", u * 900.0, v * 900.0, fp * 900.0), (118, 126, 130), 0.7, "plaster")
     wcol = pl * (0.78 + 0.22 * inb) * (0.72 + 0.28 * fbm(nu, nv, 0.3, 3, seed + 33))[..., None]   # dirty
     a = a * (1 - wm[..., None]) + wcol * wm[..., None]
     # damp at the foot, its edge wavering; a tide line of saltpetre crystals just above it
     hd_ = (0.22 + 0.5 * p2 if damp is None else damp) + 0.1 * fbm(nu, nv, 0.5, 3, seed + 40)
-    dmp = ss(0.0, 0.14, hd_ - h)
+    dmp = ss(-0.05, 0.25, hd_ - h)
     a = a * (1 - 0.42 * dmp)[..., None]
     a = a + (a - a.mean(-1, keepdims=True)) * 0.15 * dmp[..., None]
     band = np.exp(-((h - hd_ - 0.03) / 0.055) ** 2) * ss(-0.2, 0.3, fbm(nu, nv, 0.25, 3, seed + 41))
     cry = ss(0.1, 0.5, fbm(nu, nv, 0.006, 2, seed + 42)) * ss(-0.3, 0.4, fbm(nu, nv, 0.02, 2, seed + 43))
-    salt = np.clip(band * (0.35 + 0.65 * cry), 0, 1)[..., None] * 0.75
-    a = a * (1 - salt) + np.array([168, 176, 180], np.float32) * salt
+    salt = np.clip(band * (0.35 + 0.65 * cry), 0, 1)[..., None] * 0.45
+    a = a * (1 - salt) + np.array([142, 150, 154], np.float32) * salt
     # soot: thicker high up, in vertical streaks where the smoke of lanterns licked the wall; grime overall
     S0 = (0.5 + 0.5 * p3) if soot is None else soot
     st = ss(1.0, 2.3, h + 0.25 * fbm(nu, nv, 0.4, 3, seed + 50)) * S0
