@@ -449,8 +449,8 @@ lines:
     emotion: thoughtful
     style: thought
     status: approved
-    text_ru: Рукояти в ряд. Проволоки уходят в короб — не видно, какая куда.
-    text_en: A row of handles. The wires vanish into a casing — no telling which goes where.
+    text_ru: 'Рукояти в ряд. Проволоки уходят в короб. На коробе — латунная схема, у одной точки выбито: "лестница".'
+    text_en: A row of handles. The wires vanish into a casing. On the casing — a brass diagram, one point marked 'stairs'.
     audio_ru: null
     audio_en: null
   - line_id: DLG-TARN12-001
@@ -586,15 +586,6 @@ lines:
     status: approved
     text_ru: Ещё минуту. Потом — наверх.
     text_en: One more minute. Then — up.
-    audio_ru: null
-    audio_en: null
-  - line_id: DLG-Z12-OPEN-H
-    speaker_id: CLARA
-    emotion: calm
-    style: thought
-    status: approved
-    text_ru: Не сейчас.
-    text_en: Not now.
     audio_ru: null
     audio_en: null
   - line_id: LOGIC-QUIET-01
