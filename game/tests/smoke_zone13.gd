@@ -249,6 +249,18 @@ func _layout(scr: Node, pz: String) -> void:
 		_expect(r.position.x >= vr.position.x - 1 and r.end.x <= vr.end.x + 1, "%s: button «%s» inside the screen width (%s)" % [pz, (bt as Button).text, r])
 		# QA zone 13 r1 С-1 (48 dp, as smoke10): every button at least 96 × 96 px — the numbers and the arrows too
 		_expect(r.size.x >= 96.0 and r.size.y >= 96.0, "%s %s: button «%s» %.0f × %.0f px (≥ 96)" % [pz, _lvl, (bt as Button).text, r.size.x, r.size.y])
+	# QA r2 С-r2-1: on the observatory's screens all the answer needs is in the column without scrolling
+	if pz.left(9) in ["PZ-OBS-02", "PZ-OBS-03", "PZ-OBS-04", "PZ-OBS-05"]:
+		var sn: Node = (scr.side as Node).get_parent()
+		while sn != null and not (sn is ScrollContainer):
+			sn = sn.get_parent()
+		if sn != null:
+			var need := 0.0                    # the controls up to the last one (the status line under them may scroll)
+			for c: Node in (scr.side as Node).get_children():
+				if c is Control and (c as Control).visible and c != scr.info_label:
+					need += (c as Control).get_combined_minimum_size().y + 6.0
+			_expect(need - 6.0 <= (sn as Control).size.y + 1.0, "%s %s: the controls fit without scrolling (%.0f of %.0f px)"
+				% [pz, _lvl, need - 6.0, (sn as Control).size.y])
 	if scr._action != null and scr._action.visible:
 		_expect(vr.grow(1).encloses(scr._action.get_global_rect()), "%s: the check button inside the screen" % pz)
 	for lb: Node in (scr.side as Node).find_children("*", "Label", true, false):
@@ -386,6 +398,19 @@ func _zone13(lvl: String) -> void:
 	_expect(_g.state.vp == "VP-OBS-1" and Zone13.in_zone(_g.state), "the observatory (%s)" % _g.state.vp)
 	_expect(_heard("DLG-Z13-001") and _g.state.active_goals().has("G-53"), "«Купол, телескоп…»; G-53 (%s)" % str(_g.state.active_goals()))
 	await _shot("observatory")
+	if shots_dir != "":
+		# QA r2 К-r2-1: the painting as the hall shows it and as the notebook keeps it — to compare with the screens
+		var hc: Node = load("res://scripts/ui/closeup_screen.gd").new().setup("cu_hall_painting", "", "")
+		ex._open(hc)
+		await _frames(4)
+		await _shot("hall_painting")
+		hc.close()
+		var sv: Node = load("res://scripts/ui/snapshot_view.gd").new().setup("SNAP-HALL-PAINTING")
+		ex._open(sv)
+		await _frames(4)
+		await _shot("notebook_painting")
+		sv.close()
+		await _frames(2)
 	await _obs_layers([], "at the start")
 	# the cards before the screens (3.2): Clara's line, no screen
 	# v0.5 5.1: the rings light up only after OBS-01 (the eyepiece is 4° from them and goes out then)

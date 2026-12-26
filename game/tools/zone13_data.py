@@ -51,6 +51,13 @@ CLAIM_TYPES = ("opportunity", "method", "motive")
 # the cards that can never be chips (6.6 v0.3, texts 13 п. 2): the summaries of the boards
 POOL_EXCLUDE = ("CL-CASE01", "CL-CASE02", "CL-CASE03", "CL-CASE04")
 TOL = 0.02                       # OBS-04: a pin «is» a star when it stands within this of it (globe units)
+# QA zone 13 r2 К-r2-1: the screens draw the hall painting as it is painted (cu_hall_painting, zone 5): its canvas
+# (value_layers.gd HALL_CANVAS of the 1600 × 720 close-up) is wider than high, the moon painted at the upper left.
+# star_pos are fractions of that canvas; the table's angles and the globe's figure follow the painted proportions.
+PAINT_ASPECT = round(0.4038 * 1600 / (0.636 * 720), 3)     # 1.411 — width : height of the canvas
+PAINT_MOON = (0.222, 0.144)                                # the painted moon's centre (fractions of the canvas)
+PAINT_MOON_R = 0.10                                        # its radius, of the canvas height
+STAR_MOON_GAP = 0.03                                       # a star at least this beyond the moon's edge (of the height)
 O04_GAP = 0.064                  # QA zone 13 r1 С-2: two pins at least this apart (≈ 28 px on the screen's globe)
 ANG_TOL = 4.0                    # OBS-03: degrees — a pinhole and a star of the projection meet
 O03_MARGIN = 0.025               # OBS-03: a star not nearer than this to a ring's edge (spec v0.4 п. 1)
@@ -191,7 +198,31 @@ def star_polar(vals: dict, lvl: str = "normal") -> dict[str, tuple[float, float]
     out = {}
     for s, (x, y) in (p.get("star_pos") or {}).items():
         dx, dy = float(x) - float(ex), float(y) - float(ey)
-        out[str(s)] = (math.hypot(dx, dy), math.degrees(math.atan2(dx, -dy)) % 360.0)
+        # QA r2 К-r2-1: the angle as the painting is seen — the canvas is PAINT_ASPECT wide; the distance stays in
+        # canvas fractions (ring_bounds, 10.1–10.3; the rings hold the same stars in either measure — painting_faults)
+        out[str(s)] = (math.hypot(dx, dy), math.degrees(math.atan2(dx * PAINT_ASPECT, -dy)) % 360.0)
+    return out
+
+
+def painting_faults(vals: dict, lvl: str) -> list[str]:
+    """QA r2 К-r2-1: every star clear of the painted moon (radius + STAR_MOON_GAP, in canvas heights); the rings of
+    OBS-03 hold the same stars whether the distance is read in canvas fractions or in the painted proportions."""
+    out = []
+    p = values(vals, "SNAP-HALL-PAINTING", lvl)
+    for s, (x, y) in sorted((p.get("star_pos") or {}).items()):
+        d = math.hypot((float(x) - PAINT_MOON[0]) * PAINT_ASPECT, float(y) - PAINT_MOON[1])
+        if d < PAINT_MOON_R + STAR_MOON_GAP:
+            out.append(f"{s} {d:.3f} from the moon's centre — under {PAINT_MOON_R} + {STAR_MOON_GAP} (QA r2 К-r2-1)")
+    ex, ey = p.get("eye") or [0.5, 0.5]
+    frac = sorted(star_polar(vals, lvl).items(), key=lambda kv: kv[1][0])
+    seen = sorted(frac, key=lambda kv: math.hypot((float(p["star_pos"][kv[0]][0]) - ex) * PAINT_ASPECT,
+                                                   float(p["star_pos"][kv[0]][1]) - ey))
+    rings = obs03_rings(vals, lvl)
+    n0, n1 = len(rings[0]), len(rings[0]) + len(rings[1])
+    for a, b in ((0, n0), (n0, n1), (n1, len(frac))):
+        if {k for k, _ in frac[a:b]} != {k for k, _ in seen[a:b]}:
+            out.append("the rings differ between canvas fractions and the painted proportions (QA r2 К-r2-1)")
+            break
     return out
 
 
@@ -305,11 +336,11 @@ def obs03_faults(vals: dict, lvl: str) -> list[str]:
 # ================================================================ PZ-OBS-04 «Семь звёзд» (6.4)
 
 def globe_at(p: tuple[float, float], mirrored: bool, k: float = 0.8) -> tuple[float, float]:
-    """A point of the painting (0…1) on the globe's face: scale k (values globe_scale, 0.8), centred; the x turned
-    over when mirrored."""
+    """A point of the painting (0…1) on the globe's face: scale k (values globe_scale, 0.8), centred, in the painted
+    proportions (QA r2 К-r2-1: the canvas is PAINT_ASPECT wide — the figure's height is k / PAINT_ASPECT); the x
+    turned over when mirrored."""
     x, y = float(p[0]), float(p[1])
-    m = (1.0 - k) * 0.5
-    return (round(m + k * ((1.0 - x) if mirrored else x), 3), round(m + k * y, 3))
+    return (round(0.5 + k * (((1.0 - x) if mirrored else x) - 0.5), 3), round(0.5 + k * (y - 0.5) / PAINT_ASPECT, 3))
 
 
 def globe_scale(vals: dict, lvl: str) -> float:
@@ -372,7 +403,7 @@ def obs04_generate(vals: dict, lvl: str, seed: int, overlap: int = 2) -> dict:
         for a, b in itertools.product(sorted(straight), sorted(tgt)):
             dx, dy = tgt[b][0] - straight[a][0], tgt[b][1] - straight[a][1]
             moved = {s: (round(straight[s][0] + dx, 3), round(straight[s][1] + dy, 3)) for s in straight}
-            if not all(0.04 <= x <= 0.96 and 0.04 <= y <= 0.96 for x, y in moved.values()):
+            if not all(math.hypot(x - 0.5, y - 0.5) <= 0.45 for x, y in moved.values()):     # on the globe's disc
                 continue
             shared = {s: t for s, q in moved.items() for t, w in tgt.items() if _near(q, w)}
             # QA r1 С-2: the copy's own pins keep O04_GAP from the seven (their heads and signs must not overlap)
@@ -864,6 +895,8 @@ def check_values(d, rep) -> None:
                 rep.err(f"{w} PZ-OBS-02.{lvl}: {f} (spec 11.2 п. 2)")
             for f in obs03_faults(vals, lvl):
                 rep.err(f"{w} PZ-OBS-03.{lvl}: {f} (spec 11.2 п. 3)")
+            for f in painting_faults(vals, lvl):
+                rep.err(f"{w} SNAP-HALL-PAINTING.{lvl}: {f}")
             for f in obs04_faults(vals, lvl):
                 rep.err(f"{w} PZ-OBS-04.{lvl}: {f} (spec 11.2 п. 4)")
             for f in obs05_faults(vals, lvl, signs, other):

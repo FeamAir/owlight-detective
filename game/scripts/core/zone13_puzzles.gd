@@ -83,7 +83,16 @@ static func obs02_check(data: GameData, level: String, rings: Dictionary) -> Dic
 
 # ------------------------------------------------------------ OBS-03 (6.3, 10.3)
 
-## {star: [distance, angle°]} round the owl's eye; the angle clockwise from up, as the painting is seen.
+## QA zone 13 r2 К-r2-1: the hall painting as painted (cu_hall_painting, ValueLayers.HALL_CANVAS): the canvas is this
+## wide to its height; the moon painted at the upper left (fractions of the canvas, radius of its height).
+## The same numbers as tools/zone13_data.py PAINT_* (data_build checks the stars clear of the moon).
+const PAINT_ASPECT := 1.411
+const PAINT_MOON := Vector2(0.222, 0.144)
+const PAINT_MOON_R := 0.10
+
+
+## {star: [distance, angle°]} round the owl's eye; the angle clockwise from up, as the painting is seen (the painted
+## proportions); the distance in canvas fractions (ring_bounds).
 static func star_polar(data: GameData, level: String) -> Dictionary:
 	var p := painting(data, level)
 	var e: Array = p.get("eye", [0.5, 0.5])
@@ -92,7 +101,7 @@ static func star_polar(data: GameData, level: String) -> Dictionary:
 	for s in sp:
 		var dx := float(sp[s][0]) - float(e[0])
 		var dy := float(sp[s][1]) - float(e[1])
-		out[str(s)] = [Vector2(dx, dy).length(), fposmod(rad_to_deg(atan2(dx, -dy)), 360.0)]
+		out[str(s)] = [Vector2(dx, dy).length(), fposmod(rad_to_deg(atan2(dx * PAINT_ASPECT, -dy)), 360.0)]
 	return out
 
 
@@ -162,10 +171,11 @@ static func pins(data: GameData, level: String) -> Array:
 
 ## A point of the painting (0…1) on the globe: scale k (values globe_scale, 0.8; QA r1 С-2: hard 0.6), centred; the x
 ## turned over when mirrored.
+## QA r2 К-r2-1: in the painted proportions — the figure's height is k / PAINT_ASPECT.
 static func globe_at(p: Array, mirrored: bool, k: float = 0.8) -> Vector2:
 	var x := float(p[0])
-	var m := (1.0 - k) * 0.5
-	return Vector2(snappedf(m + k * ((1.0 - x) if mirrored else x), 0.001), snappedf(m + k * float(p[1]), 0.001))
+	return Vector2(snappedf(0.5 + k * (((1.0 - x) if mirrored else x) - 0.5), 0.001),
+		snappedf(0.5 + k * (float(p[1]) - 0.5) / PAINT_ASPECT, 0.001))
 
 
 ## The ids of the pins on the seven stars (sorted).

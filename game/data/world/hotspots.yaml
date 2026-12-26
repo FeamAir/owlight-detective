@@ -2142,7 +2142,7 @@ hotspots:
       - {when: null, line: DLG-OBS-053}
   - id: HS-OBS-HATCH                     # люк П39: вниз — только после бегства Феликса, в сцене (4.3)
     vp: VP-OBS-1
-    pos: { yaw: 276.5, pitch: -41.3, size_deg: 20.3 }
+    pos: { yaw: 283.2, pitch: -41.6, size_deg: 14.6 }
     action:
       kind: closeup
       asset: cu_obs_hatch

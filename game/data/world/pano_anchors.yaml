@@ -1583,9 +1583,9 @@ viewpoints:
         pitch: -7.8
         size_deg: 17.8
       HS-OBS-HATCH:
-        yaw: 276.5
-        pitch: -41.3
-        size_deg: 20.3
+        yaw: 283.2
+        pitch: -41.6
+        size_deg: 14.6
       HS-OBS-SCOPE:
         yaw: 343.1
         pitch: -9.4

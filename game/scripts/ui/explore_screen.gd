@@ -2849,6 +2849,9 @@ func _runs13() -> void:
 		if str(r["closeup"]) != "":
 			cu = CloseupScreen.new().setup(str(r["closeup"]), "", "")
 			_open(cu)
+			await get_tree().process_frame
+			for bt: Node in cu.find_children("*", "Button", true, false):
+				(bt as Button).visible = false          # QA zone 13 r2: a scene frame — no «Назад» under the line
 		Game.set_meta("videos_log", Array(Game.get_meta("videos_log", [])) + [str(r["video"])])
 		await _play_scene(Array(r["after"]), true)
 		if is_instance_valid(cu):

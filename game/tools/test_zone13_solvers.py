@@ -151,7 +151,28 @@ class Obs04(unittest.TestCase):
                 s = pins[pid]["is"]
                 x = (1 - sp[s][0]) if mir else sp[s][0]
                 k = z13.globe_scale(v, lvl)
-                self.assertAlmostEqual(pins[pid]["at"][0], round((1 - k) / 2 + k * x, 3), places=3)
+                self.assertAlmostEqual(pins[pid]["at"][0], round(0.5 + k * (x - 0.5), 3), places=3)
+                # QA r2 К-r2-1: the figure keeps the painted proportions (its height k / PAINT_ASPECT)
+                self.assertAlmostEqual(pins[pid]["at"][1], round(0.5 + k * (sp[s][1] - 0.5) / z13.PAINT_ASPECT, 3), places=3)
+
+    def test_stars_clear_of_the_moon(self):
+        # QA r2 К-r2-1: on the painting as painted (the canvas 1.411 : 1, the moon at the upper left) every star is
+        # clear of the moon; the canvas proportion is the close-up's (value_layers.gd HALL_CANVAS)
+        import re
+        gd = (Path(__file__).resolve().parents[1] / "scripts" / "ui" / "value_layers.gd").read_text(encoding="utf-8")
+        m = re.search(r"HALL_CANVAS := Rect2\(([\d.]+), ([\d.]+), ([\d.]+), ([\d.]+)\)", gd)
+        self.assertAlmostEqual(float(m.group(3)) * 1600 / (float(m.group(4)) * 720), z13.PAINT_ASPECT, places=2)
+        pz = (Path(__file__).resolve().parents[1] / "scripts" / "core" / "zone13_puzzles.gd").read_text(encoding="utf-8")
+        self.assertIn(f"const PAINT_ASPECT := {z13.PAINT_ASPECT}", pz)
+        self.assertIn(f"const PAINT_MOON := Vector2({z13.PAINT_MOON[0]}, {z13.PAINT_MOON[1]})", pz)
+        self.assertIn(f"const PAINT_MOON_R := {z13.PAINT_MOON_R:.2f}", pz)
+        for prof in PROFILES:
+            v = _vals(prof)
+            for lvl in ("easy", "normal", "hard"):
+                self.assertEqual(z13.painting_faults(v, lvl), [], (prof, lvl))
+        v = _vals("test")
+        v["SNAP-HALL-PAINTING"]["all"]["star_pos"]["s4"] = [0.2, 0.17]            # inside the moon
+        self.assertTrue(z13.painting_faults(v, "normal"))
 
     def test_pins_apart(self):
         # QA zone 13 r1 С-2: no two pins closer than O04_GAP (≈ 28 px) — the heads and their signs stay apart

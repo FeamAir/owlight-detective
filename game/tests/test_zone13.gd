@@ -49,6 +49,15 @@ func test_grate_before_entry_is_the_entry() -> void:
 	check(not Zone13.entry_by_move(st, "VP-OBS-1"), "once entered: a plain move")
 
 
+## QA r2 К-r2-2: the pinholes of OBS-03 stand out of the table — contrast at least 3 : 1 (WCAG relative luminance).
+func test_pinholes_contrast() -> void:
+	var lum := func(c: Color) -> float:
+		var f := func(v: float) -> float: return v / 12.92 if v <= 0.03928 else pow((v + 0.055) / 1.055, 2.4)
+		return 0.2126 * f.call(c.r) + 0.7152 * f.call(c.g) + 0.0722 * f.call(c.b)
+	var k: float = (lum.call(Zone13PuzzleScreen.PIN_HOLE) + 0.05) / (lum.call(Zone13PuzzleScreen.TABLE_COL) + 0.05)
+	check(k >= 3.0, "pinholes on the table %.1f : 1 (≥ 3)" % k)
+
+
 func test_answers_pass_mistakes_fail() -> void:
 	_profiles(func(prof: String) -> void:
 		for lvl in LEVELS:

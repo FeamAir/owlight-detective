@@ -553,8 +553,9 @@ func _viewpoint() -> void:
 	b.anchor("HS-OBS-GLOBE", p, vs, _r_at(VP_OBS, p, 18.0))
 	p = DESK + Vector3(0, 0.75, 0)                                               # 14°, −15°, 22°
 	b.anchor("HS-OBS-DESK", p, vs, _r_at(VP_OBS, p, 22.0))
-	p = Vector3(HATCH.x, FY, HATCH.y)                                            # 277°, −40°
-	b.anchor("HS-OBS-HATCH", p, vs, 0.42)
+	# QA r2: the zone on the hatch's north half and smaller — clear of Felix on the stair at its south edge
+	p = Vector3(HATCH.x + 0.05, FY, HATCH.y - 0.2)                               # ~283°, −40°
+	b.anchor("HS-OBS-HATCH", p, vs, 0.3)
 	# the way down after EV-FELIX-RUNS (4.3): the mark over the hatch
 	b.anchor("exit:VP-OBS-1>VP-MECH-1", Vector3(HATCH.x, FY + 1.1, HATCH.y), vs, 0.6)
 

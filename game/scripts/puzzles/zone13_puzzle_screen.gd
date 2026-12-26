@@ -33,6 +33,7 @@ const SOURCES13 := {
 }
 const NIGHT_SKY := Color(0.07, 0.09, 0.16)
 const TABLE_COL := Color(0.18, 0.15, 0.1)
+const PIN_HOLE := Color(0.95, 0.9, 0.74)       # QA r2 К-r2-2: contrast with TABLE_COL ≈ 11.9 : 1 (tests/test_zone13.gd)
 const SIGN_COL := {"white": Color(0.93, 0.92, 0.88), "yellow": Color(0.88, 0.75, 0.3), "grey": Color(0.55, 0.56, 0.58),
 	"blue": Color(0.25, 0.38, 0.7), "green": Color(0.3, 0.55, 0.3), "red": Color(0.7, 0.22, 0.18),
 	"violet": Color(0.5, 0.3, 0.62), "light_blue": Color(0.55, 0.75, 0.88)}
@@ -89,6 +90,7 @@ func _on_open() -> void:
 			board.gui_input.connect(_board13_input)
 		"obs_table":
 			_lit = level() == "easy"
+			_rack_layout(96.0)        # QA r2 С-r2-1: the wider, taller column — the rings, the mirror and the glasses in view
 		"accusation":
 			_pick = int(input.get("sel", 1))
 		"gift_box":
@@ -354,9 +356,16 @@ func _side_obs_scope() -> void:
 	_attach_button()
 	for rg in rings02():
 		var ring := str(rg)
-		side.add_child(_row([_row_label("%s: %s" % [Game.t("pz.obs02.ring." + ring), _ring_value(ring)]),
-			_btn("◀", false, func() -> void: turn02(ring, -1), 90),
-			_btn("▶", false, func() -> void: turn02(ring, 1), 90)]))
+		var txt := "%s: %s" % [Game.t("pz.obs02.ring." + ring), _ring_value(ring)]
+		var arrows := [_btn("◀", false, func() -> void: turn02(ring, -1), 96), _btn("▶", false, func() -> void: turn02(ring, 1), 96)]
+		if rings02().size() == 1:
+			# QA r2 (easy: the bearing alone, with its side): the value on its own line, whole; the arrows under it
+			var lb := UiKit.label(txt, TXT - 4, UiKit.LAMP)
+			lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			side.add_child(lb)
+			side.add_child(_row(arrows))
+		else:
+			side.add_child(_row([_row_label(txt)] + arrows))
 
 
 func _draw_obs_scope() -> void:
@@ -372,7 +381,7 @@ func _draw_obs_scope() -> void:
 		var p := c + Vector2(sin(a), -cos(a)) * r * 0.82
 		_mark(p, r * 0.11, str(az[i]), UiKit.INK, UiKit.LAMP if i == cur else BRASS)
 		if bool(_v.get("sides_shown", false)):
-			_txt(p + Vector2(-12, r * 0.2), Game.t("compass.short." + Zone13Puzzles.SIDES[i]), TXT - 12, UiKit.FOG)
+			_txt(p + Vector2(-12, r * 0.11 + TXT - 8), Game.t("compass.short." + Zone13Puzzles.SIDES[i]), TXT - 12, UiKit.FOG)   # under the sign (QA r2)
 	board.draw_line(c + Vector2(0, -r * 1.02), c + Vector2(0, -r * 1.16), UiKit.LAMP, 5.0)
 	# the altitude arc: the horizon, 6 marks; on easy a small moon over each mark, on normal / hard the moon's disc with
 	#   its centre dot drawn on the arc — the rule of counting is in the world (6.2 п. 2)
@@ -392,37 +401,48 @@ func _draw_obs_scope() -> void:
 	_painting(Rect2(Vector2(board.size.x * 0.72, 30), Vector2(board.size.x * 0.26, board.size.y * 0.4)), false)
 
 
-## The hall painting beside a screen (rule 29): the dark sky, the full moon at the upper left, the horizon, the owl
-## looking out at the viewer, the seven stars (star_pos); `signs` — the chapel window's glints by each star (hard OBS-04).
+## The hall painting beside a screen (rule 29), drawn as it is painted in the hall (cu_hall_painting, zone 5; QA zone 13
+## r2 К-r2-1): the canvas Zone13Puzzles.PAINT_ASPECT wide to its height, the full moon at the upper left where it is
+## painted, the horizon, the owl on her post looking out at the viewer, the seven stars (star_pos, clear of the moon —
+## data_build); `signs` — the chapel window's glints by each star (hard OBS-04), kept inside the frame.
 func _painting(r0: Rect2, signs: bool) -> void:
-	var r := _square(r0)                 # QA zone 13 r1 С-3: star_pos are read square — the globe's and the table's figure
+	var r := _painted(r0)
 	if not src_shown("SNAP-HALL-PAINTING"):
 		if level() == "normal":
 			_dashed(r)
 		return
 	var p := Zone13Puzzles.painting(Game.data, level())
 	board.draw_rect(r, NIGHT_SKY.lightened(0.05))
-	board.draw_rect(r, BRASS, false, 4.0)
-	var hz := r.position.y + r.size.y * 0.62
+	var hz := r.position.y + r.size.y * 0.59
 	board.draw_rect(Rect2(Vector2(r.position.x, hz), Vector2(r.size.x, r.end.y - hz)), Color(0.1, 0.14, 0.1))
-	var dr := r.size.y * 0.07
-	board.draw_circle(r.position + Vector2(r.size.x * 0.16, hz - r.position.y - dr * 2.0 * 2.0 + 0.0), dr, Color(0.95, 0.93, 0.8))
+	var mc := r.position + Zone13Puzzles.PAINT_MOON * r.size
+	board.draw_circle(mc, Zone13Puzzles.PAINT_MOON_R * r.size.y, Color(0.86, 0.85, 0.66))
 	var eye: Array = p.get("eye", [0.5, 0.5])
 	var ec := r.position + Vector2(float(eye[0]), float(eye[1])) * r.size
-	SignDraw.draw(board, "owl", ec + Vector2(0, r.size.y * 0.08), r.size.y * 0.12, BRASS_DARK, Color(0, 0, 0, 0))
+	board.draw_rect(Rect2(Vector2(ec.x - r.size.x * 0.012, ec.y + r.size.y * 0.12), Vector2(r.size.x * 0.024, hz - ec.y)), Color(0.16, 0.13, 0.1))
+	SignDraw.draw(board, "owl", ec + Vector2(0, r.size.y * 0.06), r.size.y * 0.09, BRASS_DARK, Color(0, 0, 0, 0))
 	board.draw_circle(ec, 3.0, UiKit.LAMP)
+	board.draw_rect(r, BRASS, false, 4.0)
 	var glint: Dictionary = Game.data.values("PZ-CHAP-02", level()).get("glint", {}) if signs and src_shown("SNAP-CHAP-GLASS") else {}
 	var sp: Dictionary = p.get("star_pos", {})
 	for s in sp:
 		var at := r.position + Vector2(float(sp[s][0]), float(sp[s][1])) * r.size
 		board.draw_circle(at, 4.0, Color(1, 0.97, 0.85))
 		if glint.has(s):
-			_mark(at + Vector2(14, 12), 9, str(glint[s]), UiKit.INK, UiKit.IVORY)
+			# QA r2: the glint's sign on the side of the star that stays inside the frame
+			var off := Vector2(14 if at.x + 26 < r.end.x - 4 else -14, 12 if at.y + 24 < r.end.y - 4 else -12)
+			_mark(at + off, 9, str(glint[s]), UiKit.INK, UiKit.IVORY)
+
+
+## The painting's rect inside `r`: the painted proportions (PAINT_ASPECT), centred across and at the top.
+func _painted(r: Rect2) -> Rect2:
+	var w := minf(r.size.x, r.size.y * Zone13Puzzles.PAINT_ASPECT)
+	return Rect2(r.position + Vector2((r.size.x - w) * 0.5, 0.0), Vector2(w, w / Zone13Puzzles.PAINT_ASPECT))
 
 
 ## The square of a rect's shorter side, centred across and at its top: the painting's fractions keep the proportions
 ## of the globe (OBS-04) and of the table's map (OBS-03).
-func _square(r: Rect2) -> Rect2:
+func _square(r: Rect2) -> Rect2:     # the globe-space panels (the table's dots beside the globe)
 	var side := minf(r.size.x, r.size.y)
 	return Rect2(r.position + Vector2((r.size.x - side) * 0.5, 0.0), Vector2(side, side))
 
@@ -465,21 +485,26 @@ func _side_obs_table() -> void:
 	_attach_button()
 	var n := 3
 	_pick = clampi(_pick, 0, n - 1)
-	var tabs: Array = []
+	# QA r2 С-r2-1: one row — the rings, the turns, the second mirror — so the glasses below stay in view on hard
+	var row: Array = []
 	for i in n:
 		var ii: int = i
-		tabs.append(_btn(str(i + 1) + (" ✓" if ring_clicked(i) else ""), i == _pick,
+		row.append(_btn(str(i + 1) + (" ✓" if ring_clicked(i) else ""), i == _pick,
 			func() -> void: _pick = ii, 0))
-	side.add_child(_row(tabs))
 	var si := _pick
 	if level() != "easy" or si < Zone13Puzzles.obs03_turning("easy"):
-		side.add_child(_row([_row_label(str(si + 1)),
-			_btn("⟲", false, func() -> void: turn_ring(si, -1), 90),
-			_btn("⟳", false, func() -> void: turn_ring(si, 1), 90)]))
+		row.append(_btn("⟲", false, func() -> void: turn_ring(si, -1), 96))
+		row.append(_btn("⟳", false, func() -> void: turn_ring(si, 1), 96))
 	if str(_v.get("second_mirror", "")) == "lever":
 		var on := bool(input["mirror"])
-		side.add_child(_btn(Game.t("pz.obs03.mirror") + (": ●" if on else ": ○"), on, func() -> void: set_mirror(not on), 420))
+		var mb := _btn(Game.t("pz.obs03.mirror") + (": ●" if on else ": ○"), on, func() -> void: set_mirror(not on), 96)
+		mb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		mb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		mb.add_theme_font_size_override("font_size", TXT - 8)
+		row.append(mb)
+		side.add_child(_row(row))
 	else:
+		side.add_child(_row(row))
 		side.add_child(_row_label(Game.t("pz.obs03.mirror") + ": ●", TXT - 4, UiKit.FOG))
 	if str(_v.get("filter", "")) != "":
 		side.add_child(_row_label(Game.t("pz.obs03.rule"), TXT - 6, UiKit.FOG))
@@ -514,19 +539,22 @@ func _draw_obs_table() -> void:
 		var rot := int(input["rot"][i])
 		for s in rings[i]:
 			var a := deg_to_rad(float(pol[s][1]) + 45.0 * rot)
-			board.draw_circle(c + Vector2(sin(a), -cos(a)) * mid, 6.0, UiKit.INK)                 # a pinhole
+			# a pinhole (QA r2 К-r2-2): a pale hole with a dark rim on the brass — ≥ 3 : 1 against the table on every level
+			var hp := c + Vector2(sin(a), -cos(a)) * mid
+			board.draw_circle(hp, 8.0, PIN_HOLE)
+			board.draw_arc(hp, 8.0, 0, TAU, 16, Color(0.05, 0.04, 0.03), 2.0)
 			if light:
 				var sa := deg_to_rad(float(pol[s][1]) if bool(input["mirror"]) else 360.0 - float(pol[s][1]))
-				board.draw_circle(c + Vector2(sin(sa), -cos(sa)) * mid, 9.0, Color(1, 0.95, 0.7, 0.45))   # the star's light
+				board.draw_arc(c + Vector2(sin(sa), -cos(sa)) * mid, 13.0, 0, TAU, 20, Color(1, 0.85, 0.35, 0.9), 3.0)   # the star's light
 		# the eye mark (spec 10.3, test only): a second hole of the inner ring, an eye, that turns with it — set by the
 		#   painting like a star (values eye_mark: where the owl is from her eye); its own ring has one star only
 		var em: Dictionary = _v.get("eye_mark", {})
 		if not em.is_empty() and int(em.get("ring", 0)) == i:
 			var ea := deg_to_rad(float(em.get("deg", 180.0)) + 45.0 * rot)
 			var ep := c + Vector2(sin(ea), -cos(ea)) * r1 * float(em.get("r", 0.55))
-			board.draw_arc(ep, 9.0, PI * 1.15, PI * 1.85, 10, UiKit.INK, 3.0)
-			board.draw_arc(ep, 9.0, PI * 0.15, PI * 0.85, 10, UiKit.INK, 3.0)
-			board.draw_circle(ep, 4.0, UiKit.INK)
+			board.draw_arc(ep, 10.0, PI * 1.15, PI * 1.85, 10, PIN_HOLE, 3.0)
+			board.draw_arc(ep, 10.0, PI * 0.15, PI * 0.85, 10, PIN_HOLE, 3.0)
+			board.draw_circle(ep, 4.5, PIN_HOLE)
 		if ring_clicked(i):
 			board.draw_arc(c, r1 - 4, 0, TAU, 60, UiKit.LAMP, 3.0)
 		# QA zone 13 r1 К-1: no notch on the rings — a mark of the ring's own turn told the answer (all notches up);
@@ -594,8 +622,9 @@ func _draw_obs_pins() -> void:
 		var on := up.has(str(p["id"]))
 		if p.has("sign"):
 			# hard (QA r1 С-2): the sign is the pin's head itself — nothing drawn over a neighbour (pins ≥ 0.064 apart)
-			_mark(at, 12, str(p["sign"]), UiKit.INK, UiKit.LAMP if on else UiKit.IVORY)
-			board.draw_arc(at, 15.0, 0, TAU, 24, UiKit.LAMP if on else BRASS, 4.0 if on else 2.0)
+			# QA r2: the head ≤ 26 px across — two heads ≥ 0.069 of the globe (≈ 28 px) apart never touch
+			_mark(at, 10, str(p["sign"]), UiKit.INK, UiKit.LAMP if on else UiKit.IVORY)
+			board.draw_arc(at, 11.5, 0, TAU, 24, UiKit.LAMP if on else BRASS, 3.0 if on else 2.0)
 			continue
 		board.draw_circle(at, 14.0 if on else 10.0, UiKit.LAMP if on else BRASS_DARK)
 		board.draw_arc(at, 14.0 if on else 10.0, 0, TAU, 20, BRASS, 2.0)
@@ -679,14 +708,10 @@ func drum_clicked(i: int) -> bool:
 func _side_obs_crown() -> void:
 	_attach_button()
 	if int(input.get("stage", 1)) == 1:
+		# QA r2 С-r2-1: the socket is chosen by a tap on the rose (it glows); the column keeps the parts in view
 		_pick = clampi(_pick, 0, 7)
-		var tabs: Array = []
-		for i in 8:
-			var ii: int = i
-			tabs.append(_btn(Game.t("compass.short." + Zone13Puzzles.SIDES[i]), i == _pick, func() -> void: _pick = ii, 0))
-		side.add_child(_row(tabs.slice(0, 4)))
-		side.add_child(_row(tabs.slice(4, 8)))
 		var sd: String = Zone13Puzzles.SIDES[_pick]
+		side.add_child(_row_label("◎ " + Game.t("compass.short." + sd), TXT, UiKit.LAMP))
 		var g := GridContainer.new()
 		g.columns = 4
 		g.add_theme_constant_override("h_separation", 6)
