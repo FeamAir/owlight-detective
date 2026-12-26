@@ -52,6 +52,7 @@ var _t1 := 0.0
 var _tabs := {}
 var _press_x := -1.0
 var _tape_ready := false
+var _sheet: Control                  # decision 92: the weather log on its own sheet (all entries whole, no scroll)
 
 
 func _build() -> void:
@@ -170,7 +171,8 @@ func _build() -> void:
 	_done_btn = add_action_button(Game.t("pz.done"), 320)
 	_done_btn.pressed.connect(_check)
 	var docs := CompareLogic.docs(_v, _snap_v)
-	_show_doc("journal" if "journal" in docs else "notes")
+	# decision 92: the weather log opens as a sheet by its tab; the list under the tape starts on the notes
+	_show_doc(str(docs.filter(func(d: String) -> bool: return d != "tape" and d != "journal")[0]) if docs.size() > 1 else "notes")
 	_refresh()
 	_scroll_to_end.call_deferred()
 
@@ -265,42 +267,113 @@ func doc_rows(d: String) -> Array:
 
 
 func _show_doc(d: String) -> void:
+	if d == "journal":
+		open_journal()
+		return
+	_close_journal()
 	_doc = d
 	for c in _rows.get_children():
 		c.queue_free()
 	_frag_buttons.clear()
+	for row in doc_rows(d):
+		_rows.add_child(_doc_row(row, d))
+	_refresh()
+
+
+## Decision 92 (the director on GATE-02): the 60 % tape stays; the weather log opens on its own sheet — every entry
+## whole, in one or two columns, no scroll, «Закрыть» below. A picked entry is marked on the tape (its day).
+func open_journal() -> void:
+	if _sheet != null:
+		return
+	hide_card()
+	Audio.play("paper")
+	_sheet = Control.new()
+	UiKit.full_rect(_sheet)
+	_sheet.mouse_filter = Control.MOUSE_FILTER_STOP
+	_sheet.add_child(UiKit.dim_layer(0.55))
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", UiKit.paper_box())
+	# from the top, «Закрыть» in the header row: the sheet ends above Clara's line strip (it takes the touch)
+	panel.anchor_left = 0.12; panel.anchor_right = 0.88; panel.offset_top = 16
+	panel.name = "JournalSheet"
+	_sheet.add_child(panel)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	panel.add_child(v)
+	var head := HBoxContainer.new()
+	v.add_child(head)
+	var ttl := UiKit.label(_tab_icon("journal") + " " + _tab_title("journal"), UiKit.FONT_SUB, UiKit.WALNUT)
+	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ttl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	head.add_child(ttl)
+	var close := UiKit.button(Game.t("btn.close"), 260)
+	close.custom_minimum_size.y = UiKit.TAP
+	close.pressed.connect(_close_journal)
+	head.add_child(close)
+	var rows := doc_rows("journal")
+	var ncol := 1 if rows.size() <= 3 else 2          # three rows of 96 keep the sheet above the strip; more — two columns
+	var per := int(ceil(rows.size() / float(ncol)))
+	var cols := HBoxContainer.new()
+	cols.add_theme_constant_override("separation", 12)
+	v.add_child(cols)
+	for ci in ncol:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 6)
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cols.add_child(col)
+		for i in range(ci * per, mini((ci + 1) * per, rows.size())):
+			col.add_child(_doc_row(rows[i], "journal", UiKit.FONT_UI - 6))
+	add_child(_sheet)
+	_refresh()
+
+
+func _close_journal() -> void:
+	if _sheet == null:
+		return
+	for id in _frag_buttons.keys():
+		if not is_instance_valid(_frag_buttons[id]) or _sheet.is_ancestor_of(_frag_buttons[id]):
+			_frag_buttons.erase(id)
+	_sheet.queue_free()
+	_sheet = null
+	_refresh()
+
+
+func journal_open() -> bool:
+	return _sheet != null
+
+
+## One entry of a document: its button (picked by a tap; on easy the log is a legend — read only), the sketch beside.
+func _doc_row(row: Dictionary, d: String, font: int = UiKit.FONT_UI - 10) -> HBoxContainer:
 	var sketches := d == "journal" and bool(_v.get("journal_sketches", false))
 	var smp := CompareLogic.sample(_v)
-	for row in doc_rows(d):
-		var id := str(row["id"])
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 8)
-		var text := frag_text(id)
-		if str(smp.get("journal", "")) == id:
-			text = "⌐ " + Game.t("pz.gate02.sample") + " ·  " + text
-		var b := UiKit.button(text)
-		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
-		b.custom_minimum_size.y = UiKit.TAP          # decision 92 (was 46: three rows; now they scroll)
-		if bool(row["selectable"]):
-			b.pressed.connect(toggle.bind(id))
-			b.set_meta("sfx", "")            # toggle sounds itself (pen_mark)
-			_frag_buttons[id] = b
-		else:
-			b.disabled = true                # the legend: read, not picked
-			b.add_theme_stylebox_override("disabled", _compact(PAPER.darkened(0.08), PRINT if str(smp.get("journal", "")) == id else UiKit.WALNUT, 2))
-			b.add_theme_color_override("font_disabled_color", UiKit.INK)
-		h.add_child(b)
-		if sketches:
-			var sk := Control.new()
-			sk.custom_minimum_size = Vector2(120, UiKit.TAP)
-			sk.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			sk.draw.connect(_draw_sketch.bind(sk, id))
-			h.add_child(sk)
-		_rows.add_child(h)
-	_refresh()
+	var id := str(row["id"])
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	var text := frag_text(id)
+	if str(smp.get("journal", "")) == id:
+		text = "⌐ " + Game.t("pz.gate02.sample") + " ·  " + text
+	var b := UiKit.button(text)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.add_theme_font_size_override("font_size", font)
+	b.custom_minimum_size.y = UiKit.TAP          # decision 92 (was 46)
+	if bool(row["selectable"]):
+		b.pressed.connect(toggle.bind(id))
+		b.set_meta("sfx", "")            # toggle sounds itself (pen_mark)
+		_frag_buttons[id] = b
+	else:
+		b.disabled = true                # the legend: read, not picked
+		b.add_theme_stylebox_override("disabled", _compact(PAPER.darkened(0.08), PRINT if str(smp.get("journal", "")) == id else UiKit.WALNUT, 2))
+		b.add_theme_color_override("font_disabled_color", UiKit.INK)
+	h.add_child(b)
+	if sketches:
+		var sk := Control.new()
+		sk.custom_minimum_size = Vector2(120, UiKit.TAP)
+		sk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sk.draw.connect(_draw_sketch.bind(sk, id))
+		h.add_child(sk)
+	return h
 
 
 ## Tarn's sketch of the pen trace next to a log entry: teeth for «Дождь», a flat line for «Сухо».
@@ -391,6 +464,9 @@ func _close_picker() -> void:
 
 
 func on_back() -> bool:
+	if _sheet != null:
+		_close_journal()
+		return true
 	if _picker != null:
 		_close_picker()
 		return true
@@ -451,6 +527,8 @@ func _refresh() -> void:
 	var hov := _compact(UiKit.LAKE_DUSK.lerp(UiKit.BRASS, 0.25), UiKit.LAMP, 2)
 	for id in _frag_buttons:
 		var b: Button = _frag_buttons[id]
+		if not is_instance_valid(b):
+			continue
 		b.add_theme_stylebox_override("normal", sel_style if id in selected else norm)
 		b.add_theme_stylebox_override("hover", sel_style if id in selected else hov)
 	for d in _tabs:
@@ -652,6 +730,21 @@ func _draw_tape() -> void:
 			_tape.draw_rect(Rect2(Vector2(x0, RAIN_TOP), Vector2(x1 - x0, RAIN_BASE + 12.0 - RAIN_TOP)), Color(UiKit.BRASS, 0.28))
 			_tape.draw_line(Vector2(x0, RAIN_BASE + 10), Vector2(x1, RAIN_BASE + 10), UiKit.MAPLE, 6.0)
 			_clip(Vector2(x0, RAIN_TOP - 4))
+	# a picked entry of the weather log (decision 92: the log is on its sheet) — its day marked on the tape: a brass
+	# wash over the day's date band, a pen line under it, a clip at its start (only the day — nothing the entry hides)
+	for id in selected:
+		if CompareLogic.doc_of(str(id), _v) != "journal":
+			continue
+		var m := RegEx.create_from_string("^j(\\d+)_").search(str(id))
+		if m == null:
+			continue
+		var dh := CompareLogic.tape_hour("%s Oct 00:00" % m.get_string(1))
+		var jx0 := maxf(_x(dh), _x(_t0))
+		var jx1 := minf(_x(dh + 24.0), _x(_t1))
+		if jx1 > jx0:
+			_tape.draw_rect(Rect2(Vector2(jx0, Y_DATE - 22.0), Vector2(jx1 - jx0, Y_GRID0 - Y_DATE + 18.0)), Color(UiKit.BRASS, 0.3))
+			_tape.draw_line(Vector2(jx0, Y_GRID0 - 3.0), Vector2(jx1, Y_GRID0 - 3.0), UiKit.MAPLE, 6.0)
+			_clip(Vector2(jx0, Y_DATE - 26.0))
 
 
 func _moon(c: Vector2) -> void:

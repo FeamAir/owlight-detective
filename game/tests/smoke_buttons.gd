@@ -13,7 +13,11 @@ const MIN := 95.5                 # 96 px, float layout tolerance
 ## Inner stages of screens that change in place: input keys set, then the screen refreshed.
 const STAGES := {
 	"PZ-LIB-04": [{"case": "first", "shelf": 0}, {"case": "first", "shelf": 1}],
+	# the weather log on its sheet (decision 92); then an entry of the 12th picked and the sheet closed: its day on the tape
+	"PZ-GATE-02": [{"call": "open_journal"}, {"toggle": "j12_rain", "call": "_close_journal"}],
 }
+## Clara's line strip over a puzzle screen: its top while a line plays (explore_screen: -24 - BIG_TAP - 8, ≤ 64 tall).
+const STRIP_TOP_FROM_BOTTOM := 24.0 + 112.0 + 8.0 + 64.0
 
 var main: Node
 var _g: Node
@@ -106,11 +110,19 @@ func _check(ex: Node, lvl: String, pz: String) -> void:
 	for i in st.size():
 		for k in st[i]:
 			var v: Variant = st[i][k]
+			if k == "call":
+				scr.call(str(v))
+				continue
+			if k == "toggle":
+				scr.toggle(str(v))
+				continue
 			if str(v) == "first" and scr.has_method("lib_cases"):
 				v = int(scr.lib_cases()[0])
 			scr.input[k] = v
-		scr._refresh()
+		if not st[i].has("call"):
+			scr._refresh()
 		await _frames(4)
+		_check_sheet(scr, "%s %s_s%d" % [lvl, pz, i + 1])
 		await _measure(scr, lvl, pz, "_s%d" % (i + 1))
 
 
@@ -118,7 +130,10 @@ func _measure(scr: Node, lvl: String, pz: String, tag: String) -> void:
 	var where := "%s %s%s" % [lvl, pz, tag]
 	var vr := Rect2(Vector2.ZERO, Vector2(root.size))
 	var seen: Array = []
-	for b in scr.find_children("*", "BaseButton", true, false):
+	var top: Node = scr
+	if "_sheet" in scr and scr._sheet != null:
+		top = scr._sheet                       # a sheet over the screen: only its buttons can be touched
+	for b in top.find_children("*", "BaseButton", true, false):
 		var c := b as Control
 		if not c.is_visible_in_tree():
 			continue
@@ -150,6 +165,29 @@ func _measure(scr: Node, lvl: String, pz: String, tag: String) -> void:
 	if shots_dir != "" and DisplayServer.get_name() != "headless":   # headless never draws a frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("%s/btn_%s_%s%s.png" % [shots_dir, lvl, pz, tag])
+
+
+## A sheet over the screen (GATE-02's weather log): every entry whole — its text not taller than its button — no
+## scroll, and the sheet ends above Clara's line strip.
+func _check_sheet(scr: Node, where: String) -> void:
+	var sh: Control = scr.find_child("JournalSheet", true, false)
+	if sh == null:
+		return
+	_expect(sh.find_children("*", "ScrollContainer", true, false).is_empty(), "%s: the sheet scrolls" % where)
+	_expect(sh.get_global_rect().end.y <= root.size.y - STRIP_TOP_FROM_BOTTOM + 1.0,
+		"%s: the sheet %s runs under the line strip (from y %d)" % [where, sh.get_global_rect(), root.size.y - STRIP_TOP_FROM_BOTTOM])
+	var n := 0
+	for b in sh.find_children("*", "Button", true, false):
+		var c := b as Button
+		if c.autowrap_mode != TextServer.AUTOWRAP_OFF:
+			n += 1
+			var f := c.get_theme_font("font")
+			var fs := c.get_theme_font_size("font_size")
+			var sb := c.get_theme_stylebox("normal")
+			var w := c.size.x - (sb.get_margin(SIDE_LEFT) + sb.get_margin(SIDE_RIGHT) if sb else 0.0)
+			var th := f.get_multiline_string_size(c.text, HORIZONTAL_ALIGNMENT_LEFT, w, fs).y
+			_expect(th <= c.size.y + 1.0, "%s: «%s» cut — text %d > %d" % [where, c.text.left(40), th, c.size.y])
+	_expect(n > 0, "%s: the sheet shows its entries" % where)
 
 
 ## The rect of the nearest scroll column around c (placed by the scroll, it may lie below the visible part); none — empty.

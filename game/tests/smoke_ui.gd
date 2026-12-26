@@ -1247,7 +1247,19 @@ func _run() -> void:
 	_expect(cmp != null, "compare screen opened")
 	if cmp:
 		await _shot("gate02_open")
-		_expect(cmp._doc == "journal", "GATE-02: the weather log is the first open tab (v1.4)")
+		# decision 92: the weather log is the first tab and opens as its own sheet (all entries, no scroll, «Закрыть»)
+		_expect(cmp._tabs.keys().size() > 0 and str(cmp._tabs.keys()[0]) == "journal", "GATE-02: the weather log is the first tab (v1.4)")
+		(cmp._tabs["journal"] as Button).pressed.emit()
+		await _frames(3)
+		_expect(cmp.journal_open(), "GATE-02: «Журнал погоды» opens the sheet (decision 92)")
+		var jsheet: Control = cmp.find_child("JournalSheet", true, false)
+		_expect(jsheet != null and jsheet.find_children("*", "ScrollContainer", true, false).is_empty(), "GATE-02: the log sheet has no scroll")
+		await _shot("gate02_journal_sheet")
+		for bt in (cmp._sheet as Node).find_children("*", "Button", true, false):
+			if (bt as Button).text == g.t("btn.close"):
+				(bt as Button).pressed.emit()
+		await _frames(3)
+		_expect(not cmp.journal_open() and cmp._doc == "notes", "GATE-02: «Закрыть» closes the sheet back to the notes")
 		var sx: int = cmp.tape_scroll_x()
 		cmp.jump_to_day(14)
 		await _frames(2)
