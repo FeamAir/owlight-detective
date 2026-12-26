@@ -2324,10 +2324,10 @@ PZ-OBS-02:   # «Азимут и фаза» (6.2, T05; LL-2 ч. 1): одно в 
   hard:   { rings: [azimuth, altitude, phase], sides_shown: false, source_view: snapshots, check: whole,
             start: { azimuth: owl, altitude: 0, phase: new } }
 PZ-OBS-03:   # «Проекция на карту» (6.3, T13): start_rot — шаги по часовой от верного места (внутр., сред., внешн.);
-  #   ring_bounds — посередине между соседними звёздами (v0.4 п. 1: s2|s7, s1|s5); ring_margin — звезда не ближе к
-  #   границе кольца (v0.4: 0,025; запас 0,027 и 0,033). eye_mark (10.3, только test): во внутреннем кольце, кроме s2,
+  #   ring_bounds — в долях высоты картины, x × 1,411 (spec v0.6), посередине между соседними звёздами: s2|s1, s7|s5;
+  #   ring_margin — звезда не ближе к границе кольца (0,025; запас 0,034 и 0,058). eye_mark (10.3, только test): во внутреннем кольце, кроме s2,
   #   проколот глаз — там, где на картине сова от своего глаза (внизу, 180°); поворачивается с кольцом (QA r1 Н-3)
-  all: { center: eye, ring_bounds: [0.193, 0.297], ring_margin: 0.025, source: SNAP-HALL-PAINTING,
+  all: { center: eye, ring_bounds: [0.251, 0.368], ring_margin: 0.025, source: SNAP-HALL-PAINTING,
          eye_mark: { ring: 0, deg: 180, r: 0.55 } }
   easy:   { start_rot: [3, 6, 0], second_mirror: preset_on, shutter: open, check: per_ring, source_view: near }
   normal: { start_rot: [3, 6, 1], second_mirror: lever, shutter: closed, check: whole, source_view: attach }

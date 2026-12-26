@@ -91,8 +91,8 @@ const PAINT_MOON := Vector2(0.222, 0.144)
 const PAINT_MOON_R := 0.10
 
 
-## {star: [distance, angle°]} round the owl's eye; the angle clockwise from up, as the painting is seen (the painted
-## proportions); the distance in canvas fractions (ring_bounds).
+## {star: [distance, angle°]} round the owl's eye, as the painting is seen (spec v0.6 п. 1: x × PAINT_ASPECT): the
+## distance in heights of the canvas (ring_bounds), the angle clockwise from up.
 static func star_polar(data: GameData, level: String) -> Dictionary:
 	var p := painting(data, level)
 	var e: Array = p.get("eye", [0.5, 0.5])
@@ -101,7 +101,7 @@ static func star_polar(data: GameData, level: String) -> Dictionary:
 	for s in sp:
 		var dx := float(sp[s][0]) - float(e[0])
 		var dy := float(sp[s][1]) - float(e[1])
-		out[str(s)] = [Vector2(dx, dy).length(), fposmod(rad_to_deg(atan2(dx * PAINT_ASPECT, -dy)), 360.0)]
+		out[str(s)] = [Vector2(dx * PAINT_ASPECT, dy).length(), fposmod(rad_to_deg(atan2(dx * PAINT_ASPECT, -dy)), 360.0)]
 	return out
 
 

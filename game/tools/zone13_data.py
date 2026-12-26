@@ -198,31 +198,19 @@ def star_polar(vals: dict, lvl: str = "normal") -> dict[str, tuple[float, float]
     out = {}
     for s, (x, y) in (p.get("star_pos") or {}).items():
         dx, dy = float(x) - float(ex), float(y) - float(ey)
-        # QA r2 К-r2-1: the angle as the painting is seen — the canvas is PAINT_ASPECT wide; the distance stays in
-        # canvas fractions (ring_bounds, 10.1–10.3; the rings hold the same stars in either measure — painting_faults)
-        out[str(s)] = (math.hypot(dx, dy), math.degrees(math.atan2(dx * PAINT_ASPECT, -dy)) % 360.0)
+        # spec v0.6 п. 1: as the painting is seen — x × PAINT_ASPECT; the distance in heights of the canvas (ring_bounds)
+        out[str(s)] = (math.hypot(dx * PAINT_ASPECT, dy), math.degrees(math.atan2(dx * PAINT_ASPECT, -dy)) % 360.0)
     return out
 
 
 def painting_faults(vals: dict, lvl: str) -> list[str]:
-    """QA r2 К-r2-1: every star clear of the painted moon (radius + STAR_MOON_GAP, in canvas heights); the rings of
-    OBS-03 hold the same stars whether the distance is read in canvas fractions or in the painted proportions."""
+    """QA r2 К-r2-1: every star clear of the painted moon (radius + STAR_MOON_GAP, in canvas heights)."""
     out = []
     p = values(vals, "SNAP-HALL-PAINTING", lvl)
     for s, (x, y) in sorted((p.get("star_pos") or {}).items()):
         d = math.hypot((float(x) - PAINT_MOON[0]) * PAINT_ASPECT, float(y) - PAINT_MOON[1])
         if d < PAINT_MOON_R + STAR_MOON_GAP:
             out.append(f"{s} {d:.3f} from the moon's centre — under {PAINT_MOON_R} + {STAR_MOON_GAP} (QA r2 К-r2-1)")
-    ex, ey = p.get("eye") or [0.5, 0.5]
-    frac = sorted(star_polar(vals, lvl).items(), key=lambda kv: kv[1][0])
-    seen = sorted(frac, key=lambda kv: math.hypot((float(p["star_pos"][kv[0]][0]) - ex) * PAINT_ASPECT,
-                                                   float(p["star_pos"][kv[0]][1]) - ey))
-    rings = obs03_rings(vals, lvl)
-    n0, n1 = len(rings[0]), len(rings[0]) + len(rings[1])
-    for a, b in ((0, n0), (n0, n1), (n1, len(frac))):
-        if {k for k, _ in frac[a:b]} != {k for k, _ in seen[a:b]}:
-            out.append("the rings differ between canvas fractions and the painted proportions (QA r2 К-r2-1)")
-            break
     return out
 
 
@@ -304,14 +292,11 @@ def obs03_faults(vals: dict, lvl: str) -> list[str]:
         fits = [k for k in range(8) if ring_fits(vals, lvl, i, k, True)]
         if fits != [0]:
             out.append(f"ring {i} {rings[i]}: with the second mirror it fits at {fits} — exactly one turn (11.2 п. 3)")
-    # the answer is one: without the second mirror the three rings never fit together (a ring of one or two stars
-    # alone may — v0.4); v0.5 п. 1: the middle ring ({s4…s7} on release) never fits without it
-    if all(any(ring_fits(vals, lvl, i, k, False) for k in range(8)) for i in range(3)):
-        out.append("every ring fits without the second mirror — the mirror is guessable (11.2 п. 3)")
-    if lvl != "easy":
-        off = [k for k in range(8) if ring_fits(vals, lvl, 1, k, False)]
-        if off:
-            out.append(f"the middle ring {rings[1]} fits without the second mirror at {off} — the bounds do not do (v0.5 п. 1)")
+    # the answer is one (spec v0.6 п. 4): without the second mirror at least one ring of three stars or more never
+    # fits, at any turn; a ring of one or two stars may
+    if not any(len(rings[k]) >= 3 and not any(ring_fits(vals, lvl, k, t, False) for t in range(8)) for k in range(3)):
+        out.append(f"no ring of three stars or more breaks without the second mirror {rings} — the mirror is guessable"
+                   " (11.2 п. 3, v0.6 п. 4)")
     mirror = str(v.get("second_mirror", ""))
     if mirror != ("preset_on" if lvl == "easy" else "lever"):
         out.append(f"second_mirror {mirror!r} (6.3: easy preset_on, normal / hard lever)")

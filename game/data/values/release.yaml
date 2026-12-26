@@ -1803,10 +1803,10 @@ PZ-OBS-02:
             start: { azimuth: owl, altitude: 0, phase: new } }
   hard:   { rings: [azimuth, altitude, phase], sides_shown: false, source_view: snapshots, check: whole,
             start: { azimuth: owl, altitude: 0, phase: new } }
-PZ-OBS-03:   # ring_bounds — свои: звёзды релиза лежат иначе; посередине между соседними (v0.4 п. 1): s2|s5 и s6|s3 —
-  #   внутр. s1, s2; сред. s4, s5, s6, s7; внешн. s3 (запас 0,031 и 0,088). Границы приняты ЛД (v0.5 п. 1); без
-  #   второго зеркала среднее кольцо {s4…s7} не совпадает ни при каком повороте (data_build: zone13_data.obs03_faults)
-  all: { center: eye, ring_bounds: [0.227, 0.414], ring_margin: 0.025, source: SNAP-HALL-PAINTING }
+PZ-OBS-03:   # ring_bounds — свои, в долях высоты картины, x × 1,411 (spec v0.6); посередине между соседними: s5|s7 и
+  #   s4|s3 — внутр. s1, s2, s5; сред. s4, s6, s7; внешн. s3 (запас 0,033 и 0,138). Без второго зеркала кольцо из трёх
+  #   звёзд не совпадает ни при каком повороте (v0.6 п. 4; data_build: zone13_data.obs03_faults)
+  all: { center: eye, ring_bounds: [0.331, 0.562], ring_margin: 0.025, source: SNAP-HALL-PAINTING }
   easy:   { start_rot: [6, 1, 0], second_mirror: preset_on, shutter: open, check: per_ring, source_view: near }
   normal: { start_rot: [6, 1, 4], second_mirror: lever, shutter: closed, check: whole, source_view: attach }
   hard:   { start_rot: [2, 7, 3], second_mirror: lever, shutter: closed, check: whole, source_view: snapshots,

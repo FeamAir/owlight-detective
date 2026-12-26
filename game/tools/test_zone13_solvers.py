@@ -61,11 +61,15 @@ class Obs02(unittest.TestCase):
 
 class Obs03(unittest.TestCase):
     def test_spec_rings(self):
-        # 10.3: inner s2; middle s1, s3, s6, s7; outer s4, s5 (test, eye [0.61, 0.31])
+        # 10.3 (v0.6, heights of the painting, x × 1.411): inner s2; middle s1, s3, s6, s7; outer s4, s5 (test)
         self.assertEqual(z13.obs03_rings(_vals("test")), [["s2"], ["s1", "s3", "s6", "s7"], ["s4", "s5"]])
-        pol = z13.star_polar(_vals("test"))
-        for s, r in {"s1": 0.264, "s2": 0.166, "s3": 0.228, "s4": 0.495, "s5": 0.330, "s6": 0.258, "s7": 0.221}.items():
-            self.assertAlmostEqual(pol[s][0], r, places=3)
+        for prof, table in (("test", {"s1": 0.286, "s2": 0.217, "s3": 0.310, "s4": 0.695, "s5": 0.426, "s6": 0.298,
+                                      "s7": 0.305}),
+                            ("release", {"s1": 0.239, "s2": 0.273, "s3": 0.700, "s4": 0.424, "s5": 0.298, "s6": 0.388,
+                                         "s7": 0.364})):
+            pol = z13.star_polar(_vals(prof))
+            for s, r in table.items():
+                self.assertAlmostEqual(pol[s][0], r, delta=0.0015, msg=(prof, s))
 
     def test_one_turn_per_ring_and_the_mirror(self):
         for prof in PROFILES:
@@ -89,8 +93,8 @@ class Obs03(unittest.TestCase):
         v["PZ-OBS-03"]["normal"]["start_rot"] = [0, 6, 1]            # a ring already in place
         self.assertTrue(any("starts in its place" in f for f in z13.obs03_faults(v, "normal")))
         v = _vals("test")
-        v["PZ-OBS-03"]["all"]["ring_margin"] = 0.03                  # 0.03 is out of reach on test: s2…s7 is 0.055
-        self.assertTrue(any("s7" in f for f in z13.obs03_faults(v, "normal")))
+        v["PZ-OBS-03"]["all"]["ring_margin"] = 0.04                  # out of reach on test: s2…s1 is 0.069 (v0.6)
+        self.assertTrue(any("s2" in f for f in z13.obs03_faults(v, "normal")))
         v = _vals("test")
         v["PZ-OBS-03"]["all"]["ring_margin"] = 0.02                  # v0.4 п. 1: not below 0.025
         self.assertTrue(any("ring_margin" in f for f in z13.obs03_faults(v, "normal")))
@@ -98,8 +102,11 @@ class Obs03(unittest.TestCase):
         v["PZ-OBS-03"]["all"]["ring_bounds"] = [0.20, 0.30]          # not midway between the neighbours
         self.assertTrue(any("midway" in f for f in z13.obs03_faults(v, "normal")))
         v = _vals("release")
-        v["PZ-OBS-03"]["all"]["ring_bounds"] = [0.227, 0.288]        # midway, but s7 / s4 only 0.022 from the edge
-        self.assertTrue(any("s7" in f for f in z13.obs03_faults(v, "normal")))
+        v["PZ-OBS-03"]["all"]["ring_bounds"] = [0.256, 0.562]        # midway s1|s2, but each only 0.017 from the edge
+        self.assertTrue(any("s1" in f for f in z13.obs03_faults(v, "normal")))
+        v = _vals("release")
+        v["PZ-OBS-03"]["all"]["ring_bounds"] = [0.227, 0.414]        # v0.5, cancelled: not midway in heights (v0.6)
+        self.assertTrue(z13.obs03_faults(v, "normal"))
 
     def test_margin_on_both_sets(self):
         for prof in PROFILES:
@@ -108,24 +115,32 @@ class Obs03(unittest.TestCase):
             for lvl in LEVELS:
                 self.assertEqual(z13.obs03_faults(v, lvl), [], (prof, lvl))
 
-    def test_middle_ring_needs_the_mirror(self):
-        # v0.5 п. 1: release bounds [0.227; 0.414] — the middle ring {s4…s7}; without the second mirror it never fits
-        v = _vals("release")
-        self.assertEqual(v["PZ-OBS-03"]["all"]["ring_bounds"], [0.227, 0.414])
-        self.assertEqual(z13.obs03_rings(v, "normal")[1], ["s4", "s5", "s6", "s7"])
+    def test_rings_v06(self):
+        # spec v0.6: distances in heights of the painting (x × 1.411); the rings and bounds of 10.3
+        exp = {"test": ([0.251, 0.368], [["s2"], ["s1", "s3", "s6", "s7"], ["s4", "s5"]]),
+               "release": ([0.331, 0.562], [["s1", "s2", "s5"], ["s4", "s6", "s7"], ["s3"]])}
+        for prof, (b, rings) in exp.items():
+            v = _vals(prof)
+            self.assertEqual(v["PZ-OBS-03"]["all"]["ring_bounds"], b)
+            for lvl in LEVELS:
+                self.assertEqual(z13.obs03_rings(v, lvl), rings, (prof, lvl))
+
+    def test_a_ring_of_three_needs_the_mirror(self):
+        # v0.6 п. 4: without the second mirror a ring of three stars or more never fits, at any turn
         for prof in PROFILES:
-            for lvl in ("normal", "hard"):
+            for lvl in LEVELS:
                 v = _vals(prof)
-                self.assertFalse(any(z13.ring_fits(v, lvl, 1, k, False) for k in range(8)), (prof, lvl))
-        # a middle ring that is its own mirror image is caught
+                rings = z13.obs03_rings(v, lvl)
+                self.assertTrue(any(len(rings[i]) >= 3 and not any(z13.ring_fits(v, lvl, i, k, False) for k in range(8))
+                                    for i in range(3)), (prof, lvl))
+        # rings that are their own mirror images are caught
         v = _vals("release")
         sp = v["SNAP-HALL-PAINTING"]["all"]["star_pos"] if "all" in v["SNAP-HALL-PAINTING"] else None
         if sp:
-            ex, ey = v["SNAP-HALL-PAINTING"]["all"]["eye"]
-            for s, (x, y) in list(sp.items()):
-                if s in ("s4", "s5", "s6", "s7"):
-                    sp[s] = [round(ex, 4), y]                       # all on the vertical through the eye: symmetric
-            self.assertTrue(any("middle ring" in f or "fits" in f for f in z13.obs03_faults(v, "normal")))
+            ex, _ = v["SNAP-HALL-PAINTING"]["all"]["eye"]
+            for s in sp:
+                sp[s] = [round(ex, 4), sp[s][1]]                     # all on the vertical through the eye: symmetric
+            self.assertTrue(any("guessable" in f for f in z13.obs03_faults(v, "normal")))
 
     def test_no_mirror_breaks_a_ring(self):
         for prof in PROFILES:

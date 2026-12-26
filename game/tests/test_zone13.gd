@@ -84,6 +84,9 @@ func test_obs03_rings_and_mirror() -> void:
 	var was := data.values_profile
 	data.values_profile = "test"
 	eq(Zone13Puzzles.obs03_rings(data, "normal"), [["s2"], ["s1", "s3", "s6", "s7"], ["s4", "s5"]], "10.3: the rings by the eye")
+	# spec v0.6: the screen reads the distances as data_build does — in heights of the painting, x × 1.411
+	data.values_profile = "release"
+	eq(Zone13Puzzles.obs03_rings(data, "normal"), [["s1", "s2", "s5"], ["s4", "s6", "s7"], ["s3"]], "v0.6: release rings")
 	data.values_profile = was
 	_profiles(func(prof: String) -> void:
 		for lvl in LEVELS:
