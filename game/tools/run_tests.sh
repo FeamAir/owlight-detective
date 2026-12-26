@@ -90,6 +90,7 @@ run smoke10 res://tests/smoke_zone10.gd   # zone 10: the cellar, the boiler room
 run smoke11 res://tests/smoke_zone11.gd   # zone 11: the passages, the tape, the supper grid, the call to Hald, the maze to «Конец зоны 11» on every level
 run smoke12 res://tests/smoke_zone12.gd   # zone 12: the tower — the door, Tarn, the notes, the mechanism, the bells, П39 to «Конец зоны 12» on every level
 run smoke13 res://tests/smoke_zone13.gd   # zone 13: the observatory, the accusation, the epilogue to «Дело закрыто» in the main menu on every level
+run smoke_buttons res://tests/smoke_buttons.gd   # decision 92: every button on every puzzle screen of every zone ≥ 96 × 96, inside the screen, none over another
 
 if [ "$fail" -ne 0 ]; then
   echo "TESTS FAILED"

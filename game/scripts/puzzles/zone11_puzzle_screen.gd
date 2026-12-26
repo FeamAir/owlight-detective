@@ -478,9 +478,15 @@ func _side_fork_marks() -> void:
 
 
 ## The plan on the left, the frame of the fork reached on the right — side by side, never over each other (QA r1 К-1).
+## Under the frame — the plaque of that fork large (decision 92, QA paint r1 С-1: in the frame it is ~20 px and the
+## north ray is lost); drawn from the same mark, so it reads on every level.
 func fork_rects() -> Array:
+	var x := board.size.x * 0.6
+	var w := board.size.x * 0.38
+	var ph := (board.size.y - 50) * 0.46
 	return [Rect2(Vector2(10, 10), Vector2(board.size.x * 0.56, board.size.y - 20)),
-		Rect2(Vector2(board.size.x * 0.6, 20), Vector2(board.size.x * 0.38, board.size.y * 0.6))]
+		Rect2(Vector2(x, 20), Vector2(w, ph)),
+		Rect2(Vector2(x, 30 + ph), Vector2(w, board.size.y - 40 - ph))]
 
 
 func _draw_fork_marks() -> void:
@@ -502,6 +508,7 @@ func _draw_fork_marks() -> void:
 	var k := current_fork()
 	var marks: Array = _v.get("marks", [])
 	var pic := frame_picture()
+	_draw_plaque(fork_rects()[2], k, marks, forks.size())
 	if pic != "" and _picture(fr, pic):
 		if k >= 0:
 			_txt(fr.position + Vector2(10, 30), "F%d" % (k + 1), TXT - 6, UiKit.LAMP)
@@ -512,6 +519,21 @@ func _draw_fork_marks() -> void:
 		_txt(fr.position + Vector2(10, 30), "F%d" % (k + 1), TXT - 6, UiKit.LAMP)
 	else:
 		_txt(fr.get_center() - Vector2(20, 0), "…", TXT + 10, UiKit.FOG)
+
+
+## The plaque of fork k cut out large, as painted on the wall: the pale stone, the north sign on the left (its north
+## ray solid black, the others outlined) and the arrow on its right; the arcs, the ring; the dash «конец» at the valve.
+func _draw_plaque(r: Rect2, k: int, marks: Array, n_forks: int) -> void:
+	board.draw_rect(r, Color(0.2, 0.16, 0.13))
+	var plate := r.grow(-10)
+	board.draw_rect(plate, Color(0.84, 0.81, 0.73))
+	board.draw_rect(plate, Color(0.45, 0.4, 0.34), false, 3.0)
+	if k >= 0 and k < marks.size():
+		_mark_frame(plate, Zone11Puzzles.parse_mark(marks[k]), k == 0, true)
+		_txt(plate.position + Vector2(10, 30), "F%d" % (k + 1), TXT - 8, UiKit.INK)
+	elif Array(input["turns"]).size() >= n_forks and str(_v.get("end", "")) == "dash":
+		var c := plate.get_center()
+		board.draw_line(c - Vector2(plate.size.x * 0.2, 0), c + Vector2(plate.size.x * 0.2, 0), UiKit.INK, 10.0)
 
 
 ## The close-up of the fork now in the frame (blockout 14.4: one fork, the mark as a variant): an arrow by its side of
@@ -547,22 +569,40 @@ func _picture(r: Rect2, asset: String) -> bool:
 
 ## A mark of the builder cut in the wall: an arrow by the side of the world (seen on the plan's north-up frame), the
 ## north sign by the first one (a four-point star, its north ray black — no letter, decision 81), two arcs, a ring.
-func _mark_frame(fr: Rect2, pm: Dictionary, first: bool) -> void:
+func _mark_frame(fr: Rect2, pm: Dictionary, first: bool, on_plate: bool = false) -> void:
 	var c := fr.get_center()
+	var u := minf(fr.size.x, fr.size.y) / 160.0          # 1 on the old frame; the plaque scales it up
+	var cut := Color(0.13, 0.11, 0.1) if on_plate else UiKit.IVORY   # on the pale plaque the cut is dark
+	var black := Color(0.08, 0.07, 0.06)
 	match str(pm["kind"]):
 		"arrow":
-			_compass_arrow(c, str(pm["arrow"]), fr.size.y * 0.25, UiKit.IVORY)
-			if first:
-				var s := c + Vector2(fr.size.x * 0.32, -fr.size.y * 0.3)
+			if not first:
+				_compass_arrow(c, str(pm["arrow"]), fr.size.y * 0.25, cut)
+			elif not on_plate:
+				_compass_arrow(c, str(pm["arrow"]), fr.size.y * 0.25, cut)
+				var s0 := c + Vector2(fr.size.x * 0.32, -fr.size.y * 0.3)
+				for d in ["N", "E", "S", "W"]:
+					var dv0: Vector2 = Vector2(Zone11Puzzles.VEC[d]) * Vector2(1, -1)
+					board.draw_colored_polygon(PackedVector2Array([s0 + dv0 * 22, s0 + dv0.orthogonal() * 5, s0 - dv0.orthogonal() * 5]),
+						UiKit.INK if d == "N" else UiKit.IVORY)
+			else:
+				# as cut on the wall: the north sign on the left, the arrow on its right
+				_compass_arrow(c + Vector2(fr.size.x * 0.14, 0), str(pm["arrow"]), fr.size.y * 0.2, cut)
+				var s := c - Vector2(fr.size.x * 0.24, 0)
+				var ray := 34.0 * u
 				for d in ["N", "E", "S", "W"]:
 					var dv: Vector2 = Vector2(Zone11Puzzles.VEC[d]) * Vector2(1, -1)
-					board.draw_colored_polygon(PackedVector2Array([s + dv * 22, s + dv.orthogonal() * 5, s - dv.orthogonal() * 5]),
-						UiKit.INK if d == "N" else UiKit.IVORY)
+					var tri := PackedVector2Array([s + dv * ray, s + dv.orthogonal() * ray * 0.24, s - dv.orthogonal() * ray * 0.24])
+					if d == "N":
+						board.draw_colored_polygon(tri, black)            # the north ray solid black (decision 81)
+					else:
+						tri.append(tri[0])
+						board.draw_polyline(tri, black, maxf(2.0 * u, 2.0))   # the others outlined, as painted
 		"arcs":
-			board.draw_arc(c - Vector2(16, 0), 30, -PI * 0.4, PI * 0.4, 16, UiKit.IVORY, 5.0)
-			board.draw_arc(c + Vector2(16, 0), 30, -PI * 0.4, PI * 0.4, 16, UiKit.IVORY, 5.0)
+			board.draw_arc(c - Vector2(16, 0) * u, 30 * u, -PI * 0.4, PI * 0.4, 16, cut, 5.0 * u)
+			board.draw_arc(c + Vector2(16, 0) * u, 30 * u, -PI * 0.4, PI * 0.4, 16, cut, 5.0 * u)
 		"ring":
-			board.draw_arc(c, 34, 0, TAU, 32, UiKit.IVORY, 5.0)
+			board.draw_arc(c, 34 * u, 0, TAU, 32, cut, 5.0 * u)
 
 
 func _compass_arrow(c: Vector2, d: String, ln: float, col: Color) -> void:

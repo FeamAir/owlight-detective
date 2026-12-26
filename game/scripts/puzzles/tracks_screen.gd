@@ -503,14 +503,14 @@ func _build_explain() -> void:
 	# QA pass 4 С-3: on the right, clear of the result card (bottom centre) and of «Готово» (bottom right)
 	_explain_box = VBoxContainer.new()
 	_explain_box.anchor_left = 1.0; _explain_box.anchor_right = 1.0
-	_explain_box.offset_left = -24 - 420; _explain_box.offset_right = -24; _explain_box.offset_top = 150
+	_explain_box.offset_left = -24 - 420; _explain_box.offset_right = -24; _explain_box.offset_top = 110   # decision 92: 4 × 96 end above «Готово»
 	_explain_box.add_theme_constant_override("separation", 6)
 	add_child(_explain_box)
 	_explain_box.add_child(UiKit.label(Game.t("pz.alley01.explain.question"), UiKit.FONT_UI - 6, UiKit.LAMP))
 	for c in Array(_v.get("explain", {}).get("conclusions", [])):
 		var b := UiKit.button(Game.t("pz.alley01.explain." + str(c)), 420, false)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.custom_minimum_size = Vector2(420, 56)
+		b.custom_minimum_size = Vector2(420, UiKit.TAP)
 		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 12)
 		b.set_meta("id", str(c))
 		b.pressed.connect(choose_explain.bind(str(c)))

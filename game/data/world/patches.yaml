@@ -116,7 +116,7 @@ patches:
   bookcase_open: { when: solved.PZ-STUDY-06, over: [safe_open], note: "VP-STUDY-1/2: задняя стенка шкафа отошла с защёлки (П32)" }
   # --- зона 11 (slice-11-spec v0.2, 4.4, 5.3, 14.4): слои — каркас программиста 2 (blockout_zone11.gd)
   clock_15:      { when: ev.EV-ZONE11-ENTER, clock: { values: EV-ZONE11-ENTER.hall_clock, shows: "15:00" }, note: "VP-HALL-1, cu_hall_clock: часы холла — три часа, вся зона 11 (только стрелки)" }
-  bil_p34_open:  { when: gate.GT-P34, note: "VP-BIL-1: вторая с запада панель обшивки южной стены отошла внутрь, за ней тёмный проём и верх марша (П34)" }
+  bil_p34_open:  { when: gate.GT-P34, note: "VP-BIL-1: вторая с запада панель обшивки южной стены отошла в бильярдную, за ней тёмный проём и верх марша (П34)" }
   # --- зона 12 (slice-12-spec 4.1, 7.3; решение 87 п. 4): каркас blockout_zone12.gd. G1 и G2 опускает режим «замок» в
   #   зоне 13 (slice-13-spec 7.3) — флаг ev.EV-TOWER-LOCK (событие объявлено в slice_12.yaml) ставит зона 13; в зоне 12 они подняты
   quiet_door_open: { when: gate.GT-P37, note: "VP-TOW-LANDING, cu_quiet_door: дверь Тихой камеры П37 открыта наружу, в проёме огарок" }

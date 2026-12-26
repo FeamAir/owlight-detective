@@ -629,6 +629,8 @@ func _solve(ex: Node, pz: String, mistake: bool = true) -> void:
 	if pz == "PZ-PASS-02":
 		var fr2: Array = scr.fork_rects()
 		_expect(not Rect2(fr2[0]).intersects(fr2[1]), "PASS-02: the fork's frame beside the plan (QA r1 К-1)")
+		_expect(not Rect2(fr2[0]).intersects(fr2[2]) and not Rect2(fr2[1]).intersects(fr2[2]) and Rect2(fr2[2]).size.y >= 180.0,
+			"PASS-02: the plaque large beside the plan, under the frame (%s, decision 92)" % [fr2[2]])
 		_expect(str(scr.frame_picture()).begins_with("cu_pass_fork_first_"), "PASS-02: the first fork's close-up (%s)" % scr.frame_picture())
 	if pz == "PZ-PASS-01":
 		var s0 := str(Zone11Puzzles.pass01_spots(scr._v)[0])

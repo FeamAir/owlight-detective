@@ -14,6 +14,9 @@ const CARD_PAD := Vector2(26, 14)
 const SOLVED_MAX_FRAC := 0.84     # the solve card may take most of the screen height (it is the whole moment)
 const PORTRAIT := 112.0           # Clara's chip on the solve card
 const ROW_SEP := 6.0
+## Decision 92: no button on a puzzle screen of any zone is smaller than 96 × 96 px (48 dp) — set here for every
+## button that enters the screen, whatever its screen asked for (and again if a screen lowers it later).
+const MIN_TAP := 96.0
 
 var pz := ""
 var _v: Dictionary = {}
@@ -54,12 +57,27 @@ func setup(puzzle_id: String) -> PuzzleScreen:
 
 func _ready() -> void:
 	Game.current_puzzle = pz
+	get_tree().node_added.connect(_on_node_added)
 	_v = Game.data.values(pz, Game.state.difficulty)
 	_build()
 	_back = add_back_button()
 	_build_card()
 	_build_confidence()
 	get_viewport().size_changed.connect(_fit_card)
+
+
+## Decision 92: a button entering this screen gets at least MIN_TAP × MIN_TAP; a later lower custom size is raised back.
+func _on_node_added(n: Node) -> void:
+	if n is BaseButton and is_ancestor_of(n):
+		_min_tap(n as Control)
+		if not n.has_meta("min_tap"):
+			n.set_meta("min_tap", true)
+			(n as Control).minimum_size_changed.connect(_min_tap.bind(n))
+
+
+func _min_tap(c: Control) -> void:
+	if c.custom_minimum_size.x < MIN_TAP or c.custom_minimum_size.y < MIN_TAP:
+		c.custom_minimum_size = c.custom_minimum_size.max(Vector2(MIN_TAP, MIN_TAP))
 
 
 ## Subclasses build their puzzle here.
@@ -399,7 +417,7 @@ func right_action() -> void:
 
 
 ## «Сбросить» in the question row, top right (designer 5): the current stage only; «Этап сброшен · Вернуть» for 4 s.
-func add_reset_button(top: float = 8.0, h: float = 88.0, w: float = 200.0) -> Button:
+func add_reset_button(top: float = 8.0, h: float = MIN_TAP, w: float = 200.0) -> Button:
 	_reset_btn = UiKit.button(Game.t("pz.reset"), w, false)
 	_reset_btn.anchor_left = 1.0; _reset_btn.anchor_right = 1.0
 	_reset_btn.offset_left = -24 - w; _reset_btn.offset_right = -24; _reset_btn.offset_top = top; _reset_btn.offset_bottom = top + h

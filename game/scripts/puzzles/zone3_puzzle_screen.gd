@@ -344,9 +344,9 @@ const BRASS := Color(0.69, 0.54, 0.24)
 
 
 func _build_lib_cipher() -> void:
-	board.anchor_right = 0.33
+	board.anchor_right = 0.28                  # decision 92: the stage wider — 11 spines of 96 px side by side
 	var stage := Control.new()
-	stage.anchor_left = 0.34; stage.anchor_right = 1.0; stage.anchor_bottom = 1.0
+	stage.anchor_left = 0.29; stage.anchor_right = 1.0; stage.anchor_bottom = 1.0
 	stage.offset_right = -24; stage.offset_top = 96; stage.offset_bottom = -36 - UiKit.BIG_TAP   # the bottom row stays free
 	add_child(stage)
 	_lists["lib"] = stage
@@ -391,14 +391,22 @@ func _refresh_lib_cipher() -> void:
 	if c == 0:
 		# the wall: its bookcases, each with its brass number plate
 		var cases := lib_cases()
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 16)
-		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		# decision 92: a plate ≥ 96 px wide — the twelve of the whole wall in two rows (in their order)
+		var per := cases.size()
+		if (sz.x - 16.0 * (per - 1)) / per < UiKit.TAP:
+			per = int(ceil(cases.size() / 2.0))
+		var rows := int(ceil(cases.size() / float(per)))
+		var row := GridContainer.new()
+		row.columns = per
+		row.add_theme_constant_override("h_separation", 16)
+		row.add_theme_constant_override("v_separation", 16)
 		row.size = sz
 		stage.add_child(row)
-		var w := minf(240.0, (sz.x - 16.0 * (cases.size() - 1)) / cases.size())
+		var w := minf(240.0, (sz.x - 16.0 * (per - 1)) / per)
+		var h := (sz.y - 16.0 * (rows - 1)) / rows
+		row.position.x = (sz.x - (w * per + 16.0 * (per - 1))) * 0.5
 		for n in cases:
-			var b := _lib_button(str(n), Vector2(w, sz.y), UiKit.FONT_TITLE)
+			var b := _lib_button(str(n), Vector2(w, h), UiKit.FONT_TITLE)
 			b.set_meta("case", n)
 			b.pressed.connect(func() -> void:
 				if not locked() and not _done:
@@ -411,16 +419,24 @@ func _refresh_lib_cipher() -> void:
 	var plate := _lib_plate(str(c))
 	stage.add_child(plate)
 	if s == 0:
-		# the bookcase open: its seven shelves, top to bottom
-		var col := VBoxContainer.new()
-		col.add_theme_constant_override("separation", 6)
-		col.position = Vector2(0, 70)
-		col.size = Vector2(sz.x, sz.y - 70)
-		stage.add_child(col)
+		# the bookcase open: its seven shelves, top to bottom — decision 92: a shelf ≥ 96 px high, so in two numbered
+		# columns (1–4 on the left, 5–7 on the right) when one column would be lower
 		var n := int(lib.get("shelves", 7))
-		var h := (sz.y - 70 - 6.0 * (n - 1)) / n
+		var ncol := 1 if (sz.y - 70 - 6.0 * (n - 1)) / n >= UiKit.TAP else 2
+		var per := int(ceil(n / float(ncol)))
+		var h := (sz.y - 70 - 6.0 * (per - 1)) / per
+		var cw := (sz.x - 16.0 * (ncol - 1)) / ncol
+		var cols: Array = []
+		for ci in ncol:
+			var col := VBoxContainer.new()
+			col.add_theme_constant_override("separation", 6)
+			col.position = Vector2(ci * (cw + 16.0), 70)
+			col.size = Vector2(cw, sz.y - 70)
+			stage.add_child(col)
+			cols.append(col)
 		for k in n:
-			var b := _lib_button("", Vector2(sz.x, h), UiKit.FONT_UI)
+			var col: VBoxContainer = cols[k / per]
+			var b := _lib_button("", Vector2(cw, h), UiKit.FONT_UI)
 			b.set_meta("shelf", k + 1)
 			b.draw.connect(func() -> void: _draw_shelf_row(b))
 			b.pressed.connect(func() -> void:
@@ -431,21 +447,28 @@ func _refresh_lib_cipher() -> void:
 			col.add_child(b)
 		return
 	# the shelf: its books, every spine with its label (tap — pull it)
-	var row2 := HBoxContainer.new()
-	row2.add_theme_constant_override("separation", 3)
+	# decision 92: a spine ≥ 96 px wide — the shelf in two rows of 11, left to right, the second row going on
+	var nb := int(lib.get("books_per_shelf", 22))
+	var per := nb
+	if (sz.x - 3.0 * (per - 1)) / per < UiKit.TAP:
+		per = int(ceil(nb / 2.0))
+	var nrows := int(ceil(nb / float(per)))
+	var row2 := GridContainer.new()
+	row2.columns = per
+	row2.add_theme_constant_override("h_separation", 3)
+	row2.add_theme_constant_override("v_separation", 8)
 	row2.anchor_right = 1.0; row2.anchor_bottom = 1.0; row2.offset_top = 70   # follows the stage, not a stale size
 	stage.add_child(row2)
-	var nb := int(lib.get("books_per_shelf", 22))
-	var bw := (sz.x - 3.0 * (nb - 1)) / nb
+	var bw := (sz.x - 3.0 * (per - 1)) / per
 	for k in nb:
 		var lab := lib_label(c, s, k + 1)
 		var txt := "\n".join(lab.split(".")) if lab != "" else "··\n··\n··"
 		var target := "%d.%d.%02d" % [c, s, k + 1] == str(_v.get("answer", ""))
 		if target and bool(_v.get("lever_mark", false)):
 			txt = "◎\n" + txt
-		var b := _lib_button(txt, Vector2(bw, sz.y - 70), UiKit.FONT_UI - 12)
+		var b := _lib_button(txt, Vector2(bw, (sz.y - 70 - 8.0 * (nrows - 1)) / nrows), UiKit.FONT_UI - 12)
 		b.clip_text = true                     # 22 spines must fit the stage width (QA r1 re-check: the last one ran off)
-		b.custom_minimum_size.x = 8.0
+		b.custom_minimum_size.x = UiKit.TAP
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		for side in [SIDE_LEFT, SIDE_RIGHT]:
 			for st in ["normal", "hover", "pressed"]:
@@ -502,7 +525,10 @@ func _draw_shelf_row(b: Button) -> void:
 	var r := Rect2(Vector2.ZERO, b.size).grow(-6)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 700 + int(b.get_meta("shelf")) * 13 + int(input["case"])
-	var x := r.position.x
+	# the shelf's number on its edge (decision 92: the shelves may stand in two columns — count them by the number)
+	b.draw_string(ThemeDB.fallback_font, Vector2(r.position.x + 4, r.get_center().y + 12), str(b.get_meta("shelf")),
+		HORIZONTAL_ALIGNMENT_LEFT, -1, UiKit.FONT_UI, BRASS)
+	var x := r.position.x + 40
 	var pal := [Color("#5A2E26"), Color("#3E4A36"), Color("#2E3442"), Color("#6B5440"), Color("#4A3A2C")]
 	while x < r.end.x - 8:
 		var w := rng.randf_range(14, 24)
@@ -719,7 +745,7 @@ func _build_portraits() -> void:
 	_lists["frames"] = grid
 	for f in _frame_ids():
 		var b := UiKit.button("", 220)
-		b.custom_minimum_size = Vector2(222, 246)
+		b.custom_minimum_size = Vector2(222, 238)        # two rows end above «Назад» (decision 92 check)
 		b.clip_text = true
 		b.set_meta("frame", f)
 		b.pressed.connect(func() -> void: _tap_frame(str(f)))
@@ -939,7 +965,7 @@ func _build_scoreboard() -> void:
 		b.flat = true
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
-		b.position = Vector2(0, RAIL_Y0 + i * RAIL_STEP - RAIL_STEP * 0.5)
+		b.position = rail_at(i, rails.size()) - Vector2(0, RAIL_STEP * 0.5)
 		b.size = Vector2(RAIL_W, RAIL_STEP)
 		b.set_meta("i", i)
 		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
@@ -962,9 +988,16 @@ func _build_scoreboard() -> void:
 		side.add_child(other)
 
 
-const RAIL_Y0 := 30.0
-const RAIL_STEP := 56.0
-const RAIL_W := 560.0
+const RAIL_Y0 := 50.0
+const RAIL_STEP := 96.0              # decision 92: a string's tap zone ≥ 96 px high (was 56)
+const RAIL_W := 440.0
+const RAIL_COL := 470.0              # the second column of strings starts here
+
+
+## The left end of string i: strings in two columns (1…3 | 4…6) — six zones of 96 px do not fit one column.
+func rail_at(i: int, n: int) -> Vector2:
+	var per := int(ceil(n / 2.0))
+	return Vector2(RAIL_COL * (i / per), RAIL_Y0 + (i % per) * RAIL_STEP)
 
 
 func _refresh_scoreboard() -> void:
@@ -978,20 +1011,22 @@ func _draw_scoreboard() -> void:
 	var game := Zone3Puzzles.bil01_game(_v)
 	var picked: Array = input.get("picked", [])
 	for i in rails.size():
-		var y := RAIL_Y0 + i * RAIL_STEP
+		var o := rail_at(i, rails.size())
+		var x0 := o.x
+		var y := o.y
 		if picked.has(i):                                   # the string chosen: a lamp band behind it
-			board.draw_rect(Rect2(0, y - RAIL_STEP * 0.5 + 3, RAIL_W, RAIL_STEP - 6), Color(UiKit.LAMP, 0.28))
-			board.draw_rect(Rect2(0, y - RAIL_STEP * 0.5 + 3, RAIL_W, RAIL_STEP - 6), UiKit.LAMP, false, 2.0)
-		board.draw_line(Vector2(0, y), Vector2(520, y), UiKit.FOG, 2.0)
+			board.draw_rect(Rect2(x0, y - RAIL_STEP * 0.5 + 3, RAIL_W, RAIL_STEP - 6), Color(UiKit.LAMP, 0.28))
+			board.draw_rect(Rect2(x0, y - RAIL_STEP * 0.5 + 3, RAIL_W, RAIL_STEP - 6), UiKit.LAMP, false, 2.0)
+		board.draw_line(Vector2(x0, y), Vector2(x0 + 410, y), UiKit.FOG, 2.0)
 		var n := int(rails[i])
 		for k in n / 10:
-			board.draw_circle(Vector2(20 + k * 22, y), 9, Color(0.85, 0.75, 0.5))
-		board.draw_line(Vector2(240, y - 14), Vector2(240, y + 14), UiKit.IVORY, 3.0)
+			board.draw_circle(Vector2(x0 + 16 + k * 20, y), 9, Color(0.85, 0.75, 0.5))
+		board.draw_line(Vector2(x0 + 196, y - 14), Vector2(x0 + 196, y + 14), UiKit.IVORY, 3.0)
 		for k in n % 10:
-			board.draw_circle(Vector2(262 + k * 22, y), 9, Color(0.85, 0.75, 0.5))
+			board.draw_circle(Vector2(x0 + 216 + k * 20, y), 9, Color(0.85, 0.75, 0.5))
 		if bool(_v.get("chalk", false)) and game.has(i):
-			board.draw_circle(Vector2(540, y), 8, Color(0.55, 0.75, 1.0))     # easy: Julian's blue chalk
-	var by := RAIL_Y0 + rails.size() * RAIL_STEP
+			board.draw_circle(Vector2(x0 + 424, y), 8, Color(0.55, 0.75, 1.0))     # easy: Julian's blue chalk
+	var by := RAIL_Y0 + int(ceil(rails.size() / 2.0)) * RAIL_STEP - RAIL_STEP * 0.5
 	_txt(board, Vector2(0, by + 16), Game.t("pz3.balls"), 22, UiKit.LAMP)
 	var balls: Array = _v.get("balls_on_cloth", [])
 	var down: Array = _v.get("face_down", [])

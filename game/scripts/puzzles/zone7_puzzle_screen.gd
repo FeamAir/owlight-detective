@@ -922,7 +922,7 @@ func _side_tower_door() -> void:
 ## A button that only changes the view (the tab, the zoom): works on a solved screen too.
 func _view_btn(text: String, on: bool, cb: Callable, w: float) -> Button:
 	var b := UiKit.button(text, w, on)
-	b.custom_minimum_size.y = 88
+	b.custom_minimum_size.y = UiKit.TAP
 	b.pressed.connect(func() -> void:
 		cb.call()
 		_refresh())

@@ -172,7 +172,7 @@ func _clear_side() -> void:
 
 func _btn(text: String, on: bool, cb: Callable, w: float = 0.0) -> Button:
 	var b := UiKit.button(text, w, on)
-	b.custom_minimum_size.y = 88
+	b.custom_minimum_size.y = UiKit.TAP
 	b.pressed.connect(func() -> void:
 		if locked() or _done:
 			return

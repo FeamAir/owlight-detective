@@ -37,7 +37,7 @@ func _setup_puzzle() -> void:
 	active = _first_open()
 	var cols := HBoxContainer.new()
 	# owner notes v3 6–10: the lists end above the step panel (they scroll), the fees have their own block
-	cols.anchor_left = 0.02; cols.anchor_right = 0.98; cols.anchor_top = 0.14; cols.anchor_bottom = 0.78
+	cols.anchor_left = 0.02; cols.anchor_right = 0.98; cols.anchor_top = 0.14; cols.anchor_bottom = 0.75
 	cols.add_theme_constant_override("separation", 16)
 	add_child(cols)
 	cols.add_child(_column(_book_entries(), 1.3))
@@ -51,7 +51,7 @@ func _setup_puzzle() -> void:
 	tariffs.add_child(prices)
 	tariffs.add_child(UiKit.label(Game.t("doc.postal.title"), UiKit.FONT_UI - 8, UiKit.LAMP))
 	var fees := _column(_fee_entries(), 1.0)
-	fees.custom_minimum_size.y = 4 * 52
+	fees.custom_minimum_size.y = 2 * UiKit.TAP + 4          # decision 92: rows of 96 px — two show, the rest scroll
 	tariffs.add_child(fees)
 	cols.add_child(tariffs)
 	var right := VBoxContainer.new()
@@ -62,7 +62,8 @@ func _setup_puzzle() -> void:
 	right.add_child(_margin)
 	cols.add_child(right)
 	var row := HBoxContainer.new()
-	row.anchor_left = 0.16; row.anchor_right = 0.79; row.anchor_top = 0.8; row.anchor_bottom = 0.97
+	# decision 92: the step buttons (two lines of text, 96 px at least) get the room between the lists and the bottom
+	row.anchor_left = 0.16; row.anchor_right = 0.79; row.anchor_top = 0.765; row.anchor_bottom = 0.97
 	row.add_theme_constant_override("separation", 12)
 	add_child(row)
 	var row_steps := LedgerLogic.steps(_v).duplicate()
@@ -73,7 +74,7 @@ func _setup_puzzle() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, UiKit.BIG_TAP)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
 		b.pressed.connect(choose_step.bind(c))
 		row.add_child(b)
 		_step_btns[c] = b
@@ -99,7 +100,7 @@ func _column(entries: Array, ratio: float) -> Control:
 			v.add_child(UiKit.label(DocumentView.money(str(e["text"])), UiKit.FONT_UI - 6, UiKit.FOG))
 			continue
 		var b := UiKit.button(DocumentView.money(str(e["text"])))
-		b.custom_minimum_size = Vector2(0, 48)
+		b.custom_minimum_size = Vector2(0, UiKit.TAP)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART     # the columns keep their share of the width
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 6)

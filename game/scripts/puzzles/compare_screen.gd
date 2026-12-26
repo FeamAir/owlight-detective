@@ -20,7 +20,8 @@ const INK_PEN := Color("#1d3a7a")
 const PRINT := Color("#9C4A3E")   # typographic red-brown of the form
 const PAPER := Color("#F1E8D2")
 const PENCIL := Color("#6b6b6b")
-const CHIP_H := 48.0
+const CHIP_H := 96.0               # decision 92: every button ≥ 96 × 96 (was 48)
+const ROW_X := 340.0               # decision 92: dates and tabs share the one row under the tape
 
 # vertical layout of the form (tape control coordinates; the tape is `_tape_h` high)
 const Y_HEAD := 6.0
@@ -96,17 +97,15 @@ func _build() -> void:
 	add_child(drum)
 	# --- day chips: jump to a date
 	var chips := HBoxContainer.new()
-	chips.anchor_left = 0.5; chips.anchor_right = 0.5
+	chips.offset_left = ROW_X
 	chips.offset_top = 12 + _tape_h; chips.offset_bottom = 12 + _tape_h + CHIP_H
-	chips.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	chips.alignment = BoxContainer.ALIGNMENT_CENTER
-	chips.add_theme_constant_override("separation", 10)
+	chips.add_theme_constant_override("separation", 6)
 	add_child(chips)
 	if bool(_v.get("date_jump", true)):
 		for d in CompareLogic.tape_days(_v):
 			var b := Button.new()
 			b.text = Game.t("pz.gate02.month", {"d": d})
-			b.custom_minimum_size = Vector2(130, CHIP_H)
+			b.custom_minimum_size = Vector2(96, CHIP_H)
 			b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
 			b.add_theme_stylebox_override("normal", _compact(UiKit.INK, UiKit.BRASS, 2))
 			b.add_theme_stylebox_override("hover", _compact(UiKit.INK, UiKit.LAMP, 3))
@@ -125,22 +124,25 @@ func _build() -> void:
 	line.anchor_right = 1.0; line.offset_top = top; line.offset_bottom = top + 3
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(line)
-	var tab_row := HBoxContainer.new()
-	tab_row.offset_left = 264; tab_row.offset_top = top + 8; tab_row.offset_right = 1150; tab_row.offset_bottom = top + 8 + 56
-	tab_row.add_theme_constant_override("separation", 10)
-	add_child(tab_row)
+	# the tabs go on in the row of the dates (one row of 96 px under the 60 % tape — decision 92)
+	var tab_row := chips
+	if not CompareLogic.tape_days(_v).is_empty() and bool(_v.get("date_jump", true)):
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(10, 0)
+		chips.add_child(gap)
 	for d in CompareLogic.docs(_v, _snap_v):
 		if d == "tape":
 			continue
 		var tb := Button.new()
 		tb.text = _tab_icon(d) + " " + _tab_title(d)
-		tb.custom_minimum_size = Vector2(240, 56)
-		tb.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
+		tb.custom_minimum_size = Vector2(160, CHIP_H)
+		tb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tb.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
 		tb.pressed.connect(_show_doc.bind(d))
 		tab_row.add_child(tb)
 		_tabs[d] = tb
 	var sc := TouchScroll.new()
-	sc.offset_left = 264; sc.offset_right = 1150; sc.offset_top = top + 70; sc.anchor_bottom = 1.0; sc.offset_bottom = -6
+	sc.offset_left = 264; sc.offset_right = 744; sc.offset_top = top + 8; sc.anchor_bottom = 1.0; sc.offset_bottom = -6
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(sc)
 	_rows = VBoxContainer.new()
@@ -148,20 +150,21 @@ func _build() -> void:
 	_rows.add_theme_constant_override("separation", 4)
 	sc.add_child(_rows)
 	_picked = UiKit.label("", UiKit.FONT_UI - 6, UiKit.FOG)
-	_picked.offset_left = 24; _picked.offset_right = 250; _picked.offset_top = top + 10; _picked.offset_bottom = top + 70
+	_picked.offset_left = 24; _picked.offset_right = 250; _picked.offset_top = top + 6; _picked.offset_bottom = top + 44
 	_picked.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_picked)
 	_concl_box = Button.new()
 	_concl_box.anchor_left = 1.0; _concl_box.anchor_right = 1.0
-	_concl_box.offset_left = -24 - 400; _concl_box.offset_right = -24; _concl_box.offset_top = top + 8
-	_concl_box.anchor_bottom = 1.0; _concl_box.offset_bottom = -24 - UiKit.BIG_TAP - 8
+	# decision 92: «Вывод» beside «Готово» (no room over it for 96 px under a 60 % tape)
+	_concl_box.offset_left = -24 - 320 - 16 - 330; _concl_box.offset_right = -24 - 320 - 16; _concl_box.offset_top = top + 8
+	_concl_box.anchor_bottom = 1.0; _concl_box.offset_bottom = -24
 	_concl_box.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_concl_box.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_concl_box.clip_text = true
 	_concl_box.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
 	_concl_box.pressed.connect(open_picker)
 	add_child(_concl_box)
-	_done_btn = add_action_button(Game.t("pz.done"), 400)
+	_done_btn = add_action_button(Game.t("pz.done"), 320)
 	_done_btn.pressed.connect(_check)
 	var docs := CompareLogic.docs(_v, _snap_v)
 	_show_doc("journal" if "journal" in docs else "notes")
@@ -173,7 +176,10 @@ func _ready() -> void:
 	super._ready()
 	# r5 (QA №7): «Сбросить» and «Уверенность» sit in the day-chip row under the tape, not on it; the card hangs
 	# from the very top (over the form header), so the rain and wind lines stay visible
-	var rb := add_reset_button(12.0 + _tape_h, CHIP_H, 200.0)
+	var rb := add_reset_button(12.0 + _tape_h, CHIP_H, 140.0)
+	# decision 92: «Сбросить» in the lower row, between the list and «Вывод» (the upper row holds dates and tabs)
+	rb.offset_left = -24 - 320 - 16 - 330 - 16 - 140; rb.offset_right = -24 - 320 - 16 - 330 - 16
+	rb.offset_top = 26.0 + _tape_h + CHIP_H; rb.offset_bottom = rb.offset_top + CHIP_H
 	rb.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)
 	for st in ["normal", "hover", "pressed", "disabled"]:
 		rb.add_theme_stylebox_override(st, _compact(UiKit.INK, UiKit.BRASS, 2))
@@ -274,7 +280,7 @@ func _show_doc(d: String) -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
-		b.custom_minimum_size.y = 46                 # r5 (QA №7): three rows fit without a cut
+		b.custom_minimum_size.y = UiKit.TAP          # decision 92 (was 46: three rows; now they scroll)
 		if bool(row["selectable"]):
 			b.pressed.connect(toggle.bind(id))
 			b.set_meta("sfx", "")            # toggle sounds itself (pen_mark)
@@ -286,7 +292,7 @@ func _show_doc(d: String) -> void:
 		h.add_child(b)
 		if sketches:
 			var sk := Control.new()
-			sk.custom_minimum_size = Vector2(120, 46)
+			sk.custom_minimum_size = Vector2(120, UiKit.TAP)
 			sk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			sk.draw.connect(_draw_sketch.bind(sk, id))
 			h.add_child(sk)
