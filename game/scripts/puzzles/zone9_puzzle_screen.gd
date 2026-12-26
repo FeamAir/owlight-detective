@@ -245,13 +245,20 @@ func _side_cubes() -> void:
 	var signs := Zone9Puzzles.nurs01_signs(_v, input["tops"])
 	var g := GridContainer.new()
 	g.columns = 2
-	g.add_theme_constant_override("h_separation", 18)
+	g.add_theme_constant_override("h_separation", 8)
 	g.add_theme_constant_override("v_separation", 6)
 	for i in cubes.size():
 		var idx: int = i
-		g.add_child(_row([_row_label("%d." % (i + 1), TXT - 4), _sign_icon(str(signs[i]), Vector2(56, 56)),
-			_btn("◀", false, func() -> void: turn_cube(idx, -1), 64),
-			_btn("▶", false, func() -> void: turn_cube(idx, 1), 64)]))
+		# decision 92: ◀ ▶ of 96 px — the cube's number goes over its sign (not beside it), so two rows fit across
+		var cell := VBoxContainer.new()
+		cell.add_theme_constant_override("separation", 0)
+		var num := UiKit.label("%d." % (i + 1), TXT - 8, UiKit.LAMP)
+		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cell.add_child(num)
+		cell.add_child(_sign_icon(str(signs[i]), Vector2(56, 56)))
+		g.add_child(_row([cell,
+			_btn("◀", false, func() -> void: turn_cube(idx, -1), UiKit.TAP),
+			_btn("▶", false, func() -> void: turn_cube(idx, 1), UiKit.TAP)]))
 	side.add_child(g)
 
 

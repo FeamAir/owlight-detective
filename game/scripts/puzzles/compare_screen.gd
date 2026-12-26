@@ -142,7 +142,10 @@ func _build() -> void:
 		tab_row.add_child(tb)
 		_tabs[d] = tb
 	var sc := TouchScroll.new()
-	sc.offset_left = 264; sc.offset_right = 744; sc.offset_top = top + 8; sc.anchor_bottom = 1.0; sc.offset_bottom = -6
+	sc.offset_left = 264; sc.offset_right = 744
+	# decision 92: the list starts under Clara's line strip (it stands over the bottom row, to -24 - BIG_TAP - 8, and
+	# takes the touch while a line plays) — not under it, else its top rows and its scroll bar cannot be grabbed
+	sc.anchor_top = 1.0; sc.offset_top = maxf(top + 8 - get_viewport_rect().size.y, -24 - UiKit.BIG_TAP - 8); sc.anchor_bottom = 1.0; sc.offset_bottom = -6
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(sc)
 	_rows = VBoxContainer.new()

@@ -295,6 +295,18 @@ func _build_table() -> void:
 			b.disabled = preset
 			b.name = "%s_%s" % [row, c]
 			table.add_child(b)
+	_fit_table()
+
+
+## Decision 92: rows of 96 px — the hard table (5 rows) is taller than the board. Then it starts higher, in the title
+## band, and the title moves right, over the side column (the line strip under the table stays free).
+func _fit_table() -> void:
+	var room := get_viewport_rect().size.y - board.offset_top + board.offset_bottom   # not board.size: not laid out yet
+	var over := table.get_combined_minimum_size().y - room
+	table.position.y = -minf(maxf(over, 0.0), board.offset_top - 24.0)
+	if over > 0.0:
+		title_label.anchor_left = 0.62; title_label.offset_left = 0
+		title_label.anchor_right = 1.0; title_label.offset_right = -24
 
 
 func _side_catalogue() -> void:
@@ -350,7 +362,7 @@ func _side_catalogue() -> void:
 ## The board of IDA-01 is the table (Controls, _build_table); behind it — the sheet of the notebook.
 func _draw_catalogue() -> void:
 	if table != null:
-		board.draw_rect(Rect2(Vector2(-8, -4), table.get_combined_minimum_size() + Vector2(16, 8)), Color(0.12, 0.1, 0.08, 0.85))
+		board.draw_rect(Rect2(table.position + Vector2(-8, -4), table.get_combined_minimum_size() + Vector2(16, 8)), Color(0.12, 0.1, 0.08, 0.85))
 
 
 ## The cabinet front 6 × 4 as a pictogram: the drawer [row, place] (1-based) filled.
