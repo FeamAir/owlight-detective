@@ -24,7 +24,7 @@ else:
 NODE = os.environ.get("NODE", "land")
 FLOOR = float(os.environ.get("FLOOR", {"mech": 16.8}.get(NODE, 0.85 - 3.0 - 2.2 - 3.0)))
 LANT = tuple(float(v) for v in os.environ.get("LANT", "0,0,0").split(","))
-REACH = float(os.environ.get("REACH", "5.0" if NODE == "mech" else "3.5"))
+REACH = float(os.environ.get("REACH", {"mech": "5.0", "quiet": "5.0"}.get(NODE, "3.5")))   # the chamber: candle + lantern
 SMOOTH = {"lime": 9, "wall": 9, "vault": 30, "floor": 5, "ceil": 30, "steps": 4, "bench": 3, "door": 3}
 GAMMA = {"wall": 1.35, "vault": 1.35, "floor": 1.4, "ceil": 1.4}
 WALLS = ("z12_land_walls", "z12_quiet_walls", "z12_mech_walls", "z12_partition", "z12_tambour")
@@ -44,8 +44,8 @@ def classify(g):
     # unnamed big meshes (the passage from П36, lintels, the shaft's sides): structure, if they look like the walls
     named = np.logical_or.reduce([g[k] for k in g if k.startswith("o_")] or [np.zeros_like(m)])
     bb = g["_blk"]; sat_ = (bb.max(-1) - bb.min(-1)) / np.maximum(bb.mean(-1), 1)
-    if walls.any():
-        sw = float(np.median(sat_[walls]))
+    if walls.any() and NODE == "land":                    # (the landing only: in the mechanism room the great
+        sw = float(np.median(sat_[walls]))               # dial's backing is such a mesh)
         for i in np.unique(g["mesh"][m & ~named]):
             mi = g["mesh"] == i
             if mi.sum() > 0.0015 * m.size and abs(float(np.median(sat_[mi])) - sw) < 0.15:
@@ -63,19 +63,26 @@ def classify(g):
     bench = o("z12_quiet_bench") & ~grey
     c = {"wall": wall & ~ppl, "vault": vault, "ceil": ceil, "floor": floor & ~ppl, "door": door, "steps": steps,
          "bench": bench}
-    nt = o("z12_quiet_notes")
-    if nt.any():                                          # QUIET-02: the charcoal notes are on a limewashed patch
-        P_ = g["xyz"][nt]; lo = np.nanmin(P_, 0) - 0.18; hi = np.nanmax(P_, 0) + 0.18
-        inb = np.all((g["xyz"] >= lo) & (g["xyz"] <= hi), -1)
-        c["lime"] = c["wall"] & inb; c["wall"] = c["wall"] & ~inb
-        c["char"] = nt
+    c["lime"] = np.zeros_like(m)
+    for k, mg in (("z12_quiet_notes", 0.18), ("z12_panel", 0.12)):
+        nt = o(k)                                         # QUIET-02's charcoal notes and MECH-03's dark panel: on a
+        if nt.any():                                      # patch of old limewash (on dark brick they would not read)
+            P_ = g["xyz"][nt]; lo = np.nanmin(P_, 0) - mg; hi = np.nanmax(P_, 0) + mg
+            inb = np.all((g["xyz"] >= lo) & (g["xyz"] <= hi), -1)
+            c["lime"] = c["lime"] | (c["wall"] & inb); c["wall"] = c["wall"] & ~inb
+    c["char"] = o("z12_quiet_notes")
+    c["bells"] = o("z12_bells")
     taken = np.logical_or.reduce(list(c.values()))
     c["obj"] = m & ~taken & ~ppl                          # everything else but people: the blockout, toned + grain
     return c
 
 
 def shade(name, X, Y, Z, N, r):
-    return np.ones_like(r) if name in ("obj", "char") else r
+    if name in ("obj", "char", "bells"):
+        return np.ones_like(r)
+    if name == "floor" and NODE == "mech":                # the grate's moon-shadow lattice on the boards: softer
+        return r ** 0.6
+    return r
 
 
 def wall_uv(X, Y, Z, N):
@@ -128,33 +135,36 @@ def _paint(name, X, Y, Z, N, B, hard):
         return pl * 1.15
     if name == "char":                                    # charcoal: neutral black-grey, the blockout's marks
         return np.repeat(B.mean(-1, keepdims=True), 3, -1) * 0.5
-    if name == "obj":
+    if name in ("obj", "bells"):
         return _obj(X, Y, Z, N, B)
     return B
 
 
-def _obj(X, Y, Z, N, B):
-    """The blockout's own picture (lit, every mark kept): its orange cast pulled toward old iron, wood or bronze by
-    hue, and the photographs' grain laid on it (a mild factor around 1)."""
+def _tone(B):
+    """The blockout's colour toned to the house: saturated yellow → old dull brass, saturated orange → a little
+    browner, the rest nearly as it is. Soft weights (a hard threshold left ragged patches on the pale great dial)."""
     lum = B.mean(-1, keepdims=True)
     sat = (B.max(-1, keepdims=True) - B.min(-1, keepdims=True)) / np.maximum(lum, 1)
-    warm = (B[..., 2:3] > B[..., 0:1] * 1.25)
+    bl = np.maximum(B[..., 0:1], 1.0)
+    w_s = M11.ss(0.55, 0.85, sat)
+    w_y = w_s * M11.ss(1.15, 1.45, B[..., 1:2] / bl) * M11.ss(1.1, 1.35, B[..., 2:3] / bl)
+    w_w = w_s * M11.ss(1.1, 1.35, B[..., 2:3] / bl) * (1 - w_y)
     g = 0.8 * B + 0.2 * lum
-    brass = (0.3 * B + 0.7 * lum) * np.array([0.42, 0.5, 0.56], np.float32)          # yellow → old dull brass
-    yel = warm & (sat > 0.6) & (B[..., 1:2] > B[..., 0:1] * 1.3)
-    g = np.where(yel, brass, np.where(warm & (sat > 0.6), g * np.array([0.95, 0.9, 0.82], np.float32), g * np.array([0.98, 0.98, 1.0], np.float32)))
+    brass = (0.3 * B + 0.7 * lum) * np.array([0.42, 0.5, 0.56], np.float32)
+    return g * (1 - w_y - w_w) * np.array([0.98, 0.98, 1.0], np.float32) + brass * w_y \
+        + g * np.array([0.95, 0.9, 0.82], np.float32) * w_w
+
+
+def _obj(X, Y, Z, N, B):
+    """The blockout's own picture (lit, every mark kept), toned (_tone), with the photographs' fine grain."""
     u, v = R._tri(X, Y, Z, N)
     t = M11.samp("iron", u * 2600, v * 2600, R._FP[0] * 2600)
-    gr = (t.mean(-1, keepdims=True) / max(float(M11.tex("iron")[1].mean()), 1.0)) ** 0.3
-    return g * np.clip(gr, 0.7, 1.3)
+    gr = (t.mean(-1, keepdims=True) / max(float(M11.tex("iron")[1].mean()), 1.0)) ** 0.15
+    return _tone(B) * np.clip(gr, 0.8, 1.2)
 
 
 def keep(B):
-    g = B.mean(2, keepdims=True)
-    lum = g; sat = (B.max(-1, keepdims=True) - B.min(-1, keepdims=True)) / np.maximum(lum, 1)
-    yel = (B[..., 2:3] > B[..., 0:1] * 1.25) & (sat > 0.6) & (B[..., 1:2] > B[..., 0:1] * 1.3)
-    brass = (0.3 * B + 0.7 * lum) * np.array([0.42, 0.5, 0.56], np.float32)
-    return np.where(yel, brass, (0.8 * B + 0.2 * g) * np.array([0.92, 0.92, 0.94], np.float32))
+    return _tone(B) * 0.94
 
 
 def finish(out, B, L, xyz, M):
@@ -165,7 +175,8 @@ def finish(out, B, L, xyz, M):
         lit = np.ones_like(d2)
     if NODE == "mech":                                    # the moon through the grated ceiling: the bells and the
         sky = ~np.isfinite(Y) | ((X == 0) & (Y == 0) & (Z == 0))          # sky above keep their light
-        lit = np.where(sky | (Y > FLOOR + 2.8), np.maximum(lit, 0.95), lit)
+        up_ = np.where(sky, 1.0, M11.ss(FLOOR + 2.4, FLOOR + 3.2, Y))
+        lit = lit * (1 - up_) + np.maximum(lit, 0.95) * up_
     if "obj" in M:                                        # puzzle objects: never darker than the blockout shows them
         lit = np.where(M["obj"], np.maximum(lit, 0.85), lit)
     out = out * lit[..., None]
@@ -174,4 +185,10 @@ def finish(out, B, L, xyz, M):
     o = o * 0.85 + o.mean(-1, keepdims=True) * 0.15
     o = o * 0.86 * float(os.environ.get("EXPO", "1"))
     o = 0.025 + 0.975 * o ** 1.12
+    if NODE == "mech":                                    # the moonlit sky and the bells against it: the blockout's
+        sky = ~np.isfinite(Y) | ((X == 0) & (Y == 0) & (Z == 0))          # own light and colour, a little duller
+        w = ((M["bells"] if "bells" in M else np.zeros_like(sky)) | (sky & ~np.logical_or.reduce(list(M.values()))))
+        w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 1.0)[..., None] * 0.9
+        k = (0.85 * B + 0.15 * B.mean(-1, keepdims=True)) / 255.0 * 0.92     # not keep(): bronze is not brass
+        o = o * (1 - w) + k * w
     return o * 255

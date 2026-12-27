@@ -1150,3 +1150,33 @@ zones:
     ref_commit: fa8dd83
     decor_frames: []
     accepted: []
+  zone12:
+    # Зона 12 (slice-12-spec 14.4, решение 93): башня — площадка, Тихая камера, комната механизма. Роспись без fal,
+    # в мировых координатах по геометрии каркаса (art_src/blockout_zone12.gd; z10/pano_paint.py + z12/room_tow.py),
+    # фотоматериалы зоны 11; предметы загадок — в рисунке каркаса с тоном (docs/art/zone12-paint-log.md, художник 2).
+    viewpoints: [VP-TOW-LANDING, VP-QUIET-1, VP-MECH-1]
+    touch: true
+    flat: true
+    objects:
+      - {id: z12_door, obj_id: z12_door}
+      - {id: z12_door_plate, obj_id: z12_door_plate}
+      - {id: z12_stair, obj_id: z12_stair}
+      - {id: z12_quiet_notes, obj_id: z12_quiet_notes}
+      - {id: z12_quiet_bowl, obj_id: z12_quiet_bowl}
+      - {id: z12_setdial, obj_id: z12_setdial}
+      - {id: z12_great_dial, obj_id: z12_great_dial}
+      - {id: z12_frame, obj_id: z12_frame}
+      - {id: z12_panel, obj_id: z12_panel}
+      - {id: z12_highlever, obj_id: z12_highlever}
+      - {id: z12_keys, obj_id: z12_keys}
+      - {id: z12_bells, obj_id: z12_bells}
+    # Каркас до росписи: панорамы зоны 12 из коммита 40131790.
+    ref_dir: builds/zone12-blockout/ref
+    ref_commit: 40131790
+    decor_frames: []
+    accepted:   # художник 2, 27.12 — на просмотр QA (места просмотрены глазами, листы builds/zone12-paint/)
+      - what: z12_bells
+        where: VP-MECH-1
+        why: "колокола видны сквозь решётку потолка под углом 73° вверх; сами колокола и небо — в цвете каркаса, контур сбивают стенки шахты колокольни (кирпич вместо светлой заливки каркаса)"
+      - {what: extra, where: VP-MECH-1, yaw: 186.9, pitch: -22.2, why: "механизм: кирпичная кладка под большим циферблатом — швы и тень рамы, архитектура"}
+      - {what: extra, where: VP-MECH-1, yaw: 183.7, pitch: -18.5, why: "механизм: кирпичная кладка под большим циферблатом — швы и тень рамы, архитектура"}
