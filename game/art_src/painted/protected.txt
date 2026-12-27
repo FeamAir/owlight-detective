@@ -36,20 +36,8 @@ assets/cu/*.jpg*
 # zone 11 blockout outputs, NOT painted yet (slice-11 v0.2) — art_src/blockout_zone11.gd; same rule as zone 5.
 # pan_pass_1, pan_pass_2 and the 21 zone 11 close-ups are painted (2026-12-25, docs/art/zone11-paint-log.md, artist 2).
 # zone 12 blockout outputs, NOT painted yet (slice-12 v0.2) — art_src/blockout_zone12.gd; same rule as zone 5.
-!assets/pano/pan_tow_landing.jpg*
-!assets/pano/pan_quiet_1.jpg*
-!assets/pano/pan_mech_1.jpg*
-!assets/cu/cu_quiet_door.jpg*
-!assets/cu/cu_quiet_door_open.jpg*
-!assets/cu/cu_quiet_wall.jpg*
-!assets/cu/cu_quiet_bowl.jpg*
-!assets/cu/cu_mech_frame.jpg*
-!assets/cu/cu_mech_highlever.jpg*
-!assets/cu/cu_mech_setdial.jpg*
-!assets/cu/cu_mech_setdial_back.jpg*
-!assets/cu/cu_mech_panel.jpg*
-!assets/cu/cu_mech_keys.jpg*
-!assets/cu/cu_tow_grate_p39.jpg*
+# pan_tow_landing, pan_quiet_1, pan_mech_1 and the 11 zone 12 close-ups are painted (2026-12-27,
+# docs/art/zone12-paint-log.md, artist 2); cu_tower_tambour is zone 13's and stays here.
 !assets/cu/cu_tower_tambour.jpg*
 # zone 13 blockout outputs, NOT painted yet (slice-13 v0.4) — art_src/blockout_zone13.gd; same rule as zone 5.
 !assets/pano/pan_obs_1.jpg*
