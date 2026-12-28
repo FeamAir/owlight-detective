@@ -194,6 +194,8 @@ strings:
   pz.study04.open:        { ru: "Открыть", en: "Open" }
   pz.jul01.open:          { ru: "Открыть", en: "Open" }
   pz.bil02.check:         { ru: "Проверить", en: "Check" }
+  pz.title.PZ-BIL-02: { ru: "Стойка для киёв", en: "The cue rack" }
+  pz.title.PZ-JUL-02: { ru: "Детский металлофон", en: "The toy glockenspiel" }
   pz.lib02.done:          { ru: "Знаки записаны", en: "Signs noted" }
   sfx.supper_bell:        { ru: "[колокольчик к ужину]", en: "[the supper bell]" }
   map.floor2:             { ru: "Второй этаж", en: "Upper floor" }
