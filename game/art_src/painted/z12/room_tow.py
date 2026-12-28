@@ -22,13 +22,13 @@ else:
     os.environ["NODE"] = _n
 
 NODE = os.environ.get("NODE", "land")
-FLOOR = float(os.environ.get("FLOOR", {"mech": 16.8}.get(NODE, 0.85 - 3.0 - 2.2 - 3.0)))
+FLOOR = float(os.environ.get("FLOOR", {"mech": 16.8, "obs": 24.6}.get(NODE, 0.85 - 3.0 - 2.2 - 3.0)))
 LANT = tuple(float(v) for v in os.environ.get("LANT", "0,0,0").split(","))
-REACH = float(os.environ.get("REACH", {"mech": "5.0", "quiet": "5.0"}.get(NODE, "3.5")))   # the chamber: candle + lantern
+REACH = float(os.environ.get("REACH", {"mech": "5.0", "quiet": "5.0", "obs": "5.0"}.get(NODE, "3.5")))   # the chamber: candle + lantern
 SMOOTH = {"lime": 9, "wall": 9, "vault": 30, "floor": 5, "ceil": 30, "steps": 4, "bench": 3, "door": 3}
 GAMMA = {"wall": 1.35, "vault": 1.35, "floor": 1.4, "ceil": 1.4}
-WALLS = ("z12_land_walls", "z12_quiet_walls", "z12_mech_walls", "z12_partition", "z12_tambour")
-FLOORS = ("z12_land_floor", "z12_quiet_floor", "z12_mech_floor")
+WALLS = ("z12_land_walls", "z12_quiet_walls", "z12_mech_walls", "z12_partition", "z12_tambour", "z13_roof")
+FLOORS = ("z12_land_floor", "z12_quiet_floor", "z12_mech_floor", "z13_floor")
 PEOPLE = ("fig", "tarn", "people")
 
 
@@ -70,6 +70,17 @@ def classify(g):
             P_ = g["xyz"][nt]; lo = np.nanmin(P_, 0) - mg; hi = np.nanmax(P_, 0) + mg
             inb = np.all((g["xyz"] >= lo) & (g["xyz"] <= hi), -1)
             c["lime"] = c["lime"] | (c["wall"] & inb); c["wall"] = c["wall"] & ~inb
+    if NODE == "obs":                                     # zone 13: the glazed slits and oculi — moonlit glass, kept
+        gl = g["glass"].astype(bool) if "glass" in g else np.zeros_like(m)
+        lb = g["_blk"].mean(-1)                           # (the pass marks no glass: the slits and oculi are the
+        for i in np.unique(g["mesh"][o("z13_roof")]):     # roof's bright meshes)
+            mi = g["mesh"] == i
+            if np.median(lb[mi]) > 170:
+                gl = gl | mi
+        for k in list(c):
+            c[k] = c[k] & ~gl
+        c["glass"] = gl & m
+        c["screen"] = o("z13_table") & (ny > 0.8)          # the camera obscura's white table: dark in the base (4.5)
     c["char"] = o("z12_quiet_notes")
     c["bells"] = o("z12_bells")
     taken = np.logical_or.reduce(list(c.values()))
@@ -78,7 +89,7 @@ def classify(g):
 
 
 def shade(name, X, Y, Z, N, r):
-    if name in ("obj", "char", "bells"):
+    if name in ("obj", "char", "bells", "glass", "screen"):
         return np.ones_like(r)
     if name == "floor" and NODE == "mech":                # the grate's moon-shadow lattice on the boards: softer
         return r ** 0.6
@@ -104,6 +115,10 @@ def paint(name, X, Y, Z, N, B, hard):
 
 def _paint(name, X, Y, Z, N, B, hard):
     fp = R._FP[0]
+    if NODE == "obs" and name in ("wall", "vault", "ceil"):   # zone 13: the hip roof from inside — old pine boards
+        u, v = wall_uv(X, Y, Z, N)                        # down the slope, dark with age, a little lighter by the oculi
+        a_ = M11.oak(u, Y + 0.3 * (X + Z), fp, (26, 38, 54), 0.18, 51)
+        return a_ * (0.85 + 0.15 * T.fbm(X, Z, 0.4, 3, 52))[..., None]
     if name == "wall":
         return _brick(X, Y, Z, N)
     if name in ("vault", "ceil"):
@@ -111,7 +126,7 @@ def _paint(name, X, Y, Z, N, B, hard):
         h = Y - FLOOR if name == "vault" else np.full_like(Y, 2.2)
         return M11.plaster(u, v, np.maximum(h, 1.6), fp, soot=0.4 if NODE == "mech" else 0.85, fall=0.1)
     if name == "floor":
-        if NODE == "mech":                                # worn oak boards, dust in the joints
+        if NODE in ("mech", "obs"):                       # worn oak boards, dust in the joints
             wear = M11.ss(-0.1, 0.5, T.fbm(X, Z, 0.15, 3, 13))
             return M11.oak(Z, X, fp, (34, 48, 66), 0.16, 41, wear) * 0.9
         f = T.flags(X, Z, (70, 78, 86), (52, 57, 62))
@@ -133,6 +148,10 @@ def _paint(name, X, Y, Z, N, B, hard):
         u, v = wall_uv(X, Y, Z, N)
         pl = M11.plaster(u, v, np.full_like(Y, 1.2), fp, soot=0.0, fall=0.04)
         return pl * 1.15
+    if name == "glass":                                   # moonlight through old glass: cool, not blown
+        return (0.6 * B + 0.4 * B.mean(-1, keepdims=True)) * np.array([1.0, 0.92, 0.8], np.float32) * 0.8
+    if name == "screen":                                  # the plaster-white table top in the dark: a dim grey
+        return _tone(B) * 0.45
     if name == "char":                                    # charcoal: neutral black-grey, the blockout's marks
         return np.repeat(B.mean(-1, keepdims=True), 3, -1) * 0.5
     if name in ("obj", "bells"):
@@ -150,7 +169,7 @@ def _tone(B):
     w_y = w_s * M11.ss(1.15, 1.45, B[..., 1:2] / bl) * M11.ss(1.1, 1.35, B[..., 2:3] / bl)
     w_w = w_s * M11.ss(1.1, 1.35, B[..., 2:3] / bl) * (1 - w_y)
     g = 0.8 * B + 0.2 * lum
-    brass = (0.3 * B + 0.7 * lum) * np.array([0.42, 0.5, 0.56], np.float32)
+    brass = (0.3 * B + 0.7 * lum) * np.array([0.42, 0.5, 0.56] if NODE != "obs" else [0.32, 0.52, 0.68], np.float32)
     return g * (1 - w_y - w_w) * np.array([0.98, 0.98, 1.0], np.float32) + brass * w_y \
         + g * np.array([0.95, 0.9, 0.82], np.float32) * w_w
 
@@ -183,8 +202,11 @@ def finish(out, B, L, xyz, M):
     o = out / 255.0
     o = o * np.array([0.74, 0.92, 1.05])                  # zone 11's grade: browner, less orange
     o = o * 0.85 + o.mean(-1, keepdims=True) * 0.15
-    o = o * 0.86 * float(os.environ.get("EXPO", "1"))
+    o = o * 0.86 * float(os.environ.get("EXPO", "1.45" if NODE == "obs" else "1"))
     o = 0.025 + 0.975 * o ** 1.12
+    if NODE == "obs":                                     # zone 13: no white blown patch at the apex (QA r3) —
+        hi = np.maximum(o - 0.55, 0)                      # highlights rolled off
+        o = np.minimum(o, 0.55 + hi / (1 + 2.5 * hi))
     if NODE == "mech":                                    # the moonlit sky and the bells against it: the blockout's
         sky = ~np.isfinite(Y) | ((X == 0) & (Y == 0) & (Z == 0))          # own light and colour, a little duller
         w = ((M["bells"] if "bells" in M else np.zeros_like(sky)) | (sky & ~np.logical_or.reduce(list(M.values()))))
