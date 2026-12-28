@@ -27,6 +27,8 @@ func _clear_bar() -> void:
 		return
 	var w := size.x - vb.size.x - 4.0
 	for c in get_children():
+		if c is MarginContainer and (c as MarginContainer).get_theme_constant("margin_right") >= vb.size.x:
+			continue                       # the column keeps its own strip for the bar already (zones 5–13, KIT-02)
 		if c is Control and not (c is ScrollBar) and (c as Control).size.x > w:
 			var cc := c as Control
 			cc.size.x = maxf(w, cc.get_combined_minimum_size().x)

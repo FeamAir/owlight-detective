@@ -736,14 +736,25 @@ func _side_safe_rings() -> void:
 		_btn("−10", false, func() -> void: _ring_step(_ring_sel, -10), 96)]
 	for b: Button in tabs + turns:             # QA zone 8–9 paint r2: every button of the safe at least 96 × 96 px
 		b.custom_minimum_size = Vector2(maxf(b.custom_minimum_size.x, UiKit.TAP), maxf(b.custom_minimum_size.y, UiKit.TAP))
-	# EN pass r1: six ring tabs of 96 px do not fit one row of the column — they wrap to a second row
-	var tab_flow := HFlowContainer.new()
-	tab_flow.add_theme_constant_override("h_separation", 6)
-	tab_flow.add_theme_constant_override("v_separation", 6)
+	# EN pass r1: six ring tabs of 96 px do not fit one row of the column (they ran past the screen's edge) — the tabs
+	# three to a row and the turns two to a row, side by side: two rows in all, the schedule still above the bottom row
+	var block := HBoxContainer.new()
+	block.add_theme_constant_override("separation", 12)
+	var tg := GridContainer.new()
+	tg.columns = 3
+	tg.add_theme_constant_override("h_separation", 4)
+	tg.add_theme_constant_override("v_separation", 6)
 	for b: Button in tabs:
-		tab_flow.add_child(b)
-	side.add_child(tab_flow)
-	side.add_child(_row([_row_label("%d." % (_ring_sel + 1))] + turns))
+		tg.add_child(b)
+	block.add_child(tg)
+	var ug := GridContainer.new()
+	ug.columns = 2
+	ug.add_theme_constant_override("h_separation", 4)
+	ug.add_theme_constant_override("v_separation", 6)
+	for b: Button in turns:
+		ug.add_child(b)
+	block.add_child(ug)
+	side.add_child(block)
 	# the schedule on a dark card of its own, in this free column under the turns (QA zone 8–9 paint r2 Н-r2-2)
 	var card := PanelContainer.new()
 	card.name = "ScheduleCard"
