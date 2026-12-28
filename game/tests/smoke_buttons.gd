@@ -24,6 +24,9 @@ var _g: Node
 var _fail: Array = []
 var shots_dir := ""
 var levels: Array = ["easy", "normal", "hard"]
+var langs: Array = ["ru", "en"]
+var _lang := "ru"
+var _cyr := RegEx.create_from_string("[А-Яа-яЁё]")
 var only: Array = []
 var _opened := 0
 
@@ -32,6 +35,8 @@ func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			shots_dir = a.substr(8)
+		elif a.begins_with("--langs="):
+			langs = Array(a.substr(8).split(",", false))
 		elif a.begins_with("--levels="):
 			levels = Array(a.substr(9).split(",", false))
 		elif a.begins_with("--only="):
@@ -73,15 +78,21 @@ func _run() -> void:
 	root.add_child(main)
 	await _frames(5)
 	var ids := _screens()
-	for lvl in levels:
-		_g.delete_save()
-		_g.new_game_at(str(lvl), {"id": "after_intro"})
-		var ex: Node = main._explore(false)
-		await _frames(5)
-		for pz in ids:
-			await _check(ex, str(lvl), pz)
+	for lg in langs:
+		_lang = str(lg)
+		_g.settings["lang"] = _lang
+		for lvl in levels:
+			_g.delete_save()
+			_g.new_game_at(str(lvl), {"id": "after_intro"})
+			var ex: Node = main._explore(false)
+			await _frames(5)
+			for pz in ids:
+				await _check(ex, str(lvl), pz)
+			await _close_all(ex)           # the last screen must not live on into the next level
 	_g.delete_save()
-	_expect(_opened >= ids.size() * levels.size() * 0.9, "screens opened: %d of %d" % [_opened, ids.size() * levels.size()])
+	_g.settings["lang"] = "ru"
+	var want := ids.size() * levels.size() * langs.size()
+	_expect(_opened >= want * 0.9, "screens opened: %d of %d" % [_opened, want])
 	print("SMOKE BUTTONS: %s (%d screens, %d problems)" % ["OK" if _fail.is_empty() else "FAILED", _opened, _fail.size()])
 	quit(0 if _fail.is_empty() else 1)
 
@@ -127,7 +138,7 @@ func _check(ex: Node, lvl: String, pz: String) -> void:
 
 
 func _measure(scr: Node, lvl: String, pz: String, tag: String) -> void:
-	var where := "%s %s%s" % [lvl, pz, tag]
+	var where := "%s %s %s%s" % [_lang, lvl, pz, tag]
 	var vr := Rect2(Vector2.ZERO, Vector2(root.size))
 	var seen: Array = []
 	var top: Node = scr
@@ -156,6 +167,7 @@ func _measure(scr: Node, lvl: String, pz: String, tag: String) -> void:
 			if gr.grow(-1.0).intersects(og.grow(-1.0)) and not (o[0] as Node).is_ancestor_of(c) and not c.is_ancestor_of(o[0]):
 				_expect(false, "%s: «%s» lies over «%s»" % [where, name, o[2]])
 		seen.append([c, gr, name])
+	_texts(top, where, vr)
 	for sc in scr.find_children("*", "ScrollContainer", true, false):
 		var s := sc as ScrollContainer
 		if s.is_visible_in_tree() and s.get_child_count() > 0 and s.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
@@ -164,7 +176,146 @@ func _measure(scr: Node, lvl: String, pz: String, tag: String) -> void:
 				print("note: %s — the column scrolls (%d > %d)" % [where, ch, s.size.y])
 	if shots_dir != "" and DisplayServer.get_name() != "headless":   # headless never draws a frame
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png("%s/btn_%s_%s%s.png" % [shots_dir, lvl, pz, tag])
+		root.get_texture().get_image().save_png("%s/btn_%s_%s_%s%s.png" % [shots_dir, _lang, lvl, pz, tag])
+
+
+## The EN pass r1 (EN-2…EN-9): every text of the screen read whole, on RU and EN —
+##  • a scroll column whole inside the screen (its rows scroll, the column itself does not leave the screen);
+##  • the text of a button or a label not cut — no «…», no clipped line, not taller than its box;
+##  • text not under a scroll bar;  • no Cyrillic in the EN screen.
+func _texts(top: Node, where: String, vr: Rect2) -> void:
+	for sc in top.find_children("*", "ScrollContainer", true, false):
+		var s := sc as ScrollContainer
+		if s.is_visible_in_tree() and not vr.grow(1.0).encloses(s.get_global_rect()):
+			_expect(false, "%s: a column out of the screen %s — widest: %s" % [where, s.get_global_rect(), _widest(s, vr.end.x - s.get_global_rect().position.x)])
+	for n in top.find_children("*", "Control", true, false):
+		var c := n as Control
+		if not c.is_visible_in_tree() or c.get_global_rect().size.x < 2.0 or c.get_global_rect().size.y < 2.0 or _alpha(c) < 0.05:
+			continue
+		if c.get_viewport() != root:
+			continue                       # drawn into a texture (STUDY-03's mirror), not laid out on the screen
+		var gt := c.get_global_transform()
+		if not gt.x.is_equal_approx(Vector2.RIGHT) or not gt.y.is_equal_approx(Vector2.DOWN):
+			continue                       # a mirrored or turned text (STUDY-03's note in the mirror) is drawn so on purpose
+		var txt := ""
+		if c is Button:
+			txt = (c as Button).text
+		elif c is Label:
+			txt = (c as Label).text
+		elif c is RichTextLabel:
+			txt = (c as RichTextLabel).get_parsed_text()
+		elif c is LineEdit:
+			txt = (c as LineEdit).text
+		if txt.strip_edges() == "":
+			continue
+		var name := txt.left(40).replace("\n", " ")
+		if _lang == "en":
+			_expect(_cyr.search(txt) == null, "%s: Cyrillic in EN «%s»" % [where, name])
+		var clip := _clip_any(c, top)
+		var gr := c.get_global_rect()
+		if clip.has_area():
+			if not gr.intersects(clip):
+				continue                   # scrolled out of sight, or outside a clipping frame (STUDY-03's lens)
+		elif not vr.grow(1.0).encloses(gr):
+			_expect(false, "%s: «%s» out of the screen %s" % [where, name, gr])
+		var cut := _cut(c, txt)
+		if cut != "":
+			_expect(false, "%s: «%s» cut — %s" % [where, name, cut])
+		var bar := _bar_rect(c, top)
+		if bar.has_area() and c is Label or (bar.has_area() and c is Button):
+			_expect(gr.end.x <= bar.position.x + 1.0, "%s: «%s» runs under the scroll bar (%d > %d)" % [where, name, gr.end.x, bar.position.x])
+
+
+## The deepest controls inside n wider than room — what pushes a column out of the screen.
+func _widest(n: Node, room: float) -> String:
+	var out: Array = []
+	for c in n.find_children("*", "Control", true, false):
+		var cc := c as Control
+		if cc.is_visible_in_tree() and cc.get_combined_minimum_size().x > room + 1.0:
+			var deeper := false
+			for k in cc.get_children():
+				if k is Control and (k as Control).get_combined_minimum_size().x > room + 1.0:
+					deeper = true
+			if not deeper:
+				out.append("%s %s «%s» min %d" % [cc.get_class(), cc.name, (cc.text.left(30) if "text" in cc else ""), cc.get_combined_minimum_size().x])
+	if out.is_empty():
+		for c in n.get_children():
+			if c is Control and not (c is ScrollBar):
+				var row: Array = []
+				for k in c.get_children():
+					if k is Control:
+						row.append("%s %d" % [k.get_class(), (k as Control).get_combined_minimum_size().x])
+				out.append("rows: " + ", ".join(row.slice(0, 6)))
+	return "; ".join(out.slice(0, 4))
+
+
+func _alpha(c: Control) -> float:
+	var a := 1.0
+	var n: Node = c
+	while n is CanvasItem:
+		a *= (n as CanvasItem).modulate.a * ((n as CanvasItem).self_modulate.a if n == c else 1.0)
+		n = n.get_parent()
+	return a
+
+
+## Why the text of c does not show whole ("" — it does).
+func _cut(c: Control, txt: String) -> String:
+	var f: Font = c.get_theme_font("normal_font" if c is RichTextLabel else "font")
+	var fs: int = c.get_theme_font_size("normal_font_size" if c is RichTextLabel else "font_size")
+	if f == null:
+		return ""
+	if c is Label:
+		var l := c as Label
+		if l.autowrap_mode == TextServer.AUTOWRAP_OFF:
+			var w := 0.0
+			for line in txt.split("\n"):
+				w = maxf(w, f.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+			if (l.clip_text or l.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING) and w > l.size.x + 2.0:
+				return "one line of %d px in %d" % [w, l.size.x]
+		elif l.get_visible_line_count() < l.get_line_count():
+			return "%d of %d lines shown" % [l.get_visible_line_count(), l.get_line_count()]
+		return ""
+	if c is Button:
+		var b := c as Button
+		var sb := b.get_theme_stylebox("normal")
+		var mx := (sb.get_margin(SIDE_LEFT) + sb.get_margin(SIDE_RIGHT)) if sb else 0.0
+		var my := (sb.get_margin(SIDE_TOP) + sb.get_margin(SIDE_BOTTOM)) if sb else 0.0
+		var iw := 0.0
+		if b.icon != null:
+			iw = b.icon.get_width() + float(b.get_theme_constant("h_separation"))
+		var w := b.size.x - mx - iw
+		if b.autowrap_mode == TextServer.AUTOWRAP_OFF:
+			var tw := 0.0
+			for line in txt.split("\n"):
+				tw = maxf(tw, f.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+			if tw > w + 2.0:
+				return "one line of %d px in %d" % [tw, w]
+		else:
+			var th := f.get_multiline_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, w, fs).y
+			if th > b.size.y - my + 2.0:
+				return "%d px of text in %d" % [th, b.size.y - my]
+	return ""
+
+
+## The rect of the nearest scroll column or clipping frame around c; none — empty.
+func _clip_any(c: Control, top: Node) -> Rect2:
+	var p := c.get_parent()
+	while p != null and p != top:
+		if p is ScrollContainer or (p is Control and (p as Control).clip_contents):
+			return (p as Control).get_global_rect()
+		p = p.get_parent()
+	return Rect2()
+
+
+## The rect of the vertical scroll bar of the nearest scroll column around c, when it shows; none — empty.
+func _bar_rect(c: Control, top: Node) -> Rect2:
+	var p := c.get_parent()
+	while p != null and p != top:
+		if p is ScrollContainer:
+			var bar := (p as ScrollContainer).get_v_scroll_bar()
+			return bar.get_global_rect() if bar.visible else Rect2()
+		p = p.get_parent()
+	return Rect2()
 
 
 ## A sheet over the screen (GATE-02's weather log): every entry whole — its text not taller than its button — no

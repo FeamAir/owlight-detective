@@ -84,7 +84,7 @@ static func seating(ci: CanvasItem, v: Dictionary, r: Rect2, names: Dictionary =
 		var p := r.position + Vector2(r.size.x * at.x, r.size.y * at.y)
 		if at.y >= 1.0:
 			ci.draw_rect(Rect2(p - Vector2(40, 8), Vector2(80, 8)), WOOD)
-			ci.draw_string(font, p + Vector2(-60, -12), Game.t(str(d[0])), HORIZONTAL_ALIGNMENT_CENTER, 120, 14, INK)
+			ci.draw_string(font, p + Vector2(-100, -12), Game.t(str(d[0])), HORIZONTAL_ALIGNMENT_CENTER, 200, 14, INK)   # EN-11: «to the billiard room» whole
 		else:
 			ci.draw_rect(Rect2(p - Vector2(8, 40), Vector2(8, 80)), WOOD)
 			# above the door, against the wall — clear of the table's end on the small snapshot (QA r1 С-2)

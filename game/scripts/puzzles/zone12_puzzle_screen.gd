@@ -54,9 +54,8 @@ func _sbtn(text: String, on: bool, cb: Callable, w: float = 0.0) -> Button:
 
 ## A grid cell of a fixed width: the text a little smaller and never wider than the cell (four in the column's row).
 func _cell_btn(b: Button) -> Button:
-	b.add_theme_font_size_override("font_size", TXT - 6)
-	b.clip_text = true
-	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.add_theme_font_size_override("font_size", TXT - 9)
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD   # EN-6: «Pendulum 0» was cut to «Pendulu…» — two lines instead
 	return b
 
 
@@ -588,8 +587,8 @@ func _side_mech_panel() -> void:
 			lab = "%s %s" % [_sign_name(ss), ACT_SIGN.get(str(p["levers"][ss]), "") if int(st[ss]) == 1 else "·"]
 		else:
 			lab = "%s %d" % [_sign_name(ss), int(st[ss])]
-		row.append(_cell_btn(_sbtn(lab, false, func() -> void: move_control(ss), 186)))
-	row.append(_cell_btn(_sbtn(Game.t("pz.mech03.reset"), false, reset_panel, 186)))   # in the grid: two rows on hard
+		row.append(_cell_btn(_sbtn(lab, false, func() -> void: move_control(ss), 168)))
+	row.append(_cell_btn(_sbtn(Game.t("pz.mech03.reset"), false, reset_panel, 168)))   # EN pass r1: four of 186 went past the column   # in the grid: two rows on hard
 	_grid(row, 4)
 
 

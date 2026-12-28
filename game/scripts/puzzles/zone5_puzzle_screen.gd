@@ -984,14 +984,16 @@ func _side_memorial() -> void:
 					input[key] = str(input["zoom"])
 					_save_progress(), 0)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART    # EN pass r1: the EN questions pushed the column off screen
 		b.disabled = zoom == "" and not _done
 		row.append(b)
 	side.add_child(_row(row))
 	var mt := UiKit.label(Game.t("mark.title"), TXT - 6, UiKit.FOG)
-	mt.autowrap_mode = TextServer.AUTOWRAP_OFF
-	side.add_child(_row([_row_label(Game.t("pz.chap04.step3")), mt]))
+	side.add_child(UiKit.label(Game.t("pz.chap04.step3"), TXT - 4, UiKit.LAMP))    # EN pass r1: wrapped, not past the edge
+	side.add_child(mt)
 	var opts := Zone5Puzzles.chap04_options(_v)
-	side.add_child(_sign_grid(opts, 4 if opts.size() <= 4 else 8, func(m: String) -> bool: return str(input["mark"]) == m,
+	# EN pass r1: eight marks of 96 px do not fit one row of the column — two rows of four
+	side.add_child(_sign_grid(opts, 4, func(m: String) -> bool: return str(input["mark"]) == m,
 		func(m: String) -> void:
 			input["mark"] = m
 			_save_progress(), Vector2(60, 72) if opts.size() > 4 else Vector2(120, 88)))

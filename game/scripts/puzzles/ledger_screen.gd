@@ -37,7 +37,7 @@ func _setup_puzzle() -> void:
 	active = _first_open()
 	var cols := HBoxContainer.new()
 	# owner notes v3 6–10: the lists end above the step panel (they scroll), the fees have their own block
-	cols.anchor_left = 0.02; cols.anchor_right = 0.98; cols.anchor_top = 0.14; cols.anchor_bottom = 0.75
+	cols.anchor_left = 0.02; cols.anchor_right = 0.98; cols.anchor_top = 0.14; cols.anchor_bottom = 0.69   # EN-4: the step row below gets its room
 	cols.add_theme_constant_override("separation", 16)
 	add_child(cols)
 	cols.add_child(_column(_book_entries(), 1.3))
@@ -49,7 +49,11 @@ func _setup_puzzle() -> void:
 	var prices := _column(_price_entries(), 1.0)
 	prices.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tariffs.add_child(prices)
-	tariffs.add_child(UiKit.label(Game.t("doc.postal.title"), UiKit.FONT_UI - 8, UiKit.LAMP))
+	# EN-4: the fees' title apart from the price list above it (it read as lying on the list's last row)
+	var postal := UiKit.label(Game.t("doc.postal.title"), UiKit.FONT_UI - 8, UiKit.LAMP)
+	postal.custom_minimum_size.y = 40
+	postal.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	tariffs.add_child(postal)
 	var fees := _column(_fee_entries(), 1.0)
 	fees.custom_minimum_size.y = 2 * UiKit.TAP + 4          # decision 92: rows of 96 px — two show, the rest scroll
 	tariffs.add_child(fees)
@@ -63,7 +67,7 @@ func _setup_puzzle() -> void:
 	cols.add_child(right)
 	var row := HBoxContainer.new()
 	# decision 92: the step buttons (two lines of text, 96 px at least) get the room between the lists and the bottom
-	row.anchor_left = 0.16; row.anchor_right = 0.79; row.anchor_top = 0.765; row.anchor_bottom = 0.97
+	row.anchor_left = 0.16; row.anchor_right = 0.79; row.anchor_top = 0.705; row.anchor_bottom = 0.97
 	row.add_theme_constant_override("separation", 12)
 	add_child(row)
 	var row_steps := LedgerLogic.steps(_v).duplicate()
@@ -74,7 +78,7 @@ func _setup_puzzle() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.custom_minimum_size = Vector2(0, UiKit.BIG_TAP)
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
+		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 8)    # EN-4: four lines of EN read whole
 		b.pressed.connect(choose_step.bind(c))
 		row.add_child(b)
 		_step_btns[c] = b

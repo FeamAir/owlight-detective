@@ -147,7 +147,7 @@ func _fresh() -> Dictionary:
 func _stepper(text: String, key: String, lo: int, hi: int, big: int = 0, getter: Callable = Callable(), setter: Callable = Callable()) -> Control:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
-	var inline := text != "" and text.length() <= 9
+	var inline := text != "" and text.length() <= 9 and big == 0   # EN-3: with « » the label goes above (the row fits the column)
 	if inline:
 		var l := UiKit.label(text, UiKit.FONT_UI - 6, UiKit.IVORY)
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -863,9 +863,9 @@ func _refresh_portraits() -> void:
 	for id in Zone3Puzzles.gal01_tray(_v):
 		if placed.values().has(id):
 			continue
-		var b := UiKit.button(_plaque_text(id), 280)
+		var b := UiKit.button(_plaque_text(id), 256)
 		b.add_theme_font_size_override("font_size", UiKit.FONT_UI - 10)
-		b.custom_minimum_size = Vector2(280, UiKit.TAP)
+		b.custom_minimum_size = Vector2(256, UiKit.TAP)      # EN pass r1: two of 280 went under the scroll bar
 		b.toggle_mode = true
 		b.button_pressed = _selected == id
 		b.pressed.connect(func() -> void:

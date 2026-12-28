@@ -16,6 +16,20 @@ func _ready() -> void:
 	get_h_scroll_bar().custom_minimum_size.y = bar
 	_pass_tree(self)
 	get_tree().node_added.connect(_on_node_added)
+	sort_children.connect(_clear_bar)
+
+
+## EN pass r1 (EN-9 …): the bar is wider (BAR) than the room the container keeps for it — the content ran under it
+## (the ends of texts and buttons under the grabber). After each layout the content stops short of the bar.
+func _clear_bar() -> void:
+	var vb := get_v_scroll_bar()
+	if not vb.visible:
+		return
+	var w := size.x - vb.size.x - 4.0
+	for c in get_children():
+		if c is Control and not (c is ScrollBar) and (c as Control).size.x > w:
+			var cc := c as Control
+			cc.size.x = maxf(w, cc.get_combined_minimum_size().x)
 
 
 func _exit_tree() -> void:

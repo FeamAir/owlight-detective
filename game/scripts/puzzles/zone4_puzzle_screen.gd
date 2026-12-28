@@ -594,7 +594,7 @@ func _side_balance_lock() -> void:
 			where = "left"
 		elif Array(input["right"]).has(w):
 			where = "right"
-		var lbl := "%s г · %s" % [str(int(w)), Game.t("pz.doc02." + where)]
+		var lbl := "%s · %s" % [Game.t("unit.grams", {"n": int(w)}), Game.t("pz.doc02." + where)]   # EN-1
 		side.add_child(_btn(lbl, where != "box", func() -> void: _cycle_weight(w), 0))
 
 

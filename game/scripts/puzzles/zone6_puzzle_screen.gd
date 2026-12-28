@@ -521,26 +521,44 @@ func _draw_letters() -> void:
 
 # ============================================================ WORK-05 «Шкаф чертежей» (6.3)
 
+const FRONT_ORG := Vector2(20, 44)     # WORK-05: the cabinet front on the board, its drawers as taps
+const FRONT_CELL := 100.0
+var _front_grid: GridContainer = null
+
+
 func _side_cabinet() -> void:
 	match stage():
 		"front":
 			var grid: Array = Game.data.values("PZ-IDA-01", level()).get("grid", [4, 6])
 			var locked_front := not Game.state.clues.has("CL-CABINET-DRAWER")
+			# EN pass r1: six drawers of 96 px do not fit the side column — the taps lie on the cabinet front itself
+			# (the board), one per drawer of the drawing under them
+			if _front_grid != null:
+				_front_grid.queue_free()
 			var g := GridContainer.new()
+			g.name = "CabinetFront"
 			g.columns = int(grid[1])
-			g.add_theme_constant_override("h_separation", 4)
-			g.add_theme_constant_override("v_separation", 4)
+			g.add_theme_constant_override("h_separation", int(FRONT_CELL - UiKit.TAP))
+			g.add_theme_constant_override("v_separation", int(FRONT_CELL - UiKit.TAP))
+			g.position = FRONT_ORG
 			for i in int(grid[0]):
 				for j in int(grid[1]):
 					var cell := [i + 1, j + 1]
 					var on := Array(input["drawer"]) == cell
 					var b := _btn("", on, func() -> void:
 						input["drawer"] = [] if on else cell
-						_save_progress(), 64)
-					b.custom_minimum_size = Vector2(64, 52)
+						_save_progress(), UiKit.TAP)
+					b.custom_minimum_size = Vector2(UiKit.TAP, UiKit.TAP)
 					b.disabled = locked_front
+					for sty in ["normal", "hover", "pressed", "disabled"]:
+						var sb := StyleBoxFlat.new()
+						sb.bg_color = Color(0, 0, 0, 0)
+						sb.border_color = Color(UiKit.LAMP, 0.9 if on else (0.0 if sty == "disabled" else 0.35))
+						sb.set_border_width_all(4 if on else 2)
+						b.add_theme_stylebox_override(sty, sb)
 					g.add_child(b)
-			side.add_child(g)
+			board.add_child(g)
+			_front_grid = g
 			if not locked_front:
 				_side_turners("rings")
 		"take":
@@ -585,12 +603,12 @@ func _draw_cabinet() -> void:
 	match stage():
 		"front":
 			var grid: Array = Game.data.values("PZ-IDA-01", level()).get("grid", [4, 6])
-			_lines(Vector2(10, 34), Game.t("pz.ida01.col.drawer"), TXT, UiKit.LAMP)
-			_drawer_grid(Rect2(Vector2(20, 60), Vector2(6 * 70, int(grid[0]) * 60)), Array(input["drawer"]))
-			var y := 80.0 + int(grid[0]) * 60
+			_lines(Vector2(10, 30), Game.t("pz.ida01.col.drawer"), TXT, UiKit.LAMP)
+			_drawer_grid(Rect2(FRONT_ORG, Vector2(int(grid[1]), int(grid[0])) * FRONT_CELL - Vector2(FRONT_CELL - UiKit.TAP, FRONT_CELL - UiKit.TAP)),
+				Array(input["drawer"]))
 			var rings: Array = input["rings"]
-			for i in rings.size():
-				var c := Vector2(60 + i * 90, y + 50)
+			for i in rings.size():                     # the rings beside the front (under it there is no room left)
+				var c := Vector2(FRONT_ORG.x + int(grid[1]) * FRONT_CELL + 60, FRONT_ORG.y + 46 + i * 96)
 				board.draw_circle(c, 38, BRASS)
 				_mark(c, 22, str(rings[i]), UiKit.INK, BRASS)
 		"take":
@@ -706,3 +724,10 @@ func _draw_tracing() -> void:
 			continue                               # off the window: not drawn over the title (QA r1 М-8)
 		_feature(_cell_rect(org, cs, cx, cy), str(p["f"]), TRACE_B, 4.0)
 	board.draw_rect(_cell_rect(org, cs, int(pos["cell"][0]), int(pos["cell"][1])), TRACE_B, false, 4.0)
+
+
+func _clear_side() -> void:
+	super._clear_side()
+	if _front_grid != null:          # WORK-05's drawer taps on the board go with the side they belong to
+		_front_grid.queue_free()
+		_front_grid = null

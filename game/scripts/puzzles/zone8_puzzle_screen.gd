@@ -736,7 +736,13 @@ func _side_safe_rings() -> void:
 		_btn("−10", false, func() -> void: _ring_step(_ring_sel, -10), 96)]
 	for b: Button in tabs + turns:             # QA zone 8–9 paint r2: every button of the safe at least 96 × 96 px
 		b.custom_minimum_size = Vector2(maxf(b.custom_minimum_size.x, UiKit.TAP), maxf(b.custom_minimum_size.y, UiKit.TAP))
-	side.add_child(_row(tabs))
+	# EN pass r1: six ring tabs of 96 px do not fit one row of the column — they wrap to a second row
+	var tab_flow := HFlowContainer.new()
+	tab_flow.add_theme_constant_override("h_separation", 6)
+	tab_flow.add_theme_constant_override("v_separation", 6)
+	for b: Button in tabs:
+		tab_flow.add_child(b)
+	side.add_child(tab_flow)
 	side.add_child(_row([_row_label("%d." % (_ring_sel + 1))] + turns))
 	# the schedule on a dark card of its own, in this free column under the turns (QA zone 8–9 paint r2 Н-r2-2)
 	var card := PanelContainer.new()

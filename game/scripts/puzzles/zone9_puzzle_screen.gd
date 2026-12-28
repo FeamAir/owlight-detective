@@ -526,7 +526,7 @@ func _plan_label(rr: Rect2, nm: String) -> void:
 		return
 	# by words, at the largest size where the longest word fits (never «Музыкаль-ный сало-н»)
 	var fs2 := 18
-	while fs2 > 12:
+	while fs2 > 10:                     # EN-11: «Secretary's office» in its small room — down to 11 rather than «Sec…»
 		var ok := true
 		for w in nm.split(" "):
 			if _font.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x > rr.size.x - 6:
@@ -1246,7 +1246,7 @@ func _side_leaks_grid() -> void:
 	for r in Zone9Puzzles._strs(_v.get("rows_used", [])):
 		var row := str(r)
 		var cell: Array = input["grid"][row]
-		side.add_child(_row_label(Game.t("pz.boud03.row_" + row.to_lower()), TXT - 6))
+		side.add_child(UiKit.label(Game.t("pz.boud03.row_" + row.to_lower()), TXT - 6, UiKit.LAMP))   # EN pass r1: whole, wrapped
 		side.add_child(_row([
 			_btn("%d" % int(cell[0]) if int(cell[0]) > 0 else "—", false, func() -> void: cycle_year(row), 120),
 			_btn(Game.t("pz.boud03.sup_reg"), str(cell[1]) == "reg", func() -> void: set_supplier(row, "reg"), 0),

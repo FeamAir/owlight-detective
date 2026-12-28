@@ -1033,7 +1033,7 @@ func _side_supper_grid() -> void:
 	_attach_button()
 	if not testimony_candidates().is_empty():
 		side.add_child(_btn(Game.t("pz.attach"), false, _testimony_picker))
-	side.add_child(_row_label("1. " + Game.t("pz.din02.step1"), TXT - 6, UiKit.LAMP))
+	side.add_child(UiKit.label("1. " + Game.t("pz.din02.step1"), TXT - 6, UiKit.LAMP))   # EN-2: the whole question, wrapped
 	if not bool(_v.get("seats_filled", false)):
 		var g := GridContainer.new()
 		g.columns = 3
@@ -1051,14 +1051,14 @@ func _side_supper_grid() -> void:
 				var gg: String = gu
 				g2.add_child(_btn(Zone11Snaps.guest_name(gg), false, func() -> void: put_guest(gg), 200))
 			side.add_child(g2)
-	side.add_child(_row_label("2. " + Game.t("pz.din02.step2"), TXT - 6, UiKit.LAMP))
+	side.add_child(UiKit.label("2. " + Game.t("pz.din02.step2"), TXT - 6, UiKit.LAMP))   # EN-2: the whole question, wrapped
 	for gu in Zone11Puzzles.GUESTS:
 		var gg: String = gu
 		var st: Variant = input["left"].get(gg)
 		side.add_child(_row([_row_label(Zone11Snaps.guest_name(gg), TXT - 8, UiKit.IVORY),
 			_btn(Game.t("pz.din02.at_table"), st != null and not bool(st), func() -> void: set_left(gg, false), 150),
 			_btn(Game.t("pz.din02.left"), st != null and bool(st), func() -> void: set_left(gg, true), 150)]))
-	side.add_child(_row_label("3. " + Game.t("pz.din02.step3"), TXT - 6, UiKit.LAMP))
+	side.add_child(UiKit.label("3. " + Game.t("pz.din02.step3"), TXT - 6, UiKit.LAMP))   # EN-2: the whole question, wrapped
 	var g3 := GridContainer.new()
 	g3.columns = 2
 	for gu in Zone11Puzzles.GUESTS:
