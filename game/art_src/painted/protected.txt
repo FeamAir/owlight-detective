@@ -51,6 +51,10 @@ data/world/item_layers.yaml
 # follows its protected sprite, new ones stay
 frozen assets/people/*
 keyed data/world/people_sprites.yaml assets/people/{}.png sprites.image
+# characters pilot (28.12, docs/art/characters-log.md, artist 2): painted figures — kept by `frozen assets/people/*`
+# above and named here so no line ever takes them back out; their sources are art_src/painted/chars/ and masks/.
+assets/people/martha_kit@VP-KIT-1.png*
+assets/people/cord_liv@VP-LIV-1.png*
 # zone 6 figures, blockout sprites (decision: people are painted later for the whole game). One sprite per line, each
 # one built by art_src/blockout_zone6.gd; remove the line when it is painted.
 !assets/people/martha_hall_keys@VP-HALL-1.png*
