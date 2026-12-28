@@ -25,8 +25,8 @@ NODE = os.environ.get("NODE", "land")
 FLOOR = float(os.environ.get("FLOOR", {"mech": 16.8, "obs": 24.6}.get(NODE, 0.85 - 3.0 - 2.2 - 3.0)))
 LANT = tuple(float(v) for v in os.environ.get("LANT", "0,0,0").split(","))
 REACH = float(os.environ.get("REACH", {"mech": "5.0", "quiet": "5.0", "obs": "5.0"}.get(NODE, "3.5")))   # the chamber: candle + lantern
-SMOOTH = {"lime": 9, "wall": 9, "vault": 30, "floor": 5, "ceil": 30, "steps": 4, "bench": 3, "door": 3}
-GAMMA = {"wall": 1.35, "vault": 1.35, "floor": 1.4, "ceil": 1.4}
+SMOOTH = {"deskwood": 2, "lime": 9, "wall": 9, "vault": 30, "floor": 5, "ceil": 30, "steps": 4, "bench": 3, "door": 3}
+GAMMA = {"brass": 1.1, "deskwood": 1.1, "wall": 1.35, "vault": 1.35, "floor": 1.4, "ceil": 1.4}
 WALLS = ("z12_land_walls", "z12_quiet_walls", "z12_mech_walls", "z12_partition", "z12_tambour", "z13_roof")
 FLOORS = ("z12_land_floor", "z12_quiet_floor", "z12_mech_floor", "z13_floor")
 PEOPLE = ("fig", "tarn", "people")
@@ -48,9 +48,11 @@ def classify(g):
         sw = float(np.median(sat_[walls]))               # dial's backing is such a mesh)
         for i in np.unique(g["mesh"][m & ~named]):
             mi = g["mesh"] == i
-            if mi.sum() > 0.0015 * m.size and abs(float(np.median(sat_[mi])) - sw) < 0.15:
+            if mi.sum() > 0.0015 * m.size and abs(float(np.median(sat_[mi])) - sw) < 0.4:   # 0.15 → 0.4 (28.12)
                 walls = walls | mi
     ny = np.abs(n[..., 1])
+    if NODE == "land":                                    # 28.12: a floor slab's sides (the П36 passage) are walls
+        walls = walls | (fl & (ny < 0.3)); fl = fl & (ny >= 0.3)
     floor = fl | (walls & (ny > 0.8) & (y < FLOOR + 0.05))
     st = R.strips(g["mesh"], walls, R.minspan(g))
     wall = (walls & ~floor & (ny < 0.3)) | st
@@ -82,15 +84,35 @@ def classify(g):
         c["glass"] = gl & m
         c["screen"] = o("z13_table") & (ny > 0.8)          # the camera obscura's white table: dark in the base (4.5)
         c["eyepiece"] = o("z13_eyepiece")                 # OBS-01's socket: the blockout's own colour (its outline)
+        # finishing pass 28.12: real materials on the observatory's things, lit by the blockout's own light
+        bb = g["_blk"]; bl_ = np.maximum(bb[..., 0], 1.0); lum_ = bb.mean(-1)
+        yel_ = (bb[..., 2] > bl_ * 1.3) & (bb[..., 1] > bl_ * 1.12) & (lum_ > 40)
+        met = o("z13_telescope") | o("z13_crown") | o("z13_globe")
+        br_ = np.zeros_like(m)                            # whole meshes (a ring's shaded steps too, not petals)
+        for i in np.unique(g["mesh"][met]):
+            mi = (g["mesh"] == i) & met
+            if yel_[mi].mean() > 0.35:
+                br_ |= mi
+        c["brass"] = br_ & ~c["eyepiece"]                 # the telescope's stepped ring, the meridian, the crown
+        c["globe"] = o("z13_globe") & ~c["brass"]          # the sphere: brighter than before, its varnish
+        sat_d = (bb.max(-1) - bb.min(-1)) / np.maximum(lum_, 1)
+        dk = o("z13_desk")
+        c["paper"] = dk & (lum_ > 120) & (sat_d < 0.45)    # drawings on Tarn's desk
+        c["deskwood"] = dk & ~c["paper"] & (sat_d >= 0.45) & (lum_ < 170)
     c["char"] = o("z12_quiet_notes")
     c["bells"] = o("z12_bells")
+    tx = np.zeros_like(m)                                 # 28.12: things that get a real grain (wood / iron / clay)
+    for k in ("z12_frame", "z12_cage", "z12_keys", "z12_quiet_bowl", "z13_table", "z13_mirror"):   # not the hatch: its outline (obj_match)
+        tx |= o(k)
+    taken0 = np.logical_or.reduce(list(c.values()))
+    c["objtex"] = tx & ~taken0 & ~ppl
     taken = np.logical_or.reduce(list(c.values()))
     c["obj"] = m & ~taken & ~ppl                          # everything else but people: the blockout, toned + grain
     return c
 
 
 def shade(name, X, Y, Z, N, r):
-    if name in ("obj", "char", "bells", "glass", "screen", "eyepiece"):
+    if name in ("obj", "char", "bells", "glass", "screen", "eyepiece", "globe", "paper", "objtex"):
         return np.ones_like(r)
     if name == "floor" and NODE == "mech":                # the grate's moon-shadow lattice on the boards: softer
         return r ** 0.6
@@ -151,10 +173,38 @@ def _paint(name, X, Y, Z, N, B, hard):
         return pl * 1.15
     if name == "glass":                                   # moonlight through old glass: cool, not blown
         return (0.6 * B + 0.4 * B.mean(-1, keepdims=True)) * np.array([1.0, 0.92, 0.8], np.float32) * 0.8
+    if name == "brass":                                   # old brass: the photo's grain in a brass colour, the
+        u, v = R._tri(X, Y, Z, N)                         # blockout's own light (shade) gives the steps and glints
+        return M11.recolour(M11.samp("iron", u * 2400, v * 2400, fp * 2400), (30, 76, 116), 0.3, "iron")
+    if name == "globe":                                   # the varnished celestial sphere, a shade lighter
+        u, v = R._tri(X, Y, Z, N)
+        t = M11.samp("plaster", u * 1800, v * 1800, fp * 1800)
+        gr = (t.mean(-1, keepdims=True) / max(float(M11.tex("plaster")[1].mean()), 1.0)) ** 0.5
+        return _tone(B) * 1.3 * np.clip(gr, 0.75, 1.25)
+    if name == "paper":                                   # drawings: the blockout's lines on old paper
+        u, v = R._tri(X, Y, Z, N)
+        t = M11.samp("paper", u * 2400, v * 2400, fp * 2400)
+        gr = (t.mean(-1, keepdims=True) / max(float(M11.tex("paper")[1].mean()), 1.0)) ** 0.7
+        return _tone(B) * np.array([0.9, 0.97, 1.0], np.float32) * np.clip(gr, 0.7, 1.3)
+    if name == "deskwood":
+        u, v = wall_uv(X, Y, Z, N)
+        hor = (np.abs(N[..., 1]) > 0.7)[..., None]
+        return np.where(hor, M11.oak(X, Z, fp, (30, 44, 62), 0.15, 61), M11.oak(u, Y, fp, (26, 38, 54), 0.15, 62))
     if name == "eyepiece":
         return B * 0.9
-    if name == "screen":                                  # the plaster-white table top in the dark: a dim grey
-        return _tone(B) * 0.45
+    if name == "objtex":                                  # the blockout's picture with a real grain: wood where it
+        u, v = R._tri(X, Y, Z, N)                         # is warm, iron where grey (crockery: the same, clay-like)
+        warm = (B[..., 2:3] > B[..., 0:1] * 1.25)
+        w_ = M11.samp("oak", u * 2000, v * 300, fp * 2000)
+        i_ = M11.samp("iron", u * 2400, v * 2400, fp * 2400)
+        gw = (w_.mean(-1, keepdims=True) / max(float(M11.tex("oak")[1].mean()), 1.0)) ** 0.55
+        gi = (i_.mean(-1, keepdims=True) / max(float(M11.tex("iron")[1].mean()), 1.0)) ** 0.5
+        return _tone(B) * np.clip(np.where(warm, gw, gi), 0.6, 1.4)
+    if name == "screen":                                  # the plaster-white table top in the dark: a dim grey,
+        u, v = R._tri(X, Y, Z, N)                         # a gesso surface with its grain
+        t = M11.samp("plaster", u * 1500, v * 1500, fp * 1500)
+        gr = (t.mean(-1, keepdims=True) / max(float(M11.tex("plaster")[1].mean()), 1.0)) ** 0.6
+        return _tone(B) * 0.45 * np.clip(gr, 0.7, 1.3)
     if name == "char":                                    # charcoal: neutral black-grey, the blockout's marks
         return np.repeat(B.mean(-1, keepdims=True), 3, -1) * 0.5
     if name in ("obj", "bells"):
