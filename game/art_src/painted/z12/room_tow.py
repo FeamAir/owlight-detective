@@ -81,6 +81,7 @@ def classify(g):
             c[k] = c[k] & ~gl
         c["glass"] = gl & m
         c["screen"] = o("z13_table") & (ny > 0.8)          # the camera obscura's white table: dark in the base (4.5)
+        c["eyepiece"] = o("z13_eyepiece")                 # OBS-01's socket: the blockout's own colour (its outline)
     c["char"] = o("z12_quiet_notes")
     c["bells"] = o("z12_bells")
     taken = np.logical_or.reduce(list(c.values()))
@@ -89,7 +90,7 @@ def classify(g):
 
 
 def shade(name, X, Y, Z, N, r):
-    if name in ("obj", "char", "bells", "glass", "screen"):
+    if name in ("obj", "char", "bells", "glass", "screen", "eyepiece"):
         return np.ones_like(r)
     if name == "floor" and NODE == "mech":                # the grate's moon-shadow lattice on the boards: softer
         return r ** 0.6
@@ -150,6 +151,8 @@ def _paint(name, X, Y, Z, N, B, hard):
         return pl * 1.15
     if name == "glass":                                   # moonlight through old glass: cool, not blown
         return (0.6 * B + 0.4 * B.mean(-1, keepdims=True)) * np.array([1.0, 0.92, 0.8], np.float32) * 0.8
+    if name == "eyepiece":
+        return B * 0.9
     if name == "screen":                                  # the plaster-white table top in the dark: a dim grey
         return _tone(B) * 0.45
     if name == "char":                                    # charcoal: neutral black-grey, the blockout's marks
@@ -196,6 +199,8 @@ def finish(out, B, L, xyz, M):
         sky = ~np.isfinite(Y) | ((X == 0) & (Y == 0) & (Z == 0))          # sky above keep their light
         up_ = np.where(sky, 1.0, M11.ss(FLOOR + 2.4, FLOOR + 3.2, Y))
         lit = lit * (1 - up_) + np.maximum(lit, 0.95) * up_
+    if "eyepiece" in M:
+        lit = np.where(M["eyepiece"], 1.0, lit)
     if "obj" in M:                                        # puzzle objects: never darker than the blockout shows them
         lit = np.where(M["obj"], np.maximum(lit, 0.85), lit)
     out = out * lit[..., None]
