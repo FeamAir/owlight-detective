@@ -41,6 +41,20 @@ strings:
   pause.settings:        { ru: "Настройки", en: "Settings" }
   pause.main_menu:       { ru: "В главное меню", en: "Main menu" }
   pause.saved_ago:       { ru: "Сохранено автоматически", en: "Saved automatically" }
+  # --- код сохранения (тестовые сборки, values DEBUG-TOOLS.save_code) ---
+  pause.save_code:       { ru: "Код сохранения", en: "Save code" }
+  menu.load_code:        { ru: "Загрузить код", en: "Load a code" }
+  savecode.save_hint:    { ru: "Перешлите этот код вместе с замечанием. В новой сборке: главное меню → «Загрузить код».", en: "Send this code with your note. In the new build: main menu → «Load a code»." }
+  savecode.copy:         { ru: "Копировать", en: "Copy" }
+  savecode.copied:       { ru: "Код скопирован", en: "Code copied" }
+  savecode.load_hint:    { ru: "Вставьте код сохранения целиком, начиная с OWL.", en: "Paste the whole save code, starting with OWL." }
+  savecode.paste:        { ru: "Вставить из буфера", en: "Paste" }
+  savecode.load:         { ru: "Загрузить", en: "Load" }
+  savecode.loaded:       { ru: "Код загружен — игра продолжится с того же места.", en: "Code loaded — the game goes on from the same place." }
+  savecode.auto:         { ru: "Засчитано автоматически: {n} (подробно — в журнале).", en: "Counted done automatically: {n} (see the log)." }
+  savecode.err.format:   { ru: "Это не код сохранения. Скопируйте его целиком, начиная с OWL.", en: "This is not a save code. Copy all of it, starting with OWL." }
+  savecode.err.damaged:  { ru: "Код повреждён или обрезан. Скопируйте его ещё раз целиком.", en: "The code is damaged or cut. Copy all of it again." }
+  savecode.err.version:  { ru: "Этот код от более новой версии игры. Обновите сборку.", en: "This code is from a newer version of the game. Update the build." }
   settings.title:        { ru: "Настройки", en: "Settings" }
   settings.language:     { ru: "Язык: Русский", en: "Language: English" }
   settings.text_speed:   { ru: "Скорость текста: {v}", en: "Text speed: {v}" }

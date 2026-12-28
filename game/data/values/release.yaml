@@ -191,6 +191,8 @@ PZ-GATE-03:   # подобрать окончательно позже
 GAME-RULES:   # v2.0 — правила, не значения головоломок: в релизе те же, что в test
   all: { confidence: { easy: null, normal: 5, hard: 3 }, lock_delay_s: [3, 6, 10], reset_undo_s: 4,
          wrong_resets_input: { easy: false, normal: true, hard: true }, brute_force_test_s: 120 }
+DEBUG-TOOLS:   # в релизе кнопок кода сохранения нет (tests: test_save_code)
+  all: { save_code: false }
 IT-OWL:   # подобрать окончательно позже (LL-1: тот же набор — в головоломках, куда ведёт дальняя связь)
   all: { owl_base_signs: [moon, gear, wave, owl] }
 SNAP-GATE-TAPE:   # подобрать окончательно позже

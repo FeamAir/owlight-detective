@@ -7,6 +7,7 @@ signal language_changed
 signal game_event(kind: String, id: String)   # GameState.event re-emitted (given / attempt_wrong / attempt_ok / solved) — sounds
 
 const SAVE_PATH := "user://save_slot1.json"
+const SAVE_CODE_LOG := "user://save_code_log.txt"   # SaveCode: what a loaded code skipped or counted done
 const SAVE_TEST := "user://save_test.json"     # «Тест: начать с зоны» — never overwrites the player's own save
 var save_path := SAVE_PATH
 const SETTINGS_PATH := "user://settings.json"
@@ -231,6 +232,42 @@ func load_game() -> bool:
 	_set_state(st)
 	current_puzzle = ""
 	return true
+
+
+## Owner's test run (SaveCode): the state now as a code — saved first, so the code is what «Продолжить» would load.
+func save_code() -> String:
+	if state == null:
+		return ""
+	autosave()
+	return SaveCode.encode(state, lang())
+
+
+## A code from another build into the player's own slot: {ok, err (a UI text key), log}. The log of what was skipped
+## or counted done goes to user://save_code_log.txt too. On success «Продолжить» goes on from the code's place.
+func load_code(code: String) -> Dictionary:
+	var dec := SaveCode.decode(code)
+	if not bool(dec["ok"]):
+		return dec
+	var res := SaveCode.apply(dec["payload"], data)
+	if not bool(res["ok"]):
+		return res
+	_set_state(res["state"])
+	current_puzzle = ""
+	if str(res["lang"]) in ["ru", "en"] and str(res["lang"]) != lang():
+		set_language(str(res["lang"]))
+	data.text_level = state.difficulty
+	save_path = SAVE_PATH
+	autosave()
+	var f := FileAccess.open(SAVE_CODE_LOG, FileAccess.READ_WRITE if FileAccess.file_exists(SAVE_CODE_LOG) else FileAccess.WRITE)
+	if f:
+		f.seek_end()
+		f.store_string("== %s: code loaded (%d chars), %s\n" % [Time.get_datetime_string_from_system(), code.length(), state.vp])
+		for ln in res["log"]:
+			f.store_string("  " + str(ln) + "\n")
+		f.close()
+	for ln in res["log"]:
+		print("save code: ", ln)
+	return res
 
 
 func delete_save() -> void:

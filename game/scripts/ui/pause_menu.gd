@@ -24,7 +24,20 @@ func _ready() -> void:
 	v.add_child(resume)
 	var st := UiKit.button(Game.t("pause.settings"), 600)
 	st.pressed.connect(open_settings)
-	v.add_child(st)
+	if SaveCode.allowed(Game.data):
+		# owner's test run: the state as a code to send with a note (test builds only — values DEBUG-TOOLS.save_code);
+		# in the row of «Настройки», so the column keeps its height
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 16)
+		v.add_child(row)
+		st.custom_minimum_size.x = 292
+		row.add_child(st)
+		var sc := UiKit.button(Game.t("pause.save_code"), 292)
+		sc.name = "SaveCode"
+		sc.pressed.connect(open_save_code)
+		row.add_child(sc)
+	else:
+		v.add_child(st)
 	if Game.debug_build:
 		var dbg := UiKit.button(Game.t("menu.debug"), 600)
 		dbg.pressed.connect(func() -> void:
@@ -40,6 +53,12 @@ func _ready() -> void:
 	var info := UiKit.label(Game.t("pause.saved_ago"), UiKit.FONT_UI - 4, UiKit.FOG)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(info)
+
+
+func open_save_code() -> SaveCodePanel:
+	var p := SaveCodePanel.new()
+	add_child(p)
+	return p
 
 
 func open_settings() -> SettingsPanel:

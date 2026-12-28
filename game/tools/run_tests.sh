@@ -58,6 +58,8 @@ echo "== tools: zone 12 solvers — spec examples, unique answers, the panel sim
 python3 "$GAME_DIR/tools/test_zone12_solvers.py" 2>&1 | tail -3
 echo "== tools: zone 13 solvers — spec examples, one answer, the pin generator, the accusation (tools/test_zone13_solvers.py)"
 python3 "$GAME_DIR/tools/test_zone13_solvers.py" 2>&1 | tail -3
+echo "== tools: save code of the owner's test run — encode / decode / damaged / old format (tools/test_save_code.py)"
+python3 "$GAME_DIR/tools/test_save_code.py" 2>&1 | tail -3
 
 echo "== import"
 "$GODOT" --headless --path "$GAME_DIR" --import >"$LOG_DIR/import.log" 2>&1 || { cat "$LOG_DIR/import.log"; exit 1; }

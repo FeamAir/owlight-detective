@@ -70,11 +70,30 @@ func _build() -> void:
 	var st := UiKit.button(Game.t("menu.settings"), 500)
 	st.pressed.connect(open_settings)
 	_col.add_child(st)
+	# the test tools share one row (the column keeps its height on a 720 px screen)
+	var tools := HBoxContainer.new()
+	tools.add_theme_constant_override("separation", 16)
+	if SaveCode.allowed(Game.data):
+		# owner's test run: a save code from another build (test builds only — values DEBUG-TOOLS.save_code)
+		var lc := UiKit.button(Game.t("menu.load_code"), 242)
+		lc.name = "LoadCode"
+		lc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lc.add_theme_font_size_override("font_size", UiKit.FONT_UI - 6)
+		lc.pressed.connect(open_load_code)
+		tools.add_child(lc)
 	if test_entry_allowed(Game.debug_build, Game.data.values_profile):
 		# owner (hotfix v3): start from a zone checkpoint — debug / test builds only, its own save slot
-		var t := UiKit.button(Game.t("menu.test_start"), 500)
+		var t := UiKit.button(Game.t("menu.test_start"), 242)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		t.add_theme_font_size_override("font_size", UiKit.FONT_UI - 6)
 		t.pressed.connect(open_test_starts)
-		_col.add_child(t)
+		tools.add_child(t)
+	if tools.get_child_count() == 1:
+		(tools.get_child(0) as Control).custom_minimum_size.x = 500
+	if tools.get_child_count() > 0:
+		_col.add_child(tools)
+	else:
+		tools.free()
 	if Game.debug_build:
 		var d := UiKit.button(Game.t("menu.debug"), 500)
 		d.pressed.connect(func() -> void:
@@ -90,6 +109,18 @@ func open_settings() -> SettingsPanel:
 	sp.hide_while_open = [_title, _sub, _col]
 	add_child(sp)
 	return sp
+
+
+func open_load_code() -> SaveCodePanel:
+	var p := SaveCodePanel.new()
+	p.load_mode = true
+	p.loaded.connect(func() -> void:
+		await get_tree().create_timer(1.2).timeout     # «Код загружен» read, then on from the code's place
+		if is_instance_valid(p):
+			p.close()
+		continue_game.emit())
+	add_child(p)
+	return p
 
 
 ## «Тест: начать с зоны» is never in a release export: only a debug build with the test values profile.

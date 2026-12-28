@@ -224,6 +224,8 @@ PZ-GATE-03:
 GAME-RULES:
   all: { confidence: { easy: null, normal: 5, hard: 3 }, lock_delay_s: [3, 6, 10], reset_undo_s: 4,
          wrong_resets_input: { easy: false, normal: true, hard: true }, brute_force_test_s: 120 }
+DEBUG-TOOLS:   # тестовые сборки: кнопки «Код сохранения» / «Загрузить код» (SaveCode); убрать — одна правка
+  all: { save_code: true }
 IT-OWL:
   all: { owl_base_signs: [key, moon, owl, wave] }     # LL-1, [ТЕСТ]
 SNAP-GATE-TAPE:

@@ -31,6 +31,7 @@ const TEST_FILES := [
 	"res://tests/test_zone11.gd",
 	"res://tests/test_zone12.gd",
 	"res://tests/test_zone13.gd",
+	"res://tests/test_save_code.gd",
 ]
 
 
