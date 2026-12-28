@@ -56,6 +56,11 @@ need "$ANDROID_HOME/platform-tools" "Android SDK platform-tools"
 need "$BUILD_TOOLS/apksigner" "build-tools 36.1.0"
 need "$JAVA_HOME/bin/keytool" "JDK 17"
 need "$HOME/.local/share/godot/export_templates/4.7.2.stable/android_debug.apk" "Godot 4.7.2 export templates"
+# Point Godot's editor settings at this machine's SDK and JDK (a fresh container keeps stale paths there).
+ES="$HOME/.config/godot/editor_settings-4.7.tres"
+if [ -f "$ES" ]; then
+  sed -i "s#^export/android/android_sdk_path = .*#export/android/android_sdk_path = \"$ANDROID_HOME\"#; s#^export/android/java_sdk_path = .*#export/android/java_sdk_path = \"$JAVA_HOME\"#" "$ES"
+fi
 echo "Godot $("$GODOT" --version)"
 
 echo "== panoramas from the 3D blockout (committed; re-rendered only if game/art_src changed)"
