@@ -1180,3 +1180,21 @@ zones:
         why: "колокола видны сквозь решётку потолка под углом 73° вверх; сами колокола и небо — в цвете каркаса, контур сбивают стенки шахты колокольни (кирпич вместо светлой заливки каркаса)"
       - {what: extra, where: VP-MECH-1, yaw: 186.9, pitch: -22.2, why: "механизм: кирпичная кладка под большим циферблатом — швы и тень рамы, архитектура"}
       - {what: extra, where: VP-MECH-1, yaw: 183.7, pitch: -18.5, why: "механизм: кирпичная кладка под большим циферблатом — швы и тень рамы, архитектура"}
+  zone13:
+    # Зона 13 (slice-13-spec v0.6 4.1, 4.5; решение 93): обсерватория под вальмой башни. Роспись без fal в мировых
+    # координатах по геометрии каркаса (z12/room_tow.py, узел obs); предметы — рисунок каркаса с тоном
+    # (docs/art/zone13-paint-log.md, художник 2).
+    viewpoints: [VP-OBS-1]
+    touch: true
+    flat: true
+    objects:
+      - {id: z13_telescope, obj_id: z13_telescope}
+      - {id: z13_globe, obj_id: z13_globe}
+      - {id: z13_table, obj_id: z13_table}
+      - {id: z13_desk, obj_id: z13_desk}
+      - {id: z13_hatch, obj_id: z13_hatch}
+    # Каркас до росписи: панорама зоны 13 из коммита 2147a0d9.
+    ref_dir: builds/zone13-blockout/ref
+    ref_commit: 2147a0d9
+    decor_frames: []
+    accepted: []
