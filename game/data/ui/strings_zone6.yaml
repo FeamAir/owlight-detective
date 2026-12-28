@@ -75,6 +75,7 @@ strings:
   fact.martha.tray:       { ru: "Лоток Тарн сам отнёс Иде в начале месяца", en: "Tarn carried the tray up to Ida himself, early this month" }
   fact.ida.weld:          { ru: "Внучка Оскара Вельда. Сказала сама", en: "Oscar Veld's granddaughter. She said so herself" }
   people.ida.full:        { ru: "Ида Вельд", en: "Ida Veld" }
+  chron.2200.ida: { ru: "Ида — в мастерской, с фонарём", en: "Ida in the workshop, with a lantern" }
   fact.night.ida_workshop: { ru: "22:00–23:00, мастерская — Ида, с фонарём", en: "22:00–23:00, the workshop — Ida, with a lantern" }
   nb.margin.feather3:     { ru: "Перо третье. Теперь их четыре, и по порядку. Сколько всего — знает только Тарн.", en: "Feather three. Now I have four, and in order. How many in all — only Tarn knows." }
   nb.margin.letters:      { ru: "«Не держи зла. Держи лучше карандаш». Карандаш у неё за ухом.", en: "'Don't hold a grudge. Hold a pencil instead.' She keeps a pencil behind her ear." }

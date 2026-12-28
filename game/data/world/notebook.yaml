@@ -659,7 +659,7 @@ chronicle:
     - { at: "22:00", until: "23:00", text: chron.2200.named, when: solved.PZ-CASE-02 }
     - { at: "22:15", text: chron.2215, when: has_clue.CL-BAG-HALL }
     # зона 6 (slice-06-spec 8.2): после признания — Ида в мастерской с фонарём
-    - { at: "22:00", until: "23:00", text: fact.night.ida_workshop, when: ev.EV-IDA-CONF }
+    - { at: "22:00", until: "23:00", text: chron.2200.ida, when: ev.EV-IDA-CONF }
 # engine: «Вопросы дела» (texts 6.2): open when `when` holds; closed (struck through) when `closed_by` holds.
 case_questions:
   - { id: q.coat_dry, when: solved.PZ-PIER-01, closed_by: report.p1 }

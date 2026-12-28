@@ -318,7 +318,8 @@ EN: та же сухая вежливость, без сокращений ("I d
 | fact.martha.tray | «Люди → Марта», `IDAM6-004` | Лоток Тарн сам отнёс Иде в начале месяца | Tarn carried the tray up to Ida himself, early this month | |
 | fact.ida.weld | «Люди → Ида», после `IDAC-005` | Внучка Оскара Вельда. Сказала сама | Oscar Veld's granddaughter. She said so herself | белый список |
 | people.ida.full | «Люди», имя | Ида Вельд | Ida Veld | белый список; до признания — «Ида» |
-| fact.night.ida_workshop | хроника ночи, после `IDAC-009` | 22:00–23:00, мастерская — Ида, с фонарём | 22:00–23:00, the workshop — Ida, with a lantern | |
+| fact.night.ida_workshop | факт (время в тексте), после `IDAC-009` | 22:00–23:00, мастерская — Ида, с фонарём | 22:00–23:00, the workshop — Ida, with a lantern | |
+| chron.2200.ida | хроника ночи, после `IDAC-009` (время ставит блокнот) | Ида — в мастерской, с фонарём | Ida in the workshop, with a lantern | белый список; EN-10 |
 | nb.margin.feather3 | `DOC-PATH-003` | Перо третье. Теперь их четыре, и по порядку. Сколько всего — знает только Тарн. | Feather three. Now I have four, and in order. How many in all — only Tarn knows. | ряд к `nb.margin.feather4` |
 | nb.margin.letters | `IDA-02` | «Не держи зла. Держи лучше карандаш». Карандаш у неё за ухом. | 'Don't hold a grudge. Hold a pencil instead.' She keeps a pencil behind her ear. | без «бабушка» в строке с «Ида» — проверено: «Ида» нет |
 | nb.casepage.zone6 | страница дела, после `EV-IDA-CONF` | 16 октября, час дня. Лист 1901 года: сова Тарна и маятник Вельда рядом. Ида Вельд — внучка мастера. Отдала перфокарту и рукоять фонографа. | 16 October, one o'clock. The 1901 sheet: Tarn's owl and Veld's pendulum side by side. Ida Veld is the craftsman's granddaughter. She has handed over the punched card and the phonograph crank. | белый список (после признания) |
