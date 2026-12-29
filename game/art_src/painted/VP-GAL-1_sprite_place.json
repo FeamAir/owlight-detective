@@ -1,5 +1,13 @@
 {
- "_note": "characters round 3 (29.12, artist 2, docs/art/characters-log.md): Martha stood behind the carved end of the painted sofa (the blockout's T-shaped cut-out); she is set a step forward and to the right, onto the free floor between the sofa and the side table, feet on the boards.",
- "martha_gal@VP-GAL-1": {"dyaw": 5.56, "dpitch": -1.64, "scale": 1.24},
- "martha_gal_bell@VP-GAL-1": {"dyaw": 6.1, "dpitch": -1.70, "scale": 1.24}
+ "_note": "characters round 4 (29.12, artist 2): the owner saw her feet on the sofa's carved arm — set right and a step forward onto the floor in front of the panelling, between the sofa and the side table, ×0.95. Offsets from sprite_base.json.",
+ "martha_gal@VP-GAL-1": {
+  "dyaw": 5.0,
+  "dpitch": -4.49,
+  "scale": 0.95
+ },
+ "martha_gal_bell@VP-GAL-1": {
+  "dyaw": 5.4,
+  "dpitch": -4.48,
+  "scale": 0.95
+ }
 }

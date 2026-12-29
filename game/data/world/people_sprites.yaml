@@ -37,11 +37,11 @@ sprites:
   vp: VP-GAL-1
   image: martha_gal@VP-GAL-1
   tap: true
-  yaw: 156.94
-  pitch: -8.35
-  width_deg: 9.28
-  height_deg: 19.37
-  dist: 5.1
+  yaw: 161.94
+  pitch: -12.84
+  width_deg: 8.82
+  height_deg: 18.4
+  dist: 5.4
   px:
   - 220
   - 464
@@ -121,11 +121,11 @@ sprites:
   vp: VP-GAL-1
   image: martha_gal_bell@VP-GAL-1
   tap: true
-  yaw: 156.4
-  pitch: -8.29
-  width_deg: 8.64
-  height_deg: 19.38
-  dist: 5.0
+  yaw: 161.8
+  pitch: -12.77
+  width_deg: 8.21
+  height_deg: 18.41
+  dist: 5.3
   px:
   - 205
   - 464
