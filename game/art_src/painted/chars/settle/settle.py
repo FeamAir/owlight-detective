@@ -23,7 +23,9 @@ def crop(P, yaw, pitch, wd, hd, w, h):
 
 def settle(name):
     s = SP[name]; P = cv2.cvtColor(cv2.imread(str(G / "assets/pano" / (VP[s["vp"]] + ".jpg"))), cv2.COLOR_BGR2RGB).astype(np.float32)
-    A0 = np.asarray(Image.open(G / "assets/people" / f"{name}.png").convert("RGBA")).astype(np.float32)
+    import os
+    src = Path(os.environ["SETTLE_SRC"]) / f"{name}.raw.png" if os.environ.get("SETTLE_SRC") else G / "assets/people" / f"{name}.png"
+    A0 = np.asarray(Image.open(src).convert("RGBA")).astype(np.float32)
     h, w = A0.shape[:2]; rgb, al = A0[..., :3].copy(), A0[..., 3] / 255
     bg = crop(P, s["yaw"], s["pitch"], s["width_deg"], s["height_deg"], w, h)
     K = 3                                                         # the surroundings: 3× the sprite box
@@ -80,6 +82,13 @@ def settle(name):
         e = np.clip(1 - (((fx - ccx) / rx) ** 2 + ((fy - ccy) / ry) ** 2), 0, 1)
         sh = np.maximum(sh, e * (1 - t) ** 1.2)
     sh = cv2.GaussianBlur(sh, (0, 0), max(2.0, np.ptp(ys) * 0.012)) * 0.45 * (0.6 + strength)
+    # contact shadow right under the shoes: dark, tight (each shoe's columns at the feet line)
+    cols = np.nonzero(fig[max(0, foot - 6):foot + 1].any(0))[0]
+    if len(cols):
+        ct = np.zeros((h, w), np.float32)
+        for x in cols: ct[max(0, foot - 1):min(h, foot + 3), x] = 1
+        ct = cv2.GaussianBlur(cv2.dilate(ct, np.ones((3, 7))), (0, 0), 2.5)
+        sh = np.maximum(sh, np.clip(ct * 1.6, 0, 0.85))
     edge = np.minimum.reduce([fx, w - 1 - fx, fy * 0 + 99, h - 1 - fy]) / 10.0
     sh = sh * np.clip(edge, 0, 1)
     shade = (bg * 0.35)

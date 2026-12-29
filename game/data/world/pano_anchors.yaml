@@ -1010,10 +1010,10 @@ viewpoints:
         yaw: 24.4
         pitch: -11.6
         size_deg: 27.4
-      NPC-IDA-MARTHA:
-        yaw: 206.6
-        pitch: -9.0
-        size_deg: 21.5
+      NPC-IDA-MARTHA:                     # 29.12 r4: Martha a step forward, in front of the table
+        yaw: 206.2
+        pitch: -11.3
+        size_deg: 24.0
       exit:VP-IDA-1>VP-GAL-1:
         yaw: 245.7
         pitch: -24.2
