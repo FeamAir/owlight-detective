@@ -122,6 +122,22 @@
 | 114 | 2026-12-29 02:47 | fal-ai/birefnet/v2 | вырезка martha_ida@VP-IDA-1 | 0.010 | 3.370 | ok, 1 img → cut0 |
 | 115 | 2026-12-29 02:47 | fal-ai/birefnet/v2 | вырезка martha_hall@VP-HALL-1 | 0.010 | 3.380 | ok, 1 img → cut0 |
 | 116 | 2026-12-29 02:47 | fal-ai/birefnet/v2 | вырезка martha_gal_bell@VP-GAL-1 | 0.010 | 3.390 | ok, 1 img → cut0 |
+| 117 | 2026-12-29 02:50 | fal-ai/flux-pro/kontext | портрет julian: эмоция upset | 0.040 | 3.430 | ok, 1 img → gen |
+| 118 | 2026-12-29 02:50 | fal-ai/flux-pro/kontext | портрет cord: эмоция guarded | 0.040 | 3.470 | ok, 1 img → gen |
+| 119 | 2026-12-29 02:50 | fal-ai/flux-pro/kontext | портрет felix: эмоция guarded | 0.040 | 3.510 | ok, 1 img → gen |
+| 120 | 2026-12-29 02:50 | fal-ai/flux-pro/kontext | портрет martha: эмоция upset | 0.040 | 3.550 | ok, 1 img → gen |
+| 121 | 2026-12-29 02:50 | fal-ai/birefnet/v2 | вырезка портрета veronica_upset | 0.010 | 3.560 | ok, 1 img → cut |
+| 122 | 2026-12-29 02:50 | fal-ai/birefnet/v2 | вырезка портрета felix_guarded | 0.010 | 3.570 | ok, 1 img → cut |
+| 123 | 2026-12-29 02:50 | fal-ai/birefnet/v2 | вырезка портрета martha_upset | 0.010 | 3.580 | ok, 1 img → cut |
+| 124 | 2026-12-29 02:50 | fal-ai/birefnet/v2 | вырезка портрета ida_sad | 0.010 | 3.590 | ok, 1 img → cut |
+| 125 | 2026-12-29 02:50 | fal-ai/birefnet/v2 | вырезка портрета cord_guarded | 0.010 | 3.600 | ok, 1 img → cut |
+| 126 | 2026-12-29 02:50 | fal-ai/birefnet/v2 | вырезка портрета julian_upset | 0.010 | 3.610 | ok, 1 img → cut |
+| 127 | 2026-12-29 02:50 | fal-ai/flux-pro/kontext | портрет felix: эмоция guarded | 0.040 | 3.650 | ok, 1 img → gen |
+| 128 | 2026-12-29 02:51 | fal-ai/birefnet/v2 | вырезка портрета felix_guarded | 0.010 | 3.660 | ok, 1 img → cut |
+| 129 | 2026-12-29 02:51 | fal-ai/flux-pro/kontext | портрет julian: эмоция upset | 0.040 | 3.700 | ok, 1 img → gen |
+| 130 | 2026-12-29 02:51 | fal-ai/birefnet/v2 | вырезка портрета julian_upset | 0.010 | 3.710 | ok, 1 img → cut |
+| 131 | 2026-12-29 02:51 | fal-ai/flux-pro/kontext | портрет veronica: эмоция upset | 0.040 | 3.750 | ok, 1 img → gen |
+| 132 | 2026-12-29 02:51 | fal-ai/birefnet/v2 | вырезка портрета veronica_upset | 0.010 | 3.760 | ok, 1 img → cut |
 
 Итого: $0.60 из $5.
 
@@ -225,3 +241,15 @@ sprite_base.json откатываются) → `chars/ba.py` (лист «заг�
 вручную `keys_martha.py CUT OUT X Y` (генератор даёт мелкое кольцо). В галерее «Т»-образный вырез поперёк фигуры —
 окклюзия каркаса (резной край дивана на росписи перед ней), сохранена как была. Все шесть в protected.txt, пометок
 каркаса («!») у людей больше нет. Лист: `chars/before_after_martha_r3.jpg`.
+
+### Вторая эмоция портретов (бриф 2.9)
+Игра ищет `assets/portraits/<портрет>_<эмоция>.png`, иначе берёт основной. Эмоции выбраны по брифу и по тому, что
+реплики реально используют (подсчёт по `data/lines`): Марта `upset` (21 реплика), Вероника `upset` — усталость
+(4), Феликс `guarded` (5; основной `smile` — полуулыбка), Юлиан `upset` — испуг (12), Ида `sad` — признание (15;
+основной `guarded`), Корд `guarded` (6). Тарн и Хальд — `portrait: null`, Клара — без изменений (решение владельца).
+`chars/emo.sh NAME EMO "EXPRESSION" CROP`: правка выражения Kontext на той же картине → BiRefNet → та же раскладка.
+Первые варианты Феликса (пропали усы), Юлиана (карикатурный крик) и Вероники (постарела) переделаны мягче.
+Две правки (Вероника, Ида, по $0.04) прошли, но строки журнала не записались (одновременная запись) — в итоге
+учтены. Лист: `chars/before_after_portraits_emotions.jpg` (сверху основной, снизу эмоция).
+«Феликс в приоткрытой двери» не делался: в игре сцена FELIXDOOR — голос за закрытой дверью (кадр двери
+`cu_corr_felixdoor` вместо портрета), такого спрайта в данных нет.
