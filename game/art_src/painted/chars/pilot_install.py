@@ -66,6 +66,7 @@ F[dy0:dy0 + ch_, dx0:dx0 + cw_] = Cs[sy0:sy0 + ch_, sx0:sx0 + cw_]
 fa = F[..., 3] / 255
 occluded = (S > 0.5) & (occ[..., 3] < 8) & (raw[..., 3] > 8)                    # the blockout's occluders
 shadow = (raw[..., 3] / 255) * (S <= 0.5)
+shadow[:int(by1 - 0.1 * (by1 - by0))] = 0       # only the contact shadow at the feet, not a blockout's soft glow round it
 na = np.maximum(fa, shadow * (fa < 0.02))
 out_raw = np.dstack([np.where(fa[..., None] > 0.02, F[..., :3], raw[..., :3]), na * 255])
 out_occ = out_raw.copy(); out_occ[..., 3] = np.where(occluded, 0, out_raw[..., 3])
