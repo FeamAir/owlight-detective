@@ -6,7 +6,7 @@ import sys, math, numpy as np, cv2
 from PIL import Image
 I = np.asarray(Image.open(sys.argv[1]).convert("RGBA")).astype(np.float32)
 s = 4; H, W = I.shape[:2]; m = np.zeros((H * s, W * s), np.uint8); hi = np.zeros_like(m)
-cx, cy = 526, 612                                                     # the ring, on the apron strings
+cx, cy = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (526, 612)                                                    # the ring, on the apron strings
 cv2.circle(m, (cx * s, cy * s), 13 * s, 255, 4 * s)
 cv2.line(m, (cx * s, (cy - 13) * s), ((cx - 3) * s, (cy - 40) * s), 255, 3 * s)          # the short chain up to the strings
 for ang, ln in ((-18, 74), (2, 82), (22, 70)):

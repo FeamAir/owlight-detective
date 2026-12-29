@@ -110,6 +110,18 @@
 | 102 | 2026-12-29 00:15 | fal-ai/birefnet/v2 | вырезка tarn_quiet@VP-QUIET-1 | 0.010 | 3.040 | ok, 1 img → cut0 |
 | 103 | 2026-12-29 00:17 | fal-ai/flux-pro/kontext | Ида в лабиринте: ладонь на броши (в полный рост) | 0.040 | 3.080 | ok, 1 img → maze4 |
 | 104 | 2026-12-29 00:18 | fal-ai/birefnet/v2 | вырезка ida_maze@VP-MAZE-C | 0.010 | 3.090 | ok, 1 img → cut0 |
+| 105 | 2026-12-29 02:47 | fal-ai/flux-pro/kontext/multi | поза martha_gal@VP-GAL-1 | 0.040 | 3.130 | ok, 1 img → gen |
+| 106 | 2026-12-29 02:47 | fal-ai/flux-pro/kontext/multi | поза martha_corr@VP-CORR-1 | 0.040 | 3.170 | ok, 1 img → gen |
+| 107 | 2026-12-29 02:47 | fal-ai/flux-pro/kontext/multi | поза martha_gal_bell@VP-GAL-1 | 0.040 | 3.210 | ok, 1 img → gen |
+| 108 | 2026-12-29 02:47 | fal-ai/flux-pro/kontext/multi | поза martha_hall_keys@VP-HALL-1 | 0.040 | 3.250 | ok, 1 img → gen |
+| 109 | 2026-12-29 02:47 | fal-ai/flux-pro/kontext/multi | поза martha_ida@VP-IDA-1 | 0.040 | 3.290 | ok, 1 img → gen |
+| 110 | 2026-12-29 02:47 | fal-ai/flux-pro/kontext/multi | поза martha_hall@VP-HALL-1 | 0.040 | 3.330 | ok, 1 img → gen |
+| 111 | 2026-12-29 02:47 | fal-ai/birefnet/v2 | вырезка martha_gal@VP-GAL-1 | 0.010 | 3.340 | ok, 1 img → cut0 |
+| 112 | 2026-12-29 02:47 | fal-ai/birefnet/v2 | вырезка martha_hall_keys@VP-HALL-1 | 0.010 | 3.350 | ok, 1 img → cut0 |
+| 113 | 2026-12-29 02:47 | fal-ai/birefnet/v2 | вырезка martha_corr@VP-CORR-1 | 0.010 | 3.360 | ok, 1 img → cut0 |
+| 114 | 2026-12-29 02:47 | fal-ai/birefnet/v2 | вырезка martha_ida@VP-IDA-1 | 0.010 | 3.370 | ok, 1 img → cut0 |
+| 115 | 2026-12-29 02:47 | fal-ai/birefnet/v2 | вырезка martha_hall@VP-HALL-1 | 0.010 | 3.380 | ok, 1 img → cut0 |
+| 116 | 2026-12-29 02:47 | fal-ai/birefnet/v2 | вырезка martha_gal_bell@VP-GAL-1 | 0.010 | 3.390 | ok, 1 img → cut0 |
 
 Итого: $0.60 из $5.
 
@@ -204,3 +216,12 @@ sprite_base.json откатываются) → `chars/ba.py` (лист «заг�
 владельцем, решение 39); новый вариант — `chars/portrait_clara.png`. Тарн и Хальд нарисованы
 (`chars/portrait_tarn.png`, `chars/portrait_hald.png`), но в `speakers.yaml` у них `portrait: null` (Хальд — рамка
 звонка) — включать их директору. Эмоции (+1 на персонажа) не рисовались. Лист: `chars/before_after_portraits.jpg`.
+
+## Раунд 3 (29.12): остальные позы Марты, эмоции портретов
+
+### Марта (6 спрайтов)
+Из того же эталона (`chars/martha_ref_gen.png`): холл с ключами (ведро и связка), галерея у двери Иды (связка),
+комната Иды (тряпка), галерея с колокольчиком, холл (руки перед фартуком), коридор. Связки ключей нарисованы
+вручную `keys_martha.py CUT OUT X Y` (генератор даёт мелкое кольцо). В галерее «Т»-образный вырез поперёк фигуры —
+окклюзия каркаса (резной край дивана на росписи перед ней), сохранена как была. Все шесть в protected.txt, пометок
+каркаса («!») у людей больше нет. Лист: `chars/before_after_martha_r3.jpg`.
