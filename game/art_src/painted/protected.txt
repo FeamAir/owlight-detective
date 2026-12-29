@@ -61,6 +61,11 @@ assets/people/veronica_fount@VP-ALLEY-1.png*
 assets/people/veronica_fount@VP-ALLEY-2.png*
 assets/people/veronica_liv@VP-LIV-1.png*
 assets/people/ver_boud@VP-BOUD-1.png*
+assets/people/felix_fount@VP-ALLEY-1.png*
+assets/people/felix_fount@VP-ALLEY-2.png*
+assets/people/felix_corr@VP-CORR-1.png*
+assets/people/felix_study@VP-STUDY-1.png*
+assets/people/felix_study@VP-STUDY-2.png*
 # zone 6 figures, blockout sprites (decision: people are painted later for the whole game). One sprite per line, each
 # one built by art_src/blockout_zone6.gd; remove the line when it is painted.
 !assets/people/martha_hall_keys@VP-HALL-1.png*
@@ -68,8 +73,6 @@ assets/people/ver_boud@VP-BOUD-1.png*
 !assets/people/martha_ida@VP-IDA-1.png*
 !assets/people/ida_lib@VP-LIB-1.png*
 # zone 7 figures, blockout sprites (art_src/blockout_zone7.gd); same rule
-!assets/people/felix_study@VP-STUDY-1.png*
-!assets/people/felix_study@VP-STUDY-2.png*
 # zone 9 figures, blockout sprites (art_src/blockout_zone9.gd); same rule
 !assets/people/ida_door_lantern@VP-GAL-1.png*
 !assets/people/ida_room@VP-IDA-1.png*

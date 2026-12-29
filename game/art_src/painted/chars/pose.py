@@ -56,10 +56,16 @@ I = np.asarray(Image.open(gen).convert("RGB")); A = np.asarray(Image.open(W / f"
 if furn:                                             # chairs / benches that are part of the sprite: grabCut over the grey
     h, w = A.shape; m = np.full((h, w), cv2.GC_PR_BGD, np.uint8)
     bg = np.median(np.concatenate([I[:40, :40].reshape(-1, 3), I[:40, -40:].reshape(-1, 3)]), 0)
-    m[np.abs(I.astype(float) - bg).sum(-1) > 60] = cv2.GC_PR_FGD; m[A > 200] = cv2.GC_FGD
+    lum = I.mean(-1); sat = (I.max(-1) - I.min(-1)) / np.maximum(I.max(-1), 1)
+    # furniture: far from the grey and either coloured (wood, leather) or dark — not the pale floor / wall planes
+    m[(np.abs(I.astype(float) - bg).sum(-1) > 60) & ((sat > 0.28) | (lum < 95))] = cv2.GC_PR_FGD; m[A > 200] = cv2.GC_FGD
     m[:8] = cv2.GC_BGD; m[:, :8] = cv2.GC_BGD; m[:, -8:] = cv2.GC_BGD
     cv2.grabCut(cv2.cvtColor(I, cv2.COLOR_RGB2BGR), m, None, np.zeros((1, 65)), np.zeros((1, 65)), 5, cv2.GC_INIT_WITH_MASK)
     fg = ((m == cv2.GC_FGD) | (m == cv2.GC_PR_FGD)).astype(np.uint8)
+    k, lab, st, _ = cv2.connectedComponentsWithStats(fg); fg = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
+    ys_ = np.nonzero(fg)[0]; low = np.zeros_like(fg, bool); low[int(ys_.min() + 0.6 * (ys_.max() - ys_.min())):] = True
+    floorish = low & (lum > 55) & (sat < 0.5) & (A < 128)       # a floor plane the generator drew under the chair
+    fg[cv2.dilate(floorish.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0] = 0
     k, lab, st, _ = cv2.connectedComponentsWithStats(fg); fg = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
     A = np.maximum(cv2.GaussianBlur(cv2.morphologyEx(fg, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.0) * 255, A)
 cut = H / f"{sprite.split('@')[0]}@{sprite.split('@')[1]}.cut.png"

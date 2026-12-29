@@ -22,4 +22,5 @@ d = Image.new("RGB", D.size, bg); d.paste(D, (0, 0), D); S.paste(d, (40 + Cf.wid
 sil = Image.new("RGB", Cf.size, (235, 230, 220)); sil.paste((30, 28, 26), (0, 0), Cf.split()[3].point(lambda v: 255 if v > 60 else 0))
 s64 = sil.resize((max(1, int(sil.width * 64 / sil.height)), 64)); x = 60 + Cf.width + d.width
 S.paste(s64, (x, top + 40)); S.paste(s64.resize((s64.width * 4, 256), Image.NEAREST), (x, top + 120))
-ImageDraw.Draw(S).text((10, top + 12), title, fill=(230, 220, 200)); S.save(out, quality=88); print(out)
+from PIL import ImageFont
+ImageDraw.Draw(S).text((10, top + 4), title, fill=(230, 220, 200), font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 18)); S.save(out, quality=88); print(out)

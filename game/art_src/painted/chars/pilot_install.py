@@ -69,6 +69,9 @@ shadow = (raw[..., 3] / 255) * (S <= 0.5)
 na = np.maximum(fa, shadow * (fa < 0.02))
 out_raw = np.dstack([np.where(fa[..., None] > 0.02, F[..., :3], raw[..., :3]), na * 255])
 out_occ = out_raw.copy(); out_occ[..., 3] = np.where(occluded, 0, out_raw[..., 3])
+if "--hide-from-row" in sys.argv:            # a whole-width occluder (a bed, a table) the old figure sat behind: every row
+    r0 = int(arg("--hide-from-row"))         # from r0 down is behind it, also where the new figure is wider than the old
+    out_occ[r0:, :, 3] = 0
 Image.fromarray(np.clip(out_raw, 0, 255).astype(np.uint8), "RGBA").save(M / f"{name}.raw.png")
 Image.fromarray(np.clip(out_occ, 0, 255).astype(np.uint8), "RGBA").save(M / f"{name}.occ.png")
 Image.fromarray((np.clip(fa, 0, 1) * 255).astype(np.uint8), "L").save(M / f"{name}.S.png")

@@ -40,6 +40,72 @@
 | 32 | 2026-12-28 23:27 | fal-ai/flux-pro/kontext/multi | поза veronica_fount@VP-ALLEY-2 | 0.040 | 1.140 | ok, 1 img → gen |
 | 33 | 2026-12-28 23:28 | fal-ai/birefnet/v2 | вырезка veronica_stairs@VP-HALL-1 | 0.010 | 1.150 | ok, 1 img → cut0 |
 | 34 | 2026-12-28 23:28 | fal-ai/birefnet/v2 | вырезка veronica_fount@VP-ALLEY-2 | 0.010 | 1.160 | ok, 1 img → cut0 |
+| 35 | 2026-12-28 23:30 | fal-ai/flux-pro/kontext/text-to-image | эталон: секретарь, 4 вида | 0.040 | 1.200 | ok, 1 img → sheet |
+| 36 | 2026-12-28 23:31 | fal-ai/flux-pro/kontext/multi | поза felix_corr@VP-CORR-1 | 0.040 | 1.240 | ok, 1 img → gen |
+| 37 | 2026-12-28 23:31 | fal-ai/flux-pro/kontext/multi | поза felix_fount@VP-ALLEY-1 | 0.040 | 1.280 | ok, 1 img → gen |
+| 38 | 2026-12-28 23:31 | fal-ai/flux-pro/kontext/multi | поза felix_study@VP-STUDY-1 | 0.040 | 1.320 | ok, 1 img → gen |
+| 39 | 2026-12-28 23:31 | fal-ai/flux-pro/kontext/multi | поза felix_fount@VP-ALLEY-2 | 0.040 | 1.360 | ok, 1 img → gen |
+| 40 | 2026-12-28 23:31 | fal-ai/birefnet/v2 | вырезка felix_study@VP-STUDY-2 | 0.010 | 1.370 | ok, 1 img → cut0 |
+| 41 | 2026-12-28 23:31 | fal-ai/birefnet/v2 | вырезка felix_fount@VP-ALLEY-1 | 0.010 | 1.380 | ok, 1 img → cut0 |
+| 42 | 2026-12-28 23:31 | fal-ai/birefnet/v2 | вырезка felix_study@VP-STUDY-1 | 0.010 | 1.390 | ok, 1 img → cut0 |
+| 43 | 2026-12-28 23:31 | fal-ai/birefnet/v2 | вырезка felix_fount@VP-ALLEY-2 | 0.010 | 1.400 | ok, 1 img → cut0 |
+| 44 | 2026-12-28 23:33 | fal-ai/flux-pro/kontext/multi | поза felix_study@VP-STUDY-2 | 0.040 | 1.440 | ok, 1 img → gen |
+| 45 | 2026-12-28 23:33 | fal-ai/flux-pro/kontext/multi | поза felix_study@VP-STUDY-1 | 0.040 | 1.480 | ok, 1 img → gen |
+| 46 | 2026-12-28 23:33 | fal-ai/birefnet/v2 | вырезка felix_study@VP-STUDY-1 | 0.010 | 1.490 | ok, 1 img → cut0 |
+| 47 | 2026-12-28 23:33 | fal-ai/birefnet/v2 | вырезка felix_study@VP-STUDY-2 | 0.010 | 1.500 | ok, 1 img → cut0 |
+| 48 | 2026-12-28 23:36 | fal-ai/flux-pro/kontext/text-to-image | эталон: племянник, 4 вида | 0.040 | 1.540 | ok, 1 img → sheet |
+| 49 | 2026-12-28 23:36 | fal-ai/flux-pro/kontext/text-to-image | эталон: каталогизатор, 4 вида | 0.040 | 1.580 | ok, 1 img → sheet |
+| 50 | 2026-12-28 23:37 | fal-ai/flux-pro/kontext | эталон племянника: развязанная бабочка | 0.040 | 1.620 | ok, 1 img → sheet2 |
+| 51 | 2026-12-28 23:37 | fal-ai/flux-pro/kontext/multi | поза julian_gal@VP-GAL-1 | 0.040 | 1.660 | ok, 1 img → gen |
+| 52 | 2026-12-28 23:37 | fal-ai/flux-pro/kontext/multi | поза ida_room@VP-IDA-1 | 0.040 | 1.700 | ok, 1 img → gen |
+| 53 | 2026-12-28 23:37 | fal-ai/flux-pro/kontext/multi | поза ida_lib@VP-LIB-1 | 0.040 | 1.740 | ok, 1 img → gen |
+| 54 | 2026-12-28 23:37 | fal-ai/flux-pro/kontext/multi | поза ida_door_lantern@VP-GAL-1 | 0.040 | 1.780 | ok, 1 img → gen |
+| 55 | 2026-12-28 23:37 | fal-ai/flux-pro/kontext/multi | поза ida_maze@VP-MAZE-C | 0.040 | 1.820 | ok, 1 img → gen |
+| 56 | 2026-12-28 23:37 | fal-ai/flux-pro/kontext/multi | поза julian_bil@VP-BIL-1 | 0.040 | 1.860 | ok, 1 img → gen |
+| 57 | 2026-12-28 23:37 | fal-ai/birefnet/v2 | вырезка ida_door_lantern@VP-GAL-1 | 0.010 | 1.870 | ok, 1 img → cut0 |
+| 58 | 2026-12-28 23:37 | fal-ai/birefnet/v2 | вырезка julian_bil@VP-BIL-1 | 0.010 | 1.880 | ok, 1 img → cut0 |
+| 59 | 2026-12-28 23:37 | fal-ai/birefnet/v2 | вырезка ida_lib@VP-LIB-1 | 0.010 | 1.890 | ok, 1 img → cut0 |
+| 60 | 2026-12-28 23:37 | fal-ai/birefnet/v2 | вырезка ida_room@VP-IDA-1 | 0.010 | 1.900 | ok, 1 img → cut0 |
+| 61 | 2026-12-28 23:37 | fal-ai/birefnet/v2 | вырезка ida_maze@VP-MAZE-C | 0.010 | 1.910 | ok, 1 img → cut0 |
+| 62 | 2026-12-28 23:37 | fal-ai/birefnet/v2 | вырезка julian_gal@VP-GAL-1 | 0.010 | 1.920 | ok, 1 img → cut0 |
+| 63 | 2026-12-28 23:38 | fal-ai/flux-pro/kontext | Ида в лабиринте: ладонь прикрывает брошь | 0.040 | 1.960 | ok, 1 img → maze2 |
+| 64 | 2026-12-28 23:38 | fal-ai/birefnet/v2 | вырезка ida_maze@VP-MAZE-C | 0.010 | 1.970 | ok, 1 img → cut0 |
+| 65 | 2026-12-28 23:39 | fal-ai/flux-pro/kontext/text-to-image | эталон: хозяин (в камере), 4 вида | 0.040 | 2.010 | ok, 1 img → sheet |
+| 66 | 2026-12-28 23:39 | fal-ai/flux-pro/kontext/multi | поза tarn_quiet@VP-QUIET-1 | 0.040 | 2.050 | ok, 1 img → gen |
+| 67 | 2026-12-28 23:39 | fal-ai/birefnet/v2 | вырезка tarn_quiet@VP-QUIET-1 | 0.010 | 2.060 | ok, 1 img → cut0 |
+| 68 | 2026-12-28 23:40 | fal-ai/flux-pro/kontext/multi | поза tarn_quiet@VP-QUIET-1 | 0.040 | 2.100 | ok, 1 img → gen |
+| 69 | 2026-12-28 23:40 | fal-ai/birefnet/v2 | вырезка tarn_quiet@VP-QUIET-1 | 0.010 | 2.110 | ok, 1 img → cut0 |
+| 70 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет veronica | 0.040 | 2.150 | error: HTTP Error 422: Unprocessable Entity |
+| 71 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет martha | 0.040 | 2.190 | error: HTTP Error 422: Unprocessable Entity |
+| 72 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет felix | 0.040 | 2.230 | error: HTTP Error 422: Unprocessable Entity |
+| 73 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет julian | 0.040 | 2.270 | error: HTTP Error 422: Unprocessable Entity |
+| 74 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет cord | 0.040 | 2.310 | error: HTTP Error 422: Unprocessable Entity |
+| 75 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет ida | 0.040 | 2.350 | error: HTTP Error 422: Unprocessable Entity |
+| 76 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет veronica | 0.040 | 2.390 | ok, 1 img → gen |
+| 77 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет cord | 0.040 | 2.430 | ok, 1 img → gen |
+| 78 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет ida | 0.040 | 2.470 | ok, 1 img → gen |
+| 79 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет julian | 0.040 | 2.510 | ok, 1 img → gen |
+| 80 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет felix | 0.040 | 2.550 | ok, 1 img → gen |
+| 81 | 2026-12-28 23:53 | fal-ai/flux-pro/kontext | портрет martha | 0.040 | 2.590 | ok, 1 img → gen |
+| 82 | 2026-12-28 23:53 | fal-ai/birefnet/v2 | вырезка портрета ida | 0.010 | 2.600 | ok, 1 img → cut |
+| 83 | 2026-12-28 23:53 | fal-ai/birefnet/v2 | вырезка портрета cord | 0.010 | 2.610 | ok, 1 img → cut |
+| 84 | 2026-12-28 23:53 | fal-ai/birefnet/v2 | вырезка портрета felix | 0.010 | 2.620 | ok, 1 img → cut |
+| 85 | 2026-12-28 23:53 | fal-ai/birefnet/v2 | вырезка портрета veronica | 0.010 | 2.630 | ok, 1 img → cut |
+| 86 | 2026-12-28 23:53 | fal-ai/birefnet/v2 | вырезка портрета julian | 0.010 | 2.640 | ok, 1 img → cut |
+| 87 | 2026-12-28 23:53 | fal-ai/birefnet/v2 | вырезка портрета martha | 0.010 | 2.650 | ok, 1 img → cut |
+| 88 | 2026-12-28 23:54 | fal-ai/flux-pro/kontext | портрет cord | 0.040 | 2.690 | ok, 1 img → gen |
+| 89 | 2026-12-28 23:54 | fal-ai/birefnet/v2 | вырезка портрета cord | 0.010 | 2.700 | ok, 1 img → cut |
+| 90 | 2026-12-29 00:02 | fal-ai/flux-pro/kontext/text-to-image | эталон: инспектор | 0.040 | 2.740 | ok, 1 img → hald_ref |
+| 91 | 2026-12-29 00:02 | fal-ai/flux-pro/kontext | портрет clara | 0.040 | 2.780 | ok, 1 img → gen |
+| 92 | 2026-12-29 00:02 | fal-ai/flux-pro/kontext | портрет hald | 0.040 | 2.820 | ok, 1 img → gen |
+| 93 | 2026-12-29 00:02 | fal-ai/flux-pro/kontext | портрет tarn | 0.040 | 2.860 | ok, 1 img → gen |
+| 94 | 2026-12-29 00:02 | fal-ai/birefnet/v2 | вырезка портрета clara | 0.010 | 2.870 | ok, 1 img → cut |
+| 95 | 2026-12-29 00:02 | fal-ai/birefnet/v2 | вырезка портрета hald | 0.010 | 2.880 | ok, 1 img → cut |
+| 96 | 2026-12-29 00:02 | fal-ai/birefnet/v2 | вырезка портрета tarn | 0.010 | 2.890 | ok, 1 img → cut |
+| 97 | 2026-12-29 00:03 | fal-ai/flux-pro/kontext | хозяин: очки-лупы на лоб | 0.040 | 2.930 | ok, 1 img → gl |
+| 98 | 2026-12-29 00:03 | fal-ai/flux-pro/kontext | хозяин: очки-лупы на лоб | 0.040 | 2.970 | ok, 1 img → gl |
+| 99 | 2026-12-29 00:03 | fal-ai/birefnet/v2 | вырезка tarn_quiet@VP-QUIET-1 | 0.010 | 2.980 | ok, 1 img → cut0 |
+| 100 | 2026-12-29 00:03 | fal-ai/birefnet/v2 | вырезка портрета tarn | 0.010 | 2.990 | ok, 1 img → cut |
 
 Итого: $0.60 из $5.
 
@@ -95,3 +161,12 @@ sprite_base.json откатываются) → `chars/ba.py` (лист «заг�
 холл у телефона, гостиная (сидит в кресле — кресло часть спрайта, как в каркасе), будуар у двери.
 Ручка в пальцах видна на фонтане и у телефона; у лестницы — мелко. Под фигурой в будуаре тёмный круг — он в самой
 росписи будуара (на месте конуса каркаса), не в спрайте.
+
+### Феликс (5 спрайтов) — 28.12
+Эталон: `chars/felix_ref_gen.png` (4 вида: серый костюм-тройка в полоску, круглые очки, тонкие усы, платок в руке,
+руки чистые). Позы: фонтан ×2 и коридор — стоит, платок в левой руке (руки опущены, а не «перед собой», как в брифе:
+так ближе к каркасу и платок читается); кабинет ×2 — сидит на стуле, бумаги на коленях. В STUDY-2 он сидит за
+кроватью: новый ключ `pilot_install.py --hide-from-row 282` прячет всё ниже края кровати по всей ширине (новая фигура
+шире каркаса, его маска окклюзии её не закрывала). Зональный relit фонтана отложен (`*.blockout.relit.png`).
+Вырезка мебели (`pose.py --furniture`) теперь не берёт бледный пол/стену, которые генератор рисует под стулом.
+Листы: `chars/ref_sheet_felix.jpg`, `chars/before_after_felix.jpg`.
