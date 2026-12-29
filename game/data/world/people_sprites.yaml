@@ -38,10 +38,10 @@ sprites:
   image: martha_gal@VP-GAL-1
   tap: true
   yaw: 161.94
-  pitch: -12.84
-  width_deg: 8.82
-  height_deg: 18.4
-  dist: 5.4
+  pitch: -10.63
+  width_deg: 10.94
+  height_deg: 22.82
+  dist: 4.35
   px:
   - 220
   - 464
@@ -122,10 +122,10 @@ sprites:
   image: martha_gal_bell@VP-GAL-1
   tap: true
   yaw: 161.8
-  pitch: -12.77
-  width_deg: 8.21
-  height_deg: 18.41
-  dist: 5.3
+  pitch: -10.54
+  width_deg: 10.21
+  height_deg: 22.88
+  dist: 4.26
   px:
   - 205
   - 464
