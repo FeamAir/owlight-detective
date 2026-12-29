@@ -263,8 +263,6 @@ def people() -> None:
                 y_to = min(h - 1, int(env[i] + scale_px * 0.8))
                 ca[max(0, y_from):y_to + 1, x] = np.maximum(ca[max(0, y_from):y_to + 1, x], strength)
             ca = ndimage.gaussian_filter(ca, max(1.5, scale_px * 0.35)) * 0.65
-            if o.get("contact_only"):   # legs under a hem: no veil from the hem down to the floor, only the shadow at the soles
-                ca[: max(0, int(yb - 0.8 * scale_px))] = 0
             ell = np.clip(1 - (((xx - cx) / (fw * 0.55)) ** 2 + ((yy - yb) / scale_px) ** 2), 0, 1)
             ca = np.maximum(ca, ndimage.gaussian_filter(ell, 1.5) * 0.4)
             sa = np.clip(sa + ca * (1 - sa), 0, 0.85)
