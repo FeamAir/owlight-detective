@@ -1,0 +1,5 @@
+{
+ "_note": "characters round 3 (29.12, artist 2): Martha moved in front of the sofa (VP-GAL-1_sprite_place.json) — the blockout's sofa occlusion no longer applies.",
+ "martha_gal@VP-GAL-1": {"ignore_blockout": true},
+ "martha_gal_bell@VP-GAL-1": {"ignore_blockout": true}
+}

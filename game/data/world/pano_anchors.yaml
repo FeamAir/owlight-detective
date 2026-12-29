@@ -735,14 +735,14 @@ viewpoints:
         yaw: 264.0
         pitch: -7.0
         size_deg: 16.7
-      NPC-GAL-MARTHA:
-        yaw: 156.5
-        pitch: -7.9
-        size_deg: 19.1
-      NPC-GAL-MARTHA-BELL:
-        yaw: 156.5
-        pitch: -7.9
-        size_deg: 19.1
+      NPC-GAL-MARTHA:                     # 29.12: Martha moved in front of the sofa (VP-GAL-1_sprite_place.json)
+        yaw: 162.1
+        pitch: -9.5
+        size_deg: 23.7
+      NPC-GAL-MARTHA-BELL:                     # 29.12: Martha moved in front of the sofa (VP-GAL-1_sprite_place.json)
+        yaw: 162.1
+        pitch: -9.5
+        size_deg: 23.7
       exit:VP-GAL-1>VP-ARCH-1:
         yaw: 85.0
         pitch: -24.2
