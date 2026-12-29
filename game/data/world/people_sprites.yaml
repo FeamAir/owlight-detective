@@ -179,11 +179,11 @@ sprites:
   tap: true
   yaw: 162.02
   pitch: -37.11
-  width_deg: 19.92
+  width_deg: 31.35
   height_deg: 50.94
   dist: 1.5
   px:
-  - 244
+  - 384
   - 627
 - id: veronica_stairs
   figure: fig_veronica
