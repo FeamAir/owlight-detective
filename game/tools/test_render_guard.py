@@ -158,9 +158,10 @@ class Repository(unittest.TestCase):
             self.assertTrue(rg.is_protected(rel), rel)
             self.assertTrue((GAME / rel).exists(), f"{rel} is in the tree")
         self.assertFalse(rg.is_protected("assets/cu/photo_workshop_orig.jpg"))
-        # people_sprites.yaml follows its sprites (keyed list); the zone 6 blockout figures are taken out of the set
+        # people_sprites.yaml follows its sprites (keyed list); the zone 6 blockout figures were taken out of the set
+        # until painted — since characters round 3 (29.12, docs/art/characters-log.md) every figure is painted, kept
         self.assertIn(("data/world/people_sprites.yaml", "assets/people/{}.png", "sprites.image"), rg.keyed())
-        self.assertFalse(rg.is_protected("assets/people/martha_gal@VP-GAL-1.png"))
+        self.assertTrue(rg.is_protected("assets/people/martha_gal@VP-GAL-1.png"))
 
     def test_composed_panoramas_are_current(self):
         """art_src/painted/pano_layers.yaml (zone 5+ day orangery): the panorama = painted base + artist layer."""
