@@ -1,4 +1,11 @@
 {
- "_note": "zone 1 r19 (owner's shot): Veronica stood on the fountain's rim — moved right onto the gravel, between the end of the rim (~38°) and Felix; her feet at the same depth as his (same distance, same size). Touch zone 38.1–44.3° (at 41.8° the tower door zone took the top of her «…» — data_build touch rule), Felix's from 45.4°, «К дому» (43°, −26°) below. Degrees of the viewpoint; + yaw right, + pitch up.",
- "veronica_fount@VP-ALLEY-1": {"dyaw": 6.51, "dpitch": 0.0}
+ "_note": "zone 1 r19 (owner's shot): Veronica stood on the fountain's rim — moved right onto the gravel, between the end of the rim (~38°) and Felix; her feet at the same depth as his (same distance, same size). Touch zone 38.1–44.3° (at 41.8° the tower door zone took the top of her «…» — data_build touch rule), Felix's from 45.4°, «К дому» (43°, −26°) below. Degrees of the viewpoint; + yaw right, + pitch up. 30.12: Felix out of the tower doorway (the door must be seen and tapped) — to the right of it on the paving, same depth and size (6.5 m, 1.77 m), clear of HS-ALLEY-TOWERDOOR and the terrace steps.",
+ "veronica_fount@VP-ALLEY-1": {
+  "dyaw": 6.51,
+  "dpitch": 0.0
+ },
+ "felix_fount@VP-ALLEY-1": {
+  "dyaw": 11.57,
+  "dpitch": 0.0
+ }
 }

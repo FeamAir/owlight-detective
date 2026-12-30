@@ -51,8 +51,8 @@ viewpoints:
         yaw: 49.7
         pitch: -1.3
         size_deg: 8.0
-      NPC-FOUNT:
-        yaw: 41.7
+      NPC-FOUNT:                     # 30.12: Felix moved out of the tower door (60°); Veronica 41°
+        yaw: 50.6
         pitch: -5.8
         size_deg: 27.3
       NPC-PORCH:

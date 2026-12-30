@@ -359,7 +359,7 @@ sprites:
   vp: VP-ALLEY-1
   image: felix_fount@VP-ALLEY-1
   tap: true
-  yaw: 48.43
+  yaw: 60.0
   pitch: -5.54
   width_deg: 6.1
   height_deg: 14.81
