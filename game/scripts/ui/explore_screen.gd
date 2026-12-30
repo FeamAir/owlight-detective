@@ -1297,6 +1297,12 @@ func _process(delta: float) -> void:
 		# … and while the screen's feedback card («Неверно») holds that row the strip steps out of sight (the line
 		# keeps running and stays in the line log): raised, it would cover the sources again
 		var veil := low and top_ov is PuzzleScreen and (top_ov as PuzzleScreen).card_visible()
+		# QA full-run r1 С-3: the solve card takes the middle of every puzzle screen — the strip covered its last line
+		#   («Открылось: …», the end of «Почему»), often with a thought of the scene before; it steps out of sight too
+		veil = veil or (top_ov is PuzzleScreen and (top_ov as PuzzleScreen).solve_card_visible())
+		# QA full-run r1 Н-4: the notebook, the pause, the settings and an examined item (the ticket) are reading
+		#   windows with text down to the bottom edge and no free row — the strip would sit over their text
+		veil = veil or top_ov is NotebookPanel or top_ov is PauseMenu or top_ov is SettingsPanel or top_ov is ItemInspect
 		_sub_panel.modulate.a = 0.0 if veil else 1.0
 		_sub_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE if veil else Control.MOUSE_FILTER_STOP
 		_sub_panel.anchor_left = 0.23 if low or top else 0.16
@@ -1361,19 +1367,8 @@ func _process(delta: float) -> void:
 		show_goal_plate(_pending_plate)
 		_pending_plate = ""
 	_toast.visible = not covered
-	var below := _goal_plate.get_rect().end.y + 8.0 if _goal_plate.visible else 24.0
-	_toast.offset_top = below
-	_toast.offset_bottom = below + maxf(66.0, _toast.get_combined_minimum_size().y)
-	# the place caption never sits under the goal plate or a toast (QA zone 3 r1 Н1: a two-line «Добавлено…» over
-	# «Комната Юлиана»): it goes below whichever is shown
-	var place_top := _place_top_base
-	if _goal_plate.visible:
-		place_top = maxf(place_top, below)
-	if _toast.visible and _toast.text != "":
-		place_top = maxf(place_top, below + maxf(66.0, _toast.get_combined_minimum_size().y) + 8.0)
-	_place.offset_top = place_top
-	_place.offset_bottom = place_top + 84.0
-	# toasts
+	# toasts — before the layout below (QA full-run r1 Н-3: a new two-line toast was laid out a frame late, over the
+	# place caption)
 	if covered and _toast_time <= 0.0:
 		pass                                  # toasts wait until the overlay closes
 	elif _toast_time > 0.0:
@@ -1384,6 +1379,18 @@ func _process(delta: float) -> void:
 		_toast_time = 2.2
 	else:
 		_toast.text = ""
+	var below := _goal_plate.get_rect().end.y + 8.0 if _goal_plate.visible else 24.0
+	_toast.offset_top = below
+	_toast.offset_bottom = below + maxf(66.0, _toast.get_combined_minimum_size().y)
+	# the place caption never sits under the goal plate or a toast (QA zone 3 r1 Н1: a two-line «Добавлено…» over
+	# «Комната Юлиана»): it goes below whichever is shown
+	var place_top := _place_top_base
+	if _goal_plate.visible:
+		place_top = maxf(place_top, below)
+	if _toast.visible and _toast.text != "":
+		place_top = maxf(place_top, below + maxf(66.0, _toast.get_combined_minimum_size().y) + 16.0)
+	_place.offset_top = place_top
+	_place.offset_bottom = place_top + 84.0
 	_update_tutorial()
 
 

@@ -230,6 +230,11 @@ func card_visible() -> bool:
 	return _card != null and _card.visible
 
 
+## The solve card (reaction, «Почему», «Открылось») is on screen.
+func solve_card_visible() -> bool:
+	return _solved_mode and card_visible()
+
+
 ## Fits the body font so the card stays within _card_max_frac of the screen height (solve card: SOLVED_MAX_FRAC).
 func _fit_card() -> void:
 	if _card == null or not _card.visible:
