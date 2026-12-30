@@ -95,35 +95,35 @@ patches:
   bookcase_open:
     shown_in:
     - cam:
-        pitch: -8.57
-        rect: [0.135, 0.268125, 0.936, 0.691875]
-        tx: 0.959805
-        ty: 1.535689
-        yaw: 228.89
-      height_deg: 65.85
+        pitch: -9.03
+        rect: [0.154788, 0.261875, 0.729399, 0.70625]
+        tx: 1.109152
+        ty: 1.976217
+        yaw: 232.63
+      height_deg: 81.99
       image: bookcase_open_at_VP-STUDY-1
-      pitch: -5.04
-      px: [801, 678]
+      pitch: -5.38
+      px: [516, 711]
       vp: VP-STUDY-1
-      width_deg: 74.84
-      yaw: 232.8
+      width_deg: 64.31
+      yaw: 225.29
     - cam:
-        pitch: -4.93
-        rect: [0.143777, 0.2025, 0.944206, 0.7425]
-        tx: 0.492109
-        ty: 0.563215
-        yaw: 202.46
-      height_deg: 33.78
+        pitch: -5.11
+        rect: [0.179379, 0.195625, 0.675141, 0.7625]
+        tx: 0.562433
+        ty: 0.635518
+        yaw: 204.34
+      height_deg: 39.48
       image: bookcase_open_at_VP-STUDY-2
-      pitch: -3.15
-      px: [1119, 864]
+      pitch: -3.57
+      px: [702, 907]
       vp: VP-STUDY-2
-      width_deg: 42.92
-      yaw: 204.94
+      width_deg: 30.97
+      yaw: 199.65
     - closeup: cu_study_bookcase_open
       image: bookcase_open_at_cu_study_bookcase_open
-      px: [999, 720]
-      rect: [0.0, 0.0, 0.6244, 1.0]
+      px: [1298, 720]
+      rect: [0.1888, 0.0, 0.8113, 1.0]
   bookcase_seam:
     shown_in:
     - cam:
