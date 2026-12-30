@@ -2,6 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bs5n63i5glj3c"
+path="res://.godot/imported/pan_doc_n1_noon.jpg-0e99b1a02ec750dbca68760532ec0c74.ctex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://assets/pano/pan_doc_n1_noon.jpg"
+dest_files=["res://.godot/imported/pan_doc_n1_noon.jpg-0e99b1a02ec750dbca68760532ec0c74.ctex"]
 
 [params]
 
