@@ -97,7 +97,15 @@ func _find(node: Node, cls: String) -> Node:
 ## Presses "Next ›" on a solved puzzle screen (the real button) and waits.
 func _next(scr: Node) -> void:
 	# v2.0-C.1: a reward is shown on the velvet and taken first (GATE-03: the study key on its hook)
+	# brief 97 п. 3: before it, the opened container's close-up for a moment (reward.show_closeup — GATE-03)
+	var flashed := false
 	for i in 30:
+		if "closeup_flash" in scr and is_instance_valid(scr.closeup_flash):
+			flashed = true
+			if i == 0:
+				await _shot("%s_closeup_flash" % scr.pz.to_lower())
+			await create_timer(0.3).timeout
+			continue
 		if not ("reward_view" in scr) or not is_instance_valid(scr.reward_view):
 			break
 		if scr.reward_view.waiting():
@@ -106,6 +114,9 @@ func _next(scr: Node) -> void:
 			scr.reward_view.take_all()
 		await create_timer(0.3).timeout
 	await _frames(3)
+	var sc_asset := str(scr.node().get("reward", {}).get("show_closeup", {}).get("asset", ""))
+	if sc_asset != "":
+		_expect(scr.closeup_flashed == sc_asset, "%s: the opened container's close-up was shown before the reward (%s)" % [scr.pz, flashed])
 	_expect(scr._done and scr._action != null and scr._action.visible, "%s: Next button after solving" % scr.pz)
 	_expect(scr.card_visible() and scr.card_layout()["fits"], "%s: solved card fits on screen %s" % [scr.pz, str(scr.card_layout())])
 	var tx: Dictionary = scr.solved_texts()

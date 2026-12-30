@@ -64,7 +64,8 @@ nodes:
     hotspot: HS-GATE-KEYBOX
     requires: { all_of: [GT-P03], items: [IT-TICKET] }
     unlocks: [IT-STUDY-KEY]
-    reward: { reveal: keybox, take: manual }   # v2.0-C.1 (slice-01-spec 16.2): the key on its hook → «Взять»
+    reward: { reveal: keybox, take: manual,    # v2.0-C.1 (slice-01-spec 16.2): the key on its hook → «Взять»
+              show_closeup: { asset: cu_gate_keybox_open, seconds: 1.5 } }   # brief 97 п. 3: the open box for a moment
     on_solved_line: DLG-GATE-009
     logic_line: LOGIC-GATE-03
     # engine: правила (test-set GATE-03, «Обратная связь»): departure — время отправления; duration — время в пути;

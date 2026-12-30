@@ -523,6 +523,12 @@ func finish(title_key: String = "pz.solved_generic") -> void:
 		cap = Game.line(str(rw["caption_line"]))
 	if "title_label" in self and get("title_label") != null:
 		(get("title_label") as Control).visible = false        # QA pass 3 C8: no two texts in the question row
+	# brief 97 п. 3: the container opened — its close-up for a moment (reward.show_closeup: GATE-03 the open key box)
+	var sc: Dictionary = rw.get("show_closeup", {})
+	if str(sc.get("asset", "")) != "":
+		await flash_closeup(str(sc["asset"]), float(sc.get("seconds", 1.5)))
+		if not is_inside_tree():
+			return
 	reward_view = RewardView.new().setup(items, reads, cap)
 	reward_view.done.connect(func() -> void:
 		reward_view = null
@@ -546,6 +552,31 @@ func finish(title_key: String = "pz.solved_generic") -> void:
 
 
 var reward_view: RewardView         # the reward on the velvet, while it waits to be taken
+var closeup_flash: Control          # the opened container's close-up while it is shown (show_closeup)
+var closeup_flashed := ""           # the asset of the last such close-up (smoke tests read it)
+
+
+## The close-up of the opened container with what lies in it (CloseupScreen: patch and item layers), taps swallowed,
+## for `seconds`; then it is gone.
+func flash_closeup(asset_name: String, seconds: float) -> void:
+	var box := Control.new()
+	box.name = "CloseupFlash"
+	UiKit.full_rect(box)
+	box.mouse_filter = Control.MOUSE_FILTER_STOP
+	var cu := CloseupScreen.new().setup(asset_name)
+	cu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	box.add_child(cu)
+	var shield := Control.new()            # over the close-up: its own buttons do not take taps
+	UiKit.full_rect(shield)
+	shield.mouse_filter = Control.MOUSE_FILTER_STOP
+	box.add_child(shield)
+	add_child(box)
+	closeup_flash = box
+	closeup_flashed = asset_name
+	await get_tree().create_timer(seconds).timeout
+	closeup_flash = null
+	if is_instance_valid(box):
+		box.queue_free()
 
 
 func _finish_card(title_key: String) -> void:
