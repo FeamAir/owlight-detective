@@ -253,6 +253,33 @@ static func cam_frame(cam: Dictionary) -> Dictionary:
 	return {"basis": bas, "m": m}
 
 
+## The image point uv of a direction in a sprite_frame / cam_frame — the inverse of sprite_dir; Vector2(-1, -1) when
+## the direction is behind the frame. uv outside 0…1 — outside the image (tap tests of people, explore_screen).
+static func sprite_uv(frame: Dictionary, d: Vector3) -> Vector2:
+	var l := (frame["basis"] as Basis).inverse() * d
+	if -l.z <= 1e-6:
+		return Vector2(-1.0, -1.0)
+	var px := l.x / -l.z
+	var py := l.y / -l.z
+	var m: PackedFloat64Array = frame["m"]
+	# (x w, y w, w) = M (u, v, 1) with M = [[m0 m1 m2] [m3 m4 m5] [m6 m7 1]] → (u, v, 1) ~ M⁻¹ (px, py, 1)
+	var a := m[0]; var b := m[1]; var c := m[2]
+	var dd := m[3]; var e := m[4]; var f := m[5]
+	var g := m[6]; var h := m[7]; var i := 1.0
+	var A := e * i - f * h
+	var B := -(dd * i - f * g)
+	var C := dd * h - e * g
+	var det := a * A + b * B + c * C
+	if absf(det) < 1e-12:
+		return Vector2(-1.0, -1.0)
+	var u := (A * px + (-(b * i - c * h)) * py + (b * f - c * e)) / det
+	var v := (B * px + (a * i - c * g) * py + (-(a * f - c * dd))) / det
+	var w := (C * px + (-(a * h - b * g)) * py + (a * e - b * dd)) / det
+	if absf(w) < 1e-12:
+		return Vector2(-1.0, -1.0)
+	return Vector2(u / w, v / w)
+
+
 ## Direction of the image point uv ((0, 0) top-left … (1, 1) bottom-right) of a sprite_frame.
 static func sprite_dir(frame: Dictionary, uv: Vector2) -> Vector3:
 	var m: PackedFloat64Array = frame["m"]

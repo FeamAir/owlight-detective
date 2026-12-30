@@ -342,3 +342,34 @@ func test_cam_frame_is_the_pinhole() -> void:
 	var bas := Basis.looking_at(PanoMath.dir_from(30.0, -10.0), Vector3.UP)
 	var want := (bas * Vector3(tx, -ty, -1.0)).normalized()                     # the picture's bottom-right corner
 	near(rad_to_deg(PanoMath.sprite_dir(fr, Vector2(1, 1)).angle_to(want)), 0.0, 1e-3, "corner")
+
+
+## sprite_uv is the inverse of sprite_dir (people tap test), for a corner-quad frame and a camera frame.
+func test_sprite_uv_inverts_sprite_dir() -> void:
+	var frames := [PanoMath.sprite_frame(37.0, -8.0, 6.0, 18.0), PanoMath.sprite_frame(350.0, 12.0, 30.0, 10.0),
+		PanoMath.cam_frame({"yaw": 120.0, "pitch": -5.0, "tx": 0.7, "ty": 0.35, "rect": [0.2, 0.1, 0.6, 0.9]})]
+	for fr in frames:
+		for uv in [Vector2(0.1, 0.1), Vector2(0.5, 0.5), Vector2(0.9, 0.3), Vector2(0.25, 0.95)]:
+			var back := PanoMath.sprite_uv(fr, PanoMath.sprite_dir(fr, uv))
+			check(back.distance_to(uv) < 1e-4, "uv %s → %s" % [uv, back])
+	check(PanoMath.sprite_uv(frames[0], -PanoMath.dir_from(37.0, -8.0)).x < 0.0, "behind the frame: no uv")
+
+
+## Revisit 30.12 (fountain over Martha on ALLEY-1): a person wins over an overlapping zone where her pixels are seen;
+## on the transparent part of her box, and away from her, the zone wins as before.
+func test_person_wins_where_her_pixels_are_seen() -> void:
+	var img := Image.create(40, 120, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	img.fill_rect(Rect2i(0, 0, 20, 120), Color(0.5, 0.4, 0.3, 1.0))       # the left half of the picture is the person
+	var fig := {"id": "NPC:MARTHA", "tex": ImageTexture.create_from_image(img), "yaw": 100.0, "pitch": 0.0,
+		"width_deg": 4.0, "height_deg": 12.0, "alpha": 1.0}
+	var npc := {"id": "NPC:MARTHA", "yaw": 100.0, "pitch": 0.0, "size_deg": 4.0, "priority": 0.0,
+		"hit": {"left": 2.0, "right": 2.0, "up": 8.0, "down": 6.0}}
+	var fountain := {"id": "HS-ALLEY-FOUNTAIN", "yaw": 101.0, "pitch": -2.0, "size_deg": 20.0}
+	var hss := [fountain, npc]
+	eq(PanoramaView.pick_hotspot(hss, [fig], Vector2(99.0, 0.0), 1.0), "NPC:MARTHA", "on her pixels: Martha")
+	eq(PanoramaView.pick_hotspot(hss, [fig], Vector2(101.0, 0.0), 1.0), "HS-ALLEY-FOUNTAIN", "her box, no pixels: the fountain")
+	eq(PanoramaView.pick_hotspot(hss, [fig], Vector2(106.0, -2.0), 1.0), "HS-ALLEY-FOUNTAIN", "away from her: the fountain")
+	fig["alpha"] = 0.0
+	eq(PanoramaView.pick_hotspot(hss, [fig], Vector2(99.0, 0.0), 1.0), "HS-ALLEY-FOUNTAIN", "a figure not drawn wins nothing")
+	eq(PanoramaView.pick_hotspot([npc], [], Vector2(99.0, 0.0), 1.0), "NPC:MARTHA", "no figure picture: her zone as before")

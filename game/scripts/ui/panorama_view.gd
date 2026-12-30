@@ -41,7 +41,8 @@ var decals: Array = []      # [{kind: "sign"/"wallclock"/"drawer", sign, yaw, pi
 var badges: Array = []
 ## v1.4 people and props over the panorama (sprites of world/people_sprites.yaml, NpcLogic.present / props):
 ## [{id, tex, yaw, pitch, width_deg, height_deg, talk (the «…» bubble), alpha, breathe}]. Drawn under the marks;
-## their tap zones are hotspots of priority 0 (added by the screen), so doors, marks and zones always win.
+## their tap zones are hotspots of priority 0 (added by the screen): doors and marks always win, zones win only off
+## the figure's own pixels (pick_hotspot).
 var figures: Array = []
 var route_to := ""          # v1.4 map route (spec 14.7): the mark leading to this viewpoint glows until arrival
 var show_debug := false
@@ -463,8 +464,9 @@ func _gui_input(ev: InputEvent) -> void:
 
 
 ## What is under a screen point — one rule for all panoramas and screens (spec 14.1 п. 5, 14.9 п. 1):
-## doors and transition marks (and a zone's mark, e.g. «К дому») win over zones; among zones the higher `priority`
-## wins (default 1; figures of people 0), then the smaller zone, then the nearer centre. A hotspot is a circle of
+## doors and transition marks (and a zone's mark, e.g. «К дому») win over zones; a person wins over zones where the
+## figure's pixels are seen (pick_hotspot); among zones the higher `priority` wins (default 1; figures of people 0),
+## then the smaller zone, then the nearer centre. A hotspot is a circle of
 ## size_deg (at least 48 dp) or, with `hit`, a yaw/pitch box around its centre (hotspots.yaml: hit: {left, right,
 ## up, down} in degrees) — so a big zone (the fountain) does not swallow what stands behind it (the house).
 func pick(pos: Vector2) -> Dictionary:
@@ -490,19 +492,68 @@ func pick(pos: Vector2) -> Dictionary:
 			best_ratio = dist / r
 	if best["type"] != "none":
 		return best
+	var hid := pick_hotspot(hotspots, figures, yp, min_r)
+	if hid != "":
+		best = {"type": "hotspot", "id": hid, "index": -1, "yaw": yp.x, "pitch": yp.y}
+	return best
+
+
+## The hotspot under a direction (pick without the marks). A person wins where the figure's own pixels are seen
+## (alpha ≥ FIGURE_ALPHA_HIT, the topmost figure first): the fountain or a door zone round Martha no longer takes the
+## tap on her (revisit 30.12, data_build touch rule); on the transparent rest of the figure's box the zones win as
+## before. Otherwise: the higher `priority`, then the smaller zone, then the nearer centre.
+static func pick_hotspot(hss: Array, figs: Array, yp: Vector2, min_r: float) -> String:
+	var npc_zones := {}
+	for h in hss:
+		if str(h["id"]).begins_with("NPC:") and zone_hit(h, yp, min_r).x >= 0.0:
+			npc_zones[str(h["id"])] = true
+	for k in range(figs.size() - 1, -1, -1):
+		var f: Dictionary = figs[k]
+		if npc_zones.has(str(f.get("id", ""))) and figure_opaque_at(f, yp):
+			return str(f["id"])
+	var best := ""
 	var best_pr := -INF
 	var best_r := INF
-	for h in hotspots:
+	var best_ratio := INF
+	for h in hss:
 		var hz := zone_hit(h, yp, min_r)
 		if hz.x < 0.0:
 			continue
 		var pr := float(h.get("priority", 1))
 		if pr > best_pr or (pr == best_pr and (hz.x < best_r or (hz.x == best_r and hz.y < best_ratio))):
-			best = {"type": "hotspot", "id": h["id"], "index": -1, "yaw": yp.x, "pitch": yp.y}
+			best = str(h["id"])
 			best_pr = pr
 			best_r = hz.x
 			best_ratio = hz.y
 	return best
+
+
+const FIGURE_ALPHA_HIT := 0.5
+
+
+## Is the figure's picture opaque in this direction? (its sprite frame as drawn, without the breathing; the image is
+## read once and kept in the figure dictionary)
+static func figure_opaque_at(f: Dictionary, yp: Vector2) -> bool:
+	var tex: Texture2D = f.get("tex")
+	if tex == null or float(f.get("alpha", 1.0)) <= 0.01:
+		return false
+	var fr: Dictionary = f.get("frame", {})
+	if fr.is_empty():
+		fr = PanoMath.sprite_frame(float(f["yaw"]), float(f["pitch"]), float(f["width_deg"]), float(f["height_deg"]))
+	var uv := PanoMath.sprite_uv(fr, PanoMath.dir_from(yp.x, yp.y))
+	if uv.x < 0.0 or uv.y < 0.0 or uv.x >= 1.0 or uv.y >= 1.0:
+		return false
+	var img: Image = f.get("_img")
+	if img == null:
+		img = tex.get_image()
+		if img == null:
+			return false
+		if img.is_compressed():
+			img.decompress()
+		f["_img"] = img
+	var px := Vector2i(clampi(int(uv.x * img.get_width()), 0, img.get_width() - 1),
+		clampi(int(uv.y * img.get_height()), 0, img.get_height() - 1))
+	return img.get_pixelv(px).a >= FIGURE_ALPHA_HIT
 
 
 ## Hit test of one hotspot at a direction: Vector2(size key — smaller wins, 0..1 distance from the centre),
