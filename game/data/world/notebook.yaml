@@ -711,7 +711,7 @@ margin_notes:
   - { text: nb.margin.diary,     when: has_doc.DOC-DIARY-1014 }
   - { text: nb.margin.clips,     when: has_doc.DOC-CLIP-001 }
   - { text: nb.margin.note,      when: has_doc.DOC-PATH-000 }
-  - { text: nb.margin.newspaper, when: [line.DLG-LIV-002, has_doc.DOC-PATH-000] }
+  - { text: nb.margin.newspaper, when: seen.newspaper_after_note }   # brief 97 п. 5: записка прочитана раньше газеты (hotspots HS-LIV-FIREPLACE set_if)
   - { text: nb.margin.wire,      when: solved.PZ-KIT-01 }
   - { text: nb.margin.feather,   when: solved.PZ-HALL-01 }
   # зона 3 (slice-03-texts)

@@ -327,6 +327,7 @@ func _zone3(lvl: String) -> void:
 	await _talk(ex, "VERONICA", "VERONICA.notstroll")
 	_expect(_g.state.has("ev.EV-P21") and _g.state.gate_open("GT-P21"), "П21: Veronica lets Clara upstairs (GT-P21 by G-06)")
 	await _tap_hs(ex, "HS-HALL-STAIRS")
+	await _confirm_zone3(ex)               # the test start leaves KIT-02 and LIV-03 open
 	await create_timer(0.9).timeout
 	await _skip_scenes(ex)
 	_expect(main._screen == ex and _g.state.vp == "VP-GAL-1" and _g.state.has("ev.EV-ZONE3-ENTER"),
@@ -438,3 +439,16 @@ func _zone3(lvl: String) -> void:
 	var stats := Zone3.end_stats(_g.state)
 	_expect(stats["puzzles"] == (8 if lvl == "hard" else 10) and stats["puzzles_total"] == 10, "puzzles %s" % str(stats))
 	_expect(_g.load_game() and _g.state.has("ev.EV-ZONE3-END") and _g.state.has("ev.EV-ZONE4-ENTER"), "the save after the hand-over")
+
+
+## Brief 97 п. 2: a zone-2 bonus left — the library door / the stairs show the confirm card; «Продолжить».
+func _confirm_zone3(ex: Node) -> void:
+	await _frames(4)
+	var pressed := false
+	for b: Node in ex.find_children("*", "Button", true, false):
+		if (b as Button).text == _g.t("UI-END2-07") and (b as Button).is_visible_in_tree():
+			(b as Button).pressed.emit()
+			pressed = true
+			break
+	_expect(pressed, "a zone-2 bonus left: the confirm card with «Продолжить» (brief 97 п. 2)")
+	await _frames(4)

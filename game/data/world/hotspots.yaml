@@ -527,7 +527,9 @@ hotspots:
       - when: {flag: solved.PZ-LIV-01}
         line: DLG-LIV-003
       - {when: null, open_puzzle: PZ-LIV-01}
-    on_first: {line: DLG-LIV-002, set: [seen.tiles_basket]}
+    # brief 97 п. 5: the newspaper thought (nb.margin.newspaper) only if the «Midnight» note was read before it
+    on_first: {line: DLG-LIV-002, set: [seen.tiles_basket],
+               set_if: [{when: has_doc.DOC-PATH-000, set: [seen.newspaper_after_note]}]}
   - id: HS-LIV-BOX
     vp: VP-LIV-1
     pos: { yaw: 308.5, pitch: 8.4, size_deg: 8.9 }

@@ -200,11 +200,18 @@ func test_p21_talk_and_the_end_of_the_zone() -> void:
 	st.solve("PZ-HALL-01")
 	st.give("IT-LIB-KEY")
 	var u := Zone2.end_unsolved(st, "HS-HALL-STAIRS")
-	eq(u["puzzles"], ["PZ-KIT-02", "PZ-LIV-03"], "the bonuses of zone 2 left (statistics; no confirm card in the continuous game)")
+	eq(u["puzzles"], ["PZ-KIT-02", "PZ-LIV-03"], "the bonuses of zone 2 left")
 	check(not u["rooms"].has("OTHER_EXIT"), "no «вторая дверь» any more: %s" % str(u["rooms"]))
-	# decision 55 (slice-03-spec 2.1): both branches done — the stairs hand over to zone 3, no «Конец зоны 2» screen
-	var e := Interactions.tap_hotspot(st, "HS-HALL-STAIRS")
-	eq([e["kind"], e["to"]], ["zone3_enter", "VP-GAL-1"], "both branches: the stairs lead into zone 3")
+	# brief 97 п. 2: a bonus left — the stairs ask first (UI-END2-05…08, rooms listed on easy); «Остаться» changes nothing
+	var c := Interactions.tap_hotspot(st, "HS-HALL-STAIRS")
+	eq(c["kind"], "zone3_enter_confirm", "bonuses left: the confirm card")
+	check(Array(c["unseen_zones"]).size() >= 1 and Array(c["unseen_zones"]) == Array(c["optional_zones"]),
+		"easy: the rooms of the bonuses, all «только необязательное»: %s" % str(c["unseen_zones"]))
+	check(not st.has("ev.EV-ZONE2-END") and not st.has("ev.EV-ZONE3-ENTER"), "the card alone ends nothing")
+	eq(Interactions.tap_hotspot(st, "HS-HALL-STAIRS")["kind"], "zone3_enter_confirm", "after «Остаться» it asks again")
+	# decision 55 (slice-03-spec 2.1): «Продолжить» — the stairs hand over to zone 3, no «Конец зоны 2» screen
+	var e := Zone2.enter_zone3(st, "HS-HALL-STAIRS")
+	eq([e["kind"], e["to"]], ["zone3_enter", "VP-GAL-1"], "«Продолжить»: the stairs lead into zone 3")
 	check(st.has("ev.EV-ZONE2-END") and not st.active_goals().has("G-07"), "EV-ZONE2-END closes G-07")
 	check(st.has("ev.EV-ZONE3-ENTER") and st.has("ev.EV-EVENING-1"), "zone 3 begins: the clock strikes six")
 	eq(Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")["kind"], "door_open", "the library door with the key after the stairs (П20)")
@@ -418,3 +425,33 @@ func test_test_start_entry_never_in_release() -> void:
 	check(ts.size() >= 5, "five checkpoints: %d" % ts.size())
 	for sp in ts:
 		check(data.raw.get("strings", {}).has(str(sp["label_key"])), "label %s" % sp["label_key"])
+
+
+## Brief 97 п. 5: the newspaper thought (nb.margin.newspaper) only when the «Midnight» note was read before the
+## newspaper on the tiles (HS-LIV-FIREPLACE on_first set_if); the other order — no thought, also later.
+func test_newspaper_thought_only_after_the_note() -> void:
+	var has_note := func(s: GameState) -> bool: return NotebookPanel.margin_notes(s).has("nb.margin.newspaper")
+	var a := _house("normal")
+	a.vp = "VP-LIV-1"
+	Interactions.tap_hotspot(a, "HS-LIV-FIREPLACE")
+	check(a.has("seen.tiles_basket") and not a.has("seen.newspaper_after_note"), "the newspaper seen first")
+	a.give("DOC-PATH-000")
+	check(not has_note.call(a), "newspaper first, the note later: no thought")
+	var b := _house("normal")
+	b.give("DOC-PATH-000")
+	b.vp = "VP-LIV-1"
+	Interactions.tap_hotspot(b, "HS-LIV-FIREPLACE")
+	check(b.has("seen.newspaper_after_note") and has_note.call(b), "the note first, then the newspaper: the thought")
+
+
+## Brief 97 п. 2: with the zone-2 bonuses solved the library door enters zone 3 at once (no card).
+func test_no_confirm_card_when_the_bonuses_are_done() -> void:
+	var st := _house("normal")
+	_case_done(st)
+	NpcLogic.finish_topic(st, "HALL", "VERONICA.notstroll")
+	st.solve("PZ-HALL-01")
+	st.give("IT-LIB-KEY")
+	st.solve("PZ-KIT-02")
+	st.solve("PZ-LIV-03")
+	st.vp = "VP-HALL-1"
+	eq(Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")["kind"], "zone3_enter", "bonuses done: straight into zone 3")

@@ -45,8 +45,15 @@ static func tap_kind(st: GameState, hs_id: String, a: Dictionary, res: Dictionar
 		"zone_end":
 			if st.cond_ok(a.get("requires")):
 				if end_ready(st) and not Zone3.handoff(st.data).is_empty():
-					# decision 55 / slice-03-spec 2.1: the continuous game — zone 3 begins at this door (no end screen)
-					Zone3.enter(st, hs_id, res)
+					# decision 55 / slice-03-spec 2.1: the continuous game — zone 3 begins at this door (no end screen);
+					# brief 97 п. 2: a bonus of zone 2 left — first the confirm card (UI-END2-05…08), as in the other zones
+					var u := end_unsolved(st, hs_id)
+					if u["all_done"]:
+						Zone3.enter(st, hs_id, res)
+					else:
+						res["kind"] = "zone3_enter_confirm"
+						res["unseen_zones"] = u["rooms"]
+						res["optional_zones"] = u["optional_rooms"]
 				elif end_ready(st):
 					zone_end(st, hs_id, res)
 				else:
@@ -153,6 +160,15 @@ static func end_door_open(st: GameState, hs_id: String) -> bool:
 		if ok:
 			return true
 	return false
+
+
+## «Продолжить» on the confirm card at the library door / the stairs (brief 97 п. 2): zone 3 begins at that door.
+## «Остаться» changes nothing — the next touch asks again.
+static func enter_zone3(st: GameState, hs_id: String) -> Dictionary:
+	var res := Interactions._result()
+	res["hotspot"] = hs_id
+	Zone3.enter(st, hs_id, res)
+	return res
 
 
 ## What is not done at the end (the confirm card): puzzles of the list unsolved, the other door still closed.

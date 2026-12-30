@@ -689,9 +689,10 @@ func _full_path_normal() -> void:
 			c.close()
 	await _frames(3)
 	await _tap_hs(ex, "HS-HALL-STAIRS")
+	await _confirm_zone3(ex)               # KIT-02 and LIV-03 are still open here
 	await create_timer(0.9).timeout
 	await _skip_scenes(ex)
-	_expect(main._screen == ex and not ex.has_overlay(), "the stairs: no end screen, no confirm card %s" % [ex._overlays.get_children().map(func(c): return c.name)])
+	_expect(main._screen == ex and not ex.has_overlay(), "the stairs: no end screen after «Продолжить» %s" % [ex._overlays.get_children().map(func(c): return c.name)])
 	_expect(_g.state.vp == "VP-GAL-1" and _g.state.has("ev.EV-ZONE2-END") and _g.state.has("ev.EV-ZONE3-ENTER"),
 		"the stairs lead into zone 3 (%s)" % _g.state.vp)
 	await _shot("zone3_gallery")
@@ -740,3 +741,16 @@ func _every_screen(lvl: String) -> void:
 	await _solve(ex, "PZ-KIT-02", _kit02, _kit02_wrong)
 	_expect(_g.state.has("ev.EV-P21-READY"), "%s: П21 ready" % lvl)
 	await _close_overlays(ex)
+
+
+## Brief 97 п. 2: a zone-2 bonus left — the library door / the stairs show the confirm card; «Продолжить».
+func _confirm_zone3(ex: Node) -> void:
+	await _frames(4)
+	var pressed := false
+	for b: Node in ex.find_children("*", "Button", true, false):
+		if (b as Button).text == _g.t("UI-END2-07") and (b as Button).is_visible_in_tree():
+			(b as Button).pressed.emit()
+			pressed = true
+			break
+	_expect(pressed, "a zone-2 bonus left: the confirm card with «Продолжить» (brief 97 п. 2)")
+	await _frames(4)

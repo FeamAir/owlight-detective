@@ -22,6 +22,15 @@ func _z3(level: String) -> GameState:
 	return st
 
 
+## The first touch of the library door / the stairs from the end of zone 2. The zone-2 bonuses are open in the test
+## start, so it asks first (brief 97 п. 2: zone3_enter_confirm); «Продолжить» → Zone2.enter_zone3.
+func _enter(st: GameState, hs_id: String) -> Dictionary:
+	var r := Interactions.tap_hotspot(st, hs_id)
+	eq(r["kind"], "zone3_enter_confirm", "%s with the zone-2 bonuses left: the confirm card first" % hs_id)
+	check(not st.has("ev.EV-ZONE3-ENTER"), "%s: the card does not enter zone 3 by itself" % hs_id)
+	return Zone2.enter_zone3(st, hs_id)
+
+
 func _check(pz: String, level: String, ans: Variant) -> Dictionary:
 	var v := data.values(pz, level)
 	match pz:
@@ -150,7 +159,7 @@ func test_gal01_decoys_fit_nowhere() -> void:
 func test_entry_through_the_library_door() -> void:
 	var st := _z3("normal")
 	check(not st.has("ev.EV-ZONE2-END"), "zone 2 not ended yet")
-	var r := Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")
+	var r := _enter(st, "HS-HALL-LIBDOOR")
 	eq([r["kind"], r["to"]], ["zone3_enter", "VP-LIB-1"], "the key opens the library: zone 3")
 	eq(r["lines"], ["DLG-EVE-001"], "the clock strikes six: Clara's thought")
 	eq(r.get("sound", ""), "clock_melody", "the melody of the hall clock")
@@ -168,7 +177,7 @@ func test_entry_through_the_library_door() -> void:
 func test_the_zone_to_the_end() -> void:
 	for lvl in GameData.LEVELS:
 		var st := _z3(lvl)
-		eq(Interactions.tap_hotspot(st, "HS-HALL-STAIRS")["kind"], "zone3_enter", "%s: up the stairs into zone 3" % lvl)
+		eq(_enter(st, "HS-HALL-STAIRS")["kind"], "zone3_enter", "%s: up the stairs into zone 3" % lvl)
 		eq(Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")["kind"], "door_open", "%s: then the library with the key" % lvl)
 		for pz in ["PZ-LIB-04", "PZ-LIB-01", "PZ-LIB-02", "PZ-GAL-01", "PZ-LIB-03", "PZ-BIL-01", "PZ-STUDY-04"]:
 			check(st.requirements_met(data.node(pz)), "%s: %s open in its turn" % [lvl, pz])
@@ -246,7 +255,7 @@ func test_loan_book_rows() -> void:
 ## Ida's door: her voice, the door picture; Julian greets again (intro_again).
 func test_door_dialog_and_intro_again() -> void:
 	var st := _z3("normal")
-	Interactions.tap_hotspot(st, "HS-HALL-STAIRS")
+	_enter(st, "HS-HALL-STAIRS")
 	st.vp = "VP-GAL-1"
 	var r := Interactions.tap_hotspot(st, "HS-GAL-IDADOOR")
 	eq([r["kind"], r.get("dialog", ""), r.get("npc", "")], ["talk", "IDADOOR", "IDA"], "Ida answers through the door")

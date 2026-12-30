@@ -14,7 +14,8 @@ slice:
   end:
     event: EV-ZONE2-END
     # decision 55 / slice-03-spec 2.1, 11.1: the end of zone 2 hands over to zone 3 (Zone3.enter) — no «Конец зоны 2»
-    #   screen and no confirm card in the continuous game (UI-END2-* stay for a build that shows zone 2 alone).
+    #   screen in the continuous game; brief 97 п. 2: a bonus left → the confirm card below first (Zone2 tap_kind
+    #   zone3_enter_confirm, «Продолжить» → Zone2.enter_zone3). UI-END2-01…04 stay for a build that shows zone 2 alone.
     #   EV-ZONE2-END is still set (G-07 closes, the zone 2 statistics).
     handoff: { next_slice: SLICE-03, event: EV-ZONE3-ENTER }
     # v2.0-B.3: the end only after both branches (the clock and Veronica's word); then either door ends the zone

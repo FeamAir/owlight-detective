@@ -356,7 +356,8 @@ func _layer_tex(image: String) -> Texture2D:
 
 
 ## People and props over the panorama (NpcLogic): sprites with «…» while there is something to ask; each person is a
-## tap zone of priority 0 (doors, marks and zones win — spec 14.1 п. 5).
+## tap zone of priority 0 (doors and marks win — spec 14.1 п. 5; zones win only off the figure's own pixels —
+## PanoramaView.pick_hotspot, revisit 30.12).
 func _set_figures(vp_id: String) -> void:
 	var figs: Array = []
 	var zones: Array = []
@@ -602,6 +603,9 @@ func _handle(res: Dictionary) -> void:
 			finish_zone2()
 		"zone_end_confirm":
 			_confirm_end2(res)
+		"zone3_enter_confirm":
+			# brief 97 п. 2: a zone-2 bonus left — «Продолжить» goes through the door into zone 3, «Остаться» stays
+			_confirm_end2(res, func() -> void: _handle(Zone2.enter_zone3(Game.state, src)))
 		"zone3_enter":
 			# decision 55 (slice-03-spec 2.1): no end screen — the clock strikes six, Clara goes through the door
 			_check_goals()
@@ -1566,8 +1570,9 @@ func _door_open(res: Dictionary) -> void:
 
 
 ## «Конец зоны 2» with something left (spec 2.5): UI-END2-05, on easy / normal the list «Не осмотрено:» by rooms,
-## «Продолжить» / «Остаться» (the player stays where they are).
-func _confirm_end2(res: Dictionary) -> void:
+## «Продолжить» / «Остаться» (the player stays where they are). go_on — what «Продолжить» does instead of the end screen
+## (the continuous game, brief 97 п. 2: through the door into zone 3).
+func _confirm_end2(res: Dictionary, go_on: Callable = Callable()) -> void:
 	var ov := Overlay.new()
 	ov.add_child(UiKit.dim_layer(0.6))
 	var card := PanelContainer.new()
@@ -1589,7 +1594,10 @@ func _confirm_end2(res: Dictionary) -> void:
 	var go := UiKit.button(Game.t("UI-END2-07"), 300, true)
 	go.pressed.connect(func() -> void:
 		ov.close()
-		finish_zone2())
+		if go_on.is_valid():
+			go_on.call()
+		else:
+			finish_zone2())
 	row.add_child(go)
 	v.add_child(row)
 	_open(ov)

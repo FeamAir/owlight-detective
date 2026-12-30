@@ -21,7 +21,7 @@ static func _give(st: GameState, res: Dictionary, id: String) -> void:
 		res["given"].append(id)
 
 
-## Effects block (on_first / state): line (line_by_level), lines, set, give, question, autosnap, autocode, tutorial_if.
+## Effects block (on_first / state): line (line_by_level), lines, set, set_if, give, question, autosnap, autocode, tutorial_if.
 static func apply_effects(st: GameState, eff: Dictionary, res: Dictionary) -> void:
 	# v1.3 line_by_level: the level's own line instead of `line` (spec 5.1 п. 5); a level not listed → line
 	var by_level: Dictionary = eff.get("line_by_level", {})
@@ -40,6 +40,12 @@ static func apply_effects(st: GameState, eff: Dictionary, res: Dictionary) -> vo
 		_add_line(res, once)
 	for f in eff.get("set", []):
 		st.set_flag(f)
+	# set_if: flags set only when the condition holds at this moment (the order of things seen; brief 97 п. 5 — the
+	# newspaper thought only when the «Midnight» note was read before the newspaper)
+	for si in eff.get("set_if", []):
+		if st.cond_ok(si.get("when")):
+			for f in si.get("set", []):
+				st.set_flag(f)
 	for g in eff.get("give", []):
 		_give(st, res, g)
 	var q: Variant = eff.get("question")
