@@ -501,12 +501,19 @@ func pick(pos: Vector2) -> Dictionary:
 ## The hotspot under a direction (pick without the marks). A person wins where the figure's own pixels are seen
 ## (alpha ≥ FIGURE_ALPHA_HIT, the topmost figure first): the fountain or a door zone round Martha no longer takes the
 ## tap on her (revisit 30.12, data_build touch rule); on the transparent rest of the figure's box the zones win as
-## before. Otherwise: the higher `priority`, then the smaller zone, then the nearer centre.
+## before, and a zone marked over_people wins everywhere it reaches. Otherwise: the higher `priority`, then the smaller zone, then the nearer centre.
 static func pick_hotspot(hss: Array, figs: Array, yp: Vector2, min_r: float) -> String:
 	var npc_zones := {}
 	for h in hss:
-		if str(h["id"]).begins_with("NPC:") and zone_hit(h, yp, min_r).x >= 0.0:
+		if zone_hit(h, yp, min_r).x < 0.0:
+			continue
+		if str(h["id"]).begins_with("NPC:"):
 			npc_zones[str(h["id"])] = true
+		elif bool(h.get("over_people", false)):
+			# hotspots.yaml over_people: a small target a person stands in front of (the tower door behind Felix on
+			# ALLEY-1) keeps its taps — the person is tapped round it
+			npc_zones.clear()
+			break
 	for k in range(figs.size() - 1, -1, -1):
 		var f: Dictionary = figs[k]
 		if npc_zones.has(str(f.get("id", ""))) and figure_opaque_at(f, yp):

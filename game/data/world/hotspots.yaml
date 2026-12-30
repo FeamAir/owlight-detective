@@ -96,6 +96,7 @@ hotspots:
   - id: HS-ALLEY-TOWERDOOR
     vp: VP-ALLEY-1
     pos: { yaw: 49.7, pitch: -1.3, size_deg: 8 }
+    over_people: true                       # Felix (felix_fount) stands in front of the door: the door keeps its taps, he is tapped round it
     action: { kind: locked, gate: GT-P13, line: DLG-ALLEY-004, lines: [DLG-ALLEY-004B, DLG-ALLEY-004C], question: Q-TOWER }
   - id: HS-ALLEY-TERRACE                    # P3, можно отключить
     vp: VP-ALLEY-1

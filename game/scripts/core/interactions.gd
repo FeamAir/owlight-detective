@@ -421,6 +421,8 @@ static func pano_targets(st: GameState, vp_id: String) -> Dictionary:
 		t["priority"] = float(hs.get("priority", 1))      # spec 14.9 п. 1: zones 1+, figures 0
 		if hs.has("min_touch_dp"):
 			t["min_touch_dp"] = float(hs["min_touch_dp"])     # zone 2 (QA m6): key small items ≥ 56 dp
+		if bool(hs.get("over_people", false)):
+			t["over_people"] = true                           # wins over a person standing in front (PanoramaView.pick_hotspot)
 		hs_list.append(t)
 		var mk: Dictionary = hs.get("mark", {})
 		var mw: Dictionary = hs.get("mark_when", {})          # zone 2: the terrace becomes a passage after П19

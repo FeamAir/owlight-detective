@@ -2351,6 +2351,8 @@ def check_touch_zones(d: dict, rep: Report) -> None:
                      "min_touch_dp": float(hs.get("min_touch_dp", 48.0))}
                 if hs.get("hit"):
                     t["hit"] = hs["hit"]
+                if hs.get("over_people"):
+                    t["over_people"] = True
                 hss.append(t)
                 mk = hs.get("mark")
                 if mk:
@@ -2400,12 +2402,13 @@ def _figure_covered(sp: dict, hss: list, exs: list) -> str:
     ps = np.linspace(-down * 0.95, up * 0.95, 15)
     dirs = np.array([_dir_from(fig["yaw"] + dy, fig["pitch"] + dp) for dp in ps for dy in ys])
     pts, vis = _to_screen(dirs, cy, cp)
-    got = _pick_many(np.asarray(pts, dtype=float), cy, cp, [fig], exs).reshape(len(ps), len(ys))   # zones: see above
+    keep = [h for h in hss if h.get("over_people")]           # zones that still win over people (hotspots.yaml)
+    got = _pick_many(np.asarray(pts, dtype=float), cy, cp, keep + [fig], exs).reshape(len(ps), len(ys))   # zones: see above
     win = got == "hs:FIG"
     share = float(win.mean())
     top = float(win[ps > (up - (up + down) / 3.0)].mean())
     if share < 0.75:
-        return f"is covered by marks on {100 - share * 100:.0f} % of it (max 25 %)"
+        return f"is covered by marks (and over_people zones) on {100 - share * 100:.0f} % of it (max 25 %)"
     if top < 0.9:
         return f"head and «…» covered ({100 - top * 100:.0f} %)"
     return ""

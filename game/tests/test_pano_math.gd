@@ -373,3 +373,33 @@ func test_person_wins_where_her_pixels_are_seen() -> void:
 	fig["alpha"] = 0.0
 	eq(PanoramaView.pick_hotspot(hss, [fig], Vector2(99.0, 0.0), 1.0), "HS-ALLEY-FOUNTAIN", "a figure not drawn wins nothing")
 	eq(PanoramaView.pick_hotspot([npc], [], Vector2(99.0, 0.0), 1.0), "NPC:MARTHA", "no figure picture: her zone as before")
+
+
+## Regression (smoke_ui, 30.12): on ALLEY-1 with the people at the fountain, a tap on the centre of the tower door
+## (Felix stands in front of it: the zone is over_people) and on the barrel opens them; a tap on Felix's legs and on
+## Martha at the porch opens the person. The figures are built as explore_screen.gd _set_figures builds them.
+func test_alley1_taps_with_the_people() -> void:
+	var st := new_state("normal")
+	var hss: Array = Interactions.pano_targets(st, "VP-ALLEY-1")["hotspots"]
+	var figs: Array = []
+	var npc_of := {"felix_fount": "NPC:FELIX", "martha_porch": "NPC:MARTHA", "veronica_fount": "NPC:VERONICA"}
+	for s in data.people_sprites("VP-ALLEY-1"):
+		if not npc_of.has(str(s["id"])):
+			continue
+		var w := float(s["width_deg"])
+		var h := float(s["height_deg"])
+		figs.append({"id": npc_of[s["id"]], "tex": load("res://assets/people/%s.png" % str(s["image"])), "yaw": float(s["yaw"]),
+			"pitch": float(s["pitch"]), "width_deg": w, "height_deg": h, "alpha": 1.0})
+		hss.append({"id": npc_of[s["id"]], "yaw": float(s["yaw"]), "pitch": float(s["pitch"]), "size_deg": maxf(w, 4.0),
+			"priority": 0.0, "hit": {"left": maxf(w * 0.5, 2.0), "right": maxf(w * 0.5, 2.0), "up": h * 0.5 + 2.0, "down": h * 0.5}})
+	eq(figs.size(), 3, "Felix, Veronica and Martha on ALLEY-1")
+	for hid in ["HS-ALLEY-TOWERDOOR", "HS-ALLEY-BARREL"]:
+		var p: Dictionary = data.hotspot(hid)["pos"]
+		eq(PanoramaView.pick_hotspot(hss, figs, Vector2(float(p["yaw"]), float(p["pitch"])), 1.0), hid, "a tap on %s" % hid)
+	var at := func(f: Dictionary, u: float, v: float) -> Vector2:
+		var d := PanoMath.sprite_dir(PanoMath.sprite_frame(f["yaw"], f["pitch"], f["width_deg"], f["height_deg"]), Vector2(u, v))
+		return PanoMath.yaw_pitch_from(d)
+	var felix: Dictionary = figs.filter(func(f: Dictionary) -> bool: return f["id"] == "NPC:FELIX")[0]
+	var martha: Dictionary = figs.filter(func(f: Dictionary) -> bool: return f["id"] == "NPC:MARTHA")[0]
+	eq(PanoramaView.pick_hotspot(hss, figs, at.call(felix, 0.3, 0.8), 1.0), "NPC:FELIX", "a tap on Felix's legs")
+	eq(PanoramaView.pick_hotspot(hss, figs, at.call(martha, 0.5, 0.5), 1.0), "NPC:MARTHA", "a tap on Martha at the porch")
