@@ -221,6 +221,8 @@
 | card.cl_accused | `CL-ACCUSED` | Феликс Ром: обвинён, заперт решётками в тамбуре башни до приезда Хальд | Felix Rom: accused, locked behind the grilles in the tower vestibule until Hald arrives | после `CASE-05` |
 | q.tower.closed | `Q-TOWER` закрыт | Башню держали запертой изнутри — из ходов, а не через дверь | The tower was kept locked from inside — through the passages, not the door | |
 | q.tower_door.closed | `Q-TOWER-DOOR` закрыт | Изнутри башню запирал Феликс: он ходил к ней ходами | Felix locked the tower from inside: he reached it through the passages | после обвинения имя можно |
+| q.sec_call.closed | `Q-SEC-CALL` закрыт, после `CASE-05` | Звонил Феликс: телеграмму продиктовали из его кабинета | It was Felix: the telegram was dictated from his office | решение директора по QA r1 Н-2; после обвинения имя можно |
+| q.reg_no.closed | `Q-REG-NO` закрыт, после `CASE-05` | Номер {felix_reg_no} — Феликса: под ним копии уходили ещё до сделки Вероники | No. {felix_reg_no} is Felix's: copies went out under it before Veronica's deal | то же |
 | nb.margin.globe | после `OBS-05` | Глаза — мастера. Крылья — путь. Я прошла его весь. | The eyes are the craftsmen. The wings are the path. I walked all of it. | карандаш |
 | nb.margin.night | после ночи | Ночь в башне. Самая спокойная за эти дни. | A night in the tower. The calmest in days. | |
 | nb.casepage.zone13 | страница дела, после ночи | 17 октября, ночь. Обсерватория: телескоп, карта, глобус — по картине из холла. В глобусе — завещание, признание Тарна и чертежи с двумя метками. Феликс поднялся за бумагами. Я рассказала, что было в ту ночь, — он побежал вниз, и решётки его заперли. Тарн ждёт в камере. Хальд — на рассвете. | 17 October, night. The observatory: telescope, map and globe — by the painting in the hall. In the globe — the will, Tarn's confession and the drawings with both marks. Felix came up for the papers. I told him what happened that night — he ran down, and the grilles locked him in. Tarn is waiting in the chamber. Hald — at dawn. | |
@@ -554,7 +556,7 @@
 
 | # | RU | EN | Что ловит | Исключения |
 |---|---|---|---|---|
-| 1 | `Феликс\w*` | `Felix\w*` | имя до обвинения | `pz.case05.*`, `DLG-CASE05-WIN-*`, `FB-CASE05-N`, `DLG-EPI-*`, `card.cl_accused`, `q.tower_door.closed`, `nb.casepage.*` |
+| 1 | `Феликс\w*` | `Felix\w*` | имя до обвинения | `pz.case05.*`, `DLG-CASE05-WIN-*`, `FB-CASE05-N`, `DLG-EPI-*`, `card.cl_accused`, `q.tower_door.closed`, `q.sec_call.closed`, `q.reg_no.closed`, `nb.casepage.*` |
 | 2 | `утечк\w*` · `Гримм\w*` | `leak\w*` · `Grimm\w*` | в `doc.will`, `doc.confession`, `doc.blueprints` | `pz.case05.s3`, `vid.final.telegram`, `FB-CASE05-E-3` |
 | 3 | `\d{1,2}:\d{2}` | `\d{1,2}:\d{2}` | время цифрами | нет |
 | 4 | `оценк\w*` | `score\w*` · `rating` | итоговый экран (87 п. 2) | нет |

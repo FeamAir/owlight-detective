@@ -363,9 +363,14 @@ questions:
   - { id: Q-TOWER-DOOR,    text: q.tower_door,    levels: [easy, normal, hard],
       closes_on: ev.EV-FELIX-RUNS, notes: [ { text: q.tower_door.closed, when: ev.EV-FELIX-RUNS } ] }   # зона 13 (8.1)
   # --- зона 8 (slice-08-spec v0.2, 8.2): открывает SEC-03 (on_solved_flow.question); вопрос без имени
-  - { id: Q-SEC-CALL,      text: q.sec_call,      levels: [easy, normal, hard] }
-  # --- зона 9 (slice-09-spec v0.2, 8.2): после BOUD-03 (on_solved_flow.question); закрывается в акте V (PASS-04)
-  - { id: Q-REG-NO,        text: q.reg_no,        levels: [easy, normal, hard] }
+  #   закрывается обвинением (решение директора по QA full-run r1 Н-2): в зонах 12–13 до CASE-05 ответа нет
+  #   (texts 12, 14 п. 5 — «Гримм» в зоне 12 не звучит); отчёт CASE-05, пропуск 5 — телеграмма из его кабинета
+  - { id: Q-SEC-CALL,      text: q.sec_call,      levels: [easy, normal, hard],
+      closes_on: solved.PZ-CASE-05, notes: [ { text: q.sec_call.closed, when: solved.PZ-CASE-05 } ] }   # зона 13
+  # --- зона 9 (slice-09-spec v0.2, 8.2): после BOUD-03 (on_solved_flow.question); закрывается обвинением (Н-2):
+  #   PASS-04 номер только набирает, «чей он» говорит отчёт CASE-05, пропуск 3
+  - { id: Q-REG-NO,        text: q.reg_no,        levels: [easy, normal, hard],
+      closes_on: solved.PZ-CASE-05, notes: [ { text: q.reg_no.closed, when: solved.PZ-CASE-05 } ] }   # зона 13
   # --- зона 10 (slice-10-spec v0.3, 8.1): смазка — утренняя сцена; ход — после П33 / П32 (CEL-03 / STUDY-06)
   #   закрываются в зоне 11 (slice-11-spec 8.2; QA full-run r1 Н-2): смазка — после PASS-04, ход — после PASS-05
   - { id: Q-GREASE,        text: q.grease,        levels: [easy, normal, hard],

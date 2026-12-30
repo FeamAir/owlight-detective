@@ -253,3 +253,25 @@ func test_text_params() -> void:
 func test_zone10_case_page() -> void:
 	eq(EndScreen10.casepage_key(new_state("normal")), "nb.casepage.zone10", "zone 10 case page")
 	eq(EndScreen10.casepage_key(new_state("hard")), "nb.casepage.zone10.hard", "zone 10 case page, hard")
+
+
+## QA full-run r1 Н-2 (director): the questions of the call and the number close with the accusation (CASE-05) — no
+## earlier answer in zones 12–13 (spec 13 8.1); the closing notes exist in RU and EN and keep the number a parameter.
+func test_call_and_number_questions_close_on_case05() -> void:
+	for lvl in LEVELS:
+		var st := new_state(lvl)
+		st.give_question("Q-SEC-CALL")
+		st.give_question("Q-REG-NO")
+		st.solve("PZ-PASS-04")
+		st.solve("PZ-OBS-05")
+		check(st.open_questions().has("Q-SEC-CALL") and st.open_questions().has("Q-REG-NO"), "%s: open up to the accusation" % lvl)
+		st.solve("PZ-CASE-05")
+		check(not st.open_questions().has("Q-SEC-CALL"), "%s: Q-SEC-CALL closed by CASE-05" % lvl)
+		check(not st.open_questions().has("Q-REG-NO"), "%s: Q-REG-NO closed by CASE-05" % lvl)
+	for q in ["Q-SEC-CALL", "Q-REG-NO"]:
+		var qd := data.question(q)
+		eq(str(qd.get("closes_on", "")), "solved.PZ-CASE-05", q + ": closes_on")
+		var key := str(qd["notes"][0]["text"])
+		var s: Dictionary = data.raw.get("strings", {}).get(key, {})
+		check(str(s.get("ru", "")) != "" and str(s.get("en", "")) != "", "%s: RU and EN" % key)
+	check(str(data.raw.get("strings", {}).get("q.reg_no.closed", {}).get("ru", "")).contains("{felix_reg_no}"), "the number from values")

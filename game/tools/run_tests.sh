@@ -39,6 +39,8 @@ echo "== tools: data_build — numbers of the notebook cards from values (tools/
 python3 "$GAME_DIR/tools/test_data_build_cards.py" 2>&1 | tail -3
 echo "== tools: data_build — sources of mandatory puzzles on the main path, auto-grants, start points (brief 99; tools/test_data_build_sources.py)"
 python3 "$GAME_DIR/tools/test_data_build_sources.py" 2>&1 | tail -3
+echo "== tools: data_build — placement figures, reactions_until, LIV-03 pixels_same (QA full-run r1; tools/test_data_build_r1.py)"
+python3 "$GAME_DIR/tools/test_data_build_r1.py" 2>&1 | tail -3
 
 echo "== tools: zone 3 solvers — spec examples and unique answers (tools/test_zone3_solvers.py)"
 python3 "$GAME_DIR/tools/test_zone3_solvers.py" 2>&1 | tail -3

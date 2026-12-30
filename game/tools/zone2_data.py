@@ -781,6 +781,12 @@ def liv03_rects_and_check(d: dict, rep) -> None:
     out, fails = {}, []
     for lvl in LEVELS:
         v = _v(d, "test", "PZ-LIV-03", lvl)
+        same = set(v.get("pixels_same") or [])
+        bad = sorted((same & set(v.get("diffs") or [])) - set(v.get("logical") or []))
+        if lvl == "hard" and same - set(v.get("diffs") or []):
+            bad += sorted(same - set(v.get("diffs") or []))
+        if bad:
+            rep.err(f"values PZ-LIV-03.{lvl}: pixels_same {bad} — only a logical difference may look the same")
         copy_p = game / "assets" / "cu" / f"photo_workshop_copy_{lvl}.jpg"
         meta_p = ids_dir / f"photo_workshop_copy_{lvl}_id.json"
         if not copy_p.exists() or not meta_p.exists():
@@ -811,6 +817,8 @@ def liv03_rects_and_check(d: dict, rep) -> None:
             inside[y0:y1, x0:x1] = True
             rects[df] = [round(x0 / w, 4), round(y0 / h, 4), round((x1 - x0) / w, 4), round((y1 - y0) / h, 4)]
             score = float((diff[y0:y1, x0:x1] > 24).mean())
+            if df in same:
+                continue                                # «logical»: the same pixels by design (QA full-run r1 Н-6)
             if score < 0.04:
                 fails.append(f"{lvl}: {df} — no visible change inside its zone ({score:.1%} of pixels differ)")
         outside = float((diff[~inside] > 40).mean()) if (~inside).any() else 0.0

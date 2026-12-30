@@ -518,6 +518,24 @@ def check_condition_flag(d: dict, rep: Report, flag: str, where: str) -> None:
         rep.err(f"{where}: unknown flag kind '{kind}'")
 
 
+def check_reactions_until(d: dict, rep: Report) -> None:
+    """QA full-run r1 Н-8: `slice.reactions_until` (slice_02/03/04.yaml) ends a zone's house reactions — Zone2.reactions
+    reads it as one flag (st.has), so it must be a single known flag; a typo would keep the reactions on forever."""
+    for key in ("slice2", "slice3", "slice4"):
+        sl = d.get(key) or {}
+        if "reactions_until" not in sl:
+            continue
+        cond = sl["reactions_until"]
+        where = f"{key} reactions_until"
+        if not isinstance(cond, str):
+            rep.err(f"{where}: must be one flag (Zone2.reactions reads it with st.has), got {cond!r}")
+            continue
+        n = len(rep.errors)
+        check_condition_flag(d, rep, cond, where)
+        if len(rep.errors) == n and cond.split(".", 1)[0] not in ("ev", "solved", "line", "vp"):
+            rep.err(f"{where}: {cond} — the end of a zone is an event, a solved step, a line or a place")
+
+
 def check_condition(d: dict, rep: Report, cond, where: str) -> None:
     if cond is None:
         return
@@ -1608,6 +1626,7 @@ def check_npcs(d: dict, rep: Report) -> None:
             rep.err(f"{w}: unknown speaker {n.get('speaker')}")
         for pl in n.get("placements", []) or []:
             pw = f"{w} placement {pl.get('id')}"
+            fig = pl.get("figure", n.get("figure"))   # a placement may wear its own figure (NpcLogic.figure_of)
             if pl.get("gone"):                     # zone 9: out of the world while `when` holds (no anchor, no dialog)
                 check_condition(d, rep, pl.get("when"), pw)
                 continue
@@ -1616,18 +1635,18 @@ def check_npcs(d: dict, rep: Report) -> None:
                 rep.err(f"{pw}: unknown anchor {pl.get('anchor')}")
             elif zone2_data.house_vp(d, an.get("vp", "")) and (
                     pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {})
-                    or not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites)):
+                    or not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == fig for sp in sprites)):
                 pass                               # zone 2: house figures — warned in check_closeups_and_people
             elif (zone7_data.asset_awaiting_render(d, pl.get("anchor"))
                   or zone9_data.asset_awaiting_render(d, pl.get("anchor"))
                   or zone10_data.asset_awaiting_render(d, pl.get("anchor"))) and (
                     pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {})
-                    or not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites)):
+                    or not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == fig for sp in sprites)):
                 pass                               # zone 7: warned in check_closeups_and_people
             elif pl.get("anchor") not in ((pa.get(an.get("vp")) or {}).get("anchors") or {}):
                 rep.err(f"{pw}: anchor {pl.get('anchor')} not rendered for {an.get('vp')} (pano_anchors.yaml)")
-            elif not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == n.get("figure") for sp in sprites):
-                rep.err(f"{pw}: no sprite of {n.get('figure')} at {pl.get('anchor')} (tools/render_people.sh)")
+            elif not any(sp.get("anchor") == pl.get("anchor") and sp.get("figure") == fig for sp in sprites):
+                rep.err(f"{pw}: no sprite of {fig} at {pl.get('anchor')} (tools/render_people.sh)")
             if pl.get("dialog") not in dialogs:
                 rep.err(f"{pw}: unknown dialog {pl.get('dialog')}")
             check_condition(d, rep, pl.get("when"), pw)
@@ -3103,6 +3122,7 @@ def main() -> int:
     check_marks_on_screen(d, rep)
     graph = check_graph(d, rep)
     srcs = check_mandatory_sources(d, rep)          # brief 99: sources of mandatory puzzles on the main path
+    check_reactions_until(d, rep)                   # QA full-run r1 Н-8: the end flag of a zone's house reactions
     graph2 = zone2_data.check(d, rep, check_line, check_condition)   # zone 2: spec 9
     graph3 = zone3_data.check(d, rep, check_line)                      # zone 3: spec 11.3
     graph4 = zone4_data.check(d, rep, check_line)                      # zone 4: spec 11.2

@@ -905,7 +905,7 @@ ZONE13_RULES = [
     # 1: the name as the culprit — only from the accusation on
     ({"ru": [r"Феликс\w*"], "en": [r"Felix\w*"]},
      ["pz.case05.*", "DLG-CASE05-WIN-*", "FB-CASE05-N", "DLG-EPI-*", "card.cl_accused", "q.tower_door.closed",
-      "nb.casepage.*"], None),
+      "q.sec_call.closed", "q.reg_no.closed", "nb.casepage.*"], None),
     # 2: no leaks, no «Grimm» in the globe's documents
     ({"ru": [r"утечк\w*", r"Гримм\w*"], "en": [r"leak\w*", r"Grimm\w*"]}, [],
      ["doc.will", "doc.confession", "doc.blueprints"]),
