@@ -124,7 +124,8 @@ npcs:
     placements:
       # зона 9 (slice-09-spec 7.1): до признания — в гостиной у камина с доктором (VER9, необязательно); после —
       #   у себя до утра (сцена в будуаре — патч ver_boud)
-      - { id: liv9, anchor: NPC-LIV-VERONICA, dialog: VER9, when: [ev.EV-ZONE9-ENTER, {not_flag: ev.EV-VER-CONF}] }
+      #   вечер у камина — вечерняя фигура (fig_veronica_eve, как в будуаре); QA r1 К-3
+      - { id: liv9, anchor: NPC-LIV-VERONICA, figure: fig_veronica_eve, dialog: VER9, when: [ev.EV-ZONE9-ENTER, {not_flag: ev.EV-VER-CONF}] }
       # зона 2 (spec 6.1): в холле у лестницы с первого кадра; после П21 — у телефона (лестница свободна)
       - { id: hall_stairs, anchor: NPC-HALL-VER, dialog: HALL,
           when: { all: [ ev.EV-ZONE2-ENTER, { not: ev.EV-P21 } ] } }
@@ -140,7 +141,8 @@ npcs:
     figure: fig_felix
     placements:
       # зона 7 (slice-07-spec 7.1): за столом Тарна — бумаги для нотариуса (FELIXSTUDY, все темы необязательны)
-      - { id: study7, anchor: NPC-STUDY-FELIX, dialog: FELIXSTUDY, when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}] }
+      #   сидит за столом — fig_felix_seated (QA r1 К-3)
+      - { id: study7, anchor: NPC-STUDY-FELIX, figure: fig_felix_seated, dialog: FELIXSTUDY, when: [ev.EV-ZONE7-ENTER, {not_flag: ev.EV-ZONE7-END}] }
       - { id: fountain, anchor: NPC-FOUNT, dialog: FOUNT, group: FOUNT,
           when: { all: [ ev.EV-MARTA-DRIVE, { not: ev.EV-FOUNT-LEAVE }, { not: ev.EV-ZONE2-ENTER } ] } }
       # зона 2 (spec 6.1): в доме фигуры нет — он за своей дверью (door_dialog); один раз выходит в коридор (FELIX_OUT)
@@ -189,7 +191,7 @@ npcs:
   # --- зона 4 (slice-04-spec 7.1): доктор после ужина — в гостиной; после CASE-02 + MAZE-01 уходит к себе
   - id: DOCTOR
     speaker: DOCTOR
-    figure: fig_doctor
+    figure: fig_cord                   # спрайт cord_liv@VP-LIV-1 (роспись 28.12); раньше fig_doctor — серая заготовка (QA r1 К-3)
     placements:
       # зона 5 (slice-05-spec 7.1): утром снова в кресле гостиной, прежние темы; приветствие дня 2 — DLG-CORD-003
       # зона 8 (slice-08-spec 7.1): после ужина дня 2 — снова у камина (CORD8, необязательно)

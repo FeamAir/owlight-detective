@@ -12,7 +12,8 @@ extends RefCounted
 ##   • «…» over a figure while its dialog has unheard topics; the farewell button is always there;
 ##   • the only forced meeting is the gate one (meeting.forced): walking to the drive opens it.
 ## Figures are sprites of world/people_sprites.yaml: a placement is visible from every viewpoint that has a sprite
-## of the person's figure at the placement's anchor; patches (Martha's car) name their sprite.
+## of the person's figure at the placement's anchor; patches (Martha's car) name their sprite. A placement may name
+## its own figure (`figure:` in npcs.yaml — seated Felix at the desk, evening Veronica by the fire; QA full-run r1 К-3).
 
 
 static func _root(data: GameData) -> Dictionary:
@@ -39,6 +40,11 @@ static func placement(data: GameData, npc_id: String, pl_id: String) -> Dictiona
 
 
 # ------------------------------------------------------------ placements
+
+## The figure a placement shows: its own `figure` (a pose or dress of that scene) or the person's.
+static func figure_of(data: GameData, npc_id: String, pl: Dictionary) -> String:
+	return str(pl.get("figure", npc(data, npc_id).get("figure", "")))
+
 
 ## Recomputes who stands where and which props are shown (GameState.people). Fires on_first_present events
 ## (EV-MARTA-PORCH). Returns the event IDs fired now.
@@ -77,11 +83,11 @@ static func present(st: GameState, vp_id: String) -> Array:
 		var pl_id := where(st, nid)
 		if pl_id == "":
 			continue
-		var n := npc(st.data, nid)
 		var pl := placement(st.data, nid, pl_id)
+		var fig := figure_of(st.data, nid, pl)
 		var found := false
 		for s in st.data.people_sprites(vp_id):
-			if s.get("anchor") == pl.get("anchor") and s.get("figure") == n.get("figure"):
+			if s.get("anchor") == pl.get("anchor") and str(s.get("figure")) == fig:
 				found = true
 				out.append({"npc": nid, "placement": pl_id, "dialog": str(pl.get("dialog", "")),
 					"anchor": str(pl.get("anchor", "")), "sprite": s})
@@ -94,7 +100,7 @@ static func present(st: GameState, vp_id: String) -> Array:
 				var sz := float(t.get("size_deg", 8))
 				out.append({"npc": nid, "placement": pl_id, "dialog": str(pl.get("dialog", "")),
 					"anchor": str(pl.get("anchor", "")), "placeholder": true,
-					"sprite": {"id": "ph_" + nid, "figure": n.get("figure"), "anchor": pl.get("anchor"), "vp": vp_id,
+					"sprite": {"id": "ph_" + nid, "figure": fig, "anchor": pl.get("anchor"), "vp": vp_id,
 						"image": "", "yaw": float(t.get("yaw", 0)), "pitch": float(t.get("pitch", 0)) + sz * 0.4,
 						"width_deg": sz * 0.55, "height_deg": sz * 1.6}})
 	return out
