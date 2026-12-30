@@ -455,3 +455,15 @@ func test_no_confirm_card_when_the_bonuses_are_done() -> void:
 	st.solve("PZ-LIV-03")
 	st.vp = "VP-HALL-1"
 	eq(Interactions.tap_hotspot(st, "HS-HALL-LIBDOOR")["kind"], "zone3_enter", "bonuses done: straight into zone 3")
+
+
+## QA full-run r1 Н-8: the house reactions of zone 2 belong to zone 2 — Veronica's «Это вы стучали у камина?»
+## (HOOK-003, after LIV-01) never comes in place of her talk once the zone is over (slice_02 reactions_until).
+func test_zone2_reactions_end_with_the_zone() -> void:
+	var st := new_state("normal")
+	st.solve("PZ-LIV-01")
+	var late := new_state("normal")
+	late.solve("PZ-LIV-01")
+	late.set_flag("ev.EV-ZONE2-END")
+	eq(Zone2.reactions(late, "talk", "VERONICA")["lines"], [], "after zone 2: no reaction, her talk opens")
+	eq(Zone2.reactions(st, "talk", "VERONICA")["lines"], ["DLG-HOOK-003"], "in zone 2: she speaks first")

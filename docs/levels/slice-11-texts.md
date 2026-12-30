@@ -449,6 +449,7 @@
 | cu.open.PZ-GATE-04 | то же | Сверить ленту | Check the tape | |
 | cu.open.PZ-DIN-02 | то же | Разобрать рассадку | Work out the seating | |
 | cu.open.PZ-PASS-05 | то же | Открыть план ходов | Open the passage plan | |
+| opened.gt-p36 | карточка решения PASS-05, «Открылось:» | нижняя площадка башни | the tower's lower landing | QA full-run r1 С-1: у GT-P36 нет `opens`, имени по месту нет; словарь 0.2 |
 | pz.pass04.open | кнопка | Открыть | Open | |
 | pz.pass03.light | кнопка, Н и С | Зажечь фонарь | Light the lantern | |
 | pz.pass02.record | кнопка | Записать маршрут | Write down the route | |

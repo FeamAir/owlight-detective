@@ -160,6 +160,42 @@ func test_figures_have_sprites_and_low_priority() -> void:
 	eq(NpcLogic.present(st, "VP-ALLEY-2").size(), 3, "fork: the same people far away")
 
 
+## QA full-run r1 К-3: the doctor, seated Felix and evening Veronica stood as grey placeholders — npcs.yaml named
+## figures the sprites do not have. Every placement must show a painted sprite: its figure has a sprite at its anchor,
+## and from every viewpoint where a sprite of that anchor is painted the person is that sprite, not a placeholder.
+func test_every_placement_shows_its_painted_sprite() -> void:
+	var anchors: Dictionary = data.raw.get("npc_anchors", {})
+	var n_checked := 0
+	for nid in NpcLogic.npc_ids(data):
+		for pl in NpcLogic.npc(data, nid).get("placements", []):
+			if bool(pl.get("gone", false)):
+				continue
+			var pw := "%s/%s" % [nid, str(pl.get("id", ""))]
+			var anc := str(pl.get("anchor", ""))
+			var fig := NpcLogic.figure_of(data, nid, pl)
+			var views := {}
+			var own := false
+			for s in data.people_sprites():
+				if str(s.get("anchor")) != anc:
+					continue
+				views[str(s.get("vp"))] = true
+				if str(s.get("figure")) == fig:
+					own = true
+					check(ResourceLoader.exists("res://assets/people/%s.png" % s["image"]), "%s: image %s" % [pw, s["image"]])
+			check(own, "%s: figure %s has no sprite at %s" % [pw, fig, anc])
+			views[str(anchors.get(anc, {}).get("vp", ""))] = true
+			for vp in views.keys():
+				var st := GameState.new(data, "normal")
+				st.people = {nid: str(pl["id"])}
+				var mine: Array = NpcLogic.present(st, vp).filter(func(p: Dictionary) -> bool: return p["npc"] == nid)
+				check(not mine.is_empty(), "%s: not seen from %s" % [pw, vp])
+				for p in mine:
+					check(not p.get("placeholder", false),
+						"%s: placeholder at %s although a sprite of %s is painted for that view" % [pw, vp, anc])
+				n_checked += 1
+	check(n_checked >= 40, "placements checked: %d" % n_checked)
+
+
 # ------------------------------------------------------------ map route
 
 func test_map_route_walks_transitions() -> void:

@@ -14,6 +14,8 @@ static func shown(st: GameState, id: String) -> bool:
 
 static func _where(st: GameState, key: String, target: String) -> Array:
 	var out: Array = []
+	if target == "":
+		return out                     # QA full-run r1 Н-5: an empty viewpoint / close-up matches no place
 	var all: Dictionary = st.data.raw.get("patch_layers", {})
 	for id in all:
 		if not shown(st, str(id)):

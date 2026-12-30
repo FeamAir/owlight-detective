@@ -6,6 +6,7 @@ slice:
   id: SLICE-03
   title_key: slice.03.title
   continues_from: SLICE-02
+  reactions_until: ev.EV-ZONE4-ENTER       # engine: реакции дома зоны 3 — только в зоне 3 (как slice_02, QA r1 Н-8)
   # Вход (spec 2.1): EV-ZONE3-ENTER → часы бьют шесть (EV-EVENING-1, мелодия LL-3, DLG-EVE-001), вечер, G-08, автосохранение.
   #   Дверь библиотеки — П20 (ключ тратится) → VP-LIB-1; лестница → VP-GAL-1.
   enter:

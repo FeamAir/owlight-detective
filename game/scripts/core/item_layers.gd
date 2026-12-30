@@ -40,6 +40,8 @@ static func in_world(st: GameState, id: String) -> bool:
 ## Layers of a viewpoint now: [{id, image, yaw, pitch, width_deg, height_deg}].
 static func for_vp(st: GameState, vp: String) -> Array:
 	var out: Array = []
+	if vp == "":
+		return out                     # QA full-run r1 Н-5: close-up places have no vp — "" must not match them
 	var all := entries(st.data)
 	for id in all:
 		for sh in all[id].get("shown_in", []):

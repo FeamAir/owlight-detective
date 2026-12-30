@@ -349,13 +349,18 @@ static func sediment_desc(st: GameState) -> String:
 
 ## One-time reactions of the house (slice_02.yaml house_reactions) for a trigger: on = enter / talk / solved / tap,
 ## key = the viewpoint / npc / puzzle / hotspot. Returns {lines, toasts}; at most one reaction per call (the next one
-## waits). Marks hook.<id>.
+## waits). Marks hook.<id>. A zone's list ends with its `reactions_until` flag (slice: — QA full-run r1 Н-8: Veronica's
+## «Это вы стучали у камина?» of zone 2 came days later instead of her talk).
 static func reactions(st: GameState, on: String, key: String) -> Dictionary:
 	var out := {"lines": [], "toasts": []}
 	if on == "enter":
 		st.line_cycle["enter." + key] = int(st.line_cycle.get("enter." + key, 0)) + 1
-	for r in Array(slice2(st.data).get("house_reactions", [])) + Array(Zone3.slice3(st.data).get("house_reactions", [])) \
-			+ Array(Zone4.slice4(st.data).get("house_reactions", [])):
+	var live: Array = []
+	for sl: Dictionary in [slice2(st.data), Zone3.slice3(st.data), Zone4.slice4(st.data)]:
+		var until := str(sl.get("reactions_until", ""))
+		if until == "" or not st.has(until):
+			live.append_array(sl.get("house_reactions", []))
+	for r in live:
 		if str(r.get("on", "")) != on or st.has("hook." + str(r["id"])):
 			continue
 		var k := str(r.get({"enter": "vp", "talk": "npc", "solved": "pz", "tap": "hotspot"}.get(on, "vp"), ""))
