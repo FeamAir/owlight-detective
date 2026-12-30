@@ -376,7 +376,7 @@ func test_person_wins_where_her_pixels_are_seen() -> void:
 
 
 ## Regression (smoke_ui, 30.12): on ALLEY-1 with the people at the fountain, a tap on the centre of the tower door
-## (Felix stands in front of it: the zone is over_people) and on the barrel opens them; a tap on Felix's legs and on
+## (Felix stood in front of it until 30.12 — now beside it on the paving; the zone stays over_people) and on the barrel opens them; a tap on Felix's legs and on
 ## Martha at the porch opens the person. The figures are built as explore_screen.gd _set_figures builds them.
 func test_alley1_taps_with_the_people() -> void:
 	var st := new_state("normal")
