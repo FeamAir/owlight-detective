@@ -38,9 +38,9 @@ sprites:
   image: martha_gal@VP-GAL-1
   tap: true
   yaw: 161.94
-  pitch: -10.63
+  pitch: -11.76
   width_deg: 10.94
-  height_deg: 22.82
+  height_deg: 25.08
   dist: 4.35
   px:
   - 220
@@ -52,9 +52,9 @@ sprites:
   image: martha_ida@VP-IDA-1
   tap: true
   yaw: 206.15
-  pitch: -11.25
+  pitch: -12.47
   width_deg: 11.23
-  height_deg: 24.45
+  height_deg: 26.88
   dist: 4.1
   px:
   - 241
@@ -122,9 +122,9 @@ sprites:
   image: martha_gal_bell@VP-GAL-1
   tap: true
   yaw: 161.8
-  pitch: -10.54
+  pitch: -11.67
   width_deg: 10.21
-  height_deg: 22.88
+  height_deg: 25.15
   dist: 4.26
   px:
   - 205
