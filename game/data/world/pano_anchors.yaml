@@ -736,11 +736,11 @@ viewpoints:
         pitch: -7.0
         size_deg: 16.7
       NPC-GAL-MARTHA:                     # 29.12 r4: Martha on the floor right of the sofa arm (VP-GAL-1_sprite_place.json)
-        yaw: 161.9
+        yaw: 163.4
         pitch: -10.6
         size_deg: 27.5
       NPC-GAL-MARTHA-BELL:                     # 29.12 r4: Martha on the floor right of the sofa arm (VP-GAL-1_sprite_place.json)
-        yaw: 161.9
+        yaw: 163.4
         pitch: -10.6
         size_deg: 27.5
       exit:VP-GAL-1>VP-ARCH-1:
