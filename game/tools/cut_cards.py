@@ -12,6 +12,7 @@ CARD_PX, about 2–9× the panorama's own pixels) with a light unsharp mask.
 
 cards.json keeps, per card, the panorama it was cut from (sha1) and the zone it was cut around: data_build.py fails on
 a card without a picture and warns when the panorama was repainted or the zone moved since (run this tool again).
+A card painted by hand (art_src/painted/cards/card_<HS>.jpg) is copied instead of the cut.
 A hotspot whose action names its own `asset` (assets/cu/<asset>) uses that picture and is not cut.
 Libraries: numpy, scipy, Pillow, PyYAML — commercial use allowed.
 """
@@ -21,6 +22,7 @@ import argparse
 import hashlib
 import json
 import math
+import shutil
 import sys
 from pathlib import Path
 
@@ -33,6 +35,7 @@ GAME = Path(__file__).resolve().parent.parent
 DATA = GAME / "data"
 OUT = GAME / "assets" / "cu" / "auto"
 MANIFEST = OUT / "cards.json"
+PAINTED = GAME / "art_src" / "painted" / "cards"   # hand-painted cards (same name) win over the cut
 CARD_PX = 960                 # long side of a cut card
 ASPECT = (0.62, 1.75)         # w / h: a very tall or wide zone gets more of its surroundings on the short side
 SHEET_LIVE: dict = {}       # --live HS=path.png: a frame of a live card taken in the game (tests/shots_item_cards.gd)
@@ -170,7 +173,11 @@ def build(only_stale: bool = False) -> int:
         if pano not in eqs:
             eqs[pano] = np.asarray(Image.open(pano).convert("RGB"))
         spec = cut_spec(h, card_margin(hid, cfg))
-        cut(eqs[pano], spec).save(OUT / f"card_{hid}.jpg", quality=90)
+        painted = PAINTED / f"card_{hid}.jpg"
+        if painted.exists():           # a card the artist painted (the cut came out too soft) is copied as is
+            shutil.copyfile(painted, OUT / f"card_{hid}.jpg")
+        else:
+            cut(eqs[pano], spec).save(OUT / f"card_{hid}.jpg", quality=90)
         native = 2.0 * math.degrees(math.atan(max(spec["tan_w"], spec["tan_h"]))) * eqs[pano].shape[1] / 360.0
         man[hid] = {"vp": h["vp"], "pano": pano.stem, "pano_sha1": sha1(pano), "spec": spec,
                     "upscale": round(max(spec["w"], spec["h"]) / native, 1)}

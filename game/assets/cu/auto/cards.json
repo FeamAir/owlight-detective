@@ -1,7 +1,7 @@
 {
  "HS-ALLEY-RUTS": {
   "pano": "pan_alley_fork_day",
-  "pano_sha1": "90639837f362bec2519f4de1a4eadf731c2ecb8c",
+  "pano_sha1": "f59dd13bfae0d593775727db744ba268a569be60",
   "spec": {
    "h": 960,
    "pitch": -21.1,
@@ -113,7 +113,7 @@
  },
  "HS-CORR-WINDOW": {
   "pano": "pan_corr_n1_day",
-  "pano_sha1": "aff13512b8236d30922872269878c4bfabda2b87",
+  "pano_sha1": "6d33f706d3b83f9b3ca84eac64c194dfd1cbe7c5",
   "spec": {
    "h": 960,
    "pitch": 6.1,
@@ -183,7 +183,7 @@
  },
  "HS-LIV-BELLCORD": {
   "pano": "pan_liv_n1_day",
-  "pano_sha1": "cd4906e2514ed7f845d6756b1a163be5a2dd2408",
+  "pano_sha1": "4266aee156d2f759ea7a668dc3d4d5a2294eeb4a",
   "spec": {
    "h": 960,
    "pitch": 8.0,
@@ -267,7 +267,7 @@
  },
  "HS-PIER-LIFEBUOY": {
   "pano": "pan_pier_n1_day",
-  "pano_sha1": "d44572ed9910c8d22c604489543433f7acd73577",
+  "pano_sha1": "93df264db2c52ebeadd88869b3a0bd964ea74e19",
   "spec": {
    "h": 960,
    "pitch": -17.7,
@@ -281,7 +281,7 @@
  },
  "HS-PIER-ROD": {
   "pano": "pan_pier_n1_day",
-  "pano_sha1": "d44572ed9910c8d22c604489543433f7acd73577",
+  "pano_sha1": "93df264db2c52ebeadd88869b3a0bd964ea74e19",
   "spec": {
    "h": 960,
    "pitch": -21.0,
