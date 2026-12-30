@@ -559,6 +559,11 @@ def check_effects(d: dict, rep: Report, eff: dict | None, where: str) -> None:
     for g in eff.get("give", []) or []:
         if not known_entity(d, g):
             rep.err(f"{where}: give unknown entity {g}")
+    for i, si in enumerate(eff.get("set_if", []) or []):
+        if not isinstance(si, dict) or "when" not in si or not si.get("set"):
+            rep.err(f"{where}: set_if[{i}] needs when and set")
+            continue
+        check_condition(d, rep, si["when"], f"{where} set_if[{i}]")
     q = eff.get("question")
     if q is not None:
         qid = q["id"] if isinstance(q, dict) else q
@@ -803,6 +808,13 @@ def check_references(d: dict, rep: Report) -> None:
         w = f"node {nid}"
         check_line(d, rep, n.get("logic_line"), w)
         check_line(d, rep, n.get("on_solved_line"), w)
+        # brief 97 п. 3: the opened container's close-up shown for a moment before the reward
+        sc = ((n.get("reward") or {}) if isinstance(n.get("reward"), dict) else {}).get("show_closeup")
+        if sc is not None:
+            if not isinstance(sc, dict) or not (GAME_DIR / "assets" / "cu" / f"{sc.get('asset')}.jpg").exists():
+                rep.err(f"{w}: reward.show_closeup: no close-up assets/cu/{(sc or {}).get('asset')}.jpg")
+            elif not 1.0 <= float(sc.get("seconds", 1.5)) <= 2.0:
+                rep.err(f"{w}: reward.show_closeup.seconds must be 1–2 s (brief 97 п. 3)")
         for ln in (n.get("on_solved_line_by_level") or {}).values():
             check_line(d, rep, ln, w)
         nav = n.get("nav", {})
@@ -2355,9 +2367,11 @@ def check_touch_zones(d: dict, rep: Report) -> None:
                 if not _wins_somewhere(e["yaw"], e["pitch"], key, hss, exs):
                     rep.err(f"touch rule ({lvl}) {vid}: mark → {e.get('to', e.get('hotspot'))} has no 48 dp spot where it wins")
             # people (QA 30.11 M1): a figure (people_sprites.yaml; tap zone of priority 0 as explore_screen.gd _set_figures:
-            # box ± max(w/2, 2°), up h/2 + 2° for the «…», down h/2) must stay tappable — zones and marks always win over
-            # it, so they may cover at most a quarter of it, and never its head and «…» (top third). A figure is often
-            # narrower than 48 dp, so this is an area rule, not the 48 dp disc of the zones.
+            # box ± max(w/2, 2°), up h/2 + 2° for the «…», down h/2) must stay tappable — marks always win over it, so
+            # they may cover at most a quarter of it, and never its head and «…» (top third). Zones no longer count: a
+            # person wins over zones where the figure's pixels are seen (PanoramaView.pick_hotspot, revisit 30.12), and
+            # off them there is nothing of the person to tap. A figure is often narrower than 48 dp, so this is an area
+            # rule, not the 48 dp disc of the zones.
             if lvl == "normal" and (ex_on, hs_on) == scenarios[0]:
                 for sp in d.get("people_sprites") or []:
                     if sp.get("vp") != vid or str(sp.get("figure")) == "car":
@@ -2386,12 +2400,12 @@ def _figure_covered(sp: dict, hss: list, exs: list) -> str:
     ps = np.linspace(-down * 0.95, up * 0.95, 15)
     dirs = np.array([_dir_from(fig["yaw"] + dy, fig["pitch"] + dp) for dp in ps for dy in ys])
     pts, vis = _to_screen(dirs, cy, cp)
-    got = _pick_many(np.asarray(pts, dtype=float), cy, cp, hss + [fig], exs).reshape(len(ps), len(ys))
+    got = _pick_many(np.asarray(pts, dtype=float), cy, cp, [fig], exs).reshape(len(ps), len(ys))   # zones: see above
     win = got == "hs:FIG"
     share = float(win.mean())
     top = float(win[ps > (up - (up + down) / 3.0)].mean())
     if share < 0.75:
-        return f"is covered by zones/marks on {100 - share * 100:.0f} % of it (max 25 %)"
+        return f"is covered by marks on {100 - share * 100:.0f} % of it (max 25 %)"
     if top < 0.9:
         return f"head and «…» covered ({100 - top * 100:.0f} %)"
     return ""
