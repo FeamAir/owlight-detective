@@ -24,9 +24,9 @@ sprites:
   image: martha_hall_keys@VP-HALL-1
   tap: true
   yaw: 71.88
-  pitch: -15.41
+  pitch: -17.15
   width_deg: 15.85
-  height_deg: 35.07
+  height_deg: 38.56
   dist: 2.7
   px:
   - 255
@@ -150,9 +150,9 @@ sprites:
   image: veronica_liv@VP-LIV-1
   tap: true
   yaw: 249.47
-  pitch: -17.58
+  pitch: -18.92
   width_deg: 18.77
-  height_deg: 26.82
+  height_deg: 29.49
   dist: 3.2
   px:
   - 376
@@ -220,9 +220,9 @@ sprites:
   image: martha_hall@VP-HALL-1
   tap: true
   yaw: 291.0
-  pitch: -14.62
+  pitch: -16.29
   width_deg: 13.92
-  height_deg: 33.55
+  height_deg: 36.89
   dist: 2.9
   px:
   - 243
@@ -276,9 +276,9 @@ sprites:
   image: julian_gal@VP-GAL-1
   tap: true
   yaw: 264.0
-  pitch: -7.02
+  pitch: -7.87
   width_deg: 7.38
-  height_deg: 17.29
+  height_deg: 19.0
   dist: 5.8
   px:
   - 176
