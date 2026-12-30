@@ -17,6 +17,7 @@ over it, against the painting around each sprite:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -76,6 +77,12 @@ def _polys_mask(polys: list, s: dict, w: int, h: int) -> np.ndarray:
     return ndimage.gaussian_filter(np.asarray(m, np.float32) / 255.0, 1.6)
 
 
+def raw_stamp(raw: Path) -> str:
+    """The render a base belongs to: a hash of the raw render's bytes — the same on every clone (an mtime is not:
+    a fresh checkout re-dated the bases and the place offsets were applied a second time, 30.12)."""
+    return hashlib.sha1(raw.read_bytes()).hexdigest()[:16] if raw.exists() else "none"
+
+
 def sprite_place() -> None:
     """Sprites moved onto the painted ground (art_src/painted/<VP>_sprite_place.json: {image: {dyaw, dpitch, scale}}).
     scale (optional) — the figure moved nearer / farther: its angular size × scale and dist / scale (the bottom of the
@@ -93,7 +100,7 @@ def sprite_place() -> None:
         ov = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
         key = s["image"]
         raw = PAINTED / "masks" / f"{key}.raw.png"
-        stamp = raw.stat().st_mtime if raw.exists() else 0
+        stamp = raw_stamp(raw)
         b0 = base.get(key)
         if b0 is None or b0.get("stamp") != stamp:     # a fresh render: its own position is the base
             b0 = {"yaw": s["yaw"], "pitch": s["pitch"], "stamp": stamp}
