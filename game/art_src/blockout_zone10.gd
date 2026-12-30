@@ -1006,20 +1006,22 @@ func _study() -> void:
 	if _want_patch("bookcase_open"):
 		b._room("study")
 		var pn: Node3D = b.patch_begin("bookcase_open", ["VP-STUDY-1", "VP-STUDY-2"], ["cu_study_bookcase_open"])
-		# the panorama layers frame the case swung out and the doorway (VP-STUDY-1 is 2.7 m from the hinge; the shaft's
+		# the panorama layers frame the case swung out and the doorway (brief 98: x to 12.5, the free south end; the shaft's
 		# depth, never seen from the room, stays out of the frame)
-		pn.set_meta("frame_box", AABB(Vector3(8.9, F - 0.6, DOOR_Z0 - 0.35), Vector3(3.0, 3.2, DOOR_Z1 - DOOR_Z0 + 0.7)))
+		pn.set_meta("frame_box", AABB(Vector3(8.9, F - 0.6, DOOR_Z0 - 0.35), Vector3(3.6, 3.2, DOOR_Z1 - DOOR_Z0 + 0.7)))
 		_bookcase_open()
 		b.patch_end()
 	b._geo = b._geo_root
 
 
 func _bookcase_open() -> void:
+	# brief 98: the hidden hinges are on the NORTH post; the south end swings out into the study by 34°, so from
+	# VP-STUDY-1 (south-east of the doorway) the whole opening reads past the case
 	var th := 34.0
-	var hinge := Vector3(10.4, F, BC.z + BC_W * 0.5)
-	var bas := Basis(Vector3.UP, deg_to_rad(-th))
+	var hinge := Vector3(10.4, F, BC.z - BC_W * 0.5)
+	var bas := Basis(Vector3.UP, deg_to_rad(th))
 	var c: Vector3 = hinge + bas * (BC - hinge)
-	b._bookcase(c, BC_W, BC_H, 90.0 + th, 12)
+	b._bookcase(c, BC_W, BC_H, 90.0 - th, 12)
 	# the tower face round the doorway stays (_study cut it into pieces; only the doorway's piece is hidden)
 	# the shaft: dark stone, the iron rungs down its west wall, the grease on the top rung
 	b.box(Vector3(8.62, F - 1.0, -53.75), Vector3(0.04, 6.0, 2.5), Color("#3A332B"), 0.0, false)
@@ -1139,7 +1141,7 @@ func _closeups() -> void:
 	_cu("cu_kit_laundry", tc + Vector3(-0.2, 1.65, 1.35), tc + Vector3(-0.75, 0.6, 0.15), 44.0, ["kit", "shell"], "state:kit_laundry")
 	var bk := Vector3(10.3, F + 0.35, BC.z)
 	_cu("cu_study_bookcase", bk + Vector3(1.7, 0.25, 0.0), bk + Vector3(0, -0.2, 0), 50.0, ["study", "shell"], "VP-STUDY-1")
-	_cu("cu_study_bookcase_open", Vector3(10.9, F + 1.5, -56.55), Vector3(9.7, F + 0.7, -54.0), 56.0, ["study", "shell"], "state:bookcase_open")
+	_cu("cu_study_bookcase_open", Vector3(12.2, F + 1.55, -51.6), Vector3(9.6, F + 0.8, -54.2), 50.0, ["study", "shell"], "state:bookcase_open")
 	_cu("cu_pass_threshold_e", Vector3(10.6, F + 1.5, -53.6), Vector3(9.1, F - 1.2, -53.75), 56.0, ["study", "shell"], "state:bookcase_open",
 		lantern.merged({"pos": Vector3(10.3, F + 1.3, -53.4), "target": Vector3(9.2, F - 1.0, -53.75), "energy": 1.4, "angle": 40.0, "ambient": 0.25}))
 
