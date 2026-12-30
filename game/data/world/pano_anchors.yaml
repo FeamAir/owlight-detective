@@ -1104,10 +1104,10 @@ viewpoints:
         yaw: 281.4
         pitch: -11.6
         size_deg: 12.5
-      NPC-KIT-MARTHA:
+      NPC-KIT-MARTHA:                     # 30.12: full figure on the floor (people-sweep r1 PS-1)
         yaw: 300.9
-        pitch: -5.8
-        size_deg: 13.9
+        pitch: -8.1
+        size_deg: 16.5
       exit:VP-KIT-1>VP-CEL-1:
         yaw: 60.9
         pitch: -24.2

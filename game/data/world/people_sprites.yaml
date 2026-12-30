@@ -262,10 +262,10 @@ sprites:
   image: martha_kit@VP-KIT-1
   tap: true
   yaw: 300.88
-  pitch: -6.09
-  width_deg: 6.1
-  height_deg: 14.15
-  dist: 7.0
+  pitch: -8.06
+  width_deg: 6.71
+  height_deg: 17.21
+  dist: 5.8
   px:
   - 145
   - 339

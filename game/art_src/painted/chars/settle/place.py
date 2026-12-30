@@ -7,7 +7,7 @@ n,dy,dp,sc,out=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),float(sys.argv[
 src=sys.argv[6] if len(sys.argv)>6 else str(G/'assets/people'/f'{n}.png')
 s={x['image']:x for x in yaml.safe_load((G/'data/world/people_sprites.yaml').read_text())['sprites']}[n]
 vp={v['id']:v['panorama'] for v in yaml.safe_load((G/'data/world/viewpoints.yaml').read_text())['viewpoints']}[s['vp']]
-P=cv2.cvtColor(cv2.imread(str(G/'assets/pano'/(vp+'.jpg'))),cv2.COLOR_BGR2RGB).astype(np.float32); ppd=P.shape[1]/360
+P=cv2.cvtColor(cv2.imread(str(G/'assets/pano'/(vp+'.jpg'))),cv2.COLOR_BGR2RGB).astype(np.float32); P=np.roll(P,P.shape[1]//2,axis=1); ppd=P.shape[1]/360   # yaw 0 is the equirect's centre (pano_geom)
 y0,y1,p0,p1=s['yaw']-16,s['yaw']+20,s['pitch']-16,s['pitch']+16
 C=P[int((90-p1)*ppd):int((90-p0)*ppd), int(y0*ppd):int(y1*ppd)].copy()
 w,h=s['width_deg']*sc,s['height_deg']*sc; fy=s['pitch']-s['height_deg']/2+dp           # feet line
