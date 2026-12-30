@@ -83,3 +83,10 @@
 - Заплатки зоны 3 на панорамах зоны 2 уже расписаны (журнал зоны 3, строки 434 и 442): часы 6 и 7 (холл и крупный план),
   открытый сейф STUDY-1/2, дверь библиотеки приоткрыта. «Юлиан в щели столовой» — не заплатка, а спрайт человека
   (`people_sprites.yaml`, работа художника по людям).
+
+### 8. Зоны 5–7 — окно гостевой доктора днём (без ИИ, $0)
+- В зоне 4 окно VP-DOC-1 сумеречное; с зоны 5 игра днём (решение 59). Сделано как у оранжереи: слой стёкол
+  `art_src/painted/doc_window_day_at_VP-DOC-1.png` (`q1/doc_window_day_q1.py`: серое дневное небо, стеклянная крыша
+  оранжереи светлая, деревья сада зеленее) → `compose_pano_layers.py` → `assets/pano/pan_doc_n1_noon.jpg`;
+  `viewpoints.yaml` VP-DOC-1 `panorama_day: pan_doc_n1_noon` (как VP-CONS-1). Рама, шторы, комната, HS-DOC-WINDOW — те же.
+  `compose_pano_layers.py --check` — годно. Лист `builds/polish/z5_doc_window_day_before_after.jpg`.

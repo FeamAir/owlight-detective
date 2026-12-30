@@ -5,3 +5,5 @@
 panoramas:
   # VP-CONS-1 by day, zone 5+ (decision 59): the orangery glass in daylight (artist 1); zone 4 dusk keeps pan_cons_n1_day
   pan_cons_n1_noon: { base: pan_cons_n1_day, layers: [orangery_day_at_VP-CONS-1.png] }
+  # VP-DOC-1 by day, zone 5+ (decision 59; quality pass B, docs/art/polish-paint-log.md): the window panes by day, zone 4 dusk keeps pan_doc_n1_day
+  pan_doc_n1_noon: { base: pan_doc_n1_day, layers: [doc_window_day_at_VP-DOC-1.png] }
