@@ -41,7 +41,7 @@ sprites:
   pitch: -11.76
   width_deg: 10.94
   height_deg: 25.08
-  dist: 4.35
+  dist: 4.3
   px:
   - 220
   - 464
@@ -125,7 +125,7 @@ sprites:
   pitch: -11.67
   width_deg: 10.21
   height_deg: 25.15
-  dist: 4.26
+  dist: 4.3
   px:
   - 205
   - 464
