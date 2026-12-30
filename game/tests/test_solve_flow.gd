@@ -63,6 +63,19 @@ func test_opened_line() -> void:
 	check(SolveFlow.opened_text("PZ-PIER-01", st, "en").contains(data.ui("card.cl_coat_dry", "en")), "clue named by its card")
 
 
+## QA full-run r1 С-1: the PASS-05 card said «[opened.gt-p36]». Every puzzle's «Opened» line names each thing in words,
+## RU and EN, on every level — no raw key, no missing translation.
+func test_opened_line_has_no_raw_keys() -> void:
+	for level in ["easy", "normal", "hard"]:
+		var st := new_state(level)
+		for id in data.node_order:
+			if str(data.node(id).get("kind", "")) != "puzzle":
+				continue
+			for lang in ["ru", "en"]:
+				var t := SolveFlow.opened_text(str(id), st, lang)
+				check(not t.contains("["), "%s %s %s: «%s»" % [id, level, lang, t])
+
+
 func test_goal_plate_order_gatehouse_first() -> void:
 	# spec 5.7.6, order 1 (normal)
 	var st := _started("normal")

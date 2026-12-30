@@ -101,6 +101,7 @@ strings:
   cu.open.PZ-GATE-04:     { ru: "Сверить ленту", en: "Check the tape" }
   cu.open.PZ-DIN-02:      { ru: "Разобрать рассадку", en: "Work out the seating" }
   cu.open.PZ-PASS-05:     { ru: "Открыть план ходов", en: "Open the passage plan" }
+  opened.gt-p36:          { ru: "нижняя площадка башни", en: "the tower's lower landing" }
   pz.pass04.open:         { ru: "Открыть", en: "Open" }
   pz.pass03.light:        { ru: "Зажечь фонарь", en: "Light the lantern" }
   pz.pass02.record:       { ru: "Записать маршрут", en: "Write down the route" }
