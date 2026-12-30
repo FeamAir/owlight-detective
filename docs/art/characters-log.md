@@ -385,6 +385,8 @@ raw без перекрытия, тон по нему; Марта на кухн�
 | ida_maze@VP-MAZE-C | 1.07 / +27.6 / 2.25 / 0.57 | 0.95 /  +4.7 / 1.85 / 0.48 |
 | 133 | 2026-12-30 13:42 | fal-ai/flux-pro/v1/fill | LIV: room armchair removed behind the doctor (inpaint 1 MP) | 0.050 | 3.810 | ok, 1 img → out |
 | 134 | 2026-12-30 13:43 | fal-ai/flux-pro/v1/fill | LIV: room armchair removed, retry with a wider mask | 0.050 | 3.860 | ok, 1 img → out2 |
+| 135 | 2026-12-30 15:56 | fal-ai/flux-pro/v1/fill | LIV: the doctor's armchair completed past the canvas edges (fill ~0.8 MP) | 0.050 | 3.910 | ok, 1 img → out |
+| 136 | 2026-12-30 15:57 | fal-ai/flux-pro/v1/fill | LIV: the doctor's armchair, right side and seams (fill ~0.8 MP) | 0.050 | 3.960 | ok, 1 img → out2 |
 
 Тень 0,00 у ida_lib, ida_room, tarn_quiet, felix_fount@ALLEY-2 — ноги закрыты мебелью/фонтаном (figure_check их не
 судит, cut_bottom). martha_porch@ALLEY-2 — 0,17 (у самого края холста; ниже 0,2, но figure_check проходит, порог 0,15).
@@ -408,3 +410,8 @@ yaml, и смещение применится второй раз; сам sprit
 целиком), тон и свет — resettle; светлая кайма маски срезана на 1 px; бока кресла, уходящие за холст, затенены и
 скруглены; холст удлинён вниз под контактную тень (0,29); база в sprite_base.json — по новому холсту
 (sprite_place повторяет yaml). figure_check: свет ×1,11, тёплота −8, резкость ×1,38. Лист `chars/before_after_cord_legs.jpg`.
+Доводка 2 (30.12): кресло Корда целиком. Холст расширен (слева 48, справа 28 px), недостающее дорисовано flux-pro/fill
+на зелёном фоне (2 вызова, $0,10: левый подлокотник с ножкой, правое «ухо» и бок, ручка саквояжа), ключ по зелёному
+только внутри маски, фигура и туфли с тенью — прежние. Прямого края на полу больше нет. width 20,24°, yaw 54,31
+(фигура на месте); база в sprite_base.json синхронизирована. figure_check: свет ×1,07, тёплота −7, резкость ×1,36,
+тень 0,25. Лист `chars/before_after_cord_chair_full.jpg`.
