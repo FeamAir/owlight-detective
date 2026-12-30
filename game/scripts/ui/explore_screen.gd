@@ -888,6 +888,7 @@ func _on_solved(pz: String) -> void:
 		solved_line = by_level[Game.state.difficulty]      # zone 7 ARCH-05: the hard ending names the late photo
 	if solved_line != null:
 		lines.append(solved_line)
+	lines.append_array(Game.state.auto_lines)               # brief 99: a skipped source handed over («сниму на всякий случай»)
 	lines.append_array(Zone8.solved_lines(Game.state, pz))   # zone 8: SEC-03 — «В 22:40…», «…не сходится»
 	lines.append_array(Zone9.solved_lines(Game.state, pz))   # zone 9: the doctor's letter — «Положу, как лежало»
 	lines.append_array(Zone10.solved_lines(Game.state, pz))  # zone 10: Julian's answers after BIL-03

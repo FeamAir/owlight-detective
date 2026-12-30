@@ -468,14 +468,20 @@ static func _front_zone11(st: GameState) -> Array:
 static func missing_line_z11(st: GameState, id: String) -> String:
 	if st.difficulty != "normal" or st.last_puzzle != id or st.is_solved(id):
 		return ""
-	var src := {"PZ-PASS-04": ["CL-GRIMM-LETTERS"], "PZ-PASS-02": ["CL-HALL-DIAL", "SNAP-HALL-DIAL"],
+	var src := {"PZ-PASS-04": ["CL-GRIMM-LETTERS", "SNAP-ARCH-INVOICE"], "PZ-PASS-02": ["CL-HALL-DIAL", "SNAP-HALL-DIAL"],
 		"PZ-GATE-04": ["SNAP-GATE-TAPE"], "PZ-DIN-02": ["SNAP-DIN-SEATING"]}
 	if not src.has(id):
 		return ""
 	for s in src[id]:
 		if st.has("attached.%s.%s" % [id, s]) or st.has("viewed." + str(s)):
 			return ""
-	return str(st.data.node(id).get("nav", {}).get("missing", ""))
+	# PASS-04 (С-4): the line names the source the player has — the letters, or the invoice snapshot (Ф-IV-1 via ARCH-04)
+	var nav: Dictionary = st.data.node(id).get("nav", {})
+	var by_src: Dictionary = nav.get("missing_by_source", {})
+	for s in src[id]:
+		if by_src.has(s) and (st.clues.has(s) or st.snapshots.has(s) or st.documents.has(s)):
+			return str(by_src[s])
+	return str(nav.get("missing", ""))
 
 
 ## Zone 9: the «-M» line ("" — its own lines): the sign rose for the blocks, the doctor's note for the date lock.

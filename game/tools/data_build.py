@@ -1964,6 +1964,414 @@ def check_codes_unique(d: dict, rep: Report) -> None:
                 seen[code] = pz
 
 
+# ---------------------------------------------------------------- brief 99: sources of mandatory puzzles
+
+SOURCE_PREFIXES = ("CL-", "SNAP-", "DOC-", "IT-", "CODE-", "INF-")
+PUZZLE_KINDS = ("puzzle", "action")
+STORY_KINDS = ("event", "goal_talk")          # nodes the story plays by itself (zone sequences, goal talks)
+
+
+def _is_source(x) -> bool:
+    return isinstance(x, str) and x.startswith(SOURCE_PREFIXES)
+
+
+def _rule_ids(rule, lvl: str) -> list:
+    """autosnap / autocode: "SNAP-…", {all: …} or {easy: …, normal: …}."""
+    if isinstance(rule, dict):
+        rule = rule.get("all", rule.get(lvl))
+    return [rule] if _is_source(rule) else []
+
+
+def _all_ids(x) -> list:
+    out: list = []
+
+    def walk(y) -> None:
+        if isinstance(y, dict):
+            for v in y.values():
+                walk(v)
+        elif isinstance(y, list):
+            for v in y:
+                walk(v)
+        elif _is_source(y):
+            out.append(y)
+    walk(x)
+    return out
+
+
+def _zone_slices(d: dict) -> dict:
+    """zone → its slice block (zone 1 — d["slice"])."""
+    out = {1: d.get("slice") or {}}
+    for z in range(2, 14):
+        if d.get(f"slice{z}"):
+            out[z] = d[f"slice{z}"]
+    return out
+
+
+class _Zones:
+    """Where things live: the zone that brings a location (slice `locations`), viewpoints by their location, nodes by
+    their `zone`, gates by the node that opens them; a condition's zone — the latest zone its positive flags need."""
+
+    def __init__(self, d: dict) -> None:
+        loc: dict = {}
+        for z, sl in sorted(_zone_slices(d).items()):
+            for lid in sl.get("locations") or []:
+                loc.setdefault(lid, z)
+        self.loc = loc
+        self.vp = {vid: loc.get(v.get("location"), 1) for vid, v in d["viewpoints"].items()}
+        self.node = {nid: int(n.get("zone", 1)) for nid, n in d["nodes"].items()}
+        # zone events without a progression node (EV-SUPPER, the scene of zone 4): the slice file that declares them
+        for z in range(1, 14):
+            f = DATA_DIR / "slices" / f"slice_{z:02d}.yaml"
+            if f.exists():
+                for ev in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("events") or []:
+                    self.node.setdefault(ev.get("id"), z)
+        self.gate: dict = {}
+        for nid, n in d["nodes"].items():
+            for u in n.get("unlocks") or []:
+                if str(u).startswith("GT-"):
+                    self.gate.setdefault(u, self.node[nid])
+
+    def flag(self, f: str) -> int:
+        m = re.match(r"ev\.EV-ZONE(\d+)-ENTER$", f)
+        if m:
+            return int(m.group(1))
+        for p in ("solved.", "ev."):
+            if f.startswith(p) and f[len(p):] in self.node:
+                return self.node[f[len(p):]]
+        if f.startswith("gate."):
+            return self.gate.get(f[5:], 1)
+        if f.startswith("vp."):
+            return self.vp.get(f[3:], 1)
+        return 1
+
+    def cond(self, c) -> int:
+        """Zone of a condition: its positive flags only ({not_flag}, {not}, {any} say nothing about «when»)."""
+        if c is None:
+            return 1
+        if isinstance(c, str):
+            return self.flag(c) if c else 1
+        if isinstance(c, list):
+            return max([self.cond(x) for x in c] or [1])
+        if isinstance(c, dict):
+            z = self.flag(str(c["flag"])) if c.get("flag") else 1
+            if c.get("all") is not None:
+                z = max(z, self.cond(c["all"]))
+            return z
+        return 1
+
+
+def _touch_blocks(d: dict, lvl: str):
+    """Every touch that hands something over: (touch id «HS» / «HS.child», hotspot, its zone condition, effects block
+    kind, ids). Kinds of acquisition as in Interactions.tap_hotspot / tap_child: on_first / state give, autosnap,
+    autocode, a document hotspot's doc, take."""
+    for hid, h in d["hotspots"].items():
+        act = h.get("action") or {}
+        conds = [h.get("only_if")]
+        blocks = [(hid, h.get("on_first"), conds, None), (hid, act, conds, act.get("kind"))]
+        for st in act.get("states") or []:
+            blocks.append((hid, st, conds + [st.get("when")], st.get("kind", act.get("kind"))))
+        for ch in act.get("children") or []:
+            cid = f"{hid}.{ch.get('id')}"
+            cc = conds + [ch.get("only_if")]
+            blocks += [(cid, ch.get("on_first"), cc, None), (cid, ch, cc, "child")]
+            for st in ch.get("states") or []:
+                blocks.append((cid, st, cc + [st.get("when")], None))
+        for tid, blk, cc, kind in blocks:
+            if not isinstance(blk, dict):
+                continue
+            got = [g for g in blk.get("give") or [] if _is_source(g)]
+            got += _rule_ids(blk.get("autosnap"), lvl) + _rule_ids(blk.get("autocode"), lvl)
+            if kind == "document" and _is_source(blk.get("doc")):
+                got.append(blk["doc"])
+            if kind == "take" and _is_source(blk.get("item")):
+                got.append(blk["item"])
+            if kind == "child" and _is_source(blk.get("take")):
+                got.append(blk["take"])
+            if got:
+                yield tid, h, cc, got
+
+
+def _node_needs(n: dict, lvl: str) -> tuple[dict, list]:
+    """{id: "requires" | "source"} and the any_of alternatives made of sources (each a list of ids)."""
+    req = n.get("requires") or {}
+    out: dict = {}
+    for k in ("clues", "items", "docs"):
+        for e in req.get(k) or []:
+            if _is_source(e):
+                out[e] = "requires"
+    for e in (req.get("docs_by_level") or {}).get(lvl, []) or []:
+        if _is_source(e):
+            out[e] = "requires"
+    for f in req.get("flags") or []:
+        for p in ("has_doc.", "has_clue.", "has."):
+            if str(f).startswith(p) and _is_source(str(f)[len(p):]):
+                out[str(f)[len(p):]] = "requires"
+    for e in n.get("sources") or []:
+        if _is_source(e):
+            out.setdefault(e, "source")
+    alts = []
+    for alt in req.get("any_of") or []:
+        alt = alt if isinstance(alt, list) else [alt]
+        alts.append([a for a in alt if _is_source(a)])      # node / gate ids of an alternative — the graph's business
+    if not any(alts):
+        alts = []
+    for alt in alts:
+        for e in alt:
+            out.pop(e, None)
+    return out, alts
+
+
+def _node_deps(d: dict) -> dict:
+    """node → every node it needs first (requires.all_of / any_of node ids, transitively)."""
+    direct = {}
+    for nid, n in d["nodes"].items():
+        req = n.get("requires") or {}
+        ids = [x for x in req.get("all_of") or [] if x in d["nodes"]]
+        for alt in req.get("any_of") or []:
+            ids += [x for x in (alt if isinstance(alt, list) else [alt]) if x in d["nodes"]]
+        direct[nid] = set(ids)
+    out = {}
+    for nid in direct:
+        seen, stack = set(), list(direct[nid])
+        while stack:
+            x = stack.pop()
+            if x not in seen:
+                seen.add(x)
+                stack.extend(direct.get(x, ()))
+        out[nid] = seen
+    return out
+
+
+def check_mandatory_sources(d: dict, rep: Report) -> dict:
+    """Brief 99 (QA full-run r1 Б-1, К-1, К-2, С-4): everything a mandatory puzzle needs — its `sources` and the
+    sources in `requires` (clues, items, documents, snapshots) — the player surely has on the main path, on every
+    level. A source counts when it is
+      • the reward of a mandatory puzzle (or of one the main path forces: required_if, the only giver of a requirement)
+        or of a story event, or the start (EV-INTRO), or an auto-grant (`auto_grant`: the mandatory step of the room
+        hands over a skipped touch) — not from a puzzle that itself waits for this one, not from a later zone;
+      • a touch that the main path forces (its flag is a requirement of a mandatory puzzle);
+      • a touch in the puzzle's own room, or in the puzzle's own zone — the player is there and the hint leads there
+        (not the puzzle's own hotspot from an earlier zone: a later zone opens the screen from it directly);
+      • a branch of a declared fork (slice `forks`) when every branch of that fork gives the puzzle a source.
+    A source drawn by the screen itself is listed in progression.yaml checks.sources_on_screen with the reason.
+    Also: auto_grant entries are valid (same room as the step, the touch gives the same), test start points do not
+    hand over by hand what an auto-grant of their solved steps gives."""
+    nodes = d["nodes"]
+    zs = _Zones(d)
+    deps = _node_deps(d)
+    slices = _zone_slices(d)
+    on_screen = (d["progression"].get("checks") or {}).get("sources_on_screen") or {}
+    stats = {"puzzles": 0, "sources": 0}
+
+    def loc_of_touch(tid: str) -> str:
+        h = d["hotspots"].get(tid.split(".")[0]) or {}
+        return (d["viewpoints"].get(h.get("vp")) or {}).get("location", "")
+
+    # forks (slice `forks`): branch puzzles and the zone the fork closes in
+    forks = []
+    for z, sl in slices.items():
+        for f in sl.get("forks") or []:
+            br = [b for b in f.get("any_of") or [] if b in nodes]
+            if len(br) >= 2:
+                cz = f.get("closes_in")
+                forks.append({"id": f.get("id"), "branches": br,
+                              "zone": int(str(cz)[-2:]) if cz else max(zs.node[b] for b in br)})
+
+    # the forced puzzles: mandatory, required_if, and (closure) what they need first or need as their only giver
+    forced = {nid for nid, n in nodes.items() if n.get("kind") in PUZZLE_KINDS and n.get("mandatory")}
+    for z, sl in slices.items():
+        for r in sl.get("required_if") or []:
+            if r.get("puzzle") in nodes:
+                forced.add(r["puzzle"])
+    givers: dict = {}
+    for nid, n in nodes.items():
+        for lvl in LEVELS:
+            for u in list(n.get("unlocks") or []) + list((n.get("unlocks_by_level") or {}).get(lvl, []) or []):
+                if _is_source(u):
+                    givers.setdefault(u, set()).add(nid)
+    changed = True
+    while changed:
+        changed = False
+        for p in list(forced):
+            more = {x for x in (nodes[p].get("requires") or {}).get("all_of") or []
+                    if x in nodes and nodes[x].get("kind") in PUZZLE_KINDS}
+            for lvl in LEVELS:
+                need, _ = _node_needs(nodes[p], lvl)
+                for e, how in need.items():
+                    g = {q for q in givers.get(e, ()) if nodes[q].get("kind") in PUZZLE_KINDS}
+                    if how == "requires" and len(g) == 1:
+                        more |= g
+            if more - forced:
+                forced |= more
+                changed = True
+
+    # auto_grant entries
+    for nid, n in nodes.items():
+        for i, ag in enumerate(n.get("auto_grant") or []):
+            w = f"node {nid}: auto_grant[{i}]"
+            if nid not in forced:
+                rep.err(f"{w}: only a mandatory step hands a source over (brief 99)")
+            check_line(d, rep, ag.get("line"), w)
+            if not ag.get("line"):
+                rep.err(f"{w}: no line — Clara says what she takes (brief 99)")
+            if ag.get("question") and ag["question"] not in d["questions"]:
+                rep.err(f"{w}: unknown question {ag['question']}")
+            frm = str(ag.get("from", ""))
+            touch = [t for t in _touch_blocks(d, "easy") if t[0] == frm]
+            for lvl in ("normal", "hard"):
+                touch += [t for t in _touch_blocks(d, lvl) if t[0] == frm]
+            if frm.split(".")[0] not in d["hotspots"]:
+                rep.err(f"{w}: unknown touch {frm}")
+                continue
+            gives = {g for t in touch for g in t[3]}
+            for g in ag.get("give") or []:
+                if not known_entity(d, g):
+                    rep.err(f"{w}: gives unknown {g}")
+                elif g not in gives:
+                    rep.err(f"{w}: {frm} does not give {g} — the auto-grant hands over what the skipped touch gives")
+            if loc_of_touch(frm) != n.get("location"):
+                rep.err(f"{w}: {frm} is in {loc_of_touch(frm)}, the step in {n.get('location')} — "
+                        f"the source is handed over in its own room (brief 99)")
+        nav = n.get("nav") or {}
+        for s, ln in (nav.get("missing_by_source") or {}).items():
+            check_line(d, rep, ln, f"node {nid}: nav.missing_by_source.{s}")
+
+    for lvl in LEVELS:
+        # sites: id → [(kind, ref, zone, extra)]
+        sites: dict = {}
+
+        def add(e, kind, ref, zone, **kw):
+            sites.setdefault(e, []).append(dict(kind=kind, ref=ref, zone=zone, **kw))
+
+        for nid, n in nodes.items():
+            kind = "story" if n.get("kind") in STORY_KINDS else ("forced" if nid in forced else "optional")
+            got = list(n.get("unlocks") or []) + list((n.get("unlocks_by_level") or {}).get(lvl, []) or [])
+            if n.get("on_solved_snap"):
+                got.append(n["on_solved_snap"])
+            for iid, it in d["items"].items():
+                if nid in (it.get("consumed_by") or []):
+                    got.append((it.get("after_consumed") or {}).get("to_doc"))
+            for e in got:
+                if _is_source(e):
+                    add(e, kind, nid, zs.node[nid])
+            for ag in n.get("auto_grant") or []:
+                for e in ag.get("give") or []:
+                    add(e, "auto" if nid in forced else "optional", nid, zs.node[nid])
+        for eid, ev in d["events"].items():
+            for e in _all_ids({k: v for k, v in ev.items() if k in ("give", "give_at_start", "slides", "frames",
+                                                                     "give_doc", "autosnap", "gives")}):
+                add(e, "story", eid, zs.node.get(eid, 1))
+        for z, sl in slices.items():
+            for k, v in sl.items():
+                if k in ("debug", "forks"):
+                    continue
+                for blk in (v if isinstance(v, list) else [v]):
+                    if isinstance(blk, dict):
+                        for e in _all_ids(blk.get("gives")) + _all_ids(blk.get("gives_on")):
+                            add(e, "story", f"slice_{z:02d}.{k}", z)
+            for f in sl.get("forks") or []:
+                for e in _all_ids(f.get("gives")):
+                    add(e, "zone", f"slice_{z:02d}.forks.{f.get('id')}", z)
+        for dl in d["npcs"]["dialogs"].values():
+            for t in dl.get("topics") or []:
+                tz = zs.node.get(t.get("id"), 1)
+                for e in _all_ids(t.get("gives")):
+                    add(e, "zone", f"topic {t.get('id')}", tz)
+        for iid, it in d["items"].items():
+            for e in _rule_ids(it.get("autosnap"), lvl):
+                add(e, "bag", iid, 1)
+        # touches; a touch that a forced puzzle requires (its seen.hs flag or a flag it sets) is forced itself
+        req_flags: dict = {}
+        for p in forced:
+            req = nodes[p].get("requires") or {}
+            for f in list(req.get("knows") or []) + list(req.get("flags") or []):
+                req_flags.setdefault(str(f), zs.node[p])
+        for tid, h, cc, got in _touch_blocks(d, lvl):
+            z = max(zs.vp.get(h.get("vp"), 1), zs.cond(cc))
+            hid = tid.split(".")[0]
+            sets = ((d["hotspots"][hid].get("on_first") or {}).get("set") or []) if tid == hid else []
+            fz = [req_flags[f] for f in [f"seen.hs.{tid}", *sets] if f in req_flags]
+            for e in got:
+                if fz:
+                    add(e, "forced_touch", tid, min(fz))
+                add(e, "touch", tid, z, loc=loc_of_touch(tid), hotspot=hid)
+
+        def ok_site(s: dict, p: str, e: str) -> bool:
+            zp = zs.node[p]
+            if s["kind"] in ("forced", "auto", "story") and s["zone"] <= zp and p not in deps.get(s["ref"], ()) \
+                    and s["ref"] != p:
+                return True
+            if s["kind"] == "forced_touch" and s["zone"] <= zp:
+                return True
+            if s["kind"] == "bag":
+                return True
+            if s["kind"] == "zone" and s["zone"] == zp:
+                return True
+            if s["kind"] == "touch":
+                if s["zone"] == zp:
+                    return True
+                own = s["hotspot"] == nodes[p].get("hotspot") or s["hotspot"] in (nodes[p].get("alt_hotspots") or [])
+                if s["loc"] == nodes[p].get("location") and s["zone"] <= zp and not own:
+                    return True
+            if s["kind"] == "optional" and s["zone"] <= zp and p not in deps.get(s["ref"], ()):
+                need, alts = _node_needs(nodes[p], lvl)
+                mine = set(need) | {a for alt in alts for a in alt}
+                for f in forks:
+                    if s["ref"] in f["branches"] and f["zone"] <= zp and all(
+                            mine & {u for u in nodes[b].get("unlocks") or [] if _is_source(u)} for b in f["branches"]):
+                        return True
+            return False
+
+        def ok(e: str, p: str) -> bool:
+            return any(ok_site(s, p, e) for s in sites.get(e, []))
+
+        def where(e: str) -> str:
+            s = sites.get(e, [])
+            return ", ".join(sorted({f"{x['kind']} {x['ref']} (zone {x['zone']})" for x in s})) or "nothing gives it"
+
+        for p in sorted(forced):
+            need, alts = _node_needs(nodes[p], lvl)
+            if lvl == "easy":
+                stats["puzzles"] += 1
+                stats["sources"] += len(need)
+            own = {u for u in nodes[p].get("unlocks") or [] if _is_source(u)} | {nodes[p].get("on_solved_snap")}
+            for e in sorted(need):
+                if e in own:
+                    continue            # the puzzle's own reward: its screen draws it, the notebook keeps it after
+                if e in on_screen:
+                    if sites.get(e):
+                        rep.err(f"progression.yaml checks.sources_on_screen: {e} is given by {where(e)} — not a "
+                                f"source the screen draws by itself")
+                    continue
+                if not ok(e, p):
+                    rep.err(f"sources (brief 99): {p} (zone {zs.node[p]}, {lvl}) needs {e}, but the main path does not "
+                            f"surely give it: {where(e)}. Hand it over at the mandatory step of its room (auto_grant) "
+                            f"or give it on the way")
+            if alts and not any(all(ok(e, p) for e in alt) for alt in alts):
+                rep.err(f"sources (brief 99): {p} ({lvl}) needs one of {alts}, but none is surely given")
+
+    # test start points: nothing by hand that an auto-grant of their solved steps hands over (the smoke runs the real way)
+    dbg = d["slice"].get("debug") or {}
+    grants: dict = {}
+    for nid, n in nodes.items():
+        for ag in n.get("auto_grant") or []:
+            for g in ag.get("give") or []:
+                grants.setdefault(g, set()).add(nid)
+    seen_sp = set()
+    for sp in list(dbg.get("start_points") or []) + list(dbg.get("test_starts") or []):
+        key = (sp.get("id"), tuple(sp.get("give") or []), tuple(sp.get("solved") or []))
+        if key in seen_sp:
+            continue
+        seen_sp.add(key)
+        solved = set(sp.get("solved") or []) | set(sp.get("then_solved") or [])
+        for g in list(sp.get("give") or []) + list(sp.get("items") or []):
+            by = grants.get(g, set()) & solved
+            if by:
+                rep.err(f"start point {sp.get('id')}: gives {g} by hand, but its solved {sorted(by)[0]} hands it over "
+                        f"itself (auto_grant) — drop it from give, the start must go the real way (brief 99)")
+    return stats
+
+
 # ---------------------------------------------------------------- graph
 
 def requirements_met(node: dict, solved: set, items: set, gates: set) -> bool:
@@ -2694,6 +3102,7 @@ def main() -> int:
     check_touch_zones(d, rep)
     check_marks_on_screen(d, rep)
     graph = check_graph(d, rep)
+    srcs = check_mandatory_sources(d, rep)          # brief 99: sources of mandatory puzzles on the main path
     graph2 = zone2_data.check(d, rep, check_line, check_condition)   # zone 2: spec 9
     graph3 = zone3_data.check(d, rep, check_line)                      # zone 3: spec 11.3
     graph4 = zone4_data.check(d, rep, check_line)                      # zone 4: spec 11.2

@@ -1970,3 +1970,11 @@ lines:
     text_en: Dry, yes — but that's under a roof. The coat is lying out in the open.
     audio_ru: null
     audio_en: null
+  - line_id: DLG-GATE-005-AUTO
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Самописец ворот у двери тоже пишет ленту. Пусть будет в блокноте — на всякий случай.
+    text_en: The gate recorder by the door keeps a tape as well. Into my notebook with it — just in case.
+    audio_ru: null
+    audio_en: null

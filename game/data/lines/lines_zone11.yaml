@@ -1010,6 +1010,14 @@ lines:
     text_en: The number from the letters is in my notebook.
     audio_ru: null
     audio_en: null
+  - line_id: HINT-NAV-PASS04-M-INV
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Номер со штампа на счёте — в "Снимках".
+    text_en: The number from the stamp on the invoice is in 'Snapshots'.
+    audio_ru: null
+    audio_en: null
   - line_id: HINT-NAV-PASS01-A1
     speaker_id: CLARA
     style: thought

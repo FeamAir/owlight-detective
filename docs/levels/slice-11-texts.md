@@ -399,7 +399,8 @@
 | HINT-NAV-Z11-A1 | вход, `G-47` | «Вход в ходы — внизу: погреб или кабинет.» | "The way into the passages is below: the cellar or the study." | |
 | HINT-NAV-PASS04-A1 | `PASS-04` | «Ниша на замке в западном узле.» | "The padlocked niche in the west junction." | |
 | HINT-NAV-PASS04-P1 | точно | «Табличка на замке.» | "The plate on the padlock." | |
-| HINT-NAV-PASS04-M-REG | | «Номер из писем — в блокноте.» | "The number from the letters is in my notebook." | |
+| HINT-NAV-PASS04-M-REG | есть письма `SEC-02` | «Номер из писем — в блокноте.» | "The number from the letters is in my notebook." | |
+| HINT-NAV-PASS04-M-INV | писем нет, есть снимок счёта `ARCH-04` (Ф-IV-1) | «Номер со штампа на счёте — в "Снимках".» | "The number from the stamp on the invoice is in 'Snapshots'." | QA full-run r1 С-4 (решение 99) |
 | HINT-NAV-PASS01-A1 | `PASS-01` | «Провод у лаза в западном узле.» | "The wire by the crawlway in the west junction." | |
 | HINT-NAV-PASS03-A1 | `PASS-03` | «Окошки в стене восточного узла.» | "The little windows in the wall of the east junction." | |
 | HINT-NAV-PASS03-P1 | точно | «Табличка у ниши фонаря.» | "The plate by the lantern niche." | |

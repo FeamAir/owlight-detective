@@ -19,7 +19,7 @@ const ACT11 := {"code_lock": "pz.pass04.open", "periscope": "pz.pass03.light", "
 ## Rule 29 / C.4: what lies beside a puzzle — the registration number (the letters of «Grimm»); the legend of the hall
 ## clock by the marks; the route and the snapshot of the periscope by the plan; the tape and the timetable; the seating.
 const SOURCES11 := {
-	"PZ-PASS-04": [["CL-GRIMM-LETTERS"]],
+	"PZ-PASS-04": [["CL-GRIMM-LETTERS", "SNAP-ARCH-INVOICE"]],   # Ф-IV-1 (C-4): the letters or the invoice's stamp
 	"PZ-PASS-02": [["CL-HALL-DIAL", "SNAP-HALL-DIAL"]],
 	"PZ-PASS-05": [["CL-FORK-ROUTE", "CL-FELIX-PLAN"]],
 	"PZ-GATE-04": [["SNAP-GATE-TAPE"], ["SNAP-BUS-SCHEDULE"]],
@@ -310,9 +310,21 @@ func _draw_code_lock() -> void:
 	var sr := Rect2(Vector2(board.size.x * 0.62, 30), Vector2(board.size.x * 0.34, board.size.y * 0.5))
 	if src_shown("CL-GRIMM-LETTERS"):
 		board.draw_rect(sr, UiKit.IVORY)
-		_lines(sr.position + Vector2(10, 34), Zone2PuzzleScreen.source_name("CL-GRIMM-LETTERS"), TXT - 10, UiKit.INK, sr.end.x)
+		var by := pass04_source()
+		_lines(sr.position + Vector2(10, 34), Zone2PuzzleScreen.source_name(by), TXT - 10, UiKit.INK, sr.end.x)
+		if by == "SNAP-ARCH-INVOICE":
+			Zone7Snaps.invoice_stamp(board, sr, Zone7.felix_reg_no(Game.data), TXT - 10)   # the stamp: «Рег. № …»
 	elif level() == "normal":
 		_dashed(sr)
+
+
+## PASS-04 (QA full-run r1 С-4, Ф-IV-1): which source lies beside — the letters of SEC-02, else the snapshot of the
+## ARCH-04 invoice with Felix's stamp (both carry the number; the player has at least one of them).
+func pass04_source() -> String:
+	for m in ["CL-GRIMM-LETTERS", "SNAP-ARCH-INVOICE"]:
+		if Zone2PuzzleScreen.owns(m) and (level() == "easy" or Game.state.has("attached.%s.%s" % [pz, m])):
+			return m
+	return ""
 
 
 # ============================================================ PASS-01 «Провод звонка» (6.2)

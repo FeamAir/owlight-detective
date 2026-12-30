@@ -139,6 +139,22 @@ lines:
     text_en: 'A bus timetable: to town and back, stopping at the gate. The last one runs late in the evening.'
     audio_ru: null
     audio_en: null
+  - line_id: DLG-HALL-011-AUTO
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: И картина в холле — "Сова над озером". Пусть будет в блокноте, на всякий случай.
+    text_en: And the painting in the hall — 'Owl over the Lake'. Into my notebook with it, just in case.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-HALL-012-AUTO
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Расписание автобуса у телефона — тоже в блокнот. Мало ли.
+    text_en: The bus timetable by the telephone — into the notebook too. You never know.
+    audio_ru: null
+    audio_en: null
   - line_id: DLG-HALL-013
     speaker_id: CLARA
     style: thought
@@ -499,6 +515,14 @@ lines:
     text_en: Place cards from last night's dinner. Still standing — nobody's cleared them away.
     audio_ru: null
     audio_en: null
+  - line_id: DLG-DIN-103-AUTO
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: Карточки рассадки так и стоят на столе. Запишу, кто где сидел, — пока не убрали.
+    text_en: The place cards are still on the table. I'll note who sat where — before they're cleared away.
+    audio_ru: null
+    audio_en: null
   - line_id: DLG-DIN-105
     speaker_id: CLARA
     style: thought
@@ -802,6 +826,14 @@ lines:
     status: approved
     text_ru: Папка с вырезками. Пожар на складе, подлог на сорок тысяч… Это мои дела.
     text_en: A folder of cuttings. A warehouse fire, a forty-thousand fraud… These are my cases.
+    audio_ru: null
+    audio_en: null
+  - line_id: DLG-STUDY-008-AUTO
+    speaker_id: CLARA
+    style: thought
+    status: approved
+    text_ru: На столе ещё папка с вырезками. Перепишу их в блокнот — на всякий случай.
+    text_en: There's a folder of cuttings on the desk too. I'll copy them into my notebook — just in case.
     audio_ru: null
     audio_en: null
   - line_id: DLG-CLIP-001

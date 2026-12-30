@@ -37,6 +37,7 @@ var hints_used := 0
 var puzzle_stats: Dictionary = {} # pz -> {attempts, errors, hints, time}
 var puzzle_progress: Dictionary = {}
 var last_puzzle := ""
+var auto_lines: Array = []        # brief 99: Clara's thoughts of the auto-grants of the last solve() (not saved)
 var hint: Dictionary = {}
 var tutorial: Dictionary = {}
 var news: Dictionary = {"bag": 0, "notebook": 0}
@@ -277,6 +278,7 @@ func record_attempt(pz: String, correct: bool) -> void:
 
 ## Marks a puzzle solved and applies its unlocks. Returns the list of given IDs (for toasts).
 func solve(pz: String) -> Array:
+	auto_lines = []
 	if is_solved(pz):
 		return []
 	var node := data.node(pz)
@@ -301,8 +303,30 @@ func solve(pz: String) -> Array:
 	var snap: Variant = node.get("on_solved_snap")
 	if snap != null and give(snap) != "":
 		given.append(snap)
+	for g in auto_grant(node):
+		given.append(g)
 	if last_puzzle == pz:
 		last_puzzle = ""
+	return given
+
+
+## Brief 99: a source of a later mandatory puzzle that only an optional touch gives (the gate recorder, the hall
+## painting, Tarn's cuttings…) — if that touch was skipped, the mandatory step of the same room hands it over
+## (progression.yaml <node>.auto_grant: [{from, give, question, line}]). Gives what is still missing; when anything
+## was given, Clara's line goes to auto_lines (the explore screen says it after the solve). Returns the given IDs.
+func auto_grant(node: Dictionary, with_lines: bool = true) -> Array:
+	var given: Array = []
+	for ag in node.get("auto_grant", []):
+		var got := false
+		for id in ag.get("give", []):
+			if give(str(id)) != "":
+				given.append(str(id))
+				got = true
+		var q: Variant = ag.get("question")
+		if got and q != null and give_question(str(q)):
+			given.append(str(q))
+		if got and with_lines and str(ag.get("line", "")) != "":
+			auto_lines.append(str(ag["line"]))
 	return given
 
 
@@ -408,6 +432,12 @@ func _heal_sources() -> void:
 	for c in CLUE_SNAPS:
 		if clues.has(c) and not snapshots.has(CLUE_SNAPS[c]):
 			snapshots.append(CLUE_SNAPS[c])
+	# brief 99: a save made after the step that now hands a source over, without the source — grant it quietly
+	if data:
+		for pz in data.nodes_by_id:
+			var n: Dictionary = data.nodes_by_id[pz]
+			if n.has("auto_grant") and is_solved(str(pz)):
+				auto_grant(n, false)
 
 
 ## Returns "" on success or an error text. Older versions are migrated here when the format changes.

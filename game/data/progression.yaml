@@ -64,6 +64,10 @@ nodes:
     hotspot: HS-GATE-KEYBOX
     requires: { all_of: [GT-P03], items: [IT-TICKET] }
     unlocks: [IT-STUDY-KEY]
+    # brief 99 (spec 1, 5.5 п. 5): the gate recorder (LL-5) is an optional touch of this room, its tape is a source of
+    #   CASE-04 / BIL-03 / GATE-04 — skipped, it is handed over here, with Clara's thought (data_build: sources check)
+    auto_grant:
+      - { from: HS-GATE-RECORDER, give: [CL-GATE-2310, SNAP-GATE-TAPE], question: Q-GATE-2310, line: DLG-GATE-005-AUTO }
     reward: { reveal: keybox, take: manual,    # v2.0-C.1 (slice-01-spec 16.2): the key on its hook → «Взять»
               show_closeup: { asset: cu_gate_keybox_open, seconds: 1.5 } }   # brief 97 п. 3: the open box for a moment
     on_solved_line: DLG-GATE-009
@@ -364,6 +368,9 @@ nodes:
     read_flow: true                                                           # C.3: text → «Дальше» → notebook
     reward: { reveal: imprint, read: [CL-NOTARY-NOTE], after_line: DLG-STUDY-040 }
     unlocks: [CL-NOTARY-NOTE]
+    # brief 99 (spec 2, 10.4): the cuttings lie on the same desk; DOC-CLIP-001 is the source of MECH-04 (zone 12)
+    auto_grant:
+      - { from: HS-STUDY-DESK.clips, give: [DOC-CLIP-001, DOC-CLIP-002, DOC-CLIP-003, DOC-CLIP-004], line: DLG-STUDY-008-AUTO }
     logic_line: LOGIC-STUDY-03
     nav: { area: [HINT-NAV-STUDY03-A1, HINT-NAV-STUDY03-A2], precise: [HINT-NAV-STUDY03-P1, HINT-NAV-STUDY03-P2], ready: HINT-NAV-STUDY03-R, missing: HINT-NAV-STUDY03-M }
     on_solved_flow:
@@ -439,6 +446,9 @@ nodes:
     locked_question: Q-CUP
     unlocks: [IT-CLOCK-KEY]
     unlocks_by_level: { hard: [IT-CLOCK-KEY, DOC-CLOCK-PASSPORT] }   # v2.0-H.1: the passport under the key (hard)
+    # brief 99 (spec 2, 10.4): the place cards (LL-6) stand in this room; the snapshot is the source of DIN-02 (zone 11)
+    auto_grant:
+      - { from: HS-DIN-PLACECARDS, give: [SNAP-DIN-SEATING], line: DLG-DIN-103-AUTO }
     sources: [SNAP-STUDY-CUP]
     check_at: { easy: latch, normal: latch, hard: latch }             # 5.6 v2: «Потянуть», no lock opening by itself
     reward: { reveal: drawer, take: manual, caption_line: DLG-DIN-104, after_line_by_level: { hard: DLG-DIN-107 } }
@@ -504,6 +514,11 @@ nodes:
     reward: { reveal: tray, take: manual, take_all: true, read: [DOC-PATH-001] }
     unlocks: [IT-LIB-KEY, IT-CLOCK-CARD, IT-OWLPATH, DOC-PATH-001, DOC-PATH-META, CL-HALL-DIAL, CODE-HALL-MELODY]
     on_solved_snap: SNAP-HALL-DIAL        # the dial windows, automatically (not a second «Открылось» entry — QA M7)
+    # brief 99 (spec 2, 10.4): the painting (LL-2 → OBS-02…04, zone 13) and the bus timetable (GATE-04, zone 11) hang
+    #   in this hall; skipped, they are handed over at the clock
+    auto_grant:
+      - { from: HS-HALL-PAINTING, give: [SNAP-HALL-PAINTING], line: DLG-HALL-011-AUTO }
+      - { from: HS-HALL-PHONE, give: [SNAP-BUS-SCHEDULE], line: DLG-HALL-012-AUTO }
     stages: [ { logic_line: LOGIC-HALL-01-S1 }, { logic_line: LOGIC-HALL-01-S2 } ]
     # v2.0 5.10: hard — «Подвес», «Ход», «Голос» (values stages / stage_slots / start_hard)
     stages_by_level: { hard: [ { logic_line: LOGIC-HALL-01-S0-H }, { logic_line: LOGIC-HALL-01-S1-H },
@@ -814,6 +829,9 @@ nodes:
     requires: { all_of: [GT-P21] }
     sources: [SNAP-GAL-WALL, DOC-GAL-LID]
     unlocks: [CL-GAL-DATES, CL-SIGNS-2]
+    # brief 99 (spec 3, 6.x): Tarn's portrait hangs on this wall; its snapshot is the source of MUS-02 (zone 8)
+    auto_grant:
+      - { from: HS-GAL-TARN, give: [SNAP-GAL-TARN], line: DLG-GAL-003-AUTO }
     on_solved_line: DLG-GAL-006
     logic_line: LOGIC-GAL-01
     feedback_mode: { easy: line, normal: line, hard: line }
@@ -2776,7 +2794,9 @@ nodes:
     mandatory: true
     loc_class: A
     requires: { any_of: [[GT-P33], [GT-P32]], all_of: [EV-ZONE11-ENTER] }
-    sources: [CL-GRIMM-LETTERS]
+    # QA full-run r1 С-4 (brief 99): the number is on the SEC-02 letters and on the ARCH-04 invoice's stamp (spec 11, 1.2);
+    #   Ф-IV-1 guarantees one of them — both are sources (one group on the screen, Zone11PuzzleScreen.SOURCES11)
+    sources: [CL-GRIMM-LETTERS, SNAP-ARCH-INVOICE]
     unlocks: [CL-FRAG-FOUND, CL-BREAD-CACHE]
     on_solved_line: DLG-PASS-042
     logic_line: LOGIC-PASS-04
@@ -2786,6 +2806,7 @@ nodes:
       area: [HINT-NAV-PASS04-A1]
       precise: [HINT-NAV-PASS04-P1]
       missing: HINT-NAV-PASS04-M-REG
+      missing_by_source: { CL-GRIMM-LETTERS: HINT-NAV-PASS04-M-REG, SNAP-ARCH-INVOICE: HINT-NAV-PASS04-M-INV }
     on_solved_flow:
       reactions:
         - { line: REACT-PASS04-1, tag: clean }
@@ -3441,4 +3462,9 @@ nodes:
     feedback_mode: { easy: line_only, normal: line_only, hard: line_only }
     nav: { area: [HINT-NAV-CASE05-A1] }
 checks: { no_dead_ends: true, fronts: { min: 1, max: 3 }, long_link_sources_never_closed: true,
-          topics_mirrored_or_stay: true }   # engine: v1.4 — проверка тем (spec 14.8)
+          topics_mirrored_or_stay: true,    # engine: v1.4 — проверка тем (spec 14.8)
+          # brief 99 (data_build check_mandatory_sources): sources that the puzzle's screen draws by itself — nothing
+          #   gives them, nothing has to (an entry given by something else is an error)
+          sources_on_screen: {
+            SNAP-CARD-BACK: "LIB-04: the back of IT-CLOCK-CARD (in the bag) is drawn on the screen (zone3 lib_cipher)",
+            SNAP-MAZE-PLAN: "MAZE-01: the plan is the screen itself (MazePlanDraw.picture, zone 4 maze_plan)" } }
