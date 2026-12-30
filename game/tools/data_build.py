@@ -153,7 +153,8 @@ def load_all(rep: Report) -> dict:
         # M-11: numbers of the texts from values (values/text_params.yaml; check_card_numbers, check_text_numbers)
         "text_params": (load_yaml("values/text_params.yaml") or {}).get("text_params") or {},
         "diary": {"chronicle": nb.get("chronicle") or {}, "case_questions": nb.get("case_questions") or [],
-                  "clue_proves_after": nb.get("clue_proves_after") or {}, "margin_notes": nb.get("margin_notes") or []},
+                  "clue_proves_after": nb.get("clue_proves_after") or {}, "margin_notes": nb.get("margin_notes") or [],
+                  "casepage": nb.get("casepage") or []},
         "gates": by_id(load_yaml("world/gates.yaml")["gates"], "id", "gates", rep),
         "events": by_id(load_yaml("world/events.yaml")["events"], "id", "events", rep),
         "signs": by_id(load_yaml("world/signs.yaml")["signs"], "id", "signs", rep),
@@ -447,28 +448,33 @@ def check_text_numbers(d: dict, rep: Report) -> None:
 
 
 def check_margin_notes(d: dict, rep: Report) -> None:
-    """«Поля Клары» (notebook.yaml margin_notes): every note has a known text and a condition; every nb.margin.* key of
-    the strings is wired exactly once (a written thought nobody can see is a lost line)."""
-    seen: dict[str, int] = {}
-    for i, n in enumerate((d.get("diary") or {}).get("margin_notes") or []):
-        w = f"notebook margin_notes[{i}]"
-        key = str((n or {}).get("text", ""))
-        if not key.startswith("nb.margin."):
-            rep.err(f"{w}: text {key!r} is not an nb.margin.* key")
-        check_string(d, rep, key, w)
-        for lang in ("ru", "en"):
-            if key in d["strings"] and not str((d["strings"][key] or {}).get(lang, "")).strip():
-                rep.err(f"{w}: {key} has no {lang} text")
-        if "when" not in (n or {}):
-            rep.err(f"{w}: {key} has no when — the note would be there from the start")
-        check_condition(d, rep, (n or {}).get("when"), w)
-        seen[key] = seen.get(key, 0) + 1
-    for key, c in seen.items():
-        if c > 1:
-            rep.err(f"notebook margin_notes: {key} is wired {c} times")
-    for key in d["strings"]:
-        if str(key).startswith("nb.margin.") and key not in seen:
-            rep.err(f"notebook margin_notes: {key} (ui strings) is not wired — add it with its when")
+    """«Поля Клары» (notebook.yaml margin_notes) and «Страница дела» (notebook.yaml casepage): every entry has a known
+    text of its own prefix and a condition; every nb.margin.* / nb.casepage.* key of the strings is wired exactly once
+    (a written line nobody can see is a lost line)."""
+    for coll, prefix in (("margin_notes", "nb.margin."), ("casepage", "nb.casepage.")):
+        seen: dict[str, int] = {}
+        for i, n in enumerate((d.get("diary") or {}).get(coll) or []):
+            w = f"notebook {coll}[{i}]"
+            key = str((n or {}).get("text", ""))
+            if not key.startswith(prefix):
+                rep.err(f"{w}: text {key!r} is not an {prefix}* key")
+            check_string(d, rep, key, w)
+            for lang in ("ru", "en"):
+                if key in d["strings"] and not str((d["strings"][key] or {}).get(lang, "")).strip():
+                    rep.err(f"{w}: {key} has no {lang} text")
+            if "when" not in (n or {}):
+                rep.err(f"{w}: {key} has no when — the entry would be there from the start")
+            unknown = set(n or {}) - {"text", "when", "service"}
+            if unknown:
+                rep.err(f"{w}: unknown keys {sorted(unknown)}")
+            check_condition(d, rep, (n or {}).get("when"), w)
+            seen[key] = seen.get(key, 0) + 1
+        for key, c in seen.items():
+            if c > 1:
+                rep.err(f"notebook {coll}: {key} is wired {c} times")
+        for key in d["strings"]:
+            if str(key).startswith(prefix) and key not in seen:
+                rep.err(f"notebook {coll}: {key} (ui strings) is not wired — add it with its when")
 
 
 def known_entity(d: dict, ident: str) -> bool:

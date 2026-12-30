@@ -345,6 +345,12 @@ func _case() -> void:
 	_case_questions()
 	if Game.state.has("chapter.case01"):
 		_chapter()
+	# «Страница дела» (notebook.yaml casepage): one or two sentences in ink after each step, in the order of the list
+	var entries := casepage_entries(Game.state)
+	if not entries.is_empty():
+		_text(Game.t("nb.tab.casepage"), UiKit.WALNUT, UiKit.FONT_SUB)
+		for k in entries:
+			_text(Game.t(str(k)), UiKit.INK, UiKit.FONT_UI - 6)
 	# «Поля Клары» (notebook.yaml margin_notes): pencilled thoughts, in the order of the list
 	var notes := margin_notes(Game.state)
 	if not notes.is_empty():
@@ -354,6 +360,16 @@ func _case() -> void:
 	var mb := UiKit.button(Game.t("nb.tab.map"), 300)
 	mb.pressed.connect(func() -> void: _select("map"))
 	_content.add_child(mb)
+
+
+## «Страница дела»: the nb.casepage.* keys whose condition holds now, in the order of notebook.yaml; service entries
+## (a note for the writer, e.g. «chapter 1 — the certified report») are not shown (tests read it too).
+static func casepage_entries(st: GameState) -> Array:
+	var out: Array = []
+	for n in st.data.raw.get("diary", {}).get("casepage", []):
+		if not bool(n.get("service", false)) and st.cond_ok(n.get("when")):
+			out.append(str(n.get("text", "")))
+	return out
 
 
 ## «Поля Клары»: the nb.margin.* keys whose condition holds now, in the order of notebook.yaml (tests read it too).

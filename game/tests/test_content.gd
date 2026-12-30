@@ -99,3 +99,33 @@ func test_card_numbers_follow_the_values_profile() -> void:
 func test_values_profile_falls_back_to_test() -> void:
 	eq(data.values("PZ-GATE-01", "normal")["code"], "3756", "normal code")
 	eq(data.values("IT-OWL", "hard")["owl_base_signs"], ["key", "moon", "owl", "wave"], "'all' block")
+
+
+## «Страница дела» (notebook.yaml casepage, revisit: zone 4 «not wired»): nothing at the start; each entry from its
+## step, in the order of the list; the service line of CASE-01 is never shown; zone 10 and the final page by variant.
+func test_casepage_entries_follow_the_steps() -> void:
+	var st := new_state("normal")
+	eq(NotebookPanel.casepage_entries(st), [], "no case page entries at the start")
+	st.solve("PZ-KIT-01")
+	st.give("GT-P18")
+	eq(NotebookPanel.casepage_entries(st), ["nb.casepage.p18", "nb.casepage.kit01"], "П18 and KIT-01, in list order")
+	st.solve("PZ-CASE-01")
+	check(not NotebookPanel.casepage_entries(st).has("nb.casepage.case01"), "the CASE-01 service line is not shown")
+	st.set_flag("ev.EV-ZONE8-END")
+	check(not NotebookPanel.casepage_entries(st).has("nb.casepage.zone8.safe"), "zone 8: the safe line only after SEC-02")
+	st.solve("PZ-SEC-02")
+	check(NotebookPanel.casepage_entries(st).has("nb.casepage.zone8.safe"), "zone 8: the safe line after SEC-02")
+	st.set_flag("ev.EV-ZONE10-END")
+	st.set_flag("ev.EV-ZONE13-END")
+	var e := NotebookPanel.casepage_entries(st)
+	check(e.has("nb.casepage.zone10") and not e.has("nb.casepage.zone10.hard"), "zone 10 on normal: the plain page")
+	check(e.has("nb.casepage.final.nogift") and not e.has("nb.casepage.final"), "the end without STUDY-07: nogift")
+	var h := new_state("hard")
+	h.set_flag("ev.EV-ZONE10-END")
+	h.set_flag("ev.EV-ZONE13-END")
+	h.solve("PZ-STUDY-07")
+	var eh := NotebookPanel.casepage_entries(h)
+	check(eh.has("nb.casepage.zone10.hard") and not eh.has("nb.casepage.zone10"), "zone 10 on hard: its own page")
+	check(eh.has("nb.casepage.final") and not eh.has("nb.casepage.final.nogift"), "the end with STUDY-07: the gift")
+	for k in NotebookPanel.casepage_entries(st) + eh:
+		check(Game.t(str(k)) != str(k), "%s has a text" % k)

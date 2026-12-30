@@ -666,6 +666,43 @@ case_questions:
   - { id: q.tea,      when: { any: [line.DLG-STUDY-005, line.DLG-KIT-106] } }
   - { id: q.bell_who, when: line.DLG-KIT-004 }
   - { id: q.envelopes, when: solved.PZ-KIT-02 }      # owner notes v3 12 (writer: placeholder string)
+# engine: «Страница дела» (тексты зон: nb.casepage.*, slice-02-texts 6.5 «чернила; одна-две фразы после каждой ступени»):
+#   запись появляется на странице «Дело», когда when выполнено; порядок — порядок списка. service: true — служебная
+#   строка для сценариста (не показывается: глава 1 и так видна на странице после CASE-01). data_build: каждый ключ
+#   nb.casepage.* из ui/strings*.yaml подключён здесь ровно один раз (revisit.md, зона 4: «страница дела не подключена»).
+casepage:
+  # зона 2 (slice-02-texts 6.5)
+  - { text: nb.casepage.p18,      when: gate.GT-P18 }
+  - { text: nb.casepage.study02,  when: solved.PZ-STUDY-02 }
+  - { text: nb.casepage.kit01,    when: solved.PZ-KIT-01 }
+  - { text: nb.casepage.hall01,   when: solved.PZ-HALL-01 }
+  - { text: nb.casepage.case01,   when: solved.PZ-CASE-01, service: true }
+  # зона 3 (slice-03-texts)
+  - { text: nb.casepage.lib01,    when: solved.PZ-LIB-01 }
+  - { text: nb.casepage.lib03,    when: solved.PZ-LIB-03 }
+  - { text: nb.casepage.jconf,    when: ev.EV-JCONF }
+  - { text: nb.casepage.sup,      when: line.DLG-SUP-012 }
+  # зона 4 (slice-04-texts 9.3): «Ночь 1» — по концу зоны (EV-NIGHT1 снимается кнопкой «Остаться»)
+  - { text: nb.casepage.p23,      when: gate.GT-P23 }
+  - { text: nb.casepage.cons02,   when: solved.PZ-CONS-02 }
+  - { text: nb.casepage.maze,     when: solved.PZ-MAZE-01 }
+  - { text: nb.casepage.night1,   when: ev.EV-ZONE4-END }
+  # зоны 5–9 (тексты зон: «страница дела, после …»)
+  - { text: nb.casepage.zone5,    when: ev.EV-ZONE5-END }
+  - { text: nb.casepage.zone6,    when: ev.EV-IDA-CONF }
+  - { text: nb.casepage.zone7,    when: ev.EV-ZONE7-END }
+  - { text: nb.casepage.zone8,    when: ev.EV-ZONE8-END }
+  - { text: nb.casepage.zone8.safe, when: [ev.EV-ZONE8-END, solved.PZ-SEC-02] }
+  - { text: nb.casepage.zone9,    when: ev.EV-ZONE9-END }
+  # зона 10: на сложном — свой текст (spec 13 19.4, решение 88; как end_screen10)
+  - { text: nb.casepage.zone10,      when: [ev.EV-ZONE10-END, { not: difficulty.hard }] }
+  - { text: nb.casepage.zone10.hard, when: [ev.EV-ZONE10-END, difficulty.hard] }
+  - { text: nb.casepage.zone11,   when: ev.EV-ZONE11-END }
+  - { text: nb.casepage.zone12,   when: ev.EV-ZONE12-END }
+  - { text: nb.casepage.zone13,   when: ev.EV-NIGHT-WAIT }
+  # итог (slice-13-texts 8.1): с подарком — STUDY-07 открыт, иначе .nogift (как Zone13.final_casepage)
+  - { text: nb.casepage.final,        when: [ev.EV-ZONE13-END, solved.PZ-STUDY-07] }
+  - { text: nb.casepage.final.nogift, when: [ev.EV-ZONE13-END, { not: solved.PZ-STUDY-07 }] }
 # engine: «Поля Клары» — заметки на полях (тексты зон: nb.margin.*): карандашная мысль на странице «Дело», когда when
 #   выполнено; порядок — порядок списка. Ни одна загадка, подсказка или цель на них не опирается. data_build: каждый
 #   ключ nb.margin.* из ui/strings*.yaml подключён здесь ровно один раз.
