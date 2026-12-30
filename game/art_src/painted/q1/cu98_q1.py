@@ -13,6 +13,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 from pano_view import sample
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+import passage98_q1 as passage
 kit, out_cu, out_layer = sys.argv[1:4]
 d = f"{kit}/bookcase_open_at_cu_study_bookcase_open"
 B = np.asarray(Image.open(f"{d}/patch.png").convert("RGB"), np.float32)
@@ -103,6 +105,9 @@ for s_ in np.arange(0.22, 3.0, 0.24):
     seam = np.maximum(seam, np.exp(-((xx - xl) / 1.6) ** 2))
 bk = bk * (1 - 0.45 * seam)[..., None]
 o[case] = (bk * shade(case))[case]
+o, pm = passage.paint(o, pos, ray, case | far)        # the way through: the shaft into darkness (passage98_q1)
+lw = cream & ~pm                                        # the cut's edge outside it: plaster in the study's olive
+o[lw] = (plaster * 0.85 * (1 + 0.05 * nz(2)[..., None]) * np.clip(shade(lw), 0.5, 1.3))[lw]
 o = np.where(~far[..., None], cv2.GaussianBlur(o, (0, 0), 0.7), o)
 # the left strip and the far room: the panorama along the rays, toned to the blockout's light at the frame edge
 cu = np.clip(o, 0, 255).astype(np.uint8)

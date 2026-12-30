@@ -9,10 +9,14 @@ the red rug; the doorway's jambs and lintel in lime plaster, the shaft's back wa
 the case's end and cornice in the painted case's mahogany. Unchanged pixels stay the painted ones. No AI.
 bookcase98_q1.py KITDIR NAME CASE_X OUT.png [xa,xb,ceil_a,ceil_b,floor_a,floor_b]"""
 import sys
+import os
 import cv2
 import numpy as np
+import yaml
 from PIL import Image
 from scipy import ndimage
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import passage98_q1 as passage
 kit, name, case_x, out = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
 d = f"{kit}/{name}"
 VIEWS = {   # the painted closed case's outline (it is larger than the blockout's: all of it goes), the wall edges by
@@ -130,6 +134,21 @@ if "front" in V:                            # the shelves with their painted boo
     fm = np.zeros((H, W), np.uint8); cv2.fillPoly(fm, [np.int32(qb)], 1)
     fm = (fm > 0) & case
     o[fm] = (Pw * 0.72)[fm]
+# the way through (passage98_q1): each pixel's ray from the viewpoint's eye, as render_patches.gd framed the layer
+EYES = {"bookcase_open_at_VP-STUDY-1": (12.8, 1.55, -51.0), "bookcase_open_at_VP-STUDY-2": (15.1, 1.55, -49.45)}
+ent = [e for e in yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../data/world/patch_layers.yaml")))["patches"]["bookcase_open"]["shown_in"] if e.get("image") == name][0]
+cam = ent["cam"]; r0x, r0y, r1x, r1y = cam["rect"]
+eye = np.array(EYES[name]); ctr = np.array([10.7, 1.0, -53.75])
+fw = (ctr - eye) / np.linalg.norm(ctr - eye); rt = np.cross(fw, [0, 1, 0]); rt /= np.linalg.norm(rt); upv = np.cross(rt, fw)
+fxp = r0x + (xx + 0.5) / W * (r1x - r0x); fyp = r0y + (yy + 0.5) / H * (r1y - r0y)
+rays = fw + ((2 * fxp - 1) * cam["tx"])[..., None] * rt + ((1 - 2 * fyp) * cam["ty"])[..., None] * upv
+rays /= np.linalg.norm(rays, axis=-1, keepdims=True)
+o, pm = passage.paint(o, eye, rays, case)
+print(" passage px", int(pm.sum()))
+left = bright & ~pm                          # lit bits outside the way through: the lantern's pool on the parquet, the cut's edge
+lf = left & (yy > floor(xx)); lw = left & ~lf
+o[lf] = (parq * (1 + 0.10 * nz(1.2, 6)[..., None]) * np.clip(LB / max(np.median(LB[flo_ref_un]), 1), 0.6, 1.5)[..., None])[lf]
+o[lw] = (plaster * 0.85 * (1 + 0.05 * nz(2)[..., None]) * np.clip(LB / max(np.median(LB[wall_ref_un]), 1), 0.5, 1.3)[..., None])[lw]
 synth = cv2.GaussianBlur(o, (0, 0), 0.6)
 o = np.where(changed[..., None], synth, P)
 o[ed & (xx < case_x + 40)] *= 1.25
