@@ -10,9 +10,9 @@ sprites:
   image: cord_liv@VP-LIV-1
   tap: true
   yaw: 54.85
-  pitch: -15.61
+  pitch: -16.93
   width_deg: 16.15
-  height_deg: 26.92
+  height_deg: 29.57
   dist: 3.3
   px:
   - 300

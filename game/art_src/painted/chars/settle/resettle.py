@@ -8,7 +8,7 @@ sharpness ≤ ×2.4 (blur or unsharp), contact shadow ≥ 0.2. Clara is not touc
 import sys, io, subprocess, yaml, numpy as np, cv2
 from pathlib import Path
 from PIL import Image
-S = Path('/tmp/claude-0/s/765200107827/scratchpad'); G = S / 'wt12/game'
+S = Path('/tmp/claude-0/s/765200107827/scratchpad'); G = S / 'wt13/game'
 sys.path.insert(0, str(G / 'tools'))
 import figure_check as fc, pano_geom as pg, obj_match as om
 cfg = om.load_config(om.CONFIG)['figure']
@@ -43,7 +43,7 @@ for s in SP:
     if n.startswith('car_') or (only and n not in only): continue
     cur = np.asarray(Image.open(G / 'assets/people' / f'{n}.png').convert('RGBA')).astype(np.float32)
     pre = git_png('b34af6f2', f'game/assets/people/{n}.png')
-    if n == 'martha_ida@VP-IDA-1':
+    if n in ('martha_ida@VP-IDA-1', 'cord_liv@VP-LIV-1'):
         src = tone(np.asarray(Image.open(G / 'art_src/painted/masks' / f'{n}.raw.png').convert('RGBA')).astype(np.float32), pre)
     elif n == 'martha_kit@VP-KIT-1':
         src = tone(np.asarray(Image.open(G / 'art_src/painted/masks' / f'{n}.relit.png').convert('RGBA')).astype(np.float32), pre)
