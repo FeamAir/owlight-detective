@@ -410,16 +410,17 @@ func coupling_clicked(i: int) -> bool:
 
 
 func _side_mech_frame() -> void:
-	# QA Н-7: three couplings a row, the tray in one row — all in view on hard (7 + 7)
+	# QA Н-7: the couplings in a grid, the tray in one row — all in view on hard (7 + 7). QA full-run r1 С-2: four
+	# cells of 168 a row (as MECH-03), the text wraps inside — three rows of 246 left no room for the EN thought on hard
 	_wide_column()
 	var c: Array = input["couplings"]
 	var row: Array = []
 	for i in c.size():
 		var ii: int = i
 		var word := Game.t("pz.mech01.direct" if str(c[i]) == "D" else "pz.mech01.gear")
-		row.append(_sbtn("%d. %s%s" % [i + 1, word, " ✓" if coupling_clicked(i) else ""], false,
-			func() -> void: toggle_coupling(ii), 246))
-	_grid(row, 3)
+		row.append(_cell_btn(_sbtn("%d. %s%s" % [i + 1, word, " ✓" if coupling_clicked(i) else ""], false,
+			func() -> void: toggle_coupling(ii), 168)))
+	_grid(row, 4)
 	var tray: Array = []
 	for z in _v.get("tray", []):
 		var zz := int(z)

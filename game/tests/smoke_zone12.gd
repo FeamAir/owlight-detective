@@ -24,12 +24,18 @@ var _fail: Array = []
 var _shot_n := 0
 var _lvl := ""
 var _said := {}                 # lines queued or shown (a queue is cut by the next tap — the state notes only the shown)
+var levels: Array = ["normal", "easy", "hard"]   # --levels=hard: one run for some levels (the lock is busy)
+var lang := "ru"                                  # --lang=en: QA full-run r1 С-2 — the EN column of MECH-01 on hard
 
 
 func _initialize() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			shots_dir = a.substr(8)
+		elif a.begins_with("--levels="):
+			levels = Array(a.substr(9).split(",", false))
+		elif a.begins_with("--lang="):
+			lang = a.substr(7)
 	_run.call_deferred()
 
 
@@ -327,12 +333,12 @@ func _run() -> void:
 	if _g == null:
 		quit(1)
 		return
-	_g.settings["lang"] = "ru"
+	_g.settings["lang"] = lang
 	_g.settings["text_speed"] = "instant"
 	main = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	await _frames(5)
-	for lvl in ["normal", "easy", "hard"]:
+	for lvl in levels:
 		_lvl = lvl
 		_said = {}
 		_g.delete_save()
