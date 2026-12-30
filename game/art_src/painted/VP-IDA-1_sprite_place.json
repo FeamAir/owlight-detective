@@ -1,5 +1,5 @@
 {
- "_note": "characters round 4 (29.12, artist 2): the owner saw the table's front leg over her leg though she stands in front of it — a step forward onto the floor in front of the table (feet below its leg's foot), ×1.1, un-occluded figure, contact shadow under the shoes.",
+ "_note": "characters round 4 (29.12, artist 2): the owner saw the table's front leg over her leg though she stands in front of it — a step forward onto the floor in front of the table (feet below its leg's foot), ×1.1, un-occluded figure, contact shadow under the shoes. Synced 30.12 (people-sweep follow-up): masks/sprite_base.json holds the render's own place with the canvas as padded for the contact shadow, so base + these offsets = people_sprites.yaml (checked: sprite_match.sprite_place() reproduces it).",
  "martha_ida@VP-IDA-1": {
   "dyaw": 0.0,
   "dpitch": -1.59,
