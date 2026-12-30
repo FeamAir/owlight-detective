@@ -367,8 +367,11 @@ questions:
   # --- зона 9 (slice-09-spec v0.2, 8.2): после BOUD-03 (on_solved_flow.question); закрывается в акте V (PASS-04)
   - { id: Q-REG-NO,        text: q.reg_no,        levels: [easy, normal, hard] }
   # --- зона 10 (slice-10-spec v0.3, 8.1): смазка — утренняя сцена; ход — после П33 / П32 (CEL-03 / STUDY-06)
-  - { id: Q-GREASE,        text: q.grease,        levels: [easy, normal, hard] }
-  - { id: Q-PASSAGE,       text: q.passage,       levels: [easy, normal, hard] }
+  #   закрываются в зоне 11 (slice-11-spec 8.2; QA full-run r1 Н-2): смазка — после PASS-04, ход — после PASS-05
+  - { id: Q-GREASE,        text: q.grease,        levels: [easy, normal, hard],
+      closes_on: solved.PZ-PASS-04, notes: [ { text: q.grease.closed, when: solved.PZ-PASS-04 } ] }
+  - { id: Q-PASSAGE,       text: q.passage,       levels: [easy, normal, hard],
+      closes_on: solved.PZ-PASS-05, notes: [ { text: q.passage.closed, when: solved.PZ-PASS-05 } ] }
 
 goals:
   - { id: G-00, text: goal.g00, opens_on: ev.EV-INTRO, closes_on: line.DLG-INTRO-026, main: false, toast_priority: 0,

@@ -646,3 +646,14 @@ func test_ida_door_in_zone9() -> void:
 	st.flags.erase("seen.z9_ida_at_door")
 	st.set_flag("ev.EV-LANTERN")
 	check(not PatchLayers.shown(st, "idadoor_open") and not PatchLayers.shown(st, "ida_light_strip"), "after the scene: shut, no strip")
+
+
+## QA full-run r1 Н-5: an overview with no viewpoint (vp = "") broke in _set_figures — the item layers of close-ups have
+## no vp and matched "". No layer of either kind belongs to an empty viewpoint, and every viewpoint layer has a place.
+func test_no_layers_for_an_empty_viewpoint() -> void:
+	var st := new_state("normal")
+	eq(ItemLayers.for_vp(st, ""), [], "item layers: none for vp \"\"")
+	eq(PatchLayers.for_vp(st, ""), [], "patch layers: none for vp \"\"")
+	for vid in data.ids("viewpoints"):
+		for L in ItemLayers.for_vp(st, str(vid)):
+			check(L.has("yaw") and L.has("pitch") and L.has("width_deg"), "%s: item layer %s placed" % [vid, L.get("id")])

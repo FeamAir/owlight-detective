@@ -129,3 +129,23 @@ func test_casepage_entries_follow_the_steps() -> void:
 	check(eh.has("nb.casepage.final") and not eh.has("nb.casepage.final.nogift"), "the end with STUDY-07: the gift")
 	for k in NotebookPanel.casepage_entries(st) + eh:
 		check(Game.t(str(k)) != str(k), "%s has a text" % k)
+
+
+## QA full-run r1 Н-1: «Хроника ночи» kept the events of an hour in data order («22:15 саквояж» before «22:00 Ида»):
+## inside an hour they go by the minutes, events of one minute keep the data order, an empty hour shows «HH:00».
+func test_chronicle_sorted_inside_the_hour() -> void:
+	var keep_data: GameData = Game.data
+	var keep_state: GameState = Game.state
+	var diary: Dictionary = data.raw.get("diary", {})
+	var keep_ch: Variant = diary.get("chronicle")
+	Game.data = data
+	Game.state = new_state("normal")
+	diary["chronicle"] = {"from": "21:00", "to": "23:00", "events": [
+		{"at": "22:15", "text": "t.c"}, {"at": "22:00", "text": "t.a"}, {"at": "22:00", "text": "t.b"},
+		{"at": "21:40", "text": "t.z"}]}
+	var rows := NotebookPanel.chronicle_rows()
+	diary["chronicle"] = keep_ch
+	Game.data = keep_data
+	Game.state = keep_state
+	eq(rows.map(func(r: Array) -> String: return str(r[0])), ["21:40", "22:00", "22:00", "22:15", "23:00"], "times in order")
+	check(str(rows[1][1]).contains("t.a") and str(rows[2][1]).contains("t.b"), "one minute: data order (%s)" % [rows])

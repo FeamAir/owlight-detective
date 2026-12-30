@@ -8,6 +8,9 @@ slice:
   continues_from: SLICE-01
   start: { event: EV-ZONE2-ENTER, then: { vp: VP-HALL-1, yaw: 0 }, autosave: true }
   locations: [LOC-HALL, LOC-CORR, LOC-LIV, LOC-DIN, LOC-KIT, LOC-STUDY]
+  # engine: реакции дома зоны 2 (house_reactions ниже) — только до конца зоны: «Это вы стучали у камина?» днями позже
+  #   звучала вместо разговора (QA full-run r1 Н-8). Zone2.reactions пропускает их, когда флаг выставлен.
+  reactions_until: ev.EV-ZONE2-END
   boundary_exits:
     - { hotspot: HS-DIN-BILLIARDDOOR, full_game_gate: GT-P16, lines: [DLG-BILJ-005, DLG-BILJ-005B, DLG-BILJ-005C] }
     - { hotspot: HS-LIV-SALON,        full_game_gate: GT-P17, lines: [DLG-LIV-030, DLG-LIV-030B, DLG-LIV-030C] }

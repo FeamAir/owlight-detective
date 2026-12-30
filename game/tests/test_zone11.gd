@@ -338,3 +338,22 @@ func test_passage_tap_points_spread() -> void:
 				if PanoMath.wrap_yaw(float(y) - y0) < 90.0:
 					n += 1
 			check(n <= 3, "%s: %d points in the window %d…%d°" % [vid, n, y0, y0 + 90])
+
+
+## QA full-run r1 Н-2 (slice-11-spec 8.2): the grease question closes with the cache (PASS-04), the passage question
+## with the way to the tower (PASS-05) — with their pencil notes; before that both stay open.
+func test_grease_and_passage_questions_close() -> void:
+	for lvl in LEVELS:
+		var st := new_state(lvl)
+		st.give_question("Q-GREASE")
+		st.give_question("Q-PASSAGE")
+		check(st.open_questions().has("Q-GREASE") and st.open_questions().has("Q-PASSAGE"), "%s: both open at first" % lvl)
+		st.solve("PZ-PASS-04")
+		check(not st.open_questions().has("Q-GREASE"), "%s: Q-GREASE closed by PASS-04" % lvl)
+		check(st.open_questions().has("Q-PASSAGE"), "%s: Q-PASSAGE still open after PASS-04" % lvl)
+		st.solve("PZ-PASS-05")
+		check(not st.open_questions().has("Q-PASSAGE"), "%s: Q-PASSAGE closed by PASS-05" % lvl)
+		for q in ["Q-GREASE", "Q-PASSAGE"]:
+			var notes: Array = data.question(q).get("notes", [])
+			check(notes.size() == 1 and st.cond_ok(notes[0].get("when")) and not data.ui(str(notes[0]["text"]), "en").begins_with("["),
+				"%s %s: the closing note shows" % [lvl, q])

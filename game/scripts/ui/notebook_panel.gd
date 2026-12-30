@@ -217,11 +217,15 @@ static func chronicle_rows() -> Array:
 	var end_h := int(str(ch.get("to", "10:00")).split(":")[0])
 	while true:
 		var hh := "%02d" % h
-		var any := false
-		for f in found:
-			if str(f[0]).begins_with(hh + ":"):
-				out.append(f)
-				any = true
+		# QA full-run r1 Н-1: inside an hour by the minutes («22:00 Ида…» before «22:15 доктор…»), ties in data order
+		var hour: Array = []
+		for i in found.size():
+			if str(found[i][0]).begins_with(hh + ":"):
+				hour.append([str(found[i][0]), i])
+		hour.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0] or (a[0] == b[0] and a[1] < b[1]))
+		for k in hour:
+			out.append(found[k[1]])
+		var any := not hour.is_empty()
 		if not any:
 			out.append([hh + ":00", ""])
 		if h == end_h:
