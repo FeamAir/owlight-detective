@@ -1383,6 +1383,10 @@ func _run() -> void:
 		await _frames(3)
 		var ex2: Node = main._screen
 		for pz in ["PZ-GATE-03", "PZ-PIER-01", "PZ-ALLEY-01", "PZ-GATE-02"]:
+			# the start solves PIER-01 (the lake path behind it); a solved screen reopens as a review (QA full-run r2
+			# С-6) — so for its own mistakes it is unsolved while open, solved again after
+			if pz == "PZ-PIER-01":
+				g.state.flags.erase("solved.PZ-PIER-01")
 			ex2.open_puzzle(pz)
 			await _frames(4)
 			var scr: Node = ex2._overlays.get_child(ex2._overlays.get_child_count() - 1)
@@ -1437,6 +1441,8 @@ func _run() -> void:
 				await _shot("pier01_hard_solve_card")
 			scr.close()
 			await _frames(2)
+			if pz == "PZ-PIER-01":
+				g.state.set_flag("solved.PZ-PIER-01")
 	# every level: zone 1 hands over to the house through a real tap on the door (the portico behind the fountain) or
 	# on the «К дому» mark, a puzzle at the lake still open (zone 2: no confirm card); then back out and in again
 	for lvl in ["easy", "normal", "hard"]:
