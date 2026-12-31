@@ -1,8 +1,13 @@
 {
- "_note": "characters round 4 (29.12, artist 2): the owner saw the table's front leg over her leg though she stands in front of it — a step forward onto the floor in front of the table (feet below its leg's foot), ×1.1, un-occluded figure, contact shadow under the shoes. Synced 30.12 (people-sweep follow-up): masks/sprite_base.json holds the render's own place with the canvas as padded for the contact shadow, so base + these offsets = people_sprites.yaml (checked: sprite_match.sprite_place() reproduces it).",
+ "_note": "characters round 4 (29.12, artist 2): the owner saw the table's front leg over her leg though she stands in front of it — a step forward onto the floor in front of the table (feet below its leg's foot), ×1.1, un-occluded figure, contact shadow under the shoes. Synced 30.12 (people-sweep follow-up): masks/sprite_base.json holds the render's own place with the canvas as padded for the contact shadow, so base + these offsets = people_sprites.yaml (checked: sprite_match.sprite_place() reproduces it). | 31.12 QA full-run r2 Н-16 (artist 2): ida_room moved 15° left (yaw 24.61→9.61), same floor line and size — she sits clear of the desk hotspot HS-IDA-DESK, facing it; base unchanged.",
  "martha_ida@VP-IDA-1": {
   "dyaw": 0.0,
   "dpitch": -1.59,
   "scale": 1.1
+ },
+ "ida_room@VP-IDA-1": {
+  "dyaw": -15.0,
+  "dpitch": 0.0,
+  "scale": 1.0
  }
 }
