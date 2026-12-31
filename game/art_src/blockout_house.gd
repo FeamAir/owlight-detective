@@ -2163,11 +2163,16 @@ func _workshop_photo() -> void:
 	_digits("1872", w + Vector3(1.5, 0.36, -0.138), 0.0, 0.17, Color("#1A1410"))
 	_geo = room
 	_obj = ""
-	# floor seam in front of the bench (floorboard_seam: on the hard copy a lighter retouched patch)
+	# floor seam behind the bench, past its left end (floorboard_seam, DLG-LIV-049 «за верстаком»): on the hard copy a
+	# retouched patch whose boards do not line up with the floor around it, cut by two straight seams
 	_obj = "floorboard_seam"
-	box(w + Vector3(0.05, 0.003, -0.3), Vector3(0.6, 0.004, 0.25), plank, 0.0, false)                  # clear of the shadow
+	box(w + Vector3(-2.4, 0.001, -2.05), Vector3(1.0, 0.002, 0.7), plank, 0.0, false)                  # zone, under the board lines
 	_only(["state:copy_hard"])
-	box(w + Vector3(0.05, 0.006, -0.3), Vector3(0.6, 0.004, 0.25), plank.lightened(0.25), 0.0, false)
+	box(w + Vector3(-2.4, 0.006, -2.05), Vector3(1.0, 0.004, 0.7), plank.lightened(0.3), 0.0, false)
+	for bx in [-2.75, -2.25]:                                                                            # board lines, off by 0.25
+		box(w + Vector3(bx, 0.009, -2.05), Vector3(0.02, 0.004, 0.7), plank.darkened(0.4), 0.0, false)
+	for e in [-0.35, 0.35]:
+		box(w + Vector3(-2.4, 0.009, -2.05 + e), Vector3(1.0, 0.004, 0.03), plank.darkened(0.6), 0.0, false)   # the seams
 	_geo = room
 	_obj = ""
 	# the two masters: Tarn (right, cap) stays; the second master at the bench (worker) is gone on the copy — on normal
