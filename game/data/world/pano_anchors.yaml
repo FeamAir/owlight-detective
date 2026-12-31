@@ -1006,8 +1006,8 @@ viewpoints:
         yaw: 281.8
         pitch: 3.7
         size_deg: 22.5
-      NPC-IDA-IDA:
-        yaw: 24.4
+      NPC-IDA-IDA:                        # 31.12 Н-16: Ida 15° left, clear of the desk
+        yaw: 9.4
         pitch: -11.6
         size_deg: 27.4
       NPC-IDA-MARTHA:                     # 29.12 r4: Martha a step forward, in front of the table

@@ -107,7 +107,7 @@ sprites:
   vp: VP-IDA-1
   image: ida_room@VP-IDA-1
   tap: true
-  yaw: 24.61
+  yaw: 9.61
   pitch: -15.25
   width_deg: 11.42
   height_deg: 21.58
