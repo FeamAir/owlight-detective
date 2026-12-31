@@ -318,18 +318,20 @@ questions:
   - { id: Q-OWL,       text: q.owl,       levels: [easy, normal], easy_mark: may_be_useful,
       closes_on: gate.GT-P37, notes: [ { text: q.owl.closed, when: gate.GT-P37 } ] }    # зона 12 (6.2): QUIET-01
   - { id: Q-STUDY,     text: q.study,     levels: [easy, normal, hard], kind: locked, closes_on: has.IT-STUDY-KEY }
-  - { id: Q-GATE-2310, text: q.gate_2310, levels: [easy, normal], easy_mark: may_be_useful }
+  # QA full-run r2 Н-14: закрытие вопросов по смыслу spec (кто открывал ворота — GATE-04 «Лента ворот, ещё раз», зона 11)
+  - { id: Q-GATE-2310, text: q.gate_2310, levels: [easy, normal], easy_mark: may_be_useful, closes_on: solved.PZ-GATE-04 }
   - { id: Q-TOWER,     text: q.tower,     levels: [easy, normal, hard], kind: locked,
       closes_on: ev.EV-FELIX-RUNS, notes: [ { text: q.tower.closed, when: ev.EV-FELIX-RUNS } ] }    # зона 13 (8.1)
-  - { id: Q-BARREL,    text: q.barrel,    levels: [easy, normal] }
+  - { id: Q-BARREL,    text: q.barrel,    levels: [easy, normal], closes_on: has_clue.CL-BARREL }   # Н-14: карточка «вылили в …» (книга Марты)
   - { id: Q-SHED,      text: q.shed,      levels: [easy, normal, hard], kind: locked, closes_on: gate.GT-P06 }   # зона 7: П06
-  - { id: Q-PRINTS,    text: q.prints,    levels: [easy, normal],    # v1.3: выдаётся после ALLEY-01 (progression on_solved_flow.question)
+  - { id: Q-PRINTS,    text: q.prints,    levels: [easy, normal], closes_on: solved.PZ-CASE-05,    # v1.3: выдаётся после ALLEY-01; Н-14: ответ — обвинение
       notes: [ { text: q.prints.note, when: { all: [ { heard: MARTHA.prints }, { heard: VERONICA.prints }, { heard: FELIX.prints } ] } } ] }
   # --- зона 2 (slice-02-spec 7.2). engine: notes — строки-пометки под вопросом (карандашом), when — условие.
   - { id: Q-CUP,       text: q.cup,       levels: [easy, normal, hard], kind: locked, closes_on: has_clue.CL-STUDY-CUP }
   - { id: Q-BOX,       text: q.box,       levels: [easy, normal], closes_on: solved.PZ-LIV-02 }
   - { id: Q-WIRE,      text: q.wire,      levels: [easy, normal, hard], kind: locked,
-      closes_on: seen.hs.HS-CEL-WIRE, notes: [ { text: q.wire.closed, when: seen.hs.HS-CEL-WIRE } ] }   # зона 10: провод в погребе
+      closes_on: seen.hs.HS-CEL-WIRE, closes_on_any: [solved.PZ-PASS-01],     # Н-14: spec 11 8.2 — или PASS-01 (ветка кабинета)
+      notes: [ { text: q.wire.closed, when: { any: [seen.hs.HS-CEL-WIRE, solved.PZ-PASS-01] } } ] }   # зона 10: провод в погребе
 # engine: v1.3 text_when — другой текст цели, когда выполнено условие (первое подходящее сверху; levels — на каких
 #   уровнях). На С цели без «где» (только «что»). Плашка «Новая цель» и «Дело» показывают текущий текст (spec 2.3, 13.2).
 # engine: v1.3 toast_priority — какая из одновременно открытых целей идёт в плашку первой (меньше = раньше); 13.2 п. 4.
@@ -339,14 +341,14 @@ questions:
 # engine: v1.4 G-00 — первая цель (main: false: в «Деле» строкой побочных; главной цели на старте ещё нет).
 #   Открывается после вступления (и после «Пропустить»), закрывается прощанием с Мартой (DLG-INTRO-026 звучит всегда).
   # --- зона 3 (slice-03-spec 8.2): Л и Н — сами; С — только запертое
-  - { id: Q-CUCKOO,   text: q.cuckoo,   levels: [easy, normal] }
-  - { id: Q-HATCH,    text: q.hatch,    levels: [easy, normal, hard], kind: locked }
-  - { id: Q-NURSERY,  text: q.nursery,  levels: [easy, normal, hard], kind: locked,
+  - { id: Q-CUCKOO,   text: q.cuckoo,   levels: [easy, normal], closes_on: solved.PZ-GAL-02 }      # Н-14: гиря — GAL-02 (зона 4)
+  - { id: Q-HATCH,    text: q.hatch,    levels: [easy, normal, hard], kind: locked, closes_on: gate.GT-P30 }   # Н-14: шест, ARCH-01
+  - { id: Q-NURSERY,  text: q.nursery,  levels: [easy, normal, hard], kind: locked, closes_on: gate.GT-P28,   # Н-14: П28
       notes: [ { text: q.nursery.known, when: line.DLG-KIT-221 } ] }
   - { id: Q-RACK,     text: q.rack,     levels: [easy, normal], closes_on: solved.PZ-BIL-02 }
   - { id: Q-METAL,    text: q.metal,    levels: [easy, normal], closes_on: solved.PZ-JUL-02 }
   - { id: Q-WORKSHOP, text: q.workshop, levels: [easy, normal, hard], kind: locked, closes_on: gate.GT-P10 }   # зона 5: WORK-01
-  - { id: Q-FR,       text: q.fr,       levels: [easy, normal] }
+  - { id: Q-FR,       text: q.fr,       levels: [easy, normal], closes_on: solved.PZ-CASE-05 }     # Н-14: ответ — обвинение
   # --- зона 4 (slice-04-spec v0.4, 8.2): Q-DOC-NIGHT — карандашом после CONS-02
   - { id: Q-DOC-NIGHT, text: q.doc_night, levels: [easy, normal, hard], pencil: true, closes_on: solved.PZ-CASE-02 }
   - { id: Q-GNOMON,    text: q.gnomon,    levels: [easy, normal, hard], kind: locked, closes_on: seen.z5_gnomon_set }   # зона 5

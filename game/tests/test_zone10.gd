@@ -297,3 +297,15 @@ func test_bookcase_layer_over_the_safe() -> void:
 		func(p: Dictionary) -> String: return str(p["id"]))
 	check(ids.has("bookcase_open") and ids.has("safe_open"), "both layers shown (%s)" % [ids])
 	check(ids.find("bookcase_open") < ids.find("safe_open"), "the leaf over the safe (top first: %s)" % [ids])
+
+
+## QA full-run r2 Н-10: after П32 the panorama shows the bookcase swung open — its tap opens the open close-up
+## (cu_study_bookcase_open) with «Вот куда уходили по ночам», not the card cut from the old, closed panorama.
+func test_open_bookcase_tap_shows_the_open_closeup() -> void:
+	var st := new_state("normal")
+	st.solve("PZ-STUDY-06")
+	check(st.gate_open("GT-P32"), "П32 open")
+	st.vp = "VP-STUDY-1"
+	var r := Interactions.tap_hotspot(st, "HS-STUDY-BOOKCASE")
+	eq([r["kind"], r["asset"]], ["closeup", "cu_study_bookcase_open"], "the open close-up")
+	check(r["lines"].has("DLG-STUDY-060"), "Clara's line")

@@ -780,6 +780,14 @@ def check_references(d: dict, rep: Report) -> None:
         for f in g.get("opens_on_any", []) or []:
             check_condition_flag(d, rep, f, f"goal {gid} opens_on_any")
         check_string(d, rep, g.get("text_hard"), f"goal {gid}")
+    # QA full-run r1 Н-2 / r2 Н-14: every notebook question is answered somewhere (closes_on / closes_on_any), its
+    #   flags known; one that stays open to the end says why (stays_open: <reason>)
+    for qid, q in d["questions"].items():
+        closes = ([q["closes_on"]] if q.get("closes_on") else []) + list(q.get("closes_on_any") or [])
+        for f in closes:
+            check_condition_flag(d, rep, f, f"question {qid} closes_on")
+        if not closes and not q.get("stays_open"):
+            rep.err(f"question {qid}: never closes — give closes_on (where the game answers it) or stays_open: <why>")
     for pid, p in d["people"].items():
         for ln in p.get("facts", []):
             check_line(d, rep, ln, f"people {pid}")

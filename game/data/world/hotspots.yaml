@@ -507,8 +507,9 @@ hotspots:
       # zone 10 (slice-10-spec 3.2, 6.11, 7.3): after П32 the tap is the threshold (Zone10.threshold, explore_screen);
       #   after Julian's words (CL-JULIAN-SHELF) — the seam (bookcase_seam) and the hooks behind the books (STUDY-06)
       states:
-      - when: {flag: gate.GT-P32}
-        kind: line
+      - when: {flag: gate.GT-P32}         # QA full-run r2 Н-10: the open bookcase — its own close-up, not the old card
+        kind: closeup
+        asset: cu_study_bookcase_open
         line: DLG-STUDY-060
       - when: {flag: has_clue.CL-JULIAN-SHELF}
         kind: closeup

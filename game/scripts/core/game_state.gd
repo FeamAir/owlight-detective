@@ -327,6 +327,8 @@ func auto_grant(node: Dictionary, with_lines: bool = true) -> Array:
 			given.append(str(q))
 		if got and with_lines and str(ag.get("line", "")) != "":
 			auto_lines.append(str(ag["line"]))
+		if got and str(ag.get("from", "")) != "":
+			Interactions.visit_silently(self, str(ag["from"]))   # QA full-run r2 Н-11: its first touch is spent
 	return given
 
 
@@ -395,12 +397,22 @@ func goal_opened(g: Dictionary) -> bool:
 func open_questions() -> Array:
 	var out: Array = []
 	for qid in questions:
-		var q := data.question(qid)
-		var closes: Variant = q.get("closes_on")
-		if closes != null and has(closes):
-			continue
-		out.append(qid)
+		if not question_closed(str(qid)):
+			out.append(qid)
 	return out
+
+
+## A notebook question is answered: its closes_on, or any flag of closes_on_any (QA full-run r2: Q-WIRE — the wire
+## in the cellar or PASS-01 in the passages, whichever branch the player took).
+func question_closed(qid: String) -> bool:
+	var q := data.question(qid)
+	var closes: Variant = q.get("closes_on")
+	if closes != null and has(str(closes)):
+		return true
+	for f in q.get("closes_on_any", []):
+		if has(str(f)):
+			return true
+	return false
 
 
 # ------------------------------------------------------------ save

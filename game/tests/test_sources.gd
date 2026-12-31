@@ -15,9 +15,10 @@ func test_gate03_hands_over_the_gate_tape() -> void:
 		eq(st.auto_lines, ["DLG-GATE-005-AUTO"], "%s: Clara says what she takes" % lvl)
 		eq(st.questions.has("Q-GATE-2310"), lvl != "hard", "%s: the question as the recorder gives it (levels)" % lvl)
 		check(data.has_line("DLG-GATE-005-AUTO") and data.line("DLG-GATE-005-AUTO")["text_en"] != null, "RU and EN")
-		# the recorder afterwards: its own first line, nothing new
+		# the recorder afterwards (QA full-run r2 Н-11): its close-up, no «find» line again, nothing new
 		var r := Interactions.tap_hotspot(st, "HS-GATE-RECORDER")
-		check(r["lines"].has("DLG-GATE-005") and not r["given"].has("CL-GATE-2310"), "%s: the recorder later — nothing twice" % lvl)
+		check(not r["lines"].has("DLG-GATE-005") and r["given"].is_empty() and r["kind"] == "closeup",
+			"%s: the recorder later — no find line, nothing twice (%s)" % [lvl, r])
 
 
 func test_touched_source_is_not_handed_twice() -> void:
@@ -114,3 +115,21 @@ func test_pass04_takes_the_letters_or_the_invoice() -> void:
 		scr.free()
 	Game.data = keep_data
 	Game.state = keep_state
+
+
+## QA full-run r2 Н-11: a handed-over source counts as touched — the place cards set seen.placecards, so Martha's
+## seating topic comes; the hall painting, the timetable, Tarn's portrait and the cuttings do not say their find again.
+func test_handed_over_source_counts_as_touched() -> void:
+	var st := new_state("normal")
+	st.solve("PZ-DIN-01")
+	check(st.has("seen.placecards"), "DIN-01: the place cards count as seen")
+	var ids: Array = NpcLogic.topics(st, "KIT").map(func(t: Dictionary) -> String: return str(t["id"]))
+	check(ids.has("MARTHA.seating"), "Martha's seating topic is on her menu (%s)" % [ids])
+	check(Interactions.tap_hotspot(st, "HS-DIN-PLACECARDS")["lines"].is_empty(), "the cards later: no DLG-DIN-103")
+	st.solve("PZ-HALL-01")
+	check(not Interactions.tap_hotspot(st, "HS-HALL-PAINTING")["lines"].has("DLG-HALL-011"), "the painting: no find line")
+	check(not Interactions.tap_hotspot(st, "HS-HALL-PHONE")["lines"].has("DLG-HALL-012"), "the timetable: no find line")
+	st.solve("PZ-GAL-01")
+	check(not Interactions.tap_hotspot(st, "HS-GAL-TARN")["lines"].has("DLG-GAL-003"), "Tarn's portrait: no find line")
+	st.solve("PZ-STUDY-03")
+	check(st.has("seen.hs.HS-STUDY-DESK.clips"), "the cuttings count as seen")
