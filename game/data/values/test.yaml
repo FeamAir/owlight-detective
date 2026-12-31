@@ -417,7 +417,7 @@ PZ-LIV-03:
   #   (QA full-run r1 Н-6); остальные отличия она по-прежнему проверяет. pixels_same ⊂ logical.
   all: { key: worker, min_zone_dp: 48, key_share_of_frame: 0.15, spam: { misses: 3, window_s: 5, pause_s: 3 },
          sources: [SNAP-LIV-WORKSHOP-1901, SNAP-LIV-WORKSHOP-COPY],
-         pixels_same: [two_mugs_one_man, two_aprons_one_man] }
+         pixels_same: [two_mugs_one_man, two_aprons_one_man, worker_shadow_left] }
 PZ-DIN-01:
   # T05. rings — сегменты по ходу через окошко при повороте по часовой (индекс 0 — сейчас в окошке);
   #   links — штифты (drive крутит driven на столько же щелчков, dir +1 — в ту же сторону, −1 — в обратную);
