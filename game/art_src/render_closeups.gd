@@ -127,6 +127,19 @@ func _run() -> void:
 	quit(1 if fails > 0 else 0)
 
 
+## True when a show_for ancestor of n names one of states (n is part of one of these states of the scene).
+func _in_states(n: Node, states: Array) -> bool:
+	if states.is_empty():
+		return false
+	var p := n.get_parent()
+	while p:
+		for st in p.get_meta("show_for", []):
+			if st in states:
+				return true
+		p = p.get_parent()
+	return false
+
+
 func _collect(n: Node, out: Array) -> void:
 	if n is GeometryInstance3D:
 		out.append(n)
@@ -198,12 +211,16 @@ func _marker_shot(sv: SubViewport, scene: Node3D, cam: Camera3D, env: Environmen
 		saved[g] = g.material_override
 		var oid := str(g.get_meta("obj_id", ""))
 		# zone 2: glass (buffet front, clock trunk, windows) does not cover the parts behind it in the ID pass
-		if interior and g.visible and g.material_override is BaseMaterial3D and (g.material_override as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+		if interior and g.visible and not g.has_meta("id_keep") and g.material_override is BaseMaterial3D and (g.material_override as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
 			g.visible = false
 			hidden.append(g)
 			continue
 		# numbered only when drawn: the colours repeat after 200 ids (id_color), the whole house has more (zone 6)
 		if oid == "" or not g.is_visible_in_tree():
+			# one scene in several states (LIV-03 photos, marker meta id_states): an object hidden in this state keeps
+			# its number, so every state's legend gives an object the same colour
+			if oid != "" and not ids.has(oid) and _in_states(g, m.get_meta("id_states", [])):
+				ids[oid] = ids.size() + 1
 			g.material_override = black
 			continue
 		if not ids.has(oid):

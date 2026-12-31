@@ -630,39 +630,39 @@ cu_work_vice:
 photo_workshop_copy_easy:
   size: [1600, 1200]
   zones:
-    crate_year: {x: 0.75, y: 0.715, w: 0.2119, h: 0.2617}
+    crate_year: {x: 0.8087, y: 0.8183, w: 0.1388, h: 0.0708, small: true}
     floorboard_seam: {x: 0.4075, y: 0.9258, w: 0.1588, h: 0.0458, small: true}
     lamp_shadow: {x: 0.5, y: 0.1325, w: 0.0788, h: 0.0642, small: true}
     sign_board: {x: 0.7562, y: 0.1775, w: 0.1456, h: 0.0783, small: true}
     two_aprons_one_man: {x: 0.3694, y: 0.2958, w: 0.0988, h: 0.1658}
     two_mugs_one_man: {x: 0.435, y: 0.5608, w: 0.0606, h: 0.0358, small: true}
-    vice_handle: {x: 0.6981, y: 0.52, w: 0.0431, h: 0.1058, small: true}
+    vice_handle: {x: 0.6981, y: 0.4958, w: 0.0431, h: 0.1533, small: true}
     wall_clock: {x: 0.5869, y: 0.1758, w: 0.0762, h: 0.1033, small: true}
     window_reflection: {x: 0.0494, y: 0.2642, w: 0.1931, h: 0.2392}
     worker_shadow_left: {x: 0.1831, y: 0.87, w: 0.2188, h: 0.0775, small: true}
 photo_workshop_copy_hard:
   size: [1600, 1200]
   zones:
-    crate_year: {x: 0.75, y: 0.715, w: 0.2119, h: 0.2617}
+    crate_year: {x: 0.8087, y: 0.8183, w: 0.1388, h: 0.0708, small: true}
     floorboard_seam: {x: 0.4075, y: 0.9242, w: 0.1588, h: 0.0475, small: true}
     lamp_shadow: {x: 0.39, y: 0.1317, w: 0.1888, h: 0.065, small: true}
     sign_board: {x: 0.7562, y: 0.1775, w: 0.1456, h: 0.0783, small: true}
     two_aprons_one_man: {x: 0.3694, y: 0.2958, w: 0.0988, h: 0.1658}
     two_mugs_one_man: {x: 0.435, y: 0.5608, w: 0.0606, h: 0.0358, small: true}
-    vice_handle: {x: 0.6981, y: 0.5333, w: 0.0581, h: 0.0667, small: true}
+    vice_handle: {x: 0.6981, y: 0.5333, w: 0.0431, h: 0.0667, small: true}
     wall_clock: {x: 0.5869, y: 0.1758, w: 0.0762, h: 0.1033, small: true}
     window_reflection: {x: 0.0494, y: 0.2642, w: 0.1931, h: 0.2392}
     worker_shadow_left: {x: 0.1831, y: 0.87, w: 0.2188, h: 0.0775, small: true}
 photo_workshop_copy_normal:
   size: [1600, 1200]
   zones:
-    crate_year: {x: 0.75, y: 0.715, w: 0.2119, h: 0.2617}
+    crate_year: {x: 0.8087, y: 0.8183, w: 0.1388, h: 0.0708, small: true}
     floorboard_seam: {x: 0.4075, y: 0.9258, w: 0.1588, h: 0.0458, small: true}
     lamp_shadow: {x: 0.5, y: 0.1325, w: 0.0788, h: 0.0642, small: true}
     sign_board: {x: 0.7562, y: 0.1775, w: 0.1456, h: 0.0783, small: true}
     two_aprons_one_man: {x: 0.3694, y: 0.2958, w: 0.0988, h: 0.1658}
     two_mugs_one_man: {x: 0.435, y: 0.5608, w: 0.0606, h: 0.0358, small: true}
-    vice_handle: {x: 0.6981, y: 0.52, w: 0.0431, h: 0.1058, small: true}
+    vice_handle: {x: 0.6981, y: 0.4958, w: 0.0431, h: 0.1533, small: true}
     wall_clock: {x: 0.5869, y: 0.1758, w: 0.0762, h: 0.1033, small: true}
     window_reflection: {x: 0.0494, y: 0.2642, w: 0.1931, h: 0.2392}
     worker_shadow_left: {x: 0.1831, y: 0.87, w: 0.2188, h: 0.0775, small: true}
@@ -670,16 +670,16 @@ photo_workshop_orig:
   size: [1600, 1200]
   zones:
     cat: {x: 0.0431, y: 0.4492, w: 0.0775, h: 0.0658, small: true}
-    crate_year: {x: 0.75, y: 0.715, w: 0.2119, h: 0.2617}
+    crate_year: {x: 0.8087, y: 0.8183, w: 0.1388, h: 0.0708, small: true}
     floorboard_seam: {x: 0.4075, y: 0.9258, w: 0.1588, h: 0.0458, small: true}
     lamp_shadow: {x: 0.5, y: 0.1325, w: 0.0788, h: 0.0642, small: true}
     sign_board: {x: 0.7562, y: 0.1775, w: 0.1456, h: 0.0783, small: true}
     two_aprons_one_man: {x: 0.3694, y: 0.2958, w: 0.0988, h: 0.1658}
     two_mugs_one_man: {x: 0.435, y: 0.5608, w: 0.0606, h: 0.0358, small: true}
-    vice_handle: {x: 0.6981, y: 0.52, w: 0.0431, h: 0.1058, small: true}
+    vice_handle: {x: 0.6981, y: 0.4958, w: 0.0431, h: 0.1533, small: true}
     wall_clock: {x: 0.5869, y: 0.1758, w: 0.0762, h: 0.1033, small: true}
     window_reflection: {x: 0.0494, y: 0.2642, w: 0.1919, h: 0.2392}
-    worker: {x: 0.2137, y: 0.3542, w: 0.17, h: 0.5508}
+    worker: {x: 0.2125, y: 0.3542, w: 0.1806, h: 0.58}
     worker_shadow_left: {x: 0.1831, y: 0.87, w: 0.2188, h: 0.0775, small: true}
 cu_ida_bedside:
   size: [1600, 720]

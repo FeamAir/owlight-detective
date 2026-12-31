@@ -64,6 +64,7 @@ render() {   # scene
   if grep -q "SCRIPT ERROR" "$OUT/godot.log"; then tail -30 "$OUT/godot.log"; rm -rf "$OUT"; exit 1; fi
   mkdir -p "$CU_DIR" "$GAME_DIR/art_src/ids"
   touch "$GAME_DIR/art_src/ids/.gdignore"      # ID passes are inputs of tools/cu_zones.py, not game resources
+  for f in "$OUT"/*_id.png; do [ -e "$f" ] && python3 "$GAME_DIR/tools/id_snap.py" "$f"; done   # exact legend colours
   for f in "$OUT"/*_id.png "$OUT"/*_id.json; do
     [ -e "$f" ] && cp "$f" "$GAME_DIR/art_src/ids/"
   done
