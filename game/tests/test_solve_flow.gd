@@ -158,3 +158,21 @@ func test_lock_line_by_level() -> void:
 		var r := Interactions.tap_hotspot(st, "HS-GATE-LOCK")
 		eq(r["lines"], [c[1]], "%s: first look at the lock" % c[0])
 		check(st.has("seen.lock_engraving"), "engraving seen")
+
+
+## QA full-run r2 С-6 (state side; the screens — smoke_buttons «solved, opened again»): solving any puzzle of any zone
+## a second time gives nothing — no item (a spent key never comes back), card, document, snapshot, gate or question.
+func test_no_puzzle_rewards_twice() -> void:
+	for level in ["easy", "normal", "hard"]:
+		var st := new_state(level)
+		for id in data.node_order:
+			if str(data.node(id).get("kind", "")) != "puzzle":
+				continue
+			st.solve(str(id))
+			for it in st.inventory.duplicate():
+				st.remove_item(str(it))        # the rewards spent meanwhile (the study key in its door)
+			var before := [st.inventory.duplicate(), st.clues.size(), st.documents.size(), st.snapshots.size(), st.questions.size()]
+			var again := st.solve(str(id))
+			check(again.is_empty(), "%s %s: solved again gives %s" % [level, id, again])
+			eq([st.inventory, st.clues.size(), st.documents.size(), st.snapshots.size(), st.questions.size()], before,
+				"%s %s: nothing new the second time" % [level, id])

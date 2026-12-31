@@ -64,6 +64,34 @@ func _ready() -> void:
 	_build_card()
 	_build_confidence()
 	get_viewport().size_changed.connect(_fit_card)
+	if Game.state.is_solved(pz) and not reviewing:
+		_review_solved()
+
+
+## QA full-run r2 С-6: a solved puzzle opened again whose screen has no review of its own (zones 1–4 and the
+## item-gate screens) — the key box of GATE-03 came up fresh and gave a second study key. Now every such screen
+## comes up as a review: «Решено» with the logic and what it opened, nothing on the board takes a touch, no check,
+## no reward, no attempt counted. Zones 5–13 show their solved board (their own _review, called from _build).
+func _review_solved() -> void:
+	begin_review()
+	if _reset_btn:
+		_reset_btn.visible = false
+	if _conf_label:
+		_conf_label.visible = false
+	var shield := Control.new()
+	UiKit.full_rect(shield)
+	shield.mouse_filter = Control.MOUSE_FILTER_STOP
+	shield.name = "ReviewShield"
+	add_child(shield)
+	var ctx := logic_ctx.duplicate()
+	if not ctx.has("owned"):
+		ctx["owned"] = Game.state.clues
+	var logic := PuzzleRules.logic_text(pz, level(), Game.lang(), Game.data, ctx)
+	var opened := SolveFlow.opened_text(pz, Game.state, Game.lang())
+	show_card(Game.t("pz.solved_generic"), logic + ("\n" + opened if opened != "" else ""), UiKit.IVORY)
+	move_child(_card, -1)
+	if _back:
+		move_child(_back, -1)              # «Назад» over the shield
 
 
 ## Decision 92: a button entering this screen gets at least MIN_TAP × MIN_TAP; a later lower custom size is raised back.
@@ -509,6 +537,10 @@ func finish(title_key: String = "pz.solved_generic") -> void:
 	if _done:
 		return
 	_done = true
+	if _undo_bar != null:                  # QA full-run r2 Н-12: «Этап сброшен · Вернуть» stayed under the solve card
+		_undo_bar.queue_free()
+		_undo_bar = null
+	_undo_snap = null
 	if _reset_btn:
 		_reset_btn.visible = false
 	var items := RewardView.puzzle_items(pz, level())

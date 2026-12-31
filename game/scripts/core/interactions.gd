@@ -139,7 +139,8 @@ static func tap_hotspot(st: GameState, hs_id: String) -> Dictionary:
 				res["puzzle"] = pz
 				# zone 3 LIB-04: which wall of bookcases was tapped (hotspots.yaml puzzle_arg N / E / S / W, QA r2 Н-р2-2)
 				res["puzzle_arg"] = str(a.get("puzzle_arg", act.get("puzzle_arg", "")))
-				st.last_puzzle = pz
+				if not st.is_solved(pz):
+					st.last_puzzle = pz            # QA full-run r2 С-6: a solved one opened again is a review, not «the last»
 		"line":
 			res["kind"] = "line"
 			_add_line(res, cycle_line(st, hs_id, a))
@@ -190,6 +191,24 @@ static func _after_tap(st: GameState, res: Dictionary, from: String) -> void:
 		_add_line(res, ln)
 	if str(up.get("sound", "")) != "":
 		res["sound"] = str(up["sound"])            # zone 3: the supper bell
+
+
+## Brief 99 auto-grant (QA full-run r2 Н-11): the skipped source was handed over by the mandatory step — its first
+## touch counts as done, silently: its on_first flags and gifts (seen.placecards → Martha's seating topic), no lines.
+## A later tap opens the thing without repeating the «find» line («Ворота открывали в 23:10… Запишу»). `from` is a
+## hotspot ID or «HS-ID.child».
+static func visit_silently(st: GameState, from: String) -> void:
+	var parts := from.split(".", false, 1)
+	var eff: Dictionary = {}
+	var key := "seen.hs." + from
+	if parts.size() == 2:
+		eff = child(st.data, parts[0], parts[1]).get("on_first", {})
+	else:
+		eff = st.data.hotspot(from).get("on_first", {})
+	if st.has(key):
+		return
+	st.set_flag(key)
+	apply_effects(st, eff, _result())
 
 
 ## Zone 2: a tap on a child zone of a close-up (the desk of Tarn, the spice shelf — hotspots.yaml children): its

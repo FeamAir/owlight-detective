@@ -157,7 +157,8 @@ func take(item: String) -> void:
 	if _taken.has(item) or not items.has(item):
 		return
 	_taken.append(item)
-	Game.state.give(item)
+	if not Game.state.has("taken." + str(item)):   # QA full-run r2 С-6: a reward is taken once — a spent key never comes back
+		Game.state.give(item)
 	Game.state.set_flag("taken." + str(item))
 	Audio.play("key_taken")
 	_toast.text = Game.t("ui.added_bag", {"item": Game.t(str(Game.data.item(item).get("name_key", item)))})

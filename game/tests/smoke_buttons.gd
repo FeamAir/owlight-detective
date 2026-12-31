@@ -89,12 +89,67 @@ func _run() -> void:
 			for pz in ids:
 				await _check(ex, str(lvl), pz)
 			await _close_all(ex)           # the last screen must not live on into the next level
+			if _lang == str(langs[0]):
+				for pz in ids:
+					await _check_solved(ex, str(lvl), pz)
+				await _close_all(ex)
 	_g.delete_save()
 	_g.settings["lang"] = "ru"
 	var want := ids.size() * levels.size() * langs.size()
 	_expect(_opened >= want * 0.9, "screens opened: %d of %d" % [_opened, want])
+	_expect(_reviewed >= ids.size() * levels.size() * 0.9, "solved screens reopened: %d of %d" % [_reviewed, ids.size() * levels.size()])
 	print("SMOKE BUTTONS: %s (%d screens, %d problems)" % ["OK" if _fail.is_empty() else "FAILED", _opened, _fail.size()])
 	quit(0 if _fail.is_empty() else 1)
+
+
+var _reviewed := 0
+
+
+## QA full-run r2 С-6 (every puzzle with a reward, every zone): a solved puzzle opened again comes up as a review —
+## its own solved board (zones 5–13) or «Решено» behind a shield that takes every touch (zones 1–4) — and nothing on
+## it gives anything again: every button of a self-reviewing screen pressed, the bag, the cards, the documents, the
+## snapshots, the codes and the gates stay as they were.
+func _check_solved(ex: Node, lvl: String, pz: String) -> void:
+	await _close_all(ex)
+	var st: Object = _g.state
+	var had := bool(st.is_solved(pz))
+	st.set_flag("solved." + pz)
+	var before := _owned(st)
+	ex.open_puzzle(pz)
+	await _frames(4)
+	var scr: Node = null
+	for c in ex._overlays.get_children():
+		if "pz" in c and c.has_method("lock_pause") and not c.is_queued_for_deletion():
+			scr = c
+	if scr != null:
+		_reviewed += 1
+		var where := "%s %s (solved, opened again)" % [lvl, pz]
+		_expect(bool(scr.reviewing), "%s: comes up as a review" % where)
+		_expect(scr._action == null or not scr._action.visible, "%s: no check button" % where)
+		var shield: Node = scr.get_node_or_null("ReviewShield")
+		if shield != null:
+			_expect(scr.card_visible() and shield.get_index() < scr._card.get_index(), "%s: «Решено» over the shield" % where)
+			_expect((shield as Control).get_global_rect().encloses(Rect2(Vector2.ZERO, Vector2(root.size))), "%s: the shield covers the screen" % where)
+		else:
+			for b in scr.find_children("*", "BaseButton", true, false):
+				if is_instance_valid(b) and (b as Control).is_visible_in_tree() and b != scr._back and not (b as BaseButton).disabled:
+					(b as BaseButton).pressed.emit()
+					await _frames(1)
+		await _frames(3)
+		_expect(_owned(st) == before, "%s: nothing given again (%s → %s)" % [where, before, _owned(st)])
+	await _close_all(ex)
+	if not had:
+		st.flags.erase("solved." + pz)
+
+
+func _owned(st: Object) -> Dictionary:
+	var gates: Array = []
+	for f in st.flags.keys():
+		if str(f).begins_with("gate.") or str(f).begins_with("taken."):
+			gates.append(str(f))
+	gates.sort()
+	return {"bag": Array(st.inventory).duplicate(), "clues": Array(st.clues).duplicate(), "docs": Array(st.documents).duplicate(),
+		"snaps": Array(st.snapshots).duplicate(), "codes": Array(st.codes).duplicate(), "flags": gates}
 
 
 func _close_all(ex: Node) -> void:
