@@ -467,3 +467,21 @@ func test_zone2_reactions_end_with_the_zone() -> void:
 	late.set_flag("ev.EV-ZONE2-END")
 	eq(Zone2.reactions(late, "talk", "VERONICA")["lines"], [], "after zone 2: no reaction, her talk opens")
 	eq(Zone2.reactions(st, "talk", "VERONICA")["lines"], ["DLG-HOOK-003"], "in zone 2: she speaks first")
+
+
+## QA full-run r2 С-5: LIV-01, LIV-02, DIN-01 solved without talking to Veronica, then CASE-01 — the first tap opens
+## her talk with П21 (no HOOK-003 / -004 / -017 first); the small talk comes on a tap after the topic was heard.
+func test_p21_talk_opens_on_the_first_tap() -> void:
+	for lvl in ["easy", "normal", "hard"]:
+		var st := _house(lvl)
+		for pz in ["PZ-LIV-01", "PZ-LIV-02", "PZ-DIN-01"]:
+			st.solve(pz)
+		_case_done(st)
+		NpcLogic.refresh(st)
+		var dl := str(NpcLogic.placement(data, "VERONICA", NpcLogic.where(st, "VERONICA")).get("dialog", ""))
+		check(NpcLogic.has_important(st, dl), "%s: «!» over Veronica" % lvl)
+		eq(Zone2.talk_reactions(st, "VERONICA", dl)["lines"], [], "%s: the first tap opens the talk" % lvl)
+		NpcLogic.finish_topic(st, dl, "VERONICA.notstroll")
+		NpcLogic.refresh(st)
+		var dl2 := str(NpcLogic.placement(data, "VERONICA", NpcLogic.where(st, "VERONICA")).get("dialog", ""))
+		eq(Zone2.talk_reactions(st, "VERONICA", dl2)["lines"], ["DLG-HOOK-003"], "%s: the small talk after П21" % lvl)

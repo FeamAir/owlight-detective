@@ -347,6 +347,15 @@ static func sediment_desc(st: GameState) -> String:
 
 # ------------------------------------------------------------ v2.0 «Дом живёт» (texts 4.7)
 
+## A tap on a person: the house reaction to say first, if any — but never while their talk holds an important topic
+## not heard yet («!»): QA full-run r2 С-5 — П21 «Это не прогулка» opened only on the fourth tap of Veronica, the
+## first three said HOOK-003 / -004 / -017. The mandatory topic goes first; the small talk waits for a later tap.
+static func talk_reactions(st: GameState, npc_id: String, dialog_id: String) -> Dictionary:
+	if dialog_id != "" and NpcLogic.has_important(st, dialog_id):
+		return {"lines": [], "toasts": []}
+	return reactions(st, "talk", npc_id)
+
+
 ## One-time reactions of the house (slice_02.yaml house_reactions) for a trigger: on = enter / talk / solved / tap,
 ## key = the viewpoint / npc / puzzle / hotspot. Returns {lines, toasts}; at most one reaction per call (the next one
 ## waits). Marks hook.<id>. A zone's list ends with its `reactions_until` flag (slice: — QA full-run r1 Н-8: Veronica's

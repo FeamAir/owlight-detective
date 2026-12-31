@@ -651,7 +651,8 @@ func talk_to(npc_id: String) -> void:
 	var pl := NpcLogic.placement(Game.data, npc_id, NpcLogic.where(Game.state, npc_id))
 	if pl.is_empty():
 		return
-	var hk := Zone2.reactions(Game.state, "talk", npc_id)    # v2.0 «Дом живёт»: Veronica speaks first
+	# v2.0 «Дом живёт»: Veronica speaks first — unless an important topic waits (QA full-run r2 С-5)
+	var hk := Zone2.talk_reactions(Game.state, npc_id, str(pl.get("dialog", "")))
 	if not hk["lines"].is_empty():
 		say(hk["lines"])
 		return
