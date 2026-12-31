@@ -2113,9 +2113,9 @@ func _workshop_photo() -> void:
 	_obj = "wall_clock"
 	disc(w + Vector3(0.9, 2.45, -2.42), 0.24, 0.04, 180.0, Color("#3A2E22"))
 	disc(w + Vector3(0.9, 2.45, -2.395), 0.2, 0.01, 180.0, Color("#EDE5CF"))
-	for st_ in [["state:photo_orig", 95.0, 0.0], ["copies", 140.0, 240.0]]:
+	for st_ in [["state:photo_orig", 95.0, 60.0], ["copies", 140.0, 240.0]]:      # 3:10 / 4:40
 		_only(["state:photo_orig"] if st_[0] == "state:photo_orig" else PHOTO_COPIES)
-		for hand in [[float(st_[1]), 0.1, 0.02], [float(st_[2]), 0.16, 0.012]]:
+		for hand in [[float(st_[1]), 0.11, 0.038], [float(st_[2]), 0.17, 0.026]]:   # thick: readable on a phone (LIV-03 check)
 			var ha := deg_to_rad(float(hand[0]))
 			obox(w + Vector3(0.9 + sin(ha) * float(hand[1]) * 0.5, 2.45 + cos(ha) * float(hand[1]) * 0.5, -2.385),
 				Vector3(float(hand[2]), float(hand[1]), 0.006), Basis(Vector3.FORWARD, -ha), _mat(Color("#1A1A1A")))
@@ -2145,23 +2145,22 @@ func _workshop_photo() -> void:
 	_obj = "vice_handle"
 	box(w + Vector3(1.05, 1.05, -0.9), Vector3(0.25, 0.2, 0.2), Color("#3A3E44"), 0.0, false)
 	_only(["state:photo_orig", "state:copy_easy", "state:copy_normal"])
-	box(w + Vector3(1.05, 1.05, -0.75), Vector3(0.02, 0.35, 0.02), Color("#2A2A2A"), 0.0, false)          # handle vertical
-	_geo = room
-	_only(["state:copy_hard"])
-	box(w + Vector3(1.05, 1.05, -0.75), Vector3(0.35, 0.02, 0.02), Color("#2A2A2A"), 0.0, false)          # handle horizontal
-	_geo = room
+	box(w + Vector3(1.05, 1.05, -0.75), Vector3(0.045, 0.42, 0.045), Color("#1E1E1E"), 0.0, false)        # handle vertical
+	for e in [-0.21, 0.21]:
+		ellipsoid(w + Vector3(1.05, 1.05 + e, -0.75), Vector3(0.045, 0.045, 0.045), Color("#1E1E1E"))     # knobs
+	_geo = room                                     # the hard copy: no handle (DLG-LIV-051)
 	_obj = "two_mugs_one_man"
 	for mx in [-0.15, 0.03]:
 		cyl(w + Vector3(mx, 0.95, -0.9), 0.05, 0.11, Color("#D8D0BE"), false, 14)
-	_obj = "crate_year"
+	_obj = ""
 	box(w + Vector3(1.5, 0.3, -0.4), Vector3(0.6, 0.6, 0.5), Color("#8A6A48"), 0.0, false)
+	_obj = "crate_year"                              # the zone = the plate with the figures, not the whole crate
+	box(w + Vector3(1.5, 0.36, -0.145), Vector3(0.5, 0.2, 0.01), Color("#D8C8A8"), 0.0, false)
 	_only(["state:photo_orig"])
-	for k in 4:
-		disc(w + Vector3(1.32 + k * 0.12, 0.35, -0.145), 0.035, 0.01, 180.0, Color("#2A2420"))
+	_digits("1896", w + Vector3(1.5, 0.36, -0.138), 0.0, 0.17, Color("#1A1410"))
 	_geo = room
 	_only(PHOTO_COPIES)
-	for k in 3:
-		disc(w + Vector3(1.38 + k * 0.12, 0.35, -0.145), 0.035, 0.01, 180.0, Color("#2A2420"))
+	_digits("1872", w + Vector3(1.5, 0.36, -0.138), 0.0, 0.17, Color("#1A1410"))
 	_geo = room
 	_obj = ""
 	# floor seam in front of the bench (floorboard_seam: on the hard copy a lighter retouched patch)
@@ -2186,6 +2185,7 @@ func _workshop_photo() -> void:
 	for c in vel.get_children():
 		if c is GeometryInstance3D:
 			c.set_meta("obj_id", "worker")
+			c.set_meta("id_keep", true)              # his floor shadow too (transparent; render_closeups keeps it)
 	box(w + Vector3(-0.75, 1.0, -0.45), Vector3(0.36, 0.7, 0.02), Color("#8A7A62"), 0.0, false)
 	_obj = ""
 	_geo = room
@@ -2216,6 +2216,7 @@ func _workshop_photo() -> void:
 		var m: Node3D = _closeups.get_child(_closeups.get_child_count() - 1)
 		m.set_meta("rooms", ["workshop"])
 		m.set_meta("vp", st_)
+		m.set_meta("id_states", PHOTO_ALL)          # the same ID colours in all four states (render_closeups.gd)
 
 
 # ------------------------------------------------------------------ item icons (designer 3, rework 30.11)
