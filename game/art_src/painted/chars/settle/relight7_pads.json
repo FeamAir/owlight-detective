@@ -1,6 +1,6 @@
 {
  "cord_liv@VP-LIV-1": {
-  "l": 134,
+  "l": 133,
   "t": 0,
   "r": 0,
   "b": 88,
@@ -35,15 +35,6 @@
   "h_px": 586,
   "synced": true
  },
- "ida_lib@VP-LIB-1": {
-  "l": 67,
-  "t": 0,
-  "r": 0,
-  "b": 88,
-  "w_px": 274,
-  "h_px": 469,
-  "synced": true
- },
  "felix_study@VP-STUDY-1": {
   "l": 159,
   "t": 0,
@@ -72,9 +63,9 @@
   "synced": true
  },
  "ida_door_lantern@VP-GAL-1": {
-  "l": 33,
-  "t": 23,
-  "r": 24,
+  "l": 46,
+  "t": 31,
+  "r": 46,
   "b": 14,
   "w_px": 156,
   "h_px": 333,
@@ -92,8 +83,8 @@
  "ver_boud@VP-BOUD-1": {
   "l": 0,
   "t": 0,
-  "r": 168,
-  "b": 49,
+  "r": 169,
+  "b": 58,
   "w_px": 248,
   "h_px": 612,
   "synced": true
@@ -117,7 +108,7 @@
   "synced": true
  },
  "veronica_phone@VP-HALL-1": {
-  "l": 86,
+  "l": 85,
   "t": 0,
   "r": 0,
   "b": 15,
@@ -128,7 +119,7 @@
  "martha_hall@VP-HALL-1": {
   "l": 0,
   "t": 0,
-  "r": 278,
+  "r": 250,
   "b": 5,
   "w_px": 243,
   "h_px": 662,
@@ -155,8 +146,8 @@
  "martha_kit@VP-KIT-1": {
   "l": 0,
   "t": 0,
-  "r": 74,
-  "b": 41,
+  "r": 19,
+  "b": 27,
   "w_px": 145,
   "h_px": 372,
   "synced": true
@@ -165,16 +156,16 @@
   "l": 0,
   "t": 0,
   "r": 2,
-  "b": 14,
+  "b": 15,
   "w_px": 176,
   "h_px": 456,
   "synced": true
  },
  "julian_bil@VP-BIL-1": {
-  "l": 26,
+  "l": 25,
   "t": 0,
   "r": 0,
-  "b": 25,
+  "b": 26,
   "w_px": 161,
   "h_px": 395,
   "synced": true
@@ -191,35 +182,26 @@
  "veronica_fount@VP-ALLEY-1": {
   "l": 0,
   "t": 0,
-  "r": 636,
+  "r": 517,
   "b": 22,
   "w_px": 375,
   "h_px": 892,
   "synced": true
  },
- "veronica_fount@VP-ALLEY-2": {
-  "l": 0,
-  "t": 0,
-  "r": 2,
-  "b": 0,
-  "w_px": 239,
-  "h_px": 582,
-  "synced": true
- },
  "felix_fount@VP-ALLEY-1": {
   "l": 0,
   "t": 0,
-  "r": 662,
+  "r": 159,
   "b": 23,
   "w_px": 366,
   "h_px": 931,
   "synced": true
  },
  "felix_fount@VP-ALLEY-2": {
-  "l": 16,
+  "l": 2,
   "t": 0,
   "r": 0,
-  "b": 24,
+  "b": 18,
   "w_px": 235,
   "h_px": 598,
   "synced": true
@@ -227,8 +209,8 @@
  "martha_porch@VP-ALLEY-1": {
   "l": 0,
   "t": 0,
-  "r": 221,
-  "b": 19,
+  "r": 515,
+  "b": 14,
   "w_px": 195,
   "h_px": 418,
   "synced": true
@@ -243,10 +225,10 @@
   "synced": true
  },
  "ida_maze@VP-MAZE-C": {
-  "l": 111,
+  "l": 107,
   "t": 0,
   "r": 0,
-  "b": 26,
+  "b": 15,
   "w_px": 202,
   "h_px": 433,
   "synced": true

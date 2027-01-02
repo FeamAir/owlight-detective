@@ -1151,10 +1151,10 @@ viewpoints:
         yaw: 220.4
         pitch: -8.7
         size_deg: 15.0
-      NPC-LIB-IDA:
-        yaw: 140.5
-        pitch: -9.0
-        size_deg: 21.6
+      NPC-LIB-IDA:                        # 02.01 people r8: in the reading corner, the chair behind the small desk
+        yaw: 327.1
+        pitch: -5.3
+        size_deg: 10.0
       exit:VP-LIB-1>VP-HALL-1:
         yaw: 29.9
         pitch: -24.2

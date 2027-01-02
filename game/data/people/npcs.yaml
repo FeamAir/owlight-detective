@@ -52,8 +52,8 @@ anchors:   # engine: v1.4 — места фигур; точные yaw/pitch/size
       note: "martha_gal (4,0; −80,6), 5,1 м — рядом с дверью Иды, в 17° от касания двери (HS-GAL-IDADOOR); оба открывают П25" }
   - { id: NPC-IDA-MARTHA,  vp: VP-IDA-1,  target: { yaw: 206.6, pitch: -9.0, size_deg: 21.5 },
       note: "martha_ida (5,6; −79,6), азимут ~252°, 4,4 м — у умывальника; между выходом (246) и креслом (HS-IDA-SEWING 100)" }
-  - { id: NPC-LIB-IDA,     vp: VP-LIB-1,  target: { yaw: 140.5, pitch: -9.0, size_deg: 21.6 },
-      note: "ida_lib (14,0; −82,4), 4,4 м, сидит за столом у окна; между HS-LIB-CASES-N (до 127,5) и HS-LIB-CASES-E (от 161)" }
+  - { id: NPC-LIB-IDA,     vp: VP-LIB-1,  target: { yaw: 327.1, pitch: -5.3, size_deg: 10.0 },
+      note: "ida_lib: люди r8 (02.01) — в углу для чтения, в кресле за столиком с торшером (панорама, yaw 327); между HS-LIB-CASES-S (до 285,5) и HS-LIB-CASE-12 (от 338)" }
   # --- зона 7 (slice-07-spec 5.3, 7.1): цели до каркаса программиста 2 (blockout_zone7.gd); yaw — азимут минус heading
   # --- зона 9 (slice-09-spec 5.3, 7.1): цели до каркаса программиста 2 (спрайт veronica_liv); yaw — азимут минус heading
   - { id: NPC-LIV-VERONICA, vp: VP-LIV-1, target: { yaw: 78, pitch: -12, size_deg: 22 },

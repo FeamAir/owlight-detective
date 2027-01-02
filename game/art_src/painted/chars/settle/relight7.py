@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """relight7.py [--out=DIR] [SPRITE…] — people round 7 (02.01, review docs/qa/people-pasted-review-r1.md: «flat frontal
 studio light, no lit / shade side, no rim against a window, no cast shadow»). From the r6 assets (reshadow.py), per
@@ -14,9 +13,16 @@ sprite, with its light from relight7.json:
      foreshortened by the floor's perspective), dark, fading and softening with distance, peak 0.45 (taps stay on
      the figure: FIGURE_ALPHA_HIT 0.5); optional soft shadow on the wall / door behind (ver_boud);
   5. the canvas grows to hold the shadow on any side: relight7_pads.json → relight7_sync.py (box grows, figure stays).
-  Extras: ida_lib's desk gets its top plane and lip; the lantern of ida_door_lantern a warm glow.
+  Extras: the lantern of ida_door_lantern a warm glow.
+  Round 8 (02.01, review docs/qa/people-pasted-review-r2.md), same script, more keys in relight7.json:
+  seat {desk_row, cut_row}: the figure sits behind a desk of the PANORAMA — the sprite's own desk and legs go, hands and
+  book on the desk stay (ida_lib, now in the reading corner); gap [x0, x1, y0, y1]: holes between the legs (the room
+  showed through and read as a furniture leg across the shin) filled with the chair's dark underside; after the hold
+  loop: post_gain / post_warm, whites (apron) ×, face ×, shins ×, blur (px, the room's softness); night is a strength;
+  erode (px) and, for every figure, a firm silhouette: 100 % inside, the edge 1–1.5 px (no light halo, no see-through
+  shins); glow: strength of the lantern glow.
 """
-import sys, json, numpy as np, cv2
+import os, sys, json, numpy as np, cv2
 from pathlib import Path
 from PIL import Image
 from scipy import ndimage as nd
@@ -97,7 +103,7 @@ def values(A, c, s):
         sh = np.clip(1 - luma(rgb)[..., None] / 120, 0, 1)
         rgb[..., 1:2] += 255 * c['green'] * 0.25 * sh; rgb[..., 0:1] -= 255 * c['green'] * 0.1 * sh
     if c.get('night'):
-        Y = luma(rgb)[..., None]; rgb[:] = rgb * 0.75 + Y * np.array([0.86, 0.98, 1.2]) * 0.25
+        nv = 0.25 * float(c['night']); Y = luma(rgb)[..., None]; rgb[:] = rgb * (1 - nv) + Y * np.array([0.86, 0.98, 1.2]) * nv
     if c.get('cap'):                                             # whites no brighter than the lit floor round the feet
         P = pano(s['vp']); W = P.shape[1]; ppd = W / 360
         fp = s['pitch'] - s['height_deg'] / 2
@@ -155,32 +161,75 @@ def wall_layer(core_al, s, c, M):
     return cv2.GaussianBlur(sh, (0, 0), max(3.0, 0.05 * m_px)) * c['wall']['op']
 
 
-def desk_fix(A, core):
-    """ida_lib: the desk read as a flat box cut by the canvas. Its top plane and front rail were repainted once on
-    fal (flux-pro fill over the old box, ida_lib_desk_top.png, the same canvas); here that layer goes in over the
-    cleaned sprite, the closed front panel below the rail darkens towards the floor and gets a kick at the bottom."""
-    D = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ida_lib_desk_top.png'))
-                   .convert('RGBA')).astype(np.float32)
-    if D.shape[:2] != A.shape[:2]:
-        raise SystemExit('ida_lib_desk_top.png does not match the sprite canvas')
-    m = D[..., 3] > 127
-    A[m, :3] = D[m, :3]; A[m, 3] = 255; core[m] = True
-    rows = np.nonzero(m.any(1))[0]; y0 = rows.max() + 1
-    bot = np.nonzero(core.any(1))[0].max()
-    n = max(1, bot - y0)
-    A[y0:bot, :, :3] *= np.linspace(1.0, 0.72, n)[:A[y0:bot].shape[0], None, None]
-    A[bot - 6:bot + 1, :, :3] *= 0.65
-    return np.clip(A, 0, 255), core
-
-
-def lantern_glow(A, core, M):
+def lantern_glow(A, core, M, k=1.0):
     """ida_door_lantern: a warm glow round the brightest small blob (the lantern), beyond the figure only."""
     Y = luma(A[..., :3]) * core
     yy, xx = np.unravel_index(np.argmax(cv2.GaussianBlur(Y.astype(np.float32), (0, 0), 3)), Y.shape)
     l, t, r, b = M; H, W = A.shape[0] + t + b, A.shape[1] + l + r
     gy, gx = np.mgrid[0:H, 0:W].astype(np.float32)
-    rad = 0.12 * core.shape[0]
-    return np.exp(-((gx - xx - l) ** 2 + (gy - yy - t) ** 2) / (2 * rad ** 2)) * 0.28, (yy, xx)
+    rad = 0.12 * core.shape[0] * k
+    return np.exp(-((gx - xx - l) ** 2 + (gy - yy - t) ** 2) / (2 * rad ** 2)) * min(0.45, 0.28 * k), (yy, xx)
+
+
+def seat_cut(A, c):
+    """the sprite's own desk and everything under it go; on the desk rows only the light things (hands, book) stay."""
+    d0, d1 = c['seat']['desk_row'], c['seat']['cut_row']
+    Y = luma(A[..., :3])
+    keep = np.zeros(A.shape[:2], bool); keep[:d0] = True
+    keep[d0:d1] = Y[d0:d1] > 48
+    keep = nd.binary_opening(keep, iterations=1) | (np.arange(A.shape[0])[:, None] < d0)
+    lab, n = nd.label(keep); big = np.argmax(np.bincount(lab[lab > 0])) if n else 0
+    keep &= nd.binary_dilation(lab == big, iterations=2) | (np.arange(A.shape[0])[:, None] < d0)
+    A[..., 3] *= cv2.GaussianBlur(keep.astype(np.float32), (0, 0), 0.6)
+    return A
+
+
+def gap_fill(A, c):
+    """holes between the legs, per row inside [x0, x1] × [y0, y1], closed with the chair's dark underside."""
+    x0, x1, y0, y1 = c['gap']
+    al = A[..., 3] > 127
+    for y in range(y0, y1):
+        xs = np.nonzero(al[y, x0:x1])[0]
+        if len(xs) < 2: continue
+        a, b = xs.min() + x0, xs.max() + x0
+        hole = ~al[y, a:b]
+        A[y, a:b][hole] = [34, 24, 18, 255]
+    return A
+
+
+def post(A, core, c):
+    rows = np.nonzero(core.any(1))[0]; top, bot = rows.min(), rows.max(); H = max(1, bot - top)
+    yy = np.arange(A.shape[0], dtype=np.float32)[:, None]
+    rgb = A[..., :3]
+    if c.get('post_gain'): rgb *= c['post_gain']
+    if c.get('post_warm'): rgb[..., 0] += c['post_warm'] * 0.6; rgb[..., 2] -= c['post_warm'] * 0.6
+    if c.get('face'):                                              # the head: the top 13 % of the figure
+        v = np.clip((top + 0.16 * H - yy) / (0.04 * H), 0, 1)
+        rgb *= (1 - (1 - c['face']) * v)[..., None]
+    if c.get('shins'):                                             # the legs: the bottom 18 %
+        v = np.clip((yy - (bot - 0.18 * H)) / (0.04 * H), 0, 1)
+        rgb *= (1 - (1 - c['shins']) * v)[..., None]
+    if c.get('whites'):                                            # the apron: light and unsaturated
+        Y = luma(rgb); mx = rgb.max(2); sat = (mx - rgb.min(2)) / np.maximum(mx, 1)
+        m = np.clip((Y - 95) / 50, 0, 1) * np.clip((0.35 - sat) / 0.15, 0, 1)
+        m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.5)
+        rgb *= (1 - (1 - c['whites']) * m)[..., None]
+    if c.get('blur'):
+        inner = nd.binary_erosion(core, iterations=1)
+        b = cv2.GaussianBlur(rgb, (0, 0), c['blur'])
+        rgb[:] = np.where(inner[..., None], b, rgb)
+    A[..., :3] = np.clip(rgb, 0, 255)
+    return A
+
+
+def firm(a, erode=0):
+    """a firm silhouette: 100 % inside (holes of the body filled), the edge a 1–1.5 px ramp."""
+    body = nd.binary_fill_holes(a > 0.5)
+    if erode: body = nd.binary_erosion(body, iterations=int(erode))
+    inner = nd.binary_erosion(body, iterations=1)
+    ramp = np.clip((a - 0.3) / 0.45, 0, 1) * nd.binary_dilation(body, iterations=1)
+    out = np.where(inner, 1.0, np.where(body, np.maximum(ramp, 0.6), ramp * 0.6))
+    return cv2.GaussianBlur(out.astype(np.float32), (0, 0), 0.5)
 
 
 pads, report = {}, []
@@ -206,15 +255,16 @@ for s in SP:
     if n.startswith('car_') or n not in CFG or (only and n not in only): continue
     c = CFG[n]
     A0 = np.asarray(Image.open(G / 'assets/people' / f'{n}.png').convert('RGBA')).astype(np.float32)
+    if c.get('seat'): A0 = seat_cut(A0, c)
+    if c.get('gap'): A0 = gap_fill(A0, c)
     m0 = meas(A0, s)
     A, core, soft = clean(A0)
     a_keep = A0[..., 3].astype(np.float32).copy()      # a figure cut by the room's furniture keeps its outline exactly (figure_check cut)
     side6, k0 = light_side_r6(s); k6 = 0.04 + 0.10 * k0
-    if c.get('desk'): A, core = desk_fix(A, core)
     A = direct(A, core, c, side6, k6)
     A = values(A, c, s)
     # hold the figure to the room: highlights 0.82…1.0 of the painting's, warmth 0…+6 (night −12…−4)
-    wlo, whi = (-12, -4) if c.get('night') else (0, 6)
+    wlo, whi = (-12 * float(c['night']), -4 * float(c['night'])) if c.get('night') else (0, 6)
     for it in range(6):
         m = meas(A, s); fa = (A[..., 3:] / 255 > 0.02).astype(np.float32); done = True
         if not (wlo <= m['warm'] <= whi):
@@ -223,15 +273,17 @@ for s in SP:
         if abs(m['light'] - tl) > 0.01: A[..., :3] *= (tl / m['light']) ** 0.9; done = False
         A = np.clip(A, 0, 255)
         if done: break
+    A = post(A, core, c)
     if c.get('soft'): A = painterly(A, core, c['soft'])
     A = soften(A)
     if c.get('feather'):
         al = A[..., 3] / 255; solid = nd.binary_erosion(al > 0.93, iterations=2)
         A[..., 3] = np.where(solid, al, cv2.GaussianBlur(al, (0, 0), c['feather'] * 0.7)) * 255
     if 'cast' not in c and not c.get('glow'): A[..., 3] = a_keep
+    A[..., 3] = firm(A[..., 3] / 255.0, c.get('erode', 0)) * 255
     fig_al = A[..., 3] / 255.0
     h, w = core.shape
-    cut = 'cast' not in c or (meas(A, s)['cut_bottom'] and not c.get('desk'))   # the desk stands on the rug: it is cut by the canvas only
+    cut = 'cast' not in c or meas(A, s)['cut_bottom']   # the desk stands on the rug: it is cut by the canvas only
     # margins for the shadows
     rows = np.nonzero(core.any(1))[0]; top, bot = rows.min(), rows.max(); H = bot - top
     l = t = r = b = 0
@@ -263,7 +315,7 @@ for s in SP:
             B = compose(B0.copy(), 1 - (1 - cs_big) * (1 - ca))
             if meas(B, sB)['shadow'] >= 0.17: break
     if c.get('glow'):
-        gl, _ = lantern_glow(A, core, M)
+        gl, _ = lantern_glow(A, core, M, float(c['glow']))
         a = B[..., 3] / 255.0; ga = gl * (1 - a); na = a + ga
         warm = np.array([255, 178, 96], np.float32)
         B[..., :3] = (B[..., :3] * a[..., None] + warm * ga[..., None]) / np.maximum(na[..., None], 1e-4); B[..., 3] = na * 255

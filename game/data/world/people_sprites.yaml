@@ -9,13 +9,13 @@ sprites:
   vp: VP-LIV-1
   image: cord_liv@VP-LIV-1
   tap: true
-  yaw: 50.7
+  yaw: 50.73
   pitch: -19.26
-  width_deg: 27.45
+  width_deg: 27.4
   height_deg: 34.23
   dist: 3.3
   px:
-  - 510
+  - 509
   - 646
 - id: martha_hall_keys
   figure: fig_martha
@@ -37,11 +37,11 @@ sprites:
   vp: VP-GAL-1
   image: martha_gal@VP-GAL-1
   tap: true
-  yaw: 161.0
-  pitch: -11.76
-  width_deg: 15.81
-  height_deg: 25.08
-  dist: 4.3
+  yaw: 160.76
+  pitch: -12.7
+  width_deg: 17.4
+  height_deg: 27.6
+  dist: 3.9
   px:
   - 318
   - 510
@@ -65,14 +65,14 @@ sprites:
   vp: VP-LIB-1
   image: ida_lib@VP-LIB-1
   tap: true
-  yaw: 139.28
-  pitch: -15.02
-  width_deg: 14.29
-  height_deg: 23.25
-  dist: 4.2
+  yaw: 327.15
+  pitch: -7.28
+  width_deg: 5.43
+  height_deg: 9.27
+  dist: 8.9
   px:
-  - 341
-  - 557
+  - 274
+  - 469
 - id: felix_study
   figure: fig_felix_seated
   anchor: NPC-STUDY-FELIX
@@ -121,11 +121,11 @@ sprites:
   vp: VP-GAL-1
   image: martha_gal_bell@VP-GAL-1
   tap: true
-  yaw: 160.04
-  pitch: -11.67
-  width_deg: 16.73
-  height_deg: 25.15
-  dist: 4.3
+  yaw: 159.71
+  pitch: -12.6
+  width_deg: 18.41
+  height_deg: 27.67
+  dist: 3.9
   px:
   - 336
   - 510
@@ -135,14 +135,14 @@ sprites:
   vp: VP-GAL-1
   image: ida_door_lantern@VP-GAL-1
   tap: false
-  yaw: 137.61
-  pitch: -6.71
-  width_deg: 8.9
-  height_deg: 15.41
+  yaw: 137.8
+  pitch: -6.55
+  width_deg: 10.37
+  height_deg: 15.74
   dist: 6.6
   px:
-  - 213
-  - 370
+  - 248
+  - 378
 - id: veronica_liv
   figure: fig_veronica_eve
   anchor: NPC-LIV-VERONICA
@@ -163,14 +163,14 @@ sprites:
   vp: VP-BOUD-1
   image: ver_boud@VP-BOUD-1
   tap: false
-  yaw: 77.4
-  pitch: -12.78
-  width_deg: 18.32
-  height_deg: 28.58
-  dist: 3.8
+  yaw: 78.02
+  pitch: -14.58
+  width_deg: 21.34
+  height_deg: 33.65
+  dist: 3.3
   px:
-  - 416
-  - 661
+  - 417
+  - 670
 - id: tarn_quiet
   figure: fig_tarn
   anchor: NPC-QUIET-TARN
@@ -205,13 +205,13 @@ sprites:
   vp: VP-HALL-1
   image: veronica_phone@VP-HALL-1
   tap: true
-  yaw: 21.59
+  yaw: 21.62
   pitch: -6.82
-  width_deg: 10.16
+  width_deg: 10.12
   height_deg: 16.08
   dist: 6.6
   px:
-  - 242
+  - 241
   - 385
 - id: martha_hall
   figure: fig_martha
@@ -219,13 +219,13 @@ sprites:
   vp: VP-HALL-1
   image: martha_hall@VP-HALL-1
   tap: true
-  yaw: 298.96
+  yaw: 298.16
   pitch: -16.43
-  width_deg: 29.84
+  width_deg: 28.24
   height_deg: 37.17
   dist: 2.9
   px:
-  - 521
+  - 493
   - 667
 - id: felix_corr
   figure: fig_felix
@@ -261,14 +261,14 @@ sprites:
   vp: VP-KIT-1
   image: martha_kit@VP-KIT-1
   tap: true
-  yaw: 302.59
-  pitch: -9.01
-  width_deg: 10.13
-  height_deg: 19.11
+  yaw: 301.32
+  pitch: -8.68
+  width_deg: 7.59
+  height_deg: 18.46
   dist: 5.8
   px:
-  - 219
-  - 413
+  - 164
+  - 399
 - id: julian_gal
   figure: fig_julian
   anchor: NPC-GAL-JULIAN
@@ -276,27 +276,27 @@ sprites:
   image: julian_gal@VP-GAL-1
   tap: true
   yaw: 264.04
-  pitch: -8.16
+  pitch: -8.18
   width_deg: 7.46
-  height_deg: 19.58
+  height_deg: 19.62
   dist: 5.8
   px:
   - 178
-  - 470
+  - 471
 - id: julian_bil
   figure: fig_julian
   anchor: NPC-BIL-JULIAN
   vp: VP-BIL-1
   image: julian_bil@VP-BIL-1
   tap: true
-  yaw: 343.63
-  pitch: -7.23
-  width_deg: 7.87
-  height_deg: 17.55
+  yaw: 343.65
+  pitch: -7.25
+  width_deg: 7.83
+  height_deg: 17.6
   dist: 6.3
   px:
-  - 187
-  - 420
+  - 186
+  - 421
 - id: martha_gate
   figure: fig_martha
   anchor: NPC-GATE
@@ -331,13 +331,13 @@ sprites:
   vp: VP-ALLEY-1
   image: veronica_fount@VP-ALLEY-1
   tap: true
-  yaw: 46.48
+  yaw: 45.49
   pitch: -6.55
-  width_deg: 16.8
+  width_deg: 14.82
   height_deg: 15.21
   dist: 6.6
   px:
-  - 1011
+  - 892
   - 914
 - id: veronica_fount
   figure: fig_veronica
@@ -345,13 +345,13 @@ sprites:
   vp: VP-ALLEY-2
   image: veronica_fount@VP-ALLEY-2
   tap: true
-  yaw: 181.82
+  yaw: 181.8
   pitch: -3.97
-  width_deg: 3.91
+  width_deg: 3.88
   height_deg: 9.49
   dist: 9.9
   px:
-  - 241
+  - 239
   - 582
 - id: felix_fount
   figure: fig_felix
@@ -359,13 +359,13 @@ sprites:
   vp: VP-ALLEY-1
   image: felix_fount@VP-ALLEY-1
   tap: true
-  yaw: 65.52
+  yaw: 61.33
   pitch: -6.1
-  width_deg: 17.13
+  width_deg: 8.75
   height_deg: 15.92
   dist: 6.5
   px:
-  - 1028
+  - 525
   - 954
 - id: felix_fount
   figure: fig_felix
@@ -373,28 +373,28 @@ sprites:
   vp: VP-ALLEY-2
   image: felix_fount@VP-ALLEY-2
   tap: true
-  yaw: 185.88
-  pitch: -3.93
-  width_deg: 4.17
-  height_deg: 10.37
+  yaw: 185.99
+  pitch: -3.88
+  width_deg: 3.93
+  height_deg: 10.27
   dist: 10.4
   px:
-  - 251
-  - 622
+  - 237
+  - 616
 - id: martha_porch
   figure: fig_martha
   anchor: NPC-PORCH
   vp: VP-ALLEY-1
   image: martha_porch@VP-ALLEY-1
   tap: true
-  yaw: 341.52
-  pitch: -3.46
-  width_deg: 6.91
-  height_deg: 7.26
+  yaw: 343.96
+  pitch: -3.42
+  width_deg: 11.8
+  height_deg: 7.17
   dist: 13.6
   px:
-  - 416
-  - 437
+  - 710
+  - 432
 - id: martha_porch
   figure: fig_martha
   anchor: NPC-PORCH
@@ -443,11 +443,11 @@ sprites:
   vp: VP-MAZE-C
   image: ida_maze@VP-MAZE-C
   tap: false
-  yaw: 132.67
-  pitch: -9.63
-  width_deg: 13.14
-  height_deg: 19.11
+  yaw: 132.75
+  pitch: -9.4
+  width_deg: 12.97
+  height_deg: 18.65
   dist: 5.0
   px:
-  - 313
-  - 459
+  - 309
+  - 448

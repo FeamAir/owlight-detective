@@ -2,12 +2,14 @@
  "_note": "characters round 4 (29.12, artist 2): the owner saw her feet on the sofa's carved arm — set right and a step forward onto the floor in front of the panelling, between the sofa and the side table, ×0.95. Synced 30.12 (people-sweep follow-up): masks/sprite_base.json holds the render's own place with the canvas as padded for the contact shadow, so base + these offsets = people_sprites.yaml (checked: sprite_match.sprite_place() reproduces it).",
  "martha_gal@VP-GAL-1": {
   "dyaw": 5.0,
-  "dpitch": -2.28,
-  "scale": 1.179
+  "dpitch": -3.221,
+  "scale": 1.2973
  },
  "martha_gal_bell@VP-GAL-1": {
   "dyaw": 5.4,
-  "dpitch": -2.25,
-  "scale": 1.182
- }
+  "dpitch": -3.181,
+  "scale": 1.3002
+ },
+ "_note_r8_martha_gal": "people r8: 0.35 m towards the camera, wholly in front of the railing (review r2: the balusters crossed her legs while the handrail ran behind her back)",
+ "_note_r8_martha_gal_bell": "people r8: 0.35 m towards the camera, wholly in front of the railing (review r2: the balusters crossed her legs while the handrail ran behind her back)"
 }

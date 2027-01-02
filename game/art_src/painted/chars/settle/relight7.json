@@ -2,27 +2,29 @@
  "_note": "people r7 (02.01, artist 2): the light of each painted figure, from its panorama (the dominant window / lamp, relight7.py --probe) and the independent review docs/qa/people-pasted-review-r1.md. side: +1 the figure's screen-right side faces the light, -1 the left; lit / shade: gain on the lit / far side; rim: warm rim light where the light is behind the figure (both = both edges, R / L one edge); cast: the cast shadow on the floor, az = its direction (0 away from the camera, +90 screen right, 180 towards the camera), len = its length in figure heights; warm / sat / con / gain / lift: overall values; cap: whites no brighter than the lit floor round the feet; soft: painterly blur of the inside (px).",
  "martha_hall@VP-HALL-1": {
   "side": -1,
-  "lit": 0.1,
-  "shade": -0.25,
+  "lit": 0.15,
+  "shade": -0.3,
   "cast": {
    "az": 40,
-   "len": 0.9
+   "len": 0.8
   },
   "gain": 0.86,
   "cap": true,
-  "soft": 0.5
+  "soft": 0.5,
+  "whites": 0.9
  },
  "martha_hall_keys@VP-HALL-1": {
   "side": 1,
-  "lit": 0.1,
-  "shade": -0.25,
+  "lit": 0.15,
+  "shade": -0.3,
   "cast": {
    "az": -40,
    "len": 0.9
   },
   "gain": 0.86,
   "cap": true,
-  "soft": 0.5
+  "soft": 0.5,
+  "whites": 0.9
  },
  "veronica_stairs@VP-HALL-1": {
   "side": 1,
@@ -34,7 +36,8 @@
   },
   "warm": 6,
   "cap": true,
-  "soft": 0.4
+  "soft": 0.4,
+  "shins": 0.95
  },
  "veronica_phone@VP-HALL-1": {
   "side": 1,
@@ -44,25 +47,27 @@
    "az": -40,
    "len": 0.6
   },
-  "warm": 6,
-  "con": 1.2,
+  "warm": 12,
+  "con": 1.3,
   "gain": 0.92,
-  "cap": true
+  "cap": true,
+  "shins": 0.9
  },
  "martha_kit@VP-KIT-1": {
   "side": 1,
   "lit": 0.05,
   "shade": -0.15,
   "rim": {
-   "k": 0.5,
+   "k": 0.8,
    "sides": "both"
   },
   "cast": {
-   "az": 160,
-   "len": 0.7
+   "az": 180,
+   "len": 0.5
   },
   "gain": 0.85,
-  "cap": true
+  "cap": true,
+  "post_gain": 0.9
  },
  "martha_gal@VP-GAL-1": {
   "side": 1,
@@ -72,7 +77,7 @@
    "az": -27,
    "len": 0.6
   },
-  "warm": 8,
+  "warm": 10,
   "sat": 1.15,
   "con": 1.1,
   "cap": true
@@ -85,7 +90,7 @@
    "az": -27,
    "len": 0.6
   },
-  "warm": 8,
+  "warm": 10,
   "sat": 1.15,
   "con": 1.1,
   "cap": true
@@ -99,21 +104,24 @@
    "len": 0.4
   },
   "con": 1.2,
-  "glow": true
+  "glow": 1.6
  },
  "julian_gal@VP-GAL-1": {
   "side": 1,
   "lit": 0.05,
   "shade": -0.12,
   "rim": {
-   "k": 0.45,
+   "k": 0.6,
    "sides": "both"
   },
   "cast": {
    "az": 180,
    "len": 0.5
   },
-  "gain": 0.86
+  "gain": 0.86,
+  "post_gain": 0.85,
+  "contact": 1.4,
+  "post_warm": 7
  },
  "julian_bil@VP-BIL-1": {
   "side": 1,
@@ -126,7 +134,9 @@
   "gain": 0.9,
   "con": 1.15,
   "green": 0.05,
-  "top": 0.1
+  "top": 0.1,
+  "face": 0.9,
+  "erode": 1
  },
  "cord_liv@VP-LIV-1": {
   "side": 1,
@@ -144,7 +154,13 @@
   "cast": {
    "az": -135,
    "len": 0.6
-  }
+  },
+  "gap": [
+   215,
+   300,
+   300,
+   470
+  ]
  },
  "felix_study@VP-STUDY-2": {
   "side": 1,
@@ -153,19 +169,22 @@
   "rim": {
    "k": 0.3,
    "sides": "both"
-  }
+  },
+  "blur": 0.85
  },
  "ida_lib@VP-LIB-1": {
-  "side": 1,
-  "lit": 0.06,
-  "shade": -0.15,
-  "cast": {
-   "az": -150,
-   "len": 0.35
+  "side": -1,
+  "lit": 0.12,
+  "shade": -0.22,
+  "rim": {
+   "k": 0.35,
+   "sides": "L"
   },
-  "gain": 0.9,
-  "warm": -4,
-  "desk": true
+  "warm": 6,
+  "seat": {
+   "desk_row": 247,
+   "cut_row": 276
+  }
  },
  "ida_room@VP-IDA-1": {
   "side": 1,
@@ -214,13 +233,12 @@
    "op": 0.45
   },
   "wall": {
-   "dx_m": 0.15,
-   "op": 0.25
+   "dx_m": 0.35,
+   "op": 0.3
   },
   "warm": 12,
   "con": 0.9,
-  "lift": 0.05,
-  "feather": 1.5
+  "lift": 0.05
  },
  "tarn_quiet@VP-QUIET-1": {
   "side": 1,
@@ -271,8 +289,8 @@
   "lit": 0.1,
   "shade": -0.2,
   "cast": {
-   "az": 66,
-   "len": 1.0
+   "az": 28.5,
+   "len": 1.6
   },
   "warm": 4
  },
@@ -281,8 +299,8 @@
   "lit": 0.1,
   "shade": -0.2,
   "cast": {
-   "az": 66,
-   "len": 1.0
+   "az": 9.5,
+   "len": 1.6
   },
   "warm": 4
  },
@@ -291,18 +309,24 @@
   "lit": 0.08,
   "shade": -0.18,
   "cast": {
-   "az": 2,
-   "len": 1.0
-  }
+   "az": 0,
+   "len": 0.3
+  },
+  "post_gain": 0.85,
+  "post_warm": 2,
+  "contact": 1.5
  },
  "felix_fount@VP-ALLEY-2": {
   "side": 1,
   "lit": 0.08,
   "shade": -0.18,
   "cast": {
-   "az": -2,
-   "len": 1.0
-  }
+   "az": 0,
+   "len": 0.3
+  },
+  "post_gain": 0.85,
+  "post_warm": 2,
+  "contact": 1.5
  },
  "martha_porch@VP-ALLEY-1": {
   "side": -1,
@@ -313,10 +337,11 @@
    "sides": "L"
   },
   "cast": {
-   "az": 128,
-   "len": 1.0
+   "az": 93.5,
+   "len": 1.6
   },
-  "cap": true
+  "cap": true,
+  "whites": 0.9
  },
  "martha_porch@VP-ALLEY-2": {
   "side": -1,
@@ -368,22 +393,28 @@
     0,
     485
    ]
-  ]
+  ],
+  "whites": 0.9
  },
  "ida_maze@VP-MAZE-C": {
   "side": 1,
-  "lit": 0.05,
+  "lit": 0.06,
   "shade": -0.2,
   "rim": {
-   "k": 0.45,
+   "k": 0.7,
    "sides": "R"
   },
   "cast": {
-   "az": -120,
-   "len": 0.5
+   "az": -110,
+   "len": 0.45
   },
-  "gain": 0.85,
-  "warm": -10,
-  "night": true
- }
+  "gain": 0.9,
+  "warm": 0,
+  "night": 0.35,
+  "face": 0.65,
+  "sat": 1.2,
+  "con": 1.15,
+  "shins": 0.78
+ },
+ "_note_r8": "people r8 (02.01, review r2): seat / gap / post_gain / post_warm / whites / face / shins / blur / erode / night strength / glow strength — see relight7.py. Every figure also gets a firm silhouette (100 % inside, 1–1.5 px edge). ALLEY-1 casts follow the low sun (azimuth ≈ −105° in that panorama, the shadows of the steps and the tower): az = 75° − the figure's yaw; ALLEY-2 figures stand in the building's shade: darker, cooler, a short dense contact, no long cast."
 }
