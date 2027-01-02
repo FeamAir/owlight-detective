@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""people_sheets.py — every people placement (data/people/npcs.yaml × the sprites at its anchor) as the player sees it
+"""people_sheets.py [--suffix r7] — every people placement (data/people/npcs.yaml × the sprites at its anchor) as the player sees it
 on the phone (gameview: the game's projection, vfov 75°, 2340×1080 frame, camera turned to the figure), one labelled
 tile each, into chars/all_people_check/sheet_NN.jpg; plus the extra painted sprites no placement names.
+  Round 7: the camera aims at the figure itself (its solid body in the asset, not the canvas, which now also holds
+  the cast shadow) and each tile is zoomed so the figure is ≥ 1/4 of its height (the vfov is in the label; the
+  phone's own vfov is 75°); plus 1:1 crops of the phone frame (2340×1080, vfov 75°) round every figure → crops_<suffix>/.
   --before DIR YAML   also a before/after sheet (old sprites + old people_sprites.yaml) of the listed sprites: --ba a,b,c
 """
 import sys, yaml, argparse, numpy as np
@@ -12,14 +15,37 @@ G = gv.G; OUT = G / 'art_src/painted/chars/all_people_check'
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', 18)
 TW, TH = 780, 360
 
+def body(s):
+    """(yaw, pitch of the centre, angular height) of the figure's solid body inside the sprite's box."""
+    A = np.asarray(Image.open(G / 'assets/people' / f"{s['image']}.png").convert('RGBA'))[..., 3] > 230
+    ys, xs = np.nonzero(A); h, w = A.shape
+    cx, cy = (xs.min() + xs.max() + 1) / 2 / w, (ys.min() + ys.max() + 1) / 2 / h
+    return (s['yaw'] - s['width_deg'] / 2 + cx * s['width_deg'], s['pitch'] + s['height_deg'] / 2 - cy * s['height_deg'],
+            (ys.max() - ys.min() + 1) / h * s['height_deg'])
+
 def cam(s):
-    return s['yaw'], max(-25.0, min(5.0, (s['pitch']) * 0.6))
+    y, p, _ = body(s)
+    return y, max(-40.0, min(10.0, p))
+
+def zoom(s):
+    return float(min(75.0, max(10.0, body(s)[2] * 2.3)))
 
 def shot(imgs, label, scale=1/3):
-    s = gv.sprites()[imgs[0]]; y, p = cam(s)
-    im = Image.fromarray(gv.view(s['vp'], y, p, imgs, scale))
-    d = ImageDraw.Draw(im); d.rectangle([0, 0, im.width, 24], fill=(0, 0, 0)); d.text((6, 2), label, fill=(255, 230, 80), font=F)
+    s = gv.sprites()[imgs[0]]; y, p = cam(s); vf = zoom(s)
+    im = Image.fromarray(gv.view(s['vp'], y, p, imgs, scale, vfov=vf))
+    d = ImageDraw.Draw(im); d.rectangle([0, 0, im.width, 24], fill=(0, 0, 0))
+    d.text((6, 2), f"{label}  [vfov {vf:.0f}°]", fill=(255, 230, 80), font=F)
     return im
+
+def crop(n, path):
+    """1:1 pixels of the phone frame (vfov 75°, 2340×1080) round the figure."""
+    s = gv.sprites()[n]; y, p = cam(s); _, _, hd = body(s)
+    im = Image.fromarray(gv.view(s['vp'], y, p, [n], 1.0))
+    fh = hd / 75.0 * im.height; ch = int(min(im.height, max(160, fh * 1.35))); cw = int(ch * 0.8)
+    cx, cy = im.width // 2, im.height // 2
+    box = (cx - cw // 2, max(0, cy - ch // 2), cx + cw // 2, min(im.height, cy - ch // 2 + ch))
+    im.crop(box).save(path, quality=90)
+    return im.crop(box)
 
 def sheet(tiles, path, cols=3):
     rows = (len(tiles) + cols - 1) // cols
@@ -45,19 +71,25 @@ def placements():
     return out
 
 if __name__ == '__main__':
-    ap = argparse.ArgumentParser(); ap.add_argument('--before'); ap.add_argument('--before-yaml'); ap.add_argument('--ba', default='')
+    ap = argparse.ArgumentParser(); ap.add_argument('--suffix', default=''); ap.add_argument('--before'); ap.add_argument('--before-yaml'); ap.add_argument('--ba', default='')
     a = ap.parse_args()
     if a.ba:
         cur = dict(gv.sprites()); old = {s['image']: s for s in yaml.safe_load(Path(a.before_yaml).read_text())['sprites']}
         tiles = []
         for n in a.ba.split(','):
-            gv._SP = old; b = gv.view(old[n]['vp'], *cam(cur[n]), [n], 1/3, sprite_dir=a.before)
-            gv._SP = cur; c = gv.view(cur[n]['vp'], *cam(cur[n]), [n], 1/3)
+            gv._SP = cur; cc = cam(cur[n]); vf = zoom(cur[n])
+            gv._SP = old; b = gv.view(old[n]['vp'], *cc, [n], 1/3, sprite_dir=a.before, vfov=vf)
+            gv._SP = cur; c = gv.view(cur[n]['vp'], *cc, [n], 1/3, vfov=vf)
             for im, lab in ((b, 'было'), (c, 'стало')):
                 t = Image.fromarray(im); d = ImageDraw.Draw(t); d.rectangle([0, 0, t.width, 24], fill=(0, 0, 0))
                 d.text((6, 2), f'{n} — {lab}', fill=(255, 230, 80), font=F); tiles.append(t)
-        sheet(tiles, OUT / 'before_after_r6.jpg', cols=2); print('before/after:', len(tiles) // 2)
+        sheet(tiles, OUT / f"before_after{'_' + a.suffix if a.suffix else ''}.jpg", cols=2); print('before/after:', len(tiles) // 2)
     else:
         P = placements(); print(len(P), 'tiles')
         for k in range(0, len(P), 12):
-            sheet([shot(ii, lab) for lab, ii in P[k:k + 12]], OUT / f'sheet_{k // 12 + 1:02d}.jpg')
+            sheet([shot(ii, lab) for lab, ii in P[k:k + 12]], OUT / f"sheet_{k // 12 + 1:02d}{'_' + a.suffix if a.suffix else ''}.jpg")
+        if a.suffix:
+            CD = OUT / f'crops_{a.suffix}'; CD.mkdir(exist_ok=True); cs = []
+            for n in gv.sprites():
+                if not n.startswith('car_'): cs.append((n, crop(n, CD / f'{n}.jpg')))
+            print(len(cs), 'crops')

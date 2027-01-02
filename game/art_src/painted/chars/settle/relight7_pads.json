@@ -1,0 +1,254 @@
+{
+ "cord_liv@VP-LIV-1": {
+  "l": 134,
+  "t": 0,
+  "r": 0,
+  "b": 88,
+  "w_px": 376,
+  "h_px": 558,
+  "synced": true
+ },
+ "martha_hall_keys@VP-HALL-1": {
+  "l": 258,
+  "t": 0,
+  "r": 0,
+  "b": 10,
+  "w_px": 255,
+  "h_px": 641,
+  "synced": true
+ },
+ "martha_gal@VP-GAL-1": {
+  "l": 98,
+  "t": 0,
+  "r": 0,
+  "b": 0,
+  "w_px": 220,
+  "h_px": 510,
+  "synced": true
+ },
+ "martha_ida@VP-IDA-1": {
+  "l": 0,
+  "t": 0,
+  "r": 151,
+  "b": 0,
+  "w_px": 241,
+  "h_px": 586,
+  "synced": true
+ },
+ "ida_lib@VP-LIB-1": {
+  "l": 67,
+  "t": 0,
+  "r": 0,
+  "b": 88,
+  "w_px": 274,
+  "h_px": 469,
+  "synced": true
+ },
+ "felix_study@VP-STUDY-1": {
+  "l": 159,
+  "t": 0,
+  "r": 0,
+  "b": 118,
+  "w_px": 404,
+  "h_px": 551,
+  "synced": true
+ },
+ "ida_room@VP-IDA-1": {
+  "l": 215,
+  "t": 0,
+  "r": 0,
+  "b": 86,
+  "w_px": 270,
+  "h_px": 549,
+  "synced": true
+ },
+ "martha_gal_bell@VP-GAL-1": {
+  "l": 131,
+  "t": 0,
+  "r": 0,
+  "b": 0,
+  "w_px": 205,
+  "h_px": 510,
+  "synced": true
+ },
+ "ida_door_lantern@VP-GAL-1": {
+  "l": 33,
+  "t": 23,
+  "r": 24,
+  "b": 14,
+  "w_px": 156,
+  "h_px": 333,
+  "synced": true
+ },
+ "veronica_liv@VP-LIV-1": {
+  "l": 0,
+  "t": 0,
+  "r": 92,
+  "b": 22,
+  "w_px": 376,
+  "h_px": 596,
+  "synced": true
+ },
+ "ver_boud@VP-BOUD-1": {
+  "l": 0,
+  "t": 0,
+  "r": 168,
+  "b": 49,
+  "w_px": 248,
+  "h_px": 612,
+  "synced": true
+ },
+ "tarn_quiet@VP-QUIET-1": {
+  "l": 196,
+  "t": 0,
+  "r": 0,
+  "b": 35,
+  "w_px": 384,
+  "h_px": 667,
+  "synced": true
+ },
+ "veronica_stairs@VP-HALL-1": {
+  "l": 176,
+  "t": 0,
+  "r": 0,
+  "b": 6,
+  "w_px": 226,
+  "h_px": 578,
+  "synced": true
+ },
+ "veronica_phone@VP-HALL-1": {
+  "l": 86,
+  "t": 0,
+  "r": 0,
+  "b": 15,
+  "w_px": 156,
+  "h_px": 370,
+  "synced": true
+ },
+ "martha_hall@VP-HALL-1": {
+  "l": 0,
+  "t": 0,
+  "r": 278,
+  "b": 5,
+  "w_px": 243,
+  "h_px": 662,
+  "synced": true
+ },
+ "felix_corr@VP-CORR-1": {
+  "l": 0,
+  "t": 0,
+  "r": 321,
+  "b": 14,
+  "w_px": 231,
+  "h_px": 627,
+  "synced": true
+ },
+ "martha_corr@VP-CORR-1": {
+  "l": 253,
+  "t": 0,
+  "r": 0,
+  "b": 30,
+  "w_px": 217,
+  "h_px": 587,
+  "synced": true
+ },
+ "martha_kit@VP-KIT-1": {
+  "l": 0,
+  "t": 0,
+  "r": 74,
+  "b": 41,
+  "w_px": 145,
+  "h_px": 372,
+  "synced": true
+ },
+ "julian_gal@VP-GAL-1": {
+  "l": 0,
+  "t": 0,
+  "r": 2,
+  "b": 14,
+  "w_px": 176,
+  "h_px": 456,
+  "synced": true
+ },
+ "julian_bil@VP-BIL-1": {
+  "l": 26,
+  "t": 0,
+  "r": 0,
+  "b": 25,
+  "w_px": 161,
+  "h_px": 395,
+  "synced": true
+ },
+ "martha_gate@VP-GATE-1": {
+  "l": 1008,
+  "t": 0,
+  "r": 0,
+  "b": 25,
+  "w_px": 409,
+  "h_px": 935,
+  "synced": true
+ },
+ "veronica_fount@VP-ALLEY-1": {
+  "l": 0,
+  "t": 0,
+  "r": 636,
+  "b": 22,
+  "w_px": 375,
+  "h_px": 892,
+  "synced": true
+ },
+ "veronica_fount@VP-ALLEY-2": {
+  "l": 0,
+  "t": 0,
+  "r": 2,
+  "b": 0,
+  "w_px": 239,
+  "h_px": 582,
+  "synced": true
+ },
+ "felix_fount@VP-ALLEY-1": {
+  "l": 0,
+  "t": 0,
+  "r": 662,
+  "b": 23,
+  "w_px": 366,
+  "h_px": 931,
+  "synced": true
+ },
+ "felix_fount@VP-ALLEY-2": {
+  "l": 16,
+  "t": 0,
+  "r": 0,
+  "b": 24,
+  "w_px": 235,
+  "h_px": 598,
+  "synced": true
+ },
+ "martha_porch@VP-ALLEY-1": {
+  "l": 0,
+  "t": 0,
+  "r": 221,
+  "b": 19,
+  "w_px": 195,
+  "h_px": 418,
+  "synced": true
+ },
+ "martha_porch@VP-ALLEY-2": {
+  "l": 0,
+  "t": 0,
+  "r": 299,
+  "b": 0,
+  "w_px": 226,
+  "h_px": 485,
+  "synced": true
+ },
+ "ida_maze@VP-MAZE-C": {
+  "l": 111,
+  "t": 0,
+  "r": 0,
+  "b": 26,
+  "w_px": 202,
+  "h_px": 433,
+  "synced": true
+ }
+}

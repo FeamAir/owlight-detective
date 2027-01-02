@@ -26,14 +26,15 @@ def pano_of(vp):
         _PANO[vp] = np.asarray(Image.open(G / 'assets/pano' / f'{name}.jpg').convert('RGB'), np.float32)
     return _PANO[vp]
 
-def view(vp, cam_yaw, cam_pitch, images, scale=0.5, sprite_dir=None):
+def view(vp, cam_yaw, cam_pitch, images, scale=0.5, sprite_dir=None, vfov=None, geo=None):
+    """vfov: a zoomed look (default the game's 75°); geo: {image: sprite dict} overrides for sprites not yet in the yaml."""
     m = pv.mode_of(vp)
-    dirs = pv.view_dirs(cam_yaw, cam_pitch, scale=scale, mode=m)
+    dirs = pv.view_dirs(cam_yaw, cam_pitch, scale=scale, mode=m, vfov=vfov or pv.VFOV)
     img = pv.sample(pano_of(vp), dirs).astype(np.float32)
     ex, ey = pv.eq_coords(dirs, 3600)              # 0.1° units
     yaw = ex / 10.0 - 180.0; pitch = 90.0 - ey / 10.0
     for n in images:
-        s = sprites()[n]
+        s = (geo or {}).get(n) or sprites()[n]
         A = np.asarray(Image.open(Path(sprite_dir or G / 'assets/people') / f'{n}.png').convert('RGBA'), np.float32)
         dy = (yaw - s['yaw'] + 180.0) % 360.0 - 180.0
         u = (dy / s['width_deg'] + 0.5) * A.shape[1] - 0.5

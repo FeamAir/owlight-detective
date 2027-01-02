@@ -402,4 +402,13 @@ func test_alley1_taps_with_the_people() -> void:
 	var felix: Dictionary = figs.filter(func(f: Dictionary) -> bool: return f["id"] == "NPC:FELIX")[0]
 	var martha: Dictionary = figs.filter(func(f: Dictionary) -> bool: return f["id"] == "NPC:MARTHA")[0]
 	eq(PanoramaView.pick_hotspot(hss, figs, at.call(felix, 0.3, 0.8), 1.0), "NPC:FELIX", "a tap on Felix's legs")
-	eq(PanoramaView.pick_hotspot(hss, figs, at.call(martha, 0.5, 0.5), 1.0), "NPC:MARTHA", "a tap on Martha at the porch")
+	# the canvas also holds the cast shadow (people r7), so the tap goes to the middle of the body on that row, not of the canvas
+	var body_u := func(f: Dictionary, v: float) -> float:
+		var img := Image.load_from_file(ProjectSettings.globalize_path((f["tex"] as Texture2D).resource_path))
+		var y := int(v * img.get_height())
+		var xs: Array = []
+		for x in img.get_width():
+			if img.get_pixel(x, y).a > 0.9:
+				xs.append(x)
+		return (float(xs.front()) + float(xs.back())) * 0.5 / img.get_width() if xs.size() else 0.5
+	eq(PanoramaView.pick_hotspot(hss, figs, at.call(martha, body_u.call(martha, 0.5), 0.5), 1.0), "NPC:MARTHA", "a tap on Martha at the porch")

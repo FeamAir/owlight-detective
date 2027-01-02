@@ -1,0 +1,389 @@
+{
+ "_note": "people r7 (02.01, artist 2): the light of each painted figure, from its panorama (the dominant window / lamp, relight7.py --probe) and the independent review docs/qa/people-pasted-review-r1.md. side: +1 the figure's screen-right side faces the light, -1 the left; lit / shade: gain on the lit / far side; rim: warm rim light where the light is behind the figure (both = both edges, R / L one edge); cast: the cast shadow on the floor, az = its direction (0 away from the camera, +90 screen right, 180 towards the camera), len = its length in figure heights; warm / sat / con / gain / lift: overall values; cap: whites no brighter than the lit floor round the feet; soft: painterly blur of the inside (px).",
+ "martha_hall@VP-HALL-1": {
+  "side": -1,
+  "lit": 0.1,
+  "shade": -0.25,
+  "cast": {
+   "az": 40,
+   "len": 0.9
+  },
+  "gain": 0.86,
+  "cap": true,
+  "soft": 0.5
+ },
+ "martha_hall_keys@VP-HALL-1": {
+  "side": 1,
+  "lit": 0.1,
+  "shade": -0.25,
+  "cast": {
+   "az": -40,
+   "len": 0.9
+  },
+  "gain": 0.86,
+  "cap": true,
+  "soft": 0.5
+ },
+ "veronica_stairs@VP-HALL-1": {
+  "side": 1,
+  "lit": 0.1,
+  "shade": -0.2,
+  "cast": {
+   "az": -40,
+   "len": 0.7
+  },
+  "warm": 6,
+  "cap": true,
+  "soft": 0.4
+ },
+ "veronica_phone@VP-HALL-1": {
+  "side": 1,
+  "lit": 0.08,
+  "shade": -0.18,
+  "cast": {
+   "az": -40,
+   "len": 0.6
+  },
+  "warm": 6,
+  "con": 1.2,
+  "gain": 0.92,
+  "cap": true
+ },
+ "martha_kit@VP-KIT-1": {
+  "side": 1,
+  "lit": 0.05,
+  "shade": -0.15,
+  "rim": {
+   "k": 0.5,
+   "sides": "both"
+  },
+  "cast": {
+   "az": 160,
+   "len": 0.7
+  },
+  "gain": 0.85,
+  "cap": true
+ },
+ "martha_gal@VP-GAL-1": {
+  "side": 1,
+  "lit": 0.08,
+  "shade": -0.2,
+  "cast": {
+   "az": -27,
+   "len": 0.6
+  },
+  "warm": 8,
+  "sat": 1.15,
+  "con": 1.1,
+  "cap": true
+ },
+ "martha_gal_bell@VP-GAL-1": {
+  "side": 1,
+  "lit": 0.08,
+  "shade": -0.2,
+  "cast": {
+   "az": -27,
+   "len": 0.6
+  },
+  "warm": 8,
+  "sat": 1.15,
+  "con": 1.1,
+  "cap": true
+ },
+ "ida_door_lantern@VP-GAL-1": {
+  "side": 1,
+  "lit": 0.06,
+  "shade": -0.15,
+  "cast": {
+   "az": 0,
+   "len": 0.4
+  },
+  "con": 1.2,
+  "glow": true
+ },
+ "julian_gal@VP-GAL-1": {
+  "side": 1,
+  "lit": 0.05,
+  "shade": -0.12,
+  "rim": {
+   "k": 0.45,
+   "sides": "both"
+  },
+  "cast": {
+   "az": 180,
+   "len": 0.5
+  },
+  "gain": 0.86
+ },
+ "julian_bil@VP-BIL-1": {
+  "side": 1,
+  "lit": 0.06,
+  "shade": -0.15,
+  "cast": {
+   "az": -160,
+   "len": 0.35
+  },
+  "gain": 0.9,
+  "con": 1.15,
+  "green": 0.05,
+  "top": 0.1
+ },
+ "cord_liv@VP-LIV-1": {
+  "side": 1,
+  "lit": 0.1,
+  "shade": -0.15,
+  "cast": {
+   "az": -135,
+   "len": 0.6
+  }
+ },
+ "felix_study@VP-STUDY-1": {
+  "side": 1,
+  "lit": 0.1,
+  "shade": -0.2,
+  "cast": {
+   "az": -135,
+   "len": 0.6
+  }
+ },
+ "felix_study@VP-STUDY-2": {
+  "side": 1,
+  "lit": 0.05,
+  "shade": -0.12,
+  "rim": {
+   "k": 0.3,
+   "sides": "both"
+  }
+ },
+ "ida_lib@VP-LIB-1": {
+  "side": 1,
+  "lit": 0.06,
+  "shade": -0.15,
+  "cast": {
+   "az": -150,
+   "len": 0.35
+  },
+  "gain": 0.9,
+  "warm": -4,
+  "desk": true
+ },
+ "ida_room@VP-IDA-1": {
+  "side": 1,
+  "lit": 0.08,
+  "shade": -0.15,
+  "rim": {
+   "k": 0.25,
+   "sides": "R"
+  },
+  "cast": {
+   "az": -126,
+   "len": 0.6
+  }
+ },
+ "martha_ida@VP-IDA-1": {
+  "side": -1,
+  "lit": 0.06,
+  "shade": -0.15,
+  "cast": {
+   "az": 38,
+   "len": 0.6
+  },
+  "warm": 4,
+  "cap": true
+ },
+ "veronica_liv@VP-LIV-1": {
+  "side": -1,
+  "lit": 0.06,
+  "shade": -0.15,
+  "rim": {
+   "k": 0.2,
+   "sides": "L"
+  },
+  "cast": {
+   "az": 47,
+   "len": 0.5
+  }
+ },
+ "ver_boud@VP-BOUD-1": {
+  "side": -1,
+  "lit": 0.06,
+  "shade": -0.12,
+  "cast": {
+   "az": 118,
+   "len": 0.5,
+   "op": 0.45
+  },
+  "wall": {
+   "dx_m": 0.15,
+   "op": 0.25
+  },
+  "warm": 12,
+  "con": 0.9,
+  "lift": 0.05,
+  "feather": 1.5
+ },
+ "tarn_quiet@VP-QUIET-1": {
+  "side": 1,
+  "lit": 0.06,
+  "shade": -0.15,
+  "cast": {
+   "az": -65,
+   "len": 0.5
+  }
+ },
+ "felix_corr@VP-CORR-1": {
+  "side": -1,
+  "lit": 0.08,
+  "shade": -0.18,
+  "cast": {
+   "az": 78,
+   "len": 0.7
+  }
+ },
+ "martha_corr@VP-CORR-1": {
+  "side": 1,
+  "lit": 0.08,
+  "shade": -0.18,
+  "cast": {
+   "az": -70,
+   "len": 0.6
+  },
+  "cap": true
+ },
+ "martha_gate@VP-GATE-1": {
+  "side": 1,
+  "lit": 0.1,
+  "shade": -0.2,
+  "rim": {
+   "k": 0.3,
+   "sides": "R"
+  },
+  "cast": {
+   "az": -72,
+   "len": 1.4
+  },
+  "grass": true,
+  "cap": true,
+  "contact": 1.6
+ },
+ "veronica_fount@VP-ALLEY-1": {
+  "side": -1,
+  "lit": 0.1,
+  "shade": -0.2,
+  "cast": {
+   "az": 66,
+   "len": 1.0
+  },
+  "warm": 4
+ },
+ "felix_fount@VP-ALLEY-1": {
+  "side": -1,
+  "lit": 0.1,
+  "shade": -0.2,
+  "cast": {
+   "az": 66,
+   "len": 1.0
+  },
+  "warm": 4
+ },
+ "veronica_fount@VP-ALLEY-2": {
+  "side": -1,
+  "lit": 0.08,
+  "shade": -0.18,
+  "cast": {
+   "az": 2,
+   "len": 1.0
+  }
+ },
+ "felix_fount@VP-ALLEY-2": {
+  "side": 1,
+  "lit": 0.08,
+  "shade": -0.18,
+  "cast": {
+   "az": -2,
+   "len": 1.0
+  }
+ },
+ "martha_porch@VP-ALLEY-1": {
+  "side": -1,
+  "lit": 0.06,
+  "shade": -0.15,
+  "rim": {
+   "k": 0.3,
+   "sides": "L"
+  },
+  "cast": {
+   "az": 128,
+   "len": 1.0
+  },
+  "cap": true
+ },
+ "martha_porch@VP-ALLEY-2": {
+  "side": -1,
+  "lit": 0.08,
+  "shade": -0.18,
+  "cast": {
+   "az": 68,
+   "len": 1.0
+  },
+  "cap": true,
+  "occlude": [
+   [
+    0,
+    371
+   ],
+   [
+    60,
+    365
+   ],
+   [
+    120,
+    362
+   ],
+   [
+    200,
+    364
+   ],
+   [
+    245,
+    372
+   ],
+   [
+    272,
+    386
+   ],
+   [
+    288,
+    410
+   ],
+   [
+    295,
+    440
+   ],
+   [
+    295,
+    485
+   ],
+   [
+    0,
+    485
+   ]
+  ]
+ },
+ "ida_maze@VP-MAZE-C": {
+  "side": 1,
+  "lit": 0.05,
+  "shade": -0.2,
+  "rim": {
+   "k": 0.45,
+   "sides": "R"
+  },
+  "cast": {
+   "az": -120,
+   "len": 0.5
+  },
+  "gain": 0.85,
+  "warm": -10,
+  "night": true
+ }
+}

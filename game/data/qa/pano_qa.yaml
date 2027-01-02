@@ -131,6 +131,9 @@ zones:
       - what: car_porch
         where: VP-ALLEY-1
         why: колёса закрыты чашей фонтана — тени под ними не видно (принято в r5–r7)
+      - what: martha_porch
+        where: VP-ALLEY-2
+        why: стоит за бочкой (бочка ближе) — ноги и тень под ними закрыты её краем (люди r7, 02.01)
       - what: curve
         where: "*"
         object: tower

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 LOG = Path(__file__).resolve().parents[4] / "docs" / "art" / "characters-log.md"
-CEILING = 5.0
+CEILING = 8.96   # $5 (28.12) + $5 more for people round 7 (coordinator 02.01), $3.96 spent before it
 model, what, cost, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), Path(sys.argv[4])
 if (out / "00.png").exists():
     print("cached", out); sys.exit(0)
