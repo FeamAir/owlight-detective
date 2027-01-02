@@ -9,10 +9,10 @@
  },
  "veronica_phone@VP-HALL-1": {
   "yaw": 23.4,
-  "pitch": -6.28,
+  "pitch": -6.51,
   "stamp": "b534d4f4279aea94",
   "w": 6.55,
-  "h": 14.99,
+  "h": 15.45,
   "dist": 6.6
  },
  "martha_hall@VP-HALL-1": {
@@ -25,18 +25,18 @@
  },
  "felix_corr@VP-CORR-1": {
   "yaw": 187.9,
-  "pitch": -12.71,
+  "pitch": -12.9,
   "stamp": "aafbef13960beafb",
   "w": 12.66,
-  "h": 32.94,
+  "h": 33.31,
   "dist": 3.1
  },
  "martha_corr@VP-CORR-1": {
   "yaw": 335.29,
-  "pitch": -24.98,
+  "pitch": -26.51,
   "stamp": "9521b2a2e8bd59de",
   "w": 23.6,
-  "h": 56.93,
+  "h": 60.0,
   "dist": 1.5
  },
  "martha_kit@VP-KIT-1": {
@@ -49,10 +49,10 @@
  },
  "martha_gate@VP-GATE-1": {
   "yaw": 314.84,
-  "pitch": -7.01,
+  "pitch": -7.39,
   "stamp": "af088e7c8703f018",
   "w": 6.8,
-  "h": 14.84,
+  "h": 15.59,
   "dist": 6.1
  },
  "car_gate@VP-GATE-1": {
@@ -65,10 +65,10 @@
  },
  "veronica_fount@VP-ALLEY-1": {
   "yaw": 34.690000000000005,
-  "pitch": -6.05,
+  "pitch": -6.37,
   "stamp": "a5cebae6e55463d4",
   "w": 6.23,
-  "h": 14.21,
+  "h": 14.84,
   "dist": 6.6
  },
  "veronica_fount@VP-ALLEY-2": {
@@ -81,18 +81,18 @@
  },
  "felix_fount@VP-ALLEY-1": {
   "yaw": 48.43,
-  "pitch": -5.54,
+  "pitch": -5.91,
   "stamp": "b702a3a965572644",
   "w": 6.1,
-  "h": 14.81,
+  "h": 15.54,
   "dist": 6.5
  },
  "felix_fount@VP-ALLEY-2": {
   "yaw": 184.60999999999999,
-  "pitch": -3.5,
+  "pitch": -3.73,
   "stamp": "9c241cdfe229f710",
   "w": 3.9,
-  "h": 9.5,
+  "h": 9.97,
   "dist": 10.4
  },
  "martha_porch@VP-ALLEY-1": {
@@ -145,10 +145,10 @@
  },
  "julian_bil@VP-BIL-1": {
   "yaw": 344.18,
-  "pitch": -6.44,
+  "pitch": -6.71,
   "stamp": "0ffd7428f30aa989",
   "w": 6.78,
-  "h": 15.97,
+  "h": 16.51,
   "dist": 6.3
  },
  "martha_gal@VP-GAL-1": {
@@ -193,10 +193,10 @@
  },
  "felix_study@VP-STUDY-1": {
   "yaw": 322.18,
-  "pitch": -17.3,
+  "pitch": -17.82,
   "stamp": "f2dae2df867aa48d",
   "w": 20.61,
-  "h": 26.5,
+  "h": 27.55,
   "dist": 2.9
  },
  "felix_study@VP-STUDY-2": {
@@ -209,18 +209,18 @@
  },
  "ida_room@VP-IDA-1": {
   "yaw": 24.61,
-  "pitch": -15.25,
+  "pitch": -15.9,
   "stamp": "7befca23065fa3a7",
   "w": 11.42,
-  "h": 21.58,
+  "h": 22.87,
   "dist": 3.6
  },
  "ida_door_lantern@VP-GAL-1": {
   "yaw": 137.8,
-  "pitch": -6.8,
+  "pitch": -6.9,
   "stamp": "1d0328abc69e04e3",
   "w": 6.52,
-  "h": 13.66,
+  "h": 13.87,
   "dist": 6.6
  },
  "veronica_liv@VP-LIV-1": {
@@ -233,18 +233,18 @@
  },
  "ver_boud@VP-BOUD-1": {
   "yaw": 73.7,
-  "pitch": -11.01,
+  "pitch": -11.72,
   "stamp": "3559d9a7501c19ab",
   "w": 10.92,
-  "h": 25.03,
+  "h": 26.46,
   "dist": 3.8
  },
  "tarn_quiet@VP-QUIET-1": {
   "yaw": 162.02,
-  "pitch": -37.11,
+  "pitch": -38.73,
   "stamp": "00aeec5894b61d44",
   "w": 31.35,
-  "h": 50.94,
+  "h": 54.19,
   "dist": 1.5
  },
  "ida_maze@VP-MAZE-C": {

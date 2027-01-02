@@ -1,0 +1,80 @@
+{
+ "felix_study@VP-STUDY-1": {
+  "rows": 21,
+  "old_h_px": 530,
+  "dh_deg": 1.05,
+  "synced": true
+ },
+ "ida_room@VP-IDA-1": {
+  "rows": 31,
+  "old_h_px": 518,
+  "dh_deg": 1.2915,
+  "synced": true
+ },
+ "ida_door_lantern@VP-GAL-1": {
+  "rows": 5,
+  "old_h_px": 328,
+  "dh_deg": 0.2082,
+  "synced": true
+ },
+ "ver_boud@VP-BOUD-1": {
+  "rows": 33,
+  "old_h_px": 579,
+  "dh_deg": 1.4266,
+  "synced": true
+ },
+ "tarn_quiet@VP-QUIET-1": {
+  "rows": 40,
+  "old_h_px": 627,
+  "dh_deg": 3.2498,
+  "synced": true
+ },
+ "veronica_phone@VP-HALL-1": {
+  "rows": 11,
+  "old_h_px": 359,
+  "dh_deg": 0.4593,
+  "synced": true
+ },
+ "felix_corr@VP-CORR-1": {
+  "rows": 7,
+  "old_h_px": 620,
+  "dh_deg": 0.3719,
+  "synced": true
+ },
+ "martha_corr@VP-CORR-1": {
+  "rows": 30,
+  "old_h_px": 557,
+  "dh_deg": 3.0662,
+  "synced": true
+ },
+ "martha_gate@VP-GATE-1": {
+  "rows": 45,
+  "old_h_px": 890,
+  "dh_deg": 0.7503,
+  "synced": true
+ },
+ "veronica_fount@VP-ALLEY-1": {
+  "rows": 38,
+  "old_h_px": 854,
+  "dh_deg": 0.6323,
+  "synced": true
+ },
+ "felix_fount@VP-ALLEY-1": {
+  "rows": 44,
+  "old_h_px": 887,
+  "dh_deg": 0.7347,
+  "synced": true
+ },
+ "felix_fount@VP-ALLEY-2": {
+  "rows": 28,
+  "old_h_px": 570,
+  "dh_deg": 0.4667,
+  "synced": true
+ },
+ "julian_bil@VP-BIL-1": {
+  "rows": 13,
+  "old_h_px": 382,
+  "dh_deg": 0.5435,
+  "synced": true
+ }
+}

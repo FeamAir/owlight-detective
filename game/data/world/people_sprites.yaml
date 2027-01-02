@@ -80,9 +80,9 @@ sprites:
   image: felix_study@VP-STUDY-1
   tap: true
   yaw: 322.18
-  pitch: -17.3
+  pitch: -17.82
   width_deg: 20.61
-  height_deg: 26.5
+  height_deg: 27.55
   dist: 2.9
   px:
   - 404
@@ -108,9 +108,9 @@ sprites:
   image: ida_room@VP-IDA-1
   tap: true
   yaw: 9.61
-  pitch: -15.25
+  pitch: -15.9
   width_deg: 11.42
-  height_deg: 21.58
+  height_deg: 22.87
   dist: 3.6
   px:
   - 270
@@ -136,9 +136,9 @@ sprites:
   image: ida_door_lantern@VP-GAL-1
   tap: false
   yaw: 137.8
-  pitch: -6.8
+  pitch: -6.9
   width_deg: 6.52
-  height_deg: 13.66
+  height_deg: 13.87
   dist: 6.6
   px:
   - 156
@@ -164,9 +164,9 @@ sprites:
   image: ver_boud@VP-BOUD-1
   tap: false
   yaw: 73.7
-  pitch: -11.01
+  pitch: -11.72
   width_deg: 10.92
-  height_deg: 25.03
+  height_deg: 26.46
   dist: 3.8
   px:
   - 248
@@ -178,9 +178,9 @@ sprites:
   image: tarn_quiet@VP-QUIET-1
   tap: true
   yaw: 162.02
-  pitch: -37.11
+  pitch: -38.73
   width_deg: 31.35
-  height_deg: 50.94
+  height_deg: 54.19
   dist: 1.5
   px:
   - 384
@@ -206,9 +206,9 @@ sprites:
   image: veronica_phone@VP-HALL-1
   tap: true
   yaw: 23.4
-  pitch: -6.28
+  pitch: -6.51
   width_deg: 6.55
-  height_deg: 14.99
+  height_deg: 15.45
   dist: 6.6
   px:
   - 156
@@ -234,9 +234,9 @@ sprites:
   image: felix_corr@VP-CORR-1
   tap: false
   yaw: 187.9
-  pitch: -12.71
+  pitch: -12.9
   width_deg: 12.66
-  height_deg: 32.94
+  height_deg: 33.31
   dist: 3.1
   px:
   - 231
@@ -248,9 +248,9 @@ sprites:
   image: martha_corr@VP-CORR-1
   tap: true
   yaw: 335.29
-  pitch: -24.98
+  pitch: -26.51
   width_deg: 23.6
-  height_deg: 56.93
+  height_deg: 60.0
   dist: 1.5
   px:
   - 217
@@ -290,9 +290,9 @@ sprites:
   image: julian_bil@VP-BIL-1
   tap: true
   yaw: 344.18
-  pitch: -6.44
+  pitch: -6.71
   width_deg: 6.78
-  height_deg: 15.97
+  height_deg: 16.51
   dist: 6.3
   px:
   - 161
@@ -304,9 +304,9 @@ sprites:
   image: martha_gate@VP-GATE-1
   tap: true
   yaw: 314.84
-  pitch: -7.01
+  pitch: -7.39
   width_deg: 6.8
-  height_deg: 14.84
+  height_deg: 15.59
   dist: 6.1
   px:
   - 409
@@ -332,9 +332,9 @@ sprites:
   image: veronica_fount@VP-ALLEY-1
   tap: true
   yaw: 41.2
-  pitch: -6.05
+  pitch: -6.37
   width_deg: 6.23
-  height_deg: 14.21
+  height_deg: 14.84
   dist: 6.6
   px:
   - 375
@@ -360,9 +360,9 @@ sprites:
   image: felix_fount@VP-ALLEY-1
   tap: true
   yaw: 60.0
-  pitch: -5.54
+  pitch: -5.91
   width_deg: 6.1
-  height_deg: 14.81
+  height_deg: 15.54
   dist: 6.5
   px:
   - 366
@@ -374,9 +374,9 @@ sprites:
   image: felix_fount@VP-ALLEY-2
   tap: true
   yaw: 186.01
-  pitch: -3.5
+  pitch: -3.73
   width_deg: 3.9
-  height_deg: 9.5
+  height_deg: 9.97
   dist: 10.4
   px:
   - 235
